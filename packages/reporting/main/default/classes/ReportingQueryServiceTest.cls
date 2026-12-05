@@ -58,12 +58,6 @@ private class ReportingQueryServiceTest {
 				'A custom setting is not'
 			);
 			Assert.isFalse(names.contains('Group'), 'Other standard objects are not');
-
-			Boolean contactsFound = false;
-			for (Map<String, String> child : ReportingQueryService.listChildren('Account')) {
-				contactsFound |= child.get('object') == 'Contact' && child.get('field') == 'AccountId';
-			}
-			Assert.isTrue(contactsFound, 'A Contact is a related record of an Account');
 		}
 	}
 
@@ -460,9 +454,13 @@ private class ReportingQueryServiceTest {
 	}
 
 	@IsTest
-	static void thePickersFieldsComeFromCore() {
+	static void theContextSaysWhetherThePersonMayExport() {
 		System.runAs(cal()) {
-			Assert.isNotNull(ReportingQueryService.getObjectInfo('Contact'), 'Contact and its readable fields');
+			Assert.areEqual(
+				ReportingQueryService.canExport(),
+				ReportingQueryService.getContext().get('canExport'),
+				'Export follows Export Reports'
+			);
 		}
 	}
 }

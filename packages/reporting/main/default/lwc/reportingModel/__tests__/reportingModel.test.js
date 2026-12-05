@@ -12,19 +12,13 @@ import {
   groupTable,
   groupText,
   isTotals,
-  moved,
-  namePath,
   newDashboard,
-  newReport,
   newScan,
-  nextWidgetKey,
   normalizeDashboard,
   normalizeRange,
   normalizeReport,
-  objectsUsed,
   pageRequest,
   queryDocument,
-  replaceAt,
   reportProblems,
   runRequest,
   scanPage,
@@ -50,11 +44,9 @@ const totalsReport = (extra = {}) =>
   });
 
 describe('reportingModel: reports', () => {
-  it('reads a path and a lookup name path', () => {
+  it('reads a path', () => {
     expect(valueAt({ Fund__r: { Name: 'General' } }, 'Fund__r.Name')).toBe('General');
     expect(valueAt({ Fund__r: null }, 'Fund__r.Name')).toBeUndefined();
-    expect(namePath('Gift__r.Fund__c', 'Fund__r')).toBe('Gift__r.Fund__r.Name');
-    expect(namePath('Fund__c', null)).toBeNull();
   });
 
   it('normalizes a report within limits and drops what is not valid', () => {
@@ -88,7 +80,7 @@ describe('reportingModel: reports', () => {
     expect(report.limit).toBe(2000);
     expect(report.view).toEqual({ type: 'table', stacked: false });
     expect(normalizeReport(null).object).toBe('');
-    expect(newReport('Contact').object).toBe('Contact');
+    expect(normalizeReport({ object: 'Contact' }).object).toBe('Contact');
   });
 
   it('keeps a grouping picklist map for labels', () => {
@@ -105,7 +97,7 @@ describe('reportingModel: reports', () => {
 
   it('names what stops a report from running', () => {
     expect(reportProblems(null)).toEqual(['object']);
-    expect(reportProblems(newReport('A'))).toEqual(['columns']);
+    expect(reportProblems(normalizeReport({ object: 'A' }))).toEqual(['columns']);
     expect(
       reportProblems(
         normalizeReport({ object: 'A', groups: [{ field: 'B' }], view: { type: 'bar' } })
@@ -578,19 +570,6 @@ describe('reportingModel: dashboards', () => {
     // Sharing never travels in a definition; only Share changes it.
     expect(dashboard.sharing).toBeUndefined();
     expect(newDashboard().widgets).toEqual([]);
-    expect(nextWidgetKey(dashboard)).toBe('w3');
-    expect(nextWidgetKey(normalizeDashboard({ widgets: [{ key: 'w2', report: {} }] }))).toBe('w3');
-    expect(nextWidgetKey(null)).toBe('w1');
-  });
-
-  it('replaces one entry of a list without changing the original', () => {
-    const list = [{ n: 1 }, { n: 2 }];
-    const next = replaceAt(list, 1, (entry) => ({ ...entry, n: 5 }));
-    expect(next).toEqual([{ n: 1 }, { n: 5 }]);
-    expect(list[1].n).toBe(2);
-    expect(next[0]).toBe(list[0]);
-    expect(replaceAt(list, -1, () => ({}))).toEqual(list);
-    expect(replaceAt(null, 0, () => ({}))).toEqual([]);
   });
 
   it('applies dashboard filters to a widget and says which do not apply', () => {
@@ -629,13 +608,7 @@ describe('reportingModel: dashboards', () => {
     expect(applyFilters(full, dashboard.filters, { fund: 'a01' }).unfiltered).toEqual(['Fund']);
   });
 
-  it('lists the objects a dashboard needs and offers only installed templates', () => {
-    expect([...objectsUsed(dashboard)].sort()).toEqual([
-      'Appeal__c',
-      'Contact',
-      'Fund__c',
-      'Gift__c'
-    ]);
+  it('offers only installed templates', () => {
     const templates = [
       { key: 'giving', requires: ['Gift__c'], ...dashboard },
       {
@@ -651,11 +624,5 @@ describe('reportingModel: dashboards', () => {
     expect(kept[0].dashboard.filters.map((filter) => filter.key)).toEqual(['dates', 'fund']);
     expect(kept[0].dashboard.widgets.map((widget) => widget.key)).toEqual(['w1']);
     expect(availableTemplates(undefined, offered)).toEqual([]);
-  });
-
-  it('moves entries', () => {
-    expect(moved(['a', 'b', 'c'], 0, 1)).toEqual(['b', 'a', 'c']);
-    expect(moved(['a', 'b'], 0, -1)).toEqual(['a', 'b']);
-    expect(moved(undefined, 0, 1)).toEqual([]);
   });
 });

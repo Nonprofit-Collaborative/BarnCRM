@@ -3,25 +3,13 @@
   <hasActivationRequired>false</hasActivationRequired>
   <label>Advanced Reporting Admin</label>
   <description>
-    Everything Advanced Reporting Staff holds: build, run, save and share reports and
-    dashboards with the person's own access. Given to BarnCRM Admin holders.
+    Everything Advanced Reporting Staff holds: runs the dashboards with the person's own
+    access. Given to BarnCRM Admin holders.
   </description>
-  <classAccesses>
-    <apexClass>QueryFieldCatalog</apexClass>
-    <enabled>true</enabled>
-  </classAccesses>
-  <classAccesses>
-    <apexClass>ReportingLibrary</apexClass>
-    <enabled>true</enabled>
-  </classAccesses>
   <classAccesses>
     <apexClass>ReportingQueryService</apexClass>
     <enabled>true</enabled>
   </classAccesses>
-  <customPermissions>
-    <enabled>true</enabled>
-    <name>Reporting_Save</name>
-  </customPermissions>
   <tabSettings>
     <tab>Advanced_Reporting</tab>
     <visibility>Visible</visibility>

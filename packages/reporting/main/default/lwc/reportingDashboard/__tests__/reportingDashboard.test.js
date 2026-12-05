@@ -1,46 +1,12 @@
 import { createElement } from 'lwc';
 import ReportingDashboard from 'c/reportingDashboard';
-import BarnConfirmModal from 'c/barnConfirmModal';
 import runReport from '@salesforce/apex/ReportingQueryService.run';
-import load from '@salesforce/apex/ReportingLibrary.load';
-import save from '@salesforce/apex/ReportingLibrary.save';
-import share from '@salesforce/apex/ReportingLibrary.share';
-import remove from '@salesforce/apex/ReportingLibrary.remove';
 import { expectAccessible } from 'barn/a11y';
 
 jest.mock('@salesforce/apex/ReportingQueryService.run', () => ({ default: jest.fn() }), {
   virtual: true
 });
 jest.mock('@salesforce/apex/ReportingQueryService.page', () => ({ default: jest.fn() }), {
-  virtual: true
-});
-jest.mock(
-  '@salesforce/apex/ReportingQueryService.listChildren',
-  () => ({ default: jest.fn(() => Promise.resolve([])) }),
-  {
-    virtual: true
-  }
-);
-jest.mock(
-  '@salesforce/apex/ReportingQueryService.getObjectInfo',
-  () => ({ default: jest.fn(() => Promise.resolve({ label: 'X', fields: [] })) }),
-  {
-    virtual: true
-  }
-);
-jest.mock('@salesforce/apex/ReportingLibrary.load', () => ({ default: jest.fn() }), {
-  virtual: true
-});
-jest.mock('@salesforce/apex/ReportingLibrary.save', () => ({ default: jest.fn() }), {
-  virtual: true
-});
-jest.mock('@salesforce/apex/ReportingLibrary.share', () => ({ default: jest.fn() }), {
-  virtual: true
-});
-jest.mock('@salesforce/apex/ReportingLibrary.remove', () => ({ default: jest.fn() }), {
-  virtual: true
-});
-jest.mock('@salesforce/apex/ReportingLibrary.findPeople', () => ({ default: jest.fn() }), {
   virtual: true
 });
 
@@ -75,17 +41,6 @@ const GIVING = {
   ]
 };
 
-const SAVED_ROW = {
-  id: '069000000000009AAA',
-  kind: 'barndash',
-  title: 'Giving',
-  ownerName: 'Ana',
-  mine: true,
-  canEdit: true,
-  definition: JSON.stringify(GIVING),
-  sharing: { users: [], groups: [{ id: '00G000000000001AAA', name: 'Board', access: 'view' }] }
-};
-
 function flush() {
   // eslint-disable-next-line @lwc/lwc/no-async-operation
   return new Promise((resolve) => setTimeout(resolve, 0));
@@ -93,11 +48,7 @@ function flush() {
 
 async function mount(props) {
   const element = createElement('c-reporting-dashboard', { is: ReportingDashboard });
-  Object.assign(
-    element,
-    { context: { canSave: true, canExport: true }, objects: [{ value: 'Fund__c', label: 'Fund' }] },
-    props
-  );
+  Object.assign(element, { context: { canExport: true } }, props);
   document.body.appendChild(element);
   await flush();
   await flush();
@@ -129,13 +80,14 @@ describe('c-reporting-dashboard', () => {
     jest.clearAllMocks();
   });
 
-  it('shows a template with its filters and narrows bound widgets when a filter changes', async () => {
+  it('shows a dashboard with its filters and narrows bound widgets when a filter changes', async () => {
     const element = await mount({ definition: GIVING });
     expect(find(element, 'heading').textContent).toBe('Giving');
     expect(find(element, 'description').textContent).toBe('Giving at a glance');
     const views = findAll(element, 'widget-view');
     expect(views).toHaveLength(2);
     expect(views[0].heading).toBe('Total');
+    expect(views[0].canExport).toBe(true);
     const fundRequest = runReport.mock.calls
       .map((call) => JSON.parse(call[0].requestJson))
       .find((request) => request.query.object === 'Fund__c');
@@ -169,141 +121,29 @@ describe('c-reporting-dashboard', () => {
     expect(refresh).toHaveBeenCalledTimes(2);
   });
 
-  it('edits the layout: filters, widgets, sizes, order, bindings and a new widget report', async () => {
-    load.mockResolvedValue({
-      id: '069000000000002AAA',
-      title: 'Saved',
-      definition: JSON.stringify({ object: 'Contact', columns: [{ path: 'Name' }] })
-    });
-    const element = await mount({
-      definition: GIVING,
-      savedReports: [{ id: '069000000000002AAA', title: 'Saved' }]
-    });
-    find(element, 'edit').click();
+  it('searches a record filter by name and says when a dashboard has no widgets', async () => {
+    const element = await mount({ definition: GIVING });
+    const search = element.shadowRoot.querySelector('.record__search');
+    search.dispatchEvent(new CustomEvent('change', { detail: { value: 'Gen' } }));
+    // eslint-disable-next-line @lwc/lwc/no-async-operation
+    await new Promise((resolve) => setTimeout(resolve, 350));
     await flush();
-    expect(findAll(element, 'widget-editor')).toHaveLength(2);
-    await expectAccessible(element);
+    const searched = runReport.mock.calls
+      .map((call) => JSON.parse(call[0].requestJson))
+      .filter((request) => request.query.object === 'Fund__c')
+      .pop();
+    expect(JSON.stringify(searched.query)).toContain('Gen');
 
-    find(element, 'filter-kind').dispatchEvent(
-      new CustomEvent('change', { detail: { value: 'record' } })
-    );
+    element.definition = { title: 'Empty', filters: [], widgets: [] };
     await flush();
-    find(element, 'filter-object').dispatchEvent(
-      new CustomEvent('change', { detail: { value: 'Fund__c' } })
-    );
-    await flush();
-    expect(find(element, 'filter-label').value).toBe('Fund');
-    find(element, 'add-filter').click();
-    await flush();
-    expect(findAll(element, 'filter')).toHaveLength(3);
-    findAll(element, 'remove-filter')[2].click();
-    await flush();
-    expect(findAll(element, 'filter')).toHaveLength(2);
-
-    find(element, 'pick-report').dispatchEvent(
-      new CustomEvent('change', { detail: { value: '069000000000002AAA' } })
-    );
-    find(element, 'add-saved').click();
-    await flush();
-    await flush();
-    expect(findAll(element, 'widget-view')).toHaveLength(3);
-    expect(findAll(element, 'widget-view')[2].heading).toBe('Saved');
-
-    findAll(element, 'remove-widget')[0].click();
-    await flush();
-    expect(findAll(element, 'widget-view').map((view) => view.heading)).toEqual([
-      'Donors',
-      'Saved'
-    ]);
-
-    const binding = findAll(element, 'widget-editor')[0].querySelector('c-reporting-field-picker');
-    binding.dispatchEvent(
-      new CustomEvent('change', { detail: { path: 'CreatedDate', type: 'datetime' } })
-    );
-    await flush();
-    const range = find(element, 'filters').querySelector('c-reporting-range');
-    range.dispatchEvent(new CustomEvent('change', { detail: { value: { range: 'TODAY' } } }));
-    await flush();
-    expect(findAll(element, 'widget-view')[0].report.dateRange.field).toBe('CreatedDate');
-
-    find(element, 'new-widget').click();
-    await flush();
-    const builder = find(element, 'widget-builder');
-    expect(builder.forWidget).toBe(true);
-    builder.dispatchEvent(
-      new CustomEvent('done', {
-        detail: { report: { object: 'Contact', title: 'New One', columns: [{ path: 'Name' }] } }
-      })
-    );
-    await flush();
-    expect(findAll(element, 'widget-view').map((view) => view.heading)).toEqual([
-      'Donors',
-      'Saved',
-      'New One'
-    ]);
-
-    findAll(element, 'edit-widget')[0].click();
-    await flush();
-    find(element, 'widget-builder').dispatchEvent(new CustomEvent('close'));
-    await flush();
-    expect(find(element, 'widget-builder')).toBeNull();
+    expect(find(element, 'empty')).not.toBeNull();
   });
 
-  it('saves a new dashboard, then saves without sharing, shares and deletes a saved one', async () => {
-    save.mockResolvedValue(SAVED_ROW);
-    share.mockResolvedValue(SAVED_ROW);
-    remove.mockResolvedValue();
-    load.mockResolvedValue(SAVED_ROW);
-    BarnConfirmModal.open = jest.fn(() => Promise.resolve(true));
-
-    const fresh = await mount({ definition: { title: '' } });
-    expect(find(fresh, 'empty')).not.toBeNull();
-    expect(find(fresh, 'layout')).not.toBeNull();
-    find(fresh, 'save').click();
-    await flush();
-    expect(find(fresh, 'error').message).toBe('c.Reporting_Error_Title');
-
-    const element = await mount({ documentId: '069000000000009AAA' });
-    const closed = jest.fn();
-    element.addEventListener('close', closed);
-    find(element, 'save').click();
-    await flush();
-    // Sharing never goes with a save, so a stale save cannot change who has access.
-    expect(JSON.parse(save.mock.calls[0][0].definitionJson).sharing).toBeUndefined();
-    expect(save.mock.calls[0][0].kind).toBe('barndash');
-
-    find(element, 'share').click();
-    await flush();
-    expect(find(element, 'share-panel').sharing.groups[0].id).toBe('00G000000000001AAA');
-    find(element, 'share-panel').dispatchEvent(
-      new CustomEvent('save', { detail: { sharing: { users: [], groups: [] } } })
-    );
-    await flush();
-    expect(share).toHaveBeenCalled();
-
-    find(element, 'delete').click();
-    await flush();
-    expect(remove).toHaveBeenCalledWith({ documentId: '069000000000009AAA' });
-    expect(closed).toHaveBeenCalled();
-  });
-
-  it('opens a dashboard shared to view without editing', async () => {
-    load.mockResolvedValue({ ...SAVED_ROW, mine: false, canEdit: false });
-    const element = await mount({ documentId: '069000000000009AAA' });
-    expect(find(element, 'read-only')).not.toBeNull();
-    expect(find(element, 'edit')).toBeNull();
-    expect(find(element, 'save')).toBeNull();
-    expect(find(element, 'save-as')).not.toBeNull();
-    expect(find(element, 'read-only').message).toBe('c.Reporting_Dash_ReadOnly');
-  });
-
-  it('words the read only notice without Save As for a person who cannot save', async () => {
-    load.mockResolvedValue({ ...SAVED_ROW, mine: false, canEdit: false });
-    const element = await mount({
-      documentId: '069000000000009AAA',
-      context: { canSave: false, canExport: true }
-    });
-    expect(find(element, 'read-only').message).toBe('c.Reporting_Dash_ReadOnlyNoSave');
-    expect(find(element, 'save-as')).toBeNull();
+  it('closes on Back', async () => {
+    const element = await mount({ definition: GIVING });
+    const close = jest.fn();
+    element.addEventListener('close', close);
+    find(element, 'back').click();
+    expect(close).toHaveBeenCalled();
   });
 });

@@ -7,7 +7,7 @@ const NONE = '';
 
 /**
  * A date range for Advanced Reporting: a named range (This Month, Last 12 Months, Between N and
- * M Days Ago) or From and To dates. Used by the report builder and by a dashboard's date filter.
+ * M Days Ago) or From and To dates. Used by a dashboard's date filter.
  * Fires `change` with `{ value }`: `{ range, n, m, from, to }`, or null for Any Time.
  */
 export default class ReportingRange extends LightningElement {

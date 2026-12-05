@@ -21,7 +21,7 @@ It runs locally only, like the org gate. CI never runs it: it needs a signed-in 
   the org (module not deployed), a tab hidden for the running user (feature off), and the
   Salesforce-only Reports and Dashboards tabs.
 - `e2e/release-1-24.spec.js`: deeper checks for the newer pages: Advanced Reporting home and
-  its report builder, Advanced Reporting under Data in BarnCRM Settings, Payments Setup, Address
+  its dashboards, Advanced Reporting under Data in BarnCRM Settings, Payments Setup, Address
   Verification Setup, and Health Check showing Run Remaining Checks exactly when a run left
   checks. Nothing in the smoke tests saves a record; opening pages is the only change they make.
 - `e2e/workflows/*.spec.js`: the workflow tests, one file per package or area, about 30

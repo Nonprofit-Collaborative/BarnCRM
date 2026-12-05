@@ -122,9 +122,8 @@ CAPS = {
     # without principal access.
     "addressverification": 23_600,
     # Advanced Reporting: one query service (allow-listed by describe, user mode, binds only,
-    # aggregates and keyset pages), the library of saved reports and dashboards as Files with
-    # their sharing, and post-install.
-    "reporting": 28_600,
+    # aggregates and keyset pages) and post-install.
+    "reporting": 16_700,
     # BarnCRM Connector: Connections on External and Named Credentials, recipes and runs, flow
     # actions, the recipe clock (lane heartbeat, Schedule and Record Change triggers, retries
     # with backoff and auto-pause), Load Rows with an Import Template, webhooks in and out, the

@@ -1,6 +1,6 @@
 /**
  * Advanced Reporting's definition model:
- * what a saved report and dashboard hold, how a report becomes the run request
+ * what a report and dashboard hold, how a report becomes the run request
  * ReportingQueryService checks, how dashboard-wide filters reach each widget, how records read
  * in pages are totalled when a report is too large for one aggregate query, and how groups are
  * labelled, sorted and cut to the top N.
@@ -70,27 +70,9 @@ export function valueAt(row, path) {
     );
 }
 
-/**
- * For a lookup field path such as `Gift__r.Fund__c`, the path to its record's Name
- * (`Gift__r.Fund__r.Name`), given the field's relationship name from describe; else null.
- */
-export function namePath(path, relationshipName) {
-  if (!relationshipName) {
-    return null;
-  }
-  const parts = String(path).split('.');
-  parts[parts.length - 1] = relationshipName;
-  return parts.join('.') + '.Name';
-}
-
 // ---------------------------------------------------------------------------------------------
 // Reports
 // ---------------------------------------------------------------------------------------------
-
-/** A new, empty report on an object. */
-export function newReport(objectName) {
-  return normalizeReport({ object: objectName || '' });
-}
 
 /** A report read from storage or a template, with every part present and within limits. */
 export function normalizeReport(raw) {
@@ -1070,21 +1052,6 @@ export function newDashboard() {
   return normalizeDashboard({});
 }
 
-/** A copy of the list with the entry at the index replaced by update(entry). */
-export function replaceAt(list, index, update) {
-  return asArray(list).map((entry, position) => (position === index ? update(entry) : entry));
-}
-
-/** A key no widget of the dashboard uses yet. */
-export function nextWidgetKey(dashboard) {
-  const used = new Set(asArray(dashboard && dashboard.widgets).map((widget) => widget.key));
-  let index = used.size + 1;
-  while (used.has(`w${index}`)) {
-    index++;
-  }
-  return `w${index}`;
-}
-
 /**
  * A widget's report with the dashboard's filter values applied: a date range replaces the
  * widget's own on the bound field; a record choice adds a condition on the bound field, or a
@@ -1135,25 +1102,6 @@ export function applyFilters(widget, filters, values = {}) {
   return { report, unfiltered };
 }
 
-/**
- * Every object a dashboard needs: each widget's object, related objects and related-total
- * objects, and each record filter's object.
- */
-export function objectsUsed(dashboard) {
-  const names = new Set();
-  for (const filter of dashboard.filters) {
-    if (filter.object) {
-      names.add(filter.object);
-    }
-  }
-  for (const widget of dashboard.widgets) {
-    for (const name of reportObjects(widget.report)) {
-      names.add(name);
-    }
-  }
-  return names;
-}
-
 function reportObjects(report) {
   return [
     report.object,
@@ -1182,15 +1130,4 @@ export function availableTemplates(templates, offered) {
       return { key: String(template.key), dashboard };
     })
     .filter((template) => template.dashboard.widgets.length > 0);
-}
-
-/** A list with one entry moved, for Move Up and Move Down. */
-export function moved(list, from, to) {
-  const copy = [...asArray(list)];
-  if (to < 0 || to >= copy.length || from === to) {
-    return copy;
-  }
-  const [item] = copy.splice(from, 1);
-  copy.splice(to, 0, item);
-  return copy;
 }

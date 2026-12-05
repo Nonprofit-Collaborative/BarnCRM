@@ -80,7 +80,7 @@ Every BarnCRM module is in Beta right now: a **Beta** badge beside a module's na
 
 ### Advanced Reporting
 
-- [Advanced Reporting](advanced-reporting.md): dashboard templates and their filters, building a report across related records, totals and charts, saving, sharing and exporting, building a dashboard.
+- [Advanced Reporting](advanced-reporting.md): opening a dashboard, its filters, charts and exporting.
 
 ### BarnCRM Connector
 

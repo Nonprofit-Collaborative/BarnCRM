@@ -49,13 +49,13 @@ function personClock() {
  * Runs one Advanced Reporting report as the person and shows it: a list as a table, totals as a
  * chart (with Show Table beside it), a group table or a metric tile. A totals report too large
  * for one aggregate query is read in pages and totalled here, with progress and Stop. Used by
- * the report builder for its preview and by each dashboard widget.
+ * each dashboard widget.
  */
 export default class ReportingView extends LightningElement {
   /** Turns off the Export CSV button (Salesforce's Export Reports permission decides). */
   @api canExport = false;
 
-  /** A widget's title, shown above the result; empty in the builder, whose page has one. */
+  /** A widget's title, shown above the result. */
   @api heading = '';
 
   /** The dashboard filters with a value this widget is not bound to, by label. */
@@ -79,7 +79,7 @@ export default class ReportingView extends LightningElement {
   _report;
   token = 0;
 
-  /** The report to run (a saved definition, a template widget's, or the builder's draft). */
+  /** The report to run: a dashboard widget's. */
   @api
   get report() {
     return this._report;
