@@ -155,40 +155,14 @@ Open the debug log and copy the `checkoutUrl` value into a browser.
 | 4 | In Execute Anonymous: `System.debug(api.call('updateCard', new Map<String, Object>{ 'subscriptionId' => '<sub id>', 'customerId' => '<cus id from Stripe>', 'returnUrl' => 'https://example.org/thanks' }));` Open the `url`. | Stripe's page asks for a card and charges nothing. |
 | 5 | Enter `4000 0000 0000 0341` (attaches, then fails when charged), expiry 12/34; process. | In Stripe the subscription's default payment method is the new card. Payment Events shows `checkout.session.completed` **Applied**. |
 | 6 | Bill the next period again; process. | No new payment; Payment Events shows `invoice.payment_failed` **Applied**. |
-| 7 | Run with `'subscriptionId' => 'I-NOTSTRIPE'` and no customer. | A `url` on `paypal.com/myaccount/autopay` (sandbox in Test mode). |
+| 7 | Run with `'subscriptionId' => 'I-NOTSTRIPE'` and no customer. | Refused: only a Stripe subscription has a card page. |
 | 8 | Cancel the subscription in Stripe; process. | Payment Events shows `customer.subscription.deleted` **Applied**; no payment changes. |
-| 9 | Turn **Automatic recurring payments** off and repeat step 1. | A one-off checkout: Stripe's page shows no "monthly". |
+| 9 | With PayPal connected (T-PAY-06), run the snippet with `'processor' => 'PayPal', 'interval' => 'month', 'intervalCount' => 1` added. | A one-time `checkoutUrl` on `sandbox.paypal.com`; the payment has no **Subscription Id**. |
+| 10 | Turn **Automatic recurring payments** off and repeat step 1. | A one-off checkout: Stripe's page shows no "monthly". |
 
 **Cleanup:** turn Automatic recurring payments off.
 
-## T-PAY-10: Automatic Recurring Payments With PayPal
-
-**Purpose:** confirm a PayPal subscription's approval, first payment and renewals.
-**Prerequisites:** admin; T-PAY-06's PayPal webhook with **Payment sale completed**, **Billing subscription payment failed** and **Billing subscription cancelled** added; Automatic recurring Payments on.
-
-| Step | Action | Expected result |
-|---|---|---|
-| 1 | Run the snippet with `'processor' => 'PayPal', 'interval' => 'month', 'intervalCount' => 1`. | A `checkoutUrl` on `sandbox.paypal.com`; the payment's **Subscription Id** and **Checkout Id** are the same `I-...`. |
-| 2 | Open it, sign in as the sandbox buyer and agree to the subscription; process. | The payment is **Paid**; Payment Events shows `PAYMENT.SALE.COMPLETED` **Applied**. |
-| 3 | In the sandbox merchant account, cancel the subscription; process. | `BILLING.SUBSCRIPTION.CANCELLED` **Applied**; no payment changes. |
-
-**Cleanup:** turn Automatic recurring payments off.
-
-## T-PAY-11: PayPal Payers Share One Plan
-
-**Purpose:** confirm that PayPal subscriptions reuse one product and one plan per amount and schedule, while each payer keeps a subscription of their own.
-**Prerequisites:** T-PAY-10's setup; Automatic recurring Payments on.
-
-| Step | Action | Expected result |
-|---|---|---|
-| 1 | Run the snippet twice with `'processor' => 'PayPal', 'interval' => 'month', 'intervalCount' => 1` (amount 25), the second time with `'payerEmail' => 'tester2@example.org'`. Open each payment. | Two payments with the same **Plan Id** (`P-...`) and two different **Subscription Id** values (`I-...`). In the PayPal sandbox merchant account, **Subscriptions**, **Plans** shows one plan, "25.00 USD every month". |
-| 2 | Open each `checkoutUrl`, agree as the sandbox buyer, and process. | Each payment is **Paid** by its own `PAYMENT.SALE.COMPLETED` event. |
-| 3 | Run the snippet again with `'amount' => 30` and the same interval. | A third payment with a new **Plan Id**; PayPal shows a second plan, "30.00 USD every month", under the same product. |
-| 4 | In PayPal, deactivate the 25.00 plan, then repeat step 1 once. | The checkout still starts. The new payment has a new **Plan Id**, and the next 25.00 monthly checkout uses that new plan. |
-
-**Cleanup:** cancel the sandbox subscriptions; turn Automatic recurring payments off.
-
-## T-PAY-12: Payment Dates Use the Org's Time Zone
+## T-PAY-10: Payment Dates Use the Org's Time Zone
 
 **Purpose:** confirm that a gift paid online takes the date in the org's time zone, not the processing user's.
 **Prerequisites:** admin; Fundraising installed with an appeal whose online donation page works (Stripe connected, T-PAY-02); the org's default time zone in **Setup**, **Company Information** noted.
@@ -200,7 +174,7 @@ Open the debug log and copy the `checkoutUrl` value into a browser.
 
 **Cleanup:** set your time zone back.
 
-## T-PAY-13: Payment Events Kept
+## T-PAY-11: Payment Events Kept
 
 **Purpose:** confirm the setting Days to keep payment events shows its default and the nightly Record Cleanup deletes only processed events past it.
 **Prerequisites:** admin; Payments installed.
@@ -214,7 +188,7 @@ Open the debug log and copy the `checkoutUrl` value into a browser.
 
 **Cleanup:** set **Days to keep payment events** back to 365.
 
-## T-PAY-14: One Processor's Outage Never Holds Up the Other
+## T-PAY-12: One Processor's Outage Never Holds Up the Other
 
 **Purpose:** confirm a PayPal sign-in failure leaves PayPal messages waiting while Stripe messages are still applied, and that no second processing run starts beside one still going.
 **Prerequisites:** admin; Payments installed with both Stripe and PayPal connected in test mode; processing scheduled.

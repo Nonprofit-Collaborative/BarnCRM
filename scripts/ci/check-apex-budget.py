@@ -101,10 +101,10 @@ CAPS = {
     # and breach reminders, the erasure link) and the quorum warning.
     "corporatehub": 45_300,
     # Payments: checkout, receiver, processing, Health Check, the Payments Setup page,
-    # subscriptions for Stripe and PayPal, Update Card, PayPal plan reuse, Named Credentials
-    # checks, the receiver's address token, sharing through a group, the privacy preset, and a
-    # Queue Key on Payment_Event__c so the queue read uses an index.
-    "payments": 81_700,
+    # Stripe subscriptions and Update Card, PayPal one-time orders, Named Credentials checks, the
+    # receiver's address token, sharing through a group, the privacy preset, and a Queue Key on
+    # Payment_Event__c so the queue read uses an index.
+    "payments": 76_800,
     # Scholarships and Outbound Grants: reviews, awards, form intake, portal actions, reminders,
     # the payment rule and the page controller, plus the review and requirement DTOs. A Declined
     # or Cancelled award refuses Build Schedule and Paid; kept form links are renewed weekly.

@@ -261,12 +261,12 @@ refund at the processor sets it to **Refunded**.
 
 **Automatic payments and Update Card (donor template).** With **Automatic Recurring
 Payments** on in the Payments settings, **Pay Online** on a recurring gift sets up automatic
-payments for the gift's amount and frequency instead of one payment: the processor saves the
-card and charges it each period, and each charge becomes a **Received** gift (see
+payments for the gift's amount and frequency instead of one payment: Stripe saves the card and
+charges it each period, and each charge becomes a **Received** gift (see
 [Payments](payments.md#automatic-recurring-payments)). Pay Online is then refused on that gift.
-**Update Card**, on the same list, emails the donor a link to your processor's own page to change
-the card (Stripe) or the PayPal funding source; it works only on an Active recurring gift with a
-Processor Subscription Id, and for Stripe a Processor Customer Id. With the setting off, Pay
+**Update Card**, on the same list, emails the donor a link to Stripe's own page to change the
+card; it works only on an Active recurring gift with a Processor Subscription Id and a Processor
+Customer Id. With the setting off, Pay
 Online works as above and Update Card is refused. Paste the new `donor.json` to add the button.
 
 **Board.** For board and committee members (Corporate Hub board governance). My Meetings lists

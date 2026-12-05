@@ -162,9 +162,8 @@ shown.
 3. In the app, **Add Webhook**: paste the **PayPal address** you copied when the token was shown
    (or Regenerate Token on **Payments Setup** and paste the new Stripe address in Stripe too) and choose
    **Checkout order approved**, **Payment capture completed**, **Payment capture denied**,
-   **Payment capture refunded** and **Payment capture reversed**, and, for automatic recurring
-   payments, **Payment sale completed**, **Billing subscription payment failed** and **Billing
-   subscription cancelled**. Save, and copy the **Webhook ID** PayPal shows.
+   **Payment capture refunded** and **Payment capture reversed**. Save, and copy the **Webhook
+   ID** PayPal shows.
 4. In **Payments Setup**, paste the webhook id and select **Save Webhook ID**, then select
    **Check Connection** on the PayPal card.
 
@@ -258,32 +257,24 @@ next night's run does.
 With **Automatic recurring payments** on, a donor who chooses **Pay Online** on
 a recurring gift in the donor portal sets up automatic payments for the gift's amount and how
 often it comes (weekly, every two weeks, monthly, quarterly, twice a year or yearly), on your
-Stripe or PayPal page. From then on:
+Stripe page. Automatic payments use Stripe: when PayPal is your chosen processor, each payment
+of a recurring gift is paid through its own PayPal link. From then on:
 
-- **The processor charges each period** from the saved card or PayPal account and retries a
-  failed charge on its own schedule. Each charge it reports paid becomes a **Paid** payment with
+- **Stripe charges each period** from the saved card and retries a failed charge on its own
+  schedule. Each charge it reports paid becomes a **Paid** payment with
   the same **Subscription Id** as the first, and a **Received** gift on the recurring gift.
 - **The recurring gift keeps its health.** The gift gets **Processor Subscription Id** and
   **Processor Customer Id**, and each failed charge, renewed charge, card update and
   cancellation becomes a Recurring Gift Event, so **Failed Charges**, **Card Expires** and
   **Cancelled at Processor** stay current on the Recurring Donor Health page.
 - **The donor updates the card** with **Update Card** in the donor portal: an email with a link
-  to your processor's own page (Stripe's card form, valid 24 hours, or PayPal's automatic
-  payments page). BarnCRM never sees the card. Stripe retries a failed charge on the new card.
+  to Stripe's own card form, valid 24 hours. BarnCRM never sees the card. Stripe retries a
+  failed charge on the new card.
 - **Pay Online is refused** on a recurring gift that is charged automatically, so nobody pays
   twice.
-- **PayPal plans are shared.** BarnCRM makes one PayPal product (named after your
-  organization, "... recurring payments") and one billing plan per amount, currency and schedule
-  ("25.00 USD every month"), and reuses them: two donors giving 25.00 monthly share one plan,
-  each with a subscription of their own, so renewals, failures, cancellations and Update Card
-  still reach the right recurring gift. The payment's **Plan Id** shows the plan. If you
-  deactivate a plan in PayPal, or connect another PayPal account, the next checkout makes a new
-  plan (and product) and uses it from then on. Donors see the plan name on PayPal's page, not
-  the gift's description. Stripe makes no product or plan of its own to reuse.
 
-Before you turn it on, add the subscription events to your processor's webhook (steps 2 and 3
-above). To stop a donor's automatic payments, cancel the subscription in your processor's
-dashboard: BarnCRM records **Cancelled at Processor** and never changes the gift's Status.
+Before you turn it on, add the subscription events to your Stripe webhook (step 2 above). To
+stop a donor's automatic payments, cancel the subscription in your Stripe dashboard: BarnCRM records **Cancelled at Processor** and never changes the gift's Status.
 Recurring gifts set up outside BarnCRM (for example through a Zapier recipe) keep working as
 before; for Stripe ones, fill **Processor Customer Id** (`cus_...`) on the recurring gift to let
 the donor use Update Card.
