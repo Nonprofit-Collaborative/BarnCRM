@@ -120,8 +120,6 @@ dashboard does.
   are unchanged. Advanced Reporting adds what they do poorly: fields across lookups and related
   records in one report, totals of related records per row, and dashboard filters that reach
   every widget, with each person seeing only their own records.
-- **Grid** (item 14) is for working with records in a spreadsheet view and editing them;
-  Advanced Reporting reads only.
 - **Analytics** (item 10) is a separate, later module for trends and forecasting; it can reuse
   these definitions.
 - **Find** keeps its saved queries; Advanced Reporting uses the same filter builder and query

@@ -170,7 +170,6 @@ describe('c-data-manager', () => {
       'files',
       'maps',
       'find',
-      'grid',
       'backup',
       'archive',
       'optimizer',
@@ -364,20 +363,6 @@ describe('c-data-manager', () => {
     expect(mockNavigate).toHaveBeenLastCalledWith({
       type: 'standard__navItemPage',
       attributes: { apiName: 'Find' }
-    });
-  });
-
-  it('opens the Grid view of the Find tab from its tile', async () => {
-    const element = await render();
-    findToolStateKey.emit('ns__tool');
-
-    select(element, 'grid');
-    await flush();
-
-    expect(mockNavigate).toHaveBeenLastCalledWith({
-      type: 'standard__navItemPage',
-      attributes: { apiName: 'Find' },
-      state: { ns__view: 'grid' }
     });
   });
 

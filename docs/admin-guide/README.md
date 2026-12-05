@@ -148,7 +148,6 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 | The Mapper and Saved Maps (one mapping screen, also drawing Super Importer's Check Columns step; maps reused by Super Importer, Super Transformer, the Opportunity mirror and the Connector) | [mapper.md](mapper.md) | Core |
 | Super Importer rows: browse, correct and retry import rows | [import-rows.md](import-rows.md) | Core |
 | Find and export | [find.md](find.md) | Core |
-| Grid and saved grids | [grid.md](grid.md) | Core |
 | Super Transformer runs and undo | [bulk-update.md](bulk-update.md) | Core |
 | Super Transformer (bulk change without a file or a Find query) | [super-transform.md](super-transform.md) | Core |
 | Bulk delete | [bulk-delete.md](bulk-delete.md) | Core |
@@ -298,7 +297,7 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 
 | Feature | Page | Package |
 |---|---|---|
-| Advanced Reporting (beta): install, access, where reports and dashboards are kept and how sharing works, large data volumes, the dashboard templates, how it relates to Salesforce reports, Grid and Analytics, troubleshooting | [advanced-reporting.md](advanced-reporting.md) | BarnCRM Advanced Reporting |
+| Advanced Reporting (beta): install, access, where reports and dashboards are kept and how sharing works, large data volumes, the dashboard templates, how it relates to Salesforce reports, Analytics, troubleshooting | [advanced-reporting.md](advanced-reporting.md) | BarnCRM Advanced Reporting |
 
 ### BarnCRM Connector
 

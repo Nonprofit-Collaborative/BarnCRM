@@ -100,7 +100,6 @@ grantPipeline
 grantRenewals
 grantReport
 grantSchedule
-gridTool
 healthCheckPanel
 householdAddMemberModal
 householdMembersPanel
