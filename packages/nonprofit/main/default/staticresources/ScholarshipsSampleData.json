@@ -19,10 +19,10 @@
         },
         {
           "key": "grants",
-          "Name": "Neighborhood Small Grants",
+          "Name": "Neighborhood Small Awards",
           "Type__c": "Grant",
           "Active__c": true,
-          "Description__c": "Small grants to local clubs, congregations and businesses for community projects.",
+          "Description__c": "Small awards to local clubs, congregations and businesses for community projects.",
           "Sample_Data__c": true
         }
       ]

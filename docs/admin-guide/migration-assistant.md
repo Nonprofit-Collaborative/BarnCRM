@@ -39,10 +39,10 @@ org. These kits ship:
   designations as funds, gift commitments, paid gift transactions as gifts (linked for the
   Gift Transaction Sync) and gift soft credits. See
   [Migrating From Nonprofit Cloud](migrating-from-nonprofit-cloud.md#the-nonprofit-cloud-gifts-and-soft-credits-kit).
-- **Outbound Funds Programs and Awards** (Scholarships and Outbound Grants): copies Outbound
+- **Outbound Funds Programs and Awards** (Grantmaking (Scholarships and Awards)): copies Outbound
   Funds funding programs (each with one cycle), funding requests as applications and awards,
   disbursements and requirements. See
-  [Scholarships and Outbound Grants](scholarships.md#moving-from-outbound-funds).
+  [Grantmaking (Scholarships and Awards)](scholarships.md#moving-from-outbound-funds).
 - **NPC Relationships and Affiliations** (BarnCRM Nonprofit): copies relationships between
   people and links to organizations (not households). See
   [Migrating From Nonprofit Cloud](migrating-from-nonprofit-cloud.md#the-nonprofit-cloud-relationships-and-affiliations-kit).

@@ -3,7 +3,7 @@
   <cacheControl>Private</cacheControl>
   <contentType>application/json</contentType>
   <description>
-    Scholarships and Outbound Grants sample data, loaded by Core's
+    Grantmaking (Scholarships and Awards) sample data, loaded by Core's
     SampleDataFile. Format: data/sample/README.md.
   </description>
 </StaticResource>

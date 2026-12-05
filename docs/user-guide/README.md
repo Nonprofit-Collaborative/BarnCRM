@@ -90,9 +90,9 @@ Every BarnCRM module is in Beta right now: a **Beta** badge beside a module's na
 
 - [Projects](projects.md): Projects Home, new projects from templates, tasks and milestones, logging time, health and status updates.
 
-### Scholarships and Outbound Grants
+### Grantmaking (Scholarships and Awards)
 
-- [Scholarships and Grants](scholarships.md): reviewing applications with a rubric, recusing, the review board and decisions, award letters and acceptance, disbursements and conditions, recipient reports, renewals and the disbursement export.
+- [Scholarships and Awards](scholarships.md): reviewing applications with a rubric, recusing, the review board and decisions, award letters and acceptance, disbursements and conditions, recipient reports, renewals and the disbursement export.
 
 ### Memberships
 

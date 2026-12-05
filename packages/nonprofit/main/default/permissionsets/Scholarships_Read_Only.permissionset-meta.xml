@@ -3,7 +3,7 @@
   <hasActivationRequired>false</hasActivationRequired>
   <label>Scholarships Read Only</label>
   <description>
-    Read every Scholarships and Outbound Grants record. Given to the Read Only role.
+    Read every Grantmaking (Scholarships and Awards) record. Given to the Read Only role.
   </description>
   <applicationVisibilities>
     <application>BarnCRM</application>

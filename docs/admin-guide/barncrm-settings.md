@@ -185,7 +185,7 @@ modules your edition offers (see [Editions](editions.md)), plus any module alrea
 
 The modules include BarnCRM Rollup Builder (both editions), and BarnCRM
 Fundraising, BarnCRM Volunteers, BarnCRM Programs, BarnCRM Logic Model Builder, BarnCRM Grants and
-BarnCRM Scholarships and Outbound Grants (Nonprofit Edition, all six installed together as the
+BarnCRM Grantmaking (Scholarships and Awards) (Nonprofit Edition, all six installed together as the
 BarnCRM Nonprofit package). The
 Standard Edition lists no Nonprofit Edition module that is not installed. BarnCRM Rollup
 Builder ships as its own package, installed from this section like the others. See the

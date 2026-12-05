@@ -302,11 +302,11 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 | Project Management PSA: settings per part, who approves, rate cards, timesheets and approvals, expenses, resources and staffing, billing types and invoices, Pay Online through BarnCRM Payments, financials and recognized revenue, change requests | [projects-psa.md](projects-psa.md) | BarnCRM Project Management |
 | Project Management requests and issues: settings, assigning and queues, the request life cycle, shared and internal comments, Create Task and Create Change Request, reports | [projects-requests.md](projects-requests.md) | BarnCRM Project Management |
 
-### Scholarships and Outbound Grants
+### Grantmaking (Scholarships and Awards)
 
 | Feature | Page | Package |
 |---|---|---|
-| Scholarships and Outbound Grants: install, access, settings, programs and cycles, eligibility rules, rubrics, reviewer panels and Assign Reviewers, blind review, applications from Forms, the review board and decisions, award letters, disbursements and conditions, the accounting export, recipient reports and renewals, the applicant portal, reports | [scholarships.md](scholarships.md) | BarnCRM Nonprofit |
+| Grantmaking (Scholarships and Awards): install, access, settings, programs and cycles, eligibility rules, rubrics, reviewer panels and Assign Reviewers, blind review, applications from Forms, the review board and decisions, award letters, disbursements and conditions, the accounting export, recipient reports and renewals, the applicant portal, reports | [scholarships.md](scholarships.md) | BarnCRM Nonprofit |
 
 ### Memberships
 

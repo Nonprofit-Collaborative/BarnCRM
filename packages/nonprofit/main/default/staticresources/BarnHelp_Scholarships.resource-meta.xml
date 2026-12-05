@@ -3,7 +3,7 @@
   <cacheControl>Public</cacheControl>
   <contentType>application/json</contentType>
   <description>
-    Scholarships and Outbound Grants help, page text and messages in English.
+    Grantmaking (Scholarships and Awards) help, page text and messages in English.
     Read by c/barnHelpText and the BarnHelp Apex class. Checked by scripts/ci/check-help-text.py.
   </description>
 </StaticResource>

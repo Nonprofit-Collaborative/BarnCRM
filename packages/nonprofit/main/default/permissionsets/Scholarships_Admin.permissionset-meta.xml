@@ -3,7 +3,7 @@
   <hasActivationRequired>false</hasActivationRequired>
   <label>Scholarships Admin</label>
   <description>
-    Everything in Scholarships and Outbound Grants, delete, and Manage Scholarships (decide
+    Everything in Grantmaking (Scholarships and Awards), delete, and Manage Scholarships (decide
     awards, assign reviewers, mark disbursements paid). Given to BarnCRM Admin holders.
   </description>
   <applicationVisibilities>

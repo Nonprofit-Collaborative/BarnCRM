@@ -1,10 +1,10 @@
-# Scholarships and Outbound Grants
+# Grantmaking (Scholarships and Awards)
 
-Scripts for the optional BarnCRM Scholarships and Outbound Grants module. Setup detail:
-[Scholarships and Outbound Grants](../admin-guide/scholarships.md).
+Scripts for the optional BarnCRM Grantmaking (Scholarships and Awards) module. Setup detail:
+[Grantmaking (Scholarships and Awards)](../admin-guide/scholarships.md).
 
 Before you start: an org from [Before you test](before-you-test.md), with Core, Forms and
-Scholarships and Outbound Grants deployed (Portal Builder too for T-SG-08), the module turned on in
+Grantmaking (Scholarships and Awards) deployed (Portal Builder too for T-SG-08), the module turned on in
 BarnCRM Settings, **Modules**, and the Forms public site set up. You need an admin (BarnCRM Admin),
 two users with the Team Member role (reviewer A and reviewer B), and a public group
 `Scholarship_Panel` holding both reviewers.
@@ -20,7 +20,7 @@ two users with the Team Member role (reviewer A and reviewer B), and a public gr
 | 1 | Open the BarnCRM app. | Scholarships Home, Award Programs, Award Applications and Awards tabs, at the end of the app (in a package install, add them in App Manager first). |
 | 1a | Before any award program exists, open **Scholarships Home** as admin. | **Set Up Your First Award Program** shows. **New Award Program** opens the new program form. After the first program is saved and the page reloaded, the panel is gone. |
 | 2 | Open Setup, reviewer A's permission set assignments. | Scholarships Staff is assigned (within the hour, or after Finish Setup). |
-| 3 | Open BarnCRM Settings, Scholarships and Outbound Grants. | Send Scholarships reminders on, Days before a deadline to remind 14, Email recipients about reports off. Change Days before a deadline to remind to 21 and save: **Saving**, then **Saved**; reload and it reads 21. Set it back to 14. |
+| 3 | Open BarnCRM Settings, Grantmaking (Scholarships and Awards). | Send Scholarships reminders on, Days before a deadline to remind 14, Email recipients about reports off. Change Days before a deadline to remind to 21 and save: **Saving**, then **Saved**; reload and it reads 21. Set it back to 14. |
 
 **Cleanup:** None.
 
@@ -139,7 +139,7 @@ two users with the Team Member role (reviewer A and reviewer B), and a public gr
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | **BarnCRM Settings**, **Load Sample Data**, wait for it to finish. | The Sample Data card shows a **Scholarships** count of `2`. |
-| 2 | Open **Scholarships Home**, **Award Programs**. | Harvest Community Scholarship and Neighborhood Small Grants beside your own program. |
+| 2 | Open **Scholarships Home**, **Award Programs**. | Harvest Community Scholarship and Neighborhood Small Awards beside your own program. |
 | 3 | Open the Harvest Community Scholarship. | Cycles Last Spring (Decided) and This Fall (Open). |
 | 4 | Open **This Fall** applications. | Five applications: Draft, Submitted, Eligible, In Review (one scored, one assigned) and Ineligible with its eligibility note. |
 | 5 | Open **Last Spring** awards. | Three awards (Active, Completed, Accepted) with five disbursements (two Paid) and requirements; the Accepted award has an open Proof of Enrollment condition holding its first disbursement. |
@@ -156,7 +156,7 @@ two users with the Team Member role (reviewer A and reviewer B), and a public gr
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | Open **BarnCRM Settings**, **Integrations**, Outbound Funds Module. | **Start Migration: Outbound Funds Programs and Awards**. Click it: six steps, Programs first, the rest Waiting. |
-| 2 | Run and load **Programs**, then **Cycles**. | An award program Community Grants, type Grant, active, with one cycle Community Grants (Open, budget 50,000). Each **Verified**. |
+| 2 | Run and load **Programs**, then **Cycles**. | An award program Community Grants, type Award, active, with one cycle Community Grants (Open, budget 50,000). Each **Verified**. |
 | 3 | Run and load **Applications**. | Two applications in that cycle: Garden Project (Awarded, 5,000 requested) and Library Hours (Declined). **Verified**. |
 | 4 | Run and load **Awards**. | One award of 4,000, Active, on the Garden Project application, for the same contact and organization. **Verified** (1 in the other app). |
 | 5 | Run and load **Disbursements**, then **Requirements**. | Two disbursements on the award (Paid by Bank Transfer, and Scheduled); one requirement, Open, due next month, linked to the Scheduled disbursement. Each **Verified**. |

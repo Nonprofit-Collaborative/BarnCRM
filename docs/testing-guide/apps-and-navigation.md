@@ -15,7 +15,7 @@ takes the apps in a queued job: wait a minute and reload before checking the App
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | As admin, open the App Launcher and type `BarnCRM`. | **BarnCRM Console** and **BarnCRM Admin Console** are listed: the first with Patch's face on a sage circle, the admin app with Patch standing in a round badge. With the modules deployed, **BarnCRM Fundraising** shows Patch holding a heart, **BarnCRM Volunteers** Patch in a safety vest, **BarnCRM Programs** Patch with a cap and clipboard, **BarnCRM Grants** Patch with a monocle, **BarnCRM Events** Patch in a party hat, **BarnCRM Projects** Patch in a hard hat and **BarnCRM Members and Partners** Patch wearing a green Member sash. No app named **BarnCRM** or **BarnCRM Admin** alone is listed. No app shows a generic initials tile. |
-| 2 | Open **BarnCRM Console** and its navigation menu (the arrow next to the app name). | Console navigation with a Barn Navy (#1E2A3A) header. **Home**, **Contacts**, **Households**, **Organizations**, **Addresses**, **Relationships**, **Affiliations**, **Household Members**, **Data Manager**, then the pages of installed modules with no app (for example **Forms** and **Form Submissions**) and the Scholarships and Outbound Grants pages. **Find** is not in the navigation. On a wide window, Patch waves beside **Welcome to BarnCRM** on **Home**; its alternative text (a screen reader reads it) is "Patch, the BarnCRM highland cow, waving hello". |
+| 2 | Open **BarnCRM Console** and its navigation menu (the arrow next to the app name). | Console navigation with a Barn Navy (#1E2A3A) header. **Home**, **Contacts**, **Households**, **Organizations**, **Addresses**, **Relationships**, **Affiliations**, **Household Members**, **Data Manager**, then the pages of installed modules with no app (for example **Forms** and **Form Submissions**) and the Grantmaking (Scholarships and Awards) pages. **Find** is not in the navigation. On a wide window, Patch waves beside **Welcome to BarnCRM** on **Home**; its alternative text (a screen reader reads it) is "Patch, the BarnCRM highland cow, waving hello". |
 | 3 | Open a household, then one of its addresses. | The household opens in its own tab; the address opens as a subtab under it. |
 | 4 | Open **BarnCRM Admin Console** and its navigation menu. | **BarnCRM Settings**, **Data Manager**, **Duplicate Matching**, **Automation**, the installed modules' admin pages, **Error Log** (last), each opening as a workspace tab. **Super Importer**, **Super Transformer** and **Import Rows** are not in the navigation. It opens on **BarnCRM Settings**. |
 | 5 | As staff, open the App Launcher and type `BarnCRM`. | **BarnCRM Console** is listed. **BarnCRM Admin Console** is not. |
@@ -39,7 +39,7 @@ takes the apps in a queued job: wait a minute and reload before checking the App
 ## T-APP-03: Module Pages Reach the Apps That Host Them
 
 **Purpose:** confirm a source deploy adds each deployed module's pages to the app that hosts them, the Setup Assistant lists them for a package install, and the home page links each module's app.
-**Prerequisites:** an org deployed with `scripts/org/deploy-packages.sh` (Core, Rollup Builder, Fundraising, Mirror, Forms, Memberships, Grants and Scholarships and Outbound Grants); admin user and staff user.
+**Prerequisites:** an org deployed with `scripts/org/deploy-packages.sh` (Core, Rollup Builder, Fundraising, Mirror, Forms, Memberships, Grants and Grantmaking (Scholarships and Awards)); admin user and staff user.
 
 | Step | Action | Expected result |
 |---|---|---|
@@ -49,7 +49,7 @@ takes the apps in a queued job: wait a minute and reload before checking the App
 | 4 | Open **BarnCRM Console**, **Contacts**, a contact with gifts, then a gift from its related list. | The gift opens on the same record page as in **BarnCRM Fundraising**. |
 | 5 | From the App Launcher, search for "BarnCRM Rollup Builder". | No such app is listed; the **Rollup Builder** tab is. |
 | 6 | Open **BarnCRM Console**, **Home**, **Setup Checklist**, **Modules**. | Under **BarnCRM Memberships**: "Add to the module's app if they are not there, or to BarnCRM Console for a module with no app: Memberships Home, Memberships" and "Add to BarnCRM Admin Console: Membership Levels", then the App Manager steps. A module not installed lists no pages. |
-| 7 | On the **BarnCRM Console** home page, look at **Modules**. | **BarnCRM Fundraising** has an **Open the App** link that opens **BarnCRM Fundraising**; Memberships opens **BarnCRM Members and Partners**; Scholarships and Outbound Grants opens **BarnCRM Grants**; Forms, Portal Builder and **BarnCRM Rollup Builder** have none. |
+| 7 | On the **BarnCRM Console** home page, look at **Modules**. | **BarnCRM Fundraising** has an **Open the App** link that opens **BarnCRM Fundraising**; Memberships opens **BarnCRM Members and Partners**; Grantmaking (Scholarships and Awards) opens **BarnCRM Grants**; Forms, Portal Builder and **BarnCRM Rollup Builder** have none. |
 | 8 | As staff, open **BarnCRM Console**. | A module page shows only if the staff user's access allows it; no admin page is listed. |
 
 **Cleanup:** none.
@@ -131,7 +131,7 @@ household and an organization owned by that user.
 
 Event Management, Project Management, Fundraising, Grants, Programs and Volunteers have an app of
 their own. Governance Hub (Core) and Memberships fill **BarnCRM Members and Partners**, a Core app;
-Scholarships and Outbound Grants joins **BarnCRM Grants**; Forms, Portal Builder and BarnCRM
+Grantmaking (Scholarships and Awards) joins **BarnCRM Grants**; Forms, Portal Builder and BarnCRM
 Connector have no app, and their permission sets show BarnCRM Console or BarnCRM Admin
 Console instead. Every org, scratch and Developer Edition included, gets all nine apps
 (T-APP-13). In each script, the module is installed and on, and its access sync has run
@@ -227,15 +227,15 @@ a Platform-only scratch org).
 
 ## T-APP-15: Scholarships in BarnCRM Grants
 
-**Purpose:** confirm Scholarships and Outbound Grants joins the Grants app after the grant pages and stays in BarnCRM Console, so Scholarships-only staff keep an app.
-**Prerequisites:** admin user; staff user with Scholarships Staff and no Grants permission set; an org with Grants and Scholarships and Outbound Grants.
+**Purpose:** confirm Grantmaking (Scholarships and Awards) joins the Grants app after the grant pages and stays in BarnCRM Console, so Scholarships-only staff keep an app.
+**Prerequisites:** admin user; staff user with Scholarships Staff and no Grants permission set; an org with Grants and Grantmaking (Scholarships and Awards).
 
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | As admin, open **BarnCRM Grants** and its navigation menu. | It opens on **Grants Home**. After the grant pages: **Scholarships Home**, **Award Programs**, **Award Applications**, **Awards**, then **Reports**, **Dashboards** (last). No **Error Log** tab. |
 | 2 | Open an award application. | It opens as a workspace tab on the application record page. |
-| 3 | Open **Dashboards**. | The Scholarships and Grants dashboard is listed. |
-| 4 | On BarnCRM Home, find Scholarships and Outbound Grants under **Modules**. | Its **Open the App** link opens **BarnCRM Grants**. |
+| 3 | Open **Dashboards**. | The Scholarships and Awards dashboard is listed. |
+| 4 | On BarnCRM Home, find Grantmaking (Scholarships and Awards) under **Modules**. | Its **Open the App** link opens **BarnCRM Grants**. |
 | 5 | Open **BarnCRM Console**. | **Scholarships Home**, **Award Programs**, **Award Applications** and **Awards** are there, after **Data Manager**. |
 | 6 | As the staff user, open the App Launcher and type `BarnCRM`. | **BarnCRM Console** is listed and has the Scholarships pages; **BarnCRM Grants** is not listed. |
 

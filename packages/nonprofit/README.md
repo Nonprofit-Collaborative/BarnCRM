@@ -11,7 +11,7 @@ catalog and post-install class, so each is turned on and off on its own in the M
 | Programs | `Programs` | BarnCRM Programs |
 | Logic Model Builder | `LogicModels` | none (record pages and BarnCRM Console) |
 | Grants | `Funders` | BarnCRM Grants |
-| Scholarships and Outbound Grants | `Scholarships` | BarnCRM Grants |
+| Grantmaking (Scholarships and Awards) | `Scholarships` | BarnCRM Grants |
 
 Every user-visible place calls the Giving area BarnCRM Fundraising (short name Fundraising), and
 the Funders area BarnCRM Grants; API names, class names and developer names keep `Giving` and
@@ -181,7 +181,7 @@ templates and Grants Home. A grant may name a program and a Fundraising fund by 
   `FundersBoardController`).
 - Permission sets Grants Admin, Staff and Read Only, given by role through `FundersAccessSync`.
 
-## Scholarships and Outbound Grants
+## Grantmaking (Scholarships and Awards)
 
 Grantmaking for organizations that give money: programs and cycles, applications through BarnCRM
 Forms, rubric reviews with reviewer panels, awards and letters, disbursements recorded only
@@ -195,7 +195,7 @@ and portals are used when installed, through Core's `FormAttachmentExtension` an
 - Permission sets `Scholarships_Admin`, `Scholarships_Staff`, `Scholarships_Read_Only`, given by
   `ScholarshipsAccessSync`; custom permission `Scholarships_Manage`. Each shows BarnCRM Grants,
   which lists the Scholarships pages after the grant pages.
-- Settings in the Scholarships and Outbound Grants section of BarnCRM Settings; help text in
+- Settings in the Grantmaking (Scholarships and Awards) section of BarnCRM Settings; help text in
   `BarnHelp_Scholarships`.
 
 ## Testing It Alone
