@@ -250,15 +250,6 @@ public with sharing class HubBoardController {
 		}
 	}
 
-	@AuraEnabled
-	public static Id startAssessment(Id boardId) {
-		try {
-			return HubBoard.startAssessment(boardId);
-		} catch (Exception e) {
-			throw ERRORS.wrap(e);
-		}
-	}
-
 	private static Line line(String id, String name, String status, Date due) {
 		Line line = new Line();
 		line.id = id;

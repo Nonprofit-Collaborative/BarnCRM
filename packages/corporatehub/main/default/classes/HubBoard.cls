@@ -1,6 +1,6 @@
 /**
  * Board governance: current seats, inviting the board to a
- * meeting, minutes, voting, the availability poll, carried action items, self-assessments and
+ * meeting, minutes, voting, the availability poll, carried action items and
  * giving participation. Everything runs as the person, in user mode; approving minutes and
  * recording votes after voting closes also need Manage Corporate Hub.
  */
@@ -8,7 +8,6 @@ public with sharing class HubBoard {
 	public static final String VOTING_OPEN = 'Voting Open';
 	public static final String MINUTES_SUBMITTED = 'Submitted for Approval';
 	public static final String MINUTES_APPROVED = 'Approved';
-	public static final String ASSESSMENT_TEMPLATE = 'board-self-assessment';
 	private static final Integer POLL_TIMES = 3;
 
 	/** The board's current seats with a person, officers first. */
@@ -208,38 +207,6 @@ public with sharing class HubBoard {
 			}
 		}
 		return items;
-	}
-
-	/** A self-assessment for the board with every question for every current seat. */
-	public static Id startAssessment(Id boardId) {
-		Map<String, Object> template = HubTemplates.assessment(ASSESSMENT_TEMPLATE);
-		List<Object> questions = template == null ? new List<Object>() : (List<Object>) template.get('questions');
-		List<Board_Member__c> seats = currentSeats(boardId);
-		if (questions == null || questions.isEmpty() || seats.isEmpty()) {
-			throw new HubPolicy.PolicyException(BarnHelp.text('CorporateHub', 'CorporateHub_Board_NothingToAsk'));
-		}
-		Board_Assessment__c assessment = new Board_Assessment__c(
-			Board__c = boardId,
-			Name = (String.valueOf(template.get('title')) + ' ' + Date.today().year()).abbreviate(80),
-			Status__c = 'Open',
-			Template_Key__c = ASSESSMENT_TEMPLATE
-		);
-		insert as user assessment;
-		List<Assessment_Answer__c> answers = new List<Assessment_Answer__c>();
-		for (Board_Member__c seat : seats) {
-			for (Integer i = 0; i < questions.size(); i++) {
-				answers.add(
-					new Assessment_Answer__c(
-						Assessment__c = assessment.Id,
-						Person__c = seat.Person__c,
-						Question__c = String.valueOf(questions[i]).abbreviate(255),
-						Sort_Order__c = i + 1
-					)
-				);
-			}
-		}
-		insert as user answers;
-		return assessment.Id;
 	}
 
 	/**

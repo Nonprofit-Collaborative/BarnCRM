@@ -1,7 +1,7 @@
 /**
  * Maria runs the board of directors: three current seats and one ended, a meeting with the
  * board invited and quorum counted, minutes submitted and approved, a motion voted and closed,
- * an availability poll, an action item carried to the next meeting, a self-assessment and the
+ * an availability poll, an action item carried to the next meeting and the
  * annual conflict-of-interest disclosure.
  */
 @IsTest(testFor='ApexClass:HubBoard, ApexClass:HubBoardController')
@@ -258,7 +258,7 @@ private class HubBoardTest {
 	}
 
 	@IsTest
-	static void theBoardPanelShowsSeatsGapsAndAStartedSelfAssessment() {
+	static void theBoardPanelShowsSeatsAndGaps() {
 		System.runAs(maria()) {
 			Board__c board = board();
 			HubBoardController.BoardView view = HubBoardController.getBoard(board.Id);
@@ -266,17 +266,6 @@ private class HubBoardTest {
 			Assert.areEqual(new List<String>{ 'Finance', 'Legal' }, view.neededSkills, 'Skills wanted');
 			Assert.isTrue(view.seats[0].flag, 'The chair is at the two-term limit');
 			Assert.isFalse(view.showDemographics, 'Demographics ship off');
-			Id assessmentId = HubBoardController.startAssessment(board.Id);
-			Integer answers = [
-				SELECT COUNT()
-				FROM Assessment_Answer__c
-				WHERE Assessment__c = :assessmentId
-				WITH USER_MODE
-			];
-			Assert.isTrue(
-				answers > 0 && Math.mod(answers, 3) == 0,
-				'Every question for each of three seats: ' + answers
-			);
 		}
 	}
 

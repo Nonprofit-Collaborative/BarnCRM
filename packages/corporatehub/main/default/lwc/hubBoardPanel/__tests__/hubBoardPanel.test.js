@@ -2,15 +2,11 @@ import { createElement } from 'lwc';
 import HubBoardPanel from 'c/hubBoardPanel';
 import getBoard from '@salesforce/apex/HubBoardController.getBoard';
 import requestFromBoard from '@salesforce/apex/HubBoardController.requestFromBoard';
-import startAssessment from '@salesforce/apex/HubBoardController.startAssessment';
 
 jest.mock('@salesforce/apex/HubBoardController.getBoard', () => ({ default: jest.fn() }), {
   virtual: true
 });
 jest.mock('@salesforce/apex/HubBoardController.requestFromBoard', () => ({ default: jest.fn() }), {
-  virtual: true
-});
-jest.mock('@salesforce/apex/HubBoardController.startAssessment', () => ({ default: jest.fn() }), {
   virtual: true
 });
 
@@ -69,14 +65,12 @@ describe('c-hub-board-panel', () => {
     await flush();
     expect(find(element, 'giving')).toBeNull();
     expect(find(element, 'request')).toBeNull();
-    expect(find(element, 'assess')).toBeNull();
     expect(find(element, 'no-seats')).not.toBeNull();
   });
 
-  it('requests a disclosure from the board and starts a self-assessment', async () => {
+  it('requests a disclosure from the board', async () => {
     getBoard.mockResolvedValue(BOARD);
     requestFromBoard.mockResolvedValue(2);
-    startAssessment.mockResolvedValue('a06000000000001AAA');
     const element = mount();
     await flush();
     const combo = find(element, 'document');
@@ -85,9 +79,6 @@ describe('c-hub-board-panel', () => {
     find(element, 'request').click();
     await flush();
     expect(requestFromBoard).toHaveBeenCalledWith({ boardId: RECORD_ID, documentId: 'd1' });
-    find(element, 'assess').click();
-    await flush();
-    expect(startAssessment).toHaveBeenCalledWith({ boardId: RECORD_ID });
   });
 
   it('shows a refusal as a notice', async () => {

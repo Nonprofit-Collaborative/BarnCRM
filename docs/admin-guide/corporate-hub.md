@@ -22,7 +22,7 @@ organization in good standing:
   deadline, plus GDPR starter templates.
 - **Board governance**: boards and committees with seats and terms, meetings
   with attendance, quorum, packets, minutes approval, motions and votes, carried action items, an
-  availability poll, yearly conflict-of-interest disclosures, a board self-assessment and a board
+  availability poll, yearly conflict-of-interest disclosures and a board
   dashboard. Members take part through the board portal template.
 
 The owner of each obligation, agreement and document gets a bell notification before it is due.
@@ -71,9 +71,9 @@ Sets are given, never taken away. Library Documents and Agreements are readable 
 editable by their owner and admins; Compliance Obligations are editable by every Staff holder;
 each acknowledgment is owned by, and visible to, the person asked (and admins). Boards and
 Committees and Board Meetings are readable and editable by every holder of a Staff or Admin set;
-seats, motions, votes, attendees, action items and assessments follow their board or meeting.
-Only admins delete board records, mark minutes approved, request disclosures from the board and
-start a self-assessment. Processing Activities are readable by everyone and editable by their
+seats, motions, votes, attendees and action items follow their board or meeting.
+Only admins delete board records, mark minutes approved and request disclosures from the board.
+Processing Activities are readable by everyone and editable by their
 owner and admins. Data Subject Requests and Data Breaches are private: each is visible to its
 owner and to admins (Corporate Hub Admin sees and edits every one); Staff create and edit their
 own, Read Only reads their own.
@@ -309,15 +309,6 @@ seat holder gets a request, which they answer in the portal (writing any interes
 they have a conflict) or which an admin records from paper. With Ask Every Year, requesting
 again next year asks everyone again for the same version.
 
-### Self-Assessment
-
-**Start Self-Assessment** on the board's panel creates this year's self-assessment with the
-shipped questions (`BarnCorporateHubTemplates`, `board-self-assessment`) for every current seat
-holder. Members rate each statement 1 to 5 with an optional comment in the portal while it is
-Open; set it Closed to stop changes. For results, create a custom report type on Board
-Assessments with Assessment Answers and group a summary report by Question with the average
-Rating.
-
 ### Board Dashboard
 
 The **Board Governance** dashboard (folder BarnCRM Corporate Hub) shows the current roster, terms
@@ -356,5 +347,5 @@ tabled) and three action items. Data subject requests and breaches are not loade
 ## Removing the Module
 
 Uninstalling deletes every Library Document, acknowledgment, obligation, cycle and agreement
-record, every processing activity, data subject request and data breach, and every board, seat, meeting, attendee, motion, vote, action item and assessment. Files stay in Salesforce Files, unlinked. The Module Manager's report counts the records
+record, every processing activity, data subject request and data breach, and every board, seat, meeting, attendee, motion, vote and action item. Files stay in Salesforce Files, unlinked. The Module Manager's report counts the records
 first.

@@ -83,7 +83,7 @@
         </template>
 
         <template lwc:if={canManage}>
-          <div class="slds-grid slds-grid_vertical-align-end slds-var-m-bottom_small">
+          <div class="slds-grid slds-grid_vertical-align-end">
             <lightning-combobox
               data-id="document"
               class="slds-col slds-var-m-right_x-small"
@@ -99,12 +99,6 @@
               onclick={handleRequest}
             ></lightning-button>
           </div>
-          <lightning-button
-            data-id="assess"
-            label={labels.assess}
-            disabled={isWorking}
-            onclick={handleAssess}
-          ></lightning-button>
         </template>
       </div>
     </lightning-card>

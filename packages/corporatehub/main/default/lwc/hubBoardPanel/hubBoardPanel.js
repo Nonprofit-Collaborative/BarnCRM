@@ -1,9 +1,7 @@
 import { LightningElement, api } from 'lwc';
 import { ShowToastEvent } from 'lightning/platformShowToastEvent';
-import { NavigationMixin } from 'lightning/navigation';
 import getBoard from '@salesforce/apex/HubBoardController.getBoard';
 import requestFromBoard from '@salesforce/apex/HubBoardController.requestFromBoard';
-import startAssessment from '@salesforce/apex/HubBoardController.startAssessment';
 import { messageFrom } from 'c/findCsv';
 import { helpText, isHelpLoaded, loadHelp } from 'c/barnHelpText';
 import { expiringSeats, percent, skillGaps, todayIso } from 'c/corporateHubModel';
@@ -14,9 +12,9 @@ const HELP_PACKAGES = ['CorporateHub'];
  * The Board panel: current seats with term ends and the
  * term-limit flag, terms ending soon, the skills matrix and its gaps, giving participation when
  * Giving is installed, open action items, and for a holder of Manage Corporate Hub, Request From
- * Board (a disclosure or policy) and Start Self-Assessment.
+ * Board (a disclosure or policy).
  */
-export default class HubBoardPanel extends NavigationMixin(LightningElement) {
+export default class HubBoardPanel extends LightningElement {
   @api recordId;
 
   helpReady = isHelpLoaded(HELP_PACKAGES);
@@ -50,8 +48,7 @@ export default class HubBoardPanel extends NavigationMixin(LightningElement) {
       items: helpText('CorporateHub', 'CorporateHub_Board_Items'),
       noItems: helpText('CorporateHub', 'CorporateHub_Board_NoItems'),
       document: helpText('CorporateHub', 'CorporateHub_Board_Document'),
-      request: helpText('CorporateHub', 'CorporateHub_Board_Request'),
-      assess: helpText('CorporateHub', 'CorporateHub_Board_Assess')
+      request: helpText('CorporateHub', 'CorporateHub_Board_Request')
     };
   }
 
@@ -135,19 +132,6 @@ export default class HubBoardPanel extends NavigationMixin(LightningElement) {
       () => requestFromBoard({ boardId: this.recordId, documentId: this.documentId }),
       (asked) => helpText('CorporateHub', 'CorporateHub_Document_Asked', asked || 0)
     );
-  }
-
-  async handleAssess() {
-    const assessmentId = await this.run(
-      () => startAssessment({ boardId: this.recordId }),
-      () => helpText('CorporateHub', 'CorporateHub_Board_Assessed')
-    );
-    if (assessmentId) {
-      this[NavigationMixin.Navigate]({
-        type: 'standard__recordPage',
-        attributes: { recordId: assessmentId, actionName: 'view' }
-      });
-    }
   }
 
   /** One server call, then a toast and the panel refreshed; the call's result, or undefined. */

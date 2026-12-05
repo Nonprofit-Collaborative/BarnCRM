@@ -176,16 +176,14 @@ Admin) and a second user with the Team Member role, called the staff user below.
 
 **Cleanup:** Delete the second meeting.
 
-## T-CH-12: Disclosures and Self-Assessment
+## T-CH-12: Board Disclosures
 
-**Purpose:** confirm yearly board disclosures and the self-assessment.
+**Purpose:** confirm yearly board disclosures.
 **Prerequisites:** the board from T-CH-09; an Active Library Document "Conflict of Interest" with Needs Acknowledgment and Ask Every Year.
 
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | On the Board panel choose the policy and press **Request From Board**, then again. | "2 people asked.", then "0 people asked." Each request names the person, not a user. |
-| 2 | Press **Start Self-Assessment**. | A Board Self-Assessment opens with one answer per question for Ade and Bea. |
-| 3 | Set the assessment Closed and change an answer's Rating. | Refused: "This self-assessment is closed." |
 
 **Cleanup:** None.
 

@@ -154,9 +154,7 @@ public with sharing class ModuleManagerService {
 		'Connector' => new List<String>{ 'Connector_Recipe__c', 'Connector_Run__c', 'Connector_Connection__c' },
 		'CorporateHub' => new List<String>{
 			'Agreement__c',
-			'Assessment_Answer__c',
 			'Board__c',
-			'Board_Assessment__c',
 			'Board_Meeting__c',
 			'Board_Member__c',
 			'Board_Motion__c',

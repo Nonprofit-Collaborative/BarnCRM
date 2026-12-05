@@ -91,22 +91,6 @@
       ]
     },
     {
-      "key": "assessment",
-      "title": "Board Self-Assessment",
-      "kind": "related",
-      "object": "Assessment_Answer__c",
-      "personField": "Person__c",
-      "fields": [
-        { "field": "Question__c" },
-        { "field": "Rating__c", "label": "Rating 1 to 5", "edit": true },
-        { "field": "Comment__c", "edit": true }
-      ],
-      "where": [{ "field": "Open__c", "op": "equals", "value": "true" }],
-      "orderBy": "Sort_Order__c ASC",
-      "limit": 100,
-      "actions": ["update"]
-    },
-    {
       "key": "availability",
       "title": "Meeting Availability",
       "kind": "related",
