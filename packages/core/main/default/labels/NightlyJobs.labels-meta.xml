@@ -20,7 +20,7 @@
         <fullName>Core_NightlyJobs_ColumnTime</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Nightly Jobs panel column: the job's usual time of day.</shortDescription>
         <value>Time</value>
     </labels>

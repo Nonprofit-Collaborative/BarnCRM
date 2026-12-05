@@ -178,7 +178,6 @@ recordInspectorButton
 recordService
 recurringDonorHealth
 relationshipPanel
-reportSubscriptions
 rollupBuilder
 rollupDefinitions
 rollupDlrsImport
