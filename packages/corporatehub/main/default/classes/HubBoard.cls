@@ -1,6 +1,6 @@
 /**
  * Board governance: current seats, inviting the board to a
- * meeting, minutes, voting, the availability poll, carried action items and
+ * meeting, minutes, voting, carried action items and
  * giving participation. Everything runs as the person, in user mode; approving minutes and
  * recording votes after voting closes also need Manage Corporate Hub.
  */
@@ -8,7 +8,6 @@ public with sharing class HubBoard {
 	public static final String VOTING_OPEN = 'Voting Open';
 	public static final String MINUTES_SUBMITTED = 'Submitted for Approval';
 	public static final String MINUTES_APPROVED = 'Approved';
-	private static final Integer POLL_TIMES = 3;
 
 	/** The board's current seats with a person, officers first. */
 	public static List<Board_Member__c> currentSeats(Id boardId) {
@@ -157,39 +156,6 @@ public with sharing class HubBoard {
 		return result;
 	}
 
-	/** Opens the poll, inviting the board first when nobody is invited yet. */
-	public static void sendPoll(Id meetingId) {
-		Board_Meeting__c meeting = meeting(meetingId);
-		if (meeting.Poll_Time_1__c == null) {
-			throw new HubPolicy.PolicyException(BarnHelp.text('CorporateHub', 'CorporateHub_Board_NoPollTimes'));
-		}
-		if (
-			[
-				SELECT COUNT()
-				FROM Meeting_Attendee__c
-				WHERE Meeting__c = :meetingId
-				WITH USER_MODE
-			] == 0
-		) {
-			inviteBoard(meetingId);
-		}
-		update as user new Board_Meeting__c(Id = meetingId, Poll_Open__c = true);
-	}
-
-	/** The chosen poll time becomes the start, and the poll closes. */
-	public static void chooseTime(Id meetingId, Integer option) {
-		Board_Meeting__c meeting = meeting(meetingId);
-		Datetime chosen = option == null ||
-			option < 1 ||
-			option > POLL_TIMES
-			? null
-			: (Datetime) meeting.get('Poll_Time_' + option + '__c');
-		if (chosen == null) {
-			throw new HubPolicy.PolicyException(BarnHelp.text('CorporateHub', 'CorporateHub_Board_NoPollTimes'));
-		}
-		update as user new Board_Meeting__c(Id = meetingId, Start__c = chosen, Poll_Open__c = false);
-	}
-
 	/** The board's open items raised before this meeting, or at no meeting, oldest first. */
 	public static List<Meeting_Action_Item__c> carriedItems(Board_Meeting__c meeting) {
 		List<Meeting_Action_Item__c> items = new List<Meeting_Action_Item__c>();
@@ -237,13 +203,6 @@ public with sharing class HubBoard {
 				Board__c,
 				Start__c,
 				Minutes_Status__c,
-				Poll_Open__c,
-				Poll_Time_1__c,
-				Poll_Time_2__c,
-				Poll_Time_3__c,
-				Poll_Yes_1__c,
-				Poll_Yes_2__c,
-				Poll_Yes_3__c,
 				Voting_Count__c,
 				Present_Count__c,
 				Quorum_Needed__c,

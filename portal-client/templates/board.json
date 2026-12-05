@@ -91,26 +91,6 @@
       ]
     },
     {
-      "key": "availability",
-      "title": "Meeting Availability",
-      "kind": "related",
-      "object": "Meeting_Attendee__c",
-      "personField": "Person__c",
-      "fields": [
-        { "field": "Meeting__r.Name", "label": "Meeting" },
-        { "field": "Meeting__r.Poll_Time_1__c", "label": "Time 1" },
-        { "field": "Available_1__c", "label": "Available for Time 1", "edit": true },
-        { "field": "Meeting__r.Poll_Time_2__c", "label": "Time 2" },
-        { "field": "Available_2__c", "label": "Available for Time 2", "edit": true },
-        { "field": "Meeting__r.Poll_Time_3__c", "label": "Time 3" },
-        { "field": "Available_3__c", "label": "Available for Time 3", "edit": true }
-      ],
-      "where": [{ "field": "Poll_Open__c", "op": "equals", "value": "true" }],
-      "orderBy": "CreatedDate DESC",
-      "limit": 20,
-      "actions": ["update"]
-    },
-    {
       "key": "seats",
       "title": "My Board Seats",
       "kind": "related",

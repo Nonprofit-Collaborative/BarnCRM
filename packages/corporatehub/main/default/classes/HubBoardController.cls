@@ -59,8 +59,6 @@ public with sharing class HubBoardController {
 		@AuraEnabled
 		public List<Line> carried = new List<Line>();
 		@AuraEnabled
-		public List<Line> pollTimes = new List<Line>();
-		@AuraEnabled
 		public Board_Meeting__c meeting;
 		@AuraEnabled
 		public Boolean canManage = false;
@@ -164,14 +162,6 @@ public with sharing class HubBoardController {
 			for (Meeting_Action_Item__c item : HubBoard.carriedItems(view.meeting)) {
 				view.carried.add(line(item.Id, item.Name, item.Assigned_To__r?.Name, item.Due_Date__c));
 			}
-			for (Integer i = 1; i <= 3; i++) {
-				Datetime slot = (Datetime) view.meeting.get('Poll_Time_' + i + '__c');
-				if (slot != null) {
-					Line line = line(String.valueOf(i), slot.format(), null, null);
-					line.detail = count((Decimal) view.meeting.get('Poll_Yes_' + i + '__c'));
-					view.pollTimes.add(line);
-				}
-			}
 			return view;
 		} catch (Exception e) {
 			throw ERRORS.wrap(e);
@@ -218,24 +208,6 @@ public with sharing class HubBoardController {
 	public static HubBoard.CloseResult closeVoting(Id motionId) {
 		try {
 			return HubBoard.closeVoting(motionId);
-		} catch (Exception e) {
-			throw ERRORS.wrap(e);
-		}
-	}
-
-	@AuraEnabled
-	public static void sendPoll(Id meetingId) {
-		try {
-			HubBoard.sendPoll(meetingId);
-		} catch (Exception e) {
-			throw ERRORS.wrap(e);
-		}
-	}
-
-	@AuraEnabled
-	public static void chooseTime(Id meetingId, Integer option) {
-		try {
-			HubBoard.chooseTime(meetingId, option);
 		} catch (Exception e) {
 			throw ERRORS.wrap(e);
 		}

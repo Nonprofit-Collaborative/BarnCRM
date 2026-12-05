@@ -187,17 +187,14 @@ Admin) and a second user with the Team Member role, called the staff user below.
 
 **Cleanup:** None.
 
-## T-CH-13: Availability Poll and Board Dashboard
+## T-CH-13: Board Dashboard
 
-**Purpose:** confirm the poll and the dashboard.
+**Purpose:** confirm the dashboard.
 **Prerequisites:** the board from T-CH-09.
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Create a meeting with no start and press **Send Poll**. | Refused: fill in Poll Time 1 first. |
-| 2 | Fill in two Poll Times and press **Send Poll**. | The board is invited; Poll Open is checked; each time shows "0 available". |
-| 3 | Set Ade's Available at Time 2 to Yes; press **Choose This Time** on time 2. | Start is time 2; Poll Open is cleared. |
-| 4 | Open Dashboards, folder **BarnCRM Corporate Hub**, **Board Governance**. | Current roster, terms ending in 90 days (Ade), attendance this year and open disclosures, each opening its report. |
+| 1 | Open Dashboards, folder **BarnCRM Corporate Hub**, **Board Governance**. | Current roster, terms ending in 90 days (Ade), attendance this year and open disclosures, each opening its report. |
 
 **Cleanup:** None.
 

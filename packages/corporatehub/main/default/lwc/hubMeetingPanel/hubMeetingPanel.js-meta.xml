@@ -3,7 +3,7 @@
   <apiVersion>67.0</apiVersion>
   <description>
     The Meeting panel: Invite Board, attendance and quorum, packet reads, minutes approval,
-    motions and voting, carried action items and the availability poll.
+    motions and voting, and carried action items.
   </description>
   <isExposed>true</isExposed>
   <masterLabel>Board Meeting Panel</masterLabel>

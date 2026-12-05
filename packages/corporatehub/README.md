@@ -8,7 +8,7 @@ policy acknowledgments, a compliance calendar with the history of each completed
 agreements with renewal and notice dates, and templates shipped as data. Board governance:
 boards and committees,
 seats and terms, meetings with attendance, quorum, minutes, motions and votes, disclosures,
-action items and an availability poll; members act through the board portal
+and action items; members act through the board portal
 template. The GDPR set: a record of processing activities, data subject
 requests linked to Core's erasure, DPIA review dates and a personal data breach log.
 

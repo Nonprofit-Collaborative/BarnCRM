@@ -22,7 +22,7 @@ organization in good standing:
   deadline, plus GDPR starter templates.
 - **Board governance**: boards and committees with seats and terms, meetings
   with attendance, quorum, packets, minutes approval, motions and votes, carried action items, an
-  availability poll, yearly conflict-of-interest disclosures and a board
+  yearly conflict-of-interest disclosures and a board
   dashboard. Members take part through the board portal template.
 
 The owner of each obligation, agreement and document gets a bell notification before it is due.
@@ -296,10 +296,6 @@ On the **Meeting** panel:
   A meeting with no attendance recorded has not reached quorum, so closing voting on it
   always warns and ticks **Closed Without Quorum**: record attendance before closing. A vote
   cannot change once voting closes, except by an admin recording a vote taken by voice.
-- **Availability Poll**: before the time is fixed, leave Start blank, fill in up to three Poll
-  Times and use **Send Poll** (it invites the board first if needed). Members answer Yes, If
-  Needed or No for each time in the portal; **Choose This Time** sets the start and closes the
-  poll.
 
 ### Disclosures
 

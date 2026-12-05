@@ -329,41 +329,6 @@
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
-    <editable>true</editable>
-    <field>Board_Meeting__c.Poll_Open__c</field>
-    <readable>true</readable>
-  </fieldPermissions>
-  <fieldPermissions>
-    <editable>true</editable>
-    <field>Board_Meeting__c.Poll_Time_1__c</field>
-    <readable>true</readable>
-  </fieldPermissions>
-  <fieldPermissions>
-    <editable>true</editable>
-    <field>Board_Meeting__c.Poll_Time_2__c</field>
-    <readable>true</readable>
-  </fieldPermissions>
-  <fieldPermissions>
-    <editable>true</editable>
-    <field>Board_Meeting__c.Poll_Time_3__c</field>
-    <readable>true</readable>
-  </fieldPermissions>
-  <fieldPermissions>
-    <editable>false</editable>
-    <field>Board_Meeting__c.Poll_Yes_1__c</field>
-    <readable>true</readable>
-  </fieldPermissions>
-  <fieldPermissions>
-    <editable>false</editable>
-    <field>Board_Meeting__c.Poll_Yes_2__c</field>
-    <readable>true</readable>
-  </fieldPermissions>
-  <fieldPermissions>
-    <editable>false</editable>
-    <field>Board_Meeting__c.Poll_Yes_3__c</field>
-    <readable>true</readable>
-  </fieldPermissions>
-  <fieldPermissions>
     <editable>false</editable>
     <field>Board_Meeting__c.Present_Count__c</field>
     <readable>true</readable>
@@ -386,21 +351,6 @@
   <fieldPermissions>
     <editable>false</editable>
     <field>Board_Meeting__c.Voting_Count__c</field>
-    <readable>true</readable>
-  </fieldPermissions>
-  <fieldPermissions>
-    <editable>true</editable>
-    <field>Meeting_Attendee__c.Available_1__c</field>
-    <readable>true</readable>
-  </fieldPermissions>
-  <fieldPermissions>
-    <editable>true</editable>
-    <field>Meeting_Attendee__c.Available_2__c</field>
-    <readable>true</readable>
-  </fieldPermissions>
-  <fieldPermissions>
-    <editable>true</editable>
-    <field>Meeting_Attendee__c.Available_3__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
@@ -431,11 +381,6 @@
   <fieldPermissions>
     <editable>true</editable>
     <field>Meeting_Attendee__c.Person__c</field>
-    <readable>true</readable>
-  </fieldPermissions>
-  <fieldPermissions>
-    <editable>false</editable>
-    <field>Meeting_Attendee__c.Poll_Open__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>

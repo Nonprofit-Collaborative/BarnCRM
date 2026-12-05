@@ -116,35 +116,6 @@
             </template>
           </ul>
         </template>
-
-        <template lwc:if={hasPoll}>
-          <h3 class="slds-text-heading_small slds-var-m-vertical_x-small">{labels.poll}</h3>
-          <ul class="slds-has-dividers_bottom-space slds-var-m-bottom_small" data-id="poll">
-            <template for:each={pollTimes} for:item="slot">
-              <li key={slot.id} class="slds-item slds-grid slds-grid_vertical-align-center">
-                <div class="slds-col">
-                  {slot.name}
-                  <div class="slds-text-color_weak">{slot.answer}</div>
-                </div>
-                <lightning-button
-                  data-row-id={slot.id}
-                  data-id="choose"
-                  label={labels.choose}
-                  disabled={isWorking}
-                  onclick={handleChoose}
-                ></lightning-button>
-              </li>
-            </template>
-          </ul>
-          <template lwc:if={canSendPoll}>
-            <lightning-button
-              data-id="send-poll"
-              label={labels.sendPoll}
-              disabled={isWorking}
-              onclick={handleSendPoll}
-            ></lightning-button>
-          </template>
-        </template>
       </div>
     </lightning-card>
   </template>

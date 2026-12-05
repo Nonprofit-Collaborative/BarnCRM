@@ -1,8 +1,7 @@
 /**
  * Maria runs the board of directors: three current seats and one ended, a meeting with the
  * board invited and quorum counted, minutes submitted and approved, a motion voted and closed,
- * an availability poll, an action item carried to the next meeting and the
- * annual conflict-of-interest disclosure.
+ * an action item carried to the next meeting and the annual conflict-of-interest disclosure.
  */
 @IsTest(testFor='ApexClass:HubBoard, ApexClass:HubBoardController')
 private class HubBoardTest {
@@ -204,39 +203,11 @@ private class HubBoardTest {
 	}
 
 	@IsTest
-	static void thePollChoosesATimeAndItemsCarryForward() {
+	static void itemsCarryForwardToTheNextMeeting() {
 		System.runAs(maria()) {
 			Board__c board = board();
 			Board_Meeting__c first = meeting(board.Id, -30);
-			Board_Meeting__c next = meeting(board.Id, null);
-			try {
-				HubBoardController.sendPoll(next.Id);
-				Assert.fail('A poll needs a time');
-			} catch (AuraHandledException expected) {
-				Assert.isNotNull(expected.getMessage(), 'Told why');
-			}
-			Datetime chosen = Datetime.now().addDays(14);
-			update as user new Board_Meeting__c(
-				Id = next.Id,
-				Poll_Time_1__c = chosen.addDays(-1),
-				Poll_Time_2__c = chosen
-			);
-			HubBoardController.sendPoll(next.Id);
-			Assert.isTrue(HubBoard.meeting(next.Id).Poll_Open__c, 'Open');
-			Assert.areEqual(
-				3,
-				[
-					SELECT COUNT()
-					FROM Meeting_Attendee__c
-					WHERE Meeting__c = :next.Id
-					WITH USER_MODE
-				],
-				'The board was invited for the poll'
-			);
-			HubBoardController.chooseTime(next.Id, 2);
-			Board_Meeting__c fixed = HubBoard.meeting(next.Id);
-			Assert.areEqual(chosen, fixed.Start__c, 'The second time');
-			Assert.isFalse(fixed.Poll_Open__c, 'Closed');
+			Board_Meeting__c next = meeting(board.Id, 14);
 
 			insert as user new Meeting_Action_Item__c(
 				Board__c = board.Id,
@@ -253,7 +224,6 @@ private class HubBoardTest {
 			HubBoardController.MeetingView view = HubBoardController.getMeeting(next.Id);
 			Assert.areEqual(1, view.carried.size(), 'The earlier meeting\'s open item is carried');
 			Assert.areEqual('Send the audit letter', view.carried[0].name, 'By name');
-			Assert.areEqual(2, view.pollTimes.size(), 'Two poll times shown');
 		}
 	}
 
