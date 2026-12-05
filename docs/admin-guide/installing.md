@@ -28,19 +28,15 @@ stop mattering once BarnCRM is on AppExchange.
 
 | Package | Apex code (characters) | Custom labels | Custom objects and settings |
 |---|---|---|---|
-| Core | 2,336,034 | 2,354 | 22 |
-| Rollup Builder | 456,862 | 380 | 4 |
-| Nonprofit: Fundraising (with its gift mirrors and Nonprofit Cloud kits) | 935,586 | 699 | 27 |
-| Nonprofit: Volunteers | 202,668 | 151 | 11 |
-| Nonprofit: Programs | 181,195 | 203 | 12 |
-| Nonprofit: Logic Models | 58,027 | 106 | 5 |
-| Nonprofit: Grants | 116,136 | 100 | 7 |
-| **Every package** | **4,324,007** | **4,122** | **89** |
+| Core | 1,886,210 | 1,253 | 35 |
+| Rollup Builder | 366,890 | 166 | 2 |
+| Nonprofit (Fundraising, Volunteers, Programs, Logic Models, Grants and Scholarships) | 1,361,961 | 727 | 67 |
+| **These three** | **3,615,061** | **2,146** | **104** |
 | **Org limit** | 6,000,000 (can be raised) | 5,000 | 200 Enterprise, 2,000 Unlimited, 400 Developer |
 
-The Nonprofit rows are the areas of one package, BarnCRM Nonprofit, which installs them together.
-Measured 2026-11-04; the Fundraising row 2026-11-14. The install pre-check below measures the release you are installing,
-against your org.
+BarnCRM Nonprofit is one package and installs every area in it together. Apex is counted as the
+org counts it (comments and tests left out). Measured 2026-12-05. The install pre-check below
+measures the release you are installing, against your org.
 
 **BarnCRM Admin and Data Management** is optional and needs Core only: the Org Optimizer page
 and every section on it (Data Quality, Field Utilization, Access Explorer and the rest), the
