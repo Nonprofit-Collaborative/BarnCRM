@@ -137,28 +137,3 @@ export function signInPageHtml(heading, subheading, rows, columns, blankRows) {
     `<h1>${escapeHtml(heading)}</h1><p class="meta">${escapeHtml(subheading)}</p><table><thead>${head}</thead><tbody>${lines}${blanks}</tbody></table>`
   );
 }
-
-/**
- * Session rating codes: one half page per session with its name, time and room, a call to
- * rate and the QR code of its rating link. `sessions` is a list of { name, whenText, room, qr }.
- */
-export function ratingCodesPageHtml(title, prompt, sessions) {
-  const style = `
-    .code { height: 4.8in; display: flex; flex-direction: column; align-items: center; justify-content: center;
-      text-align: center; border-bottom: 1px dashed #999; page-break-inside: avoid; break-inside: avoid; }
-    .code h2 { font-size: 22pt; margin: 0 0 6pt; overflow-wrap: anywhere; }
-    .code p { font-size: 13pt; margin: 0 0 6pt; }
-    .code img { width: 2.4in; height: auto; margin-top: 8pt; }
-  `;
-  const pages = (sessions || [])
-    .map(
-      (session) =>
-        `<div class="code"><h2>${escapeHtml(session.name)}</h2><p>${escapeHtml(
-          [session.whenText, session.room].filter(Boolean).join(', ')
-        )}</p><p><strong>${escapeHtml(prompt)}</strong></p>${
-          session.qr ? `<img src="${escapeHtml(session.qr)}" alt="">` : ''
-        }</div>`
-    )
-    .join('');
-  return pageHtml(title, style, pages);
-}

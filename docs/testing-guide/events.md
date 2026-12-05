@@ -1,9 +1,7 @@
 # Event Management
 
 Scripts for events and the Events page and
-their sample data. The attendee app and sponsor lead scanning are tested in
-[Portal Builder](portal-builder.md), T-PB-13 and T-PB-14.
-Setup detail:
+their sample data. Setup detail:
 [Event Management](../admin-guide/events.md).
 
 Before you start: an org from [Before you test](before-you-test.md), with Core and Event
@@ -258,30 +256,6 @@ later, with no ticket types, tracks or sessions.
 
 **Cleanup:** delete the test events.
 
-## T-EV-13: Appointments
-
-**Purpose:** confirm adding slots for a host, booking, the no-double-booking rule and status
-changes.
-**Prerequisites:** staff, an event that starts tomorrow at 08:00 and ends at 18:00, and people
-`Priya Rao` (host), `Sam Lee` (a second host) and `Omar Hill`.
-**Smoke:** yes
-
-| Step | Action | Expected result |
-|---|---|---|
-| 1 | Open the event, click **Appointments**. | An empty state and the **Add Slots for a Host** form. **Add Slots** is disabled. |
-| 2 | Pick `Priya Rao` as **Host**, set **Day** to the event's day, **From** 09:00, **To** 10:00, **Minutes per Slot** 20, **Location** `Table 4`. | The line says it adds 3 slots of 20 minutes; **Add Slots** is enabled. |
-| 3 | Click **Add Slots**. | A group `Priya Rao` with 3 **Open** slots at 9:00, 9:20 and 9:40; the heading says 3 open, 0 booked. |
-| 4 | Add the same window for Priya again. | The line says 3 slots overlap and are left out; **Add Slots** stays disabled. |
-| 5 | Set **To** to 18:30 (past the event's end). | A warning that some slots fall outside the event's dates. Set it back to 10:00. |
-| 6 | Row menu of the 9:00 slot, **Book a Person**, pick `Omar Hill`. | The slot is **Booked** with Omar Hill; the heading says 2 open, 1 booked. |
-| 7 | Add a 9:00 to 9:20 slot for `Sam Lee`. Book `Omar Hill` into it. | Refused: that person is already booked at the same time with another host. |
-| 8 | Row menu of Omar's slot: **Mark No-Show**, then **Release the Slot**. | **No-Show**, then **Open** with no person. |
-| 9 | Row menu of an open slot: **Cancel Slot**, then **Reopen Slot**. | **Cancelled**, then **Open**. |
-| 10 | Row menu **Edit** on a slot: set End before Start. | Refused: End must be after Start. |
-| 11 | As read-only, open **Appointments**. | The slots show; no **Add Slots** form and no **Book a Person**. |
-
-**Cleanup:** delete the test event.
-
 ## T-EV-14: Event Volunteers
 
 **Purpose:** confirm event volunteer jobs and shifts are kept in Volunteers through Core, and that
@@ -345,7 +319,7 @@ registration.
 | 3 | Open the conference, **Check-In**. | Four attendees are **Attended**, three still **Registered**. |
 | 4 | **Agenda**, **Speakers**, **Applications**, **Sponsors**. | Eight sessions in three tracks, three speakers, one In Review application `Small Teams, Big Data` with two scores (average `4.5`), three sponsors at three levels with deliverables. |
 | 5 | **Tickets**. | General, Student and Volunteer, and the code `EARLYBIRD`. |
-| 5a | **Seating**, **Appointments**, then the **Budget** panel on **Details**; then open **Venues**. | Dinner Table 1 and 2 with five guests seated; one booked and one open appointment; four expenses and two funding lines; **Riverside Meeting Hall** with four rooms. On **Agenda**, the Opening Keynote is in Main Hall with two ratings. |
+| 5a | **Seating**, then the **Budget** panel on **Details**; then open **Venues**. | Dinner Table 1 and 2 with five guests seated; four expenses and two funding lines; **Riverside Meeting Hall** with four rooms. On **Agenda**, the Opening Keynote is in Main Hall. |
 | 6 | **Remove Sample Data**. | Both sample events and every registration under them are gone, and so is **Riverside Meeting Hall**; your own event and its registration stay. |
 
 **Cleanup:** None.
@@ -542,27 +516,6 @@ scoring matrix and compare on the Applications tab.
 
 **Cleanup:** delete Jordan's registration.
 
-## T-EV-25: Session Ratings
-
-**Purpose:** confirm a session's QR code opens the rating form and ratings average on the session
-and speaker.
-**Prerequisites:** admin; BarnCRM Forms with an active Site; a published public form with a
-`rating` number question and a `comment` text question; an event with Confirmed sessions `Talk A`
-and `Talk B` and a speaker on Talk A.
-**Smoke:** no
-
-| Step | Action | Expected result |
-|---|---|---|
-| 1 | On the **Agenda** tab, **Session Ratings**, choose the form and save. | Saved. |
-| 2 | **Print Rating Codes**. | A print window with Talk A and Talk B, each with title, time, room and a QR code. |
-| 3 | Scan Talk A's code with a phone (or open its link in a private window), rate `5` with a comment, send; rate again `3`. Process the submissions. | Talk A's card shows `Rated 4.0 (2)`. Two Session Ratings on Talk A with no person. |
-| 4 | Open the **Speakers** tab. | Talk A's speaker shows `Average rating 4.0 from 2`. |
-| 5 | Send the form from Talk B's link with no rating; process it. | No rating is added to Talk B. |
-| 6 | In an org without Forms, open the Agenda tab. | No Session Ratings button and no rating codes. |
-| 7 | With more than 200 Confirmed sessions on one event, open **Session Ratings**. | A notice says only the first 200 confirmed sessions have codes. |
-
-**Cleanup:** delete the ratings and clear the event's rating form.
-
 ## T-EV-26: Venues and Rooms
 
 **Purpose:** confirm a venue and room fill the event and session.
@@ -611,19 +564,6 @@ room or capacity.
 | 6 | Read the line that shows the registrations' payments. | It reads `Paid online: 100`. |
 
 **Cleanup:** remove the lines.
-
-## T-EV-29: Sponsor Lead Export
-
-**Purpose:** confirm staff download a sponsor's leads.
-**Prerequisites:** T-PB-14 done, so the sponsor has a Shared and a Not Shared scan.
-**Smoke:** no
-
-| Step | Action | Expected result |
-|---|---|---|
-| 1 | On **Sponsors**, the sponsor's menu, **Download Leads**. | A CSV with one row: name, email, title, company, interest, notes and scan time of the Shared scan; no Not Shared row. |
-| 2 | Do the same for a sponsor with no leads. | A message that there are no leads to download; no file. |
-
-**Cleanup:** none.
 
 ## T-EV-30: Events Home Figures and First Run
 

@@ -42,7 +42,6 @@ engagementMeter
 errorDigestJob
 eventAgenda
 eventApplications
-eventAppointments
 eventBadges
 eventBudget
 eventCalendar
@@ -52,7 +51,6 @@ eventRecordModal
 eventRegistrations
 eventRepeatModal
 eventSeating
-eventSessionRatings
 eventSpeakers
 eventSponsors
 eventSurvey

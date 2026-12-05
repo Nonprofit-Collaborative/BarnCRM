@@ -66,7 +66,7 @@ Every BarnCRM module is in Beta right now: a **Beta** badge beside a module's na
 
 ### Event Management
 
-- [Events](events.md): finding, creating and repeating events, setting up tickets, building the agenda, reading the event dashboard, offering appointments, planning volunteers, adding speakers, managing sponsors, reviewing speaker applications, registering people and their reminder and follow-up emails, and checking people in.
+- [Events](events.md): finding, creating and repeating events, setting up tickets, building the agenda, reading the event dashboard, planning volunteers, adding speakers, managing sponsors, reviewing speaker applications, registering people and their reminder and follow-up emails, and checking people in.
 
 ### Portal Builder
 

@@ -10,8 +10,6 @@ import donor from '../templates/donor.json';
 import board from '../templates/board.json';
 import applicant from '../templates/applicant.json';
 import member from '../templates/member.json';
-import attendee from '../templates/attendee.json';
-import sponsor from '../templates/sponsor.json';
 import service from '../templates/service.json';
 import partner from '../templates/partner.json';
 import partnerFunders from '../templates/partner-funders.json';
@@ -61,11 +59,7 @@ const FOLDERS = {
 };
 const ACTION_CLASSES = {
   Volunteers: 'volunteers/main/default/classes/VolunteersPortalExtension.cls',
-  // Events hands the attendee app's actions to EventAttendeeApp, which names them.
-  Events: [
-    'events/main/default/classes/EventsPortalExtension.cls',
-    'events/main/default/classes/EventAttendeeApp.cls'
-  ],
+  Events: 'events/main/default/classes/EventsPortalExtension.cls',
   CorporateHub: 'corporatehub/main/default/classes/CorporateHubPortalExtension.cls',
   Scholarships: 'scholarships/main/default/classes/ScholarshipsPortalExtension.cls',
   Memberships: 'memberships/main/default/classes/MembershipsPortalExtension.cls',
@@ -103,8 +97,6 @@ function cases() {
     ['board', board],
     ['applicant', applicant],
     ['member', member],
-    ['attendee', attendee],
-    ['sponsor', sponsor],
     ['service', service],
     ['partner', partner],
     ['partner-funders', partnerFunders],
@@ -123,8 +115,6 @@ describe('shipped portal templates', () => {
     ['board', board],
     ['applicant', applicant],
     ['member', member],
-    ['attendee', attendee],
-    ['sponsor', sponsor],
     ['service', service],
     ['partner', partner],
     ['partner-funders', partnerFunders],
@@ -242,7 +232,7 @@ describe('shipped portal templates', () => {
   });
 
   it('every module action a template names is offered by its module class', () => {
-    [volunteer, speaker, board, applicant, member, donor, attendee, sponsor].forEach((template) => {
+    [volunteer, speaker, board, applicant, member, donor].forEach((template) => {
       const source = []
         .concat(ACTION_CLASSES[template.requiresModules[0]])
         .map((file) => fs.readFileSync(path.join(PACKAGES, file), 'utf8'))
@@ -322,24 +312,7 @@ describe('shipped portal templates', () => {
     }
   );
 
-  it('the attendee app lists only opted-in attendees, without email, phone or address', () => {
-    const list = attendee.pages.find((page) => page.key === 'attendees');
-    expect(list.where).toContainEqual({
-      field: 'Networking_Opt_In__c',
-      op: 'equals',
-      value: 'true'
-    });
-    const fields = list.fields.map((f) => f.field).join(' ');
-    expect(fields).not.toMatch(/Email|Phone|Address|Contact|Networking_Contact__c/);
-    attendee.pages
-      .filter((page) => page.kind === 'catalog')
-      .forEach((page) => expect(page.personScope).toBeDefined());
-  });
-
-  it('sponsors scan badge codes, and partners never see referral notes', () => {
-    const leads = sponsor.pages.find((page) => page.key === 'leads');
-    expect(leads.fields.find((f) => f.field === 'Badge_Code__c').scan).toBe(true);
-    expect(leads.personField).toBe('Scanned_By__c');
+  it('partners never see referral notes', () => {
     [partner, partnerFunders, service].forEach((template) =>
       expect(JSON.stringify(template)).not.toMatch(/Notes__c|Case_Note__c/)
     );

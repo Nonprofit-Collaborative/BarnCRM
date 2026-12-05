@@ -22,7 +22,6 @@ EventCalendarController # not yet
 EventCheckInController # not yet
 EventProposalReview # not yet
 EventSeatingController # not yet
-EventSessionRatings # not yet
 EventSpeakersController # not yet
 EventSponsorsController # not yet
 EventVolunteersController # not yet

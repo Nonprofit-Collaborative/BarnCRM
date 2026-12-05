@@ -209,8 +209,8 @@ A template is JSON in the portal's Template field. The sample in
 ### Installable App
 
 Add `app="yes"` to the shortcode, and optionally a `name`, to let people save the portal to their
-phone's home screen as an app (a progressive web app): `[barncrm_portal key="attendees" app="yes"
-name="Spring Summit"]`. The plugin then serves the app's manifest and a small service worker from
+phone's home screen as an app (a progressive web app): `[barncrm_portal key="volunteers" app="yes"
+name="Volunteer Portal"]`. The plugin then serves the app's manifest and a small service worker from
 your site. The home screen icon is the site's **Site Icon** (Appearance, Customize, Site Identity;
 use a square image of at least 512 pixels), else a plain BarnCRM icon. The worker keeps only the
 plugin's own files for offline use, never a person's data. No app store and nothing to pay. Use
@@ -235,16 +235,9 @@ marked `edit` can be changed. The portal's API user needs no access to any of th
 | Board Portal | `board.json`, Corporate Hub | My Meetings (I Have Read the Packet), Minutes (Approve Minutes), My Votes (Vote For, Vote Against, Abstain), Disclosures and Policies (edit, I Have Read and Acknowledge), Board Self-Assessment (edit), Meeting Availability (edit), My Board Seats, My Details |
 | Applicant Portal | `applicant.json`, Scholarships | Open Cycles (Apply), My Applications (Withdraw), My Awards (Accept Award), My Reports and Conditions, My Details |
 | Member Portal | `member.json`, Memberships | My Membership (Pay Dues), My Directory Listing (edit: show me to other members, where I am, about me), Member Directory (searchable) |
-| Attendee App | `attendee.json`, Event Management | My Events (networking choices), Agenda (Add to My Agenda), My Agenda (Add to Calendar, rate, Remove), Attendees (searchable, Connect), Connections (Accept, Decline, Send Message), Messages (Reply), Sent, Announcements, Sponsors, Event Info, My Details |
-| Sponsor Portal | `sponsor.json`, Event Management | My Sponsorships, My Leads (Scan to add, notes and interest, Download CSV), My Details |
 | Service Portal | `service.json`, Programs | My Programs, My Services, Upcoming Sessions, My Goals, My Referrals, My Details |
 | Requests | `requests.json`, Project Management | My Requests (send a request, reply, satisfaction), Updates (comments your staff shared). See [Requests and Issues](projects-requests.md) |
 | Partner Portal | `partner.json`, Programs; `partner-funders.json`, Programs and Grants | Shared Referrals, My Organizations, My Details; with Grants also My Grants and Grant Reports |
-
-**Attendee and Sponsor.** See [Event Management, Attendee App](events.md#attendee-app): the
-attendee list, connections, messages and agenda, and how sponsor lead scanning works. Every page
-beyond the person's own rows shows only events they are registered for (a `personScope` through
-their attendee rows, not Cancelled).
 
 **Service.** For people your programs serve. My Programs lists their enrollments that are not
 Withdrawn, My Services the services delivered to them, Upcoming Sessions the sessions of the

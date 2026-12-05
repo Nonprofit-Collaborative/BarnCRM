@@ -228,8 +228,7 @@ Fresh links go out without any work on your part: every shift reminder and follo
 carries a new link, Scholarships' nightly run renews each kept link on a Draft application or an
 open requirement once it is a week old, and its report reminders carry a new one. A survey link
 copied from an attendee record, or forwarded, stops working after the days set. Links for
-everyone, such as an event's page or a session rating link, carry no personal code and do not
-expire.
+everyone, such as an event's page, carry no personal code and do not expire.
 
 ### Files and Save for Later
 

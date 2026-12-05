@@ -124,7 +124,6 @@ public with sharing class ModuleManagerService {
 			'Event__c',
 			'Event_Attendee__c',
 			'Event_Registration__c',
-			'Event_Appointment__c',
 			'Event_Session__c',
 			'Event_Speaker__c',
 			'Event_Sponsor__c',
@@ -142,13 +141,7 @@ public with sharing class ModuleManagerService {
 			'Event_Venue__c',
 			'Event_Room__c',
 			'Event_Expense__c',
-			'Event_Funding__c',
-			'Sponsor_Lead__c',
-			'Event_Announcement__c',
-			'Agenda_Item__c',
-			'Attendee_Connection__c',
-			'Attendee_Message__c',
-			'Session_Rating__c'
+			'Event_Funding__c'
 		},
 		'Portal' => new List<String>{ 'Portal__c', 'Portal_Access__c', 'Portal_Session__c' },
 		'Connector' => new List<String>{ 'Connector_Recipe__c', 'Connector_Run__c', 'Connector_Connection__c' },
