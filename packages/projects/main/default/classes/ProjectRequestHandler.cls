@@ -2,35 +2,19 @@
  * The request rules (registry rows `Project_Request_Rules` on Request and
  * `Project_Request_Comment_Notices` on Request Comment, both Always Runs).
  *
- * Before save: the channel, the external switch, the due date from the priority, the
- * requesting organization from the requester, Resolved Date, and a portal save that keeps the
- * request's own fields as they were. After save: a requester's reply becomes a shared comment,
- * owners get a bell notice, requesters an email. Notices and emails never fail a save.
+ * Before save: the due date from the priority, the requesting organization from the requester,
+ * and Resolved Date. After save: owners get a bell notice when a request is assigned to them,
+ * requesters an email. Notices and emails never fail a save.
  */
 @NamespaceAccessible
 public with sharing class ProjectRequestHandler extends TriggerHandler {
-	public static final String STAFF = 'Staff';
-	public static final String PORTAL = 'Portal';
-	public static final String PARTNER = 'Partner Organization';
 	public static final String IN_PROGRESS = 'In Progress';
 	public static final String RESOLVED = 'Resolved';
 	private static final Set<String> FINISHED = new Set<String>{ RESOLVED, 'Closed' };
-	private static final Set<String> REOPENED_BY_REPLY = new Set<String>{ 'Waiting on Requester', RESOLVED };
-	/** The fields a requester sets once, when sending; a portal save keeps them as they were. */
-	private static final List<String> SENT_FIELDS = new List<String>{
-		'Subject__c',
-		'Description__c',
-		'Type__c',
-		'Category__c',
-		'Priority__c'
-	};
 	/** Bell notices kept to this many a transaction, so a bulk load cannot flood the bell. */
 	private static final Integer NOTICE_CAP = 50;
 	private static final String NOTICE_TYPE = 'Projects_Request';
 	private static final String CONTEXT = 'ProjectRequestHandler';
-
-	/** Replies taken off requests before save, written as comments after it. */
-	private static Map<Id, String> replies = new Map<Id, String>();
 
 	/** Every notice title and email subject handed on this transaction, for the tests. */
 	@TestVisible
@@ -45,28 +29,13 @@ public with sharing class ProjectRequestHandler extends TriggerHandler {
 		if (isComment()) {
 			return;
 		}
-		Boolean canCreate = Schema.SObjectType.Project_Request__c.isCreateable();
 		// New requests need Track requests and issues; saved ones can still be worked.
 		Boolean turnedOn = ProjectsSettings.requestsEnabled();
 		List<Project_Request__c> needAccount = new List<Project_Request__c>();
-		Id me = UserInfo.getUserId();
 		for (Project_Request__c row : (List<Project_Request__c>) newRecords()) {
 			if (!turnedOn) {
 				row.addError(BarnHelp.text('Projects', 'Projects_Requests_TurnedOff'));
 				continue;
-			}
-			if (row.Channel__c == null) {
-				row.Channel__c = canCreate ? STAFF : PORTAL;
-			}
-			if (row.Channel__c != STAFF) {
-				if (!ProjectsSettings.requestsExternalEnabled()) {
-					row.addError(BarnHelp.text('Projects', 'Projects_Requests_ExternalOff'));
-				}
-				// A request from outside is never left with the integration user that saved it.
-				if (row.OwnerId == null || row.OwnerId == me) {
-					Id queue = ProjectRequestsQueue.find();
-					row.OwnerId = queue == null ? row.OwnerId : queue;
-				}
 			}
 			if (row.Due_Date__c == null) {
 				row.Due_Date__c = addWeekdays(Date.today(), ProjectsSettings.requestDueDays(row.Priority__c));
@@ -74,7 +43,6 @@ public with sharing class ProjectRequestHandler extends TriggerHandler {
 			if (row.Account__c == null && row.Requester__c != null) {
 				needAccount.add(row);
 			}
-			row.Reply__c = null;
 			stampResolved(row, null);
 		}
 		if (!needAccount.isEmpty()) {
@@ -86,23 +54,9 @@ public with sharing class ProjectRequestHandler extends TriggerHandler {
 		if (isComment()) {
 			return;
 		}
-		Boolean canEdit = Schema.SObjectType.Project_Request__c.isUpdateable();
 		Map<Id, SObject> before = oldRecordsById();
 		for (Project_Request__c row : (List<Project_Request__c>) newRecords()) {
-			Project_Request__c old = (Project_Request__c) before.get(row.Id);
-			if (!canEdit) {
-				for (String field : SENT_FIELDS) {
-					row.put(field, old.get(field));
-				}
-			}
-			if (String.isNotBlank(row.Reply__c)) {
-				replies.put(row.Id, row.Reply__c);
-				row.Reply__c = null;
-				if (REOPENED_BY_REPLY.contains(row.Status__c)) {
-					row.Status__c = IN_PROGRESS;
-				}
-			}
-			stampResolved(row, old);
+			stampResolved(row, (Project_Request__c) before.get(row.Id));
 		}
 	}
 
@@ -113,9 +67,7 @@ public with sharing class ProjectRequestHandler extends TriggerHandler {
 		}
 		Map<Id, String> titles = new Map<Id, String>();
 		for (Project_Request__c row : (List<Project_Request__c>) newRecords()) {
-			if (row.Channel__c != STAFF) {
-				titles.put(row.Id, BarnHelp.text('Projects', 'Projects_Requests_Notice_Arrived', named(row)));
-			} else if (isOthersUser(row.OwnerId)) {
+			if (isOthersUser(row.OwnerId)) {
 				titles.put(row.Id, BarnHelp.text('Projects', 'Projects_Requests_Notice_Assigned', named(row)));
 			}
 		}
@@ -128,30 +80,15 @@ public with sharing class ProjectRequestHandler extends TriggerHandler {
 		}
 		Map<Id, SObject> before = oldRecordsById();
 		Map<Id, String> titles = new Map<Id, String>();
-		List<Project_Request_Comment__c> fromRequesters = new List<Project_Request_Comment__c>();
 		Set<Id> nowResolved = new Set<Id>();
 		for (Project_Request__c row : (List<Project_Request__c>) newRecords()) {
 			Project_Request__c old = (Project_Request__c) before.get(row.Id);
-			String reply = replies.remove(row.Id);
-			if (reply != null) {
-				fromRequesters.add(
-					new Project_Request_Comment__c(
-						Request__c = row.Id,
-						Body__c = reply,
-						Shared__c = true,
-						From_Requester__c = true
-					)
-				);
-				titles.put(row.Id, BarnHelp.text('Projects', 'Projects_Requests_Notice_Reply', named(row)));
-			} else if (row.OwnerId != old.OwnerId && isOthersUser(row.OwnerId)) {
+			if (row.OwnerId != old.OwnerId && isOthersUser(row.OwnerId)) {
 				titles.put(row.Id, BarnHelp.text('Projects', 'Projects_Requests_Notice_Assigned', named(row)));
 			}
 			if (row.Status__c == RESOLVED && old.Status__c != RESOLVED) {
 				nowResolved.add(row.Id);
 			}
-		}
-		if (!fromRequesters.isEmpty()) {
-			new Elevated().insertComments(fromRequesters);
 		}
 		notifyOwners(titles, (List<Project_Request__c>) newRecords());
 		if (!nowResolved.isEmpty()) {
@@ -242,7 +179,7 @@ public with sharing class ProjectRequestHandler extends TriggerHandler {
 	private static void emailSharedComments(List<Project_Request_Comment__c> comments) {
 		Map<Id, String> bodies = new Map<Id, String>();
 		for (Project_Request_Comment__c comment : comments) {
-			if (comment.Shared__c && !comment.From_Requester__c) {
+			if (comment.Shared__c) {
 				bodies.put(comment.Request__c, comment.Body__c);
 			}
 		}
@@ -282,9 +219,8 @@ public with sharing class ProjectRequestHandler extends TriggerHandler {
 	}
 
 	/**
-	 * The reads and writes a portal save needs: the portal's integration user has no access to
-	 * Contact or comments of its own, so these run in system mode, only for
-	 * the requests being saved.
+	 * The reads a save needs when the saving user cannot read Contact or the queue's members
+	 * themselves: system mode, only for the requests being saved.
 	 */
 	private without sharing class Elevated {
 		void fillAccounts(List<Project_Request__c> rows) {
@@ -321,10 +257,6 @@ public with sharing class ProjectRequestHandler extends TriggerHandler {
 				}
 			}
 			return members;
-		}
-
-		void insertComments(List<Project_Request_Comment__c> comments) {
-			insert as system comments;
 		}
 
 		List<Project_Request__c> withRequesters(Set<Id> requestIds) {

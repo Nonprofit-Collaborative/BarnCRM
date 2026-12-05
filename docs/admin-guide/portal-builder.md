@@ -2,7 +2,7 @@
 
 ## What It Does
 
-BarnCRM Portal Builder lets people outside your staff, such as volunteers, speakers or donors,
+BarnCRM Portal Builder lets people outside your staff, such as volunteers, members or donors,
 sign in to a portal and see or update their own records, without a Salesforce license each. The
 portal runs off Salesforce, for example on your WordPress site, and reaches Salesforce through
 **one integration user**. Inside Salesforce, the Portal Builder module checks every request:
@@ -186,7 +186,7 @@ A template is JSON in the portal's Template field. The sample in
   portal is unavailable.
 
 - A `related` page's `personField` may be `Parent__r.Contact__c`, a parent that itself looks up
-  to the person (such as a speaker's session assignments). A page like that is read only: it
+  to the person (such as an applicant's award requirements). A page like that is read only: it
   shows records, never edits or adds them.
 - **personScope** narrows a `catalog` page to records tied to the person through another object:
   `{ "field": "Event__c", "object": "Event_Attendee__c", "personField": "Contact__c",
@@ -226,29 +226,12 @@ marked `edit` can be changed. The portal's API user needs no access to any of th
 
 | Template | File and module | Pages |
 |---|---|---|
+| My Account | `sample.json`, none | My Details (edit mobile and description), My Roles (current affiliations, edit role) |
 | Volunteer Portal | `volunteer.json`, Volunteers | Open Shifts (Sign Up), My Shifts (Cancel Sign-Up), My Hours (view and log), My Profile |
-| Speaker Portal | `speaker.json`, Event Management | Events Open for Proposals (Propose a Talk), Open Proposals (edit, Withdraw), All My Proposals, My Sessions, My Speaker Details, My Details |
 | Donor Portal | `donor.json`, Fundraising | My Fundraising, Gift History, Pledges and Recurring Gifts, Receipts, My Contact Details |
 | Board Portal | `board.json`, Corporate Hub | My Meetings (I Have Read the Packet), Minutes (Approve Minutes), My Votes (Vote For, Vote Against, Abstain), Disclosures and Policies (edit, I Have Read and Acknowledge), Board Self-Assessment (edit), Meeting Availability (edit), My Board Seats, My Details |
 | Applicant Portal | `applicant.json`, Scholarships | Open Cycles (Apply), My Applications (Withdraw), My Awards (Accept Award), My Reports and Conditions, My Details |
 | Member Portal | `member.json`, Memberships | My Membership (Pay Dues), My Directory Listing (edit: show me to other members, where I am, about me), Member Directory (searchable) |
-| Service Portal | `service.json`, Programs | My Programs, My Services, Upcoming Sessions, My Goals, My Referrals, My Details |
-| Requests | `requests.json`, Project Management | My Requests (send a request, reply, satisfaction), Updates (comments your staff shared). See [Requests and Issues](projects-requests.md) |
-| Partner Portal | `partner.json`, Programs; `partner-funders.json`, Programs and Grants | Shared Referrals, My Organizations, My Details; with Grants also My Grants and Grant Reports |
-
-**Service.** For people your programs serve. My Programs lists their enrollments that are not
-Withdrawn, My Services the services delivered to them, Upcoming Sessions the sessions of the
-cohorts they are enrolled in from today on, My Goals their goals (read only) and My Referrals
-their referrals without notes. Case notes are never shown. Read only except phone and mailing
-address. See [Programs](programs.md).
-
-**Partner.** For staff of partner organizations. A person sees the referrals whose **Partner
-Organization** is an organization they have a Current affiliation with, and only those with
-**Shared With Partner** on (off by default), without notes. My Organizations lists their current
-affiliations. `partner-funders.json` adds, where Grants is installed, My Grants (grants whose
-Funder Contact is the person) and Grant Reports (those grants' report, application and other
-document requirements once submitted). Use `partner.json` where Grants is not installed: a
-template naming a missing module's object fails whole.
 
 **Member.** Pay Dues emails the member a payment link for the membership's dues, once Payments
 is ready (see [Memberships](memberships.md)). The Member Directory lists current members who
@@ -262,14 +245,6 @@ per shift (a cancelled sign-up is reopened). Cancel Sign-Up works until the shif
 hours entry takes a date, hours and notes; it starts Submitted, or Approved when Volunteers'
 **Hours Require Approval** setting is off, as any entry does, and the person cannot edit it
 afterwards. Coordinators approve hours as usual.
-
-**Speaker.** Propose a Talk starts a Submitted proposal named for the event, one per event at a
-time; the person then writes its title and abstract on Open Proposals, and can withdraw it until
-it is Accepted or Declined. Reviewers see it on the event's Applications tab like any other. An
-event is listed while its Status is Open and it has not ended. There is no call-for-speakers
-deadline in BarnCRM, so the portal shows event and session dates only. A speaker is shown each
-session staff assign them to, including its time and room, so assign a speaker only once the
-session's time can be public.
 
 **Donor.** Read only, except phone and mailing address on My Contact Details. Email is shown but
 not editable, because it is the person's sign-in. Receipts shows the list of issued receipts

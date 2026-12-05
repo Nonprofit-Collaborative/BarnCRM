@@ -35,10 +35,6 @@
         <behavior>Edit</behavior>
         <field>Account__c</field>
       </layoutItems>
-      <layoutItems>
-        <behavior>Readonly</behavior>
-        <field>Channel__c</field>
-      </layoutItems>
     </layoutColumns>
     <layoutColumns>
       <layoutItems>
@@ -124,7 +120,6 @@
   <relatedLists>
     <fields>NAME</fields>
     <fields>Shared__c</fields>
-    <fields>From_Requester__c</fields>
     <fields>CREATED_DATE</fields>
     <relatedList>Project_Request_Comment__c.Request__c</relatedList>
   </relatedLists>

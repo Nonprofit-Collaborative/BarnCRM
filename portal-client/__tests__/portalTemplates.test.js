@@ -5,15 +5,10 @@ import fs from 'fs';
 import path from 'path';
 import { checkTemplate } from '../src/portalTemplate.js';
 import volunteer from '../templates/volunteer.json';
-import speaker from '../templates/speaker.json';
 import donor from '../templates/donor.json';
 import board from '../templates/board.json';
 import applicant from '../templates/applicant.json';
 import member from '../templates/member.json';
-import service from '../templates/service.json';
-import partner from '../templates/partner.json';
-import partnerFunders from '../templates/partner-funders.json';
-import requests from '../templates/requests.json';
 
 const PACKAGES = path.join(__dirname, '..', '..', 'packages');
 const BUILT_IN = ['Id', 'Name', 'CreatedDate'];
@@ -92,15 +87,10 @@ function cases() {
   const out = [];
   [
     ['volunteer', volunteer],
-    ['speaker', speaker],
     ['donor', donor],
     ['board', board],
     ['applicant', applicant],
-    ['member', member],
-    ['service', service],
-    ['partner', partner],
-    ['partner-funders', partnerFunders],
-    ['requests', requests]
+    ['member', member]
   ].forEach(([name, template]) => {
     template.pages.forEach((page) => out.push([name + ' ' + page.key, template, page]));
   });
@@ -110,15 +100,10 @@ function cases() {
 describe('shipped portal templates', () => {
   it.each([
     ['volunteer', volunteer],
-    ['speaker', speaker],
     ['donor', donor],
     ['board', board],
     ['applicant', applicant],
-    ['member', member],
-    ['service', service],
-    ['partner', partner],
-    ['partner-funders', partnerFunders],
-    ['requests', requests]
+    ['member', member]
   ])('%s passes the shape rules and names its module', (name, template) => {
     expect(checkTemplate(template)).toEqual([]);
     expect(template.key).toBe(name);
@@ -232,7 +217,7 @@ describe('shipped portal templates', () => {
   });
 
   it('every module action a template names is offered by its module class', () => {
-    [volunteer, speaker, board, applicant, member, donor].forEach((template) => {
+    [volunteer, board, applicant, member, donor].forEach((template) => {
       const source = []
         .concat(ACTION_CLASSES[template.requiresModules[0]])
         .map((file) => fs.readFileSync(path.join(PACKAGES, file), 'utf8'))
@@ -262,15 +247,6 @@ describe('shipped portal templates', () => {
       value: 'true'
     });
     expect(directory.fields.map((f) => f.field)).not.toContain('Contact__c');
-  });
-
-  it('the requests template shows only shared updates and never edits status or resolution', () => {
-    const [mine, updates] = requests.pages;
-    mine.fields
-      .filter((f) => f.edit)
-      .forEach((f) => expect(f.field).not.toMatch(/Status__c|Resolution__c|Due_Date__c|Owner/));
-    expect(updates.actions).toEqual([]);
-    expect(updates.where).toContainEqual({ field: 'Shared__c', op: 'equals', value: 'true' });
   });
 
   it('titles and labels are in title case', () => {
@@ -311,17 +287,4 @@ describe('shipped portal templates', () => {
       );
     }
   );
-
-  it('partners never see referral notes', () => {
-    [partner, partnerFunders, service].forEach((template) =>
-      expect(JSON.stringify(template)).not.toMatch(/Notes__c|Case_Note__c/)
-    );
-    const shared = partner.pages.find((page) => page.key === 'referrals');
-    expect(shared.where).toContainEqual({
-      field: 'Shared_With_Partner__c',
-      op: 'equals',
-      value: 'true'
-    });
-    expect(partnerFunders.pages.slice(0, 1)).toEqual(partner.pages.slice(0, 1));
-  });
 });

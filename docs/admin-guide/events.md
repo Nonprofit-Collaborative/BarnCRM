@@ -189,8 +189,7 @@ Speaker: once per session** on the **Automation** tab).
 
 The **Applications** tab is the call for speakers. Each **speaker application** is one proposal:
 a title, the **Applicant** (a Core person), an abstract and, if the applicant named one, a track.
-**Add Application** adds one; applications that come in another way (a form, later the speaker
-portal) land in the same list. Proposals are listed with the best average score first.
+**Add Application** adds one; applications that come in another way (a form) land in the same list. Proposals are listed with the best average score first.
 
 | Application field | What it is |
 |---|---|
@@ -544,8 +543,7 @@ Lightning Talk and Roundtable.
 
 Each speaker (**Speakers** tab, **Edit**) has a **Headshot Link**, **LinkedIn** and **Website**,
 and a checklist: **Agreement Signed**, **Slides Received** and **Dry Run Done**. The Speakers tab
-shows how many of the three are done for each speaker. Speakers can keep their headshot and links
-current themselves in the speaker portal (see [Portal Builder](portal-builder.md)).
+shows how many of the three are done for each speaker.
 
 ### Budget and Funding
 

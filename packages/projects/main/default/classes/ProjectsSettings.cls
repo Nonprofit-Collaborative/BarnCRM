@@ -87,11 +87,6 @@ public with sharing class ProjectsSettings {
 		return ModuleSettings.flag('Projects_Requests_Enabled');
 	}
 
-	/** Requests from the portal and request connections; needs requests on. */
-	public static Boolean requestsExternalEnabled() {
-		return requestsEnabled() && ModuleSettings.flag('Projects_Requests_External_Enabled');
-	}
-
 	/** Weekdays from a request's creation to its due date, by its priority. */
 	public static Integer requestDueDays(String priority) {
 		switch on priority {

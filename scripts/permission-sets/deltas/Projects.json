@@ -15,8 +15,7 @@
       },
       "tabSettings": {
         "Project_Invoice__c": {"visibility": "Visible"},
-        "Project_Rate__c": {"visibility": "Visible"},
-        "Request_Connection__c": {"visibility": "Visible"}
+        "Project_Rate__c": {"visibility": "Visible"}
       }
     },
     "set": {
@@ -47,10 +46,6 @@
         "Project_Revenue__c.Recognized_Amount__c": {"editable": "true"},
         "Project_Task__c.Invoice_Line__c": {"editable": "true"},
         "Project__c.Sample_Data__c": {"editable": "true"},
-        "Request_Connection__c.Account__c": {"editable": "true"},
-        "Request_Connection__c.Active__c": {"editable": "true"},
-        "Request_Connection__c.Hourly_Limit__c": {"editable": "true"},
-        "Request_Connection__c.Integration_User__c": {"editable": "true"},
         "Time_Entry__c.Bill_Rate__c": {"editable": "true"},
         "Time_Entry__c.Invoice_Line__c": {"editable": "true"}
       },
@@ -69,7 +64,6 @@
         "Project_Status_Update__c": {"allowDelete": "true"},
         "Project_Task__c": {"allowDelete": "true"},
         "Project__c": {"allowDelete": "true"},
-        "Request_Connection__c": {"allowCreate": "true", "allowDelete": "true", "allowEdit": "true"},
         "Resource_Request__c": {"allowDelete": "true"},
         "Time_Entry__c": {"allowDelete": "true"}
       }

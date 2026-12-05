@@ -685,8 +685,7 @@ and **Open Referrals**) or the **Referrals** list on an enrollment, and click **
 | Outcome | How it ended once closed: Service Received, Declined by Organization, Declined by Person, Unable to Reach, No Capacity or Other. |
 | Notes | What was agreed and what comes next. |
 
-The Status and Outcome choices are yours to change in Setup. The fields are generic, so a
-partner portal can show the same records. A referral is **private**, as a case note is:
+The Status and Outcome choices are yours to change in Setup. A referral is **private**, as a case note is:
 its owner, people above the owner in the role hierarchy and Programs Admin see it, whatever the
 Participant Privacy preset says. Programs Staff create and edit their own and never delete;
 Read Only has no access. Erasing a person **deletes** their referrals (see below).
