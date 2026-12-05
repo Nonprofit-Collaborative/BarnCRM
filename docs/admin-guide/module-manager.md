@@ -111,6 +111,9 @@ cleans up her data, and check what removing a module would cost.
    the module still turns on and an administrator assigns the set in Setup.
 5. On the **Fundraising** row, click **What an Uninstall Deletes**. A short report lists each kind
    of record the module owns and how many of each your org has, for example `Gift: 1,204`.
+   A package uninstalls whole, so the report also lists the records of every other area in the
+   same package: for Fundraising, those of Volunteers, Programs, Logic Models, Grants and
+   Scholarships, which come in BarnCRM Nonprofit with it.
    A count with a `+`, for example `2,300+`, means at least that many: Salesforce lets one
    page read only 50,000 records in total, so the report shares that between the kinds of
    record and stops counting a large one early. Read it, then click **Open Installed
@@ -157,9 +160,9 @@ BarnCRM: install the packages.
   every record. Use Salesforce's uninstall, after reading the report, to remove it.
 - **Expecting Turn off to hide the tabs.** It does not. Change the person's role on the
   Access page.
-- **Uninstalling without reading the report.** An uninstall deletes every record the module
-  owns, and the fields it added to people, households and organizations. Export what you
-  need first.
+- **Uninstalling without reading the report.** An uninstall deletes every record the package
+  owns, in every area it holds, and the fields it added to people, households and
+  organizations. Export what you need first.
 - **Looking for a version number.** Salesforce does not tell an app which version of another
   package is installed. Click **Open Installed Packages** to see versions in Setup.
 - **Turning off BarnCRM Rollup Builder and expecting Fundraising's totals to keep up.** Turning it
