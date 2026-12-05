@@ -26,7 +26,7 @@ Every BarnCRM module is in Beta right now: a **Beta** badge beside a module's na
 - [Finding people and records](find.md): search, list views and the Record Finder tab.
 - [Changing many records at once](super-transform.md): Bulk Editor, with a preview and an undo, saved lists and a phone format.
 - [Field history](field-history.md): who changed a field on a record, when, and what it was before.
-- [People and households](people-and-households.md): adding people, household members, names and greetings, merge and split, interaction notes, the engagement score.
+- [People and households](people-and-households.md): adding people, household members, names and greetings, merge and split, interaction notes.
 - [Addresses, email and phone](addresses-email-phone.md): several addresses, seasonal addresses, the preferred email and phone.
 - [Relationships and affiliations](relationships-affiliations.md): how people are connected to each other and to organizations.
 - [Reviewing duplicates](duplicates.md): checking likely duplicate pairs and merging them.

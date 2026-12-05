@@ -134,7 +134,6 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 | Multiple email addresses on a person | [emails.md](emails.md) | Core |
 | Preferred phone on a person | [preferred-phone.md](preferred-phone.md) | Core |
 | Interaction notes | [interaction-notes.md](interaction-notes.md) | Core |
-| Engagement score (a nightly 0 to 100 score and meter from gifts, hours, events and activity, admin-weighted) | [engagement-score.md](engagement-score.md) | Core (Fundraising, Volunteers and Events add their parts) |
 | Erase a person | [erase-a-person.md](erase-a-person.md) | Core (Fundraising extension) |
 
 ### Data Tools

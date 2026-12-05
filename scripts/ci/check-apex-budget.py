@@ -56,7 +56,7 @@ CAPS = {
     # of about 0.1 to 2 percent, set when the package last grew or shrank.
     # Core holds the platform: settings, Error Log, Org Checkup (runner, checks, fixes and
     # the Org Checkup page's controller), Sample Data (the loader, its stages, selector and
-    # controller), Automation Control, engagement score, namespace readiness helpers, bulk
+    # controller), Automation Control, namespace readiness helpers, bulk
     # delete and Archive by Query, and the extension seams the modules plug into. Governance
     # Hub (boards, policies, compliance, agreements and the GDPR set) is a Core feature, off
     # until turned on. Optional pieces (Admin and Data Management) live in their own packages to

@@ -446,12 +446,6 @@
     </itemInstances>
     <itemInstances>
       <componentInstance>
-        <componentName>engagementMeter</componentName>
-        <identifier>engagementMeter</identifier>
-      </componentInstance>
-    </itemInstances>
-    <itemInstances>
-      <componentInstance>
         <componentName>personEnrollments</componentName>
         <identifier>personEnrollments</identifier>
       </componentInstance>
