@@ -11,8 +11,8 @@
  */
 @NamespaceAccessible
 public with sharing class BackupSetService {
-	public static final String OPERATION_BACKUP = 'Backup';
-	private static final String KEY = 'backup';
+	public static final String OPERATION_BACKUP = DataJobs.OPERATION_BACKUP;
+	private static final String KEY = SavedQueryMarks.BACKUP_KEY;
 	private static final Integer RUNS_SHOWN = 20;
 	private static final Integer QUERIES_READ = 500;
 
@@ -224,17 +224,7 @@ public with sharing class BackupSetService {
 
 	/** The document with the `backup` key added. */
 	public static String marked(String queryJson) {
-		Map<String, Object> document = (Map<String, Object>) JSON.deserializeUntyped(queryJson);
-		document.put(KEY, new Map<String, Object>{ 'version' => 1 });
-		return JSON.serialize(document);
-	}
-
-	/** The document with the stored document's `backup` key kept, schedule and all. */
-	public static String marked(String queryJson, String storedJson) {
-		Map<String, Object> document = (Map<String, Object>) JSON.deserializeUntyped(queryJson);
-		Map<String, Object> stored = (Map<String, Object>) JSON.deserializeUntyped(storedJson);
-		document.put(KEY, backupOf(stored));
-		return JSON.serialize(document);
+		return SavedQueryMarks.marked(queryJson);
 	}
 
 	/** Starts a run of a Backup Set the person may read; returns the job. */
@@ -292,7 +282,14 @@ public with sharing class BackupSetService {
 		Database.insert(job, AccessLevel.SYSTEM_MODE);
 		String tag = EncodingUtil.convertToHex(Crypto.generateAesKey(128)).left(6);
 		job.Job_Id__c = AsyncStarter.batch(
-			FindExportBatch.forBackup(query.Query_JSON__c, fields, tag, FindController.exportLimit(), job.Id),
+			FindExportBatch.forBackup(
+				query.Query_JSON__c,
+				fields,
+				tag,
+				FindController.exportLimit(),
+				job.Id,
+				BackupSetExportFinish.class
+			),
 			BulkDeleteService.BACKUP_PAGE_SIZE,
 			'BackupSetService'
 		);
@@ -380,7 +377,7 @@ public with sharing class BackupSetService {
 	 */
 	public static void startSending(Id jobId, List<Id> documentIds) {
 		try {
-			OffPlatformSendBatch.start(jobId, documentIds, false);
+			OffPlatformSendBatch.start(jobId, documentIds, BackupSetExportFinish.class);
 		} catch (Exception e) {
 			ErrorLogger.log(e, 'BackupSetService.startSending', jobId);
 			afterSent(
@@ -467,12 +464,7 @@ public with sharing class BackupSetService {
 	/** Whether a query document carries the `backup` key. */
 	@NamespaceAccessible
 	public static Boolean isBackupSet(String queryJson) {
-		try {
-			return String.isNotBlank(queryJson) &&
-				((Map<String, Object>) JSON.deserializeUntyped(queryJson)).containsKey(KEY);
-		} catch (Exception notJson) {
-			return false;
-		}
+		return SavedQueryMarks.isBackupSet(queryJson);
 	}
 
 	/** The set's schedule, or an empty map for a set run only on demand. */
@@ -523,12 +515,7 @@ public with sharing class BackupSetService {
 	}
 
 	private static Map<String, Object> backupOf(Map<String, Object> document) {
-		Object backup = document.get(KEY);
-		Map<String, Object> result = backup instanceof Map<String, Object>
-			? (Map<String, Object>) backup
-			: new Map<String, Object>();
-		result.put('version', 1);
-		return result;
+		return SavedQueryMarks.backupOf(document);
 	}
 
 	private static RunView runView(Import_Batch__c job) {

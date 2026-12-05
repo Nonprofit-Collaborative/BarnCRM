@@ -429,8 +429,8 @@ public with sharing class FindController {
 				Saved_Query__c stored = requireOwn(recordId);
 				query.Id = stored.Id;
 				// A Backup Set stays one, with its schedule, when saved again from Find.
-				if (BackupSetService.isBackupSet(stored.Query_JSON__c)) {
-					query.Query_JSON__c = BackupSetService.marked(queryJson, stored.Query_JSON__c);
+				if (SavedQueryMarks.isBackupSet(stored.Query_JSON__c)) {
+					query.Query_JSON__c = SavedQueryMarks.marked(queryJson, stored.Query_JSON__c);
 				}
 				Database.update(query, AccessLevel.USER_MODE);
 			}

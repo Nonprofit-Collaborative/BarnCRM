@@ -14,7 +14,9 @@
 const ICONS = Object.freeze({
   // Core
   Address__c: 'custom:custom78',
+  Advanced_Duplicates: 'custom:custom6',
   Affiliation__c: 'custom:custom33',
+  Archive_And_Backup: 'custom:custom12',
   Automation: 'custom:custom32',
   BarnCRM_Home: 'custom:custom1',
   BarnCRM_Settings: 'custom:custom67',

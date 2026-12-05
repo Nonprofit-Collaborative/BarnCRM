@@ -1,11 +1,12 @@
 /**
- * Sends a Backup Set run's or an archive's CSV parts to the off-platform destination: one part per
+ * Sends a data job's exported CSV parts (an archive's, or a backup's) to the off-platform
+ * destination: one part per
  * execute (scope 1), so a transaction holds at most one part of about 3 MB under the 12 MB
  * asynchronous heap and the callout size limit. The destination is the installed module's
  * `OffPlatformDestination` with key `offPlatform`; Core names no module class.
  *
- * Its finish hands what was sent and what was not to `BackupSetService.afterSent` or
- * `BulkDeleteService.afterArchiveSent`; nothing is deleted here.
+ * Its finish hands what was sent and what was not to the job's `ExportFinishHandler`, which
+ * the tool that started the send names; nothing is deleted here.
  *
  * Without sharing, and in system mode: a retry started by the nightly run sends parts owned by
  * whoever ran the set. Listed in the without-sharing register.
@@ -19,7 +20,8 @@ public without sharing class OffPlatformSendBatch implements Database.Batchable<
 
 	private final Id jobId;
 	private final List<Id> documentIds;
-	private final Boolean archive;
+	/** The class name of the job's `ExportFinishHandler`. */
+	private final String finishHandler;
 	private List<Id> sent = new List<Id>();
 	private List<String> failures = new List<String>();
 
@@ -31,10 +33,13 @@ public without sharing class OffPlatformSendBatch implements Database.Batchable<
 		public String note;
 	}
 
-	public OffPlatformSendBatch(Id jobId, List<Id> documentIds, Boolean archive) {
+	/**
+	 * @param finishHandler the `ExportFinishHandler` told what was sent once sending ends
+	 */
+	public OffPlatformSendBatch(Id jobId, List<Id> documentIds, Type finishHandler) {
 		this.jobId = jobId;
 		this.documentIds = documentIds == null ? new List<Id>() : documentIds;
-		this.archive = archive == true;
+		this.finishHandler = ExportFinish.nameOf(finishHandler);
 	}
 
 	/** The installed off-platform destination, or null when no module provides one. */
@@ -62,9 +67,12 @@ public without sharing class OffPlatformSendBatch implements Database.Batchable<
 		return result;
 	}
 
-	/** Starts sending these parts of this job; returns the async job's Id. */
-	public static Id start(Id jobId, List<Id> documentIds, Boolean archive) {
-		return AsyncStarter.batch(new OffPlatformSendBatch(jobId, documentIds, archive), 1, LOG_CONTEXT);
+	/**
+	 * Starts sending these parts of this job, whose `finishHandler` is told what was sent;
+	 * returns the async job's Id.
+	 */
+	public static Id start(Id jobId, List<Id> documentIds, Type finishHandler) {
+		return AsyncStarter.batch(new OffPlatformSendBatch(jobId, documentIds, finishHandler), 1, LOG_CONTEXT);
 	}
 
 	public Database.QueryLocator start(Database.BatchableContext context) {
@@ -125,10 +133,6 @@ public without sharing class OffPlatformSendBatch implements Database.Batchable<
 				jobId
 			);
 		}
-		if (archive) {
-			BulkDeleteService.afterArchiveSent(jobId, sent, waiting, failures);
-		} else {
-			BackupSetService.afterSent(jobId, sent, waiting, failures);
-		}
+		ExportFinish.handler(finishHandler, jobId)?.afterSent(jobId, sent, waiting, failures);
 	}
 }

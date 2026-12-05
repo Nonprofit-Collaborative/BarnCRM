@@ -1956,64 +1956,82 @@ describe('c-settings-console', () => {
     });
   });
 
-  // Skip Backup Before Archive: turning it on is confirmed first, and while it is on the
-  // row says who turned it on and when, as the server recorded it.
-  describe('Skip Backup Before Archive', () => {
-    function skipModel(checked, turnedOnNote) {
+  // A riskier checkbox (its Setting Definition has a Turn On Confirmation): turning it on is
+  // confirmed first with the words the server sends, and while it is on the row says who
+  // turned it on and when, as the server recorded it. Every other checkbox turns on at once.
+  describe('A checkbox that confirms turning on', () => {
+    const RISKY = 'Risky_Setting__c';
+    const PLAIN = 'Plain_Setting__c';
+
+    function checkbox(key, checked, extra) {
+      return {
+        key,
+        label: key,
+        description: 'A checkbox.',
+        dataType: 'Checkbox',
+        section: 'Import',
+        component: null,
+        helpUrl: null,
+        value: String(checked),
+        checked,
+        options: [],
+        ...extra
+      };
+    }
+
+    function riskyModel(checked, turnedOnNote) {
       return {
         canEdit: true,
         sections: [
           {
             name: 'Import',
             settings: [
-              {
-                key: 'Skip_Backup_Before_Archive__c',
-                label: 'Skip Backup Before Archive',
-                description: 'Riskier.',
-                dataType: 'Checkbox',
-                section: 'Import',
-                component: null,
-                helpUrl: null,
-                value: String(checked),
-                checked,
+              checkbox(RISKY, checked, {
                 turnedOnNote,
-                options: []
-              }
+                turnOnConfirmation: {
+                  title: 'Turn It On?',
+                  message: 'This is riskier.',
+                  button: 'Turn On'
+                }
+              }),
+              checkbox(PLAIN, false)
             ]
           }
         ]
       };
     }
 
-    function skipBox(element) {
-      return element.shadowRoot.querySelector(
-        'lightning-input[data-key="Skip_Backup_Before_Archive__c"]'
-      );
+    function box(element, key) {
+      return element.shadowRoot.querySelector(`lightning-input[data-key="${key}"]`);
     }
 
-    async function turnOn(element) {
-      const box = skipBox(element);
-      box.checked = true;
-      box.dispatchEvent(new CustomEvent('change'));
+    async function turnOn(element, key) {
+      const found = box(element, key);
+      found.checked = true;
+      found.dispatchEvent(new CustomEvent('change'));
       await settle();
-      return box;
+      return found;
     }
 
     beforeEach(() => {
-      getConsoleModel.mockResolvedValue(skipModel(false));
+      getConsoleModel.mockResolvedValue(riskyModel(false));
     });
 
-    it('asks before turning it on and leaves it off when cancelled', async () => {
+    it('asks with the server words before turning it on and leaves it off when cancelled', async () => {
       BarnConfirmModal.open.mockResolvedValue(false);
       const element = build();
       await settle();
 
-      const box = await turnOn(element);
+      const found = await turnOn(element, RISKY);
 
       expect(BarnConfirmModal.open).toHaveBeenCalledWith(
-        expect.objectContaining({ message: 'c.Core_ArchiveBackup_ConfirmMessage' })
+        expect.objectContaining({
+          label: 'Turn It On?',
+          message: 'This is riskier.',
+          confirmLabel: 'Turn On'
+        })
       );
-      expect(box.checked).toBe(false);
+      expect(found.checked).toBe(false);
       expect(saveBar(element).dirtyCount).toBe(0);
       expect(saveSettings).not.toHaveBeenCalled();
     });
@@ -2023,25 +2041,35 @@ describe('c-settings-console', () => {
       const element = build();
       await settle();
 
-      await turnOn(element);
+      await turnOn(element, RISKY);
       clickSave(element);
       await settle();
 
       expect(saveSettings).toHaveBeenCalledWith({
-        values: { Skip_Backup_Before_Archive__c: true }
+        values: { [RISKY]: true }
       });
+    });
+
+    it('turns another checkbox on without asking', async () => {
+      const element = build();
+      await settle();
+
+      await turnOn(element, PLAIN);
+
+      expect(BarnConfirmModal.open).not.toHaveBeenCalled();
+      expect(saveBar(element).dirtyCount).toBe(1);
     });
 
     it('turns it off without asking', async () => {
       getConsoleModel.mockResolvedValue(
-        skipModel(true, 'Turned on by Maria on 11/23/2026, 9:00 AM.')
+        riskyModel(true, 'Turned on by Maria on 11/23/2026, 9:00 AM.')
       );
       const element = build();
       await settle();
 
-      const box = skipBox(element);
-      box.checked = false;
-      box.dispatchEvent(new CustomEvent('change'));
+      const found = box(element, RISKY);
+      found.checked = false;
+      found.dispatchEvent(new CustomEvent('change'));
       await settle();
 
       expect(BarnConfirmModal.open).not.toHaveBeenCalled();
@@ -2050,14 +2078,12 @@ describe('c-settings-console', () => {
 
     it('says who turned it on and when while it is on', async () => {
       getConsoleModel.mockResolvedValue(
-        skipModel(true, 'Turned on by Maria on 11/23/2026, 9:00 AM.')
+        riskyModel(true, 'Turned on by Maria on 11/23/2026, 9:00 AM.')
       );
       const element = build();
       await settle();
 
-      const note = element.shadowRoot.querySelector(
-        '[data-turned-on="Skip_Backup_Before_Archive__c"]'
-      );
+      const note = element.shadowRoot.querySelector(`[data-turned-on="${RISKY}"]`);
       expect(note.textContent).toContain('Turned on by Maria');
     });
   });

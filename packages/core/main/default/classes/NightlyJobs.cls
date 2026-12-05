@@ -120,9 +120,7 @@ public with sharing class NightlyJobs {
 			RecordRetentionBatch.step(),
 			SetupChangeCopyJob.step(),
 			EmptyHouseholdTidyScheduler.step(),
-			BackupSetSchedule.step(),
 			EngagementScoreJob.step(),
-			ArchiveRulesStep.step(),
 			ErrorDigestScheduler.step()
 		};
 	}

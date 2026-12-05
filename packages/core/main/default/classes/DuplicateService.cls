@@ -14,6 +14,7 @@
  * the one call into the matching engine, and `recordPairs` writes the platform's own duplicate
  * record sets.
  */
+@NamespaceAccessible
 public with sharing class DuplicateService {
 	/** How many records one call to the platform's matcher accepts. */
 	public static final Integer MAX_RECORDS_PER_CALL = 50;
@@ -48,15 +49,22 @@ public with sharing class DuplicateService {
 	public class DuplicateException extends Exception {
 	}
 
-	/** Two records the platform says are the same thing. */
+	/** Two records the platform, a match source or a `DuplicatePairSource` says are the same thing. */
+	@NamespaceAccessible
 	public class Pair {
+		@NamespaceAccessible
 		public Id left;
+		@NamespaceAccessible
 		public Id right;
+		@NamespaceAccessible
 		public String key;
+		@NamespaceAccessible
 		public String ruleName;
 		/** Set when a match source found the pair rather than a rule. */
+		@NamespaceAccessible
 		public String reason;
 
+		@NamespaceAccessible
 		public Pair(Id first, Id second, String ruleName) {
 			Boolean firstLower = String.valueOf(first).compareTo(String.valueOf(second)) <= 0;
 			this.left = firstLower ? first : second;

@@ -95,10 +95,10 @@ export default class OptimizerStorage extends NavigationMixin(LightningElement) 
     );
   }
 
-  /** Opens Core's Data Manager on its Archived Records panel. */
+  /** Opens the Archive and Backup tab on its Archived Records panel. */
   async handleViewArchived() {
     this[NavigationMixin.Navigate](
-      await tabPageReference('Data_Manager', { [this.panelKey.data]: 'archived' })
+      await tabPageReference('Archive_And_Backup', { [this.panelKey.data]: 'archived' })
     );
   }
 

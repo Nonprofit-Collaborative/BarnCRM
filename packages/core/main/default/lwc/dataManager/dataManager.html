@@ -21,15 +21,6 @@
                 data-id="back"
             ></lightning-button>
             <div class="slds-var-m-top_small" data-id="panel">
-                <template lwc:if={showBackup}>
-                    <c-backup-sets></c-backup-sets>
-                </template>
-                <template lwc:if={showArchive}>
-                    <c-archive-rules></c-archive-rules>
-                </template>
-                <template lwc:if={showArchived}>
-                    <c-archived-records></c-archived-records>
-                </template>
                 <template lwc:if={showFiles}>
                     <c-files-import></c-files-import>
                 </template>

@@ -36,8 +36,8 @@ Maria is about to tidy every household's mailing address and wants a copy first.
 
 1. Open **Find**, choose **Household**, add the columns you care about (a Backup Set saves every
    field anyway), and press **Save** to save the query as `Households before cleanup`.
-2. Open **Data Manager** and select **Backup Sets**. The panel lists your Backup Sets and your
-   last runs.
+2. Open **Data Manager** and select **Backup Sets**. The **Archive and Backup** tab opens on
+   **Backup Sets**, which lists your Backup Sets and your last runs.
 3. Under **Add a Backup Set**, choose `Households before cleanup` and press **Add**.
 4. Press **Run Now** beside it. The run shows **Running**; you get a notification when the file is
    saved, and the run shows **Complete** with the number of records.
@@ -49,7 +49,7 @@ Maria is about to tidy every household's mailing address and wants a copy first.
 A scheduled set runs by itself with BarnCRM's nightly jobs, so you always have a recent copy
 without pressing anything.
 
-1. Open **Data Manager**, **Backup Sets**.
+1. Open **Data Manager**, **Backup Sets** (the **Archive and Backup** tab).
 2. Beside one of your own sets, press **Edit Schedule**.
 3. Under **How Often**, choose **Daily**, **Weekly** (then the **Day of the Week**) or
    **Monthly** (then the **Day of the Month**, 1 to 28, so it runs every month).
@@ -86,7 +86,8 @@ Without the Connector, **Edit Schedule** has no **Save To** choice and shows a s
    Destination** on the Connections tab of Super Connector (see
    [BarnCRM Connector, Backup Destination](connector.md#backup-destination)). The connection holds
    the key; BarnCRM never shows or stores it anywhere else.
-2. Open **Data Manager**, **Backup Sets**, and press **Edit Schedule** beside one of your sets.
+2. Open **Data Manager**, **Backup Sets** (the **Archive and Backup** tab), and press **Edit
+   Schedule** beside one of your sets.
 3. Under **Save To**, choose **Files and backup destination**, then **Save Schedule**.
 4. Press **Run Now** to try it. **Recent Runs** shows "Sending to backup destination", then "Sent
    to backup destination". Check that the files arrived in your storage.

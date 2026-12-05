@@ -940,7 +940,7 @@ private class PersonErasureTest {
 	}
 
 	@IsTest
-	static void modulesComeInCatalogOrderThenTheArchiveThenContactPointSync() {
+	static void modulesComeInCatalogOrderThenContactPointSync() {
 		System.runAs(eraser()) {
 			KeepsDepartment contactPoints = new KeepsDepartment();
 			KeepsDepartment other = new KeepsDepartment();
@@ -949,10 +949,9 @@ private class PersonErasureTest {
 
 			List<PersonErasureExtension> found = PersonErasureExtensions.installed();
 
-			Assert.areEqual(3, found.size(), 'Both modules and the archive: ' + found);
+			Assert.areEqual(2, found.size(), 'Both modules: ' + found);
 			Assert.isTrue(found[0] === other, 'Another module first');
-			Assert.isTrue(found[1] instanceof ArchiveErasureExtension, 'Then Core\'s archive');
-			Assert.isTrue(found[2] === contactPoints, 'Contact Point Sync last');
+			Assert.isTrue(found[1] === contactPoints, 'Contact Point Sync last');
 		}
 	}
 

@@ -9,7 +9,7 @@ import getUpdatePage from '@salesforce/apex/BulkUpdateController.getPage';
 import undoUpdate from '@salesforce/apex/BulkUpdateController.undo';
 import getDeletePage from '@salesforce/apex/BulkDeleteController.getPage';
 import undoDelete from '@salesforce/apex/BulkDeleteController.undo';
-import getBackupRuns from '@salesforce/apex/BackupSetController.getRuns';
+import getBackupRuns from '@salesforce/apex/DataManagerController.getBackupRuns';
 import getFilesJobs from '@salesforce/apex/FilesImportController.getJobs';
 import undoFiles from '@salesforce/apex/FilesImportController.undo';
 import { startPolling } from 'c/jobPoller';
@@ -152,7 +152,7 @@ function fromBackupRun(run) {
     kind: BACKUP,
     kindLabel: helpText('Core', 'Core_DataJobs_KindBackup'),
     name: run.name,
-    detail: run.setName,
+    detail: run.detail,
     status: run.status,
     summary: format(helpText('Core', 'Core_DataJobs_BackupSummary'), run.rows || 0),
     startedAt: run.startedAt,

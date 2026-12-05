@@ -94,7 +94,8 @@ Maria wants closed lost opportunities older than five years out of the way every
 1. Open **Find**, choose **Opportunity**, and add two conditions: **Stage** equals **Closed
    Lost**, and **Close Date** **is more than N days ago** with `1825`. Press **Save** and name
    it `Old closed lost`.
-2. Open **Data Manager** and select **Archive Rules**.
+2. Open **Data Manager** and select **Archive Rules**. The **Archive and Backup** tab opens on
+   **Archive Rules**.
 3. Under **Add a Rule**, choose `Old closed lost` and press **Add**.
 4. Set **Where Records Go** to **Big Object**, **How Often** to **Weekly**, and **Day** to
    **Sunday**. Leave **Active** ticked.
@@ -149,8 +150,9 @@ Maria wants closed lost opportunities older than five years out of the way every
 
 ## 6. Archived Records: Looking Records Up
 
-Records a Big Object rule moved are listed in **Data Manager**, **Archived Records** (or press
-**View Archived Records** in Org Optimizer's **Storage and Limits**, which opens the same panel).
+Records a Big Object rule moved are listed on the **Archive and Backup** tab, **Archived
+Records**: select **Archived Records** in **Data Manager**, or press **View Archived Records** in
+Org Optimizer's **Storage and Limits**; both open it.
 
 1. Choose a **Kind of Record**. Only kinds that have archived records are offered.
 2. Optionally set **Archived From** and **Archived To** to the dates the records were archived

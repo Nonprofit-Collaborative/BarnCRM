@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+  <apiVersion>67.0</apiVersion>
+  <description>
+    The Archive and Backup tab: Backup Sets, Archive Rules and Archived Records, each shown to
+    someone its tool lets in.
+  </description>
+  <isExposed>true</isExposed>
+  <masterLabel>Archive and Backup</masterLabel>
+  <targets>
+    <target>lightning__Tab</target>
+  </targets>
+</LightningComponentBundle>

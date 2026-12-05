@@ -239,7 +239,7 @@ Before you start: an org from [Before you test](before-you-test.md) on the Perso
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | In **BarnCRM Settings**, open **Duplicate Matching**. | **Exact match for auto-merge** reads **Name and email**, with a description. |
-| 2 | Open the **Duplicate Matching** tab, then **Auto-Merge**. | The intro, **Exact match: Name and email.**, **Preview Exact Matches**, and **Recent Runs** reading **No auto-merge in the last 15 days.** |
+| 2 | Open the **Duplicate Matching** tab and, under **More Duplicate Tools**, select **Auto-Merge**. | The **Advanced Duplicates** tab opens on **Auto-Merge**: the intro, **Exact match: Name and email.**, **Preview Exact Matches**, and **Recent Runs** reading **No auto-merge in the last 15 days.** |
 | 3 | Click **Preview Exact Matches**. | **Pairs To Merge (1)**: the Ann pair only, with **Keep:**, **Merge away:** and the values that will change (for example **Phone: (blank) becomes ...**), or **No values change.** The Ben pair is not listed. |
 | 4 | Click **Merge 1 Pairs**, then **Cancel**. | Nothing is merged; the preview stays. |
 | 5 | Click **Merge 1 Pairs** and confirm. | **Auto-merge started.** The bell reports **Auto-Merge Finished** with 1 pair merged. |
@@ -258,7 +258,7 @@ Before you start: an org from [Before you test](before-you-test.md) on the Perso
 | 2 | Confirm. | **Undo started.** The bell reports **Auto-Merge Undo Finished**. |
 | 3 | Click **Refresh**. | The run reads **1 people merged, 0 undone, 1 not fully undone**, with a note: **Phone was changed after the merge and was left as it is.** **Undo** is gone. |
 | 4 | Open both Ann records. | The merged-away Ann is back (same record Id as before, not a copy), with her activities and relationships. The kept Ann keeps the phone you typed. |
-| 5 | As a user without **BarnCRM Admin**, open the **Duplicate Matching** tab. | No **Auto-Merge** area. |
+| 5 | As a user without **BarnCRM Admin**, open the **Duplicate Matching** tab. | No **More Duplicate Tools**, so no **Auto-Merge**. |
 
 **Cleanup:** Delete the Zztest Auto records.
 
@@ -298,8 +298,8 @@ Before you start: an org from [Before you test](before-you-test.md) on the Perso
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open the **Duplicate Matching** tab, then **Merge Records**. | The area says Merge Records is off, with nothing to choose. |
-| 2 | In **BarnCRM Settings**, **Duplicate Matching**, turn on **Turn on merge records** and save. Reopen the tab, then **Merge Records**. | The intro, **Object**, a disabled **Compare** and **Recent Merges** reading that nothing was merged in the last 15 days. |
+| 1 | Open the **Duplicate Matching** tab and, under **More Duplicate Tools**, select **Merge Records**. | The **Advanced Duplicates** tab opens on **Merge Records**. The area says Merge Records is off, with nothing to choose. |
+| 2 | In **BarnCRM Settings**, **Duplicate Matching**, turn on **Turn on merge records** and save. Reopen **Advanced Duplicates**, then **Merge Records**. | The intro, **Object**, a disabled **Compare** and **Recent Merges** reading that nothing was merged in the last 15 days. |
 | 3 | Choose **Object** Fund, pick `Zztest Fund A` as **First Record** and `Zztest Fund B` as **Second Record**, click **Compare**. | The two funds side by side, `Zztest Fund A` chosen as **Record to Keep**. **Description** shows the value `Merge test` selected (merge rule Not blank). No owner, record type or unique field rows. |
 | 4 | Tick **Only Differences**. | Only rows whose values differ remain. |
 | 5 | Click **Merge** and confirm. | A message: merged, 2 related records moved (the gift and the file link), 1 value changed. The comparison closes. **Recent Merges** lists `Fund: Zztest Fund B` with **Undo**. |
@@ -318,7 +318,7 @@ Before you start: an org from [Before you test](before-you-test.md) on the Perso
 | 1 | Under **Recent Merges**, click **Undo** on `Zztest Fund B` and confirm. | The row reads **Undone** and **Undo** is gone. |
 | 2 | Open both funds. | `Zztest Fund B` is back (same record Id), with its gift. Fund A's Description is blank again and the file is no longer in Fund A's **Files**. |
 | 3 | Compare two records where the person merging cannot read a related object (for example as an admin without access to one module's objects), and click **Merge**. | An error names the records that could not be read and says nothing was merged. Both records are unchanged. |
-| 4 | As a user without **BarnCRM Admin**, open the **Duplicate Matching** tab. | No **Merge Records** area. |
+| 4 | As a user without **BarnCRM Admin**, open the **Duplicate Matching** tab. | No **More Duplicate Tools**, so no **Merge Records**. |
 
 **Cleanup:** Delete the Zztest funds and gift.
 

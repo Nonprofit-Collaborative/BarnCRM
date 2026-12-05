@@ -60,7 +60,7 @@ public with sharing class ImportBatchSelector {
 					BulkUpdateService.OPERATION_UPDATE,
 					BulkDeleteService.OPERATION_DELETE,
 					ImportBatchService.OPERATION_ACCESS,
-					BackupSetService.OPERATION_BACKUP,
+					DataJobs.OPERATION_BACKUP,
 					FilesImportService.OPERATION_FILES
 				}
 			},

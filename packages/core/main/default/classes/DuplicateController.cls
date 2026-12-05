@@ -132,6 +132,25 @@ public with sharing class DuplicateController {
 	}
 
 	/**
+	 * The duplicate tools installed modules add to the Duplicate Matching tab for this person
+	 * (`ToolLinkProvider`), each opening the tab the tool lives on.
+	 */
+	@AuraEnabled
+	public static List<ToolLink> getToolLinks() {
+		try {
+			return ToolLink.forPage(ToolLink.DUPLICATE_MATCHING);
+		} catch (Exception caught) {
+			throw ERRORS.wrap(caught, 'Duplicate tools');
+		}
+	}
+
+	/** The page state key that opens a tool's panel on the tab it lives on (`c__panel`, with the namespace's prefix). */
+	@AuraEnabled(cacheable=true)
+	public static String panelStateKey() {
+		return NamespaceUtil.stateKey('panel');
+	}
+
+	/**
 	 * Starts a scan of the records already in the org. Refused when no duplicate rule is
 	 * active, because the scan would then report a clean org rather than an unchecked one, and
 	 * while another scan is waiting or running, because both would write the same pairs.

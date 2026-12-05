@@ -17,6 +17,23 @@ private class SettingsServiceTest {
 	}
 
 	@IsTest
+	static void aTurnedOnNoteNamesWhoTurnedTheSettingOnAndWhen() {
+		System.runAs(TestUsers.admin()) {
+			String settingsObject = SettingsService.CORE_SETTINGS_OBJECT;
+			Assert.areEqual(
+				BarnHelp.text('Core', 'Core_Settings_TurnedOnUnknown'),
+				SettingsService.turnedOnNote(settingsObject, CHECKBOX_KEY),
+				'No recorded change: it was turned on outside the console'
+			);
+
+			SettingsService.logChange(settingsObject + '.' + CHECKBOX_KEY, 'false', 'true');
+			String note = SettingsService.turnedOnNote(settingsObject, CHECKBOX_KEY);
+			String me = [SELECT Name FROM User WHERE Id = :UserInfo.getUserId() WITH SYSTEM_MODE].Name;
+			Assert.isTrue(note.contains(me), 'Names who turned it on: ' + note);
+		}
+	}
+
+	@IsTest
 	static void theCustomPermissionThisFeatureNeedsIsInstalled() {
 		System.runAs(TestUsers.admin()) {
 			Assert.isTrue(

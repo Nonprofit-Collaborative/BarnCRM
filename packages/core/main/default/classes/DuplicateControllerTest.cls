@@ -551,4 +551,31 @@ private class DuplicateControllerTest {
 			Assert.isTrue(view.lastScanHadFailures, 'A Warning summary is shown as one.');
 		}
 	}
+
+	/** Stands in for a module's duplicate tools. */
+	private class OneTool implements ToolLinkProvider {
+		public List<ToolLink> toolLinks(String page) {
+			List<ToolLink> links = new List<ToolLink>();
+			if (page == ToolLink.DUPLICATE_MATCHING) {
+				links.add(
+					new ToolLink('autoMerge', 'Auto-Merge', 'Merges.', 'standard:merge', 'Advanced_Duplicates', null)
+				);
+			}
+			return links;
+		}
+	}
+
+	@IsTest
+	static void listsTheDuplicateToolsModulesAddAndTheKeyThatOpensTheirPanel() {
+		System.runAs(reviewer()) {
+			ModuleExtensions.stubForTest(ToolLinkProvider.class, 'Example', new OneTool(), true);
+
+			List<ToolLink> links = DuplicateController.getToolLinks();
+
+			Assert.areEqual(1, links.size());
+			Assert.areEqual('Advanced_Duplicates', links[0].tabName);
+			Assert.areEqual(NamespaceUtil.stateKey('panel'), DuplicateController.panelStateKey());
+			Assert.isTrue(DuplicateController.panelStateKey().endsWith('__panel'));
+		}
+	}
 }

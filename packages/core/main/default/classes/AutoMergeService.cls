@@ -24,11 +24,8 @@ public with sharing class AutoMergeService {
 		NAME_AND_BIRTHDATE
 	};
 
-	/**
-	 * A merge is a Run Log (`Merge_Journal__c`) row of this kind; the other kinds belong to
-	 * other tools and jobs, so every merge query reads this kind only.
-	 */
-	public static final String KIND_MERGE = 'Merge';
+	/** A merge's Run Log (`Merge_Journal__c`) kind, as Core's Record Cleanup reads it (`MergeRuleService.KIND_MERGE`). */
+	public static final String KIND_MERGE = MergeRuleService.KIND_MERGE;
 	public static final String MERGED = 'Merged';
 	public static final String UNDONE = 'Undone';
 	public static final String PARTLY_UNDONE = 'Partly Undone';

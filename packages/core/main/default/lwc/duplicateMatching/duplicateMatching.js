@@ -1,20 +1,20 @@
-import { LightningElement } from 'lwc';
+import { LightningElement, wire } from 'lwc';
+import { NavigationMixin } from 'lightning/navigation';
 import canManageSettings from '@salesforce/customPermission/Manage_BarnCRM_Settings';
 import canReviewDuplicates from '@salesforce/customPermission/Review_Duplicate_Suggestions';
 import canManageMetadata from '@salesforce/customPermission/Manage_BarnCRM_Metadata';
+import getToolLinks from '@salesforce/apex/DuplicateController.getToolLinks';
+import panelStateKey from '@salesforce/apex/DuplicateController.panelStateKey';
 
 import TITLE from '@salesforce/label/c.Core_DuplicateMatching_Title';
 import REVIEW from '@salesforce/label/c.Core_DuplicateMatching_Review';
 import REVIEW_COUNT from '@salesforce/label/c.Core_DuplicateMatching_ReviewCount';
 import MATCHING_LOGIC from '@salesforce/label/c.Core_DuplicateMatching_MatchingLogic';
-import AUTO_MERGE from '@salesforce/label/c.Core_AutoMerge_Tab';
-import MERGE_RECORDS from '@salesforce/label/c.Core_GenericMerge_Tab';
 import { helpText, isHelpLoaded, loadHelp } from 'c/barnHelpText';
+import { tabPageReference } from 'c/barnTabs';
 
 const REVIEW_AREA = 'review';
 const MATCHING_LOGIC_AREA = 'matchingLogic';
-const AUTO_MERGE_AREA = 'autoMerge';
-const MERGE_RECORDS_AREA = 'mergeRecords';
 
 /**
  * The Duplicate Matching tab (admin guide duplicates.md): one tab per area, each
@@ -22,8 +22,12 @@ const MERGE_RECORDS_AREA = 'mergeRecords';
  * Suggestions (BarnCRM Duplicate Review, which reads the list but cannot scan, dismiss or
  * merge). Matching Logic needs Manage BarnCRM Settings or Manage BarnCRM Metadata; only the
  * latter may change a source. Each embedded component keeps its own server check.
+ *
+ * More Duplicate Tools lists the duplicate tools that live on their own tab
+ * (`ToolLinkProvider`); the server returns only the ones this person may use, and a tile
+ * opens that tab.
  */
-export default class DuplicateMatching extends LightningElement {
+export default class DuplicateMatching extends NavigationMixin(LightningElement) {
   helpReady = isHelpLoaded('Core');
 
   labels = {
@@ -33,8 +37,9 @@ export default class DuplicateMatching extends LightningElement {
     },
     review: REVIEW,
     matchingLogic: MATCHING_LOGIC,
-    autoMerge: AUTO_MERGE,
-    mergeRecords: MERGE_RECORDS,
+    get moreTools() {
+      return helpText('Core', 'Core_DuplicateMatching_MoreTools');
+    },
     get noAccess() {
       return helpText('Core', 'Core_DuplicateMatching_NoAccess');
     }
@@ -45,6 +50,17 @@ export default class DuplicateMatching extends LightningElement {
   opened = {};
   /** The pairs waiting, as the review list counted them ("40", "50+"); empty for none. */
   reviewCount = '';
+  /** The duplicate tools on other tabs this person may open. */
+  toolLinks = [];
+  /** The page state key that opens a tool's panel. */
+  panelKey;
+
+  @wire(panelStateKey)
+  wiredPanelKey({ data }) {
+    if (data) {
+      this.panelKey = data;
+    }
+  }
 
   /** "Review (40)" once the list has loaded with pairs waiting, else "Review". */
   get reviewLabel() {
@@ -66,6 +82,14 @@ export default class DuplicateMatching extends LightningElement {
       this.activeArea = first;
       this.opened = { [first]: true };
     }
+    getToolLinks()
+      .then((links) => {
+        this.toolLinks = Array.isArray(links) ? links : [];
+      })
+      .catch(() => {
+        // The tools on other tabs are an extra; the page works without them.
+        this.toolLinks = [];
+      });
   }
 
   get canSeeReview() {
@@ -74,14 +98,6 @@ export default class DuplicateMatching extends LightningElement {
 
   get canSeeMatchingLogic() {
     return Boolean(canManageSettings || canManageMetadata);
-  }
-
-  /**
-   * Auto-Merge and Merge Records need Manage BarnCRM Settings, as merging from
-   * the review list does.
-   */
-  get canSeeAutoMerge() {
-    return Boolean(canManageSettings);
   }
 
   /** The areas this person may open, in the order the tabs show them. */
@@ -93,22 +109,35 @@ export default class DuplicateMatching extends LightningElement {
     if (this.canSeeMatchingLogic) {
       areas.push(MATCHING_LOGIC_AREA);
     }
-    if (this.canSeeAutoMerge) {
-      areas.push(AUTO_MERGE_AREA, MERGE_RECORDS_AREA);
-    }
     return areas;
-  }
-
-  get autoMergeOpened() {
-    return Boolean(this.opened[AUTO_MERGE_AREA]);
-  }
-
-  get mergeRecordsOpened() {
-    return Boolean(this.opened[MERGE_RECORDS_AREA]);
   }
 
   get hasAnyArea() {
     return this.areas.length > 0;
+  }
+
+  get hasToolLinks() {
+    return this.toolLinks.length > 0;
+  }
+
+  /** Nothing to show at all: no area and no tool. */
+  get showNoAccess() {
+    return !this.hasAnyArea && !this.hasToolLinks;
+  }
+
+  get toolGroups() {
+    return [
+      {
+        name: 'moreTools',
+        label: this.labels.moreTools,
+        tiles: this.toolLinks.map((link) => ({
+          name: link.name,
+          label: link.label,
+          description: link.description,
+          iconName: link.iconName
+        }))
+      }
+    ];
   }
 
   get reviewOpened() {
@@ -125,5 +154,15 @@ export default class DuplicateMatching extends LightningElement {
     if (!this.opened[name]) {
       this.opened = { ...this.opened, [name]: true };
     }
+  }
+
+  async handleToolSelect(event) {
+    const name = event.detail && event.detail.name;
+    const link = this.toolLinks.find((candidate) => candidate.name === name);
+    if (!link) {
+      return;
+    }
+    const state = link.panel && this.panelKey ? { [this.panelKey]: link.panel } : undefined;
+    this[NavigationMixin.Navigate](await tabPageReference(link.tabName, state));
   }
 }

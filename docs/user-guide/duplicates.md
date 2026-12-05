@@ -68,13 +68,14 @@ households this way, never with Salesforce's own account merge. The full steps a
 
 You should see: "The two households are now one." Merged pairs leave the list.
 
-To merge the obvious duplicates in one go, an admin opens **Auto-Merge** on the same tab, clicks
+To merge the obvious duplicates in one go, an admin selects **Auto-Merge** under **More
+Duplicate Tools** on the same tab, which opens it on the **Advanced Duplicates** tab, clicks
 **Preview Exact Matches**, reads the pairs and confirms. A run can be undone for 15 days from
 **Recent Runs**. See [Auto-Merge](../admin-guide/duplicates.md#auto-merge).
 
 Two copies of something else (two funds, two appeals, two programs) can be merged by an admin
-in **Merge Records** on the same tab, once it is turned on. Ask your admin; see
-[Merge Records](../admin-guide/duplicates.md#merge-records).
+in **Merge Records**, also under **More Duplicate Tools**, once it is turned on. Ask your admin;
+see [Merge Records](../admin-guide/duplicates.md#merge-records).
 
 ## Why a Pair Is Suggested
 

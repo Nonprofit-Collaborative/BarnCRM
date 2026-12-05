@@ -14,7 +14,9 @@ Rules:
 | Package | Tab | Motif |
 |---|---|---|
 | core | Address__c | Custom78: Map |
+| core | Advanced_Duplicates | Custom6: Triangle |
 | core | Affiliation__c | Custom33: Desk |
+| core | Archive_And_Backup | Custom12: Circle |
 | core | Automation | Custom32: Factory |
 | core | BarnCRM_Home | Custom1: Heart |
 | core | BarnCRM_Settings | Custom67: Gears |

@@ -158,7 +158,8 @@ and similar names. Two settings sit beside the row, each with a default you can 
 - **Exact match for auto-merge** (default **Name and email**): what two people must share
   exactly before [auto-merge](#auto-merge) takes them: **Name and email**, **Name and phone**,
   **Name, email and phone** or **Name and birthdate**.
-- **Turn on merge records** (default off): turns on [Merge Records](#merge-records) on the tab.
+- **Turn on merge records** (default off): turns on [Merge Records](#merge-records) on the
+  **Advanced Duplicates** tab.
 
 ### Similar Names
 
@@ -202,9 +203,10 @@ when two funds are compared; you can still change it before you merge.
 
 ### Auto-Merge
 
-The **Auto-Merge** area of the **Duplicate Matching** tab merges the obvious duplicates in one
-go, so you stop merging them one pair at a time. It needs Manage BarnCRM Settings (BarnCRM
-Admin) and BarnCRM Duplicate Review, like the review list it works from.
+**Auto-Merge** merges the obvious duplicates in one go, so you stop merging them one pair at a
+time. It needs Manage BarnCRM Settings (BarnCRM Admin) and BarnCRM Duplicate Review, like the
+review list it works from. It is on the **Advanced Duplicates** tab: on the **Duplicate
+Matching** tab, under **More Duplicate Tools**, select **Auto-Merge**.
 
 1. Click **Preview Exact Matches**. BarnCRM reads the people pairs waiting in the review list
    and keeps only those that meet **Exact match for auto-merge**: the same first and last name
@@ -244,7 +246,8 @@ The objects offered are BarnCRM's own objects that you may edit, delete and rest
 Recycle Bin. BarnCRM's logs, journals and settings objects are never offered. Where BarnCRM is
 installed without a namespace (an unmanaged install), every custom object is offered.
 
-1. Open the **Duplicate Matching** tab, then **Merge Records**.
+1. Open the **Duplicate Matching** tab and, under **More Duplicate Tools**, select **Merge
+   Records**. The **Advanced Duplicates** tab opens on **Merge Records**.
 2. Choose the **Object**, then the two records. Click **Compare**.
 3. Choose the **Record to Keep**. The other one goes to the Recycle Bin.
 4. Read the fields side by side. For each field, the value the record keeps is selected; it

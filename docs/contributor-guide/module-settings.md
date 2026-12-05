@@ -16,6 +16,9 @@ Core names no module: everything below ships in the module's own package.
    literal: `true`, `30`, `"Contact"`. Checkbox, Number and Picklist rows must ship one. A value
    the module writes for itself, never shown on the console, is a `Hidden` row with its
    `Setting_Key__c`.
+   A Checkbox row whose turning on needs a confirmation says why in `Turn_On_Confirmation__c`
+   (at most 255 characters): the console asks with that text before turning it on, and while
+   the setting is on the row says who turned it on and when (`SettingsService.turnedOnNote`).
 3. **Keys are unique across packages.** The store names a value by the row's DeveloperName and
    every package shares one namespace, so two packages cannot ship the same DeveloperName, and
    group plus key cannot repeat. Prefer the module's name at the front of a new DeveloperName.

@@ -155,12 +155,11 @@ private class ArchiveErasureTest {
 			BigObjectArchiveJob.queuedForTest = new List<Object>();
 			System.Assert.isTrue(new ArchiveErasureExtension().erase(Id.valueOf(PERSON)).isEmpty(), 'Nothing to say');
 			System.Assert.isTrue(BigObjectArchiveJob.queuedForTest.isEmpty(), 'Nothing queued');
-			ModuleExtensions.stubForTest(PersonErasureExtension.class, 'None', null, true);
-			List<PersonErasureExtension> asked = PersonErasureExtensions.installed();
-			System.Assert.isTrue(
-				asked.size() == 1 && asked[0] instanceof ArchiveErasureExtension,
-				'Asked as an extension'
-			);
+			Boolean asked = false;
+			for (PersonErasureExtension extension : PersonErasureExtensions.installed()) {
+				asked |= extension instanceof ArchiveErasureExtension;
+			}
+			System.Assert.isTrue(asked, 'Asked as an extension, registered in the module catalog');
 		}
 	}
 }

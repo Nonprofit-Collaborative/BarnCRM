@@ -201,4 +201,50 @@ private class DataManagerControllerTest {
 			Assert.isTrue(DataManagerController.orgOptimizerInstalled(), 'Installed, the card shows.');
 		}
 	}
+
+	/** Stands in for a module's tools on Data Manager. */
+	private class OneTool implements ToolLinkProvider {
+		public List<ToolLink> toolLinks(String page) {
+			List<ToolLink> links = new List<ToolLink>();
+			if (page == ToolLink.DATA_MANAGER) {
+				links.add(
+					new ToolLink('backup', 'Backup Sets', 'Saves.', 'standard:database', 'Archive_And_Backup', 'backup')
+				);
+			}
+			return links;
+		}
+	}
+
+	@IsTest
+	static void listsTheToolsModulesAddToDataManager() {
+		System.runAs(TestUsers.admin()) {
+			ModuleExtensions.stubForTest(ToolLinkProvider.class, 'Example', new OneTool(), true);
+
+			List<ToolLink> links = DataManagerController.getToolLinks();
+
+			Assert.areEqual(1, links.size());
+			Assert.areEqual('Archive_And_Backup', links[0].tabName);
+			Assert.areEqual('backup', links[0].panel);
+			Assert.areEqual(ToolLink.GROUP_FIND_CHANGE, links[0].groupName, 'Find and Change unless it says otherwise');
+		}
+	}
+
+	@IsTest
+	static void backupRunsAreListedOnlyForSomeoneWhoMayRunBackups() {
+		System.runAs(TestUsers.admin()) {
+			insert as system new Import_Batch__c(
+				Operation__c = DataJobs.OPERATION_BACKUP,
+				Status__c = ImportBatchService.STATUS_COMPLETE,
+				Committed_By__c = UserInfo.getUserId(),
+				Operation_JSON__c = '{"version":1,"name":"Volunteers"}'
+			);
+			List<DataJobs.Run> runs = DataManagerController.getBackupRuns();
+			Assert.areEqual(1, runs.size());
+			Assert.areEqual('Volunteers', runs[0].detail);
+		}
+		User staff = TestUsers.standardUserWith('BackupRunsStaff', new List<String>{ 'BarnCRM_Find_And_Export' });
+		System.runAs(staff) {
+			Assert.isNull(DataManagerController.getBackupRuns(), 'Not an administrator');
+		}
+	}
 }

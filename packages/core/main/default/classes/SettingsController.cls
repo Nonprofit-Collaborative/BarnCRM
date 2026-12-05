@@ -131,11 +131,27 @@ public with sharing class SettingsController {
 		@AuraEnabled
 		public String suggestedValue;
 		/**
-		 * Who turned a checkbox on and when, shown under it while it is on: Skip Backup Before
-		 * Archive, from its newest Setting Change, written on the server by the save.
+		 * Who turned a riskier checkbox on and when (one with a Turn On Confirmation), shown under
+		 * it while it is on, from its newest Setting Change, written on the server by the save.
 		 */
 		@AuraEnabled
 		public String turnedOnNote;
+		/**
+		 * The dialog that confirms turning a riskier checkbox on, from its module's help catalog;
+		 * null for every other setting, which turns on without asking.
+		 */
+		@AuraEnabled
+		public Confirmation turnOnConfirmation;
+	}
+
+	/** A confirmation dialog's words. */
+	public class Confirmation {
+		@AuraEnabled
+		public String title;
+		@AuraEnabled
+		public String message;
+		@AuraEnabled
+		public String button;
 	}
 
 	public class Option {
@@ -803,8 +819,11 @@ public with sharing class SettingsController {
 		}
 		Boolean isCheckbox = TYPE_CHECKBOX.equalsIgnoreCase(definition.Data_Type__c);
 		setting.checked = isCheckbox && value == true;
-		if (setting.checked && ArchiveBackupGate.SKIP_KEY.equalsIgnoreCase(definition.Setting_Key__c)) {
-			setting.turnedOnNote = ArchiveBackupGate.turnedOnNote();
+		if (isCheckbox && String.isNotBlank(definition.Turn_On_Confirmation__c)) {
+			setting.turnOnConfirmation = confirmationOf(definition);
+			if (setting.checked) {
+				setting.turnedOnNote = SettingsService.turnedOnNote(settingsObject, definition.Setting_Key__c);
+			}
 		}
 		// A checkbox is never blank (its shipped value is on the record).
 		setting.unsavedDefault =
@@ -815,6 +834,18 @@ public with sharing class SettingsController {
 		setting.detectionMayChange = detected != null && !detected.equals(setting.value);
 		describeBlankText(definition, settingsObject, setting);
 		return setting;
+	}
+
+	/**
+	 * The turn-on dialog of a riskier checkbox: what its Turn On Confirmation says, under one
+	 * title and button for every such setting.
+	 */
+	private static Confirmation confirmationOf(Setting_Definition__mdt definition) {
+		Confirmation dialog = new Confirmation();
+		dialog.title = BarnHelp.text('Core', 'Core_Settings_ConfirmTurnOnTitle');
+		dialog.message = definition.Turn_On_Confirmation__c.trim();
+		dialog.button = BarnHelp.text('Core', 'Core_Settings_ConfirmTurnOnButton');
+		return dialog;
 	}
 
 	private static final String TYPE_TEXT = 'Text';

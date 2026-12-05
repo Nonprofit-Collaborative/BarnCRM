@@ -67,19 +67,33 @@ jest.mock(
   },
   { virtual: true }
 );
-jest.mock(
-  '@salesforce/apex/ArchiveController.canViewArchive',
-  () => {
-    const { createApexTestWireAdapter } = require('@salesforce/sfdx-lwc-jest');
-    return { default: createApexTestWireAdapter(jest.fn()) };
-  },
-  { virtual: true }
-);
+jest.mock('@salesforce/apex/DataManagerController.getToolLinks', () => ({ default: jest.fn() }), {
+  virtual: true
+});
 import findToolStateKey from '@salesforce/apex/DataManagerController.findToolStateKey';
 import orgOptimizerInstalled from '@salesforce/apex/DataManagerController.orgOptimizerInstalled';
 import panelStateKey from '@salesforce/apex/DataManagerController.panelStateKey';
-import canViewArchive from '@salesforce/apex/ArchiveController.canViewArchive';
+import getToolLinks from '@salesforce/apex/DataManagerController.getToolLinks';
 import { CurrentPageReference } from 'lightning/navigation';
+
+/** The tools the server lists for an administrator, as ToolLinkProvider rows. */
+function link(name, iconName) {
+  return {
+    name,
+    label: `c.Core_DataManager_${name}Title`,
+    description: `The ${name} tool.`,
+    iconName,
+    groupName: 'findChange',
+    tabName: 'Archive_And_Backup',
+    panel: name
+  };
+}
+const BACKUP_LINK = {
+  ...link('backup', 'standard:database'),
+  label: 'c.Core_DataManager_BackupTitle'
+};
+const ARCHIVE_LINK = link('archive', 'standard:shipment');
+const ARCHIVED_LINK = link('archived', 'standard:record_lookup');
 
 // eslint-disable-next-line @lwc/lwc/no-async-operation
 const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
@@ -96,7 +110,8 @@ function select(element, name) {
   one(element, 'tools').dispatchEvent(new CustomEvent('select', { detail: { name } }));
 }
 
-async function render(optimizerInstalled = true) {
+async function render(optimizerInstalled = true, links = [BACKUP_LINK, ARCHIVE_LINK]) {
+  getToolLinks.mockResolvedValue(links);
   const element = createElement('c-data-manager', { is: DataManager });
   document.body.appendChild(element);
   orgOptimizerInstalled.emit(optimizerInstalled);
@@ -183,26 +198,55 @@ describe('c-data-manager', () => {
     expect(titles.backup).toBe('c.Core_DataManager_BackupTitle');
   });
 
-  it('shows Archived Records to holders of the big object grant and opens it on this page', async () => {
-    const element = await render();
-    expect(tiles(element).map((tile) => tile.name)).not.toContain('archived');
-    canViewArchive.emit(true);
-    await flush();
+  it('shows the tools the server lists, and opens the tab each lives on, on its panel', async () => {
+    const element = await render(true, [BACKUP_LINK, ARCHIVE_LINK, ARCHIVED_LINK]);
     expect(tiles(element).map((tile) => tile.name)).toContain('archived');
+    panelStateKey.emit('c__panel');
     select(element, 'archived');
     await flush();
-    expect(mockNavigate).not.toHaveBeenCalled();
-    expect(one(element, 'panel').querySelector('c-archived-records')).not.toBeNull();
+    expect(mockNavigate).toHaveBeenLastCalledWith({
+      type: 'standard__navItemPage',
+      attributes: { apiName: 'Archive_And_Backup' },
+      state: { c__panel: 'archived' }
+    });
+    expect(one(element, 'panel')).toBeNull();
+    expect(element.shadowRoot.querySelector('c-archived-records')).toBeNull();
+  });
+
+  it('shows only Core tools when the server lists none, or cannot list them', async () => {
+    let element = await render(true, []);
+    let names = tiles(element).map((tile) => tile.name);
+    expect(names).not.toContain('backup');
+    expect(names).toContain('find');
+    document.body.removeChild(element);
+
+    getToolLinks.mockRejectedValue(new Error('No access'));
+    element = createElement('c-data-manager', { is: DataManager });
+    document.body.appendChild(element);
+    orgOptimizerInstalled.emit(true);
+    await flush();
+    names = tiles(element).map((tile) => tile.name);
+    expect(names).not.toContain('backup');
+    expect(names).toContain('find');
   });
 
   it('opens the panel a link names in the page state, by the namespaced key', async () => {
     const element = await render();
-    CurrentPageReference.emit({ state: { c__panel: 'archived' } });
+    CurrentPageReference.emit({ state: { c__panel: 'files' } });
     await flush();
     expect(one(element, 'panel')).toBeNull();
     panelStateKey.emit('c__panel');
     await flush();
-    expect(one(element, 'panel').querySelector('c-archived-records')).not.toBeNull();
+    expect(one(element, 'panel').querySelector('c-files-import')).not.toBeNull();
+  });
+
+  it('leaves a panel that lives on another tab to that tab', async () => {
+    const element = await render();
+    panelStateKey.emit('c__panel');
+    CurrentPageReference.emit({ state: { c__panel: 'archived' } });
+    await flush();
+    expect(one(element, 'panel')).toBeNull();
+    expect(one(element, 'tools')).not.toBeNull();
   });
 
   it('ignores a page state naming no panel', async () => {
@@ -220,14 +264,27 @@ describe('c-data-manager', () => {
     expect(tiles(element).map((tile) => tile.name)).toContain('duplicates');
   });
 
-  it('opens Backup Sets on this page, with a way back to the hub', async () => {
+  it('opens Backup Sets on the Archive and Backup tab', async () => {
     const element = await render();
+    panelStateKey.emit('c__panel');
     select(element, 'backup');
+    await flush();
+    expect(mockNavigate).toHaveBeenLastCalledWith({
+      type: 'standard__navItemPage',
+      attributes: { apiName: 'Archive_And_Backup' },
+      state: { c__panel: 'backup' }
+    });
+    expect(one(element, 'tools')).not.toBeNull();
+  });
+
+  it('opens Import Files on this page, with a way back to the hub', async () => {
+    const element = await render();
+    select(element, 'files');
     await flush();
     expect(mockNavigate).not.toHaveBeenCalled();
     expect(one(element, 'tools')).toBeNull();
-    expect(one(element, 'panel').querySelector('c-backup-sets')).not.toBeNull();
-    expect(one(element, 'panel').querySelector('c-files-import')).toBeNull();
+    expect(one(element, 'panel').querySelector('c-files-import')).not.toBeNull();
+    expect(one(element, 'panel').querySelector('c-saved-maps')).toBeNull();
 
     one(element, 'back').click();
     await flush();

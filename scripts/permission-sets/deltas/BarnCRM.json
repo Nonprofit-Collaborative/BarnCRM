@@ -156,6 +156,8 @@
         "Setup_Change__c": {"allowCreate": "false", "allowDelete": "false", "allowEdit": "false", "allowRead": "true", "modifyAllRecords": "false", "viewAllRecords": "true"}
       },
       "tabSettings": {
+        "Advanced_Duplicates": {"visibility": "Visible"},
+        "Archive_And_Backup": {"visibility": "Visible"},
         "Automation": {"visibility": "Visible"},
         "Brand__c": {"visibility": "Available"},
         "Legal_Entity__c": {"visibility": "Available"},

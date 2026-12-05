@@ -48,9 +48,10 @@ public with sharing class FindExportBatch implements Database.Batchable<SObject>
 	/** An archive: every field it saves, headed by API name, and its bulk delete job. */
 	private Set<String> archiveFields;
 	private Id archiveJobId;
-	/** A Backup Set run: the archive's file, no delete, and its Backup job. */
-	private Id backupJobId;
-	/** An archive's or a Backup Set run's parts, in order, so they can be found again. */
+	/** A data job's export: the job, and the `ExportFinishHandler` its finish hands the result to. */
+	private Id finishJobId;
+	private String finishHandler;
+	/** An archive's or a data job export's parts, in order, so they can be found again. */
 	private List<Id> documentIds = new List<Id>();
 	/**
 	 * A backup before an archive rule run: the cascade-delete related records the archive
@@ -73,8 +74,8 @@ public with sharing class FindExportBatch implements Database.Batchable<SObject>
 	}
 
 	/**
-	 * The backup before an archive rule run: a Backup Set run's file of the records, plus
-	 * the related records of each kind in `childKinds`, read with each chunk in user mode.
+	 * A backup with related records: a data job export's file of the records, plus the related
+	 * records of each kind in `childKinds`, read with each chunk in user mode.
 	 */
 	public static FindExportBatch forArchiveBackup(
 		String queryJson,
@@ -82,9 +83,10 @@ public with sharing class FindExportBatch implements Database.Batchable<SObject>
 		String tag,
 		Integer rowLimit,
 		Id jobId,
-		List<ArchiveRecordJson.ChildKind> childKinds
+		List<ArchiveRecordJson.ChildKind> childKinds,
+		Type finishHandler
 	) {
-		FindExportBatch backup = forBackup(queryJson, fields, tag, rowLimit, jobId);
+		FindExportBatch backup = forBackup(queryJson, fields, tag, rowLimit, jobId, finishHandler);
 		backup.childParts = new Map<String, ChildPart>();
 		for (ArchiveRecordJson.ChildKind kind : childKinds) {
 			ChildPart part = new ChildPart();
@@ -103,7 +105,7 @@ public with sharing class FindExportBatch implements Database.Batchable<SObject>
 
 	/**
 	 * An archive's export: the query's records with these fields, at most `rowLimit`,
-	 * whose finish hands the bulk delete job the rows written.
+	 * whose finish hands the bulk delete job the rows written (`BulkDeleteExportFinish`).
 	 */
 	public static FindExportBatch forArchive(
 		String queryJson,
@@ -112,26 +114,40 @@ public with sharing class FindExportBatch implements Database.Batchable<SObject>
 		Integer rowLimit,
 		Id jobId
 	) {
-		FindExportBatch archive = new FindExportBatch(queryJson, null, tag, rowLimit);
-		archive.archiveFields = new Set<String>(fields);
+		FindExportBatch archive = fileExport(queryJson, fields, tag, rowLimit);
 		archive.archiveJobId = jobId;
-		// Smaller still when the destination asks: a multipart request holds the part more than once.
-		Integer asked = OffPlatformSendBatch.destination()?.partChars();
-		archive.partChars = Math.min(charsPerPart, Math.min(archiveCharsPerPart, asked ?? archiveCharsPerPart));
+		archive.finishJobId = jobId;
+		archive.finishHandler = ExportFinish.nameOf(BulkDeleteExportFinish.class);
 		return archive;
 	}
 
-	/** A Backup Set run: the backup file, whose finish completes the Backup job. */
+	/**
+	 * A data job's backup file of the query's records with these fields, at most `rowLimit`,
+	 * deleting nothing; its finish hands the result to `finishHandler`, an
+	 * `ExportFinishHandler` the job's tool provides.
+	 */
 	public static FindExportBatch forBackup(
 		String queryJson,
 		List<String> fields,
 		String tag,
 		Integer rowLimit,
-		Id jobId
+		Id jobId,
+		Type finishHandler
 	) {
-		FindExportBatch backup = forArchive(queryJson, fields, tag, rowLimit, null);
-		backup.backupJobId = jobId;
+		FindExportBatch backup = fileExport(queryJson, fields, tag, rowLimit);
+		backup.finishJobId = jobId;
+		backup.finishHandler = ExportFinish.nameOf(finishHandler);
 		return backup;
+	}
+
+	/** An archive-shaped export: every field headed by API name, in parts sized to be sent on. */
+	private static FindExportBatch fileExport(String queryJson, List<String> fields, String tag, Integer rowLimit) {
+		FindExportBatch made = new FindExportBatch(queryJson, null, tag, rowLimit);
+		made.archiveFields = new Set<String>(fields);
+		// Smaller still when the destination asks: a multipart request holds the part more than once.
+		Integer asked = OffPlatformSendBatch.destination()?.partChars();
+		made.partChars = Math.min(charsPerPart, Math.min(archiveCharsPerPart, asked ?? archiveCharsPerPart));
+		return made;
 	}
 
 	/**
@@ -315,26 +331,17 @@ public with sharing class FindExportBatch implements Database.Batchable<SObject>
 			),
 			firstDocumentId
 		);
-		if (archiveJobId != null) {
-			BulkDeleteService.afterArchiveExport(
-				archiveJobId,
-				failed,
-				rowsWritten,
-				titleOf(objectName, tag, 1),
-				documentIds
-			);
-		}
-		if (backupJobId != null) {
-			BackupSetService.afterExport(
-				backupJobId,
-				failed,
-				rowsWritten,
-				parts,
-				firstDocumentId,
-				titleOf(objectName, tag, 1),
-				rowsWritten >= rowLimit,
-				documentIds
-			);
+		if (finishJobId != null) {
+			ExportFinish result = new ExportFinish();
+			result.jobId = finishJobId;
+			result.failed = failed;
+			result.rows = rowsWritten;
+			result.parts = parts;
+			result.firstDocumentId = firstDocumentId;
+			result.firstTitle = titleOf(objectName, tag, 1);
+			result.full = rowsWritten >= rowLimit;
+			result.documentIds = documentIds;
+			ExportFinish.handler(finishHandler, finishJobId)?.afterExport(result);
 		}
 	}
 
