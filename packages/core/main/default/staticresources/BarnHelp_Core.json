@@ -680,6 +680,7 @@
     "Core_Feature_ConfirmMessage": "{0} will be turned on for everyone, with its pages, settings and automations. It can't be turned off again.",
     "Core_Feature_DataManager_Description": "Import, find, update and delete records in bulk, all from Data Manager.",
     "Core_Feature_DuplicateReview_Description": "Suggests people and households that look like duplicates, for you to review and merge, and lets you choose what pairs them.",
+    "Core_Feature_GovernanceHub_Description": "Boards and their meetings, votes and minutes, a policy library with acknowledgments, compliance obligations, agreements and a data protection log, in the BarnCRM Members and Partners app.",
     "Core_Feature_HouseholdUpkeep_ConfirmNote": "It adds the Households tab. Create households with New Household on BarnCRM Home, not the standard New button.",
     "Core_Feature_HouseholdUpkeep_Description": "Creates, names and tidies households as people are added, changed and removed.",
     "Core_Feature_HouseholdUpkeep_NpspBlocked": "NPSP households are still in use in this org. Adopt them with Adopt NPSP Households on the Migration Assistant tab (the BarnCRM Migration package), set NPSP's Account Model to One-to-One or Individual, then turn this on, so NPSP and BarnCRM never both make a household for the same person. See NPSP Households in the Admin Guide.",

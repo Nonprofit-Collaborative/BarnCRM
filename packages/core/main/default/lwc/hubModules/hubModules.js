@@ -26,7 +26,6 @@ const LOGOS = {
   LogicModels: 'BarnCRM_Patch_Logic_Models_Logo',
   Forms: 'BarnCRM_Patch_Forms_Logo',
   Events: 'BarnCRM_Patch_Events_Logo',
-  CorporateHub: 'BarnCRM_Patch_Corporate_Hub_Logo',
   Memberships: 'BarnCRM_Patch_Memberships_Logo',
   Portal: 'BarnCRM_Patch_Portal_Logo',
   Scholarships: 'BarnCRM_Patch_Scholarships_Logo',
@@ -42,7 +41,6 @@ function logoUrl(name) {
 // tab's icon, so the icon here matches the tab. Others keep the apps icon.
 const FALLBACK_TABS = {
   Portal: 'Portal__c',
-  CorporateHub: 'Corporate_Hub',
   Payments: 'Payment__c',
   Scholarships: 'Scholarships',
   Memberships: 'Membership_Term__c',

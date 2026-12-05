@@ -318,7 +318,7 @@ private class NpspHouseholdSourceStandInTest {
 
 			Assert.isTrue(
 				found == null || found.key() == NpspHouseholdSource.NPC,
-				'Null without the Mirror package, its source with it'
+				'Null without BarnCRM Nonprofit, its source with it'
 			);
 		}
 	}

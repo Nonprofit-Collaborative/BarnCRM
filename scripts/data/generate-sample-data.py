@@ -22,7 +22,7 @@ Usage:
 
 Writes:
     packages/sampledata/main/default/staticresources/SampleData.json
-    packages/giving/main/default/staticresources/GivingSampleData.json
+    packages/nonprofit/main/default/staticresources/GivingSampleData.json
 
 See data/sample/README.md for the JSON structure and regeneration notes.
 """
@@ -47,7 +47,7 @@ OUTPUT_PATH = (
 GIVING_OUTPUT_PATH = (
     REPO_ROOT
     / "packages"
-    / "giving"
+    / "nonprofit"
     / "main"
     / "default"
     / "staticresources"

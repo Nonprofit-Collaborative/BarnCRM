@@ -39,7 +39,7 @@ takes the apps in a queued job: wait a minute and reload before checking the App
 ## T-APP-03: Module Pages Reach the Apps That Host Them
 
 **Purpose:** confirm a source deploy adds each deployed module's pages to the app that hosts them, the Setup Assistant lists them for a package install, and the home page links each module's app.
-**Prerequisites:** an org deployed with `scripts/org/deploy-packages.sh` (Core, Rollup Builder, Fundraising, Mirror, Forms, Memberships, Corporate Hub, Grants and Scholarships and Outbound Grants); admin user and staff user.
+**Prerequisites:** an org deployed with `scripts/org/deploy-packages.sh` (Core, Rollup Builder, Fundraising, Mirror, Forms, Memberships, Grants and Scholarships and Outbound Grants); admin user and staff user.
 
 | Step | Action | Expected result |
 |---|---|---|
@@ -49,7 +49,7 @@ takes the apps in a queued job: wait a minute and reload before checking the App
 | 4 | Open **BarnCRM Console**, **Contacts**, a contact with gifts, then a gift from its related list. | The gift opens on the same record page as in **BarnCRM Fundraising**. |
 | 5 | From the App Launcher, search for "BarnCRM Rollup Builder". | No such app is listed; the **Rollup Builder** tab is. |
 | 6 | Open **BarnCRM Console**, **Home**, **Setup Checklist**, **Modules**. | Under **BarnCRM Memberships**: "Add to the module's app if they are not there, or to BarnCRM Console for a module with no app: Memberships Home, Memberships" and "Add to BarnCRM Admin Console: Membership Levels", then the App Manager steps. A module not installed lists no pages. |
-| 7 | On the **BarnCRM Console** home page, look at **Modules**. | **BarnCRM Fundraising** has an **Open the App** link that opens **BarnCRM Fundraising**; Memberships and Corporate Hub open **BarnCRM Members and Partners**; Scholarships and Outbound Grants opens **BarnCRM Grants**; Forms, Portal Builder and **BarnCRM Rollup Builder** have none. |
+| 7 | On the **BarnCRM Console** home page, look at **Modules**. | **BarnCRM Fundraising** has an **Open the App** link that opens **BarnCRM Fundraising**; Memberships opens **BarnCRM Members and Partners**; Scholarships and Outbound Grants opens **BarnCRM Grants**; Forms, Portal Builder and **BarnCRM Rollup Builder** have none. |
 | 8 | As staff, open **BarnCRM Console**. | A module page shows only if the staff user's access allows it; no admin page is listed. |
 
 **Cleanup:** none.
@@ -130,7 +130,7 @@ household and an organization owned by that user.
 ## The Module Apps and Hosted Pages (T-APP-08 to T-APP-15, T-APP-18)
 
 Event Management, Project Management, Fundraising, Grants, Programs and Volunteers have an app of
-their own. Memberships and Corporate Hub fill **BarnCRM Members and Partners**, a Core app;
+their own. Governance Hub (Core) and Memberships fill **BarnCRM Members and Partners**, a Core app;
 Scholarships and Outbound Grants joins **BarnCRM Grants**; Forms, Portal Builder and BarnCRM
 Connector have no app, and their permission sets show BarnCRM Console or BarnCRM Admin
 Console instead. Every org, scratch and Developer Edition included, gets all nine apps
@@ -174,18 +174,18 @@ Console instead. Every org, scratch and Developer Edition included, gets all nin
 | 2 | Open **BarnCRM Admin Console**. | **Portal Builder Home**, **Portals** and **Portal Accesses** are there, before **Error Log**. |
 | 3 | As staff, open the App Launcher and type `Portal`. | No portal page is listed (only Portal Builder Admin shows them). |
 
-## T-APP-11: Corporate Hub in BarnCRM Members and Partners
+## T-APP-11: Governance Hub in BarnCRM Members and Partners
 
-**Purpose:** confirm Corporate Hub alone fills BarnCRM Members and Partners with every Corporate Hub page.
-**Prerequisites:** an org with Corporate Hub and without Memberships; admin user; staff user with the Team Member role (so Corporate Hub Staff).
+**Purpose:** confirm Governance Hub alone fills BarnCRM Members and Partners with every Governance Hub page.
+**Prerequisites:** an org with Governance Hub turned on and without Memberships; admin user; staff user with the Team Member role (so Governance Hub Staff).
 
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | As admin, open the App Launcher and type `Members`. | **BarnCRM Members and Partners** is listed with Patch wearing a green Member sash. |
-| 2 | Open it and its navigation menu. | Console navigation with the Barn Navy header. It opens on **Corporate Hub Home**. Tabs: **Corporate Hub Home**, **Library Documents**, **Compliance Obligations**, **Agreements**, **Boards and Committees**, **Board Meetings**, **Processing Activities**, **Data Subject Requests**, **Data Breaches**, **Reports**, **Dashboards**, **Error Log** (last). |
+| 2 | Open it and its navigation menu. | Console navigation with the Barn Navy header. It opens on **Governance Hub Home**. Tabs: **Governance Hub Home**, **Library Documents**, **Compliance Obligations**, **Agreements**, **Boards and Committees**, **Board Meetings**, **Processing Activities**, **Data Subject Requests**, **Data Breaches**, **Reports**, **Dashboards** (last). No **Error Log** tab. |
 | 3 | Open **Board Meetings** and a meeting. | It opens on the Board Meeting record page with its panel. |
-| 4 | Open **BarnCRM Console**. | No Corporate Hub page is listed. |
-| 5 | As staff, open the App Launcher and type `Members`. | **BarnCRM Members and Partners** is listed. A user with neither a Corporate Hub nor a Memberships permission set does not see it. |
+| 4 | Open **BarnCRM Console**. | No Governance Hub page is listed. |
+| 5 | As staff, open the App Launcher and type `Members`. | **BarnCRM Members and Partners** is listed. A user with neither a Governance Hub nor a Memberships permission set does not see it. |
 
 ## T-APP-12: BarnCRM Projects
 
@@ -213,15 +213,15 @@ a Platform-only scratch org).
 
 ## T-APP-14: Memberships in BarnCRM Members and Partners
 
-**Purpose:** confirm Memberships fills BarnCRM Members and Partners and comes first when Corporate Hub is installed too.
-**Prerequisites:** an org with Memberships and Corporate Hub; admin user; staff user with the Team Member role (so Memberships Staff).
+**Purpose:** confirm Memberships fills BarnCRM Members and Partners after Governance Hub's pages.
+**Prerequisites:** an org with Memberships and Governance Hub turned on; admin user; staff user with the Team Member role (so Memberships Staff).
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | As admin, open **BarnCRM Members and Partners** and its navigation menu. | It opens on **Memberships Home**. Tabs: **Memberships Home**, **Memberships**, **Membership Levels**, then the Corporate Hub pages of T-APP-11, **Reports**, **Dashboards** (last). No **Error Log** tab. |
+| 1 | As admin, open **BarnCRM Members and Partners** and its navigation menu. | It opens on **Governance Hub Home**. Tabs: the Governance Hub pages of T-APP-11, then **Memberships Home**, **Memberships**, **Membership Levels**, **Reports**, **Dashboards** (last). No **Error Log** tab. With Governance Hub off, the staff user's menu starts at **Memberships Home**. |
 | 2 | Open a membership. | It opens as a workspace tab on the membership record page. |
 | 3 | Open **BarnCRM Admin Console**. | **Membership Levels** is there too, before **Error Log**. |
-| 4 | Open **BarnCRM Fundraising**, **BarnCRM Grants**, **BarnCRM Programs** and **BarnCRM Volunteers**. | None lists a Memberships or Corporate Hub page. |
+| 4 | Open **BarnCRM Fundraising**, **BarnCRM Grants**, **BarnCRM Programs** and **BarnCRM Volunteers**. | None lists a Memberships or Governance Hub page. |
 | 5 | On BarnCRM Home, find Memberships under **Modules**. | Its **Open the App** link opens **BarnCRM Members and Partners**. |
 | 6 | As staff, open the App Launcher and type `Members`. | **BarnCRM Members and Partners** is listed. |
 
@@ -257,7 +257,7 @@ a Platform-only scratch org).
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open each module app from the App Launcher. | The first tab and the page title are: BarnCRM Events, **Events Home**; BarnCRM Fundraising, **Fundraising Home**; BarnCRM Grants, **Grants Home**; BarnCRM Members and Partners, **Memberships Home** (or **Corporate Hub Home** without Memberships); BarnCRM Programs, **Programs Home**; BarnCRM Projects, **Projects Home**; BarnCRM Volunteers, **Volunteers Home**. None of these apps has an **Error Log** tab; it is the last tab of **BarnCRM Admin Console**. |
+| 1 | Open each module app from the App Launcher. | The first tab and the page title are: BarnCRM Events, **Events Home**; BarnCRM Fundraising, **Fundraising Home**; BarnCRM Grants, **Grants Home**; BarnCRM Members and Partners, **Governance Hub Home** (or **Memberships Home** with Governance Hub off); BarnCRM Programs, **Programs Home**; BarnCRM Projects, **Projects Home**; BarnCRM Volunteers, **Volunteers Home**. None of these apps has an **Error Log** tab; it is the last tab of **BarnCRM Admin Console**. |
 | 2 | On each home, look at the page. | The title and About This Tool at the top, the module's quick actions at the top right, then figures, then the module's lists. |
 | 3 | Open **BarnCRM Admin Console**. | It carries **Forms Home** and **Portal Builder Home**, and **Super Connector** with BarnCRM Connector installed. |
 

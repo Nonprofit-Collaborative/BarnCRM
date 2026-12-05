@@ -202,7 +202,7 @@ Every kit below needs the optional BarnCRM Migration package, which runs it (see
 [Migration Assistant](migration-assistant.md#how-to-turn-it-on)); each kit is also listed, with
 **Start**, on its **Migration Assistant** tab.
 
-With BarnCRM Mirror installed in the same org, on **Integrations**, Nonprofit Cloud
+With BarnCRM Nonprofit installed in the same org, on **Integrations**, Nonprofit Cloud
 Fundraising, click **Start Migration: NPC Relationships and Affiliations**. The
 Migration Assistant ([Migration Assistant](migration-assistant.md)) runs two steps, each with a
 preview, a check and an undo:
@@ -267,7 +267,7 @@ if your org differs, a step reports the missing field by name and copies nothing
 
 ### The Nonprofit Cloud Households Kit
 
-With BarnCRM Mirror installed in the same org, on **Integrations**, Nonprofit Cloud
+With BarnCRM Nonprofit installed in the same org, on **Integrations**, Nonprofit Cloud
 Fundraising, click **Start Migration: NPC Households**. Its one step, **Convert Nonprofit Cloud
 Households**, is done under **Households** on the Migration Assistant tab, where you preview,
 confirm the count, run and, if you need to, undo the conversion. Each Nonprofit Cloud household becomes a BarnCRM

@@ -160,29 +160,29 @@ class DeploySkipUnchanged(unittest.TestCase):
         config = [r for r in requests if "packages/core/main/default/labels" in r]
         self.assertEqual(len(config), 1)
         self.assertIn("packages/core/main/default/customMetadata", config[0])
-        modules = [r for r in requests if "packages/giving" in r]
+        modules = [r for r in requests if "packages/nonprofit" in r]
         self.assertEqual(len(modules), 1)
         self.assertIn("packages/rollups", modules[0])
-        self.assertIn("packages/mirror", modules[0])
+        self.assertIn("packages/forms", modules[0])
         rec = read_json(self.record())
         self.assertEqual(rec["orgId"], self.org)
         self.assertIn("core", rec["packages"])
-        self.assertIn("giving", rec["packages"])
+        self.assertIn("nonprofit", rec["packages"])
 
         # Unchanged: only Apex, for the coverage recompile.
         sent = self.sent()
         self.assertNotIn(OBJECTS, sent)
-        self.assertNotIn("packages/giving", sent)
+        self.assertNotIn("packages/nonprofit", sent)
         self.assertIn("packages/core/main/default/classes", sent)
-        self.assertIn("packages/giving/main/default/classes", sent)
+        self.assertIn("packages/nonprofit/main/default/classes", sent)
 
         # Unchanged, and no coverage read: no package at all.
         self.assertFalse([d for d in self.sent(apex_always="0") if d.startswith("packages/")])
 
         # One package changed: that package in full, the rest only Apex.
-        self.commit_change("packages/giving/README.md")
+        self.commit_change("packages/nonprofit/README.md")
         sent = self.sent()
-        self.assertIn("packages/giving", sent)
+        self.assertIn("packages/nonprofit", sent)
         self.assertNotIn("packages/rollups", sent)
         self.assertNotIn(OBJECTS, sent)
 
@@ -190,7 +190,7 @@ class DeploySkipUnchanged(unittest.TestCase):
         self.someone_deploys("0Af888888888888AAA")
         self.run_script("--adopt", "0Af888888888888")
         self.assertTrue(os.path.exists(self.record()))
-        self.assertNotIn("packages/giving", self.sent())
+        self.assertNotIn("packages/nonprofit", self.sent())
 
         # Another deploy came in before the adopted one: the record goes.
         self.someone_deploys("0Af777777777777AAA", "0Af666666666666AAA")
@@ -206,15 +206,15 @@ class DeploySkipUnchanged(unittest.TestCase):
         self.deploy()
         other = "00D000000000002AAA"
         shutil.copy(self.record(), self.record(other))
-        self.assertIn("packages/giving", self.sent(org=other))
-        self.assertIn("packages/giving", self.sent("--full"))
+        self.assertIn("packages/nonprofit", self.sent(org=other))
+        self.assertIn("packages/nonprofit", self.sent("--full"))
         with open(self.record(), "w", encoding="utf-8") as f:
             f.write("{not json")
-        self.assertIn("packages/giving", self.sent())
+        self.assertIn("packages/nonprofit", self.sent())
         self.commit_change("sfdx-project.json")
         self.assertIn(OBJECTS, self.sent())
         # Uncommitted change: everything, and no record kept.
-        with open(os.path.join(self.repo, "packages/giving/README.md"), "a", encoding="utf-8") as f:
+        with open(os.path.join(self.repo, "packages/nonprofit/README.md"), "a", encoding="utf-8") as f:
             f.write("\n")
         self.assertIn(OBJECTS, self.sent())
         self.assertFalse(os.path.exists(self.record()))
@@ -226,8 +226,8 @@ class DeploySkipUnchanged(unittest.TestCase):
         requests = self.deploy(FAKE_ORG_TYPE="Developer Edition")
         sent = [d for r in requests for d in r]
         self.assertIn("packages/events", sent)
-        self.assertIn("packages/funders", sent)
-        modules = [r for r in requests if "packages/giving" in r][0]
+        self.assertIn("packages/forms", sent)
+        modules = [r for r in requests if "packages/nonprofit" in r][0]
         later = requests[requests.index(modules) + 1 :]
         # Only the module tabs in the host apps.
         self.assertEqual(sum(1 for r in later if not r[0].startswith("packages/")), 1, later)
@@ -235,7 +235,7 @@ class DeploySkipUnchanged(unittest.TestCase):
         requests = self.deploy("--full")
         sent = [d for r in requests for d in r]
         self.assertIn("packages/events", sent)
-        modules = [r for r in requests if "packages/giving" in r][0]
+        modules = [r for r in requests if "packages/nonprofit" in r][0]
         later = requests[requests.index(modules) + 1 :]
         self.assertEqual(sum(1 for r in later if not r[0].startswith("packages/")), 1, later)
 

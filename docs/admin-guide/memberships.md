@@ -32,10 +32,10 @@ they are installed.
 Install it from **Module Manager** (see [Module Manager](module-manager.md)). When the install
 finishes, BarnCRM gives you, the person who installed it, the **Memberships Admin** permission
 set. Like every module it is installed **off**: turn it on in Module Manager when you are ready.
-Its pages are in **BarnCRM Members and Partners**, a Core app shared with Corporate Hub and
-shown to everyone with a Memberships permission set: Memberships Home (the app opens on it),
-Memberships and Membership Levels, then Corporate Hub's pages when it is installed, Reports,
-Dashboards and Error Log. **Membership Levels** is also in **BarnCRM Admin Console**.
+Its pages are in **BarnCRM Members and Partners**, a Core app shared with Governance Hub and
+shown to everyone with a Memberships permission set: Governance Hub's pages when it is turned on
+(the app then opens on Governance Hub Home), then Memberships Home, Memberships and Membership
+Levels, Reports and Dashboards. **Membership Levels** is also in **BarnCRM Admin Console**.
 
 ### Memberships Home
 

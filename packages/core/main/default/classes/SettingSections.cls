@@ -84,9 +84,9 @@ public with sharing class SettingSections {
 	public static final String FORMS = 'Forms';
 	/** The Logic Models module's row, which opens its Logic Models tab. */
 	public static final String LOGIC_MODELS = 'Logic Models';
-	/** The Corporate Hub module's reminder and acknowledgment settings. */
+	/** Governance Hub's reminder and acknowledgment settings. */
 	@NamespaceAccessible
-	public static final String CORPORATE_HUB = 'Corporate Hub';
+	public static final String CORPORATE_HUB = 'Governance Hub';
 	/** The Payments module's processor, mode and currency, and the link to Payments Setup. */
 	@NamespaceAccessible
 	public static final String PAYMENTS = 'Payments';

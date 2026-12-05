@@ -72,14 +72,14 @@ had none).
    It writes one file per kind of record into the `pilot-export` folder and prints a count for
    each. The folder holds every person's details: keep it on an encrypted disk, never email it,
    and delete it at step 16.
-8. **Remove the pilot packages**, last installed first: Mirror and any
-   other module, then Fundraising, then Rollup Builder, then Core. In Setup, **Installed Packages**, click **Uninstall** beside each one, or
+8. **Remove the pilot packages**, last installed first: any other module, then BarnCRM
+   Nonprofit, then Rollup Builder, then Core. In Setup, **Installed Packages**, click **Uninstall** beside each one, or
    run `sf package uninstall --package <04t of that package> --target-org pilot --wait 30`
    (`sf package installed list --target-org pilot` shows the identifiers). If Salesforce refuses
    because one of your own reports, flows or fields uses a BarnCRM component, it lists them:
    note each one, delete it (after saving a copy if you need it), and try again.
-9. **Install the managed packages**, Core first, then Rollup Builder, then Fundraising, then Mirror
-   and any other module:
+9. **Install the managed packages**, Core first, then Rollup Builder, then BarnCRM Nonprofit,
+   then any other module:
    `sf package install --package <04t> --target-org pilot --security-type AdminsOnly --wait 30`.
    `AdminsOnly` is **Install for Admins Only** on Salesforce's install screen; always choose it.
    Installing for all users gives every profile every BarnCRM custom permission, which makes

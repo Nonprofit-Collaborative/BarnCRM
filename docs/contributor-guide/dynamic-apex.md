@@ -21,7 +21,7 @@ at runtime.
 The shape, from `CampaignSyncService`:
 
 ```apex
-// detection-only: Campaign is resolved through describe so Mirror installs without it
+// detection-only: Campaign is resolved through describe so BarnCRM Nonprofit installs without it
 private static final String CAMPAIGN_OBJECT = 'Campaign';
 
 public static Schema.SObjectType campaignType() {
@@ -49,7 +49,7 @@ Rules:
 
 | Gate | Catches | Misses |
 | --- | --- | --- |
-| `check-standard-objects.sh` (denylist) | Opportunity, Campaign, Lead, Case, `PersonAccount`, `IsPersonAccount`, `GiftTransaction`, `__dlm`, and the Nonprofit Cloud objects, in Core, Giving, Volunteers, Programs and Funders; the same names in Mirror's object and field declarations (`packages/mirror/**/objects/`), outside their prose | Anything not on its list; Mirror's Apex, which may name them as strings |
+| `check-standard-objects.sh` (denylist) | Opportunity, Campaign, Lead, Case, `PersonAccount`, `IsPersonAccount`, `GiftTransaction`, `__dlm`, and the Nonprofit Cloud objects, in Core and every module; the same names in BarnCRM Nonprofit's object and field declarations (`packages/nonprofit/**/objects/`), outside their prose | Anything not on its list; the gift mirror and Nonprofit Cloud Apex of BarnCRM Nonprofit, which may name them as strings |
 | `check-object-allowlist.py` (allowlist, every package including Mirror and the vendor tree) | Any standard object not listed, in `new X(`, `List<X>`, `X.SObjectType`, `FROM X` | Plain declarations (`Campaign c;`), field tokens (`Account.PersonEmail`) |
 | `check-person-account-fields.py` (every package except the vendor tree) | A Person Account field (`IsPersonAccount`, `PersonEmail`, `Person...`, `__pc`, `__pr`) outside Apex strings and comments, in an `@salesforce/schema` import, a `field-name` attribute, or metadata outside its prose | Custom metadata records (data); a name held as text, which is the allowed seam |
 | Offline Apex compile (`check:apex`) | Nothing about org shape: it compiles against a schema that has everything | |

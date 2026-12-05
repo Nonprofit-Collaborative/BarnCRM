@@ -6,7 +6,7 @@ detail: [Advanced Reporting](../admin-guide/advanced-reporting.md).
 
 Before you start: an org from [Before you test](before-you-test.md), with Core and Advanced
 Reporting deployed and the module turned on in BarnCRM Settings, **Modules**. Deploy Fundraising
-and Volunteers too (Corporate Hub and Scholarships when available). You need an admin (BarnCRM
+and Volunteers too (Scholarships when available, and Governance Hub turned on). You need an admin (BarnCRM
 Admin), two users with the Team Member role (staff user A and staff user B), a user with the
 Read Only role, and BarnCRM sample data (or a few contacts, households, funds, gifts and
 allocations). Set the Gift object to Private sharing for T-AR-04 if it is not already.
@@ -30,7 +30,7 @@ allocations). Set the Gift object to Private sharing for T-AR-04 if it is not al
 ## T-AR-02: Dashboards by Module Installed
 
 **Purpose:** confirm dashboards show only for installed modules and readable records.
-**Prerequisites:** Fundraising and Volunteers installed; Corporate Hub or Scholarships not installed (or test both ways).
+**Prerequisites:** Fundraising and Volunteers installed; Governance Hub off or Scholarships not installed (or test both ways).
 **Smoke:** yes
 
 | Step | Action | Expected result |

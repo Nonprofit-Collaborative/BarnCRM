@@ -1,6 +1,6 @@
 /**
  * Finds the portal action extensions modules installed: Volunteers, Event
- * Management, Corporate Hub, Scholarships, Memberships and
+ * Management, Governance Hub, Scholarships, Memberships and
  * Giving's Pay Online, each registered in its catalog row (`ModuleExtensions`). A
  * failure is logged: a portal works without any module's actions.
  */

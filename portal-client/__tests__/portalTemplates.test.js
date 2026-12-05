@@ -42,23 +42,23 @@ const EDITABLE_TYPES = [
 ];
 // Module key (BarnCRM_Module row) to the package folder that holds its objects.
 const FOLDERS = {
-  Volunteers: 'volunteers',
+  Volunteers: 'nonprofit',
   Events: 'events',
-  Giving: 'giving',
-  CorporateHub: 'corporatehub',
-  Scholarships: 'scholarships',
+  Giving: 'nonprofit',
+  CorporateHub: 'core',
+  Scholarships: 'nonprofit',
   Memberships: 'memberships',
-  Programs: 'programs',
-  Funders: 'funders',
+  Programs: 'nonprofit',
+  Funders: 'nonprofit',
   Projects: 'projects'
 };
 const ACTION_CLASSES = {
-  Volunteers: 'volunteers/main/default/classes/VolunteersPortalExtension.cls',
+  Volunteers: 'nonprofit/main/default/classes/VolunteersPortalExtension.cls',
   Events: 'events/main/default/classes/EventsPortalExtension.cls',
-  CorporateHub: 'corporatehub/main/default/classes/CorporateHubPortalExtension.cls',
-  Scholarships: 'scholarships/main/default/classes/ScholarshipsPortalExtension.cls',
+  CorporateHub: 'core/main/default/classes/CorporateHubPortalExtension.cls',
+  Scholarships: 'nonprofit/main/default/classes/ScholarshipsPortalExtension.cls',
   Memberships: 'memberships/main/default/classes/MembershipsPortalExtension.cls',
-  Giving: 'giving/main/default/classes/GivingPortalPayments.cls'
+  Giving: 'nonprofit/main/default/classes/GivingPortalPayments.cls'
 };
 
 function fieldFile(objectName, field) {

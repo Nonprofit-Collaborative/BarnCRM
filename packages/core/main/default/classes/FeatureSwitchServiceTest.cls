@@ -66,6 +66,15 @@ private class FeatureSwitchServiceTest {
 			Assert.isTrue(hidden.contains('Formal_Greeting_Pattern'), 'Formal greeting is hidden');
 			Assert.isTrue(hidden.contains('Informal_Greeting_Pattern'), 'Informal greeting is hidden');
 			Assert.isFalse(relationshipsRun, 'A feature that is off runs no automation');
+			Assert.isTrue(
+				FeatureSwitchService.catalogRowsOff().contains('corporatehub'),
+				'Governance Hub catalog row counts only once it is on'
+			);
+			Assert.isTrue(hidden.contains('CorporateHub_Reminder_Days'), 'Governance Hub rows are hidden');
+			Assert.isTrue(
+				FeatureSwitchService.automationsOff().contains('data_breach_bell'),
+				'Governance Hub automations are stopped'
+			);
 		}
 	}
 
@@ -162,7 +171,7 @@ private class FeatureSwitchServiceTest {
 			}
 			Test.stopTest();
 
-			Assert.areEqual(2, FeatureSwitchService.tools().size(), 'Two tools');
+			Assert.areEqual(3, FeatureSwitchService.tools().size(), 'Three tools');
 			Assert.areEqual(5, FeatureSwitchService.featureGroups().size(), 'Five groups');
 		}
 	}

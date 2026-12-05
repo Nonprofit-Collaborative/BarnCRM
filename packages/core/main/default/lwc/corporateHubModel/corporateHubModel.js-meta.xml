@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+  <apiVersion>67.0</apiVersion>
+  <description>
+    Governance Hub's shared logic in plain JavaScript: due dates, cycle outcomes, group names, the
+    ending terms and percentages. Imported by the Governance Hub page and
+    panels.
+  </description>
+  <isExposed>false</isExposed>
+</LightningComponentBundle>

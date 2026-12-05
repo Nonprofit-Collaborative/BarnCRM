@@ -82,6 +82,7 @@ copy pauses and bypasses exactly as BarnCRM's own automation does. Keep that ste
 | Grant: add the renewal requirement | None | It adds one Renewal requirement, due the set number of days before the award ends, to an awarded grant marked Renewable, and leaves a grant that already has a renewal alone. Switch it off while you load past grants, or to track renewals yourself. |
 | Event: fill venue from the venue record | None | It only fills an empty Venue Name or Venue Address from the venue picked on an event, which a record-triggered flow with a lookup and two assignments can copy if you want different text. Switch it off to type venue details yourself. |
 | Session: fill room from the room record | None | It only copies a newly picked room's name into Room, and its capacity into an empty Capacity, which a record-triggered flow can copy. Switch it off to type room names yourself. |
+| Data Breach: ring the bell when logged | None | It sends the same bell the 6:45 AM Governance Hub run sends, through the same notification and recipient, and marks the deadline date so the nightly run sends no second bell. A copy could not mark that date the way the nightly run reads it. Switch it off to have the first bell come with the nightly run. |
 
 With Fundraising, Fundraising's automations are listed on the same page. Their templates are not built
 yet, and this page lists them when they are.

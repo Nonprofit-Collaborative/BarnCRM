@@ -208,7 +208,7 @@ private class SetupAssistantControllerTest {
 			);
 			Assert.isFalse(state.suite.giving.present, 'Giving is not installed by choosing it');
 			Assert.isTrue(
-				state.suite.giving.docsUrl.endsWith('/giving/README.md'),
+				state.suite.giving.docsUrl.endsWith('/nonprofit/README.md'),
 				'The step can say where to read about Giving'
 			);
 			Integer offered = 1;

@@ -112,6 +112,9 @@ public with sharing class FeatureController {
 			when 'PreferredEmail' {
 				return System.Label.Core_Feature_PreferredEmail_Name;
 			}
+			when 'GovernanceHub' {
+				return System.Label.Core_Feature_GovernanceHub_Name;
+			}
 			when else {
 				return key;
 			}
@@ -140,6 +143,9 @@ public with sharing class FeatureController {
 			}
 			when 'PreferredEmail' {
 				return BarnHelp.text('Core', 'Core_Feature_PreferredEmail_Description');
+			}
+			when 'GovernanceHub' {
+				return BarnHelp.text('Core', 'Core_Feature_GovernanceHub_Description');
 			}
 			when else {
 				return null;

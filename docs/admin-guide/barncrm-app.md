@@ -9,7 +9,7 @@ Five serve every organization, nonprofit or for-profit; four are for nonprofits.
 |---|---|---|---|
 | **BarnCRM Console** | Universal | Everyone with a BarnCRM role | Home, Contacts, Households, Organizations, Accounts, Addresses, Relationships, Affiliations, Household Members, Data Manager, then the everyday pages of modules with no app of their own (Forms, Form Submissions, Logic Models, Payments, Advanced Reporting) and of Scholarships and Outbound Grants |
 | **BarnCRM Admin Console** | Universal | The BarnCRM Admin role only | BarnCRM Settings, Data Manager, Duplicate Matching, Automation, every installed module's admin pages (among them Forms Home and Forms, Portal Builder Home, Portals and Portal Accesses, and Super Connector), Run Log, Error Log |
-| **BarnCRM Members and Partners** | Universal | Memberships and Corporate Hub role holders | Memberships Home, Memberships, Membership Levels, Corporate Hub Home, Library Documents, Compliance Obligations, Agreements, Boards and Committees, Board Meetings, Processing Activities, Data Subject Requests, Data Breaches, Reports, Dashboards |
+| **BarnCRM Members and Partners** | Universal | Governance Hub and Memberships role holders | Governance Hub Home, Library Documents, Compliance Obligations, Agreements, Boards and Committees, Board Meetings, Processing Activities, Data Subject Requests, Data Breaches, Memberships Home, Memberships, Membership Levels, Reports, Dashboards |
 | **BarnCRM Events** | Universal | Event Management role holders | Events Home, Event Calendar, Events, Event Speakers, Venues, Reports |
 | **BarnCRM Projects** | Universal | Project Management role holders | Projects Home, Timesheet, Approvals, Requests, Projects, Time Entries, Project Expenses, Project Resources, Staffing, Project Rates, Project Invoices, Reports |
 | **BarnCRM Fundraising** | Nonprofit | Fundraising role holders | Fundraising Home, Quick Gift Entry, Contacts, Households, Organizations, Gifts, Commitments, Ask Pipeline, Gift Batches, Receipts, Stewardship Plans, Thank-Yous, Run Log, Reports, with its utility bar |
@@ -17,7 +17,7 @@ Five serve every organization, nonprofit or for-profit; four are for nonprofits.
 | **BarnCRM Programs** | Nonprofit | Programs role holders | Programs Home, Programs, Cohorts, Sessions, Enrollments, Service Deliveries, Case Notes, Referrals, Service Counts, Goals, Reports |
 | **BarnCRM Volunteers** | Nonprofit | Volunteers role holders | Volunteers Home, Volunteer Jobs, Shifts, Sign-Ups, Hours, Approve Hours, Letter Templates, Skills, Requirements, Reports, Dashboards |
 
-Memberships, Corporate Hub, Forms, Event Management and Project Management serve every
+Memberships, Governance Hub, Forms, Event Management and Project Management serve every
 organization, so their pages never sit in a nonprofit app. An app shows only the pages of the
 modules installed, and each page shows only to the people whose access allows it, so a menu can
 be shorter than the list.
@@ -48,8 +48,8 @@ header is the welcome. Sections further down a page are cards. Module pages open
 header, among them **Rollup Builder**, **Accounting Periods**, **Opportunity Mirror** and **Gift
 Transaction Mirror**.
 
-Module tabs follow the same rule: every Fundraising, Volunteers, Programs, Logic Models, Rollup
-Builder and Mirror tab has its own icon, never one shared with another BarnCRM tab (for
+Module tabs follow the same rule: every Fundraising, Volunteers, Programs, Logic Models and Rollup
+Builder tab has its own icon, never one shared with another BarnCRM tab (for
 example a stack of cash for **Gifts**, a trophy for **Donor Levels**, a chalkboard for **Logic
 Models**, a sailboat for **Programs**).
 
@@ -75,7 +75,7 @@ is the answer to that question. You start in **BarnCRM Console**.
 | Programs, enrollments and services (Programs module) | **BarnCRM Programs** |
 | Volunteer shifts and hours (Volunteers module) | **BarnCRM Volunteers** |
 | Memberships (Memberships module) | **BarnCRM Members and Partners**; Membership Levels also in **BarnCRM Admin Console** |
-| Library, compliance, agreements and boards (Corporate Hub module) | **BarnCRM Members and Partners** |
+| Library, compliance, agreements and boards (Governance Hub, a Core feature) | **BarnCRM Members and Partners** |
 | Events, speakers and venues (Event Management module) | **BarnCRM Events** |
 | Projects, time and expenses (Project Management module) | **BarnCRM Projects**; Project Rates and Project Invoices also in **BarnCRM Admin Console** |
 | Form submissions (Forms module) | **BarnCRM Console** |
@@ -85,8 +85,8 @@ is the answer to that question. You start in **BarnCRM Console**.
 
 The home page's **Modules** list names each installed module, marked **On** or **Off** (turned
 off in BarnCRM Settings, Modules), with an **Open the App** link to the app its pages are in:
-**BarnCRM Members and Partners** for Memberships and Corporate Hub, **BarnCRM Grants** for
-Scholarships and Outbound Grants. Forms, Portal Builder, Connector, Rollup Builder, Mirror and
+**BarnCRM Members and Partners** for Memberships, **BarnCRM Grants** for
+Scholarships and Outbound Grants. Forms, Portal Builder, Connector, Rollup Builder and
 the smaller modules have no app of their own: their pages are in BarnCRM Console and BarnCRM
 Admin Console.
 
@@ -96,15 +96,15 @@ Each module app is a console app with its own logo, every page of its modules, a
 (and **Dashboards** where the module ships dashboards). Module apps are staff apps, so none has
 an **Error Log** tab: it is in **BarnCRM Admin Console**. The module's permission sets show the app, so
 whoever has the module's Staff, Admin or Read Only set sees it in the App Launcher. **BarnCRM
-Members and Partners** is shown by the Memberships and Corporate Hub sets; nobody sees it until
-one of the two is installed.
+Members and Partners** is shown by the Governance Hub and Memberships sets; nobody sees it until
+Governance Hub is turned on or Memberships is installed.
 
 ### Module Homes
 
 Every module app opens on its home, the first tab, named for the module: Events Home,
 Fundraising Home, Grants Home, Programs Home, Projects Home and Volunteers Home. **BarnCRM Members
-and Partners** opens on **Memberships Home**, or on **Corporate Hub Home** when Memberships is not
-installed; **BarnCRM Grants** keeps **Grants Home** first, with **Scholarships Home** after the
+and Partners** opens on **Governance Hub Home**, or on **Memberships Home** when Governance Hub is
+off; **BarnCRM Grants** keeps **Grants Home** first, with **Scholarships Home** after the
 grant pages. Forms Home and Portal Builder Home are in **BarnCRM Admin Console**. Each home has
 the same layout, so people know where to look in any module:
 
@@ -137,7 +137,7 @@ from the module catalog, not from the app's own file:
 | Portal Builder | | **BarnCRM Admin Console**: Portal Builder Home, Portals, Portal Accesses |
 | BarnCRM Connector | | **BarnCRM Admin Console**: Super Connector |
 | Memberships | **BarnCRM Members and Partners**: Memberships Home, Memberships | **BarnCRM Members and Partners** and **BarnCRM Admin Console**: Membership Levels |
-| Corporate Hub | **BarnCRM Members and Partners**: Corporate Hub Home, Library Documents, Compliance Obligations, Agreements, Boards and Committees, Board Meetings, Processing Activities, Data Subject Requests, Data Breaches | |
+| Governance Hub (Core) | **BarnCRM Members and Partners**: Governance Hub Home, Library Documents, Compliance Obligations, Agreements, Boards and Committees, Board Meetings, Processing Activities, Data Subject Requests, Data Breaches | |
 | Project Management | (its own app) | **BarnCRM Admin Console**: Project Rates, Project Invoices |
 | Scholarships and Outbound Grants | **BarnCRM Grants** and **BarnCRM Console**: Scholarships Home, Award Programs, Award Applications, Awards | |
 | Logic Models, Payments, Advanced Reporting | **BarnCRM Console** | **BarnCRM Admin Console**: their setup pages |

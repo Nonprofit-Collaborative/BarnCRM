@@ -99,7 +99,7 @@ Only point it at a scratch or test org: the tests create, change and delete reco
 | `scholarships.spec.js` | New award program | New Award Program on Scholarships Home; the program saved as a Scholarship. |
 | `projects.spec.js` | Project from a template | Projects Home, the Salesforce Implementation template, a name, Create; a Planned project with its phases. |
 | | Timesheet | Approve time and expenses on (put back after); Timesheet, Add Row for the test's project, hours typed on two days, Save; two time entries. |
-| `corporate-hub.spec.js` | Publish a policy | Publish on a draft policy; Active, version 1, an effective date. |
+| `governance-hub.spec.js` | Publish a policy | Publish on a draft policy; Active, version 1, an effective date. |
 | `payments.spec.js` | Payments Setup | Test mode shown; Schedule Processing pressed if processing is not scheduled; scheduled. |
 | `portal-builder.spec.js` | New portal | New Portal on Portal Builder Home; saved Inactive and listed on the home page. |
 | `logic-models.spec.js` | Add a part | Add to the first column of the org's logic model (an org holds one; made only when there is none) in the Logic Model Builder; the part is there after reopening. |
@@ -174,7 +174,7 @@ whose name or last name holds the marker. The things a test can leave behind:
 | Scholarships, Portal Builder | The award program or portal, named with the marker |
 | Logic Models | The part named with the marker on the org's logic model (and the model, when the test made it) |
 | Projects | The project, its phases and tasks |
-| Corporate Hub | The policy document |
+| Governance Hub | The policy document |
 | Rollup Builder | The rollup (named with the marker); the test household's Employees value |
 | Connector | The connection (named with the marker) with its Named and External Credentials |
 | Mirror | The appeal and its Campaign, or the gift and its Opportunity; the mirror setting left on |

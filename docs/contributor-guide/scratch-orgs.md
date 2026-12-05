@@ -167,8 +167,8 @@ used to prove Platform-only compatibility.
 Instead, `create-scratch-org.sh` verifies Platform-only compatibility two ways:
 
 1. **A CI static check** (`scripts/ci/check-standard-objects.sh`) fails the build if any file
-   under `packages/core`, `packages/giving`, `packages/volunteers`, `packages/programs`, or
-   `packages/funders` references a Sales/Service or Industries object at all. Source code, not
+   under `packages/core` or a module package references a Sales/Service or Industries object,
+   outside the few dynamic classes it lists. Source code, not
    the org, is the thing being checked.
 2. **A runtime license check**, for the platform-only shape only, in
    `scripts/org/check-platform-license.sh <alias>`: it creates a user with

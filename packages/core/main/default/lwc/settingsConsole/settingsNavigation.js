@@ -20,7 +20,7 @@ const GROUPS = [
     sections: [
       ['General', 'utility:settings'],
       ['Organization', 'utility:company'],
-      ['Corporate Hub', 'utility:knowledge_base']
+      ['Governance Hub', 'utility:knowledge_base']
     ]
   },
   {

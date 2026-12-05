@@ -54,7 +54,7 @@
 #   --packages <list>       package keys (folder names); default all; dependencies are added
 #   --type managed|unlocked default managed
 #   --promote-from          managed only: promote the N-1 versions built from --from
-#   --uninstall-check[=<key>]  after the upgrade, uninstall a module (default volunteers)
+#   --uninstall-check[=<key>]  after the upgrade, uninstall a module (default nonprofit)
 #   --keep-orgs             leave the scratch orgs for a look
 #   --report <dir>          default test-results/package-upgrade/<run id>
 #   --yes-create-orgs       the owner approved creating the scratch orgs
@@ -109,7 +109,7 @@ while [[ $# -gt 0 ]]; do
     --packages) PACKAGES="${2:?--packages needs a list}"; shift ;;
     --type) TYPE="${2:?--type needs managed or unlocked}"; shift ;;
     --promote-from) PROMOTE=1 ;;
-    --uninstall-check) UNINSTALL="volunteers" ;;
+    --uninstall-check) UNINSTALL="nonprofit" ;;
     --uninstall-check=*) UNINSTALL="${1#*=}" ;;
     --keep-orgs) KEEP_ORGS=1 ;;
     --report) REPORT="${2:?--report needs a directory}"; shift ;;
@@ -156,11 +156,13 @@ DEVHUB_SHOWN="${DEVHUB:-<devhub>}"
 KEYS=()
 NAMES=()
 HANDLERS=()
+SETUP_KEYS=()
 PACKAGE_LINES="$(helper packages --project "$PROJECT" --root "$REPO_ROOT" --select "$PACKAGES")" || exit 2
-while IFS=$'\t' read -r key name _path handler; do
+while IFS=$'\t' read -r key name _path handler setup_keys; do
   KEYS+=("$key")
   NAMES+=("$name")
   HANDLERS+=("$handler")
+  SETUP_KEYS+=("$setup_keys")
 done <<<"$PACKAGE_LINES"
 
 has_key() {
@@ -405,7 +407,7 @@ apex() { # alias file: runs anonymous Apex as the org's admin; fails on compile 
 
 step_setup() { # alias index: unlocked only, the package's post-install as the admin
   local out="${WORK:-<work>}/apex/setup-${KEYS[$2]}.apex"
-  render post-install.apex "$out" --set "KEY=${HANDLERS[$2]%PostInstall}" || return 1
+  render post-install.apex "$out" --set "KEY=${SETUP_KEYS[$2]}" || return 1
   apex "$1" "$out"
 }
 

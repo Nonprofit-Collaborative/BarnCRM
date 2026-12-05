@@ -341,9 +341,9 @@ private class SettingsControllerTest {
 			SettingDefinitionSelector.stubbedRows.add(
 				new Setting_Definition__mdt(
 					DeveloperName = 'Module_Page',
-					MasterLabel = 'Mirror page',
+					MasterLabel = 'Programs page',
 					Section__c = SettingSections.AUTOMATION,
-					Module__c = 'Mirror',
+					Module__c = 'Programs',
 					Data_Type__c = 'Component',
 					Component__c = 'modulePage',
 					Required_Permission__c = 'Permission_Nobody_Holds',
@@ -355,7 +355,7 @@ private class SettingsControllerTest {
 					DeveloperName = 'Held_Page',
 					MasterLabel = 'Held page',
 					Section__c = SettingSections.AUTOMATION,
-					Module__c = 'Mirror',
+					Module__c = 'Programs',
 					Data_Type__c = 'Component',
 					Component__c = 'heldPage',
 					Required_Permission__c = EDIT_PERMISSION,
@@ -365,7 +365,7 @@ private class SettingsControllerTest {
 
 			Test.startTest();
 			SettingsController.ConsoleModel model = SettingsController.getConsoleModel();
-			List<SettingsController.SearchHit> hits = SettingsController.search('mirror page');
+			List<SettingsController.SearchHit> hits = SettingsController.search('programs page');
 			Test.stopTest();
 
 			Set<String> shown = new Set<String>();

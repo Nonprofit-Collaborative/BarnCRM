@@ -27,8 +27,9 @@ and the module receives each submission. A module that does this says so on its 
 
 ### Installing
 
-Install it from **Module Manager** (see [Module Manager](module-manager.md)). When the install
-finishes, BarnCRM gives you, the person who installed it, the **Forms Admin** permission set,
+Install it from **Module Manager** (see [Module Manager](module-manager.md)). Forms ships in the
+BarnCRM Forms and Portals package, which also holds Portal Builder ([Portal Builder](portal-builder.md));
+each is turned on and off on its own row. When the install finishes, BarnCRM gives you, the person who installed it, the **Forms Admin** permission set,
 and gives everyone who already has a BarnCRM role their Forms permission set (see below).
 
 Forms has no app of its own. Its **Forms** and **Form Submissions** tabs are in the **BarnCRM

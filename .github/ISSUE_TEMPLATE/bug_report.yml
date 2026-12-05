@@ -79,7 +79,6 @@ body:
         - Programs
         - Grants
         - Event Management
-        - Mirror
         - Not sure
     validations:
       required: true

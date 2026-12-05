@@ -28,28 +28,23 @@ import re
 import subprocess
 import sys
 
+# Each package folder and the catalogs it ships: one per feature area, so a package that holds
+# several areas ships several catalogs, and its code may read any of them.
 PACKAGES = {
-    "core": "Core",
-    "rollups": "Rollups",
-    "giving": "Giving",
-    "volunteers": "Volunteers",
-    "programs": "Programs",
-    "logicmodels": "LogicModels",
-    "funders": "Funders",
-    "forms": "Forms",
-    "events": "Events",
-    "portal": "Portal",
-    "payments": "Payments",
-    "memberships": "Memberships",
-    "addressverification": "AddressVerification",
-    "connector": "Connector",
-    "mirror": "Mirror",
-    "corporatehub": "CorporateHub",
-    "scholarships": "Scholarships",
-    "projects": "Projects",
-    "reporting": "Reporting",
-    "migration": "Migration",
+    "core": ("Core", "CorporateHub"),
+    "rollups": ("Rollups",),
+    "nonprofit": ("Giving", "Volunteers", "Programs", "LogicModels", "Funders", "Scholarships"),
+    "forms": ("Forms", "Portal"),
+    "events": ("Events",),
+    "payments": ("Payments",),
+    "memberships": ("Memberships",),
+    "addressverification": ("AddressVerification",),
+    "connector": ("Connector",),
+    "projects": ("Projects",),
+    "reporting": ("Reporting",),
+    "migration": ("Migration",),
 }
+CATALOGS = {name for names in PACKAGES.values() for name in names}
 DASHES = (chr(0x2014), chr(0x2013))  # em and en dash, written by code point
 LOADER_FILES = (
     "packages/core/main/default/lwc/barnHelp/",
@@ -83,10 +78,12 @@ def load_catalogs(problems):
     for path in sorted(glob.glob("packages/*/main/default/staticresources/BarnHelp_*.json")):
         folder = path.split("/")[1]
         name = os.path.basename(path)[: -len(".json")]
-        owner = PACKAGES.get(folder)
+        owners = PACKAGES.get(folder, ())
+        owner = next((o for o in owners if name == "BarnHelp_" + o or name.startswith("BarnHelp_" + o + "_")), None)
         base = "BarnHelp_" + (owner or "?")
-        if name != base and not name.startswith(base + "_"):
-            problems.append(f"{path}: a catalog in packages/{folder} is named {base} or {base}_<language>")
+        if owner is None:
+            allowed = " or ".join(f"BarnHelp_{o}" for o in owners) or "BarnHelp_<Package>"
+            problems.append(f"{path}: a catalog in packages/{folder} is named {allowed} (or with _<language>)")
             continue
         try:
             data = json.load(open(path, encoding="utf-8"))
@@ -164,10 +161,10 @@ def main():
     used = set()
     for path, pkg, key in references(problems):
         folder = path.split("/")[1]
-        if pkg not in PACKAGES.values():
+        if pkg not in CATALOGS:
             problems.append(f"{path}: {pkg} is not a package with a help catalog")
             continue
-        if pkg not in ("Core", PACKAGES.get(folder)) and not path.startswith(LOADER_FILES):
+        if pkg not in ("Core",) + PACKAGES.get(folder, ()) and not path.startswith(LOADER_FILES):
             problems.append(f"{path}: reads {pkg} help, but only its own package's and Core's are sure to be installed")
         if path.startswith(LOADER_FILES):
             continue  # the loader's own tests use example keys

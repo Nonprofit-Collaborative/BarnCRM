@@ -43,10 +43,10 @@ org. These kits ship:
   Funds funding programs (each with one cycle), funding requests as applications and awards,
   disbursements and requirements. See
   [Scholarships and Outbound Grants](scholarships.md#moving-from-outbound-funds).
-- **NPC Relationships and Affiliations** (Mirror): copies relationships between
+- **NPC Relationships and Affiliations** (BarnCRM Nonprofit): copies relationships between
   people and links to organizations (not households). See
   [Migrating From Nonprofit Cloud](migrating-from-nonprofit-cloud.md#the-nonprofit-cloud-relationships-and-affiliations-kit).
-- **NPC Households** (Mirror): one step, **Convert Nonprofit Cloud Households** under
+- **NPC Households** (BarnCRM Nonprofit): one step, **Convert Nonprofit Cloud Households** under
   **Households** on the Migration Assistant tab, which makes each Nonprofit Cloud household a
   BarnCRM household on the same account, with its members, and can be undone there. See
   [Nonprofit Cloud Households](nonprofit-cloud-households.md).
@@ -150,7 +150,7 @@ Keep the old app installed until you have checked your data in BarnCRM. Uninstal
 
 Under **Households**, the tab shows **Adopt NPSP Households** where NPSP is detected (see
 [NPSP Households](npsp-households.md)) and **Convert Nonprofit Cloud Households** where
-Nonprofit Cloud households are found and BarnCRM Mirror is installed (see
+Nonprofit Cloud households are found and BarnCRM Nonprofit is installed (see
 [Nonprofit Cloud Households](nonprofit-cloud-households.md)). Each stays listed while an
 earlier run can still be undone.
 
@@ -180,7 +180,7 @@ A kit is data plus, only when needed, one small class. It needs no change to Cor
 Migration package, and the module that ships it does not depend on the Migration package.
 
 1. Add a **Migration Kit** custom metadata record (`Migration_Kit__mdt`) to the module that owns
-   the destination records (Mirror when the source is a standard object such as Opportunity):
+   the destination records (BarnCRM Nonprofit when the source is a standard object such as Opportunity):
    - **Source App**: the DeveloperName of the product's **Integration App** record. Add that
      record in Core first if it is missing, with Detection Objects.
    - **Steps**: a JSON array, in run order. A loading step:

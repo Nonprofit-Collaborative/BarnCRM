@@ -30,16 +30,16 @@ stop mattering once BarnCRM is on AppExchange.
 |---|---|---|---|
 | Core | 2,336,034 | 2,354 | 22 |
 | Rollup Builder | 456,862 | 380 | 4 |
-| Fundraising (with its gift mirrors) | 904,103 | 698 | 25 |
-| Volunteers | 202,668 | 151 | 11 |
-| Programs | 181,195 | 203 | 12 |
-| Logic Models | 58,027 | 106 | 5 |
-| Grants | 116,136 | 100 | 7 |
-| Mirror (needs Core only) | 31,483 | 1 | 2 |
+| Nonprofit: Fundraising (with its gift mirrors and Nonprofit Cloud kits) | 935,586 | 699 | 27 |
+| Nonprofit: Volunteers | 202,668 | 151 | 11 |
+| Nonprofit: Programs | 181,195 | 203 | 12 |
+| Nonprofit: Logic Models | 58,027 | 106 | 5 |
+| Nonprofit: Grants | 116,136 | 100 | 7 |
 | **Every package** | **4,324,007** | **4,122** | **89** |
 | **Org limit** | 6,000,000 (can be raised) | 5,000 | 200 Enterprise, 2,000 Unlimited, 400 Developer |
 
-Measured 2026-11-04; the Mirror and Fundraising rows 2026-11-14. The install pre-check below measures the release you are installing,
+The Nonprofit rows are the areas of one package, BarnCRM Nonprofit, which installs them together.
+Measured 2026-11-04; the Fundraising row 2026-11-14. The install pre-check below measures the release you are installing,
 against your org.
 
 **BarnCRM Migration** is optional and needs Core only: the Migration Assistant and the NPSP and
@@ -133,9 +133,9 @@ packages you name:
 
 ```
 sf project deploy validate --target-org myorg \
-  --source-dir packages/core --source-dir packages/rollups --source-dir packages/giving \
+  --source-dir packages/core --source-dir packages/rollups --source-dir packages/nonprofit \
   --test-level RunSpecifiedTests \
-  --tests $(python3 scripts/org/list-package-tests.py core rollups giving) \
+  --tests $(python3 scripts/org/list-package-tests.py core rollups nonprofit) \
   --wait 120
 sf project deploy quick --job-id <the Id the validation printed> --target-org myorg --wait 60
 ```

@@ -1,0 +1,77 @@
+<template>
+    <template lwc:if={helpReady}>
+    <c-barn-page-shell title={labels.title} purpose={labels.intro} icon-name="custom:custom63" data-id="shell">
+    <div>
+
+        <template lwc:if={errorMessage}>
+            <c-barn-notice
+                class="slds-show slds-var-m-bottom_small"
+                variant="error"
+                message={errorMessage}
+                data-id="error"
+            ></c-barn-notice>
+        </template>
+
+        <template lwc:if={noticeMessage}>
+            <c-barn-notice
+                class="slds-show slds-var-m-bottom_small"
+                variant="success"
+                message={noticeMessage}
+                data-id="notice"
+            ></c-barn-notice>
+        </template>
+
+        <template lwc:if={loaded}>
+            <div class="slds-box slds-box_x-small">
+                <p data-id="current">
+                    {labels.closedThroughHeading}:&nbsp;
+                    <template lwc:if={isClosed}>
+                        <lightning-formatted-date-time
+                            value={closedThrough}
+                            year="numeric"
+                            month="long"
+                            day="numeric"
+                            time-zone="UTC"
+                        ></lightning-formatted-date-time>
+                    </template>
+                    <template lwc:else>{labels.notClosed}</template>
+                </p>
+
+                <template lwc:if={canManage}>
+                    <div class="slds-var-m-top_small">
+                        <lightning-input
+                            data-id="close-date"
+                            type="date"
+                            label={labels.closedThroughHeading}
+                            value={draftDate}
+                            max={latestAllowed}
+                            onchange={handleDateChange}
+                        ></lightning-input>
+                        <lightning-button
+                            class="slds-var-m-top_x-small"
+                            data-id="save"
+                            variant="brand"
+                            label={labels.save}
+                            disabled={saveDisabled}
+                            onclick={handleSave}
+                        ></lightning-button>
+                        <p class="slds-text-body_small slds-var-m-top_x-small" data-id="reopen-note">
+                            {labels.reopenNote}
+                        </p>
+                    </div>
+                </template>
+
+                <template lwc:if={showReadOnlyNote}>
+                    <c-barn-notice
+                        class="slds-show slds-var-m-top_x-small"
+                        variant="info"
+                        message={labels.readOnly}
+                        data-id="read-only"
+                    ></c-barn-notice>
+                </template>
+            </div>
+        </template>
+    </div>
+    </c-barn-page-shell>
+    </template>
+</template>

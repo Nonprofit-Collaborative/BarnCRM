@@ -11,7 +11,7 @@ each person sees totals of only the records they can read. In beta.
 
 - BarnCRM Core
 
-Module objects (Fundraising, Volunteers, Corporate Hub, Scholarships and Outbound Grants and
+Module objects (Fundraising, Volunteers, Governance Hub, Scholarships and Outbound Grants and
 any other) are read by name at run time, never referenced in code, so any mix of modules works.
 
 ## Contents

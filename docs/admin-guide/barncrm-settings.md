@@ -179,13 +179,14 @@ modules your edition offers (see [Editions](editions.md)), plus any module alrea
   Salesforce's installer, and **What this module does**.
 - An installed module shows **Installed** and a link to its own app, where it has one.
   No module app has a Settings tab: the Rollup Builder's settings are in the **Rollups**
-  section and Volunteers' in the **Volunteers** section of BarnCRM Settings; Fundraising's BarnCRM Fundraising app has no Settings tab, and Mirror has no app. (Some module
+  section and Volunteers' in the **Volunteers** section of BarnCRM Settings; Fundraising's BarnCRM Fundraising app has no Settings tab. (Some module
   sections still show in BarnCRM Settings for now; they move to the module's app in a later
   release.)
 
-The modules are BarnCRM Rollup Builder and BarnCRM Mirror (both editions), and BarnCRM
-Fundraising, BarnCRM Volunteers, BarnCRM Programs, BarnCRM Logic Models and BarnCRM Grants
-(Nonprofit Edition). The
+The modules include BarnCRM Rollup Builder (both editions), and BarnCRM
+Fundraising, BarnCRM Volunteers, BarnCRM Programs, BarnCRM Logic Models, BarnCRM Grants and
+BarnCRM Scholarships and Outbound Grants (Nonprofit Edition, all six installed together as the
+BarnCRM Nonprofit package). The
 Standard Edition lists no Nonprofit Edition module that is not installed. BarnCRM Rollup
 Builder ships as its own package, installed from this section like the others. See the
 [Module Manager](module-manager.md) for what else you can do with an installed module.

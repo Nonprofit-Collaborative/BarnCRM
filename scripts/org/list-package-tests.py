@@ -3,12 +3,11 @@
 
     list-package-tests.py <package> [<package> ...]
 
-A package is a folder under packages/ (core, rollups, giving, volunteers, programs,
-logicmodels, funders, events, mirror). Name every package the deploy carries. It prints one class
-name per line, so in bash or zsh:
+A package is a folder under packages/ (core, rollups, nonprofit, events and the like). Name
+every package the deploy carries. It prints one class name per line, so in bash or zsh:
 
     sf project deploy validate ... --test-level RunSpecifiedTests \\
-      --tests $(python3 scripts/org/list-package-tests.py core rollups giving)
+      --tests $(python3 scripts/org/list-package-tests.py core rollups nonprofit)
 
 Why: a production deploy with Apex runs every local test in the org by default, the org's own
 failing tests included, and needs 75% coverage across the org. RunSpecifiedTests runs only

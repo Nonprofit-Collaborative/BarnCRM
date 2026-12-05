@@ -51,7 +51,8 @@ licenses (where your organization has them) may be simpler than a portal.
 
 ## How to Set It Up
 
-1. **Install the module.** Install BarnCRM Portal Builder and turn it on in the Module Manager.
+1. **Install the module.** Install the BarnCRM Forms and Portals package, which holds
+   Portal Builder, and turn Portal Builder on in the Module Manager.
    You get the Portal Builder Admin permission set; every BarnCRM Admin holder gets it within the
    hour.
 2. **Create the integration user.** In Setup, Users, create a user such as "Portal Integration",
@@ -229,7 +230,7 @@ marked `edit` can be changed. The portal's API user needs no access to any of th
 | My Account | `sample.json`, none | My Details (edit mobile and description), My Roles (current affiliations, edit role) |
 | Volunteer Portal | `volunteer.json`, Volunteers | Open Shifts (Sign Up), My Shifts (Cancel Sign-Up), My Hours (view and log), My Profile |
 | Donor Portal | `donor.json`, Fundraising | My Fundraising, Gift History, Pledges and Recurring Gifts, Receipts, My Contact Details |
-| Board Portal | `board.json`, Corporate Hub | My Meetings, Minutes (Approve Minutes), My Votes (Vote For, Vote Against, Abstain), Disclosures and Policies (edit, I Have Read and Acknowledge), My Board Seats, My Details |
+| Board Portal | `board.json`, Governance Hub | My Meetings, Minutes (Approve Minutes), My Votes (Vote For, Vote Against, Abstain), Disclosures and Policies (edit, I Have Read and Acknowledge), My Board Seats, My Details |
 | Applicant Portal | `applicant.json`, Scholarships | Open Cycles (Apply), My Applications (Withdraw), My Awards (Accept Award), My Reports and Conditions, My Details |
 | Member Portal | `member.json`, Memberships | My Membership (Pay Dues), My Directory Listing (edit: show me to other members, where I am, about me), Member Directory (searchable) |
 
@@ -269,7 +270,7 @@ card; it works only on an Active recurring gift with a Processor Subscription Id
 Customer Id. With the setting off, Pay
 Online works as above and Update Card is refused. Paste the new `donor.json` to add the button.
 
-**Board.** For board and committee members (Corporate Hub board governance). My Meetings lists
+**Board.** For board and committee members (Governance Hub board governance). My Meetings lists
 the meetings the person is invited to, with the agenda and the meeting's Packet Link shown as
 text to open; the portal does not serve files. Minutes lists meetings whose minutes are
 Submitted for Approval or Approved; Approve Minutes records the person's approval while they are
@@ -277,7 +278,7 @@ submitted. My Votes lists the person's vote on each motion put to them; a vote i
 the motion's voting is open and cannot be changed after it closes. Disclosures and Policies lists
 open requests made to the person (for example the yearly conflict-of-interest disclosure): they
 write any interests, say whether they have a conflict, then acknowledge. Staff run everything
-from the board and meeting pages; see [Corporate Hub](corporate-hub.md#board-governance).
+from the board and meeting pages; see [Governance Hub](governance-hub.md#board-governance).
 
 **Applicant.** Open Cycles lists cycles whose Status is Open. Apply starts one Draft application
 per person per cycle (a withdrawn one does not count) while the cycle is open and its close date
