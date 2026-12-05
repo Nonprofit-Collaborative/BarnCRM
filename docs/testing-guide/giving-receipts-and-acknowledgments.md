@@ -234,7 +234,7 @@ For every script on this page:
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | Open the **Thank-Yous** tab and the list view menu. | **All Thank-Yous**, **Queued Thank-Yous** and **Failed Thank-Yous** are listed. |
-| 2 | Open **Thank-You Rules** and the **Run Log** tab and open each list view menu. | **All Thank-You Rules**, **Active Thank-You Rules**, **Inactive Thank-You Rules**; on the Run Log, **Receipt Runs** and **Acknowledgment Runs** among the views. |
+| 2 | Open **Thank-You Rules** and the **Run Log** tab and open each list view menu. | **All Thank-You Rules**, **Active Thank-You Rules**, **Inactive Thank-You Rules**; on the Run Log, **Receipt Runs** and **Thank-You Runs** among the views. |
 | 3 | Untick **Active** on a rule and refresh **Active Thank-You Rules**. | The rule has left **Active Thank-You Rules** and shows in **Inactive Thank-You Rules**. Tick it again. |
 | 4 | Open **Stewardship Plan Templates**. | **All Plan Templates**, **Active Plan Templates**, **Inactive Plan Templates** and **Automatic Plan Templates** are listed. |
 | 5 | Open **Stewardship Plans**. | **All Stewardship Plans**, **Running Plans** and **My Stewardship Plans** are listed. A plan you start shows in **My Stewardship Plans**. |
@@ -285,7 +285,7 @@ For every script on this page:
 |---|---|---|
 | 1 | As admin A, start a year-end statement run on the receipt settings page, then open the **Run Log** tab in **BarnCRM Fundraising** and the **Receipt Runs** list view. | The tab sits after **Thank-Yous**; the run is listed with an `RL-` number, Kind **Receipt Run**, its status, counts and dates. Its record shows Receipt Type, Statement Year, Started, Finished, Processed, Produced, Errors and the **Receipts** related list. No merge, adoption or snapshot field shows. |
 | 2 | As the staff user and as the read-only user, open the same list view and record. | Both see the run admin A started, with the same fields; neither has **Edit** or **New**. The receipt settings page lists it under recent runs. |
-| 3 | As admin A, on the Thank-Yous page press **Download Letters to Merge**. | The CSV downloads. The run is listed under **Acknowledgment Runs** with Channel **Letter** and Status **Ready to merge**; its **Thank-Yous** related list has the letter row. The run record has no file in **Notes and Attachments** or **Files**. |
+| 3 | As admin A, on the Thank-Yous page press **Download Letters to Merge**. | The CSV downloads. The run is listed under **Thank-You Runs** with Channel **Letter** and Status **Ready to merge**; its **Thank-Yous** related list has the letter row. The run record has no file in **Notes and Attachments** or **Files**. |
 | 4 | As admin B, open the Thank-Yous page. | Admin A's letter run is listed, without a **Download** link. **Mark as Sent** works on it. |
 | 5 | As that user, open **All Run Logs** in BarnCRM Admin Console, if the user has the app, or query `SELECT Name, Kind__c, Merge_File_Document_Id__c FROM Merge_Journal__c`. | The receipt and thank-you runs show their number, kind and dates only: Giving's fields are not readable, and querying `SELECT Id FROM ContentDocument` returns no merge file. |
 

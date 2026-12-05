@@ -25,7 +25,7 @@ people in one of two ways:
   fundraiser who works a program the Team Member role as well.
 - **A few sets are chosen per person, on this page.** Fundraising Staff Access and Fundraising Read Only for
   anyone outside Fundraising Staff (donor amounts and receipts are given deliberately),
-  **Volunteers Coordinator** for whoever approves volunteer hours, and the gift mirror sets are under
+  **Volunteers Coordinator** for whoever approves volunteer hours, and the gift sync sets are under
   "Extra Permissions" below, beside the person's role.
 
 You never need Setup for either. If you would rather have a module set given automatically to

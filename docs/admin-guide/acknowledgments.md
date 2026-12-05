@@ -93,7 +93,7 @@ Start with the sample data loaded (see [sample-data.md](sample-data.md)).
 
 ## Runs on the Run Log
 
-Each send is a **Run Log** record of Kind **Acknowledgment Run**, on the **Run Log** tab in
+Each send is a **Run Log** record of Kind **Thank-You Run**, on the **Run Log** tab in
 Fundraising: its channel (Email or Letter), status, when it started and finished, how many gifts
 it examined (**Processed**), how many thank yous it sent or put in the file (**Produced**), how
 many failed (**Errors**), and its thank-yous in the **Thank-Yous** related list.
@@ -110,7 +110,7 @@ Sent** on a letter run.
 **Thank-Yous** has **All Thank-Yous**, **Queued Thank-Yous** and **Failed
 Thank-Yous**. **Thank-You Rules** has **All Thank-You Rules**, **Active
 Thank-You Rules** and **Inactive Thank-You Rules**. The **Run Log** has
-**Acknowledgment Runs**.
+**Thank-You Runs**.
 
 ## Common Mistakes
 

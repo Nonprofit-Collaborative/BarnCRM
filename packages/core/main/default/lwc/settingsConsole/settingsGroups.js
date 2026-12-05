@@ -177,7 +177,7 @@ const PAGE_GROUPS = {
       keys: ['Giving_Accounting_Periods']
     },
     {
-      id: 'Gift Mirrors and Exports',
+      id: 'Gift Syncs and Exports',
       label: MIRROR,
       keys: [
         'Mirror_Accounting_Export',

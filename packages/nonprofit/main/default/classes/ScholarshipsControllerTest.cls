@@ -1,5 +1,5 @@
 /**
- * The Scholarships and Grants page, the review board, the review panel and the award panel return
+ * The Scholarships Home page, the review board, the review panel and the award panel return
  * what they draw, and a refusal reaches the screen in words.
  */
 @IsTest(testFor='ApexClass:ScholarshipsController, ApexClass:Scholarships')

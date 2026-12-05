@@ -20,7 +20,7 @@ rows to show, and press **Run**. The results appear in a table, 25 rows at a tim
 - **Edit in the table**, if you may also use Bulk Editor: change values in the results and save
   them, with an undo (section 7.6).
 
-Find changes a record only when you edit it in the table and press **Save**. Everything it
+Record Finder changes a record only when you edit it in the table and press **Save**. Everything it
 shows, and everything it exports, is read with your own access: a record you cannot open, or
 a field you cannot see, is not in the results and is not offered as a column or a condition. A
 shared query works the same way for the person who opens it: they see the records their own
@@ -73,7 +73,7 @@ to send them a letter.
    quote in front, so a spreadsheet never runs it as a formula; BarnCRM's import takes that
    one quote off again.
 7. Press **Save**, name it "Springfield, no email", and tick **Show to everyone who uses
-   Find** so the volunteer coordinator can run it too.
+   Record Finder** so the volunteer coordinator can run it too.
 
 ## 4. Conditions
 

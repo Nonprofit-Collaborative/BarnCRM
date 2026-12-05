@@ -19,7 +19,7 @@ two users with the Team Member role (reviewer A and reviewer B), and a public gr
 |---|---|---|
 | 1 | Open the BarnCRM app. | Scholarships Home, Award Programs, Award Applications and Awards tabs, at the end of the app (in a package install, add them in App Manager first). |
 | 1a | Before any award program exists, open **Scholarships Home** as admin. | **Set Up Your First Award Program** shows. **New Award Program** opens the new program form. After the first program is saved and the page reloaded, the panel is gone. |
-| 2 | Open Setup, reviewer A's permission set assignments. | Scholarships Staff is assigned (within the hour, or after Finish Setup). |
+| 2 | Open Setup, reviewer A's permission set assignments. | Grantmaking Staff is assigned (within the hour, or after Finish Setup). |
 | 3 | Open BarnCRM Settings, Grantmaking (Scholarships and Awards). | Send Scholarships reminders on, Days before a deadline to remind 14, Email recipients about reports off. Change Days before a deadline to remind to 21 and save: **Saving**, then **Saved**; reload and it reads 21. Set it back to 14. |
 
 **Cleanup:** None.
@@ -167,7 +167,7 @@ two users with the Team Member role (reviewer A and reviewer B), and a public gr
 ## T-SG-11: Scholarships Home New Award Program and Figures
 
 **Purpose:** confirm the New Award Program button and the figures row on Scholarships Home (Module Home pattern).
-**Prerequisites:** admin and a Scholarships Read Only user; Scholarships sample data loaded; one application in review assigned to you.
+**Prerequisites:** admin and a Grantmaking Read Only user; Scholarships sample data loaded; one application in review assigned to you.
 
 | Step | Action | Expected result |
 |---|---|---|

@@ -139,8 +139,8 @@ single automation for fine-grained control; that is not turning the feature off.
 grants it, and an app cannot hide a tab any other way. So each feature tab has its own small
 packaged permission set (for example **BarnCRM Auto: Record Finder Tab**) that grants only that tab, and
 BarnCRM gives it, once the feature is on, to the people who should see the tab: whoever holds
-a role or extra permission that used to include the tab (BarnCRM Admin for all four, Find and
-Export, Bulk Editor or Bulk Delete for Find and Data Manager, Bulk Editor or
+a role or extra permission that used to include the tab (BarnCRM Admin for all four, Record Finder and
+Export, Bulk Editor or Bulk Delete for Record Finder and Data Manager, Bulk Editor or
 Bulk Delete for Bulk Editor). BarnCRM keeps these in step when a feature is turned on, when a role or extra
 permission is given or removed on the Access page, after every upgrade, and every hour (for
 roles given in Setup or by user access policies). A large org may take a few minutes to catch
@@ -309,7 +309,7 @@ section's name.
 | Organization | Organization Details (the rest); Organization Address; Receipt Logo and Signature |
 | People and Households | People; Households (the rest); Household Names and Greetings; Relationships |
 | Addresses | Address Updates (the rest); Address Card; Seasonal Addresses |
-| Fundraising | Gift Defaults (the rest); Commitments and Installments; Donor Levels; Thank-Yous and Stewardship; Accounting Periods; Gift Mirrors and Exports |
+| Fundraising | Gift Defaults (the rest); Commitments and Installments; Donor Levels; Thank-Yous and Stewardship; Accounting Periods; Gift Syncs and Exports |
 | Receipts | Receipt Details (the rest); Receipt Printing; Receipt Letters and Year End Statements |
 | Rollups | Rollup Processing (the rest); Rollup Builder |
 | Volunteers | Hours and Shifts |

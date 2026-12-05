@@ -1,8 +1,8 @@
-# Gift Mirrors
+# Gift Syncs
 
-Scripts for the gift mirrors. Fundraising, in **BarnCRM Nonprofit**, holds Campaign sync, the Opportunity Sync, the accounting export, the Inbound Gift API, the Record Inbound Gift action and the Gift Transaction Sync (T-MIR-01 to T-MIR-15, T-MIR-19, T-MIR-20). Setup detail: [Campaign Sync](../admin-guide/campaign-sync.md), [Opportunity Sync](../admin-guide/opportunity-mirror.md), [Accounting Export](../admin-guide/accounting-export.md), [Inbound Gift API](../admin-guide/inbound-gift-api.md), [Gift Transaction Sync](../admin-guide/gift-transaction-mirror.md).
+Scripts for the gift syncs. Fundraising, in **BarnCRM Nonprofit**, holds Campaign sync, the Opportunity Sync, the accounting export, the Inbound Gift API, the Record Inbound Gift action and the Gift Transaction Sync (T-MIR-01 to T-MIR-15, T-MIR-19, T-MIR-20). Setup detail: [Campaign Sync](../admin-guide/campaign-sync.md), [Opportunity Sync](../admin-guide/opportunity-mirror.md), [Accounting Export](../admin-guide/accounting-export.md), [Inbound Gift API](../admin-guide/inbound-gift-api.md), [Gift Transaction Sync](../admin-guide/gift-transaction-mirror.md).
 
-Before you start: an org from [Before you test](before-you-test.md), with Core, Rollup Builder and Fundraising deployed and sample data loaded unless a script says otherwise. Campaign sync and the Opportunity Sync need Opportunity and Campaign, so use the Person Accounts (or `sales-cloud`) shape, not platform-only: see [Create a test org](before-you-test.md#create-a-test-org). The Gift Transaction Sync needs Nonprofit Cloud fundraising for T-MIR-15; T-MIR-14 runs in any org. Each gift mirror feature has its own permission set (**Campaign Sync**, **Opportunity Sync**, **Accounting Export**, **Inbound Gift API**, **Record Inbound Gift Action**, **Gift Transaction Sync**). No role includes them, and the admin user does not have them until a script gives them: open **BarnCRM Settings**, **Access**, find the person, and use **Extra Permissions**, **Give Permission**.
+Before you start: an org from [Before you test](before-you-test.md), with Core, Rollup Builder and Fundraising deployed and sample data loaded unless a script says otherwise. Campaign sync and the Opportunity Sync need Opportunity and Campaign, so use the Person Accounts (or `sales-cloud`) shape, not platform-only: see [Create a test org](before-you-test.md#create-a-test-org). The Gift Transaction Sync needs Nonprofit Cloud fundraising for T-MIR-15; T-MIR-14 runs in any org. Each gift sync feature has its own permission set (**Campaign Sync**, **Opportunity Sync**, **Accounting Export**, **Inbound Gift API**, **Record Inbound Gift Action**, **Gift Transaction Sync**). No role includes them, and the admin user does not have them until a script gives them: open **BarnCRM Settings**, **Access**, find the person, and use **Extra Permissions**, **Give Permission**.
 
 ## T-MIR-01: Switch on Campaign Sync and Sync All Appeals
 
@@ -250,9 +250,9 @@ If step 1 answers `donor_not_found`, the API user cannot see contacts: see [Inbo
 
 **Cleanup:** set the direction to **Off**; delete the 150 gift (its Gift Transaction stays, and the Error Log has one Warning naming it) and delete that Gift Transaction in Nonprofit Cloud.
 
-## T-MIR-19: Gift Mirrors Install With BarnCRM Nonprofit
+## T-MIR-19: Gift Syncs Install With BarnCRM Nonprofit
 
-**Purpose:** confirm the gift mirrors install with BarnCRM Nonprofit, with their settings on
+**Purpose:** confirm the gift syncs install with BarnCRM Nonprofit, with their settings on
 Fundraising's own settings object.
 **Prerequisites:** a fresh scratch org (Person Accounts or `sales-cloud` shape, so Campaign and
 Opportunity exist) made with `scripts/org/create-scratch-org.sh`, with Core, Rollup Builder and
@@ -261,12 +261,12 @@ BarnCRM Nonprofit deployed by `scripts/org/deploy-packages.sh`; admin user.
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | Open **BarnCRM Settings**, **Modules** with the Nonprofit Edition chosen. | **BarnCRM Fundraising** says **Installed**. |
-| 2 | Open **Fundraising**, **Gift Mirrors and Exports**. | **Copy appeals to campaigns**, **Opportunity Sync direction**, **Gift Transaction Sync direction** and **Gift Transaction Sync paid status** show their defaults (off, Off, Off, `Paid`). |
+| 2 | Open **Fundraising**, **Gift Syncs and Exports**. | **Copy appeals to campaigns**, **Opportunity Sync direction**, **Gift Transaction Sync direction** and **Gift Transaction Sync paid status** show their defaults (off, Off, Off, `Paid`). |
 | 3 | Tick **Copy appeals to campaigns** and save. | The save succeeds. Recent changes lists it. |
 | 4 | Open **Access**, **Extra Permissions**. | **Salesforce Records Sync**, **Accounting Export** and **Inbound Gifts** are offered with the Fundraising sets. |
 | 5 | Give yourself **Salesforce Records Sync** and open **Campaign Sync** from the App Launcher. | The page opens and offers **Sync All Appeals**. |
 | 6 | Open **General**, **Nightly Jobs**. | The Opportunity Sync and Gift Transaction Sync steps are listed with Fundraising's other jobs. |
-| 7 | Open the **Org Checkup** tab and run Org Checkup. | No finding says the gift mirrors need another module. |
+| 7 | Open the **Org Checkup** tab and run Org Checkup. | No finding says the gift syncs need another module. |
 
 **Cleanup:** delete the scratch org.
 
@@ -278,7 +278,7 @@ BarnCRM Nonprofit deployed by `scripts/org/deploy-packages.sh`; admin user.
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | In **Data Manager**, **Saved Maps**, make a map `Gift extras` **From** a record of kind **Gift** **To** a record of kind **Opportunity**: **Description** gets **Payment Reference** with **All capitals**, **Next Step** **Always Use** `Mirrored`, **Amount** **Always Use** `1`. Save it. | The map saves. |
-| 2 | In **BarnCRM Settings**, **Fundraising**, **Gift Mirrors and Exports**, search for `Gift extras` in **Opportunity Sync map**, choose it and save. | The save succeeds. |
+| 2 | In **BarnCRM Settings**, **Fundraising**, **Gift Syncs and Exports**, search for `Gift extras` in **Opportunity Sync map**, choose it and save. | The save succeeds. |
 | 3 | Enter a gift of 100 with **Payment Reference** `chk 42`. Open its Opportunity. | **Description** `CHK 42`, **Next Step** `Mirrored`, **Amount** 100 (the map never replaces the sync's own fields). |
 | 4 | Change the gift's **Payment Reference** to `chk 43` and save. | The Opportunity's **Description** becomes `CHK 43`. |
 | 5 | Open **Gift extras** in the Field Mapper and change a line. Before saving, read the Where Used list. | **Opportunity Sync map** is listed as a setting that uses the map. |

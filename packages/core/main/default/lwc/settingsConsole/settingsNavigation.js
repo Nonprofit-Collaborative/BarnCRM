@@ -54,7 +54,7 @@ const GROUPS = [
       ['Payments', 'utility:currency'],
       ['Receipts', 'utility:email'],
       ['Grants', 'utility:ribbon'],
-      ['Scholarships and Outbound Grants', 'utility:education']
+      ['Grantmaking', 'utility:education']
     ]
   },
   {
@@ -62,7 +62,7 @@ const GROUPS = [
     label: PROGRAMS,
     sections: [
       ['Programs', 'utility:education'],
-      ['Logic Models', 'utility:hierarchy'],
+      ['Logic Model Builder', 'utility:hierarchy'],
       ['Volunteers', 'utility:people'],
       ['Events', 'utility:event'],
       ['Projects', 'utility:task']

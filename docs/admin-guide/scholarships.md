@@ -44,14 +44,14 @@ For applications with files, also install BarnCRM Form Builder and set up its pu
 
 | Permission set | Who gets it | What it allows |
 |---|---|---|
-| Scholarships Admin | BarnCRM Admin holders | Everything, delete, and Manage Scholarships |
-| Scholarships Staff | Team Member and Fundraising Staff roles | Create and edit everything, no delete |
-| Scholarships Read Only | Read Only role | Read everything |
+| Grantmaking Admin | BarnCRM Admin holders | Everything, delete, and Manage Scholarships |
+| Grantmaking Staff | Team Member and Fundraising Staff roles | Create and edit everything, no delete |
+| Grantmaking Read Only | Read Only role | Read everything |
 
 BarnCRM gives these sets when a role is given on the Access page, at Turn on and with the hourly
-access check; it never takes them away. **Manage Scholarships** (in Scholarships Admin) is needed
+access check; it never takes them away. **Manage Scholarships** (in Grantmaking Admin) is needed
 to assign reviewers, decide awards, waive conditions and mark disbursements Paid. A reviewer who is
-not on staff (a volunteer committee member with a Salesforce login) needs Scholarships Staff
+not on staff (a volunteer committee member with a Salesforce login) needs Grantmaking Staff
 assigned by hand.
 
 Award Programs are shared Public Read/Write so every reviewer can save a review; cycles,

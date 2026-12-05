@@ -228,7 +228,7 @@ a Platform-only scratch org).
 ## T-APP-15: Scholarships in BarnCRM Grants
 
 **Purpose:** confirm Grantmaking (Scholarships and Awards) joins the Grants app after the grant pages and stays in BarnCRM Console, so Scholarships-only staff keep an app.
-**Prerequisites:** admin user; staff user with Scholarships Staff and no Grants permission set; an org with Grants and Grantmaking (Scholarships and Awards).
+**Prerequisites:** admin user; staff user with Grantmaking Staff and no Grants permission set; an org with Grants and Grantmaking (Scholarships and Awards).
 
 | Step | Action | Expected result |
 |---|---|---|

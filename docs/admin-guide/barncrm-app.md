@@ -66,7 +66,7 @@ is the answer to that question. You start in **BarnCRM Console**.
 | Org Checkup | The **Org Checkup** tab in **BarnCRM Admin Console** |
 | BarnCRM Settings, Access, Module Manager, Features | **BarnCRM Settings** tab in **BarnCRM Admin Console** |
 | Org Optimizer, Duplicate Manager, Automation Control, Run Log, Sample Data, Error Log | **BarnCRM Admin Console** |
-| Run Log: merges, migrations, household adoptions, key replacements, statement and thank-you runs | The **Run Log** tab in **BarnCRM Admin Console** (all kinds) and in **BarnCRM Fundraising** (with the Receipt Runs and Acknowledgment Runs list views) |
+| Run Log: merges, migrations, household adoptions, key replacements, statement and thank-you runs | The **Run Log** tab in **BarnCRM Admin Console** (all kinds) and in **BarnCRM Fundraising** (with the Receipt Runs and Thank-You Runs list views) |
 | Record Inspector | The **Inspect This Record** button at the top of the right column on Contact and Account pages (it has no tab in the apps) |
 | Rollup Builder (Rollup Builder module) | **BarnCRM Admin Console** |
 | Gifts and everything around them (Fundraising module) | **BarnCRM Fundraising**; its admin pages also in **BarnCRM Admin Console** |
@@ -247,7 +247,7 @@ side in tabs across the top.
   navigation menu (the arrow next to the app name). In **BarnCRM Console**, Addresses,
   Relationships, Affiliations and Household Members follow Organizations, and Data Manager
   ends the Core part of that menu. In **BarnCRM Admin Console** the menu holds BarnCRM Settings,
-  Data Manager, Duplicate Manager, Automation Control, the module admin pages and Error Log. Find and
+  Data Manager, Duplicate Manager, Automation Control, the module admin pages and Error Log. Record Finder and
   Import open as tabs from their Data Manager tiles.
 - **Close a tab** with its **x**, or right-click tabs to close several. Your open tabs are
   still there when you come back.

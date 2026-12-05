@@ -14,5 +14,5 @@
     <operation>equals</operation>
     <value>Acknowledgment Run</value>
   </filters>
-  <label>Acknowledgment Runs</label>
+  <label>Thank-You Runs</label>
 </ListView>

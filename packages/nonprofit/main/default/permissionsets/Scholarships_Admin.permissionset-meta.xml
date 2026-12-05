@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
   <hasActivationRequired>false</hasActivationRequired>
-  <label>Scholarships Admin</label>
+  <label>Grantmaking Admin</label>
   <description>
     Everything in Grantmaking (Scholarships and Awards), delete, and Manage Scholarships (decide
     awards, assign reviewers, mark disbursements paid). Given to BarnCRM Admin holders.

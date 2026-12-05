@@ -36,7 +36,7 @@ area failing is written to the Error Log and never stops the others.
 `GivingPostInstall` calls `RollupService.ensureDefaultsDuringInstall`, which creates the giving
 rollup definitions this package ships and leaves every definition already in the org exactly as
 the administrator left it, and `AutomationControl.ensureDefaultsDuringInstall`, which creates the
-Automation page's switches, the gift mirrors' among them. Core cannot do this on the package's
+Automation page's switches, the gift syncs' among them. Core cannot do this on the package's
 behalf: Core installs first, and its own post-install call skips every giving row because the
 objects those rows name are not in the org yet.
 
@@ -61,7 +61,7 @@ Admin guides: [gifts](../../docs/admin-guide/gifts.md),
 [funds](../../docs/admin-guide/funds.md), [appeals](../../docs/admin-guide/appeals.md),
 [refunds](../../docs/admin-guide/refunds.md).
 
-### Gift Mirrors, Integrations and Nonprofit Cloud
+### Gift Syncs, Integrations and Nonprofit Cloud
 
 Standard objects (Opportunity, Campaign, CampaignMember, OpportunityContactRole) and Nonprofit
 Cloud objects (GiftTransaction and its designations, household groups and relations) are reached

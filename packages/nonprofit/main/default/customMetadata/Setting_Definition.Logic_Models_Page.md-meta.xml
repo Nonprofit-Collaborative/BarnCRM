@@ -5,7 +5,7 @@
     <values><field>Setting_Key__c</field><value xsi:nil="true" /></values>
     <values><field>Settings_Object__c</field><value xsi:nil="true" /></values>
     <values><field>Module__c</field><value xsi:type="xsd:string">LogicModels</value></values>
-    <values><field>Section__c</field><value xsi:type="xsd:string">Logic Models</value></values>
+    <values><field>Section__c</field><value xsi:type="xsd:string">Logic Model Builder</value></values>
     <values><field>Data_Type__c</field><value xsi:type="xsd:string">Component</value></values>
     <values><field>Component__c</field><value xsi:nil="true" /></values>
     <values><field>Navigation_Target__c</field><value xsi:type="xsd:string">Logic_Model__c</value></values>
