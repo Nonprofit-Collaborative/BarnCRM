@@ -2,7 +2,7 @@
 <CustomTab xmlns="http://soap.sforce.com/2006/04/metadata">
   <customObject>true</customObject>
   <description>
-    What BarnCRM's tools and jobs recorded: receipt, acknowledgment and territory runs, merges,
+    What BarnCRM's tools and jobs recorded: receipt and acknowledgment runs, merges,
     automation snapshots and migration progress, one list view per kind.
   </description>
   <label>Run Log</label>

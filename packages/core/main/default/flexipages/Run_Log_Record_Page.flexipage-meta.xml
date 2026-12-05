@@ -30,7 +30,7 @@
         <fieldItem>Record.Started__c</fieldItem>
         <identifier>RecordField_Started</identifier>
         <visibilityRule>
-          <booleanFilter>1 OR 2 OR 3</booleanFilter>
+          <booleanFilter>1 OR 2</booleanFilter>
           <criteria>
             <leftValue>{!Record.Kind__c}</leftValue>
             <operator>EQUAL</operator>
@@ -40,11 +40,6 @@
             <leftValue>{!Record.Kind__c}</leftValue>
             <operator>EQUAL</operator>
             <rightValue>Acknowledgment Run</rightValue>
-          </criteria>
-          <criteria>
-            <leftValue>{!Record.Kind__c}</leftValue>
-            <operator>EQUAL</operator>
-            <rightValue>Territory Run</rightValue>
           </criteria>
         </visibilityRule>
       </fieldInstance>
@@ -54,7 +49,7 @@
         <fieldItem>Record.Finished__c</fieldItem>
         <identifier>RecordField_Finished</identifier>
         <visibilityRule>
-          <booleanFilter>1 OR 2 OR 3</booleanFilter>
+          <booleanFilter>1 OR 2</booleanFilter>
           <criteria>
             <leftValue>{!Record.Kind__c}</leftValue>
             <operator>EQUAL</operator>
@@ -64,11 +59,6 @@
             <leftValue>{!Record.Kind__c}</leftValue>
             <operator>EQUAL</operator>
             <rightValue>Acknowledgment Run</rightValue>
-          </criteria>
-          <criteria>
-            <leftValue>{!Record.Kind__c}</leftValue>
-            <operator>EQUAL</operator>
-            <rightValue>Territory Run</rightValue>
           </criteria>
         </visibilityRule>
       </fieldInstance>
@@ -78,7 +68,7 @@
         <fieldItem>Record.Processed__c</fieldItem>
         <identifier>RecordField_Processed</identifier>
         <visibilityRule>
-          <booleanFilter>1 OR 2 OR 3</booleanFilter>
+          <booleanFilter>1 OR 2</booleanFilter>
           <criteria>
             <leftValue>{!Record.Kind__c}</leftValue>
             <operator>EQUAL</operator>
@@ -88,11 +78,6 @@
             <leftValue>{!Record.Kind__c}</leftValue>
             <operator>EQUAL</operator>
             <rightValue>Acknowledgment Run</rightValue>
-          </criteria>
-          <criteria>
-            <leftValue>{!Record.Kind__c}</leftValue>
-            <operator>EQUAL</operator>
-            <rightValue>Territory Run</rightValue>
           </criteria>
         </visibilityRule>
       </fieldInstance>
@@ -102,7 +87,7 @@
         <fieldItem>Record.Produced__c</fieldItem>
         <identifier>RecordField_Produced</identifier>
         <visibilityRule>
-          <booleanFilter>1 OR 2 OR 3</booleanFilter>
+          <booleanFilter>1 OR 2</booleanFilter>
           <criteria>
             <leftValue>{!Record.Kind__c}</leftValue>
             <operator>EQUAL</operator>
@@ -112,11 +97,6 @@
             <leftValue>{!Record.Kind__c}</leftValue>
             <operator>EQUAL</operator>
             <rightValue>Acknowledgment Run</rightValue>
-          </criteria>
-          <criteria>
-            <leftValue>{!Record.Kind__c}</leftValue>
-            <operator>EQUAL</operator>
-            <rightValue>Territory Run</rightValue>
           </criteria>
         </visibilityRule>
       </fieldInstance>
@@ -126,7 +106,7 @@
         <fieldItem>Record.Errors__c</fieldItem>
         <identifier>RecordField_Errors</identifier>
         <visibilityRule>
-          <booleanFilter>1 OR 2 OR 3</booleanFilter>
+          <booleanFilter>1 OR 2</booleanFilter>
           <criteria>
             <leftValue>{!Record.Kind__c}</leftValue>
             <operator>EQUAL</operator>
@@ -137,11 +117,6 @@
             <operator>EQUAL</operator>
             <rightValue>Acknowledgment Run</rightValue>
           </criteria>
-          <criteria>
-            <leftValue>{!Record.Kind__c}</leftValue>
-            <operator>EQUAL</operator>
-            <rightValue>Territory Run</rightValue>
-          </criteria>
         </visibilityRule>
       </fieldInstance>
     </itemInstances>
@@ -150,7 +125,7 @@
         <fieldItem>Record.Run_Id__c</fieldItem>
         <identifier>RecordField_RunId</identifier>
         <visibilityRule>
-          <booleanFilter>1 OR 2 OR 3 OR 4 OR 5</booleanFilter>
+          <booleanFilter>1 OR 2 OR 3 OR 4</booleanFilter>
           <criteria>
             <leftValue>{!Record.Kind__c}</leftValue>
             <operator>EQUAL</operator>
@@ -171,11 +146,6 @@
             <operator>EQUAL</operator>
             <rightValue>Acknowledgment Run</rightValue>
           </criteria>
-          <criteria>
-            <leftValue>{!Record.Kind__c}</leftValue>
-            <operator>EQUAL</operator>
-            <rightValue>Territory Run</rightValue>
-          </criteria>
         </visibilityRule>
       </fieldInstance>
     </itemInstances>
@@ -184,7 +154,7 @@
         <fieldItem>Record.Message__c</fieldItem>
         <identifier>RecordField_Message</identifier>
         <visibilityRule>
-          <booleanFilter>1 OR 2 OR 3</booleanFilter>
+          <booleanFilter>1 OR 2</booleanFilter>
           <criteria>
             <leftValue>{!Record.Kind__c}</leftValue>
             <operator>EQUAL</operator>
@@ -194,11 +164,6 @@
             <leftValue>{!Record.Kind__c}</leftValue>
             <operator>EQUAL</operator>
             <rightValue>Deactivation</rightValue>
-          </criteria>
-          <criteria>
-            <leftValue>{!Record.Kind__c}</leftValue>
-            <operator>EQUAL</operator>
-            <rightValue>Territory Run</rightValue>
           </criteria>
         </visibilityRule>
       </fieldInstance>
@@ -239,7 +204,7 @@
         <fieldItem>Record.Items__c</fieldItem>
         <identifier>RecordField_Items</identifier>
         <visibilityRule>
-          <booleanFilter>1 OR 2 OR 3</booleanFilter>
+          <booleanFilter>1 OR 2</booleanFilter>
           <criteria>
             <leftValue>{!Record.Kind__c}</leftValue>
             <operator>EQUAL</operator>
@@ -250,11 +215,6 @@
             <operator>EQUAL</operator>
             <rightValue>Deactivation</rightValue>
           </criteria>
-          <criteria>
-            <leftValue>{!Record.Kind__c}</leftValue>
-            <operator>EQUAL</operator>
-            <rightValue>Territory Run</rightValue>
-          </criteria>
         </visibilityRule>
       </fieldInstance>
     </itemInstances>
@@ -263,16 +223,10 @@
         <fieldItem>Record.State_JSON__c</fieldItem>
         <identifier>RecordField_StateJSON</identifier>
         <visibilityRule>
-          <booleanFilter>1 OR 2</booleanFilter>
           <criteria>
             <leftValue>{!Record.Kind__c}</leftValue>
             <operator>EQUAL</operator>
             <rightValue>Migration</rightValue>
-          </criteria>
-          <criteria>
-            <leftValue>{!Record.Kind__c}</leftValue>
-            <operator>EQUAL</operator>
-            <rightValue>Territory Run</rightValue>
           </criteria>
         </visibilityRule>
       </fieldInstance>
@@ -463,7 +417,7 @@
         <componentName>flexipage:fieldSection</componentName>
         <identifier>detailsSection</identifier>
         <visibilityRule>
-          <booleanFilter>1 OR 2 OR 3 OR 4 OR 5 OR 6</booleanFilter>
+          <booleanFilter>1 OR 2 OR 3 OR 4 OR 5</booleanFilter>
           <criteria>
             <leftValue>{!Record.Kind__c}</leftValue>
             <operator>EQUAL</operator>
@@ -473,11 +427,6 @@
             <leftValue>{!Record.Kind__c}</leftValue>
             <operator>EQUAL</operator>
             <rightValue>Deactivation</rightValue>
-          </criteria>
-          <criteria>
-            <leftValue>{!Record.Kind__c}</leftValue>
-            <operator>EQUAL</operator>
-            <rightValue>Territory Run</rightValue>
           </criteria>
           <criteria>
             <leftValue>{!Record.Kind__c}</leftValue>

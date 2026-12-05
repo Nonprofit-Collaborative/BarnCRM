@@ -182,7 +182,6 @@ public with sharing class ModuleManagerService {
 			'Award_Program__c',
 			'Award_Requirement__c'
 		},
-		'Territory' => new List<String>{ 'Territory__c', 'Territory_Member__c', 'Territory_Rule__c' },
 		'Memberships' => new List<String>{
 			'Certification__c',
 			'Continuing_Credit__c',
@@ -229,7 +228,6 @@ public with sharing class ModuleManagerService {
 		'Payments' => 'Payments_Admin',
 		'LwcBuilder' => 'LWC_Builder_Admin',
 		'Scholarships' => 'Scholarships_Admin',
-		'Territory' => 'Territory_Admin',
 		'Memberships' => 'Memberships_Admin',
 		'Projects' => 'Projects_Admin',
 		'AddressVerification' => 'Address_Verification_Admin',

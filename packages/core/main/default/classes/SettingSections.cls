@@ -98,9 +98,6 @@ public with sharing class SettingSections {
 	/** The Scholarships and Outbound Grants module's reminder settings. */
 	@NamespaceAccessible
 	public static final String SCHOLARSHIPS = 'Scholarships and Outbound Grants';
-	/** The Territory Management module's row, which opens its Territory Management tab. */
-	@NamespaceAccessible
-	public static final String TERRITORY = 'Territory Management';
 	/** The Memberships module's renewal reminders and gift renewals. */
 	@NamespaceAccessible
 	public static final String MEMBERSHIPS = 'Memberships';
@@ -136,7 +133,6 @@ public with sharing class SettingSections {
 			PAYMENTS,
 			LWC_BUILDER,
 			SCHOLARSHIPS,
-			TERRITORY,
 			MEMBERSHIPS,
 			PROJECTS,
 			REPORTING,

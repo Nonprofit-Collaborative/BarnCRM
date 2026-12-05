@@ -39,7 +39,6 @@ without a switch runs whenever its module is on):
 | 3:15 | Pledge reminders | Fundraising | Pledge Reminders page (off until switched on) |
 | 3:40 | Indicator results | Logic Models | No switch |
 | 3:50 | Address verification | Address Verification | **Nightly Jobs** panel (on unless switched off; runs only while a provider is connected and the Nightly Limit is above 0) |
-| 5:45 | Territory assignment (records with no territory yet) | Territory Management | **Nightly Jobs** panel (off until switched on) |
 | 6:00 | Grant reminders | Grants | No switch |
 | 7:00 | Volunteer shift reminders | Volunteers | No switch |
 | 7:15 | Volunteer unfilled shift nudges | Volunteers | No switch (the **Send unfilled shift nudges** setting decides) |
@@ -115,7 +114,7 @@ and applies to the whole organization:
 
 | Setting | Section | Default | Accepted | What is deleted |
 |---|---|---|---|---|
-| **Days to keep merge history** | Duplicate Matching | 365 | 30 to 3650 | Run Log entries of Kind Merge; every other kind (scan, deactivation, migration, household adoption, connection, receipt run, acknowledgment run and territory run) is kept until deleted (undo is offered for 15 days, so this does not shorten it) |
+| **Days to keep merge history** | Duplicate Matching | 365 | 30 to 3650 | Run Log entries of Kind Merge; every other kind (scan, deactivation, migration, household adoption, connection, receipt run and acknowledgment run) is kept until deleted (undo is offered for 15 days, so this does not shorten it) |
 | **Days to keep field history** | Field History | 730 | 30 to 3650 | The changes [Field History](field-history.md) kept |
 | **Days to keep settings changes** | General | 730 | 180 to 3650 | The record of who changed which setting |
 | **Days to keep import history** | Import | 365 | 30 to 3650 | Finished imports and bulk jobs, with their rows and journal, once they can no longer be undone; and imports abandoned in Draft, Parsing or Preview (started and never committed), with their staged rows |

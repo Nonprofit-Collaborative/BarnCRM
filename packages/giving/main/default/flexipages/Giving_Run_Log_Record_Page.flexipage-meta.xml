@@ -69,7 +69,7 @@
         <fieldItem>Record.Started__c</fieldItem>
         <identifier>RecordField_Started</identifier>
         <visibilityRule>
-          <booleanFilter>1 OR 2 OR 3</booleanFilter>
+          <booleanFilter>1 OR 2</booleanFilter>
           <criteria>
             <leftValue>{!Record.Kind__c}</leftValue>
             <operator>EQUAL</operator>
@@ -79,11 +79,6 @@
             <leftValue>{!Record.Kind__c}</leftValue>
             <operator>EQUAL</operator>
             <rightValue>Acknowledgment Run</rightValue>
-          </criteria>
-          <criteria>
-            <leftValue>{!Record.Kind__c}</leftValue>
-            <operator>EQUAL</operator>
-            <rightValue>Territory Run</rightValue>
           </criteria>
         </visibilityRule>
       </fieldInstance>
@@ -93,7 +88,7 @@
         <fieldItem>Record.Finished__c</fieldItem>
         <identifier>RecordField_Finished</identifier>
         <visibilityRule>
-          <booleanFilter>1 OR 2 OR 3</booleanFilter>
+          <booleanFilter>1 OR 2</booleanFilter>
           <criteria>
             <leftValue>{!Record.Kind__c}</leftValue>
             <operator>EQUAL</operator>
@@ -103,11 +98,6 @@
             <leftValue>{!Record.Kind__c}</leftValue>
             <operator>EQUAL</operator>
             <rightValue>Acknowledgment Run</rightValue>
-          </criteria>
-          <criteria>
-            <leftValue>{!Record.Kind__c}</leftValue>
-            <operator>EQUAL</operator>
-            <rightValue>Territory Run</rightValue>
           </criteria>
         </visibilityRule>
       </fieldInstance>
@@ -117,7 +107,7 @@
         <fieldItem>Record.Processed__c</fieldItem>
         <identifier>RecordField_Processed</identifier>
         <visibilityRule>
-          <booleanFilter>1 OR 2 OR 3</booleanFilter>
+          <booleanFilter>1 OR 2</booleanFilter>
           <criteria>
             <leftValue>{!Record.Kind__c}</leftValue>
             <operator>EQUAL</operator>
@@ -127,11 +117,6 @@
             <leftValue>{!Record.Kind__c}</leftValue>
             <operator>EQUAL</operator>
             <rightValue>Acknowledgment Run</rightValue>
-          </criteria>
-          <criteria>
-            <leftValue>{!Record.Kind__c}</leftValue>
-            <operator>EQUAL</operator>
-            <rightValue>Territory Run</rightValue>
           </criteria>
         </visibilityRule>
       </fieldInstance>
@@ -141,7 +126,7 @@
         <fieldItem>Record.Produced__c</fieldItem>
         <identifier>RecordField_Produced</identifier>
         <visibilityRule>
-          <booleanFilter>1 OR 2 OR 3</booleanFilter>
+          <booleanFilter>1 OR 2</booleanFilter>
           <criteria>
             <leftValue>{!Record.Kind__c}</leftValue>
             <operator>EQUAL</operator>
@@ -151,11 +136,6 @@
             <leftValue>{!Record.Kind__c}</leftValue>
             <operator>EQUAL</operator>
             <rightValue>Acknowledgment Run</rightValue>
-          </criteria>
-          <criteria>
-            <leftValue>{!Record.Kind__c}</leftValue>
-            <operator>EQUAL</operator>
-            <rightValue>Territory Run</rightValue>
           </criteria>
         </visibilityRule>
       </fieldInstance>
@@ -165,7 +145,7 @@
         <fieldItem>Record.Errors__c</fieldItem>
         <identifier>RecordField_Errors</identifier>
         <visibilityRule>
-          <booleanFilter>1 OR 2 OR 3</booleanFilter>
+          <booleanFilter>1 OR 2</booleanFilter>
           <criteria>
             <leftValue>{!Record.Kind__c}</leftValue>
             <operator>EQUAL</operator>
@@ -175,11 +155,6 @@
             <leftValue>{!Record.Kind__c}</leftValue>
             <operator>EQUAL</operator>
             <rightValue>Acknowledgment Run</rightValue>
-          </criteria>
-          <criteria>
-            <leftValue>{!Record.Kind__c}</leftValue>
-            <operator>EQUAL</operator>
-            <rightValue>Territory Run</rightValue>
           </criteria>
         </visibilityRule>
       </fieldInstance>

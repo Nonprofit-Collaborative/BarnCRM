@@ -66,7 +66,7 @@ is the answer to that question. You start in **BarnCRM Console**.
 | Health Check | The **Org Optimizer** tab, with the optional BarnCRM Org Optimizer package |
 | BarnCRM Settings, Access, Module Manager, Features | **BarnCRM Settings** tab in **BarnCRM Admin Console** |
 | Org Optimizer, Duplicate Matching, Automation, Run Log, Error Log | **BarnCRM Admin Console** |
-| Run Log: merges, automation scans and deactivations, migrations, household adoptions, key replacements, statement, acknowledgment and territory runs | The **Run Log** tab in **BarnCRM Admin Console** (all kinds) and in **BarnCRM Fundraising** (with the Receipt Runs and Acknowledgment Runs list views) |
+| Run Log: merges, automation scans and deactivations, migrations, household adoptions, key replacements, statement and acknowledgment runs | The **Run Log** tab in **BarnCRM Admin Console** (all kinds) and in **BarnCRM Fundraising** (with the Receipt Runs and Acknowledgment Runs list views) |
 | Record Inspector | The **Inspect This Record** button at the top of the right column on Contact and Account pages (it has no tab in the apps) |
 | Rollup Builder (Rollup Builder module) | **BarnCRM Admin Console** |
 | Gifts and everything around them (Fundraising module) | **BarnCRM Fundraising**; its admin pages also in **BarnCRM Admin Console** |

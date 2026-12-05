@@ -100,10 +100,6 @@ Every BarnCRM module is in Beta right now: a **Beta** badge beside a module's na
 
 - [Scholarships and Grants](scholarships.md): reviewing applications with a rubric, recusing, the review board and decisions, award letters and acceptance, disbursements and conditions, recipient reports, renewals and the disbursement export.
 
-### Territory Management
-
-- [Territory Management](territory-management.md): your records' Territory, how assignment runs change territory and owner, and who can undo them.
-
 ### Memberships
 
 - [Memberships](memberships.md): Memberships Home, adding a member, what a membership's status means, renewing, sending a payment link, and the directory listing.

@@ -108,7 +108,6 @@ Rules:
 | scholarships | Award_Application__c | Custom70: Handsaw |
 | scholarships | Award_Program__c | Custom48: Trophy |
 | scholarships | Scholarships | Custom34: Insect |
-| territory | Territory_Management | Custom34: Insect |
 | projects | Project__c | Custom62: Chalkboard |
 | projects | Projects_Home | Custom64: Compass |
 | projects | Time_Entry__c | Custom95: Stopwatch |

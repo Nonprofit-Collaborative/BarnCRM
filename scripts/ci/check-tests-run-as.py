@@ -55,7 +55,6 @@ SOURCES = [
     "packages/payments/main/**/*.cls",
     "packages/lwcbuilder/main/**/*.cls",
     "packages/scholarships/main/**/*.cls",
-    "packages/territory/main/**/*.cls",
     "packages/memberships/main/**/*.cls",
     "packages/projects/main/**/*.cls",
     "packages/addressverification/main/**/*.cls",

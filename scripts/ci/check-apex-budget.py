@@ -114,10 +114,6 @@ CAPS = {
     # the payment rule and the page controller, plus the review and requirement DTOs. A Declined
     # or Cancelled award refuses Build Schedule and Paid; kept form links are renewed weekly.
     "scholarships": 46_800,
-    # Territory Management: access sync, post-install, routing, the run batch, the page
-    # controller and the nightly step. The page checks Territory Admin before reading the Run
-    # Log in system mode.
-    "territory": 27_250,
     # Memberships: terms, renewals, the nightly run, payment links, the Essentials kit, portal
     # and erasure seams, certifications.
     "memberships": 42_200,

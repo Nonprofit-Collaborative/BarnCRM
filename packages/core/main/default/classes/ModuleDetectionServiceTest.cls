@@ -560,7 +560,6 @@ private class ModuleDetectionServiceTest {
 				'CorporateHub',
 				'LwcBuilder',
 				'Scholarships',
-				'Territory',
 				'Projects',
 				'Migration'
 			};

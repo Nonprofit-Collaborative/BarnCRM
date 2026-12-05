@@ -34,8 +34,7 @@ public with sharing class SampleDataModules {
 		'ProjectsSampleData',
 		'CorporateHubSampleData',
 		'FormsSampleData',
-		'PortalSampleData',
-		'TerritorySampleData'
+		'PortalSampleData'
 	};
 
 	/** Injected by the tests, which have no other package to resolve a real module from. */

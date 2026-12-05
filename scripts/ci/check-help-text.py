@@ -48,7 +48,6 @@ PACKAGES = {
     "corporatehub": "CorporateHub",
     "lwcbuilder": "LwcBuilder",
     "scholarships": "Scholarships",
-    "territory": "Territory",
     "projects": "Projects",
     "reporting": "Reporting",
     "migration": "Migration",

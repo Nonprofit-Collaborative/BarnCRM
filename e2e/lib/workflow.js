@@ -7,7 +7,7 @@ const { expect } = require('@playwright/test');
 
 const ADMIN_APP = 'BarnCRM_Admin_Console';
 // The Run Log: Core's Merge_Journal__c (labeled Run Log), one row per receipt,
-// thank-you and territory run with Kind__c saying which, on one tab in BarnCRM Fundraising.
+// thank-you run with Kind__c saying which, on one tab in BarnCRM Fundraising.
 const RUN_LOG = 'Merge_Journal__c';
 const RUN_LOG_APP = 'BarnCRM_Fundraising';
 
@@ -432,7 +432,7 @@ async function changeSetting(sf, section, label, value) {
 }
 
 /**
- * The Run Log row of a kind (Receipt Run, Acknowledgment Run, Territory Run) made since `since`,
+ * The Run Log row of a kind (Receipt Run, Acknowledgment Run) made since `since`,
  * found in the database, then on the Run Log tab in BarnCRM Fundraising in the list view for
  * its kind, then on its own page. Returns the row.
  */
@@ -449,7 +449,7 @@ async function expectInRunLog(sf, api, kind, since) {
   const main = sf.main();
   await main.getByRole('button', { name: /Select a List View/ }).click();
   await sf.page
-    // Each kind's list view is the kind in the plural: Receipt Runs, Territory Runs.
+    // Each kind's list view is the kind in the plural: Receipt Runs, Acknowledgment Runs.
     .getByRole('option', { name: new RegExp(`^${kind}s\\b`) })
     .first()
     .click();

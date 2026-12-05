@@ -169,16 +169,6 @@
       "dependencies": [{ "package": "BarnCRM Core", "versionNumber": "1.21.0.LATEST" }]
     },
     {
-      "path": "packages/territory",
-      "default": false,
-      "package": "BarnCRM Territory Management",
-      "versionName": "v1.21",
-      "versionNumber": "1.21.0.NEXT",
-      "definitionFile": "config/scratch-defs/sales-cloud.json",
-      "postInstallScript": "TerritoryPostInstall",
-      "dependencies": [{ "package": "BarnCRM Core", "versionNumber": "1.21.0.LATEST" }]
-    },
-    {
       "path": "packages/memberships",
       "default": false,
       "package": "BarnCRM Memberships",

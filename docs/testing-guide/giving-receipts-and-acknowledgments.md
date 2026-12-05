@@ -279,7 +279,7 @@ For every script on this page:
 ## T-RCPT-16: Statement and Thank-You Runs on the Run Log
 
 **Purpose:** confirm receipt and acknowledgment runs are Run Log records every Fundraising user can see, with only the run fields, and that the letter merge file stays with the person who made it.
-**Prerequisites:** admin A and admin B (both Giving Admin), a staff user, a read-only user (Giving Read Only), and a Territory Admin user without BarnCRM Admin; receipting and acknowledgments set up (T-RCPT-01, T-RCPT-08); one letter gift queued.
+**Prerequisites:** admin A and admin B (both Giving Admin), a staff user, a read-only user (Giving Read Only), and a user without BarnCRM Admin; receipting and acknowledgments set up (T-RCPT-01, T-RCPT-08); one letter gift queued.
 
 | Step | Action | Expected result |
 |---|---|---|
@@ -287,6 +287,6 @@ For every script on this page:
 | 2 | As the staff user and as the read-only user, open the same list view and record. | Both see the run admin A started, with the same fields; neither has **Edit** or **New**. The receipt settings page lists it under recent runs. |
 | 3 | As admin A, on the Thank-Yous page press **Download Letters to Merge**. | The CSV downloads. The run is listed under **Acknowledgment Runs** with Channel **Letter** and Status **Ready to merge**; its **Acknowledgments** related list has the letter row. The run record has no file in **Notes and Attachments** or **Files**. |
 | 4 | As admin B, open the Thank-Yous page. | Admin A's letter run is listed, without a **Download** link. **Mark as Sent** works on it. |
-| 5 | As the Territory Admin user, open **All Run Logs** in BarnCRM Admin Console, if the user has the app, or query `SELECT Name, Kind__c, Merge_File_Document_Id__c FROM Merge_Journal__c`. | The receipt and acknowledgment runs show their number, kind and dates only: Giving's fields are not readable, and querying `SELECT Id FROM ContentDocument` returns no merge file. |
+| 5 | As that user, open **All Run Logs** in BarnCRM Admin Console, if the user has the app, or query `SELECT Name, Kind__c, Merge_File_Document_Id__c FROM Merge_Journal__c`. | The receipt and acknowledgment runs show their number, kind and dates only: Giving's fields are not readable, and querying `SELECT Id FROM ContentDocument` returns no merge file. |
 
 **Cleanup:** delete the two runs from the Run Log as BarnCRM Admin, and the merge file as admin A.
