@@ -24,7 +24,7 @@
     </values>
     <values>
         <field>Description__c</field>
-        <value xsi:type="xsd:string">Sets a request's channel, due date, requesting organization and resolved date; refuses portal and partner requests while Take requests from outside is off; keeps a requester's sent fields; turns a requester's reply into a shared comment; tells owners and requesters. Always runs: the external switch and the requester's limits cannot be left to a switch.</value>
+        <value xsi:type="xsd:string">Sets a request's due date, requesting organization and resolved date; refuses new requests while Track requests and issues is off; tells owners and requesters. Always runs.</value>
     </values>
     <values>
         <field>Module__c</field>

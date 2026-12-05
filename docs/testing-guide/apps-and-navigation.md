@@ -195,9 +195,9 @@ Console instead. Every org, scratch and Developer Edition included, gets all nin
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | As admin, open the App Launcher and type `Projects`. | **BarnCRM Projects** is listed with Patch in a hard hat, holding a clipboard. |
-| 2 | Open it and its navigation menu. | Console navigation with the Barn Navy header. Tabs: **Projects Home**, **Timesheet**, **Approvals**, **Requests**, **Projects**, **Time Entries**, **Project Expenses**, **Project Resources**, **Staffing**, **Project Rates**, **Project Invoices**, **Request Connections**, **Reports**, **Error Log** (last). |
+| 2 | Open it and its navigation menu. | Console navigation with the Barn Navy header. Tabs: **Projects Home**, **Timesheet**, **Approvals**, **Requests**, **Projects**, **Time Entries**, **Project Expenses**, **Project Resources**, **Staffing**, **Project Rates**, **Project Invoices**, **Reports**, **Error Log** (last). |
 | 3 | Open a project. | It opens on the project record page with its board. |
-| 4 | Open **BarnCRM Admin Console**. | **Project Rates**, **Project Invoices** and **Request Connections** are there too, before **Error Log**. |
+| 4 | Open **BarnCRM Admin Console**. | **Project Rates** and **Project Invoices** are there too, before **Error Log**. |
 | 5 | As staff, open the App Launcher and type `Projects`. | **BarnCRM Projects** is listed. |
 
 ## T-APP-13: A Scratch or Developer Edition Org Gets Every App

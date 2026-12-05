@@ -28,7 +28,6 @@
   <tabs>Projects_Staffing</tabs>
   <tabs>Project_Rate__c</tabs>
   <tabs>Project_Invoice__c</tabs>
-  <tabs>Request_Connection__c</tabs>
   <tabs>standard-report</tabs>
   <uiType>Lightning</uiType>
   <workspaceConfig>
@@ -64,9 +63,6 @@
     </mappings>
     <mappings>
       <tab>Project_Invoice__c</tab>
-    </mappings>
-    <mappings>
-      <tab>Request_Connection__c</tab>
     </mappings>
     <mappings>
       <tab>standard-report</tab>

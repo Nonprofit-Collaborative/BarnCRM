@@ -305,7 +305,7 @@ and Track change requests are off.
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | Open the Requests tab. Try to save a new Request from the Request object. | The tab says requests are off; the save is refused ("Requests are turned off..."). |
-| 2 | Turn on Track requests and issues. As staff A, **New Request**: subject, priority High, the requester. Save. | Saved with Channel Staff, a due date two weekdays from today, Requesting Organization the requester's account. |
+| 2 | Turn on Track requests and issues. As staff A, **New Request**: subject, priority High, the requester. Save. | Saved with a due date two weekdays from today, Requesting Organization the requester's account. |
 | 3 | On the Requests tab, **My Open**. | The request is listed with its number, status New and due date. |
 | 4 | Open it. Set Status Resolved with no resolution. Save. | Refused: "Enter a resolution before marking the request Resolved." |
 | 5 | Add an internal comment, then a comment with Share with requester checked. | Both in the thread, marked Internal and Shared; the requester gets one email, for the shared comment. |
@@ -330,44 +330,6 @@ Change Request.
 | 7 | Run the reports Open Requests, Overdue Requests and Requests Resolved This Month. | Each lists the matching requests. |
 
 **Cleanup:** Delete the requests, task and change request.
-
-## T-PM-32: Requests From the Portal
-
-**Purpose:** confirm the Requests portal template and the reply inbox.
-**Prerequisites:** T-PM-30; BarnCRM Portal Builder set up with a test portal page; the requester
-Contact from T-PM-30.
-
-| Step | Action | Expected result |
-|---|---|---|
-| 1 | With Take requests from outside off, paste `requests.json` into a portal and sign in as the requester. Send a new request. | Refused; nothing is saved. |
-| 2 | Turn on Take requests from outside. Send a request: subject, type, priority Medium, details. | Listed under My Requests with its number and status New; in Salesforce it has Channel Portal, Owner the Requests queue, and the queue members get a bell notice. |
-| 3 | In the portal, change the priority to Urgent and save. | The priority stays Medium. |
-| 4 | As staff, add a shared comment and an internal comment, and set Status Waiting on Requester. | The requester is emailed the shared comment; **Updates** in the portal shows only the shared one. |
-| 5 | In the portal, enter Add a Reply and save. | The reply appears in the request's thread as Shared from the requester; Add a Reply is blank again; the status is In Progress. |
-| 6 | Resolve the request with a resolution. In the portal, set Satisfied? to Satisfied. | The portal shows the resolution; Satisfaction is Satisfied on the request. |
-| 7 | Sign in as another person. | Neither the request nor its updates are listed. |
-
-**Cleanup:** Delete the request and the test portal.
-
-## T-PM-33: Requests From Another Organization
-
-**Purpose:** confirm the request API.
-**Prerequisites:** T-PM-30; Take requests from outside on; an integration user with Projects
-Request Intake and an External Client App with client credentials run as that user; a REST
-client (Postman, or Workbench REST Explorer signed in as that user). The paths below are for an
-org deployed from source; in a namespaced org put the namespace after `apexrest/`
-(`/services/apexrest/barn/barncrm/...`).
-
-| Step | Action | Expected result |
-|---|---|---|
-| 1 | Without a Request Connection, `POST /services/apexrest/barncrm/requests/v1/requests` with `orgId` your org id, `reference` T-1, `subject`. | `403 not_allowed`; nothing saved. |
-| 2 | On the Request Connections tab, add one: a name, an Account, your org id, the integration user, Hourly Limit 2. Send the same call. | `201` with a number and status New. The request has Channel Partner Organization, the connection's Account, Owner the Requests queue. |
-| 3 | Send it again. | `200` with the same number; still one request. |
-| 4 | Send references T-2 and T-3. | T-2 is `201`; T-3 is `429 too_many`. |
-| 5 | Resolve T-1 with a resolution. `GET ...requests?orgId=<org id>&refs=T-1,T-2`. | Both listed; T-1 Resolved with the resolution. |
-| 6 | Untick Active on the connection and send T-4. Send a body that is not JSON. | `403 not_allowed`; then `400 bad_request`. |
-
-**Cleanup:** Delete the requests and the connection.
 
 ## T-PM-34: Sample Data
 

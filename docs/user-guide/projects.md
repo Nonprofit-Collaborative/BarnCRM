@@ -126,12 +126,9 @@ Overdue requests show their due date in red.
   **Owner** (a person; use the record page to give it to a queue), **Due Date** or **Project**,
   then **Save**. **Resolved** needs a **Resolution**: the requester sees it and is emailed.
 - **Comments.** Type a comment and **Add Comment**. It stays internal unless you check **Share
-  with requester**, which shows it in the requester's portal and emails it to them. A requester's
-  reply from the portal appears marked **From Requester** and moves the request back to In
-  Progress.
+  with requester**, which emails it to them.
 - **Create Task** adds a task, named from the subject, to the request's project; **Create Change
   Request** adds a Draft change request (when your admin tracks change requests). Both are linked
   on the request. When you log time, the **Request** field on the time entry counts it against the
   request.
-- You get a bell notice when someone assigns you a request, when a requester replies, and when a
-  request arrives from outside on a queue you belong to.
+- You get a bell notice when someone assigns you a request.

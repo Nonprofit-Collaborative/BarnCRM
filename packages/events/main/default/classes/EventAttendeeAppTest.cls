@@ -98,7 +98,7 @@ private class EventAttendeeAppTest {
 		System.runAs(staff()) {
 			Set<String> names = new EventsPortalExtension().actionNames();
 			Assert.isTrue(names.containsAll(EventAttendeeApp.actionNames()), 'Every app action named');
-			Assert.isTrue(names.contains(EventsPortalExtension.APPLY), 'The speaker actions stay');
+			Assert.isTrue(names.contains(EventsPortalExtension.SEND_LINK), 'The payment link action stays');
 		}
 	}
 

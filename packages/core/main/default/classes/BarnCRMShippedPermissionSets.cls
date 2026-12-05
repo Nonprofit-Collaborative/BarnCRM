@@ -76,7 +76,6 @@ public with sharing class BarnCRMShippedPermissionSets {
 		'Programs_Staff',
 		'Projects_Admin',
 		'Projects_Read_Only',
-		'Projects_Request_Intake',
 		'Projects_Staff',
 		'Provider_Requests',
 		'Reporting_Admin',

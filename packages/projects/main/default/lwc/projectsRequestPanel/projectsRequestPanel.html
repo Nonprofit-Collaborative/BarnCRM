@@ -6,8 +6,7 @@
           <h2 class="slds-text-heading_small" data-id="heading">{detail.name}: {detail.subject}</h2>
           <p class="slds-text-color_weak">
             <template lwc:if={detail.requester}>{labels.requester}: {detail.requester}. </template>
-            {labels.channel}: {detail.channel}
-            <template lwc:if={detail.satisfaction}>. {labels.satisfaction}: {detail.satisfaction}</template>
+            <template lwc:if={detail.satisfaction}>{labels.satisfaction}: {detail.satisfaction}</template>
           </p>
         </div>
         <div class="slds-card__body slds-card__body_inner">
