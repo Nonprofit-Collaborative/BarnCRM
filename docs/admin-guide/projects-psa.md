@@ -1,8 +1,8 @@
-# Project Management: Rates, Approvals, Billing and Resources (PSA)
+# Projects: Rates, Approvals, Billing and Resources (PSA)
 
 ## What It Does
 
-The PSA (professional services automation) parts of BarnCRM Project Management are for organizations that staff, bill or account for project work, such
+The PSA (professional services automation) parts of BarnCRM Projects are for organizations that staff, bill or account for project work, such
 as a consultant running Salesforce implementations for clients, or a nonprofit that bills a
 partner for program work. Each part has its own setting and ships off, so nothing changes until
 you turn a part on. Turning Track time and budgets off hides every part.
@@ -223,6 +223,6 @@ Requests, Unbilled Approved Time, Invoices Outstanding and Recognized Revenue by
 
 ## Removing the Module
 
-Turning a PSA part off hides it and keeps its records. Uninstalling Project Management deletes
+Turning a PSA part off hides it and keeps its records. Uninstalling Projects deletes
 rates, expenses, resources, requests, invoices, invoice lines, revenue rows and change requests
 with everything else; the Modules page counts them first. Payments records stay in Payments.

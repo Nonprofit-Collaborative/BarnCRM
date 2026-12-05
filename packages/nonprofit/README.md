@@ -184,8 +184,8 @@ templates and Grants Home. A grant may name a program and a Fundraising fund by 
 ## Grantmaking (Scholarships and Awards)
 
 Grantmaking for organizations that give money: programs and cycles, applications through BarnCRM
-Forms, rubric reviews with reviewer panels, awards and letters, disbursements recorded only
-(BarnCRM moves no money), conditions, recipient reports and the applicant portal template. Forms
+Form Builder, rubric reviews with reviewer panels, awards and letters, disbursements recorded only
+(BarnCRM moves no money), conditions, recipient reports and the applicant portal template. Form Builder
 and portals are used when installed, through Core's `FormAttachmentExtension` and
 `PortalActionExtension` seams.
 

@@ -411,7 +411,7 @@ Hal,Badfund,hal.badfund@example.org,30,2026-10-05,Cash,,Genral Fund,TX-T-3
 ## T-GIFT-23: Online Donation Page, Paid
 
 **Purpose:** confirm an appeal's donation page sends the donor to the org's own checkout and the gift ends Received.
-**Prerequisites:** admin; Forms and Payments deployed, a public Forms Site, Payments in Test mode with Stripe test keys (see [Payments](payments.md)); a published public form "Give" with First Name, Last Name, Email and a Number question keyed `amount`; an active appeal "Winter Coats" with a Goal of 5,000.
+**Prerequisites:** admin; Form Builder and Payments deployed, a public Form Builder Site, Payments in Test mode with Stripe test keys (see [Payments](payments.md)); a published public form "Give" with First Name, Last Name, Email and a Number question keyed `amount`; an active appeal "Winter Coats" with a Goal of 5,000.
 
 | Step | Action | Expected result |
 |---|---|---|
@@ -419,7 +419,7 @@ Hal,Badfund,hal.badfund@example.org,30,2026-10-05,Cash,,Genral Fund,TX-T-3
 | 2 | In a private browser window open `<Site>/FormsPublic?record=<appeal ID>`. | The appeal's name, description, **Our Goal** with 5,000, and the form under **Give Now**. No gift, donor or total shows. |
 | 3 | Fill in Dana Zzdonor, an email and amount 40. Send. | "Taking you to the secure payment page", then Stripe's test checkout for 40. |
 | 4 | Pay with the card 4242 4242 4242 4242. | Back on the appeal page with "Thank you. Your payment is being confirmed". |
-| 5 | Wait for the Forms and Payments processing runs (about 15 minutes), then open the appeal's gifts. | One gift from Dana Zzdonor of 40, **Received**, **Payment Method** Card, dated today, with a **Payment Reference**. |
+| 5 | Wait for the Form Builder and Payments processing runs (about 15 minutes), then open the appeal's gifts. | One gift from Dana Zzdonor of 40, **Received**, **Payment Method** Card, dated today, with a **Payment Reference**. |
 | 6 | Refund it in the Stripe dashboard; wait for the Payments run. | The gift is **Refunded**, with one refund of -40.00 in **Refunds and Write-Offs** (**Refund Reason** "Refunded through the payment processor"). Partial refunds: [T-REF-08](giving-refunds.md). |
 
 **Cleanup:** delete the gift and Dana Zzdonor; untick **Donation Page**.

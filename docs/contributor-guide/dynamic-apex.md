@@ -15,7 +15,7 @@ at runtime.
 | --- | --- | --- |
 | Fundraising's gift mirror classes, string literals only | Campaign, Opportunity, Gift Transaction and its designations | `CampaignSyncService`, `OpportunityMirrorContext`, `GiftTransactionMirrorSchema` (which also checks the field types it relies on, and which tests point at stand-in objects of the same shape) |
 | Core | Person Account fields (`PersonEmail`, `PersonMailingPostalCode`, `...__pc`) | `ImportMatcher`, `ImportRowProcessor.storedName` |
-| Core | Giving behaviour (classes) | `ImportEntityProcessors`, `SampleDataModules`, `HealthCheckExtensions`, `SetupAssistantExtensions` |
+| Core | Fundraising behaviour (classes) | `ImportEntityProcessors`, `SampleDataModules`, `HealthCheckExtensions`, `SetupAssistantExtensions` |
 | Core | Industries, NPSP, Sales Cloud detection | `OrgShapeDetector` |
 
 The shape, from `CampaignSyncService`:
@@ -281,7 +281,7 @@ A user-mode query naming a field the user cannot read throws, and fails the whol
 check. So check the object **and every field the query names** first:
 
 ```apex
-// The Receipt__c count, read dynamically because Receipt__c belongs to Giving
+// The Receipt__c count, read dynamically because Receipt__c belongs to Fundraising
 DescribeSObjectResult receipt = receiptType.getDescribe(SObjectDescribeOptions.DEFERRED);
 if (!receipt.isAccessible()) {
     return result;

@@ -61,7 +61,7 @@ external Id.
 3. **Lookups and Id-holding text.** A lookup whose target is already loaded is translated on
    the way in. One whose target is not yet loaded (a cycle, or a self lookup) is left blank and
    filled in the second pass. Any Text or Long Text value that equals a source Id (15 or 18
-   characters) of a copied record is translated the same way: Core stores Giving record Ids
+   characters) of a copied record is translated the same way: Core stores Fundraising record Ids
    as text.
 4. **Second pass.** One update per record that had anything deferred.
 5. **Related records**: tasks and events are inserted with their `WhatId` translated; file
@@ -102,7 +102,7 @@ real pilot, must confirm:
   record types, and what those Accounts are left with;
 - whether a protected custom setting of an unlocked package can be read through the API (if
   not, `settings.csv` is empty and the administrator's screenshots are the record);
-- that Giving's receipt lock and posting lock accept inserted receipted and posted gifts for a
+- that Fundraising's receipt lock and posting lock accept inserted receipted and posted gifts for a
   user holding both override permissions, and that the receipt number sequence carries on
   from the migrated counter;
 - that files linked to packaged records survive the uninstall (the kit relinks them if so);

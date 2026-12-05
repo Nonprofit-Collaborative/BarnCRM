@@ -3,7 +3,7 @@
   <hasActivationRequired>false</hasActivationRequired>
   <label>Events Admin</label>
   <description>
-    Everything in Event Management: creates, changes and deletes events and everything on them.
+    Everything in Events: creates, changes and deletes events and everything on them.
   </description>
   <applicationVisibilities>
     <application>BarnCRM_Events</application>

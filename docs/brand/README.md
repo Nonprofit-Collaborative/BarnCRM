@@ -38,7 +38,7 @@ rebuilds every packaged asset and the copies here from `hires/`.
 | `barncrm-programs-logo.png` | `BarnCRM_Patch_Programs_Logo` | nonprofit | BarnCRM Programs |
 | `barncrm-funders-logo.png` | `BarnCRM_Patch_Funders_Logo` | nonprofit | BarnCRM Grants |
 | `barncrm-logic-models-logo.png` | `BarnCRM_Patch_Logic_Models_Logo` | nonprofit | Module Manager tile |
-| `barncrm-forms-logo.png` | `BarnCRM_Patch_Forms_Logo` | forms | BarnCRM Forms |
+| `barncrm-forms-logo.png` | `BarnCRM_Patch_Forms_Logo` | forms | BarnCRM Form Builder |
 | `barncrm-events-logo.png` | `BarnCRM_Patch_Events_Logo` | events | BarnCRM Events |
 | `barncrm-projects-logo.png` | `BarnCRM_Patch_Projects_Logo` | projects | BarnCRM Projects |
 | `barncrm-portal-logo.png` | `BarnCRM_Patch_Portal_Logo` | forms | BarnCRM Portal Builder |

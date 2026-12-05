@@ -135,7 +135,7 @@ Builder test.
 ## What Is Not Tested Here, and Why
 
 - **Gift Transaction Sync:** it needs Nonprofit Cloud, which that scratch org does not have.
-- **Public form page:** a public form needs a Salesforce Site; the Forms test submits from the
+- **Public form page:** a public form needs a Salesforce Site; the Form Builder test submits from the
   form's Fill In tab instead.
 - **Live payments, address lookups and Connector calls:** they reach outside the org. See the
   manual scripts in [Payments](payments.md), [Address Verification](address-verification.md) and
@@ -159,7 +159,7 @@ whose name or last name holds the marker. The things a test can leave behind:
 | Letter thank-yous, Run Log thank-you run | The letter rule (named with the marker), the gift, its thank-you, the run and its letter file; Send thank-yous left on |
 | Run Log statement run | The run row (a 2001 run with no statements) |
 | Volunteers | The job (named with the marker), its shift and the sign-up |
-| Forms | The form (named with the marker), its version and the submission |
+| Form Builder | The form (named with the marker), its version and the submission |
 | Events | The event (named with the marker), its ticket type, registration and attendee |
 | Programs | The program and the enrollment; for the service delivery log also its service, session and deliveries |
 | Custom metadata row, Match source | A custom metadata row cannot be deleted: each test archives (turns off) its row named with the marker, so an archived History Fields row and an off match source stay after every run. A run stopped before that leaves the row on: archive it in BarnCRM Settings, General, Custom Metadata, or turn it off in Duplicate Matching, Matching Logic |

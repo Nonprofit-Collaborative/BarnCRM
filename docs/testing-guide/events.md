@@ -1,11 +1,10 @@
-# Event Management
+# Events
 
 Scripts for events and the Events page and
 their sample data. Setup detail:
-[Event Management](../admin-guide/events.md).
+[Events](../admin-guide/events.md).
 
-Before you start: an org from [Before you test](before-you-test.md), with Core and Event
-Management deployed. Event Management works on the platform-only shape. Give the testers their
+Before you start: an org from [Before you test](before-you-test.md), with Core and Events deployed. Events works on the platform-only shape. Give the testers their
 roles on the **Access** page: admin (Admin role), staff (Program Staff role) and read-only (Read
 Only role). Each gets its Events permission set from the role.
 
@@ -22,7 +21,7 @@ Error Log.`, and the Error Log then has the detail.
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open the App Launcher, then **BarnCRM Events** and its tabs. | The App Launcher lists **BarnCRM Events** and no BarnCRM Forms or BarnCRM Portal Builder app; **BarnCRM Events** opens on **Events Home**, followed by **Event Calendar**, **Events** and **Event Speakers**, and **BarnCRM Admin Console** has **Portals** and **Portal Accesses** before **Error Log**, which is last. Open **Events Home**: the page says nothing is coming up and offers **New Event**. |
+| 1 | Open the App Launcher, then **BarnCRM Events** and its tabs. | The App Launcher lists **BarnCRM Events** and no BarnCRM Form Builder or BarnCRM Portal Builder app; **BarnCRM Events** opens on **Events Home**, followed by **Event Calendar**, **Events** and **Event Speakers**, and **BarnCRM Admin Console** has **Portals** and **Portal Accesses** before **Error Log**, which is last. Open **Events Home**: the page says nothing is coming up and offers **New Event**. |
 | 2 | Click **New Event**. Name `Spring Gala`, Start next Saturday 6:00 PM, End the same day 5:00 PM, save. | Refused: `End must be after Start.` |
 | 3 | Set End to 10:00 PM, Capacity `0`, save. | Refused: `Capacity must be at least 1. Leave it empty for no limit.` |
 | 4 | Set Capacity `200`, Venue Name `Town Hall`, save. | Saved as **Draft**, **In Person**. The page shows the highlights, a **Details** tab and the related lists in the sidebar. |
@@ -201,7 +200,7 @@ and a promo code `HALF` (Percent, 50, Maximum Uses 1); a person `Jane Doe`, emai
 
 **Purpose:** confirm the morning run emails reminders and follow-ups once each and marks no-shows,
 and does nothing while the settings are off.
-**Prerequisites:** admin; Event Management on; the nightly run scheduled; an Open event starting
+**Prerequisites:** admin; Events on; the nightly run scheduled; an Open event starting
 tomorrow with Jane (a real inbox you can read) **Registered**; a second event that ended yesterday
 with Sam **Attended** (with an email) and Max **Registered**.
 **Smoke:** no
@@ -260,7 +259,7 @@ later, with no ticket types, tracks or sessions.
 
 **Purpose:** confirm event volunteer jobs and shifts are kept in Volunteers through Core, and that
 the section is absent without Volunteers.
-**Prerequisites:** Core, Event Management and Volunteers deployed; a coordinator who holds both
+**Prerequisites:** Core, Events and Volunteers deployed; a coordinator who holds both
 the Events Staff and Volunteers Coordinator permission sets; an event that starts in 30 days from
 08:00 to 18:00.
 **Smoke:** yes
@@ -276,7 +275,7 @@ the Events Staff and Volunteers Coordinator permission sets; an event that start
 | 7 | Click the job's name. | The Volunteer Job opens in Volunteers with **Event ID** set; its Shifts list shows the shift. |
 | 8 | In Volunteers, sign a volunteer up for that shift; reload the event. | The shift shows `1 of 3 signed up`. |
 | 9 | As someone with Events Staff only, open the event and add a job. | Refused with a message that the Volunteers permission may be needed; nothing is saved. |
-| 10 | In an org with Event Management but not Volunteers, open an event. | No **Volunteers** section anywhere on the page. |
+| 10 | In an org with Events but not Volunteers, open an event. | No **Volunteers** section anywhere on the page. |
 
 **Cleanup:** delete the test job in Volunteers.
 
@@ -306,7 +305,7 @@ attendee. A phone or laptop camera and Chrome or Edge for step 6.
 
 ## T-EV-16: Sample Data
 
-**Purpose:** confirm the Event Management sample data loads for the sample people and takes
+**Purpose:** confirm the Events sample data loads for the sample people and takes
 away only itself.
 **Prerequisites:** admin; Core's sample data not yet loaded; one event of your own with a
 registration.
@@ -376,8 +375,8 @@ pop-ups allowed for Salesforce.
 ## T-EV-19: Post-Event Survey
 
 **Purpose:** confirm an event's survey form goes to attendees in the follow-up and the answers
-are summarized on the event; and that nothing shows without Forms.
-**Prerequisites:** admin; Event Management and Forms on; a Salesforce Site active with
+are summarized on the event; and that nothing shows without Form Builder.
+**Prerequisites:** admin; Events and Form Builder on; a Salesforce Site active with
 `Forms_Public_Guest` assigned to its guest user; a published public form `After the Event` with a
 number question `rating` and a text question `comment`; an event that ended yesterday with Sam
 (a real inbox you can read) **Attended**; follow-ups on.
@@ -392,7 +391,7 @@ number question `rating` and a text question `comment`; an event that ended yest
 | 5 | Reload the event's **Details** tab. | `1 responses`, the rate against links sent, an average of 4 for `rating`, Sam's comment under his name. |
 | 6 | Open the link again and answer `rating` 5. | After processing, still one response; the average is 5. |
 | 7 | Choose **No Survey**, **Save**; clear Sam's **Follow-Up Sent On** and run the step. | Sam gets the plain follow-up, no link. |
-| 8 | In an org without Forms, open an event. | No **Post-Event Survey** section. |
+| 8 | In an org without Form Builder, open an event. | No **Post-Event Survey** section. |
 
 **Cleanup:** Delete the response, clear the survey form and turn follow-ups off.
 
@@ -423,9 +422,9 @@ month.
 ## T-EV-21: Public Event Page and Registration
 
 **Purpose:** confirm an event's public page shows only what staff published, takes registrations
-through the public form intake, and that Events still works without Forms.
-**Prerequisites:** admin; BarnCRM Forms installed with an active Site set up for public forms
-(see the Forms testing guide); a published public form with questions `first`, `last`, `email`
+through the public form intake, and that Events still works without Form Builder.
+**Prerequisites:** admin; BarnCRM Form Builder installed with an active Site set up for public forms
+(see the Form Builder testing guide); a published public form with questions `first`, `last`, `email`
 and a `ticketType` choice listing `General` and `Student`, and public processing scheduled. An
 Open event with Capacity `2`, an Online Link, tickets `General` (price `25`) and `Student` (price
 `0`), one inactive ticket `Old`, a Confirmed session `Keynote` and a Draft session `Secret Talk`,
@@ -444,8 +443,8 @@ a Confirmed speaker and an Invited one, and the form's record ID in **Registrati
 | 7a | Set Student's **Sales End** to yesterday. Fill in the form as `Lee Zzpage`, ticket `Student`, send and process. | The submission is **Needs Review**, its message ending `The ticket type Student is not on sale now, so a form cannot register people for it.`; Lee is not registered. Clear Sales End. |
 | 8 | Open the event page in a second private window and leave it open. Set **Registration Closes** to yesterday; reload the first window. | `Registration for this event is closed.`; no form. |
 | 9 | In the second window, fill in the form as `Kim Zzpage` and send; process it. | The submission is **Needs Review**, its message ending `Registration for this event is closed.`; Kim is not registered. Set the event to **Draft**: the page is unavailable and the list no longer shows it. |
-| 10 | As the integration user (see Forms, Integrations and Portals), GET `/services/apexrest/barncrm/forms/v1/pages/<event ID>` (`/services/apexrest/barn/barncrm/...` in a namespaced org) with the event Open again. | The same page as JSON, with `formId`; no online link, codes or attendee data. |
-| 11 | In an org with Event Management and no Forms, tick **Public Page** on an Open event and run **Health Check**. | Warning **Public Event Pages Need BarnCRM Forms**. Events, tickets and registrations work as before. |
+| 10 | As the integration user (see Form Builder, Integrations and Portals), GET `/services/apexrest/barncrm/forms/v1/pages/<event ID>` (`/services/apexrest/barn/barncrm/...` in a namespaced org) with the event Open again. | The same page as JSON, with `formId`; no online link, codes or attendee data. |
+| 11 | In an org with Events and no Form Builder, tick **Public Page** on an Open event and run **Health Check**. | Warning **Public Event Pages Need BarnCRM Form Builder**. Events, tickets and registrations work as before. |
 
 **Cleanup:** delete Robin Zzpage's registration and contact and the Kim and Lee Zzpage contacts; untick
 **Public Page**.
@@ -568,7 +567,7 @@ room or capacity.
 ## T-EV-30: Events Home Figures and First Run
 
 **Purpose:** confirm Events Home's figures row and its first-run panel (Module Home pattern).
-**Prerequisites:** an org with Event Management and no events (before sample data); Events Admin and Events Read Only users.
+**Prerequisites:** an org with Events and no events (before sample data); Events Admin and Events Read Only users.
 **Smoke:** no
 
 | Step | Action | Expected result |

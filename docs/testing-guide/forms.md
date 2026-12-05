@@ -1,13 +1,13 @@
-# Forms
+# Form Builder
 
-Scripts for the Forms module: the Form Builder, conditions, publishing, the Form
+Scripts for the Form Builder module: the Form Builder, conditions, publishing, the Form
 Runner, matching, Process Again, and public forms on a Salesforce Site. Setup detail:
-[Forms](../admin-guide/forms.md).
+[Form Builder](../admin-guide/forms.md).
 
-Before you start: an org from [Before you test](before-you-test.md), with Core and Forms
-deployed. Forms works on the platform-only shape and in both editions. Give the testers their
+Before you start: an org from [Before you test](before-you-test.md), with Core and Form Builder
+deployed. Form Builder works on the platform-only shape and in both editions. Give the testers their
 roles on the **Access** page: admin (Admin role), staff (Team Member role) and read-only (Read
-Only role). Each gets its Forms permission set from the role.
+Only role). Each gets its Form Builder permission set from the role.
 
 ## T-FORM-01: Build and Publish a Form
 
@@ -103,7 +103,7 @@ the Admin Guide (Setup steps 1 to 5).
 | 1 | In the Form Builder, turn on **Public on a Salesforce Site**, set **When Found** to **Replace field values with the answers**. | **Fix Before Publishing** says a public form can only fill in blank fields; Publish is unavailable. |
 | 2 | Set **When Found** back to fill blanks, **Publish**. | Published; the panel lists the form's link on the Site. |
 | 3 | Open **Health Check** in the Settings console. | **A Site Guest User Can't Open Public Forms** and **Public Form Answers Are Not Being Processed**. No finding that a guest can read people. |
-| 4 | Select **Give Forms Public Guest**, confirm; then **Schedule Processing**, confirm. | Both findings clear on the re-run. |
+| 4 | Select **Give Form Builder Public Guest**, confirm; then **Schedule Processing**, confirm. | Both findings clear on the re-run. |
 | 5 | In a private browser window (not signed in), open the link. Then open it on a phone, or narrow the window to phone width. | The form shows, with its steps; no BarnCRM data shows anywhere. The browser tab shows the form's name (if the Site doesn't allow it, the tab shows `Form` and the form still works: note it). At phone width it fills the screen at a readable size, with no sideways scrolling. After **Next**, a screen reader starts at the new step's "Step 2 of ..." heading. |
 | 6 | Enter `Sam`, `Zztest`, `sam.zztest@example.org`, postal code `22222`, and send. | The thank-you message; nothing says whether Sam was found. |
 | 7 | Leave the page open over a day, then send again. | Asked to reload the page; nothing is stored. |
@@ -139,7 +139,7 @@ steps 6 and 7 done; an inbox you can read.
 
 ## T-FORM-08: Sample Data
 
-**Purpose:** confirm the Forms sample data loads three example forms with submissions and takes away only itself.
+**Purpose:** confirm the Form Builder sample data loads three example forms with submissions and takes away only itself.
 **Prerequisites:** admin; Core's sample data not yet loaded; one form of your own with a submission.
 
 | Step | Action | Expected result |
@@ -155,41 +155,41 @@ steps 6 and 7 done; an inbox you can read.
 
 ## T-FORM-09: Deleting a Form With Submissions
 
-**Purpose:** confirm only a Forms administrator deletes a form that has submissions, and the submissions stay.
-**Prerequisites:** admin with the BarnCRM Admin role (so Forms Admin and Manage Forms); a second
-System Administrator user without the BarnCRM Admin role or any Forms set (may delete any record,
-is not a Forms administrator); a published form `Zzdelete Test` with one submission, and a
+**Purpose:** confirm only a Form Builder administrator deletes a form that has submissions, and the submissions stay.
+**Prerequisites:** admin with the BarnCRM Admin role (so Form Builder Admin and Manage Form Builder); a second
+System Administrator user without the BarnCRM Admin role or any Form Builder set (may delete any record,
+is not a Form Builder administrator); a published form `Zzdelete Test` with one submission, and a
 second published form `Zzdelete Empty` with none.
 
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | Open the submission. | **Form Name** reads `Zzdelete Test` and **Version Number** `1`. |
-| 2 | As the second administrator, delete `Zzdelete Test`. | Refused: "Zzdelete Test has submissions, so only a Forms administrator can delete it. To stop people filling it in, set its Status to Closed instead; its submissions stay." The form is still there. |
-| 3 | As the second administrator, delete `Zzdelete Empty`. | It is deleted: a form nobody answered needs no Forms administrator. |
+| 2 | As the second administrator, delete `Zzdelete Test`. | Refused: "Zzdelete Test has submissions, so only a Form Builder administrator can delete it. To stop people filling it in, set its Status to Closed instead; its submissions stay." The form is still there. |
+| 3 | As the second administrator, delete `Zzdelete Empty`. | It is deleted: a form nobody answered needs no Form Builder administrator. |
 | 4 | As admin, delete `Zzdelete Test`. | It is deleted. |
 | 5 | Open **Form Submissions** and the submission. | It is still there: **Form** and **Form Version** are empty, **Form Name** reads `Zzdelete Test`, **Version Number** `1`. The **Submission** tab shows the answers by question key and no **Process Again**. |
 
 **Cleanup:** delete the submission.
 
-## T-FORM-10: Forms Home
+## T-FORM-10: Form Builder Home
 
-**Purpose:** confirm Forms Home shows the module's figures and lists, its first-run panel and New Form only for creators (Module Home pattern).
-**Prerequisites:** admin and read-only testers; a production org or sandbox for the app (in a scratch org use the **Forms Home** tab in **BarnCRM Console**). Start with no forms for step 1.
+**Purpose:** confirm Form Builder Home shows the module's figures and lists, its first-run panel and New Form only for creators (Module Home pattern).
+**Prerequisites:** admin and read-only testers; a production org or sandbox for the app (in a scratch org use the **Form Builder Home** tab in **BarnCRM Console**). Start with no forms for step 1.
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | As admin, before any form exists, open **BarnCRM Forms**. | **Forms Home** is the first tab and opens on **Build Your First Form** with **New Form**; no figures. |
-| 2 | Click **New Form**, save a form `Home Test`, publish it, fill it in twice, the second time as someone who matches two people so it is held (as in T-FORM-03). Reload **Forms Home**. | Figures: **Published Forms** 1, **Submissions, Last 30 Days** 2, **Need Review** 1. **Recently Changed Forms** lists `Home Test` with a **Published** badge; **Newest Submissions** lists both, the held one with an amber **Needs Review** badge. |
+| 1 | As admin, before any form exists, open **BarnCRM Form Builder**. | **Form Builder Home** is the first tab and opens on **Build Your First Form** with **New Form**; no figures. |
+| 2 | Click **New Form**, save a form `Home Test`, publish it, fill it in twice, the second time as someone who matches two people so it is held (as in T-FORM-03). Reload **Form Builder Home**. | Figures: **Published Forms** 1, **Submissions, Last 30 Days** 2, **Need Review** 1. **Recently Changed Forms** lists `Home Test` with a **Published** badge; **Newest Submissions** lists both, the held one with an amber **Needs Review** badge. |
 | 3 | Click **Need Review**. | The Form Submissions list opens. |
 | 4 | Narrow the window to phone width. | Two figures per row; each table row stacks with its column names. |
-| 5 | As read-only, open **Forms Home**. | The same figures and lists; no **New Form**. |
+| 5 | As read-only, open **Form Builder Home**. | The same figures and lists; no **New Form**. |
 
 **Cleanup:** delete `Home Test` and its submissions.
 
 ## T-FORM-11: A Paying Page Through the API
 
-**Purpose:** confirm a donation page's form sent through the Forms API starts its checkout, and that another form sent with the same record starts no payment.
-**Prerequisites:** admin; Forms, Giving and Payments installed, Payments connected in test mode; a published donation appeal with its public form; an integration user set up as in the Forms admin guide (Public Forms).
+**Purpose:** confirm a donation page's form sent through the Form Builder API starts its checkout, and that another form sent with the same record starts no payment.
+**Prerequisites:** admin; Form Builder, Fundraising and Payments installed, Payments connected in test mode; a published donation appeal with its public form; an integration user set up as in the Form Builder admin guide (Public Forms).
 
 | Step | Action | Expected result |
 |---|---|---|
@@ -217,7 +217,7 @@ second published form `Zzdelete Empty` with none.
 ## T-FORM-13: Personal Links Expire
 
 **Purpose:** confirm a link to a person's own record works while fresh and, once older than **Days a personal link works**, shows a kind note and opens nothing; a link changed by hand opens nothing.
-**Prerequisites:** Volunteers with a **Self-service profile form** set, or Event Management with a survey form on an event; Forms on a Site; a volunteer with a shift reminder sent, or an attendee with a follow-up sent.
+**Prerequisites:** Volunteers with a **Self-service profile form** set, or Events with a survey form on an event; Form Builder on a Site; a volunteer with a shift reminder sent, or an attendee with a follow-up sent.
 
 | Step | Action | Expected result |
 |---|---|---|
@@ -226,6 +226,6 @@ second published form `Zzdelete Empty` with none.
 | 3 | In the original link, lower the number after the record ID by 2,678,400,000 (31 days) and open it. | The same as step 2: the code no longer matches, so a changed time opens nothing. |
 | 4 | Set **Days a personal link works** to `14` and open a link from a reminder or follow-up sent 15 or more days ago (keep one from an earlier run). | "This link has expired. To keep your details private, a personal link works only for a while..." No bookings, hours or questions show. |
 | 5 | Send the next reminder (or a new follow-up) and open its link. | It opens: every reminder carries a fresh link. |
-| 6 | Through the Forms API, `GET .../forms/v1/pages/<sign-up ID>.<expired claim>`; POST answers with that `contextRecordId`. | `{"linkExpired": true}`; the POST answers `LinkExpired` and stores nothing. |
+| 6 | Through the Form Builder API, `GET .../forms/v1/pages/<sign-up ID>.<expired claim>`; POST answers with that `contextRecordId`. | `{"linkExpired": true}`; the POST answers `LinkExpired` and stores nothing. |
 
 **Cleanup:** set **Days a personal link works** back to `30`.

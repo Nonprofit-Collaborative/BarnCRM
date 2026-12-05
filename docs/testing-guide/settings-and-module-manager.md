@@ -115,7 +115,7 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **BarnCRM Settings**, **Modules**. | **Core** first, then the 11 modules both editions offer, in catalog order: **BarnCRM Rollup Builder**, **BarnCRM Event Management**, **BarnCRM Forms**, **BarnCRM Portal Builder**, **BarnCRM Address Verification**, **BarnCRM Payments**, **BarnCRM Memberships**, **BarnCRM Project Management**, **BarnCRM Advanced Reporting**, **BarnCRM Migration** and **BarnCRM Org Optimizer**. Then a **Nonprofit Modules** section at the bottom with the 6 modules only the Nonprofit Edition offers: **BarnCRM Fundraising**, **BarnCRM Volunteers**, **BarnCRM Programs**, **BarnCRM Logic Model Builder**, **BarnCRM Grants** and **BarnCRM Grantmaking (Scholarships and Awards)**. Each row says **Installed** or **Not installed** by what this org has deployed, shows a **Beta** badge (Core has none; see T-SET-06A) and has **What this module does**. || 2 | Look at a **Not installed** row. | "No install link is published for this module yet." (no module has a published install version on main). |
+| 1 | Open **BarnCRM Settings**, **Modules**. | **Core** first, then the 11 modules both editions offer, in catalog order: **BarnCRM Rollup Builder**, **BarnCRM Events**, **BarnCRM Form Builder**, **BarnCRM Portal Builder**, **BarnCRM Address Verification**, **BarnCRM Payments**, **BarnCRM Memberships**, **BarnCRM Projects**, **BarnCRM Advanced Reporting**, **BarnCRM Migration** and **BarnCRM Org Optimizer**. Then a **Nonprofit Modules** section at the bottom with the 6 modules only the Nonprofit Edition offers: **BarnCRM Fundraising**, **BarnCRM Volunteers**, **BarnCRM Programs**, **BarnCRM Logic Model Builder**, **BarnCRM Grants** and **BarnCRM Grantmaking (Scholarships and Awards)**. Each row says **Installed** or **Not installed** by what this org has deployed, shows a **Beta** badge (Core has none; see T-SET-06A) and has **What this module does**. || 2 | Look at a **Not installed** row. | "No install link is published for this module yet." (no module has a published install version on main). |
 | 3 | Look at the **Core** row. | **Installed**, with no **Turn Off** button. |
 | 4 | On the **BarnCRM Volunteers** row, click **Turn Off**. | The row says **Installed and off**. **Turn On** replaces **Turn Off**. |
 | 5 | Open the **Home** tab and find the **Modules** card. | **BarnCRM Volunteers** shows **Off**. |
@@ -571,17 +571,17 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 | 3 | In Setup, make that Status value inactive; reload the setting. | The dropdown still shows the saved value, and saving the section keeps it. |
 | 4 | In an org without Nonprofit Cloud, open the same setting. | A text box showing `Paid`; any text saves. |
 
-## T-SET-28: Forms and Logic Model Builder Are Found by Their Settings Rows
+## T-SET-28: Form Builder and Logic Model Builder Are Found by Their Settings Rows
 
-**Purpose:** confirm Forms and Logic Model Builder show as installed through the settings row each ships, not an object name, and the row opens the module's tab.
-**Prerequisites:** the admin user; Forms and Logic Model Builder installed, Nonprofit Edition chosen.
+**Purpose:** confirm Form Builder and Logic Model Builder show as installed through the settings row each ships, not an object name, and the row opens the module's tab.
+**Prerequisites:** the admin user; Form Builder and Logic Model Builder installed, Nonprofit Edition chosen.
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **BarnCRM Settings**, **Modules**. | **BarnCRM Forms** and **BarnCRM Logic Model Builder** read **Installed**. |
+| 1 | Open **BarnCRM Settings**, **Modules**. | **BarnCRM Form Builder** and **BarnCRM Logic Model Builder** read **Installed**. |
 | 2 | Open the **Forms** section (under People), then select **Open Forms**. | The Forms tab opens on its list view. |
 | 3 | Open the **Logic Models** section (under Programs), then select **Open Logic Model Builder**. | The Logic Models tab opens on its list view. |
-| 4 | In an org with Core only, open **BarnCRM Settings**. | No Forms or Logic Model Builder section; **Modules** lists both as not installed. |
+| 4 | In an org with Core only, open **BarnCRM Settings**. | No Form Builder or Logic Model Builder section; **Modules** lists both as not installed. |
 
 ## T-SET-29: Admin and Read Only Permission Sets Match Staff
 

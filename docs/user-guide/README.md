@@ -58,11 +58,11 @@ Every BarnCRM module is in Beta right now: a **Beta** badge beside a module's na
 
 - [Grants](funders.md): adding grants, moving them through the stages on the Grant Pipeline, the deadlines coming up and the Grant Calendar, the program a grant pays for, an award's payments, a restricted grant's ledger and Fundraising fund, government award fields, the answer library, linking a requirement to the outcome it reports on, funder reports and the Board Dashboard.
 
-### Forms
+### Form Builder
 
-- [Forms](forms.md): Forms Home, filling in a form a step at a time, seeing a submission and the records it wrote, and finishing one held for review.
+- [Form Builder](forms.md): Form Builder Home, filling in a form a step at a time, seeing a submission and the records it wrote, and finishing one held for review.
 
-### Event Management
+### Events
 
 - [Events](events.md): finding, creating and repeating events, setting up tickets, building the agenda, reading the event dashboard, planning volunteers, adding speakers, managing sponsors, reviewing speaker applications, registering people and their reminder and follow-up emails, and checking people in.
 
@@ -86,7 +86,7 @@ Every BarnCRM module is in Beta right now: a **Beta** badge beside a module's na
 
 - [BarnCRM Connector](connector.md): what the module does, why there is nothing for staff to do yet, and keeping keys with your admin.
 
-### Project Management
+### Projects
 
 - [Projects](projects.md): Projects Home, new projects from templates, tasks and milestones, logging time, health and status updates.
 

@@ -34,15 +34,15 @@ Settings** permission to install, turn on, turn off, or check what an uninstall 
 Which modules are listed depends on the edition chosen in first-run setup (see
 [BarnCRM Settings, First-run setup](barncrm-settings.md#first-run-setup)). The Standard Edition (or no edition chosen yet) lists
 Core and the 11 modules both editions offer: BarnCRM Rollup Builder,
-BarnCRM Event Management, BarnCRM Forms, BarnCRM Portal Builder, BarnCRM Address Verification,
+BarnCRM Events, BarnCRM Form Builder, BarnCRM Portal Builder, BarnCRM Address Verification,
 BarnCRM Payments, BarnCRM Memberships,
-BarnCRM Project Management, BarnCRM Advanced Reporting,
+BarnCRM Projects, BarnCRM Advanced Reporting,
 BarnCRM Migration (the Migration Assistant) and
 BarnCRM Org Optimizer. The Nonprofit Edition lists all 18: those 12 plus BarnCRM Fundraising, BarnCRM Volunteers,
 BarnCRM Programs, BarnCRM Logic Model Builder, BarnCRM Grants and BarnCRM Grantmaking (Scholarships and Awards). Those six are the areas of one package, **BarnCRM Nonprofit**: installing it installs
 all six, and each area is still turned on and off on its own row. A module that is installed is
-always listed, whatever the edition. BarnCRM Forms and BarnCRM Portal Builder are likewise the
-two areas of one package, **BarnCRM Forms and Portals**. See [Editions](editions.md).
+always listed, whatever the edition. BarnCRM Form Builder and BarnCRM Portal Builder are likewise the
+two areas of one package, **BarnCRM Form Builder and Portals**. See [Editions](editions.md).
 
 The modules that only the Nonprofit Edition offers (Fundraising, Volunteers, Programs, Logic Model Builder,
 Grants and Grantmaking (Scholarships and Awards); the module catalog decides, not a fixed list) are grouped in their own section at the
@@ -59,9 +59,9 @@ shows no section.
 No module is installed with Core or by first-run setup: a module is installed only when you
 install it from this section. An installed module's row links to its own app, where it has
 one. Rollup Builder has no app of its own: its **Rollup Builder** tab is in **BarnCRM
-Admin Console**, Event Management
-and Project Management have their own apps (**BarnCRM Events**, **BarnCRM Projects**);
-Memberships shares **BarnCRM Members and Partners** with Core's Governance Hub; Grantmaking (Scholarships and Awards) joins **BarnCRM Grants**. Forms, Portal Builder and BarnCRM Connector have no app: their
+Admin Console**, Events
+and Projects have their own apps (**BarnCRM Events**, **BarnCRM Projects**);
+Memberships shares **BarnCRM Members and Partners** with Core's Governance Hub; Grantmaking (Scholarships and Awards) joins **BarnCRM Grants**. Form Builder, Portal Builder and BarnCRM Connector have no app: their
 pages are in **BarnCRM Console** and **BarnCRM Admin Console** (see
 [The BarnCRM Apps](barncrm-app.md)). No module app has a Settings tab: Volunteers' settings are the **Volunteers** section of
 BarnCRM Settings, and the BarnCRM Fundraising app has no Settings tab. (Some module settings

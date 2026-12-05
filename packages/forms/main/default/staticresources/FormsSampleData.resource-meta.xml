@@ -3,6 +3,6 @@
   <cacheControl>Private</cacheControl>
   <contentType>application/json</contentType>
   <description>
-    Forms sample data, loaded by Core's SampleDataFile. Format: data/sample/README.md.
+    Form Builder sample data, loaded by Core's SampleDataFile. Format: data/sample/README.md.
   </description>
 </StaticResource>

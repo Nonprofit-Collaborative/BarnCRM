@@ -200,7 +200,7 @@ Start with the sample data loaded. Steps 1 to 6 are Maria. Step 7 is David.
 2. The console opens with the section list on the
    left and the first section showing on the right. The page name shows once, in the page
    header. The sections are listed in groups: **Organization** (General, Organization),
-   **People** (People and Households, Addresses, Forms, Portals), **Data** (Import,
+   **People** (People and Households, Addresses, Form Builder, Portals), **Data** (Import,
    Duplicate Matching, Rollups, Org Optimizer, Advanced Reporting), **Fundraising** (Fundraising, Receipts, Grants),
    **Programs** (Programs, Logic Model Builder, Volunteers, Events) and
    **System** (Modules, Access, Automation, Integrations, Health, Error Log). A section a

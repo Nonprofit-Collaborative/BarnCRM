@@ -1,14 +1,14 @@
-# Event Management
+# Events
 
 ## What It Does
 
-The BarnCRM Event Management module runs your organization's events, from an evening talk or a
+The BarnCRM Events module runs your organization's events, from an evening talk or a
 monthly class to a gala or a multi-day community conference. Each **event** has its dates, its
 format (in person, virtual or hybrid), where it is held, its capacity and its registration
 window. A repeating event, such as a class every month, is a **series**: **Repeat Event** adds
 the next occurrences in one step, each its own event.
 
-Event Management works on its own: it needs BarnCRM Core and nothing else, and it uses no
+Events works on its own: it needs BarnCRM Core and nothing else, and it uses no
 Campaign. BarnCRM never holds money: ticket prices are what you charge, paid outside BarnCRM, or,
 with the optional **BarnCRM Payments** module and **Take payment online** turned on, paid on your
 own Stripe or PayPal checkout page and recorded on the registration (see Paid Registration).
@@ -17,16 +17,16 @@ own Stripe or PayPal checkout page and recorded on the registration (see Paid Re
 
 ### Before You Install
 
-- Event Management is offered in both editions (see [Editions](editions.md)).
+- Events is offered in both editions (see [Editions](editions.md)).
 - It needs BarnCRM Core and nothing else. Nothing here needs Volunteers, Fundraising, Grants or
   Programs.
 
 ### Installing
 
-Install the BarnCRM Event Management package after Core. The install:
+Install the BarnCRM Events package after Core. The install:
 
 - gives the installing administrator the **Events Admin** permission set, and
-- gives each BarnCRM role its Event Management set: **Events Admin** to BarnCRM Admin holders,
+- gives each BarnCRM role its Events set: **Events Admin** to BarnCRM Admin holders,
   **Events Staff** to the Team Member and Fundraising Staff roles, and **Events Read
   Only** to the Read Only role. Someone given a role later gets the set within the hour, or at
   once when the role is given on the **Access** page.
@@ -46,7 +46,7 @@ Nothing is set up in Salesforce Setup.
 
 ## The Events Page
 
-Event Management has its own app, **BarnCRM Events** (**Events Home**, **Event Calendar**,
+Events has its own app, **BarnCRM Events** (**Events Home**, **Event Calendar**,
 **Events**, **Event Speakers**, **Venues**, **Reports** and **Error Log**), shown to everyone
 with an Events permission set (see [The Module Apps](barncrm-app.md#the-module-apps)). Every
 org gets it, scratch and Developer Edition orgs included. An event opens on its own record
@@ -307,14 +307,14 @@ while everyone waits, otherwise Cancelled.
 Registrations hold personal data, so they are private: only people with an Events permission set
 see them (Events Read Only reads them; Events Staff and Events Admin change them).
 
-**With BarnCRM Forms.** Put a Forms form's record ID in the event's **Registration Form Key**.
-Each submission of that form filled from the event registers the person Forms matched or created,
+**With BarnCRM Form Builder.** Put a Forms form's record ID in the event's **Registration Form Key**.
+Each submission of that form filled from the event registers the person Form Builder matched or created,
 with source **Form**; a question with the key `ticketType` (a ticket type's name) and one with the
 key `promoCode` choose the ticket and the code. A form registers people only while the event is
 **Open**, after **Registration Opens**, before **Registration Closes** and before the event ends.
 A submission that cannot be registered (outside those times, a ticket not on sale, a used-up
 code, an unknown ticket)
-is kept for review in Forms. Staff can still register anyone on the tab. Without Forms, register
+is kept for review in Form Builder. Staff can still register anyone on the tab. Without Form Builder, register
 people on the tab.
 
 ### Paid Registration
@@ -366,8 +366,8 @@ form registrations are confirmed at once as before.
 ### Public Event Page
 
 An event can have a public page on your Salesforce Site, the same Site public forms use (see
-[Forms](forms.md), Public Forms). Public pages need **BarnCRM Forms**: without it there is no
-public page, the rest of Event Management works as before, and Health Check says so.
+[Form Builder](forms.md), Public Forms). Public pages need **BarnCRM Form Builder**: without it there is no
+public page, the rest of Events works as before, and Health Check says so.
 
 On the event's **Details** tab, in **Public Page**, choose what is published. Nothing is public
 until you turn it on.
@@ -389,7 +389,7 @@ registrations, attendees, or speakers' email, travel and audiovisual needs.
 
 **Registration.** While the event is **Open** and now is between **Registration Opens** and
 **Registration Closes**, the page shows the form named in **Registration Form Key** (on the
-Registration section of the Details tab). The form must be published and public in Forms;
+Registration section of the Details tab). The form must be published and public in Form Builder;
 otherwise the page says registration is not taken online. Answers get the public form checks
 (hidden question, timing, hourly limit) and are processed by the scheduled public form processing
 as for any public form, so people are matched, never duplicated, and seats, codes and the
@@ -401,10 +401,10 @@ registration records the amount owed. With **Take payment online** on and Paymen
 note says instead that a secure payment link is emailed after registering (see Paid Registration).
 
 **Off-platform sites.** Portal Builder or any other site can show the same pages through the
-Forms API as its integration user: `GET /services/apexrest/barn/barncrm/forms/v1/pages/<event ID>`
+Form Builder API as its integration user: `GET /services/apexrest/barn/barncrm/forms/v1/pages/<event ID>`
 and `GET /services/apexrest/barn/barncrm/forms/v1/pages?kind=events` (without `barn/` in an org
 where BarnCRM was deployed from source), then post the answers to the
-form endpoint with the event's ID as `contextRecordId` (see Forms, Integrations and Portals). Give
+form endpoint with the event's ID as `contextRecordId` (see Form Builder, Integrations and Portals). Give
 that user **Events Staff** too, so its registrations are written at once; otherwise they wait for
 the scheduled processing.
 
@@ -438,8 +438,7 @@ hour) and **Save** adds the shift. A shift outside the event's dates only warns,
 day before and teardown the day after are ordinary.
 
 The jobs and shifts are ordinary Volunteers records, so sign-up, reminders, nudges, hours and
-totals work on them as on any other: open the job's name to manage it in Volunteers. Event
-Management only needs Core; it reaches Volunteers through a Core extension point, remembers the
+totals work on them as on any other: open the job's name to manage it in Volunteers. Events only needs Core; it reaches Volunteers through a Core extension point, remembers the
 event on the job as its record ID in the **Event ID** field (text, not a link), and shows nothing
 when Volunteers is not installed. Who may add jobs and shifts is decided by the Volunteers
 permission sets (Coordinator, Staff, Admin), not the Events ones. Deleting an event leaves its
@@ -592,7 +591,7 @@ setting you never changed uses the default below.
 ## Reminders, Follow-Ups and No-Shows
 
 A step of [BarnCRM Nightly Jobs](nightly-jobs.md) named **Event reminders, follow-ups and
-no-shows** runs each morning at 7:30 AM while Event Management and at least one of the three
+no-shows** runs each morning at 7:30 AM while Events and at least one of the three
 settings are on. It has no switch of its own; if Health Check shows the nightly run as not
 scheduled, use its **Schedule all nightly jobs** fix once. All three settings ship off, because
 turning them on emails real people. While **Take payment online** is on, the same morning run
@@ -618,13 +617,13 @@ attendee's menu when it is wrong.
 ## Post-Event Survey
 
 An event can send the people who came a link to a short survey, with the answers kept against
-each attendee and summarized on the event. It needs the BarnCRM **Forms** module: without Forms
+each attendee and summarized on the event. It needs the BarnCRM **Form Builder** module: without Form Builder
 the **Survey** section on the event's Details tab is not drawn, and follow-ups are the plain
 thank-you.
 
-1. In Forms, build the survey form and publish it, and turn on **Public** for it in its
+1. In Form Builder, build the survey form and publish it, and turn on **Public** for it in its
    settings, so a person with no login can fill it in. Public forms need a Salesforce Site set up
-   once (see the Forms guide). A survey form needs no question that finds or creates a person:
+   once (see the Form Builder guide). A survey form needs no question that finds or creates a person:
    the answers belong to the attendee whose link was used.
 2. On the event's **Details** tab, in **Post-Event Survey**, choose the form in **Survey Form**
    and click **Save**. **No Survey** clears it. Only published public forms are listed.
@@ -637,8 +636,8 @@ link as `{!Event_Attendee__c.Survey_Link__c}`; keep that merge field in a templa
 An event without a survey, or an org whose Site cannot be found, sends the plain follow-up.
 The link opens the form on your Site tied to that attendee, so each answer is stored with the
 attendee and event. Answering again replaces the earlier answers. The link works for **Days a
-personal link works** in the Forms settings (default 30), then shows a kind note that it has
-expired (see the Forms guide, Personal Links Expire).
+personal link works** in the Form Builder settings (default 30), then shows a kind note that it has
+expired (see the Form Builder guide, Personal Links Expire).
 
 **Results.** The same section shows how many answered and the response rate (of those sent a
 link), then one block per question in the form's order: numbers show the average, lowest and
@@ -651,7 +650,7 @@ that attendee, so do not ask for anything sensitive.
 
 ## Summit Events
 
-When the Summit Events package is installed, Event Management imports its registrations each
+When the Summit Events package is installed, Events imports its registrations each
 morning; without Summit nothing about it shows. A step of [BarnCRM Nightly Jobs](nightly-jobs.md)
 named **Summit Events import** runs at 7:15 AM, before the reminders, and needs nothing set up.
 

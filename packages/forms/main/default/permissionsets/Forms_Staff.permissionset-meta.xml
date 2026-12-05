@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
   <hasActivationRequired>false</hasActivationRequired>
-  <label>Forms Staff</label>
+  <label>Form Builder Staff</label>
   <description>
     Fills in published forms and works their submissions. Never builds or deletes a form.
   </description>

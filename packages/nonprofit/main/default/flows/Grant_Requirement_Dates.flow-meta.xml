@@ -53,7 +53,7 @@
     </rules>
   </decisions>
   <decisions>
-    <description>Ends the flow when this automation's switch is off or the Funders module is turned off in the Module Manager.</description>
+    <description>Ends the flow when this automation's switch is off or the Grants module is turned off in the Module Manager.</description>
     <name>Switch</name>
     <label>Switch</label>
     <locationX>50</locationX>
@@ -113,7 +113,7 @@
   </processMetadataValues>
   <processType>AutoLaunchedFlow</processType>
   <recordLookups>
-    <description>The Funders module, when the Module Manager has turned it off.</description>
+    <description>The Grants module, when the Module Manager has turned it off.</description>
     <name>Get_Module_Off</name>
     <label>Get module off</label>
     <locationX>50</locationX>

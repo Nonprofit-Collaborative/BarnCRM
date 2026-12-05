@@ -3,7 +3,7 @@
   <fullName>Event_Key__c</fullName>
   <caseSensitive>false</caseSensitive>
   <externalId>true</externalId>
-  <inlineHelpText>Set by BarnCRM Event Management when the job was made for an event: the event's record ID, kept as text. Empty for every other job.</inlineHelpText>
+  <inlineHelpText>Set by BarnCRM Events when the job was made for an event: the event's record ID, kept as text. Empty for every other job.</inlineHelpText>
   <label>Event ID</label>
   <length>18</length>
   <required>false</required>

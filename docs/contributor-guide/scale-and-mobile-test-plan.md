@@ -195,7 +195,7 @@ module installed and turned on, and records the same figures as the runs table.
 
 | Module | Run | Pass when |
 | --- | --- | --- |
-| Forms | 2,000 public submissions through the forms REST endpoint (`/services/apexrest/<ns>/barncrm/forms/v1/`, `<ns>/` absent in an org deployed from source), 200 a minute, half matching an existing person | Every submission processed or held with a reason; matching under 2 seconds a submission; no Error Log limit rows |
+| Form Builder | 2,000 public submissions through the forms REST endpoint (`/services/apexrest/<ns>/barncrm/forms/v1/`, `<ns>/` absent in an org deployed from source), 200 a minute, half matching an existing person | Every submission processed or held with a reason; matching under 2 seconds a submission; no Error Log limit rows |
 | Events | One event with 3,000 registrations (Registrations tab import or Bulk API on the registration object), then check in 500 | Capacity and waitlist counts exact; the Check-In tab opens in under 5 seconds; reminder batch finishes |
 | Payments | 5,000 webhook posts (signed test events) in 30 minutes | Every event stored once (no duplicates on retry); per-processor hourly cap holds; gifts created match the events |
 | Portal | 500 portal logins and 2,000 portal reads in an hour | No limit errors; each read under 2 seconds |

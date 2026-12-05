@@ -1,7 +1,7 @@
 {
   "Admin": {
     "label": "Projects Admin",
-    "description": ["Everything in Project Management, with delete and Manage Projects (Export Billable Time). Given", "to BarnCRM Admin holders."],
+    "description": ["Everything in Projects, with delete and Manage Projects (Export Billable Time). Given", "to BarnCRM Admin holders."],
     "add": {
       "customPermissions": {
         "Projects_Manage": {"enabled": "true"}

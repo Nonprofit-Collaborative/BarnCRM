@@ -208,7 +208,7 @@ as the recipe's Run As, never as the visitor or the app.
 
 **Once per org: a Site.** The address is on a Salesforce Site, because an app posting data has
 no Salesforce login. Experience Cloud is not needed. Any active Site works, such as the one
-Payments or Forms already uses:
+Payments or Form Builder already uses:
 
 1. If your org has no Site: in Setup, **Sites**, register a domain if asked, then select **New**,
    give the Site a label and name, leave the home page as it is, tick **Active** and save.

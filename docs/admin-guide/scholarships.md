@@ -9,7 +9,7 @@ organizations that give money: scholarships, fellowships, mini-awards and other 
   cycles, each with open and close dates, eligibility in words and as rules, a budget and a planned
   number of awards.
 - **Applications**: each from a BarnCRM person or organization, with the answers and files
-  from a BarnCRM Forms application form, or entered by staff.
+  from a BarnCRM Form Builder application form, or entered by staff.
 - **Reviews**: scoring rubrics, a reviewer panel, Assign Reviewers that spreads the
   work evenly, conflict-of-interest recusal, optional blind review, total and average scores and
   a ranked review board.
@@ -37,8 +37,8 @@ Migration Assistant (see [Moving From Outbound Funds](#moving-from-outbound-fund
    Manager; the Setup Assistant lists the tab names). The Scholarships permission sets show
    BarnCRM Console; BarnCRM Grants is shown by the Grants permission sets.
 
-For applications with files, also install BarnCRM Forms and set up its public site (see
-[Forms](forms.md)). For the applicant portal, install Portal Builder.
+For applications with files, also install BarnCRM Form Builder and set up its public site (see
+[Form Builder](forms.md)). For the applicant portal, install Portal Builder.
 
 ## Access
 
@@ -85,7 +85,7 @@ above four figures that each open their list: **Active Award Programs**, **My Re
 2. On the program, add an **Award Cycle**: name (for example "2027 Spring"), Open Date, Close
    Date, Budget, Planned Awards, and Eligibility in words.
 3. Optional fields:
-   - **Application Form**: the record ID of a published BarnCRM Forms form. The cycle page then
+   - **Application Form**: the record ID of a published BarnCRM Form Builder form. The cycle page then
      shows the public application link to put on your website.
    - **Report Form**: the record ID of the form recipients use for progress and final reports.
    - **Eligibility Rules**, **Rubric**, **Reviewer Panel**, **Reviewers per Application** and
@@ -199,9 +199,9 @@ Record the answer with **Accepted** or **Declined** on the award, or let the rec
 Add **Progress Report** and **Final Report** requirements with due dates. With a Report Form on the
 cycle, each requirement carries the recipient's own signed report link; a submission from that
 link fills Report or Evidence, links the files and marks the requirement Submitted. Staff then mark
-it **Met**. Signed links expire after **Days a personal link works** in the Forms settings
+it **Met**. Signed links expire after **Days a personal link works** in the Form Builder settings
 (default 30), so the nightly run renews the link kept on each open requirement and Draft
-application once it is a week old, and each report reminder carries a fresh one (see the Forms
+application once it is a week old, and each report reminder carries a fresh one (see the Form Builder
 guide, Personal Links Expire).
 
 On a Renewable award, **Start Renewal** creates a Draft application in the program's next Planned

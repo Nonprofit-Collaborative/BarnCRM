@@ -1,12 +1,12 @@
-# Forms
+# Form Builder
 
 Forms let you take someone's answers a step at a time and have BarnCRM put them in the right
 records for you: it finds the person if they are already in BarnCRM and adds them if not. Your
-BarnCRM admin builds the forms (see [Forms](../admin-guide/forms.md) in the Admin Guide).
+BarnCRM admin builds the forms (see [Form Builder](../admin-guide/forms.md) in the Admin Guide).
 
-## Forms Home
+## Form Builder Home
 
-Open **BarnCRM Admin Console** (or the App Launcher) and its **Forms Home** tab. The figures at the
+Open **BarnCRM Admin Console** (or the App Launcher) and its **Form Builder Home** tab. The figures at the
 top count the published forms, the submissions from the last 30 days and the submissions that
 need review; click one to open its list. Below them are the forms changed most recently and the
 newest submissions; click a name to open it. If you may create forms, **New Form** is at the top
@@ -75,7 +75,7 @@ message says something else is wrong, such as a field you cannot change, ask you
 ## When a Form Is Closed or Deleted
 
 A form no longer in use is usually **Closed**: nobody can fill it in, and everything stays. Only
-a Forms administrator can delete a form that has submissions; if you try, BarnCRM says to close
+a Form Builder administrator can delete a form that has submissions; if you try, BarnCRM says to close
 it instead. When an administrator deletes one, its submissions stay: each still shows the
 **Form Name** and **Version Number** it answered, and its answers by question key. Such a
 submission can no longer be processed again.

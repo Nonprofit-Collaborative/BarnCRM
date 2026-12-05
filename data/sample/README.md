@@ -24,7 +24,7 @@ default allocations, installment schedules, automatic household soft credits), a
   `GivingSampleData` in the BarnCRM Nonprofit package: funds, appeals, gifts with their allocations,
   commitments, soft credits, tributes. It ships with BarnCRM Nonprofit, so an org without it never
   carries it.
-- `ProjectsSampleData.json` and `CorporateHubSampleData.json`, in the Project Management and
+- `ProjectsSampleData.json` and `CorporateHubSampleData.json`, in the Projects and
   Core packages' `staticresources`: four projects with their work, and a Governance Hub board with its
   library, calendar and agreements. Same generic format and loader as the files below.
 - `MembershipsSampleData.json` (levels, benefits, memberships) and `ScholarshipsSampleData.json`

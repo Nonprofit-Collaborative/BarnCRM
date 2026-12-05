@@ -7,7 +7,7 @@
     <shouldOverrideOrgTheme>false</shouldOverrideOrgTheme>
   </brand>
   <description>
-    The BarnCRM Project Management module: projects and their tasks, time, expenses, staffing,
+    The BarnCRM Projects module: projects and their tasks, time, expenses, staffing,
     requests and invoices.
   </description>
   <formFactors>Large</formFactors>

@@ -1,4 +1,4 @@
-# BarnCRM Event Management
+# BarnCRM Events
 
 ## Purpose
 
@@ -10,7 +10,7 @@ and reminders are covered below.
 
 - BarnCRM Core
 
-Nothing in this package references Volunteers, Fundraising, Grants, Programs, Forms or Portal
+Nothing in this package references Volunteers, Fundraising, Grants, Programs, Form Builder or Portal
 Builder; those links go through Core extension points. No Campaign is
 used. Paid registration reaches the optional BarnCRM Payments module only by name:
 `EventPayments` builds `PaymentsApi` with `NamespaceUtil.build`, and Payments builds
@@ -32,8 +32,8 @@ used. Paid registration reaches the optional BarnCRM Payments module only by nam
   lists every tab itself, so the catalog row's tabs join no other app.
 - Registrations: `Event_Registration__c` (Private) and `Event_Attendee__c`, the Registrations tab (`eventRegistrations`, `eventRegistrationsModel`,
   `EventRegistrationsController`), `EventRegistrationService` with `EventPersonMatcher` (Core's
-  shared `PersonMatcher`, the one Forms calls, household-aware) and `EventPricing`, and `EventFormAttachment`, Core's form seam
-  (`FormAttachmentExtensions`), used only when Forms is installed.
+  shared `PersonMatcher`, the one Form Builder calls, household-aware) and `EventPricing`, and `EventFormAttachment`, Core's form seam
+  (`FormAttachmentExtensions`), used only when Form Builder is installed.
 - Reminders, follow-ups and No-Show: the Events settings (shared with the notice templates), registered by
   `Setting_Module.Events` with their Setting Definitions (section Events, shipped defaults), `EventsSettings`, the nightly step `EventEmailScheduler` given to
   Core through `EventsNightlyJobProvider` (`NightlyJobs.PROVIDER_CLASSES`), `EventEmailBatch` and

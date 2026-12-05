@@ -28,7 +28,7 @@
     </values>
     <values>
         <field>Description__c</field>
-        <value xsi:type="xsd:string">The record ID of a published public form volunteers use to update their availability and emergency contact. With it set and Forms on a Site, each shift reminder links to the volunteer's personal page. Empty (the default): no personal page.</value>
+        <value xsi:type="xsd:string">The record ID of a published public form volunteers use to update their availability and emergency contact. With it set and Form Builder on a Site, each shift reminder links to the volunteer's personal page. Empty (the default): no personal page.</value>
     </values>
     <values>
         <field>Help_Path__c</field>

@@ -1,8 +1,8 @@
-# Forms
+# Form Builder
 
 ## What It Does
 
-The BarnCRM Forms module lets you build **forms** in BarnCRM: questions in **steps**, with
+The BarnCRM Form Builder module lets you build **forms** in BarnCRM: questions in **steps**, with
 **conditions** that show a step or a question only when an earlier answer calls for it. When
 someone fills a form in, BarnCRM checks the answers, keeps them as a **form submission**, and
 writes them into your records: it **matches** the person (and, if the form asks, their
@@ -15,33 +15,33 @@ Salesforce Site, with no login (see [Public Forms](#public-forms)). File uploads
 save-and-resume are not offered.
 
 Other BarnCRM modules can attach a form to their own records (for example, an event's
-registration form in the Event Management module). The form is then filled in from that record
+registration form in the Events module). The form is then filled in from that record
 and the module receives each submission. A module that does this says so on its own page.
 
 ## How to Turn It On
 
 ### Before You Install
 
-- Forms is offered in **both editions** (see [Editions](editions.md)).
+- Form Builder is offered in **both editions** (see [Editions](editions.md)).
 - It needs BarnCRM Core and nothing else.
 
 ### Installing
 
-Install it from **Module Manager** (see [Module Manager](module-manager.md)). Forms ships in the
-BarnCRM Forms and Portals package, which also holds Portal Builder ([Portal Builder](portal-builder.md));
-each is turned on and off on its own row. When the install finishes, BarnCRM gives you, the person who installed it, the **Forms Admin** permission set,
-and gives everyone who already has a BarnCRM role their Forms permission set (see below).
+Install it from **Module Manager** (see [Module Manager](module-manager.md)). Form Builder ships in the
+BarnCRM Form Builder and Portals package, which also holds Portal Builder ([Portal Builder](portal-builder.md));
+each is turned on and off on its own row. When the install finishes, BarnCRM gives you, the person who installed it, the **Form Builder Admin** permission set,
+and gives everyone who already has a BarnCRM role their Form Builder permission set (see below).
 
-Forms has no app of its own. Its **Forms** and **Form Submissions** tabs are in the **BarnCRM
-Console** app, after **Data Manager**, and its **Forms Home** and **Forms** tabs are in **BarnCRM
+Form Builder has no app of its own. Its **Forms** and **Form Submissions** tabs are in the **BarnCRM
+Console** app, after **Data Manager**, and its **Form Builder Home** and **Forms** tabs are in **BarnCRM
 Admin Console**, before **Error Log**. A source install puts them there itself; after a package install, add them once in
-App Manager (see [The BarnCRM Apps](barncrm-app.md#a-modules-pages-in-the-barncrm-apps)). The Forms
-permission sets show BarnCRM Console, and Forms Admin also BarnCRM Admin Console. A form or submission opens on its own
+App Manager (see [The BarnCRM Apps](barncrm-app.md#a-modules-pages-in-the-barncrm-apps)). The Form Builder
+permission sets show BarnCRM Console, and Form Builder Admin also BarnCRM Admin Console. A form or submission opens on its own
 record page from any app.
 
-### Forms Home
+### Form Builder Home
 
-**Forms Home** is the app's first tab and follows the Module Home layout (see [Module
+**Form Builder Home** is the app's first tab and follows the Module Home layout (see [Module
 Homes](barncrm-app.md#module-homes)). It shows:
 
 - **Published Forms**, **Submissions, Last 30 Days** and **Need Review** (submissions that need
@@ -51,11 +51,11 @@ Homes](barncrm-app.md#module-homes)). It shows:
 - **New Form** at the top right, for anyone who may create forms.
 
 Before the first form it shows **Build Your First Form** in place of the figures and lists.
-Everyone with a Forms permission set sees the tab; each person sees counts and rows for the
+Everyone with a Form Builder permission set sees the tab; each person sees counts and rows for the
 forms and submissions they may read. It stores nothing and has no settings.
 
 Each form is set up on its own record. BarnCRM Settings has a **Forms** section with
-**Open Forms**, which opens the Forms tab (that row is also how BarnCRM knows Forms is
+**Open Forms**, which opens the Forms tab (that row is also how BarnCRM knows Form Builder is
 installed), and two org-wide settings for public forms. Each shows its default until you change
 it, and a change applies to every user:
 
@@ -64,19 +64,19 @@ it, and a change applies to every user:
 | Visitor emails an hour | 200 | The most save-for-later links your public forms email in an hour, all forms together (1 to 5,000). See [Files and Save for Later](#files-and-save-for-later). |
 | Days a personal link works | 30 | How long a link that opens a person's own record works (14 to 365). See [Personal Links Expire](#personal-links-expire). |
 
-Forms has no nightly job. Public forms add their own checks to **Health Check** and a
+Form Builder has no nightly job. Public forms add their own checks to **Health Check** and a
 processing job you schedule from there (see [Public Forms](#public-forms)).
 
 ### Roles and Permission Sets
 
-You never assign the Forms permission sets by hand. Give people their BarnCRM role on the
+You never assign the Form Builder permission sets by hand. Give people their BarnCRM role on the
 [Access](access.md) page, and the module gives each role its set:
 
-| BarnCRM role | Forms set they get | What they can do |
+| BarnCRM role | Form Builder set they get | What they can do |
 |---|---|---|
-| Admin (anyone holding BarnCRM Admin) | Forms Admin | Everything: build, publish and delete forms (a form with submissions too, through Manage Forms), fill them in, work submissions |
-| Team Member, Fundraising Staff (Fundraising) | Forms Staff | Fill in published forms and work their submissions, including Process Again; never builds or deletes a form |
-| Read Only | Forms Read Only | Look at forms and submissions |
+| Admin (anyone holding BarnCRM Admin) | Form Builder Admin | Everything: build, publish and delete forms (a form with submissions too, through Manage Form Builder), fill them in, work submissions |
+| Team Member, Fundraising Staff (Fundraising) | Form Builder Staff | Fill in published forms and work their submissions, including Process Again; never builds or deletes a form |
+| Read Only | Form Builder Read Only | Look at forms and submissions |
 
 Filling in a form writes the person, organization and related records **as the person filling
 it in**: they need access to those records and fields through their other BarnCRM sets.
@@ -135,7 +135,7 @@ Staff open the form and select its **Fill In** tab, or add the **Form Runner** c
 page in Lightning App Builder. On an app or home page, the component's **Form Record Id** sets
 the form; left blank, people pick a published form. The runner shows one step at a time, checks
 each answer before moving on, and checks every answer again when it is sent. See
-[Forms](../user-guide/forms.md) in the User Guide.
+[Form Builder](../user-guide/forms.md) in the User Guide.
 
 ## How Matching Works
 
@@ -196,7 +196,7 @@ Then open **Health Check** in the Settings console. With a public form published
 | Check | What to do |
 |---|---|
 | No Active Site for Public Forms | Do the steps above. |
-| A Site Guest User Can't Open Public Forms | Select **Give Forms Public Guest**. It gives the Site's guest user the Forms Public Guest permission set: the public form page and its Apex class, nothing else. |
+| A Site Guest User Can't Open Public Forms | Select **Give Form Builder Public Guest**. It gives the Site's guest user the Form Builder Public Guest permission set: the public form page and its Apex class, nothing else. |
 | A Site Guest User Can Read People or Organizations | Remove Read on Contact and Account from the guest user's profile and permission sets in Setup. BarnCRM never changes this for you. |
 | Public Form Answers Are Not Being Processed | Select **Schedule Processing**. It runs every 15 minutes as you, so keep your user active. |
 | Public Form Answers Are Waiting | Answers have waited over an hour: check processing is scheduled and its user is active, then the Error Log. |
@@ -269,14 +269,14 @@ where BarnCRM was deployed from source; GET loads the form,
 POST sends `ticket`, `answers` and `trap`, with optional `files` as `{ key: { name, data } }`
 in base64 and `resume` for a resumed form; POST with `saveFor` (an email address) and `step`
 saves the answers for later instead, and GET with `?resume=<code>` loads them). Give that user
-the **Forms Staff** permission set
+the **Form Builder Staff** permission set
 and access to what the form writes; its answers are processed at once, as that user. The same
 checks apply.
 
 The same Site page and API also serve a module's public pages: an event's page with its
 registration form (`FormsPublic?record=<event ID>`, `FormsPublic?list=events`, and
 `GET .../forms/v1/pages/<event ID>` or `GET .../forms/v1/pages?kind=events`). The module
-decides what is published; see [Event Management](events.md), Public Event Page. Volunteers
+decides what is published; see [Events](events.md), Public Event Page. Volunteers
 publishes shift pages the same way (`FormsPublic?list=volunteers`, `FormsPublic?record=<shift
 ID>`, kind `volunteers`) and a volunteer's personal page, which opens only from the signed link
 in their shift reminder; see [Volunteers](volunteers.md), Public Sign-Up Page. A page that takes
@@ -300,9 +300,9 @@ each linked. Reports on Form Submissions work like any other. Each submission al
 To stop people filling a form in, set its **Status** to **Closed**. Everything stays, and you can
 publish it again later.
 
-A form that has submissions can be deleted only by a Forms administrator (the **Manage Forms**
-custom permission, in Forms Admin, which every BarnCRM Admin gets). Anyone else who tries is told
-the form has submissions and to close it instead. When a Forms administrator deletes it, its
+A form that has submissions can be deleted only by a Form Builder administrator (the **Manage Form Builder**
+custom permission, in Form Builder Admin, which every BarnCRM Admin gets). Anyone else who tries is told
+the form has submissions and to close it instead. When a Form Builder administrator deletes it, its
 versions and saved drafts go with it, but **every submission is kept**: its **Form** and **Form
 Version** are cleared, and its **Form Name** and **Version Number** still say what was answered.
 The record page shows the deleted form's name and the answers by their question keys; **Process

@@ -3,7 +3,7 @@
   <apiVersion>67.0</apiVersion>
   <description>
     The Survey section of the event page's Details tab: choose the form attendees are sent after
-    the event and read a summary of the answers. Draws nothing without Forms.
+    the event and read a summary of the answers. Draws nothing without Form Builder.
   </description>
   <isExposed>true</isExposed>
   <masterLabel>Event Survey</masterLabel>

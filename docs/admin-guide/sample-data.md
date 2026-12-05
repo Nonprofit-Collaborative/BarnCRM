@@ -152,9 +152,9 @@ there:
 Removal deletes the sample grants with their requirements, payments and entries; your own grants are never touched. Nothing is loaded for
 Grants when the core sample organizations are not there.
 
-### With Event Management Installed
+### With Events Installed
 
-With the **Event Management** package installed, the same action also loads, after Grants if it
+With the **Events** package installed, the same action also loads, after Grants if it
 is there, for the sample people (and the sample organizations, for sponsors):
 
 | Records | How many | What is in them |
@@ -344,7 +344,7 @@ household records, names, greetings, member counts, and Members panel.
 | Sample Data checkbox on connections and affiliations | `Sample_Data__c` on `Relationship__c` and `Affiliation__c` |
 | Sample Data checkbox on gifts, funds, appeals, commitments and asks (with Fundraising) | `Sample_Data__c` on `Gift__c`, `Fund__c`, `Appeal__c`, `Commitment__c` and `Ask__c` |
 | Sample Data checkbox on saved Find queries | `Sample_Data__c` on `Saved_Query__c`; the seasonal addresses are found through their sample household, and the interaction notes go with the sample people they are logged on |
-| Sample Data checkbox on event venues (with Event Management) | `Sample_Data__c` on `Event_Venue__c`; its rooms go with it |
+| Sample Data checkbox on event venues (with Events) | `Sample_Data__c` on `Event_Venue__c`; its rooms go with it |
 | Sample Data checkbox on volunteer jobs and skills (with Volunteers) | `Sample_Data__c` on `Volunteer_Job__c` and `Skill__c`; shifts, schedules, sign-ups and hours are found through their job |
 | The key that ties a sample gift to the person who gave it | `Sample_Data_Key__c` on Account and Contact |
 | Addresses BarnCRM made for sample people and households | `Address__c`, found through the sample owner (no checkbox of their own) and removed before it; addresses on records you entered stay |

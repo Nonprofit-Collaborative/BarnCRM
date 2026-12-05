@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <UserAccessPolicy xmlns="http://soap.sforce.com/2006/04/metadata">
     <booleanFilter>1 AND 2</booleanFilter>
-    <description>BarnCRM, with Giving: anyone active who holds the Fundraising Staff role also gets the Giving Staff permission set. See docs/admin-guide/automatic-access.md.</description>
-    <masterLabel>BarnCRM: fundraising staff also get Giving Staff</masterLabel>
+    <description>BarnCRM, with Fundraising: anyone active who holds the Fundraising Staff role also gets the Fundraising Staff permission set. See docs/admin-guide/automatic-access.md.</description>
+    <masterLabel>BarnCRM: fundraising staff also get Fundraising Staff</masterLabel>
     <order>30</order>
     <status>Design</status>
     <triggerType>CreateAndUpdate</triggerType>

@@ -3,9 +3,9 @@
 Scripts for the optional BarnCRM Grantmaking (Scholarships and Awards) module. Setup detail:
 [Grantmaking (Scholarships and Awards)](../admin-guide/scholarships.md).
 
-Before you start: an org from [Before you test](before-you-test.md), with Core, Forms and
+Before you start: an org from [Before you test](before-you-test.md), with Core, Form Builder and
 Grantmaking (Scholarships and Awards) deployed (Portal Builder too for T-SG-08), the module turned on in
-BarnCRM Settings, **Modules**, and the Forms public site set up. You need an admin (BarnCRM Admin),
+BarnCRM Settings, **Modules**, and the Form Builder public site set up. You need an admin (BarnCRM Admin),
 two users with the Team Member role (reviewer A and reviewer B), and a public group
 `Scholarship_Panel` holding both reviewers.
 

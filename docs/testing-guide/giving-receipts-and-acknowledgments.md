@@ -279,7 +279,7 @@ For every script on this page:
 ## T-RCPT-16: Statement and Thank-You Runs on the Run Log
 
 **Purpose:** confirm receipt and thank-you runs are Run Log records every Fundraising user can see, with only the run fields, and that the letter merge file stays with the person who made it.
-**Prerequisites:** admin A and admin B (both Giving Admin), a staff user, a read-only user (Giving Read Only), and a user without BarnCRM Admin; receipting and thank-yous set up (T-RCPT-01, T-RCPT-08); one letter gift queued.
+**Prerequisites:** admin A and admin B (both Fundraising Admin), a staff user, a read-only user (Fundraising Read Only), and a user without BarnCRM Admin; receipting and thank-yous set up (T-RCPT-01, T-RCPT-08); one letter gift queued.
 
 | Step | Action | Expected result |
 |---|---|---|

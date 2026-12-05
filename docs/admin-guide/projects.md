@@ -1,8 +1,8 @@
-# Project Management
+# Projects
 
 ## What It Does
 
-BarnCRM Project Management is an optional module, in both editions, for running projects of any
+BarnCRM Projects is an optional module, in both editions, for running projects of any
 kind: a Salesforce implementation (your own BarnCRM rollout, or one you run for a client), a
 program launch, internal work or client work.
 
@@ -23,11 +23,11 @@ program launch, internal work or client work.
 - **PSA**: rate cards, timesheets and approvals, expenses,
   resource management, invoices (with Pay Online through BarnCRM Payments when installed),
   financials and recognized revenue, and change requests, each behind its own setting and off
-  until you turn it on. See [Project Management PSA](projects-psa.md).
+  until you turn it on. See [Projects PSA](projects-psa.md).
 
 ## Install and Turn On
 
-1. Install BarnCRM Project Management from BarnCRM Settings, **Modules** (both editions).
+1. Install BarnCRM Projects from BarnCRM Settings, **Modules** (both editions).
 2. Turn it on in the same list. Install leaves it off.
 3. Within the hour (or at once with **Finish Setup**) BarnCRM Admin holders get Projects Admin,
    the Team Member and Fundraising Staff roles get Projects Staff, and Read Only gets Projects

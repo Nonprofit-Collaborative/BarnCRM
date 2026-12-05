@@ -3,7 +3,7 @@
   <hasActivationRequired>false</hasActivationRequired>
   <label>Projects Admin</label>
   <description>
-    Everything in Project Management, with delete and Manage Projects (Export Billable Time). Given
+    Everything in Projects, with delete and Manage Projects (Export Billable Time). Given
     to BarnCRM Admin holders.
   </description>
   <applicationVisibilities>

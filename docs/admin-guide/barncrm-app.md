@@ -8,16 +8,16 @@ Five serve every organization, nonprofit or for-profit; four are for nonprofits.
 | App | Group | For | Pages |
 |---|---|---|---|
 | **BarnCRM Console** | Universal | Everyone with a BarnCRM role | Home, Contacts, Households, Organizations, Accounts, Addresses, Relationships, Affiliations, Household Members, Data Manager, then the everyday pages of modules with no app of their own (Forms, Form Submissions, Logic Model Builder, Payments, Advanced Reporting) and of Grantmaking (Scholarships and Awards) |
-| **BarnCRM Admin Console** | Universal | The BarnCRM Admin role only | BarnCRM Settings, Data Manager, Duplicate Matching, Automation, every installed module's admin pages (among them Forms Home and Forms, Portal Builder Home, Portals and Portal Accesses, and Super Connector), Run Log, Error Log |
+| **BarnCRM Admin Console** | Universal | The BarnCRM Admin role only | BarnCRM Settings, Data Manager, Duplicate Matching, Automation, every installed module's admin pages (among them Form Builder Home and Forms, Portal Builder Home, Portals and Portal Accesses, and Super Connector), Run Log, Error Log |
 | **BarnCRM Members and Partners** | Universal | Governance Hub and Memberships role holders | Governance Hub Home, Library Documents, Compliance Obligations, Agreements, Boards and Committees, Board Meetings, Processing Activities, Data Subject Requests, Data Breaches, Memberships Home, Memberships, Membership Levels, Reports, Dashboards |
-| **BarnCRM Events** | Universal | Event Management role holders | Events Home, Event Calendar, Events, Event Speakers, Venues, Reports |
-| **BarnCRM Projects** | Universal | Project Management role holders | Projects Home, Timesheet, Approvals, Requests, Projects, Time Entries, Project Expenses, Project Resources, Staffing, Project Rates, Project Invoices, Reports |
+| **BarnCRM Events** | Universal | Events role holders | Events Home, Event Calendar, Events, Event Speakers, Venues, Reports |
+| **BarnCRM Projects** | Universal | Projects role holders | Projects Home, Timesheet, Approvals, Requests, Projects, Time Entries, Project Expenses, Project Resources, Staffing, Project Rates, Project Invoices, Reports |
 | **BarnCRM Fundraising** | Nonprofit | Fundraising role holders | Fundraising Home, Quick Gift Entry, Contacts, Households, Organizations, Gifts, Commitments, Ask Pipeline, Gift Batches, Receipts, Stewardship Plans, Thank-Yous, Run Log, Reports, with its utility bar |
 | **BarnCRM Grants** | Nonprofit | Grants role holders | Grants Home, Grant Pipeline, Grant Calendar, Grant Finder, Grants, Grant Requirements, Grant Answers, Funder Report Templates, Grant Checklist Items, then Scholarships Home, Award Programs, Award Applications and Awards (with Grantmaking (Scholarships and Awards)), Reports, Dashboards |
 | **BarnCRM Programs** | Nonprofit | Programs role holders | Programs Home, Programs, Cohorts, Sessions, Enrollments, Service Deliveries, Case Notes, Referrals, Service Counts, Goals, Reports |
 | **BarnCRM Volunteers** | Nonprofit | Volunteers role holders | Volunteers Home, Volunteer Jobs, Shifts, Sign-Ups, Hours, Approve Hours, Letter Templates, Skills, Requirements, Reports, Dashboards |
 
-Memberships, Governance Hub, Forms, Event Management and Project Management serve every
+Memberships, Governance Hub, Form Builder, Events and Projects serve every
 organization, so their pages never sit in a nonprofit app. An app shows only the pages of the
 modules installed, and each page shows only to the people whose access allows it, so a menu can
 be shorter than the list.
@@ -76,17 +76,17 @@ is the answer to that question. You start in **BarnCRM Console**.
 | Volunteer shifts and hours (Volunteers module) | **BarnCRM Volunteers** |
 | Memberships (Memberships module) | **BarnCRM Members and Partners**; Membership Levels also in **BarnCRM Admin Console** |
 | Library, compliance, agreements and boards (Governance Hub, a Core feature) | **BarnCRM Members and Partners** |
-| Events, speakers and venues (Event Management module) | **BarnCRM Events** |
-| Projects, time and expenses (Project Management module) | **BarnCRM Projects**; Project Rates and Project Invoices also in **BarnCRM Admin Console** |
-| Form submissions (Forms module) | **BarnCRM Console** |
-| Building forms: Forms Home and Forms (Forms module) | **BarnCRM Admin Console** |
+| Events, speakers and venues (Events module) | **BarnCRM Events** |
+| Projects, time and expenses (Projects module) | **BarnCRM Projects**; Project Rates and Project Invoices also in **BarnCRM Admin Console** |
+| Form submissions (Form Builder module) | **BarnCRM Console** |
+| Building forms: Form Builder Home and Forms (Form Builder module) | **BarnCRM Admin Console** |
 | Portals (Portal Builder module) | **BarnCRM Admin Console** |
 | Super Connector (BarnCRM Connector module) | **BarnCRM Admin Console** |
 
 The home page's **Modules** list names each installed module, marked **On** or **Off** (turned
 off in BarnCRM Settings, Modules), with an **Open the App** link to the app its pages are in:
 **BarnCRM Members and Partners** for Memberships, **BarnCRM Grants** for
-Grantmaking (Scholarships and Awards). Forms, Portal Builder, Connector, Rollup Builder and
+Grantmaking (Scholarships and Awards). Form Builder, Portal Builder, Connector, Rollup Builder and
 the smaller modules have no app of their own: their pages are in BarnCRM Console and BarnCRM
 Admin Console.
 
@@ -105,7 +105,7 @@ Every module app opens on its home, the first tab, named for the module: Events 
 Fundraising Home, Grants Home, Programs Home, Projects Home and Volunteers Home. **BarnCRM Members
 and Partners** opens on **Governance Hub Home**, or on **Memberships Home** when Governance Hub is
 off; **BarnCRM Grants** keeps **Grants Home** first, with **Scholarships Home** after the
-grant pages. Forms Home and Portal Builder Home are in **BarnCRM Admin Console**. Each home has
+grant pages. Form Builder Home and Portal Builder Home are in **BarnCRM Admin Console**. Each home has
 the same layout, so people know where to look in any module:
 
 - The page title, its About This Tool help, and the module's quick actions (such as **New
@@ -133,12 +133,12 @@ from the module catalog, not from the app's own file:
 | Rollup Builder | | **BarnCRM Admin Console**: Rollup Builder |
 | Fundraising | (its own app) | **BarnCRM Admin Console**: Accounting Periods, Donor Levels and Scores, Stewardship Plan Setup, Pledge Reminders, Receipt Letters, Campaign Sync, Opportunity Sync, Gift Transaction Sync, Accounting Export |
 | Programs | (its own app) | **BarnCRM Admin Console**: Programs Settings |
-| Forms | **BarnCRM Console**: Forms, Form Submissions | **BarnCRM Admin Console**: Forms Home, Forms |
+| Form Builder | **BarnCRM Console**: Forms, Form Submissions | **BarnCRM Admin Console**: Form Builder Home, Forms |
 | Portal Builder | | **BarnCRM Admin Console**: Portal Builder Home, Portals, Portal Accesses |
 | BarnCRM Connector | | **BarnCRM Admin Console**: Super Connector |
 | Memberships | **BarnCRM Members and Partners**: Memberships Home, Memberships | **BarnCRM Members and Partners** and **BarnCRM Admin Console**: Membership Levels |
 | Governance Hub (Core) | **BarnCRM Members and Partners**: Governance Hub Home, Library Documents, Compliance Obligations, Agreements, Boards and Committees, Board Meetings, Processing Activities, Data Subject Requests, Data Breaches | |
-| Project Management | (its own app) | **BarnCRM Admin Console**: Project Rates, Project Invoices |
+| Projects | (its own app) | **BarnCRM Admin Console**: Project Rates, Project Invoices |
 | Grantmaking (Scholarships and Awards) | **BarnCRM Grants** and **BarnCRM Console**: Scholarships Home, Award Programs, Award Applications, Awards | |
 | Logic Model Builder, Payments, Advanced Reporting | **BarnCRM Console** | **BarnCRM Admin Console**: their setup pages |
 
@@ -182,8 +182,8 @@ Admin Console** to the **BarnCRM Admin** role only. It does this through two per
 named **BarnCRM Auto: ... App**, which it gives and takes as roles change on the Access page and
 again every hour; do not assign them by hand. A module app comes with its module's role sets.
 The sets of modules with no app show a Core app instead, so everyone who works in a module
-has an app: the Forms and Grantmaking (Scholarships and Awards) sets show **BarnCRM Console**,
-**Forms Admin** also shows **BarnCRM Admin Console**, and **Portal Builder Admin** and both
+has an app: the Form Builder and Grantmaking (Scholarships and Awards) sets show **BarnCRM Console**,
+**Form Builder Admin** also shows **BarnCRM Admin Console**, and **Portal Builder Admin** and both
 BarnCRM Connector sets show **BarnCRM Admin Console**.
 
 1. Click the app launcher (the grid of dots at the top left of Salesforce).
@@ -229,7 +229,7 @@ shows Patch standing in a round badge, and each module app shows Patch with its 
 for **BarnCRM Fundraising**, a safety vest for **BarnCRM Volunteers**, a cap and clipboard for
 **BarnCRM Programs**, a monocle for **BarnCRM Grants**, a party hat for **BarnCRM Events**, a hard
 hat for **BarnCRM Projects** and a Member sash for **BarnCRM Members and Partners**). Logic Model Builder
-and Forms have no app; Patch with building blocks or with a pencil and tool belt marks their
+and Form Builder have no app; Patch with building blocks or with a pencil and tool belt marks their
 tiles under **Modules** on the BarnCRM home page. Every app is a console app: instead of
 replacing the page each time you click, it keeps the records you are working on open side by
 side in tabs across the top.
@@ -371,12 +371,12 @@ compare it with the page that came with the package.
   on the Access page. If the role was given a moment ago, wait a minute: BarnCRM gives the
   apps in a queued job.
 - **Looking for BarnCRM Settings in BarnCRM Console.** The settings and the admin tools are in
-  **BarnCRM Admin Console**, which the BarnCRM Admin role sees (and the Forms Admin, Portal
+  **BarnCRM Admin Console**, which the BarnCRM Admin role sees (and the Form Builder Admin, Portal
   Builder Admin and BarnCRM Connector sets, for their own pages). **Data Manager** is in
   BarnCRM Console too, for anyone with the Find and Export, Bulk Update or Bulk Delete
   permission. Someone without the admin role who has the Duplicate Review permission opens Org
   Optimizer or Duplicate Matching by typing its name in the app launcher.
-- **Looking for a Forms, Portal Builder or Connector app.** These modules have no app: form
+- **Looking for a Form Builder, Portal Builder or Connector app.** These modules have no app: form
   submissions are in BarnCRM Console, and building forms, portals and Super Connector are in
   BarnCRM Admin Console. Someone without the admin role who works on forms or portals opens the
   page by typing its name in the app launcher.
