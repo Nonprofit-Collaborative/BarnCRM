@@ -73,7 +73,6 @@ public with sharing class ModuleManagerService {
 			'Tribute__c'
 		},
 		'Rollups' => new List<String>{ 'Rollup_Definition__c', 'Rollup_Queue__c' },
-		'Mirror' => new List<String>{ 'Provider_Request__c' },
 		'Volunteers' => new List<String>{
 			'Job_Skill__c',
 			'Shift_Schedule__c',
@@ -119,7 +118,6 @@ public with sharing class ModuleManagerService {
 			'Grant_Requirement__c'
 		},
 		'Forms' => new List<String>{ 'Form__c', 'Form_Draft__c', 'Form_Submission__c', 'Form_Version__c' },
-		'ContactPoints' => new List<String>{ 'Contact_Point_Link__c' },
 		'Events' => new List<String>{
 			'Event__c',
 			'Event_Attendee__c',
@@ -172,7 +170,6 @@ public with sharing class ModuleManagerService {
 			'Processing_Activity__c'
 		},
 		'Payments' => new List<String>{ 'Payment__c', 'Payment_Event__c' },
-		'LwcBuilder' => new List<String>{ 'Built_Component__c' },
 		'Scholarships' => new List<String>{
 			'Application_Review__c',
 			'Award__c',
@@ -182,7 +179,6 @@ public with sharing class ModuleManagerService {
 			'Award_Program__c',
 			'Award_Requirement__c'
 		},
-		'Territory' => new List<String>{ 'Territory__c', 'Territory_Member__c', 'Territory_Rule__c' },
 		'Memberships' => new List<String>{
 			'Certification__c',
 			'Continuing_Credit__c',
@@ -222,14 +218,11 @@ public with sharing class ModuleManagerService {
 		'LogicModels' => 'Logic_Models_Admin',
 		'Funders' => 'Funders_Admin',
 		'Forms' => 'Forms_Admin',
-		'ContactPoints' => 'Contact_Point_Sync_Admin',
 		'Events' => 'Events_Admin',
 		'Portal' => 'Portal_Admin',
 		'CorporateHub' => 'Corporate_Hub_Admin',
 		'Payments' => 'Payments_Admin',
-		'LwcBuilder' => 'LWC_Builder_Admin',
 		'Scholarships' => 'Scholarships_Admin',
-		'Territory' => 'Territory_Admin',
 		'Memberships' => 'Memberships_Admin',
 		'Projects' => 'Projects_Admin',
 		'AddressVerification' => 'Address_Verification_Admin',

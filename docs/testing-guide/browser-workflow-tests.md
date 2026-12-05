@@ -92,8 +92,6 @@ Only point it at a scratch or test org: the tests create, change and delete reco
 | `volunteers.spec.js` | Job, shift, sign-up | New Volunteer Job on its tab, a shift on it, Add Sign-Up on the shift; one sign-up for the person. |
 | `forms.spec.js` | Publish and submit | A draft form asking name and email; Publish in the Form Builder; Fill In tab, Submit; a submission and the person it added. |
 | `events.spec.js` | Ticket type and attendee | An event; Tickets, New Ticket Type; Registrations, New Registration on that ticket; one registration for the person. |
-| `territory.spec.js` | Assign and Undo | A territory whose rule matches only the test person; Assign, Refresh until the person is in it; Undo, and the person is out again. |
-| | Run Log: territory run | A Preview run (changes nothing); the run appears in the Run Log as Territory Run. |
 | `programs.spec.js` | Enroll | Enroll Someone on a program's Program Roster; one Enrolled enrollment. |
 | | Service delivery log | A program with a service and two enrolled people. Attendance tab: one Present for 2, one Excused Absence, Save; then a session's page: Mark All Present, Save; the deliveries, and the session Held. |
 | `funders.spec.js` | Move a grant | Grant Pipeline card menu, Move to Applied; the grant is Applied. |
@@ -112,17 +110,15 @@ Only point it at a scratch or test org: the tests create, change and delete reco
 | `org-optimizer.spec.js` | Health Check | Run Health Check (or Run Again); findings in groups; reopened, the page shows the last run's time. |
 | | Field Utilization | Field Utilization section, Contact: the fields are counted; Save; the counts saved as snapshots (deleted after). |
 | `address-verification.spec.js` | An address waits as Unverified | Address Verification Setup shows both providers Not connected and Verify Waiting Addresses unavailable; an address saved on a household reads Unverified. |
-| `contact-points.spec.js` | An email is copied | The Contact Point Sync page lists the three kinds; a person saved with an email on the Contacts tab gets that Contact Point Email on their Individual. |
-| `lwc-builder.spec.js` | Build and save | New Component for Contact with one section, Save; version 1. |
 | `mirror.spec.js` | Campaign Sync | Copy appeals to campaigns on; the Campaign Sync page says it is on; a new appeal gets its Campaign. |
 | | Opportunity mirror | Opportunity mirror direction Gifts to Opportunities; the page shows the direction; a new gift gets a won Opportunity for its amount. |
 
 ## Run Log Tests
 
-Receipt, thank-you and territory runs are kept in the Run Log (Core's Merge Journal object, with
-a Kind field naming the run). Each of the three Run Log tests starts a run, finds its row, opens
+Receipt and thank-you runs are kept in the Run Log (Core's Merge Journal object, with
+a Kind field naming the run). Each of the two Run Log tests starts a run, finds its row, opens
 the Run Log tab in BarnCRM Fundraising, picks the list view for its kind (Receipt Runs,
-Acknowledgment Runs, Territory Runs), sees the row listed, and opens it. They skip when the Run
+Acknowledgment Runs), sees the row listed, and opens it. They skip when the Run
 Log tab is not in the org.
 
 ## Screens That Send JSON Text
@@ -165,7 +161,6 @@ whose name or last name holds the marker. The things a test can leave behind:
 | Volunteers | The job (named with the marker), its shift and the sign-up |
 | Forms | The form (named with the marker), its version and the submission |
 | Events | The event (named with the marker), its ticket type, registration and attendee |
-| Territory, Run Log territory run | The territory (named with the marker), its rule and the run; after Assign without its Undo, records the Assign moved stay in their territories |
 | Programs | The program and the enrollment; for the service delivery log also its service, session and deliveries |
 | Custom metadata row, Match source | A custom metadata row cannot be deleted: each test archives (turns off) its row named with the marker, so an archived History Fields row and an off match source stay after every run. A run stopped before that leaves the row on: archive it in BarnCRM Settings, General, Custom Metadata, or turn it off in Duplicate Matching, Matching Logic |
 | Import Files | The load (named `<marker>.zip`) and the file on the test person, when the test stopped before Undo |
@@ -176,14 +171,13 @@ whose name or last name holds the marker. The things a test can leave behind:
 | Timesheet | The project and its time entries; Approve time and expenses left on |
 | Funders | The grant and the funder organization `<marker> Foundation` |
 | Memberships | The level, both terms |
-| Scholarships, Portal Builder, LWC Builder | The award program, portal or component, named with the marker |
+| Scholarships, Portal Builder | The award program or portal, named with the marker |
 | Logic Models | The part named with the marker on the org's logic model (and the model, when the test made it) |
 | Projects | The project, its phases and tasks |
 | Corporate Hub | The policy document |
 | Rollup Builder | The rollup (named with the marker); the test household's Employees value |
 | Connector | The connection (named with the marker) with its Named and External Credentials |
 | Advanced Reporting | The saved report file titled with the marker |
-| Contact Point Sync | The person's Individual, contact points and links |
 | Mirror | The appeal and its Campaign, or the gift and its Opportunity; the mirror setting left on |
 
 Some tests change org state on purpose and leave it: Payments schedules payment processing when

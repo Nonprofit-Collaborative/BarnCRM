@@ -226,7 +226,7 @@ public with sharing class QueryCompiler {
 	/**
 	 * The document's filter over other fields of its object, for bulk update: the
 	 * document's own columns, order and row count are ignored. With `onlyIds`, only those
-	 * records; the caller adds any order and row count. Territory Management's rules use it too.
+	 * records; the caller adds any order and row count.
 	 */
 	@NamespaceAccessible
 	public static Compiled compileSelection(String queryJson, Set<String> fieldNames, Set<Id> onlyIds) {

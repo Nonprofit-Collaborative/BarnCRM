@@ -28,7 +28,7 @@ Every BarnCRM module is in Beta right now: a **Beta** badge beside a module's na
 - [Changing many records at once](super-transform.md): Super Transformer, with a preview and an undo, saved lists and a phone format.
 - [Field history](field-history.md): who changed a field on a record, when, and what it was before.
 - [People and households](people-and-households.md): adding people, household members, names and greetings, merge and split, interaction notes, the engagement score.
-- [Addresses, email and phone](addresses-email-phone.md): several addresses, seasonal addresses, the preferred email and phone, and their Contact Point copies where Contact Point Sync is installed.
+- [Addresses, email and phone](addresses-email-phone.md): several addresses, seasonal addresses, the preferred email and phone.
 - [Relationships and affiliations](relationships-affiliations.md): how people are connected to each other and to organizations.
 - [Reviewing duplicates](duplicates.md): checking likely duplicate pairs and merging them.
 
@@ -79,10 +79,6 @@ Every BarnCRM module is in Beta right now: a **Beta** badge beside a module's na
 
 - [Payments](payments.md): finding a payment taken online, what its status means, and how refunds are made.
 
-### Component Builder
-
-- [Built Components](lwc-builder.md): what a component your admin built shows, its buttons, and why a block or a record can be missing.
-
 ### Advanced Reporting
 
 - [Advanced Reporting](advanced-reporting.md): dashboard templates and their filters, building a report across related records, totals and charts, saving, sharing and exporting, building a dashboard.
@@ -98,10 +94,6 @@ Every BarnCRM module is in Beta right now: a **Beta** badge beside a module's na
 ### Scholarships and Outbound Grants
 
 - [Scholarships and Grants](scholarships.md): reviewing applications with a rubric, recusing, the review board and decisions, award letters and acceptance, disbursements and conditions, recipient reports, renewals and the disbursement export.
-
-### Territory Management
-
-- [Territory Management](territory-management.md): your records' Territory, how assignment runs change territory and owner, and who can undo them.
 
 ### Memberships
 

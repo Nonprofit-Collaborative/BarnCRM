@@ -154,7 +154,7 @@ public without sharing class RecordRetentionBatch implements Database.Batchable<
 		if (pass == SETTING_CHANGES) {
 			return 'SELECT Id FROM Setting_Change__c WHERE Changed_At__c < :cutoff ORDER BY Changed_At__c';
 		} else if (pass == MERGE_JOURNAL) {
-			// Merge rows only: the Run Log's other kinds (receipt, acknowledgment and territory runs
+			// Merge rows only: the Run Log's other kinds (receipt and acknowledgment runs
 			// included) are kept until deleted.
 			return 'SELECT Id FROM Merge_Journal__c WHERE Kind__c = \'' +
 				AutoMergeService.KIND_MERGE +

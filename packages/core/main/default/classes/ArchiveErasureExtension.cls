@@ -4,8 +4,7 @@
  * `ArchiveErasureJob` and reports the rows as counted, not listed. The job does nothing unless
  * the Erasure record exists once it runs, so a preview, which is rolled back, deletes nothing.
  *
- * `PersonErasureExtensions` asks it after the modules' extensions and before Contact Point
- * Sync's. It is Core's own, so it needs only `public`.
+ * `PersonErasureExtensions` asks it after the modules' extensions. It is Core's own, so it needs only `public`.
  */
 public with sharing class ArchiveErasureExtension implements PersonErasureExtension {
 	public ArchiveErasureExtension() {

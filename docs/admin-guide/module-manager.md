@@ -33,13 +33,13 @@ Settings** permission to install, turn on, turn off, or check what an uninstall 
 
 Which modules are listed depends on the edition chosen in first-run setup (see
 [BarnCRM Settings, First-run setup](barncrm-settings.md#first-run-setup)). The Standard Edition (or no edition chosen yet) lists
-Core and the 17 modules both editions offer: BarnCRM Rollup Builder, BarnCRM Contact Point Sync,
+Core and the 14 modules both editions offer: BarnCRM Rollup Builder,
 BarnCRM Event Management, BarnCRM Forms, BarnCRM Portal Builder, BarnCRM Address Verification,
-BarnCRM Payments, BarnCRM Corporate Hub, BarnCRM Memberships, BarnCRM Territory Management,
-BarnCRM Mirror, BarnCRM Component Builder, BarnCRM Project Management, BarnCRM Advanced Reporting,
+BarnCRM Payments, BarnCRM Corporate Hub, BarnCRM Memberships,
+BarnCRM Mirror, BarnCRM Project Management, BarnCRM Advanced Reporting,
 BarnCRM Migration (the Migration Assistant, to install while migrating and uninstall after),
 BarnCRM Org Optimizer (Org Optimizer and Health Check) and BarnCRM Sample Data (for sandboxes and
-demo orgs). The Nonprofit Edition lists all 24: those 18 plus BarnCRM Fundraising, BarnCRM Volunteers,
+demo orgs). The Nonprofit Edition lists all 21: those 15 plus BarnCRM Fundraising, BarnCRM Volunteers,
 BarnCRM Programs, BarnCRM Logic Models, BarnCRM Grants and BarnCRM Scholarships and Outbound
 Grants. A module that is installed is always listed, whatever the edition. See
 [Editions](editions.md).
@@ -59,7 +59,7 @@ shows no section.
 No module is installed with Core or by first-run setup: a module is installed only when you
 install it from this section. An installed module's row links to its own app, where it has
 one. Rollup Builder has no app of its own: its **Rollup Builder** tab is in **BarnCRM
-Admin Console**, and so is Contact Point Sync's **Contact Point Sync** tab. Event Management
+Admin Console**, Event Management
 and Project Management have their own apps (**BarnCRM Events**, **BarnCRM Projects**);
 Memberships and Corporate Hub share **BarnCRM Members and Partners**; Scholarships and Outbound
 Grants joins **BarnCRM Grants**. Forms, Portal Builder and BarnCRM Connector have no app: their

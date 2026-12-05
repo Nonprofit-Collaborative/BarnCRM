@@ -202,9 +202,7 @@ module installed and turned on, and records the same figures as the runs table.
 | Projects | 200 projects, 20,000 timesheet rows, 2,000 requests | Billing export and At Risk views open in under 5 seconds; request triage list pages without `Too many query rows` |
 | Memberships | 10,000 memberships with renewals due across a year | Renewal batch finishes with no failed batches; rollups match |
 | Scholarships | 3,000 applications, 5 reviewers each | Review board opens in under 5 seconds; award totals match |
-| Territory | Assign 10,000 contacts | Assignment batch finishes; no CPU limit errors |
 | Address Verification | Verify 10,000 addresses (mock provider in the test org) | Batch finishes within the callout limits; failures logged once per batch, not per row |
-| Contact Point Sync | Bulk sync of the 10,000 tier 1 contacts | Finishes; no duplicate contact points |
 
 These are not run yet; the release notes of the version that runs them will carry the figures.
 

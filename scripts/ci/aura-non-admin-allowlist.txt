@@ -74,4 +74,3 @@ SetupAssistantController # admin only: Setup Assistant, needs Manage BarnCRM Set
 SetupAssistantService # admin only: called only by the Setup Assistant
 ShiftScheduleController # not yet
 StewardshipPlanController # not yet
-TerritoryController # not yet

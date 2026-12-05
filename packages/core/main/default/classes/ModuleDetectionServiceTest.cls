@@ -554,13 +554,10 @@ private class ModuleDetectionServiceTest {
 				'Funders',
 				'Programs',
 				'Portal',
-				'ContactPoints',
 				'Forms',
 				'LogicModels',
 				'CorporateHub',
-				'LwcBuilder',
 				'Scholarships',
-				'Territory',
 				'Projects',
 				'Migration'
 			};

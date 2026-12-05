@@ -87,9 +87,6 @@ CAPS = {
     # (guest intake, allowlist, processor, REST), files and save for later, save-for-later caps,
     # and the guard that lets only a Forms administrator delete a form with submissions.
     "forms": 88_900,
-    # Contact Point Sync: the page and backfill, person account and household-move sync, large
-    # saves queued, and the erasure start seam.
-    "contactpoints": 55_900,
     # Event Management: events, tickets, agenda and speakers, registration, seating, badges,
     # surveys, calendar, public pages, paid registration through Payments, proposal scoring,
     # session ratings, attendee app actions, budget, venue and room fills, speaker checklist,
@@ -107,17 +104,10 @@ CAPS = {
     # checks, the receiver's address token, sharing through a group, the privacy preset, and a
     # Queue Key on Payment_Event__c so the queue read uses an index.
     "payments": 81_700,
-    # LWC Builder: the builder and renderer controller, the App Builder picklist, access sync
-    # and post-install, charts by two groupings and three totals.
-    "lwcbuilder": 16_800,
     # Scholarships and Outbound Grants: reviews, awards, form intake, portal actions, reminders,
     # the payment rule and the page controller, plus the review and requirement DTOs. A Declined
     # or Cancelled award refuses Build Schedule and Paid; kept form links are renewed weekly.
     "scholarships": 46_800,
-    # Territory Management: access sync, post-install, routing, the run batch, the page
-    # controller and the nightly step. The page checks Territory Admin before reading the Run
-    # Log in system mode.
-    "territory": 27_250,
     # Memberships: terms, renewals, the nightly run, payment links, the Essentials kit, portal
     # and erasure seams, certifications.
     "memberships": 42_200,
@@ -140,9 +130,9 @@ CAPS = {
     # App Poll trigger, the erasure path, the backup destination and storage services, and the
     # full administrator check.
     "connector": 271_000,
-    # Mirror: the Case bridge to a service provider (hourly), the Nonprofit Cloud household and
-    # relationships kits, and the drift finding. The gift mirrors live in the giving package.
-    "mirror": 30_100,
+    # Mirror: the Nonprofit Cloud household and relationships kits, and the drift finding. The
+    # gift mirrors live in the giving package.
+    "mirror": 17_000,
     # Migration: the Migration Assistant (kits, runs, the staging job, its controller) and the
     # NPSP and Nonprofit Cloud household adoption and undo, with the post-install.
     "migration": 54_000,

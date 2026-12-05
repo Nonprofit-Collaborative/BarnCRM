@@ -70,8 +70,6 @@ public with sharing class SettingSections {
 	public static final String PROGRAMS = 'Programs';
 	@NamespaceAccessible
 	public static final String ADDRESSES = 'Addresses';
-	/** The Contact Point Sync module's switches and the link to its page, listed under People. */
-	public static final String CONTACT_POINTS = 'Contact Points';
 	/** A sub-section of People and Households, and a page until P1 (see HOUSEHOLDS). */
 	@NamespaceAccessible
 	public static final String RELATIONSHIPS = 'Relationships';
@@ -92,15 +90,9 @@ public with sharing class SettingSections {
 	/** The Payments module's processor, mode and currency, and the link to Payments Setup. */
 	@NamespaceAccessible
 	public static final String PAYMENTS = 'Payments';
-	/** The Component Builder module's built component settings. */
-	@NamespaceAccessible
-	public static final String LWC_BUILDER = 'Component Builder';
 	/** The Scholarships and Outbound Grants module's reminder settings. */
 	@NamespaceAccessible
 	public static final String SCHOLARSHIPS = 'Scholarships and Outbound Grants';
-	/** The Territory Management module's row, which opens its Territory Management tab. */
-	@NamespaceAccessible
-	public static final String TERRITORY = 'Territory Management';
 	/** The Memberships module's renewal reminders and gift renewals. */
 	@NamespaceAccessible
 	public static final String MEMBERSHIPS = 'Memberships';
@@ -121,7 +113,6 @@ public with sharing class SettingSections {
 			PEOPLE_AND_HOUSEHOLDS,
 			DUPLICATE_MATCHING,
 			ADDRESSES,
-			CONTACT_POINTS,
 			GIVING,
 			RECEIPTS,
 			FUNDERS,
@@ -134,9 +125,7 @@ public with sharing class SettingSections {
 			PORTALS,
 			CORPORATE_HUB,
 			PAYMENTS,
-			LWC_BUILDER,
 			SCHOLARSHIPS,
-			TERRITORY,
 			MEMBERSHIPS,
 			PROJECTS,
 			REPORTING,

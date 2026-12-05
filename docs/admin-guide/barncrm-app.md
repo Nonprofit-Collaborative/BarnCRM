@@ -7,7 +7,7 @@ Five serve every organization, nonprofit or for-profit; four are for nonprofits.
 
 | App | Group | For | Pages |
 |---|---|---|---|
-| **BarnCRM Console** | Universal | Everyone with a BarnCRM role | Home, Contacts, Households, Organizations, Accounts, Addresses, Relationships, Affiliations, Household Members, Data Manager, then the everyday pages of modules with no app of their own (Forms, Form Submissions, Logic Models, Payments, Component Builder, Advanced Reporting) and of Scholarships and Outbound Grants |
+| **BarnCRM Console** | Universal | Everyone with a BarnCRM role | Home, Contacts, Households, Organizations, Accounts, Addresses, Relationships, Affiliations, Household Members, Data Manager, then the everyday pages of modules with no app of their own (Forms, Form Submissions, Logic Models, Payments, Advanced Reporting) and of Scholarships and Outbound Grants |
 | **BarnCRM Admin Console** | Universal | The BarnCRM Admin role only | BarnCRM Settings, Data Manager, Duplicate Matching, Automation, every installed module's admin pages (among them Forms Home and Forms, Portal Builder Home, Portals and Portal Accesses, and Super Connector), Run Log, Error Log |
 | **BarnCRM Members and Partners** | Universal | Memberships and Corporate Hub role holders | Memberships Home, Memberships, Member Certifications, Membership Levels, Certifications, Corporate Hub Home, Library Documents, Compliance Obligations, Agreements, Boards and Committees, Board Meetings, Processing Activities, Data Subject Requests, Data Breaches, Reports, Dashboards |
 | **BarnCRM Events** | Universal | Event Management role holders | Events Home, Event Calendar, Events, Event Speakers, Venues, Reports |
@@ -45,8 +45,8 @@ for **Error Log**, a telescope for
 Optimizer, Duplicate Matching, Find, Import, Super Transformer, Automation and Record Inspector
 the page name appears once, followed by a line saying what the page is for. On the home page the
 header is the welcome. Sections further down a page are cards. Module pages open with the same
-header, among them **Rollup Builder**, **Accounting Periods**, **Opportunity Mirror**, **Gift
-Transaction Mirror** and **Component Builder**.
+header, among them **Rollup Builder**, **Accounting Periods**, **Opportunity Mirror** and **Gift
+Transaction Mirror**.
 
 Module tabs follow the same rule: every Fundraising, Volunteers, Programs, Logic Models, Rollup
 Builder and Mirror tab has its own icon, never one shared with another BarnCRM tab (for
@@ -66,7 +66,7 @@ is the answer to that question. You start in **BarnCRM Console**.
 | Health Check | The **Org Optimizer** tab, with the optional BarnCRM Org Optimizer package |
 | BarnCRM Settings, Access, Module Manager, Features | **BarnCRM Settings** tab in **BarnCRM Admin Console** |
 | Org Optimizer, Duplicate Matching, Automation, Run Log, Error Log | **BarnCRM Admin Console** |
-| Run Log: merges, automation scans and deactivations, migrations, household adoptions, key replacements, statement, acknowledgment and territory runs | The **Run Log** tab in **BarnCRM Admin Console** (all kinds) and in **BarnCRM Fundraising** (with the Receipt Runs and Acknowledgment Runs list views) |
+| Run Log: merges, automation scans and deactivations, migrations, household adoptions, key replacements, statement and acknowledgment runs | The **Run Log** tab in **BarnCRM Admin Console** (all kinds) and in **BarnCRM Fundraising** (with the Receipt Runs and Acknowledgment Runs list views) |
 | Record Inspector | The **Inspect This Record** button at the top of the right column on Contact and Account pages (it has no tab in the apps) |
 | Rollup Builder (Rollup Builder module) | **BarnCRM Admin Console** |
 | Gifts and everything around them (Fundraising module) | **BarnCRM Fundraising**; its admin pages also in **BarnCRM Admin Console** |
@@ -133,7 +133,6 @@ from the module catalog, not from the app's own file:
 | Rollup Builder | | **BarnCRM Admin Console**: Rollup Builder |
 | Fundraising | (its own app) | **BarnCRM Admin Console**: Accounting Periods, Donor Levels and Scores, Stewardship Plan Setup, Pledge Reminders, Receipt Letters, Campaign Sync, Opportunity Mirror, Gift Transaction Mirror, Accounting Export |
 | Programs | (its own app) | **BarnCRM Admin Console**: Programs Settings |
-| Mirror | | **BarnCRM Admin Console**: Provider Requests |
 | Forms | **BarnCRM Console**: Forms, Form Submissions | **BarnCRM Admin Console**: Forms Home, Forms |
 | Portal Builder | | **BarnCRM Admin Console**: Portal Builder Home, Portals, Portal Accesses |
 | BarnCRM Connector | | **BarnCRM Admin Console**: Super Connector |
@@ -141,7 +140,7 @@ from the module catalog, not from the app's own file:
 | Corporate Hub | **BarnCRM Members and Partners**: Corporate Hub Home, Library Documents, Compliance Obligations, Agreements, Boards and Committees, Board Meetings, Processing Activities, Data Subject Requests, Data Breaches | |
 | Project Management | (its own app) | **BarnCRM Admin Console**: Project Rates, Project Invoices, Request Connections |
 | Scholarships and Outbound Grants | **BarnCRM Grants** and **BarnCRM Console**: Scholarships Home, Award Programs, Award Applications, Awards | |
-| Logic Models, Payments, Component Builder, Advanced Reporting | **BarnCRM Console** | **BarnCRM Admin Console**: their setup pages |
+| Logic Models, Payments, Advanced Reporting | **BarnCRM Console** | **BarnCRM Admin Console**: their setup pages |
 
 Deployed from source, a module's pages go before an app's **Reports**, **Dashboards** and
 **Error Log** tabs, or at the end of BarnCRM Console, so Error Log stays last in BarnCRM Admin

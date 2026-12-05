@@ -219,7 +219,6 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 |---|---|---|
 | Opportunity mirror | [opportunity-mirror.md](opportunity-mirror.md) | Fundraising |
 | Gift Transaction mirror | [gift-transaction-mirror.md](gift-transaction-mirror.md) | Fundraising |
-| Cases sent to a service provider: Core only, the named credential, the setting, the hourly check and flow action, Provider Requests | [mirror-case-requests.md](mirror-case-requests.md) | Mirror |
 | Campaign sync | [campaign-sync.md](campaign-sync.md) | Fundraising |
 | Inbound gift API | [inbound-gift-api.md](inbound-gift-api.md) | Fundraising |
 | Accounting export | [accounting-export.md](accounting-export.md) | Fundraising |
@@ -256,7 +255,6 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 | Link outcomes to grant deliverables: the Logic Model Outcomes card on a requirement | [funders.md](funders.md#outcomes-a-requirement-reports-on) | BarnCRM Grants |
 | Funder report merge template: Funder Report Templates | [funders.md](funders.md#funder-report-templates) | BarnCRM Grants |
 | Board dashboard: the Grants Home tab | [funders.md](funders.md#the-grants-home-tab) | BarnCRM Grants |
-| Contact Point Sync: copying email, phone and addresses to Salesforce Contact Points, the settings, Copy Existing People | [contact-point-sync.md](contact-point-sync.md) | BarnCRM Contact Point Sync |
 | Address Verification: the org's own Smarty or Google key, checks on save and nightly, corrections, the nightly limit, Health Check | [address-verification.md](address-verification.md) | BarnCRM Address Verification |
 
 ### Forms
@@ -285,12 +283,6 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 | Payments: install, roles, the Site, connecting Stripe and PayPal, Payments Setup and keys, test and live mode, processing, payment statuses and refunds, Health Check checks, the seam for module builders | [payments.md](payments.md) | BarnCRM Payments |
 | Online giving through Zapier: recipes for Givebutter, Donorbox and similar tools into Fundraising gifts | [online-giving-zapier.md](online-giving-zapier.md) | Fundraising |
 
-### Component Builder
-
-| Feature | Page | Package |
-|---|---|---|
-| Component Builder: install, access, settings, the grid canvas builder, placing the packaged component, blocks, buttons, visibility rules, export as LWC source, moving components between orgs | [lwc-builder.md](lwc-builder.md) | BarnCRM Component Builder |
-
 ### Advanced Reporting
 
 | Feature | Page | Package |
@@ -316,12 +308,6 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 | Feature | Page | Package |
 |---|---|---|
 | Scholarships and Outbound Grants: install, access, settings, programs and cycles, eligibility rules, rubrics, reviewer panels and Assign Reviewers, blind review, applications from Forms, the review board and decisions, award letters, disbursements and conditions, the accounting export, recipient reports and renewals, the applicant portal, reports | [scholarships.md](scholarships.md) | BarnCRM Scholarships and Outbound Grants |
-
-### Territory Management
-
-| Feature | Page | Package |
-|---|---|---|
-| Territory Management: install, access, territories, rules and priority, preview, assign and undo, the nightly assignment; owner routing by territory owner, round robin and capacity | [territory-management.md](territory-management.md) | BarnCRM Territory Management |
 
 ### Memberships
 

@@ -5,7 +5,7 @@
  *   POST /services/apexrest/<ns>/barncrm/requests/v1/requests   creates one (or finds it again)
  *   GET  /services/apexrest/<ns>/barncrm/requests/v1/requests?orgId=..&refs=A,B   their status
  *
- * `<ns>/` is the package namespace, absent in an unmanaged org; Mirror's `CaseProviderRequests`
+ * `<ns>/` is the package namespace, absent in an unmanaged org; a caller
  * tries both forms.
  *
  * A call is served only while Take requests from outside is on and an Active Request Connection

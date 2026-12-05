@@ -25,7 +25,6 @@ certificationActions
 cohortMembers
 commitmentNew
 commitmentSchedulePreview
-contactPointSync
 corporateHubHome
 dataDictionary
 dataHygieneConsole
@@ -132,9 +131,6 @@ logicModelIndicators
 logicModelPart
 logicModelPeriods
 logicModelReport
-lwcBuilderBlock
-lwcBuilderRenderer
-lwcBuilderStudio
 matchSourceManager
 matchSourceModal
 membershipActions
@@ -207,7 +203,6 @@ shiftScheduleShifts
 shiftSignups
 stewardshipPlanStart
 stewardshipPlans
-territoryManager
 tributeNotification
 volunteerHoursApproval
 volunteerLetter

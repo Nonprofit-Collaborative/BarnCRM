@@ -978,8 +978,6 @@ if [[ "$CORE_ONLY" -eq 0 ]]; then
   MODULES+=(funders)
   # Forms depends on Core only (forms module).
   MODULES+=(forms)
-  # Contact Point Sync depends on Core only.
-  MODULES+=(contactpoints)
   # Event Management depends on Core only (events module).
   MODULES+=(events)
   # Portal Builder depends on Core only (portal builder).
@@ -988,12 +986,8 @@ if [[ "$CORE_ONLY" -eq 0 ]]; then
   MODULES+=(corporatehub)
   # Payments depends on Core only.
   MODULES+=(payments)
-  # LWC Builder depends on Core only (lwc builder module).
-  MODULES+=(lwcbuilder)
   # Scholarships and Outbound Grants depends on Core only (scholarships module).
   MODULES+=(scholarships)
-  # Territory Management depends on Core only (territory management module).
-  MODULES+=(territory)
   # Memberships depends on Core only; Giving and Payments are read by name.
   MODULES+=(memberships)
   # Project Management depends on Core only (project management module).
@@ -1098,7 +1092,7 @@ if [[ "$CORE_ONLY" -eq 0 ]]; then
   # metadata-format package; the repository's app files are never changed. --all writes every
   # host app deployed here, so each holds exactly its own tabs plus the modules deployed here,
   # and a module left out has its tabs taken out.
-  deployed_modules=(rollups giving mirror programs logicmodels funders forms contactpoints events portal corporatehub payments lwcbuilder scholarships territory memberships projects addressverification reporting connector migration orgoptimizer sampledata)
+  deployed_modules=(rollups giving mirror programs logicmodels funders forms events portal corporatehub payments scholarships memberships projects addressverification reporting connector migration orgoptimizer sampledata)
   volunteers_has_metadata && deployed_modules+=(volunteers)
   APP_TABS_DIR="$(mktemp -d)"
   python3 scripts/org/module-app-tabs.py --all "$APP_TABS_DIR" "${deployed_modules[@]}" || exit 1
@@ -1132,7 +1126,7 @@ if [[ "$CORE_ONLY" -eq 0 ]]; then
     if volunteers_has_metadata; then
       SETUP_MODULES+=(Volunteers)
     fi
-    SETUP_MODULES+=(Programs LogicModels Funders Forms ContactPoints Events Portal CorporateHub Payments LwcBuilder Scholarships Territory Memberships Projects AddressVerification Reporting Connector Mirror Migration OrgOptimizer SampleData)
+    SETUP_MODULES+=(Programs LogicModels Funders Forms Events Portal CorporateHub Payments Scholarships Memberships Projects AddressVerification Reporting Connector Mirror Migration OrgOptimizer SampleData)
     for module in "${SETUP_MODULES[@]}"; do
       echo ""
       echo "== Running the ${module} module's setup steps =="

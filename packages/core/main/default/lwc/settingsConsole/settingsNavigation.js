@@ -29,7 +29,6 @@ const GROUPS = [
     sections: [
       ['People and Households', 'utility:groups'],
       ['Addresses', 'utility:location'],
-      ['Contact Points', 'utility:contact_request'],
       ['Forms', 'utility:form'],
       ['Portals', 'utility:identity'],
       ['Memberships', 'utility:favorite']
@@ -44,8 +43,7 @@ const GROUPS = [
       ['Field History', 'utility:clock'],
       ['Rollups', 'utility:summary'],
       ['Org Optimizer', 'utility:magicwand'],
-      ['Advanced Reporting', 'utility:chart'],
-      ['Component Builder', 'utility:builder']
+      ['Advanced Reporting', 'utility:chart']
     ]
   },
   {
@@ -64,7 +62,6 @@ const GROUPS = [
     label: PROGRAMS,
     sections: [
       ['Programs', 'utility:education'],
-      ['Territory Management', 'utility:world'],
       ['Logic Models', 'utility:hierarchy'],
       ['Volunteers', 'utility:people'],
       ['Events', 'utility:event'],

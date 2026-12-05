@@ -199,7 +199,7 @@ Start with the sample data loaded. Steps 1 to 6 are Maria. Step 7 is David.
 2. The console opens with the section list on the
    left and the first section showing on the right. The page name shows once, in the page
    header. The sections are listed in groups: **Organization** (General, Organization),
-   **People** (People and Households, Addresses, Contact Points, Forms, Portals), **Data** (Import,
+   **People** (People and Households, Addresses, Forms, Portals), **Data** (Import,
    Duplicate Matching, Rollups, Org Optimizer, Advanced Reporting), **Fundraising** (Fundraising, Receipts, Grants),
    **Programs** (Programs, Logic Models, Volunteers, Events) and
    **System** (Modules, Access, Automation, Integrations, Health, Error Log). A section a
@@ -545,7 +545,7 @@ those the button opens the list and the first step says which one to click.
 | Duplicate Matching | To review duplicates: keep the standard duplicate rules active. The **BarnCRM Duplicate Review** permission is given on the Access page, under Extra Permissions, to people with a Sales Cloud or Service Cloud license | Duplicate Rules | No: the Duplicates panel shows each rule as On or Off |
 | Rollups | Create the field a new rollup writes to before you build it | Object Manager (click the object, then Fields & Relationships, New) | No |
 | Error Log | Allow the org to send email, or no digest is sent (Access level: All email) | Deliverability | Yes, with Check Again |
-| Access | Assign a module permission set this page does not list under Extra Permissions. Fundraising and Mirror permission sets, such as Fundraising Staff, Salesforce Records Sync or Provider Requests, and Core's own extra permissions (Find and Export, Bulk Update, Bulk Delete, Erase People, Duplicate Review, Metadata Admin) are given on the page itself; see [Erase a person](erase-a-person.md) for who should have Erase People. Creating the user is the **Create a User in Setup** link on the page itself | Permission Sets (click the set, then Manage Assignments) | No |
+| Access | Assign a module permission set this page does not list under Extra Permissions. Fundraising permission sets, such as Fundraising Staff or Salesforce Records Sync, and Core's own extra permissions (Find and Export, Bulk Update, Bulk Delete, Erase People, Duplicate Review, Metadata Admin) are given on the page itself; see [Erase a person](erase-a-person.md) for who should have Erase People. Creating the user is the **Create a User in Setup** link on the page itself | Permission Sets (click the set, then Manage Assignments) | No |
 
 If the check cannot be read (for example, your Salesforce did not answer), the note shows the
 instruction without Not done yet.
@@ -563,8 +563,7 @@ form at the top of that page:
 | Fundraising, Campaign Sync | **Marketing User** ticked on the user of each person who creates appeals | Users | No |
 | Fundraising, Opportunity Mirror | Opportunity create and edit for fundraising staff, if each gift should get its Opportunity at once | Permission Sets (click the set, then Object Settings, Opportunities) | No |
 
-Fundraising Staff Access, Fundraising Admin and Fundraising Read Only, Mirror's Provider Requests, and Mirror for
-Fundraising's Salesforce Records Sync and Accounting Export, are given on the **Access** page, under Extra Permissions, so they need
+Fundraising Staff Access, Fundraising Admin and Fundraising Read Only, and Fundraising's Salesforce Records Sync and Accounting Export, are given on the **Access** page, under Extra Permissions, so they need
 no note. Accounting Export has no Setup note.
 
 ## Common Mistakes

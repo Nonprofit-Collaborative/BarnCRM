@@ -102,7 +102,6 @@ or empty lists: see [Troubleshooting](troubleshooting.md#a-person-with-a-barncrm
 | Volunteers Admin, Volunteers Coordinator, Volunteers Staff, Volunteers Read Only | User permissions: Run Reports, View Reports in Public Folders, View Dashboards in Public Folders. |
 | Accounting Export (with Fundraising) | Accounts and Contacts: Read. |
 | Inbound Gifts (with Fundraising) | Accounts and Contacts: Read. Read on the contact field Email. |
-| Contact Point Sync Admin (with Contact Point Sync) | Contacts: Read. |
 | Portal Builder Integration (with Portal Builder) | User permissions: API Enabled, Apex REST Services. |
 
 Every other BarnCRM permission set needs no standard access. Tasks, files, Opportunities,
@@ -233,8 +232,7 @@ A module's sets are listed after them, only where that module is installed:
 | Fundraising Admin | Fundraising | Configure giving and fix mistakes: funds, appeals, gifts, refunds and write-offs, including deleting a record entered by accident. Every BarnCRM Admin gets it automatically. |
 | Fundraising Staff Access | Fundraising | Enter gifts, record refunds, and set up funds and appeals, without deleting anything. Run reports and view dashboards. The Fundraising Staff role already includes it. |
 | Fundraising Read Only | Fundraising | See gifts, funds, appeals and receipts without changing them. Run reports and view dashboards. |
-| Provider Requests | Mirror | See the Provider Requests tab: the Cases sent to a service provider, with the provider's request number, status and resolution (read only). See [Cases Sent to a Service Provider](mirror-case-requests.md). |
-| Salesforce Records Sync | Fundraising | Open the Campaign Sync, Opportunity Mirror and Gift Transaction Mirror pages and edit the IDs they keep. Creating Campaigns, Opportunities or Gift Transactions also needs that object's access in Setup (and, for Campaigns, the Marketing User box on the person's user). It does not include the Provider Requests tab: give Provider Requests for that. |
+| Salesforce Records Sync | Fundraising | Open the Campaign Sync, Opportunity Mirror and Gift Transaction Mirror pages and edit the IDs they keep. Creating Campaigns, Opportunities or Gift Transactions also needs that object's access in Setup (and, for Campaigns, the Marketing User box on the person's user). |
 | Accounting Export | Fundraising | Download gifts as a CSV file for your accounting system and mark them posted. Reads the gift fields the file shows, so it needs no other Fundraising set beside it. Which gifts appear still follows your org's sharing. |
 | Inbound Gifts | Fundraising | For an integration, flow or AI assistant user only: record gifts another system sends, through the Inbound Gift API or the Record Inbound Gift action. It needs nothing else from BarnCRM. |
 

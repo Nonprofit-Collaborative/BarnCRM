@@ -42,12 +42,9 @@ function logoUrl(name) {
 // tab's icon, so the icon here matches the tab. Others keep the apps icon.
 const FALLBACK_TABS = {
   Portal: 'Portal__c',
-  ContactPoints: 'Contact_Point_Sync',
   CorporateHub: 'Corporate_Hub',
   Payments: 'Payment__c',
-  LwcBuilder: 'LWC_Builder',
   Scholarships: 'Scholarships',
-  Territory: 'Territory_Management',
   Memberships: 'Membership_Term__c',
   Projects: 'Projects_Home',
   AddressVerification: 'Address_Verification_Setup',

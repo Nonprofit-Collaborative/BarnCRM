@@ -9,13 +9,7 @@
 @NamespaceAccessible
 public with sharing class PersonErasureExtensions {
 	/**
-	 * The module asked last: Contact Point Sync makes its one address copy after every other
-	 * module has changed its own records.
-	 */
-	private static final String LAST = 'ContactPoints';
-
-	/**
-	 * Every installed extension, in catalog order, then the archive, then Contact Point Sync.
+	 * Every installed extension, in catalog order, then the archive.
 	 * Throws `PersonErasure.ErasureException` when one is installed but unusable.
 	 */
 	@NamespaceAccessible
@@ -27,15 +21,11 @@ public with sharing class PersonErasureExtensions {
 			);
 		}
 		Map<String, Object> byModule = ModuleExtensions.byModule(PersonErasureExtension.class);
-		Object last = byModule.remove(LAST);
 		List<PersonErasureExtension> result = new List<PersonErasureExtension>();
 		for (Object extension : byModule.values()) {
 			result.add((PersonErasureExtension) extension);
 		}
 		result.add(new ArchiveErasureExtension());
-		if (last != null) {
-			result.add((PersonErasureExtension) last);
-		}
 		return result;
 	}
 }

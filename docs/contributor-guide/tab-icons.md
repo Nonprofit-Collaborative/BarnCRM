@@ -74,7 +74,6 @@ Rules:
 | giving | Stewardship_Plan__c | Custom43: Jewel |
 | giving | Stewardship_Plans | Custom4: Hexagon |
 | giving | Tribute__c | Custom5: Leaf |
-| contactpoints | Contact_Point_Sync | Custom59: Can |
 | forms | Form_Submission__c | Custom51: Apple |
 | forms | Form__c | Custom28: Cellphone |
 | forms | Forms_Home | Custom27: Laptop |
@@ -101,12 +100,10 @@ Rules:
 | addressverification | Address_Verification_Setup | Custom73: HighwaySign |
 | connector | Super_Connector | Custom76: Keys |
 | payments | Payments_Setup | Custom70: Handsaw |
-| lwcbuilder | LWC_Builder | Custom34: Insect |
 | scholarships | Award__c | Custom80: Motorcycle |
 | scholarships | Award_Application__c | Custom70: Handsaw |
 | scholarships | Award_Program__c | Custom48: Trophy |
 | scholarships | Scholarships | Custom34: Insect |
-| territory | Territory_Management | Custom34: Insect |
 | projects | Project__c | Custom62: Chalkboard |
 | projects | Projects_Home | Custom64: Compass |
 | projects | Time_Entry__c | Custom95: Stopwatch |

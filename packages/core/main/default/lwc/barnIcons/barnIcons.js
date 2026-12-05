@@ -85,8 +85,6 @@ const ICONS = Object.freeze({
   Forms_Home: 'custom:custom27',
   // Logic Models
   Logic_Model__c: 'custom:custom62',
-  // Contact Point Sync
-  Contact_Point_Sync: 'custom:custom59',
   // Portal Builder
   Portal_Access__c: 'custom:custom77',
   Portal__c: 'custom:custom47',
@@ -105,15 +103,11 @@ const ICONS = Object.freeze({
   Payment_Event__c: 'custom:custom95',
   Payment__c: 'custom:custom40',
   Payments_Setup: 'custom:custom70',
-  // LWC Builder
-  LWC_Builder: 'custom:custom34',
   // Scholarships and Outbound Grants
   Award__c: 'custom:custom80',
   Award_Application__c: 'custom:custom70',
   Award_Program__c: 'custom:custom48',
   Scholarships: 'custom:custom34',
-  // Territory Management
-  Territory_Management: 'custom:custom34',
   // Address Verification
   Address_Verification_Setup: 'custom:custom73',
   // BarnCRM Connector
@@ -143,8 +137,6 @@ const ICONS = Object.freeze({
   Project_Resource__c: 'custom:custom47',
   Projects_Staffing: 'custom:custom84',
   Request_Connection__c: 'custom:custom68',
-  // Mirror
-  Provider_Request__c: 'custom:custom68',
   // Fundraising: accounting export and the gift mirrors
   Accounting_Export: 'custom:custom16',
   Campaign_Sync: 'custom:custom35',

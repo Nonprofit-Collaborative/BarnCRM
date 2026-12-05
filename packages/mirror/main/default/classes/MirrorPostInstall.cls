@@ -1,9 +1,7 @@
 /**
  * What BarnCRM Mirror does for itself at install and at every upgrade: add the module to Core's
- * setup marker. Mirror registers no automation switch since the gift mirrors moved to BarnCRM
- * Fundraising (`GivingPostInstall` creates their switches), and it saves no
- * setting: Send Cases to a service provider ships off as its Setting Definition default. The hourly Case check is scheduled by the nightly run's step once that setting is on,
- * never at install, so an org that does not send Cases keeps no scheduled job for it.
+ * setup marker. Mirror registers no automation switch and saves no setting (the gift
+ * mirrors' switches are BarnCRM Fundraising's, made by `GivingPostInstall`).
  *
  * The step is `runSetup`, which is also what Finish Setup runs for a module copied into an org by
  * hand (FS1, `ModuleSetups`). It never throws.

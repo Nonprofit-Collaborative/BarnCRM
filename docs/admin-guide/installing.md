@@ -36,7 +36,6 @@ stop mattering once BarnCRM is on AppExchange.
 | Logic Models | 58,027 | 106 | 5 |
 | Grants | 116,136 | 100 | 7 |
 | Mirror (needs Core only) | 31,483 | 1 | 2 |
-| Contact Point Sync | 43,980 | 2 | 2 |
 | **Every package** | **4,324,007** | **4,122** | **89** |
 | **Org limit** | 6,000,000 (can be raised) | 5,000 | 200 Enterprise, 2,000 Unlimited, 400 Developer |
 
