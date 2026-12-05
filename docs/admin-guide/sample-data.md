@@ -113,13 +113,13 @@ Salesforce gave for refusing its delete: "Sample data removal kept some Programs
 records, each with the reason Salesforce gave for refusing the delete: Programs (Food pantry:
 ...). Fix what the reason names (most often a record of your own that points at the sample
 record), then remove sample data again." The same Warning covers any module whose sample set
-ships as a data file (Programs, Logic Models, Grants and Events).
+ships as a data file (Programs, Logic Model Builder, Grants and Events).
 
-### With Logic Models Installed
+### With Logic Model Builder Installed
 
-With the **Logic Models** package installed, the same action also loads, after Programs, a
+With the **Logic Model Builder** package installed, the same action also loads, after Programs, a
 logic model for each of the Programs sample programs. It needs those programs: with Programs not
-installed, nothing is loaded for Logic Models, so the sample never takes the organization's own
+installed, nothing is loaded for Logic Model Builder, so the sample never takes the organization's own
 model.
 
 | Records | How many | What is in them |

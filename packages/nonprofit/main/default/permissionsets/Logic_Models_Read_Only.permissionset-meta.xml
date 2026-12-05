@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
   <hasActivationRequired>false</hasActivationRequired>
-  <label>Logic Models Read Only</label>
+  <label>Logic Model Builder Read Only</label>
   <description>Looks at logic models, indicators and results without changing them.</description>
   <classAccesses>
     <apexClass>LogicModelBuilderController</apexClass>

@@ -262,7 +262,7 @@ what is recorded without the controls. The panel lists up to 200 people.
 You can also enter a delivery by hand on the **Service Deliveries** tab, for example for a person
 who is not enrolled. The list views are **All Service Deliveries** and **This Week**.
 
-**Record Service** is the shorter way: an action at the top of a person's page in the Programs
+**Log a Service** is the shorter way: an action at the top of a person's page in the Programs
 app (**Programs Contact Record Page**; on **Programs Account Record Page** it shows only on a
 person, not on a household or an organization) and of every enrollment. It asks for one
 **Person** (filled in from the page, so no Contact or Account to choose between), the
@@ -271,7 +271,7 @@ rules. From an enrollment it offers that program's services and links the delive
 enrollment. Programs Staff and Admin can save; Read Only users are told they cannot. On your own
 record pages, add it from Lightning App Builder (dynamic actions on the highlights panel).
 
-The same form is also the **Record Service** tab (in the App Launcher; Programs Staff and Admin
+The same form is also the **Log a Service** tab (in the App Launcher; Programs Staff and Admin
 see it). Opened with `c__personId` in the address it starts on that person and, after **Save**
 or **Cancel**, returns to their page; opened on its own it starts empty and clears itself after
 each save.
@@ -282,7 +282,7 @@ In the **BarnCRM Console** app a person opens on Core's page, which shows no pro
 **Programs at a Glance** card to that page's glance area (the record glance seam):
 **Open Enrollments** (enrollments the person has that are not completed or withdrawn) and
 **Last Service** (the latest service they attended), with **Enroll** (a new enrollment with the
-person filled in) for someone who may create enrollments and **Record Service** (the tab above,
+person filled in) for someone who may create enrollments and **Log a Service** (the tab above,
 on that person) for someone who may record services. Households and organizations get no card,
 and nor does anyone who cannot read enrollments. There is nothing to set up: the card shows
 while Programs is installed.
@@ -368,7 +368,7 @@ A goal has:
 | **Assigned To** | The staff member responsible for it |
 | **Last Reviewed**, **Next Review** | When it was last reviewed with the person, and when it is next due |
 | **Closed Date** | Filled in with today when the goal is Achieved or Not Achieved, emptied if it reopens |
-| **Outcome** | With Logic Models installed: the outcome the goal works toward (below) |
+| **Outcome** | With Logic Model Builder installed: the outcome the goal works toward (below) |
 
 A step has a name, a **Status** (Not Started, In Progress or Done), **Assigned To**, a **Target
 Date** and a **Completed Date**, filled in when it is Done.
@@ -392,10 +392,10 @@ plans too. Programs Staff add and change goals and steps but never delete them (
 Achieved instead); Programs Admins also delete; Read Only users see plans and change nothing.
 Deleting an enrollment deletes its goals and steps.
 
-**Linking a goal to an outcome (Logic Models).** Where the [Logic Models](logic-models.md)
+**Linking a goal to an outcome (Logic Model Builder).** Where the [Logic Model Builder](logic-models.md)
 module is installed, Edit Goal also offers **Outcome**: the outcomes of the logic model for the
 enrollment's program, then those of your organization's model. This says which change in your
-logic model the goal contributes to. Programs does not need Logic Models: without it the choice
+logic model the goal contributes to. Programs does not need Logic Model Builder: without it the choice
 is not shown. If the outcome is later deleted from the logic model, the goal says so; edit it to
 choose another.
 

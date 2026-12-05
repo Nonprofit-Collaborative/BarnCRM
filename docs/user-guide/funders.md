@@ -131,7 +131,7 @@ choose another.
 
 ## To Link a Requirement to the Outcome It Reports On
 
-Only when your organization uses Logic Models.
+Only when your organization uses Logic Model Builder.
 
 1. On the grant's page, find the **Logic Model Outcomes** card. It lists the grant's requirements.
 2. For a requirement, choose the outcome or output it reports on, shown as "Logic model: Outcome".
@@ -150,7 +150,7 @@ says so; choose another.
 
 You should see: `Report downloaded.`, and a file named like `Funder_Report-2026-11-02.html` in
 your downloads. Open it in your browser to read it, print it, or save it as a PDF from the print
-dialog. It holds the grant's details, its requirements table and, with Logic Models, the results
+dialog. It holds the grant's details, its requirements table and, with Logic Model Builder, the results
 of each linked outcome. Nothing is saved in BarnCRM. If the card says there is no active
 template, ask your admin to add one on the **Funder Report Templates** tab.
 

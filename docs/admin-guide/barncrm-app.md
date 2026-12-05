@@ -7,7 +7,7 @@ Five serve every organization, nonprofit or for-profit; four are for nonprofits.
 
 | App | Group | For | Pages |
 |---|---|---|---|
-| **BarnCRM Console** | Universal | Everyone with a BarnCRM role | Home, Contacts, Households, Organizations, Accounts, Addresses, Relationships, Affiliations, Household Members, Data Manager, then the everyday pages of modules with no app of their own (Forms, Form Submissions, Logic Models, Payments, Advanced Reporting) and of Scholarships and Outbound Grants |
+| **BarnCRM Console** | Universal | Everyone with a BarnCRM role | Home, Contacts, Households, Organizations, Accounts, Addresses, Relationships, Affiliations, Household Members, Data Manager, then the everyday pages of modules with no app of their own (Forms, Form Submissions, Logic Model Builder, Payments, Advanced Reporting) and of Scholarships and Outbound Grants |
 | **BarnCRM Admin Console** | Universal | The BarnCRM Admin role only | BarnCRM Settings, Data Manager, Duplicate Matching, Automation, every installed module's admin pages (among them Forms Home and Forms, Portal Builder Home, Portals and Portal Accesses, and Super Connector), Run Log, Error Log |
 | **BarnCRM Members and Partners** | Universal | Governance Hub and Memberships role holders | Governance Hub Home, Library Documents, Compliance Obligations, Agreements, Boards and Committees, Board Meetings, Processing Activities, Data Subject Requests, Data Breaches, Memberships Home, Memberships, Membership Levels, Reports, Dashboards |
 | **BarnCRM Events** | Universal | Event Management role holders | Events Home, Event Calendar, Events, Event Speakers, Venues, Reports |
@@ -48,7 +48,7 @@ header is the welcome. Sections further down a page are cards. Module pages open
 header, among them **Rollup Builder**, **Accounting Periods**, **Opportunity Mirror** and **Gift
 Transaction Mirror**.
 
-Module tabs follow the same rule: every Fundraising, Volunteers, Programs, Logic Models and Rollup
+Module tabs follow the same rule: every Fundraising, Volunteers, Programs, Logic Model Builder and Rollup
 Builder tab has its own icon, never one shared with another BarnCRM tab (for
 example a stack of cash for **Gifts**, a trophy for **Donor Levels**, a chalkboard for **Logic
 Models**, a sailboat for **Programs**).
@@ -140,7 +140,7 @@ from the module catalog, not from the app's own file:
 | Governance Hub (Core) | **BarnCRM Members and Partners**: Governance Hub Home, Library Documents, Compliance Obligations, Agreements, Boards and Committees, Board Meetings, Processing Activities, Data Subject Requests, Data Breaches | |
 | Project Management | (its own app) | **BarnCRM Admin Console**: Project Rates, Project Invoices |
 | Scholarships and Outbound Grants | **BarnCRM Grants** and **BarnCRM Console**: Scholarships Home, Award Programs, Award Applications, Awards | |
-| Logic Models, Payments, Advanced Reporting | **BarnCRM Console** | **BarnCRM Admin Console**: their setup pages |
+| Logic Model Builder, Payments, Advanced Reporting | **BarnCRM Console** | **BarnCRM Admin Console**: their setup pages |
 
 Deployed from source, a module's pages go before an app's **Reports**, **Dashboards** and
 **Error Log** tabs, or at the end of BarnCRM Console, so Error Log stays last in BarnCRM Admin
@@ -228,7 +228,7 @@ apps apart: **BarnCRM Console** shows Patch's face on a sage circle, **BarnCRM A
 shows Patch standing in a round badge, and each module app shows Patch with its prop (a heart
 for **BarnCRM Fundraising**, a safety vest for **BarnCRM Volunteers**, a cap and clipboard for
 **BarnCRM Programs**, a monocle for **BarnCRM Grants**, a party hat for **BarnCRM Events**, a hard
-hat for **BarnCRM Projects** and a Member sash for **BarnCRM Members and Partners**). Logic Models
+hat for **BarnCRM Projects** and a Member sash for **BarnCRM Members and Partners**). Logic Model Builder
 and Forms have no app; Patch with building blocks or with a pencil and tool belt marks their
 tiles under **Modules** on the BarnCRM home page. Every app is a console app: instead of
 replacing the page each time you click, it keeps the records you are working on open side by

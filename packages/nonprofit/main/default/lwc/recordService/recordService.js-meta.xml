@@ -6,7 +6,7 @@
     enrollment (modules-14).
   </description>
   <isExposed>true</isExposed>
-  <masterLabel>Record Service</masterLabel>
+  <masterLabel>Log a Service</masterLabel>
   <targets>
     <target>lightning__RecordAction</target>
     <target>lightning__Tab</target>

@@ -172,7 +172,7 @@ whose name or last name holds the marker. The things a test can leave behind:
 | Funders | The grant and the funder organization `<marker> Foundation` |
 | Memberships | The level, both terms |
 | Scholarships, Portal Builder | The award program or portal, named with the marker |
-| Logic Models | The part named with the marker on the org's logic model (and the model, when the test made it) |
+| Logic Model Builder | The part named with the marker on the org's logic model (and the model, when the test made it) |
 | Projects | The project, its phases and tasks |
 | Governance Hub | The policy document |
 | Rollup Builder | The rollup (named with the marker); the test household's Employees value |

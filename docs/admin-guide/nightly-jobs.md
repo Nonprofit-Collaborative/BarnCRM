@@ -35,7 +35,7 @@ without a switch runs whenever its module is on):
 | 2:45 | Thank-You emails | Fundraising | Thank-Yous page (off until switched on) |
 | 3:00 | Volunteer schedules | Volunteers | No switch |
 | 3:15 | Pledge reminders | Fundraising | Pledge Reminders page (off until switched on) |
-| 3:40 | Indicator results | Logic Models | No switch |
+| 3:40 | Indicator results | Logic Model Builder | No switch |
 | 3:50 | Address verification | Address Verification | **Nightly Jobs** panel (on unless switched off; runs only while a provider is connected and the Nightly Limit is above 0) |
 | 6:00 | Grant reminders | Grants | No switch |
 | 7:00 | Volunteer shift reminders | Volunteers | No switch |
@@ -52,7 +52,7 @@ full recalculation** setting says otherwise) and over what changed on the other 
 The donor levels pass writes a donor only when its level or scores changed.
 
 Modules add their own jobs to the same run when they are installed (Rollup Builder, Fundraising,
-Volunteers, Logic Models, Grants, Connector). The Nightly Jobs panel lists every job your org has.
+Volunteers, Logic Model Builder, Grants, Connector). The Nightly Jobs panel lists every job your org has.
 
 ## Where to Find It
 

@@ -37,7 +37,7 @@ year's application from it.
 
 - Grants is offered in the **Nonprofit Edition** only (see [Editions](editions.md)).
 - It needs only BarnCRM Core installed first.
-- It does not need the Programs, Fundraising or Logic Models modules. With Programs installed, a grant
+- It does not need the Programs, Fundraising or Logic Model Builder modules. With Programs installed, a grant
   can name a program; with Fundraising installed, it can name the Giving fund its money is booked to,
   and Grants Home reads Fundraising's totals.
 
@@ -108,7 +108,7 @@ A grant's page groups its panels into tabs, on a phone too:
 |---|---|
 | Overview | The grant's details, and the Program and Fund cards (each only with its module). |
 | Money | The Award Schedule card, the Grant Payments list (Due Date, Amount, Status, Received Date; soonest due first) and the Restricted Fund Entries list (Type, Amount, Entry Date, Description; newest first). |
-| Reporting | The Grant Requirements list (Type, Due Date, Status, Assigned To; soonest due first), the Logic Model Outcomes card (with Logic Models) and the Funder Report card. |
+| Reporting | The Grant Requirements list (Type, Due Date, Status, Assigned To; soonest due first), the Logic Model Outcomes card (with Logic Model Builder) and the Funder Report card. |
 | Writing | The Answer Library card. |
 | Related | Every related list, including any your organization adds. |
 
@@ -170,7 +170,7 @@ says the program cannot be found and you can choose another.
 
 ### Outcomes a Requirement Reports On
 
-With the Logic Models module installed as well, the grant's page has a **Logic Model Outcomes**
+With the Logic Model Builder module installed as well, the grant's page has a **Logic Model Outcomes**
 card. It lists the grant's requirements; for each one you can choose the outcome or output from
 your logic models that it reports on (a deliverable such as "200 students tutored", or the final
 narrative report on "Students read at grade level"), and click **Save**. Under each linked
@@ -179,12 +179,12 @@ the grant's award period (every period when the grant has no award period yet), 
 glance what you will report.
 
 Any requirement type can name an outcome; Deliverable and Narrative Report are the usual ones. The
-requirement stores the outcome's record ID in **Logic Model Outcome**, so Grants and Logic Models
-never need each other: without Logic Models the card is not shown, and if the outcome
+requirement stores the outcome's record ID in **Logic Model Outcome**, so Grants and Logic Model Builder
+never need each other: without Logic Model Builder the card is not shown, and if the outcome
 is later deleted the card says it cannot be found. The automation **Requirement: outcome is an
 outcome** always runs and refuses anything in that field that is not one. Choosing an
 outcome needs edit access to requirements (Grants Staff or Admin) and read access to Logic
-Models; the outcomes and results shown follow each person's own Logic Models access.
+Models; the outcomes and results shown follow each person's own Logic Model Builder access.
 
 ## The Grant Pipeline Tab
 
@@ -324,7 +324,7 @@ has a Grants set. Topics are typed, not a picklist, so there is nothing to set u
 
 Each grant's page has a **Funder Report** card: choose a template and click **Download
 Printable** to get the report as an HTML file, filled in with the grant, its requirements and,
-with Logic Models installed, the results of the outcomes its requirements report on. Open the file
+with Logic Model Builder installed, the results of the outcomes its requirements report on. Open the file
 in a browser to print it or save it as a PDF, or in a word processor to edit it before you send
 it. Nothing is saved in BarnCRM.
 
@@ -349,7 +349,7 @@ open the **Funder Report Templates** tab (Grants Admin only):
 | `{ProgramName}` | The program it pays for (Programs installed) |
 | `{AssistanceListingNumber}`, `{AwardNumber}`, `{FederalAgency}` | The government award fields |
 | `{RequirementTable}` | A table of the grant's requirements: name, type, due date, status and submitted date |
-| `{OutcomeResults}` | Each outcome a requirement reports on, with its indicators' targets and results for the award period (Logic Models installed; empty otherwise) |
+| `{OutcomeResults}` | Each outcome a requirement reports on, with its indicators' targets and results for the award period (Logic Model Builder installed; empty otherwise) |
 
 Every value is written as text, so a grant name with `<` or `&` cannot break the HTML. A token
 with no value becomes empty, and anything else in braces stays as you typed it. An upgrade never

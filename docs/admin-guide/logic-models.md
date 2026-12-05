@@ -1,8 +1,8 @@
-# Logic Models
+# Logic Model Builder
 
 ## What It Does
 
-The BarnCRM Logic Models module lets your organization build its **logic model** in BarnCRM: what
+The BarnCRM Logic Model Builder module lets your organization build its **logic model** in BarnCRM: what
 you put in (**inputs**), what you do (**activities**), what that produces (**outputs**), what
 changes for the people you serve (**outcomes**, short, intermediate and long term) and the
 **impact** you work toward. Arrows link each part to the next, each with the **assumption** that
@@ -10,7 +10,7 @@ explains why one leads to the other. On every output and outcome you add **indic
 know it happened, with a unit, a baseline, and a target and a result for each period.
 
 You can build one logic model for the whole organization and, if you like, one for each program.
-Logic Models works on its own: you do not need the Programs module, and nothing here is about
+Logic Model Builder works on its own: you do not need the Programs module, and nothing here is about
 program records until you choose a program for a model.
 
 Each indicator's results are typed in by hand, loaded from a spreadsheet with BarnCRM Import, or
@@ -22,7 +22,7 @@ and downloads as a spreadsheet or a page to print for a funder.
 
 ### Before You Install
 
-- Logic Models is offered in the **Nonprofit Edition** only (see [Editions](editions.md)).
+- Logic Model Builder is offered in the **Nonprofit Edition** only (see [Editions](editions.md)).
 - It needs BarnCRM Core and nothing else. With the Programs module installed, a model can be
   chosen for one program; without it, every model is the organization's.
 
@@ -34,36 +34,36 @@ finishes, BarnCRM does four things on its own:
 1. Creates the switch row for the module's automation on the **Automation** page.
 2. Adds the **Indicator Results** template to **Import** (see [Where Results Come
    From](#where-results-come-from)).
-3. Gives you, the person who installed it, the **Logic Models Admin** permission set.
-4. Gives everyone who already has a BarnCRM role their Logic Models permission set (see below).
+3. Gives you, the person who installed it, the **Logic Model Builder Admin** permission set.
+4. Gives everyone who already has a BarnCRM role their Logic Model Builder permission set (see below).
 
-Logic Models also has one nightly job, **Indicator Results** (3:40 AM), which works out computed
+Logic Model Builder also has one nightly job, **Indicator Results** (3:40 AM), which works out computed
 indicators. It is a step of [BarnCRM Nightly Jobs](nightly-jobs.md), the one nightly run, and has
 no switch of its own. If **Health Check** says the nightly run is not scheduled, its **Schedule
 all nightly jobs** fix schedules it.
 
 Then open the **Logic Models** tab, which joins the BarnCRM apps (and is in the App Launcher).
-Logic Models has no app of its own. A logic model opens on its builder page in every app, as the object's default
+Logic Model Builder has no app of its own. A logic model opens on its builder page in every app, as the object's default
 record page.
 
-Logic Models has no org-wide settings yet: each logic model is set up on its own record.
-BarnCRM Settings has a **Logic Models** section with one row, **Open Logic Models**, which opens
-the Logic Models tab. That row is also how BarnCRM knows Logic Models is installed.
+Logic Model Builder has no org-wide settings yet: each logic model is set up on its own record.
+BarnCRM Settings has a **Logic Models** section with one row, **Open Logic Model Builder**, which opens
+the Logic Models tab. That row is also how BarnCRM knows Logic Model Builder is installed.
 
 ### Roles and Permission Sets
 
-You never assign the Logic Models permission sets by hand. Give people their BarnCRM role on the
+You never assign the Logic Model Builder permission sets by hand. Give people their BarnCRM role on the
 [Access](access.md) page as usual, and the module gives each role its set:
 
-| BarnCRM role | Logic Models set they get | What they can do |
+| BarnCRM role | Logic Model Builder set they get | What they can do |
 |---|---|---|
-| Admin (anyone holding BarnCRM Admin) | Logic Models Admin | Everything, including deleting a whole logic model and choosing where an indicator's results come from |
-| Team Member, Fundraising Staff (Fundraising) | Logic Models Staff | Create logic models and build them: add, change and remove parts, arrows, evidence, indicators and periods; never deletes a whole model |
-| Read Only | Logic Models Read Only | Look at logic models, evidence, indicators and results |
+| Admin (anyone holding BarnCRM Admin) | Logic Model Builder Admin | Everything, including deleting a whole logic model and choosing where an indicator's results come from |
+| Team Member, Fundraising Staff (Fundraising) | Logic Model Builder Staff | Create logic models and build them: add, change and remove parts, arrows, evidence, indicators and periods; never deletes a whole model |
+| Read Only | Logic Model Builder Read Only | Look at logic models, evidence, indicators and results |
 
 The sets are given at install, when you give a role on the Access page (within a minute), when
 you turn the module back on, and every hour with BarnCRM's access check, for roles given in
-Setup. The module only ever gives a set; if someone leaves a role, remove their Logic Models set
+Setup. The module only ever gives a set; if someone leaves a role, remove their Logic Model Builder set
 in Setup under **Users**, **Permission Set Assignments**.
 
 ## Building a Logic Model
@@ -221,7 +221,7 @@ Models Admin or Staff user changes the list; Read Only users see it.
 
 ## Where Results Come From
 
-Each indicator shows its **Source** under its name. There are three, and only a Logic Models
+Each indicator shows its **Source** under its name. There are three, and only a Logic Model Builder
 Admin can change one: click **Source** under the indicator.
 
 | Source | Where its results come from | Who fills in the result |
@@ -299,7 +299,7 @@ to open the saved query and read its object and fields. The count itself include
 record in the organization, including records the person who presses **Refresh Results** cannot
 see (for example participants hidden by the participant privacy preset), so the result is the
 organization's figure rather than one person's share. Only numbers are written, never names or
-details, and only a Logic Models Admin can choose what is counted.
+details, and only a Logic Model Builder Admin can choose what is counted.
 
 **Changing the query.** The indicator uses the saved query as it is when the results are worked
 out, so editing the query in Find changes the next results, and deleting it stops them (the

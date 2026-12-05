@@ -39,13 +39,13 @@ BarnCRM Payments, BarnCRM Memberships,
 BarnCRM Project Management, BarnCRM Advanced Reporting,
 BarnCRM Migration (the Migration Assistant) and
 BarnCRM Org Optimizer. The Nonprofit Edition lists all 18: those 12 plus BarnCRM Fundraising, BarnCRM Volunteers,
-BarnCRM Programs, BarnCRM Logic Models, BarnCRM Grants and BarnCRM Scholarships and Outbound
+BarnCRM Programs, BarnCRM Logic Model Builder, BarnCRM Grants and BarnCRM Scholarships and Outbound
 Grants. Those six are the areas of one package, **BarnCRM Nonprofit**: installing it installs
 all six, and each area is still turned on and off on its own row. A module that is installed is
 always listed, whatever the edition. BarnCRM Forms and BarnCRM Portal Builder are likewise the
 two areas of one package, **BarnCRM Forms and Portals**. See [Editions](editions.md).
 
-The modules that only the Nonprofit Edition offers (Fundraising, Volunteers, Programs, Logic Models,
+The modules that only the Nonprofit Edition offers (Fundraising, Volunteers, Programs, Logic Model Builder,
 Grants and Scholarships and Outbound Grants; the module catalog decides, not a fixed list) are grouped in their own section at the
 bottom of the list, titled **Nonprofit Modules**. Core and the modules both editions offer come
 first. The section has a **Show Nonprofit Modules** checkbox, ticked by default. Clear it and

@@ -184,7 +184,7 @@ modules your edition offers (see [Editions](editions.md)), plus any module alrea
   release.)
 
 The modules include BarnCRM Rollup Builder (both editions), and BarnCRM
-Fundraising, BarnCRM Volunteers, BarnCRM Programs, BarnCRM Logic Models, BarnCRM Grants and
+Fundraising, BarnCRM Volunteers, BarnCRM Programs, BarnCRM Logic Model Builder, BarnCRM Grants and
 BarnCRM Scholarships and Outbound Grants (Nonprofit Edition, all six installed together as the
 BarnCRM Nonprofit package). The
 Standard Edition lists no Nonprofit Edition module that is not installed. BarnCRM Rollup
@@ -202,7 +202,7 @@ Start with the sample data loaded. Steps 1 to 6 are Maria. Step 7 is David.
    header. The sections are listed in groups: **Organization** (General, Organization),
    **People** (People and Households, Addresses, Forms, Portals), **Data** (Import,
    Duplicate Matching, Rollups, Org Optimizer, Advanced Reporting), **Fundraising** (Fundraising, Receipts, Grants),
-   **Programs** (Programs, Logic Models, Volunteers, Events) and
+   **Programs** (Programs, Logic Model Builder, Volunteers, Events) and
    **System** (Modules, Access, Automation, Integrations, Health, Error Log). A section a
    module adds that is not in these groups is listed under **More**, before System, so Error
    Log is always last. On a phone or other narrow screen the list is replaced by a

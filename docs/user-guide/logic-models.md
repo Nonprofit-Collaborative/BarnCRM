@@ -1,4 +1,4 @@
-# Logic Models
+# Logic Model Builder
 
 This page covers building a logic model in BarnCRM: the parts of your program from what you put
 in to the change you hope for, the arrows between them, and the indicators that measure your
@@ -8,7 +8,7 @@ outputs and outcomes, with a target and a result for each period.
 Models** in the App Launcher). Team Members
 and Fundraising Staff build models and can delete parts, but not a whole model. Admins can also delete
 a whole model. Read Only users can look but change nothing. If you need more access, ask your
-admin (see the [Logic Models admin guide](../admin-guide/logic-models.md#roles-and-permission-sets)).
+admin (see the [Logic Model Builder admin guide](../admin-guide/logic-models.md#roles-and-permission-sets)).
 
 Your organization has one logic model for the whole organization, and at most one for each
 program.
@@ -164,5 +164,5 @@ and every outcome is measured.
 
 ## Related Pages
 
-- [Logic Models admin guide](../admin-guide/logic-models.md): turning the module on and giving
+- [Logic Model Builder admin guide](../admin-guide/logic-models.md): turning the module on and giving
   access.

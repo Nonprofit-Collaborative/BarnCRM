@@ -3,7 +3,7 @@
   <actionSubtype>ScreenAction</actionSubtype>
   <description>Records a service delivered to this person, with one Person picker.</description>
   <height>420</height>
-  <label>Record Service</label>
+  <label>Log a Service</label>
   <lightningWebComponent>recordService</lightningWebComponent>
   <optionsCreateFeedItem>false</optionsCreateFeedItem>
   <type>LightningWebComponent</type>

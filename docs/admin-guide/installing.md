@@ -33,7 +33,7 @@ stop mattering once BarnCRM is on AppExchange.
 | Nonprofit: Fundraising (with its gift mirrors and Nonprofit Cloud kits) | 935,586 | 699 | 27 |
 | Nonprofit: Volunteers | 202,668 | 151 | 11 |
 | Nonprofit: Programs | 181,195 | 203 | 12 |
-| Nonprofit: Logic Models | 58,027 | 106 | 5 |
+| Nonprofit: Logic Model Builder | 58,027 | 106 | 5 |
 | Nonprofit: Grants | 116,136 | 100 | 7 |
 | **Every package** | **4,324,007** | **4,122** | **89** |
 | **Org limit** | 6,000,000 (can be raised) | 5,000 | 200 Enterprise, 2,000 Unlimited, 400 Developer |

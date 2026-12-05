@@ -1,6 +1,6 @@
 {
   "Admin": {
-    "label": "Logic Models Admin",
+    "label": "Logic Model Builder Admin",
     "description": ["Builds and manages logic models, indicators and results, including deleting a whole", "logic model."],
     "add": {
       "fieldPermissions": {
@@ -18,5 +18,5 @@
       }
     }
   },
-  "Read_Only": {"label": "Logic Models Read Only", "description": "Looks at logic models, indicators and results without changing them.", "readOnly": true}
+  "Read_Only": {"label": "Logic Model Builder Read Only", "description": "Looks at logic models, indicators and results without changing them.", "readOnly": true}
 }

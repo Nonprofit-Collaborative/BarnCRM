@@ -50,7 +50,7 @@ Every BarnCRM module is in Beta right now: a **Beta** badge beside a module's na
 
 - [Programs, services and enrollments](programs.md): creating programs and services, enrolling people and moving them through the stages, taking attendance, counting drop-in visitors without names, recording referrals, screening for eligibility, keeping a participant's service plan, and putting people in cohorts with scheduled sessions and attendance.
 
-### Logic Models (Nonprofit Edition)
+### Logic Model Builder (Nonprofit Edition)
 
 - [Logic models](logic-models.md): building a logic model with arrows and assumptions, and measuring outputs and outcomes with indicators, targets and results, filled in by hand, from a spreadsheet or worked out from your records, and comparing periods in a report for funders.
 

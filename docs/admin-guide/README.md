@@ -234,11 +234,11 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 |---|---|---|
 | Programs: install, roles, programs, services, enrollments, the Program Roster panel; service plans and goals, cohorts, sessions and mass enrollment, service counts without names, referrals, eligibility screening rules | [programs.md](programs.md) | BarnCRM Nonprofit |
 
-### Logic Models
+### Logic Model Builder
 
 | Feature | Page | Package |
 |---|---|---|
-| Logic Models: install, roles, the Logic Model Builder, arrows and assumptions, indicators with baselines, targets and results by period, results typed in, imported or computed from a saved query, the Logic Model Report | [logic-models.md](logic-models.md) | BarnCRM Nonprofit |
+| Logic Model Builder: install, roles, the Logic Model Builder, arrows and assumptions, indicators with baselines, targets and results by period, results typed in, imported or computed from a saved query, the Logic Model Report | [logic-models.md](logic-models.md) | BarnCRM Nonprofit |
 
 ### Grants
 

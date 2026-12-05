@@ -140,7 +140,7 @@ These scripts cover what a person has to judge. Missing labels, button icons wit
 
 ## T-A11Y-09: Household and Gift Pages and Staff Quick Actions on the Salesforce Mobile App
 
-**Purpose:** Confirm household and gift record pages are readable and editable on a phone, and that the quick actions staff use in the field (Enter a Gift, Log Hours, Record Service, Event Check-In) fit and save there.
+**Purpose:** Confirm household and gift record pages are readable and editable on a phone, and that the quick actions staff use in the field (Enter a Gift, Log Hours, Log a Service, Event Check-In) fit and save there.
 **Prerequisites:** staff user with Fundraising Staff Access, signed in to the Salesforce mobile app on a phone (or a device simulator, and say so in your results); sample data loaded. For steps 6 to 9, the Volunteers, Programs and Events modules installed and the user holding their Staff sets; skip a step whose module is not installed and say so.
 
 | Step | Action | Expected result |
@@ -151,7 +151,7 @@ These scripts cover what a person has to judge. Missing labels, button icons wit
 | 4 | Edit **Payment Reference**, type `A11Y1`, save. | The value saves and shows on the page. |
 | 5 | Open a person from the household and tap **Enter a Gift**. Enter `10`, **Payment Method** `Cash`, tap **Save and New**, then close the window. | The form opens full width with the person chosen as donor; every field and both buttons show without sideways scrolling and buttons wrap rather than overlap. The gift saves and the form keeps **Cash** for the next gift. |
 | 6 | On a person signed up for a shift today, tap **Log Hours** and **Save**. | The form fits the screen with the person, job and shift filled in; the on-screen keyboard does not hide **Save**. "Hours logged." and the form closes. |
-| 7 | On an enrollment, tap **Record Service**, pick a service and **Save**. | The form fits the screen with the person and program filled in; date and number fields open the phone's own pickers. The service saves. |
+| 7 | On an enrollment, tap **Log a Service**, pick a service and **Save**. | The form fits the screen with the person and program filled in; date and number fields open the phone's own pickers. The service saves. |
 | 8 | Open a published event's **Check-In** tab, search for a registrant and tap **Check In**, then **Undo Check-In**. | The search box, the count line and each row's button fit without sideways scrolling; each button is at least a fingertip wide. The count goes up, then back down. |
 | 9 | Record device, OS and app version as your organization's device checklist asks. | Results recorded per [Record results](before-you-test.md#record-results). |
 

@@ -3,7 +3,7 @@
   <cacheControl>Private</cacheControl>
   <contentType>application/json</contentType>
   <description>
-    Logic Models sample data, loaded by Core's SampleDataFile after
+    Logic Model Builder sample data, loaded by Core's SampleDataFile after
     Programs. Format: data/sample/README.md.
   </description>
 </StaticResource>

@@ -11,7 +11,7 @@ Reporting, Address Verification and the Migration Assistant).
 | Edition | For | What BarnCRM shows |
 |---|---|---|
 | **Standard Edition** | Any Salesforce org: businesses, clubs, associations, any organization | The core suite and the modules every edition offers: BarnCRM Rollup Builder, BarnCRM Forms, BarnCRM Event Management, BarnCRM Portal Builder and the other modules both editions offer. No nonprofit modules are listed or offered anywhere. |
-| **Nonprofit Edition** | Nonprofits, or any organization that wants the nonprofit tools | The core suite, BarnCRM Rollup Builder, BarnCRM Forms, BarnCRM Event Management, BarnCRM Portal Builder, the other modules both editions offer, and the nonprofit modules: BarnCRM Fundraising, BarnCRM Volunteers, BarnCRM Programs, BarnCRM Logic Models, BarnCRM Grants and BarnCRM Scholarships and Outbound Grants, installed together as one package, BarnCRM Nonprofit. |
+| **Nonprofit Edition** | Nonprofits, or any organization that wants the nonprofit tools | The core suite, BarnCRM Rollup Builder, BarnCRM Forms, BarnCRM Event Management, BarnCRM Portal Builder, the other modules both editions offer, and the nonprofit modules: BarnCRM Fundraising, BarnCRM Volunteers, BarnCRM Programs, BarnCRM Logic Model Builder, BarnCRM Grants and BarnCRM Scholarships and Outbound Grants, installed together as one package, BarnCRM Nonprofit. |
 
 The edition decides what BarnCRM shows and offers. It never installs, removes or changes
 anything: every module is a separate package that you install yourself through Salesforce's

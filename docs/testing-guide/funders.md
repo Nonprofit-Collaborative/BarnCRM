@@ -1,6 +1,6 @@
 # Grants
 
-Scripts for the funder pipeline, reporting requirements with reminders, award schedules, restricted funds, the Grant Calendar, government award fields, the answer library, links to Logic Models outcomes, funder report templates, the board dashboard, the Grant Finder, application checklists, grant documents, budget versus awarded and renewals. Setup detail: [Grants](../admin-guide/funders.md).
+Scripts for the funder pipeline, reporting requirements with reminders, award schedules, restricted funds, the Grant Calendar, government award fields, the answer library, links to logic model outcomes, funder report templates, the board dashboard, the Grant Finder, application checklists, grant documents, budget versus awarded and renewals. Setup detail: [Grants](../admin-guide/funders.md).
 
 Before you start: an org from [Before you test](before-you-test.md), with Core, Rollup Builder
 and Grants deployed. Programs and Fundraising are optional; T-FUN-04 needs Programs and T-FUN-10
@@ -251,8 +251,8 @@ permission set from the role. Have one organization, `Lakeside Foundation`, with
 
 ## T-FUN-14: Requirements Linked to Logic Model Outcomes
 
-**Purpose:** confirm the optional link from a requirement to a Logic Models outcome.
-**Prerequisites:** Logic Models deployed (steps 1 to 6) and an org without it (step 7); admin and staff with Logic Models access; a logic model "Reading" with an outcome "Students read at home" carrying an indicator "Students reading daily" (unit students) with periods 2024 (target 30, result 20) and 2026 (target 30, result 25), and an activity "Tutoring"; an awarded grant `Youth Grant` with award period 1 January to 31 December 2026 and a requirement `Final report`.
+**Purpose:** confirm the optional link from a requirement to a logic model outcome.
+**Prerequisites:** Logic Model Builder deployed (steps 1 to 6) and an org without it (step 7); admin and staff with Logic Model Builder access; a logic model "Reading" with an outcome "Students read at home" carrying an indicator "Students reading daily" (unit students) with periods 2024 (target 30, result 20) and 2026 (target 30, result 25), and an activity "Tutoring"; an awarded grant `Youth Grant` with award period 1 January to 31 December 2026 and a requirement `Final report`.
 
 | Step | Action | Expected result |
 |---|---|---|
@@ -262,7 +262,7 @@ permission set from the role. Have one organization, `Lakeside Foundation`, with
 | 4 | Open `Final report`. | **Logic Model Outcome** holds an 18-character record ID. |
 | 5 | Edit `Final report` and type `abc` into **Logic Model Outcome**; **Save**. | Refused: `Choose an outcome or output from a logic model in the Logic Model Outcomes card on the grant's page. This is not one.` |
 | 6 | As the admin, delete the outcome in the Logic Model Builder, then reopen `Youth Grant`. | The card says `The outcome this requirement named cannot be found. Choose another.` |
-| 7 | In an org without Logic Models, open a grant. | There is no **Logic Model Outcomes** card. |
+| 7 | In an org without Logic Model Builder, open a grant. | There is no **Logic Model Outcomes** card. |
 
 **Cleanup:** none.
 

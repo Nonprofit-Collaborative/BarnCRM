@@ -1,14 +1,14 @@
-# Logic Models
+# Logic Model Builder
 
 Scripts for the Logic Model Builder, indicators, indicator sources, the
 Logic Model Report, reporting periods and computed indicator starters. Setup
 detail:
-[Logic Models](../admin-guide/logic-models.md).
+[Logic Model Builder](../admin-guide/logic-models.md).
 
-Before you start: an org from [Before you test](before-you-test.md), with Core and Logic Models
-deployed. Programs is optional; T-LM-04 and T-LM-14 need it. Logic Models works on the platform-only shape.
+Before you start: an org from [Before you test](before-you-test.md), with Core and Logic Model Builder
+deployed. Programs is optional; T-LM-04 and T-LM-14 need it. Logic Model Builder works on the platform-only shape.
 Give the testers their roles on the **Access** page: admin (Admin role), staff (Program Staff
-role) and read-only (Read Only role). Each gets its Logic Models permission set from the role.
+role) and read-only (Read Only role). Each gets its Logic Model Builder permission set from the role.
 
 ## T-LM-01: Build a Model Part by Part
 
@@ -18,7 +18,7 @@ role) and read-only (Read Only role). Each gets its Logic Models permission set 
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open the **BarnCRM Console** app, **Logic Models** tab, **New**. (There is no BarnCRM Logic Models app: type `Logic` in the App Launcher and only the **Logic Models** item shows.) Name `Reading Program Model`, save. | The record page shows the **Builder** tab (the **Logic Model Builder** panel), a **Details** tab and the related lists in the sidebar. **For** shows `The whole organization`. Seven columns run left to right with a chevron between each; each heading has a `0` count and says `Nothing here yet.` |
+| 1 | Open the **BarnCRM Console** app, **Logic Models** tab, **New**. (There is no BarnCRM Logic Model Builder app: type `Logic` in the App Launcher and only the **Logic Models** item shows.) Name `Reading Program Model`, save. | The record page shows the **Builder** tab (the **Logic Model Builder** panel), a **Details** tab and the related lists in the sidebar. **For** shows `The whole organization`. Seven columns run left to right with a chevron between each; each heading has a `0` count and says `Nothing here yet.` |
 | 2 | Click **Add to Inputs**, type `Two tutors`, **Save**. | `Two tutors` is under **Inputs**. |
 | 3 | Add `Weekly sessions` to **Activities**, `Sessions held` to **Outputs**, `Reads at home` to **Short Term Outcomes**, `Reads at grade level` to **Impact**. Add `Books` to **Inputs**. | Each part is in its column; `Books` is under `Two tutors`. |
 | 4 | Click `Books`, then **Move Up**. | `Books` is above `Two tutors`. **Move Up** is disabled. |
@@ -191,7 +191,7 @@ periods `2026 Q2` (1 April to 30 June 2026, target 30, result 25), `2026 Q3`, `2
 | 3 | Open **Find**. | A private saved query `Services Delivered: Tutoring` on Service Deliveries, filtered to Tutoring and leaving out both absence values, with no date filter. |
 | 4 | Back on the indicator, click **Source**. | **Template** shows **Saved Query** with the new query picked. |
 | 5 | Choose **Approved Volunteer Hours** and look at **Volunteer Job**. | **All** is first; **Save** is enabled without a choice. Cancel. |
-| 6 | In an org with Core and Logic Models only, open **Source**, choose **Computed**. | No **Template** box: only the saved query form. |
+| 6 | In an org with Core and Logic Model Builder only, open **Source**, choose **Computed**. | No **Template** box: only the saved query form. |
 
 **Cleanup:** Delete the indicator and the saved query.
 
@@ -230,10 +230,10 @@ periods `2026 Q2` (1 April to 30 June 2026, target 30, result 25), `2026 Q3`, `2
 
 **Cleanup:** Add the arrow back if later scripts need it.
 
-## T-LM-14: Logic Models Sample Data
+## T-LM-14: Logic Model Builder Sample Data
 
 **Purpose:** confirm the sample load adds a worked logic model for each Programs sample program and the removal takes them away, leaving your own model.
-**Prerequisites:** an org with Core, Programs and Logic Models deployed and no sample data loaded; the admin user; the organization model `Reading Program Model` from T-LM-01, or any model of your own.
+**Prerequisites:** an org with Core, Programs and Logic Model Builder deployed and no sample data loaded; the admin user; the organization model `Reading Program Model` from T-LM-01, or any model of your own.
 **Smoke:** no
 
 | Step | Action | Expected result |
@@ -247,4 +247,4 @@ periods `2026 Q2` (1 April to 30 June 2026, target 30, result 25), `2026 Q3`, `2
 | 7 | Open **Food pantry logic model**. | **For** shows **Food pantry**. **Things to Look At** lists one reminder: `Fewer county households face food insecurity` has no indicator. |
 | 8 | Select **Remove Sample Data** and wait. | Both sample models are gone with their parts; your own model and its parts are unchanged. |
 
-Note: without Programs, or with its sample programs removed before the load, nothing is loaded for Logic Models.
+Note: without Programs, or with its sample programs removed before the load, nothing is loaded for Logic Model Builder.
