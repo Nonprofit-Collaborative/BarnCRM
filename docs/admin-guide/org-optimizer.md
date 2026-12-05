@@ -1,19 +1,20 @@
 # Org Optimizer
 
-**Package:** BarnCRM Org Optimizer (optional, both editions)
+**Package:** BarnCRM Admin and Data Management (optional, both editions)
 
 ## 1. What It Does
 
 **Org Optimizer** is one page that answers "what in my org needs attention?" It brings
 together the record checks (**Data
-Quality**), Field Use, and Health Check. (Duplicate review has its own tab,
+Quality**), Field Use, and a link to Health Check. (Duplicate review has its own tab,
 **Duplicate Matching**; see [Duplicates](duplicates.md).) Each one
 is a section of the page, and nothing in a section runs until you open it, so the page itself
 opens quickly however large your database is.
 
-Org Optimizer is the one home of **Health Check** and **Errors**. **BarnCRM Settings**,
-**Health** and **Error Log** hold only their settings (the digest and how long entries are
-kept), with **Open Health Check** and **Open the Error Log** links that open those sections here.
+Org Optimizer is the one home of **Errors**. **BarnCRM Settings**, **Error Log** holds only
+its settings (the digest and how long entries are kept), with an **Open the Error Log** link
+that opens that section here. **Health Check** lives on Core's **Org Checkup** tab (see
+[Health Check](health-check.md)); its tile and list item here open that tab.
 
 The sections are listed down the left, each with its icon, the same way **BarnCRM Settings**
 lists its sections. On a phone or a narrow window the list becomes a **Show** box at the top
@@ -27,7 +28,7 @@ the section, so a screen reader reads its name and you can Tab straight into it.
 | **Field Use** | How often each field of a kind of record is filled in, by record type, with saved counts for trends. See [Field Use](field-utilization.md). | Administrators |
 | **Data Dictionary** | Every field you can see on the kinds of record you choose, with type, length, required, unique, picklist values, help text and formula, and optionally a fill rate, as a table and a CSV download. See [Data Dictionary](data-dictionary.md). | Administrators |
 | **AI-Readiness Export** | One zip for an AI tool you choose: a plain-language README, a schema.json of your kinds of record, fields and relationships, the data dictionary, data quality notes and, if you want, record files with sensitive fields left out or masked. BarnCRM calls no AI service. See [AI-Readiness Export](ai-readiness-export.md). | Administrators |
-| **Health Check** | Whether BarnCRM is set up the way it should be, with a fix for some findings. Runs only when you ask: opening it shows the last full run (when it ran and its counts, with **Run Again**), or **Run Health Check** when it has never run. See [Health Check](health-check.md). | Everyone who can open the page; only someone with **Manage BarnCRM Settings** can run a fix |
+| **Health Check** | Opens Core's **Org Checkup** tab: whether BarnCRM is set up the way it should be, with a fix for some findings. See [Health Check](health-check.md). | Everyone who can open the page; only someone with **Manage BarnCRM Settings** can run a fix |
 | **Errors** | How many Error Log entries nobody has read, the most recent ones, **Mark Acknowledged**, and a link to the full Error Log. See [Error Log](error-log.md). | Administrators |
 | **Storage and Limits** | How much of your org's data and file storage, daily API requests, background jobs and single emails are used, each as a bar with a **Near Limit** badge at 80% or more, and how many records BarnCRM keeps for imports, undo, errors, and saved field counts, at about 2 KB a record. Read only. For a holder of **BarnCRM Bulk Delete**, **Archive Records** opens Find ready to [archive](archive-by-query.md) old records to a file and free storage. For a holder of **BarnCRM Admin**, **View Archived Records** opens Data Manager's [Archived Records](archive-rules.md#6-archived-records-looking-records-up) panel. | Administrators |
 | **Unused Setup** | Setup nobody seems to use: active users who have not logged in for 90 days, permission sets nobody is assigned, reports not run for 365 days, email templates never used, flows left inactive, scheduled jobs owned by inactive users, objects near their custom field limit, and record types no record uses. Each line gives a count, up to five names and **Open in Setup**. Read only: you decide what to remove, in Setup. See section 5. | Administrators |
@@ -45,18 +46,17 @@ already known:
 | Tile | Badge |
 |---|---|
 | **Errors** | **{n} New** when Error Log entries are unread, **All Clear** when none are. Read as the page opens (one small count). |
-| **Health Check** | The last full run: **Needs Fixing: {n}**, **Worth Knowing: {n}**, **All Clear**, or **Not Run Yet**, the same words the report uses for its findings. The **Health Check** section shows the same run with its date. Updated when you come back to **Overview** after a run. |
+| **Health Check** | The last full run: **Needs Fixing: {n}**, **Worth Knowing: {n}**, **All Clear**, or **Not Run Yet**, the same words the report uses for its findings. Choosing the tile opens the **Org Checkup** tab, which shows the same run with its date. |
 | **Data Quality** | **{n} Need Attention** (checks that found records) or **All Clear**, once you have opened the section. |
 | **Storage and Limits** | **Data Storage {n}%** once you have opened the section, in warning colors from 80%. |
 
 **Opening a section from a link.** A link can open the page straight at a section by adding
 `c__section=` and the section's name to the page address, for example
-`/lightning/n/Data_Hygiene?c__section=healthCheck` (once BarnCRM has a namespace, the key and
+`/lightning/n/Data_Hygiene?c__section=errors` (once BarnCRM has a namespace, the key and
 the tab carry its prefix instead of `c__`). The names are `overview`, `quality`,
-`fieldUtilization`, `dataDictionary`, `aiExport`, `healthCheck`, `errors`, `storage`, `setup`
-and `accessExplorer`. A name you cannot use, or one the page does not know,
-leaves the page on **Overview**. Opening **Health Check** this way shows the last run; it does
-not start a new one.
+`fieldUtilization`, `dataDictionary`, `aiExport`, `errors`, `storage`, `setup` and
+`accessExplorer`. A name you cannot use, or one the page does not know, leaves the page on
+**Overview**.
 
 **About This Tool**, under the page header, explains the page. It is open on your first visit
 and closed after that; open it again whenever you like. Your choice is kept in your browser
@@ -64,20 +64,21 @@ only.
 
 ## 2. Where It Comes From
 
-Org Optimizer and Health Check are the optional **BarnCRM Org Optimizer** package, offered in
-both editions and needing Core only (see [Installing](installing.md) and
-[Module Manager](module-manager.md)). Installing it turns them on; there is no separate switch.
+Org Optimizer is part of the optional **BarnCRM Admin and Data Management** package, offered
+in both editions and needing Core only (see [Installing](installing.md) and
+[Module Manager](module-manager.md)). Installing it turns it on; there is no separate switch.
 Without it there is no **Org Optimizer** tab, Data Manager has no **Org Optimizer** card, and
-**BarnCRM Settings** shows no **Open Health Check** or **Open the Error Log** link. Everything
-else works as before: the Error Log, Field History and the nightly jobs are Core's.
+**BarnCRM Settings** shows no **Open the Error Log** link. Everything else works as before:
+Health Check (the **Org Checkup** tab), the Error Log, Field History and the nightly jobs are
+Core's.
 
 1. Open the **BarnCRM Admin Console** app and choose the **Org Optimizer** tab. **Data Manager** also opens it
    from its **Org Optimizer** card.
 2. The package gives the tab by role, through two permission sets you never assign by hand:
    BarnCRM Admin holders get **Org Optimizer Admin**, with every section (the person who
    installs the package gets it too); BarnCRM Staff, Read Only, Find and Export, Bulk Update
-   and Bulk Delete holders get **Org Optimizer**, the tab with **Overview** and **Health
-   Check** to read, and **Data Quality** when they also have **Find and Export Records**.
+   and Bulk Delete holders get **Org Optimizer**, the tab with **Overview** and the **Health
+   Check** link, and **Data Quality** when they also have **Find and Export Records**.
 
 Duplicates are not a section here: they are on the **Duplicate Matching** tab, which
 the **Duplicate Matching** section of **BarnCRM Settings** opens.
@@ -92,22 +93,22 @@ Start from the sample data (see [Sample data](sample-data.md)).
    No Household** says **0** on fresh sample data, with an **All Clear** badge.
 3. Choose **Field Use**. In **Kind of record** choose **Account**, and watch the table
    fill. Sort by **Filled** to see the fields nobody uses.
-4. Choose **Health Check** and press **Run Health Check** (or **Run Again**, if it has run
-   before: the section first shows that run). The findings appear, most serious first, each
-   with what to do.
+4. Choose **Health Check**: the **Org Checkup** tab opens. Press **Run Health Check** (or
+   **Run Again**, if it has run before: the page first shows that run). The findings appear,
+   most serious first, each with what to do. Go back to the **Org Optimizer** tab.
 5. Choose **Storage and Limits**. **Data Storage (MB)** shows how much of your allowance is
    used, and **What BarnCRM Stores** lists the sample data's import and error records.
 6. Choose **Unused Setup**. In a fresh org most lines say **0**; any with a count list the
    first five names, and **Open in Setup** takes you to the page where you can remove them.
 7. Go back to **Data Quality** and press **Recount**: the counts are fresh each time you ask.
-8. Choose **Overview**. The **Data Quality**, **Health Check** and **Storage and Limits** tiles
-   now carry badges for what you just looked at.
+8. Choose **Overview**. The **Data Quality** and **Storage and Limits** tiles now carry badges
+   for what you just looked at, and the **Health Check** tile shows your run the next time
+   the page opens.
 
 ## 4. Why Sections Load Only When Opened
 
-Some checks read every person or every household, and Health Check reads your org's setup.
-On a large database that takes seconds. Opening the page runs none of it: each section runs
-the first time you open it, and Health Check runs only when you press its button. Switching
+Some checks read every person or every household. On a large database that takes seconds.
+Opening the page runs none of it: each section runs the first time you open it. Switching
 back to a section you already opened shows what it found, and each section has its own
 **Recount**, **Count Again** or **Run** button for fresh numbers.
 
@@ -173,8 +174,8 @@ what it covers and leaves the rest to Setup. Open **Setup**, **Flows**, **Apex C
 - **Seeing only two sections.** The others are for administrators. Ask whoever set up your
   org for the **BarnCRM Admin** role on the **Access** page.
 - **Expecting Health Check to run as the page opens.** It runs when you press **Run Health
-  Check** (or **Run Again**) in its section. **Open Health Check** in **BarnCRM Settings >
-  Health** brings you here.
+  Check** (or **Run Again**) on the **Org Checkup** tab. **Open Health Check** in **BarnCRM
+  Settings > Health** brings you there.
 - **Removing something Unused Setup lists without checking it.** A report nobody runs may be
   on a dashboard, and an inactive flow may be kept as a draft. Open it in Setup first.
 

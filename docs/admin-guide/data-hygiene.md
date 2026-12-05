@@ -1,6 +1,6 @@
 # Data Quality
 
-**Package:** BarnCRM Org Optimizer (optional)
+**Package:** BarnCRM Admin and Data Management (optional)
 
 ## 1. What It Does
 

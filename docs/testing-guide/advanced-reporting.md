@@ -1,8 +1,8 @@
 # Advanced Reporting
 
-Scripts for the optional BarnCRM Advanced Reporting module: the dashboards by module installed,
-their filters, charts and metric tiles, totals as the viewer, export and large widgets. Setup
-detail: [Advanced Reporting](../admin-guide/advanced-reporting.md).
+Scripts for Advanced Reporting, in the optional BarnCRM Admin and Data Management package: the
+dashboards by module installed, their filters, charts and metric tiles, totals as the viewer,
+export and large widgets. Setup detail: [Advanced Reporting](../admin-guide/advanced-reporting.md).
 
 Before you start: an org from [Before you test](before-you-test.md), with Core and Advanced
 Reporting deployed and the module turned on in BarnCRM Settings, **Modules**. Deploy Fundraising

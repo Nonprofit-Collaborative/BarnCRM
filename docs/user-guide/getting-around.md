@@ -37,9 +37,10 @@ Submissions**, and the Scholarships and Outbound Grants pages. If your admin cho
 the standard **Accounts** tab instead, you see **Accounts** in place of **Households** and
 **Organizations**: open its list view menu for **Households** or **Organizations** (or both
 kinds of tab, if your admin chose Both). **BarnCRM Admin Console**
-has **BarnCRM Settings**, **Data Manager**, **Duplicate Matching**, **Automation** and
-**Error Log**, plus **Org Optimizer** and **Sample Data** where your admin installed those
-optional packages, and each installed module's admin pages. You see only the tabs your access allows, so your menu may be shorter. **Find**,
+has **BarnCRM Settings**, **Data Manager**, **Duplicate Matching**, **Automation**,
+**Org Checkup**, **Run Log**, **Sample Data** and **Error Log**, plus **Org Optimizer** where
+your admin installed the optional Admin and Data Management package, and each installed
+module's admin pages. You see only the tabs your access allows, so your menu may be shorter. **Find**,
 **Super Importer** and **Super Transformer** are not in the navigation: open them from their
 cards on the **Data Manager** tab. A finished import's **See Every Row** link opens the list
 of its rows, which has no tab of its own in BarnCRM Admin Console. Every tab, including those Fundraising, Volunteers and Programs add,
@@ -154,8 +155,8 @@ until it resumes." It goes away by itself. Admins also see **Resume Automation**
 
 Admins also see the setup checklist and status tiles with a badge
 each (for example **All Clear**, **Not Run Yet** or **Overdue**). See
-[The BarnCRM Apps and Navigation](../admin-guide/barncrm-app.md). Health Check, with the optional
-Org Optimizer package, is on the **Org Optimizer** tab ([Health Check](../admin-guide/health-check.md)).
+[The BarnCRM Apps and Navigation](../admin-guide/barncrm-app.md). Health Check is on the
+**Org Checkup** tab ([Health Check](../admin-guide/health-check.md)).
 
 ## To Read In-App Tips
 

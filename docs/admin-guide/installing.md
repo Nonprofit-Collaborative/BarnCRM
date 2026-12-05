@@ -42,22 +42,16 @@ The Nonprofit rows are the areas of one package, BarnCRM Nonprofit, which instal
 Measured 2026-11-04; the Fundraising row 2026-11-14. The install pre-check below measures the release you are installing,
 against your org.
 
-**BarnCRM Migration** is optional and needs Core only: the Migration Assistant and the NPSP and
-Nonprofit Cloud household tools, about 56,500 characters of Apex (comments left out), 10 custom
-labels and no custom objects. Install it only while you are moving records in from another
-product in the same org, then uninstall it (see
-[Migration Assistant](migration-assistant.md#when-you-are-done)).
-
-**BarnCRM Org Optimizer** is optional and needs Core only: the Org Optimizer page and every
-section on it (Data Quality, Field Utilization, Access Explorer and the
-rest) and Health Check, about 215,000 characters of Apex (comments left out), 63 custom labels
-and no custom objects. Without it there is no Org Optimizer tab and no Health Check; the rest
-of BarnCRM works as before (see [Org Optimizer](org-optimizer.md#2-where-it-comes-from)).
-
-**BarnCRM Sample Data** is optional and needs Core only: the Sample Data tab and the sample
-records it loads, about 30,000 characters of Apex and no custom labels or objects. Install it
-in a sandbox, scratch org or demo org; a production org does not need it (see
-[Sample Data](sample-data.md)).
+**BarnCRM Admin and Data Management** is optional and needs Core only: the Org Optimizer page
+and every section on it (Data Quality, Field Utilization, Access Explorer and the rest), the
+Archive and Backup tab (Backup Sets, Archive Rules, Archived Records), the
+Advanced Duplicates tab (similar-name pairing, Auto-Merge, Merge Records), Advanced Reporting,
+Address Verification, and the Migration Assistant with the NPSP and Nonprofit Cloud household
+tools. It is about 385,000 characters of Apex (comments left out), 64 custom labels and two
+custom objects (the saved field use counts and the archive big object). Without it there is
+no Org Optimizer tab, no Archive and Backup tab, no Advanced Duplicates tab,
+no Advanced Reporting, no Address Verification and no Migration Assistant; the rest of BarnCRM
+works as before (see [Org Optimizer](org-optimizer.md#2-where-it-comes-from)).
 
 **More room for Apex code.** If the pre-check says your Apex code will not fit, install fewer
 modules, or ask Salesforce for a higher limit: open a case with Salesforce Support from the
@@ -120,10 +114,8 @@ stages and runs their setup steps:
 scripts/org/deploy-packages.sh myorg
 ```
 
-Add `--core-only` for Core alone. Without it the command also deploys BarnCRM Migration,
-BarnCRM Org Optimizer and BarnCRM Sample Data; uninstall BarnCRM Migration from Setup,
-**Installed Packages** when you have nothing to migrate, and BarnCRM Sample Data when you no
-longer need sample records.
+Add `--core-only` for Core alone. Without it the command also deploys BarnCRM Admin and Data
+Management.
 
 **In a production org**, validate first, then deploy what was validated. Production runs
 Apex tests on every deploy that carries code. By default those are all the tests in your org,
@@ -150,8 +142,7 @@ sf org assign permset --name BarnCRM_Admin --target-org myorg
 echo 'CorePostInstall.runAsSourceDeploy();' | sf apex run --target-org myorg
 ```
 
-Then, with BarnCRM Org Optimizer installed, open **Health Check** in **Org Optimizer**
-([Health Check](health-check.md)). Its **Settings**
+Then open **Health Check** on the **Org Checkup** tab ([Health Check](health-check.md)). Its **Settings**
 finding, **Setup never ran for**, names Core and every module whose setup steps have not run;
 choose **Finish Setup** there to run them for all of them at once. The same button is on each
 module's row in **BarnCRM Settings**, **Modules**

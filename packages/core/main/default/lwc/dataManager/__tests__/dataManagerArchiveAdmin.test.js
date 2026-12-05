@@ -5,7 +5,7 @@ import DataManager from 'c/dataManager';
 import orgOptimizerInstalled from '@salesforce/apex/DataManagerController.orgOptimizerInstalled';
 import getToolLinks from '@salesforce/apex/DataManagerController.getToolLinks';
 
-// Someone who is not a BarnCRM Admin, given BarnCRM Archive Admin and BarnCRM Bulk Delete.
+// Someone who is not a BarnCRM Admin, given a module's archive permission set and BarnCRM Bulk Delete.
 jest.mock('@salesforce/customPermission/Manage_BarnCRM_Settings', () => ({ default: false }), {
   virtual: true
 });
@@ -40,7 +40,7 @@ function tileNames(element) {
     .map((tile) => tile.name);
 }
 
-describe('c-data-manager for a BarnCRM Archive Admin', () => {
+describe('c-data-manager for an Archive Admin', () => {
   afterEach(() => {
     while (document.body.firstChild) {
       document.body.removeChild(document.body.firstChild);

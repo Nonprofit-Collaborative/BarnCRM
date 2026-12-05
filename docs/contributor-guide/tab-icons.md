@@ -14,9 +14,7 @@ Rules:
 | Package | Tab | Motif |
 |---|---|---|
 | core | Address__c | Custom78: Map |
-| core | Advanced_Duplicates | Custom6: Triangle |
 | core | Affiliation__c | Custom33: Desk |
-| core | Archive_And_Backup | Custom12: Circle |
 | core | Automation | Custom32: Factory |
 | core | BarnCRM_Home | Custom1: Heart |
 | core | BarnCRM_Settings | Custom67: Gears |
@@ -30,9 +28,11 @@ Rules:
 | core | Import | Custom18: Form |
 | core | Import_Row__c | Custom83: Pencil |
 | core | Merge_Journal__c | Custom36: Train |
+| core | Org_Checkup | Custom58: Caduceus |
 | core | Organizations | Custom24: Building |
 | core | Record_Inspector | Custom38: Camera |
 | core | Relationship__c | Custom37: Bridge |
+| core | Sample_Data | Custom6: Triangle |
 | events | Event_Speaker__c | Custom75: IPPhone |
 | events | Event__c | Custom89: Saxophone |
 | events | Events_Calendar | Custom66: Dice |
@@ -84,7 +84,7 @@ Rules:
 | portal | Portal__c | Custom47: Knight |
 | portal | Portal_Builder_Home | Custom68: Globe |
 | core | Agreement__c | Custom93: ShoppingCart |
-| core | Board__c | Custom58: Caduceus |
+| core | Board__c | Custom12: Circle |
 | core | Board_Meeting__c | Custom10: Moon |
 | core | Compliance_Obligation__c | Custom97: Thermometer |
 | core | Corporate_Hub | Custom72: Helicopter |
@@ -97,7 +97,7 @@ Rules:
 | memberships | Membership_Level__c | Custom48: Trophy |
 | memberships | Membership_Term__c | Custom45: Ticket |
 | memberships | Memberships_Home | Custom11: Star |
-| addressverification | Address_Verification_Setup | Custom73: HighwaySign |
+| admindata | Address_Verification_Setup | Custom73: HighwaySign |
 | connector | Super_Connector | Custom76: Keys |
 | payments | Payments_Setup | Custom70: Handsaw |
 | nonprofit | Award__c | Custom51: Apple |
@@ -108,10 +108,11 @@ Rules:
 | projects | Projects_Home | Custom64: Compass |
 | projects | Time_Entry__c | Custom95: Stopwatch |
 | projects | Project_Expense__c | Custom40: Creditcard |
-| reporting | Advanced_Reporting | Custom84: Presenter |
-| migration | Migration_Assistant | Custom98: Truck |
-| orgoptimizer | Data_Hygiene | Custom94: Stethoscope |
-| sampledata | Sample_Data | Custom13: Box |
+| admindata | Advanced_Duplicates | Custom26: Flag |
+| admindata | Archive_And_Backup | Custom13: Box |
+| admindata | Advanced_Reporting | Custom84: Presenter |
+| admindata | Migration_Assistant | Custom98: Truck |
+| admindata | Data_Hygiene | Custom94: Stethoscope |
 | nonprofit | Accounting_Export | Custom16: Bank |
 | nonprofit | Campaign_Sync | Custom35: Microphone |
 | nonprofit | Gift_Transaction_Mirror | Custom31: Car |
@@ -188,10 +189,10 @@ Every card with a `custom:*` icon is listed here. `scripts/ci/tests/test_core_na
 | nonprofit | recurringDonorHealth | custom:custom94 | Recurring_Donor_Health |
 | nonprofit | stewardshipPlans | custom:custom4 | Stewardship_Plans |
 | nonprofit | tributeNotification | custom:custom5 | Tribute__c |
-| core | hubBoardPanel | custom:custom58 | Board__c |
+| core | hubBoardPanel | custom:custom12 | Board__c |
 | core | hubMeetingPanel | custom:custom10 | Board_Meeting__c |
-| reporting | reportingHome | custom:custom84 | Advanced_Reporting |
-| migration | migrationHome | custom:custom98 | Migration_Assistant |
+| admindata | reportingHome | custom:custom84 | Advanced_Reporting |
+| admindata | migrationHome | custom:custom98 | Migration_Assistant |
 | forms | formBuilder | custom:custom28 | Form__c |
 | forms | formRunner | custom:custom28 | Form__c |
 | forms | formSubmission | custom:custom51 | Form_Submission__c |

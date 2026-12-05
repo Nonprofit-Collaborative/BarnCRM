@@ -12,6 +12,7 @@
  */
 public with sharing class HubController {
 	private static final String ERROR_CONTEXT = 'BarnCRM home';
+	private static final String ORG_CHECKUP_TAB = 'Org_Checkup';
 	/** A quick link target that opens an object's new record form (`Enrollment__c.new`). */
 	private static final String NEW_RECORD = '.new';
 
@@ -49,10 +50,7 @@ public with sharing class HubController {
 		public Datetime rollupsLastCalculated;
 		@AuraEnabled
 		public Boolean rollupsStale;
-		/**
-		 * The Org Optimizer tab, qualified, while that module is installed; the Health Check tile
-		 * shows only then. With it, the stored last run.
-		 */
+		/** The Org Checkup tab, qualified, which the Health Check tile opens; then the stored last run. */
 		@AuraEnabled
 		public String healthCheckTab;
 		/** When it last ran in full, or null when it never ran; then its counts by severity. */
@@ -333,22 +331,11 @@ public with sharing class HubController {
 		}
 	}
 
-	/**
-	 * The last Health Check result, while the Org Optimizer module that runs Health Check is
-	 * installed. Its tab comes from the module catalog and the result from the two
-	 * settings keys the module writes, so Core names nothing in the module.
-	 */
+	/** The last Health Check result, stored by the last full run, and the Org Checkup tab. */
 	private static void readHealthCheckLastRun(HomeModel model) {
 		try {
-			String moduleName = ModuleDetectionService.MODULE_ORG_OPTIMIZER;
-			String tab = ModuleDetectionService.isInstalled(moduleName)
-				? ModuleDetectionService.firstAdminTab(moduleName)
-				: null;
-			if (tab == null) {
-				return;
-			}
 			HealthCheckResult.Counts last = HealthCheckResult.read();
-			model.healthCheckTab = NamespaceUtil.qualify(tab);
+			model.healthCheckTab = NamespaceUtil.qualify(ORG_CHECKUP_TAB);
 			model.healthCheckRanAt = last.ranAt;
 			model.healthCheckErrors = last.errors;
 			model.healthCheckWarnings = last.warnings;

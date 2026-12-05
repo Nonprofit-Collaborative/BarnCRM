@@ -63,9 +63,9 @@ is the answer to that question. You start in **BarnCRM Console**.
 | People, households, organizations | **BarnCRM Console** |
 | Find, Import and Super Transformer | The **Data Manager** tab, in BarnCRM Console or BarnCRM Admin Console |
 | Setup checklist, What's new | The **Home** tab of **BarnCRM Console** |
-| Health Check | The **Org Optimizer** tab, with the optional BarnCRM Org Optimizer package |
+| Health Check | The **Org Checkup** tab in **BarnCRM Admin Console** |
 | BarnCRM Settings, Access, Module Manager, Features | **BarnCRM Settings** tab in **BarnCRM Admin Console** |
-| Org Optimizer, Duplicate Matching, Automation, Run Log, Error Log | **BarnCRM Admin Console** |
+| Org Optimizer, Duplicate Matching, Automation, Run Log, Sample Data, Error Log | **BarnCRM Admin Console** |
 | Run Log: merges, automation scans and deactivations, migrations, household adoptions, key replacements, statement and acknowledgment runs | The **Run Log** tab in **BarnCRM Admin Console** (all kinds) and in **BarnCRM Fundraising** (with the Receipt Runs and Acknowledgment Runs list views) |
 | Record Inspector | The **Inspect This Record** button at the top of the right column on Contact and Account pages (it has no tab in the apps) |
 | Rollup Builder (Rollup Builder module) | **BarnCRM Admin Console** |
@@ -202,7 +202,7 @@ person what they can act on:
 | **New Person** button (opens the standard new contact form; the household is made automatically) | People who can create contacts |
 | **New Household** button | People who can create and edit accounts (BarnCRM makes the household for them; nobody needs the Household record type) |
 | **Setup Checklist** (or the **Setup Complete** tile once it is finished) | Administrators |
-| **Health Check** (a summary of its last run, with **Open Health Check**) | Administrators, while BarnCRM Org Optimizer is installed |
+| **Health Check** (a summary of its last run, with **Open Health Check**) | Administrators |
 | **Errors to Review** | Administrators |
 | **Rollups Last Completed** | Administrators |
 | **Seasonal Addresses Last Swapped** | Administrators |
@@ -283,13 +283,12 @@ Admin role.
 5. Use **Next** and **Skip for Now**, or click any step's name, to move around. Skipping
    does not mark a step done: it moves the step out of the way and offers it to you again
    next time. The full walkthrough of every step is in [setup-assistant.md](setup-assistant.md).
-6. With the optional BarnCRM Org Optimizer package installed, the **Health Check** tile
-   shows a summary of its last full run: a badge (**Needs Fixing**, **Worth Knowing**, **All
-   Clear** or **Not Run Yet**, the same badge as Org Optimizer's), when it ran, and how many
+6. The **Health Check** tile shows a summary of its last full run: a badge (**Needs
+   Fixing**, **Worth Knowing**, **All Clear** or **Not Run Yet**), when it ran, and how many
    findings it had to fix, to be aware of and for your information. Click **Open Health
-   Check** to open the Health Check section of Org Optimizer, where you run it again and fix
-   what it found. Opening Home never runs Health Check, so the tile costs the page nothing.
-   Without the package there is no tile. The full guide is [health-check.md](health-check.md).
+   Check** to open the **Org Checkup** tab, where you run it again and fix what it found.
+   Opening Home never runs Health Check, so the tile costs the page nothing. The full guide
+   is [health-check.md](health-check.md).
 7. Look at the status tiles, each with an icon and a badge. **Errors to Review** shows the
    count of new errors, with **All Clear** when there are none. If it ever shows a number,
    click **Open the Error Log** and read the plain-language message on each row. The tile
@@ -348,8 +347,8 @@ you can move, remove, or add tiles in the Lightning App Builder without any code
 1. Open the home page, click the gear icon, then **Edit Page**.
 2. Drag a tile to another region, or select it and click the delete icon to remove it.
    The BarnCRM tiles are listed under **Custom** with names that start with
-   **BarnCRM Home**; **BarnCRM Home: Health Check** is the Health Check tile. With BarnCRM
-   Org Optimizer installed, the full **Health Check** panel is listed too: add it and tick
+   **BarnCRM Home**; **BarnCRM Home: Health Check** is the Health Check tile. The full
+   **Health Check** panel is listed too: add it and tick
    **Show the last result first** for the last run's summary with **Run Health Check** on
    the home page itself.
 3. To add something of your own, drag in a standard component: **List View** (for example

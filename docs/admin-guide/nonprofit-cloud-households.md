@@ -1,7 +1,7 @@
 # Households You Already Have in Nonprofit Cloud
 
 **Feature:** Nonprofit Cloud household guards; Household Model and conversion
-**Package:** Core (guards, Household Model); BarnCRM Migration (the conversion section and its undo); BarnCRM Nonprofit (the conversion's source, its Migration Assistant kit and the drift report)
+**Package:** Core (guards, Household Model); BarnCRM Admin and Data Management (the conversion section and its undo); BarnCRM Nonprofit (the conversion's source, its Migration Assistant kit and the drift report)
 
 This page applies only to an org with Salesforce Nonprofit Cloud. In any other org, BarnCRM
 shows nothing described here.
@@ -58,10 +58,10 @@ group disagree, so you can settle each one. It changes nothing for you.
 
 There is nothing to turn on. The guards and the Household Model field work in every org. The
 **Convert Nonprofit Cloud Households** section appears under **Households** on the **Migration
-Assistant** tab when the optional BarnCRM Migration package and BarnCRM Nonprofit are installed and
+Assistant** tab when the optional BarnCRM Admin and Data Management package and BarnCRM Nonprofit are installed and
 your org has Nonprofit Cloud's household objects, or when households were converted before (so
 an undo is never hidden). It is also the step of the **NPC Households** kit (see
-[Migration Assistant](migration-assistant.md)). Keep BarnCRM Migration installed for as long as
+[Migration Assistant](migration-assistant.md)). Keep BarnCRM Admin and Data Management installed for as long as
 you may want to undo a conversion.
 
 Before you convert:
@@ -79,7 +79,7 @@ Before you convert:
 
 There is nothing to do in Salesforce Setup.
 
-Health Check's **What We Found in Your Org** card (the **Org Optimizer** tab, **Health Check**) says how many
+Health Check's **What We Found in Your Org** card (the **Org Checkup** tab) says how many
 Nonprofit Cloud households BarnCRM found, as information. If it cannot count them, it says that
 instead, and BarnCRM assumes they are there and stays out of their way.
 
@@ -106,7 +106,7 @@ a Nonprofit Cloud household: naming, greetings, addresses and memberships work a
 Maria has installed BarnCRM into an org that has been running Nonprofit Cloud for two years.
 Her colleagues have grouped 1,240 families there.
 
-1. Maria installs BarnCRM Migration, opens the **BarnCRM Admin Console** app and clicks the
+1. Maria installs BarnCRM Admin and Data Management, opens the **BarnCRM Admin Console** app and clicks the
    **Migration Assistant** tab. Household membership is already set to membership records.
 2. Two families should stay in Nonprofit Cloud for now. She opens each account and sets
    **Household Model** to **Nonprofit Cloud**.
@@ -118,7 +118,7 @@ Her colleagues have grouped 1,240 families there.
 5. When it finishes, **Last conversion** shows 1,238 converted. She opens the Lee household:
    it is a BarnCRM household with Sam Lee as its primary member and greetings filled in, and
    Household Model reads Converted.
-6. She opens the **Org Optimizer** tab, **Health Check**, runs it, and sees no **Household Model Disagrees With Nonprofit Cloud** warning.
+6. She opens the **Org Checkup** tab, runs Health Check, and sees no **Household Model Disagrees With Nonprofit Cloud** warning.
 7. On the same tab she starts the **NPC Households** kit, marks its step done and ticks the
    retire checklist.
 

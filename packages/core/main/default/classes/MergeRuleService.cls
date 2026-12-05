@@ -47,6 +47,7 @@ public with sharing class MergeRuleService {
 	};
 
 	public static final String KEEP_MASTER = 'Keep master';
+	@NamespaceAccessible
 	public static final String NOT_BLANK = 'Not blank';
 	public static final String MOST_RECENT = 'Most recent';
 	public static final String OLDEST = 'Oldest record';
@@ -111,11 +112,13 @@ public with sharing class MergeRuleService {
 	 * The person fields a merge may change for the running user: readable, editable, stored
 	 * (not formula or auto number), and not the household, owner or record type.
 	 */
+	@NamespaceAccessible
 	public static List<String> mergeableFields() {
 		return mergeableFields(Contact.SObjectType);
 	}
 
 	/** The same, for any object Generic Record Merge offers. */
+	@NamespaceAccessible
 	public static List<String> mergeableFields(Schema.SObjectType type) {
 		List<String> names = new List<String>();
 		for (Schema.SObjectField token : type.getDescribe().fields.getMap().values()) {
@@ -139,6 +142,7 @@ public with sharing class MergeRuleService {
 	 * the survivor's, mapped to that value. Both records must carry the fields, `CreatedDate`
 	 * and `LastModifiedDate`.
 	 */
+	@NamespaceAccessible
 	public static Map<String, Object> winningValues(SObject master, SObject other, List<String> fields) {
 		return winningValues(master, other, fields, '');
 	}
@@ -147,6 +151,7 @@ public with sharing class MergeRuleService {
 	 * The same, reading the rules a scope names: empty for people, `object__c.` (lower case,
 	 * no namespace prefix) for a Generic Record Merge object, whose rows are `Object.Field`.
 	 */
+	@NamespaceAccessible
 	public static Map<String, Object> winningValues(SObject master, SObject other, List<String> fields, String scope) {
 		Map<String, String> rules = rulesByField();
 		String fallback = defaultRule();
@@ -250,6 +255,7 @@ public with sharing class MergeRuleService {
 	}
 
 	/** An API name without this package's namespace prefix, as merge rule rows name it. */
+	@NamespaceAccessible
 	public static String bare(String name) {
 		String prefix = NamespaceUtil.prefix();
 		return prefix != '' && name.startsWithIgnoreCase(prefix) ? name.substring(prefix.length()) : name;

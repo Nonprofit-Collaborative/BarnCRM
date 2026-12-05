@@ -5,7 +5,7 @@ Assistant. Setup detail: [Migration Assistant](../admin-guide/migration-assistan
 [Integrations](../admin-guide/integrations.md).
 
 Before you start: an org from [Before you test](before-you-test.md) with Core, BarnCRM Rollup
-Builder and BarnCRM Migration deployed. T-MIG-02 to T-MIG-05 need DLRS installed (free, from the AppExchange listing
+Builder and BarnCRM Admin and Data Management deployed. T-MIG-02 to T-MIG-05 need DLRS installed (free, from the AppExchange listing
 "Declarative Lookup Rollup Summaries Tool") with the **Test child count** rollup of
 [T-RB-33](rollup-builder.md#t-rb-33-turning-on-a-rollup-that-dlrs-also-fills-asks-first-and-the-answer-is-recorded)
 active and its BarnCRM copy not yet made. T-MIG-06 needs an org with NPSP.
@@ -168,7 +168,7 @@ active and its BarnCRM copy not yet made. T-MIG-06 needs an org with NPSP.
 | 4 | Open Lee Household. | Record type Household, Household Model **Converted**, name unchanged, Custom Name checked, greetings filled. Household members: Sam (primary, Head, start 2020-01-01) and Kim (Child). Bo is not a member. |
 | 5 | Open Lee Household's Party Relationship Group and account contact relations. | Unchanged: same rows, same values, same last modified dates. |
 | 6 | Run step 1 again. | "Every Nonprofit Cloud household you can see is already a BarnCRM household or marked to stay in Nonprofit Cloud." |
-| 7 | Open the **Org Optimizer** tab, **Health Check**, and run it. | No **Household Model Disagrees With Nonprofit Cloud** warning. Then set Cho Household's Household Model to **Automatic** and refresh: the warning names Cho Household. Set it back to **Converted**. |
+| 7 | Open the **Org Checkup** tab and run Health Check. | No **Household Model Disagrees With Nonprofit Cloud** warning. Then set Cho Household's Household Model to **Automatic** and refresh: the warning names Cho Household. Set it back to **Converted**. |
 | 8 | Add a household member to Cho Household by hand, then click **Undo This Conversion**, type **2** and confirm. | **Last conversion**: 1 undone, 1 not put back. Lee Household has its old record type, its earlier Household Model (blank or **Automatic**), and no BarnCRM members; Cho Household is still a Household and a Warning entry in the Error Log says `Not put back, 1 households:` with the reason that it has other members (its Run Log record, Kind **Household Adoption**, holds the same text in Notes). No Nonprofit Cloud record changed. |
 | 9 | Log in as a staff user without **Manage BarnCRM Settings**. | The app has no **Migration Assistant** tab, and **BarnCRM Settings**, **General** has no **Convert Nonprofit Cloud Households**. |
 
@@ -185,8 +185,8 @@ active and its BarnCRM copy not yet made. T-MIG-06 needs an org with NPSP.
 | 1 | Open the app launcher, **BarnCRM Admin Console**, **Migration Assistant**. | The tab shows **Migration Assistant** with its purpose, **Migration Kits** listing **DLRS Rollups** with its description and **Start**, and a closing line about uninstalling BarnCRM Migration. No **Households** section in an org without NPSP or Nonprofit Cloud. |
 | 2 | In an org with no product that has a kit, open the tab. | **Migration Kits** says no product with a Migration Kit is in this org, and points to Import on the Data Manager tab. |
 | 3 | Open **BarnCRM Settings**, **Integrations**, then **Modules**. | Integrations has a **Migration Assistant** entry; **Modules** lists **BarnCRM Migration** (Beta) as installed. |
-| 4 | Without BarnCRM Migration, open **BarnCRM Settings**, **Integrations**. | DLRS shows **Installed in this org** with no **Start Migration**. No **Migration Assistant** tab or entry. |
+| 4 | Without BarnCRM Admin and Data Management, open **BarnCRM Settings**, **Integrations**. | DLRS shows **Installed in this org** with no **Start Migration**. No **Migration Assistant** tab or entry. |
 | 5 | Open **BarnCRM Settings**, **General**, and **Rollup Builder**. | No household adoption section on General; Rollup Builder's **Import From DLRS** still works. |
-| 6 | Open **Org Optimizer**, **Health Check**, and **Run Again**. | No finding about the Migration package or a missing class. |
+| 6 | Open **Org Checkup** and click **Run Again**. | No finding about the Migration Assistant or a missing class. |
 
-**Cleanup:** install BarnCRM Migration again if you removed it.
+**Cleanup:** install BarnCRM Admin and Data Management again if you removed it.

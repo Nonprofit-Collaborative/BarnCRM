@@ -5,8 +5,7 @@
 # connections and affiliations, and the Giving gifts where Giving is installed) into the
 # target org and waits for it to actually finish.
 #
-# The loader is the optional BarnCRM Sample Data package (packages/sampledata). A source-deployed org without it (a --core-only
-# build) gets it deployed here first, since it depends on Core alone.
+# The loader is in Core, so every BarnCRM org has it.
 #
 # SampleDataLoader.load() runs as Batch Apex (SampleDataStageBatch, one stage per execute:
 # the accounts, each chunk of contacts, the connections, then each module's stages in a
@@ -25,8 +24,7 @@
 # <ns>.BarnInstallCheck.loadSampleData() (a subscriber cannot see public classes) and
 # the fields polled carry the <ns>__ prefix. Without it, the loader is called unprefixed and the
 # org's own namespace is read from the org: none for a plain source deploy, or the prefix in the
-# org that owns the namespace, whose loader then counts as present and whose polled fields
-# carry that prefix.
+# org that owns the namespace, whose polled fields carry that prefix.
 
 set -euo pipefail
 
@@ -49,7 +47,7 @@ if [[ -n "$NAMESPACE" && -f "$APEX_FILE" ]]; then
   trap 'rm -f "$APEX_FILE"' EXIT
   printf '%s.BarnInstallCheck.loadSampleData();\n' "$NAMESPACE" >"$APEX_FILE"
 fi
-SAMPLE_JSON="$REPO_ROOT/packages/sampledata/main/default/staticresources/SampleData.json"
+SAMPLE_JSON="$REPO_ROOT/packages/core/main/default/staticresources/SampleData.json"
 POLL_INTERVAL_SECONDS=5
 # The chain is longer than it was: five contact chunks, the connection stage, and then the
 # Giving stages (reference data plus one job per hundred gifts), each waiting its turn in
@@ -109,26 +107,6 @@ if [[ -z "$NAMESPACE" ]]; then
   # accepts the prefixed field names, so the polled fields take the org's namespace.
   ORG_NS="$(org_namespace)"
   P="${ORG_NS:+${ORG_NS}__}"
-  if [[ -n "$ORG_NS" ]]; then
-    LOADER_NS="NamespacePrefix = '${ORG_NS}'"
-  else
-    LOADER_NS="NamespacePrefix = null"
-  fi
-  LOADERS="$(count_query "SELECT COUNT() FROM ApexClass WHERE Name = 'SampleDataLoader' AND ${LOADER_NS}")"
-  if [[ "$LOADERS" -eq 0 ]]; then
-    echo "The Sample Data package is not in ${ALIAS} yet; deploying packages/sampledata..."
-    # From a staged copy with Apex indentation removed; STRIP_APEX_INDENT=0 deploys as written.
-    if [[ "${STRIP_APEX_INDENT:-1}" != 0 ]]; then
-      STAGE="$(mktemp -d "${TMPDIR:-/tmp}/barn-stage.XXXXXX")"
-      python3 "$REPO_ROOT/scripts/packaging/strip-apex-indent.py" --root "$REPO_ROOT" --stage "$STAGE" >/dev/null
-      (cd "$STAGE" && sf project deploy start --target-org "$ALIAS" --source-dir packages/sampledata --wait 30)
-      rm -rf "$STAGE"
-    else
-      sf project deploy start --target-org "$ALIAS" --source-dir "$REPO_ROOT/packages/sampledata" --wait 30
-    fi
-    printf '%s\n' 'new SampleDataPostInstall().runSetup(UserInfo.getUserId());' |
-      sf apex run --target-org "$ALIAS" >/dev/null
-  fi
 fi
 
 echo "Starting the sample data load in ${ALIAS} (runs in the background as Batch Apex)..."

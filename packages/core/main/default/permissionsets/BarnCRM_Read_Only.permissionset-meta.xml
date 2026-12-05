@@ -58,6 +58,10 @@
     <enabled>true</enabled>
   </classAccesses>
   <classAccesses>
+    <apexClass>HealthCheckController</apexClass>
+    <enabled>true</enabled>
+  </classAccesses>
+  <classAccesses>
     <apexClass>HouseholdController</apexClass>
     <enabled>true</enabled>
   </classAccesses>
@@ -781,6 +785,10 @@
   </tabSettings>
   <tabSettings>
     <tab>BarnCRM_Settings</tab>
+    <visibility>Visible</visibility>
+  </tabSettings>
+  <tabSettings>
+    <tab>Org_Checkup</tab>
     <visibility>Visible</visibility>
   </tabSettings>
   <tabSettings>

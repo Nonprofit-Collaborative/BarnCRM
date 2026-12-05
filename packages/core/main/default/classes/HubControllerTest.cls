@@ -365,34 +365,21 @@ private class HubControllerTest {
 		}
 	}
 
-	/**
-	 * The Health Check tile: the stored last run and the Org Optimizer tab from
-	 * its catalog row, only while that module is installed.
-	 */
+	/** The Health Check tile: the stored last run and the Org Checkup tab. */
 	@IsTest
-	static void showsTheLastHealthCheckOnlyWhileOrgOptimizerIsInstalled() {
+	static void showsTheLastHealthCheckWithTheOrgCheckupTab() {
 		System.runAs(TestUsers.admin()) {
 			SetupAssistantTestExtension.useNone();
 			Datetime ranAt = Datetime.now().addHours(-2);
 			SettingsState.put(
 				new Map<String, Object>{ 'Health_Check_Last_Run__c' => ranAt, 'Health_Check_Last_Result__c' => '1,2,3' }
 			);
-			String moduleName = ModuleDetectionService.MODULE_ORG_OPTIMIZER;
 
 			Test.startTest();
-			ModuleDetectionService.installedOverride.put(moduleName, false);
-			HubController.HomeModel absent = HubController.getHomeModel();
-			ModuleDetectionService.installedOverride.put(moduleName, true);
 			HubController.HomeModel installed = HubController.getHomeModel();
 			Test.stopTest();
 
-			Assert.isNull(absent.healthCheckTab, 'No module, no tile');
-			Assert.isNull(absent.healthCheckRanAt, 'and no result read');
-			Assert.areEqual(
-				NamespaceUtil.qualify(ModuleDetectionService.firstAdminTab(moduleName)),
-				installed.healthCheckTab,
-				'The tab comes from the catalog row'
-			);
+			Assert.areEqual(NamespaceUtil.qualify('Org_Checkup'), installed.healthCheckTab, 'The Org Checkup tab');
 			Assert.areEqual(ranAt, installed.healthCheckRanAt, 'When it last ran');
 			Assert.areEqual(1, installed.healthCheckErrors, 'And its counts');
 			Assert.areEqual(2, installed.healthCheckWarnings);

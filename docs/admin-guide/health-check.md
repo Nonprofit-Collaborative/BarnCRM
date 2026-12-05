@@ -17,33 +17,30 @@ Run it after you install, after you add people, and any time something feels wro
 
 ## Where It Comes From
 
-Health Check is part of the optional **BarnCRM Org Optimizer** package, offered in both
-editions (see [Org Optimizer](org-optimizer.md#2-where-it-comes-from)). Installing the package
-turns it on; there is nothing else to enable and nothing to configure. Without the package
-there is no Health Check, and BarnCRM's install check reports it as not available rather than
-reporting a clean org.
+Health Check is part of BarnCRM Core, in both editions. There is nothing to enable and nothing
+to configure.
 
-Health Check's one home is **Org Optimizer**:
+Health Check's home is the **Org Checkup** tab:
 
 1. Open the **BarnCRM Admin Console** app.
-2. Click the **Org Optimizer** tab and choose **Health Check** (in the list on the left, or
-   in the **Show** box on a phone).
-3. The section shows the last full run. Click **Run Health Check** the first time, and
+2. Click the **Org Checkup** tab.
+3. The page shows the last full run. Click **Run Health Check** the first time, and
    **Run Again** whenever you want a fresh look.
 
 **BarnCRM Settings**, **Health** keeps Health Check's settings and an **Open Health Check**
-link that opens this section. The **Overview** tile shows a summary of the last result: a
-badge (**Needs Fixing: 2**, **Worth Knowing: 3**, **All Clear**, or **Not Run Yet**, in the
-same words as the report's findings). A run by someone without the **Manage BarnCRM
-Settings** permission is not kept as the last result, because it skips the access checks.
+link that opens the Org Checkup tab. A run by someone without the **Manage BarnCRM Settings**
+permission is not kept as the last result, because it skips the access checks.
 
-The **BarnCRM Home** page shows the same last result to administrators on its **Health
-Check** tile: the badge, when it ran, the counts to fix, to be aware of and for your
-information, and **Open Health Check**, which opens this section. Home never runs Health
-Check itself (see [BarnCRM app](barncrm-app.md)).
+The **BarnCRM Home** page shows the last result to administrators on its **Health Check**
+tile: a badge (**Needs Fixing: 2**, **Worth Knowing: 3**, **All Clear**, or **Not Run Yet**,
+in the same words as the report's findings), when it ran, the counts to fix, to be aware of
+and for your information, and **Open Health Check**, which opens the Org Checkup tab. Home
+never runs Health Check itself (see [BarnCRM app](barncrm-app.md)). With the optional
+BarnCRM Admin and Data Management package, the **Org Optimizer** page has a **Health Check**
+tile with the same badge, which opens the Org Checkup tab too.
 
-Staff, Read Only, Find and Export, Bulk Update and Bulk Delete holders get the Org Optimizer
-tab from the package too, so they can read Health Check.
+Every BarnCRM role (Admin, Staff and Read Only) gets the Org Checkup tab, so everyone can read
+Health Check.
 
 To act on a finding you need the **Manage BarnCRM Settings** permission, which the
 BarnCRM Admin role includes. Without it you can still read most of the report: the page says
@@ -59,8 +56,8 @@ Maria has just installed BarnCRM into her organization's Salesforce org. Person 
 are on, and nothing else that keeps households is installed. She has not set anything up
 yet.
 
-1. Maria opens the **BarnCRM Admin Console** app, clicks **Org Optimizer**, chooses **Health
-   Check**, and clicks **Run Health Check**.
+1. Maria opens the **BarnCRM Admin Console** app, clicks **Org Checkup**, and clicks **Run
+   Health Check**.
 2. The first card is **What We Found in Your Org**. It says Person Accounts are enabled.
    Under it, the card shows the mode this org is in now and the mode BarnCRM recommends:
    **Standalone**.
@@ -81,7 +78,7 @@ yet.
    membership does not fit Person Accounts** would offer its own one-click fix.
 7. Under **Access** there is a red finding: **No One Is Assigned the BarnCRM Admin Role**.
    She clicks **Open the Access Page**, which takes her to the Access section of BarnCRM
-   Settings, adds herself, and comes back to Org Optimizer's Health Check.
+   Settings, adds herself, and comes back to the Org Checkup tab.
 8. Another finding is amber: **4 Users Cannot See the App**. Four active users have a
    Salesforce license but none of the BarnCRM roles, so the BarnCRM app is invisible to
    them. She clicks **Open the Access Page** again and assigns roles.
@@ -118,7 +115,7 @@ Nothing is broken today.
 | Settings | Whether there are new entries in the Error Log that nobody has looked at. Past 1,000 it stops counting and says **1,000 or more**, so a flooded Error Log cannot slow down or break the report. |
 | Settings | Whether the error digest is scheduled but has not run for more than two days, which usually means the person who scheduled it was deactivated. |
 | Settings | Whether anybody is in no household while every new person is meant to get one. |
-| Settings | Whether Households is on while NPSP households are in use (**NPSP and BarnCRM Both Make Households**, a warning). Turning Households on is refused while they are, but nothing else checks afterwards, so NPSP installed or its Account Model set to Household Account later would leave both making a household for the same person. With BarnCRM Migration installed, **Open NPSP Household Adoption** opens the **Migration Assistant** tab, where Adopt NPSP Households is; without it, **Open General Settings** opens **General**, where Households can be turned off; see [Adopting Your NPSP Households](npsp-households.md#then-turn-on-households). |
+| Settings | Whether Households is on while NPSP households are in use (**NPSP and BarnCRM Both Make Households**, a warning). Turning Households on is refused while they are, but nothing else checks afterwards, so NPSP installed or its Account Model set to Household Account later would leave both making a household for the same person. With BarnCRM Admin and Data Management installed, **Open NPSP Household Adoption** opens the **Migration Assistant** tab, where Adopt NPSP Households is; without it, **Open General Settings** opens **General**, where Households can be turned off; see [Adopting Your NPSP Households](npsp-households.md#then-turn-on-households). |
 | Settings | Whether any household has nobody in it. |
 | Settings | Whether any relationship has no person on one side, or any affiliation has no person, because the person was deleted. |
 | Settings | Whether your org uses a custom fiscal year (**Your Org Uses a Custom Fiscal Year**, information only). BarnCRM totals for this year, last year and two years ago run in whole years from the month your fiscal year starts in Setup; reports filtered or grouped by fiscal year follow your custom periods, so where a custom year starts on another day or is not twelve months long, the two can disagree. Only Setup can change it, so there is no fix button. With a standard fiscal year there is nothing to report: BarnCRM uses the same fiscal year as your reports. |
@@ -214,7 +211,7 @@ a household with nobody in it.
 ## People with No Household, and Households with Nobody in Them
 
 Health Check finds these and links them; it never changes them. To see every one of them, and
-other record checks such as addresses with parts missing, use **Data Quality** on the **Org Optimizer** tab, which
+other record checks such as addresses with parts missing, use **Data Quality** on the **Org Optimizer** tab (with the BarnCRM Admin and Data Management package), which
 opens each list in Find (see [Data Quality](data-hygiene.md), which also says how the two
 differ). Health Check is about whether BarnCRM is set up right; Data Quality is about
 the records themselves.

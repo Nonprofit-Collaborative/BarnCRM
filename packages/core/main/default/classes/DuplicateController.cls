@@ -15,6 +15,7 @@
  * Duplicate Review permission set. Without it the panel still shows the rules and says why
  * there is nothing else, rather than failing.
  */
+@NamespaceAccessible
 public with sharing class DuplicateController {
 	private static final UserErrors.Screen ERRORS = new UserErrors.Screen(
 		null,
@@ -455,6 +456,7 @@ public with sharing class DuplicateController {
 	// ------------------------------------------------------------------ helpers
 
 	/** Refuses anyone without Manage BarnCRM Settings; the Auto-Merge screen asks the same. */
+	@NamespaceAccessible
 	public static void requirePermission() {
 		if (!FeatureManagement.checkPermission(EDIT_PERMISSION)) {
 			throw new DuplicateService.DuplicateException(

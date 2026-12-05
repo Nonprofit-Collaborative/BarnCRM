@@ -100,8 +100,7 @@ set -euo pipefail
 
 DIRS=(packages/core packages/rollups packages/nonprofit packages/forms
   packages/events packages/payments packages/memberships
-  packages/projects packages/addressverification packages/reporting packages/migration
-  packages/orgoptimizer packages/sampledata packages/connector)
+  packages/projects packages/admindata packages/connector)
 
 PATTERN='\b(Opportunity|OpportunityContactRole|Campaign|CampaignMember|Lead|Case|PersonAccount|IsPersonAccount|GiftTransaction)\b|__dlm\b'
 

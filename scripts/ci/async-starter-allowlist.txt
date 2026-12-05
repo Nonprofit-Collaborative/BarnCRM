@@ -27,7 +27,7 @@ packages/rollups/main/default/classes/RollupNightlyBatch.cls 1
 
 # Started from a trigger, a platform event or a record save, where a refusal must not fail the
 # save; each has its own fallback (a nightly catch-up, a queue row, a retry).
-packages/addressverification/main/default/classes/AddressVerificationHandler.cls 1
+packages/admindata/main/default/classes/AddressVerificationHandler.cls 1
 packages/core/main/default/classes/MergeSettlement.cls 2
 packages/core/main/default/classes/ModuleAccessSyncs.cls 2
 packages/core/main/default/classes/PersonErasure.cls 1
@@ -45,7 +45,7 @@ packages/core/main/default/classes/CorePostInstall.cls 1
 
 # A batch over values rather than records (Batchable<String>, <Integer>, or a custom type),
 # which AsyncStarter.batch does not take.
-packages/core/main/default/classes/AutoMergeJob.cls 2
+packages/admindata/main/default/classes/AutoMergeJob.cls 2
 packages/core/main/default/classes/SampleDataRemoveBatch.cls 1
 packages/core/main/default/classes/SampleDataStageBatch.cls 1
 packages/nonprofit/main/default/classes/VolunteerLetterBatch.cls 2

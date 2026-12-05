@@ -33,13 +33,12 @@ Settings** permission to install, turn on, turn off, or check what an uninstall 
 
 Which modules are listed depends on the edition chosen in first-run setup (see
 [BarnCRM Settings, First-run setup](barncrm-settings.md#first-run-setup)). The Standard Edition (or no edition chosen yet) lists
-Core and the 12 modules both editions offer: BarnCRM Rollup Builder,
+Core and the 11 modules both editions offer: BarnCRM Rollup Builder,
 BarnCRM Event Management, BarnCRM Forms, BarnCRM Portal Builder, BarnCRM Address Verification,
 BarnCRM Payments, BarnCRM Memberships,
 BarnCRM Project Management, BarnCRM Advanced Reporting,
-BarnCRM Migration (the Migration Assistant, to install while migrating and uninstall after),
-BarnCRM Org Optimizer (Org Optimizer and Health Check) and BarnCRM Sample Data (for sandboxes and
-demo orgs). The Nonprofit Edition lists all 19: those 13 plus BarnCRM Fundraising, BarnCRM Volunteers,
+BarnCRM Migration (the Migration Assistant) and
+BarnCRM Org Optimizer. The Nonprofit Edition lists all 18: those 12 plus BarnCRM Fundraising, BarnCRM Volunteers,
 BarnCRM Programs, BarnCRM Logic Models, BarnCRM Grants and BarnCRM Scholarships and Outbound
 Grants. Those six are the areas of one package, **BarnCRM Nonprofit**: installing it installs
 all six, and each area is still turned on and off on its own row. A module that is installed is

@@ -32,19 +32,28 @@ import sys
 # several areas ships several catalogs, and its code may read any of them.
 PACKAGES = {
     "core": ("Core", "CorporateHub"),
-    "rollups": ("Rollups",),
+    "rollups": "Rollups",
     "nonprofit": ("Giving", "Volunteers", "Programs", "LogicModels", "Funders", "Scholarships"),
     "forms": ("Forms", "Portal"),
-    "events": ("Events",),
-    "payments": ("Payments",),
-    "memberships": ("Memberships",),
-    "addressverification": ("AddressVerification",),
-    "connector": ("Connector",),
-    "projects": ("Projects",),
-    "reporting": ("Reporting",),
-    "migration": ("Migration",),
+    "events": "Events",
+    "payments": "Payments",
+    "memberships": "Memberships",
+    "connector": "Connector",
+    "projects": "Projects",
+    # A package of several areas holds one catalog per area.
+    "admindata": ("Reporting", "AddressVerification", "Migration"),
 }
-CATALOGS = {name for names in PACKAGES.values() for name in names}
+
+
+def catalogs(folder):
+    """The catalog names a package folder holds (a tuple, empty when it holds none)."""
+    owner = PACKAGES.get(folder)
+    if owner is None:
+        return ()
+    return owner if isinstance(owner, tuple) else (owner,)
+
+
+ALL_CATALOGS = {name for folder in PACKAGES for name in catalogs(folder)}
 DASHES = (chr(0x2014), chr(0x2013))  # em and en dash, written by code point
 LOADER_FILES = (
     "packages/core/main/default/lwc/barnHelp/",
@@ -78,12 +87,16 @@ def load_catalogs(problems):
     for path in sorted(glob.glob("packages/*/main/default/staticresources/BarnHelp_*.json")):
         folder = path.split("/")[1]
         name = os.path.basename(path)[: -len(".json")]
-        owners = PACKAGES.get(folder, ())
-        owner = next((o for o in owners if name == "BarnHelp_" + o or name.startswith("BarnHelp_" + o + "_")), None)
+        owners = catalogs(folder)
+        # The longest matching name first, so BarnHelp_<Area>_<language> finds its own area.
+        owner = next(
+            (o for o in sorted(owners, key=len, reverse=True) if name == "BarnHelp_" + o or name.startswith("BarnHelp_" + o + "_")),
+            None,
+        )
         base = "BarnHelp_" + (owner or "?")
         if owner is None:
-            allowed = " or ".join(f"BarnHelp_{o}" for o in owners) or "BarnHelp_<Package>"
-            problems.append(f"{path}: a catalog in packages/{folder} is named {allowed} (or with _<language>)")
+            expected = " or ".join(f"BarnHelp_{o}" for o in owners) or "BarnHelp_?"
+            problems.append(f"{path}: a catalog in packages/{folder} is named {expected} or that plus _<language>")
             continue
         try:
             data = json.load(open(path, encoding="utf-8"))
@@ -161,10 +174,10 @@ def main():
     used = set()
     for path, pkg, key in references(problems):
         folder = path.split("/")[1]
-        if pkg not in CATALOGS:
+        if pkg not in ALL_CATALOGS:
             problems.append(f"{path}: {pkg} is not a package with a help catalog")
             continue
-        if pkg not in ("Core",) + PACKAGES.get(folder, ()) and not path.startswith(LOADER_FILES):
+        if pkg != "Core" and pkg not in catalogs(folder) and not path.startswith(LOADER_FILES):
             problems.append(f"{path}: reads {pkg} help, but only its own package's and Core's are sure to be installed")
         if path.startswith(LOADER_FILES):
             continue  # the loader's own tests use example keys

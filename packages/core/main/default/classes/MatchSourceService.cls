@@ -11,8 +11,11 @@
  * No object a source names is referenced at compile time: a source is resolved through
  * describe and skipped when its object or fields are not in the org.
  */
+@NamespaceAccessible
 public with sharing class MatchSourceService {
+	@NamespaceAccessible
 	public static final String EMAIL = 'Email';
+	@NamespaceAccessible
 	public static final String PHONE = 'Phone';
 	public static final String ADDRESS = 'Address';
 
@@ -689,6 +692,7 @@ public with sharing class MatchSourceService {
 	}
 
 	/** No whitespace, upper case; a US ZIP+4 is cut to its five digits. */
+	@NamespaceAccessible
 	public static String postalCode(String value) {
 		if (String.isBlank(value)) {
 			return null;

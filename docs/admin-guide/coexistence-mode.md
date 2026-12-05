@@ -47,8 +47,8 @@ Coexistence mode is always on: every org has a mode. What you do is confirm or c
 2. Click the **BarnCRM Settings** tab.
 3. Choose **General** in the left navigation.
 4. Find **Coexistence mode**. It shows the current mode and, underneath, a description of
-   it. What BarnCRM detected in your org is shown in Health Check (the **Org Optimizer**
-   tab, **Health Check**) and in the Setup Assistant's second step.
+   it. What BarnCRM detected in your org is shown in Health Check (the **Org Checkup**
+   tab) and in the Setup Assistant's second step.
 5. Pick a mode and click **Save**.
 
 You need the **Manage BarnCRM Settings** permission to change it. If you do not have it,
@@ -106,7 +106,7 @@ mode.
 
 **Expecting NPSP coexistence to take over your NPSP households.** Choosing the mode does not.
 Adopting them is its own step, with a preview and an undo: **Adopt NPSP Households** on the
-**Migration Assistant** tab of the optional BarnCRM Migration package ([Adopting Your NPSP
+**Migration Assistant** tab of the optional BarnCRM Admin and Data Management package ([Adopting Your NPSP
 Households](npsp-households.md)). Switching between NPSP
 coexistence and Standalone changes nothing about households either way.
 

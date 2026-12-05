@@ -1861,14 +1861,14 @@ describe('c-settings-console', () => {
             name: 'Health',
             settings: [
               {
-                key: 'Health_Check_Optimizer_Link',
-                label: 'Health Check',
+                key: 'Error_Log_Optimizer_Link',
+                label: 'Error Log',
                 description: null,
                 dataType: 'Component',
                 section: 'Health',
                 component: null,
                 navigationTarget: 'Data_Hygiene',
-                navigationLabel: 'Health Check',
+                navigationLabel: 'Error Log',
                 helpUrl: null,
                 value: null,
                 checked: false,
@@ -1884,8 +1884,8 @@ describe('c-settings-console', () => {
 
       const button = element.shadowRoot.querySelector('lightning-button[data-target]');
       expect(button.dataset.target).toBe('Data_Hygiene');
-      expect(button.dataset.section).toBe('healthCheck');
-      expect(button.label).toBe('Open Health Check');
+      expect(button.dataset.section).toBe('errors');
+      expect(button.label).toBe('Open Error Log');
       expect(element.shadowRoot.querySelector('[data-saves-alone]')).toBeNull();
 
       openSection('Households');

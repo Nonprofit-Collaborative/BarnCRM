@@ -54,18 +54,16 @@ ORG_LIMIT = 6_000_000
 CAPS = {
     # Every number below is the stripped measure (indentation removed at deploy) plus a margin
     # of about 0.1 to 2 percent, set when the package last grew or shrank.
-    # Core holds the platform: settings, Error Log, Health Check seams, Automation
-    # Control, engagement score, namespace readiness helpers, the
-    # archive and backup chains, and the extension seams the modules plug into. Optional
-    # pieces (Migration Assistant, Org Optimizer, Sample Data) live in their own packages
-    # to keep Core under its 2,000,000 target. A component may call only Apex in its own
-    # package, so Core carries @NamespaceAccessible twins of the calls other packages'
-    # components make into Core. Core also carries the archive, backup and advanced duplicate
-    # tools behind their seams (ExportFinishHandler, ToolLinkProvider, DuplicatePairSource,
-    # NightlyStepProvider), so their classes can ship in a package of their own. Governance Hub
-    # (boards, policies, compliance, agreements and the GDPR set) is a Core feature, off until
-    # turned on.
-    "core": 1_990_000,
+    # Core holds the platform: settings, Error Log, Health Check (runner, checks, fixes and
+    # the Org Checkup page's controller), Sample Data (the loader, its stages, selector and
+    # controller), Automation Control, engagement score, namespace readiness helpers, bulk
+    # delete and Archive by Query, and the extension seams the modules plug into. Governance
+    # Hub (boards, policies, compliance, agreements and the GDPR set) is a Core feature, off
+    # until turned on. Optional pieces (Admin and Data Management) live in their own packages to
+    # keep Core under its 2,000,000 target. A component may call only Apex in its own package,
+    # so Core carries @NamespaceAccessible twins of the calls other packages' components make
+    # into Core.
+    "core": 1_890_000,
     # Rollups: the rollup engine, NPSP customizable rollup import, the large parent throttle,
     # the processor request stamp and the nightly batch (weekly full sweep plus a nightly pass
     # over what changed). Module wiring is Core's catalog data.
@@ -95,7 +93,7 @@ CAPS = {
     # Event Management: events, tickets, agenda and speakers, registration, seating, badges,
     # surveys, calendar, public pages, paid registration through Payments, proposal scoring,
     # budget, venue and room fills and the speaker checklist.
-    "events": 210_800,
+    "events": 171_800,
     # Payments: checkout, receiver, processing, Health Check, the Payments Setup page,
     # Stripe subscriptions and Update Card, PayPal one-time orders, Named Credentials checks, the
     # receiver's address token, sharing through a group, the privacy preset, and a Queue Key on
@@ -107,30 +105,22 @@ CAPS = {
     # Project Management: access sync, post-install, health, templates, reporting and the page
     # controller, the PSA model (rates, entry handler, timesheet and approvals, staffing,
     # billing, Pay Online through Payments, financials and recognized revenue), and requests
-    # and issues with the org-to-org request API.
-    "projects": 123_700,
-    # Address Verification: the Smarty lookups, the handler, the job, the setup page
-    # controller and Health Check, Named Credentials checks, and no queued lookup for a saver
-    # without principal access.
-    "addressverification": 20_200,
-    # Advanced Reporting: one query service (allow-listed by describe, user mode, binds only,
-    # aggregates and keyset pages) and post-install.
-    "reporting": 16_700,
+    # and issues.
+    "projects": 114_800,
     # BarnCRM Connector: Connections on External and Named Credentials, recipes and runs, flow
     # actions, the recipe clock (lane heartbeat, Schedule and Record Change triggers, retries
     # with backoff and auto-pause), Load Rows with an Import Template, webhooks in and out, the
     # App Poll trigger, the erasure path, the backup destination and storage services, and the
     # full administrator check.
     "connector": 271_000,
-    # Migration: the Migration Assistant (kits, runs, the staging job, its controller) and the
-    # NPSP and Nonprofit Cloud household adoption and undo, with the post-install.
-    "migration": 54_000,
-    # Org Optimizer: Health Check's runner, checks, controller and last run, and every Org
-    # Optimizer section's controllers and services, with the post-install.
-    "orgoptimizer": 218_000,
-    # Sample Data: the loader, its stages, selector and controller, the package host and the
-    # post-install.
-    "sampledata": 28_200,
+    # Admin and Data Management: Org Optimizer (the page's badge controller, every section's
+    # controllers and services, the archive and backup chains, the archive viewer and restore,
+    # similar-name pairing, Auto-Merge and Merge Records); Advanced Reporting (one query service
+    # allow-listed by describe, user mode, binds only); Address Verification (the Smarty
+    # lookups, the handler, the job, the setup page controller and Health Check); the Migration
+    # Assistant (kits, runs, the staging job) and the NPSP and Nonprofit Cloud household
+    # adoption and undo; each area's post-install.
+    "admindata": 370_000,
 }
 # Full suite means Core and every module in one development org. The target is
 # informational; the ceiling fails the check.

@@ -1,6 +1,6 @@
 # Address Verification
 
-Scripts for the optional BarnCRM Address Verification module: settings and connecting through Named Credentials, Health Check, checks on save, corrections, the nightly check and its limit, and switching it off. Setup detail: [Address Verification](../admin-guide/address-verification.md).
+Scripts for Address Verification, in the optional BarnCRM Admin and Data Management package: settings and connecting through Named Credentials, Health Check, checks on save, corrections, the nightly check and its limit, and switching it off. Setup detail: [Address Verification](../admin-guide/address-verification.md).
 
 Before you start: an org from [Before you test](before-you-test.md), with Core and Address Verification deployed, the Addresses feature on, and a Smarty account (the free plan is enough) with a secret key pair.
 

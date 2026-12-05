@@ -1,6 +1,6 @@
 # Org Optimizer and Health Check
 
-Scripts for the Org Optimizer page (its sections, Storage and Limits, Unused Setup) and Health Check (findings, fix buttons, read-only view, the Health Check component on Home). Both come with the optional BarnCRM Org Optimizer package: deploy it (`deploy-packages.sh` without `--core-only` does). Setup detail: [Org Optimizer](../admin-guide/org-optimizer.md), [Health Check](../admin-guide/health-check.md).
+Scripts for the Org Optimizer page (its sections, Storage and Limits, Unused Setup) and Health Check (the Org Checkup tab, findings, fix buttons, read-only view, the Health Check component on Home). Health Check is in Core. Org Optimizer comes with the optional BarnCRM Admin and Data Management package: deploy it (`deploy-packages.sh` without `--core-only` does). Setup detail: [Org Optimizer](../admin-guide/org-optimizer.md), [Health Check](../admin-guide/health-check.md).
 
 Before you start: an org from [Before you test](before-you-test.md), with Core deployed and sample data loaded unless a script says otherwise. In a [Core-only real-org sandbox](before-you-test.md#core-only-real-org-sandbox) there is no sample data, and the read-only reports (Health Check, storage, limits, Field Use) read the real org. Do not select a fix button that changes an org-wide setting. In **BarnCRM Settings**, **General**, the **Org Optimizer and Health Check** feature is **On**. Data Quality, Duplicates and Field Use have their own scripts in [Data Manager and job history](data-manager-and-job-history.md) and [Duplicates](duplicates.md).
 
@@ -18,11 +18,11 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 | 3a | Choose **Storage and Limits** in the list with the keyboard (Tab to the list, arrow keys, Enter). | The section opens and the focus moves to it; a screen reader reads **Storage and Limits**. |
 | 3b | Narrow the window below tablet width (or open the page on a phone). | The list is replaced by a **Show** box at the top. Choose **Unused Setup** in it: the section opens below and the focus moves to it. Widen the window again: the list is back with **Unused Setup** selected. |
 | 4 | Select the **Errors** tile. | The **Errors** section opens with the **Error Log** card: a count of new entries (or **Nothing has gone wrong. There is nothing to read here.**) and **Open the Error Log**. |
-| 5 | Choose **Health Check**. | Where the tile said **Not Run Yet**: an illustration, **Health Check Runs When You Ask**, **Health Check reads your org's setup, which can take a few seconds, so it runs only when you ask.** and **Run Health Check**. Where the tile showed a result: the same badge, **Last run** with a date and time, **{n} to fix, {n} to be aware of, {n} for your information.** matching the tile, and **Run Again**. Either way no check runs and no findings show yet. |
+| 5 | Choose **Health Check**. | The **Org Checkup** tab opens. Where the tile said **Not Run Yet**: an illustration, **Health Check Runs When You Ask**, **Health Check reads your org's setup, which can take a few seconds, so it runs only when you ask.** and **Run Health Check**. Where the tile showed a result: the same badge, **Last run** with a date and time, **{n} to fix, {n} to be aware of, {n} for your information.** matching the tile, and **Run Again**. Either way no check runs and no findings show yet. |
 | 6 | Click **Run Health Check** (or **Run Again**). | **Reading your org**, then the Health Check report with **What We Found in Your Org** and grouped findings. The button now reads **Run Again**. |
-| 7 | Choose **Overview**, then **Health Check** again. | On **Overview** the **Health Check** tile shows the run's result in the report's own words (**Needs Fixing: {n}**, **Worth Knowing: {n}** or **All Clear**). Back on **Health Check**, the same report shows without running again. |
-| 7a | Run Health Check from the Health Check component added to BarnCRM Home (T-HC-07, step 5), then reload **Org Optimizer** and Home. | The Org Optimizer **Health Check** tile shows that run's result, the **Health Check** section shows the same run under **Last run**, never **Health Check Runs When You Ask** beside a tile with a result (owner QA, 2026-10-31), and Home's **Health Check** tile shows the same badge and counts. |
-| 7b | Open `/lightning/n/Data_Hygiene?c__section=healthCheck`, then `/lightning/n/Data_Hygiene?c__section=errors`. | The page opens straight at **Health Check** (the stored run, nothing runs), then at **Errors**. `c__section=nothing` opens on **Overview**. |
+| 7 | Go back to **Org Optimizer** and reload it. | On **Overview** the **Health Check** tile shows the run's result in the report's own words (**Needs Fixing: {n}**, **Worth Knowing: {n}** or **All Clear**). |
+| 7a | Run Health Check from the Health Check component added to BarnCRM Home (T-HC-07, step 5), then reload **Org Optimizer**, **Org Checkup** and Home. | The Org Optimizer **Health Check** tile shows that run's result, **Org Checkup** shows the same run under **Last run**, never **Health Check Runs When You Ask** beside a tile with a result, and Home's **Health Check** tile shows the same badge and counts. |
+| 7b | Open `/lightning/n/Data_Hygiene?c__section=errors`. | The page opens straight at **Errors**. `c__section=nothing` opens on **Overview**. |
 | 8 | Choose **Data Quality**, then **Storage and Limits**, then **Overview**. | **Data Quality** has **{n} Need Attention** or **All Clear**; **Storage and Limits** has **Data Storage {n}%**. Reload the page: **About This Tool** is now closed. |
 
 **Cleanup:** None.
@@ -49,7 +49,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **Org Optimizer**, choose **Health Check** and click **Run Health Check** (or **Run Again**). | **Health Check**, **What BarnCRM found in your org, and what to do about it.** The part **What We Found in Your Org** shows what was detected (for example **Person Accounts enabled**), **Coexistence mode** and **Recommended**. |
+| 1 | Open the **Org Checkup** tab (from the App Launcher, or **BarnCRM Admin Console**) and click **Run Health Check** (or **Run Again**). | **Health Check**, **What BarnCRM found in your org, and what to do about it.** The part **What We Found in Your Org** shows what was detected (for example **Person Accounts enabled**), **Coexistence mode** and **Recommended**. |
 | 2 | Read the findings. | Grouped under **Your Org**, **Licenses**, **Access** and **Settings**. Each has a severity icon read as **Needs Fixing**, **Worth Knowing** or **Information**, a title in Title Case, a sentence on what to do and, for most, a button. |
 | 3 | Find **Your Org at a Glance**. | An **Information** finding that ends by saying Shield Platform Encryption cannot be detected from inside the app. |
 | 4 | Find the automation finding. | **Automation Is Running Normally**, **Information**. |
@@ -66,7 +66,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | On **Org Optimizer**, **Health Check**, click **Run Health Check** (or **Run Again**) and find **Nightly Jobs Are Not Scheduled**. | It names the jobs, for example **Error Digest Email**, **Empty Household Tidy-Up**, and has **Schedule All Nightly Jobs**. |
+| 1 | On **Org Checkup**, click **Run Health Check** (or **Run Again**) and find **Nightly Jobs Are Not Scheduled**. | It names the jobs, for example **Error Digest Email**, **Empty Household Tidy-Up**, and has **Schedule All Nightly Jobs**. |
 | 2 | Click **Schedule All Nightly Jobs**. | A dialog **Before This Fix Runs**: **This is what the fix will do. Nothing changes until you confirm.**, the same list, **Confirm** and **Cancel**. |
 | 3 | Press Escape. | The dialog closes and focus returns to the button. Nothing is scheduled. |
 | 4 | Click **Schedule All Nightly Jobs**, then **Confirm**. | **Done. Scheduled: ...** naming each job, and the report re-runs. **Nightly Jobs Are Not Scheduled** is gone. |
@@ -82,7 +82,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | On **Org Optimizer**, **Health Check**, click **Run Again**. | **1 Household Has Nobody in It** (or **N Households Have Nobody in Them**), **Information**, with **The first is linked below.** or **The first N are linked below.** |
+| 1 | On **Org Checkup**, click **Run Again**. | **1 Household Has Nobody in It** (or **N Households Have Nobody in Them**), **Information**, with **The first is linked below.** or **The first N are linked below.** |
 | 2 | Look for a fix button on it. | None: what to do with an empty household is your decision. |
 | 3 | Click the `Empty Test Household` link. | The household opens, unchanged. |
 | 4 | Delete `Empty Test Household`, return and **Run Again**. | The count drops by one (the finding is gone if it was the only one). |
@@ -96,26 +96,26 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | As read-only, open **BarnCRM Settings**, choose **Health** and click **Open Health Check**, then **Run Health Check** (or **Run Again**). | **Org Optimizer** opens on **Health Check**, and the report shows with **You can read this report but not change anything. Ask your BarnCRM admin for the Manage BarnCRM Settings permission.** |
+| 1 | As read-only, open **BarnCRM Settings**, choose **Health** and click **Open Health Check**, then **Run Health Check** (or **Run Again**). | **Org Checkup** opens, and the report shows with **You can read this report but not change anything. Ask your BarnCRM admin for the Manage BarnCRM Settings permission.** |
 | 2 | Look under **Access**. | **Only a BarnCRM Admin Can See the Access Checks**, instead of the admin and user counts. |
 | 3 | Find **Nightly Jobs Are Not Scheduled**. | It is not shown (only administrators see it), and no finding has a fix button. |
-| 4 | Look at Org Optimizer's section list. | **Overview** and **Health Check** only: no **Data Quality** (that needs **Find and Export Records**) and no administrator section. |
+| 4 | Open **Org Optimizer** and look at its section list. | **Overview** and **Health Check** only: no **Data Quality** (that needs **Find and Export Records**) and no administrator section. |
 
 **Cleanup:** As admin, run **Schedule All Nightly Jobs** again.
 
 ## T-HC-07: Health Check's Last Result on Home
 
-**Purpose:** Confirm BarnCRM Home's own **Health Check** tile shows the last full run without running it, opens Health Check in Org Optimizer, and shows only to administrators while the Org Optimizer package is installed; and that the Health Check component, added to Home in the Lightning App Builder, still runs it in place.
-**Prerequisites:** admin; a staff user; for step 6, an org without BarnCRM Org Optimizer (Core only).
+**Purpose:** Confirm BarnCRM Home's own **Health Check** tile shows the last full run without running it, opens the Org Checkup tab, and shows only to administrators; and that the Health Check component, added to Home in the Lightning App Builder, still runs it in place.
+**Prerequisites:** admin; a staff user; for step 6, an org without BarnCRM Admin and Data Management (Core only).
 
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | As admin, open the BarnCRM home page. | A **Health Check** tile with a badge (**Needs Fixing: {n}**, **Worth Knowing: {n}**, **All Clear**, or **Not Run Yet**), then **Last run** with a date and time and **{n} to fix, {n} to be aware of, {n} for your information.**, or **Health Check has not run yet. Open it to check this org.** No check runs. |
-| 2 | Click **Open Health Check**. | The **Org Optimizer** tab opens at its **Health Check** section, showing the same badge and last run. |
+| 2 | Click **Open Health Check**. | The **Org Checkup** tab opens, showing the same badge and last run. |
 | 3 | Click **Run Again** (or **Run Health Check**), then go back to Home and reload. | The tile shows the time of that run and its counts, with the same badge as the Org Optimizer **Health Check** tile. |
 | 4 | As staff, open the BarnCRM home page. | No **Health Check** tile. |
 | 5 | As admin, open the home page, then the gear icon, **Edit Page**. | **BarnCRM Home: Health Check** and **Health Check** are both listed under **Custom**. Drag **Health Check** onto the page, tick **Show the last result first**, save and go back: it shows the last run with **Run Again**, and clicking it shows the whole report in place. Remove it again and save. |
-| 6 | In the Core-only org, open the home page as admin. | No **Health Check** tile and no error. |
+| 6 | In the Core-only org, open the home page as admin and click **Open Health Check**. | The **Health Check** tile shows, and **Org Checkup** opens. |
 
 **Cleanup:** None.
 
@@ -318,11 +318,11 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | On **Org Optimizer**, **Health Check**, click **Run Again**. | **NPSP and BarnCRM Both Make Households**, **Warning**, saying Households is on while NPSP households are in use, with the button **Open NPSP Household Adoption**. |
+| 1 | On **Org Checkup**, click **Run Again**. | **NPSP and BarnCRM Both Make Households**, **Warning**, saying Households is on while NPSP households are in use, with the button **Open NPSP Household Adoption**. |
 | 2 | Click **Open NPSP Household Adoption**. | The **Migration Assistant** tab opens, with **Adopt NPSP Households** under **Households**. |
 | 3 | Adopt every NPSP household and set NPSP's **Account Model** to **One-to-One**, then **Run Again**. | The finding is gone. |
 | 4 | In an org without NPSP, **Run Again**. | No such finding. |
-| 5 | In the NPSP org of step 1 without BarnCRM Migration installed, **Run Again** with the finding showing. | The button reads **Open General Settings** and opens **BarnCRM Settings** on **General**. |
+| 5 | In the NPSP org of step 1 without BarnCRM Admin and Data Management installed, **Run Again** with the finding showing. | The button reads **Open General Settings** and opens **BarnCRM Settings** on **General**. |
 
 **Cleanup:** Put NPSP's Account Model back to what you want.
 

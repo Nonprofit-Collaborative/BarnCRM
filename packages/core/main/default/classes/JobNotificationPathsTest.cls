@@ -42,25 +42,6 @@ private class JobNotificationPathsTest {
 		}
 	}
 
-	/**
-	 * Stands in for the Sample Data package's host, which Core cannot compile against and an
-	 * org with Core alone does not have: it sends the finished notice the way the package's
-	 * SampleDataLoader.notifyLoadFinished does, whose own test covers that notice.
-	 */
-	private class NotifyingHost implements SampleDataHost {
-		public void load() {
-			// Nothing to load: these tests check only the notice at the end of the chain.
-		}
-
-		public SampleDataStages coreRemoveStages() {
-			return null;
-		}
-
-		public void notifyLoadFinished() {
-			JobNotifier.aboutSampleData(UserInfo.getUserId(), Label.Core_JobNotice_SampleData, false, 'Loaded');
-		}
-	}
-
 	/** Runs the one stage the way the stage batch does. */
 	private static void runOneStage(Boolean fails) {
 		SampleDataStageBatch batch = new SampleDataStageBatch(new OneStage(fails));
@@ -113,8 +94,7 @@ private class JobNotificationPathsTest {
 		Assert.areEqual(UserInfo.getUserId(), notice.recipientId, 'To the person who started it');
 		Assert.isNull(notice.targetId, 'No record');
 		Assert.isNull(notice.section, 'No settings section');
-		String sampleDataTab = ModuleDetectionService.firstAdminTab(ModuleDetectionService.MODULE_SAMPLE_DATA);
-		Assert.isNotNull(sampleDataTab, 'The module catalog names the Sample Data tab');
+		String sampleDataTab = JobNotifier.SAMPLE_DATA_TAB;
 		Assert.areEqual(sampleDataTab, notice.tab, 'Opening the Sample Data tab');
 		Assert.areEqual(title, notice.title, 'Saying what happened');
 		Map<String, Object> page = (Map<String, Object>) JSON.deserializeUntyped(
@@ -236,8 +216,6 @@ private class JobNotificationPathsTest {
 		System.runAs(TestUsers.admin()) {
 			notifications(true);
 			SampleDataModules.moduleOverride = new List<SampleDataModule>();
-			SampleDataModules.hostOverride = new NotifyingHost();
-			ModuleDetectionService.installedOverride.put(ModuleDetectionService.MODULE_SAMPLE_DATA, true);
 
 			SampleDataModules.startFirst();
 
@@ -250,14 +228,6 @@ private class JobNotificationPathsTest {
 			Assert.areEqual(0, JobNotifier.sent.size(), 'A stage that worked says nothing');
 			runOneStage(true);
 			assertOneAboutSampleDataTab(
-				title(System.Label.Core_JobNotice_Stopped, System.Label.Core_JobNotice_SampleData)
-			);
-
-			JobNotifier.sent.clear();
-			ModuleDetectionService.installedOverride.put(ModuleDetectionService.MODULE_SAMPLE_DATA, false);
-			runOneStage(true);
-			assertOneAboutSection(
-				JobNotifier.SECTION_GENERAL,
 				title(System.Label.Core_JobNotice_Stopped, System.Label.Core_JobNotice_SampleData)
 			);
 		}
@@ -315,15 +285,13 @@ private class JobNotificationPathsTest {
 			notifications(true);
 			DataJobs.jobErrorsForTest = 1;
 
-			new AutoMergeJob(false, new List<String>(), 'run').finish(null);
 			new SeasonalAddressBatch().finish(null);
 			new HouseholdNamingBatch().finish(null);
 			new DuplicateScanBatch('Contact', new List<String>()).finish(null);
 
-			Assert.areEqual(4, JobNotifier.sent.size(), 'One notification each');
+			Assert.areEqual(3, JobNotifier.sent.size(), 'One notification each');
 			String partStopped = BarnHelp.text('Core', 'Core_DataJobs_PartStopped');
 			List<String> jobNames = new List<String>{
-				System.Label.Core_AutoMerge_RunNotice,
 				System.Label.Core_HealthCheck_JobSeasonalAddresses,
 				System.Label.Core_JobNotice_HouseholdNaming
 			};
@@ -337,7 +305,7 @@ private class JobNotificationPathsTest {
 					BarnHelp.text('Core', 'Core_Duplicates_ScanFinishedWithFailures'),
 					new List<String>{ 'Contact', '0', '1' }
 				),
-				JobNotifier.sent[3].body,
+				JobNotifier.sent[2].body,
 				'The stopped chunk is counted as one not checked'
 			);
 		}

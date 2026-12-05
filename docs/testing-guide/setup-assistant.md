@@ -90,7 +90,7 @@ Note: in an org that stores people as accounts, confirming step 2 also switches 
 |---|---|---|
 | 1 | Go to step 7, **Choose Which Modules to Turn On**. | Core, BarnCRM Rollup Builder, BarnCRM Fundraising, BarnCRM Volunteers, BarnCRM Programs, BarnCRM Logic Models, BarnCRM Grants and BarnCRM Scholarships and Outbound Grants, each **Present** or **Not installed** with **What this module does**. Then "To turn an installed module off or on, or to see what uninstalling one would delete, open the Modules section of BarnCRM Settings." |
 | 2 | Click **Next**. | Step 8, **Bring In Your Data**, with **Load the Sample Data** and **Open Super Importer**. Step 7 shows as done. |
-| 3 | Click **Load the Sample Data**. | The **Sample Data** tab opens with status **Loaded** and **Load Sample Data** disabled. Go back to **Home**. In an org without BarnCRM Sample Data the step instead says "Sample data comes in the BarnCRM Sample Data package, which is not installed in this org. Install it from Module Manager to load the sample set, import your own spreadsheet instead, or skip this step and come back." |
+| 3 | Click **Load the Sample Data**. | The **Sample Data** tab opens with status **Loaded** and **Load Sample Data** disabled. Go back to **Home**. |
 | 4 | Click **Open Super Importer**. | Super Importer opens. Go back to **Home**. |
 | 5 | Click **Next** on step 8. | Step 8 shows as done. Step 9, **Check That Everything Works**, opens. With Fundraising, an **Enter Your First Gift** control is offered. The forward button reads **Finish**. |
 
@@ -113,7 +113,7 @@ Note: in an org that stores people as accounts, confirming step 2 also switches 
 
 ## T-SA-07: Remove Sample Data (the Undo)
 
-**Purpose:** confirm removal deletes every sample record and leaves records you entered. Needs BarnCRM Sample Data (`seed-sample-data.sh` deploys it).
+**Purpose:** confirm removal deletes every sample record and leaves records you entered.
 **Prerequisites:** admin user. Sample data loaded. Create one contact of your own: **First Name** `Rita`, **Last Name** `Real`.
 
 | Step | Action | Expected result |
@@ -126,7 +126,7 @@ Note: in an org that stores people as accounts, confirming step 2 also switches 
 | 6 | Open **Households** and search for `Garcia`, then `Staff Household`. | Neither is found. |
 | 7 | Search **Contacts** for `Rita Real`. | Rita Real is still there. |
 | 8 | With Fundraising, open the **Gifts** tab, **All** list view. | No sample gifts remain. |
-| 9 | With BarnCRM Org Optimizer, run **Health Check** on **Org Optimizer** and look for addresses with no owner. | No address is reported without a person, household or organization; no sample address is left behind. An address you gave Rita Real is still there. |
+| 9 | Run **Health Check** on **Org Checkup** and look for addresses with no owner. | No address is reported without a person, household or organization; no sample address is left behind. An address you gave Rita Real is still there. |
 
 **Cleanup:** run T-SA-08 to load the sample data again.
 
@@ -141,11 +141,11 @@ Note: in an org that stores people as accounts, confirming step 2 also switches 
 | 2 | Click **Confirm**. | Status **Loading**; both buttons disabled. |
 | 3 | Wait for it to finish. | Status **Loaded** and a "Sample data loaded." toast. **Households** 200, **Contacts** 440, **Organizations** 25; **Relationships** and **Affiliations** above zero. |
 | 4 | Open the bell. | One notification, **Sample data load finished**: "200 households, 440 people and 25 organizations are ready to explore." |
-| 5 | Click the notification. | **BarnCRM Settings** opens on **General**. |
+| 5 | Click the notification. | The **Sample Data** tab opens. |
 | 6 | Open **Households**, find **The Garcia Family**. | It exists, with its members. In the simple way of belonging, **Primary Contact** names its first person, and so does every other sample household's (a list view with a Primary Contact column shows none blank). |
 | 7 | With Fundraising, open **BarnCRM Settings**, **Rollups**, and select **Recalculate**. | Giving totals fill in (see [Load sample data](before-you-test.md#load-sample-data)). |
 | 8 | On an org where **Households** is **Off** (for example one where first-run setup left it unticked), load sample data, then open the **Accounts** tab and search for "Garcia". | **The Garcia Family** is named from its people, with both greetings and a member count filled in. No sample household is named just "Household". |
-| 9 | Back on **Sample Data**, read the tiles; then open **Find**, **Saved Queries**, and **Data Manager**, **Backup Sets**. | A **Saved Queries** tile shows 3. Find lists **Sample: People in Rochester**, **Sample: People Born Before 1960** and **Sample: Organizations Backup**, and each runs. Backup Sets lists **Sample: Organizations Backup**. |
+| 9 | Back on **Sample Data**, read the tiles; then open **Find**, **Saved Queries**, and, with Admin and Data Management, **Archive and Backup**, **Backup Sets**. | A **Saved Queries** tile shows 3. Find lists **Sample: People in Rochester**, **Sample: People Born Before 1960** and **Sample: Organizations Backup**, and each runs. Backup Sets lists **Sample: Organizations Backup**. |
 | 10 | Open Susan Patel's household, then Susan Patel. | The household's addresses include a **Seasonal** address in Naples, FL from 1 December to 31 March. Susan's activity history holds the completed meeting **Call before the winter move**. |
 
 **Cleanup:** None (leave sample data loaded).
@@ -153,16 +153,16 @@ Note: in an org that stores people as accounts, confirming step 2 also switches 
 ## T-SA-09: Sample Data and the Assistant Without Permission
 
 **Purpose:** confirm only administrators get the Sample Data tab, and a user without Manage BarnCRM Settings cannot load or remove sample data or see the checklist.
-**Prerequisites:** BarnCRM Sample Data installed; read-only user, then staff user.
+**Prerequisites:** read-only user, then staff user.
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | As read-only, open the App Launcher and search for "Sample Data". | No **Sample Data** tab: the package gives it to BarnCRM Admin holders only. |
+| 1 | As read-only, open the App Launcher and search for "Sample Data". | No **Sample Data** tab: only the BarnCRM Admin role gives it. |
 | 2 | Open **Home**. | No **Setup Checklist** and no **Setup Complete** tile. |
 | 3 | Repeat steps 1 and 2 as staff. | The same. |
-| 4 | As admin, assign the **Sample Data** permission set by itself to the staff user in Setup. As staff, open the **Sample Data** tab. | The card shows its status and counts, and "You need the Manage BarnCRM Settings permission to load or remove sample data." There is no **Load Sample Data** or **Remove Sample Data**. |
+| 4 | As admin, in Setup create a permission set `Sample Data Test` with the **Sample Data** tab visible and the `SampleDataController` Apex class, and assign it to the staff user. As staff, open the **Sample Data** tab. | The card shows its status and counts, and "You need the Manage BarnCRM Settings permission to load or remove sample data." There is no **Load Sample Data** or **Remove Sample Data**. |
 
-**Cleanup:** Remove the **Sample Data** permission set from the staff user.
+**Cleanup:** Delete the `Sample Data Test` permission set.
 
 ## T-SA-10: In-App Tips
 

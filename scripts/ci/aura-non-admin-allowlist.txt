@@ -64,6 +64,7 @@ QueryFieldCatalog # not yet
 ReceiptController # not yet
 RecurringHealthController # not yet
 SampleDataLoader # admin only: Sample Data page, an admin tool
+SampleDataModules # admin only: Sample Data page counts, an admin tool
 ScholarshipAwards # not yet
 ScholarshipReviews # not yet
 ScholarshipsController # not yet

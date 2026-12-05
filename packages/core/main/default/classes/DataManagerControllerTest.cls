@@ -226,6 +226,11 @@ private class DataManagerControllerTest {
 			Assert.areEqual('Archive_And_Backup', links[0].tabName);
 			Assert.areEqual('backup', links[0].panel);
 			Assert.areEqual(ToolLink.GROUP_FIND_CHANGE, links[0].groupName, 'Find and Change unless it says otherwise');
+			Assert.areEqual(
+				NamespaceUtil.stateKey('panel'),
+				DataManagerController.panelStateKey(),
+				'The page state key'
+			);
 		}
 	}
 

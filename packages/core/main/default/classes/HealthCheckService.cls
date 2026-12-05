@@ -5,10 +5,8 @@
  * This class is the seam Health Check's checks are written against: the vocabulary every check
  * shares (the Finding, the severities, the categories, the fix targets), the report the panel
  * receives, the limit guard, and the isolated run of every installed module's extension. The
- * runner itself, Core's own checks in reading order, the fixes and the panel are the Org
- * Optimizer module's (`HealthCheckRunner`), so a module's checks and Core's own check
- * contributors (`FieldHistoryService`, `ModuleSetups`, `AddressMatchKeyHandler`)
- * compile without it. `runInstalled()` reaches the runner by name when the module is installed.
+ * runner, Core's own checks in reading order, lives in `HealthCheckRunner`; the panel
+ * (`healthCheckPanel`) shows the report on the Org Checkup tab.
  *
  * A dependent package that owns data Core may not name (a gift, a receipt, an accounting
  * period) adds its own findings through `HealthCheckExtension`, found by `HealthCheckExtensions` with
@@ -513,14 +511,9 @@ public with sharing class HealthCheckService {
 		Finding run();
 	}
 
-	/**
-	 * Every finding of a full Health Check, or null when the Org Optimizer module, which holds
-	 * the runner, is not installed (`HealthCheckRun`). A null is never a clean org: the
-	 * caller says Health Check is not available.
-	 */
+	/** Every finding of a full Health Check, Core's checks and every installed module's. */
 	public static List<Finding> runInstalled() {
-		HealthCheckRun runner = (HealthCheckRun) ModuleExtensions.first(HealthCheckRun.class);
-		return runner == null ? null : runner.findings();
+		return HealthCheckRunner.run();
 	}
 
 	/**

@@ -52,7 +52,7 @@
         <fullName>Core_OrgOptimizer_BadgeErrors</fullName>
         <categories>OrgOptimizer</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Org Optimizer: Health Check tile badge; {0} errors in the last run</shortDescription>
         <value>Needs Fixing: {0}</value>
     </labels>
@@ -92,7 +92,7 @@
         <fullName>Core_OrgOptimizer_HealthCheckNotRunHeading</fullName>
         <categories>OrgOptimizer</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Org Optimizer: heading in the Health Check section before it runs</shortDescription>
         <value>Health Check Runs When You Ask</value>
     </labels>
@@ -116,7 +116,7 @@
         <fullName>Core_OrgOptimizer_RunHealthCheck</fullName>
         <categories>OrgOptimizer</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Org Optimizer: button that runs Health Check</shortDescription>
         <value>Run Health Check</value>
     </labels>

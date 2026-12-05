@@ -46,11 +46,11 @@ private class SettingStoreTest {
 	@IsTest
 	static void aSettingNothingSavedReadsItsShippedDefault() {
 		System.runAs(TestUsers.admin()) {
-			Assert.isFalse(SettingStore.has('Fuzzy_Match_Threshold'), 'nothing is saved yet');
-			Assert.areEqual(90, SettingStore.value('Fuzzy_Match_Threshold'), 'the shipped default');
+			Assert.isFalse(SettingStore.has('Merge_Journal_Retention_Days'), 'nothing is saved yet');
+			Assert.areEqual(365, SettingStore.value('Merge_Journal_Retention_Days'), 'the shipped default');
 			Assert.areEqual(
-				90,
-				SettingsService.coreNumber('Fuzzy_Match_Threshold__c').intValue(),
+				365,
+				SettingsService.coreNumber('Merge_Journal_Retention_Days__c').intValue(),
 				'Core reads the default'
 			);
 		}
@@ -59,21 +59,25 @@ private class SettingStoreTest {
 	@IsTest
 	static void aSavedValueWinsOverTheDefault() {
 		System.runAs(TestUsers.admin()) {
-			SettingsService.setForTest('Fuzzy_Match_Threshold__c', 85);
+			SettingsService.setForTest('Merge_Journal_Retention_Days__c', 85);
 
-			Assert.areEqual(85, SettingStore.value('Fuzzy_Match_Threshold'), 'the saved value');
-			Assert.areEqual(85, SettingsService.coreNumber('Fuzzy_Match_Threshold__c').intValue(), 'Core reads it');
+			Assert.areEqual(85, SettingStore.value('Merge_Journal_Retention_Days'), 'the saved value');
+			Assert.areEqual(
+				85,
+				SettingsService.coreNumber('Merge_Journal_Retention_Days__c').intValue(),
+				'Core reads it'
+			);
 		}
 	}
 
 	@IsTest
 	static void aValueThatIsNotJsonFallsBackToTheDefault() {
 		System.runAs(TestUsers.admin()) {
-			SettingStore.setForTest('Fuzzy_Match_Threshold', null);
+			SettingStore.setForTest('Merge_Journal_Retention_Days', null);
 			Assert.isNull(SettingStore.parse('not json'), 'not JSON reads as nothing');
 			Assert.areEqual('Both', SettingStore.parse('"Both"'), 'a JSON text');
 			Assert.areEqual(true, SettingStore.parse('true'), 'a JSON boolean');
-			Assert.areEqual(90, SettingStore.value('Fuzzy_Match_Threshold'), 'blank reads as the default');
+			Assert.areEqual(365, SettingStore.value('Merge_Journal_Retention_Days'), 'blank reads as the default');
 		}
 	}
 
@@ -89,12 +93,12 @@ private class SettingStoreTest {
 			// State rows are the store's to write in system mode, never a person's.
 			insert as system new Nightly_Job__c(Name = 'Mixed DML probe', Kind__c = 'State');
 			Id deploymentId = SettingStore.save(
-				new List<SettingStore.Change>{ change('Fuzzy_Match_Threshold', '85') },
+				new List<SettingStore.Change>{ change('Merge_Journal_Retention_Days', '85') },
 				true
 			);
 			Assert.isNull(deploymentId, 'not sent in this transaction');
 			Assert.isNull(deployer.container, 'nothing deployed yet');
-			Assert.areEqual(85, SettingStore.value('Fuzzy_Match_Threshold'), 'read back at once');
+			Assert.areEqual(85, SettingStore.value('Merge_Journal_Retention_Days'), 'read back at once');
 			Test.stopTest();
 
 			Assert.areEqual(1, deployer.container.getMetadata().size(), 'sent by the queued job');
@@ -109,7 +113,7 @@ private class SettingStoreTest {
 
 			Id deploymentId = SettingStore.save(
 				new List<SettingStore.Change>{
-					change('Fuzzy_Match_Threshold', '85'),
+					change('Merge_Journal_Retention_Days', '85'),
 					change('Job_Notifications', 'false')
 				},
 				true
@@ -118,9 +122,9 @@ private class SettingStoreTest {
 			Assert.areEqual(JOB, deploymentId, 'the deployment Id is returned');
 			Assert.areEqual(2, deployer.container.getMetadata().size(), 'one deployment of both values');
 			Metadata.CustomMetadata record = (Metadata.CustomMetadata) deployer.container.getMetadata()[0];
-			Assert.isTrue(record.fullName.endsWith('Setting_Value.Fuzzy_Match_Threshold'), record.fullName);
+			Assert.isTrue(record.fullName.endsWith('Setting_Value.Merge_Journal_Retention_Days'), record.fullName);
 			Assert.areEqual('85', record.values[0].value, 'the value as JSON');
-			Assert.areEqual(85, SettingStore.value('Fuzzy_Match_Threshold'), 'read back in this transaction');
+			Assert.areEqual(85, SettingStore.value('Merge_Journal_Retention_Days'), 'read back in this transaction');
 			Assert.areEqual(0, [SELECT COUNT() FROM Setting_Change__c], 'audited only once it succeeds');
 		}
 	}
@@ -130,12 +134,12 @@ private class SettingStoreTest {
 		System.runAs(TestUsers.admin()) {
 			SettingStore.deployer = new RefusingDeployer();
 			try {
-				SettingStore.save(new List<SettingStore.Change>{ change('Fuzzy_Match_Threshold', '85') }, true);
+				SettingStore.save(new List<SettingStore.Change>{ change('Merge_Journal_Retention_Days', '85') }, true);
 				Assert.fail('a refused deployment is refused');
 			} catch (SettingStore.SettingStoreException expected) {
 				Assert.isTrue(expected.getMessage().contains('Apex'), 'names the Setup switch');
 			}
-			Assert.isFalse(SettingStore.has('Fuzzy_Match_Threshold'), 'nothing pending');
+			Assert.isFalse(SettingStore.has('Merge_Journal_Retention_Days'), 'nothing pending');
 		}
 	}
 
@@ -147,7 +151,7 @@ private class SettingStoreTest {
 
 			Test.startTest();
 			new SettingValueDeployCallback(
-					new List<SettingStore.Change>{ change('Fuzzy_Match_Threshold', '85') },
+					new List<SettingStore.Change>{ change('Merge_Journal_Retention_Days', '85') },
 					true,
 					UserInfo.getUserId()
 				)
@@ -155,7 +159,11 @@ private class SettingStoreTest {
 			Test.stopTest();
 
 			Setting_Change__c row = [SELECT Setting_Name__c, New_Value__c, Deployment_Id__c FROM Setting_Change__c];
-			Assert.areEqual('BarnCRM_Settings__c.Fuzzy_Match_Threshold__c', row.Setting_Name__c, 'named as before');
+			Assert.areEqual(
+				'BarnCRM_Settings__c.Merge_Journal_Retention_Days__c',
+				row.Setting_Name__c,
+				'named as before'
+			);
 			Assert.areEqual('85', row.New_Value__c, 'the new value');
 			Assert.areEqual(JOB, row.Deployment_Id__c, 'findable by the deployment');
 			Assert.isTrue(CustomMetadataManagerSelector.hasSucceeded(JOB), 'the console sees it finished');
@@ -203,7 +211,7 @@ private class SettingStoreTest {
 
 			Test.startTest();
 			new SettingValueDeployCallback(
-					new List<SettingStore.Change>{ change('Fuzzy_Match_Threshold', '85') },
+					new List<SettingStore.Change>{ change('Merge_Journal_Retention_Days', '85') },
 					true,
 					UserInfo.getUserId()
 				)
@@ -220,17 +228,21 @@ private class SettingStoreTest {
 	static void aConsoleSaveIsAppliedThroughTheStoreInATest() {
 		System.runAs(TestUsers.admin()) {
 			Test.startTest();
-			SettingsService.saveValues(new Map<String, Object>{ 'Fuzzy_Match_Threshold__c' => 95 });
+			SettingsService.saveValues(new Map<String, Object>{ 'Merge_Journal_Retention_Days__c' => 95 });
 			Test.stopTest();
 
-			Assert.areEqual(95, SettingsService.coreNumber('Fuzzy_Match_Threshold__c').intValue(), 'saved');
-			Assert.areEqual(95, ((Decimal) SettingsService.getValue('Fuzzy_Match_Threshold__c')).intValue(), 'stored');
+			Assert.areEqual(95, SettingsService.coreNumber('Merge_Journal_Retention_Days__c').intValue(), 'saved');
+			Assert.areEqual(
+				95,
+				((Decimal) SettingsService.getValue('Merge_Journal_Retention_Days__c')).intValue(),
+				'stored'
+			);
 			Assert.areEqual(
 				1,
 				[
 					SELECT COUNT()
 					FROM Setting_Change__c
-					WHERE Setting_Name__c = 'BarnCRM_Settings__c.Fuzzy_Match_Threshold__c'
+					WHERE Setting_Name__c = 'BarnCRM_Settings__c.Merge_Journal_Retention_Days__c'
 				],
 				'audited once'
 			);
@@ -250,7 +262,7 @@ private class SettingStoreTest {
 			Assert.isTrue(SettingsState.flag('Match_Keys_Filled__c'), 'the marker read back');
 			Assert.areEqual(2, [SELECT COUNT() FROM Nightly_Job__c WHERE Kind__c = 'State'], 'one row per key');
 			Assert.isTrue(SettingsState.isStateKey('Setup_Steps_Completed__c'), 'a setup marker is state');
-			Assert.isFalse(SettingsState.isStateKey('Fuzzy_Match_Threshold__c'), 'a setting is not');
+			Assert.isFalse(SettingsState.isStateKey('Merge_Journal_Retention_Days__c'), 'a setting is not');
 		}
 	}
 

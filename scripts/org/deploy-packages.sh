@@ -971,18 +971,12 @@ if [[ "$CORE_ONLY" -eq 0 ]]; then
   MODULES+=(memberships)
   # Project Management depends on Core only (project management module).
   MODULES+=(projects)
-  # Address Verification depends on Core only.
-  MODULES+=(addressverification)
-  # Advanced Reporting depends on Core only; module objects are read by name.
-  MODULES+=(reporting)
   # BarnCRM Connector depends on Core only.
   MODULES+=(connector)
-  # Migration depends on Core only; kits ship in the packages that own their records and are
-  # found by name.
-  MODULES+=(migration)
-  # Org Optimizer (with Health Check) and Sample Data depend on Core only; Core finds each by
-  # the class its catalog row names.
-  MODULES+=(orgoptimizer sampledata)
+  # Admin and Data Management (Org Optimizer, Advanced Reporting, Address Verification and the
+  # Migration Assistant) depends on Core only; Core finds each area by the class its catalog
+  # row names, and module objects and kits are read by name.
+  MODULES+=(admindata)
   RECORD_PACKAGES+=("${MODULES[@]}")
   # MODULE APPS ON A CAPPED ORG (module apps). A scratch or Developer Edition org refuses
   # a custom app past about 10 (barn-sales and oi-test, 2026-11-07). On such an org the modules
@@ -1067,7 +1061,7 @@ if [[ "$CORE_ONLY" -eq 0 ]]; then
   # metadata-format package; the repository's app files are never changed. --all writes every
   # host app deployed here, so each holds exactly its own tabs plus the modules deployed here,
   # and a module left out has its tabs taken out.
-  deployed_modules=(rollups nonprofit forms events payments memberships projects addressverification reporting connector migration orgoptimizer sampledata)
+  deployed_modules=(rollups nonprofit forms events payments memberships projects connector admindata)
   APP_TABS_DIR="$(mktemp -d)"
   python3 scripts/org/module-app-tabs.py --all "$APP_TABS_DIR" "${deployed_modules[@]}" || exit 1
   deploy_stage "Module tabs in the BarnCRM apps" --metadata-dir "$APP_TABS_DIR" || exit $?
@@ -1097,7 +1091,7 @@ if [[ "$CORE_ONLY" -eq 0 ]]; then
   # BarnCRM Settings.
   if [[ "$SOURCE_POST_INSTALL" == "1" ]]; then
     SETUP_MODULES=(Rollups Giving Volunteers Programs LogicModels Funders Scholarships)
-    SETUP_MODULES+=(Forms Events Portal Payments Memberships Projects AddressVerification Reporting Connector Migration OrgOptimizer SampleData)
+    SETUP_MODULES+=(Forms Events Portal Payments Memberships Projects AddressVerification Reporting Connector Migration OrgOptimizer)
     for module in "${SETUP_MODULES[@]}"; do
       echo ""
       echo "== Running the ${module} module's setup steps =="

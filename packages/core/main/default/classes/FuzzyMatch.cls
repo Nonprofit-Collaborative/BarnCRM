@@ -11,12 +11,14 @@
  *
  * It reads no data and holds no state.
  */
+@NamespaceAccessible
 public inherited sharing class FuzzyMatch {
 	/** Jaro-Winkler's standard weight for a shared start, and the longest start it counts. */
 	private static final Double PREFIX_WEIGHT = 0.1;
 	private static final Integer MAX_PREFIX = 4;
 
 	/** Lower case, every run of characters that is not a letter or a digit as one space. */
+	@NamespaceAccessible
 	public static String normalize(String value) {
 		if (value == null) {
 			return '';
@@ -25,6 +27,7 @@ public inherited sharing class FuzzyMatch {
 	}
 
 	/** How alike two values are, from 0 to 1, after normalizing both; 0 when either is blank. */
+	@NamespaceAccessible
 	public static Double score(String first, String second) {
 		String a = normalize(first);
 		String b = normalize(second);

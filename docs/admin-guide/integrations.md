@@ -49,7 +49,7 @@ Each product shows:
 - **Learn More**, which opens the product's own page in a new tab. The page has no install
   links: find and install a product from its own page.
 - **Start Migration**, when the product is installed, BarnCRM has a migration kit for it and
-  the optional BarnCRM Migration package is installed, shown to people with Manage BarnCRM
+  the optional BarnCRM Admin and Data Management package is installed, shown to people with Manage BarnCRM
   Settings. One button per kit, each with the kit's name. It opens that kit on the
   [Migration Assistant](migration-assistant.md) tab.
 

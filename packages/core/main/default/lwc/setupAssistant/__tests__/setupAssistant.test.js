@@ -473,10 +473,9 @@ describe('c-setup-assistant', () => {
     expect(element.shadowRoot.querySelector('[data-id="naming-panel"]')).not.toBeNull();
   });
 
-  it('opens the Sample Data tab when the Sample Data package is installed', async () => {
+  it('opens the Sample Data tab', async () => {
     getState.mockResolvedValue(
       state({
-        sampleDataAvailable: true,
         completedKeys: ['coexistence', 'naming', 'moduledefaults', 'access', 'identity', 'modules']
       })
     );
@@ -486,28 +485,10 @@ describe('c-setup-assistant', () => {
     click(element, 'load-sample');
     await settle();
 
-    expect(element.shadowRoot.querySelector('[data-id="sample-missing"]')).toBeNull();
     expect(mockNavigate).toHaveBeenCalledWith({
       type: 'standard__navItemPage',
       attributes: { apiName: 'Sample_Data' }
     });
-  });
-
-  it('says how to get sample data when the Sample Data package is not installed', async () => {
-    getState.mockResolvedValue(
-      state({
-        sampleDataAvailable: false,
-        completedKeys: ['coexistence', 'naming', 'moduledefaults', 'access', 'identity', 'modules']
-      })
-    );
-    const element = build();
-    await settle();
-
-    click(element, 'load-sample');
-    await settle();
-
-    expect(element.shadowRoot.querySelector('[data-id="sample-missing"]')).not.toBeNull();
-    expect(mockNavigate).not.toHaveBeenCalled();
   });
 
   it('shows the button a module adds to the last step', async () => {

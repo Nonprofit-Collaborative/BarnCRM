@@ -8,7 +8,7 @@
   </values>
   <values>
     <field>Package_Folder__c</field>
-    <value xsi:type="xsd:string">orgoptimizer</value>
+    <value xsi:type="xsd:string">admindata</value>
   </values>
   <values>
     <field>Install_Version_Id__c</field>
@@ -44,7 +44,7 @@
   </values>
   <values>
     <field>Extensions__c</field>
-    <value xsi:type="xsd:string">HealthCheckRun: HealthCheckRunner; NightlyStepProvider: AdminDataNightlyJobProvider; PersonErasureExtension: ArchiveErasureExtension; DuplicatePairSource: FuzzyPairing; ToolLinkProvider: AdminDataToolLinks</value>
+    <value xsi:type="xsd:string">NightlyStepProvider: AdminDataNightlyJobProvider; PersonErasureExtension: ArchiveErasureExtension; DuplicatePairSource: FuzzyPairing; ToolLinkProvider: AdminDataToolLinks; RecordCleanupExtension: FieldUtilizationCleanup</value>
   </values>
   <values>
     <field>Beta__c</field>

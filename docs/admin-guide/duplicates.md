@@ -148,7 +148,9 @@ In **BarnCRM Settings**, the **Duplicate Matching** section holds the tool's set
 on the one Setup step (keep the duplicate rules active, give reviewers Duplicate Review) and
 the **Duplicate Matching** row, whose **Open This Page** button opens the tab. The scan always
 checks every person and household with your active duplicate rules, your active match sources
-and similar names. Two settings sit beside the row, each with a default you can change:
+and, with the optional BarnCRM Admin and Data Management package, similar names. These settings
+sit beside the row, each with a default you can change (the package brings all but **Merge rule
+for other fields**):
 
 - **Fuzzy name match** (default 90): how alike two names must be, in percent, before the scan
   pairs two people by name. From 80 to 100; 100 pairs only names that are the same once case,
@@ -163,7 +165,8 @@ and similar names. Two settings sit beside the row, each with a default you can 
 
 ### Similar Names
 
-In each pass over people, the scan scores the names of people who share a last name or an email,
+With the optional BarnCRM Admin and Data Management package installed, in each pass over people,
+the scan scores the names of people who share a last name or an email,
 from 0 to 100 percent alike (case, spacing and punctuation do not count). Two people at or above
 **Fuzzy name match** are listed when they also:
 
@@ -204,7 +207,8 @@ when two funds are compared; you can still change it before you merge.
 ### Auto-Merge
 
 **Auto-Merge** merges the obvious duplicates in one go, so you stop merging them one pair at a
-time. It needs Manage BarnCRM Settings (BarnCRM Admin) and BarnCRM Duplicate Review, like the
+time. It comes with the optional BarnCRM Admin and Data Management package ([Installing](installing.md)).
+It needs Manage BarnCRM Settings (BarnCRM Admin) and BarnCRM Duplicate Review, like the
 review list it works from. It is on the **Advanced Duplicates** tab: on the **Duplicate
 Matching** tab, under **More Duplicate Tools**, select **Auto-Merge**.
 
@@ -239,7 +243,7 @@ two people are separate again; the next scan suggests them again.
 
 **Merge Records** merges two records of the same BarnCRM object: two funds, two appeals, two
 programs, two import mappings, and so on. People and households keep their own merge (above).
-It is off on a new install, and the area says so: turn on **Turn on merge records** in
+It comes with the optional BarnCRM Admin and Data Management package. It is off on a new install, and the area says so: turn on **Turn on merge records** in
 **BarnCRM Settings**, **Duplicate Matching**. It needs Manage BarnCRM Settings (BarnCRM Admin).
 
 The objects offered are BarnCRM's own objects that you may edit, delete and restore from the
