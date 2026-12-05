@@ -60,7 +60,7 @@
         <fullName>Core_SuperTransform_Action</fullName>
         <categories>SuperTransform</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Super Transformer: Action picker label in a change row</shortDescription>
         <value>Action</value>
     </labels>

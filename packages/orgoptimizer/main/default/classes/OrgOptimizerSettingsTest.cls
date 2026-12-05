@@ -1,5 +1,5 @@
 /**
- * The Org Optimizer module's Settings rows: its thresholds and the Setup Changes retention sit
+ * The Org Optimizer module's Settings rows: its thresholds sit
  * in their own Org Optimizer section, not under General, and the Health and Error Log rows
  * link out to Org Optimizer for an administrator.
  */
@@ -39,12 +39,11 @@ private class OrgOptimizerSettingsTest {
 					'Stale_Record_Years__c',
 					'Unused_Login_Days__c',
 					'Unused_Report_Days__c',
-					'Setup_Change_Retention_Days__c',
 					'Field_Utilization_Retention_Days__c',
 					'Old_Api_Version__c'
 				},
 				shown.get(SettingSections.ORG_OPTIMIZER),
-				'The thresholds and the Setup Changes retention are under Org Optimizer'
+				'The thresholds are under Org Optimizer'
 			);
 			Assert.isFalse(
 				shown.get(SettingSections.GENERAL).contains('Unused_Login_Days__c'),

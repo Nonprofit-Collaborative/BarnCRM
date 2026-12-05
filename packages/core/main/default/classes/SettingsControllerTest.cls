@@ -1299,7 +1299,6 @@ private class SettingsControllerTest {
 				effectiveDefaultRow('Test_Membership', 'Household_Membership_Mode__c', 'Picklist'),
 				effectiveDefaultRow('Test_Coexistence', 'Coexistence_Mode__c', 'Picklist'),
 				effectiveDefaultRow('Test_Pattern', 'Household_Name_Pattern__c', 'Text'),
-				optimizerRow(),
 				setupValueRow()
 			};
 			OrgShapeDetector.overrideShape = new OrgShapeDetector.OrgShape();
@@ -1335,11 +1334,6 @@ private class SettingsControllerTest {
 				'The {LastName} Family',
 				valueByKey.get('Household_Name_Pattern__c'),
 				'A text setting shows its shipped pattern'
-			);
-			Assert.areEqual(
-				'730',
-				valueByKey.get('Setup_Change_Retention_Days__c'),
-				'An Org Optimizer threshold shows its default in its own section'
 			);
 			Assert.areEqual(
 				'Barn Rescue',
@@ -1474,17 +1468,6 @@ private class SettingsControllerTest {
 			);
 			Assert.areEqual(1, SettingsController.getRecentChanges(10).size(), 'One change, one history row');
 		}
-	}
-
-	/** An Org Optimizer section setting Core itself defines, so the test runs with Core alone. */
-	private static Setting_Definition__mdt optimizerRow() {
-		Setting_Definition__mdt row = effectiveDefaultRow(
-			'Test_Setup_Change_Retention',
-			'Setup_Change_Retention_Days__c',
-			'Number'
-		);
-		row.Section__c = SettingSections.ORG_OPTIMIZER;
-		return row;
 	}
 
 	private static Setting_Definition__mdt setupValueRow() {

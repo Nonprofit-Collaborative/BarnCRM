@@ -133,14 +133,7 @@
         "Saved_Query__c.Shared__c": {"editable": "true", "readable": "true"},
         "Saved_Transform__c.Definition_JSON__c": {"editable": "true", "readable": "true"},
         "Saved_Transform__c.Kind__c": {"editable": "true", "readable": "true"},
-        "Saved_Transform__c.Object_Name__c": {"editable": "true", "readable": "true"},
-        "Setup_Change__c.Action__c": {"editable": "false", "readable": "true"},
-        "Setup_Change__c.Audit_Trail_Id__c": {"editable": "false", "readable": "true"},
-        "Setup_Change__c.Changed_At__c": {"editable": "false", "readable": "true"},
-        "Setup_Change__c.Changed_By__c": {"editable": "false", "readable": "true"},
-        "Setup_Change__c.Delegate_User__c": {"editable": "false", "readable": "true"},
-        "Setup_Change__c.Display__c": {"editable": "false", "readable": "true"},
-        "Setup_Change__c.Section__c": {"editable": "false", "readable": "true"}
+        "Saved_Transform__c.Object_Name__c": {"editable": "true", "readable": "true"}
       },
       "objectPermissions": {
         "Archived_Record__b": {"allowCreate": "true", "allowDelete": "false", "allowEdit": "false", "allowRead": "true", "modifyAllRecords": "false", "viewAllRecords": "false"},
@@ -151,8 +144,7 @@
         "Merge_Journal__c": {"allowCreate": "true", "allowDelete": "true", "allowEdit": "true", "allowRead": "true", "modifyAllRecords": "true", "viewAllRecords": "true"},
         "Nightly_Job__c": {"allowCreate": "false", "allowDelete": "false", "allowEdit": "false", "allowRead": "true", "modifyAllRecords": "false", "viewAllRecords": "true"},
         "Saved_Query__c": {"allowCreate": "true", "allowDelete": "true", "allowEdit": "true", "allowRead": "true", "modifyAllRecords": "false", "viewAllRecords": "false"},
-        "Saved_Transform__c": {"allowCreate": "true", "allowDelete": "true", "allowEdit": "true", "allowRead": "true", "modifyAllRecords": "true", "viewAllRecords": "true"},
-        "Setup_Change__c": {"allowCreate": "false", "allowDelete": "false", "allowEdit": "false", "allowRead": "true", "modifyAllRecords": "false", "viewAllRecords": "true"}
+        "Saved_Transform__c": {"allowCreate": "true", "allowDelete": "true", "allowEdit": "true", "allowRead": "true", "modifyAllRecords": "true", "viewAllRecords": "true"}
       },
       "tabSettings": {
         "Automation": {"visibility": "Visible"},

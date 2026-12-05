@@ -193,14 +193,6 @@
         <value>Error Digest Email</value>
     </labels>
     <labels>
-        <fullName>Core_HealthCheck_JobSetupChanges</fullName>
-        <categories>Core</categories>
-        <language>en_US</language>
-        <protected>true</protected>
-        <shortDescription>Name of the nightly job that copies the Setup Audit Trail.</shortDescription>
-        <value>Setup Changes Copy</value>
-    </labels>
-    <labels>
         <fullName>Core_HealthCheck_JobEmptyHouseholds</fullName>
         <categories>Core</categories>
         <language>en_US</language>

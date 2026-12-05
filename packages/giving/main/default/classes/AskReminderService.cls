@@ -40,8 +40,8 @@ public with sharing class AskReminderService {
 	/**
 	 * Whether an ask reminder pass is waiting or running, whoever started it. Two passes at once
 	 * could both read a donor before either stamps it and make two tasks, so a second start is
-	 * skipped. Read in system mode, as `SetupChangeCopyJob.isRunning` is: without View Setup a
-	 * person sees only their own jobs, and the answer is a yes or no about job status only.
+	 * skipped. Read in system mode: without View Setup a person sees only their own jobs, and
+	 * the answer is a yes or no about job status only.
 	 */
 	public static Boolean isRunning() {
 		return [

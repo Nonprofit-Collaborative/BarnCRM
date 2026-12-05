@@ -342,4 +342,44 @@
         <shortDescription>Shared: completed, as a status or column</shortDescription>
         <value>Completed</value>
     </labels>
+    <labels>
+        <fullName>Core_SetupChanges_From</fullName>
+        <categories>Core, Shared</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Shared: first day filter</shortDescription>
+        <value>From</value>
+    </labels>
+    <labels>
+        <fullName>Core_SetupChanges_To</fullName>
+        <categories>Core, Shared</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Shared: last day filter</shortDescription>
+        <value>To</value>
+    </labels>
+    <labels>
+        <fullName>Core_SetupChanges_ColChangedAt</fullName>
+        <categories>Core, Shared</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Shared: column for when the change was made</shortDescription>
+        <value>Changed At</value>
+    </labels>
+    <labels>
+        <fullName>Core_SetupChanges_ColChangedBy</fullName>
+        <categories>Core, Shared</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Shared: column for the user who made the change</shortDescription>
+        <value>Changed By</value>
+    </labels>
+    <labels>
+        <fullName>Core_SetupChanges_ColSection</fullName>
+        <categories>Core, Shared</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Shared: column for the Setup area</shortDescription>
+        <value>Section</value>
+    </labels>
 </CustomLabels>

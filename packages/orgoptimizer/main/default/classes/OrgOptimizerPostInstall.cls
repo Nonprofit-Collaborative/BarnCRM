@@ -10,7 +10,7 @@
  *    Optimizer (`ModuleAccessSyncs`; a permission set assignment is a setup object write).
  *
  * Nothing else changes: the package's settings are fields of BarnCRM Settings, and its records
- * (Setup Changes, field use counts) are Core objects.
+ * (field use counts) are Core objects.
  */
 @NamespaceAccessible
 public with sharing class OrgOptimizerPostInstall implements InstallHandler, ModuleSetup {

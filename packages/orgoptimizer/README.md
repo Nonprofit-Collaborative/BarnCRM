@@ -4,7 +4,7 @@
 
 Org Optimizer and Health Check: the Org Optimizer page with Health Check and its fixes, Data Quality, Field
 Utilization, Picklist Usage, the Data Dictionary, the AI Readiness export, Storage, Unused
-Setup, Setup Changes, Report Subscriptions, Access Explorer and Field Access Manager. Optional,
+Setup, Report Subscriptions, Access Explorer and Field Access Manager. Optional,
 in both editions: install it from Module Manager. Without it, Core runs as before and its
 pages that link here hide the link.
 
@@ -18,7 +18,7 @@ with its own.
 
 ## Contents
 
-- Objects: none. Its records and settings are Core's: Setup Changes (`Setup_Change__c`), the
+- Objects: none. Its records and settings are Core's: the
   saved field use counts (`Field_Utilization_Snapshot__c`), the last Health Check result, and
   the threshold and retention fields of BarnCRM Settings.
 - Apex: `HealthCheckRunner` (every check, in order; Core's `HealthCheckRun` seam),
@@ -26,7 +26,7 @@ with its own.
   `HealthCheckHouseholdChecks`, `HealthCheckOrgShapeChecks`, `HealthCheckSettingsChecks`,
   `OrgOptimizerObjectChecks`), the page controllers (`DataHygieneController`,
   `FieldUtilizationController`, `DataDictionaryController`, `OrgOptimizerSetupController`,
-  `OrgOptimizerStorageController`, `SetupChangeController`, `ReportSubscriptions`,
+  `OrgOptimizerStorageController`, `ReportSubscriptions`,
   `AccessExplorerController`, `FieldAccessController`) and their services (among them
   `PicklistUsageService` and `AutomationInventoryService`), the Health Check reads
   `UserAccessSelector` and `PersonLinkOrphanSelector`, and `OrgOptimizerPostInstall`.
@@ -44,8 +44,7 @@ with its own.
 The Health Check vocabulary and seams (`HealthCheckService`, `HealthCheckExtension(s)`,
 `HealthCheckFixExtension`, `HealthCheckRun`, `HealthCheckFixes`, `HealthCheckSkew`), so module
 checks compile against Core alone; `BarnInstallCheck.runHealthCheck`, which reports
-`available` false without this package; the nightly Setup Changes copy (`SetupChangeCopyJob`,
-which runs only while this package is installed) and the record cleanup of saved counts;
+`available` false without this package; the record cleanup of saved counts;
 `OrgLimitReader` (the admin digest reads limits too); Field History (a record card and a
 Settings switch, not an Org Optimizer section); the Error Log tile; the Home page's Health
 Check tile (`hubHealthCheck`, shown while this package is installed) and the badge it shares

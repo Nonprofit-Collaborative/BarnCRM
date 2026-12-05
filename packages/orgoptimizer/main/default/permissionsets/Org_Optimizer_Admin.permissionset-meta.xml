@@ -43,10 +43,6 @@
     <apexClass>ReportSubscriptions</apexClass>
     <enabled>true</enabled>
   </classAccesses>
-  <classAccesses>
-    <apexClass>SetupChangeController</apexClass>
-    <enabled>true</enabled>
-  </classAccesses>
   <tabSettings>
     <tab>Data_Hygiene</tab>
     <visibility>Visible</visibility>
