@@ -9,8 +9,12 @@ less than the uninstall deletes, and nothing else would notice.
 A module owns an object when its package ships the object's own `.object-meta.xml`. Custom
 settings and custom metadata types are left out: they hold configuration, not records an
 administrator would miss. Folders that only add fields to another package's object are not
-owned. A module the list does not name, and a package folder with no objects, are skipped,
-so a module with no package yet does not fail the check.
+owned. A module the list does not name is skipped.
+
+A module's package folder is its catalog row's `Package_Folder__c` (its key in lower case when
+it has no row). Several modules may share one folder (one package holding several areas): then
+each object the folder ships must be listed under one of them, and each listed object must be
+shipped by that folder.
 """
 
 import glob
@@ -19,6 +23,19 @@ import re
 import sys
 
 SERVICE = "packages/core/main/default/classes/ModuleManagerService.cls"
+CATALOG = "packages/core/main/default/customMetadata/BarnCRM_Module.{}.md-meta.xml"
+
+
+def folder_of(module):
+    path = CATALOG.format(module)
+    if os.path.exists(path):
+        text = open(path, encoding="utf-8").read()
+        found = re.search(
+            r"<field>Package_Folder__c</field>\s*<value[^>]*>([^<]+)</value>", text
+        )
+        if found:
+            return found.group(1).strip()
+    return module.lower()
 
 
 def listed():
@@ -33,9 +50,9 @@ def listed():
     return modules
 
 
-def owned(module):
+def owned(folder):
     found = set()
-    pattern = os.path.join("packages", module.lower(), "main/default/objects/*/*.object-meta.xml")
+    pattern = os.path.join("packages", folder, "main/default/objects/*/*.object-meta.xml")
     for path in glob.glob(pattern):
         name = os.path.basename(os.path.dirname(path))
         if not name.endswith("__c"):
@@ -51,12 +68,17 @@ def main():
     modules = listed()
     if not modules:
         problems.append(f"{SERVICE}: ownedObjects not found")
+    by_folder = {}
     for module, names in sorted(modules.items()):
-        shipped = owned(module)
-        for missing in sorted(shipped - names):
-            problems.append(f"{module}: ships {missing}, which the uninstall report does not count")
-        for extra in sorted(names - shipped):
-            problems.append(f"{module}: the uninstall report counts {extra}, which {module} does not ship")
+        by_folder.setdefault(folder_of(module), {})[module] = names
+    for folder, members in sorted(by_folder.items()):
+        shipped = owned(folder)
+        listed_here = set().union(*members.values())
+        for missing in sorted(shipped - listed_here):
+            problems.append(f"{folder}: ships {missing}, which the uninstall report does not count")
+        for module, names in sorted(members.items()):
+            for extra in sorted(names - shipped):
+                problems.append(f"{module}: the uninstall report counts {extra}, which packages/{folder} does not ship")
     for problem in problems:
         print(problem)
     if problems:

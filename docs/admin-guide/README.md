@@ -126,7 +126,7 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 | Household names and greetings | [household-naming.md](household-naming.md) | Core |
 | Household merge and split | [household-merge-split.md](household-merge-split.md) | Core |
 | Coexistence mode | [coexistence-mode.md](coexistence-mode.md) | Core |
-| Nonprofit Cloud households, Household Model and conversion | [nonprofit-cloud-households.md](nonprofit-cloud-households.md) | Core (guards, Household Model), BarnCRM Migration (the conversion section) and Mirror (conversion source, kit, drift report), only in an org with Nonprofit Cloud |
+| Nonprofit Cloud households, Household Model and conversion | [nonprofit-cloud-households.md](nonprofit-cloud-households.md) | Core (guards, Household Model), BarnCRM Migration (the conversion section) and BarnCRM Nonprofit (conversion source, kit, drift report), only in an org with Nonprofit Cloud |
 | Adopt NPSP households | [npsp-households.md](npsp-households.md) | BarnCRM Migration (Core detects NPSP), only in an org with NPSP |
 | Relationships | [relationships.md](relationships.md) | Core |
 | Affiliations | [affiliations.md](affiliations.md) | Core |
@@ -173,7 +173,7 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 | Your own version of an automation | [flow-templates.md](flow-templates.md) | Core |
 | Rollups | [rollups.md](rollups.md) | BarnCRM Rollup Builder |
 | Error Log and error digest | [error-log.md](error-log.md) | Core |
-| Health Check | [health-check.md](health-check.md) | BarnCRM Org Optimizer, with findings from Core, Fundraising, Mirror, Rollup Builder and Volunteers |
+| Health Check | [health-check.md](health-check.md) | BarnCRM Org Optimizer, with findings from Core, Fundraising, Rollup Builder and Volunteers |
 | Job notifications | [job-notifications.md](job-notifications.md) | Core |
 | Nightly jobs | [nightly-jobs.md](nightly-jobs.md) | Core, with jobs from every module |
 | Using BarnCRM actions with your own AI assistant | [using-barncrm-actions-with-ai.md](using-barncrm-actions-with-ai.md) | Core, Fundraising |
@@ -182,78 +182,78 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 
 | Feature | Page | Package |
 |---|---|---|
-| Gifts | [gifts.md](gifts.md) | Fundraising |
-| Funds | [funds.md](funds.md) | Fundraising |
-| Quick gift entry | [quick-gift-entry.md](quick-gift-entry.md) | Fundraising |
-| Gift batches | [gift-batches.md](gift-batches.md) | Fundraising |
-| Refunds and write-offs | [refunds.md](refunds.md) | Fundraising |
-| In-kind gifts | [in-kind-gifts.md](in-kind-gifts.md) | Fundraising |
-| Stock, planned and donor-advised fund gifts | [stock-planned-and-daf-gifts.md](stock-planned-and-daf-gifts.md) | Fundraising |
-| Commitments | [commitments.md](commitments.md) | Fundraising |
-| Soft credits | [soft-credits.md](soft-credits.md) | Fundraising |
-| Tributes | [tributes.md](tributes.md) | Fundraising |
-| Matching gifts | [matching-gifts.md](matching-gifts.md) | Fundraising |
-| Appeals | [appeals.md](appeals.md) | Fundraising |
-| Thank-Yous | [acknowledgments.md](acknowledgments.md) | Fundraising |
-| Pledge reminders | [pledge-reminders.md](pledge-reminders.md) | Fundraising |
-| Receipts and year-end statements | [receipts.md](receipts.md) | Fundraising |
-| Donor levels | [donor-levels.md](donor-levels.md) | Fundraising |
-| Stewardship plans | [stewardship-plans.md](stewardship-plans.md) | Fundraising |
-| Ask pipeline | [ask-pipeline.md](ask-pipeline.md) | Fundraising |
-| Ask cadence reminders | [ask-cadence.md](ask-cadence.md) | Fundraising |
-| Retention reports | [retention-reports.md](retention-reports.md) | Fundraising |
-| Donor segments | [donor-segments.md](donor-segments.md) | Fundraising |
-| Recurring donor health | [recurring-donor-health.md](recurring-donor-health.md) | Fundraising |
-| Donor scoring | [donor-scoring.md](donor-scoring.md) | Fundraising |
-| Wealth screening data | [wealth-screening.md](wealth-screening.md) | Fundraising |
-| Posting and closed periods | [posting-and-closed-periods.md](posting-and-closed-periods.md) | Fundraising |
-| A donor's giving on their record | [donor-records.md](donor-records.md) | Fundraising |
-| Fundraising dashboard | [giving-dashboard.md](giving-dashboard.md) | Fundraising |
-| Fundraising Home and report charts | [fundraising-home.md](fundraising-home.md) | Fundraising |
-| Importing gifts and donation matching | [gift-import.md](gift-import.md) | Fundraising |
+| Gifts | [gifts.md](gifts.md) | BarnCRM Nonprofit |
+| Funds | [funds.md](funds.md) | BarnCRM Nonprofit |
+| Quick gift entry | [quick-gift-entry.md](quick-gift-entry.md) | BarnCRM Nonprofit |
+| Gift batches | [gift-batches.md](gift-batches.md) | BarnCRM Nonprofit |
+| Refunds and write-offs | [refunds.md](refunds.md) | BarnCRM Nonprofit |
+| In-kind gifts | [in-kind-gifts.md](in-kind-gifts.md) | BarnCRM Nonprofit |
+| Stock, planned and donor-advised fund gifts | [stock-planned-and-daf-gifts.md](stock-planned-and-daf-gifts.md) | BarnCRM Nonprofit |
+| Commitments | [commitments.md](commitments.md) | BarnCRM Nonprofit |
+| Soft credits | [soft-credits.md](soft-credits.md) | BarnCRM Nonprofit |
+| Tributes | [tributes.md](tributes.md) | BarnCRM Nonprofit |
+| Matching gifts | [matching-gifts.md](matching-gifts.md) | BarnCRM Nonprofit |
+| Appeals | [appeals.md](appeals.md) | BarnCRM Nonprofit |
+| Thank-Yous | [acknowledgments.md](acknowledgments.md) | BarnCRM Nonprofit |
+| Pledge reminders | [pledge-reminders.md](pledge-reminders.md) | BarnCRM Nonprofit |
+| Receipts and year-end statements | [receipts.md](receipts.md) | BarnCRM Nonprofit |
+| Donor levels | [donor-levels.md](donor-levels.md) | BarnCRM Nonprofit |
+| Stewardship plans | [stewardship-plans.md](stewardship-plans.md) | BarnCRM Nonprofit |
+| Ask pipeline | [ask-pipeline.md](ask-pipeline.md) | BarnCRM Nonprofit |
+| Ask cadence reminders | [ask-cadence.md](ask-cadence.md) | BarnCRM Nonprofit |
+| Retention reports | [retention-reports.md](retention-reports.md) | BarnCRM Nonprofit |
+| Donor segments | [donor-segments.md](donor-segments.md) | BarnCRM Nonprofit |
+| Recurring donor health | [recurring-donor-health.md](recurring-donor-health.md) | BarnCRM Nonprofit |
+| Donor scoring | [donor-scoring.md](donor-scoring.md) | BarnCRM Nonprofit |
+| Wealth screening data | [wealth-screening.md](wealth-screening.md) | BarnCRM Nonprofit |
+| Posting and closed periods | [posting-and-closed-periods.md](posting-and-closed-periods.md) | BarnCRM Nonprofit |
+| A donor's giving on their record | [donor-records.md](donor-records.md) | BarnCRM Nonprofit |
+| Fundraising dashboard | [giving-dashboard.md](giving-dashboard.md) | BarnCRM Nonprofit |
+| Fundraising Home and report charts | [fundraising-home.md](fundraising-home.md) | BarnCRM Nonprofit |
+| Importing gifts and donation matching | [gift-import.md](gift-import.md) | BarnCRM Nonprofit |
 
-### Mirror (Connections to Other Systems)
+### Gift Mirrors (Connections to Other Systems)
 
 | Feature | Page | Package |
 |---|---|---|
-| Opportunity mirror | [opportunity-mirror.md](opportunity-mirror.md) | Fundraising |
-| Gift Transaction mirror | [gift-transaction-mirror.md](gift-transaction-mirror.md) | Fundraising |
-| Campaign sync | [campaign-sync.md](campaign-sync.md) | Fundraising |
-| Inbound gift API | [inbound-gift-api.md](inbound-gift-api.md) | Fundraising |
-| Accounting export | [accounting-export.md](accounting-export.md) | Fundraising |
+| Opportunity mirror | [opportunity-mirror.md](opportunity-mirror.md) | BarnCRM Nonprofit |
+| Gift Transaction mirror | [gift-transaction-mirror.md](gift-transaction-mirror.md) | BarnCRM Nonprofit |
+| Campaign sync | [campaign-sync.md](campaign-sync.md) | BarnCRM Nonprofit |
+| Inbound gift API | [inbound-gift-api.md](inbound-gift-api.md) | BarnCRM Nonprofit |
+| Accounting export | [accounting-export.md](accounting-export.md) | BarnCRM Nonprofit |
 
 ### Volunteers
 
 | Feature | Page | Package |
 |---|---|---|
-| Volunteers: install, roles, settings, jobs, shifts, sign-ups, hours, skills, requirements, recurring shifts, letters, dashboard | [volunteers.md](volunteers.md) | BarnCRM Volunteers |
+| Volunteers: install, roles, settings, jobs, shifts, sign-ups, hours, skills, requirements, recurring shifts, letters, dashboard | [volunteers.md](volunteers.md) | BarnCRM Nonprofit |
 
 ### Programs
 
 | Feature | Page | Package |
 |---|---|---|
-| Programs: install, roles, programs, services, enrollments, the Program Roster panel; service plans and goals, cohorts, sessions and mass enrollment, service counts without names, referrals, eligibility screening rules | [programs.md](programs.md) | BarnCRM Programs |
+| Programs: install, roles, programs, services, enrollments, the Program Roster panel; service plans and goals, cohorts, sessions and mass enrollment, service counts without names, referrals, eligibility screening rules | [programs.md](programs.md) | BarnCRM Nonprofit |
 
 ### Logic Models
 
 | Feature | Page | Package |
 |---|---|---|
-| Logic Models: install, roles, the Logic Model Builder, arrows and assumptions, indicators with baselines, targets and results by period, results typed in, imported or computed from a saved query, the Logic Model Report | [logic-models.md](logic-models.md) | BarnCRM Logic Models |
+| Logic Models: install, roles, the Logic Model Builder, arrows and assumptions, indicators with baselines, targets and results by period, results typed in, imported or computed from a saved query, the Logic Model Report | [logic-models.md](logic-models.md) | BarnCRM Nonprofit |
 
 ### Grants
 
 | Feature | Page | Package |
 |---|---|---|
-| Grants: install, roles, grants and their stages, the program a grant pays for, the Grant Pipeline tab | [funders.md](funders.md) | BarnCRM Grants |
-| Reporting requirements and deadlines: grant requirements, morning reminder tasks and emails, the Grants settings, overdue requirements in Health Check | [funders.md](funders.md#grant-requirements) | BarnCRM Grants |
-| Multi-year award schedules: payments, Build Schedule, Mark Received | [funders.md](funders.md#award-schedules) | BarnCRM Grants |
-| Restricted fund tracking: the restricted ledger, its balance, received payments entered for you, the Fundraising fund a grant is booked to | [funders.md](funders.md#restricted-funds) | BarnCRM Grants |
-| Deadline calendar: the Grant Calendar tab | [funders.md](funders.md#the-grant-calendar-tab) | BarnCRM Grants |
-| Government award fields: funding source, federal agency, Assistance Listing number, award number, indirect cost rate, match | [funders.md](funders.md#government-awards) | BarnCRM Grants |
-| Answer and boilerplate library: Grant Answers | [funders.md](funders.md#answer-library) | BarnCRM Grants |
-| Link outcomes to grant deliverables: the Logic Model Outcomes card on a requirement | [funders.md](funders.md#outcomes-a-requirement-reports-on) | BarnCRM Grants |
-| Funder report merge template: Funder Report Templates | [funders.md](funders.md#funder-report-templates) | BarnCRM Grants |
-| Board dashboard: the Grants Home tab | [funders.md](funders.md#the-grants-home-tab) | BarnCRM Grants |
+| Grants: install, roles, grants and their stages, the program a grant pays for, the Grant Pipeline tab | [funders.md](funders.md) | BarnCRM Nonprofit |
+| Reporting requirements and deadlines: grant requirements, morning reminder tasks and emails, the Grants settings, overdue requirements in Health Check | [funders.md](funders.md#grant-requirements) | BarnCRM Nonprofit |
+| Multi-year award schedules: payments, Build Schedule, Mark Received | [funders.md](funders.md#award-schedules) | BarnCRM Nonprofit |
+| Restricted fund tracking: the restricted ledger, its balance, received payments entered for you, the Fundraising fund a grant is booked to | [funders.md](funders.md#restricted-funds) | BarnCRM Nonprofit |
+| Deadline calendar: the Grant Calendar tab | [funders.md](funders.md#the-grant-calendar-tab) | BarnCRM Nonprofit |
+| Government award fields: funding source, federal agency, Assistance Listing number, award number, indirect cost rate, match | [funders.md](funders.md#government-awards) | BarnCRM Nonprofit |
+| Answer and boilerplate library: Grant Answers | [funders.md](funders.md#answer-library) | BarnCRM Nonprofit |
+| Link outcomes to grant deliverables: the Logic Model Outcomes card on a requirement | [funders.md](funders.md#outcomes-a-requirement-reports-on) | BarnCRM Nonprofit |
+| Funder report merge template: Funder Report Templates | [funders.md](funders.md#funder-report-templates) | BarnCRM Nonprofit |
+| Board dashboard: the Grants Home tab | [funders.md](funders.md#the-grants-home-tab) | BarnCRM Nonprofit |
 | Address Verification: the org's own Smarty or Google key, checks on save and nightly, corrections, the nightly limit, Health Check | [address-verification.md](address-verification.md) | BarnCRM Address Verification |
 
 ### Forms
@@ -280,7 +280,7 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 | Feature | Page | Package |
 |---|---|---|
 | Payments: install, roles, the Site, connecting Stripe and PayPal, Payments Setup and keys, test and live mode, processing, payment statuses and refunds, Health Check checks, the seam for module builders | [payments.md](payments.md) | BarnCRM Payments |
-| Online giving through Zapier: recipes for Givebutter, Donorbox and similar tools into Fundraising gifts | [online-giving-zapier.md](online-giving-zapier.md) | Fundraising |
+| Online giving through Zapier: recipes for Givebutter, Donorbox and similar tools into Fundraising gifts | [online-giving-zapier.md](online-giving-zapier.md) | BarnCRM Nonprofit |
 
 ### Advanced Reporting
 
@@ -306,7 +306,7 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 
 | Feature | Page | Package |
 |---|---|---|
-| Scholarships and Outbound Grants: install, access, settings, programs and cycles, eligibility rules, rubrics, reviewer panels and Assign Reviewers, blind review, applications from Forms, the review board and decisions, award letters, disbursements and conditions, the accounting export, recipient reports and renewals, the applicant portal, reports | [scholarships.md](scholarships.md) | BarnCRM Scholarships and Outbound Grants |
+| Scholarships and Outbound Grants: install, access, settings, programs and cycles, eligibility rules, rubrics, reviewer panels and Assign Reviewers, blind review, applications from Forms, the review board and decisions, award letters, disbursements and conditions, the accounting export, recipient reports and renewals, the applicant portal, reports | [scholarships.md](scholarships.md) | BarnCRM Nonprofit |
 
 ### Memberships
 
@@ -318,9 +318,9 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 
 | Feature | Page | Package |
 |---|---|---|
-| NPSP import templates | [migrating-from-npsp.md](migrating-from-npsp.md) | Fundraising |
-| Nonprofit Cloud import templates | [migrating-from-nonprofit-cloud.md](migrating-from-nonprofit-cloud.md) | Fundraising |
-| DonorPerfect, Bloomerang, Little Green Light, Neon, CiviCRM and Raiser's Edge NXT gift templates | [moving-from-another-crm.md](moving-from-another-crm.md) | Fundraising |
+| NPSP import templates | [migrating-from-npsp.md](migrating-from-npsp.md) | BarnCRM Nonprofit |
+| Nonprofit Cloud import templates | [migrating-from-nonprofit-cloud.md](migrating-from-nonprofit-cloud.md) | BarnCRM Nonprofit |
+| DonorPerfect, Bloomerang, Little Green Light, Neon, CiviCRM and Raiser's Edge NXT gift templates | [moving-from-another-crm.md](moving-from-another-crm.md) | BarnCRM Nonprofit |
 | Moving rollups from Rollup Helper by hand | [moving-from-rollup-helper.md](moving-from-rollup-helper.md) | BarnCRM Rollup Builder |
 | Moving a pilot to the managed packages | [moving-to-managed-packages.md](moving-to-managed-packages.md) | Every installed package |
 

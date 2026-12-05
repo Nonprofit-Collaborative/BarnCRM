@@ -14,17 +14,17 @@ recolored or stretched (every master is square, and the welcome pose keeps its a
   BarnCRM_Patch_Logo                 core          marks/barncrm-icon            BarnCRM Console
   BarnCRM_Patch_Admin_Logo           core          marks/barncrm-circular-badge  BarnCRM Admin Console
   BarnCRM_Patch_Members_Partners_Logo core         modules/memberships-logo      BarnCRM Members and Partners
-  BarnCRM_Patch_Fundraising_Logo     giving        modules/giving-logo           BarnCRM Fundraising
-  BarnCRM_Patch_Volunteers_Logo      volunteers    modules/volunteers-logo       BarnCRM Volunteers
-  BarnCRM_Patch_Programs_Logo        programs      modules/programs-logo         BarnCRM Programs
-  BarnCRM_Patch_Funders_Logo         funders       modules/funders-logo          BarnCRM Grants
-  BarnCRM_Patch_Logic_Models_Logo    logicmodels   modules/logic-models-logo     (Module Manager tile)
+  BarnCRM_Patch_Fundraising_Logo     nonprofit     modules/giving-logo           BarnCRM Fundraising
+  BarnCRM_Patch_Volunteers_Logo      nonprofit     modules/volunteers-logo       BarnCRM Volunteers
+  BarnCRM_Patch_Programs_Logo        nonprofit     modules/programs-logo         BarnCRM Programs
+  BarnCRM_Patch_Funders_Logo         nonprofit     modules/funders-logo          BarnCRM Grants
+  BarnCRM_Patch_Logic_Models_Logo    nonprofit     modules/logic-models-logo     (Module Manager tile)
   BarnCRM_Patch_Forms_Logo           forms         modules/forms-logo            (Module Manager tile)
   BarnCRM_Patch_Events_Logo          events        modules/event-management-logo BarnCRM Events
   BarnCRM_Patch_Projects_Logo        projects      modules/project-management-logo BarnCRM Projects
   BarnCRM_Patch_Portal_Logo          portal        modules/portal-builder-logo   (module asset)
   BarnCRM_Patch_Memberships_Logo     memberships   modules/memberships-logo      (module asset)
-  BarnCRM_Patch_Scholarships_Logo    scholarships  modules/scholarships-logo     (module asset)
+  BarnCRM_Patch_Scholarships_Logo    nonprofit     modules/scholarships-logo     (module asset)
   BarnCRM_Connector_Patch_Logo       connector     modules/connector-logo        (module asset)
 
 The suite ships nine console apps (nine console apps). BarnCRM Members and Partners is a
@@ -61,17 +61,17 @@ LOGOS = [
     ("core", "BarnCRM_Patch_Logo", "", "marks/barncrm-icon.png"),
     ("core", "BarnCRM_Patch_Admin_Logo", "admin", "marks/barncrm-circular-badge.png"),
     ("core", "BarnCRM_Patch_Members_Partners_Logo", "members-partners", "modules/memberships-logo.png"),
-    ("giving", "BarnCRM_Patch_Fundraising_Logo", "giving", "modules/giving-logo.png"),
-    ("volunteers", "BarnCRM_Patch_Volunteers_Logo", "volunteers", "modules/volunteers-logo.png"),
-    ("programs", "BarnCRM_Patch_Programs_Logo", "programs", "modules/programs-logo.png"),
-    ("funders", "BarnCRM_Patch_Funders_Logo", "funders", "modules/funders-logo.png"),
-    ("logicmodels", "BarnCRM_Patch_Logic_Models_Logo", "logic-models", "modules/logic-models-logo.png"),
+    ("nonprofit", "BarnCRM_Patch_Fundraising_Logo", "giving", "modules/giving-logo.png"),
+    ("nonprofit", "BarnCRM_Patch_Volunteers_Logo", "volunteers", "modules/volunteers-logo.png"),
+    ("nonprofit", "BarnCRM_Patch_Programs_Logo", "programs", "modules/programs-logo.png"),
+    ("nonprofit", "BarnCRM_Patch_Funders_Logo", "funders", "modules/funders-logo.png"),
+    ("nonprofit", "BarnCRM_Patch_Logic_Models_Logo", "logic-models", "modules/logic-models-logo.png"),
     ("forms", "BarnCRM_Patch_Forms_Logo", "forms", "modules/forms-logo.png"),
     ("events", "BarnCRM_Patch_Events_Logo", "events", "modules/event-management-logo.png"),
     ("projects", "BarnCRM_Patch_Projects_Logo", "projects", "modules/project-management-logo.png"),
     ("portal", "BarnCRM_Patch_Portal_Logo", "portal", "modules/portal-builder-logo.png"),
     ("memberships", "BarnCRM_Patch_Memberships_Logo", "memberships", "modules/memberships-logo.png"),
-    ("scholarships", "BarnCRM_Patch_Scholarships_Logo", "scholarships", "modules/scholarships-logo.png"),
+    ("nonprofit", "BarnCRM_Patch_Scholarships_Logo", "scholarships", "modules/scholarships-logo.png"),
     ("connector", "BarnCRM_Connector_Patch_Logo", "connector", "modules/connector-logo.png"),
 ]
 WELCOME = ("core", "BarnPatchWelcome", "poses/hi-im-patch.png")

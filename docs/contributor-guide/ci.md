@@ -56,8 +56,8 @@ Steps:
 5. `scripts/ci/check-namespace.sh`, failing the build if a hard-coded namespace prefix
    appears in source.
 6. `scripts/ci/check-standard-objects.sh`, failing the build if a standard Salesforce
-   object is referenced outside `packages/mirror` and the gift mirror classes of
-   `packages/giving` (there only in string literals, checked with
+   object is referenced outside the gift mirror and Nonprofit Cloud classes of
+   `packages/nonprofit` (there only in string literals, checked with
    comments and strings blanked, so a static reference still fails), and separately if any Apex or metadata
    file names a Nonprofit Cloud object. The second half covers the fundraising objects, the
    objects a household is actually built out of there (`PartyRelationshipGroup`, whose Type
@@ -67,8 +67,8 @@ Steps:
    our own component names are the same words. A gate that matched
    `GiftTransaction` alone would let Core name the two objects Nonprofit
    Cloud households are made of and still pass.
-   It also checks Mirror's and Fundraising's object and field declarations (everything
-   under `packages/mirror/**/objects/` and `packages/giving/**/objects/`): their Apex may name Campaign or Opportunity as strings,
+   It also checks BarnCRM Nonprofit's object and field declarations (everything
+   under `packages/nonprofit/**/objects/`): its Apex may name Campaign or Opportunity as strings,
    but a lookup, formula or field declared on one of those objects is resolved at deploy time
    and refuses the install where the object is absent. A folder named after a denied object
    fails, and so does a denied name in the file outside its prose (label, description, help
@@ -346,7 +346,7 @@ Steps:
    `scripts/ci/auraenabled-guard-allowlist.txt` as `Class.method | reason`; the reason is
    mandatory, and an entry fails once the method is guarded, no longer risky or gone.
    `scripts/ci/check-tests-run-as.py` fails the build if an `@IsTest` or `@TestSetup` method
-   in Core, Giving, Volunteers, Programs, Logic Models, Funders or Mirror (the vendored engine excepted) never calls `System.runAs` and
+   in a package (the vendored engine excepted) never calls `System.runAs` and
    carries no `// runs-as: deploying user (reason)` comment (a `@TestSetup` that only calls
    `TestUsers` is fine), or if a `TestUsers` call made in two or more test methods of a class
    is not also made in a `@TestSetup` of that class. See "Tests run as a user they create"
@@ -848,7 +848,7 @@ testing on the same org, run Core's setup once, then each module's setup that th
 
 ```
 echo 'CorePostInstall.runAsSourceDeploy();' | sf apex run -o <alias>
-for m in Rollups Giving Volunteers Programs LogicModels Funders Mirror; do
+for m in Rollups Giving Volunteers Programs LogicModels Funders Scholarships; do
   echo "new ${m}PostInstall().runSetup(UserInfo.getUserId());" | sf apex run -o <alias>
 done
 ```
@@ -1198,7 +1198,7 @@ So every test is self-contained:
 
 - Every `@IsTest` method and every `@TestSetup` method runs its body inside
   `System.runAs(TestUsers.admin())` in Core, and `System.runAs(TestUsers.adminWith('Giving_Admin'))`
-  in Giving and Mirror. `TestUsers` (Core, `@IsTest`, namespace accessible) creates a user
+  in Fundraising. `TestUsers` (Core, `@IsTest`, namespace accessible) creates a user
   on the test profile (`TestUsers.testProfileId()`, below) and assigns the packaged permission sets by their bare
   name, preferring the ones in this package's namespace. `withPermissionSets(names)` takes any
   other list. It keeps one user per list of sets per transaction, and finds the user a
@@ -1228,7 +1228,7 @@ So every test is self-contained:
   sets it assigns from a permission set built in the test, once per distinct list per
   transaction. `TestUsers.grantStandardAccess(user, sets)` and `grantRoleStandardAccess(user,
   role)` do the same for a user assigned sets or a role by hand; `grantAccess(user, entries)`
-  gives access no set declares (Case for the Mirror tests, Customize Application for setup);
+  gives access no set declares (Case for the gift mirror tests, Customize Application for setup);
   `withCopyWithoutFields(name, set, fields)` gives a test-made copy of a set without some fields,
   for a test about missing field access, since a packaged set cannot be edited.
   `scripts/ci/check-test-standard-access.py` fails the build when the mirror and the
@@ -1262,8 +1262,8 @@ So every test is self-contained:
   `System.runAs`.
 
 The gate is the proof that a branch is self-contained: it assigns no permission set, so it
-runs the tests as whoever starts it, and that user should hold none of the BarnCRM, Giving or
-Mirror permission sets. If you hold them in your
+runs the tests as whoever starts it, and that user should hold none of the BarnCRM or BarnCRM
+Nonprofit permission sets. If you hold them in your
 own org, remove them (or run as a user who lacks them), so the run shows what a subscriber's
 administrator would see.
 
@@ -1317,8 +1317,7 @@ evidence about the shape of the org it ran in and no other.
 The deploy goes in stages through `scripts/org/deploy-packages.sh`: Core (one stage per object under `packages/core/main/default/objects`, then
 custom metadata, then labels, then static resources with custom permissions, then Apex, then
 flows, then everything that wires the two together: permission sets and groups, layouts, flexipages,
-applications, tabs, quick actions, Lightning components), then Giving, then Volunteers (a no-op while `packages/volunteers` holds
-no metadata, and left out by `--core-only`), then Programs (left out by `--core-only`), then Logic Models (left out by `--core-only`), then Funders (left out by `--core-only`), then Mirror. A failed stage asks the
+applications, tabs, quick actions, Lightning components), then the modules, Rollup Builder and BarnCRM Nonprofit first (all left out by `--core-only`). A failed stage asks the
 org for the component level report, by job id, in human form and then as JSON. Once Core's last
 stage is in, the script runs `CorePostInstall.runAsSourceDeploy()` as anonymous Apex: the steps
 Core's install handler runs, which a deployment never triggers (first-run setup on a fresh org,
@@ -1429,8 +1428,8 @@ dropped takes about 12 minutes end to end, clean, so both are the defaults:
   labels, static resources, custom permissions and notification types in one request, falling
   back to the three old stages only when it fails with no component error. `separate` always
   uses the three stages.
-- `MODULE_STAGES` defaults to `combined`: Rollup Builder, Giving, Volunteers (when it
-  holds metadata) and Mirror in one request, falling back to one module per stage, in dependency
+- `MODULE_STAGES` defaults to `combined`: Rollup Builder, BarnCRM Nonprofit and the other
+  modules in one request, falling back to one module per stage, in dependency
   order, only when it fails with no component error. `separate` always deploys one per stage.
 
 If the opaque fault comes back, run with `STAGE_PAUSE_SECONDS=15 DATA_MODEL_STAGES=per-object

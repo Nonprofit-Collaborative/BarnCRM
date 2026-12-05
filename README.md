@@ -30,11 +30,7 @@ BarnCRM is a Core package plus optional module packages that depend on Core.
 |---|---|---|
 | Core | Constituent model (Contacts, Accounts, Households, Relationships, Affiliations, Addresses), the BarnCRM app, Settings framework and UI, Module Manager, permission sets, trigger framework, error log, Import framework, health check | (none) |
 | Rollup Builder | The rollup engine and the Rollup Builder page where you manage totals | Core |
-| Fundraising | Gifts, funds and allocations, commitments and installments, soft credits, tributes, matching gifts, appeals, acknowledgments and receipts, giving rollups and dashboards, gift batches | Core, Rollup Builder |
-| Mirror | Adapters: Opportunity mirror (NPSP and Sales Cloud), Campaign sync, inbound gift REST API, accounting export | Core |
-| Volunteers | Volunteer profiles, jobs, shifts, sign-ups, hours, skills | Core |
-| Programs | Programs, services, enrollments, attendance, service deliveries, light case notes, outcomes | Core |
-| Grants | Funder pipeline (grants received and applied for), reporting deadlines, restricted fund tracking, government award compliance fields | Core, Fundraising |
+| Nonprofit | Fundraising (gifts, funds and allocations, commitments and installments, soft credits, tributes, matching gifts, appeals, acknowledgments and receipts, giving rollups and dashboards, gift batches, the Opportunity mirror, Campaign sync, the inbound gift REST API, the accounting export, and the NPSP and Nonprofit Cloud migration kits); Volunteers (profiles, jobs, shifts, sign-ups, hours, skills); Programs (services, enrollments, attendance, service deliveries, case notes, outcomes); Logic Models; Grants (funder pipeline, reporting deadlines, restricted fund tracking, government award fields); Scholarships and Outbound Grants | Core, Rollup Builder |
 | Events | Event registration and attendance, tickets, agenda and speakers | Core |
 
 The [Overview](docs/overview.md) lists every module and what it does.
@@ -43,7 +39,7 @@ The [Overview](docs/overview.md) lists every module and what it does.
 
 Supported org shapes. Each is tested from the [Testing Guide](docs/testing-guide/README.md) in scratch orgs and sandboxes:
 
-- Platform only (Salesforce Platform or Lightning Platform Plus licenses, no Opportunity, Campaign, Case, or Lead objects). This is the floor: Core, Fundraising, Volunteers, Programs, and Grants all work here.
+- Platform only (Salesforce Platform or Lightning Platform Plus licenses, no Opportunity, Campaign, Case, or Lead objects). This is the floor: Core and Nonprofit (Fundraising, Volunteers, Programs, Grants and the rest) all work here.
 - Sales and Service Cloud (Enterprise Edition via Power of Us).
 - An org with NPSP installed (coexistence mode: adopt existing NPSP household accounts, optionally mirror gifts to Opportunities).
 - Agentforce Nonprofit (Person Accounts likely enabled; household junction mode).
@@ -53,8 +49,8 @@ Supported org shapes. Each is tested from the [Testing Guide](docs/testing-guide
 BarnCRM is in Beta as second-generation managed packages. Install it from the install links in the Admin Guide; the full steps are in [Installing BarnCRM](docs/admin-guide/installing.md).
 
 - **Supported:** Enterprise, Unlimited and Developer Edition orgs, including Nonprofit Cloud and Power of Us orgs, and staff on Salesforce Platform or Lightning Platform Plus licenses. **Professional Edition and Platform Starter are not supported** (a Starter user can use only 10 custom objects).
-- **Run the pre-check first:** `python3 scripts/org/install-precheck.py <alias> --modules core,giving`. It is read-only and reports PASS, WARN or FAIL for the edition, Apex code room against BarnCRM's size for the modules you chose, custom label and custom object room, names BarnCRM shares with items already in the org, and validation rules or required fields on Account and Contact that its tests can trip.
-- **Production installs run BarnCRM's tests only:** validate with `--test-level RunSpecifiedTests --tests $(python3 scripts/org/list-package-tests.py core giving)`, then quick deploy, so the org's own failing tests cannot block the install.
+- **Run the pre-check first:** `python3 scripts/org/install-precheck.py <alias> --modules core,nonprofit`. It is read-only and reports PASS, WARN or FAIL for the edition, Apex code room against BarnCRM's size for the modules you chose, custom label and custom object room, names BarnCRM shares with items already in the org, and validation rules or required fields on Account and Contact that its tests can trip.
+- **Production installs run BarnCRM's tests only:** validate with `--test-level RunSpecifiedTests --tests $(python3 scripts/org/list-package-tests.py core rollups nonprofit)`, then quick deploy, so the org's own failing tests cannot block the install.
 - **Not enough Apex room:** installed from source, the full suite is about 4.3M of an org's 6M Apex characters. Install fewer modules, or ask Salesforce Support for a higher Apex code character limit.
 - **Moving from a source install:** a source install cannot be upgraded in place to the managed packages; moving means copying BarnCRM's records off and back ([Moving a Pilot to the Managed Packages](docs/admin-guide/moving-to-managed-packages.md)).
 

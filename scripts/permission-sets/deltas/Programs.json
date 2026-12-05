@@ -38,7 +38,7 @@
     "description": "Looks at programs, services and enrollments without changing them.",
     "readOnly": true,
     "remove": {
-      "fieldPermissions": ["Case_Note__c.Goal__c", "Case_Note__c.Note__c", "Case_Note__c.Subject__c", "Referral__c.Account__c", "Referral__c.Contact__c", "Referral__c.Enrollment__c", "Referral__c.Notes__c", "Referral__c.Other_Organization__c", "Referral__c.Outcome__c", "Referral__c.Partner_Organization__c", "Referral__c.Shared_With_Partner__c"],
+      "fieldPermissions": ["Case_Note__c.Goal__c", "Case_Note__c.Note__c", "Case_Note__c.Subject__c", "Referral__c.Account__c", "Referral__c.Contact__c", "Referral__c.Enrollment__c", "Referral__c.Notes__c", "Referral__c.Other_Organization__c", "Referral__c.Outcome__c"],
       "objectPermissions": ["Case_Note__c", "Referral__c"],
       "tabSettings": ["Case_Note__c", "Referral__c"]
     }

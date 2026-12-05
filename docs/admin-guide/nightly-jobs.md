@@ -52,7 +52,7 @@ full recalculation** setting says otherwise) and over what changed on the other 
 The donor levels pass writes a donor only when its level or scores changed.
 
 Modules add their own jobs to the same run when they are installed (Rollup Builder, Fundraising,
-Mirror, Volunteers, Logic Models, Grants, Connector). The Nightly Jobs panel lists every job your org has.
+Volunteers, Logic Models, Grants, Connector). The Nightly Jobs panel lists every job your org has.
 
 ## Where to Find It
 

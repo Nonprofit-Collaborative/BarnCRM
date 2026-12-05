@@ -70,23 +70,22 @@ CAPS = {
     # the processor request stamp and the nightly batch (weekly full sweep plus a nightly pass
     # over what changed). Module wiring is Core's catalog data.
     "rollups": 371_000,
-    # Giving: gifts, commitments, pledges, donor levels and the nightly donor pass, Edit Funds,
-    # Quick Gift Entry, Giving at a Glance, Thank-Yous, the Ask Pipeline, donation pages and
-    # portal payments, plus the gift mirrors, Campaign sync, the inbound gift API, the
-    # accounting export and the gift kits folded in from the Mirror package.
-    "giving": 802_000,
+    # Nonprofit: six areas in one package.
+    # Fundraising: gifts, commitments, pledges, donor levels and the nightly donor pass, Edit
+    # Funds, Quick Gift Entry, Giving at a Glance, Thank-Yous, the Ask Pipeline, donation pages
+    # and portal payments, plus the gift mirrors, Campaign sync, the inbound gift API, the
+    # accounting export, the gift kits and the Nonprofit Cloud household and relations kits.
     # Volunteers: Log Hours, Create Shifts Now, letters, the shift waitlist, groups and standing
     # sign-ups, the thank-you run, the minors check, public shift pages, shift and profile
     # forms, and sample volunteer profiles.
-    "volunteers": 216_100,
     # Programs: the Record Service action, repeating session schedules, program capacity and
     # the waitlist.
-    "programs": 148_900,
     # Logic models: the assumption evidence log, evidence on each arrow and the PDF method.
-    "logicmodels": 60_600,
-    # Funders: grant management with the Grant Finder, checklists, documents, budget lines and
+    # Grants: grant management with the Grant Finder, checklists, documents, budget lines and
     # renewals, Undo for Mark Received and Mark Submitted, and the award period.
-    "funders": 106_800,
+    # Scholarships and Outbound Grants: reviews, awards, form intake, portal actions, reminders,
+    # the payment rule and the page controller, plus the review and requirement DTOs.
+    "nonprofit": 1_375_000,
     # Forms engine and builder: submit service, server rules, thin controllers, public forms
     # (guest intake, allowlist, processor, REST), files and save for later, save-for-later caps,
     # and the guard that lets only a Forms administrator delete a form with submissions.
@@ -103,10 +102,6 @@ CAPS = {
     # checks, the receiver's address token, sharing through a group, the privacy preset, and a
     # Queue Key on Payment_Event__c so the queue read uses an index.
     "payments": 81_700,
-    # Scholarships and Outbound Grants: reviews, awards, form intake, portal actions, reminders,
-    # the payment rule and the page controller, plus the review and requirement DTOs. A Declined
-    # or Cancelled award refuses Build Schedule and Paid; kept form links are renewed weekly.
-    "scholarships": 46_800,
     # Memberships: terms, renewals, the nightly run, payment links, the Essentials kit, portal
     # and erasure seams.
     "memberships": 34_000,
@@ -129,9 +124,6 @@ CAPS = {
     # App Poll trigger, the erasure path, the backup destination and storage services, and the
     # full administrator check.
     "connector": 271_000,
-    # Mirror: the Nonprofit Cloud household and relationships kits, and the drift finding. The
-    # gift mirrors live in the giving package.
-    "mirror": 17_000,
     # Migration: the Migration Assistant (kits, runs, the staging job, its controller) and the
     # NPSP and Nonprofit Cloud household adoption and undo, with the post-install.
     "migration": 54_000,

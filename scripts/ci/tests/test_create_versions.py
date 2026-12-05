@@ -32,22 +32,22 @@ class CreateVersionsTest(unittest.TestCase):
         cls.tmp.cleanup()
 
     def test_plan_builds_in_dependency_order_and_never_promotes(self):
-        result = run("--plan", "--project", self.ready, "--devhub", "hub", "--packages", "giving")
+        result = run("--plan", "--project", self.ready, "--devhub", "hub", "--packages", "nonprofit")
         self.assertEqual(result.returncode, 0, result.stderr)
         built = re.findall(r"^\s+\[(\w+)\] \$ sf package version create", result.stdout, re.M)
-        self.assertEqual(built, ["core", "rollups", "giving"])
+        self.assertEqual(built, ["core", "rollups", "nonprofit"])
         self.assertIn("Package2VersionCreates", result.stdout)
         self.assertLess(result.stdout.index("Package2VersionCreates"), result.stdout.index("[core]"))
         self.assertNotIn("Not ready", result.stdout)
         self.assertNotIn("version promote --", result.stdout)
 
     def test_start_at_resumes_a_stopped_run_after_the_built_packages(self):
-        args = ("--plan", "--project", self.ready, "--devhub", "hub", "--packages", "giving")
+        args = ("--plan", "--project", self.ready, "--devhub", "hub", "--packages", "nonprofit")
         result = run(*args, "--start-at", "rollups")
         self.assertEqual(result.returncode, 0, result.stderr)
         built = re.findall(r"^\s+\[(\w+)\] \$ sf package version create", result.stdout, re.M)
-        self.assertEqual(built, ["rollups", "giving"])
-        refused = run(*args, "--start-at", "volunteers")
+        self.assertEqual(built, ["rollups", "nonprofit"])
+        refused = run(*args, "--start-at", "events")
         self.assertEqual(refused.returncode, 2)
         self.assertIn("not one of the chosen packages", refused.stderr)
 

@@ -344,10 +344,6 @@ submit_and_follow() {
 # went wrong. A deploy can report only "Status: Failed" with no detail, which is why the
 # report is asked for by job id and then again as JSON: the JSON carries errorMessage and
 # every component error.
-# True when packages/volunteers holds any file besides .gitkeep, so an empty module folder is a no-op.
-volunteers_has_metadata() {
-  [[ -n "$(find packages/volunteers/main -type f ! -name .gitkeep 2> /dev/null | head -1)" ]]
-}
 
 deploy_stage() {
   local label="$1"
@@ -952,7 +948,7 @@ if [[ "$SOURCE_POST_INSTALL" == "1" ]]; then
 fi
 
 if [[ "$CORE_ONLY" -eq 0 ]]; then
-  # The Rollup Builder module depends on Core only, and Giving depends on it,
+  # The Rollup Builder module depends on Core only, and Nonprofit depends on it,
   # so it goes between them. --core-only leaves it out, which is
   # how a Core-only org (no rollup engine at all) is built.
   #
@@ -962,21 +958,9 @@ if [[ "$CORE_ONLY" -eq 0 ]]; then
   # order; a failure that names components stops the run. MODULE_STAGES=separate deploys one per
   # stage from the start. A module unchanged since the last deploy to this org sends only its
   # Apex (or nothing, with DEPLOY_APEX_ALWAYS=0).
-  # Volunteers depends on Core and the Rollup Builder module. While packages/volunteers holds
-  # no metadata it is left out (volunteers_has_metadata).
-  MODULES=(rollups giving)
-  if volunteers_has_metadata; then
-    MODULES+=(volunteers)
-  else
-    echo "== Skipping Volunteers: packages/volunteers holds no metadata yet =="
-  fi
-  # Programs depends on Core only (programs module).
-  MODULES+=(programs)
-  # Logic Models depends on Core only (logic models module).
-  MODULES+=(logicmodels)
-  # Funders depends on Core only: its totals are
-  # platform roll-up summaries, not Rollup Builder definitions.
-  MODULES+=(funders)
+  # Nonprofit (Fundraising, Volunteers, Programs, Logic Models, Grants, Scholarships and
+  # Outbound Grants) depends on Core and the Rollup Builder module.
+  MODULES=(rollups nonprofit)
   # Forms depends on Core only (forms module).
   MODULES+=(forms)
   # Event Management depends on Core only (events module).
@@ -985,8 +969,6 @@ if [[ "$CORE_ONLY" -eq 0 ]]; then
   MODULES+=(portal)
   # Payments depends on Core only.
   MODULES+=(payments)
-  # Scholarships and Outbound Grants depends on Core only (scholarships module).
-  MODULES+=(scholarships)
   # Memberships depends on Core only; Giving and Payments are read by name.
   MODULES+=(memberships)
   # Project Management depends on Core only (project management module).
@@ -997,9 +979,6 @@ if [[ "$CORE_ONLY" -eq 0 ]]; then
   MODULES+=(reporting)
   # BarnCRM Connector depends on Core only.
   MODULES+=(connector)
-  # Mirror depends on Core only; the gift mirrors are
-  # Fundraising's (the giving package, deployed above).
-  MODULES+=(mirror)
   # Migration depends on Core only; kits ship in the packages that own their records and are
   # found by name.
   MODULES+=(migration)
@@ -1085,13 +1064,12 @@ if [[ "$CORE_ONLY" -eq 0 ]]; then
 
   # An app may not name a tab its package does not ship (a Core-only deploy would fail on the
   # missing tab), so each deployed module's tabs join their host app here, from its
-  # BarnCRM_Module__mdt record: BarnCRM Members and Partners (Memberships), BarnCRM Grants (Scholarships), BarnCRM Console (a module with no app) and BarnCRM Admin
+  # BarnCRM_Module__mdt record: BarnCRM Members and Partners (Memberships), BarnCRM Console (a module with no app) and BarnCRM Admin
   # Console (every module's admin tabs). The app copies are written to a temporary
   # metadata-format package; the repository's app files are never changed. --all writes every
   # host app deployed here, so each holds exactly its own tabs plus the modules deployed here,
   # and a module left out has its tabs taken out.
-  deployed_modules=(rollups giving mirror programs logicmodels funders forms events portal payments scholarships memberships projects addressverification reporting connector migration orgoptimizer sampledata)
-  volunteers_has_metadata && deployed_modules+=(volunteers)
+  deployed_modules=(rollups nonprofit forms events portal payments memberships projects addressverification reporting connector migration orgoptimizer sampledata)
   APP_TABS_DIR="$(mktemp -d)"
   python3 scripts/org/module-app-tabs.py --all "$APP_TABS_DIR" "${deployed_modules[@]}" || exit 1
   deploy_stage "Module tabs in the BarnCRM apps" --metadata-dir "$APP_TABS_DIR" || exit $?
@@ -1120,11 +1098,8 @@ if [[ "$CORE_ONLY" -eq 0 ]]; then
   # with SOURCE_POST_INSTALL=0, because the Apex tests assume an org with no funds and no saved
   # BarnCRM Settings.
   if [[ "$SOURCE_POST_INSTALL" == "1" ]]; then
-    SETUP_MODULES=(Rollups Giving)
-    if volunteers_has_metadata; then
-      SETUP_MODULES+=(Volunteers)
-    fi
-    SETUP_MODULES+=(Programs LogicModels Funders Forms Events Portal Payments Scholarships Memberships Projects AddressVerification Reporting Connector Mirror Migration OrgOptimizer SampleData)
+    SETUP_MODULES=(Rollups Giving Volunteers Programs LogicModels Funders Scholarships)
+    SETUP_MODULES+=(Forms Events Portal Payments Memberships Projects AddressVerification Reporting Connector Migration OrgOptimizer SampleData)
     for module in "${SETUP_MODULES[@]}"; do
       echo ""
       echo "== Running the ${module} module's setup steps =="

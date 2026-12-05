@@ -11,12 +11,13 @@ value 1 to 1000.
 Translation readiness (v0.11): a translator sees the short description beside the value and
 nothing else, so a Core label with placeholders must say in its description what each one
 holds, writing each as it appears in the value ("{0} is the count"). The Rollup Builder
-module's labels were Core's and were swept with them. Giving and Mirror join
-PLACEHOLDER_PACKAGES once their labels are swept.
+module's labels were Core's and were swept with them. Fundraising's label files
+(UNSWEPT_LABEL_FILES) join once their labels are swept.
 """
 
 import glob
 import html
+import os
 import re
 import sys
 
@@ -26,13 +27,12 @@ PLACEHOLDER = re.compile(r"\{\d+\}")
 PLACEHOLDER_PACKAGES = {
     "core",
     "rollups",
-    "volunteers",
-    "programs",
-    "logicmodels",
-    "funders",
+    "nonprofit",
     "forms",
     "events",
 }
+# Label files in those packages not swept yet: Fundraising's (file names start Giving and Mirror).
+UNSWEPT_LABEL_FILES = ("Giving", "Mirror")
 
 
 def text_of(block, tag):
@@ -53,7 +53,9 @@ def main():
                     problems.append(f"{path}: {name} has no {tag}")
                 elif len(value) > limit:
                     problems.append(f"{path}: {name} {tag} is {len(value)} characters, over {limit}")
-            if path.split("/")[1] in PLACEHOLDER_PACKAGES:
+            if path.split("/")[1] in PLACEHOLDER_PACKAGES and not os.path.basename(path).startswith(
+                UNSWEPT_LABEL_FILES
+            ):
                 described = text_of(block, "shortDescription") or ""
                 unexplained = sorted(
                     set(PLACEHOLDER.findall(text_of(block, "value") or "")) - set(PLACEHOLDER.findall(described))

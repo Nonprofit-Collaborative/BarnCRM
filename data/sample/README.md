@@ -21,9 +21,9 @@ default allocations, installment schedules, automatic household soft credits), a
 - `packages/sampledata/main/default/staticresources/SampleData.json`, read by `SampleDataLoader`
   in the optional BarnCRM Sample Data package: households, people, organizations, connections,
   affiliations.
-- `packages/giving/main/default/staticresources/GivingSampleData.json`, read by
-  `GivingSampleData` in the Fundraising package: funds, appeals, gifts with their allocations,
-  commitments, soft credits, tributes. It ships with Fundraising, so an org without Fundraising never
+- `packages/nonprofit/main/default/staticresources/GivingSampleData.json`, read by
+  `GivingSampleData` in the BarnCRM Nonprofit package: funds, appeals, gifts with their allocations,
+  commitments, soft credits, tributes. It ships with BarnCRM Nonprofit, so an org without it never
   carries it.
 - `ProjectsSampleData.json` and `CorporateHubSampleData.json`, in the Project Management and
   Core packages' `staticresources`: four projects with their work, and a Governance Hub board with its
@@ -35,7 +35,7 @@ default allocations, installment schedules, automatic household soft credits), a
 - `FundersSampleData.json`, `ProgramsSampleData.json` and `EventsSampleData.json`, in each
   module's `staticresources`: the module sets in Core's generic format below, loaded
   by Core's `SampleDataFile` with no loader Apex in the module.
-- `LogicModelsSampleData.json` in `packages/logicmodels/main/default/staticresources`: logic
+- `LogicModelsSampleData.json` in `packages/nonprofit/main/default/staticresources`: logic
   models for the Programs sample programs After-school tutoring and Food pantry, with every
   column, arrows with assumptions and evidence, and indicators with targets and results. It
   names each program with `find`, so it loads after Programs and loads nothing without it.

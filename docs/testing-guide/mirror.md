@@ -1,8 +1,8 @@
-# Mirror
+# Gift Mirrors
 
-Scripts for the gift mirrors and for Mirror. **BarnCRM Fundraising** holds Campaign sync, the Opportunity mirror, the accounting export, the Inbound Gift API, the Record Inbound Gift action and the Gift Transaction mirror (T-MIR-01 to T-MIR-15, T-MIR-19). **BarnCRM Mirror** needs only Core (T-MIR-17). Setup detail: [Campaign Sync](../admin-guide/campaign-sync.md), [Opportunity Mirror](../admin-guide/opportunity-mirror.md), [Accounting Export](../admin-guide/accounting-export.md), [Inbound Gift API](../admin-guide/inbound-gift-api.md), [Gift Transaction Mirror](../admin-guide/gift-transaction-mirror.md).
+Scripts for the gift mirrors. Fundraising, in **BarnCRM Nonprofit**, holds Campaign sync, the Opportunity mirror, the accounting export, the Inbound Gift API, the Record Inbound Gift action and the Gift Transaction mirror (T-MIR-01 to T-MIR-15, T-MIR-19, T-MIR-20). Setup detail: [Campaign Sync](../admin-guide/campaign-sync.md), [Opportunity Mirror](../admin-guide/opportunity-mirror.md), [Accounting Export](../admin-guide/accounting-export.md), [Inbound Gift API](../admin-guide/inbound-gift-api.md), [Gift Transaction Mirror](../admin-guide/gift-transaction-mirror.md).
 
-Before you start: an org from [Before you test](before-you-test.md), with Core, Rollup Builder and Fundraising deployed and sample data loaded unless a script says otherwise. Campaign sync and the Opportunity mirror need Opportunity and Campaign, so use the Person Accounts (or `sales-cloud`) shape, not platform-only: see [Create a test org](before-you-test.md#create-a-test-org). The Gift Transaction mirror needs Nonprofit Cloud fundraising for T-MIR-15; T-MIR-14 runs in any org. Each Mirror feature has its own permission set (**Campaign Sync**, **Opportunity Mirror**, **Accounting Export**, **Inbound Gift API**, **Record Inbound Gift Action**, **Gift Transaction Mirror**). No role includes them, and the admin user does not have them until a script gives them: open **BarnCRM Settings**, **Access**, find the person, and use **Extra Permissions**, **Give Permission**.
+Before you start: an org from [Before you test](before-you-test.md), with Core, Rollup Builder and Fundraising deployed and sample data loaded unless a script says otherwise. Campaign sync and the Opportunity mirror need Opportunity and Campaign, so use the Person Accounts (or `sales-cloud`) shape, not platform-only: see [Create a test org](before-you-test.md#create-a-test-org). The Gift Transaction mirror needs Nonprofit Cloud fundraising for T-MIR-15; T-MIR-14 runs in any org. Each gift mirror feature has its own permission set (**Campaign Sync**, **Opportunity Mirror**, **Accounting Export**, **Inbound Gift API**, **Record Inbound Gift Action**, **Gift Transaction Mirror**). No role includes them, and the admin user does not have them until a script gives them: open **BarnCRM Settings**, **Access**, find the person, and use **Extra Permissions**, **Give Permission**.
 
 ## T-MIR-01: Switch on Campaign Sync and Sync All Appeals
 
@@ -250,33 +250,17 @@ If step 1 answers `donor_not_found`, the API user cannot see contacts: see [Inbo
 
 **Cleanup:** set the direction to **Off**; delete the 150 gift (its Gift Transaction stays, and the Error Log has one Warning naming it) and delete that Gift Transaction in Nonprofit Cloud.
 
-## T-MIR-17: Mirror Installs With Core Alone
+## T-MIR-19: Gift Mirrors Install With BarnCRM Nonprofit
 
-**Purpose:** confirm Mirror needs no nonprofit module and holds no gift feature: the gift
-mirrors are part of Fundraising.
-**Prerequisites:** a fresh scratch org (any shape)
-with Core only, made with `scripts/org/create-scratch-org.sh`.
-
-| Step | Action | Expected result |
-|---|---|---|
-| 1 | Deploy Mirror alone: `sf project deploy start --source-dir packages/mirror --target-org <alias>`. | The deploy succeeds; Fundraising and Rollup Builder are not in the org. |
-| 2 | Open **BarnCRM Settings**, **Modules** with the Standard Edition chosen. | **BarnCRM Mirror** is listed (offered in both editions) and says **Installed**. **BarnCRM Fundraising** is not listed. |
-| 3 | Open **General**, **Nightly Jobs**. | No Opportunity mirror or Gift Transaction mirror step is listed (those are Fundraising's). |
-| 4 | Choose the Nonprofit Edition and open **Modules** again. | **BarnCRM Fundraising** is listed under **Nonprofit Modules**, **Not installed**, and its row says "Install these first: ..." naming Rollup Builder only, never Mirror. |
-
-**Cleanup:** delete the scratch org.
-
-## T-MIR-19: Fundraising Gift Mirrors Without Mirror
-
-**Purpose:** confirm the gift mirrors install with Fundraising alone, with their settings on
+**Purpose:** confirm the gift mirrors install with BarnCRM Nonprofit, with their settings on
 Fundraising's own settings object.
 **Prerequisites:** a fresh scratch org (Person Accounts or `sales-cloud` shape, so Campaign and
 Opportunity exist) made with `scripts/org/create-scratch-org.sh`, with Core, Rollup Builder and
-Fundraising deployed by `scripts/org/deploy-packages.sh` and Mirror not deployed; admin user.
+BarnCRM Nonprofit deployed by `scripts/org/deploy-packages.sh`; admin user.
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **BarnCRM Settings**, **Modules** with the Nonprofit Edition chosen. | **BarnCRM Fundraising** says **Installed**. **BarnCRM Mirror** says **Not installed**. |
+| 1 | Open **BarnCRM Settings**, **Modules** with the Nonprofit Edition chosen. | **BarnCRM Fundraising** says **Installed**. |
 | 2 | Open **Fundraising**, **Gift Mirrors and Exports**. | **Copy appeals to campaigns**, **Opportunity mirror direction**, **Gift Transaction mirror direction** and **Gift Transaction mirror paid status** show their defaults (off, Off, Off, `Paid`). |
 | 3 | Tick **Copy appeals to campaigns** and save. | The save succeeds. Recent changes lists it. |
 | 4 | Open **Access**, **Extra Permissions**. | **Salesforce Records Sync**, **Accounting Export** and **Inbound Gifts** are offered with the Fundraising sets. |

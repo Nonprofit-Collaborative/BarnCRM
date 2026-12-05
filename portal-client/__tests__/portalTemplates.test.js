@@ -42,23 +42,23 @@ const EDITABLE_TYPES = [
 ];
 // Module key (BarnCRM_Module row) to the package folder that holds its objects.
 const FOLDERS = {
-  Volunteers: 'volunteers',
+  Volunteers: 'nonprofit',
   Events: 'events',
-  Giving: 'giving',
+  Giving: 'nonprofit',
   CorporateHub: 'core',
-  Scholarships: 'scholarships',
+  Scholarships: 'nonprofit',
   Memberships: 'memberships',
-  Programs: 'programs',
-  Funders: 'funders',
+  Programs: 'nonprofit',
+  Funders: 'nonprofit',
   Projects: 'projects'
 };
 const ACTION_CLASSES = {
-  Volunteers: 'volunteers/main/default/classes/VolunteersPortalExtension.cls',
+  Volunteers: 'nonprofit/main/default/classes/VolunteersPortalExtension.cls',
   Events: 'events/main/default/classes/EventsPortalExtension.cls',
   CorporateHub: 'core/main/default/classes/CorporateHubPortalExtension.cls',
-  Scholarships: 'scholarships/main/default/classes/ScholarshipsPortalExtension.cls',
+  Scholarships: 'nonprofit/main/default/classes/ScholarshipsPortalExtension.cls',
   Memberships: 'memberships/main/default/classes/MembershipsPortalExtension.cls',
-  Giving: 'giving/main/default/classes/GivingPortalPayments.cls'
+  Giving: 'nonprofit/main/default/classes/GivingPortalPayments.cls'
 };
 
 function fieldFile(objectName, field) {
@@ -263,7 +263,9 @@ describe('shipped portal templates', () => {
     });
   });
 
-  it.each(cases().filter(([, , page]) => page.personScope))(
+  // Skipped while no shipped template uses a person scope (an empty table is an error).
+  const scoped = cases().filter(([, , page]) => page.personScope);
+  (scoped.length ? it.each(scoped) : it.skip.each([['none', {}, {}]]))(
     '%s: the person scope names real lookups to the same object',
     (label, template, page) => {
       const scope = page.personScope;

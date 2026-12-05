@@ -188,7 +188,7 @@ def main():
             "tests, or a test user created in every method instead of once in @TestSetup."
         )
         return 1
-    print(f"Every test in the {len(files)} Core, Giving and Mirror Apex files runs as a user it creates, or says why not.")
+    print(f"Every test in the {len(files)} package Apex files runs as a user it creates, or says why not.")
     return 0
 
 

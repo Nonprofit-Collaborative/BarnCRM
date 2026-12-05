@@ -76,8 +76,8 @@ class PackageUpgradePlanTest(unittest.TestCase):
         self.assertEqual(output.count("[delete-org]"), 2)
 
     def test_a_module_brings_the_packages_it_needs_in_order(self):
-        output = self.plan("--shapes", "platform", "--packages", "giving")
-        self.assertEqual(steps(output, "install-n1"), ["core", "rollups", "giving"])
+        output = self.plan("--shapes", "platform", "--packages", "nonprofit")
+        self.assertEqual(steps(output, "install-n1"), ["core", "rollups", "nonprofit"])
 
     def test_plan_touches_nothing(self):
         before = subprocess.run(["git", "worktree", "list"], cwd=ROOT, capture_output=True, text=True).stdout
@@ -96,10 +96,10 @@ class PackageUpgradePlanTest(unittest.TestCase):
         self.assertIn("PROMOTION IS PERMANENT", promoted)
 
     def test_unlocked_runs_each_post_install_as_the_admin(self):
-        output = self.plan("--shapes", "platform", "--type", "unlocked", "--packages", "giving")
-        self.assertEqual(steps(output, "setup-n1"), ["core", "rollups", "giving"])
-        self.assertEqual(steps(output, "setup-n"), ["core", "rollups", "giving"])
-        self.assertNotIn("[setup-n1:", self.plan("--shapes", "platform", "--packages", "giving"))
+        output = self.plan("--shapes", "platform", "--type", "unlocked", "--packages", "nonprofit")
+        self.assertEqual(steps(output, "setup-n1"), ["core", "rollups", "nonprofit"])
+        self.assertEqual(steps(output, "setup-n"), ["core", "rollups", "nonprofit"])
+        self.assertNotIn("[setup-n1:", self.plan("--shapes", "platform", "--packages", "nonprofit"))
 
     def test_a_04t_file_skips_the_build(self):
         ids = os.path.join(self.tmp.name, "n1.txt")
@@ -126,12 +126,12 @@ class PackageUpgradePlanTest(unittest.TestCase):
 
     def test_uninstall_check_needs_a_module_nothing_chosen_depends_on(self):
         result = run("--plan", "--project", self.project_file, "--from", "HEAD", "--to", "HEAD",
-                     "--packages", "giving", "--uninstall-check=rollups")
+                     "--packages", "nonprofit", "--uninstall-check=rollups")
         self.assertEqual(result.returncode, 2)
-        self.assertIn("giving", result.stderr)
-        output = self.plan("--shapes", "platform", "--packages", "volunteers", "--uninstall-check")
-        self.assertIn("[uninstall:volunteers]", output)
-        self.assertIn("--absent BarnCRM Volunteers", output)
+        self.assertIn("nonprofit", result.stderr)
+        output = self.plan("--shapes", "platform", "--packages", "nonprofit", "--uninstall-check")
+        self.assertIn("[uninstall:nonprofit]", output)
+        self.assertIn("--absent BarnCRM Nonprofit", output)
 
 
 if __name__ == "__main__":

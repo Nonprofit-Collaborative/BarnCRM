@@ -298,11 +298,12 @@ GitHub). A module that is not installed and has a published version also has an
 **Install** link, which opens Salesforce's installer for it in a new tab.
 
 - With the Standard Edition chosen in step one (or no edition chosen), the list shows Core,
-  BarnCRM Rollup Builder and the other modules both editions offer (BarnCRM Mirror among
-  them), plus any module that is already installed. It offers no nonprofit modules.
+  BarnCRM Rollup Builder and the other modules both editions offer, plus any module that is
+  already installed. It offers no nonprofit modules.
 - With the Nonprofit Edition chosen, it shows Core and every module, among them BarnCRM Rollup
   Builder, BarnCRM Fundraising, BarnCRM Volunteers, BarnCRM Programs, BarnCRM Logic Models,
-  BarnCRM Grants and BarnCRM Mirror.
+  BarnCRM Grants and BarnCRM Scholarships and Outbound Grants (the areas of the BarnCRM
+  Nonprofit package).
 
 Core is always present. The rest are separate packages, and a module that is not installed
 leaves nothing behind in your org: no objects, no tabs, no automation. Installing one means

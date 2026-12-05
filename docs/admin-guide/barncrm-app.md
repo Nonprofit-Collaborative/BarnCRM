@@ -48,8 +48,8 @@ header is the welcome. Sections further down a page are cards. Module pages open
 header, among them **Rollup Builder**, **Accounting Periods**, **Opportunity Mirror** and **Gift
 Transaction Mirror**.
 
-Module tabs follow the same rule: every Fundraising, Volunteers, Programs, Logic Models, Rollup
-Builder and Mirror tab has its own icon, never one shared with another BarnCRM tab (for
+Module tabs follow the same rule: every Fundraising, Volunteers, Programs, Logic Models and Rollup
+Builder tab has its own icon, never one shared with another BarnCRM tab (for
 example a stack of cash for **Gifts**, a trophy for **Donor Levels**, a chalkboard for **Logic
 Models**, a sailboat for **Programs**).
 
@@ -86,7 +86,7 @@ is the answer to that question. You start in **BarnCRM Console**.
 The home page's **Modules** list names each installed module, marked **On** or **Off** (turned
 off in BarnCRM Settings, Modules), with an **Open the App** link to the app its pages are in:
 **BarnCRM Members and Partners** for Memberships, **BarnCRM Grants** for
-Scholarships and Outbound Grants. Forms, Portal Builder, Connector, Rollup Builder, Mirror and
+Scholarships and Outbound Grants. Forms, Portal Builder, Connector, Rollup Builder and
 the smaller modules have no app of their own: their pages are in BarnCRM Console and BarnCRM
 Admin Console.
 

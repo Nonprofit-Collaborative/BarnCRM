@@ -279,7 +279,7 @@ private class ModuleDetectionServiceTest {
 				giving.appUrl,
 				'An installed module links to its own app by Id, where its Settings tab lives'
 			);
-			Assert.isTrue(giving.docsUrl.endsWith('/giving/README.md'), 'Its description is linked');
+			Assert.isTrue(giving.docsUrl.endsWith('/nonprofit/README.md'), 'Its description is linked');
 		}
 	}
 
@@ -521,11 +521,6 @@ private class ModuleDetectionServiceTest {
 				Assert.isTrue(shipped.containsKey(name), name + ' has a catalog row');
 				Assert.areEqual('Nonprofit', shipped.get(name).Editions__c, name + ' is nonprofit only');
 			}
-			Assert.isTrue(
-				ModuleDetectionService.offeredIn(shipped.get('Mirror'), ModuleDetectionService.SUITE_STANDARD) &&
-				ModuleDetectionService.offeredIn(shipped.get('Mirror'), ModuleDetectionService.SUITE_NONPROFIT),
-				'BarnCRM Mirror needs no nonprofit module, so both editions are offered it (N-09)'
-			);
 			Assert.isTrue(
 				ModuleDetectionService.offeredIn(shipped.get('Rollups'), ModuleDetectionService.SUITE_STANDARD) &&
 				ModuleDetectionService.offeredIn(shipped.get('Rollups'), ModuleDetectionService.SUITE_NONPROFIT),

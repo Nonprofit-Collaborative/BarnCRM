@@ -1,12 +1,12 @@
 /**
  * Finds the Health Check extensions dependent packages installed, or answers that there are
- * none, which is the ordinary case in an org without Giving or Mirror (amended by feature X-01 for Mirror's).
+ * none, which is the ordinary case in an org without Giving.
  *
  * Each module registers its class in its catalog row (`ModuleExtensions`): the Rollup Builder
- * module's rollup checks, Fundraising's (and its nightly gift mirror
- * runs), Volunteers', Programs', Funders', Events'
+ * module's rollup checks, Fundraising's (with its nightly gift mirror runs and the Nonprofit
+ * Cloud household drift report), Volunteers', Programs', Funders', Events'
  * public page checks, Forms' public form checks, Address
- * Verification's, Payments', Mirror's household drift report and
+ * Verification's, Payments' and
  * BarnCRM Connector's connections. A class that cannot be built, or does not
  * implement the interface, is treated as absent and logged, because a health report must not
  * fail over a module it can do without.

@@ -8,12 +8,13 @@ fail on the missing tab, and each package runs without the modules that do not d
 it names decides where the tabs go (nine console apps):
 
 - `App_Name__c` names an app another package ships (a host app: Core's BarnCRM Members and
-  Partners for Memberships, Funders' BarnCRM Grants for Scholarships): the
+  Partners for Memberships): the
   module's `Staff_Tabs__c` and `Admin_Tabs__c` join that app, when its package was deployed too.
-  A host app outside Core (BarnCRM Grants) is one the module's own permission sets cannot show,
+  A host app outside Core is one the module's own permission sets cannot show,
   so its `Staff_Tabs__c` join BarnCRM Console as well, and its staff always keep an app.
-- `App_Name__c` names the module's own app (BarnCRM Events, BarnCRM Fundraising): the app
-  already lists the tabs, so they join no other app.
+- `App_Name__c` names an app of the module's own package (BarnCRM Events, BarnCRM Fundraising,
+  and BarnCRM Grants for Scholarships): the app already lists the tabs, so they join no other
+  app.
 - `App_Name__c` is empty, or names a host app whose package was not deployed: `Staff_Tabs__c`
   join BarnCRM Console.
 - `Admin_Tabs__c` always join BarnCRM Admin Console as well, so every admin tool is in one app.
@@ -21,7 +22,7 @@ it names decides where the tabs go (nine console apps):
 Tabs are added in the catalog's sort order, before the app's first Reports, Dashboards or Error
 Log tab (Error Log is always an app's last tab), so a host app opens on its first module's
 home. FOLDER is a package folder under packages/ that the deploy has just put in the org (for
-example `giving`); a module whose folder is not named is left out, and so is a named tab its
+example `nonprofit`); a module whose folder is not named is left out, and so is a named tab its
 package does not ship. BarnCRM Console also takes the record page assignments a module's own app
 (`App_Name__c`) makes for the module's own objects, so a gift opened in BarnCRM Console shows the
 gift page; Core's household and person pages stay as they are.

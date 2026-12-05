@@ -173,7 +173,7 @@ public with sharing class ModuleDetectionService {
 	public static ModuleInfo givingModule() {
 		BarnCRM_Module__mdt row = catalogRow(MODULE_GIVING);
 		if (row == null) {
-			row = new BarnCRM_Module__mdt(DeveloperName = MODULE_GIVING, Package_Folder__c = 'giving');
+			row = new BarnCRM_Module__mdt(DeveloperName = MODULE_GIVING, Package_Folder__c = 'nonprofit');
 		}
 		Boolean present = isGivingPresent();
 		return module(row, present, present ? appIds(new List<BarnCRM_Module__mdt>{ row }) : null);

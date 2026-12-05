@@ -603,7 +603,7 @@ private class AccessServiceTest {
 			for (AccessService.AddOn addOn : addOns) {
 				byName.put(addOn.developerName, addOn);
 			}
-			// Whatever modules this org has: none in a Core-only org, Giving's and Mirror's here.
+			// Whatever modules this org has: none in a Core-only org, Giving's here.
 			String own = NamespaceUtil.prefix().removeEnd('__');
 			for (Access_Add_On__mdt row : Access_Add_On__mdt.getAll().values()) {
 				if ((String.isBlank(row.NamespacePrefix) ? '' : row.NamespacePrefix) != own) {

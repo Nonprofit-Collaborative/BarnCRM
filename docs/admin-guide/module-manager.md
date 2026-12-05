@@ -33,16 +33,17 @@ Settings** permission to install, turn on, turn off, or check what an uninstall 
 
 Which modules are listed depends on the edition chosen in first-run setup (see
 [BarnCRM Settings, First-run setup](barncrm-settings.md#first-run-setup)). The Standard Edition (or no edition chosen yet) lists
-Core and the 13 modules both editions offer: BarnCRM Rollup Builder,
+Core and the 12 modules both editions offer: BarnCRM Rollup Builder,
 BarnCRM Event Management, BarnCRM Forms, BarnCRM Portal Builder, BarnCRM Address Verification,
 BarnCRM Payments, BarnCRM Memberships,
-BarnCRM Mirror, BarnCRM Project Management, BarnCRM Advanced Reporting,
+BarnCRM Project Management, BarnCRM Advanced Reporting,
 BarnCRM Migration (the Migration Assistant, to install while migrating and uninstall after),
 BarnCRM Org Optimizer (Org Optimizer and Health Check) and BarnCRM Sample Data (for sandboxes and
-demo orgs). The Nonprofit Edition lists all 20: those 14 plus BarnCRM Fundraising, BarnCRM Volunteers,
+demo orgs). The Nonprofit Edition lists all 19: those 13 plus BarnCRM Fundraising, BarnCRM Volunteers,
 BarnCRM Programs, BarnCRM Logic Models, BarnCRM Grants and BarnCRM Scholarships and Outbound
-Grants. A module that is installed is always listed, whatever the edition. See
-[Editions](editions.md).
+Grants. Those six are the areas of one package, **BarnCRM Nonprofit**: installing it installs
+all six, and each area is still turned on and off on its own row. A module that is installed is
+always listed, whatever the edition. See [Editions](editions.md).
 
 The modules that only the Nonprofit Edition offers (Fundraising, Volunteers, Programs, Logic Models,
 Grants and Scholarships and Outbound Grants; the module catalog decides, not a fixed list) are grouped in their own section at the
@@ -65,7 +66,7 @@ Memberships shares **BarnCRM Members and Partners** with Core's Governance Hub; 
 Grants joins **BarnCRM Grants**. Forms, Portal Builder and BarnCRM Connector have no app: their
 pages are in **BarnCRM Console** and **BarnCRM Admin Console** (see
 [The BarnCRM Apps](barncrm-app.md)). No module app has a Settings tab: Volunteers' settings are the **Volunteers** section of
-BarnCRM Settings, the BarnCRM Fundraising app has no Settings tab, and Mirror has no app of its own. (Some module settings
+BarnCRM Settings, and the BarnCRM Fundraising app has no Settings tab. (Some module settings
 still show in BarnCRM Settings.) Core's own
 features are turned on in General instead (see
 [BarnCRM Settings, Features](barncrm-settings.md#features-general)).
@@ -93,8 +94,8 @@ cleans up her data, and check what removing a module would cost.
    publishes package versions, every **Not installed** row says this and none has an **Install**
    link; the link appears once a version exists. If it says "Install these
    first: BarnCRM Rollup Builder. This module needs them.", install the modules it names
-   first: Salesforce refuses Fundraising and Volunteers until BarnCRM Rollup Builder is
-   installed. Mirror needs only Core.
+   first: Salesforce refuses BarnCRM Nonprofit (Fundraising, Volunteers and the other nonprofit
+   modules) until BarnCRM Rollup Builder is installed.
 3. On the **Fundraising** row, click **Turn Off**. A window asks first: "Turn off BarnCRM Fundraising?
    Its automation stops (for example totals stop updating) and its records stay. Its tabs stay
    visible; to hide them from someone, change their role on the Access page." Click **Turn
