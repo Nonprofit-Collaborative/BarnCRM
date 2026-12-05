@@ -59,11 +59,6 @@ jest.mock(
 jest.mock('@salesforce/apex/DataHygieneController.getChecks', () => ({ default: jest.fn() }), {
   virtual: true
 });
-jest.mock(
-  '@salesforce/apex/ReportSubscriptions.getView',
-  () => ({ default: jest.fn(() => Promise.resolve({ canUseConnection: false, reports: [] })) }),
-  { virtual: true }
-);
 jest.mock('@salesforce/label/c.Core_OrgOptimizer_BadgeNew', () => ({ default: '{0} New' }), {
   virtual: true
 });
@@ -168,7 +163,7 @@ describe('c-org-optimizer as an administrator', () => {
     const groups = one(element, 'c-barn-tool-grid').groups;
     expect(groups.map((group) => group.tiles.map((tile) => tile.name))).toEqual([
       ['quality', 'fieldUtilization', 'dataDictionary', 'aiExport'],
-      ['healthCheck', 'errors', 'storage', 'setup', 'reportSubscriptions', 'accessExplorer']
+      ['healthCheck', 'errors', 'storage', 'setup', 'accessExplorer']
     ]);
     tiles(element).forEach((tile) => expect(tile.iconName).toMatch(/^standard:/));
   });
@@ -189,7 +184,6 @@ describe('c-org-optimizer as an administrator', () => {
       'errors',
       'storage',
       'setup',
-      'reportSubscriptions',
       'accessExplorer'
     ]);
     expect(items[0].iconName).toBe('custom:custom94');
@@ -421,13 +415,6 @@ describe('c-org-optimizer as an administrator', () => {
     expect(panel.lastResultFirst).toBe(true);
     expect(one(element, 'c-barn-empty-state[data-id="health-check-empty"]')).toBeNull();
     expect(getReport).not.toHaveBeenCalled();
-  });
-
-  it('opens Report Subscriptions only when its section is opened', async () => {
-    const element = await render();
-    expect(one(element, 'c-report-subscriptions')).toBeNull();
-    await activate(element, 'reportSubscriptions');
-    expect(one(element, 'c-report-subscriptions')).not.toBeNull();
   });
 
   it('runs Health Check only when asked, and refreshes its badge back on the Overview', async () => {

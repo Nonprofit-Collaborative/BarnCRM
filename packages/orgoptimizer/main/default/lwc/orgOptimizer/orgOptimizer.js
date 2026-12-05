@@ -19,7 +19,6 @@ import HEALTH_CHECK from '@salesforce/label/c.Core_HealthCheck_Title';
 import ERRORS from '@salesforce/label/c.Core_OrgOptimizer_Errors';
 import STORAGE from '@salesforce/label/c.Core_OrgOptimizer_Storage';
 import SETUP from '@salesforce/label/c.Core_OrgOptimizer_Setup';
-import REPORT_SUBSCRIPTIONS from '@salesforce/label/c.Core_ReportSubscriptions_Title';
 import RUN_HEALTH_CHECK from '@salesforce/label/c.Core_OrgOptimizer_RunHealthCheck';
 import HEALTH_CHECK_NOT_RUN from '@salesforce/label/c.Core_OrgOptimizer_HealthCheckNotRunHeading';
 import BADGE_ALL_CLEAR from '@salesforce/label/c.Core_OrgOptimizer_BadgeAllClear';
@@ -84,7 +83,6 @@ export default class OrgOptimizer extends LightningElement {
     errors: ERRORS,
     storage: STORAGE,
     setup: SETUP,
-    reportSubscriptions: REPORT_SUBSCRIPTIONS,
     runHealthCheck: RUN_HEALTH_CHECK,
     get healthCheckIntro() {
       return helpText('Core', 'Core_OrgOptimizer_HealthCheckIntro');
@@ -191,12 +189,6 @@ export default class OrgOptimizer extends LightningElement {
           SETUP,
           helpText('Core', 'Core_OrgOptimizer_SetupText'),
           'standard:settings'
-        ),
-        this.tile(
-          'reportSubscriptions',
-          REPORT_SUBSCRIPTIONS,
-          helpText('Core', 'Core_OrgOptimizer_ReportSubscriptionsText'),
-          'standard:report'
         ),
         this.tile(
           'accessExplorer',
@@ -346,10 +338,6 @@ export default class OrgOptimizer extends LightningElement {
 
   get setupOpened() {
     return Boolean(this.opened.setup);
-  }
-
-  get reportSubscriptionsOpened() {
-    return Boolean(this.opened.reportSubscriptions);
   }
 
   get accessExplorerOpened() {

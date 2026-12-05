@@ -147,7 +147,6 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 | The Mapper and Saved Maps (one mapping screen, also drawing Super Importer's Check Columns step; maps reused by Super Importer, Super Transformer, the Opportunity mirror and the Connector) | [mapper.md](mapper.md) | Core |
 | Super Importer rows: browse, correct and retry import rows | [import-rows.md](import-rows.md) | Core |
 | Find and export | [find.md](find.md) | Core |
-| Grid and saved grids | [grid.md](grid.md) | Core |
 | Super Transformer runs and undo | [bulk-update.md](bulk-update.md) | Core |
 | Super Transformer (bulk change without a file or a Find query) | [super-transform.md](super-transform.md) | Core |
 | Bulk delete | [bulk-delete.md](bulk-delete.md) | Core |
@@ -267,7 +266,7 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 
 | Feature | Page | Package |
 |---|---|---|
-| Events: install, roles, the Events page, Repeat Event, the event page; ticket types and promo codes; the Agenda Builder; speakers; the call for speakers; sponsorship; registrations, the waitlist and the Forms link; the event dashboard and templates; appointments; volunteers; check-in and QR codes; settings, reminders, follow-ups and no-shows; the Summit Events import | [events.md](events.md) | BarnCRM Event Management |
+| Events: install, roles, the Events page, Repeat Event, the event page; ticket types and promo codes; the Agenda Builder; speakers; the call for speakers; sponsorship; registrations, the waitlist and the Forms link; the event dashboard and templates; volunteers; check-in and QR codes; settings, reminders, follow-ups and no-shows; the Summit Events import | [events.md](events.md) | BarnCRM Event Management |
 | Portal Builder: the integration user and its license, the External Client App, Portal Builder Home, portals and templates, sign-in settings, the WordPress plugin | [portal-builder.md](portal-builder.md) | BarnCRM Portal Builder |
 
 ### Corporate Hub
@@ -287,7 +286,7 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 
 | Feature | Page | Package |
 |---|---|---|
-| Advanced Reporting (beta): install, access, where reports and dashboards are kept and how sharing works, large data volumes, the dashboard templates, how it relates to Salesforce reports, Grid and Analytics, troubleshooting | [advanced-reporting.md](advanced-reporting.md) | BarnCRM Advanced Reporting |
+| Advanced Reporting (beta): install, access, where reports and dashboards are kept and how sharing works, large data volumes, the dashboard templates, how it relates to Salesforce reports, Analytics, troubleshooting | [advanced-reporting.md](advanced-reporting.md) | BarnCRM Advanced Reporting |
 
 ### BarnCRM Connector
 

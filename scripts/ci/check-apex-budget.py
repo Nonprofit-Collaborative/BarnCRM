@@ -91,8 +91,7 @@ CAPS = {
     "forms": 88_900,
     # Event Management: events, tickets, agenda and speakers, registration, seating, badges,
     # surveys, calendar, public pages, paid registration through Payments, proposal scoring,
-    # session ratings, attendee app actions, budget, venue and room fills, speaker checklist,
-    # booth scans and agenda picks.
+    # budget, venue and room fills and the speaker checklist.
     "events": 210_800,
     # Portal Builder: sign-in, sessions, template checks and the person-scoped portal API (the
     # API is the security boundary, so every check stays in Apex).

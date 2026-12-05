@@ -8,7 +8,7 @@
  * where: [{ field, op, value }], orderBy, limit, search, download, calendar: { title, start, end,
  * location }, personScope: { field, object, personField, valueField, where }, actions: ["update",
  * "create", { extension, label }] }] }`. `personScope`, `calendar`, `download` and `scan` are
- * the attendee app and operations portal template keys.
+ * optional page keys.
  */
 public with sharing class PortalTemplate {
 	public static final Integer SCHEMA_VERSION = 1;

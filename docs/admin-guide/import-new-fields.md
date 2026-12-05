@@ -72,7 +72,7 @@ record page.
 - **"The BarnCRM org connection points to ..., not this org."** Someone changed the URL of
   **BarnCRM: this org** in Setup. BarnCRM sends your session only to your own org, so it sent
   nothing. Set the URL back to your org's My Domain address (the message gives it). The same
-  check covers the Automation tab, the Duplicate Rules Starter, report subscriptions and the
+  check covers the Automation tab, the Duplicate Rules Starter and the
   Connector's integration user setup.
 - **"Salesforce refused the field."** The message names what Salesforce refused (for example,
   the org's custom field limit). The Error Log keeps the full detail.

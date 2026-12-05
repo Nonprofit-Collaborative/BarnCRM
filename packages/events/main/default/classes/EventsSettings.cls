@@ -46,16 +46,6 @@ public with sharing class EventsSettings {
 		return flag('Mark_No_Shows__c');
 	}
 
-	/** Whether connected attendees may message each other in the attendee app. Ships off. */
-	public static Boolean attendeeMessages() {
-		return flag('Attendee_Messages__c');
-	}
-
-	/** Whether an overlapping agenda pick is let through and marked. Ships off. */
-	public static Boolean allowAgendaOverlaps() {
-		return flag('Allow_Agenda_Overlaps__c');
-	}
-
 	/** How many days before an event its reminder goes out, 1 to 30. */
 	public static Integer reminderLeadDays() {
 		return SettingsService.number(SETTINGS_OBJECT, 'Reminder_Lead_Days__c').intValue();

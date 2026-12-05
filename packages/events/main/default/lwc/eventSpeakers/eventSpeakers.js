@@ -142,15 +142,6 @@ export default class EventSpeakers extends LightningElement {
         ...speaker,
         href: speaker.contactId ? `/lightning/r/${speaker.contactId}/view` : null,
         statusWord: badgeWord(STATUS_WORDS, speaker.status),
-        // The average over every rating of the sessions the speaker is in.
-        ratingText: speaker.ratingCount
-          ? helpText(
-              'Events',
-              'Events_Speakers_Rated',
-              Number(speaker.averageRating).toFixed(1),
-              speaker.ratingCount
-            )
-          : '',
         // Agreement signed, slides received and dry run done.
         checklistText: helpText('Events', 'Events_Speakers_Checklist', speaker.checklistDone || 0),
         menuLabel: format(ACTIONS_FOR, speaker.name),

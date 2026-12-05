@@ -2,7 +2,7 @@
 <LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
   <apiVersion>67.0</apiVersion>
   <description>
-    The Find tab: Find, or the Grid tool when the page state's view is grid.
+    The Find tab.
   </description>
   <isExposed>true</isExposed>
   <masterLabel>Find Page</masterLabel>

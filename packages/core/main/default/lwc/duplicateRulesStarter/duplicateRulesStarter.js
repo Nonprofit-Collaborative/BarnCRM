@@ -14,8 +14,7 @@ const POLL_MS = 10000;
 const ACTIONABLE = ['Create', 'Repair'];
 
 /**
- * Duplicate Rules Starter (ADR "Duplicate Rules Starter and report subscriptions
- * through the org connection"), opened from the rules box on Duplicate Matching, Review. Shows
+ * Duplicate Rules Starter, opened from the rules box on Duplicate Matching, Review. Shows
  * the org's own rules (left unchanged), what Set Up would create or repair, the recommended
  * rule in words, then queues the work through the org connection and reads again every ten
  * seconds while it runs.

@@ -49,8 +49,6 @@ import { tabPageReference } from 'c/barnTabs';
 const TABS = {
   import: 'Import',
   find: 'Find',
-  // The Grid shows in the Find tab, chosen by the page's view state.
-  grid: 'Find',
   // Super Transformer on the tab that kept the Bulk Update API name.
   update: 'Bulk_Update',
   optimizer: 'Data_Hygiene',
@@ -318,14 +316,6 @@ export default class DataManager extends NavigationMixin(LightningElement) {
       findChange.push(
         tile('find', FIND_TITLE, helpText('Core', 'Core_DataManager_FindText'), iconFor('Find'))
       );
-      findChange.push(
-        tile(
-          'grid',
-          helpText('Core', 'Core_DataManager_GridTitle'),
-          helpText('Core', 'Core_DataManager_GridText'),
-          iconFor('Find')
-        )
-      );
     }
     // Modules' tools (Backup Sets, Archive Rules, Archived Records), each shown only to
     // someone the tool lets in, as the server decides.
@@ -455,10 +445,6 @@ export default class DataManager extends NavigationMixin(LightningElement) {
     // The bulk tiles open Find with a note saying where the bulk tool is.
     if (BULK_TOOLS[name] && this.toolStateKey) {
       state = { [this.toolStateKey]: BULK_TOOLS[name] };
-    }
-    // The Grid tile opens Find's tab on the Grid view: the view key is the tool key's sibling.
-    if (name === 'grid' && this.toolStateKey) {
-      state = { [this.toolStateKey.replace(/tool$/, 'view')]: 'grid' };
     }
     this[NavigationMixin.Navigate](await tabPageReference(TABS[name], state));
   }

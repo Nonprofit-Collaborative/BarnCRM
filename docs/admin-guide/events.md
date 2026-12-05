@@ -162,24 +162,6 @@ Two sessions in the same room at overlapping times, or with a speaker in common,
 red on both cards. Nothing is refused, and cancelled sessions are left out. **Repeat Event**
 copies tracks but not sessions.
 
-**Session ratings.** People in the room can rate a session from 1 to 5 by scanning its QR code.
-It needs BarnCRM Forms and its Salesforce Site (see [Forms](forms.md), Public Forms):
-
-1. In Forms, build a short form with a question keyed `rating` (a number or choice from 1 to 5)
-   and, if you like, one keyed `comment`. Publish it and turn on **Public**. It needs no question
-   that finds a person: ratings are anonymous.
-2. On the Agenda tab choose **Session Ratings**, pick the form and **Save**. It is stored in the
-   event's **Session Rating Form Key**.
-3. **Print Rating Codes** opens a page with each confirmed session's title, time, room and QR
-   code, one per half page, to print and put by each door. Codes are drawn in the browser. An
-   event gets codes for its first 200 confirmed sessions by start time; past that, the panel says
-   so.
-
-Each answered form adds a **Session Rating** (rating and comment, no person) to the session. A
-session card shows its **Average Rating** and how many rated it; the Speakers tab shows each
-speaker's average over the sessions they speak in. A form with no rating from 1 to 5 adds nothing.
-Anyone with the code can rate, as often as they like, so treat the averages as a guide.
-
 ### Speakers
 
 The **Speakers** tab lists the event's **speakers**, each a Core person, with their headline,
@@ -447,28 +429,6 @@ day) as drafts; any that would fall outside the event's dates are left out and t
 how many. The apply is all or nothing, and an event that already has any ticket type, track or
 session refuses it.
 
-### Appointments
-
-The **Appointments** tab holds bookable slots with a **host**, such as mentor or advisor time at a
-conference. Each slot is an **Event Appointment** with a host (a Core person), a start and end, a
-status, a location and an optional person booked into it.
-
-| Field | What it is |
-|---|---|
-| Host | The Core person who hosts. Required for a new slot. |
-| Person | Who is booked; empty while the slot is **Open**. |
-| Start, End | When it runs: End after Start, inside the event's own dates. |
-| Status | Open (the default), Booked, Completed, No-Show or Cancelled. |
-| Location | A table, a room or a meeting link. |
-
-**Add Slots** picks a host, a day, a time window and the minutes per slot, and adds the slots
-back to back (up to 100 at a time); the line under the form says how many it will add. A slot that
-overlaps one the host already has is left out. A row menu **Book a Person** puts a person in an
-open slot; a person cannot be booked into two overlapping slots in one event. The menu also marks
-a booked slot **Completed** or **No-Show**, **Release the Slot** (clears the person), **Cancel
-Slot** and **Reopen Slot**, and has **Edit** and **Delete**. Two slots of one host that overlap
-are flagged, never refused. Staff and admins book and change slots; Read Only sees them.
-
 ### Volunteers
 
 When **BarnCRM Volunteers** is installed, the **Details** tab also shows a **Volunteers** section:
@@ -563,7 +523,7 @@ cleanest badges. Events Read Only can print.
 ### Venues and Rooms
 
 The **Venues** tab keeps each place you hold events once: its **Address**, **Capacity**, a **Map
-Link** (a map or floor plan the attendee app shows) and **Notes**. A venue's **Rooms** list holds
+Link** (a map or floor plan of the venue) and **Notes**. A venue's **Rooms** list holds
 its rooms, each with a **Capacity**, a **Setup** (Theater, Classroom, Banquet, Boardroom,
 Reception, U-Shape, Other) and **Where** (floor or wing, shown to attendees). The tab has All
 Venues and My Venues list views.
@@ -609,75 +569,6 @@ A sponsor's amount on the Sponsors tab is what they agreed to give; it is not co
 record the money as funding (Type Sponsorship, with the sponsor picked), so nothing is counted
 twice. Events Read Only see the panel; Events Staff and Admin add and change lines.
 
-### Announcements
-
-Add news for attendees from the event's **Announcements** related list: a **Title**, the
-**Message** and **Publish At** (now by default). The attendee app shows each announcement once its
-time has come, newest first. Change Publish At to schedule one.
-
-## Attendee App
-
-The attendee app is a portal (see [Portal Builder](portal-builder.md)) that attendees save to their
-phone's home screen from your WordPress site: no app store, nothing to pay. It needs Portal
-Builder and its WordPress plugin. Paste `portal-client/templates/attendee.json` into a portal's
-Template field and put the shortcode on a page with `app="yes"`:
-`[barncrm_portal key="attendees" app="yes" name="Spring Summit"]`. People sign in with the email
-they registered with; with an Any Matching Person portal every registrant can sign in at once.
-
-What attendees see, always only for events they are registered for and not cancelled from. The
-Agenda and Event Info pages leave out events that have ended, so past events do not crowd them;
-the Attendees and Sponsors pages still read up to 200 of a person's events (newest first, and a
-warning in the Error Log when that cap is reached). People scan QR codes (Scan buttons) only where
-the browser can read one itself: Chrome and Edge on Android and desktop can; iPhone Safari and
-Firefox cannot, and the person types the code instead.
-
-| Page | What it does |
-|---|---|
-| My Events | Their attendee rows. Here they choose **Show Me in the Attendee List**, write a **Headline**, **About Me** and **How to Reach Me**, and choose **Share My Details With Sponsors**. All off or blank until they choose. |
-| Agenda | The event's Confirmed sessions with time, room, track, type, level and description. **Add to My Agenda** picks one. |
-| My Agenda | Their picks, **Add to Calendar** (an .ics file for their phone's calendar), **Remove from My Agenda**, and **My Rating** with a comment once a session has started. |
-| Attendees | Attendees who chose to be listed: name, badge title and company, headline and about. Searchable. **Connect** asks to connect. |
-| Connections | Requests and connections. **Accept** or **Decline** a request; once connected, each sees the other's How to Reach Me. A private **Note** and a **Message to Send** with **Send Message**. |
-| Messages and Sent | Messages from connections, with **Reply**; and what they sent. |
-| Announcements | Your announcements, once their time has come. |
-| Sponsors | Confirmed sponsors with their level and booth. |
-| Event Info | Dates, venue, the venue's map link and the online link. |
-| My Details | Their name and phone. |
-
-Rules that protect attendees:
-
-- Nobody is listed until they turn on Show Me in the Attendee List, and the list never shows an
-  email, phone or address. How to Reach Me is shown only to people they accepted.
-- **Messages are off until you turn on Attendee messages** in Settings. Then a person can message
-  only someone they are connected with, up to 50 messages a day. Messages are Salesforce records
-  your event staff can read; say so in your event's code of conduct.
-- **Personal agenda.** A person picks a session once. A session whose picks reach its **Capacity**
-  is full. A session that overlaps one already picked is refused, unless you turn on **Allow
-  overlapping picks**; then it is added and marked Overlaps. The session's **Agenda Picks** shows
-  how many picked it.
-- **Ratings stay anonymous.** A rating from My Agenda adds one Session Rating with no name, the
-  same as the rating form's (see Session Ratings). It is sent once and cannot be changed.
-
-### Sponsor Lead Scanning
-
-Sponsors collect leads by scanning attendees' badge QR codes (the same code Check-In reads). Paste
-`portal-client/templates/sponsor.json` into a portal (Invited works well: add a Portal Access for
-each sponsor contact and booth staff member) and put its shortcode on a page, with `app="yes"` if
-sponsors should install it.
-
-- Who can scan: the sponsor's **Contact** on the Sponsors tab, and any attendee whose **Booth Staff
-  For** names the sponsor (set it with **Edit Badge** on the Registrations tab).
-- **Scan** reads the code with the phone's camera where the browser can (Chrome and Edge on
-  Android, for example); elsewhere the person types the code printed under it, or uses the
-  phone's camera app and pastes it.
-- Each scan is saved as a Booth Scan on the sponsorship at the scanned attendee's event. Only an
-  attendee who turned on **Share My Details With Sponsors** is **Shared**, with name, email,
-  title and company. Otherwise the scan is **Not Shared** and keeps nothing about the person; an
-  unknown code is **Not Found**; a second scan is **Already Scanned**.
-- The rep adds notes and an interest (Hot, Warm, Cold) and can **Download CSV** of their leads.
-  Staff use **Download Leads** in a sponsor's menu on the Sponsors tab: a CSV of that sponsor's
-  Shared scans.
-
 ## Settings
 
 As an admin, open the **Events** section of **BarnCRM Settings**. Each setting saves org-wide as
@@ -699,8 +590,6 @@ setting you never changed uses the default below.
 | Public page payment note | Pay at the door or by arrangement with us. | Shown beside each ticket with a price on a public event page while payment is not taken online. | At once |
 | Take payment online | Off | A form registration that owes money waits for an online payment through BarnCRM Payments, with its seats held (see Paid Registration). Needs Payments with its keys entered. | At the next registration |
 | Payment link email template | BarnCRM_Event_Payment_Link | The unique name of the email template that sends a registrant their payment link. | At the next link |
-| Attendee messages | Off | Connected attendees can message each other in the attendee app (see Attendee App). | At once |
-| Allow overlapping picks | Off | A person may add a session that overlaps one already on their agenda; it is marked Overlaps. | At the next pick |
 
 ## Reminders, Follow-Ups and No-Shows
 
@@ -783,5 +672,4 @@ is left alone.
 
 ## Not Yet
 
-Ticket emails with the QR code for an event are not offered. Push notifications to the
-attendee app are not offered: announcements show when the app is opened.
+Ticket emails with the QR code for an event are not offered.

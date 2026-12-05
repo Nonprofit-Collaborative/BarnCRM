@@ -214,7 +214,7 @@ private class EventsSampleDataTest {
 		}
 	}
 
-	/** The venue and rooms, seating, budget, ratings, survey, appointments and agenda picks. */
+	/** The venue and rooms, seating, budget and survey. */
 	private static void assertOperations(Id conferenceId) {
 		Event__c conference = [
 			SELECT Venue__c, Venue__r.Name
@@ -264,25 +264,13 @@ private class EventsSampleDataTest {
 			'Two funding lines'
 		);
 		Event_Session__c keynote = [
-			SELECT Rating_Count__c, Room__c
+			SELECT Room__c
 			FROM Event_Session__c
 			WHERE Event__c = :conferenceId AND Name = 'Opening Keynote'
 			WITH SYSTEM_MODE
 		];
-		Assert.areEqual(2, keynote.Rating_Count__c, 'The keynote has two ratings');
 		Assert.areEqual('Main Hall', keynote.Room__c, 'The room names the session');
 		Assert.areEqual(2, [SELECT COUNT() FROM Event_Survey_Response__c WITH SYSTEM_MODE], 'Two survey responses');
-		Assert.areEqual(
-			2,
-			[
-				SELECT COUNT()
-				FROM Event_Appointment__c
-				WHERE Event__c = :conferenceId
-				WITH SYSTEM_MODE
-			],
-			'One booked and one open appointment'
-		);
-		Assert.areEqual(2, [SELECT COUNT() FROM Agenda_Item__c WITH SYSTEM_MODE], 'Two personal agenda picks');
 	}
 
 	@IsTest

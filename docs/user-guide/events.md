@@ -78,19 +78,6 @@ set up yet also offers **Event Templates**: choose **Community Conference** to p
 tickets, sessions and planning dates, then click **Apply Template** to add them as drafts you can
 change. Nothing is added until you click it.
 
-## Offer Appointments with Hosts
-
-1. Open the event and click the **Appointments** tab.
-2. Under **Add Slots for a Host**, pick the **Host**, the **Day**, the time window (**From** and
-   **To**) and the **Minutes per Slot**. The line below says how many slots it will add.
-3. Click **Add Slots**. The slots appear under the host, each **Open**.
-4. To book someone, open the slot's menu, choose **Book a Person** and pick them. A person cannot
-   be booked into two slots that overlap.
-5. Afterwards use the menu to mark the slot **Completed** or **No-Show**, **Release the Slot** to
-   free it, or **Cancel Slot**.
-
-A red note means two of one host's slots overlap. Change one, or leave it if that is intended.
-
 ## Plan Volunteers
 
 If your organization uses Volunteers, the **Details** tab of an event has a **Volunteers**
@@ -208,18 +195,6 @@ the price and a note on how to pay (or, when your admin takes payment online, th
 is emailed). People who register through the page appear on **Registrations** with source
 **Form**, usually within 15 minutes.
 
-## Collect Session Ratings
-
-If your organization uses BarnCRM Forms, people can rate each session from 1 to 5 by scanning a
-QR code.
-
-1. Open the event and click the **Agenda** tab, then **Session Ratings**. Choose the rating form
-   your admin set up and click **Save**.
-2. Click **Print Rating Codes** and put each session's code by its door (one code per half
-   page).
-3. Each session card shows its average rating and how many rated it. The **Speakers** tab shows
-   each speaker's average.
-
 ## Check People In
 
 1. Open the event and click the **Check-In** tab. The line at the top shows how many are in.
@@ -284,13 +259,3 @@ QR code.
    Record a sponsor's payment here (type Sponsorship) when it arrives.
 4. The panel compares budgeted and actual by category and shows **Net Cost**: actual spend less
    funding received and registration payments. The dashboard shows it too.
-
-## Post Announcements
-
-On the event, in the **Announcements** list, click **New**: a title, the message and when to
-publish it. The attendee app shows it from then on.
-
-## Download Sponsor Leads
-
-On the **Sponsors** tab, a sponsor's menu has **Download Leads**: a CSV of the attendees the
-sponsor's staff scanned who chose to share their details.

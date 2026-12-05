@@ -6,7 +6,7 @@
 private class ArchiveRulesTest {
 	// The one method that reads records runs as a user it creates; the rest need no user:
 	// runs-as: deploying user (pure logic: a JSON document, dates and the packaged help catalog, no DML)
-	private static final String QUERY = '{"version":1,"object":"Contact","fields":["Name"],"grid":{"version":1}}';
+	private static final String QUERY = '{"version":1,"object":"Contact","fields":["Name"],"layout":{"version":1}}';
 
 	private static ArchiveRules.Rule rule(String destination, String frequency, Integer weekday, Integer monthDay) {
 		ArchiveRules.Rule result = new ArchiveRules.Rule();
@@ -22,7 +22,7 @@ private class ArchiveRulesTest {
 		String saved = ArchiveRules.withRule(QUERY, rule(ArchiveRules.BIG_OBJECT, ArchiveRules.WEEKLY, 3, null));
 		Map<String, Object> document = (Map<String, Object>) JSON.deserializeUntyped(saved);
 		System.Assert.areEqual('Contact', document.get('object'), 'The query is kept');
-		System.Assert.isTrue(document.containsKey('grid'), 'Other keys are kept');
+		System.Assert.isTrue(document.containsKey('layout'), 'Other keys are kept');
 
 		ArchiveRules.Rule read = ArchiveRules.of(saved);
 		System.Assert.areEqual(ArchiveRules.BIG_OBJECT, read.destination, 'Destination read back');
@@ -35,7 +35,7 @@ private class ArchiveRulesTest {
 		String removed = ArchiveRules.withRule(saved, null);
 		System.Assert.isFalse(ArchiveRules.isRule(removed), 'A null rule takes the key off');
 		System.Assert.isTrue(
-			((Map<String, Object>) JSON.deserializeUntyped(removed)).containsKey('grid'),
+			((Map<String, Object>) JSON.deserializeUntyped(removed)).containsKey('layout'),
 			'Removing keeps other keys'
 		);
 	}

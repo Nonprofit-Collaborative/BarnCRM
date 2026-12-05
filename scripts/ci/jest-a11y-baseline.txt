@@ -39,7 +39,6 @@ engagementMeter
 errorDigestJob
 eventAgenda
 eventApplications
-eventAppointments
 eventBadges
 eventBudget
 eventCalendar
@@ -49,7 +48,6 @@ eventRecordModal
 eventRegistrations
 eventRepeatModal
 eventSeating
-eventSessionRatings
 eventSpeakers
 eventSponsors
 eventSurvey
@@ -98,7 +96,6 @@ grantPipeline
 grantRenewals
 grantReport
 grantSchedule
-gridTool
 healthCheckPanel
 householdAddMemberModal
 householdMembersPanel
@@ -174,7 +171,6 @@ recordInspectorButton
 recordService
 recurringDonorHealth
 relationshipPanel
-reportSubscriptions
 rollupBuilder
 rollupDefinitions
 rollupDlrsImport

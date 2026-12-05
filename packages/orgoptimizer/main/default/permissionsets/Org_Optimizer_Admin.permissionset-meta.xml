@@ -4,7 +4,7 @@
   <label>Org Optimizer Admin</label>
   <description>
     Opens the Org Optimizer tab with every section: Health Check and its fixes, field and
-    setup reviews and Access Explorer. Most sections also need Manage
+    setup reviews, Access Explorer and Field Access Manager. Most sections also need Manage
     BarnCRM Settings. Given to BarnCRM Admin holders.
   </description>
   <classAccesses>
@@ -17,6 +17,10 @@
   </classAccesses>
   <classAccesses>
     <apexClass>DataHygieneController</apexClass>
+    <enabled>true</enabled>
+  </classAccesses>
+  <classAccesses>
+    <apexClass>FieldAccessController</apexClass>
     <enabled>true</enabled>
   </classAccesses>
   <classAccesses>
@@ -36,7 +40,7 @@
     <enabled>true</enabled>
   </classAccesses>
   <classAccesses>
-    <apexClass>ReportSubscriptions</apexClass>
+    <apexClass>SetupChangeController</apexClass>
     <enabled>true</enabled>
   </classAccesses>
   <tabSettings>

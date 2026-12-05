@@ -24,7 +24,6 @@ Every BarnCRM module is in Beta right now: a **Beta** badge beside a module's na
 ### People and Households
 
 - [Finding people and records](find.md): search, list views and the Find tab.
-- [Editing many records in a grid](grid.md): a saved search and its related records in tables you change on screen, and saved grids.
 - [Changing many records at once](super-transform.md): Super Transformer, with a preview and an undo, saved lists and a phone format.
 - [Field history](field-history.md): who changed a field on a record, when, and what it was before.
 - [People and households](people-and-households.md): adding people, household members, names and greetings, merge and split, interaction notes, the engagement score.
@@ -65,7 +64,7 @@ Every BarnCRM module is in Beta right now: a **Beta** badge beside a module's na
 
 ### Event Management
 
-- [Events](events.md): finding, creating and repeating events, setting up tickets, building the agenda, reading the event dashboard, offering appointments, planning volunteers, adding speakers, managing sponsors, reviewing speaker applications, registering people and their reminder and follow-up emails, and checking people in.
+- [Events](events.md): finding, creating and repeating events, setting up tickets, building the agenda, reading the event dashboard, planning volunteers, adding speakers, managing sponsors, reviewing speaker applications, registering people and their reminder and follow-up emails, and checking people in.
 
 ### Portal Builder
 
