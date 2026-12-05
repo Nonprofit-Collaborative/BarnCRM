@@ -24,19 +24,11 @@ public with sharing class MembershipsErasureExtension implements PersonErasureEx
 			WHERE Contact__c = :personId OR Account__c = :personId
 			WITH SYSTEM_MODE
 		];
-		List<Member_Certification__c> holdings = [
-			SELECT Id, (SELECT Id FROM Continuing_Credits__r)
-			FROM Member_Certification__c
-			WHERE Contact__c = :personId
-			WITH SYSTEM_MODE
-		];
-		if (!(terms.isEmpty() && holdings.isEmpty())) {
-			requireMembershipsAccess();
-		}
-		List<PersonErasure.Change> changes = eraseCertifications(holdings);
+		List<PersonErasure.Change> changes = new List<PersonErasure.Change>();
 		if (terms.isEmpty()) {
 			return changes;
 		}
+		requireMembershipsAccess();
 		List<Id> ids = new List<Id>();
 		for (Membership_Term__c term : terms) {
 			term.Directory_Opt_In__c = false;
@@ -58,62 +50,16 @@ public with sharing class MembershipsErasureExtension implements PersonErasureEx
 	}
 
 	/**
-	 * Clearing needs edit on terms, certifications and credits and their cleared fields. Without
-	 * it the platform would refuse part way, with its own wording.
+	 * Clearing needs edit on terms and their cleared fields. Without it the platform would refuse
+	 * part way, with its own wording.
 	 */
 	private static void requireMembershipsAccess() {
 		Boolean allowed =
 			Schema.SObjectType.Membership_Term__c.isUpdateable() &&
 			Schema.SObjectType.Membership_Term__c.fields.Notes__c.isUpdateable() &&
-			Schema.SObjectType.Membership_Term__c.fields.Directory_Bio__c.isUpdateable() &&
-			Schema.SObjectType.Member_Certification__c.isUpdateable() &&
-			Schema.SObjectType.Member_Certification__c.fields.Notes__c.isUpdateable() &&
-			Schema.SObjectType.Continuing_Credit__c.isUpdateable() &&
-			Schema.SObjectType.Continuing_Credit__c.fields.Activity__c.isUpdateable();
+			Schema.SObjectType.Membership_Term__c.fields.Directory_Bio__c.isUpdateable();
 		if (!allowed) {
 			throw new PersonErasure.ErasureException(BarnHelp.text('Memberships', 'Memberships_Erase_NeedAccess'));
 		}
-	}
-
-	/** The notes on the person's certifications and the activity text of their credits. */
-	private static List<PersonErasure.Change> eraseCertifications(List<Member_Certification__c> holdings) {
-		List<PersonErasure.Change> changes = new List<PersonErasure.Change>();
-		if (holdings.isEmpty()) {
-			return changes;
-		}
-		List<Id> holdingIds = new List<Id>();
-		List<Continuing_Credit__c> credits = new List<Continuing_Credit__c>();
-		for (Member_Certification__c holding : holdings) {
-			holding.Notes__c = null;
-			holdingIds.add(holding.Id);
-			for (Continuing_Credit__c credit : holding.Continuing_Credits__r) {
-				credits.add(new Continuing_Credit__c(Id = credit.Id, Activity__c = null));
-			}
-		}
-		update as user holdings;
-		changes.add(
-			new PersonErasure.Change(
-				PersonErasure.CLEARED,
-				Member_Certification__c.SObjectType.getDescribe(SObjectDescribeOptions.DEFERRED).getLabelPlural(),
-				holdingIds,
-				new List<String>{ 'Notes__c' }
-			)
-		);
-		if (!credits.isEmpty()) {
-			update as user credits;
-			List<Id> creditIds = new List<Id>();
-			for (Continuing_Credit__c credit : credits) {
-				creditIds.add(credit.Id);
-			}
-			changes.add(
-				new PersonErasure.Change(
-					PersonErasure.CLEARED,
-					Continuing_Credit__c.SObjectType.getDescribe(SObjectDescribeOptions.DEFERRED).getLabelPlural(),
-					creditIds,
-					new List<String>{ 'Activity__c' }
-				)
-			);
-		}
-		return changes;
 	}
 }

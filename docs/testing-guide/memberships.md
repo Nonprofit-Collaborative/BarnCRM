@@ -65,16 +65,9 @@ Before you start: an org from [Before you test](before-you-test.md), with Core a
 **Purpose:** confirm erasing a person clears their listing.
 **Prerequisites:** a member listed in the directory with notes on the membership.
 **Steps:** 1. Erase the person.
-**Expected:** 1. The membership stays; Listed in Directory off, Directory Location, Directory Bio and Notes blank. A member certification of the person stays, with Notes blank and each continuing credit's Activity blank.
+**Expected:** 1. The membership stays; Listed in Directory off, Directory Location, Directory Bio and Notes blank.
 
-## T-MEM-10: Certifications and Continuing Credits
-
-**Purpose:** confirm granting, credits and renewing a certification.
-**Prerequisites:** a Memberships Admin and a Memberships Staff user; a contact.
-**Steps:** 1. As the admin, create a Certification with Credits Required 10 and Valid Months 24. 2. As staff, create a Member Certification for the contact. 3. Press Grant. 4. Add a Continuing Credit of 6. 5. Add another of 4, then press Renew. 6. Press Revoke, then Grant.
-**Expected:** 2. Status Pending; the panel shows Grant only. 3. Active, Earned On today, Expires On 24 months on. 4. Credits toward renewal 6 of 10; no Renew, the panel says 6 earned, 10 needed. 5. Expires On moves 24 months past the old date; both credits Used; credits toward renewal 0 of 10. 6. Revoked, then Active again. A Memberships Read Only user sees the panel with no buttons.
-
-## T-MEM-12: Sample Data
+## T-MEM-10: Sample Data
 
 **Purpose:** confirm the Memberships sample data loads for the sample people and takes away only itself.
 **Prerequisites:** an admin; Core's sample data not yet loaded; one level and one membership of your own.
@@ -82,14 +75,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core a
 **Expected:** 1. The Sample Data card shows a **Memberships** count of `14`. 2. Five sample levels with benefits; memberships Current, Grace (one), Lapsed (two), Pending, Cancelled and Renewed, three of them due within a month, and one Lifetime with no end date. 3. A Current Family Member term that points to a Renewed earlier term. 4. Every sample level and membership is gone; your own level and membership stay.
 **Cleanup:** None.
 
-## T-MEM-11: Certification Expiry
-
-**Purpose:** confirm the nightly run expires certifications.
-**Prerequisites:** an Active member certification with Expires On set to yesterday (as an admin).
-**Steps:** 1. Wait for the next nightly run. 2. Open the member certification.
-**Expected:** 2. Status Expired. Renew is offered again once the credits are in.
-
-## T-MEM-13: Memberships Home
+## T-MEM-11: Memberships Home
 
 **Purpose:** confirm Memberships Home shows the figures and lists, the first-run steps and New Membership only for creators (Module Home pattern).
 **Prerequisites:** a Memberships Admin and a Memberships Read Only user; an org with no levels or memberships for step 1.
@@ -97,7 +83,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core a
 **Expected:** 1. **Memberships Home** is the first tab and shows **Set Up a Membership Level** with **New Membership Level**; no figures. 2. **Add Your First Member** with **New Membership**. 3. **Active Members** 3, **Expiring in 30 Days** 1 (listed under **Expiring Soon** with its End Date and a green **Current** badge), **In Grace Period** 1, **Renewals, Last 30 Days** 0 with **No Renewals in the Last 30 Days** and its next step. 4. **Renewals, Last 30 Days** 1, and the new term is listed under **Recent Renewals** with its Start Date; the renewed membership has left **Expiring Soon**. 5. The Memberships list opens. 6. Two figures per row; table rows stack with their column names. 7. The same figures and lists, no **New Membership**.
 **Cleanup:** delete the `Home Test` memberships and level.
 
-## T-MEM-14: The Org's Date for Every User
+## T-MEM-12: The Org's Date for Every User
 
 **Purpose:** confirm renewal and expiry use the organization's date, not the running user's.
 **Prerequisites:** a Team Member whose time zone (Settings, Personal Information) is at least 11 hours from the org's (**Setup**, **Company Information**), for example Pacific/Kiritimati when the org is in America; run it when that user's date differs from the org's (the org's late evening for a zone ahead). Two Current memberships: one ending on the org's today, one ending the org's yesterday; one Lapsed membership.

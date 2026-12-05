@@ -23,7 +23,6 @@ backupSets
 barnConfirmModal
 bulkDelete
 campaignSync
-certificationActions
 cohortMembers
 commitmentNew
 commitmentSchedulePreview

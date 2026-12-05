@@ -5,7 +5,6 @@ ArchiveDestinations # admin only: Archive Rules panel, needs Manage BarnCRM Sett
 ArchiveRules # admin only: Archive Rules panel, needs Manage BarnCRM Settings and Bulk Delete Records
 ArchiveStore # admin only: Archived Record big object, granted only by BarnCRM Admin
 CampaignSyncController # not yet
-CertificationController # not yet
 CommitmentEntryController # not yet
 ConnectorIdentity # admin only: Recipe Access, needs Manage BarnCRM Connector and the Connector Admin set
 CustomMetadataManagerController # admin only: Custom Metadata Manager, needs Manage BarnCRM Metadata
