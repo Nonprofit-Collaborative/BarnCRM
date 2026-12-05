@@ -96,7 +96,6 @@ public with sharing class SampleDataModules {
 	}
 
 	/** Starts the first installed module's load, if there is one. */
-	@NamespaceAccessible
 	public static void startFirst() {
 		start(0);
 	}
@@ -169,7 +168,6 @@ public with sharing class SampleDataModules {
 	 * True while any installed module still has sample records, for example ones its removal
 	 * kept because the organization's own records point at them.
 	 */
-	@NamespaceAccessible
 	public static Boolean anyHasSampleRecords() {
 		for (SampleDataModule module : installed()) {
 			if (module.hasSampleRecords() == true) {

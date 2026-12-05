@@ -5,10 +5,8 @@
  * or does not implement the interface is treated as absent and logged, because the assistant
  * must open whatever a module does.
  */
-@NamespaceAccessible
 public with sharing class SetupAssistantExtensions {
 	/** Every installed extension, in catalog order. */
-	@NamespaceAccessible
 	public static List<SetupAssistantExtension> findAll() {
 		List<SetupAssistantExtension> extensions = new List<SetupAssistantExtension>();
 		for (Object extension : ModuleExtensions.all(SetupAssistantExtension.class)) {

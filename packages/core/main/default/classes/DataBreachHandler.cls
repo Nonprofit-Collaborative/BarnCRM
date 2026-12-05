@@ -4,9 +4,7 @@
  * once-per-date stamp are `HubReminders.bellLogged`, the same code the nightly run uses; this
  * handler only applies the module's reminder switch.
  */
-@NamespaceAccessible
 public with sharing class DataBreachHandler extends TriggerHandler {
-	@NamespaceAccessible
 	public DataBreachHandler() {
 		return;
 	}

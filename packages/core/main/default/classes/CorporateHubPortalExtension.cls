@@ -12,7 +12,6 @@
  * `@NamespaceAccessible` with a public no-argument constructor because Core resolves it by name
  * under that name.
  */
-@NamespaceAccessible
 public without sharing class CorporateHubPortalExtension implements PortalActionExtension {
 	public static final String MINUTES = 'CorporateHub.ApproveMinutes';
 	public static final String ACKNOWLEDGE = 'CorporateHub.Acknowledge';
@@ -23,7 +22,6 @@ public without sharing class CorporateHubPortalExtension implements PortalAction
 		'CorporateHub.Abstain' => 'Abstain'
 	};
 
-	@NamespaceAccessible
 	public CorporateHubPortalExtension() {
 		return;
 	}

@@ -1046,7 +1046,6 @@ public with sharing class HouseholdService {
 	 * greetings to merge from with Household Upkeep on or off. The name and a greeting that is
 	 * already there are kept.
 	 */
-	@NamespaceAccessible
 	public static void greetCustomNamedHouseholds(Set<Id> householdIds) {
 		if (upkeepRunning || householdIds == null || householdIds.isEmpty()) {
 			return;
@@ -1357,7 +1356,6 @@ public with sharing class HouseholdService {
 	 * "no new person is getting a household" does. The setting is saved the way every
 	 * setting is saved, so the change is cached, invalidated and audited like any other.
 	 */
-	@NamespaceAccessible
 	public static void enableAutomaticHouseholds() {
 		SettingsService.saveValues(new Map<String, Object>{ 'Auto_Create_Households__c' => true });
 	}
@@ -2570,7 +2568,6 @@ public with sharing class HouseholdService {
 	 *
 	 * @param personByHousehold the person each household should start with, by household id
 	 */
-	@NamespaceAccessible
 	public static void seedMissingPrimaryContacts(Map<Id, Id> personByHousehold) {
 		if (personByHousehold == null || personByHousehold.isEmpty() || isJunctionMode()) {
 			return;

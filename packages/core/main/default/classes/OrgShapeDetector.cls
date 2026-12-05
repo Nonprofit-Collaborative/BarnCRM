@@ -87,23 +87,18 @@ public with sharing class OrgShapeDetector {
 		}
 
 		// For other packages: an `@AuraEnabled` field cannot also be `@NamespaceAccessible`.
-		@NamespaceAccessible
 		public Boolean getHasNpsp() {
 			return hasNpsp;
 		}
-		@NamespaceAccessible
 		public Boolean getHasPersonAccounts() {
 			return hasPersonAccounts;
 		}
-		@NamespaceAccessible
 		public Boolean getHasIndustriesNonprofit() {
 			return hasIndustriesNonprofit;
 		}
-		@NamespaceAccessible
 		public Boolean getHasSalesCloudObjects() {
 			return hasSalesCloudObjects;
 		}
-		@NamespaceAccessible
 		public Boolean getIsMultiCurrency() {
 			return isMultiCurrency;
 		}
@@ -111,7 +106,6 @@ public with sharing class OrgShapeDetector {
 		public Boolean getHasNativeHouseholdGroups() {
 			return hasNativeHouseholdGroups;
 		}
-		@NamespaceAccessible
 		public Integer getNativeHouseholdGroupCount() {
 			return nativeHouseholdGroupCount;
 		}
@@ -321,13 +315,11 @@ public with sharing class OrgShapeDetector {
 	 * Accounts and neither product is Standalone; its people still get junction membership
 	 * (CoexistenceService.withMembership).
 	 */
-	@NamespaceAccessible
 	public static String recommendedCoexistenceMode() {
 		return recommendedCoexistenceMode(detect());
 	}
 
 	/** The same rule for a given shape, so the Setup Assistant can ask it of its own. */
-	@NamespaceAccessible
 	public static String recommendedCoexistenceMode(OrgShape shape) {
 		if (shape != null && shape.hasIndustriesNonprofit == true) {
 			return CoexistenceService.MODE_NONPROFIT_CLOUD;

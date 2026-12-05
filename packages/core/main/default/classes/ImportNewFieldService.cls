@@ -4,9 +4,7 @@
  * own Metadata API through the Named Credential `Barn_Org_Connection`, then gives BarnCRM's permission sets access with `FieldPermissions` rows. The
  * wizard polls `check` until the field is in describe.
  */
-@NamespaceAccessible
 public with sharing class ImportNewFieldService {
-	@NamespaceAccessible
 	public static final String CONNECTION = 'Barn_Org_Connection';
 	public static final String API_VERSION = '67.0';
 	public static final String LOG_CONTEXT = 'Import: create field ';
@@ -61,7 +59,6 @@ public with sharing class ImportNewFieldService {
 	 * callout status, where `@TestVisible` does not reach once the packages are separate. Each
 	 * null reads the org. Does nothing outside a test.
 	 */
-	@NamespaceAccessible
 	public static void overrideForTest(Boolean systemPermission, Boolean connected, String calloutStatus) {
 		if (Test.isRunningTest()) {
 			systemPermissionOverride = systemPermission;
@@ -82,7 +79,6 @@ public with sharing class ImportNewFieldService {
 		public Id permissionSetId;
 	}
 
-	@NamespaceAccessible
 	public class Connection {
 		@AuraEnabled
 		public Boolean canCreate = false;
@@ -93,12 +89,10 @@ public with sharing class ImportNewFieldService {
 		@AuraEnabled
 		public Boolean calloutsOff = false;
 
-		@NamespaceAccessible
 		public Boolean getCanCreate() {
 			return canCreate;
 		}
 
-		@NamespaceAccessible
 		public Boolean getConnected() {
 			return connected;
 		}
@@ -173,7 +167,6 @@ public with sharing class ImportNewFieldService {
 		}
 	}
 
-	@NamespaceAccessible
 	public static Connection connection() {
 		Connection result = new Connection();
 		result.canCreate = canCreate();

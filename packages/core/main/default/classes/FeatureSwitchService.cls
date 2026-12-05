@@ -23,17 +23,14 @@
  * While a feature is off its rows in BarnCRM Settings are hidden (`hiddenSettingRows`). The
  * list is owner-overridable: it is held here, in one place, so a change is one edit.
  */
-@NamespaceAccessible
 public with sharing class FeatureSwitchService {
 	public static final String KIND_TOOL = 'Tool';
 	public static final String KIND_FEATURE = 'Feature';
 
 	public static final String DATA_MANAGER = 'DataManager';
 	public static final String DUPLICATE_REVIEW = 'DuplicateReview';
-	@NamespaceAccessible
 	public static final String HOUSEHOLD_UPKEEP = 'HouseholdUpkeep';
 	public static final String ADDRESSES = 'Addresses';
-	@NamespaceAccessible
 	public static final String RELATIONSHIPS = 'Relationships';
 	public static final String AFFILIATIONS = 'Affiliations';
 	public static final String PREFERRED_EMAIL = 'PreferredEmail';
@@ -275,7 +272,6 @@ public with sharing class FeatureSwitchService {
 	}
 
 	/** Whether the feature is on. */
-	@NamespaceAccessible
 	public static Boolean isOn(String key) {
 		return String.isNotBlank(key) && featuresOn().contains(key.toLowerCase());
 	}
@@ -293,7 +289,6 @@ public with sharing class FeatureSwitchService {
 	}
 
 	/** Turns one feature on, for good. Callers check Manage BarnCRM Settings first. */
-	@NamespaceAccessible
 	public static void turnOn(String key) {
 		turnOn(new Set<String>{ key });
 	}
@@ -302,7 +297,6 @@ public with sharing class FeatureSwitchService {
 	 * Turns features on, for good: lists them, switches on their automations and queues their
 	 * tabs. One already on changes nothing. Used by General and by first-run setup.
 	 */
-	@NamespaceAccessible
 	public static void turnOn(Set<String> keys) {
 		Set<String> current = featuresOn();
 		List<Item> newlyOn = new List<Item>();

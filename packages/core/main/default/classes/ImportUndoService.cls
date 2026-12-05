@@ -54,7 +54,6 @@ public with sharing class ImportUndoService {
 			return total;
 		}
 
-		@NamespaceAccessible
 		public String getReason() {
 			return reason;
 		}

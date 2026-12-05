@@ -17,7 +17,6 @@
  * work runs in a queued job of its own (`AddJob`). Tests cannot call the Metadata API, so they
  * get the in-memory gateway, which holds the layouts a test gives it.
  */
-@NamespaceAccessible
 public with sharing class LayoutActivityActions {
 	/** The Org Checkup fix key. */
 	public static final String FIX_KEY = 'addActivityActions';
@@ -285,7 +284,6 @@ public with sharing class LayoutActivityActions {
 	 * the fix that adds them. Asked only for a viewer who may manage settings, who alone can
 	 * press it. Right after the fix queued the work, the finding waits for the next run.
 	 */
-	@NamespaceAccessible
 	public class MissingCheck implements HealthCheckService.Check {
 		public HealthCheckService.Finding run() {
 			if (queued) {

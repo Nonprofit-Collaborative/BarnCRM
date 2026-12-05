@@ -31,7 +31,6 @@ public with sharing class SettingSections {
 	@NamespaceAccessible
 	public static final String AUTOMATION = 'Automation';
 	/** The error digest: its own section because it is a job, not an automation. */
-	@NamespaceAccessible
 	public static final String ERROR_LOG = 'Error Log';
 	@NamespaceAccessible
 	public static final String ACCESS = 'Access';
@@ -43,7 +42,6 @@ public with sharing class SettingSections {
 	@NamespaceAccessible
 	public static final String IMPORTING = 'Import';
 	/** Field History and Restore: its switch and retention, in the Data group. */
-	@NamespaceAccessible
 	public static final String FIELD_HISTORY = 'Field History';
 	@NamespaceAccessible
 	public static final String ORGANIZATION = 'Organization';
@@ -85,7 +83,6 @@ public with sharing class SettingSections {
 	/** The Logic Model Builder module's row, which opens its Logic Models tab. */
 	public static final String LOGIC_MODELS = 'Logic Model Builder';
 	/** Governance Hub's reminder and acknowledgment settings. */
-	@NamespaceAccessible
 	public static final String CORPORATE_HUB = 'Governance Hub';
 	/** The Payments module's processor, mode and currency, and the link to Payments Setup. */
 	@NamespaceAccessible

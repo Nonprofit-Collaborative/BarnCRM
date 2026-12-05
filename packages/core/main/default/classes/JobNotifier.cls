@@ -26,7 +26,6 @@ public with sharing class JobNotifier {
 	 * The settings console sections a notification can open, as the console names them. A
 	 * sub-section name opens its page scrolled to that box (P1).
 	 */
-	@NamespaceAccessible
 	public static final String SECTION_GENERAL = 'General';
 	/** Where the duplicate scan's panel is: the Duplicate Manager page. */
 	@NamespaceAccessible
@@ -136,7 +135,6 @@ public with sharing class JobNotifier {
 	 * Tells `recipientId` that a sample data load or removal is over and opens the Sample Data
 	 * tab.
 	 */
-	@NamespaceAccessible
 	public static void aboutSampleData(Id recipientId, String jobName, Boolean stopped, String body) {
 		Notice notice = notice(recipientId, jobName, stopped, body);
 		notice.tab = SAMPLE_DATA_TAB;

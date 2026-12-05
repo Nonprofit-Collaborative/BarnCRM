@@ -19,7 +19,6 @@ public with sharing class FiscalYearSelector {
 	@TestVisible
 	private static Integer startMonthOverride;
 
-	@NamespaceAccessible
 	@TestVisible
 	public static Boolean customFiscalYearsOverride;
 
@@ -72,7 +71,6 @@ public with sharing class FiscalYearSelector {
 	 * org without the object still compiles, and in system mode for the reason given on
 	 * fiscalYearStartMonth.
 	 */
-	@NamespaceAccessible
 	public static Boolean usesCustomFiscalYears() {
 		if (customFiscalYearsOverride != null) {
 			return customFiscalYearsOverride;

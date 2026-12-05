@@ -3,9 +3,7 @@
  * (`BackupSetService.afterExport`), and sending its parts off platform records what was sent and
  * what waits (`BackupSetService.afterSent`). Core's export batches build it by name.
  */
-@NamespaceAccessible
 public with sharing class BackupSetExportFinish implements ExportFinishHandler {
-	@NamespaceAccessible
 	public BackupSetExportFinish() {
 		return;
 	}

@@ -15,7 +15,6 @@ public with sharing class AutomationRegistrySelector {
 	 * Custom metadata cannot be inserted by a test, so tests put in-memory records here and
 	 * every read in the package sees them.
 	 */
-	@NamespaceAccessible
 	@TestVisible
 	public static List<Automation_Registry__mdt> registryOverride;
 

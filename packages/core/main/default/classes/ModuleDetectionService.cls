@@ -7,7 +7,6 @@
  * has shipped Setting Definition rows naming itself, which is how a module that
  * Core knows nothing else about announces itself to the settings console.
  */
-@NamespaceAccessible
 public with sharing class ModuleDetectionService {
 	// detection-only: Giving package is optional
 	private static final String GIVING_FUND_OBJECT = 'Fund__c';
@@ -23,9 +22,7 @@ public with sharing class ModuleDetectionService {
 	private static final String DOCS_BASE = 'https://github.com/Nonprofit-Collaborative/BarnCRM/blob/main/packages/';
 
 	/** The two editions the Setup Assistant's first step offers, as `Suite__c` stores them. */
-	@NamespaceAccessible
 	public static final String SUITE_STANDARD = 'Standard';
-	@NamespaceAccessible
 	public static final String SUITE_NONPROFIT = 'Nonprofit';
 
 	/**
@@ -57,7 +54,6 @@ public with sharing class ModuleDetectionService {
 	 * with the Setting Definition rows it ships (`Module__c`). A Core feature's catalog name
 	 * counts only while the feature is on.
 	 */
-	@NamespaceAccessible
 	public static Boolean isInstalled(String moduleName) {
 		if (installedOverride.containsKey(moduleName)) {
 			return installedOverride.get(moduleName);
@@ -312,7 +308,6 @@ public with sharing class ModuleDetectionService {
 	}
 
 	/** True when the catalog says the chosen edition (Standard before one is chosen) offers it. */
-	@NamespaceAccessible
 	public static Boolean isOffered(String moduleName) {
 		String edition = chosenSuite() == null ? SUITE_STANDARD : chosenSuite();
 		return offeredIn(catalogRow(moduleName), edition);

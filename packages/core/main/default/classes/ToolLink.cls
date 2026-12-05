@@ -13,7 +13,6 @@ public with sharing class ToolLink {
 	@NamespaceAccessible
 	public static final String DUPLICATE_MATCHING = 'DuplicateMatching';
 	/** Data Manager's Find and Change group, where a tool shows unless it names another. */
-	@NamespaceAccessible
 	public static final String GROUP_FIND_CHANGE = 'findChange';
 	private static final String CONTEXT = 'ToolLink';
 
@@ -50,7 +49,6 @@ public with sharing class ToolLink {
 	}
 
 	/** This tool, shown in another of the page's groups; returns itself. */
-	@NamespaceAccessible
 	public ToolLink inGroup(String groupName) {
 		this.groupName = String.isBlank(groupName) ? GROUP_FIND_CHANGE : groupName;
 		return this;

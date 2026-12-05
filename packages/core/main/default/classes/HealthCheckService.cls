@@ -48,7 +48,6 @@ public with sharing class HealthCheckService {
 
 	@NamespaceAccessible
 	public static final String CATEGORY_ORG_SHAPE = 'OrgShape';
-	@NamespaceAccessible
 	public static final String CATEGORY_LICENSES = 'Licenses';
 	@NamespaceAccessible
 	public static final String CATEGORY_ACCESS = 'Access';
@@ -63,11 +62,8 @@ public with sharing class HealthCheckService {
 	 */
 	@NamespaceAccessible
 	public static final String FIX_ACTION_PREFIX = 'action:';
-	@NamespaceAccessible
 	public static final String FIX_APPLY_RECOMMENDED_MODE = 'action:applyRecommendedMode';
-	@NamespaceAccessible
 	public static final String FIX_APPLY_JUNCTION_MEMBERSHIP = 'action:applyJunctionMembership';
-	@NamespaceAccessible
 	public static final String FIX_ENABLE_AUTOMATIC_HOUSEHOLDS = 'action:enableAutomaticHouseholds';
 
 	/**
@@ -76,13 +72,10 @@ public with sharing class HealthCheckService {
 	 * once. The key is what follows the action prefix in the fix target. A dependent package's
 	 * fixes are its own keys, answered by its `HealthCheckFixExtension`.
 	 */
-	@NamespaceAccessible
 	public static final String FIX_KEY_RESTORE_AUTOMATION_SWITCHES = 'restoreAutomationSwitches';
-	@NamespaceAccessible
 	public static final String FIX_KEY_RESTORE_IMPORT_TEMPLATES = 'restoreImportTemplates';
 	@NamespaceAccessible
 	public static final String FIX_KEY_SCHEDULE_NIGHTLY_JOBS = 'scheduleNightlyJobs';
-	@NamespaceAccessible
 	public static final String FIX_KEY_RESCHEDULE_INACTIVE_OWNER_JOBS = 'rescheduleInactiveOwnerJobs';
 	public static final String FIX_KEY_FILL_MATCH_KEYS = 'fillMatchKeys';
 
@@ -164,14 +157,10 @@ public with sharing class HealthCheckService {
 	/** The page state parameter that tells the console which section to open. */
 	public static final String SECTION_STATE_PARAMETER = 'section';
 
-	@NamespaceAccessible
 	public static final String SECTION_GENERAL = 'General';
 	/** The People box of People and Households, where the way of belonging lives (P1). */
-	@NamespaceAccessible
 	public static final String SECTION_PEOPLE = SettingSections.PEOPLE;
-	@NamespaceAccessible
 	public static final String SECTION_ACCESS = 'Access';
-	@NamespaceAccessible
 	public static final String SECTION_AUTOMATION = 'Automation';
 
 	/**
@@ -179,11 +168,8 @@ public with sharing class HealthCheckService {
 	 * assigns) that mean "this person uses BarnCRM", and the permission set that means
 	 * "this person administers it". See packages/core/integration/c-07-c-11.permissions.md.
 	 */
-	@NamespaceAccessible
 	public static final String GROUP_ADMIN = 'BarnCRM_Admin_Group';
-	@NamespaceAccessible
 	public static final String PERMISSION_SET_ADMIN = 'BarnCRM_Admin';
-	@NamespaceAccessible
 	public static final Set<String> BARNCRM_GROUPS = new Set<String>{
 		GROUP_ADMIN,
 		'Fundraising_Staff',
@@ -195,7 +181,6 @@ public with sharing class HealthCheckService {
 	 * The packaged permission sets themselves. An administrator who assigned one of these
 	 * directly, rather than through a role, has still given that person the app.
 	 */
-	@NamespaceAccessible
 	public static final Set<String> BARNCRM_PERMISSION_SETS = new Set<String>{
 		PERMISSION_SET_ADMIN,
 		'BarnCRM_Staff',
@@ -217,7 +202,6 @@ public with sharing class HealthCheckService {
 	 * to throw. It proves that a logger that is itself broken still leaves the rest of the
 	 * report standing.
 	 */
-	@NamespaceAccessible
 	@TestVisible
 	public static Exception loggerFault;
 
@@ -226,7 +210,6 @@ public with sharing class HealthCheckService {
 	 * 100 queries, 7 of the 10 seconds of CPU, 40,000 of the 50,000 query rows. A test
 	 * lowers them.
 	 */
-	@NamespaceAccessible
 	@TestVisible
 	public static Integer queryBudget = 80;
 	@TestVisible
@@ -311,17 +294,14 @@ public with sharing class HealthCheckService {
 			return fixScope;
 		}
 
-		@NamespaceAccessible
 		public String getTitle() {
 			return title;
 		}
 
-		@NamespaceAccessible
 		public String getCategory() {
 			return category;
 		}
 
-		@NamespaceAccessible
 		public List<Link> getLinks() {
 			return links;
 		}
@@ -414,22 +394,18 @@ public with sharing class HealthCheckService {
 			return fixOutcome;
 		}
 
-		@NamespaceAccessible
 		public List<String> getSkippedChecks() {
 			return skippedChecks;
 		}
 
-		@NamespaceAccessible
 		public Boolean getCanManageSettings() {
 			return canManageSettings;
 		}
 
-		@NamespaceAccessible
 		public OrgShapeDetector.OrgShape getOrgShape() {
 			return orgShape;
 		}
 
-		@NamespaceAccessible
 		public String getOrgShapeSummary() {
 			return orgShapeSummary;
 		}
@@ -439,17 +415,14 @@ public with sharing class HealthCheckService {
 			return currentMode;
 		}
 
-		@NamespaceAccessible
 		public String getRecommendedMode() {
 			return recommendedMode;
 		}
 
-		@NamespaceAccessible
 		public String getRecommendedModeLabel() {
 			return recommendedModeLabel;
 		}
 
-		@NamespaceAccessible
 		public Boolean getModeNeedsAttention() {
 			return modeNeedsAttention;
 		}
@@ -597,7 +570,6 @@ public with sharing class HealthCheckService {
 	/**
 	 * A mode's name as an administrator sees it.
 	 */
-	@NamespaceAccessible
 	public static String modeLabel(String mode) {
 		if (CoexistenceService.MODE_NONPROFIT_CLOUD.equals(mode)) {
 			return System.Label.Core_CoexistenceMode_NonprofitCloud;

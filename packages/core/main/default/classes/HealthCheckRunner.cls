@@ -18,7 +18,6 @@
  * Every check is isolated. A check that throws becomes a finding of its own and is written to
  * the Error Log; the other checks still run.
  */
-@NamespaceAccessible
 public with sharing class HealthCheckRunner {
 	/** Test injection point, null in every real transaction: a check that always throws. */
 	@TestVisible
@@ -79,7 +78,6 @@ public with sharing class HealthCheckRunner {
 	 * A check that throws becomes one finding of its own; the rest still run, because a
 	 * report that hides eight answers because the ninth failed is worse than no report.
 	 */
-	@NamespaceAccessible
 	public static List<HealthCheckService.Finding> run() {
 		return run(null);
 	}

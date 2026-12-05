@@ -33,7 +33,6 @@
  * runs in a queued job. Nothing here throws from Finish Setup: a failure is written to the
  * Error Log, and Org Checkup reports what is left.
  */
-@NamespaceAccessible
 public with sharing class ProfilePermissionCleanup {
 	/** The Org Checkup fix (`HealthCheckFixes`): the key after the action prefix. */
 	public static final String FIX_KEY = 'removeProfilePermissions';
@@ -291,7 +290,6 @@ public with sharing class ProfilePermissionCleanup {
 	 * Org Checkup: BarnCRM Permissions on Profiles, with a fix that removes them. Asked only
 	 * for a viewer who may manage settings, who alone can press it.
 	 */
-	@NamespaceAccessible
 	public class HealthCheck implements HealthCheckService.Check {
 		public HealthCheckService.Finding run() {
 			List<String> entries = scope();

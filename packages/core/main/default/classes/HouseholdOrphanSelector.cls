@@ -68,7 +68,6 @@ public with sharing class HouseholdOrphanSelector {
 	}
 
 	/** Contact mode: contacts with no account at all. */
-	@NamespaceAccessible
 	public static Integer countContactsWithoutAccount(Integer cap) {
 		return [
 			SELECT COUNT()
@@ -251,7 +250,6 @@ public with sharing class HouseholdOrphanSelector {
 		];
 	}
 
-	@NamespaceAccessible
 	public static List<Account> personAccountsWithoutMembership(Set<Id> personRecordTypeIds, Integer howMany) {
 		Date today = OrgDate.today();
 		return [
@@ -272,7 +270,6 @@ public with sharing class HouseholdOrphanSelector {
 	}
 
 	/** Contact mode: households no contact's account points at. */
-	@NamespaceAccessible
 	public static Integer countHouseholdsWithoutContacts(Id householdRecordTypeId, Integer cap) {
 		return [
 			SELECT COUNT()
@@ -285,7 +282,6 @@ public with sharing class HouseholdOrphanSelector {
 		];
 	}
 
-	@NamespaceAccessible
 	public static List<Account> householdsWithoutContacts(Id householdRecordTypeId, Integer howMany) {
 		return [
 			SELECT Id, Name
@@ -300,7 +296,6 @@ public with sharing class HouseholdOrphanSelector {
 	}
 
 	/** Junction mode: households no current membership row that names somebody points at. */
-	@NamespaceAccessible
 	public static Integer countHouseholdsWithoutMembers(Id householdRecordTypeId, Integer cap) {
 		Date today = OrgDate.today();
 		return [

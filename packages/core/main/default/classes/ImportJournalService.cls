@@ -12,7 +12,6 @@
  */
 @NamespaceAccessible
 public with sharing class ImportJournalService {
-	@NamespaceAccessible
 	public static final String PHASE_COMMIT = 'Commit';
 	@NamespaceAccessible
 	public static final String PHASE_UNDO = 'Undo';
@@ -24,18 +23,14 @@ public with sharing class ImportJournalService {
 	 */
 	public static final String PHASE_ARCHIVED = 'Archived';
 
-	@NamespaceAccessible
 	public static final String ACTION_UPDATED = 'Updated';
-	@NamespaceAccessible
 	public static final String ACTION_CREATED = 'Created';
 	public static final String ACTION_KEPT = 'Kept';
-	@NamespaceAccessible
 	public static final String ACTION_NOT_RESTORED = 'NotRestored';
 	/** A record a bulk update could not save. */
 	@NamespaceAccessible
 	public static final String ACTION_FAILED = 'Failed';
 	/** A record a bulk delete deleted, which its undo brings back from the Recycle Bin. */
-	@NamespaceAccessible
 	public static final String ACTION_DELETED = 'Deleted';
 
 	/** The document version written into every page, so a reader can tell the shape. */
@@ -60,7 +55,6 @@ public with sharing class ImportJournalService {
 	private static Integer maxCreatedPerPage = 100;
 
 	/** The most pages a walk through one phase reads: the journal's own read limit. */
-	@NamespaceAccessible
 	public static final Integer MAX_PAGES_READ = 200;
 
 	/**
@@ -220,7 +214,6 @@ public with sharing class ImportJournalService {
 	}
 
 	/** How many entries one phase of a batch holds, summed from the pages. */
-	@NamespaceAccessible
 	public static Integer entryCount(Id batchId, String phase) {
 		if (batchId == null) {
 			return 0;
@@ -269,7 +262,6 @@ public with sharing class ImportJournalService {
 	 * 200 of them): what a job whose finish never counted its rows did, for example the records
 	 * an aborted bulk update saved, leaving out the ones it journaled as Failed.
 	 */
-	@NamespaceAccessible
 	public static Integer actionCount(Id batchId, String phase, String action) {
 		return walk(batchId, phase, action, null, 0);
 	}

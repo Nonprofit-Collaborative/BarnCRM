@@ -256,7 +256,6 @@ public with sharing class ImportDuplicateRuleMatcher {
 	 * when the user cannot read the rules at all, in which case the matcher is simply asked.
 	 * Asked first so a file loaded with no rule switched on logs no error for every chunk.
 	 */
-	@NamespaceAccessible
 	public static Boolean hasActiveRule(Schema.SObjectType type) {
 		return hasActiveRule(type, false);
 	}
@@ -267,7 +266,6 @@ public with sharing class ImportDuplicateRuleMatcher {
 	 * it is no answer for an organization or a household, and asking the matcher about one
 	 * with only that rule switched on fails and logs an error for every chunk.
 	 */
-	@NamespaceAccessible
 	public static Boolean hasActiveRule(Schema.SObjectType type, Boolean personAccounts) {
 		if (isStubbed()) {
 			return stubUnavailable != true;

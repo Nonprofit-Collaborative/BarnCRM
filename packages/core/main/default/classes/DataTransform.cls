@@ -50,7 +50,6 @@ public with sharing class DataTransform {
 	 * The version of a document whose steps may use the operations from `map` on, and from 3 on `digits` (C-50f2). A reader that
 	 * does not know an operation skips it.
 	 */
-	@NamespaceAccessible
 	public static final Integer DOCUMENT_VERSION = 3;
 	/** The most rows a value map may have. */
 	public static final Integer MAX_PAIRS = 100;
@@ -92,7 +91,6 @@ public with sharing class DataTransform {
 
 	/** The longest pattern a digits step may hold, and the most digits it may place. */
 	public static final Integer MAX_PATTERN = 30;
-	@NamespaceAccessible
 	public static final Integer MAX_SLOTS = 15;
 	/** The longest country code a digits step may drop. */
 	public static final Integer MAX_COUNTRY = 3;

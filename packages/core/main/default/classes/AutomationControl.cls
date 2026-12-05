@@ -29,7 +29,6 @@ public with sharing class AutomationControl {
 	private static final Set<Integer> ALLOWED_PAUSE_HOURS = new Set<Integer>{ 1, 2, 4, 8, 24 };
 
 	/** The longest pause the page offers. A pause ending later than this is not one it set. */
-	@NamespaceAccessible
 	public static final Integer LONGEST_PAUSE_HOURS = 24;
 
 	private static final String RESUME_SCHEDULE_CONTEXT = 'Automation pause: scheduling the automatic resume';
@@ -148,7 +147,6 @@ public with sharing class AutomationControl {
 	/**
 	 * When the current pause ends, or null when automation is running.
 	 */
-	@NamespaceAccessible
 	public static Datetime pausedUntil() {
 		Datetime until = storedPauseEnd();
 		return until != null && until > System.now() ? until : null;
@@ -334,7 +332,6 @@ public with sharing class AutomationControl {
 	 * or its end is further ahead than the longest pause the page offers. Such a pause was set
 	 * before automatic resume existed or somewhere other than the Automation page.
 	 */
-	@NamespaceAccessible
 	public static Boolean isPauseWithoutResume() {
 		Datetime until = pausedUntil();
 		if (until == null) {

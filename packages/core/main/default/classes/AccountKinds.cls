@@ -48,7 +48,6 @@ public with sharing class AccountKinds {
 	private static List<Candidate> candidatesOverride;
 
 	/** Injected by the tests, in place of whether the running user can use the record type. */
-	@NamespaceAccessible
 	@TestVisible
 	public static Boolean usableOverride;
 
@@ -136,7 +135,6 @@ public with sharing class AccountKinds {
 	 * Import, sample data and Org Checkup ask here, so the user is told why rather than the
 	 * platform refusing the save.
 	 */
-	@NamespaceAccessible
 	public static Boolean organizationRecordTypeUsable() {
 		if (usableOverride != null) {
 			return usableOverride;
@@ -150,7 +148,6 @@ public with sharing class AccountKinds {
 	}
 
 	/** The organization record type's label as Setup shows it, or its developer name. */
-	@NamespaceAccessible
 	public static String organizationRecordTypeLabel() {
 		Id recordTypeId = organizationRecordTypeId();
 		Schema.RecordTypeInfo info = recordTypeId == null

@@ -22,7 +22,6 @@ public with sharing class ImportBatchService {
 	public static final String STATUS_COMPLETE = 'Complete';
 	@NamespaceAccessible
 	public static final String STATUS_FAILED = 'Failed';
-	@NamespaceAccessible
 	public static final String STATUS_UNDOING = 'Undoing';
 	@NamespaceAccessible
 	public static final String STATUS_UNDONE = 'Undone';
@@ -1039,7 +1038,6 @@ public with sharing class ImportBatchService {
 	 * shipped thirty days, because an import that can never be undone is not a setting anybody
 	 * means to choose; anything over a year is held at a year.
 	 */
-	@NamespaceAccessible
 	public static Integer undoWindowDays() {
 		Decimal days = SettingsService.storedNumber('Import_Undo_Retention_Days__c');
 		return days == null || days < 1 ? UNDO_WINDOW_DAYS : Math.min(days.intValue(), MAX_UNDO_WINDOW_DAYS);

@@ -15,7 +15,6 @@
  *
  * The steps are `runSetup`, which also adds the feature's catalog key to Core's setup marker.
  */
-@NamespaceAccessible
 public with sharing class CorporateHubPostInstall implements InstallHandler, ModuleSetup {
 	public static final String MODULE_KEY = 'CorporateHub';
 	private static final String TEMPLATE_CONTEXT = 'CorporateHubPostInstall.loadTemplates';
@@ -29,7 +28,6 @@ public with sharing class CorporateHubPostInstall implements InstallHandler, Mod
 	}
 
 	/** Built by name from Core (`ModuleSetups`) for Finish Setup, so it needs a public constructor. */
-	@NamespaceAccessible
 	public CorporateHubPostInstall() {
 		// Nothing to set up: every step runs in runSetup.
 	}

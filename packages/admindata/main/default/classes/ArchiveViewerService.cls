@@ -8,7 +8,6 @@
  * read, and a viewer sees all of it, which the panel and the admin guide say. Restoring also needs
  * the archive rule permissions.
  */
-@NamespaceAccessible
 public with sharing class ArchiveViewerService {
 	/** Rows shown per page, and the most one restore takes. */
 	public static final Integer PAGE_SIZE = 50;
@@ -102,7 +101,6 @@ public with sharing class ArchiveViewerService {
 	 * Whether the running person may see archived rows: an archive administrator (BarnCRM Admin
 	 * or Archive Admin) with the grant on the big object, which only those two sets give.
 	 */
-	@NamespaceAccessible
 	public static Boolean allowed() {
 		return Schema.SObjectType.Archived_Record__b.isAccessible() && ArchiveRuleService.archiveAdmin();
 	}

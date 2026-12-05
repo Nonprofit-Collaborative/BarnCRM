@@ -44,7 +44,6 @@ public with sharing class HouseholdSelector {
 	 * Set only by tests, so the collision count can be exercised on an org where the native
 	 * object does not exist. Production code always runs the probe.
 	 */
-	@NamespaceAccessible
 	@TestVisible
 	public static Integer nativeHouseholdCollisionCountOverride;
 
@@ -490,7 +489,6 @@ public with sharing class HouseholdSelector {
 	 * treats an unanswerable question as unknown rather than as zero, so Org Checkup says
 	 * so rather than showing a count it does not have.
 	 */
-	@NamespaceAccessible
 	public static Integer nativeHouseholdCollisionCount() {
 		if (nativeHouseholdCollisionCountOverride != null) {
 			return nativeHouseholdCollisionCountOverride;

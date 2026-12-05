@@ -22,7 +22,6 @@ public with sharing class HealthCheckFixes {
 	 * Has the next fix fail after it has written, for a test that shows the rollback, including
 	 * a module's test where `@TestVisible` does not reach. Does nothing outside a test.
 	 */
-	@NamespaceAccessible
 	public static void failAfterFixForTest(Boolean fail) {
 		if (Test.isRunningTest()) {
 			failAfterFix = fail;
