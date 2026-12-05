@@ -13,8 +13,8 @@
     <categories>Giving, Record pages</categories>
     <language>en_US</language>
     <protected>true</protected>
-    <shortDescription>Record page section: acknowledgment, receipt, recognition</shortDescription>
-    <value>Acknowledgment, Receipt and Recognition</value>
+    <shortDescription>Record page section: thank-you, receipt, recognition</shortDescription>
+    <value>Thank-You, Receipt and Recognition</value>
   </labels>
   <labels>
     <fullName>Giving_Section_InKindGift</fullName>

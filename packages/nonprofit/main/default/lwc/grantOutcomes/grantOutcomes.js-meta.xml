@@ -3,7 +3,7 @@
   <apiVersion>67.0</apiVersion>
   <description>
     The Logic Model Outcomes card on a grant's page: the outcome each requirement reports on, chosen
-    from Logic Models where it is installed, with its indicator results.
+    from Logic Model Builder where it is installed, with its indicator results.
   </description>
   <isExposed>true</isExposed>
   <masterLabel>Grant Logic Model Outcomes</masterLabel>

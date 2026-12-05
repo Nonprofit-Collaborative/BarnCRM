@@ -4,6 +4,6 @@
   <description>
     The rules that decide which thank you a gift gets, in the order they are considered.
   </description>
-  <label>Acknowledgment Rules</label>
+  <label>Thank-You Rules</label>
   <motif>Custom76: Keys</motif>
 </CustomTab>

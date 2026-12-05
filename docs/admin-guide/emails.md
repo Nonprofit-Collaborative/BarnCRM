@@ -10,7 +10,7 @@ usually means a note somewhere nobody reads.
 
 BarnCRM gives each person three email boxes, personal, work and alternate, and one
 choice: which of them you write to. Whatever you choose is copied into the ordinary email
-box on the person, so every mailing, every acknowledgment and every list view sends to the
+box on the person, so every mailing, every thank-you and every list view sends to the
 right address without anybody having to remember which one it was.
 
 ## How to Turn It On

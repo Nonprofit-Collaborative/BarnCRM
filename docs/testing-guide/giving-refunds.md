@@ -91,7 +91,7 @@ For every script on this page:
 ## T-REF-06: Refund a Receipted Gift
 
 **Purpose:** Confirm a refund is the way to correct a receipted gift and leaves the receipt untouched.
-**Prerequisites:** staff. Receipt numbering set up ([Receipts and acknowledgments](giving-receipts-and-acknowledgments.md), T-RCPT-01).
+**Prerequisites:** staff. Receipt numbering set up ([Receipts and thank-yous](giving-receipts-and-acknowledgments.md), T-RCPT-01).
 
 | Step | Action | Expected result |
 |---|---|---|

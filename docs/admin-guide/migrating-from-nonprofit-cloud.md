@@ -68,7 +68,7 @@ in section 4 produce. Create a default fund called **General Fund**, a fund call
    already have: the gift transaction's record ID is each gift's external ID, so nothing is
    created twice.
 
-If you then turn on the [Gift Transaction Mirror](gift-transaction-mirror.md), set its start date
+If you then turn on the [Gift Transaction Sync](gift-transaction-mirror.md), set its start date
 to the day after your last gift load, so the gifts you loaded are not copied back to Nonprofit
 Cloud as a second Gift Transaction each.
 
@@ -243,18 +243,18 @@ runs these steps in order, each with a preview and an undo:
 | Step | Reads | Makes |
 |---|---|---|
 | Appeals | Every Campaign | One appeal per campaign, or updates the appeal already linked to it. |
-| Funds | Every gift designation | One fund per designation, linked to it for the Gift Transaction mirror. A designation that already has a fund, linked or of the same name, is skipped; the step's check counts designations that have a fund. |
+| Funds | Every gift designation | One fund per designation, linked to it for the Gift Transaction Sync. A designation that already has a fund, linked or of the same name, is skipped; the step's check counts designations that have a fund. |
 | Commitments | Every gift commitment | One commitment of the same person or organization: **Recurring** when its schedule type says recurring (the amount of the next transaction), else a **Pledge** (its expected total), with frequency, dates, status and appeal. |
-| Gifts | Every gift transaction with status `Paid` | One gift per transaction, of the same donor (a person account's contact, else the account as an organization), with amount, date, payment method and reference, appeal, designations as funds (up to five) and its tribute. Each gift keeps the transaction's ID as its **Gift Transaction ID**, so the Gift Transaction mirror never copies it back, and a rerun never duplicates it. |
+| Gifts | Every gift transaction with status `Paid` | One gift per transaction, of the same donor (a person account's contact, else the account as an organization), with amount, date, payment method and reference, appeal, designations as funds (up to five) and its tribute. Each gift keeps the transaction's ID as its **Gift Transaction ID**, so the Gift Transaction Sync never copies it back, and a rerun never duplicates it. |
 | Soft Credits | Every gift soft credit of a paid transaction | One soft credit on that gift, of the recipient person or organization, with BarnCRM's role (another role becomes Other with its name kept) and its amount, or the gift's. |
 
 Before you run it:
 
 - Assign yourself the **Salesforce Records Sync** permission set and the Fundraising Admin
   permission set.
-- Set the Gift Transaction mirror ([Gift Transaction Mirror](gift-transaction-mirror.md)) to
+- Set the Gift Transaction Sync ([Gift Transaction Sync](gift-transaction-mirror.md)) to
   **Off** while the kit runs.
-- Turn off acknowledgment rules, so copied gifts send no thank-you letters.
+- Turn off thank-you rules, so copied gifts send no thank-you letters.
 - Check your completed status: the kit copies the status `Paid` only. Gifts with another
   status (pledged, unpaid, written off, refunded) are not copied.
 

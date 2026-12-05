@@ -38,7 +38,7 @@ Every BarnCRM module is in Beta right now: a **Beta** badge beside a module's na
 - [Pledges and recurring gifts](commitments.md): commitments, installments and paying them.
 - [The Ask Pipeline](ask-pipeline.md): tracking asks by step on a board, and closing them as won, declined or withdrawn.
 - [Refunds and write-offs](refunds.md): recording money that went back, and cancelling a pending gift.
-- [Receipts and acknowledgments](receipts-and-acknowledgments.md): receipts, thank-yous and stewardship plans.
+- [Receipts and thank-yous](receipts-and-acknowledgments.md): receipts, thank-yous and stewardship plans.
 - [Ask reminders](ask-reminders.md): a next ask date on a donor, the task that reminds you, and the Who Is Due list.
 
 ### Volunteers (Nonprofit Edition)
@@ -50,7 +50,7 @@ Every BarnCRM module is in Beta right now: a **Beta** badge beside a module's na
 
 - [Programs, services and enrollments](programs.md): creating programs and services, enrolling people and moving them through the stages, taking attendance, counting drop-in visitors without names, recording referrals, screening for eligibility, keeping a participant's service plan, and putting people in cohorts with scheduled sessions and attendance.
 
-### Logic Models (Nonprofit Edition)
+### Logic Model Builder (Nonprofit Edition)
 
 - [Logic models](logic-models.md): building a logic model with arrows and assumptions, and measuring outputs and outcomes with indicators, targets and results, filled in by hand, from a spreadsheet or worked out from your records, and comparing periods in a report for funders.
 
@@ -58,11 +58,11 @@ Every BarnCRM module is in Beta right now: a **Beta** badge beside a module's na
 
 - [Grants](funders.md): adding grants, moving them through the stages on the Grant Pipeline, the deadlines coming up and the Grant Calendar, the program a grant pays for, an award's payments, a restricted grant's ledger and Fundraising fund, government award fields, the answer library, linking a requirement to the outcome it reports on, funder reports and the Board Dashboard.
 
-### Forms
+### Form Builder
 
-- [Forms](forms.md): Forms Home, filling in a form a step at a time, seeing a submission and the records it wrote, and finishing one held for review.
+- [Form Builder](forms.md): Form Builder Home, filling in a form a step at a time, seeing a submission and the records it wrote, and finishing one held for review.
 
-### Event Management
+### Events
 
 - [Events](events.md): finding, creating and repeating events, setting up tickets, building the agenda, reading the event dashboard, planning volunteers, adding speakers, managing sponsors, reviewing speaker applications, registering people and their reminder and follow-up emails, and checking people in.
 
@@ -86,13 +86,13 @@ Every BarnCRM module is in Beta right now: a **Beta** badge beside a module's na
 
 - [BarnCRM Integration Builder](connector.md): what the module does, why there is nothing for staff to do yet, and keeping keys with your admin.
 
-### Project Management
+### Projects
 
 - [Projects](projects.md): Projects Home, new projects from templates, tasks and milestones, logging time, health and status updates.
 
-### Scholarships and Outbound Grants
+### Grantmaking (Scholarships and Awards)
 
-- [Scholarships and Grants](scholarships.md): reviewing applications with a rubric, recusing, the review board and decisions, award letters and acceptance, disbursements and conditions, recipient reports, renewals and the disbursement export.
+- [Scholarships and Awards](scholarships.md): reviewing applications with a rubric, recusing, the review board and decisions, award letters and acceptance, disbursements and conditions, recipient reports, renewals and the disbursement export.
 
 ### Memberships
 

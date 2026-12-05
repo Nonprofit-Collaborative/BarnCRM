@@ -2,7 +2,7 @@
 <LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
   <apiVersion>67.0</apiVersion>
   <description>
-    Project Management's page logic in plain JavaScript: phase progress, the timeline, utilization
+    Projects' page logic in plain JavaScript: phase progress, the timeline, utilization
     and the billable export columns.
   </description>
   <isExposed>false</isExposed>

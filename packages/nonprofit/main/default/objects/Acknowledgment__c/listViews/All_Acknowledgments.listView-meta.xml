@@ -8,5 +8,5 @@
   <columns>Status__c</columns>
   <columns>Sent_On__c</columns>
   <filterScope>Everything</filterScope>
-  <label>All Acknowledgments</label>
+  <label>All Thank-Yous</label>
 </ListView>

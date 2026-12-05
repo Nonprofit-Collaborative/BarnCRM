@@ -1,8 +1,8 @@
-# Scholarships and Grants
+# Scholarships and Awards
 
-Scholarships and Outbound Grants tracks the money your organization gives: applications, reviews,
+Grantmaking (Scholarships and Awards) tracks the money your organization gives: applications, reviews,
 awards, payments and the reports recipients owe. Your admin turns it on; the setup is in the Admin
-Guide's [Scholarships and Outbound Grants](../admin-guide/scholarships.md) page.
+Guide's [Grantmaking (Scholarships and Awards)](../admin-guide/scholarships.md) page.
 
 ## Scholarships Home
 

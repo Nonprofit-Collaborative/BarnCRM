@@ -1,10 +1,9 @@
-# Project Management
+# Projects
 
 Scripts for the optional BarnCRM Projects module. Setup detail:
-[Project Management](../admin-guide/projects.md).
+[Projects](../admin-guide/projects.md).
 
-Before you start: an org from [Before you test](before-you-test.md), with Core and Project
-Management deployed and the module turned on in BarnCRM Settings, **Modules**. You need an admin
+Before you start: an org from [Before you test](before-you-test.md), with Core and Projects deployed and the module turned on in BarnCRM Settings, **Modules**. You need an admin
 (BarnCRM Admin), a user with the Team Member role (staff A) and a user with the Read Only role.
 
 ## T-PM-01: Install and Access
@@ -333,7 +332,7 @@ Change Request.
 
 ## T-PM-34: Sample Data
 
-**Purpose:** confirm the Project Management sample data loads and takes away only itself.
+**Purpose:** confirm the Projects sample data loads and takes away only itself.
 **Prerequisites:** admin; Core's sample data not yet loaded; a project of your own; Track requests
 and issues on.
 **Smoke:** no

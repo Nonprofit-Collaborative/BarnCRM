@@ -14,13 +14,13 @@
   <enableSearch>true</enableSearch>
   <enableSharing>true</enableSharing>
   <enableStreamingApi>true</enableStreamingApi>
-  <label>Acknowledgment</label>
+  <label>Thank-You</label>
   <nameField>
     <displayFormat>AK-{000000}</displayFormat>
-    <label>Acknowledgment Number</label>
+    <label>Thank-You Number</label>
     <type>AutoNumber</type>
   </nameField>
-  <pluralLabel>Acknowledgments</pluralLabel>
+  <pluralLabel>Thank-Yous</pluralLabel>
   <sharingModel>Private</sharingModel>
   <visibility>Public</visibility>
 </CustomObject>

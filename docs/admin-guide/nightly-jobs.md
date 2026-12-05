@@ -28,22 +28,22 @@ without a switch runs whenever its module is on):
 | Time | Job | Module | Switched on and off |
 |---|---|---|---|
 | 1:15, 1:45, 3:00, 3:30 | Installment top up, installments overdue, donor levels, ask reminders | Fundraising | **Nightly Jobs** panel, each on its own (on unless switched off) |
-| 1:30 | Opportunity mirror | Fundraising | Opportunity mirror page, while a direction is chosen |
-| 1:35 | Gift Transaction mirror | Fundraising | Gift Transaction mirror page, while the mirror is on |
+| 1:30 | Opportunity Sync | Fundraising | Opportunity Sync page, while a direction is chosen |
+| 1:35 | Gift Transaction Sync | Fundraising | Gift Transaction Sync page, while the sync is on |
 | 2:00 (the **Time of the nightly run** setting) | Rollup recalculation | Rollup Builder | Rollups page |
 | 2:40 | Integration Builder cleanup: deletes finished recipe runs older than each recipe's Keep Runs Days and restarts a recipe clock that stopped (see [BarnCRM Integration Builder](connector.md#the-recipe-clock)) | Integration Builder | **Nightly Jobs** panel (on unless switched off) |
-| 2:45 | Acknowledgment emails | Fundraising | Acknowledgments page (off until switched on) |
+| 2:45 | Thank-You emails | Fundraising | Thank-Yous page (off until switched on) |
 | 3:00 | Volunteer schedules | Volunteers | No switch |
 | 3:15 | Pledge reminders | Fundraising | Pledge Reminders page (off until switched on) |
-| 3:40 | Indicator results | Logic Models | No switch |
+| 3:40 | Indicator results | Logic Model Builder | No switch |
 | 3:50 | Address verification | Address Verification | **Nightly Jobs** panel (on unless switched off; runs only while a provider is connected and the Nightly Limit is above 0) |
 | 6:00 | Grant reminders | Grants | No switch |
 | 7:00 | Volunteer shift reminders | Volunteers | No switch |
 | 7:15 | Volunteer unfilled shift nudges | Volunteers | No switch (the **Send unfilled shift nudges** setting decides) |
 
 In Setup, **Scheduled Jobs**, every Fundraising job reads "BarnCRM Fundraising" and its name:
-Installment Top Up, Installments Overdue, Donor Levels, Ask Reminders, Opportunity Mirror, Gift
-Transaction Mirror, Acknowledgments and Pledge Reminders.
+Installment Top Up, Installments Overdue, Donor Levels, Ask Reminders, Opportunity Sync, Gift
+Transaction Mirror, Thank-Yous and Pledge Reminders.
 
 The rollup recalculation goes over every record once a week (Sunday unless the **Night of the
 full recalculation** setting says otherwise) and over what changed on the other nights; see
@@ -52,7 +52,7 @@ full recalculation** setting says otherwise) and over what changed on the other 
 The donor levels pass writes a donor only when its level or scores changed.
 
 Modules add their own jobs to the same run when they are installed (Rollup Builder, Fundraising,
-Volunteers, Logic Models, Grants, Integration Builder). The Nightly Jobs panel lists every job your org has.
+Volunteers, Logic Model Builder, Grants, Integration Builder). The Nightly Jobs panel lists every job your org has.
 
 ## Where to Find It
 
@@ -69,7 +69,7 @@ The panel shows:
 
 A result other than Done comes with a short reason. Done With Errors means the job finished but
 some of its records failed: the [Error Log](error-log.md) has the details. A job that keeps its
-own summary of what it did (the Fundraising installment, reminder and acknowledgment jobs) shows it
+own summary of what it did (the Fundraising installment, reminder and thank-you jobs) shows it
 under its result, and a job that is on but did not run when the last nightly run did is marked
 **Missed Last Run**.
 
@@ -80,8 +80,8 @@ People who can manage BarnCRM Settings also see, on each job's row:
 - **Run Now**, for a job that is safe to start by hand at any time (the Fundraising installment top
   up, installments overdue, pledge reminders and ask reminders). It starts the job's work now
   without waiting for tonight; the job still runs tonight as usual. Donor levels and
-  acknowledgment emails have no **Run Now** here: the **Donor Levels and Scores** page has its own
-  **Recalculate Now**, and acknowledgments are sent from the Acknowledgments page.
+  thank-you emails have no **Run Now** here: the **Donor Levels and Scores** page has its own
+  **Recalculate Now**, and thank-yous are sent from the Thank-Yous page.
 
 Every module's jobs, Fundraising's included, are on this one panel.
 
@@ -112,7 +112,7 @@ and applies to the whole organization:
 
 | Setting | Section | Default | Accepted | What is deleted |
 |---|---|---|---|---|
-| **Days to keep merge history** | Duplicate Manager | 365 | 30 to 3650 | Run Log entries of Kind Merge; every other kind (scan, deactivation, migration, household adoption, connection, receipt run and acknowledgment run) is kept until deleted (undo is offered for 15 days, so this does not shorten it) |
+| **Days to keep merge history** | Duplicate Manager | 365 | 30 to 3650 | Run Log entries of Kind Merge; every other kind (scan, deactivation, migration, household adoption, connection, receipt run and thank-you run) is kept until deleted (undo is offered for 15 days, so this does not shorten it) |
 | **Days to keep field history** | Field History | 730 | 30 to 3650 | The changes [Field History](field-history.md) kept |
 | **Days to keep settings changes** | General | 730 | 180 to 3650 | The record of who changed which setting |
 | **Days to keep import history** | Import | 365 | 30 to 3650 | Finished imports and bulk jobs, with their rows and journal, once they can no longer be undone; and imports abandoned in Draft, Parsing or Preview (started and never committed), with their staged rows |

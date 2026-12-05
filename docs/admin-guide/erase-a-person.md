@@ -108,7 +108,7 @@ request as ticket PR-2041.
   documents are kept, because a tax authority can ask for them, and the PDFs print the donor's
   name and address. The preview counts them. If your rules let you, delete the documents by hand
   once you no longer have to keep them. Tribute names typed for the person, the message on a
-  tribute of their own gift, and the email address in the acknowledgment ledger are emptied;
+  tribute of their own gift, and the email address in the thank-you ledger are emptied;
   active stewardship plans for them are ended.
 - **Tasks, events and files** about the person are **listed, never erased**. The preview counts
   them as **Kept**: every task and event that names the person (as its Name, its Related To, or

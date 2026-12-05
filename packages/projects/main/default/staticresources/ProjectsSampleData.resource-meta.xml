@@ -3,6 +3,6 @@
   <cacheControl>Private</cacheControl>
   <contentType>application/json</contentType>
   <description>
-    Project Management sample data, loaded by Core's SampleDataFile. Format: data/sample/README.md.
+    Projects sample data, loaded by Core's SampleDataFile. Format: data/sample/README.md.
   </description>
 </StaticResource>

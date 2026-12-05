@@ -330,7 +330,7 @@ example a year later. Nobody is refused: you decide whether they come. People wi
 or named by an account, are not checked.
 
 On the public sign-up page, a form that also writes the guardian as a second person, with the
-record key `guardian` (see the Forms admin guide), fills the step's **Guardian** for you.
+record key `guardian` (see the Form Builder admin guide), fills the step's **Guardian** for you.
 
 ## Background Check Details
 
@@ -341,10 +341,10 @@ Manager). BarnCRM never contacts a screening provider and never stores what a ch
 
 ## Public Sign-Up Page
 
-Needs **BarnCRM Forms** set up on a Salesforce Site ([Forms](forms.md)). Volunteers works the
+Needs **BarnCRM Form Builder** set up on a Salesforce Site ([Form Builder](forms.md)). Volunteers works the
 same without it.
 
-1. Build a sign-up form in Forms that writes a person (name and email at least), publish it and
+1. Build a sign-up form in Form Builder that writes a person (name and email at least), publish it and
    tick **Public**. The shift is passed to the form for you: add no shift question.
 2. On each job to offer, tick **Show on Public Page** and paste the form's record ID into
    **Sign-Up Form**. Only Admins and Coordinators can change these two fields.
@@ -365,9 +365,9 @@ private link to the volunteer's own page: their upcoming shifts, approved hours 
 total with their value, their last ten approved entries, and the profile form. The link is signed
 for that person and cannot be changed to show anyone else; answers update only that person's
 availability and emergency contact. The link works for **Days a personal link works** in the
-Forms settings (default 30); each reminder carries a fresh one, and an older link shows a kind
-note that it has expired (see the Forms guide, Personal Links Expire). With no form set, or
-Forms not on a Site, the line is left out of reminders.
+Form Builder settings (default 30); each reminder carries a fresh one, and an older link shows a kind
+note that it has expired (see the Form Builder guide, Personal Links Expire). With no form set, or
+Form Builder not on a Site, the line is left out of reminders.
 
 ## Shift Reminders
 
@@ -438,7 +438,7 @@ at the person account's own **Email**, greeted by its first name.
 
 **Email limits.** Reminders go out through your Salesforce org's own email, so your org's daily
 limit on emails sent by Apex applies, and the same limit is shared with every other BarnCRM email
-(for example donor acknowledgments). Salesforce says what your edition allows under **Setup**,
+(for example donor thank-yous). Salesforce says what your edition allows under **Setup**,
 **Company Information**. When the limit is reached the rest are not sent: their stamps are
 cleared, a Warning in the **Error Log** counts them, and the next morning's run tries them again while
 their shift is still ahead. The emails come from the address of the person who scheduled the
@@ -602,8 +602,8 @@ When BarnCRM Events is installed, its event page can add volunteer jobs and shif
 for an event. Such a job carries the event's record ID in **Event ID** (text, not a link) and is
 otherwise an ordinary job: sign-up, reminders, nudges, hours and totals work on its shifts as on
 any other. Leave **Event ID** as it is; clearing it makes the job disappear from the event page.
-Event Management needs nothing from you beyond the Volunteers permission sets, and Volunteers does
-not need Event Management.
+Events needs nothing from you beyond the Volunteers permission sets, and Volunteers does
+not need Events.
 
 ## Signing People Up for a Shift
 

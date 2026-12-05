@@ -184,8 +184,8 @@ modules your edition offers (see [Editions](editions.md)), plus any module alrea
   release.)
 
 The modules include BarnCRM Rollup Builder (both editions), and BarnCRM
-Fundraising, BarnCRM Volunteers, BarnCRM Programs, BarnCRM Logic Models, BarnCRM Grants and
-BarnCRM Scholarships and Outbound Grants (Nonprofit Edition, all six installed together as the
+Fundraising, BarnCRM Volunteers, BarnCRM Programs, BarnCRM Logic Model Builder, BarnCRM Grants and
+BarnCRM Grantmaking (Scholarships and Awards) (Nonprofit Edition, all six installed together as the
 BarnCRM Nonprofit package). The
 Standard Edition lists no Nonprofit Edition module that is not installed. BarnCRM Rollup
 Builder ships as its own package, installed from this section like the others. See the
@@ -200,9 +200,9 @@ Start with the sample data loaded. Steps 1 to 6 are Maria. Step 7 is David.
 2. The console opens with the section list on the
    left and the first section showing on the right. The page name shows once, in the page
    header. The sections are listed in groups: **Organization** (General, Organization),
-   **People** (People and Households, Addresses, Forms, Portals), **Data** (Import,
+   **People** (People and Households, Addresses, Form Builder, Portals), **Data** (Import,
    Duplicate Manager, Rollups, Org Optimizer, Advanced Reporting), **Fundraising** (Fundraising, Receipts, Grants),
-   **Programs** (Programs, Logic Models, Volunteers, Events) and
+   **Programs** (Programs, Logic Model Builder, Volunteers, Events) and
    **System** (Modules, Access, Automation, Integrations, Health, Error Log). A section a
    module adds that is not in these groups is listed under **More**, before System, so Error
    Log is always last. On a phone or other narrow screen the list is replaced by a
@@ -428,13 +428,13 @@ at something, you choose it:
 - **A record**, such as the default fund or the default appeal with Fundraising, is chosen with a
   search box. Start typing the record's name and pick it from the list. The box shows the
   name; clearing it leaves the setting empty.
-- **Record types**, such as which kinds of Opportunity become gifts with the Fundraising Opportunity mirror, are
+- **Record types**, such as which kinds of Opportunity become gifts with the Fundraising Opportunity Sync, are
   a list of checkboxes, one per active record type in your org, by the name you see in Setup.
   Ticking none means every record type.
 - **One record type**, such as **Record type for organizations**, is a dropdown of your active
   record types by the name you see in Setup, or **No record type** when there are none.
 - **A choice from a fixed list**, such as **Coexistence mode**, is a dropdown.
-- **A choice from another field's values**, such as **Gift Transaction mirror paid status**, is
+- **A choice from another field's values**, such as **Gift Transaction Sync paid status**, is
   a dropdown of the active values of that field in your org (here, Status on Gift Transaction),
   so you pick instead of typing. If your org no longer lists the value you saved as active, the
   dropdown still shows it and it keeps working until you choose another. In an org without the
@@ -556,11 +556,11 @@ form at the top of that page:
 |---|---|---|---|
 | Fundraising, Thank-Yous | Add and verify the shared From address | Organization-Wide Addresses | No |
 | Fundraising, Thank-Yous | Allow the org to send email (Access level: All email) | Deliverability | Yes, with Check Again |
-| Fundraising, Thank-Yous | Write or change the thank you wording in an email template, folder BarnCRM Acknowledgments | Classic Email Templates | No |
+| Fundraising, Thank-Yous | Write or change the thank you wording in an email template, folder BarnCRM Thank-Yous | Classic Email Templates | No |
 | Receipts | Assign **Gift Record Page** as the org default for Gift, and **Fundraising Contact Record Page** and **Fundraising Account Record Page** to the BarnCRM app | Lightning App Builder (click Edit next to the page, then Activation) | No |
 | Fundraising, Campaign Sync | Campaign create and edit for the people who create appeals | Permission Sets (click the set, then Object Settings, Campaigns) | No |
 | Fundraising, Campaign Sync | **Marketing User** ticked on the user of each person who creates appeals | Users | No |
-| Fundraising, Opportunity Mirror | Opportunity create and edit for fundraising staff, if each gift should get its Opportunity at once | Permission Sets (click the set, then Object Settings, Opportunities) | No |
+| Fundraising, Opportunity Sync | Opportunity create and edit for fundraising staff, if each gift should get its Opportunity at once | Permission Sets (click the set, then Object Settings, Opportunities) | No |
 
 Fundraising Staff Access, Fundraising Admin and Fundraising Read Only, and Fundraising's Salesforce Records Sync and Accounting Export, are given on the **Access** page, under Extra Permissions, so they need
 no note. Accounting Export has no Setup note.

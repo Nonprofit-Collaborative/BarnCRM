@@ -2,7 +2,7 @@
 
 ## What It Does
 
-Acknowledgments are the thank yous. You write the rules once, in the language you already
+Thank-Yous are the thank yous. You write the rules once, in the language you already
 use ("gifts over $1,000 get the director's letter, everything else gets the standard email,
 gifts to the staff giving campaign get nothing"), and BarnCRM puts every gift that
 arrives into the right queue.
@@ -13,7 +13,7 @@ and print. A donor who has opted out of email is thanked by letter instead (see 
 who opted out of email" below). Every thank you that goes out is recorded on its own record: which letter, to
 which address, on what date, and whether it failed, so nobody has to guess in January.
 
-An acknowledgment is not a receipt. A receipt is the tax document with a number on it, which
+A thank-you is not a receipt. A receipt is the tax document with a number on it, which
 is [receipts.md](receipts.md). A donor usually gets both, and they are separate on purpose:
 the thank you is yours to write and rewrite, and the receipt is not.
 
@@ -62,7 +62,7 @@ Everything is in the app, with one exception noted at step 3.
    comes from the email address of the person who sends it). The address has to be one
    your org has already verified as an organization wide address.
 6. If you want emailed thank yous to go out overnight without anybody pressing anything,
-   turn on **Send Emails Nightly** on the same page. That switches on the acknowledgments step
+   turn on **Send Emails Nightly** on the same page. That switches on the thank-yous step
    of [BarnCRM Nightly Jobs](nightly-jobs.md), the one nightly run, at 2:45 in the morning. Leave
    it off if you would rather look at the queue first, which is what most organizations do
    for the first month.
@@ -83,8 +83,8 @@ Start with the sample data loaded (see [sample-data.md](sample-data.md)).
 5. Go back to the Thank-Yous page. The queue now reads **1 email** and **1 letter**,
    plus whatever the sample gifts added.
 6. Press **Send Emails Now**. The page shows the run finishing and the count sent. Open the
-   $50 gift: its acknowledgment status is now **Acknowledged**, with today's date, and its
-   **Acknowledgments** list shows one row saying which template went to which address.
+   $50 gift: its thank-you status is now **Acknowledged**, with today's date, and its
+   **Thank-Yous** list shows one row saying which template went to which address.
 7. Press **Download Letters to Merge**. You get a CSV with one row per letter gift: donor
    name, greeting, address, amount, gift date, appeal, fund. Merge it with your own letter,
    print, and then press **Mark as Sent** on the run. Until you press it the gifts stay in
@@ -96,20 +96,20 @@ Start with the sample data loaded (see [sample-data.md](sample-data.md)).
 Each send is a **Run Log** record of Kind **Acknowledgment Run**, on the **Run Log** tab in
 Fundraising: its channel (Email or Letter), status, when it started and finished, how many gifts
 it examined (**Processed**), how many thank yous it sent or put in the file (**Produced**), how
-many failed (**Errors**), and its acknowledgments in the **Acknowledgments** related list.
+many failed (**Errors**), and its thank-yous in the **Thank-Yous** related list.
 Everyone with a Fundraising permission set sees every run, whoever started it. Runs are kept
 until someone deletes them.
 
 The letter merge file holds donors' names and addresses, so it belongs to the person who
 downloaded it: only they see the **Download** link for it on the Thank-Yous page, and the file
-is not attached to the run record. Anyone who can send acknowledgments can press **Mark as
+is not attached to the run record. Anyone who can send thank-yous can press **Mark as
 Sent** on a letter run.
 
 ## List Views
 
-**Acknowledgments** has **All Acknowledgments**, **Queued Acknowledgments** and **Failed
-Acknowledgments**. **Acknowledgment Rules** has **All Acknowledgment Rules**, **Active
-Acknowledgment Rules** and **Inactive Acknowledgment Rules**. The **Run Log** has
+**Thank-Yous** has **All Thank-Yous**, **Queued Thank-Yous** and **Failed
+Thank-Yous**. **Thank-You Rules** has **All Thank-You Rules**, **Active
+Thank-You Rules** and **Inactive Thank-You Rules**. The **Run Log** has
 **Acknowledgment Runs**.
 
 ## Common Mistakes
@@ -120,7 +120,7 @@ standard email. Drag the specific rule above it, or use **Move Up**. Changing a 
 takes effect for gifts still in the queue: nothing is stored on a gift until it is sent.
 
 **A template that is no longer there.** If the template a rule uses is deleted or switched
-off, the page shows **Template not found** beside the rule, and any acknowledgment that
+off, the page shows **Template not found** beside the rule, and any thank-you that
 tries to use it is marked Failed rather than sending an empty message. Its **Failure Reason**
 names both the missing template and the rule, and says to edit the rule on the Thank-Yous
 page. Click **Edit** beside the rule and choose another template. The same happens to a rule
@@ -136,18 +136,18 @@ rule that sends organization gifts by letter.
 **A donor who opted out of email.** BarnCRM never emails a thank you to a contact whose
 **Email Opt Out** is ticked. For a person's gift that is the donor; for an organization or
 household gift it is the account's primary contact, the person the email would have gone to.
-The gift is left in the queue with no acknowledgment record and no error, and the
+The gift is left in the queue with no thank-you record and no error, and the
 Thank-Yous page counts it on its own line, **Opted Out of Email, Sent by Letter**. Those
 gifts are also counted in **Letters Ready to Merge**, and the next **Download Letters to
 Merge** puts them in the file, so the donor is still thanked. If you do not send letters,
-they wait in the queue until you do, or until someone sets the gift's acknowledgment status
+they wait in the queue until you do, or until someone sets the gift's thank-you status
 by hand.
 
 **Thanking somebody twice.** BarnCRM will not do it on its own: a gift that has been
 acknowledged is never returned to the queue by a rule, an edit, or a re-run of a failed
-batch. If you genuinely want to thank a donor again, set the gift's **acknowledgment status**
+batch. If you genuinely want to thank a donor again, set the gift's **thank-you status**
 back to **To acknowledge**. That is the deliberate act, and afterwards the gift shows two
-acknowledgment records rather than one, so the second one is not a mystery.
+thank-you records rather than one, so the second one is not a mystery.
 
 **Expecting a refund to undo a thank you.** It does not. Refunded gifts, written off gifts,
 pending gifts and the negative gifts that record a refund are never acknowledged in the first

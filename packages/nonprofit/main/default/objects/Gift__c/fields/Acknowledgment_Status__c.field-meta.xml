@@ -3,7 +3,7 @@
   <fullName>Acknowledgment_Status__c</fullName>
   <externalId>false</externalId>
   <inlineHelpText>Whether this gift still needs a thank you.</inlineHelpText>
-  <label>Acknowledgment Status</label>
+  <label>Thank-You Status</label>
   <required>true</required>
   <trackTrending>false</trackTrending>
   <type>Picklist</type>

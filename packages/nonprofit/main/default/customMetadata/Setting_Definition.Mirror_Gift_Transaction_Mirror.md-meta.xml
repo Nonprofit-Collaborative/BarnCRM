@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-    <label>Gift Transaction Mirror</label>
+    <label>Gift Transaction Sync</label>
     <protected>true</protected>
     <values>
         <field>Setting_Key__c</field>
@@ -32,7 +32,7 @@
     </values>
     <values>
         <field>Navigation_Label__c</field>
-        <value xsi:type="xsd:string">Gift Transaction Mirror</value>
+        <value xsi:type="xsd:string">Gift Transaction Sync</value>
     </values>
     <values>
         <field>Sort_Order__c</field>
@@ -40,7 +40,7 @@
     </values>
     <values>
         <field>Description__c</field>
-        <value xsi:type="xsd:string">Run the Gift Transaction mirror now, schedule it nightly, and compare gifts with paid Nonprofit Cloud Gift Transactions for a date range. Needs the Gift Transaction Mirror permission set.</value>
+        <value xsi:type="xsd:string">Run the Gift Transaction Sync now, schedule it nightly, and compare gifts with paid Nonprofit Cloud Gift Transactions for a date range. Needs the Gift Transaction Sync permission set.</value>
     </values>
     <values>
         <field>Required_Permission__c</field>

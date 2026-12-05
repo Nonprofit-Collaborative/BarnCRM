@@ -51,7 +51,7 @@ licenses (where your organization has them) may be simpler than a portal.
 
 ## How to Set It Up
 
-1. **Install the module.** Install the BarnCRM Forms and Portals package, which holds
+1. **Install the module.** Install the BarnCRM Form Builder and Portals package, which holds
    Portal Builder, and turn Portal Builder on in the Module Manager.
    You get the Portal Builder Admin permission set; every BarnCRM Admin holder gets it within the
    hour.
@@ -287,7 +287,7 @@ which opens the cycle's application form; if the link cannot be made at once, th
 Scholarships run adds it. Withdraw works until the application is decided. Accept Award accepts
 an Offered award. My Reports and Conditions lists the open requirements on the person's awards,
 with a report form link where one is set. Read only otherwise; payments are not shown. See
-[Scholarships and Grants](scholarships.md).
+[Scholarships and Awards](scholarships.md).
 
 If your org has state and country picklists turned on, a changed State or Country must be a value
 in those lists.

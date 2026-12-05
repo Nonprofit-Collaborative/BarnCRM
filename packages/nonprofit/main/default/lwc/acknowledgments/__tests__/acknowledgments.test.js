@@ -333,7 +333,7 @@ describe('c-acknowledgments', () => {
     sendEmailsNow.mockRejectedValue({
       body: {
         message:
-          'Sending thank yous needs the Send Acknowledgments permission. Ask your administrator for the Fundraising Staff role.'
+          'Sending thank yous needs the Send Thank-Yous permission. Ask your administrator for the Fundraising Staff role.'
       }
     });
     const element = createComponent();
@@ -344,7 +344,7 @@ describe('c-acknowledgments', () => {
     await flush();
 
     expect(element.shadowRoot.querySelector('[data-id="error-message"]').message).toContain(
-      'Send Acknowledgments permission'
+      'Send Thank-Yous permission'
     );
   });
 

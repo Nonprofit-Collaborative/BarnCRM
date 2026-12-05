@@ -3,7 +3,7 @@
   <fullName>Public_Page__c</fullName>
   <defaultValue>false</defaultValue>
   <externalId>false</externalId>
-  <inlineHelpText>Whether this job's open shifts are on your public volunteer sign-up page. Needs BarnCRM Forms on a Salesforce Site and a Sign-Up Form.</inlineHelpText>
+  <inlineHelpText>Whether this job's open shifts are on your public volunteer sign-up page. Needs BarnCRM Form Builder on a Salesforce Site and a Sign-Up Form.</inlineHelpText>
   <label>Show on Public Page</label>
   <trackTrending>false</trackTrending>
   <type>Checkbox</type>

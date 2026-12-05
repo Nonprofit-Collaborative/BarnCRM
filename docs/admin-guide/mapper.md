@@ -9,7 +9,7 @@ fields of a record, or a piece of JSON data another app sends, into the fields o
 record or the keys of a JSON body. A finished map is saved as a **Map** with a name, and any
 BarnCRM tool that understands maps can use it: **Super Importer** (copy a map in with **Use a
 Saved Map**, or save a template's columns with **Save as Map**), **Bulk Editor** (**Apply a
-Map** from a kind of record to itself), the **Opportunity mirror** of the Fundraising module
+Map** from a kind of record to itself), the **Opportunity Sync** of the Fundraising module
 (extra fields copied to each gift's Opportunity), and the tools of the BarnCRM Integration Builder module
 when it is installed.
 
@@ -141,13 +141,13 @@ and every line past the fifth are left out, and a message says how many. A map f
 another kind of record is refused with a message. Bulk Editor keeps its own copy of the
 changes: changing the map later does not change a saved step list.
 
-## 7. Opportunity Mirror: Extra Fields
+## 7. Opportunity Sync: Extra Fields
 
-With the Fundraising module and **Gifts to Opportunities** chosen, the Opportunity mirror can
-copy more fields than its own (see [Opportunity Mirror](opportunity-mirror.md)). Make a map
+With the Fundraising module and **Gifts to Opportunities** chosen, the Opportunity Sync can
+copy more fields than its own (see [Opportunity Sync](opportunity-mirror.md)). Make a map
 **From** a record of kind **Gift** **To** a record of kind **Opportunity**, save it, and choose
-it in **BarnCRM Settings**, **Gift Mirrors and Exports**, **Opportunity mirror map**. Each line
-copies one gift field or a fixed value, with its changes and **When Blank, Use**. The mirror
+it in **BarnCRM Settings**, **Gift Mirrors and Exports**, **Opportunity Sync map**. Each line
+copies one gift field or a fixed value, with its changes and **When Blank, Use**. The sync
 never lets a map replace what it writes itself (Amount, Close Date, Stage, Account, Campaign,
 Name, Record Type), and leaves out lookups, gift fields the person saving cannot read and
 Opportunity fields they cannot edit. Where Used lists the setting under the map, so the Field Mapper

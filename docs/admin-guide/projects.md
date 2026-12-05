@@ -1,4 +1,4 @@
-# Project Management
+# Projects
 
 ## What It Does
 
@@ -23,7 +23,7 @@ program launch, internal work or client work.
 - **PSA**: rate cards, timesheets and approvals, expenses,
   resource management, invoices (with Pay Online through BarnCRM Payments when installed),
   financials and recognized revenue, and change requests, each behind its own setting and off
-  until you turn it on. See [Project Management PSA](projects-psa.md).
+  until you turn it on. See [Projects PSA](projects-psa.md).
 
 ## Install and Turn On
 

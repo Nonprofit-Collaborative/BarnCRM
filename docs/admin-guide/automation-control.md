@@ -258,7 +258,7 @@ every other automation, and they follow the same controls:
 
 | On the Automation page | Flow (API name) | Follows |
 |---|---|---|
-| Requirement: fill in the submitted date | `Grant_Requirement_Dates` (Funders) | Its switch, the Funders module switch, the timed pause, Pause All and Bypass |
+| Requirement: fill in the submitted date | `Grant_Requirement_Dates` (Grants) | Its switch, the Grants module switch, the timed pause, Pause All and Bypass |
 | Data Subject Request: set the due date | `Data_Subject_Request_Due` (Governance Hub) | Its switch, Governance Hub being turned on, the timed pause, Pause All and Bypass |
 | Stewardship Plan: set the completed date | `Stewardship_Plan_Completed_Date` (Fundraising) | Nothing: it always runs, because without it a status changed by hand is refused |
 

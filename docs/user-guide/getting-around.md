@@ -18,10 +18,10 @@ You see an app only once its module is installed and you have its role.
 | **BarnCRM Console** | People, households and organizations, every day, plus form submissions and the pages of smaller modules |
 | **BarnCRM Admin Console** | BarnCRM Settings, the data tools and every module's admin pages, among them building forms, portals and Integration Builder (admins only) |
 | **BarnCRM Members and Partners** | The library, compliance, agreements and boards (Governance Hub, once your admin turns it on), and Memberships (Memberships module) |
-| **BarnCRM Events** | Events, speakers and venues (Event Management module) |
-| **BarnCRM Projects** | Projects, time and expenses (Project Management module) |
+| **BarnCRM Events** | Events, speakers and venues (Events module) |
+| **BarnCRM Projects** | Projects, time and expenses (Projects module) |
 | **BarnCRM Fundraising** | Gifts and everything around them (Fundraising module) |
-| **BarnCRM Grants** | Grants applied for and awarded, and what each award requires (Grants module), then award programs, applications and awards (Scholarships and Outbound Grants module) |
+| **BarnCRM Grants** | Grants applied for and awarded, and what each award requires (Grants module), then award programs, applications and awards (Grantmaking (Scholarships and Awards) module) |
 | **BarnCRM Programs** | Programs, the services they offer and the people enrolled in them (Programs module) |
 | **BarnCRM Volunteers** | Jobs, shifts and volunteer hours (Volunteers module) |
 
@@ -33,7 +33,7 @@ administrators only.
 **BarnCRM Console** has **Home**, **Contacts**, **Households**, **Organizations**,
 **Addresses**, **Relationships**, **Affiliations**, **Household Members** and **Data
 Manager**, then the pages of installed modules that have no app of their own, such as **Form
-Submissions**, and the Scholarships and Outbound Grants pages. If your admin chose
+Submissions**, and the Grantmaking (Scholarships and Awards) pages. If your admin chose
 the standard **Accounts** tab instead, you see **Accounts** in place of **Households** and
 **Organizations**: open its list view menu for **Households** or **Organizations** (or both
 kinds of tab, if your admin chose Both). **BarnCRM Admin Console**
@@ -92,7 +92,7 @@ a File**) instead; after that, **New Volunteer Job** is in its header. The modul
 
 **BarnCRM Members and Partners** opens on **Governance Hub Home** (or **Memberships Home** when
 Governance Hub is off) and holds every Governance Hub and Memberships page. **BarnCRM
-Grants** opens on **Grants Home**; with Scholarships and Outbound Grants installed, **Scholarships
+Grants** opens on **Grants Home**; with Grantmaking (Scholarships and Awards) installed, **Scholarships
 Home**, **Award Programs**, **Award Applications** and **Awards** follow the grant pages (they are in
 **BarnCRM Console** too).
 **Forms** and **Form Submissions** are in **BarnCRM Console**; building forms, portals and Integration Builder are

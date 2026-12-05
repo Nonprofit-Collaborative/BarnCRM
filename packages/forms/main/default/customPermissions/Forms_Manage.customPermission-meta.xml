@@ -2,8 +2,8 @@
 <CustomPermission xmlns="http://soap.sforce.com/2006/04/metadata">
   <description>
     Delete a form, or one of its versions, that submissions answer; the submissions are kept with
-    the form's name and version number. In Forms Admin.
+    the form's name and version number. In Form Builder Admin.
   </description>
   <isLicensed>false</isLicensed>
-  <label>Manage Forms</label>
+  <label>Manage Form Builder</label>
 </CustomPermission>

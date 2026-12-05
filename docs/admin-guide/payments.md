@@ -9,7 +9,7 @@ result when the processor reports it: paid, failed, refunded or cancelled. The m
 straight from the payer to your account. BarnCRM never holds money and never sees or stores a
 card number.
 
-On its own, Payments takes no payments: the modules that charge (Event Management's paid
+On its own, Payments takes no payments: the modules that charge (Events' paid
 registration, Fundraising's online donations, memberships, donor portal payments) use it. On its own you can install it, connect your processor and check the
 setup.
 

@@ -49,7 +49,7 @@ In the Receipts section:
   blank, the receipt has no "Issued at" line. A Canadian receipt must state where it was
   issued, so when your organization's country in Setup, Company Information, is Canada, BarnCRM
   issues no receipt until this is filled in and says so. The EIN stays optional: US law does
-  not require it on a donor acknowledgment.
+  not require it on a donor thank-you.
 
 Three more details print at the bottom of a receipt and each says what a blank means in its
 box: **Receipt signer name** (blank: no signer name; a template that uses it shows an empty

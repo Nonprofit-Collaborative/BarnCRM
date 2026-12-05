@@ -2,7 +2,7 @@
 <CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
   <actionOverrides>
     <actionName>View</actionName>
-    <comment>Event, with its tabs: the org default, since Event Management has no app</comment>
+    <comment>Event, with its tabs: the org default, since Events has no app</comment>
     <content>Event_Record_Page</content>
     <formFactor>Large</formFactor>
     <skipRecordTypeSelect>false</skipRecordTypeSelect>
@@ -10,7 +10,7 @@
   </actionOverrides>
   <actionOverrides>
     <actionName>View</actionName>
-    <comment>Event, with its tabs: the org default, since Event Management has no app</comment>
+    <comment>Event, with its tabs: the org default, since Events has no app</comment>
     <content>Event_Record_Page</content>
     <formFactor>Small</formFactor>
     <skipRecordTypeSelect>false</skipRecordTypeSelect>
@@ -20,7 +20,7 @@
   <deploymentStatus>Deployed</deploymentStatus>
   <description>
     One event the organization runs: a talk, a class, a gala or a multi-day conference, with its
-    tickets, agenda and speakers (Event Management module).
+    tickets, agenda and speakers (Events module).
   </description>
   <enableActivities>false</enableActivities>
   <enableBulkApi>true</enableBulkApi>

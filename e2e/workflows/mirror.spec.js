@@ -60,7 +60,7 @@ test('Mirror: the Opportunity mirror copies a new gift to an Opportunity', async
   test.slow();
   skipUnlessInOrg(org, ADMIN_APP, 'Opportunity_Mirror');
   const marker = data.marker;
-  await useSetting(sf, data, 'Fundraising', 'Opportunity mirror direction', {
+  await useSetting(sf, data, 'Fundraising', 'Opportunity Sync direction', {
     option: 'Gifts to Opportunities'
   });
 

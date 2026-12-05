@@ -10,7 +10,7 @@
   </errorConditionFormula>
   <errorDisplayField>Email_Template__c</errorDisplayField>
   <errorMessage>
-    An email rule needs an email template. Edit the rule on the Acknowledgments page and choose one
+    An email rule needs an email template. Edit the rule on the Thank-Yous page and choose one
     from the list.
   </errorMessage>
 </ValidationRule>

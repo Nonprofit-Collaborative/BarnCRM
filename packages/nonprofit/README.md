@@ -9,9 +9,9 @@ catalog and post-install class, so each is turned on and off on its own in the M
 | Fundraising | `Giving` | BarnCRM Fundraising |
 | Volunteers | `Volunteers` | BarnCRM Volunteers |
 | Programs | `Programs` | BarnCRM Programs |
-| Logic Models | `LogicModels` | none (record pages and BarnCRM Console) |
+| Logic Model Builder | `LogicModels` | none (record pages and BarnCRM Console) |
 | Grants | `Funders` | BarnCRM Grants |
-| Scholarships and Outbound Grants | `Scholarships` | BarnCRM Grants |
+| Grantmaking (Scholarships and Awards) | `Scholarships` | BarnCRM Grants |
 
 Every user-visible place calls the Giving area BarnCRM Fundraising (short name Fundraising), and
 the Funders area BarnCRM Grants; API names, class names and developer names keep `Giving` and
@@ -43,7 +43,7 @@ objects those rows name are not in the org yet.
 ## Fundraising
 
 Gifts, funds and allocations, commitments (pledges and recurring gifts) and installments, soft
-credits, tributes, matching gifts, appeals, acknowledgments and receipts, giving rollups and
+credits, tributes, matching gifts, appeals, thank-yous and receipts, giving rollups and
 dashboards, and gift batches.
 
 - **Objects:** `Gift__c`, `Gift_Allocation__c`, `Fund__c`, `Appeal__c` and the rest of the
@@ -78,15 +78,15 @@ does not exist, so the package installs where those objects do not.
   set: `Inbound_Gifts` (both classes and every record grant).
 - **Accounting export.** Permission set: `Accounting_Export`, which also reads the gift,
   allocation and fund fields the file shows. See `docs/admin-guide/accounting-export.md`.
-- **Access.** `Salesforce_Records_Sync` opens the Campaign sync, Opportunity mirror
-  and Gift Transaction mirror pages; `Inbound_Gifts` is the integration user's set. Both are
+- **Access.** `Salesforce_Records_Sync` opens the Campaign sync, Opportunity Sync
+  and Gift Transaction Sync pages; `Inbound_Gifts` is the integration user's set. Both are
   Access Add-On rows.
 - **Campaign sync.** The `Campaign_Sync` automation on Appeal (`CampaignSyncTriggerHandler`
   over `CampaignSyncService`) copies each appeal to a Campaign before it is saved, and stores the
   link in `Appeal__c.Campaign_Id__c`. `CampaignSyncBatch` is Sync all appeals, started from the
   `campaignSync` page. Off until the `Mirror_Campaign_Sync_Enabled` setting is switched on.
   See `docs/admin-guide/campaign-sync.md`.
-- **Opportunity mirror.** The `Opportunity_Mirror` automation on Gift
+- **Opportunity Sync.** The `Opportunity_Mirror` automation on Gift
   (`OpportunityMirrorTriggerHandler` over `OpportunityMirrorService`) copies each gift to its
   Opportunity before it is saved, in Gifts to Opportunities, and stores the link in
   `Gift__c.Opportunity_Id__c`. `OpportunityMirrorBatch` is Run now and the nightly run
@@ -94,7 +94,7 @@ does not exist, so the package installs where those objects do not.
   `OpportunityGiftService`. `OpportunityMirrorReconciliation` compares a date range. Off until
   the `Mirror_Opportunity_Mirror_Direction` setting is chosen. Shared pieces with Campaign
   sync are in `MirrorSync`. See `docs/admin-guide/opportunity-mirror.md`.
-- **Gift Transaction mirror.** Copies each received gift to a Nonprofit Cloud Gift
+- **Gift Transaction Sync.** Copies each received gift to a Nonprofit Cloud Gift
   Transaction, with designations for funds that carry a `Gift_Designation_Id__c`, in runs only:
   `GiftTransactionMirrorBatch` is Run Now and the nightly run (`GiftTransactionMirrorSchedulable`,
   01:35), over `GiftTransactionMirrorService`. The link is `Gift__c.Gift_Transaction_Id__c`.
@@ -128,7 +128,7 @@ service plans with goals and steps, cohorts, scheduled sessions, mass enrollment
 attendance per session, counts of people served without names, referrals in and
 out and eligibility screening rules. Admin guide: `docs/admin-guide/programs.md`.
 
-## Logic Models
+## Logic Model Builder
 
 Logic models the organization builds itself: inputs, activities, outputs, outcomes (short,
 intermediate and long term) and impact, the assumptions between them, and indicators with a
@@ -142,7 +142,7 @@ a program by its record identifier (text), resolved by describe.
   `LogicModelBuilderController`.
 - The **Logic Model Report** (`logicModelReport`) at the bottom of the builder: report,
   CSV and printable HTML worked out by `logicModelRules`; no Apex, nothing stored.
-- Permission sets Logic Models Admin, Staff and Read Only, given by role through
+- Permission sets Logic Model Builder Admin, Staff and Read Only, given by role through
   `LogicModelsAccessSync`.
 - Indicator sources: `IndicatorSourceService`, the
   batch `IndicatorResultsBatch` (system mode, `without sharing`), the nightly
@@ -154,7 +154,7 @@ a program by its record identifier (text), resolved by describe.
 
 Funder pipeline (grants applied for and awarded), reporting requirements and deadlines with
 reminders, government award fields, multi-year award schedules, restricted fund tracking, the
-Grant Calendar, an answer library, requirements linked to Logic Models outcomes, funder report
+Grant Calendar, an answer library, requirements linked to logic model outcomes, funder report
 templates and Grants Home. A grant may name a program and a Fundraising fund by record identifier
 (text), resolved by describe.
 
@@ -173,7 +173,7 @@ templates and Grants Home. A grant may name a program and a Fundraising fund by 
   `GrantDeadlineSelector`.
 - `Grant_Answer__c`, the answer library (`grantAnswerLibrary`, framework-free
   `grantAnswerModel`), reading and stamping answers through Lightning Data Service.
-- The Logic Models outcomes card on a requirement (`grantOutcomes`, `GrantOutcomeController`,
+- The Logic Model Outcomes card on a requirement (`grantOutcomes`, `GrantOutcomeController`,
   `GrantOutcomeService`), resolved by describe.
 - `Funder_Report_Template__c` and its shipped defaults, merged in the browser by the
   Funder Report card (`grantReport`, framework-free `grantReportModel`, `GrantReportController`).
@@ -181,11 +181,11 @@ templates and Grants Home. A grant may name a program and a Fundraising fund by 
   `FundersBoardController`).
 - Permission sets Grants Admin, Staff and Read Only, given by role through `FundersAccessSync`.
 
-## Scholarships and Outbound Grants
+## Grantmaking (Scholarships and Awards)
 
 Grantmaking for organizations that give money: programs and cycles, applications through BarnCRM
-Forms, rubric reviews with reviewer panels, awards and letters, disbursements recorded only
-(BarnCRM moves no money), conditions, recipient reports and the applicant portal template. Forms
+Form Builder, rubric reviews with reviewer panels, awards and letters, disbursements recorded only
+(BarnCRM moves no money), conditions, recipient reports and the applicant portal template. Form Builder
 and portals are used when installed, through Core's `FormAttachmentExtension` and
 `PortalActionExtension` seams.
 
@@ -195,7 +195,7 @@ and portals are used when installed, through Core's `FormAttachmentExtension` an
 - Permission sets `Scholarships_Admin`, `Scholarships_Staff`, `Scholarships_Read_Only`, given by
   `ScholarshipsAccessSync`; custom permission `Scholarships_Manage`. Each shows BarnCRM Grants,
   which lists the Scholarships pages after the grant pages.
-- Settings in the Scholarships and Outbound Grants section of BarnCRM Settings; help text in
+- Settings in the Grantmaking (Scholarships and Awards) section of BarnCRM Settings; help text in
   `BarnHelp_Scholarships`.
 
 ## Testing It Alone
@@ -206,5 +206,5 @@ sf code-analyzer run --workspace packages --rule-selector Recommended --severity
 ```
 
 Deploy Core, Rollup Builder and then this package (`scripts/org/deploy-packages.sh`). The
-Campaign sync, Opportunity mirror and Gift Transaction mirror tests check that nothing happens on
+Campaign sync, Opportunity Sync and Gift Transaction Sync tests check that nothing happens on
 an org without Campaign, Opportunity or Nonprofit Cloud, and exercise the copy where they exist.

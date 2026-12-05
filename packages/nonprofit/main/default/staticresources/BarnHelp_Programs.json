@@ -90,7 +90,7 @@
     "Programs_Plan_NameRequired": "Give the goal or step a name.",
     "Programs_Plan_NextReviewPast": "The next review can't be before today.",
     "Programs_Plan_NotFound": "This enrollment or goal can't be found, or you don't have access to it.",
-    "Programs_Plan_OutcomeMissing": "Its outcome is no longer in Logic Models. Edit the goal to choose another.",
+    "Programs_Plan_OutcomeMissing": "Its outcome is no longer in Logic Model Builder. Edit the goal to choose another.",
     "Programs_Plan_ReviewIntro": "Reviewed today. When is the next review? Leave it blank for none.",
     "Programs_RecordService_NoAccess": "You can see services but not record them. Ask your BarnCRM admin if you need to.",
     "Programs_RecordService_NoServices": "There is no active service to record. Add one in a program's Services list first.",

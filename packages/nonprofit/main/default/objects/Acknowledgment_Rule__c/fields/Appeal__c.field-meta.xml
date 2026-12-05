@@ -5,7 +5,7 @@
   <deleteConstraint>SetNull</deleteConstraint>
   <label>Appeal</label>
   <referenceTo>Appeal__c</referenceTo>
-  <relationshipLabel>Acknowledgment Rules</relationshipLabel>
+  <relationshipLabel>Thank-You Rules</relationshipLabel>
   <relationshipName>Acknowledgment_Rules</relationshipName>
   <required>false</required>
   <type>Lookup</type>

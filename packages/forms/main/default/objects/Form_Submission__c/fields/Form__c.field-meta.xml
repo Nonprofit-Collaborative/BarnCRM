@@ -3,7 +3,7 @@
   <fullName>Form__c</fullName>
   <deleteConstraint>SetNull</deleteConstraint>
   <externalId>false</externalId>
-  <inlineHelpText>The form that was filled in. Empty once a Forms administrator deletes the form; Form Name still names it.</inlineHelpText>
+  <inlineHelpText>The form that was filled in. Empty once a Form Builder administrator deletes the form; Form Name still names it.</inlineHelpText>
   <label>Form</label>
   <referenceTo>Form__c</referenceTo>
   <relationshipLabel>Submissions</relationshipLabel>

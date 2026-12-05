@@ -29,8 +29,8 @@
         <categories>Programs</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Record Service action: heading</shortDescription>
-        <value>Record Service</value>
+        <shortDescription>Log a Service action: heading</shortDescription>
+        <value>Log a Service</value>
     </labels>
     <labels>
         <fullName>Programs_Roster_Title</fullName>

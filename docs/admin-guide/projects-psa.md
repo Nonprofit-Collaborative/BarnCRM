@@ -1,4 +1,4 @@
-# Project Management: Rates, Approvals, Billing and Resources (PSA)
+# Projects: Rates, Approvals, Billing and Resources (PSA)
 
 ## What It Does
 
@@ -223,6 +223,6 @@ Requests, Unbilled Approved Time, Invoices Outstanding and Recognized Revenue by
 
 ## Removing the Module
 
-Turning a PSA part off hides it and keeps its records. Uninstalling Project Management deletes
+Turning a PSA part off hides it and keeps its records. Uninstalling Projects deletes
 rates, expenses, resources, requests, invoices, invoice lines, revenue rows and change requests
 with everything else; the Modules page counts them first. Payments records stay in Payments.

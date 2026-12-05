@@ -19,7 +19,7 @@
   <deploymentStatus>Deployed</deploymentStatus>
   <description>
     One filled-in form: the answers, the version they answer, the person and organization matched
-    or created, and what was written. Kept even when nothing could be written, and when a Forms
+    or created, and what was written. Kept even when nothing could be written, and when a Form Builder
     administrator deletes its form.
   </description>
   <enableActivities>false</enableActivities>

@@ -363,6 +363,6 @@ Before you start: an org from [Before you test](before-you-test.md) on the Perso
 | 1 | Read the pair's reason on the review list, then note the dismissal count on the panel. | The reason names the Address source, as before. The count does not include the reason. |
 | 2 | Query `SELECT Kind__c, Pair_Key__c, Reason__c FROM Duplicate_Dismissal__c`. | One row of Kind **Match Reason** whose Pair Key is the suggestion's 18 character Id. |
 | 3 | Dismiss the pair with a reason, then repeat the query. | One row of Kind **Dismissal** for the pair; the Match Reason row is gone with its suggestion. The panel's count goes up by one. |
-| 4 | Run T-DUP-16 to merge one exact pair, then query `SELECT Kind__c, Status__c FROM Merge_Journal__c WHERE Kind__c = 'Merge'`. | One row, Kind **Merge**, Status **Merged**. **Recent Runs** lists the run with **Undo**, as before; Run Log rows of other kinds (automation scans, migration runs, household adoptions, receipt, acknowledgment and territory runs) never appear there or under **Recent Merges**. |
+| 4 | Run T-DUP-16 to merge one exact pair, then query `SELECT Kind__c, Status__c FROM Merge_Journal__c WHERE Kind__c = 'Merge'`. | One row, Kind **Merge**, Status **Merged**. **Recent Runs** lists the run with **Undo**, as before; Run Log rows of other kinds (automation scans, migration runs, household adoptions, receipt, thank-you and territory runs) never appear there or under **Recent Merges**. |
 
 **Cleanup:** Undo the merge (T-DUP-17), delete the dismissal and the Zztest addresses.

@@ -78,7 +78,7 @@ body:
         - Volunteers
         - Programs
         - Grants
-        - Event Management
+        - Events
         - Not sure
     validations:
       required: true

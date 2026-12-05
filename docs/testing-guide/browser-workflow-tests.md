@@ -26,9 +26,9 @@ Once per org, before the first run, give the test user what an admin gives staff
   organization accounts. Assign a permission set of the org's own that grants Household and the
   record type chosen for organizations (in that scratch org, `E2E_Account_Record_Types`, which grants
   Household and BarnCRM_Organization).
-- **Campaign Sync and the Opportunity mirror.** Assign the permission set Salesforce Records Sync
-  (`Salesforce_Records_Sync`, which shows the Campaign Sync and Opportunity Mirror tabs), then
-  in BarnCRM Settings, Fundraising, turn on Copy appeals to campaigns and set Opportunity mirror
+- **Campaign Sync and the Opportunity Sync.** Assign the permission set Salesforce Records Sync
+  (`Salesforce_Records_Sync`, which shows the Campaign Sync and Opportunity Sync tabs), then
+  in BarnCRM Settings, Fundraising, turn on Copy appeals to campaigns and set Opportunity Sync
   direction to Gifts to Opportunities. Without these, the two Mirror tests skip.
 
 The receipt test fills in Organization legal name (BarnCRM Settings, Organization) when it is
@@ -111,7 +111,7 @@ Only point it at a scratch or test org: the tests create, change and delete reco
 | | Field Usage | Field Usage section, Contact: the fields are counted; Save; the counts saved as snapshots (deleted after). |
 | `address-verification.spec.js` | An address waits as Unverified | Address Verification Setup shows Smarty Not connected and Verify Waiting Addresses unavailable; an address saved on a household reads Unverified. |
 | `mirror.spec.js` | Campaign Sync | Copy appeals to campaigns on; the Campaign Sync page says it is on; a new appeal gets its Campaign. |
-| | Opportunity mirror | Opportunity mirror direction Gifts to Opportunities; the page shows the direction; a new gift gets a won Opportunity for its amount. |
+| | Opportunity Sync | Opportunity Sync direction Gifts to Opportunities; the page shows the direction; a new gift gets a won Opportunity for its amount. |
 
 ## Run Log Tests
 
@@ -134,14 +134,14 @@ Builder test.
 
 ## What Is Not Tested Here, and Why
 
-- **Gift Transaction Mirror:** it needs Nonprofit Cloud, which that scratch org does not have.
-- **Public form page:** a public form needs a Salesforce Site; the Forms test submits from the
+- **Gift Transaction Sync:** it needs Nonprofit Cloud, which that scratch org does not have.
+- **Public form page:** a public form needs a Salesforce Site; the Form Builder test submits from the
   form's Fill In tab instead.
 - **Live payments, address lookups and Integration Builder calls:** they reach outside the org. See the
   manual scripts in [Payments](payments.md), [Address Verification](address-verification.md) and
   [BarnCRM Integration Builder](connector.md).
 - **Emailed thank-yous:** the thank-you test uses a letter rule and never presses Send Emails Now.
-- **Campaign Sync and the Opportunity mirror skip** when the page says the org or user cannot use
+- **Campaign Sync and the Opportunity Sync skip** when the page says the org or user cannot use
   them (for example, the running user is not a Marketing User, which Campaigns need).
 
 ## What a Failed Cleanup Leaves
@@ -156,10 +156,10 @@ whose name or last name holds the marker. The things a test can leave behind:
 | Change a setting | Days to keep Error Log entries at 364 or 365 instead of its value before |
 | Gift batch | The batch, its lines and its two gifts (a batch whose gifts were created may refuse deletion) |
 | Issue a receipt | The receipt, its PDF and the gift (a receipted gift is locked); Organization legal name left as `Zze2e Test Nonprofit` when it was blank |
-| Letter thank-yous, Run Log thank-you run | The letter rule (named with the marker), the gift, its acknowledgment, the run and its letter file; Send thank-yous left on |
+| Letter thank-yous, Run Log thank-you run | The letter rule (named with the marker), the gift, its thank-you, the run and its letter file; Send thank-yous left on |
 | Run Log statement run | The run row (a 2001 run with no statements) |
 | Volunteers | The job (named with the marker), its shift and the sign-up |
-| Forms | The form (named with the marker), its version and the submission |
+| Form Builder | The form (named with the marker), its version and the submission |
 | Events | The event (named with the marker), its ticket type, registration and attendee |
 | Programs | The program and the enrollment; for the service delivery log also its service, session and deliveries |
 | Custom metadata row, Match source | A custom metadata row cannot be deleted: each test archives (turns off) its row named with the marker, so an archived History Fields row and an off match source stay after every run. A run stopped before that leaves the row on: archive it in BarnCRM Settings, General, Custom Metadata, or turn it off in Duplicate Manager, Matching Logic |
@@ -172,12 +172,12 @@ whose name or last name holds the marker. The things a test can leave behind:
 | Funders | The grant and the funder organization `<marker> Foundation` |
 | Memberships | The level, both terms |
 | Scholarships, Portal Builder | The award program or portal, named with the marker |
-| Logic Models | The part named with the marker on the org's logic model (and the model, when the test made it) |
+| Logic Model Builder | The part named with the marker on the org's logic model (and the model, when the test made it) |
 | Projects | The project, its phases and tasks |
 | Governance Hub | The policy document |
 | Rollup Builder | The rollup (named with the marker); the test household's Employees value |
 | Integration Builder | The connection (named with the marker) with its Named and External Credentials |
-| Mirror | The appeal and its Campaign, or the gift and its Opportunity; the mirror setting left on |
+| Mirror | The appeal and its Campaign, or the gift and its Opportunity; the sync setting left on |
 
 Some tests change org state on purpose and leave it: Payments schedules payment processing when
 it was not scheduled (it belongs to a working setup), Org Optimizer stores the newest Health

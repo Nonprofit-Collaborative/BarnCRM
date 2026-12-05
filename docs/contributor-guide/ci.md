@@ -720,7 +720,7 @@ When a significant version's development is done and integrated:
    exists (it needs an NPSP org created, and `install-npsp.sh` needs verified package IDs) set
    `RELEASE_ORGS` to the orgs that do and name the missing shape in the release notes.
    Then run the OWASP ZAP baseline scan (passive only, Docker) on the test org's Site for the
-   guest surfaces (Forms, Events public pages, Payments webhooks, Portal login):
+   guest surfaces (Form Builder, Events public pages, Payments webhooks, Portal login):
    `scripts/org/zap-baseline.sh <site URL> [<form Id>] [<event Id>]`. A FAIL stops the version;
    each WARN is reviewed by a maintainer.
 
@@ -1341,7 +1341,7 @@ That is not tidiness. A single request carrying every one of Core's components (
 time this was tried) came back with `UNKNOWN_EXCEPTION`, zero components deployed, zero
 component errors, and a Salesforce ErrorId. A failure with nothing attached to it tells you
 nothing about which of 982 things caused it. In stages, the same failure names a stage. The order also
-matches how the packages depend on each other: Giving depends on Core.
+matches how the packages depend on each other: Fundraising depends on Core.
 
 An `UNKNOWN_EXCEPTION` with zero component errors is a Salesforce side failure rather than
 something wrong with a component. Quote the ErrorId to Salesforce support.
@@ -1519,8 +1519,8 @@ What it does not catch:
 
 ## Detection-only exemptions
 
-`scripts/ci/check-standard-objects.sh` fails the build when Core, Giving, Volunteers,
-Programs, or Funders names a standard object the Platform-license floor does not have
+`scripts/ci/check-standard-objects.sh` fails the build when Core, Fundraising, Volunteers,
+Programs, or Grants names a standard object the Platform-license floor does not have
 (Opportunity, Campaign, Lead, Case), a Person Account field, or an Industries object.
 
 Detecting that one of those exists is not the same as depending on it. Core has to tell an
@@ -1656,7 +1656,7 @@ unbroken chain of trailers can keep doing it.
   test orgs on the maintainer's Dev Hub. A contributor who cannot reach
   them needs their own Dev Hub and org, as described earlier on this page. Scratch orgs
   expire, and recreating one from its definition is routine.
-- **Never tested in an org:** Core installed without Giving (every gate run deploys all the
+- **Never tested in an org:** Core installed without Fundraising (every gate run deploys all the
   packages) and the Platform-only shape. Even a Platform-only scratch org keeps the standard
   objects, so only the static checks (`check-standard-objects.sh`) and review cover it.
 - **The gate:** run it from a clean, detached worktree at the pushed head. The script checks

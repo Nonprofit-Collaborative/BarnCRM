@@ -4,7 +4,7 @@
     Copies gifts to Nonprofit Cloud Gift Transactions: Run Now, the nightly schedule and the
     reconciliation.
   </description>
-  <label>Gift Transaction Mirror</label>
+  <label>Gift Transaction Sync</label>
   <lwcComponent>giftTransactionMirror</lwcComponent>
   <motif>Custom31: Car</motif>
 </CustomTab>

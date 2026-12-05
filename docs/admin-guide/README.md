@@ -134,7 +134,7 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 | Multiple email addresses on a person | [emails.md](emails.md) | Core |
 | Preferred phone on a person | [preferred-phone.md](preferred-phone.md) | Core |
 | Interaction notes | [interaction-notes.md](interaction-notes.md) | Core |
-| Engagement score (a nightly 0 to 100 score and meter from gifts, hours, events and activity, admin-weighted) | [engagement-score.md](engagement-score.md) | Core (Fundraising, Volunteers and Event Management add their parts) |
+| Engagement score (a nightly 0 to 100 score and meter from gifts, hours, events and activity, admin-weighted) | [engagement-score.md](engagement-score.md) | Core (Fundraising, Volunteers and Events add their parts) |
 | Erase a person | [erase-a-person.md](erase-a-person.md) | Core (Fundraising extension) |
 
 ### Data Tools
@@ -144,7 +144,7 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 | Data Manager (one place to start a data task, and every job's Undo) | [data-manager.md](data-manager.md) | Core |
 | Importing, import undo, matching rules and Load one object | [importing.md](importing.md) | Core |
 | Creating a new field from an import | [import-new-fields.md](import-new-fields.md) | Core |
-| The Field Mapper and Saved Maps (one mapping screen, also drawing Super Importer's Check Columns step; maps reused by Super Importer, Bulk Editor, the Opportunity mirror and the Integration Builder) | [mapper.md](mapper.md) | Core |
+| The Field Mapper and Saved Maps (one mapping screen, also drawing Super Importer's Check Columns step; maps reused by Super Importer, Bulk Editor, the Opportunity Sync and the Integration Builder) | [mapper.md](mapper.md) | Core |
 | Super Importer rows: browse, correct and retry import rows | [import-rows.md](import-rows.md) | Core |
 | Record Finder and export | [find.md](find.md) | Core |
 | Bulk Editor runs and undo | [bulk-update.md](bulk-update.md) | Core |
@@ -216,8 +216,8 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 
 | Feature | Page | Package |
 |---|---|---|
-| Opportunity mirror | [opportunity-mirror.md](opportunity-mirror.md) | BarnCRM Nonprofit |
-| Gift Transaction mirror | [gift-transaction-mirror.md](gift-transaction-mirror.md) | BarnCRM Nonprofit |
+| Opportunity Sync | [opportunity-mirror.md](opportunity-mirror.md) | BarnCRM Nonprofit |
+| Gift Transaction Sync | [gift-transaction-mirror.md](gift-transaction-mirror.md) | BarnCRM Nonprofit |
 | Campaign sync | [campaign-sync.md](campaign-sync.md) | BarnCRM Nonprofit |
 | Inbound gift API | [inbound-gift-api.md](inbound-gift-api.md) | BarnCRM Nonprofit |
 | Accounting export | [accounting-export.md](accounting-export.md) | BarnCRM Nonprofit |
@@ -234,11 +234,11 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 |---|---|---|
 | Programs: install, roles, programs, services, enrollments, the Program Roster panel; service plans and goals, cohorts, sessions and mass enrollment, service counts without names, referrals, eligibility screening rules | [programs.md](programs.md) | BarnCRM Nonprofit |
 
-### Logic Models
+### Logic Model Builder
 
 | Feature | Page | Package |
 |---|---|---|
-| Logic Models: install, roles, the Logic Model Builder, arrows and assumptions, indicators with baselines, targets and results by period, results typed in, imported or computed from a saved query, the Logic Model Report | [logic-models.md](logic-models.md) | BarnCRM Nonprofit |
+| Logic Model Builder: install, roles, the Logic Model Builder, arrows and assumptions, indicators with baselines, targets and results by period, results typed in, imported or computed from a saved query, the Logic Model Report | [logic-models.md](logic-models.md) | BarnCRM Nonprofit |
 
 ### Grants
 
@@ -256,18 +256,18 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 | Board dashboard: the Grants Home tab | [funders.md](funders.md#the-grants-home-tab) | BarnCRM Nonprofit |
 | Address Verification: the org's own Smarty key, checks on save and nightly, corrections, the nightly limit, Org Checkup | [address-verification.md](address-verification.md) | BarnCRM Admin and Data Management |
 
-### Forms
+### Form Builder
 
 | Feature | Page | Package |
 |---|---|---|
-| Forms: install, roles, Forms Home, the Form Builder (steps, questions, records to write, conditions, preview, publish), filling in a form, matching people and organizations, public forms on a Salesforce Site (Site setup, Org Checkup checks, processing, integrations), files and save for later, form submissions and Process Again | [forms.md](forms.md) | BarnCRM Forms and Portals |
+| Form Builder: install, roles, Form Builder Home, the Form Builder (steps, questions, records to write, conditions, preview, publish), filling in a form, matching people and organizations, public forms on a Salesforce Site (Site setup, Org Checkup checks, processing, integrations), files and save for later, form submissions and Process Again | [forms.md](forms.md) | BarnCRM Form Builder and Portals |
 
-### Event Management
+### Events
 
 | Feature | Page | Package |
 |---|---|---|
-| Events: install, roles, the Events page, Repeat Event, the event page; ticket types and promo codes; the Agenda Builder; speakers; the call for speakers; sponsorship; registrations, the waitlist and the Forms link; the event dashboard and templates; volunteers; check-in and QR codes; settings, reminders, follow-ups and no-shows; the Summit Events import | [events.md](events.md) | BarnCRM Events |
-| Portal Builder: the integration user and its license, the External Client App, Portal Builder Home, portals and templates, sign-in settings, the WordPress plugin | [portal-builder.md](portal-builder.md) | BarnCRM Forms and Portals |
+| Events: install, roles, the Events page, Repeat Event, the event page; ticket types and promo codes; the Agenda Builder; speakers; the call for speakers; sponsorship; registrations, the waitlist and the Form Builder link; the event dashboard and templates; volunteers; check-in and QR codes; settings, reminders, follow-ups and no-shows; the Summit Events import | [events.md](events.md) | BarnCRM Events |
+| Portal Builder: the integration user and its license, the External Client App, Portal Builder Home, portals and templates, sign-in settings, the WordPress plugin | [portal-builder.md](portal-builder.md) | BarnCRM Form Builder and Portals |
 
 ### Governance Hub
 
@@ -294,19 +294,19 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 |---|---|---|
 | Connections (beta): install, the four sign-in kinds, the Secret URL notice, the one Setup step and Check Again, Check Connection, Replace Key, Disconnect and Delete, access, Org Checkup, removing it | [connector.md](connector.md) | BarnCRM Integration Builder |
 
-### Project Management
+### Projects
 
 | Feature | Page | Package |
 |---|---|---|
-| Project Management: install, access, settings, projects, phases, tasks and milestones, templates (Salesforce Implementation, Program Launch, your own), time entries, assignments, budgets, utilization, Export Billable Time, health, status updates, the Projects at Risk card, reports | [projects.md](projects.md) | BarnCRM Projects |
-| Project Management PSA: settings per part, who approves, rate cards, timesheets and approvals, expenses, resources and staffing, billing types and invoices, Pay Online through BarnCRM Payments, financials and recognized revenue, change requests | [projects-psa.md](projects-psa.md) | BarnCRM Projects |
-| Project Management requests and issues: settings, assigning and queues, the request life cycle, shared and internal comments, Create Task and Create Change Request, reports | [projects-requests.md](projects-requests.md) | BarnCRM Projects |
+| Projects: install, access, settings, projects, phases, tasks and milestones, templates (Salesforce Implementation, Program Launch, your own), time entries, assignments, budgets, utilization, Export Billable Time, health, status updates, the Projects at Risk card, reports | [projects.md](projects.md) | BarnCRM Projects |
+| Projects PSA: settings per part, who approves, rate cards, timesheets and approvals, expenses, resources and staffing, billing types and invoices, Pay Online through BarnCRM Payments, financials and recognized revenue, change requests | [projects-psa.md](projects-psa.md) | BarnCRM Projects |
+| Projects requests and issues: settings, assigning and queues, the request life cycle, shared and internal comments, Create Task and Create Change Request, reports | [projects-requests.md](projects-requests.md) | BarnCRM Projects |
 
-### Scholarships and Outbound Grants
+### Grantmaking (Scholarships and Awards)
 
 | Feature | Page | Package |
 |---|---|---|
-| Scholarships and Outbound Grants: install, access, settings, programs and cycles, eligibility rules, rubrics, reviewer panels and Assign Reviewers, blind review, applications from Forms, the review board and decisions, award letters, disbursements and conditions, the accounting export, recipient reports and renewals, the applicant portal, reports | [scholarships.md](scholarships.md) | BarnCRM Nonprofit |
+| Grantmaking (Scholarships and Awards): install, access, settings, programs and cycles, eligibility rules, rubrics, reviewer panels and Assign Reviewers, blind review, applications from Form Builder, the review board and decisions, award letters, disbursements and conditions, the accounting export, recipient reports and renewals, the applicant portal, reports | [scholarships.md](scholarships.md) | BarnCRM Nonprofit |
 
 ### Memberships
 

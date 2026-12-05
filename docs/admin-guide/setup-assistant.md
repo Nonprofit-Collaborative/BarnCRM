@@ -301,8 +301,8 @@ GitHub). A module that is not installed and has a published version also has an
   BarnCRM Rollup Builder and the other modules both editions offer, plus any module that is
   already installed. It offers no nonprofit modules.
 - With the Nonprofit Edition chosen, it shows Core and every module, among them BarnCRM Rollup
-  Builder, BarnCRM Fundraising, BarnCRM Volunteers, BarnCRM Programs, BarnCRM Logic Models,
-  BarnCRM Grants and BarnCRM Scholarships and Outbound Grants (the areas of the BarnCRM
+  Builder, BarnCRM Fundraising, BarnCRM Volunteers, BarnCRM Programs, BarnCRM Logic Model Builder,
+  BarnCRM Grants and BarnCRM Grantmaking (Scholarships and Awards) (the areas of the BarnCRM
   Nonprofit package).
 
 Core is always present. The rest are separate packages, and a module that is not installed

@@ -167,7 +167,7 @@ on their badge, when they differ from their record.
 
 ## Send a Survey After an Event
 
-If your organization uses BarnCRM Forms, the event's **Details** tab has a **Post-Event Survey**
+If your organization uses BarnCRM Form Builder, the event's **Details** tab has a **Post-Event Survey**
 section.
 
 1. Choose the form in **Survey Form** and click **Save**. Ask an admin if no form is listed:
@@ -179,7 +179,7 @@ section.
 
 ## Publish an Event Page
 
-When your organization uses BarnCRM Forms and a Salesforce Site, an event can have a public page
+When your organization uses BarnCRM Form Builder and a Salesforce Site, an event can have a public page
 where people read about it and register.
 
 1. Open the event and, on **Details**, edit the **Public Page** section.

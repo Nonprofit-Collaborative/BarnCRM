@@ -457,7 +457,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core, 
 ## T-VOL-30: Public Volunteer Sign-Up and Personal Page
 
 **Purpose:** confirm a guest can sign up on a public shift page, is matched to their record, and reaches only their own personal page.
-**Prerequisites:** admin; BarnCRM Forms on a Salesforce Site ([Forms testing](forms.md)); a published public sign-up form (first name, last name, email) and a published public profile form (`availabilityDays`, `emergencyContactName`); a job with two future Open shifts; an existing contact C with a known email; shift reminders on.
+**Prerequisites:** admin; BarnCRM Form Builder on a Salesforce Site ([Form Builder testing](forms.md)); a published public sign-up form (first name, last name, email) and a published public profile form (`availabilityDays`, `emergencyContactName`); a job with two future Open shifts; an existing contact C with a known email; shift reminders on.
 
 | Step | Action | Expected result |
 |---|---|---|

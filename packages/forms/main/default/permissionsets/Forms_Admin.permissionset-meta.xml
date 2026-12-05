@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
   <hasActivationRequired>false</hasActivationRequired>
-  <label>Forms Admin</label>
+  <label>Form Builder Admin</label>
   <description>
-    Builds, publishes and deletes forms, a form with submissions included (Manage Forms),
+    Builds, publishes and deletes forms, a form with submissions included (Manage Form Builder),
     fills them in and works their submissions.
   </description>
   <applicationVisibilities>

@@ -3,7 +3,7 @@
   <description>
     Record one service for a person; opened with c__personId it starts on that person.
   </description>
-  <label>Record Service</label>
+  <label>Log a Service</label>
   <lwcComponent>recordService</lwcComponent>
   <motif>Custom81: MusicalNote</motif>
 </CustomTab>

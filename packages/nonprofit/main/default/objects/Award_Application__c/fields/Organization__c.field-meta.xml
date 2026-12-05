@@ -2,7 +2,7 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
   <fullName>Organization__c</fullName>
   <externalId>false</externalId>
-  <inlineHelpText>The organization applying, for a grant to an organization.</inlineHelpText>
+  <inlineHelpText>The organization applying, for an award to an organization.</inlineHelpText>
   <label>Applicant Organization</label>
   <referenceTo>Account</referenceTo>
   <relationshipLabel>Award Applications</relationshipLabel>

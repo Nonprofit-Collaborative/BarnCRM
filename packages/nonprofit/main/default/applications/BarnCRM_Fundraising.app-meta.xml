@@ -82,7 +82,7 @@
   </actionOverrides>
   <actionOverrides>
     <actionName>View</actionName>
-    <comment>Run Log: receipt and acknowledgment runs</comment>
+    <comment>Run Log: receipt and thank-you runs</comment>
     <content>Giving_Run_Log_Record_Page</content>
     <formFactor>Large</formFactor>
     <type>Flexipage</type>
@@ -90,7 +90,7 @@
   </actionOverrides>
   <actionOverrides>
     <actionName>View</actionName>
-    <comment>Run Log: receipt and acknowledgment runs</comment>
+    <comment>Run Log: receipt and thank-you runs</comment>
     <content>Giving_Run_Log_Record_Page</content>
     <formFactor>Small</formFactor>
     <type>Flexipage</type>
