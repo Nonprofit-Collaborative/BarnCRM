@@ -178,6 +178,7 @@ public with sharing class QueryFieldCatalog {
 	 * path crosses come through this method, so a call made outside the page cannot reach an
 	 * object the page never offers.
 	 */
+	@NamespaceAccessible
 	public static Schema.DescribeSObjectResult describeObject(String objectApiName) {
 		if (String.isBlank(objectApiName) || !NAME.matcher(objectApiName).matches()) {
 			throw unknownObject(objectApiName);

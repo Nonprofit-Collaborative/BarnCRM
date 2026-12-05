@@ -118,7 +118,7 @@ public with sharing class GenericMergeController {
 
 	private static PanelView currentView() {
 		PanelView view = new PanelView();
-		view.enabled = SettingsService.coreFlag('Generic_Merge_Enabled__c');
+		view.enabled = SettingsService.flag(SettingsService.CORE_SETTINGS_OBJECT, 'Generic_Merge_Enabled__c');
 		if (!view.enabled) {
 			return view;
 		}

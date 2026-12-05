@@ -10,10 +10,19 @@ private class AdminDataToolLinksTest {
 		TestUsers.admin();
 	}
 
-	private static Map<String, ToolLink> byName(List<ToolLink> links) {
-		Map<String, ToolLink> result = new Map<String, ToolLink>();
-		for (ToolLink link : links) {
-			result.put(link.name, link);
+	/** The links as JSON maps, so the test reads Core's `@AuraEnabled` fields without Core types. */
+	private static List<Map<String, Object>> asMaps(List<ToolLink> links) {
+		List<Map<String, Object>> result = new List<Map<String, Object>>();
+		for (Object link : (List<Object>) JSON.deserializeUntyped(JSON.serialize(links))) {
+			result.add((Map<String, Object>) link);
+		}
+		return result;
+	}
+
+	private static Map<String, Map<String, Object>> byName(List<ToolLink> links) {
+		Map<String, Map<String, Object>> result = new Map<String, Map<String, Object>>();
+		for (Map<String, Object> link : asMaps(links)) {
+			result.put((String) link.get('name'), link);
 		}
 		return result;
 	}
@@ -21,13 +30,13 @@ private class AdminDataToolLinksTest {
 	@IsTest
 	static void anAdministratorGetsBackupSetsAndArchivedRecordsOnDataManager() {
 		System.runAs(TestUsers.admin()) {
-			Map<String, ToolLink> links = byName(new AdminDataToolLinks().toolLinks(ToolLink.DATA_MANAGER));
+			Map<String, Map<String, Object>> links = byName(new AdminDataToolLinks().toolLinks(ToolLink.DATA_MANAGER));
 
-			ToolLink backup = links.get(AdminDataToolLinks.BACKUP);
+			Map<String, Object> backup = links.get(AdminDataToolLinks.BACKUP);
 			Assert.isNotNull(backup, 'Backup Sets: ' + links.keySet());
-			Assert.areEqual(AdminDataToolLinks.ARCHIVE_TAB, backup.tabName);
-			Assert.areEqual(AdminDataToolLinks.BACKUP, backup.panel);
-			Assert.areEqual(BarnHelp.text('Core', 'Core_DataManager_BackupTitle'), backup.label);
+			Assert.areEqual(AdminDataToolLinks.ARCHIVE_TAB, backup.get('tabName'));
+			Assert.areEqual(AdminDataToolLinks.BACKUP, backup.get('panel'));
+			Assert.areEqual(BarnHelp.text('Core', 'Core_DataManager_BackupTitle'), backup.get('label'));
 			Assert.isFalse(links.containsKey(AdminDataToolLinks.ARCHIVE), 'Archive Rules needs Bulk Delete Records');
 			Assert.areEqual(ArchiveViewerService.allowed(), links.containsKey(AdminDataToolLinks.ARCHIVED));
 		}
@@ -37,22 +46,22 @@ private class AdminDataToolLinksTest {
 	static void anArchivistGetsArchiveRules() {
 		User archivist = TestUsers.withPermissionSets(new List<String>{ TestUsers.CORE_ADMIN, 'BarnCRM_Bulk_Delete' });
 		System.runAs(archivist) {
-			Map<String, ToolLink> links = byName(new AdminDataToolLinks().toolLinks(ToolLink.DATA_MANAGER));
+			Map<String, Map<String, Object>> links = byName(new AdminDataToolLinks().toolLinks(ToolLink.DATA_MANAGER));
 			Assert.isTrue(links.containsKey(AdminDataToolLinks.ARCHIVE), 'Archive Rules: ' + links.keySet());
-			Assert.areEqual(AdminDataToolLinks.ARCHIVE, links.get(AdminDataToolLinks.ARCHIVE).panel);
+			Assert.areEqual(AdminDataToolLinks.ARCHIVE, links.get(AdminDataToolLinks.ARCHIVE).get('panel'));
 		}
 	}
 
 	@IsTest
 	static void anAdministratorGetsAutoMergeAndMergeRecordsOnDuplicateMatching() {
 		System.runAs(TestUsers.admin()) {
-			List<ToolLink> links = new AdminDataToolLinks().toolLinks(ToolLink.DUPLICATE_MATCHING);
+			List<Map<String, Object>> links = asMaps(new AdminDataToolLinks().toolLinks(ToolLink.DUPLICATE_MATCHING));
 
 			Assert.areEqual(2, links.size());
-			Assert.areEqual(AdminDataToolLinks.AUTO_MERGE, links[0].name);
-			Assert.areEqual(AdminDataToolLinks.MERGE_RECORDS, links[1].name);
-			Assert.areEqual(AdminDataToolLinks.DUPLICATES_TAB, links[1].tabName);
-			Assert.areEqual(System.Label.Core_GenericMerge_Tab, links[1].label);
+			Assert.areEqual(AdminDataToolLinks.AUTO_MERGE, links[0].get('name'));
+			Assert.areEqual(AdminDataToolLinks.MERGE_RECORDS, links[1].get('name'));
+			Assert.areEqual(AdminDataToolLinks.DUPLICATES_TAB, links[1].get('tabName'));
+			Assert.areEqual(System.Label.Core_GenericMerge_Tab, links[1].get('label'));
 			Assert.isTrue(
 				new AdminDataToolLinks().toolLinks('NoSuchPage').isEmpty(),
 				'Nothing for a page it does not know'
@@ -64,7 +73,7 @@ private class AdminDataToolLinksTest {
 	static void staffGetNoAdministratorTools() {
 		User staff = TestUsers.standardUserWith('AdminToolsStaff', new List<String>{ 'BarnCRM_Find_And_Export' });
 		System.runAs(staff) {
-			Map<String, ToolLink> links = byName(new AdminDataToolLinks().toolLinks(ToolLink.DATA_MANAGER));
+			Map<String, Map<String, Object>> links = byName(new AdminDataToolLinks().toolLinks(ToolLink.DATA_MANAGER));
 			Assert.isFalse(links.containsKey(AdminDataToolLinks.BACKUP), 'Backup Sets is an administrator tool');
 			Assert.isFalse(links.containsKey(AdminDataToolLinks.ARCHIVE), 'Archive Rules too');
 			Assert.isTrue(new AdminDataToolLinks().toolLinks(ToolLink.DUPLICATE_MATCHING).isEmpty(), 'No merge tools');

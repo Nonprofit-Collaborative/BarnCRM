@@ -315,15 +315,13 @@ private class JobNotificationPathsTest {
 			notifications(true);
 			DataJobs.jobErrorsForTest = 1;
 
-			new AutoMergeJob(false, new List<String>(), 'run').finish(null);
 			new SeasonalAddressBatch().finish(null);
 			new HouseholdNamingBatch().finish(null);
 			new DuplicateScanBatch('Contact', new List<String>()).finish(null);
 
-			Assert.areEqual(4, JobNotifier.sent.size(), 'One notification each');
+			Assert.areEqual(3, JobNotifier.sent.size(), 'One notification each');
 			String partStopped = BarnHelp.text('Core', 'Core_DataJobs_PartStopped');
 			List<String> jobNames = new List<String>{
-				System.Label.Core_AutoMerge_RunNotice,
 				System.Label.Core_HealthCheck_JobSeasonalAddresses,
 				System.Label.Core_JobNotice_HouseholdNaming
 			};
@@ -337,7 +335,7 @@ private class JobNotificationPathsTest {
 					BarnHelp.text('Core', 'Core_Duplicates_ScanFinishedWithFailures'),
 					new List<String>{ 'Contact', '0', '1' }
 				),
-				JobNotifier.sent[3].body,
+				JobNotifier.sent[2].body,
 				'The stopped chunk is counted as one not checked'
 			);
 		}

@@ -11,10 +11,13 @@
  * Without sharing, and in system mode: a retry started by the nightly run sends parts owned by
  * whoever ran the set. Listed in the without-sharing register.
  */
+@NamespaceAccessible
 public without sharing class OffPlatformSendBatch implements Database.Batchable<SObject>, Database.AllowsCallouts, Database.Stateful {
 	/** The destination key a set or an archive stores. */
+	@NamespaceAccessible
 	public static final String OFF_PLATFORM = 'offPlatform';
 	/** The default: Files only. */
+	@NamespaceAccessible
 	public static final String FILES = 'files';
 	private static final String LOG_CONTEXT = 'OffPlatformSendBatch';
 
@@ -26,11 +29,24 @@ public without sharing class OffPlatformSendBatch implements Database.Batchable<
 	private List<String> failures = new List<String>();
 
 	/** Whether a destination is installed, and when it is not ready or not there, why. */
+	@NamespaceAccessible
 	public class Status {
 		@AuraEnabled
 		public Boolean available = false;
 		@AuraEnabled
 		public String note;
+
+		/** `available`, for another package: an `@AuraEnabled` field cannot be `@NamespaceAccessible`. */
+		@NamespaceAccessible
+		public Boolean isAvailable() {
+			return available;
+		}
+
+		/** `note`, for another package. */
+		@NamespaceAccessible
+		public String noteText() {
+			return note;
+		}
 	}
 
 	/**
@@ -43,6 +59,7 @@ public without sharing class OffPlatformSendBatch implements Database.Batchable<
 	}
 
 	/** The installed off-platform destination, or null when no module provides one. */
+	@NamespaceAccessible
 	public static OffPlatformDestination destination() {
 		for (Object found : ModuleExtensions.all(OffPlatformDestination.class)) {
 			OffPlatformDestination candidate = (OffPlatformDestination) found;
@@ -54,6 +71,7 @@ public without sharing class OffPlatformSendBatch implements Database.Batchable<
 	}
 
 	/** What the Backup Sets panel and the archive show about the destination. */
+	@NamespaceAccessible
 	public static Status status() {
 		Status result = new Status();
 		try {
@@ -71,6 +89,7 @@ public without sharing class OffPlatformSendBatch implements Database.Batchable<
 	 * Starts sending these parts of this job, whose `finishHandler` is told what was sent;
 	 * returns the async job's Id.
 	 */
+	@NamespaceAccessible
 	public static Id start(Id jobId, List<Id> documentIds, Type finishHandler) {
 		return AsyncStarter.batch(new OffPlatformSendBatch(jobId, documentIds, finishHandler), 1, LOG_CONTEXT);
 	}

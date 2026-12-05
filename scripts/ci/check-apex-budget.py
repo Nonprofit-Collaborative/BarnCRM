@@ -55,15 +55,13 @@ CAPS = {
     # Every number below is the stripped measure (indentation removed at deploy) plus a margin
     # of about 0.1 to 2 percent, set when the package last grew or shrank.
     # Core holds the platform: settings, Error Log, Health Check seams, Automation
-    # Control, Radius Find, engagement score, namespace readiness helpers, the
-    # archive and backup chains, and the extension seams the modules plug into. Optional
-    # pieces (Admin and Data Management, Sample Data) live in their own packages
-    # to keep Core under its 2,000,000 target. A component may call only Apex in its own
-    # package, so Core carries @NamespaceAccessible twins of the calls other packages'
-    # components make into Core. Core also carries the archive, backup and advanced duplicate
-    # tools behind their seams (ExportFinishHandler, ToolLinkProvider, DuplicatePairSource,
-    # NightlyStepProvider), so their classes can ship in a package of their own.
-    "core": 1_943_500,
+    # Control, Radius Find, engagement score, namespace readiness helpers, bulk delete and
+    # Archive by Query, and the extension seams the modules plug into. Optional pieces
+    # (Admin and Data Management, Sample Data) live in their own packages to keep Core under
+    # its 2,000,000 target. A component may call only Apex in its own package, so Core
+    # carries @NamespaceAccessible twins of the calls other packages' components make into
+    # Core.
+    "core": 1_785_200,
     # Rollups: the rollup engine, NPSP customizable rollup import, the large parent throttle,
     # the processor request stamp and the nightly batch (weekly full sweep plus a nightly pass
     # over what changed). Module wiring is Core's catalog data.
@@ -127,13 +125,15 @@ CAPS = {
     # gift mirrors live in the giving package.
     "mirror": 17_000,
     # Admin and Data Management: Org Optimizer (Health Check's runner, checks, controller and
-    # last run, and every section's controllers and services); Advanced Reporting (one query
+    # last run, every section's controllers and services, the archive and backup chains, the
+    # archive viewer and restore, similar-name pairing, Auto-Merge and Merge Records);
+    # Advanced Reporting (one query
     # service allow-listed by describe, user mode, binds only, and the library of saved reports
     # and dashboards as Files); Address Verification (the Smarty and Google lookups, the
     # handler, the job, the setup page controller and Health Check); the Migration Assistant
     # (kits, runs, the staging job) and the NPSP and Nonprofit Cloud household adoption and
     # undo; each area's post-install.
-    "admindata": 271_200,
+    "admindata": 431_100,
     # Sample Data: the loader, its stages, selector and controller, the package host and the
     # post-install.
     "sampledata": 28_200,

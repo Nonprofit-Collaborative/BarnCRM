@@ -41,11 +41,7 @@ public with sharing class FuzzyPairing implements DuplicatePairSource {
 
 	/** The Fuzzy Name Match setting in percent: blank reads as 90, out of range as the end. */
 	public static Integer thresholdPercent() {
-		Decimal configured = SettingsService.coreNumber('Fuzzy_Match_Threshold__c');
-		if (configured == null) {
-			return DEFAULT_THRESHOLD;
-		}
-		return Math.max(MIN_THRESHOLD, Math.min(MAX_THRESHOLD, configured.intValue()));
+		return DataJobs.wholeNumberSetting('Fuzzy_Match_Threshold__c', DEFAULT_THRESHOLD, MIN_THRESHOLD, MAX_THRESHOLD);
 	}
 
 	/**

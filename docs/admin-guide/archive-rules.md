@@ -1,5 +1,7 @@
 # Archive Rules
 
+**Package:** BarnCRM Admin and Data Management (optional)
+
 ## 1. What It Does
 
 An **archive rule** is a saved [Find](find.md) query that moves the records it finds out of
@@ -54,8 +56,7 @@ file per kind of related record). The archive starts only once that backup is sa
 [Archive by Query](archive-by-query.md) is not backed up again: it already saves every record to a
 file in Files before deleting anything.
 
-**Skip backup before archive** (BarnCRM Settings, Import, in the Find, Bulk Update and Bulk Delete
-box; off by default) starts runs without the backup. It is riskier: if a run goes wrong, there is
+**Skip backup before archive** (BarnCRM Settings, Org Optimizer; off by default) starts runs without the backup. It is riskier: if a run goes wrong, there is
 no backup to restore from. Turning it on asks you to confirm. BarnCRM records who turned it on and
 when: the setting shows "Turned on by" that person and the date and time while it is on, the
 **Recent Changes** list on BarnCRM Settings keeps every change to it, and each run started
@@ -63,15 +64,16 @@ without a backup says so, and who turned the setting on, in its log.
 
 ## 2. How to Turn It On
 
-There is nothing to install. You need:
+Archive Rules comes with the optional **BarnCRM Admin and Data Management** package
+([Installing](installing.md)). You need:
 
-- **BarnCRM Admin**, or the **BarnCRM Archive Admin** permission set for someone who is not a
+- **BarnCRM Admin**, or the **Archive Admin** permission set for someone who is not a
   BarnCRM Admin;
 - **BarnCRM Bulk Delete** (Find and Export Records, to save the query, and Bulk Delete Records,
   because a rule deletes records).
 
 The **Big Object** destination also needs the Archived Record object, which only **BarnCRM
-Admin** and **BarnCRM Archive Admin** grant. People with neither cannot see archived records
+Admin** and **Archive Admin** grant. People with neither cannot see archived records
 anywhere. See [Who Can See Archived Records](#who-can-see-archived-records).
 
 Scheduled rules run in the nightly run's **Archive Rules** step (BarnCRM Settings, General,
@@ -166,21 +168,21 @@ can read the archive in. Archived records are not in reports, list views or the 
 
 ### Who Can See Archived Records
 
-Only **BarnCRM Admins**, and people given the **BarnCRM Archive Admin** permission set. Each
+Only **BarnCRM Admins**, and people given the **Archive Admin** permission set. Each
 archived record holds **every field the person who archived it could read**, and anyone who can
 open the panel sees all of those fields, whatever their own field access is. The Archive Rules
 and Archived Records panels say so. Give these only to people who may see every field.
 
 To give someone who is not a BarnCRM Admin access, open the [Access](access.md) page, choose the
-person, and add **BarnCRM Archive Admin** under **Extra Permissions**. With it alone they can look
-archived records up. Add **BarnCRM Bulk Delete** as well for them to run archive rules and
-restore records. BarnCRM Archive Admin grants nothing else of BarnCRM Admin: no settings, no
-Error Log, no other tools.
+person, and add **Archive Admin** under **Extra Permissions**. With it alone they can look
+archived records up on the **Archive and Backup** tab (from the App Launcher). Add **BarnCRM Bulk
+Delete** as well for them to run archive rules and restore records. Archive Admin grants nothing
+else of BarnCRM Admin: no settings, no Error Log, no other tools.
 
 ## 7. Moving Records Back (Restore)
 
-Restore needs the same permissions as running a rule (section 2): BarnCRM Admin or BarnCRM
-Archive Admin, with BarnCRM Bulk Delete.
+Restore needs the same permissions as running a rule (section 2): BarnCRM Admin or Archive
+Admin, with BarnCRM Bulk Delete.
 
 1. In **Archived Records**, show a page of records and tick the ones to move back (up to 50, all
    of one kind, on one page).
@@ -233,7 +235,7 @@ stops unexpectedly, an Error in the Error Log says so, naming no record, and the
 | Data Job | Run Log | For a restore, each old Id with its new Id and the fields left out. |
 | Data Job | Operation | Backup, for the backup before a run; its definition holds the run under `beforeArchive`. |
 | BarnCRM Settings | Archived Record Count | How many rows the archive holds, kept by BarnCRM. |
-| BarnCRM Settings, Import | Skip Backup Before Archive | Start runs without the backup first. Off by default; turning it on is confirmed and recorded. |
+| BarnCRM Settings, Org Optimizer | Skip Backup Before Archive | Start runs without the backup first. Off by default; turning it on is confirmed and recorded. |
 | Archived Record | Object, Archived At, Original Id | The row's key. |
 | Archived Record | Name, Owner Id, Rule Name | What the viewer lists. |
 | Archived Record | Record | The record and its related records as JSON. |

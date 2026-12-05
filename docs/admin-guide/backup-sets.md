@@ -1,5 +1,7 @@
 # Backup Sets
 
+**Package:** BarnCRM Admin and Data Management (optional)
+
 ## 1. What It Does
 
 A **Backup Set** is a saved [Find](find.md) query whose records BarnCRM saves to files, when you
@@ -18,7 +20,8 @@ the records you choose, in your own org.
 
 ## 2. How to Turn It On
 
-There is nothing to turn on. You need two permissions, both in **BarnCRM Admin Console**:
+Backup Sets come with the optional **BarnCRM Admin and Data Management** package
+([Installing](installing.md)). You need two permissions, both in **BarnCRM Admin Console**:
 
 - **Manage BarnCRM Settings**, because the files hold every field of many records and restoring
   them is an import;
@@ -64,7 +67,7 @@ How scheduled runs work:
 - They run as the user who scheduled the nightly jobs, not as the set's owner. That user needs
   **Manage BarnCRM Settings** and **Find and Export Records**; without them nothing runs and the
   Error Log says why. The files are owned by that user, and hold what that user can see.
-- **Backup runs kept** (BarnCRM Settings, Import; default 7, from 1 to 365) is how many runs of
+- **Backup runs kept** (BarnCRM Settings, Org Optimizer; default 7, from 1 to 365) is how many runs of
   each scheduled set keep their files. When a run finishes, the files of that set's older runs
   are deleted from Files and each such run says "Files removed" in its log. A set you only run
   with Run Now keeps every file.
@@ -92,7 +95,7 @@ Without the Connector, **Edit Schedule** has no **Save To** choice and shows a s
 4. Press **Run Now** to try it. **Recent Runs** shows "Sending to backup destination", then "Sent
    to backup destination". Check that the files arrived in your storage.
 5. If you do not want a second copy in Files, turn on **Remove Files copy after sending**
-   (BarnCRM Settings, Import). A run's files are then removed from Files once every part reached
+   (BarnCRM Settings, Org Optimizer). A run's files are then removed from Files once every part reached
    your storage. It is off by default.
 
 How sending works:
@@ -157,9 +160,9 @@ undone like any other.
 | Data Job | File Name, File Id | The first part's title and document; empty once the run's files are removed. |
 | Data Job | Run Log | When it started, what started it, the parts written, and any warning. |
 | BarnCRM Settings, Import | Export row limit | The most records one run saves. Default 50,000. |
-| BarnCRM Settings, Import | Backup Runs Kept | How many runs of each scheduled set keep their files. Default 7. |
-| BarnCRM Settings, Import | Remove Files Copy After Sending | Delete a run's files from Files once every part reached your backup destination. Off by default. |
-| BarnCRM Settings, Import | Skip Backup Before Archive | Archive rule runs start without their backup first ([Archive Rules](archive-rules.md#a-backup-before-every-run)). Off by default. |
+| BarnCRM Settings, Org Optimizer | Backup Runs Kept | How many runs of each scheduled set keep their files. Default 7. |
+| BarnCRM Settings, Org Optimizer | Remove Files Copy After Sending | Delete a run's files from Files once every part reached your backup destination. Off by default. |
+| BarnCRM Settings, Org Optimizer | Skip Backup Before Archive | Archive rule runs start without their backup first ([Archive Rules](archive-rules.md#a-backup-before-every-run)). Off by default. |
 | Saved query | Query document, `backup` key | `destination`: Files and backup destination, when chosen. |
 | BarnCRM Settings, General | Nightly Jobs, Backup Sets | The step that starts scheduled sets at 2:00 AM; on by default. |
 

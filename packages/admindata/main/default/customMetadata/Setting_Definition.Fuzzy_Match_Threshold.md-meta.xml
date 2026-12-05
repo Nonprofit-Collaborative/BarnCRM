@@ -12,7 +12,7 @@
   </values>
   <values>
     <field>Module__c</field>
-    <value xsi:type="xsd:string">Core</value>
+    <value xsi:type="xsd:string">OrgOptimizer</value>
   </values>
   <values>
     <field>Data_Type__c</field>

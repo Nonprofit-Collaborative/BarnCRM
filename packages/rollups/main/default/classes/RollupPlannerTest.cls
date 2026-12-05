@@ -136,7 +136,7 @@ private class RollupPlannerTest {
 	static void formulaAutoNumberAndSystemTargetsAreStillRefused() {
 		System.runAs(TestUsers.adminWith('Rollup_Builder_Admin')) {
 			Assert.isFalse(
-				RollupPlanner.engineCanWrite(Field_Utilization_Snapshot__c.Fill_Rate__c.getDescribe()),
+				RollupPlanner.engineCanWrite(Import_Row__c.Batch_Status__c.getDescribe()),
 				'A formula is calculated by the platform'
 			);
 			Assert.isFalse(
@@ -153,17 +153,17 @@ private class RollupPlannerTest {
 			);
 
 			Rollup_Definition__c formula = new Rollup_Definition__c(
-				Name = 'Fill rate',
-				Source_Object__c = 'Field_Utilization_Snapshot__c',
+				Name = 'Batch status',
+				Source_Object__c = 'Import_Row__c',
 				Relationship_Path__c = 'Id',
 				Aggregate__c = 'MAX',
-				Source_Field__c = 'Fill_Rate__c',
-				Target_Object__c = 'Field_Utilization_Snapshot__c',
-				Target_Field__c = 'Fill_Rate__c',
+				Source_Field__c = 'Batch_Status__c',
+				Target_Object__c = 'Import_Row__c',
+				Target_Field__c = 'Batch_Status__c',
 				Active__c = true
 			);
 			RollupPlanner.Plan formulaPlan = RollupPlanner.plan(
-				Field_Utilization_Snapshot__c.SObjectType,
+				Import_Row__c.SObjectType,
 				new List<Rollup_Definition__c>{ formula }
 			);
 			RollupPlanner.Plan systemPlan = RollupPlanner.plan(

@@ -9,6 +9,7 @@
 @NamespaceAccessible
 public with sharing class DataJobs {
 	/** Who may see and undo every person's jobs: whoever manages BarnCRM Settings. */
+	@NamespaceAccessible
 	public static final String EVERYONE_PERMISSION = 'Manage_BarnCRM_Settings';
 	/** How many refusals a job view lists. */
 	public static final Integer FAILURES_SHOWN = 20;
@@ -198,6 +199,7 @@ public with sharing class DataJobs {
 		return value == null ? fallback : Math.max(lowest, Math.min(value.intValue(), highest));
 	}
 
+	@NamespaceAccessible
 	public static Integer intOf(Decimal value) {
 		return value == null ? 0 : value.intValue();
 	}
@@ -228,6 +230,7 @@ public with sharing class DataJobs {
 	 * cannot read enough rows to tell. A count past the ceiling is returned, so the caller can
 	 * say which limit it passed.
 	 */
+	@NamespaceAccessible
 	public static Integer countWithin(String queryJson, Integer ceiling, Integer margin) {
 		Integer headroom = Limits.getLimitQueryRows() - Limits.getQueryRows() - margin;
 		Integer cap = Math.min(ceiling + 1, headroom);
@@ -280,6 +283,7 @@ public with sharing class DataJobs {
 	 * the job's own error count is the one record of it. `errorsForTest`, when set,
 	 * stands for that count, which a test cannot bring about for real.
 	 */
+	@NamespaceAccessible
 	public static Boolean chunkStopped(Database.BatchableContext context, Integer errorsForTest) {
 		errorsForTest = errorsForTest ?? jobErrorsForTest;
 		if (errorsForTest != null) {
@@ -303,7 +307,19 @@ public with sharing class DataJobs {
 	@TestVisible
 	private static Integer jobErrorsForTest;
 
+	/**
+	 * Sets `jobErrorsForTest` from another package's test, where `@TestVisible` does not reach.
+	 * Does nothing outside a test.
+	 */
+	@NamespaceAccessible
+	public static void useJobErrorsForTest(Integer errors) {
+		if (Test.isRunningTest()) {
+			jobErrorsForTest = errors;
+		}
+	}
+
 	/** The job as a finishing batch reads it: its run log so far and its count. */
+	@NamespaceAccessible
 	public static Import_Batch__c forFinish(Id jobId) {
 		return [
 			SELECT Id, Run_Log__c, Row_Count__c

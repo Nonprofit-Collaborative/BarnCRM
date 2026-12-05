@@ -100,7 +100,7 @@ public with sharing class ArchiveViewerService {
 
 	/**
 	 * Whether the running person may see archived rows: an archive administrator (BarnCRM Admin
-	 * or BarnCRM Archive Admin) with the grant on the big object, which only those two sets give.
+	 * or Archive Admin) with the grant on the big object, which only those two sets give.
 	 */
 	@NamespaceAccessible
 	public static Boolean allowed() {

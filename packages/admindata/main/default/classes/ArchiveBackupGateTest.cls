@@ -39,7 +39,7 @@ private class ArchiveBackupGateTest {
 	}
 
 	private static void makePeople() {
-		DataProtectedFields.targetsOverride = new Map<String, Set<String>>();
+		DataProtectedFields.useTargetsForTest(new Map<String, Set<String>>());
 		insert new List<Contact>{
 			TestDataFactory.person(new Contact(LastName = 'Staff Person', Title = 'Staff')),
 			TestDataFactory.person(new Contact(LastName = 'Archived One', Title = 'Volunteer')),
@@ -187,7 +187,7 @@ private class ArchiveBackupGateTest {
 		User admin = TestUsers.admin();
 		System.runAs(admin) {
 			makePeople();
-			SettingsController.saveSettings(new Map<String, Object>{ ArchiveBackupGate.SKIP_KEY => true });
+			SettingsController.save(new Map<String, Object>{ ArchiveBackupGate.SKIP_KEY => true });
 		}
 		String adminName = [SELECT Name FROM User WHERE Id = :admin.Id WITH SYSTEM_MODE].Name;
 		ArchiveStoreMemory.install();
@@ -210,11 +210,16 @@ private class ArchiveBackupGateTest {
 		String log = job(BigObjectArchiveJob.OPERATION_ARCHIVE).Run_Log__c;
 		System.Assert.isTrue(log.contains(adminName), 'The run log names who turned it on: ' + log);
 		System.runAs(admin) {
+			// Read as JSON, so the test needs no Core model types.
 			String note;
-			for (SettingsController.SectionModel section : SettingsController.getConsoleModel().sections) {
-				for (SettingsController.SettingModel setting : section.settings) {
-					if (setting.key == ArchiveBackupGate.SKIP_KEY) {
-						note = setting.turnedOnNote;
+			Map<String, Object> model = (Map<String, Object>) JSON.deserializeUntyped(
+				JSON.serialize(SettingsController.consoleModel())
+			);
+			for (Object section : (List<Object>) model.get('sections')) {
+				for (Object row : (List<Object>) ((Map<String, Object>) section).get('settings')) {
+					Map<String, Object> setting = (Map<String, Object>) row;
+					if (setting.get('key') == ArchiveBackupGate.SKIP_KEY) {
+						note = (String) setting.get('turnedOnNote');
 					}
 				}
 			}

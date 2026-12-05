@@ -44,7 +44,7 @@ private class ArchiveJobTest {
 	private static final Set<String> CHILD_OBJECTS = new Set<String>{ 'Contact' };
 
 	private static void makePeople(Integer howMany) {
-		DataProtectedFields.targetsOverride = new Map<String, Set<String>>();
+		DataProtectedFields.useTargetsForTest(new Map<String, Set<String>>());
 		BigObjectArchiveJob.childObjectsForTest = CHILD_OBJECTS;
 		List<Contact> people = new List<Contact>{
 			TestDataFactory.person(new Contact(LastName = 'Staff Person', Title = 'Staff'))
@@ -324,7 +324,7 @@ private class ArchiveJobTest {
 			System.Assert.areEqual(2, store.rowsByKey.size(), 'The Copy saved both');
 			Queueable settle = (Queueable) BigObjectArchiveJob.queuedForTest.remove(0);
 			BigObjectArchiveJob.queuedForTest = null;
-			AsyncStarter.busyForTest = true;
+			AsyncStarter.makeBusyForTest(true);
 			try {
 				settle.execute(null);
 				System.Assert.fail('The next link could not be queued');
@@ -398,7 +398,7 @@ private class ArchiveJobTest {
 
 	@IsTest
 	static void aRecordGivenAChildAfterItsCopyIsKeptLiveWhole() {
-		DataProtectedFields.targetsOverride = new Map<String, Set<String>>();
+		DataProtectedFields.useTargetsForTest(new Map<String, Set<String>>());
 		BigObjectArchiveJob.childObjectsForTest = CHILD_OBJECTS;
 		Account org;
 		System.runAs(TestUsers.admin()) {
@@ -452,7 +452,7 @@ private class ArchiveJobTest {
 
 	@IsTest
 	static void aChunkWhoseChildrenAreTooManyIsHalvedAndALoneParentLeftOut() {
-		DataProtectedFields.targetsOverride = new Map<String, Set<String>>();
+		DataProtectedFields.useTargetsForTest(new Map<String, Set<String>>());
 		BigObjectArchiveJob.childObjectsForTest = CHILD_OBJECTS;
 		Map<String, Integer> childrenByName = new Map<String, Integer>{
 			'Kids Org A' => 2,

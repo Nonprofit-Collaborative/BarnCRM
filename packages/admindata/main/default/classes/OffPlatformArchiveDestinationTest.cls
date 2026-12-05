@@ -76,7 +76,7 @@ private class OffPlatformArchiveDestinationTest {
 	@IsTest
 	static void withADestinationAnArchiveByQueryStartsForOffPlatform() {
 		System.runAs(TestUsers.admin()) {
-			DataProtectedFields.targetsOverride = new Map<String, Set<String>>();
+			DataProtectedFields.useTargetsForTest(new Map<String, Set<String>>());
 			insert TestDataFactory.person(new Contact(LastName = 'Archived One', Title = 'Volunteer'));
 		}
 		System.runAs(archivist()) {

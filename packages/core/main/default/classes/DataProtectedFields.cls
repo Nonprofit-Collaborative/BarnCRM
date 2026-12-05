@@ -121,6 +121,17 @@ public with sharing class DataProtectedFields {
 	private static Map<String, Set<String>> targetsOverride;
 
 	/**
+	 * Sets `targetsOverride` from another package's test, where `@TestVisible` does not reach.
+	 * Does nothing outside a test.
+	 */
+	@NamespaceAccessible
+	public static void useTargetsForTest(Map<String, Set<String>> targets) {
+		if (Test.isRunningTest()) {
+			targetsOverride = targets;
+		}
+	}
+
+	/**
 	 * Set only by tests: bookkeeping objects (lower-case local names) to treat as the org's own
 	 * records. Core's only custom object with an External ID is Duplicate_Dismissal__c, so the
 	 * one-object import tests load it as a stand-in for an org's own object.

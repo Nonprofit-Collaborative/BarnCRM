@@ -1232,14 +1232,14 @@ private class SettingsServiceTest {
 			TestDataFactory.putSettings(
 				new Map<String, Object>{
 					'Bulk_Chunk_Size__c' => 5,
-					'Fuzzy_Match_Threshold__c' => 85,
+					'Merge_Journal_Retention_Days__c' => 85,
 					TEXT_KEY => '  ',
 					CHECKBOX_KEY => false
 				}
 			);
 
 			Assert.areEqual(200, SettingsService.number(core, 'Bulk_Chunk_Size__c'), 'Below 10');
-			Assert.areEqual(85, SettingsService.number(core, 'Fuzzy_Match_Threshold__c'), 'Kept');
+			Assert.areEqual(85, SettingsService.number(core, 'Merge_Journal_Retention_Days__c'), 'Kept');
 			Assert.areEqual(
 				'The {LastName} Family',
 				SettingsService.text(core, TEXT_KEY),

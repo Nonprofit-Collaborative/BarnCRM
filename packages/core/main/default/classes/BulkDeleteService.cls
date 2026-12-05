@@ -7,6 +7,7 @@
  * the person's own describe. The job record is the package's own bookkeeping, written in system
  * mode; every record is deleted in the person's own mode, by `BulkDeleteBatch`.
  */
+@NamespaceAccessible
 public with sharing class BulkDeleteService {
 	public static final String OPERATION_DELETE = 'Delete';
 	/** How many records the preview names. */
@@ -26,15 +27,19 @@ public with sharing class BulkDeleteService {
 	public static final String SOURCE_FILE = 'file';
 
 	/** Raised for anything the person can fix; the message is for them. */
+	@NamespaceAccessible
 	public class BulkDeleteException extends Exception {
 	}
 
 	/** A checked bulk delete: the query document, or a file's rows, and its object. */
+	@NamespaceAccessible
 	public class Plan {
 		public String queryJson;
 		/** True when the records are the Matched rows of a delete by file. */
 		public Boolean fromFile = false;
+		@NamespaceAccessible
 		public String objectName;
+		@NamespaceAccessible
 		public Schema.SObjectType objectType;
 		/** The object's name field, when the person may read it; null otherwise. */
 		public String nameField;
@@ -104,6 +109,7 @@ public with sharing class BulkDeleteService {
 		}
 
 		/** A record's name for the preview and the journal, or its Id. */
+		@NamespaceAccessible
 		public String nameOf(SObject record) {
 			Object name = nameField == null ? null : record.get(nameField);
 			return name == null ? String.valueOf(record.Id) : String.valueOf(name);
@@ -119,6 +125,7 @@ public with sharing class BulkDeleteService {
 	}
 
 	/** What a bulk delete would do. */
+	@NamespaceAccessible
 	public class Preview {
 		/** How many records match now: the number the person confirms. */
 		@AuraEnabled
@@ -146,6 +153,7 @@ public with sharing class BulkDeleteService {
 	// -------------------------------------------------------------------------------------
 
 	/** Checks a query document as the running user. */
+	@NamespaceAccessible
 	public static Plan plan(String queryJson) {
 		Schema.DescribeSObjectResult described;
 		try {
@@ -235,6 +243,7 @@ public with sharing class BulkDeleteService {
 	 * platform deletes with them. The count is the number the person confirms; nothing is
 	 * deleted.
 	 */
+	@NamespaceAccessible
 	public static Preview preview(String queryJson) {
 		Plan checked = plan(queryJson);
 		Integer ceiling = runLimit();
@@ -287,6 +296,7 @@ public with sharing class BulkDeleteService {
 	 * True for a sharing, history, feed or change event child, which no one asks about. Archive
 	 * rules leave the same kinds out of an archived record.
 	 */
+	@NamespaceAccessible
 	public static Boolean isSystemChild(String apiName) {
 		for (String suffix : SYSTEM_CHILD_SUFFIXES) {
 			// A custom object's own are Name__Share, Name__History and the like.
@@ -335,6 +345,7 @@ public with sharing class BulkDeleteService {
 	 * when the request cannot read enough rows to tell; a count past the ceiling is returned,
 	 * so the caller can say which limit it passed.
 	 */
+	@NamespaceAccessible
 	public static Integer countWithin(Plan checked, Integer ceiling) {
 		Integer count = DataJobs.countWithin(checked.queryJson, ceiling, COUNT_MARGIN);
 		if (count == null) {
@@ -387,6 +398,7 @@ public with sharing class BulkDeleteService {
 	 * whose finish starts the delete. `emptyConfirmedCount`, the count typed a second time, asks
 	 * for the Recycle Bin to be emptied too; null leaves it.
 	 */
+	@NamespaceAccessible
 	public static Import_Batch__c startArchive(String queryJson, Integer confirmedCount, Integer emptyConfirmedCount) {
 		return startArchive(queryJson, confirmedCount, emptyConfirmedCount, null);
 	}
@@ -395,6 +407,7 @@ public with sharing class BulkDeleteService {
 	 * The same, with where the file goes: `offPlatform` sends it to the backup
 	 * destination and deletes only once every part was sent; anything else is Files only.
 	 */
+	@NamespaceAccessible
 	public static Import_Batch__c startArchive(
 		String queryJson,
 		Integer confirmedCount,
@@ -736,6 +749,7 @@ public with sharing class BulkDeleteService {
 	// -------------------------------------------------------------------------------------
 
 	/** Records read per page of a download: every readable field, so fewer than Find's. */
+	@NamespaceAccessible
 	public static final Integer BACKUP_PAGE_SIZE = 200;
 
 	/** One column of a download: a field the person may read. */
@@ -824,6 +838,7 @@ public with sharing class BulkDeleteService {
 	}
 
 	/** The API names of `backupFields`, in the same order: what an archive or a Backup Set saves. */
+	@NamespaceAccessible
 	public static List<String> backupFieldNames(Schema.SObjectType type) {
 		List<String> names = new List<String>();
 		for (Schema.DescribeFieldResult field : backupFields(type)) {
@@ -972,6 +987,7 @@ public with sharing class BulkDeleteService {
 	}
 
 	/** The run limit from BarnCRM Settings, held between 1 and MAX_RUN_LIMIT. */
+	@NamespaceAccessible
 	public static Integer runLimit() {
 		return DataJobs.wholeNumberSetting('Bulk_Delete_Run_Limit__c', DEFAULT_RUN_LIMIT, 1, MAX_RUN_LIMIT);
 	}

@@ -44,11 +44,14 @@ against your org.
 
 **BarnCRM Admin and Data Management** is optional and needs Core only: the Org Optimizer page
 and every section on it (Data Quality, Field Utilization, Access Explorer and the rest) with
-Health Check, Advanced Reporting, Address Verification, and the Migration Assistant with the
-NPSP and Nonprofit Cloud household tools. It is about 270,000 characters of Apex (comments left
-out), 49 custom labels and no custom objects. Without it there is no Org Optimizer tab, no
-Health Check, no Advanced Reporting, no Address Verification and no Migration Assistant; the
-rest of BarnCRM works as before (see [Org Optimizer](org-optimizer.md#2-where-it-comes-from)).
+Health Check, the Archive and Backup tab (Backup Sets, Archive Rules, Archived Records), the
+Advanced Duplicates tab (similar-name pairing, Auto-Merge, Merge Records), Advanced Reporting,
+Address Verification, and the Migration Assistant with the NPSP and Nonprofit Cloud household
+tools. It is about 430,000 characters of Apex (comments left out), 67 custom labels and two
+custom objects (the saved field use counts and the archive big object). Without it there is
+no Org Optimizer tab, no Health Check, no Archive and Backup tab, no Advanced Duplicates tab,
+no Advanced Reporting, no Address Verification and no Migration Assistant; the rest of BarnCRM
+works as before (see [Org Optimizer](org-optimizer.md#2-where-it-comes-from)).
 
 **BarnCRM Sample Data** is optional and needs Core only: the Sample Data tab and the sample
 records it loads, about 30,000 characters of Apex and no custom labels or objects. Install it

@@ -96,7 +96,7 @@ private class CoreSampleDataTest {
 			]) {
 				QueryCompiler.Compiled compiled = QueryCompiler.compile(saved.Query_JSON__c);
 				Assert.areEqual(saved.Object_Name__c, compiled.objectName, saved.Name + ' compiles in Find');
-				if (BackupSetService.isBackupSet(saved.Query_JSON__c)) {
+				if (SavedQueryMarks.isBackupSet(saved.Query_JSON__c)) {
 					backupSets++;
 				}
 			}

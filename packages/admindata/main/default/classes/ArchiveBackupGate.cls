@@ -24,7 +24,7 @@ public with sharing class ArchiveBackupGate {
 
 	/** Whether Skip Backup Before Archive is on. */
 	public static Boolean skipBackup() {
-		return SettingsService.coreFlag('Skip_Backup_Before_Archive__c');
+		return SettingsService.flag(SettingsService.CORE_SETTINGS_OBJECT, 'Skip_Backup_Before_Archive__c');
 	}
 
 	/**

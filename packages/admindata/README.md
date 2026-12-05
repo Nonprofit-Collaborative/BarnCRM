@@ -24,9 +24,10 @@ and is found as a `Migration_Kit__mdt` row, so any mix of modules works.
 
 ## Org Optimizer
 
-- Objects: none. Its records and settings are Core's: the saved field use counts
-  (`Field_Utilization_Snapshot__c`), the last Health Check result, and the threshold and
-  retention fields of BarnCRM Settings.
+- Objects: `Field_Utilization_Snapshot__c` (the saved field use counts, cleared after Field
+  Utilization Retention Days by `FieldUtilizationCleanup`, a `RecordCleanupExtension`) and
+  `Archived_Record__b` (the archive big object). Its settings are fields of Core's BarnCRM
+  Settings.
 - Apex: `HealthCheckRunner` (every check, in order; Core's `HealthCheckRun` seam),
   `HealthCheckController` and `HealthCheckLastRun`, the checks (`HealthCheckAccessChecks`,
   `HealthCheckHouseholdChecks`, `HealthCheckOrgShapeChecks`, `HealthCheckSettingsChecks`,
@@ -42,6 +43,36 @@ and is found as a `Migration_Kit__mdt` row, so any mix of modules works.
   `Org_Optimizer` (Staff, Read Only, Find and Export, Bulk Update and Bulk Delete holders:
   Health Check to read, and Data Quality for Find and Export Records holders).
 - Tab: `Data_Hygiene` (label Org Optimizer). Labels: the files only this package reads.
+
+### Archive and Backup
+
+Backup Sets (on demand and scheduled), Archive Rules (to Files, the big object or off
+platform) and Archived Records with restore, on the `Archive_And_Backup` tab, opened from Data
+Manager's tiles. Bulk delete, Archive by Query and Find stay in Core; this package calls them.
+
+- Apex: `BackupSetService`, `BackupSetSchedule`, `BackupSetController`, `ArchiveRuleService`,
+  `ArchiveRules`, `BigObjectArchiveJob`, `ArchiveRestoreJob`, `ArchiveBackupGate`, `ArchiveViewerService`, `ArchiveController`,
+  `OffPlatformArchiveDestination` and the nightly steps, record cleanup and erasure extensions
+  they register in the `OrgOptimizer` catalog row.
+- LWC: `archiveAndBackup` (the tab), `backupSets`, `archiveRules`, `archivedRecords`.
+- Custom permission: `Manage_Archive`. Permission set: `Archive_Admin`, an add-on offered on
+  the Access page (an `Access_Add_On__mdt` row) for someone who is not a BarnCRM Admin; the
+  tab is then reached from the App Launcher.
+- Setting Definitions: Backup Runs Kept, Remove Files Copy After Sending, Skip Backup Before
+  Archive (section Org Optimizer).
+
+### Advanced Duplicates
+
+Similar-name pairing in the duplicate scan, Auto-Merge of exact matches and Merge Records (any
+BarnCRM object), on the `Advanced_Duplicates` tab, opened from Duplicate Matching's More
+Duplicate Tools. Duplicate Matching, its review list, the merge rules and the person and
+household merges stay in Core.
+
+- Apex: `FuzzyPairing` (a `DuplicatePairSource`), `AutoMergeService`, `AutoMergeJob`,
+  `AutoMergeController`, `GenericMergeService`, `GenericMergeController`.
+- LWC: `advancedDuplicates` (the tab), `autoMergePanel`, `genericMerge`.
+- Setting Definitions: Fuzzy Name Match, Exact Match For Auto-Merge, Turn On Merge Records
+  (section Duplicate Matching).
 
 ## Advanced Reporting
 
@@ -116,7 +147,7 @@ BarnCRM households in place. In beta.
 The Health Check vocabulary and seams (`HealthCheckService`, `HealthCheckExtension(s)`,
 `HealthCheckFixExtension`, `HealthCheckRun`, `HealthCheckFixes`, `HealthCheckSkew`), so module
 checks compile against Core alone; `BarnInstallCheck.runHealthCheck`, which reports
-`available` false without this package; the record cleanup of saved counts; `OrgLimitReader`
+`available` false without this package; `OrgLimitReader`
 (the admin digest reads limits too); Field History; the Error Log tile; the Home page's Health
 Check tile (`hubHealthCheck`) and the badge it shares with this package's page
 (`healthCheckBadge`); and the Help catalog entries and labels that Core and other modules also

@@ -14,14 +14,11 @@
 const ICONS = Object.freeze({
   // Core
   Address__c: 'custom:custom78',
-  Advanced_Duplicates: 'custom:custom6',
   Affiliation__c: 'custom:custom33',
-  Archive_And_Backup: 'custom:custom12',
   Automation: 'custom:custom32',
   BarnCRM_Home: 'custom:custom1',
   BarnCRM_Settings: 'custom:custom67',
   Bulk_Update: 'custom:custom19',
-  Data_Hygiene: 'custom:custom94',
   Data_Manager: 'custom:custom57',
   Duplicate_Matching: 'custom:custom90',
   Error_Log__c: 'custom:custom53',
@@ -110,14 +107,15 @@ const ICONS = Object.freeze({
   Award_Application__c: 'custom:custom70',
   Award_Program__c: 'custom:custom48',
   Scholarships: 'custom:custom34',
-  // Address Verification
+  // Admin and Data Management
   Address_Verification_Setup: 'custom:custom73',
+  Advanced_Duplicates: 'custom:custom6',
+  Advanced_Reporting: 'custom:custom84',
+  Archive_And_Backup: 'custom:custom12',
+  Data_Hygiene: 'custom:custom94',
+  Migration_Assistant: 'custom:custom98',
   // BarnCRM Connector
   Super_Connector: 'custom:custom76',
-  // Advanced Reporting
-  Advanced_Reporting: 'custom:custom84',
-  // Migration
-  Migration_Assistant: 'custom:custom98',
   // Sample Data
   Sample_Data: 'custom:custom13',
   // Memberships

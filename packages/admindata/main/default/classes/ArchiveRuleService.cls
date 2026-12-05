@@ -4,7 +4,7 @@
  * Rules panel, and run on their schedule by the nightly run's Archive Rules step.
  *
  * Saved queries are read and written as the person. Only people holding Manage BarnCRM Settings
- * or Manage Archive (BarnCRM Archive Admin), with Find and Export Records and Bulk Delete Records,
+ * or Manage Archive (Archive Admin), with Find and Export Records and Bulk Delete Records,
  * may use it. A manual run is the bulk delete
  * preview and typed count; a schedule is turned on with the same typed count once.
  */
@@ -14,7 +14,7 @@ public with sharing class ArchiveRuleService {
 	private static final String CONTEXT = 'ArchiveRuleService';
 	/**
 	 * The custom permissions a person needs to set up and run archive rules; Manage Archive
-	 * (BarnCRM Archive Admin) may stand in for the first.
+	 * (Archive Admin) may stand in for the first.
 	 */
 	private static final List<String> RUN_PERMISSIONS = new List<String>{
 		DataJobs.EVERYONE_PERMISSION,
@@ -87,12 +87,12 @@ public with sharing class ArchiveRuleService {
 		public Integer runLimit;
 	}
 
-	/** The custom permission BarnCRM Archive Admin grants. */
+	/** The custom permission Archive Admin grants. */
 	public static final String ARCHIVE_PERMISSION = 'Manage_Archive';
 
 	/**
 	 * Whether the running user is an archive administrator: a BarnCRM Admin (Manage BarnCRM
-	 * Settings) or a holder of BarnCRM Archive Admin (Manage Archive).
+	 * Settings) or a holder of Archive Admin (Manage Archive).
 	 */
 	public static Boolean archiveAdmin() {
 		return FeatureManagement.checkPermission(DataJobs.EVERYONE_PERMISSION) ||

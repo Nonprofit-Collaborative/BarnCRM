@@ -102,7 +102,7 @@ public with sharing class AutoMergeService {
 
 	/** The Exact Match For Auto-Merge setting; blank or unknown reads as Name and email. */
 	public static String exactRule() {
-		String configured = SettingsService.coreText('Auto_Merge_Exact_Match__c');
+		String configured = SettingsService.text(SettingsService.CORE_SETTINGS_OBJECT, 'Auto_Merge_Exact_Match__c');
 		return EXACT_RULES.contains(configured) ? configured : NAME_AND_EMAIL;
 	}
 

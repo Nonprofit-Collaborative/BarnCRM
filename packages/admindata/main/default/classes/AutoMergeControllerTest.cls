@@ -175,4 +175,29 @@ private class AutoMergeControllerTest {
 			Assert.isTrue(summary.Message__c.contains('2 pairs merged, 1 skipped'), summary.Message__c);
 		}
 	}
+
+	/** A run the platform stopped part way says so, in the bell and in the Error Log. */
+	@IsTest
+	static void aRunThePlatformStoppedPartWaySaysSo() {
+		System.runAs(reviewer()) {
+			SettingsService.setForTest('Job_Notifications__c', true);
+			AutoMergeJob.jobErrorsForTest = 1;
+
+			new AutoMergeJob(false, new List<String>(), 'run').finish(null);
+
+			List<JobNotifier.Notice> sent = JobNotifier.sentNotices();
+			Assert.areEqual(1, sent.size(), 'One notification');
+			Assert.isTrue(sent[0].title.contains(System.Label.Core_AutoMerge_RunNotice), sent[0].title);
+			Error_Log__c summary = [
+				SELECT Message__c
+				FROM Error_Log__c
+				WHERE Context__c = :AutoMergeJob.LOG_CONTEXT
+				WITH SYSTEM_MODE
+				ORDER BY CreatedDate DESC
+				LIMIT 1
+			];
+			String partStopped = BarnHelp.text('Core', 'Core_DataJobs_PartStopped');
+			Assert.isTrue(summary.Message__c.endsWith(partStopped), summary.Message__c);
+		}
+	}
 }

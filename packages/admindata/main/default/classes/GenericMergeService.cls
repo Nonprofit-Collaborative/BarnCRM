@@ -255,7 +255,7 @@ public with sharing class GenericMergeService {
 	// ------------------------------------------------------------------ helpers
 
 	private static Schema.SObjectType requireType(String objectName, Id firstId, Id secondId) {
-		if (!SettingsService.coreFlag('Generic_Merge_Enabled__c')) {
+		if (!SettingsService.flag(SettingsService.CORE_SETTINGS_OBJECT, 'Generic_Merge_Enabled__c')) {
 			throw new DuplicateService.DuplicateException(BarnHelp.text('Core', 'Core_GenericMerge_ErrorOff'));
 		}
 		Schema.SObjectType type = offeredType(objectName);

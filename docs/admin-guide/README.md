@@ -151,12 +151,12 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 | Super Transformer (bulk change without a file or a Find query) | [super-transform.md](super-transform.md) | Core |
 | Bulk delete | [bulk-delete.md](bulk-delete.md) | Core |
 | Archive by Query (save old records to a file in Files, then delete them; optionally empty the Recycle Bin) | [archive-by-query.md](archive-by-query.md) | Core |
-| Backup Sets (saved Find queries saved to files in Files on demand; restore through Load one object) | [backup-sets.md](backup-sets.md) | Core |
-| Archive Rules (saved Find queries that move records to Files or the Archived Record big object, now or on a schedule) | [archive-rules.md](archive-rules.md) | Core |
+| Backup Sets (saved Find queries saved to files in Files on demand; restore through Load one object) | [backup-sets.md](backup-sets.md) | BarnCRM Admin and Data Management |
+| Archive Rules (saved Find queries that move records to Files or the Archived Record big object, now or on a schedule) | [archive-rules.md](archive-rules.md) | BarnCRM Admin and Data Management |
 | Import Files (a zip with a manifest loaded into Files linked to records, with dry run and undo) | [files-import.md](files-import.md) | Core |
 | Org Optimizer (Data Quality, Field Use, Data Dictionary, Health Check, Errors, Storage and Limits, Unused Setup, Access Explorer) | [org-optimizer.md](org-optimizer.md) | BarnCRM Admin and Data Management |
 | Data Quality (the Data Quality section of Org Optimizer) | [data-hygiene.md](data-hygiene.md) | BarnCRM Admin and Data Management |
-| Duplicates (the Duplicate Matching tab: review and matching logic) | [duplicates.md](duplicates.md) | Core |
+| Duplicates (the Duplicate Matching tab: review and matching logic; Auto-Merge, Merge Records and similar names come with BarnCRM Admin and Data Management) | [duplicates.md](duplicates.md) | Core |
 | Field Use | [field-utilization.md](field-utilization.md) | BarnCRM Admin and Data Management |
 | Data Dictionary (the Data Dictionary section of Org Optimizer) | [data-dictionary.md](data-dictionary.md) | BarnCRM Admin and Data Management |
 | Access Explorer, with Compare Two and the Modify All Report (a section of Org Optimizer) | [access-explorer.md](access-explorer.md) | BarnCRM Admin and Data Management |

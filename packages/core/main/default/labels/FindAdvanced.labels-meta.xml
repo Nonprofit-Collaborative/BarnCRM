@@ -92,7 +92,7 @@
         <fullName>Core_Find_Blank</fullName>
         <categories>Find</categories>
         <language>en_US</language>
-        <protected>true</protected>
+        <protected>false</protected>
         <shortDescription>Summary group for records with the field empty.</shortDescription>
         <value>(blank)</value>
     </labels>

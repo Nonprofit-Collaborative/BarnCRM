@@ -8,6 +8,7 @@
  * Everything is queried in user mode. A suggestion names two records, and a person who cannot
  * see one of them is never shown it, let alone offered a merge of it.
  */
+@NamespaceAccessible
 public with sharing class DuplicateSelector {
 	/** The objects duplicates are reviewed for, in the order a scan covers them. */
 	public static final List<String> REVIEWED_OBJECTS = new List<String>{ 'Contact', 'Account' };
@@ -68,6 +69,7 @@ public with sharing class DuplicateSelector {
 	}
 
 	/** One active rule per object among these, for a suggestion whose own rule is unknown. */
+	@NamespaceAccessible
 	public static Map<String, Id> activeRuleIdByObject(Set<String> objectNames) {
 		Map<String, Id> result = new Map<String, Id>();
 		for (DuplicateRule rule : rulesFor(objectNames)) {
@@ -159,6 +161,7 @@ public with sharing class DuplicateSelector {
 	 * The next window of open sets after `last` (the oldest of the window before), in the same
 	 * newest-first order, so a reader can page past sets it cannot use.
 	 */
+	@NamespaceAccessible
 	public static List<DuplicateRecordSet> openSetsAfter(Integer max, DuplicateRecordSet last) {
 		Integer limitRows = max == null || max <= 0 ? 50 : max;
 		List<String> objects = REVIEWED_OBJECTS;
@@ -198,6 +201,7 @@ public with sharing class DuplicateSelector {
 	}
 
 	/** These suggestions, with their records. */
+	@NamespaceAccessible
 	public static List<DuplicateRecordSet> setsByIds(Set<Id> setIds) {
 		if (setIds == null || setIds.isEmpty()) {
 			return new List<DuplicateRecordSet>();
@@ -331,6 +335,7 @@ public with sharing class DuplicateSelector {
 	 * the controller holds as a constant, it reads one status field, and its answer is a yes or
 	 * no that names nobody's job.
 	 */
+	@NamespaceAccessible
 	public static Boolean scanRunning(String className) {
 		return [
 				SELECT COUNT()

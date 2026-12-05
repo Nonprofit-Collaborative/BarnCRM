@@ -30,7 +30,7 @@ private class BackupSetServiceTest {
 	);
 
 	private static Saved_Query__c savedQuery() {
-		DataProtectedFields.targetsOverride = new Map<String, Set<String>>();
+		DataProtectedFields.useTargetsForTest(new Map<String, Set<String>>());
 		List<Contact> people = new List<Contact>();
 		for (Integer index = 0; index < 30; index++) {
 			people.add(TestDataFactory.person(new Contact(LastName = 'Person ' + index, Title = 'Volunteer')));
@@ -91,7 +91,7 @@ private class BackupSetServiceTest {
 		System.runAs(TestUsers.admin()) {
 			Saved_Query__c query = savedQuery();
 			BackupSetController.setBackup(query.Id, true);
-			DataJobs.jobErrorsForTest = 1;
+			DataJobs.useJobErrorsForTest(1);
 
 			Test.startTest();
 			BackupSetController.runNow(query.Id);
@@ -113,7 +113,7 @@ private class BackupSetServiceTest {
 		System.runAs(TestUsers.admin()) {
 			Saved_Query__c query = savedQuery();
 			BackupSetService.setBackup(query.Id, true);
-			FindController.saveQuery(query.Id, 'Volunteers', VOLUNTEERS, false);
+			FindController.saveFor(query.Id, 'Volunteers', VOLUNTEERS, false);
 			Assert.isTrue(
 				BackupSetService.isBackupSet(
 					[SELECT Query_JSON__c FROM Saved_Query__c WHERE Id = :query.Id].Query_JSON__c

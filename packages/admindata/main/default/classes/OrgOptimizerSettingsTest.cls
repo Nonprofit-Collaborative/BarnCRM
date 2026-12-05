@@ -40,7 +40,10 @@ private class OrgOptimizerSettingsTest {
 					'Unused_Login_Days__c',
 					'Unused_Report_Days__c',
 					'Field_Utilization_Retention_Days__c',
-					'Old_Api_Version__c'
+					'Old_Api_Version__c',
+					'Backup_Runs_Kept__c',
+					'Backup_Remove_Sent_Files__c',
+					'Skip_Backup_Before_Archive__c'
 				},
 				shown.get(SettingSections.ORG_OPTIMIZER),
 				'The thresholds are under Org Optimizer'

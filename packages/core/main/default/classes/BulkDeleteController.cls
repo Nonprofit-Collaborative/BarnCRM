@@ -18,6 +18,7 @@ public with sharing class BulkDeleteController {
 		System.Label.Core_UnexpectedError
 	);
 
+	@NamespaceAccessible
 	public static final String PERMISSION = 'Bulk_Delete_Records';
 	private static final Integer RECENT_JOBS = 10;
 	private static final String JOB_FIELDS =

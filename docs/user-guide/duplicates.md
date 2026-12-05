@@ -68,6 +68,7 @@ households this way, never with Salesforce's own account merge. The full steps a
 
 You should see: "The two households are now one." Merged pairs leave the list.
 
+Where the BarnCRM Admin and Data Management package is installed, more tools are offered.
 To merge the obvious duplicates in one go, an admin selects **Auto-Merge** under **More
 Duplicate Tools** on the same tab, which opens it on the **Advanced Duplicates** tab, clicks
 **Preview Exact Matches**, reads the pairs and confirms. A run can be undone for 15 days from

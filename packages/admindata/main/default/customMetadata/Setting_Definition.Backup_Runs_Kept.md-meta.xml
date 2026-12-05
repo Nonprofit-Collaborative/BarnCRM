@@ -8,11 +8,11 @@
   </values>
   <values>
     <field>Section__c</field>
-    <value xsi:type="xsd:string">Import</value>
+    <value xsi:type="xsd:string">Org Optimizer</value>
   </values>
   <values>
     <field>Module__c</field>
-    <value xsi:type="xsd:string">Core</value>
+    <value xsi:type="xsd:string">OrgOptimizer</value>
   </values>
   <values>
     <field>Data_Type__c</field>

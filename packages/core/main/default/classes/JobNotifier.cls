@@ -29,6 +29,7 @@ public with sharing class JobNotifier {
 	@NamespaceAccessible
 	public static final String SECTION_GENERAL = 'General';
 	/** Where the duplicate scan's panel is: the Duplicate Matching page. */
+	@NamespaceAccessible
 	public static final String SECTION_DUPLICATE_MATCHING = SettingSections.DUPLICATE_MATCHING;
 	/** The household naming panel's box on People and Households. */
 	public static final String SECTION_HOUSEHOLD_NAMES = SettingSections.HOUSEHOLD_NAMES;

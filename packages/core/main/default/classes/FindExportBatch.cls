@@ -11,6 +11,7 @@
  * - **Told when it is over.** The finish writes the last part and sends the notification,
  *   opening the first file.
  */
+@NamespaceAccessible
 public with sharing class FindExportBatch implements Database.Batchable<SObject>, Database.Stateful {
 	/** Records per chunk: wide rows, so fewer than a query page. */
 	public static final Integer SCOPE = 500;
@@ -77,6 +78,7 @@ public with sharing class FindExportBatch implements Database.Batchable<SObject>
 	 * A backup with related records: a data job export's file of the records, plus the related
 	 * records of each kind in `childKinds`, read with each chunk in user mode.
 	 */
+	@NamespaceAccessible
 	public static FindExportBatch forArchiveBackup(
 		String queryJson,
 		List<String> fields,
@@ -126,6 +128,7 @@ public with sharing class FindExportBatch implements Database.Batchable<SObject>
 	 * deleting nothing; its finish hands the result to `finishHandler`, an
 	 * `ExportFinishHandler` the job's tool provides.
 	 */
+	@NamespaceAccessible
 	public static FindExportBatch forBackup(
 		String queryJson,
 		List<String> fields,

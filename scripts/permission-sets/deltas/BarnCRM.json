@@ -4,16 +4,12 @@
     "description": ["Part of the BarnCRM Admin role. Give the role, not this set. Settings, custom metadata,", "automation control, Error Log; View All and Modify All on Account and Contact."],
     "add": {
       "classAccesses": {
-        "ArchiveController": {"enabled": "true"},
-        "AutoMergeController": {"enabled": "true"},
-        "BackupSetController": {"enabled": "true"},
         "BulkUpdateController": {"enabled": "true"},
         "CustomMetadataManagerController": {"enabled": "true"},
         "DataManagerController": {"enabled": "true"},
         "DuplicateRulesStarter": {"enabled": "true"},
         "FilesImportController": {"enabled": "true"},
         "FindController": {"enabled": "true"},
-        "GenericMergeController": {"enabled": "true"},
         "ImportController": {"enabled": "true"},
         "ImportNewFieldController": {"enabled": "true"},
         "ImportRowCorrectionController": {"enabled": "true"},
@@ -33,12 +29,6 @@
       },
       "fieldPermissions": {
         "Account.BillingAddress": {"editable": "true", "readable": "true"},
-        "Archived_Record__b.Owner_Id__c": {"editable": "true", "readable": "true"},
-        "Archived_Record__b.Person_Ids__c": {"editable": "true", "readable": "true"},
-        "Archived_Record__b.Record_JSON__c": {"editable": "true", "readable": "true"},
-        "Archived_Record__b.Record_Name__c": {"editable": "true", "readable": "true"},
-        "Archived_Record__b.Rule_Id__c": {"editable": "true", "readable": "true"},
-        "Archived_Record__b.Rule_Name__c": {"editable": "true", "readable": "true"},
         "Account.Phone": {"editable": "true", "readable": "true"},
         "Account.Sample_Data_Key__c": {"editable": "true", "readable": "true"},
         "Account.Sample_Data__c": {"editable": "true", "readable": "true"},
@@ -61,15 +51,6 @@
         "Erasure__c.Erased_Record_Id__c": {"editable": "false", "readable": "true"},
         "Erasure__c.Person_Account__c": {"editable": "false", "readable": "true"},
         "Erasure__c.Request_Reference__c": {"editable": "false", "readable": "true"},
-        "Field_Utilization_Snapshot__c.Field_Label__c": {"editable": "true", "readable": "true"},
-        "Field_Utilization_Snapshot__c.Field_Name__c": {"editable": "true", "readable": "true"},
-        "Field_Utilization_Snapshot__c.Fill_Rate__c": {"editable": "false", "readable": "true"},
-        "Field_Utilization_Snapshot__c.Filled_Count__c": {"editable": "true", "readable": "true"},
-        "Field_Utilization_Snapshot__c.Object_Name__c": {"editable": "true", "readable": "true"},
-        "Field_Utilization_Snapshot__c.Record_Count__c": {"editable": "true", "readable": "true"},
-        "Field_Utilization_Snapshot__c.Record_Type__c": {"editable": "true", "readable": "true"},
-        "Field_Utilization_Snapshot__c.Sampled__c": {"editable": "true", "readable": "true"},
-        "Field_Utilization_Snapshot__c.Taken_At__c": {"editable": "true", "readable": "true"},
         "Import_Journal__c.Entries_JSON__c": {"editable": "false", "readable": "true"},
         "Import_Journal__c.Entry_Count__c": {"editable": "false", "readable": "true"},
         "Import_Journal__c.Phase__c": {"editable": "false", "readable": "true"},
@@ -136,9 +117,7 @@
         "Saved_Transform__c.Object_Name__c": {"editable": "true", "readable": "true"}
       },
       "objectPermissions": {
-        "Archived_Record__b": {"allowCreate": "true", "allowDelete": "false", "allowEdit": "false", "allowRead": "true", "modifyAllRecords": "false", "viewAllRecords": "false"},
         "Erasure__c": {"allowCreate": "false", "allowDelete": "false", "allowEdit": "false", "allowRead": "true", "modifyAllRecords": "false", "viewAllRecords": "false"},
-        "Field_Utilization_Snapshot__c": {"allowCreate": "true", "allowDelete": "true", "allowEdit": "true", "allowRead": "true", "modifyAllRecords": "true", "viewAllRecords": "true"},
         "Import_Journal__c": {"allowCreate": "false", "allowDelete": "false", "allowEdit": "false", "allowRead": "true", "modifyAllRecords": "false", "viewAllRecords": "false"},
         "Import_Template__c": {"allowCreate": "true", "allowDelete": "true", "allowEdit": "true", "allowRead": "true", "modifyAllRecords": "true", "viewAllRecords": "true"},
         "Merge_Journal__c": {"allowCreate": "true", "allowDelete": "true", "allowEdit": "true", "allowRead": "true", "modifyAllRecords": "true", "viewAllRecords": "true"},
@@ -147,8 +126,6 @@
         "Saved_Transform__c": {"allowCreate": "true", "allowDelete": "true", "allowEdit": "true", "allowRead": "true", "modifyAllRecords": "true", "viewAllRecords": "true"}
       },
       "tabSettings": {
-        "Advanced_Duplicates": {"visibility": "Visible"},
-        "Archive_And_Backup": {"visibility": "Visible"},
         "Automation": {"visibility": "Visible"},
         "Merge_Journal__c": {"visibility": "Visible"},
         "Record_Inspector": {"visibility": "Visible"}

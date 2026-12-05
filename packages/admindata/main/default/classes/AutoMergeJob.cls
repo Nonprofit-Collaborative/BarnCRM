@@ -13,6 +13,9 @@ public with sharing class AutoMergeJob implements Database.Batchable<String>, Da
 	@TestVisible
 	private static final Integer MERGE_CHUNK = 10;
 	private static final Integer UNDO_CHUNK = 20;
+	/** Stands for the job's error count in a test, which cannot make the platform stop a chunk. */
+	@TestVisible
+	private static Integer jobErrorsForTest;
 
 	private final Boolean undoing;
 	private final List<String> work;
@@ -92,7 +95,7 @@ public with sharing class AutoMergeJob implements Database.Batchable<String>, Da
 
 	public void finish(Database.BatchableContext context) {
 		// A chunk stopped by a limit is in none of the counts, and no catch saw it.
-		Boolean stopped = DataJobs.chunkStopped(context, null);
+		Boolean stopped = DataJobs.chunkStopped(context, jobErrorsForTest);
 		String summary =
 			String.format(
 				undoing

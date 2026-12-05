@@ -41,7 +41,7 @@ private class BackupSetScheduleTest {
 	}
 
 	private static void people() {
-		DataProtectedFields.targetsOverride = new Map<String, Set<String>>();
+		DataProtectedFields.useTargetsForTest(new Map<String, Set<String>>());
 		List<Contact> people = new List<Contact>();
 		for (Integer index = 0; index < 5; index++) {
 			people.add(TestDataFactory.person(new Contact(LastName = 'Person ' + index, Title = 'Volunteer')));
@@ -58,7 +58,7 @@ private class BackupSetScheduleTest {
 			Assert.areEqual(3, page.sets[0].weekday, 'On Wednesday');
 			Assert.areEqual(BackupSetService.DEFAULT_RUNS_KEPT, page.runsKept, 'The default when the setting is empty');
 
-			FindController.saveQuery(query.Id, 'Volunteers', VOLUNTEERS, false);
+			FindController.saveFor(query.Id, 'Volunteers', VOLUNTEERS, false);
 			String saved = [SELECT Query_JSON__c FROM Saved_Query__c WHERE Id = :query.Id].Query_JSON__c;
 			Assert.areEqual(3, BackupSetService.scheduleOf(saved).get('weekday'), 'Find keeps the schedule');
 
@@ -130,7 +130,7 @@ private class BackupSetScheduleTest {
 			Saved_Query__c notToday = backupSet('Due For The User Only');
 			backupSet('On Demand');
 			// The org's date, never the running user's, decides what is due.
-			OrgDate.todayOverride = Date.today().addDays(2);
+			OrgDate.useTodayForTest(Date.today().addDays(2));
 			BackupSetService.setSchedule(daily.Id, 'weekly', ArchiveRules.weekdayOf(OrgDate.today()), null, null);
 			BackupSetService.setSchedule(notToday.Id, 'weekly', ArchiveRules.weekdayOf(Date.today()), null, null);
 

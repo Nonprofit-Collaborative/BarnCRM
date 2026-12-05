@@ -55,6 +55,7 @@ public with sharing class QueryCompiler {
 	/** A compiled query: SOQL with bind names, its binds, and the rendering to show. */
 	@NamespaceAccessible
 	public class Compiled {
+		@NamespaceAccessible
 		public String soql;
 		public String display;
 		@NamespaceAccessible
@@ -198,6 +199,7 @@ public with sharing class QueryCompiler {
 	 * One page of the Ids the document's filter matches, in Id order, after the last Id already
 	 * read: the document's own columns, order and row count are ignored.
 	 */
+	@NamespaceAccessible
 	public static Compiled compileIdPage(String queryJson, Id afterId, Integer pageSize) {
 		QueryDocument document = parse(queryJson);
 		document.fields = new List<String>{ 'Id' };

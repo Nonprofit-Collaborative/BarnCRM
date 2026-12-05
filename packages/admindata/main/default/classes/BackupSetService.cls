@@ -442,7 +442,7 @@ public with sharing class BackupSetService {
 
 	/** Remove Files Copy After Sending, off by default. */
 	public static Boolean removeSentFiles() {
-		return SettingsService.coreFlag('Backup_Remove_Sent_Files__c');
+		return SettingsService.flag(SettingsService.CORE_SETTINGS_OBJECT, 'Backup_Remove_Sent_Files__c');
 	}
 
 	/** Where a set's runs go: `offPlatform`, or `files` by default. */

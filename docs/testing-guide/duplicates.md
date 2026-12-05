@@ -4,6 +4,8 @@ Scripts for the duplicate scan, the review list, merges, dismissals, match sourc
 
 Before you start: an org from [Before you test](before-you-test.md) on the Person Accounts shape (duplicate review needs a Sales Cloud or Service Cloud license), with Core deployed and sample data loaded unless a script says otherwise. In a [Core-only real-org sandbox](before-you-test.md#core-only-real-org-sandbox) there is no sample data: create the Zztest fixture first and read Garcia as Zztest. A scan reads every contact and household in the org and writes duplicate suggestion records for pairs among real people (it does not change the people); never merge or dismiss a pair that is not a fixture pair. In **BarnCRM Settings**, **General**, the **Duplicate Matching**, **Addresses** and **Org Optimizer and Health Check** features are **On** (Addresses before the sample data loads, so each household has its address record). In Setup, **Duplicate Rules**, the **Standard Contact Duplicate Rule** and **Standard Account Duplicate Rule** are active.
 
+**T-DUP-14, T-DUP-16, T-DUP-17, T-DUP-20 and T-DUP-21 need the BarnCRM Admin and Data Management package**, which holds similar-name pairing, Auto-Merge and Merge Records.
+
 ## T-DUP-01: The Duplicates Section and a Scan
 
 **Purpose:** Confirm the section lists the rules and a scan runs in the background and reports what it did.

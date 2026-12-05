@@ -19,7 +19,7 @@ private class ArchiveViewerTest {
 	}
 
 	/**
-	 * BarnCRM Archive Admin: someone who is not a BarnCRM Admin
+	 * Archive Admin: someone who is not a BarnCRM Admin
 	 * sees archived records only with it, and with BarnCRM Bulk Delete may run rules and restore.
 	 */
 	@IsTest
@@ -31,11 +31,11 @@ private class ArchiveViewerTest {
 		);
 		User keeper = TestUsers.standardUserWith(
 			'Archive Keeper',
-			new List<String>{ 'BarnCRM_Staff', 'BarnCRM_Bulk_Delete', 'BarnCRM_Archive_Admin' }
+			new List<String>{ 'BarnCRM_Staff', 'BarnCRM_Bulk_Delete', 'Archive_Admin' }
 		);
 		User viewer = TestUsers.standardUserWith(
 			'Archive Viewer',
-			new List<String>{ 'BarnCRM_Staff', 'BarnCRM_Archive_Admin' }
+			new List<String>{ 'BarnCRM_Staff', 'Archive_Admin' }
 		);
 		System.runAs(staff) {
 			System.Assert.isFalse(ArchiveViewerService.allowed(), 'Bulk Delete alone does not open the archive');
@@ -106,7 +106,7 @@ private class ArchiveViewerTest {
 	private static ArchiveStoreMemory archiveVolunteers() {
 		Contact staff;
 		System.runAs(TestUsers.admin()) {
-			DataProtectedFields.targetsOverride = new Map<String, Set<String>>();
+			DataProtectedFields.useTargetsForTest(new Map<String, Set<String>>());
 			BigObjectArchiveJob.childObjectsForTest = new Set<String>{ 'Contact' };
 			staff = TestDataFactory.person(new Contact(LastName = 'Staff Person', Title = 'Staff'));
 			insert as system staff;
@@ -141,11 +141,6 @@ private class ArchiveViewerTest {
 			System.Assert.areEqual(2, viewer.archivedCount, 'The count kept by the archive');
 			System.Assert.isTrue(viewer.canRestore, 'An archivist may restore');
 			System.Assert.isTrue(ArchiveController.canViewArchive(), 'The grant');
-			System.Assert.areEqual(
-				NamespaceUtil.stateKey('panel'),
-				DataManagerController.panelStateKey(),
-				'The page state key'
-			);
 
 			ArchiveViewerService.RowPage first = ArchiveController.getArchivedRows('Contact', null, null, null);
 			System.Assert.areEqual(2, first.rows.size(), 'Both rows');

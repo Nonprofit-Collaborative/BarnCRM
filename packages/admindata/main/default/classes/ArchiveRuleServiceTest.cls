@@ -44,7 +44,7 @@ private class ArchiveRuleServiceTest {
 	}
 
 	private static void makePeople(Integer howMany) {
-		DataProtectedFields.targetsOverride = new Map<String, Set<String>>();
+		DataProtectedFields.useTargetsForTest(new Map<String, Set<String>>());
 		BigObjectArchiveJob.childObjectsForTest = new Set<String>{ 'Contact' };
 		List<Contact> people = new List<Contact>{
 			TestDataFactory.person(new Contact(LastName = 'Staff Person', Title = 'Staff'))
@@ -101,8 +101,11 @@ private class ArchiveRuleServiceTest {
 			System.Assert.areEqual(ArchiveRules.WEEKLY, panel.rules[0].rule.frequency, 'Weekly');
 			System.Assert.isNotNull(panel.rules[0].nextRun, 'A next run day');
 
-			BulkDeleteService.Preview preview = ArchiveController.previewRule(query.Id);
-			System.Assert.areEqual(2, preview.count, 'The preview counts');
+			// Read as JSON: the preview's count is Core's `@AuraEnabled` field.
+			Map<String, Object> preview = (Map<String, Object>) JSON.deserializeUntyped(
+				JSON.serialize(ArchiveController.previewRule(query.Id))
+			);
+			System.Assert.areEqual(2, preview.get('count'), 'The preview counts');
 
 			// The run and what follows get their own limits, as a person's later clicks would.
 			Test.startTest();
