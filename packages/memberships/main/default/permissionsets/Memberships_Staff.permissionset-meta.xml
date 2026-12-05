@@ -3,7 +3,7 @@
   <hasActivationRequired>false</hasActivationRequired>
   <label>Memberships Staff</label>
   <description>
-    Adds, renews and updates memberships, and reads levels and benefits. Given to Team Member
+    Adds, renews and updates memberships, and reads levels. Given to Team Member
     and Fundraising Staff.
   </description>
   <applicationVisibilities>
@@ -14,21 +14,6 @@
     <apexClass>MembershipController</apexClass>
     <enabled>true</enabled>
   </classAccesses>
-  <fieldPermissions>
-    <editable>false</editable>
-    <field>Membership_Benefit__c.Description__c</field>
-    <readable>true</readable>
-  </fieldPermissions>
-  <fieldPermissions>
-    <editable>false</editable>
-    <field>Membership_Benefit__c.Quantity__c</field>
-    <readable>true</readable>
-  </fieldPermissions>
-  <fieldPermissions>
-    <editable>false</editable>
-    <field>Membership_Benefit__c.Sort_Order__c</field>
-    <readable>true</readable>
-  </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
     <field>Membership_Level__c.Active__c</field>
@@ -194,15 +179,6 @@
     <field>Membership_Term__c.Status__c</field>
     <readable>true</readable>
   </fieldPermissions>
-  <objectPermissions>
-    <allowCreate>false</allowCreate>
-    <allowDelete>false</allowDelete>
-    <allowEdit>false</allowEdit>
-    <allowRead>true</allowRead>
-    <modifyAllRecords>false</modifyAllRecords>
-    <object>Membership_Benefit__c</object>
-    <viewAllRecords>false</viewAllRecords>
-  </objectPermissions>
   <objectPermissions>
     <allowCreate>false</allowCreate>
     <allowDelete>false</allowDelete>

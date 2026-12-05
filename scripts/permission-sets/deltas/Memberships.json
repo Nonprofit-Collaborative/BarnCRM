@@ -1,7 +1,7 @@
 {
   "Admin": {
     "label": "Memberships Admin",
-    "description": ["Sets up membership levels and benefits, and sees and changes every membership.", "Given to BarnCRM Admin holders."],
+    "description": ["Sets up membership levels, and sees and changes every membership.", "Given to BarnCRM Admin holders."],
     "add": {
       "fieldPermissions": {
         "Membership_Level__c.Sample_Data__c": {"editable": "true", "readable": "true"},
@@ -10,9 +10,6 @@
     },
     "set": {
       "fieldPermissions": {
-        "Membership_Benefit__c.Description__c": {"editable": "true"},
-        "Membership_Benefit__c.Quantity__c": {"editable": "true"},
-        "Membership_Benefit__c.Sort_Order__c": {"editable": "true"},
         "Membership_Level__c.Active__c": {"editable": "true"},
         "Membership_Level__c.Description__c": {"editable": "true"},
         "Membership_Level__c.Dues__c": {"editable": "true"},
@@ -29,7 +26,6 @@
         "Membership_Term__c.Reminded_For__c": {"editable": "true"}
       },
       "objectPermissions": {
-        "Membership_Benefit__c": {"allowCreate": "true", "allowDelete": "true", "allowEdit": "true"},
         "Membership_Level__c": {"allowCreate": "true", "allowDelete": "true", "allowEdit": "true", "modifyAllRecords": "true", "viewAllRecords": "true"},
         "Membership_Term__c": {"allowDelete": "true", "modifyAllRecords": "true", "viewAllRecords": "true"}
       }
@@ -37,7 +33,7 @@
   },
   "Read_Only": {
     "label": "Memberships Read Only",
-    "description": ["Reads memberships, levels and benefits. Given to Read Only."],
+    "description": ["Reads memberships and levels. Given to Read Only."],
     "readOnly": true
   }
 }

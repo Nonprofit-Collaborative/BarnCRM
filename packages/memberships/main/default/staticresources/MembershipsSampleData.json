@@ -72,68 +72,6 @@
       ]
     },
     {
-      "object": "Membership_Benefit__c",
-      "records": [
-        {
-          "Level__c": { "ref": "individual" },
-          "Description__c": "Monthly newsletter",
-          "Sort_Order__c": 1
-        },
-        {
-          "Level__c": { "ref": "individual" },
-          "Description__c": "Member pricing on events",
-          "Sort_Order__c": 2
-        },
-        {
-          "Level__c": { "ref": "family" },
-          "Description__c": "Monthly newsletter",
-          "Sort_Order__c": 1
-        },
-        {
-          "Level__c": { "ref": "family" },
-          "Description__c": "Member pricing on events",
-          "Sort_Order__c": 2
-        },
-        {
-          "Level__c": { "ref": "family" },
-          "Description__c": "Free admission to the harvest festival",
-          "Quantity__c": 4,
-          "Sort_Order__c": 3
-        },
-        {
-          "Level__c": { "ref": "supporter" },
-          "Description__c": "Monthly newsletter",
-          "Sort_Order__c": 1
-        },
-        {
-          "Level__c": { "ref": "supporter" },
-          "Description__c": "Member pricing on events",
-          "Sort_Order__c": 2
-        },
-        {
-          "Level__c": { "ref": "supporter" },
-          "Description__c": "Guest passes to member events",
-          "Quantity__c": 2,
-          "Sort_Order__c": 3
-        },
-        {
-          "Level__c": { "ref": "business" },
-          "Description__c": "Listing in the member directory",
-          "Sort_Order__c": 1
-        },
-        {
-          "Level__c": { "ref": "business" },
-          "Description__c": "Logo on the annual report",
-          "Sort_Order__c": 2
-        },
-        {
-          "Level__c": { "ref": "lifetime" },
-          "Description__c": "Every member benefit, for life",
-          "Sort_Order__c": 1
-        }
-      ]
-    },
-    {
       "object": "Membership_Term__c",
       "records": [
         {

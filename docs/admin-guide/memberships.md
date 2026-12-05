@@ -3,13 +3,12 @@
 ## What It Does
 
 Memberships keeps your members: people, households and organizations who belong to your
-organization for a term, at a level, with benefits. Each **membership** is one term (a year, say)
+organization for a term, at a level. Each **membership** is one term (a year, say)
 at one **level**, with a start and end date and a status. When a member renews, BarnCRM adds the
 next term and marks the old one Renewed, so you keep each year's history and payment.
 
 - **Levels** are what you sell: a type and tier (Individual, Family Gold, Corporate Partner), the
   dues, how many months a term lasts, and how many grace days a member keeps after it ends.
-- **Benefits** are listed on each level (free admission, a newsletter, two guest passes).
 - **Renewals** come from staff, from Fundraising gifts to the level's fund when Fundraising is installed,
   from a recurring gift that keeps a membership going, or from dues paid online through BarnCRM
   Payments.
@@ -64,9 +63,9 @@ BarnCRM gives the Memberships permission sets from the roles on the **Access** p
 
 | Role | Permission set | What they can do |
 |---|---|---|
-| BarnCRM Admin | Memberships Admin | Set up levels and benefits, see and change every membership |
-| Team Member, Fundraising Staff | Memberships Staff | Add, renew and update memberships; read levels and benefits |
-| Read Only | Memberships Read Only | Read memberships, levels and benefits |
+| BarnCRM Admin | Memberships Admin | Set up levels, see and change every membership |
+| Team Member, Fundraising Staff | Memberships Staff | Add, renew and update memberships; read levels |
+| Read Only | Memberships Read Only | Read memberships and levels |
 
 ## Setting Up Levels
 
@@ -82,8 +81,7 @@ BarnCRM gives the Memberships permission sets from the roles on the **Access** p
      (default 30).
    - **Fund ID**: only for renewals from gifts (see below). Leave blank otherwise.
    - **Active**: clear it to stop offering the level. Existing memberships keep it.
-3. Save, then add the level's **Benefits** from its Benefits list: a name, details, a quantity
-   when counted, and a sort order.
+3. Save.
 
 ## Memberships and Their Status
 
@@ -206,7 +204,7 @@ is shown.
 ## Memberships Essentials
 
 If your org runs the community's **Memberships Essentials** app, both can be installed together:
-BarnCRM's objects have different names (Membership Term, Membership Level, Membership Benefit),
+BarnCRM's objects have different names (Membership Term, Membership Level),
 and BarnCRM adds no field to Contact or Account. To move to BarnCRM Memberships, use the
 **Memberships Essentials** kit in the [Migration Assistant](migration-assistant.md): it copies your
 Essentials membership products that have a tier as levels, then your Essentials memberships as
@@ -219,7 +217,7 @@ changed; retire it with the kit's checklist when you are ready.
 
 **BarnCRM Settings**, **Load Sample Data** (see [Sample Data](sample-data.md)) adds a small
 example of Memberships after Core's people are loaded: five levels (Individual, Family,
-Supporter, Business and Lifetime) with their benefits, and fourteen memberships for the sample
+Supporter, Business and Lifetime), and fourteen memberships for the sample
 people, households and organizations. They show a renewal that points back to the term it
 renewed, memberships due for renewal in 10 to 25 days, one in grace, two lapsed, one pending,
 one cancelled, a lifetime membership with no end date, and three members listed in the

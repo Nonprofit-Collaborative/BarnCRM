@@ -4,12 +4,12 @@ Scripts for the optional BarnCRM Memberships module: levels and access, dates fi
 
 Before you start: an org from [Before you test](before-you-test.md), with Core and Memberships deployed and the module turned on in Module Manager. Fundraising (T-MEM-04), Payments in test mode (T-MEM-06) and Portal Builder (T-MEM-07) are needed only for their scripts. To run the morning step at once: **Nightly Jobs**, **Memberships**, **Run Now**.
 
-## T-MEM-01: Levels, Benefits and Access
+## T-MEM-01: Levels and Access
 
-**Purpose:** confirm levels and benefits are set up by admins and read by staff.
+**Purpose:** confirm levels are set up by admins and read by staff.
 **Prerequisites:** an admin, a Team Member and a Read Only user.
-**Steps:** 1. As admin, add a level Family Gold, Dues 120, Term Months 12, Grace Days 30, with two benefits. 2. As Team Member, open it. 3. As Read Only, open the Memberships tab.
-**Expected:** 1. Saved; benefits listed on the level in sort order. 2. Read only; no New on levels. 3. Memberships readable, no New.
+**Steps:** 1. As admin, add a level Family Gold, Dues 120, Term Months 12, Grace Days 30. 2. As Team Member, open it. 3. As Read Only, open the Memberships tab.
+**Expected:** 1. Saved. 2. Read only; no New on levels. 3. Memberships readable, no New.
 
 ## T-MEM-02: Dates Filled on Save
 
@@ -72,7 +72,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core a
 **Purpose:** confirm the Memberships sample data loads for the sample people and takes away only itself.
 **Prerequisites:** an admin; Core's sample data not yet loaded; one level and one membership of your own.
 **Steps:** 1. **BarnCRM Settings**, **Load Sample Data**, wait for it to finish. 2. Open **Memberships**, list the memberships and the levels. 3. Open Harper Garcia's membership. 4. **Remove Sample Data**.
-**Expected:** 1. The Sample Data card shows a **Memberships** count of `14`. 2. Five sample levels with benefits; memberships Current, Grace (one), Lapsed (two), Pending, Cancelled and Renewed, three of them due within a month, and one Lifetime with no end date. 3. A Current Family Member term that points to a Renewed earlier term. 4. Every sample level and membership is gone; your own level and membership stay.
+**Expected:** 1. The Sample Data card shows a **Memberships** count of `14`. 2. Five sample levels; memberships Current, Grace (one), Lapsed (two), Pending, Cancelled and Renewed, three of them due within a month, and one Lifetime with no end date. 3. A Current Family Member term that points to a Renewed earlier term. 4. Every sample level and membership is gone; your own level and membership stay.
 **Cleanup:** None.
 
 ## T-MEM-11: Memberships Home

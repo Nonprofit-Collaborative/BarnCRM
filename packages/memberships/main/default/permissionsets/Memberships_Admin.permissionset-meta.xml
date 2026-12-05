@@ -3,7 +3,7 @@
   <hasActivationRequired>false</hasActivationRequired>
   <label>Memberships Admin</label>
   <description>
-    Sets up membership levels and benefits, and sees and changes every membership.
+    Sets up membership levels, and sees and changes every membership.
     Given to BarnCRM Admin holders.
   </description>
   <applicationVisibilities>
@@ -14,21 +14,6 @@
     <apexClass>MembershipController</apexClass>
     <enabled>true</enabled>
   </classAccesses>
-  <fieldPermissions>
-    <editable>true</editable>
-    <field>Membership_Benefit__c.Description__c</field>
-    <readable>true</readable>
-  </fieldPermissions>
-  <fieldPermissions>
-    <editable>true</editable>
-    <field>Membership_Benefit__c.Quantity__c</field>
-    <readable>true</readable>
-  </fieldPermissions>
-  <fieldPermissions>
-    <editable>true</editable>
-    <field>Membership_Benefit__c.Sort_Order__c</field>
-    <readable>true</readable>
-  </fieldPermissions>
   <fieldPermissions>
     <editable>true</editable>
     <field>Membership_Level__c.Active__c</field>
@@ -204,15 +189,6 @@
     <field>Membership_Term__c.Status__c</field>
     <readable>true</readable>
   </fieldPermissions>
-  <objectPermissions>
-    <allowCreate>true</allowCreate>
-    <allowDelete>true</allowDelete>
-    <allowEdit>true</allowEdit>
-    <allowRead>true</allowRead>
-    <modifyAllRecords>false</modifyAllRecords>
-    <object>Membership_Benefit__c</object>
-    <viewAllRecords>false</viewAllRecords>
-  </objectPermissions>
   <objectPermissions>
     <allowCreate>true</allowCreate>
     <allowDelete>true</allowDelete>

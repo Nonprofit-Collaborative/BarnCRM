@@ -181,7 +181,7 @@ public with sharing class ModuleManagerService {
 			'Award_Requirement__c'
 		},
 		'Territory' => new List<String>{ 'Territory__c', 'Territory_Member__c', 'Territory_Rule__c' },
-		'Memberships' => new List<String>{ 'Membership_Benefit__c', 'Membership_Level__c', 'Membership_Term__c' },
+		'Memberships' => new List<String>{ 'Membership_Level__c', 'Membership_Term__c' },
 		'Projects' => new List<String>{
 			'Project__c',
 			'Project_Assignment__c',
