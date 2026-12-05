@@ -30,7 +30,7 @@ private class ReportingPostInstallTest {
 			);
 
 			Test.startTest();
-			Test.testInstall(new ReportingPostInstall(), null);
+			new ReportingPostInstall().runSetup(UserInfo.getUserId());
 			System.enqueueJob(new ModuleAccessSyncs.Job('Reporting', fresh));
 			System.enqueueJob(new ModuleAccessSyncs.Job('Reporting', alreadyHolding));
 			Test.stopTest();
@@ -42,7 +42,7 @@ private class ReportingPostInstallTest {
 	}
 
 	@IsTest
-	static void anInstallWithNoInstallerStillSyncsTheRolesAndAMissingContextDoesNothing() {
+	static void aSetupWithNoInstallerStillSyncsTheRoles() {
 		System.runAs(TestUsers.admin()) {
 			User reader = TestUsers.standardUser('Reader');
 			insert as system new PermissionSetAssignment(
@@ -51,7 +51,6 @@ private class ReportingPostInstallTest {
 			);
 
 			Test.startTest();
-			new ReportingPostInstall().onInstall(null);
 			new ReportingPostInstall().runSetup(null);
 			Test.stopTest();
 

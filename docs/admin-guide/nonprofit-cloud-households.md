@@ -1,7 +1,7 @@
 # Households You Already Have in Nonprofit Cloud
 
 **Feature:** Nonprofit Cloud household guards; Household Model and conversion
-**Package:** Core (guards, Household Model); BarnCRM Migration (the conversion section and its undo); Mirror (the conversion's source, its Migration Assistant kit and the drift report)
+**Package:** Core (guards, Household Model); BarnCRM Admin and Data Management (the conversion section and its undo); Mirror (the conversion's source, its Migration Assistant kit and the drift report)
 
 This page applies only to an org with Salesforce Nonprofit Cloud. In any other org, BarnCRM
 shows nothing described here.
@@ -58,10 +58,10 @@ group disagree, so you can settle each one. It changes nothing for you.
 
 There is nothing to turn on. The guards and the Household Model field work in every org. The
 **Convert Nonprofit Cloud Households** section appears under **Households** on the **Migration
-Assistant** tab when the optional BarnCRM Migration package and BarnCRM Mirror are installed and
+Assistant** tab when the optional BarnCRM Admin and Data Management package and BarnCRM Mirror are installed and
 your org has Nonprofit Cloud's household objects, or when households were converted before (so
 an undo is never hidden). It is also the step of the **NPC Households** kit (see
-[Migration Assistant](migration-assistant.md)). Keep BarnCRM Migration installed for as long as
+[Migration Assistant](migration-assistant.md)). Keep BarnCRM Admin and Data Management installed for as long as
 you may want to undo a conversion.
 
 Before you convert:
@@ -106,7 +106,7 @@ a Nonprofit Cloud household: naming, greetings, addresses and memberships work a
 Maria has installed BarnCRM into an org that has been running Nonprofit Cloud for two years.
 Her colleagues have grouped 1,240 families there.
 
-1. Maria installs BarnCRM Migration, opens the **BarnCRM Admin Console** app and clicks the
+1. Maria installs BarnCRM Admin and Data Management, opens the **BarnCRM Admin Console** app and clicks the
    **Migration Assistant** tab. Household membership is already set to membership records.
 2. Two families should stay in Nonprofit Cloud for now. She opens each account and sets
    **Household Model** to **Nonprofit Cloud**.

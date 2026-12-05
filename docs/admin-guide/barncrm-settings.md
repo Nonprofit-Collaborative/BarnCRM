@@ -318,7 +318,7 @@ section's name.
 ### Health and Error Log
 
 Health Check and the Errors list each have one home, Org Optimizer, from the optional BarnCRM
-Org Optimizer package. While it is installed, the **Health** section holds an
+Admin and Data Management package. While it is installed, the **Health** section holds an
 **Open Health Check** button that opens Org Optimizer on its **Health Check** section, with
 the last run and a way to run it again, and the **Error Log** section starts with an **Open
 the Error Log** button that opens Org Optimizer on its **Errors** section; the rest of the

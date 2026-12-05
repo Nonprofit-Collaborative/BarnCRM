@@ -1,7 +1,7 @@
 # Migration Assistant
 
-**Package:** BarnCRM Migration (optional; the Assistant, its tab and the household tools); kits
-ship in the module that receives their records.
+**Package:** BarnCRM Admin and Data Management (optional; the Assistant, its tab and the
+household tools); kits ship in the module that receives their records.
 
 ## What It Does
 
@@ -62,10 +62,9 @@ file.
 
 ## How to Turn It On
 
-Install the **BarnCRM Migration** package (see [Installing](installing.md)). It is optional:
-install it when you have something to move, and uninstall it when you are done (see
-[When You Are Done](#when-you-are-done)). Its post-install gives the **Migration Admin**
-permission set to everyone who holds the BarnCRM Admin role. You need **Manage BarnCRM
+Install the **BarnCRM Admin and Data Management** package (see [Installing](installing.md)).
+It is optional. Its post-install gives the **Migration Admin** permission set to everyone who
+holds the BarnCRM Admin role. You need **Manage BarnCRM
 Settings**, and for a step that loads records also the permission to import (the **BarnCRM
 Admin** role has both).
 
@@ -80,8 +79,8 @@ You can also start from **BarnCRM Settings**, **Integrations**: a detected app w
 
 If a kit you expect is not listed, either the app is not detected in your org (on Integrations
 the listing says **Not installed**, or is not shown at all), the module that ships the kit is
-not installed, or you do not have Manage BarnCRM Settings. Without the BarnCRM Migration
-package, Integrations shows no **Start Migration** button at all.
+not installed, or you do not have Manage BarnCRM Settings. Without the BarnCRM Admin and Data
+Management package, Integrations shows no **Start Migration** button at all.
 
 ## Running a Kit
 
@@ -156,10 +155,11 @@ earlier run can still be undone.
 
 ## When You Are Done
 
-When every migration is done and you no longer need to undo a step or an adoption, uninstall
-**BarnCRM Migration** from Setup, **Installed Packages**. The records it moved stay. Its tab,
-the kits' runs, Start Migration on Integrations and every undo go with it. You can install it
-again later to run another kit.
+When every migration is done, work through each kit's retire checklist. The records the kits
+moved are ordinary BarnCRM records. Keep the package installed while you might still undo a
+step or an adoption: uninstalling **BarnCRM Admin and Data Management** takes the Migration
+Assistant tab, the kits' runs, Start Migration on Integrations and every undo with it, along
+with the package's other tools (Org Optimizer, Advanced Reporting and Address Verification).
 
 ## The Rollup Kits
 
@@ -177,7 +177,8 @@ Customizable Rollups.
 ## For Contributors: Adding a Kit
 
 A kit is data plus, only when needed, one small class. It needs no change to Core or to the
-Migration package, and the module that ships it does not depend on the Migration package.
+Admin and Data Management package, and the module that ships it does not depend on that
+package.
 
 1. Add a **Migration Kit** custom metadata record (`Migration_Kit__mdt`) to the module that owns
    the destination records (Mirror when the source is a standard object such as Opportunity):

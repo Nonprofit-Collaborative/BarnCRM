@@ -1,6 +1,6 @@
 # Org Optimizer
 
-**Package:** BarnCRM Org Optimizer (optional, both editions)
+**Package:** BarnCRM Admin and Data Management (optional, both editions)
 
 ## 1. What It Does
 
@@ -64,8 +64,8 @@ only.
 
 ## 2. Where It Comes From
 
-Org Optimizer and Health Check are the optional **BarnCRM Org Optimizer** package, offered in
-both editions and needing Core only (see [Installing](installing.md) and
+Org Optimizer and Health Check are part of the optional **BarnCRM Admin and Data Management**
+package, offered in both editions and needing Core only (see [Installing](installing.md) and
 [Module Manager](module-manager.md)). Installing it turns them on; there is no separate switch.
 Without it there is no **Org Optimizer** tab, Data Manager has no **Org Optimizer** card, and
 **BarnCRM Settings** shows no **Open Health Check** or **Open the Error Log** link. Everything

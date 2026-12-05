@@ -1,5 +1,6 @@
 /**
- * What the BarnCRM Address Verification module does at install and at every upgrade. Safe to run twice; a failure is logged, never raised:
+ * What the Address Verification area does at install and at every upgrade, run by the package's
+ * install handler (`OrgOptimizerPostInstall`) and by Finish Setup. Safe to run twice; a failure is logged, never raised:
  * the installer gets Address Verification Admin, then BarnCRM Admin holders do
  * (`ModuleAccessSyncs`), both queued because an assignment is a setup object write.
  *
@@ -7,14 +8,8 @@
  * Credential in Setup and Check Connection succeeds on Address Verification Setup.
  */
 @NamespaceAccessible
-public with sharing class AddressVerificationPostInstall implements InstallHandler, ModuleSetup {
+public with sharing class AddressVerificationPostInstall implements ModuleSetup {
 	private static final String SWITCH_CONTEXT = 'AddressVerificationPostInstall.ensureAutomationSwitches';
-
-	public void onInstall(InstallContext context) {
-		if (context != null) {
-			runSetup(context.installerId());
-		}
-	}
 
 	/** Built by name from Core (`ModuleSetups`) for Finish Setup, so it needs a public constructor. */
 	@NamespaceAccessible

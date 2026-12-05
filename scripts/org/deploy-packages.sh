@@ -992,21 +992,15 @@ if [[ "$CORE_ONLY" -eq 0 ]]; then
   MODULES+=(memberships)
   # Project Management depends on Core only (project management module).
   MODULES+=(projects)
-  # Address Verification depends on Core only.
-  MODULES+=(addressverification)
-  # Advanced Reporting depends on Core only; module objects are read by name.
-  MODULES+=(reporting)
   # BarnCRM Connector depends on Core only.
   MODULES+=(connector)
   # Mirror depends on Core only; the gift mirrors are
   # Fundraising's (the giving package, deployed above).
   MODULES+=(mirror)
-  # Migration depends on Core only; kits ship in the packages that own their records and are
-  # found by name.
-  MODULES+=(migration)
-  # Org Optimizer (with Health Check) and Sample Data depend on Core only; Core finds each by
-  # the class its catalog row names.
-  MODULES+=(orgoptimizer sampledata)
+  # Admin and Data Management (Org Optimizer, Advanced Reporting, Address Verification and the
+  # Migration Assistant) and Sample Data depend on Core only; Core finds each area by the
+  # class its catalog row names, and module objects and kits are read by name.
+  MODULES+=(admindata sampledata)
   RECORD_PACKAGES+=("${MODULES[@]}")
   # MODULE APPS ON A CAPPED ORG (module apps). A scratch or Developer Edition org refuses
   # a custom app past about 10 (barn-sales and oi-test, 2026-11-07). On such an org the modules
@@ -1092,7 +1086,7 @@ if [[ "$CORE_ONLY" -eq 0 ]]; then
   # metadata-format package; the repository's app files are never changed. --all writes every
   # host app deployed here, so each holds exactly its own tabs plus the modules deployed here,
   # and a module left out has its tabs taken out.
-  deployed_modules=(rollups giving mirror programs logicmodels funders forms events portal corporatehub payments scholarships memberships projects addressverification reporting connector migration orgoptimizer sampledata)
+  deployed_modules=(rollups giving mirror programs logicmodels funders forms events portal corporatehub payments scholarships memberships projects connector admindata sampledata)
   volunteers_has_metadata && deployed_modules+=(volunteers)
   APP_TABS_DIR="$(mktemp -d)"
   python3 scripts/org/module-app-tabs.py --all "$APP_TABS_DIR" "${deployed_modules[@]}" || exit 1

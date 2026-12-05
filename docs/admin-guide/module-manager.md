@@ -37,9 +37,11 @@ Core and the 14 modules both editions offer: BarnCRM Rollup Builder,
 BarnCRM Event Management, BarnCRM Forms, BarnCRM Portal Builder, BarnCRM Address Verification,
 BarnCRM Payments, BarnCRM Corporate Hub, BarnCRM Memberships,
 BarnCRM Mirror, BarnCRM Project Management, BarnCRM Advanced Reporting,
-BarnCRM Migration (the Migration Assistant, to install while migrating and uninstall after),
+BarnCRM Migration (the Migration Assistant),
 BarnCRM Org Optimizer (Org Optimizer and Health Check) and BarnCRM Sample Data (for sandboxes and
-demo orgs). The Nonprofit Edition lists all 21: those 15 plus BarnCRM Fundraising, BarnCRM Volunteers,
+demo orgs). BarnCRM Org Optimizer, BarnCRM Advanced Reporting, BarnCRM Address Verification and
+BarnCRM Migration are listed one by one but come in one package, BarnCRM Admin and Data
+Management, so installing one installs all four. The Nonprofit Edition lists all 21: those 15 plus BarnCRM Fundraising, BarnCRM Volunteers,
 BarnCRM Programs, BarnCRM Logic Models, BarnCRM Grants and BarnCRM Scholarships and Outbound
 Grants. A module that is installed is always listed, whatever the edition. See
 [Editions](editions.md).

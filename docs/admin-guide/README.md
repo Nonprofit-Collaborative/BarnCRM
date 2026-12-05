@@ -106,7 +106,7 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 | Editions | [editions.md](editions.md) | Core |
 | Module Manager | [module-manager.md](module-manager.md) | Core |
 | Integrations page, detected apps and migration links | [integrations.md](integrations.md) | Core |
-| Migration Assistant: the optional Migration package and its tab, kits from another app in the same org, ordered steps, verification, undo, retire checklist, uninstalling when done; adding a kit | [migration-assistant.md](migration-assistant.md) | BarnCRM Migration, kits in modules |
+| Migration Assistant: its tab, kits from another app in the same org, ordered steps, verification, undo, retire checklist, when you are done; adding a kit | [migration-assistant.md](migration-assistant.md) | BarnCRM Admin and Data Management, kits in modules |
 | BarnCRM Settings console | [barncrm-settings.md](barncrm-settings.md) | Core |
 | Custom metadata (CMDT Manager) | [custom-metadata.md](custom-metadata.md) | Core |
 | Access | [access.md](access.md) | Core (the Fundraising Staff role comes with Fundraising) |
@@ -126,8 +126,8 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 | Household names and greetings | [household-naming.md](household-naming.md) | Core |
 | Household merge and split | [household-merge-split.md](household-merge-split.md) | Core |
 | Coexistence mode | [coexistence-mode.md](coexistence-mode.md) | Core |
-| Nonprofit Cloud households, Household Model and conversion | [nonprofit-cloud-households.md](nonprofit-cloud-households.md) | Core (guards, Household Model), BarnCRM Migration (the conversion section) and Mirror (conversion source, kit, drift report), only in an org with Nonprofit Cloud |
-| Adopt NPSP households | [npsp-households.md](npsp-households.md) | BarnCRM Migration (Core detects NPSP), only in an org with NPSP |
+| Nonprofit Cloud households, Household Model and conversion | [nonprofit-cloud-households.md](nonprofit-cloud-households.md) | Core (guards, Household Model), BarnCRM Admin and Data Management (the conversion section) and Mirror (conversion source, kit, drift report), only in an org with Nonprofit Cloud |
+| Adopt NPSP households | [npsp-households.md](npsp-households.md) | BarnCRM Admin and Data Management (Core detects NPSP), only in an org with NPSP |
 | Relationships | [relationships.md](relationships.md) | Core |
 | Affiliations | [affiliations.md](affiliations.md) | Core |
 | Addresses and seasonal addresses | [addresses.md](addresses.md) | Core |
@@ -154,16 +154,16 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 | Backup Sets (saved Find queries saved to files in Files on demand; restore through Load one object) | [backup-sets.md](backup-sets.md) | Core |
 | Archive Rules (saved Find queries that move records to Files or the Archived Record big object, now or on a schedule) | [archive-rules.md](archive-rules.md) | Core |
 | Import Files (a zip with a manifest loaded into Files linked to records, with dry run and undo) | [files-import.md](files-import.md) | Core |
-| Org Optimizer (Data Quality, Field Use, Data Dictionary, Health Check, Errors, Storage and Limits, Unused Setup, Access Explorer) | [org-optimizer.md](org-optimizer.md) | BarnCRM Org Optimizer |
-| Data Quality (the Data Quality section of Org Optimizer) | [data-hygiene.md](data-hygiene.md) | BarnCRM Org Optimizer |
+| Org Optimizer (Data Quality, Field Use, Data Dictionary, Health Check, Errors, Storage and Limits, Unused Setup, Access Explorer) | [org-optimizer.md](org-optimizer.md) | BarnCRM Admin and Data Management |
+| Data Quality (the Data Quality section of Org Optimizer) | [data-hygiene.md](data-hygiene.md) | BarnCRM Admin and Data Management |
 | Duplicates (the Duplicate Matching tab: review and matching logic) | [duplicates.md](duplicates.md) | Core |
-| Field Use | [field-utilization.md](field-utilization.md) | BarnCRM Org Optimizer |
-| Data Dictionary (the Data Dictionary section of Org Optimizer) | [data-dictionary.md](data-dictionary.md) | BarnCRM Org Optimizer |
-| Access Explorer, with Compare Two and the Modify All Report (a section of Org Optimizer) | [access-explorer.md](access-explorer.md) | BarnCRM Org Optimizer |
+| Field Use | [field-utilization.md](field-utilization.md) | BarnCRM Admin and Data Management |
+| Data Dictionary (the Data Dictionary section of Org Optimizer) | [data-dictionary.md](data-dictionary.md) | BarnCRM Admin and Data Management |
+| Access Explorer, with Compare Two and the Modify All Report (a section of Org Optimizer) | [access-explorer.md](access-explorer.md) | BarnCRM Admin and Data Management |
 | Record Inspector (every readable field of one record, on a page of its own opened from record pages) | [record-inspector.md](record-inspector.md) | Core |
 | Where Used and Retire a Field (which BarnCRM setup uses a field or object; from the Data Dictionary, Field Use and the Record Inspector) | [where-used.md](where-used.md) | Core |
 | Field History (changes to chosen fields of BarnCRM's own objects, beyond 20 fields, with restore) | [field-history.md](field-history.md) | Core |
-| AI-Readiness Export (the AI-Readiness Export section of Org Optimizer) | [ai-readiness-export.md](ai-readiness-export.md) | BarnCRM Org Optimizer |
+| AI-Readiness Export (the AI-Readiness Export section of Org Optimizer) | [ai-readiness-export.md](ai-readiness-export.md) | BarnCRM Admin and Data Management |
 
 ### Automation, Totals and Health
 
@@ -173,7 +173,7 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 | Your own version of an automation | [flow-templates.md](flow-templates.md) | Core |
 | Rollups | [rollups.md](rollups.md) | BarnCRM Rollup Builder |
 | Error Log and error digest | [error-log.md](error-log.md) | Core |
-| Health Check | [health-check.md](health-check.md) | BarnCRM Org Optimizer, with findings from Core, Fundraising, Mirror, Rollup Builder and Volunteers |
+| Health Check | [health-check.md](health-check.md) | BarnCRM Admin and Data Management, with findings from Core, Fundraising, Mirror, Rollup Builder and Volunteers |
 | Job notifications | [job-notifications.md](job-notifications.md) | Core |
 | Nightly jobs | [nightly-jobs.md](nightly-jobs.md) | Core, with jobs from every module |
 | Using BarnCRM actions with your own AI assistant | [using-barncrm-actions-with-ai.md](using-barncrm-actions-with-ai.md) | Core, Fundraising |
@@ -254,7 +254,7 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 | Link outcomes to grant deliverables: the Logic Model Outcomes card on a requirement | [funders.md](funders.md#outcomes-a-requirement-reports-on) | BarnCRM Grants |
 | Funder report merge template: Funder Report Templates | [funders.md](funders.md#funder-report-templates) | BarnCRM Grants |
 | Board dashboard: the Grants Home tab | [funders.md](funders.md#the-grants-home-tab) | BarnCRM Grants |
-| Address Verification: the org's own Smarty or Google key, checks on save and nightly, corrections, the nightly limit, Health Check | [address-verification.md](address-verification.md) | BarnCRM Address Verification |
+| Address Verification: the org's own Smarty or Google key, checks on save and nightly, corrections, the nightly limit, Health Check | [address-verification.md](address-verification.md) | BarnCRM Admin and Data Management |
 
 ### Forms
 
@@ -286,7 +286,7 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 
 | Feature | Page | Package |
 |---|---|---|
-| Advanced Reporting (beta): install, access, where reports and dashboards are kept and how sharing works, large data volumes, the dashboard templates, how it relates to Salesforce reports, Analytics, troubleshooting | [advanced-reporting.md](advanced-reporting.md) | BarnCRM Advanced Reporting |
+| Advanced Reporting (beta): install, access, where reports and dashboards are kept and how sharing works, large data volumes, the dashboard templates, how it relates to Salesforce reports, Analytics, troubleshooting | [advanced-reporting.md](advanced-reporting.md) | BarnCRM Admin and Data Management |
 
 ### BarnCRM Connector
 

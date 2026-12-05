@@ -106,7 +106,7 @@ mode.
 
 **Expecting NPSP coexistence to take over your NPSP households.** Choosing the mode does not.
 Adopting them is its own step, with a preview and an undo: **Adopt NPSP Households** on the
-**Migration Assistant** tab of the optional BarnCRM Migration package ([Adopting Your NPSP
+**Migration Assistant** tab of the optional BarnCRM Admin and Data Management package ([Adopting Your NPSP
 Households](npsp-households.md)). Switching between NPSP
 coexistence and Standalone changes nothing about households either way.
 

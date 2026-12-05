@@ -129,16 +129,6 @@
       "dependencies": [{ "package": "BarnCRM Core", "versionNumber": "1.21.0.LATEST" }]
     },
     {
-      "path": "packages/reporting",
-      "default": false,
-      "package": "BarnCRM Advanced Reporting",
-      "versionName": "v1.21",
-      "versionNumber": "1.21.0.NEXT",
-      "definitionFile": "config/scratch-defs/sales-cloud.json",
-      "postInstallScript": "ReportingPostInstall",
-      "dependencies": [{ "package": "BarnCRM Core", "versionNumber": "1.21.0.LATEST" }]
-    },
-    {
       "path": "packages/scholarships",
       "default": false,
       "package": "BarnCRM Scholarships and Outbound Grants",
@@ -169,16 +159,6 @@
       "dependencies": [{ "package": "BarnCRM Core", "versionNumber": "1.21.0.LATEST" }]
     },
     {
-      "path": "packages/addressverification",
-      "default": false,
-      "package": "BarnCRM Address Verification",
-      "versionName": "v1.21",
-      "versionNumber": "1.21.0.NEXT",
-      "definitionFile": "config/scratch-defs/sales-cloud.json",
-      "postInstallScript": "AddressVerificationPostInstall",
-      "dependencies": [{ "package": "BarnCRM Core", "versionNumber": "1.21.0.LATEST" }]
-    },
-    {
       "path": "packages/connector",
       "default": false,
       "package": "BarnCRM Connector",
@@ -199,19 +179,9 @@
       "dependencies": [{ "package": "BarnCRM Core", "versionNumber": "1.21.0.LATEST" }]
     },
     {
-      "path": "packages/migration",
+      "path": "packages/admindata",
       "default": false,
-      "package": "BarnCRM Migration",
-      "versionName": "v1.21",
-      "versionNumber": "1.21.0.NEXT",
-      "definitionFile": "config/scratch-defs/sales-cloud.json",
-      "postInstallScript": "MigrationPostInstall",
-      "dependencies": [{ "package": "BarnCRM Core", "versionNumber": "1.21.0.LATEST" }]
-    },
-    {
-      "path": "packages/orgoptimizer",
-      "default": false,
-      "package": "BarnCRM Org Optimizer",
+      "package": "BarnCRM Admin and Data Management",
       "versionName": "v1.21",
       "versionNumber": "1.21.0.NEXT",
       "definitionFile": "config/scratch-defs/sales-cloud.json",

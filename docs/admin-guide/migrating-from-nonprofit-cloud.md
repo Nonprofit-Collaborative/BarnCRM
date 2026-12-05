@@ -198,7 +198,7 @@ funds, appeals, commitments, soft credits and tributes.
 
 ### The Nonprofit Cloud Relationships and Affiliations Kit
 
-Every kit below needs the optional BarnCRM Migration package, which runs it (see
+Every kit below needs the optional BarnCRM Admin and Data Management package, which runs it (see
 [Migration Assistant](migration-assistant.md#how-to-turn-it-on)); each kit is also listed, with
 **Start**, on its **Migration Assistant** tab.
 

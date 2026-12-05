@@ -63,7 +63,7 @@ is the answer to that question. You start in **BarnCRM Console**.
 | People, households, organizations | **BarnCRM Console** |
 | Find, Import and Super Transformer | The **Data Manager** tab, in BarnCRM Console or BarnCRM Admin Console |
 | Setup checklist, What's new | The **Home** tab of **BarnCRM Console** |
-| Health Check | The **Org Optimizer** tab, with the optional BarnCRM Org Optimizer package |
+| Health Check | The **Org Optimizer** tab, with the optional BarnCRM Admin and Data Management package |
 | BarnCRM Settings, Access, Module Manager, Features | **BarnCRM Settings** tab in **BarnCRM Admin Console** |
 | Org Optimizer, Duplicate Matching, Automation, Run Log, Error Log | **BarnCRM Admin Console** |
 | Run Log: merges, automation scans and deactivations, migrations, household adoptions, key replacements, statement and acknowledgment runs | The **Run Log** tab in **BarnCRM Admin Console** (all kinds) and in **BarnCRM Fundraising** (with the Receipt Runs and Acknowledgment Runs list views) |
@@ -202,7 +202,7 @@ person what they can act on:
 | **New Person** button (opens the standard new contact form; the household is made automatically) | People who can create contacts |
 | **New Household** button | People who can create and edit accounts (BarnCRM makes the household for them; nobody needs the Household record type) |
 | **Setup Checklist** (or the **Setup Complete** tile once it is finished) | Administrators |
-| **Health Check** (a summary of its last run, with **Open Health Check**) | Administrators, while BarnCRM Org Optimizer is installed |
+| **Health Check** (a summary of its last run, with **Open Health Check**) | Administrators, while BarnCRM Admin and Data Management is installed |
 | **Errors to Review** | Administrators |
 | **Rollups Last Completed** | Administrators |
 | **Seasonal Addresses Last Swapped** | Administrators |
@@ -283,7 +283,7 @@ Admin role.
 5. Use **Next** and **Skip for Now**, or click any step's name, to move around. Skipping
    does not mark a step done: it moves the step out of the way and offers it to you again
    next time. The full walkthrough of every step is in [setup-assistant.md](setup-assistant.md).
-6. With the optional BarnCRM Org Optimizer package installed, the **Health Check** tile
+6. With the optional BarnCRM Admin and Data Management package installed, the **Health Check** tile
    shows a summary of its last full run: a badge (**Needs Fixing**, **Worth Knowing**, **All
    Clear** or **Not Run Yet**, the same badge as Org Optimizer's), when it ran, and how many
    findings it had to fix, to be aware of and for your information. Click **Open Health

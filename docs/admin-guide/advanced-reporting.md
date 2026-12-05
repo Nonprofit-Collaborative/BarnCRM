@@ -2,8 +2,8 @@
 
 ## What It Does
 
-BarnCRM Advanced Reporting is an optional module, in either edition, for reports and dashboards
-built inside BarnCRM. It is in beta.
+Advanced Reporting, part of the optional BarnCRM Admin and Data Management package (either
+edition), gives reports and dashboards built inside BarnCRM. It is in beta.
 
 - **Report builder**: pick an object, then columns (including fields of related records through
   up to two lookups, such as a gift's fund name), filters, a date range, conditions on related
@@ -32,7 +32,8 @@ offered.
 
 Advanced Reporting depends on BarnCRM Core only. It reads module objects by name, so it works
 with any mix of modules installed, and offers each module's objects once that module is in.
-Install it like any module, then turn it on in BarnCRM Settings, **Modules** (it installs off).
+Install the BarnCRM Admin and Data Management package like any module, then turn Advanced
+Reporting on in BarnCRM Settings, **Modules** (it installs off).
 The install, and Finish Setup on the Modules page, gives you and every BarnCRM Admin holder
 Advanced Reporting Admin, and gives the module's Staff and Read Only sets to BarnCRM's other
 roles (see Access below).

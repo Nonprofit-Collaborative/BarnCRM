@@ -77,7 +77,7 @@ BarnCRM has passed Salesforce's security review.
    Log tile on the Hub home page and look for an **Activity actions** entry.
 
 If you removed an action on purpose, leave the finding as it is; it is information only. Without
-BarnCRM Org Optimizer (which holds Health Check), add the actions in Setup, Object Manager, the
+BarnCRM Admin and Data Management (which holds Health Check), add the actions in Setup, Object Manager, the
 object, Page Layouts, under **Mobile and Lightning Actions**.
 
 ### Every User Can Change BarnCRM Settings or Erase People
@@ -104,7 +104,7 @@ profile, and Health Check reports them.
 2. Wait a minute and run Health Check again; the finding is gone.
 3. Make sure the people who need BarnCRM hold the right role (see [Access](access.md)).
 
-Without BarnCRM Org Optimizer (which holds Health Check), remove them by hand: in Setup, open
+Without BarnCRM Admin and Data Management (which holds Health Check), remove them by hand: in Setup, open
 **Profiles**, the profile, **Custom Permissions**, **Edit**, and remove the BarnCRM ones (the
 ones named Manage BarnCRM Settings, Erase People, Bulk Delete Records and so on), then save.
 

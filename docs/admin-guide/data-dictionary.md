@@ -1,6 +1,6 @@
 # Data Dictionary
 
-**Package:** BarnCRM Org Optimizer (optional)
+**Package:** BarnCRM Admin and Data Management (optional)
 
 ## What It Does
 

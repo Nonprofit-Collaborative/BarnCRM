@@ -1,6 +1,6 @@
 # Org Optimizer and Health Check
 
-Scripts for the Org Optimizer page (its sections, Storage and Limits, Unused Setup) and Health Check (findings, fix buttons, read-only view, the Health Check component on Home). Both come with the optional BarnCRM Org Optimizer package: deploy it (`deploy-packages.sh` without `--core-only` does). Setup detail: [Org Optimizer](../admin-guide/org-optimizer.md), [Health Check](../admin-guide/health-check.md).
+Scripts for the Org Optimizer page (its sections, Storage and Limits, Unused Setup) and Health Check (findings, fix buttons, read-only view, the Health Check component on Home). Both come with the optional BarnCRM Admin and Data Management package: deploy it (`deploy-packages.sh` without `--core-only` does). Setup detail: [Org Optimizer](../admin-guide/org-optimizer.md), [Health Check](../admin-guide/health-check.md).
 
 Before you start: an org from [Before you test](before-you-test.md), with Core deployed and sample data loaded unless a script says otherwise. In a [Core-only real-org sandbox](before-you-test.md#core-only-real-org-sandbox) there is no sample data, and the read-only reports (Health Check, storage, limits, Field Use) read the real org. Do not select a fix button that changes an org-wide setting. In **BarnCRM Settings**, **General**, the **Org Optimizer and Health Check** feature is **On**. Data Quality, Duplicates and Field Use have their own scripts in [Data Manager and job history](data-manager-and-job-history.md) and [Duplicates](duplicates.md).
 
@@ -106,7 +106,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 ## T-HC-07: Health Check's Last Result on Home
 
 **Purpose:** Confirm BarnCRM Home's own **Health Check** tile shows the last full run without running it, opens Health Check in Org Optimizer, and shows only to administrators while the Org Optimizer package is installed; and that the Health Check component, added to Home in the Lightning App Builder, still runs it in place.
-**Prerequisites:** admin; a staff user; for step 6, an org without BarnCRM Org Optimizer (Core only).
+**Prerequisites:** admin; a staff user; for step 6, an org without BarnCRM Admin and Data Management (Core only).
 
 | Step | Action | Expected result |
 |---|---|---|
@@ -322,7 +322,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 | 2 | Click **Open NPSP Household Adoption**. | The **Migration Assistant** tab opens, with **Adopt NPSP Households** under **Households**. |
 | 3 | Adopt every NPSP household and set NPSP's **Account Model** to **One-to-One**, then **Run Again**. | The finding is gone. |
 | 4 | In an org without NPSP, **Run Again**. | No such finding. |
-| 5 | In the NPSP org of step 1 without BarnCRM Migration installed, **Run Again** with the finding showing. | The button reads **Open General Settings** and opens **BarnCRM Settings** on **General**. |
+| 5 | In the NPSP org of step 1 without BarnCRM Admin and Data Management installed, **Run Again** with the finding showing. | The button reads **Open General Settings** and opens **BarnCRM Settings** on **General**. |
 
 **Cleanup:** Put NPSP's Account Model back to what you want.
 

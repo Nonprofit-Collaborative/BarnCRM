@@ -1,6 +1,6 @@
 # Advanced Reporting
 
-Scripts for the optional BarnCRM Advanced Reporting module: the report builder, charts and
+Scripts for Advanced Reporting, in the optional BarnCRM Admin and Data Management package: the report builder, charts and
 metric tiles, dashboards and their filters, saving and sharing as Files, export, the dashboard
 templates and large reports. Setup detail: [Advanced Reporting](../admin-guide/advanced-reporting.md).
 

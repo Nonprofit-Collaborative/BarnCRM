@@ -25,7 +25,7 @@ private class MigrationPostInstallTest {
 			Id alreadyHolding = TestDataFactory.createUser('Holder', new List<String>{ 'Migration_Admin' }).Id;
 
 			Test.startTest();
-			Test.testInstall(new MigrationPostInstall(), null);
+			new MigrationPostInstall().runSetup(UserInfo.getUserId());
 			System.enqueueJob(new ModuleAccessSyncs.Job(MigrationPostInstall.MODULE_KEY, fresh));
 			System.enqueueJob(new ModuleAccessSyncs.Job(MigrationPostInstall.MODULE_KEY, alreadyHolding));
 			Test.stopTest();
@@ -36,10 +36,9 @@ private class MigrationPostInstallTest {
 	}
 
 	@IsTest
-	static void aMissingContextDoesNothingAndSetupNeverThrows() {
+	static void setupWithNoInstallerNeverThrows() {
 		System.runAs(TestUsers.admin()) {
 			Test.startTest();
-			new MigrationPostInstall().onInstall(null);
 			new MigrationPostInstall().runSetup(null);
 			Test.stopTest();
 

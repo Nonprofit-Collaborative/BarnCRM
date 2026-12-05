@@ -2,7 +2,7 @@
 
 ## What It Does
 
-The optional **BarnCRM Address Verification** module checks your addresses with an address
+Address Verification, part of the optional **BarnCRM Admin and Data Management** package, checks your addresses with an address
 service your organization already has an account with, and marks each one **Verified** or
 **Failed** in its **Verification Status**, with the **Latest Verified Date** of the last success.
 A report or a Find query on those two fields shows which mailing addresses to fix before a
@@ -27,7 +27,8 @@ and every lookup counts against that account's allowance.
 
 ## Setting It Up
 
-1. Install the module from **BarnCRM Settings**, **Modules** (see [Module Manager](module-manager.md)).
+1. Install the BarnCRM Admin and Data Management package from **BarnCRM Settings**,
+   **Modules** (see [Module Manager](module-manager.md)).
    Holders of BarnCRM Admin get **Address Verification Admin**.
 2. Open **BarnCRM Settings**, **Addresses**, and choose the **Address verification provider**
    (default Smarty).

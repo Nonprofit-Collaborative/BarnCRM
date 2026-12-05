@@ -57,13 +57,13 @@ CAPS = {
     # Core holds the platform: settings, Error Log, Health Check seams, Automation
     # Control, Radius Find, engagement score, namespace readiness helpers, the
     # archive and backup chains, and the extension seams the modules plug into. Optional
-    # pieces (Migration Assistant, Org Optimizer, Sample Data) live in their own packages
+    # pieces (Admin and Data Management, Sample Data) live in their own packages
     # to keep Core under its 2,000,000 target. A component may call only Apex in its own
     # package, so Core carries @NamespaceAccessible twins of the calls other packages'
     # components make into Core. Core also carries the archive, backup and advanced duplicate
     # tools behind their seams (ExportFinishHandler, ToolLinkProvider, DuplicatePairSource,
     # NightlyStepProvider), so their classes can ship in a package of their own.
-    "core": 2_010_000,
+    "core": 1_943_500,
     # Rollups: the rollup engine, NPSP customizable rollup import, the large parent throttle,
     # the processor request stamp and the nightly batch (weekly full sweep plus a nightly pass
     # over what changed). Module wiring is Core's catalog data.
@@ -117,14 +117,6 @@ CAPS = {
     # billing, Pay Online through Payments, financials and recognized revenue), and requests
     # and issues with the org-to-org request API.
     "projects": 123_700,
-    # Address Verification: the Smarty and Google lookups, the handler, the job, the setup page
-    # controller and Health Check, Named Credentials checks, and no queued lookup for a saver
-    # without principal access.
-    "addressverification": 23_600,
-    # Advanced Reporting: one query service (allow-listed by describe, user mode, binds only,
-    # aggregates and keyset pages), the library of saved reports and dashboards as Files with
-    # their sharing, and post-install.
-    "reporting": 28_600,
     # BarnCRM Connector: Connections on External and Named Credentials, recipes and runs, flow
     # actions, the recipe clock (lane heartbeat, Schedule and Record Change triggers, retries
     # with backoff and auto-pause), Load Rows with an Import Template, webhooks in and out, the
@@ -134,12 +126,14 @@ CAPS = {
     # Mirror: the Nonprofit Cloud household and relationships kits, and the drift finding. The
     # gift mirrors live in the giving package.
     "mirror": 17_000,
-    # Migration: the Migration Assistant (kits, runs, the staging job, its controller) and the
-    # NPSP and Nonprofit Cloud household adoption and undo, with the post-install.
-    "migration": 54_000,
-    # Org Optimizer: Health Check's runner, checks, controller and last run, and every Org
-    # Optimizer section's controllers and services, with the post-install.
-    "orgoptimizer": 218_000,
+    # Admin and Data Management: Org Optimizer (Health Check's runner, checks, controller and
+    # last run, and every section's controllers and services); Advanced Reporting (one query
+    # service allow-listed by describe, user mode, binds only, and the library of saved reports
+    # and dashboards as Files); Address Verification (the Smarty and Google lookups, the
+    # handler, the job, the setup page controller and Health Check); the Migration Assistant
+    # (kits, runs, the staging job) and the NPSP and Nonprofit Cloud household adoption and
+    # undo; each area's post-install.
+    "admindata": 271_200,
     # Sample Data: the loader, its stages, selector and controller, the package host and the
     # post-install.
     "sampledata": 28_200,

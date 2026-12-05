@@ -36,6 +36,20 @@ private class OrgOptimizerPostInstallTest {
 	}
 
 	@IsTest
+	static void theInstallRunsEveryAreasSetup() {
+		System.runAs(TestUsers.admin()) {
+			Test.startTest();
+			Test.testInstall(new OrgOptimizerPostInstall(), null);
+			Test.stopTest();
+
+			Set<String> ran = ModuleSetups.ran();
+			for (String key : new List<String>{ 'orgoptimizer', 'reporting', 'addressverification', 'migration' }) {
+				Assert.isTrue(ran.contains(key), key + ' setup ran with the package install');
+			}
+		}
+	}
+
+	@IsTest
 	static void aMissingContextDoesNothingAndSetupNeverThrows() {
 		System.runAs(TestUsers.admin()) {
 			Test.startTest();

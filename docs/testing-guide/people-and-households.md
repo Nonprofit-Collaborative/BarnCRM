@@ -307,7 +307,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 ## T-HH-21: Adopt NPSP Households
 
 **Purpose:** NPSP's household accounts become BarnCRM households in place, keep their wording, and can be put back ([Adopting Your NPSP Households](../admin-guide/npsp-households.md)).
-**Prerequisites:** admin; **BarnCRM Migration installed**; **an org with NPSP installed** and at least two NPSP households (one couple with greetings typed by hand, one single person); NPSP's **Automatic Household Naming** off; BarnCRM **Household membership** set to **Contact**. Steps 1 and 9 also run in an org without NPSP. Only an NPSP org proves steps 2 to 8: BarnCRM's own tests use a stand-in for NPSP's fields.
+**Prerequisites:** admin; **BarnCRM Admin and Data Management installed**; **an org with NPSP installed** and at least two NPSP households (one couple with greetings typed by hand, one single person); NPSP's **Automatic Household Naming** off; BarnCRM **Household membership** set to **Contact**. Steps 1 and 9 also run in an org without NPSP. Only an NPSP org proves steps 2 to 8: BarnCRM's own tests use a stand-in for NPSP's fields.
 
 | Step | Action | Expected result |
 |---|---|---|

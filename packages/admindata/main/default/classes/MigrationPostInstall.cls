@@ -1,10 +1,11 @@
 /**
- * What the BarnCRM Migration package does at install and at every upgrade.
+ * What the Migration Assistant area does at install and at every upgrade, run by the package's
+ * install handler (`OrgOptimizerPostInstall`) and by Finish Setup.
  *
  * Each step is safe to run twice and none can abort an install, since every failure is written
  * to the Error Log instead:
  *
- * 1. Mark the package's setup as run (`ModuleSetups`).
+ * 1. Mark the area's setup as run (`ModuleSetups`).
  * 2. Queue the job that gives the installer and every BarnCRM Admin holder Migration Admin
  *    (`ModuleAccessSyncs`; a permission set assignment is a setup object write).
  *
@@ -12,16 +13,8 @@
  * and Import Batches, which Core owns.
  */
 @NamespaceAccessible
-public with sharing class MigrationPostInstall implements InstallHandler, ModuleSetup {
+public with sharing class MigrationPostInstall implements ModuleSetup {
 	public static final String MODULE_KEY = 'Migration';
-
-	/** Called by the platform after the package is installed or upgraded. */
-	public void onInstall(InstallContext context) {
-		if (context == null) {
-			return;
-		}
-		runSetup(context.installerId());
-	}
 
 	/** Built by name from Core (`ModuleSetups`) for Finish Setup, so it needs a public constructor. */
 	@NamespaceAccessible

@@ -5,7 +5,7 @@ Assistant. Setup detail: [Migration Assistant](../admin-guide/migration-assistan
 [Integrations](../admin-guide/integrations.md).
 
 Before you start: an org from [Before you test](before-you-test.md) with Core, BarnCRM Rollup
-Builder and BarnCRM Migration deployed. T-MIG-02 to T-MIG-05 need DLRS installed (free, from the AppExchange listing
+Builder and BarnCRM Admin and Data Management deployed. T-MIG-02 to T-MIG-05 need DLRS installed (free, from the AppExchange listing
 "Declarative Lookup Rollup Summaries Tool") with the **Test child count** rollup of
 [T-RB-33](rollup-builder.md#t-rb-33-turning-on-a-rollup-that-dlrs-also-fills-asks-first-and-the-answer-is-recorded)
 active and its BarnCRM copy not yet made. T-MIG-06 needs an org with NPSP.
@@ -185,8 +185,8 @@ active and its BarnCRM copy not yet made. T-MIG-06 needs an org with NPSP.
 | 1 | Open the app launcher, **BarnCRM Admin Console**, **Migration Assistant**. | The tab shows **Migration Assistant** with its purpose, **Migration Kits** listing **DLRS Rollups** with its description and **Start**, and a closing line about uninstalling BarnCRM Migration. No **Households** section in an org without NPSP or Nonprofit Cloud. |
 | 2 | In an org with no product that has a kit, open the tab. | **Migration Kits** says no product with a Migration Kit is in this org, and points to Import on the Data Manager tab. |
 | 3 | Open **BarnCRM Settings**, **Integrations**, then **Modules**. | Integrations has a **Migration Assistant** entry; **Modules** lists **BarnCRM Migration** (Beta) as installed. |
-| 4 | Without BarnCRM Migration, open **BarnCRM Settings**, **Integrations**. | DLRS shows **Installed in this org** with no **Start Migration**. No **Migration Assistant** tab or entry. |
+| 4 | Without BarnCRM Admin and Data Management, open **BarnCRM Settings**, **Integrations**. | DLRS shows **Installed in this org** with no **Start Migration**. No **Migration Assistant** tab or entry. |
 | 5 | Open **BarnCRM Settings**, **General**, and **Rollup Builder**. | No household adoption section on General; Rollup Builder's **Import From DLRS** still works. |
-| 6 | Open **Org Optimizer**, **Health Check**, and **Run Again**. | No finding about the Migration package or a missing class. |
+| 6 | Open **Org Optimizer**, **Health Check**, and **Run Again**. | No finding about the Migration Assistant or a missing class. |
 
-**Cleanup:** install BarnCRM Migration again if you removed it.
+**Cleanup:** install BarnCRM Admin and Data Management again if you removed it.

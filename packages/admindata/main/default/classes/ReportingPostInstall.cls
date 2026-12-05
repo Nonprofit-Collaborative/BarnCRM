@@ -1,5 +1,6 @@
 /**
- * What the BarnCRM Advanced Reporting module does at install and at every upgrade.
+ * What the Advanced Reporting area does at install and at every upgrade, run by the package's
+ * install handler (`OrgOptimizerPostInstall`) and by Finish Setup.
  *
  * Each step is safe to run twice and none can abort an install, since every failure is written
  * to the Error Log instead:
@@ -13,16 +14,8 @@
  * templates are a static resource.
  */
 @NamespaceAccessible
-public with sharing class ReportingPostInstall implements InstallHandler, ModuleSetup {
+public with sharing class ReportingPostInstall implements ModuleSetup {
 	public static final String MODULE_KEY = 'Reporting';
-
-	/** Called by the platform after the module is installed or upgraded. */
-	public void onInstall(InstallContext context) {
-		if (context == null) {
-			return;
-		}
-		runSetup(context.installerId());
-	}
 
 	/** Built by name from Core (`ModuleSetups`) for Finish Setup, so it needs a public constructor. */
 	@NamespaceAccessible

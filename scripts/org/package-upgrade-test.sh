@@ -169,10 +169,11 @@ has_key() {
   return 1
 }
 
-# Whether Health Check can run: its runner is in the Org Optimizer module. health-check.apex
-# fails when it should run and did not, and logs Skipped when the module is not installed.
+# Whether Health Check can run: its runner is in the Admin and Data Management module.
+# health-check.apex fails when it should run and did not, and logs Skipped when the module is
+# not installed.
 health_expected() { # [uninstalled key]
-  if has_key orgoptimizer && [[ "${1:-}" != orgoptimizer ]]; then echo true; else echo false; fi
+  if has_key admindata && [[ "${1:-}" != admindata ]]; then echo true; else echo false; fi
 }
 
 if [[ -n "$UNINSTALL" ]]; then

@@ -31,7 +31,7 @@ private class AddressVerificationPostInstallTest {
 			);
 
 			Test.startTest();
-			Test.testInstall(new AddressVerificationPostInstall(), null);
+			new AddressVerificationPostInstall().runSetup(UserInfo.getUserId());
 			System.enqueueJob(new ModuleAccessSyncs.Job('AddressVerification', fresh));
 			System.enqueueJob(new ModuleAccessSyncs.Job('AddressVerification', holding));
 			Test.stopTest();
@@ -49,7 +49,6 @@ private class AddressVerificationPostInstallTest {
 			Id notAUser = TestUsers.admin().ProfileId;
 
 			Test.startTest();
-			new AddressVerificationPostInstall().onInstall(null);
 			new AddressVerificationPostInstall().runSetup(null);
 			System.enqueueJob(new ModuleAccessSyncs.Job('AddressVerification', notAUser));
 			Test.stopTest();
