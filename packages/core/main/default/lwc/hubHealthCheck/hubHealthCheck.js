@@ -1,21 +1,16 @@
 import { LightningElement, wire } from 'lwc';
 import { NavigationMixin } from 'lightning/navigation';
 import getHomeModel from '@salesforce/apex/HubController.getHomeModel';
-import getSettingsLink from '@salesforce/apex/SettingsController.getSettingsLink';
 import HEADING from '@salesforce/label/c.Core_HealthCheck_Title';
 import LAST_RUN from '@salesforce/label/c.Core_HealthCheck_LastRunLabel';
 import LINK from '@salesforce/label/c.Core_HubHome_HealthCheckLink';
 import { healthCheckBadge } from 'c/healthCheckBadge';
 import { helpText, isHelpLoaded, loadHelp } from 'c/barnHelpText';
 
-// The Org Optimizer page's section name for Health Check, read from its page state.
-const HEALTH_CHECK_SECTION = 'healthCheck';
-
 /**
  * The last Health Check result on the BarnCRM home page: its badge, when it
- * ran and its counts by severity, with a link to the Health Check section of Org Optimizer.
- * Shown only while the Org Optimizer module is installed: the home model names its
- * tab only then. Home never runs Health Check; the result is the one the module stored.
+ * ran and its counts by severity, with a link to the Org Checkup tab. Home never runs Health
+ * Check; the result is the one the last full run stored.
  */
 export default class HubHealthCheck extends NavigationMixin(LightningElement) {
   helpReady = isHelpLoaded('Core');
@@ -34,7 +29,7 @@ export default class HubHealthCheck extends NavigationMixin(LightningElement) {
   lastRun = { ranAt: null };
   errorMessage;
 
-  /** Only while the module is installed: a home model that fails to load names no tab. */
+  /** A home model that fails to load names no tab, and the tile hides. */
   get shown() {
     return Boolean(this.tab);
   }
@@ -80,17 +75,11 @@ export default class HubHealthCheck extends NavigationMixin(LightningElement) {
     return helpText('Core', 'Core_HubHome_HealthCheckNever');
   }
 
-  // The section key is qualified for the org's namespace in Apex, like the tab.
-  async handleOpen() {
-    try {
-      const link = await getSettingsLink();
-      this[NavigationMixin.Navigate]({
-        type: 'standard__navItemPage',
-        attributes: { apiName: this.tab },
-        state: { [link.sectionKey]: HEALTH_CHECK_SECTION }
-      });
-    } catch {
-      this.errorMessage = helpText('Core', 'Core_HubHome_LoadErrorMessage');
-    }
+  // The tab is qualified for the org's namespace in Apex.
+  handleOpen() {
+    this[NavigationMixin.Navigate]({
+      type: 'standard__navItemPage',
+      attributes: { apiName: this.tab }
+    });
   }
 }

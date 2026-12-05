@@ -5,7 +5,7 @@
 BarnCRM is one suite of tools that comes in two editions. Both have the full core suite of
 tools: people, households, relationships, addresses, imports with undo, Find and Super Transformer,
 duplicate review, settings and the rest of BarnCRM Core. Both editions offer the optional
-BarnCRM Admin and Data Management (Org Optimizer with Health Check, Advanced Reporting, Address
+BarnCRM Admin and Data Management (Org Optimizer, Advanced Reporting, Address
 Verification and the Migration Assistant) and BarnCRM Sample Data packages.
 
 | Edition | For | What BarnCRM shows |

@@ -4,10 +4,8 @@
  * receives.
  *
  * The vocabulary every check shares (the Finding, the severities, the categories, the fix
- * targets) stays in Core's `HealthCheckService`, with the extension seam, so a module's checks
- * and Core's own check contributors (`FieldHistoryService`, `ModuleSetups`,
- * `AddressMatchKeyHandler`) compile without this package. What each Core check says lives in one
- * of the classes grouped by the question it asks:
+ * targets) is `HealthCheckService`'s, with the extension seam a module's checks implement. What
+ * each Core check says lives in one of the classes grouped by the question it asks:
  *
  * - HealthCheckOrgShapeChecks: what is installed, and whether the mode matches it.
  * - HealthCheckAccessChecks: who administers the app and who cannot see it. Only asked of a
@@ -19,12 +17,9 @@
  *
  * Every check is isolated. A check that throws becomes a finding of its own and is written to
  * the Error Log; the other checks still run.
- *
- * Core reaches this class by name through the module catalog (`HealthCheckRun`), for
- * `BarnInstallCheck.runHealthCheck`, so it needs a public constructor.
  */
 @NamespaceAccessible
-public with sharing class HealthCheckRunner implements HealthCheckRun {
+public with sharing class HealthCheckRunner {
 	/** Test injection point, null in every real transaction: a check that always throws. */
 	@TestVisible
 	private static HealthCheckService.Check faultInjection;
@@ -36,17 +31,6 @@ public with sharing class HealthCheckRunner implements HealthCheckRun {
 	 */
 	@TestVisible
 	private static AccessCounts accessCountsOverride;
-
-	/** Built by name from Core (`ModuleExtensions`), so it needs a public constructor. */
-	@NamespaceAccessible
-	public HealthCheckRunner() {
-		// Nothing to set up: every run reads the org afresh.
-	}
-
-	/** Every finding, for Core's install check (`HealthCheckRun`). */
-	public List<HealthCheckService.Finding> findings() {
-		return run();
-	}
 
 	/**
 	 * How many people administer BarnCRM, and how many active people cannot see it at

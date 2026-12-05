@@ -3,16 +3,16 @@
   <hasActivationRequired>false</hasActivationRequired>
   <label>Org Optimizer</label>
   <description>
-    Opens the Org Optimizer tab to read Health Check, and Data Quality for Find and Export
-    Records holders. Given to BarnCRM Staff, Read Only, Find and Export, Bulk Update and Bulk
-    Delete holders.
+    Opens the Org Optimizer tab, with its link to Health Check, and Data Quality for Find and
+    Export Records holders. Given to BarnCRM Staff, Read Only, Find and Export, Bulk Update and
+    Bulk Delete holders.
   </description>
   <classAccesses>
     <apexClass>DataHygieneController</apexClass>
     <enabled>true</enabled>
   </classAccesses>
   <classAccesses>
-    <apexClass>HealthCheckController</apexClass>
+    <apexClass>OrgOptimizerPageController</apexClass>
     <enabled>true</enabled>
   </classAccesses>
   <tabSettings>

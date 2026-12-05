@@ -935,8 +935,8 @@ first run is a sandbox-only managed beta. Until the namespace is in
    dependency order (`sf package install --wait --publish-wait --security-type AdminsOnly
    --no-prompt`).
 3. Checks N-1 as the installing admin: the installed versions (`sf package installed list`),
-   Health Check with no error finding (`health-check.apex`; it fails when Org Optimizer is among
-   the packages and Health Check did not run, and logs Skipped when it is not), and no Error Log
+   Health Check with no error finding (`health-check.apex`; Health Check is in Core, so it fails
+   when Health Check did not run), and no Error Log
    row since the org was created.
 4. Loads the sample data (`scripts/org/seed-sample-data.sh <alias> --namespace <ns>`) and
    records the counts of the records it writes (households and contacts, members,
@@ -1063,10 +1063,10 @@ package ids is all that is left:
   upgrade test checks it).
 - **No component moves both ways between two installed packages in one version.** A subscriber
   upgrade cannot remove a component from one package while the other still holds it, so a
-  two-way move deadlocks. Settle these before the first version: the four classes Core hands to
-  Org Optimizer (`AutomationInventoryService`, `PersonLinkOrphanSelector`,
-  `PicklistUsageService`, `UserAccessSelector`) and `healthCheckBadge`, which Org Optimizer hands
-  to Core. Once versions exist, a move goes one way per version.
+  two-way move deadlocks. Settle these before the first version: the classes Core hands to
+  Admin and Data Management (`AutomationInventoryService`, `PicklistUsageService`) and Health
+  Check (with `PersonLinkOrphanSelector`, `UserAccessSelector` and `healthCheckBadge`), which
+  Admin and Data Management hands to Core. Once versions exist, a move goes one way per version.
 - **Install tests run in an org without a namespace.** A scratch org created from a project
   whose `sfdx-project.json` names `barn` is a `barn` org and accepts what a subscriber org
   refuses. Create install test orgs from a checkout with the namespace empty and check

@@ -1,10 +1,11 @@
 import { LightningElement, wire } from 'lwc';
-import { CurrentPageReference } from 'lightning/navigation';
+import { CurrentPageReference, NavigationMixin } from 'lightning/navigation';
 import canManageSettings from '@salesforce/customPermission/Manage_BarnCRM_Settings';
 import canFind from '@salesforce/customPermission/Find_And_Export_Records';
-import getErrorTile from '@salesforce/apex/HealthCheckController.getErrorLogTile';
-import getLastRun from '@salesforce/apex/HealthCheckController.getLastRun';
+import getErrorTile from '@salesforce/apex/OrgOptimizerPageController.getErrorLogTile';
+import getLastRun from '@salesforce/apex/OrgOptimizerPageController.getLastRun';
 import { healthCheckBadge } from 'c/healthCheckBadge';
+import { tabPageReference } from 'c/barnTabs';
 
 import TITLE from '@salesforce/label/c.Core_OrgOptimizer_Title';
 import OVERVIEW from '@salesforce/label/c.Core_OrgOptimizer_Overview';
@@ -19,8 +20,6 @@ import HEALTH_CHECK from '@salesforce/label/c.Core_HealthCheck_Title';
 import ERRORS from '@salesforce/label/c.Core_OrgOptimizer_Errors';
 import STORAGE from '@salesforce/label/c.Core_OrgOptimizer_Storage';
 import SETUP from '@salesforce/label/c.Core_OrgOptimizer_Setup';
-import RUN_HEALTH_CHECK from '@salesforce/label/c.Core_OrgOptimizer_RunHealthCheck';
-import HEALTH_CHECK_NOT_RUN from '@salesforce/label/c.Core_OrgOptimizer_HealthCheckNotRunHeading';
 import BADGE_ALL_CLEAR from '@salesforce/label/c.Core_OrgOptimizer_BadgeAllClear';
 import BADGE_NEW from '@salesforce/label/c.Core_OrgOptimizer_BadgeNew';
 import BADGE_NEED_ATTENTION from '@salesforce/label/c.Core_OrgOptimizer_BadgeNeedAttention';
@@ -31,10 +30,13 @@ import { helpText, isHelpLoaded, loadHelp } from 'c/barnHelpText';
 import { iconFor } from 'c/barnIcons';
 
 const OVERVIEW_TAB = 'overview';
+/** The Health Check tile and list item, which open Core's Org Checkup tab. */
+const HEALTH_CHECK_TILE = 'healthCheck';
+const ORG_CHECKUP_TAB = 'Org_Checkup';
 /**
  * The page state key that names a section to open: `c__section`, or `<namespace>__section` once
  * BarnCRM has a namespace (NamespaceUtil.stateKey('section') in Apex), so no prefix is written
- * here. Values are the section names, for example `healthCheck` or `errors`.
+ * here. Values are the section names, for example `errors`.
  */
 const SECTION_STATE_KEY = /(^|__)section$/;
 const LEARN_MORE_URL =
@@ -51,18 +53,16 @@ function badge(label, variant) {
  * The Org Optimizer page (admin guide
  * org-optimizer.md), on the UX kit: a page shell, an Overview of tool tiles, and one
  * section per tool, chosen from the same vertical navigation with icons as BarnCRM Settings, or from a Show box under medium width; after a choice the focus
- * moves to the section. A link opens a section by page state (`c__section=healthCheck`). A section's component is created only when it is first opened, and stays,
- * and Health Check never runs on open, so opening the page runs no check.
- * The Health Check section shows the same stored last run the tile badges (date, counts and
- * Run Again), or Not Run Yet with Run Health Check when there is none, so the tile and the
- * section always agree (owner QA, 2026-10-31). Tile badges show only what is already known: the unread error count and the last
- * Health Check run (two small reads; the error count for administrators only), and the Data
- * Quality and Storage results once those sections have reported them. Health Check reads for
- * everyone who opens the page and only Manage BarnCRM Settings fixes; Data Quality needs Find
- * and Export Records; the other sections need Manage BarnCRM Settings. Each embedded component
- * keeps its own server check. Duplicates are on the Duplicate Matching tab.
+ * moves to the section. A link opens a section by page state (`c__section=errors`). A section's
+ * component is created only when it is first opened, and stays, so opening the page runs no check.
+ * The Health Check tile and list item open Core's Org Checkup tab, where Health Check runs; the
+ * tile badges the stored last run. Tile badges show only what is already known: the unread error
+ * count and the last Health Check run (two small reads; the error count for administrators
+ * only), and the Data Quality and Storage results once those sections have reported them. Data
+ * Quality needs Find and Export Records; the other sections need Manage BarnCRM Settings. Each
+ * embedded component keeps its own server check. Duplicates are on the Duplicate Matching tab.
  */
-export default class OrgOptimizer extends LightningElement {
+export default class OrgOptimizer extends NavigationMixin(LightningElement) {
   helpReady = isHelpLoaded('Core');
 
   labels = {
@@ -83,11 +83,6 @@ export default class OrgOptimizer extends LightningElement {
     errors: ERRORS,
     storage: STORAGE,
     setup: SETUP,
-    runHealthCheck: RUN_HEALTH_CHECK,
-    get healthCheckIntro() {
-      return helpText('Core', 'Core_OrgOptimizer_HealthCheckIntro');
-    },
-    healthCheckNotRun: HEALTH_CHECK_NOT_RUN,
     show: SHOW,
     sections: SECTIONS
   };
@@ -96,7 +91,6 @@ export default class OrgOptimizer extends LightningElement {
   activeSection = OVERVIEW_TAB;
   /** The sections opened so far; a section stays loaded once opened. */
   opened = {};
-  healthCheckRequested = false;
   /** Set when the person chose a section, so the next render moves the focus to it. */
   focusPending = false;
   /** The stored last Health Check run (getLastRun), once read. */
@@ -137,7 +131,7 @@ export default class OrgOptimizer extends LightningElement {
         )
       );
     }
-    // Health Check reads for everyone who opens the page; only Manage BarnCRM Settings fixes.
+    // Health Check opens the Org Checkup tab, for everyone who opens the page.
     const setupTiles = [
       this.tile(
         'healthCheck',
@@ -284,7 +278,7 @@ export default class OrgOptimizer extends LightningElement {
       this.lastRun = await getLastRun();
       this.setBadge('healthCheck', healthCheckBadge(this.lastRun));
     } catch {
-      // As above: the Health Check section itself reports a failure to read.
+      // As above: the Org Checkup tab itself reports a failure to read.
     }
   }
 
@@ -344,15 +338,10 @@ export default class OrgOptimizer extends LightningElement {
     return Boolean(this.opened.accessExplorer);
   }
 
-  get healthCheckOpened() {
-    return Boolean(this.opened.healthCheck);
-  }
-
   /**
    * A link names a section to open by page state (the Access page's button, Settings' Open
-   * Health Check and Open the Error Log, Home). Only a section the person may open is opened;
-   * any other value leaves the page where it is. Opening Health Check this way shows the stored
-   * run and runs nothing.
+   * the Error Log). Only a section the person may open is opened; any other value, Health Check
+   * among them, leaves the page where it is.
    */
   @wire(CurrentPageReference)
   wiredPage(pageReference) {
@@ -361,25 +350,12 @@ export default class OrgOptimizer extends LightningElement {
     const requested = key ? state[key] : undefined;
     if (
       requested &&
+      requested !== HEALTH_CHECK_TILE &&
       requested !== this.activeSection &&
       this.sectionItems.some((item) => item.name === requested)
     ) {
       this.openSection(requested);
     }
-  }
-
-  get hasLastRun() {
-    return Boolean(this.lastRun && this.lastRun.ranAt);
-  }
-
-  /** The panel shows once asked to run, or straight away when a stored run is there to show. */
-  get showHealthCheck() {
-    return Boolean(this.opened.healthCheck) && (this.healthCheckRequested || this.hasLastRun);
-  }
-
-  /** Until Run Health Check is pressed here, the panel shows the stored run, not a new one. */
-  get healthCheckLastResultFirst() {
-    return !this.healthCheckRequested;
   }
 
   handleNavSelect(event) {
@@ -394,9 +370,16 @@ export default class OrgOptimizer extends LightningElement {
     this.chooseSection(event.detail.name);
   }
 
-  /** A section the person chose: open it, then move the focus to it once it has rendered. */
-  chooseSection(name) {
+  /**
+   * A section the person chose: open it, then move the focus to it once it has rendered. Health
+   * Check is Core's Org Checkup tab, so choosing it opens that tab instead.
+   */
+  async chooseSection(name) {
     if (!name) {
+      return;
+    }
+    if (name === HEALTH_CHECK_TILE) {
+      this[NavigationMixin.Navigate](await tabPageReference(ORG_CHECKUP_TAB));
       return;
     }
     this.openSection(name);
@@ -419,14 +402,5 @@ export default class OrgOptimizer extends LightningElement {
     if (!this.opened[name]) {
       this.opened = { ...this.opened, [name]: true };
     }
-    // Back on the Overview after a run (Run Health Check, or Run Again in the panel), the Health
-    // Check tile shows that run.
-    if (name === OVERVIEW_TAB && this.opened.healthCheck) {
-      this.readHealthCheckBadge();
-    }
-  }
-
-  handleRunHealthCheck() {
-    this.healthCheckRequested = true;
   }
 }

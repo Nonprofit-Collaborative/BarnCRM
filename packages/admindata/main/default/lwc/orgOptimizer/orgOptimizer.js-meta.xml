@@ -2,8 +2,9 @@
 <LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
   <apiVersion>67.0</apiVersion>
   <description>
-    The Org Optimizer page: data quality, duplicates, field utilization and Health Check as
-    sections, each loaded only when opened and shown only to people who may use it.
+    The Org Optimizer page: data quality, field utilization and the other tools as sections,
+    each loaded only when opened and shown only to people who may use it, with a link to Health
+    Check on the Org Checkup tab.
   </description>
   <isExposed>true</isExposed>
   <masterLabel>Org Optimizer</masterLabel>

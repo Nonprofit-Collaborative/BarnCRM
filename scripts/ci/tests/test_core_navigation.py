@@ -213,12 +213,20 @@ class CoreAppOrder(unittest.TestCase):
             self.assertNotIn(tool, admin, f"{tool} opens from its Data Manager card")
         # The raw Import Rows tab opens from Super Importer's results, not the nav.
         self.assertNotIn("Import_Row__c", admin)
-        # Automation is its own tab, before Error Log.
+        # Automation is its own tab, then Org Checkup (Health Check), before Error Log.
         # The Org Optimizer module adds its tab when installed (its catalog row's Admin_Tabs__c).
         # The Run Log tab sits just before Error Log.
         self.assertEqual(
             admin,
-            ["BarnCRM_Settings", "Data_Manager", "Duplicate_Matching", "Automation", "Merge_Journal__c", "Error_Log__c"],
+            [
+                "BarnCRM_Settings",
+                "Data_Manager",
+                "Duplicate_Matching",
+                "Automation",
+                "Org_Checkup",
+                "Merge_Journal__c",
+                "Error_Log__c",
+            ],
         )
         # The Record Inspector is button only; its tab stays for the button to open, not in the nav.
         self.assertNotIn("Record_Inspector", admin)

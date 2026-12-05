@@ -1,8 +1,7 @@
 /**
  * Core's side of Health Check on its own: each of Core's fix keys pressed through
  * `HealthCheckFixes.applyForModules`, a module's fix through `HealthCheckFixExtension`, the
- * refusals, and the report vocabulary `HealthCheckService` gives the Org Optimizer module. None
- * of it needs that module's runner, so these hold on an org with Core alone. Fixes run as Maria,
+ * refusals, and the report vocabulary `HealthCheckService` gives the runner. Fixes run as Maria,
  * who may manage settings; the refusal is asserted as Priya.
  */
 @IsTest(testFor='ApexClass:HealthCheckFixes, ApexClass:HealthCheckService')
@@ -55,21 +54,6 @@ private class HealthCheckSeamTest {
 	private class ThrowingExtension implements HealthCheckExtension {
 		public List<HealthCheckService.Finding> findings() {
 			throw new IllegalArgumentException('Broken extension');
-		}
-	}
-
-	/** The Org Optimizer module's runner, stood in for. */
-	private class StubRun implements HealthCheckRun {
-		public List<HealthCheckService.Finding> findings() {
-			return new List<HealthCheckService.Finding>{
-				new HealthCheckService.Finding(
-					'stub_run',
-					'Title',
-					'Detail',
-					HealthCheckService.SEVERITY_INFO,
-					HealthCheckService.CATEGORY_ORG_SHAPE
-				)
-			};
 		}
 	}
 
@@ -436,7 +420,7 @@ private class HealthCheckSeamTest {
 	}
 
 	@IsTest
-	static void aBrokenExtensionBecomesOneFindingAndTheRunnerIsOptional() {
+	static void aBrokenExtensionBecomesOneFindingAndCoreAlwaysRuns() {
 		System.runAs(TestUsers.admin()) {
 			noExtensions();
 			ModuleExtensions.stubForTest(HealthCheckExtension.class, 'Giving', new ThrowingExtension(), true);
@@ -465,8 +449,7 @@ private class HealthCheckSeamTest {
 				Assert.isNotNull(HealthCheckService.modeLabel(mode), 'Every mode has a name: ' + mode);
 			}
 
-			ModuleExtensions.stubForTest(HealthCheckRun.class, 'OrgOptimizer', new StubRun(), true);
-			Assert.areEqual('stub_run', HealthCheckService.runInstalled()[0].getKey(), 'The runner, when installed.');
+			Assert.isNotNull(HealthCheckService.runInstalled(), 'Core always runs Health Check.');
 		}
 	}
 }

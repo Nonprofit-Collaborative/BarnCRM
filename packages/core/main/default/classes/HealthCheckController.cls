@@ -128,13 +128,4 @@ public with sharing class HealthCheckController {
 	private static void requireManageSettings() {
 		HealthCheckFixes.requireManageSettings();
 	}
-
-	/**
-	 * The Error Log tile on the Org Optimizer home: Core's ErrorLogController, reached from here
-	 * since a component may call only Apex in its own package.
-	 */
-	@AuraEnabled(cacheable=true)
-	public static ErrorLogController.ErrorLogTileView getErrorLogTile(Integer rowCount) {
-		return ErrorLogController.tile(rowCount);
-	}
 }

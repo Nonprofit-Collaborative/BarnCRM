@@ -14,9 +14,7 @@ Rules:
 | Package | Tab | Motif |
 |---|---|---|
 | core | Address__c | Custom78: Map |
-| core | Advanced_Duplicates | Custom6: Triangle |
 | core | Affiliation__c | Custom33: Desk |
-| core | Archive_And_Backup | Custom12: Circle |
 | core | Automation | Custom32: Factory |
 | core | BarnCRM_Home | Custom1: Heart |
 | core | BarnCRM_Settings | Custom67: Gears |
@@ -30,6 +28,7 @@ Rules:
 | core | Import | Custom18: Form |
 | core | Import_Row__c | Custom83: Pencil |
 | core | Merge_Journal__c | Custom36: Train |
+| core | Org_Checkup | Custom58: Caduceus |
 | core | Organizations | Custom24: Building |
 | core | Record_Inspector | Custom38: Camera |
 | core | Relationship__c | Custom37: Bridge |
@@ -107,9 +106,11 @@ Rules:
 | projects | Project__c | Custom62: Chalkboard |
 | projects | Projects_Home | Custom64: Compass |
 | projects | Time_Entry__c | Custom95: Stopwatch |
-| reporting | Advanced_Reporting | Custom84: Presenter |
-| migration | Migration_Assistant | Custom98: Truck |
-| orgoptimizer | Data_Hygiene | Custom94: Stethoscope |
+| admindata | Advanced_Duplicates | Custom6: Triangle |
+| admindata | Archive_And_Backup | Custom12: Circle |
+| admindata | Advanced_Reporting | Custom84: Presenter |
+| admindata | Migration_Assistant | Custom98: Truck |
+| admindata | Data_Hygiene | Custom94: Stethoscope |
 | sampledata | Sample_Data | Custom13: Box |
 | giving | Accounting_Export | Custom16: Bank |
 | giving | Campaign_Sync | Custom35: Microphone |

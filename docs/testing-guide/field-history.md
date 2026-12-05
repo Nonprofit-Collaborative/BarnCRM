@@ -42,7 +42,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | With Field History on and no active History Fields entry, open **Org Optimizer**, **Health Check**, and run it. | A warning: Field History is on but no field is chosen. |
+| 1 | With Field History on and no active History Fields entry, open **Org Checkup** and run Health Check. | A warning: Field History is on but no field is chosen. |
 | 2 | Add an entry, then run Health Check again. | The warning is gone. |
 | 3 | Set **Days to keep field history** to 30 and save. Ask a developer to run the nightly Record Cleanup in the test org with a change older than 30 days in place (or see the Apex test `RecordRetentionBatchTest.fieldHistoryPastItsDaysIsDeleted`). | Changes older than 30 days are deleted; newer ones stay. |
 

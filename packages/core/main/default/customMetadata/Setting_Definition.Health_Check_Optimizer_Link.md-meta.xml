@@ -12,7 +12,7 @@
   </values>
   <values>
     <field>Module__c</field>
-    <value xsi:type="xsd:string">OrgOptimizer</value>
+    <value xsi:type="xsd:string">Core</value>
   </values>
   <values>
     <field>Data_Type__c</field>
@@ -24,7 +24,7 @@
   </values>
   <values>
     <field>Navigation_Target__c</field>
-    <value xsi:type="xsd:string">Data_Hygiene</value>
+    <value xsi:type="xsd:string">Org_Checkup</value>
   </values>
   <values>
     <field>Navigation_Label__c</field>
@@ -32,7 +32,7 @@
   </values>
   <values>
     <field>Description__c</field>
-    <value xsi:type="xsd:string">What BarnCRM found in your org, whether the settings match it, who can get into the app, and anything currently in the way. Health Check lives in Org Optimizer: Open Health Check opens it there, with its last run. Run it after you install, after you add people, and any time something feels wrong.</value>
+    <value xsi:type="xsd:string">What BarnCRM found in your org, whether the settings match it, who can get into the app, and anything currently in the way. Open Health Check opens it on the Org Checkup tab, with its last run. Run it after you install, after you add people, and any time something feels wrong.</value>
   </values>
   <values>
     <field>Help_Path__c</field>

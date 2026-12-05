@@ -56,7 +56,7 @@ page, even if that puts it out of reading order.
 | [Duplicates](duplicates.md) | DUP | 24 | Duplicate scan, review and merge, match sources, similar names, merge rules, auto-merge and its undo, city-only household pairs, Turn On Recommended Rules |
 | [Field History](field-history.md) | FH | 3 | Turning Field History on, choosing fields, the Field History card, restore, Automation Control, retention and Health Check |
 | [Record Inspector](record-inspector.md) | RI | 3 | Inspect This Record button, the Record Inspector page, a pasted ID or link, search fields, copy an API name, field security and permission |
-| [Org Optimizer and Health Check](org-optimizer-and-health-check.md) | HC | 24 | Health Check findings and fixes, Org Optimizer sections, technical debt checks, storage and limits, Data Dictionary and its automation inventory, Access Explorer, Access compare and Modify All report, weekly admin summary, AI-Readiness Export, Where Used and Retire a Field, NPSP households check, Report Subscriptions, BarnCRM permissions on profiles, standard activity actions added after install |
+| [Org Optimizer and Health Check](org-optimizer-and-health-check.md) | HC | 24 | Health Check findings and fixes on the Org Checkup tab, Org Optimizer sections, technical debt checks, storage and limits, Data Dictionary and its automation inventory, Access Explorer, Access compare and Modify All report, weekly admin summary, AI-Readiness Export, Where Used and Retire a Field, NPSP households check, Report Subscriptions, BarnCRM permissions on profiles, standard activity actions added after install |
 | [Erase a person](erase-a-person.md) | ERASE | 8 | Person erasure, preview, permission |
 | [Fundraising: gifts, funds and batches](giving-gifts-funds-batches.md) | GIFT | 26 | Funds, gifts, Quick Gift Entry, in-kind, appeals, gift batches, closed periods, gift import (with the gift templates for other CRMs), splitting a gift across funds, gift and commitment page tabs, Giving at a Glance, stock, planned and donor-advised fund gift details, the Quick Gift Entry donor panel, NPSP funds, levels, recurring donations and engagement plans kit with its parity report, online donation pages |
 | [Fundraising: commitments](giving-commitments.md) | COM | 11 | Pledges, recurring gifts, payments, nightly jobs, pledge reminders |
@@ -116,7 +116,7 @@ steps 1 and 2 need a staff user, so run steps 3 to 8 only.
 | 11 | [T-BULK-01](bulk-update-and-delete.md) | Super Transformer run from Find |
 | 12 | [T-BULK-02](bulk-update-and-delete.md) | Undo a Super Transformer run |
 | 13 | [T-DUP-01](duplicates.md) | Duplicate scan |
-| 14 | [T-HC-03](org-optimizer-and-health-check.md) | Health Check report (skipped install steps add findings: see the script). Needs BarnCRM Admin and Data Management: in a Core-only sandbox, Skipped unless that package was deployed too |
+| 14 | [T-HC-03](org-optimizer-and-health-check.md) | Health Check report on the Org Checkup tab (skipped install steps add findings: see the script) |
 | 15 | [T-ERASE-02](erase-a-person.md) | Erase a person (in a real-org sandbox: only Luis Zztest, with **BarnCRM Erase People** given for this script only) |
 | 16 | [T-GIFT-01](giving-gifts-funds-batches.md) | Default fund (later Fundraising scripts need it) |
 | 17 | [T-GIFT-04](giving-gifts-funds-batches.md) | Quick Gift Entry |

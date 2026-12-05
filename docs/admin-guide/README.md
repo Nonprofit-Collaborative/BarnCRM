@@ -154,7 +154,7 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 | Backup Sets (saved Find queries saved to files in Files on demand; restore through Load one object) | [backup-sets.md](backup-sets.md) | BarnCRM Admin and Data Management |
 | Archive Rules (saved Find queries that move records to Files or the Archived Record big object, now or on a schedule) | [archive-rules.md](archive-rules.md) | BarnCRM Admin and Data Management |
 | Import Files (a zip with a manifest loaded into Files linked to records, with dry run and undo) | [files-import.md](files-import.md) | Core |
-| Org Optimizer (Data Quality, Field Use, Data Dictionary, Health Check, Errors, Storage and Limits, Unused Setup, Access Explorer) | [org-optimizer.md](org-optimizer.md) | BarnCRM Admin and Data Management |
+| Org Optimizer (Data Quality, Field Use, Data Dictionary, Errors, Storage and Limits, Unused Setup, Access Explorer) | [org-optimizer.md](org-optimizer.md) | BarnCRM Admin and Data Management |
 | Data Quality (the Data Quality section of Org Optimizer) | [data-hygiene.md](data-hygiene.md) | BarnCRM Admin and Data Management |
 | Duplicates (the Duplicate Matching tab: review and matching logic; Auto-Merge, Merge Records and similar names come with BarnCRM Admin and Data Management) | [duplicates.md](duplicates.md) | Core |
 | Field Use | [field-utilization.md](field-utilization.md) | BarnCRM Admin and Data Management |
@@ -173,7 +173,7 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 | Your own version of an automation | [flow-templates.md](flow-templates.md) | Core |
 | Rollups | [rollups.md](rollups.md) | BarnCRM Rollup Builder |
 | Error Log and error digest | [error-log.md](error-log.md) | Core |
-| Health Check | [health-check.md](health-check.md) | BarnCRM Admin and Data Management, with findings from Core, Fundraising, Mirror, Rollup Builder and Volunteers |
+| Health Check (the Org Checkup tab) | [health-check.md](health-check.md) | Core, with findings from Fundraising, Mirror, Rollup Builder and Volunteers |
 | Job notifications | [job-notifications.md](job-notifications.md) | Core |
 | Nightly jobs | [nightly-jobs.md](nightly-jobs.md) | Core, with jobs from every module |
 | Using BarnCRM actions with your own AI assistant | [using-barncrm-actions-with-ai.md](using-barncrm-actions-with-ai.md) | Core, Fundraising |

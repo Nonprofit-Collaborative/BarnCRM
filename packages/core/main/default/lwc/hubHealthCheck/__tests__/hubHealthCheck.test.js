@@ -1,7 +1,6 @@
 import { createElement } from 'lwc';
 import HubHealthCheck from 'c/hubHealthCheck';
 import getHomeModel from '@salesforce/apex/HubController.getHomeModel';
-import getSettingsLink from '@salesforce/apex/SettingsController.getSettingsLink';
 import { expectAccessible } from 'barn/a11y';
 
 jest.mock(
@@ -10,17 +9,6 @@ jest.mock(
     const { createApexTestWireAdapter } = require('@salesforce/sfdx-lwc-jest');
     return { default: createApexTestWireAdapter(jest.fn()) };
   },
-  { virtual: true }
-);
-
-// A namespaced org answers with a qualified section key; the tab arrives qualified too.
-jest.mock(
-  '@salesforce/apex/SettingsController.getSettingsLink',
-  () => ({
-    default: jest.fn(() =>
-      Promise.resolve({ tabApiName: 'ns__BarnCRM_Settings', sectionKey: 'ns__section' })
-    )
-  }),
   { virtual: true }
 );
 
@@ -41,7 +29,8 @@ jest.mock(
   { virtual: true }
 );
 
-const TAB = 'ns__Optimizer_Tab';
+// A namespaced org's tab arrives qualified.
+const TAB = 'ns__Org_Checkup';
 
 function build() {
   const element = createElement('c-hub-health-check', { is: HubHealthCheck });
@@ -96,14 +85,6 @@ describe('c-hub-health-check', () => {
     expect(byId(element, 'health-check-result')).toBeNull();
   });
 
-  it('shows no tile while the Org Optimizer module is not installed', async () => {
-    const element = build();
-    getHomeModel.emit({ healthCheckTab: null, healthCheckRanAt: '2026-11-20T09:00:00.000Z' });
-    await settle();
-
-    expect(byId(element, 'health-check-card')).toBeNull();
-  });
-
   it('shows no tile when the home model cannot load, which the other tiles report', async () => {
     const element = build();
     getHomeModel.error();
@@ -112,20 +93,7 @@ describe('c-hub-health-check', () => {
     expect(byId(element, 'health-check-card')).toBeNull();
   });
 
-  it('says the tile could not open, with no button to a tab it cannot reach', async () => {
-    getSettingsLink.mockRejectedValueOnce(new Error('no'));
-    const element = build();
-    getHomeModel.emit({ healthCheckTab: TAB, healthCheckRanAt: null });
-    await settle();
-
-    byId(element, 'open-health-check').click();
-    await settle();
-    expect(byId(element, 'load-error')).not.toBeNull();
-    expect(byId(element, 'health-check-badge')).toBeNull();
-    expect(byId(element, 'open-health-check')).toBeNull();
-  });
-
-  it('opens the Health Check section of the Org Optimizer tab the model named', async () => {
+  it('opens the Org Checkup tab the model named', async () => {
     const element = build();
     getHomeModel.emit({ healthCheckTab: TAB, healthCheckRanAt: null });
     await settle();
@@ -134,8 +102,7 @@ describe('c-hub-health-check', () => {
     await settle();
     expect(mockNavigate).toHaveBeenCalledWith({
       type: 'standard__navItemPage',
-      attributes: { apiName: TAB },
-      state: { ns__section: 'healthCheck' }
+      attributes: { apiName: TAB }
     });
   });
 });

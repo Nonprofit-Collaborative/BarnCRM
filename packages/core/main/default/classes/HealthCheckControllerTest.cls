@@ -351,9 +351,9 @@ private class HealthCheckControllerTest {
 	}
 
 	@IsTest
-	static void theErrorLogTileIsCoresTile() {
+	static void lastRunReadsTheStoredResult() {
 		System.runAs(TestUsers.admin()) {
-			Assert.isNotNull(HealthCheckController.getErrorLogTile(5), 'The tile, read by Core');
+			Assert.isNotNull(HealthCheckController.getLastRun(), 'The stored last run, never null');
 		}
 	}
 }

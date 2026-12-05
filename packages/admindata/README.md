@@ -3,7 +3,7 @@
 ## Purpose
 
 The administrator's tools beyond Core, in one optional package for both editions: Org
-Optimizer (with Health Check and its fixes, Data Quality, Field Utilization, Picklist Usage,
+Optimizer (Data Quality, Field Utilization, Picklist Usage,
 the Data Dictionary, the AI Readiness export, Storage, Unused Setup and Access Explorer),
 Advanced Reporting, Address Verification and the Migration Assistant. Install it from Module
 Manager. Without it, Core runs as before and its pages that link here hide the link.
@@ -28,20 +28,19 @@ and is found as a `Migration_Kit__mdt` row, so any mix of modules works.
   Utilization Retention Days by `FieldUtilizationCleanup`, a `RecordCleanupExtension`) and
   `Archived_Record__b` (the archive big object). Its settings are fields of Core's BarnCRM
   Settings.
-- Apex: `HealthCheckRunner` (every check, in order; Core's `HealthCheckRun` seam),
-  `HealthCheckController` and `HealthCheckLastRun`, the checks (`HealthCheckAccessChecks`,
-  `HealthCheckHouseholdChecks`, `HealthCheckOrgShapeChecks`, `HealthCheckSettingsChecks`,
-  `OrgOptimizerObjectChecks`), the page controllers (`DataHygieneController`,
-  `FieldUtilizationController`, `DataDictionaryController`, `OrgOptimizerSetupController`,
-  `OrgOptimizerStorageController`, `AccessExplorerController`) and their services (among them
-  `PicklistUsageService` and `AutomationInventoryService`), the Health Check reads
-  `UserAccessSelector` and `PersonLinkOrphanSelector`, and `OrgOptimizerPostInstall`.
-- LWC: `orgOptimizer` (the page), `healthCheckPanel` and the section components.
+- Apex: `OrgOptimizerObjectChecks`, the page controllers (`OrgOptimizerPageController`, which
+  reads Core's Error Log tile and last Health Check run for the Overview badges,
+  `DataHygieneController`, `FieldUtilizationController`, `DataDictionaryController`,
+  `OrgOptimizerSetupController`, `OrgOptimizerStorageController`, `AccessExplorerController`)
+  and their services (among them `PicklistUsageService` and `AutomationInventoryService`), and
+  `OrgOptimizerPostInstall`.
+- LWC: `orgOptimizer` (the page) and the section components. Its Health Check tile and list
+  item open Core's `Org_Checkup` tab.
 - Custom metadata: the Org Optimizer section's Setting Definitions (thresholds, retention, the
-  Health and Error Log links).
+  Error Log link).
 - Permission sets: `Org_Optimizer_Admin` (BarnCRM Admin holders: every section) and
   `Org_Optimizer` (Staff, Read Only, Find and Export, Bulk Update and Bulk Delete holders:
-  Health Check to read, and Data Quality for Find and Export Records holders).
+  the Health Check badge, and Data Quality for Find and Export Records holders).
 - Tab: `Data_Hygiene` (label Org Optimizer). Labels: the files only this package reads.
 
 ### Archive and Backup
@@ -144,13 +143,13 @@ BarnCRM households in place. In beta.
 
 ## Stays in Core
 
-The Health Check vocabulary and seams (`HealthCheckService`, `HealthCheckExtension(s)`,
-`HealthCheckFixExtension`, `HealthCheckRun`, `HealthCheckFixes`, `HealthCheckSkew`), so module
-checks compile against Core alone; `BarnInstallCheck.runHealthCheck`, which reports
-`available` false without this package; `OrgLimitReader`
-(the admin digest reads limits too); Field History; the Error Log tile; the Home page's Health
-Check tile (`hubHealthCheck`) and the badge it shares with this package's page
-(`healthCheckBadge`); and the Help catalog entries and labels that Core and other modules also
+Health Check, whole: its seams (`HealthCheckService`, `HealthCheckExtension(s)`,
+`HealthCheckFixExtension`, `HealthCheckFixes`, `HealthCheckSkew`), so module checks compile
+against Core alone, the runner, Core's checks, `HealthCheckController`, `HealthCheckLastRun`,
+`healthCheckPanel` and its `Org_Checkup` tab; `BarnInstallCheck.runHealthCheck`;
+`OrgLimitReader` (the admin digest reads limits too); Field History; the Error Log tile; the
+Home page's Health Check tile (`hubHealthCheck`) and the badge it shares with this package's
+page (`healthCheckBadge`); and the Help catalog entries and labels that Core and other modules also
 use. For migration: `MigrationKitExtension` and `MigrationCheck` (the seam a module's kit
 implements), `Migration_Kit__mdt`, `NpspHouseholdSource` (NPSP detection and the Household
 Upkeep guard), `HouseholdWriter.saveAdoptionChanges`, and the Integrations page, which shows

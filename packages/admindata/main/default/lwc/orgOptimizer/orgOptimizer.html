@@ -61,32 +61,6 @@
                         </div>
                     </template>
 
-                    <template lwc:if={healthCheckOpened}>
-                        <div class={sectionClass.healthCheck} data-id="tab-healthCheck">
-                            <template lwc:if={showHealthCheck}>
-                                <c-health-check-panel
-                                    last-result-first={healthCheckLastResultFirst}
-                                ></c-health-check-panel>
-                            </template>
-                            <template lwc:else>
-                                <c-barn-empty-state
-                                    illustration="setup"
-                                    heading={labels.healthCheckNotRun}
-                                    message={labels.healthCheckIntro}
-                                    heading-level="2"
-                                    data-id="health-check-empty"
-                                >
-                                    <lightning-button
-                                        variant="brand"
-                                        label={labels.runHealthCheck}
-                                        onclick={handleRunHealthCheck}
-                                        data-id="run-health-check"
-                                    ></lightning-button>
-                                </c-barn-empty-state>
-                            </template>
-                        </div>
-                    </template>
-
                     <template lwc:if={isAdmin}>
                         <template lwc:if={fieldUtilizationOpened}>
                             <div class={sectionClass.fieldUtilization} data-id="tab-fieldUtilization">

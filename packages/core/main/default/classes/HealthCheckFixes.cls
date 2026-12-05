@@ -1,9 +1,7 @@
 /**
  * Runs one Health Check fix by its key: Core's own fixes and any
- * module's, through `HealthCheckFixExtension`. It stays in Core with the vocabulary
- * (`HealthCheckService`) so a module's fix, and the module's tests that press it, work without
- * the Org Optimizer module, which holds the panel and its controller. The controller runs a fix here, then the
- * whole report again.
+ * module's, through `HealthCheckFixExtension`. `HealthCheckController` runs a fix here, then the
+ * whole report again; a module's tests press their own fix here too.
  *
  * The panel sends back the fix scope of the finding the administrator confirmed. The fix runs
  * only when what it would change now is exactly that: otherwise something changed since Health
@@ -78,7 +76,7 @@ public with sharing class HealthCheckFixes {
 
 	/**
 	 * The same fix, then every installed module's findings read again with what it did: how a
-	 * module's test presses its own fix without the Org Optimizer module's full report.
+	 * module's test presses its own fix without the full report.
 	 */
 	@NamespaceAccessible
 	public static HealthCheckService.Report applyForModules(String fixKey, List<String> expectedScope) {

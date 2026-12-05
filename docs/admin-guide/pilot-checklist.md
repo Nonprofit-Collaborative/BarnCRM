@@ -19,7 +19,7 @@ Before you start:
    shape: Platform only, Sales or Service Cloud, NPSP installed, or Nonprofit Cloud.
 2. Check the edition and room needed in [Installing BarnCRM](installing.md), then install.
 3. Run the **Setup Assistant** to the end ([Setup Assistant](setup-assistant.md)).
-4. Run **Health Check** in Org Optimizer and fix anything it marks as needing attention
+4. Run **Health Check** on the Org Checkup tab and fix anything it marks as needing attention
    ([Health Check](health-check.md)).
 5. Load the sample data, or a small copy of your own data with names changed
    ([Sample Data](sample-data.md)).

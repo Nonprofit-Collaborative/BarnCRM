@@ -317,16 +317,14 @@ section's name.
 
 ### Health and Error Log
 
-Health Check and the Errors list each have one home, Org Optimizer, from the optional BarnCRM
-Admin and Data Management package. While it is installed, the **Health** section holds an
-**Open Health Check** button that opens Org Optimizer on its **Health Check** section, with
-the last run and a way to run it again, and the **Error Log** section starts with an **Open
-the Error Log** button that opens Org Optimizer on its **Errors** section; the rest of the
-Error Log section is the error settings (the digest and how long entries are kept). The
-package gives Staff and Read Only holders the Org Optimizer tab, so they read Health Check
-there; the Error Log button shows to someone with **Manage BarnCRM Settings** or **Find and
-Export Records**. Without the package the two sections hold
-only their settings.
+The **Health** section holds an **Open Health Check** button that opens the **Org Checkup**
+tab, with the last run and a way to run it again; every BarnCRM role has that tab. The Errors
+list has one home, Org Optimizer, from the optional BarnCRM Admin and Data Management package.
+While it is installed, the **Error Log** section starts with an **Open the Error Log** button
+that opens Org Optimizer on its **Errors** section; the rest of the Error Log section is the
+error settings (the digest and how long entries are kept). The Error Log button shows to
+someone with **Manage BarnCRM Settings** or **Find and Export Records**. Without the package
+the Error Log section holds only its settings.
 
 ### Setting Names
 

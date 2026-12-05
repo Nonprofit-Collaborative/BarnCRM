@@ -2,9 +2,8 @@ import { createElement } from 'lwc';
 import * as navigation from 'lightning/navigation';
 import { createApexTestWireAdapter as mockCreateApexTestWireAdapter } from '@salesforce/sfdx-lwc-jest';
 import OrgOptimizer from 'c/orgOptimizer';
-import getReport from '@salesforce/apex/HealthCheckController.getReport';
-import getLastRun from '@salesforce/apex/HealthCheckController.getLastRun';
-import getTile from '@salesforce/apex/HealthCheckController.getErrorLogTile';
+import getLastRun from '@salesforce/apex/OrgOptimizerPageController.getLastRun';
+import getTile from '@salesforce/apex/OrgOptimizerPageController.getErrorLogTile';
 import getChecks from '@salesforce/apex/DataHygieneController.getChecks';
 import getStorage from '@salesforce/apex/OrgOptimizerStorageController.getStorage';
 import getFindings from '@salesforce/apex/OrgOptimizerSetupController.getFindings';
@@ -23,14 +22,31 @@ jest.mock('@salesforce/customPermission/Find_And_Export_Records', () => ({ defau
 jest.mock('@salesforce/customPermission/Review_Duplicate_Suggestions', () => ({ default: false }), {
   virtual: true
 });
-jest.mock('@salesforce/apex/HealthCheckController.getReport', () => ({ default: jest.fn() }), {
-  virtual: true
-});
-jest.mock('@salesforce/apex/HealthCheckController.getLastRun', () => ({ default: jest.fn() }), {
-  virtual: true
+const mockNavigate = jest.fn();
+// The stub's CurrentPageReference adapter, with a Navigate the tests can read.
+jest.mock('lightning/navigation', () => {
+  const { createTestWireAdapter } = require('@salesforce/wire-service-jest-util');
+  const Navigate = Symbol('Navigate');
+  const NavigationMixin = (Base) =>
+    class extends Base {
+      [Navigate](...args) {
+        mockNavigate(...args);
+      }
+    };
+  NavigationMixin.Navigate = Navigate;
+  return {
+    CurrentPageReference: createTestWireAdapter(jest.fn()),
+    NavigationMixin,
+    __esModule: true
+  };
 });
 jest.mock(
-  '@salesforce/apex/HealthCheckController.getErrorLogTile',
+  '@salesforce/apex/OrgOptimizerPageController.getLastRun',
+  () => ({ default: jest.fn() }),
+  { virtual: true }
+);
+jest.mock(
+  '@salesforce/apex/OrgOptimizerPageController.getErrorLogTile',
   () => {
     const { createApexTestWireAdapter } = require('@salesforce/sfdx-lwc-jest');
     return { default: createApexTestWireAdapter(jest.fn()) };
@@ -125,7 +141,6 @@ function tileNamed(element, name) {
 
 describe('c-org-optimizer as an administrator', () => {
   beforeEach(() => {
-    getReport.mockResolvedValue({ findings: [] });
     getChecks.mockResolvedValue([]);
     getLastRun.mockResolvedValue({ ranAt: null });
     getTile.mockResolvedValue({ newCount: 0, newCountCapped: false, recent: [] });
@@ -157,8 +172,6 @@ describe('c-org-optimizer as an administrator', () => {
     expect(activeSection(element)).toBe('overview');
     expect(one(element, 'c-data-hygiene-console')).toBeNull();
     expect(one(element, 'c-field-utilization')).toBeNull();
-    expect(one(element, 'c-health-check-panel')).toBeNull();
-    expect(getReport).not.toHaveBeenCalled();
     expect(getChecks).not.toHaveBeenCalled();
     const groups = one(element, 'c-barn-tool-grid').groups;
     expect(groups.map((group) => group.tiles.map((tile) => tile.name))).toEqual([
@@ -323,20 +336,6 @@ describe('c-org-optimizer as an administrator', () => {
     expect(one(element, 'c-access-explorer')).not.toBeNull();
   });
 
-  // admin-14: Settings > Health and Error Log, and Home, open Org Optimizer at its section.
-  it('opens Health Check by page state, showing the stored run without running it', async () => {
-    getLastRun.mockResolvedValue({ ranAt: '2026-10-28T10:00:00Z', errors: 1, warnings: 0 });
-    const element = await render();
-
-    navigation.CurrentPageReference.emit({ state: { c__section: 'healthCheck' } });
-    await flush();
-
-    expect(activeSection(element)).toBe('healthCheck');
-    expect(one(element, 'lightning-combobox[data-id="show"]').value).toBe('healthCheck');
-    expect(one(element, 'c-health-check-panel').lastResultFirst).toBe(true);
-    expect(getReport).not.toHaveBeenCalled();
-  });
-
   it('opens Errors by a namespaced page state key', async () => {
     const element = await render();
 
@@ -356,6 +355,11 @@ describe('c-org-optimizer as an administrator', () => {
     navigation.CurrentPageReference.emit({ state: { c__section: 'nothingHere' } });
     await flush();
     expect(activeSection(element)).toBe('overview');
+
+    navigation.CurrentPageReference.emit({ state: { c__section: 'healthCheck' } });
+    await flush();
+    expect(activeSection(element)).toBe('overview');
+    expect(mockNavigate).not.toHaveBeenCalled();
   });
 
   it('creates the AI-Readiness Export only when its tab is first opened', async () => {
@@ -403,39 +407,22 @@ describe('c-org-optimizer as an administrator', () => {
     expect(getFindings).toHaveBeenCalledTimes(1);
   });
 
-  // Owner QA 2026-10-31: the tile said Warnings: 2 while the section said Health Check had not
-  // run. With a stored run, the section shows that run (no new run) so the two agree.
-  it('shows the stored run in the Health Check section without running it', async () => {
-    getLastRun.mockResolvedValue({ ranAt: '2026-10-28T10:00:00Z', errors: 0, warnings: 2 });
+  it('opens the Org Checkup tab from the Health Check list item and tile, and stays put', async () => {
     const element = await render();
 
     await activate(element, 'healthCheck');
-    const panel = one(element, 'c-health-check-panel');
-    expect(panel).not.toBeNull();
-    expect(panel.lastResultFirst).toBe(true);
-    expect(one(element, 'c-barn-empty-state[data-id="health-check-empty"]')).toBeNull();
-    expect(getReport).not.toHaveBeenCalled();
-  });
-
-  it('runs Health Check only when asked, and refreshes its badge back on the Overview', async () => {
-    const element = await render();
-
-    await activate(element, 'healthCheck');
-    expect(one(element, 'c-health-check-panel')).toBeNull();
-    expect(one(element, 'c-barn-empty-state[data-id="health-check-empty"]')).not.toBeNull();
-    expect(getReport).not.toHaveBeenCalled();
-
-    one(element, 'lightning-button[data-id="run-health-check"]').click();
-    await flush();
-
-    expect(one(element, 'c-health-check-panel')).not.toBeNull();
-    expect(getReport).toHaveBeenCalledTimes(1);
-
-    getLastRun.mockResolvedValue({ ranAt: '2026-10-28T10:00:00Z', errors: 0, warnings: 0 });
-    await activate(element, 'overview');
-    expect(tileNamed(element, 'healthCheck')).toMatchObject({
-      badgeLabel: 'All Clear',
-      badgeVariant: 'success'
+    expect(mockNavigate).toHaveBeenCalledWith({
+      type: 'standard__navItemPage',
+      attributes: { apiName: 'Org_Checkup' }
     });
+    expect(activeSection(element)).toBe('overview');
+
+    mockNavigate.mockClear();
+    one(element, 'c-barn-tool-grid').dispatchEvent(
+      new CustomEvent('select', { detail: { name: 'healthCheck' } })
+    );
+    await flush();
+    expect(mockNavigate).toHaveBeenCalledTimes(1);
+    expect(activeSection(element)).toBe('overview');
   });
 });

@@ -43,13 +43,13 @@ Measured 2026-11-04; the Mirror and Fundraising rows 2026-11-14. The install pre
 against your org.
 
 **BarnCRM Admin and Data Management** is optional and needs Core only: the Org Optimizer page
-and every section on it (Data Quality, Field Utilization, Access Explorer and the rest) with
-Health Check, the Archive and Backup tab (Backup Sets, Archive Rules, Archived Records), the
+and every section on it (Data Quality, Field Utilization, Access Explorer and the rest), the
+Archive and Backup tab (Backup Sets, Archive Rules, Archived Records), the
 Advanced Duplicates tab (similar-name pairing, Auto-Merge, Merge Records), Advanced Reporting,
 Address Verification, and the Migration Assistant with the NPSP and Nonprofit Cloud household
-tools. It is about 430,000 characters of Apex (comments left out), 67 custom labels and two
+tools. It is about 385,000 characters of Apex (comments left out), 64 custom labels and two
 custom objects (the saved field use counts and the archive big object). Without it there is
-no Org Optimizer tab, no Health Check, no Archive and Backup tab, no Advanced Duplicates tab,
+no Org Optimizer tab, no Archive and Backup tab, no Advanced Duplicates tab,
 no Advanced Reporting, no Address Verification and no Migration Assistant; the rest of BarnCRM
 works as before (see [Org Optimizer](org-optimizer.md#2-where-it-comes-from)).
 
@@ -148,8 +148,7 @@ sf org assign permset --name BarnCRM_Admin --target-org myorg
 echo 'CorePostInstall.runAsSourceDeploy();' | sf apex run --target-org myorg
 ```
 
-Then, with BarnCRM Admin and Data Management installed, open **Health Check** in **Org Optimizer**
-([Health Check](health-check.md)). Its **Settings**
+Then open **Health Check** on the **Org Checkup** tab ([Health Check](health-check.md)). Its **Settings**
 finding, **Setup never ran for**, names Core and every module whose setup steps have not run;
 choose **Finish Setup** there to run them for all of them at once. The same button is on each
 module's row in **BarnCRM Settings**, **Modules**

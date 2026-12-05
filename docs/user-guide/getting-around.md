@@ -154,8 +154,8 @@ until it resumes." It goes away by itself. Admins also see **Resume Automation**
 
 Admins also see the setup checklist and status tiles with a badge
 each (for example **All Clear**, **Not Run Yet** or **Overdue**). See
-[The BarnCRM Apps and Navigation](../admin-guide/barncrm-app.md). Health Check, with the optional
-Admin and Data Management package, is on the **Org Optimizer** tab ([Health Check](../admin-guide/health-check.md)).
+[The BarnCRM Apps and Navigation](../admin-guide/barncrm-app.md). Health Check is on the
+**Org Checkup** tab ([Health Check](../admin-guide/health-check.md)).
 
 ## To Read In-App Tips
 

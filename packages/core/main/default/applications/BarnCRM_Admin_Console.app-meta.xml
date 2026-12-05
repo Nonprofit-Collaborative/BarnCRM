@@ -71,8 +71,8 @@
     <shouldOverrideOrgTheme>false</shouldOverrideOrgTheme>
   </brand>
   <description>
-    The administrators' app with console navigation: BarnCRM Settings, the data tools, Org
-    Optimizer, Duplicate Matching, Automation, Run Log and Error Log, plus each installed
+    The administrators' app with console navigation: BarnCRM Settings, the data tools,
+    Duplicate Matching, Automation, Org Checkup, Run Log and Error Log, plus each installed
     module's admin tools, open side by side.
   </description>
   <formFactors>Large</formFactors>
@@ -86,6 +86,7 @@
   <tabs>Data_Manager</tabs>
   <tabs>Duplicate_Matching</tabs>
   <tabs>Automation</tabs>
+  <tabs>Org_Checkup</tabs>
   <tabs>Merge_Journal__c</tabs>
   <tabs>Error_Log__c</tabs>
   <uiType>Lightning</uiType>
@@ -101,6 +102,9 @@
     </mappings>
     <mappings>
       <tab>Automation</tab>
+    </mappings>
+    <mappings>
+      <tab>Org_Checkup</tab>
     </mappings>
     <mappings>
       <tab>Merge_Journal__c</tab>

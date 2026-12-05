@@ -1,6 +1,6 @@
 import { createElement } from 'lwc';
 import OrgOptimizer from 'c/orgOptimizer';
-import getLastRun from '@salesforce/apex/HealthCheckController.getLastRun';
+import getLastRun from '@salesforce/apex/OrgOptimizerPageController.getLastRun';
 
 jest.mock('@salesforce/customPermission/Manage_BarnCRM_Settings', () => ({ default: false }), {
   virtual: true
@@ -12,16 +12,16 @@ jest.mock('@salesforce/customPermission/Review_Duplicate_Suggestions', () => ({ 
   virtual: true
 });
 jest.mock(
-  '@salesforce/apex/HealthCheckController.getLastRun',
+  '@salesforce/apex/OrgOptimizerPageController.getLastRun',
   () => ({ default: jest.fn(() => Promise.resolve(null)) }),
   { virtual: true }
 );
 jest.mock(
-  '@salesforce/apex/HealthCheckController.getErrorLogTile',
+  '@salesforce/apex/OrgOptimizerPageController.getErrorLogTile',
   () => ({ default: jest.fn() }),
   { virtual: true }
 );
-import getErrorTile from '@salesforce/apex/HealthCheckController.getErrorLogTile';
+import getErrorTile from '@salesforce/apex/OrgOptimizerPageController.getErrorLogTile';
 
 // eslint-disable-next-line @lwc/lwc/no-async-operation
 const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
@@ -53,7 +53,8 @@ describe('c-org-optimizer for staff with Find and Export only', () => {
       'quality',
       'healthCheck'
     ]);
-    // Health Check reads for everyone who opens the page; the error count is for administrators.
+    // The Health Check badge reads for everyone who opens the page; the error count is for
+    // administrators.
     expect(getLastRun).toHaveBeenCalled();
     expect(getErrorTile).not.toHaveBeenCalledWith({ rowCount: 1 });
   });

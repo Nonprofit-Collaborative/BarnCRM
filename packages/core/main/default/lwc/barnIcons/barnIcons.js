@@ -28,6 +28,7 @@ const ICONS = Object.freeze({
   Import: 'custom:custom18',
   Import_Row__c: 'custom:custom83',
   Merge_Journal__c: 'custom:custom36',
+  Org_Checkup: 'custom:custom58',
   Organizations: 'custom:custom24',
   Record_Inspector: 'custom:custom38',
   Relationship__c: 'custom:custom37',
