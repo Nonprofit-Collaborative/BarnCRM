@@ -1,7 +1,7 @@
 # Households You Already Have in Nonprofit Cloud
 
 **Feature:** Nonprofit Cloud household guards; Household Model and conversion
-**Package:** Core (guards, Household Model); BarnCRM Admin and Data Management (the conversion section and its undo); BarnCRM Nonprofit (the conversion's source, its Migration Assistant kit and the drift report)
+**Package:** Core (guards, Household Model); BarnCRM Admin and Data Management (the conversion section, its source, its undo and its Migration Assistant kit); BarnCRM Nonprofit (the drift report)
 
 This page applies only to an org with Salesforce Nonprofit Cloud. In any other org, BarnCRM
 shows nothing described here.
@@ -52,14 +52,15 @@ because their Nonprofit Cloud group would be deleted with them. There is no sync
 either direction.
 
 **The drift report.** Health Check lists accounts whose Household Model and Nonprofit Cloud
-group disagree, so you can settle each one. It changes nothing for you.
+group disagree, so you can settle each one. It changes nothing for you. It comes with BarnCRM
+Nonprofit.
 
 ## How to Turn It On
 
 There is nothing to turn on. The guards and the Household Model field work in every org. The
 **Convert Nonprofit Cloud Households** section appears under **Households** on the **Migration
-Assistant** tab when the optional BarnCRM Admin and Data Management package and BarnCRM Nonprofit are installed and
-your org has Nonprofit Cloud's household objects, or when households were converted before (so
+Assistant** tab when the optional BarnCRM Admin and Data Management package is installed (BarnCRM
+Nonprofit is not needed) and your org has Nonprofit Cloud's household objects, or when households were converted before (so
 an undo is never hidden). It is also the step of the **NPC Households** kit (see
 [Migration Assistant](migration-assistant.md)). Keep BarnCRM Admin and Data Management installed for as long as
 you may want to undo a conversion.

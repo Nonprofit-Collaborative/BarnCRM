@@ -122,8 +122,8 @@ public with sharing class NpspHouseholdAdoptionService {
 	private static final String NPC_RUNS = NpspHouseholdSource.NPC + '-%';
 
 	/**
-	 * True when the Nonprofit Cloud panel belongs on the settings page: Mirror's source is
-	 * installed and finds the native objects, or something was converted earlier.
+	 * True when the Nonprofit Cloud panel belongs on the settings page: the Nonprofit Cloud
+	 * source (`NpcHouseholdSource`) finds the native objects, or something was converted earlier.
 	 */
 	public static Boolean isNpcOffered() {
 		NpspHouseholdSource source = NpspHouseholdSource.forKey(NpspHouseholdSource.NPC);

@@ -1,7 +1,8 @@
 /**
  * Nonprofit Cloud households as a source of Core's household adoption. Core finds this class by name
- * (`NpspHouseholdSource.forKey`) and runs the same preview, run, journal and undo it
- * runs for NPSP.
+ * (`NpspHouseholdSource.forKey`), and Convert Nonprofit Cloud Households in this package runs the
+ * same preview, run, journal and undo it runs for NPSP. It ships beside the conversion, so Core
+ * and BarnCRM Admin and Data Management convert households without BarnCRM Nonprofit.
  *
  * A candidate is an Account carrying a `PartyRelationshipGroup` of type Household whose record
  * type is not BarnCRM's Household and whose Household Model is neither Converted nor Nonprofit
@@ -68,7 +69,7 @@ public with sharing class NpcHouseholdSource extends NpspHouseholdSource impleme
 			String memberQuery = memberSelect(readableMemberFields());
 			if (memberQuery == null) {
 				ErrorLogger.logMessage(
-					BarnHelp.text('Giving', 'Mirror_NpcHouseholds_MembersUnreadable'),
+					BarnHelp.text('Migration', 'Migration_NpcHouseholds_MembersUnreadable'),
 					'NpcHouseholdSource',
 					ErrorLogger.SEVERITY_WARNING
 				);
@@ -287,7 +288,12 @@ public with sharing class NpcHouseholdSource extends NpspHouseholdSource impleme
 		if (stepKey != 'households' || (groupedForTest == null && !readable(GROUP_OBJECT))) {
 			return new MigrationCheck(0, 0);
 		}
-		Map<String, Object> binds = drift(new Map<String, Object>());
+		Map<String, Object> binds = new Map<String, Object>{
+			'household' => HouseholdService.householdRecordTypeId(),
+			'converted' => HouseholdSelector.MODEL_CONVERTED,
+			'pinned' => HouseholdSelector.MODEL_NATIVE,
+			'groupedForTest' => groupedForTest
+		};
 		Integer wanted = Database.countQueryWithBinds(
 			'SELECT COUNT() FROM Account WHERE ' +
 				grouped(true) +
@@ -305,68 +311,9 @@ public with sharing class NpcHouseholdSource extends NpspHouseholdSource impleme
 		return new MigrationCheck(wanted, done);
 	}
 
-	// ---------------------------------------------------------------------------------------
-	// The drift report, shown by NpcHouseholdHealthCheck
-	// ---------------------------------------------------------------------------------------
-
 	/** Test seam: the Accounts said to carry a native household group, in place of the query. */
 	@TestVisible
 	private static Set<Id> groupedForTest;
-	private static final Integer DRIFT_MOST = 1000;
-
-	/** Accounts whose model and native group disagree: how many, and the first few names. */
-	@NamespaceAccessible
-	public class Drift {
-		@NamespaceAccessible
-		public Integer count = 0;
-		@NamespaceAccessible
-		public List<String> names = new List<String>();
-	}
-
-	/**
-	 * (a) a BarnCRM household with a native household group not marked Converted, (b) marked
-	 * Nonprofit Cloud with no native household group, (c) marked Converted but no longer a
-	 * BarnCRM household. Read in the viewer's access; (a) and (b) need the native object. At
-	 * most 1,000 of each kind are counted.
-	 */
-	@NamespaceAccessible
-	public static Drift drift(Integer shown) {
-		Drift result = new Drift();
-		Map<String, Object> binds = drift(new Map<String, Object>());
-		List<String> queries = new List<String>{ 'RecordTypeId != :household AND Household_Model__c = :converted' };
-		if (groupedForTest != null || readable(GROUP_OBJECT)) {
-			queries.add(
-				'RecordTypeId = :household AND (Household_Model__c = null OR ' +
-					'Household_Model__c != :converted) AND ' +
-					grouped(true)
-			);
-			queries.add('Household_Model__c = :pinned AND ' + grouped(false));
-		}
-		for (String condition : queries) {
-			for (
-				SObject account : Database.queryWithBinds(
-					'SELECT Name FROM Account WHERE ' + condition + ' ORDER BY Name LIMIT ' + DRIFT_MOST,
-					binds,
-					AccessLevel.USER_MODE
-				)
-			) {
-				result.count++;
-				if (result.names.size() < shown) {
-					result.names.add((String) account.get('Name'));
-				}
-			}
-		}
-		return result;
-	}
-
-	/** The binds every query above names. */
-	private static Map<String, Object> drift(Map<String, Object> binds) {
-		binds.put('household', HouseholdService.householdRecordTypeId());
-		binds.put('converted', HouseholdSelector.MODEL_CONVERTED);
-		binds.put('pinned', HouseholdSelector.MODEL_NATIVE);
-		binds.put('groupedForTest', groupedForTest);
-		return binds;
-	}
 
 	/** The condition "carries (or does not carry) a native household group". */
 	@TestVisible

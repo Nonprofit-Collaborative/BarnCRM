@@ -1,10 +1,10 @@
 /**
- * The Nonprofit Cloud household source, kit and drift report. No test org has Nonprofit Cloud,
+ * The Nonprofit Cloud household source and kit. No test org has Nonprofit Cloud,
  * so native membership rows are handed in as rows, and the native household group is stood in for
  * by `groupedForTest`; the real path is shown as it behaves without the objects (nothing
  * available, nothing selected, nothing to check).
  */
-@IsTest(testFor='ApexClass:NpcHouseholdSource, ApexClass:NpcHouseholdHealthCheck')
+@IsTest(testFor='ApexClass:NpcHouseholdSource')
 private class NpcHouseholdSourceTest {
 	@TestSetup
 	static void createTestUser() {
@@ -331,64 +331,28 @@ private class NpcHouseholdSourceTest {
 	}
 
 	@IsTest
-	static void driftShowsOnlyTheFirstFewNamesButCountsAll() {
+	static void theKitCheckCountsGroupedAccountsAndThoseConverted() {
 		System.runAs(TestUsers.admin()) {
-			List<Account> back = new List<Account>();
-			for (Integer i = 0; i < 3; i++) {
-				back.add(
-					TestDataFactory.household(
-						new Account(Name = 'Drift Back ' + i, Household_Model__c = HouseholdSelector.MODEL_CONVERTED)
-					)
-				);
-			}
-			Database.insert(back, AccessLevel.SYSTEM_MODE);
-			NpcHouseholdSource.groupedForTest = new Set<Id>();
-
-			NpcHouseholdSource.Drift drift = NpcHouseholdSource.drift(1);
-
-			Assert.areEqual(3, drift.count, 'all three are counted');
-			Assert.areEqual(1, drift.names.size(), 'only one name is shown');
-		}
-	}
-
-	@IsTest
-	static void driftListsWhereModelAndGroupDisagreeAndTheCheckCounts() {
-		System.runAs(TestUsers.admin()) {
-			Account collision = HouseholdTestDataFactory.newHousehold('Drift Collision');
-			Account settled = HouseholdTestDataFactory.newHousehold('Drift Settled');
+			Account collision = HouseholdTestDataFactory.newHousehold('Check Collision');
+			Account settled = HouseholdTestDataFactory.newHousehold('Check Settled');
 			settled.Household_Model__c = HouseholdSelector.MODEL_CONVERTED;
-			Account pinnedNoGroup = TestDataFactory.household(
-				new Account(Name = 'Drift Pinned', Household_Model__c = HouseholdSelector.MODEL_NATIVE)
+			Account pinned = TestDataFactory.household(
+				new Account(Name = 'Check Pinned', Household_Model__c = HouseholdSelector.MODEL_NATIVE)
 			);
-			Account convertedBack = TestDataFactory.household(
-				new Account(Name = 'Drift Converted Back', Household_Model__c = HouseholdSelector.MODEL_CONVERTED)
-			);
-			Account waiting = TestDataFactory.organization(new Account(Name = 'Drift Waiting'));
+			Account waiting = TestDataFactory.organization(new Account(Name = 'Check Waiting'));
+			Account ungrouped = TestDataFactory.organization(new Account(Name = 'Check Ungrouped'));
 			Database.insert(
-				new List<Account>{ collision, settled, pinnedNoGroup, convertedBack, waiting },
+				new List<Account>{ collision, settled, pinned, waiting, ungrouped },
 				AccessLevel.SYSTEM_MODE
 			);
-			NpcHouseholdSource.groupedForTest = new Set<Id>{ collision.Id, settled.Id, waiting.Id };
+			NpcHouseholdSource.groupedForTest = new Set<Id>{ collision.Id, settled.Id, pinned.Id, waiting.Id };
 
 			Test.startTest();
-			NpcHouseholdSource.Drift drift = NpcHouseholdSource.drift(10);
 			MigrationCheck check = new NpcHouseholdSource().verify('households');
-			List<HealthCheckService.Finding> findings = new GivingHealthCheckExtension().findings();
 			Test.stopTest();
 
-			Assert.areEqual(3, drift.count, 'collision, pinned without a group, converted back');
-			Assert.isTrue(drift.names.contains('Drift Collision'), 'both models claim it');
-			Assert.isTrue(drift.names.contains('Drift Pinned'), 'no native group');
-			Assert.isTrue(drift.names.contains('Drift Converted Back'), 'not a household');
-			Assert.isFalse(drift.names.contains('Drift Settled'), 'converted on purpose');
-			Assert.isFalse(drift.names.contains('Drift Waiting'), 'native, not yet converted');
-			Assert.areEqual(3, check.source, 'three accounts carry a native household group');
+			Assert.areEqual(3, check.source, 'grouped accounts, less the one kept native');
 			Assert.areEqual(1, check.done, 'one of them is converted');
-			Boolean reported = false;
-			for (HealthCheckService.Finding finding : findings) {
-				reported |= finding.getKey() == NpcHouseholdHealthCheck.HOUSEHOLD_DRIFT_KEY;
-			}
-			Assert.isTrue(reported, 'Health Check shows the drift report');
 		}
 	}
 }

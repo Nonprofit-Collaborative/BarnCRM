@@ -20,7 +20,7 @@ public with sharing class MigrationController {
 		/** Adopt NPSP Households applies here (NPSP detected, or a run to undo). */
 		@AuraEnabled
 		public Boolean npspHouseholds;
-		/** Convert Nonprofit Cloud Households applies here (Mirror finds them, or a run to undo). */
+		/** Convert Nonprofit Cloud Households applies here (Nonprofit Cloud households found, or a run to undo). */
 		@AuraEnabled
 		public Boolean npcHouseholds;
 	}

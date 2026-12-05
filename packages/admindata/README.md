@@ -126,13 +126,16 @@ BarnCRM households in place. In beta.
 - Apex: `MigrationKitService` (kits, a run's view, actions, the source reader),
   `MigrationStageBatch` (stages a source into an Import Batch), `MigrationController`,
   `NpspHouseholdAdoptionService`, `NpspHouseholdAdoptionBatch` (adopt and undo),
-  `NpspHouseholdAdoptionController`, `MigrationPostInstall`.
+  `NpspHouseholdAdoptionController`, `MigrationPostInstall`, and `NpcHouseholdSource`, the
+  Nonprofit Cloud household source Core's `NpspHouseholdSource.forKey` finds by name (it reads
+  the native household objects only by describe and dynamic queries), so Core and this package
+  convert Nonprofit Cloud households without BarnCRM Nonprofit.
 - LWC: `migrationHome` (the Migration Assistant tab), `migrationAssistant` (one kit's steps,
   verification and retire checklist), `npspHouseholdAdoption` (the NPSP and Nonprofit Cloud
   household panels).
 - Custom metadata: kit `NPSP_People` with templates `NPSP_Migration_Relationships`,
   `NPSP_Migration_Affiliations` and `NPSP_Migration_Addresses` (destination records are
-  Core's); Setting Definition `Migration_Assistant_Page` (Settings, Integrations).
+  Core's); kit `NPC_Households` (its extension is `NpcHouseholdSource`); Setting Definition `Migration_Assistant_Page` (Settings, Integrations).
 - Permission set: `Migration_Admin` (given to BarnCRM Admin holders).
 - Tab: `Migration_Assistant`. Static resource: `BarnHelp_Migration`. Labels: `Migration`.
 

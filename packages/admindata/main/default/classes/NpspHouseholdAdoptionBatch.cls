@@ -11,7 +11,7 @@
  * Undo: reads the run's rows still Adopted and puts each Account back, when it still exists,
  * is still a Household and the person can edit it; every row ends Undone or Not Restored.
  *
- * An NPC run (its id starts `NPC-`) reads Mirror's source and also sets Household Model
+ * An NPC run (its id starts `NPC-`) reads the Nonprofit Cloud source (`NpcHouseholdSource`) and also sets Household Model
  * to Converted, journaling the model it had; its undo puts the model back, and any undo
  * leaves an Account with Household Member rows as it is.
  *

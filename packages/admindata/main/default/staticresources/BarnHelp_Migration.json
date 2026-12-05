@@ -52,6 +52,7 @@
     "Migration_NpcConversion_UndoButton": "Undo This Conversion",
     "Migration_NpcConversion_UndoMessage": "{0} households go back to the record type, Household Model, name setting and primary contact they had before, and the members this conversion added are removed.",
     "Migration_NpcConversion_UndoSummary": "Nonprofit Cloud household conversion undo finished: {0} put back, {1} not put back (the reasons follow in the Error Log).",
+    "Migration_NpcHouseholds_MembersUnreadable": "The Nonprofit Cloud household members could not be joined to their households: the running user cannot read Account Contact Relation Account or Contact. The households were read without members. Give the user read access to those fields and run the preview again.",
     "Migration_NpspAdoption_CandidateCount": "{0} NPSP households can be adopted.",
     "Migration_NpspAdoption_ConfirmMessage": "{0} household accounts become BarnCRM households. No NPSP field changes, and you can undo it from this section.",
     "Migration_NpspAdoption_ErrorCountChanged": "{0} households match now, not the {1} you confirmed. Refresh the panel and confirm the new number.",

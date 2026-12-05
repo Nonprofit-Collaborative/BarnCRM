@@ -1,6 +1,6 @@
 /**
- * The Nonprofit Cloud source of household adoption. Mirror's source is not in Core, so a fake with
- * the NPC key names ordinary Accounts as Nonprofit Cloud households: a conversion runs in
+ * The Nonprofit Cloud source of household adoption. No test org has Nonprofit Cloud, so a fake
+ * source with the NPC key (in place of `NpcHouseholdSource`) names ordinary Accounts as Nonprofit Cloud households: a conversion runs in
  * Junction mode, marks the Account Converted and journals the model it had, keeps its runs
  * apart from NPSP's, and its undo puts the model back except on a household with members.
  */
