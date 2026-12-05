@@ -6,8 +6,7 @@
  * the standardized street, city, state and postal code when Apply Corrections is on. Writes run
  * in user mode as the person whose save or job it is; a refused write is logged, never raised.
  *
- * Every lookup goes through the provider's Named Credential (`Barn_Smarty`, `Barn_Google_Address`);
- * the key is the External Credential principal's, merged into a header by Salesforce and never
+ * Every lookup goes through Smarty's Named Credential (`Barn_Smarty`); the key is the External Credential principal's, merged into a header by Salesforce and never
  * read by Apex. The person whose
  * save or job it is needs principal access: Address Verification Admin or Address Verification
  * User. Without it the lookup fails, is logged, and the address stays Unverified for the night.
@@ -15,7 +14,6 @@
 public with sharing class AddressVerifier {
 	public static final String MODULE = 'AddressVerification';
 	public static final String SMARTY = 'Smarty';
-	public static final String GOOGLE = 'Google';
 	public static final String VERIFIED = 'Verified';
 	public static final String FAILED = 'Failed';
 	public static final String UNVERIFIED = 'Unverified';
@@ -44,23 +42,8 @@ public with sharing class AddressVerifier {
 		'UNITED STATES',
 		'UNITED STATES OF AMERICA'
 	};
-	private static final Map<String, String> REGION_BY_NAME = new Map<String, String>{
-		'united states' => 'US',
-		'united states of america' => 'US',
-		'usa' => 'US',
-		'canada' => 'CA',
-		'united kingdom' => 'GB',
-		'great britain' => 'GB',
-		'australia' => 'AU',
-		'new zealand' => 'NZ',
-		'ireland' => 'IE',
-		'germany' => 'DE',
-		'france' => 'FR',
-		'mexico' => 'MX'
-	};
-	/** Paths under the `Barn_Smarty` and `Barn_Google_Address` Named Credentials. */
+	/** The path under the `Barn_Smarty` Named Credential. */
 	private static final String SMARTY_PATH = '/street-address';
-	private static final String GOOGLE_PATH = '/v1:validateAddress';
 	private static final String CONTEXT = 'AddressVerifier';
 
 	/** True while the module saves addresses, so its own handler leaves them alone. */
@@ -107,8 +90,9 @@ public with sharing class AddressVerifier {
 		return ModuleSettings.integerValue('Address_Verification_Nightly_Limit');
 	}
 
+	/** The address service: Smarty, which checks United States addresses. */
 	public static String provider() {
-		return ModuleSettings.text('Address_Verification_Provider') == GOOGLE ? GOOGLE : SMARTY;
+		return SMARTY;
 	}
 
 	/** The provider last connected, or null (run state, written when Check Connection runs). */
@@ -178,7 +162,7 @@ public with sharing class AddressVerifier {
 
 	/** The Named Credential of a provider, qualified for this org. */
 	public static String credential(String provider) {
-		return NamespaceUtil.qualify(provider == GOOGLE ? 'Barn_Google_Address' : 'Barn_Smarty');
+		return NamespaceUtil.qualify('Barn_Smarty');
 	}
 
 	/**
@@ -195,7 +179,7 @@ public with sharing class AddressVerifier {
 			Country__c = 'US'
 		);
 		try {
-			return new Http().send(provider == GOOGLE ? googleRequest(sample) : smartyRequest(sample)).getStatusCode();
+			return new Http().send(smartyRequest(sample)).getStatusCode();
 		} catch (Exception failed) {
 			failure.add(failed);
 			return null;
@@ -207,9 +191,9 @@ public with sharing class AddressVerifier {
 		return !ModuleManagerService.turnedOff().contains(MODULE.toLowerCase());
 	}
 
-	/** Whether the chosen provider can look this address up (Smarty: United States only). */
+	/** Whether Smarty can look this address up: United States addresses only. */
 	public static Boolean supports(Address__c address) {
-		return provider() == GOOGLE || isUnitedStates(address.Country__c);
+		return isUnitedStates(address.Country__c);
 	}
 
 	public static Boolean isUnitedStates(String country) {
@@ -312,7 +296,7 @@ public with sharing class AddressVerifier {
 	@TestVisible
 	private static Outcome lookUp(Address__c address) {
 		try {
-			return provider() == GOOGLE ? google(address) : smarty(address);
+			return smarty(address);
 		} catch (CalloutException failed) {
 			calloutFailed = true;
 			ErrorLogger.log(failed, CONTEXT + '.lookUp', address.Id);
@@ -377,85 +361,6 @@ public with sharing class AddressVerifier {
 		String plus4 = textOf(parts.get('plus4_code'));
 		outcome.postalCode = textOf(parts.get('zipcode')) + (String.isBlank(plus4) ? '' : '-' + plus4);
 		return outcome;
-	}
-
-	/**
-	 * Google's key goes in the `X-Goog-Api-Key` header, merged by Salesforce from the
-	 * `Barn_Google_Address` External Credential.
-	 */
-	private static HttpRequest googleRequest(Address__c address) {
-		Map<String, Object> given = new Map<String, Object>{
-			'addressLines' => linesOf(address.Street__c),
-			'locality' => address.City__c,
-			'administrativeArea' => address.State__c,
-			'postalCode' => address.Postal_Code__c
-		};
-		String region = regionOf(address.Country__c);
-		if (region != null) {
-			given.put('regionCode', region);
-		} else if (String.isNotBlank(address.Country__c)) {
-			((List<String>) given.get('addressLines')).add(address.Country__c);
-		}
-		HttpRequest request = new HttpRequest();
-		request.setMethod('POST');
-		request.setTimeout(20000);
-		request.setHeader('Content-Type', 'application/json');
-		request.setHeader('X-Goog-Api-Key', '{!$Credential.' + credential(GOOGLE) + '.ApiKey}');
-		request.setEndpoint('callout:' + credential(GOOGLE) + GOOGLE_PATH);
-		request.setBody(JSON.serialize(new Map<String, Object>{ 'address' => given }, true));
-		return request;
-	}
-
-	private static Outcome google(Address__c address) {
-		HttpResponse response = new Http().send(googleRequest(address));
-		if (response.getStatusCode() != 200) {
-			return null;
-		}
-		Map<String, Object> result = mapOf(
-			((Map<String, Object>) JSON.deserializeUntyped(response.getBody())).get('result')
-		);
-		Map<String, Object> verdict = mapOf(result.get('verdict'));
-		String granularity = textOf(verdict.get('validationGranularity'));
-		if (
-			(granularity != 'PREMISE' && granularity != 'SUB_PREMISE') ||
-			verdict.get('hasUnconfirmedComponents') == true
-		) {
-			return new Outcome(FAILED);
-		}
-		Map<String, Object> postal = mapOf(mapOf(result.get('address')).get('postalAddress'));
-		Outcome outcome = new Outcome(VERIFIED);
-		outcome.street = joined(
-			postal.get('addressLines') instanceof List<Object>
-				? (List<Object>) postal.get('addressLines')
-				: new List<Object>()
-		);
-		outcome.city = textOf(postal.get('locality'));
-		outcome.state = textOf(postal.get('administrativeArea'));
-		outcome.postalCode = textOf(postal.get('postalCode'));
-		return outcome;
-	}
-
-	/** A two-letter country code as is, a known country name as its code, else null. */
-	@TestVisible
-	private static String regionOf(String country) {
-		if (String.isBlank(country)) {
-			return null;
-		}
-		String trimmed = country.trim();
-		if (trimmed.length() == 2 && trimmed.isAlpha()) {
-			return trimmed.toUpperCase();
-		}
-		return REGION_BY_NAME.get(trimmed.toLowerCase());
-	}
-
-	private static List<String> linesOf(String street) {
-		List<String> lines = new List<String>();
-		for (String line : (street == null ? '' : street).split('\n')) {
-			if (String.isNotBlank(line)) {
-				lines.add(line.trim());
-			}
-		}
-		return lines;
 	}
 
 	private static String joined(List<Object> lines) {

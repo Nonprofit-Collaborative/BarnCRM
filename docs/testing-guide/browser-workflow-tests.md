@@ -109,7 +109,7 @@ Only point it at a scratch or test org: the tests create, change and delete reco
 | `migration.spec.js` | Migration Assistant | With kits: open the first and see its steps, then Back. With none (no NPSP, DLRS or Nonprofit Cloud): the empty state, and no Start Migration on Integrations. |
 | `org-optimizer.spec.js` | Health Check | Run Health Check (or Run Again); findings in groups; reopened, the page shows the last run's time. |
 | | Field Utilization | Field Utilization section, Contact: the fields are counted; Save; the counts saved as snapshots (deleted after). |
-| `address-verification.spec.js` | An address waits as Unverified | Address Verification Setup shows both providers Not connected and Verify Waiting Addresses unavailable; an address saved on a household reads Unverified. |
+| `address-verification.spec.js` | An address waits as Unverified | Address Verification Setup shows Smarty Not connected and Verify Waiting Addresses unavailable; an address saved on a household reads Unverified. |
 | `mirror.spec.js` | Campaign Sync | Copy appeals to campaigns on; the Campaign Sync page says it is on; a new appeal gets its Campaign. |
 | | Opportunity mirror | Opportunity mirror direction Gifts to Opportunities; the page shows the direction; a new gift gets a won Opportunity for its amount. |
 

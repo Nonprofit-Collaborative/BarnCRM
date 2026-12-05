@@ -1,6 +1,6 @@
 /**
  * Looking addresses up:
- * a Smarty match writes only Verified and today's date; Google's standardized parts are taken
+ * a Smarty match writes only Verified and today's date; its standardized parts are taken
  * only with Apply Corrections on; a vague answer is Failed and keeps the last date; Smarty never
  * looks up a non-US address; a provider error changes nothing and is logged; a change makes an
  * address Unverified and queues its lookup; the nightly batch takes only waiting addresses.
@@ -58,50 +58,33 @@ private class AddressVerifierTest {
 	}
 
 	@IsTest
-	static void googleCorrectionsAreTakenOnlyWhenSwitchedOn() {
+	static void correctionsAreTakenOnlyWhenSwitchedOn() {
 		System.runAs(AddressVerificationTestData.admin()) {
-			AddressVerificationTestData.connect(AddressVerifier.GOOGLE, true);
-			Address__c office = AddressVerificationTestData.addresses(1, 'Canada')[0];
-			AddressVerificationTestData.Provider google = new AddressVerificationTestData.Provider(
-				200,
-				AddressVerificationTestData.GOOGLE_FOUND
+			AddressVerificationTestData.connect(AddressVerifier.SMARTY, true);
+			Address__c home = AddressVerificationTestData.addresses(1, 'US')[0];
+			Test.setMock(
+				HttpCalloutMock.class,
+				new AddressVerificationTestData.Provider(200, AddressVerificationTestData.SMARTY_FOUND)
 			);
-			Test.setMock(HttpCalloutMock.class, google);
 
 			Test.startTest();
-			AddressVerifier.verify(new List<Id>{ office.Id });
+			AddressVerifier.verify(new List<Id>{ home.Id });
 			Test.stopTest();
 
-			Address__c after = AddressVerificationTestData.reread(office.Id);
+			Address__c after = AddressVerificationTestData.reread(home.Id);
 			Assert.areEqual('Verified', after.Verification_Status__c, 'Verified');
-			Assert.areEqual('290 Bremner Blvd', after.Street__c, 'Standardized street');
-			Assert.areEqual('Toronto', after.City__c, 'Standardized city');
-			Assert.areEqual('M5V 2T6', after.Postal_Code__c, 'Standardized postal code');
-			Assert.areEqual('Canada', after.Country__c, 'The country never changes');
-			Map<String, Object> sent = (Map<String, Object>) JSON.deserializeUntyped(google.requests[0].getBody());
-			Assert.areEqual(
-				'CA',
-				((Map<String, Object>) sent.get('address')).get('regionCode'),
-				'The country name is sent as its code'
-			);
-			String credential = AddressVerifier.credential(AddressVerifier.GOOGLE);
-			Assert.areEqual(
-				'callout:' + credential + '/v1:validateAddress',
-				google.requests[0].getEndpoint(),
-				'Through the Named Credential, no key in the address'
-			);
-			Assert.areEqual(
-				'{!$Credential.' + credential + '.ApiKey}',
-				google.requests[0].getHeader('X-Goog-Api-Key'),
-				'The key goes in the header Google reads'
-			);
+			Assert.areEqual('123 Main St', after.Street__c, 'Standardized street');
+			Assert.areEqual('Springfield', after.City__c, 'Standardized city');
+			Assert.areEqual('IL', after.State__c, 'Standardized state');
+			Assert.areEqual('62701-1234', after.Postal_Code__c, 'Standardized postal code');
+			Assert.areEqual('US', after.Country__c, 'The country never changes');
 		}
 	}
 
 	@IsTest
 	static void aVagueAnswerFailsAndKeepsTheLastDate() {
 		System.runAs(AddressVerificationTestData.admin()) {
-			AddressVerificationTestData.connect(AddressVerifier.GOOGLE, true);
+			AddressVerificationTestData.connect(AddressVerifier.SMARTY, true);
 			Address__c home = AddressVerificationTestData.addresses(1, 'US')[0];
 			Date earlier = Date.today().addYears(-2);
 			AddressVerifier.writing = true;
@@ -109,7 +92,10 @@ private class AddressVerifierTest {
 			AddressVerifier.writing = false;
 			Test.setMock(
 				HttpCalloutMock.class,
-				new AddressVerificationTestData.Provider(200, AddressVerificationTestData.GOOGLE_VAGUE)
+				new AddressVerificationTestData.Provider(
+					200,
+					'[{"delivery_line_1":"100 Main St","components":{},"analysis":{"dpv_match_code":"N"}}]'
+				)
 			);
 
 			Test.startTest();
@@ -219,11 +205,9 @@ private class AddressVerifierTest {
 	}
 
 	@IsTest
-	static void nothingIsLookedUpWhileTheChosenProviderIsNotConnected() {
+	static void nothingIsLookedUpWhileSmartyIsNotConnected() {
 		System.runAs(AddressVerificationTestData.admin()) {
-			// Google was connected, but Smarty is the provider chosen.
-			AddressVerificationTestData.connect(AddressVerifier.GOOGLE, false);
-			ModuleSettings.setForTest('Address_Verification_Provider', AddressVerifier.SMARTY);
+			AddressVerificationTestData.connect(null, false);
 			Address__c home = AddressVerificationTestData.addresses(1, null)[0];
 			AddressVerificationTestData.Provider smarty = new AddressVerificationTestData.Provider(
 				200,
@@ -363,11 +347,9 @@ private class AddressVerifierTest {
 	}
 
 	@IsTest
-	static void aRegionIsACodeOrAKnownName() {
+	static void theUnitedStatesIsKnownByAnyOfItsNames() {
 		System.runAs(AddressVerificationTestData.admin()) {
-			Assert.areEqual('DE', AddressVerifier.regionOf('de'), 'A two-letter code');
-			Assert.areEqual('GB', AddressVerifier.regionOf('United Kingdom'), 'A known name');
-			Assert.isNull(AddressVerifier.regionOf('Atlantis'), 'An unknown name');
+			Assert.isTrue(AddressVerifier.isUnitedStates(null), 'Blank counts');
 			Assert.isTrue(AddressVerifier.isUnitedStates('united states'), 'Any case');
 			Assert.isFalse(AddressVerifier.isUnitedStates('Mexico'), 'Another country');
 		}

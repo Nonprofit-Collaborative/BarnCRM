@@ -34,13 +34,6 @@ const credentials = (smartyConnected) => [
     externalCredential: 'Barn_Smarty',
     principal: 'Barn_Smarty_Key',
     parameters: 'AuthId, AuthToken'
-  },
-  {
-    provider: 'Google',
-    connected: false,
-    externalCredential: 'Barn_Google_Address',
-    principal: 'Barn_Google_Address_Key',
-    parameters: 'ApiKey'
   }
 ];
 
@@ -77,15 +70,12 @@ describe('c-address-verification-setup', () => {
     jest.clearAllMocks();
   });
 
-  it('shows each provider connected or not and where its key goes, with no key box', async () => {
+  it('shows whether Smarty is connected and where its key goes, with no key box', async () => {
     const element = await render(SETUP);
     expect(find(element, 'status-smarty').textContent).toBe(
       'c.AddressVerification_Setup_StatusConnected'
     );
-    expect(find(element, 'status-google').textContent).toBe(
-      'c.AddressVerification_Setup_StatusNotConnected'
-    );
-    expect(find(element, 'steps-google').textContent).toBe(
+    expect(find(element, 'steps-smarty').textContent).toBe(
       'c.AddressVerification_Setup_CredentialSteps'
     );
     expect(element.shadowRoot.querySelectorAll('lightning-input').length).toBe(0);
@@ -121,14 +111,14 @@ describe('c-address-verification-setup', () => {
 
   it('says plainly when a check fails', async () => {
     const element = await render({ ...SETUP, credentials: credentials(false) });
-    checkConnection.mockResolvedValue('Google could not be reached.');
+    checkConnection.mockResolvedValue('Smarty could not be reached.');
     getSetup.mockResolvedValue({ ...SETUP, credentials: credentials(false) });
-    find(element, 'check-google').click();
+    find(element, 'check-smarty').click();
     await flush();
     expect(find(element, 'message').variant).toBe('warning');
   });
 
-  it('disconnects one provider and shows a refusal', async () => {
+  it('disconnects and shows a refusal', async () => {
     const element = await render(SETUP);
     clearKeys.mockRejectedValue({ body: { message: 'Not allowed.' } });
     BarnConfirmModal.open.mockResolvedValue(true);
@@ -138,10 +128,11 @@ describe('c-address-verification-setup', () => {
     expect(find(element, 'error').message).toBe('Not allowed.');
   });
 
-  it('offers Disconnect only on the connected provider', async () => {
+  it('offers Disconnect only while connected', async () => {
     const element = await render(SETUP);
     expect(find(element, 'clear-smarty')).not.toBeNull();
-    expect(find(element, 'clear-google')).toBeNull();
+    const notConnected = await render({ ...SETUP, credentials: credentials(false) });
+    expect(find(notConnected, 'clear-smarty')).toBeNull();
   });
 
   it('disconnects only after the admin confirms', async () => {

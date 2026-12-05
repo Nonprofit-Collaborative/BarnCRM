@@ -1,7 +1,6 @@
 /**
- * The Address Verification Setup page: which provider is chosen and whether it is connected; where each
- * provider's key goes in Setup (External Credential, principal and parameter names, qualified for
- * this org); Check Connection, Clear and Verify Waiting Addresses. No key passes through here.
+ * The Address Verification Setup page: whether Smarty is connected; where its key goes in Setup
+ * (External Credential, principal and parameter names, qualified for this org); Check Connection, Clear and Verify Waiting Addresses. No key passes through here.
  * Thin: plain values and every text from the help catalog.
  *
  * Opened by holders of Address Verification Admin (class access). Checking, clearing and starting
@@ -107,7 +106,7 @@ public with sharing class AddressVerificationController {
 	}
 
 	private static void refuseUnlessProvider(String provider) {
-		if (provider != AddressVerifier.SMARTY && provider != AddressVerifier.GOOGLE) {
+		if (provider != AddressVerifier.SMARTY) {
 			throw UserErrors.message(BarnHelp.text('AddressVerification', 'AddressVerification_Error_BadProvider'));
 		}
 	}
@@ -128,7 +127,6 @@ public with sharing class AddressVerificationController {
 		result.canManage = HealthCheckService.canManageSettings();
 		String connected = AddressVerifier.connectedProvider();
 		result.credentials.add(credential(AddressVerifier.SMARTY, connected, 'Barn_Smarty_Key', 'AuthId, AuthToken'));
-		result.credentials.add(credential(AddressVerifier.GOOGLE, connected, 'Barn_Google_Address_Key', 'ApiKey'));
 		return result;
 	}
 

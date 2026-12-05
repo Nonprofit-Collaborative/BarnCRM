@@ -7,19 +7,16 @@ public class AddressVerificationTestData {
 	public static final String ADMIN = 'Address_Verification_Admin';
 
 	public static final String SMARTY_FOUND = '[{"delivery_line_1":"123 Main St","components":{"city_name":"Springfield","state_abbreviation":"IL","zipcode":"62701","plus4_code":"1234"},"analysis":{"dpv_match_code":"Y"}}]';
-	public static final String GOOGLE_FOUND = '{"result":{"verdict":{"validationGranularity":"PREMISE"},"address":{"postalAddress":{"regionCode":"CA","postalCode":"M5V 2T6","administrativeArea":"ON","locality":"Toronto","addressLines":["290 Bremner Blvd"]}}}}';
-	public static final String GOOGLE_VAGUE = '{"result":{"verdict":{"validationGranularity":"ROUTE","hasUnconfirmedComponents":true}}}';
 
 	public static User admin() {
 		return TestUsers.adminWith(ADMIN);
 	}
 
 	/**
-	 * The provider chosen and connected (as Check Connection leaves it; the key itself lives on
+	 * The provider recorded as connected (as Check Connection leaves it; the key itself lives on
 	 * its External Credential, which a test cannot fill), with the other choices given.
 	 */
 	public static void connect(String provider, Boolean corrections) {
-		ModuleSettings.setForTest('Address_Verification_Provider', provider);
 		ModuleSettings.setForTest('Address_Verification_Corrections', corrections);
 		ModuleSettings.setForTest('Address_Verification_On_Save', true);
 		ModuleSettings.setForTest('Address_Verification_Recheck', 12);

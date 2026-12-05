@@ -13,10 +13,10 @@ function fill(text, values) {
 }
 
 /**
- * The Address Verification Setup page (N-13). The controller returns the provider in use,
- * where each provider's key goes in Setup (External Credential and principal names, never a
- * value) and whether each is connected; the page checks a connection, forgets one, and starts the
- * check of waiting addresses. No key passes through it.
+ * The Address Verification Setup page. The controller returns the provider in use (Smarty),
+ * where its key goes in Setup (External Credential and principal names, never a value) and
+ * whether it is connected; the page checks the connection, forgets it, and starts the check of
+ * waiting addresses. No key passes through it.
  */
 export default class AddressVerificationSetup extends LightningElement {
   helpReady = isHelpLoaded('AddressVerification');
@@ -109,10 +109,7 @@ export default class AddressVerificationSetup extends LightningElement {
         stepsId: `steps-${id}`,
         checkId: `check-${id}`,
         clearId: `clear-${id}`,
-        heading:
-          credential.provider === 'Google'
-            ? helpText('AddressVerification', 'AddressVerification_Setup_GoogleHeading')
-            : helpText('AddressVerification', 'AddressVerification_Setup_SmartyHeading'),
+        heading: helpText('AddressVerification', 'AddressVerification_Setup_SmartyHeading'),
         status: credential.connected
           ? helpText('AddressVerification', 'AddressVerification_Setup_StatusConnected')
           : helpText('AddressVerification', 'AddressVerification_Setup_StatusNotConnected'),

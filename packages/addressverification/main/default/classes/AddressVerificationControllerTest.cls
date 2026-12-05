@@ -2,7 +2,7 @@
  * Address Verification Setup, Health Check and the nightly step: the page names where each key goes and
  * never holds one; Check Connection looks one address up through the Named Credential and records
  * the provider as connected only when it answered; a first save keeps the shipped choices;
- * Disconnect forgets one provider; someone who cannot manage settings changes nothing; Health
+ * Disconnect forgets the connection; someone who cannot manage settings changes nothing; Health
  * Check reports a provider not connected; the nightly step runs only once it is.
  */
 @IsTest(
@@ -33,14 +33,13 @@ private class AddressVerificationControllerTest {
 			AddressVerificationController.Setup setup = AddressVerificationController.getSetup();
 
 			Map<String, AddressVerificationController.Credential> found = byProvider(setup);
-			Assert.areEqual(2, found.size(), 'Both providers');
+			Assert.areEqual(1, found.size(), 'Smarty');
 			Assert.areEqual(
 				NamespaceUtil.qualify('Barn_Smarty'),
 				found.get(AddressVerifier.SMARTY).externalCredential,
 				'Qualified for this org'
 			);
 			Assert.areEqual('AuthId, AuthToken', found.get(AddressVerifier.SMARTY).parameters);
-			Assert.areEqual('ApiKey', found.get(AddressVerifier.GOOGLE).parameters);
 			Assert.isFalse(found.get(AddressVerifier.SMARTY).connected, 'Not yet');
 			Assert.isFalse(setup.ready, 'Nothing is looked up yet');
 		}
@@ -83,14 +82,11 @@ private class AddressVerificationControllerTest {
 	@IsTest
 	static void aFailedCheckSaysWhyAndDoesNotConnect() {
 		System.runAs(AddressVerificationTestData.admin()) {
-			AddressVerificationTestData.connect(AddressVerifier.GOOGLE, false);
-			Test.setMock(
-				HttpCalloutMock.class,
-				new AddressVerificationTestData.Provider(403, '{"error":{"status":"DENIED"}}')
-			);
+			AddressVerificationTestData.connect(AddressVerifier.SMARTY, false);
+			Test.setMock(HttpCalloutMock.class, new AddressVerificationTestData.Provider(403, 'Forbidden'));
 
 			Test.startTest();
-			String said = AddressVerificationController.checkConnection(AddressVerifier.GOOGLE);
+			String said = AddressVerificationController.checkConnection(AddressVerifier.SMARTY);
 			Test.stopTest();
 
 			Assert.isTrue(said.contains('403'), said);
@@ -100,12 +96,14 @@ private class AddressVerificationControllerTest {
 	}
 
 	@IsTest
-	static void disconnectingForgetsOneProvider() {
+	static void disconnectingForgetsTheConnection() {
 		System.runAs(AddressVerificationTestData.admin()) {
 			AddressVerificationTestData.connect(AddressVerifier.SMARTY, false);
 
-			AddressVerificationController.Setup kept = AddressVerificationController.clearKeys('Google');
-			Assert.isTrue(byProvider(kept).get(AddressVerifier.SMARTY).connected, 'Smarty kept');
+			Assert.isTrue(
+				byProvider(AddressVerificationController.getSetup()).get(AddressVerifier.SMARTY).connected,
+				'Connected'
+			);
 			AddressVerificationController.Setup cleared = AddressVerificationController.clearKeys('Smarty');
 			Assert.isFalse(byProvider(cleared).get(AddressVerifier.SMARTY).connected, 'Forgotten');
 			Assert.isFalse(cleared.ready, 'Nothing is looked up');
@@ -123,7 +121,7 @@ private class AddressVerificationControllerTest {
 		User staff = [SELECT Id FROM User WHERE LastName = 'Zzav Staff' WITH SYSTEM_MODE LIMIT 1];
 		System.runAs(staff) {
 			try {
-				AddressVerificationController.checkConnection(AddressVerifier.GOOGLE);
+				AddressVerificationController.checkConnection(AddressVerifier.SMARTY);
 				Assert.fail('Refused');
 			} catch (AuraHandledException expected) {
 				Assert.isNotNull(expected.getMessage(), 'Refused with a message');

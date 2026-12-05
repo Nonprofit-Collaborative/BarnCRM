@@ -117,10 +117,10 @@ CAPS = {
     # billing, Pay Online through Payments, financials and recognized revenue), and requests
     # and issues with the org-to-org request API.
     "projects": 123_700,
-    # Address Verification: the Smarty and Google lookups, the handler, the job, the setup page
+    # Address Verification: the Smarty lookups, the handler, the job, the setup page
     # controller and Health Check, Named Credentials checks, and no queued lookup for a saver
     # without principal access.
-    "addressverification": 23_600,
+    "addressverification": 20_200,
     # Advanced Reporting: one query service (allow-listed by describe, user mode, binds only,
     # aggregates and keyset pages) and post-install.
     "reporting": 16_700,

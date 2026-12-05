@@ -24,7 +24,7 @@
     </values>
     <values>
         <field>Description__c</field>
-        <value xsi:type="xsd:string">Marks a changed address Unverified and looks it up with your provider moments after it is saved. Switched off or paused, changed addresses keep their old verification status until the nightly check or Verify Waiting Addresses looks them up.</value>
+        <value xsi:type="xsd:string">Marks a changed address Unverified and looks it up with Smarty moments after it is saved. Switched off or paused, changed addresses keep their old verification status until the nightly check or Verify Waiting Addresses looks them up.</value>
     </values>
     <values>
         <field>Module__c</field>
