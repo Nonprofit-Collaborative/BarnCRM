@@ -77,7 +77,7 @@ takes the apps in a queued job: wait a minute and reload before checking the App
 ## T-APP-05: Home Works From the First Day, on Any Screen
 
 **Purpose:** confirm the Households quick link, the setup checklist on a phone, the first-run
-window's close button and the Storage and Limits icon.
+window's close button and the Org Optimizer tile icons.
 **Prerequisites:** admin; a staff user who has never opened **Households** (a new user is
 best); for step 5, an org where first-run setup is not finished.
 
@@ -89,7 +89,7 @@ best); for step 5, an org where first-run setup is not finished.
 | 3 | Widen the window past 768 pixels. | The checklist moves to the side column. It shows once. |
 | 4 | In an org where setup is finished, repeat step 2. | The **Setup Complete** tile is at the bottom of the page, not the top. |
 | 5 | In an org where first-run setup is not finished, open the home page as admin, then as staff. | Admin: the setup window's close button is greyed out and Escape does nothing. Staff: "An administrator needs to finish setting up BarnCRM." with a **Close** button; **Close**, the close button and Escape each close the window. |
-| 6 | Open **Org Optimizer**, **Overview**. | The **Storage and Limits** tile shows an icon, not an empty square. |
+| 6 | Open **Org Optimizer**, **Overview**. | Every tile, **Access Explorer** included, shows an icon, not an empty square. |
 | 7 | Run **Org Checkup** in an org without DLRS. | No finding names DLRS. In an org with DLRS installed, **Another App Does the Work of a BarnCRM Module** names it. |
 
 **Cleanup:** none.

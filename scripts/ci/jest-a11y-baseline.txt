@@ -132,8 +132,6 @@ migrationAssistant
 moduleManager
 npspHouseholdAdoption
 opportunityMirror
-optimizerSetup
-optimizerStorage
 orgOptimizer
 organizationAddress
 organizationAddressSettings

@@ -1,6 +1,6 @@
 # Org Optimizer and Org Checkup
 
-Scripts for the Org Optimizer page (its sections, Storage and Limits, Unused Setup) and Org Checkup (the Org Checkup tab, findings, fix buttons, read-only view, the Org Checkup component on Home). Org Checkup is in Core. Org Optimizer comes with the optional BarnCRM Admin and Data Management package: deploy it (`deploy-packages.sh` without `--core-only` does). Setup detail: [Org Optimizer](../admin-guide/org-optimizer.md), [Org Checkup](../admin-guide/health-check.md).
+Scripts for the Org Optimizer page (its sections, and its storage and unused setup findings in Org Checkup) and Org Checkup (the Org Checkup tab, findings, fix buttons, read-only view, the Org Checkup component on Home). Org Checkup is in Core. Org Optimizer comes with the optional BarnCRM Admin and Data Management package: deploy it (`deploy-packages.sh` without `--core-only` does). Setup detail: [Org Optimizer](../admin-guide/org-optimizer.md), [Org Checkup](../admin-guide/health-check.md).
 
 Before you start: an org from [Before you test](before-you-test.md), with Core deployed and sample data loaded unless a script says otherwise. In a [Core-only real-org sandbox](before-you-test.md#core-only-real-org-sandbox) there is no sample data, and the read-only reports (Org Checkup, storage, limits, Field Usage) read the real org. Do not select a fix button that changes an org-wide setting. In **BarnCRM Settings**, **General**, the **Org Optimizer and Org Checkup** feature is **On**. Data Quality, Duplicates and Field Usage have their own scripts in [Data Manager and job history](data-manager-and-job-history.md) and [Duplicates](duplicates.md).
 
@@ -13,17 +13,17 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | In the BarnCRM app, open the **Org Optimizer** tab. | The page name **Org Optimizer** once (no second title card), then **What in your org needs attention, one section at a time.** On your first visit **About This Tool** is open with a **Learn More** link that opens the admin guide in a new tab. **Overview** is selected. |
-| 2 | Read **Overview**. | Tiles with an icon and one line each, under **Check Your Data** (**Data Quality**, **Field Usage**, **Data Dictionary**, **AI-Readiness Export**) and **Check Your Setup** (**Org Checkup**, **Errors**, **Storage and Limits**, **Unused Setup**, **Access Explorer**). **Errors** has a badge (**{n} New** or **All Clear**); **Org Checkup** has **Not Run Yet** on a new org, otherwise the last run's result. No **Duplicates** (they are on the **Duplicate Manager** tab). |
-| 3 | Look at the section list on the left. | The same look as **BarnCRM Settings**: each section with its icon (the Overview tile's icon), **Overview** first, then **Check Your Data** (**Data Quality**, **Field Usage**, **Data Dictionary**, **AI-Readiness Export**) and **Check Your Setup** (**Org Checkup**, **Errors**, **Storage and Limits**, **Unused Setup**, **Access Explorer**). Each section has one heading and no card inside the page's card. |
-| 3a | Choose **Storage and Limits** in the list with the keyboard (Tab to the list, arrow keys, Enter). | The section opens and the focus moves to it; a screen reader reads **Storage and Limits**. |
-| 3b | Narrow the window below tablet width (or open the page on a phone). | The list is replaced by a **Show** box at the top. Choose **Unused Setup** in it: the section opens below and the focus moves to it. Widen the window again: the list is back with **Unused Setup** selected. |
+| 2 | Read **Overview**. | Tiles with an icon and one line each, under **Check Your Data** (**Data Quality**, **Field Usage**, **Data Dictionary**) and **Check Your Setup** (**Org Checkup**, **Errors**, **Access Explorer**). **Errors** has a badge (**{n} New** or **All Clear**); **Org Checkup** has **Not Run Yet** on a new org, otherwise the last run's result. No **Duplicates** (they are on the **Duplicate Manager** tab). |
+| 3 | Look at the section list on the left. | The same look as **BarnCRM Settings**: each section with its icon (the Overview tile's icon), **Overview** first, then **Check Your Data** (**Data Quality**, **Field Usage**, **Data Dictionary**) and **Check Your Setup** (**Org Checkup**, **Errors**, **Access Explorer**): seven in all. Each section has one heading and no card inside the page's card. |
+| 3a | Choose **Errors** in the list with the keyboard (Tab to the list, arrow keys, Enter). | The section opens and the focus moves to it; a screen reader reads **Errors**. |
+| 3b | Narrow the window below tablet width (or open the page on a phone). | The list is replaced by a **Show** box at the top. Choose **Access Explorer** in it: the section opens below and the focus moves to it. Widen the window again: the list is back with **Access Explorer** selected. |
 | 4 | Select the **Errors** tile. | The **Errors** section opens with the **Error Log** card: a count of new entries (or **Nothing has gone wrong. There is nothing to read here.**) and **Open the Error Log**. |
 | 5 | Choose **Org Checkup**. | The **Org Checkup** tab opens. Where the tile said **Not Run Yet**: an illustration, **Org Checkup Runs When You Ask**, **Org Checkup reads your org's setup, which can take a few seconds, so it runs only when you ask.** and **Run Org Checkup**. Where the tile showed a result: the same badge, **Last run** with a date and time, **{n} to fix, {n} to be aware of, {n} for your information.** matching the tile, and **Run Again**. Either way no check runs and no findings show yet. |
 | 6 | Click **Run Org Checkup** (or **Run Again**). | **Reading your org**, then the Org Checkup report with **What We Found in Your Org** and grouped findings. The button now reads **Run Again**. |
 | 7 | Go back to **Org Optimizer** and reload it. | On **Overview** the **Org Checkup** tile shows the run's result in the report's own words (**Needs Fixing: {n}**, **Worth Knowing: {n}** or **All Clear**). |
 | 7a | Run Org Checkup from the Org Checkup component added to BarnCRM Home (T-HC-07, step 5), then reload **Org Optimizer**, **Org Checkup** and Home. | The Org Optimizer **Org Checkup** tile shows that run's result, **Org Checkup** shows the same run under **Last run**, never **Org Checkup Runs When You Ask** beside a tile with a result, and Home's **Org Checkup** tile shows the same badge and counts. |
 | 7b | Open `/lightning/n/Data_Hygiene?c__section=errors`. | The page opens straight at **Errors**. `c__section=nothing` opens on **Overview**. |
-| 8 | Choose **Data Quality**, then **Storage and Limits**, then **Overview**. | **Data Quality** has **{n} Need Attention** or **All Clear**; **Storage and Limits** has **Data Storage {n}%**. Reload the page: **About This Tool** is now closed. |
+| 8 | Choose **Data Quality**, then **Overview**. | **Data Quality** has **{n} Need Attention** or **All Clear**. Reload the page: **About This Tool** is now closed. |
 
 **Cleanup:** None.
 
@@ -119,47 +119,47 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 
 **Cleanup:** None.
 
-## T-HC-08: Storage and Limits
+## T-HC-08: Storage and Limits Findings in Org Checkup
 
-**Purpose:** Confirm the read-only storage section shows the org's limits and BarnCRM's own records.
-**Prerequisites:** admin.
+**Purpose:** Confirm Org Checkup shows the org's limits and BarnCRM's own records, read only, to an administrator only.
+**Prerequisites:** admin; read-only; BarnCRM Admin and Data Management deployed.
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **Org Optimizer**, choose **Storage and Limits**. | **Your Org's Limits** lists **Data Storage (MB)**, **File Storage (MB)**, **API Requests in the Last 24 Hours**, **Background Jobs (Asynchronous Apex) in the Last 24 Hours**, **Single Emails Sent Today**, each with a bar and **N of N (N%)** beside it, and an amber **Near Limit** badge with a warning icon under any at 80% or more. |
-| 2 | Read **What BarnCRM Stores**. | **Records BarnCRM keeps for imports, undo and errors. Salesforce counts most records as 2 KB.** and a table with **Kind of Record**, **Records** and **About (MB)**. |
-| 3 | Look for anything that changes data. | Only **Refresh**. Click it: the numbers reload. |
+| 1 | As admin, open **Org Checkup** and click **Run Org Checkup** (or **Run Again**). | Under **Your Org**, **Storage and Limits**: "How much of the storage and daily limits of this org is used:" then **Data Storage**, **File Storage**, the daily API requests, background jobs and single emails, each as **N of N (N%)**. **Information** while every limit is below 80%, **Worth Knowing** from 80%, **Needs Fixing** from 95%. |
+| 2 | Find **What BarnCRM Stores**. | **Information**: "Records BarnCRM keeps for imports, undo and errors, which Salesforce counts at about 2 KB each:" then each kind of record with its count and about how many MB. |
+| 3 | Click **Archive Records** on **Storage and Limits**. | Record Finder opens with a note that the Change Records menu offers Archive Records. Nothing was deleted. |
+| 4 | Go back and click **View Archived Records** on **What BarnCRM Stores**. | The **Archive and Backup** tab opens on **Archived Records**. |
+| 5 | As read-only, run Org Checkup. | Neither finding is shown. |
 
 **Cleanup:** None.
 
-## T-HC-09: Unused Setup and Its Thresholds
+## T-HC-09: Unused Setup Findings and Their Thresholds
 
-**Purpose:** Confirm the read-only checks list counts and Setup links, and the thresholds are bounded settings.
-**Prerequisites:** admin.
+**Purpose:** Confirm each unused setup check that found something is one Org Checkup finding with names and a Setup link, and the thresholds are bounded settings.
+**Prerequisites:** admin; BarnCRM Admin and Data Management deployed.
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **Org Optimizer**, choose **Unused Setup**. | **Nothing here is changed for you. Open each item in Setup and decide whether to remove it.** Then seven checks, and a closed part titled **For Developers: Old Code and Flows** with five more (see T-HC-10), including **Active Users Who Have Not Logged In for 90 Days**, **Permission Sets Nobody Is Assigned**, **Reports Not Run for 365 Days**, **Email Templates Never Used**, **Scheduled Jobs Owned by Inactive Users**, **Objects Near Their Custom Field Limit**, **Record Types No Record Uses, or Inactive**. |
-| 2 | Read a check with a count above 0. | The count in a warning-colored badge, up to five names, and **Open in Setup** with a new-window icon. A check the org does not allow reads **Could not check: your access or this org does not allow it.** |
-| 3 | Click **Open in Setup** on one check. | The matching Setup page opens. Nothing was removed. |
+| 1 | Open **Org Checkup** and click **Run Again**. | Under **Your Org**, an **Information** finding for each check that found something, among **Active Users Who Have Not Logged In for 90 Days**, **Permission Sets Nobody Is Assigned**, **Reports Not Run for 365 Days**, **Email Templates Never Used**, **Scheduled Jobs Owned by Inactive Users**, **Objects Near Their Custom Field Limit** and **Record Types No Record Uses, or Inactive**. A check that found nothing shows nothing. |
+| 2 | Read one of them. | "{n} found, for example (up to five names). Nothing is changed for you: open them in Setup and decide whether to remove each one." and **Open in Setup**. A count past 1,000 says more than 1,000. If any check could not run, one finding **Some Unused Setup Checks Could Not Run** names it. |
+| 3 | Click **Open in Setup** on one finding. | The matching Setup page opens. Nothing was removed. |
 | 4 | In **BarnCRM Settings**, **Org Optimizer**, set **Days before a user is unused** to `10` and click **Save**. | Nothing is saved; the value is marked as outside its range (30 to 365). |
-| 5 | Set it to `60`, **Save**, then **Refresh** on **Unused Setup**. | **Your settings are saved.** The first check reads **Active Users Who Have Not Logged In for 60 Days**. |
+| 5 | Set it to `60`, **Save**, then **Run Again** on **Org Checkup**. | **Your settings are saved.** Where any user qualifies, the finding reads **Active Users Who Have Not Logged In for 60 Days**. |
 
 **Cleanup:** Set **Days before a user is unused** back to `90`.
 
-## T-HC-10: Technical Debt Checks Follow the Old API Version Setting
+## T-HC-10: Technical Debt Findings Follow the Old API Version Setting
 
-**Purpose:** Confirm the technical debt checks (For Developers: Old Code and Flows) list Apex and flows on old API versions, state what they do not cover, and follow a bounded setting.
-**Prerequisites:** admin.
+**Purpose:** Confirm the technical debt checks list Apex and flows on old API versions as Org Checkup findings and follow a bounded setting.
+**Prerequisites:** admin; BarnCRM Admin and Data Management deployed.
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **Org Optimizer**, choose **Unused Setup**. | Below the Unused Setup checks, a closed part titled **For Developers: Old Code and Flows** with an arrow; its checks are hidden. |
-| 1a | Select the title (or Tab to it and press Enter). | It opens (a screen reader reads it as expanded), with a line reading "Covers Apex classes, Apex triggers and flows... Not covered: validation rules, workflow rules, process builders...". Select it again: it closes. Open it for the next steps. |
-| 2 | Read the checks under **For Developers: Old Code and Flows**. | **Active Apex Classes Below API Version 50**, **Active Apex Triggers Below API Version 50**, **Flows Below API Version 50**, **Active Flows With No Description** and **Inactive Flows**, each with a count and **Open in Setup**. |
-| 3 | In **BarnCRM Settings**, **Org Optimizer**, set **Old API version** to `10` and click **Save**. | Nothing is saved; the value is marked as outside its range (21 to 80). |
-| 4 | Set it to `80`, **Save**, then **Refresh**. | The three version checks read **Below API Version 80**; **Active Apex Classes** shows a count above 0 with up to five names. |
-| 5 | Click **Open in Setup** on **Active Apex Classes**. | The Apex Classes page opens. Nothing was changed. |
+| 1 | In **BarnCRM Settings**, **Org Optimizer**, set **Old API version** to `10` and click **Save**. | Nothing is saved; the value is marked as outside its range (21 to 80). |
+| 2 | Set it to `80` and **Save**. | **Your settings are saved.** |
+| 3 | Open **Org Checkup** and click **Run Again**. | Under **Settings**, **Information** findings among **Active Apex Classes Below API Version 80**, **Active Apex Triggers Below API Version 80**, **Flows Below API Version 80**, **Active Flows With No Description** and **Inactive Flows**, each with a count, up to five names and **Open in Setup**. **Active Apex Classes Below API Version 80** is there. |
+| 4 | Click **Open in Setup** on **Active Apex Classes Below API Version 80**. | The Apex Classes page opens. Nothing was changed. |
 
 **Cleanup:** Set **Old API version** back to `50`.
 
@@ -263,7 +263,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | As the admin, open **Org Optimizer** and choose **AI-Readiness Export**. | **AI-Readiness Export**, the intro saying BarnCRM never sends anything to an AI service, a **Kinds of Record** picker with **Account**, **Contact** and Core's data objects under **Selected**, **Include Records** and **Include Data Quality Checks** ticked, **Include Fill Rates** unticked, **Review Sensitive Fields** enabled and **Download Pack** disabled, with a line saying to review first. |
+| 1 | As the admin, open **Org Optimizer**, choose **Data Dictionary** and press **AI-Readiness Export**. | The button shows as pressed and the export opens above the dictionary: **AI-Readiness Export**, the intro saying BarnCRM never sends anything to an AI service, a **Kinds of Record** picker with **Account**, **Contact** and Core's data objects under **Selected**, **Include Records** and **Include Data Quality Checks** ticked, **Include Fill Rates** unticked, **Review Sensitive Fields** enabled and **Download Pack** disabled, with a line saying to review first. |
 | 2 | Move everything except **Contact** out of **Selected**, tick **Include Fill Rates**, then click **Review Sensitive Fields**. | **Sensitive Fields** lists Contact fields with **Object**, **Field**, **API Name**, **Why It Is Flagged** and **In the Pack**, among them **Email** (Email address), **Mobile Phone** (Phone number), **Birthdate** (Birth date), **Last Name** (Name) and **Mailing Street** (Address). Every **In the Pack** reads **Leave Out**. **Download Pack** is enabled. |
 | 3 | Set **Last Name** to **Mask** and **Email** to **Keep**, then click **Download Pack**. | Progress lines (**Counting fill rates for Contact.**, **Reading records of Contact: {n} so far.**, **Writing the pack.**), then a file named **AI_Readiness_Export-** and today's date ending .zip downloads and **Downloaded the pack: 1 kinds of record and {n} records.** shows. |
 | 4 | Unzip it. | `README.md`, `schema.json`, `data-dictionary.csv` and `data/Contact.csv`. |
@@ -273,7 +273,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 | 8 | Download again with the same choices and compare `LastName` codes. | The codes differ from the first pack (each pack has its own key). |
 | 9 | Untick **Include Records**, click **Download Pack**. | The zip has no `data` folder, and `schema.json` has `"recordFile": null` for Contact. |
 | 10 | Add **Account** to **Selected**. | The sensitive field list goes and **Download Pack** is disabled until **Review Sensitive Fields** is pressed again. |
-| 11 | As staff (no Manage BarnCRM Settings), open **Org Optimizer**. | There is no **AI-Readiness Export** tile or tab. |
+| 11 | As staff (no Manage BarnCRM Settings), open **Org Optimizer**. | There is no **Data Dictionary** section, so no **AI-Readiness Export** button. |
 
 **Cleanup:** Delete the downloaded zip files.
 

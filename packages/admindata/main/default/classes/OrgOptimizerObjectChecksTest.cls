@@ -13,7 +13,7 @@ private class OrgOptimizerObjectChecksTest {
 	static void listsAnObjectAtItsFieldLimitAndNotOneFarBelowIt() {
 		System.runAs(TestUsers.admin()) {
 			OrgOptimizerObjectChecks.fieldLimitOverride = 1;
-			OrgOptimizerSetupController.Finding near = OrgOptimizerObjectChecks.nearFieldLimit();
+			OrgOptimizerSetupChecks.Finding near = OrgOptimizerObjectChecks.nearFieldLimit();
 
 			Assert.isFalse(near.failed, 'Describes are always readable.');
 			// Only the org's own fields count. With no namespace BarnCRM's Account fields are
@@ -41,14 +41,14 @@ private class OrgOptimizerObjectChecksTest {
 	@IsTest
 	static void listsAnAccountRecordTypeNoRecordUsesUntilOneDoes() {
 		System.runAs(TestUsers.admin()) {
-			OrgOptimizerSetupController.Finding before = OrgOptimizerObjectChecks.unusedRecordTypes();
+			OrgOptimizerSetupChecks.Finding before = OrgOptimizerObjectChecks.unusedRecordTypes();
 			Assert.isFalse(before.failed, 'Record types are readable by an administrator.');
 			Integer unusedBefore = before.count;
 			Assert.isTrue(unusedBefore >= 1, 'With no records, the Household type is unused.');
 
 			Database.insert(HouseholdTestDataFactory.newHousehold('The Used Household'), AccessLevel.SYSTEM_MODE);
 
-			OrgOptimizerSetupController.Finding after = OrgOptimizerObjectChecks.unusedRecordTypes();
+			OrgOptimizerSetupChecks.Finding after = OrgOptimizerObjectChecks.unusedRecordTypes();
 			Assert.areEqual(unusedBefore - 1, after.count, 'A household now uses its type.');
 			Assert.isTrue(after.examples.size() <= 5, 'At most five examples.');
 		}

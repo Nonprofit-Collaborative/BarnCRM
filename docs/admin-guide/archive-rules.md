@@ -153,8 +153,8 @@ Maria wants closed lost opportunities older than five years out of the way every
 ## 6. Archived Records: Looking Records Up
 
 Records a Big Object rule moved are listed on the **Archive and Backup** tab, **Archived
-Records**: select **Archived Records** in **Data Manager**, or press **View Archived Records** in
-Org Optimizer's **Storage and Limits**; both open it.
+Records**: select **Archived Records** in **Data Manager**, or press **View Archived Records** on
+the **What BarnCRM Stores** finding in Org Checkup; both open it.
 
 1. Choose a **Kind of Record**. Only kinds that have archived records are offered.
 2. Optionally set **Archived From** and **Archived To** to the dates the records were archived

@@ -223,7 +223,7 @@ fails the build. Never assume there is none either:
   `NamespacePrefix` in a subscriber org but the namespace in the namespace's own org, where
   Salesforce prefixes everything made; a lookup of the org's own accepts both. Checks that list
   only what the organization made keep `NamespacePrefix = null` and take a `@TestVisible`
-  override a test sets from a record it made (`OrgOptimizerSetupController.orgMadeNamespace`,
+  override a test sets from a record it made (`OrgOptimizerSetupChecks.orgMadeNamespace`,
   `ImportNewFieldController.orgMadeNamespace`).
 - A cursor's query (`Database.getCursorWithBinds`, `getPaginationCursor`) and a SOSL
   `RETURNING` clause name packaged objects and fields in full: `String.valueOf(X__c.SObjectType)`,

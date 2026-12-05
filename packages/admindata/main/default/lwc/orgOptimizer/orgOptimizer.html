@@ -72,24 +72,9 @@
                                 <c-data-dictionary></c-data-dictionary>
                             </div>
                         </template>
-                        <template lwc:if={aiExportOpened}>
-                            <div class={sectionClass.aiExport} data-id="tab-aiExport">
-                                <c-ai-readiness-export></c-ai-readiness-export>
-                            </div>
-                        </template>
                         <template lwc:if={errorsOpened}>
                             <div class={sectionClass.errors} data-id="tab-errors">
                                 <c-error-log-tile></c-error-log-tile>
-                            </div>
-                        </template>
-                        <template lwc:if={storageOpened}>
-                            <div class={sectionClass.storage} data-id="tab-storage">
-                                <c-optimizer-storage onsummary={handleStorageSummary}></c-optimizer-storage>
-                            </div>
-                        </template>
-                        <template lwc:if={setupOpened}>
-                            <div class={sectionClass.setup} data-id="tab-setup">
-                                <c-optimizer-setup></c-optimizer-setup>
                             </div>
                         </template>
                         <template lwc:if={accessExplorerOpened}>

@@ -26,6 +26,8 @@ admindata/NpcHouseholdSource.cls | public List<Map<String,Object>> rows(String,L
 admindata/NpcHouseholdSource.cls | public MigrationCheck verify(String)
 admindata/NpcHouseholdSource.cls | public NpcHouseholdSource()
 admindata/NpcHouseholdSource.cls | public class NpcHouseholdSource
+admindata/OrgOptimizerHealthCheckExtension.cls | public OrgOptimizerHealthCheckExtension()
+admindata/OrgOptimizerHealthCheckExtension.cls | public class OrgOptimizerHealthCheckExtension
 admindata/OrgOptimizerPostInstall.cls | public OrgOptimizerPostInstall()
 admindata/OrgOptimizerPostInstall.cls | public class OrgOptimizerPostInstall
 admindata/ReportingPostInstall.cls | public ReportingPostInstall()
@@ -902,7 +904,9 @@ core/OrgDate.cls | public static Date dateOf(Datetime)
 core/OrgDate.cls | public static Date today()
 core/OrgDate.cls | public static TimeZone zone()
 core/OrgDate.cls | public static void useTodayForTest(Date)
+core/OrgLimitReader.cls | public Integer getMax()
 core/OrgLimitReader.cls | public Integer getPercent()
+core/OrgLimitReader.cls | public Integer getUsed()
 core/OrgLimitReader.cls | public String getName()
 core/OrgLimitReader.cls | public class LimitUse
 core/OrgLimitReader.cls | public class OrgLimitReader

@@ -4,7 +4,8 @@
 
 ## What It Does
 
-The **AI-Readiness Export** section of **Org Optimizer** downloads one zip file (the pack) that
+The **AI-Readiness Export**, a button on the **Data Dictionary** section of **Org Optimizer**,
+downloads one zip file (the pack) that
 helps an AI tool of your choice understand your data: what each kind of record and field means,
 how records connect, how complete each field is, and, if you want, the records themselves with
 sensitive fields left out or masked.
@@ -29,8 +30,9 @@ same row limit, the same field security).
 ## How to Turn It On
 
 You need the BarnCRM Admin role (the BarnCRM Admin permission set, which carries the Manage
-BarnCRM Settings and Record Finder and Export Records permissions). It shows you the **AI-Readiness
-Export** section of the **Org Optimizer** tab. Nobody else sees it. There is nothing to schedule
+BarnCRM Settings and Record Finder and Export Records permissions). It shows you the **Data
+Dictionary** section of the **Org Optimizer** tab, with its **AI-Readiness Export** button.
+Nobody else sees it. There is nothing to schedule
 and no setting to change.
 
 **Include Records** and **Include Data Quality Checks** need Record Finder and Export Records. Without it
@@ -40,7 +42,8 @@ they are turned off and the page says why; the schema and dictionary still downl
 
 Start from the sample data (see [Sample data](sample-data.md)).
 
-1. Open the **Org Optimizer** tab and choose **AI-Readiness Export**.
+1. Open the **Org Optimizer** tab, choose **Data Dictionary** and press **AI-Readiness
+   Export**. The export opens above the dictionary; press the button again to close it.
 2. **Kinds of Record** starts with Core's data objects plus Account and Contact chosen, as in the
    Data Dictionary. For this walkthrough, move everything out of **Selected** except **Contact**.
 3. Leave **Include Records** ticked, and tick **Include Fill Rates**.

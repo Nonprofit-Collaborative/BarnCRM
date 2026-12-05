@@ -43,7 +43,7 @@ year at a time.
 Maria's org is close to its data storage limit. She wants to keep gifts from before 2015 in a
 file and take them out of Salesforce.
 
-1. Open **Org Optimizer**, **Storage and Limits**, and check **Data storage**. Select
+1. Run **Org Checkup** and read the **Storage and Limits** finding for **Data storage**. Select
    **Archive Records**: Record Finder opens, ready for an archive. (You can also start in **Record Finder**
    directly.)
 2. In Record Finder, choose **Gift**, add the condition **Close Date**, **less than**, `2015-01-01`, and

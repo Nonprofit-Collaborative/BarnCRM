@@ -270,7 +270,7 @@ Test contacts for the delete scripts: create three contacts with first names `De
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **Org Optimizer**, **Storage and Limits**, and select **Archive Records**. | Record Finder opens with a note that the Change Records menu offers Archive Records. As a user without BarnCRM Bulk Delete the button is not shown. |
+| 1 | Run **Org Checkup** and select **Archive Records** on the **Storage and Limits** finding. | Record Finder opens with a note that the Change Records menu offers Archive Records. As a user without BarnCRM Bulk Delete the button is not shown. |
 | 2 | Query **Contact** where **Last Name** **equals** `Arctest` and **First Name** **not equal to** `Arc4`, **Run**, open **Change Records** and choose **Archive Records**. | A panel **Archive Records** with **Preview**, **Confirm**, **Run**, and no **Download a Backup First** button. |
 | 3 | **Preview**, type `3`, and select **Archive and Delete 3 Records**. | The progress shows the file being saved, then the delete; finally "3 matched: 3 deleted, 0 refused." Two notifications: the file is saved, and the delete finished. |
 | 4 | Open **Files**. | A file `Contact-<today>-<tag>-part-1` owned by you: a heading row of field API names (`Id`, `FirstName`, `LastName` and the rest you can read) and three rows. |
@@ -384,7 +384,7 @@ Test contacts for the delete scripts: create three contacts with first names `De
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | Open **Data Manager** as the second user. | No **Archived Records** tile. |
-| 2 | As the admin, open **Org Optimizer**, **Storage and Limits**, and press **View Archived Records**. | The **Archive and Backup** tab opens on **Archived Records**, which says each archived record holds every field the archiving person could read. |
+| 2 | As the admin, run **Org Checkup** and press **View Archived Records** on the **What BarnCRM Stores** finding. | The **Archive and Backup** tab opens on **Archived Records**, which says each archived record holds every field the archiving person could read. |
 | 3 | Choose **Contact** and press **Show**. | Big1 to Big4 are listed newest first, with Original Id, Archived, Rule `Arcbig people` and Archived By. Setting **Archived From** and **Archived To** to yesterday and pressing **Show** lists nothing. |
 | 4 | Press **View** on Big1. | Its fields (First Name Big1, Last Name Arcbig, Reports To Id and the others) are listed. |
 | 5 | As the third user, open the panel and show Contact. | Rows show, but no tick boxes and no **Restore**. |

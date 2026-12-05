@@ -15,15 +15,11 @@ import QUALITY from '@salesforce/label/c.Core_DataHygiene_PageTitle';
 import FIELD_UTILIZATION from '@salesforce/label/c.Core_FieldUtilization_PageTitle';
 import DATA_DICTIONARY from '@salesforce/label/c.Core_DataDictionary_PageTitle';
 import ACCESS_EXPLORER from '@salesforce/label/c.Core_AccessExplorer_Title';
-import AI_EXPORT from '@salesforce/label/c.Core_OrgOptimizer_AiExport';
 import HEALTH_CHECK from '@salesforce/label/c.Core_HealthCheck_Title';
 import ERRORS from '@salesforce/label/c.Core_OrgOptimizer_Errors';
-import STORAGE from '@salesforce/label/c.Core_OrgOptimizer_Storage';
-import SETUP from '@salesforce/label/c.Core_OrgOptimizer_Setup';
 import BADGE_ALL_CLEAR from '@salesforce/label/c.Core_OrgOptimizer_BadgeAllClear';
 import BADGE_NEW from '@salesforce/label/c.Core_OrgOptimizer_BadgeNew';
 import BADGE_NEED_ATTENTION from '@salesforce/label/c.Core_OrgOptimizer_BadgeNeedAttention';
-import BADGE_DATA_STORAGE from '@salesforce/label/c.Core_OrgOptimizer_BadgeDataStorage';
 import SHOW from '@salesforce/label/c.Core_DataJobs_Show';
 import SECTIONS from '@salesforce/label/c.Core_Settings_SectionsHeading';
 import { helpText, isHelpLoaded, loadHelp } from 'c/barnHelpText';
@@ -41,9 +37,6 @@ const ORG_CHECKUP_TAB = 'Org_Checkup';
 const SECTION_STATE_KEY = /(^|__)section$/;
 const LEARN_MORE_URL =
   'https://github.com/Nonprofit-Collaborative/BarnCRM/blob/main/docs/admin-guide/org-optimizer.md';
-/** Storage use at or above these percentages is shown in warning and error colors. */
-const STORAGE_WARNING = 80;
-const STORAGE_ERROR = 95;
 
 function badge(label, variant) {
   return { badgeLabel: label, badgeVariant: variant };
@@ -55,10 +48,11 @@ function badge(label, variant) {
  * section per tool, chosen from the same vertical navigation with icons as BarnCRM Settings, or from a Show box under medium width; after a choice the focus
  * moves to the section. A link opens a section by page state (`c__section=errors`). A section's
  * component is created only when it is first opened, and stays, so opening the page runs no check.
- * The Org Checkup tile and list item open Core's Org Checkup tab, where Org Checkup runs; the
- * tile badges the stored last run. Tile badges show only what is already known: the unread error
- * count and the last Org Checkup run (two small reads; the error count for administrators
- * only), and the Data Quality and Storage results once those sections have reported them. Data
+ * The Org Checkup tile and list item open Core's Org Checkup tab, where Org Checkup runs, with
+ * the storage and unused setup findings; the tile badges the stored last run. Tile badges show
+ * only what is already known: the unread error count and the last Org Checkup run (two small
+ * reads; the error count for administrators only), and the Data Quality result once that
+ * section has reported it. The AI-Readiness Export opens from Data Dictionary. Data
  * Quality needs Find and Export Records; the other sections need Manage BarnCRM Settings. Each
  * embedded component keeps its own server check. Duplicates are on the Duplicate Manager tab.
  */
@@ -78,11 +72,8 @@ export default class OrgOptimizer extends NavigationMixin(LightningElement) {
     fieldUtilization: FIELD_UTILIZATION,
     dataDictionary: DATA_DICTIONARY,
     accessExplorer: ACCESS_EXPLORER,
-    aiExport: AI_EXPORT,
     healthCheck: HEALTH_CHECK,
     errors: ERRORS,
-    storage: STORAGE,
-    setup: SETUP,
     show: SHOW,
     sections: SECTIONS
   };
@@ -157,32 +148,12 @@ export default class OrgOptimizer extends NavigationMixin(LightningElement) {
           'standard:article'
         )
       );
-      dataTiles.push(
-        this.tile(
-          'aiExport',
-          AI_EXPORT,
-          helpText('Core', 'Core_OrgOptimizer_AiExportText'),
-          'standard:data_mapping'
-        )
-      );
       setupTiles.push(
         this.tile(
           'errors',
           ERRORS,
           helpText('Core', 'Core_OrgOptimizer_ErrorsText'),
           'standard:incident'
-        ),
-        this.tile(
-          'storage',
-          STORAGE,
-          helpText('Core', 'Core_OrgOptimizer_StorageText'),
-          'standard:data_model'
-        ),
-        this.tile(
-          'setup',
-          SETUP,
-          helpText('Core', 'Core_OrgOptimizer_SetupText'),
-          'standard:settings'
         ),
         this.tile(
           'accessExplorer',
@@ -292,20 +263,6 @@ export default class OrgOptimizer extends NavigationMixin(LightningElement) {
     );
   }
 
-  handleStorageSummary(event) {
-    const percent = event.detail && event.detail.dataStoragePercent;
-    if (percent === undefined || percent === null) {
-      return;
-    }
-    let variant = '';
-    if (percent >= STORAGE_ERROR) {
-      variant = 'error';
-    } else if (percent >= STORAGE_WARNING) {
-      variant = 'warning';
-    }
-    this.setBadge('storage', badge(BADGE_DATA_STORAGE.replace('{0}', percent), variant));
-  }
-
   get qualityOpened() {
     return Boolean(this.opened.quality);
   }
@@ -318,20 +275,8 @@ export default class OrgOptimizer extends NavigationMixin(LightningElement) {
     return Boolean(this.opened.dataDictionary);
   }
 
-  get aiExportOpened() {
-    return Boolean(this.opened.aiExport);
-  }
-
   get errorsOpened() {
     return Boolean(this.opened.errors);
-  }
-
-  get storageOpened() {
-    return Boolean(this.opened.storage);
-  }
-
-  get setupOpened() {
-    return Boolean(this.opened.setup);
   }
 
   get accessExplorerOpened() {

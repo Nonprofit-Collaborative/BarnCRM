@@ -43,14 +43,6 @@
     <apexClass>OrgOptimizerPageController</apexClass>
     <enabled>true</enabled>
   </classAccesses>
-  <classAccesses>
-    <apexClass>OrgOptimizerSetupController</apexClass>
-    <enabled>true</enabled>
-  </classAccesses>
-  <classAccesses>
-    <apexClass>OrgOptimizerStorageController</apexClass>
-    <enabled>true</enabled>
-  </classAccesses>
   <fieldPermissions>
     <editable>true</editable>
     <field>Archived_Record__b.Owner_Id__c</field>

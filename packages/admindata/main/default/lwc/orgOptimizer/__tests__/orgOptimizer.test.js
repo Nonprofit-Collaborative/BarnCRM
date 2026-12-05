@@ -5,8 +5,6 @@ import OrgOptimizer from 'c/orgOptimizer';
 import getLastRun from '@salesforce/apex/OrgOptimizerPageController.getLastRun';
 import getTile from '@salesforce/apex/OrgOptimizerPageController.getErrorLogTile';
 import getChecks from '@salesforce/apex/DataHygieneController.getChecks';
-import getStorage from '@salesforce/apex/OrgOptimizerStorageController.getStorage';
-import getFindings from '@salesforce/apex/OrgOptimizerSetupController.getFindings';
 
 jest.mock('@salesforce/customPermission/Manage_BarnCRM_Settings', () => ({ default: true }), {
   virtual: true
@@ -62,16 +60,6 @@ jest.mock(
   },
   { virtual: true }
 );
-jest.mock(
-  '@salesforce/apex/OrgOptimizerStorageController.getStorage',
-  () => ({ default: jest.fn() }),
-  { virtual: true }
-);
-jest.mock(
-  '@salesforce/apex/OrgOptimizerSetupController.getFindings',
-  () => ({ default: jest.fn() }),
-  { virtual: true }
-);
 jest.mock('@salesforce/apex/DataHygieneController.getChecks', () => ({ default: jest.fn() }), {
   virtual: true
 });
@@ -94,11 +82,6 @@ jest.mock('@salesforce/label/c.Core_OrgOptimizer_BadgeAllClear', () => ({ defaul
 jest.mock('@salesforce/label/c.Core_OrgOptimizer_BadgeNotRun', () => ({ default: 'Not Run Yet' }), {
   virtual: true
 });
-jest.mock(
-  '@salesforce/label/c.Core_OrgOptimizer_BadgeDataStorage',
-  () => ({ default: 'Data Storage {0}%' }),
-  { virtual: true }
-);
 
 // eslint-disable-next-line @lwc/lwc/no-async-operation
 const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
@@ -175,8 +158,8 @@ describe('c-org-optimizer as an administrator', () => {
     expect(getChecks).not.toHaveBeenCalled();
     const groups = one(element, 'c-barn-tool-grid').groups;
     expect(groups.map((group) => group.tiles.map((tile) => tile.name))).toEqual([
-      ['quality', 'fieldUtilization', 'dataDictionary', 'aiExport'],
-      ['healthCheck', 'errors', 'storage', 'setup', 'accessExplorer']
+      ['quality', 'fieldUtilization', 'dataDictionary'],
+      ['healthCheck', 'errors', 'accessExplorer']
     ]);
     tiles(element).forEach((tile) => expect(tile.iconName).toMatch(/^standard:/));
   });
@@ -192,11 +175,8 @@ describe('c-org-optimizer as an administrator', () => {
       'quality',
       'fieldUtilization',
       'dataDictionary',
-      'aiExport',
       'healthCheck',
       'errors',
-      'storage',
-      'setup',
       'accessExplorer'
     ]);
     expect(items[0].iconName).toBe('custom:custom94');
@@ -253,7 +233,6 @@ describe('c-org-optimizer as an administrator', () => {
     });
     expect(tileNamed(element, 'healthCheck').badgeLabel).toBe('Not Run Yet');
     expect(tileNamed(element, 'quality').badgeLabel).toBeUndefined();
-    expect(tileNamed(element, 'storage').badgeLabel).toBeUndefined();
   });
 
   it('badges Org Checkup from its last run', async () => {
@@ -273,25 +252,17 @@ describe('c-org-optimizer as an administrator', () => {
     expect(tileNamed(element, 'errors').badgeLabel).toBeUndefined();
   });
 
-  it('badges Data Quality and Storage once their sections report', async () => {
+  it('badges Data Quality once its section reports', async () => {
     const element = await render();
 
     await activate(element, 'quality');
     one(element, 'c-data-hygiene-console').dispatchEvent(
       new CustomEvent('summary', { detail: { needsAttention: 2 } })
     );
-    await activate(element, 'storage');
-    one(element, 'c-optimizer-storage').dispatchEvent(
-      new CustomEvent('summary', { detail: { dataStoragePercent: 85 } })
-    );
     await flush();
 
     expect(tileNamed(element, 'quality')).toMatchObject({
       badgeLabel: '2 Need Attention',
-      badgeVariant: 'warning'
-    });
-    expect(tileNamed(element, 'storage')).toMatchObject({
-      badgeLabel: 'Data Storage 85%',
       badgeVariant: 'warning'
     });
   });
@@ -362,15 +333,6 @@ describe('c-org-optimizer as an administrator', () => {
     expect(mockNavigate).not.toHaveBeenCalled();
   });
 
-  it('creates the AI-Readiness Export only when its tab is first opened', async () => {
-    const element = await render();
-    expect(one(element, 'c-ai-readiness-export')).toBeNull();
-
-    await activate(element, 'aiExport');
-
-    expect(one(element, 'c-ai-readiness-export')).not.toBeNull();
-  });
-
   it('opens a section from its Overview tile', async () => {
     const element = await render();
 
@@ -383,28 +345,12 @@ describe('c-org-optimizer as an administrator', () => {
     expect(one(element, 'c-field-utilization')).not.toBeNull();
   });
 
-  it('reads storage and errors only when their sections are opened', async () => {
-    getStorage.mockResolvedValue({ countCap: 10000, limits: [], ownObjects: [] });
+  it('reads errors only when their section is opened', async () => {
     const element = await render();
-    expect(getStorage).not.toHaveBeenCalled();
     expect(one(element, 'c-error-log-tile')).toBeNull();
-
-    await activate(element, 'storage');
-    expect(one(element, 'c-optimizer-storage')).not.toBeNull();
-    expect(getStorage).toHaveBeenCalledTimes(1);
 
     await activate(element, 'errors');
     expect(one(element, 'c-error-log-tile')).not.toBeNull();
-  });
-
-  it('reads unused setup only when its section is opened', async () => {
-    getFindings.mockResolvedValue({ countCap: 1000, findings: [] });
-    const element = await render();
-    expect(getFindings).not.toHaveBeenCalled();
-
-    await activate(element, 'setup');
-    expect(one(element, 'c-optimizer-setup')).not.toBeNull();
-    expect(getFindings).toHaveBeenCalledTimes(1);
   });
 
   it('opens the Org Checkup tab from the Org Checkup list item and tile, and stays put', async () => {

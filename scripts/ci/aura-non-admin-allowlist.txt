@@ -46,9 +46,7 @@ MembershipController # not yet
 NpspHouseholdAdoptionController # admin only: NPSP household adoption, a one-time admin migration tool
 NpspHouseholdAdoptionService # admin only: called only by the NPSP household adoption tool
 OpportunityMirrorReconciliation # not yet
-OrgLimitReader # admin only: read by the admin digest and Org Optimizer storage, both admin only
-OrgOptimizerSetupController # admin only: Org Optimizer, needs Manage BarnCRM Settings
-OrgOptimizerStorageController # admin only: Org Optimizer storage, needs Manage BarnCRM Settings
+OrgLimitReader # admin only: read by the admin digest and Org Checkup storage, both admin only
 PersonErasureController # not yet
 PersonSameNameController # not yet
 PledgeReminderController # not yet
