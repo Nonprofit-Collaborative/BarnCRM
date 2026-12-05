@@ -50,7 +50,7 @@ product in the same org, then uninstall it (see
 [Migration Assistant](migration-assistant.md#when-you-are-done)).
 
 **BarnCRM Org Optimizer** is optional and needs Core only: the Org Optimizer page and every
-section on it (Data Quality, Field Utilization, Access Explorer, Field Access Manager and the
+section on it (Data Quality, Field Utilization, Access Explorer and the
 rest) and Health Check, about 215,000 characters of Apex (comments left out), 63 custom labels
 and no custom objects. Without it there is no Org Optimizer tab and no Health Check; the rest
 of BarnCRM works as before (see [Org Optimizer](org-optimizer.md#2-where-it-comes-from)).

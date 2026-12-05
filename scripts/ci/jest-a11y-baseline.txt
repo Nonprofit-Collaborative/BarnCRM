@@ -60,7 +60,6 @@ eventTickets
 eventVolunteers
 eventsHome
 featureSettings
-fieldAccessManager
 fieldHistoryPanel
 fieldUtilization
 filesImport

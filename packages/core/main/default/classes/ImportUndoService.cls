@@ -91,11 +91,6 @@ public with sharing class ImportUndoService {
 			view.reason = BarnHelp.text('Core', 'Core_Import_UndoErrorBulkDelete');
 			return view;
 		}
-		// A field access change puts permission rows back, on the Field Access Manager.
-		if (ImportBatchService.OPERATION_ACCESS.equals(batch.Operation__c)) {
-			view.reason = BarnHelp.text('Core', 'Core_Import_UndoErrorAccessChange');
-			return view;
-		}
 		countTagged(batch.Id, view);
 		// A bulk update journals a Failed entry for each record it could not save, which has
 		// nothing to put back, so its count is the records it saved. A job aborted or

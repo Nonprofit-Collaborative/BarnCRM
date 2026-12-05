@@ -59,7 +59,6 @@ public with sharing class ImportBatchSelector {
 				'notImports' => new List<String>{
 					BulkUpdateService.OPERATION_UPDATE,
 					BulkDeleteService.OPERATION_DELETE,
-					ImportBatchService.OPERATION_ACCESS,
 					BackupSetService.OPERATION_BACKUP,
 					FilesImportService.OPERATION_FILES
 				}

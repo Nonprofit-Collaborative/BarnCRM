@@ -11,13 +11,6 @@
 public with sharing class ImportBatchService {
 	@NamespaceAccessible
 	public static final String STATUS_DRAFT = 'Draft';
-	/**
-	 * The operation of a Field Access Manager change, recorded as a data job by the Org
-	 * Optimizer module's `FieldAccessService`: Data Jobs lists it, and Import's retry and undo
-	 * leave it to that page.
-	 */
-	@NamespaceAccessible
-	public static final String OPERATION_ACCESS = 'Access';
 	public static final String STATUS_PARSING = 'Parsing';
 	@NamespaceAccessible
 	public static final String STATUS_DRY_RUN = 'Dry run';
@@ -304,8 +297,7 @@ public with sharing class ImportBatchService {
 			batch.Rows_Rejected__c > 0;
 		Boolean dataJob =
 			BulkUpdateService.OPERATION_UPDATE.equals(batch.Operation__c) ||
-			BulkDeleteService.OPERATION_DELETE.equals(batch.Operation__c) ||
-			OPERATION_ACCESS.equals(batch.Operation__c);
+			BulkDeleteService.OPERATION_DELETE.equals(batch.Operation__c);
 		if (dataJob || !(complete || open) || isRunning(batch)) {
 			return BarnHelp.text('Core', 'Core_Import_ErrorRetryNotOpen');
 		}

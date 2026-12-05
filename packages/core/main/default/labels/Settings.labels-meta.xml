@@ -140,7 +140,7 @@
         <fullName>Core_Settings_RecentChangesHeading</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Settings console: heading above the audit list</shortDescription>
         <value>Recent Changes</value>
     </labels>

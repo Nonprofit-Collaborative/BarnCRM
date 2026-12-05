@@ -26,7 +26,6 @@ EventSessionRatings # not yet
 EventSpeakersController # not yet
 EventSponsorsController # not yet
 EventVolunteersController # not yet
-FieldAccessController # admin only: Field Access Manager, an admin console
 FindRelatedRecords # not yet
 FormBuilderController # not yet
 FormIntakeService # not yet

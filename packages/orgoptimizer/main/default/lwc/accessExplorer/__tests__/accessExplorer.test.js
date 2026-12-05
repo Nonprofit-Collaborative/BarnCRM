@@ -390,9 +390,6 @@ describe('c-access-explorer', () => {
     toggle.dispatchEvent(new CustomEvent('change'));
     await flush();
     expect(byId(element, 'barncrm').columns.map((column) => column.fieldName)).toContain('name');
-
-    await choose(element, 'view', 'change');
-    expect(byId(element, 'change').showTechnicalNames).toBe(true);
   });
 
   it('offers Compare Two and the Modify All Report as views', async () => {
@@ -403,11 +400,9 @@ describe('c-access-explorer', () => {
       'object',
       'barncrm',
       'compare',
-      'modifyAll',
-      'change'
+      'modifyAll'
     ]);
     expect(byId(element, 'compare')).toBeNull();
-    expect(byId(element, 'change')).toBeNull();
 
     await choose(element, 'view', 'compare');
     expect(byId(element, 'compare')).not.toBeNull();

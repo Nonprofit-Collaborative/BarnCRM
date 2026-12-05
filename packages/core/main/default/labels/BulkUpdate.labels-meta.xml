@@ -4,7 +4,7 @@
         <fullName>Core_BulkUpdate_Changes</fullName>
         <categories>BulkUpdate</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Heading over the list of changes.</shortDescription>
         <value>Changes</value>
     </labels>
@@ -20,7 +20,7 @@
         <fullName>Core_BulkUpdate_ActionClear</fullName>
         <categories>BulkUpdate</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Change action: empty the field.</shortDescription>
         <value>Clear</value>
     </labels>

@@ -37,7 +37,7 @@ public with sharing class ImportNewFieldController {
 	/**
 	 * The `NamespacePrefix` of a set the organization made: always null in an org that installs
 	 * BarnCRM. A test in the namespace's own org sets it to that namespace, which Salesforce
-	 * gives every set made there (as `FieldAccessService.orgMadeNamespace`).
+	 * gives every set made there.
 	 */
 	@TestVisible
 	private static String orgMadeNamespace;
