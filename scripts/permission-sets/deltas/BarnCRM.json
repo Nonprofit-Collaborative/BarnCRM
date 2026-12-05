@@ -19,7 +19,6 @@
         "ImportRowCorrectionController": {"enabled": "true"},
         "MapController": {"enabled": "true"},
         "MatchSourceController": {"enabled": "true"},
-        "OrgAutomationController": {"enabled": "true"},
         "RecordInspectorController": {"enabled": "true"},
         "WhereUsedController": {"enabled": "true"}
       },

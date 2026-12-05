@@ -231,6 +231,14 @@
         <value>Add Step</value>
     </labels>
     <labels>
+        <fullName>Core_Shared_AlwaysRuns</fullName>
+        <categories>Core, Shared</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Shared: status of an automation that always runs</shortDescription>
+        <value>Always Runs</value>
+    </labels>
+    <labels>
         <fullName>Core_Shared_AssignedTo</fullName>
         <categories>Core, Shared</categories>
         <language>en_US</language>

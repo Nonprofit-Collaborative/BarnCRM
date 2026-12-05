@@ -13,7 +13,6 @@ packages/core/main/default/classes/DuplicateScanBatch.cls 1
 packages/core/main/default/classes/ImportNewFieldService.cls 1
 packages/core/main/default/classes/ImportUndoBatch.cls 1
 packages/core/main/default/classes/NightlyRun.cls 1
-packages/core/main/default/classes/OrgAutomationDeactivation.cls 1
 packages/core/main/default/classes/RecordRetentionBatch.cls 1
 packages/core/main/default/classes/SetupChangeCopyJob.cls 1
 packages/events/main/default/classes/EventCheckoutJob.cls 1

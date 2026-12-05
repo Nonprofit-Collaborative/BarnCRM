@@ -15,8 +15,6 @@ aiReadinessExport
 applicationReview
 askPipeline
 autoMergePanel
-automationDeactivate
-automationInventory
 awardCycleBoard
 awardPanel
 backupSets
