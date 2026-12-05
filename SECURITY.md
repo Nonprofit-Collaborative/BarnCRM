@@ -47,7 +47,7 @@ BarnCRM is a free, self-service project with no support service, so none of this
 
 BarnCRM is a Salesforce managed package that runs inside your own Salesforce org, which shapes what a vulnerability here can be:
 
-- **No external callouts until an administrator sets one up.** Payment processing (Stripe, PayPal), address verification (Smarty, Google), the grants.gov search and Connector recipes call out only through Named Credentials the administrator configures.
+- **No external callouts until an administrator sets one up.** Payment processing (Stripe, PayPal), address verification (Smarty), the grants.gov search and Connector recipes call out only through Named Credentials the administrator configures.
 - **No BarnCRM server and no vendor copy of your data.** There is no hosted component and no telemetry. The Portal Builder client runs on the organization's own website and reaches its own org through a proxy that keeps the OAuth secret server side.
 - **REST endpoints ship in modules, not Core**: Forms, Payments webhooks, Connector webhooks, the Portal Builder API, Project Management requests and the Giving inbound gift API. None is reachable from outside the org until an administrator sets it up (a Site, an External Client App, or a signed-in user's own access). Each checks its caller and is documented.
 - Issues in Salesforce itself, rather than in this code, belong to Salesforce: report those through https://trust.salesforce.com. If you are unsure which it is, report it privately as described above and say so.

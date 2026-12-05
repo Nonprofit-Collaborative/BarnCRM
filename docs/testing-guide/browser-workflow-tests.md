@@ -105,11 +105,11 @@ Only point it at a scratch or test org: the tests create, change and delete reco
 | `logic-models.spec.js` | Add a part | Add to the first column of the org's logic model (an org holds one; made only when there is none) in the Logic Model Builder; the part is there after reopening. |
 | `rollups.spec.js` | Define and recalculate | New Rollup: Account, Employees; Contacts by Account; Count; only the test household; Save and Calculate Now; the count shows; a third person, Recalculate, the new count shows. |
 | `connector.spec.js` | Create and delete a connection | New Connection, Bearer Token, a `.invalid` base URL and a placeholder key; Connection created; Delete; Connection deleted. |
-| `reporting.spec.js` | Build and save a report | New Report on Contact, Run, Save; listed on the Reports tab. |
+| `reporting.spec.js` | Open a dashboard | The first dashboard on the home opens with its widgets; Back returns to the list. Skipped when no dashboard applies. |
 | `migration.spec.js` | Migration Assistant | With kits: open the first and see its steps, then Back. With none (no NPSP, DLRS or Nonprofit Cloud): the empty state, and no Start Migration on Integrations. |
 | `org-optimizer.spec.js` | Health Check | Run Health Check (or Run Again); findings in groups; reopened, the page shows the last run's time. |
 | | Field Utilization | Field Utilization section, Contact: the fields are counted; Save; the counts saved as snapshots (deleted after). |
-| `address-verification.spec.js` | An address waits as Unverified | Address Verification Setup shows both providers Not connected and Verify Waiting Addresses unavailable; an address saved on a household reads Unverified. |
+| `address-verification.spec.js` | An address waits as Unverified | Address Verification Setup shows Smarty Not connected and Verify Waiting Addresses unavailable; an address saved on a household reads Unverified. |
 | `mirror.spec.js` | Campaign Sync | Copy appeals to campaigns on; the Campaign Sync page says it is on; a new appeal gets its Campaign. |
 | | Opportunity mirror | Opportunity mirror direction Gifts to Opportunities; the page shows the direction; a new gift gets a won Opportunity for its amount. |
 
@@ -177,7 +177,6 @@ whose name or last name holds the marker. The things a test can leave behind:
 | Corporate Hub | The policy document |
 | Rollup Builder | The rollup (named with the marker); the test household's Employees value |
 | Connector | The connection (named with the marker) with its Named and External Credentials |
-| Advanced Reporting | The saved report file titled with the marker |
 | Mirror | The appeal and its Campaign, or the gift and its Opportunity; the mirror setting left on |
 
 Some tests change org state on purpose and leave it: Payments schedules payment processing when

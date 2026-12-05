@@ -254,7 +254,7 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 | Link outcomes to grant deliverables: the Logic Model Outcomes card on a requirement | [funders.md](funders.md#outcomes-a-requirement-reports-on) | BarnCRM Grants |
 | Funder report merge template: Funder Report Templates | [funders.md](funders.md#funder-report-templates) | BarnCRM Grants |
 | Board dashboard: the Grants Home tab | [funders.md](funders.md#the-grants-home-tab) | BarnCRM Grants |
-| Address Verification: the org's own Smarty or Google key, checks on save and nightly, corrections, the nightly limit, Health Check | [address-verification.md](address-verification.md) | BarnCRM Address Verification |
+| Address Verification: the org's own Smarty key, checks on save and nightly, corrections, the nightly limit, Health Check | [address-verification.md](address-verification.md) | BarnCRM Address Verification |
 
 ### Forms
 
@@ -286,7 +286,7 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 
 | Feature | Page | Package |
 |---|---|---|
-| Advanced Reporting (beta): install, access, where reports and dashboards are kept and how sharing works, large data volumes, the dashboard templates, how it relates to Salesforce reports, Analytics, troubleshooting | [advanced-reporting.md](advanced-reporting.md) | BarnCRM Advanced Reporting |
+| Advanced Reporting (beta): install, access, large data volumes, the dashboards, how it relates to Salesforce reports, troubleshooting | [advanced-reporting.md](advanced-reporting.md) | BarnCRM Advanced Reporting |
 
 ### BarnCRM Connector
 

@@ -44,8 +44,6 @@
     "Payments_Health_NotScheduledTitle": "Payment Processing Is Not Scheduled",
     "Payments_Health_WaitingDetail": "Some payment events were received over an hour ago and are not applied yet. Check that processing is scheduled and that the person who scheduled it is still active.",
     "Payments_Health_WaitingTitle": "Payment News Is Waiting",
-    "Payments_PayPal_PlanName": "{0} {1} every {2}",
-    "Payments_PayPal_ProductName": "{0} recurring payments",
     "Payments_Setup_Clear": "Disconnect",
     "Payments_Setup_DisconnectConfirm": "BarnCRM stops using {0} until you check its connection again. The keys stay on its External Credential in Setup.",
     "Payments_Setup_DisconnectConfirmPayPal": "BarnCRM stops using {0} until you check its connection again, and erases the Webhook ID saved for it. The keys stay on its External Credential in Setup.",

@@ -6,22 +6,14 @@ const { test, expect, skipUnlessInOrg } = require('./fixtures');
 const STAFF_APP = 'BarnCRM';
 const ADMIN_APP = 'BarnCRM_Admin_Console';
 
-test('Advanced Reporting home opens, and New Report opens the report builder', async ({
-  sf,
-  org
-}, testInfo) => {
+test('Advanced Reporting home opens with its dashboards', async ({ sf, org }, testInfo) => {
   skipUnlessInOrg(org, STAFF_APP, 'Advanced_Reporting');
   await sf.open(STAFF_APP, '/n/Advanced_Reporting');
   const main = sf.main();
   await expect(main.locator('[data-id="title"]').first()).toHaveText('Advanced Reporting');
-  await expect(main.getByRole('tab', { name: 'Dashboards' })).toBeVisible();
-  await sf.expectHealthy(testInfo);
-
-  await main.locator('[data-id="new-report"] button').click();
-  const builder = main.locator(sf.names.tag('c-reporting-builder [data-id="builder"]'));
-  await expect(builder).toBeVisible();
-  await expect(builder.locator('h2[data-id="heading"]')).toHaveText('New Report');
-  await expect(builder.locator('[data-id="basics"]')).toBeVisible();
+  await expect(
+    main.locator('[data-id="templates"], [data-id="no-dashboards"]').first()
+  ).toBeVisible();
   await sf.expectHealthy(testInfo);
 });
 

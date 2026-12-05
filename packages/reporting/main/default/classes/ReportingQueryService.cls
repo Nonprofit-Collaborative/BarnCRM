@@ -69,13 +69,14 @@ public with sharing class ReportingQueryService {
 		Map<String, String> fields = new Map<String, String>();
 	}
 
-	/**
-	 * The field picker's fields of one object: Core's QueryFieldCatalog, reached from here since a
-	 * component may call only Apex in its own package.
-	 */
-	@AuraEnabled(cacheable=true)
-	public static QueryFieldCatalog.ObjectInfo getObjectInfo(String objectApiName) {
-		return QueryFieldCatalog.objectInfo(objectApiName);
+	/** What the person may do: export (Salesforce's Export Reports). */
+	@AuraEnabled
+	public static Map<String, Object> getContext() {
+		try {
+			return new Map<String, Object>{ 'canExport' => canExport() };
+		} catch (Exception e) {
+			throw ERRORS.wrap(e);
+		}
 	}
 
 	/** The objects a report may start from: the user's queryable custom objects, Account, Contact, User. */
@@ -88,37 +89,6 @@ public with sharing class ReportingQueryService {
 				if (isReportable(described)) {
 					options.add(
 						new Map<String, String>{ 'value' => described.getName(), 'label' => described.getLabel() }
-					);
-				}
-			}
-			return options;
-		} catch (Exception e) {
-			throw ERRORS.wrap(e);
-		}
-	}
-
-	/** The kinds of related record of an object: a reportable child object and its lookup. */
-	@AuraEnabled(cacheable=true)
-	public static List<Map<String, String>> listChildren(String objectName) {
-		try {
-			List<Map<String, String>> options = new List<Map<String, String>>();
-			for (Schema.ChildRelationship child : reportable(objectName).getChildRelationships()) {
-				Schema.DescribeSObjectResult childObject = child.getChildSObject()
-					.getDescribe(SObjectDescribeOptions.DEFERRED);
-				Schema.DescribeFieldResult lookup = child.getField().getDescribe();
-				if (
-					isReportable(childObject) &&
-					lookup.isAccessible() &&
-					lookup.isFilterable() &&
-					lookup.isGroupable()
-				) {
-					options.add(
-						new Map<String, String>{
-							'object' => childObject.getName(),
-							'objectLabel' => childObject.getLabel(),
-							'field' => lookup.getName(),
-							'fieldLabel' => lookup.getLabel()
-						}
 					);
 				}
 			}

@@ -8,8 +8,7 @@ The **Mapper** is one screen for saying where each value goes: from the columns 
 fields of a record, or a piece of JSON data another app sends, into the fields of a kind of
 record or the keys of a JSON body. A finished map is saved as a **Map** with a name, and any
 BarnCRM tool that understands maps can use it: **Super Importer** (copy a map in with **Use a
-Saved Map**, or save a template's columns with **Save as Map**; its **Check Columns** step is
-drawn by the Mapper for a template of one kind of record), **Super Transformer** (**Apply a
+Saved Map**, or save a template's columns with **Save as Map**), **Super Transformer** (**Apply a
 Map** from a kind of record to itself), the **Opportunity mirror** of the Fundraising module
 (extra fields copied to each gift's Opportunity), and the tools of the BarnCRM Connector module
 when it is installed.
@@ -122,24 +121,6 @@ On Super Importer's **Check Columns** step (see [Importing](importing.md), secti
 - **Save as Map**: type a name and press **Save as Map**. The columns you see (except **Do not
   load**) are saved as a new map, with their changes and lookups. Row rules, matching and values
   for every row stay with the template.
-
-For a template that loads one kind of record into its own fields, the **Check Columns** step
-itself is drawn by the Mapper, with the file's columns in **From** and the template's fields in
-**To** (see [Importing](importing.md), section 3). In that view the file and the kind of record
-are fixed, a column fills one field (placing it again moves it), and matching, **Always Use** and
-**When Blank, Use** are left out, because the template sets matching and values for every row on
-its own steps. A lookup offers the parent fields the template allows, a filled field offers
-**Empty cells clear the field (updates)**, and **Create Field** beside a column not yet loaded
-opens Super Importer's Create New Field dialog. **Show as Table** switches to the table.
-
-The table stays the only view for these templates, because the Mapper does not do everything they need:
-
-| Template | Why the table stays |
-|---|---|
-| People (and organizations) | Its fields are grouped by person and organization, with record ID and matching columns, which the Mapper does not show |
-| Several kinds of record in one upload | Each sheet loads its own kind of record |
-| One kind of record whose rows also create a related record | The related record's fields are not the kind of record's own |
-| A file with more than 200 columns | A map holds 200 columns at most |
 
 ## 6. Super Transformer: Apply a Map
 

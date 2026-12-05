@@ -8,13 +8,14 @@
  *                  returns { paymentId, checkoutUrl, status, reference }
  *   getPayment     { paymentId } returns the payment map, or null
  *   isReady        { processor?, recurring? } returns true when that processor is connected
- *                  (and, with recurring true, Automatic Recurring Payments is on)
- *   updateCard     { subscriptionId, customerId?, returnUrl } returns { url }, the processor's
- *                  own page for a new card
+ *                  (and, with recurring true, that it is Stripe and Automatic Recurring
+ *                  Payments is on)
+ *   updateCard     { subscriptionId, customerId, returnUrl } returns { url }, Stripe's own page
+ *                  for a new card
  *   countRecent    { sourceRecordId, minutes?, status? } returns how many payments for that
  *                  record were started in the last minutes (default 60), of that status if given
  *
- * startCheckout also takes interval (week, month, year) and intervalCount (1 to 12): a
+ * startCheckout also takes interval (week, month, year) and intervalCount (1 to 12): a Stripe
  * subscription when Automatic Recurring Payments is on. A listener with subscriptions is told
  * `subscriptionsChanged { changes: [...] }` once per run (the module README).
  *
@@ -93,10 +94,11 @@ public with sharing class PaymentsApi implements Callable {
 				];
 			}
 			when 'isReady' {
-				Object processor = given.get('processor');
-				return PaymentService.isReady(
-						processor == null ? PaymentService.defaultProcessor() : String.valueOf(processor)
-					) && (given.get('recurring') != true || PaymentService.recurringOn());
+				Object named = given.get('processor');
+				String processor = named == null ? PaymentService.defaultProcessor() : String.valueOf(named);
+				return PaymentService.isReady(processor) &&
+					(given.get('recurring') != true ||
+					(processor == PaymentService.STRIPE && PaymentService.recurringOn()));
 			}
 			when 'updateCard' {
 				return new Map<String, Object>{ 'url' => PaymentService.updateCard(given) };

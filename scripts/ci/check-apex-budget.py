@@ -55,7 +55,7 @@ CAPS = {
     # Every number below is the stripped measure (indentation removed at deploy) plus a margin
     # of about 0.1 to 2 percent, set when the package last grew or shrank.
     # Core holds the platform: settings, Error Log, Health Check seams, Automation
-    # Control, Radius Find, engagement score, namespace readiness helpers, the
+    # Control, engagement score, namespace readiness helpers, the
     # archive and backup chains, and the extension seams the modules plug into. Optional
     # pieces (Migration Assistant, Org Optimizer, Sample Data) live in their own packages
     # to keep Core under its 2,000,000 target. A component may call only Apex in its own
@@ -63,7 +63,7 @@ CAPS = {
     # components make into Core. Core also carries the archive, backup and advanced duplicate
     # tools behind their seams (ExportFinishHandler, ToolLinkProvider, DuplicatePairSource,
     # NightlyStepProvider), so their classes can ship in a package of their own.
-    "core": 2_010_000,
+    "core": 1_997_000,
     # Rollups: the rollup engine, NPSP customizable rollup import, the large parent throttle,
     # the processor request stamp and the nightly batch (weekly full sweep plus a nightly pass
     # over what changed). Module wiring is Core's catalog data.
@@ -101,10 +101,10 @@ CAPS = {
     # and breach reminders, the erasure link) and the quorum warning.
     "corporatehub": 45_300,
     # Payments: checkout, receiver, processing, Health Check, the Payments Setup page,
-    # subscriptions for Stripe and PayPal, Update Card, PayPal plan reuse, Named Credentials
-    # checks, the receiver's address token, sharing through a group, the privacy preset, and a
-    # Queue Key on Payment_Event__c so the queue read uses an index.
-    "payments": 81_700,
+    # Stripe subscriptions and Update Card, PayPal one-time orders, Named Credentials checks, the
+    # receiver's address token, sharing through a group, the privacy preset, and a Queue Key on
+    # Payment_Event__c so the queue read uses an index.
+    "payments": 76_800,
     # Scholarships and Outbound Grants: reviews, awards, form intake, portal actions, reminders,
     # the payment rule and the page controller, plus the review and requirement DTOs. A Declined
     # or Cancelled award refuses Build Schedule and Paid; kept form links are renewed weekly.
@@ -117,14 +117,13 @@ CAPS = {
     # billing, Pay Online through Payments, financials and recognized revenue), and requests
     # and issues with the org-to-org request API.
     "projects": 123_700,
-    # Address Verification: the Smarty and Google lookups, the handler, the job, the setup page
+    # Address Verification: the Smarty lookups, the handler, the job, the setup page
     # controller and Health Check, Named Credentials checks, and no queued lookup for a saver
     # without principal access.
-    "addressverification": 23_600,
+    "addressverification": 20_200,
     # Advanced Reporting: one query service (allow-listed by describe, user mode, binds only,
-    # aggregates and keyset pages), the library of saved reports and dashboards as Files with
-    # their sharing, and post-install.
-    "reporting": 28_600,
+    # aggregates and keyset pages) and post-install.
+    "reporting": 16_700,
     # BarnCRM Connector: Connections on External and Named Credentials, recipes and runs, flow
     # actions, the recipe clock (lane heartbeat, Schedule and Record Change triggers, retries
     # with backoff and auto-pause), Load Rows with an Import Template, webhooks in and out, the

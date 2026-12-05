@@ -86,13 +86,12 @@ public with sharing class PaymentService {
 	// ---- Settings and keys ----
 
 	// Settings are read from the settings store by DeveloperName; what the module records about
-	// this org (connections, the PayPal webhook and product ids, the cap time, the token's hash)
+	// this org (connections, the PayPal webhook id, the cap time, the token's hash)
 	// is run state.
 	private static final String STATE_PREFIX = 'Payments';
 	public static final String STRIPE_CONNECTED = 'Stripe_Connected__c';
 	public static final String PAYPAL_CONNECTED = 'PayPal_Connected__c';
 	public static final String PAYPAL_WEBHOOK_ID = 'PayPal_Webhook_Id__c';
-	public static final String PAYPAL_PRODUCT_ID = 'PayPal_Product_Id__c';
 	private static final String CAP_HIT_AT = 'Webhook_Cap_Hit_At__c';
 	private static final String TOKEN_HASH = 'Webhook_Token_Hash';
 
@@ -261,16 +260,16 @@ public with sharing class PaymentService {
 			Detail__c = text(args, 'detail')?.abbreviate(255),
 			Reference__c = newReference()
 		);
-		// An interval makes a subscription only while Automatic Recurring Payments is on.
+		// An interval makes a Stripe subscription only while Automatic Recurring Payments is on.
 		String interval = text(args, 'interval')?.toLowerCase();
 		Object count = args.get('intervalCount');
 		Integer every = count instanceof Integer ? Math.max(1, Math.min(12, (Integer) count)) : 1;
-		if (!recurringOn() || !INTERVALS.contains(interval)) {
+		if (!recurringOn() || processor != STRIPE || !INTERVALS.contains(interval)) {
 			interval = null;
 		}
 		try {
 			if (processor == PAYPAL) {
-				PaymentPayPal.startCheckout(payment, successUrl, cancelUrl, interval, every);
+				PaymentPayPal.startCheckout(payment, successUrl, cancelUrl);
 			} else {
 				PaymentStripe.startCheckout(payment, successUrl, cancelUrl, interval, every);
 			}
@@ -283,15 +282,13 @@ public with sharing class PaymentService {
 		return payment;
 	}
 
-	/**
-	 * The processor's own page for a subscription's new card: Stripe (`sub_...`) needs the customer; any other id is PayPal's.
-	 */
+	/** Stripe's own page for a subscription's (`sub_...`) new card; it needs the customer. */
 	public static String updateCard(Map<String, Object> args) {
 		String subscription = text(args, 'subscriptionId');
 		String customer = text(args, 'customerId');
 		String back = text(args, 'returnUrl');
-		String processor = subscription?.startsWith('sub_') == true ? STRIPE : PAYPAL;
-		if (String.isBlank(subscription) || (processor == STRIPE && String.isBlank(customer))) {
+		String processor = STRIPE;
+		if (subscription?.startsWith('sub_') != true || String.isBlank(customer)) {
 			throw problem(BarnHelp.text('Payments', 'Payments_Error_NoSubscription'));
 		}
 		if (!isHttps(back)) {
@@ -299,9 +296,6 @@ public with sharing class PaymentService {
 		}
 		if (!isReady(processor)) {
 			throw problem(BarnHelp.text('Payments', 'Payments_Error_NotReady', new List<Object>{ processor }));
-		}
-		if (processor == PAYPAL) {
-			return mode() == LIVE ? PaymentPayPal.AUTOPAY : PaymentPayPal.AUTOPAY_TEST;
 		}
 		try {
 			return PaymentStripe.updateCardUrl(customer, subscription, back);

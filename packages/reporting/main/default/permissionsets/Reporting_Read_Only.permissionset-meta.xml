@@ -3,17 +3,9 @@
   <hasActivationRequired>false</hasActivationRequired>
   <label>Advanced Reporting Read Only</label>
   <description>
-    Opens Advanced Reporting to run the dashboard templates and the reports and dashboards
-    shared with the person, with their own access; cannot save. Given to Read Only holders.
+    Opens Advanced Reporting to run its dashboards with the person's own access. Given to
+    Read Only holders.
   </description>
-  <classAccesses>
-    <apexClass>QueryFieldCatalog</apexClass>
-    <enabled>true</enabled>
-  </classAccesses>
-  <classAccesses>
-    <apexClass>ReportingLibrary</apexClass>
-    <enabled>true</enabled>
-  </classAccesses>
   <classAccesses>
     <apexClass>ReportingQueryService</apexClass>
     <enabled>true</enabled>

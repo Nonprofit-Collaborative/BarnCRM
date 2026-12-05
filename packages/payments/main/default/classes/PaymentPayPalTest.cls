@@ -50,7 +50,7 @@ private class PaymentPayPalTest {
 
 			Test.startTest();
 			try {
-				PaymentPayPal.startCheckout(payment, 'https://example.org/ok', 'https://example.org/no', null, 1);
+				PaymentPayPal.startCheckout(payment, 'https://example.org/ok', 'https://example.org/no');
 				Assert.fail('Refused');
 			} catch (PaymentsApi.PaymentException e) {
 				Assert.isTrue(String.isNotBlank(e.getMessage()), 'Said plainly');
@@ -77,7 +77,7 @@ private class PaymentPayPalTest {
 			Payment__c payment = draft('JPY', 1500);
 
 			Test.startTest();
-			PaymentPayPal.startCheckout(payment, 'https://example.org/ok', 'https://example.org/no', null, 1);
+			PaymentPayPal.startCheckout(payment, 'https://example.org/ok', 'https://example.org/no');
 			Test.stopTest();
 
 			Assert.areEqual('ORDERJ', payment.Checkout_Id__c, 'The order');

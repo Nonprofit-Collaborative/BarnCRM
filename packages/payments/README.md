@@ -87,15 +87,14 @@ if given (a count only, so a public page may ask it, for example to refuse card 
 ### Automatic recurring payments
 
 With the setting **Automatic recurring payments** on, `startCheckout` with `'interval' =>
-'month'` (`week`, `month` or `year`) and `'intervalCount' => 1` (1 to 12) starts a subscription
-at the processor instead of one payment; with it off, both keys are ignored. Ask first with
-`call('isReady', new Map<String, Object>{ 'recurring' => true })`, true only when the keys are
-set and the setting is on. The first payment gains a Subscription Id once paid; each later charge
-the processor reports paid is a new payment, copied from the first, told to your listener as
-usual. `call('updateCard', new Map<String, Object>{ 'subscriptionId' => 'sub_...', 'customerId'
-=> 'cus_...', 'returnUrl' => 'https://...' })` returns `{ url }`, the processor's own page for a
-new card (Stripe needs the customer id; a PayPal `I-...` id gives PayPal's automatic payments
-page). Your listener is also told, once per run, `call('subscriptionsChanged', new Map<String,
+'month'` (`week`, `month` or `year`) and `'intervalCount' => 1` (1 to 12) starts a Stripe
+subscription instead of one payment; with it off, or with PayPal, both keys are ignored and the
+checkout is one payment. Ask first with `call('isReady', new Map<String, Object>{ 'recurring' =>
+true })`, true only when the processor is Stripe, its keys are set and the setting is on. The
+first payment gains a Subscription Id once paid; each later charge Stripe reports paid is a new
+payment, copied from the first, told to your listener as usual. `call('updateCard', new
+Map<String, Object>{ 'subscriptionId' => 'sub_...', 'customerId' => 'cus_...', 'returnUrl' =>
+'https://...' })` returns `{ url }`, Stripe's own page for a new card. Your listener is also told, once per run, `call('subscriptionsChanged', new Map<String,
 Object>{ 'changes' => [change, ...] })`, each change `{ subscriptionId, customerId,
 sourceRecordId, personId, processor, mode, event, eventKey, eventDate, amount, cardExpires,
 detail }` with `event` one of `chargeSucceeded`, `chargeFailed`, `cardUpdated`, `cancelled`.

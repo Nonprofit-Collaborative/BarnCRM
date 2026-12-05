@@ -788,61 +788,6 @@ export function applyToColumns(fileColumns, document, allowedTargets, lookupChoi
   return { columns, applied, missing, unusable };
 }
 
-/**
- * Check Columns drawn by the Mapper: Super Importer's columns as a map from the file to
- * the template's record. Do Not Load columns (`ignored` targets) are left out; best guesses,
- * steps, lookups and empty-cell clearing are kept.
- */
-export function fromImportColumns(fileColumns, objectName, ignored) {
-  const columns = (fileColumns || [])
-    .filter((each) => nonBlank(each.source) && nonBlank(each.target))
-    .map((each) => {
-      const column = { source: each.source, target: each.target };
-      if (Array.isArray(each.transforms) && each.transforms.length > 0) {
-        column.transforms = each.transforms;
-      }
-      if (nonBlank(each.lookupField) && each.lookupField !== 'Id') {
-        column.lookupField = each.lookupField;
-      }
-      if (each.blankClears === true) {
-        column.blankClears = true;
-      }
-      if (each.guessed === true) {
-        column.guessed = true;
-      }
-      return column;
-    });
-  return importMap(columns, [], objectName, ignored);
-}
-
-/**
- * The Mapper's columns back onto Super Importer's: each file column takes the map
- * column whose source names it; a file column no map column names is Do Not Load
- * (`ignoreValue`). Each file column keeps its key and examples.
- */
-export function toImportColumns(fileColumns, document, ignoreValue) {
-  const bySource = new Map();
-  ((document && document.columns) || []).forEach((column) => {
-    if (nonBlank(column.source) && !bySource.has(lower(column.source))) {
-      bySource.set(lower(column.source), column);
-    }
-  });
-  return (fileColumns || []).map((fileColumn) => {
-    const mapped = bySource.get(lower(fileColumn.source));
-    if (!mapped) {
-      return { ...fileColumn, target: ignoreValue, guessed: false };
-    }
-    return {
-      ...fileColumn,
-      target: mapped.target,
-      transforms: mapped.transforms || [],
-      lookupField: mapped.lookupField,
-      blankClears: mapped.blankClears === true,
-      guessed: mapped.guessed === true
-    };
-  });
-}
-
 const FIELD_NAME = /^[A-Za-z0-9_]+$/;
 
 /**

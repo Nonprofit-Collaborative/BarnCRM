@@ -48,13 +48,13 @@ public with sharing class AddressVerificationJob implements Database.Batchable<S
 		String unverified = AddressVerifier.UNVERIFIED;
 		String verified = AddressVerifier.VERIFIED;
 		Set<String> usNames = AddressVerifier.US_NAMES;
-		Boolean usOnly = AddressVerifier.provider() == AddressVerifier.SMARTY;
+		// Smarty checks United States addresses only.
 		String query =
 			'SELECT Id FROM Address__c WHERE (Status__c = \'Current\' OR Status__c = NULL)' +
 			' AND Street__c != NULL AND (Verification_Status__c = :unverified' +
 			' OR Verification_Status__c = NULL' +
 			' OR (Verification_Status__c = :verified AND Latest_Verified_Date__c < :cutoff))' +
-			(usOnly ? ' AND (Country__c = NULL OR Country__c IN :usNames)' : '') +
+			' AND (Country__c = NULL OR Country__c IN :usNames)' +
 			' ORDER BY LastModifiedDate ASC LIMIT :most';
 		return Database.getQueryLocatorWithBinds(
 			query,

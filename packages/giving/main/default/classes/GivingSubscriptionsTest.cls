@@ -115,11 +115,11 @@ private class GivingSubscriptionsTest {
 			List<Commitment__c> gifts = recurring(41);
 			List<Map<String, Object>> changes = new List<Map<String, Object>>();
 			for (Integer i = 1; i < gifts.size(); i++) {
-				changes.add(change(gifts[i].Id, 'chargeSucceeded', 'paypal:WH-' + i));
+				changes.add(change(gifts[i].Id, 'chargeSucceeded', 'stripe:evt_' + i));
 			}
 
 			Test.startTest();
-			tell(new List<Map<String, Object>>{ change(gifts[0].Id, 'chargeSucceeded', 'paypal:WH-0') });
+			tell(new List<Map<String, Object>>{ change(gifts[0].Id, 'chargeSucceeded', 'stripe:evt_0') });
 			Integer oneDml = Limits.getDmlStatements();
 			Integer oneQueries = Limits.getQueries();
 			tell(changes);

@@ -60,7 +60,6 @@ filesImport
 filterBuilder
 findExportFiles
 findQueryTextPanel
-findRadiusPanel
 findRelatedPanel
 findSummaryPanel
 firstRunModal
