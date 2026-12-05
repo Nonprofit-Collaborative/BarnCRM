@@ -56,4 +56,8 @@ ModuleAccessStep: PaymentsAccessStep</value>
     <field>Beta__c</field>
     <value xsi:type="xsd:boolean">true</value>
   </values>
+  <values>
+    <field>Icon_Tab__c</field>
+    <value xsi:type="xsd:string">Payment__c</value>
+  </values>
 </CustomMetadata>

@@ -59,4 +59,12 @@ PersonErasureExtension: ProgramsErasureExtension</value>
     <field>Beta__c</field>
     <value xsi:type="xsd:boolean">true</value>
   </values>
+  <values>
+    <field>Activity_Layouts__c</field>
+    <value xsi:type="xsd:string">Case_Note__c-Case Note Layout;Enrollment__c-Enrollment Layout;Program__c-Program Layout;Referral__c-Referral Layout;Service__c-Service Layout;Service_Count__c-Service Count Layout;Service_Delivery__c-Service Delivery Layout</value>
+  </values>
+  <values>
+    <field>Logo__c</field>
+    <value xsi:type="xsd:string">BarnCRM_Patch_Programs_Logo</value>
+  </values>
 </CustomMetadata>

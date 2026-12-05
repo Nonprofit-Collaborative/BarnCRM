@@ -46,7 +46,7 @@ long as an import can be undone.
    in place of the cards, and no error.
 2. The **Data Manager** feature must be on (BarnCRM Settings, **General**), because the tab is
    one of its tools.
-3. Optional: **Bulk Editor run limit** and **Records per batch in background jobs** (BarnCRM Settings, **Import**)
+3. Optional: **Bulk Editor run limit** and **Records per batch in background jobs** (BarnCRM Settings, **General**, **Limits and Retention**)
    apply to every Bulk Editor run, whether it starts here or in Record Finder. There is no setting of its own.
 
 ## 3. A Five-Minute Walkthrough (as Maria)

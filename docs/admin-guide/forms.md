@@ -257,7 +257,7 @@ address. Across all your forms together, at most **Visitor emails an hour** link
 (default 200), and none once your org's daily email limit is used up, so receipts, reminders
 and portal sign-in codes keep their share. Past either, the person is told the form is busy and
 to try again later, and the Error Log notes it at most once an hour. If your forms are often
-that busy, raise the setting in BarnCRM Settings, **Forms**. Save and
+that busy, raise the setting in BarnCRM Settings, **Forms**, **Limits and Retention**. Save and
 Finish Later is not offered on a form opened from a record (such as an event's registration).
 
 ### Integrations and Portals

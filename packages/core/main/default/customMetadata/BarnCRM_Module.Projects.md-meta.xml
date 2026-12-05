@@ -50,4 +50,12 @@
     <field>Beta__c</field>
     <value xsi:type="xsd:boolean">true</value>
   </values>
+  <values>
+    <field>Logo__c</field>
+    <value xsi:type="xsd:string">BarnCRM_Patch_Projects_Logo</value>
+  </values>
+  <values>
+    <field>Icon_Tab__c</field>
+    <value xsi:type="xsd:string">Projects_Home</value>
+  </values>
 </CustomMetadata>

@@ -33,7 +33,8 @@ You will find it in these places:
   button and **Catch Up Now**. Its second card, **Automations**, holds the list of every
   automation with its on and off switch, the people and profiles that pause or bypass
   automation, and your own flows.
-- **BarnCRM Settings, then Automation.** The same panel, kept where admins already look for it.
+- **BarnCRM Settings, then Automation.** An **Open Automation** button that opens the
+  Automation Control tab, the one home of every switch.
 - **The BarnCRM home page.** While automation is paused, a banner appears at the top
   of the home page telling you what is paused and when it will come back on.
 

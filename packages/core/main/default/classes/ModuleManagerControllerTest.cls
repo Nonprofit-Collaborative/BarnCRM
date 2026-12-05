@@ -25,7 +25,7 @@ private class ModuleManagerControllerTest {
 		ModuleManagerService.ownedObjects = new Map<String, List<String>>{
 			'Volunteers' => new List<String>{ 'Error_Log__c' }
 		};
-		ModuleManagerService.adminPermissionSets = new Map<String, String>();
+		ModuleManagerService.adminSetsOverride = new Map<String, List<String>>();
 	}
 
 	@IsTest

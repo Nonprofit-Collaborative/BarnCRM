@@ -142,7 +142,13 @@ describe('c-hub-modules', () => {
       canEdit: true,
       modules: [
         { name: 'Core', status: 'On', canSwitch: false },
-        { name: 'Giving', status: 'On', canSwitch: true, appUrl: '/lightning/app/06m000000000001' },
+        {
+          name: 'Giving',
+          status: 'On',
+          canSwitch: true,
+          appUrl: '/lightning/app/06m000000000001',
+          logo: 'BarnCRM_Patch_Fundraising_Logo'
+        },
         { name: 'Rollups', status: 'On', canSwitch: true }
       ]
     });
@@ -158,10 +164,18 @@ describe('c-hub-modules', () => {
     expect(logos[2].fallbackIconName).toBe('standard:apps');
   });
 
-  it('shows Portal Builder with its logo', async () => {
+  it('shows Portal Builder with its logo, and its tab icon behind it', async () => {
     getState.mockResolvedValue({
       canEdit: true,
-      modules: [{ name: 'Portal', status: 'On', canSwitch: true }]
+      modules: [
+        {
+          name: 'Portal',
+          status: 'On',
+          canSwitch: true,
+          logo: 'BarnCRM_Patch_Portal_Logo',
+          iconTab: 'Portal__c'
+        }
+      ]
     });
     const element = await build();
 
@@ -170,7 +184,7 @@ describe('c-hub-modules', () => {
     expect(logos[0].fallbackIconName).toBe('custom:custom47');
   });
 
-  it('shows the logo each module package ships', async () => {
+  it('shows the logo each module catalog row names', async () => {
     const logoOf = {
       Memberships: 'BarnCRM_Patch_Memberships_Logo',
       Scholarships: 'BarnCRM_Patch_Scholarships_Logo',
@@ -179,7 +193,12 @@ describe('c-hub-modules', () => {
     };
     getState.mockResolvedValue({
       canEdit: true,
-      modules: Object.keys(logoOf).map((name) => ({ name, status: 'On', canSwitch: true }))
+      modules: Object.keys(logoOf).map((name) => ({
+        name,
+        status: 'On',
+        canSwitch: true,
+        logo: logoOf[name]
+      }))
     });
     const element = await build();
 

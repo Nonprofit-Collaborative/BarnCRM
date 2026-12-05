@@ -15,6 +15,22 @@
         <value xsi:type="xsd:string">Volunteers</value>
     </values>
     <values>
+        <field>Group__c</field>
+        <value xsi:type="xsd:string">Programs</value>
+    </values>
+    <values>
+        <field>Box__c</field>
+        <value xsi:type="xsd:string">Hours and Shifts</value>
+    </values>
+    <values>
+        <field>Section_Icon__c</field>
+        <value xsi:type="xsd:string">utility:people</value>
+    </values>
+    <values>
+        <field>Section_Order__c</field>
+        <value xsi:type="xsd:double">30</value>
+    </values>
+    <values>
         <field>Module__c</field>
         <value xsi:type="xsd:string">Volunteers</value>
     </values>

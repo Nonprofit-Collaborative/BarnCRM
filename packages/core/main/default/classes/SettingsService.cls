@@ -7,7 +7,7 @@
  * `coreText`, `coreFlag` or `coreNumber`, and a module with `text`, `flag`, `number` or
  * `getValue`. Core run state is not a setting: its keys are rows of `SettingsState`.
  *
- * Every module registered in `Setting_Module__mdt` keeps its settings in the same store
+ * Every module keeps its settings in the same store, in the group its Setting Definition rows name
  * (`ModuleSettings`). Every write is validated against the shipped rows and is audited as a
  * Setting Change record, once the save is deployed.
  */
@@ -537,8 +537,8 @@ public with sharing class SettingsService {
 	}
 
 	/**
-	 * Saves the given values in the named settings group: Core's, or a module's registered in
-	 * `Setting_Module__mdt`. One deployment.
+	 * Saves the given values in the named settings group: Core's, or the one a module's Setting
+	 * Definition rows name. One deployment.
 	 */
 	@NamespaceAccessible
 	public static void saveValues(String settingsObject, Map<String, Object> values) {

@@ -27,6 +27,22 @@
     <value xsi:type="xsd:string">People and Households</value>
   </values>
   <values>
+    <field>Group__c</field>
+    <value xsi:type="xsd:string">People</value>
+  </values>
+  <values>
+    <field>Box__c</field>
+    <value xsi:type="xsd:string">People</value>
+  </values>
+  <values>
+    <field>Section_Icon__c</field>
+    <value xsi:type="xsd:string">utility:groups</value>
+  </values>
+  <values>
+    <field>Section_Order__c</field>
+    <value xsi:type="xsd:double">10</value>
+  </values>
+  <values>
     <field>Setting_Key__c</field>
     <value xsi:type="xsd:string">Household_Membership_Mode__c</value>
   </values>

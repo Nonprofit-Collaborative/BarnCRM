@@ -107,6 +107,12 @@ public with sharing class ModuleDetectionService {
 		/** True when the catalog marks the module as in beta (`Beta__c`); false for Core. */
 		@AuraEnabled
 		public Boolean beta;
+		/** The content asset that is the module's logo (`Logo__c`), or null. */
+		@AuraEnabled
+		public String logo;
+		/** The tab whose icon stands in for the logo (`Icon_Tab__c`), or null. */
+		@AuraEnabled
+		public String iconTab;
 		/**
 		 * For a module that is here, its everyday tabs (`Staff_Tabs__c`, for its app or BarnCRM
 		 * Console) and its admin tabs (`Admin_Tabs__c`, for BarnCRM Admin Console), by label and comma
@@ -404,6 +410,8 @@ public with sharing class ModuleDetectionService {
 		info.present = present;
 		info.nonprofitOnly = isNonprofitOnly(row);
 		info.beta = row.Beta__c == true;
+		info.logo = String.isBlank(row.Logo__c) ? null : row.Logo__c.trim();
+		info.iconTab = String.isBlank(row.Icon_Tab__c) ? null : row.Icon_Tab__c.trim();
 		info.docsUrl = DOCS_BASE + row.Package_Folder__c + '/README.md';
 		info.installUrl = present ? null : installUrl(row.Install_Version_Id__c);
 		info.appUrl = present && String.isNotBlank(row.App_Name__c) ? appUrl(row.App_Name__c.trim(), appIds) : null;

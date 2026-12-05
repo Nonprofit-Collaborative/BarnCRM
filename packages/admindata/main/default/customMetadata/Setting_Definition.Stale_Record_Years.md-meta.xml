@@ -11,6 +11,14 @@
     <value xsi:type="xsd:string">Org Optimizer</value>
   </values>
   <values>
+    <field>Group__c</field>
+    <value xsi:type="xsd:string">Data</value>
+  </values>
+  <values>
+    <field>Box__c</field>
+    <value xsi:type="xsd:string">Limits and Retention</value>
+  </values>
+  <values>
     <field>Module__c</field>
     <value xsi:type="xsd:string">OrgOptimizer</value>
   </values>

@@ -31,15 +31,14 @@ CORE = "packages/core"
 # Core files whose string literals name module objects, apps or permission sets on purpose:
 # names resolved by describe or by name at run time, never statically.
 ALLOWED_LITERALS = {
-    "ModuleManagerService.cls": "each module's owned objects and admin permission set",
+    "ModuleManagerService.cls": "each module's owned objects",
     "TestUsers.cls": "the module admin sets a test admin holds when the module is installed",
     "ModuleDetectionService.cls": "the detection-only probe objects for Giving",
     "ModuleDetectionServiceTest.cls": "asserts the detection probes",
-    "ModuleManagerServiceTest.cls": "asserts the admin permission set each module names",
+    "ModuleManagerServiceTest.cls": "asserts the admin permission set a module's access sync names",
     "NamespaceUtilTest.cls": "resolves a module object name without the module",
     "LinkedRecords.cls": "the optional-module objects a link may name, found by describe",
     "TestStandardAccess.cls": "the standard access each shipped set declares, for test users (generated)",
-    "SettingSections.cls": "the Fundraising settings section's name, which is the word, not the app",
 }
 
 # Module catalog records (BarnCRM_Module__mdt): their Probe_Object__c values name a module

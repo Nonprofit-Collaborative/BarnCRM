@@ -57,7 +57,7 @@ Maria's old database kept a scanned pledge letter for each major donor.
 
 ## 5. Undo
 
-Within the import undo window (BarnCRM Settings, Import, **Days an import can be undone**), open
+Within the import undo window (BarnCRM Settings, General, Limits and Retention, **Days an import can be undone**), open
 **Data Manager**, **Data Jobs**, or the Import Files panel's **Recent Loads**, and select
 **Undo** beside the job. Every file the job saved is deleted, except a file someone has uploaded a
 new version of since: that file is kept, and the job's run log counts it.

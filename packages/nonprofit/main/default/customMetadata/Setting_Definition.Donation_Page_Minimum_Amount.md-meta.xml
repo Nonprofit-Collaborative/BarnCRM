@@ -15,6 +15,14 @@
         <value xsi:type="xsd:string">Fundraising</value>
     </values>
     <values>
+        <field>Group__c</field>
+        <value xsi:type="xsd:string">Fundraising</value>
+    </values>
+    <values>
+        <field>Box__c</field>
+        <value xsi:type="xsd:string">Gift Defaults</value>
+    </values>
+    <values>
         <field>Module__c</field>
         <value xsi:type="xsd:string">Giving</value>
     </values>

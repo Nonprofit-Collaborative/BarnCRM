@@ -40,7 +40,7 @@ public with sharing class GivingSetupAssistantExtension implements SetupAssistan
 				Label.Giving_SetupAssistant_FundAppealStepLabel,
 				BarnHelp.text('Giving', 'Giving_SetupAssistant_FundAppealStepDescription')
 			)
-			.withTarget(SettingSections.GIVING)
+			.withTarget('Fundraising')
 			.completedBy(DEFAULTS_OBJECT, 'Default_Fund__c')
 			.advancingOnSave()
 			.withField(

@@ -3,7 +3,6 @@ import { NavigationMixin, CurrentPageReference } from 'lightning/navigation';
 import getConsoleModel from '@salesforce/apex/SettingsController.getConsoleModel';
 import saveSettings from '@salesforce/apex/SettingsController.saveSettings';
 import getRecentChanges from '@salesforce/apex/SettingsController.getRecentChanges';
-import getSettingsLink from '@salesforce/apex/SettingsController.getSettingsLink';
 import { waitForSave } from 'c/settingSaveOutcome';
 import TITLE from '@salesforce/label/c.Core_Settings_Title';
 import NOT_SET from '@salesforce/label/c.Core_Settings_NotSet';
@@ -36,13 +35,11 @@ import SAVES_ON_ITS_OWN from '@salesforce/label/c.Core_Settings_SavesOnItsOwn';
 import CANCEL from '@salesforce/label/c.Core_CmdtManager_CancelButton';
 import { EnclosingTabId } from 'lightning/platformWorkspaceApi';
 import { labelTab } from 'c/workspaceTabs';
-import { groupRows, findBox } from './settingsGroups';
+import { groupRows, findBox, boxOf, isLimitsBox } from './settingsGroups';
 import { navigationGroups, openPageReference } from './settingsNavigation';
 import { helpText, isHelpLoaded, loadHelp } from 'c/barnHelpText';
 import BarnConfirmModal from 'c/barnConfirmModal';
 import HouseholdNamingSettings from 'c/householdNamingSettings';
-import AutomationControl from 'c/automationControl';
-import ErrorLogTile from 'c/errorLogTile';
 import AccessManager from 'c/accessManager';
 import SeasonalAddressJob from 'c/seasonalAddressJob';
 import ErrorDigestJob from 'c/errorDigestJob';
@@ -118,14 +115,6 @@ function isHiddenPanelSetting(section, setting) {
 }
 const TAB_ICON = 'standard:settings';
 
-/**
- * Rows that open a tool's one home in Org Optimizer, by setting key: the section of
- * the Org Optimizer tab each opens, passed as page state.
- */
-const OPTIMIZER_SECTIONS = {
-  Error_Log_Optimizer_Link: 'errors'
-};
-
 /** Panels that save nothing: they get no "Saves on its own" cue. */
 const READ_ONLY_PANELS = ['integrationsPanel'];
 
@@ -152,10 +141,6 @@ function coreComponent(name) {
   switch (name) {
     case 'householdNamingSettings':
       return HouseholdNamingSettings;
-    case 'automationControl':
-      return AutomationControl;
-    case 'errorLogTile':
-      return ErrorLogTile;
     case 'accessManager':
       return AccessManager;
     case 'seasonalAddressJob':
@@ -274,8 +259,10 @@ export default class SettingsConsole extends NavigationMixin(LightningElement) {
   requestedSection;
   enclosingTabId;
   focusKey;
-  /** The box a link named (P1), scrolled to once its page has rendered. */
+  /** The box a link named, scrolled to once its page has rendered. */
   focusBox;
+  /** The closed-by-default boxes opened, by `section|box`. */
+  openBoxes = {};
   boxRequestHandled = false;
   /** Set when a section is chosen in the Section box, so its heading takes focus. */
   focusSectionHeading = false;
@@ -325,7 +312,7 @@ export default class SettingsConsole extends NavigationMixin(LightningElement) {
 
   /** The section list in short groups, each section with its icon, Error Log last. */
   get navigationGroups() {
-    return navigationGroups(this.sections.map((section) => section.name));
+    return navigationGroups(this.sections);
   }
 
   /** The same sections, in the same order, for the Section box on a narrow screen. */
@@ -352,22 +339,28 @@ export default class SettingsConsole extends NavigationMixin(LightningElement) {
   }
 
   /**
-   * The page's rows in boxed sub-sections (P1), each with a heading in title case. A panel alone
+   * The page's rows in boxed sub-sections, each with a heading in title case. A panel alone
    * in a box named like it keeps its heading for search and focus, hidden so the title does
-   * not show twice.
+   * not show twice. Limits and Retention is closed until opened.
    */
   get currentGroups() {
-    return groupRows(this.selectedSection, this.currentSettings).map((box, index) => ({
-      ...box,
-      headingId: `settings-box-${index}`,
-      rows: box.rows.map((row) => ({
-        ...row,
-        headingClass:
-          box.rows.length === 1 && String(row.label).toLowerCase() === box.label.toLowerCase()
-            ? 'slds-assistive-text'
-            : 'slds-text-heading_small slds-var-m-bottom_x-small'
-      }))
-    }));
+    return groupRows(this.selectedSection, this.currentSettings).map((box, index) => {
+      const open = !box.collapsible || Boolean(this.openBoxes[`${this.selectedSection}|${box.id}`]);
+      return {
+        ...box,
+        headingId: `settings-box-${index}`,
+        showRows: open,
+        expanded: String(open),
+        chevron: open ? 'utility:chevrondown' : 'utility:chevronright',
+        rows: box.rows.map((row) => ({
+          ...row,
+          headingClass:
+            box.rows.length === 1 && String(row.label).toLowerCase() === box.label.toLowerCase()
+              ? 'slds-assistive-text'
+              : 'slds-text-heading_small slds-var-m-bottom_x-small'
+        }))
+      };
+    });
   }
 
   get sectionIsEmpty() {
@@ -487,7 +480,6 @@ export default class SettingsConsole extends NavigationMixin(LightningElement) {
       disabled: !this.canEdit,
       ctor,
       navigatesAway: setting.dataType === 'Component' && !setting.component,
-      navigationSection: OPTIMIZER_SECTIONS[setting.key],
       savesOnItsOwn: Boolean(ctor) && !READ_ONLY_PANELS.includes(setting.component),
       // The button names its destination ("Open Rollup Builder"), else the generic wording.
       openLabel: setting.navigationLabel
@@ -571,8 +563,8 @@ export default class SettingsConsole extends NavigationMixin(LightningElement) {
 
   /**
    * Opens the section a link asked for, when the model has one by that name. A link may name a
-   * box instead (P1), such as Households or Relationships, which were pages until they were
-   * merged into People and Households: its page opens, scrolled to that box once per link.
+   * box instead, such as Households or Relationships on People and Households: its page opens,
+   * scrolled to that box once per link, and a closed box is opened.
    */
   selectRequestedSection() {
     if (!this.requestedSection) {
@@ -584,14 +576,12 @@ export default class SettingsConsole extends NavigationMixin(LightningElement) {
       this.selectedSection = match.name;
       return true;
     }
-    const target = findBox(
-      this.sections.map((section) => section.name),
-      this.requestedSection
-    );
+    const target = findBox(this.sections, this.requestedSection);
     if (!target) {
       return false;
     }
     this.selectedSection = target.page;
+    this.openBoxFor(target.page, target.box);
     if (!this.boxRequestHandled) {
       this.boxRequestHandled = true;
       this.focusBox = target.box;
@@ -600,25 +590,29 @@ export default class SettingsConsole extends NavigationMixin(LightningElement) {
   }
 
   /**
-   * Opens a module's own settings page, which lives on its own tab, or a tool's one
-   * home in Org Optimizer at its section, with the state key qualified in Apex. A
-   * target that is an object (Form__c) opens that object's tab, where its records are set up.
+   * Opens a tool's one home, its tab, or a module's own settings page on its tab. A target
+   * that is an object (Form__c, Error_Log__c) opens that object's tab.
    */
-  async handleOpenSection(event) {
-    const { target, section } = event.currentTarget.dataset;
+  handleOpenSection(event) {
+    const { target } = event.currentTarget.dataset;
     if (!target) {
       return;
     }
-    const pageReference = openPageReference(target);
-    if (section) {
-      try {
-        const link = await getSettingsLink();
-        pageReference.state = { [link.sectionKey]: section };
-      } catch {
-        // Without the key the tab still opens, on its overview.
-      }
+    this[NavigationMixin.Navigate](openPageReference(target));
+  }
+
+  /** Opens or closes a closed-by-default box (Limits and Retention). */
+  handleToggleBox(event) {
+    const id = event.currentTarget.dataset.boxToggle;
+    const key = `${this.selectedSection}|${id}`;
+    this.openBoxes = { ...this.openBoxes, [key]: !this.openBoxes[key] };
+  }
+
+  /** Opens the closed-by-default box a setting or a link lands in, so it can be seen. */
+  openBoxFor(sectionName, boxName) {
+    if (boxName && isLimitsBox(boxName)) {
+      this.openBoxes = { ...this.openBoxes, [`${sectionName}|${boxName}`]: true };
     }
-    this[NavigationMixin.Navigate](pageReference);
   }
 
   handleSectionSelect(event) {
@@ -685,6 +679,10 @@ export default class SettingsConsole extends NavigationMixin(LightningElement) {
     if (event.detail && event.detail.section) {
       const sameSection = this.selectedSection === event.detail.section;
       this.selectedSection = event.detail.section;
+      this.openBoxFor(
+        event.detail.section,
+        boxOf(this.sections, event.detail.section, event.detail.key)
+      );
       this.focusKey = this.visibleKeyFor(event.detail.section, event.detail.key);
       if (sameSection) {
         // Nothing re-renders when the section is already open, so go to the row now.

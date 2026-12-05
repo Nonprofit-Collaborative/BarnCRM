@@ -11,9 +11,10 @@ Quality**), Field Usage, and a link to Org Checkup. (Duplicate Manager has its o
 is a section of the page, and nothing in a section runs until you open it, so the page itself
 opens quickly however large your database is.
 
-Org Optimizer is the one home of **Errors**. **BarnCRM Settings**, **Error Log** holds only
-its settings (the digest and how long entries are kept), with an **Open the Error Log** link
-that opens that section here. **Org Checkup** lives on Core's **Org Checkup** tab (see
+Org Optimizer's **Errors** section lists errors with **Acknowledge** and **Copy for Bug
+Report**. **BarnCRM Settings**, **Error Log** holds the digest and an **Open Error Log**
+button for the Error Log tab; how long entries are kept is under **General**, **Limits and
+Retention**. **Org Checkup** lives on Core's **Org Checkup** tab (see
 [Org Checkup](health-check.md)); its tile and list item here open that tab.
 
 The sections are listed down the left, each with its icon, the same way **BarnCRM Settings**
@@ -129,7 +130,8 @@ Each count stops at 1,000 and then says **More than 1000**.
 | Objects Near Their Custom Field Limit | Account, Contact and BarnCRM's own objects with 80% or more of the custom fields your edition allows (100 on Professional, 500 on Enterprise and Developer, 800 on Unlimited and Performance, 500 when the edition is not known). Each example says how many of how many. | Fields from installed packages, which do not count against the limit, and every other object. |
 | Record Types No Record Uses, or Inactive | Record types on Account, Contact and BarnCRM's own objects that are inactive, or that no record you can see uses. At most 50 active record types are looked at. | Record types on other objects. |
 
-Two thresholds are settings, in the **Org Optimizer** section of **BarnCRM Settings**: **Days before a user
+Two thresholds are settings, in the **Limits and Retention** box of the **Org Optimizer**
+section of **BarnCRM Settings**: **Days before a user
 is unused** (90 unless you change it; 30 to 365) and **Days before a report is unused** (365;
 90 to 1,095). The settings page refuses a value outside the range and saves nothing, and each
 check's name shows the number in use. The 90 days that keep new email templates and flows out are fixed.
@@ -153,7 +155,7 @@ package.
 | Active Flows With No Description | Active flows with an empty description, so nobody can tell what they are for. | Inactive flows and flows from installed packages. |
 | Inactive Flows | The check described above: flows with no active version, last changed more than 90 days ago. | Flows from installed packages, and recent work. |
 
-The version is a setting, **Old API version**, in the **Org Optimizer** section of **BarnCRM
+The version is a setting, **Old API version**, in the **Limits and Retention** box of the **Org Optimizer** section of **BarnCRM
 Settings**. It starts at **50**; anything from 21 to 80 is accepted, and the settings page
 refuses a value outside that range. Each check's name shows the number in use. Counts stop at
 1,000, show up to five names, and each has an **Open in Setup** link, as above.

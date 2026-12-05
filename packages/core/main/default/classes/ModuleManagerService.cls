@@ -174,27 +174,20 @@ public with sharing class ModuleManagerService {
 		}
 	};
 
-	/** The permission set Turn on gives the person who turned the module on. */
+	/**
+	 * Stands in, in tests, for the admin permission sets a module's catalog row names
+	 * (`ModuleAccessSyncs.adminSets`), by module name.
+	 */
 	@TestVisible
-	private static Map<String, String> adminPermissionSets = new Map<String, String>{
-		'Giving' => 'Giving_Admin',
-		'Rollups' => 'Rollup_Builder_Admin',
-		'Volunteers' => 'Volunteers_Admin',
-		'Programs' => 'Programs_Admin',
-		'LogicModels' => 'Logic_Models_Admin',
-		'Funders' => 'Funders_Admin',
-		'Forms' => 'Forms_Admin',
-		'Events' => 'Events_Admin',
-		'Portal' => 'Portal_Admin',
-		'Payments' => 'Payments_Admin',
-		'Scholarships' => 'Scholarships_Admin',
-		'Memberships' => 'Memberships_Admin',
-		'Projects' => 'Projects_Admin',
-		'AddressVerification' => 'Address_Verification_Admin',
-		'Connector' => 'Connector_Admin',
-		'Reporting' => 'Reporting_Admin',
-		'Migration' => 'Migration_Admin'
-	};
+	private static Map<String, List<String>> adminSetsOverride;
+
+	/** The permission sets Turn on gives: those the module's catalog row gives BarnCRM Admin holders. */
+	private static List<String> adminSetsOf(String moduleName) {
+		if (adminSetsOverride != null) {
+			return adminSetsOverride.containsKey(moduleName) ? adminSetsOverride.get(moduleName) : new List<String>();
+		}
+		return ModuleAccessSyncs.adminSets(moduleName);
+	}
 
 	/** Raised for a module the org does not have, or one that cannot be switched. */
 	public class ModuleManagerException extends Exception {
@@ -233,6 +226,12 @@ public with sharing class ModuleManagerService {
 		/** True when the catalog marks it as in beta, so the page shows a Beta badge. */
 		@AuraEnabled
 		public Boolean beta;
+		/** The content asset that is its logo on the home page Modules card, or null. */
+		@AuraEnabled
+		public String logo;
+		/** The tab whose icon the Modules card shows when there is no logo, or null. */
+		@AuraEnabled
+		public String iconTab;
 		/** True when it is here but its setup steps never ran, so the page offers Finish Setup (FS1). */
 		@AuraEnabled
 		public Boolean setupPending;
@@ -280,6 +279,8 @@ public with sharing class ModuleManagerService {
 			row.installFirst = info.installFirst;
 			row.nonprofitOnly = info.nonprofitOnly == true;
 			row.beta = info.beta == true;
+			row.logo = info.logo;
+			row.iconTab = info.iconTab;
 			row.setupPending = info.present == true && ModuleSetups.isPending(info.name, setupRan);
 			row.canSwitch = info.present == true && info.name != CORE;
 			row.status = info.present != true
@@ -364,33 +365,37 @@ public with sharing class ModuleManagerService {
 	}
 
 	/**
-	 * Gives the current person the module's admin permission set, in a call of its own: a
+	 * Gives the current person the module's admin permission sets, in a call of its own: a
 	 * permission set assignment cannot share a transaction with the settings write (mixed DML).
 	 * Written in user mode, so it takes the same Salesforce permission as the Access page.
-	 * Returns false when the module ships no admin set or the org does not have it.
+	 * Returns false when the module's catalog row names no admin set or the org has none of them.
 	 */
 	public static Boolean grantAdminAccess(String moduleName) {
 		ModuleStatus row = switchable(moduleName);
-		String setName = adminPermissionSets.get(row.name);
-		if (String.isBlank(setName)) {
-			return false;
+		Set<Id> setIds = new Set<Id>();
+		for (
+			PermissionSet adminSet : SetupObjectSelector.permissionSets(new Set<String>(adminSetsOf(row.name))).values()
+		) {
+			setIds.add(adminSet.Id);
 		}
-		PermissionSet adminSet = SetupObjectSelector.permissionSet(setName);
-		if (adminSet == null) {
+		if (setIds.isEmpty()) {
 			return false;
 		}
 		Id userId = UserInfo.getUserId();
-		Integer held = [
-			SELECT COUNT()
+		for (PermissionSetAssignment held : [
+			SELECT PermissionSetId
 			FROM PermissionSetAssignment
-			WHERE AssigneeId = :userId AND PermissionSetId = :adminSet.Id
+			WHERE AssigneeId = :userId AND PermissionSetId IN :setIds
 			WITH USER_MODE
-		];
-		if (held == 0) {
-			Database.insert(
-				new PermissionSetAssignment(AssigneeId = userId, PermissionSetId = adminSet.Id),
-				AccessLevel.USER_MODE
-			);
+		]) {
+			setIds.remove(held.PermissionSetId);
+		}
+		List<PermissionSetAssignment> missing = new List<PermissionSetAssignment>();
+		for (Id setId : setIds) {
+			missing.add(new PermissionSetAssignment(AssigneeId = userId, PermissionSetId = setId));
+		}
+		if (!missing.isEmpty()) {
+			Database.insert(missing, AccessLevel.USER_MODE);
 		}
 		return true;
 	}

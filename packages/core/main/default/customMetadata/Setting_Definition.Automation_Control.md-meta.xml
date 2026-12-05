@@ -4,7 +4,7 @@
   <protected>true</protected>
   <values>
     <field>Component__c</field>
-    <value xsi:type="xsd:string">automationControl</value>
+    <value xsi:nil="true" />
   </values>
   <values>
     <field>Data_Type__c</field>
@@ -12,7 +12,15 @@
   </values>
   <values>
     <field>Description__c</field>
-    <value xsi:type="xsd:string">Turns individual pieces of automation off and on, and pauses all of them for a set time while you load or correct data in bulk.</value>
+    <value xsi:type="xsd:string">Every automation switch is on the Automation tab: turn individual pieces of automation off and on, and pause all of them for a set time while you load or correct data in bulk.</value>
+  </values>
+  <values>
+    <field>Navigation_Target__c</field>
+    <value xsi:type="xsd:string">Automation</value>
+  </values>
+  <values>
+    <field>Navigation_Label__c</field>
+    <value xsi:type="xsd:string">Automation</value>
   </values>
   <values>
     <field>Help_Path__c</field>
@@ -25,6 +33,18 @@
   <values>
     <field>Section__c</field>
     <value xsi:type="xsd:string">Automation</value>
+  </values>
+  <values>
+    <field>Group__c</field>
+    <value xsi:type="xsd:string">System</value>
+  </values>
+  <values>
+    <field>Section_Icon__c</field>
+    <value xsi:type="xsd:string">utility:flow</value>
+  </values>
+  <values>
+    <field>Section_Order__c</field>
+    <value xsi:type="xsd:double">30</value>
   </values>
   <values>
     <field>Sort_Order__c</field>

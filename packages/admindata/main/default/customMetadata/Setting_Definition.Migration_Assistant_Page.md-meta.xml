@@ -6,6 +6,10 @@
     <values><field>Settings_Object__c</field><value xsi:nil="true" /></values>
     <values><field>Module__c</field><value xsi:type="xsd:string">Migration</value></values>
     <values><field>Section__c</field><value xsi:type="xsd:string">Integrations</value></values>
+    <values>
+        <field>Group__c</field>
+        <value xsi:type="xsd:string">System</value>
+    </values>
     <values><field>Data_Type__c</field><value xsi:type="xsd:string">Component</value></values>
     <values><field>Component__c</field><value xsi:nil="true" /></values>
     <values><field>Navigation_Target__c</field><value xsi:type="xsd:string">Migration_Assistant</value></values>

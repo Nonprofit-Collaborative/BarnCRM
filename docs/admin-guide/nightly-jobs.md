@@ -16,7 +16,7 @@ The jobs in the run, by time of night:
 | Time | Job | Package | Switched on and off |
 |---|---|---|---|
 | 0:30 | Seasonal Address Swap | Core | **Turn on seasonal addresses**, Addresses section |
-| 1:20 | Record Cleanup | Core | Always on; how long each kind of history is kept is set as below (the staged rows of finished imports follow **Delete import rows**, Import section) |
+| 1:20 | Record Cleanup | Core | Always on; how long each kind of history is kept is set as below (the staged rows of finished imports follow **Delete import rows**, General, Limits and Retention) |
 | 1:45 | Empty Household Tidy-Up | Core | **Delete empty households**, People and Households section |
 | 2:30 | Engagement Score | Core | **Turn on engagement score**, People and Households section (off until turned on); see [Engagement Score](engagement-score.md) |
 | 7:00 | Error Log digest | Core | **Schedule Daily Run** and **Stop Daily Run**, Error Log section |
@@ -107,17 +107,17 @@ a job off leaves it out of tonight's run; the run itself stays scheduled for the
 ## How Long History Is Kept
 
 The **Record Cleanup** job deletes history BarnCRM keeps for you once it is older than your
-organization's choice. Each choice is a number of days on BarnCRM Settings, shows its default,
-and applies to the whole organization:
+organization's choice. Each choice is a number of days in a **Limits and Retention** box on
+BarnCRM Settings, shows its default, and applies to the whole organization:
 
 | Setting | Section | Default | Accepted | What is deleted |
 |---|---|---|---|---|
-| **Days to keep merge history** | Duplicate Manager | 365 | 30 to 3650 | Run Log entries of Kind Merge; every other kind (migration, household adoption, connection, receipt run and thank-you run) is kept until deleted (undo is offered for 15 days, so this does not shorten it) |
-| **Days to keep field history** | Field History | 730 | 30 to 3650 | The changes [Field History](field-history.md) kept |
+| **Days to keep merge history** | General | 365 | 30 to 3650 | Run Log entries of Kind Merge; every other kind (migration, household adoption, connection, receipt run and thank-you run) is kept until deleted (undo is offered for 15 days, so this does not shorten it) |
+| **Days to keep field history** | General | 730 | 30 to 3650 | The changes [Field History](field-history.md) kept |
 | **Days to keep settings changes** | General | 730 | 180 to 3650 | The record of who changed which setting |
-| **Days to keep import history** | Import | 365 | 30 to 3650 | Finished imports and bulk jobs, with their rows and journal, once they can no longer be undone; and imports abandoned in Draft, Parsing or Preview (started and never committed), with their staged rows |
+| **Days to keep import history** | General | 365 | 30 to 3650 | Finished imports and bulk jobs, with their rows and journal, once they can no longer be undone; and imports abandoned in Draft, Parsing or Preview (started and never committed), with their staged rows |
 | **Days to keep field usage counts** | Org Optimizer | 730 | 90 to 3650 | Saved Field Usage counts |
-| **Days to keep Error Log entries** | Error Log | 180 | 1 to 3650, or 0 to keep every entry | Error Log entries, whatever their status |
+| **Days to keep Error Log entries** | General | 180 | 1 to 3650, or 0 to keep every entry | Error Log entries, whatever their status |
 
 A value outside the accepted range is read as the nearest end. An import that is still running,
 or that can still be undone, is never deleted. An import is counted from the day it was

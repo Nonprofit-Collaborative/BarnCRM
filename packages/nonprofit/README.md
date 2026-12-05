@@ -48,7 +48,7 @@ dashboards, and gift batches.
 
 - **Objects:** `Gift__c`, `Gift_Allocation__c`, `Fund__c`, `Appeal__c` and the rest of the
   Fundraising objects, plus the giving rollup target fields on Account and Contact.
-- **Settings:** `Setting_Module.Giving` registers the group; every setting is read through
+- **Settings:** the `Giving_Settings__c` group; every setting is read through
   `ModuleSettings` by its Setting Definition name (or `SettingsService` by group and key), and
   run state (last runs, Books Closed Through) goes through `GivingState`.
 - **Services:** `GiftService` (household derivation, default allocations, allocation totals,
@@ -80,7 +80,7 @@ does not exist, so the package installs where those objects do not.
   allocation and fund fields the file shows. See `docs/admin-guide/accounting-export.md`.
 - **Access.** `Salesforce_Records_Sync` opens the Campaign sync, Opportunity Sync
   and Gift Transaction Sync pages; `Inbound_Gifts` is the integration user's set. Both are
-  Access Add-On rows.
+  listed in `Access_Add_Ons__c` on the Giving catalog row.
 - **Campaign sync.** The `Campaign_Sync` automation on Appeal (`CampaignSyncTriggerHandler`
   over `CampaignSyncService`) copies each appeal to a Campaign before it is saved, and stores the
   link in `Appeal__c.Campaign_Id__c`. `CampaignSyncBatch` is Sync all appeals, started from the

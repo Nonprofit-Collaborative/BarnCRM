@@ -34,8 +34,8 @@ used. Paid registration reaches the optional BarnCRM Payments module only by nam
   `EventRegistrationsController`), `EventRegistrationService` with `EventPersonMatcher` (Core's
   shared `PersonMatcher`, the one Form Builder calls, household-aware) and `EventPricing`, and `EventFormAttachment`, Core's form seam
   (`FormAttachmentExtensions`), used only when Form Builder is installed.
-- Reminders, follow-ups and No-Show: the Events settings (shared with the notice templates), registered by
-  `Setting_Module.Events` with their Setting Definitions (section Events, shipped defaults), `EventsSettings`, the nightly step `EventEmailScheduler` given to
+- Reminders, follow-ups and No-Show: the Events settings (shared with the notice templates), the
+  `Events_Settings__c` group's Setting Definitions (section Events, shipped defaults), `EventsSettings`, the nightly step `EventEmailScheduler` given to
   Core through `EventsNightlyJobProvider` (`NightlyJobs.PROVIDER_CLASSES`), `EventEmailBatch` and
   `EventEmailService`; templates in the `BarnCRM_Events` email folder.
 - Summit Events: `SummitEventsAdapter` (dynamic SOQL by object name, no dependency),

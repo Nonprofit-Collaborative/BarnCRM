@@ -11,6 +11,22 @@
     <value xsi:type="xsd:string">General</value>
   </values>
   <values>
+    <field>Group__c</field>
+    <value xsi:type="xsd:string">Organization</value>
+  </values>
+  <values>
+    <field>Box__c</field>
+    <value xsi:type="xsd:string">Edition and Features</value>
+  </values>
+  <values>
+    <field>Section_Icon__c</field>
+    <value xsi:type="xsd:string">utility:settings</value>
+  </values>
+  <values>
+    <field>Section_Order__c</field>
+    <value xsi:type="xsd:double">10</value>
+  </values>
+  <values>
     <field>Module__c</field>
     <value xsi:type="xsd:string">Core</value>
   </values>

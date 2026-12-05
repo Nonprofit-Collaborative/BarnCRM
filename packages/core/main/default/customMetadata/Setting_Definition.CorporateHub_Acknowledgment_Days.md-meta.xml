@@ -5,6 +5,10 @@
     <values><field>Setting_Key__c</field><value xsi:type="xsd:string">Acknowledgment_Days__c</value></values>
     <values><field>Settings_Object__c</field><value xsi:type="xsd:string">Corporate_Hub_Settings__c</value></values>
     <values><field>Section__c</field><value xsi:type="xsd:string">Governance Hub</value></values>
+    <values>
+        <field>Group__c</field>
+        <value xsi:type="xsd:string">Organization</value>
+    </values>
     <values><field>Module__c</field><value xsi:type="xsd:string">CorporateHub</value></values>
     <values><field>Data_Type__c</field><value xsi:type="xsd:string">Number</value></values>
     <values><field>Sort_Order__c</field><value xsi:type="xsd:double">30</value></values>

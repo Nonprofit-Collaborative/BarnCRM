@@ -475,24 +475,26 @@ private class AccessServiceTest {
 	}
 
 	/**
-	 * Builds an in-memory Access Add-On row. Custom metadata records cannot be created in a
-	 * test, and NamespacePrefix cannot be set by a constructor, so the row is deserialized.
+	 * Builds an in-memory catalog row listing one add-on. Custom metadata records cannot be
+	 * created in a test, and NamespacePrefix cannot be set by a constructor, so the row is
+	 * deserialized.
 	 *
 	 * @param namespace the row's namespace, or null for the package's own
 	 * @param permissionSetName the permission set the row lists
 	 * @param labelName the label holding the row's sentence
 	 * @return the row
 	 */
-	private static Access_Add_On__mdt addOnRow(String namespace, String permissionSetName, String labelName) {
+	private static BarnCRM_Module__mdt addOnRow(String namespace, String permissionSetName, String labelName) {
 		String own = NamespaceUtil.prefix().removeEnd('__');
 		Map<String, Object> fields = new Map<String, Object>{
-			'DeveloperName' => permissionSetName,
+			'DeveloperName' => 'Test_' + permissionSetName,
 			'NamespacePrefix' => namespace != null ? namespace : (String.isBlank(own) ? null : own),
 			// JSON keys are full API names: a packaged field carries the prefix once there is one.
-			NamespaceUtil.qualify('Permission_Set__c') => permissionSetName,
-			NamespaceUtil.qualify('Description_Label__c') => labelName
+			NamespaceUtil.qualify('Access_Add_Ons__c') => permissionSetName +
+			'=' +
+			labelName
 		};
-		return (Access_Add_On__mdt) JSON.deserialize(JSON.serialize(fields), Access_Add_On__mdt.class);
+		return (BarnCRM_Module__mdt) JSON.deserialize(JSON.serialize(fields), BarnCRM_Module__mdt.class);
 	}
 
 	/** A Core set no role card or Core add-on lists, standing in for a module's set. */
@@ -500,8 +502,8 @@ private class AccessServiceTest {
 
 	@IsTest
 	static void aModuleAddOnIsListedAfterCoreAndCanBeGivenAndRemoved() {
-		AccessService.stubbedModuleAddOns = new List<Access_Add_On__mdt>{
-			// Any label the package ships; add-on sentences moved to the help catalog.
+		AccessService.stubbedModuleAddOns = new List<BarnCRM_Module__mdt>{
+			// Any label the package ships.
 			addOnRow(null, MODULE_SET, 'Core_Section_Connections')
 		};
 		System.runAs(TestUsers.withPermissionSets(MARIA_SETS)) {
@@ -546,7 +548,7 @@ private class AccessServiceTest {
 
 	@IsTest
 	static void aModuleRowFromAnotherNamespaceOrRepeatingCoreIsIgnored() {
-		AccessService.stubbedModuleAddOns = new List<Access_Add_On__mdt>{
+		AccessService.stubbedModuleAddOns = new List<BarnCRM_Module__mdt>{
 			addOnRow('someoneelse', 'BarnCRM_Staff', 'Core_Access_AddOnBulkUpdate'),
 			addOnRow(null, BULK_UPDATE, 'Core_Access_AddOnErasePeople'),
 			addOnRow(null, MODULE_SET, 'No_Such_Label_For_This_Test')
@@ -605,16 +607,29 @@ private class AccessServiceTest {
 			}
 			// Whatever modules this org has: none in a Core-only org, Giving's here.
 			String own = NamespaceUtil.prefix().removeEnd('__');
-			for (Access_Add_On__mdt row : Access_Add_On__mdt.getAll().values()) {
-				if ((String.isBlank(row.NamespacePrefix) ? '' : row.NamespacePrefix) != own) {
+			String namespace = String.isBlank(own) ? null : own;
+			Set<String> sets = new Set<String>();
+			for (PermissionSet held : [SELECT Name FROM PermissionSet WHERE NamespacePrefix = :namespace]) {
+				sets.add(held.Name);
+			}
+			for (BarnCRM_Module__mdt row : [SELECT NamespacePrefix, Access_Add_Ons__c FROM BarnCRM_Module__mdt]) {
+				Boolean ownRow = (String.isBlank(row.NamespacePrefix) ? '' : row.NamespacePrefix) == own;
+				if (!ownRow || String.isBlank(row.Access_Add_Ons__c)) {
 					continue;
 				}
-				AccessService.AddOn addOn = byName.get(row.Permission_Set__c);
-				Assert.isNotNull(addOn, row.Permission_Set__c + ' should be listed: its row names a set this org has.');
-				Assert.isTrue(
-					String.isNotBlank(addOn.description),
-					row.Permission_Set__c + ' should say what it grants: its row names a label.'
-				);
+				for (String entry : row.Access_Add_Ons__c.split(';')) {
+					String setName = entry.substringBefore('=').trim();
+					if (!sets.contains(setName)) {
+						// The module that ships it is not installed here.
+						continue;
+					}
+					AccessService.AddOn addOn = byName.get(setName);
+					Assert.isNotNull(addOn, setName + ' should be listed: its catalog row names a set this org has.');
+					Assert.isTrue(
+						String.isNotBlank(addOn.description),
+						setName + ' should say what it grants: its catalog row names a label.'
+					);
+				}
 			}
 		}
 	}
@@ -629,14 +644,14 @@ private class AccessServiceTest {
 				}
 			}
 
-			Assert.isNotNull(sampleData, 'Core\'s own Access Add-On row lists Sample Data on the page');
+			Assert.isNotNull(sampleData, 'Core lists its own Sample Data add-on on the page');
 			Assert.isTrue(String.isNotBlank(sampleData.description), 'And says what it grants');
 		}
 	}
 
 	@IsTest
 	static void getAddOnsListsTheSixCoreAddOnsAndWarnsOnTheDestructiveOnes() {
-		AccessService.stubbedModuleAddOns = new List<Access_Add_On__mdt>();
+		AccessService.stubbedModuleAddOns = new List<BarnCRM_Module__mdt>();
 		System.runAs(TestUsers.withPermissionSets(MARIA_SETS)) {
 			Test.startTest();
 			List<AccessService.AddOn> addOns = AccessService.getAddOns();

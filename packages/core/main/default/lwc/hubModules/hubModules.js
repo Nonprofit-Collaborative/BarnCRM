@@ -16,44 +16,19 @@ import { iconFor } from 'c/barnIcons';
 const MODULES_SECTION = 'Modules';
 const NOT_INSTALLED = 'NotInstalled';
 
-// Each module's logo, a content asset its own package ships (vis-core-12). A module without
-// one shows the avatar's fallback icon.
-const LOGOS = {
-  Giving: 'BarnCRM_Patch_Fundraising_Logo',
-  Volunteers: 'BarnCRM_Patch_Volunteers_Logo',
-  Programs: 'BarnCRM_Patch_Programs_Logo',
-  Funders: 'BarnCRM_Patch_Funders_Logo',
-  LogicModels: 'BarnCRM_Patch_Logic_Models_Logo',
-  Forms: 'BarnCRM_Patch_Forms_Logo',
-  Events: 'BarnCRM_Patch_Events_Logo',
-  Memberships: 'BarnCRM_Patch_Memberships_Logo',
-  Portal: 'BarnCRM_Patch_Portal_Logo',
-  Scholarships: 'BarnCRM_Patch_Scholarships_Logo',
-  Connector: 'BarnCRM_Connector_Patch_Logo',
-  Projects: 'BarnCRM_Patch_Projects_Logo'
-};
-
-function logoUrl(name) {
-  return LOGOS[name] ? `/file-asset/${LOGOS[name]}` : undefined;
+// A module's logo is a content asset its own package ships, named on its catalog row (Logo).
+// A module without one shows the avatar's fallback icon.
+function logoUrl(module) {
+  return module.logo ? `/file-asset/${module.logo}` : undefined;
 }
 
-// The avatar's fallback, shown when a module has no logo or its logo does not load: its main
-// tab's icon, so the icon here matches the tab. Others keep the apps icon.
-const FALLBACK_TABS = {
-  Portal: 'Portal__c',
-  Payments: 'Payment__c',
-  Scholarships: 'Scholarships',
-  Memberships: 'Membership_Term__c',
-  Projects: 'Projects_Home',
-  AddressVerification: 'Address_Verification_Setup',
-  Connector: 'Super_Connector',
-  Reporting: 'Advanced_Reporting',
-  Migration: 'Migration_Assistant'
-};
+// The avatar's fallback, shown when a module has no logo or its logo does not load: the icon
+// of the tab its catalog row names (Icon Tab), so the icon here matches the tab. Others keep
+// the apps icon.
 const DEFAULT_ICON = 'standard:apps';
 
-function fallbackIcon(name) {
-  return FALLBACK_TABS[name] ? iconFor(FALLBACK_TABS[name], DEFAULT_ICON) : DEFAULT_ICON;
+function fallbackIcon(module) {
+  return module.iconTab ? iconFor(module.iconTab, DEFAULT_ICON) : DEFAULT_ICON;
 }
 
 /**
@@ -85,8 +60,8 @@ export default class HubModules extends NavigationMixin(LightningElement) {
           displayName: module.label || module.name,
           beta: module.beta === true,
           appUrl: module.appUrl,
-          logoUrl: logoUrl(module.name),
-          fallbackIcon: fallbackIcon(module.name),
+          logoUrl: logoUrl(module),
+          fallbackIcon: fallbackIcon(module),
           statusText: module.status === 'Off' ? STATUS_OFF : STATUS_ON,
           status: module.status === 'Off' ? 'off' : 'on'
         }));

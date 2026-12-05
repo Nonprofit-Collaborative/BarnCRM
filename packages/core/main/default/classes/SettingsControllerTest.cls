@@ -30,6 +30,10 @@ private class SettingsControllerTest {
 				MasterLabel = 'Household name pattern',
 				Setting_Key__c = TEXT_KEY,
 				Section__c = SettingSections.PEOPLE_AND_HOUSEHOLDS,
+				Group__c = 'People',
+				Box__c = SettingSections.HOUSEHOLD_NAMES,
+				Section_Icon__c = 'utility:groups',
+				Section_Order__c = 10,
 				Module__c = 'Core',
 				Data_Type__c = 'Text',
 				Description__c = 'How a household name and the greetings on your letters are built.',
@@ -40,8 +44,9 @@ private class SettingsControllerTest {
 				DeveloperName = 'Auto_Create_Households',
 				MasterLabel = 'Create households automatically',
 				Setting_Key__c = CHECKBOX_KEY,
-				// Still names the old Households page, as a row not yet moved would (P1).
-				Section__c = SettingSections.HOUSEHOLDS,
+				Section__c = SettingSections.PEOPLE_AND_HOUSEHOLDS,
+				Group__c = 'People',
+				Box__c = SettingSections.HOUSEHOLDS,
 				Module__c = 'Core',
 				Data_Type__c = 'Checkbox',
 				Description__c = 'Whether adding a person with no household creates one.',
@@ -52,6 +57,9 @@ private class SettingsControllerTest {
 				MasterLabel = 'How BarnCRM fits your org',
 				Setting_Key__c = 'Coexistence_Mode__c',
 				Section__c = SettingSections.GENERAL,
+				Group__c = 'Organization',
+				Section_Icon__c = 'utility:settings',
+				Section_Order__c = 10,
 				Module__c = 'Core',
 				Data_Type__c = 'Picklist',
 				Picklist_Values__c = 'Standalone:On its own;NonprofitCloud:Alongside Nonprofit Cloud',
@@ -61,6 +69,9 @@ private class SettingsControllerTest {
 				DeveloperName = 'Automation_Panel',
 				MasterLabel = 'Automations',
 				Section__c = SettingSections.AUTOMATION,
+				Group__c = 'System',
+				Section_Icon__c = 'utility:flow',
+				Section_Order__c = 30,
 				Module__c = 'Core',
 				Data_Type__c = 'Component',
 				Component__c = 'automationControl',
@@ -73,7 +84,8 @@ private class SettingsControllerTest {
 				MasterLabel = 'Default grant program',
 				Settings_Object__c = 'Not_Installed_Settings__c',
 				Setting_Key__c = 'Default_Grant_Program__c',
-				Section__c = SettingSections.GIVING,
+				Section__c = 'Fundraising',
+				Group__c = 'Fundraising',
 				Module__c = 'Grants',
 				Data_Type__c = 'Text',
 				Sort_Order__c = 1
@@ -150,9 +162,11 @@ private class SettingsControllerTest {
 				model.sections.size(),
 				'Sections with something to show appear; Giving is not installed'
 			);
-			// The rows arrive Households first; the console lists sections as
-			// SettingSections.all() does, so it opens on General.
+			// The rows arrive People and Households first; sections are listed by the group their
+			// rows name (Organization, People, ..., System), so the console opens on General.
 			Assert.areEqual(SettingSections.GENERAL, model.sections[0].name, 'The console opens on General');
+			Assert.areEqual('Organization', model.sections[0].navigationGroup, 'Its group, from its rows');
+			Assert.areEqual('utility:settings', model.sections[0].iconName, 'Its icon, from its rows');
 			Assert.areEqual(
 				SettingSections.PEOPLE_AND_HOUSEHOLDS,
 				model.sections[1].name,
@@ -163,19 +177,16 @@ private class SettingsControllerTest {
 			for (SettingsController.SectionModel section : model.sections) {
 				byName.put(section.name, section);
 			}
-			Assert.isFalse(
-				byName.containsKey(SettingSections.HOUSEHOLDS),
-				'A row still naming the old Households page makes no page of its own'
-			);
+			Assert.isFalse(byName.containsKey(SettingSections.HOUSEHOLDS), 'A box makes no page of its own');
 			Assert.areEqual(
 				2,
 				byName.get(SettingSections.PEOPLE_AND_HOUSEHOLDS).settings.size(),
 				'Both household settings are on People and Households'
 			);
 			Assert.areEqual(
-				SettingSections.PEOPLE_AND_HOUSEHOLDS,
-				byName.get(SettingSections.PEOPLE_AND_HOUSEHOLDS).settings[1].section,
-				'The row that names the old page says the page it is on'
+				SettingSections.HOUSEHOLDS,
+				byName.get(SettingSections.PEOPLE_AND_HOUSEHOLDS).settings[1].box,
+				'Each row says the box it shows in'
 			);
 			Assert.isTrue(
 				byName.get(SettingSections.PEOPLE_AND_HOUSEHOLDS).settings[0].helpUrl.endsWith('household-naming.md'),
@@ -191,6 +202,39 @@ private class SettingsControllerTest {
 				byName.get(SettingSections.AUTOMATION).settings[0].component,
 				'A section another feature renders arrives as a component to load'
 			);
+		}
+	}
+
+	/** The Error Log section opens the Error Log tab, and only for someone who may read the log. */
+	@IsTest
+	static void theErrorLogButtonShowsOnlyToSomeoneWhoCanReadTheLog() {
+		System.runAs(TestUsers.admin()) {
+			SettingDefinitionSelector.stubbedRows = new List<Setting_Definition__mdt>{
+				new Setting_Definition__mdt(
+					DeveloperName = SettingsController.ERROR_LOG_ROW,
+					MasterLabel = 'Error Log',
+					Section__c = SettingSections.ERROR_LOG,
+					Group__c = 'System',
+					Module__c = 'Core',
+					Data_Type__c = 'Component',
+					Navigation_Target__c = 'Error_Log__c',
+					Navigation_Label__c = 'Error Log',
+					Sort_Order__c = 5
+				)
+			};
+
+			SettingsController.canReadErrorLogOverride = true;
+			List<SettingsController.SectionModel> shown = SettingsController.getConsoleModel().sections;
+			SettingsController.canReadErrorLogOverride = false;
+			List<SettingsController.SectionModel> hidden = SettingsController.getConsoleModel().sections;
+
+			Assert.areEqual(1, shown.size(), 'Shown to someone who can read the log');
+			Assert.areEqual(
+				NamespaceUtil.qualify('Error_Log__c'),
+				shown[0].settings[0].navigationTarget,
+				'It opens the Error Log tab'
+			);
+			Assert.isTrue(hidden.isEmpty(), 'Left out for someone who cannot');
 		}
 	}
 

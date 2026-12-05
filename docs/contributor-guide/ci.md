@@ -134,6 +134,10 @@ Steps:
    "Resolved 2026-09-22" below, a custom metadata deploy failure kept as a worked example). And it compares each migration import template (key
    `npc_` or `npsp_`) with its sample export in `docs/admin-guide/samples/`: the Apex tests
    build rows from the template's own headings, so only this sees a misspelt heading.
+   It also checks where each shown Setting Definition row sits (`Section__c`, `Group__c`,
+   `Box__c`, `Section_Icon__c`, `Section_Order__c`; see `module-settings.md`): rows of one
+   section agree on group, icon and order, a section in a group gives its icon and order, and
+   on a page where any row names a box other than Limits and Retention every row names one.
    `scripts/ci/check-labels.py` does the same for custom labels: a name or short
    description over 80 characters, a value over 1000, or any of them missing, each of
    which only an org would otherwise report.
@@ -155,8 +159,8 @@ Steps:
    `layouts/X__c-*.layout-meta.xml` in its package (the New and Edit windows read it).
    `scripts/ci/check-layout-standard-actions.py` fails on a packaged layout that lists the
    standard `LogACall`, `NewTask` or `NewEvent` action, which fails a managed install into an
-   org without the namespace: list the layout in its package's Setting Module
-   row (`Activity_Layouts__c`) instead, and Core adds the actions after install.
+   org without the namespace: list the layout on its module's catalog row
+   (`BarnCRM_Module__mdt.Activity_Layouts__c`) instead, and Core adds the actions after install.
    `scripts/ci/check-label-protection.py` fails on a label with `<protected>false</protected>`
    whose name appears in no other package: an unprotected label becomes subscriber-visible API
    once packaged, so a label is unprotected only when another package reads it (the reverse,
@@ -300,7 +304,7 @@ Steps:
    validator, which would need a network install; it reads the file with the `yaml`
    package already in `devDependencies`.
 15. `scripts/ci/check-setting-defaults.py`, failing the build if a Setting Definition's
-   `Default_Value__c` is not a JSON literal, a registered module's Checkbox, Number or Picklist
+   `Default_Value__c` is not a JSON literal, a module's Checkbox, Number or Picklist
    row ships none, a DeveloperName or group plus key repeats across packages, a module's
    picklist values overrun the short read, a hierarchy custom setting ships a checkbox
    switched on, or a class outside the tests saves the record `getOrgDefaults()` returned. An

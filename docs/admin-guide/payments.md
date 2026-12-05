@@ -248,7 +248,7 @@ starts beside it.
 
 The nightly **Record Cleanup** job (see [Nightly Jobs](nightly-jobs.md)) deletes a payment event
 once it was processed (Applied, Ignored, Rejected or Failed) and is older than **Days to Keep
-Payment Events** (default 365). An event still **Received** is never deleted, whatever its age.
+Payment Events** (default 365; BarnCRM Settings, **Payments**, **Limits and Retention**). An event still **Received** is never deleted, whatever its age.
 The payments themselves are never deleted. Saving a shorter number deletes nothing at once: the
 next night's run does.
 

@@ -298,42 +298,53 @@ save, so it has no save bar.
 ## Sections and Their Boxes
 
 Each section's page groups its settings into boxes. A box shows only when it has a setting
-to show, and a setting added later that no box names goes in the box marked "(the rest)"
-below, so nothing is ever hidden by the grouping. A section not listed here, such as Modules,
-Duplicate Manager, Automation, Access, Integrations or Health, shows one box headed with the
-section's name.
+to show, so nothing is ever hidden by the grouping. A section not listed here, such as
+Modules, Duplicate Manager, Automation, Access, Integrations or Health, shows one box headed
+with the section's name.
 
 | Section | Boxes, in order |
 |---|---|
-| General | Edition and Features; Preferences (the rest); Tools |
-| Organization | Organization Details (the rest); Organization Address; Receipt Logo and Signature |
-| People and Households | People; Households (the rest); Household Names and Greetings; Relationships |
-| Addresses | Address Updates (the rest); Address Card; Seasonal Addresses |
-| Fundraising | Gift Defaults (the rest); Commitments and Installments; Donor Levels; Thank-Yous and Stewardship; Accounting Periods; Gift Syncs and Exports |
-| Receipts | Receipt Details (the rest); Receipt Printing; Receipt Letters and Year End Statements |
-| Rollups | Rollup Processing (the rest); Rollup Builder |
+| General | Edition and Features; Preferences; Nightly Jobs; Tools; Limits and Retention |
+| Organization | Organization Details; Organization Address; Receipt Logo and Signature |
+| People and Households | People; Households; Household Names and Greetings; Relationships |
+| Addresses | Address Updates; Address Card; Seasonal Addresses |
+| Fundraising | Gift Defaults; Commitments and Installments; Donor Levels and Scores; Thank-Yous and Stewardship; Accounting Periods; Gift Syncs and Exports |
+| Receipts | Receipt Details; Receipt Printing; Receipt Letters and Year End Statements |
+| Rollups | Rollup Processing; Rollup Builder |
 | Volunteers | Hours and Shifts |
-| Error Log | Error Log (the **Open the Error Log** link); Error Digest (the rest); Error Log Retention |
-| Import | Importing (the rest); Gift Matching on Import; Record Finder, Bulk Editor and Bulk Delete |
+| Error Log | Error Log (the **Open Error Log** button); Error Digest |
+| Import | Importing; Gift Matching on Import |
+
+### Limits and Retention
+
+Batch sizes, run limits and how long BarnCRM keeps its history are in one box, **Limits and
+Retention**, always the last box on its section and closed until you open it. Choose its
+heading to open or close it. Search finds every setting in it and opens the box for you.
+
+The Limits and Retention box on **General** holds Core's: Records per batch in imports,
+Records per batch in background jobs, the trial import's rows, the most rows Record Finder
+exports, the Bulk Editor and Bulk Delete run limits, how long an import can be undone, when
+import rows are deleted, and how many days to keep import and bulk job history, merge
+history, Error Log entries, field history and setting change history. A module with values of
+the same kind (Org Optimizer, Portals, Forms, Payments, Projects) has its own Limits and
+Retention box on its section.
 
 ### Health and Error Log
 
-The **Health** section holds an **Open Org Checkup** button that opens the **Org Checkup**
-tab, with the last run and a way to run it again; every BarnCRM role has that tab. The Errors
-list has one home, Org Optimizer, from the optional BarnCRM Admin and Data Management package.
-While it is installed, the **Error Log** section starts with an **Open the Error Log** button
-that opens Org Optimizer on its **Errors** section; the rest of the Error Log section is the
-error settings (the digest and how long entries are kept). The Error Log button shows to
-someone with **Manage BarnCRM Settings** or **Record Finder and Export Records**. Without the package
-the Error Log section holds only its settings.
+Each of these tools has one home: its own tab. The **Health** section holds an **Open Org
+Checkup** button that opens the **Org Checkup** tab, with the last run and a way to run it
+again; every BarnCRM role has that tab. The **Error Log** section starts with an **Open Error
+Log** button that opens the **Error Log** tab, shown to anyone who can read the Error Log; the
+rest of the section is the Error Digest. How long entries are kept is under **General**,
+**Limits and Retention**.
 
 ### Setting Names
 
 A setting's name is a form label, so it is written in sentence case ("Create households
 automatically", "Records per batch in background jobs"); the titles of sections, boxes and
 panels are in Title Case. Two settings decide how many records a background job handles at a
-time: **Records per batch in imports** (Import, Importing) and **Records per batch in
-background jobs** (Import, Record Finder, Bulk Editor and Bulk Delete). Leave both at 200, and
+time: **Records per batch in imports** and **Records per batch in background jobs**, both in
+**General**, **Limits and Retention**. Leave both at 200, and
 lower one only when a job of that kind fails with a limit error, which happens in orgs with
 a lot of their own automation.
 

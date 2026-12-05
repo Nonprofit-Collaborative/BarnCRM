@@ -164,7 +164,8 @@ fills your organization's data storage. BarnCRM deletes entries older than **180
 their status, every night in the Record Cleanup step of the nightly run (see
 [Nightly Jobs](nightly-jobs.md)).
 
-1. Open **BarnCRM Settings** and click **Error Log** in the left navigation.
+1. Open **BarnCRM Settings**, click **General** in the left navigation, and open the
+   **Limits and Retention** box at the bottom of the page.
 2. In **Days to keep Error Log entries**, type how many days to keep them, from 1 to
    3,650, or 0 to keep every entry forever. Click **Save**. The next night's run deletes
    anything older; nothing is deleted when you save.

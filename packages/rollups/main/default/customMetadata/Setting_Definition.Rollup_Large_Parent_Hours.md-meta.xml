@@ -6,6 +6,14 @@
     <values><field>Settings_Object__c</field><value xsi:type="xsd:string">Rollup_Settings__c</value></values>
     <values><field>Module__c</field><value xsi:type="xsd:string">Rollups</value></values>
     <values><field>Section__c</field><value xsi:type="xsd:string">Rollups</value></values>
+    <values>
+        <field>Group__c</field>
+        <value xsi:type="xsd:string">Data</value>
+    </values>
+    <values>
+        <field>Box__c</field>
+        <value xsi:type="xsd:string">Rollup Processing</value>
+    </values>
     <values><field>Data_Type__c</field><value xsi:type="xsd:string">Number</value></values>
     <values><field>Min_Value__c</field><value xsi:type="xsd:double">0</value></values>
     <values><field>Max_Value__c</field><value xsi:type="xsd:double">24</value></values>

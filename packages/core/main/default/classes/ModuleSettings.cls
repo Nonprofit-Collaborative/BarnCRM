@@ -1,11 +1,12 @@
 /**
  * How a module reads and saves its settings in the settings store (phase 2).
  *
- * A module declares its settings by shipping, in its own package, one `Setting_Module__mdt`
- * record (its settings group and its state key prefix) and one `Setting_Definition__mdt` row
- * per setting with its default in `Default_Value__c`. It reads a setting by the row's
- * DeveloperName with a typed getter here, which answers the org's Setting Value when it has
- * one, else the default. Core names no module: everything comes from the module's own records.
+ * A module declares its settings by shipping, in its own package, one `Setting_Definition__mdt`
+ * row per setting, naming its settings group, with its default in `Default_Value__c`: a group
+ * that a shipped row names, other than Core's and Setup's, is a module's group in the store. It
+ * reads a setting by the row's DeveloperName with a typed getter here, which answers the org's
+ * Setting Value when it has one, else the default. Core names no module: everything comes from
+ * the module's own rows.
  *
  * Saves go through `SettingsService` (one validated, audited deployment, followed with
  * `SettingsController.getSaveOutcome`), so the console and a module's own page save the same
@@ -13,41 +14,27 @@
  */
 @NamespaceAccessible
 public with sharing class ModuleSettings {
-	@TestVisible
-	private static List<Setting_Module__mdt> stubbedModules;
+	/** A row of this type shows a value Setup holds; its group names a Setup object, not a module. */
+	private static final String TYPE_SETUP_VALUE = 'SetupValue';
 
-	private static Map<String, Setting_Module__mdt> modulesByObject;
 	private static Map<String, Map<String, Setting_Definition__mdt>> definitionsByObject;
 	private static Map<String, Setting_Definition__mdt> definitionsByName;
+	/** The modules' settings groups, in lower case: every group a shipped row gives a key in. */
+	private static Set<String> storeGroups;
 
-	/** Every registered module, by its settings group in lower case. */
-	@NamespaceAccessible
-	public static Map<String, Setting_Module__mdt> modules() {
-		if (modulesByObject == null) {
-			modulesByObject = new Map<String, Setting_Module__mdt>();
-			List<Setting_Module__mdt> rows = stubbedModules != null
-				? stubbedModules
-				: Setting_Module__mdt.getAll().values();
-			for (Setting_Module__mdt row : rows) {
-				// Core's own settings have their own path (SettingsService), never a module's.
-				Boolean core = SettingsService.CORE_SETTINGS_OBJECT.equalsIgnoreCase(row.Settings_Object__c?.trim());
-				if (String.isNotBlank(row.Settings_Object__c) && !core) {
-					modulesByObject.put(row.Settings_Object__c.trim().toLowerCase(), row);
-				}
-			}
-		}
-		return modulesByObject;
-	}
-
-	/** True when the settings group's settings live in the store (its module ships a registry record). */
+	/**
+	 * True when the settings group is a module's group in the store: a shipped Setting
+	 * Definition row names it with a key, and it is neither Core's group nor a Setup object.
+	 */
 	public static Boolean isStoreObject(String settingsObject) {
 		if (String.isBlank(settingsObject)) {
 			return false;
 		}
-		// Rows name the object without a prefix; a caller may pass describe's full name.
+		index();
+		// Rows name the group without a prefix; a caller may pass describe's full name.
 		String name = settingsObject.trim().toLowerCase();
 		String own = NamespaceUtil.prefix().toLowerCase();
-		return modules().containsKey(name) || (String.isNotBlank(own) && modules().containsKey(name.removeStart(own)));
+		return storeGroups.contains(name) || (String.isNotBlank(own) && storeGroups.contains(name.removeStart(own)));
 	}
 
 	/** A setting's definition by DeveloperName, or null (a test's stand-in rows when it set them). */
@@ -82,12 +69,18 @@ public with sharing class ModuleSettings {
 		}
 		definitionsByName = new Map<String, Setting_Definition__mdt>();
 		definitionsByObject = new Map<String, Map<String, Setting_Definition__mdt>>();
+		storeGroups = new Set<String>();
 		for (Setting_Definition__mdt row : SettingDefinitionSelector.getAllShortFields()) {
 			definitionsByName.put(row.DeveloperName.toLowerCase(), row);
 			if (String.isBlank(row.Settings_Object__c) || String.isBlank(row.Setting_Key__c)) {
 				continue;
 			}
 			String groupName = row.Settings_Object__c.trim().toLowerCase();
+			// Core's own settings have their own path (SettingsService), never a module's.
+			Boolean core = SettingsService.CORE_SETTINGS_OBJECT.equalsIgnoreCase(groupName);
+			if (!core && !TYPE_SETUP_VALUE.equalsIgnoreCase(row.Data_Type__c)) {
+				storeGroups.add(groupName);
+			}
 			if (!definitionsByObject.containsKey(groupName)) {
 				definitionsByObject.put(groupName, new Map<String, Setting_Definition__mdt>());
 			}
@@ -235,8 +228,8 @@ public with sharing class ModuleSettings {
 	/** Forgets what was read, so the next read comes from the platform. */
 	@NamespaceAccessible
 	public static void clearCache() {
-		modulesByObject = null;
 		definitionsByName = null;
 		definitionsByObject = null;
+		storeGroups = null;
 	}
 }

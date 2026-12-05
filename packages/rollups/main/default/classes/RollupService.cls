@@ -61,7 +61,7 @@ public with sharing class RollupService {
 	/** The module's own settings object. */
 	@NamespaceAccessible
 	public static final String SETTINGS_OBJECT = 'Rollup_Settings__c';
-	/** The prefix of the module's run-state rows (its `Setting_Module__mdt` record). */
+	/** The prefix of the module's run-state rows: its catalog name. */
 	@NamespaceAccessible
 	public static final String STATE_PREFIX = 'Rollups';
 

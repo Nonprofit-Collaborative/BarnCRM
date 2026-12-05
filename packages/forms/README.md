@@ -38,7 +38,7 @@ Core's `PortalActionExtensions` finds by name; this package depends on none of t
   `FormSubmissionNames` stores the form name and version number on each submission and its Queue
   Key, by which `FormPublicProcessor` reads the waiting ones.
 - Portal objects: `Portal__c`, `Portal_Access__c`, `Portal_Session__c`. Settings:
-  `Setting_Module.Portal` and the `Portal_*` Setting Definition rows, read with `ModuleSettings`.
+  the `Portal_*` Setting Definition rows (group `Portal_Settings__c`), read with `ModuleSettings`.
 - Apex REST API `PortalApi` (`/services/apexrest/<ns>/barncrm/portal/v1/*`, `<ns>/` absent in an
   unmanaged org), with `PortalAuth` (sign-in, sessions), `PortalData` (pages), `PortalTemplate`
   (template checks) and `PortalTokens` (hashes, codes, authenticator codes).

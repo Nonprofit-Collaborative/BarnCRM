@@ -27,6 +27,14 @@
     <value xsi:type="xsd:string">Addresses</value>
   </values>
   <values>
+    <field>Group__c</field>
+    <value xsi:type="xsd:string">People</value>
+  </values>
+  <values>
+    <field>Box__c</field>
+    <value xsi:type="xsd:string">Seasonal Addresses</value>
+  </values>
+  <values>
     <field>Setting_Key__c</field>
     <value xsi:nil="true" />
   </values>

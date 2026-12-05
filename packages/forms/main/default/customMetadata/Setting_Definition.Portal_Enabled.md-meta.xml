@@ -5,6 +5,18 @@
     <values><field>Setting_Key__c</field><value xsi:type="xsd:string">Enabled__c</value></values>
     <values><field>Settings_Object__c</field><value xsi:type="xsd:string">Portal_Settings__c</value></values>
     <values><field>Section__c</field><value xsi:type="xsd:string">Portals</value></values>
+    <values>
+        <field>Group__c</field>
+        <value xsi:type="xsd:string">People</value>
+    </values>
+    <values>
+        <field>Section_Icon__c</field>
+        <value xsi:type="xsd:string">utility:identity</value>
+    </values>
+    <values>
+        <field>Section_Order__c</field>
+        <value xsi:type="xsd:double">40</value>
+    </values>
     <values><field>Module__c</field><value xsi:type="xsd:string">Portal</value></values>
     <values><field>Data_Type__c</field><value xsi:type="xsd:string">Checkbox</value></values>
     <values><field>Sort_Order__c</field><value xsi:type="xsd:double">10</value></values>

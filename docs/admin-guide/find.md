@@ -41,7 +41,7 @@ builder and checks it exactly as if it had been built by hand.
    grants access to a record or field the person could not already see.
 2. Open **Record Finder** from the **Data Manager** tab in the BarnCRM app: choose the
    **Record Finder and Export Records** tile. Record Finder is not in the app's navigation.
-3. Optional: open **BarnCRM Settings**, choose **Import**, and set **Export row limit**
+3. Optional: open **BarnCRM Settings**, choose **General**, open **Limits and Retention**, and set **Export row limit**
    (default 50,000). An export stops at this many rows and says so. The limit is a
    convenience stop that keeps a file a size a spreadsheet opens, not a security control: a
    person can still read every record their access allows, in several exports or other tools.
@@ -303,4 +303,4 @@ in the same menu, shown only to people who hold the Bulk Delete Records permissi
 | Saved Query | Object | The API name of the object the query reads. |
 | Saved Query | Query | The query document: object, columns, conditions, sort and row count. Written only by Record Finder. |
 | Saved Query | Shared | Whether everyone who uses Record Finder can open it. |
-| BarnCRM Settings, Import | Export row limit | The most rows one export writes. Default 50,000. |
+| BarnCRM Settings, General, Limits and Retention | Export row limit | The most rows one export writes. Default 50,000. |
