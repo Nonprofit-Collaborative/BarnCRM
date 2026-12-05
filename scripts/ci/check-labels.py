@@ -31,7 +31,6 @@ PLACEHOLDER_PACKAGES = {
     "logicmodels",
     "funders",
     "forms",
-    "contactpoints",
     "events",
 }
 

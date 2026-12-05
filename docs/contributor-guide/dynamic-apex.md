@@ -218,7 +218,7 @@ fails the build. Never assume there is none either:
 - Keys Salesforce builds carry the full name: an aggregate query aliases every grouped custom
   field (`SELECT Contact__c contactId ... GROUP BY Contact__c`, read as `row.get('contactId')`),
   and `getPopulatedFieldsAsMap()` keys a packaged field as `ns__Field__c`, so a map handed to
-  logic that reads unprefixed names is re-keyed first (`ContactPointSyncService.localValues`).
+  logic that reads unprefixed names is re-keyed first.
 - A setup object BarnCRM makes at run time (the Connector's Connections permission set) has no
   `NamespacePrefix` in a subscriber org but the namespace in the namespace's own org, where
   Salesforce prefixes everything made; a lookup of the org's own accepts both. Checks that list

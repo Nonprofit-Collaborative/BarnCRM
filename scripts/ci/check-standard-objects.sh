@@ -3,8 +3,7 @@
 #
 # Fails (exit 1) if any file under packages/core, packages/rollups, packages/giving,
 # packages/volunteers, packages/programs, packages/logicmodels, packages/funders, packages/forms,
-# packages/contactpoints, packages/events, packages/portal, packages/corporatehub,, packages/scholarships (excluding README.md files; see the Contact Point
-# Sync note below)
+# packages/events, packages/portal, packages/corporatehub or packages/scholarships (excluding README.md files)
 # references, as whole
 # words, case-sensitive: Opportunity, Campaign, Lead, Case, OpportunityContactRole,
 # CampaignMember, PersonAccount, IsPersonAccount, or any Industries GiftTransaction / __dlm
@@ -103,7 +102,7 @@
 set -euo pipefail
 
 DIRS=(packages/core packages/rollups packages/giving packages/volunteers packages/programs
-  packages/logicmodels packages/funders packages/forms packages/contactpoints
+  packages/logicmodels packages/funders packages/forms
   packages/events packages/portal packages/corporatehub packages/payments packages/scholarships packages/memberships
   packages/projects packages/addressverification packages/reporting packages/migration
   packages/orgoptimizer packages/sampledata packages/connector)
@@ -113,17 +112,6 @@ PATTERN='\b(Opportunity|OpportunityContactRole|Campaign|CampaignMember|Lead|Case
 # Apex and metadata only. See the note above on JavaScript.
 NPC_PATTERN='\b(PartyRelationshipGroup|PartyRoleRelation|AccountAccountRelation|AccountContactRelation|ContactContactRelation|ContactPointAddress|ContactPointEmail|ContactPointPhone|ContactPointConsent|PersonLifeEvent|GiftTransactionDesignation|GiftDesignation|GiftDefaultDesignation|GiftCommitment|GiftCommitmentSchedule|GiftSoftCredit|GiftTribute|GiftRefund|GiftEntry|GiftBatch|OutreachSourceCode|OutreachSummary|DonorGiftSummary|ProgramEnrollment|BenefitAssignment|BenefitDisbursement|RecordAggregationDefinition)\b'
 NPC_INCLUDES=(--include='*.cls' --include='*.trigger' --include='*.xml')
-
-# Contact Point Sync
-# -------------------------------------------------------------------------
-# packages/contactpoints exists to keep ContactPointEmail, ContactPointPhone and
-# ContactPointAddress in step, so those three names, and only those, are allowed there. Its Apex
-# reaches them through describe; its object and field metadata may not name them (checked with
-# Mirror's declarations below), because such a reference refuses the install on an org without
-# them. Every other name in both patterns is still forbidden in the package.
-CONTACT_POINT_DIR=packages/contactpoints
-CONTACT_POINT_NAMES='ContactPointAddress|ContactPointEmail|ContactPointPhone'
-CONTACT_POINT_NPC_PATTERN="${NPC_PATTERN//|ContactPointAddress|ContactPointEmail|ContactPointPhone|/|}"
 
 # Fundraising's gift mirror files (see the note at the top). Paths are relative to the repo.
 GIVING_DIR=packages/giving
@@ -144,11 +132,7 @@ VIOLATIONS=()
 for DIR in "${DIRS[@]}"; do
   [[ -d "$DIR" ]] || continue
   MATCHES=$(grep -rnwE "$PATTERN" "$DIR" --include='*' --exclude='README.md' 2>/dev/null || true)
-  DIR_NPC_PATTERN="$NPC_PATTERN"
-  if [[ "$DIR" == "$CONTACT_POINT_DIR" ]]; then
-    DIR_NPC_PATTERN="$CONTACT_POINT_NPC_PATTERN"
-  fi
-  NPC_MATCHES=$(grep -rnwE "$DIR_NPC_PATTERN" "$DIR" "${NPC_INCLUDES[@]}" \
+  NPC_MATCHES=$(grep -rnwE "$NPC_PATTERN" "$DIR" "${NPC_INCLUDES[@]}" \
     --exclude='README.md' 2>/dev/null || true)
   if [[ -n "$NPC_MATCHES" ]]; then
     MATCHES=$(printf '%s\n%s' "$MATCHES" "$NPC_MATCHES")
@@ -241,7 +225,7 @@ prose = re.compile(
 comment = re.compile(r"<!--.*?-->", re.DOTALL)
 def blank(match):
     return re.sub(r"[^\n]", " ", match.group(0))
-walked = [os.walk(root) for root in ("packages/mirror", "packages/giving", "packages/contactpoints")]
+walked = [os.walk(root) for root in ("packages/mirror", "packages/giving")]
 for directory, subdirs, files in (entry for walk in walked for entry in walk):
     subdirs.sort()
     parts = directory.split(os.sep)
@@ -266,7 +250,7 @@ PY
 )
 if [[ -n "$MIRROR_DECLARATIONS" ]]; then
   printf '%s\n' "$MIRROR_DECLARATIONS"
-  echo "FAIL: a Mirror, Fundraising or Contact Point Sync object or field declaration names a" >&2
+  echo "FAIL: a Mirror or Fundraising object or field declaration names a" >&2
   echo "  standard/Industries object above." >&2
   echo "  Store the record ID as text and reach the object through dynamic Apex." >&2
   FAILED=1

@@ -87,9 +87,6 @@ CAPS = {
     # (guest intake, allowlist, processor, REST), files and save for later, save-for-later caps,
     # and the guard that lets only a Forms administrator delete a form with submissions.
     "forms": 88_900,
-    # Contact Point Sync: the page and backfill, person account and household-move sync, large
-    # saves queued, and the erasure start seam.
-    "contactpoints": 55_900,
     # Event Management: events, tickets, agenda and speakers, registration, seating, badges,
     # surveys, calendar, public pages, paid registration through Payments, proposal scoring,
     # session ratings, attendee app actions, budget, venue and room fills, speaker checklist,

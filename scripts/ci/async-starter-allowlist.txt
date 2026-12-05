@@ -31,7 +31,6 @@ packages/rollups/main/default/classes/RollupNightlyBatch.cls 1
 # Started from a trigger, a platform event or a record save, where a refusal must not fail the
 # save; each has its own fallback (a nightly catch-up, a queue row, a retry).
 packages/addressverification/main/default/classes/AddressVerificationHandler.cls 1
-packages/contactpoints/main/default/classes/ContactPointSyncService.cls 1
 packages/orgoptimizer/main/default/classes/FieldAccessRecordJob.cls 2
 packages/core/main/default/classes/MergeSettlement.cls 2
 packages/core/main/default/classes/ModuleAccessSyncs.cls 2

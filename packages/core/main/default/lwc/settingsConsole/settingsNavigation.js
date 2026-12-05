@@ -29,7 +29,6 @@ const GROUPS = [
     sections: [
       ['People and Households', 'utility:groups'],
       ['Addresses', 'utility:location'],
-      ['Contact Points', 'utility:contact_request'],
       ['Forms', 'utility:form'],
       ['Portals', 'utility:identity'],
       ['Memberships', 'utility:favorite']

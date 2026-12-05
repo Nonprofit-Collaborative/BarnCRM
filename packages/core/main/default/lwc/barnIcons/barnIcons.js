@@ -87,8 +87,6 @@ const ICONS = Object.freeze({
   Forms_Home: 'custom:custom27',
   // Logic Models
   Logic_Model__c: 'custom:custom62',
-  // Contact Point Sync
-  Contact_Point_Sync: 'custom:custom59',
   // Portal Builder
   Portal_Access__c: 'custom:custom77',
   Portal__c: 'custom:custom47',

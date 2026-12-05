@@ -37,7 +37,6 @@ PACKAGES = {
     "logicmodels": "LogicModels",
     "funders": "Funders",
     "forms": "Forms",
-    "contactpoints": "ContactPoints",
     "events": "Events",
     "portal": "Portal",
     "payments": "Payments",

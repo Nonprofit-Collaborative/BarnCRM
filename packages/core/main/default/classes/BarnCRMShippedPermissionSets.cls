@@ -35,7 +35,6 @@ public with sharing class BarnCRMShippedPermissionSets {
 		'Connector_Admin',
 		'Connector_Viewer',
 		'Connector_Webhook_Guest',
-		'Contact_Point_Sync_Admin',
 		'Corporate_Hub_Admin',
 		'Corporate_Hub_Read_Only',
 		'Corporate_Hub_Staff',

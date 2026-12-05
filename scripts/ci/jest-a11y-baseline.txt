@@ -27,7 +27,6 @@ certificationActions
 cohortMembers
 commitmentNew
 commitmentSchedulePreview
-contactPointSync
 corporateHubHome
 dataDictionary
 dataHygieneConsole

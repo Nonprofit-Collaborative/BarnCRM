@@ -76,7 +76,6 @@ Rules:
 | giving | Stewardship_Plan__c | Custom43: Jewel |
 | giving | Stewardship_Plans | Custom4: Hexagon |
 | giving | Tribute__c | Custom5: Leaf |
-| contactpoints | Contact_Point_Sync | Custom59: Can |
 | forms | Form_Submission__c | Custom51: Apple |
 | forms | Form__c | Custom28: Cellphone |
 | forms | Forms_Home | Custom27: Laptop |

@@ -158,21 +158,16 @@ describe('c-hub-modules', () => {
     expect(logos[2].fallbackIconName).toBe('standard:apps');
   });
 
-  it('shows Portal Builder with its logo and Contact Point Sync with its tab icon', async () => {
+  it('shows Portal Builder with its logo', async () => {
     getState.mockResolvedValue({
       canEdit: true,
-      modules: [
-        { name: 'Portal', status: 'On', canSwitch: true },
-        { name: 'ContactPoints', status: 'On', canSwitch: true }
-      ]
+      modules: [{ name: 'Portal', status: 'On', canSwitch: true }]
     });
     const element = await build();
 
     const logos = all(element, 'module-logo');
     expect(logos[0].src).toBe('/file-asset/BarnCRM_Patch_Portal_Logo');
     expect(logos[0].fallbackIconName).toBe('custom:custom47');
-    expect(logos[1].src).toBeUndefined();
-    expect(logos[1].fallbackIconName).toBe('custom:custom59');
   });
 
   it('shows the logo each module package ships', async () => {

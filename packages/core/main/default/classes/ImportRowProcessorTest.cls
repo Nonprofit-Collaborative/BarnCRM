@@ -371,9 +371,8 @@ private class ImportRowProcessorTest {
 			Test.stopTest();
 
 			Assert.areEqual(50, [SELECT COUNT() FROM Contact], 'Every row was loaded.');
-			// Under 25 for the import itself, plus a module's automation on the saves it makes:
-			// Contact Point Sync, where installed, costs about 6 a chunk (the new people's
-			// addresses, then their emails), the same for one row as for two hundred. An org with
+			// Under 25 for the import itself, plus a module's automation on the saves it makes,
+			// the same for one row as for two hundred. An org with
 			// every module installed (barn-npc) measured 32; one query a row would be over 50.
 			Assert.isTrue(
 				queriesUsed < 40,
@@ -1082,9 +1081,6 @@ private class ImportRowProcessorTest {
 				);
 			}
 			ImportTestDataFactory.rows(batch, values);
-			// Contact Point Sync, where installed, is on: a save of this size queues its copies.
-			// Its cost inside a background chunk is budgeted in
-			// ContactPointBulkSyncTest.
 
 			Test.startTest();
 			ImportRowProcessor.Outcome outcome = run(false);

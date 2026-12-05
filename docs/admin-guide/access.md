@@ -103,7 +103,6 @@ or empty lists: see [Troubleshooting](troubleshooting.md#a-person-with-a-barncrm
 | Volunteers Admin, Volunteers Coordinator, Volunteers Staff, Volunteers Read Only | User permissions: Run Reports, View Reports in Public Folders, View Dashboards in Public Folders. |
 | Accounting Export (with Fundraising) | Accounts and Contacts: Read. |
 | Inbound Gifts (with Fundraising) | Accounts and Contacts: Read. Read on the contact field Email. |
-| Contact Point Sync Admin (with Contact Point Sync) | Contacts: Read. |
 | Portal Builder Integration (with Portal Builder) | User permissions: API Enabled, Apex REST Services. |
 
 Every other BarnCRM permission set needs no standard access. Tasks, files, Opportunities,

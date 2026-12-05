@@ -9,8 +9,8 @@ BarnCRM Org Optimizer (Org Optimizer and Health Check) and BarnCRM Sample Data p
 
 | Edition | For | What BarnCRM shows |
 |---|---|---|
-| **Standard Edition** | Any Salesforce org: businesses, clubs, associations, any organization | The core suite and the modules every edition offers: BarnCRM Rollup Builder, BarnCRM Forms, BarnCRM Contact Point Sync, BarnCRM Event Management, BarnCRM Portal Builder and BarnCRM Mirror (it needs only Core). No nonprofit modules are listed or offered anywhere. |
-| **Nonprofit Edition** | Nonprofits, or any organization that wants the nonprofit tools | The core suite, BarnCRM Rollup Builder, BarnCRM Forms, BarnCRM Contact Point Sync, BarnCRM Event Management, BarnCRM Portal Builder, BarnCRM Mirror, and the nonprofit modules: BarnCRM Fundraising, BarnCRM Volunteers, BarnCRM Programs, BarnCRM Logic Models and BarnCRM Grants. |
+| **Standard Edition** | Any Salesforce org: businesses, clubs, associations, any organization | The core suite and the modules every edition offers: BarnCRM Rollup Builder, BarnCRM Forms, BarnCRM Event Management, BarnCRM Portal Builder and BarnCRM Mirror (it needs only Core). No nonprofit modules are listed or offered anywhere. |
+| **Nonprofit Edition** | Nonprofits, or any organization that wants the nonprofit tools | The core suite, BarnCRM Rollup Builder, BarnCRM Forms, BarnCRM Event Management, BarnCRM Portal Builder, BarnCRM Mirror, and the nonprofit modules: BarnCRM Fundraising, BarnCRM Volunteers, BarnCRM Programs, BarnCRM Logic Models and BarnCRM Grants. |
 
 The edition decides what BarnCRM shows and offers. It never installs, removes or changes
 anything: every module is a separate package that you install yourself through Salesforce's

@@ -119,7 +119,6 @@ public with sharing class ModuleManagerService {
 			'Grant_Requirement__c'
 		},
 		'Forms' => new List<String>{ 'Form__c', 'Form_Draft__c', 'Form_Submission__c', 'Form_Version__c' },
-		'ContactPoints' => new List<String>{ 'Contact_Point_Link__c' },
 		'Events' => new List<String>{
 			'Event__c',
 			'Event_Attendee__c',
@@ -220,7 +219,6 @@ public with sharing class ModuleManagerService {
 		'LogicModels' => 'Logic_Models_Admin',
 		'Funders' => 'Funders_Admin',
 		'Forms' => 'Forms_Admin',
-		'ContactPoints' => 'Contact_Point_Sync_Admin',
 		'Events' => 'Events_Admin',
 		'Portal' => 'Portal_Admin',
 		'CorporateHub' => 'Corporate_Hub_Admin',

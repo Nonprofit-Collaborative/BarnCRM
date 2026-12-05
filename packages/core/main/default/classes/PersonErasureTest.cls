@@ -364,7 +364,7 @@ private class PersonErasureTest {
 
 			// The erase is its own transaction in the app, so it gets its own limits here: on
 			// Nonprofit Cloud the setup and the preview spend most of a test's 100 queries, and
-			// the erase alone about 43 with Contact Point Sync installed.
+			// the erase alone about 43.
 			Test.startTest();
 			PersonErasure.Result result = PersonErasure.erase(jordan.Id, jordan.Name, 'PR-7');
 			Test.stopTest();
@@ -940,19 +940,16 @@ private class PersonErasureTest {
 	}
 
 	@IsTest
-	static void modulesComeInCatalogOrderThenTheArchiveThenContactPointSync() {
+	static void modulesComeInCatalogOrderThenTheArchive() {
 		System.runAs(eraser()) {
-			KeepsDepartment contactPoints = new KeepsDepartment();
 			KeepsDepartment other = new KeepsDepartment();
-			ModuleExtensions.stubForTest(PersonErasureExtension.class, 'ContactPoints', contactPoints, true);
 			ModuleExtensions.stubForTest(PersonErasureExtension.class, 'Example', other, true);
 
 			List<PersonErasureExtension> found = PersonErasureExtensions.installed();
 
-			Assert.areEqual(3, found.size(), 'Both modules and the archive: ' + found);
-			Assert.isTrue(found[0] === other, 'Another module first');
+			Assert.areEqual(2, found.size(), 'The module and the archive: ' + found);
+			Assert.isTrue(found[0] === other, 'The module first');
 			Assert.isTrue(found[1] instanceof ArchiveErasureExtension, 'Then Core\'s archive');
-			Assert.isTrue(found[2] === contactPoints, 'Contact Point Sync last');
 		}
 	}
 

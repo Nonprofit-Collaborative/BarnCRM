@@ -42,7 +42,7 @@ import xml.etree.ElementTree as ET
 NS = "http://soap.sforce.com/2006/04/metadata"
 # Core and the modules whose registry rows this check reads, including the Rollup Builder.
 PACKAGES = (
-    "core", "rollups", "volunteers", "programs", "logicmodels", "funders", "contactpoints", "events"
+    "core", "rollups", "volunteers", "programs", "logicmodels", "funders", "events"
 )
 REGISTRY_GLOBS = [
     f"packages/{package}/main/default/customMetadata/Automation_Registry.*.md-meta.xml"

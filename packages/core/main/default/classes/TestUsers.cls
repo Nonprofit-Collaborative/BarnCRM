@@ -53,7 +53,6 @@ public class TestUsers {
 		'Logic_Models_Admin',
 		'Funders_Admin',
 		'Forms_Admin',
-		'Contact_Point_Sync_Admin',
 		'Events_Admin',
 		'Portal_Admin',
 		'Corporate_Hub_Admin',
@@ -1137,8 +1136,7 @@ public class TestUsers {
 
 	/**
 	 * Read and Edit on the Individual object and every field of it, as `grantAccess` entries: the
-	 * record access a person erasure needs where the org links people to Individuals (Contact Point
-	 * Sync makes them). BarnCRM Erase People carries no record access: the erasure runs with the
+	 * record access a person erasure needs where the org links people to Individuals. BarnCRM Erase People carries no record access: the erasure runs with the
 	 * eraser's own, which an administrator's profile gives in a customer org.
 	 */
 	@NamespaceAccessible
