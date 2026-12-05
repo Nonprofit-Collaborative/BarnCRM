@@ -17,7 +17,7 @@ You see an app only once its module is installed and you have its role.
 |---|---|
 | **BarnCRM Console** | People, households and organizations, every day, plus form submissions and the pages of smaller modules |
 | **BarnCRM Admin Console** | BarnCRM Settings, the data tools and every module's admin pages, among them building forms, portals and Super Connector (admins only) |
-| **BarnCRM Members and Partners** | Memberships (Memberships module), and the library, compliance, agreements and boards (Corporate Hub module) |
+| **BarnCRM Members and Partners** | The library, compliance, agreements and boards (Governance Hub, once your admin turns it on), and Memberships (Memberships module) |
 | **BarnCRM Events** | Events, speakers and venues (Event Management module) |
 | **BarnCRM Projects** | Projects, time and expenses (Project Management module) |
 | **BarnCRM Fundraising** | Gifts and everything around them (Fundraising module) |
@@ -89,8 +89,8 @@ a figure you click to open its list, above a chart of this year's hours by job. 
 volunteer job, it opens with **Set Up Your First Volunteer Job** (**New Volunteer Job**, **Import
 a File**) instead; after that, **New Volunteer Job** is in its header. The module's settings are the **Volunteers** section of **BarnCRM Settings**.
 
-**BarnCRM Members and Partners** opens on **Memberships Home** (or **Corporate Hub Home** when
-Memberships is not installed) and holds every Memberships and Corporate Hub page. **BarnCRM
+**BarnCRM Members and Partners** opens on **Governance Hub Home** (or **Memberships Home** when
+Governance Hub is off) and holds every Governance Hub and Memberships page. **BarnCRM
 Grants** opens on **Grants Home**; with Scholarships and Outbound Grants installed, **Scholarships
 Home**, **Award Programs**, **Award Applications** and **Awards** follow the grant pages (they are in
 **BarnCRM Console** too).

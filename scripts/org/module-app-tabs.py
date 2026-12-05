@@ -8,7 +8,7 @@ fail on the missing tab, and each package runs without the modules that do not d
 it names decides where the tabs go (nine console apps):
 
 - `App_Name__c` names an app another package ships (a host app: Core's BarnCRM Members and
-  Partners for Memberships and Corporate Hub, Funders' BarnCRM Grants for Scholarships): the
+  Partners for Memberships, Funders' BarnCRM Grants for Scholarships): the
   module's `Staff_Tabs__c` and `Admin_Tabs__c` join that app, when its package was deployed too.
   A host app outside Core (BarnCRM Grants) is one the module's own permission sets cannot show,
   so its `Staff_Tabs__c` join BarnCRM Console as well, and its staff always keep an app.

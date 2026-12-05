@@ -33,6 +33,14 @@
         <value>Preferred Email and Phone</value>
     </labels>
     <labels>
+        <fullName>Core_Feature_GovernanceHub_Name</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Name of the Governance Hub feature in Settings, General.</shortDescription>
+        <value>Governance Hub</value>
+    </labels>
+    <labels>
         <fullName>Core_Feature_TurnOn</fullName>
         <categories>Core</categories>
         <language>en_US</language>

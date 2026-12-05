@@ -269,11 +269,11 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 | Events: install, roles, the Events page, Repeat Event, the event page; ticket types and promo codes; the Agenda Builder; speakers; the call for speakers; sponsorship; registrations, the waitlist and the Forms link; the event dashboard and templates; volunteers; check-in and QR codes; settings, reminders, follow-ups and no-shows; the Summit Events import | [events.md](events.md) | BarnCRM Event Management |
 | Portal Builder: the integration user and its license, the External Client App, Portal Builder Home, portals and templates, sign-in settings, the WordPress plugin | [portal-builder.md](portal-builder.md) | BarnCRM Portal Builder |
 
-### Corporate Hub
+### Governance Hub
 
 | Feature | Page | Package |
 |---|---|---|
-| Corporate Hub: install, access, settings, the shipped templates (not legal advice), Library Documents and versions, policy acknowledgments, the compliance calendar and completed cycles, agreements and renewals, data protection (processing activities, data subject requests, breaches), reminders, reports | [corporate-hub.md](corporate-hub.md) | BarnCRM Corporate Hub |
+| Governance Hub: turning it on, access, settings, the shipped templates (not legal advice), Library Documents and versions, policy acknowledgments, the compliance calendar and completed cycles, agreements and renewals, data protection (processing activities, data subject requests, breaches), reminders, reports | [governance-hub.md](governance-hub.md) | Core (off until turned on) |
 
 ### Payments
 

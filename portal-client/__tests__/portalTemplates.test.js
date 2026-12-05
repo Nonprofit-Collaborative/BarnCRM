@@ -45,7 +45,7 @@ const FOLDERS = {
   Volunteers: 'volunteers',
   Events: 'events',
   Giving: 'giving',
-  CorporateHub: 'corporatehub',
+  CorporateHub: 'core',
   Scholarships: 'scholarships',
   Memberships: 'memberships',
   Programs: 'programs',
@@ -55,7 +55,7 @@ const FOLDERS = {
 const ACTION_CLASSES = {
   Volunteers: 'volunteers/main/default/classes/VolunteersPortalExtension.cls',
   Events: 'events/main/default/classes/EventsPortalExtension.cls',
-  CorporateHub: 'corporatehub/main/default/classes/CorporateHubPortalExtension.cls',
+  CorporateHub: 'core/main/default/classes/CorporateHubPortalExtension.cls',
   Scholarships: 'scholarships/main/default/classes/ScholarshipsPortalExtension.cls',
   Memberships: 'memberships/main/default/classes/MembershipsPortalExtension.cls',
   Giving: 'giving/main/default/classes/GivingPortalPayments.cls'

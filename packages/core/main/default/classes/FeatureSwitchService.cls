@@ -9,8 +9,10 @@
  * (`fillBlankList`), so a blank list means no feature is on.
  *
  * Two kinds of feature:
- * - a tool (Data Manager, Duplicate Matching), whose tabs `TabAccessService` gives once it is on
- *   (Org Optimizer and Health Check are a module: installing it turns them on);
+ * - a tool (Data Manager, Duplicate Matching, Governance Hub), whose tabs `TabAccessService` gives
+ *   once it is on (Org Optimizer and Health Check are a module: installing it turns them on).
+ *   Governance Hub keeps a catalog row (`BarnCRM_Module__mdt`, folder `core`) for its access
+ *   sets and seam classes; the row counts only while the feature is on (`catalogRowsOff`);
  * - a Core feature group, whose Automation Registry switches are turned on with it and whose
  *   automations do not run while it is off (`automationsOff`, read by `AutomationControl`).
  *   A group can also carry an access set: Household Upkeep carries `BarnCRM_Households`, which
@@ -35,6 +37,7 @@ public with sharing class FeatureSwitchService {
 	public static final String RELATIONSHIPS = 'Relationships';
 	public static final String AFFILIATIONS = 'Affiliations';
 	public static final String PREFERRED_EMAIL = 'PreferredEmail';
+	public static final String GOVERNANCE_HUB = 'GovernanceHub';
 
 	/** What a new install stores until first-run setup: no feature is on. */
 	public static final String NONE_ON = 'None';
@@ -69,6 +72,8 @@ public with sharing class FeatureSwitchService {
 		public List<String> automations = new List<String>();
 		/** The Setting Definition DeveloperNames hidden while the feature is off. */
 		public List<String> settingRows = new List<String>();
+		/** The module catalog row that counts only while the feature is on, or null. */
+		public String catalogRow;
 
 		Item(String key, String kind) {
 			this.key = key;
@@ -89,9 +94,14 @@ public with sharing class FeatureSwitchService {
 			this.settingRows = names;
 			return this;
 		}
+
+		Item catalog(String rowName) {
+			this.catalogRow = rowName;
+			return this;
+		}
 	}
 
-	/** The two tools, in the order General lists them. */
+	/** The three tools, in the order General lists them. */
 	public static List<Item> tools() {
 		return new List<Item>{
 			new Item(DATA_MANAGER, KIND_TOOL)
@@ -122,7 +132,17 @@ public with sharing class FeatureSwitchService {
 				),
 			new Item(DUPLICATE_REVIEW, KIND_TOOL)
 				.tabs(new List<String>{ TabAccessService.DUPLICATE_MATCHING_TAB })
-				.rows(new List<String>{ 'Duplicate_Review' })
+				.rows(new List<String>{ 'Duplicate_Review' }),
+			new Item(GOVERNANCE_HUB, KIND_TOOL)
+				.catalog('CorporateHub')
+				.runs(new List<String>{ 'Data_Breach_Bell', 'Data_Subject_Request_Due' })
+				.rows(
+					new List<String>{
+						'CorporateHub_Reminders_Enabled',
+						'CorporateHub_Reminder_Days',
+						'CorporateHub_Acknowledgment_Days'
+					}
+				)
 		};
 	}
 
@@ -345,6 +365,11 @@ public with sharing class FeatureSwitchService {
 			if (newKeys.contains(HOUSEHOLD_UPKEEP.toLowerCase())) {
 				HouseholdCatchUpBatch.enqueue();
 			}
+			// Governance Hub's setup: its templates, and its sets for the person turning it on and
+			// for BarnCRM's roles (queued). It never throws.
+			if (newKeys.contains(GOVERNANCE_HUB.toLowerCase())) {
+				new CorporateHubPostInstall().runSetup(UserInfo.getUserId());
+			}
 			SettingsService.sendCollected();
 		} finally {
 			SettingsService.stopCollecting();
@@ -389,11 +414,26 @@ public with sharing class FeatureSwitchService {
 		return names;
 	}
 
-	/** The automations, lower case, of the feature groups that are off. */
+	/**
+	 * The module catalog rows, lower case, of the features that are off: the module seams and
+	 * the access sync skip them (`ModuleExtensions`), and the module list leaves them out.
+	 */
+	public static Set<String> catalogRowsOff() {
+		Set<String> names = new Set<String>();
+		Set<String> turnedOn = featuresOn();
+		for (Item feature : all()) {
+			if (feature.catalogRow != null && !turnedOn.contains(feature.key.toLowerCase())) {
+				names.add(feature.catalogRow.toLowerCase());
+			}
+		}
+		return names;
+	}
+
+	/** The automations, lower case, of the features that are off. */
 	public static Set<String> automationsOff() {
 		Set<String> names = new Set<String>();
 		Set<String> turnedOn = featuresOn();
-		for (Item feature : featureGroups()) {
+		for (Item feature : all()) {
 			if (!turnedOn.contains(feature.key.toLowerCase())) {
 				for (String automation : feature.automations) {
 					names.add(automation.toLowerCase());

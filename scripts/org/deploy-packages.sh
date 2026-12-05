@@ -753,7 +753,7 @@ fi
 # undeployed this way until 2026-10-13.
 CORE_DIR="packages/core/main/default"
 CORE_STAGED=(objects customMetadata labels staticresources customPermissions notificationtypes
-  messageChannels externalCredentials classes triggers contentassets permissionsets permissionsetgroups layouts reportTypes reports flexipages applications
+  messageChannels externalCredentials classes triggers contentassets permissionsets permissionsetgroups layouts reportTypes reports dashboards flexipages applications
   tabs quickActions lwc prompts flows PlatformEventSubscriberConfigs)
 unstaged=()
 for dir in "$CORE_DIR"/*/; do
@@ -911,6 +911,7 @@ if ! package_skipped core; then
     "${CORE_DIR}/layouts" \
     "${CORE_DIR}/reportTypes" \
     "${CORE_DIR}/reports" \
+    "${CORE_DIR}/dashboards" \
     "${CORE_DIR}/flexipages" \
     "${CORE_DIR}/applications" \
     "${CORE_DIR}/tabs" \
@@ -982,8 +983,6 @@ if [[ "$CORE_ONLY" -eq 0 ]]; then
   MODULES+=(events)
   # Portal Builder depends on Core only (portal builder).
   MODULES+=(portal)
-  # Corporate Hub depends on Core only (corporate hub module).
-  MODULES+=(corporatehub)
   # Payments depends on Core only.
   MODULES+=(payments)
   # Scholarships and Outbound Grants depends on Core only (scholarships module).
@@ -1086,13 +1085,12 @@ if [[ "$CORE_ONLY" -eq 0 ]]; then
 
   # An app may not name a tab its package does not ship (a Core-only deploy would fail on the
   # missing tab), so each deployed module's tabs join their host app here, from its
-  # BarnCRM_Module__mdt record: BarnCRM Members and Partners (Memberships, Corporate
-  # Hub), BarnCRM Grants (Scholarships), BarnCRM Console (a module with no app) and BarnCRM Admin
+  # BarnCRM_Module__mdt record: BarnCRM Members and Partners (Memberships), BarnCRM Grants (Scholarships), BarnCRM Console (a module with no app) and BarnCRM Admin
   # Console (every module's admin tabs). The app copies are written to a temporary
   # metadata-format package; the repository's app files are never changed. --all writes every
   # host app deployed here, so each holds exactly its own tabs plus the modules deployed here,
   # and a module left out has its tabs taken out.
-  deployed_modules=(rollups giving mirror programs logicmodels funders forms events portal corporatehub payments scholarships memberships projects addressverification reporting connector migration orgoptimizer sampledata)
+  deployed_modules=(rollups giving mirror programs logicmodels funders forms events portal payments scholarships memberships projects addressverification reporting connector migration orgoptimizer sampledata)
   volunteers_has_metadata && deployed_modules+=(volunteers)
   APP_TABS_DIR="$(mktemp -d)"
   python3 scripts/org/module-app-tabs.py --all "$APP_TABS_DIR" "${deployed_modules[@]}" || exit 1
@@ -1126,7 +1124,7 @@ if [[ "$CORE_ONLY" -eq 0 ]]; then
     if volunteers_has_metadata; then
       SETUP_MODULES+=(Volunteers)
     fi
-    SETUP_MODULES+=(Programs LogicModels Funders Forms Events Portal CorporateHub Payments Scholarships Memberships Projects AddressVerification Reporting Connector Mirror Migration OrgOptimizer SampleData)
+    SETUP_MODULES+=(Programs LogicModels Funders Forms Events Portal Payments Scholarships Memberships Projects AddressVerification Reporting Connector Mirror Migration OrgOptimizer SampleData)
     for module in "${SETUP_MODULES[@]}"; do
       echo ""
       echo "== Running the ${module} module's setup steps =="

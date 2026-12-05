@@ -172,7 +172,6 @@ describe('c-hub-modules', () => {
 
   it('shows the logo each module package ships', async () => {
     const logoOf = {
-      CorporateHub: 'BarnCRM_Patch_Corporate_Hub_Logo',
       Memberships: 'BarnCRM_Patch_Memberships_Logo',
       Scholarships: 'BarnCRM_Patch_Scholarships_Logo',
       Connector: 'BarnCRM_Connector_Patch_Logo',

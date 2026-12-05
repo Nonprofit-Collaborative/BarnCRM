@@ -22,14 +22,13 @@ recolored or stretched (every master is square, and the welcome pose keeps its a
   BarnCRM_Patch_Forms_Logo           forms         modules/forms-logo            (Module Manager tile)
   BarnCRM_Patch_Events_Logo          events        modules/event-management-logo BarnCRM Events
   BarnCRM_Patch_Projects_Logo        projects      modules/project-management-logo BarnCRM Projects
-  BarnCRM_Patch_Corporate_Hub_Logo   corporatehub  modules/corporate-hub-logo    (module asset)
   BarnCRM_Patch_Portal_Logo          portal        modules/portal-builder-logo   (module asset)
   BarnCRM_Patch_Memberships_Logo     memberships   modules/memberships-logo      (module asset)
   BarnCRM_Patch_Scholarships_Logo    scholarships  modules/scholarships-logo     (module asset)
   BarnCRM_Connector_Patch_Logo       connector     modules/connector-logo        (module asset)
 
 The suite ships nine console apps (nine console apps). BarnCRM Members and Partners is a
-Core app that Memberships and Corporate Hub fill, so Core ships its logo, made from the Memberships
+Core app that Governance Hub and Memberships fill, so Core ships its logo, made from the Memberships
 master. The module assets with no app stay for a Module Manager tile.
 
 Plus Core's static resource `BarnPatchWelcome` (hires/poses/hi-im-patch, 400 px wide), shown by
@@ -70,7 +69,6 @@ LOGOS = [
     ("forms", "BarnCRM_Patch_Forms_Logo", "forms", "modules/forms-logo.png"),
     ("events", "BarnCRM_Patch_Events_Logo", "events", "modules/event-management-logo.png"),
     ("projects", "BarnCRM_Patch_Projects_Logo", "projects", "modules/project-management-logo.png"),
-    ("corporatehub", "BarnCRM_Patch_Corporate_Hub_Logo", "corporate-hub", "modules/corporate-hub-logo.png"),
     ("portal", "BarnCRM_Patch_Portal_Logo", "portal", "modules/portal-builder-logo.png"),
     ("memberships", "BarnCRM_Patch_Memberships_Logo", "memberships", "modules/memberships-logo.png"),
     ("scholarships", "BarnCRM_Patch_Scholarships_Logo", "scholarships", "modules/scholarships-logo.png"),

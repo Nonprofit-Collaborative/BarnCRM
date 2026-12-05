@@ -70,9 +70,9 @@ Every BarnCRM module is in Beta right now: a **Beta** badge beside a module's na
 
 - [Portals](portal-builder.md): Portal Builder Home, who can sign in to a portal, ending someone's portal sessions, what a person sees when they sign in, and what the volunteer, speaker and donor portals show and let them do.
 
-### Corporate Hub
+### Governance Hub
 
-- [Corporate Hub](corporate-hub.md): acknowledging policies, what is due on Corporate Hub Home, Library Documents and their versions, completing a compliance obligation with its evidence, agreements, data subject requests and breaches, and reminders.
+- [Governance Hub](governance-hub.md): acknowledging policies, what is due on Governance Hub Home, Library Documents and their versions, completing a compliance obligation with its evidence, agreements, data subject requests and breaches, and reminders.
 
 ### Payments
 

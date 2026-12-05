@@ -33,13 +33,13 @@ Settings** permission to install, turn on, turn off, or check what an uninstall 
 
 Which modules are listed depends on the edition chosen in first-run setup (see
 [BarnCRM Settings, First-run setup](barncrm-settings.md#first-run-setup)). The Standard Edition (or no edition chosen yet) lists
-Core and the 14 modules both editions offer: BarnCRM Rollup Builder,
+Core and the 13 modules both editions offer: BarnCRM Rollup Builder,
 BarnCRM Event Management, BarnCRM Forms, BarnCRM Portal Builder, BarnCRM Address Verification,
-BarnCRM Payments, BarnCRM Corporate Hub, BarnCRM Memberships,
+BarnCRM Payments, BarnCRM Memberships,
 BarnCRM Mirror, BarnCRM Project Management, BarnCRM Advanced Reporting,
 BarnCRM Migration (the Migration Assistant, to install while migrating and uninstall after),
 BarnCRM Org Optimizer (Org Optimizer and Health Check) and BarnCRM Sample Data (for sandboxes and
-demo orgs). The Nonprofit Edition lists all 21: those 15 plus BarnCRM Fundraising, BarnCRM Volunteers,
+demo orgs). The Nonprofit Edition lists all 20: those 14 plus BarnCRM Fundraising, BarnCRM Volunteers,
 BarnCRM Programs, BarnCRM Logic Models, BarnCRM Grants and BarnCRM Scholarships and Outbound
 Grants. A module that is installed is always listed, whatever the edition. See
 [Editions](editions.md).
@@ -61,7 +61,7 @@ install it from this section. An installed module's row links to its own app, wh
 one. Rollup Builder has no app of its own: its **Rollup Builder** tab is in **BarnCRM
 Admin Console**, Event Management
 and Project Management have their own apps (**BarnCRM Events**, **BarnCRM Projects**);
-Memberships and Corporate Hub share **BarnCRM Members and Partners**; Scholarships and Outbound
+Memberships shares **BarnCRM Members and Partners** with Core's Governance Hub; Scholarships and Outbound
 Grants joins **BarnCRM Grants**. Forms, Portal Builder and BarnCRM Connector have no app: their
 pages are in **BarnCRM Console** and **BarnCRM Admin Console** (see
 [The BarnCRM Apps](barncrm-app.md)). No module app has a Settings tab: Volunteers' settings are the **Volunteers** section of

@@ -19,7 +19,7 @@ built inside BarnCRM. It is in beta.
 - **Save and share**: a saved report or dashboard is the owner's. Share it with people or public
   groups, each Can View or Can Edit.
 - **Export CSV** of a list report (every row) or of a totals report (the groups shown).
-- **Dashboard templates** for the modules installed: Board Governance (Corporate Hub), Giving
+- **Dashboard templates** for the modules installed: Board Governance (Governance Hub), Giving
   Overview (Fundraising), Scholarships and Grants (Scholarships and Outbound Grants) and
   Volunteers. A template shows only when its module is installed and the person can read its
   records.
@@ -106,7 +106,7 @@ Edit changes it and Save keeps your own copy. Template contents:
 
 | Template | Shown when | Filters | Widgets |
 |---|---|---|---|
-| Board Governance | Corporate Hub is installed | Board | Current members by board; attendance this year by member (stacked by attendance); terms ending in the next 90 days; open disclosures |
+| Board Governance | Governance Hub is turned on | Board | Current members by board; attendance this year by member (stacked by attendance); terms ending in the next 90 days; open disclosures |
 | Giving Overview | Fundraising is installed | Gift date, Fund, Appeal | Given this month; giving by day this month; giving by month for 12 months; allocations by fund; giving by appeal (donut); top donors this year |
 | Scholarships and Grants | Scholarships and Outbound Grants is installed | Cycle, Program | Applications by cycle and status; awards by program (awarded and paid); ranked applications; payments due in 30 days; requirements due |
 | Volunteers | Volunteers is installed | Date worked, Job | Approved hours by job this year; lapsing volunteers (last served 182 to 365 days ago); hours awaiting approval with days waiting; unfilled shifts in the next 14 days |

@@ -26,7 +26,7 @@ default allocations, installment schedules, automatic household soft credits), a
   commitments, soft credits, tributes. It ships with Fundraising, so an org without Fundraising never
   carries it.
 - `ProjectsSampleData.json` and `CorporateHubSampleData.json`, in the Project Management and
-  Corporate Hub packages' `staticresources`: four projects with their work, and a board with its
+  Core packages' `staticresources`: four projects with their work, and a Governance Hub board with its
   library, calendar and agreements. Same generic format and loader as the files below.
 - `MembershipsSampleData.json` (levels, benefits, memberships) and `ScholarshipsSampleData.json`
   (programs, cycles, applications, reviews, awards, disbursements, requirements), in the same

@@ -294,12 +294,12 @@ class RealCatalogTest(unittest.TestCase):
                 self.assertIsNotNone(mat.app_folder(root, app), f"{row.get('Package_Folder__c')}: no app {app}")
 
     def test_universal_modules_never_join_a_nonprofit_app(self):
-        """Memberships, Corporate Hub, Forms, Events and Projects serve every organization, so
-        their tabs never join Fundraising, Grants, Programs or Volunteers."""
+        """Memberships, Governance Hub (Core), Forms, Events and Projects serve every organization,
+        so their tabs never join Fundraising, Grants, Programs or Volunteers."""
         root = os.path.join(HERE, "..", "..", "..")
         nonprofit_apps = {"BarnCRM_Fundraising", "BarnCRM_Funders", "BarnCRM_Programs", "BarnCRM_Volunteers"}
         for row in mat.catalog(root):
-            if row.get("Package_Folder__c") in ("memberships", "corporatehub", "forms", "events", "projects"):
+            if row.get("Package_Folder__c") in ("memberships", "core", "forms", "events", "projects"):
                 self.assertNotIn(row.get("App_Name__c"), nonprofit_apps, row.get("Package_Folder__c"))
 
     def test_every_quick_link_opens_a_shipped_tab_or_object(self):

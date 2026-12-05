@@ -83,15 +83,15 @@ Rules:
 | portal | Portal_Access__c | Custom77: Locked |
 | portal | Portal__c | Custom47: Knight |
 | portal | Portal_Builder_Home | Custom68: Globe |
-| corporatehub | Agreement__c | Custom93: ShoppingCart |
-| corporatehub | Board__c | Custom47: Knight |
-| corporatehub | Board_Meeting__c | Custom84: Presenter |
-| corporatehub | Compliance_Obligation__c | Custom97: Thermometer |
-| corporatehub | Corporate_Hub | Custom72: Helicopter |
-| corporatehub | Data_Breach__c | Custom86: RedCross |
-| corporatehub | Data_Subject_Request__c | Custom91: Shield |
-| corporatehub | Hub_Document__c | Custom49: CD/DVD |
-| corporatehub | Processing_Activity__c | Custom55: Books |
+| core | Agreement__c | Custom93: ShoppingCart |
+| core | Board__c | Custom47: Knight |
+| core | Board_Meeting__c | Custom84: Presenter |
+| core | Compliance_Obligation__c | Custom97: Thermometer |
+| core | Corporate_Hub | Custom72: Helicopter |
+| core | Data_Breach__c | Custom86: RedCross |
+| core | Data_Subject_Request__c | Custom91: Shield |
+| core | Hub_Document__c | Custom49: CD/DVD |
+| core | Processing_Activity__c | Custom55: Books |
 | payments | Payment__c | Custom40: Creditcard |
 | payments | Payment_Event__c | Custom95: Stopwatch |
 | memberships | Membership_Level__c | Custom48: Trophy |
@@ -185,8 +185,8 @@ Every card with a `custom:*` icon is listed here. `scripts/ci/tests/test_core_na
 | giving | recurringDonorHealth | custom:custom86 | Recurring_Donor_Health |
 | giving | stewardshipPlans | custom:custom4 | Stewardship_Plans |
 | giving | tributeNotification | custom:custom5 | Tribute__c |
-| corporatehub | hubBoardPanel | custom:custom47 | Board__c |
-| corporatehub | hubMeetingPanel | custom:custom84 | Board_Meeting__c |
+| core | hubBoardPanel | custom:custom47 | Board__c |
+| core | hubMeetingPanel | custom:custom84 | Board_Meeting__c |
 | reporting | reportingHome | custom:custom84 | Advanced_Reporting |
 | migration | migrationHome | custom:custom98 | Migration_Assistant |
 | forms | formBuilder | custom:custom28 | Form__c |

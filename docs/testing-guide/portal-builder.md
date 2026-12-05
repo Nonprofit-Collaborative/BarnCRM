@@ -130,7 +130,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core a
 ## T-PB-10: Board Portal Template
 
 **Purpose:** confirm a board member sees and acts on only their own meetings, votes and requests.
-**Prerequisites:** admin; Corporate Hub on; the board, meetings and requests from the Corporate Hub tests T-CH-09 to T-CH-13, with Ade and Bea invited; a portal with key `board`, Active, Invited, the template `portal-client/templates/board.json`; Ade signed in.
+**Prerequisites:** admin; Governance Hub turned on; the board, meetings and requests from the Governance Hub tests T-CH-09 to T-CH-13, with Ade and Bea invited; a portal with key `board`, Active, Invited, the template `portal-client/templates/board.json`; Ade signed in.
 
 | Step | Action | Expected result |
 |---|---|---|

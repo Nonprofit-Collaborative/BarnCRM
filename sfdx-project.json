@@ -109,16 +109,6 @@
       "dependencies": [{ "package": "BarnCRM Core", "versionNumber": "1.21.0.LATEST" }]
     },
     {
-      "path": "packages/corporatehub",
-      "default": false,
-      "package": "BarnCRM Corporate Hub",
-      "versionName": "v1.21",
-      "versionNumber": "1.21.0.NEXT",
-      "definitionFile": "config/scratch-defs/sales-cloud.json",
-      "postInstallScript": "CorporateHubPostInstall",
-      "dependencies": [{ "package": "BarnCRM Core", "versionNumber": "1.21.0.LATEST" }]
-    },
-    {
       "path": "packages/payments",
       "default": false,
       "package": "BarnCRM Payments",

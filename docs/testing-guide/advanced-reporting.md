@@ -6,7 +6,7 @@ templates and large reports. Setup detail: [Advanced Reporting](../admin-guide/a
 
 Before you start: an org from [Before you test](before-you-test.md), with Core and Advanced
 Reporting deployed and the module turned on in BarnCRM Settings, **Modules**. For the template
-scripts, deploy Fundraising and Volunteers too (Corporate Hub and Scholarships when available).
+scripts, deploy Fundraising and Volunteers too (Scholarships when available, and Governance Hub turned on).
 You need an admin (BarnCRM Admin), two users with the Team Member role (staff user A and staff
 user B), a user with the Read Only role, a public group holding staff user B, and BarnCRM sample
 data (or a few contacts, households and gifts). Set the Gift object to Private sharing for
@@ -123,7 +123,7 @@ T-AR-03 if it is not already.
 ## T-AR-07: Dashboard Templates
 
 **Purpose:** confirm templates show only for installed modules and filter correctly.
-**Prerequisites:** Fundraising and Volunteers installed; Corporate Hub or Scholarships not installed (or test both ways).
+**Prerequisites:** Fundraising and Volunteers installed; Governance Hub off or Scholarships not installed (or test both ways).
 **Smoke:** yes
 
 | Step | Action | Expected result |

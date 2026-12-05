@@ -62,8 +62,10 @@ CAPS = {
     # package, so Core carries @NamespaceAccessible twins of the calls other packages'
     # components make into Core. Core also carries the archive, backup and advanced duplicate
     # tools behind their seams (ExportFinishHandler, ToolLinkProvider, DuplicatePairSource,
-    # NightlyStepProvider), so their classes can ship in a package of their own.
-    "core": 2_010_000,
+    # NightlyStepProvider), so their classes can ship in a package of their own. Governance Hub
+    # (boards, policies, compliance, agreements and the GDPR set) is a Core feature, off until
+    # turned on.
+    "core": 1_990_000,
     # Rollups: the rollup engine, NPSP customizable rollup import, the large parent throttle,
     # the processor request stamp and the nightly batch (weekly full sweep plus a nightly pass
     # over what changed). Module wiring is Core's catalog data.
@@ -96,10 +98,6 @@ CAPS = {
     # Portal Builder: sign-in, sessions, template checks and the person-scoped portal API (the
     # API is the security boundary, so every check stays in Apex).
     "portal": 55_200,
-    # Corporate Hub: the policy, compliance, reminder and template services, the page
-    # controller, board governance, the GDPR set (processing activity templates, DPIA, request
-    # and breach reminders, the erasure link) and the quorum warning.
-    "corporatehub": 45_300,
     # Payments: checkout, receiver, processing, Health Check, the Payments Setup page,
     # subscriptions for Stripe and PayPal, Update Card, PayPal plan reuse, Named Credentials
     # checks, the receiver's address token, sharing through a group, the privacy preset, and a

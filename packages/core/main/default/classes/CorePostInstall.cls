@@ -215,6 +215,11 @@ public with sharing class CorePostInstall implements InstallHandler, ModuleSetup
 				scheduleNightlyRunOnANewInstall(isNewInstall);
 			}
 			alignSeasonalAddresses();
+			// Governance Hub, once on, gets the templates a new version adds and its sets for
+			// BarnCRM's roles (queued). It never throws.
+			if (FeatureSwitchService.isOn(FeatureSwitchService.GOVERNANCE_HUB)) {
+				new CorporateHubPostInstall().runSetup(installerId);
+			}
 			SettingsService.markRanWhenSaved(ModuleSetups.CORE);
 			if (installerId != null) {
 				grantInstallerAccess(installerId);

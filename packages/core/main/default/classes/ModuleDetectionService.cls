@@ -55,14 +55,16 @@ public with sharing class ModuleDetectionService {
 
 	/**
 	 * True when the module with this catalog name is installed here: a module announces itself
-	 * with the Setting Definition rows it ships (`Module__c`).
+	 * with the Setting Definition rows it ships (`Module__c`). A Core feature's catalog name
+	 * counts only while the feature is on.
 	 */
 	@NamespaceAccessible
 	public static Boolean isInstalled(String moduleName) {
 		if (installedOverride.containsKey(moduleName)) {
 			return installedOverride.get(moduleName);
 		}
-		return announcedModules().contains(moduleName.toLowerCase());
+		String key = moduleName.toLowerCase();
+		return announcedModules().contains(key) && !FeatureSwitchService.catalogRowsOff().contains(key);
 	}
 
 	/**
@@ -188,7 +190,8 @@ public with sharing class ModuleDetectionService {
 	/**
 	 * The BarnCRM packages this org is offered, each saying whether it is here: Core, then
 	 * every module the catalog says the chosen edition offers (the Standard Edition's, before
-	 * one is chosen), and any module that is already installed whatever the edition.
+	 * one is chosen), and any module that is already installed whatever the edition. A Core
+	 * feature's row (folder `core`) is not a package, so it is left out.
 	 */
 	public static List<ModuleInfo> getModules() {
 		Set<String> announced = announcedModules();
@@ -196,7 +199,12 @@ public with sharing class ModuleDetectionService {
 		List<ModuleInfo> offered = new List<ModuleInfo>{
 			module(new BarnCRM_Module__mdt(DeveloperName = MODULE_CORE, Package_Folder__c = 'core'), true, null)
 		};
-		List<BarnCRM_Module__mdt> rows = catalog();
+		List<BarnCRM_Module__mdt> rows = new List<BarnCRM_Module__mdt>();
+		for (BarnCRM_Module__mdt row : catalog()) {
+			if (!isCoreFeature(row)) {
+				rows.add(row);
+			}
+		}
 		Map<String, Boolean> presentByName = new Map<String, Boolean>();
 		Map<String, String> labelByName = new Map<String, String>();
 		for (BarnCRM_Module__mdt row : rows) {
@@ -256,6 +264,9 @@ public with sharing class ModuleDetectionService {
 	 */
 	private static Boolean isPresent(BarnCRM_Module__mdt row, Set<String> announced) {
 		String name = row.DeveloperName;
+		if (isCoreFeature(row)) {
+			return !FeatureSwitchService.catalogRowsOff().contains(name.toLowerCase());
+		}
 		if (announced.contains(name.toLowerCase())) {
 			return true;
 		}
@@ -265,7 +276,12 @@ public with sharing class ModuleDetectionService {
 		return String.isNotBlank(row.Probe_Object__c) && objectExists(row.Probe_Object__c.trim());
 	}
 
-	/** The catalog rows of the modules installed here, in catalog order. */
+	/** True for the row of a Core feature (folder `core`), which is here while the feature is on. */
+	private static Boolean isCoreFeature(BarnCRM_Module__mdt row) {
+		return 'core'.equalsIgnoreCase(row.Package_Folder__c);
+	}
+
+	/** The catalog rows of the modules installed here, and of the Core features on, in catalog order. */
 	public static List<BarnCRM_Module__mdt> installedCatalog() {
 		Set<String> announced = announcedModules();
 		List<BarnCRM_Module__mdt> here = new List<BarnCRM_Module__mdt>();
@@ -284,10 +300,13 @@ public with sharing class ModuleDetectionService {
 		return offeredIn(catalogRow(moduleName), edition);
 	}
 
-	/** True when the catalog row lists the given edition among those that offer it. */
+	/**
+	 * True when the catalog row lists the given edition among those that offer it. A Core
+	 * feature's row is never offered as a module: it comes with Core and is turned on in Settings.
+	 */
 	@TestVisible
 	private static Boolean offeredIn(BarnCRM_Module__mdt row, String edition) {
-		if (row == null || String.isBlank(row.Editions__c) || String.isBlank(edition)) {
+		if (row == null || isCoreFeature(row) || String.isBlank(row.Editions__c) || String.isBlank(edition)) {
 			return false;
 		}
 		for (String part : row.Editions__c.split(';')) {
