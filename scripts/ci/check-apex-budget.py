@@ -55,7 +55,7 @@ CAPS = {
     # Every number below is the stripped measure (indentation removed at deploy) plus a margin
     # of about 0.1 to 2 percent, set when the package last grew or shrank.
     # Core holds the platform: settings, Error Log, Health Check seams, Automation
-    # Control, Radius Find, engagement score, namespace readiness helpers, the
+    # Control, engagement score, namespace readiness helpers, the
     # archive and backup chains, and the extension seams the modules plug into. Optional
     # pieces (Migration Assistant, Org Optimizer, Sample Data) live in their own packages
     # to keep Core under its 2,000,000 target. A component may call only Apex in its own
@@ -63,7 +63,7 @@ CAPS = {
     # components make into Core. Core also carries the archive, backup and advanced duplicate
     # tools behind their seams (ExportFinishHandler, ToolLinkProvider, DuplicatePairSource,
     # NightlyStepProvider), so their classes can ship in a package of their own.
-    "core": 2_010_000,
+    "core": 1_997_000,
     # Rollups: the rollup engine, NPSP customizable rollup import, the large parent throttle,
     # the processor request stamp and the nightly batch (weekly full sweep plus a nightly pass
     # over what changed). Module wiring is Core's catalog data.

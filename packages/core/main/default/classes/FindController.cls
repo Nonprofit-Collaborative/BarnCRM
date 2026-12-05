@@ -22,8 +22,6 @@ public with sharing class FindController {
 	public static final String PERMISSION = 'Find_And_Export_Records';
 	public static final Integer DEFAULT_EXPORT_LIMIT = 50000;
 	public static final Integer MAX_EXPORT_LIMIT = 500000;
-	/** The most records counted as "no geocode" for a radius; a count reads a row per record. */
-	private static final Integer MAX_WITHOUT_GEOCODE = 10000;
 	@TestVisible
 	private static Integer maxSavedQueries = 500;
 
@@ -91,12 +89,6 @@ public with sharing class FindController {
 		public String lastId;
 		@AuraEnabled
 		public Boolean done;
-		/**
-		 * With a radius: how many records the query's other conditions keep that have a
-		 * postal code but no geocode, so a distance cannot place them. Null without a radius.
-		 */
-		@AuraEnabled
-		public Integer withoutGeocode;
 	}
 
 	@AuraEnabled
@@ -185,10 +177,6 @@ public with sharing class FindController {
 			result.soql = compiled.display;
 			result.rows = QueryCompiler.run(compiled);
 			result.done = true;
-			if (compiled.radiusField != null) {
-				// The query already compiled: the document is not read and checked again.
-				result.withoutGeocode = QueryCompiler.countWithoutGeocode(compiled, MAX_WITHOUT_GEOCODE);
-			}
 			return result;
 		} catch (Exception caught) {
 			throw ERRORS.wrap(caught, 'Run a Find query');
@@ -208,32 +196,6 @@ public with sharing class FindController {
 	@NamespaceAccessible
 	public static void saveFor(String recordId, String name, String queryJson, Boolean shared) {
 		saveQuery(recordId, name, queryJson, shared);
-	}
-
-	/** The address and location fields of an object a radius can use. */
-	@AuraEnabled(cacheable=true)
-	public static List<FindRadius.FieldOption> listRadiusFields(String objectApiName) {
-		try {
-			requirePermission();
-			return FindRadius.fieldOptions(objectApiName);
-		} catch (Exception caught) {
-			throw ERRORS.wrap(caught, 'Find radius fields');
-		}
-	}
-
-	/**
-	 * The point a radius is measured from: a US postal code, or the Id of a record whose
-	 * address is used. No outside geocoding: the postal code table ships with
-	 * BarnCRM and a record's own geocode is already stored on it.
-	 */
-	@AuraEnabled
-	public static FindRadius.Center resolveRadiusCenter(String text) {
-		try {
-			requirePermission();
-			return FindRadius.resolveCenter(text);
-		} catch (Exception caught) {
-			throw ERRORS.wrap(caught, 'Find radius center');
-		}
 	}
 
 	/** The document's summary, counted or totalled as the person. */
