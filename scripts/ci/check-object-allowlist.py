@@ -161,7 +161,6 @@ ALLOWED = {
     "Group": "the All Internal Users group a shared Find query is shared with. Platform feature, every edition.",
     "GroupMember": "All Internal Users added to or removed from the Programs Participant Records group by the participant privacy preset. Platform feature, every edition.",
     "QueueSobject": "the Request object added to the Requests queue the first Projects install creates. Platform feature, every edition.",
-    "AccountShare": "Manual shares of an Account to a BarnCRM brand group, for brand-restricted visibility. Platform feature, every edition.",
     # Async plumbing.
     "AsyncApexJob": "asserting that a queueable or batch was enqueued.",
     "BatchApexErrorEvent": "a full rollup recalculation chunk the platform stopped, queued again. Platform feature, every edition with Apex.",

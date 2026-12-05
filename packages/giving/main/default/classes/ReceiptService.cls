@@ -58,27 +58,7 @@ public with sharing class ReceiptService {
 		}
 
 		Integer statementYear = gift.Gift_Date__c == null ? Date.today().year() : gift.Gift_Date__c.year();
-		// A brand's or legal entity's own series when the organization numbers that way.
-		Id scopeId;
-		String scopePrefix;
-		BrandService.Profile brand = gift.Brand__c == null ? null : BrandService.profileFor(gift.Brand__c);
-		String scope = ModuleSettings.text('Giving_Receipt_Numbering_Scope');
-		if (brand != null && scope == 'Brand') {
-			scopeId = brand.brandId;
-			scopePrefix = brand.brandReceiptPrefix;
-		} else if (brand != null && scope == 'Legal Entity') {
-			scopeId = brand.legalEntityId;
-			scopePrefix = brand.entityReceiptPrefix;
-		}
-		if (String.isBlank(scopePrefix)) {
-			scopeId = null;
-		}
-		String allocated = ReceiptNumberSequence.allocateOne(
-			ReceiptNumberSequence.TYPE_PER_GIFT,
-			statementYear,
-			scopeId,
-			scopePrefix
-		);
+		String allocated = ReceiptNumberSequence.allocateOne(ReceiptNumberSequence.TYPE_PER_GIFT, statementYear);
 
 		String donorName = donorNameFor(gift.Donor_Contact__c, gift.Donor_Account__c);
 		String html = ReceiptContentBuilder.forGift(
@@ -102,7 +82,7 @@ public with sharing class ReceiptService {
 			// The value the organization recorded stays on the gift.
 			Total_Amount__c = ReceiptContentBuilder.statedAmountOf(gift),
 			Issue_Date__c = Date.today(),
-			Series_Key__c = ReceiptNumberSequence.scopedKey(ReceiptNumberSequence.TYPE_PER_GIFT, statementYear, scopeId)
+			Series_Key__c = ReceiptNumberSequence.seriesKeyFor(ReceiptNumberSequence.TYPE_PER_GIFT, statementYear)
 		);
 		ReceiptWriter.insertReceipts(new List<Receipt__c>{ receipt });
 

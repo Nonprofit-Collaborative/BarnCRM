@@ -1,15 +1,14 @@
 /**
- * The funds, appeals and brands a gift import's rows name, found in one query each per chunk.
+ * The funds and appeals a gift import's rows name, found in one query each per chunk.
  * A word is matched to a record by identifier, then by name, then (for a
  * fund) by accounting code, ignoring case; a word two records answer to is ambiguous and
  * rejects the row rather than guessing.
  */
 public with sharing class GiftImportReferences {
-	/** Finds each row's funds, appeal and brand, and refuses a row naming one not there. */
+	/** Finds each row's funds and appeal, and refuses a row naming one not there. */
 	public static void resolve(List<GiftImportRow> gifts) {
 		resolveFunds(pending(gifts));
-		resolveNamed(pending(gifts), false);
-		resolveNamed(pending(gifts), true);
+		resolveAppeals(pending(gifts));
 		requireADefaultFund(pending(gifts));
 	}
 
@@ -60,52 +59,35 @@ public with sharing class GiftImportReferences {
 		return result;
 	}
 
-	/** The appeal or, when brands are on, the brand each row names, by identifier or name. */
-	private static void resolveNamed(List<GiftImportRow> gifts, Boolean brands) {
+	/** The appeal each row names, by identifier or name. */
+	private static void resolveAppeals(List<GiftImportRow> gifts) {
 		Set<String> words = new Set<String>();
 		for (GiftImportRow item : gifts) {
-			String word = brands ? item.brand : item.appeal;
-			if (word != null) {
-				words.add(word);
+			if (item.appeal != null) {
+				words.add(item.appeal);
 			}
 		}
 		if (words.isEmpty()) {
 			return;
 		}
 		Lookup found = new Lookup();
-		for (
-			SObject record : brands
-				? (List<SObject>) GiftImportSelector.selectBrandsNamed(words)
-				: (List<SObject>) GiftImportSelector.selectAppealsNamed(words)
-		) {
-			found.add(record.Id, (String) record.get('Name'), null);
+		for (Appeal__c appeal : GiftImportSelector.selectAppealsNamed(words)) {
+			found.add(appeal.Id, appeal.Name, null);
 		}
 		for (GiftImportRow item : gifts) {
-			String word = brands ? item.brand : item.appeal;
-			if (word == null) {
+			if (item.appeal == null) {
 				continue;
 			}
-			Id recordId = found.find(word);
-			if (brands) {
-				item.brandId = recordId;
-			} else {
-				item.appealId = recordId;
-			}
-			if (recordId == null) {
-				item.error = String.format(notFound(brands, found.isAmbiguous(word)), new List<String>{ word });
+			item.appealId = found.find(item.appeal);
+			if (item.appealId == null) {
+				item.error = String.format(
+					found.isAmbiguous(item.appeal)
+						? BarnHelp.text('Giving', 'Giving_Import_ErrorAppealAmbiguous')
+						: BarnHelp.text('Giving', 'Giving_Import_ErrorAppealNotFound'),
+					new List<String>{ item.appeal }
+				);
 			}
 		}
-	}
-
-	private static String notFound(Boolean brands, Boolean ambiguous) {
-		if (brands) {
-			return ambiguous
-				? BarnHelp.text('Giving', 'Giving_Import_ErrorBrandAmbiguous')
-				: BarnHelp.text('Giving', 'Giving_Import_ErrorBrandNotFound');
-		}
-		return ambiguous
-			? BarnHelp.text('Giving', 'Giving_Import_ErrorAppealAmbiguous')
-			: BarnHelp.text('Giving', 'Giving_Import_ErrorAppealNotFound');
 	}
 
 	/**

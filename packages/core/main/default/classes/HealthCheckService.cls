@@ -7,7 +7,7 @@
  * receives, the limit guard, and the isolated run of every installed module's extension. The
  * runner itself, Core's own checks in reading order, the fixes and the panel are the Org
  * Optimizer module's (`HealthCheckRunner`), so a module's checks and Core's own check
- * contributors (`BrandShareJob`, `FieldHistoryService`, `ModuleSetups`, `AddressMatchKeyHandler`)
+ * contributors (`FieldHistoryService`, `ModuleSetups`, `AddressMatchKeyHandler`)
  * compile without it. `runInstalled()` reaches the runner by name when the module is installed.
  *
  * A dependent package that owns data Core may not name (a gift, a receipt, an accounting

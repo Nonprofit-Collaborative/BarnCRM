@@ -89,26 +89,24 @@ private class GiftImportReferencesTest {
 	}
 
 	@IsTest
-	static void aBrandIsFoundByNameOrIdAndTwoOfOneNameAreNotGuessed() {
+	static void anAppealIsFoundByIdAndTwoOfOneNameAreNotGuessed() {
 		System.runAs(TestUsers.adminWith('Giving_Admin')) {
 			GivingTestDataFactory.insertDefaultFund();
-			Brand__c thrift = new Brand__c(Name = 'Barn Thrift');
-			insert new List<Brand__c>{ thrift, new Brand__c(Name = 'Chapter'), new Brand__c(Name = 'Chapter') };
+			Appeal__c gala = GivingTestDataFactory.buildAppeal('Gala');
+			insert new List<Appeal__c>{
+				gala,
+				GivingTestDataFactory.buildAppeal('Chapter'),
+				GivingTestDataFactory.buildAppeal('Chapter')
+			};
 			List<GiftImportRow> rows = new List<GiftImportRow>();
-			for (String word : new List<String>{ 'barn thrift', thrift.Id, 'Chapter', 'Nowhere' }) {
-				rows.add(row(new Map<String, String>{ 'Brand' => word }, new Map<String, String>()));
+			for (String word : new List<String>{ gala.Id, 'Chapter' }) {
+				rows.add(row(new Map<String, String>{ 'Appeal' => word }, new Map<String, String>()));
 			}
 
 			GiftImportReferences.resolve(rows);
 
-			Assert.areEqual(thrift.Id, rows[0].brandId, 'By name, any capitals.');
-			Assert.areEqual(thrift.Id, rows[1].brandId, 'By identifier.');
-			Assert.isTrue(rows[2].error.contains('More than one brand'), rows[2].error);
-			Assert.isTrue(rows[3].error.contains('Nowhere'), 'A brand that is not there is named.');
-			Assert.isFalse(
-				rows[0].notLoaded.contains('Gift.brand'),
-				'The column is read as a brand, not skipped as a field'
-			);
+			Assert.areEqual(gala.Id, rows[0].appealId, 'By identifier.');
+			Assert.isTrue(rows[1].error.contains('More than one appeal'), rows[1].error);
 		}
 	}
 

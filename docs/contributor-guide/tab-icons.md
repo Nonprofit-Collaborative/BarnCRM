@@ -18,7 +18,6 @@ Rules:
 | core | Automation | Custom32: Factory |
 | core | BarnCRM_Home | Custom1: Heart |
 | core | BarnCRM_Settings | Custom67: Gears |
-| core | Brand__c | Custom56: Bottle |
 | core | Bulk_Update | Custom19: Wrench |
 | core | Data_Manager | Custom57: BuildingBlock |
 | core | Duplicate_Matching | Custom90: Scales |
@@ -28,7 +27,6 @@ Rules:
 | core | Households | Custom15: People |
 | core | Import | Custom18: Form |
 | core | Import_Row__c | Custom83: Pencil |
-| core | Legal_Entity__c | Custom58: Caduceus |
 | core | Merge_Journal__c | Custom36: Train |
 | core | Organizations | Custom24: Building |
 | core | Record_Inspector | Custom38: Camera |

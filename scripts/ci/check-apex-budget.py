@@ -55,7 +55,7 @@ CAPS = {
     # Every number below is the stripped measure (indentation removed at deploy) plus a margin
     # of about 0.1 to 2 percent, set when the package last grew or shrank.
     # Core holds the platform: settings, Error Log, Health Check seams, Automation
-    # Control, Radius Find, brands, engagement score, namespace readiness helpers, the
+    # Control, Radius Find, engagement score, namespace readiness helpers, the
     # archive and backup chains, and the extension seams the modules plug into. Optional
     # pieces (Migration Assistant, Org Optimizer, Sample Data) live in their own packages
     # to keep Core under its 2,000,000 target. A component may call only Apex in its own

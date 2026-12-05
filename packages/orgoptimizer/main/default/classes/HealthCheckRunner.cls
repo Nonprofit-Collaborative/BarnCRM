@@ -5,7 +5,7 @@
  *
  * The vocabulary every check shares (the Finding, the severities, the categories, the fix
  * targets) stays in Core's `HealthCheckService`, with the extension seam, so a module's checks
- * and Core's own check contributors (`BrandShareJob`, `FieldHistoryService`, `ModuleSetups`,
+ * and Core's own check contributors (`FieldHistoryService`, `ModuleSetups`,
  * `AddressMatchKeyHandler`) compile without this package. What each Core check says lives in one
  * of the classes grouped by the question it asks:
  *
@@ -172,7 +172,6 @@ public with sharing class HealthCheckRunner implements HealthCheckRun {
 			'native_households' => BarnHelp.text('Core', 'Core_HealthCheck_Step_NativeHouseholds'),
 			'native_household_collision' => BarnHelp.text('Core', 'Core_HealthCheck_Step_NativeHouseholdCollision'),
 			'mirror_module' => BarnHelp.text('Core', 'Core_HealthCheck_Step_MirrorModule'),
-			'brand_visibility' => BarnHelp.text('Core', 'Core_HealthCheck_Step_BrandVisibility'),
 			'multi_currency' => BarnHelp.text('Core', 'Core_HealthCheck_Step_MultiCurrency'),
 			'admin_role' => BarnHelp.text('Core', 'Core_HealthCheck_Step_AdminRole'),
 			'users_without_access' => BarnHelp.text('Core', 'Core_HealthCheck_Step_UsersWithoutAccess'),
@@ -240,7 +239,6 @@ public with sharing class HealthCheckRunner implements HealthCheckRun {
 			new CheckStep('native_household_collision', new HealthCheckOrgShapeChecks.NativeHouseholdCollisionCheck())
 		);
 		steps.add(new CheckStep('mirror_module', new HealthCheckOrgShapeChecks.MirrorModuleCheck()));
-		steps.add(new CheckStep('brand_visibility', new BrandShareJob.VisibilityCheck()));
 		steps.add(new CheckStep('multi_currency', new HealthCheckOrgShapeChecks.MultiCurrencyCheck()));
 
 		if (HealthCheckService.canManageSettings()) {

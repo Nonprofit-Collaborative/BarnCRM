@@ -61,17 +61,10 @@ public with sharing class ReceiptLogoSource {
 	 * print: no logo uploaded, the setting turned off, or a file that could not be resolved.
 	 */
 	public static String imageTag() {
-		return imageTag(null);
-	}
-
-	/** A brand's logo file in place of the organization's, under the same settings. */
-	public static String imageTag(String brandLogoId) {
 		if (!printLogo()) {
 			return '';
 		}
-		String documentId = String.isNotBlank(brandLogoId)
-			? brandLogoId.trim()
-			: SettingsService.text(SETTINGS_OBJECT, KEY_LOGO_DOCUMENT);
+		String documentId = SettingsService.text(SETTINGS_OBJECT, KEY_LOGO_DOCUMENT);
 		if (String.isBlank(documentId)) {
 			return '';
 		}

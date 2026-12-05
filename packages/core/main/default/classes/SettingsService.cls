@@ -820,8 +820,7 @@ public with sharing class SettingsService {
 
 	/**
 	 * What a Core save does once its deployment has succeeded (SettingValueDeployCallback): the
-	 * apps and account tabs people see follow their settings, brand sharing
-	 * follows either brand switch, the seasonal job follows its switch, the rollup
+	 * apps and account tabs people see follow their settings, the seasonal job follows its switch, the rollup
 	 * engine hears of every change, and organization flags follow the organization
 	 * record type.
 	 */
@@ -844,9 +843,6 @@ public with sharing class SettingsService {
 		}
 		if (jsonByKey.containsKey('account_tabs__c')) {
 			TabAccessService.requestSync();
-		}
-		if (jsonByKey.containsKey('brand_visibility__c') || jsonByKey.containsKey('brand_management__c')) {
-			BrandShareJob.requestFull();
 		}
 		if (jsonByKey.containsKey('organization_record_type__c')) {
 			try {

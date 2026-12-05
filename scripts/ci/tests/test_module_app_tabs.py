@@ -328,11 +328,7 @@ class CoreAppsTest(unittest.TestCase):
 
     # Import_Row__c opens from Super Importer's results, not from an app's nav.
     # Record_Inspector opens from the Inspect This Record button only.
-    # Brand__c and Legal_Entity__c open from BarnCRM Settings, Organization: brands ship
-    # off, so no app gains a tab an org that never uses brands would see.
-    DATA_MANAGER_ONLY = {
-        "Find", "Import", "Bulk_Update", "Import_Row__c", "Record_Inspector", "Brand__c", "Legal_Entity__c"
-    }
+    DATA_MANAGER_ONLY = {"Find", "Import", "Bulk_Update", "Import_Row__c", "Record_Inspector"}
 
     def core_apps(self):
         root = os.path.join(HERE, "..", "..", "..")

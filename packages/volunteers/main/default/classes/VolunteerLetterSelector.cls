@@ -67,18 +67,13 @@ public with sharing class VolunteerLetterSelector {
 	}
 
 	/**
-	 * Approved hours in the period, summed per person and job, with the job's brand.
+	 * Approved hours in the period, summed per person and job.
 	 * Grouped fields carry aliases (`contactId`, `accountId`): an unaliased custom field is keyed
 	 * by its full name, which carries the namespace once there is one.
 	 */
 	public static List<AggregateResult> approvedHoursByJob(Set<Id> personIds, Date fromDate, Date toDate) {
 		return [
-			SELECT
-				Contact__c contactId,
-				Account__c accountId,
-				Volunteer_Job__r.Name jobName,
-				Volunteer_Job__r.Brand__c brandId,
-				SUM(Hours__c) total
+			SELECT Contact__c contactId, Account__c accountId, Volunteer_Job__r.Name jobName, SUM(Hours__c) total
 			FROM Volunteer_Hours__c
 			WHERE
 				Status__c = :VolunteerHoursService.STATUS_APPROVED
@@ -87,7 +82,7 @@ public with sharing class VolunteerLetterSelector {
 				AND (Contact__c IN :personIds
 				OR Account__c IN :personIds)
 			WITH USER_MODE
-			GROUP BY Contact__c, Account__c, Volunteer_Job__r.Name, Volunteer_Job__r.Brand__c
+			GROUP BY Contact__c, Account__c, Volunteer_Job__r.Name
 			ORDER BY Volunteer_Job__r.Name
 		];
 	}
