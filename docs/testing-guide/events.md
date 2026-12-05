@@ -1,8 +1,8 @@
 # Event Management
 
 Scripts for events and the Events page and
-their sample data. The attendee app and sponsor lead scanning are tested in
-[Portal Builder](portal-builder.md), T-PB-13 and T-PB-14.
+their sample data. The attendee app is tested in
+[Portal Builder](portal-builder.md), T-PB-13.
 Setup detail:
 [Event Management](../admin-guide/events.md).
 
@@ -615,7 +615,7 @@ room or capacity.
 ## T-EV-29: Sponsor Lead Export
 
 **Purpose:** confirm staff download a sponsor's leads.
-**Prerequisites:** T-PB-14 done, so the sponsor has a Shared and a Not Shared scan.
+**Prerequisites:** a sponsor with one Shared and one Not Shared Booth Scan added in Salesforce.
 **Smoke:** no
 
 | Step | Action | Expected result |

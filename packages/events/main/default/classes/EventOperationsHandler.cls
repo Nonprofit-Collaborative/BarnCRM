@@ -118,7 +118,7 @@ public with sharing class EventOperationsHandler extends TriggerHandler {
 
 	/**
 	 * The scan and rating rules, read in system mode (Without Sharing Register, Events): a lead
-	 * is saved by the sponsor portal's integration user, which has no object access, and must
+	 * is saved by the portal's integration user, which has no object access, and must
 	 * find the scanned attendee and the scanner's sponsorship whoever saves it; a rating writes
 	 * an anonymous Session Rating the person could not read back.
 	 */

@@ -10,8 +10,8 @@ what the verified person's template allows.
 
 ## Templates
 
-The volunteer, speaker and donor templates are in `portal-client/templates/`. Their module actions (`Volunteers.SignUp`, `Events.ApplyToSpeak` and
-the like) are classes in Volunteers and Event Management that Core's `PortalActionExtensions`
+The volunteer, donor and other templates are in `portal-client/templates/`. Their module actions (`Volunteers.SignUp`, `Giving.PayOnline` and
+the like) are classes in Volunteers and Fundraising that Core's `PortalActionExtensions`
 finds by name; this package depends on neither.
 
 ## Depends on

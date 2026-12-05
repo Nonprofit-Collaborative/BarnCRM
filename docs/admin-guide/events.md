@@ -207,8 +207,7 @@ Speaker: once per session** on the **Automation** tab).
 
 The **Applications** tab is the call for speakers. Each **speaker application** is one proposal:
 a title, the **Applicant** (a Core person), an abstract and, if the applicant named one, a track.
-**Add Application** adds one; applications that come in another way (a form, later the speaker
-portal) land in the same list. Proposals are listed with the best average score first.
+**Add Application** adds one; applications that come in another way (a form) land in the same list. Proposals are listed with the best average score first.
 
 | Application field | What it is |
 |---|---|
@@ -584,8 +583,7 @@ Lightning Talk and Roundtable.
 
 Each speaker (**Speakers** tab, **Edit**) has a **Headshot Link**, **LinkedIn** and **Website**,
 and a checklist: **Agreement Signed**, **Slides Received** and **Dry Run Done**. The Speakers tab
-shows how many of the three are done for each speaker. Speakers can keep their headshot and links
-current themselves in the speaker portal (see [Portal Builder](portal-builder.md)).
+shows how many of the three are done for each speaker.
 
 ### Budget and Funding
 
@@ -657,26 +655,6 @@ Rules that protect attendees:
   how many picked it.
 - **Ratings stay anonymous.** A rating from My Agenda adds one Session Rating with no name, the
   same as the rating form's (see Session Ratings). It is sent once and cannot be changed.
-
-### Sponsor Lead Scanning
-
-Sponsors collect leads by scanning attendees' badge QR codes (the same code Check-In reads). Paste
-`portal-client/templates/sponsor.json` into a portal (Invited works well: add a Portal Access for
-each sponsor contact and booth staff member) and put its shortcode on a page, with `app="yes"` if
-sponsors should install it.
-
-- Who can scan: the sponsor's **Contact** on the Sponsors tab, and any attendee whose **Booth Staff
-  For** names the sponsor (set it with **Edit Badge** on the Registrations tab).
-- **Scan** reads the code with the phone's camera where the browser can (Chrome and Edge on
-  Android, for example); elsewhere the person types the code printed under it, or uses the
-  phone's camera app and pastes it.
-- Each scan is saved as a Booth Scan on the sponsorship at the scanned attendee's event. Only an
-  attendee who turned on **Share My Details With Sponsors** is **Shared**, with name, email,
-  title and company. Otherwise the scan is **Not Shared** and keeps nothing about the person; an
-  unknown code is **Not Found**; a second scan is **Already Scanned**.
-- The rep adds notes and an interest (Hot, Warm, Cold) and can **Download CSV** of their leads.
-  Staff use **Download Leads** in a sponsor's menu on the Sponsors tab: a CSV of that sponsor's
-  Shared scans.
 
 ## Settings
 

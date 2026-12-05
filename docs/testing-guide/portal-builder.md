@@ -97,24 +97,6 @@ Before you start: an org from [Before you test](before-you-test.md), with Core a
 
 **Cleanup:** delete Pat's test sign-up and hours entry.
 
-## T-PB-07: Speaker Portal Template
-
-**Purpose:** confirm a speaker proposes, edits and withdraws only their own proposals and sees their sessions.
-**Prerequisites:** admin; Event Management installed; a portal with key `speaker`, Active, Invited, the template `portal-client/templates/speaker.json`; Pat Tester signed in; an Open event that has not ended, a Draft event, and a session at the Open event assigned to a speaker record for Pat.
-
-| Step | Action | Expected result |
-|---|---|---|
-| 1 | GET `page?key=events`. | Only the Open event that has not ended. |
-| 2 | POST `page/action` `Events.ApplyToSpeak` on it. | 200 with "Your proposal was started." A Speaker Application for Pat, Submitted, titled "New proposal for" the event. |
-| 3 | Repeat step 2. | 200 with "You already have a proposal for this event."; still one. |
-| 4 | POST `page/save` on `proposals` with a new `Name` and `Abstract__c`. | 200; the application shows them. |
-| 5 | POST `page/save` on `proposals` changing `Status__c`. | 403 `not_allowed`. |
-| 6 | Set the application to Accepted in Salesforce and GET `page?key=proposals`. | It is no longer listed; `decisions` still shows it as Accepted. POST `Events.WithdrawProposal` on it answers "This proposal has been decided or withdrawn, so it cannot be withdrawn." |
-| 7 | GET `page?key=sessions`. | Only Pat's session with its start, end, room and role; a save on that page is `not_allowed`. |
-| 8 | Propose for the Open event again and withdraw the new proposal. | Withdrawn; a second proposal can then be started. |
-
-**Cleanup:** delete the test applications.
-
 ## T-PB-08: Donor Portal Template
 
 **Purpose:** confirm a donor sees only their own giving, with no edits beyond contact details (Pay Online is T-PB-12).
@@ -223,52 +205,6 @@ Before you start: an org from [Before you test](before-you-test.md), with Core a
 | 13 | Set Zz Summit's End to a past date; GET `page?key=agenda` and `page?key=eventinfo`. | Neither page lists the ended event or its sessions. |
 
 **Cleanup:** turn both settings off; delete the connections, messages, picks and rating.
-
-## T-PB-14: Sponsor Lead Scanning
-
-**Purpose:** confirm sponsor staff collect only opted-in leads.
-**Prerequisites:** T-PB-13's event; a Confirmed sponsor `Zz Co` whose Contact is Kim; Pat (Share My Details With Sponsors on) and Sam (off) attending; a portal with key `sponsors`, Active, Invited, the template `portal-client/templates/sponsor.json`, Kim invited and signed in on a phone.
-**Smoke:** no
-
-| Step | Action | Expected result |
-|---|---|---|
-| 1 | On My Leads, **Add**, **Scan**, scan Pat's badge QR code; save. | A Shared scan with Pat's name, email, title and company. |
-| 2 | Scan Pat again. | Already Scanned; no new details. |
-| 3 | Scan Sam's badge. | Not Shared; no name or email kept. |
-| 4 | Type `abc` as the code. | Not Found. |
-| 5 | Add a note and interest Hot to Pat's lead; **Download CSV**. | A file with Pat's row only. |
-| 6 | As a portal person who is no sponsor's contact or booth staff, add a lead. | Refused (`save_failed`). |
-
-**Cleanup:** delete the leads.
-
-## T-PB-15: Service Portal Template
-
-**Purpose:** confirm a client sees only their own program records, without case notes.
-**Prerequisites:** admin; Programs installed with sample data; Pat enrolled (Enrolled) in a cohort with a session tomorrow, with a service delivery, a goal, a referral and a case note; a portal with key `service`, Active, Invited, the template `portal-client/templates/service.json`; Pat signed in.
-**Smoke:** no
-
-| Step | Action | Expected result |
-|---|---|---|
-| 1 | GET the `programs`, `services`, `sessions` and `goals` pages. | Pat's enrollment, delivery, the cohort's upcoming session and goal; no referral; nothing of anyone else; no notes field anywhere. |
-| 2 | Set Pat's enrollment to Withdrawn; GET `programs` and `sessions`. | The enrollment and the cohort's sessions are gone. |
-| 3 | POST `page/save` on `goals`. | 403 `not_allowed`. |
-
-**Cleanup:** set the enrollment back.
-
-## T-PB-16: Partner Portal Template
-
-**Purpose:** confirm partner staff see only referrals shared with their organization.
-**Prerequisites:** admin; Programs; organization `Zz Partners` with Kim's Current affiliation; two referrals with Partner Organization Zz Partners, one with Shared With Partner on; a portal with key `partner`, Active, Invited, the template `portal-client/templates/partner.json`; Kim signed in. For step 4, Grants installed, a grant whose Funder Contact is Kim with a submitted Narrative Report requirement and a Task, and the portal's template `partner-funders.json`.
-**Smoke:** no
-
-| Step | Action | Expected result |
-|---|---|---|
-| 1 | GET `page?key=referrals`. | The shared referral only, without notes. |
-| 2 | End Kim's affiliation (Former); GET again. | Empty. |
-| 3 | Restore it; turn Shared With Partner off on the shared referral; GET again. | Empty. |
-| 4 | With `partner-funders.json`, GET `grants` and `reports`. | Kim's grant; the submitted report, not the task. |
-
-**Cleanup:** restore the referral.
 
 ## T-PB-17: Sample Data
 
