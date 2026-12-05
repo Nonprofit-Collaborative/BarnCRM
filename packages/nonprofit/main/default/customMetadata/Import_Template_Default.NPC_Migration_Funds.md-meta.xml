@@ -8,7 +8,7 @@
   </values>
   <values>
     <field>Description__c</field>
-    <value xsi:type="xsd:string">Used by the Nonprofit Cloud Gifts and Soft Credits migration kit, which reads gift designations no fund has yet: one fund per designation, with its name, description and active flag, linked to the designation for the Gift Transaction mirror.</value>
+    <value xsi:type="xsd:string">Used by the Nonprofit Cloud Gifts and Soft Credits migration kit, which reads gift designations no fund has yet: one fund per designation, with its name, description and active flag, linked to the designation for the Gift Transaction Sync.</value>
   </values>
   <values>
     <field>Column_Mapping_JSON__c</field>

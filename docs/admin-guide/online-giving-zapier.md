@@ -68,8 +68,8 @@ exception: the Payments module records their refunds itself.
 
 ## Tools That Write NPSP Opportunities
 
-Some tools only know NPSP and write Opportunities. With Mirror's Opportunity Mirror turned on,
-those Opportunities become Fundraising gifts (see [Opportunity Mirror](opportunity-mirror.md)), so
+Some tools only know NPSP and write Opportunities. With Mirror's Opportunity Sync turned on,
+those Opportunities become Fundraising gifts (see [Opportunity Sync](opportunity-mirror.md)), so
 such a tool can stay as it is.
 
 ## Common Mistakes

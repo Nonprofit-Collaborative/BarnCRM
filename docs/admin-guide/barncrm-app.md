@@ -45,7 +45,7 @@ for **Error Log**, a telescope for
 Optimizer, Duplicate Matching, Find, Import, Super Transformer, Automation and Record Inspector
 the page name appears once, followed by a line saying what the page is for. On the home page the
 header is the welcome. Sections further down a page are cards. Module pages open with the same
-header, among them **Rollup Builder**, **Accounting Periods**, **Opportunity Mirror** and **Gift
+header, among them **Rollup Builder**, **Accounting Periods**, **Opportunity Sync** and **Gift
 Transaction Mirror**.
 
 Module tabs follow the same rule: every Fundraising, Volunteers, Programs, Logic Model Builder and Rollup
@@ -131,7 +131,7 @@ from the module catalog, not from the app's own file:
 | Module | Everyday pages go to | Admin pages go to |
 |---|---|---|
 | Rollup Builder | | **BarnCRM Admin Console**: Rollup Builder |
-| Fundraising | (its own app) | **BarnCRM Admin Console**: Accounting Periods, Donor Levels and Scores, Stewardship Plan Setup, Pledge Reminders, Receipt Letters, Campaign Sync, Opportunity Mirror, Gift Transaction Mirror, Accounting Export |
+| Fundraising | (its own app) | **BarnCRM Admin Console**: Accounting Periods, Donor Levels and Scores, Stewardship Plan Setup, Pledge Reminders, Receipt Letters, Campaign Sync, Opportunity Sync, Gift Transaction Sync, Accounting Export |
 | Programs | (its own app) | **BarnCRM Admin Console**: Programs Settings |
 | Forms | **BarnCRM Console**: Forms, Form Submissions | **BarnCRM Admin Console**: Forms Home, Forms |
 | Portal Builder | | **BarnCRM Admin Console**: Portal Builder Home, Portals, Portal Accesses |

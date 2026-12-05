@@ -6,7 +6,7 @@
     <language>en_US</language>
     <protected>true</protected>
     <shortDescription>Access page: what Salesforce Records Sync grants</shortDescription>
-    <value>Open the Campaign sync, Opportunity mirror and Gift Transaction mirror pages and edit the IDs they keep. Creating Campaigns, Opportunities or Gift Transactions also needs that object's access in Setup.</value>
+    <value>Open the Campaign sync, Opportunity Sync and Gift Transaction Sync pages and edit the IDs they keep. Creating Campaigns, Opportunities or Gift Transactions also needs that object's access in Setup.</value>
   </labels>
   <labels>
     <fullName>Mirror_Access_AddOnAccountingExport</fullName>

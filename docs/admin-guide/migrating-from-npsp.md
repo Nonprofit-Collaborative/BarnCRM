@@ -79,7 +79,7 @@ Run it after the two kits above, so the people, households and funds are already
 | Step | What it does |
 |---|---|
 | Appeals | Copies each Campaign as an appeal with its name, description, dates and active flag. An appeal that already holds the Campaign's ID (from Campaign sync) is updated, not made twice. |
-| Gifts | Copies each won Opportunity as one gift: the amount and close date, the donor by record ID (the primary contact of an individual's gift, else the organization), the payment method and check number of its first paid payment (Other when it has none), its appeal, its General Accounting Unit allocations as the gift's funds (by fund name, so run the Funds step first), and its tribute (Honor becomes In honor of, Memorial becomes In memory of). The Opportunity's record ID becomes the gift's external ID and **Opportunity ID**, so loading again matches instead of duplicating, and the [Opportunity Mirror](opportunity-mirror.md) never copies it again in either direction. |
+| Gifts | Copies each won Opportunity as one gift: the amount and close date, the donor by record ID (the primary contact of an individual's gift, else the organization), the payment method and check number of its first paid payment (Other when it has none), its appeal, its General Accounting Unit allocations as the gift's funds (by fund name, so run the Funds step first), and its tribute (Honor becomes In honor of, Memorial becomes In memory of). The Opportunity's record ID becomes the gift's external ID and **Opportunity ID**, so loading again matches instead of duplicating, and the [Opportunity Sync](opportunity-mirror.md) never copies it again in either direction. |
 | Soft Credits | Copies each contact role of a won Opportunity as a soft credit on its gift, except the donor's own role, household members (BarnCRM credits those itself) and the Honoree and Notification Recipient roles (the gift's tribute carries those; a role renamed in NPSP Settings is copied as Other). Soft Credit and other NPSP roles BarnCRM does not have become Other, keeping their name; a partial soft credit keeps its amount, any other credit is for the whole gift. |
 | Contacts of Organization Gifts | Gives the primary contact of each organization's won Opportunity a soft credit on its gift, as NPSP does. |
 | Account Soft Credits | Copies each NPSP account soft credit as a soft credit of that organization on the gift. |
@@ -88,7 +88,7 @@ Before you run it:
 
 - Install BarnCRM Fundraising and give yourself the **Salesforce Records Sync** permission set on the
   Access page (it lets you write each gift's Opportunity ID and each appeal's Campaign ID).
-- Leave **Opportunity mirror direction** at **Off** while the gifts load, so no Opportunity is
+- Leave **Opportunity Sync direction** at **Off** while the gifts load, so no Opportunity is
   written to. Switch it on afterwards if you want.
 - Switch **Send thank-yous** off (BarnCRM Settings, Fundraising, Thank-Yous) so donors
   are not thanked again for old gifts, and switch it back on after the Gifts step is done.

@@ -144,7 +144,7 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 | Data Manager (one place to start a data task, and every job's Undo) | [data-manager.md](data-manager.md) | Core |
 | Importing, import undo, matching rules and Load one object | [importing.md](importing.md) | Core |
 | Creating a new field from an import | [import-new-fields.md](import-new-fields.md) | Core |
-| The Mapper and Saved Maps (one mapping screen, also drawing Super Importer's Check Columns step; maps reused by Super Importer, Super Transformer, the Opportunity mirror and the Connector) | [mapper.md](mapper.md) | Core |
+| The Mapper and Saved Maps (one mapping screen, also drawing Super Importer's Check Columns step; maps reused by Super Importer, Super Transformer, the Opportunity Sync and the Connector) | [mapper.md](mapper.md) | Core |
 | Super Importer rows: browse, correct and retry import rows | [import-rows.md](import-rows.md) | Core |
 | Find and export | [find.md](find.md) | Core |
 | Super Transformer runs and undo | [bulk-update.md](bulk-update.md) | Core |
@@ -216,8 +216,8 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 
 | Feature | Page | Package |
 |---|---|---|
-| Opportunity mirror | [opportunity-mirror.md](opportunity-mirror.md) | BarnCRM Nonprofit |
-| Gift Transaction mirror | [gift-transaction-mirror.md](gift-transaction-mirror.md) | BarnCRM Nonprofit |
+| Opportunity Sync | [opportunity-mirror.md](opportunity-mirror.md) | BarnCRM Nonprofit |
+| Gift Transaction Sync | [gift-transaction-mirror.md](gift-transaction-mirror.md) | BarnCRM Nonprofit |
 | Campaign sync | [campaign-sync.md](campaign-sync.md) | BarnCRM Nonprofit |
 | Inbound gift API | [inbound-gift-api.md](inbound-gift-api.md) | BarnCRM Nonprofit |
 | Accounting export | [accounting-export.md](accounting-export.md) | BarnCRM Nonprofit |

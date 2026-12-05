@@ -61,7 +61,7 @@ had none).
    With Rollup Builder, on the **Rollup Builder** tab of **BarnCRM Admin Console**, click **Stop the nightly
    recalculation**. In BarnCRM Settings: on **Error Log**, click **Stop**; on **Addresses**, under **Seasonal Address Swap**, stop the nightly
    swap. With Fundraising, on **Commitments**, click **Stop the nightly jobs**, and on
-   **Opportunity Mirror**, click **Stop Nightly Run**. If automation is paused, click **Resume
+   **Opportunity Sync**, click **Stop Nightly Run**. If automation is paused, click **Resume
    automation**.
 6. **Check the kit can read everything.** Run
    `python3 scripts/migration/migrate.py check --org pilot --mapping mapping.json --namespace <old-ns>`.

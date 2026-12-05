@@ -20,7 +20,7 @@
     </values>
     <values>
         <field>Description__c</field>
-        <value xsi:type="xsd:string">Checks a Gift Transaction ID typed on a gift and reports the Gift Transaction a deleted gift leaves behind. Copies nothing itself: the Gift Transaction mirror copies gifts in its runs. Switched off, those runs stop too.</value>
+        <value xsi:type="xsd:string">Checks a Gift Transaction ID typed on a gift and reports the Gift Transaction a deleted gift leaves behind. Copies nothing itself: the Gift Transaction Sync copies gifts in its runs. Switched off, those runs stop too.</value>
     </values>
     <values>
         <field>Module__c</field>

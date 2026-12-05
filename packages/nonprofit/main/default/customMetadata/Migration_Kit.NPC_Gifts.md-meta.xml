@@ -8,7 +8,7 @@
   </values>
   <values>
     <field>Description__c</field>
-    <value xsi:type="xsd:string">Copies Nonprofit Cloud campaigns, gift designations, gift commitments, paid gift transactions and gift soft credits into BarnCRM Fundraising, in this org. Each gift keeps its Gift Transaction ID, so the Gift Transaction mirror never copies it back. Nonprofit Cloud itself is never changed.</value>
+    <value xsi:type="xsd:string">Copies Nonprofit Cloud campaigns, gift designations, gift commitments, paid gift transactions and gift soft credits into BarnCRM Fundraising, in this org. Each gift keeps its Gift Transaction ID, so the Gift Transaction Sync never copies it back. Nonprofit Cloud itself is never changed.</value>
   </values>
   <values>
     <field>Steps_JSON__c</field>

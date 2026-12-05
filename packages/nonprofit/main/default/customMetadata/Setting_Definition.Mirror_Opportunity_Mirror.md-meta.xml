@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-    <label>Opportunity Mirror</label>
+    <label>Opportunity Sync</label>
     <protected>true</protected>
     <values>
         <field>Setting_Key__c</field>
@@ -32,7 +32,7 @@
     </values>
     <values>
         <field>Navigation_Label__c</field>
-        <value xsi:type="xsd:string">Opportunity Mirror</value>
+        <value xsi:type="xsd:string">Opportunity Sync</value>
     </values>
     <values>
         <field>Sort_Order__c</field>
@@ -40,7 +40,7 @@
     </values>
     <values>
         <field>Description__c</field>
-        <value xsi:type="xsd:string">Run the Opportunity mirror now, schedule it nightly, and compare gifts with won Opportunities for a date range. Needs the Opportunity Mirror permission set.</value>
+        <value xsi:type="xsd:string">Run the Opportunity Sync now, schedule it nightly, and compare gifts with won Opportunities for a date range. Needs the Opportunity Sync permission set.</value>
     </values>
     <values>
         <field>Required_Permission__c</field>

@@ -28,8 +28,8 @@ without a switch runs whenever its module is on):
 | Time | Job | Module | Switched on and off |
 |---|---|---|---|
 | 1:15, 1:45, 3:00, 3:30 | Installment top up, installments overdue, donor levels, ask reminders | Fundraising | **Nightly Jobs** panel, each on its own (on unless switched off) |
-| 1:30 | Opportunity mirror | Fundraising | Opportunity mirror page, while a direction is chosen |
-| 1:35 | Gift Transaction mirror | Fundraising | Gift Transaction mirror page, while the mirror is on |
+| 1:30 | Opportunity Sync | Fundraising | Opportunity Sync page, while a direction is chosen |
+| 1:35 | Gift Transaction Sync | Fundraising | Gift Transaction Sync page, while the sync is on |
 | 2:00 (the **Time of the nightly run** setting) | Rollup recalculation | Rollup Builder | Rollups page |
 | 2:40 | Connector cleanup: deletes finished recipe runs older than each recipe's Keep Runs Days and restarts a recipe clock that stopped (see [BarnCRM Connector](connector.md#the-recipe-clock)) | Connector | **Nightly Jobs** panel (on unless switched off) |
 | 2:45 | Thank-You emails | Fundraising | Thank-Yous page (off until switched on) |
@@ -42,7 +42,7 @@ without a switch runs whenever its module is on):
 | 7:15 | Volunteer unfilled shift nudges | Volunteers | No switch (the **Send unfilled shift nudges** setting decides) |
 
 In Setup, **Scheduled Jobs**, every Fundraising job reads "BarnCRM Fundraising" and its name:
-Installment Top Up, Installments Overdue, Donor Levels, Ask Reminders, Opportunity Mirror, Gift
+Installment Top Up, Installments Overdue, Donor Levels, Ask Reminders, Opportunity Sync, Gift
 Transaction Mirror, Thank-Yous and Pledge Reminders.
 
 The rollup recalculation goes over every record once a week (Sunday unless the **Night of the

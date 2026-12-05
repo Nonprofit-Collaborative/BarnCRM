@@ -78,15 +78,15 @@ does not exist, so the package installs where those objects do not.
   set: `Inbound_Gifts` (both classes and every record grant).
 - **Accounting export.** Permission set: `Accounting_Export`, which also reads the gift,
   allocation and fund fields the file shows. See `docs/admin-guide/accounting-export.md`.
-- **Access.** `Salesforce_Records_Sync` opens the Campaign sync, Opportunity mirror
-  and Gift Transaction mirror pages; `Inbound_Gifts` is the integration user's set. Both are
+- **Access.** `Salesforce_Records_Sync` opens the Campaign sync, Opportunity Sync
+  and Gift Transaction Sync pages; `Inbound_Gifts` is the integration user's set. Both are
   Access Add-On rows.
 - **Campaign sync.** The `Campaign_Sync` automation on Appeal (`CampaignSyncTriggerHandler`
   over `CampaignSyncService`) copies each appeal to a Campaign before it is saved, and stores the
   link in `Appeal__c.Campaign_Id__c`. `CampaignSyncBatch` is Sync all appeals, started from the
   `campaignSync` page. Off until the `Mirror_Campaign_Sync_Enabled` setting is switched on.
   See `docs/admin-guide/campaign-sync.md`.
-- **Opportunity mirror.** The `Opportunity_Mirror` automation on Gift
+- **Opportunity Sync.** The `Opportunity_Mirror` automation on Gift
   (`OpportunityMirrorTriggerHandler` over `OpportunityMirrorService`) copies each gift to its
   Opportunity before it is saved, in Gifts to Opportunities, and stores the link in
   `Gift__c.Opportunity_Id__c`. `OpportunityMirrorBatch` is Run now and the nightly run
@@ -94,7 +94,7 @@ does not exist, so the package installs where those objects do not.
   `OpportunityGiftService`. `OpportunityMirrorReconciliation` compares a date range. Off until
   the `Mirror_Opportunity_Mirror_Direction` setting is chosen. Shared pieces with Campaign
   sync are in `MirrorSync`. See `docs/admin-guide/opportunity-mirror.md`.
-- **Gift Transaction mirror.** Copies each received gift to a Nonprofit Cloud Gift
+- **Gift Transaction Sync.** Copies each received gift to a Nonprofit Cloud Gift
   Transaction, with designations for funds that carry a `Gift_Designation_Id__c`, in runs only:
   `GiftTransactionMirrorBatch` is Run Now and the nightly run (`GiftTransactionMirrorSchedulable`,
   01:35), over `GiftTransactionMirrorService`. The link is `Gift__c.Gift_Transaction_Id__c`.
@@ -206,5 +206,5 @@ sf code-analyzer run --workspace packages --rule-selector Recommended --severity
 ```
 
 Deploy Core, Rollup Builder and then this package (`scripts/org/deploy-packages.sh`). The
-Campaign sync, Opportunity mirror and Gift Transaction mirror tests check that nothing happens on
+Campaign sync, Opportunity Sync and Gift Transaction Sync tests check that nothing happens on
 an org without Campaign, Opportunity or Nonprofit Cloud, and exercise the copy where they exist.

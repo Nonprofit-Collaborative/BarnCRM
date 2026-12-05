@@ -37,7 +37,7 @@ org. These kits ship:
   [Migrating From NPSP](migrating-from-npsp.md#in-org-migration-kits).
 - **Nonprofit Cloud Gifts and Soft Credits** (Fundraising): copies Campaigns as appeals, gift
   designations as funds, gift commitments, paid gift transactions as gifts (linked for the
-  Gift Transaction mirror) and gift soft credits. See
+  Gift Transaction Sync) and gift soft credits. See
   [Migrating From Nonprofit Cloud](migrating-from-nonprofit-cloud.md#the-nonprofit-cloud-gifts-and-soft-credits-kit).
 - **Outbound Funds Programs and Awards** (Scholarships and Outbound Grants): copies Outbound
   Funds funding programs (each with one cycle), funding requests as applications and awards,

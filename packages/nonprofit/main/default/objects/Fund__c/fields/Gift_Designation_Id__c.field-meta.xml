@@ -4,14 +4,14 @@
   <caseSensitive>false</caseSensitive>
   <description>
     The record ID of the Nonprofit Cloud Gift Designation this fund stands for, typed by an
-    administrator. The Gift Transaction mirror designates each new Gift Transaction's share of
+    administrator. The Gift Transaction Sync designates each new Gift Transaction's share of
     this fund to it. Text, not a lookup, so BarnCRM Nonprofit installs where Nonprofit Cloud does
     not exist.
   </description>
   <externalId>false</externalId>
   <inlineHelpText>
     Paste the record ID of the Nonprofit Cloud Gift Designation this fund stands for. Gifts to
-    this fund are then designated to it when the Gift Transaction mirror copies them. Empty means
+    this fund are then designated to it when the Gift Transaction Sync copies them. Empty means
     no designation.
   </inlineHelpText>
   <label>Gift Designation ID</label>

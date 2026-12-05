@@ -428,13 +428,13 @@ at something, you choose it:
 - **A record**, such as the default fund or the default appeal with Fundraising, is chosen with a
   search box. Start typing the record's name and pick it from the list. The box shows the
   name; clearing it leaves the setting empty.
-- **Record types**, such as which kinds of Opportunity become gifts with the Fundraising Opportunity mirror, are
+- **Record types**, such as which kinds of Opportunity become gifts with the Fundraising Opportunity Sync, are
   a list of checkboxes, one per active record type in your org, by the name you see in Setup.
   Ticking none means every record type.
 - **One record type**, such as **Record type for organizations**, is a dropdown of your active
   record types by the name you see in Setup, or **No record type** when there are none.
 - **A choice from a fixed list**, such as **Coexistence mode**, is a dropdown.
-- **A choice from another field's values**, such as **Gift Transaction mirror paid status**, is
+- **A choice from another field's values**, such as **Gift Transaction Sync paid status**, is
   a dropdown of the active values of that field in your org (here, Status on Gift Transaction),
   so you pick instead of typing. If your org no longer lists the value you saved as active, the
   dropdown still shows it and it keeps working until you choose another. In an org without the
@@ -560,7 +560,7 @@ form at the top of that page:
 | Receipts | Assign **Gift Record Page** as the org default for Gift, and **Fundraising Contact Record Page** and **Fundraising Account Record Page** to the BarnCRM app | Lightning App Builder (click Edit next to the page, then Activation) | No |
 | Fundraising, Campaign Sync | Campaign create and edit for the people who create appeals | Permission Sets (click the set, then Object Settings, Campaigns) | No |
 | Fundraising, Campaign Sync | **Marketing User** ticked on the user of each person who creates appeals | Users | No |
-| Fundraising, Opportunity Mirror | Opportunity create and edit for fundraising staff, if each gift should get its Opportunity at once | Permission Sets (click the set, then Object Settings, Opportunities) | No |
+| Fundraising, Opportunity Sync | Opportunity create and edit for fundraising staff, if each gift should get its Opportunity at once | Permission Sets (click the set, then Object Settings, Opportunities) | No |
 
 Fundraising Staff Access, Fundraising Admin and Fundraising Read Only, and Fundraising's Salesforce Records Sync and Accounting Export, are given on the **Access** page, under Extra Permissions, so they need
 no note. Accounting Export has no Setup note.

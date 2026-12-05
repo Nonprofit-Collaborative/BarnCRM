@@ -8,7 +8,7 @@
   </values>
   <values>
     <field>Description__c</field>
-    <value xsi:type="xsd:string">Copies your Campaigns as appeals, each won Opportunity as one gift of the same donor with its payment method, funds and tribute, and your NPSP soft credits onto those gifts. Each gift remembers its Opportunity, so the Opportunity mirror never copies it twice. NPSP itself is never changed.</value>
+    <value xsi:type="xsd:string">Copies your Campaigns as appeals, each won Opportunity as one gift of the same donor with its payment method, funds and tribute, and your NPSP soft credits onto those gifts. Each gift remembers its Opportunity, so the Opportunity Sync never copies it twice. NPSP itself is never changed.</value>
   </values>
   <values>
     <field>Steps_JSON__c</field>
