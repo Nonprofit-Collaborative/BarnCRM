@@ -41,7 +41,7 @@ private class FuzzyPairingTest {
 				}
 			);
 
-			List<DuplicateService.Pair> pairs = FuzzyPairing.pairsFor(idsOf(people));
+			List<DuplicateService.Pair> pairs = new FuzzyPairing().pairsFor(idsOf(people));
 
 			Assert.areEqual(1, pairs.size(), 'One pair, found once from both sides.');
 			Assert.isNull(pairs[0].ruleName, 'A name pair names no rule.');
@@ -64,7 +64,7 @@ private class FuzzyPairingTest {
 				}
 			);
 
-			Assert.areEqual(0, FuzzyPairing.pairsFor(idsOf(people)).size());
+			Assert.areEqual(0, new FuzzyPairing().pairsFor(idsOf(people)).size());
 		}
 	}
 
@@ -109,7 +109,7 @@ private class FuzzyPairingTest {
 				}
 			);
 
-			List<DuplicateService.Pair> pairs = FuzzyPairing.pairsFor(idsOf(people));
+			List<DuplicateService.Pair> pairs = new FuzzyPairing().pairsFor(idsOf(people));
 
 			Assert.areEqual(1, pairs.size(), 'Only the two Johns: Daniel and Danielle are family.');
 			Assert.areEqual(DuplicateService.pairKey(people[0].Id, people[1].Id), pairs[0].key);
@@ -141,7 +141,7 @@ private class FuzzyPairingTest {
 				}
 			);
 
-			List<DuplicateService.Pair> pairs = FuzzyPairing.pairsFor(idsOf(people));
+			List<DuplicateService.Pair> pairs = new FuzzyPairing().pairsFor(idsOf(people));
 
 			Assert.areEqual(1, pairs.size());
 			Assert.isTrue(pairs[0].reason.contains(Label.Core_DuplicateManagement_SharedPostalCode), pairs[0].reason);
@@ -173,7 +173,7 @@ private class FuzzyPairingTest {
 				}
 			);
 
-			List<DuplicateService.Pair> pairs = FuzzyPairing.pairsFor(idsOf(people));
+			List<DuplicateService.Pair> pairs = new FuzzyPairing().pairsFor(idsOf(people));
 
 			Assert.areEqual(2, pairs.size(), 'The undated Sam pairs with each; the two dated do not.');
 			for (DuplicateService.Pair pair : pairs) {
@@ -189,9 +189,9 @@ private class FuzzyPairingTest {
 			Account first = household('Fuzzy Same');
 			Account second = household('Fuzzy Same');
 
-			Assert.areEqual(0, FuzzyPairing.pairsFor(new List<Id>{ first.Id, second.Id }).size());
-			Assert.areEqual(0, FuzzyPairing.pairsFor(new List<Id>()).size());
-			Assert.areEqual(0, FuzzyPairing.pairsFor(null).size());
+			Assert.areEqual(0, new FuzzyPairing().pairsFor(new List<Id>{ first.Id, second.Id }).size());
+			Assert.areEqual(0, new FuzzyPairing().pairsFor(new List<Id>()).size());
+			Assert.areEqual(0, new FuzzyPairing().pairsFor(null).size());
 		}
 	}
 
@@ -226,7 +226,7 @@ private class FuzzyPairingTest {
 				}
 			);
 
-			List<DuplicateService.Pair> pairs = FuzzyPairing.pairsFor(idsOf(people));
+			List<DuplicateService.Pair> pairs = new FuzzyPairing().pairsFor(idsOf(people));
 
 			Assert.areEqual(1, pairs.size(), 'Only the two Jonathans are the same name.');
 			Assert.isTrue(pairs[0].reason.contains('100%'), pairs[0].reason);
@@ -256,9 +256,9 @@ private class FuzzyPairingTest {
 			}
 
 			Test.startTest();
-			List<DuplicateService.Pair> pairs = FuzzyPairing.pairsFor(chunk);
+			List<DuplicateService.Pair> pairs = new FuzzyPairing().pairsFor(chunk);
 			FuzzyPairing.maxCandidates = 10;
-			FuzzyPairing.pairsFor(chunk);
+			new FuzzyPairing().pairsFor(chunk);
 			Test.stopTest();
 
 			Assert.areEqual(1, pairs.size(), 'Similar names with different emails are not pairs.');
@@ -290,7 +290,7 @@ private class FuzzyPairingTest {
 		System.runAs(TestUsers.minimumAccessUserWith('Fuzzyless', new List<String>())) {
 			Integer failuresBefore = DuplicateService.failureCount;
 
-			Assert.areEqual(0, FuzzyPairing.pairsFor(idsOf(people)).size());
+			Assert.areEqual(0, new FuzzyPairing().pairsFor(idsOf(people)).size());
 			Assert.areEqual(
 				failuresBefore,
 				DuplicateService.failureCount,

@@ -13,26 +13,6 @@
  * under a master-detail link that cannot be changed, which the delete would take with it.
  */
 public with sharing class GenericMergeService {
-	/** BarnCRM's own logs, journals and configuration, never offered (by name, no prefix). */
-	private static final Set<String> INTERNAL = new Set<String>{
-		'automation_setting__c',
-		'automation_snapshot__c',
-		'duplicate_dismissal__c',
-		'duplicate_reason__c',
-		'erasure__c',
-		'error_log__c',
-		'field_history__c',
-		'field_utilization_snapshot__c',
-		'household_adoption__c',
-		'household_member__c',
-		'import_batch__c',
-		'import_journal__c',
-		'import_row__c',
-		'merge_journal__c',
-		'nightly_job__c',
-		'setting_change__c'
-	};
-
 	/** One field of the two records, as the merge page compares them. */
 	public class FieldRow {
 		@AuraEnabled
@@ -79,7 +59,7 @@ public with sharing class GenericMergeService {
 				Schema.DescribeSObjectResult described = NamespaceUtil.globalDescribe()
 					.get(key)
 					.getDescribe(SObjectDescribeOptions.DEFERRED);
-				if (isOffered(described)) {
+				if (MergeRuleService.isOffered(described)) {
 					byName.put(described.getName(), described.getLabel());
 				}
 			}
@@ -87,24 +67,9 @@ public with sharing class GenericMergeService {
 		return byName;
 	}
 
-	/** The object of that name when this person may merge its records, else null. */
+	/** The object of that name when this person may merge its records, else null (`MergeRuleService.offeredType`). */
 	public static Schema.SObjectType offeredType(String objectName) {
-		Schema.SObjectType type = NamespaceUtil.objectType(objectName);
-		return type != null && isOffered(type.getDescribe(SObjectDescribeOptions.DEFERRED)) ? type : null;
-	}
-
-	private static Boolean isOffered(Schema.DescribeSObjectResult described) {
-		String name = described.getName();
-		String prefix = NamespaceUtil.prefix();
-		return described.isCustom() &&
-			!described.isCustomSetting() &&
-			name.endsWithIgnoreCase('__c') &&
-			(prefix == '' || name.startsWithIgnoreCase(prefix)) &&
-			!INTERNAL.contains(MergeRuleService.bare(name).toLowerCase()) &&
-			described.isAccessible() &&
-			described.isUpdateable() &&
-			described.isDeletable() &&
-			described.isUndeletable();
+		return MergeRuleService.offeredType(objectName);
 	}
 
 	/**

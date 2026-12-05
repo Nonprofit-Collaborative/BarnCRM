@@ -480,7 +480,7 @@ public with sharing class BulkDeleteService {
 					job.Operation_JSON__c = JSON.serialize(definition);
 					job.Run_Log__c += '\n' + BarnHelp.text('Core', 'Core_OffPlatform_LogSending');
 					Database.update(job, AccessLevel.SYSTEM_MODE);
-					OffPlatformSendBatch.start(job.Id, documentIds, true);
+					OffPlatformSendBatch.start(job.Id, documentIds, BulkDeleteExportFinish.class);
 					return;
 				}
 				Database.update(job, AccessLevel.SYSTEM_MODE);

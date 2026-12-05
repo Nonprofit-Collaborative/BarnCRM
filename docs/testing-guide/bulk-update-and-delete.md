@@ -288,7 +288,7 @@ Test contacts for the delete scripts: create three contacts with first names `De
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | Open **Data Manager**. As the second user, open it too. | The admin sees a **Backup Sets** tile under **Find and Change**; the second user does not. |
-| 2 | As the admin, select **Backup Sets**. | The tiles are replaced by the Backup Sets panel with **Back to Data Manager** above it; "No Backup Sets yet", and **Add a Backup Set** offers `Baktest people`. |
+| 2 | As the admin, select **Backup Sets**. | The **Archive and Backup** tab opens on **Backup Sets**: "No Backup Sets yet", and **Add a Backup Set** offers `Baktest people`. |
 | 3 | Choose `Baktest people` and press **Add**, then **Run Now**. | The set is listed; "Run started" shows and **Recent Runs** lists the run as Committing, then Complete with 3 records and a file name. A notification opens the file. |
 | 4 | Select the file name. | A file `Contact-<today>-<tag>-part-1` owned by you: a heading row of field API names (`Id` first) and three rows with every field you can read. The three contacts are unchanged. |
 | 5 | Open **Data Jobs** (Data Manager, Back). Filter by **Backup Set runs**. | The run is listed with "3 records saved to Files." and no **Undo**. It is not in the import history on the **Super Importer** tab. |
@@ -357,7 +357,7 @@ Test contacts for the delete scripts: create three contacts with first names `De
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | Open **Data Manager** as the admin, then as the second user. | The admin sees an **Archive Rules** tile under **Find and Change**; the second user does not. |
-| 2 | As the admin, select **Archive Rules**. | The panel shows "No rules yet", the **Archived records** meter against the 1,000,000 included, and **Add a Rule** offering `Arcbig people`. |
+| 2 | As the admin, select **Archive Rules**. | The **Archive and Backup** tab opens on **Archive Rules**, which shows "No rules yet", the **Archived records** meter against the 1,000,000 included, and **Add a Rule** offering `Arcbig people`. |
 | 3 | Choose `Arcbig people` and press **Add**. Set **Where Records Go** to **Off Platform** and press **Save**. | A message says no off-platform store is set up, and the rule is not saved. |
 | 4 | Set **Where Records Go** to **Big Object**, **How Often** to **Only when I run it**, and press **Save**. | The rule is listed with "Only when run". |
 | 5 | Press **Preview and Run**. | "4 Contacts match now", up to five sample names, and any related records deleted with them. **Run Now** stays disabled until **Number of records** holds `4`. |
@@ -382,7 +382,7 @@ Test contacts for the delete scripts: create three contacts with first names `De
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | Open **Data Manager** as the second user. | No **Archived Records** tile. |
-| 2 | As the admin, open **Org Optimizer**, **Storage and Limits**, and press **View Archived Records**. | Data Manager opens on the **Archived Records** panel, which says each archived record holds every field the archiving person could read. |
+| 2 | As the admin, open **Org Optimizer**, **Storage and Limits**, and press **View Archived Records**. | The **Archive and Backup** tab opens on **Archived Records**, which says each archived record holds every field the archiving person could read. |
 | 3 | Choose **Contact** and press **Show**. | Big1 to Big4 are listed newest first, with Original Id, Archived, Rule `Arcbig people` and Archived By. Setting **Archived From** and **Archived To** to yesterday and pressing **Show** lists nothing. |
 | 4 | Press **View** on Big1. | Its fields (First Name Big1, Last Name Arcbig, Reports To Id and the others) are listed. |
 | 5 | As the third user, open the panel and show Contact. | Rows show, but no tick boxes and no **Restore**. |
@@ -424,7 +424,7 @@ Test contacts for the delete scripts: create three contacts with first names `De
 | 1 | In **Archive Rules**, press **Preview and Run** on `Arcbak`, type `2` and press **Run Now**. | The message says the backup is saved first. Until it is saved, **Run Now** stays off for the rule. |
 | 2 | Open **Backup Sets** and look under **Recent Runs**. | A **Backup** run named `Arcbak` is Complete with 2 records; its log says the archive has started. Files holds a Contact file and a Task file for it. |
 | 3 | Back in **Archive Rules**, wait for the run to end. | The Archive run is Complete with 2 records moved; its log says they were backed up first. Both contacts are in **Archived Records**. |
-| 4 | In **BarnCRM Settings**, **Import**, tick **Skip backup before archive**, then press **Cancel** in the dialog. | The dialog **Archive Without a Backup?** says it is riskier. After Cancel the box is unticked and nothing is saved. |
+| 4 | In **BarnCRM Settings**, **Import**, tick **Skip backup before archive**, then press **Cancel** in the dialog. | The dialog **Turn This Setting On?** says archiving without a backup is riskier. After Cancel the box is unticked and nothing is saved. |
 | 5 | Tick it again, press **Turn On**, then save. | The box stays ticked; under it: "Turned on by" your name with today's date and time. **Recent Changes** lists the change with your name. |
 | 6 | Create `Arcbak Three`, then run `Arcbak` again. | No Backup run is added. The Archive run starts at once; its log says it started without a backup and who turned the setting on. |
 | 7 | Untick **Skip backup before archive** and save. | No dialog. The "Turned on by" line is gone; **Recent Changes** keeps both changes. |

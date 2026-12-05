@@ -1719,7 +1719,15 @@
     <visibility>Visible</visibility>
   </tabSettings>
   <tabSettings>
+    <tab>Advanced_Duplicates</tab>
+    <visibility>Visible</visibility>
+  </tabSettings>
+  <tabSettings>
     <tab>Affiliation__c</tab>
+    <visibility>Visible</visibility>
+  </tabSettings>
+  <tabSettings>
+    <tab>Archive_And_Backup</tab>
     <visibility>Visible</visibility>
   </tabSettings>
   <tabSettings>

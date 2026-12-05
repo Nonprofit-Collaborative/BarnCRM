@@ -33,6 +33,7 @@ import USE_SUGGESTION_ARIA from '@salesforce/label/c.Core_Settings_UseSuggestion
 import TAB_LABEL from '@salesforce/label/c.Core_Format_Pair';
 import SECTION from '@salesforce/label/c.Core_SetupChanges_ColSection';
 import SAVES_ON_ITS_OWN from '@salesforce/label/c.Core_Settings_SavesOnItsOwn';
+import CANCEL from '@salesforce/label/c.Core_CmdtManager_CancelButton';
 import { EnclosingTabId } from 'lightning/platformWorkspaceApi';
 import { labelTab } from 'c/workspaceTabs';
 import { groupRows, findBox } from './settingsGroups';
@@ -84,19 +85,21 @@ const PANEL_SETTINGS = {
 };
 
 /**
- * The dialog a checkbox asks before it is turned on, or null. Skip Backup Before Archive
- * is riskier, so turning it on is confirmed first; the server records who and when.
+ * The dialog a checkbox asks before it is turned on, or null. A riskier checkbox (its Setting
+ * Definition has a Turn On Confirmation) brings its dialog's words from the server, so turning
+ * it on is confirmed first; the server records who and when.
  */
-function confirmationFor(key) {
-  if (key !== 'Skip_Backup_Before_Archive__c') {
+function confirmationFor(setting) {
+  const dialog = setting && setting.turnOnConfirmation;
+  if (!dialog) {
     return null;
   }
   return {
     size: 'small',
-    label: helpText('Core', 'Core_ArchiveBackup_ConfirmTitle'),
-    message: helpText('Core', 'Core_ArchiveBackup_ConfirmMessage'),
-    confirmLabel: helpText('Core', 'Core_ArchiveBackup_ConfirmButton'),
-    cancelLabel: helpText('Core', 'Core_ArchiveRules_Cancel'),
+    label: dialog.title,
+    message: dialog.message,
+    confirmLabel: dialog.button,
+    cancelLabel: CANCEL,
     confirmVariant: 'destructive'
   };
 }
@@ -741,6 +744,17 @@ export default class SettingsConsole extends NavigationMixin(LightningElement) {
     }
   }
 
+  /** The setting row with this key, in any section. */
+  settingFor(key) {
+    for (const section of this.sections) {
+      const found = (section.settings || []).find((setting) => setting.key === key);
+      if (found) {
+        return found;
+      }
+    }
+    return undefined;
+  }
+
   async handleChange(event) {
     const target = event.target;
     const key = target.dataset.key;
@@ -748,7 +762,7 @@ export default class SettingsConsole extends NavigationMixin(LightningElement) {
     let value;
     if (kind === 'Checkbox') {
       value = target.checked;
-      const confirmation = value === true ? confirmationFor(key) : null;
+      const confirmation = value === true ? confirmationFor(this.settingFor(key)) : null;
       if (confirmation && (await BarnConfirmModal.open(confirmation)) !== true) {
         // Cancelled: the box goes back to off and nothing is saved.
         target.checked = false;

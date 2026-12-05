@@ -1,6 +1,6 @@
 /**
  * Finds the person erasure extensions dependent packages installed, each registered in its module's
- * catalog row (`ModuleExtensions`), and adds Core's own archive (`ArchiveErasureExtension`).
+ * catalog row (`ModuleExtensions`), the archive's among them.
  *
  * One rule differs from the other seams on purpose: an extension that is installed but cannot be
  * built, or does not implement the interface, refuses the erasure. Leaving it out would erase
@@ -9,7 +9,7 @@
 @NamespaceAccessible
 public with sharing class PersonErasureExtensions {
 	/**
-	 * Every installed extension, in catalog order, then the archive.
+	 * Every installed extension, in catalog order.
 	 * Throws `PersonErasure.ErasureException` when one is installed but unusable.
 	 */
 	@NamespaceAccessible
@@ -25,7 +25,6 @@ public with sharing class PersonErasureExtensions {
 		for (Object extension : byModule.values()) {
 			result.add((PersonErasureExtension) extension);
 		}
-		result.add(new ArchiveErasureExtension());
 		return result;
 	}
 }

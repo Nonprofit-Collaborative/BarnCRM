@@ -44,7 +44,7 @@
   </values>
   <values>
     <field>Extensions__c</field>
-    <value xsi:type="xsd:string">HealthCheckRun: HealthCheckRunner</value>
+    <value xsi:type="xsd:string">HealthCheckRun: HealthCheckRunner; NightlyStepProvider: AdminDataNightlyJobProvider; PersonErasureExtension: ArchiveErasureExtension; DuplicatePairSource: FuzzyPairing; ToolLinkProvider: AdminDataToolLinks</value>
   </values>
   <values>
     <field>Beta__c</field>

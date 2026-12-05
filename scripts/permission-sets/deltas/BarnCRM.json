@@ -147,6 +147,8 @@
         "Saved_Transform__c": {"allowCreate": "true", "allowDelete": "true", "allowEdit": "true", "allowRead": "true", "modifyAllRecords": "true", "viewAllRecords": "true"}
       },
       "tabSettings": {
+        "Advanced_Duplicates": {"visibility": "Visible"},
+        "Archive_And_Backup": {"visibility": "Visible"},
         "Automation": {"visibility": "Visible"},
         "Merge_Journal__c": {"visibility": "Visible"},
         "Record_Inspector": {"visibility": "Visible"}

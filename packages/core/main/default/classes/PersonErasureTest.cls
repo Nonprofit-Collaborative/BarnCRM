@@ -940,16 +940,15 @@ private class PersonErasureTest {
 	}
 
 	@IsTest
-	static void modulesComeInCatalogOrderThenTheArchive() {
+	static void modulesComeInCatalogOrder() {
 		System.runAs(eraser()) {
 			KeepsDepartment other = new KeepsDepartment();
 			ModuleExtensions.stubForTest(PersonErasureExtension.class, 'Example', other, true);
 
 			List<PersonErasureExtension> found = PersonErasureExtensions.installed();
 
-			Assert.areEqual(2, found.size(), 'The module and the archive: ' + found);
-			Assert.isTrue(found[0] === other, 'The module first');
-			Assert.isTrue(found[1] instanceof ArchiveErasureExtension, 'Then Core\'s archive');
+			Assert.areEqual(1, found.size(), 'The one stubbed module: ' + found);
+			Assert.isTrue(found[0] === other, 'The stubbed module');
 		}
 	}
 

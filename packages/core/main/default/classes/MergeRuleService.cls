@@ -13,8 +13,39 @@
  * Under every rule but Keep master a blank never wins over a value. A rule naming
  * `MailingAddress` or `OtherAddress` takes the whole address from one record, so a street never
  * lands with another record's city. The household and the owner are never changed by a rule.
+ *
+ * A rule may also name a field of another BarnCRM object (`Object__c.Field__c`) that records of
+ * it can be merged by (`offeredType`), and a merge's Run Log row is of kind `KIND_MERGE`.
  */
+@NamespaceAccessible
 public with sharing class MergeRuleService {
+	/**
+	 * A merge is a Run Log (`Merge_Journal__c`) row of this kind; the other kinds belong to
+	 * other tools and jobs, so every merge query reads this kind only.
+	 */
+	@NamespaceAccessible
+	public static final String KIND_MERGE = 'Merge';
+
+	/** BarnCRM's own logs, journals and configuration, never offered to merge (by name, no prefix). */
+	private static final Set<String> NOT_OFFERED = new Set<String>{
+		'automation_setting__c',
+		'automation_snapshot__c',
+		'duplicate_dismissal__c',
+		'duplicate_reason__c',
+		'erasure__c',
+		'error_log__c',
+		'field_history__c',
+		'field_utilization_snapshot__c',
+		'household_adoption__c',
+		'household_member__c',
+		'import_batch__c',
+		'import_journal__c',
+		'import_row__c',
+		'merge_journal__c',
+		'nightly_job__c',
+		'setting_change__c'
+	};
+
 	public static final String KEEP_MASTER = 'Keep master';
 	public static final String NOT_BLANK = 'Not blank';
 	public static final String MOST_RECENT = 'Most recent';
@@ -252,7 +283,7 @@ public with sharing class MergeRuleService {
 		}
 		Schema.SObjectType type = Contact.SObjectType;
 		if (name.contains('.')) {
-			type = GenericMergeService.offeredType(name.substringBefore('.'));
+			type = offeredType(name.substringBefore('.'));
 			name = name.substringAfter('.');
 		}
 		Schema.SObjectField token = NamespaceUtil.field(type, name);
@@ -265,5 +296,34 @@ public with sharing class MergeRuleService {
 				)
 			);
 		}
+	}
+
+	// ------------------------------------------------------------------ objects offered
+
+	/** The object of that name when this person may merge its records, else null. */
+	@NamespaceAccessible
+	public static Schema.SObjectType offeredType(String objectName) {
+		Schema.SObjectType type = NamespaceUtil.objectType(objectName);
+		return type != null && isOffered(type.getDescribe(SObjectDescribeOptions.DEFERRED)) ? type : null;
+	}
+
+	/**
+	 * Whether records of this object may be merged by this person: a BarnCRM custom object that
+	 * is not a setting or one of BarnCRM's own logs, journals and configuration, which the person
+	 * may read, edit, delete and undelete. Describe only.
+	 */
+	@NamespaceAccessible
+	public static Boolean isOffered(Schema.DescribeSObjectResult described) {
+		String name = described.getName();
+		String prefix = NamespaceUtil.prefix();
+		return described.isCustom() &&
+			!described.isCustomSetting() &&
+			name.endsWithIgnoreCase('__c') &&
+			(prefix == '' || name.startsWithIgnoreCase(prefix)) &&
+			!NOT_OFFERED.contains(bare(name).toLowerCase()) &&
+			described.isAccessible() &&
+			described.isUpdateable() &&
+			described.isDeletable() &&
+			described.isUndeletable();
 	}
 }

@@ -157,7 +157,7 @@ public without sharing class RecordRetentionBatch implements Database.Batchable<
 			// Merge rows only: the Run Log's other kinds (receipt and acknowledgment runs
 			// included) are kept until deleted.
 			return 'SELECT Id FROM Merge_Journal__c WHERE Kind__c = \'' +
-				AutoMergeService.KIND_MERGE +
+				MergeRuleService.KIND_MERGE +
 				'\' AND CreatedDate < :cutoff ORDER BY CreatedDate';
 		} else if (pass == IMPORT_JOURNAL) {
 			return 'SELECT Id FROM Import_Journal__c WHERE ' + batchDone;

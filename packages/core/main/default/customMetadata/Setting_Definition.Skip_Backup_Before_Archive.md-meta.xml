@@ -42,4 +42,8 @@
     <field>Default_Value__c</field>
     <value xsi:type="xsd:string">false</value>
   </values>
+  <values>
+    <field>Turn_On_Confirmation__c</field>
+    <value xsi:type="xsd:string">Archiving without a backup is riskier. If a run goes wrong, the archived records cannot be recovered from a backup, because none was made. BarnCRM records that you turned this on, and when, and shows it under the setting.</value>
+  </values>
 </CustomMetadata>

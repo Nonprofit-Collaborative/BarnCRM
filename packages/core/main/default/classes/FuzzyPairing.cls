@@ -11,9 +11,11 @@
  * proposed only when their names are the same once normalized. Two people whose birthdates are
  * both filled in and differ are never paired.
  *
- * Everything is read in user mode, and only the fields this person can read are used.
+ * Everything is read in user mode, and only the fields this person can read are used. The scan
+ * finds it as a `DuplicatePairSource` registered in the module catalog.
  */
-public with sharing class FuzzyPairing {
+@NamespaceAccessible
+public with sharing class FuzzyPairing implements DuplicatePairSource {
 	@TestVisible
 	private static final Integer DEFAULT_THRESHOLD = 90;
 	private static final Integer MIN_THRESHOLD = 80;
@@ -32,6 +34,11 @@ public with sharing class FuzzyPairing {
 		'MailingPostalCode'
 	};
 
+	@NamespaceAccessible
+	public FuzzyPairing() {
+		return;
+	}
+
 	/** The Fuzzy Name Match setting in percent: blank reads as 90, out of range as the end. */
 	public static Integer thresholdPercent() {
 		Decimal configured = SettingsService.coreNumber('Fuzzy_Match_Threshold__c');
@@ -46,7 +53,7 @@ public with sharing class FuzzyPairing {
 	 * pair carries a reason and no rule; DuplicateService.pairsToRecord folds repeats. A read
 	 * that fails is logged and counted as the scan counts a failed source.
 	 */
-	public static List<DuplicateService.Pair> pairsFor(List<Id> recordIds) {
+	public List<DuplicateService.Pair> pairsFor(List<Id> recordIds) {
 		List<DuplicateService.Pair> result = new List<DuplicateService.Pair>();
 		if (recordIds == null || recordIds.isEmpty() || recordIds[0].getSObjectType() != Contact.SObjectType) {
 			return result;

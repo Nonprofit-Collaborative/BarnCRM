@@ -1305,6 +1305,34 @@ public with sharing class SettingsService {
 	}
 
 	/**
+	 * Who turned a checkbox setting on and when, as a sentence from its newest Setting Change:
+	 * the note a riskier checkbox (one with a Turn On Confirmation) shows while it is on, and a
+	 * run log quotes. When the newest change is not a turn on with a time, the note says it was
+	 * turned on outside BarnCRM Settings. Read in system mode: the note names the administrator
+	 * to whoever reads it, including a run log written for someone else.
+	 */
+	@NamespaceAccessible
+	public static String turnedOnNote(String settingsObject, String key) {
+		String settingName = settingsObject + '.' + key;
+		List<Setting_Change__c> changes = [
+			SELECT New_Value__c, Changed_By__r.Name, Changed_At__c
+			FROM Setting_Change__c
+			WHERE Setting_Name__c = :settingName
+			WITH SYSTEM_MODE
+			ORDER BY Changed_At__c DESC, CreatedDate DESC
+			LIMIT 1
+		];
+		if (changes.isEmpty() || changes[0].New_Value__c != 'true' || changes[0].Changed_At__c == null) {
+			return BarnHelp.text('Core', 'Core_Settings_TurnedOnUnknown');
+		}
+		return BarnHelp.text(
+			'Core',
+			'Core_Settings_TurnedOnBy',
+			new List<Object>{ changes[0].Changed_By__r?.Name, changes[0].Changed_At__c.format() }
+		);
+	}
+
+	/**
 	 * Writes one audit row. Callers write a row only when a value actually changed.
 	 */
 	@NamespaceAccessible

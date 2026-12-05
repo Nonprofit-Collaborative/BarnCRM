@@ -132,7 +132,7 @@ describe('c-optimizer-storage', () => {
     });
   });
 
-  it('offers View Archived Records only with the big object grant, opening Data Manager', async () => {
+  it('offers View Archived Records only with the big object grant, opening Archive and Backup', async () => {
     getStorage.mockResolvedValue(STORAGE);
     const element = await render();
     panelStateKey.emit('ns__panel');
@@ -146,7 +146,7 @@ describe('c-optimizer-storage', () => {
     await flush();
     expect(mockNavigate).toHaveBeenCalledWith({
       type: 'standard__navItemPage',
-      attributes: { apiName: 'Data_Manager' },
+      attributes: { apiName: 'Archive_And_Backup' },
       state: { ns__panel: 'archived' }
     });
   });

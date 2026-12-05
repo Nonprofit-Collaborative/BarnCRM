@@ -76,10 +76,10 @@ jest.mock('@salesforce/apex/BulkDeleteController.getPage', () => ({ default: jes
 jest.mock('@salesforce/apex/BulkDeleteController.undo', () => ({ default: jest.fn() }), {
   virtual: true
 });
-jest.mock('@salesforce/apex/BackupSetController.getRuns', () => ({ default: jest.fn() }), {
+jest.mock('@salesforce/apex/DataManagerController.getBackupRuns', () => ({ default: jest.fn() }), {
   virtual: true
 });
-import getBackupRuns from '@salesforce/apex/BackupSetController.getRuns';
+import getBackupRuns from '@salesforce/apex/DataManagerController.getBackupRuns';
 jest.mock('@salesforce/apex/FilesImportController.getJobs', () => ({ default: jest.fn() }), {
   virtual: true
 });
@@ -215,7 +215,7 @@ describe('c-data-job-history', () => {
       {
         id: 'a0B000000000009',
         name: 'IB-000009',
-        setName: 'Volunteers',
+        detail: 'Volunteers',
         status: 'Complete',
         running: false,
         rows: 30,

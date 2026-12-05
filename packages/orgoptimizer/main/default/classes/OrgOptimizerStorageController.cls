@@ -113,7 +113,7 @@ public with sharing class OrgOptimizerStorageController {
 		return NamespaceUtil.stateKey('tool');
 	}
 
-	/** The page state key that opens one of Data Manager's panels. */
+	/** The page state key that opens one of the Archive and Backup tab's panels. */
 	@AuraEnabled(cacheable=true)
 	public static String panelStateKey() {
 		return NamespaceUtil.stateKey('panel');

@@ -17,6 +17,28 @@ public with sharing class DataJobs {
 	/** The fewest records a chunk may hold. */
 	public static final Integer MIN_CHUNK = 10;
 	private static final String CHUNK_SETTING = 'Bulk_Chunk_Size__c';
+	/** The Operation of a backup run's job: a saved query's records written to Files, nothing changed. */
+	@NamespaceAccessible
+	public static final String OPERATION_BACKUP = 'Backup';
+
+	/** One job as a history list shows a run that has nothing to undo. */
+	public class Run {
+		@AuraEnabled
+		public String id;
+		@AuraEnabled
+		public String name;
+		/** What the run was of, from its definition's `name` (a Backup Set's name); null when unnamed. */
+		@AuraEnabled
+		public String detail;
+		@AuraEnabled
+		public String status;
+		@AuraEnabled
+		public Boolean running;
+		@AuraEnabled
+		public Datetime startedAt;
+		@AuraEnabled
+		public Integer rows;
+	}
 
 	/** A record the platform refused, and why. */
 	public class Failure {
@@ -69,6 +91,39 @@ public with sharing class DataJobs {
 			},
 			AccessLevel.USER_MODE
 		);
+	}
+
+	/**
+	 * The person's own jobs of one operation, newest first, as runs: for a history list that
+	 * shows every kind of data job without knowing the tool that started it.
+	 */
+	public static List<Run> runs(String operation, Integer howMany) {
+		List<Run> result = new List<Run>();
+		for (
+			Import_Batch__c job : read(
+				'Id, Name, Status__c, Started_At__c, Row_Count__c, Operation_JSON__c',
+				operation,
+				null,
+				howMany,
+				false
+			)
+		) {
+			Run view = new Run();
+			view.id = job.Id;
+			view.name = job.Name;
+			view.status = job.Status__c;
+			view.running = ImportBatchService.STATUS_COMMITTING.equals(job.Status__c);
+			view.startedAt = job.Started_At__c;
+			view.rows = intOf(job.Row_Count__c);
+			try {
+				Object named = ((Map<String, Object>) JSON.deserializeUntyped(job.Operation_JSON__c)).get('name');
+				view.detail = named instanceof String ? (String) named : null;
+			} catch (Exception notJson) {
+				view.detail = null;
+			}
+			result.add(view);
+		}
+		return result;
 	}
 
 	/** One job the person may see, or null: theirs, or anyone's for someone allowed. */

@@ -1,13 +1,16 @@
 /**
- * The Data Manager tab's import mappings card (admin guide data-manager.md).
+ * The Data Manager tab's import mappings card (admin guide data-manager.md), the tools modules
+ * add to it (`ToolLinkProvider`), and the backup runs its job history lists.
  *
- * The rest of the page needs no Apex of its own: its tool cards are gated by custom permission
- * imports in the browser, and its job history reads the import, bulk update and bulk delete
- * controllers directly. The mappings are read in user mode, and only for a holder of Manage
- * BarnCRM Settings, the permission the Import tab itself requires.
+ * Core's own tool cards are gated by custom permission imports in the browser, and its job
+ * history reads the import, bulk update and bulk delete controllers directly. The mappings are
+ * read in user mode, and only for a holder of Manage BarnCRM Settings, the permission the Import
+ * tab itself requires.
  */
 public with sharing class DataManagerController {
 	private static final String PERMISSION = 'Manage_BarnCRM_Settings';
+	/** Backup runs the job history lists, as many as Backup Sets shows. */
+	private static final Integer BACKUP_RUNS_SHOWN = 20;
 
 	@TestVisible
 	private static Boolean permissionOverride;
@@ -88,6 +91,38 @@ public with sharing class DataManagerController {
 	@AuraEnabled(cacheable=true)
 	public static String panelStateKey() {
 		return NamespaceUtil.stateKey('panel');
+	}
+
+	/**
+	 * The tools installed modules add to Data Manager for this person (`ToolLinkProvider`), each a
+	 * tile that opens the tab the tool lives on.
+	 */
+	@AuraEnabled
+	public static List<ToolLink> getToolLinks() {
+		try {
+			return ToolLink.forPage(ToolLink.DATA_MANAGER);
+		} catch (Exception caught) {
+			throw UserErrors.wrap(caught, 'DataManagerController.getToolLinks', true);
+		}
+	}
+
+	/**
+	 * The person's own backup runs, newest first, for the job history; null for someone who may
+	 * not run backups (Manage BarnCRM Settings with Find and Export Records).
+	 */
+	@AuraEnabled
+	public static List<DataJobs.Run> getBackupRuns() {
+		try {
+			if (
+				!FeatureManagement.checkPermission(PERMISSION) ||
+				!FeatureManagement.checkPermission('Find_And_Export_Records')
+			) {
+				return null;
+			}
+			return DataJobs.runs(DataJobs.OPERATION_BACKUP, BACKUP_RUNS_SHOWN);
+		} catch (Exception caught) {
+			throw UserErrors.wrap(caught, 'DataManagerController.getBackupRuns', true);
+		}
 	}
 
 	/** Whether the Org Optimizer module is installed, so its card shows only when it opens. */

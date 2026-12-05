@@ -87,7 +87,8 @@ public with sharing class ArchiveBackupGate {
 			EncodingUtil.convertToHex(Crypto.generateAesKey(128)).left(6),
 			run.confirmedCount,
 			job.Id,
-			ArchiveRecordJson.childKinds(objectType.getDescribe(SObjectDescribeOptions.DEFERRED))
+			ArchiveRecordJson.childKinds(objectType.getDescribe(SObjectDescribeOptions.DEFERRED)),
+			BackupSetExportFinish.class
 		);
 		if (System.isBatch() || System.isFuture()) {
 			// The nightly step runs rules in a batch's execute, which may not start a batch.
@@ -227,30 +228,11 @@ public with sharing class ArchiveBackupGate {
 
 	/**
 	 * Who turned Skip Backup Before Archive on and when, as a sentence, from the newest Setting
-	 * Change for it; null while it is off. Read in system mode: the archiving person's run log
-	 * names the administrator who turned it on.
+	 * Change for it (`SettingsService.turnedOnNote`); null while it is off. The archiving person's
+	 * run log names the administrator who turned it on.
 	 */
 	public static String turnedOnNote() {
-		if (!skipBackup()) {
-			return null;
-		}
-		String settingName = SettingsService.CORE_SETTINGS_OBJECT + '.' + SKIP_KEY;
-		List<Setting_Change__c> changes = [
-			SELECT New_Value__c, Changed_By__r.Name, Changed_At__c
-			FROM Setting_Change__c
-			WHERE Setting_Name__c = :settingName
-			WITH SYSTEM_MODE
-			ORDER BY Changed_At__c DESC, CreatedDate DESC
-			LIMIT 1
-		];
-		if (changes.isEmpty() || changes[0].New_Value__c != 'true' || changes[0].Changed_At__c == null) {
-			return BarnHelp.text('Core', 'Core_ArchiveBackup_TurnedOnUnknown');
-		}
-		return BarnHelp.text(
-			'Core',
-			'Core_ArchiveBackup_TurnedOnBy',
-			new List<Object>{ changes[0].Changed_By__r?.Name, changes[0].Changed_At__c.format() }
-		);
+		return skipBackup() ? SettingsService.turnedOnNote(SettingsService.CORE_SETTINGS_OBJECT, SKIP_KEY) : null;
 	}
 
 	/** Adds a line to a data job's run log. */

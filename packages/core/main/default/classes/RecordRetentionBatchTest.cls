@@ -52,9 +52,9 @@ private class RecordRetentionBatchTest {
 	@IsTest
 	static void mergeJournalPastItsDaysIsDeleted() {
 		System.runAs(TestUsers.admin()) {
-			Merge_Journal__c old = new Merge_Journal__c(Kind__c = AutoMergeService.KIND_MERGE, Merged_Name__c = 'Old');
+			Merge_Journal__c old = new Merge_Journal__c(Kind__c = MergeRuleService.KIND_MERGE, Merged_Name__c = 'Old');
 			Merge_Journal__c recent = new Merge_Journal__c(
-				Kind__c = AutoMergeService.KIND_MERGE,
+				Kind__c = MergeRuleService.KIND_MERGE,
 				Merged_Name__c = 'Recent'
 			);
 			// An old row of another admin tool shares the object and is kept until deleted.

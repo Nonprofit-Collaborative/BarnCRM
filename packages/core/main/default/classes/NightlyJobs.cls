@@ -119,9 +119,7 @@ public with sharing class NightlyJobs {
 			SeasonalAddressScheduler.step(),
 			RecordRetentionBatch.step(),
 			EmptyHouseholdTidyScheduler.step(),
-			BackupSetSchedule.step(),
 			EngagementScoreJob.step(),
-			ArchiveRulesStep.step(),
 			ErrorDigestScheduler.step()
 		};
 	}

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+  <fullName>Turn_On_Confirmation__c</fullName>
+  <description>
+    For a riskier Checkbox setting: what the dialog that confirms turning it on says. While it is
+    set, turning the setting on asks first, and while the setting is on BarnCRM Settings shows
+    who turned it on and when. Blank for every other setting.
+  </description>
+  <externalId>false</externalId>
+  <fieldManageability>DeveloperControlled</fieldManageability>
+  <label>Turn On Confirmation</label>
+  <length>255</length>
+  <required>false</required>
+  <type>Text</type>
+  <unique>false</unique>
+</CustomField>

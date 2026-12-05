@@ -1,0 +1,36 @@
+<template>
+    <template lwc:if={helpReady}>
+  <c-barn-page-shell title={labels.title} purpose={labels.intro} data-id="shell">
+    <div>
+      <template lwc:if={hasAnyArea}>
+        <lightning-tabset active-tab-value={activeArea}>
+          <template lwc:if={canSeeBackup}>
+            <lightning-tab label={labels.backup} value="backup" onactive={handleActive} data-id="tab-backup">
+              <template lwc:if={backupOpened}>
+                <c-backup-sets></c-backup-sets>
+              </template>
+            </lightning-tab>
+          </template>
+          <template lwc:if={canSeeArchive}>
+            <lightning-tab label={labels.archive} value="archive" onactive={handleActive} data-id="tab-archive">
+              <template lwc:if={archiveOpened}>
+                <c-archive-rules></c-archive-rules>
+              </template>
+            </lightning-tab>
+          </template>
+          <template lwc:if={canSeeArchived}>
+            <lightning-tab label={labels.archived} value="archived" onactive={handleActive} data-id="tab-archived">
+              <template lwc:if={archivedOpened}>
+                <c-archived-records></c-archived-records>
+              </template>
+            </lightning-tab>
+          </template>
+        </lightning-tabset>
+      </template>
+      <template lwc:elseif={showNoAccess}>
+        <p class="slds-var-p-bottom_medium" data-id="no-access" role="status">{labels.noAccess}</p>
+      </template>
+    </div>
+  </c-barn-page-shell>
+    </template>
+</template>

@@ -4,9 +4,12 @@
  * `ArchiveErasureJob` and reports the rows as counted, not listed. The job does nothing unless
  * the Erasure record exists once it runs, so a preview, which is rolled back, deletes nothing.
  *
- * `PersonErasureExtensions` asks it after the modules' extensions. It is Core's own, so it needs only `public`.
+ * Registered in the module catalog (`PersonErasureExtension: ArchiveErasureExtension`), so
+ * `PersonErasureExtensions` asks it in catalog order, as every module's extension.
  */
+@NamespaceAccessible
 public with sharing class ArchiveErasureExtension implements PersonErasureExtension {
+	@NamespaceAccessible
 	public ArchiveErasureExtension() {
 		return;
 	}

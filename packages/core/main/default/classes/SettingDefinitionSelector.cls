@@ -46,7 +46,8 @@ public with sharing class SettingDefinitionSelector {
 				Required_Permission__c,
 				Sort_Order__c,
 				Min_Value__c,
-				Max_Value__c
+				Max_Value__c,
+				Turn_On_Confirmation__c
 			FROM Setting_Definition__mdt
 			WITH SYSTEM_MODE
 			ORDER BY Section__c, Sort_Order__c, MasterLabel
