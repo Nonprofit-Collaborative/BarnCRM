@@ -2,7 +2,7 @@
 
 Optional module, both editions, depending on Core only.
 Members (people, households, organizations) with one `Membership_Term__c` per term at a
-`Membership_Level__c`, benefits per level (`Membership_Benefit__c`), renewals by hand, from Fundraising
+`Membership_Level__c`, renewals by hand, from Fundraising
 gifts and recurring gifts (read by name when Fundraising is installed) and from online payments
 through BarnCRM Payments (`PaymentsApi`, found by name), lapse handling and optional renewal
 reminders in one nightly step, a member directory portal template

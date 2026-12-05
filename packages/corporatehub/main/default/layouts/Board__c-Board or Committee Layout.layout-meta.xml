@@ -17,10 +17,6 @@
       </layoutItems>
       <layoutItems>
         <behavior>Edit</behavior>
-        <field>Needed_Skills__c</field>
-      </layoutItems>
-      <layoutItems>
-        <behavior>Edit</behavior>
         <field>Parent_Board__c</field>
       </layoutItems>
       <layoutItems>

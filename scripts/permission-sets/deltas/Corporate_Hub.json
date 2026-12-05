@@ -27,8 +27,6 @@
       },
       "objectPermissions": {
         "Agreement__c": {"allowDelete": "true", "modifyAllRecords": "true", "viewAllRecords": "true"},
-        "Assessment_Answer__c": {"allowDelete": "true"},
-        "Board_Assessment__c": {"allowDelete": "true"},
         "Board_Meeting__c": {"allowDelete": "true", "modifyAllRecords": "true", "viewAllRecords": "true"},
         "Board_Member__c": {"allowDelete": "true"},
         "Board_Motion__c": {"allowDelete": "true"},

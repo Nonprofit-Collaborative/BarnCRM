@@ -71,25 +71,6 @@ export const MINUTES_SUBMITTED = 'Submitted for Approval';
 export const MINUTES_APPROVED = 'Approved';
 export const VOTING_OPEN = 'Voting Open';
 
-/**
- * The skills matrix: how many current seats hold each skill the board wants or any seat
- * holds, wanted skills first, and the wanted skills nobody holds.
- *
- * @param {string[]} needed the board's Skills Wanted
- * @param {{values: string[]}[]} seats current seats, each with its skills in `values`
- */
-export function skillGaps(needed, seats) {
-  const counts = new Map();
-  (needed || []).forEach((skill) => counts.set(skill, 0));
-  (seats || []).forEach((seat) => {
-    (seat.values || []).forEach((skill) => counts.set(skill, (counts.get(skill) || 0) + 1));
-  });
-  return {
-    counts: [...counts.entries()].map(([skill, count]) => ({ skill, count })),
-    gaps: (needed || []).filter((skill) => counts.get(skill) === 0)
-  };
-}
-
 /** Seats whose term ends within `days` of today, overdue included. */
 export function expiringSeats(seats, today, days) {
   return (seats || []).filter((seat) => {

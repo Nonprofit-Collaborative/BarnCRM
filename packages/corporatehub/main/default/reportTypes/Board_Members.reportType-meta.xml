@@ -58,11 +58,6 @@
       <field>At_Term_Limit__c</field>
       <table>Board_Member__c</table>
     </columns>
-    <columns>
-      <checkedByDefault>false</checkedByDefault>
-      <field>Skills__c</field>
-      <table>Board_Member__c</table>
-    </columns>
     <masterLabel>Board Member</masterLabel>
   </sections>
 </ReportType>

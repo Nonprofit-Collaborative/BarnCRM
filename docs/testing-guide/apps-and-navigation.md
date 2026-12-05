@@ -48,7 +48,7 @@ takes the apps in a queued job: wait a minute and reload before checking the App
 | 3 | Open **BarnCRM Console**. | After **Data Manager**: **Scholarships Home**, **Award Programs**, **Award Applications**, **Awards** (they are in **BarnCRM Grants** too), then **Forms**, **Form Submissions**. No **Gifts** or **Memberships** tab: those are in their own apps. |
 | 4 | Open **BarnCRM Console**, **Contacts**, a contact with gifts, then a gift from its related list. | The gift opens on the same record page as in **BarnCRM Fundraising**. |
 | 5 | From the App Launcher, search for "BarnCRM Rollup Builder". | No such app is listed; the **Rollup Builder** tab is. |
-| 6 | Open **BarnCRM Console**, **Home**, **Setup Checklist**, **Modules**. | Under **BarnCRM Memberships**: "Add to the module's app if they are not there, or to BarnCRM Console for a module with no app: Memberships Home, Memberships, Member Certifications" and "Add to BarnCRM Admin Console: Membership Levels, Certifications", then the App Manager steps. A module not installed lists no pages. |
+| 6 | Open **BarnCRM Console**, **Home**, **Setup Checklist**, **Modules**. | Under **BarnCRM Memberships**: "Add to the module's app if they are not there, or to BarnCRM Console for a module with no app: Memberships Home, Memberships" and "Add to BarnCRM Admin Console: Membership Levels", then the App Manager steps. A module not installed lists no pages. |
 | 7 | On the **BarnCRM Console** home page, look at **Modules**. | **BarnCRM Fundraising** has an **Open the App** link that opens **BarnCRM Fundraising**; Memberships and Corporate Hub open **BarnCRM Members and Partners**; Scholarships and Outbound Grants opens **BarnCRM Grants**; Forms, Portal Builder and **BarnCRM Rollup Builder** have none. |
 | 8 | As staff, open **BarnCRM Console**. | A module page shows only if the staff user's access allows it; no admin page is listed. |
 
@@ -218,9 +218,9 @@ a Platform-only scratch org).
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | As admin, open **BarnCRM Members and Partners** and its navigation menu. | It opens on **Memberships Home**. Tabs: **Memberships Home**, **Memberships**, **Member Certifications**, **Membership Levels**, **Certifications**, then the Corporate Hub pages of T-APP-11, **Reports**, **Dashboards** (last). No **Error Log** tab. |
+| 1 | As admin, open **BarnCRM Members and Partners** and its navigation menu. | It opens on **Memberships Home**. Tabs: **Memberships Home**, **Memberships**, **Membership Levels**, then the Corporate Hub pages of T-APP-11, **Reports**, **Dashboards** (last). No **Error Log** tab. |
 | 2 | Open a membership. | It opens as a workspace tab on the membership record page. |
-| 3 | Open **BarnCRM Admin Console**. | **Membership Levels** and **Certifications** are there too, before **Error Log**. |
+| 3 | Open **BarnCRM Admin Console**. | **Membership Levels** is there too, before **Error Log**. |
 | 4 | Open **BarnCRM Fundraising**, **BarnCRM Grants**, **BarnCRM Programs** and **BarnCRM Volunteers**. | None lists a Memberships or Corporate Hub page. |
 | 5 | On BarnCRM Home, find Memberships under **Modules**. | Its **Open the App** link opens **BarnCRM Members and Partners**. |
 | 6 | As staff, open the App Launcher and type `Members`. | **BarnCRM Members and Partners** is listed. |

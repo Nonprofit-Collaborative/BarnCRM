@@ -17,7 +17,7 @@
     <type>Flexipage</type>
   </actionOverrides>
   <deploymentStatus>Deployed</deploymentStatus>
-  <description>One meeting of a board: agenda, packet, attendance, quorum, minutes and an availability poll; packets are Salesforce Files on it.</description>
+  <description>One meeting of a board: agenda, packet, attendance, quorum and minutes; packets are Salesforce Files on it.</description>
   <enableActivities>false</enableActivities>
   <enableBulkApi>true</enableBulkApi>
   <enableFeeds>false</enableFeeds>

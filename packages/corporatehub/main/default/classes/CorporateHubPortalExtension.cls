@@ -1,5 +1,5 @@
 /**
- * The board portal's actions: mark the packet read and approve the
+ * The board portal's actions: approve the
  * minutes on the person's own attendee row, vote on their own vote row, and acknowledge their own
  * policy or disclosure request. Core finds this class by name
  * (the module catalog's `Extensions__c`); Portal Builder has already checked that the
@@ -14,7 +14,6 @@
  */
 @NamespaceAccessible
 public without sharing class CorporateHubPortalExtension implements PortalActionExtension {
-	public static final String PACKET = 'CorporateHub.MarkPacketRead';
 	public static final String MINUTES = 'CorporateHub.ApproveMinutes';
 	public static final String ACKNOWLEDGE = 'CorporateHub.Acknowledge';
 	/** The three vote actions and the vote each records. */
@@ -30,7 +29,7 @@ public without sharing class CorporateHubPortalExtension implements PortalAction
 	}
 
 	public Set<String> actionNames() {
-		Set<String> names = new Set<String>{ PACKET, MINUTES, ACKNOWLEDGE };
+		Set<String> names = new Set<String>{ MINUTES, ACKNOWLEDGE };
 		names.addAll(VOTES.keySet());
 		return names;
 	}
@@ -39,8 +38,8 @@ public without sharing class CorporateHubPortalExtension implements PortalAction
 		if (personId == null || recordId == null) {
 			throw new System.IllegalArgumentException('A person and a record are needed');
 		}
-		if (actionName == PACKET || actionName == MINUTES) {
-			return attendee(actionName, personId, recordId);
+		if (actionName == MINUTES) {
+			return approveMinutes(personId, recordId);
 		}
 		if (VOTES.containsKey(actionName)) {
 			return vote(VOTES.get(actionName), personId, recordId);
@@ -51,7 +50,7 @@ public without sharing class CorporateHubPortalExtension implements PortalAction
 		throw new System.IllegalArgumentException('Unknown action ' + actionName);
 	}
 
-	private static String attendee(String actionName, Id personId, Id attendeeId) {
+	private static String approveMinutes(Id personId, Id attendeeId) {
 		List<Meeting_Attendee__c> rows = [
 			SELECT Id, Meeting__r.Minutes_Status__c
 			FROM Meeting_Attendee__c
@@ -62,11 +61,6 @@ public without sharing class CorporateHubPortalExtension implements PortalAction
 			throw new System.QueryException('The meeting is not this person\'s');
 		}
 		Meeting_Attendee__c row = rows[0];
-		if (actionName == PACKET) {
-			row.Packet_Read_On__c = System.now();
-			update as system row;
-			return BarnHelp.text('CorporateHub', 'CorporateHub_Portal_PacketRead');
-		}
 		if (row.Meeting__r.Minutes_Status__c != HubBoard.MINUTES_SUBMITTED) {
 			return BarnHelp.text('CorporateHub', 'CorporateHub_Portal_MinutesClosed');
 		}

@@ -145,9 +145,7 @@ public with sharing class ModuleManagerService {
 		'Connector' => new List<String>{ 'Connector_Recipe__c', 'Connector_Run__c', 'Connector_Connection__c' },
 		'CorporateHub' => new List<String>{
 			'Agreement__c',
-			'Assessment_Answer__c',
 			'Board__c',
-			'Board_Assessment__c',
 			'Board_Meeting__c',
 			'Board_Member__c',
 			'Board_Motion__c',
@@ -172,14 +170,7 @@ public with sharing class ModuleManagerService {
 			'Award_Program__c',
 			'Award_Requirement__c'
 		},
-		'Memberships' => new List<String>{
-			'Certification__c',
-			'Continuing_Credit__c',
-			'Member_Certification__c',
-			'Membership_Benefit__c',
-			'Membership_Level__c',
-			'Membership_Term__c'
-		},
+		'Memberships' => new List<String>{ 'Membership_Level__c', 'Membership_Term__c' },
 		'Projects' => new List<String>{
 			'Project__c',
 			'Project_Assignment__c',

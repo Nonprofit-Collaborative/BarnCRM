@@ -7,8 +7,6 @@ import setAttendance from '@salesforce/apex/HubBoardController.setAttendance';
 import setMinutesStatus from '@salesforce/apex/HubBoardController.setMinutesStatus';
 import openVoting from '@salesforce/apex/HubBoardController.openVoting';
 import closeVoting from '@salesforce/apex/HubBoardController.closeVoting';
-import sendPoll from '@salesforce/apex/HubBoardController.sendPoll';
-import chooseTime from '@salesforce/apex/HubBoardController.chooseTime';
 import { messageFrom } from 'c/findCsv';
 import { withoutNamespace } from 'c/barnFormat';
 import { helpText, isHelpLoaded, loadHelp } from 'c/barnHelpText';
@@ -18,10 +16,9 @@ const HELP_PACKAGES = ['CorporateHub'];
 
 /**
  * The Board Meeting panel: Invite Board and attendance with the
- * quorum, the minutes' approval step with the members' portal approvals and packet reads, the
- * open action items carried from earlier meetings, the motions with Open Voting and Close Voting,
- * and the availability poll with Send Poll and Choose Time. The packet itself is Files on the
- * meeting and its Packet Link field.
+ * quorum, the minutes' approval step with the members' portal approvals, the
+ * open action items carried from earlier meetings and the motions with Open Voting and Close
+ * Voting. The packet itself is Files on the meeting and its Packet Link field.
  */
 export default class HubMeetingPanel extends LightningElement {
   @api recordId;
@@ -67,7 +64,6 @@ export default class HubMeetingPanel extends LightningElement {
       portal: helpText(
         'CorporateHub',
         'CorporateHub_Meeting_PortalCounts',
-        m.Packet_Reads__c || 0,
         m.Approvals_Count__c || 0
       ),
       minutes: helpText('CorporateHub', 'CorporateHub_Meeting_Minutes', m.Minutes_Status__c || ''),
@@ -78,10 +74,7 @@ export default class HubMeetingPanel extends LightningElement {
       motions: helpText('CorporateHub', 'CorporateHub_Meeting_Motions'),
       openVoting: helpText('CorporateHub', 'CorporateHub_Meeting_OpenVoting'),
       closeVoting: helpText('CorporateHub', 'CorporateHub_Meeting_CloseVoting'),
-      noQuorum: helpText('CorporateHub', 'CorporateHub_Board_NoQuorumNote'),
-      poll: helpText('CorporateHub', 'CorporateHub_Meeting_Poll'),
-      sendPoll: helpText('CorporateHub', 'CorporateHub_Meeting_SendPoll'),
-      choose: helpText('CorporateHub', 'CorporateHub_Meeting_Choose')
+      noQuorum: helpText('CorporateHub', 'CorporateHub_Board_NoQuorumNote')
     };
   }
 
@@ -105,16 +98,9 @@ export default class HubMeetingPanel extends LightningElement {
   get attendees() {
     return ((this.view && this.view.attendees) || []).map((row) => ({
       ...row,
-      portalNote: [
-        row.values.includes('packet')
-          ? helpText('CorporateHub', 'CorporateHub_Meeting_ReadPacket')
-          : '',
-        row.values.includes('minutes')
-          ? helpText('CorporateHub', 'CorporateHub_Meeting_Approved')
-          : ''
-      ]
-        .filter(Boolean)
-        .join(', ')
+      portalNote: row.values.includes('minutes')
+        ? helpText('CorporateHub', 'CorporateHub_Meeting_Approved')
+        : ''
     }));
   }
 
@@ -153,21 +139,6 @@ export default class HubMeetingPanel extends LightningElement {
 
   get hasMotions() {
     return this.motions.length > 0;
-  }
-
-  get pollTimes() {
-    return ((this.view && this.view.pollTimes) || []).map((row) => ({
-      ...row,
-      answer: helpText('CorporateHub', 'CorporateHub_Meeting_PollYes', row.detail)
-    }));
-  }
-
-  get hasPoll() {
-    return this.pollTimes.length > 0;
-  }
-
-  get canSendPoll() {
-    return this.hasPoll && !this.meeting.Poll_Open__c && !this.meeting.Start__c;
   }
 
   handleInvite() {
@@ -213,21 +184,6 @@ export default class HubMeetingPanel extends LightningElement {
     return this.run(
       () => closeVoting({ motionId }),
       (result) => helpText('CorporateHub', 'CorporateHub_Meeting_VotingClosed', result.outcome)
-    );
-  }
-
-  handleSendPoll() {
-    return this.run(
-      () => sendPoll({ meetingId: this.recordId }),
-      () => helpText('CorporateHub', 'CorporateHub_Meeting_PollSent')
-    );
-  }
-
-  handleChoose(event) {
-    const option = Number(event.target.dataset.rowId);
-    return this.run(
-      () => chooseTime({ meetingId: this.recordId, option }),
-      () => helpText('CorporateHub', 'CorporateHub_Meeting_Saved')
     );
   }
 

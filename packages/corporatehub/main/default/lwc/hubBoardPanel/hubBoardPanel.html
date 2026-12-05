@@ -29,9 +29,6 @@
                     value={seat.due}
                     time-zone="UTC"
                   ></lightning-formatted-date-time>
-                  <template lwc:if={seat.detail}>
-                    <span class="slds-var-m-left_x-small" data-id="demographics">{seat.detail}</span>
-                  </template>
                 </div>
               </li>
             </template>
@@ -44,16 +41,6 @@
         <template lwc:if={hasExpiring}>
           <c-barn-notice variant="warning" message={labels.expiring} data-id="expiring"></c-barn-notice>
         </template>
-
-        <h3 class="slds-text-heading_small slds-var-m-vertical_x-small">{labels.skills}</h3>
-        <template lwc:if={hasMatrix}>
-          <ul class="slds-var-m-bottom_x-small" data-id="matrix">
-            <template for:each={matrix} for:item="skill">
-              <li key={skill.skill}>{skill.skill}: {skill.count}</li>
-            </template>
-          </ul>
-        </template>
-        <p class="slds-var-m-bottom_small" data-id="gaps">{labels.gaps}</p>
 
         <template lwc:if={showGiving}>
           <p class="slds-var-m-bottom_small" data-id="giving">{labels.giving}</p>
@@ -83,7 +70,7 @@
         </template>
 
         <template lwc:if={canManage}>
-          <div class="slds-grid slds-grid_vertical-align-end slds-var-m-bottom_small">
+          <div class="slds-grid slds-grid_vertical-align-end">
             <lightning-combobox
               data-id="document"
               class="slds-col slds-var-m-right_x-small"
@@ -99,12 +86,6 @@
               onclick={handleRequest}
             ></lightning-button>
           </div>
-          <lightning-button
-            data-id="assess"
-            label={labels.assess}
-            disabled={isWorking}
-            onclick={handleAssess}
-          ></lightning-button>
         </template>
       </div>
     </lightning-card>

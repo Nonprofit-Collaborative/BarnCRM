@@ -3,13 +3,12 @@
 ## What It Does
 
 Memberships keeps your members: people, households and organizations who belong to your
-organization for a term, at a level, with benefits. Each **membership** is one term (a year, say)
+organization for a term, at a level. Each **membership** is one term (a year, say)
 at one **level**, with a start and end date and a status. When a member renews, BarnCRM adds the
 next term and marks the old one Renewed, so you keep each year's history and payment.
 
 - **Levels** are what you sell: a type and tier (Individual, Family Gold, Corporate Partner), the
   dues, how many months a term lasts, and how many grace days a member keeps after it ends.
-- **Benefits** are listed on each level (free admission, a newsletter, two guest passes).
 - **Renewals** come from staff, from Fundraising gifts to the level's fund when Fundraising is installed,
   from a recurring gift that keeps a membership going, or from dues paid online through BarnCRM
   Payments.
@@ -35,9 +34,8 @@ finishes, BarnCRM gives you, the person who installed it, the **Memberships Admi
 set. Like every module it is installed **off**: turn it on in Module Manager when you are ready.
 Its pages are in **BarnCRM Members and Partners**, a Core app shared with Corporate Hub and
 shown to everyone with a Memberships permission set: Memberships Home (the app opens on it),
-Memberships, Member Certifications, Membership Levels and Certifications, then Corporate Hub's
-pages when it is installed, Reports, Dashboards and Error Log. **Membership Levels** and
-**Certifications** are also in **BarnCRM Admin Console**.
+Memberships and Membership Levels, then Corporate Hub's pages when it is installed, Reports,
+Dashboards and Error Log. **Membership Levels** is also in **BarnCRM Admin Console**.
 
 ### Memberships Home
 
@@ -65,9 +63,9 @@ BarnCRM gives the Memberships permission sets from the roles on the **Access** p
 
 | Role | Permission set | What they can do |
 |---|---|---|
-| BarnCRM Admin | Memberships Admin | Set up levels and benefits, see and change every membership |
-| Team Member, Fundraising Staff | Memberships Staff | Add, renew and update memberships; read levels and benefits |
-| Read Only | Memberships Read Only | Read memberships, levels and benefits |
+| BarnCRM Admin | Memberships Admin | Set up levels, see and change every membership |
+| Team Member, Fundraising Staff | Memberships Staff | Add, renew and update memberships; read levels |
+| Read Only | Memberships Read Only | Read memberships and levels |
 
 ## Setting Up Levels
 
@@ -83,8 +81,7 @@ BarnCRM gives the Memberships permission sets from the roles on the **Access** p
      (default 30).
    - **Fund ID**: only for renewals from gifts (see below). Leave blank otherwise.
    - **Active**: clear it to stop offering the level. Existing memberships keep it.
-3. Save, then add the level's **Benefits** from its Benefits list: a name, details, a quantity
-   when counted, and a sort order.
+3. Save.
 
 ## Memberships and Their Status
 
@@ -104,8 +101,7 @@ organization, or both (an organization member with its named contact).
 
 Every Memberships "today" is the date in your organization's default time zone (**Setup**,
 **Company Information**), whoever is working: the start date filled on save, a rejoin after a
-lapse, when a term ends and moves to Grace or Lapsed, reminders, and when a certification is
-granted, renewed or expires. A staff member whose own time zone has already moved to the next day
+lapse, when a term ends and moves to Grace or Lapsed, and reminders. A staff member whose own time zone has already moved to the next day
 gets the same dates as everyone else.
 
 **Origin** says whether a term is **New**, a **Renewal** (renewed while Current or in Grace, so
@@ -208,7 +204,7 @@ is shown.
 ## Memberships Essentials
 
 If your org runs the community's **Memberships Essentials** app, both can be installed together:
-BarnCRM's objects have different names (Membership Term, Membership Level, Membership Benefit),
+BarnCRM's objects have different names (Membership Term, Membership Level),
 and BarnCRM adds no field to Contact or Account. To move to BarnCRM Memberships, use the
 **Memberships Essentials** kit in the [Migration Assistant](migration-assistant.md): it copies your
 Essentials membership products that have a tier as levels, then your Essentials memberships as
@@ -217,56 +213,11 @@ membership that has not ended is Current, one that has ended is Lapsed. Dues are
 (Essentials keeps prices in price books): enter them on each level. Essentials itself is never
 changed; retire it with the kit's checklist when you are ready.
 
-## Certifications and Continuing Credits
-
-Some organizations certify people (a trainer, a counselor, a docent) and ask them to keep learning
-to stay certified. Memberships keeps both:
-
-- a **Certification** is a credential you grant, with the **Credits Required** to renew it and
-  how many **Valid Months** it lasts (default 24; **0** for one that never expires);
-- a **Member Certification** is one person holding one certification: its status (Pending, Active,
-  Expired or Revoked), when it was **Earned On** and when it **Expires On**;
-- a **Continuing Credit** is credits the person earned toward renewing it: a course, a conference
-  session, an event.
-
-There is nothing to turn on. Admins set up certifications; staff record holders and credits.
-
-### Setting Up a Certification
-
-1. Open the **Certifications** tab and click **New**.
-2. Give it a **Name**, the **Credits Required** to renew, and its **Valid Months**. Clear **Active**
-   later to stop offering it; current holders keep it.
-
-### Granting, Credits and Renewing
-
-1. On the **Member Certifications** tab, click **New**: choose the **Certification** and the
-   **Contact**. It starts **Pending**.
-2. When they pass, open it and press **Grant** in the **Certification** panel. It becomes
-   **Active**, Earned On is today and Expires On is set from Valid Months.
-3. Add each **Continuing Credit** from its **Continuing Credits** list: the credits, the date,
-   what earned them and the kind of activity. **Credits Toward Renewal** adds them up.
-4. When Credits Toward Renewal reaches Credits Required, press **Renew**. The new period starts
-   the day after the old Expires On (or today, if it had expired) and the credits are marked
-   **Used**, so the next renewal starts from none. Renew is refused until there are enough
-   credits.
-5. **Revoke** ends a certification at once. **Grant** makes it Active again.
-
-Each morning an Active certification past its Expires On becomes **Expired**, in the Memberships
-step of the nightly run.
-
-### Who Gets What With Certifications
-
-| Permission set | Certifications | Member certifications and credits |
-|---|---|---|
-| Memberships Admin | Create, edit, delete | Create, edit, delete, see all |
-| Memberships Staff | Read | Create, edit |
-| Memberships Read Only | Read | Read |
-
 ## Sample Data
 
 **BarnCRM Settings**, **Load Sample Data** (see [Sample Data](sample-data.md)) adds a small
 example of Memberships after Core's people are loaded: five levels (Individual, Family,
-Supporter, Business and Lifetime) with their benefits, and fourteen memberships for the sample
+Supporter, Business and Lifetime), and fourteen memberships for the sample
 people, households and organizations. They show a renewal that points back to the term it
 renewed, memberships due for renewal in 10 to 25 days, one in grace, two lapsed, one pending,
 one cancelled, a lifetime membership with no end date, and three members listed in the
@@ -278,8 +229,7 @@ and memberships stay.
 
 When you erase a person (see [Erase a Person](erase-a-person.md)), their memberships stay (as gifts
 do) but their directory listing and the membership notes are cleared and the listing is turned
-off. Their certifications and credits stay too, with their notes and the credits' activity text
-cleared.
+off.
 
 ## Troubleshooting
 
@@ -288,5 +238,4 @@ cleared.
 | A gift did not renew a membership | The level's Fund ID, the gift is Received and allocated to that fund, the gift meets the level's dues, Renew memberships from gifts is on, the gift is from the last 45 days |
 | Email Payment Link says Payments is not ready | Payments is installed, turned on and its keys are entered on Payments Setup |
 | A paid membership is still Pending | Payments processing is scheduled (Health Check); payments are applied every 15 minutes |
-| Renew on a certification is refused | Credits Toward Renewal is below Credits Required, the certification never expires (Valid Months 0), or it is Pending or Revoked (use Grant) |
 | No reminder was sent | Reminders are on, the membership has a contact with an email address who has not opted out, and the reminder template exists and is active |

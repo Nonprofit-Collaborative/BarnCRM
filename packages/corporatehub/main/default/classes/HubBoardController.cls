@@ -1,7 +1,7 @@
 /**
  * The Board and Meeting panels. Thin by design: plain shapes out, the work in `HubBoard` and
- * `HubPolicy`, all in user mode. Skills gaps, expiring terms and percentages are worked out in
- * the framework-free `corporateHubModel` module.
+ * `HubPolicy`, all in user mode. Expiring terms and percentages are worked out in the
+ * framework-free `corporateHubModel` module.
  */
 public with sharing class HubBoardController {
 	private static final String CONTEXT = 'HubBoardController';
@@ -21,8 +21,6 @@ public with sharing class HubBoardController {
 		@AuraEnabled
 		public String status;
 		@AuraEnabled
-		public String detail;
-		@AuraEnabled
 		public Date due;
 		@AuraEnabled
 		public Boolean flag = false;
@@ -35,8 +33,6 @@ public with sharing class HubBoardController {
 		@AuraEnabled
 		public List<Line> seats = new List<Line>();
 		@AuraEnabled
-		public List<String> neededSkills = new List<String>();
-		@AuraEnabled
 		public List<Line> actionItems = new List<Line>();
 		@AuraEnabled
 		public List<Line> documents = new List<Line>();
@@ -44,8 +40,6 @@ public with sharing class HubBoardController {
 		public Integer givers;
 		@AuraEnabled
 		public Integer alertDays;
-		@AuraEnabled
-		public Boolean showDemographics = false;
 		@AuraEnabled
 		public Boolean canManage = false;
 	}
@@ -59,8 +53,6 @@ public with sharing class HubBoardController {
 		@AuraEnabled
 		public List<Line> carried = new List<Line>();
 		@AuraEnabled
-		public List<Line> pollTimes = new List<Line>();
-		@AuraEnabled
 		public Board_Meeting__c meeting;
 		@AuraEnabled
 		public Boolean canManage = false;
@@ -70,25 +62,13 @@ public with sharing class HubBoardController {
 	public static BoardView getBoard(Id boardId) {
 		try {
 			BoardView view = new BoardView();
-			Board__c board = [
-				SELECT Id, Needed_Skills__c
-				FROM Board__c
-				WHERE Id = :boardId
-				WITH USER_MODE
-			];
-			view.neededSkills = split(board.Needed_Skills__c);
 			view.canManage = HubPolicy.canManage();
-			view.showDemographics = CorporateHubSettings.boardDemographics();
 			view.alertDays = CorporateHubSettings.reminderDays();
 			Set<Id> people = new Set<Id>();
 			for (Board_Member__c seat : HubBoard.currentSeats(boardId)) {
 				people.add(seat.Person__c);
 				Line line = line(seat.Id, seat.Person__r.Name, seat.Role__c, seat.Term_End__c);
 				line.flag = seat.At_Term_Limit__c;
-				if (view.showDemographics) {
-					line.detail = joined(new List<String>{ seat.Age_Range__c, seat.Gender__c });
-				}
-				line.values = split(seat.Skills__c);
 				view.seats.add(line);
 			}
 			view.givers = people.isEmpty() ? null : HubBoard.giversAmong(people);
@@ -127,7 +107,7 @@ public with sharing class HubBoardController {
 			view.meeting = HubBoard.meeting(meetingId);
 			view.canManage = HubPolicy.canManage();
 			for (Meeting_Attendee__c row : [
-				SELECT Id, Person__r.Name, Attendance__c, Voting__c, Packet_Read_On__c, Minutes_Approved_On__c
+				SELECT Id, Person__r.Name, Attendance__c, Voting__c, Minutes_Approved_On__c
 				FROM Meeting_Attendee__c
 				WHERE Meeting__c = :meetingId
 				WITH USER_MODE
@@ -136,9 +116,6 @@ public with sharing class HubBoardController {
 			]) {
 				Line line = line(row.Id, row.Person__r?.Name, row.Attendance__c, null);
 				line.flag = row.Voting__c;
-				if (row.Packet_Read_On__c != null) {
-					line.values.add('packet');
-				}
 				if (row.Minutes_Approved_On__c != null) {
 					line.values.add('minutes');
 				}
@@ -163,14 +140,6 @@ public with sharing class HubBoardController {
 			}
 			for (Meeting_Action_Item__c item : HubBoard.carriedItems(view.meeting)) {
 				view.carried.add(line(item.Id, item.Name, item.Assigned_To__r?.Name, item.Due_Date__c));
-			}
-			for (Integer i = 1; i <= 3; i++) {
-				Datetime slot = (Datetime) view.meeting.get('Poll_Time_' + i + '__c');
-				if (slot != null) {
-					Line line = line(String.valueOf(i), slot.format(), null, null);
-					line.detail = count((Decimal) view.meeting.get('Poll_Yes_' + i + '__c'));
-					view.pollTimes.add(line);
-				}
 			}
 			return view;
 		} catch (Exception e) {
@@ -224,36 +193,9 @@ public with sharing class HubBoardController {
 	}
 
 	@AuraEnabled
-	public static void sendPoll(Id meetingId) {
-		try {
-			HubBoard.sendPoll(meetingId);
-		} catch (Exception e) {
-			throw ERRORS.wrap(e);
-		}
-	}
-
-	@AuraEnabled
-	public static void chooseTime(Id meetingId, Integer option) {
-		try {
-			HubBoard.chooseTime(meetingId, option);
-		} catch (Exception e) {
-			throw ERRORS.wrap(e);
-		}
-	}
-
-	@AuraEnabled
 	public static Integer requestFromBoard(Id boardId, Id documentId) {
 		try {
 			return HubPolicy.requestFromBoard(documentId, boardId);
-		} catch (Exception e) {
-			throw ERRORS.wrap(e);
-		}
-	}
-
-	@AuraEnabled
-	public static Id startAssessment(Id boardId) {
-		try {
-			return HubBoard.startAssessment(boardId);
 		} catch (Exception e) {
 			throw ERRORS.wrap(e);
 		}
@@ -266,20 +208,6 @@ public with sharing class HubBoardController {
 		line.status = status;
 		line.due = due;
 		return line;
-	}
-
-	private static String joined(List<String> parts) {
-		List<String> kept = new List<String>();
-		for (String part : parts) {
-			if (String.isNotBlank(part)) {
-				kept.add(part);
-			}
-		}
-		return String.join(kept, ', ');
-	}
-
-	private static List<String> split(String multi) {
-		return String.isBlank(multi) ? new List<String>() : multi.split(';');
 	}
 
 	private static String count(Decimal value) {

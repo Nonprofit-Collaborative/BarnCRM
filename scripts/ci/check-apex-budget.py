@@ -99,7 +99,7 @@ CAPS = {
     # Corporate Hub: the policy, compliance, reminder and template services, the page
     # controller, board governance, the GDPR set (processing activity templates, DPIA, request
     # and breach reminders, the erasure link) and the quorum warning.
-    "corporatehub": 52_100,
+    "corporatehub": 45_300,
     # Payments: checkout, receiver, processing, Health Check, the Payments Setup page,
     # subscriptions for Stripe and PayPal, Update Card, PayPal plan reuse, Named Credentials
     # checks, the receiver's address token, sharing through a group, the privacy preset, and a
@@ -110,8 +110,8 @@ CAPS = {
     # or Cancelled award refuses Build Schedule and Paid; kept form links are renewed weekly.
     "scholarships": 46_800,
     # Memberships: terms, renewals, the nightly run, payment links, the Essentials kit, portal
-    # and erasure seams, certifications.
-    "memberships": 42_200,
+    # and erasure seams.
+    "memberships": 34_000,
     # Project Management: access sync, post-install, health, templates, reporting and the page
     # controller, the PSA model (rates, entry handler, timesheet and approvals, staffing,
     # billing, Pay Online through Payments, financials and recognized revenue), and requests

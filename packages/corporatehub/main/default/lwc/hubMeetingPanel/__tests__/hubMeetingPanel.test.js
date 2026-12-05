@@ -6,7 +6,6 @@ import setAttendance from '@salesforce/apex/HubBoardController.setAttendance';
 import setMinutesStatus from '@salesforce/apex/HubBoardController.setMinutesStatus';
 import openVoting from '@salesforce/apex/HubBoardController.openVoting';
 import closeVoting from '@salesforce/apex/HubBoardController.closeVoting';
-import chooseTime from '@salesforce/apex/HubBoardController.chooseTime';
 
 jest.mock('@salesforce/apex/HubBoardController.getMeeting', () => ({ default: jest.fn() }), {
   virtual: true
@@ -26,12 +25,6 @@ jest.mock('@salesforce/apex/HubBoardController.openVoting', () => ({ default: je
 jest.mock('@salesforce/apex/HubBoardController.closeVoting', () => ({ default: jest.fn() }), {
   virtual: true
 });
-jest.mock('@salesforce/apex/HubBoardController.sendPoll', () => ({ default: jest.fn() }), {
-  virtual: true
-});
-jest.mock('@salesforce/apex/HubBoardController.chooseTime', () => ({ default: jest.fn() }), {
-  virtual: true
-});
 
 const RECORD_ID = 'a07000000000001AAA';
 const VIEW = {
@@ -40,16 +33,11 @@ const VIEW = {
     Quorum_Met__c: true,
     Present_Count__c: 2,
     Quorum_Needed__c: 2,
-    Packet_Reads__c: 1,
-    Approvals_Count__c: 1,
-    Poll_Open__c: false
+    Approvals_Count__c: 1
   },
-  attendees: [
-    { id: 'm1', name: 'Ade', status: 'Present', flag: true, values: ['packet', 'minutes'] }
-  ],
+  attendees: [{ id: 'm1', name: 'Ade', status: 'Present', flag: true, values: ['minutes'] }],
   motions: [{ id: 'v1', name: 'Approve the budget', status: 'Proposed', values: ['0', '0', '0'] }],
   carried: [{ id: 'i1', name: 'Send the audit letter', status: 'Ade' }],
-  pollTimes: [{ id: '1', name: '1/2/2027 9:00 AM', detail: '2' }],
   canManage: true
 };
 
@@ -74,7 +62,7 @@ describe('c-hub-meeting-panel', () => {
     jest.clearAllMocks();
   });
 
-  it('shows quorum, attendees, carried items, motions and the poll', async () => {
+  it('shows quorum, attendees, carried items and motions', async () => {
     getMeeting.mockResolvedValue(VIEW);
     const element = mount();
     await flush();
@@ -85,16 +73,14 @@ describe('c-hub-meeting-panel', () => {
     expect(find(element, 'open-voting')).not.toBeNull();
     expect(find(element, 'approve')).not.toBeNull();
     expect(find(element, 'submit')).toBeNull();
-    expect(find(element, 'choose')).not.toBeNull();
   });
 
-  it('invites the board, sets attendance, approves minutes, opens voting and chooses a time', async () => {
+  it('invites the board, sets attendance, approves minutes and opens voting', async () => {
     getMeeting.mockResolvedValue(VIEW);
     inviteBoard.mockResolvedValue(3);
     setAttendance.mockResolvedValue();
     setMinutesStatus.mockResolvedValue();
     openVoting.mockResolvedValue(2);
-    chooseTime.mockResolvedValue();
     const element = mount();
     await flush();
     find(element, 'invite').click();
@@ -111,9 +97,6 @@ describe('c-hub-meeting-panel', () => {
     find(element, 'open-voting').click();
     await flush();
     expect(openVoting).toHaveBeenCalledWith({ motionId: 'v1' });
-    find(element, 'choose').click();
-    await flush();
-    expect(chooseTime).toHaveBeenCalledWith({ meetingId: RECORD_ID, option: 1 });
   });
 
   it('offers staff Submit, not Approve, while minutes are a draft', async () => {
@@ -123,8 +106,7 @@ describe('c-hub-meeting-panel', () => {
       meeting: { ...VIEW.meeting, Minutes_Status__c: 'Draft' },
       attendees: [],
       motions: [],
-      carried: [],
-      pollTimes: []
+      carried: []
     });
     const element = mount();
     await flush();

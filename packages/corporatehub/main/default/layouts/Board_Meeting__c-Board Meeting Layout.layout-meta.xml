@@ -43,40 +43,8 @@
         <behavior>Edit</behavior>
         <field>Packet_Link__c</field>
       </layoutItems>
-      <layoutItems>
-        <behavior>Readonly</behavior>
-        <field>Packet_Reads__c</field>
-      </layoutItems>
-      <layoutItems>
-        <behavior>Edit</behavior>
-        <field>Poll_Open__c</field>
-      </layoutItems>
-      <layoutItems>
-        <behavior>Edit</behavior>
-        <field>Poll_Time_1__c</field>
-      </layoutItems>
     </layoutColumns>
     <layoutColumns>
-      <layoutItems>
-        <behavior>Edit</behavior>
-        <field>Poll_Time_2__c</field>
-      </layoutItems>
-      <layoutItems>
-        <behavior>Edit</behavior>
-        <field>Poll_Time_3__c</field>
-      </layoutItems>
-      <layoutItems>
-        <behavior>Readonly</behavior>
-        <field>Poll_Yes_1__c</field>
-      </layoutItems>
-      <layoutItems>
-        <behavior>Readonly</behavior>
-        <field>Poll_Yes_2__c</field>
-      </layoutItems>
-      <layoutItems>
-        <behavior>Readonly</behavior>
-        <field>Poll_Yes_3__c</field>
-      </layoutItems>
       <layoutItems>
         <behavior>Readonly</behavior>
         <field>Present_Count__c</field>

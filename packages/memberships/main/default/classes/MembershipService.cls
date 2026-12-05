@@ -37,8 +37,8 @@ public with sharing class MembershipService {
 	private static Date todayOverride;
 
 	/**
-	 * Today for every Memberships date rule (dues dates, renewal and lapse, expiry, reminders,
-	 * certifications): the org's date in its default time zone (`OrgDate`), never the running
+	 * Today for every Memberships date rule (dues dates, renewal and lapse, expiry, reminders):
+	 * the org's date in its default time zone (`OrgDate`), never the running
 	 * user's, so a renewal processed near midnight by someone in another time zone gets the same
 	 * dates as anyone else's.
 	 */

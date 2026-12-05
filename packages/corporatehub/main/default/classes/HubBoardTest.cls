@@ -1,8 +1,7 @@
 /**
  * Maria runs the board of directors: three current seats and one ended, a meeting with the
  * board invited and quorum counted, minutes submitted and approved, a motion voted and closed,
- * an availability poll, an action item carried to the next meeting, a self-assessment and the
- * annual conflict-of-interest disclosure.
+ * an action item carried to the next meeting and the annual conflict-of-interest disclosure.
  */
 @IsTest(testFor='ApexClass:HubBoard, ApexClass:HubBoardController')
 private class HubBoardTest {
@@ -24,8 +23,7 @@ private class HubBoardTest {
 			Type__c = 'Board',
 			Status__c = 'Active',
 			Term_Limit__c = 2,
-			Quorum_Percent__c = 51,
-			Needed_Skills__c = 'Finance;Legal'
+			Quorum_Percent__c = 51
 		);
 		insert as user board;
 		List<Contact> people = new List<Contact>();
@@ -42,8 +40,7 @@ private class HubBoardTest {
 					Role__c = i == 0 ? 'Chair' : 'Member',
 					Term_Start__c = Date.today().addYears(-1),
 					Term_End__c = Date.today().addYears(2),
-					Term_Number__c = i == 0 ? 2 : 1,
-					Skills__c = 'Finance'
+					Term_Number__c = i == 0 ? 2 : 1
 				)
 			);
 		}
@@ -204,39 +201,11 @@ private class HubBoardTest {
 	}
 
 	@IsTest
-	static void thePollChoosesATimeAndItemsCarryForward() {
+	static void itemsCarryForwardToTheNextMeeting() {
 		System.runAs(maria()) {
 			Board__c board = board();
 			Board_Meeting__c first = meeting(board.Id, -30);
-			Board_Meeting__c next = meeting(board.Id, null);
-			try {
-				HubBoardController.sendPoll(next.Id);
-				Assert.fail('A poll needs a time');
-			} catch (AuraHandledException expected) {
-				Assert.isNotNull(expected.getMessage(), 'Told why');
-			}
-			Datetime chosen = Datetime.now().addDays(14);
-			update as user new Board_Meeting__c(
-				Id = next.Id,
-				Poll_Time_1__c = chosen.addDays(-1),
-				Poll_Time_2__c = chosen
-			);
-			HubBoardController.sendPoll(next.Id);
-			Assert.isTrue(HubBoard.meeting(next.Id).Poll_Open__c, 'Open');
-			Assert.areEqual(
-				3,
-				[
-					SELECT COUNT()
-					FROM Meeting_Attendee__c
-					WHERE Meeting__c = :next.Id
-					WITH USER_MODE
-				],
-				'The board was invited for the poll'
-			);
-			HubBoardController.chooseTime(next.Id, 2);
-			Board_Meeting__c fixed = HubBoard.meeting(next.Id);
-			Assert.areEqual(chosen, fixed.Start__c, 'The second time');
-			Assert.isFalse(fixed.Poll_Open__c, 'Closed');
+			Board_Meeting__c next = meeting(board.Id, 14);
 
 			insert as user new Meeting_Action_Item__c(
 				Board__c = board.Id,
@@ -253,37 +222,22 @@ private class HubBoardTest {
 			HubBoardController.MeetingView view = HubBoardController.getMeeting(next.Id);
 			Assert.areEqual(1, view.carried.size(), 'The earlier meeting\'s open item is carried');
 			Assert.areEqual('Send the audit letter', view.carried[0].name, 'By name');
-			Assert.areEqual(2, view.pollTimes.size(), 'Two poll times shown');
 		}
 	}
 
 	@IsTest
-	static void theBoardPanelShowsSeatsGapsAndAStartedSelfAssessment() {
+	static void theBoardPanelShowsCurrentSeats() {
 		System.runAs(maria()) {
 			Board__c board = board();
 			HubBoardController.BoardView view = HubBoardController.getBoard(board.Id);
 			Assert.areEqual(3, view.seats.size(), 'The ended seat is not current');
-			Assert.areEqual(new List<String>{ 'Finance', 'Legal' }, view.neededSkills, 'Skills wanted');
 			Assert.isTrue(view.seats[0].flag, 'The chair is at the two-term limit');
-			Assert.isFalse(view.showDemographics, 'Demographics ship off');
-			Id assessmentId = HubBoardController.startAssessment(board.Id);
-			Integer answers = [
-				SELECT COUNT()
-				FROM Assessment_Answer__c
-				WHERE Assessment__c = :assessmentId
-				WITH USER_MODE
-			];
-			Assert.isTrue(
-				answers > 0 && Math.mod(answers, 3) == 0,
-				'Every question for each of three seats: ' + answers
-			);
 		}
 	}
 
 	@IsTest
-	static void thePanelsShowDemographicsActionItemsAttendeeMarksAndMotions() {
+	static void thePanelsShowActionItemsAttendeeMarksAndMotions() {
 		System.runAs(maria()) {
-			ModuleSettings.setForTest('CorporateHub_Board_Demographics', true);
 			Board__c board = board();
 			Board_Member__c seat = [
 				SELECT Id, Person__c
@@ -291,7 +245,6 @@ private class HubBoardTest {
 				WHERE Board__c = :board.Id AND Role__c = 'Chair'
 				WITH USER_MODE
 			];
-			update as user new Board_Member__c(Id = seat.Id, Age_Range__c = '45 to 59', Gender__c = 'Woman');
 			Board_Meeting__c meeting = meeting(board.Id, 0);
 			HubBoard.inviteBoard(meeting.Id);
 			insert as user new Meeting_Action_Item__c(
@@ -314,21 +267,11 @@ private class HubBoardTest {
 				WITH USER_MODE
 				LIMIT 1
 			];
-			update as user new Meeting_Attendee__c(
-				Id = attendee.Id,
-				Packet_Read_On__c = Date.today(),
-				Minutes_Approved_On__c = Date.today()
-			);
+			update as user new Meeting_Attendee__c(Id = attendee.Id, Minutes_Approved_On__c = Date.today());
 
 			HubBoardController.BoardView boardView = HubBoardController.getBoard(board.Id);
 			HubBoardController.MeetingView meetingView = HubBoardController.getMeeting(meeting.Id);
 
-			Assert.isTrue(boardView.showDemographics, 'The setting is on');
-			Boolean shown = false;
-			for (HubBoardController.Line line : boardView.seats) {
-				shown = shown || line.detail == '45 to 59, Woman';
-			}
-			Assert.isTrue(shown, 'The seat shows age range and gender');
 			Assert.areEqual(1, boardView.actionItems.size(), 'The open item');
 			Assert.areEqual('File the 990', boardView.actionItems[0].name, 'By name');
 			Assert.isNotNull(boardView.actionItems[0].status, 'Shows who it is assigned to');
@@ -336,9 +279,9 @@ private class HubBoardTest {
 			Assert.areEqual(new List<String>{ '0', '0', '0' }, meetingView.motions[0].values, 'No votes counted yet');
 			Boolean marked = false;
 			for (HubBoardController.Line line : meetingView.attendees) {
-				marked = marked || line.values == new List<String>{ 'packet', 'minutes' };
+				marked = marked || line.values == new List<String>{ 'minutes' };
 			}
-			Assert.isTrue(marked, 'The attendee read the packet and approved the minutes');
+			Assert.isTrue(marked, 'The attendee approved the minutes');
 		}
 	}
 

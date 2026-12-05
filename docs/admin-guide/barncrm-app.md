@@ -9,7 +9,7 @@ Five serve every organization, nonprofit or for-profit; four are for nonprofits.
 |---|---|---|---|
 | **BarnCRM Console** | Universal | Everyone with a BarnCRM role | Home, Contacts, Households, Organizations, Accounts, Addresses, Relationships, Affiliations, Household Members, Data Manager, then the everyday pages of modules with no app of their own (Forms, Form Submissions, Logic Models, Payments, Advanced Reporting) and of Scholarships and Outbound Grants |
 | **BarnCRM Admin Console** | Universal | The BarnCRM Admin role only | BarnCRM Settings, Data Manager, Duplicate Matching, Automation, every installed module's admin pages (among them Forms Home and Forms, Portal Builder Home, Portals and Portal Accesses, and Super Connector), Run Log, Error Log |
-| **BarnCRM Members and Partners** | Universal | Memberships and Corporate Hub role holders | Memberships Home, Memberships, Member Certifications, Membership Levels, Certifications, Corporate Hub Home, Library Documents, Compliance Obligations, Agreements, Boards and Committees, Board Meetings, Processing Activities, Data Subject Requests, Data Breaches, Reports, Dashboards |
+| **BarnCRM Members and Partners** | Universal | Memberships and Corporate Hub role holders | Memberships Home, Memberships, Membership Levels, Corporate Hub Home, Library Documents, Compliance Obligations, Agreements, Boards and Committees, Board Meetings, Processing Activities, Data Subject Requests, Data Breaches, Reports, Dashboards |
 | **BarnCRM Events** | Universal | Event Management role holders | Events Home, Event Calendar, Events, Event Speakers, Venues, Reports |
 | **BarnCRM Projects** | Universal | Project Management role holders | Projects Home, Timesheet, Approvals, Requests, Projects, Time Entries, Project Expenses, Project Resources, Staffing, Project Rates, Project Invoices, Reports |
 | **BarnCRM Fundraising** | Nonprofit | Fundraising role holders | Fundraising Home, Quick Gift Entry, Contacts, Households, Organizations, Gifts, Commitments, Ask Pipeline, Gift Batches, Receipts, Stewardship Plans, Thank-Yous, Run Log, Reports, with its utility bar |
@@ -74,7 +74,7 @@ is the answer to that question. You start in **BarnCRM Console**.
 | Award programs, applications and awards (Scholarships and Outbound Grants module) | **BarnCRM Grants**, after the grant pages, and **BarnCRM Console** |
 | Programs, enrollments and services (Programs module) | **BarnCRM Programs** |
 | Volunteer shifts and hours (Volunteers module) | **BarnCRM Volunteers** |
-| Memberships and certifications (Memberships module) | **BarnCRM Members and Partners**; Membership Levels and Certifications also in **BarnCRM Admin Console** |
+| Memberships (Memberships module) | **BarnCRM Members and Partners**; Membership Levels also in **BarnCRM Admin Console** |
 | Library, compliance, agreements and boards (Corporate Hub module) | **BarnCRM Members and Partners** |
 | Events, speakers and venues (Event Management module) | **BarnCRM Events** |
 | Projects, time and expenses (Project Management module) | **BarnCRM Projects**; Project Rates and Project Invoices also in **BarnCRM Admin Console** |
@@ -136,7 +136,7 @@ from the module catalog, not from the app's own file:
 | Forms | **BarnCRM Console**: Forms, Form Submissions | **BarnCRM Admin Console**: Forms Home, Forms |
 | Portal Builder | | **BarnCRM Admin Console**: Portal Builder Home, Portals, Portal Accesses |
 | BarnCRM Connector | | **BarnCRM Admin Console**: Super Connector |
-| Memberships | **BarnCRM Members and Partners**: Memberships Home, Memberships, Member Certifications | **BarnCRM Members and Partners** and **BarnCRM Admin Console**: Membership Levels, Certifications |
+| Memberships | **BarnCRM Members and Partners**: Memberships Home, Memberships | **BarnCRM Members and Partners** and **BarnCRM Admin Console**: Membership Levels |
 | Corporate Hub | **BarnCRM Members and Partners**: Corporate Hub Home, Library Documents, Compliance Obligations, Agreements, Boards and Committees, Board Meetings, Processing Activities, Data Subject Requests, Data Breaches | |
 | Project Management | (its own app) | **BarnCRM Admin Console**: Project Rates, Project Invoices |
 | Scholarships and Outbound Grants | **BarnCRM Grants** and **BarnCRM Console**: Scholarships Home, Award Programs, Award Applications, Awards | |

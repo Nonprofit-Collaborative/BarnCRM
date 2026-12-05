@@ -1,6 +1,6 @@
 /**
  * Board governance: current seats, inviting the board to a
- * meeting, minutes, voting, the availability poll, carried action items, self-assessments and
+ * meeting, minutes, voting, carried action items and
  * giving participation. Everything runs as the person, in user mode; approving minutes and
  * recording votes after voting closes also need Manage Corporate Hub.
  */
@@ -8,8 +8,6 @@ public with sharing class HubBoard {
 	public static final String VOTING_OPEN = 'Voting Open';
 	public static final String MINUTES_SUBMITTED = 'Submitted for Approval';
 	public static final String MINUTES_APPROVED = 'Approved';
-	public static final String ASSESSMENT_TEMPLATE = 'board-self-assessment';
-	private static final Integer POLL_TIMES = 3;
 
 	/** The board's current seats with a person, officers first. */
 	public static List<Board_Member__c> currentSeats(Id boardId) {
@@ -23,10 +21,7 @@ public with sharing class HubBoard {
 				Term_End__c,
 				Term_Number__c,
 				Voting__c,
-				At_Term_Limit__c,
-				Skills__c,
-				Age_Range__c,
-				Gender__c
+				At_Term_Limit__c
 			FROM Board_Member__c
 			WHERE Board__c = :boardId AND Is_Current__c = TRUE AND Person__c != NULL
 			WITH USER_MODE
@@ -158,39 +153,6 @@ public with sharing class HubBoard {
 		return result;
 	}
 
-	/** Opens the poll, inviting the board first when nobody is invited yet. */
-	public static void sendPoll(Id meetingId) {
-		Board_Meeting__c meeting = meeting(meetingId);
-		if (meeting.Poll_Time_1__c == null) {
-			throw new HubPolicy.PolicyException(BarnHelp.text('CorporateHub', 'CorporateHub_Board_NoPollTimes'));
-		}
-		if (
-			[
-				SELECT COUNT()
-				FROM Meeting_Attendee__c
-				WHERE Meeting__c = :meetingId
-				WITH USER_MODE
-			] == 0
-		) {
-			inviteBoard(meetingId);
-		}
-		update as user new Board_Meeting__c(Id = meetingId, Poll_Open__c = true);
-	}
-
-	/** The chosen poll time becomes the start, and the poll closes. */
-	public static void chooseTime(Id meetingId, Integer option) {
-		Board_Meeting__c meeting = meeting(meetingId);
-		Datetime chosen = option == null ||
-			option < 1 ||
-			option > POLL_TIMES
-			? null
-			: (Datetime) meeting.get('Poll_Time_' + option + '__c');
-		if (chosen == null) {
-			throw new HubPolicy.PolicyException(BarnHelp.text('CorporateHub', 'CorporateHub_Board_NoPollTimes'));
-		}
-		update as user new Board_Meeting__c(Id = meetingId, Start__c = chosen, Poll_Open__c = false);
-	}
-
 	/** The board's open items raised before this meeting, or at no meeting, oldest first. */
 	public static List<Meeting_Action_Item__c> carriedItems(Board_Meeting__c meeting) {
 		List<Meeting_Action_Item__c> items = new List<Meeting_Action_Item__c>();
@@ -208,38 +170,6 @@ public with sharing class HubBoard {
 			}
 		}
 		return items;
-	}
-
-	/** A self-assessment for the board with every question for every current seat. */
-	public static Id startAssessment(Id boardId) {
-		Map<String, Object> template = HubTemplates.assessment(ASSESSMENT_TEMPLATE);
-		List<Object> questions = template == null ? new List<Object>() : (List<Object>) template.get('questions');
-		List<Board_Member__c> seats = currentSeats(boardId);
-		if (questions == null || questions.isEmpty() || seats.isEmpty()) {
-			throw new HubPolicy.PolicyException(BarnHelp.text('CorporateHub', 'CorporateHub_Board_NothingToAsk'));
-		}
-		Board_Assessment__c assessment = new Board_Assessment__c(
-			Board__c = boardId,
-			Name = (String.valueOf(template.get('title')) + ' ' + Date.today().year()).abbreviate(80),
-			Status__c = 'Open',
-			Template_Key__c = ASSESSMENT_TEMPLATE
-		);
-		insert as user assessment;
-		List<Assessment_Answer__c> answers = new List<Assessment_Answer__c>();
-		for (Board_Member__c seat : seats) {
-			for (Integer i = 0; i < questions.size(); i++) {
-				answers.add(
-					new Assessment_Answer__c(
-						Assessment__c = assessment.Id,
-						Person__c = seat.Person__c,
-						Question__c = String.valueOf(questions[i]).abbreviate(255),
-						Sort_Order__c = i + 1
-					)
-				);
-			}
-		}
-		insert as user answers;
-		return assessment.Id;
 	}
 
 	/**
@@ -270,19 +200,11 @@ public with sharing class HubBoard {
 				Board__c,
 				Start__c,
 				Minutes_Status__c,
-				Poll_Open__c,
-				Poll_Time_1__c,
-				Poll_Time_2__c,
-				Poll_Time_3__c,
-				Poll_Yes_1__c,
-				Poll_Yes_2__c,
-				Poll_Yes_3__c,
 				Voting_Count__c,
 				Present_Count__c,
 				Quorum_Needed__c,
 				Quorum_Met__c,
-				Approvals_Count__c,
-				Packet_Reads__c
+				Approvals_Count__c
 			FROM Board_Meeting__c
 			WHERE Id = :meetingId
 			WITH USER_MODE

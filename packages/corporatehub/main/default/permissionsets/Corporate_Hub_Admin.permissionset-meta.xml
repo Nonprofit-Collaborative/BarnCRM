@@ -224,11 +224,6 @@
   </fieldPermissions>
   <fieldPermissions>
     <editable>true</editable>
-    <field>Board__c.Needed_Skills__c</field>
-    <readable>true</readable>
-  </fieldPermissions>
-  <fieldPermissions>
-    <editable>true</editable>
     <field>Board__c.Parent_Board__c</field>
     <readable>true</readable>
   </fieldPermissions>
@@ -248,18 +243,8 @@
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
-    <editable>true</editable>
-    <field>Board_Member__c.Age_Range__c</field>
-    <readable>true</readable>
-  </fieldPermissions>
-  <fieldPermissions>
     <editable>false</editable>
     <field>Board_Member__c.At_Term_Limit__c</field>
-    <readable>true</readable>
-  </fieldPermissions>
-  <fieldPermissions>
-    <editable>true</editable>
-    <field>Board_Member__c.Gender__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
@@ -275,11 +260,6 @@
   <fieldPermissions>
     <editable>false</editable>
     <field>Board_Member__c.Reminded_For__c</field>
-    <readable>true</readable>
-  </fieldPermissions>
-  <fieldPermissions>
-    <editable>true</editable>
-    <field>Board_Member__c.Skills__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
@@ -329,46 +309,6 @@
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Board_Meeting__c.Packet_Reads__c</field>
-    <readable>true</readable>
-  </fieldPermissions>
-  <fieldPermissions>
-    <editable>true</editable>
-    <field>Board_Meeting__c.Poll_Open__c</field>
-    <readable>true</readable>
-  </fieldPermissions>
-  <fieldPermissions>
-    <editable>true</editable>
-    <field>Board_Meeting__c.Poll_Time_1__c</field>
-    <readable>true</readable>
-  </fieldPermissions>
-  <fieldPermissions>
-    <editable>true</editable>
-    <field>Board_Meeting__c.Poll_Time_2__c</field>
-    <readable>true</readable>
-  </fieldPermissions>
-  <fieldPermissions>
-    <editable>true</editable>
-    <field>Board_Meeting__c.Poll_Time_3__c</field>
-    <readable>true</readable>
-  </fieldPermissions>
-  <fieldPermissions>
-    <editable>false</editable>
-    <field>Board_Meeting__c.Poll_Yes_1__c</field>
-    <readable>true</readable>
-  </fieldPermissions>
-  <fieldPermissions>
-    <editable>false</editable>
-    <field>Board_Meeting__c.Poll_Yes_2__c</field>
-    <readable>true</readable>
-  </fieldPermissions>
-  <fieldPermissions>
-    <editable>false</editable>
-    <field>Board_Meeting__c.Poll_Yes_3__c</field>
-    <readable>true</readable>
-  </fieldPermissions>
-  <fieldPermissions>
-    <editable>false</editable>
     <field>Board_Meeting__c.Present_Count__c</field>
     <readable>true</readable>
   </fieldPermissions>
@@ -393,21 +333,6 @@
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
-    <editable>true</editable>
-    <field>Meeting_Attendee__c.Available_1__c</field>
-    <readable>true</readable>
-  </fieldPermissions>
-  <fieldPermissions>
-    <editable>true</editable>
-    <field>Meeting_Attendee__c.Available_2__c</field>
-    <readable>true</readable>
-  </fieldPermissions>
-  <fieldPermissions>
-    <editable>true</editable>
-    <field>Meeting_Attendee__c.Available_3__c</field>
-    <readable>true</readable>
-  </fieldPermissions>
-  <fieldPermissions>
     <editable>false</editable>
     <field>Meeting_Attendee__c.Board_Name__c</field>
     <readable>true</readable>
@@ -429,17 +354,7 @@
   </fieldPermissions>
   <fieldPermissions>
     <editable>true</editable>
-    <field>Meeting_Attendee__c.Packet_Read_On__c</field>
-    <readable>true</readable>
-  </fieldPermissions>
-  <fieldPermissions>
-    <editable>true</editable>
     <field>Meeting_Attendee__c.Person__c</field>
-    <readable>true</readable>
-  </fieldPermissions>
-  <fieldPermissions>
-    <editable>false</editable>
-    <field>Meeting_Attendee__c.Poll_Open__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
@@ -540,41 +455,6 @@
   <fieldPermissions>
     <editable>true</editable>
     <field>Meeting_Action_Item__c.Meeting__c</field>
-    <readable>true</readable>
-  </fieldPermissions>
-  <fieldPermissions>
-    <editable>true</editable>
-    <field>Board_Assessment__c.Template_Key__c</field>
-    <readable>true</readable>
-  </fieldPermissions>
-  <fieldPermissions>
-    <editable>true</editable>
-    <field>Assessment_Answer__c.Comment__c</field>
-    <readable>true</readable>
-  </fieldPermissions>
-  <fieldPermissions>
-    <editable>false</editable>
-    <field>Assessment_Answer__c.Open__c</field>
-    <readable>true</readable>
-  </fieldPermissions>
-  <fieldPermissions>
-    <editable>true</editable>
-    <field>Assessment_Answer__c.Person__c</field>
-    <readable>true</readable>
-  </fieldPermissions>
-  <fieldPermissions>
-    <editable>true</editable>
-    <field>Assessment_Answer__c.Question__c</field>
-    <readable>true</readable>
-  </fieldPermissions>
-  <fieldPermissions>
-    <editable>true</editable>
-    <field>Assessment_Answer__c.Rating__c</field>
-    <readable>true</readable>
-  </fieldPermissions>
-  <fieldPermissions>
-    <editable>true</editable>
-    <field>Assessment_Answer__c.Sort_Order__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
@@ -893,24 +773,6 @@
     <allowRead>true</allowRead>
     <modifyAllRecords>false</modifyAllRecords>
     <object>Meeting_Action_Item__c</object>
-    <viewAllRecords>false</viewAllRecords>
-  </objectPermissions>
-  <objectPermissions>
-    <allowCreate>true</allowCreate>
-    <allowDelete>true</allowDelete>
-    <allowEdit>true</allowEdit>
-    <allowRead>true</allowRead>
-    <modifyAllRecords>false</modifyAllRecords>
-    <object>Board_Assessment__c</object>
-    <viewAllRecords>false</viewAllRecords>
-  </objectPermissions>
-  <objectPermissions>
-    <allowCreate>true</allowCreate>
-    <allowDelete>true</allowDelete>
-    <allowEdit>true</allowEdit>
-    <allowRead>true</allowRead>
-    <modifyAllRecords>false</modifyAllRecords>
-    <object>Assessment_Answer__c</object>
     <viewAllRecords>false</viewAllRecords>
   </objectPermissions>
   <objectPermissions>

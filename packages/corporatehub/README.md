@@ -8,7 +8,7 @@ policy acknowledgments, a compliance calendar with the history of each completed
 agreements with renewal and notice dates, and templates shipped as data. Board governance:
 boards and committees,
 seats and terms, meetings with attendance, quorum, minutes, motions and votes, disclosures,
-action items, self-assessments and an availability poll; members act through the board portal
+and action items; members act through the board portal
 template. The GDPR set: a record of processing activities, data subject
 requests linked to Core's erasure, DPIA review dates and a personal data breach log.
 
@@ -25,15 +25,15 @@ general guidance, not legal advice.
   `Compliance_Obligation__c`, `Compliance_Cycle__c`, `Agreement__c`,
   the settings `Corporate_Hub_Settings__c` and its Setting Definition rows (section
   Corporate Hub). Board governance: `Board__c`, `Board_Member__c`, `Board_Meeting__c`,
-  `Meeting_Attendee__c`, `Board_Motion__c`, `Board_Vote__c`, `Meeting_Action_Item__c`,
-  `Board_Assessment__c` and `Assessment_Answer__c`. Data protection:
+  `Meeting_Attendee__c`, `Board_Motion__c`, `Board_Vote__c` and
+  `Meeting_Action_Item__c`. Data protection:
   `Processing_Activity__c`, `Data_Subject_Request__c` and `Data_Breach__c`.
 - Custom permission `Corporate_Hub_Manage`.
 - Apex: `HubPolicy` (versions, reviews, acknowledgments), `HubCompliance` (completing a cycle),
   `HubReminders` (the nightly step, through `CorporateHubNightlyJobProvider`), `HubTemplates`
   (loads the shipped templates once per key), `CorporateHubSettings`, `CorporateHubController`
   (the page and panels), `CorporateHubAccessSync` and `CorporateHubPostInstall`; `HubBoard`
-  (seats, meetings, minutes, voting, the poll, action items, self-assessments, giving
+  (seats, meetings, minutes, voting, the poll, action items, giving
   participation by describe), `HubBoardController` (the Board and Meeting panels) and
   `CorporateHubPortalExtension` (the board portal's actions, which Core's
   `PortalActionExtensions` finds by name).

@@ -17,7 +17,7 @@ You see an app only once its module is installed and you have its role.
 |---|---|
 | **BarnCRM Console** | People, households and organizations, every day, plus form submissions and the pages of smaller modules |
 | **BarnCRM Admin Console** | BarnCRM Settings, the data tools and every module's admin pages, among them building forms, portals and Super Connector (admins only) |
-| **BarnCRM Members and Partners** | Memberships and member certifications (Memberships module), and the library, compliance, agreements and boards (Corporate Hub module) |
+| **BarnCRM Members and Partners** | Memberships (Memberships module), and the library, compliance, agreements and boards (Corporate Hub module) |
 | **BarnCRM Events** | Events, speakers and venues (Event Management module) |
 | **BarnCRM Projects** | Projects, time and expenses (Project Management module) |
 | **BarnCRM Fundraising** | Gifts and everything around them (Fundraising module) |

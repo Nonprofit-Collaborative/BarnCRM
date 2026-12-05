@@ -9,7 +9,6 @@ import {
   expiringSeats,
   groupName,
   percent,
-  skillGaps,
   todayIso
 } from 'c/corporateHubModel';
 
@@ -40,20 +39,6 @@ describe('c-corporate-hub-model', () => {
 
   it('offers the three cycle outcomes, Done first', () => {
     expect(OUTCOMES).toEqual(['Done', 'Done Late', 'Not Required']);
-  });
-
-  it('counts each skill, wanted first, and lists the wanted ones nobody holds', () => {
-    const result = skillGaps(
-      ['Finance', 'Legal'],
-      [{ values: ['Finance', 'HR'] }, { values: ['Finance'] }, {}]
-    );
-    expect(result.counts).toEqual([
-      { skill: 'Finance', count: 2 },
-      { skill: 'Legal', count: 0 },
-      { skill: 'HR', count: 1 }
-    ]);
-    expect(result.gaps).toEqual(['Legal']);
-    expect(skillGaps(undefined, undefined)).toEqual({ counts: [], gaps: [] });
   });
 
   it('finds the seats ending within the window, overdue included', () => {
