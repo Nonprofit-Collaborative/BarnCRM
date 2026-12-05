@@ -13,7 +13,7 @@ at runtime.
 
 | Reached from | Target | Example |
 | --- | --- | --- |
-| Fundraising's gift mirror classes, string literals only (Mirror: Case, through `CaseProviderRequests`) | Campaign, Opportunity, Gift Transaction and its designations | `CampaignSyncService`, `OpportunityMirrorContext`, `GiftTransactionMirrorSchema` (which also checks the field types it relies on, and which tests point at stand-in objects of the same shape) |
+| Fundraising's gift mirror classes, string literals only | Campaign, Opportunity, Gift Transaction and its designations | `CampaignSyncService`, `OpportunityMirrorContext`, `GiftTransactionMirrorSchema` (which also checks the field types it relies on, and which tests point at stand-in objects of the same shape) |
 | Core | Person Account fields (`PersonEmail`, `PersonMailingPostalCode`, `...__pc`) | `ImportMatcher`, `ImportRowProcessor.storedName` |
 | Core | Giving behaviour (classes) | `ImportEntityProcessors`, `SampleDataModules`, `HealthCheckExtensions`, `SetupAssistantExtensions` |
 | Core | Industries, NPSP, Sales Cloud detection | `OrgShapeDetector` |
@@ -213,7 +213,7 @@ fails the build. Never assume there is none either:
   `/services/apexrest/<namespace>/<urlMapping>`. An address Apex shows (a webhook receiver) or
   calls is built with `NamespaceUtil.restPath('barncrm/...')`, never a literal
   `/services/apexrest/...`. A call to another org whose install may differ tries the other form
-  on a 404 (`CaseProviderRequests`). Receivers read `requestURI` by its tail
+  on a 404. Receivers read `requestURI` by its tail
   (`endsWith`, `substringAfter('/barncrm/...')`), which holds with or without the namespace.
 - Keys Salesforce builds carry the full name: an aggregate query aliases every grouped custom
   field (`SELECT Contact__c contactId ... GROUP BY Contact__c`, read as `row.get('contactId')`),

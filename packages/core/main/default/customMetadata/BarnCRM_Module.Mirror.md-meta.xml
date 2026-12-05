@@ -20,7 +20,7 @@
   </values>
   <values>
     <field>Admin_Tabs__c</field>
-    <value xsi:type="xsd:string">Provider_Request__c</value>
+    <value xsi:nil="true" />
   </values>
   <values>
     <field>Requires__c</field>
@@ -28,7 +28,7 @@
   </values>
   <values>
     <field>Extensions__c</field>
-    <value xsi:type="xsd:string">NightlyStepProvider: MirrorNightlyJobProvider; HealthCheckExtension: MirrorHealthCheckExtension</value>
+    <value xsi:type="xsd:string">HealthCheckExtension: MirrorHealthCheckExtension</value>
   </values>
   <values>
     <field>Beta__c</field>

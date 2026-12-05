@@ -222,7 +222,6 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 |---|---|---|
 | Opportunity mirror | [opportunity-mirror.md](opportunity-mirror.md) | Fundraising |
 | Gift Transaction mirror | [gift-transaction-mirror.md](gift-transaction-mirror.md) | Fundraising |
-| Cases sent to a service provider: Core only, the named credential, the setting, the hourly check and flow action, Provider Requests | [mirror-case-requests.md](mirror-case-requests.md) | Mirror |
 | Campaign sync | [campaign-sync.md](campaign-sync.md) | Fundraising |
 | Inbound gift API | [inbound-gift-api.md](inbound-gift-api.md) | Fundraising |
 | Accounting export | [accounting-export.md](accounting-export.md) | Fundraising |

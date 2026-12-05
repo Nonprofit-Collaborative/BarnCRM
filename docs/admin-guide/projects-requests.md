@@ -18,7 +18,6 @@ it on, and it does not need Track time and budgets.
 | Staff requests: the Requests tab, triage, comments, Create Task and Create Change Request | Track requests and issues |
 | Requesters in the portal | Take requests from outside, BarnCRM Portal Builder, a portal using the Requests template |
 | Requests from another organization | Take requests from outside, a request connection for that organization |
-| Sending your own Cases to a service provider | BarnCRM Mirror in your org (see below) |
 
 ## Settings
 
@@ -128,14 +127,6 @@ Any refusal answers `403 not_allowed`, too many new requests in an hour `429 too
 body over 32 KB or not valid JSON `400 bad_request`, a request that could not be saved
 `422 save_failed`, and an unexpected fault on the receiving org `500 internal_error` (it is in
 that org's Error Log; send again later).
-
-## Sending Your Cases to a Service Provider (BarnCRM Mirror)
-
-An org that uses Salesforce Cases and has **BarnCRM Mirror** installed (it needs only BarnCRM
-Core, no nonprofit module) can send a Case to a
-provider org running BarnCRM Projects, and follow its status on its Provider Requests tab: set
-up a Request Connection for it as above, then see
-[Cases Sent to a Service Provider](mirror-case-requests.md) for its side.
 
 ## Reports
 

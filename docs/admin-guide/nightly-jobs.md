@@ -31,7 +31,6 @@ without a switch runs whenever its module is on):
 | 1:15, 1:45, 3:00, 3:30 | Installment top up, installments overdue, donor levels, ask reminders | Fundraising | **Nightly Jobs** panel, each on its own (on unless switched off) |
 | 1:30 | Opportunity mirror | Fundraising | Opportunity mirror page, while a direction is chosen |
 | 1:35 | Gift Transaction mirror | Fundraising | Gift Transaction mirror page, while the mirror is on |
-| 1:40 | Cases Sent to a Service Provider: makes sure the hourly check (**BarnCRM Mirror: Case requests hourly**, at a quarter past each hour, working only while a request or a Case of the chosen Type is open) is scheduled, and checks once | Mirror | **Nightly Jobs** panel, while **Send Cases to a service provider** is on; switching it off stops the hourly check (see [Cases Sent to a Service Provider](mirror-case-requests.md)) |
 | 2:00 (the **Time of the nightly run** setting) | Rollup recalculation | Rollup Builder | Rollups page |
 | 2:40 | Connector cleanup: deletes finished recipe runs older than each recipe's Keep Runs Days and restarts a recipe clock that stopped (see [BarnCRM Connector](connector.md#the-recipe-clock)) | Connector | **Nightly Jobs** panel (on unless switched off) |
 | 2:45 | Acknowledgment emails | Fundraising | Acknowledgments page (off until switched on) |

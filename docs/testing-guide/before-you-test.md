@@ -134,7 +134,7 @@ exactly as written, run it with `STRIP_APEX_INDENT=0`.
 Then give your login user the module admin permission sets:
 
 ```bash
-sf org assign permset --target-org <alias> --name Rollup_Builder_Admin --name Giving_Admin --name Volunteers_Admin --name Salesforce_Records_Sync --name Accounting_Export --name Inbound_Gifts --name Provider_Requests
+sf org assign permset --target-org <alias> --name Rollup_Builder_Admin --name Giving_Admin --name Volunteers_Admin --name Salesforce_Records_Sync --name Accounting_Export --name Inbound_Gifts
 ```
 
 To test Core alone (the Standard Edition with nothing else installed), skip this step and use a

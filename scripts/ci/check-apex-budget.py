@@ -130,9 +130,9 @@ CAPS = {
     # App Poll trigger, the erasure path, the backup destination and storage services, and the
     # full administrator check.
     "connector": 271_000,
-    # Mirror: the Case bridge to a service provider (hourly), the Nonprofit Cloud household and
-    # relationships kits, and the drift finding. The gift mirrors live in the giving package.
-    "mirror": 30_100,
+    # Mirror: the Nonprofit Cloud household and relationships kits, and the drift finding. The
+    # gift mirrors live in the giving package.
+    "mirror": 17_000,
     # Migration: the Migration Assistant (kits, runs, the staging job, its controller) and the
     # NPSP and Nonprofit Cloud household adoption and undo, with the post-install.
     "migration": 54_000,

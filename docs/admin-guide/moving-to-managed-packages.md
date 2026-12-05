@@ -51,7 +51,7 @@ had none).
 2. **Log the computer into the org.** Run `sf org login web --alias pilot` and sign in as the
    administrator. For the rehearsal, add `--instance-url https://test.salesforce.com`.
 3. **Build the mapping.** From the repository folder, run
-   `python3 scripts/migration/build_mapping.py --packages core,rollups,giving,mirror --output mapping.json`,
+   `python3 scripts/migration/build_mapping.py --packages core,rollups,giving --output mapping.json`,
    listing the BarnCRM packages you have installed. It prints how many kinds of record it will
    copy and which it leaves out, and why.
 4. **Write down your settings.** Open **BarnCRM Settings** and go through every section. Step 7
@@ -61,9 +61,7 @@ had none).
    With Rollup Builder, on the **Rollup Builder** tab of **BarnCRM Admin Console**, click **Stop the nightly
    recalculation**. In BarnCRM Settings: on **Error Log**, click **Stop**; on **Addresses**, under **Seasonal Address Swap**, stop the nightly
    swap. With Fundraising, on **Commitments**, click **Stop the nightly jobs**, and on
-   **Opportunity Mirror**, click **Stop Nightly Run**. With Mirror, turn off **Send Cases to a
-   service provider** and wait past the next quarter past the hour, when the hourly Case check
-   removes itself. If automation is paused, click **Resume
+   **Opportunity Mirror**, click **Stop Nightly Run**. If automation is paused, click **Resume
    automation**.
 6. **Check the kit can read everything.** Run
    `python3 scripts/migration/migrate.py check --org pilot --mapping mapping.json --namespace <old-ns>`.

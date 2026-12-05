@@ -630,16 +630,14 @@ What each BarnCRM package does today, grouped by module and category. Every modu
 | Fundraising owns the nonprofit setup steps | Minor | Fundraising contributes its own Setup Assistant steps (default fund and appeal, organization identity) and Health Check questions. |
 | Fundraising settings that ship on stay on | Minor | The first Fundraising settings save keeps on the settings that ship on (apply gifts to installments, household soft credits, receipt logo). |
 | New ship-on settings start on after an upgrade | Minor | A setting added in an upgrade that ships on is turned on once in an org that saved its settings before it, by the upgrade's post-install or a source deploy's setup step; an admin who turns it off afterwards keeps it off. A CI check makes every new ship-on checkbox join this step. No setting is on the list since the fresh-install cut-over; the step waits for the next one. |
-| Nightly job names in one style | Minor | Fundraising's nightly jobs, gift mirrors included, are named "BarnCRM Fundraising Ask Reminders" and the like, and Mirror's "BarnCRM Mirror: Case requests", and a scheduled job is never scheduled twice. Shipped import template names are in title casing. |
+| Nightly job names in one style | Minor | Fundraising's nightly jobs, gift mirrors included, are named "BarnCRM Fundraising Ask Reminders" and the like, and a scheduled job is never scheduled twice. Shipped import template names are in title casing. |
 
 ## Mirror
 
 | Feature | Type | What it does |
 |---|---|---|
-| Mirror needs only Core | Major | Mirror holds no gift feature, so an org installs Mirror with Core alone to send its Cases to a service provider. |
+| Mirror needs only Core | Major | Mirror holds no gift feature, so an org installs Mirror with Core alone. |
 | Gift mirrors part of Fundraising | Major | The Opportunity mirror, Campaign sync, Gift Transaction mirror, inbound gift API, accounting export and gift migration kits are part of BarnCRM Fundraising: one install, their settings in the Fundraising section's Gift Mirrors and Exports box, and Fundraising never needs Mirror. A CI check allows standard and Nonprofit Cloud object names in Fundraising only inside the gift mirror classes' string literals. |
-| Hourly Case check while Cases are open | Minor | Cases sent to a service provider are sent and their status pulled every hour at a quarter past, by one scheduled job; a one-row check first means an hour with no open request or Case makes no callout and no Error Log entry. The step on the Nightly Jobs card keeps the job scheduled, shows whether it is, and its switch stops it. |
-| Provider Requests permission set | Minor | Mirror's own extra permission on the Access page: read on the Provider Requests tab, now that Salesforce Records Sync is Fundraising's. |
 
 ### Integrations
 
@@ -652,7 +650,6 @@ What each BarnCRM package does today, grouped by module and category. Every modu
 | Accounting export | Major | Downloads gifts in a date range as a CSV with one row per fund, accounting codes and refunds as negative rows, ready for QuickBooks or Xero. |
 | Gift Transaction mirror | Major | Copies received gifts one way to Nonprofit Cloud Gift Transactions, with a designation per allocation for funds linked to a Gift Designation, in a step of BarnCRM Nightly Jobs and Run now, so native donor summaries, giving levels and Agentforce still see them. Off until chosen, needs a start date and a paid status checked against the org's values, and is hidden in orgs without Nonprofit Cloud. Refunds, in-kind and pending gifts are not copied; nothing is deleted. |
 | Gift Transaction reconciliation | Minor | Compares mirrored gifts and paid Gift Transactions for any date range, lists every difference, and copies a range again in one click. |
-| Cases sent to a service provider | Minor | Sends Salesforce Cases of a chosen Type to a service provider running BarnCRM Project Management, through its request API and an admin-made named credential: every hour while a Case or request is open, or at once from a flow action. The provider's request number, status and resolution come back each hour onto a Provider Request per Case; nothing is added to Case. Setting Send Cases to a service provider, off. In Mirror, which needs only Core. |
 | Mirror reconciliation page | Minor | Compares gifts and won Opportunities for any date range, lists differences, and fixes the gift side in one click. |
 | Mirror nightly catch-up | Minor | A step of BarnCRM Nightly Jobs catches up anything a save could not mirror; Health Check flags a stalled run. |
 | Mirror record type filter and start date | Minor | Limits which won Opportunities become gifts. |
@@ -666,7 +663,7 @@ What each BarnCRM package does today, grouped by module and category. Every modu
 | Using BarnCRM actions with AI | Minor | "Record Inbound Gift" describes itself and every input precisely, so a customer's own Agentforce agent or MCP server can choose and fill it; an admin guide page covers setup, access and cost. BarnCRM ships no AI. |
 | Money-only, repeatable export | Minor | Exports only Received, Refunded and Written off gifts; downloading changes nothing. |
 | Unposted-only export and Mark posted | Minor | Shows only gifts not yet posted and marks the exported gifts posted (with Fundraising's posting flag). |
-| Gift mirror permission sets | Minor | Three gift mirror sets on the Access page: Salesforce Records Sync (the Campaign sync, Opportunity mirror and Gift Transaction mirror pages), Accounting Export (reads the gift fields it exports, so no other Fundraising set is needed beside it) and Inbound Gifts (the API and the Record Inbound Gift action). These three are Fundraising's, and Mirror ships Provider Requests. |
+| Gift mirror permission sets | Minor | Three gift mirror sets on the Access page: Salesforce Records Sync (the Campaign sync, Opportunity mirror and Gift Transaction mirror pages), Accounting Export (reads the gift fields it exports, so no other Fundraising set is needed beside it) and Inbound Gifts (the API and the Record Inbound Gift action). These three are Fundraising's. |
 | Online giving through Zapier | Minor | An Admin Guide page of Zapier recipes that copy each new donation from Givebutter, Donorbox and similar tools into a Fundraising gift for the right person, recorded once by External Id (Zapier's Salesforce actions, or Mirror's Inbound Gift API through a web request); Stripe and PayPal go through the Payments module instead. Guidance only, the org's own Zapier account. |
 
 ## Volunteers
