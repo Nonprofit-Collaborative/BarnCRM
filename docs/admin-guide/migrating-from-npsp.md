@@ -24,8 +24,7 @@ When NPSP is installed in the same org as BarnCRM, you do not need files at all.
 [Migration Assistant](migration-assistant.md) reads NPSP's records directly, step by step, with
 the same preview, results and undo as a file import, and checks that the numbers match. Install
 the optional BarnCRM Admin and Data Management package, open the **Migration Assistant** tab and click **Start**
-on a kit (or, on **BarnCRM Settings**, **Integrations**, **Nonprofit Success Pack (NPSP)**, the
-kit's **Start Migration** button). Run the kits in the order listed.
+on a kit. Run the kits in the order listed.
 
 **NPSP People and Addresses** (BarnCRM Admin and Data Management):
 

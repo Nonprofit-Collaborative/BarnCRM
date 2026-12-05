@@ -119,7 +119,7 @@ These scripts cover what a person has to judge. Missing labels, button icons wit
 | 5 | In Record Finder, run any Households query. | The screen reader announces the **N rows found.** line without you moving focus to it. |
 | 6 | In Quick Gift Entry, press **Save** with **Donor** empty. | The error **Choose the person or organization who gave this gift.** is read together with the **Donor** field. |
 | 7 | In the Import wizard on **Check Columns**, move to the table. | The table is announced as **Check Columns** with column headers **Column in Your File**, **What It Means**, **First Values**. |
-| 8 | Open the **Integrations** page and find an external link such as **Learn More**. | The link shows a small new-window icon after its text. A screen reader reads **Learn More (opens in a new tab)**. |
+| 8 | Open **BarnCRM Settings** and find an external link such as **Learn More** beside a setting. | The link shows a small new-window icon after its text. A screen reader reads **Learn More (opens in a new tab)**. |
 
 **Cleanup:** None.
 

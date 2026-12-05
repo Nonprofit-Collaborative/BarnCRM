@@ -271,7 +271,7 @@ Note: Core's sample set has more than 12 people, so every count above holds; wit
 | 2 | Open the **Service Deliveries** tab, click **New**, choose the service, the household account, a Delivery Date and Attendance, and save. | The same message. |
 | 3 | Enroll a contact, then edit the enrollment: clear **Contact** and choose the organization account. | The same message. |
 | 4 | In a person account org, enroll a person account. | It saves. |
-| 5 | In an org with Nonprofit Cloud Program Management, run **Org Checkup**. | An information finding says the org also has Nonprofit Cloud Program Management, with no fix. BarnCRM Settings, **Integrations** lists it under **Alternatives to BarnCRM Modules**. In an org without either, neither appears. |
+| 5 | In an org with Nonprofit Cloud Program Management, run **Org Checkup**. | An information finding says the org also has Nonprofit Cloud Program Management, with no fix. In an org without it, the finding does not appear. |
 
 **Cleanup:** delete the test enrollments.
 

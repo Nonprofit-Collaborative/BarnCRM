@@ -223,9 +223,9 @@ person. BarnCRM has no dashboard that reads as each viewer.
 
 When the Outbound Funds Module (the free Salesforce.org package for awards you give) is installed
 in the same org, the [Migration Assistant](migration-assistant.md) copies its records into this
-module, with a preview, a check that the numbers match and undo for each step. Open **BarnCRM
-Settings**, **Integrations**, find **Outbound Funds Module** and click **Start Migration: Outbound
-Funds Programs and Awards**. You need Manage BarnCRM Settings and Manage Scholarships, and you
+module, with a preview, a check that the numbers match and undo for each step. Open the
+**Migration Assistant** tab, find **Outbound Funds Programs and Awards** and click **Start**. You
+need Manage BarnCRM Settings and Manage Scholarships, and you
 should see every Outbound Funds record.
 
 | Step | What it does |

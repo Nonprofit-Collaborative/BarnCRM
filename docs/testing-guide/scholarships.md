@@ -155,7 +155,7 @@ two users with the Team Member role (reviewer A and reviewer B), and a public gr
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **BarnCRM Settings**, **Integrations**, Outbound Funds Module. | **Start Migration: Outbound Funds Programs and Awards**. Click it: six steps, Programs first, the rest Waiting. |
+| 1 | Open the **Migration Assistant** tab. | **Outbound Funds Programs and Awards** with **Start**. Click it: six steps, Programs first, the rest Waiting. |
 | 2 | Run and load **Programs**, then **Cycles**. | An award program Community Grants, type Award, active, with one cycle Community Grants (Open, budget 50,000). Each **Verified**. |
 | 3 | Run and load **Applications**. | Two applications in that cycle: Garden Project (Awarded, 5,000 requested) and Library Hours (Declined). **Verified**. |
 | 4 | Run and load **Awards**. | One award of 4,000, Active, on the Garden Project application, for the same contact and organization. **Verified** (1 in the other app). |

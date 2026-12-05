@@ -52,7 +52,6 @@ import CustomMetadataManager from 'c/customMetadataManager';
 import EditionSetting from 'c/editionSetting';
 import FeatureSettings from 'c/featureSettings';
 import OrganizationAddressSettings from 'c/organizationAddressSettings';
-import IntegrationsPanel from 'c/integrationsPanel';
 import ImportFieldConnection from 'c/importFieldConnection';
 
 /** The page state key a link to a section uses: `c__section`, or the namespace's. */
@@ -60,7 +59,7 @@ const SECTION_STATE = '__section';
 const RECENT_LIMIT = 10;
 /** The stored name of the General section (SettingSections.GENERAL), not a display label. */
 const GENERAL_SECTION = 'General';
-/** The stored name of the Integrations section: a read-only page with nothing to save. */
+/** The stored name of the Integrations section: links only, with nothing to save. */
 const INTEGRATIONS_SECTION = 'Integrations';
 
 // The three household naming patterns are edited in the naming panel (a Component row), which
@@ -126,9 +125,6 @@ const OPTIMIZER_SECTIONS = {
   Error_Log_Optimizer_Link: 'errors'
 };
 
-/** Panels that save nothing: they get no "Saves on its own" cue. */
-const READ_ONLY_PANELS = ['integrationsPanel'];
-
 /** A Record Type List value, stored as developer names separated by commas, as a list. */
 function splitList(text) {
   if (typeof text !== 'string' || text.trim() === '') {
@@ -174,8 +170,6 @@ function coreComponent(name) {
       return FeatureSettings;
     case 'organizationAddressSettings':
       return OrganizationAddressSettings;
-    case 'integrationsPanel':
-      return IntegrationsPanel;
     case 'importFieldConnection':
       return ImportFieldConnection;
     default:
@@ -488,7 +482,7 @@ export default class SettingsConsole extends NavigationMixin(LightningElement) {
       ctor,
       navigatesAway: setting.dataType === 'Component' && !setting.component,
       navigationSection: OPTIMIZER_SECTIONS[setting.key],
-      savesOnItsOwn: Boolean(ctor) && !READ_ONLY_PANELS.includes(setting.component),
+      savesOnItsOwn: Boolean(ctor),
       // The button names its destination ("Open Rollup Builder"), else the generic wording.
       openLabel: setting.navigationLabel
         ? OPEN_NAMED.replace('{0}', setting.navigationLabel)

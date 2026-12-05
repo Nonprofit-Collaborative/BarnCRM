@@ -90,7 +90,7 @@ best); for step 5, an org where first-run setup is not finished.
 | 4 | In an org where setup is finished, repeat step 2. | The **Setup Complete** tile is at the bottom of the page, not the top. |
 | 5 | In an org where first-run setup is not finished, open the home page as admin, then as staff. | Admin: the setup window's close button is greyed out and Escape does nothing. Staff: "An administrator needs to finish setting up BarnCRM." with a **Close** button; **Close**, the close button and Escape each close the window. |
 | 6 | Open **Org Optimizer**, **Overview**. | The **Storage and Limits** tile shows an icon, not an empty square. |
-| 7 | Open **BarnCRM Settings**, **Integrations**, in an org without DLRS. | DLRS is not listed. In an org with DLRS installed, it is listed under **Complementary Apps** as **Installed in this org**. |
+| 7 | Run **Org Checkup** in an org without DLRS. | No finding names DLRS. In an org with DLRS installed, **Another App Does the Work of a BarnCRM Module** names it. |
 
 **Cleanup:** none.
 

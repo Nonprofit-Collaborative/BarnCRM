@@ -289,11 +289,11 @@ same way, per person. The automation pause is kept on **BarnCRM Automation Contr
 
 Every panel inside a section (Edition, Features, Module Manager, Error Digest, Adopt NPSP
 Households, household naming, the organization address, Sample Data, Custom Metadata,
-Automation, Access and the others) says **Saves on its own** beside its heading, except the
-read-only Integrations panel: what you do in it is saved by the panel itself, never
-by the bar, and does not count in the bar. A panel that has a **Save** button (household
-naming, the organization address) has it at the top of the panel, next to that cue. The **Integrations** section has nothing to
-save, so it has no save bar.
+Automation, Access and the others) says **Saves on its own** beside its heading: what you do in
+it is saved by the panel itself, never by the bar, and does not count in the bar. A panel that
+has a **Save** button (household naming, the organization address) has it at the top of the
+panel, next to that cue. The **Integrations** section holds only links (Open Migration Assistant,
+Open Integration Builder) with nothing to save, so it has no save bar.
 
 ## Sections and Their Boxes
 

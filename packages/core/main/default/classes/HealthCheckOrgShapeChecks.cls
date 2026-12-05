@@ -108,6 +108,56 @@ public with sharing class HealthCheckOrgShapeChecks {
 	@TestVisible
 	private static final String MIGRATION_TAB = 'Migration_Assistant';
 
+	/** Another installed product does the work of a BarnCRM module. */
+	public class OverlappingAppsCheck implements HealthCheckService.Check {
+		public HealthCheckService.Finding run() {
+			return overlappingAppsFinding();
+		}
+	}
+
+	/**
+	 * Every installed product that overlaps a BarnCRM module (`IntegrationAppService`), in one
+	 * information finding: use one or the other for the same records. Only an installed product is
+	 * ever named, so an org with none hears nothing. While the Migration package is installed the
+	 * fix opens the Migration Assistant, which lists the kits that move such a product's records
+	 * into BarnCRM.
+	 */
+	@TestVisible
+	private static HealthCheckService.Finding overlappingAppsFinding() {
+		List<IntegrationAppService.Overlap> overlaps = IntegrationAppService.installedOverlaps();
+		if (overlaps.isEmpty()) {
+			return null;
+		}
+		List<String> lines = new List<String>();
+		for (IntegrationAppService.Overlap overlap : overlaps) {
+			lines.add(
+				BarnHelp.text(
+					'Core',
+					'Core_HealthCheck_OverlappingAppsLine',
+					new List<Object>{ overlap.name, overlap.relatedModule }
+				)
+			);
+		}
+		HealthCheckService.Finding finding = new HealthCheckService.Finding(
+			'overlapping_apps',
+			BarnHelp.text('Core', 'Core_HealthCheck_OverlappingAppsTitle'),
+			BarnHelp.text(
+				'Core',
+				'Core_HealthCheck_OverlappingAppsDetail',
+				new List<Object>{ String.join(lines, '; ') }
+			),
+			HealthCheckService.SEVERITY_INFO,
+			HealthCheckService.CATEGORY_ORG_SHAPE
+		);
+		if (IntegrationAppService.migrationInstalled()) {
+			finding.withFix(
+				BarnHelp.text('Core', 'Core_HealthCheck_OverlappingAppsFix'),
+				'/lightning/n/' + NamespaceUtil.qualify(MIGRATION_TAB)
+			);
+		}
+		return finding;
+	}
+
 	/** How many households here are already the Nonprofit Cloud native ones. */
 	public class NativeHouseholdsCheck implements HealthCheckService.Check {
 		public HealthCheckService.Finding run() {

@@ -202,8 +202,8 @@ Every kit below needs the optional BarnCRM Admin and Data Management package, wh
 [Migration Assistant](migration-assistant.md#how-to-turn-it-on)); each kit is also listed, with
 **Start**, on its **Migration Assistant** tab.
 
-With BarnCRM Nonprofit installed in the same org, on **Integrations**, Nonprofit Cloud
-Fundraising, click **Start Migration: NPC Relationships and Affiliations**. The
+With BarnCRM Nonprofit installed in the same org, on the **Migration Assistant** tab, find
+**NPC Relationships and Affiliations** and click **Start**. The
 Migration Assistant ([Migration Assistant](migration-assistant.md)) runs two steps, each with a
 preview, a check and an undo:
 
@@ -236,8 +236,8 @@ that keeps people as person accounts:
 
 With BarnCRM Fundraising installed in the same org,
 you need no files at all.
-On **Integrations**, Nonprofit Cloud Fundraising, click **Start Migration: Nonprofit Cloud
-Gifts and Soft Credits**. The Migration Assistant ([Migration Assistant](migration-assistant.md))
+On the **Migration Assistant** tab, find **Nonprofit Cloud Gifts and Soft Credits** and click
+**Start**. The Migration Assistant ([Migration Assistant](migration-assistant.md))
 runs these steps in order, each with a preview and an undo:
 
 | Step | Reads | Makes |
@@ -268,7 +268,7 @@ if your org differs, a step reports the missing field by name and copies nothing
 ### The Nonprofit Cloud Households Kit
 
 With BarnCRM Admin and Data Management installed in the same org (BarnCRM Nonprofit is not
-needed), on **Integrations**, Nonprofit Cloud Fundraising, click **Start Migration: NPC Households**. Its one step, **Convert Nonprofit Cloud
+needed), on the **Migration Assistant** tab, find **NPC Households** and click **Start**. Its one step, **Convert Nonprofit Cloud
 Households**, is done under **Households** on the Migration Assistant tab, where you preview,
 confirm the count, run and, if you need to, undo the conversion. Each Nonprofit Cloud household becomes a BarnCRM
 household on the same account, with its members when household membership is set to

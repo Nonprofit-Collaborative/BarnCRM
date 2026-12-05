@@ -119,7 +119,6 @@ importNewFieldModal
 importResults
 importRowCorrection
 importRowRules
-integrationsPanel
 logicModelBuilder
 logicModelEvidence
 logicModelIndicators

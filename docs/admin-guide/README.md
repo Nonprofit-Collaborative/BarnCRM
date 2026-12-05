@@ -105,7 +105,6 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 | Setup Assistant | [setup-assistant.md](setup-assistant.md) | Core, with steps from Fundraising |
 | Editions | [editions.md](editions.md) | Core |
 | Module Manager | [module-manager.md](module-manager.md) | Core |
-| Integrations page, detected apps and migration links | [integrations.md](integrations.md) | Core |
 | Migration Assistant: its tab, kits from another app in the same org, ordered steps, verification, undo, retire checklist, when you are done; adding a kit | [migration-assistant.md](migration-assistant.md) | BarnCRM Admin and Data Management, kits in modules |
 | BarnCRM Settings console | [barncrm-settings.md](barncrm-settings.md) | Core |
 | Custom metadata (CMDT Manager) | [custom-metadata.md](custom-metadata.md) | Core |

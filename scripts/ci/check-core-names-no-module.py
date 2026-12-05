@@ -14,7 +14,7 @@ did. So:
 - Core's metadata XML names no module class, object, field, label, tab, app or permission set.
 - Core's Apex string literals name no module object, app or permission set, except in the
   files listed in ALLOWED_LITERALS, each of which holds such names as data on purpose.
-- The module catalog records and the Integrations page rows (ALLOWED_METADATA_PREFIXES) may
+- The module catalog records and the Integration App detection rows (ALLOWED_METADATA_PREFIXES) may
   name a module object as a value: detection reads by describe, never a static reference.
 """
 
@@ -44,7 +44,7 @@ ALLOWED_LITERALS = {
 
 # Module catalog records (BarnCRM_Module__mdt): their Probe_Object__c values name a module
 # object as data, which ModuleDetectionService resolves by describe at run time.
-# Integrations page rows (Integration_App__mdt): their Detection_Objects__c values name another
+# Recognized product rows (Integration_App__mdt): their Detection_Objects__c values name another
 # vendor's namespaced object (pmdm.Program__c), which can share a bare name with a module's.
 ALLOWED_METADATA_PREFIXES = ("BarnCRM_Module.", "Integration_App.")
 

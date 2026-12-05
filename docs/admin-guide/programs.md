@@ -26,15 +26,14 @@ everyone with a Programs permission set (the default), or only the people who ne
 
 - Programs is offered in the **Nonprofit Edition** only (see [Editions](editions.md)).
 - It needs BarnCRM Core and nothing else: not Fundraising, not Rollup Builder.
-- If the Program Management Module (PMM) is installed in your org, BarnCRM lists it on the
-  **Integrations** page as an alternative. Use one or the other for the same programs, not both.
+- If the Program Management Module (PMM) is installed in your org, Org Checkup names it as an
+  app that overlaps BarnCRM Programs. Use one or the other for the same programs, not both.
   To move PMM's records into BarnCRM, use the PMM migration kit ([Moving From PMM](#moving-from-pmm)).
 - **Nonprofit Cloud Program Management.** A Nonprofit Cloud org has its own standard **Program**
   and **Program Enrollment** objects. BarnCRM Programs keeps its own programs, enrollments and
   service deliveries and never reads or writes those objects, so the two share no records and can
   sit in the same org without conflict. Choose one for each program, so nobody counts the same
-  people twice. Where those objects are present, the **Integrations** page lists Nonprofit Cloud
-  Program Management as an alternative and Org Checkup notes it as information (see Health
+  people twice. Where those objects are present, Org Checkup notes it as information (see Health
   Check below).
 
 ## Installing
@@ -714,8 +713,7 @@ Read Only has no access. Erasing a person **deletes** their referrals (see below
 When the Program Management Module (PMM) is installed in the same org, the **PMM Programs and
 Services** kit of the [Migration Assistant](migration-assistant.md) copies its records into
 BarnCRM Programs, step by step, with a preview, a check that the numbers match and undo. Open
-**BarnCRM Settings**, **Integrations**, find **Program Management Module (PMM)** and click
-**Start Migration**. You need Manage BarnCRM Settings and admin access to Programs (the BarnCRM Admin role has both).
+the **Migration Assistant** tab, find **PMM Programs and Services** and click **Start**. You need Manage BarnCRM Settings and admin access to Programs (the BarnCRM Admin role has both).
 
 | Step | PMM records read | BarnCRM records made |
 |---|---|---|

@@ -41,7 +41,7 @@ GrantReportController # not yet
 HealthCheckLastRun # admin only: Org Checkup, an admin console
 HouseholdMergeController # not yet
 ImportRowCorrectionController # not yet
-IntegrationAppService # admin only: Integrations panel, an admin console
+IntegrationAppService # admin only: its kit references are read by the Migration Assistant, an admin tool
 MembershipController # not yet
 NpspHouseholdAdoptionController # admin only: NPSP household adoption, a one-time admin migration tool
 NpspHouseholdAdoptionService # admin only: called only by the NPSP household adoption tool

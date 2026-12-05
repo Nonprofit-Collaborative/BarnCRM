@@ -155,6 +155,7 @@ public with sharing class HealthCheckRunner {
 			'native_household_collision' => BarnHelp.text('Core', 'Core_HealthCheck_Step_NativeHouseholdCollision'),
 			'gift_sync' => BarnHelp.text('Core', 'Core_HealthCheck_Step_GiftSync'),
 			'multi_currency' => BarnHelp.text('Core', 'Core_HealthCheck_Step_MultiCurrency'),
+			'overlapping_apps' => BarnHelp.text('Core', 'Core_HealthCheck_Step_OverlappingApps'),
 			'admin_role' => BarnHelp.text('Core', 'Core_HealthCheck_Step_AdminRole'),
 			'users_without_access' => BarnHelp.text('Core', 'Core_HealthCheck_Step_UsersWithoutAccess'),
 			'profile_permissions' => BarnHelp.text('Core', 'Core_HealthCheck_Step_ProfilePermissions'),
@@ -222,6 +223,7 @@ public with sharing class HealthCheckRunner {
 		);
 		steps.add(new CheckStep('gift_sync', new HealthCheckOrgShapeChecks.GiftSyncCheck()));
 		steps.add(new CheckStep('multi_currency', new HealthCheckOrgShapeChecks.MultiCurrencyCheck()));
+		steps.add(new CheckStep('overlapping_apps', new HealthCheckOrgShapeChecks.OverlappingAppsCheck()));
 
 		if (HealthCheckService.canManageSettings()) {
 			steps.add(new CheckStep('admin_role', new HealthCheckAccessChecks.NoAdminCheck(accessCounts())));

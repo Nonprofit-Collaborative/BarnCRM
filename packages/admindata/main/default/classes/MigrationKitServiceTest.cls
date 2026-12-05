@@ -24,9 +24,7 @@ private class MigrationKitServiceTest {
 				new Integration_App__mdt(
 					DeveloperName = APP,
 					MasterLabel = 'Test App',
-					Category__c = 'Alternative',
-					Detection_Objects__c = 'Contact',
-					Show_Only_When_Installed__c = true
+					Detection_Objects__c = 'Contact'
 				)
 			},
 			new Set<String>{ 'contact' }

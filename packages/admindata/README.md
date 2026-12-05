@@ -150,5 +150,7 @@ Home page's Org Checkup tile (`hubHealthCheck`) and the badge it shares with thi
 page (`healthCheckBadge`); and the Help catalog entries and labels that Core and other modules also
 use. For migration: `MigrationKitExtension` and `MigrationCheck` (the seam a module's kit
 implements), `Migration_Kit__mdt`, `NpspHouseholdSource` (NPSP detection and the Household
-Upkeep guard), `HouseholdWriter.saveAdoptionChanges`, and the Integrations page, which shows
-Start Migration only while this package is installed.
+Upkeep guard), `HouseholdWriter.saveAdoptionChanges`, and `IntegrationAppService` (which other
+products are installed: the kits this package offers, and Org Checkup's note about an installed
+app that overlaps a BarnCRM module, whose fix opens the Migration Assistant while this package is
+installed).

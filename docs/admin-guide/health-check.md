@@ -105,6 +105,7 @@ Nothing is broken today.
 | Your Org | Whether your coexistence mode matches what was found. |
 | Your Org | Whether household membership is still set to the person's account while Person Accounts are on, which does not work. |
 | Your Org | Only with Nonprofit Cloud: whether your org has Nonprofit Cloud gift objects while BarnCRM Nonprofit (with Gift Transaction Sync) is not installed. |
+| Your Org | Whether an app installed in your org does the same work as part of BarnCRM (**Another App Does the Work of a BarnCRM Module**, information only), naming each app and the module it overlaps: NPSP, Nonprofit Cloud Fundraising, Volunteers for Salesforce, the Program Management Module, the Outbound Funds Module, Memberships Essentials or DLRS. An app that is not installed is never named. Use one or the other for the same records, not both. With BarnCRM Admin and Data Management installed, **Open Migration Assistant** opens the tab whose kits move an app's records into BarnCRM ([Migration Assistant](migration-assistant.md)). |
 | Settings | Whether household membership uses membership records while automatic household creation is off, which means no new person gets a household. |
 | Licenses | Whether the org uses more than one currency, which BarnCRM does not support yet. |
 | Access | Whether anyone holds the BarnCRM Admin role. |
