@@ -4,7 +4,7 @@
   <deploymentStatus>Deployed</deploymentStatus>
   <description>
     The Run Log: what a BarnCRM tool or job keeps so it can show progress or be undone, one row
-    per item, by Kind: Merge (one merge), Scan and Deactivation (an automation snapshot), Migration (one Migration Kit run), Household Adoption (one
+    per item, by Kind: Merge (one merge), Migration (one Migration Kit run), Household Adoption (one
     adopted Account), Connection (one replaced connector key), Receipt Run
     and Acknowledgment Run. Every query reads one kind. Public Read
     Only: each audience's permission set grants the object and only its own kinds' fields, so

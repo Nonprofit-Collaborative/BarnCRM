@@ -38,7 +38,7 @@ public without sharing class EmptyHouseholdTidyBatch implements Database.Batchab
 	 * Child objects that are the household's own bookkeeping, not records depending on it.
 	 * `RecordActionHistory` (a History) also matters for another reason: it is stored as a big
 	 * object, and a subquery on it with real rows ends the transaction with a platform fault no
-	 * catch can handle (found on `oi-test`). Big objects (`__b`) are skipped for the same reason.
+	 * catch can handle (found on a long-lived test org). Big objects (`__b`) are skipped for the same reason.
 	 */
 	private static final List<String> BOOKKEEPING_SUFFIXES = new List<String>{ 'Share', 'History', 'Feed', '__b' };
 	private static final Set<String> BOOKKEEPING_OBJECTS = new Set<String>{

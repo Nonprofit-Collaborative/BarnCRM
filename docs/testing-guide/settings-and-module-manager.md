@@ -120,7 +120,7 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 | 4 | On the **BarnCRM Volunteers** row, click **Turn Off**. | The row says **Installed and off**. **Turn On** replaces **Turn Off**. |
 | 5 | Open the **Home** tab and find the **Modules** card. | **BarnCRM Volunteers** shows **Off**. |
 | 6 | Back in **Modules**, click **Turn On** on the Volunteers row. | The row says **Installed** again. No error shows. |
-| 7 | Click **What an Uninstall Deletes** on the Volunteers row. | A box starts "Uninstalling this module deletes these records, and the fields it added to people, households and organizations. Export what you need first." and lists each object with a count (a `+` means at least that many), then **Open Installed Packages**. |
+| 7 | Click **What an Uninstall Deletes** on the Volunteers row. | A box starts "A package uninstalls whole, with every area it holds." and lists each object with a count (a `+` means at least that many): the Volunteers objects first, then those of the other BarnCRM Nonprofit areas installed (Fundraising, Programs and the rest), then **Open Installed Packages**. |
 | 8 | Click **Check again**. | The report box closes and the list reloads with the same statuses. |
 | 9 | Read the line under the list. | "Turning a module off stops its automation and keeps its records. It does not hide its tabs: to hide a module from someone, change their role on the Access page." |
 | 10 | In the **Nonprofit Modules** section, look at **Show Nonprofit Modules**. | It is ticked (it is ticked on every org until someone clears it, including an org that saved its settings earlier) and the six nonprofit modules from step 1 are listed under it. No "Installed nonprofit modules hidden" line shows. |

@@ -89,12 +89,12 @@
         <value>Before This Fix Runs</value>
     </labels>
     <labels>
-        <fullName>Core_HealthCheck_MirrorMissingTitle</fullName>
+        <fullName>Core_HealthCheck_GiftSyncMissingTitle</fullName>
         <categories>Core</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Title of the Fundraising gift mirror finding.</shortDescription>
-        <value>The Gift Transaction Mirror Is in the Fundraising Module</value>
+        <shortDescription>Title of the gift sync finding.</shortDescription>
+        <value>Gift Transaction Sync Comes With BarnCRM Nonprofit</value>
     </labels>
     <labels>
         <fullName>Core_HealthCheck_CountOrMore</fullName>

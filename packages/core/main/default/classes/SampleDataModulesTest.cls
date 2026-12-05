@@ -290,4 +290,29 @@ private class SampleDataModulesTest {
 			}
 		}
 	}
+
+	private static Set<String> installedNames() {
+		Set<String> names = new Set<String>();
+		for (SampleDataModule module : SampleDataModules.installed()) {
+			names.add(module.moduleName());
+		}
+		return names;
+	}
+
+	@IsTest
+	static void governanceHubSampleDataLoadsOnlyWhileTheFeatureIsOn() {
+		System.runAs(TestUsers.adminWithInstalledModules()) {
+			Set<String> whileOn = installedNames();
+			FeatureSwitchService.blankIsAllOnInTests = false;
+			Set<String> whileOff = installedNames();
+
+			System.assert(
+				FeatureSwitchService.isOn(FeatureSwitchService.GOVERNANCE_HUB) == false,
+				'the feature is off'
+			);
+			System.assert(whileOn.contains('CorporateHub'), 'with Governance Hub on, its set loads: ' + whileOn);
+			System.assert(!whileOff.contains('CorporateHub'), 'with it off, its set is left out: ' + whileOff);
+			System.assert(whileOff.contains('Core'), 'Core\'s own set still loads: ' + whileOff);
+		}
+	}
 }

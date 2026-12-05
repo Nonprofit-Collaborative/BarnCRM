@@ -21,7 +21,7 @@ private class HealthCheckGivingSelectorTest {
 	 * the close are not. `Status__c` also carries `<required>true</required>` in its own field
 	 * metadata, and that is enforced at the DML layer for a custom field, not only by the page
 	 * layout: an explicit `null` is rejected with REQUIRED_FIELD_MISSING on insert, confirmed
-	 * against oi-test while building this test. `GiftPostingLock.isInBooks` still reads a blank
+	 * against a test org while building this test. `GiftPostingLock.isInBooks` still reads a blank
 	 * status as Received, and `HealthCheckGivingSelector`'s query still matches `Status__c =
 	 * NULL` for parity with that rule and for any record that predates the requirement, but
 	 * this test cannot manufacture that row, so it is not part of the count this test asserts.

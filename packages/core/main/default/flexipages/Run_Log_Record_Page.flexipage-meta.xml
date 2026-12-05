@@ -149,25 +149,6 @@
         </visibilityRule>
       </fieldInstance>
     </itemInstances>
-    <itemInstances>
-      <fieldInstance>
-        <fieldItem>Record.Message__c</fieldItem>
-        <identifier>RecordField_Message</identifier>
-        <visibilityRule>
-          <booleanFilter>1 OR 2</booleanFilter>
-          <criteria>
-            <leftValue>{!Record.Kind__c}</leftValue>
-            <operator>EQUAL</operator>
-            <rightValue>Scan</rightValue>
-          </criteria>
-          <criteria>
-            <leftValue>{!Record.Kind__c}</leftValue>
-            <operator>EQUAL</operator>
-            <rightValue>Deactivation</rightValue>
-          </criteria>
-        </visibilityRule>
-      </fieldInstance>
-    </itemInstances>
     <name>Facet-run-column1</name>
     <type>Facet</type>
   </flexiPageRegions>
@@ -186,38 +167,6 @@
     <type>Facet</type>
   </flexiPageRegions>
   <flexiPageRegions>
-    <itemInstances>
-      <fieldInstance>
-        <fieldItem>Record.Restored_At__c</fieldItem>
-        <identifier>RecordField_RestoredAt</identifier>
-        <visibilityRule>
-          <criteria>
-            <leftValue>{!Record.Kind__c}</leftValue>
-            <operator>EQUAL</operator>
-            <rightValue>Deactivation</rightValue>
-          </criteria>
-        </visibilityRule>
-      </fieldInstance>
-    </itemInstances>
-    <itemInstances>
-      <fieldInstance>
-        <fieldItem>Record.Items__c</fieldItem>
-        <identifier>RecordField_Items</identifier>
-        <visibilityRule>
-          <booleanFilter>1 OR 2</booleanFilter>
-          <criteria>
-            <leftValue>{!Record.Kind__c}</leftValue>
-            <operator>EQUAL</operator>
-            <rightValue>Scan</rightValue>
-          </criteria>
-          <criteria>
-            <leftValue>{!Record.Kind__c}</leftValue>
-            <operator>EQUAL</operator>
-            <rightValue>Deactivation</rightValue>
-          </criteria>
-        </visibilityRule>
-      </fieldInstance>
-    </itemInstances>
     <itemInstances>
       <fieldInstance>
         <fieldItem>Record.State_JSON__c</fieldItem>
@@ -417,17 +366,7 @@
         <componentName>flexipage:fieldSection</componentName>
         <identifier>detailsSection</identifier>
         <visibilityRule>
-          <booleanFilter>1 OR 2 OR 3 OR 4 OR 5</booleanFilter>
-          <criteria>
-            <leftValue>{!Record.Kind__c}</leftValue>
-            <operator>EQUAL</operator>
-            <rightValue>Scan</rightValue>
-          </criteria>
-          <criteria>
-            <leftValue>{!Record.Kind__c}</leftValue>
-            <operator>EQUAL</operator>
-            <rightValue>Deactivation</rightValue>
-          </criteria>
+          <booleanFilter>1 OR 2 OR 3</booleanFilter>
           <criteria>
             <leftValue>{!Record.Kind__c}</leftValue>
             <operator>EQUAL</operator>

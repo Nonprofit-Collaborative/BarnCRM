@@ -102,10 +102,10 @@ does not exist, so the package installs where those objects do not.
   through describe; tests use its stand-ins. Off until
   the `Mirror_Gift_Transaction_Mirror_Direction` setting is chosen and a start date is set.
   See `docs/admin-guide/gift-transaction-mirror.md`.
-- **Migration kits.** `NpspGiftsKit` and `NpcGiftsKit` (gifts), `NpcHouseholdSource`
-  (Nonprofit Cloud households, the source Core's household conversion finds by name) and
-  `NpcRelationsKit` (Nonprofit Cloud relationships and affiliations), with their Migration Kit
-  and Import Template Default rows. See `docs/admin-guide/migrating-from-npsp.md`,
+- **Migration kits.** `NpspGiftsKit` and `NpcGiftsKit` (gifts) and `NpcRelationsKit`
+  (Nonprofit Cloud relationships and affiliations), with their Migration Kit and Import
+  Template Default rows. The Nonprofit Cloud household source and its kit ship in BarnCRM Admin
+  and Data Management, beside the household conversion. See `docs/admin-guide/migrating-from-npsp.md`,
   `docs/admin-guide/migrating-from-nonprofit-cloud.md` and
   `docs/admin-guide/nonprofit-cloud-households.md`.
 - **Nightly and Org Checkup.** `GivingNightlyJobProvider` adds the two mirror runs to BarnCRM

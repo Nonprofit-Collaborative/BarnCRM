@@ -46,7 +46,7 @@ org. These kits ship:
 - **NPC Relationships and Affiliations** (BarnCRM Nonprofit): copies relationships between
   people and links to organizations (not households). See
   [Migrating From Nonprofit Cloud](migrating-from-nonprofit-cloud.md#the-nonprofit-cloud-relationships-and-affiliations-kit).
-- **NPC Households** (BarnCRM Nonprofit): one step, **Convert Nonprofit Cloud Households** under
+- **NPC Households** (this package, BarnCRM Nonprofit not needed): one step, **Convert Nonprofit Cloud Households** under
   **Households** on the Migration Assistant tab, which makes each Nonprofit Cloud household a
   BarnCRM household on the same account, with its members, and can be undone there. See
   [Nonprofit Cloud Households](nonprofit-cloud-households.md).

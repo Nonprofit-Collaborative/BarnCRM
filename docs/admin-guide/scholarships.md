@@ -262,5 +262,6 @@ programs and everything under them; your own programs stay.
 
 ## Removing the Module
 
-Turn it off in BarnCRM Settings, **Modules**; the records stay. Uninstalling deletes the seven
-objects and their records; the Module Manager's uninstall report counts them first.
+Turn it off in BarnCRM Settings, **Modules**; the records stay. Uninstalling BarnCRM Nonprofit
+deletes the seven objects and their records, with those of its other areas; the Module
+Manager's uninstall report counts them all first.

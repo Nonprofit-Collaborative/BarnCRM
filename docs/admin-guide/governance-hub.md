@@ -212,7 +212,8 @@ the date received (today by default) and the **Due Date** (left blank, it become
 received plus 30 days when you save, and follows the date received if you correct it and never
 edited the due date; change it when you extend the deadline and it stays as you set it). The
 **Data Subject Request: set the due date** row on the Automations page turns this
-off. Tick **Identity Verified** once checked. Status is
+off; it also stands down while Governance Hub is not turned on. Tick **Identity Verified** once
+checked. Status is
 Received, In Progress, Completed, Refused or Withdrawn; a closed request needs its **Completed
 Date**. The owner gets one bell reminder before the due date.
 
@@ -328,7 +329,8 @@ Board Roster, Terms Ending Next 90 Days, Attendance This Year and Open Board Dis
 
 ## Sample Data
 
-**Load Sample Data** in BarnCRM Settings also loads a small, complete governance set: five
+Once Governance Hub is turned on, **Load Sample Data** in BarnCRM Settings also loads a small,
+complete governance set; until then it loads none of it. The set holds five
 Library Documents (three active, one draft, one retired) with three acknowledgments, five
 compliance obligations with three past cycles, five agreements with Core's sample organizations,
 two processing activities, a Board of Directors and a Finance Committee with seven seats held by

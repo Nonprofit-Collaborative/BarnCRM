@@ -512,7 +512,7 @@ private class HouseholdOfPersonControllerTest {
 	}
 
 	/**
-	 * PEOPLE-4, meaningful on a Person Account org only (oi-pa): the new person is a person
+	 * PEOPLE-4, meaningful on a Person Account org only: the new person is a person
 	 * account and joins the household through a membership on its account. Ends early where
 	 * the org has no person record type this user can create with.
 	 */

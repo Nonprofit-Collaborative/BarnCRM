@@ -13,7 +13,7 @@ path, whose packages must still build and install together. CI runs on scratch o
 limit is 10,000,000, so no org test notices growth.
 
 Size is measured the way the org measures it (ApexClass.LengthWithoutComments): every
-character of a non-test class or trigger except comments. oi-test agreed within 2%.
+character of a non-test class or trigger except comments. A long-lived test org agreed within 2%.
 
 Deploys and package builds strip the leading indentation of every class and trigger (scripts/packaging/strip-apex-indent.py), so the measure, the caps and the
 targets below are the stripped size, which is what an org counts; the raw size of the
@@ -72,7 +72,7 @@ CAPS = {
     # Fundraising: gifts, commitments, pledges, donor levels and the nightly donor pass, Edit
     # Funds, Quick Gift Entry, Giving at a Glance, Thank-Yous, the Ask Pipeline, donation pages
     # and portal payments, plus the gift mirrors, Campaign sync, the inbound gift API, the
-    # accounting export, the gift kits and the Nonprofit Cloud household and relations kits.
+    # accounting export, the gift kits, the Nonprofit Cloud relations kit and the household drift report.
     # Volunteers: Log Hours, Create Shifts Now, letters, the shift waitlist, groups and standing
     # sign-ups, the thank-you run, the minors check, public shift pages, shift and profile
     # forms, and sample volunteer profiles.
@@ -119,8 +119,9 @@ CAPS = {
     # allow-listed by describe, user mode, binds only); Address Verification (the Smarty
     # lookups, the handler, the job, the setup page controller and Org Checkup); the Migration
     # Assistant (kits, runs, the staging job) and the NPSP and Nonprofit Cloud household
-    # adoption and undo; each area's post-install.
-    "admindata": 370_000,
+    # adoption and undo, with the Nonprofit Cloud household source beside them (so the
+    # conversion needs no BarnCRM Nonprofit); each area's post-install.
+    "admindata": 378_000,
 }
 # Full suite means Core and every module in one development org. The target is
 # informational; the ceiling fails the check.

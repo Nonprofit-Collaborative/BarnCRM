@@ -58,7 +58,7 @@ private class RecordRetentionBatchTest {
 				Merged_Name__c = 'Recent'
 			);
 			// An old row of another admin tool shares the object and is kept until deleted.
-			Merge_Journal__c oldSnapshot = new Merge_Journal__c(Kind__c = 'Deactivation', Status__c = 'Done');
+			Merge_Journal__c oldSnapshot = new Merge_Journal__c(Kind__c = 'Migration', Status__c = 'Complete');
 			insert as system new List<Merge_Journal__c>{ old, recent, oldSnapshot };
 			Test.setCreatedDate(old.Id, Datetime.now().addDays(-366));
 			Test.setCreatedDate(oldSnapshot.Id, Datetime.now().addDays(-366));

@@ -10,13 +10,13 @@
  * it to name ordinary Accounts as NPSP households and to hand back NPSP values.
  *
  * It is also the base of a second source:
- * BarnCRM Nonprofit's `NpcHouseholdSource` overrides `key()`, the selection and the reads for Nonprofit
- * Cloud households, and `forKey` finds it by class name, so Core names no native
- * object here.
+ * BarnCRM Admin and Data Management's `NpcHouseholdSource` overrides `key()`, the selection and
+ * the reads for Nonprofit Cloud households, and `forKey` finds it by class name, so Core names
+ * no native object here.
  */
 @NamespaceAccessible
 public with sharing virtual class NpspHouseholdSource {
-	/** The two sources: NPSP is this class, NPC is BarnCRM Nonprofit's subclass. */
+	/** The two sources: NPSP is this class, NPC is BarnCRM Admin and Data Management's subclass. */
 	@NamespaceAccessible
 	public static final String NPSP = 'NPSP';
 	@NamespaceAccessible
@@ -24,7 +24,7 @@ public with sharing virtual class NpspHouseholdSource {
 	@TestVisible
 	private static final String NPC_CLASS = 'NpcHouseholdSource';
 
-	/** Test seam: the NPC source in use, where BarnCRM Nonprofit is not installed. */
+	/** Test seam: the NPC source in use, where BarnCRM Admin and Data Management is not installed. */
 	@TestVisible
 	private static NpspHouseholdSource npcInstance;
 
@@ -51,8 +51,8 @@ public with sharing virtual class NpspHouseholdSource {
 	}
 
 	/**
-	 * Sets the source of that key from another package's test (the Migration package's
-	 * adoption tests), where `@TestVisible` does not reach. Does nothing outside a test.
+	 * Sets the source of that key from another package's test (BarnCRM Admin and Data
+	 * Management's adoption tests), where `@TestVisible` does not reach. Does nothing outside a test.
 	 */
 	@NamespaceAccessible
 	public static void useForTest(String key, NpspHouseholdSource source) {

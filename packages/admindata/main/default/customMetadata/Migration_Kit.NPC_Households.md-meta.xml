@@ -20,7 +20,7 @@
     <field>Retire_Checklist_JSON__c</field>
     <value
       xsi:type="xsd:string"
-    >[{"key":"entry","text":"Ask staff to add and change household members on the BarnCRM household, so households are no longer kept in both places."},{"key":"naming","text":"If you use Nonprofit Cloud's automatic household naming, turn it off, so BarnCRM alone names the converted households."},{"key":"layouts","text":"Remove the Nonprofit Cloud household and group membership related lists from the page layouts staff use, once the BarnCRM household cards are on them."},{"key":"drift","text":"Open Org Checkup and settle any account it lists under Household Model Disagrees With Nonprofit Cloud."}]</value>
+    >[{"key":"entry","text":"Ask staff to add and change household members on the BarnCRM household, so households are no longer kept in both places."},{"key":"naming","text":"If you use Nonprofit Cloud's automatic household naming, turn it off, so BarnCRM alone names the converted households."},{"key":"layouts","text":"Remove the Nonprofit Cloud household and group membership related lists from the page layouts staff use, once the BarnCRM household cards are on them."},{"key":"drift","text":"With BarnCRM Nonprofit installed, open Org Checkup and settle any account it lists under Household Model Disagrees With Nonprofit Cloud."}]</value>
   </values>
   <values>
     <field>Extension_Class__c</field>

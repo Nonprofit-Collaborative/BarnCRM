@@ -6,19 +6,21 @@
 # words, case-sensitive: Opportunity, Campaign, Lead, Case, OpportunityContactRole,
 # CampaignMember, PersonAccount, IsPersonAccount, or any Industries GiftTransaction / __dlm
 # name. Those objects and fields may only be referenced behind dynamic Apex from the gift mirror
-# and Nonprofit Cloud files of packages/nonprofit, under the stricter rule below.
+# and Nonprofit Cloud files of packages/nonprofit (and the Nonprofit Cloud household source of
+# packages/admindata), under the stricter rule below.
 #
-# Fundraising's gift mirrors and the Nonprofit Cloud kits (packages/nonprofit)
+# Fundraising's gift mirrors and the Nonprofit Cloud kits (packages/nonprofit, packages/admindata)
 # ---------------------------------------------------------------------------
 # BarnCRM Nonprofit holds the Opportunity mirror, Campaign sync, the Gift Transaction mirror, the
 # inbound gift API, the accounting export, the NPSP and Nonprofit Cloud gift kits and the
-# Nonprofit Cloud household and relations kits, and must still install on a Platform-only org.
-# grep cannot tell a dynamic reference from a static one, so nonprofit stays in DIRS and two
+# Nonprofit Cloud relations kit, and must still install on a Platform-only org. BarnCRM Admin and
+# Data Management holds the Nonprofit Cloud household source beside the household conversion.
+# grep cannot tell a dynamic reference from a static one, so both stay in DIRS and two
 # narrow exceptions apply there, by path only:
-# - The Apex classes whose names match GIVING_MIRROR_APEX may hold these names in string
+# - The Apex classes whose paths match GIVING_MIRROR_APEX may hold these names in string
 #   literals and comments, and nowhere else: each is read with its comments and strings blanked
 #   (apex_source.strip), and any name left over (a static query, an SObject type, a field
-#   token) fails. Every other nonprofit class is checked exactly as every other package is.
+#   token) fails. Every other class is checked exactly as every other package's is.
 # - The files matching GIVING_MIRROR_TEXT (the mirror pages, labels, help catalog, settings
 #   rows, tabs and permission sets) hold the names as text a person reads, which refuses no
 #   deployment. Its object and field files are checked as declarations, below.
@@ -110,8 +112,8 @@ NPC_INCLUDES=(--include='*.cls' --include='*.trigger' --include='*.xml')
 
 # The gift mirror and Nonprofit Cloud files (see the note at the top). Paths are relative to the repo.
 GIVING_DIR=packages/nonprofit
-GIVING_MIRROR_APEX='^packages/nonprofit/main/default/classes/(CampaignSync|OpportunityMirror|OpportunityGiftService|GiftTransactionMirror|GiftMirror|MirrorSync|MirrorRunBatch|MirrorSettingsWriter|InboundGift|AccountingExport|NpspGiftsKit|NpcGiftsKit|NpcHouseholdSource|NpcRelationsKit)[A-Za-z]*\.cls$'
-GIVING_MIRROR_TEXT='^packages/nonprofit/main/default/(labels/Mirror[A-Za-z]+\.labels-meta\.xml|lwc/(campaignSync|opportunityMirror|giftTransactionMirror|accountingExport|mirrorPage)/.*|customMetadata/(Setting_Definition\.Mirror_[A-Za-z_]+|Migration_Kit\.(NPSP_Gifts|NPC_Gifts|NPC_Households|NPC_Relations)|Automation_Registry\.(Campaign_Sync|Opportunity_Mirror|Gift_Transaction_Mirror)|Access_Add_On\.(Salesforce_Records_Sync|Inbound_Gifts|Accounting_Export))\.md-meta\.xml|tabs/(Campaign_Sync|Opportunity_Mirror|Gift_Transaction_Mirror|Accounting_Export)\.tab-meta\.xml|permissionsets/(Salesforce_Records_Sync|Inbound_Gifts|Accounting_Export)\.permissionset-meta\.xml|customPermissions/Use_(Opportunity|Gift_Transaction)_Mirror\.customPermission-meta\.xml|staticresources/BarnHelp_Giving\.json|objects/.*)$'
+GIVING_MIRROR_APEX='^packages/(nonprofit/main/default/classes/(CampaignSync|OpportunityMirror|OpportunityGiftService|GiftTransactionMirror|GiftMirror|MirrorSync|MirrorRunBatch|MirrorSettingsWriter|InboundGift|AccountingExport|NpspGiftsKit|NpcGiftsKit|NpcRelationsKit)|admindata/main/default/classes/NpcHouseholdSource)[A-Za-z]*\.cls$'
+GIVING_MIRROR_TEXT='^packages/nonprofit/main/default/(labels/Mirror[A-Za-z]+\.labels-meta\.xml|lwc/(campaignSync|opportunityMirror|giftTransactionMirror|accountingExport|mirrorPage)/.*|customMetadata/(Setting_Definition\.Mirror_[A-Za-z_]+|Migration_Kit\.(NPSP_Gifts|NPC_Gifts|NPC_Relations)|Automation_Registry\.(Campaign_Sync|Opportunity_Mirror|Gift_Transaction_Mirror)|Access_Add_On\.(Salesforce_Records_Sync|Inbound_Gifts|Accounting_Export))\.md-meta\.xml|tabs/(Campaign_Sync|Opportunity_Mirror|Gift_Transaction_Mirror|Accounting_Export)\.tab-meta\.xml|permissionsets/(Salesforce_Records_Sync|Inbound_Gifts|Accounting_Export)\.permissionset-meta\.xml|customPermissions/Use_(Opportunity|Gift_Transaction)_Mirror\.customPermission-meta\.xml|staticresources/BarnHelp_Giving\.json|objects/.*)$'
 GIVING_TEXT=()
 
 MARKER='// detection-only:'
@@ -138,7 +140,7 @@ for DIR in "${DIRS[@]}"; do
     FILE="${LINE%%:*}"
     if [[ "$FILE" == *.cls || "$FILE" == *.trigger ]] && [[ "$LINE" == *"$MARKER"* ]]; then
       EXEMPTED+=("$LINE")
-    elif [[ "$DIR" == "$GIVING_DIR" ]] && [[ "$FILE" =~ $GIVING_MIRROR_APEX ]]; then
+    elif [[ "$FILE" =~ $GIVING_MIRROR_APEX ]]; then
       # Checked with comments and strings blanked, below.
       :
     elif [[ "$DIR" == "$GIVING_DIR" ]] && [[ "$FILE" =~ $GIVING_MIRROR_TEXT ]]; then
@@ -182,7 +184,7 @@ sys.path.insert(0, "scripts/ci")
 from apex_source import strip
 names = re.compile(os.environ["PATTERN"] + "|" + os.environ["NPC_PATTERN"])
 apex = re.compile(os.environ["APEX"])
-for path in sorted(glob.glob("packages/nonprofit/main/default/classes/*.cls")):
+for path in sorted(glob.glob("packages/*/main/default/classes/*.cls")):
     if " 2." in path or not apex.match(path):
         continue
     with open(path, encoding="utf-8") as handle:

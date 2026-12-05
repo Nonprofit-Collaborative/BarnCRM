@@ -126,7 +126,7 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 | Household names and greetings | [household-naming.md](household-naming.md) | Core |
 | Household merge and split | [household-merge-split.md](household-merge-split.md) | Core |
 | Coexistence mode | [coexistence-mode.md](coexistence-mode.md) | Core |
-| Nonprofit Cloud households, Household Model and conversion | [nonprofit-cloud-households.md](nonprofit-cloud-households.md) | Core (guards, Household Model), BarnCRM Admin and Data Management (the conversion section) and BarnCRM Nonprofit (conversion source, kit, drift report), only in an org with Nonprofit Cloud |
+| Nonprofit Cloud households, Household Model and conversion | [nonprofit-cloud-households.md](nonprofit-cloud-households.md) | Core (guards, Household Model), BarnCRM Admin and Data Management (the conversion section, its source and kit) and BarnCRM Nonprofit (drift report), only in an org with Nonprofit Cloud |
 | Adopt NPSP households | [npsp-households.md](npsp-households.md) | BarnCRM Admin and Data Management (Core detects NPSP), only in an org with NPSP |
 | Relationships | [relationships.md](relationships.md) | Core |
 | Affiliations | [affiliations.md](affiliations.md) | Core |

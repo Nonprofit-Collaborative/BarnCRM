@@ -115,7 +115,7 @@ private class ImportUndoTest {
 	 * The same, with the passes from `freshFrom` on given their own governor limits. For a test
 	 * whose assertions rest on an earlier delete pass than the households one: in the job that
 	 * pass's chunk has its own limits, here it would share what the setup and the passes before
-	 * it spent, and an org with more automation on a new person (oi-test) spends more of it.
+	 * it spent, and an org with more automation on a new person spends more of it.
 	 */
 	private static void undo(Import_Batch__c batch, Datetime undoStartedAt, String freshFrom) {
 		Integer total = ImportUndoService.preview(batch.Id).total;

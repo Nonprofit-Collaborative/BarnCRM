@@ -37,6 +37,14 @@ public with sharing class SampleDataModules {
 		'PortalSampleData'
 	};
 
+	/**
+	 * Sample sets of a Core feature, by set, with the feature (`FeatureSwitchService`) that
+	 * must be on for the set to load: a feature that is off has no tabs to show its records.
+	 */
+	private static final Map<String, String> FEATURE_OF_SET = new Map<String, String>{
+		'CorporateHubSampleData' => FeatureSwitchService.GOVERNANCE_HUB
+	};
+
 	/** Injected by the tests, which have no other package to resolve a real module from. */
 	@NamespaceAccessible
 	@TestVisible
@@ -58,7 +66,11 @@ public with sharing class SampleDataModules {
 	/** Each class looked up so far this transaction, null when it is not installed. */
 	private static Map<String, SampleDataModule> found = new Map<String, SampleDataModule>();
 
-	/** Every module sample data set this org actually has, in load order. */
+	/**
+	 * Every module sample data set this org actually has, in load order. A Core feature's set
+	 * (`FEATURE_OF_SET`) counts only while its feature is on, so turning the feature on is what
+	 * lets its sample records load.
+	 */
 	public static List<SampleDataModule> installed() {
 		if (moduleOverride != null) {
 			return moduleOverride;
@@ -69,6 +81,9 @@ public with sharing class SampleDataModules {
 			SampleDataFile.preload(MODULE_CLASS_NAMES);
 		}
 		for (String className : MODULE_CLASS_NAMES) {
+			if (FEATURE_OF_SET.containsKey(className) && !FeatureSwitchService.isOn(FEATURE_OF_SET.get(className))) {
+				continue;
+			}
 			if (!found.containsKey(className)) {
 				found.put(className, resolve(className));
 			}

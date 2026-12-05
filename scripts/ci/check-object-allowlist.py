@@ -131,13 +131,8 @@ ALLOWED = {
     "Report": "reports not run for a year, read by Org Optimizer's Unused setup section. Platform feature, every edition; queried dynamically, so it cannot break the compile.",
     "PermissionSetGroupComponent": "which permission sets are inside a group, so Unused setup does not call them unassigned. Platform feature, every edition; queried dynamically.",
     "FlowDefinitionView":"inactive flows, read by Org Optimizer's Unused setup section. Platform feature, every edition; queried dynamically.",
-    # Tooling API objects, read by Scan Org Automation through the org connection.
-    # Named only in callout query strings, so they cannot break the compile.
-    "CustomField": "the BarnCRM Automation Control fields a formula or flow refers to, for Covered by Pause All. Tooling API, every edition with API access.",
-    "MetadataComponentDependency": "what refers to Check BarnCRM Automation or the setting, for Covered by Pause All. Tooling API, every edition with API access.",
-    "ValidationRule": "the org's validation rules on the Automation Control tab, and the ones Deactivate Org Flows and Validation Rules turns off and restores. Tooling API, every edition with API access.",
-    "FlowDefinition": "a flow's active version, saved before Deactivate Org Flows and Validation Rules turns it off and put back by Restore. Tooling API, every edition with API access.",
-    "WorkflowRule": "the org's workflow rules on the Automation Control tab. Tooling API, every edition with API access.",
+    # Tooling API objects, written through the org connection.
+    # Named only in callout strings, so they cannot break the compile.
     "PlatformEventSubscriberConfig": "the running user of the Integration Builder Integration User lane's event trigger, written when an admin chooses the integration user. Tooling API text only, never compiled; every edition with platform events and API access.",
     "Site": "the org's active Salesforce Sites and their guest users, for public forms' Org Checkup and links. Setup object in every edition BarnCRM supports, read only.",
     "SiteDetail": "a Salesforce Site's secure address, for public form links. Setup object in every edition BarnCRM supports, read only.",

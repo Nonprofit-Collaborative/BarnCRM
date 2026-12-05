@@ -243,6 +243,36 @@ private class ModuleManagerServiceTest {
 	}
 
 	@IsTest
+	static void theReportCountsEveryAreaOfThePackageThatUninstallsTogether() {
+		System.runAs(TestUsers.admin()) {
+			volunteersInstalled();
+			// Volunteers and Giving ship in one package, Events in its own.
+			ModuleManagerService.ownedObjects = new Map<String, List<String>>{
+				'Giving' => new List<String>{ 'Setting_Change__c' },
+				MODULE => new List<String>{ 'Error_Log__c' },
+				'Events' => new List<String>{ 'Merge_Journal__c' }
+			};
+
+			Test.startTest();
+			List<ModuleManagerService.RecordCount> report = ModuleManagerService.uninstallReport(MODULE);
+			Test.stopTest();
+
+			Assert.areEqual(2, report.size(), 'The other area of the same package is counted, another package is not');
+			Assert.areEqual(
+				Schema.SObjectType.Error_Log__c.getLabelPlural(),
+				report[0].objectLabel,
+				'The module\'s own records come first'
+			);
+			Assert.areEqual(Schema.SObjectType.Setting_Change__c.getLabelPlural(), report[1].objectLabel);
+			Assert.areEqual(
+				new List<String>{ 'CorporateHub' },
+				ModuleDetectionService.samePackage('CorporateHub'),
+				'A Core feature stands alone'
+			);
+		}
+	}
+
+	@IsTest
 	static void countsShareTheQueryRowLimitSoTheReportAlwaysOpens() {
 		System.runAs(TestUsers.admin()) {
 			volunteersInstalled();

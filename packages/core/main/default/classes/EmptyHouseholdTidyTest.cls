@@ -404,7 +404,7 @@ private class EmptyHouseholdTidyTest {
 		Assert.isTrue(EmptyHouseholdTidyBatch.isBookkeeping('AccountShare'));
 		Assert.isTrue(EmptyHouseholdTidyBatch.isBookkeeping('AccountHistory'));
 		Assert.isTrue(EmptyHouseholdTidyBatch.isBookkeeping('FeedItem'));
-		// A subquery on this big-object-backed history faults past any catch (found on oi-test).
+		// A subquery on this big-object-backed history faults past any catch (found on a long-lived test org).
 		Assert.isTrue(EmptyHouseholdTidyBatch.isBookkeeping('RecordActionHistory'));
 		Assert.isTrue(EmptyHouseholdTidyBatch.isBookkeeping('Archive__b'));
 		Assert.isFalse(EmptyHouseholdTidyBatch.isBookkeeping('Contact'));

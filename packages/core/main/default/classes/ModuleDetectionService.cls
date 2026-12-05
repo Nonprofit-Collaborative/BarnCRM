@@ -292,6 +292,25 @@ public with sharing class ModuleDetectionService {
 		return here;
 	}
 
+	/**
+	 * The catalog names of every area shipped in the same package as this one, itself first:
+	 * uninstalling the package removes all of them together. Just itself for a Core feature,
+	 * which no uninstall removes on its own.
+	 */
+	public static List<String> samePackage(String moduleName) {
+		List<String> names = new List<String>{ moduleName };
+		BarnCRM_Module__mdt own = catalogRow(moduleName);
+		if (own == null || isCoreFeature(own) || String.isBlank(own.Package_Folder__c)) {
+			return names;
+		}
+		for (BarnCRM_Module__mdt row : catalog()) {
+			if (row.DeveloperName != moduleName && own.Package_Folder__c.equalsIgnoreCase(row.Package_Folder__c)) {
+				names.add(row.DeveloperName);
+			}
+		}
+		return names;
+	}
+
 	/** True when the catalog says the chosen edition (Standard before one is chosen) offers it. */
 	@NamespaceAccessible
 	public static Boolean isOffered(String moduleName) {

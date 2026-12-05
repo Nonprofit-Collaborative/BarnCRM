@@ -396,18 +396,25 @@ public with sharing class ModuleManagerService {
 	}
 
 	/**
-	 * How many records of each kind the module owns, which uninstalling it would delete.
-	 * Counted in system mode: an administrator who cannot see a record still loses it, so a
-	 * user mode count would under-state the loss. Only counts are returned, never a record, and
-	 * the controller allows it only to someone who may manage settings.
+	 * How many records of each kind the module's package owns, which uninstalling it would
+	 * delete: the module's own kinds first, then those of every other area in the same package,
+	 * because a package uninstalls whole. Counted in system mode: an administrator who cannot
+	 * see a record still loses it, so a user mode count would under-state the loss. Only counts
+	 * are returned, never a record, and the controller allows it only to someone who may manage
+	 * settings.
 	 */
 	public static List<RecordCount> uninstallReport(String moduleName) {
 		ModuleStatus row = switchable(moduleName);
 		List<RecordCount> lines = new List<RecordCount>();
-		List<String> objects = ownedObjects.get(row.name);
+		List<String> objects = new List<String>();
+		for (String area : ModuleDetectionService.samePackage(row.name)) {
+			if (ownedObjects.containsKey(area)) {
+				objects.addAll(ownedObjects.get(area));
+			}
+		}
 		Map<String, Schema.SObjectType> describes = NamespaceUtil.globalDescribe();
 		List<String> apiNames = new List<String>();
-		for (String unqualified : objects == null ? new List<String>() : objects) {
+		for (String unqualified : objects) {
 			String apiName = ModuleDetectionService.resolveObject(unqualified);
 			if (apiName != null) {
 				apiNames.add(apiName);

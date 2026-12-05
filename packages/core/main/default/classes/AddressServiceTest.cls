@@ -744,7 +744,7 @@ private class AddressServiceTest {
 	/**
 	 * The address panel on a person account page saves through the account lookup. The
 	 * address is moved to the person lookup, so it reaches the person's mailing address.
-	 * Needs real person accounts of a type the running user is given (oi-pa).
+	 * Needs real person accounts of a type the running user is given (a Person Accounts org).
 	 */
 	@IsTest
 	static void anAddressAddedOnAPersonAccountBelongsToThePerson() {

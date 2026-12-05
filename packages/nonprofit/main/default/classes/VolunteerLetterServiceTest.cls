@@ -386,7 +386,7 @@ private class VolunteerLetterServiceTest {
 			}
 		}
 		if (person == null) {
-			// An org without person accounts (oi-test): this path runs on oi-pa.
+			// An org without person accounts: this path runs on a Person Accounts org.
 			Assert.isFalse(
 				OrgShapeDetector.hasPersonAccounts() && OrgShapeDetector.creatablePersonRecordTypeId() != null,
 				'A person account could have been made.'
