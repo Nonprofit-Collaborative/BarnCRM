@@ -620,6 +620,21 @@ private class AccessServiceTest {
 	}
 
 	@IsTest
+	static void theSampleDataTabCanBeGivenToSomeoneWhoIsNotAnAdmin() {
+		System.runAs(TestUsers.withPermissionSets(MARIA_SETS)) {
+			AccessService.AddOn sampleData;
+			for (AccessService.AddOn addOn : AccessService.getAddOns()) {
+				if (addOn.developerName == 'Sample_Data') {
+					sampleData = addOn;
+				}
+			}
+
+			Assert.isNotNull(sampleData, 'Core\'s own Access Add-On row lists Sample Data on the page');
+			Assert.isTrue(String.isNotBlank(sampleData.description), 'And says what it grants');
+		}
+	}
+
+	@IsTest
 	static void getAddOnsListsTheSixCoreAddOnsAndWarnsOnTheDestructiveOnes() {
 		AccessService.stubbedModuleAddOns = new List<Access_Add_On__mdt>();
 		System.runAs(TestUsers.withPermissionSets(MARIA_SETS)) {

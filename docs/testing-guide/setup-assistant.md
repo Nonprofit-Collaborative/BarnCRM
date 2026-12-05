@@ -152,17 +152,17 @@ Note: in an org that stores people as accounts, confirming step 2 also switches 
 
 ## T-SA-09: Sample Data and the Assistant Without Permission
 
-**Purpose:** confirm only administrators get the Sample Data tab, and a user without Manage BarnCRM Settings cannot load or remove sample data or see the checklist.
+**Purpose:** confirm only administrators, and people given the Sample Data extra permission, get the Sample Data tab, and a user without Manage BarnCRM Settings cannot load or remove sample data or see the checklist.
 **Prerequisites:** read-only user, then staff user.
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | As read-only, open the App Launcher and search for "Sample Data". | No **Sample Data** tab: only the BarnCRM Admin role gives it. |
+| 1 | As read-only, open the App Launcher and search for "Sample Data". | No **Sample Data** tab: of the roles, only BarnCRM Admin gives it. |
 | 2 | Open **Home**. | No **Setup Checklist** and no **Setup Complete** tile. |
 | 3 | Repeat steps 1 and 2 as staff. | The same. |
-| 4 | As admin, in Setup create a permission set `Sample Data Test` with the **Sample Data** tab visible and the `SampleDataController` Apex class, and assign it to the staff user. As staff, open the **Sample Data** tab. | The card shows its status and counts, and "You need the Manage BarnCRM Settings permission to load or remove sample data." There is no **Load Sample Data** or **Remove Sample Data**. |
+| 4 | As admin, open the **Access** page, choose the staff user, and give **Sample Data** under **Extra Permissions**. As staff, open the **Sample Data** tab. | The extra permission's sentence says it opens the Sample Data tab. The card shows its status and counts, and "You need the Manage BarnCRM Settings permission to load or remove sample data." There is no **Load Sample Data** or **Remove Sample Data**. |
 
-**Cleanup:** Delete the `Sample Data Test` permission set.
+**Cleanup:** On the **Access** page, take **Sample Data** away from the staff user.
 
 ## T-SA-10: In-App Tips
 

@@ -3,12 +3,16 @@
   <hasActivationRequired>false</hasActivationRequired>
   <label>Archive Admin</label>
   <description>
-    Archived Records for someone who is not a BarnCRM Admin, on the Archive and Backup tab.
-    With BarnCRM Bulk Delete, archive rules and restore too. In no role. Grants the Archived
-    Record object only.
+    Archived Records for someone who is not a BarnCRM Admin, on the Archive and Backup and
+    Data Manager tabs. With BarnCRM Bulk Delete, archive rules and restore too. In no role.
+    Grants the Archived Record object only.
   </description>
   <classAccesses>
     <apexClass>ArchiveController</apexClass>
+    <enabled>true</enabled>
+  </classAccesses>
+  <classAccesses>
+    <apexClass>DataManagerController</apexClass>
     <enabled>true</enabled>
   </classAccesses>
   <customPermissions>
@@ -56,6 +60,10 @@
   </objectPermissions>
   <tabSettings>
     <tab>Archive_And_Backup</tab>
+    <visibility>Visible</visibility>
+  </tabSettings>
+  <tabSettings>
+    <tab>Data_Manager</tab>
     <visibility>Visible</visibility>
   </tabSettings>
 </PermissionSet>

@@ -182,7 +182,9 @@ Hub's sample set (a document library, a compliance calendar, agreements, process
 and a board with its meetings) ships in Core and loads only once the Governance Hub feature is
 turned on in **BarnCRM Settings**, **General**; turn it on first, then load or reload sample data.
 
-The **BarnCRM Admin** role gives the **Sample Data** tab; no other role has it.
+The **BarnCRM Admin** role gives the **Sample Data** tab; no other role has it. To let
+someone else see it, give them the **Sample Data** extra permission on the
+[Access](access.md) page; loading and removing still need **Manage BarnCRM Settings**.
 
 1. Open the **Sample Data** tab. **BarnCRM Settings**, **General**, **Sample Data** opens it
    too; type "sample" in the settings search box if you do not see it. The tab opens with the
@@ -336,8 +338,9 @@ household records, names, greetings, member counts, and Members panel.
   select **Remove Sample Data** again.
 - **Not having the permission.** If the **Load Sample Data** button does not appear, you
   are missing **Manage BarnCRM Settings**. Ask an administrator to grant it from the
-  **Access** page, not from Setup. If the **Sample Data** tab itself is missing, you do not
-  have the **BarnCRM Admin** role, which is the only role the tab comes with.
+  **Access** page, not from Setup. If the **Sample Data** tab itself is missing, you have neither
+  the **BarnCRM Admin** role, the only role the tab comes with, nor the **Sample Data** extra
+  permission from the **Access** page.
 
 ## Reference
 

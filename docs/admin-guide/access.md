@@ -212,7 +212,7 @@ A few BarnCRM features are in no role on purpose, because most people should not
 and a module's own permission sets cannot be in a Core role. You give them to a person on this
 page too, alongside their role, under **Extra Permissions**. You never need Setup for them.
 
-Core's six are always listed:
+Core's seven are always listed:
 
 | Extra permission | What it lets the person do |
 |---|---|
@@ -222,6 +222,7 @@ Core's six are always listed:
 | BarnCRM Erase People | Erase a person on their request (the right to be forgotten), which cannot be undone. Marked with a warning. |
 | BarnCRM Duplicate Review | Review suggested duplicate people and households, including reading the **Review** list on the Duplicate Matching tab (scanning, dismissing and merging there stay with BarnCRM Admin). Works only for people with a Sales Cloud or Service Cloud license. |
 | BarnCRM Metadata Admin | Save changes on the Custom metadata page of BarnCRM Settings and in matching logic, which change the org's configuration. BarnCRM Admin already includes this, so it is only for someone who is not a BarnCRM Admin. |
+| Sample Data | Open the **Sample Data** tab and see what sample data is loaded. Loading and removing it also need **Manage BarnCRM Settings**. BarnCRM Admin already includes it, so it is only for someone who is not a BarnCRM Admin. |
 
 A module's sets are listed after them, only where that module is installed:
 
@@ -234,7 +235,7 @@ A module's sets are listed after them, only where that module is installed:
 | Salesforce Records Sync | Fundraising | Open the Campaign Sync, Opportunity Mirror and Gift Transaction Mirror pages and edit the IDs they keep. Creating Campaigns, Opportunities or Gift Transactions also needs that object's access in Setup (and, for Campaigns, the Marketing User box on the person's user). |
 | Accounting Export | Fundraising | Download gifts as a CSV file for your accounting system and mark them posted. Reads the gift fields the file shows, so it needs no other Fundraising set beside it. Which gifts appear still follows your org's sharing. |
 | Inbound Gifts | Fundraising | For an integration, flow or AI assistant user only: record gifts another system sends, through the Inbound Gift API or the Record Inbound Gift action. It needs nothing else from BarnCRM. |
-| Archive Admin | Admin and Data Management | See records archived to the big object ([Archive Rules](archive-rules.md#who-can-see-archived-records)) on the Archive and Backup tab, for someone who is not a BarnCRM Admin. Each archived record shows every field the person who archived it could read. With BarnCRM Bulk Delete too, run archive rules and restore records. Nothing else of BarnCRM Admin. |
+| Archive Admin | Admin and Data Management | See records archived to the big object ([Archive Rules](archive-rules.md#who-can-see-archived-records)) on the Archive and Backup tab, for someone who is not a BarnCRM Admin; the Data Manager tab comes with it, for its Archived Records tile. Each archived record shows every field the person who archived it could read. With BarnCRM Bulk Delete too, run archive rules and restore records. Nothing else of BarnCRM Admin. |
 
 The other module sets (Volunteers Admin, Staff and Read Only, Rollup Builder, Org Optimizer
 Admin and Org Optimizer, and every other module's) are not listed, because they follow the roles

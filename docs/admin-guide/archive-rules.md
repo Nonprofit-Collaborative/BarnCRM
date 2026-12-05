@@ -175,7 +175,8 @@ and Archived Records panels say so. Give these only to people who may see every 
 
 To give someone who is not a BarnCRM Admin access, open the [Access](access.md) page, choose the
 person, and add **Archive Admin** under **Extra Permissions**. With it alone they can look
-archived records up on the **Archive and Backup** tab (from the App Launcher). Add **BarnCRM Bulk
+archived records up on the **Archive and Backup** tab, or from the **Data Manager** tab's
+Archived Records tile (both from the App Launcher). Add **BarnCRM Bulk
 Delete** as well for them to run archive rules and restore records. Archive Admin grants nothing
 else of BarnCRM Admin: no settings, no Error Log, no other tools.
 
