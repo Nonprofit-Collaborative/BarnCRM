@@ -16,6 +16,7 @@
         "MapController": {"enabled": "true"},
         "MatchSourceController": {"enabled": "true"},
         "RecordInspectorController": {"enabled": "true"},
+        "SampleDataController": {"enabled": "true"},
         "WhereUsedController": {"enabled": "true"}
       },
       "customPermissions": {
@@ -128,7 +129,8 @@
       "tabSettings": {
         "Automation": {"visibility": "Visible"},
         "Merge_Journal__c": {"visibility": "Visible"},
-        "Record_Inspector": {"visibility": "Visible"}
+        "Record_Inspector": {"visibility": "Visible"},
+        "Sample_Data": {"visibility": "Visible"}
       },
       "userPermissions": {
         "ViewRoles": {"enabled": "true"},

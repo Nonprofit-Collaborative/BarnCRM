@@ -1,6 +1,6 @@
 # Sample Data
 
-**Package:** BarnCRM Sample Data (optional, both editions)
+**Package:** BarnCRM Core (both editions)
 
 ## 1. What It Does
 
@@ -175,17 +175,11 @@ core sample people are not there.
 
 ## 2. How to Turn It On
 
-Sample data comes with the optional **BarnCRM Sample Data** package, offered in both editions
-and needing Core only (see [Installing](installing.md)). Install it in a sandbox, scratch org
-or demo org; uninstall it when you no longer need sample records. The sample sets of the
-other modules (Fundraising, Volunteers and the rest) ship in those modules and load through
-this package.
+Sample data is part of BarnCRM Core, so there is nothing to install. Load it only in a
+sandbox, scratch org or demo org. The sample sets of the other modules (Fundraising,
+Volunteers and the rest) ship in those modules and load through Core's loader.
 
-The package gives the **Sample Data** tab (its **Sample Data** permission set) to everyone
-with the **BarnCRM Admin** role, and to no other role. BarnCRM gives permission sets but never
-takes one away, so a staff or read-only user who already holds **Sample Data** keeps the tab
-until you remove it: in Setup, open the user, then **Permission Set Assignments**, and remove
-**Sample Data**.
+The **BarnCRM Admin** role gives the **Sample Data** tab; no other role has it.
 
 1. Open the **Sample Data** tab. **BarnCRM Settings**, **General**, **Sample Data** opens it
    too; type "sample" in the settings search box if you do not see it. The tab opens with the
@@ -207,8 +201,7 @@ until you remove it: in Setup, open the user, then **Permission Set Assignments*
    open **BarnCRM Settings > Rollups** and select **Recalculate**; the nightly run would also
    correct it tonight.
 
-If you came here from the Setup Assistant, its **Sample data** step opens this tab when
-the package is installed, and otherwise says how to get it. Loading sample data is entirely optional; skipping it does not block any
+If you came here from the Setup Assistant, its **Sample data** step opens this tab. Loading sample data is entirely optional; skipping it does not block any
 other step.
 
 You need the **Manage BarnCRM Settings** permission to load or remove sample data.

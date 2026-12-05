@@ -58,7 +58,6 @@ SOURCES = [
     "packages/admindata/main/**/*.cls",
     "packages/connector/main/**/*.cls",
     "packages/mirror/main/**/*.cls",
-    "packages/sampledata/main/**/*.cls",
 ]
 OPT_OUT = re.compile(r"//\s*runs-as:\s*deploying user\s*\(\s*\S[^\n]*\)", re.I)
 OPT_OUT_LOOSE = re.compile(r"//\s*runs-as:", re.I)

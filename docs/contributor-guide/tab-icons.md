@@ -32,6 +32,7 @@ Rules:
 | core | Organizations | Custom24: Building |
 | core | Record_Inspector | Custom38: Camera |
 | core | Relationship__c | Custom37: Bridge |
+| core | Sample_Data | Custom59: Can |
 | events | Event_Speaker__c | Custom75: IPPhone |
 | events | Event__c | Custom89: Saxophone |
 | events | Events_Calendar | Custom66: Dice |
@@ -96,7 +97,7 @@ Rules:
 | memberships | Membership_Level__c | Custom48: Trophy |
 | memberships | Membership_Term__c | Custom45: Ticket |
 | memberships | Memberships_Home | Custom11: Star |
-| addressverification | Address_Verification_Setup | Custom73: HighwaySign |
+| admindata | Address_Verification_Setup | Custom73: HighwaySign |
 | connector | Super_Connector | Custom76: Keys |
 | payments | Payments_Setup | Custom70: Handsaw |
 | scholarships | Award__c | Custom80: Motorcycle |
@@ -111,7 +112,6 @@ Rules:
 | admindata | Advanced_Reporting | Custom84: Presenter |
 | admindata | Migration_Assistant | Custom98: Truck |
 | admindata | Data_Hygiene | Custom94: Stethoscope |
-| sampledata | Sample_Data | Custom13: Box |
 | giving | Accounting_Export | Custom16: Bank |
 | giving | Campaign_Sync | Custom35: Microphone |
 | giving | Gift_Transaction_Mirror | Custom31: Car |
@@ -188,8 +188,8 @@ Every card with a `custom:*` icon is listed here. `scripts/ci/tests/test_core_na
 | giving | tributeNotification | custom:custom5 | Tribute__c |
 | corporatehub | hubBoardPanel | custom:custom47 | Board__c |
 | corporatehub | hubMeetingPanel | custom:custom84 | Board_Meeting__c |
-| reporting | reportingHome | custom:custom84 | Advanced_Reporting |
-| migration | migrationHome | custom:custom98 | Migration_Assistant |
+| admindata | reportingHome | custom:custom84 | Advanced_Reporting |
+| admindata | migrationHome | custom:custom98 | Migration_Assistant |
 | forms | formBuilder | custom:custom28 | Form__c |
 | forms | formRunner | custom:custom28 | Form__c |
 | forms | formSubmission | custom:custom51 | Form_Submission__c |

@@ -50,7 +50,6 @@ const AUTOMATIC_ACCESS_GUIDE =
 // The tabs the assistant opens, by page reference rather than by URL, so the links keep
 // working on the mobile app and once a namespace is assigned.
 const IMPORT_TAB = 'Import';
-// The BarnCRM Sample Data package's tab, opened once that package is installed.
 const SAMPLE_DATA_TAB = 'Sample_Data';
 
 /**
@@ -77,7 +76,6 @@ export default class SetupAssistant extends NavigationMixin(LightningElement) {
   errorMessage;
   namingType = HouseholdNamingSettings;
   focusStepHeading = false;
-  showSampleData = false;
   chosenUserId;
   chosenRole;
   accessGranted = false;
@@ -105,9 +103,6 @@ export default class SetupAssistant extends NavigationMixin(LightningElement) {
     automaticAccess: AUTOMATIC_ACCESS,
     loadSample: LOAD_SAMPLE,
     importButton: IMPORT_BUTTON,
-    get sampleUnavailable() {
-      return helpText('Core', 'Core_SetupAssistant_SampleDataUnavailableNotice');
-    },
     startAgain: START_AGAIN,
     openSection: OPEN_SECTION
   };
@@ -359,10 +354,6 @@ export default class SetupAssistant extends NavigationMixin(LightningElement) {
     this[NavigationMixin.Navigate](await tabPageReference(IMPORT_TAB));
   }
 
-  get sampleDataUnavailable() {
-    return this.showSampleData && !(this.state && this.state.sampleDataAvailable);
-  }
-
   /** Opens the step whose name was clicked, in place. */
   handleOpenStep(event) {
     const index = Number(event.currentTarget.dataset.index);
@@ -498,13 +489,9 @@ export default class SetupAssistant extends NavigationMixin(LightningElement) {
     );
   }
 
-  /** Opens the Sample Data tab, or says how to get it when its package is not installed. */
+  /** Opens the Sample Data tab. */
   async handleShowSampleData() {
-    if (this.state && this.state.sampleDataAvailable) {
-      this[NavigationMixin.Navigate](await tabPageReference(SAMPLE_DATA_TAB));
-      return;
-    }
-    this.showSampleData = true;
+    this[NavigationMixin.Navigate](await tabPageReference(SAMPLE_DATA_TAB));
   }
 
   async call(action, parameters, moveToFirstUnfinished, afterwards) {

@@ -112,7 +112,7 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 | Access | [access.md](access.md) | Core (the Fundraising Staff role comes with Fundraising) |
 | Automatic access | [automatic-access.md](automatic-access.md) | Core, with policies for Fundraising |
 | Troubleshooting: what you see, why and how to fix it, starting with a role that cannot reach people or households | [troubleshooting.md](troubleshooting.md) | Every package |
-| Sample data loader | [sample-data.md](sample-data.md) | BarnCRM Sample Data |
+| Sample data loader | [sample-data.md](sample-data.md) | BarnCRM Core |
 | Record pages | [record-pages.md](record-pages.md) | Core |
 | What's new after an upgrade | [whats-new.md](whats-new.md) | Core, with notes from any module |
 | In-app tips | [in-app-guidance.md](in-app-guidance.md) | Core |

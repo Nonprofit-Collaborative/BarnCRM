@@ -187,16 +187,6 @@
       "definitionFile": "config/scratch-defs/sales-cloud.json",
       "postInstallScript": "OrgOptimizerPostInstall",
       "dependencies": [{ "package": "BarnCRM Core", "versionNumber": "1.21.0.LATEST" }]
-    },
-    {
-      "path": "packages/sampledata",
-      "default": false,
-      "package": "BarnCRM Sample Data",
-      "versionName": "v1.21",
-      "versionNumber": "1.21.0.NEXT",
-      "definitionFile": "config/scratch-defs/sales-cloud.json",
-      "postInstallScript": "SampleDataPostInstall",
-      "dependencies": [{ "package": "BarnCRM Core", "versionNumber": "1.21.0.LATEST" }]
     }
   ],
   "packageAliases": {}

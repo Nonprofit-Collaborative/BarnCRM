@@ -35,7 +35,10 @@ object references: those live only in the Mirror module, behind dynamic Apex.
   wizard that lets an admin load a spreadsheet without a consultant.
 - **Health Check**: org shape and license detection, missing permission assignments, orphaned
   records, coexistence conflicts, and the checks modules add through `HealthCheckExtension`
-  (rollup schedule staleness comes from the Rollup Builder module).
+  (rollup schedule staleness comes from the Rollup Builder module), on the Org Checkup tab.
+- **Sample data**: the loader, Core's sample set and the Sample Data tab, plus the framework
+  every module's sample set runs on (`SampleDataModules`, `SampleDataStageBatch`,
+  `SampleDataFile`).
 
 ## Trigger framework
 

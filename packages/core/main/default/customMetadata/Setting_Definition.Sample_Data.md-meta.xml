@@ -12,7 +12,7 @@
   </values>
   <values>
     <field>Module__c</field>
-    <value xsi:type="xsd:string">SampleData</value>
+    <value xsi:type="xsd:string">Core</value>
   </values>
   <values>
     <field>Data_Type__c</field>

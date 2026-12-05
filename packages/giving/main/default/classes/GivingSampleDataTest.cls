@@ -856,9 +856,8 @@ private class GivingSampleDataTest {
 			new GivingSampleData.RemoveStages().finish();
 			Test.stopTest();
 
-			// Core's own records are removed through the Sample Data package, when it is installed.
 			System.assertEquals(
-				SampleDataModules.host() == null ? 0 : 1,
+				1,
 				[SELECT COUNT() FROM AsyncApexJob WHERE ApexClass.Name = 'SampleDataRemoveBatch'],
 				'with no module before Giving, the batch that follows is Core\'s own removal'
 			);

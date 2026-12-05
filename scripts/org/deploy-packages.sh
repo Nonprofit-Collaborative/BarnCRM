@@ -998,9 +998,9 @@ if [[ "$CORE_ONLY" -eq 0 ]]; then
   # Fundraising's (the giving package, deployed above).
   MODULES+=(mirror)
   # Admin and Data Management (Org Optimizer, Advanced Reporting, Address Verification and the
-  # Migration Assistant) and Sample Data depend on Core only; Core finds each area by the
-  # class its catalog row names, and module objects and kits are read by name.
-  MODULES+=(admindata sampledata)
+  # Migration Assistant) depends on Core only; Core finds each area by the class its catalog
+  # row names, and module objects and kits are read by name.
+  MODULES+=(admindata)
   RECORD_PACKAGES+=("${MODULES[@]}")
   # MODULE APPS ON A CAPPED ORG (module apps). A scratch or Developer Edition org refuses
   # a custom app past about 10 (barn-sales and oi-test, 2026-11-07). On such an org the modules
@@ -1086,7 +1086,7 @@ if [[ "$CORE_ONLY" -eq 0 ]]; then
   # metadata-format package; the repository's app files are never changed. --all writes every
   # host app deployed here, so each holds exactly its own tabs plus the modules deployed here,
   # and a module left out has its tabs taken out.
-  deployed_modules=(rollups giving mirror programs logicmodels funders forms events portal corporatehub payments scholarships memberships projects connector admindata sampledata)
+  deployed_modules=(rollups giving mirror programs logicmodels funders forms events portal corporatehub payments scholarships memberships projects connector admindata)
   volunteers_has_metadata && deployed_modules+=(volunteers)
   APP_TABS_DIR="$(mktemp -d)"
   python3 scripts/org/module-app-tabs.py --all "$APP_TABS_DIR" "${deployed_modules[@]}" || exit 1
@@ -1120,7 +1120,7 @@ if [[ "$CORE_ONLY" -eq 0 ]]; then
     if volunteers_has_metadata; then
       SETUP_MODULES+=(Volunteers)
     fi
-    SETUP_MODULES+=(Programs LogicModels Funders Forms Events Portal CorporateHub Payments Scholarships Memberships Projects AddressVerification Reporting Connector Mirror Migration OrgOptimizer SampleData)
+    SETUP_MODULES+=(Programs LogicModels Funders Forms Events Portal CorporateHub Payments Scholarships Memberships Projects AddressVerification Reporting Connector Mirror Migration OrgOptimizer)
     for module in "${SETUP_MODULES[@]}"; do
       echo ""
       echo "== Running the ${module} module's setup steps =="

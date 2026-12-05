@@ -171,6 +171,10 @@
     <enabled>true</enabled>
   </classAccesses>
   <classAccesses>
+    <apexClass>SampleDataController</apexClass>
+    <enabled>true</enabled>
+  </classAccesses>
+  <classAccesses>
     <apexClass>SeasonalAddressController</apexClass>
     <enabled>true</enabled>
   </classAccesses>
@@ -1651,6 +1655,10 @@
   </tabSettings>
   <tabSettings>
     <tab>Relationship__c</tab>
+    <visibility>Visible</visibility>
+  </tabSettings>
+  <tabSettings>
+    <tab>Sample_Data</tab>
     <visibility>Visible</visibility>
   </tabSettings>
   <userPermissions>

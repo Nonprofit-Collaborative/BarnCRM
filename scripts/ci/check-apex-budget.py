@@ -55,13 +55,14 @@ CAPS = {
     # Every number below is the stripped measure (indentation removed at deploy) plus a margin
     # of about 0.1 to 2 percent, set when the package last grew or shrank.
     # Core holds the platform: settings, Error Log, Health Check (runner, checks, fixes and
-    # the Org Checkup page's controller), Automation Control, Radius Find, engagement score,
-    # namespace readiness helpers, bulk delete and Archive by Query, and the extension seams
-    # the modules plug into. Optional pieces (Admin and Data Management, Sample Data) live in
-    # their own packages to keep Core under its 2,000,000 target. A component may call only
+    # the Org Checkup page's controller), Sample Data (the loader, its stages, selector and
+    # controller), Automation Control, Radius Find, engagement score, namespace readiness
+    # helpers, bulk delete and Archive by Query, and the extension seams the modules plug into.
+    # Optional pieces (Admin and Data Management) live in their own packages to keep Core under
+    # its 2,000,000 target. A component may call only
     # Apex in its own package, so Core carries @NamespaceAccessible twins of the calls other
     # packages' components make into Core.
-    "core": 1_832_100,
+    "core": 1_856_500,
     # Rollups: the rollup engine, NPSP customizable rollup import, the large parent throttle,
     # the processor request stamp and the nightly batch (weekly full sweep plus a nightly pass
     # over what changed). Module wiring is Core's catalog data.
@@ -134,9 +135,6 @@ CAPS = {
     # (kits, runs, the staging job) and the NPSP and Nonprofit Cloud household adoption and
     # undo; each area's post-install.
     "admindata": 384_200,
-    # Sample Data: the loader, its stages, selector and controller, the package host and the
-    # post-install.
-    "sampledata": 28_200,
 }
 # Full suite means Core and every module in one development org. The target is
 # informational; the ceiling fails the check.

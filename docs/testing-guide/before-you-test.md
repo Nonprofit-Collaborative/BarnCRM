@@ -150,8 +150,7 @@ Scratch orgs only. Never in a real-org sandbox: use the fixture in
 scripts/org/seed-sample-data.sh <alias>
 ```
 
-It deploys BarnCRM Sample Data first when the org does not have it (an org without a
-namespace), then loads 200 households, their contacts, 25 organizations, connections and affiliations, and,
+It loads 200 households, their contacts, 25 organizations, connections and affiliations, and,
 with the modules deployed, gifts, funds, appeals, commitments and volunteer records. It waits
 until every background job has finished, which takes a few minutes with Fundraising installed.
 Loading twice is refused; remove the set first (script T-SA-07 in

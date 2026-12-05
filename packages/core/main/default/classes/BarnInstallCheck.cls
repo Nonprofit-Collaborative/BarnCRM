@@ -41,12 +41,11 @@ global with sharing class BarnInstallCheck {
 	}
 
 	/**
-	 * Starts the sample data load in the Sample Data package (`SampleDataHost`); throws when it
-	 * is already loaded, or when that package is not installed.
+	 * Starts the sample data load; throws when it is already loaded or running.
 	 */
 	global static void loadSampleData() {
 		requireSetupAccess();
-		SampleDataModules.requireHost().load();
+		SampleDataLoader.load();
 	}
 
 	/**

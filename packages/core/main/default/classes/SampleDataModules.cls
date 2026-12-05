@@ -42,10 +42,6 @@ public with sharing class SampleDataModules {
 	@TestVisible
 	public static List<SampleDataModule> moduleOverride;
 
-	/** Injected by the tests in place of the Sample Data package's host. */
-	@TestVisible
-	private static SampleDataHost hostOverride;
-
 	/** One module sample set's own number, as the status card shows it. */
 	@NamespaceAccessible
 	public class ModuleCount {
@@ -57,27 +53,6 @@ public with sharing class SampleDataModules {
 		public String label;
 		@AuraEnabled
 		public Integer recordCount;
-	}
-
-	/**
-	 * The BarnCRM Sample Data package's host, found by the class name its catalog row gives,
-	 * or null when the package is not installed.
-	 */
-	@NamespaceAccessible
-	public static SampleDataHost host() {
-		if (hostOverride != null) {
-			return hostOverride;
-		}
-		return (SampleDataHost) ModuleExtensions.first(SampleDataHost.class);
-	}
-
-	/** The host, or a SampleDataException that says to install the Sample Data package. */
-	public static SampleDataHost requireHost() {
-		SampleDataHost sampleHost = host();
-		if (sampleHost == null) {
-			throw new SampleDataException(BarnHelp.text('Core', 'Core_SampleData_PackageMissing'));
-		}
-		return sampleHost;
 	}
 
 	/** Each class looked up so far this transaction, null when it is not installed. */
@@ -154,11 +129,8 @@ public with sharing class SampleDataModules {
 
 	private static void removeFrom(Integer index) {
 		if (index < 0) {
-			// Core's own records go last, through the Sample Data package that loaded them.
-			SampleDataHost sampleHost = host();
-			if (sampleHost != null) {
-				SampleDataRemoveBatch.startRemoval(sampleHost.coreRemoveStages());
-			}
+			// Core's own records go last.
+			SampleDataRemoveBatch.startRemoval(new SampleDataRemoveStages());
 			return;
 		}
 		installed()[index].enqueueRemove();
@@ -203,10 +175,7 @@ public with sharing class SampleDataModules {
 			if (engine != null) {
 				engine.startQueuedRecalculation();
 			}
-			SampleDataHost sampleHost = host();
-			if (sampleHost != null) {
-				sampleHost.notifyLoadFinished();
-			}
+			SampleDataLoader.notifyLoadFinished();
 			return;
 		}
 		if (index < 0) {

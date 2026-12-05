@@ -39,6 +39,8 @@ public with sharing class JobNotifier {
 	public static final String SECTION_HEALTH = 'Health';
 
 	private static final String SETTINGS_TAB = 'BarnCRM_Settings';
+	@TestVisible
+	private static final String SAMPLE_DATA_TAB = 'Sample_Data';
 
 	/** The platform's limits on a custom notification's title and body. */
 	private static final Integer TITLE_LIMIT = 250;
@@ -132,19 +134,12 @@ public with sharing class JobNotifier {
 
 	/**
 	 * Tells `recipientId` that a sample data load or removal is over and opens the Sample Data
-	 * tab (the module catalog's admin tab for it), or the settings console's General section
-	 * where the Sample Data module is not installed.
+	 * tab.
 	 */
 	@NamespaceAccessible
 	public static void aboutSampleData(Id recipientId, String jobName, Boolean stopped, String body) {
 		Notice notice = notice(recipientId, jobName, stopped, body);
-		String moduleName = ModuleDetectionService.MODULE_SAMPLE_DATA;
-		if (ModuleDetectionService.isInstalled(moduleName)) {
-			notice.tab = ModuleDetectionService.firstAdminTab(moduleName);
-		}
-		if (notice.tab == null) {
-			notice.section = SECTION_GENERAL;
-		}
+		notice.tab = SAMPLE_DATA_TAB;
 		send(notice);
 	}
 

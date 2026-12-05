@@ -45,9 +45,8 @@ public with sharing class ModuleDetectionService {
 	/** A Lightning app by its developer name, relative to the org's own domain. */
 	private static final String APP_PATH = '/lightning/app/';
 
-	/** The catalog names of the optional tools Core points to when they are installed. */
+	/** The catalog name of the optional tools Core points to when they are installed. */
 	public static final String MODULE_ORG_OPTIMIZER = 'OrgOptimizer';
-	public static final String MODULE_SAMPLE_DATA = 'SampleData';
 
 	/** Stands in for whether a module is installed, by catalog name, in Core's tests. */
 	@TestVisible

@@ -118,7 +118,7 @@ const ICONS = Object.freeze({
   // BarnCRM Connector
   Super_Connector: 'custom:custom76',
   // Sample Data
-  Sample_Data: 'custom:custom13',
+  Sample_Data: 'custom:custom59',
   // Memberships
   Membership_Level__c: 'custom:custom48',
   Membership_Term__c: 'custom:custom45',

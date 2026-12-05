@@ -12,7 +12,7 @@
         <fullName>Core_Feature_Relationships_Name</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Name of the Relationships feature in Settings, General.</shortDescription>
         <value>Relationships</value>
     </labels>
@@ -20,7 +20,7 @@
         <fullName>Core_Feature_Affiliations_Name</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Name of the Affiliations feature in Settings, General.</shortDescription>
         <value>Affiliations</value>
     </labels>

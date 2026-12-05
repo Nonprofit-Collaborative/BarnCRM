@@ -420,9 +420,9 @@ private class VolunteerSampleDataTest {
 			Test.stopTest();
 
 			Assert.areEqual(
-				SampleDataModules.host() == null ? 0 : 1,
+				1,
 				[SELECT COUNT() FROM AsyncApexJob WHERE ApexClass.Name = 'SampleDataRemoveBatch'],
-				'The removal carries on to Core\'s, through the Sample Data package when it is installed'
+				'The removal carries on to Core\'s'
 			);
 			List<Error_Log__c> log = removalLog();
 			Assert.areEqual(1, log.size(), 'One entry, and no refused delete: ' + log);
@@ -602,11 +602,10 @@ private class VolunteerSampleDataTest {
 			new VolunteersSampleData.RemoveStages().finish();
 			Test.stopTest();
 
-			// A batch org without the Sample Data package has no Core removal to start.
 			Assert.areEqual(
-				SampleDataModules.host() == null ? 0 : 1,
+				1,
 				[SELECT COUNT() FROM AsyncApexJob WHERE ApexClass.Name = 'SampleDataRemoveBatch'],
-				'Core\'s own removal follows, through the Sample Data package when it is installed'
+				'Core\'s own removal follows'
 			);
 		}
 	}

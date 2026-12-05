@@ -225,6 +225,7 @@ class CoreAppOrder(unittest.TestCase):
                 "Automation",
                 "Org_Checkup",
                 "Merge_Journal__c",
+                "Sample_Data",
                 "Error_Log__c",
             ],
         )

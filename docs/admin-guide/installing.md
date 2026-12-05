@@ -53,11 +53,6 @@ no Org Optimizer tab, no Archive and Backup tab, no Advanced Duplicates tab,
 no Advanced Reporting, no Address Verification and no Migration Assistant; the rest of BarnCRM
 works as before (see [Org Optimizer](org-optimizer.md#2-where-it-comes-from)).
 
-**BarnCRM Sample Data** is optional and needs Core only: the Sample Data tab and the sample
-records it loads, about 30,000 characters of Apex and no custom labels or objects. Install it
-in a sandbox, scratch org or demo org; a production org does not need it (see
-[Sample Data](sample-data.md)).
-
 **More room for Apex code.** If the pre-check says your Apex code will not fit, install fewer
 modules, or ask Salesforce for a higher limit: open a case with Salesforce Support from the
 Help menu, asking to increase the Apex code character limit (Salesforce Help article "Increase
@@ -120,8 +115,7 @@ scripts/org/deploy-packages.sh myorg
 ```
 
 Add `--core-only` for Core alone. Without it the command also deploys BarnCRM Admin and Data
-Management and BarnCRM Sample Data; uninstall BarnCRM Sample Data from Setup, **Installed
-Packages** when you no longer need sample records.
+Management.
 
 **In a production org**, validate first, then deploy what was validated. Production runs
 Apex tests on every deploy that carries code. By default those are all the tests in your org,

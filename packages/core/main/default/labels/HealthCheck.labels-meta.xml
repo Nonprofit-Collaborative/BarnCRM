@@ -76,7 +76,7 @@
         <fullName>Core_HealthCheck_ConfirmButton</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Button that runs a fix after it has been shown.</shortDescription>
         <value>Confirm</value>
     </labels>
