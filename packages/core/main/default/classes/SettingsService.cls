@@ -287,7 +287,7 @@ public with sharing class SettingsService {
 	/**
 	 * Marks a package's setup as run (`ModuleSetups.markRan`) once the settings it saved are in
 	 * effect: at once when nothing is waiting to be sent, else when the collected deployment
-	 * succeeds. So a refused save (a Beta install before its Setup switch is on) leaves the setup to Health Check's Finish Setup.
+	 * succeeds. So a refused save (a Beta install before its Setup switch is on) leaves the setup to Org Checkup's Finish Setup.
 	 */
 	public static void markRanWhenSaved(String moduleKey) {
 		if (collected == null || collected.isEmpty()) {
@@ -894,7 +894,7 @@ public with sharing class SettingsService {
 	 * How people belong to a household is the one setting whose change can destroy data:
 	 * there is no migration between the two ways of belonging, so the records one way keeps
 	 * are invisible to the other. The guard lives here because this is the only place the
-	 * value is written, whether from the console, the Setup Assistant, or Health Check, and
+	 * value is written, whether from the console, the Setup Assistant, or Org Checkup, and
 	 * it runs before anything is saved, so a refused change leaves the org exactly as it was.
 	 * CoexistenceService owns the reasoning and the wording.
 	 */

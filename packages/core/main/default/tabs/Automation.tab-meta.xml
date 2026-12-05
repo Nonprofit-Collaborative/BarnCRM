@@ -5,6 +5,6 @@
     setting, and every automation in the org with whether Pause All covers it.
   </description>
   <flexiPage>Automation</flexiPage>
-  <label>Automation</label>
+  <label>Automation Control</label>
   <motif>Custom32: Factory</motif>
 </CustomTab>

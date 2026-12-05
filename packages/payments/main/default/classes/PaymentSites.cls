@@ -1,5 +1,5 @@
 /**
- * The org's active Salesforce Sites, for the webhook receiver: their guest users, for Health Check, and their secure
+ * The org's active Salesforce Sites, for the webhook receiver: their guest users, for Org Checkup, and their secure
  * addresses, for the receiver addresses on Payments Setup. Experience Cloud sites are left out.
  * The same reading as Forms' `FormsSites`, kept here because Payments depends on
  * Core only.

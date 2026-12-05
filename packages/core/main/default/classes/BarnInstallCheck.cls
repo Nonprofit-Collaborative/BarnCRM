@@ -16,7 +16,7 @@
  */
 global with sharing class BarnInstallCheck {
 	/**
-	 * Runs every Health Check. Returns `available` (Boolean, always true; kept for callers that
+	 * Runs every Org Checkup. Returns `available` (Boolean, always true; kept for callers that
 	 * read it), `findings` (Integer, how many), `errors`
 	 * (Integer, how many have Error severity) and `errorFindings` (List<String>, `key: title` per
 	 * error).

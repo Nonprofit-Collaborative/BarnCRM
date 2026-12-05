@@ -97,7 +97,7 @@ private class SeasonalAddressSwitchTest {
 	static void turningItOnWhenTheRunIsAlreadyScheduledLeavesOneJob() {
 		System.runAs(TestUsers.admin()) {
 			startFromOff();
-			// The run already exists, as when Health Check or another page scheduled it.
+			// The run already exists, as when Org Checkup or another page scheduled it.
 			Id existing = NightlyJobs.start();
 			Integer before = allApexJobs();
 

@@ -388,7 +388,7 @@ private class NpcHouseholdSourceTest {
 			for (HealthCheckService.Finding finding : findings) {
 				reported |= finding.getKey() == NpcHouseholdHealthCheck.HOUSEHOLD_DRIFT_KEY;
 			}
-			Assert.isTrue(reported, 'Health Check shows the drift report');
+			Assert.isTrue(reported, 'Org Checkup shows the drift report');
 		}
 	}
 }

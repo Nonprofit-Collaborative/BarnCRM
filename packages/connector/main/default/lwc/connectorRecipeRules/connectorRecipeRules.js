@@ -1,5 +1,5 @@
 /**
- * BarnCRM Connector's recipe rules for the browser. Framework free, so it runs in Jest. It edits a recipe document as plain JSON and returns help keys, never
+ * BarnCRM Integration Builder's recipe rules for the browser. Framework free, so it runs in Jest. It edits a recipe document as plain JSON and returns help keys, never
  * text. The server checks every rule again (ConnectorRecipeDocument); these spare a round trip.
  */
 

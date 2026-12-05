@@ -34,7 +34,7 @@ describe('c-settings-setup-notes', () => {
   });
 
   it('shows what, why and the steps for a section that needs Setup, without asking Apex', async () => {
-    const element = await render('Duplicate Matching');
+    const element = await render('Duplicate Manager');
 
     const shown = note(element, 'duplicates');
     expect(shown).not.toBeNull();
@@ -50,7 +50,7 @@ describe('c-settings-setup-notes', () => {
   });
 
   it('keeps the note compact: why and the steps sit closed behind Show Steps (UX PR 6)', async () => {
-    const shown = note(await render('Duplicate Matching'), 'duplicates');
+    const shown = note(await render('Duplicate Manager'), 'duplicates');
 
     const details = shown.querySelector('details[data-id="details"]');
     expect(details.open).toBe(false);
@@ -62,7 +62,7 @@ describe('c-settings-setup-notes', () => {
 
   it.each([
     ['General', 'metadata', '/lightning/setup/PermSets/home'],
-    ['Duplicate Matching', 'duplicates', '/lightning/setup/DuplicateRules/home'],
+    ['Duplicate Manager', 'duplicates', '/lightning/setup/DuplicateRules/home'],
     ['Rollups', 'rollupField', '/lightning/setup/ObjectManager/home'],
     ['Error Log', 'emailDeliverability', '/lightning/setup/OrgEmailSettings/home'],
     ['Access', 'users', '/lightning/setup/PermSets/home']
@@ -103,7 +103,7 @@ describe('c-settings-setup-notes', () => {
     expect(element.shadowRoot.querySelectorAll('[data-key]')).toHaveLength(0);
   });
 
-  it('no longer shows the duplicates note on Households, which moved to Duplicate Matching', async () => {
+  it('no longer shows the duplicates note on Households, which moved to Duplicate Manager', async () => {
     const element = await render('Households');
 
     expect(note(element, 'duplicates')).toBeNull();

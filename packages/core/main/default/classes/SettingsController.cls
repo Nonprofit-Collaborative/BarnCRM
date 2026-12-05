@@ -398,7 +398,7 @@ public with sharing class SettingsController {
 	/**
 	 * Each setting's label by the name an audit row stores ("BarnCRM_Settings__c.Key__c",
 	 * lower case), so Recent changes reads "Household naming pattern", not an API name.
-	 * A row that names something else, such as a Health Check fix, is shown as stored.
+	 * A row that names something else, such as an Org Checkup fix, is shown as stored.
 	 */
 	private static Map<String, String> labelsByStoredName() {
 		Map<String, String> labels = new Map<String, String>();
@@ -714,7 +714,7 @@ public with sharing class SettingsController {
 	}
 
 	/**
-	 * Rows that open an Org Optimizer section only some people may open. Health Check
+	 * Rows that open an Org Optimizer section only some people may open. Org Checkup
 	 * reads for everyone the Org Optimizer module gives its tab, so its link is not here.
 	 */
 	@TestVisible

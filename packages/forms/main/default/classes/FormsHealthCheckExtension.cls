@@ -1,5 +1,5 @@
 /**
- * Public forms' checks in Health Check, in the Settings console (through Core's extension seam). Core finds this
+ * Public forms' checks in Org Checkup, in the Settings console (through Core's extension seam). Core finds this
  * class by name (the module catalog's `Extensions__c`).
  *
  * Asked only while a public form is published, of a viewer who may manage settings:

@@ -1,5 +1,5 @@
 /**
- * What erasing a person does to BarnCRM Connector (design
+ * What erasing a person does to BarnCRM Integration Builder (design
  * Section 5). A run's Input, State and Step Log can hold what an app or a record said about the
  * person, and its Reference names the post it answered, so every run that names the person's
  * record Id or one of their email addresses is deleted, with all of that, in the erasure's own

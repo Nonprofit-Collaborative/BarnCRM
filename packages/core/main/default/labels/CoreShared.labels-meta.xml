@@ -315,7 +315,7 @@
         <categories>Core, Shared</categories>
         <language>en_US</language>
         <protected>false</protected>
-        <shortDescription>Shared: toggle that shows API name columns (Field Use, Access Explorer)</shortDescription>
+        <shortDescription>Shared: toggle that shows API name columns (Field Usage, Access Explorer)</shortDescription>
         <value>Show technical names</value>
     </labels>
     <labels>

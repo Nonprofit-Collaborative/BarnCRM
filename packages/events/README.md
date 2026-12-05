@@ -1,4 +1,4 @@
-# BarnCRM Event Management
+# BarnCRM Events
 
 ## Purpose
 

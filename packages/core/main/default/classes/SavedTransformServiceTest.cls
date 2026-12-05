@@ -1,6 +1,6 @@
 /**
- * Saved Super Transformer step lists (C-50f1): save, list, load,
- * rename and delete as a person who holds BarnCRM Bulk Update, org-wide visibility between two
+ * Saved Bulk Editor step lists (C-50f1): save, list, load,
+ * rename and delete as a person who holds BarnCRM Bulk Editor, org-wide visibility between two
  * such people, and refusal of a document or a name that is not usable.
  */
 @IsTest(testFor='ApexClass:SavedTransformService, ApexClass:BulkUpdateController')

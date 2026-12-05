@@ -13,7 +13,7 @@
         <categories>Coexistence</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Health Check title: current mode cannot see some existing membership</shortDescription>
+        <shortDescription>Org Checkup title: current mode cannot see some existing membership</shortDescription>
         <value>Some Household Members Cannot Be Seen</value>
     </labels>
     <labels>
@@ -21,7 +21,7 @@
         <categories>Coexistence</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Health Check finding: button that opens the household settings</shortDescription>
+        <shortDescription>Org Checkup finding: button that opens the household settings</shortDescription>
         <value>Open Household Settings</value>
     </labels>
     <labels>
@@ -29,7 +29,7 @@
         <categories>Coexistence</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Health Check title: simple mode, person accounts appeared; {0} people</shortDescription>
+        <shortDescription>Org Checkup title: simple mode, person accounts appeared; {0} people</shortDescription>
         <value>{0} People Are Stored As Accounts and Cannot Join a Household</value>
     </labels>
     <labels>
@@ -37,7 +37,7 @@
         <categories>Coexistence</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Health Check title: simple mode, one person account appeared</shortDescription>
+        <shortDescription>Org Checkup title: simple mode, one person account appeared</shortDescription>
         <value>1 Person Is Stored As an Account and Cannot Join a Household</value>
     </labels>
 </CustomLabels>

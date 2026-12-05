@@ -39,7 +39,7 @@ const GROUPS = [
     label: DATA,
     sections: [
       ['Import', 'utility:upload'],
-      ['Duplicate Matching', 'utility:merge'],
+      ['Duplicate Manager', 'utility:merge'],
       ['Field History', 'utility:clock'],
       ['Rollups', 'utility:summary'],
       ['Org Optimizer', 'utility:magicwand'],

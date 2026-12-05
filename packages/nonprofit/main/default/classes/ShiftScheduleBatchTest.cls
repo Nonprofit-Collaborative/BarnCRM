@@ -1,5 +1,5 @@
 /**
- * The nightly run at scale, the nightly job Health Check schedules, and the
+ * The nightly run at scale, the nightly job Org Checkup schedules, and the
  * hand over from a large save to the batch. These tests use the real clock and the org's own
  * time zone, so they also prove the org time zone is read.
  */

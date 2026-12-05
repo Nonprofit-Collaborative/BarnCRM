@@ -2,7 +2,7 @@
  * Webhooks in and data sent back (design Sections
  * 3.3 and 3.3a, F7, F13). The rules of the `webhook` trigger and its reply,
  * the token (made here, kept only as its hash), the receiver addresses on the org's Sites, the
- * Health Check of guest access, and the one check every address read from data passes before a
+ * Org Checkup of guest access, and the one check every address read from data passes before a
  * callout: fetch back and callback addresses (F4).
  *
  * The receiver itself is `ConnectorWebhookRest`; its reads and its one write are in
@@ -297,7 +297,7 @@ public with sharing class ConnectorWebhooks {
 	}
 
 	// ---------------------------------------------------------------------------------------
-	// Sites and guest access (Health Check)
+	// Sites and guest access (Org Checkup)
 	// ---------------------------------------------------------------------------------------
 
 	/**
@@ -346,7 +346,7 @@ public with sharing class ConnectorWebhooks {
 	}
 
 	/**
-	 * Health Check, while any published recipe receives webhooks: no active Site (warning), and
+	 * Org Checkup, while any published recipe receives webhooks: no active Site (warning), and
 	 * Sites whose guest user lacks the receiver's permission set (warning, with a fix).
 	 */
 	public static List<HealthCheckService.Finding> findings() {

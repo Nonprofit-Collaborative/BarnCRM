@@ -1,6 +1,6 @@
 /**
  * The archive, backup and advanced duplicate tools reach Core's pages and nightly run through
- * their seams: tiles for Data Manager and Duplicate Matching, each shown only to someone the
+ * their seams: tiles for Data Manager and Duplicate Manager, each shown only to someone the
  * tool lets in, and the Backup Sets and Archive Rules nightly steps.
  */
 @IsTest(testFor='ApexClass:AdminDataToolLinks, ApexClass:AdminDataNightlyJobProvider')

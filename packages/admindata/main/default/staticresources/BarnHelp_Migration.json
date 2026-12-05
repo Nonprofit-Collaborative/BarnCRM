@@ -17,7 +17,7 @@
     "Migration_ErrorNotAllDone": "Finish every step before ticking the checklist.",
     "Migration_ErrorNotDetected": "{0} moves records from an app that is not installed in this org, so there is nothing to move.",
     "Migration_ErrorOutOfOrder": "Finish the steps above this one first.",
-    "Migration_ErrorTemplateMissing": "The import template {0} for this step is missing. Restore it from Health Check, then start the step again.",
+    "Migration_ErrorTemplateMissing": "The import template {0} for this step is missing. Restore it from Org Checkup, then start the step again.",
     "Migration_ErrorUnknownKit": "This migration is not in this org. Go back to the Migration Kits list.",
     "Migration_ErrorUnknownName": "This step reads {0}, which this org does not have or you cannot read.",
     "Migration_ErrorUnknownStep": "That step or checklist item is not part of this migration. Click Refresh.",

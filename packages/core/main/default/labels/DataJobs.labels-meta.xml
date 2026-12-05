@@ -46,7 +46,7 @@
         <language>en_US</language>
         <protected>true</protected>
         <shortDescription>Data job history: filter option for bulk updates</shortDescription>
-        <value>Super Transformer runs</value>
+        <value>Bulk Editor runs</value>
     </labels>
     <labels>
         <fullName>Core_DataJobs_ShowDeletes</fullName>

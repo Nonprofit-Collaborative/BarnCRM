@@ -1,5 +1,5 @@
 /**
- * Reads saved field utilization counts, in user mode.
+ * Reads saved field usage counts, in user mode.
  *
  * A saved count is the set of rows sharing one Taken At. DateTime fields cannot be grouped, so
  * the latest save is found with a one-row query and its rows read with a second.

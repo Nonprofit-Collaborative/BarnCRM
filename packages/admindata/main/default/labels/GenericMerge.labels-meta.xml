@@ -21,7 +21,7 @@
         <categories>DuplicateManagement</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Duplicate Matching: name of the merge records tab</shortDescription>
+        <shortDescription>Duplicate Manager: name of the merge records tab</shortDescription>
         <value>Merge Records</value>
     </labels>
 </CustomLabels>

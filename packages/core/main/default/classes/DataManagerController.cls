@@ -75,7 +75,7 @@ public with sharing class DataManagerController {
 	}
 
 	/**
-	 * The page state key that tells Find which bulk tool a card or the Bulk Update page opened
+	 * The page state key that tells Find which bulk tool a card or the Bulk Editor page opened
 	 * it for: `c__tool` here, the namespace's own prefix inside a managed package.
 	 */
 	@AuraEnabled(cacheable=true)

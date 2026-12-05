@@ -1,11 +1,11 @@
-// Org Optimizer journeys: a Health Check run from the Health Check section, and its report; and
-// Field Utilization's counts for Contacts, counted and saved. A run reads the org and stores its
+// Org Optimizer journeys: an Org Checkup run from the Org Checkup section, and its report; and
+// Field Usage's counts for Contacts, counted and saved. A run reads the org and stores its
 // result; it changes no record and no setting. The saved counts are deleted after the test.
 
 const { test, expect, skipUnlessInOrg } = require('../fixtures');
 const { ADMIN_APP, choose, sinceNow } = require('../lib/workflow');
 
-test('Org Optimizer: count Field Utilization for Contacts and save the counts', async ({
+test('Org Optimizer: count Field Usage for Contacts and save the counts', async ({
   sf,
   org,
   api,
@@ -40,7 +40,7 @@ test('Org Optimizer: count Field Utilization for Contacts and save the counts', 
   await sf.expectHealthy(testInfo);
 });
 
-test('Org Optimizer: run Health Check and read its findings', async ({ sf, org }, testInfo) => {
+test('Org Optimizer: run Org Checkup and read its findings', async ({ sf, org }, testInfo) => {
   test.slow();
   skipUnlessInOrg(org, ADMIN_APP, 'Data_Hygiene');
   await sf.open(ADMIN_APP, '/n/Data_Hygiene?c__section=healthCheck');

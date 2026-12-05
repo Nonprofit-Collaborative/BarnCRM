@@ -2,7 +2,7 @@
 // %%MODULE_OBJECTS%% are filled in from the module's source. Not deployed.
 // Run after the module is uninstalled. Principle 3: a module that is off leaves nothing behind.
 // Checks that none of its classes or objects remain and that no Core automation switch still
-// names one of its handler classes. Core still working is checked by the Health Check and Core
+// names one of its handler classes. Core still working is checked by the Org Checkup and Core
 // smoke steps that run after this one. It only reads.
 Set<String> moduleClasses = new Set<String>{ %%MODULE_CLASSES%% };
 Set<String> moduleObjects = new Set<String>{ %%MODULE_OBJECTS%% };

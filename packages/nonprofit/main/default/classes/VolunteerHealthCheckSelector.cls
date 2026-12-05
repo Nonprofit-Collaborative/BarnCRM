@@ -1,5 +1,5 @@
 /**
- * The reads behind the Volunteers Health Check findings (`VolunteersHealthCheckExtension`).
+ * The reads behind the Volunteers Org Checkup findings (`VolunteersHealthCheckExtension`).
  *
  * `without sharing` and `WITH SYSTEM_MODE`, as `HealthCheckGivingSelector` reads gifts:
  * Volunteer Hours are Private, so a count limited by the administrator's

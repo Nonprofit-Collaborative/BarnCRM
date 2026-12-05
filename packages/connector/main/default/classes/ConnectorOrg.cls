@@ -1,5 +1,5 @@
 /**
- * The org's credential store as BarnCRM Connector reads it: the
+ * The org's credential store as BarnCRM Integration Builder reads it: the
  * `BarnConn_` External and Named Credentials, their principals and the "BarnCRM Connections"
  * permission set's principal access. Nothing here takes or returns a key: every key write is
  * made inline in `ConnectorConnectionsController` (review F8), which asks `fake` whether to call

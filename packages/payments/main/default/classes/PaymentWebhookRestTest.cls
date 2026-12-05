@@ -230,7 +230,7 @@ private class PaymentWebhookRestTest {
 				],
 				'One Warning for the hour, not one per refused post'
 			);
-			Assert.isNotNull(PaymentService.capHitAt(), 'Health Check can see the cap was hit');
+			Assert.isNotNull(PaymentService.capHitAt(), 'Org Checkup can see the cap was hit');
 			Assert.areEqual(
 				200,
 				stripe(stripeBody),

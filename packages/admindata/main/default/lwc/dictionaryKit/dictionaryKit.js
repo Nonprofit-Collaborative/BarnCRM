@@ -1,7 +1,7 @@
 /**
  * What the Data Dictionary (admin guide data-dictionary.md) and the AI-Readiness Export
  * (admin guide ai-readiness-export.md) share: the dictionary's rows, table columns and
- * CSV, and fill rates read from Field Utilization's own plan and counts, so there is one
+ * CSV, and fill rates read from Field Usage's own plan and counts, so there is one
  * dictionary file layout and one counting loop.
  */
 import getPlan from '@salesforce/apex/FieldUtilizationController.getPlan';
@@ -151,7 +151,7 @@ export function automationCsv(rows) {
 }
 
 /**
- * Fill rates by field API name, from Field Utilization's own counting: each field's filled and
+ * Fill rates by field API name, from Field Usage's own counting: each field's filled and
  * record totals are summed across record types.
  */
 export function sharesFrom(countRows) {
@@ -188,7 +188,7 @@ async function countNext(objectName, names, size, start, counted, isCurrent) {
 }
 
 /**
- * One object's fill rates, from Field Utilization's plan and counts within its limits: a Map of
+ * One object's fill rates, from Field Usage's plan and counts within its limits: a Map of
  * field API name to share, or null when the object is too large to count. `isCurrent()`
  * returning false stops between calls. A failed call rejects.
  */

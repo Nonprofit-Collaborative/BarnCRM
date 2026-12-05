@@ -493,7 +493,7 @@
         <categories>HealthCheck</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Health Check: button that opens Approve Hours</shortDescription>
+        <shortDescription>Org Checkup: button that opens Approve Hours</shortDescription>
         <value>Open Approve Hours</value>
     </labels>
     <labels>
@@ -517,7 +517,7 @@
         <categories>HealthCheck</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Health Check: button that opens the past shifts still Open list view</shortDescription>
+        <shortDescription>Org Checkup: button that opens the past shifts still Open list view</shortDescription>
         <value>Open the shift list</value>
     </labels>
     <labels>
@@ -557,7 +557,7 @@
         <categories>HealthCheck</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Health Check: button that opens Rollup Builder</shortDescription>
+        <shortDescription>Org Checkup: button that opens Rollup Builder</shortDescription>
         <value>Open Rollup Builder</value>
     </labels>
     <labels>

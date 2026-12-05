@@ -195,7 +195,7 @@ private without sharing class MigrationTemplatesTest {
 
 	/**
 	 * An org that already has the generic templates (every org that has opened the Import tab)
-	 * gets the migration templates from the same copy, Restore defaults and the Health Check
+	 * gets the migration templates from the same copy, Restore defaults and the Org Checkup
 	 * fix, and its own templates are left as they are.
 	 */
 	@IsTest
@@ -229,7 +229,7 @@ private without sharing class MigrationTemplatesTest {
 			for (String key : MIGRATION_KEYS) {
 				Import_Template_Default__mdt row = shippedByKey.get(key);
 				Assert.isNotNull(row, 'The package ships ' + key);
-				Assert.isTrue(missing.contains(row.MasterLabel), 'Health Check would name ' + key);
+				Assert.isTrue(missing.contains(row.MasterLabel), 'Org Checkup would name ' + key);
 				Import_Template__c copied = copiedByKey.get(key);
 				Assert.isNotNull(copied, 'And the copy creates it: ' + key);
 				Assert.areEqual(row.MasterLabel, copied.Name, 'Named as shipped: ' + key);

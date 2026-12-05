@@ -54,7 +54,7 @@ public with sharing class OpportunityMirrorSchedulable implements Schedulable {
 		return isScheduled() ? NightlyJobs.nextRunAt(step()) : null;
 	}
 
-	/** When the nightly run was scheduled, or null when it is not, for Health Check. */
+	/** When the nightly run was scheduled, or null when it is not, for Org Checkup. */
 	public static Datetime scheduledAt() {
 		return isScheduled() ? ScheduledJobSelector.startTime(NightlyJobs.jobName()) : null;
 	}

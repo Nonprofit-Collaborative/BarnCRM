@@ -1,5 +1,5 @@
 /**
- * Processes public submissions. Scheduled from Health Check by an administrator, it runs as that
+ * Processes public submissions. Scheduled from Org Checkup by an administrator, it runs as that
  * administrator, so Core's matchers find people in user mode exactly as for a staff submission;
  * the guest who sent the answers never reads a record.
  *

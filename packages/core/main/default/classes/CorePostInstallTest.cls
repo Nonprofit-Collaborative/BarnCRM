@@ -324,7 +324,7 @@ private class CorePostInstallTest {
 		);
 	}
 
-	/** B3: a refused settings save leaves Core unmarked, so Health Check offers Finish Setup. */
+	/** B3: a refused settings save leaves Core unmarked, so Org Checkup offers Finish Setup. */
 	@IsTest
 	static void aRefusedSettingsSaveLeavesCoreToFinishSetup() {
 		System.runAs(TestUsers.admin()) {
@@ -853,7 +853,7 @@ private class CorePostInstallTest {
 		System.runAs(TestUsers.admin()) {
 			Id installer = newInstaller();
 			// The defect this covers: nothing created the switch rows, so the Automation page was
-			// empty on every org until somebody pressed a Health Check fix.
+			// empty on every org until somebody pressed an Org Checkup fix.
 			Automation_Registry__mdt lock = TestDataFactory.registryEntry('Test_Receipt_Lock', true);
 			lock.Always_Runs__c = true;
 			AutomationRegistrySelector.registryOverride = new List<Automation_Registry__mdt>{
@@ -1032,7 +1032,7 @@ private class CorePostInstallTest {
 			Assert.areEqual(
 				null,
 				CoexistenceService.getCurrentMode(),
-				'The mode is left unset for Health Check to report.'
+				'The mode is left unset for Org Checkup to report.'
 			);
 			Assert.areEqual(
 				1,

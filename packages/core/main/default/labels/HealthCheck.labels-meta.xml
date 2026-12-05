@@ -117,7 +117,7 @@
         <categories>Core</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Health Check title: households with no members. {0} count or more than.</shortDescription>
+        <shortDescription>Org Checkup title: households with no members. {0} count or more than.</shortDescription>
         <value>{0} Households Have Nobody in Them</value>
     </labels>
     <labels>
@@ -125,7 +125,7 @@
         <categories>Core</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Health Check title: unread errors; {0} is the count</shortDescription>
+        <shortDescription>Org Checkup title: unread errors; {0} is the count</shortDescription>
         <value>{0} Errors Nobody Has Looked At</value>
     </labels>
     <labels>
@@ -277,7 +277,7 @@
         <categories>HealthCheck</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Health Check title: households in both models; {0} is the count</shortDescription>
+        <shortDescription>Org Checkup title: households in both models; {0} is the count</shortDescription>
         <value>{0} Households Carry Both Household Models</value>
     </labels>
     <labels>
@@ -285,7 +285,7 @@
         <categories>HealthCheck</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Health Check title: one household in both models</shortDescription>
+        <shortDescription>Org Checkup title: one household in both models</shortDescription>
         <value>1 Household Carries Both Household Models</value>
     </labels>
     <labels>
@@ -293,7 +293,7 @@
         <categories>HealthCheck</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Health Check: title for the informational native households finding</shortDescription>
+        <shortDescription>Org Checkup: title for the informational native households finding</shortDescription>
         <value>Nonprofit Cloud Households Detected</value>
     </labels>
     <labels>
@@ -309,7 +309,7 @@
         <categories>Core</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Health Check title: some nightly jobs are not scheduled.</shortDescription>
+        <shortDescription>Org Checkup title: some nightly jobs are not scheduled.</shortDescription>
         <value>Nightly Jobs Are Not Scheduled</value>
     </labels>
     <labels>
@@ -357,7 +357,7 @@
         <categories>HealthCheck</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Title of the Org Checkup page, which shows Health Check.</shortDescription>
+        <shortDescription>Title of the Org Checkup page, which shows Org Checkup.</shortDescription>
         <value>Org Checkup</value>
     </labels>
     <labels>
@@ -397,7 +397,7 @@
         <categories>Core</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Health Check title: people in no household. {0} count or more than.</shortDescription>
+        <shortDescription>Org Checkup title: people in no household. {0} count or more than.</shortDescription>
         <value>{0} People Are Not in a Household</value>
     </labels>
     <labels>
@@ -421,7 +421,7 @@
         <categories>Core</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Button that runs Health Check again.</shortDescription>
+        <shortDescription>Button that runs Org Checkup again.</shortDescription>
         <value>Run Again</value>
     </labels>
     <labels>
@@ -469,7 +469,7 @@
         <categories>Core</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Health Check title: automation switches missing. {0} is the count.</shortDescription>
+        <shortDescription>Org Checkup title: automation switches missing. {0} is the count.</shortDescription>
         <value>{0} Automation Switches Are Missing</value>
     </labels>
     <labels>
@@ -485,7 +485,7 @@
         <categories>Core</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Health Check title: import templates missing. {0} is the count.</shortDescription>
+        <shortDescription>Org Checkup title: import templates missing. {0} is the count.</shortDescription>
         <value>{0} Shipped Import Templates Are Missing</value>
     </labels>
     <labels>
@@ -493,8 +493,8 @@
         <categories>Core</categories>
         <language>en_US</language>
         <protected>false</protected>
-        <shortDescription>Heading of the Health Check panel.</shortDescription>
-        <value>Health Check</value>
+        <shortDescription>Heading of the Org Checkup panel.</shortDescription>
+        <value>Org Checkup</value>
     </labels>
     <labels>
         <fullName>Core_HealthCheck_UseRecommendedButton</fullName>
@@ -509,7 +509,7 @@
         <categories>Core</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Health Check title: users without access; {0} is the count</shortDescription>
+        <shortDescription>Org Checkup title: users without access; {0} is the count</shortDescription>
         <value>{0} Users Cannot See the App</value>
     </labels>
     <labels>
@@ -541,7 +541,7 @@
         <categories>Core</categories>
         <language>en_US</language>
         <protected>false</protected>
-        <shortDescription>Label before the time Health Check last ran in full.</shortDescription>
+        <shortDescription>Label before the time Org Checkup last ran in full.</shortDescription>
         <value>Last run</value>
     </labels>
     <labels>
@@ -581,7 +581,7 @@
         <categories>Core</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Health Check title: one household with no current member.</shortDescription>
+        <shortDescription>Org Checkup title: one household with no current member.</shortDescription>
         <value>1 Household Has Nobody in It</value>
     </labels>
     <labels>
@@ -589,7 +589,7 @@
         <categories>Core</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Health Check title: one person in no household.</shortDescription>
+        <shortDescription>Org Checkup title: one person in no household.</shortDescription>
         <value>1 Person Is Not in a Household</value>
     </labels>
     <labels>
@@ -597,7 +597,7 @@
         <categories>Core</categories>
         <language>en_US</language>
         <protected>false</protected>
-        <shortDescription>Health Check: the one record a finding counts is linked below.</shortDescription>
+        <shortDescription>Org Checkup: the one record a finding counts is linked below.</shortDescription>
         <value>It is linked below.</value>
     </labels>
     <labels>
@@ -605,7 +605,7 @@
         <categories>Core</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Health Check title: one new Error Log entry.</shortDescription>
+        <shortDescription>Org Checkup title: one new Error Log entry.</shortDescription>
         <value>1 Error Nobody Has Looked At</value>
     </labels>
     <labels>
@@ -613,7 +613,7 @@
         <categories>Core</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Health Check title: one automation switch is missing.</shortDescription>
+        <shortDescription>Org Checkup title: one automation switch is missing.</shortDescription>
         <value>1 Automation Switch Is Missing</value>
     </labels>
     <labels>
@@ -621,7 +621,7 @@
         <categories>Core</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Health Check title: one shipped import template is missing.</shortDescription>
+        <shortDescription>Org Checkup title: one shipped import template is missing.</shortDescription>
         <value>1 Shipped Import Template Is Missing</value>
     </labels>
     <labels>
@@ -637,7 +637,7 @@
         <categories>Core</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Health Check title: Household Upkeep is on while NPSP households are in use.</shortDescription>
+        <shortDescription>Org Checkup title: Household Upkeep is on while NPSP households are in use.</shortDescription>
         <value>NPSP and BarnCRM Both Make Households</value>
     </labels>
     <labels>
@@ -645,7 +645,7 @@
         <categories>Core</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Health Check title: one licensed user has no BarnCRM role.</shortDescription>
+        <shortDescription>Org Checkup title: one licensed user has no BarnCRM role.</shortDescription>
         <value>1 User Cannot See the App</value>
     </labels>
 </CustomLabels>

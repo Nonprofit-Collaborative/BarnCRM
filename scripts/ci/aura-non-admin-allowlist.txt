@@ -6,7 +6,7 @@ ArchiveRules # admin only: Archive Rules panel, needs Manage BarnCRM Settings an
 ArchiveStore # admin only: Archived Record big object, granted only by BarnCRM Admin
 CampaignSyncController # not yet
 CommitmentEntryController # not yet
-ConnectorIdentity # admin only: Recipe Access, needs Manage BarnCRM Connector and the Connector Admin set
+ConnectorIdentity # admin only: Recipe Access, needs Manage BarnCRM Integration Builder and the Integration Builder Admin set
 CustomMetadataManagerController # admin only: Custom Metadata Manager, needs Manage BarnCRM Metadata
 CustomMetadataManagerService # admin only: called only by CustomMetadataManagerController
 DonorLevelController # not yet
@@ -38,7 +38,7 @@ GiftTransactionMirrorReconciliation # not yet
 GivingEmailTemplates # not yet
 GrantOutcomeController # not yet
 GrantReportController # not yet
-HealthCheckLastRun # admin only: Health Check, an admin console
+HealthCheckLastRun # admin only: Org Checkup, an admin console
 HouseholdMergeController # not yet
 ImportRowCorrectionController # not yet
 IntegrationAppService # admin only: Integrations panel, an admin console

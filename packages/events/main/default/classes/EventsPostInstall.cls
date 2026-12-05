@@ -1,5 +1,5 @@
 /**
- * What the BarnCRM Event Management module does at install and at every upgrade.
+ * What the BarnCRM Events module does at install and at every upgrade.
  *
  * Each step is safe to run twice and none can abort an install, since every failure is written
  * to the Error Log instead:

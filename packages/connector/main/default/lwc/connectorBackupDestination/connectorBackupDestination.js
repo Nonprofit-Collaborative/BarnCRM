@@ -7,7 +7,7 @@ import { headerLines } from 'c/connectorFileRules';
 import { OAUTH } from 'c/connectorRules';
 
 /**
- * Backup Destination on the Connections tab of Super Connector (admin guide connector.md#backup-destination): which connection Backup Sets and archives send
+ * Backup Destination on the Connections tab of Integration Builder (admin guide connector.md#backup-destination): which connection Backup Sets and archives send
  * their CSV files through, by PUT or POST to a path with `{file}`, with fixed headers that hold
  * no secret. Read again whenever the connection list changes, so a template that set it, or a
  * deleted connection, shows at once.

@@ -71,7 +71,7 @@ public with sharing class FindController {
 		/** The query a save wrote, so the page keeps that one open; empty otherwise. */
 		@AuraEnabled
 		public String savedId;
-		/** Super Transformer's tab and the page state key that carries Find's conditions to it. */
+		/** Bulk Editor's tab and the page state key that carries Find's conditions to it. */
 		@AuraEnabled
 		public String superTransformerTab;
 		@AuraEnabled
@@ -495,7 +495,7 @@ public with sharing class FindController {
 		return found[0];
 	}
 
-	/** Whether an object is offered for querying; field utilization offers objects by it too. */
+	/** Whether an object is offered for querying; field usage offers objects by it too. */
 	@NamespaceAccessible
 	public static Boolean isOffered(Schema.DescribeSObjectResult objectDescribe) {
 		return objectDescribe.isAccessible() &&

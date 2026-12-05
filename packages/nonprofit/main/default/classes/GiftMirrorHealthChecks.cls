@@ -1,5 +1,5 @@
 /**
- * Fundraising's gift mirror findings, added to the one Health Check report by
+ * Fundraising's gift mirror findings, added to the one Org Checkup report by
  * `GivingHealthCheckExtension` (as the ADR on the Opportunity mirror amends it, X-01).
  *
  * One finding per mirror, for the Opportunity mirror and the Gift Transaction mirror (X-07): its

@@ -9,7 +9,7 @@
  *
  * 1. Mark the area's setup as run (`ModuleSetups`).
  * 2. Queue the job that gives the installer and every BarnCRM Admin holder Org Optimizer Admin,
- *    and every Staff, Read Only, Find and Export, Bulk Update and Bulk Delete holder Org
+ *    and every Staff, Read Only, Find and Export, Bulk Editor and Bulk Delete holder Org
  *    Optimizer (`ModuleAccessSyncs`; a permission set assignment is a setup object write).
  *
  * Nothing else changes: the area's settings are fields of BarnCRM Settings.

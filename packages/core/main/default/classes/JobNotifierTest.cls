@@ -204,7 +204,7 @@ private class JobNotifierTest {
 		}
 	}
 
-	/** The duplicate scan's notice opens Duplicate Matching, where its panel is (batch 10, P1). */
+	/** The duplicate scan's notice opens Duplicate Manager, where its panel is (batch 10, P1). */
 	@IsTest
 	static void theDuplicateScanNoticeOpensDuplicateMatching() {
 		System.runAs(TestUsers.admin()) {

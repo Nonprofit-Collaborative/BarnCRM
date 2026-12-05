@@ -1,5 +1,5 @@
 /**
- * The stored last Health Check result: when it ran and its counts, kept in two
+ * The stored last Org Checkup result: when it ran and its counts, kept in two
  * settings keys as "errors,warnings,infos". The one owner of that format: `HealthCheckLastRun`
  * writes it through `text` and reads it through `read`, as BarnCRM Home does.
  */

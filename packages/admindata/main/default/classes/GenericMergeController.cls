@@ -1,5 +1,5 @@
 /**
- * The Merge Records area of the Duplicate Matching tab: compare two
+ * The Merge Records area of the Duplicate Manager tab: compare two
  * records of one BarnCRM object, merge them, and undo a recent merge. Every action needs
  * Manage BarnCRM Settings, as auto-merge does, and the Merge Records setting on.
  */

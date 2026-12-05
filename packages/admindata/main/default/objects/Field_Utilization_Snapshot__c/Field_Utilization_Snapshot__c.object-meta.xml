@@ -3,7 +3,7 @@
   <deploymentStatus>Deployed</deploymentStatus>
   <description>
     One count of how many records hold a value in one field, for one object and record type, saved
-    from the Field Utilization tab. Rows are never edited and are kept
+    from the Field Usage tab. Rows are never edited and are kept
     until deleted. Report on it to chart fill rates over time.
   </description>
   <enableActivities>false</enableActivities>
@@ -14,13 +14,13 @@
   <enableSearch>false</enableSearch>
   <enableSharing>true</enableSharing>
   <enableStreamingApi>true</enableStreamingApi>
-  <label>Field Utilization Snapshot</label>
+  <label>Field Usage Snapshot</label>
   <nameField>
     <displayFormat>FUS-{000000}</displayFormat>
-    <label>Field Utilization Snapshot Number</label>
+    <label>Field Usage Snapshot Number</label>
     <type>AutoNumber</type>
   </nameField>
-  <pluralLabel>Field Utilization Snapshots</pluralLabel>
+  <pluralLabel>Field Usage Snapshots</pluralLabel>
   <sharingModel>Read</sharingModel>
   <visibility>Public</visibility>
 </CustomObject>

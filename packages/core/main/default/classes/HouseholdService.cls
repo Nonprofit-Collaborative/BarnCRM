@@ -1353,7 +1353,7 @@ public with sharing class HouseholdService {
 	}
 
 	/**
-	 * Turns automatic household creation on, which is what the Health Check fix for
+	 * Turns automatic household creation on, which is what the Org Checkup fix for
 	 * "no new person is getting a household" does. The setting is saved the way every
 	 * setting is saved, so the change is cached, invalidated and audited like any other.
 	 */

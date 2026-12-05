@@ -1,6 +1,6 @@
 /**
  * The org's own Tooling API, called through the org connection `Barn_Org_Connection`
- * with the running job's session, for the Automation tab's scan, deactivation and restore, and
+ * with the running job's session, for the Automation Control tab's scan, deactivation and restore, and
  * its REST API. Only a queued job calls it: a Lightning session cannot call the API.
  */
 @NamespaceAccessible

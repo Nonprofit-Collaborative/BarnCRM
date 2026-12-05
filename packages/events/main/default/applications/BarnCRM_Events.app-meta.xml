@@ -7,7 +7,7 @@
     <shouldOverrideOrgTheme>false</shouldOverrideOrgTheme>
   </brand>
   <description>
-    The BarnCRM Event Management module: events with their tickets, agenda, speakers and venues.
+    The BarnCRM Events module: events with their tickets, agenda, speakers and venues.
   </description>
   <formFactors>Large</formFactors>
   <formFactors>Small</formFactors>

@@ -56,8 +56,8 @@ PROSE_EXCEPTIONS = {
     "Core_AiExport_ReadmeIntro": "written into the AI readiness pack's readme file",
     "Giving_AskReminder_Description": "written into the reminder task's description",
     "Core_RollupEase_FieldDescription": "written into a generated field's description",
-    "Core_HealthCheck_OrphansNativeNote": "part of a Health Check finding",
-    "Core_HealthCheck_NightlyOffFixHint": "part of a Health Check finding",
+    "Core_HealthCheck_OrphansNativeNote": "part of an Org Checkup finding",
+    "Core_HealthCheck_NightlyOffFixHint": "part of an Org Checkup finding",
 }
 
 

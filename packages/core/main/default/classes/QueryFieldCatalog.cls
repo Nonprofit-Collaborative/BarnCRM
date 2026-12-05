@@ -174,7 +174,7 @@ public with sharing class QueryFieldCatalog {
 	/**
 	 * The describe of an object the running user can query, or a refusal that says so. The
 	 * platform's own tables and settings (`isSystemObject`) are refused here too, not only left
-	 * out of the picker: Find, its export, Bulk Update and Bulk Delete, and every parent a field
+	 * out of the picker: Find, its export, Bulk Editor and Bulk Delete, and every parent a field
 	 * path crosses come through this method, so a call made outside the page cannot reach an
 	 * object the page never offers.
 	 */

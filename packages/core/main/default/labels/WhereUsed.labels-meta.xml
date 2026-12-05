@@ -5,16 +5,16 @@
         <categories>Core</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Where Used group heading for saved Find queries.</shortDescription>
-        <value>Saved Find Queries</value>
+        <shortDescription>Where Used group heading for saved Record Finder queries.</shortDescription>
+        <value>Saved Record Finder Queries</value>
     </labels>
     <labels>
         <fullName>Core_WhereUsed_KindSavedTransform</fullName>
         <categories>Core</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Where Used group heading for saved Super Transformer step lists.</shortDescription>
-        <value>Super Transformer Step Lists</value>
+        <shortDescription>Where Used group heading for saved Bulk Editor step lists.</shortDescription>
+        <value>Bulk Editor Step Lists</value>
     </labels>
     <labels>
         <fullName>Core_WhereUsed_KindImportMapping</fullName>

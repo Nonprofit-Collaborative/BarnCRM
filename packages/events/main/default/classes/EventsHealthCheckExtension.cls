@@ -1,5 +1,5 @@
 /**
- * Public event pages' checks in Health Check, in the Settings console. Core finds this class by name
+ * Public event pages' checks in Org Checkup, in the Settings console. Core finds this class by name
  * (the module catalog's `Extensions__c`).
  *
  * Asked only while an Open or Closed event has Public Page on, of a viewer who may manage

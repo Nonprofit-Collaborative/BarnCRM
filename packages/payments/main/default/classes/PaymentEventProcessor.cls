@@ -1,5 +1,5 @@
 /**
- * Processes received processor events. Scheduled from Health Check by an administrator, it runs as them, in user mode; their
+ * Processes received processor events. Scheduled from Org Checkup by an administrator, it runs as them, in user mode; their
  * Payments Admin permission set gives the principal access its Named Credential callouts need.
  *
  * Four scheduled jobs, at :10, :25, :40 and :55, offset from Forms (:05, :20, :35, :50) and the

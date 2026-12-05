@@ -327,7 +327,7 @@ describe('c-bulk-delete', () => {
     startArchive.mockResolvedValue(RUNNING);
     getArchiveDestination.mockResolvedValue({
       available: false,
-      note: 'Install BarnCRM Connector.'
+      note: 'Install BarnCRM Integration Builder.'
     });
     capturePolls();
     const element = createElement('c-bulk-delete', { is: BulkDelete });
@@ -340,7 +340,9 @@ describe('c-bulk-delete', () => {
     await flush();
 
     expect(one(element, 'off-platform')).toBeNull();
-    expect(one(element, 'off-platform-note').textContent).toBe('Install BarnCRM Connector.');
+    expect(one(element, 'off-platform-note').textContent).toBe(
+      'Install BarnCRM Integration Builder.'
+    );
     expect(one(element, 'backup')).toBeNull();
     expect(one(element, 'undo-until')).not.toBeNull();
     expect(one(element, 'empty-confirm')).toBeNull();

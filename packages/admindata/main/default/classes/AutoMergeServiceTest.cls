@@ -14,7 +14,7 @@ private class AutoMergeServiceTest {
 	}
 
 	/**
-	 * The administrator these tests run as: BarnCRM Admin and the Duplicate Review add-on, which
+	 * The administrator these tests run as: BarnCRM Admin and the Duplicate Manager add-on, which
 	 * gives the duplicate record sets. No role carries them, and a packaged set carries no
 	 * standard object access, so TestUsers gives the access the add-on declares.
 	 */

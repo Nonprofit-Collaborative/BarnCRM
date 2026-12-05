@@ -1,5 +1,5 @@
 /**
- * The Programs Health Check finding: open enrollments in a program that has ended, by Status or
+ * The Programs Org Checkup finding: open enrollments in a program that has ended, by Status or
  * by End Date, counted and linked; nothing for a viewer who may not manage settings or while the
  * module is turned off; and Core's report finds the extension by name.
  */

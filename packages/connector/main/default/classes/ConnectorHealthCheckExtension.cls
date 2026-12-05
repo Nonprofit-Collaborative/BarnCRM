@@ -1,5 +1,5 @@
 /**
- * BarnCRM Connector's checks in Health Check (through Core's extension seam). Core finds this class by name
+ * BarnCRM Integration Builder's checks in Org Checkup (through Core's extension seam). Core finds this class by name
  * (the module catalog's `Extensions__c`). Asked only while the module is on, of a viewer
  * who may manage settings:
  * - connections whose callouts are still off in Setup (warning);

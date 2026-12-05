@@ -25,7 +25,7 @@ function format(label, ...values) {
 }
 
 /**
- * The Merge Records area of the Duplicate Matching tab (admin guide duplicates.md, "Merge Records"): compare two records of one BarnCRM object, choose the value each field
+ * The Merge Records area of the Duplicate Manager tab (admin guide duplicates.md, "Merge Records"): compare two records of one BarnCRM object, choose the value each field
  * keeps, merge after a confirm, and undo a recent merge. The server checks every permission.
  */
 export default class GenericMerge extends LightningElement {

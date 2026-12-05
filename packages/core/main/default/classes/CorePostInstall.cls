@@ -34,7 +34,7 @@
  *
  * The third is to create the switch rows of the Automation page, one per automation the
  * shipped registry names, so the page lists every automation from the first install rather
- * than staying empty until somebody finds the Health Check fix. Core sees only its own
+ * than staying empty until somebody finds the Org Checkup fix. Core sees only its own
  * registry rows at this point, and each module that ships automations calls the same method
  * from its own script.
  *
@@ -47,12 +47,12 @@
  *
  * An install does not take BarnCRM's custom permissions off profiles: it runs as the
  * install user, whose queued job cannot remove them. Finish Setup does it as the administrator
- * (`ProfilePermissionCleanup.startQuietly`), and Health Check reports any left.
+ * (`ProfilePermissionCleanup.startQuietly`), and Org Checkup reports any left.
  *
  * Alongside these: every run fills a blank feature list (a new install with no
  * feature on, an org already in use with every feature on). Outside a package install it also
  * schedules the hourly tab access check unless it is already scheduled, and on a new org the
- * nightly run; a package install leaves both to first-run setup and Health Check, because a job
+ * nightly run; a package install leaves both to first-run setup and Org Checkup, because a job
  * scheduled there runs as the install user, who holds no permission set. When Seasonal Addresses
  * is on and its nightly job is missing, the job is scheduled too.
  *
@@ -195,7 +195,7 @@ public with sharing class CorePostInstall implements InstallHandler, ModuleSetup
 	 *
 	 * @param scheduleJobs false inside a package install: a job scheduled there runs as the install
 	 *        user, who holds no permission set, so the nightly run and the hourly check are left to
-	 *        first-run setup and Health Check's Schedule fix, which a real administrator runs
+	 *        first-run setup and Org Checkup's Schedule fix, which a real administrator runs
 	 */
 	private void run(Boolean isNewInstall, Id installerId, Boolean scheduleJobs) {
 		SettingsService.collectSaves();
@@ -311,7 +311,7 @@ public with sharing class CorePostInstall implements InstallHandler, ModuleSetup
 	/**
 	 * Puts the recommended coexistence mode in force on an org that has never chosen one, and
 	 * leaves an org that has exactly as its administrator left it. Like every step here it
-	 * never throws: an org left in the shipped default is what Health Check exists to report,
+	 * never throws: an org left in the shipped default is what Org Checkup exists to report,
 	 * and an install the platform rolled back is not.
 	 */
 	private void applyRecommendedMode() {

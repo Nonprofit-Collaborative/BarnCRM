@@ -1,6 +1,6 @@
 /**
  * The Volunteers nightly job: at 3:00 AM it starts `ShiftScheduleBatch`, which keeps every
- * active recurring schedule's shifts created to the horizon. Health Check's "Schedule
+ * active recurring schedule's shifts created to the horizon. Org Checkup's "Schedule
  * all nightly jobs" fix schedules it through `VolunteersNightlyJobProvider`.
  *
  * Nothing runs while the module is turned off; an Info entry says the run was skipped, and the

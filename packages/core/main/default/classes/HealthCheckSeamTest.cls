@@ -1,5 +1,5 @@
 /**
- * Core's side of Health Check on its own: each of Core's fix keys pressed through
+ * Core's side of Org Checkup on its own: each of Core's fix keys pressed through
  * `HealthCheckFixes.applyForModules`, a module's fix through `HealthCheckFixExtension`, the
  * refusals, and the report vocabulary `HealthCheckService` gives the runner. Fixes run as Maria,
  * who may manage settings; the refusal is asserted as Priya.
@@ -91,7 +91,7 @@ private class HealthCheckSeamTest {
 		return [
 			SELECT COUNT()
 			FROM Setting_Change__c
-			WHERE Setting_Name__c = :('Health Check: ' + fixLabel)
+			WHERE Setting_Name__c = :('Org Checkup: ' + fixLabel)
 			WITH SYSTEM_MODE
 		];
 	}
@@ -311,7 +311,7 @@ private class HealthCheckSeamTest {
 			noExtensions();
 
 			System.runAs(maria) {
-				Assert.isNull(HealthCheckService.fixScope('deleteEverything'), 'Not a fix Health Check has.');
+				Assert.isNull(HealthCheckService.fixScope('deleteEverything'), 'Not a fix Org Checkup has.');
 				Assert.isNull(HealthCheckService.fixOwner(null), 'No key, no owner.');
 				try {
 					HealthCheckFixes.applyForModules('deleteEverything', new List<String>());
@@ -449,7 +449,7 @@ private class HealthCheckSeamTest {
 				Assert.isNotNull(HealthCheckService.modeLabel(mode), 'Every mode has a name: ' + mode);
 			}
 
-			Assert.isNotNull(HealthCheckService.runInstalled(), 'Core always runs Health Check.');
+			Assert.isNotNull(HealthCheckService.runInstalled(), 'Core always runs Org Checkup.');
 		}
 	}
 }

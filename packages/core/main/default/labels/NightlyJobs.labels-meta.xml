@@ -37,7 +37,7 @@
         <categories>Core</categories>
         <language>en_US</language>
         <protected>false</protected>
-        <shortDescription>Name of BarnCRM's nightly run, as a panel title and in Health Check.</shortDescription>
+        <shortDescription>Name of BarnCRM's nightly run, as a panel title and in Org Checkup.</shortDescription>
         <value>Nightly Jobs</value>
     </labels>
     <labels>

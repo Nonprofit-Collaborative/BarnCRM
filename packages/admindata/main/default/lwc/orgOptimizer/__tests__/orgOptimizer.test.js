@@ -242,7 +242,7 @@ describe('c-org-optimizer as an administrator', () => {
     tiles(element).forEach((tile) => expect(known.has(tile.iconName)).toBe(true));
   });
 
-  it('badges Errors and Health Check from two small reads, and nothing else yet', async () => {
+  it('badges Errors and Org Checkup from two small reads, and nothing else yet', async () => {
     getTile.mockResolvedValue({ newCount: 3, newCountCapped: false, recent: [] });
     const element = await render();
 
@@ -256,7 +256,7 @@ describe('c-org-optimizer as an administrator', () => {
     expect(tileNamed(element, 'storage').badgeLabel).toBeUndefined();
   });
 
-  it('badges Health Check from its last run', async () => {
+  it('badges Org Checkup from its last run', async () => {
     getLastRun.mockResolvedValue({ ranAt: '2026-10-28T10:00:00Z', errors: 0, warnings: 2 });
     const element = await render();
 
@@ -407,7 +407,7 @@ describe('c-org-optimizer as an administrator', () => {
     expect(getFindings).toHaveBeenCalledTimes(1);
   });
 
-  it('opens the Org Checkup tab from the Health Check list item and tile, and stays put', async () => {
+  it('opens the Org Checkup tab from the Org Checkup list item and tile, and stays put', async () => {
     const element = await render();
 
     await activate(element, 'healthCheck');

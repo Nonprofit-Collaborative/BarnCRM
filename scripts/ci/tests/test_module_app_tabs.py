@@ -91,7 +91,7 @@ def write(root, rel, content=""):
 
 def repo():
     """Core's two role apps and a host app; Giving with its own app; Rollups and Logic Models with
-    none; Memberships and Corporate Hub hosted by Core's app; Scholarships hosted by Funders'."""
+    none; Memberships and Governance Hub hosted by Core's app; Scholarships hosted by Funders'."""
     root = tempfile.mkdtemp()
     write(root, "sfdx-project.json", json.dumps({"sourceApiVersion": "67.0"}))
     write(root, f"{CORE}/applications/BarnCRM.app-meta.xml", console("BarnCRM", ["BarnCRM_Home"]))
@@ -322,8 +322,8 @@ class RealCatalogTest(unittest.TestCase):
 
 class CoreAppsTest(unittest.TestCase):
     """Core's apps between them hold every tab Core ships, and only tabs that exist, so a tab
-    added on one branch (Duplicate Matching) or removed on another is not missed in the apps.
-    A console app maps every one of its tabs to a workspace. Find, Import and Bulk Update are in
+    added on one branch (Duplicate Manager) or removed on another is not missed in the apps.
+    A console app maps every one of its tabs to a workspace. Find, Import and Bulk Editor are in
     no app: they open from their Data Manager cards."""
 
     # Import_Row__c opens from Super Importer's results, not from an app's nav.

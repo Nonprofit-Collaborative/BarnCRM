@@ -6,7 +6,7 @@
  * (AutomationInventoryService); validation rules need the Tooling API and are not covered.
  * Fill rates are not counted here; the page asks
  * FieldUtilizationController for them, so there is one counting implementation and one set of
- * limits. Every method requires `Manage_BarnCRM_Settings`, like Field Utilization.
+ * limits. Every method requires `Manage_BarnCRM_Settings`, like Field Usage.
  *
  * What describe does not expose is left out: a field's description is metadata, not describe.
  */

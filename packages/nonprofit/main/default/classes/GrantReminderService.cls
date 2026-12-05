@@ -3,7 +3,7 @@
  * the work, once per due date.
  *
  * The person is the requirement's Assigned To when that user is active, otherwise the grant's
- * owner when that is an active user; nobody active means no reminder (Health Check still lists an
+ * owner when that is an active user; nobody active means no reminder (Org Checkup still lists an
  * overdue requirement). The task is on the grant, due on the due date. A requirement is stamped
  * with its due date only once its task saved (or when tasks are off), so a failed task is tried
  * again the next morning; the email goes only to stamped requirements, so it is never repeated,

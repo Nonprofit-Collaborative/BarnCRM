@@ -3,7 +3,7 @@
   <apiVersion>67.0</apiVersion>
   <description>
     Org Optimizer's Data Quality section: counts records that need tidying with the user's
-    own access, and opens each check in Find as the user's own saved query. Never changes a record.
+    own access, and opens each check in Record Finder as the user's own saved query. Never changes a record.
   </description>
   <isExposed>true</isExposed>
   <masterLabel>Data Quality</masterLabel>

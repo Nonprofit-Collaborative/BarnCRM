@@ -26,7 +26,7 @@ function format(label, ...values) {
 }
 
 /**
- * The Auto-Merge area of the Duplicate Matching tab (admin guide duplicates.md, "Auto-Merge"): preview the exact people matches in the review list, merge them in one
+ * The Auto-Merge area of the Duplicate Manager tab (admin guide duplicates.md, "Auto-Merge"): preview the exact people matches in the review list, merge them in one
  * background run after a confirm, and undo a recent run. The server checks every permission.
  */
 export default class AutoMergePanel extends LightningElement {

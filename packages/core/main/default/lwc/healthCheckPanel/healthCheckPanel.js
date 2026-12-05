@@ -52,7 +52,7 @@ const CATEGORY_ORDER = ['OrgShape', 'Licenses', 'Access', 'Settings'];
 const NOT_CHECKED = 'not_checked';
 
 /**
- * Health Check: what BarnCRM found in this org and what to do about it.
+ * Org Checkup: what BarnCRM found in this org and what to do about it.
  *
  * The panel is readable by anyone. The Fix buttons appear only when the report says the
  * viewer holds the Manage BarnCRM Settings permission, which Apex checks again before it
@@ -66,11 +66,11 @@ const NOT_CHECKED = 'not_checked';
  * wherever the button is, traps focus, and on Escape or Cancel closes and returns focus to
  * that button. The fix request carries the finding's fix scope, so Apex runs it only if it
  * would still change exactly what the dialog showed. When a
- * fix fails for any reason the panel runs Health Check again, so what it shows is current.
+ * fix fails for any reason the panel runs Org Checkup again, so what it shows is current.
  *
- * With lastResultFirst set (BarnCRM Home sets it), the panel does not run Health Check when it
- * opens: it shows when Health Check last ran in full and how many findings it had.
- * Any page that wants that behavior sets the same property. The button is Run Health Check
+ * With lastResultFirst set (BarnCRM Home sets it), the panel does not run Org Checkup when it
+ * opens: it shows when Org Checkup last ran in full and how many findings it had.
+ * Any page that wants that behavior sets the same property. The button is Run Org Checkup
  * before the first run and Run Again after it, and the badge uses the panel's own severity
  * words.
  */
@@ -158,7 +158,7 @@ export default class HealthCheckPanel extends NavigationMixin(LightningElement) 
     return this.hasLastRun ? this.lastRun.result : '';
   }
 
-  /** The summary's badge: the same rule as the Health Check tile in Org Optimizer. */
+  /** The summary's badge: the same rule as the Org Checkup tile in Org Optimizer. */
   get lastRunBadge() {
     return healthCheckBadge(this.lastRun);
   }
@@ -168,12 +168,12 @@ export default class HealthCheckPanel extends NavigationMixin(LightningElement) 
     return this.lastRunBadge.badgeVariant || 'neutral';
   }
 
-  /** Run Health Check until it has run once (no report here and no stored run); Run Again after. */
+  /** Run Org Checkup until it has run once (no report here and no stored run); Run Again after. */
   get rerunLabel() {
     return this.hasReport || this.hasLastRun ? RERUN : RUN_HEALTH_CHECK;
   }
 
-  /** Run Health Check again. Also the Re-run button's handler. */
+  /** Run Org Checkup again. Also the Re-run button's handler. */
   @api
   async load() {
     this.loading = true;
@@ -410,7 +410,7 @@ export default class HealthCheckPanel extends NavigationMixin(LightningElement) 
       const finding = this.findingFor(key);
       if (!finding || !finding.title) {
         // Nothing to show means nothing the administrator could confirm: the report on screen
-        // is not the one this button came from. Run Health Check again instead.
+        // is not the one this button came from. Run Org Checkup again instead.
         this.load();
         return;
       }
@@ -471,7 +471,7 @@ export default class HealthCheckPanel extends NavigationMixin(LightningElement) 
 
   /**
    * Run a fix and show the report it returns. When the fix fails, nothing was changed, but
-   * the report on screen may be why (the org changed since it was read), so Health Check
+   * the report on screen may be why (the org changed since it was read), so Org Checkup
    * runs again and the failure stays on screen above the fresh report.
    */
   async runAction(action) {

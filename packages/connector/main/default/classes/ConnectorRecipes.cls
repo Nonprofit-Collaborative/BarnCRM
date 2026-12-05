@@ -1,5 +1,5 @@
 /**
- * Recipes and their runs on Super Connector (design Sections 3.7, 3.8 and 3.10). Only Connector admins (Manage BarnCRM Connector)
+ * Recipes and their runs on Integration Builder (design Sections 3.7, 3.8 and 3.10). Only Connector admins (Manage BarnCRM Integration Builder)
  * save, publish, run, test, retry, delete and set Run As; Connector viewers read.
  * Recipes are read and written as the admin, in user mode; runs are written only through
  * `ConnectorRunStore`.

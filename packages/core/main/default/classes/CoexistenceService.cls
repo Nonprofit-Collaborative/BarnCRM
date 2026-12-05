@@ -62,7 +62,7 @@ public with sharing class CoexistenceService {
 	 * two values are written
 	 * together, in one save, so the org is never briefly in an impossible state. The
 	 * membership half is only proposed, like the rest: an administrator who already chose the
-	 * simple way keeps it, and Health Check says so if people stored as accounts appear.
+	 * simple way keeps it, and Org Checkup says so if people stored as accounts appear.
 	 */
 	@NamespaceAccessible
 	public static String applyRecommendedIfUnset() {
@@ -77,7 +77,7 @@ public with sharing class CoexistenceService {
 	}
 
 	/**
-	 * Set the mode explicitly, as the settings console and Health Check do.
+	 * Set the mode explicitly, as the settings console and Org Checkup do.
 	 */
 	@NamespaceAccessible
 	public static void setMode(String mode) {
@@ -224,7 +224,7 @@ public with sharing class CoexistenceService {
 	}
 
 	/**
-	 * The three counts the guard and Health Check are built on. They are the whole of the
+	 * The three counts the guard and Org Checkup are built on. They are the whole of the
 	 * SOQL in this class, and they run in system mode under the package's system mode rule for the same reason
 	 * the empty-household delete guard does: the answer has to describe the org, not the
 	 * reader. A count taken with the administrator's own sharing would read zero for rows
@@ -269,7 +269,7 @@ public with sharing class CoexistenceService {
 	/**
 	 * People stored as accounts: accounts of a record type the org describes as a person
 	 * type. Zero in any org without Person Accounts, because there is no such record type.
-	 * Stops at `cap` when one is given, so that Health Check on an org with a great many person
+	 * Stops at `cap` when one is given, so that Org Checkup on an org with a great many person
 	 * accounts does not count every one of them against the query row limit.
 	 */
 	@NamespaceAccessible
@@ -292,7 +292,7 @@ public with sharing class CoexistenceService {
 
 	/**
 	 * Change the mode on behalf of the person asking, which is what the settings console and
-	 * Health Check do. Unlike setMode, this refuses anyone without the Manage BarnCRM
+	 * Org Checkup do. Unlike setMode, this refuses anyone without the Manage BarnCRM
 	 * Settings permission: the coexistence mode governs how the whole package behaves, so it
 	 * is an administrator's decision even where the calling code forgot to say so.
 	 *

@@ -20,15 +20,15 @@ public with sharing class OrgShapeSelector {
 	// households natively. It is probed on its own and never inferred from the fundraising objects,
 	// because the group is an Industries common object that the Fundraising licence does not
 	// gate.
-	private static final String NATIVE_HOUSEHOLD_GROUP = 'PartyRelationshipGroup'; // detection-only: describe key, so Health Check can tell an administrator whether this org already models households natively
+	private static final String NATIVE_HOUSEHOLD_GROUP = 'PartyRelationshipGroup'; // detection-only: describe key, so Org Checkup can tell an administrator whether this org already models households natively
 	// Capped: rows a COUNT() matches count toward the 50,000 query row limit, and that limit
 	// cannot be caught, so an uncapped count would fail every transaction that detects the
-	// org shape in an org with more native households than that. Health Check says "more
+	// org shape in an org with more native households than that. Org Checkup says "more
 	// than" the cap (NATIVE_COUNT_CAP).
 	private static final String NATIVE_HOUSEHOLD_GROUP_COUNT_QUERY = 'SELECT COUNT() FROM PartyRelationshipGroup WHERE Type = \'Household\' LIMIT 1001'; // detection-only: counts the org's native households, the only native indicator that an Account is a Nonprofit Cloud household
 	private static final String NATIVE_HOUSEHOLD_GROUP_ANY_QUERY = 'SELECT Id FROM PartyRelationshipGroup WHERE Type = \'Household\' LIMIT 1'; // detection-only: whether the org has any native household at all, one row
 
-	/** The native household count stops one above this, and Health Check says "more than". */
+	/** The native household count stops one above this, and Org Checkup says "more than". */
 	@NamespaceAccessible
 	public static final Integer NATIVE_COUNT_CAP = 1000;
 

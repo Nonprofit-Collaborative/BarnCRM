@@ -1,5 +1,5 @@
 /**
- * Picklist value usage for the Field Utilization section of Org Optimizer.
+ * Picklist value usage for the Field Usage section of Org Optimizer.
  *
  * For one single-select picklist field, one aggregate query groups the object's records by the
  * field's value and returns the record count per value. COUNT grouped by a field is charged one

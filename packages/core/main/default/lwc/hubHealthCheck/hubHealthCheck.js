@@ -8,7 +8,7 @@ import { healthCheckBadge } from 'c/healthCheckBadge';
 import { helpText, isHelpLoaded, loadHelp } from 'c/barnHelpText';
 
 /**
- * The last Health Check result on the BarnCRM home page: its badge, when it
+ * The last Org Checkup result on the BarnCRM home page: its badge, when it
  * ran and its counts by severity, with a link to the Org Checkup tab. Home never runs Health
  * Check; the result is the one the last full run stored.
  */

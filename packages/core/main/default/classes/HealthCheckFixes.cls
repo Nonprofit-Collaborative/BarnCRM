@@ -1,5 +1,5 @@
 /**
- * Runs one Health Check fix by its key: Core's own fixes and any
+ * Runs one Org Checkup fix by its key: Core's own fixes and any
  * module's, through `HealthCheckFixExtension`. `HealthCheckController` runs a fix here, then the
  * whole report again; a module's tests press their own fix here too.
  *
@@ -13,7 +13,7 @@
 @NamespaceAccessible
 public with sharing class HealthCheckFixes {
 	/** What a fix is recorded under in the settings change history, before its button label. */
-	private static final String CHANGE_PREFIX = 'Health Check: ';
+	private static final String CHANGE_PREFIX = 'Org Checkup: ';
 
 	/** Set by a test to make a fix fail after it has written, so the rollback can be seen. */
 	private static Boolean failAfterFix = false;

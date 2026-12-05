@@ -1,8 +1,8 @@
 /**
- * Queries about who can actually use BarnCRM, for the access findings in Health Check.
+ * Queries about who can actually use BarnCRM, for the access findings in Org Checkup.
  * All SOQL for that question lives here.
  *
- * Queries run in user mode: Health Check reports what the person running it can see, and the
+ * Queries run in user mode: Org Checkup reports what the person running it can see, and the
  * admin guide says so.
  */
 public with sharing class UserAccessSelector {
@@ -29,7 +29,7 @@ public with sharing class UserAccessSelector {
 	/**
 	 * The ids of users holding any of the named packaged permission sets directly, rather
 	 * than through one of the role groups. Assigning the permission set on its own is not
-	 * how the Access page does it, but it does give a person the app, so Health Check counts
+	 * how the Access page does it, but it does give a person the app, so Org Checkup counts
 	 * it as access rather than reporting the person as locked out.
 	 */
 	public static Set<Id> getPermissionSetAssigneeIds(Set<String> permissionSetNames) {

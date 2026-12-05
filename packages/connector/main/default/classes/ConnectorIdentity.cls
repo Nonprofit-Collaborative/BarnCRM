@@ -108,7 +108,7 @@ public with sharing class ConnectorIdentity {
 	/**
 	 * Assigns the picked sets and BarnCRM Connections to the Automated Process user and removes
 	 * the offered sets no longer picked; assignments it does not offer are left alone. Only a
-	 * Connector admin holding BarnCRM Connector Admin and Manage Named Credentials or Customize
+	 * Connector admin holding BarnCRM Integration Builder Admin and Manage Named Credentials or Customize
 	 * Application, who is also a full administrator, may save it: it gives recipes the
 	 * reach of the sets picked (F3) without Setup's own Assign Permission Sets check.
 	 */

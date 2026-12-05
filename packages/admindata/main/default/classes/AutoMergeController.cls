@@ -1,5 +1,5 @@
 /**
- * The Auto-Merge area of the Duplicate Matching tab: preview the exact
+ * The Auto-Merge area of the Duplicate Manager tab: preview the exact
  * people matches waiting in the review list, merge them in one background run, and undo a run.
  *
  * Every action needs Manage BarnCRM Settings, as merging from the review list does. Previewing

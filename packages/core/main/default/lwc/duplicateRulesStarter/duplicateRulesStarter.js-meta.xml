@@ -2,7 +2,7 @@
 <LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
   <apiVersion>67.0</apiVersion>
   <description>
-    Duplicate Rules Starter on Duplicate Matching, Review: creates or repairs
+    Duplicate Rules Starter on Duplicate Manager, Review: creates or repairs
     BarnCRM's recommended matching and duplicate rules through the org connection.
   </description>
   <isExposed>false</isExposed>

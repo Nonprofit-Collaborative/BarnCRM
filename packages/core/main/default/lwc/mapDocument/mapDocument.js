@@ -791,8 +791,8 @@ export function applyToColumns(fileColumns, document, allowedTargets, lookupChoi
 const FIELD_NAME = /^[A-Za-z0-9_]+$/;
 
 /**
- * Super Transformer's Apply a Map: a map from a kind of record to the same kind of
- * record as Super Transformer's changes, at most `max`. `fields` are the API names the
+ * Bulk Editor's Apply a Map: a map from a kind of record to the same kind of
+ * record as Bulk Editor's changes, at most `max`. `fields` are the API names the
  * person may change. A fixed value becomes Set; a field into itself with steps, Change With
  * Steps; another field, Copy From with the column's steps; When Blank, Use, a last Value When
  * Empty step. A source that is not a field of the record (a parent's field or a path), a lookup,

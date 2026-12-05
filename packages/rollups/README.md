@@ -31,7 +31,7 @@ Fundraising depends on this module. Offered in both editions.
   `rollupWizard`, `rollupFilterBuilder`, `rollupNeedsAttention`) and the Recalculate rollups
   Flow action and template.
 - **Seams into Core:** `RollupsEngineExtension` (Core's `RollupEngineExtension`, which Core's
-  saves and merges call), `RollupsHealthCheckExtension` (the rollup Health Check findings and
+  saves and merges call), `RollupsHealthCheckExtension` (the rollup Org Checkup findings and
   the Restore shipped rollups fix) and `RollupsNightlyJobProvider` (the nightly job). Core
   finds each by name and does nothing when the module is not installed. Core names no class
   of this module; `scripts/ci/check-core-names-no-module.py` enforces it.

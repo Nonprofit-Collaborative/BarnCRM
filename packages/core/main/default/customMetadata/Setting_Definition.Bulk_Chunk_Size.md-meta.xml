@@ -24,7 +24,7 @@
   </values>
   <values>
     <field>Description__c</field>
-    <value xsi:type="xsd:string">How many records each batch of a Super Transformer run or bulk delete handles in the background. Leave it at 200 (the highest; the lowest is 10). Lower it, for example to 50, only when a job stops with a limit error, which happens in orgs with a lot of their own automation. A job keeps the size it started with.</value>
+    <value xsi:type="xsd:string">How many records each batch of a Bulk Editor run or bulk delete handles in the background. Leave it at 200 (the highest; the lowest is 10). Lower it, for example to 50, only when a job stops with a limit error, which happens in orgs with a lot of their own automation. A job keeps the size it started with.</value>
   </values>
   <values>
     <field>Help_Path__c</field>

@@ -1,6 +1,6 @@
 /**
  * The Volunteers "still need you" job: at 7:15 AM it starts `VolunteerNudgeBatch`, which
- * emails the nudges due. Health Check's "Schedule all nightly jobs" fix schedules it through
+ * emails the nudges due. Org Checkup's "Schedule all nightly jobs" fix schedules it through
  * `VolunteersNightlyJobProvider`.
  *
  * It stays scheduled while nudges are off and does nothing until the Send Unfilled Shift Nudges

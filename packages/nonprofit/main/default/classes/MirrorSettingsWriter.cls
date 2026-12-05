@@ -1,6 +1,6 @@
 /**
  * The last completed run and its summary of the Opportunity mirror and
- * of the Gift Transaction mirror, read by each mirror's page and by Health Check. Run
+ * of the Gift Transaction mirror, read by each mirror's page and by Org Checkup. Run
  * state, not settings (`GivingState`): written synchronously in system mode, so a direction or
  * start date saved meanwhile is never touched. The caller carries the authorization (a run it
  * started); this class adds no permission of its own.

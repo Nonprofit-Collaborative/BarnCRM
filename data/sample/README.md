@@ -42,7 +42,7 @@ default allocations, installment schedules, automatic household soft credits), a
   three example forms with versions and submissions; one Inactive, invite-only portal with its
   accesses; three state territories with rules and a member.
 - `packages/core/main/default/staticresources/CoreSampleData.json`, in the same generic
-  format (module `Core`), loaded first after Core's own set: three saved Find queries (one a Backup
+  format (module `Core`), loaded first after Core's own set: three saved Record Finder queries (one a Backup
   Set), two seasonal addresses and three interaction notes on Core's sample records. Hand
   written, not generated.
 

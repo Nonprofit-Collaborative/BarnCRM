@@ -60,8 +60,8 @@ private class TabAccessServiceTest {
 			Assert.isTrue(held.contains(TabAccessService.FIND_TAB), 'Find and Export sees Find');
 			Assert.isTrue(held.contains(TabAccessService.DATA_MANAGER_TAB), 'And the Data Manager hub');
 			Assert.isFalse(held.contains(TabAccessService.IMPORT_TAB), 'But not Import');
-			Assert.isFalse(held.contains(TabAccessService.BULK_UPDATE_TAB), 'Nor Bulk Update');
-			Assert.isFalse(held.contains(TabAccessService.DUPLICATE_MATCHING_TAB), 'Nor Duplicate Matching');
+			Assert.isFalse(held.contains(TabAccessService.BULK_UPDATE_TAB), 'Nor Bulk Editor');
+			Assert.isFalse(held.contains(TabAccessService.DUPLICATE_MATCHING_TAB), 'Nor Duplicate Manager');
 			Assert.areEqual(
 				5,
 				tabSetsOf(UserInfo.getUserId()).size(),
@@ -136,12 +136,12 @@ private class TabAccessServiceTest {
 			Assert.areEqual(
 				expected,
 				tabSetsOf(reviewer.Id),
-				'Duplicate Review shows Duplicate Matching, where the review list is, and nothing else'
+				'Duplicate Manager shows Duplicate Manager, where the review list is, and nothing else'
 			);
 			Assert.areEqual(
 				expected,
 				tabSetsOf(editor.Id),
-				'Metadata Admin shows Duplicate Matching, where the matching logic is changed'
+				'Metadata Admin shows Duplicate Manager, where the matching logic is changed'
 			);
 		}
 	}
@@ -158,7 +158,7 @@ private class TabAccessServiceTest {
 		System.runAs(TestUsers.admin()) {
 			Test.startTest();
 			FeatureSwitchService.turnOn(FeatureSwitchService.DUPLICATE_REVIEW);
-			Assert.isTrue(tabSetsOf(userId(PRIYA)).isEmpty(), 'Duplicate Matching is not a tab Priya sees');
+			Assert.isTrue(tabSetsOf(userId(PRIYA)).isEmpty(), 'Duplicate Manager is not a tab Priya sees');
 			FeatureSwitchService.turnOn(FeatureSwitchService.DATA_MANAGER);
 			Test.stopTest();
 

@@ -32,7 +32,7 @@ const NOTES = () => ({
       check: 'metadata'
     }
   ],
-  'duplicate matching': [
+  'duplicate manager': [
     {
       key: 'duplicates',
       get what() {

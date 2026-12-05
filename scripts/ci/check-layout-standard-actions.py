@@ -6,7 +6,7 @@ fails every install into an org without the package's namespace ("In field: Quic
 QuickAction named LogACall found"; Salesforce known issues a028c00000gAxUgAAK and
 a028c00000qPwxgAAC). So no layout ships them: Core adds them in the
 customer's org through the Apex Metadata API (LayoutActivityActions), from first-run setup and
-from Health Check's fix, and each package lists its own layouts in its Setting Module row's
+from Org Checkup's fix, and each package lists its own layouts in its Setting Module row's
 Activity_Layouts__c. Both platformActionList items and quickActionList items are checked.
 """
 

@@ -53,8 +53,8 @@
         <categories>Core</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Settings console, Import page: box heading for Find and bulk job limits</shortDescription>
-        <value>Find, Super Transformer and Bulk Delete</value>
+        <shortDescription>Settings console, Import page: box heading for Record Finder and bulk job limits</shortDescription>
+        <value>Record Finder, Bulk Editor and Bulk Delete</value>
     </labels>
     <labels>
         <fullName>Core_SettingsGroup_GiftDefaults</fullName>

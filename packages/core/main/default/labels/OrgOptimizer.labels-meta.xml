@@ -53,7 +53,7 @@
         <categories>OrgOptimizer</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Org Optimizer: Health Check tile badge; {0} errors in the last run</shortDescription>
+        <shortDescription>Org Optimizer: Org Checkup tile badge; {0} errors in the last run</shortDescription>
         <value>Needs Fixing: {0}</value>
     </labels>
     <labels>
@@ -61,7 +61,7 @@
         <categories>OrgOptimizer</categories>
         <language>en_US</language>
         <protected>false</protected>
-        <shortDescription>Org Optimizer: Health Check tile badge; {0} warnings in the last run</shortDescription>
+        <shortDescription>Org Optimizer: Org Checkup tile badge; {0} warnings in the last run</shortDescription>
         <value>Worth Knowing: {0}</value>
     </labels>
     <labels>
@@ -69,7 +69,7 @@
         <categories>OrgOptimizer</categories>
         <language>en_US</language>
         <protected>false</protected>
-        <shortDescription>Org Optimizer: Health Check tile badge before any full run</shortDescription>
+        <shortDescription>Org Optimizer: Org Checkup tile badge before any full run</shortDescription>
         <value>Not Run Yet</value>
     </labels>
     <labels>
@@ -93,8 +93,8 @@
         <categories>OrgOptimizer</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Org Optimizer: heading in the Health Check section before it runs</shortDescription>
-        <value>Health Check Runs When You Ask</value>
+        <shortDescription>Org Optimizer: heading in the Org Checkup section before it runs</shortDescription>
+        <value>Org Checkup Runs When You Ask</value>
     </labels>
     <labels>
         <fullName>Core_OrgOptimizer_Overview</fullName>
@@ -117,8 +117,8 @@
         <categories>OrgOptimizer</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Org Optimizer: button that runs Health Check</shortDescription>
-        <value>Run Health Check</value>
+        <shortDescription>Org Optimizer: button that runs Org Checkup</shortDescription>
+        <value>Run Org Checkup</value>
     </labels>
     <labels>
         <fullName>Core_OrgOptimizer_Errors</fullName>

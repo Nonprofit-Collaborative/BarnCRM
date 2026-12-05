@@ -1,5 +1,5 @@
 /**
- * Finds the Health Check extensions dependent packages installed, or answers that there are
+ * Finds the Org Checkup extensions dependent packages installed, or answers that there are
  * none, which is the ordinary case in an org without Giving.
  *
  * Each module registers its class in its catalog row (`ModuleExtensions`): the Rollup Builder
@@ -7,7 +7,7 @@
  * Cloud household drift report), Volunteers', Programs', Funders', Events'
  * public page checks, Forms' public form checks, Address
  * Verification's, Payments' and
- * BarnCRM Connector's connections. A class that cannot be built, or does not
+ * BarnCRM Integration Builder's connections. A class that cannot be built, or does not
  * implement the interface, is treated as absent and logged, because a health report must not
  * fail over a module it can do without.
  */

@@ -1,7 +1,7 @@
 /**
- * The Health Check questions about people: who administers BarnCRM and who cannot see
+ * The Org Checkup questions about people: who administers BarnCRM and who cannot see
  * it at all. Who holds Giving's receipt lock override is
- * Giving's question, asked through its Health Check extension.
+ * Giving's question, asked through its Org Checkup extension.
  *
  * Every question here is a question about the whole org, and Salesforce shows an ordinary
  * user only their own access, so a count taken without the administrator permission is

@@ -32,11 +32,11 @@
     </values>
     <values>
         <field>Navigation_Label__c</field>
-        <value xsi:type="xsd:string">Super Connector</value>
+        <value xsi:type="xsd:string">Integration Builder</value>
     </values>
     <values>
         <field>Description__c</field>
-        <value xsi:type="xsd:string">Choose who recipes run as: the permission sets BarnCRM Automation recipes use, and the integration user for Integration User recipes. See whether the recipe clock is running and restart it. Open Super Connector, Recipes, then Recipe Access or Recipe Clock.</value>
+        <value xsi:type="xsd:string">Choose who recipes run as: the permission sets BarnCRM Automation recipes use, and the integration user for Integration User recipes. See whether the recipe clock is running and restart it. Open Integration Builder, Recipes, then Recipe Access or Recipe Clock.</value>
     </values>
     <values>
         <field>Sort_Order__c</field>

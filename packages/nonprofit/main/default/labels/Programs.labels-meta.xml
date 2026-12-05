@@ -85,7 +85,7 @@
         <categories>HealthCheck</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Health Check: one enrollment open in an ended program</shortDescription>
+        <shortDescription>Org Checkup: one enrollment open in an ended program</shortDescription>
         <value>1 Enrollment Is Still Open in a Program That Has Ended</value>
     </labels>
     <labels>
@@ -93,7 +93,7 @@
         <categories>HealthCheck</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Health Check: enrollments open in ended programs; {0} is how many</shortDescription>
+        <shortDescription>Org Checkup: enrollments open in ended programs; {0} is how many</shortDescription>
         <value>{0} Enrollments Are Still Open in Programs That Have Ended</value>
     </labels>
     <labels>
@@ -373,7 +373,7 @@
         <categories>HealthCheck</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Health Check title: Nonprofit Cloud Program Management is in the org</shortDescription>
+        <shortDescription>Org Checkup title: Nonprofit Cloud Program Management is in the org</shortDescription>
         <value>Nonprofit Cloud Program Management Is Also in This Org</value>
     </labels>
     <labels>

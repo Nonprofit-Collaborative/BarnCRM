@@ -1,6 +1,6 @@
 /**
  * Gives and takes the BarnCRM Tab permission sets, so a tool feature's tabs (Data Manager,
- * Import, Find, Bulk Update, Org Optimizer, Duplicate Matching) show only while the feature is
+ * Import, Find, Bulk Editor, Org Optimizer, Duplicate Manager) show only while the feature is
  * on (edition gates visibility).
  *
  * Each feature tab has a packaged permission set that shows that tab and nothing else. Its
@@ -63,8 +63,8 @@ public with sharing class TabAccessService {
 
 	/**
 	 * Each tab set, and the permission sets whose holders see that tab while it is on.
-	 * Duplicate Review holders see Duplicate Matching, where the review list is,
-	 * and so do Metadata Admin holders, who change its matching logic. Bulk Update and Bulk
+	 * Duplicate Manager holders see Duplicate Manager, where the review list is,
+	 * and so do Metadata Admin holders, who change its matching logic. Bulk Editor and Bulk
 	 * Delete include Find and Export's grants (D5), so their holders see its tabs.
 	 */
 	@TestVisible

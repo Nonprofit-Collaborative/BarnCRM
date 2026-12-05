@@ -27,7 +27,7 @@ const GROUPS = [
       },
       {
         name: 'update',
-        label: 'Bulk Update',
+        label: 'Bulk Editor',
         description: 'Change many records.',
         iconName: 'standard:record_update'
       }

@@ -1,5 +1,5 @@
 /**
- * Tests for HealthCheckGivingChecks: the Health Check finding for
+ * Tests for HealthCheckGivingChecks: the Org Checkup finding for
  * gifts already locked by a closed period that nothing has marked posted, and the two receipt
  * findings.
  */

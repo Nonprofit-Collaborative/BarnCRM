@@ -1,6 +1,6 @@
 /**
  * How many receipt numbers were consumed by a run that failed, for
- * the Health Check finding Giving adds to Core's report.
+ * the Org Checkup finding Giving adds to Core's report.
  *
  * Rule A number whose document never generated is reconciled into a receipt with
  * Status `Void` and Void Reason `Generation failed`, so an auditor asking what happened to
@@ -8,7 +8,7 @@
  * them means receipt generation is failing over and over and nobody has looked.
  *
  * `Receipt__c` is Giving's own object, so the count is an ordinary query in user mode: a
- * person who cannot read receipts gets `available = false`, which Health Check reports as no finding rather
+ * person who cannot read receipts gets `available = false`, which Org Checkup reports as no finding rather
  * than as a zero.
  *
  * The count is capped: `COUNT()` counts every matching row against the 50,000-row query limit,

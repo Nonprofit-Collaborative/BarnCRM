@@ -1,5 +1,5 @@
 /**
- * The Health Check questions about household data: is everyone in a household, and does
+ * The Org Checkup questions about household data: is everyone in a household, and does
  * every household have somebody in it.
  *
  * A fourth group beside the org, access and settings groups, because those three ask about what the org

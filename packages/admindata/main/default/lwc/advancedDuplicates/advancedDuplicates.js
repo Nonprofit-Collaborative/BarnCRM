@@ -12,7 +12,7 @@ const AREAS = [AUTO_MERGE_AREA, MERGE_RECORDS_AREA];
 
 /**
  * The Advanced Duplicates tab (admin guide duplicates.md): Auto-Merge and Merge Records, one tab
- * each, each created only when first opened. Duplicate Matching's More Duplicate Tools opens
+ * each, each created only when first opened. Duplicate Manager's More Duplicate Tools opens
  * it, with the area to show as the `panel` page state. Both need Manage BarnCRM Settings, as
  * merging from the review list does; each embedded component keeps its own server check.
  */

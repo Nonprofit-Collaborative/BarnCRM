@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
   <hasActivationRequired>false</hasActivationRequired>
-  <label>BarnCRM Find and Export</label>
+  <label>BarnCRM Record Finder and Export</label>
   <description>
-    Find and Org Optimizer's Data Quality checks: build, run, save, share and export
+    Record Finder and Org Optimizer's Data Quality checks: build, run, save, share and export
     queries. Grants no
     record or field access;
-    Find reads with the user's own. Assignable alone or beside any role. BarnCRM Admin has it.
+    Record Finder reads with the user's own. Assignable alone or beside any role. BarnCRM Admin has it.
   </description>
   <classAccesses>
     <apexClass>DataManagerController</apexClass>

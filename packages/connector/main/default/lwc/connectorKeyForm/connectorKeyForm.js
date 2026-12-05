@@ -9,7 +9,7 @@ import { say as text } from 'c/connectorText';
 import { headerLines, lockedUrl, partOfKey } from 'c/connectorFileRules';
 
 /**
- * New Connection and Replace Key on Super Connector. This form alone calls the Apex
+ * New Connection and Replace Key on Integration Builder. This form alone calls the Apex
  * methods that take a key, so the key never leaves it: it is read from the password box at the
  * moment of sending, never kept in a field, a store, the URL or an event, and the box is emptied
  * after every call, success or failure. `saved` carries the outcome and

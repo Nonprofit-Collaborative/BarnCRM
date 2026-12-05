@@ -1,6 +1,6 @@
 /**
  * Webhooks in and data sent back, outside the receiver (F4, F13): the trigger and its reply on save, the token kept only as
- * its hash, the Webhook card for admins and viewers, the guest permission set, Health Check's
+ * its hash, the Webhook card for admins and viewers, the guest permission set, Org Checkup's
  * guest access, and every address read from data held to the connection's host (fetch back and
  * Send to Webhook callbacks).
  */
@@ -219,7 +219,7 @@ private class ConnectorWebhooksTest {
 	}
 
 	// ---------------------------------------------------------------------------------------
-	// The guest permission set and Health Check
+	// The guest permission set and Org Checkup
 	// ---------------------------------------------------------------------------------------
 
 	@IsTest

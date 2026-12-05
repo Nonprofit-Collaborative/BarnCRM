@@ -1,5 +1,5 @@
 /**
- * Dana opens Health Check and sees which connections still need their Setup step or their
+ * Dana opens Org Checkup and sees which connections still need their Setup step or their
  * principal access, which keys were replaced this week, and whether someone added more than
  * connection access to the "BarnCRM Connections" permission set (review F11, F12).
  */

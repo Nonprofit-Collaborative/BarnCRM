@@ -5,7 +5,7 @@
         <categories>BulkDelete</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Bulk delete panel title and the Find button that opens it.</shortDescription>
+        <shortDescription>Bulk delete panel title and the Record Finder button that opens it.</shortDescription>
         <value>Bulk Delete</value>
     </labels>
     <labels>

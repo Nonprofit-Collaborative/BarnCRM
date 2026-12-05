@@ -133,7 +133,7 @@ public with sharing class AccountKinds {
 	 * when their profile or a permission set gives them the chosen record type. BarnCRM's
 	 * permission sets give no Account record type, so an org that upgraded from a
 	 * version that shipped Organization must give it to its users itself, or choose another one.
-	 * Import, sample data and Health Check ask here, so the user is told why rather than the
+	 * Import, sample data and Org Checkup ask here, so the user is told why rather than the
 	 * platform refusing the save.
 	 */
 	@NamespaceAccessible

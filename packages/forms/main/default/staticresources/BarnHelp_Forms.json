@@ -31,7 +31,7 @@
     "Forms_Builder_PublicIntro": "A public form can be filled in by anyone with its link, with no login. Answers wait until processing writes them, and only fill in blank fields of a person already on file. Seconds before sending and sends per hour keep out scripts.",
     "Forms_Builder_PublicLinks": "Public links (publish to update):",
     "Forms_Builder_PublicMinSeconds": "Seconds Before Sending",
-    "Forms_Builder_PublicNoSite": "No Salesforce Site is active yet. Health Check in the Settings console says how to set one up.",
+    "Forms_Builder_PublicNoSite": "No Salesforce Site is active yet. Org Checkup in the Settings console says how to set one up.",
     "Forms_Builder_PublicResumeDays": "Days a Saved Link Works",
     "Forms_Builder_PublicSaveForLater": "Let People Save and Finish Later",
     "Forms_Builder_PublishedVersion": "Version {0} is published. New submissions use it; earlier ones keep the version they were filled in from.",

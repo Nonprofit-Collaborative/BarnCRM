@@ -1,5 +1,5 @@
 /**
- * The Health Check fix buttons: each finding names what is missing,
+ * The Org Checkup fix buttons: each finding names what is missing,
  * counted from this org, and its fix creates exactly that, once, or schedules the nightly
  * jobs, once. Everything runs as Maria, who holds the permission the checks and the fixes are
  * gated on; the refusal is asserted as Priya.
@@ -139,7 +139,7 @@ private class HealthCheckFixesTest {
 				names.add(change.Setting_Name__c);
 			}
 			Assert.isTrue(
-				names.contains('Health Check: ' + STUB_FIX_LABEL),
+				names.contains('Org Checkup: ' + STUB_FIX_LABEL),
 				'Core records the fix under its button label: ' + names
 			);
 		}
@@ -327,7 +327,7 @@ private class HealthCheckFixesTest {
 
 				Assert.isTrue(
 					report.getFixOutcome().contains(NightlyJobs.jobName()),
-					'A job Health Check schedules is said to be scheduled: ' + report.getFixOutcome()
+					'A job Org Checkup schedules is said to be scheduled: ' + report.getFixOutcome()
 				);
 				Assert.isTrue(
 					report.getFixOutcome()
@@ -344,7 +344,7 @@ private class HealthCheckFixesTest {
 					[
 						SELECT COUNT()
 						FROM Setting_Change__c
-						WHERE Setting_Name__c = :('Health Check: ' + System.Label.Core_HealthCheck_InactiveOwnerJobsFix)
+						WHERE Setting_Name__c = :('Org Checkup: ' + System.Label.Core_HealthCheck_InactiveOwnerJobsFix)
 					],
 					'The fix is recorded in the settings change history'
 				);
@@ -392,7 +392,7 @@ private class HealthCheckFixesTest {
 						.contains(
 							String.format(System.Label.Core_HealthCheck_FixScheduled, new List<Object>{ orgJob })
 						),
-					'The org\'s own job Health Check knows is scheduled again: ' + report.getFixOutcome()
+					'The org\'s own job Org Checkup knows is scheduled again: ' + report.getFixOutcome()
 				);
 				Assert.isTrue(
 					report.getFixOutcome()

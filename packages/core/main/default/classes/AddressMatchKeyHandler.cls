@@ -44,7 +44,7 @@ public with sharing class AddressMatchKeyHandler extends TriggerHandler {
 		return key == null ? NO_KEY : key;
 	}
 
-	/** Health Check: Match Keys Not Filled, with a button that fills them. */
+	/** Org Checkup: Match Keys Not Filled, with a button that fills them. */
 	@NamespaceAccessible
 	public class FilledCheck implements HealthCheckService.Check {
 		public HealthCheckService.Finding run() {
@@ -81,7 +81,7 @@ public with sharing class AddressMatchKeyHandler extends TriggerHandler {
 				return new List<String>();
 			}
 		} catch (DmlException notSaved) {
-			// The mark is bookkeeping: unsaved, the next Health Check run tries again.
+			// The mark is bookkeeping: unsaved, the next Org Checkup run tries again.
 			return new List<String>();
 		}
 		return new List<String>{ BarnHelp.text('Core', 'Core_HealthCheck_MatchKeysFix') };

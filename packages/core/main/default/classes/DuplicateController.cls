@@ -1,5 +1,5 @@
 /**
- * The review list on the Duplicate Matching tab.
+ * The review list on the Duplicate Manager tab.
  *
  * It answers three questions: are duplicate rules switched on, what have they found, and what
  * do I do about each pair. Everything it shows was found by the org's own rules, and
@@ -12,7 +12,7 @@
  *
  * Suggestions also need access to the platform's duplicate record sets, which Salesforce
  * grants only to Sales Cloud and Service Cloud licenses, through the optional BarnCRM
- * Duplicate Review permission set. Without it the panel still shows the rules and says why
+ * Duplicate Manager permission set. Without it the panel still shows the rules and says why
  * there is nothing else, rather than failing.
  */
 @NamespaceAccessible
@@ -133,7 +133,7 @@ public with sharing class DuplicateController {
 	}
 
 	/**
-	 * The duplicate tools installed modules add to the Duplicate Matching tab for this person
+	 * The duplicate tools installed modules add to the Duplicate Manager tab for this person
 	 * (`ToolLinkProvider`), each opening the tab the tool lives on.
 	 */
 	@AuraEnabled

@@ -681,14 +681,14 @@ private class AccessServiceTest {
 			AccessService.removeAddOn(new Set<Id>{ david.Id }, BULK_UPDATE);
 			Test.stopTest();
 
-			Assert.isTrue(failures.isEmpty(), 'Giving David Bulk Update should not be refused.');
+			Assert.isTrue(failures.isEmpty(), 'Giving David Bulk Editor should not be refused.');
 			Assert.isTrue(again.isEmpty(), 'Giving it twice should not be an error.');
-			Assert.areEqual(1, heldAfterAssign, 'David should hold Bulk Update exactly once.');
-			Assert.isTrue(listed, 'David should be listed on the Bulk Update card.');
+			Assert.areEqual(1, heldAfterAssign, 'David should hold Bulk Editor exactly once.');
+			Assert.isTrue(listed, 'David should be listed on the Bulk Editor card.');
 			Assert.areEqual(
 				0,
 				countAddOn(david.Id, BULK_UPDATE),
-				'David should not hold Bulk Update after it is removed, and removing it twice ' +
+				'David should not hold Bulk Editor after it is removed, and removing it twice ' +
 				'should not be an error.'
 			);
 			Assert.areEqual(
@@ -721,7 +721,7 @@ private class AccessServiceTest {
 					FROM PermissionSetAssignment
 					WHERE AssigneeId IN :staffIds AND PermissionSet.Name = :BULK_UPDATE
 				],
-				'All five people should have been given Bulk Update.'
+				'All five people should have been given Bulk Editor.'
 			);
 			Assert.areEqual(1, dmlUsed, 'Five assignments should cost one DML statement.');
 		}
@@ -864,13 +864,13 @@ private class AccessServiceTest {
 				AccessService.errorsOf(results),
 				new Map<Id, User>{ david.Id => david },
 				BarnHelp.text('Core', 'Core_Access_ErrorAddOnRemoveRefused'),
-				'BarnCRM Bulk Update'
+				'BarnCRM Bulk Editor'
 			);
 			Test.stopTest();
 
 			Assert.areEqual(1, failures.size(), 'The refused person should be reported.');
 			Assert.isTrue(
-				failures[0].startsWith('BarnCRM Bulk Update could not be removed from David Okafor.'),
+				failures[0].startsWith('BarnCRM Bulk Editor could not be removed from David Okafor.'),
 				'The message should name the permission and the person: ' + failures[0]
 			);
 		}
@@ -916,7 +916,7 @@ private class AccessServiceTest {
 				AccessService.errorsOf(results),
 				people,
 				BarnHelp.text('Core', 'Core_Access_ErrorAddOnRefused'),
-				'BarnCRM Duplicate Review'
+				'BarnCRM Duplicate Manager'
 			);
 			Test.stopTest();
 
@@ -927,7 +927,7 @@ private class AccessServiceTest {
 				'The refusal should be written to the Error Log once.'
 			);
 			Assert.isTrue(
-				failures[0].startsWith('Priya Nair could not be given BarnCRM Duplicate Review.'),
+				failures[0].startsWith('Priya Nair could not be given BarnCRM Duplicate Manager.'),
 				'The message should name the person and the permission: ' + failures[0]
 			);
 			Assert.isTrue(

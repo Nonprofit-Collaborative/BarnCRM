@@ -1,6 +1,6 @@
 /**
  * The rollup findings and the Restore shipped rollups fix, which the Rollup Builder module adds
- * to Health Check through `RollupsHealthCheckExtension`. Moved here
+ * to Org Checkup through `RollupsHealthCheckExtension`. Moved here
  * unchanged from `HealthCheckFixesTest` when the checks left Core: each finding names what is
  * missing, counted from this org, and its fix creates exactly that, once. Everything runs as
  * Maria, who holds the permission the checks and the fixes are gated on; the refusal is asserted
@@ -84,7 +84,7 @@ private class RollupsHealthCheckExtensionTest {
 	}
 
 	/**
-	 * A finding from a run already made. A test that reads several findings asks Health Check
+	 * A finding from a run already made. A test that reads several findings asks Org Checkup
 	 * once, as the panel does: each full run costs a few dozen queries with every module there.
 	 */
 	private static HealthCheckService.Finding find(List<HealthCheckService.Finding> findings, String key) {
@@ -175,7 +175,7 @@ private class RollupsHealthCheckExtensionTest {
 				List<Setting_Change__c> logged = changesLogged();
 				Assert.areEqual(1, logged.size(), 'The fix is recorded once in the change history.');
 				Assert.areEqual(
-					'Health Check: ' + System.Label.Rollups_HealthCheck_RollupsMissingFix,
+					'Org Checkup: ' + System.Label.Rollups_HealthCheck_RollupsMissingFix,
 					logged[0].Setting_Name__c,
 					'Under the name of the button that made it.'
 				);
@@ -310,7 +310,7 @@ private class RollupsHealthCheckExtensionTest {
 					'The nightly jobs finding names the nightly run, which does the rollups.'
 				);
 
-				// startTest gives the re-run report its own query budget: two full Health Check
+				// startTest gives the re-run report its own query budget: two full Org Checkup
 				// runs with every module installed (barn-npc) pass 100 queries. No stopTest: the
 				// scheduled run must not execute inside the test.
 				Test.startTest();

@@ -48,7 +48,7 @@
 # Detection-only exemptions
 # -------------------------
 # Detecting that an object exists is not depending on it. Core has to be able to tell an
-# administrator what is installed in their org (Health Check), and that
+# administrator what is installed in their org (Org Checkup), and that
 # means holding a few of these names as String constants passed to Schema.getGlobalDescribe
 # or to a field map, never as a compile-time reference.
 #

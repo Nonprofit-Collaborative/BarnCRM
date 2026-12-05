@@ -33,7 +33,7 @@ describe('c-org-optimizer for staff with Find and Export only', () => {
     }
   });
 
-  it('shows only the Overview, Data Quality and Health Check, and reads no error badge', async () => {
+  it('shows only the Overview, Data Quality and Org Checkup, and reads no error badge', async () => {
     const element = createElement('c-org-optimizer', { is: OrgOptimizer });
     document.body.appendChild(element);
     await flush();
@@ -53,7 +53,7 @@ describe('c-org-optimizer for staff with Find and Export only', () => {
       'quality',
       'healthCheck'
     ]);
-    // The Health Check badge reads for everyone who opens the page; the error count is for
+    // The Org Checkup badge reads for everyone who opens the page; the error count is for
     // administrators.
     expect(getLastRun).toHaveBeenCalled();
     expect(getErrorTile).not.toHaveBeenCalledWith({ rowCount: 1 });

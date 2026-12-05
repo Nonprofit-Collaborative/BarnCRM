@@ -30,7 +30,7 @@ import { helpText, isHelpLoaded, loadHelp } from 'c/barnHelpText';
 import { iconFor } from 'c/barnIcons';
 
 const OVERVIEW_TAB = 'overview';
-/** The Health Check tile and list item, which open Core's Org Checkup tab. */
+/** The Org Checkup tile and list item, which open Core's Org Checkup tab. */
 const HEALTH_CHECK_TILE = 'healthCheck';
 const ORG_CHECKUP_TAB = 'Org_Checkup';
 /**
@@ -55,12 +55,12 @@ function badge(label, variant) {
  * section per tool, chosen from the same vertical navigation with icons as BarnCRM Settings, or from a Show box under medium width; after a choice the focus
  * moves to the section. A link opens a section by page state (`c__section=errors`). A section's
  * component is created only when it is first opened, and stays, so opening the page runs no check.
- * The Health Check tile and list item open Core's Org Checkup tab, where Health Check runs; the
+ * The Org Checkup tile and list item open Core's Org Checkup tab, where Org Checkup runs; the
  * tile badges the stored last run. Tile badges show only what is already known: the unread error
- * count and the last Health Check run (two small reads; the error count for administrators
+ * count and the last Org Checkup run (two small reads; the error count for administrators
  * only), and the Data Quality and Storage results once those sections have reported them. Data
  * Quality needs Find and Export Records; the other sections need Manage BarnCRM Settings. Each
- * embedded component keeps its own server check. Duplicates are on the Duplicate Matching tab.
+ * embedded component keeps its own server check. Duplicates are on the Duplicate Manager tab.
  */
 export default class OrgOptimizer extends NavigationMixin(LightningElement) {
   helpReady = isHelpLoaded('Core');
@@ -93,7 +93,7 @@ export default class OrgOptimizer extends NavigationMixin(LightningElement) {
   opened = {};
   /** Set when the person chose a section, so the next render moves the focus to it. */
   focusPending = false;
-  /** The stored last Health Check run (getLastRun), once read. */
+  /** The stored last Org Checkup run (getLastRun), once read. */
   lastRun;
   /** Tile badges by section name, each { badgeLabel, badgeVariant }. */
   badges = {};
@@ -131,7 +131,7 @@ export default class OrgOptimizer extends NavigationMixin(LightningElement) {
         )
       );
     }
-    // Health Check opens the Org Checkup tab, for everyone who opens the page.
+    // Org Checkup opens the Org Checkup tab, for everyone who opens the page.
     const setupTiles = [
       this.tile(
         'healthCheck',
@@ -274,7 +274,7 @@ export default class OrgOptimizer extends NavigationMixin(LightningElement) {
 
   async readHealthCheckBadge() {
     try {
-      // One badge rule, shared with the Health Check summary on BarnCRM Home.
+      // One badge rule, shared with the Org Checkup summary on BarnCRM Home.
       this.lastRun = await getLastRun();
       this.setBadge('healthCheck', healthCheckBadge(this.lastRun));
     } catch {
@@ -340,7 +340,7 @@ export default class OrgOptimizer extends NavigationMixin(LightningElement) {
 
   /**
    * A link names a section to open by page state (the Access page's button, Settings' Open
-   * the Error Log). Only a section the person may open is opened; any other value, Health Check
+   * the Error Log). Only a section the person may open is opened; any other value, Org Checkup
    * among them, leaves the page where it is.
    */
   @wire(CurrentPageReference)

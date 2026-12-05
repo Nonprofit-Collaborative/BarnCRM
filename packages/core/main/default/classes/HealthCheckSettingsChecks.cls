@@ -1,5 +1,5 @@
 /**
- * The Health Check questions about how BarnCRM is set up and what it has been doing:
+ * The Org Checkup questions about how BarnCRM is set up and what it has been doing:
  * whether automation is paused (and whether anything will end the pause), whether the org
  * uses a custom fiscal year, and whether anything is waiting in the Error Log.
  * It also asks whether the package defaults
@@ -9,7 +9,7 @@
  *
  * The fiscal year check reads Setup's fiscal year dynamically through FiscalYearSelector, so a
  * Platform-only org is told nothing rather than told zero. Whether
- * receipt generation has been failing is Giving's question, asked through its Health Check
+ * receipt generation has been failing is Giving's question, asked through its Org Checkup
  * extension.
  *
  * Every finding carries the same keys, severities, categories, labels and fix targets that
@@ -31,7 +31,7 @@ public with sharing class HealthCheckSettingsChecks {
 	}
 
 	/**
-	 * Whether the person running Health Check can use the record type for organizations.
+	 * Whether the person running Org Checkup can use the record type for organizations.
 	 * Who else can is not readable from Apex, but the admin is the usual first to
 	 * lose it: an org upgraded from a version whose permission sets gave Organization keeps
 	 * the record type and loses the access, and the admin is who can give it back.
@@ -255,7 +255,7 @@ public with sharing class HealthCheckSettingsChecks {
 	/**
 	 * How many new Error Log entries the finding counts before it says "N or more" instead. A
 	 * flooded Error Log would otherwise spend a query row per entry, and past the transaction's
-	 * row limit the whole Health Check page fails (dynamic-apex.md, "Cap every count and read").
+	 * row limit the whole Org Checkup page fails (dynamic-apex.md, "Cap every count and read").
 	 */
 	@TestVisible
 	private static Integer errorLogCap = 1000;

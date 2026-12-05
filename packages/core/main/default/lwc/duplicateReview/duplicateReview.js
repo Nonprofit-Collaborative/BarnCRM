@@ -51,7 +51,7 @@ const SETUP_DUPLICATE_RULES = setupPath('duplicateRules');
 const PAGE_SIZE = 10;
 
 /**
- * The review list on the Duplicate Matching tab.
+ * The review list on the Duplicate Manager tab.
  *
  * Everything it lists was found by the org's own duplicate rules, so the first thing it shows
  * is whether those rules are on: "nothing to review" while nothing is being checked would be
@@ -280,7 +280,7 @@ export default class DuplicateReview extends NavigationMixin(LightningElement) {
     return COUNT_ALT.replace('{0}', this.countLabel);
   }
 
-  /** Tells the Duplicate Matching tab the count for its Review tab name; empty for none. */
+  /** Tells the Duplicate Manager tab the count for its Review tab name; empty for none. */
   announceCount() {
     this.dispatchEvent(
       new CustomEvent('countchange', { detail: { count: this.hasCount ? this.countLabel : '' } })

@@ -1,6 +1,6 @@
 /**
- * The fixes a dependent package's Health Check findings offer, run by Core's Health Check under
- * every condition Health Check sets for a fix. A `HealthCheckExtension`
+ * The fixes a dependent package's Org Checkup findings offer, run by Core's Org Checkup under
+ * every condition Org Checkup sets for a fix. A `HealthCheckExtension`
  * that also implements this interface owns the fix keys it answers for: Core asks it only for a
  * key none of its own fixes has.
  *

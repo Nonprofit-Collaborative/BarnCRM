@@ -304,7 +304,7 @@ private class AccessExplorerControllerTest {
 			}
 			Assert.isNotNull(admin, 'BarnCRM Admin is listed.');
 			Assert.isNull(admin.barnKind, 'A set inside a role is neither a role nor an extra.');
-			Assert.isNotNull(bulkUpdate, 'BarnCRM Bulk Update is listed.');
+			Assert.isNotNull(bulkUpdate, 'BarnCRM Bulk Editor is listed.');
 			Assert.areEqual(
 				AccessExplorerController.BARN_EXTRA_PERMISSION,
 				bulkUpdate.barnKind,

@@ -1,5 +1,5 @@
 /**
- * Org Optimizer's pass of the nightly Record Cleanup: a saved Field Utilization count past
+ * Org Optimizer's pass of the nightly Record Cleanup: a saved Field Usage count past
  * its days is named for deletion and a recent one is kept.
  */
 @IsTest(testFor='ApexClass:FieldUtilizationCleanup')

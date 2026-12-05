@@ -77,7 +77,7 @@
         <categories>Core</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Hub home: Health Check tile link to the Org Checkup tab</shortDescription>
-        <value>Open Health Check</value>
+        <shortDescription>Hub home: Org Checkup tile link to the Org Checkup tab</shortDescription>
+        <value>Open Org Checkup</value>
     </labels>
 </CustomLabels>

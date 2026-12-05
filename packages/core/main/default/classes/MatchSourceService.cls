@@ -6,7 +6,7 @@
  * record is never compared. A source names that related object, the field holding the value,
  * the lookup to its person or household, and how the value is made comparable. This class
  * reads the sources the org can use, normalizes values, and checks a source an administrator
- * saves in Duplicate Matching, Matching Logic.
+ * saves in Duplicate Manager, Matching Logic.
  *
  * No object a source names is referenced at compile time: a source is resolved through
  * describe and skipped when its object or fields are not in the org.

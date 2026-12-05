@@ -5,7 +5,7 @@
 # install-and-upgrade test before the first pilot."). For each org shape it creates a scratch
 # org, installs version N-1 of every chosen BarnCRM package in dependency order, checks it,
 # loads the sample data, upgrades every package to version N, and checks again: installed
-# versions, Health Check, Error Log, record counts and smoke assertions. With
+# versions, Org Checkup, Error Log, record counts and smoke assertions. With
 # --uninstall-check it then removes one module and checks that Core still works and that the
 # module left nothing behind (plan Principle 3). See docs/contributor-guide/ci.md, "Package
 # install and upgrade test".

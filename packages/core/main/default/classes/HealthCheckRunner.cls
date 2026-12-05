@@ -1,5 +1,5 @@
 /**
- * Runs Health Check: Core's own checks in reading order, then
+ * Runs Org Checkup: Core's own checks in reading order, then
  * every installed module's `HealthCheckExtension`, each isolated, and the report the panel
  * receives.
  *

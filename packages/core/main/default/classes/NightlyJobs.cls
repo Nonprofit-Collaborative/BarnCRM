@@ -1,7 +1,7 @@
 /**
  * BarnCRM's nightly run: its steps, their switches and last results, its one schedule, and the
  * adoption of the separate schedules it replaced. `NightlyRun` runs the steps; this class is everything else, and what
- * every page, Health Check and the install steps call.
+ * every page, Org Checkup and the install steps call.
  *
  * Steps are Core's own plus those of each module whose catalog row registers a
  * `NightlyStepProvider` (`ModuleExtensions`), asked in catalog order. A provider that
@@ -252,7 +252,7 @@ public with sharing class NightlyJobs {
 	}
 
 	// -------------------------------------------------------------------------------------
-	// Health Check
+	// Org Checkup
 	// -------------------------------------------------------------------------------------
 
 	/** The labels of what is not scheduled: the nightly run and the hourly tab access check. */

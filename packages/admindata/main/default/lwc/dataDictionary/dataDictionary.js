@@ -38,7 +38,7 @@ const WHERE_USED_COLUMN = {
 /**
  * The Data Dictionary section of Org Optimizer (admin guide
  * data-dictionary.md): choose kinds of record, and the page describes them one at a time, then
- * (when asked) adds fill rates from Field Utilization's own counting, one call at a time. The
+ * (when asked) adds fill rates from Field Usage's own counting, one call at a time. The
  * rows can be downloaded as CSV. Describe only; the controllers check Manage BarnCRM Settings.
  */
 export default class DataDictionary extends LightningElement {
@@ -307,7 +307,7 @@ export default class DataDictionary extends LightningElement {
     );
   }
 
-  /** Fills one object's rows from Field Utilization's plan and counts, within its limits. */
+  /** Fills one object's rows from Field Usage's plan and counts, within its limits. */
   async addFillRates(run, described) {
     this.fillingLabel = described.objectLabel;
     try {

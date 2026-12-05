@@ -17,7 +17,7 @@ public with sharing class BulkUpdateController {
 
 	public static final String PERMISSION = 'Bulk_Update_Records';
 	private static final Integer RECENT_JOBS = 10;
-	/** Query rows left free for the reads around Super Transformer's count. */
+	/** Query rows left free for the reads around Bulk Editor's count. */
 	private static final Integer COUNT_MARGIN = 100;
 	private static final String JOB_FIELDS =
 		'Id, Name, Status__c, Is_Dry_Run__c, Operation__c, Operation_JSON__c, Row_Count__c, ' +
@@ -132,7 +132,7 @@ public with sharing class BulkUpdateController {
 		}
 	}
 
-	/** How many records Super Transformer's conditions match, against the run limit. */
+	/** How many records Bulk Editor's conditions match, against the run limit. */
 	public class MatchCount {
 		/** The records that match; null when there are too many to count in one request. */
 		@AuraEnabled
@@ -147,7 +147,7 @@ public with sharing class BulkUpdateController {
 	}
 
 	/**
-	 * Super Transformer's object picker: every object Find offers that a bulk update may
+	 * Bulk Editor's object picker: every object Find offers that a bulk update may
 	 * write, by label. Cached per user in the browser.
 	 */
 	@AuraEnabled(cacheable=true)
@@ -162,12 +162,12 @@ public with sharing class BulkUpdateController {
 			}
 			return writable;
 		} catch (Exception caught) {
-			throw ERRORS.wrap(caught, 'Super Transformer objects');
+			throw ERRORS.wrap(caught, 'Bulk Editor objects');
 		}
 	}
 
 	/**
-	 * Super Transformer's live count: how many records the query document matches now,
+	 * Bulk Editor's live count: how many records the query document matches now,
 	 * counted as the person, at most one past the run limit. Zero is an answer, not a refusal.
 	 */
 	@AuraEnabled
@@ -182,7 +182,7 @@ public with sharing class BulkUpdateController {
 			result.objectLabel = type.getDescribe(SObjectDescribeOptions.DEFERRED).getLabelPlural();
 			return result;
 		} catch (Exception caught) {
-			throw ERRORS.wrap(caught, 'Super Transformer count');
+			throw ERRORS.wrap(caught, 'Bulk Editor count');
 		}
 	}
 
@@ -193,7 +193,7 @@ public with sharing class BulkUpdateController {
 			requirePermission();
 			return SavedTransformService.listAll();
 		} catch (Exception caught) {
-			throw ERRORS.wrap(caught, 'Super Transformer saved lists');
+			throw ERRORS.wrap(caught, 'Bulk Editor saved lists');
 		}
 	}
 
@@ -204,7 +204,7 @@ public with sharing class BulkUpdateController {
 			requirePermission();
 			return SavedTransformService.load(recordId);
 		} catch (Exception caught) {
-			throw ERRORS.wrap(caught, 'Super Transformer load list');
+			throw ERRORS.wrap(caught, 'Bulk Editor load list');
 		}
 	}
 
@@ -215,7 +215,7 @@ public with sharing class BulkUpdateController {
 			requirePermission();
 			return SavedTransformService.save(name, definitionJson);
 		} catch (Exception caught) {
-			throw ERRORS.wrap(caught, 'Super Transformer save list');
+			throw ERRORS.wrap(caught, 'Bulk Editor save list');
 		}
 	}
 
@@ -226,7 +226,7 @@ public with sharing class BulkUpdateController {
 			requirePermission();
 			return SavedTransformService.rename(recordId, name);
 		} catch (Exception caught) {
-			throw ERRORS.wrap(caught, 'Super Transformer rename list');
+			throw ERRORS.wrap(caught, 'Bulk Editor rename list');
 		}
 	}
 
@@ -237,12 +237,12 @@ public with sharing class BulkUpdateController {
 			requirePermission();
 			SavedTransformService.remove(recordId);
 		} catch (Exception caught) {
-			throw ERRORS.wrap(caught, 'Super Transformer delete list');
+			throw ERRORS.wrap(caught, 'Bulk Editor delete list');
 		}
 	}
 
 	/**
-	 * Super Transformer's preview: the count and the first 25 records before and after,
+	 * Bulk Editor's preview: the count and the first 25 records before and after,
 	 * worked out by the code the run uses, each value it would leave alone marked unchanged.
 	 */
 	@AuraEnabled
@@ -251,7 +251,7 @@ public with sharing class BulkUpdateController {
 			requirePermission();
 			return BulkUpdateService.preview(queryJson, changesJson, BulkUpdateService.MAX_SAMPLE_SIZE);
 		} catch (Exception caught) {
-			throw ERRORS.wrap(caught, 'Super Transformer preview');
+			throw ERRORS.wrap(caught, 'Bulk Editor preview');
 		}
 	}
 

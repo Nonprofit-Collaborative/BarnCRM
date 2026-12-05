@@ -1,5 +1,5 @@
 /**
- * BarnCRM Connector's part of Where Used (design Section 2.3 and 7). Lists the
+ * BarnCRM Integration Builder's part of Where Used (design Section 2.3 and 7). Lists the
  * recipes that name the target:
  * - a saved map, when a Create, Update, Create or Update or Call an App step links it, so
  *   the Mapper warns before the map is changed;

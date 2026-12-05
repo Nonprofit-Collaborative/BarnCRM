@@ -365,7 +365,7 @@ private class HubControllerTest {
 		}
 	}
 
-	/** The Health Check tile: the stored last run and the Org Checkup tab. */
+	/** The Org Checkup tile: the stored last run and the Org Checkup tab. */
 	@IsTest
 	static void showsTheLastHealthCheckWithTheOrgCheckupTab() {
 		System.runAs(TestUsers.admin()) {

@@ -1,5 +1,5 @@
 /**
- * The Org Optimizer page's badge reads: Core's Error Log tile and the stored last Health Check
+ * The Org Optimizer page's badge reads: Core's Error Log tile and the stored last Org Checkup
  * run, through the package's own controller.
  */
 @IsTest(testFor='ApexClass:OrgOptimizerPageController')
@@ -26,7 +26,7 @@ private class OrgOptimizerPageControllerTest {
 		}
 	}
 
-	/** Staff open the page too: the Health Check badge reads for them. */
+	/** Staff open the page too: the Org Checkup badge reads for them. */
 	@IsTest
 	static void staffReadTheLastRun() {
 		User staff = TestUsers.standardUserWith('Zzopt Staff', new List<String>{ 'BarnCRM_Staff' });

@@ -5,15 +5,15 @@
         <categories>DuplicateMatching</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Duplicate Matching: page title</shortDescription>
-        <value>Duplicate Matching</value>
+        <shortDescription>Duplicate Manager: page title</shortDescription>
+        <value>Duplicate Manager</value>
     </labels>
     <labels>
         <fullName>Core_DuplicateMatching_Review</fullName>
         <categories>DuplicateMatching</categories>
         <language>en_US</language>
         <protected>false</protected>
-        <shortDescription>Duplicate Matching: name of the review list tab</shortDescription>
+        <shortDescription>Duplicate Manager: name of the review list tab</shortDescription>
         <value>Review</value>
     </labels>
     <labels>
@@ -21,7 +21,7 @@
         <categories>DuplicateMatching</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Duplicate Matching: review tab name with the pairs waiting; {0} the count</shortDescription>
+        <shortDescription>Duplicate Manager: review tab name with the pairs waiting; {0} the count</shortDescription>
         <value>Review ({0})</value>
     </labels>
     <labels>
@@ -29,7 +29,7 @@
         <categories>DuplicateMatching</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Duplicate Matching: name of the match sources tab</shortDescription>
+        <shortDescription>Duplicate Manager: name of the match sources tab</shortDescription>
         <value>Matching Logic</value>
     </labels>
     <labels>

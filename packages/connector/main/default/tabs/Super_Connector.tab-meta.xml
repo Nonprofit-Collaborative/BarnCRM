@@ -3,7 +3,7 @@
   <description>
     Connections to other apps' REST APIs, with their keys kept in Salesforce credentials.
   </description>
-  <label>Super Connector</label>
+  <label>Integration Builder</label>
   <lwcComponent>superConnector</lwcComponent>
   <motif>Custom76: Keys</motif>
 </CustomTab>

@@ -1,5 +1,5 @@
 /**
- * The Giving questions Health Check asks, added to Core's one report through
+ * The Giving questions Org Checkup asks, added to Core's one report through
  * `GivingHealthCheckExtension`. Grouped the way
  * Core's own checks are, in its own class, so a second Giving check reads next to
  * this one rather than inside Core.
@@ -19,7 +19,7 @@
  * posting and the close date are an administrator's business. `HealthCheckGivingSelector` reads
  * `without sharing`, unlike `HouseholdOrphanSelector`'s shared orphan reads in Core: Gift__c
  * ships with Private sharing, so a viewer's own record sharing narrows which gifts they
- * own or share, not which gifts are actually locked and unposted, and a Health Check finding
+ * own or share, not which gifts are actually locked and unposted, and an Org Checkup finding
  * that silently under-counts because the administrator does not happen to share every gift is a
  * wrong answer, not a narrower one. This is a named
  * exception to "reads that reach a user stay in user mode," so the gate matters twice as much
@@ -56,7 +56,7 @@ public with sharing class HealthCheckGivingChecks {
 	private static final String CHECK_GIFT_OWNERSHIP_SKEW = 'gift_ownership_skew';
 
 	/**
-	 * Every finding Giving adds to the Health Check report, for this viewer. Each check is
+	 * Every finding Giving adds to the Org Checkup report, for this viewer. Each check is
 	 * isolated the way Core isolates its own: one that throws becomes its own
 	 * `check_failed_<key>` finding, and the other Giving findings still stand.
 	 */

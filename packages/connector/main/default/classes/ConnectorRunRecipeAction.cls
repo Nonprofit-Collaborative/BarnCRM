@@ -1,5 +1,5 @@
 /**
- * The Flow action Run a BarnCRM Connector Recipe (design Section
+ * The Flow action Run a BarnCRM Integration Builder Recipe (design Section
  * 3.2, "Manually or from a Flow"). Queues one run of an Active recipe for each request, with the
  * record Ids and optional JSON the flow gives, and returns at once: the run itself executes as
  * the recipe's identity through the start event, never as the person whose flow asked,
@@ -10,7 +10,7 @@ global with sharing class ConnectorRunRecipeAction {
 	global class Request {
 		@InvocableVariable(
 			label='Recipe Name'
-			description='The name of an Active BarnCRM Connector recipe, as shown on Super Connector.'
+			description='The name of an Active BarnCRM Integration Builder recipe, as shown on Integration Builder.'
 			required=true
 		)
 		global String recipeName;
@@ -47,8 +47,8 @@ global with sharing class ConnectorRunRecipeAction {
 	}
 
 	@InvocableMethod(
-		label='Run a BarnCRM Connector Recipe'
-		description='Queues a run of an Active BarnCRM Connector recipe with the records or data you give. The recipe runs moments later as its own identity, never as the person running the flow; see Run History on Super Connector.'
+		label='Run a BarnCRM Integration Builder Recipe'
+		description='Queues a run of an Active BarnCRM Integration Builder recipe with the records or data you give. The recipe runs moments later as its own identity, never as the person running the flow; see Run History on Integration Builder.'
 		category='BarnCRM'
 	)
 	global static List<Result> run(List<Request> requests) {

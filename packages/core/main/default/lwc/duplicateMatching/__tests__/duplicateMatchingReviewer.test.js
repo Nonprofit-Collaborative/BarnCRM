@@ -1,7 +1,7 @@
 import { createElement } from 'lwc';
 import DuplicateMatching from 'c/duplicateMatching';
 
-// A Staff or Read Only user given BarnCRM Duplicate Review, and nothing else.
+// A Staff or Read Only user given BarnCRM Duplicate Manager, and nothing else.
 jest.mock('@salesforce/customPermission/Manage_BarnCRM_Settings', () => ({ default: false }), {
   virtual: true
 });
@@ -15,7 +15,7 @@ jest.mock('@salesforce/customPermission/Manage_BarnCRM_Metadata', () => ({ defau
 // eslint-disable-next-line @lwc/lwc/no-async-operation
 const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
 
-describe('c-duplicate-matching for a BarnCRM Duplicate Review holder who is not an admin', () => {
+describe('c-duplicate-matching for a BarnCRM Duplicate Manager holder who is not an admin', () => {
   afterEach(() => {
     while (document.body.firstChild) {
       document.body.removeChild(document.body.firstChild);

@@ -1,8 +1,8 @@
 /**
- * Health Check: what this org looks like, whether BarnCRM is set up to match, who can
+ * Org Checkup: what this org looks like, whether BarnCRM is set up to match, who can
  * get in, and what is currently in the way.
  *
- * This class is the seam Health Check's checks are written against: the vocabulary every check
+ * This class is the seam Org Checkup's checks are written against: the vocabulary every check
  * shares (the Finding, the severities, the categories, the fix targets), the report the panel
  * receives, the limit guard, and the isolated run of every installed module's extension. The
  * runner, Core's own checks in reading order, lives in `HealthCheckRunner`; the panel
@@ -234,7 +234,7 @@ public with sharing class HealthCheckService {
 	@TestVisible
 	private static Integer rowBudget = 40000;
 
-	/** One thing Health Check has to say about this org. */
+	/** One thing Org Checkup has to say about this org. */
 	@NamespaceAccessible
 	public class Finding {
 		@AuraEnabled
@@ -495,7 +495,7 @@ public with sharing class HealthCheckService {
 					fixOutcome = (String) value;
 				}
 				when else {
-					throw new IllegalArgumentException('Unknown Health Check report field: ' + field);
+					throw new IllegalArgumentException('Unknown Org Checkup report field: ' + field);
 				}
 			}
 			return this;
@@ -511,7 +511,7 @@ public with sharing class HealthCheckService {
 		Finding run();
 	}
 
-	/** Every finding of a full Health Check, Core's checks and every installed module's. */
+	/** Every finding of a full Org Checkup, Core's checks and every installed module's. */
 	public static List<Finding> runInstalled() {
 		return HealthCheckRunner.run();
 	}

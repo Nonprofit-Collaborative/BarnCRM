@@ -255,7 +255,7 @@ public with sharing class DuplicateSelector {
 		// System mode on purpose: a reason holds nothing sensitive, only the label of the match
 		// source that found the pair ("Same email on Contact Point Email"), and it is read only
 		// for suggestions the reviewer can already see. Reading it in user mode would hide why
-		// a pair is listed from a reviewer who holds Duplicate Review but no BarnCRM role.
+		// a pair is listed from a reviewer who holds Duplicate Manager but no BarnCRM role.
 		// Writes and deletes are system mode too, for the reasons DuplicateService gives.
 		return [
 			SELECT Id, Pair_Key__c, Reason__c

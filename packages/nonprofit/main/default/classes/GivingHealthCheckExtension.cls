@@ -1,6 +1,6 @@
 /**
  * The class Core finds by name (in the module catalog's `Extensions__c`) and calls to add
- * Fundraising's findings to the one Health Check report.
+ * Fundraising's findings to the one Org Checkup report.
  *
  * `@NamespaceAccessible` for the same reason `GiftImportProcessor` is: Core resolves it with
  * `Type.forName`, so it must be a public type with a public no-argument

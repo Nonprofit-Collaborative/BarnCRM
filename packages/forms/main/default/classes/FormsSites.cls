@@ -1,5 +1,5 @@
 /**
- * The org's active Salesforce Sites, for public forms: their guest users, for Health Check, and their addresses, for the
+ * The org's active Salesforce Sites, for public forms: their guest users, for Org Checkup, and their addresses, for the
  * Form Builder's public links. Experience Cloud sites are left out.
  *
  * Site and SiteDetail are setup records with no sharing; they are read in system mode so a
