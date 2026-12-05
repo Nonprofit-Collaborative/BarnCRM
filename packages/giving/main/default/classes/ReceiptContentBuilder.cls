@@ -81,10 +81,6 @@ public with sharing class ReceiptContentBuilder {
 		public String placeOfIssue;
 		public String signerName;
 		public String signerTitle;
-		/** The brand's name, logo file and signature lines, when brands are on. */
-		public String brandName;
-		public String logoDocumentId;
-		public String signature;
 	}
 
 	/**
@@ -93,17 +89,7 @@ public with sharing class ReceiptContentBuilder {
 	 * document with a blank at the top.
 	 */
 	public static OrganizationDetails organizationDetails() {
-		return organizationDetails(null, false);
-	}
-
-	/**
-	 * The brand's identity over the organization's, field by field, while brands are
-	 * on: the brand (or the default brand when `brandId` is blank and `useDefault`), then its legal
-	 * entity, then settings. Brands off, this is exactly the settings identity.
-	 */
-	public static OrganizationDetails organizationDetails(Id brandId, Boolean useDefault) {
 		String legalName = SettingsService.text(SettingsService.CORE_SETTINGS_OBJECT, 'Organization_Legal_Name__c');
-		BrandService.Profile brand = brandId != null || useDefault ? BrandService.profileFor(brandId) : null;
 		OrganizationDetails details = new OrganizationDetails();
 		details.legalName = String.isBlank(legalName) ? null : legalName;
 		details.taxId = ModuleSettings.text('Giving_Organization_EIN');
@@ -112,16 +98,6 @@ public with sharing class ReceiptContentBuilder {
 		details.placeOfIssue = ModuleSettings.text('Giving_Receipt_Place_Of_Issue');
 		details.signerName = ModuleSettings.text('Giving_Receipt_Signer_Name');
 		details.signerTitle = ModuleSettings.text('Giving_Receipt_Signer_Title');
-		if (brand != null) {
-			details.brandName = brand.brandName;
-			details.logoDocumentId = brand.logoDocumentId;
-			details.signature = brand.signature;
-			details.legalName = String.isBlank(brand.legalName) ? details.legalName : brand.legalName;
-			details.taxId = String.isBlank(brand.taxId) ? details.taxId : brand.taxId;
-			if (!brand.addressLines.isEmpty()) {
-				details.address = String.join(brand.addressLines, '\n');
-			}
-		}
 		if (String.isBlank(details.legalName)) {
 			throw new ReceiptContentException(BarnHelp.text('Giving', 'Giving_Receipt_OrganizationIncomplete'));
 		}
@@ -151,15 +127,6 @@ public with sharing class ReceiptContentBuilder {
 			canadian = country != null && new Set<String>{ 'canada', 'ca' }.contains(country.trim().toLowerCase());
 		}
 		return canadian;
-	}
-
-	/** The identity for these gifts: their one shared brand, or the organization's when mixed. */
-	private static OrganizationDetails detailsFor(List<Gift__c> gifts) {
-		Set<Id> brands = new Set<Id>();
-		for (Gift__c gift : gifts) {
-			brands.add(gift.isSet('Brand__c') ? gift.Brand__c : null);
-		}
-		return brands.size() == 1 ? organizationDetails(new List<Id>(brands)[0], true) : organizationDetails();
 	}
 
 	// -------------------------------------------------------------- the tax sentences
@@ -241,7 +208,7 @@ public with sharing class ReceiptContentBuilder {
 		Date issueDate,
 		String templateBody
 	) {
-		OrganizationDetails details = detailsFor(new List<Gift__c>{ gift });
+		OrganizationDetails details = organizationDetails();
 		Map<String, String> tokens = baseTokens(details, donorName, receiptNumber, issueDate);
 		Date giftDate = gift.Gift_Date__c == null ? issueDate : gift.Gift_Date__c;
 		tokens.put('StatementYear', String.valueOf(giftDate.year()));
@@ -275,7 +242,7 @@ public with sharing class ReceiptContentBuilder {
 		Date issueDate,
 		String templateBody
 	) {
-		OrganizationDetails details = detailsFor(gifts);
+		OrganizationDetails details = organizationDetails();
 		Map<String, String> tokens = baseTokens(details, donorName, receiptNumber, issueDate);
 		tokens.put('StatementYear', String.valueOf(statementYear));
 		tokens.put('Amount', money(cashTotalOf(gifts)));
@@ -364,7 +331,6 @@ public with sharing class ReceiptContentBuilder {
 	) {
 		Map<String, String> tokens = new Map<String, String>();
 		tokens.put('OrganizationName', details.legalName);
-		tokens.put('BrandName', String.isBlank(details.brandName) ? details.legalName : details.brandName);
 		tokens.put('OrganizationTaxId', blankToEmpty(details.taxId));
 		// A merge token sits inside a sentence or a line of the template, so it is one line.
 		tokens.put('OrganizationAddress', blankToEmpty(details.address).replace('\n', ', '));
@@ -431,11 +397,7 @@ public with sharing class ReceiptContentBuilder {
 	 * `{{OrganizationName}}` in a sentence still gets it.
 	 */
 	private static String brandingBlock(OrganizationDetails details) {
-		String block = '<div class="branding">' + ReceiptLogoSource.imageTag(details.logoDocumentId);
-		// A brand prints its own name, then the legal name it receipts under.
-		if (String.isNotBlank(details.brandName) && details.brandName != details.legalName) {
-			block += '<p class="orgname">' + escape(details.brandName) + '</p>';
-		}
+		String block = '<div class="branding">' + ReceiptLogoSource.imageTag();
 		block += '<p class="orgname">' + escape(details.legalName) + '</p>';
 		if (String.isNotBlank(details.address)) {
 			block += '<p class="orgaddress">' + escape(details.address).replace('\n', '<br/>') + '</p>';
@@ -468,9 +430,7 @@ public with sharing class ReceiptContentBuilder {
 		if (String.isNotBlank(details.placeOfIssue)) {
 			block += '<p>Issued at ' + escape(details.placeOfIssue) + '</p>';
 		}
-		if (String.isNotBlank(details.signature)) {
-			block += '<p>' + escape(details.signature).replace('\n', '<br/>') + '</p>';
-		} else if (String.isNotBlank(details.signerName)) {
+		if (String.isNotBlank(details.signerName)) {
 			block += '<p>' + escape(details.signerName);
 			if (String.isNotBlank(details.signerTitle)) {
 				block += ', ' + escape(details.signerTitle);

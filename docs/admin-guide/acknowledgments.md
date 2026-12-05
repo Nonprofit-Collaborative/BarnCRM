@@ -60,10 +60,7 @@ Everything is in the app, with one exception noted at step 3.
 5. Set **Thank-you from address** if your thank yous should come from
    `giving@yourorg.org` rather than from whoever pressed Send (left blank, each thank you
    comes from the email address of the person who sends it). The address has to be one
-   your org has already verified as an organization wide address. With brands on, a gift whose
-   brand has a **Sender Email** set up as an organization wide address is thanked from that
-   address instead. For brand-specific wording, add a rule per brand (match on the appeal) with
-   its own template.
+   your org has already verified as an organization wide address.
 6. If you want emailed thank yous to go out overnight without anybody pressing anything,
    turn on **Send Emails Nightly** on the same page. That switches on the acknowledgments step
    of [BarnCRM Nightly Jobs](nightly-jobs.md), the one nightly run, at 2:45 in the morning. Leave
