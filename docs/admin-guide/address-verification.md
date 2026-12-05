@@ -5,7 +5,7 @@
 Address Verification, part of the optional **BarnCRM Admin and Data Management** package, checks your United
 States addresses with your organization's own **Smarty** account, and marks each one **Verified** or
 **Failed** in its **Verification Status**, with the **Latest Verified Date** of the last success.
-A report or a Find query on those two fields shows which mailing addresses to fix before a
+A report or a Record Finder query on those two fields shows which mailing addresses to fix before a
 mailing. With **Apply corrections** on, a verified address also takes the service's standard
 spelling, such as "123 Main St" for "123 main street".
 
@@ -106,12 +106,12 @@ writes as the person who saved the address, or as whoever scheduled the nightly 
   check.
 - **Module**: Turn off in the Module Manager stops both.
 
-## Health Check
+## Org Checkup
 
-While the module is on, [Health Check](health-check.md) reports:
+While the module is on, [Org Checkup](health-check.md) reports:
 
 - **Address Provider Is Not Connected** (warning): **Check Connection** has not succeeded for
-  Smarty, so nothing is checked. Health Check makes no test lookup itself, since
+  Smarty, so nothing is checked. Org Checkup makes no test lookup itself, since
   each one counts against your account.
 - **Addresses Are Waiting To Be Verified** (information): current addresses Unverified for more
   than 30 days, with the count. Raise the nightly limit, select Verify Waiting Addresses, or

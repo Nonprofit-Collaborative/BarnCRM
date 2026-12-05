@@ -1,4 +1,4 @@
-# BarnCRM Project Management
+# BarnCRM Projects
 
 ## Purpose
 

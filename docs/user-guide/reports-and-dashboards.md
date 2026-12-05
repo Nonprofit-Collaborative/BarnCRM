@@ -174,7 +174,7 @@ report and choose **Subscribe** again.
 - [Commitments](commitments.md)
 - [Volunteer hours](volunteer-hours.md)
 - [Volunteer jobs, shifts and sign-ups](volunteer-shifts.md)
-- [Find](find.md): lists and exports of people
+- [Record Finder](find.md): lists and exports of people
 - Admin Guide: [Fundraising dashboard](../admin-guide/giving-dashboard.md),
   [Retention reports](../admin-guide/retention-reports.md),
   [A donor's giving on their record](../admin-guide/donor-records.md),

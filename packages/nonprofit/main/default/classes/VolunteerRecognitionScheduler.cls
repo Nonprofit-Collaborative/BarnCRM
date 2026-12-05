@@ -1,6 +1,6 @@
 /**
  * The Volunteers thank-you job: at 7:30 AM it starts `VolunteerRecognitionJob`.
- * Health Check's "Schedule all nightly jobs" fix schedules it through
+ * Org Checkup's "Schedule all nightly jobs" fix schedules it through
  * `VolunteersNightlyJobProvider`. It stays scheduled while Send Thank-You Tasks is off and does
  * nothing until it is turned on.
  *

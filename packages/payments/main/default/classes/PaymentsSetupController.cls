@@ -191,7 +191,7 @@ public with sharing class PaymentsSetupController {
 		}
 	}
 
-	/** Schedules event processing as the person choosing it, as the Health Check fix does. */
+	/** Schedules event processing as the person choosing it, as the Org Checkup fix does. */
 	@AuraEnabled
 	public static Setup scheduleProcessing() {
 		refuseUnlessManager();

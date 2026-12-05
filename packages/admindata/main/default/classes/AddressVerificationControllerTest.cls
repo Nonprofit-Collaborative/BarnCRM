@@ -1,5 +1,5 @@
 /**
- * Address Verification Setup, Health Check and the nightly step: the page names where each key goes and
+ * Address Verification Setup, Org Checkup and the nightly step: the page names where each key goes and
  * never holds one; Check Connection looks one address up through the Named Credential and records
  * the provider as connected only when it answered; a first save keeps the shipped choices;
  * Disconnect forgets the connection; someone who cannot manage settings changes nothing; Health

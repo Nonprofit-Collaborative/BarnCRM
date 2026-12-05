@@ -3,9 +3,9 @@
   <hasActivationRequired>false</hasActivationRequired>
   <label>BarnCRM Bulk Delete</label>
   <description>
-    Bulk delete: delete the records a Find query returns, and undo from the Recycle Bin.
-    Includes BarnCRM Find and Export's grants, so it needs no pair. In no role. Grants read on
-    data jobs and their journal, and no record access.
+    Bulk delete: delete the records a Record Finder query returns, and undo from the Recycle Bin.
+    Includes BarnCRM Record Finder and Export's grants, so it needs no pair. In no role. Reads
+    data jobs and their journal, no record access.
   </description>
   <classAccesses>
     <apexClass>BulkDeleteController</apexClass>

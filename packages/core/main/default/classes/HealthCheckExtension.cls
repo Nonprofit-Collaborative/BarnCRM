@@ -1,5 +1,5 @@
 /**
- * The seam a dependent package uses to add its own findings to the one Health Check report,
+ * The seam a dependent package uses to add its own findings to the one Org Checkup report,
  * without Core depending on it (the same shape as
  * `ImportEntityProcessor`, under the package's cross-package extension mechanism).
  *
@@ -14,7 +14,7 @@
 public interface HealthCheckExtension {
 	/**
 	 * Every finding this package adds to the report, already limited to what the running
-	 * viewer may see (Health Check's own rule: only a viewer who may manage settings is asked
+	 * viewer may see (Org Checkup's own rule: only a viewer who may manage settings is asked
 	 * a question that only they can be trusted to answer correctly). Never null; an empty
 	 * list means nothing to report.
 	 */

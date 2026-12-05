@@ -1,5 +1,5 @@
 /**
- * The standard activity actions added after install: Health Check names the BarnCRM
+ * The standard activity actions added after install: Org Checkup names the BarnCRM
  * layouts that lack any of them, its fix adds only what is missing in one queued deployment,
  * a refusal or failure is written to the Error Log, and only someone who may manage settings
  * can press it. The Metadata API cannot run in a test, so the layouts are the in-memory
@@ -153,7 +153,7 @@ private class LayoutActivityActionsTest {
 						LayoutActivityActions.FIX_KEY,
 						new List<String>{ 'Gadget Layout', 'Gizmo Layout', 'Widget Layout' }
 					);
-					Assert.fail('Health Check refuses Priya');
+					Assert.fail('Org Checkup refuses Priya');
 				} catch (AuraHandledException expected) {
 					Assert.isNotNull(expected.getMessage(), 'With a sentence');
 				}

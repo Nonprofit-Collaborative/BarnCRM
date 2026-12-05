@@ -1,6 +1,6 @@
 # Project Management
 
-Scripts for the optional BarnCRM Project Management module. Setup detail:
+Scripts for the optional BarnCRM Projects module. Setup detail:
 [Project Management](../admin-guide/projects.md).
 
 Before you start: an org from [Before you test](before-you-test.md), with Core and Project

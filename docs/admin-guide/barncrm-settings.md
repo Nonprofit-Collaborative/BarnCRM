@@ -79,12 +79,12 @@ turned on, so finish first-run setup before you add or import people.
 
   The window is a standard Salesforce dialog: focus stays inside it, and neither Escape nor
   its close button closes it (the close button is shown greyed out). Click **Finish Setup**. What you left ticked is turned on fully: its tabs, its settings and
-  its automations. Finishing also gives the tool tabs (Data Manager, Import, Find, Org
-  Optimizer, Super Transformer) of every feature that is on to everyone holding a BarnCRM role, within
+  its automations. Finishing also gives the tool tabs (Data Manager, Import, Record Finder, Org
+  Optimizer, Bulk Editor) of every feature that is on to everyone holding a BarnCRM role, within
   a few minutes, and starts the hourly tab access check if it is not already scheduled. Its
   last step, **Add the standard activity actions to BarnCRM layouts**, puts **Log a Call**,
   **New Task** and **New Event** on the BarnCRM page layouts installed now, within a minute or
-  two (a package cannot ship them; see [Health Check](health-check.md) for layouts added
+  two (a package cannot ship them; see [Org Checkup](health-check.md) for layouts added
   later). With a package install it needs **Deploy Metadata from Non-Certified Package Versions
   via Apex** on in Setup; if Salesforce refuses, the Error Log says so and setup still
   finishes. What you unticked stays off, and you can turn it on later in **General**.
@@ -123,8 +123,8 @@ to the people who should see them, shows its settings, and starts its automation
 
 | Feature | What it covers | Hidden or stopped while off |
 |---|---|---|
-| Data Manager | Data Manager, Import, Find and Super Transformer | Those four tabs and the Import section |
-| Duplicate Matching | Duplicate suggestions, review and matching logic | The Duplicate Matching tab and the Duplicate Matching section |
+| Data Manager | Data Manager, Import, Record Finder and Bulk Editor | Those four tabs and the Import section |
+| Duplicate Manager | Duplicate suggestions, review and matching logic | The Duplicate Manager tab and the Duplicate Manager section |
 | Households | Creating, naming and tidying households | Its three automations and the household naming and tidy-up rows |
 | Addresses | Address capture, the primary address, and the addresses of deleted records | Its five automations, the Addresses section and the Addresses card on every record page that shows it |
 | Relationships | Keeping both sides of a relationship in step | Its automation, the Relationships box on People and Households, the Relationships card on a person's Connections tab, the Relationships tile on the Sample Data card, the Relationship types list in Custom Metadata, and import mappings that load relationships (in Data Manager and the Import wizard; kept, and listed again when it is turned back on) |
@@ -137,11 +137,11 @@ single automation for fine-grained control; that is not turning the feature off.
 
 **How tab hiding works.** Salesforce shows a tab to anyone holding a permission set that
 grants it, and an app cannot hide a tab any other way. So each feature tab has its own small
-packaged permission set (for example **BarnCRM Auto: Find Tab**) that grants only that tab, and
+packaged permission set (for example **BarnCRM Auto: Record Finder Tab**) that grants only that tab, and
 BarnCRM gives it, once the feature is on, to the people who should see the tab: whoever holds
 a role or extra permission that used to include the tab (BarnCRM Admin for all four, Find and
-Export, Bulk Update or Bulk Delete for Find and Data Manager, Bulk Update or
-Bulk Delete for Super Transformer). BarnCRM keeps these in step when a feature is turned on, when a role or extra
+Export, Bulk Editor or Bulk Delete for Find and Data Manager, Bulk Editor or
+Bulk Delete for Bulk Editor). BarnCRM keeps these in step when a feature is turned on, when a role or extra
 permission is given or removed on the Access page, after every upgrade, and every hour (for
 roles given in Setup or by user access policies). A large org may take a few minutes to catch
 up. Do not assign the BarnCRM Auto permission sets by hand: the hourly run removes them from
@@ -201,7 +201,7 @@ Start with the sample data loaded. Steps 1 to 6 are Maria. Step 7 is David.
    left and the first section showing on the right. The page name shows once, in the page
    header. The sections are listed in groups: **Organization** (General, Organization),
    **People** (People and Households, Addresses, Forms, Portals), **Data** (Import,
-   Duplicate Matching, Rollups, Org Optimizer, Advanced Reporting), **Fundraising** (Fundraising, Receipts, Grants),
+   Duplicate Manager, Rollups, Org Optimizer, Advanced Reporting), **Fundraising** (Fundraising, Receipts, Grants),
    **Programs** (Programs, Logic Models, Volunteers, Events) and
    **System** (Modules, Access, Automation, Integrations, Health, Error Log). A section a
    module adds that is not in these groups is listed under **More**, before System, so Error
@@ -281,7 +281,7 @@ before saves work (see [Installing](installing.md#step-3-set-it-up)). One save t
 settings in several sections or modules is still one deployment, and a module's own settings
 page saves and reports the same way.
 
-What BarnCRM records about its own runs (the last error digest, the last Health Check, the
+What BarnCRM records about its own runs (the last error digest, the last Org Checkup, the
 last seasonal swap, setup progress) is not a setting: it describes this org only, is never
 deployed, and is kept on BarnCRM's own job records. Who dismissed **What's New** is kept the
 same way, per person. The automation pause is kept on **BarnCRM Automation Control** (see
@@ -300,7 +300,7 @@ save, so it has no save bar.
 Each section's page groups its settings into boxes. A box shows only when it has a setting
 to show, and a setting added later that no box names goes in the box marked "(the rest)"
 below, so nothing is ever hidden by the grouping. A section not listed here, such as Modules,
-Duplicate Matching, Automation, Access, Integrations or Health, shows one box headed with the
+Duplicate Manager, Automation, Access, Integrations or Health, shows one box headed with the
 section's name.
 
 | Section | Boxes, in order |
@@ -314,17 +314,17 @@ section's name.
 | Rollups | Rollup Processing (the rest); Rollup Builder |
 | Volunteers | Hours and Shifts |
 | Error Log | Error Log (the **Open the Error Log** link); Error Digest (the rest); Error Log Retention |
-| Import | Importing (the rest); Gift Matching on Import; Find, Super Transformer and Bulk Delete |
+| Import | Importing (the rest); Gift Matching on Import; Record Finder, Bulk Editor and Bulk Delete |
 
 ### Health and Error Log
 
-The **Health** section holds an **Open Health Check** button that opens the **Org Checkup**
+The **Health** section holds an **Open Org Checkup** button that opens the **Org Checkup**
 tab, with the last run and a way to run it again; every BarnCRM role has that tab. The Errors
 list has one home, Org Optimizer, from the optional BarnCRM Admin and Data Management package.
 While it is installed, the **Error Log** section starts with an **Open the Error Log** button
 that opens Org Optimizer on its **Errors** section; the rest of the Error Log section is the
 error settings (the digest and how long entries are kept). The Error Log button shows to
-someone with **Manage BarnCRM Settings** or **Find and Export Records**. Without the package
+someone with **Manage BarnCRM Settings** or **Record Finder and Export Records**. Without the package
 the Error Log section holds only its settings.
 
 ### Setting Names
@@ -333,14 +333,14 @@ A setting's name is a form label, so it is written in sentence case ("Create hou
 automatically", "Records per batch in background jobs"); the titles of sections, boxes and
 panels are in Title Case. Two settings decide how many records a background job handles at a
 time: **Records per batch in imports** (Import, Importing) and **Records per batch in
-background jobs** (Import, Find, Super Transformer and Bulk Delete). Leave both at 200, and
+background jobs** (Import, Record Finder, Bulk Editor and Bulk Delete). Leave both at 200, and
 lower one only when a job of that kind fails with a limit error, which happens in orgs with
 a lot of their own automation.
 
 ### People and Households
 
 People and Households holds the settings for households and relationships. Duplicates
-are not here: they have their own **Duplicate Matching** section, right after this one.
+are not here: they have their own **Duplicate Manager** section, right after this one.
 
 | Box | Settings |
 |---|---|
@@ -349,9 +349,9 @@ are not here: they have their own **Duplicate Matching** section, right after th
 | Household Names and Greetings | The **Preview and Recompute** naming panel (the three patterns); Include people who have died in names |
 | Relationships | Keep both sides of relationships in step |
 
-A link to households or relationships settings, such as a job notification or a Health Check
+A link to households or relationships settings, such as a job notification or an Org Checkup
 fix, opens People and Households scrolled to the **Households** or **Relationships** box. The Setup Assistant's naming step opens the
-**Household Names and Greetings** box, and Health Check's fix for people hidden from their
+**Household Names and Greetings** box, and Org Checkup's fix for people hidden from their
 households opens the **People** box.
 
 ## Your Organization's Address
@@ -507,9 +507,9 @@ this page to see the new value.
 | Organization | **Organization name**, at the top of the section, directly above **Organization legal name** | Company Settings, Company Information |
 
 BarnCRM follows the standard fiscal year: each year starts on the first day of the start month.
-If your org uses a custom fiscal year, Health Check says so, because reports then follow your
+If your org uses a custom fiscal year, Org Checkup says so, because reports then follow your
 custom periods while BarnCRM totals stay in whole years (see
-[Health Check](health-check.md#what-health-check-looks-at)).
+[Org Checkup](health-check.md#what-health-check-looks-at)).
 
 ## When a Section Needs a Change in Setup
 
@@ -541,10 +541,10 @@ those the button opens the list and the first step says which one to click.
 | Section | What to change in Setup | Open in Setup opens | Checked by BarnCRM |
 |---|---|---|---|
 | General | To save Custom Metadata entries: hold **Manage BarnCRM Metadata**, which BarnCRM Admin and **BarnCRM Metadata Admin** carry. Assign one of those sets | Permission Sets | Yes, with Check Again: the permission directly (not the Apex Settings switch) |
-| Duplicate Matching | To review duplicates: keep the standard duplicate rules active. The **BarnCRM Duplicate Review** permission is given on the Access page, under Extra Permissions, to people with a Sales Cloud or Service Cloud license | Duplicate Rules | No: the Duplicates panel shows each rule as On or Off |
+| Duplicate Manager | To review duplicates: keep the standard duplicate rules active. The **BarnCRM Duplicate Manager** permission is given on the Access page, under Extra Permissions, to people with a Sales Cloud or Service Cloud license | Duplicate Rules | No: the Duplicates panel shows each rule as On or Off |
 | Rollups | Create the field a new rollup writes to before you build it | Object Manager (click the object, then Fields & Relationships, New) | No |
 | Error Log | Allow the org to send email, or no digest is sent (Access level: All email) | Deliverability | Yes, with Check Again |
-| Access | Assign a module permission set this page does not list under Extra Permissions. Fundraising permission sets, such as Fundraising Staff or Salesforce Records Sync, and Core's own extra permissions (Find and Export, Bulk Update, Bulk Delete, Erase People, Duplicate Review, Metadata Admin) are given on the page itself; see [Erase a person](erase-a-person.md) for who should have Erase People. Creating the user is the **Create a User in Setup** link on the page itself | Permission Sets (click the set, then Manage Assignments) | No |
+| Access | Assign a module permission set this page does not list under Extra Permissions. Fundraising permission sets, such as Fundraising Staff or Salesforce Records Sync, and Core's own extra permissions (Record Finder and Export, Bulk Editor, Bulk Delete, Erase People, Duplicate Manager, Metadata Admin) are given on the page itself; see [Erase a person](erase-a-person.md) for who should have Erase People. Creating the user is the **Create a User in Setup** link on the page itself | Permission Sets (click the set, then Manage Assignments) | No |
 
 If the check cannot be read (for example, your Salesforce did not answer), the note shows the
 instruction without Not done yet.

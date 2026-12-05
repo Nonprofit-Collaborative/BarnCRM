@@ -93,7 +93,7 @@ private class BulkUpdateControllerTest {
 		}
 	}
 
-	/** Bulk Update and Bulk Delete each include Find and Export, no pair needed. */
+	/** Bulk Editor and Bulk Delete each include Find and Export, no pair needed. */
 	@IsTest
 	static void bulkUpdateOrBulkDeleteAloneIncludesFindAndExport() {
 		System.runAs(TestUsers.admin()) {
@@ -103,7 +103,7 @@ private class BulkUpdateControllerTest {
 				System.Assert.isTrue(FindController.getPage().canBulkUpdate, 'Offered from Find');
 				System.Assert.isTrue(
 					BulkUpdateController.getPage(false).allowed,
-					'Bulk Update alone opens bulk update'
+					'Bulk Editor alone opens bulk update'
 				);
 			}
 			System.runAs(dee) {
@@ -115,7 +115,7 @@ private class BulkUpdateControllerTest {
 		}
 	}
 
-	/** The gap fix: BarnCRM Admin shows the Bulk Update tab, so it grants its controller. */
+	/** The gap fix: BarnCRM Admin shows the Bulk Editor tab, so it grants its controller. */
 	@IsTest
 	static void barnCrmAdminGrantsTheBulkUpdateController() {
 		System.runAs(TestUsers.admin()) {

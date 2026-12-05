@@ -2,7 +2,7 @@
  * The spring gala's public page shows only what Dana published: its tickets with prices and the
  * payment note, seats left only with Show Seats Left, confirmed sessions, confirmed speakers only
  * with Show Speakers, and the registration form only while registration is open; a Draft or
- * unpublished event has no page, and the list shows upcoming public events. Health Check reports a public event that cannot be shown.
+ * unpublished event has no page, and the list shows upcoming public events. Org Checkup reports a public event that cannot be shown.
  */
 @IsTest(testFor='ApexClass:EventPublicPage, ApexClass:EventsHealthCheckExtension, ApexClass:EventsSettings')
 private class EventPublicPageTest {

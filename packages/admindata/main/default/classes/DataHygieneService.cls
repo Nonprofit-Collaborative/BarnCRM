@@ -7,7 +7,7 @@
  * or left stale. The count is SELECT COUNT() over the same document, its filter rendered with
  * every value bound by RollupFilterParser and run in user mode, so the number is what Find
  * lists for the same person. One check is counted another way: people with no
- * household in junction mode are counted with HouseholdOrphanSelector, as Health Check counts
+ * household in junction mode are counted with HouseholdOrphanSelector, as Org Checkup counts
  * them, people kept as person accounts included. Its document, which Find opens,
  * lists the contacts only, using Find's "has no related records" condition.
  *
@@ -465,7 +465,7 @@ public with sharing class DataHygieneService {
 	}
 
 	/**
-	 * Junction mode: contacts and person accounts with no current membership, as Health Check
+	 * Junction mode: contacts and person accounts with no current membership, as Org Checkup
 	 * counts them, each read capped.
 	 */
 	private static Integer countJunctionPeopleWithoutHousehold() {

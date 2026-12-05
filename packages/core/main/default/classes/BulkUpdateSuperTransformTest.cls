@@ -1,5 +1,5 @@
 /**
- * Super Transformer's entry points on the bulk update controller: the object picker, the
+ * Bulk Editor's entry points on the bulk update controller: the object picker, the
  * live count against the run limit, and the 25-record preview that marks values the run would
  * leave alone. Start, progress and undo are bulk update's own and tested in
  * BulkUpdateControllerTest.

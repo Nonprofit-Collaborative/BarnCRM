@@ -325,7 +325,7 @@ function model(canEdit) {
         settings: [
           {
             key: 'Health_Check_Panel',
-            label: 'Health check',
+            label: 'Org Checkup',
             description: 'What BarnCRM found in your org.',
             dataType: 'Component',
             section: 'Health',

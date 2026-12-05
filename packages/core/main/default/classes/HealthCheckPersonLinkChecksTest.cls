@@ -1,7 +1,7 @@
 /**
- * Health Check's person-link findings: relationships and affiliations left with
+ * Org Checkup's person-link findings: relationships and affiliations left with
  * no person after a person was deleted. A delete blanks the lookup (the people are not merged),
- * so these tests delete people and then run Health Check as Maria, who holds the permission the
+ * so these tests delete people and then run Org Checkup as Maria, who holds the permission the
  * findings are shown under.
  */
 @IsTest(testFor='ApexClass:HealthCheckHouseholdChecks, ApexClass:PersonLinkOrphanSelector')
@@ -15,7 +15,7 @@ private class HealthCheckPersonLinkChecksTest {
 	private static final String AFFILIATION_KEY = 'affiliations_without_person';
 
 	/**
-	 * Runs Health Check once as Maria and returns its findings by key. The run is the measured
+	 * Runs Org Checkup once as Maria and returns its findings by key. The run is the measured
 	 * part, so it gets its own governor limits: the setup (hundreds of people, their links and
 	 * the deletes, with every trigger, flow and module guard an org runs on them) is spent
 	 * before Test.startTest, and an org with more automation than ours does not push one run

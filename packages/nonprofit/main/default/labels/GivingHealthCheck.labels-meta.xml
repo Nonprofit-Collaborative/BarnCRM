@@ -5,7 +5,7 @@
         <categories>Giving</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Health Check title: unposted gifts in a closed period. {0} count.</shortDescription>
+        <shortDescription>Org Checkup title: unposted gifts in a closed period. {0} count.</shortDescription>
         <value>{0} Gifts in a Closed Period Are Not Posted to Accounting</value>
     </labels>
     <labels>
@@ -21,7 +21,7 @@
         <categories>Giving</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Health Check title: someone holds the Override Receipt Lock permission</shortDescription>
+        <shortDescription>Org Checkup title: someone holds the Override Receipt Lock permission</shortDescription>
         <value>Someone Can Override the Receipt Lock</value>
     </labels>
     <labels>
@@ -37,7 +37,7 @@
         <categories>Giving</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Health Check: ends a list of permission holders longer than it shows</shortDescription>
+        <shortDescription>Org Checkup: ends a list of permission holders longer than it shows</shortDescription>
         <value>and {0} others</value>
     </labels>
     <labels>

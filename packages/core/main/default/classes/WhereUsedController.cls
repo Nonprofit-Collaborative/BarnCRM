@@ -1,6 +1,6 @@
 /**
  * Where Used (admin guide where-used.md): the one call the Where Used window makes from the
- * Data Dictionary, Field Utilization and the Record Inspector. It needs Manage BarnCRM Settings,
+ * Data Dictionary, Field Usage and the Record Inspector. It needs Manage BarnCRM Settings,
  * because the answer lists setup records across the org, including private saved queries
  * (named only by their owner). Read only: BarnCRM never deletes a field.
  */

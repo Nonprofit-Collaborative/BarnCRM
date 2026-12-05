@@ -17,9 +17,9 @@ const REVIEW_AREA = 'review';
 const MATCHING_LOGIC_AREA = 'matchingLogic';
 
 /**
- * The Duplicate Matching tab (admin guide duplicates.md): one tab per area, each
+ * The Duplicate Manager tab (admin guide duplicates.md): one tab per area, each
  * created only when first opened. Review needs Manage BarnCRM Settings or Review Duplicate
- * Suggestions (BarnCRM Duplicate Review, which reads the list but cannot scan, dismiss or
+ * Suggestions (BarnCRM Duplicate Manager, which reads the list but cannot scan, dismiss or
  * merge). Matching Logic needs Manage BarnCRM Settings or Manage BarnCRM Metadata; only the
  * latter may change a source. Each embedded component keeps its own server check.
  *

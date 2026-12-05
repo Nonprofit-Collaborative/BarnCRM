@@ -1,5 +1,5 @@
 /**
- * The recipe clock of BarnCRM Connector (design Sections
+ * The recipe clock of BarnCRM Integration Builder (design Sections
  * 3.2, 3.7 and 3.10). No Scheduled Apex and no person: Scheduled Apex runs as whoever
  * scheduled it and stops once that person is deactivated. Instead each lane has a heartbeat, a
  * Queueable its start event's trigger starts, so it runs as that lane's identity (the Automated

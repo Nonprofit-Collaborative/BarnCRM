@@ -1,5 +1,5 @@
 /**
- * What the bulk jobs (Super Transformer, Bulk Delete, inline edit in Find, import undo) share:
+ * What the bulk jobs (Bulk Editor, Bulk Delete, inline edit in Find, import undo) share:
  * comparing a stored value with a wanted one, and turning a refusal into text for the journal.
  */
 public with sharing class BulkJobSupport {

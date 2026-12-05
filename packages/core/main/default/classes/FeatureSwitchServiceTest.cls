@@ -39,10 +39,7 @@ private class FeatureSwitchServiceTest {
 				tabSets.contains(TabAccessService.HOUSEHOLDS_SET),
 				'Household Upkeep carries the Households set'
 			);
-			Assert.isTrue(
-				tabSets.contains(TabAccessService.DUPLICATE_MATCHING_TAB),
-				'Duplicate Matching is among them'
-			);
+			Assert.isTrue(tabSets.contains(TabAccessService.DUPLICATE_MATCHING_TAB), 'Duplicate Manager is among them');
 			Assert.isTrue(hidden.isEmpty(), 'No settings row is hidden');
 			Assert.isTrue(stopped.isEmpty(), 'And no automation is stopped');
 		}

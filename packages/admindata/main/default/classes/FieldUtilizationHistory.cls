@@ -1,5 +1,5 @@
 /**
- * The Snapshot History list on the Field Utilization tab: one
+ * The Snapshot History list on the Field Usage tab: one
  * entry per saved count, newest first, read in user mode.
  *
  * A saved count is the set of rows sharing one Taken At. SOQL cannot group by a DateTime, so the

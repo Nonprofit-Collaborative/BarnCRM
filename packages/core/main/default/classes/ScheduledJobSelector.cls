@@ -5,7 +5,7 @@
  * Every job BarnCRM schedules carries a fixed name starting "BarnCRM", so pressing a button
  * twice finds the job that is already there instead of relying on the duplicate name exception.
  * All of them are read in one query the first time any is asked about in a
- * transaction: one Health Check run asks about ten to twenty of them, and each
+ * transaction: one Org Checkup run asks about ten to twenty of them, and each
  * scheduler used to make two or three queries of its own. Scheduling or aborting through this
  * class forgets what was read, so a later question in the same transaction sees the change.
  *

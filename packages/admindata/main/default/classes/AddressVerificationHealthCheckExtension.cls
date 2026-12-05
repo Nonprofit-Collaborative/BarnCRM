@@ -1,5 +1,5 @@
 /**
- * Address Verification's checks in Health Check (through Core's extension seam). Core finds this class by name
+ * Address Verification's checks in Org Checkup (through Core's extension seam). Core finds this class by name
  * (the module catalog's `Extensions__c`). Asked only while the module is on, of a viewer
  * who may manage settings:
  * - the chosen provider not connected: Check Connection on the setup page has not succeeded
@@ -12,7 +12,7 @@
  */
 @NamespaceAccessible
 public with sharing class AddressVerificationHealthCheckExtension implements HealthCheckExtension {
-	/** Days an address may wait unverified before Health Check counts it (a test moves it). */
+	/** Days an address may wait unverified before Org Checkup counts it (a test moves it). */
 	@TestVisible
 	private static Integer waitDays = 30;
 

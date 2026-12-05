@@ -1,5 +1,5 @@
 /**
- * The household drift finding for Health Check: Accounts whose Household Model and Nonprofit
+ * The household drift finding for Org Checkup: Accounts whose Household Model and Nonprofit
  * Cloud household group disagree. `GivingHealthCheckExtension` adds it to Fundraising's
  * findings, so it needs no catalog row of its own.
  */

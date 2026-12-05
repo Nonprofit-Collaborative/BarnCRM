@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
   <hasActivationRequired>false</hasActivationRequired>
-  <label>BarnCRM Connector Admin</label>
+  <label>BarnCRM Integration Builder Admin</label>
   <description>
-    Super Connector (in BarnCRM Admin Console) and Manage BarnCRM Connector: connections,
+    Integration Builder (in BarnCRM Admin Console) and Manage BarnCRM Integration Builder: connections,
     recipes, Run As and Recipe Access (saving a key also needs Customize Application or Manage
-    Named Credentials). For system administrators only.
+    Named Credentials). System administrators only.
   </description>
   <applicationVisibilities>
     <application>BarnCRM_Admin_Console</application>

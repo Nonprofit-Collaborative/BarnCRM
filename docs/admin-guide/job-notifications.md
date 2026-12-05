@@ -2,7 +2,7 @@
 
 ## What It Does
 
-Some BarnCRM work takes longer than a page can wait for: an import, a Super Transformer run or bulk
+Some BarnCRM work takes longer than a page can wait for: an import, a Bulk Editor run or bulk
 delete, undoing one of those, loading the sample data, recalculating every rollup, the field
 utilization count, the seasonal address swap, a duplicate scan, or recomputing every household
 name. With Fundraising installed, the year end statement run, sending acknowledgment emails and
@@ -36,9 +36,9 @@ Start with no sample data loaded.
    **Sample data load finished**, with the number of households, people and organizations.
 4. Click the notification. The BarnCRM Settings console opens at the General section, where the
    sample data card shows the same counts.
-5. Open the **Find** tab, run a query that returns a few sample records, choose **Change Records**,
-   **Super Transformer** and set a field on them (the [Super Transformer runs and undo](bulk-update.md)
-   page has the steps). When it finishes, the bell shows **Super Transformer run finished** with how many
+5. Open the **Record Finder** tab, run a query that returns a few sample records, choose **Change Records**,
+   **Bulk Editor** and set a field on them (the [Bulk Editor runs and undo](bulk-update.md)
+   page has the steps). When it finishes, the bell shows **Bulk Editor run finished** with how many
    records were updated, left as they were, and could not be saved. Click it to open the
    run's record, with the full run log.
 
@@ -49,7 +49,7 @@ Start with no sample data loaded.
   swap run on a schedule and send nothing; their results
   are on the Hub and the settings pages as before. With Fundraising, the nightly acknowledgment
   send and the nightly donor level pass are quiet in the same way. Clicking **Run Now** or **Recalculate** on
-  those pages does send one, because you are waiting for it. A Field Use count runs on
+  those pages does send one, because you are waiting for it. A Field Usage count runs on
   its own tab while you watch it, so it sends none.
 - **One notification per job**, when the whole job is over: an import undo that runs in several
   passes, or a rollup recalculation across several kinds of record, sends one at the end.
@@ -59,12 +59,12 @@ Start with no sample data loaded.
 | Job | Notification opens |
 |---|---|
 | Import, check before importing (dry run), import undo | The import's record |
-| Super Transformer run and Super Transformer undo | The Super Transformer run's record |
+| Bulk Editor run and Bulk Editor undo | The Bulk Editor run's record |
 | Bulk delete and its undo | The bulk delete's record |
 | Sample data load, and removal if it stops part way | BarnCRM Settings, General |
 | Rollup recalculation (Recalculate, Recalculate all) | BarnCRM Settings, Rollups |
 | Seasonal address swap (Run now) | BarnCRM Settings, Addresses |
-| Duplicate scan | BarnCRM Settings, Duplicate Matching |
+| Duplicate scan | BarnCRM Settings, Duplicate Manager |
 | Household name recompute | BarnCRM Settings, People and Households, at the **Household Names and Greetings** box |
 | With Fundraising: year end statement run | The run's Run Log record |
 | With Fundraising: acknowledgment email send (Send now) | The run's Run Log record |

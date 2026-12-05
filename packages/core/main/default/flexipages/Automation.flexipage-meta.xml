@@ -17,7 +17,7 @@
     <name>main</name>
     <type>Region</type>
   </flexiPageRegions>
-  <masterLabel>Automation</masterLabel>
+  <masterLabel>Automation Control</masterLabel>
   <template>
     <name>flexipage:defaultAppHomeTemplate</name>
   </template>

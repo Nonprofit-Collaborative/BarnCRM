@@ -449,7 +449,7 @@ describe('Super Importer: Save as Map and Use a Saved Map', () => {
   });
 });
 
-describe("Super Transformer's Apply a Map", () => {
+describe("Bulk Editor's Apply a Map", () => {
   const map = (columns, defaults = []) => ({
     version: 4,
     from: { kind: 'record', object: 'Contact' },
@@ -459,7 +459,7 @@ describe("Super Transformer's Apply a Map", () => {
   });
   const FIELDS = ['Title', 'Department', 'Description', 'AccountId'];
 
-  it('turns each column into the change Super Transformer makes', () => {
+  it('turns each column into the change Bulk Editor makes', () => {
     const result = toChanges(
       map(
         [

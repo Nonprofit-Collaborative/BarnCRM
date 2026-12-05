@@ -40,7 +40,7 @@ private class BarnInstallCheckTest {
 				Map<String, Object> summary = BarnInstallCheck.runHealthCheck();
 				Test.stopTest();
 
-				Assert.areEqual(true, summary.get('available'), 'Health Check always runs');
+				Assert.areEqual(true, summary.get('available'), 'Org Checkup always runs');
 				Assert.areEqual(expected, summary.get('findings'), 'Every finding counted');
 				List<String> errors = (List<String>) summary.get('errorFindings');
 				Assert.areEqual(errors.size(), summary.get('errors'), 'One line per error');

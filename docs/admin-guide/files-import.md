@@ -34,7 +34,7 @@ Limits:
 
    - **File** (required): the document's path inside the zip, with forward slashes.
    - **Record Id** (required): the Salesforce record Id of the person, organization, gift or any
-     other record. Get Ids from a [Find](find.md) export or an import's results file.
+     other record. Get Ids from a [Record Finder](find.md) export or an import's results file.
    - **Title** (optional): the name shown in Files. Blank uses the file name.
    - **Description** (optional): shown in the file's details.
    - Other columns are ignored.

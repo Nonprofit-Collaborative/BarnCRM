@@ -231,7 +231,7 @@ describe('c-data-dictionary', () => {
     expect(find(element, 'build').disabled).toBe(true);
   });
 
-  it('adds fill rates from Field Utilization across record types, within its limits', async () => {
+  it('adds fill rates from Field Usage across record types, within its limits', async () => {
     describeObject
       .mockResolvedValueOnce(dictionary('Account', [field('Phone'), field('Fax'), field('Id')]))
       .mockResolvedValueOnce(dictionary('Contact', [field('Email')]));

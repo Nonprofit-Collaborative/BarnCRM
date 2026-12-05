@@ -18,7 +18,7 @@ private class ConnectorErasureExtensionTest {
 		);
 	}
 
-	/** May erase people; holds no BarnCRM Connector permission set. */
+	/** May erase people; holds no BarnCRM Integration Builder permission set. */
 	private static User eraser() {
 		return TestUsers.withPermissionSets(new List<String>{ TestUsers.CORE_ADMIN, 'BarnCRM_Erase_People' });
 	}

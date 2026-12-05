@@ -399,7 +399,7 @@ public without sharing class ConnectorRunStore {
 
 	/**
 	 * A System recipe's steps: the admin chose, with a confirmation, that this recipe skips
-	 * object, field and sharing checks, and Health Check lists it. `ConnectorStepRunner` runs every
+	 * object, field and sharing checks, and Org Checkup lists it. `ConnectorStepRunner` runs every
 	 * query and write of such a run in system mode; calling it from here skips sharing too.
 	 */
 	public static Connector_Run__c runInSystemMode(ConnectorStepRunner steps) {

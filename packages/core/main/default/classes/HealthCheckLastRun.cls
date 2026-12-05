@@ -1,5 +1,5 @@
 /**
- * The last full Health Check result, kept so BarnCRM Home can show it instead of running every
+ * The last full Org Checkup result, kept so BarnCRM Home can show it instead of running every
  * check on each load.
  *
  * The one place that records and reads it. A page that wants "last result plus Run now" sets
@@ -14,7 +14,7 @@ public with sharing class HealthCheckLastRun {
 	/** What the panel shows before anyone clicks Run now. */
 	@NamespaceAccessible
 	public class Summary {
-		/** When Health Check last ran in full, or null when it never has. */
+		/** When Org Checkup last ran in full, or null when it never has. */
 		@AuraEnabled
 		public Datetime ranAt;
 		/** The counts as a sentence in the reader's language, or null when it never ran. */
@@ -75,7 +75,7 @@ public with sharing class HealthCheckLastRun {
 
 	/**
 	 * The last recorded result (Core's HealthCheckResult reads it); every field is null when
-	 * Health Check has never run or the stored value cannot be read, which the next run fixes.
+	 * Org Checkup has never run or the stored value cannot be read, which the next run fixes.
 	 */
 	@NamespaceAccessible
 	public static Summary read() {

@@ -141,7 +141,7 @@ correct every year based total in **Every night** or **Both** mode, which is eve
 total the Builder saves (see [What the Builder will not save](#what-the-builder-will-not-save)).
 BarnCRM follows the standard fiscal year: each year starts on the first day of the start
 month. If your org uses a custom fiscal year, see
-[Health Check](health-check.md#what-health-check-looks-at).
+[Org Checkup](health-check.md#what-health-check-looks-at).
 
 - **Default rollup mode** decides how a newly created rollup starts out: **Instantly**,
   **Every night**, or **Both (recommended)**. The next section says what each one means.
@@ -623,7 +623,7 @@ queue shows nothing). It shows what the engine has not finished:
 
 - **Records waiting**, for example "1,204 records waiting, oldest 3 minutes ago". These are
   totals from recent saves and bulk changes, queued and calculated within a minute or a few.
-  Nothing to do unless the oldest is more than an hour old, which Health Check also reports.
+  Nothing to do unless the oldest is more than an hour old, which Org Checkup also reports.
   Then click **Start Now** to recalculate them now; the nightly run also picks them up.
   A long queue is worked through in a series of background runs. Salesforce limits how long
   such a series may be (five runs in Developer Edition, trial and scratch orgs), so at that
@@ -959,12 +959,12 @@ BarnCRM reads DLRS's rollups (never changes them) to stop the two tools filling 
   switch the DLRS rollup off first.
 - **Switching off and saving a rollup switched off** never ask: a rollup that is off fills
   nothing.
-- **Health Check** warns **BarnCRM and DLRS Fill the Same Field** when such a pair appears
+- **Org Checkup** warns **BarnCRM and DLRS Fill the Same Field** when such a pair appears
   later, for example when a DLRS rollup is switched back on, and names each field and both
   rollups.
 
 Only DLRS rollups that are active in DLRS count. Rollup Helper's rollups are not read, so
-neither the question nor the Health Check finding sees them: check those yourself.
+neither the question nor the Org Checkup finding sees them: check those yourself.
 
 NPSP customizable rollups count the same way: in an org with NPSP, an active NPSP customizable
 rollup on the same field makes the question name NPSP ("The NPSP rollup ... also fills ...")

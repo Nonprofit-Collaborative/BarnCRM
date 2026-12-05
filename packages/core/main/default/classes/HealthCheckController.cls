@@ -35,7 +35,7 @@ public with sharing class HealthCheckController {
 	}
 
 	/**
-	 * When Health Check last ran in full and how many findings it had, without running it.
+	 * When Org Checkup last ran in full and how many findings it had, without running it.
 	 * The panel shows this first where its lastResultFirst property is set.
 	 */
 	@AuraEnabled

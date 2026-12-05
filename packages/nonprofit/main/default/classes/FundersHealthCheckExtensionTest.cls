@@ -1,5 +1,5 @@
 /**
- * The Funders Health Check finding: open applications past their deadline, counted and
+ * The Funders Org Checkup finding: open applications past their deadline, counted and
  * linked; nothing for a viewer who may not manage settings; and Core's report finds the
  * extension by name.
  */

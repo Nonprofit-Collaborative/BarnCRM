@@ -43,12 +43,12 @@ Measured 2026-11-04; the Fundraising row 2026-11-14. The install pre-check below
 against your org.
 
 **BarnCRM Admin and Data Management** is optional and needs Core only: the Org Optimizer page
-and every section on it (Data Quality, Field Utilization, Access Explorer and the rest), the
+and every section on it (Data Quality, Field Usage, Access Explorer and the rest), the
 Archive and Backup tab (Backup Sets, Archive Rules, Archived Records), the
 Advanced Duplicates tab (similar-name pairing, Auto-Merge, Merge Records), Advanced Reporting,
 Address Verification, and the Migration Assistant with the NPSP and Nonprofit Cloud household
 tools. It is about 385,000 characters of Apex (comments left out), 64 custom labels and two
-custom objects (the saved field use counts and the archive big object). Without it there is
+custom objects (the saved field usage counts and the archive big object). Without it there is
 no Org Optimizer tab, no Archive and Backup tab, no Advanced Duplicates tab,
 no Advanced Reporting, no Address Verification and no Migration Assistant; the rest of BarnCRM
 works as before (see [Org Optimizer](org-optimizer.md#2-where-it-comes-from)).
@@ -100,7 +100,7 @@ Salesforce's security review, Salesforce accepts those deployments only after yo
 once: in Setup, search for **Apex Settings**, check **Deploy Metadata from Non-Certified Package
 Versions via Apex**, and save. Do it before installing, so the install's own setup can save
 its settings. If you install first, BarnCRM runs on its defaults, every save on BarnCRM Settings
-says it was refused, and Health Check reports **Setup never ran for** Core: turn the setting on,
+says it was refused, and Org Checkup reports **Setup never ran for** Core: turn the setting on,
 then choose **Finish Setup** on that finding. The same setting lets first-run setup and Health
 Check add **Log a Call**, **New Task** and **New Event** to BarnCRM's page layouts, which a
 package cannot ship. An org built by deploying the source needs no change.
@@ -142,7 +142,7 @@ sf org assign permset --name BarnCRM_Admin --target-org myorg
 echo 'CorePostInstall.runAsSourceDeploy();' | sf apex run --target-org myorg
 ```
 
-Then open **Health Check** on the **Org Checkup** tab ([Health Check](health-check.md)). Its **Settings**
+Then open **Org Checkup** on the **Org Checkup** tab ([Org Checkup](health-check.md)). Its **Settings**
 finding, **Setup never ran for**, names Core and every module whose setup steps have not run;
 choose **Finish Setup** there to run them for all of them at once. The same button is on each
 module's row in **BarnCRM Settings**, **Modules**
@@ -181,8 +181,8 @@ A release is installed the same way, with two differences:
 
 If a deploy stops with "This schedulable class has jobs pending or in progress", delete
 BarnCRM's jobs in Setup, **Scheduled Jobs**, and deploy again. Then run Core's setup step above,
-and use the fix on Health Check's **Nightly Jobs Are Not Scheduled** finding (see
-[Health Check](health-check.md)) to schedule them again. `deploy-packages.sh` does this for you.
+and use the fix on Org Checkup's **Nightly Jobs Are Not Scheduled** finding (see
+[Org Checkup](health-check.md)) to schedule them again. `deploy-packages.sh` does this for you.
 
 ### Moving to AppExchange Later
 
@@ -202,10 +202,10 @@ BarnCRM administrator. BarnCRM gives people access through its roles and permiss
 the **Access** page of BarnCRM Settings, never through profiles.
 
 As a safety net, **Finish Setup** takes BarnCRM's custom permissions off every profile except
-System Administrator (an install cannot, because it runs as the install user). Health Check
+System Administrator (an install cannot, because it runs as the install user). Org Checkup
 reports any profile that holds one later, such as after a module installed for all users
 (**BarnCRM Permissions on Profiles**, with a **Remove From Profiles** fix; see
-[Health Check](health-check.md)). So if you have put a BarnCRM permission on another profile
+[Org Checkup](health-check.md)). So if you have put a BarnCRM permission on another profile
 yourself, Finish Setup or that fix removes it: give it through a BarnCRM role or a permission set
 instead.
 

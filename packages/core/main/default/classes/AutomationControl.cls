@@ -225,7 +225,7 @@ public with sharing class AutomationControl {
 	/**
 	 * Pauses everything for the given number of hours and schedules the job that records the
 	 * end. A job that cannot be scheduled (the org already has 100) does not stop the pause:
-	 * automation still resumes on time, the failure goes to the Error Log, and Health Check
+	 * automation still resumes on time, the failure goes to the Error Log, and Org Checkup
 	 * reports a pause with no automatic resume.
 	 */
 	@NamespaceAccessible
@@ -390,7 +390,7 @@ public with sharing class AutomationControl {
 	 * install, every upgrade, and twice in a row. Returns how many rows it created.
 	 *
 	 * Called by each package's post-install script (through `ensureDefaultsDuringInstall`), so
-	 * the Automation page lists every switch from the first install, and by the Health Check fix,
+	 * the Automation page lists every switch from the first install, and by the Org Checkup fix,
 	 * which enforces Manage BarnCRM Settings before it gets here.
 	 */
 	@NamespaceAccessible
@@ -412,7 +412,7 @@ public with sharing class AutomationControl {
 	/**
 	 * The same thing, called from a post-install script, where nothing may throw. An install
 	 * must not fail because a switch row could not be created: an automation with no row still
-	 * runs, and Health Check names the missing switches and restores them. So a failure is
+	 * runs, and Org Checkup names the missing switches and restores them. So a failure is
 	 * written to the Error Log and the caller is told nothing was created.
 	 *
 	 * @param context the calling script, so the Error Log entry names it
@@ -430,7 +430,7 @@ public with sharing class AutomationControl {
 
 	/**
 	 * The names of the shipped automations that have no switch row yet, without creating them,
-	 * so Health Check can say what restoring them would add.
+	 * so Org Checkup can say what restoring them would add.
 	 */
 	@NamespaceAccessible
 	public static List<String> missingDefaultNames() {

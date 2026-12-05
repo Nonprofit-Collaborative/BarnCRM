@@ -366,7 +366,7 @@ private class CoexistenceServiceTest {
 	@IsTest
 	static void theHealthCheckFixIsRefusedWithTheSameReason() {
 		System.runAs(TestUsers.admin()) {
-			// The Health Check button goes through applyJunctionMembership, which has to carry
+			// The Org Checkup button goes through applyJunctionMembership, which has to carry
 			// the reason back as this class's own exception for the panel to show it.
 			HouseholdTestDataFactory.settings(HouseholdTestDataFactory.MODE_CONTACT);
 			Account household = HouseholdTestDataFactory.newHousehold('The Garcia Family');

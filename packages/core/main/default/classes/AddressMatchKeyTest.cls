@@ -1,6 +1,6 @@
 /**
  * Address match keys: set on every save, filled for older addresses by the batch,
- * offered by Health Check until filled, and used by matching once filled.
+ * offered by Org Checkup until filled, and used by matching once filled.
  */
 @IsTest(
 	testFor='ApexClass:AddressMatchKeyHandler, ApexClass:AddressMatchKeyBatch, ApexClass:MatchSourceService, ApexClass:MatchSourceSelector'
@@ -44,7 +44,7 @@ private class AddressMatchKeyTest {
 			AddressMatchKeyBatch.unfilledForTest = true;
 			Assert.isNotNull(
 				new AddressMatchKeyHandler.FilledCheck().run(),
-				'Not filled yet: Health Check offers the fill'
+				'Not filled yet: Org Checkup offers the fill'
 			);
 			Assert.isFalse(SettingsState.flag('Match_Keys_Filled__c'), 'Not marked while one is left');
 

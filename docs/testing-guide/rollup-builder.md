@@ -463,17 +463,17 @@ The **Records to count** option in step 2 is named from your org's object and fi
 
 **Cleanup:** delete the BarnCRM rollup; keep the DLRS rollup and field for T-RB-34.
 
-## T-RB-34: Health Check Names a Field BarnCRM and DLRS Both Fill
+## T-RB-34: Org Checkup Names a Field BarnCRM and DLRS Both Fill
 
-**Purpose:** confirm Health Check reports a field both tools fill and stops once one is switched off.
+**Purpose:** confirm Org Checkup reports a field both tools fill and stops once one is switched off.
 **Prerequisites:** T-RB-33 setup (DLRS rollup **Test child count** active).
 
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | Build the BarnCRM rollup of T-RB-33 step 1 again and click **OK** to turn it on. | Saved and on. |
-| 2 | Open Health Check and run it. | A warning **BarnCRM and DLRS Fill the Same Field** names `Account.Test_child_count__c`, the BarnCRM rollup and **Test child count** (DLRS), with **Open the Rollup Builder**. |
+| 2 | Open Org Checkup and run it. | A warning **BarnCRM and DLRS Fill the Same Field** names `Account.Test_child_count__c`, the BarnCRM rollup and **Test child count** (DLRS), with **Open the Rollup Builder**. |
 | 3 | Click **Open the Rollup Builder**. | The **Rollup Builder** tab opens. |
-| 4 | In DLRS, deactivate **Test child count**. Run Health Check again. | The warning is gone. |
+| 4 | In DLRS, deactivate **Test child count**. Run Org Checkup again. | The warning is gone. |
 
 **Cleanup:** delete the BarnCRM rollup, the DLRS rollup (and its trigger, as DLRS describes) and the **Test child count** field.
 

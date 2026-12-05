@@ -34,7 +34,7 @@ everyone with a Programs permission set (the default), or only the people who ne
   service deliveries and never reads or writes those objects, so the two share no records and can
   sit in the same org without conflict. Choose one for each program, so nobody counts the same
   people twice. Where those objects are present, the **Integrations** page lists Nonprofit Cloud
-  Program Management as an alternative and Health Check notes it as information (see Health
+  Program Management as an alternative and Org Checkup notes it as information (see Health
   Check below).
 
 ## Installing
@@ -744,9 +744,9 @@ The retire checklist then reminds you to remove PMM's tabs and permission sets s
 entering records there, and to uninstall PMM when you no longer need it. BarnCRM never changes
 PMM.
 
-## Health Check
+## Org Checkup
 
-With Programs installed, [Health Check](health-check.md) asks two more questions, shown only to
+With Programs installed, [Org Checkup](health-check.md) asks two more questions, shown only to
 people who can manage BarnCRM Settings and not while Programs is turned off:
 
 | Finding | Severity | What it means | What to do |

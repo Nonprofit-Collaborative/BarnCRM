@@ -43,7 +43,7 @@ const STEP_TEXT = () => ({
  * name a field or a whole object, with a link to edit each, then a checklist for retiring the
  * field safely. BarnCRM never deletes the field; the last step links its Setup page. Open it
  * with WhereUsedModal.open({ objectName, objectLabel, fieldName, fieldLabel, size: 'medium' })
- * from any field list a BarnCRM Admin sees (Data Dictionary, Field Utilization, Record Inspector).
+ * from any field list a BarnCRM Admin sees (Data Dictionary, Field Usage, Record Inspector).
  */
 export default class WhereUsedModal extends LightningModal {
   helpReady = isHelpLoaded('Core');

@@ -181,7 +181,7 @@
     <categories>Giving, Segments</categories>
     <language>en_US</language>
     <protected>true</protected>
-    <shortDescription>Segments: button that opens the segment in Find</shortDescription>
-    <value>Edit in Find</value>
+    <shortDescription>Segments: button that opens the segment in Record Finder</shortDescription>
+    <value>Edit in Record Finder</value>
   </labels>
 </CustomLabels>

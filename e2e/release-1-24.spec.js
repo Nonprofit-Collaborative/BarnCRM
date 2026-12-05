@@ -46,7 +46,7 @@ for (const [tab, title] of [
   });
 }
 
-test('Health Check shows Run Remaining Checks exactly when checks were left', async ({
+test('Org Checkup shows Run Remaining Checks exactly when checks were left', async ({
   sf,
   org
 }, testInfo) => {
@@ -55,7 +55,7 @@ test('Health Check shows Run Remaining Checks exactly when checks were left', as
   const main = sf.main();
   const panel = main.locator(sf.names.tag('c-health-check-panel'));
   const notRun = main.locator('[data-id="health-check-empty"]');
-  // A stored run shows in the panel; with none, the empty state offers Run Health Check, which
+  // A stored run shows in the panel; with none, the empty state offers Run Org Checkup, which
   // this test does not press (a run stores its result).
   await expect(panel.or(notRun)).toBeVisible();
   if (await notRun.isVisible()) {

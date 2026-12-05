@@ -9,7 +9,7 @@
  *
  * The user's Id is the one Id a browser sends here: it is used only after the checks below (an
  * active user of type Standard without Modify All Data, View All Data or the System Administrator
- * profile, chosen by a full administrator holding BarnCRM Connector Admin and Manage Named
+ * profile, chosen by a full administrator holding BarnCRM Integration Builder Admin and Manage Named
  * Credentials or Customize Application), and BarnCRM Connections goes to no one else (F12).
  */
 public with sharing class ConnectorIntegrationUser {
@@ -255,7 +255,7 @@ public with sharing class ConnectorIntegrationUser {
 		};
 		if (existing == null) {
 			body.put('DeveloperName', SUBSCRIBER);
-			body.put('MasterLabel', 'BarnCRM Connector Start User');
+			body.put('MasterLabel', 'BarnCRM Integration Builder Start User');
 			send('POST', 'sobjects/PlatformEventSubscriberConfig/', JSON.serialize(body));
 		} else {
 			send('PATCH', 'sobjects/PlatformEventSubscriberConfig/' + existing, JSON.serialize(body));

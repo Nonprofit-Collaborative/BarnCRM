@@ -13,18 +13,18 @@ way you would any list.
 
 Three things to know first:
 
-- **A segment is a saved Find query.** Every saved Find query of people or organizations
-  is a segment, and every segment is a saved Find query. Editing its criteria, its columns
-  and who can see it all happens in Find, which you may already know. There is nothing else
+- **A segment is a saved Record Finder query.** Every saved Record Finder query of people or organizations
+  is a segment, and every segment is a saved Record Finder query. Editing its criteria, its columns
+  and who can see it all happens in Record Finder, which you may already know. There is nothing else
   to keep in step.
 - **Everyone sees only what they may.** A segment runs with the person's own access, so the
   same segment shows a fundraiser only the donors and fields they can see.
 - **There are no settings.** Nothing to switch on in BarnCRM Settings. The export row limit
-  is Find's own (**BarnCRM Settings**, Find section, **Export row limit**).
+  is Record Finder's own (**BarnCRM Settings**, Record Finder section, **Export row limit**).
 
 ## Who Can Use It
 
-Donor segments are Find queries, so they need the **BarnCRM Find and Export** permission set
+Donor segments are Record Finder queries, so they need the **BarnCRM Record Finder and Export** permission set
 (BarnCRM Admin includes it), plus Fundraising Staff Access, Fundraising Admin or Fundraising Read Only for the
 page itself. Without Find the page says so and shows nothing.
 
@@ -63,7 +63,7 @@ templates read the rollup fields **Giving This Year** and **Giving Last Year**.
    The **Tags** column carries the segment name, so you can tag everyone in one step.
 6. Next month, open the tab, choose the same segment and export again.
 
-To change who a segment finds, choose **Edit in Find**. Find opens the segment's query; change
+To change who a segment finds, choose **Edit in Record Finder**. Record Finder opens the segment's query; change
 the conditions and save it there under the same name.
 
 ## The Export Layouts
@@ -72,7 +72,7 @@ the conditions and save it there under the same name.
 |---|---|---|
 | Mailchimp | People | Email Address, First Name, Last Name, Tags |
 | Constant Contact | People | Email address, First name, Last name, Street address line 1, City, State/Province, Zip/Postal code, Country |
-| All Columns | People or organizations | The segment's own columns, as Find shows them |
+| All Columns | People or organizations | The segment's own columns, as Record Finder shows them |
 
 The two email layouts leave out anyone who cannot be emailed: no email address, **Email Opt
 Out** ticked, or marked deceased. An address that appears twice (two people in one household
@@ -82,12 +82,12 @@ address.
 
 An organization has no email field, so organization segments export with **All Columns**.
 
-The file is UTF-8 CSV, which both tools read, with the same rules as a Find export: a value
+The file is UTF-8 CSV, which both tools read, with the same rules as a Record Finder export: a value
 that starts like a spreadsheet formula is written as text.
 
 ## Sharing a Segment
 
-A new segment is yours alone. To share it with everyone who uses Find, open it in Find and
+A new segment is yours alone. To share it with everyone who uses Record Finder, open it in Record Finder and
 tick **Shared**. Shared segments of other people appear in your list after your own; you can
 count, list and export them but only their owner can change them.
 
@@ -98,7 +98,7 @@ count, list and export them but only their owner can change them.
   the segment.
 - **Saving a template under a name you already used** replaces that segment's criteria.
   Choose a new name to keep both. Only your own saved query of that name on Contact or Account
-  (a segment) is replaced; a Find saved query of the same name on another object (for example a
+  (a segment) is replaced; a Record Finder saved query of the same name on another object (for example a
   gift search) is left alone and the segment is saved beside it.
 - **Expecting a segment to be a snapshot.** A segment is criteria, not a stored list. It
   finds whoever matches today.

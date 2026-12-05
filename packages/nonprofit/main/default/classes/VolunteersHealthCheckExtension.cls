@@ -1,5 +1,5 @@
 /**
- * The Volunteers module's Health Check findings. Core finds this class by name
+ * The Volunteers module's Org Checkup findings. Core finds this class by name
  * (the module catalog's `Extensions__c`) and folds the findings into its one report, under
  * the key `volunteers_extension`.
  *

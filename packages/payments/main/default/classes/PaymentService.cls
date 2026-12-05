@@ -188,7 +188,7 @@ public with sharing class PaymentService {
 		return EncodingUtil.convertToHex(Crypto.generateDigest('SHA-256', Blob.valueOf(token)));
 	}
 
-	/** When the receiver last refused a post at its hourly cap, for Health Check; null when never. */
+	/** When the receiver last refused a post at its hourly cap, for Org Checkup; null when never. */
 	public static Datetime capHitAt() {
 		return SettingsState.moment(stateKey(CAP_HIT_AT));
 	}

@@ -9,8 +9,8 @@
  * (`fillBlankList`), so a blank list means no feature is on.
  *
  * Two kinds of feature:
- * - a tool (Data Manager, Duplicate Matching, Governance Hub), whose tabs `TabAccessService` gives
- *   once it is on (Org Optimizer and Health Check are a module: installing it turns them on).
+ * - a tool (Data Manager, Duplicate Manager, Governance Hub), whose tabs `TabAccessService` gives
+ *   once it is on (Org Optimizer and Org Checkup are a module: installing it turns them on).
  *   Governance Hub keeps a catalog row (`BarnCRM_Module__mdt`, folder `core`) for its access
  *   sets and seam classes; the row counts only while the feature is on (`catalogRowsOff`);
  * - a Core feature group, whose Automation Registry switches are turned on with it and whose

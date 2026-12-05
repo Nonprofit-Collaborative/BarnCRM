@@ -26,7 +26,7 @@ public without sharing class ErrorDigestWriter {
 		);
 	}
 
-	/** The state key of the last run, which Org Optimizer's Health Check reads. */
+	/** The state key of the last run, which Org Optimizer's Org Checkup reads. */
 	@NamespaceAccessible
 	public static final String LAST_RUN = 'Error_Digest_Last_Run__c';
 	public static final String LAST_SUMMARY = 'Error_Digest_Last_Run_Summary__c';

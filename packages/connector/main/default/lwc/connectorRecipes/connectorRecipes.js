@@ -6,7 +6,7 @@ import { statusVariant, runAsKey, triggerKindKey } from 'c/connectorRecipeRules'
 import { say as text } from 'c/connectorRecipeText';
 
 /**
- * The Recipes tab of Super Connector: the
+ * The Recipes tab of Integration Builder: the
  * recipes with their trigger, status, Run As and version, New Recipe, the editor for the one
  * opened, Recipe Access (the permission sets BarnCRM Automation recipes run with) and Recipe
  * Clock (c/connectorRecipeClock: the lanes, Pause All Recipes and the integration user). Viewers

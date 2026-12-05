@@ -7,7 +7,7 @@
  * development org. Source copied into an org by hand runs none of them. So each post-install
  * class implements `ModuleSetup` and, at the end of its steps, adds its package's key to
  * `Modules_Setup_Run__c` (`markRan`). A package that is here, ships such a class and is not
- * listed is reported by Health Check and flagged on the Modules page, and Finish Setup runs that
+ * listed is reported by Org Checkup and flagged on the Modules page, and Finish Setup runs that
  * class's steps, which are the install's own and safe to run twice.
  *
  * Found by convention, as `ModuleAccessSyncs` finds a module's sync, so Core names no module
@@ -42,7 +42,7 @@ public with sharing class ModuleSetups {
 	@NamespaceAccessible
 	public static final String CORE = 'Core';
 
-	/** The Health Check fix key of Finish Setup. */
+	/** The Org Checkup fix key of Finish Setup. */
 	public static final String FIX_KEY = 'finishModuleSetup';
 
 	private static final String MARKER_KEY = 'Modules_Setup_Run__c';
@@ -58,7 +58,7 @@ public with sharing class ModuleSetups {
 	private static Boolean noneForTest = false;
 
 	/**
-	 * Health Check asks only when a test does: Core's own post-install class is always here and
+	 * Org Checkup asks only when a test does: Core's own post-install class is always here and
 	 * a test org has run no setup, so every other test's report would carry the finding.
 	 */
 	@TestVisible
@@ -153,7 +153,7 @@ public with sharing class ModuleSetups {
 		return found;
 	}
 
-	/** The names shown of those packages: what the Health Check finding and its fix name. */
+	/** The names shown of those packages: what the Org Checkup finding and its fix name. */
 	public static List<String> pendingLabels() {
 		List<String> labels = new List<String>();
 		for (ModuleDetectionService.ModuleInfo info : pending()) {
@@ -213,7 +213,7 @@ public with sharing class ModuleSetups {
 		return done;
 	}
 
-	/** Finish Setup from Health Check: the packages named as the finding shows them. */
+	/** Finish Setup from Org Checkup: the packages named as the finding shows them. */
 	public static List<String> finishByLabel(List<String> labels) {
 		List<String> keys = new List<String>();
 		for (ModuleDetectionService.ModuleInfo info : pending()) {
@@ -246,7 +246,7 @@ public with sharing class ModuleSetups {
 	}
 
 	/**
-	 * The Health Check finding: packages here whose setup never ran, with Finish Setup as its
+	 * The Org Checkup finding: packages here whose setup never ran, with Finish Setup as its
 	 * fix. Asked only for a viewer who may manage settings, who alone can press it.
 	 */
 	@NamespaceAccessible

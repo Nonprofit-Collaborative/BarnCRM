@@ -3,7 +3,7 @@
  * the BarnCRM Tab permission sets to people given a role or an add-on outside BarnCRM's Access
  * page, and takes them from people who lost it. Hourly since 2026-10-29 (owner decision), so
  * people given a role in Setup get their tabs within an hour; Salesforce has no trigger on
- * permission set assignments, so a schedule is the only way. Health Check lists it among the
+ * permission set assignments, so a schedule is the only way. Org Checkup lists it among the
  * scheduled jobs and its Schedule all nightly jobs fix starts it (`NightlyJobs`). It
  * also asks each installed module's access sync to give its sets to people given a role since.
  *

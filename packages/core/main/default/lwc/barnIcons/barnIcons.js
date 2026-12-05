@@ -115,7 +115,7 @@ const ICONS = Object.freeze({
   Archive_And_Backup: 'custom:custom13',
   Data_Hygiene: 'custom:custom94',
   Migration_Assistant: 'custom:custom98',
-  // BarnCRM Connector
+  // BarnCRM Integration Builder
   Super_Connector: 'custom:custom76',
   // Sample Data
   Sample_Data: 'custom:custom6',

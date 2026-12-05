@@ -126,7 +126,7 @@ For every script on this page:
 ## T-GRD-08: Donor Segments
 
 **Purpose:** Confirm a starter template saves a segment that counts, lists and exports for Mailchimp, Constant Contact and All Columns, leaving out who cannot be emailed. Setup detail: [Donor segments](../admin-guide/donor-segments.md).
-**Prerequisites:** admin (holds BarnCRM Find and Export through BarnCRM Admin). T-GRD-01 done. Sample data loaded. A spreadsheet app to open CSV files.
+**Prerequisites:** admin (holds BarnCRM Record Finder and Export through BarnCRM Admin). T-GRD-01 done. Sample data loaded. A spreadsheet app to open CSV files.
 
 | Step | Action | Expected result |
 |---|---|---|
@@ -138,10 +138,10 @@ For every script on this page:
 | 6 | Choose **Constant Contact** and export. | Header row starts Email address, First name, Last name, Street address line 1, City. |
 | 7 | Choose **All Columns** and export. | The segment's own columns; the opted-out person is in it. |
 | 8 | Save **Major Gift Prospects** for **Organizations**. Open the **Export Layout** choice. | Only **All Columns** is offered, with a note that the email layouts are for people. |
-| 9 | Choose **Lapsed Donors (People)** and select **Edit in Find**. | Find opens with the segment's query loaded. |
-| 10 | As staff without **BarnCRM Find and Export**, open **Donor Segments**. | The page says the BarnCRM Find and Export permission set is needed and shows no segments. |
+| 9 | Choose **Lapsed Donors (People)** and select **Edit in Record Finder**. | Record Finder opens with the segment's query loaded. |
+| 10 | As staff without **BarnCRM Record Finder and Export**, open **Donor Segments**. | The page says the BarnCRM Record Finder and Export permission set is needed and shows no segments. |
 
-**Cleanup:** Untick **Email Opt Out** on the person from step 4. In Find, delete the two saved queries.
+**Cleanup:** Untick **Email Opt Out** on the person from step 4. In Record Finder, delete the two saved queries.
 
 ## T-GRD-09: Fundraising Home and Report Charts
 

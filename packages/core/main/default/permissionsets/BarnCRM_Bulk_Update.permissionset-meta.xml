@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
   <hasActivationRequired>false</hasActivationRequired>
-  <label>BarnCRM Bulk Update</label>
+  <label>BarnCRM Bulk Editor</label>
   <description>
-    Bulk update: set, clear or copy fields on the records a Find query returns, and undo.
-    Includes BarnCRM Find and Export's grants, so it needs no pair. Grants read on data jobs and
+    Bulk update: set, clear or copy fields on the records a Record Finder query returns, and undo.
+    Includes BarnCRM Record Finder and Export's grants, so it needs no pair. Grants read on data jobs and
     their journal, and no record access.
   </description>
   <classAccesses>

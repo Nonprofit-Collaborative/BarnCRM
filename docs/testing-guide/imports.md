@@ -166,7 +166,7 @@ Cy,Dupe,cy.dupe@example.org,Active
 ## T-IMP-09: Matching Through Match Sources
 
 **Purpose:** confirm a person known only by a related address record is matched when first and last names agree, and not matched when either differs (a relative at the same address is never loaded into the person).
-**Prerequisites:** admin; the shipped match source **Address (person)** active (**Duplicate Matching** tab, **Matching Logic**, see [Matching Logic](../admin-guide/duplicates.md#matching-logic)). Setup data: create a contact **Mara Stone** with no email and no mailing address, then on the **Addresses** tab create an address with **Person** Mara Stone, **Street** `77 Match Lane`, **City** Springfield, **Postal Code** `62702`.
+**Prerequisites:** admin; the shipped match source **Address (person)** active (**Duplicate Manager** tab, **Matching Logic**, see [Matching Logic](../admin-guide/duplicates.md#matching-logic)). Setup data: create a contact **Mara Stone** with no email and no mailing address, then on the **Addresses** tab create an address with **Person** Mara Stone, **Street** `77 Match Lane`, **City** Springfield, **Postal Code** `62702`.
 
 Save `import-match.csv`:
 
@@ -219,15 +219,15 @@ Jana,Stone,jana.stone@example.org,77 Match Lane,Springfield,IL,62702
 |---|---|---|
 | 1 | Log in as staff. Open the App Launcher and search for "Import" and "Data Manager". | Neither BarnCRM tab is found. |
 | 2 | Log in as read-only and repeat. | Neither tab is found. |
-| 3 | As admin, on **BarnCRM Settings**, **Access**, give staff the **BarnCRM Find and Export** extra permission. Log in as staff and open **Data Manager**. | The tab opens. There is no **Import a File** card and no **Import Templates** list. |
+| 3 | As admin, on **BarnCRM Settings**, **Access**, give staff the **BarnCRM Record Finder and Export** extra permission. Log in as staff and open **Data Manager**. | The tab opens. There is no **Import a File** card and no **Import Templates** list. |
 | 4 | Still as staff, search the App Launcher for "Import". | No **Super Importer** tab. |
 
-**Cleanup:** as admin, remove **BarnCRM Find and Export** from staff on the **Access** page.
+**Cleanup:** as admin, remove **BarnCRM Record Finder and Export** from staff on the **Access** page.
 
 ## T-IMP-12: What Are You Importing?
 
 **Purpose:** confirm each card on the first step opens what it should, the Gifts and Delete cards show only where they apply, and the line under a template says what it creates.
-**Prerequisites:** admin (see [Test users](before-you-test.md#test-users)); a Core-only org for step 2 and an org with Fundraising installed for step 3; for step 5, a second admin without **Bulk Delete Records** and one with it (see [Super Transformer and Bulk Delete](bulk-update-and-delete.md)).
+**Prerequisites:** admin (see [Test users](before-you-test.md#test-users)); a Core-only org for step 2 and an org with Fundraising installed for step 3; for step 5, a second admin without **Bulk Delete Records** and one with it (see [Bulk Editor and Bulk Delete](bulk-update-and-delete.md)).
 
 | Step | Action | Expected result |
 |---|---|---|
@@ -400,7 +400,7 @@ Dot,Zzshirt,dot.zzshirt@example.org,M,2026-10-04
 ## T-IMP-19: Delete Import Rows, and Undo After the Rows Are Deleted
 
 **Purpose:** confirm the Delete Import Rows choice decides when the nightly cleanup deletes an import's rows, and that undo still works once they are gone.
-**Prerequisites:** admin; `import-test-1.csv`; Health Check shows the nightly run scheduled (or run its **Schedule All Nightly Jobs** fix). Step 4 is checked the morning after, once Record Cleanup has run (twenty past one).
+**Prerequisites:** admin; `import-test-1.csv`; Org Checkup shows the nightly run scheduled (or run its **Schedule All Nightly Jobs** fix). Step 4 is checked the morning after, once Record Cleanup has run (twenty past one).
 
 | Step | Action | Expected result |
 |---|---|---|
@@ -505,7 +505,7 @@ ana.rowe@example.org,Rivergate Library,Volunteer,true,2026-03-01
 | 3 | Drag the handle at the left of **Find and replace** below **Capitalize each word** with the mouse, then press Escape halfway through a second drag. | The first drag swaps them back; a blue line shows where the change lands. The cancelled drag changes nothing. |
 | 4 | Tab to a change's handle, press Space, press the down arrow, press Space. | A screen reader hears "Picked up", the new position, then "Moved". The change moves down one place. |
 | 5 | On a phone (or the browser's device view), press and hold a change's handle, then drag it. A quick swipe on the handle instead scrolls the page. | The change moves after the hold; the swipe only scrolls. |
-| 6 | Open **Super Transformer**, choose a text field and **Change With Steps**, add two steps and repeat step 2. | The steps move the same way. |
+| 6 | Open **Bulk Editor**, choose a text field and **Change With Steps**, add two steps and repeat step 2. | The steps move the same way. |
 
 **Cleanup:** leave the page without importing.
 
@@ -558,7 +558,7 @@ ana.rowe@example.org,Rivergate Library,Volunteer,true,2026-03-01
 
 ## T-IMP-27: Use a Saved Map and Save as Map on Check Columns
 
-**Purpose:** Confirm Super Importer fills columns from a saved map and saves its columns as a map, keeping the rest of the step as it is. Setup detail: [Importing](../admin-guide/importing.md), [The Mapper and Saved Maps](../admin-guide/mapper.md).
+**Purpose:** Confirm Super Importer fills columns from a saved map and saves its columns as a map, keeping the rest of the step as it is. Setup detail: [Importing](../admin-guide/importing.md), [The Field Mapper and Saved Maps](../admin-guide/mapper.md).
 **Prerequisites:** admin; `import-test-1.csv`; a one-object template that loads **Contact**.
 
 | Step | Action | Expected result |

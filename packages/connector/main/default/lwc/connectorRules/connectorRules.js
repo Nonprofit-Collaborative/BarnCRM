@@ -1,5 +1,5 @@
 /**
- * BarnCRM Connector's connection rules for the browser. Framework
+ * BarnCRM Integration Builder's connection rules for the browser. Framework
  * free, so it runs in Jest. The server checks every
  * rule again (ConnectorConnections); these only spare a round trip and turn answers into help
  * keys. No function here takes or keeps a key.

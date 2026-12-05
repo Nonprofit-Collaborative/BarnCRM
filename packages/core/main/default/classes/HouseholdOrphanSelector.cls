@@ -1,5 +1,5 @@
 /**
- * The reads behind Health Check's orphan findings: people who are in no household, and
+ * The reads behind Org Checkup's orphan findings: people who are in no household, and
  * households nobody is in. Detection only; nothing here
  * writes, and cleaning up is done elsewhere.
  *
@@ -29,7 +29,7 @@ public with sharing class HouseholdOrphanSelector {
 	/**
 	 * Every person an Erasure record names, read once per transaction. System mode, because
 	 * the ids only leave people out of a count the user is shown in user mode, and the person
-	 * running Health Check need not be able to read the erasure audit.
+	 * running Org Checkup need not be able to read the erasure audit.
 	 */
 	private static Set<Id> erasedPeople() {
 		if (erased == null) {
@@ -50,7 +50,7 @@ public with sharing class HouseholdOrphanSelector {
 
 	/**
 	 * Junction mode: the people in no household, contacts and person accounts together, as
-	 * Health Check and Data Quality both count them. Stops at `cap`: the person
+	 * Org Checkup and Data Quality both count them. Stops at `cap`: the person
 	 * accounts are not counted once the contacts alone reach it.
 	 */
 	@NamespaceAccessible

@@ -277,7 +277,7 @@ private class FindControllerTest {
 				System.Assert.areEqual(
 					NamespaceUtil.qualify('Bulk_Update'),
 					page.superTransformerTab,
-					'Change Records opens the Super Transformer tab'
+					'Change Records opens the Bulk Editor tab'
 				);
 				System.Assert.areEqual(
 					NamespaceUtil.stateKey('start'),

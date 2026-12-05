@@ -353,7 +353,7 @@ describe('c-health-check-panel', () => {
     expect(applyFix).not.toHaveBeenCalled();
   });
 
-  it('opens no confirm box for a finding with nothing to show, and runs Health Check again', async () => {
+  it('opens no confirm box for a finding with nothing to show, and runs Org Checkup again', async () => {
     getReport.mockResolvedValue(
       agentforceReport({
         findings: [
@@ -586,12 +586,12 @@ describe('c-health-check-panel', () => {
   });
 
   it('shows the message when the report cannot be read', async () => {
-    getReport.mockRejectedValue({ body: { message: 'Health Check could not read your org.' } });
+    getReport.mockRejectedValue({ body: { message: 'Org Checkup could not read your org.' } });
     const element = createPanel();
     await flush();
 
     const error = element.shadowRoot.querySelector('[data-id="error"]');
-    expect(error.message).toBe('Health Check could not read your org.');
+    expect(error.message).toBe('Org Checkup could not read your org.');
   });
 
   describe('Run Remaining Checks', () => {
@@ -674,7 +674,7 @@ describe('c-health-check-panel', () => {
     it('keeps the report and shows the message when the remaining run fails', async () => {
       getReport.mockResolvedValue(stoppedEarly());
       runRemaining.mockRejectedValue({
-        body: { message: 'Health Check could not read your org.' }
+        body: { message: 'Org Checkup could not read your org.' }
       });
       const element = createPanel();
       await flush();
@@ -683,7 +683,7 @@ describe('c-health-check-panel', () => {
       await flush();
 
       expect(element.shadowRoot.querySelector('[data-id="error"]').message).toBe(
-        'Health Check could not read your org.'
+        'Org Checkup could not read your org.'
       );
       expect(element.shadowRoot.querySelectorAll('[data-id="finding"]').length).toBe(7);
       expect(element.shadowRoot.querySelector('[data-id="run-remaining"]')).not.toBeNull();
@@ -720,13 +720,13 @@ describe('c-health-check-panel', () => {
       expect(element.shadowRoot.querySelector('[data-id="rerun"]').label).toBe(
         'c.Core_HealthCheck_RerunButton'
       );
-      // The same badge as the Health Check tile in Org Optimizer.
+      // The same badge as the Org Checkup tile in Org Optimizer.
       const badge = element.shadowRoot.querySelector('[data-id="last-run-badge"]');
       expect(badge.label).toBe('c.Core_OrgOptimizer_BadgeErrors');
       expect(badge.status).toBe('error');
     });
 
-    it('says when Health Check has never run', async () => {
+    it('says when Org Checkup has never run', async () => {
       getLastRun.mockResolvedValue({ ranAt: null, result: null });
       const element = createHomePanel();
       await flush();
@@ -760,12 +760,12 @@ describe('c-health-check-panel', () => {
     });
 
     it('shows the message when the last result cannot be read', async () => {
-      getLastRun.mockRejectedValue({ body: { message: 'Health Check could not read your org.' } });
+      getLastRun.mockRejectedValue({ body: { message: 'Org Checkup could not read your org.' } });
       const element = createHomePanel();
       await flush();
 
       expect(element.shadowRoot.querySelector('[data-id="error"]').message).toBe(
-        'Health Check could not read your org.'
+        'Org Checkup could not read your org.'
       );
       expect(getReport).not.toHaveBeenCalled();
     });

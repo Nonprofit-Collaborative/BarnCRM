@@ -3,7 +3,7 @@
 ## Purpose
 
 The administrator's tools beyond Core, in one optional package for both editions: Org
-Optimizer (Data Quality, Field Utilization, Picklist Usage,
+Optimizer (Data Quality, Field Usage, Picklist Usage,
 the Data Dictionary, the AI Readiness export, Storage, Unused Setup and Access Explorer),
 Advanced Reporting, Address Verification and the Migration Assistant. Install it from Module
 Manager. Without it, Core runs as before and its pages that link here hide the link.
@@ -17,37 +17,37 @@ Finish Setup runs by name) and its own permission sets. The package's post-insta
 
 - BarnCRM Core
 
-No other module. A module's own Health Check checks and fixes stay in that module, behind
+No other module. A module's own Org Checkup checks and fixes stay in that module, behind
 Core's `HealthCheckExtension` and `HealthCheckFixExtension` seams. Module objects that Advanced
 Reporting reads are read by name at run time, and a module's Migration Kit ships in that module
 and is found as a `Migration_Kit__mdt` row, so any mix of modules works.
 
 ## Org Optimizer
 
-- Objects: `Field_Utilization_Snapshot__c` (the saved field use counts, cleared after Field
+- Objects: `Field_Utilization_Snapshot__c` (the saved field usage counts, cleared after Field
   Utilization Retention Days by `FieldUtilizationCleanup`, a `RecordCleanupExtension`) and
   `Archived_Record__b` (the archive big object). Its settings are fields of Core's BarnCRM
   Settings.
 - Apex: `OrgOptimizerObjectChecks`, the page controllers (`OrgOptimizerPageController`, which
-  reads Core's Error Log tile and last Health Check run for the Overview badges,
+  reads Core's Error Log tile and last Org Checkup run for the Overview badges,
   `DataHygieneController`, `FieldUtilizationController`, `DataDictionaryController`,
   `OrgOptimizerSetupController`, `OrgOptimizerStorageController`, `AccessExplorerController`)
   and their services (among them `PicklistUsageService` and `AutomationInventoryService`), and
   `OrgOptimizerPostInstall`.
-- LWC: `orgOptimizer` (the page) and the section components. Its Health Check tile and list
+- LWC: `orgOptimizer` (the page) and the section components. Its Org Checkup tile and list
   item open Core's `Org_Checkup` tab.
 - Custom metadata: the Org Optimizer section's Setting Definitions (thresholds, retention, the
   Error Log link).
 - Permission sets: `Org_Optimizer_Admin` (BarnCRM Admin holders: every section) and
-  `Org_Optimizer` (Staff, Read Only, Find and Export, Bulk Update and Bulk Delete holders:
-  the Health Check badge, and Data Quality for Find and Export Records holders).
+  `Org_Optimizer` (Staff, Read Only, Record Finder and Export, Bulk Editor and Bulk Delete holders:
+  the Org Checkup badge, and Data Quality for Record Finder and Export Records holders).
 - Tab: `Data_Hygiene` (label Org Optimizer). Labels: the files only this package reads.
 
 ### Archive and Backup
 
 Backup Sets (on demand and scheduled), Archive Rules (to Files, the big object or off
 platform) and Archived Records with restore, on the `Archive_And_Backup` tab, opened from Data
-Manager's tiles. Bulk delete, Archive by Query and Find stay in Core; this package calls them.
+Manager's tiles. Bulk delete, Archive by Query and Record Finder stay in Core; this package calls them.
 
 - Apex: `BackupSetService`, `BackupSetSchedule`, `BackupSetController`, `ArchiveRuleService`,
   `ArchiveRules`, `BigObjectArchiveJob`, `ArchiveRestoreJob`, `ArchiveBackupGate`, `ArchiveViewerService`, `ArchiveController`,
@@ -63,15 +63,15 @@ Manager's tiles. Bulk delete, Archive by Query and Find stay in Core; this packa
 ### Advanced Duplicates
 
 Similar-name pairing in the duplicate scan, Auto-Merge of exact matches and Merge Records (any
-BarnCRM object), on the `Advanced_Duplicates` tab, opened from Duplicate Matching's More
-Duplicate Tools. Duplicate Matching, its review list, the merge rules and the person and
+BarnCRM object), on the `Advanced_Duplicates` tab, opened from Duplicate Manager's More
+Duplicate Tools. Duplicate Manager, its review list, the merge rules and the person and
 household merges stay in Core.
 
 - Apex: `FuzzyPairing` (a `DuplicatePairSource`), `AutoMergeService`, `AutoMergeJob`,
   `AutoMergeController`, `GenericMergeService`, `GenericMergeController`.
 - LWC: `advancedDuplicates` (the tab), `autoMergePanel`, `genericMerge`.
 - Setting Definitions: Fuzzy Name Match, Exact Match For Auto-Merge, Turn On Merge Records
-  (section Duplicate Matching).
+  (section Duplicate Manager).
 
 ## Advanced Reporting
 
@@ -106,7 +106,7 @@ and use: [Admin Guide, Address Verification](../../docs/admin-guide/address-veri
   Addresses.
 - `AddressVerificationController` and `c/addressVerificationSetup`: the Address Verification
   Setup tab.
-- Health Check extension, nightly step provider, access sync and post-install.
+- Org Checkup extension, nightly step provider, access sync and post-install.
 - External Credential `Barn_Smarty` (principal `Barn_Smarty_Key`, parameters `AuthId`,
   `AuthToken`), shipped with no value, and the Named Credential of the same name. Apex merges the
   keys into a header and never reads them.
@@ -138,12 +138,12 @@ BarnCRM households in place. In beta.
 
 ## Stays in Core
 
-Health Check, whole: its seams (`HealthCheckService`, `HealthCheckExtension(s)`,
+Org Checkup, whole: its seams (`HealthCheckService`, `HealthCheckExtension(s)`,
 `HealthCheckFixExtension`, `HealthCheckFixes`, `HealthCheckSkew`), so module checks compile
 against Core alone, the runner, Core's checks, `HealthCheckController`, `HealthCheckLastRun`,
 `healthCheckPanel` and its `Org_Checkup` tab; `BarnInstallCheck.runHealthCheck`;
 `OrgLimitReader` (the admin digest reads limits too); Field History; the Error Log tile; the
-Home page's Health Check tile (`hubHealthCheck`) and the badge it shares with this package's
+Home page's Org Checkup tile (`hubHealthCheck`) and the badge it shares with this package's
 page (`healthCheckBadge`); and the Help catalog entries and labels that Core and other modules also
 use. For migration: `MigrationKitExtension` and `MigrationCheck` (the seam a module's kit
 implements), `Migration_Kit__mdt`, `NpspHouseholdSource` (NPSP detection and the Household

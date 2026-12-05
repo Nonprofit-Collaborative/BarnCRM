@@ -1,5 +1,5 @@
 /**
- * The reads behind Health Check's "no person" findings: relationships and affiliations whose
+ * The reads behind Org Checkup's "no person" findings: relationships and affiliations whose
  * person lookup is blank because the person was deleted. The person lookups are
  * set to blank when a person is deleted, so the other side's relationship or the affiliation is
  * left naming nobody. A merge repoints these rows and never leaves them blank.

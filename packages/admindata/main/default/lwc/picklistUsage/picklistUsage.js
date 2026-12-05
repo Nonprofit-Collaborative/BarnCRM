@@ -44,7 +44,7 @@ const COLUMNS = [
 ];
 
 /**
- * Picklist Value Usage, a part of the Field Use section: for every single-select picklist field of the chosen kind of record, how
+ * Picklist Value Usage, a part of the Field Usage section: for every single-select picklist field of the chosen kind of record, how
  * many records hold each value and the newest Last Modified Date among them. On demand: nothing
  * is read until the button is pressed, then a chunk of fields at a time. On a large kind of
  * record the server leaves some fields' dates pending, and they are read afterwards a chunk of

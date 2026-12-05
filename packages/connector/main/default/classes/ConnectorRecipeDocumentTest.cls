@@ -1,5 +1,5 @@
 /**
- * Dana builds recipes on Super Connector, and BarnCRM refuses a recipe that could smuggle a
+ * Dana builds recipes on Integration Builder, and BarnCRM refuses a recipe that could smuggle a
  * merge field into a request or reach past its connection.
  */
 @IsTest(testFor='ApexClass:ConnectorRecipeDocument')
@@ -169,7 +169,7 @@ private class ConnectorRecipeDocumentTest {
 					BarnHelp.text('Connector', 'Connector_Recipe_ErrorStepKind', new List<Object>{ 'w' })
 				},
 				problems(ConnectorRecipeTestData.document('[{"id":"w","kind":"repeat"}]')),
-				'A kind of step BarnCRM Connector does not have is refused.'
+				'A kind of step BarnCRM Integration Builder does not have is refused.'
 			);
 		}
 	}

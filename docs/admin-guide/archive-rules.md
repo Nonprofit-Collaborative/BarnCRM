@@ -4,7 +4,7 @@
 
 ## 1. What It Does
 
-An **archive rule** is a saved [Find](find.md) query that moves the records it finds out of
+An **archive rule** is a saved [Record Finder](find.md) query that moves the records it finds out of
 their object, now or on a schedule. For example: "every closed lost opportunity whose Close
 Date is more than 1825 days ago goes to the big object, every Sunday night".
 
@@ -19,8 +19,8 @@ Each rule sends its records to one **destination**:
   Big object rows do not use your data storage.
 - **Off Platform:** your own storage outside Salesforce. The records are saved to a file in your
   Files as with **Files (CSV)**, the file is sent to your backup destination, and records are
-  deleted only once every part of the file was accepted. It needs BarnCRM Connector with a
-  connection set as the **Backup Destination** ([BarnCRM Connector, Backup Destination](connector.md#backup-destination)); until then it
+  deleted only once every part of the file was accepted. It needs BarnCRM Integration Builder with a
+  connection set as the **Backup Destination** ([BarnCRM Integration Builder, Backup Destination](connector.md#backup-destination)); until then it
   shows as not set up and a rule cannot use it. As with **Files (CSV)**, the file holds only the
   records the query finds, so their related records are kept only in the Recycle Bin, for 15
   days.
@@ -69,7 +69,7 @@ Archive Rules comes with the optional **BarnCRM Admin and Data Management** pack
 
 - **BarnCRM Admin**, or the **Archive Admin** permission set for someone who is not a
   BarnCRM Admin;
-- **BarnCRM Bulk Delete** (Find and Export Records, to save the query, and Bulk Delete Records,
+- **BarnCRM Bulk Delete** (Record Finder and Export Records, to save the query, and Bulk Delete Records,
   because a rule deletes records).
 
 The **Big Object** destination also needs the Archived Record object, which only **BarnCRM
@@ -93,7 +93,7 @@ permissions back); the rule runs on its next due day.
 
 Maria wants closed lost opportunities older than five years out of the way every week.
 
-1. Open **Find**, choose **Opportunity**, and add two conditions: **Stage** equals **Closed
+1. Open **Record Finder**, choose **Opportunity**, and add two conditions: **Stage** equals **Closed
    Lost**, and **Close Date** **is more than N days ago** with `1825`. Press **Save** and name
    it `Old closed lost`.
 2. Open **Data Manager** and select **Archive Rules**. The **Archive and Backup** tab opens on
@@ -133,7 +133,7 @@ Maria wants closed lost opportunities older than five years out of the way every
   and keep its schedule.
 - **Remove** takes the rule off the saved query. The query, files of past runs and archived
   records are kept.
-- A rule is a saved query: rename, share or delete it in Find. Only its owner can edit or remove
+- A rule is a saved query: rename, share or delete it in Record Finder. Only its owner can edit or remove
   the rule; someone it is shared with can preview and run it.
 - Each big object run is a data job with Operation **Archive**. **Recent Runs** shows how many
   records each run moved and left out, and its log names each one left out and says why. A Files run

@@ -1,10 +1,10 @@
-# BarnCRM Connector
+# BarnCRM Integration Builder
 
 ## What It Does
 
-The optional **BarnCRM Connector** module (Beta) connects BarnCRM to the other apps your
+The optional **BarnCRM Integration Builder** module (Beta) connects BarnCRM to the other apps your
 organization uses, without Flow Builder, Apex or a paid integration service. It has four parts,
-each a tab of **Super Connector**:
+each a tab of **Integration Builder**:
 
 - **Recipes**: "when this happens, then do these steps" automations that find, create and update
   BarnCRM records through saved maps, call other apps, and load rows through Super Importer on a
@@ -26,14 +26,14 @@ when you want it, and nothing of it is kept afterwards except the connection and
 - Offered in both editions (see [Editions](editions.md)). It needs BarnCRM Core only.
 - The app you connect must offer an HTTPS API and a key, token, user name and password, or a
   secret webhook address. Create the key in that app first.
-- To save a key you need **BarnCRM Connector Admin** and either **Customize Application** or
+- To save a key you need **BarnCRM Integration Builder Admin** and either **Customize Application** or
   **Manage Named Credentials** (a Salesforce system administrator has both).
 
 ## Setting It Up
 
 1. Install the module from **BarnCRM Settings**, **Modules** (see [Module Manager](module-manager.md)).
-   Holders of BarnCRM Admin get **BarnCRM Connector Admin**.
-2. Open **BarnCRM Admin Console** and its **Super Connector** tab.
+   Holders of BarnCRM Admin get **BarnCRM Integration Builder Admin**.
+2. Open **BarnCRM Admin Console** and its **Integration Builder** tab.
 3. Select **New Connection** and fill it in (see [Creating a Connection](#creating-a-connection)).
 4. Turn on callouts for it in Setup, once (see [The One Setup Step](#the-one-setup-step)), then
    select **Check Again**.
@@ -82,7 +82,7 @@ them on. Until you do, the connection shows **Callouts Off** and these steps:
 1. In **Setup**, search for **Named Credentials**.
 2. Select the connection's name, then **Edit**.
 3. Tick **Enabled for Callouts** and **Save**.
-4. Back on **Super Connector**, select **Check Again**.
+4. Back on **Integration Builder**, select **Check Again**.
 
 If the connection shows **Access Missing**, BarnCRM could not add it to the **BarnCRM
 Connections** permission set: in **Setup**, **Permission Sets**, **BarnCRM Connections**,
@@ -98,7 +98,7 @@ select **Check Again**.
   belongs to, it is shown (**Connected as ...**): check it is your organization's account. A
   Secret URL usually answers a GET with 400 or 405, which still shows the address is reachable.
 - **Replace Key** writes a new key over the old one. Each replacement is recorded in the Admin
-  Journal (who and when, never the key), and Health Check lists keys replaced in the last 7 days,
+  Journal (who and when, never the key), and Org Checkup lists keys replaced in the last 7 days,
   so a key swapped to another account is noticed. For a Secret URL, the new address must keep the
   same host.
 - **Disconnect** removes the key and keeps the connection, to be given a new key later. A
@@ -109,8 +109,8 @@ select **Check Again**.
 ## Recipes
 
 A recipe is one **When** and a list of **Then** steps. You build it on the **Recipes** tab, test
-it on sample data, then publish it. Only holders of **BarnCRM Connector Admin** can create,
-change, test, publish, run or delete a recipe; holders of **BarnCRM Connector Viewer** can see
+it on sample data, then publish it. Only holders of **BarnCRM Integration Builder Admin** can create,
+change, test, publish, run or delete a recipe; holders of **BarnCRM Integration Builder Viewer** can see
 recipes and their runs.
 
 ### Before Your First Recipe: Recipe Access
@@ -120,20 +120,20 @@ user, which belongs to no person and cannot be deactivated. **Recipe Access** (o
 tab) chooses the permission sets that user holds, and so what every BarnCRM Automation recipe may
 read and write:
 
-1. On **Super Connector**, open **Recipes**, then **Recipe Access**.
+1. On **Integration Builder**, open **Recipes**, then **Recipe Access**.
 2. Tick the permission sets recipes may use. **BarnCRM Admin** and each installed module's admin
    set are ticked to start. Untick any you do not want recipes to have.
 3. Select **Save Access**. BarnCRM assigns the ticked sets and the **BarnCRM Connections** set
    (so recipes can use your connections) and removes the sets you unticked.
 
-Until Recipe Access is saved, Health Check warns while an Active recipe runs as BarnCRM
-Automation. BarnCRM Connector Admin, BarnCRM Connector Viewer and the setup-only admin app sets
+Until Recipe Access is saved, Org Checkup warns while an Active recipe runs as BarnCRM
+Automation. BarnCRM Integration Builder Admin, BarnCRM Integration Builder Viewer and the setup-only admin app sets
 are never offered, nor is any permission set that grants Modify All Data, View All Data, Manage
 Users, Assign Permission Sets, Author Apex or Customize Application (BarnCRM Access Manager among
 them): recipes never get a system administrator's reach.
 
 **Only a full administrator saves Recipe Access**: someone whose profile or permission sets give
-Modify All Data, or Customize Application together with Assign Permission Sets. A Connector admin
+Modify All Data, or Customize Application together with Assign Permission Sets. An Integration Builder admin
 who is not one sees the sets read only, with a note saying why. Saving assigns permission sets
 without Setup's own Assign Permission Sets check, which is why it asks for the same reach.
 
@@ -141,9 +141,9 @@ without Setup's own Assign Permission Sets check, which is why it asks for the s
 
 | When | What starts a run |
 |---|---|
-| Run Now or a flow | **Run Now** on the recipe, with data you paste (optional), or the Flow action **Run a BarnCRM Connector Recipe** (see [Flow Actions](#flow-actions)). |
+| Run Now or a flow | **Run Now** on the recipe, with data you paste (optional), or the Flow action **Run a BarnCRM Integration Builder Recipe** (see [Flow Actions](#flow-actions)). |
 | Schedule | The recipe clock, every 15 minutes, every hour, every day at a time, or every week on a day at a time. Times are in your org's time zone. The steps read the time it was due as `trigger.scheduledAt`. |
-| Record Change | Records of an object created, or created or changed, that match a saved Find query (see [Find](find.md)). The clock looks every 15 minutes. **One Run per Record** starts a run for each record (`trigger.recordId`, `trigger.record.LastName`); **One Run for All** starts one run with them all (`trigger.recordIds`, `trigger.records[0].LastName`). **Most Records per Look** is 1 to 200 (200 when blank). |
+| Record Change | Records of an object created, or created or changed, that match a saved Record Finder query (see [Record Finder](find.md)). The clock looks every 15 minutes. **One Run per Record** starts a run for each record (`trigger.recordId`, `trigger.record.LastName`); **One Run for All** starts one run with them all (`trigger.recordIds`, `trigger.records[0].LastName`). **Most Records per Look** is 1 to 200 (200 when blank). |
 | Another App Sends Data | Another app posts to the recipe's webhook address (see [Webhooks: Data Sent In](#webhooks-data-sent-in)). The steps read the posted JSON under `trigger`, such as `trigger.amount` or `trigger.donor.email`. |
 | An App Has New Items | The recipe clock asks another app for its list through a connection every 15 minutes (see [Watching Apps for New Items](#watching-apps-for-new-items)). **One Run per Item** starts a run for each new or changed item (`trigger.itemId`, `trigger.item.email`); **One Run for All** starts one run with them all (`trigger.itemIds`, `trigger.items`). |
 
@@ -212,8 +212,8 @@ Payments or Forms already uses:
 
 1. If your org has no Site: in Setup, **Sites**, register a domain if asked, then select **New**,
    give the Site a label and name, leave the home page as it is, tick **Active** and save.
-2. Open **Health Check**. **Site Guest Missing Webhook Access** lists each Site whose guest user
-   does not yet hold **BarnCRM Connector Webhook Guest**; select **Give Webhook Access**. (In
+2. Open **Org Checkup**. **Site Guest Missing Webhook Access** lists each Site whose guest user
+   does not yet hold **BarnCRM Integration Builder Webhook Guest**; select **Give Webhook Access**. (In
    Setup you can instead open the Site, **Public Access Settings**, **View Users**, the guest
    user, and add that permission set.)
 
@@ -262,7 +262,7 @@ lane has a heartbeat: a short job that starts every 5 minutes while the lane has
 polls each recipe that is due (an App Poll's look is queued for the runner, since only the runner
 may call an app), queues again the runs waiting for a retry and starts the runner. It runs as
 the lane's identity (the Automated Process user, or the integration user), so it never stops
-because someone left. The nightly run (see [Nightly Jobs](nightly-jobs.md); step **Connector
+because someone left. The nightly run (see [Nightly Jobs](nightly-jobs.md); step **Integration Builder
 Cleanup**, on by default at 2:40) restarts a heartbeat that stopped and deletes old runs (see
 [Run History](#run-history)).
 
@@ -271,10 +271,10 @@ heartbeat is going, with:
 
 - **Pause All Recipes**: the clock and the runners stop starting runs, org-wide, until you turn
   it off. It takes effect the moment you switch it (there is no Save, and it is not a
-  BarnCRM Settings row), and only Connector managers can switch it. The integration user you
+  BarnCRM Settings row), and only Integration Builder managers can switch it. The integration user you
   choose on this page is kept the same way. Queued runs wait; Test runs from the editor still run. BarnCRM's own pause in
   [Automation Control](automation-control.md) pauses recipes too.
-- **Restart Clock**: starts the heartbeat of each lane with work. Health Check sends you here
+- **Restart Clock**: starts the heartbeat of each lane with work. Org Checkup sends you here
   when a lane stopped.
 
 ### Then: the Steps
@@ -286,7 +286,7 @@ reads an earlier step's result, or the run's own data, by a **value path**:
 |---|---|
 | `trigger.email` | The `email` value of the data the run started with (Run Now JSON, or the flow's Data). |
 | `trigger.recordId` | The record Id a flow passed. |
-| `steps.findDonor.records[0].Id` | The first record a Find step found. |
+| `steps.findDonor.records[0].Id` | The first record a Record Finder step found. |
 | `steps.makeGift.id` | The record a Create or Update step saved. |
 | `steps.askApp.body.id` | A value in the JSON an app answered with. |
 | `loop.item.email` | Inside a For Each: the `email` value of the item being worked on (`loop.index` is its place, from 0). |
@@ -294,8 +294,8 @@ reads an earlier step's result, or the run's own data, by a **value path**:
 
 | Step | What it does | What you choose |
 |---|---|---|
-| Find Records | Runs a saved Find query (see [Find](find.md)), up to 200 records. | The saved query; a value path for any of its conditions; whether to stop the run as Skipped when nothing is found. |
-| Create a Record | Builds one record through a saved record map (see [Mapper](mapper.md)) and inserts it. | The map; the value path it reads (blank is the run's data). |
+| Find Records | Runs a saved Record Finder query (see [Record Finder](find.md)), up to 200 records. | The saved query; a value path for any of its conditions; whether to stop the run as Skipped when nothing is found. |
+| Create a Record | Builds one record through a saved record map (see [Field Mapper](mapper.md)) and inserts it. | The map; the value path it reads (blank is the run's data). |
 | Update a Record | Builds the map's fields and updates the record whose Id the value path gives. | The map; the record Id's value path; the value path it reads. |
 | Create or Update a Record | Finds the existing record through the map's **Match** (by record Id, a field or an external Id) and updates it, or creates one. | The map; the value path it reads. |
 | Call an App | Sends one request over a connection and keeps the app's answer. | The connection; GET, POST, PUT, PATCH or DELETE; the path after the connection's base URL, such as `/contacts/{id}`; a value for each `{slot}`; query parameters; extra headers; a body map (a map that builds JSON) and the value path it reads; the status codes that count as success (blank is any 2xx); whether a 404 is all right. Or, in place of the path, **Address From the Data**: a value path to a full address on the connection's own host, for fetch back. |
@@ -303,9 +303,9 @@ reads an earlier step's result, or the run's own data, by a **value path**:
 | Load Rows with an Import Template | Hands rows to Super Importer with one of its templates, runs the dry run, and commits only when the dry run is inside the limits you set. See [Scheduled Imports](#scheduled-imports-load-rows-with-an-import-template). | The template; the value path that holds the rows; Most Rows, Most Rejected Rows, Most New Records and Most Updated Records. |
 | If | Runs its **Then** steps when its conditions hold, otherwise its **Otherwise** steps. | Up to 10 conditions (value path, operator, value), all or any. An If can hold one more If, no deeper. |
 | Stop | Ends the run as Succeeded, Skipped or Failed, with a message. | The outcome and message. |
-| For Each | Runs its own steps once for each item of a list, such as the records a Find step found or a list an app sent, up to 1,000 items. | The value path of the list; the steps to run, which read the item as `loop.item`. A For Each cannot hold another For Each, a Wait or a Load Rows step. |
+| For Each | Runs its own steps once for each item of a list, such as the records a Record Finder step found or a list an app sent, up to 1,000 items. | The value path of the list; the steps to run, which read the item as `loop.item`. A For Each cannot hold another For Each, a Wait or a Load Rows step. |
 | Wait | Pauses the run, then carries on with the next step. | A number and minutes, hours or days: 5 minutes to 30 days. The recipe clock wakes the run, so a wait can end up to 5 minutes late. |
-| Change Data | Builds new data from the run's data through a saved map that builds JSON (see [Mapper](mapper.md)), for later steps to read. Writes nothing. | The map; the value path it reads (blank is the run's data). |
+| Change Data | Builds new data from the run's data through a saved map that builds JSON (see [Field Mapper](mapper.md)), for later steps to read. Writes nothing. | The map; the value path it reads (blank is the run's data). |
 
 A For Each works through 200 items, then continues in a new transaction, so a long list never
 runs into Salesforce's limits; a retried run carries on at the item and step that failed and never
@@ -398,7 +398,7 @@ limits, without staging anything.
 | Run As | What the steps may do |
 |---|---|
 | BarnCRM Automation (the default) | What the Recipe Access sets allow, with field-level security and sharing. Publish checks every record map against those sets and refuses a map whose object or fields they do not grant. |
-| System | Everything, without permission or sharing checks. Choosing it asks you to confirm; who chose it and when are shown on the recipe, and Health Check lists every System recipe. Use it only when Recipe Access cannot be widened. |
+| System | Everything, without permission or sharing checks. Choosing it asks you to confirm; who chose it and when are shown on the recipe, and Org Checkup lists every System recipe. Use it only when Recipe Access cannot be widened. |
 | Integration User | What the user you choose in **Integration User** may do, with field-level security and sharing. Use it when an app or your audit needs records changed by a named user, or when a recipe needs access the Automated Process user cannot hold. Publish checks every record map against that user's access. |
 
 BarnCRM Automation and System run as the Automated Process user; Integration User runs as the
@@ -409,7 +409,7 @@ Permission Sets). Only such a person can choose System, publish or roll back a S
 test its draft; anyone can take System away by choosing another Run As. The same rule holds when a
 recipe is changed through the API: a save that makes a recipe System, or changes the published or
 previous definition of a System recipe, is refused for anyone else (the Automation Control row
-**Recipe: System only by an administrator**, which always runs). A Connector admin who is not a
+**Recipe: System only by an administrator**, which always runs). An Integration Builder admin who is not a
 full administrator is not offered System and still builds, publishes and runs BarnCRM Automation
 recipes.
 
@@ -422,21 +422,21 @@ Setup shows but cannot edit, so BarnCRM writes it for you:
    license that lets it edit what your recipes write. Give it the permission sets your
    Integration User recipes need, and nothing more: a System Administrator, or a user holding
    Modify All Data or View All Data, is refused. Keep it active. Choosing the user needs BarnCRM
-   Connector Admin and a full administrator (Modify All Data, or Customize Application and
+   Integration Builder Admin and a full administrator (Modify All Data, or Customize Application and
    Assign Permission Sets), since recipe writes are recorded as that user; for anyone else the
    card is read only.
-2. On **Super Connector**, open **Recipes**, then **Recipe Clock**. Under **Integration User**,
+2. On **Integration Builder**, open **Recipes**, then **Recipe Clock**. Under **Integration User**,
    choose the user and select **Save User**. BarnCRM saves the choice org-wide, writes the
    subscriber setting **BarnCRM_Connector_Start_User** through the org connection
    (`Barn_Org_Connection`, set up as in [Creating a New Field From an
    Import](import-new-fields.md)), and gives the user **BarnCRM Connections**, taking it from the
-   user chosen before unless that user is a Connector admin.
-3. In Setup, open **Platform Events**, then **Connector Start User**. Under **Subscriptions**,
+   user chosen before unless that user is an Integration Builder admin.
+3. In Setup, open **Platform Events**, then **Integration Builder Start User**. Under **Subscriptions**,
    select **Suspend** on the trigger's row, then **Resume**. The new user takes effect at once.
 4. Back on Recipe Clock, the card shows **Confirmed** once a job has run as the user.
 
 Integration User recipes can be chosen only while a user is chosen and active. When the user is
-deactivated, those recipes stop: Health Check reports **Integration User Inactive** with the
+deactivated, those recipes stop: Org Checkup reports **Integration User Inactive** with the
 recipes it stops. Choose another user, then Suspend and Resume again. Saving with no user clears
 the subscriber setting. The card shows the last write's job status; a refused write is in the
 Error Log, and the user's access stays as it was.
@@ -704,7 +704,7 @@ has each one's values.
 4. On the **Named Credentials** tab select **New**. Use the same name as the External
    Credential, the service's URL from the table, the External Credential from step 3, and turn on
    **Generate Authorization Header**. Leave formulas in headers and body off. Enable callouts.
-5. Back on Super Connector's Connections tab the connection appears with **OAuth 2.0 (Made in
+5. Back on Integration Builder's Connections tab the connection appears with **OAuth 2.0 (Made in
    Setup)**. Select **Check Connection** once: that adds its principal to the BarnCRM
    Connections permission set.
 6. On the Templates tab, import the service's template and select **Create Connection**. Nothing
@@ -734,7 +734,7 @@ retried run how many times it was tried again. No request header and no key is e
 **Running** means the run is picked up for the next job; if that job stops unexpectedly, its
 runs are marked Failed with the reason and can be retried.
 
-**Retry** (BarnCRM Connector Admin only) queues a failed run again from its failed step: steps
+**Retry** (BarnCRM Integration Builder Admin only) queues a failed run again from its failed step: steps
 that already succeeded are not repeated. Each failed run also writes one Error Log entry naming
 the recipe, run, step and plain message, never the request. The nightly step deletes finished
 runs older than each recipe's **Keep Runs Days**.
@@ -744,10 +744,10 @@ runs older than each recipe's **Keep Runs Days**.
 A run keeps what it received, what its steps found and its step log, so it can hold a person's
 details. When someone erases a person (see [Erase a Person](erase-a-person.md)), every run whose
 data names the person's record Id or one of their email addresses (as a whole address, ignoring
-capitals) is deleted in the same erasure, whoever erases and whatever their Connector access, and
-listed in the preview and on the Erasure record as Deleted Connector Runs. Recipes are kept: they
+capitals) is deleted in the same erasure, whoever erases and whatever their Integration Builder access, and
+listed in the preview and on the Erasure record as Deleted Integration Builder Runs. Recipes are kept: they
 are your settings. A run's reference goes with it. Runs are found through Salesforce search,
-which is why Connector Run is searchable, plus every run changed in the last hour, which search
+which is why Integration Builder Run is searchable, plus every run changed in the last hour, which search
 may not hold yet; each is read and checked before it is deleted. When search finds 2,000 runs or
 more, the erasure is refused, so none is left behind: lower **Keep Runs Days** on the recipes
 that handle the person, let the nightly cleanup run, and erase again. A recipe's own sample data
@@ -759,10 +759,10 @@ Two Flow actions appear under **BarnCRM** in Flow Builder:
 
 | Action | Inputs | Outputs |
 |---|---|---|
-| Run a BarnCRM Connector Recipe | Recipe Name (an Active recipe), and optionally Record Id, Record Ids and Data (JSON). The steps read them as `trigger.recordId`, `trigger.recordIds` and `trigger.data`. | Queued, Run Id, Message. |
+| Run a BarnCRM Integration Builder Recipe | Recipe Name (an Active recipe), and optionally Record Id, Record Ids and Data (JSON). The steps read them as `trigger.recordId`, `trigger.recordIds` and `trigger.data`. | Queued, Run Id, Message. |
 | Apply a Saved Map | Map Name (a record map), and Source Record Id or Data (JSON), and optionally Record Id to Update. | Record Id, Action (created, updated or skipped), Message. |
 
-**Run a BarnCRM Connector Recipe** only queues the run: the recipe runs moments later as its own
+**Run a BarnCRM Integration Builder Recipe** only queues the run: the recipe runs moments later as its own
 Run As, never as the person whose flow started it, so the flow needs no access to the recipe and
 the recipe gains none from the flow. **Apply a Saved Map** saves at once as the person running
 the flow, with their own access: it updates the record given, or finds the record through the
@@ -771,21 +771,21 @@ map's Match, or creates one.
 ## Where Used
 
 **Where Used** (see [Where Used](where-used.md)) lists recipes whose Find steps or Record Change
-trigger name the field or object you ask about, and the Mapper warns before you change a map a
+trigger name the field or object you ask about, and the Field Mapper warns before you change a map a
 recipe links.
 
 ## Access
 
 | Permission set | Gives |
 |---|---|
-| BarnCRM Connector Admin | The Super Connector tab (in BarnCRM Admin Console), Manage BarnCRM Connector, every recipe and run, and the start events that hand a run to its runner when you publish, resume, retry or run a recipe. Give it only to system administrators: whoever holds it decides where your data goes. Choosing System, saving Recipe Access and choosing the integration user also need a full administrator (Modify All Data, or Customize Application and Assign Permission Sets). |
-| BarnCRM Connector Viewer | The Super Connector tab (in BarnCRM Admin Console), to see recipes and Run History without changing them. The Connections tab tells a Viewer that Connector admins manage connections. |
-| BarnCRM Connector Webhook Guest | For a Site's guest user only: the webhook receiver and nothing else (no object, record, connection or key). Health Check's **Give Webhook Access** assigns it. |
-| BarnCRM Connections | Created by BarnCRM in your org, not part of the package. It holds each connection's principal access and is given only to Connector admins when they create or check a connection, to the Automated Process user when you save Recipe Access, and to the integration user when you choose it. Do not add other permissions to it: Health Check warns when it holds anything else. |
+| BarnCRM Integration Builder Admin | The Integration Builder tab (in BarnCRM Admin Console), Manage BarnCRM Integration Builder, every recipe and run, and the start events that hand a run to its runner when you publish, resume, retry or run a recipe. Give it only to system administrators: whoever holds it decides where your data goes. Choosing System, saving Recipe Access and choosing the integration user also need a full administrator (Modify All Data, or Customize Application and Assign Permission Sets). |
+| BarnCRM Integration Builder Viewer | The Integration Builder tab (in BarnCRM Admin Console), to see recipes and Run History without changing them. The Connections tab tells a Viewer that Integration Builder admins manage connections. |
+| BarnCRM Integration Builder Webhook Guest | For a Site's guest user only: the webhook receiver and nothing else (no object, record, connection or key). Org Checkup's **Give Webhook Access** assigns it. |
+| BarnCRM Connections | Created by BarnCRM in your org, not part of the package. It holds each connection's principal access and is given only to Integration Builder admins when they create or check a connection, to the Automated Process user when you save Recipe Access, and to the integration user when you choose it. Do not add other permissions to it: Org Checkup warns when it holds anything else. |
 
-## Health Check
+## Org Checkup
 
-With the module installed, Health Check reports:
+With the module installed, Org Checkup reports:
 
 - connections whose callouts are still off in Setup;
 - connections missing from the BarnCRM Connections permission set;
@@ -794,7 +794,7 @@ With the module installed, Health Check reports:
 - every recipe that runs as System, with who chose it and when;
 - Active BarnCRM Automation recipes while Recipe Access has never been saved;
 - a lane with Schedule, Record Change or waiting runs whose heartbeat is not going, with **Open
-  Super Connector** to restart it;
+  Integration Builder** to restart it;
 - **Integration User Inactive**: Active Integration User recipes while no user is chosen or the
   user is inactive (an error), or the user lacks BarnCRM Connections (a warning);
 - runs Queued for more than 30 minutes, for example after a subscriber change not yet applied
@@ -802,14 +802,14 @@ With the module installed, Health Check reports:
 - recipes Paused by Failures, and Active recipes whose Owner of New Records is inactive;
 - Pause All Recipes on;
 - while a published recipe receives webhooks: no active Site, and **Site Guest Missing Webhook
-  Access** for each Site whose guest user lacks BarnCRM Connector Webhook Guest, with **Give
+  Access** for each Site whose guest user lacks BarnCRM Integration Builder Webhook Guest, with **Give
   Webhook Access**.
 
 ## Removing It
 
-Delete each recipe, then each connection, on **Super Connector** first, so no credential is left
+Delete each recipe, then each connection, on **Integration Builder** first, so no credential is left
 in Setup, then uninstall the module from the [Module Manager](module-manager.md). Delete the
 **BarnCRM Connections** permission set in Setup afterwards if you no longer need it, and remove
 the Recipe Access sets from the Automated Process user if you want them gone. Before
 uninstalling, save **Integration User** with no user, so the subscriber setting is removed, and
-remove **BarnCRM Connector Webhook Guest** from each Site guest user that holds it.
+remove **BarnCRM Integration Builder Webhook Guest** from each Site guest user that holds it.

@@ -2,7 +2,7 @@
  * The recipe clock (design
  * Sections 3.2, 3.7, 3.9 and 3.10, F7 and F12). Dana, the Connector admin,
  * publishes Schedule and Record Change recipes; each lane's heartbeat starts their runs as the
- * lane's identity, retries what may pass, pauses a recipe that keeps failing, and Health Check
+ * lane's identity, retries what may pass, pauses a recipe that keeps failing, and Org Checkup
  * says when a lane stopped or the integration user cannot run its recipes. A test cannot run as
  * the Automated Process user, so `laneForTest` stands in for the lane's identity.
  */
@@ -556,7 +556,7 @@ private class ConnectorClockTest {
 			Assert.isNotNull(stopped, 'A lane with work and no heartbeat is named.');
 			Assert.isTrue(
 				String.valueOf(stopped.get('fixTarget')).endsWith('Super_Connector'),
-				'Its fix opens Super Connector.'
+				'Its fix opens Integration Builder.'
 			);
 			Assert.areEqual(
 				BarnHelp.text('Connector', 'Connector_Health_UserNotChosen_Title'),

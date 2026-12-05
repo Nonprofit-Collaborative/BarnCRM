@@ -54,7 +54,7 @@ ORG_LIMIT = 6_000_000
 CAPS = {
     # Every number below is the stripped measure (indentation removed at deploy) plus a margin
     # of about 0.1 to 2 percent, set when the package last grew or shrank.
-    # Core holds the platform: settings, Error Log, Health Check (runner, checks, fixes and
+    # Core holds the platform: settings, Error Log, Org Checkup (runner, checks, fixes and
     # the Org Checkup page's controller), Sample Data (the loader, its stages, selector and
     # controller), Automation Control, engagement score, namespace readiness helpers, bulk
     # delete and Archive by Query, and the extension seams the modules plug into. Governance
@@ -94,7 +94,7 @@ CAPS = {
     # surveys, calendar, public pages, paid registration through Payments, proposal scoring,
     # budget, venue and room fills and the speaker checklist.
     "events": 171_800,
-    # Payments: checkout, receiver, processing, Health Check, the Payments Setup page,
+    # Payments: checkout, receiver, processing, Org Checkup, the Payments Setup page,
     # Stripe subscriptions and Update Card, PayPal one-time orders, Named Credentials checks, the
     # receiver's address token, sharing through a group, the privacy preset, and a Queue Key on
     # Payment_Event__c so the queue read uses an index.
@@ -107,7 +107,7 @@ CAPS = {
     # billing, Pay Online through Payments, financials and recognized revenue), and requests
     # and issues.
     "projects": 114_800,
-    # BarnCRM Connector: Connections on External and Named Credentials, recipes and runs, flow
+    # BarnCRM Integration Builder: Connections on External and Named Credentials, recipes and runs, flow
     # actions, the recipe clock (lane heartbeat, Schedule and Record Change triggers, retries
     # with backoff and auto-pause), Load Rows with an Import Template, webhooks in and out, the
     # App Poll trigger, the erasure path, the backup destination and storage services, and the
@@ -117,7 +117,7 @@ CAPS = {
     # controllers and services, the archive and backup chains, the archive viewer and restore,
     # similar-name pairing, Auto-Merge and Merge Records); Advanced Reporting (one query service
     # allow-listed by describe, user mode, binds only); Address Verification (the Smarty
-    # lookups, the handler, the job, the setup page controller and Health Check); the Migration
+    # lookups, the handler, the job, the setup page controller and Org Checkup); the Migration
     # Assistant (kits, runs, the staging job) and the NPSP and Nonprofit Cloud household
     # adoption and undo; each area's post-install.
     "admindata": 370_000,

@@ -1,5 +1,5 @@
 /**
- * The read behind the Health Check finding for unposted gifts in a closed period. Gifts the lock already treats as in
+ * The read behind the Org Checkup finding for unposted gifts in a closed period. Gifts the lock already treats as in
  * the books (`GiftPostingLock.BOOK_STATUSES` and `TYPE_IN_KIND`, or a blank status, which `GiftPostingLock.isInBooks` also reads as Received), dated on or before the close date,
  * that nothing has ever marked posted.
  *
@@ -11,14 +11,14 @@
  *
  * `without sharing` and `WITH SYSTEM_MODE`, the same pair `GiftImportIntegritySelector` uses and
  * for the same reason: this is a fact about the org, not about what the viewer may see. Gift__c
- * ships Private, and a Health Check finding that silently under-counts for an
+ * ships Private, and an Org Checkup finding that silently under-counts for an
  * administrator who does not happen to own or share every gift is a wrong answer, not a
  * narrower one. `WITH SYSTEM_MODE` alone would not have reached every gift here: it lifts field
  * and object security, but sharing is decided by the class keyword, not the query clause, so the
  * class itself has to give up sharing.
  *
  * Reads that reach a user stay in user mode; this one reaches a user (the
- * administrator reading Health Check) and still runs without sharing, which is
+ * administrator reading Org Checkup) and still runs without sharing, which is
  * an explicit exception to that rule, with what it exposes (a capped count, and for at most
  * five gifts, Id, Name and Gift_Date__c: never a donor, an amount or any other financial field)
  * and its gate. That gate, `HealthCheckService.canManageSettings()`, is asserted here as well as

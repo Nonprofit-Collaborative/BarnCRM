@@ -5,7 +5,7 @@
         <categories>Core</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Health Check title: the nightly rollup run is not scheduled.</shortDescription>
+        <shortDescription>Org Checkup title: the nightly rollup run is not scheduled.</shortDescription>
         <value>Nightly Totals Are Not Scheduled</value>
     </labels>
     <labels>
@@ -21,7 +21,7 @@
         <categories>Core</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Health Check title: shipped rollups missing. {0} is the count.</shortDescription>
+        <shortDescription>Org Checkup title: shipped rollups missing. {0} is the count.</shortDescription>
         <value>{0} Shipped Totals Are Missing</value>
     </labels>
     <labels>
@@ -29,7 +29,7 @@
         <categories>Core</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Health Check title: queued totals failed five times.</shortDescription>
+        <shortDescription>Org Checkup title: queued totals failed five times.</shortDescription>
         <value>Some Totals Could Not Be Saved</value>
     </labels>
     <labels>
@@ -37,7 +37,7 @@
         <categories>Core</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Health Check title: queued totals have waited too long.</shortDescription>
+        <shortDescription>Org Checkup title: queued totals have waited too long.</shortDescription>
         <value>Totals Are Waiting Longer Than They Should</value>
     </labels>
     <labels>

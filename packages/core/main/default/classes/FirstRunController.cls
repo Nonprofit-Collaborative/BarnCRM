@@ -79,7 +79,7 @@ public with sharing class FirstRunController {
 	 * only when one is newly on, and on an org built from source every feature was already on,
 	 * so finishing would otherwise leave the tool tabs hidden until somebody changed a role on
 	 * the Access page. Neither step throws: the sync logs its own failure, and a check that
-	 * cannot be scheduled is logged and listed by Health Check.
+	 * cannot be scheduled is logged and listed by Org Checkup.
 	 */
 	private static void giveTabsToEveryRole() {
 		TabAccessService.requestSync();

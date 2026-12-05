@@ -71,7 +71,7 @@ private class ToolLinkTest {
 		System.runAs(staff) {
 			ModuleExtensions.stubForTest(ToolLinkProvider.class, 'Example', new TwoTools(), true);
 			Assert.areEqual(2, ToolLink.forPage(ToolLink.DATA_MANAGER).size());
-			Assert.isTrue(DuplicateController.getToolLinks().isEmpty(), 'Nothing for Duplicate Matching');
+			Assert.isTrue(DuplicateController.getToolLinks().isEmpty(), 'Nothing for Duplicate Manager');
 		}
 	}
 }

@@ -1,9 +1,9 @@
 /**
- * The Recipes and Run History sections of Super Connector, Recipe Access, the Recipe Clock and
+ * The Recipes and Run History sections of Integration Builder, Recipe Access, the Recipe Clock and
  * the Integration User. Thin: the
  * rules live in `ConnectorRecipes`, `ConnectorIdentity`, `ConnectorClock`,
- * `ConnectorIntegrationUser` and `ConnectorRecipeDocument`. Granted by BarnCRM Connector Admin and Viewer; every change
- * needs Manage BarnCRM Connector, which only the Admin set holds. Nothing is cacheable,
+ * `ConnectorIntegrationUser` and `ConnectorRecipeDocument`. Granted by BarnCRM Integration Builder Admin and Viewer; every change
+ * needs Manage BarnCRM Integration Builder, which only the Admin set holds. Nothing is cacheable,
  * so a page always shows the runs as they are.
  */
 public with sharing class ConnectorRecipesController {

@@ -55,7 +55,7 @@ module's home. Its tabs are **Grants Home**, **Grant Pipeline**, **Grant Calenda
 **Grant Finder**, **Grants**, **Grant Requirements**, **Grant Answers**,
 **Funder Report Templates** (admins only), **Grant Checklist**, **Reports** and **Error Log**; Grant Pipeline and
 Grants also join the BarnCRM apps. The morning reminder job is a step of
-[BarnCRM Nightly Jobs](nightly-jobs.md), which a new install schedules; if Health Check says
+[BarnCRM Nightly Jobs](nightly-jobs.md), which a new install schedules; if Org Checkup says
 the nightly run is not scheduled, run its **Schedule all nightly jobs** fix once (see
 [Reminders](#reminders)).
 
@@ -288,12 +288,12 @@ its current due date:
   it does not count against your org's daily limit for outside addresses.
 
 Each due date is reminded once. If the funder moves the date and you change **Due Date**, the new
-date is reminded again. When nobody active can be reminded, nothing is sent, and Health Check
+date is reminded again. When nobody active can be reminded, nothing is sent, and Org Checkup
 still lists the requirement once it is overdue.
 
 The job is a step of [BarnCRM Nightly Jobs](nightly-jobs.md), the one nightly run, and shows on
 the Nightly Jobs panel as **Grant Requirement Reminders** (6:00 AM). It has no switch of its own;
-Health Check's **Schedule all nightly jobs** fix schedules the run if it is not. It does nothing while Grants is turned off or both reminder
+Org Checkup's **Schedule all nightly jobs** fix schedules the run if it is not. It does nothing while Grants is turned off or both reminder
 settings are off.
 
 ## Answer Library
@@ -449,9 +449,9 @@ Tasks ship on, because a missed funder report can cost the next award and a task
 person doing the work. Emails ship off, like shift and pledge reminders: BarnCRM sends no email
 until you turn it on.
 
-## Health Check
+## Org Checkup
 
-With Grants installed, [Health Check](health-check.md) asks two more questions, shown only to
+With Grants installed, [Org Checkup](health-check.md) asks two more questions, shown only to
 people who can manage BarnCRM Settings and not while Grants is turned off:
 
 | Finding | Severity | What it means | What to do |
@@ -543,7 +543,7 @@ the first). **Remove Sample Data** takes them away again. See
 
 ## Turning It Off
 
-Turning Grants off in Module Manager stops its automations, its reminders and its Health Check
+Turning Grants off in Module Manager stops its automations, its reminders and its Org Checkup
 questions; the records stay. No Grants set is given while it is off.
 
 ## A Five-Minute Walkthrough

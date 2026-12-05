@@ -1,5 +1,5 @@
 /**
- * Public forms' Health Check: quiet
+ * Public forms' Org Checkup: quiet
  * with no public form; with one, it reports a missing Site, a guest user without Forms Public
  * Guest (and gives it), and processing not scheduled (and schedules it).
  */

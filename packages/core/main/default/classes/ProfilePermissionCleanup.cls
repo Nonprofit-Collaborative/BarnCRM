@@ -7,7 +7,7 @@
  * which makes every user a BarnCRM administrator. Install for Admins Only gives them to System
  * Administrator and any profile with Customize Application. BarnCRM's access comes from its
  * permission sets and roles, never from profiles, so Finish Setup, run by an administrator,
- * takes them off every profile but System Administrator (`startQuietly`), and Health Check
+ * takes them off every profile but System Administrator (`startQuietly`), and Org Checkup
  * reports any profile that holds one, with a fix that runs the same removal. An install cannot
  * do it: its queued job runs as the package's install user and the removal does nothing there.
  *
@@ -29,13 +29,13 @@
  *
  * A profile's grant is a `SetupEntityAccess` row whose parent is the permission set the profile
  * owns (`IsOwnedByProfile`). Removing one is a setup object write, which the platform will not
- * mix with the ordinary records Finish Setup or a Health Check fix writes, so the removal always
+ * mix with the ordinary records Finish Setup or an Org Checkup fix writes, so the removal always
  * runs in a queued job. Nothing here throws from Finish Setup: a failure is written to the
- * Error Log, and Health Check reports what is left.
+ * Error Log, and Org Checkup reports what is left.
  */
 @NamespaceAccessible
 public with sharing class ProfilePermissionCleanup {
-	/** The Health Check fix (`HealthCheckFixes`): the key after the action prefix. */
+	/** The Org Checkup fix (`HealthCheckFixes`): the key after the action prefix. */
 	public static final String FIX_KEY = 'removeProfilePermissions';
 
 	/** What Finish Setup's failure is logged under. */
@@ -77,7 +77,7 @@ public with sharing class ProfilePermissionCleanup {
 	}
 
 	/**
-	 * The Health Check fix: queues the removal of exactly this scope and returns the sentence
+	 * The Org Checkup fix: queues the removal of exactly this scope and returns the sentence
 	 * the panel shows. Throws `AsyncStarter.BusyException` when the org cannot start a job now.
 	 *
 	 * @param scope the profile entries the confirmed finding listed
@@ -288,7 +288,7 @@ public with sharing class ProfilePermissionCleanup {
 	}
 
 	/**
-	 * Health Check: BarnCRM Permissions on Profiles, with a fix that removes them. Asked only
+	 * Org Checkup: BarnCRM Permissions on Profiles, with a fix that removes them. Asked only
 	 * for a viewer who may manage settings, who alone can press it.
 	 */
 	@NamespaceAccessible

@@ -36,7 +36,7 @@
   </values>
   <values>
     <field>Compatibility__c</field>
-    <value xsi:type="xsd:string">Use one or the other for the same programs, not both. BarnCRM Programs keeps its own programs, enrollments and service deliveries and never reads or writes the Nonprofit Cloud objects, so the two share no records. Both can be in the same org without conflict; Health Check notes it as information.</value>
+    <value xsi:type="xsd:string">Use one or the other for the same programs, not both. BarnCRM Programs keeps its own programs, enrollments and service deliveries and never reads or writes the Nonprofit Cloud objects, so the two share no records. Both can be in the same org without conflict; Org Checkup notes it as information.</value>
   </values>
   <values>
     <field>Migration_Path__c</field>

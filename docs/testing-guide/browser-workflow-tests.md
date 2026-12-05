@@ -62,7 +62,7 @@ Only point it at a scratch or test org: the tests create, change and delete reco
 - **Independent.** No test needs another to have run first. Each skips, with the reason, when
   its package, tab or permission is not in the org.
 - **No email, no callouts.** No test sends an email or calls a service outside the org. The
-  thank-you test uses a letter rule only; Payments, Address Verification and the Connector
+  thank-you test uses a letter rule only; Payments, Address Verification and the Integration Builder
   tests never press a button that would reach a processor, provider or endpoint, and Address
   Verification skips if a provider is connected.
 - **Records through the sf CLI.** Setup, checks and cleanup use `e2e/lib/api.js`, which runs the
@@ -74,10 +74,10 @@ Only point it at a scratch or test org: the tests create, change and delete reco
 |---|---|---|
 | `core.spec.js` | A new person gets a household | New contact on the Contacts tab; a household is made and shows on the person's page. |
 | | Import a small contact list | Super Importer: People and Organizations, the contact list template, a three row CSV made in the test, Check Columns, Preview (nothing written), Import; three people, each in a household. |
-| | Find and merge a duplicate pair | Two households with the same name and address; Duplicate Matching, Scan for Duplicates, Refresh until the pair is listed, Merge Households; one household left, holding the member. |
+| | Find and merge a duplicate pair | Two households with the same name and address; Duplicate Manager, Scan for Duplicates, Refresh until the pair is listed, Merge Households; one household left, holding the member. |
 | | Change a setting and put it back | BarnCRM Settings, Error Log, Days to keep Error Log entries: change, save, see it after reopening, put it back and see that hold. |
 | | Custom metadata row | BarnCRM Settings, General, Custom Metadata: Add a History Fields row (named with the marker) for `Address__c.Seasonal_End_Day__c`, Save; once Salesforce applies it, Archive it from its row menu. |
-| | Match source | Duplicate Matching, Matching Logic, Add: a source on Contact (Asst. Phone, Account ID, Phone), Save; once applied, turn it off with its switch. |
+| | Match source | Duplicate Manager, Matching Logic, Add: a source on Contact (Asst. Phone, Account ID, Phone), Save; once applied, turn it off with its switch. |
 | | Import Files and Undo | Data Manager, Import Files: a zip made in the test (a manifest and one text file for the test person), Dry Run, Load; one file on the person; Undo from Recent loads; the file is gone. |
 | `giving.spec.js` | Gift batch | A batch with a control total; two lines (Add Line, donor picker, amount), Save, Create Gifts; two gifts for the total. |
 | | Issue a receipt | Issue Receipt on a gift; the receipt row and number. |
@@ -107,8 +107,8 @@ Only point it at a scratch or test org: the tests create, change and delete reco
 | `connector.spec.js` | Create and delete a connection | New Connection, Bearer Token, a `.invalid` base URL and a placeholder key; Connection created; Delete; Connection deleted. |
 | `reporting.spec.js` | Open a dashboard | The first dashboard on the home opens with its widgets; Back returns to the list. Skipped when no dashboard applies. |
 | `migration.spec.js` | Migration Assistant | With kits: open the first and see its steps, then Back. With none (no NPSP, DLRS or Nonprofit Cloud): the empty state, and no Start Migration on Integrations. |
-| `org-optimizer.spec.js` | Health Check | Run Health Check (or Run Again); findings in groups; reopened, the page shows the last run's time. |
-| | Field Utilization | Field Utilization section, Contact: the fields are counted; Save; the counts saved as snapshots (deleted after). |
+| `org-optimizer.spec.js` | Org Checkup | Run Org Checkup (or Run Again); findings in groups; reopened, the page shows the last run's time. |
+| | Field Usage | Field Usage section, Contact: the fields are counted; Save; the counts saved as snapshots (deleted after). |
 | `address-verification.spec.js` | An address waits as Unverified | Address Verification Setup shows Smarty Not connected and Verify Waiting Addresses unavailable; an address saved on a household reads Unverified. |
 | `mirror.spec.js` | Campaign Sync | Copy appeals to campaigns on; the Campaign Sync page says it is on; a new appeal gets its Campaign. |
 | | Opportunity mirror | Opportunity mirror direction Gifts to Opportunities; the page shows the direction; a new gift gets a won Opportunity for its amount. |
@@ -128,7 +128,7 @@ empty values, so these screens send their input as JSON text instead (CI's
 `check-aura-param-types.py` keeps new ones from taking a class). Each has a test above that saves
 through it on a scratch org, with numbers typed the way people type them: Quick Gift Entry, Close
 Ask, New Commitment (preview and save), Edit Funds, Stewardship Plan Setup (template and step),
-the Custom Metadata manager, Matching Logic, Import Files, Field Utilization, the Timesheet and
+the Custom Metadata manager, Matching Logic, Import Files, Field Usage, the Timesheet and
 the service delivery log (day and session). The Rollup Builder's save is covered by the Rollup
 Builder test.
 
@@ -137,9 +137,9 @@ Builder test.
 - **Gift Transaction Mirror:** it needs Nonprofit Cloud, which that scratch org does not have.
 - **Public form page:** a public form needs a Salesforce Site; the Forms test submits from the
   form's Fill In tab instead.
-- **Live payments, address lookups and Connector calls:** they reach outside the org. See the
+- **Live payments, address lookups and Integration Builder calls:** they reach outside the org. See the
   manual scripts in [Payments](payments.md), [Address Verification](address-verification.md) and
-  [BarnCRM Connector](connector.md).
+  [BarnCRM Integration Builder](connector.md).
 - **Emailed thank-yous:** the thank-you test uses a letter rule and never presses Send Emails Now.
 - **Campaign Sync and the Opportunity mirror skip** when the page says the org or user cannot use
   them (for example, the running user is not a Marketing User, which Campaigns need).
@@ -162,12 +162,12 @@ whose name or last name holds the marker. The things a test can leave behind:
 | Forms | The form (named with the marker), its version and the submission |
 | Events | The event (named with the marker), its ticket type, registration and attendee |
 | Programs | The program and the enrollment; for the service delivery log also its service, session and deliveries |
-| Custom metadata row, Match source | A custom metadata row cannot be deleted: each test archives (turns off) its row named with the marker, so an archived History Fields row and an off match source stay after every run. A run stopped before that leaves the row on: archive it in BarnCRM Settings, General, Custom Metadata, or turn it off in Duplicate Matching, Matching Logic |
+| Custom metadata row, Match source | A custom metadata row cannot be deleted: each test archives (turns off) its row named with the marker, so an archived History Fields row and an off match source stay after every run. A run stopped before that leaves the row on: archive it in BarnCRM Settings, General, Custom Metadata, or turn it off in Duplicate Manager, Matching Logic |
 | Import Files | The load (named `<marker>.zip`) and the file on the test person, when the test stopped before Undo |
 | Quick Gift Entry, Close an ask, Gift allocations | The gift and its allocations; the ask; the two funds `<marker> Alpha` and `<marker> Beta` |
 | New Commitment | The commitment and its payments |
 | Stewardship plan template | The template named with the marker and its step |
-| Field Utilization | Contact counts saved during the test |
+| Field Usage | Contact counts saved during the test |
 | Timesheet | The project and its time entries; Approve time and expenses left on |
 | Funders | The grant and the funder organization `<marker> Foundation` |
 | Memberships | The level, both terms |
@@ -176,7 +176,7 @@ whose name or last name holds the marker. The things a test can leave behind:
 | Projects | The project, its phases and tasks |
 | Governance Hub | The policy document |
 | Rollup Builder | The rollup (named with the marker); the test household's Employees value |
-| Connector | The connection (named with the marker) with its Named and External Credentials |
+| Integration Builder | The connection (named with the marker) with its Named and External Credentials |
 | Mirror | The appeal and its Campaign, or the gift and its Opportunity; the mirror setting left on |
 
 Some tests change org state on purpose and leave it: Payments schedules payment processing when

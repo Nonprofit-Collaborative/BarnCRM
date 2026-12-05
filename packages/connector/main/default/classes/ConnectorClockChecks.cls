@@ -1,7 +1,7 @@
 /**
- * BarnCRM Connector's recipe clock checks in Health Check (design
+ * BarnCRM Integration Builder's recipe clock checks in Org Checkup (design
  * Section 3.9), asked by `ConnectorHealthCheckExtension`:
- * - a lane with recipe work and no heartbeat (warning, with Open Super Connector to restart it);
+ * - a lane with recipe work and no heartbeat (warning, with Open Integration Builder to restart it);
  * - Integration User recipes while no integration user is chosen or it is inactive (error), or
  *   it lacks BarnCRM Connections (warning);
  * - runs Queued for more than 30 minutes (warning): a lane that never started, for example a

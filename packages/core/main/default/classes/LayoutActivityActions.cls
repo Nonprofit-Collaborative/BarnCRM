@@ -6,7 +6,7 @@
  * Core adds them in the customer's org instead, through the Apex Metadata API: it retrieves each
  * wanted layout, appends whichever of the three it lacks after its other actions, and deploys
  * the changed layouts in one container. Only an administrator starts it, from first-run setup
- * or Health Check's fix, never an install or upgrade, so an action an administrator removed on
+ * or Org Checkup's fix, never an install or upgrade, so an action an administrator removed on
  * purpose stays removed.
  *
  * Which layouts: Core's own Household and Organization layout, and every layout a module lists
@@ -19,7 +19,7 @@
  */
 @NamespaceAccessible
 public with sharing class LayoutActivityActions {
-	/** The Health Check fix key. */
+	/** The Org Checkup fix key. */
 	public static final String FIX_KEY = 'addActivityActions';
 	/** The Error Log context of this work. */
 	public static final String ERROR_CONTEXT = 'Activity actions';
@@ -81,7 +81,7 @@ public with sharing class LayoutActivityActions {
 	@TestVisible
 	private static Gateway gateway = Test.isRunningTest() ? (Gateway) new InMemoryGateway() : new PlatformGateway();
 
-	/** True once this transaction queued the work: Health Check then leaves the finding for the next run. */
+	/** True once this transaction queued the work: Org Checkup then leaves the finding for the next run. */
 	private static Boolean queued = false;
 
 	/** The full names, as this org needs them, of every layout that wants the actions. */
@@ -269,7 +269,7 @@ public with sharing class LayoutActivityActions {
 	}
 
 	/**
-	 * Health Check's fix, once `HealthCheckFixes` has checked that the scope is still the one the
+	 * Org Checkup's fix, once `HealthCheckFixes` has checked that the scope is still the one the
 	 * administrator confirmed: queues the work and returns the sentence that says so.
 	 */
 	public static String runFix(List<String> scope) {
@@ -281,7 +281,7 @@ public with sharing class LayoutActivityActions {
 	}
 
 	/**
-	 * The Health Check finding: BarnCRM layouts in this org that lack any of the actions, with
+	 * The Org Checkup finding: BarnCRM layouts in this org that lack any of the actions, with
 	 * the fix that adds them. Asked only for a viewer who may manage settings, who alone can
 	 * press it. Right after the fix queued the work, the finding waits for the next run.
 	 */

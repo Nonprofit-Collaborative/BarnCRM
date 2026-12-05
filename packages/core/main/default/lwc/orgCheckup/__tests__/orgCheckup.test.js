@@ -48,7 +48,7 @@ describe('c-org-checkup', () => {
     await expectAccessible(element);
   });
 
-  it('shows the stored run without running Health Check', async () => {
+  it('shows the stored run without running Org Checkup', async () => {
     getLastRun.mockResolvedValue({ ranAt: '2026-10-28T10:00:00Z', errors: 0, warnings: 2 });
     const element = await render();
 
@@ -58,7 +58,7 @@ describe('c-org-checkup', () => {
     expect(one(element, '[data-id="health-check-empty"]')).toBeNull();
   });
 
-  it('says Not Run Yet, and runs Health Check only when asked', async () => {
+  it('says Not Run Yet, and runs Org Checkup only when asked', async () => {
     getLastRun.mockResolvedValue({ ranAt: null });
     const element = await render();
 
@@ -74,7 +74,7 @@ describe('c-org-checkup', () => {
     expect(panel.lastResultFirst).toBe(false);
   });
 
-  it('offers Run Health Check when the stored run cannot be read', async () => {
+  it('offers Run Org Checkup when the stored run cannot be read', async () => {
     getLastRun.mockRejectedValue({ body: { message: 'No access' } });
     const element = await render();
 

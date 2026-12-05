@@ -3,8 +3,8 @@
   <hasActivationRequired>false</hasActivationRequired>
   <label>Org Optimizer</label>
   <description>
-    Opens the Org Optimizer tab, with its link to Health Check, and Data Quality for Find and
-    Export Records holders. Given to BarnCRM Staff, Read Only, Find and Export, Bulk Update and
+    Opens the Org Optimizer tab, with its link to Org Checkup, and Data Quality for Record Finder and
+    Export Records holders. Given to BarnCRM Staff, Read Only, Record Finder and Export, Bulk Editor and
     Bulk Delete holders.
   </description>
   <classAccesses>

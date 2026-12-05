@@ -50,7 +50,7 @@ public with sharing class HubController {
 		public Datetime rollupsLastCalculated;
 		@AuraEnabled
 		public Boolean rollupsStale;
-		/** The Org Checkup tab, qualified, which the Health Check tile opens; then the stored last run. */
+		/** The Org Checkup tab, qualified, which the Org Checkup tile opens; then the stored last run. */
 		@AuraEnabled
 		public String healthCheckTab;
 		/** When it last ran in full, or null when it never ran; then its counts by severity. */
@@ -331,7 +331,7 @@ public with sharing class HubController {
 		}
 	}
 
-	/** The last Health Check result, stored by the last full run, and the Org Checkup tab. */
+	/** The last Org Checkup result, stored by the last full run, and the Org Checkup tab. */
 	private static void readHealthCheckLastRun(HomeModel model) {
 		try {
 			HealthCheckResult.Counts last = HealthCheckResult.read();

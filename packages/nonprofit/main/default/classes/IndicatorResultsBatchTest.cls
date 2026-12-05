@@ -2,7 +2,7 @@
  * Computed indicator results: count, sum and count unique
  * per started period, periods that overlap, a period not yet started left alone, records the
  * runner cannot see still counted (system mode), a missing query reported in Source Status, and
- * the nightly job Health Check schedules.
+ * the nightly job Org Checkup schedules.
  *
  * The source records are Indicator Periods of two "data" indicators (named Session) and, for the
  * sharing case, saved queries, so the test needs no other module.

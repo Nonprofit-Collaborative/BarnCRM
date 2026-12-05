@@ -363,7 +363,7 @@ describe('c-access-explorer', () => {
         { id: '0PS1', label: 'Team Member', name: 'Team', kind: 'group', barnKind: 'role' },
         {
           id: '0PS2',
-          label: 'BarnCRM Bulk Update',
+          label: 'BarnCRM Bulk Editor',
           name: 'BarnCRM_Bulk_Update',
           kind: 'permissionSet',
           barnKind: 'extraPermission'
@@ -378,7 +378,7 @@ describe('c-access-explorer', () => {
     const table = byId(element, 'barncrm');
     expect(table.data.map((row) => row.label)).toEqual([
       'Team Member (BarnCRM role)',
-      'BarnCRM Bulk Update (extra permission)',
+      'BarnCRM Bulk Editor (extra permission)',
       'BarnCRM Staff'
     ]);
     expect(table.data[0].kindLabel).toBe('Group');

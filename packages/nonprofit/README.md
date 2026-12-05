@@ -108,7 +108,7 @@ does not exist, so the package installs where those objects do not.
   and Import Template Default rows. See `docs/admin-guide/migrating-from-npsp.md`,
   `docs/admin-guide/migrating-from-nonprofit-cloud.md` and
   `docs/admin-guide/nonprofit-cloud-households.md`.
-- **Nightly and Health Check.** `GivingNightlyJobProvider` adds the two mirror runs to BarnCRM
+- **Nightly and Org Checkup.** `GivingNightlyJobProvider` adds the two mirror runs to BarnCRM
   Nightly Jobs; `GivingHealthCheckExtension` adds `GiftMirrorHealthChecks`, which reports a
   stalled run, and `NpcHouseholdHealthCheck`, the Nonprofit Cloud household drift report.
   `MirrorSettingsWriter` records each run as Giving run state. Help text is in

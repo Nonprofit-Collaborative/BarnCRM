@@ -26,8 +26,8 @@ public with sharing class SettingSections {
 	public static final String PEOPLE = 'People';
 	/** A sub-section of People and Households: the naming patterns and their preview. */
 	public static final String HOUSEHOLD_NAMES = 'Household Names and Greetings';
-	/** The Duplicate Matching tool's settings and the way into its tab. */
-	public static final String DUPLICATE_MATCHING = 'Duplicate Matching';
+	/** The Duplicate Manager tool's settings and the way into its tab. */
+	public static final String DUPLICATE_MATCHING = 'Duplicate Manager';
 	@NamespaceAccessible
 	public static final String AUTOMATION = 'Automation';
 	/** The error digest: its own section because it is a job, not an automation. */
@@ -42,7 +42,7 @@ public with sharing class SettingSections {
 	public static final String HEALTH = 'Health';
 	@NamespaceAccessible
 	public static final String IMPORTING = 'Import';
-	/** Field History Keeper: its switch and retention, in the Data group. */
+	/** Field History and Restore: its switch and retention, in the Data group. */
 	@NamespaceAccessible
 	public static final String FIELD_HISTORY = 'Field History';
 	@NamespaceAccessible

@@ -1,5 +1,5 @@
 /**
- * FieldUtilizationController and FieldUtilizationService: the Field Utilization tab counts one
+ * FieldUtilizationController and FieldUtilizationService: the Field Usage tab counts one
  * object on demand, a chunk of fields per call, and saves the counts only when asked.
  *
  *
@@ -759,7 +759,7 @@ private class FieldUtilizationControllerTest {
 		System.runAs(TestUsers.admin()) {
 			SettingsService.setForTest('Job_Notifications__c', true);
 
-			// Field utilization counts on demand on its own section: the count runs
+			// Field Usage counts on demand on its own section: the count runs
 			// while the person watches the page, so no job is left to tell them about.
 			FieldUtilizationController.countFields('Contact', new List<String>{ 'LastName' });
 

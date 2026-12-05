@@ -1,5 +1,5 @@
 /**
- * Payments' Health Check: it reports a processor not
+ * Payments' Org Checkup: it reports a processor not
  * connected, a Stripe credential that fails a test call or holds a key for the other mode, no Site, a guest user without the receiver set (and gives it),
  * processing not scheduled (and schedules it) and events waiting; it is quiet when Payments is
  * turned off.

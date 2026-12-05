@@ -2,7 +2,7 @@
 <LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
   <apiVersion>67.0</apiVersion>
   <description>
-    The Data Dictionary's rows, columns and CSV, and fill rates from Field Utilization's plan
+    The Data Dictionary's rows, columns and CSV, and fill rates from Field Usage's plan
     and counts. Imported by dataDictionary and aiReadinessExport.
   </description>
   <isExposed>false</isExposed>

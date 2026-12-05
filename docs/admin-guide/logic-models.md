@@ -15,7 +15,7 @@ program records until you choose a program for a model.
 
 Each indicator's results are typed in by hand, loaded from a spreadsheet with BarnCRM Import, or
 worked out every night from other records (for example service deliveries, volunteer hours or
-gifts) through a query you save in Find. The **Logic Model Report** compares periods side by side
+gifts) through a query you save in Record Finder. The **Logic Model Report** compares periods side by side
 and downloads as a spreadsheet or a page to print for a funder.
 
 ## How to Turn It On
@@ -39,7 +39,7 @@ finishes, BarnCRM does four things on its own:
 
 Logic Models also has one nightly job, **Indicator Results** (3:40 AM), which works out computed
 indicators. It is a step of [BarnCRM Nightly Jobs](nightly-jobs.md), the one nightly run, and has
-no switch of its own. If **Health Check** says the nightly run is not scheduled, its **Schedule
+no switch of its own. If **Org Checkup** says the nightly run is not scheduled, its **Schedule
 all nightly jobs** fix schedules it.
 
 Then open the **Logic Models** tab, which joins the BarnCRM apps (and is in the App Launcher).
@@ -246,7 +246,7 @@ Admin can change one: click **Source** under the indicator.
 ### Computed Results
 
 A computed indicator counts records you already keep. The quickest way is a starter; for anything
-else you describe the records in **Find** and tell the indicator how to count them.
+else you describe the records in **Record Finder** and tell the indicator how to count them.
 
 **Starters.** Click **Source** under the indicator and choose **Computed**. The **Template** box
 offers the starters your org can use, then **Saved Query**:
@@ -259,16 +259,16 @@ offers the starters your org can use, then **Saved Query**:
 | **Grants Awarded** | Grants at the Awarded stage, by Decision Date | A program, or **All** (where Programs is installed) | Grants is installed |
 
 Pick the template and the record it is about, then **Save**. BarnCRM writes the saved query in
-**Find** for you, named after the template and the record (for example "Services Delivered:
+**Record Finder** for you, named after the template and the record (for example "Services Delivered:
 Tutoring"), as your own private query, then makes the indicator computed from it and works out its
 results as below. The query is an ordinary saved query: open it in Find to read, share or change
-it. A starter needs you to be able to save queries in Find and read its object and fields; if you
+it. A starter needs you to be able to save queries in Record Finder and read its object and fields; if you
 cannot, the builder says so and **Saved Query** still works.
 
 **Your own query.** Choose **Saved Query** under **Template** (it is the only choice where no
 starter's module is installed, and the one shown for an indicator already built from a query):
 
-1. In **Find**, build and save a query of the records to count, for example service deliveries of
+1. In **Record Finder**, build and save a query of the records to count, for example service deliveries of
    the Reading service, or volunteer hours that were approved. Leave dates out of the filter: the
    indicator adds each period's dates itself. Share the query if other admins should be able to
    change it.
@@ -302,7 +302,7 @@ organization's figure rather than one person's share. Only numbers are written, 
 details, and only a Logic Models Admin can choose what is counted.
 
 **Changing the query.** The indicator uses the saved query as it is when the results are worked
-out, so editing the query in Find changes the next results, and deleting it stops them (the
+out, so editing the query in Record Finder changes the next results, and deleting it stops them (the
 builder says so). Choose another query under **Source**.
 
 ## The Logic Model Report
@@ -364,7 +364,7 @@ Do this as Maria, who holds the Admin role.
 10. Click **Download Results Sheet**. Type 25 in the 2026 Q1 row's **Result**, save the file,
     and load it in **Import** with the **Indicator Results** template. Back in the builder the
     period shows 25.
-11. In **Find**, save a query of Contacts named "All people". Select "Sessions held", add an
+11. In **Record Finder**, save a query of Contacts named "All people". Select "Sessions held", add an
     indicator "People in our records", click **Source**, choose **Computed**, pick "All
     people", Date Field **Created Date**, **Count**, and save. Add a period covering this year:
     within a few minutes its result shows how many contacts were created this year, and the
@@ -397,7 +397,7 @@ with all their parts; your own models are never touched. See
   that is there, or delete it first if it was a test.
 - **Deleting a part to rename it.** Deleting removes its indicators and their results. Select the
   part and change its name instead.
-- **Putting dates in a computed indicator's Find query.** The indicator adds each period's dates
+- **Putting dates in a computed indicator's Record Finder query.** The indicator adds each period's dates
   itself; a date filter in the query leaves later periods at zero.
 - **Typing a result into a computed indicator.** Its results are worked out every night, so the
   builder does not offer the box. Change the **Source** to **Typed In** first if you mean to

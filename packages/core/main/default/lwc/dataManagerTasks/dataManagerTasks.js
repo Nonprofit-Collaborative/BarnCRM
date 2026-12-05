@@ -85,7 +85,7 @@ export const TASKS = Object.freeze([
     text: 'Look up or restore archived records',
     words: 'archived archive big object restore undelete bring back move view find old'
   },
-  // Super Transformer
+  // Bulk Editor
   {
     tool: 'update',
     text: 'Fix capital letters in names',
@@ -127,7 +127,7 @@ export const TASKS = Object.freeze([
     text: 'Check storage and limits',
     words: 'space usage full'
   },
-  // Duplicate Matching
+  // Duplicate Manager
   {
     tool: 'duplicates',
     text: 'Merge two households',

@@ -1,16 +1,16 @@
-# Field Use
+# Field Usage
 
-Field Use saves its results as **Field Utilization Snapshot** records.
+Field Usage saves its results as **Field Usage Snapshot** records.
 
 ## What It Does
 
-Field Use shows, for the kind of record you choose (people, households and
+Field Usage shows, for the kind of record you choose (people, households and
 organizations, gifts, or any other kind of record you can see), how many records have each field
 filled in. Where a kind of record has record types, such as households and organizations, each
 record type is counted on its own, because a field that matters for organizations may be
 meaningless for households.
 
-The count runs when you ask for it, in the **Field Use** section of the **Org
+The count runs when you ask for it, in the **Field Usage** section of the **Org
 Optimizer** tab. Choose **Save Snapshot** to keep a result; the next time you count, the page shows the saved result next to the
 new one, so you can see the trend: a field that went from 40% to 70% filled since the last saved
 count is being adopted; a field that sits at 0% count after count is a field nobody uses, and a
@@ -22,7 +22,7 @@ It only counts. It never changes a record, a field or a page.
 ## How to Turn It On
 
 You need the BarnCRM Admin role (the BarnCRM Admin permission set, which carries the Manage
-BarnCRM Settings permission). It shows you the **Field Use** section of the **Org
+BarnCRM Settings permission). It shows you the **Field Usage** section of the **Org
 Optimizer** tab in the BarnCRM app. Nobody else sees the section. There is nothing to schedule
 and no setting to change.
 
@@ -30,7 +30,7 @@ and no setting to change.
 
 Start from the sample data (see [Sample data](sample-data.md)).
 
-1. In the BarnCRM app, open the **Org Optimizer** tab and choose **Field Use**.
+1. In the BarnCRM app, open the **Org Optimizer** tab and choose **Field Usage**.
 2. In **Kind of record**, choose **Account**. The page counts the records, then fills the table
    as it counts the fields, 40 at a time, with a progress bar. When it is done it reads, for
    example, "Counted 56 of 56 fields."
@@ -54,7 +54,7 @@ Start from the sample data (see [Sample data](sample-data.md)).
 
 - **Records.** The count sees the records you can see. An administrator who can see every
   record gets the whole organization.
-- **Kinds of records.** The list offers every kind of record you can open in Find. Settings and
+- **Kinds of records.** The list offers every kind of record you can open in Record Finder. Settings and
   system records are left out.
 - **Fields.** Every field a person can fill in, including required fields and checkboxes. Left
   out: formula and roll-up fields, automatic numbers, fields only Salesforce sets (such as Last
@@ -89,15 +89,15 @@ Start from the sample data (see [Sample data](sample-data.md)).
 
 ## Saved Counts, Reports and Dashboards
 
-Every saved count is stored as **Field Utilization Snapshot** records, one per field and record
+Every saved count is stored as **Field Usage Snapshot** records, one per field and record
 type, so you can build reports and dashboards on them in the report builder like any other
-records. A useful first report: Field Utilization Snapshots grouped by **Field Label**, with
+records. A useful first report: Field Usage Snapshots grouped by **Field Label**, with
 **Taken At** as columns, showing **Fill Rate**.
 
 Saved counts are kept until you delete them; nothing deletes them on a schedule. Account and
 Contact with three record types between them come to about 300 rows per save, roughly 600 KB of
 data storage. To clear old saves one at a time, use **Delete** in Snapshot History (below). To
-clear many at once, use [Bulk delete](bulk-delete.md): in Find, choose Field Utilization
+clear many at once, use [Bulk delete](bulk-delete.md): in Record Finder, choose Field Usage
 Snapshots, filter **Taken At** before the date you want to keep from, and delete the results.
 Any other way you delete records works too.
 
@@ -113,7 +113,7 @@ the kind of record you chose, newest first. Each row is one save, and shows:
   field and record type in that save.
 
 The list shows the newest 50 saves, and says so when older ones exist. Older saves are still in
-the Field Utilization Snapshot records, so reports see them.
+the Field Usage Snapshot records, so reports see them.
 
 Each row has three actions:
 
@@ -125,7 +125,7 @@ Each row has three actions:
 - **View.** Opens that save's rows under the list, with **Kind of Record**, **Record Type**,
   **Field** and **Fill Rate**. Choose **Close** to hide them.
 - **Delete.** Deletes every row of that save, after you confirm. It cannot be undone from the
-  page. **Delete** appears only for people who can delete Field Utilization Snapshot records (the
+  page. **Delete** appears only for people who can delete Field Usage Snapshot records (the
   BarnCRM Admin permission set does). The list refreshes, and if you deleted the latest save, the
   next older one becomes the one the page compares with.
 
@@ -134,7 +134,7 @@ kind of record yet."
 
 ## Picklist Value Usage
 
-Under the Field Use table, **Picklist Value Usage** answers a different question: which
+Under the Field Usage table, **Picklist Value Usage** answers a different question: which
 values of a picklist are still used? Choose a kind of record, then click **Show Picklist Value
 Usage**. Nothing is read until you click.
 
@@ -153,8 +153,8 @@ each value with:
 
 Click a column heading to sort. Sort by **Status** to bring the retired values still in your
 data together, or by **Records** to see the least used values first. To replace a retired value
-in bulk, use [Super Transformer](super-transform.md) or
-[Super Transformer runs and undo](bulk-update.md).
+in bulk, use [Bulk Editor](super-transform.md) or
+[Bulk Editor runs and undo](bulk-update.md).
 
 How it counts: one query per picklist field, run as you (so you see the counts for the records
 you can see), 20 fields at a time with a progress bar. Only the 500 most used values found in

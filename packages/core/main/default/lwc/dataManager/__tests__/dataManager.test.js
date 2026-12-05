@@ -299,7 +299,7 @@ describe('c-data-manager', () => {
     expect(one(element, 'panel').querySelector('c-saved-maps')).not.toBeNull();
   });
 
-  it('opens Duplicate Matching from its tile', async () => {
+  it('opens Duplicate Manager from its tile', async () => {
     const element = await render();
     select(element, 'duplicates');
     await flush();
@@ -334,7 +334,7 @@ describe('c-data-manager', () => {
     const element = await render();
     const input = one(element, 'task-input');
 
-    // Bulk Update Records is off in this test, so Super Transformer's tasks are not offered.
+    // Bulk Update Records is off in this test, so Bulk Editor's tasks are not offered.
     input.value = 'fix capital letters in names';
     input.dispatchEvent(new CustomEvent('change'));
     await flush();
@@ -423,7 +423,7 @@ describe('c-data-manager', () => {
     });
   });
 
-  it('opens Super Transformer, with no Find note, from the Update Many Records tile', async () => {
+  it('opens Bulk Editor, with no Find note, from the Update Many Records tile', async () => {
     const element = await render();
     findToolStateKey.emit('ns__tool');
 

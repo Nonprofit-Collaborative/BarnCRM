@@ -5,15 +5,15 @@
         <categories>Find</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Title of the Find page.</shortDescription>
-        <value>Find</value>
+        <shortDescription>Title of the Record Finder page.</shortDescription>
+        <value>Record Finder</value>
     </labels>
     <labels>
         <fullName>Core_Find_ChooseObject</fullName>
         <categories>Find</categories>
         <language>en_US</language>
         <protected>false</protected>
-        <shortDescription>Placeholder of the object picker on the Find page.</shortDescription>
+        <shortDescription>Placeholder of the object picker on the Record Finder page.</shortDescription>
         <value>Choose a kind of record</value>
     </labels>
     <labels>
@@ -21,7 +21,7 @@
         <categories>Find</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Label of the column chooser on the Find page.</shortDescription>
+        <shortDescription>Label of the column chooser on the Record Finder page.</shortDescription>
         <value>Columns</value>
     </labels>
     <labels>
@@ -61,7 +61,7 @@
         <categories>Find</categories>
         <language>en_US</language>
         <protected>false</protected>
-        <shortDescription>Heading of the conditions section on the Find page.</shortDescription>
+        <shortDescription>Heading of the conditions section on the Record Finder page.</shortDescription>
         <value>Conditions</value>
     </labels>
     <labels>
@@ -117,7 +117,7 @@
         <categories>Find</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Label of the read only SOQL box on the Find page.</shortDescription>
+        <shortDescription>Label of the read only SOQL box on the Record Finder page.</shortDescription>
         <value>Technical query (SOQL), read only</value>
     </labels>
     <labels>
@@ -182,7 +182,7 @@
         <language>en_US</language>
         <protected>true</protected>
         <shortDescription>Checkbox that shares a saved query.</shortDescription>
-        <value>Show to everyone who uses Find</value>
+        <value>Show to everyone who uses Record Finder</value>
     </labels>
     <labels>
         <fullName>Core_Find_SaveAs</fullName>
@@ -261,7 +261,7 @@
         <categories>Find</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Heading over the Find results table.</shortDescription>
+        <shortDescription>Heading over the Record Finder results table.</shortDescription>
         <value>Results</value>
     </labels>
     <labels>
@@ -277,7 +277,7 @@
         <categories>Find</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Menu holding Bulk Update and Bulk Delete.</shortDescription>
+        <shortDescription>Menu holding Bulk Editor and Bulk Delete.</shortDescription>
         <value>Change Records</value>
     </labels>
     <labels>

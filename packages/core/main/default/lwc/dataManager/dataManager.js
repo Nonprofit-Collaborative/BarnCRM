@@ -49,7 +49,7 @@ import { tabPageReference } from 'c/barnTabs';
 const TABS = {
   import: 'Import',
   find: 'Find',
-  // Super Transformer on the tab that kept the Bulk Update API name.
+  // Bulk Editor on the tab that kept the Bulk Editor API name.
   update: 'Bulk_Update',
   optimizer: 'Data_Hygiene',
   duplicates: 'Duplicate_Matching',
@@ -341,7 +341,7 @@ export default class DataManager extends NavigationMixin(LightningElement) {
         )
       );
     }
-    // The permissions the Duplicate Matching tab itself shows to.
+    // The permissions the Duplicate Manager tab itself shows to.
     if (canManageSettings || canReviewDuplicates || canManageMetadata) {
       check.push(
         tile(

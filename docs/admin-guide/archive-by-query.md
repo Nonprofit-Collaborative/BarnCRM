@@ -3,7 +3,7 @@
 ## 1. What It Does
 
 **Archive Records** frees storage by moving old records out of Salesforce into a file you
-keep. You pick the records with a [Find](find.md) query (for example, gifts closed before
+keep. You pick the records with a [Record Finder](find.md) query (for example, gifts closed before
 2015), and BarnCRM:
 
 1. counts the records that match and shows the first five by name, with the kinds of related
@@ -29,7 +29,7 @@ locked records, and refusals listed with the reason.
 ## 2. How to Turn It On
 
 There is nothing to turn on. Archive Records needs the same permissions as Bulk Delete:
-**Bulk Delete Records** and **Find and Export Records**, given by the **BarnCRM Bulk Delete**
+**Bulk Delete Records** and **Record Finder and Export Records**, given by the **BarnCRM Bulk Delete**
 permission set (BarnCRM Settings, Access, Extra Permissions). **Bulk Delete Records is in no
 role, not even BarnCRM Admin**: give it only to the few people who should delete records in
 bulk.
@@ -44,9 +44,9 @@ Maria's org is close to its data storage limit. She wants to keep gifts from bef
 file and take them out of Salesforce.
 
 1. Open **Org Optimizer**, **Storage and Limits**, and check **Data storage**. Select
-   **Archive Records**: Find opens, ready for an archive. (You can also start in **Find**
+   **Archive Records**: Record Finder opens, ready for an archive. (You can also start in **Record Finder**
    directly.)
-2. In Find, choose **Gift**, add the condition **Close Date**, **less than**, `2015-01-01`, and
+2. In Record Finder, choose **Gift**, add the condition **Close Date**, **less than**, `2015-01-01`, and
    press **Run**. Check the results.
 3. Open the **Change Records** menu and choose **Archive Records**. The panel opens under the
    buttons with its steps along the top: **Preview**, **Confirm**, **Run**.
@@ -64,13 +64,13 @@ file and take them out of Salesforce.
    large archive is saved in more than one part, each with the header row. Keep the files
    somewhere safe; download them if your org's file storage is also tight.
 
-**Sending the archive to your own storage.** With BarnCRM Connector installed and a connection
+**Sending the archive to your own storage.** With BarnCRM Integration Builder installed and a connection
 set as the **Backup Destination** ([Backup Sets](backup-sets.md#sending-backups-off-platform) and
-[BarnCRM Connector](connector.md#backup-destination)), the panel offers **Send the file to your
+[BarnCRM Integration Builder](connector.md#backup-destination)), the panel offers **Send the file to your
 backup destination before deleting**. Tick it before step 7. BarnCRM saves the file in Files,
 sends each part to your storage, and starts the delete only when every part was accepted. If any
 part is not accepted, the job ends **Failed**, nothing is deleted, the file stays in Files and the
-reason is in the job's log and the Error Log. Without the Connector, a short note says so instead.
+reason is in the job's log and the Error Log. Without the Integration Builder, a short note says so instead.
 
 ## 4. Bringing Records Back
 

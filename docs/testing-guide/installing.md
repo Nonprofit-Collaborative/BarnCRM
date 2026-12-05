@@ -74,7 +74,7 @@ installs in Module Manager, and the pages after an upgrade.
 | 2 | Open **BarnCRM Settings**, **Modules**. | Each installed module says **Installed**. A module that is not installed shows an **Install** link (not "No install link is published for this module yet.") once a released version exists. |
 | 3 | On a **Not installed** row that needs another module first (for example Fundraising without Rollup Builder), read the row. | "Install these first: ..." names the missing module. |
 | 4 | Click **Install** on a module with no missing dependency, and follow Salesforce's screens with **Install for Admins Only**. Come back and click **Check again**. | Salesforce's install page opens in a new tab and the install finishes. The row says **Installed**, and no row says its setup steps never ran. |
-| 5 | Open **Health Check** and click **Run now**. | No error findings. The result matches the script's `health-n` step. |
+| 5 | Open **Org Checkup** and click **Run now**. | No error findings. The result matches the script's `health-n` step. |
 | 6 | Open BarnCRM Home, a household, a person and (with Fundraising) a gift from the sample data. | Pages load without an error toast; totals on the household and person are filled in, as before the upgrade. |
 | 7 | Open the **Error Log** tab. | No row since the org was created, matching the `error-log-n` step. |
 | 8 | If the run used `--uninstall-check`, open **Modules** again. | The uninstalled module says **Not installed**, and Core's pages still work. |
@@ -97,6 +97,6 @@ link for a BarnCRM Core managed package version. Runs only once the namespace ex
 | 5 | Do the same for **Minimum Access - Salesforce** and any custom profile. | No BarnCRM custom permission is listed. |
 | 6 | Open **System Administrator**, **Custom Permissions**. | All eight Core custom permissions are listed (Bulk Delete Records to Review Duplicate Suggestions). |
 | 7 | Open the **Error Log** tab. | No entry for `FirstRunController.removeProfilePermissions`. If there is one, it names what Salesforce refused; report it. |
-| 8 | Install a module with custom permissions (for example Fundraising) for all users, and open **Health Check** and click **Run Again**. | **BarnCRM Permissions on Profiles** names the profiles; **Remove From Profiles** clears it (T-HC-26). Only System Administrator then holds them. |
+| 8 | Install a module with custom permissions (for example Fundraising) for all users, and open **Org Checkup** and click **Run Again**. | **BarnCRM Permissions on Profiles** names the profiles; **Remove From Profiles** clears it (T-HC-26). Only System Administrator then holds them. |
 
 **Cleanup:** delete the test org.

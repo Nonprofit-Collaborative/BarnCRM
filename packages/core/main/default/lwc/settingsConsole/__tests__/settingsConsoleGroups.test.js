@@ -96,8 +96,8 @@ function peopleAndHouseholdsModel() {
         ]
       },
       {
-        name: 'Duplicate Matching',
-        settings: [row('Duplicate_Review', 'Duplicate Matching', 'Duplicate Matching', 'Component')]
+        name: 'Duplicate Manager',
+        settings: [row('Duplicate_Review', 'Duplicate Manager', 'Duplicate Manager', 'Component')]
       }
     ]
   };
@@ -152,7 +152,7 @@ describe('c-settings-console boxed sub-sections (P1)', () => {
       'Household Names and Greetings',
       'Relationships'
     ]);
-    // The Duplicates row is on the Duplicate Matching page (batch 10), not in the People box.
+    // The Duplicates row is on the Duplicate Manager page (batch 10), not in the People box.
     expect(shown[0].keys).toEqual(['Household_Membership_Mode__c', 'Auto_Create_Households__c']);
     expect(shown[2].keys).toEqual(['Household_Naming_Preview', 'Include_Deceased_In_Name__c']);
     expect(shown[3].keys).toEqual(['Relationship_Auto_Reciprocal__c']);
@@ -187,13 +187,13 @@ describe('c-settings-console boxed sub-sections (P1)', () => {
   it('shows a page with no boxes listed in one box titled with the page name', async () => {
     const element = build();
     await settle();
-    openSection('Duplicate Matching');
+    openSection('Duplicate Manager');
     await settle();
 
     expect(boxes(element)).toEqual([
       {
-        id: 'Duplicate Matching',
-        heading: 'Duplicate Matching',
+        id: 'Duplicate Manager',
+        heading: 'Duplicate Manager',
         keys: ['Duplicate_Review']
       }
     ]);
@@ -257,14 +257,14 @@ describe('c-settings-console boxed sub-sections (P1)', () => {
     }
   });
 
-  it('shows the duplicate rules note on Duplicate Matching, not on People and Households', async () => {
+  it('shows the duplicate rules note on Duplicate Manager, not on People and Households', async () => {
     const element = build();
     await settle();
 
     let notes = element.shadowRoot.querySelector('c-settings-setup-notes');
     expect(notes ? notes.shadowRoot.querySelector('[data-key="duplicates"]') : null).toBeNull();
 
-    openSection('Duplicate Matching');
+    openSection('Duplicate Manager');
     await settle();
     notes = element.shadowRoot.querySelector('c-settings-setup-notes');
     expect(notes.shadowRoot.querySelector('[data-key="duplicates"]')).not.toBeNull();
@@ -322,9 +322,9 @@ describe('settingsGroups against the shipped registry', () => {
     expect(boxOf('Addresses', 'Address_Card_Fields__c').id).toBe('Address Card');
     expect(boxOf('General', 'Job_Notifications__c').id).toBe('Preferences');
     expect(boxOf('Rollups', 'Nightly_Run_Hour__c').id).toBe('Rollup Processing');
-    const duplicateBoxes = groupRows('Duplicate Matching', byPage['Duplicate Matching']);
+    const duplicateBoxes = groupRows('Duplicate Manager', byPage['Duplicate Manager']);
     expect(duplicateBoxes).toHaveLength(1);
-    expect(duplicateBoxes[0].id).toBe('Duplicate Matching');
+    expect(duplicateBoxes[0].id).toBe('Duplicate Manager');
     expect(duplicateBoxes[0].rows.map((one) => one.key)).toEqual(
       expect.arrayContaining([
         'Duplicate_Review',

@@ -9,7 +9,7 @@ each job in turn, one at a time, at its usual time or as soon as the job before 
 finished, whichever is later. A job never starts while the one before it is still working, so
 the jobs never compete with each other for the platform's limits.
 
-There is one schedule for every job, plus the hourly tab access check Health Check keeps.
+There is one schedule for every job, plus the hourly tab access check Org Checkup keeps.
 
 The jobs in the run, by time of night:
 
@@ -31,7 +31,7 @@ without a switch runs whenever its module is on):
 | 1:30 | Opportunity mirror | Fundraising | Opportunity mirror page, while a direction is chosen |
 | 1:35 | Gift Transaction mirror | Fundraising | Gift Transaction mirror page, while the mirror is on |
 | 2:00 (the **Time of the nightly run** setting) | Rollup recalculation | Rollup Builder | Rollups page |
-| 2:40 | Connector cleanup: deletes finished recipe runs older than each recipe's Keep Runs Days and restarts a recipe clock that stopped (see [BarnCRM Connector](connector.md#the-recipe-clock)) | Connector | **Nightly Jobs** panel (on unless switched off) |
+| 2:40 | Integration Builder cleanup: deletes finished recipe runs older than each recipe's Keep Runs Days and restarts a recipe clock that stopped (see [BarnCRM Integration Builder](connector.md#the-recipe-clock)) | Integration Builder | **Nightly Jobs** panel (on unless switched off) |
 | 2:45 | Acknowledgment emails | Fundraising | Acknowledgments page (off until switched on) |
 | 3:00 | Volunteer schedules | Volunteers | No switch |
 | 3:15 | Pledge reminders | Fundraising | Pledge Reminders page (off until switched on) |
@@ -52,7 +52,7 @@ full recalculation** setting says otherwise) and over what changed on the other 
 The donor levels pass writes a donor only when its level or scores changed.
 
 Modules add their own jobs to the same run when they are installed (Rollup Builder, Fundraising,
-Volunteers, Logic Models, Grants, Connector). The Nightly Jobs panel lists every job your org has.
+Volunteers, Logic Models, Grants, Integration Builder). The Nightly Jobs panel lists every job your org has.
 
 ## Where to Find It
 
@@ -93,7 +93,7 @@ The nightly run is scheduled for you when:
   no job's switch is changed), or you finish first-run setup;
 - you switch on a job that has its own switch, such as **Turn on seasonal addresses** or the
   Error Log's **Schedule Daily Run**;
-- you press **Schedule Nightly Jobs** on the panel, or Health Check's **Schedule All Nightly
+- you press **Schedule Nightly Jobs** on the panel, or Org Checkup's **Schedule All Nightly
   Jobs** fix.
 
 A scheduled job runs as the person who scheduled it, so press the button as the administrator the
@@ -112,11 +112,11 @@ and applies to the whole organization:
 
 | Setting | Section | Default | Accepted | What is deleted |
 |---|---|---|---|---|
-| **Days to keep merge history** | Duplicate Matching | 365 | 30 to 3650 | Run Log entries of Kind Merge; every other kind (scan, deactivation, migration, household adoption, connection, receipt run and acknowledgment run) is kept until deleted (undo is offered for 15 days, so this does not shorten it) |
+| **Days to keep merge history** | Duplicate Manager | 365 | 30 to 3650 | Run Log entries of Kind Merge; every other kind (scan, deactivation, migration, household adoption, connection, receipt run and acknowledgment run) is kept until deleted (undo is offered for 15 days, so this does not shorten it) |
 | **Days to keep field history** | Field History | 730 | 30 to 3650 | The changes [Field History](field-history.md) kept |
 | **Days to keep settings changes** | General | 730 | 180 to 3650 | The record of who changed which setting |
 | **Days to keep import history** | Import | 365 | 30 to 3650 | Finished imports and bulk jobs, with their rows and journal, once they can no longer be undone; and imports abandoned in Draft, Parsing or Preview (started and never committed), with their staged rows |
-| **Days to keep field use counts** | Org Optimizer | 730 | 90 to 3650 | Saved Field Utilization counts |
+| **Days to keep field usage counts** | Org Optimizer | 730 | 90 to 3650 | Saved Field Usage counts |
 | **Days to keep Error Log entries** | Error Log | 180 | 1 to 3650, or 0 to keep every entry | Error Log entries, whatever their status |
 
 A value outside the accepted range is read as the nearest end. An import that is still running,
@@ -145,10 +145,10 @@ and the new run waits for what it started before beginning.
 
 ## Common Mistakes
 
-- **Deactivating the person who scheduled the run.** The run stops with them. Health Check
+- **Deactivating the person who scheduled the run.** The run stops with them. Org Checkup
   says so; press **Schedule Them Again as Me** on that finding.
 - **Deleting the BarnCRM Nightly Jobs job in Setup.** Every nightly job stops. The panel and
-  Health Check both say it is not scheduled; press **Schedule Nightly Jobs** to put it back.
+  Org Checkup both say it is not scheduled; press **Schedule Nightly Jobs** to put it back.
 - **Looking in Setup, Scheduled Jobs, for each job.** Only the one run is there, plus
   **BarnCRM Nightly Jobs Continue** while a run is waiting for a job that is due later in the
   night. The panel is where each job's result is.

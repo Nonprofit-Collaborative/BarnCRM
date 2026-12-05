@@ -1,6 +1,6 @@
 /**
  * The Funders morning job: at 6:00 AM it starts `GrantReminderBatch`, which reminds
- * the grant requirements coming due. Health Check's "Schedule all nightly jobs" fix schedules it
+ * the grant requirements coming due. Org Checkup's "Schedule all nightly jobs" fix schedules it
  * through `FundersNightlyJobProvider`.
  *
  * It stays scheduled while reminders are off and does nothing until a reminder setting is on, so

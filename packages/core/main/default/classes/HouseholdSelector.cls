@@ -32,12 +32,12 @@ public with sharing class HouseholdSelector {
 	private static final String NATIVE_MEMBERSHIP_PAIRS_QUERY = 'SELECT Id, AccountId, ContactId, IsDirect, Roles, StartDate, EndDate FROM AccountContactRelation WHERE AccountId IN :accountIds AND ContactId IN :contactIds LIMIT 10000'; // detection-only: a household move has to find the relation it just left behind on the household a person left
 	private static final String ACCOUNT_FIELD = 'AccountId';
 
-	// The one question Health Check asks that getAccountsWithNativeDependents cannot answer:
+	// The one question Org Checkup asks that getAccountsWithNativeDependents cannot answer:
 	// not "do any of these accounts have a native dependent" but "how many accounts across the
 	// whole org carry both models at once", which is exactly the collision the mutual
 	// exclusion rule exists to prevent. A second query
 	// text, never concatenated, the same shape as the others in this class.
-	private static final String NATIVE_HOUSEHOLD_GROUP_TYPE = 'PartyRelationshipGroup'; // detection-only: describe key, so Health Check's collision count can tell whether the object exists before it asks about it
+	private static final String NATIVE_HOUSEHOLD_GROUP_TYPE = 'PartyRelationshipGroup'; // detection-only: describe key, so Org Checkup's collision count can tell whether the object exists before it asks about it
 	private static final String NATIVE_HOUSEHOLD_COLLISION_COUNT_QUERY = 'SELECT COUNT() FROM Account WHERE RecordTypeId = :recordTypeId AND Household_Model__c != \'Converted\' AND Id IN (SELECT AccountId FROM PartyRelationshipGroup WHERE Type = \'Household\')'; // detection-only: counts Accounts that are a BarnCRM household and a native Nonprofit Cloud household at once, leaving out the ones converted on purpose
 
 	/**
@@ -480,14 +480,14 @@ public with sharing class HouseholdSelector {
 	/**
 	 * How many Accounts are, at once, a BarnCRM household and a Nonprofit Cloud native
 	 * household, the collision the mutual exclusion rule exists to prevent.
-	 * Health Check reports this as a warning distinct
+	 * Org Checkup reports this as a warning distinct
 	 * from the informational native household count.
 	 *
 	 * Wrapped in the same probe-and-assume pattern as `addNativeDependents`: an object the
 	 * org does not have contributes zero, because an object that is not there cannot
 	 * collide with anything, and a probe that fails for any other reason is treated as
 	 * unknown by returning null, the same way OrgShapeSelector.nativeHouseholdGroupCount
-	 * treats an unanswerable question as unknown rather than as zero, so Health Check says
+	 * treats an unanswerable question as unknown rather than as zero, so Org Checkup says
 	 * so rather than showing a count it does not have.
 	 */
 	@NamespaceAccessible
@@ -511,7 +511,7 @@ public with sharing class HouseholdSelector {
 			);
 		} catch (Exception probeFailed) {
 			// No logging from a selector: not being able to answer is unknown, not zero,
-			// and the caller (Health Check) decides what to say about unknown.
+			// and the caller (Org Checkup) decides what to say about unknown.
 			return null;
 		}
 	}

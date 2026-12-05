@@ -82,9 +82,9 @@ permission set from the role. Have one organization, `Lakeside Foundation`, with
 
 **Cleanup:** None.
 
-## T-FUN-05: Access, Health Check and Sample Data
+## T-FUN-05: Access, Org Checkup and Sample Data
 
-**Purpose:** confirm the role sets, the read-only view, the Health Check finding and sample data.
+**Purpose:** confirm the role sets, the read-only view, the Org Checkup finding and sample data.
 **Prerequisites:** admin, staff and read-only; `Arts Grant` moved back to **Prospect** with its deadline in the past.
 
 | Step | Action | Expected result |
@@ -92,8 +92,8 @@ permission set from the role. Have one organization, `Lakeside Foundation`, with
 | 1 | In Setup, look at each tester's **Permission Set Assignments**. | Staff holds **Grants Staff**, read-only **Grants Read Only**, the admin **Grants Admin**. |
 | 2 | As staff, try to delete a grant. | No **Delete** is offered. |
 | 3 | As read-only, open **Grant Pipeline**. | `You can look at the pipeline but not change it.`; card menus offer only **Open**; no **New Grant**. |
-| 4 | As the admin, open **Health Check**. | `1 grant application is past its deadline`, linked to `Arts Grant`. |
-| 5 | Move `Arts Grant` to **Applied** and run Health Check again. | The finding is gone. |
+| 4 | As the admin, open **Org Checkup**. | `1 grant application is past its deadline`, linked to `Arts Grant`. |
+| 5 | Move `Arts Grant` to **Applied** and run Org Checkup again. | The finding is gone. |
 | 6 | **BarnCRM Settings**, **Load Sample Data**. | Eight sample grants on the sample organizations: two Prospect, one Letter of Inquiry, one Invited to Apply, one Applied, two Awarded (Youth Programs Award and Summer Reading Sponsorship), one Declined. The Grant Pipeline, Grant Calendar and Board Dashboard tabs show them. |
 | 7 | **Remove Sample Data**. | The sample grants are gone; your own grants stay. |
 
@@ -119,7 +119,7 @@ permission set from the role. Have one organization, `Lakeside Foundation`, with
 ## T-FUN-07: Reminders and Their Settings
 
 **Purpose:** confirm one task and one email per due date, to the right person, as the settings say.
-**Prerequisites:** admin and staff; `Year 1 report` from T-FUN-06; the nightly run scheduled ([BarnCRM Nightly Jobs](../admin-guide/nightly-jobs.md); Health Check, **Schedule all nightly jobs**).
+**Prerequisites:** admin and staff; `Year 1 report` from T-FUN-06; the nightly run scheduled ([BarnCRM Nightly Jobs](../admin-guide/nightly-jobs.md); Org Checkup, **Schedule all nightly jobs**).
 
 | Step | Action | Expected result |
 |---|---|---|
@@ -134,7 +134,7 @@ permission set from the role. Have one organization, `Lakeside Foundation`, with
 
 **Cleanup:** Delete the test tasks.
 
-## T-FUN-08: Requirement Deadlines on the Pipeline and in Health Check
+## T-FUN-08: Requirement Deadlines on the Pipeline and in Org Checkup
 
 **Purpose:** confirm requirement rows, Mark Submitted and the overdue finding.
 **Prerequisites:** admin, staff and read-only; `Year 1 report` open and due in 7 days; a second open requirement `Q1 financial` due 3 days ago.
@@ -145,8 +145,8 @@ permission set from the role. Have one organization, `Lakeside Foundation`, with
 | 2 | Click **Mark Submitted** on `Year 1 report`. | `Marked submitted.` with an **Undo** link; the row leaves the list; its **Submitted Date** is today. |
 | 2a | Click **Undo**. | `Undone.`; the row is back with **Mark Submitted**; the requirement's **Status** is what it was and **Submitted Date** is empty. Mark it submitted again. |
 | 3 | As read-only, open **Grant Pipeline**. | `Q1 financial` is listed with no **Mark Submitted**. |
-| 4 | As the admin, open **Health Check**. | `1 grant requirement is overdue`, linked to `Q1 financial`. |
-| 5 | Set `Q1 financial` to **Waived** and run Health Check again. | The finding is gone. |
+| 4 | As the admin, open **Org Checkup**. | `1 grant requirement is overdue`, linked to `Q1 financial`. |
+| 5 | Set `Q1 financial` to **Waived** and run Org Checkup again. | The finding is gone. |
 | 6 | Load sample data. | The **Youth Programs Award** has three requirements: Site visit (Accepted), Quarter 1 financial report (In Progress, due in 10 days), Interim narrative report (Not Started). |
 
 **Cleanup:** Remove sample data; delete the test grants as the admin.

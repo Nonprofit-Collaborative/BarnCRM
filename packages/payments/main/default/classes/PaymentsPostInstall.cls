@@ -8,7 +8,7 @@
  *    setup object write).
  * 2. Give the Payments sets to BarnCRM's roles (`ModuleAccessSyncs`), queued for the same reason.
  *
- * Nothing is scheduled and no key is shipped: processing is scheduled from Health Check, the
+ * Nothing is scheduled and no key is shipped: processing is scheduled from Org Checkup, the
  * secrets are entered on the processor's External Credential in Setup and Check Connection on
  * Payments Setup connects it, so a fresh install takes no payment.
  */

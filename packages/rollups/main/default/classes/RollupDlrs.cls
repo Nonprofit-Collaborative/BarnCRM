@@ -279,7 +279,7 @@ public with sharing class RollupDlrs {
 
 	/**
 	 * The rows of one DLRS store, in system mode: they are configuration, read so the Builder
-	 * and Health Check can tell an administrator about them, and shown to no one else. Visible
+	 * and Org Checkup can tell an administrator about them, and shown to no one else. Visible
 	 * to tests, which read an object of their own with no prefix through the same code.
 	 */
 	@TestVisible

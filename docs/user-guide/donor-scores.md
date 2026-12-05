@@ -39,5 +39,5 @@ set, not with Fundraising Read Only (see [Wealth screening data](../admin-guide/
 
 - In **Donor Segments**, choose the **Champions** or **Slipping Donors** template and save it.
   See [Donor segments](donor-segments.md).
-- In **Find**, choose **Contacts** or **Accounts**, add **Giving Pattern** or **Donor Score** as a
+- In **Record Finder**, choose **Contacts** or **Accounts**, add **Giving Pattern** or **Donor Score** as a
   column or a condition, and save the search.

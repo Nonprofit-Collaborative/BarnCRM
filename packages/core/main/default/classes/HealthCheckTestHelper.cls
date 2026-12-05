@@ -1,5 +1,5 @@
 /**
- * Test users for the Health Check and coexistence tests.
+ * Test users for the Org Checkup and coexistence tests.
  *
  * Two people appear in these tests: Maria, the operations manager, who holds the Manage
  * BarnCRM Settings permission, and Priya, the program coordinator, who does not and who is
@@ -20,7 +20,7 @@ public class HealthCheckTestHelper {
 	 * BarnCRM Admin permission set that carries it in a real org.
 	 *
 	 * Both, because the permission alone does not describe anybody. The custom permission is
-	 * what the settings console and Health Check check, so a test that only granted that would
+	 * what the settings console and Org Checkup check, so a test that only granted that would
 	 * still exercise the gate, but it would exercise it as a user who cannot exist: the admin
 	 * guide tells Maria to ask for the BarnCRM Admin role, and that role is what gives her
 	 * create access on Setting Change, which every audited settings save writes in user mode.
@@ -58,7 +58,7 @@ public class HealthCheckTestHelper {
 		String suffix = String.valueOf(System.now().getTime());
 		PermissionSet grant = new PermissionSet(
 			Name = 'Health_Check_Test_' + suffix,
-			Label = 'Health Check test ' + suffix
+			Label = 'Org Checkup test ' + suffix
 		);
 
 		System.runAs(currentUser()) {

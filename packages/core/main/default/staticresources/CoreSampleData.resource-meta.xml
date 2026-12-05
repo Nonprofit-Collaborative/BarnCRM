@@ -3,7 +3,7 @@
   <cacheControl>Private</cacheControl>
   <contentType>application/json</contentType>
   <description>
-    Sample data, Core tools: saved Find queries (one a Backup Set), seasonal addresses
+    Sample data, Core tools: saved Record Finder queries (one a Backup Set), seasonal addresses
     and interaction notes, loaded right after Core's own set. Format: data/sample/README.md.
   </description>
 </StaticResource>

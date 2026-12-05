@@ -16,7 +16,7 @@ You see an app only once its module is installed and you have its role.
 | App | What it is for |
 |---|---|
 | **BarnCRM Console** | People, households and organizations, every day, plus form submissions and the pages of smaller modules |
-| **BarnCRM Admin Console** | BarnCRM Settings, the data tools and every module's admin pages, among them building forms, portals and Super Connector (admins only) |
+| **BarnCRM Admin Console** | BarnCRM Settings, the data tools and every module's admin pages, among them building forms, portals and Integration Builder (admins only) |
 | **BarnCRM Members and Partners** | The library, compliance, agreements and boards (Governance Hub, once your admin turns it on), and Memberships (Memberships module) |
 | **BarnCRM Events** | Events, speakers and venues (Event Management module) |
 | **BarnCRM Projects** | Projects, time and expenses (Project Management module) |
@@ -37,11 +37,11 @@ Submissions**, and the Scholarships and Outbound Grants pages. If your admin cho
 the standard **Accounts** tab instead, you see **Accounts** in place of **Households** and
 **Organizations**: open its list view menu for **Households** or **Organizations** (or both
 kinds of tab, if your admin chose Both). **BarnCRM Admin Console**
-has **BarnCRM Settings**, **Data Manager**, **Duplicate Matching**, **Automation**,
+has **BarnCRM Settings**, **Data Manager**, **Duplicate Manager**, **Automation Control**,
 **Org Checkup**, **Run Log**, **Sample Data** and **Error Log**, plus **Org Optimizer** where
 your admin installed the optional Admin and Data Management package, and each installed
-module's admin pages. You see only the tabs your access allows, so your menu may be shorter. **Find**,
-**Super Importer** and **Super Transformer** are not in the navigation: open them from their
+module's admin pages. You see only the tabs your access allows, so your menu may be shorter. **Record Finder**,
+**Super Importer** and **Bulk Editor** are not in the navigation: open them from their
 cards on the **Data Manager** tab. A finished import's **See Every Row** link opens the list
 of its rows, which has no tab of its own in BarnCRM Admin Console. Every tab, including those Fundraising, Volunteers and Programs add,
 has its own icon, so a tab is easy to spot in the menu. Administrators also find a **Data
@@ -49,12 +49,12 @@ Dictionary** section inside **Org Optimizer**, which lists every field (and, whe
 flows and Apex triggers that run on each kind of record) and downloads it as a CSV, an
 **AI-Readiness Export** section, which downloads a zip that explains your data to an AI tool of
 their choice, and an **Access Explorer** section that shows who can see or change what, and why, compares two
-people side by side and lists who holds Modify All Data. Its **Field Use** section also
+people side by side and lists who holds Modify All Data. Its **Field Usage** section also
 shows, for any picklist, how many records hold each value and when they were last changed, and
 its **Unused Setup** section lists Apex and flows on old API versions in a closed part titled
 **For Developers: Old Code and Flows**. Org Optimizer lists its sections on the left, like
 BarnCRM Settings; on a phone, choose a section in the **Show** box at the top.
-Each field row in the Data Dictionary, Field Use and the Record Inspector has a **Where
+Each field row in the Data Dictionary, Field Usage and the Record Inspector has a **Where
 Used** action, which lists the BarnCRM setup (saved queries, import mappings, rollups and more)
 that uses the field and walks an administrator through retiring it safely. If you import files, the
 **Check Columns** step shows a few example values beside each column, so you can see each
@@ -95,7 +95,7 @@ Governance Hub is off) and holds every Governance Hub and Memberships page. **Ba
 Grants** opens on **Grants Home**; with Scholarships and Outbound Grants installed, **Scholarships
 Home**, **Award Programs**, **Award Applications** and **Awards** follow the grant pages (they are in
 **BarnCRM Console** too).
-**Forms** and **Form Submissions** are in **BarnCRM Console**; building forms, portals and Super Connector are
+**Forms** and **Form Submissions** are in **BarnCRM Console**; building forms, portals and Integration Builder are
 in **BarnCRM Admin Console**. The **Rollup Builder** is in **BarnCRM Admin Console**; anyone
 else who may view one of these pages opens it by typing its name in the App Launcher.
 
@@ -119,8 +119,8 @@ In every BarnCRM app, records stay open side by side.
    several at once.
 4. To open a record in a new browser tab instead, hold Ctrl (Cmd on a Mac) while you click.
 
-You should see: your open tabs still there when you come back later. Pages such as **Find**
-and **BarnCRM Settings** name their tab for what is on screen, for example "Find: Contact".
+You should see: your open tabs still there when you come back later. Pages such as **Record Finder**
+and **BarnCRM Settings** name their tab for what is on screen, for example "Record Finder: Contact".
 
 On a phone, the Salesforce mobile app shows BarnCRM Console as an ordinary app without tabs.
 
@@ -140,7 +140,7 @@ Open the **BarnCRM Console** app and choose **Home**. As a staff member you see:
 - **New Household**: creates a household with a placeholder name and opens it. The name is
   replaced automatically once you add a member. You see this button only if you can create
   and edit accounts.
-- **Quick Links**: icon tiles for **People**, **Households**, **Organizations** and **Find**,
+- **Quick Links**: icon tiles for **People**, **Households**, **Organizations** and **Record Finder**,
   plus **Import a File** if you can import, the links of each module your organization uses
   (**Enter a Gift**, **Log Hours**, **Enroll**), and **BarnCRM Settings** for administrators. Each has a one-line description and the same icon as its tab, and opens
   without going back to the App Launcher.
@@ -155,8 +155,8 @@ until it resumes." It goes away by itself. Admins also see **Resume Automation**
 
 Admins also see the setup checklist and status tiles with a badge
 each (for example **All Clear**, **Not Run Yet** or **Overdue**). See
-[The BarnCRM Apps and Navigation](../admin-guide/barncrm-app.md). Health Check is on the
-**Org Checkup** tab ([Health Check](../admin-guide/health-check.md)).
+[The BarnCRM Apps and Navigation](../admin-guide/barncrm-app.md). Org Checkup is on the
+**Org Checkup** tab ([Org Checkup](../admin-guide/health-check.md)).
 
 ## To Read In-App Tips
 
@@ -165,7 +165,7 @@ The first time you open some BarnCRM pages, Salesforce shows a short tip:
 | Tab | Tip title |
 |---|---|
 | **BarnCRM Settings** | Getting around BarnCRM Settings (a panel headed "BarnCRM tips") |
-| **Find** | Find exactly the records you need |
+| **Record Finder** | Find exactly the records you need |
 
 1. Read the tip.
 2. Close it (or choose **Got it**).
@@ -185,7 +185,7 @@ icon and tell screen readers "(opens in a new tab)".
 
 ## To Check a Job Notification
 
-When you start a long job yourself (an export to Files from **Find**, a Super Transformer run, an
+When you start a long job yourself (an export to Files from **Record Finder**, a Bulk Editor run, an
 undo), BarnCRM tells you when it is done.
 
 1. Look at the bell at the top of any Salesforce page. A number shows on it when something
@@ -197,25 +197,25 @@ person who started the job is told. Nightly jobs send nothing.
 
 ## To Use the Data Manager Tab
 
-You see **Data Manager** if you have the **BarnCRM Find and Export**, **BarnCRM Bulk Update**
+You see **Data Manager** if you have the **BarnCRM Record Finder and Export**, **BarnCRM Bulk Editor**
 or **BarnCRM Bulk Delete** add-on. It shows a tile (an icon, a name and one line) for each
 tool you may use, in short groups:
 
 | Group | Tile | Opens |
 |---|---|---|
-| **Find and Change** | **Find** | The **Find** tab: find records, then save or export them |
-| **Find and Change** | **Super Transformer** | Change fields on many records at once, no file needed: choose the records and the changes, preview, then run (see [Changing many records at once](super-transform.md)) |
+| **Find and Change** | **Record Finder** | The **Record Finder** tab: find records, then save or export them |
+| **Find and Change** | **Bulk Editor** | Change fields on many records at once, no file needed: choose the records and the changes, preview, then run (see [Changing many records at once](super-transform.md)) |
 | **Check and Tidy** | **Org Optimizer** | The **Org Optimizer** tab |
-| **Careful** (last) | **Delete Many Records** | **Find**, with a note: run a query, then choose **Change Records**, **Bulk Delete** (no file needed) |
+| **Careful** (last) | **Delete Many Records** | **Record Finder**, with a note: run a query, then choose **Change Records**, **Bulk Delete** (no file needed) |
 
 Deleted records go to the Recycle Bin, not away for good: choosing **Delete Many Records**
-first shows a box that says so. Choose **Continue** to go on to Find, or **Cancel** to stay on
+first shows a box that says so. Choose **Continue** to go on to Record Finder, or **Cancel** to stay on
 Data Manager. You can undo a bulk delete from **Data Jobs** for up to 15 days.
 
 1. Choose the tile you want: anywhere on it works. Not sure which? Type the task in **What Do
    You Want to Do?** above the tiles (for example "find people without email") and choose a
    result to open its tool.
-2. Under **Data Jobs**, use **Show** to filter to **All**, **Super Transformer runs** or **Bulk
+2. Under **Data Jobs**, use **Show** to filter to **All**, **Bulk Editor runs** or **Bulk
    deletes**, and press **Refresh** to see the latest.
 
 You should see: your recent jobs, newest first, each with its counts and an **Undo** while
@@ -227,7 +227,7 @@ loads with **Import Files** show in each record's **Files** list, owned by that 
 ## Common Problems
 
 - Problem: you cannot find the **BarnCRM Console** app. You have no BarnCRM role yet. Ask your admin.
-- Problem: a tab such as **Find** or **Data Manager** is missing. Those tabs appear only once
+- Problem: a tab such as **Record Finder** or **Data Manager** is missing. Those tabs appear only once
   the feature is turned on and you have the matching add-on. Ask your admin.
 - Problem: a record replaced the page instead of opening in a tab. You are in an app that is
   not a BarnCRM app. Switch to **BarnCRM Console**.

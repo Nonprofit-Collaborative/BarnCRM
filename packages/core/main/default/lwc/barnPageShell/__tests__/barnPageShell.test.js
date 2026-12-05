@@ -46,7 +46,7 @@ describe('c-barn-page-shell', () => {
         title: 'Org Optimizer',
         purpose: 'What in your org needs attention.'
       },
-      { default: 'Body', actions: 'Run Health Check' }
+      { default: 'Body', actions: 'Run Org Checkup' }
     );
 
     expect(one(element, 'icon').iconName).toBe('standard:dashboard');
@@ -129,7 +129,7 @@ describe('c-barn-page-shell', () => {
 
   it('story: footer actions and a status message', async () => {
     const element = render(
-      { title: 'Bulk Update', statusMessage: 'Preview ready.' },
+      { title: 'Bulk Editor', statusMessage: 'Preview ready.' },
       { footer: 'Back' }
     );
     await fillSlot(element, 'footer');

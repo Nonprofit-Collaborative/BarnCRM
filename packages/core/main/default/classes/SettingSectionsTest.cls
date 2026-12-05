@@ -68,7 +68,7 @@ private class SettingSectionsTest {
 			Assert.areEqual(
 				SettingSections.PEOPLE_AND_HOUSEHOLDS,
 				sections[sections.indexOf(SettingSections.DUPLICATE_MATCHING) - 1],
-				'Duplicate Matching follows People and Households, where its review list used to be'
+				'Duplicate Manager follows People and Households, where its review list used to be'
 			);
 			Assert.isTrue(
 				SettingSections.isKnown(SettingSections.RECEIPTS),

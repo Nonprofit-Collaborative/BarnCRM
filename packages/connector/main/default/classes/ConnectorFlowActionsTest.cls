@@ -1,5 +1,5 @@
 /**
- * Flows use BarnCRM Connector: Run a BarnCRM
+ * Flows use BarnCRM Integration Builder: Run a BarnCRM
  * Connector Recipe queues a run that executes as the recipe's identity, and Apply a Saved Map
  * builds and saves a record as the person running the flow.
  */

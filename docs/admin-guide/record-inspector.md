@@ -69,7 +69,7 @@ when you click **Inspect This Record**, and works as the page does below.
    report filter.
 5. Click **Open in Setup** beside a field to open that field's page in Object Manager in a new
    tab, where you can see its definition, help text and field-level security.
-6. Click **Open in Find** above the table to open Find with this kind of record already chosen,
+6. Click **Open in Record Finder** above the table to open Record Finder with this kind of record already chosen,
    ready to build a query on it.
    Click the **Where Used** button (a magnifying glass) beside a field to see which BarnCRM
    setup uses it ([Where Used and Retire a Field](where-used.md)).

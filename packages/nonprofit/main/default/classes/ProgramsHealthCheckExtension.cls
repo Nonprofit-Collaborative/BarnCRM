@@ -1,5 +1,5 @@
 /**
- * The Programs module's Health Check findings (through Core's
+ * The Programs module's Org Checkup findings (through Core's
  * extension seam). Core finds this class by name
  * (the module catalog's `Extensions__c`) and folds the findings into its one report.
  *

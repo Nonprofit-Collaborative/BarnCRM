@@ -9,7 +9,7 @@ public with sharing class ToolLink {
 	/** Data Manager's tool tiles. */
 	@NamespaceAccessible
 	public static final String DATA_MANAGER = 'DataManager';
-	/** Duplicate Matching's More Duplicate Tools. */
+	/** Duplicate Manager's More Duplicate Tools. */
 	@NamespaceAccessible
 	public static final String DUPLICATE_MATCHING = 'DuplicateMatching';
 	/** Data Manager's Find and Change group, where a tool shows unless it names another. */

@@ -81,7 +81,7 @@ private class RollupDlrsTest {
 			Assert.isNull(saved.confirmation, 'Nothing is asked');
 			Assert.isNotNull(saved.recordId, 'The rollup saves as before');
 			Assert.isNull(RollupController.getPage().rollups[0].otherToolConflict, 'The list asks nothing either');
-			Assert.isNull(new RollupsHealthCheckExtension.SameFieldCheck().run(), 'Health Check has nothing to say');
+			Assert.isNull(new RollupsHealthCheckExtension.SameFieldCheck().run(), 'Org Checkup has nothing to say');
 			Assert.isTrue(changes().isEmpty(), 'Nothing is recorded');
 		}
 	}

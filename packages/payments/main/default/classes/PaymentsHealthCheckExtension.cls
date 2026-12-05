@@ -1,5 +1,5 @@
 /**
- * Payments' checks in Health Check, in the Settings console. Core finds this class by name
+ * Payments' checks in Org Checkup, in the Settings console. Core finds this class by name
  * (the module catalog's `Extensions__c`).
  *
  * Asked only while Payments is turned on, of a viewer who may manage settings:

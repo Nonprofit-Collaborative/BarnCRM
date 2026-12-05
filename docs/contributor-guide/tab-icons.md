@@ -22,7 +22,7 @@ Rules:
 | core | Data_Manager | Custom57: BuildingBlock |
 | core | Duplicate_Matching | Custom90: Scales |
 | core | Error_Log__c | Custom53: Bell |
-| core | Find | Custom39: Telescope |
+| core | Record Finder | Custom39: Telescope |
 | core | Household_Member__c | Custom14: Hands |
 | core | Households | Custom15: People |
 | core | Import | Custom18: Form |
@@ -232,7 +232,7 @@ are nine console apps:
 - A module's catalog row (`BarnCRM_Module__mdt`) never names `Error_Log__c` in `Staff_Tabs__c`,
   since `scripts/org/module-app-tabs.py` would carry it into a staff app at deploy. Module tabs
   go before an app's Reports, Dashboards and Error Log tabs.
-- Find, Import, Bulk Update, Import Rows and Record Inspector are in no app: they open from Data
+- Record Finder, Import, Bulk Editor, Import Rows and Record Inspector are in no app: they open from Data
   Manager cards or buttons.
 
 `test_error_log_is_in_admin_apps_only_and_always_last` in

@@ -8,7 +8,7 @@ Five serve every organization, nonprofit or for-profit; four are for nonprofits.
 | App | Group | For | Pages |
 |---|---|---|---|
 | **BarnCRM Console** | Universal | Everyone with a BarnCRM role | Home, Contacts, Households, Organizations, Accounts, Addresses, Relationships, Affiliations, Household Members, Data Manager, then the everyday pages of modules with no app of their own (Forms, Form Submissions, Logic Models, Payments, Advanced Reporting) and of Scholarships and Outbound Grants |
-| **BarnCRM Admin Console** | Universal | The BarnCRM Admin role only | BarnCRM Settings, Data Manager, Duplicate Matching, Automation, every installed module's admin pages (among them Forms Home and Forms, Portal Builder Home, Portals and Portal Accesses, and Super Connector), Run Log, Error Log |
+| **BarnCRM Admin Console** | Universal | The BarnCRM Admin role only | BarnCRM Settings, Data Manager, Duplicate Manager, Automation Control, every installed module's admin pages (among them Forms Home and Forms, Portal Builder Home, Portals and Portal Accesses, and Integration Builder), Run Log, Error Log |
 | **BarnCRM Members and Partners** | Universal | Governance Hub and Memberships role holders | Governance Hub Home, Library Documents, Compliance Obligations, Agreements, Boards and Committees, Board Meetings, Processing Activities, Data Subject Requests, Data Breaches, Memberships Home, Memberships, Membership Levels, Reports, Dashboards |
 | **BarnCRM Events** | Universal | Event Management role holders | Events Home, Event Calendar, Events, Event Speakers, Venues, Reports |
 | **BarnCRM Projects** | Universal | Project Management role holders | Projects Home, Timesheet, Approvals, Requests, Projects, Time Entries, Project Expenses, Project Resources, Staffing, Project Rates, Project Invoices, Reports |
@@ -25,9 +25,9 @@ be shorter than the list.
 **BarnCRM Console** gives you one home page that tells you what to do next, a setup checklist
 that remembers how far you got, and the places you go most: your households, your people and
 your organizations. **BarnCRM Admin Console** holds every BarnCRM tool and setting in one
-place. **Super Importer**, **Find** and **Super Transformer** are not in any app's navigation:
+place. **Super Importer**, **Record Finder** and **Bulk Editor** are not in any app's navigation:
 open them from the tiles on the **Data Manager** tab, which also has tiles for **Org Optimizer**
-and **Duplicate Matching**. The raw **Import Rows** tab is in no app's navigation either: open
+and **Duplicate Manager**. The raw **Import Rows** tab is in no app's navigation either: open
 it from an import's results in Super Importer, or from the App Launcher. **Error Log** is an
 admin tool, so it is only in **BarnCRM Admin Console**, the last of its own tabs (a source
 deploy also puts it after any pages a module adds; in a package install those pages follow it,
@@ -38,11 +38,11 @@ Manager** is the last Core tab and a module's pages follow it.
 
 Each page's icon matches what it does, and the page header and its console tab show the same
 one: a gear for **BarnCRM Settings**, building blocks for **Data Manager**, a stethoscope for
-**Org Optimizer**, scales for **Duplicate Matching**, a factory for **Automation**, a bell
+**Org Optimizer**, scales for **Duplicate Manager**, a factory for **Automation Control**, a bell
 for **Error Log**, a telescope for
-**Find** and a form for **Import**. **Households** show people, **Organizations** a building,
+**Record Finder** and a form for **Import**. **Households** show people, **Organizations** a building,
 **Addresses** a map. Every BarnCRM page opens with the same page header: on Data Manager, Org
-Optimizer, Duplicate Matching, Find, Import, Super Transformer, Automation and Record Inspector
+Optimizer, Duplicate Manager, Record Finder, Import, Bulk Editor, Automation Control and Record Inspector
 the page name appears once, followed by a line saying what the page is for. On the home page the
 header is the welcome. Sections further down a page are cards. Module pages open with the same
 header, among them **Rollup Builder**, **Accounting Periods**, **Opportunity Mirror** and **Gift
@@ -61,11 +61,11 @@ is the answer to that question. You start in **BarnCRM Console**.
 | What you are looking for | Where it is |
 |---|---|
 | People, households, organizations | **BarnCRM Console** |
-| Find, Import and Super Transformer | The **Data Manager** tab, in BarnCRM Console or BarnCRM Admin Console |
+| Record Finder, Import and Bulk Editor | The **Data Manager** tab, in BarnCRM Console or BarnCRM Admin Console |
 | Setup checklist, What's new | The **Home** tab of **BarnCRM Console** |
-| Health Check | The **Org Checkup** tab in **BarnCRM Admin Console** |
+| Org Checkup | The **Org Checkup** tab in **BarnCRM Admin Console** |
 | BarnCRM Settings, Access, Module Manager, Features | **BarnCRM Settings** tab in **BarnCRM Admin Console** |
-| Org Optimizer, Duplicate Matching, Automation, Run Log, Sample Data, Error Log | **BarnCRM Admin Console** |
+| Org Optimizer, Duplicate Manager, Automation Control, Run Log, Sample Data, Error Log | **BarnCRM Admin Console** |
 | Run Log: merges, automation scans and deactivations, migrations, household adoptions, key replacements, statement and acknowledgment runs | The **Run Log** tab in **BarnCRM Admin Console** (all kinds) and in **BarnCRM Fundraising** (with the Receipt Runs and Acknowledgment Runs list views) |
 | Record Inspector | The **Inspect This Record** button at the top of the right column on Contact and Account pages (it has no tab in the apps) |
 | Rollup Builder (Rollup Builder module) | **BarnCRM Admin Console** |
@@ -81,12 +81,12 @@ is the answer to that question. You start in **BarnCRM Console**.
 | Form submissions (Forms module) | **BarnCRM Console** |
 | Building forms: Forms Home and Forms (Forms module) | **BarnCRM Admin Console** |
 | Portals (Portal Builder module) | **BarnCRM Admin Console** |
-| Super Connector (BarnCRM Connector module) | **BarnCRM Admin Console** |
+| Integration Builder (BarnCRM Integration Builder module) | **BarnCRM Admin Console** |
 
 The home page's **Modules** list names each installed module, marked **On** or **Off** (turned
 off in BarnCRM Settings, Modules), with an **Open the App** link to the app its pages are in:
 **BarnCRM Members and Partners** for Memberships, **BarnCRM Grants** for
-Scholarships and Outbound Grants. Forms, Portal Builder, Connector, Rollup Builder and
+Scholarships and Outbound Grants. Forms, Portal Builder, Integration Builder, Rollup Builder and
 the smaller modules have no app of their own: their pages are in BarnCRM Console and BarnCRM
 Admin Console.
 
@@ -135,7 +135,7 @@ from the module catalog, not from the app's own file:
 | Programs | (its own app) | **BarnCRM Admin Console**: Programs Settings |
 | Forms | **BarnCRM Console**: Forms, Form Submissions | **BarnCRM Admin Console**: Forms Home, Forms |
 | Portal Builder | | **BarnCRM Admin Console**: Portal Builder Home, Portals, Portal Accesses |
-| BarnCRM Connector | | **BarnCRM Admin Console**: Super Connector |
+| BarnCRM Integration Builder | | **BarnCRM Admin Console**: Integration Builder |
 | Memberships | **BarnCRM Members and Partners**: Memberships Home, Memberships | **BarnCRM Members and Partners** and **BarnCRM Admin Console**: Membership Levels |
 | Governance Hub (Core) | **BarnCRM Members and Partners**: Governance Hub Home, Library Documents, Compliance Obligations, Agreements, Boards and Committees, Board Meetings, Processing Activities, Data Subject Requests, Data Breaches | |
 | Project Management | (its own app) | **BarnCRM Admin Console**: Project Rates, Project Invoices |
@@ -184,7 +184,7 @@ again every hour; do not assign them by hand. A module app comes with its module
 The sets of modules with no app show a Core app instead, so everyone who works in a module
 has an app: the Forms and Scholarships and Outbound Grants sets show **BarnCRM Console**,
 **Forms Admin** also shows **BarnCRM Admin Console**, and **Portal Builder Admin** and both
-BarnCRM Connector sets show **BarnCRM Admin Console**.
+BarnCRM Integration Builder sets show **BarnCRM Admin Console**.
 
 1. Click the app launcher (the grid of dots at the top left of Salesforce).
 2. Type `BarnCRM` and choose **BarnCRM Console** (an administrator also sees **BarnCRM Admin
@@ -202,13 +202,13 @@ person what they can act on:
 | **New Person** button (opens the standard new contact form; the household is made automatically) | People who can create contacts |
 | **New Household** button | People who can create and edit accounts (BarnCRM makes the household for them; nobody needs the Household record type) |
 | **Setup Checklist** (or the **Setup Complete** tile once it is finished) | Administrators |
-| **Health Check** (a summary of its last run, with **Open Health Check**) | Administrators |
+| **Org Checkup** (a summary of its last run, with **Open Org Checkup**) | Administrators |
 | **Errors to Review** | Administrators |
 | **Rollups Last Completed** | Administrators |
 | **Seasonal Addresses Last Swapped** | Administrators |
 | **Modules** | Administrators |
 | **Files That Arrive Regularly** | Anyone who can read import templates, and only when a file is marked as arriving regularly |
-| **Quick Links**: People, Households, Organizations and Find | Everyone |
+| **Quick Links**: People, Households, Organizations and Record Finder | Everyone |
 | **Import a File** quick link | Anyone who can run an import (create Import Batches) |
 | Module quick links: **Enter a Gift** (Fundraising), **Log Hours** (Volunteers), **Enroll** (Programs, for someone who can create enrollments) | Everyone, while that module is installed and turned on in the Module Manager. Each module's links come from its row in the module catalog (`Quick_Links__c` on BarnCRM Module), never from module code; the one-line description under each comes from Core's in-app help text (BarnHelp), like the other quick links' |
 | **BarnCRM Settings** quick link | Administrators |
@@ -247,7 +247,7 @@ side in tabs across the top.
   navigation menu (the arrow next to the app name). In **BarnCRM Console**, Addresses,
   Relationships, Affiliations and Household Members follow Organizations, and Data Manager
   ends the Core part of that menu. In **BarnCRM Admin Console** the menu holds BarnCRM Settings,
-  Data Manager, Duplicate Matching, Automation, the module admin pages and Error Log. Find and
+  Data Manager, Duplicate Manager, Automation Control, the module admin pages and Error Log. Find and
   Import open as tabs from their Data Manager tiles.
 - **Close a tab** with its **x**, or right-click tabs to close several. Your open tabs are
   still there when you come back.
@@ -283,11 +283,11 @@ Admin role.
 5. Use **Next** and **Skip for Now**, or click any step's name, to move around. Skipping
    does not mark a step done: it moves the step out of the way and offers it to you again
    next time. The full walkthrough of every step is in [setup-assistant.md](setup-assistant.md).
-6. The **Health Check** tile shows a summary of its last full run: a badge (**Needs
+6. The **Org Checkup** tile shows a summary of its last full run: a badge (**Needs
    Fixing**, **Worth Knowing**, **All Clear** or **Not Run Yet**), when it ran, and how many
    findings it had to fix, to be aware of and for your information. Click **Open Health
    Check** to open the **Org Checkup** tab, where you run it again and fix what it found.
-   Opening Home never runs Health Check, so the tile costs the page nothing. The full guide
+   Opening Home never runs Org Checkup, so the tile costs the page nothing. The full guide
    is [health-check.md](health-check.md).
 7. Look at the status tiles, each with an icon and a badge. **Errors to Review** shows the
    count of new errors, with **All Clear** when there are none. If it ever shows a number,
@@ -307,7 +307,7 @@ Admin role.
     Fundraising, that is Fundraising), each with its app's logo, and says for each whether it is on or
     installed and off. Click
     **Open the Module Manager** to turn a module on or off.
-11. Use **Quick Links**, icon tiles, to open People, Households, Organizations, Find, Import a
+11. Use **Quick Links**, icon tiles, to open People, Households, Organizations, Record Finder, Import a
     File, each installed module's links (Enter a Gift, Log Hours, Enroll) or BarnCRM Settings
     without going back to the app launcher. A module link to a tab shows only to someone who
     can see that tab.
@@ -327,12 +327,12 @@ When the app you are in is a console app (tabs across the top, each holding its 
 subtabs), BarnCRM pages use those tabs instead of replacing the page you are on:
 
 - A record you open from a BarnCRM panel opens as a subtab of the tab you are in. That
-  covers the household link on a person, a record a Health Check finding names, a record
+  covers the household link on a person, a record an Org Checkup finding names, a record
   in a duplicate suggestion, and an entry in the Error Log tile. Hold Ctrl (Cmd on a Mac)
   while clicking to open the record in a new browser tab instead.
-- **BarnCRM Settings**, **Import**, **Find** and **Rollup Builder** name their tab for what
+- **BarnCRM Settings**, **Import**, **Record Finder** and **Rollup Builder** name their tab for what
   is on screen, for example "BarnCRM Settings: People and Households", "Import: donors.csv",
-  "Find: Contact" or "Rollup Builder: Household total giving", with the page's own icon.
+  "Record Finder: Contact" or "Rollup Builder: Household total giving", with the page's own icon.
 - After **Merge** or **Split** in Household Merge and Split, the household's tab refreshes
   in place, and a split opens the other household as a subtab beside it.
 
@@ -347,9 +347,9 @@ you can move, remove, or add tiles in the Lightning App Builder without any code
 1. Open the home page, click the gear icon, then **Edit Page**.
 2. Drag a tile to another region, or select it and click the delete icon to remove it.
    The BarnCRM tiles are listed under **Custom** with names that start with
-   **BarnCRM Home**; **BarnCRM Home: Health Check** is the Health Check tile. The full
-   **Health Check** panel is listed too: add it and tick
-   **Show the last result first** for the last run's summary with **Run Health Check** on
+   **BarnCRM Home**; **BarnCRM Home: Org Checkup** is the Org Checkup tile. The full
+   **Org Checkup** panel is listed too: add it and tick
+   **Show the last result first** for the last run's summary with **Run Org Checkup** on
    the home page itself.
 3. To add something of your own, drag in a standard component: **List View** (for example
    your households), **Report Chart**, or **Rich Text** for a note to your team.
@@ -372,17 +372,17 @@ compare it with the page that came with the package.
   apps in a queued job.
 - **Looking for BarnCRM Settings in BarnCRM Console.** The settings and the admin tools are in
   **BarnCRM Admin Console**, which the BarnCRM Admin role sees (and the Forms Admin, Portal
-  Builder Admin and BarnCRM Connector sets, for their own pages). **Data Manager** is in
-  BarnCRM Console too, for anyone with the Find and Export, Bulk Update or Bulk Delete
-  permission. Someone without the admin role who has the Duplicate Review permission opens Org
-  Optimizer or Duplicate Matching by typing its name in the app launcher.
-- **Looking for a Forms, Portal Builder or Connector app.** These modules have no app: form
-  submissions are in BarnCRM Console, and building forms, portals and Super Connector are in
+  Builder Admin and BarnCRM Integration Builder sets, for their own pages). **Data Manager** is in
+  BarnCRM Console too, for anyone with the Record Finder and Export, Bulk Editor or Bulk Delete
+  permission. Someone without the admin role who has the Duplicate Manager permission opens Org
+  Optimizer or Duplicate Manager by typing its name in the app launcher.
+- **Looking for a Forms, Portal Builder or Integration Builder app.** These modules have no app: form
+  submissions are in BarnCRM Console, and building forms, portals and Integration Builder are in
   BarnCRM Admin Console. Someone without the admin role who works on forms or portals opens the
   page by typing its name in the app launcher.
-- **Looking for Find, Import or Super Transformer in the navigation.** None is in any app's
-  navigation: open **Data Manager** and choose the **Find and Export Records**, **Import a
-  File** or **Super Transformer** card. Recent Super Transformer runs and their undo are under **Data
+- **Looking for Record Finder, Import or Bulk Editor in the navigation.** None is in any app's
+  navigation: open **Data Manager** and choose the **Record Finder and Export Records**, **Import a
+  File** or **Bulk Editor** card. Recent Bulk Editor runs and their undo are under **Data
   Jobs** on the same page.
 - **Wondering where the checklist went for a staff member.** The checklist, the Health
   Check and the status tiles show only to people with the Manage BarnCRM Settings

@@ -7,7 +7,7 @@ import chooseIntegrationUser from '@salesforce/apex/ConnectorRecipesController.c
 import { say as text } from 'c/connectorRecipeText';
 
 /**
- * Recipe Clock on the Recipes tab of Super Connector (design Sections 3.2 and 3.10). Each Run As lane with whether it has work and
+ * Recipe Clock on the Recipes tab of Integration Builder (design Sections 3.2 and 3.10). Each Run As lane with whether it has work and
  * whether its heartbeat is going, Pause All Recipes (org-wide), Restart Clock, and the integration
  * user: the user picker, Save User, its state, and the Setup step Salesforce leaves to a person
  * (Suspend and Resume the subscription). Connector admins only; the server checks every call.

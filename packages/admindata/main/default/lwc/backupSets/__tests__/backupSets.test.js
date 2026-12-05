@@ -150,12 +150,17 @@ describe('c-backup-sets', () => {
   });
 
   it('hides the destination choice and says why when no destination is installed', async () => {
-    const page = { ...PAGE, destination: { available: false, note: 'Install BarnCRM Connector.' } };
+    const page = {
+      ...PAGE,
+      destination: { available: false, note: 'Install BarnCRM Integration Builder.' }
+    };
     const element = await render(page);
     element.shadowRoot.querySelector('[data-action="edit-schedule"]').click();
     await flush();
     expect(one(element, 'destination')).toBeNull();
-    expect(one(element, 'destination-note').textContent).toBe('Install BarnCRM Connector.');
+    expect(one(element, 'destination-note').textContent).toBe(
+      'Install BarnCRM Integration Builder.'
+    );
   });
 
   it('shows a refusal as it came and an empty state with no sets', async () => {

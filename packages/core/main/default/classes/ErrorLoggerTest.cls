@@ -190,7 +190,7 @@ private class ErrorLoggerTest {
 		System.runAs(TestUsers.admin()) {
 			Test.startTest();
 			ErrorLogger.logMessage('The fund on this gift no longer exists.', null, 'Catastrophic');
-			ErrorLogger.logMessage('Nothing to worry about.', 'Health check', ErrorLogger.SEVERITY_INFO);
+			ErrorLogger.logMessage('Nothing to worry about.', 'Org Checkup', ErrorLogger.SEVERITY_INFO);
 			Test.stopTest();
 
 			Assert.areEqual(

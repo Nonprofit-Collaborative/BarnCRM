@@ -1,5 +1,5 @@
 /**
- * The Field Utilization tab.
+ * The Field Usage tab.
  *
  * The page picks an object, reads its plan (record totals, the fields to count and the latest
  * saved count) in one call, then asks for counts a chunk of fields at a time and fills its table
@@ -155,7 +155,7 @@ public with sharing class FieldUtilizationController {
 			}
 			return options;
 		} catch (Exception caught) {
-			throw ERRORS.wrap(caught, 'Field utilization object list');
+			throw ERRORS.wrap(caught, 'Field Usage object list');
 		}
 	}
 
@@ -196,7 +196,7 @@ public with sharing class FieldUtilizationController {
 			}
 			return planned;
 		} catch (Exception caught) {
-			throw ERRORS.wrap(caught, 'Field utilization plan');
+			throw ERRORS.wrap(caught, 'Field Usage plan');
 		}
 	}
 
@@ -240,11 +240,11 @@ public with sharing class FieldUtilizationController {
 				}
 			}
 			if (firstFailure != null) {
-				ErrorLogger.log(firstFailure, 'Field utilization count: ' + described.getName());
+				ErrorLogger.log(firstFailure, 'Field Usage count: ' + described.getName());
 			}
 			return result;
 		} catch (Exception caught) {
-			throw ERRORS.wrap(caught, 'Field utilization count');
+			throw ERRORS.wrap(caught, 'Field Usage count');
 		}
 	}
 
@@ -297,7 +297,7 @@ public with sharing class FieldUtilizationController {
 			FieldUtilizationService.save(snapshots, System.now());
 			return snapshots.size();
 		} catch (Exception caught) {
-			throw ERRORS.wrap(caught, 'Save field utilization counts');
+			throw ERRORS.wrap(caught, 'Save field usage counts');
 		}
 	}
 
@@ -322,7 +322,7 @@ public with sharing class FieldUtilizationController {
 			}
 			return listed;
 		} catch (Exception caught) {
-			throw ERRORS.wrap(caught, 'Field utilization history');
+			throw ERRORS.wrap(caught, 'Field Usage history');
 		}
 	}
 
@@ -345,7 +345,7 @@ public with sharing class FieldUtilizationController {
 			}
 			return rows;
 		} catch (Exception caught) {
-			throw ERRORS.wrap(caught, 'Field utilization snapshot rows');
+			throw ERRORS.wrap(caught, 'Field Usage snapshot rows');
 		}
 	}
 
@@ -373,7 +373,7 @@ public with sharing class FieldUtilizationController {
 			}
 			return rows.size();
 		} catch (Exception caught) {
-			throw ERRORS.wrap(caught, 'Delete field utilization snapshot');
+			throw ERRORS.wrap(caught, 'Delete field usage snapshot');
 		}
 	}
 

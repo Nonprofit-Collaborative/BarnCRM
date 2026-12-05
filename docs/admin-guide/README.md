@@ -144,24 +144,24 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 | Data Manager (one place to start a data task, and every job's Undo) | [data-manager.md](data-manager.md) | Core |
 | Importing, import undo, matching rules and Load one object | [importing.md](importing.md) | Core |
 | Creating a new field from an import | [import-new-fields.md](import-new-fields.md) | Core |
-| The Mapper and Saved Maps (one mapping screen, also drawing Super Importer's Check Columns step; maps reused by Super Importer, Super Transformer, the Opportunity mirror and the Connector) | [mapper.md](mapper.md) | Core |
+| The Field Mapper and Saved Maps (one mapping screen, also drawing Super Importer's Check Columns step; maps reused by Super Importer, Bulk Editor, the Opportunity mirror and the Integration Builder) | [mapper.md](mapper.md) | Core |
 | Super Importer rows: browse, correct and retry import rows | [import-rows.md](import-rows.md) | Core |
-| Find and export | [find.md](find.md) | Core |
-| Super Transformer runs and undo | [bulk-update.md](bulk-update.md) | Core |
-| Super Transformer (bulk change without a file or a Find query) | [super-transform.md](super-transform.md) | Core |
+| Record Finder and export | [find.md](find.md) | Core |
+| Bulk Editor runs and undo | [bulk-update.md](bulk-update.md) | Core |
+| Bulk Editor (bulk change without a file or a Record Finder query) | [super-transform.md](super-transform.md) | Core |
 | Bulk delete | [bulk-delete.md](bulk-delete.md) | Core |
 | Archive by Query (save old records to a file in Files, then delete them; optionally empty the Recycle Bin) | [archive-by-query.md](archive-by-query.md) | Core |
-| Backup Sets (saved Find queries saved to files in Files on demand; restore through Load one object) | [backup-sets.md](backup-sets.md) | BarnCRM Admin and Data Management |
-| Archive Rules (saved Find queries that move records to Files or the Archived Record big object, now or on a schedule) | [archive-rules.md](archive-rules.md) | BarnCRM Admin and Data Management |
+| Backup Sets (saved Record Finder queries saved to files in Files on demand; restore through Load one object) | [backup-sets.md](backup-sets.md) | BarnCRM Admin and Data Management |
+| Archive Rules (saved Record Finder queries that move records to Files or the Archived Record big object, now or on a schedule) | [archive-rules.md](archive-rules.md) | BarnCRM Admin and Data Management |
 | Import Files (a zip with a manifest loaded into Files linked to records, with dry run and undo) | [files-import.md](files-import.md) | Core |
-| Org Optimizer (Data Quality, Field Use, Data Dictionary, Errors, Storage and Limits, Unused Setup, Access Explorer) | [org-optimizer.md](org-optimizer.md) | BarnCRM Admin and Data Management |
+| Org Optimizer (Data Quality, Field Usage, Data Dictionary, Errors, Storage and Limits, Unused Setup, Access Explorer) | [org-optimizer.md](org-optimizer.md) | BarnCRM Admin and Data Management |
 | Data Quality (the Data Quality section of Org Optimizer) | [data-hygiene.md](data-hygiene.md) | BarnCRM Admin and Data Management |
-| Duplicates (the Duplicate Matching tab: review and matching logic; Auto-Merge, Merge Records and similar names come with BarnCRM Admin and Data Management) | [duplicates.md](duplicates.md) | Core |
-| Field Use | [field-utilization.md](field-utilization.md) | BarnCRM Admin and Data Management |
+| Duplicates (the Duplicate Manager tab: review and matching logic; Auto-Merge, Merge Records and similar names come with BarnCRM Admin and Data Management) | [duplicates.md](duplicates.md) | Core |
+| Field Usage | [field-utilization.md](field-utilization.md) | BarnCRM Admin and Data Management |
 | Data Dictionary (the Data Dictionary section of Org Optimizer) | [data-dictionary.md](data-dictionary.md) | BarnCRM Admin and Data Management |
 | Access Explorer, with Compare Two and the Modify All Report (a section of Org Optimizer) | [access-explorer.md](access-explorer.md) | BarnCRM Admin and Data Management |
 | Record Inspector (every readable field of one record, on a page of its own opened from record pages) | [record-inspector.md](record-inspector.md) | Core |
-| Where Used and Retire a Field (which BarnCRM setup uses a field or object; from the Data Dictionary, Field Use and the Record Inspector) | [where-used.md](where-used.md) | Core |
+| Where Used and Retire a Field (which BarnCRM setup uses a field or object; from the Data Dictionary, Field Usage and the Record Inspector) | [where-used.md](where-used.md) | Core |
 | Field History (changes to chosen fields of BarnCRM's own objects, beyond 20 fields, with restore) | [field-history.md](field-history.md) | Core |
 | AI-Readiness Export (the AI-Readiness Export section of Org Optimizer) | [ai-readiness-export.md](ai-readiness-export.md) | BarnCRM Admin and Data Management |
 
@@ -173,7 +173,7 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 | Your own version of an automation | [flow-templates.md](flow-templates.md) | Core |
 | Rollups | [rollups.md](rollups.md) | BarnCRM Rollup Builder |
 | Error Log and error digest | [error-log.md](error-log.md) | Core |
-| Health Check (the Org Checkup tab) | [health-check.md](health-check.md) | Core, with findings from Fundraising, Rollup Builder and Volunteers |
+| Org Checkup | [health-check.md](health-check.md) | Core, with findings from Fundraising, Rollup Builder and Volunteers |
 | Job notifications | [job-notifications.md](job-notifications.md) | Core |
 | Nightly jobs | [nightly-jobs.md](nightly-jobs.md) | Core, with jobs from every module |
 | Using BarnCRM actions with your own AI assistant | [using-barncrm-actions-with-ai.md](using-barncrm-actions-with-ai.md) | Core, Fundraising |
@@ -245,7 +245,7 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 | Feature | Page | Package |
 |---|---|---|
 | Grants: install, roles, grants and their stages, the program a grant pays for, the Grant Pipeline tab | [funders.md](funders.md) | BarnCRM Nonprofit |
-| Reporting requirements and deadlines: grant requirements, morning reminder tasks and emails, the Grants settings, overdue requirements in Health Check | [funders.md](funders.md#grant-requirements) | BarnCRM Nonprofit |
+| Reporting requirements and deadlines: grant requirements, morning reminder tasks and emails, the Grants settings, overdue requirements in Org Checkup | [funders.md](funders.md#grant-requirements) | BarnCRM Nonprofit |
 | Multi-year award schedules: payments, Build Schedule, Mark Received | [funders.md](funders.md#award-schedules) | BarnCRM Nonprofit |
 | Restricted fund tracking: the restricted ledger, its balance, received payments entered for you, the Fundraising fund a grant is booked to | [funders.md](funders.md#restricted-funds) | BarnCRM Nonprofit |
 | Deadline calendar: the Grant Calendar tab | [funders.md](funders.md#the-grant-calendar-tab) | BarnCRM Nonprofit |
@@ -254,19 +254,19 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 | Link outcomes to grant deliverables: the Logic Model Outcomes card on a requirement | [funders.md](funders.md#outcomes-a-requirement-reports-on) | BarnCRM Nonprofit |
 | Funder report merge template: Funder Report Templates | [funders.md](funders.md#funder-report-templates) | BarnCRM Nonprofit |
 | Board dashboard: the Grants Home tab | [funders.md](funders.md#the-grants-home-tab) | BarnCRM Nonprofit |
-| Address Verification: the org's own Smarty key, checks on save and nightly, corrections, the nightly limit, Health Check | [address-verification.md](address-verification.md) | BarnCRM Admin and Data Management |
+| Address Verification: the org's own Smarty key, checks on save and nightly, corrections, the nightly limit, Org Checkup | [address-verification.md](address-verification.md) | BarnCRM Admin and Data Management |
 
 ### Forms
 
 | Feature | Page | Package |
 |---|---|---|
-| Forms: install, roles, Forms Home, the Form Builder (steps, questions, records to write, conditions, preview, publish), filling in a form, matching people and organizations, public forms on a Salesforce Site (Site setup, Health Check checks, processing, integrations), files and save for later, form submissions and Process Again | [forms.md](forms.md) | BarnCRM Forms and Portals |
+| Forms: install, roles, Forms Home, the Form Builder (steps, questions, records to write, conditions, preview, publish), filling in a form, matching people and organizations, public forms on a Salesforce Site (Site setup, Org Checkup checks, processing, integrations), files and save for later, form submissions and Process Again | [forms.md](forms.md) | BarnCRM Forms and Portals |
 
 ### Event Management
 
 | Feature | Page | Package |
 |---|---|---|
-| Events: install, roles, the Events page, Repeat Event, the event page; ticket types and promo codes; the Agenda Builder; speakers; the call for speakers; sponsorship; registrations, the waitlist and the Forms link; the event dashboard and templates; volunteers; check-in and QR codes; settings, reminders, follow-ups and no-shows; the Summit Events import | [events.md](events.md) | BarnCRM Event Management |
+| Events: install, roles, the Events page, Repeat Event, the event page; ticket types and promo codes; the Agenda Builder; speakers; the call for speakers; sponsorship; registrations, the waitlist and the Forms link; the event dashboard and templates; volunteers; check-in and QR codes; settings, reminders, follow-ups and no-shows; the Summit Events import | [events.md](events.md) | BarnCRM Events |
 | Portal Builder: the integration user and its license, the External Client App, Portal Builder Home, portals and templates, sign-in settings, the WordPress plugin | [portal-builder.md](portal-builder.md) | BarnCRM Forms and Portals |
 
 ### Governance Hub
@@ -279,7 +279,7 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 
 | Feature | Page | Package |
 |---|---|---|
-| Payments: install, roles, the Site, connecting Stripe and PayPal, Payments Setup and keys, test and live mode, processing, payment statuses and refunds, Health Check checks, the seam for module builders | [payments.md](payments.md) | BarnCRM Payments |
+| Payments: install, roles, the Site, connecting Stripe and PayPal, Payments Setup and keys, test and live mode, processing, payment statuses and refunds, Org Checkup checks, the seam for module builders | [payments.md](payments.md) | BarnCRM Payments |
 | Online giving through Zapier: recipes for Givebutter, Donorbox and similar tools into Fundraising gifts | [online-giving-zapier.md](online-giving-zapier.md) | BarnCRM Nonprofit |
 
 ### Advanced Reporting
@@ -288,19 +288,19 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 |---|---|---|
 | Advanced Reporting (beta): install, access, large data volumes, the dashboards, how it relates to Salesforce reports, troubleshooting | [advanced-reporting.md](advanced-reporting.md) | BarnCRM Admin and Data Management |
 
-### BarnCRM Connector
+### BarnCRM Integration Builder
 
 | Feature | Page | Package |
 |---|---|---|
-| Connections (beta): install, the four sign-in kinds, the Secret URL notice, the one Setup step and Check Again, Check Connection, Replace Key, Disconnect and Delete, access, Health Check, removing it | [connector.md](connector.md) | BarnCRM Connector |
+| Connections (beta): install, the four sign-in kinds, the Secret URL notice, the one Setup step and Check Again, Check Connection, Replace Key, Disconnect and Delete, access, Org Checkup, removing it | [connector.md](connector.md) | BarnCRM Integration Builder |
 
 ### Project Management
 
 | Feature | Page | Package |
 |---|---|---|
-| Project Management: install, access, settings, projects, phases, tasks and milestones, templates (Salesforce Implementation, Program Launch, your own), time entries, assignments, budgets, utilization, Export Billable Time, health, status updates, the Projects at Risk card, reports | [projects.md](projects.md) | BarnCRM Project Management |
-| Project Management PSA: settings per part, who approves, rate cards, timesheets and approvals, expenses, resources and staffing, billing types and invoices, Pay Online through BarnCRM Payments, financials and recognized revenue, change requests | [projects-psa.md](projects-psa.md) | BarnCRM Project Management |
-| Project Management requests and issues: settings, assigning and queues, the request life cycle, shared and internal comments, Create Task and Create Change Request, reports | [projects-requests.md](projects-requests.md) | BarnCRM Project Management |
+| Project Management: install, access, settings, projects, phases, tasks and milestones, templates (Salesforce Implementation, Program Launch, your own), time entries, assignments, budgets, utilization, Export Billable Time, health, status updates, the Projects at Risk card, reports | [projects.md](projects.md) | BarnCRM Projects |
+| Project Management PSA: settings per part, who approves, rate cards, timesheets and approvals, expenses, resources and staffing, billing types and invoices, Pay Online through BarnCRM Payments, financials and recognized revenue, change requests | [projects-psa.md](projects-psa.md) | BarnCRM Projects |
+| Project Management requests and issues: settings, assigning and queues, the request life cycle, shared and internal comments, Create Task and Create Change Request, reports | [projects-requests.md](projects-requests.md) | BarnCRM Projects |
 
 ### Scholarships and Outbound Grants
 

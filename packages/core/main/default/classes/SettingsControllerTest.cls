@@ -710,7 +710,7 @@ private class SettingsControllerTest {
 					Changed_At__c = System.now()
 				),
 				new Setting_Change__c(
-					Setting_Name__c = 'Health Check: Create the missing rollups',
+					Setting_Name__c = 'Org Checkup: Create the missing rollups',
 					Changed_By__c = UserInfo.getUserId(),
 					Changed_At__c = System.now().addMinutes(-1)
 				)
@@ -729,7 +729,7 @@ private class SettingsControllerTest {
 				'A setting reads as its label, not its API name: ' + names
 			);
 			Assert.isTrue(
-				names.contains('Health Check: Create the missing rollups'),
+				names.contains('Org Checkup: Create the missing rollups'),
 				'A row that is not a setting reads as it was stored: ' + names
 			);
 		}

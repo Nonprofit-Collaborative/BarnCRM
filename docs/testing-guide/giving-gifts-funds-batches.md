@@ -435,7 +435,7 @@ Hal,Badfund,hal.badfund@example.org,30,2026-10-05,Cash,,Genral Fund,TX-T-3
 | 2 | Wait for processing; open the appeal's gifts. | A **Pending** gift of 25 with a **Payment Reference**; after Payments cancels the abandoned checkout, **Cancelled**. |
 | 3 | Send the form with the amount blank or 0. | The form refuses a blank amount; for 0, "something went wrong" and nothing is stored. |
 | 4 | Send the form for amount 3. | "Something went wrong", no checkout, nothing stored; the Error Log says the amount is below the page minimum of 5.00 (**Donation page minimum amount** in Settings, Fundraising section). |
-| 5 | Open **Health Check** after editing the "Give" form to remove the `amount` question and publishing it. | `Donation Forms Without an Amount Question` links Winter Coats. Put the question back and publish: the finding is gone. |
+| 5 | Open **Org Checkup** after editing the "Give" form to remove the `amount` question and publishing it. | `Donation Forms Without an Amount Question` links Winter Coats. Put the question back and publish: the finding is gone. |
 | 6 | On Payments Setup, clear the Stripe keys; reload the page. | The appeal shows with "Online giving for this appeal is not open right now" and no form. |
 
 **Cleanup:** enter the Stripe test keys again; delete the gifts; untick **Donation Page**.

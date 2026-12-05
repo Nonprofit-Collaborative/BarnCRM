@@ -1,5 +1,5 @@
 /**
- * The BarnCRM Connector webhook receiver (design Sections 3.3 and
+ * The BarnCRM Integration Builder webhook receiver (design Sections 3.3 and
  * 3.3a), on the org's Salesforce Site for its guest user
  * (`Connector_Webhook_Guest`):
  *

@@ -85,7 +85,7 @@ dashboard does.
   shipped reports and dashboards are unchanged. Advanced Reporting adds what they do poorly:
   fields across lookups and related records in one widget, totals of related records per row,
   and dashboard filters that reach every widget, with each person seeing only their own records.
-- **Find** uses the same query checks.
+- **Record Finder** uses the same query checks.
 
 ## Troubleshooting
 

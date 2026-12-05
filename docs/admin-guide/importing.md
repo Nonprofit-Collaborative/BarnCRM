@@ -50,7 +50,7 @@ is on, the **Super Importer** tab is for anyone with the **Manage BarnCRM Settin
 (see [Data Manager](data-manager.md)). If you do not see the tile, ask whoever set up your org
 to give you the BarnCRM Admin role on the **Access** page.
 
-Every import, Super Transformer run ([Super Transformer runs and undo](bulk-update.md)) and bulk delete
+Every import, Bulk Editor run ([Bulk Editor runs and undo](bulk-update.md)) and bulk delete
 ([Bulk delete](bulk-delete.md)) is saved as one **Data Job** record, with its counts, run log
 and undo deadline. In reports and list views look for **Data Jobs**; the object's API name,
 `Import_Batch__c`, has not changed.
@@ -154,8 +154,8 @@ pipes) or an Excel workbook (.xlsx). A small one is best for the first run: five
    columns keep their choice) and **Save as Map** (type a name and press **Save as Map** to
    keep these columns as a map other tools can use). A message says how many columns a map set
    and how many of its columns this file or template could not use. The template keeps its own
-   copy, so a map changed later never changes it. Maps are made and changed in the Mapper
-   ([The Mapper and Saved Maps](mapper.md)).
+   copy, so a map changed later never changes it. Maps are made and changed in the Field Mapper
+   ([The Field Mapper and Saved Maps](mapper.md)).
 4. Choose how rows are matched. **Email exact** is the safe default for people. Read the
    sentence under each rule before you change it: **Name plus postal code** will treat two
    different people who share a name at one address as the same person. If the file has
@@ -375,7 +375,7 @@ undo, which never reads the rows. A preview whose rows were deleted cannot be co
 row that was deleted cannot be retried: upload the file again.
 
 The nightly **Record Cleanup** job applies this choice (it runs at twenty past one in the
-morning, as part of the nightly run Health Check reports on). Record Cleanup also deletes an
+morning, as part of the nightly run Org Checkup reports on). Record Cleanup also deletes an
 import you started and abandoned in Draft, Parsing or Preview, with its rows, once it is
 older than **Days to keep import history** (365 days by default; see [Nightly Jobs](nightly-jobs.md)).
 
@@ -397,7 +397,7 @@ than you expect, that file has not been loaded this month.
 Marking a template recurring changes nothing about how its files are imported. Super
 Importer never fetches or loads a file on its own: every file is still uploaded, previewed and
 imported by a person, because an import nobody watched is an import nobody checked. When the
-optional BarnCRM Connector module is installed, a recipe can load rows through a template on a
+optional BarnCRM Integration Builder module is installed, a recipe can load rows through a template on a
 schedule, committing only when its dry run is inside limits you set and otherwise leaving the
 data job here for you to check (see
 [Scheduled Imports](connector.md#scheduled-imports-load-rows-with-an-import-template)). Its data
@@ -438,7 +438,7 @@ browser too old to open a workbook says so; save the sheet as CSV instead. So do
 too large to open in the browser (more than 500,000 rows or 1,000 columns, or a sheet over
 100 MB once unpacked).
 
-**A phone number from a Find export starts with a single quote.** Find puts one quote before a
+**A phone number from a Record Finder export starts with a single quote.** Record Finder puts one quote before a
 value that starts with = + - or @, so a spreadsheet does not run it as a formula. The import
 takes that one quote off, so `'+44 20 7946 0000` loads as `+44 20 7946 0000`. A value that
 starts with a quote followed by anything else loads as it is.
@@ -761,7 +761,7 @@ A module can also ship a ready-made template that loads one object, such as a sh
 volunteer hours. It appears under **Your Templates** like any shipped template, but only in an org
 that has the object and every field it uses, and where the template's people (Contacts or
 person Accounts) match yours; otherwise it is left out, and the reason is on the Error Log
-(Health Check). You can edit it or switch it off like any other template.
+(Org Checkup). You can edit it or switch it off like any other template.
 
 1. Open the **Super Importer** tab and choose **One Kind of Record** (or **Delete the Records a File
    Lists**). A template you made before is under **Your Templates**. For a file of several

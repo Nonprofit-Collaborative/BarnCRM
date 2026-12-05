@@ -60,15 +60,15 @@ Do these in order.
 3. **Hold these permission sets.** A System Administrator is not a BarnCRM Admin. Open
    **BarnCRM Settings**, **Access**, find yourself in **Find a person**, choose **BarnCRM
    Admin** and select **Give Access** (see [Access](../admin-guide/access.md)). That role
-   already carries Find and Export and Bulk Update. Add these under **Extra Permissions** only
+   already carries Record Finder and Export and Bulk Editor. Add these under **Extra Permissions** only
    while a script needs them, and remove them afterwards:
 
    | Extra permission | Give it for | Remove it |
    |---|---|---|
-   | BarnCRM Duplicate Review | T-DUP scripts, smoke item 13 | When the duplicate scripts are done |
+   | BarnCRM Duplicate Manager | T-DUP scripts, smoke item 13 | When the duplicate scripts are done |
    | BarnCRM Erase People | T-ERASE-01 and T-ERASE-02, smoke item 15, on fixture records only | Straight after that script |
    | BarnCRM Metadata Admin | Only for a test user who is not a BarnCRM Admin and must save custom metadata (BarnCRM Admin already includes it) | When those are done |
-   | BarnCRM Bulk Delete | The delete scripts in [Super Transformer and bulk delete](bulk-update-and-delete.md), on `Bulkdeltest` contacts only | Straight after |
+   | BarnCRM Bulk Delete | The delete scripts in [Bulk Editor and bulk delete](bulk-update-and-delete.md), on `Bulkdeltest` contacts only | Straight after |
 
 4. **First-run setup and the household catch-up.** The setup window (T-SA-01) shows to every
    user until someone with **Manage BarnCRM Settings** finishes it, and only that person gets
@@ -92,13 +92,13 @@ Do these in order.
 
    The household then reads **3** members. **Wherever a
    script says Garcia, read Zztest**: The Garcia Family is The Zztest Family,
-   `harper.garcia1@example.org` is `harper.zztest1@example.org`, and a Find or Super Transformer
+   `harper.garcia1@example.org` is `harper.zztest1@example.org`, and a Record Finder or Bulk Editor
    condition **Last Name equals Garcia** is **Last Name equals Zztest**. With the fixture in
    place, T-IMP-01 gives the counts it states (3 created, 0 updated, 1 matched, 1 rejected);
    without Harper they would be 4, 0, 0, 1. Test emails use `example.org`, so none matches a
    real person.
-6. **Check the count before anything bulk.** Before a Super Transformer run, a bulk delete, an import
-   or an erase, the preview must name only fixture records: a Super Transformer run on `Zztest` shows 3
+6. **Check the count before anything bulk.** Before a Bulk Editor run, a bulk delete, an import
+   or an erase, the preview must name only fixture records: a Bulk Editor run on `Zztest` shows 3
    records, a bulk delete on `Bulkdeltest` shows 3, an import shows only the rows in the
    test file. If it shows more, cancel and fix the condition. Never use a condition that can
    match a real person, and never choose a real record in a merge, move, erase or relationship
@@ -212,8 +212,8 @@ Steps:
    private browser window for each user so sessions do not mix. To get a password instead,
    run `sf org generate password --target-org <alias> --on-behalf-of <username>`.
 
-Feature permission sets (**BarnCRM Bulk Update**, **BarnCRM Bulk Delete**, **BarnCRM Erase
-People**, **BarnCRM Duplicate Review** and the rest) are given to the staff and read-only users
+Feature permission sets (**BarnCRM Bulk Editor**, **BarnCRM Bulk Delete**, **BarnCRM Erase
+People**, **BarnCRM Duplicate Manager** and the rest) are given to the staff and read-only users
 only when a script says so. Many negative scripts depend on those users not having them. The
 admin already holds every Core set, these included, because the create script assigns them all:
 that is more than a real BarnCRM Admin holds, so test a permission's absence with the staff

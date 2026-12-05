@@ -971,7 +971,7 @@ if [[ "$CORE_ONLY" -eq 0 ]]; then
   MODULES+=(memberships)
   # Project Management depends on Core only (project management module).
   MODULES+=(projects)
-  # BarnCRM Connector depends on Core only.
+  # BarnCRM Integration Builder depends on Core only.
   MODULES+=(connector)
   # Admin and Data Management (Org Optimizer, Advanced Reporting, Address Verification and the
   # Migration Assistant) depends on Core only; Core finds each area by the class its catalog
@@ -1086,7 +1086,7 @@ if [[ "$CORE_ONLY" -eq 0 ]]; then
   # letters and import templates, each module's automation switches, its admin permission set
   # for the person deploying): a deployment runs no post-install. Each module's runSetup is
   # exactly what its install runs, safe on an org that already has them, and it records the
-  # module in the setup marker so Health Check does not offer Finish Setup here (FS1). Skipped
+  # module in the setup marker so Org Checkup does not offer Finish Setup here (FS1). Skipped
   # with SOURCE_POST_INSTALL=0, because the Apex tests assume an org with no funds and no saved
   # BarnCRM Settings.
   if [[ "$SOURCE_POST_INSTALL" == "1" ]]; then
@@ -1097,7 +1097,7 @@ if [[ "$CORE_ONLY" -eq 0 ]]; then
       echo "== Running the ${module} module's setup steps =="
       if ! printf '%s\n' "new ${module}PostInstall().runSetup(UserInfo.getUserId());" |
         sf apex run --target-org "$ALIAS"; then
-        echo "The ${module} module's setup steps did not run. Run them from Health Check or the"
+        echo "The ${module} module's setup steps did not run. Run them from Org Checkup or the"
         echo "Modules page with Finish Setup, which runs exactly the same steps."
       fi
     done

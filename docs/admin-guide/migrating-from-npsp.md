@@ -109,7 +109,7 @@ version ships, so the **Import** tab normally lists them already. An upgrade nev
 template you have edited. A shipped template you deleted comes back on the next upgrade: switch
 it off instead if you do not want it in the list.
 
-If one is missing (an install that logged a problem, for example), add it from Health Check:
+If one is missing (an install that logged a problem, for example), add it from Org Checkup:
 
 1. Open the **BarnCRM Admin Console** app and click the **Org Checkup** tab.
 2. The last run opens (click **Run Again** if it is from earlier). A finding reads "3 shipped

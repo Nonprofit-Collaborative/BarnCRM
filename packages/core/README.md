@@ -34,7 +34,7 @@ classes, behind dynamic Apex.
   Builder module (`packages/rollups`); without it Core's calls do nothing.
 - **Import framework**: `Import_Template__c`, `Import_Batch__c`, `Import_Row__c`, and the
   wizard that lets an admin load a spreadsheet without a consultant.
-- **Health Check**: org shape and license detection, missing permission assignments, orphaned
+- **Org Checkup**: org shape and license detection, missing permission assignments, orphaned
   records, coexistence conflicts, and the checks modules add through `HealthCheckExtension`
   (rollup schedule staleness comes from the Rollup Builder module), on the Org Checkup tab.
 - **Sample data**: the loader, Core's sample set and the Sample Data tab, plus the framework

@@ -336,7 +336,7 @@ export default class AiReadinessExport extends LightningElement {
     });
   }
 
-  /** Fill rates by object, from Field Utilization's counting; objects it cannot count are noted. */
+  /** Fill rates by object, from Field Usage's counting; objects it cannot count are noted. */
   async readAllFillRates(run, objects, notes) {
     const fillRates = {};
     const skipped = [];

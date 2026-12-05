@@ -1,5 +1,5 @@
 /**
- * The runner chains of BarnCRM Connector, one per lane (design Sections 3.2, 3.7 and 4). A lane's start event trigger calls `start`, so the job runs as
+ * The runner chains of BarnCRM Integration Builder, one per lane (design Sections 3.2, 3.7 and 4). A lane's start event trigger calls `start`, so the job runs as
  * that lane's identity (the Automated Process user, or the integration user), never as the person
  * who pressed Run Now; asynchronous Apex keeps that identity in every job it chains. Each
  * job runs the runs taken for it (Running, `ConnectorRunStore.claim`) until the transaction nears

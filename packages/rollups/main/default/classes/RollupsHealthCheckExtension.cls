@@ -1,5 +1,5 @@
 /**
- * The rollup engine's Health Check findings and its one fix: shipped rollups that are missing, nightly rollups with no
+ * The rollup engine's Org Checkup findings and its one fix: shipped rollups that are missing, nightly rollups with no
  * nightly run, and a Rollup Queue that failed or stalled. Core finds this class by name
  * (`HealthCheckExtensions`) and folds the findings into its report; an org without the Rollup
  * Builder module has no rollups, so it has none of these findings.
@@ -14,7 +14,7 @@ public with sharing class RollupsHealthCheckExtension implements HealthCheckExte
 	/** The fix that creates the shipped rollups this org does not have. */
 	public static final String FIX_KEY_RESTORE_ROLLUPS = 'restoreShippedRollups';
 
-	/** How long a Pending entry may wait before Health Check calls the queue stuck. */
+	/** How long a Pending entry may wait before Org Checkup calls the queue stuck. */
 	@TestVisible
 	private static Integer queueStuckAfterMinutes = 60;
 

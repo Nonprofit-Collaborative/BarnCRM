@@ -3,7 +3,7 @@
   <apiVersion>67.0</apiVersion>
   <description>
     Shared filter builder: rows of field, operator and value plus optional condition logic over
-    one object. Used by Find, Rollup Builder and Super Transformer.
+    one object. Used by Record Finder, Rollup Builder and Bulk Editor.
   </description>
   <isExposed>true</isExposed>
 </LightningComponentBundle>

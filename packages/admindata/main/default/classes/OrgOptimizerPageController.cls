@@ -1,7 +1,7 @@
 /**
- * The Org Optimizer page's two tile badges: the unread Error Log count and the last Health Check
+ * The Org Optimizer page's two tile badges: the unread Error Log count and the last Org Checkup
  * run. Both are Core's (`ErrorLogController.tile`, `HealthCheckLastRun.read`), reached from here
- * since a component may call only Apex in its own package. Health Check itself is on Core's Org
+ * since a component may call only Apex in its own package. Org Checkup itself is on Core's Org
  * Checkup tab, which the page opens.
  */
 public with sharing class OrgOptimizerPageController {
@@ -11,7 +11,7 @@ public with sharing class OrgOptimizerPageController {
 		return ErrorLogController.tile(rowCount);
 	}
 
-	/** When Health Check last ran in full and its counts, without running it. */
+	/** When Org Checkup last ran in full and its counts, without running it. */
 	@AuraEnabled
 	public static HealthCheckLastRun.Summary getLastRun() {
 		try {

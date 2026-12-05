@@ -29,7 +29,7 @@
         <categories>HealthCheck</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Health Check: one open application past its deadline</shortDescription>
+        <shortDescription>Org Checkup: one open application past its deadline</shortDescription>
         <value>1 Grant Application Is Past Its Deadline</value>
     </labels>
     <labels>
@@ -37,7 +37,7 @@
         <categories>HealthCheck</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Health Check: open applications past deadline; {0} is how many</shortDescription>
+        <shortDescription>Org Checkup: open applications past deadline; {0} is how many</shortDescription>
         <value>{0} Grant Applications Are Past Their Deadline</value>
     </labels>
     <labels>
@@ -205,7 +205,7 @@
         <categories>NightlyJobs</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Health Check nightly jobs list: the grant reminder run</shortDescription>
+        <shortDescription>Org Checkup nightly jobs list: the grant reminder run</shortDescription>
         <value>Grant Requirement Reminders</value>
     </labels>
     <labels>
@@ -213,7 +213,7 @@
         <categories>HealthCheck</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Health Check: one overdue grant requirement</shortDescription>
+        <shortDescription>Org Checkup: one overdue grant requirement</shortDescription>
         <value>1 Grant Requirement Is Overdue</value>
     </labels>
     <labels>
@@ -221,7 +221,7 @@
         <categories>HealthCheck</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Health Check: overdue grant requirements; {0} is how many</shortDescription>
+        <shortDescription>Org Checkup: overdue grant requirements; {0} is how many</shortDescription>
         <value>{0} Grant Requirements Are Overdue</value>
     </labels>
     <labels>

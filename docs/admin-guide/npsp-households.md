@@ -101,7 +101,7 @@ When you are ready for BarnCRM to keep your households:
 3. In BarnCRM Settings, **General**, choose **Turn On** in the **Households** row.
 
 An org upgraded with Households already on keeps it on, and its row shows the same
-explanation until both are done, so you know to finish them. Health Check also watches for it:
+explanation until both are done, so you know to finish them. Org Checkup also watches for it:
 if Households is on and NPSP households come into use afterwards, it reports **NPSP and
 BarnCRM Both Make Households** with a button to this panel (with BarnCRM Admin and Data Management installed)
 or to **General** (without it).

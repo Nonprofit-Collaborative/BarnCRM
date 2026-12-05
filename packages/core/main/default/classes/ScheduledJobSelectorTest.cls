@@ -114,7 +114,7 @@ private class ScheduledJobSelectorTest {
 
 			Assert.isFalse(whileActive.contains(OTHER_JOB), 'A job of an active owner is not named');
 			Assert.isTrue(afterLeaving.contains(OTHER_JOB), 'The job is named');
-			Assert.areEqual(afterLeaving, fixScope, 'and Health Check\'s reschedule fix covers exactly those');
+			Assert.areEqual(afterLeaving, fixScope, 'and Org Checkup\'s reschedule fix covers exactly those');
 		}
 	}
 
@@ -139,7 +139,7 @@ private class ScheduledJobSelectorTest {
 			Assert.areEqual(
 				new List<String>{ OTHER_JOB },
 				stoppedOnly,
-				'A job Health Check never schedules is stopped and named'
+				'A job Org Checkup never schedules is stopped and named'
 			);
 		}
 	}

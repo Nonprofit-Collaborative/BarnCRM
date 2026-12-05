@@ -528,7 +528,7 @@ private class ConnectorConnectionsControllerTest {
 			];
 			Assert.areEqual(1, journal.size(), 'One Run Log row (F11)');
 			Assert.isFalse(journal[0].Message__c.contains(KEY), 'Never the key');
-			Assert.areEqual(1, ConnectorConnections.keysReplacedSince(7).size(), 'Listed for Health Check');
+			Assert.areEqual(1, ConnectorConnections.keysReplacedSince(7).size(), 'Listed for Org Checkup');
 			Assert.isTrue(fake.credentials[0].credentials.get('Token').encrypted, 'Encrypted');
 		}
 	}

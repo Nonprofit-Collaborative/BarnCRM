@@ -5,15 +5,15 @@
         <categories>FieldUtilization</categories>
         <language>en_US</language>
         <protected>false</protected>
-        <shortDescription>Field Use: page title</shortDescription>
-        <value>Field Use</value>
+        <shortDescription>Field Usage: page title</shortDescription>
+        <value>Field Usage</value>
     </labels>
     <labels>
         <fullName>Core_FieldUtilization_ChooseLabel</fullName>
         <categories>FieldUtilization</categories>
         <language>en_US</language>
         <protected>false</protected>
-        <shortDescription>Field utilization: object picker label</shortDescription>
+        <shortDescription>Field Usage: object picker label</shortDescription>
         <value>Kind of record</value>
     </labels>
     <labels>
@@ -21,7 +21,7 @@
         <categories>FieldUtilization</categories>
         <language>en_US</language>
         <protected>false</protected>
-        <shortDescription>Field utilization: count again button</shortDescription>
+        <shortDescription>Field Usage: count again button</shortDescription>
         <value>Count Again</value>
     </labels>
     <labels>
@@ -29,7 +29,7 @@
         <categories>FieldUtilization</categories>
         <language>en_US</language>
         <protected>false</protected>
-        <shortDescription>Field utilization: save button</shortDescription>
+        <shortDescription>Field Usage: save button</shortDescription>
         <value>Save Snapshot</value>
     </labels>
     <labels>
@@ -37,7 +37,7 @@
         <categories>FieldUtilization</categories>
         <language>en_US</language>
         <protected>false</protected>
-        <shortDescription>Field utilization: previous saved count date</shortDescription>
+        <shortDescription>Field Usage: previous saved count date</shortDescription>
         <value>Saved and Change compare with the counts saved</value>
     </labels>
     <labels>
@@ -45,7 +45,7 @@
         <categories>FieldUtilization</categories>
         <language>en_US</language>
         <protected>false</protected>
-        <shortDescription>Field utilization: Record type column</shortDescription>
+        <shortDescription>Field Usage: Record type column</shortDescription>
         <value>Record Type</value>
     </labels>
     <labels>
@@ -53,7 +53,7 @@
         <categories>FieldUtilization</categories>
         <language>en_US</language>
         <protected>false</protected>
-        <shortDescription>Field utilization: Filled column</shortDescription>
+        <shortDescription>Field Usage: Filled column</shortDescription>
         <value>Filled</value>
     </labels>
     <labels>
@@ -61,7 +61,7 @@
         <categories>FieldUtilization</categories>
         <language>en_US</language>
         <protected>false</protected>
-        <shortDescription>Field utilization: With a value column</shortDescription>
+        <shortDescription>Field Usage: With a value column</shortDescription>
         <value>With a Value</value>
     </labels>
     <labels>
@@ -69,7 +69,7 @@
         <categories>FieldUtilization</categories>
         <language>en_US</language>
         <protected>false</protected>
-        <shortDescription>Field utilization: Records column</shortDescription>
+        <shortDescription>Field Usage: Records column</shortDescription>
         <value>Records</value>
     </labels>
     <labels>
@@ -77,7 +77,7 @@
         <categories>FieldUtilization</categories>
         <language>en_US</language>
         <protected>false</protected>
-        <shortDescription>Field utilization: Saved percent column</shortDescription>
+        <shortDescription>Field Usage: Saved percent column</shortDescription>
         <value>Saved</value>
     </labels>
     <labels>
@@ -85,7 +85,7 @@
         <categories>FieldUtilization</categories>
         <language>en_US</language>
         <protected>false</protected>
-        <shortDescription>Field utilization: Change column</shortDescription>
+        <shortDescription>Field Usage: Change column</shortDescription>
         <value>Change Since Saved Count</value>
     </labels>
     <labels>
@@ -93,7 +93,7 @@
         <categories>FieldUtilization</categories>
         <language>en_US</language>
         <protected>false</protected>
-        <shortDescription>Field utilization: Sampled column</shortDescription>
+        <shortDescription>Field Usage: Sampled column</shortDescription>
         <value>Sampled</value>
     </labels>
     <labels>
@@ -101,7 +101,7 @@
         <categories>FieldUtilization</categories>
         <language>en_US</language>
         <protected>false</protected>
-        <shortDescription>Field utilization: Default Value column</shortDescription>
+        <shortDescription>Field Usage: Default Value column</shortDescription>
         <value>Default Value</value>
     </labels>
     <labels>
@@ -109,7 +109,7 @@
         <categories>FieldUtilization</categories>
         <language>en_US</language>
         <protected>false</protected>
-        <shortDescription>Field utilization: At Default column (share of records holding the default)</shortDescription>
+        <shortDescription>Field Usage: At Default column (share of records holding the default)</shortDescription>
         <value>At Default</value>
     </labels>
 </CustomLabels>

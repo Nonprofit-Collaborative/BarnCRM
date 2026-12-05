@@ -44,5 +44,5 @@ rebuilds every packaged asset and the copies here from `hires/`.
 | `barncrm-portal-logo.png` | `BarnCRM_Patch_Portal_Logo` | forms | BarnCRM Portal Builder |
 | `barncrm-memberships-logo.png` | `BarnCRM_Patch_Memberships_Logo` | memberships | BarnCRM Memberships |
 | `barncrm-scholarships-logo.png` | `BarnCRM_Patch_Scholarships_Logo` | nonprofit | BarnCRM Scholarships |
-| `barncrm-connector-logo.png` | `BarnCRM_Connector_Patch_Logo` | connector | BarnCRM Connector |
+| `barncrm-connector-logo.png` | `BarnCRM_Connector_Patch_Logo` | connector | BarnCRM Integration Builder |
 | (none) | Static resource `BarnPatchWelcome` | core | BarnCRM Home welcome |

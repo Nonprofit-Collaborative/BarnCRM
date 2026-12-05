@@ -20,7 +20,7 @@ Each table has **Download CSV**, which saves what it shows.
 
 Access Explorer uses the [Access page](access.md)'s words. Wherever a row is a BarnCRM role or
 an extra permission, its name says so, for example **Team Member (BarnCRM role)** or **BarnCRM
-Bulk Update (extra permission)**, so a role you gave on the Access page is easy to find. The **Kind**
+Bulk Editor (extra permission)**, so a role you gave on the Access page is easy to find. The **Kind**
 column still shows the Salesforce kind (**Permission Set Group** for a role, **Permission Set**
 for an extra permission).
 
@@ -172,11 +172,11 @@ yourself the BarnCRM Access Manager permission set (Salesforce licenses only) to
 
 **Forgetting the Tab Access Check.** Someone given a BarnCRM role in Setup gets the matching tabs
 at the next hourly Tab Access Check. If **BarnCRM Roles and Extra Permissions** says the check is not
-scheduled, run **Health Check** and use its **Schedule All Nightly Jobs** fix.
+scheduled, run **Org Checkup** and use its **Schedule All Nightly Jobs** fix.
 
 ## Related
 
 - [Access](access.md)
 - [Org Optimizer](org-optimizer.md)
-- [Health Check](health-check.md)
+- [Org Checkup](health-check.md)
 - [Data Dictionary](data-dictionary.md)

@@ -3,15 +3,15 @@
 ## What It Does
 
 BarnCRM is one suite of tools that comes in two editions. Both have the full core suite of
-tools: people, households, relationships, addresses, imports with undo, Find and Super Transformer,
-duplicate review, Health Check, sample data, settings and the rest of BarnCRM Core. Both
+tools: people, households, relationships, addresses, imports with undo, Record Finder and Bulk Editor,
+duplicate review, Org Checkup, sample data, settings and the rest of BarnCRM Core. Both
 editions offer the optional BarnCRM Admin and Data Management package (Org Optimizer, Advanced
 Reporting, Address Verification and the Migration Assistant).
 
 | Edition | For | What BarnCRM shows |
 |---|---|---|
-| **Standard Edition** | Any Salesforce org: businesses, clubs, associations, any organization | The core suite and the modules every edition offers: BarnCRM Rollup Builder, BarnCRM Forms, BarnCRM Event Management, BarnCRM Portal Builder and the other modules both editions offer. No nonprofit modules are listed or offered anywhere. |
-| **Nonprofit Edition** | Nonprofits, or any organization that wants the nonprofit tools | The core suite, BarnCRM Rollup Builder, BarnCRM Forms, BarnCRM Event Management, BarnCRM Portal Builder, the other modules both editions offer, and the nonprofit modules: BarnCRM Fundraising, BarnCRM Volunteers, BarnCRM Programs, BarnCRM Logic Models, BarnCRM Grants and BarnCRM Scholarships and Outbound Grants, installed together as one package, BarnCRM Nonprofit. |
+| **Standard Edition** | Any Salesforce org: businesses, clubs, associations, any organization | The core suite and the modules every edition offers: BarnCRM Rollup Builder, BarnCRM Forms, BarnCRM Events, BarnCRM Portal Builder and the other modules both editions offer. No nonprofit modules are listed or offered anywhere. |
+| **Nonprofit Edition** | Nonprofits, or any organization that wants the nonprofit tools | The core suite, BarnCRM Rollup Builder, BarnCRM Forms, BarnCRM Events, BarnCRM Portal Builder, the other modules both editions offer, and the nonprofit modules: BarnCRM Fundraising, BarnCRM Volunteers, BarnCRM Programs, BarnCRM Logic Models, BarnCRM Grants and BarnCRM Scholarships and Outbound Grants, installed together as one package, BarnCRM Nonprofit. |
 
 The edition decides what BarnCRM shows and offers. It never installs, removes or changes
 anything: every module is a separate package that you install yourself through Salesforce's
@@ -41,7 +41,7 @@ These are the places that depend on the edition.
 | Setup Assistant, module step | Core, BarnCRM Rollup Builder, plus any module that is already installed | Core, BarnCRM Rollup Builder and all five nonprofit modules, each Present or Not installed with its Install link |
 | BarnCRM Settings, Modules ([Module Manager](module-manager.md)) | The same list as the module step, Installed with an app link, or Not installed with Install | The same list as the module step, Installed with an app link, or Not installed with Install |
 | BarnCRM home page, Modules card | The same list | The same list |
-| Health Check, "The Gift Transaction Mirror Is in the Fundraising Module" (Nonprofit Cloud orgs only) | Not shown | Shown when BarnCRM Fundraising is not installed |
+| Org Checkup, "The Gift Transaction Mirror Is in the Fundraising Module" (Nonprofit Cloud orgs only) | Not shown | Shown when BarnCRM Fundraising is not installed |
 | Setup Assistant, first step | Edition shown read-only | Edition shown read-only, with the BarnCRM Fundraising install link while it is not installed |
 
 Before anyone has chosen an edition, BarnCRM shows what the Standard Edition shows.
@@ -50,7 +50,7 @@ Install links appear only once BarnCRM publishes package versions. Until then ea
 shows "No install link is published for this module yet." in place of **Install**.
 
 A module that is installed keeps working whatever the edition: it stays listed, its own
-settings sections, Setup Assistant steps, Health Check findings, What's New notes, roles and
+settings sections, Setup Assistant steps, Org Checkup findings, What's New notes, roles and
 tabs stay, and its automation keeps running. If a module was installed by mistake, turn it off
 or uninstall it from the [Module Manager](module-manager.md); changing the edition does not.
 

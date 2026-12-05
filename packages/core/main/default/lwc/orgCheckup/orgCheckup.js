@@ -6,9 +6,9 @@ import HEALTH_CHECK_NOT_RUN from '@salesforce/label/c.Core_OrgOptimizer_HealthCh
 import { helpText, isHelpLoaded, loadHelp } from 'c/barnHelpText';
 
 /**
- * The Org Checkup page (admin guide health-check.md): Health Check on a tab of its own. It never
+ * The Org Checkup page (admin guide health-check.md): Org Checkup on a tab of its own. It never
  * runs on open: with a stored last run the panel shows that run with Run Again; without one the
- * page says Not Run Yet with Run Health Check. Reading needs no permission; only Manage BarnCRM
+ * page says Not Run Yet with Run Org Checkup. Reading needs no permission; only Manage BarnCRM
  * Settings fixes, checked by the panel's controller.
  */
 export default class OrgCheckup extends LightningElement {
@@ -58,7 +58,7 @@ export default class OrgCheckup extends LightningElement {
     return this.requested || this.hasLastRun;
   }
 
-  /** Until Run Health Check is pressed here, the panel shows the stored run, not a new one. */
+  /** Until Run Org Checkup is pressed here, the panel shows the stored run, not a new one. */
   get lastResultFirst() {
     return !this.requested;
   }

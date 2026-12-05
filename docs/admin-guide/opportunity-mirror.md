@@ -27,14 +27,14 @@ remembers its Opportunity in its **Opportunity ID**, whichever side came first.
 | Appeal (its Campaign, when Campaign sync gave it one and you can see Campaigns and the appeal's Campaign ID; otherwise the Opportunity's Campaign is left as it is) | Campaign |
 | Donor | Primary Contact Role, with Role Donor |
 
-**Extra fields.** To copy more, make a map in the Mapper **From** a record of kind **Gift** **To**
+**Extra fields.** To copy more, make a map in the Field Mapper **From** a record of kind **Gift** **To**
 a record of kind **Opportunity** (for example Payment Reference to Description, or a fixed Lead
 Source), and choose it in **BarnCRM Settings**, **Gift Mirrors and Exports**, **Opportunity
 Mirror Map** (search by its name; it stays chosen when renamed). Each line of the map copies one gift field or a fixed value, with its changes,
 and a change to a gift field the map reads copies the gift again. A map never replaces the
 fields above; lookups, gift fields the person saving cannot read and Opportunity fields they
 cannot edit are left out, and a value the Opportunity field cannot take is left out for that
-gift ([The Mapper and Saved Maps](mapper.md), section 7). Empty copies no extra field.
+gift ([The Field Mapper and Saved Maps](mapper.md), section 7). Empty copies no extra field.
 
 A new Opportunity is named after the donor and the date, and uses the Donation record type
 when your org has one. If that record type's sales process does not include your won or lost
@@ -84,7 +84,7 @@ Opportunity mirror page says so.
    nightly run**, which switches the mirror on in [BarnCRM Nightly Jobs](nightly-jobs.md), the
    one nightly run, so the mirror catches up every night at 1:30 AM (or when the step before
    it has finished), in the time zone of the person who scheduled it. The page shows when the last run
-   completed and what it did, and Health Check warns if two days pass without one.
+   completed and what it did, and Org Checkup warns if two days pass without one.
 
 **Whose access the copy uses.** Opportunities are written with the access of the person saving
 the gift, and the nightly run with the access of the person who scheduled it. Saving a gift
@@ -145,7 +145,7 @@ step list chosen there copies nothing), that the map is **From** Gift **To**
 Opportunity, that its line names a gift field (not a parent's field) and an Opportunity field
 other than the ones the mirror writes itself, and that the person saving can read the gift field
 and edit the Opportunity field. A value the field cannot take, such as text in a number field, is
-left out for that gift: add a step to the line in the Mapper.
+left out for that gift: add a step to the line in the Field Mapper.
 
 **A won Opportunity with no gift visible to you, in Gifts to Opportunities.** It was not made by
 the mirror: it was entered directly, came from another tool, or its gift was deleted. Or its gift

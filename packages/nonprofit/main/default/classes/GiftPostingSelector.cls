@@ -14,7 +14,7 @@
  * `selectSwitchableAutomationNames` reads the shipped automation registry, which is package
  * metadata holding no organization data, as `AutomationRegistrySelector` does.
  *
- * The Health Check finding for unposted gifts in a closed period reads through
+ * The Org Checkup finding for unposted gifts in a closed period reads through
  * `HealthCheckGivingSelector` instead, `without sharing`: `WITH SYSTEM_MODE` here only lifts
  * field and object security, not sharing (the class keyword is what decides that), and every
  * method in this class deliberately keeps the running user's sharing (`with sharing`) because

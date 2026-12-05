@@ -42,7 +42,7 @@ import NIGHTLY_JOBS from '@salesforce/label/c.Core_NightlyJobs_Title';
  * - `keys` are the rows it holds: a setting's key, or a panel row's developer name.
  * - `fallback` marks the box a row no box names goes in, so a row added later (by a module, or
  *   a branch this list has not seen) still shows. A page with no entry here shows one box,
- *   titled with the page name: Duplicate Matching (its panel is its one row), Modules,
+ *   titled with the page name: Duplicate Manager (its panel is its one row), Modules,
  *   Automation, Access, Org Optimizer, Integrations and Health.
  *
  * Rows keep the order their Sort Order gives them inside a box.
@@ -294,7 +294,7 @@ const PAGE_GROUPS = {
       keys: ['Donation_Match_Date_Window_Days__c', 'Donation_Match_Amount_Tolerance__c']
     },
     {
-      id: 'Find, Bulk Update and Bulk Delete',
+      id: 'Find, Bulk Editor and Bulk Delete',
       label: FIND_AND_BULK,
       keys: [
         'Find_Export_Row_Limit__c',

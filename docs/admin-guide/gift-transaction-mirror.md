@@ -79,7 +79,7 @@ Transaction Mirror page says the mirror is not available, and nothing else happe
    code in its web address) into **Gift Designation ID**.
 5. Still in **Fundraising**, open **Gift Transaction Mirror** (the row shows only to someone with the
    permission set). Click **Run Now** once, and **Schedule Nightly Run**, which switches the mirror's step
-   on in [BarnCRM Nightly Jobs](nightly-jobs.md), so the mirror catches up every night. The page shows when the last run completed and what it did, and Health Check
+   on in [BarnCRM Nightly Jobs](nightly-jobs.md), so the mirror catches up every night. The page shows when the last run completed and what it did, and Org Checkup
    warns if two days pass without one.
 
 **Whose access the run uses.** A run reads and writes with the access of the person who started

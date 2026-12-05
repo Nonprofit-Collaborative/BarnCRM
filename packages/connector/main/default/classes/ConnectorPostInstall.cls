@@ -1,6 +1,6 @@
 /**
- * What the BarnCRM Connector module does at install and at every upgrade. Safe to run
- * twice; a failure is logged, never raised: the installer gets BarnCRM Connector Admin, then
+ * What the BarnCRM Integration Builder module does at install and at every upgrade. Safe to run
+ * twice; a failure is logged, never raised: the installer gets BarnCRM Integration Builder Admin, then
  * BarnCRM Admin holders do (`ModuleAccessSyncs`), both queued because an assignment is a setup
  * object write. No connection, template or key is created: an org holds only the connections
  * its admin makes.

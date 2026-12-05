@@ -1,5 +1,5 @@
 /**
- * The last full Health Check result that BarnCRM Home shows instead of running every check on
+ * The last full Org Checkup result that BarnCRM Home shows instead of running every check on
  * each load.
  */
 @IsTest(testFor='ApexClass:HealthCheckLastRun, ApexClass:HealthCheckController')

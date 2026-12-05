@@ -10,7 +10,7 @@ private class AutoMergeControllerTest {
 	}
 
 	/**
-	 * The administrator these tests run as: BarnCRM Admin and the Duplicate Review add-on, which
+	 * The administrator these tests run as: BarnCRM Admin and the Duplicate Manager add-on, which
 	 * gives the duplicate record sets. No role carries them, and a packaged set carries no
 	 * standard object access, so TestUsers gives the access the add-on declares.
 	 */
@@ -78,7 +78,7 @@ private class AutoMergeControllerTest {
 				// Skipped: duplicate record sets are licensed to Sales and Service Cloud only.
 				try {
 					AutoMergeController.preview();
-					Assert.fail('Without Duplicate Review access a preview is refused.');
+					Assert.fail('Without Duplicate Manager access a preview is refused.');
 				} catch (AuraHandledException expected) {
 					Assert.areEqual(
 						BarnHelp.text('Core', 'Core_Duplicates_ErrorNoSuggestionAccess'),

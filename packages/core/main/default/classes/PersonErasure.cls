@@ -670,7 +670,7 @@ public with sharing class PersonErasure {
 	}
 
 	/**
-	 * Deletes the Field History Keeper rows of every record this run changed: the
+	 * Deletes the Field History and Restore rows of every record this run changed: the
 	 * person, the Individual, and each record listed so far as Deleted, Updated or Ended, module
 	 * records included (a Kept record stays, with its history). The rows hold old values, so they
 	 * go with the person. They are Core's own rows, written in system mode, so they are

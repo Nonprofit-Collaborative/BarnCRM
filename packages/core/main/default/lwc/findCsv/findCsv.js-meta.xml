@@ -2,7 +2,7 @@
 <LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
   <apiVersion>67.0</apiVersion>
   <description>
-    Writes Find results as CSV: UTF-8 with a byte-order mark, a header row of labels, quoted
+    Writes Record Finder results as CSV: UTF-8 with a byte-order mark, a header row of labels, quoted
     values. Imported by findRecords and by Giving's donorSegments, so it is exposed.
   </description>
   <isExposed>true</isExposed>

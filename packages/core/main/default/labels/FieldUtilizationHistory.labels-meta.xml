@@ -5,7 +5,7 @@
         <categories>FieldUtilization</categories>
         <language>en_US</language>
         <protected>false</protected>
-        <shortDescription>Field utilization: history section heading</shortDescription>
+        <shortDescription>Field Usage: history section heading</shortDescription>
         <value>Snapshot History</value>
     </labels>
     <labels>
@@ -13,7 +13,7 @@
         <categories>FieldUtilization</categories>
         <language>en_US</language>
         <protected>false</protected>
-        <shortDescription>Field utilization: history taken column</shortDescription>
+        <shortDescription>Field Usage: history taken column</shortDescription>
         <value>Taken</value>
     </labels>
     <labels>
@@ -21,7 +21,7 @@
         <categories>FieldUtilization</categories>
         <language>en_US</language>
         <protected>false</protected>
-        <shortDescription>Field utilization: history saved by column</shortDescription>
+        <shortDescription>Field Usage: history saved by column</shortDescription>
         <value>Saved By</value>
     </labels>
     <labels>
@@ -29,7 +29,7 @@
         <categories>FieldUtilization</categories>
         <language>en_US</language>
         <protected>false</protected>
-        <shortDescription>Field utilization: history average column</shortDescription>
+        <shortDescription>Field Usage: history average column</shortDescription>
         <value>Average Fill Rate</value>
     </labels>
     <labels>
@@ -37,7 +37,7 @@
         <categories>FieldUtilization</categories>
         <language>en_US</language>
         <protected>false</protected>
-        <shortDescription>Field utilization: history compare button</shortDescription>
+        <shortDescription>Field Usage: history compare button</shortDescription>
         <value>Compare with this one</value>
     </labels>
     <labels>
@@ -45,7 +45,7 @@
         <categories>FieldUtilization</categories>
         <language>en_US</language>
         <protected>false</protected>
-        <shortDescription>Field utilization: history view button</shortDescription>
+        <shortDescription>Field Usage: history view button</shortDescription>
         <value>View</value>
     </labels>
     <labels>
@@ -53,7 +53,7 @@
         <categories>FieldUtilization</categories>
         <language>en_US</language>
         <protected>false</protected>
-        <shortDescription>Field utilization: snapshot rows heading; {0} is the date and time taken</shortDescription>
+        <shortDescription>Field Usage: snapshot rows heading; {0} is the date and time taken</shortDescription>
         <value>Snapshot Taken {0}</value>
     </labels>
     <labels>
@@ -61,7 +61,7 @@
         <categories>FieldUtilization</categories>
         <language>en_US</language>
         <protected>false</protected>
-        <shortDescription>Field utilization: delete confirm heading</shortDescription>
+        <shortDescription>Field Usage: delete confirm heading</shortDescription>
         <value>Delete This Snapshot?</value>
     </labels>
     <labels>
@@ -69,7 +69,7 @@
         <categories>FieldUtilization</categories>
         <language>en_US</language>
         <protected>false</protected>
-        <shortDescription>Field utilization: delete confirm button</shortDescription>
+        <shortDescription>Field Usage: delete confirm button</shortDescription>
         <value>Delete Snapshot</value>
     </labels>
 </CustomLabels>

@@ -1,6 +1,6 @@
 /**
  * The Rollup Queue never strands work and never hides it: entries no save started a processor for are started by the nightly run, the end of
- * a pause, Retry and Start now; Failed and long-waiting entries are Health Check findings; and
+ * a pause, Retry and Start now; Failed and long-waiting entries are Org Checkup findings; and
  * the engine reads its definitions once per transaction.
  *
  * Core holds no giving objects, so people (Contact) are counted on their organization
@@ -90,7 +90,7 @@ private class RollupQueueRecoveryTest {
 		}
 	}
 
-	/** Failed entries and entries waiting over an hour are Health Check findings. */
+	/** Failed entries and entries waiting over an hour are Org Checkup findings. */
 	@IsTest
 	static void healthCheckReportsFailedAndStuckEntries() {
 		System.runAs(TestUsers.adminWith('Rollup_Builder_Admin')) {

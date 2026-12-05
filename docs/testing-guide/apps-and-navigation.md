@@ -15,9 +15,9 @@ takes the apps in a queued job: wait a minute and reload before checking the App
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | As admin, open the App Launcher and type `BarnCRM`. | **BarnCRM Console** and **BarnCRM Admin Console** are listed: the first with Patch's face on a sage circle, the admin app with Patch standing in a round badge. With the modules deployed, **BarnCRM Fundraising** shows Patch holding a heart, **BarnCRM Volunteers** Patch in a safety vest, **BarnCRM Programs** Patch with a cap and clipboard, **BarnCRM Grants** Patch with a monocle, **BarnCRM Events** Patch in a party hat, **BarnCRM Projects** Patch in a hard hat and **BarnCRM Members and Partners** Patch wearing a green Member sash. No app named **BarnCRM** or **BarnCRM Admin** alone is listed. No app shows a generic initials tile. |
-| 2 | Open **BarnCRM Console** and its navigation menu (the arrow next to the app name). | Console navigation with a Barn Navy (#1E2A3A) header. **Home**, **Contacts**, **Households**, **Organizations**, **Addresses**, **Relationships**, **Affiliations**, **Household Members**, **Data Manager**, then the pages of installed modules with no app (for example **Forms** and **Form Submissions**) and the Scholarships and Outbound Grants pages. **Find** is not in the navigation. On a wide window, Patch waves beside **Welcome to BarnCRM** on **Home**; its alternative text (a screen reader reads it) is "Patch, the BarnCRM highland cow, waving hello". |
+| 2 | Open **BarnCRM Console** and its navigation menu (the arrow next to the app name). | Console navigation with a Barn Navy (#1E2A3A) header. **Home**, **Contacts**, **Households**, **Organizations**, **Addresses**, **Relationships**, **Affiliations**, **Household Members**, **Data Manager**, then the pages of installed modules with no app (for example **Forms** and **Form Submissions**) and the Scholarships and Outbound Grants pages. **Record Finder** is not in the navigation. On a wide window, Patch waves beside **Welcome to BarnCRM** on **Home**; its alternative text (a screen reader reads it) is "Patch, the BarnCRM highland cow, waving hello". |
 | 3 | Open a household, then one of its addresses. | The household opens in its own tab; the address opens as a subtab under it. |
-| 4 | Open **BarnCRM Admin Console** and its navigation menu. | **BarnCRM Settings**, **Data Manager**, **Duplicate Matching**, **Automation**, the installed modules' admin pages, **Error Log** (last), each opening as a workspace tab. **Super Importer**, **Super Transformer** and **Import Rows** are not in the navigation. It opens on **BarnCRM Settings**. |
+| 4 | Open **BarnCRM Admin Console** and its navigation menu. | **BarnCRM Settings**, **Data Manager**, **Duplicate Manager**, **Automation**, the installed modules' admin pages, **Error Log** (last), each opening as a workspace tab. **Super Importer**, **Bulk Editor** and **Import Rows** are not in the navigation. It opens on **BarnCRM Settings**. |
 | 5 | As staff, open the App Launcher and type `BarnCRM`. | **BarnCRM Console** is listed. **BarnCRM Admin Console** is not. |
 | 6 | As admin, on **BarnCRM Settings**, **Access**, remove the staff user's role. Wait a minute; as staff, reload and open the App Launcher. | No BarnCRM Core app is listed. |
 
@@ -64,8 +64,8 @@ takes the apps in a queued job: wait a minute and reload before checking the App
 | 1 | Open **BarnCRM Settings**. | The page header shows a gear, as do the console tab and the settings card. No airplane. |
 | 2 | Open **Data Manager**. | Building blocks in the page header. The name **Data Manager** shows once, in the page header; below it the first line is "Start a data task, or see and undo what changed." with no second **Data Manager** title. |
 | 3 | On **Data Manager**, click the **Super Importer** tile. | The **Super Importer** page header shows a form (a document), not an alarm clock. The page name shows once, followed by "Load records from a spreadsheet, preview them first, and undo an import if needed." and then the wizard. |
-| 4 | Back on **Data Manager**, click the **Find** tile, then go back and click the **Super Transformer** tile. | The first opens **Find**, with a telescope in the page header and the name **Find** once, followed by its purpose line. The second opens **Super Transformer**, its name once, followed by "Change many records at once, without a file, and undo it if needed." |
-| 5 | Open **Org Optimizer**, then **Duplicate Matching**. | A stethoscope, then scales, in the page header. Each name shows once, followed by its purpose line and then the tabs. |
+| 4 | Back on **Data Manager**, click the **Record Finder** tile, then go back and click the **Bulk Editor** tile. | The first opens **Record Finder**, with a telescope in the page header and the name **Record Finder** once, followed by its purpose line. The second opens **Bulk Editor**, its name once, followed by "Change many records at once, without a file, and undo it if needed." |
+| 5 | Open **Org Optimizer**, then **Duplicate Manager**. | A stethoscope, then scales, in the page header. Each name shows once, followed by its purpose line and then the tabs. |
 | 6 | Open **Error Log**. | A bell in the page header, not a trophy. **Error Log** is the last tab in the navigation menu. |
 | 7 | Open **BarnCRM Console**, then **Households**, **Organizations** and an address. | People for households, a building for organizations, a map for the address. |
 | 8 | In **BarnCRM Admin Console**, open **Automation**. | The name **Automation** shows once, followed by its purpose line "Everything BarnCRM does for you in the background. ..." in the same page header style as Data Manager; the **Pause and Catch Up** card follows, without that line repeated in it. |
@@ -84,7 +84,7 @@ best); for step 5, an org where first-run setup is not finished.
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | As the new staff user, open the **BarnCRM Console** home page and click the **Households** quick link. | The households list opens, even though the user has no **Households** tab yet. |
-| 1a | Still as staff, look at the welcome and **Quick Links**, then click **New Person**. | The welcome reads "Find someone, add someone new, or pick up where you left off." Quick links are **People**, **Households**, **Organizations** and **Find** (plus **Import a File** for someone who can import, **Enter a Gift** with Fundraising, **Log Hours** with Volunteers and **Enroll** with Programs, each only while its module is installed and on), with no **BarnCRM Settings**. **Enroll** opens a new enrollment; turn Programs off in the Module Manager and reload: **Enroll** is gone. **New Person** opens the new contact form; save a person and a household is made for them. As admin, **BarnCRM Settings** is also listed. |
+| 1a | Still as staff, look at the welcome and **Quick Links**, then click **New Person**. | The welcome reads "Find someone, add someone new, or pick up where you left off." Quick links are **People**, **Households**, **Organizations** and **Record Finder** (plus **Import a File** for someone who can import, **Enter a Gift** with Fundraising, **Log Hours** with Volunteers and **Enroll** with Programs, each only while its module is installed and on), with no **BarnCRM Settings**. **Enroll** opens a new enrollment; turn Programs off in the Module Manager and reload: **Enroll** is gone. **New Person** opens the new contact form; save a person and a household is made for them. As admin, **BarnCRM Settings** is also listed. |
 | 2 | As admin, in an org where a setup step is still **To Do**, open the home page in the Salesforce mobile app or a browser window about 400 pixels wide. | The **Setup Checklist** is the first card on the page, above the welcome. It shows once. |
 | 3 | Widen the window past 768 pixels. | The checklist moves to the side column. It shows once. |
 | 4 | In an org where setup is finished, repeat step 2. | The **Setup Complete** tile is at the bottom of the page, not the top. |
@@ -132,7 +132,7 @@ household and an organization owned by that user.
 Event Management, Project Management, Fundraising, Grants, Programs and Volunteers have an app of
 their own. Governance Hub (Core) and Memberships fill **BarnCRM Members and Partners**, a Core app;
 Scholarships and Outbound Grants joins **BarnCRM Grants**; Forms, Portal Builder and BarnCRM
-Connector have no app, and their permission sets show BarnCRM Console or BarnCRM Admin
+Integration Builder have no app, and their permission sets show BarnCRM Console or BarnCRM Admin
 Console instead. Every org, scratch and Developer Edition included, gets all nine apps
 (T-APP-13). In each script, the module is installed and on, and its access sync has run
 (**Finish Setup**, or wait an hour).
@@ -259,7 +259,7 @@ a Platform-only scratch org).
 |---|---|---|
 | 1 | Open each module app from the App Launcher. | The first tab and the page title are: BarnCRM Events, **Events Home**; BarnCRM Fundraising, **Fundraising Home**; BarnCRM Grants, **Grants Home**; BarnCRM Members and Partners, **Governance Hub Home** (or **Memberships Home** with Governance Hub off); BarnCRM Programs, **Programs Home**; BarnCRM Projects, **Projects Home**; BarnCRM Volunteers, **Volunteers Home**. None of these apps has an **Error Log** tab; it is the last tab of **BarnCRM Admin Console**. |
 | 2 | On each home, look at the page. | The title and About This Tool at the top, the module's quick actions at the top right, then figures, then the module's lists. |
-| 3 | Open **BarnCRM Admin Console**. | It carries **Forms Home** and **Portal Builder Home**, and **Super Connector** with BarnCRM Connector installed. |
+| 3 | Open **BarnCRM Admin Console**. | It carries **Forms Home** and **Portal Builder Home**, and **Integration Builder** with BarnCRM Integration Builder installed. |
 
 ## T-APP-18: BarnCRM Fundraising Is a Console App
 

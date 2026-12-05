@@ -102,11 +102,11 @@ public without sharing class ReceiptNumberSequence {
 	 *
 	 * **The caller must be all or nothing in one transaction.** Nothing reconciles the per gift
 	 * series: `reconcile` is called from `ReceiptStatementBatch.finish` for the statement series
-	 * and from nowhere else, and `ReceiptGenerationFailureSelector`, which Health Check reads,
+	 * and from nowhere else, and `ReceiptGenerationFailureSelector`, which Org Checkup reads,
 	 * counts only the records `reconcile` wrote. So a number taken here is accounted for by the
 	 * receipt insert happening in the same transaction and by the whole transaction rolling back
 	 * when anything fails. A caller that catches the failure and commits anyway consumes a number
-	 * that no pass will ever explain, and the Health Check will report zero. If a bulk action, an
+	 * that no pass will ever explain, and the Org Checkup will report zero. If a bulk action, an
 	 * async retry wrapper, or an allocate-commit-render redesign ever needs to swallow a failure,
 	 * a per gift reconciliation pass has to be built first.
 	 */

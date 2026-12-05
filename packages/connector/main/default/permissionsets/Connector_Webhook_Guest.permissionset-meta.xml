@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
   <hasActivationRequired>false</hasActivationRequired>
-  <label>BarnCRM Connector Webhook Guest</label>
+  <label>BarnCRM Integration Builder Webhook Guest</label>
   <description>
-    For a Site guest user only: receives posts to BarnCRM Connector webhook recipes. The receiver class and publishing the two start events; no object, field,
+    For a Site guest user only: receives posts to BarnCRM Integration Builder webhook recipes. The receiver class and publishing the two start events; no object, field,
     connection or credential.
   </description>
   <classAccesses>

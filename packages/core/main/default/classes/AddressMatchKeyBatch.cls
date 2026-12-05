@@ -1,6 +1,6 @@
 /**
  * Gives every address saved before `Address__c.Match_Key__c` existed its key, then
- * marks the keys filled so matching reads addresses by them. Started by Health Check's Match
+ * marks the keys filled so matching reads addresses by them. Started by Org Checkup's Match
  * Keys Not Filled finding. `without sharing` (register: Org job): an address the person who
  * started it cannot see would otherwise keep no key, and matching on keys would miss it.
  *

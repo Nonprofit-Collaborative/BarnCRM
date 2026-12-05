@@ -12,7 +12,7 @@ yourself ([Adopting Your NPSP Households](npsp-households.md)).
 
 Most organizations have nothing else in the org, and BarnCRM runs on its own: that is
 **Standalone**, and it is the only mode most orgs ever see. BarnCRM reads your org the first
-time you open the Setup Assistant or the Health Check, proposes the matching mode, and asks
+time you open the Setup Assistant or the Org Checkup, proposes the matching mode, and asks
 you to confirm it. You can change it later, and nothing about it is permanent.
 
 ## The Modes
@@ -47,8 +47,8 @@ Coexistence mode is always on: every org has a mode. What you do is confirm or c
 2. Click the **BarnCRM Settings** tab.
 3. Choose **General** in the left navigation.
 4. Find **Coexistence mode**. It shows the current mode and, underneath, a description of
-   it. What BarnCRM detected in your org is shown in Health Check (the **Org Checkup**
-   tab) and in the Setup Assistant's second step.
+   it. What BarnCRM detected in your org is shown on the **Org Checkup**
+   tab and in the Setup Assistant's second step.
 5. Pick a mode and click **Save**.
 
 You need the **Manage BarnCRM Settings** permission to change it. If you do not have it,
@@ -64,8 +64,8 @@ are on, because that is how the org was set up for her two years ago, and nothin
 keeps households is installed.
 
 1. Maria opens the **BarnCRM Admin Console** app, clicks the **Org Optimizer** tab, and chooses
-   **Health Check**.
-2. She clicks **Run Health Check**. The first card is **What We Found in Your Org**.
+   **Org Checkup**.
+2. She clicks **Run Org Checkup**. The first card is **What We Found in Your Org**.
 3. It says Person Accounts are enabled, and the recommended mode is **Standalone**.
 4. Below the card there is a finding titled **Coexistence Mode Is Not Confirmed Yet**, with
    the button **Use Recommended Mode**.
@@ -90,7 +90,7 @@ coexistence**, which switches household membership to junction mode at the same 
 **Expecting the mode to sort out Person Accounts.** What matters in a Person Accounts org
 is the household membership setting, not the mode. Confirming Nonprofit Cloud coexistence
 switches membership to the junction for you; any other mode leaves a membership setting you
-already chose alone. Health Check reports the wrong membership setting in a Person Accounts
+already chose alone. Org Checkup reports the wrong membership setting in a Person Accounts
 org as an error with a one-click fix. Take the fix.
 
 **Looking for a mode that is not in the list.** BarnCRM offers NPSP coexistence only when

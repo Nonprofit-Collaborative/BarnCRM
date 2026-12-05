@@ -67,7 +67,7 @@ public with sharing class FiscalYearSelector {
 	/**
 	 * Whether the org has defined a custom fiscal year (Setup's custom fiscal year option).
 	 * Report date literals then follow the custom periods while BarnCRM windows stay whole
-	 * years from the start month, so Health Check says so. False when it cannot be read: an
+	 * years from the start month, so Org Checkup says so. False when it cannot be read: an
 	 * answer nobody could read is not evidence of a custom year. Queried dynamically, so an
 	 * org without the object still compiles, and in system mode for the reason given on
 	 * fiscalYearStartMonth.

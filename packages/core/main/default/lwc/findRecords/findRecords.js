@@ -1128,7 +1128,7 @@ export default class FindRecords extends NavigationMixin(LightningElement) {
   }
 
   /**
-   * Opens Super Transformer with this query's kind of record and conditions: the one
+   * Opens Bulk Editor with this query's kind of record and conditions: the one
    * place a bulk change is built. The conditions on related records go too, so the records it
    * counts are the ones Find found; the columns, sort and row count do not matter to a change.
    */

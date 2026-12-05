@@ -64,7 +64,7 @@ own **Compare and merge**, which Salesforce allows only to people who can delete
 staff ask an admin for that.
 
 BarnCRM Admin also gives **View All** and **Modify All** on accounts and contacts, so the data
-tools an admin runs (Find and export, Super Transformer, Bulk Delete, Duplicate Matching, Erase a
+tools an admin runs (Record Finder and export, Bulk Editor, Bulk Delete, Duplicate Manager, Erase a
 Person, merges) see and change every person and household, not only the ones your sharing
 settings show them. That reaches every account and contact in the org, so give the role only to
 people you trust with all of them. To hold it back from someone, add a muting permission set to
@@ -97,7 +97,7 @@ or empty lists: see [Troubleshooting](troubleshooting.md#a-person-with-a-barncrm
 | Fundraising Staff role (with Fundraising) | What Team Member needs, plus the user permissions Run Reports, View Reports in Public Folders and View Dashboards in Public Folders. |
 | Read Only role (BarnCRM Read Only Access) | Accounts and Contacts: Read. |
 | BarnCRM Access Manager | User permissions: Assign Permission Sets, View All Users. |
-| BarnCRM Duplicate Review | Duplicate Record Sets and Duplicate Record Items: Read, Create, Edit and Delete. |
+| BarnCRM Duplicate Manager | Duplicate Record Sets and Duplicate Record Items: Read, Create, Edit and Delete. |
 | Fundraising Admin, Fundraising Staff Access, Fundraising Read Only | User permissions: Run Reports, View Reports in Public Folders, View Dashboards in Public Folders. |
 | Volunteers Admin, Volunteers Coordinator, Volunteers Staff, Volunteers Read Only | User permissions: Run Reports, View Reports in Public Folders, View Dashboards in Public Folders. |
 | Accounting Export (with Fundraising) | Accounts and Contacts: Read. |
@@ -216,11 +216,11 @@ Core's six are always listed:
 
 | Extra permission | What it lets the person do |
 |---|---|
-| BarnCRM Find and Export | Build, run, save and export Find queries and use Org Optimizer's Data Quality checks, seeing only the records the person can already see. BarnCRM Admin already includes it. |
-| BarnCRM Bulk Update | Set, clear or copy fields on many records at once from a Find query, with undo. Includes Find and Export, so nothing else is needed. |
-| BarnCRM Bulk Delete | Delete many records at once from a Find query, with undo from the Recycle Bin. Includes Find and Export, so nothing else is needed. Marked with a warning. |
+| BarnCRM Record Finder and Export | Build, run, save and export Record Finder queries and use Org Optimizer's Data Quality checks, seeing only the records the person can already see. BarnCRM Admin already includes it. |
+| BarnCRM Bulk Editor | Set, clear or copy fields on many records at once from a Record Finder query, with undo. Includes Record Finder and Export, so nothing else is needed. |
+| BarnCRM Bulk Delete | Delete many records at once from a Record Finder query, with undo from the Recycle Bin. Includes Record Finder and Export, so nothing else is needed. Marked with a warning. |
 | BarnCRM Erase People | Erase a person on their request (the right to be forgotten), which cannot be undone. Marked with a warning. |
-| BarnCRM Duplicate Review | Review suggested duplicate people and households, including reading the **Review** list on the Duplicate Matching tab (scanning, dismissing and merging there stay with BarnCRM Admin). Works only for people with a Sales Cloud or Service Cloud license. |
+| BarnCRM Duplicate Manager | Review suggested duplicate people and households, including reading the **Review** list on the Duplicate Manager tab (scanning, dismissing and merging there stay with BarnCRM Admin). Works only for people with a Sales Cloud or Service Cloud license. |
 | BarnCRM Metadata Admin | Save changes on the Custom metadata page of BarnCRM Settings and in matching logic, which change the org's configuration. BarnCRM Admin already includes this, so it is only for someone who is not a BarnCRM Admin. |
 
 A module's sets are listed after them, only where that module is installed:
@@ -239,7 +239,7 @@ A module's sets are listed after them, only where that module is installed:
 The other module sets (Volunteers Admin, Staff and Read Only, Rollup Builder, Org Optimizer
 Admin and Org Optimizer, and every other module's) are not listed, because they follow the roles
 automatically (see the top of this page; Org Optimizer Admin goes to BarnCRM Admin holders, Org
-Optimizer to BarnCRM Staff, Read Only, Find and Export, Bulk Update and Bulk Delete holders):
+Optimizer to BarnCRM Staff, Read Only, Record Finder and Export, Bulk Editor and Bulk Delete holders):
 removing one here would only be undone within the hour. The same holds for Fundraising Admin given to
 a BarnCRM Admin.
 
@@ -260,7 +260,7 @@ Each extra permission has its own card below the roles, listing who has it, with
 button beside each name. Removing it leaves the person's roles in place.
 
 A card lists only people given the permission directly. Someone who has it through a role (every
-BarnCRM Admin has Find and Export) is not listed, and removing it here could not take it away.
+BarnCRM Admin has Record Finder and Export) is not listed, and removing it here could not take it away.
 
 Who can give extra permissions: you need Manage BarnCRM Settings, as for roles, and also what
 Salesforce itself asks for to assign a permission set in Setup: **Assign Permission Sets** (or
@@ -269,29 +269,29 @@ Manager (see "How to turn it on"). Without it, the cards are shown with no butto
 notice described there.
 
 If Salesforce refuses one person, usually because their license does not allow what the
-permission grants (Duplicate Review on a Salesforce Platform license, for example), the page says
-so by name: "Priya Nair could not be given BarnCRM Duplicate Review. Their Salesforce license
+permission grants (Duplicate Manager on a Salesforce Platform license, for example), the page says
+so by name: "Priya Nair could not be given BarnCRM Duplicate Manager. Their Salesforce license
 may not allow what it grants. Salesforce said: ..." followed by Salesforce's own reason. The same
 message is written to the Error Log. Removing works the same way: a person Salesforce will not
-let you remove it from is named with the reason ("BarnCRM Bulk Update could not be removed from
+let you remove it from is named with the reason ("BarnCRM Bulk Editor could not be removed from
 Priya Nair. Salesforce said: ..."), and the others are still removed. Nothing is written to the
 Error Log when it works.
 
 ## Tabs That Follow a Feature
 
 Four tabs stay hidden for everyone until their feature is turned on in BarnCRM Settings,
-General, Features: Data Manager, Import, Find and Super Transformer. So no role or
+General, Features: Data Manager, Import, Record Finder and Bulk Editor. So no role or
 extra permission grants them. Each comes from its own permission set, **BarnCRM Auto:
 (tab name) Tab**, which BarnCRM gives automatically to the people who should see it once its
 feature is on:
 
 | Tab | Given to holders of |
 |---|---|
-| Data Manager | BarnCRM Admin, Find and Export, Bulk Update, Bulk Delete |
+| Data Manager | BarnCRM Admin, Record Finder and Export, Bulk Editor, Bulk Delete |
 | Import | BarnCRM Admin |
-| Find | BarnCRM Admin, Find and Export, Bulk Update, Bulk Delete |
-| Super Transformer | BarnCRM Admin, Bulk Update, Bulk Delete |
-| Duplicate Matching | BarnCRM Admin, Duplicate Review, Metadata Admin |
+| Record Finder | BarnCRM Admin, Record Finder and Export, Bulk Editor, Bulk Delete |
+| Bulk Editor | BarnCRM Admin, Bulk Editor, Bulk Delete |
+| Duplicate Manager | BarnCRM Admin, Duplicate Manager, Metadata Admin |
 
 This page keeps them in step when you give a role or extra permission. A role given in Setup or
 by a user access policy is caught up within the hour, and every upgrade catches everyone up, so an

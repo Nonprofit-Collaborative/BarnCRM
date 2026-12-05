@@ -2,11 +2,11 @@
 
 Most days you only need to find one person or one household. Global search and list views
 do that. When you need a precise list (everyone in one city with no email, every household
-that gave this year), the **Find** tab builds it, saves it and exports it.
+that gave this year), the **Record Finder** tab builds it, saves it and exports it.
 
-Before you start: global search and list views work for everyone. The **Find** tab needs the
-**BarnCRM Find and Export** add-on, and your admin must have turned on the Data Manager
-feature. Ask your admin. See [Find and export](../admin-guide/find.md).
+Before you start: global search and list views work for everyone. The **Record Finder** tab needs the
+**BarnCRM Record Finder and Export** add-on, and your admin must have turned on the Data Manager
+feature. Ask your admin. See [Record Finder and export](../admin-guide/find.md).
 
 Whatever you search or export, you only ever see records and fields your own access allows.
 A colleague may see more or fewer rows than you for the same query.
@@ -38,10 +38,10 @@ You should see: the **Households** list with the household name, **Member Count*
 **Primary Contact**; and the list view menu with all the lists. The Back button returns to the
 page you came from, not to the tab.
 
-## To Build and Run a Query in Find
+## To Build and Run a Query in Record Finder
 
-1. Open the **Data Manager** tab and choose the **Find and Export Records** tile.
-   The **Find** tab opens.
+1. Open the **Data Manager** tab and choose the **Record Finder and Export Records** tile.
+   The **Record Finder** tab opens.
 2. In **Kind of record**, choose what to look for, for example **Contact** or **Account**.
 3. In **Columns**, move the fields you want from **Available fields** to **Columns, in
    order**. To add a field from a related record, choose it in **Add fields from**. With two or
@@ -90,7 +90,7 @@ You should see: a table with one line per group. Blank values show as "(blank)".
 ## To Save and Share a Query
 
 1. Run the query, type a **Search name**.
-2. Optional: tick **Show to everyone who uses Find** to share it.
+2. Optional: tick **Show to everyone who uses Record Finder** to share it.
 3. Press **Save**. To make a copy under a new name, open the menu next to **Save** and choose
    **Save As**.
 
@@ -100,7 +100,7 @@ queries**. Queries shared with you show the sharer's name, for example "Springfi
 
 An administrator can make a saved query a **Backup Set**, so a copy of its records is saved to
 files when they choose or on a schedule ([Backup Sets](../admin-guide/backup-sets.md)). Saving the
-query again in Find keeps it a Backup Set, with its schedule.
+query again in Record Finder keeps it a Backup Set, with its schedule.
 
 ## To Delete a Saved Query
 
@@ -132,8 +132,8 @@ You should see: the builder filled in from your text, ready to run.
 
 ## Common Problems
 
-- Problem: "Find needs the Find and Export Records permission. Ask your administrator to
-  assign you the BarnCRM Find and Export permission set." You do not have the add-on. Ask your
+- Problem: "Record Finder needs the Record Finder and Export Records permission. Ask your administrator to
+  assign you the BarnCRM Record Finder and Export permission set." You do not have the add-on. Ask your
   admin.
 - Problem: "This object is not available to you: ..." Your access does not include that kind
   of record. Choose another, or ask your admin.
@@ -150,15 +150,15 @@ You should see: the builder filled in from your text, ready to run.
   ("Choose a field.", "Enter a value.") or the logic is wrong ("The condition logic must use
   every condition."). Fix the marked lines.
 - Problem: "Rows to show must be a whole number from 1 to 2000." Change **Rows to show**.
-- Problem: fewer rows than a colleague sees. Find uses your own access. This is expected.
+- Problem: fewer rows than a colleague sees. Record Finder uses your own access. This is expected.
 
 ## Related
 
 - [Getting around BarnCRM](getting-around.md)
 - [People and households](people-and-households.md)
 - [Duplicates](duplicates.md)
-- Admin Guide: [Find and export](../admin-guide/find.md),
-  [Super Transformer](../admin-guide/bulk-update.md), [Bulk delete](../admin-guide/bulk-delete.md),
+- Admin Guide: [Record Finder and export](../admin-guide/find.md),
+  [Bulk Editor](../admin-guide/bulk-update.md), [Bulk delete](../admin-guide/bulk-delete.md),
   [Archive by Query](../admin-guide/archive-by-query.md), [Backup Sets](../admin-guide/backup-sets.md),
   [Archive Rules](../admin-guide/archive-rules.md),
   [Access](../admin-guide/access.md)

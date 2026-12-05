@@ -12,11 +12,11 @@ Five fields on the person, in the **Giving Details** section of the **Details** 
 |---|---|
 | **Capacity Rating** | The vendor's capacity rating or range, as they wrote it (text, because vendors differ) |
 | **Affinity Rating** | The vendor's affinity or propensity rating, as they wrote it |
-| **Screening Score** | The vendor's overall score, a number so it sorts and filters in Find |
+| **Screening Score** | The vendor's overall score, a number so it sorts and filters in Record Finder |
 | **Screening Date** | When the screening was run |
 | **Screening Source** | The vendor or researcher it came from |
 
-Nothing in BarnCRM reads, recalculates or totals these fields. Find, reports and donor
+Nothing in BarnCRM reads, recalculates or totals these fields. Record Finder, reports and donor
 segments can filter on them like any other field.
 
 ## Who Sees It
@@ -48,5 +48,5 @@ account.
 - **A new screening replaces the old one.** Loading a new file overwrites the five fields. Keep
   the vendor's file if you need the history.
 - **Not a data source for scores or levels.** Donor scoring and donor levels use giving only.
-- **Removing it.** Clear the five fields with Bulk Update when a screening is out of date or a
+- **Removing it.** Clear the five fields with Bulk Editor when a screening is out of date or a
   person asks.

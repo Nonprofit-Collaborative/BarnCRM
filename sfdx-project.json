@@ -48,7 +48,7 @@
     {
       "path": "packages/events",
       "default": false,
-      "package": "BarnCRM Event Management",
+      "package": "BarnCRM Events",
       "versionName": "v1.21",
       "versionNumber": "1.21.0.NEXT",
       "definitionFile": "config/scratch-defs/sales-cloud.json",
@@ -78,7 +78,7 @@
     {
       "path": "packages/projects",
       "default": false,
-      "package": "BarnCRM Project Management",
+      "package": "BarnCRM Projects",
       "versionName": "v1.21",
       "versionNumber": "1.21.0.NEXT",
       "definitionFile": "config/scratch-defs/sales-cloud.json",
@@ -88,7 +88,7 @@
     {
       "path": "packages/connector",
       "default": false,
-      "package": "BarnCRM Connector",
+      "package": "BarnCRM Integration Builder",
       "versionName": "v1.21",
       "versionNumber": "1.21.0.NEXT",
       "definitionFile": "config/scratch-defs/sales-cloud.json",

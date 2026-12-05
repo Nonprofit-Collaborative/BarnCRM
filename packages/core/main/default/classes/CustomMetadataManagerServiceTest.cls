@@ -432,7 +432,10 @@ private class CustomMetadataManagerServiceTest {
 				'Relationship types, merge rules and history fields: match sources have their own page'
 			);
 			Assert.isNotNull(viewNamed(types, 'Merge_Rule__mdt'), 'Merge rules are listed here');
-			Assert.isNotNull(viewNamed(types, 'History_Field__mdt'), 'Field History Keeper fields are listed here');
+			Assert.isNotNull(
+				viewNamed(types, 'History_Field__mdt'),
+				'Field History and Restore fields are listed here'
+			);
 			Assert.isNull(viewNamed(types, SOURCE_TYPE), 'Match sources are not listed here');
 			CustomMetadataManagerService.TypeView view = viewNamed(types, TYPE_NAME);
 			Assert.isNotNull(view, 'Named without a namespace');

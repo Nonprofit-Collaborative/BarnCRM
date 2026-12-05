@@ -1,6 +1,6 @@
 /**
  * The Volunteers morning job: at 7:00 AM it starts `VolunteerReminderBatch`, which emails
- * the shift reminders due. Health Check's "Schedule all nightly jobs" fix schedules it through
+ * the shift reminders due. Org Checkup's "Schedule all nightly jobs" fix schedules it through
  * `VolunteersNightlyJobProvider`.
  *
  * It stays scheduled while reminders are off and does nothing until the Send Shift Reminders

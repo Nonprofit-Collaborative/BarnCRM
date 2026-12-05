@@ -1,5 +1,5 @@
 /**
- * Field History Keeper:
+ * Field History and Restore:
  * keeps every change to chosen fields of BarnCRM's own objects, beyond Salesforce's 20 tracked
  * fields, shows it with the record's own access and lets an admin restore an earlier value.
  *
@@ -184,7 +184,7 @@ public with sharing class FieldHistoryService {
 	// ------------------------------------------------------------------ what can be kept
 
 	/**
-	 * The object of that name when Field History Keeper offers it: a custom object whose
+	 * The object of that name when Field History and Restore offers it: a custom object whose
 	 * trigger runs through the dispatcher (named in the Automation Registry), not a log.
 	 */
 	public static Schema.SObjectType offeredType(String objectName) {
@@ -246,7 +246,7 @@ public with sharing class FieldHistoryService {
 		}
 	}
 
-	/** Health Check: on, but no field chosen, or a chosen field that can no longer be kept. */
+	/** Org Checkup: on, but no field chosen, or a chosen field that can no longer be kept. */
 	@NamespaceAccessible
 	public class HealthCheck implements HealthCheckService.Check {
 		public HealthCheckService.Finding run() {

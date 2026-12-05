@@ -27,7 +27,7 @@ No consumer is a dependency, and no consumer depends on this package (the seam b
   PayPal), and Check Connection.
 - `PaymentWebhookRest`: the receiver, `/services/apexrest/<ns>/barncrm/payments/v1/stripe` (`<ns>/` absent in an unmanaged org) and
   `/paypal`, for the Site guest (`Payments_Webhook_Guest`).
-- `PaymentEventProcessor`: four jobs every 15 minutes, scheduled from Health Check. It reads
+- `PaymentEventProcessor`: four jobs every 15 minutes, scheduled from Org Checkup. It reads
   waiting events by Queue Key, which `PaymentEventQueueKey` (on `PaymentEventTrigger`, registry
   row `Payment_Event_Queue_Key`) sets from Status.
 - `PaymentsHealthCheckExtension`, `PaymentsSetupController` and the `paymentsSetup` page.

@@ -1,10 +1,10 @@
 /**
- * Health Check's orphan findings: people in no household and households
+ * Org Checkup's orphan findings: people in no household and households
  * with nobody in them, in both membership modes, with the cases that are
  * not orphans, and a Platform-only shape where no person type exists.
  *
  * The people are saved with automatic household creation suspended, which is how an orphan
- * arises in a real org (a load with automation off), and Health Check is then run as Maria,
+ * arises in a real org (a load with automation off), and Org Checkup is then run as Maria,
  * who holds the permission these checks are shown under. Every test states the org shape it
  * runs in, so none depends on whether the org has Person Accounts or Nonprofit Cloud.
  */

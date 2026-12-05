@@ -2,9 +2,9 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
   <fullName>Shared__c</fullName>
   <defaultValue>false</defaultValue>
-  <description>True when everyone who uses Find can open this query. Find keeps the matching Apex managed share in step.</description>
+  <description>True when everyone who uses Record Finder can open this query. Record Finder keeps the matching Apex managed share in step.</description>
   <externalId>false</externalId>
-  <inlineHelpText>Shown to everyone who uses Find. Change it in Find, which shares or unshares the query.</inlineHelpText>
+  <inlineHelpText>Shown to everyone who uses Record Finder. Change it in Record Finder, which shares or unshares the query.</inlineHelpText>
   <label>Shared</label>
   <trackTrending>false</trackTrending>
   <type>Checkbox</type>

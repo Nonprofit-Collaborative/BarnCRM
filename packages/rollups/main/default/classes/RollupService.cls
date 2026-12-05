@@ -766,7 +766,7 @@ public with sharing class RollupService {
 
 	/**
 	 * The names of the shipped defaults this org does not have yet, without creating them, so
-	 * Health Check can say what restoring them would add.
+	 * Org Checkup can say what restoring them would add.
 	 */
 	@NamespaceAccessible
 	public static List<String> missingDefaultNames() {

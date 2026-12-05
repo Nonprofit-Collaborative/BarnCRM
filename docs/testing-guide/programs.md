@@ -94,15 +94,15 @@ Before you start: an org from [Before you test](before-you-test.md), with Core a
 
 **Cleanup:** none.
 
-## T-PRG-07: Health Check Finds Enrollments Open After a Program Ended
+## T-PRG-07: Org Checkup Finds Enrollments Open After a Program Ended
 
-**Purpose:** confirm Health Check reports open enrollments in a Completed program, and stops once they are ended.
+**Purpose:** confirm Org Checkup reports open enrollments in a Completed program, and stops once they are ended.
 **Prerequisites:** T-PRG-05 done ("Test tutoring" is Completed with open enrollments); the admin user.
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | As the admin, run **Health Check**. | An Information finding says enrollments are still open in programs that have ended, with each open "Test tutoring" enrollment linked. |
-| 2 | Open each linked enrollment and set its **Stage** to **Completed**. Run Health Check again. | The finding is gone. |
+| 1 | As the admin, run **Org Checkup**. | An Information finding says enrollments are still open in programs that have ended, with each open "Test tutoring" enrollment linked. |
+| 2 | Open each linked enrollment and set its **Stage** to **Completed**. Run Org Checkup again. | The finding is gone. |
 
 **Cleanup:** as the admin, delete the enrollments of "Test tutoring" on the **Enrollments** tab, then delete the program (its service goes with it). Remove the roles given in T-PRG-01, and the Programs sets in Setup.
 
@@ -262,7 +262,7 @@ Note: Core's sample set has more than 12 people, so every count above holds; wit
 
 ## T-PRG-16: Only a Person Is Enrolled or Served
 
-**Purpose:** confirm an organization or household account is refused on every path, and that Health Check reports Nonprofit Cloud Program Management when the org has it.
+**Purpose:** confirm an organization or household account is refused on every path, and that Org Checkup reports Nonprofit Cloud Program Management when the org has it.
 **Prerequisites:** the admin user; an Active program with a service; an organization account and a household account; for step 4, a person account org; for step 5, an org with Nonprofit Cloud Program Management (optional).
 
 | Step | Action | Expected result |
@@ -271,7 +271,7 @@ Note: Core's sample set has more than 12 people, so every count above holds; wit
 | 2 | Open the **Service Deliveries** tab, click **New**, choose the service, the household account, a Delivery Date and Attendance, and save. | The same message. |
 | 3 | Enroll a contact, then edit the enrollment: clear **Contact** and choose the organization account. | The same message. |
 | 4 | In a person account org, enroll a person account. | It saves. |
-| 5 | In an org with Nonprofit Cloud Program Management, run **Health Check**. | An information finding says the org also has Nonprofit Cloud Program Management, with no fix. BarnCRM Settings, **Integrations** lists it under **Alternatives to BarnCRM Modules**. In an org without either, neither appears. |
+| 5 | In an org with Nonprofit Cloud Program Management, run **Org Checkup**. | An information finding says the org also has Nonprofit Cloud Program Management, with no fix. BarnCRM Settings, **Integrations** lists it under **Alternatives to BarnCRM Modules**. In an org without either, neither appears. |
 
 **Cleanup:** delete the test enrollments.
 

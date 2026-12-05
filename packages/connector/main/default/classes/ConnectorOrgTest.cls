@@ -1,5 +1,5 @@
 /**
- * The real credential store reads and writes of BarnCRM Connector.
+ * The real credential store reads and writes of BarnCRM Integration Builder.
  * A test cannot create a Named Credential, so these run `ConnectorOrg` itself against names the org
  * does not hold: every read answers "nothing" and every write is refused, which is what the
  * controller's fake replaces in the other tests. The permission set principal access is real.

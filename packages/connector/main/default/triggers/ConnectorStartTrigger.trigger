@@ -1,5 +1,5 @@
 /**
- * Starts BarnCRM Connector's BarnCRM Automation and System lane.
+ * Starts BarnCRM Integration Builder's BarnCRM Automation and System lane.
  * The trigger keeps Salesforce's default running user, the Automated Process user, so the runner,
  * the recipe clock and every run they take run as that identity, never as the person who pressed
  * Run Now or whose flow queued the run.

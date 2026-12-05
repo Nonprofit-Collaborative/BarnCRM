@@ -144,7 +144,7 @@ public with sharing class TriggerDispatcher {
 		// Before and after: a partial save's retry is told apart from the attempt it repeats.
 		TriggerHandler.noteTriggerProgress();
 		run(objectApiName, currentContext());
-		// Field History Keeper: kept after the handlers, never in their way.
+		// Field History and Restore: kept after the handlers, never in their way.
 		if (Trigger.isAfter && Trigger.isUpdate) {
 			FieldHistoryService.capture(objectApiName, Trigger.new, Trigger.oldMap);
 		}

@@ -1,7 +1,7 @@
 /**
- * The Volunteers Health Check findings: hours waiting
+ * The Volunteers Org Checkup findings: hours waiting
  * for approval, past shifts still Open, schedules short of the horizon, and shipped volunteer totals turned off. Each is asked of a
- * BarnCRM admin holding Volunteers Admin, the person who runs Health Check; a viewer who may not
+ * BarnCRM admin holding Volunteers Admin, the person who runs Org Checkup; a viewer who may not
  * manage settings, and an org with the module turned off, get none. One test runs Core's whole
  * report to prove Core finds the extension by name.
  */

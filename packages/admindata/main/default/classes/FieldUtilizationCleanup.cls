@@ -1,6 +1,6 @@
 /**
- * Org Optimizer's pass of the nightly Record Cleanup: saved Field Utilization counts older
- * than Days to Keep Field Utilization (default 730, 90 to 3650; a value outside that range is
+ * Org Optimizer's pass of the nightly Record Cleanup: saved Field Usage counts older
+ * than Days to Keep Field Usage (default 730, 90 to 3650; a value outside that range is
  * read as the nearest end).
  *
  * `without sharing` and system mode, like Core's `RecordRetentionBatch` that calls it: the run
@@ -17,7 +17,7 @@ public without sharing class FieldUtilizationCleanup implements RecordCleanupExt
 		// Built by name from Core (ModuleExtensions), so it needs a public constructor.
 	}
 
-	/** Days to Keep Field Utilization: the org's value, or the default when blank, held in range. */
+	/** Days to Keep Field Usage: the org's value, or the default when blank, held in range. */
 	public static Integer keepDays() {
 		return DataJobs.wholeNumberSetting(SETTING, 730, 90, 3650);
 	}

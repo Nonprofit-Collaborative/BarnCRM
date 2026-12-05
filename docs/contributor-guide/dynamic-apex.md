@@ -219,7 +219,7 @@ fails the build. Never assume there is none either:
   field (`SELECT Contact__c contactId ... GROUP BY Contact__c`, read as `row.get('contactId')`),
   and `getPopulatedFieldsAsMap()` keys a packaged field as `ns__Field__c`, so a map handed to
   logic that reads unprefixed names is re-keyed first.
-- A setup object BarnCRM makes at run time (the Connector's Connections permission set) has no
+- A setup object BarnCRM makes at run time (the Integration Builder's Connections permission set) has no
   `NamespacePrefix` in a subscriber org but the namespace in the namespace's own org, where
   Salesforce prefixes everything made; a lookup of the org's own accepts both. Checks that list
   only what the organization made keep `NamespacePrefix = null` and take a `@TestVisible`
@@ -292,7 +292,7 @@ if (!isReadable(fields, statusField) || !isReadable(fields, reasonField)) {
 ```
 
 `ErrorLogCountSelector.isReadable` records why the field check matters: checking the object
-alone turned missing field access into a failed Health Check.
+alone turned missing field access into a failed Org Checkup.
 
 - For writes, check `isCreateable()` on insert and `isUpdateable()` on update, per field
   (`ImportRowProcessor`).
@@ -429,5 +429,5 @@ insert runs it once per 200 records.
 - **Opportunity absent:** `OpportunityMirrorService.unavailableForTest` hides Opportunity and
   its contact roles; `OpportunityMirrorUnavailableTest` runs that path. Each Mirror test that
   stops where Opportunity is absent first asserts the absent case through its class's
-  `assertNothingMirrored()` (for the page `assertRefusedAsUnavailable`, for Health Check
+  `assertNothingMirrored()` (for the page `assertRefusedAsUnavailable`, for Org Checkup
   `assertNothingReported`).

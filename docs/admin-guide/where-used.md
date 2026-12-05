@@ -9,8 +9,8 @@ field, and BarnCRM lists every BarnCRM setup record that names it, grouped by ki
 
 | Group | What is checked |
 |---|---|
-| **Saved Find Queries** | Columns, filter, sort, related-records conditions, related record columns and summary of every saved query in Find. Donor segments (Fundraising) are saved queries, so they are listed here. |
-| **Super Transformer Step Lists** | The filter and every change (the field written, a field copied from, and the fields named inside steps) |
+| **Saved Record Finder Queries** | Columns, filter, sort, related-records conditions, related record columns and summary of every saved query in Record Finder. Donor segments (Fundraising) are saved queries, so they are listed here. |
+| **Bulk Editor Step Lists** | The filter and every change (the field written, a field copied from, and the fields named inside steps) |
 | **Import Mappings** | Every column and default value that loads the field, the matching fields (Email, External ID and the like), the object a one-object mapping loads, and the link field of related records |
 | **Merge Rules** | The field a rule decides, including a whole address rule for any of its parts |
 | **Matching Sources** | The value, parent and postal code fields of each duplicate matching source |
@@ -19,7 +19,7 @@ field, and BarnCRM lists every BarnCRM setup record that names it, grouped by ki
 | **BarnCRM Settings** (Fundraising module) | The Donor Level source total, on both people and organizations |
 | **Import Mappings** (Fundraising module) | Columns and default values that load gifts, allocations, soft credits and tributes |
 | **Programs** (Programs module) | The enrollment fields each program's eligibility rules read; the link opens the program |
-| **Indicators** (Logic Models module) | The date field a computed indicator counts by and the field it sums or counts distinct values of; the link opens its logic model (the saved Find query it reads is listed under Saved Find Queries) |
+| **Indicators** (Logic Models module) | The date field a computed indicator counts by and the field it sums or counts distinct values of; the link opens its logic model (the saved Record Finder query it reads is listed under Saved Record Finder Queries) |
 
 For each record it shows its name, where in it the field is named (for example "Filter" or
 "Column "Donor Email""), what stops working if the field is deleted, and a link to the BarnCRM
@@ -42,7 +42,7 @@ the checklist walks you to a safe deletion in Setup:
 
 1. Edit or remove each BarnCRM record listed (each has a link).
 2. Check Salesforce's own uses: open the field in Setup and click **Where is this used?**
-3. Back up the values: open Find on the object, add the field as a column and export.
+3. Back up the values: open Record Finder on the object, add the field as a column and export.
 4. Hide the field first: take it off page layouts and remove field access for a few weeks, so you
    learn whether anyone misses it.
 5. Delete the field in Setup (a link opens the field's page). Standard fields and fields a managed
@@ -57,7 +57,7 @@ BarnCRM Settings permission). Nothing to schedule, and no setting to change. It 
 these field lists are:
 
 - **Org Optimizer, Data Dictionary:** each field row's action menu has **Where Used**.
-- **Org Optimizer, Field Use:** each field row's action menu has **Where Used**, handy for a
+- **Org Optimizer, Field Usage:** each field row's action menu has **Where Used**, handy for a
   field that is almost never filled in.
 - **Record Inspector:** each field row has a **Where Used** button.
 

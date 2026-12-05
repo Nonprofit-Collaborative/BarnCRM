@@ -124,7 +124,7 @@ const VIEW_COLUMNS = [
 const formatWhen = (value) => new Date(value).toLocaleString(undefined, WHEN);
 
 /**
- * The Field Use section, called Field Utilization before v1.0: pick a kind of record, and the page counts its
+ * The Field Usage section, called Field Usage before v1.0: pick a kind of record, and the page counts its
  * fields a chunk at a time, filling the table as each chunk returns. Nothing is stored until Save
  * Snapshot. API names show only with Show technical names on. The controller checks Manage
  * BarnCRM Settings on every call.

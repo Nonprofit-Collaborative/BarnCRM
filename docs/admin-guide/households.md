@@ -128,7 +128,7 @@ person who is stored as an account, and BarnCRM selects it for you when it is in
 and notices your org is shaped that way. It does that only when nobody has chosen a way of
 belonging yet: if you chose the simple way on purpose, because your org has Person Accounts
 switched on but stores everyone as a contact, an install leaves your choice
-alone, and Health Check warns you if people stored as accounts appear later.
+alone, and Org Checkup warns you if people stored as accounts appear later.
 
 In the flexible way, a new person stored as an account gets a household of their own when
 they are saved, as a contact does. People stored as accounts who were added while Households
@@ -146,7 +146,7 @@ membership record that joins them to it, whether that person is a contact or an 
 One setting answers the question for everybody.
 
 If you are one of the orgs that groups people another way and does not want a household
-appearing for each person, turn "create a household automatically" off. Health Check will
+appearing for each person, turn "create a household automatically" off. Org Checkup will
 tell you the state you are in, so it is a choice rather than a surprise.
 
 Everything else reads the same: the same member counts, the same names and greetings, and
@@ -184,7 +184,7 @@ profile has no default Account record type. Remove the Household record type fro
 Either "create a household automatically" is off, or the person already belongs to a
 household: you filled the household in yourself when you created them, or a membership
 record already joins them to one. Turn the setting back on in BarnCRM Settings, then open
-the person and pick or create a household. Health Check reports the setting being off as a
+the person and pick or create a household. Org Checkup reports the setting being off as a
 red finding, with a button that turns it on.
 
 **"I cannot change how people belong to a household."**
@@ -192,7 +192,7 @@ The two ways of belonging keep separate records of who is in which household, an
 invisible to the other. Switching with people already in households would make their
 households read as empty, or leave the people belonging nowhere, so BarnCRM refuses
 and tells you how many people it would affect. Moving them across is a migration, which
-BarnCRM does not do yet. If the setting was changed some other way and Health Check
+BarnCRM does not do yet. If the setting was changed some other way and Org Checkup
 reports household members it cannot see, switch back to the way of belonging the records
 were made in.
 
@@ -212,9 +212,9 @@ Bin with it, and the import that created it keeps its record. It leaves the hous
 when anything else is still linked to it: gifts, pledges, relationships, tasks, files, the
 past membership of someone who moved out (or was erased), or any other record, whichever
 product made it. Those households stay on the "households with nobody in them" lists in
-Health Check and Org Optimizer's Data Quality for you to review. Households emptied before this
+Org Checkup and Org Optimizer's Data Quality for you to review. Households emptied before this
 tidy-up was added, and households a merge or a move emptied, are never part of it. Schedule
-it with Health Check's **Nightly Jobs Are Not Scheduled** fix.
+it with Org Checkup's **Nightly Jobs Are Not Scheduled** fix.
 
 If the setting is off, that is a reasonable choice if you want to keep an empty household
 and its giving history. Delete the household by hand, and turn the setting on if you want

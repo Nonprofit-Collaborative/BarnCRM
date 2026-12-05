@@ -1,7 +1,7 @@
 /**
  * Tests for UserAccessSelector.
  *
- * The counts themselves are asserted through the Health Check findings that use them. What
+ * The counts themselves are asserted through the Org Checkup findings that use them. What
  * is covered here is the behavior a finding cannot show: that an empty or missing set of
  * names asks the database nothing and answers nothing, rather than counting the whole org.
  */

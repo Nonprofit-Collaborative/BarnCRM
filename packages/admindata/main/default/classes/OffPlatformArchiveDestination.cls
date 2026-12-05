@@ -1,6 +1,6 @@
 /**
  * The Off Platform destination of an archive rule: Archive by Query with its file sent to the
- * installed backup destination (`OffPlatformDestination`, from a module such as BarnCRM Connector)
+ * installed backup destination (`OffPlatformDestination`, from a module such as BarnCRM Integration Builder)
  * before anything is deleted. Usable only while a destination is installed and ready for the
  * running user.
  */
