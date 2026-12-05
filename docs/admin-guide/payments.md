@@ -264,9 +264,10 @@ of a recurring gift is paid through its own PayPal link. From then on:
   schedule. Each charge it reports paid becomes a **Paid** payment with
   the same **Subscription Id** as the first, and a **Received** gift on the recurring gift.
 - **The recurring gift keeps its health.** The gift gets **Processor Subscription Id** and
-  **Processor Customer Id**, and each failed charge, renewed charge, card update and
-  cancellation becomes a Recurring Gift Event, so **Failed Charges**, **Card Expires** and
-  **Cancelled at Processor** stay current on the Recurring Donor Health page.
+  **Processor Customer Id**, and each failed charge, card update and cancellation becomes a
+  Recurring Gift Event, so **Failed Charges**, **Card Expires** and **Cancelled at Processor**
+  stay current on the Recurring Donor Health page. A renewed charge writes no event (its payment
+  and gift record it): it sets Failed Charges back to 0 and clears Cancelled at Processor.
 - **The donor updates the card** with **Update Card** in the donor portal: an email with a link
   to Stripe's own card form, valid 24 hours. BarnCRM never sees the card. Stripe retries a
   failed charge on the new card.
