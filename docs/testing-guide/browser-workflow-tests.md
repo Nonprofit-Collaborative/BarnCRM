@@ -111,7 +111,6 @@ Only point it at a scratch or test org: the tests create, change and delete reco
 | | Field Utilization | Field Utilization section, Contact: the fields are counted; Save; the counts saved as snapshots (deleted after). |
 | `address-verification.spec.js` | An address waits as Unverified | Address Verification Setup shows both providers Not connected and Verify Waiting Addresses unavailable; an address saved on a household reads Unverified. |
 | `contact-points.spec.js` | An email is copied | The Contact Point Sync page lists the three kinds; a person saved with an email on the Contacts tab gets that Contact Point Email on their Individual. |
-| `lwc-builder.spec.js` | Build and save | New Component for Contact with one section, Save; version 1. |
 | `mirror.spec.js` | Campaign Sync | Copy appeals to campaigns on; the Campaign Sync page says it is on; a new appeal gets its Campaign. |
 | | Opportunity mirror | Opportunity mirror direction Gifts to Opportunities; the page shows the direction; a new gift gets a won Opportunity for its amount. |
 
@@ -173,7 +172,7 @@ whose name or last name holds the marker. The things a test can leave behind:
 | Timesheet | The project and its time entries; Approve time and expenses left on |
 | Funders | The grant and the funder organization `<marker> Foundation` |
 | Memberships | The level, both terms |
-| Scholarships, Portal Builder, LWC Builder | The award program, portal or component, named with the marker |
+| Scholarships, Portal Builder | The award program or portal, named with the marker |
 | Logic Models | The part named with the marker on the org's logic model (and the model, when the test made it) |
 | Projects | The project, its phases and tasks |
 | Corporate Hub | The policy document |

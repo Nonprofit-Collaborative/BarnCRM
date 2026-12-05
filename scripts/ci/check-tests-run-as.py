@@ -53,7 +53,6 @@ SOURCES = [
     "packages/portal/main/**/*.cls",
     "packages/corporatehub/main/**/*.cls",
     "packages/payments/main/**/*.cls",
-    "packages/lwcbuilder/main/**/*.cls",
     "packages/scholarships/main/**/*.cls",
     "packages/memberships/main/**/*.cls",
     "packages/projects/main/**/*.cls",

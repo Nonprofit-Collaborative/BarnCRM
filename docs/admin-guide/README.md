@@ -288,12 +288,6 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 | Payments: install, roles, the Site, connecting Stripe and PayPal, Payments Setup and keys, test and live mode, processing, payment statuses and refunds, Health Check checks, the seam for module builders | [payments.md](payments.md) | BarnCRM Payments |
 | Online giving through Zapier: recipes for Givebutter, Donorbox and similar tools into Fundraising gifts | [online-giving-zapier.md](online-giving-zapier.md) | Fundraising |
 
-### Component Builder
-
-| Feature | Page | Package |
-|---|---|---|
-| Component Builder: install, access, settings, the grid canvas builder, placing the packaged component, blocks, buttons, visibility rules, export as LWC source, moving components between orgs | [lwc-builder.md](lwc-builder.md) | BarnCRM Component Builder |
-
 ### Advanced Reporting
 
 | Feature | Page | Package |

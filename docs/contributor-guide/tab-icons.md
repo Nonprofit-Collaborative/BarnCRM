@@ -103,7 +103,6 @@ Rules:
 | addressverification | Address_Verification_Setup | Custom73: HighwaySign |
 | connector | Super_Connector | Custom76: Keys |
 | payments | Payments_Setup | Custom70: Handsaw |
-| lwcbuilder | LWC_Builder | Custom34: Insect |
 | scholarships | Award__c | Custom80: Motorcycle |
 | scholarships | Award_Application__c | Custom70: Handsaw |
 | scholarships | Award_Program__c | Custom48: Trophy |

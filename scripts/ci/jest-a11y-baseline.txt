@@ -135,9 +135,6 @@ logicModelIndicators
 logicModelPart
 logicModelPeriods
 logicModelReport
-lwcBuilderBlock
-lwcBuilderRenderer
-lwcBuilderStudio
 matchSourceManager
 matchSourceModal
 membershipActions

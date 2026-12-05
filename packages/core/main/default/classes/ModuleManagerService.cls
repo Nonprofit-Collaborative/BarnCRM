@@ -172,7 +172,6 @@ public with sharing class ModuleManagerService {
 			'Processing_Activity__c'
 		},
 		'Payments' => new List<String>{ 'Payment__c', 'Payment_Event__c' },
-		'LwcBuilder' => new List<String>{ 'Built_Component__c' },
 		'Scholarships' => new List<String>{
 			'Application_Review__c',
 			'Award__c',
@@ -226,7 +225,6 @@ public with sharing class ModuleManagerService {
 		'Portal' => 'Portal_Admin',
 		'CorporateHub' => 'Corporate_Hub_Admin',
 		'Payments' => 'Payments_Admin',
-		'LwcBuilder' => 'LWC_Builder_Admin',
 		'Scholarships' => 'Scholarships_Admin',
 		'Memberships' => 'Memberships_Admin',
 		'Projects' => 'Projects_Admin',

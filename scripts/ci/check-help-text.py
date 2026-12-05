@@ -46,7 +46,6 @@ PACKAGES = {
     "connector": "Connector",
     "mirror": "Mirror",
     "corporatehub": "CorporateHub",
-    "lwcbuilder": "LwcBuilder",
     "scholarships": "Scholarships",
     "projects": "Projects",
     "reporting": "Reporting",

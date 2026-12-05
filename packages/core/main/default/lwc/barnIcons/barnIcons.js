@@ -107,8 +107,6 @@ const ICONS = Object.freeze({
   Payment_Event__c: 'custom:custom95',
   Payment__c: 'custom:custom40',
   Payments_Setup: 'custom:custom70',
-  // LWC Builder
-  LWC_Builder: 'custom:custom34',
   // Scholarships and Outbound Grants
   Award__c: 'custom:custom80',
   Award_Application__c: 'custom:custom70',

@@ -92,9 +92,6 @@ public with sharing class SettingSections {
 	/** The Payments module's processor, mode and currency, and the link to Payments Setup. */
 	@NamespaceAccessible
 	public static final String PAYMENTS = 'Payments';
-	/** The Component Builder module's built component settings. */
-	@NamespaceAccessible
-	public static final String LWC_BUILDER = 'Component Builder';
 	/** The Scholarships and Outbound Grants module's reminder settings. */
 	@NamespaceAccessible
 	public static final String SCHOLARSHIPS = 'Scholarships and Outbound Grants';
@@ -131,7 +128,6 @@ public with sharing class SettingSections {
 			PORTALS,
 			CORPORATE_HUB,
 			PAYMENTS,
-			LWC_BUILDER,
 			SCHOLARSHIPS,
 			MEMBERSHIPS,
 			PROJECTS,

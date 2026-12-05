@@ -988,8 +988,6 @@ if [[ "$CORE_ONLY" -eq 0 ]]; then
   MODULES+=(corporatehub)
   # Payments depends on Core only.
   MODULES+=(payments)
-  # LWC Builder depends on Core only (lwc builder module).
-  MODULES+=(lwcbuilder)
   # Scholarships and Outbound Grants depends on Core only (scholarships module).
   MODULES+=(scholarships)
   # Memberships depends on Core only; Giving and Payments are read by name.
@@ -1096,7 +1094,7 @@ if [[ "$CORE_ONLY" -eq 0 ]]; then
   # metadata-format package; the repository's app files are never changed. --all writes every
   # host app deployed here, so each holds exactly its own tabs plus the modules deployed here,
   # and a module left out has its tabs taken out.
-  deployed_modules=(rollups giving mirror programs logicmodels funders forms contactpoints events portal corporatehub payments lwcbuilder scholarships memberships projects addressverification reporting connector migration orgoptimizer sampledata)
+  deployed_modules=(rollups giving mirror programs logicmodels funders forms contactpoints events portal corporatehub payments scholarships memberships projects addressverification reporting connector migration orgoptimizer sampledata)
   volunteers_has_metadata && deployed_modules+=(volunteers)
   APP_TABS_DIR="$(mktemp -d)"
   python3 scripts/org/module-app-tabs.py --all "$APP_TABS_DIR" "${deployed_modules[@]}" || exit 1
@@ -1130,7 +1128,7 @@ if [[ "$CORE_ONLY" -eq 0 ]]; then
     if volunteers_has_metadata; then
       SETUP_MODULES+=(Volunteers)
     fi
-    SETUP_MODULES+=(Programs LogicModels Funders Forms ContactPoints Events Portal CorporateHub Payments LwcBuilder Scholarships Memberships Projects AddressVerification Reporting Connector Mirror Migration OrgOptimizer SampleData)
+    SETUP_MODULES+=(Programs LogicModels Funders Forms ContactPoints Events Portal CorporateHub Payments Scholarships Memberships Projects AddressVerification Reporting Connector Mirror Migration OrgOptimizer SampleData)
     for module in "${SETUP_MODULES[@]}"; do
       echo ""
       echo "== Running the ${module} module's setup steps =="

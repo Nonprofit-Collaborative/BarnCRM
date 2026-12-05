@@ -1,5 +1,5 @@
 /* Advanced Reporting charts: SLDS 2 styling hooks with fallbacks, so light and dark themes both
-   read; eight series tones, the first five the LWC Builder's chart tones. The SVG's width and
+   read; eight series tones. The SVG's width and
    height attributes size it to its column. */
 .chart {
   margin: 0;

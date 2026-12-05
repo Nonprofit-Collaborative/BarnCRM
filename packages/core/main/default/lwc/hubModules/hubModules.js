@@ -45,7 +45,6 @@ const FALLBACK_TABS = {
   ContactPoints: 'Contact_Point_Sync',
   CorporateHub: 'Corporate_Hub',
   Payments: 'Payment__c',
-  LwcBuilder: 'LWC_Builder',
   Scholarships: 'Scholarships',
   Memberships: 'Membership_Term__c',
   Projects: 'Projects_Home',

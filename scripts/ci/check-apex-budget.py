@@ -107,9 +107,6 @@ CAPS = {
     # checks, the receiver's address token, sharing through a group, the privacy preset, and a
     # Queue Key on Payment_Event__c so the queue read uses an index.
     "payments": 81_700,
-    # LWC Builder: the builder and renderer controller, the App Builder picklist, access sync
-    # and post-install, charts by two groupings and three totals.
-    "lwcbuilder": 16_800,
     # Scholarships and Outbound Grants: reviews, awards, form intake, portal actions, reminders,
     # the payment rule and the page controller, plus the review and requirement DTOs. A Declined
     # or Cancelled award refuses Build Schedule and Paid; kept form links are renewed weekly.

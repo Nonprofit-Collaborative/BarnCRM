@@ -44,8 +44,7 @@ const GROUPS = [
       ['Field History', 'utility:clock'],
       ['Rollups', 'utility:summary'],
       ['Org Optimizer', 'utility:magicwand'],
-      ['Advanced Reporting', 'utility:chart'],
-      ['Component Builder', 'utility:builder']
+      ['Advanced Reporting', 'utility:chart']
     ]
   },
   {

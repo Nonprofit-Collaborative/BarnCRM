@@ -3,7 +3,7 @@
 #
 # Fails (exit 1) if any file under packages/core, packages/rollups, packages/giving,
 # packages/volunteers, packages/programs, packages/logicmodels, packages/funders, packages/forms,
-# packages/contactpoints, packages/events, packages/portal, packages/corporatehub, packages/lwcbuilder, packages/scholarships (excluding README.md files; see the Contact Point
+# packages/contactpoints, packages/events, packages/portal, packages/corporatehub,, packages/scholarships (excluding README.md files; see the Contact Point
 # Sync note below)
 # references, as whole
 # words, case-sensitive: Opportunity, Campaign, Lead, Case, OpportunityContactRole,
@@ -104,7 +104,7 @@ set -euo pipefail
 
 DIRS=(packages/core packages/rollups packages/giving packages/volunteers packages/programs
   packages/logicmodels packages/funders packages/forms packages/contactpoints
-  packages/events packages/portal packages/corporatehub packages/payments packages/lwcbuilder packages/scholarships packages/memberships
+  packages/events packages/portal packages/corporatehub packages/payments packages/scholarships packages/memberships
   packages/projects packages/addressverification packages/reporting packages/migration
   packages/orgoptimizer packages/sampledata packages/connector)
 

@@ -558,7 +558,6 @@ private class ModuleDetectionServiceTest {
 				'Forms',
 				'LogicModels',
 				'CorporateHub',
-				'LwcBuilder',
 				'Scholarships',
 				'Projects',
 				'Migration'
