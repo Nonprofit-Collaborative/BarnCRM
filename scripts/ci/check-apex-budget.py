@@ -13,7 +13,7 @@ path, whose packages must still build and install together. CI runs on scratch o
 limit is 10,000,000, so no org test notices growth.
 
 Size is measured the way the org measures it (ApexClass.LengthWithoutComments): every
-character of a non-test class or trigger except comments. oi-test agreed within 2%.
+character of a non-test class or trigger except comments. A long-lived test org agreed within 2%.
 
 Deploys and package builds strip the leading indentation of every class and trigger (scripts/packaging/strip-apex-indent.py), so the measure, the caps and the
 targets below are the stripped size, which is what an org counts; the raw size of the

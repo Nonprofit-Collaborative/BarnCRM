@@ -311,7 +311,7 @@ private class RollupsHealthCheckExtensionTest {
 				);
 
 				// startTest gives the re-run report its own query budget: two full Health Check
-				// runs with every module installed (barn-npc) pass 100 queries. No stopTest: the
+				// runs with every module installed pass 100 queries. No stopTest: the
 				// scheduled run must not execute inside the test.
 				Test.startTest();
 				HealthCheckService.Report report = press(jobs);

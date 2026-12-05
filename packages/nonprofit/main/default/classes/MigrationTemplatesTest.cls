@@ -542,7 +542,7 @@ private without sharing class MigrationTemplatesTest {
 	 * person accounts: the gift file finds the donor by email and the gift is given by that
 	 * person account.
 	 *
-	 * ONLY IN A PERSON ACCOUNTS ORG (oi-pa). In an org without person accounts this test
+	 * ONLY IN A PERSON ACCOUNTS ORG. In an org without person accounts this test
 	 * returns at once and asserts nothing, on purpose: a Platform only org has no person
 	 * account to make, and the contact shape is covered by the tests above.
 	 */

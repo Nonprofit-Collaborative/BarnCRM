@@ -225,7 +225,7 @@ def render_split_apex(chunk):
     Per gift, the default allocation is cut to the primary share and a second allocation takes
     the rest. Giving refuses any save that leaves a gift's allocations not totalling the gift,
     checking after each DML statement, and a mixed upsert is still two operations (proven on
-    oi-test), so the script pauses the Gift_Allocation_Totals automation for the update and
+    a test org), so the script pauses the Gift_Allocation_Totals automation for the update and
     the insert. That automation also fills Percent__c, so the script sets it. Afterwards
     GiftService.validateAllocations checks every gift in the chunk, and any problem rolls the
     whole chunk back. Gifts that did not load, or that have no single default allocation, are

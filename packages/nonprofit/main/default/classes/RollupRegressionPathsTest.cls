@@ -388,7 +388,7 @@ private class RollupRegressionPathsTest {
 	 * Two hundred gifts from twenty donors are corrected in one save, as a data fix through the
 	 * data loader would. Every donor's total is the corrected one.
 	 *
-	 * On oi-test the vendored engine left 250 (the totals from the insert) instead of 300: the insert
+	 * On a long-lived test org the vendored engine left 250 (the totals from the insert) instead of 300: the insert
 	 * and the correction are two real-time runs queued in one test transaction, and the engine's
 	 * add-and-subtract update over 200 records was not applied on top of the insert's run. The
 	 * single-record version (changingTheAmountMovesEveryTotal) passes, so this is the engine's

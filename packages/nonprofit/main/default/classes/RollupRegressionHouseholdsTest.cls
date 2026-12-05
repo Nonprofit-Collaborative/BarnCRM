@@ -9,7 +9,7 @@
  * (`Contact__c > {Household} | Account__c > {Household}`). Reading the vendored adapter and engine
  * said they could not work: the adapter hands a token path to the engine as a rollup started
  * from the parent with the source record's own Id as its lookup, so a recalculation matches no
- * household, and on oi-test a real-time run on Soft Credit threw NullPointerException in
+ * household, and on a long-lived test org a real-time run on Soft Credit threw NullPointerException in
  * Rollup.fillWrapper (via getParentQueryWrapper), which is why Soft Credit is not registered for
  * real time until slice S6. The tests that encode the right answer are therefore written now and
  * switched off, each naming the slice that switches it on. A disabled test found to pass on
