@@ -1186,11 +1186,6 @@
   </fieldPermissions>
   <fieldPermissions>
     <editable>true</editable>
-    <field>Merge_Journal__c.Items__c</field>
-    <readable>true</readable>
-  </fieldPermissions>
-  <fieldPermissions>
-    <editable>true</editable>
     <field>Merge_Journal__c.Kind__c</field>
     <readable>true</readable>
   </fieldPermissions>
@@ -1237,11 +1232,6 @@
   <fieldPermissions>
     <editable>false</editable>
     <field>Merge_Journal__c.Produced__c</field>
-    <readable>true</readable>
-  </fieldPermissions>
-  <fieldPermissions>
-    <editable>true</editable>
-    <field>Merge_Journal__c.Restored_At__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
