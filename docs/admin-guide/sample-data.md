@@ -177,7 +177,10 @@ core sample people are not there.
 
 Sample data is part of BarnCRM Core, so there is nothing to install. Load it only in a
 sandbox, scratch org or demo org. The sample sets of the other modules (Fundraising,
-Volunteers and the rest) ship in those modules and load through Core's loader.
+Volunteers and the rest) ship in those modules and load through Core's loader. Governance
+Hub's sample set (a document library, a compliance calendar, agreements, processing activities
+and a board with its meetings) ships in Core and loads only once the Governance Hub feature is
+turned on in **BarnCRM Settings**, **General**; turn it on first, then load or reload sample data.
 
 The **BarnCRM Admin** role gives the **Sample Data** tab; no other role has it.
 

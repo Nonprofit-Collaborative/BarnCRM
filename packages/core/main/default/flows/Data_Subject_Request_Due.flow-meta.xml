@@ -53,18 +53,18 @@
     </rules>
   </decisions>
   <decisions>
-    <description>Ends the flow when this automation's switch is off or Governance Hub's catalog key is listed in Modules Turned Off.</description>
+    <description>Ends the flow when this automation's switch is off, Governance Hub's catalog key is listed in Modules Turned Off, or the Governance Hub feature is not turned on (a saved Features Turned On list that does not name it), as the trigger dispatcher does for Governance Hub's other automations.</description>
     <name>Switch</name>
     <label>Switch</label>
     <locationX>50</locationX>
-    <locationY>500</locationY>
+    <locationY>600</locationY>
     <defaultConnector>
       <targetReference>Set_Due_Date</targetReference>
     </defaultConnector>
     <defaultConnectorLabel>On</defaultConnectorLabel>
     <rules>
       <name>Switched_Off</name>
-      <conditionLogic>or</conditionLogic>
+      <conditionLogic>1 OR 2 OR (3 AND 4)</conditionLogic>
       <conditions>
         <leftValueReference>Get_Switch_Off</leftValueReference>
         <operator>IsNull</operator>
@@ -77,6 +77,20 @@
         <operator>IsNull</operator>
         <rightValue>
           <booleanValue>false</booleanValue>
+        </rightValue>
+      </conditions>
+      <conditions>
+        <leftValueReference>Get_Feature_List</leftValueReference>
+        <operator>IsNull</operator>
+        <rightValue>
+          <booleanValue>false</booleanValue>
+        </rightValue>
+      </conditions>
+      <conditions>
+        <leftValueReference>Get_Feature_On</leftValueReference>
+        <operator>IsNull</operator>
+        <rightValue>
+          <booleanValue>true</booleanValue>
         </rightValue>
       </conditions>
       <label>Switched off</label>
@@ -119,6 +133,59 @@
   </processMetadataValues>
   <processType>AutoLaunchedFlow</processType>
   <recordLookups>
+    <description>The saved Features Turned On list, when there is one. A new install saves one with no feature on; with no saved list the flow runs, as Apex tests read a blank list.</description>
+    <name>Get_Feature_List</name>
+    <label>Get feature list</label>
+    <locationX>50</locationX>
+    <locationY>450</locationY>
+    <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+    <connector>
+      <targetReference>Get_Feature_On</targetReference>
+    </connector>
+    <filterLogic>and</filterLogic>
+    <filters>
+      <field>DeveloperName</field>
+      <operator>EqualTo</operator>
+      <value>
+        <stringValue>Features_Turned_On</stringValue>
+      </value>
+    </filters>
+    <getFirstRecordOnly>true</getFirstRecordOnly>
+    <object>Setting_Value__mdt</object>
+    <queriedFields>Id</queriedFields>
+    <storeOutputAutomatically>true</storeOutputAutomatically>
+  </recordLookups>
+  <recordLookups>
+    <description>The saved Features Turned On list, when it names the Governance Hub feature (FeatureSwitchService.GOVERNANCE_HUB).</description>
+    <name>Get_Feature_On</name>
+    <label>Get feature on</label>
+    <locationX>50</locationX>
+    <locationY>525</locationY>
+    <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+    <connector>
+      <targetReference>Switch</targetReference>
+    </connector>
+    <filterLogic>and</filterLogic>
+    <filters>
+      <field>DeveloperName</field>
+      <operator>EqualTo</operator>
+      <value>
+        <stringValue>Features_Turned_On</stringValue>
+      </value>
+    </filters>
+    <filters>
+      <field>Value__c</field>
+      <operator>Contains</operator>
+      <value>
+        <stringValue>GovernanceHub</stringValue>
+      </value>
+    </filters>
+    <getFirstRecordOnly>true</getFirstRecordOnly>
+    <object>Setting_Value__mdt</object>
+    <queriedFields>Id</queriedFields>
+    <storeOutputAutomatically>true</storeOutputAutomatically>
+  </recordLookups>
+  <recordLookups>
     <description>Governance Hub's catalog key, when Modules Turned Off lists it.</description>
     <name>Get_Module_Off</name>
     <label>Get module off</label>
@@ -126,7 +193,7 @@
     <locationY>400</locationY>
     <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
     <connector>
-      <targetReference>Switch</targetReference>
+      <targetReference>Get_Feature_List</targetReference>
     </connector>
     <filterLogic>and</filterLogic>
     <filters>

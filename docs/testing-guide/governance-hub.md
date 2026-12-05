@@ -239,13 +239,15 @@ hidden while off.
 
 ## T-CH-16: Sample Data
 
-**Purpose:** confirm the Governance Hub sample data loads for the sample people and takes away only
-itself.
-**Prerequisites:** admin; Core's sample data not yet loaded; a Library Document of your own.
+**Purpose:** confirm the Governance Hub sample data loads for the sample people only while Governance
+Hub is turned on, and takes away only itself.
+**Prerequisites:** admin; Core's sample data not yet loaded; a Library Document of your own;
+Governance Hub not yet turned on.
 **Smoke:** no
 
 | Step | Action | Expected result |
 |---|---|---|
+| 0 | **BarnCRM Settings**, **Load Sample Data**, wait for it to finish, then **Remove Sample Data**. Then turn Governance Hub on in **BarnCRM Settings**, **General**. | The load shows no **Documents** count and adds no Library Documents. |
 | 1 | **BarnCRM Settings**, **Load Sample Data**, wait for it to finish. | The Sample Data card shows a **Documents** count of `5`. |
 | 2 | Open **Library Documents** and **Compliance Obligations**. | Five sample documents and five obligations beside your own. |
 | 3 | Open the Conflict of Interest Policy. | One acknowledgment Acknowledged and one Requested. |

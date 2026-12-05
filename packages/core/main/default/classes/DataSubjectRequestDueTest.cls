@@ -1,7 +1,8 @@
 /**
  * A data subject request's due date follows its received date: one month on, unless a person
  * set it. The before-save flow Data_Subject_Request_Due does the work and follows the
- * BarnCRM switches (before-save flows); record-triggered flows run in Apex tests.
+ * BarnCRM switches (before-save flows), the Governance Hub feature among them;
+ * record-triggered flows run in Apex tests.
  */
 @IsTest(testFor='ApexTrigger:DataSubjectRequestTrigger')
 private class DataSubjectRequestDueTest {
@@ -19,6 +20,29 @@ private class DataSubjectRequestDueTest {
 			Received_Date__c = received,
 			Due_Date__c = due
 		);
+	}
+
+	/**
+	 * Whether the flow runs in this org, the way its Switch decision reads it: custom metadata
+	 * is visible to tests and cannot be written by one, so the flow reads the org's own saved
+	 * Features Turned On list and Modules Turned Off list. With no saved list, or one naming
+	 * Governance Hub, and Governance Hub not turned off as a module, it runs.
+	 */
+	private static Boolean flowRuns() {
+		Setting_Value__mdt features = Setting_Value__mdt.getInstance('Features_Turned_On');
+		Setting_Value__mdt modules = Setting_Value__mdt.getInstance('Modules_Turned_Off');
+		Boolean featureOff =
+			features != null && (features.Value__c == null || !features.Value__c.containsIgnoreCase('GovernanceHub'));
+		Boolean moduleOff =
+			modules != null &&
+			modules.Value__c != null &&
+			modules.Value__c.containsIgnoreCase('CorporateHub');
+		return !featureOff && !moduleOff;
+	}
+
+	/** The due date the flow sets where it runs; blank where Governance Hub is off. */
+	private static Date expected(Date due) {
+		return flowRuns() ? due : null;
 	}
 
 	private static Data_Subject_Request__c reload(Id id) {
@@ -40,8 +64,8 @@ private class DataSubjectRequestDueTest {
 			};
 			insert as user rows;
 
-			Assert.areEqual(received.addDays(30), reload(rows[0].Id).Due_Date__c, 'First');
-			Assert.areEqual(received.addDays(25), reload(rows[1].Id).Due_Date__c, 'Second, in bulk');
+			Assert.areEqual(expected(received.addDays(30)), reload(rows[0].Id).Due_Date__c, 'First');
+			Assert.areEqual(expected(received.addDays(25)), reload(rows[1].Id).Due_Date__c, 'Second, in bulk');
 		}
 	}
 
@@ -69,7 +93,7 @@ private class DataSubjectRequestDueTest {
 			row.Received_Date__c = received.addDays(-7);
 			update as user row;
 
-			Assert.areEqual(received.addDays(23), reload(row.Id).Due_Date__c, 'Moved with receipt');
+			Assert.areEqual(expected(received.addDays(23)), reload(row.Id).Due_Date__c, 'Moved with receipt');
 		}
 	}
 
