@@ -38,10 +38,6 @@
   <tabs>Grant_Calendar</tabs>
   <tabs>Grant_Finder</tabs>
   <tabs>Grant__c</tabs>
-  <tabs>Grant_Requirement__c</tabs>
-  <tabs>Grant_Answer__c</tabs>
-  <tabs>Funder_Report_Template__c</tabs>
-  <tabs>Grant_Checklist_Item__c</tabs>
   <tabs>Scholarships</tabs>
   <tabs>Award_Program__c</tabs>
   <tabs>Award_Application__c</tabs>
@@ -57,25 +53,13 @@
       <tab>Grant_Finder</tab>
     </mappings>
     <mappings>
-      <tab>Funder_Report_Template__c</tab>
-    </mappings>
-    <mappings>
       <tab>Funders_Board</tab>
-    </mappings>
-    <mappings>
-      <tab>Grant_Answer__c</tab>
     </mappings>
     <mappings>
       <tab>Grant_Pipeline</tab>
     </mappings>
     <mappings>
       <tab>Grant__c</tab>
-    </mappings>
-    <mappings>
-      <tab>Grant_Requirement__c</tab>
-    </mappings>
-    <mappings>
-      <tab>Grant_Checklist_Item__c</tab>
     </mappings>
     <mappings>
       <tab>Scholarships</tab>

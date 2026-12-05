@@ -21,6 +21,11 @@
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
+    <field>Membership_Level__c.Benefits__c</field>
+    <readable>true</readable>
+  </fieldPermissions>
+  <fieldPermissions>
+    <editable>false</editable>
     <field>Membership_Level__c.Description__c</field>
     <readable>true</readable>
   </fieldPermissions>

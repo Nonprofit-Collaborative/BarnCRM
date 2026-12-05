@@ -21,6 +21,10 @@
       </layoutItems>
       <layoutItems>
         <behavior>Edit</behavior>
+        <field>Benefits__c</field>
+      </layoutItems>
+      <layoutItems>
+        <behavior>Edit</behavior>
         <field>Dues__c</field>
       </layoutItems>
       <layoutItems>

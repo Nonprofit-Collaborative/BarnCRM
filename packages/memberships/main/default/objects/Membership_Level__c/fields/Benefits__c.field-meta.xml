@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+  <fullName>Benefits__c</fullName>
+  <externalId>false</externalId>
+  <inlineHelpText>What a member at this level receives, for example a newsletter, free admission or a discount. One benefit per line.</inlineHelpText>
+  <label>Benefits</label>
+  <trackTrending>false</trackTrending>
+  <length>5000</length>
+  <type>LongTextArea</type>
+  <visibleLines>5</visibleLines>
+</CustomField>

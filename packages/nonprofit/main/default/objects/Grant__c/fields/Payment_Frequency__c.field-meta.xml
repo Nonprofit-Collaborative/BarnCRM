@@ -3,7 +3,7 @@
   <fullName>Payment_Frequency__c</fullName>
   <externalId>false</externalId>
   <required>false</required>
-  <inlineHelpText>How often the funder pays this award. Build Schedule on the Award Schedule card uses it.</inlineHelpText>
+  <inlineHelpText>How often the funder pays this grant. Build Schedule on the Payment Schedule card uses it.</inlineHelpText>
   <label>Payment Frequency</label>
   <trackTrending>false</trackTrending>
   <type>Picklist</type>

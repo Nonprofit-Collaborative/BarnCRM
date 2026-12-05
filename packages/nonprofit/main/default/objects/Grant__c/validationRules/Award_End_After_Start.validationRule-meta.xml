@@ -10,5 +10,5 @@ AND(
   Award_End_Date__c &lt; Award_Start_Date__c
 )
   </errorConditionFormula>
-  <errorMessage>Award End Date can't be before Award Start Date.</errorMessage>
+  <errorMessage>Grant End Date can't be before Grant Start Date.</errorMessage>
 </ValidationRule>

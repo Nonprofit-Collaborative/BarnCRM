@@ -8,8 +8,8 @@ Before you start: an org from [Before you test](before-you-test.md), with Core a
 
 **Purpose:** confirm levels are set up by admins and read by staff.
 **Prerequisites:** an admin, a Team Member and a Read Only user.
-**Steps:** 1. As admin, add a level Family Gold, Dues 120, Term Months 12, Grace Days 30. 2. As Team Member, open it. 3. As Read Only, open the Memberships tab.
-**Expected:** 1. Saved. 2. Read only; no New on levels. 3. Memberships readable, no New.
+**Steps:** 1. As admin, add a level Family Gold, Dues 120, Term Months 12, Grace Days 30, Benefits "Newsletter" and "Free admission" on two lines. 2. As Team Member, open it. 3. As Read Only, open the Memberships tab.
+**Expected:** 1. Saved, with both benefits on their own lines. 2. Read only, Benefits shown; no New on levels. 3. Memberships readable, no New.
 
 ## T-MEM-02: Dates Filled on Save
 

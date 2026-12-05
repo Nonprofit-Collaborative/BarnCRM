@@ -75,6 +75,8 @@ BarnCRM gives the Memberships permission sets from the roles on the **Access** p
    - **Type** and **Tier**: optional, to group levels (Type Household, Tier 2, say). Tier 1 is
      the entry tier.
    - **Dues**: what one term costs.
+   - **Benefits**: optional, what a member at this level receives (a newsletter, free admission,
+     a discount), one per line. Staff read it on the level.
    - **Term Months**: how long a term lasts (default 12). Enter **0** for a membership that does
      not expire, such as a lifetime membership.
    - **Grace Days**: how long a member stays in **Grace** after the end before **Lapsed**

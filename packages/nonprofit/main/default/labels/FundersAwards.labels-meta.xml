@@ -37,7 +37,7 @@
         <categories>AwardSchedule</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Award Schedule card: button that saves the previewed payments</shortDescription>
+        <shortDescription>Payment Schedule card: button that saves the previewed payments</shortDescription>
         <value>Build Schedule</value>
     </labels>
     <labels>
@@ -53,7 +53,7 @@
         <categories>AwardSchedule</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Award Schedule card title</shortDescription>
-        <value>Award Schedule</value>
+        <shortDescription>Payment Schedule card title</shortDescription>
+        <value>Payment Schedule</value>
     </labels>
 </CustomLabels>

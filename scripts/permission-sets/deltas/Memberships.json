@@ -11,6 +11,7 @@
     "set": {
       "fieldPermissions": {
         "Membership_Level__c.Active__c": {"editable": "true"},
+        "Membership_Level__c.Benefits__c": {"editable": "true"},
         "Membership_Level__c.Description__c": {"editable": "true"},
         "Membership_Level__c.Dues__c": {"editable": "true"},
         "Membership_Level__c.External_Id__c": {"editable": "true"},

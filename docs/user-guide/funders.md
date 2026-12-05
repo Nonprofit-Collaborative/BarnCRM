@@ -22,7 +22,7 @@ program officer is a contact at that organization.
    **Save**.
 
 You should see: the grant's page, open on its **Overview** tab. The other tabs hold the money
-(**Money**: the Award Schedule, payments soonest due first and the restricted ledger newest
+(**Money**: the Payment Schedule, payments soonest due first and the restricted ledger newest
 first), what you owe the funder (**Reporting**: requirements soonest due first, outcomes and the
 funder report), your reusable answers
 (**Writing**) and every related list (**Related**).
@@ -64,16 +64,16 @@ Or drag the card by its handle (the dotted grip before its name) into another co
 **Awarded**, **Declined** or **Withdrawn** at the end of the board. On a touch screen, press and
 hold the handle a moment before dragging. With the keyboard, tab to the handle, press Space,
 use the arrow keys to choose the column, and press Space again (Escape cancels). Dropping on
-**Awarded** opens **Record the Award**, as the menu does. On a phone the menu is the easiest way.
+**Awarded** opens **Record the Grant**, as the menu does. On a phone the menu is the easiest way.
 
 You should see: `Moved to` and the stage, and the card in its new column. A grant moved to
 **Awarded**, **Declined** or **Withdrawn** leaves the board.
 
-## To Record the Award
+## To Record the Grant
 
 1. On the grant's card, click the menu, then **Move to Awarded**.
-2. In **Record the Award**, check **Amount Awarded** (filled in with the amount requested) and,
-   from the award letter, fill in **Award Start Date**, **Award End Date** and **Restricted**.
+2. In **Record the Grant**, check **Amount Granted** (filled in with the amount requested) and,
+   from the award letter, fill in **Grant Start Date**, **Grant End Date** and **Restricted**.
    Each is optional.
 3. Click **Save**.
 
@@ -152,7 +152,7 @@ You should see: `Report downloaded.`, and a file named like `Funder_Report-2026-
 your downloads. Open it in your browser to read it, print it, or save it as a PDF from the print
 dialog. It holds the grant's details, its requirements table and, with Logic Model Builder, the results
 of each linked outcome. Nothing is saved in BarnCRM. If the card says there is no active
-template, ask your admin to add one on the **Funder Report Templates** tab.
+template, ask your admin to add one in **Funder Report Templates**, a tile on **Grants Home**.
 
 ## To Add What an Award Requires
 
@@ -189,10 +189,10 @@ it.
 
 When a funder pays an award in parts (for example once a year for three years):
 
-1. Open the grant. It must be **Awarded**, with **Amount Awarded**, **Award Start Date** and
-   **Award End Date** filled in. If one is missing, the card names only that one (for example
-   `Add the Award End Date to build a schedule.`).
-2. On the **Award Schedule** card, choose the **Payment Frequency**.
+1. Open the grant. It must be **Awarded**, with **Amount Granted**, **Grant Start Date** and
+   **Grant End Date** filled in. If one is missing, the card names only that one (for example
+   `Add the Grant End Date to build a schedule.`).
+2. On the **Payment Schedule** card, choose the **Payment Frequency**.
 3. Check the payments listed: the amount split evenly, the first on the award start date.
 4. Click **Build Schedule**.
 
@@ -202,7 +202,7 @@ shows the total. To change one payment's date or amount, or add or cancel one, u
 
 ## To Record a Payment That Came In
 
-On the grant's **Award Schedule** card, click **Mark Received** on the payment.
+On the grant's **Payment Schedule** card, click **Mark Received** on the payment.
 
 You should see: `Saved.` with an **Undo** link, the payment **Received** with today's date, and
 **Amount Received** at the top of the card going up by its amount; the bar under the totals shows
@@ -241,7 +241,7 @@ You should see: `Saved.` and the fund's name on the card.
 2. Set **Funding Source**, for example **Federal** or, for federal money passed on by a state
    agency, **Federal Pass-Through** (the state agency is then the Funder).
 3. In the **Government Award** section, fill in what the award letter gives: **Assistance Listing
-   Number** (for example 84.287), **Award Number**, **Federal Agency**, **Indirect Cost Rate** and
+   Number** (for example 84.287), **Grant Number**, **Federal Agency**, **Indirect Cost Rate** and
    **Match Required**. Leave any you do not have blank.
 4. Click **Save**.
 
@@ -250,7 +250,7 @@ You should see: the values on the grant's page. An Assistance Listing Number not
 
 ## To Save an Answer You Reuse
 
-1. Click the **Grant Answers** tab, then **New**. Or click **New Answer** in the **Answer Library**
+1. On **Grants Home**, click the **Grant Answers** tile, then **New**. Or click **New Answer** in the **Answer Library**
    card on any grant's page.
 2. Type an **Answer Title** that says what it is and how long, for example "Mission statement
    (100 words)".
@@ -309,7 +309,7 @@ dates. Set **Status** to **Submitted** when it goes to the funder.
 ## To Compare the Budget With the Award
 
 1. On the grant's **Money** tab, in **Budget Lines**, click **New** and add each line with its
-   **Amount Requested** and, once awarded, **Amount Awarded**.
+   **Amount Requested** and, once awarded, **Amount Granted**.
 2. On each **Spent** restricted fund entry, choose its **Budget Line**.
 
 You should see: the **Budget** card with each line's requested, awarded, spent and remaining

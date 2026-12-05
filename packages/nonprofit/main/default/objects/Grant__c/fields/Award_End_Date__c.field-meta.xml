@@ -3,8 +3,8 @@
   <fullName>Award_End_Date__c</fullName>
   <required>false</required>
   <externalId>false</externalId>
-  <inlineHelpText>The last day of the award period.</inlineHelpText>
-  <label>Award End Date</label>
+  <inlineHelpText>The last day of the grant period.</inlineHelpText>
+  <label>Grant End Date</label>
   <trackTrending>false</trackTrending>
   <type>Date</type>
 </CustomField>

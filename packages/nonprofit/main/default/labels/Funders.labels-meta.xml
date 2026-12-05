@@ -150,7 +150,7 @@
         <language>en_US</language>
         <protected>true</protected>
         <shortDescription>Award dialog title</shortDescription>
-        <value>Record the Award</value>
+        <value>Record the Grant</value>
     </labels>
     <labels>
         <fullName>Funders_Pipeline_AwardAmount</fullName>
@@ -158,7 +158,7 @@
         <language>en_US</language>
         <protected>true</protected>
         <shortDescription>Award dialog field</shortDescription>
-        <value>Amount Awarded</value>
+        <value>Amount Granted</value>
     </labels>
     <labels>
         <fullName>Funders_Pipeline_NoGrants</fullName>

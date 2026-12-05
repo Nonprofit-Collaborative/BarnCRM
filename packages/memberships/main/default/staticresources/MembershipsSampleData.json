@@ -19,6 +19,7 @@
           "Grace_Days__c": 30,
           "Active__c": true,
           "Description__c": "One person, one year. Includes the newsletter and member pricing on events.",
+          "Benefits__c": "Quarterly newsletter\nMember pricing on events",
           "Sample_Data__c": true
         },
         {
@@ -31,6 +32,7 @@
           "Grace_Days__c": 30,
           "Active__c": true,
           "Description__c": "Everyone in one household, one year.",
+          "Benefits__c": "Quarterly newsletter\nMember pricing on events for everyone in the household",
           "Sample_Data__c": true
         },
         {

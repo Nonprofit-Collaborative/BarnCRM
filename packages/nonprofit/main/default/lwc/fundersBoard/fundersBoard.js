@@ -12,6 +12,7 @@ import GRANT from '@salesforce/schema/Grant__c';
 import REQUIREMENT from '@salesforce/schema/Grant_Requirement__c';
 import ANSWER from '@salesforce/schema/Grant_Answer__c';
 import TEMPLATE from '@salesforce/schema/Funder_Report_Template__c';
+import CHECKLIST from '@salesforce/schema/Grant_Checklist_Item__c';
 
 import TITLE from '@salesforce/label/c.Funders_Board_Title';
 import MIX from '@salesforce/label/c.Funders_Board_Mix';
@@ -32,8 +33,9 @@ import CALENDAR from '@salesforce/label/c.Funders_Calendar_Title';
 import { helpText, isHelpLoaded, loadHelp } from 'c/barnHelpText';
 
 /**
- * The Funders tabs the home lists, in the app's order; objects are named by their plural. A
- * tile's name is the tab as written (its icon key); the object comes from its schema import.
+ * The Grants tools the home lists: the daily pages, then the four setup lists that are reached
+ * from here rather than the app menu. Objects are named by their plural. A tile's name is the
+ * tab as written (its icon key); the object comes from its schema import.
  */
 const TOOL_TABS = [
   { name: 'Grant_Pipeline', help: () => helpText('Funders', 'Funders_Home_PipelineTile') },
@@ -57,6 +59,11 @@ const TOOL_TABS = [
     name: 'Funder_Report_Template__c',
     object: TEMPLATE,
     help: () => helpText('Funders', 'Funders_Home_TemplatesTile')
+  },
+  {
+    name: 'Grant_Checklist_Item__c',
+    object: CHECKLIST,
+    help: () => helpText('Funders', 'Funders_Home_ChecklistTile')
   }
 ];
 const OBJECT_NAMES = TOOL_TABS.filter((tab) => tab.object).map((tab) => tab.object.objectApiName);

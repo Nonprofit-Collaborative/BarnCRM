@@ -5,8 +5,8 @@
   <required>false</required>
   <scale>2</scale>
   <externalId>false</externalId>
-  <inlineHelpText>What the funder awarded for this line.</inlineHelpText>
-  <label>Amount Awarded</label>
+  <inlineHelpText>What the funder granted for this line.</inlineHelpText>
+  <label>Amount Granted</label>
   <trackTrending>false</trackTrending>
   <type>Currency</type>
 </CustomField>
