@@ -43,10 +43,6 @@
         <behavior>Edit</behavior>
         <field>Packet_Link__c</field>
       </layoutItems>
-      <layoutItems>
-        <behavior>Readonly</behavior>
-        <field>Packet_Reads__c</field>
-      </layoutItems>
     </layoutColumns>
     <layoutColumns>
       <layoutItems>

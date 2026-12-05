@@ -2,7 +2,7 @@
 <LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
   <apiVersion>67.0</apiVersion>
   <description>
-    The Meeting panel: Invite Board, attendance and quorum, packet reads, minutes approval,
+    The Meeting panel: Invite Board, attendance and quorum, minutes approval,
     motions and voting, and carried action items.
   </description>
   <isExposed>true</isExposed>

@@ -125,7 +125,7 @@ public with sharing class HubBoardController {
 			view.meeting = HubBoard.meeting(meetingId);
 			view.canManage = HubPolicy.canManage();
 			for (Meeting_Attendee__c row : [
-				SELECT Id, Person__r.Name, Attendance__c, Voting__c, Packet_Read_On__c, Minutes_Approved_On__c
+				SELECT Id, Person__r.Name, Attendance__c, Voting__c, Minutes_Approved_On__c
 				FROM Meeting_Attendee__c
 				WHERE Meeting__c = :meetingId
 				WITH USER_MODE
@@ -134,9 +134,6 @@ public with sharing class HubBoardController {
 			]) {
 				Line line = line(row.Id, row.Person__r?.Name, row.Attendance__c, null);
 				line.flag = row.Voting__c;
-				if (row.Packet_Read_On__c != null) {
-					line.values.add('packet');
-				}
 				if (row.Minutes_Approved_On__c != null) {
 					line.values.add('minutes');
 				}

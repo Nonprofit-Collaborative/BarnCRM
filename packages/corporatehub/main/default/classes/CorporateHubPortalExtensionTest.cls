@@ -1,6 +1,5 @@
 /**
- * Ade, a board member with no Salesforce login, uses the board portal: marks the packet read,
- * approves submitted minutes, votes while voting is open, and acknowledges the conflict-of-interest
+ * Ade, a board member with no Salesforce login, uses the board portal: approves submitted minutes, votes while voting is open, and acknowledges the conflict-of-interest
  * policy. Each action touches only Ade's own row and refuses what is closed.
  */
 @IsTest(testFor='ApexClass:CorporateHubPortalExtension')
@@ -21,7 +20,7 @@ private class CorporateHubPortalExtensionTest {
 	}
 
 	@IsTest
-	static void adeReadsApprovesVotesAndAcknowledges() {
+	static void adeApprovesVotesAndAcknowledges() {
 		Contact ade;
 		Contact bea;
 		Meeting_Attendee__c attendee;
@@ -74,7 +73,6 @@ private class CorporateHubPortalExtensionTest {
 		User integration = TestUsers.minimumAccessUserWith('Integration', new List<String>());
 		System.runAs(integration) {
 			Assert.isTrue(portal().actionNames().contains(CorporateHubPortalExtension.ACKNOWLEDGE), 'Offered');
-			portal().run(CorporateHubPortalExtension.PACKET, ade.Id, attendee.Id);
 			String closed = portal().run(CorporateHubPortalExtension.MINUTES, ade.Id, attendee.Id);
 			Assert.areEqual(
 				BarnHelp.text('CorporateHub', 'CorporateHub_Portal_MinutesClosed'),
@@ -90,7 +88,7 @@ private class CorporateHubPortalExtensionTest {
 			portal().run('CorporateHub.VoteAgainst', ade.Id, vote.Id);
 			portal().run(CorporateHubPortalExtension.ACKNOWLEDGE, ade.Id, request.Id);
 			try {
-				portal().run(CorporateHubPortalExtension.PACKET, bea.Id, attendee.Id);
+				portal().run(CorporateHubPortalExtension.MINUTES, bea.Id, attendee.Id);
 				Assert.fail('Bea cannot act on Ade\'s row');
 			} catch (QueryException expected) {
 				Assert.isNotNull(expected.getMessage(), 'Refused');
@@ -107,12 +105,11 @@ private class CorporateHubPortalExtensionTest {
 			);
 		}
 		Meeting_Attendee__c savedAttendee = [
-			SELECT Packet_Read_On__c, Minutes_Approved_On__c
+			SELECT Minutes_Approved_On__c
 			FROM Meeting_Attendee__c
 			WHERE Id = :attendee.Id
 			WITH SYSTEM_MODE
 		];
-		Assert.isNotNull(savedAttendee.Packet_Read_On__c, 'Packet read');
 		Assert.isNotNull(savedAttendee.Minutes_Approved_On__c, 'Minutes approved');
 		Board_Vote__c savedVote = [
 			SELECT Vote__c, Voted_On__c

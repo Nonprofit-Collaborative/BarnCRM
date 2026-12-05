@@ -207,8 +207,7 @@ public with sharing class HubBoard {
 				Present_Count__c,
 				Quorum_Needed__c,
 				Quorum_Met__c,
-				Approvals_Count__c,
-				Packet_Reads__c
+				Approvals_Count__c
 			FROM Board_Meeting__c
 			WHERE Id = :meetingId
 			WITH USER_MODE

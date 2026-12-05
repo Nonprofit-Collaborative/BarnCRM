@@ -325,11 +325,6 @@
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Board_Meeting__c.Packet_Reads__c</field>
-    <readable>true</readable>
-  </fieldPermissions>
-  <fieldPermissions>
-    <editable>false</editable>
     <field>Board_Meeting__c.Present_Count__c</field>
     <readable>true</readable>
   </fieldPermissions>
@@ -371,11 +366,6 @@
   <fieldPermissions>
     <editable>false</editable>
     <field>Meeting_Attendee__c.Minutes_Ready__c</field>
-    <readable>true</readable>
-  </fieldPermissions>
-  <fieldPermissions>
-    <editable>true</editable>
-    <field>Meeting_Attendee__c.Packet_Read_On__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>

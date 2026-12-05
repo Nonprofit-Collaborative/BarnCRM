@@ -16,7 +16,7 @@ const HELP_PACKAGES = ['CorporateHub'];
 
 /**
  * The Board Meeting panel: Invite Board and attendance with the
- * quorum, the minutes' approval step with the members' portal approvals and packet reads, the
+ * quorum, the minutes' approval step with the members' portal approvals, the
  * open action items carried from earlier meetings and the motions with Open Voting and Close
  * Voting. The packet itself is Files on the meeting and its Packet Link field.
  */
@@ -61,12 +61,7 @@ export default class HubMeetingPanel extends LightningElement {
           ),
       noAttendees: helpText('CorporateHub', 'CorporateHub_Meeting_NoAttendees'),
       attendance: helpText('CorporateHub', 'CorporateHub_Meeting_Attendance'),
-      portal: helpText(
-        'CorporateHub',
-        'CorporateHub_Meeting_PortalCounts',
-        m.Packet_Reads__c || 0,
-        m.Approvals_Count__c || 0
-      ),
+      portal: helpText('CorporateHub', 'CorporateHub_Meeting_PortalCounts', m.Approvals_Count__c || 0),
       minutes: helpText('CorporateHub', 'CorporateHub_Meeting_Minutes', m.Minutes_Status__c || ''),
       submit: helpText('CorporateHub', 'CorporateHub_Meeting_Submit'),
       approve: helpText('CorporateHub', 'CorporateHub_Meeting_Approve'),
@@ -99,16 +94,9 @@ export default class HubMeetingPanel extends LightningElement {
   get attendees() {
     return ((this.view && this.view.attendees) || []).map((row) => ({
       ...row,
-      portalNote: [
-        row.values.includes('packet')
-          ? helpText('CorporateHub', 'CorporateHub_Meeting_ReadPacket')
-          : '',
-        row.values.includes('minutes')
-          ? helpText('CorporateHub', 'CorporateHub_Meeting_Approved')
-          : ''
-      ]
-        .filter(Boolean)
-        .join(', ')
+      portalNote: row.values.includes('minutes')
+        ? helpText('CorporateHub', 'CorporateHub_Meeting_Approved')
+        : ''
     }));
   }
 

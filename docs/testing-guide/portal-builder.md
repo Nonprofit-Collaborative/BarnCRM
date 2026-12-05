@@ -153,11 +153,10 @@ Before you start: an org from [Before you test](before-you-test.md), with Core a
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | GET `page?key=meetings`. | Ade's meetings only, with agenda and Packet Link; none of Bea's rows. |
-| 2 | POST `page/action` `CorporateHub.MarkPacketRead` on one row. | "Thank you. Your reading of the packet is recorded."; the meeting panel counts 1 packet read. |
-| 3 | With minutes Draft, GET `page?key=minutes`. Submit them as staff and GET again; run `CorporateHub.ApproveMinutes`. | Empty while Draft; then listed; the approval is recorded and counted on the meeting panel. |
-| 4 | Open voting on a motion; GET `page?key=votes`; run `CorporateHub.VoteFor`. Close voting; run `CorporateHub.VoteAgainst`. | Ade's blank vote listed; then For with Voted; after closing, "Voting on this motion is closed." and the vote stays For. |
-| 5 | GET `page?key=disclosures`; POST `page/save` with Interests Disclosed text and the conflict box; run `CorporateHub.Acknowledge`. | Ade's open request; saved; Acknowledged with Answered in Portal checked; it leaves the page. |
-| 6 | POST any action with Bea's row Id. | 404 `not_found`; Bea's row is unchanged. |
+| 2 | With minutes Draft, GET `page?key=minutes`. Submit them as staff and GET again; run `CorporateHub.ApproveMinutes`. | Empty while Draft; then listed; the approval is recorded and counted on the meeting panel. |
+| 3 | Open voting on a motion; GET `page?key=votes`; run `CorporateHub.VoteFor`. Close voting; run `CorporateHub.VoteAgainst`. | Ade's blank vote listed; then For with Voted; after closing, "Voting on this motion is closed." and the vote stays For. |
+| 4 | GET `page?key=disclosures`; POST `page/save` with Interests Disclosed text and the conflict box; run `CorporateHub.Acknowledge`. | Ade's open request; saved; Acknowledged with Answered in Portal checked; it leaves the page. |
+| 5 | POST any action with Bea's row Id. | 404 `not_found`; Bea's row is unchanged. |
 
 **Cleanup:** None.
 

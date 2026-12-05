@@ -17,12 +17,10 @@
         { "field": "Meeting__r.Location__c", "label": "Where" },
         { "field": "Meeting__r.Agenda__c", "label": "Agenda" },
         { "field": "Meeting__r.Packet_Link__c", "label": "Packet" },
-        { "field": "Attendance__c" },
-        { "field": "Packet_Read_On__c", "label": "You Read the Packet" }
+        { "field": "Attendance__c" }
       ],
       "orderBy": "CreatedDate DESC",
-      "limit": 50,
-      "actions": [{ "extension": "CorporateHub.MarkPacketRead", "label": "I Have Read the Packet" }]
+      "limit": 50
     },
     {
       "key": "minutes",

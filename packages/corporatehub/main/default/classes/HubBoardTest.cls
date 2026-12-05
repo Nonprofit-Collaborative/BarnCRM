@@ -273,11 +273,7 @@ private class HubBoardTest {
 				WITH USER_MODE
 				LIMIT 1
 			];
-			update as user new Meeting_Attendee__c(
-				Id = attendee.Id,
-				Packet_Read_On__c = Date.today(),
-				Minutes_Approved_On__c = Date.today()
-			);
+			update as user new Meeting_Attendee__c(Id = attendee.Id, Minutes_Approved_On__c = Date.today());
 
 			HubBoardController.BoardView boardView = HubBoardController.getBoard(board.Id);
 			HubBoardController.MeetingView meetingView = HubBoardController.getMeeting(meeting.Id);
@@ -295,9 +291,9 @@ private class HubBoardTest {
 			Assert.areEqual(new List<String>{ '0', '0', '0' }, meetingView.motions[0].values, 'No votes counted yet');
 			Boolean marked = false;
 			for (HubBoardController.Line line : meetingView.attendees) {
-				marked = marked || line.values == new List<String>{ 'packet', 'minutes' };
+				marked = marked || line.values == new List<String>{ 'minutes' };
 			}
-			Assert.isTrue(marked, 'The attendee read the packet and approved the minutes');
+			Assert.isTrue(marked, 'The attendee approved the minutes');
 		}
 	}
 

@@ -284,7 +284,7 @@ On the **Meeting** panel:
   Set each attendee's attendance; the panel shows whether quorum is met (voting members present
   against the board's quorum percent).
 - **Submit Minutes for Approval** opens the minutes to members in the portal; the panel counts
-  the members who approved them and who marked the packet read. An admin (Manage Corporate Hub)
+  the members who approved them. An admin (Manage Corporate Hub)
   then uses **Mark Minutes Approved**, after the board approves them by its own procedure.
 - **Action Items Carried Forward** lists the board's open action items raised at earlier
   meetings, until each is Done or Dropped.
