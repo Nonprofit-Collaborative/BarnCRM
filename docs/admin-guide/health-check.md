@@ -91,10 +91,10 @@ Total time: about five minutes, most of it assigning roles.
 reads **NPSP detected** and the recommendation is **NPSP coexistence**. With Nonprofit Cloud,
 step 2 reads **Nonprofit Cloud objects detected**, the recommendation is **Nonprofit Cloud
 coexistence**, and **Use Recommended Mode** switches household membership to the flexible way of belonging, with one membership record per person,
-with it. If that org has Nonprofit Cloud gift objects and the Fundraising module is not
-installed, there is also a blue finding, **The Gift Transaction Mirror Is in the Fundraising
-Module**: install BarnCRM Fundraising if you want Nonprofit Cloud's own
-summaries to keep working.
+with it. If that org has Nonprofit Cloud gift objects and BarnCRM Nonprofit is not
+installed, there is also a blue finding, **Gift Transaction Sync Comes With BarnCRM
+Nonprofit**: Gift Transaction Sync and Opportunity Sync are in its Fundraising area, so install
+BarnCRM Nonprofit if you want Nonprofit Cloud's own summaries to keep working.
 Nothing is broken today.
 
 ## What Health Check Looks At
@@ -104,7 +104,7 @@ Nothing is broken today.
 | Your Org | What else is installed: Person Accounts, Nonprofit Cloud objects, the Nonprofit Success Pack, standard Sales and Service Cloud objects. |
 | Your Org | Whether your coexistence mode matches what was found. |
 | Your Org | Whether household membership is still set to the person's account while Person Accounts are on, which does not work. |
-| Your Org | Only with Nonprofit Cloud: whether your org has Nonprofit Cloud gift objects while the Fundraising module is not installed. |
+| Your Org | Only with Nonprofit Cloud: whether your org has Nonprofit Cloud gift objects while BarnCRM Nonprofit (with Gift Transaction Sync) is not installed. |
 | Settings | Whether household membership uses membership records while automatic household creation is off, which means no new person gets a household. |
 | Licenses | Whether the org uses more than one currency, which BarnCRM does not support yet. |
 | Access | Whether anyone holds the BarnCRM Admin role. |

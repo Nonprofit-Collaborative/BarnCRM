@@ -343,10 +343,10 @@ private class HealthCheckServiceTest {
 	}
 
 	@IsTest
-	static void mirrorIsNotSuggestedOutsideTheNonprofitEdition() {
+	static void giftSyncIsNotSuggestedOutsideTheNonprofitEdition() {
 		System.runAs(TestUsers.admin()) {
 			OrgShapeDetector.overrideShape = shape(false, false, true, false);
-			HealthCheckOrgShapeChecks.mirrorInstalledOverride = false;
+			HealthCheckOrgShapeChecks.giftSyncInstalledOverride = false;
 			SettingsService.saveValues(
 				SettingsService.CORE_SETTINGS_OBJECT,
 				new Map<String, Object>{ 'Suite__c' => ModuleDetectionService.SUITE_STANDARD }
@@ -354,65 +354,74 @@ private class HealthCheckServiceTest {
 
 			System.assertEquals(
 				null,
-				find(HealthCheckRunner.run(), 'mirror_module_absent'),
-				'The gift mirrors are in a nonprofit module, so the Standard Edition is not told.'
+				find(HealthCheckRunner.run(), 'gift_sync_absent'),
+				'The gift syncs come with BarnCRM Nonprofit, so the Standard Edition is not told.'
 			);
 		}
 	}
 
 	@IsTest
-	static void industriesObjectsWithoutMirrorAreReported() {
+	static void industriesObjectsWithoutBarnCrmNonprofitAreReported() {
 		System.runAs(TestUsers.admin()) {
 			OrgShapeDetector.overrideShape = shape(false, false, true, false);
-			HealthCheckOrgShapeChecks.mirrorInstalledOverride = false;
+			HealthCheckOrgShapeChecks.giftSyncInstalledOverride = false;
 			SettingsService.saveValues(
 				SettingsService.CORE_SETTINGS_OBJECT,
 				new Map<String, Object>{ 'Suite__c' => ModuleDetectionService.SUITE_NONPROFIT }
 			);
 
-			HealthCheckService.Finding finding = find(HealthCheckRunner.run(), 'mirror_module_absent');
+			HealthCheckService.Finding finding = find(HealthCheckRunner.run(), 'gift_sync_absent');
 
-			System.assertNotEquals(null, finding, 'The gift mirror is worth mentioning once.');
+			System.assertNotEquals(null, finding, 'The gift syncs are worth mentioning once.');
 			System.assertEquals(
 				HealthCheckService.SEVERITY_INFO,
 				finding.getSeverity(),
 				'Nothing is broken, so this is information.'
 			);
 			System.assertEquals(
+				System.Label.Core_HealthCheck_GiftSyncMissingTitle,
+				finding.getTitle(),
+				'The title names the sync and the package it comes with.'
+			);
+			System.assert(
+				finding.getDetail().contains('BarnCRM Nonprofit'),
+				'The detail says to install BarnCRM Nonprofit: ' + finding.getDetail()
+			);
+			System.assertEquals(
 				null,
 				finding.getFixTarget(),
-				'There is nothing to click: Mirror is a separate install in v0.6.'
+				'There is nothing to click: BarnCRM Nonprofit is a separate install.'
 			);
 		}
 	}
 
 	@IsTest
-	static void industriesObjectsWithMirrorInstalledAreNotReported() {
+	static void industriesObjectsWithBarnCrmNonprofitInstalledAreNotReported() {
 		System.runAs(TestUsers.admin()) {
 			OrgShapeDetector.overrideShape = shape(false, false, true, false);
-			HealthCheckOrgShapeChecks.mirrorInstalledOverride = true;
+			HealthCheckOrgShapeChecks.giftSyncInstalledOverride = true;
 
 			System.assertEquals(
 				null,
-				find(HealthCheckRunner.run(), 'mirror_module_absent'),
-				'With the gift mirrors installed there is nothing to suggest.'
+				find(HealthCheckRunner.run(), 'gift_sync_absent'),
+				'With BarnCRM Nonprofit installed there is nothing to suggest.'
 			);
 		}
 	}
 
 	/**
 	 * The real lookup, not the seam: a class that ships is found, namespace first or bare, and
-	 * one that does not is absent. Core's own accessible class stands in for Fundraising's marker,
-	 * which these tests cannot rely on: Core resolves the name, so in an org that installed the
-	 * packages it sees only classes marked `@NamespaceAccessible`, as the marker is.
+	 * one that does not is absent. Core's own accessible class stands in for BarnCRM Nonprofit's
+	 * marker, which these tests cannot rely on: Core resolves the name, so in an org that
+	 * installed the packages it sees only classes marked `@NamespaceAccessible`, as the marker is.
 	 */
 	@IsTest
-	static void mirrorDetectionFindsAClassThatShipsAndNotOneThatDoesNot() {
+	static void giftSyncDetectionFindsAClassThatShipsAndNotOneThatDoesNot() {
 		System.runAs(TestUsers.admin()) {
 			System.assert(HealthCheckOrgShapeChecks.classExists('NamespaceUtil'), 'A class that ships is found.');
 			System.assert(
-				!HealthCheckOrgShapeChecks.classExists('MirrorService'),
-				'The old marker names a class nothing ships.'
+				!HealthCheckOrgShapeChecks.classExists('NoSuchGiftSyncMarker'),
+				'A name nothing ships is absent.'
 			);
 		}
 	}
@@ -1232,7 +1241,7 @@ private class HealthCheckServiceTest {
 					}
 				)
 			);
-			stub('MirrorHealthCheckExtension', new BrokenExtension());
+			stub('VolunteersHealthCheckExtension', new BrokenExtension());
 
 			List<HealthCheckService.Finding> findings = HealthCheckRunner.run();
 
@@ -1243,8 +1252,8 @@ private class HealthCheckServiceTest {
 			);
 			System.assertNotEquals(
 				null,
-				find(findings, 'check_failed_mirror_extension'),
-				'Mirror\'s failure is reported by its own name.'
+				find(findings, 'check_failed_volunteers_extension'),
+				'Volunteers\' failure is reported by its own name.'
 			);
 		}
 	}

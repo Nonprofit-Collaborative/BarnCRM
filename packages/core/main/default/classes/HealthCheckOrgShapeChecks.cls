@@ -12,22 +12,22 @@
  */
 public with sharing class HealthCheckOrgShapeChecks {
 	/**
-	 * An Apex class the Fundraising package ships, used to tell whether the gift mirrors (the
-	 * Gift Transaction mirror among them) are installed without referencing them at compile
-	 * time. It is the class Core already discovers for that package's Health Check findings
-	 * (the module catalog's `Extensions__c`), so the name is a contract the
-	 * package keeps anyway. The gift mirrors are part of Fundraising, so Fundraising installed means they are.
+	 * An Apex class BarnCRM Nonprofit ships, used to tell whether Gift Transaction Sync (in its
+	 * Fundraising area, with the other gift syncs) is installed without referencing it at
+	 * compile time. It is the class Core already discovers for Fundraising's Health Check
+	 * findings (the module catalog's `Extensions__c`), so the name is a contract the package
+	 * keeps anyway: BarnCRM Nonprofit installed means the gift syncs are.
 	 */
-	private static final String MIRROR_MARKER_CLASS = 'GivingHealthCheckExtension';
-	/** The module catalog key of the package that holds the gift mirrors. */
-	private static final String GIFT_MIRRORS_MODULE = 'Giving';
+	private static final String GIFT_SYNC_MARKER_CLASS = 'GivingHealthCheckExtension';
+	/** The module catalog key of the Fundraising area, which holds the gift syncs. */
+	private static final String GIFT_SYNC_MODULE = 'Giving';
 
-	/** Set by tests to see Mirror as installed (true) or absent (false) without the package. */
+	/** Set by tests to see BarnCRM Nonprofit as installed (true) or absent (false) without it. */
 	@TestVisible
-	private static Boolean mirrorInstalledOverride;
+	private static Boolean giftSyncInstalledOverride;
 
-	/** Whether Mirror is installed, looked up once per transaction. */
-	private static Boolean mirrorInstalled;
+	/** Whether BarnCRM Nonprofit is installed, looked up once per transaction. */
+	private static Boolean giftSyncInstalled;
 
 	/** What this org has installed, and the mode that shape recommends. */
 	public class OrgShapeCheck implements HealthCheckService.Check {
@@ -123,12 +123,12 @@ public with sharing class HealthCheckOrgShapeChecks {
 	}
 
 	/**
-	 * Whether an org with Industries objects has the Mirror module that mirrors to them.
-	 * Asked only in the Nonprofit Edition.
+	 * Whether an org with Industries objects has BarnCRM Nonprofit, whose Fundraising area
+	 * holds Gift Transaction Sync. Asked only in the Nonprofit Edition.
 	 */
-	public class MirrorModuleCheck implements HealthCheckService.Check {
+	public class GiftSyncCheck implements HealthCheckService.Check {
 		public HealthCheckService.Finding run() {
-			return mirrorModuleFinding(OrgShapeDetector.detect());
+			return giftSyncFinding(OrgShapeDetector.detect());
 		}
 	}
 
@@ -423,32 +423,32 @@ public with sharing class HealthCheckOrgShapeChecks {
 		);
 	}
 
-	private static HealthCheckService.Finding mirrorModuleFinding(OrgShapeDetector.OrgShape shape) {
+	private static HealthCheckService.Finding giftSyncFinding(OrgShapeDetector.OrgShape shape) {
 		if (shape == null || shape.getHasIndustriesNonprofit() != true) {
 			return null;
 		}
-		// Only an edition whose module catalog offers the gift mirrors is told about them.
-		if (!ModuleDetectionService.isOffered(GIFT_MIRRORS_MODULE) || isMirrorInstalled()) {
+		// Only an edition whose module catalog offers Fundraising is told about the syncs.
+		if (!ModuleDetectionService.isOffered(GIFT_SYNC_MODULE) || isGiftSyncInstalled()) {
 			return null;
 		}
 
 		return new HealthCheckService.Finding(
-			'mirror_module_absent',
-			System.Label.Core_HealthCheck_MirrorMissingTitle,
-			BarnHelp.text('Core', 'Core_HealthCheck_MirrorMissingDetail'),
+			'gift_sync_absent',
+			System.Label.Core_HealthCheck_GiftSyncMissingTitle,
+			BarnHelp.text('Core', 'Core_HealthCheck_GiftSyncMissingDetail'),
 			HealthCheckService.SEVERITY_INFO,
 			HealthCheckService.CATEGORY_ORG_SHAPE
 		);
 	}
 
-	private static Boolean isMirrorInstalled() {
-		if (mirrorInstalledOverride != null) {
-			return mirrorInstalledOverride;
+	private static Boolean isGiftSyncInstalled() {
+		if (giftSyncInstalledOverride != null) {
+			return giftSyncInstalledOverride;
 		}
-		if (mirrorInstalled == null) {
-			mirrorInstalled = classExists(MIRROR_MARKER_CLASS);
+		if (giftSyncInstalled == null) {
+			giftSyncInstalled = classExists(GIFT_SYNC_MARKER_CLASS);
 		}
-		return mirrorInstalled;
+		return giftSyncInstalled;
 	}
 
 	/** Whether an Apex class of this name is visible (`NamespaceUtil.resolveType`). */

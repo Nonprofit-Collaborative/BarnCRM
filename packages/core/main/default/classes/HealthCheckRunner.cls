@@ -155,7 +155,7 @@ public with sharing class HealthCheckRunner {
 			'npsp_upkeep_overlap' => BarnHelp.text('Core', 'Core_HealthCheck_Step_NpspUpkeepOverlap'),
 			'native_households' => BarnHelp.text('Core', 'Core_HealthCheck_Step_NativeHouseholds'),
 			'native_household_collision' => BarnHelp.text('Core', 'Core_HealthCheck_Step_NativeHouseholdCollision'),
-			'mirror_module' => BarnHelp.text('Core', 'Core_HealthCheck_Step_MirrorModule'),
+			'gift_sync' => BarnHelp.text('Core', 'Core_HealthCheck_Step_GiftSync'),
 			'multi_currency' => BarnHelp.text('Core', 'Core_HealthCheck_Step_MultiCurrency'),
 			'admin_role' => BarnHelp.text('Core', 'Core_HealthCheck_Step_AdminRole'),
 			'users_without_access' => BarnHelp.text('Core', 'Core_HealthCheck_Step_UsersWithoutAccess'),
@@ -222,7 +222,7 @@ public with sharing class HealthCheckRunner {
 		steps.add(
 			new CheckStep('native_household_collision', new HealthCheckOrgShapeChecks.NativeHouseholdCollisionCheck())
 		);
-		steps.add(new CheckStep('mirror_module', new HealthCheckOrgShapeChecks.MirrorModuleCheck()));
+		steps.add(new CheckStep('gift_sync', new HealthCheckOrgShapeChecks.GiftSyncCheck()));
 		steps.add(new CheckStep('multi_currency', new HealthCheckOrgShapeChecks.MultiCurrencyCheck()));
 
 		if (HealthCheckService.canManageSettings()) {

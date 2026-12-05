@@ -418,7 +418,7 @@ insert runs it once per 200 records.
 - **Force the other shape with seams**, not with the org: `OrgShapeDetector.overrideShape`,
   `CustomPermissionSelector.holdersOverride`, the resolver overrides in section 3,
   `CampaignSyncService.unavailableForTest` (Campaign absent: `CampaignSyncUnavailableTest`),
-  `HealthCheckOrgShapeChecks.mirrorInstalledOverride`.
+  `HealthCheckOrgShapeChecks.giftSyncInstalledOverride`.
 - **Test orgs:** `barn-pa` (Person Accounts) and the other test orgs (see [ci.md](ci.md)) have the
   Sales Cloud objects. Every feature-present branch runs on them; no feature-absent branch
   does.
