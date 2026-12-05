@@ -16,10 +16,6 @@
         <field>Access_Mode__c</field>
       </layoutItems>
       <layoutItems>
-        <behavior>Edit</behavior>
-        <field>Brand__c</field>
-      </layoutItems>
-      <layoutItems>
         <behavior>Required</behavior>
         <field>Key__c</field>
       </layoutItems>

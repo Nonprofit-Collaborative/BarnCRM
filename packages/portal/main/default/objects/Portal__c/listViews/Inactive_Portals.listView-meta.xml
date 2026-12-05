@@ -4,7 +4,6 @@
   <columns>NAME</columns>
   <columns>Status__c</columns>
   <columns>Access_Mode__c</columns>
-  <columns>Brand__c</columns>
   <columns>Second_Factor__c</columns>
   <columns>Session_Hours__c</columns>
   <filters>
