@@ -3,7 +3,7 @@
   <apiVersion>67.0</apiVersion>
   <description>
     Corporate Hub's shared logic in plain JavaScript: due dates, cycle outcomes, group names, the
-    board skills matrix, ending terms and percentages. Imported by the Corporate Hub page and
+    ending terms and percentages. Imported by the Corporate Hub page and
     panels.
   </description>
   <isExposed>false</isExposed>

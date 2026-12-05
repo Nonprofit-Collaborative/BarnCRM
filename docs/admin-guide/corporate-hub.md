@@ -87,7 +87,6 @@ BarnCRM Settings, **Corporate Hub**. Every setting is org-wide; a save shows **S
 | Send Corporate Hub reminders | On | Whether the nightly run sends the bell reminders. |
 | Days before a deadline to remind | 30 | How many days ahead an owner is reminded, for any record that has no Reminder Days of its own (1 to 365). |
 | Days to acknowledge | 30 | The due date a new acknowledgment request gets (1 to 365). |
-| Show board demographics | Off | Whether the Board panel shows the optional age range and gender of current seats. |
 
 The reminder step is **Corporate Hub reminders** on the Nightly Jobs page, at 6:45 AM, with its
 own switch. It runs once a night, but a breach is different: its bell goes the moment the breach
@@ -251,8 +250,7 @@ member is a person (Contact) in BarnCRM and needs no Salesforce login.
 A **Board or Committee** record is a board of directors, committee, task force, working group,
 advisory council or chapter (Type). A committee names its **Parent Board**. Set the usual
 **Term Length (Months)**, the **Term Limit** (consecutive terms, blank for none), the **Quorum
-(Percent)** of voting members who must be present (51 when blank, a simple majority) and the
-**Skills Wanted** for the skills matrix.
+(Percent)** of voting members who must be present (51 when blank, a simple majority).
 
 ### Seats and Terms
 
@@ -263,12 +261,9 @@ list is the board's history. **At Term Limit** is checked when the term number r
 board's limit. The owner of the board gets a bell reminder once for each current seat whose term
 ends within **Days before a deadline to remind** (the nightly Corporate Hub step).
 
-The **Board** panel on the board's page shows the current seats, terms ending soon, the skills
-matrix with the wanted skills nobody holds, open action items and, when BarnCRM Fundraising is
-installed, the share of current members who gave this fiscal year (read from Giving This Year;
-Corporate Hub never requires Fundraising). Age range and gender are optional on each seat and appear
-only with **Show board demographics** on (off by default); collect them only if your board has
-agreed to.
+The **Board** panel on the board's page shows the current seats, terms ending soon, open action
+items and, when BarnCRM Fundraising is installed, the share of current members who gave this
+fiscal year (read from Giving This Year; Corporate Hub never requires Fundraising).
 
 ### Meetings
 

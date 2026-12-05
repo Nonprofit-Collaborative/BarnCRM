@@ -23,8 +23,7 @@ private class HubBoardTest {
 			Type__c = 'Board',
 			Status__c = 'Active',
 			Term_Limit__c = 2,
-			Quorum_Percent__c = 51,
-			Needed_Skills__c = 'Finance;Legal'
+			Quorum_Percent__c = 51
 		);
 		insert as user board;
 		List<Contact> people = new List<Contact>();
@@ -41,8 +40,7 @@ private class HubBoardTest {
 					Role__c = i == 0 ? 'Chair' : 'Member',
 					Term_Start__c = Date.today().addYears(-1),
 					Term_End__c = Date.today().addYears(2),
-					Term_Number__c = i == 0 ? 2 : 1,
-					Skills__c = 'Finance'
+					Term_Number__c = i == 0 ? 2 : 1
 				)
 			);
 		}
@@ -228,21 +226,18 @@ private class HubBoardTest {
 	}
 
 	@IsTest
-	static void theBoardPanelShowsSeatsAndGaps() {
+	static void theBoardPanelShowsCurrentSeats() {
 		System.runAs(maria()) {
 			Board__c board = board();
 			HubBoardController.BoardView view = HubBoardController.getBoard(board.Id);
 			Assert.areEqual(3, view.seats.size(), 'The ended seat is not current');
-			Assert.areEqual(new List<String>{ 'Finance', 'Legal' }, view.neededSkills, 'Skills wanted');
 			Assert.isTrue(view.seats[0].flag, 'The chair is at the two-term limit');
-			Assert.isFalse(view.showDemographics, 'Demographics ship off');
 		}
 	}
 
 	@IsTest
-	static void thePanelsShowDemographicsActionItemsAttendeeMarksAndMotions() {
+	static void thePanelsShowActionItemsAttendeeMarksAndMotions() {
 		System.runAs(maria()) {
-			ModuleSettings.setForTest('CorporateHub_Board_Demographics', true);
 			Board__c board = board();
 			Board_Member__c seat = [
 				SELECT Id, Person__c
@@ -250,7 +245,6 @@ private class HubBoardTest {
 				WHERE Board__c = :board.Id AND Role__c = 'Chair'
 				WITH USER_MODE
 			];
-			update as user new Board_Member__c(Id = seat.Id, Age_Range__c = '45 to 59', Gender__c = 'Woman');
 			Board_Meeting__c meeting = meeting(board.Id, 0);
 			HubBoard.inviteBoard(meeting.Id);
 			insert as user new Meeting_Action_Item__c(
@@ -278,12 +272,6 @@ private class HubBoardTest {
 			HubBoardController.BoardView boardView = HubBoardController.getBoard(board.Id);
 			HubBoardController.MeetingView meetingView = HubBoardController.getMeeting(meeting.Id);
 
-			Assert.isTrue(boardView.showDemographics, 'The setting is on');
-			Boolean shown = false;
-			for (HubBoardController.Line line : boardView.seats) {
-				shown = shown || line.detail == '45 to 59, Woman';
-			}
-			Assert.isTrue(shown, 'The seat shows age range and gender');
 			Assert.areEqual(1, boardView.actionItems.size(), 'The open item');
 			Assert.areEqual('File the 990', boardView.actionItems[0].name, 'By name');
 			Assert.isNotNull(boardView.actionItems[0].status, 'Shows who it is assigned to');

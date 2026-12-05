@@ -21,10 +21,7 @@ public with sharing class HubBoard {
 				Term_End__c,
 				Term_Number__c,
 				Voting__c,
-				At_Term_Limit__c,
-				Skills__c,
-				Age_Range__c,
-				Gender__c
+				At_Term_Limit__c
 			FROM Board_Member__c
 			WHERE Board__c = :boardId AND Is_Current__c = TRUE AND Person__c != NULL
 			WITH USER_MODE

@@ -1,7 +1,7 @@
 /**
  * The Board and Meeting panels. Thin by design: plain shapes out, the work in `HubBoard` and
- * `HubPolicy`, all in user mode. Skills gaps, expiring terms and percentages are worked out in
- * the framework-free `corporateHubModel` module.
+ * `HubPolicy`, all in user mode. Expiring terms and percentages are worked out in the
+ * framework-free `corporateHubModel` module.
  */
 public with sharing class HubBoardController {
 	private static final String CONTEXT = 'HubBoardController';
@@ -21,8 +21,6 @@ public with sharing class HubBoardController {
 		@AuraEnabled
 		public String status;
 		@AuraEnabled
-		public String detail;
-		@AuraEnabled
 		public Date due;
 		@AuraEnabled
 		public Boolean flag = false;
@@ -35,8 +33,6 @@ public with sharing class HubBoardController {
 		@AuraEnabled
 		public List<Line> seats = new List<Line>();
 		@AuraEnabled
-		public List<String> neededSkills = new List<String>();
-		@AuraEnabled
 		public List<Line> actionItems = new List<Line>();
 		@AuraEnabled
 		public List<Line> documents = new List<Line>();
@@ -44,8 +40,6 @@ public with sharing class HubBoardController {
 		public Integer givers;
 		@AuraEnabled
 		public Integer alertDays;
-		@AuraEnabled
-		public Boolean showDemographics = false;
 		@AuraEnabled
 		public Boolean canManage = false;
 	}
@@ -68,25 +62,13 @@ public with sharing class HubBoardController {
 	public static BoardView getBoard(Id boardId) {
 		try {
 			BoardView view = new BoardView();
-			Board__c board = [
-				SELECT Id, Needed_Skills__c
-				FROM Board__c
-				WHERE Id = :boardId
-				WITH USER_MODE
-			];
-			view.neededSkills = split(board.Needed_Skills__c);
 			view.canManage = HubPolicy.canManage();
-			view.showDemographics = CorporateHubSettings.boardDemographics();
 			view.alertDays = CorporateHubSettings.reminderDays();
 			Set<Id> people = new Set<Id>();
 			for (Board_Member__c seat : HubBoard.currentSeats(boardId)) {
 				people.add(seat.Person__c);
 				Line line = line(seat.Id, seat.Person__r.Name, seat.Role__c, seat.Term_End__c);
 				line.flag = seat.At_Term_Limit__c;
-				if (view.showDemographics) {
-					line.detail = joined(new List<String>{ seat.Age_Range__c, seat.Gender__c });
-				}
-				line.values = split(seat.Skills__c);
 				view.seats.add(line);
 			}
 			view.givers = people.isEmpty() ? null : HubBoard.giversAmong(people);
@@ -226,20 +208,6 @@ public with sharing class HubBoardController {
 		line.status = status;
 		line.due = due;
 		return line;
-	}
-
-	private static String joined(List<String> parts) {
-		List<String> kept = new List<String>();
-		for (String part : parts) {
-			if (String.isNotBlank(part)) {
-				kept.add(part);
-			}
-		}
-		return String.join(kept, ', ');
-	}
-
-	private static List<String> split(String multi) {
-		return String.isBlank(multi) ? new List<String>() : multi.split(';');
 	}
 
 	private static String count(Decimal value) {

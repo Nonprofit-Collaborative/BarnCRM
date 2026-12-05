@@ -61,7 +61,11 @@ export default class HubMeetingPanel extends LightningElement {
           ),
       noAttendees: helpText('CorporateHub', 'CorporateHub_Meeting_NoAttendees'),
       attendance: helpText('CorporateHub', 'CorporateHub_Meeting_Attendance'),
-      portal: helpText('CorporateHub', 'CorporateHub_Meeting_PortalCounts', m.Approvals_Count__c || 0),
+      portal: helpText(
+        'CorporateHub',
+        'CorporateHub_Meeting_PortalCounts',
+        m.Approvals_Count__c || 0
+      ),
       minutes: helpText('CorporateHub', 'CorporateHub_Meeting_Minutes', m.Minutes_Status__c || ''),
       submit: helpText('CorporateHub', 'CorporateHub_Meeting_Submit'),
       approve: helpText('CorporateHub', 'CorporateHub_Meeting_Approve'),

@@ -35,9 +35,7 @@ const VIEW = {
     Quorum_Needed__c: 2,
     Approvals_Count__c: 1
   },
-  attendees: [
-    { id: 'm1', name: 'Ade', status: 'Present', flag: true, values: ['minutes'] }
-  ],
+  attendees: [{ id: 'm1', name: 'Ade', status: 'Present', flag: true, values: ['minutes'] }],
   motions: [{ id: 'v1', name: 'Approve the budget', status: 'Proposed', values: ['0', '0', '0'] }],
   carried: [{ id: 'i1', name: 'Send the audit letter', status: 'Ade' }],
   canManage: true

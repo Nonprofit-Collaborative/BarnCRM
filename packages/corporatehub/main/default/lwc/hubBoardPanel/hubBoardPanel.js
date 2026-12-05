@@ -4,13 +4,13 @@ import getBoard from '@salesforce/apex/HubBoardController.getBoard';
 import requestFromBoard from '@salesforce/apex/HubBoardController.requestFromBoard';
 import { messageFrom } from 'c/findCsv';
 import { helpText, isHelpLoaded, loadHelp } from 'c/barnHelpText';
-import { expiringSeats, percent, skillGaps, todayIso } from 'c/corporateHubModel';
+import { expiringSeats, percent, todayIso } from 'c/corporateHubModel';
 
 const HELP_PACKAGES = ['CorporateHub'];
 
 /**
  * The Board panel: current seats with term ends and the
- * term-limit flag, terms ending soon, the skills matrix and its gaps, giving participation when
+ * term-limit flag, terms ending soon, giving participation when
  * Giving is installed, open action items, and for a holder of Manage Corporate Hub, Request From
  * Board (a disclosure or policy).
  */
@@ -40,10 +40,6 @@ export default class HubBoardPanel extends LightningElement {
       atLimit: helpText('CorporateHub', 'CorporateHub_Board_AtLimit'),
       termEnds: helpText('CorporateHub', 'CorporateHub_Board_TermEnds'),
       expiring: helpText('CorporateHub', 'CorporateHub_Board_Expiring', this.expiring.length),
-      skills: helpText('CorporateHub', 'CorporateHub_Board_Skills'),
-      gaps: this.gaps.length
-        ? helpText('CorporateHub', 'CorporateHub_Board_Gaps', this.gaps.join(', '))
-        : helpText('CorporateHub', 'CorporateHub_Board_NoGaps'),
       giving: helpText('CorporateHub', 'CorporateHub_Board_Giving', this.givingPercent),
       items: helpText('CorporateHub', 'CorporateHub_Board_Items'),
       noItems: helpText('CorporateHub', 'CorporateHub_Board_NoItems'),
@@ -78,18 +74,6 @@ export default class HubBoardPanel extends LightningElement {
 
   get hasExpiring() {
     return this.expiring.length > 0;
-  }
-
-  get matrix() {
-    return skillGaps((this.view && this.view.neededSkills) || [], this.seats).counts;
-  }
-
-  get hasMatrix() {
-    return this.matrix.length > 0;
-  }
-
-  get gaps() {
-    return skillGaps((this.view && this.view.neededSkills) || [], this.seats).gaps;
   }
 
   get showGiving() {

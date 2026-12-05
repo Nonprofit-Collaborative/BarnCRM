@@ -220,11 +220,6 @@
   </fieldPermissions>
   <fieldPermissions>
     <editable>true</editable>
-    <field>Board__c.Needed_Skills__c</field>
-    <readable>true</readable>
-  </fieldPermissions>
-  <fieldPermissions>
-    <editable>true</editable>
     <field>Board__c.Parent_Board__c</field>
     <readable>true</readable>
   </fieldPermissions>
@@ -244,18 +239,8 @@
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
-    <editable>true</editable>
-    <field>Board_Member__c.Age_Range__c</field>
-    <readable>true</readable>
-  </fieldPermissions>
-  <fieldPermissions>
     <editable>false</editable>
     <field>Board_Member__c.At_Term_Limit__c</field>
-    <readable>true</readable>
-  </fieldPermissions>
-  <fieldPermissions>
-    <editable>true</editable>
-    <field>Board_Member__c.Gender__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
@@ -271,11 +256,6 @@
   <fieldPermissions>
     <editable>false</editable>
     <field>Board_Member__c.Reminded_For__c</field>
-    <readable>true</readable>
-  </fieldPermissions>
-  <fieldPermissions>
-    <editable>true</editable>
-    <field>Board_Member__c.Skills__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>

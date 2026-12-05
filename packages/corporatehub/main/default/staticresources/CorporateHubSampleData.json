@@ -295,7 +295,6 @@
           "Quorum_Percent__c": 51,
           "Term_Months__c": 36,
           "Term_Limit__c": 2,
-          "Needed_Skills__c": "Finance;Legal;Fundraising",
           "Description__c": "Governs the organization and hires the executive director.",
           "Sample_Data__c": true
         }
@@ -326,8 +325,7 @@
           "Voting__c": true,
           "Term_Start__c": { "months": -14 },
           "Term_End__c": { "months": 22 },
-          "Term_Number__c": 1,
-          "Skills__c": "Governance;Community Connections"
+          "Term_Number__c": 1
         },
         {
           "Board__c": { "ref": "board" },
@@ -336,8 +334,7 @@
           "Voting__c": true,
           "Term_Start__c": { "months": -14 },
           "Term_End__c": { "months": 22 },
-          "Term_Number__c": 1,
-          "Skills__c": "Finance"
+          "Term_Number__c": 1
         },
         {
           "Board__c": { "ref": "board" },
@@ -346,8 +343,7 @@
           "Voting__c": true,
           "Term_Start__c": { "months": -26 },
           "Term_End__c": { "months": 10 },
-          "Term_Number__c": 1,
-          "Skills__c": "Legal"
+          "Term_Number__c": 1
         },
         {
           "Board__c": { "ref": "board" },
@@ -356,8 +352,7 @@
           "Voting__c": true,
           "Term_Start__c": { "months": -8 },
           "Term_End__c": { "months": 28 },
-          "Term_Number__c": 1,
-          "Skills__c": "Fundraising;Marketing and Communications"
+          "Term_Number__c": 1
         },
         {
           "Board__c": { "ref": "board" },
@@ -366,8 +361,7 @@
           "Voting__c": true,
           "Term_Start__c": { "months": -8 },
           "Term_End__c": { "months": 28 },
-          "Term_Number__c": 1,
-          "Skills__c": "Program Expertise;Lived Experience"
+          "Term_Number__c": 1
         },
         {
           "Board__c": { "ref": "finance" },
@@ -376,8 +370,7 @@
           "Voting__c": true,
           "Term_Start__c": { "months": -14 },
           "Term_End__c": { "months": 10 },
-          "Term_Number__c": 1,
-          "Skills__c": "Finance"
+          "Term_Number__c": 1
         },
         {
           "Board__c": { "ref": "finance" },
@@ -386,8 +379,7 @@
           "Voting__c": true,
           "Term_Start__c": { "months": -8 },
           "Term_End__c": { "months": 10 },
-          "Term_Number__c": 1,
-          "Skills__c": "Fundraising"
+          "Term_Number__c": 1
         }
       ]
     },
