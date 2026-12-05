@@ -83,7 +83,7 @@ private class FindInlineEditServiceTest {
 			System.Assert.areEqual(BulkUpdateService.OPERATION_UPDATE, job.Operation__c, 'An Update job');
 			System.Assert.areEqual(ImportBatchService.STATUS_COMPLETE, job.Status__c, 'Complete');
 			System.Assert.areEqual(190, job.Rows_Updated__c, 'Counted on the job');
-			System.Assert.isTrue(job.Run_Log__c.startsWith('Edited in Find'), job.Run_Log__c);
+			System.Assert.isTrue(job.Run_Log__c.startsWith('Edited in Record Finder'), job.Run_Log__c);
 			System.Assert.areEqual(
 				190,
 				ImportJournalService.entryCount(job.Id, ImportJournalService.PHASE_COMMIT),

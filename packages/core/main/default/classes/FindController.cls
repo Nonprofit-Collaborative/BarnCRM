@@ -222,7 +222,7 @@ public with sharing class FindController {
 			}
 			return FindInlineEditService.save(objectApiName, editsJson);
 		} catch (Exception caught) {
-			throw ERRORS.wrap(caught, 'Save edits in Find');
+			throw ERRORS.wrap(caught, 'Save edits in Record Finder');
 		}
 	}
 

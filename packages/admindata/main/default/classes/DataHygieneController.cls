@@ -62,7 +62,7 @@ public with sharing class DataHygieneController {
 		} catch (AuraHandledException alreadyForThePerson) {
 			throw alreadyForThePerson;
 		} catch (Exception caught) {
-			throw ERRORS.wrap(caught, 'Open a Data Quality check in Find');
+			throw ERRORS.wrap(caught, 'Open a Data Quality check in Record Finder');
 		}
 	}
 

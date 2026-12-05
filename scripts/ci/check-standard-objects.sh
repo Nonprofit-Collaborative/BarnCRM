@@ -97,6 +97,11 @@
 # Fundraising. IntegrationAppService only looks the names up in the global describe to tell
 # whether the product is installed, so the word refuses no deployment. Listed by path
 # on the same terms: safe only while Integration_App has no MetadataRelationship field.
+#
+# A module catalog row (customMetadata/BarnCRM_Module.*.md-meta.xml) lists a module's tabs as
+# Name:Label text, and a label such as "Opportunity Sync" must match the tab App Manager shows.
+# The Setup Assistant only reads the text, so the word refuses no deployment. Listed by path
+# on the same terms: safe only while BarnCRM_Module has no MetadataRelationship field.
 
 set -euo pipefail
 
@@ -120,6 +125,7 @@ MARKER='// detection-only:'
 TEMPLATE_HEADINGS='/customMetadata/Import_Template_Default.'
 MATCH_SOURCES='/customMetadata/Match_Source.'
 INTEGRATION_APPS='/customMetadata/Integration_App.'
+MODULE_CATALOG='/customMetadata/BarnCRM_Module.'
 
 FAILED=0
 EXEMPTED=()
@@ -147,7 +153,8 @@ for DIR in "${DIRS[@]}"; do
       GIVING_TEXT+=("$FILE")
     elif [[ "$FILE" == *"$TEMPLATE_HEADINGS"*.md-meta.xml ||
       "$FILE" == *"$MATCH_SOURCES"*.md-meta.xml ||
-      "$FILE" == *"$INTEGRATION_APPS"*.md-meta.xml ]]; then
+      "$FILE" == *"$INTEGRATION_APPS"*.md-meta.xml ||
+      "$FILE" == *"$MODULE_CATALOG"*.md-meta.xml ]]; then
       HEADINGS+=("$FILE")
     elif [[ "$FILE" == packages/nonprofit/* ]] &&
       ! printf '%s' "${LINE#*:*:}" | sed -E 's/Case Notes?([^A-Za-z0-9_]|$)/\1/g' | grep -qwE "$PATTERN"; then
@@ -166,7 +173,7 @@ if [[ "${#EXEMPTED[@]}" -gt 0 ]]; then
 fi
 
 if [[ "${#HEADINGS[@]}" -gt 0 ]]; then
-  echo "== Import template column headings and match sources, not references =="
+  echo "== Import template column headings, match sources and catalog rows, not references =="
   printf '%s\n' "${HEADINGS[@]}" | sort -u
 fi
 
