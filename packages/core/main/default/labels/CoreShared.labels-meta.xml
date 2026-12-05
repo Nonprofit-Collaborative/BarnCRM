@@ -382,4 +382,20 @@
         <shortDescription>Shared: column for the Setup area</shortDescription>
         <value>Section</value>
     </labels>
+    <labels>
+        <fullName>Core_FieldAccess_ColWhen</fullName>
+        <categories>Core, Shared</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Shared: When column heading</shortDescription>
+        <value>When</value>
+    </labels>
+    <labels>
+        <fullName>Core_FieldAccess_ColWhy</fullName>
+        <categories>Core, Shared</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Shared: Why column heading</shortDescription>
+        <value>Why</value>
+    </labels>
 </CustomLabels>

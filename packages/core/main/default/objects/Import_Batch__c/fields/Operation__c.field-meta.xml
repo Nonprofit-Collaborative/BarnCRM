@@ -27,11 +27,6 @@
         <label>Delete</label>
       </value>
       <value>
-        <fullName>Access</fullName>
-        <default>false</default>
-        <label>Access</label>
-      </value>
-      <value>
         <fullName>Backup</fullName>
         <default>false</default>
         <label>Backup</label>

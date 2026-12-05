@@ -4,7 +4,7 @@
 
 Org Optimizer and Health Check: the Org Optimizer page with Health Check and its fixes, Data Quality, Field
 Utilization, Picklist Usage, the Data Dictionary, the AI Readiness export, Storage, Unused
-Setup, Report Subscriptions, Access Explorer and Field Access Manager. Optional,
+Setup, Report Subscriptions and Access Explorer. Optional,
 in both editions: install it from Module Manager. Without it, Core runs as before and its
 pages that link here hide the link.
 
@@ -27,7 +27,7 @@ with its own.
   `OrgOptimizerObjectChecks`), the page controllers (`DataHygieneController`,
   `FieldUtilizationController`, `DataDictionaryController`, `OrgOptimizerSetupController`,
   `OrgOptimizerStorageController`, `ReportSubscriptions`,
-  `AccessExplorerController`, `FieldAccessController`) and their services (among them
+  `AccessExplorerController`) and their services (among them
   `PicklistUsageService` and `AutomationInventoryService`), the Health Check reads
   `UserAccessSelector` and `PersonLinkOrphanSelector`, and `OrgOptimizerPostInstall`.
 - LWC: `orgOptimizer` (the page), `healthCheckPanel` and the section components.

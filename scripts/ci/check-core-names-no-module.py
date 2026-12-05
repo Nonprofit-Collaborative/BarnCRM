@@ -38,7 +38,6 @@ ALLOWED_LITERALS = {
     "ModuleManagerServiceTest.cls": "asserts the admin permission set each module names",
     "NamespaceUtilTest.cls": "resolves a module object name without the module",
     "LinkedRecords.cls": "the optional-module objects a link may name, found by describe",
-    "BarnCRMShippedPermissionSets.cls": "every shipped set, never offered by the permission set picker (generated)",
     "TestStandardAccess.cls": "the standard access each shipped set declares, for test users (generated)",
     "SettingSections.cls": "the Fundraising settings section's name, which is the word, not the app",
 }
