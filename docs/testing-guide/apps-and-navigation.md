@@ -107,7 +107,7 @@ household and an organization owned by that user.
 | 2 | Select the browser Back button. | You return to the page before the tab, not to a blank tab page. |
 | 3 | In the list view menu, choose **My Households**. | Only households the user owns. |
 | 4 | Open the **Organizations** tab, then choose **My Organizations**. | The **Organizations** list opens with the menu; **My Organizations** lists only the user's own. |
-| 5 | Open the **Brands**, **Payments** and **Boards and Committees** tabs (where installed). | Each has **All** and **My** lists; **Brands** also has **Active Brands** and **Inactive Brands**. |
+| 5 | Open the **Payments** and **Boards and Committees** tabs (where installed). | Each has **All** and **My** lists. |
 
 **Cleanup:** none.
 

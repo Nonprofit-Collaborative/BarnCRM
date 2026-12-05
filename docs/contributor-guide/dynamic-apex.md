@@ -228,7 +228,7 @@ fails the build. Never assume there is none either:
 - A cursor's query (`Database.getCursorWithBinds`, `getPaginationCursor`) and a SOSL
   `RETURNING` clause name packaged objects and fields in full: `String.valueOf(X__c.SObjectType)`,
   `String.valueOf(X__c.Field__c)`, `NamespaceUtil.qualify('Rel__r')` (`ImportRowSelector`,
-  `BrandShareJob`, `ConnectorRunStore.runsNaming`). Namespaced test runs failed with a Salesforce
+  `ConnectorRunStore.runsNaming`). Namespaced test runs failed with a Salesforce
   System Error on `getNumRecords` and with fixed search results matching nothing.
 - A name a caller passes to a check of protected or known fields may be unprefixed (a setting, a
   saved choice): `DataProtectedFields.isProtected` resolves it with `NamespaceUtil.field` after the
@@ -351,7 +351,7 @@ Pick the reader by what the job does with the rows:
 - **A queueable chain that walks one fixed set** (each link takes the next slice of what matched
   when the run started): an Apex cursor, `Database.getCursorWithBinds(soql, binds, accessLevel)`,
   opened by the first link and carried in the job's state with the next position
-  (`BigObjectArchiveJob`, `BrandShareJob`). The query runs once, not once per link.
+  (`BigObjectArchiveJob`). The query runs once, not once per link.
   - Order the query by `Id` and keep the last Id fetched. If a fetch fails (the platform no
     longer holds the cursor), open it once more with `Id > :lastId` and go on; a second failure
     ends the run with its reason.
