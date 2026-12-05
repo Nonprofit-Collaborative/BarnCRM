@@ -28,7 +28,7 @@
   </values>
   <values>
     <field>Admin_Tabs__c</field>
-    <value xsi:type="xsd:string">Forms_Home;Form__c</value>
+    <value xsi:type="xsd:string">Forms_Home:Form Builder Home;Form__c</value>
   </values>
   <values>
     <field>Probe_Object__c</field>

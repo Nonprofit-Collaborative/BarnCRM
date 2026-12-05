@@ -22,7 +22,7 @@ Rules:
 | core | Data_Manager | Custom57: BuildingBlock |
 | core | Duplicate_Matching | Custom90: Scales |
 | core | Error_Log__c | Custom53: Bell |
-| core | Record Finder | Custom39: Telescope |
+| core | Find | Custom39: Telescope |
 | core | Household_Member__c | Custom14: Hands |
 | core | Households | Custom15: People |
 | core | Import | Custom18: Form |
@@ -48,7 +48,7 @@ Rules:
 | nonprofit | Grant__c | Custom8: Diamond |
 | nonprofit | Acknowledgment_Rule__c | Custom76: Keys |
 | nonprofit | Acknowledgment__c | Custom22: Telephone |
-| nonprofit | Thank-Yous | Custom71: Headset |
+| nonprofit | Acknowledgments | Custom71: Headset |
 | nonprofit | Appeal__c | Custom11: Star |
 | nonprofit | Ask_Pipeline | Custom54: Boat |
 | nonprofit | Ask__c | Custom64: Compass |
@@ -175,7 +175,7 @@ Every card with a `custom:*` icon is listed here. `scripts/ci/tests/test_core_na
 | nonprofit | grantOutcomes | custom:custom62 | Logic_Model__c |
 | nonprofit | grantPipeline | custom:custom92 | Grant_Pipeline |
 | nonprofit | grantReport | custom:custom99 | Funder_Report_Template__c |
-| nonprofit | thank-yous | custom:custom71 | Thank-Yous |
+| nonprofit | acknowledgments | custom:custom71 | Acknowledgments |
 | nonprofit | askPipeline | custom:custom54 | Ask_Pipeline |
 | nonprofit | commitmentNew | custom:custom46 | Commitment__c |
 | nonprofit | donorLevels | custom:custom65 | Donor_Levels |
