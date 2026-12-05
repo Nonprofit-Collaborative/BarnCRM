@@ -328,7 +328,16 @@ class CoreAppsTest(unittest.TestCase):
 
     # Import_Row__c opens from Super Importer's results, not from an app's nav.
     # Record_Inspector opens from the Inspect This Record button only.
-    DATA_MANAGER_ONLY = {"Find", "Import", "Bulk_Update", "Import_Row__c", "Record_Inspector"}
+    # Archive_And_Backup and Advanced_Duplicates open from Data Manager and Duplicate Matching tiles.
+    DATA_MANAGER_ONLY = {
+        "Find",
+        "Import",
+        "Bulk_Update",
+        "Import_Row__c",
+        "Record_Inspector",
+        "Archive_And_Backup",
+        "Advanced_Duplicates",
+    }
 
     def core_apps(self):
         root = os.path.join(HERE, "..", "..", "..")

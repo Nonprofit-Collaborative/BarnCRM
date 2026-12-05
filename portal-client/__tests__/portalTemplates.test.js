@@ -263,28 +263,29 @@ describe('shipped portal templates', () => {
     });
   });
 
-  it.each(cases().filter(([, , page]) => page.personScope))(
-    '%s: the person scope names real lookups to the same object',
-    (label, template, page) => {
-      const scope = page.personScope;
-      // A path's lookup (one hop allowed) and the object it points to.
-      const lookupOf = (objectName, fieldPath) => {
-        if (fieldPath === 'Id') {
-          return objectName;
-        }
-        const parts = fieldPath.split('.');
-        let xml = fieldFile(objectName, parts[0].replace(/__r$/, '__c'));
-        if (parts.length === 2) {
-          xml = fieldFile(tag(xml, 'referenceTo'), parts[1]);
-        }
-        expect([label, fieldPath, xml !== null]).toEqual([label, fieldPath, true]);
-        return tag(xml, 'referenceTo');
-      };
-      expect(lookupOf(scope.object, scope.valueField)).toBe(lookupOf(page.object, scope.field));
-      expect(lookupOf(scope.object, scope.personField)).toBe('Contact');
-      (scope.where || []).forEach((test) =>
-        expect(fieldFile(scope.object, test.field)).not.toBeNull()
-      );
-    }
-  );
+  it('every person scope names real lookups to the same object', () => {
+    cases()
+      .filter(([, , page]) => page.personScope)
+      .forEach(([label, , page]) => {
+        const scope = page.personScope;
+        // A path's lookup (one hop allowed) and the object it points to.
+        const lookupOf = (objectName, fieldPath) => {
+          if (fieldPath === 'Id') {
+            return objectName;
+          }
+          const parts = fieldPath.split('.');
+          let xml = fieldFile(objectName, parts[0].replace(/__r$/, '__c'));
+          if (parts.length === 2) {
+            xml = fieldFile(tag(xml, 'referenceTo'), parts[1]);
+          }
+          expect([label, fieldPath, xml !== null]).toEqual([label, fieldPath, true]);
+          return tag(xml, 'referenceTo');
+        };
+        expect(lookupOf(scope.object, scope.valueField)).toBe(lookupOf(page.object, scope.field));
+        expect(lookupOf(scope.object, scope.personField)).toBe('Contact');
+        (scope.where || []).forEach((test) =>
+          expect(fieldFile(scope.object, test.field)).not.toBeNull()
+        );
+      });
+  });
 });
