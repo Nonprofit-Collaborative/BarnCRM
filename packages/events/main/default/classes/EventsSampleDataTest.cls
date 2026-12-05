@@ -152,14 +152,14 @@ private class EventsSampleDataTest {
 				'One promo code'
 			);
 			Assert.areEqual(
-				3,
+				4,
 				[
 					SELECT COUNT()
 					FROM Event_Sponsor__c
 					WHERE Event__c = :conference.Id
 					WITH SYSTEM_MODE
 				],
-				'Three sponsors'
+				'Three sponsorships and a foundation grant'
 			);
 			Assert.areEqual(
 				3,
@@ -260,8 +260,13 @@ private class EventsSampleDataTest {
 		);
 		Assert.areEqual(
 			2,
-			[SELECT COUNT() FROM Event_Funding__c WHERE Event__c = :conferenceId WITH SYSTEM_MODE],
-			'Two funding lines'
+			[
+				SELECT COUNT()
+				FROM Event_Sponsor__c
+				WHERE Event__c = :conferenceId AND Received__c > 0
+				WITH SYSTEM_MODE
+			],
+			'Two sponsors with money received'
 		);
 		Event_Session__c keynote = [
 			SELECT Room__c

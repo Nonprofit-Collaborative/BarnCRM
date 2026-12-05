@@ -22,13 +22,13 @@ import EXPENSE_ACTUAL from '@salesforce/schema/Event_Expense__c.Actual__c';
 import EXPENSE_VENDOR from '@salesforce/schema/Event_Expense__c.Vendor__c';
 import EXPENSE_STATUS from '@salesforce/schema/Event_Expense__c.Status__c';
 import EXPENSE_DUE_DATE from '@salesforce/schema/Event_Expense__c.Due_Date__c';
-import FUNDING_OBJECT from '@salesforce/schema/Event_Funding__c';
-import FUNDING_EVENT from '@salesforce/schema/Event_Funding__c.Event__c';
-import FUNDING_TYPE from '@salesforce/schema/Event_Funding__c.Type__c';
-import FUNDING_ACCOUNT from '@salesforce/schema/Event_Funding__c.Account__c';
-import FUNDING_SPONSOR from '@salesforce/schema/Event_Funding__c.Event_Sponsor__c';
-import FUNDING_EXPECTED from '@salesforce/schema/Event_Funding__c.Expected__c';
-import FUNDING_RECEIVED from '@salesforce/schema/Event_Funding__c.Received__c';
+import FUNDING_OBJECT from '@salesforce/schema/Event_Sponsor__c';
+import FUNDING_EVENT from '@salesforce/schema/Event_Sponsor__c.Event__c';
+import FUNDING_TYPE from '@salesforce/schema/Event_Sponsor__c.Type__c';
+import FUNDING_ACCOUNT from '@salesforce/schema/Event_Sponsor__c.Account__c';
+import FUNDING_STATUS from '@salesforce/schema/Event_Sponsor__c.Status__c';
+import FUNDING_EXPECTED from '@salesforce/schema/Event_Sponsor__c.Amount__c';
+import FUNDING_RECEIVED from '@salesforce/schema/Event_Sponsor__c.Received__c';
 
 const HELP_PACKAGES = ['Events'];
 // Object and field names come from schema imports, so the forms carry the namespace once it is set.
@@ -47,7 +47,7 @@ const EXPENSE_FIELDS = [
 ];
 const FUNDING_FIELDS = [
   'Name',
-  ...[FUNDING_TYPE, FUNDING_ACCOUNT, FUNDING_SPONSOR, FUNDING_EXPECTED, FUNDING_RECEIVED].map(
+  ...[FUNDING_TYPE, FUNDING_ACCOUNT, FUNDING_STATUS, FUNDING_EXPECTED, FUNDING_RECEIVED].map(
     (field) => field.fieldApiName
   )
 ];
@@ -63,7 +63,8 @@ function money(value) {
 
 /**
  * The Budget panel on the event page's Details tab: expense lines with budgeted and
- * actual by category, funding from sponsors and partners, and Net Cost. Lines are added
+ * actual by category, funding from sponsors and partners (the Event Sponsor records), Net Cost,
+ * and what the event's Fundraising appeal has raised when the event names one. Lines are added
  * and changed through the record form and removed through the record API, so the person's own
  * access decides; Events Read Only see the panel with no buttons or menus.
  */
@@ -153,7 +154,7 @@ export default class EventBudget extends LightningElement {
       actualText: money(line.actual),
       expectedText: money(line.expected),
       receivedText: money(line.received),
-      source: [line.organizationName, line.sponsorName].filter(Boolean).join(', '),
+      source: line.organizationName || '',
       menuLabel: format(ACTIONS_FOR, line.name)
     }));
   }
@@ -208,6 +209,23 @@ export default class EventBudget extends LightningElement {
       'Events_Budget_RegistrationsPaid',
       money(this.data && this.data.registrationsPaid)
     );
+  }
+
+  /** The event's Fundraising appeal and what it has raised, when the event names one. */
+  get hasAppeal() {
+    return Boolean(this.data && this.data.appeal);
+  }
+
+  get appealText() {
+    const appeal = this.data && this.data.appeal;
+    return appeal
+      ? helpText('Events', 'Events_Budget_AppealRaised', appeal.name, money(appeal.raised))
+      : '';
+  }
+
+  get appealHref() {
+    const appeal = this.data && this.data.appeal;
+    return appeal ? `/lightning/r/${appeal.id}/view` : undefined;
   }
 
   get netCostText() {

@@ -1,6 +1,7 @@
 /**
  * The Sponsors tab of the event page: the event's
- * sponsorship levels, its sponsors (Core accounts) with status and amount, and each sponsor's
+ * sponsorship levels, its sponsors and partners (Core accounts) with type, status, the amount
+ * expected and the amount received, and each sponsor's
  * deliverables checklist (logo, booth, passes). Thin by design: progress and
  * status words live in `eventSponsorsModel`. Reads in user mode; writes
  * `AccessLevel.USER_MODE`. Levels and sponsor details are edited through the platform's record
@@ -60,8 +61,14 @@ public with sharing class EventSponsorsController {
 		public String levelName;
 		@AuraEnabled
 		public String status;
+		/** Sponsorship, Partner, Grant, In-Kind or Other, as the person reads it. */
+		@AuraEnabled
+		public String type;
+		/** What the sponsor agreed to give (the Expected field). */
 		@AuraEnabled
 		public Decimal amount;
+		@AuraEnabled
+		public Decimal received;
 		@AuraEnabled
 		public String contactId;
 		@AuraEnabled
@@ -146,7 +153,9 @@ public with sharing class EventSponsorsController {
 					Level__c,
 					Level__r.Name,
 					Status__c,
+					toLabel(Type__c),
 					Amount__c,
+					Received__c,
 					Contact__c,
 					Contact__r.Name,
 					Linked_Record_Id__c
@@ -163,7 +172,9 @@ public with sharing class EventSponsorsController {
 				row.levelId = sponsor.Level__c;
 				row.levelName = sponsor.Level__r?.Name;
 				row.status = sponsor.Status__c;
+				row.type = sponsor.Type__c;
 				row.amount = sponsor.Amount__c;
+				row.received = sponsor.Received__c;
 				row.contactId = sponsor.Contact__c;
 				row.contactName = sponsor.Contact__r?.Name;
 				row.linkedRecordId = sponsor.Linked_Record_Id__c;
@@ -312,7 +323,9 @@ public with sharing class EventSponsorsController {
 				'Name',
 				'Level__c',
 				'Status__c',
+				'Type__c',
 				'Amount__c',
+				'Received__c',
 				'Contact__c',
 				'Linked_Record_Id__c',
 				'Deliverables_Total__c'

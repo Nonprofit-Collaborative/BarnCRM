@@ -218,6 +218,13 @@
         </componentInstanceProperties>
         <componentName>flexipage:tab</componentName>
         <identifier>eventSeatingTabItem</identifier>
+        <visibilityRule>
+          <criteria>
+            <leftValue>{!Record.Feature_Seating__c}</leftValue>
+            <operator>EQUAL</operator>
+            <rightValue>true</rightValue>
+          </criteria>
+        </visibilityRule>
       </componentInstance>
     </itemInstances>
     <itemInstances>
@@ -232,6 +239,13 @@
         </componentInstanceProperties>
         <componentName>flexipage:tab</componentName>
         <identifier>eventBadgesTabItem</identifier>
+        <visibilityRule>
+          <criteria>
+            <leftValue>{!Record.Feature_Badges__c}</leftValue>
+            <operator>EQUAL</operator>
+            <rightValue>true</rightValue>
+          </criteria>
+        </visibilityRule>
       </componentInstance>
     </itemInstances>
     <itemInstances>
@@ -246,6 +260,13 @@
         </componentInstanceProperties>
         <componentName>flexipage:tab</componentName>
         <identifier>eventAgendaTabItem</identifier>
+        <visibilityRule>
+          <criteria>
+            <leftValue>{!Record.Feature_Agenda__c}</leftValue>
+            <operator>EQUAL</operator>
+            <rightValue>true</rightValue>
+          </criteria>
+        </visibilityRule>
       </componentInstance>
     </itemInstances>
     <itemInstances>
@@ -260,6 +281,13 @@
         </componentInstanceProperties>
         <componentName>flexipage:tab</componentName>
         <identifier>eventSpeakersTabItem</identifier>
+        <visibilityRule>
+          <criteria>
+            <leftValue>{!Record.Feature_Speakers__c}</leftValue>
+            <operator>EQUAL</operator>
+            <rightValue>true</rightValue>
+          </criteria>
+        </visibilityRule>
       </componentInstance>
     </itemInstances>
     <itemInstances>
@@ -274,6 +302,13 @@
         </componentInstanceProperties>
         <componentName>flexipage:tab</componentName>
         <identifier>eventApplicationsTabItem</identifier>
+        <visibilityRule>
+          <criteria>
+            <leftValue>{!Record.Feature_Call_For_Speakers__c}</leftValue>
+            <operator>EQUAL</operator>
+            <rightValue>true</rightValue>
+          </criteria>
+        </visibilityRule>
       </componentInstance>
     </itemInstances>
     <itemInstances>
@@ -288,6 +323,13 @@
         </componentInstanceProperties>
         <componentName>flexipage:tab</componentName>
         <identifier>eventSponsorsTabItem</identifier>
+        <visibilityRule>
+          <criteria>
+            <leftValue>{!Record.Feature_Sponsors__c}</leftValue>
+            <operator>EQUAL</operator>
+            <rightValue>true</rightValue>
+          </criteria>
+        </visibilityRule>
       </componentInstance>
     </itemInstances>
     <name>eventTabs</name>

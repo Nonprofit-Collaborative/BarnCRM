@@ -26,8 +26,8 @@ const DATA = {
   funding: [
     {
       id: ACME,
-      name: 'Acme MDF',
-      type: 'Partner Funds (MDF)',
+      name: 'Acme partnership',
+      type: 'Partner',
       organizationName: 'Acme',
       expected: 800,
       received: 300
@@ -119,12 +119,15 @@ describe('c-event-budget', () => {
     one(element, '[data-id="add-funding"]').click();
     await flush();
     expect(EventRecordModal.open).toHaveBeenCalledWith(
-      expect.objectContaining({ objectApiName: 'Event_Funding__c' })
+      expect.objectContaining({
+        objectApiName: 'Event_Sponsor__c',
+        defaults: { Event__c: EVENT_ID }
+      })
     );
     choose(all(element, '[data-kind="funding"]')[0], 'edit');
     await flush();
     expect(EventRecordModal.open).toHaveBeenCalledWith(
-      expect.objectContaining({ objectApiName: 'Event_Funding__c', recordId: ACME })
+      expect.objectContaining({ objectApiName: 'Event_Sponsor__c', recordId: ACME })
     );
     expect(getBudget.mock.calls.length).toBeGreaterThan(1);
   });
@@ -146,6 +149,22 @@ describe('c-event-budget', () => {
     await flush();
     await flush();
     expect(toasts).toHaveBeenCalled();
+  });
+
+  it('shows what the event appeal raised only when the event names one', async () => {
+    setHelpTextForTest({ Events_Budget_AppealRaised: 'Raised through the appeal {0}: {1}' });
+    let element = await render();
+    expect(one(element, '[data-id="appeal-raised"]')).toBeNull();
+    document.body.removeChild(element);
+
+    element = await render({
+      ...DATA,
+      appeal: { id: 'a0E000000000001AAA', name: 'Spring Gala', raised: 12500 }
+    });
+    expect(text(element, 'appeal-raised')).toBe('Raised through the appeal Spring Gala: 12,500');
+    expect(one(element, '[data-id="appeal-raised"] a').getAttribute('href')).toBe(
+      '/lightning/r/a0E000000000001AAA/view'
+    );
   });
 
   it('shows the load error', async () => {

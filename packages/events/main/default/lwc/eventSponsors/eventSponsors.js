@@ -21,6 +21,8 @@ import LEVEL_DELIVERABLES from '@salesforce/schema/Sponsorship_Level__c.Delivera
 import SPONSOR_STATUS from '@salesforce/schema/Event_Sponsor__c.Status__c';
 import SPONSOR_LEVEL from '@salesforce/schema/Event_Sponsor__c.Level__c';
 import SPONSOR_AMOUNT from '@salesforce/schema/Event_Sponsor__c.Amount__c';
+import SPONSOR_TYPE from '@salesforce/schema/Event_Sponsor__c.Type__c';
+import SPONSOR_RECEIVED from '@salesforce/schema/Event_Sponsor__c.Received__c';
 import SPONSOR_CONTACT from '@salesforce/schema/Event_Sponsor__c.Contact__c';
 import SPONSOR_BOOTH from '@salesforce/schema/Event_Sponsor__c.Booth__c';
 import SPONSOR_LINKED_RECORD from '@salesforce/schema/Event_Sponsor__c.Linked_Record_Id__c';
@@ -53,9 +55,11 @@ const LEVEL_FIELDS = [
 const SPONSOR_FIELDS = [
   'Name',
   ...[
+    SPONSOR_TYPE,
     SPONSOR_STATUS,
     SPONSOR_LEVEL,
     SPONSOR_AMOUNT,
+    SPONSOR_RECEIVED,
     SPONSOR_CONTACT,
     SPONSOR_BOOTH,
     SPONSOR_LINKED_RECORD,
@@ -220,6 +224,7 @@ export default class EventSponsors extends LightningElement {
         href: sponsor.accountId ? `/lightning/r/${sponsor.accountId}/view` : null,
         statusWord: sponsorWord(sponsor.status),
         amountText: money(sponsor.amount),
+        receivedText: money(sponsor.received),
         progress: progressText(sponsor.deliverables),
         linkedText: linkedText(sponsor),
         menuLabel: format(ACTIONS_FOR, sponsor.name),
