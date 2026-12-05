@@ -99,7 +99,7 @@
 set -euo pipefail
 
 DIRS=(packages/core packages/rollups packages/nonprofit packages/forms
-  packages/events packages/portal packages/payments packages/memberships
+  packages/events packages/payments packages/memberships
   packages/projects packages/addressverification packages/reporting packages/migration
   packages/orgoptimizer packages/sampledata packages/connector)
 

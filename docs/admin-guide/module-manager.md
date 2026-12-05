@@ -43,7 +43,8 @@ demo orgs). The Nonprofit Edition lists all 19: those 13 plus BarnCRM Fundraisin
 BarnCRM Programs, BarnCRM Logic Models, BarnCRM Grants and BarnCRM Scholarships and Outbound
 Grants. Those six are the areas of one package, **BarnCRM Nonprofit**: installing it installs
 all six, and each area is still turned on and off on its own row. A module that is installed is
-always listed, whatever the edition. See [Editions](editions.md).
+always listed, whatever the edition. BarnCRM Forms and BarnCRM Portal Builder are likewise the
+two areas of one package, **BarnCRM Forms and Portals**. See [Editions](editions.md).
 
 The modules that only the Nonprofit Edition offers (Fundraising, Volunteers, Programs, Logic Models,
 Grants and Scholarships and Outbound Grants; the module catalog decides, not a fixed list) are grouped in their own section at the

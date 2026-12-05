@@ -22,7 +22,7 @@ recolored or stretched (every master is square, and the welcome pose keeps its a
   BarnCRM_Patch_Forms_Logo           forms         modules/forms-logo            (Module Manager tile)
   BarnCRM_Patch_Events_Logo          events        modules/event-management-logo BarnCRM Events
   BarnCRM_Patch_Projects_Logo        projects      modules/project-management-logo BarnCRM Projects
-  BarnCRM_Patch_Portal_Logo          portal        modules/portal-builder-logo   (module asset)
+  BarnCRM_Patch_Portal_Logo          forms         modules/portal-builder-logo   (module asset)
   BarnCRM_Patch_Memberships_Logo     memberships   modules/memberships-logo      (module asset)
   BarnCRM_Patch_Scholarships_Logo    nonprofit     modules/scholarships-logo     (module asset)
   BarnCRM_Connector_Patch_Logo       connector     modules/connector-logo        (module asset)
@@ -69,7 +69,7 @@ LOGOS = [
     ("forms", "BarnCRM_Patch_Forms_Logo", "forms", "modules/forms-logo.png"),
     ("events", "BarnCRM_Patch_Events_Logo", "events", "modules/event-management-logo.png"),
     ("projects", "BarnCRM_Patch_Projects_Logo", "projects", "modules/project-management-logo.png"),
-    ("portal", "BarnCRM_Patch_Portal_Logo", "portal", "modules/portal-builder-logo.png"),
+    ("forms", "BarnCRM_Patch_Portal_Logo", "portal", "modules/portal-builder-logo.png"),
     ("memberships", "BarnCRM_Patch_Memberships_Logo", "memberships", "modules/memberships-logo.png"),
     ("nonprofit", "BarnCRM_Patch_Scholarships_Logo", "scholarships", "modules/scholarships-logo.png"),
     ("connector", "BarnCRM_Connector_Patch_Logo", "connector", "modules/connector-logo.png"),

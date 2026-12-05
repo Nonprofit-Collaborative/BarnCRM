@@ -51,7 +51,8 @@ licenses (where your organization has them) may be simpler than a portal.
 
 ## How to Set It Up
 
-1. **Install the module.** Install BarnCRM Portal Builder and turn it on in the Module Manager.
+1. **Install the module.** Install the BarnCRM Forms and Portals package, which holds
+   Portal Builder, and turn Portal Builder on in the Module Manager.
    You get the Portal Builder Admin permission set; every BarnCRM Admin holder gets it within the
    hour.
 2. **Create the integration user.** In Setup, Users, create a user such as "Portal Integration",

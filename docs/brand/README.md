@@ -33,16 +33,16 @@ rebuilds every packaged asset and the copies here from `hires/`.
 |---|---|---|---|
 | `barncrm-logo.png` | `BarnCRM_Patch_Logo` | core | BarnCRM, BarnCRM Standard |
 | `barncrm-admin-logo.png` | `BarnCRM_Patch_Admin_Logo` | core | BarnCRM Admin, BarnCRM Admin Console |
-| `barncrm-giving-logo.png` | `BarnCRM_Patch_Fundraising_Logo` | giving | BarnCRM Fundraising |
-| `barncrm-volunteers-logo.png` | `BarnCRM_Patch_Volunteers_Logo` | volunteers | BarnCRM Volunteers |
-| `barncrm-programs-logo.png` | `BarnCRM_Patch_Programs_Logo` | programs | BarnCRM Programs |
-| `barncrm-funders-logo.png` | `BarnCRM_Patch_Funders_Logo` | funders | BarnCRM Grants |
-| `barncrm-logic-models-logo.png` | `BarnCRM_Patch_Logic_Models_Logo` | logicmodels | Module Manager tile |
+| `barncrm-giving-logo.png` | `BarnCRM_Patch_Fundraising_Logo` | nonprofit | BarnCRM Fundraising |
+| `barncrm-volunteers-logo.png` | `BarnCRM_Patch_Volunteers_Logo` | nonprofit | BarnCRM Volunteers |
+| `barncrm-programs-logo.png` | `BarnCRM_Patch_Programs_Logo` | nonprofit | BarnCRM Programs |
+| `barncrm-funders-logo.png` | `BarnCRM_Patch_Funders_Logo` | nonprofit | BarnCRM Grants |
+| `barncrm-logic-models-logo.png` | `BarnCRM_Patch_Logic_Models_Logo` | nonprofit | Module Manager tile |
 | `barncrm-forms-logo.png` | `BarnCRM_Patch_Forms_Logo` | forms | BarnCRM Forms |
 | `barncrm-events-logo.png` | `BarnCRM_Patch_Events_Logo` | events | BarnCRM Events |
 | `barncrm-projects-logo.png` | `BarnCRM_Patch_Projects_Logo` | projects | BarnCRM Projects |
-| `barncrm-portal-logo.png` | `BarnCRM_Patch_Portal_Logo` | portal | BarnCRM Portal Builder |
+| `barncrm-portal-logo.png` | `BarnCRM_Patch_Portal_Logo` | forms | BarnCRM Portal Builder |
 | `barncrm-memberships-logo.png` | `BarnCRM_Patch_Memberships_Logo` | memberships | BarnCRM Memberships |
-| `barncrm-scholarships-logo.png` | `BarnCRM_Patch_Scholarships_Logo` | scholarships | BarnCRM Scholarships |
+| `barncrm-scholarships-logo.png` | `BarnCRM_Patch_Scholarships_Logo` | nonprofit | BarnCRM Scholarships |
 | `barncrm-connector-logo.png` | `BarnCRM_Connector_Patch_Logo` | connector | BarnCRM Connector |
 | (none) | Static resource `BarnPatchWelcome` | core | BarnCRM Home welcome |

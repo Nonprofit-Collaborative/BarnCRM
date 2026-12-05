@@ -961,12 +961,10 @@ if [[ "$CORE_ONLY" -eq 0 ]]; then
   # Nonprofit (Fundraising, Volunteers, Programs, Logic Models, Grants, Scholarships and
   # Outbound Grants) depends on Core and the Rollup Builder module.
   MODULES=(rollups nonprofit)
-  # Forms depends on Core only (forms module).
+  # Forms and Portals (Forms and Portal Builder) depends on Core only.
   MODULES+=(forms)
   # Event Management depends on Core only (events module).
   MODULES+=(events)
-  # Portal Builder depends on Core only (portal builder).
-  MODULES+=(portal)
   # Payments depends on Core only.
   MODULES+=(payments)
   # Memberships depends on Core only; Giving and Payments are read by name.
@@ -1069,7 +1067,7 @@ if [[ "$CORE_ONLY" -eq 0 ]]; then
   # metadata-format package; the repository's app files are never changed. --all writes every
   # host app deployed here, so each holds exactly its own tabs plus the modules deployed here,
   # and a module left out has its tabs taken out.
-  deployed_modules=(rollups nonprofit forms events portal payments memberships projects addressverification reporting connector migration orgoptimizer sampledata)
+  deployed_modules=(rollups nonprofit forms events payments memberships projects addressverification reporting connector migration orgoptimizer sampledata)
   APP_TABS_DIR="$(mktemp -d)"
   python3 scripts/org/module-app-tabs.py --all "$APP_TABS_DIR" "${deployed_modules[@]}" || exit 1
   deploy_stage "Module tabs in the BarnCRM apps" --metadata-dir "$APP_TABS_DIR" || exit $?

@@ -86,17 +86,16 @@ CAPS = {
     # Scholarships and Outbound Grants: reviews, awards, form intake, portal actions, reminders,
     # the payment rule and the page controller, plus the review and requirement DTOs.
     "nonprofit": 1_375_000,
-    # Forms engine and builder: submit service, server rules, thin controllers, public forms
-    # (guest intake, allowlist, processor, REST), files and save for later, save-for-later caps,
-    # and the guard that lets only a Forms administrator delete a form with submissions.
-    "forms": 88_900,
+    # Forms and Portals. Forms: the engine and builder, submit service, server rules, thin
+    # controllers, public forms (guest intake, allowlist, processor, REST), files and save for
+    # later, save-for-later caps, and the guard that lets only a Forms administrator delete a
+    # form with submissions. Portal Builder: sign-in, sessions, template checks and the
+    # person-scoped portal API (the API is the security boundary, so every check stays in Apex).
+    "forms": 144_100,
     # Event Management: events, tickets, agenda and speakers, registration, seating, badges,
     # surveys, calendar, public pages, paid registration through Payments, proposal scoring,
     # budget, venue and room fills and the speaker checklist.
     "events": 210_800,
-    # Portal Builder: sign-in, sessions, template checks and the person-scoped portal API (the
-    # API is the security boundary, so every check stays in Apex).
-    "portal": 55_200,
     # Payments: checkout, receiver, processing, Health Check, the Payments Setup page,
     # subscriptions for Stripe and PayPal, Update Card, PayPal plan reuse, Named Credentials
     # checks, the receiver's address token, sharing through a group, the privacy preset, and a

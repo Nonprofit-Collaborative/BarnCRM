@@ -712,7 +712,7 @@ What each BarnCRM package does today, grouped by module and category. Every modu
 | Eligibility screening rules | Minor | An Eligibility Rules panel on the program (Programs Admin edits, Staff screen) holds ordered rules: when all conditions on the enrollment's intake fields hold (equal, not equal, one of, not one of, greater or less than, blank), the result is Eligible, Not Eligible or Review, with a reason and optionally a basis; the first matching rule decides, else a default. A preview shows what the rules decide for an open enrollment before anything is saved; Screen sets Eligibility Status (Review is a new choice), Basis, a new Eligibility Reason and the Eligibility Date, for one enrollment or the program's open ones, leaving decisions made by hand alone unless asked. Rules are stored as documented JSON on the program, evaluated by one framework-free JS module for the preview and by Apex when saving. For one of and not one of on a picklist field, the choices are picked from an Available and Chosen list instead of typed with commas; rules are ordered with Move Up and Move Down or by dragging a rule's handle (mouse, touch press and hold, or keyboard). Conditions can also read the person's own Contact fields ("Contact: Birthdate"), through the enrollment's Contact lookup, blank for an Account's enrollment; Where Used finds those rules by the Contact field. |
 | Waitlists and capacity | Minor | A program's Capacity; with Waitlist When Full on (off by default) an enrollment into a full program is Waitlisted and moved to Enrolled, oldest first, when a place frees. Uses the same first-fit waitlist rule as Volunteers, kept in Core. |
 
-### Logic Models (separate package)
+### Logic Models
 
 | Feature | Type | What it does |
 |---|---|---|
@@ -792,6 +792,8 @@ Part of Core, off until an admin turns it on under Settings, General, Features.
 
 ## Portal Builder
 
+Portal Builder and Forms ship together in one package, BarnCRM Forms and Portals; each is turned on and off on its own.
+
 ### Portals
 
 | Feature | Type | What it does |
@@ -857,6 +859,8 @@ Part of Core, off until an admin turns it on under Settings, General, Features.
 | Event Management sample data | Minor | With Event Management installed, sample data adds a conference in progress and a community event for Core's sample people: tracks, sessions, speakers, ticket types, a promo code, registrations with check-ins, sponsors with deliverables and a reviewed speaker application, and a venue with four rooms the sessions are in, two seated dinner tables, a budget of four expenses and two funding lines and survey responses; Remove sample data takes the registrations, the events with everything under them and the sample venue, leaving your own events alone. |
 
 ## Forms
+
+Forms and Portal Builder ship together in one package, BarnCRM Forms and Portals; each is turned on and off on its own.
 
 | Feature | Type | What it does |
 |---|---|---|

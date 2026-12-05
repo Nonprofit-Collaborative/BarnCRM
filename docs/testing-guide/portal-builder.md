@@ -1,8 +1,8 @@
 # Portal Builder
 
-Scripts for the optional BarnCRM Portal Builder module: signing in by emailed code, the second factor, lockout, template pages scoped to the person, and staff ending sessions. Setup detail: [Portal Builder](../admin-guide/portal-builder.md).
+Scripts for the optional BarnCRM Portal Builder module, part of the BarnCRM Forms and Portals package: signing in by emailed code, the second factor, lockout, template pages scoped to the person, and staff ending sessions. Setup detail: [Portal Builder](../admin-guide/portal-builder.md).
 
-Before you start: an org from [Before you test](before-you-test.md), with Core and Portal Builder deployed and sample data loaded, the integration user and External Client App set up as the Admin Guide describes, and **Portal sign-in** turned on in BarnCRM Settings, **Portals**. Calls are made with `curl` against `/services/apexrest/barncrm/portal/v1/`, using an access token from the client credentials flow, or through the WordPress plugin. Use a test inbox you can read.
+Before you start: an org from [Before you test](before-you-test.md), with Core and BarnCRM Forms and Portals deployed and sample data loaded, the integration user and External Client App set up as the Admin Guide describes, and **Portal sign-in** turned on in BarnCRM Settings, **Portals**. Calls are made with `curl` against `/services/apexrest/barncrm/portal/v1/`, using an access token from the client credentials flow, or through the WordPress plugin. Use a test inbox you can read.
 
 ## T-PB-01: Sign In With the Emailed Code
 
@@ -220,3 +220,15 @@ Before you start: an org from [Before you test](before-you-test.md), with Core a
 |---|---|---|
 | 1 | Ask a developer to run the nightly Record Cleanup in the test org with sessions older than 30 days in place (or see the Apex test `PortalSessionCleanupTest`). | Ended sessions, sessions past their expiry and sign-ins left at an expired code, all older than 30 days, are deleted. An Active session within its expiry, and every session of the last 30 days, stays. |
 | 2 | Ask for codes for one person until the per-hour limit is reached (T-PB-01 limits), then run Record Cleanup. Ask once more. | No code is sent: the last hour's sessions still count toward the limit. |
+
+## T-PB-20: One Install Sets Up Forms and Portal Builder
+
+**Purpose:** confirm that installing BarnCRM Forms and Portals runs the setup of both modules.
+**Prerequisites:** admin; an org with Core and BarnCRM Forms and Portals just installed; a second user who holds BarnCRM Admin.
+**Smoke:** no
+
+| Step | Action | Expected result |
+|---|---|---|
+| 1 | Wait a few minutes after the install, then open your user's permission set assignments. | You hold **Forms Admin** and **Portal Builder Admin**. |
+| 2 | Open the second user's permission set assignments. | They hold Portal Builder Admin too. |
+| 3 | Open BarnCRM Settings, **Portals**, and the **Error Log** tab. | **Portal sign-in** is off and no portal exists. The Error Log shows no install error. |
