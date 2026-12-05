@@ -1,0 +1,47 @@
+name: Feature request
+description: Propose a new feature or enhancement for BarnCRM.
+title: '[Feature]: '
+labels: ['enhancement']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not include personal or donor data: this issue is public.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What problem does this solve, and for whom?
+    validations:
+      required: true
+
+  - type: dropdown
+    id: persona
+    attributes:
+      label: Who it helps
+      description: Which persona does this serve?
+      options:
+        - Maria (Operations Manager)
+        - David (Development Director)
+        - Priya (Program Coordinator)
+        - Tom (Executive Director)
+        - Jen (Board Treasurer / Bookkeeper)
+        - Sam (Contributor)
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposed-solution
+    attributes:
+      label: Proposed solution
+      description: What should BarnCRM do?
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: duplicate-check
+    attributes:
+      label: Duplicate check
+      options:
+        - label: I searched the existing issues for this request
+          required: true

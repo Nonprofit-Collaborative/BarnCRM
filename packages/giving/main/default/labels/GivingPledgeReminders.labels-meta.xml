@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+  <labels>
+    <fullName>Giving_PledgeReminders_MergeFileTitle</fullName>
+    <categories>Giving, Pledge Reminders</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Pledge reminders: the letter merge file title {0}</shortDescription>
+    <value>Pledge reminder letters {0}</value>
+  </labels>
+  <labels>
+    <fullName>Giving_JobNotice_PledgeReminders</fullName>
+    <categories>Giving, Job Notifications</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Job notification: name of a pledge reminder run</shortDescription>
+    <value>Pledge reminders</value>
+  </labels>
+  <labels>
+    <fullName>Giving_PledgeReminders_Title</fullName>
+    <categories>Giving, Pledge Reminders</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Pledge reminders page: title</shortDescription>
+    <value>Pledge Reminders</value>
+  </labels>
+  <labels>
+    <fullName>Giving_PledgeReminders_QueueHeading</fullName>
+    <categories>Giving, Pledge Reminders</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Pledge reminders page: heading for what would go next</shortDescription>
+    <value>Due to Go on the Next Run</value>
+  </labels>
+  <labels>
+    <fullName>Giving_PledgeReminders_EmailsDue</fullName>
+    <categories>Giving, Pledge Reminders</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Pledge reminders page: emails due</shortDescription>
+    <value>Emails</value>
+  </labels>
+  <labels>
+    <fullName>Giving_PledgeReminders_LettersDue</fullName>
+    <categories>Giving, Pledge Reminders</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Pledge reminders page: letters due</shortDescription>
+    <value>Letters</value>
+  </labels>
+  <labels>
+    <fullName>Giving_PledgeReminders_WithoutRecipient</fullName>
+    <categories>Giving, Pledge Reminders</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Pledge reminders page: installments with nobody to email</shortDescription>
+    <value>No donor email address</value>
+  </labels>
+  <labels>
+    <fullName>Giving_PledgeReminders_LettersWaiting</fullName>
+    <categories>Giving, Pledge Reminders</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Pledge reminders page: letters waiting for a file</shortDescription>
+    <value>Letters waiting for a file</value>
+  </labels>
+  <labels>
+    <fullName>Giving_PledgeReminders_LettersAwaiting</fullName>
+    <categories>Giving, Pledge Reminders</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Pledge reminders page: letters waiting to be marked sent</shortDescription>
+    <value>Letters waiting to be marked sent</value>
+  </labels>
+  <labels>
+    <fullName>Giving_PledgeReminders_SendNow</fullName>
+    <categories>Giving, Pledge Reminders</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Pledge reminders page: send button</shortDescription>
+    <value>Send Reminders Now</value>
+  </labels>
+  <labels>
+    <fullName>Giving_PledgeReminders_ProduceLetters</fullName>
+    <categories>Giving, Pledge Reminders</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Pledge reminders page: letter file button</shortDescription>
+    <value>Produce Letter File</value>
+  </labels>
+  <labels>
+    <fullName>Giving_PledgeReminders_MarkSent</fullName>
+    <categories>Giving, Pledge Reminders</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Pledge reminders page: mark letters sent button</shortDescription>
+    <value>Mark Letters Sent</value>
+  </labels>
+  <labels>
+    <fullName>Giving_PledgeReminders_Nightly</fullName>
+    <categories>Giving, Pledge Reminders</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Pledge reminders page: nightly run toggle</shortDescription>
+    <value>Run every night</value>
+  </labels>
+  <labels>
+    <fullName>Giving_PledgeReminders_NextRun</fullName>
+    <categories>Giving, Pledge Reminders</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Pledge reminders page: next run</shortDescription>
+    <value>Next nightly run</value>
+  </labels>
+  <labels>
+    <fullName>Giving_PledgeReminders_NotScheduled</fullName>
+    <categories>Giving, Pledge Reminders</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Pledge reminders page: nightly run not scheduled</shortDescription>
+    <value>Not scheduled</value>
+  </labels>
+  <labels>
+    <fullName>Giving_PledgeReminders_NeverRun</fullName>
+    <categories>Giving, Pledge Reminders</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Pledge reminders page: never run</shortDescription>
+    <value>Never run</value>
+  </labels>
+  <labels>
+    <fullName>Giving_PledgeReminders_NewStep</fullName>
+    <categories>Giving, Pledge Reminders</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Pledge reminders page: new step button</shortDescription>
+    <value>New Step</value>
+  </labels>
+  <labels>
+    <fullName>Giving_PledgeReminders_EditStepOf</fullName>
+    <categories>Giving, Pledge Reminders</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Pledge reminders page: edit step title {0}</shortDescription>
+    <value>Edit the step {0}</value>
+  </labels>
+  <labels>
+    <fullName>Giving_PledgeReminders_EditStepHeading</fullName>
+    <categories>Giving, Pledge Reminders</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Pledge reminders page: edit step form heading</shortDescription>
+    <value>Edit Step</value>
+  </labels>
+  <labels>
+    <fullName>Giving_PledgeReminders_TemplatePlaceholder</fullName>
+    <categories>Giving, Pledge Reminders</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Pledge reminders page: template picker placeholder</shortDescription>
+    <value>Choose an email template</value>
+  </labels>
+  <labels>
+    <fullName>Giving_PledgeReminders_SaveStep</fullName>
+    <categories>Giving, Pledge Reminders</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Pledge reminders page: save step</shortDescription>
+    <value>Save Step</value>
+  </labels>
+  <labels>
+    <fullName>Giving_PledgeReminders_LogHeading</fullName>
+    <categories>Giving, Pledge Reminders</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Pledge reminders page: log heading</shortDescription>
+    <value>Recent Reminders</value>
+  </labels>
+  <labels>
+    <fullName>Giving_PledgeReminders_NoLog</fullName>
+    <categories>Giving, Pledge Reminders</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Pledge reminders page: heading of the empty log</shortDescription>
+    <value>No Reminders Yet</value>
+  </labels>
+  <labels>
+    <fullName>Giving_PledgeReminders_NoStepsHeading</fullName>
+    <categories>Giving, Pledge Reminders</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Pledge reminders page: heading when no step exists yet</shortDescription>
+    <value>No Steps Yet</value>
+  </labels>
+  <labels>
+    <fullName>Giving_PledgeReminders_ColumnStep</fullName>
+    <categories>Giving, Pledge Reminders</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Pledge reminders page: column step</shortDescription>
+    <value>Step</value>
+  </labels>
+  <labels>
+    <fullName>Giving_PledgeReminders_ColumnInstallment</fullName>
+    <categories>Giving, Pledge Reminders</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Pledge reminders page: column installment</shortDescription>
+    <value>Scheduled Payment</value>
+  </labels>
+  <labels>
+    <fullName>Giving_PledgeReminders_ColumnSentOn</fullName>
+    <categories>Giving, Pledge Reminders</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Pledge reminders page: column sent on</shortDescription>
+    <value>Sent On</value>
+  </labels>
+  <labels>
+    <fullName>Giving_PledgeReminders_DownloadFile</fullName>
+    <categories>Giving, Pledge Reminders</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Pledge reminders page: download link</shortDescription>
+    <value>Download Letters</value>
+  </labels>
+  <labels>
+    <fullName>Giving_PledgeReminders_DaysBefore</fullName>
+    <categories>Giving, Pledge Reminders</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Pledge reminders page: timing before the due date {0}</shortDescription>
+    <value>{0} days before the due date</value>
+  </labels>
+  <labels>
+    <fullName>Giving_PledgeReminders_OnDueDate</fullName>
+    <categories>Giving, Pledge Reminders</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Pledge reminders page: timing on the due date</shortDescription>
+    <value>On the due date</value>
+  </labels>
+  <labels>
+    <fullName>Giving_PledgeReminders_DaysAfter</fullName>
+    <categories>Giving, Pledge Reminders</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Pledge reminders page: timing after the due date {0}</shortDescription>
+    <value>{0} days after the due date</value>
+  </labels>
+</CustomLabels>

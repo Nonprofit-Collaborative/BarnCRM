@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomTab xmlns="http://soap.sforce.com/2006/04/metadata">
+  <description>
+    Donor segments: named lists of people or organizations chosen by their giving, counted,
+    listed and exported for an email tool.
+  </description>
+  <label>Donor Segments</label>
+  <lwcComponent>donorSegments</lwcComponent>
+  <motif>Custom68: Globe</motif>
+</CustomTab>

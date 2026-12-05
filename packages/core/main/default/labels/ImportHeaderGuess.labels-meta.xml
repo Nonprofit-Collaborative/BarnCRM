@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>Core_Import_GuessBadge</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: badge on a column mapped by a best guess</shortDescription>
+        <value>Best Guess, Check It</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_GuessAccept</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: button that accepts one column's best guess</shortDescription>
+        <value>Accept</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_GuessAcceptColumn</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: accept button's full name; {0} is the column</shortDescription>
+        <value>Accept the best guess for {0}</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_GuessAcceptAll</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: button that accepts every best guess at once</shortDescription>
+        <value>Accept All Guesses</value>
+    </labels>
+</CustomLabels>

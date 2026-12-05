@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>Core_HouseholdMembersPanel_ActionsFor</fullName>
+        <categories>Households</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Member actions menu for a screen reader; {0} is the member name</shortDescription>
+        <value>Actions for {0}</value>
+    </labels>
+    <labels>
+        <fullName>Core_HouseholdMembersPanel_AddMember</fullName>
+        <categories>Households</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Add member button</shortDescription>
+        <value>Add Member</value>
+    </labels>
+    <labels>
+        <fullName>Core_HouseholdMembersPanel_Deceased</fullName>
+        <categories>Households</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Badge for a person who has died</shortDescription>
+        <value>Deceased</value>
+    </labels>
+    <labels>
+        <fullName>Core_HouseholdMembersPanel_EmptyHeading</fullName>
+        <categories>Households</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Heading when the household has no members yet</shortDescription>
+        <value>No Members Yet</value>
+    </labels>
+    <labels>
+        <fullName>Core_HouseholdMembersPanel_MoveMember</fullName>
+        <categories>Households</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Move a person button</shortDescription>
+        <value>Move to Another Household</value>
+    </labels>
+    <labels>
+        <fullName>Core_HouseholdMembersPanel_Primary</fullName>
+        <categories>Households</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Badge for the primary member</shortDescription>
+        <value>Primary</value>
+    </labels>
+    <labels>
+        <fullName>Core_HouseholdMembersPanel_Title</fullName>
+        <categories>Households</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Members panel heading</shortDescription>
+        <value>Members</value>
+    </labels>
+</CustomLabels>

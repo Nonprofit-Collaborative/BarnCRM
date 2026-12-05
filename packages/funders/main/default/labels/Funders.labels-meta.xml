@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>Funders_GrantTab_Money</fullName>
+        <categories>GrantPage</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Grant page tab: award schedule, payments and restricted ledger</shortDescription>
+        <value>Money</value>
+    </labels>
+    <labels>
+        <fullName>Funders_GrantTab_Reporting</fullName>
+        <categories>GrantPage</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Grant page tab: requirements, outcomes and funder report</shortDescription>
+        <value>Reporting</value>
+    </labels>
+    <labels>
+        <fullName>Funders_GrantTab_Writing</fullName>
+        <categories>GrantPage</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Grant page tab: the answer library</shortDescription>
+        <value>Writing</value>
+    </labels>
+    <labels>
+        <fullName>Funders_HealthCheck_PastDeadlineTitleOne</fullName>
+        <categories>HealthCheck</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Health Check: one open application past its deadline</shortDescription>
+        <value>1 Grant Application Is Past Its Deadline</value>
+    </labels>
+    <labels>
+        <fullName>Funders_HealthCheck_PastDeadlineTitle</fullName>
+        <categories>HealthCheck</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Health Check: open applications past deadline; {0} is how many</shortDescription>
+        <value>{0} Grant Applications Are Past Their Deadline</value>
+    </labels>
+    <labels>
+        <fullName>Funders_Pipeline_Title</fullName>
+        <categories>GrantPipeline</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Grant Pipeline tab title</shortDescription>
+        <value>Grant Pipeline</value>
+    </labels>
+    <labels>
+        <fullName>Funders_Pipeline_ScopeEveryone</fullName>
+        <categories>GrantPipeline</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Scope choice: all open grants</shortDescription>
+        <value>Everyone's Grants</value>
+    </labels>
+    <labels>
+        <fullName>Funders_Pipeline_ScopeMine</fullName>
+        <categories>GrantPipeline</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Scope choice: grants the person owns</shortDescription>
+        <value>My Grants</value>
+    </labels>
+    <labels>
+        <fullName>Funders_Pipeline_NewGrant</fullName>
+        <categories>GrantPipeline</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Button: create a grant</shortDescription>
+        <value>New Grant</value>
+    </labels>
+    <labels>
+        <fullName>Funders_Pipeline_TileOpen</fullName>
+        <categories>GrantPipeline</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Total: number of open grants</shortDescription>
+        <value>Open Requests</value>
+    </labels>
+    <labels>
+        <fullName>Funders_Pipeline_TileRequested</fullName>
+        <categories>GrantPipeline</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Total: amount requested on open grants</shortDescription>
+        <value>Amount Requested</value>
+    </labels>
+    <labels>
+        <fullName>Funders_Pipeline_TileAwarded</fullName>
+        <categories>GrantPipeline</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Total: amount awarded this fiscal year</shortDescription>
+        <value>Awarded This Fiscal Year</value>
+    </labels>
+    <labels>
+        <fullName>Funders_Pipeline_AwardedDetail</fullName>
+        <categories>GrantPipeline</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Under the awarded total; {0} is how many grants</shortDescription>
+        <value>{0} grants awarded</value>
+    </labels>
+    <labels>
+        <fullName>Funders_Pipeline_NoFunder</fullName>
+        <categories>GrantPipeline</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Card whose funder cannot be shown</shortDescription>
+        <value>Funder not shown</value>
+    </labels>
+    <labels>
+        <fullName>Funders_Pipeline_Deadlines</fullName>
+        <categories>GrantPipeline</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Upcoming deadlines heading</shortDescription>
+        <value>Upcoming Deadlines</value>
+    </labels>
+    <labels>
+        <fullName>Funders_Pipeline_DaysLeft</fullName>
+        <categories>GrantPipeline</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Deadline still ahead; {0} is days</shortDescription>
+        <value>{0} days left</value>
+    </labels>
+    <labels>
+        <fullName>Funders_Pipeline_DueToday</fullName>
+        <categories>GrantPipeline</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Deadline is today</shortDescription>
+        <value>Due today</value>
+    </labels>
+    <labels>
+        <fullName>Funders_Pipeline_Overdue</fullName>
+        <categories>GrantPipeline</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Deadline has passed; {0} is days</shortDescription>
+        <value>{0} days overdue</value>
+    </labels>
+    <labels>
+        <fullName>Funders_Pipeline_AwardTitle</fullName>
+        <categories>GrantPipeline</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Award dialog title</shortDescription>
+        <value>Record the Award</value>
+    </labels>
+    <labels>
+        <fullName>Funders_Pipeline_AwardAmount</fullName>
+        <categories>GrantPipeline</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Award dialog field</shortDescription>
+        <value>Amount Awarded</value>
+    </labels>
+    <labels>
+        <fullName>Funders_Pipeline_NoGrants</fullName>
+        <categories>GrantPipeline</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Grant Pipeline empty state heading</shortDescription>
+        <value>No Open Grants Yet</value>
+    </labels>
+    <labels>
+        <fullName>Funders_Pipeline_NoDeadlines</fullName>
+        <categories>GrantPipeline</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Upcoming Deadlines empty state heading</shortDescription>
+        <value>Nothing Due Soon</value>
+    </labels>
+    <labels>
+        <fullName>Funders_Shared_Print</fullName>
+        <categories>Funders</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Button: print the Board Dashboard or Grant Calendar</shortDescription>
+        <value>Print</value>
+    </labels>
+    <labels>
+        <fullName>Funders_Program_None</fullName>
+        <categories>GrantProgram</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Choice: no program</shortDescription>
+        <value>No program</value>
+    </labels>
+    <labels>
+        <fullName>Funders_Program_Saved</fullName>
+        <categories>GrantProgram</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Toast after saving the program</shortDescription>
+        <value>Program saved.</value>
+    </labels>
+    <labels>
+        <fullName>Funders_NightlyJobs_RemindersName</fullName>
+        <categories>NightlyJobs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Health Check nightly jobs list: the grant reminder run</shortDescription>
+        <value>Grant Requirement Reminders</value>
+    </labels>
+    <labels>
+        <fullName>Funders_HealthCheck_OverdueTitleOne</fullName>
+        <categories>HealthCheck</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Health Check: one overdue grant requirement</shortDescription>
+        <value>1 Grant Requirement Is Overdue</value>
+    </labels>
+    <labels>
+        <fullName>Funders_HealthCheck_OverdueTitle</fullName>
+        <categories>HealthCheck</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Health Check: overdue grant requirements; {0} is how many</shortDescription>
+        <value>{0} Grant Requirements Are Overdue</value>
+    </labels>
+    <labels>
+        <fullName>Funders_Pipeline_MarkSubmitted</fullName>
+        <categories>GrantPipeline</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Deadline row button: mark a requirement submitted</shortDescription>
+        <value>Mark Submitted</value>
+    </labels>
+    <labels>
+        <fullName>Funders_Pipeline_MarkedSubmitted</fullName>
+        <categories>GrantPipeline</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Toast after marking a requirement submitted</shortDescription>
+        <value>Marked submitted.</value>
+    </labels>
+    <labels>
+        <fullName>Funders_Pipeline_KindApplication</fullName>
+        <categories>GrantPipeline</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Deadline row: an application deadline</shortDescription>
+        <value>Application</value>
+    </labels>
+</CustomLabels>

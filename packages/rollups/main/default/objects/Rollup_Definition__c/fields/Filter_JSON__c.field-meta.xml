@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Filter_JSON__c</fullName>
+    <description>Which source records count, held as a filter document. Empty means all of them.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Which source records this rollup counts, as JSON. Change it in the Rollup Builder, step 4, which writes this for you.</inlineHelpText>
+    <label>Filter</label>
+    <length>32768</length>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <type>LongTextArea</type>
+    <visibleLines>6</visibleLines>
+</CustomField>

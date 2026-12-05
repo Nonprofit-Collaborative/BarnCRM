@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>Core_RecordInspector_Title</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Record Inspector card title.</shortDescription>
+        <value>Record Inspector</value>
+    </labels>
+    <labels>
+        <fullName>Core_RecordInspector_Inspect</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Record Inspector button that reads the record.</shortDescription>
+        <value>Inspect This Record</value>
+    </labels>
+    <labels>
+        <fullName>Core_RecordInspector_Loading</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Record Inspector spinner text.</shortDescription>
+        <value>Reading the record</value>
+    </labels>
+    <labels>
+        <fullName>Core_RecordInspector_Search</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Record Inspector search box label.</shortDescription>
+        <value>Search Fields</value>
+    </labels>
+    <labels>
+        <fullName>Core_RecordInspector_Copy</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Record Inspector button that copies an API name.</shortDescription>
+        <value>Copy</value>
+    </labels>
+    <labels>
+        <fullName>Core_RecordInspector_Copied</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Record Inspector confirmation after copying; {0} is the API name.</shortDescription>
+        <value>Copied {0}</value>
+    </labels>
+    <labels>
+        <fullName>Core_RecordInspector_Count</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Record Inspector count of fields; {0} is the number.</shortDescription>
+        <value>{0} fields</value>
+    </labels>
+    <labels>
+        <fullName>Core_RecordInspector_CountFiltered</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Record Inspector count when searching; {0} shown, {1} in all.</shortDescription>
+        <value>{0} of {1} fields</value>
+    </labels>
+    <labels>
+        <fullName>Core_RecordInspector_Empty</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Record Inspector marker for a field with no value.</shortDescription>
+        <value>Empty</value>
+    </labels>
+    <labels>
+        <fullName>Core_RecordInspector_Shortened</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Record Inspector marker for a value that was cut.</shortDescription>
+        <value>Shortened</value>
+    </labels>
+    <labels>
+        <fullName>Core_RecordInspector_RecordInput</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Record Inspector page box for a record ID or record link.</shortDescription>
+        <value>Record ID or Link</value>
+    </labels>
+    <labels>
+        <fullName>Core_RecordInspector_Go</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Record Inspector page button that reads the pasted record.</shortDescription>
+        <value>Inspect</value>
+    </labels>
+</CustomLabels>

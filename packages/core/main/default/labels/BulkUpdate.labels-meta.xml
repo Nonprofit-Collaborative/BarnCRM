@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>Core_BulkUpdate_Changes</fullName>
+        <categories>BulkUpdate</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Heading over the list of changes.</shortDescription>
+        <value>Changes</value>
+    </labels>
+    <labels>
+        <fullName>Core_BulkUpdate_ChooseField</fullName>
+        <categories>BulkUpdate</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Placeholder: choose a field.</shortDescription>
+        <value>Choose a field</value>
+    </labels>
+    <labels>
+        <fullName>Core_BulkUpdate_ActionClear</fullName>
+        <categories>BulkUpdate</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Change action: empty the field.</shortDescription>
+        <value>Clear</value>
+    </labels>
+    <labels>
+        <fullName>Core_BulkUpdate_Remove</fullName>
+        <categories>BulkUpdate</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Alternative text: remove one change.</shortDescription>
+        <value>Remove This Change</value>
+    </labels>
+    <labels>
+        <fullName>Core_BulkUpdate_AddChange</fullName>
+        <categories>BulkUpdate</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Button: add another change.</shortDescription>
+        <value>Add a Change</value>
+    </labels>
+    <labels>
+        <fullName>Core_BulkUpdate_Preview</fullName>
+        <categories>BulkUpdate</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Button: count the records and show a sample.</shortDescription>
+        <value>Preview</value>
+    </labels>
+    <labels>
+        <fullName>Core_BulkUpdate_Record</fullName>
+        <categories>BulkUpdate</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Sample column: the record.</shortDescription>
+        <value>Record</value>
+    </labels>
+    <labels>
+        <fullName>Core_BulkUpdate_Confirm</fullName>
+        <categories>BulkUpdate</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Label: the person types the number to confirm.</shortDescription>
+        <value>Type the number of records to confirm</value>
+    </labels>
+    <labels>
+        <fullName>Core_BulkUpdate_Failures</fullName>
+        <categories>BulkUpdate</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Heading over the records that failed.</shortDescription>
+        <value>Records That Failed, and Why</value>
+    </labels>
+    <labels>
+        <fullName>Core_BulkUpdate_EveryonesJobs</fullName>
+        <categories>BulkUpdate</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Checkbox, for someone who manages settings, that lists every person's bulk jobs.</shortDescription>
+        <value>Show everyone's jobs</value>
+    </labels>
+    <labels>
+        <fullName>Core_BulkUpdate_UndoButton</fullName>
+        <categories>BulkUpdate</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Button: confirm the undo.</shortDescription>
+        <value>Undo Super Transformer Run</value>
+    </labels>
+    <labels>
+        <fullName>Core_BulkUpdate_UndoUntil</fullName>
+        <categories>BulkUpdate</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Before the undo deadline date.</shortDescription>
+        <value>Can be undone until</value>
+    </labels>
+    <labels>
+        <fullName>Core_BulkUpdate_Close</fullName>
+        <categories>BulkUpdate</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Shared: button that closes a panel or box</shortDescription>
+        <value>Close</value>
+    </labels>
+    <labels>
+        <fullName>Core_BulkUpdate_True</fullName>
+        <categories>BulkUpdate</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Checkbox value: true.</shortDescription>
+        <value>True</value>
+    </labels>
+    <labels>
+        <fullName>Core_BulkUpdate_False</fullName>
+        <categories>BulkUpdate</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Checkbox value: false.</shortDescription>
+        <value>False</value>
+    </labels>
+    <labels>
+        <fullName>Core_BulkUpdate_StepAddFields</fullName>
+        <categories>BulkUpdate</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Step kind in bulk update: add other fields of the record.</shortDescription>
+        <value>Add other fields</value>
+    </labels>
+    <labels>
+        <fullName>Core_BulkUpdate_StepFields</fullName>
+        <categories>BulkUpdate</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Step input: the fields of the same record to add.</shortDescription>
+        <value>Fields to add</value>
+    </labels>
+    <labels>
+        <fullName>Core_BulkUpdate_OpenFind</fullName>
+        <categories>BulkUpdate</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Bulk Update page button that opens Find, where a bulk update starts.</shortDescription>
+        <value>Open Find</value>
+    </labels>
+</CustomLabels>

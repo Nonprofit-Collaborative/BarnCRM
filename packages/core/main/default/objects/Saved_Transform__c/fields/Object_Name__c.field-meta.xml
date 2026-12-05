@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+  <fullName>Object_Name__c</fullName>
+  <description>API name of the object the list changes, or a map's target object (blank for a JSON target), copied from the definition when it is saved.</description>
+  <externalId>false</externalId>
+  <inlineHelpText>The object this list changes or this map fills. Set by the tool that saves it.</inlineHelpText>
+  <label>Object</label>
+  <length>255</length>
+  <required>false</required>
+  <trackTrending>false</trackTrending>
+  <type>Text</type>
+  <unique>false</unique>
+</CustomField>

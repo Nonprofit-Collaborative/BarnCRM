@@ -1,0 +1,113 @@
+<template>
+    <template lwc:if={helpReady}>
+  <lightning-card title={labels.title} icon-name={icons.softCredit}>
+    <lightning-button
+      slot="actions"
+      data-id="add-button"
+      label={labels.add}
+      disabled={addDisabled}
+      onclick={handleShowForm}
+    ></lightning-button>
+
+    <div class="slds-var-p-horizontal_medium">
+      <template lwc:if={hasError}>
+        <div class="slds-var-m-bottom_small">
+          <c-barn-notice variant="error" message={errorMessage} data-id="error-message"></c-barn-notice>
+        </div>
+      </template>
+
+      <template lwc:if={isEmpty}>
+        <c-barn-empty-state
+          size="compact"
+          heading={labels.emptyHeading}
+          message={labels.empty}
+          data-id="empty-state"
+        ></c-barn-empty-state>
+      </template>
+
+      <template lwc:if={hasCredits}>
+        <ul data-id="credit-list" class="slds-has-dividers_bottom-space">
+          <template for:each={credits} for:item="credit">
+            <li key={credit.recordId} class="slds-item">
+              <span class="slds-text-body_regular">{credit.personName}</span>
+              <span class="slds-var-m-horizontal_x-small">{credit.roleText}</span>
+              <lightning-formatted-number
+                value={credit.amount}
+                format-style="currency"
+              ></lightning-formatted-number>
+              <template lwc:if={credit.isAutomatic}>
+                <c-barn-status-badge
+                  class="automatic-badge slds-var-m-left_x-small"
+                  status="info"
+                  label={labels.automaticBadge}
+                ></c-barn-status-badge>
+                <lightning-helptext content={labels.automaticHelp}></lightning-helptext>
+              </template>
+              <template lwc:if={credit.showRemove}>
+                <lightning-button
+                  class="remove-button"
+                  data-credit={credit.recordId}
+                  label={labels.remove}
+                  variant="base"
+                  disabled={busy}
+                  onclick={handleRemove}
+                ></lightning-button>
+              </template>
+            </li>
+          </template>
+        </ul>
+      </template>
+
+      <template lwc:if={showForm}>
+        <div data-id="add-form" class="slds-box slds-var-m-top_small">
+          <lightning-record-picker
+            data-id="person-picker"
+            label={labels.personLabel}
+            object-api-name="Contact"
+            display-info={personDisplayInfo}
+            onchange={handlePersonChange}
+          ></lightning-record-picker>
+          <lightning-combobox
+            data-id="role-input"
+            label={labels.roleLabel}
+            value={draftRole}
+            options={roleOptions}
+            onchange={handleRoleChange}
+          ></lightning-combobox>
+          <template lwc:if={isCustomRole}>
+            <lightning-input
+              data-id="custom-role-input"
+              label={labels.customRoleLabel}
+              value={draftCustomRole}
+              onchange={handleCustomRoleChange}
+            ></lightning-input>
+          </template>
+          <lightning-input
+            data-id="amount-input"
+            type="number"
+            formatter="currency"
+            label={labels.amountLabel}
+            value={draftAmount}
+            onchange={handleAmountChange}
+          ></lightning-input>
+          <div class="slds-var-m-top_small">
+            <lightning-button
+              data-id="save-button"
+              variant="brand"
+              label={labels.save}
+              disabled={saveDisabled}
+              onclick={handleSave}
+            ></lightning-button>
+            <lightning-button
+              data-id="cancel-button"
+              class="slds-var-m-left_x-small"
+              label={labels.cancel}
+              onclick={handleCancel}
+            ></lightning-button>
+          </div>
+        </div>
+      </template>
+    </div>
+  </lightning-card>
+    </template>
+</template>

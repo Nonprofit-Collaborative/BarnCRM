@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>Core_AutomationControl_EightHours</fullName>
+        <categories>Core, Automation</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Eight hours option</shortDescription>
+        <value>8 hours</value>
+    </labels>
+    <labels>
+        <fullName>Core_AutomationControl_ErrorPrefix</fullName>
+        <categories>Core, Automation</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Automation page error icon</shortDescription>
+        <value>Something went wrong</value>
+    </labels>
+    <labels>
+        <fullName>Core_AutomationControl_FourHours</fullName>
+        <categories>Core, Automation</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Four hours option</shortDescription>
+        <value>4 hours</value>
+    </labels>
+    <labels>
+        <fullName>Core_AutomationControl_OneHour</fullName>
+        <categories>Core, Automation</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>One hour option</shortDescription>
+        <value>1 hour</value>
+    </labels>
+    <labels>
+        <fullName>Core_AutomationControl_PauseButton</fullName>
+        <categories>Core, Automation</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Pause button</shortDescription>
+        <value>Pause All Automation</value>
+    </labels>
+    <labels>
+        <fullName>Core_AutomationControl_PauseLength</fullName>
+        <categories>Core, Automation</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Pause length field label</shortDescription>
+        <value>How long</value>
+    </labels>
+    <labels>
+        <fullName>Core_AutomationControl_PausedBanner</fullName>
+        <categories>Core, Automation</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Paused banner</shortDescription>
+        <value>Automation is paused until</value>
+    </labels>
+    <labels>
+        <fullName>Core_AutomationControl_PausedPrefix</fullName>
+        <categories>Core, Automation</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Automation paused icon</shortDescription>
+        <value>Paused</value>
+    </labels>
+    <labels>
+        <fullName>Core_AutomationControl_ResumeButton</fullName>
+        <categories>Core, Automation</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Resume button</shortDescription>
+        <value>Resume Automation</value>
+    </labels>
+    <labels>
+        <fullName>Core_AutomationControl_RunsOn</fullName>
+        <categories>Core, Automation</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Automation object column</shortDescription>
+        <value>Runs on</value>
+    </labels>
+    <labels>
+        <fullName>Core_AutomationControl_Title</fullName>
+        <categories>Core, Automation</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Automation page: title of the first card, the pause and catch-up controls</shortDescription>
+        <value>Pause and Catch Up</value>
+    </labels>
+    <labels>
+        <fullName>Core_AutomationControl_TwentyFourHours</fullName>
+        <categories>Core, Automation</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Twenty four hours option</shortDescription>
+        <value>24 hours</value>
+    </labels>
+    <labels>
+        <fullName>Core_AutomationControl_TwoHours</fullName>
+        <categories>Core, Automation</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Two hours option</shortDescription>
+        <value>2 hours</value>
+    </labels>
+    <labels>
+        <fullName>Core_AutomationControl_PausedBy</fullName>
+        <categories>Core, Automation</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Automation page: who paused; {0} is the name.</shortDescription>
+        <value>Paused by {0}.</value>
+    </labels>
+    <labels>
+        <fullName>Core_AutomationControl_PeopleTitle</fullName>
+        <categories>Core, Automation</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Automation page: section for the Automation Control rows</shortDescription>
+        <value>Pause or Bypass for Some People</value>
+    </labels>
+    <labels>
+        <fullName>Core_AutomationControl_FlowsTitle</fullName>
+        <categories>Core, Automation</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Automation page: section for an org's own flows</shortDescription>
+        <value>Your Own Flows</value>
+    </labels>
+    <labels>
+        <fullName>Core_AutomationControl_CatchUpButton</fullName>
+        <categories>Core, Automation</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Automation page: Catch Up Now button</shortDescription>
+        <value>Catch Up Now</value>
+    </labels>
+    <labels>
+        <fullName>Core_AutomationControl_WholeOrganization</fullName>
+        <categories>Core, Automation</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Automation page: the org default row</shortDescription>
+        <value>Whole Organization</value>
+    </labels>
+    <labels>
+        <fullName>Core_AutomationControl_KindUser</fullName>
+        <categories>Core, Automation</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Automation page: a row or choice for one user</shortDescription>
+        <value>User</value>
+    </labels>
+    <labels>
+        <fullName>Core_AutomationControl_AddFor</fullName>
+        <categories>Core, Automation</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Automation page: add a profile or user row</shortDescription>
+        <value>Add a Profile or User</value>
+    </labels>
+</CustomLabels>

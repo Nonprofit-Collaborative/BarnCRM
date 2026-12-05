@@ -1,0 +1,571 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>LogicModels_Builder_Title</fullName>
+        <categories>LogicModels</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Logic Model Builder panel title</shortDescription>
+        <value>Logic Model Builder</value>
+    </labels>
+    <labels>
+        <fullName>LogicModels_Builder_For</fullName>
+        <categories>LogicModels</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Label before whose model this is</shortDescription>
+        <value>For</value>
+    </labels>
+    <labels>
+        <fullName>LogicModels_Builder_WholeOrganization</fullName>
+        <categories>LogicModels</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Scope choice: the organization's own model</shortDescription>
+        <value>The whole organization</value>
+    </labels>
+    <labels>
+        <fullName>LogicModels_Builder_ProgramMissing</fullName>
+        <categories>LogicModels</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Scope shown when the named program is gone</shortDescription>
+        <value>A program that can no longer be found</value>
+    </labels>
+    <labels>
+        <fullName>LogicModels_Builder_AddTo</fullName>
+        <categories>LogicModels</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Add button under a column; {0} is the column name</shortDescription>
+        <value>Add to {0}</value>
+    </labels>
+    <labels>
+        <fullName>LogicModels_Builder_LookAt</fullName>
+        <categories>LogicModels</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Heading of the findings list</shortDescription>
+        <value>Things to Look At</value>
+    </labels>
+    <labels>
+        <fullName>LogicModels_Builder_Outcomes</fullName>
+        <categories>LogicModels</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>All outcome columns together</shortDescription>
+        <value>Outcomes</value>
+    </labels>
+    <labels>
+        <fullName>LogicModels_Builder_Deleted</fullName>
+        <categories>LogicModels</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Announced after a delete</shortDescription>
+        <value>Deleted.</value>
+    </labels>
+    <labels>
+        <fullName>LogicModels_Builder_BackToModel</fullName>
+        <categories>LogicModels</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Link from a part's details back to the columns</shortDescription>
+        <value>Back to the Model</value>
+    </labels>
+    <labels>
+        <fullName>LogicModels_Stage_Input</fullName>
+        <categories>LogicModels</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Column name</shortDescription>
+        <value>Inputs</value>
+    </labels>
+    <labels>
+        <fullName>LogicModels_Stage_Activity</fullName>
+        <categories>LogicModels</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Column name</shortDescription>
+        <value>Activities</value>
+    </labels>
+    <labels>
+        <fullName>LogicModels_Stage_Output</fullName>
+        <categories>LogicModels</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Column name</shortDescription>
+        <value>Outputs</value>
+    </labels>
+    <labels>
+        <fullName>LogicModels_Stage_OutcomeShort</fullName>
+        <categories>LogicModels</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Column name</shortDescription>
+        <value>Short Term Outcomes</value>
+    </labels>
+    <labels>
+        <fullName>LogicModels_Stage_OutcomeIntermediate</fullName>
+        <categories>LogicModels</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Column name</shortDescription>
+        <value>Intermediate Term Outcomes</value>
+    </labels>
+    <labels>
+        <fullName>LogicModels_Stage_OutcomeLong</fullName>
+        <categories>LogicModels</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Column name</shortDescription>
+        <value>Long Term Outcomes</value>
+    </labels>
+    <labels>
+        <fullName>LogicModels_Stage_Impact</fullName>
+        <categories>LogicModels</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Column name</shortDescription>
+        <value>Impact</value>
+    </labels>
+    <labels>
+        <fullName>LogicModels_Part_Title</fullName>
+        <categories>LogicModels</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Before the selected part's column name</shortDescription>
+        <value>Selected Part</value>
+    </labels>
+    <labels>
+        <fullName>LogicModels_Part_LeadsTo</fullName>
+        <categories>LogicModels</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Heading: arrows out of the part</shortDescription>
+        <value>Leads To</value>
+    </labels>
+    <labels>
+        <fullName>LogicModels_Part_ComesFrom</fullName>
+        <categories>LogicModels</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Heading: arrows into the part</shortDescription>
+        <value>Comes From</value>
+    </labels>
+    <labels>
+        <fullName>LogicModels_Part_AddArrow</fullName>
+        <categories>LogicModels</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Button that adds an arrow</shortDescription>
+        <value>Add Arrow</value>
+    </labels>
+    <labels>
+        <fullName>LogicModels_Part_ArrowTarget</fullName>
+        <categories>LogicModels</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Picker of the part an arrow leads to</shortDescription>
+        <value>Part It Leads To</value>
+    </labels>
+    <labels>
+        <fullName>LogicModels_Part_Assumption</fullName>
+        <categories>LogicModels</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Assumption field</shortDescription>
+        <value>Assumption</value>
+    </labels>
+    <labels>
+        <fullName>LogicModels_Part_NoArrows</fullName>
+        <categories>LogicModels</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>No arrows in a list</shortDescription>
+        <value>No arrows.</value>
+    </labels>
+    <labels>
+        <fullName>LogicModels_Indicator_Title</fullName>
+        <categories>LogicModels</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Heading of the indicators</shortDescription>
+        <value>Indicators</value>
+    </labels>
+    <labels>
+        <fullName>LogicModels_Indicator_Add</fullName>
+        <categories>LogicModels</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Button that adds an indicator</shortDescription>
+        <value>Add Indicator</value>
+    </labels>
+    <labels>
+        <fullName>LogicModels_Indicator_Name</fullName>
+        <categories>LogicModels</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Indicator name field</shortDescription>
+        <value>Indicator Name</value>
+    </labels>
+    <labels>
+        <fullName>LogicModels_Indicator_Unit</fullName>
+        <categories>LogicModels</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Unit field</shortDescription>
+        <value>Unit</value>
+    </labels>
+    <labels>
+        <fullName>LogicModels_Indicator_BetterWhen</fullName>
+        <categories>LogicModels</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Which way is better</shortDescription>
+        <value>Better When</value>
+    </labels>
+    <labels>
+        <fullName>LogicModels_Indicator_Higher</fullName>
+        <categories>LogicModels</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Better when higher</shortDescription>
+        <value>Higher</value>
+    </labels>
+    <labels>
+        <fullName>LogicModels_Indicator_Lower</fullName>
+        <categories>LogicModels</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Better when lower</shortDescription>
+        <value>Lower</value>
+    </labels>
+    <labels>
+        <fullName>LogicModels_Indicator_Baseline</fullName>
+        <categories>LogicModels</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Baseline value field</shortDescription>
+        <value>Baseline</value>
+    </labels>
+    <labels>
+        <fullName>LogicModels_Indicator_BaselineDate</fullName>
+        <categories>LogicModels</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Baseline date field</shortDescription>
+        <value>Baseline Date</value>
+    </labels>
+    <labels>
+        <fullName>LogicModels_Indicator_UnitIs</fullName>
+        <categories>LogicModels</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Indicator line; {0} is the unit</shortDescription>
+        <value>Unit: {0}.</value>
+    </labels>
+    <labels>
+        <fullName>LogicModels_Indicator_BaselineIs</fullName>
+        <categories>LogicModels</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Indicator line; {0} is the baseline</shortDescription>
+        <value>Baseline: {0}.</value>
+    </labels>
+    <labels>
+        <fullName>LogicModels_Period_Add</fullName>
+        <categories>LogicModels</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Button that adds a period</shortDescription>
+        <value>Add Period</value>
+    </labels>
+    <labels>
+        <fullName>LogicModels_Period_Target</fullName>
+        <categories>LogicModels</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Target value</shortDescription>
+        <value>Target</value>
+    </labels>
+    <labels>
+        <fullName>LogicModels_Period_Notes</fullName>
+        <categories>LogicModels</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Notes on a result</shortDescription>
+        <value>Notes</value>
+    </labels>
+    <labels>
+        <fullName>LogicModels_Period_Progress</fullName>
+        <categories>LogicModels</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Progress column</shortDescription>
+        <value>Progress</value>
+    </labels>
+    <labels>
+        <fullName>LogicModels_Period_Met</fullName>
+        <categories>LogicModels</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Result reached the target</shortDescription>
+        <value>Met</value>
+    </labels>
+    <labels>
+        <fullName>LogicModels_Period_Percent</fullName>
+        <categories>LogicModels</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Progress toward the target; {0} is a whole number</shortDescription>
+        <value>{0}%</value>
+    </labels>
+    <labels>
+        <fullName>LogicModels_NightlyJobs_ResultsName</fullName>
+        <categories>LogicModels</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Nightly jobs: the indicator results run and when it runs</shortDescription>
+        <value>Indicator Results</value>
+    </labels>
+    <labels>
+        <fullName>LogicModels_Source_Title</fullName>
+        <categories>LogicModels</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Source button and form title</shortDescription>
+        <value>Source</value>
+    </labels>
+    <labels>
+        <fullName>LogicModels_Source_Manual</fullName>
+        <categories>LogicModels</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Source: typed in</shortDescription>
+        <value>Typed In</value>
+    </labels>
+    <labels>
+        <fullName>LogicModels_Source_Import</fullName>
+        <categories>LogicModels</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Source: imported</shortDescription>
+        <value>Imported</value>
+    </labels>
+    <labels>
+        <fullName>LogicModels_Source_Computed</fullName>
+        <categories>LogicModels</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Source: computed</shortDescription>
+        <value>Computed</value>
+    </labels>
+    <labels>
+        <fullName>LogicModels_Source_ResultsAre</fullName>
+        <categories>LogicModels</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Indicator results source line; {0} is the source name</shortDescription>
+        <value>Results: {0}.</value>
+    </labels>
+    <labels>
+        <fullName>LogicModels_Source_SomeQuery</fullName>
+        <categories>LogicModels</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>A saved query the user cannot open</shortDescription>
+        <value>a saved query</value>
+    </labels>
+    <labels>
+        <fullName>LogicModels_Source_Query</fullName>
+        <categories>LogicModels</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Saved query picker</shortDescription>
+        <value>Saved Query</value>
+    </labels>
+    <labels>
+        <fullName>LogicModels_Source_DateFieldLabel</fullName>
+        <categories>LogicModels</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Date field picker</shortDescription>
+        <value>Date Field</value>
+    </labels>
+    <labels>
+        <fullName>LogicModels_Source_Function</fullName>
+        <categories>LogicModels</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>What to work out picker</shortDescription>
+        <value>Work Out</value>
+    </labels>
+    <labels>
+        <fullName>LogicModels_Source_Count</fullName>
+        <categories>LogicModels</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Count records</shortDescription>
+        <value>Count</value>
+    </labels>
+    <labels>
+        <fullName>LogicModels_Source_Sum</fullName>
+        <categories>LogicModels</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Sum a field</shortDescription>
+        <value>Sum</value>
+    </labels>
+    <labels>
+        <fullName>LogicModels_Source_Unique</fullName>
+        <categories>LogicModels</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Count unique values</shortDescription>
+        <value>Count Unique</value>
+    </labels>
+    <labels>
+        <fullName>LogicModels_Source_Refresh</fullName>
+        <categories>LogicModels</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Refresh results button</shortDescription>
+        <value>Refresh Results</value>
+    </labels>
+    <labels>
+        <fullName>LogicModels_Source_CountOf</fullName>
+        <categories>LogicModels</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Count summary</shortDescription>
+        <value>count of records</value>
+    </labels>
+    <labels>
+        <fullName>LogicModels_Source_SumOf</fullName>
+        <categories>LogicModels</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Sum summary; {0} is the field label</shortDescription>
+        <value>sum of {0}</value>
+    </labels>
+    <labels>
+        <fullName>LogicModels_Source_UniqueOf</fullName>
+        <categories>LogicModels</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Count unique summary; {0} is the field label</shortDescription>
+        <value>count of unique {0}</value>
+    </labels>
+    <labels>
+        <fullName>LogicModels_Results_Download</fullName>
+        <categories>LogicModels</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Download results sheet button</shortDescription>
+        <value>Download Results Sheet</value>
+    </labels>
+    <labels>
+        <fullName>LogicModels_Report_Title</fullName>
+        <categories>LogicModels</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Report panel title</shortDescription>
+        <value>Logic Model Report</value>
+    </labels>
+    <labels>
+        <fullName>LogicModels_Report_Periods</fullName>
+        <categories>LogicModels</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Period chooser label</shortDescription>
+        <value>Periods to Compare</value>
+    </labels>
+    <labels>
+        <fullName>LogicModels_Report_Printable</fullName>
+        <categories>LogicModels</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Download printable page</shortDescription>
+        <value>Download Printable Report</value>
+    </labels>
+    <labels>
+        <fullName>LogicModels_Report_Part</fullName>
+        <categories>LogicModels</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Part column heading</shortDescription>
+        <value>Part</value>
+    </labels>
+    <labels>
+        <fullName>LogicModels_Report_Indicator</fullName>
+        <categories>LogicModels</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Indicator column heading</shortDescription>
+        <value>Indicator</value>
+    </labels>
+    <labels>
+        <fullName>LogicModels_Report_Meta</fullName>
+        <categories>LogicModels</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Report line; {0} model, {1} whose, {2} date</shortDescription>
+        <value>{0}. For: {1}. Prepared {2}.</value>
+    </labels>
+    <labels>
+        <fullName>LogicModels_Periods_Title</fullName>
+        <categories>LogicModels</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Heading of the model's shared periods</shortDescription>
+        <value>Reporting Periods</value>
+    </labels>
+    <labels>
+        <fullName>LogicModels_Periods_AddToEvery</fullName>
+        <categories>LogicModels</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Button: put a model period on every indicator</shortDescription>
+        <value>Add Period to Every Indicator</value>
+    </labels>
+    <labels>
+        <fullName>LogicModels_Periods_UseModel</fullName>
+        <categories>LogicModels</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Button: give an indicator every model period</shortDescription>
+        <value>Use the Model's Periods</value>
+    </labels>
+    <labels>
+        <fullName>LogicModels_Starter_PeopleServed</fullName>
+        <categories>LogicModels</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Computed indicator starter option</shortDescription>
+        <value>People Served by a Service</value>
+    </labels>
+    <labels>
+        <fullName>LogicModels_Starter_ServicesDelivered</fullName>
+        <categories>LogicModels</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Computed indicator starter option</shortDescription>
+        <value>Services Delivered</value>
+    </labels>
+    <labels>
+        <fullName>LogicModels_Starter_VolunteerHours</fullName>
+        <categories>LogicModels</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Computed indicator starter option</shortDescription>
+        <value>Approved Volunteer Hours</value>
+    </labels>
+    <labels>
+        <fullName>LogicModels_Starter_GrantsAwarded</fullName>
+        <categories>LogicModels</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Computed indicator starter option</shortDescription>
+        <value>Grants Awarded</value>
+    </labels>
+</CustomLabels>

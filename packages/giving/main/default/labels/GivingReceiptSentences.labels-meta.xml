@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+  <labels>
+    <fullName>Giving_Receipt_InKindLineAmount</fullName>
+    <categories>Giving, Receipts</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Statement: in-kind line amount</shortDescription>
+    <value>Not valued</value>
+  </labels>
+</CustomLabels>

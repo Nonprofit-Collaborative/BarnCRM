@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>Core_CmdtManager_RelationshipTypes</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Custom metadata page: heading for the relationship types list</shortDescription>
+        <value>Relationship types</value>
+    </labels>
+    <labels>
+        <fullName>Core_CmdtManager_AddButton</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Custom metadata page: button that opens the form for a new row</shortDescription>
+        <value>Add</value>
+    </labels>
+    <labels>
+        <fullName>Core_CmdtManager_EditAction</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Custom metadata page: row action that opens the row in the form</shortDescription>
+        <value>Edit</value>
+    </labels>
+    <labels>
+        <fullName>Core_CmdtManager_ArchiveAction</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Custom metadata page: row action that stops a row being used</shortDescription>
+        <value>Archive</value>
+    </labels>
+    <labels>
+        <fullName>Core_CmdtManager_RestoreAction</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Custom metadata page: row action that brings an archived row back</shortDescription>
+        <value>Restore</value>
+    </labels>
+    <labels>
+        <fullName>Core_CmdtManager_CancelButton</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Shared: button that closes a form or box without saving</shortDescription>
+        <value>Cancel</value>
+    </labels>
+    <labels>
+        <fullName>Core_CmdtManager_NameField</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Custom metadata page: the row's name, column and form box</shortDescription>
+        <value>Name</value>
+    </labels>
+    <labels>
+        <fullName>Core_CmdtManager_StatusInUse</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Custom metadata page: the row is used</shortDescription>
+        <value>In use</value>
+    </labels>
+    <labels>
+        <fullName>Core_CmdtManager_StatusArchived</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Custom metadata page: the row is archived and not used</shortDescription>
+        <value>Archived</value>
+    </labels>
+    <labels>
+        <fullName>Core_CmdtManager_OwnHeading</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Custom metadata page: heading above the organization's own rows</shortDescription>
+        <value>Added by Your Organization</value>
+    </labels>
+    <labels>
+        <fullName>Core_CmdtManager_ShippedHeading</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Custom metadata page: heading above the read-only shipped rows</shortDescription>
+        <value>Shipped with BarnCRM</value>
+    </labels>
+    <labels>
+        <fullName>Core_CmdtManager_NewTitle</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Custom metadata page: heading of the form for a new row</shortDescription>
+        <value>New Row</value>
+    </labels>
+    <labels>
+        <fullName>Core_CmdtManager_EditTitle</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Custom metadata page: heading of a row's form; {0} is the row</shortDescription>
+        <value>Edit {0}</value>
+    </labels>
+    <labels>
+        <fullName>Core_CmdtManager_MatchSources</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Custom metadata page: heading of the match sources list</shortDescription>
+        <value>Match sources</value>
+    </labels>
+</CustomLabels>

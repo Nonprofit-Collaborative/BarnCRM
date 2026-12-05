@@ -1,0 +1,1784 @@
+# Global and @NamespaceAccessible Apex signatures (scripts/ci/check-api-surface.py).
+# Never remove or change a line: deprecate for one release instead. Add with --update.
+addressverification/AddressVerificationHandler.cls | public AddressVerificationHandler()
+addressverification/AddressVerificationHandler.cls | public class AddressVerificationHandler
+addressverification/AddressVerificationHealthCheckExtension.cls | public AddressVerificationHealthCheckExtension()
+addressverification/AddressVerificationHealthCheckExtension.cls | public class AddressVerificationHealthCheckExtension
+addressverification/AddressVerificationNightlyJobProvider.cls | public AddressVerificationNightlyJobProvider()
+addressverification/AddressVerificationNightlyJobProvider.cls | public class AddressVerificationNightlyJobProvider
+addressverification/AddressVerificationPostInstall.cls | public AddressVerificationPostInstall()
+addressverification/AddressVerificationPostInstall.cls | public class AddressVerificationPostInstall
+connector/ConnectorApplyMapAction.cls | global Id recordId
+connector/ConnectorApplyMapAction.cls | global Id sourceRecordId
+connector/ConnectorApplyMapAction.cls | global Id targetRecordId
+connector/ConnectorApplyMapAction.cls | global String action
+connector/ConnectorApplyMapAction.cls | global String dataJson
+connector/ConnectorApplyMapAction.cls | global String mapName
+connector/ConnectorApplyMapAction.cls | global String message
+connector/ConnectorApplyMapAction.cls | global class ConnectorApplyMapAction
+connector/ConnectorApplyMapAction.cls | global class Request
+connector/ConnectorApplyMapAction.cls | global class Result
+connector/ConnectorApplyMapAction.cls | global static List<Result> apply(List<Request>)
+connector/ConnectorBackupDestination.cls | public ConnectorBackupDestination()
+connector/ConnectorBackupDestination.cls | public class ConnectorBackupDestination
+connector/ConnectorErasureExtension.cls | public ConnectorErasureExtension()
+connector/ConnectorErasureExtension.cls | public class ConnectorErasureExtension
+connector/ConnectorHealthCheckExtension.cls | public ConnectorHealthCheckExtension()
+connector/ConnectorHealthCheckExtension.cls | public class ConnectorHealthCheckExtension
+connector/ConnectorNightlyJobProvider.cls | public ConnectorNightlyJobProvider()
+connector/ConnectorNightlyJobProvider.cls | public class ConnectorNightlyJobProvider
+connector/ConnectorPostInstall.cls | public ConnectorPostInstall()
+connector/ConnectorPostInstall.cls | public class ConnectorPostInstall
+connector/ConnectorRecipeGuard.cls | public ConnectorRecipeGuard()
+connector/ConnectorRecipeGuard.cls | public class ConnectorRecipeGuard
+connector/ConnectorRunRecipeAction.cls | global Boolean queued
+connector/ConnectorRunRecipeAction.cls | global Id recordId
+connector/ConnectorRunRecipeAction.cls | global Id runId
+connector/ConnectorRunRecipeAction.cls | global List<Id> recordIds
+connector/ConnectorRunRecipeAction.cls | global String dataJson
+connector/ConnectorRunRecipeAction.cls | global String message
+connector/ConnectorRunRecipeAction.cls | global String recipeName
+connector/ConnectorRunRecipeAction.cls | global class ConnectorRunRecipeAction
+connector/ConnectorRunRecipeAction.cls | global class Request
+connector/ConnectorRunRecipeAction.cls | global class Result
+connector/ConnectorRunRecipeAction.cls | global static List<Result> run(List<Request>)
+connector/ConnectorWebhookRest.cls | global class ConnectorWebhookRest
+connector/ConnectorWebhookRest.cls | global static void receive()
+connector/ConnectorWhereUsedExtension.cls | public ConnectorWhereUsedExtension()
+connector/ConnectorWhereUsedExtension.cls | public class ConnectorWhereUsedExtension
+contactpoints/ContactPointAccountHandler.cls | public ContactPointAccountHandler()
+contactpoints/ContactPointAccountHandler.cls | public class ContactPointAccountHandler
+contactpoints/ContactPointAddressHandler.cls | public ContactPointAddressHandler()
+contactpoints/ContactPointAddressHandler.cls | public class ContactPointAddressHandler
+contactpoints/ContactPointErasureExtension.cls | public ContactPointErasureExtension()
+contactpoints/ContactPointErasureExtension.cls | public class ContactPointErasureExtension
+contactpoints/ContactPointMembershipHandler.cls | public ContactPointMembershipHandler()
+contactpoints/ContactPointMembershipHandler.cls | public class ContactPointMembershipHandler
+contactpoints/ContactPointPersonHandler.cls | public ContactPointPersonHandler()
+contactpoints/ContactPointPersonHandler.cls | public class ContactPointPersonHandler
+contactpoints/ContactPointsPostInstall.cls | public ContactPointsPostInstall()
+contactpoints/ContactPointsPostInstall.cls | public class ContactPointsPostInstall
+core/AccessService.cls | public class AccessService
+core/AccessService.cls | public static List<String> addOnNames()
+core/AccessService.cls | public static final List<String> ADD_ON_PERMISSION_SETS
+core/AccessService.cls | public static final List<String> ROLE_DEVELOPER_NAMES
+core/AccountKinds.cls | public class AccountKinds
+core/AccountKinds.cls | public static Boolean isOrganization(Id)
+core/AccountKinds.cls | public static Boolean isOrganizationRecordTypeName(String)
+core/AccountKinds.cls | public static Boolean organizationRecordTypeUsable()
+core/AccountKinds.cls | public static Boolean usableOverride
+core/AccountKinds.cls | public static Id organizationRecordTypeId()
+core/AccountKinds.cls | public static String organizationRecordTypeLabel()
+core/AccountKinds.cls | public static String organizationRecordTypeName()
+core/AccountKinds.cls | public static final String NO_RECORD_TYPE
+core/AddressDeleteHandler.cls | public class AddressDeleteHandler
+core/AddressDeleteHandler.cls | public static final String KEEP
+core/AddressMatchKeyHandler.cls | public class AddressMatchKeyHandler
+core/AddressMatchKeyHandler.cls | public class FilledCheck
+core/AddressService.cls | public class AddressService
+core/AddressService.cls | public static final String STATUS_UNDELIVERABLE
+core/ArchiveViewerService.cls | public class ArchiveViewerService
+core/ArchiveViewerService.cls | public static Boolean allowed()
+core/AsyncStarter.cls | public class AsyncStarter
+core/AsyncStarter.cls | public class BusyException
+core/AsyncStarter.cls | public static Id batch(Database.Batchable<SObject>,Integer,String)
+core/AsyncStarter.cls | public static Id queue(Queueable,Integer,String)
+core/AsyncStarter.cls | public static Id queue(Queueable,String)
+core/AutomationControl.cls | public class AutomationControl
+core/AutomationControl.cls | public static Boolean canManage()
+core/AutomationControl.cls | public static Boolean isBypassed(String)
+core/AutomationControl.cls | public static Boolean isEnabled(String)
+core/AutomationControl.cls | public static Boolean isOffForRunningUser()
+core/AutomationControl.cls | public static Boolean isPauseWithoutResume()
+core/AutomationControl.cls | public static Boolean isPaused()
+core/AutomationControl.cls | public static Datetime pauseAll(Integer)
+core/AutomationControl.cls | public static Datetime pausedUntil()
+core/AutomationControl.cls | public static Integer ensureDefaults()
+core/AutomationControl.cls | public static Integer ensureDefaultsDuringInstall(String)
+core/AutomationControl.cls | public static List<String> missingDefaultNames()
+core/AutomationControl.cls | public static final Integer LONGEST_PAUSE_HOURS
+core/AutomationControl.cls | public static final String PAUSE_SETTING_NAME
+core/AutomationControl.cls | public static void bypass(String)
+core/AutomationControl.cls | public static void clearAllBypasses()
+core/AutomationControl.cls | public static void clearBypass(String)
+core/AutomationControl.cls | public static void clearCache()
+core/AutomationControl.cls | public static void ensureSwitch(String,String,String,String)
+core/AutomationControl.cls | public static void setEnabled(String,Boolean)
+core/AutomationRegistrySelector.cls | public class AutomationRegistrySelector
+core/AutomationRegistrySelector.cls | public static List<Automation_Registry__mdt> registryOverride
+core/AutomationRegistrySelector.cls | public static List<Automation_Registry__mdt> selectForFramework()
+core/AutomationResumeJob.cls | public class AutomationResumeJob
+core/AutomationResumeJob.cls | public static Id scheduleAt(Datetime)
+core/BackupSetService.cls | public class BackupSetService
+core/BackupSetService.cls | public static Boolean isBackupSet(String)
+core/BarnCRMPermissions.cls | public class BarnCRMPermissions
+core/BarnCRMPermissions.cls | public static Boolean canManageSettings()
+core/BarnCRMShippedPermissionSets.cls | public class BarnCRMShippedPermissionSets
+core/BarnCRMShippedPermissionSets.cls | public static final Set<String> NAMES
+core/BarnHelp.cls | public class BarnHelp
+core/BarnHelp.cls | public static String text(String,String)
+core/BarnHelp.cls | public static String text(String,String,List<Object>)
+core/BarnInstallCheck.cls | global class BarnInstallCheck
+core/BarnInstallCheck.cls | global static List<String> finishSetup(String)
+core/BarnInstallCheck.cls | global static Map<String,Object> runHealthCheck()
+core/BarnInstallCheck.cls | global static void loadSampleData()
+core/BrandService.cls | public Id brandId
+core/BrandService.cls | public Id legalEntityId
+core/BrandService.cls | public List<String> addressLines
+core/BrandService.cls | public String brandName
+core/BrandService.cls | public String brandReceiptPrefix
+core/BrandService.cls | public String entityReceiptPrefix
+core/BrandService.cls | public String legalName
+core/BrandService.cls | public String logoDocumentId
+core/BrandService.cls | public String phone
+core/BrandService.cls | public String primaryColor
+core/BrandService.cls | public String secondaryColor
+core/BrandService.cls | public String senderEmail
+core/BrandService.cls | public String signature
+core/BrandService.cls | public String taxId
+core/BrandService.cls | public String website
+core/BrandService.cls | public class BrandService
+core/BrandService.cls | public class Profile
+core/BrandService.cls | public static Boolean isEnabled()
+core/BrandService.cls | public static Map<Id,Id> senderIdsFor(Set<Id>)
+core/BrandService.cls | public static Map<Id,Profile> profilesFor(Set<Id>)
+core/BrandService.cls | public static Profile profileFor(Id)
+core/BrandService.cls | public static String logoPath(String)
+core/BrandService.cls | public static void applyDefaults(List<SObject>,String)
+core/BrandShareJob.cls | public class BrandShareJob
+core/BrandShareJob.cls | public class VisibilityCheck
+core/BulkDeleteController.cls | public class BulkDeleteController
+core/BulkDeleteController.cls | public static Boolean hasPermission()
+core/BulkUpdateFields.cls | public class BulkUpdateException
+core/BulkUpdateFields.cls | public class BulkUpdateFields
+core/BulkUpdateFields.cls | public static Object fromText(Schema.DescribeFieldResult,String)
+core/BulkUpdateFields.cls | public static String toText(Schema.DescribeFieldResult,Object)
+core/CheckAutomationAction.cls | global Boolean run
+core/CheckAutomationAction.cls | global String automationName
+core/CheckAutomationAction.cls | global String reason
+core/CheckAutomationAction.cls | global class CheckAutomationAction
+core/CheckAutomationAction.cls | global class Request
+core/CheckAutomationAction.cls | global class Result
+core/CheckAutomationAction.cls | global static List<Result> check(List<Request>)
+core/CoexistenceService.cls | public class CoexistenceException
+core/CoexistenceService.cls | public class CoexistenceService
+core/CoexistenceService.cls | public static Boolean membershipModeChosen()
+core/CoexistenceService.cls | public static Integer countPeopleLinkedWithoutMembershipRecords()
+core/CoexistenceService.cls | public static Integer countPeopleStoredAsAccounts(Integer)
+core/CoexistenceService.cls | public static Integer countPeopleWithMembershipRecords()
+core/CoexistenceService.cls | public static String applyRecommendedIfUnset()
+core/CoexistenceService.cls | public static String getCurrentMode()
+core/CoexistenceService.cls | public static String getMembershipMode()
+core/CoexistenceService.cls | public static final String KEY_COEXISTENCE_MODE
+core/CoexistenceService.cls | public static final String MEMBERSHIP_CONTACT
+core/CoexistenceService.cls | public static final String MEMBERSHIP_JUNCTION
+core/CoexistenceService.cls | public static final String MODE_NONPROFIT_CLOUD
+core/CoexistenceService.cls | public static final String MODE_NPSP
+core/CoexistenceService.cls | public static final String MODE_STANDALONE
+core/CoexistenceService.cls | public static void applyJunctionMembership()
+core/CoexistenceService.cls | public static void applyMode(String)
+core/CoexistenceService.cls | public static void setMode(String)
+core/CreatePersonAction.cls | global String email
+core/CreatePersonAction.cls | global String errorMessage
+core/CreatePersonAction.cls | global String firstName
+core/CreatePersonAction.cls | global String householdId
+core/CreatePersonAction.cls | global String householdId
+core/CreatePersonAction.cls | global String lastName
+core/CreatePersonAction.cls | global String personId
+core/CreatePersonAction.cls | global class CreatePersonAction
+core/CreatePersonAction.cls | global class Request
+core/CreatePersonAction.cls | global class Result
+core/CreatePersonAction.cls | global static List<Result> create(List<Request>)
+core/CustomPermissionSelector.cls | public Boolean readable
+core/CustomPermissionSelector.cls | public Holders()
+core/CustomPermissionSelector.cls | public Integer total
+core/CustomPermissionSelector.cls | public List<String> names
+core/CustomPermissionSelector.cls | public class CustomPermissionSelector
+core/CustomPermissionSelector.cls | public class Holders
+core/CustomPermissionSelector.cls | public static Holders holders(String)
+core/DataJobs.cls | public class DataJobs
+core/DataJobs.cls | public static Integer wholeNumberSetting(String,Integer,Integer,Integer)
+core/DataJobs.cls | public static List<Import_Batch__c> read(String,String,Id,Integer,Boolean)
+core/DataProtectedFields.cls | public class DataProtectedFields
+core/DataProtectedFields.cls | public static Set<String> fieldNames(Schema.SObjectType)
+core/DataProtectedFields.cls | public static String objectRefusal(Schema.SObjectType)
+core/DataProtectionExtension.cls | public interface DataProtectionExtension
+core/DataProtectionExtensions.cls | public class DataProtectionExtensions
+core/DataProtectionExtensions.cls | public static Set<Schema.SObjectType> protectedObjects()
+core/DataTransform.cls | public Pair()
+core/DataTransform.cls | public Pair(String,String)
+core/DataTransform.cls | public Step()
+core/DataTransform.cls | public Step(String)
+core/DataTransform.cls | public class DataTransform
+core/DataTransform.cls | public class Pair
+core/DataTransform.cls | public class Step
+core/DataTransform.cls | public static List<Step> parse(String)
+core/DataTransform.cls | public static List<String> problems(List<Step>)
+core/DataTransform.cls | public static String apply(List<Step>,String,Map<String,String>)
+core/DataTransform.cls | public static String key(String)
+core/DataTransform.cls | public static String problemWith(Step)
+core/DataTransform.cls | public static final Integer DOCUMENT_VERSION
+core/DataTransform.cls | public static final Integer MAX_COLUMNS
+core/DataTransform.cls | public static final Integer MAX_SLOTS
+core/DataTransform.cls | public static final Integer MAX_STEPS
+core/DataTransform.cls | public static final Integer MAX_TEXT
+core/DataTransform.cls | public static final List<String> OPERATIONS
+core/DataTransform.cls | public static final Set<String> TESTS
+core/DataTransform.cls | public static final Set<String> UNITS
+core/EmailSendOutcome.cls | public Boolean sent
+core/EmailSendOutcome.cls | public String error
+core/EmailSendOutcome.cls | public class EmailSendOutcome
+core/EmailSendOutcome.cls | public static EmailSendOutcome failed(String)
+core/EmailSendOutcome.cls | public static EmailSendOutcome succeeded()
+core/EmailSender.cls | public interface EmailSender
+core/EngagementSignalExtension.cls | public interface EngagementSignalExtension
+core/ErrorDigestScheduler.cls | public class ErrorDigestScheduler
+core/ErrorDigestScheduler.cls | public static Datetime nextRunAt()
+core/ErrorDigestScheduler.cls | public static Id start()
+core/ErrorDigestWriter.cls | public class ErrorDigestWriter
+core/ErrorDigestWriter.cls | public static final String LAST_RUN
+core/ErrorLogController.cls | public class ErrorLogController
+core/ErrorLogController.cls | public class ErrorLogTileView
+core/ErrorLogController.cls | public class ErrorLogView
+core/ErrorLogController.cls | public static ErrorLogTileView tile(Integer)
+core/ErrorLogCountSelector.cls | public class ErrorLogCountSelector
+core/ErrorLogCountSelector.cls | public static Integer countNewUpTo(Integer)
+core/ErrorLogCountSelector.cls | public static String listViewUrl()
+core/ErrorLogger.cls | public class ErrorLogger
+core/ErrorLogger.cls | public static final String SEVERITY_ERROR
+core/ErrorLogger.cls | public static final String SEVERITY_INFO
+core/ErrorLogger.cls | public static final String SEVERITY_WARNING
+core/ErrorLogger.cls | public static void log(Exception,String)
+core/ErrorLogger.cls | public static void log(Exception,String,Id)
+core/ErrorLogger.cls | public static void log(List<Exception>,String)
+core/ErrorLogger.cls | public static void log(List<Exception>,String,Id)
+core/ErrorLogger.cls | public static void logEach(List<Exception>,List<Id>,String)
+core/ErrorLogger.cls | public static void logFailures(List<Database.SaveResult>,List<Id>,String,String)
+core/ErrorLogger.cls | public static void logMessage(String,String,String)
+core/ErrorLogger.cls | public static void logMessage(String,String,String,Id)
+core/ErrorLogger.cls | public static void logMessages(List<String>,List<Id>,String,String)
+core/ErrorLogger.cls | public static void logMessages(List<String>,String,String)
+core/ErrorLogger.cls | public static void logWithMessage(Exception,String,String)
+core/EventVolunteerExtension.cls | public interface EventVolunteerExtension
+core/EventVolunteerExtensions.cls | public class EventVolunteerExtensions
+core/EventVolunteerExtensions.cls | public static Boolean isAvailable()
+core/EventVolunteerExtensions.cls | public static Id createJob(String,String,String)
+core/EventVolunteerExtensions.cls | public static Id createShift(Id,Datetime,Datetime,Integer)
+core/EventVolunteerExtensions.cls | public static List<EventVolunteerJob> jobsFor(String)
+core/EventVolunteerJob.cls | public Boolean active
+core/EventVolunteerJob.cls | public EventVolunteerJob()
+core/EventVolunteerJob.cls | public Id id
+core/EventVolunteerJob.cls | public List<EventVolunteerShift> shifts
+core/EventVolunteerJob.cls | public String name
+core/EventVolunteerJob.cls | public class EventVolunteerJob
+core/EventVolunteerShift.cls | public Datetime endTime
+core/EventVolunteerShift.cls | public Datetime startTime
+core/EventVolunteerShift.cls | public EventVolunteerShift()
+core/EventVolunteerShift.cls | public Id id
+core/EventVolunteerShift.cls | public Integer filled
+core/EventVolunteerShift.cls | public Integer needed
+core/EventVolunteerShift.cls | public String status
+core/EventVolunteerShift.cls | public class EventVolunteerShift
+core/FeatureSwitchService.cls | public class FeatureSwitchService
+core/FeatureSwitchService.cls | public static Boolean isOn(String)
+core/FeatureSwitchService.cls | public static final String HOUSEHOLD_UPKEEP
+core/FeatureSwitchService.cls | public static final String RELATIONSHIPS
+core/FeatureSwitchService.cls | public static void turnOn(Set<String>)
+core/FeatureSwitchService.cls | public static void turnOn(String)
+core/FieldHistoryService.cls | public class FieldHistoryService
+core/FieldHistoryService.cls | public class HealthCheck
+core/FilterValueBinder.cls | public Map<String,Object> binds
+core/FilterValueBinder.cls | public String clause
+core/FilterValueBinder.cls | public class FilterValueBinder
+core/FindController.cls | public class FindController
+core/FindController.cls | public class FindPage
+core/FindController.cls | public class QueryResult
+core/FindController.cls | public static Boolean isOffered(Schema.DescribeSObjectResult)
+core/FindController.cls | public static FindPage page()
+core/FindController.cls | public static Integer exportLimit()
+core/FindController.cls | public static List<SObject> rowsFor(String)
+core/FindController.cls | public static QueryResult exportRows(String,String)
+core/FindController.cls | public static final String PERMISSION
+core/FindController.cls | public static void saveFor(String,String,String,Boolean)
+core/FindPeopleAction.cls | global Integer maxResults
+core/FindPeopleAction.cls | global List<PersonMatch> matches
+core/FindPeopleAction.cls | global String email
+core/FindPeopleAction.cls | global String errorMessage
+core/FindPeopleAction.cls | global String householdId
+core/FindPeopleAction.cls | global String householdName
+core/FindPeopleAction.cls | global String name
+core/FindPeopleAction.cls | global String personId
+core/FindPeopleAction.cls | global String searchText
+core/FindPeopleAction.cls | global class FindPeopleAction
+core/FindPeopleAction.cls | global class PersonMatch
+core/FindPeopleAction.cls | global class Request
+core/FindPeopleAction.cls | global class Result
+core/FindPeopleAction.cls | global static List<Result> find(List<Request>)
+core/FiscalYearSelector.cls | public class FiscalYearSelector
+core/FiscalYearSelector.cls | public static Boolean customFiscalYearsOverride
+core/FiscalYearSelector.cls | public static Boolean usesCustomFiscalYears()
+core/FiscalYearSelector.cls | public static Integer fiscalYearStartMonth()
+core/FiscalYearSelector.cls | public static String monthName(Integer)
+core/FiscalYearSelector.cls | public static void setTestStartMonth(Integer)
+core/FormAttachmentExtension.cls | public interface FormAttachmentExtension
+core/FormAttachmentExtensions.cls | public class FormAttachmentExtensions
+core/FormAttachmentExtensions.cls | public static Boolean signedClaimRequired(Id)
+core/FormAttachmentExtensions.cls | public static Id formFor(Id)
+core/FormAttachmentExtensions.cls | public static List<FormAttachmentExtension> installed()
+core/FormAttachmentExtensions.cls | public static List<String> notify(FormSubmissionReceipt)
+core/FormCatalogEntry.cls | public FormCatalogEntry()
+core/FormCatalogEntry.cls | public String key
+core/FormCatalogEntry.cls | public String kind
+core/FormCatalogEntry.cls | public String label
+core/FormCatalogEntry.cls | public class FormCatalogEntry
+core/FormCatalogExtension.cls | public interface FormCatalogExtension
+core/FormCatalogExtensions.cls | public class FormCatalogExtensions
+core/FormCatalogExtensions.cls | public static Boolean isAvailable()
+core/FormCatalogExtensions.cls | public static List<FormCatalogEntry> publicForms()
+core/FormCatalogExtensions.cls | public static List<FormCatalogEntry> questions(Id)
+core/FormCatalogExtensions.cls | public static String publicLink(Id,Id)
+core/FormSubmissionReceipt.cls | public FormSubmissionReceipt()
+core/FormSubmissionReceipt.cls | public Id contextRecordId
+core/FormSubmissionReceipt.cls | public Id formId
+core/FormSubmissionReceipt.cls | public Id organizationId
+core/FormSubmissionReceipt.cls | public Id personId
+core/FormSubmissionReceipt.cls | public Id submissionId
+core/FormSubmissionReceipt.cls | public Map<String,Id> recordIds
+core/FormSubmissionReceipt.cls | public Map<String,Object> answers
+core/FormSubmissionReceipt.cls | public String formName
+core/FormSubmissionReceipt.cls | public class FormSubmissionReceipt
+core/GetDataJobStatusAction.cls | global Boolean isDryRun
+core/GetDataJobStatusAction.cls | global Datetime completedAt
+core/GetDataJobStatusAction.cls | global Datetime startedAt
+core/GetDataJobStatusAction.cls | global Datetime undoDeadline
+core/GetDataJobStatusAction.cls | global Integer rowCount
+core/GetDataJobStatusAction.cls | global Integer rowsCreated
+core/GetDataJobStatusAction.cls | global Integer rowsMatched
+core/GetDataJobStatusAction.cls | global Integer rowsRejected
+core/GetDataJobStatusAction.cls | global Integer rowsUpdated
+core/GetDataJobStatusAction.cls | global String errorMessage
+core/GetDataJobStatusAction.cls | global String fileName
+core/GetDataJobStatusAction.cls | global String jobId
+core/GetDataJobStatusAction.cls | global String jobId
+core/GetDataJobStatusAction.cls | global String name
+core/GetDataJobStatusAction.cls | global String operation
+core/GetDataJobStatusAction.cls | global String status
+core/GetDataJobStatusAction.cls | global class GetDataJobStatusAction
+core/GetDataJobStatusAction.cls | global class Request
+core/GetDataJobStatusAction.cls | global class Result
+core/GetDataJobStatusAction.cls | global static List<Result> getStatus(List<Request>)
+core/GetHouseholdSummaryAction.cls | global Boolean isDeceased
+core/GetHouseholdSummaryAction.cls | global Boolean isPrimary
+core/GetHouseholdSummaryAction.cls | global Integer memberCount
+core/GetHouseholdSummaryAction.cls | global List<Member> members
+core/GetHouseholdSummaryAction.cls | global String errorMessage
+core/GetHouseholdSummaryAction.cls | global String formalGreeting
+core/GetHouseholdSummaryAction.cls | global String householdId
+core/GetHouseholdSummaryAction.cls | global String informalGreeting
+core/GetHouseholdSummaryAction.cls | global String mailingAddress
+core/GetHouseholdSummaryAction.cls | global String name
+core/GetHouseholdSummaryAction.cls | global String name
+core/GetHouseholdSummaryAction.cls | global String personId
+core/GetHouseholdSummaryAction.cls | global String primaryContactName
+core/GetHouseholdSummaryAction.cls | global String recordId
+core/GetHouseholdSummaryAction.cls | global String role
+core/GetHouseholdSummaryAction.cls | global class GetHouseholdSummaryAction
+core/GetHouseholdSummaryAction.cls | global class Member
+core/GetHouseholdSummaryAction.cls | global class Request
+core/GetHouseholdSummaryAction.cls | global class Result
+core/GetHouseholdSummaryAction.cls | global static List<Result> summarize(List<Request>)
+core/HealthCheckExtension.cls | public interface HealthCheckExtension
+core/HealthCheckExtensions.cls | public class HealthCheckExtensions
+core/HealthCheckExtensions.cls | public static Map<String,HealthCheckExtension> findAll()
+core/HealthCheckFixExtension.cls | public interface HealthCheckFixExtension
+core/HealthCheckFixes.cls | public class HealthCheckFixes
+core/HealthCheckFixes.cls | public static AuraHandledException failed(Exception,Boolean)
+core/HealthCheckFixes.cls | public static HealthCheckService.Report applyForModules(String,List<String>)
+core/HealthCheckFixes.cls | public static String apply(String,List<String>)
+core/HealthCheckFixes.cls | public static void failAfterFixForTest(Boolean)
+core/HealthCheckFixes.cls | public static void requireManageSettings()
+core/HealthCheckResult.cls | public Datetime ranAt
+core/HealthCheckResult.cls | public Integer errors
+core/HealthCheckResult.cls | public Integer infos
+core/HealthCheckResult.cls | public Integer warnings
+core/HealthCheckResult.cls | public class Counts
+core/HealthCheckResult.cls | public class HealthCheckResult
+core/HealthCheckResult.cls | public static Counts read()
+core/HealthCheckResult.cls | public static String text(Integer,Integer,Integer)
+core/HealthCheckResult.cls | public static void write(Integer,Integer,Integer)
+core/HealthCheckRun.cls | public interface HealthCheckRun
+core/HealthCheckService.cls | public Boolean getCanManageSettings()
+core/HealthCheckService.cls | public Boolean getModeNeedsAttention()
+core/HealthCheckService.cls | public Finding withFix(String,String)
+core/HealthCheckService.cls | public Finding withLinks(List<Link>)
+core/HealthCheckService.cls | public Finding withScope(List<String>)
+core/HealthCheckService.cls | public Finding(String,String,String,String,String)
+core/HealthCheckService.cls | public Link(SObject)
+core/HealthCheckService.cls | public List<Finding> getFindings()
+core/HealthCheckService.cls | public List<Link> getLinks()
+core/HealthCheckService.cls | public List<String> getFixScope()
+core/HealthCheckService.cls | public List<String> getSkippedChecks()
+core/HealthCheckService.cls | public OrgShapeDetector.OrgShape getOrgShape()
+core/HealthCheckService.cls | public Report put(String,Object)
+core/HealthCheckService.cls | public Report()
+core/HealthCheckService.cls | public String getCategory()
+core/HealthCheckService.cls | public String getCurrentMode()
+core/HealthCheckService.cls | public String getDetail()
+core/HealthCheckService.cls | public String getFixOutcome()
+core/HealthCheckService.cls | public String getFixTarget()
+core/HealthCheckService.cls | public String getKey()
+core/HealthCheckService.cls | public String getLabel()
+core/HealthCheckService.cls | public String getOrgShapeSummary()
+core/HealthCheckService.cls | public String getRecommendedMode()
+core/HealthCheckService.cls | public String getRecommendedModeLabel()
+core/HealthCheckService.cls | public String getSeverity()
+core/HealthCheckService.cls | public String getTitle()
+core/HealthCheckService.cls | public String getUrl()
+core/HealthCheckService.cls | public class Finding
+core/HealthCheckService.cls | public class HealthCheckService
+core/HealthCheckService.cls | public class Link
+core/HealthCheckService.cls | public class Report
+core/HealthCheckService.cls | public interface Check
+core/HealthCheckService.cls | public static Boolean canManageSettings()
+core/HealthCheckService.cls | public static Boolean nearLimits()
+core/HealthCheckService.cls | public static Exception loggerFault
+core/HealthCheckService.cls | public static Finding checkFailed(String,Exception)
+core/HealthCheckService.cls | public static Integer queryBudget
+core/HealthCheckService.cls | public static List<Finding> extensionFindings()
+core/HealthCheckService.cls | public static List<Finding> extensionFindings(List<String>,Set<String>)
+core/HealthCheckService.cls | public static List<String> fixScope(String)
+core/HealthCheckService.cls | public static String forCount(Integer,String,String,List<Object>)
+core/HealthCheckService.cls | public static String modeLabel(String)
+core/HealthCheckService.cls | public static final Set<String> BARNCRM_GROUPS
+core/HealthCheckService.cls | public static final Set<String> BARNCRM_PERMISSION_SETS
+core/HealthCheckService.cls | public static final String CATEGORY_ACCESS
+core/HealthCheckService.cls | public static final String CATEGORY_LICENSES
+core/HealthCheckService.cls | public static final String CATEGORY_ORG_SHAPE
+core/HealthCheckService.cls | public static final String CATEGORY_SETTINGS
+core/HealthCheckService.cls | public static final String FIX_ACTION_PREFIX
+core/HealthCheckService.cls | public static final String FIX_APPLY_JUNCTION_MEMBERSHIP
+core/HealthCheckService.cls | public static final String FIX_APPLY_RECOMMENDED_MODE
+core/HealthCheckService.cls | public static final String FIX_CUSTOM_PERMISSIONS_URL
+core/HealthCheckService.cls | public static final String FIX_ENABLE_AUTOMATIC_HOUSEHOLDS
+core/HealthCheckService.cls | public static final String FIX_KEY_RESCHEDULE_INACTIVE_OWNER_JOBS
+core/HealthCheckService.cls | public static final String FIX_KEY_RESTORE_AUTOMATION_SWITCHES
+core/HealthCheckService.cls | public static final String FIX_KEY_RESTORE_IMPORT_TEMPLATES
+core/HealthCheckService.cls | public static final String FIX_KEY_SCHEDULE_NIGHTLY_JOBS
+core/HealthCheckService.cls | public static final String GROUP_ADMIN
+core/HealthCheckService.cls | public static final String JOB_SEPARATOR
+core/HealthCheckService.cls | public static final String PERMISSION_SET_ADMIN
+core/HealthCheckService.cls | public static final String SECTION_ACCESS
+core/HealthCheckService.cls | public static final String SECTION_AUTOMATION
+core/HealthCheckService.cls | public static final String SECTION_GENERAL
+core/HealthCheckService.cls | public static final String SECTION_PEOPLE
+core/HealthCheckService.cls | public static final String SEVERITY_ERROR
+core/HealthCheckService.cls | public static final String SEVERITY_INFO
+core/HealthCheckService.cls | public static final String SEVERITY_WARNING
+core/HealthCheckSkew.cls | public class HealthCheckSkew
+core/HealthCheckSkew.cls | public class HouseholdOwnershipCheck
+core/HealthCheckSkew.cls | public static HealthCheckService.Finding ownership(String,String,String,Map<String,Object>,String)
+core/HealthCheckSkew.cls | public static Integer threshold()
+core/HouseholdDependentsExtension.cls | public interface HouseholdDependentsExtension
+core/HouseholdDependentsExtensions.cls | public class HouseholdDependentsExtensions
+core/HouseholdDependentsExtensions.cls | public static Set<Id> householdsWithDependents(Set<Id>)
+core/HouseholdMergeService.cls | public MergeChoices(Map<String,String>)
+core/HouseholdMergeService.cls | public class HouseholdMergeService
+core/HouseholdMergeService.cls | public class MergeChoices
+core/HouseholdMergeService.cls | public class MergePreview
+core/HouseholdMergeService.cls | public class MergeResult
+core/HouseholdMergeService.cls | public static Id split(Id,Set<Id>,Id)
+core/HouseholdMergeService.cls | public static MergePreview preview(Id,Id)
+core/HouseholdMergeService.cls | public static MergeResult mergeHouseholds(Id,Id,MergeChoices)
+core/HouseholdOrphanSelector.cls | public class HouseholdOrphanSelector
+core/HouseholdOrphanSelector.cls | public static Integer countContactsWithoutAccount(Integer)
+core/HouseholdOrphanSelector.cls | public static Integer countHouseholdsWithoutContacts(Id,Integer)
+core/HouseholdOrphanSelector.cls | public static Integer countHouseholdsWithoutMembers(Id,Integer)
+core/HouseholdOrphanSelector.cls | public static Integer countPeopleWithoutMembership(Id,Integer)
+core/HouseholdOrphanSelector.cls | public static List<Account> householdsWithoutContacts(Id,Integer)
+core/HouseholdOrphanSelector.cls | public static List<Account> householdsWithoutMembers(Id,Integer)
+core/HouseholdOrphanSelector.cls | public static List<Account> personAccountsWithoutMembership(Set<Id>,Integer)
+core/HouseholdOrphanSelector.cls | public static List<Contact> contactsWithoutAccount(Integer)
+core/HouseholdOrphanSelector.cls | public static List<Contact> contactsWithoutMembership(Set<Id>,Integer)
+core/HouseholdSelector.cls | public class HouseholdSelector
+core/HouseholdSelector.cls | public static Integer nativeHouseholdCollisionCount()
+core/HouseholdSelector.cls | public static Integer nativeHouseholdCollisionCountOverride
+core/HouseholdSelector.cls | public static Set<Id> getEditableIds(Set<Id>)
+core/HouseholdSelector.cls | public static final String MODEL_CONVERTED
+core/HouseholdSelector.cls | public static final String MODEL_NATIVE
+core/HouseholdService.cls | public Boolean isPrimary
+core/HouseholdService.cls | public Datetime createdDate
+core/HouseholdService.cls | public Id id
+core/HouseholdService.cls | public Integer compareTo(Object)
+core/HouseholdService.cls | public Person copy()
+core/HouseholdService.cls | public Person()
+core/HouseholdService.cls | public Person(Contact)
+core/HouseholdService.cls | public Person(SObject,String)
+core/HouseholdService.cls | public Set<Id> householdIds
+core/HouseholdService.cls | public Set<Id> personIds
+core/HouseholdService.cls | public String firstName
+core/HouseholdService.cls | public String fullName()
+core/HouseholdService.cls | public String lastName
+core/HouseholdService.cls | public String preferredName
+core/HouseholdService.cls | public String role
+core/HouseholdService.cls | public String salutation
+core/HouseholdService.cls | public String sourceObject
+core/HouseholdService.cls | public class HouseholdService
+core/HouseholdService.cls | public class MembershipChange
+core/HouseholdService.cls | public class Person
+core/HouseholdService.cls | public static Boolean isJunctionMode()
+core/HouseholdService.cls | public static Boolean isPersonAccountOrg()
+core/HouseholdService.cls | public static Id householdRecordTypeId()
+core/HouseholdService.cls | public static Map<Id,Id> getHouseholdIdsFor(Set<Id>)
+core/HouseholdService.cls | public static Map<Id,List<Person>> getMembers(Set<Id>)
+core/HouseholdService.cls | public static Map<Id,List<Person>> getMembersAsUser(Set<Id>)
+core/HouseholdService.cls | public static Map<Id,Set<Id>> getMemberPersonIds(Set<Id>)
+core/HouseholdService.cls | public static MembershipChange membershipChangeOf(List<SObject>,Map<Id,SObject>)
+core/HouseholdService.cls | public static Set<Id> addMembers(Map<Id,Set<Id>>)
+core/HouseholdService.cls | public static Set<Id> householdIdsForPeople(Set<Id>)
+core/HouseholdService.cls | public static Set<Id> householdsOf(List<Household_Member__c>)
+core/HouseholdService.cls | public static Set<Id> moveMembers(Set<Id>,Id)
+core/HouseholdService.cls | public static Set<Id> moveMembers(Set<Id>,Id,Id)
+core/HouseholdService.cls | public static final String MODE_JUNCTION
+core/HouseholdService.cls | public static final String RECORD_TYPE_HOUSEHOLD
+core/HouseholdService.cls | public static void afterMembershipChange(Set<Id>)
+core/HouseholdService.cls | public static void afterMembershipChange(Set<Id>,Boolean)
+core/HouseholdService.cls | public static void enableAutomaticHouseholds()
+core/HouseholdService.cls | public static void greetCustomNamedHouseholds(Set<Id>)
+core/HouseholdService.cls | public static void moveContact(Id,Id)
+core/HouseholdService.cls | public static void moveContact(Id,Id,Id)
+core/HouseholdService.cls | public static void resumeAutomaticCreation()
+core/HouseholdService.cls | public static void seedMissingPrimaryContacts(Map<Id,Id>)
+core/HouseholdService.cls | public static void suspendAutomaticCreation()
+core/HouseholdWriter.cls | public class HouseholdWriter
+core/HouseholdWriter.cls | public static List<Database.SaveResult> createHouseholdsForUser(List<Account>,Set<Id>)
+core/HouseholdWriter.cls | public static List<Database.SaveResult> createHouseholdsForUser(List<Account>,Set<Id>,Database.DMLOptions)
+core/HouseholdWriter.cls | public static Map<Id,String> saveAdoptionChanges(List<Account>)
+core/ImportBatchSelector.cls | public class ImportBatchSelector
+core/ImportBatchSelector.cls | public static Import_Batch__c selectById(Id)
+core/ImportBatchSelector.cls | public static List<Import_Batch__c> selectByIds(Set<Id>)
+core/ImportBatchService.cls | public class ImportBatchService
+core/ImportBatchService.cls | public static Boolean isRunning(Import_Batch__c)
+core/ImportBatchService.cls | public static Boolean isRunning(Import_Batch__c,AsyncApexJob)
+core/ImportBatchService.cls | public static Id startCommit(Id)
+core/ImportBatchService.cls | public static Id startDryRun(Id)
+core/ImportBatchService.cls | public static Import_Batch__c create(Id,String,String,Integer,Decimal,List<ImportMapping.Assignment>,Boolean)
+core/ImportBatchService.cls | public static Import_Batch__c finish(Id,Boolean,Boolean,List<String>,Decimal,String)
+core/ImportBatchService.cls | public static Import_Batch__c finish(Id,Boolean,Boolean,List<String>,Decimal,String,Boolean)
+core/ImportBatchService.cls | public static Import_Batch__c finish(Id,Boolean,Boolean,List<String>,Decimal,String,Boolean,Boolean)
+core/ImportBatchService.cls | public static Import_Template__c templateFor(Import_Batch__c)
+core/ImportBatchService.cls | public static Integer chunkSize()
+core/ImportBatchService.cls | public static Integer stageRows(Id,List<Map<String,Object>>,Integer)
+core/ImportBatchService.cls | public static Integer undoWindowDays()
+core/ImportBatchService.cls | public static final Set<String> RUNNING_JOB_STATUSES
+core/ImportBatchService.cls | public static final String OPERATION_ACCESS
+core/ImportBatchService.cls | public static final String STATUS_COMMITTING
+core/ImportBatchService.cls | public static final String STATUS_COMPLETE
+core/ImportBatchService.cls | public static final String STATUS_DRAFT
+core/ImportBatchService.cls | public static final String STATUS_DRY_RUN
+core/ImportBatchService.cls | public static final String STATUS_DRY_RUN_COMPLETE
+core/ImportBatchService.cls | public static final String STATUS_FAILED
+core/ImportBatchService.cls | public static final String STATUS_TRIAL_COMPLETE
+core/ImportBatchService.cls | public static final String STATUS_UNDOING
+core/ImportBatchService.cls | public static final String STATUS_UNDONE
+core/ImportBatchService.cls | public static final String STATUS_UNDO_FAILED
+core/ImportBatchService.cls | public static void beginPass(Id)
+core/ImportController.cls | public class BatchView
+core/ImportController.cls | public class ChangedValue
+core/ImportController.cls | public class ImportController
+core/ImportController.cls | public class RowPage
+core/ImportController.cls | public static BatchView batch(String)
+core/ImportController.cls | public static BatchView commitBatch(String)
+core/ImportController.cls | public static BatchView undoBatch(String,Integer)
+core/ImportController.cls | public static ImportUndoService.Preview undoPreview(String)
+core/ImportController.cls | public static List<ChangedValue> changedValues(String)
+core/ImportController.cls | public static RowPage rowPage(String,String,Database.PaginationCursor,Integer,Integer)
+core/ImportDuplicateRuleMatcher.cls | public class ImportDuplicateRuleMatcher
+core/ImportDuplicateRuleMatcher.cls | public static Boolean hasActiveRule(Schema.SObjectType)
+core/ImportDuplicateRuleMatcher.cls | public static Boolean hasActiveRule(Schema.SObjectType,Boolean)
+core/ImportDuplicateRuleMatcher.cls | public static List<List<SObject>> matchesFor(List<SObject>,Set<Id>)
+core/ImportDuplicateRuleMatcher.cls | public static SObject probe(Schema.SObjectType,Map<String,String>,Id)
+core/ImportEntityProcessor.cls | public interface ImportEntityProcessor
+core/ImportEntityProcessors.cls | public class ImportEntityProcessors
+core/ImportEntityProcessors.cls | public static ImportEntityProcessor find()
+core/ImportEntityProcessors.cls | public static String carriedState
+core/ImportEntityProcessors.cls | public static final String CLASS_NAME
+core/ImportEntityResult.cls | public Decimal fileAmount
+core/ImportEntityResult.cls | public ImportEntityResult()
+core/ImportEntityResult.cls | public ImportEntityResult(String,Decimal)
+core/ImportEntityResult.cls | public String note
+core/ImportEntityResult.cls | public String settings
+core/ImportEntityResult.cls | public class ImportEntityResult
+core/ImportException.cls | public class ImportException
+core/ImportJournalService.cls | public class ImportJournalService
+core/ImportJournalService.cls | public static Boolean write(Id,String,List<Map<String,Object>>)
+core/ImportJournalService.cls | public static Integer actionCount(Id,String,String)
+core/ImportJournalService.cls | public static Integer entryCount(Id,String)
+core/ImportJournalService.cls | public static List<Import_Journal__c> pages(Id,String,Integer)
+core/ImportJournalService.cls | public static List<Map<String,Object>> entries(Import_Journal__c)
+core/ImportJournalService.cls | public static Map<String,Object> created(String,Id,Integer)
+core/ImportJournalService.cls | public static Map<String,Object> deleted(String,Id,String)
+core/ImportJournalService.cls | public static Map<String,Object> failed(String,Id,String)
+core/ImportJournalService.cls | public static Map<String,Object> kept(String,Id,String,String)
+core/ImportJournalService.cls | public static Map<String,Object> notRestored(String,Id,String,String)
+core/ImportJournalService.cls | public static Map<String,Object> updated(String,Id,Integer,Map<String,Object>,Map<String,Object>)
+core/ImportJournalService.cls | public static final Integer MAX_PAGES_READ
+core/ImportJournalService.cls | public static final String ACTION_CREATED
+core/ImportJournalService.cls | public static final String ACTION_DELETED
+core/ImportJournalService.cls | public static final String ACTION_FAILED
+core/ImportJournalService.cls | public static final String ACTION_NOT_RESTORED
+core/ImportJournalService.cls | public static final String ACTION_UPDATED
+core/ImportJournalService.cls | public static final String PHASE_COMMIT
+core/ImportJournalService.cls | public static final String PHASE_UNDO
+core/ImportMapping.cls | public Assignment()
+core/ImportMapping.cls | public Assignment(String,String)
+core/ImportMapping.cls | public Boolean identifiesSomebody()
+core/ImportMapping.cls | public Boolean loadsSeveralObjects()
+core/ImportMapping.cls | public Column()
+core/ImportMapping.cls | public Column(String,String)
+core/ImportMapping.cls | public ImportMapping()
+core/ImportMapping.cls | public List<Assignment> getDefaults()
+core/ImportMapping.cls | public List<Column> getColumns()
+core/ImportMapping.cls | public String getSource()
+core/ImportMapping.cls | public String getTarget()
+core/ImportMapping.cls | public String serialize()
+core/ImportMapping.cls | public Target(String,String)
+core/ImportMapping.cls | public class Assignment
+core/ImportMapping.cls | public class Column
+core/ImportMapping.cls | public class ImportMapping
+core/ImportMapping.cls | public class Target
+core/ImportMapping.cls | public static ImportMapping parse(String)
+core/ImportMapping.cls | public static ImportMapping parse(String,String)
+core/ImportMapping.cls | public static String key(String)
+core/ImportMapping.cls | public static final String ENTITY_CONTACT_1
+core/ImportMapping.cls | public static final String ENTITY_CONTACT_2
+core/ImportMapping.cls | public static final String ENTITY_ORGANIZATION
+core/ImportMatcher.cls | public class ImportMatcher
+core/ImportMatcher.cls | public static Boolean isHeldByMany(String)
+core/ImportMatcher.cls | public static Map<String,Id> accountsByName(Set<String>,Id)
+core/ImportMatcher.cls | public static Map<String,Id> byExternalId(Schema.SObjectType,Set<String>)
+core/ImportMatcher.cls | public static Map<String,Id> contactsByEmail(Set<String>)
+core/ImportMatcher.cls | public static String comparableFirstName(String)
+core/ImportMatcher.cls | public static String emailKey(String)
+core/ImportMatcher.cls | public static String nameKey(String)
+core/ImportMatcher.cls | public static void forgetHeldKeys()
+core/ImportNewFieldService.cls | public Boolean getCanCreate()
+core/ImportNewFieldService.cls | public Boolean getConnected()
+core/ImportNewFieldService.cls | public class Connection
+core/ImportNewFieldService.cls | public class ImportNewFieldService
+core/ImportNewFieldService.cls | public static Connection connection()
+core/ImportNewFieldService.cls | public static final String CONNECTION
+core/ImportNewFieldService.cls | public static void overrideForTest(Boolean,Boolean,String)
+core/ImportObjectSchema.cls | public Map<String,String> labels
+core/ImportObjectSchema.cls | public String suggested
+core/ImportObjectSchema.cls | public class Detection
+core/ImportObjectSchema.cls | public class ImportObjectSchema
+core/ImportObjectSchema.cls | public static Boolean checkbox(String)
+core/ImportObjectSchema.cls | public static List<ImportMapping.Target> parentFields(Schema.SObjectType,String)
+core/ImportObjectSchema.cls | public static List<ImportMapping.Target> writableFields(Schema.SObjectType)
+core/ImportObjectSchema.cls | public static Map<String,Schema.SObjectField> fieldsOf(Schema.SObjectType)
+core/ImportObjectSchema.cls | public static Object typed(String,Schema.DescribeFieldResult)
+core/ImportObjectSchema.cls | public static Schema.SObjectField fieldNamed(Schema.SObjectType,String)
+core/ImportObjectSchema.cls | public static Schema.SObjectType parentOf(Schema.SObjectType,String)
+core/ImportObjectSchema.cls | public static Schema.SObjectType typeOf(Import_Template__c)
+core/ImportObjectSchema.cls | public static String deleteRefusal(Schema.SObjectType)
+core/ImportObjectSchema.cls | public static String insertRefusal(Schema.SObjectType)
+core/ImportObjectSchema.cls | public static String keyField(Schema.SObjectType,String)
+core/ImportObjectSchema.cls | public static String labelOf(Schema.SObjectType,String)
+core/ImportObjectSchema.cls | public static String localName(String)
+core/ImportObjectSchema.cls | public static String nameFieldOf(Schema.SObjectType)
+core/ImportObjectSchema.cls | public static String operationOf(Import_Template__c)
+core/ImportObjectSchema.cls | public static String parentField(Schema.SObjectType,String)
+core/ImportObjectSchema.cls | public static String refusal(Import_Template__c,ImportMapping)
+core/ImportObjectSchema.cls | public static String severalObjectsProblem(ImportMapping)
+core/ImportObjectSchema.cls | public static String unreadable(String,Schema.DescribeFieldResult)
+core/ImportObjectSchema.cls | public static final Integer LARGE_OBJECT_ROWS
+core/ImportObjectSchema.cls | public static final Set<Schema.DisplayType> TEXT_TYPES
+core/ImportObjectSchema.cls | public static final String LOOKUP_REJECT
+core/ImportObjectSchema.cls | public static final String OPERATION_DELETE
+core/ImportObjectSchema.cls | public static final String OPERATION_INSERT
+core/ImportObjectSchema.cls | public static final String OPERATION_UPDATE
+core/ImportProcessorBatch.cls | public Database.QueryLocator start(Database.BatchableContext)
+core/ImportProcessorBatch.cls | public ImportProcessorBatch(Id,Boolean)
+core/ImportProcessorBatch.cls | public class ImportProcessorBatch
+core/ImportProcessorBatch.cls | public void execute(Database.BatchableContext,List<Import_Row__c>)
+core/ImportProcessorBatch.cls | public void finish(Database.BatchableContext)
+core/ImportRowFilter.cls | public class ImportRowFilter
+core/ImportRowFilter.cls | public static String digestOfValues(List<String>)
+core/ImportRowProcessor.cls | public Decimal fileAmount
+core/ImportRowProcessor.cls | public Integer cleared
+core/ImportRowProcessor.cls | public Integer created
+core/ImportRowProcessor.cls | public Integer matched
+core/ImportRowProcessor.cls | public Integer rejected
+core/ImportRowProcessor.cls | public Integer skipped
+core/ImportRowProcessor.cls | public Integer updated
+core/ImportRowProcessor.cls | public List<Map<String,Object>> journal
+core/ImportRowProcessor.cls | public Set<String> notes
+core/ImportRowProcessor.cls | public class ImportRowProcessor
+core/ImportRowProcessor.cls | public class Outcome
+core/ImportRowProcessor.cls | public static List<List<String>> changedValues(Import_Row__c,ImportMapping)
+core/ImportRowProcessor.cls | public static Outcome process(Import_Batch__c,Import_Template__c,ImportMapping,List<Import_Row__c>,Boolean)
+core/ImportRowProcessor.cls | public static String message(Database.SaveResult)
+core/ImportRowProcessor.cls | public static final String STATUS_CREATED
+core/ImportRowProcessor.cls | public static final String STATUS_MATCHED
+core/ImportRowProcessor.cls | public static final String STATUS_PENDING
+core/ImportRowProcessor.cls | public static final String STATUS_REJECTED
+core/ImportRowProcessor.cls | public static void startPass(Import_Row__c,Decimal)
+core/ImportRowSelector.cls | public class ImportRowSelector
+core/ImportRowSelector.cls | public static Set<String> processorDigestsWrittenEarlier(Import_Batch__c,Set<String>)
+core/ImportRowSelector.cls | public static final Integer PAGE_SIZE
+core/ImportTemplateSelector.cls | public class ImportTemplateSelector
+core/ImportTemplateSelector.cls | public static Import_Template__c selectById(Id)
+core/ImportTemplateSelector.cls | public static List<Import_Template_Default__mdt> selectShippedDefaults()
+core/ImportTemplateSelector.cls | public static List<Import_Template__c> selectActive()
+core/ImportTemplateSelector.cls | public static Map<String,Import_Template__c> selectByKeys(Set<String>)
+core/ImportTemplateService.cls | public String operation
+core/ImportTemplateService.cls | public String related
+core/ImportTemplateService.cls | public class ImportTemplateService
+core/ImportTemplateService.cls | public class LoadChoices
+core/ImportTemplateService.cls | public static Boolean isPersonAccountMode(Import_Template__c)
+core/ImportTemplateService.cls | public static Import_Template__c createObjectTemplate(String,String)
+core/ImportTemplateService.cls | public static Integer materializeDefaults()
+core/ImportTemplateService.cls | public static Integer materializeDefaultsDuringInstall(String)
+core/ImportTemplateService.cls | public static List<String> missingDefaultNames()
+core/ImportTemplateService.cls | public static Schema.SObjectType personType(Import_Template__c)
+core/ImportTemplateService.cls | public static String defaultPersonMode()
+core/ImportTemplateService.cls | public static final String PERSON_MODE_CONTACTS
+core/ImportTemplateService.cls | public static final String PERSON_MODE_PERSON_ACCOUNTS
+core/ImportTemplateService.cls | public static final String RULE_EMAIL
+core/ImportUndoService.cls | public Integer getTotal()
+core/ImportUndoService.cls | public String getReason()
+core/ImportUndoService.cls | public class ImportUndoService
+core/ImportUndoService.cls | public class Preview
+core/ImportUndoService.cls | public static Id start(Id,Integer)
+core/ImportUndoService.cls | public static Preview preview(Id)
+core/ImportUndoService.cls | public static String refusal(Import_Batch__c)
+core/ImportUndoService.cls | public static String refusal(Import_Batch__c,String)
+core/ImportUndoService.cls | public static void finish(Id,Integer,Integer,Boolean,Integer)
+core/IntegrationAppService.cls | public class IntegrationAppService
+core/IntegrationAppService.cls | public class KitRef
+core/IntegrationAppService.cls | public static Boolean migrationInstalled()
+core/IntegrationAppService.cls | public static Boolean migrationInstalledOverride
+core/IntegrationAppService.cls | public static KitRef kitRef(Migration_Kit__mdt)
+core/IntegrationAppService.cls | public static List<Migration_Kit__mdt> kits()
+core/IntegrationAppService.cls | public static Set<String> detectedKeys()
+core/IntegrationAppService.cls | public static void useCatalogForTest(List<Integration_App__mdt>,Set<String>)
+core/JobNotifier.cls | public Id recipientId
+core/JobNotifier.cls | public Id targetId
+core/JobNotifier.cls | public String section
+core/JobNotifier.cls | public String tab
+core/JobNotifier.cls | public String title
+core/JobNotifier.cls | public class JobNotifier
+core/JobNotifier.cls | public class Notice
+core/JobNotifier.cls | public static Id starter()
+core/JobNotifier.cls | public static List<Notice> sentNotices()
+core/JobNotifier.cls | public static final String LOG_CONTEXT
+core/JobNotifier.cls | public static final String SECTION_GENERAL
+core/JobNotifier.cls | public static final String SECTION_ROLLUPS
+core/JobNotifier.cls | public static void aboutRecord(Id,String,Boolean,String,Id)
+core/JobNotifier.cls | public static void aboutSampleData(Id,String,Boolean,String)
+core/JobNotifier.cls | public static void aboutSettings(Id,String,Boolean,String,String)
+core/JobNotifier.cls | public static void ownType(String,Set<String>,String,String,Id,String)
+core/LayoutActivityActions.cls | public class LayoutActivityActions
+core/LayoutActivityActions.cls | public class MissingCheck
+core/LinkedRecords.cls | public String label
+core/LinkedRecords.cls | public String objectLabel
+core/LinkedRecords.cls | public class Link
+core/LinkedRecords.cls | public class LinkedRecords
+core/LinkedRecords.cls | public static Map<String,Link> resolve(List<String>)
+core/MessagingEmailSender.cls | public List<EmailSendOutcome> send(List<Messaging.SingleEmailMessage>)
+core/MessagingEmailSender.cls | public class MessagingEmailSender
+core/MigrationCheck.cls | public Integer done
+core/MigrationCheck.cls | public Integer source
+core/MigrationCheck.cls | public MigrationCheck(Integer,Integer)
+core/MigrationCheck.cls | public class MigrationCheck
+core/MigrationKitExtension.cls | public interface MigrationKitExtension
+core/ModuleAccessStep.cls | public interface ModuleAccessStep
+core/ModuleAccessSyncs.cls | public Job(String,Id)
+core/ModuleAccessSyncs.cls | public class Job
+core/ModuleAccessSyncs.cls | public class ModuleAccessSyncs
+core/ModuleAccessSyncs.cls | public static Boolean syncOnce(String)
+core/ModuleAccessSyncs.cls | public static List<String> adminSets(String)
+core/ModuleAccessSyncs.cls | public static void requestFor(String)
+core/ModuleAccessSyncs.cls | public static void setUp(String,Id)
+core/ModuleAccessSyncs.cls | public void execute(QueueableContext)
+core/ModuleDetectionService.cls | public class ModuleDetectionService
+core/ModuleDetectionService.cls | public static Boolean isInstalled(String)
+core/ModuleDetectionService.cls | public static Boolean isOffered(String)
+core/ModuleDetectionService.cls | public static final String SUITE_NONPROFIT
+core/ModuleDetectionService.cls | public static final String SUITE_STANDARD
+core/ModuleExtensions.cls | public class ModuleExtensions
+core/ModuleExtensions.cls | public static List<Object> all(Type)
+core/ModuleExtensions.cls | public static Map<String,List<String>> setsByRole(String)
+core/ModuleExtensions.cls | public static Object first(Type)
+core/ModuleExtensions.cls | public static Object forModule(Type,String)
+core/ModuleExtensions.cls | public static void stubForTest(Type,String,Object,Boolean)
+core/ModuleManagerService.cls | public Boolean getCanSwitch()
+core/ModuleManagerService.cls | public String getName()
+core/ModuleManagerService.cls | public String getStatus()
+core/ModuleManagerService.cls | public class ModuleManagerService
+core/ModuleManagerService.cls | public class ModuleStatus
+core/ModuleManagerService.cls | public static List<ModuleStatus> getModules()
+core/ModuleManagerService.cls | public static Set<String> turnedOff()
+core/ModuleManagerService.cls | public static final String STATUS_OFF
+core/ModuleManagerService.cls | public static final String STATUS_ON
+core/ModuleManagerService.cls | public static void turnOff(String)
+core/ModuleManagerService.cls | public static void turnOn(String)
+core/ModuleSettings.cls | public class ModuleSettings
+core/ModuleSettings.cls | public static Boolean flag(String)
+core/ModuleSettings.cls | public static Date dateValue(String)
+core/ModuleSettings.cls | public static Datetime datetimeValue(String)
+core/ModuleSettings.cls | public static Decimal number(String)
+core/ModuleSettings.cls | public static Id save(Map<String,Object>)
+core/ModuleSettings.cls | public static Integer integerValue(String)
+core/ModuleSettings.cls | public static Map<String,Setting_Definition__mdt> definitionsFor(String)
+core/ModuleSettings.cls | public static Map<String,Setting_Module__mdt> modules()
+core/ModuleSettings.cls | public static Object defaultValue(String)
+core/ModuleSettings.cls | public static Object stored(String)
+core/ModuleSettings.cls | public static Object value(String)
+core/ModuleSettings.cls | public static Setting_Definition__mdt definition(String)
+core/ModuleSettings.cls | public static String text(String)
+core/ModuleSettings.cls | public static void clearCache()
+core/ModuleSettings.cls | public static void setForTest(String,Object)
+core/ModuleSetup.cls | public interface ModuleSetup
+core/ModuleSetups.cls | public class ModuleSetups
+core/ModuleSetups.cls | public class SetupCheck
+core/ModuleSetups.cls | public static Set<String> ran()
+core/ModuleSetups.cls | public static final String CORE
+core/ModuleSetups.cls | public static void markRan(String)
+core/NameSearch.cls | public class NameSearch
+core/NameSearch.cls | public static List<List<SObject>> find(String,String)
+core/NameSearch.cls | public static String prefixTerm(String)
+core/NamespaceUtil.cls | public class NamespaceUtil
+core/NamespaceUtil.cls | public static Id idOf(String)
+core/NamespaceUtil.cls | public static Id idOf(String,Schema.SObjectType)
+core/NamespaceUtil.cls | public static Map<String,Schema.SObjectType> globalDescribe()
+core/NamespaceUtil.cls | public static Object build(String,Type,String)
+core/NamespaceUtil.cls | public static Object populated(Map<String,Object>,String)
+core/NamespaceUtil.cls | public static Object populated(SObject,String)
+core/NamespaceUtil.cls | public static Schema.DescribeSObjectResult describe(String)
+core/NamespaceUtil.cls | public static Schema.SObjectField field(Map<String,Schema.SObjectField>,String)
+core/NamespaceUtil.cls | public static Schema.SObjectField field(Schema.SObjectType,String)
+core/NamespaceUtil.cls | public static Schema.SObjectType objectType(String)
+core/NamespaceUtil.cls | public static Schema.SObjectType packagedObjectType(String)
+core/NamespaceUtil.cls | public static String fieldLabel(Schema.SObjectType,String)
+core/NamespaceUtil.cls | public static String namespacePrefix()
+core/NamespaceUtil.cls | public static String prefix()
+core/NamespaceUtil.cls | public static String qualify(String)
+core/NamespaceUtil.cls | public static String restPath(String)
+core/NamespaceUtil.cls | public static String restPath(String,String)
+core/NamespaceUtil.cls | public static String stateKey(String)
+core/NamespaceUtil.cls | public static Type resolveType(String)
+core/NightlyJobs.cls | public class NightlyJobs
+core/NightlyJobs.cls | public static Boolean isOn(NightlyStep)
+core/NightlyJobs.cls | public static Boolean isScheduled()
+core/NightlyJobs.cls | public static Boolean isStepScheduled(String,Boolean)
+core/NightlyJobs.cls | public static Boolean isSwitchedOn(String,Boolean)
+core/NightlyJobs.cls | public static Datetime nextRunAt(NightlyStep)
+core/NightlyJobs.cls | public static Id start()
+core/NightlyJobs.cls | public static Id turnOn(String)
+core/NightlyJobs.cls | public static List<NightlyStep> steps()
+core/NightlyJobs.cls | public static NightlyStep step(String)
+core/NightlyJobs.cls | public static String jobName()
+core/NightlyJobs.cls | public static final String JOB_NAME
+core/NightlyJobs.cls | public static void forget()
+core/NightlyJobs.cls | public static void overrideStepsForTest(List<NightlyStep>)
+core/NightlyJobs.cls | public static void turnOff(String)
+core/NightlyStep.cls | public Boolean active
+core/NightlyStep.cls | public Boolean canRunNow
+core/NightlyStep.cls | public Boolean hasSwitch()
+core/NightlyStep.cls | public Boolean switchDefault
+core/NightlyStep.cls | public NightlyStep activeWhen(Boolean)
+core/NightlyStep.cls | public NightlyStep runnableNow()
+core/NightlyStep.cls | public NightlyStep withSummary(String)
+core/NightlyStep.cls | public NightlyStep withSwitch(Boolean)
+core/NightlyStep.cls | public NightlyStep(String,String,Integer,Integer,Schedulable)
+core/NightlyStep.cls | public String summary
+core/NightlyStep.cls | public class NightlyStep
+core/NightlyStep.cls | public final Integer minute
+core/NightlyStep.cls | public final String key
+core/NightlyStep.cls | public final String label
+core/NightlyStep.cls | public void run()
+core/NightlyStepProvider.cls | public interface NightlyStepProvider
+core/NpspHouseholdSource.cls | public Boolean customNaming
+core/NpspHouseholdSource.cls | public Boolean isPrimary
+core/NpspHouseholdSource.cls | public Date endDate
+core/NpspHouseholdSource.cls | public Date startDate
+core/NpspHouseholdSource.cls | public Id accountId
+core/NpspHouseholdSource.cls | public Id contactId
+core/NpspHouseholdSource.cls | public Id primaryContactId
+core/NpspHouseholdSource.cls | public Id recordTypeId
+core/NpspHouseholdSource.cls | public List<Member> members
+core/NpspHouseholdSource.cls | public NpspHouseholdSource()
+core/NpspHouseholdSource.cls | public String formalGreeting
+core/NpspHouseholdSource.cls | public String informalGreeting
+core/NpspHouseholdSource.cls | public String name
+core/NpspHouseholdSource.cls | public String role
+core/NpspHouseholdSource.cls | public class Household
+core/NpspHouseholdSource.cls | public class Member
+core/NpspHouseholdSource.cls | public static Boolean householdsInUse()
+core/NpspHouseholdSource.cls | public static NpspHouseholdSource forKey(String)
+core/NpspHouseholdSource.cls | public static String keyOfRun(String)
+core/NpspHouseholdSource.cls | public static final String NPC
+core/NpspHouseholdSource.cls | public static final String NPSP
+core/NpspHouseholdSource.cls | public static void useForTest(String,NpspHouseholdSource)
+core/NpspHouseholdSource.cls | public virtual Boolean available()
+core/NpspHouseholdSource.cls | public virtual Boolean createsHouseholds()
+core/NpspHouseholdSource.cls | public virtual List<Household> read(Set<Id>)
+core/NpspHouseholdSource.cls | public virtual Map<Id,Integer> memberCounts(Set<Id>)
+core/NpspHouseholdSource.cls | public virtual Map<String,Object> binds()
+core/NpspHouseholdSource.cls | public virtual String condition()
+core/NpspHouseholdSource.cls | public virtual String key()
+core/NpspHouseholdSource.cls | public virtual class NpspHouseholdSource
+core/OffPlatformDestination.cls | public interface OffPlatformDestination
+core/OrgDate.cls | public class OrgDate
+core/OrgDate.cls | public static Date dateOf(Datetime)
+core/OrgDate.cls | public static Date today()
+core/OrgDate.cls | public static TimeZone zone()
+core/OrgLimitReader.cls | public Integer getPercent()
+core/OrgLimitReader.cls | public String getName()
+core/OrgLimitReader.cls | public class LimitUse
+core/OrgLimitReader.cls | public class OrgLimitReader
+core/OrgLimitReader.cls | public static List<LimitUse> all()
+core/OrgLimitReader.cls | public static void useLimitsForTest(Map<String,List<Integer>>)
+core/OrgShapeDetector.cls | public Boolean getHasIndustriesNonprofit()
+core/OrgShapeDetector.cls | public Boolean getHasNativeHouseholdGroups()
+core/OrgShapeDetector.cls | public Boolean getHasNpsp()
+core/OrgShapeDetector.cls | public Boolean getHasPersonAccounts()
+core/OrgShapeDetector.cls | public Boolean getHasSalesCloudObjects()
+core/OrgShapeDetector.cls | public Boolean getIsMultiCurrency()
+core/OrgShapeDetector.cls | public Integer getNativeHouseholdGroupCount()
+core/OrgShapeDetector.cls | public OrgShape put(String,Object)
+core/OrgShapeDetector.cls | public OrgShape()
+core/OrgShapeDetector.cls | public Set<Id> personAccountRecordTypeIds
+core/OrgShapeDetector.cls | public class OrgShape
+core/OrgShapeDetector.cls | public class OrgShapeDetector
+core/OrgShapeDetector.cls | public static Boolean hasNpsp()
+core/OrgShapeDetector.cls | public static Boolean hasPersonAccounts()
+core/OrgShapeDetector.cls | public static Id creatablePersonRecordTypeId()
+core/OrgShapeDetector.cls | public static OrgShape detect()
+core/OrgShapeDetector.cls | public static OrgShape overrideShape
+core/OrgShapeDetector.cls | public static Set<Id> personAccountRecordTypeIds()
+core/OrgShapeDetector.cls | public static Set<Id> personRecordTypeIds()
+core/OrgShapeDetector.cls | public static String recommendedCoexistenceMode()
+core/OrgShapeDetector.cls | public static String recommendedCoexistenceMode(OrgShape)
+core/OrgShapeDetector.cls | public static void useNpspForTest(Boolean)
+core/OrgShapeSelector.cls | public class OrgShapeSelector
+core/OrgShapeSelector.cls | public static final Integer NATIVE_COUNT_CAP
+core/OrgToolingApi.cls | public class OrgToolingApi
+core/OrgToolingApi.cls | public static String connectionSession()
+core/OrgToolingApi.cls | public static String rest(String,String,String)
+core/OrganizationAddress.cls | public class OrganizationAddress
+core/OrganizationAddress.cls | public static List<String> lines()
+core/OrganizationAddress.cls | public static String oneLine()
+core/OtherRollupTools.cls | public class OtherRollupTools
+core/OtherRollupTools.cls | public static Boolean hasDlrs()
+core/OtherRollupTools.cls | public static List<String> notices()
+core/OtherRollupTools.cls | public static final String DLRS_NAMESPACE
+core/OtherRollupTools.cls | public static void overrideForTest(Set<String>)
+core/PersonErasure.cls | public Change(String,String,Integer,String)
+core/PersonErasure.cls | public Change(String,String,List<Id>,List<String>)
+core/PersonErasure.cls | public List<Change> getChanges()
+core/PersonErasure.cls | public String getAction()
+core/PersonErasure.cls | public String getObjectLabel()
+core/PersonErasure.cls | public class Change
+core/PersonErasure.cls | public class ErasureException
+core/PersonErasure.cls | public class PersonErasure
+core/PersonErasure.cls | public class Result
+core/PersonErasure.cls | public static Result erase(Id,String,String)
+core/PersonErasure.cls | public static Result preview(Id)
+core/PersonErasure.cls | public static final String CLEARED
+core/PersonErasure.cls | public static final String DELETED
+core/PersonErasure.cls | public static final String ENDED
+core/PersonErasure.cls | public static final String KEPT
+core/PersonErasure.cls | public static final String PERMISSION
+core/PersonErasure.cls | public static final String UPDATED
+core/PersonErasureExtension.cls | public interface PersonErasureExtension
+core/PersonErasureExtensions.cls | public class PersonErasureExtensions
+core/PersonErasureExtensions.cls | public static List<PersonErasureExtension> installed()
+core/PersonErasureStartExtension.cls | public interface PersonErasureStartExtension
+core/PersonMatcher.cls | public Boolean byNameAndPostalCode
+core/PersonMatcher.cls | public Map<String,String> duplicateRuleValues
+core/PersonMatcher.cls | public String email
+core/PersonMatcher.cls | public String firstName
+core/PersonMatcher.cls | public String lastName
+core/PersonMatcher.cls | public String postalCode
+core/PersonMatcher.cls | public class AmbiguousException
+core/PersonMatcher.cls | public class Person
+core/PersonMatcher.cls | public class PersonMatcher
+core/PersonMatcher.cls | public static Id find(Person)
+core/PersonRecordSelector.cls | public class PersonRecordSelector
+core/PersonRecordSelector.cls | public static Boolean isPersonRecord(SObject)
+core/PersonRecordSelector.cls | public static Map<Id,Id> getAccountsBehindPersonContacts(Set<Id>)
+core/PersonRecordSelector.cls | public static Map<Id,Id> getPersonContactIds(Set<Id>)
+core/PortalActionExtension.cls | public interface PortalActionExtension
+core/PortalActionExtensions.cls | public class PortalActionExtensions
+core/PortalActionExtensions.cls | public static PortalActionExtension forAction(String)
+core/ProfilePermissionCleanup.cls | public class HealthCheck
+core/ProfilePermissionCleanup.cls | public class ProfilePermissionCleanup
+core/PublicCheckoutExtension.cls | public interface PublicCheckoutExtension
+core/PublicPageExtension.cls | public interface PublicPageExtension
+core/PublicPageExtensions.cls | public class PublicPageExtensions
+core/PublicPageExtensions.cls | public static Boolean hostInstalled()
+core/PublicPageExtensions.cls | public static Boolean isSignedRequest()
+core/PublicPageExtensions.cls | public static Map<String,Object> listPage(String)
+core/PublicPageExtensions.cls | public static Map<String,Object> page(Id)
+core/PublicPageExtensions.cls | public static Map<String,Object> page(Id,Boolean)
+core/PublicPageExtensions.cls | public static Map<String,Object> startCheckout(Id,Map<String,Object>,String)
+core/PublicPageExtensions.cls | public static void setHostInstalledForTest(Boolean)
+core/QueryCompiler.cls | public List<String> fields
+core/QueryCompiler.cls | public Map<String,Object> binds
+core/QueryCompiler.cls | public String filter
+core/QueryCompiler.cls | public String fromWhere
+core/QueryCompiler.cls | public String objectName
+core/QueryCompiler.cls | public String orderField
+core/QueryCompiler.cls | public class Compiled
+core/QueryCompiler.cls | public class QueryCompiler
+core/QueryCompiler.cls | public class QueryCompilerException
+core/QueryCompiler.cls | public class QueryDocument
+core/QueryCompiler.cls | public static Compiled compile(String)
+core/QueryCompiler.cls | public static Compiled compileExportPage(String,Id)
+core/QueryCompiler.cls | public static Compiled compileSelection(String,Set<String>,Set<Id>)
+core/QueryCompiler.cls | public static Integer count(String,Integer)
+core/QueryCompiler.cls | public static List<SObject> run(Compiled)
+core/QueryCompiler.cls | public static QueryDocument parse(String)
+core/QueryCompiler.cls | public static Schema.DescribeFieldResult resolve(String,String)
+core/QueryCompiler.cls | public static final Integer DEFAULT_ROWS
+core/QueryCompiler.cls | public static final Integer EXPORT_PAGE_SIZE
+core/QueryCompiler.cls | public static final Integer MAX_ROWS
+core/QueryFieldCatalog.cls | public class FieldInfo
+core/QueryFieldCatalog.cls | public class ObjectInfo
+core/QueryFieldCatalog.cls | public class QueryFieldCatalog
+core/QueryFieldCatalog.cls | public class QueryFieldCatalogException
+core/QueryFieldCatalog.cls | public static ObjectInfo objectInfo(String)
+core/RecordCleanupExtension.cls | public interface RecordCleanupExtension
+core/RecordGlance.cls | public Card addAction(String,Map<String,Object>)
+core/RecordGlance.cls | public Card addCurrency(String,Decimal)
+core/RecordGlance.cls | public Card addDate(String,Date)
+core/RecordGlance.cls | public Card addNumber(String,Decimal)
+core/RecordGlance.cls | public Card addText(String,String)
+core/RecordGlance.cls | public Card(String,String,String)
+core/RecordGlance.cls | public class Card
+core/RecordGlance.cls | public class RecordGlance
+core/RecordGlanceExtension.cls | public interface RecordGlanceExtension
+core/RecordGlanceExtensions.cls | public class RecordGlanceExtensions
+core/RecordGlanceExtensions.cls | public static List<RecordGlanceExtension> installed()
+core/RelationshipService.cls | public class RelationshipService
+core/RelationshipService.cls | public static Boolean isTurnedOff(String)
+core/RelationshipService.cls | public static final String AUTOMATION_NAME
+core/RelationshipService.cls | public static final String VALIDATION_AUTOMATION_NAME
+core/RollupEngineExtension.cls | public interface RollupEngineExtension
+core/RollupEngineExtensions.cls | public class RollupEngineExtensions
+core/RollupEngineExtensions.cls | public static RollupEngineExtension find()
+core/RollupFilterParser.cls | public Boolean negated
+core/RollupFilterParser.cls | public String field
+core/RollupFilterParser.cls | public String value
+core/RollupFilterParser.cls | public class RollupFilterException
+core/RollupFilterParser.cls | public class RollupFilterParser
+core/RollupFilterParser.cls | public class TextEquality
+core/RollupFilterParser.cls | public static Boolean usesRelativeDate(String)
+core/RollupFilterParser.cls | public static FilterValueBinder toBoundClause(String,FilterValueBinder)
+core/RollupFilterParser.cls | public static FilterValueBinder toBoundClause(String,String)
+core/RollupFilterParser.cls | public static FilterValueBinder toBoundClause(String,String,String)
+core/RollupFilterParser.cls | public static Integer dayCount(Object)
+core/RollupFilterParser.cls | public static List<TextEquality> textEqualities(String,Schema.SObjectType)
+core/RollupFilterParser.cls | public static Set<String> fieldsOf(String)
+core/RollupFilterParser.cls | public static String toWhereClause(String)
+core/RollupFilterParser.cls | public static String toWhereClause(String,Schema.SObjectType)
+core/SampleDataException.cls | public class SampleDataException
+core/SampleDataFile.cls | public Boolean hasSampleRecords()
+core/SampleDataFile.cls | public Integer countLoaded()
+core/SampleDataFile.cls | public Integer stageCount()
+core/SampleDataFile.cls | public Integer stageCount()
+core/SampleDataFile.cls | public LoadStages(String)
+core/SampleDataFile.cls | public RemoveStages(String)
+core/SampleDataFile.cls | public String countLabel()
+core/SampleDataFile.cls | public String moduleName()
+core/SampleDataFile.cls | public String name()
+core/SampleDataFile.cls | public String name()
+core/SampleDataFile.cls | public class LoadStages
+core/SampleDataFile.cls | public class RemoveStages
+core/SampleDataFile.cls | public class SampleDataFile
+core/SampleDataFile.cls | public static Integer removeChunkSize
+core/SampleDataFile.cls | public static SampleDataFile find(String)
+core/SampleDataFile.cls | public void enqueueLoad()
+core/SampleDataFile.cls | public void enqueueRemove()
+core/SampleDataFile.cls | public void finish()
+core/SampleDataFile.cls | public void finish()
+core/SampleDataFile.cls | public void runStage(Integer)
+core/SampleDataFile.cls | public void runStage(Integer)
+core/SampleDataHost.cls | public interface SampleDataHost
+core/SampleDataModule.cls | public interface SampleDataModule
+core/SampleDataModules.cls | public class ModuleCount
+core/SampleDataModules.cls | public class SampleDataModules
+core/SampleDataModules.cls | public static Boolean anyHasSampleRecords()
+core/SampleDataModules.cls | public static List<ModuleCount> counts()
+core/SampleDataModules.cls | public static List<SampleDataModule> moduleOverride
+core/SampleDataModules.cls | public static SampleDataHost host()
+core/SampleDataModules.cls | public static void removeAfter(String)
+core/SampleDataModules.cls | public static void startAfter(String)
+core/SampleDataModules.cls | public static void startFirst()
+core/SampleDataModules.cls | public static void startRemoval()
+core/SampleDataRemoveBatch.cls | public SampleDataRemoveBatch(SampleDataStages)
+core/SampleDataRemoveBatch.cls | public class SampleDataRemoveBatch
+core/SampleDataRemoveBatch.cls | public static Id startRemoval(SampleDataStages)
+core/SampleDataRemover.cls | public class SampleDataRemover
+core/SampleDataRemover.cls | public static Integer count(String,String)
+core/SampleDataRemover.cls | public static List<Database.DeleteResult> remove(List<Id>,Boolean)
+core/SampleDataRemover.cls | public static List<Id> ids(String,String,Set<Id>,Integer)
+core/SampleDataRemover.cls | public static Map<Id,String> names(String,Set<Id>)
+core/SampleDataStageBatch.cls | public Boolean stopped
+core/SampleDataStageBatch.cls | public Iterable<Integer> start(Database.BatchableContext)
+core/SampleDataStageBatch.cls | public SampleDataStageBatch(SampleDataStages)
+core/SampleDataStageBatch.cls | public static Boolean everyStageInTest
+core/SampleDataStageBatch.cls | public static Id start(SampleDataStages)
+core/SampleDataStageBatch.cls | public static List<SampleDataStages> started
+core/SampleDataStageBatch.cls | public virtual class SampleDataStageBatch
+core/SampleDataStageBatch.cls | public void execute(Database.BatchableContext,List<Integer>)
+core/SampleDataStageBatch.cls | public void finish(Database.BatchableContext)
+core/SampleDataStages.cls | public interface SampleDataStages
+core/ScheduledJobSelector.cls | public class ScheduledJobSelector
+core/ScheduledJobSelector.cls | public static Boolean isScheduled(String)
+core/ScheduledJobSelector.cls | public static Datetime nextFireTime(String)
+core/ScheduledJobSelector.cls | public static Datetime startTime(String)
+core/ScheduledJobSelector.cls | public static Id ensure(String,String,Schedulable)
+core/ScheduledJobSelector.cls | public static Id schedule(String,String,Schedulable)
+core/ScheduledJobSelector.cls | public static Id triggerIdByName(String)
+core/ScheduledJobSelector.cls | public static String cronExpressionByName(String)
+core/ScheduledJobSelector.cls | public static String nameKey(String)
+core/ScheduledJobSelector.cls | public static void abort(Id)
+core/ScheduledJobSelector.cls | public static void forget()
+core/ScheduledJobSelector.cls | public static void overrideOwnerForTest(Id)
+core/ScheduledJobSelector.cls | public static void stopNamed(String)
+core/SecretBox.cls | public class SecretBox
+core/SecretBox.cls | public static String open(String)
+core/SecretBox.cls | public static String seal(String)
+core/SettingSections.cls | public class SettingSections
+core/SettingSections.cls | public static List<String> all()
+core/SettingSections.cls | public static final String ACCESS
+core/SettingSections.cls | public static final String ADDRESSES
+core/SettingSections.cls | public static final String AUTOMATION
+core/SettingSections.cls | public static final String CORPORATE_HUB
+core/SettingSections.cls | public static final String ERROR_LOG
+core/SettingSections.cls | public static final String EVENTS
+core/SettingSections.cls | public static final String FIELD_HISTORY
+core/SettingSections.cls | public static final String FORMS
+core/SettingSections.cls | public static final String FUNDERS
+core/SettingSections.cls | public static final String GENERAL
+core/SettingSections.cls | public static final String GIVING
+core/SettingSections.cls | public static final String HEALTH
+core/SettingSections.cls | public static final String HOUSEHOLDS
+core/SettingSections.cls | public static final String IMPORTING
+core/SettingSections.cls | public static final String INTEGRATIONS
+core/SettingSections.cls | public static final String LWC_BUILDER
+core/SettingSections.cls | public static final String MEMBERSHIPS
+core/SettingSections.cls | public static final String MODULES
+core/SettingSections.cls | public static final String ORGANIZATION
+core/SettingSections.cls | public static final String ORG_OPTIMIZER
+core/SettingSections.cls | public static final String PAYMENTS
+core/SettingSections.cls | public static final String PEOPLE
+core/SettingSections.cls | public static final String PORTALS
+core/SettingSections.cls | public static final String PROGRAMS
+core/SettingSections.cls | public static final String PROJECTS
+core/SettingSections.cls | public static final String RECEIPTS
+core/SettingSections.cls | public static final String RELATIONSHIPS
+core/SettingSections.cls | public static final String REPORTING
+core/SettingSections.cls | public static final String ROLLUPS
+core/SettingSections.cls | public static final String SCHOLARSHIPS
+core/SettingSections.cls | public static final String TERRITORY
+core/SettingSections.cls | public static final String VOLUNTEERS
+core/SettingsController.cls | public Boolean getCanEdit()
+core/SettingsController.cls | public class ConsoleModel
+core/SettingsController.cls | public class SettingsController
+core/SettingsController.cls | public static ConsoleModel consoleModel()
+core/SettingsController.cls | public static ConsoleModel save(Map<String,Object>)
+core/SettingsSavedExtension.cls | public interface SettingsSavedExtension
+core/SettingsService.cls | public class SettingsService
+core/SettingsService.cls | public static Boolean flag(String,String)
+core/SettingsService.cls | public static Boolean hasKey(String)
+core/SettingsService.cls | public static Boolean hasKey(String,String)
+core/SettingsService.cls | public static Decimal number(String,String)
+core/SettingsService.cls | public static Decimal toNumber(Object)
+core/SettingsService.cls | public static Object getEffectiveValue(String,String,String)
+core/SettingsService.cls | public static Object getValue(String)
+core/SettingsService.cls | public static Object getValue(String,String)
+core/SettingsService.cls | public static Schema.SObjectType typeByName(String)
+core/SettingsService.cls | public static String text(String,String)
+core/SettingsService.cls | public static final String CORE_SETTINGS_OBJECT
+core/SettingsService.cls | public static void clearCaches()
+core/SettingsService.cls | public static void logChange(String,String,String)
+core/SettingsService.cls | public static void saveSystemValues(String,Map<String,Object>)
+core/SettingsService.cls | public static void saveValues(String,Map<String,Object>)
+core/SettingsService.cls | public static void setForTest(String,Object)
+core/SettingsState.cls | public class SettingsState
+core/SettingsState.cls | public static Boolean flag(String)
+core/SettingsState.cls | public static Datetime moment(String)
+core/SettingsState.cls | public static Decimal number(String)
+core/SettingsState.cls | public static Object get(String)
+core/SettingsState.cls | public static Object lockOrCreate(String)
+core/SettingsState.cls | public static String moduleKey(String,String)
+core/SettingsState.cls | public static String text(String)
+core/SettingsState.cls | public static void clearCache()
+core/SettingsState.cls | public static void lock(Set<String>)
+core/SettingsState.cls | public static void put(Map<String,Object>)
+core/SetupAssistantExtension.cls | public interface SetupAssistantExtension
+core/SetupAssistantExtensions.cls | public class SetupAssistantExtensions
+core/SetupAssistantExtensions.cls | public static List<SetupAssistantExtension> findAll()
+core/SetupAssistantService.cls | public Step advancingOnSave()
+core/SetupAssistantService.cls | public Step completedBy(String,String)
+core/SetupAssistantService.cls | public Step withField(StepField)
+core/SetupAssistantService.cls | public Step withTarget(String)
+core/SetupAssistantService.cls | public Step(String,Integer,String,String)
+core/SetupAssistantService.cls | public StepField withLimits(Integer,String,String)
+core/SetupAssistantService.cls | public StepField withNavigationTarget(String)
+core/SetupAssistantService.cls | public StepField withObject(String)
+core/SetupAssistantService.cls | public StepField withPreviewAlt(String)
+core/SetupAssistantService.cls | public StepField(String,Integer,String,String,String)
+core/SetupAssistantService.cls | public class SetupAssistantService
+core/SetupAssistantService.cls | public class Step
+core/SetupAssistantService.cls | public class StepField
+core/SetupAssistantService.cls | public static List<Step> getSteps()
+core/SetupAssistantService.cls | public static final String FIELD_FILE
+core/SetupAssistantService.cls | public static final String FIELD_NAVIGATE
+core/SetupAssistantService.cls | public static final String FIELD_RECORD
+core/SetupAssistantService.cls | public static final String FIELD_TEXT
+core/SetupChangeCopyJob.cls | public Database.QueryLocator start(Database.BatchableContext)
+core/SetupChangeCopyJob.cls | public class SetupChangeCopyJob
+core/SetupChangeCopyJob.cls | public static Boolean isRunning()
+core/SetupChangeCopyJob.cls | public static Boolean isScheduled()
+core/SetupChangeCopyJob.cls | public static Boolean runNow()
+core/SetupChangeCopyJob.cls | public static Id start()
+core/SetupChangeCopyJob.cls | public static Integer retentionDays()
+core/SetupChangeCopyJob.cls | public static void chainPurgeForTest(Boolean)
+core/SetupObjectSelector.cls | public class SetupObjectSelector
+core/SetupObjectSelector.cls | public static Id customPermissionId(String)
+core/SetupObjectSelector.cls | public static Id emailTemplateId(String,Boolean)
+core/SetupObjectSelector.cls | public static Id groupId(String)
+core/SetupObjectSelector.cls | public static Map<String,Id> emailTemplateIds(Set<String>,Boolean)
+core/SetupObjectSelector.cls | public static Map<String,PermissionSet> permissionSets(Set<String>)
+core/SetupObjectSelector.cls | public static PermissionSet permissionSet(String)
+core/SetupObjectSelector.cls | public static StaticResource staticResource(String)
+core/SetupObjectSelector.cls | public static String staticResourceBody(String)
+core/TabAccessScheduler.cls | public class TabAccessScheduler
+core/TabAccessScheduler.cls | public static Boolean isScheduled()
+core/TabAccessScheduler.cls | public static Id start()
+core/TabAccessScheduler.cls | public static final String JOB_NAME
+core/TriggerDispatcher.cls | public Context(System.TriggerOperation,List<SObject>,Map<Id,SObject>,List<SObject>,Map<Id,SObject>)
+core/TriggerDispatcher.cls | public class Context
+core/TriggerDispatcher.cls | public class TriggerDispatcher
+core/TriggerDispatcher.cls | public interface Deferred
+core/TriggerDispatcher.cls | public static void endRollupWrite()
+core/TriggerDispatcher.cls | public static void run(String)
+core/TriggerDispatcher.cls | public static void run(String,Context)
+core/TriggerDispatcher.cls | public static void run(TriggerHandler,Context)
+core/TriggerDispatcher.cls | public static void startRollupWrite()
+core/TriggerHandler.cls | public List<SObject> newRecords()
+core/TriggerHandler.cls | public List<SObject> oldRecords()
+core/TriggerHandler.cls | public Map<Id,SObject> newRecordsById()
+core/TriggerHandler.cls | public Map<Id,SObject> oldRecordsById()
+core/TriggerHandler.cls | public Scope(List<SObject>,Map<Id,SObject>,List<SObject>,Map<Id,SObject>)
+core/TriggerHandler.cls | public Set<Id> claimRunFor(String,Set<Id>)
+core/TriggerHandler.cls | public class Scope
+core/TriggerHandler.cls | public static void clearRunClaims()
+core/TriggerHandler.cls | public static void noteTriggerProgress()
+core/TriggerHandler.cls | public static void setTestRecords(List<SObject>,Map<Id,SObject>)
+core/TriggerHandler.cls | public virtual String getName()
+core/TriggerHandler.cls | public virtual class TriggerHandler
+core/TriggerHandler.cls | public virtual void afterDelete()
+core/TriggerHandler.cls | public virtual void afterInsert()
+core/TriggerHandler.cls | public virtual void afterUndelete()
+core/TriggerHandler.cls | public virtual void afterUpdate()
+core/TriggerHandler.cls | public virtual void beforeDelete()
+core/TriggerHandler.cls | public virtual void beforeInsert()
+core/TriggerHandler.cls | public virtual void beforeUpdate()
+core/UserErrors.cls | public AuraHandledException wrap(Exception)
+core/UserErrors.cls | public AuraHandledException wrap(Exception,String)
+core/UserErrors.cls | public AuraHandledException wrap(Exception,String,Id)
+core/UserErrors.cls | public Screen showingDml()
+core/UserErrors.cls | public Screen(String,String,String)
+core/UserErrors.cls | public class Screen
+core/UserErrors.cls | public class UserErrors
+core/UserErrors.cls | public static AuraHandledException message(String)
+core/UserErrors.cls | public static AuraHandledException wrap(Exception,Boolean,String,Id,String)
+core/UserErrors.cls | public static AuraHandledException wrap(Exception,Boolean,String,String)
+core/UserErrors.cls | public static AuraHandledException wrap(Exception,String,Boolean)
+core/UserErrors.cls | public static AuraHandledException wrap(Exception,String,String)
+core/UserErrors.cls | public static AuraHandledException wrapShowingDml(Exception,String)
+core/WaitlistQueue.cls | public class WaitlistQueue
+core/WaitlistQueue.cls | public static Decimal placesOf(SObject,String)
+core/WaitlistQueue.cls | public static List<SObject> fitting(Map<Id,Decimal>,List<SObject>,String,String)
+core/WhereUsedExtension.cls | public interface WhereUsedExtension
+core/WhereUsedExtensions.cls | public class WhereUsedExtensions
+core/WhereUsedExtensions.cls | public static Map<String,WhereUsedExtension> findAll()
+core/WhereUsedService.cls | public Boolean isMap(Id)
+core/WhereUsedService.cls | public Boolean isObject()
+core/WhereUsedService.cls | public Boolean isObject(String)
+core/WhereUsedService.cls | public Boolean matchesField(String,String)
+core/WhereUsedService.cls | public Boolean matchesFilter(String,Object)
+core/WhereUsedService.cls | public Boolean matchesPath(String,String)
+core/WhereUsedService.cls | public Id mapId
+core/WhereUsedService.cls | public List<String> getParts()
+core/WhereUsedService.cls | public Reference addPart(String)
+core/WhereUsedService.cls | public Reference withBreaks(String)
+core/WhereUsedService.cls | public Reference withEdit(String,Map<String,String>)
+core/WhereUsedService.cls | public Reference withRecordEdit(Id)
+core/WhereUsedService.cls | public Reference(String,String,String,Id)
+core/WhereUsedService.cls | public String fieldLabel
+core/WhereUsedService.cls | public String fieldName
+core/WhereUsedService.cls | public String getBreaks()
+core/WhereUsedService.cls | public String getEditTab()
+core/WhereUsedService.cls | public String getName()
+core/WhereUsedService.cls | public String objectLabel
+core/WhereUsedService.cls | public String objectName
+core/WhereUsedService.cls | public String objectOfLookup(String,String)
+core/WhereUsedService.cls | public class Reference
+core/WhereUsedService.cls | public class Target
+core/WhereUsedService.cls | public class WhereUsedService
+core/WhereUsedService.cls | public static List<Object> listOf(Object)
+core/WhereUsedService.cls | public static List<Reference> importColumnReferences(Target,Map<String,String>)
+core/WhereUsedService.cls | public static List<Reference> mapUsers(Id,String)
+core/WhereUsedService.cls | public static Map<String,Object> parsed(String)
+core/WhereUsedService.cls | public static Reference settingReference(String,String,String)
+core/WhereUsedService.cls | public static Target target(String,String)
+corporatehub/CorporateHubNightlyJobProvider.cls | public CorporateHubNightlyJobProvider()
+corporatehub/CorporateHubNightlyJobProvider.cls | public class CorporateHubNightlyJobProvider
+corporatehub/CorporateHubPortalExtension.cls | public CorporateHubPortalExtension()
+corporatehub/CorporateHubPortalExtension.cls | public class CorporateHubPortalExtension
+corporatehub/CorporateHubPostInstall.cls | public CorporateHubPostInstall()
+corporatehub/CorporateHubPostInstall.cls | public class CorporateHubPostInstall
+corporatehub/DataBreachHandler.cls | public DataBreachHandler()
+corporatehub/DataBreachHandler.cls | public class DataBreachHandler
+events/EventFormAttachment.cls | public EventFormAttachment()
+events/EventFormAttachment.cls | public class EventFormAttachment
+events/EventKeyHandler.cls | public EventKeyHandler()
+events/EventKeyHandler.cls | public class EventKeyHandler
+events/EventOperationsHandler.cls | public EventOperationsHandler()
+events/EventOperationsHandler.cls | public class EventOperationsHandler
+events/EventPaymentListener.cls | public EventPaymentListener()
+events/EventPaymentListener.cls | public class EventPaymentListener
+events/EventPublicPage.cls | public EventPublicPage()
+events/EventPublicPage.cls | public class EventPublicPage
+events/EventsEngagementSignal.cls | public EventsEngagementSignal()
+events/EventsEngagementSignal.cls | public class EventsEngagementSignal
+events/EventsHealthCheckExtension.cls | public EventsHealthCheckExtension()
+events/EventsHealthCheckExtension.cls | public class EventsHealthCheckExtension
+events/EventsNightlyJobProvider.cls | public EventsNightlyJobProvider()
+events/EventsNightlyJobProvider.cls | public class EventsNightlyJobProvider
+events/EventsPortalExtension.cls | public EventsPortalExtension()
+events/EventsPortalExtension.cls | public class EventsPortalExtension
+events/EventsPostInstall.cls | public EventsPostInstall()
+events/EventsPostInstall.cls | public class EventsPostInstall
+forms/FormDeleteGuard.cls | public FormDeleteGuard()
+forms/FormDeleteGuard.cls | public class FormDeleteGuard
+forms/FormPublicRest.cls | global class FormPublicRest
+forms/FormPublicRest.cls | global static void getForm()
+forms/FormPublicRest.cls | global static void submit()
+forms/FormSubmissionNames.cls | public FormSubmissionNames()
+forms/FormSubmissionNames.cls | public class FormSubmissionNames
+forms/FormsCatalogExtension.cls | public FormsCatalogExtension()
+forms/FormsCatalogExtension.cls | public class FormsCatalogExtension
+forms/FormsHealthCheckExtension.cls | public FormsHealthCheckExtension()
+forms/FormsHealthCheckExtension.cls | public class FormsHealthCheckExtension
+forms/FormsPostInstall.cls | public FormsPostInstall()
+forms/FormsPostInstall.cls | public class FormsPostInstall
+funders/FundersHealthCheckExtension.cls | public FundersHealthCheckExtension()
+funders/FundersHealthCheckExtension.cls | public class FundersHealthCheckExtension
+funders/FundersNightlyJobProvider.cls | public FundersNightlyJobProvider()
+funders/FundersNightlyJobProvider.cls | public class FundersNightlyJobProvider
+funders/FundersPostInstall.cls | public FundersPostInstall()
+funders/FundersPostInstall.cls | public class FundersPostInstall
+funders/GrantChecklistHandler.cls | public GrantChecklistHandler()
+funders/GrantChecklistHandler.cls | public class GrantChecklistHandler
+funders/GrantDatesHandler.cls | public GrantDatesHandler()
+funders/GrantDatesHandler.cls | public class GrantDatesHandler
+funders/GrantPaymentReceivedHandler.cls | public GrantPaymentReceivedHandler()
+funders/GrantPaymentReceivedHandler.cls | public class GrantPaymentReceivedHandler
+funders/GrantRenewalHandler.cls | public GrantRenewalHandler()
+funders/GrantRenewalHandler.cls | public class GrantRenewalHandler
+funders/GrantRequirementRulesHandler.cls | public GrantRequirementRulesHandler()
+funders/GrantRequirementRulesHandler.cls | public class GrantRequirementRulesHandler
+funders/GrantRulesHandler.cls | public GrantRulesHandler()
+funders/GrantRulesHandler.cls | public class GrantRulesHandler
+giving/AppealTriggerHandler.cls | public AppealTriggerHandler()
+giving/AppealTriggerHandler.cls | public class AppealTriggerHandler
+giving/AskNextAskDateHandler.cls | public AskNextAskDateHandler()
+giving/AskNextAskDateHandler.cls | public class AskNextAskDateHandler
+giving/AskTriggerHandler.cls | public AskTriggerHandler()
+giving/AskTriggerHandler.cls | public class AskTriggerHandler
+giving/CampaignSyncTriggerHandler.cls | public CampaignSyncTriggerHandler()
+giving/CampaignSyncTriggerHandler.cls | public class CampaignSyncTriggerHandler
+giving/CommitmentTriggerHandler.cls | public CommitmentTriggerHandler()
+giving/CommitmentTriggerHandler.cls | public class CommitmentTriggerHandler
+giving/DonorLevelTriggerHandler.cls | public DonorLevelTriggerHandler()
+giving/DonorLevelTriggerHandler.cls | public class DonorLevelTriggerHandler
+giving/DonorScoreTriggerHandler.cls | public DonorScoreTriggerHandler()
+giving/DonorScoreTriggerHandler.cls | public class DonorScoreTriggerHandler
+giving/FundTriggerHandler.cls | public FundTriggerHandler()
+giving/FundTriggerHandler.cls | public class FundTriggerHandler
+giving/GiftAcknowledgmentHandler.cls | public GiftAcknowledgmentHandler()
+giving/GiftAcknowledgmentHandler.cls | public class GiftAcknowledgmentHandler
+giving/GiftAllocationPostingLockHandler.cls | public GiftAllocationPostingLockHandler()
+giving/GiftAllocationPostingLockHandler.cls | public class GiftAllocationPostingLockHandler
+giving/GiftAllocationTriggerHandler.cls | public GiftAllocationTriggerHandler()
+giving/GiftAllocationTriggerHandler.cls | public class GiftAllocationTriggerHandler
+giving/GiftCommitmentHandler.cls | public GiftCommitmentHandler()
+giving/GiftCommitmentHandler.cls | public class GiftCommitmentHandler
+giving/GiftDonorDeleteGuardHandler.cls | public GiftDonorDeleteGuardHandler()
+giving/GiftDonorDeleteGuardHandler.cls | public class GiftDonorDeleteGuardHandler
+giving/GiftImportProcessor.cls | public GiftImportProcessor()
+giving/GiftImportProcessor.cls | public class GiftImportProcessor
+giving/GiftMatchingGiftHandler.cls | public GiftMatchingGiftHandler()
+giving/GiftMatchingGiftHandler.cls | public class GiftMatchingGiftHandler
+giving/GiftPostingLockHandler.cls | public GiftPostingLockHandler()
+giving/GiftPostingLockHandler.cls | public class GiftPostingLockHandler
+giving/GiftReceiptLockHandler.cls | public GiftReceiptLockHandler()
+giving/GiftReceiptLockHandler.cls | public class GiftReceiptLockHandler
+giving/GiftService.cls | public class GiftService
+giving/GiftService.cls | public static Id refund(Id,Decimal,String)
+giving/GiftSoftCreditHandler.cls | public GiftSoftCreditHandler()
+giving/GiftSoftCreditHandler.cls | public class GiftSoftCreditHandler
+giving/GiftTransactionMirrorTriggerHandler.cls | public GiftTransactionMirrorTriggerHandler()
+giving/GiftTransactionMirrorTriggerHandler.cls | public class GiftTransactionMirrorTriggerHandler
+giving/GiftTriggerHandler.cls | public GiftTriggerHandler()
+giving/GiftTriggerHandler.cls | public class GiftTriggerHandler
+giving/GivingDataProtectionExtension.cls | public GivingDataProtectionExtension()
+giving/GivingDataProtectionExtension.cls | public class GivingDataProtectionExtension
+giving/GivingDonationPage.cls | public GivingDonationPage()
+giving/GivingDonationPage.cls | public class GivingDonationPage
+giving/GivingDonations.cls | public GivingDonations()
+giving/GivingDonations.cls | public class GivingDonations
+giving/GivingEngagementSignal.cls | public GivingEngagementSignal()
+giving/GivingEngagementSignal.cls | public class GivingEngagementSignal
+giving/GivingHealthCheckExtension.cls | public GivingHealthCheckExtension()
+giving/GivingHealthCheckExtension.cls | public class GivingHealthCheckExtension
+giving/GivingHouseholdDependentsExtension.cls | public GivingHouseholdDependentsExtension()
+giving/GivingHouseholdDependentsExtension.cls | public class GivingHouseholdDependentsExtension
+giving/GivingNightlyJobProvider.cls | public GivingNightlyJobProvider()
+giving/GivingNightlyJobProvider.cls | public class GivingNightlyJobProvider
+giving/GivingPersonErasureExtension.cls | public GivingPersonErasureExtension()
+giving/GivingPersonErasureExtension.cls | public class GivingPersonErasureExtension
+giving/GivingPortalPayments.cls | public GivingPortalPayments()
+giving/GivingPortalPayments.cls | public class GivingPortalPayments
+giving/GivingPostInstall.cls | public GivingPostInstall()
+giving/GivingPostInstall.cls | public class GivingPostInstall
+giving/GivingRecordGlanceExtension.cls | public GivingRecordGlanceExtension()
+giving/GivingRecordGlanceExtension.cls | public class GivingRecordGlanceExtension
+giving/GivingSampleData.cls | public GivingSampleData()
+giving/GivingSampleData.cls | public class GivingSampleData
+giving/GivingSettingsSaved.cls | public GivingSettingsSaved()
+giving/GivingSettingsSaved.cls | public class GivingSettingsSaved
+giving/GivingSetupAssistantExtension.cls | public GivingSetupAssistantExtension()
+giving/GivingSetupAssistantExtension.cls | public class GivingSetupAssistantExtension
+giving/GivingWhereUsedExtension.cls | public GivingWhereUsedExtension()
+giving/GivingWhereUsedExtension.cls | public class GivingWhereUsedExtension
+giving/HouseholdSoftCreditHandler.cls | public HouseholdSoftCreditHandler()
+giving/HouseholdSoftCreditHandler.cls | public class HouseholdSoftCreditHandler
+giving/InboundGift.cls | global Date giftDate
+giving/InboundGift.cls | global Decimal amount
+giving/InboundGift.cls | global InboundGift()
+giving/InboundGift.cls | global String appealId
+giving/InboundGift.cls | global String donorEmail
+giving/InboundGift.cls | global String donorId
+giving/InboundGift.cls | global String externalId
+giving/InboundGift.cls | global String fundCode
+giving/InboundGift.cls | global String fundId
+giving/InboundGift.cls | global String paymentMethod
+giving/InboundGift.cls | global String paymentReference
+giving/InboundGift.cls | global class InboundGift
+giving/InboundGiftAction.cls | global class InboundGiftAction
+giving/InboundGiftAction.cls | global static List<InboundGiftResult> record(List<InboundGift>)
+giving/InboundGiftResource.cls | global class InboundGiftResource
+giving/InboundGiftResource.cls | global static void create()
+giving/InboundGiftResult.cls | global Id giftId
+giving/InboundGiftResult.cls | global String errorCode
+giving/InboundGiftResult.cls | global String message
+giving/InboundGiftResult.cls | global String outcome
+giving/InboundGiftResult.cls | global class InboundGiftResult
+giving/InstallmentTriggerHandler.cls | public InstallmentTriggerHandler()
+giving/InstallmentTriggerHandler.cls | public class InstallmentTriggerHandler
+giving/NpcGiftsKit.cls | public List<Map<String,Object>> rows(String,List<Map<String,Object>>)
+giving/NpcGiftsKit.cls | public MigrationCheck verify(String)
+giving/NpcGiftsKit.cls | public NpcGiftsKit()
+giving/NpcGiftsKit.cls | public class NpcGiftsKit
+giving/NpspGiftsKit.cls | public List<Map<String,Object>> rows(String,List<Map<String,Object>>)
+giving/NpspGiftsKit.cls | public MigrationCheck verify(String)
+giving/NpspGiftsKit.cls | public NpspGiftsKit()
+giving/NpspGiftsKit.cls | public class NpspGiftsKit
+giving/NpspGivingKit.cls | public List<Map<String,Object>> rows(String,List<Map<String,Object>>)
+giving/NpspGivingKit.cls | public MigrationCheck verify(String)
+giving/NpspGivingKit.cls | public NpspGivingKit()
+giving/NpspGivingKit.cls | public class NpspGivingKit
+giving/OpportunityMirrorTriggerHandler.cls | public OpportunityMirrorTriggerHandler()
+giving/OpportunityMirrorTriggerHandler.cls | public class OpportunityMirrorTriggerHandler
+giving/RecurringGiftEventHandler.cls | public RecurringGiftEventHandler()
+giving/RecurringGiftEventHandler.cls | public class RecurringGiftEventHandler
+giving/SoftCreditTriggerHandler.cls | public SoftCreditTriggerHandler()
+giving/SoftCreditTriggerHandler.cls | public class SoftCreditTriggerHandler
+giving/StewardshipCommitmentHandler.cls | public StewardshipCommitmentHandler()
+giving/StewardshipCommitmentHandler.cls | public class StewardshipCommitmentHandler
+giving/StewardshipTriggerHandler.cls | public StewardshipTriggerHandler()
+giving/StewardshipTriggerHandler.cls | public class StewardshipTriggerHandler
+giving/TributeTriggerHandler.cls | public TributeTriggerHandler()
+giving/TributeTriggerHandler.cls | public class TributeTriggerHandler
+logicmodels/LogicModelScopeHandler.cls | public LogicModelScopeHandler()
+logicmodels/LogicModelScopeHandler.cls | public class LogicModelScopeHandler
+logicmodels/LogicModelsNightlyJobProvider.cls | public LogicModelsNightlyJobProvider()
+logicmodels/LogicModelsNightlyJobProvider.cls | public class LogicModelsNightlyJobProvider
+logicmodels/LogicModelsPostInstall.cls | public LogicModelsPostInstall()
+logicmodels/LogicModelsPostInstall.cls | public class LogicModelsPostInstall
+logicmodels/LogicModelsWhereUsedExtension.cls | public LogicModelsWhereUsedExtension()
+logicmodels/LogicModelsWhereUsedExtension.cls | public class LogicModelsWhereUsedExtension
+lwcbuilder/LwcBuilderPostInstall.cls | public LwcBuilderPostInstall()
+lwcbuilder/LwcBuilderPostInstall.cls | public class LwcBuilderPostInstall
+memberships/EssentialsMigrationKit.cls | public EssentialsMigrationKit()
+memberships/EssentialsMigrationKit.cls | public List<Map<String,Object>> rows(String,List<Map<String,Object>>)
+memberships/EssentialsMigrationKit.cls | public MigrationCheck verify(String)
+memberships/EssentialsMigrationKit.cls | public class EssentialsMigrationKit
+memberships/MembershipPaymentListener.cls | public MembershipPaymentListener()
+memberships/MembershipPaymentListener.cls | public class MembershipPaymentListener
+memberships/MembershipTermHandler.cls | public MembershipTermHandler()
+memberships/MembershipTermHandler.cls | public class MembershipTermHandler
+memberships/MembershipsErasureExtension.cls | public MembershipsErasureExtension()
+memberships/MembershipsErasureExtension.cls | public class MembershipsErasureExtension
+memberships/MembershipsNightlyJobProvider.cls | public MembershipsNightlyJobProvider()
+memberships/MembershipsNightlyJobProvider.cls | public class MembershipsNightlyJobProvider
+memberships/MembershipsPortalExtension.cls | public MembershipsPortalExtension()
+memberships/MembershipsPortalExtension.cls | public class MembershipsPortalExtension
+memberships/MembershipsPostInstall.cls | public MembershipsPostInstall()
+memberships/MembershipsPostInstall.cls | public class MembershipsPostInstall
+migration/MigrationPostInstall.cls | public MigrationPostInstall()
+migration/MigrationPostInstall.cls | public class MigrationPostInstall
+mirror/CaseProviderRequestAction.cls | global class CaseProviderRequestAction
+mirror/CaseProviderRequestAction.cls | global static void send(List<Id>)
+mirror/MirrorHealthCheckExtension.cls | public MirrorHealthCheckExtension()
+mirror/MirrorHealthCheckExtension.cls | public class MirrorHealthCheckExtension
+mirror/MirrorNightlyJobProvider.cls | public MirrorNightlyJobProvider()
+mirror/MirrorNightlyJobProvider.cls | public class MirrorNightlyJobProvider
+mirror/MirrorPostInstall.cls | public MirrorPostInstall()
+mirror/MirrorPostInstall.cls | public class MirrorPostInstall
+mirror/NpcHouseholdSource.cls | public Integer count
+mirror/NpcHouseholdSource.cls | public List<Map<String,Object>> rows(String,List<Map<String,Object>>)
+mirror/NpcHouseholdSource.cls | public List<String> names
+mirror/NpcHouseholdSource.cls | public MigrationCheck verify(String)
+mirror/NpcHouseholdSource.cls | public NpcHouseholdSource()
+mirror/NpcHouseholdSource.cls | public class Drift
+mirror/NpcHouseholdSource.cls | public class NpcHouseholdSource
+mirror/NpcHouseholdSource.cls | public static Drift drift(Integer)
+mirror/NpcRelationsKit.cls | public List<Map<String,Object>> rows(String,List<Map<String,Object>>)
+mirror/NpcRelationsKit.cls | public MigrationCheck verify(String)
+mirror/NpcRelationsKit.cls | public NpcRelationsKit()
+mirror/NpcRelationsKit.cls | public class NpcRelationsKit
+orgoptimizer/HealthCheckController.cls | public class HealthCheckController
+orgoptimizer/HealthCheckRunner.cls | public HealthCheckRunner()
+orgoptimizer/HealthCheckRunner.cls | public class HealthCheckRunner
+orgoptimizer/HealthCheckRunner.cls | public static List<HealthCheckService.Finding> run()
+orgoptimizer/OrgOptimizerPostInstall.cls | public OrgOptimizerPostInstall()
+orgoptimizer/OrgOptimizerPostInstall.cls | public class OrgOptimizerPostInstall
+payments/PaymentEventCleanup.cls | public PaymentEventCleanup()
+payments/PaymentEventCleanup.cls | public class PaymentEventCleanup
+payments/PaymentEventQueueKey.cls | public PaymentEventQueueKey()
+payments/PaymentEventQueueKey.cls | public class PaymentEventQueueKey
+payments/PaymentWebhookRest.cls | global class PaymentWebhookRest
+payments/PaymentWebhookRest.cls | global static void receive()
+payments/PaymentsAccessStep.cls | public PaymentsAccessStep()
+payments/PaymentsAccessStep.cls | public class PaymentsAccessStep
+payments/PaymentsApi.cls | public PaymentsApi()
+payments/PaymentsApi.cls | public class PaymentsApi
+payments/PaymentsHealthCheckExtension.cls | public PaymentsHealthCheckExtension()
+payments/PaymentsHealthCheckExtension.cls | public class PaymentsHealthCheckExtension
+payments/PaymentsPostInstall.cls | public PaymentsPostInstall()
+payments/PaymentsPostInstall.cls | public class PaymentsPostInstall
+portal/PortalApi.cls | global class PortalApi
+portal/PortalApi.cls | global static void doGet()
+portal/PortalApi.cls | global static void doPost()
+portal/PortalPostInstall.cls | public PortalPostInstall()
+portal/PortalPostInstall.cls | public class PortalPostInstall
+portal/PortalSessionCleanup.cls | public PortalSessionCleanup()
+portal/PortalSessionCleanup.cls | public class PortalSessionCleanup
+programs/EnrollmentCapacity.cls | public EnrollmentCapacity()
+programs/EnrollmentCapacity.cls | public class EnrollmentCapacity
+programs/EnrollmentDatesHandler.cls | public EnrollmentDatesHandler()
+programs/EnrollmentDatesHandler.cls | public class EnrollmentDatesHandler
+programs/EnrollmentRulesHandler.cls | public EnrollmentRulesHandler()
+programs/EnrollmentRulesHandler.cls | public class EnrollmentRulesHandler
+programs/ProgramsAccessStep.cls | public ProgramsAccessStep()
+programs/ProgramsAccessStep.cls | public class ProgramsAccessStep
+programs/ProgramsErasureExtension.cls | public ProgramsErasureExtension()
+programs/ProgramsErasureExtension.cls | public class ProgramsErasureExtension
+programs/ProgramsHealthCheckExtension.cls | public ProgramsHealthCheckExtension()
+programs/ProgramsHealthCheckExtension.cls | public class ProgramsHealthCheckExtension
+programs/ProgramsNightlyJobProvider.cls | public ProgramsNightlyJobProvider()
+programs/ProgramsNightlyJobProvider.cls | public class ProgramsNightlyJobProvider
+programs/ProgramsPostInstall.cls | public ProgramsPostInstall()
+programs/ProgramsPostInstall.cls | public class ProgramsPostInstall
+programs/ProgramsRecordGlanceExtension.cls | public ProgramsRecordGlanceExtension()
+programs/ProgramsRecordGlanceExtension.cls | public class ProgramsRecordGlanceExtension
+programs/ProgramsSharingHandler.cls | public ProgramsSharingHandler()
+programs/ProgramsSharingHandler.cls | public class ProgramsSharingHandler
+programs/ProgramsWhereUsedExtension.cls | public ProgramsWhereUsedExtension()
+programs/ProgramsWhereUsedExtension.cls | public class ProgramsWhereUsedExtension
+programs/ServiceDeliveryRulesHandler.cls | public ServiceDeliveryRulesHandler()
+programs/ServiceDeliveryRulesHandler.cls | public class ServiceDeliveryRulesHandler
+programs/ServicePlanDatesHandler.cls | public ServicePlanDatesHandler()
+programs/ServicePlanDatesHandler.cls | public class ServicePlanDatesHandler
+programs/SessionScheduleTriggerHandler.cls | public SessionScheduleTriggerHandler()
+programs/SessionScheduleTriggerHandler.cls | public class SessionScheduleTriggerHandler
+projects/ProjectChangeRequestHandler.cls | public ProjectChangeRequestHandler()
+projects/ProjectChangeRequestHandler.cls | public class ProjectChangeRequestHandler
+projects/ProjectCostHandler.cls | public ProjectCostHandler()
+projects/ProjectCostHandler.cls | public class ProjectCostHandler
+projects/ProjectEntryHandler.cls | public ProjectEntryHandler()
+projects/ProjectEntryHandler.cls | public class ProjectEntryHandler
+projects/ProjectInvoiceHandler.cls | public ProjectInvoiceHandler()
+projects/ProjectInvoiceHandler.cls | public class ProjectInvoiceHandler
+projects/ProjectInvoicePaymentListener.cls | public ProjectInvoicePaymentListener()
+projects/ProjectInvoicePaymentListener.cls | public class ProjectInvoicePaymentListener
+projects/ProjectRequestApi.cls | global class ProjectRequestApi
+projects/ProjectRequestApi.cls | global static void status()
+projects/ProjectRequestApi.cls | global static void submit()
+projects/ProjectRequestHandler.cls | public ProjectRequestHandler()
+projects/ProjectRequestHandler.cls | public class ProjectRequestHandler
+projects/ProjectsNightlyJobProvider.cls | public ProjectsNightlyJobProvider()
+projects/ProjectsNightlyJobProvider.cls | public class ProjectsNightlyJobProvider
+projects/ProjectsPostInstall.cls | public ProjectsPostInstall()
+projects/ProjectsPostInstall.cls | public class ProjectsPostInstall
+projects/ProjectsSettingsSaved.cls | public ProjectsSettingsSaved()
+projects/ProjectsSettingsSaved.cls | public class ProjectsSettingsSaved
+reporting/ReportingPostInstall.cls | public ReportingPostInstall()
+reporting/ReportingPostInstall.cls | public class ReportingPostInstall
+rollups/RollupApi.cls | global class RollupApi
+rollups/RollupApi.cls | global static void recalculate(Set<Id>)
+rollups/RollupApi.cls | global static void recalculateChanges(List<SObject>,Map<Id,SObject>,Boolean)
+rollups/RollupCurrency.cls | public class RollupCurrency
+rollups/RollupCurrency.cls | public static Boolean isMultiCurrency()
+rollups/RollupCurrency.cls | public static Decimal toCorporate(Decimal,String)
+rollups/RollupCurrency.cls | public static final String ISO_FIELD
+rollups/RollupDefinitionValidationHandler.cls | public RollupDefinitionValidationHandler()
+rollups/RollupDefinitionValidationHandler.cls | public class RollupDefinitionValidationHandler
+rollups/RollupEngine.cls | public Boolean admitted
+rollups/RollupEngine.cls | public Boolean planned
+rollups/RollupEngine.cls | public List<Rollup_Definition__c> ran
+rollups/RollupEngine.cls | public List<Rollup_Definition__c> refused
+rollups/RollupEngine.cls | public Map<Id,String> failed
+rollups/RollupEngine.cls | public Object calculated
+rollups/RollupEngine.cls | public Object current
+rollups/RollupEngine.cls | public Set<Id> written
+rollups/RollupEngine.cls | public class Preview
+rollups/RollupEngine.cls | public class Result
+rollups/RollupEngine.cls | public class RollupEngine
+rollups/RollupEngine.cls | public static Preview preview(Rollup_Definition__c,Id)
+rollups/RollupEngine.cls | public static Result recalculate(Set<Id>,List<Rollup_Definition__c>)
+rollups/RollupEngine.cls | public static Result recalculate(Set<Id>,Schema.SObjectType)
+rollups/RollupInstantTrigger.cls | global class RollupInstantTrigger
+rollups/RollupInstantTrigger.cls | global static Boolean hasRun()
+rollups/RollupInstantTrigger.cls | global static void run()
+rollups/RollupQueue.cls | public class RollupQueue
+rollups/RollupQueue.cls | public static final String STATUS_FAILED
+rollups/RollupQueue.cls | public static final String STATUS_PENDING
+rollups/RollupRecalcAction.cls | global Boolean deleting
+rollups/RollupRecalcAction.cls | global SObject priorRecord
+rollups/RollupRecalcAction.cls | global SObject record
+rollups/RollupRecalcAction.cls | global class Request
+rollups/RollupRecalcAction.cls | global class RollupRecalcAction
+rollups/RollupRecalcAction.cls | global static void recalculate(List<Request>)
+rollups/RollupRecalcRecordAction.cls | global Id recordId
+rollups/RollupRecalcRecordAction.cls | global String rollup
+rollups/RollupRecalcRecordAction.cls | global class Request
+rollups/RollupRecalcRecordAction.cls | global class RollupRecalcRecordAction
+rollups/RollupRecalcRecordAction.cls | global static void recalculate(List<Request>)
+rollups/RollupService.cls | public class RollupService
+rollups/RollupService.cls | public static Boolean isStale()
+rollups/RollupService.cls | public static Boolean isTurnedOff()
+rollups/RollupService.cls | public static Datetime lastCalculated()
+rollups/RollupService.cls | public static Integer ensureDefaults()
+rollups/RollupService.cls | public static Integer ensureDefaultsDuringInstall(String)
+rollups/RollupService.cls | public static Integer plannedQueries(Map<String,List<Rollup_Definition__c>>)
+rollups/RollupService.cls | public static Integer runFullRecalculation(List<Rollup_Definition__c>)
+rollups/RollupService.cls | public static List<String> missingDefaultNames()
+rollups/RollupService.cls | public static String stateKey(String)
+rollups/RollupService.cls | public static final Integer STALE_AFTER_HOURS
+rollups/RollupService.cls | public static final String MODE_SCHEDULED
+rollups/RollupService.cls | public static final String MODULE_NAME
+rollups/RollupService.cls | public static final String SETTINGS_OBJECT
+rollups/RollupService.cls | public static final String STATE_PREFIX
+rollups/RollupService.cls | public static void recalculate(Id)
+rollups/RollupService.cls | public static void runAfterMerge(String,List<SObject>)
+rollups/RollupService.cls | public static void runForSurvivors(String,Set<Id>)
+rollups/RollupService.cls | public static void startQueuedRecalculation()
+rollups/RollupTriggerHandler.cls | public RollupTriggerHandler()
+rollups/RollupTriggerHandler.cls | public class RollupTriggerHandler
+rollups/RollupsEngineExtension.cls | public RollupsEngineExtension()
+rollups/RollupsEngineExtension.cls | public class RollupsEngineExtension
+rollups/RollupsHealthCheckExtension.cls | public RollupsHealthCheckExtension()
+rollups/RollupsHealthCheckExtension.cls | public class RollupsHealthCheckExtension
+rollups/RollupsNightlyJobProvider.cls | public RollupsNightlyJobProvider()
+rollups/RollupsNightlyJobProvider.cls | public class RollupsNightlyJobProvider
+rollups/RollupsPostInstall.cls | public RollupsPostInstall()
+rollups/RollupsPostInstall.cls | public class RollupsPostInstall
+rollups/RollupsWhereUsedExtension.cls | public RollupsWhereUsedExtension()
+rollups/RollupsWhereUsedExtension.cls | public class RollupsWhereUsedExtension
+sampledata/SampleDataPackageHost.cls | public SampleDataPackageHost()
+sampledata/SampleDataPackageHost.cls | public class SampleDataPackageHost
+sampledata/SampleDataPostInstall.cls | public SampleDataPostInstall()
+sampledata/SampleDataPostInstall.cls | public class SampleDataPostInstall
+scholarships/AwardPaymentRulesHandler.cls | public AwardPaymentRulesHandler()
+scholarships/AwardPaymentRulesHandler.cls | public class AwardPaymentRulesHandler
+scholarships/OutboundFundsKit.cls | public List<Map<String,Object>> rows(String,List<Map<String,Object>>)
+scholarships/OutboundFundsKit.cls | public MigrationCheck verify(String)
+scholarships/OutboundFundsKit.cls | public OutboundFundsKit()
+scholarships/OutboundFundsKit.cls | public class OutboundFundsKit
+scholarships/ScholarshipFormAttachment.cls | public ScholarshipFormAttachment()
+scholarships/ScholarshipFormAttachment.cls | public class ScholarshipFormAttachment
+scholarships/ScholarshipsNightlyJobProvider.cls | public ScholarshipsNightlyJobProvider()
+scholarships/ScholarshipsNightlyJobProvider.cls | public class ScholarshipsNightlyJobProvider
+scholarships/ScholarshipsPortalExtension.cls | public ScholarshipsPortalExtension()
+scholarships/ScholarshipsPortalExtension.cls | public class ScholarshipsPortalExtension
+scholarships/ScholarshipsPostInstall.cls | public ScholarshipsPostInstall()
+scholarships/ScholarshipsPostInstall.cls | public class ScholarshipsPostInstall
+territory/TerritoryNightlyJobProvider.cls | public TerritoryNightlyJobProvider()
+territory/TerritoryNightlyJobProvider.cls | public class TerritoryNightlyJobProvider
+territory/TerritoryPostInstall.cls | public TerritoryPostInstall()
+territory/TerritoryPostInstall.cls | public class TerritoryPostInstall
+volunteers/ShiftScheduleTriggerHandler.cls | public ShiftScheduleTriggerHandler()
+volunteers/ShiftScheduleTriggerHandler.cls | public class ShiftScheduleTriggerHandler
+volunteers/V4sMigrationKit.cls | public List<Map<String,Object>> rows(String,List<Map<String,Object>>)
+volunteers/V4sMigrationKit.cls | public MigrationCheck verify(String)
+volunteers/V4sMigrationKit.cls | public V4sMigrationKit()
+volunteers/V4sMigrationKit.cls | public class V4sMigrationKit
+volunteers/VolunteerFormAttachment.cls | public VolunteerFormAttachment()
+volunteers/VolunteerFormAttachment.cls | public class VolunteerFormAttachment
+volunteers/VolunteerHoursDeleteGuardHandler.cls | public VolunteerHoursDeleteGuardHandler()
+volunteers/VolunteerHoursDeleteGuardHandler.cls | public class VolunteerHoursDeleteGuardHandler
+volunteers/VolunteerHoursTriggerHandler.cls | public VolunteerHoursTriggerHandler()
+volunteers/VolunteerHoursTriggerHandler.cls | public class VolunteerHoursTriggerHandler
+volunteers/VolunteerJobTriggerHandler.cls | public VolunteerJobTriggerHandler()
+volunteers/VolunteerJobTriggerHandler.cls | public class VolunteerJobTriggerHandler
+volunteers/VolunteerLetterTemplateTriggerHandler.cls | public VolunteerLetterTemplateTriggerHandler()
+volunteers/VolunteerLetterTemplateTriggerHandler.cls | public class VolunteerLetterTemplateTriggerHandler
+volunteers/VolunteerPersonDeleteHandler.cls | public VolunteerPersonDeleteHandler()
+volunteers/VolunteerPersonDeleteHandler.cls | public class VolunteerPersonDeleteHandler
+volunteers/VolunteerPublicPage.cls | public VolunteerPublicPage()
+volunteers/VolunteerPublicPage.cls | public class VolunteerPublicPage
+volunteers/VolunteerShiftTriggerHandler.cls | public VolunteerShiftTriggerHandler()
+volunteers/VolunteerShiftTriggerHandler.cls | public class VolunteerShiftTriggerHandler
+volunteers/VolunteerSignupTriggerHandler.cls | public VolunteerSignupTriggerHandler()
+volunteers/VolunteerSignupTriggerHandler.cls | public class VolunteerSignupTriggerHandler
+volunteers/VolunteersEngagementSignal.cls | public VolunteersEngagementSignal()
+volunteers/VolunteersEngagementSignal.cls | public class VolunteersEngagementSignal
+volunteers/VolunteersErasureExtension.cls | public VolunteersErasureExtension()
+volunteers/VolunteersErasureExtension.cls | public class VolunteersErasureExtension
+volunteers/VolunteersEventExtension.cls | public VolunteersEventExtension()
+volunteers/VolunteersEventExtension.cls | public class VolunteersEventExtension
+volunteers/VolunteersHealthCheckExtension.cls | public VolunteersHealthCheckExtension()
+volunteers/VolunteersHealthCheckExtension.cls | public class VolunteersHealthCheckExtension
+volunteers/VolunteersHouseholdDependentsExtension.cls | public VolunteersHouseholdDependentsExtension()
+volunteers/VolunteersHouseholdDependentsExtension.cls | public class VolunteersHouseholdDependentsExtension
+volunteers/VolunteersNightlyJobProvider.cls | public VolunteersNightlyJobProvider()
+volunteers/VolunteersNightlyJobProvider.cls | public class VolunteersNightlyJobProvider
+volunteers/VolunteersPortalExtension.cls | public VolunteersPortalExtension()
+volunteers/VolunteersPortalExtension.cls | public class VolunteersPortalExtension
+volunteers/VolunteersPostInstall.cls | public VolunteersPostInstall()
+volunteers/VolunteersPostInstall.cls | public class VolunteersPostInstall
+volunteers/VolunteersRecordGlanceExtension.cls | public VolunteersRecordGlanceExtension()
+volunteers/VolunteersRecordGlanceExtension.cls | public class VolunteersRecordGlanceExtension
+volunteers/VolunteersSampleData.cls | public VolunteersSampleData()
+volunteers/VolunteersSampleData.cls | public class VolunteersSampleData

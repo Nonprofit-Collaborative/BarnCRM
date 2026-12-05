@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>Core_ImportRow_Title</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import row card: title</shortDescription>
+        <value>Super Importer Row</value>
+    </labels>
+    <labels>
+        <fullName>Core_ImportRow_StatusLabel</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Import row card: status label</shortDescription>
+        <value>Status</value>
+    </labels>
+    <labels>
+        <fullName>Core_ImportRow_ReasonHeading</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import row card: rejection reason heading</shortDescription>
+        <value>Why It Was Rejected</value>
+    </labels>
+    <labels>
+        <fullName>Core_ImportRow_ColumnHeader</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Shared: column header, or a column of a grid</shortDescription>
+        <value>Column</value>
+    </labels>
+    <labels>
+        <fullName>Core_ImportRow_FileValueHeader</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import row card: file value header</shortDescription>
+        <value>File Value</value>
+    </labels>
+    <labels>
+        <fullName>Core_ImportRow_CorrectedHeader</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import row card: corrected value header</shortDescription>
+        <value>Corrected Value</value>
+    </labels>
+    <labels>
+        <fullName>Core_ImportRow_Save</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import row card: save button</shortDescription>
+        <value>Save Corrections</value>
+    </labels>
+    <labels>
+        <fullName>Core_ImportRow_RetryRow</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import row card: retry one row button</shortDescription>
+        <value>Retry This Row</value>
+    </labels>
+    <labels>
+        <fullName>Core_ImportRow_RetryAll</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import row card: retry all fixed rows button</shortDescription>
+        <value>Retry All Fixed Rows</value>
+    </labels>
+</CustomLabels>

@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>Core_Import_StepKind</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: heading of the first step's choice cards</shortDescription>
+        <value>What Are You Importing?</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_KindPeopleTitle</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: title of the people and organizations card</shortDescription>
+        <value>People and Organizations</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_KindGiftsTitle</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Import wizard: title of the gifts card</shortDescription>
+        <value>Gifts</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_KindObjectTitle</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: title of the one kind of record card</shortDescription>
+        <value>One Kind of Record</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_KindDeleteTitle</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: title of the delete by file card</shortDescription>
+        <value>Delete the Records a File Lists</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_KindTemplatesTitle</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: title of the your templates card</shortDescription>
+        <value>Your Templates</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_UseTemplate</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: button that chooses one template from the list</shortDescription>
+        <value>Use This Template</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_LastLoaded</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: words before the date a template last loaded a file</shortDescription>
+        <value>Last loaded</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_NotLoadedYet</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: a template that has never loaded a file</shortDescription>
+        <value>Not loaded yet</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_LoadsSummary</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: what a one-object template loads; {0} is the object</shortDescription>
+        <value>Loads: {0}</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_LoadsRelatedSummary</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: {0} is the object a template loads, {1} its related object</shortDescription>
+        <value>Loads: {0} (and {1})</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_DeletesSummary</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: what a delete by file template deletes; {0} is the object</shortDescription>
+        <value>Deletes: {0}</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_CreatesPeople</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: kind a template creates, in the creates list</shortDescription>
+        <value>people</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_CreatesSecondPerson</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: kind a template creates, in the creates list</shortDescription>
+        <value>a second person per row</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_CreatesHouseholds</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: kind a template creates, in the creates list</shortDescription>
+        <value>households</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_CreatesOrganizations</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: kind a template creates, in the creates list</shortDescription>
+        <value>organizations</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_CreatesAffiliations</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: kind a template creates, in the creates list</shortDescription>
+        <value>links between people and organizations</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_CreatesGifts</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: kind a template creates, in the creates list</shortDescription>
+        <value>gifts</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_CreatesAllocations</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: kind a template creates, in the creates list</shortDescription>
+        <value>fund allocations</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_CreatesSoftCredits</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: kind a template creates, in the creates list</shortDescription>
+        <value>soft credits</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_CreatesTributes</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: kind a template creates, in the creates list</shortDescription>
+        <value>tributes</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_CopyTemplateButton</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: button that starts a new template from the chosen one</shortDescription>
+        <value>Start a New Template From This One</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_CopyTemplateNameLabel</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: name box of the new template copied from another</shortDescription>
+        <value>New template name</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_CopyTemplateDefaultName</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Import wizard: starting name of a copied template; {0} is its source</shortDescription>
+        <value>Copy of {0}</value>
+    </labels>
+</CustomLabels>

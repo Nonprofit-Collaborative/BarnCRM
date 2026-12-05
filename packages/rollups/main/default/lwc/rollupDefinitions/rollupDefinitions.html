@@ -1,0 +1,407 @@
+<template>
+    <template lwc:if={helpReady}>
+    <lightning-card title={labels.title} icon-name={icons.rollups}>
+        <div class="slds-var-p-horizontal_medium slds-var-p-bottom_medium">
+            <p class="slds-var-m-bottom_small">{labels.intro}</p>
+
+            <template lwc:if={hasAnyRollup}>
+                <div class="slds-grid slds-wrap slds-gutters_x-small slds-var-m-bottom_small">
+                    <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4 slds-var-m-bottom_x-small">
+                        <c-barn-stat-tile label={labels.title} value={rollupCount} bordered align="start" data-id="rollup-count"></c-barn-stat-tile>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4 slds-var-m-bottom_x-small">
+                        <c-barn-stat-tile label={labels.columnActive} value={activeCount} bordered align="start" data-id="active-count"></c-barn-stat-tile>
+                    </div>
+                </div>
+            </template>
+
+            <template lwc:if={isReadOnly}>
+                <c-barn-notice class="slds-var-m-bottom_small" variant="info" message={labels.readOnly} data-id="read-only-notice"></c-barn-notice>
+            </template>
+
+            <template lwc:if={hasError}>
+                <c-barn-notice class="slds-var-m-bottom_small" variant="error" message={errorMessage} data-id="error-message"></c-barn-notice>
+            </template>
+
+            <template lwc:if={hasNotice}>
+                <c-barn-notice class="slds-var-m-bottom_small" variant="success" message={noticeMessage} data-id="notice-message"></c-barn-notice>
+            </template>
+
+            <template lwc:if={deleting}>
+                <c-barn-notice
+                    class="slds-var-m-bottom_small"
+                    variant="warning"
+                    data-id="delete-panel"
+                >
+                    <h3 id="delete-heading" class="slds-text-heading_small">{labels.deleteHeading}</h3>
+                    <p class="slds-var-m-vertical_x-small" data-id="delete-question">{deleteQuestion}</p>
+                    <lightning-radio-group
+                        name="deleteChoice"
+                        data-id="delete-choice"
+                        label={labels.deleteChoice}
+                        options={deleteOptions}
+                        value={deleteChoice}
+                        onchange={handleDeleteChoice}
+                    ></lightning-radio-group>
+                    <div class="slds-var-m-top_small">
+                        <lightning-button
+                            data-id="delete-cancel"
+                            label={labels.cancel}
+                            onclick={handleCancelDelete}
+                        ></lightning-button>
+                        <lightning-button
+                            class="slds-var-m-left_x-small"
+                            variant="destructive"
+                            data-id="delete-confirm"
+                            label={labels.deleteRollup}
+                            disabled={controlsDisabled}
+                            onclick={handleConfirmDelete}
+                        ></lightning-button>
+                    </div>
+                </c-barn-notice>
+            </template>
+
+            <div class="slds-box slds-box_x-small slds-var-m-bottom_small">
+                <p>
+                    <strong>{labels.freshnessTitle}:&nbsp;</strong>
+                    <template lwc:if={lastCalculated}>
+                        <lightning-formatted-date-time
+                            data-id="last-calculated"
+                            value={lastCalculated}
+                            year="numeric"
+                            month="short"
+                            day="2-digit"
+                            hour="2-digit"
+                            minute="2-digit"
+                        ></lightning-formatted-date-time>
+                    </template>
+                    <template lwc:else>
+                        <span data-id="never-calculated">{labels.neverCalculated}</span>
+                    </template>
+                </p>
+                <template lwc:if={isStale}>
+                    <c-barn-notice
+                        class="slds-var-m-vertical_x-small"
+                        variant="warning"
+                        message={labels.freshnessStale}
+                        data-id="stale-warning"
+                    ></c-barn-notice>
+                </template>
+                <p data-id="schedule-message">{scheduleMessage}</p>
+                <template lwc:if={nightlyScopeMessage}>
+                    <p class="slds-var-m-top_xx-small" data-id="nightly-scope-message">{nightlyScopeMessage}</p>
+                </template>
+                <template lwc:if={largeParentMessage}>
+                    <p class="slds-var-m-top_xx-small" data-id="large-parent-message">{largeParentMessage}</p>
+                </template>
+                <div class="slds-var-m-top_x-small">
+                    <lightning-button
+                        data-id="schedule-button"
+                        label={scheduleButtonLabel}
+                        disabled={controlsDisabled}
+                        onclick={handleSchedule}
+                    ></lightning-button>
+                    <lightning-button
+                        class="slds-var-m-left_x-small"
+                        data-id="recalculate-all"
+                        label={labels.recalculateAll}
+                        disabled={controlsDisabled}
+                        onclick={handleRecalculateAll}
+                    ></lightning-button>
+                    <lightning-button
+                        class="slds-var-m-left_x-small"
+                        data-id="restore-defaults"
+                        label={labels.restoreDefaults}
+                        disabled={controlsDisabled}
+                        onclick={handleRestoreDefaults}
+                    ></lightning-button>
+                    <template lwc:if={builder}>
+                        <lightning-button
+                            class="slds-var-m-left_x-small"
+                            variant="brand"
+                            data-id="new-rollup"
+                            label={labels.newRollup}
+                            disabled={controlsDisabled}
+                            onclick={handleNew}
+                        ></lightning-button>
+                        <lightning-button
+                            class="slds-var-m-left_x-small"
+                            data-id="export"
+                            label={labels.exportRollups}
+                            disabled={controlsDisabled}
+                            onclick={handleExport}
+                        ></lightning-button>
+                    </template>
+                    <template lwc:if={showBuilderLink}>
+                        <lightning-button
+                            class="slds-var-m-left_x-small"
+                            variant="base"
+                            data-id="open-builder"
+                            label={labels.openBuilder}
+                            onclick={handleOpenBuilder}
+                        ></lightning-button>
+                    </template>
+                </div>
+                <template lwc:if={estimate}>
+                    <div class="slds-box slds-var-m-top_small" data-id="estimate">
+                        <p role="status" data-id="estimate-summary">{estimate.summary}</p>
+                        <template lwc:if={estimate.workingHours}>
+                            <c-barn-notice
+                                class="slds-var-m-vertical_x-small"
+                                variant="warning"
+                                message={labels.workingHours}
+                                data-id="working-hours"
+                            ></c-barn-notice>
+                        </template>
+                        <div class="slds-var-m-top_x-small">
+                            <lightning-button
+                                data-id="cancel-estimate"
+                                label={labels.cancel}
+                                onclick={handleCancelEstimate}
+                            ></lightning-button>
+                            <lightning-button
+                                class="slds-var-m-left_x-small"
+                                data-id="start-now"
+                                label={labels.startNow}
+                                disabled={controlsDisabled}
+                                onclick={handleStartNow}
+                            ></lightning-button>
+                            <lightning-button
+                                class="slds-var-m-left_x-small"
+                                variant="brand"
+                                data-id="run-tonight"
+                                label={labels.runTonight}
+                                disabled={controlsDisabled}
+                                onclick={handleRunTonight}
+                            ></lightning-button>
+                        </div>
+                    </div>
+                </template>
+                <template lwc:if={builder}>
+                    <p class="slds-var-m-top_small slds-text-body_small slds-text-color_weak" data-id="drop-hint">{labels.dropHint}</p>
+                    <lightning-input
+                        type="file"
+                        data-id="import-file"
+                        label={labels.importFile}
+                        accept=".json"
+                        disabled={controlsDisabled}
+                        onchange={handleImportFile}
+                    ></lightning-input>
+                </template>
+                <template lwc:if={importRows}>
+                    <div class="slds-box slds-var-m-top_small" data-id="import">
+                        <table
+                            class="slds-table slds-table_cell-buffer slds-table_bordered slds-max-medium-table_stacked"
+                            aria-label={labels.importFile}
+                        >
+                            <thead>
+                                <tr class="slds-line-height_reset">
+                                    <th scope="col">{labels.columnRollup}</th>
+                                    <th scope="col">{labels.importColumn}</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template for:each={importRows} for:item="row">
+                                    <tr key={row.key} data-id="import-row">
+                                        <th scope="row" data-label={labels.columnRollup}>{row.name}</th>
+                                        <td data-label={labels.importColumn}>{row.text}</td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                        <template lwc:if={importText}>
+                            <div class="slds-var-m-top_x-small">
+                                <lightning-button
+                                    data-id="cancel-import"
+                                    label={labels.cancel}
+                                    onclick={handleCancelImport}
+                                ></lightning-button>
+                                <lightning-button
+                                    class="slds-var-m-left_x-small"
+                                    variant="brand"
+                                    data-id="apply-import"
+                                    label={labels.importApply}
+                                    disabled={importApplyDisabled}
+                                    onclick={handleApplyImport}
+                                ></lightning-button>
+                            </div>
+                        </template>
+                    </div>
+                </template>
+            </div>
+
+            <template lwc:if={isEmpty}>
+                <c-barn-empty-state
+                    illustration="setup"
+                    size="small"
+                    heading={labels.title}
+                    message={labels.emptyList}
+                    data-id="empty-message"
+                ></c-barn-empty-state>
+            </template>
+
+            <template lwc:if={hasAnyRollup}>
+                <lightning-input
+                    class="slds-var-m-bottom_small"
+                    type="search"
+                    data-id="search"
+                    label={labels.search}
+                    field-level-help={labels.searchHelp}
+                    value={searchTerm}
+                    onchange={handleSearch}
+                ></lightning-input>
+            </template>
+            <template lwc:if={noMatches}>
+                <c-barn-empty-state
+                    illustration="no-data"
+                    size="compact"
+                    heading={labels.noMatches}
+                    data-id="no-matches"
+                ></c-barn-empty-state>
+            </template>
+
+            <template lwc:if={hasRows}>
+                <div class="slds-scrollable_x">
+                    <table
+                        class="slds-table slds-table_cell-buffer slds-table_bordered"
+                        aria-label={labels.title}
+                        data-wide-table
+                    >
+                        <thead>
+                            <tr class="slds-line-height_reset">
+                                <th scope="col">{labels.columnRollup}</th>
+                                <th scope="col">{labels.columnCounts}</th>
+                                <th scope="col">{labels.columnStatus}</th>
+                                <th scope="col">{labels.columnMode}</th>
+                                <th scope="col">{labels.columnLastCalculated}</th>
+                                <th scope="col">{labels.columnActive}</th>
+                                <th scope="col">
+                                    <span class="slds-assistive-text">{labels.recalculate}</span>
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={groups} for:item="group">
+                                <tr key={group.key} class="slds-theme_shade" data-id="group-row">
+                                    <th scope="colgroup" colspan="7">
+                                        <strong>{group.heading}</strong>
+                                    </th>
+                                </tr>
+                            <template for:each={group.rows} for:item="row">
+                                <tr key={row.recordId} data-id="rollup-row">
+                                    <th scope="row">
+                                        <template lwc:if={row.exportable}>
+                                            <lightning-input
+                                                type="checkbox"
+                                                data-id={row.recordId}
+                                                data-action="select"
+                                                label={labels.exportSelect}
+                                                variant="label-hidden"
+                                                checked={row.selected}
+                                                disabled={controlsDisabled}
+                                                onchange={handleSelect}
+                                            ></lightning-input>
+                                        </template>
+                                        <div>{row.name}</div>
+                                        <div class="slds-text-body_small">{row.description}</div>
+                                        <template for:each={row.conflicts} for:item="conflict">
+                                            <c-barn-notice
+                                                key={conflict.key}
+                                                class="slds-var-m-top_xx-small"
+                                                variant="warning"
+                                                message={conflict.text}
+                                                data-id="conflict"
+                                            ></c-barn-notice>
+                                        </template>
+                                    </th>
+                                    <td class="slds-cell-wrap">
+                                        <div data-id="sentence">{row.sentence}</div>
+                                        <div class="slds-text-body_small slds-text-color_weak">
+                                            {row.counts}: {row.target}
+                                        </div>
+                                    </td>
+                                    <td data-id="status">
+                                        <c-barn-status-badge status={row.statusTone} label={row.status}></c-barn-status-badge>
+                                    </td>
+                                    <td>
+                                        <lightning-combobox
+                                            data-id={row.recordId}
+                                            label={labels.columnMode}
+                                            variant="label-hidden"
+                                            value={row.mode}
+                                            options={modeOptions}
+                                            disabled={controlsDisabled}
+                                            onchange={handleModeChange}
+                                        ></lightning-combobox>
+                                    </td>
+                                    <td>
+                                        <template lwc:if={row.hasLastCalculated}>
+                                            <lightning-formatted-date-time
+                                                value={row.lastCalculated}
+                                                year="numeric"
+                                                month="short"
+                                                day="2-digit"
+                                                hour="2-digit"
+                                                minute="2-digit"
+                                            ></lightning-formatted-date-time>
+                                        </template>
+                                        <template lwc:else>
+                                            {labels.neverCalculated}
+                                        </template>
+                                    </td>
+                                    <td>
+                                        <lightning-input
+                                            type="toggle"
+                                            data-id={row.recordId}
+                                            label={labels.columnActive}
+                                            variant="label-hidden"
+                                            checked={row.active}
+                                            disabled={controlsDisabled}
+                                            onchange={handleActiveToggle}
+                                        ></lightning-input>
+                                    </td>
+                                    <td>
+                                        <lightning-button
+                                            data-id={row.recordId}
+                                            label={labels.recalculate}
+                                            disabled={controlsDisabled}
+                                            onclick={handleRecalculate}
+                                        ></lightning-button>
+                                        <template lwc:if={builder}>
+                                            <lightning-button
+                                                class="slds-var-m-left_x-small"
+                                                data-id={row.recordId}
+                                                data-action="edit"
+                                                label={labels.edit}
+                                                disabled={controlsDisabled}
+                                                onclick={handleEdit}
+                                            ></lightning-button>
+                                            <lightning-button
+                                                class="slds-var-m-left_x-small"
+                                                data-id={row.recordId}
+                                                data-action="copy"
+                                                label={labels.copy}
+                                                disabled={controlsDisabled}
+                                                onclick={handleCopy}
+                                            ></lightning-button>
+                                            <lightning-button
+                                                class="slds-var-m-left_x-small"
+                                                data-id={row.recordId}
+                                                data-action="delete"
+                                                label={labels.deleteRollup}
+                                                disabled={controlsDisabled}
+                                                onclick={handleDelete}
+                                            ></lightning-button>
+                                        </template>
+                                    </td>
+                                </tr>
+                            </template>
+                            </template>
+                        </tbody>
+                    </table>
+                </div>
+            </template>
+        </div>
+    </lightning-card>
+    </template>
+</template>

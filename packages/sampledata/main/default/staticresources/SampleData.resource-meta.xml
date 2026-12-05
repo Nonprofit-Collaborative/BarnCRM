@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<StaticResource xmlns="http://soap.sforce.com/2006/04/metadata">
+  <cacheControl>Private</cacheControl>
+  <contentType>application/json</contentType>
+  <description>
+    Sample data, Core half: 200 households, 440 contacts, 25 organizations, 60 connections and
+    80 affiliations, loaded by SampleDataLoader. Regenerate with
+    scripts/data/generate-sample-data.py.
+  </description>
+</StaticResource>

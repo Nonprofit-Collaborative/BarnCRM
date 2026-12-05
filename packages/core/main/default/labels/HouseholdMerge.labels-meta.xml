@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>Core_HouseholdMerge_ComparisonTable</fullName>
+        <categories>Households</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Accessible name of the household comparison table</shortDescription>
+        <value>Household comparison</value>
+    </labels>
+    <labels>
+        <fullName>Core_HouseholdMerge_ColumnOther</fullName>
+        <categories>Households</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Comparison column heading for the household being merged away</shortDescription>
+        <value>The Other Household</value>
+    </labels>
+    <labels>
+        <fullName>Core_HouseholdMerge_ColumnThis</fullName>
+        <categories>Households</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Comparison column heading for the surviving household</shortDescription>
+        <value>This Household</value>
+    </labels>
+    <labels>
+        <fullName>Core_HouseholdMerge_ConfirmHeading</fullName>
+        <categories>Households</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Heading of the merge confirmation</shortDescription>
+        <value>This Cannot Be Undone</value>
+    </labels>
+    <labels>
+        <fullName>Core_HouseholdMerge_ErrorContext</fullName>
+        <categories>Households</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Error log context for a merge or a split</shortDescription>
+        <value>Household merge and split</value>
+    </labels>
+    <labels>
+        <fullName>Core_HouseholdMerge_KeepSurvivor</fullName>
+        <categories>Households</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Radio choice keeping the surviving household's value</shortDescription>
+        <value>Keep This One</value>
+    </labels>
+    <labels>
+        <fullName>Core_HouseholdMerge_KeepVictim</fullName>
+        <categories>Households</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Radio choice keeping the other household's value</shortDescription>
+        <value>Keep the Other One</value>
+    </labels>
+    <labels>
+        <fullName>Core_HouseholdMerge_KeepOtherInstead</fullName>
+        <categories>Households</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Link that keeps the other household and folds this one into it</shortDescription>
+        <value>Keep the Other Household Instead</value>
+    </labels>
+    <labels>
+        <fullName>Core_HouseholdMerge_KeepThisInstead</fullName>
+        <categories>Households</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Link that swaps back to keeping this household</shortDescription>
+        <value>Keep This Household Instead</value>
+    </labels>
+    <labels>
+        <fullName>Core_HouseholdMerge_MemberFromOther</fullName>
+        <categories>Households</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Badge on a member who is in the other household</shortDescription>
+        <value>From the other household</value>
+    </labels>
+    <labels>
+        <fullName>Core_HouseholdMerge_MemberFromThis</fullName>
+        <categories>Households</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Badge on a member who is in this household</shortDescription>
+        <value>From this household</value>
+    </labels>
+    <labels>
+        <fullName>Core_HouseholdMerge_MembersHeading</fullName>
+        <categories>Households</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Heading above the combined member list</shortDescription>
+        <value>Members After the Merge</value>
+    </labels>
+    <labels>
+        <fullName>Core_HouseholdMerge_MergeButton</fullName>
+        <categories>Households</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Button that opens the merge confirmation</shortDescription>
+        <value>Merge</value>
+    </labels>
+    <labels>
+        <fullName>Core_HouseholdMerge_SearchLabel</fullName>
+        <categories>Households</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Label of the household search box</shortDescription>
+        <value>Find the Other Household</value>
+    </labels>
+    <labels>
+        <fullName>Core_HouseholdMerge_SplitButton</fullName>
+        <categories>Households</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Button that opens the split confirmation</shortDescription>
+        <value>Split</value>
+    </labels>
+    <labels>
+        <fullName>Core_HouseholdMerge_SplitConfirmHeading</fullName>
+        <categories>Households</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Heading of the dialog shown before a split runs</shortDescription>
+        <value>Split This Household?</value>
+    </labels>
+    <labels>
+        <fullName>Core_HouseholdMerge_SplitExistingHousehold</fullName>
+        <categories>Households</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Split destination choice: a household that already exists</shortDescription>
+        <value>An existing household</value>
+    </labels>
+    <labels>
+        <fullName>Core_HouseholdMerge_SplitHeading</fullName>
+        <categories>Households</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Heading of the split member list</shortDescription>
+        <value>Choose Who Moves Out</value>
+    </labels>
+    <labels>
+        <fullName>Core_HouseholdMerge_SplitNewHousehold</fullName>
+        <categories>Households</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Split destination choice: a household to be created</shortDescription>
+        <value>A new household</value>
+    </labels>
+    <labels>
+        <fullName>Core_HouseholdMerge_Title</fullName>
+        <categories>Households</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Title of the merge and split card</shortDescription>
+        <value>Merge or Split Households</value>
+    </labels>
+</CustomLabels>

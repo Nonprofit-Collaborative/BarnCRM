@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>Core_Find_Title</fullName>
+        <categories>Find</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Title of the Find page.</shortDescription>
+        <value>Find</value>
+    </labels>
+    <labels>
+        <fullName>Core_Find_ChooseObject</fullName>
+        <categories>Find</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Placeholder of the object picker on the Find page.</shortDescription>
+        <value>Choose a kind of record</value>
+    </labels>
+    <labels>
+        <fullName>Core_Find_Columns</fullName>
+        <categories>Find</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Label of the column chooser on the Find page.</shortDescription>
+        <value>Columns</value>
+    </labels>
+    <labels>
+        <fullName>Core_Find_AvailableFields</fullName>
+        <categories>Find</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Left list heading of the column chooser.</shortDescription>
+        <value>Available fields</value>
+    </labels>
+    <labels>
+        <fullName>Core_Find_ChosenFields</fullName>
+        <categories>Find</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Right list heading of the column chooser.</shortDescription>
+        <value>Columns, in order</value>
+    </labels>
+    <labels>
+        <fullName>Core_Find_AddFieldsFrom</fullName>
+        <categories>Find</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Label of the picker that adds a related record's fields to the columns.</shortDescription>
+        <value>Add fields from</value>
+    </labels>
+    <labels>
+        <fullName>Core_Find_ChooseLookup</fullName>
+        <categories>Find</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Placeholder of the related record picker.</shortDescription>
+        <value>Choose a related record</value>
+    </labels>
+    <labels>
+        <fullName>Core_Find_Conditions</fullName>
+        <categories>Find</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Heading of the conditions section on the Find page.</shortDescription>
+        <value>Conditions</value>
+    </labels>
+    <labels>
+        <fullName>Core_Find_SortBy</fullName>
+        <categories>Find</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Label of the sort field picker.</shortDescription>
+        <value>Sort by</value>
+    </labels>
+    <labels>
+        <fullName>Core_Find_NoSort</fullName>
+        <categories>Find</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Sort picker option for no particular order.</shortDescription>
+        <value>No particular order</value>
+    </labels>
+    <labels>
+        <fullName>Core_Find_Direction</fullName>
+        <categories>Find</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Label of the sort direction picker.</shortDescription>
+        <value>Direction</value>
+    </labels>
+    <labels>
+        <fullName>Core_Find_Ascending</fullName>
+        <categories>Find</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Sort direction option: ascending.</shortDescription>
+        <value>A to Z or Oldest First</value>
+    </labels>
+    <labels>
+        <fullName>Core_Find_Descending</fullName>
+        <categories>Find</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Sort direction option: descending.</shortDescription>
+        <value>Z to A or Newest First</value>
+    </labels>
+    <labels>
+        <fullName>Core_Find_RowsToShow</fullName>
+        <categories>Find</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Label of the rows to show input.</shortDescription>
+        <value>Rows to show</value>
+    </labels>
+    <labels>
+        <fullName>Core_Find_Soql</fullName>
+        <categories>Find</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Label of the read only SOQL box on the Find page.</shortDescription>
+        <value>Technical query (SOQL), read only</value>
+    </labels>
+    <labels>
+        <fullName>Core_Find_Run</fullName>
+        <categories>Find</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Button that runs the query.</shortDescription>
+        <value>Run</value>
+    </labels>
+    <labels>
+        <fullName>Core_Find_Export</fullName>
+        <categories>Find</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Button that exports every matching record to CSV.</shortDescription>
+        <value>Export to CSV</value>
+    </labels>
+    <labels>
+        <fullName>Core_Find_ExportDone</fullName>
+        <categories>Find</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Notice when an export finished. {0}: rows exported.</shortDescription>
+        <value>Exported {0} rows.</value>
+    </labels>
+    <labels>
+        <fullName>Core_Find_SavedQueries</fullName>
+        <categories>Find</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Label of the saved query picker.</shortDescription>
+        <value>Saved searches</value>
+    </labels>
+    <labels>
+        <fullName>Core_Find_ChooseSaved</fullName>
+        <categories>Find</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Placeholder of the saved query picker.</shortDescription>
+        <value>Open a saved search</value>
+    </labels>
+    <labels>
+        <fullName>Core_Find_SharedBy</fullName>
+        <categories>Find</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Saved query option of another person. {0}: name, {1}: owner.</shortDescription>
+        <value>{0} (shared by {1})</value>
+    </labels>
+    <labels>
+        <fullName>Core_Find_QueryName</fullName>
+        <categories>Find</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Label of the saved query name input.</shortDescription>
+        <value>Search name</value>
+    </labels>
+    <labels>
+        <fullName>Core_Find_Share</fullName>
+        <categories>Find</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Checkbox that shares a saved query.</shortDescription>
+        <value>Show to everyone who uses Find</value>
+    </labels>
+    <labels>
+        <fullName>Core_Find_SaveAs</fullName>
+        <categories>Find</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Menu item that saves a copy of the query under a new name.</shortDescription>
+        <value>Save As</value>
+    </labels>
+    <labels>
+        <fullName>Core_Find_Delete</fullName>
+        <categories>Find</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Button that deletes the open saved query.</shortDescription>
+        <value>Delete</value>
+    </labels>
+    <labels>
+        <fullName>Core_Find_New</fullName>
+        <categories>Find</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Button that clears Find to start a new search.</shortDescription>
+        <value>New Search</value>
+    </labels>
+    <labels>
+        <fullName>Core_Find_DeleteConfirmHeading</fullName>
+        <categories>Find</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Heading of the dialog that confirms deleting a saved query.</shortDescription>
+        <value>Delete This Saved Search?</value>
+    </labels>
+    <labels>
+        <fullName>Core_Find_DeleteConfirmCancel</fullName>
+        <categories>Find</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Button that keeps the saved query instead of deleting it.</shortDescription>
+        <value>Keep It</value>
+    </labels>
+    <labels>
+        <fullName>Core_Find_GuideUrl</fullName>
+        <categories>Find</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Learn More link in the Find help: the admin guide page.</shortDescription>
+        <value>https://github.com/Nonprofit-Collaborative/BarnCRM/blob/main/docs/admin-guide/find.md</value>
+    </labels>
+    <labels>
+        <fullName>Core_Find_EmptyHeading</fullName>
+        <categories>Find</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Empty state heading before an object is chosen.</shortDescription>
+        <value>Choose What to Find</value>
+    </labels>
+    <labels>
+        <fullName>Core_Find_NoResultsHeading</fullName>
+        <categories>Find</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Empty state heading when a query matched nothing.</shortDescription>
+        <value>No Matching Records</value>
+    </labels>
+    <labels>
+        <fullName>Core_Find_ShowQuery</fullName>
+        <categories>Find</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Collapsed section holding the read-only SOQL and Type a Query.</shortDescription>
+        <value>Show Query</value>
+    </labels>
+    <labels>
+        <fullName>Core_Find_Results</fullName>
+        <categories>Find</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Heading over the Find results table.</shortDescription>
+        <value>Results</value>
+    </labels>
+    <labels>
+        <fullName>Core_Find_ExportMenu</fullName>
+        <categories>Find</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Menu holding Export to CSV, Excel and Files.</shortDescription>
+        <value>Export</value>
+    </labels>
+    <labels>
+        <fullName>Core_Find_ChangeRecords</fullName>
+        <categories>Find</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Menu holding Bulk Update and Bulk Delete.</shortDescription>
+        <value>Change Records</value>
+    </labels>
+    <labels>
+        <fullName>Core_Find_SaveHeading</fullName>
+        <categories>Find</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Heading over the save query fields.</shortDescription>
+        <value>Save This Search</value>
+    </labels>
+    <labels>
+        <fullName>Core_Find_MoreQueryActions</fullName>
+        <categories>Find</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Screen reader name of the menu next to Save (Save As, Delete).</shortDescription>
+        <value>More Search Actions</value>
+    </labels>
+</CustomLabels>

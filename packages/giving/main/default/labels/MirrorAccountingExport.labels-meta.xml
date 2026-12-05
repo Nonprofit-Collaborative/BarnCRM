@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+  <labels>
+    <fullName>Mirror_AccountingExport_Title</fullName>
+    <categories>Mirror, Accounting Export</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Accounting export page: heading</shortDescription>
+    <value>Accounting Export</value>
+  </labels>
+  <labels>
+    <fullName>Mirror_AccountingExport_AllFunds</fullName>
+    <categories>Mirror, Accounting Export</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Accounting export page: fund left empty</shortDescription>
+    <value>All funds</value>
+  </labels>
+  <labels>
+    <fullName>Mirror_AccountingExport_AllMethods</fullName>
+    <categories>Mirror, Accounting Export</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Accounting export page: payment method left empty</shortDescription>
+    <value>All payment methods</value>
+  </labels>
+    <labels>
+        <fullName>Mirror_AccountingExport_OnlyUnposted</fullName>
+        <categories>Mirror, Accounting Export</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Only unposted gifts checkbox</shortDescription>
+        <value>Only gifts not yet posted</value>
+    </labels>
+    <labels>
+        <fullName>Mirror_AccountingExport_MarkPosted</fullName>
+        <categories>Mirror, Accounting Export</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Mark posted button</shortDescription>
+        <value>Mark These Gifts Posted</value>
+    </labels>
+</CustomLabels>

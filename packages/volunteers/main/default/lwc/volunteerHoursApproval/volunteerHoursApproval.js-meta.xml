@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+  <apiVersion>67.0</apiVersion>
+  <description>
+    The Approve Hours screen: volunteer hours waiting for a coordinator, a page at a time, with
+    Approve, Reject with a reason, and Reopen.
+  </description>
+  <isExposed>true</isExposed>
+  <masterLabel>Approve Hours</masterLabel>
+  <targets>
+    <target>lightning__AppPage</target>
+    <target>lightning__Tab</target>
+  </targets>
+</LightningComponentBundle>

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>Core_Relationship_AddButton</fullName>
+        <categories>Relationships</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Relationship card: button that opens the new relationship form</shortDescription>
+        <value>Add Relationship</value>
+    </labels>
+    <labels>
+        <fullName>Core_Relationship_AddFormTitle</fullName>
+        <categories>Relationships</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Relationship card: heading above the new relationship form</shortDescription>
+        <value>New Relationship</value>
+    </labels>
+    <labels>
+        <fullName>Core_Relationship_Duplicate</fullName>
+        <categories>Relationships</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Save refused: relationship on file; {0} person, {1} other, {2} record</shortDescription>
+        <value>{0} already has this relationship with {1}. Open {2} to change it.</value>
+    </labels>
+    <labels>
+        <fullName>Core_Relationship_EmptyHeading</fullName>
+        <categories>Relationships</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Relationship card: heading when the person has no relationships yet</shortDescription>
+        <value>No Relationships Yet</value>
+    </labels>
+    <labels>
+        <fullName>Core_Relationship_EndAction</fullName>
+        <categories>Relationships</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Relationship and affiliation row menu: set the End Date to today</shortDescription>
+        <value>End It</value>
+    </labels>
+    <labels>
+        <fullName>Core_Relationship_Loading</fullName>
+        <categories>Relationships</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Relationship card: what a screen reader hears while the card loads</shortDescription>
+        <value>Loading relationships</value>
+    </labels>
+    <labels>
+        <fullName>Core_Relationship_PersonAmbiguous</fullName>
+        <categories>Relationships</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Save refused: both contact and account lookup filled in for one person</shortDescription>
+        <value>Choose each person once: fill in one person field on each side of the relationship, not two.</value>
+    </labels>
+    <labels>
+        <fullName>Core_Relationship_PersonRequired</fullName>
+        <categories>Relationships</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Save refused: one of the two people is missing</shortDescription>
+        <value>A relationship needs a person on each side.</value>
+    </labels>
+    <labels>
+        <fullName>Core_Relationship_SamePerson</fullName>
+        <categories>Relationships</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Save refused: the two sides name the same person</shortDescription>
+        <value>A relationship needs two different people.</value>
+    </labels>
+</CustomLabels>

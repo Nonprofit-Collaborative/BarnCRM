@@ -1,0 +1,30 @@
+/**
+ * Giving's receipts and acknowledgment ledger are refused by a one-object load through Core's
+ * extension seam, and its everyday records are not.
+ */
+// runs-as: deploying user (pure logic: resolves the extension seam and reads describe, no DML or SOQL)
+@IsTest(testFor='ApexClass:GivingDataProtectionExtension')
+private class GivingDataProtectionExtensionTest {
+	@IsTest
+	static void receiptsAndTheAcknowledgmentLedgerAreProtected() {
+		Set<Schema.SObjectType> objects = new GivingDataProtectionExtension().protectedObjects();
+		Assert.isTrue(objects.contains(Receipt__c.SObjectType), 'Receipts.');
+		Assert.isTrue(objects.contains(Receipt_Number_Sequence__c.SObjectType), 'Receipt number sequences.');
+		Assert.isTrue(objects.contains(Acknowledgment__c.SObjectType), 'Acknowledgments.');
+		Assert.isNotNull(
+			DataProtectedFields.objectRefusal(Merge_Journal__c.SObjectType),
+			'Their runs are Run Log rows, which Core protects.'
+		);
+	}
+
+	@IsTest
+	static void coreFindsItAndRefusesThoseObjects() {
+		Assert.isTrue(
+			DataProtectionExtensions.protectedObjects().contains(Receipt__c.SObjectType),
+			'Core resolves Giving by name.'
+		);
+		Assert.isNotNull(DataProtectedFields.objectRefusal(Receipt__c.SObjectType), 'A receipt is never loaded.');
+		Assert.isNotNull(DataProtectedFields.objectRefusal(Acknowledgment__c.SObjectType), 'Nor an acknowledgment.');
+		Assert.isNull(DataProtectedFields.objectRefusal(Fund__c.SObjectType), 'A fund is an everyday record.');
+	}
+}

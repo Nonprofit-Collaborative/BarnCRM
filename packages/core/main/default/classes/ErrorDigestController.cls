@@ -1,0 +1,103 @@
+/**
+ * The error digest panel on the Error Log page of the BarnCRM Settings console.
+ *
+ * It answers what an administrator asks about a job that sends email: is it on, when does it
+ * run next, when did it last run and what did it do, and who gets it. It carries the only two
+ * ways a digest is ever sent, so the `Manage_BarnCRM_Settings` permission checked here is the
+ * authorization for what the job does afterwards. Anybody who can open the
+ * console can read the panel.
+ */
+public with sharing class ErrorDigestController {
+	private static final UserErrors.Screen ERRORS = new UserErrors.Screen(
+		null,
+		'Core',
+		'Core_ErrorDigest_UnexpectedError'
+	);
+
+	/** Raised with a message the panel shows as it is. */
+	public class ErrorDigestException extends Exception {
+	}
+
+	/** The panel, in one round trip. */
+	public class DigestView {
+		@AuraEnabled
+		public Boolean canManage;
+		@AuraEnabled
+		public Boolean scheduled;
+		@AuraEnabled
+		public Datetime nextRunAt;
+		@AuraEnabled
+		public Datetime lastRun;
+		@AuraEnabled
+		public String lastRunSummary;
+		/** The names of the people the next digest goes to. */
+		@AuraEnabled
+		public List<String> recipients;
+		/** True when nobody is listed, so it goes to everyone who administers BarnCRM. */
+		@AuraEnabled
+		public Boolean toAdministrators;
+	}
+
+	@AuraEnabled(cacheable=true)
+	public static DigestView getDigest() {
+		try {
+			return currentView();
+		} catch (Exception caught) {
+			throw ERRORS.wrap(caught, 'Error digest page');
+		}
+	}
+
+	/** Starts or stops the daily digest job. */
+	@AuraEnabled
+	public static DigestView setSchedule(Boolean scheduled) {
+		try {
+			requirePermission();
+			if (scheduled == true) {
+				ErrorDigestScheduler.start();
+			} else {
+				ErrorDigestScheduler.stop();
+			}
+			return currentView();
+		} catch (Exception caught) {
+			throw ERRORS.wrap(caught, 'Schedule the error digest');
+		}
+	}
+
+	/** Sends a digest now, whatever the frequency says; nothing is sent when nothing is new. */
+	@AuraEnabled
+	public static DigestView sendNow() {
+		try {
+			requirePermission();
+			ErrorDigestService.sendNow();
+			return currentView();
+		} catch (Exception caught) {
+			throw ERRORS.wrap(caught, 'Send the error digest now');
+		}
+	}
+
+	private static DigestView currentView() {
+		String recipients = SettingsService.coreText('Error_Digest_Recipients__c');
+		DigestView view = new DigestView();
+		view.canManage = canManage();
+		view.nextRunAt = ErrorDigestScheduler.nextRunAt();
+		view.scheduled = view.nextRunAt != null;
+		view.lastRun = SettingsState.moment(ErrorDigestWriter.LAST_RUN);
+		view.lastRunSummary = SettingsState.text(ErrorDigestWriter.LAST_SUMMARY);
+		view.toAdministrators = String.isBlank(recipients);
+		view.recipients = new List<String>();
+		for (User recipient : ErrorDigestRecipients.resolve(recipients)) {
+			view.recipients.add(recipient.Name);
+		}
+		return view;
+	}
+
+	private static Boolean canManage() {
+		return BarnCRMPermissions.canManageSettings();
+	}
+
+	private static void requirePermission() {
+		if (!canManage()) {
+			throw new ErrorDigestException(BarnHelp.text('Core', 'Core_ErrorDigest_PermissionRequired'));
+		}
+	}
+}

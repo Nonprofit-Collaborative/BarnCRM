@@ -1,0 +1,5 @@
+# @AuraEnabled methods allowed to take a custom Apex type as a parameter
+# (scripts/ci/check-aura-param-types.py). One per line: `Class.method | reason`; the reason is
+# mandatory. Such a parameter arrives empty in a namespaced org, so an entry needs a reason the
+# method is never called from a component there. An entry fails once the method no longer
+# takes a custom type, so the list only shrinks.

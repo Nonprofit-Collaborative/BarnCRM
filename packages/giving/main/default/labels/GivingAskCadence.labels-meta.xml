@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+  <labels>
+    <fullName>Giving_AskReminder_Subject</fullName>
+    <categories>Giving, Ask Cadence</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Ask reminder task: subject, with the donor's name</shortDescription>
+    <value>Ask {0}: next ask is due</value>
+  </labels>
+  <labels>
+    <fullName>Giving_NightlyJobs_AskRemindersName</fullName>
+    <categories>Giving, Nightly Jobs</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Nightly jobs page: the ask reminders job and when it runs</shortDescription>
+    <value>Ask Reminders</value>
+  </labels>
+</CustomLabels>

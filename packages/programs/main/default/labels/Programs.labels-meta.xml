@@ -1,0 +1,707 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>Programs_Schedule_CreateNow</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Session schedule: create its missing sessions now</shortDescription>
+        <value>Create Sessions Now</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Schedule_RemoveFuture</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Session schedule: remove its unattended future sessions</shortDescription>
+        <value>Remove Future Sessions</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Schedule_SaveRepeating</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Schedule sessions: save the pattern as a repeating schedule</shortDescription>
+        <value>Save as Repeating Schedule</value>
+    </labels>
+    <labels>
+        <fullName>Programs_RecordService_Title</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Record Service action: heading</shortDescription>
+        <value>Record Service</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Roster_Title</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Program Roster panel title</shortDescription>
+        <value>Program Roster</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Roster_Enroll</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Button that opens the enroll form</shortDescription>
+        <value>Enroll Someone</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Roster_ShowEnded</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Toggle that also lists completed and withdrawn enrollments</shortDescription>
+        <value>Show Ended</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Roster_Caption</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Roster table caption; {0} is the program name</shortDescription>
+        <value>Enrollments in {0}</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Roster_StageFor</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Hidden label of a row stage picker; {0} is the person name</shortDescription>
+        <value>Stage for {0}</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Roster_Added</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>A person was enrolled from the panel</shortDescription>
+        <value>Enrollment added.</value>
+    </labels>
+    <labels>
+        <fullName>Programs_HealthCheck_OpenAfterEndTitleOne</fullName>
+        <categories>HealthCheck</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Health Check: one enrollment open in an ended program</shortDescription>
+        <value>1 Enrollment Is Still Open in a Program That Has Ended</value>
+    </labels>
+    <labels>
+        <fullName>Programs_HealthCheck_OpenAfterEndTitle</fullName>
+        <categories>HealthCheck</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Health Check: enrollments open in ended programs; {0} is how many</shortDescription>
+        <value>{0} Enrollments Are Still Open in Programs That Have Ended</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Log_Title</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Title of the Service Delivery Log panel</shortDescription>
+        <value>Service Delivery Log</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Log_UnsavedTitle</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Service Delivery Log: heading of the unsaved attendance question</shortDescription>
+        <value>Save Attendance First?</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Log_Service</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Service Delivery Log: service picker</shortDescription>
+        <value>Service</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Log_Quantity</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Service Delivery Log: quantity column; {0} is the unit</shortDescription>
+        <value>Quantity ({0})</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Log_NotRecorded</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Service Delivery Log: no attendance yet</shortDescription>
+        <value>Not Recorded</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Log_MarkAllPresent</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Service Delivery Log: mark everyone not recorded as present</shortDescription>
+        <value>Mark All Present</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Log_AttendanceFor</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Hidden label of a person's attendance picker; {0} is the person</shortDescription>
+        <value>Attendance for {0}</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Log_QuantityFor</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Hidden label of a person's quantity box; {0} is the person</shortDescription>
+        <value>Quantity for {0}</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Settings_Title</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Programs settings page title</shortDescription>
+        <value>Programs Settings</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Settings_PicklistsTitle</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Intake picklists card title</shortDescription>
+        <value>Intake and Eligibility Picklists</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Settings_Default</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>A picklist's default; {0} is the value</shortDescription>
+        <value>Default: {0}</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Settings_ChangeInSetup</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Link to change a picklist's values in Setup</shortDescription>
+        <value>Change in Setup</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Settings_ChangeFor</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Accessible name of the Setup link; {0} is the field</shortDescription>
+        <value>Change {0} in Setup</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Settings_PrivacyTitle</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Programs settings: privacy card title</shortDescription>
+        <value>Participant Privacy</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Settings_PrivacyLegend</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Programs settings: privacy choice legend</shortDescription>
+        <value>Who sees enrollments and service deliveries</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Settings_PrivacyShared</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Programs settings: Shared preset</shortDescription>
+        <value>Shared: everyone with a Programs permission set</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Settings_PrivacyPrivate</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Programs settings: Private preset</shortDescription>
+        <value>Private: the record's owner, their managers and Programs Admin</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Settings_PrivacyDefault</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Programs settings: the preset's default</shortDescription>
+        <value>Default: Shared</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Person_LastService</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Programs card: last service, before its date</shortDescription>
+        <value>Last service:</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Person_ServicesAttended</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Programs card: services attended, {0} is the count</shortDescription>
+        <value>({0} attended in all)</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Dashboard_Title</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Programs Home: page title</shortDescription>
+        <value>Programs Home</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Dashboard_ThisMonth</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Programs dashboard: period choice</shortDescription>
+        <value>This Month</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Dashboard_LastMonth</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Programs dashboard: period choice</shortDescription>
+        <value>Last Month</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Dashboard_ThisYear</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Programs dashboard: period choice</shortDescription>
+        <value>This Year</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Dashboard_LastYear</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Programs dashboard: period choice</shortDescription>
+        <value>Last Year</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Dashboard_Last12Months</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Programs dashboard: period choice</shortDescription>
+        <value>Last 12 Months</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Dashboard_ActivePrograms</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Programs dashboard: tile and column</shortDescription>
+        <value>Active Programs</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Dashboard_OpenEnrollments</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Programs dashboard: tile and column</shortDescription>
+        <value>Open Enrollments</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Dashboard_NewEnrollments</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Programs dashboard: tile and column</shortDescription>
+        <value>New Enrollments</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Dashboard_PeopleServed</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Programs dashboard: tile and column</shortDescription>
+        <value>People Served</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Dashboard_Delivered</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Programs dashboard: tile and column</shortDescription>
+        <value>Services Delivered</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Dashboard_AttendanceRate</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Programs dashboard: tile and column</shortDescription>
+        <value>Attendance Rate</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Dashboard_ByProgram</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Programs dashboard: table card title</shortDescription>
+        <value>By Program</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Dashboard_NoRate</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Programs dashboard: attendance rate with no deliveries</shortDescription>
+        <value>None yet</value>
+    </labels>
+    <labels>
+        <fullName>Programs_HealthCheck_NpcProgramsTitle</fullName>
+        <categories>HealthCheck</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Health Check title: Nonprofit Cloud Program Management is in the org</shortDescription>
+        <value>Nonprofit Cloud Program Management Is Also in This Org</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Plan_Title</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Service plan panel title</shortDescription>
+        <value>Service Plan</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Plan_AddGoal</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Service plan: add a goal button</shortDescription>
+        <value>Add Goal</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Plan_EditGoal</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Service plan: edit a goal button</shortDescription>
+        <value>Edit Goal</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Plan_Goal</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Service plan: goal name field label</shortDescription>
+        <value>Goal</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Plan_NextReview</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Service plan: next review field label</shortDescription>
+        <value>Next Review</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Plan_Target</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Goal or step target; {0} is the date</shortDescription>
+        <value>Target {0}</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Plan_Assigned</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Goal or step owner; {0} is the staff member's name</shortDescription>
+        <value>Assigned to {0}</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Plan_NextReviewOn</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Goal next review; {0} is the date</shortDescription>
+        <value>Next review {0}</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Plan_LastReviewedOn</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Goal last review; {0} is the date</shortDescription>
+        <value>Last reviewed {0}</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Plan_ClosedOn</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Goal closed; {0} is the date</shortDescription>
+        <value>Closed {0}</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Plan_ReviewDue</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Service plan: badge on a goal past its review date</shortDescription>
+        <value>Review due</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Plan_WorksToward</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Goal outcome; {0} is the outcome and its logic model</shortDescription>
+        <value>Works toward {0}</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Plan_NewStep</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Service plan: new step input label</shortDescription>
+        <value>New step</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Plan_NewStepFor</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>New step input label; {0} is the goal</shortDescription>
+        <value>New step for {0}</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Plan_MarkReviewed</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Service plan: mark a goal reviewed button</shortDescription>
+        <value>Mark Reviewed</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Plan_SaveReview</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Service plan: save a review button</shortDescription>
+        <value>Save Review</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Plan_Notes</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Service plan: case notes heading under a goal</shortDescription>
+        <value>Case Notes</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Plan_NewNote</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Service plan: new case note button</shortDescription>
+        <value>New Note</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Cohort_AddPeople</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Cohort members: add section heading</shortDescription>
+        <value>Add People</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Cohort_AddToCohort</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Cohort members: add button</shortDescription>
+        <value>Add to Cohort</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Cohort_AddToList</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Cohort members: add a picked person to the list</shortDescription>
+        <value>Add to List</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Cohort_Candidates</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Cohort members: open enrollments in no cohort</shortDescription>
+        <value>Enrolled in the program, not in a cohort</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Cohort_Chosen</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Cohort members: how many chosen; {0} is the count</shortDescription>
+        <value>Chosen: {0}</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Cohort_MemberCount</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Cohort members: member count; {0} is the count</shortDescription>
+        <value>Members ({0})</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Cohort_NotAdded</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Cohort members: heading over the refused people</shortDescription>
+        <value>Not Added</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Cohort_RemoveFor</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Cohort members: remove button title; {0} is the person</shortDescription>
+        <value>Remove {0} from the cohort</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Cohort_SelectAll</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Cohort members: tick every open enrollment</shortDescription>
+        <value>Select All</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Cohort_SomeoneElse</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Cohort members: pick other people</shortDescription>
+        <value>Someone else</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Cohort_TakeOffList</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Cohort members: take a picked person off the list; {0} is the person</shortDescription>
+        <value>Take {0} off the list</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Cohort_TickFor</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Cohort members: tick box title; {0} is the person</shortDescription>
+        <value>Add {0} to the cohort</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Cohort_Title</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Cohort members: panel title</shortDescription>
+        <value>Cohort Members</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Log_SessionCohort</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Service delivery log: whose session; {0} is the cohort</shortDescription>
+        <value>Cohort: {0}</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Log_SessionEveryone</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Service delivery log: session with no cohort</shortDescription>
+        <value>Everyone enrolled in the program</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Log_SessionOf</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Service delivery log: session heading; {0} service, {1} date</shortDescription>
+        <value>{0} on {1}</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Schedule_EndTime</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Schedule sessions: end time</shortDescription>
+        <value>End Time</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Schedule_Schedule</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Schedule sessions: schedule button</shortDescription>
+        <value>Schedule</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Schedule_StartTime</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Schedule sessions: start time</shortDescription>
+        <value>Start Time</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Schedule_Title</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Schedule sessions: panel title</shortDescription>
+        <value>Schedule Sessions</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Schedule_Weekdays</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Schedule sessions: weekday choices</shortDescription>
+        <value>Days of the Week</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Glance_Title</fullName>
+        <categories>Programs, Record pages</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Programs at a Glance card title</shortDescription>
+        <value>Programs at a Glance</value>
+    </labels>
+    <labels>
+        <fullName>Programs_Enroll</fullName>
+        <categories>Programs</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Button that opens a new enrollment for a person</shortDescription>
+        <value>Enroll</value>
+    </labels>
+</CustomLabels>

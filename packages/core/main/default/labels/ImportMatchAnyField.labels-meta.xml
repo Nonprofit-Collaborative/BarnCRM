@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>Core_Import_OperationUpdateByField</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: the Update by a matching field load operation</shortDescription>
+        <value>Update by a field you choose</value>
+    </labels>
+</CustomLabels>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+  <apiVersion>67.0</apiVersion>
+  <description>
+    Shared filter builder: rows of field, operator and value plus optional condition logic over
+    one object. Used by Find, Rollup Builder, Super Transformer and
+    Territory Management's rules.
+  </description>
+  <isExposed>true</isExposed>
+</LightningComponentBundle>

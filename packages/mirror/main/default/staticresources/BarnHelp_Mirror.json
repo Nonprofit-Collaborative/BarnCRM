@@ -1,0 +1,18 @@
+{
+  "languages": ["en"],
+  "texts": {
+    "Mirror_CaseRequests_ErrorNotReached": "Could not reach the service provider. Check the Barn_Request_Provider named credential in Setup.",
+    "Mirror_CaseRequests_ErrorUnreadable": "The answer from the service provider could not be read. The Case is sent again by the next run.",
+    "Mirror_CaseRequests_ErrorRefused": "The service provider refused the Case ({0}). Check the Request Connection in their org and the named credential in yours.",
+    "Mirror_CaseRequests_NotReached": "{0}: the service provider could not be reached: {1}",
+    "Mirror_CaseRequests_Refused": "{0}: the service provider answered {1}.",
+    "Mirror_CaseRequests_Unreadable": "{0}: the answer from the service provider could not be read ({1}).",
+    "Mirror_CaseRequests_StatusCall": "Reading request status",
+    "Mirror_CaseRequests_Title": "Cases Sent to a Service Provider",
+    "Mirror_CaseRequests_HourlyScheduled": "Checks every hour at a quarter past, only while a request or a Case of the chosen Type is open. Switch this step off to stop the hourly check.",
+    "Mirror_CaseRequests_HourlyNotScheduled": "The hourly check is not scheduled yet. It starts with the next nightly run, or click Run Now to start it at once.",
+    "Mirror_HealthCheck_HouseholdDriftDetail": "{0} accounts have a Household Model that disagrees with Nonprofit Cloud, for example {1}. Each is a BarnCRM household with a Nonprofit Cloud household group but not marked Converted, marked Nonprofit Cloud with no Nonprofit Cloud household group, or marked Converted but no longer a BarnCRM household. Nothing is changed for you: set Household Model on each account, or run or undo Convert Nonprofit Cloud Households in BarnCRM Settings, General.",
+    "Mirror_HealthCheck_HouseholdDriftTitle": "Household Model Disagrees With Nonprofit Cloud",
+    "Mirror_NpcHouseholds_MembersUnreadable": "The Nonprofit Cloud household members could not be joined to their households: the running user cannot read Account Contact Relation Account or Contact. The households were read without members. Give the user read access to those fields and run the preview again."
+  }
+}

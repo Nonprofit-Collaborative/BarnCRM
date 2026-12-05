@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>Rollups_RollupBuilder_DlrsImportTitle</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import from DLRS wizard title</shortDescription>
+        <value>Import From DLRS</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupBuilder_DlrsImportStepChoose</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import from DLRS step name</shortDescription>
+        <value>Choose</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupBuilder_DlrsImportCanCopy</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import from DLRS heading over the rollups that can be copied</shortDescription>
+        <value>Can Be Copied</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupBuilder_DlrsImportStays</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import from DLRS heading over the rollups that cannot be copied</shortDescription>
+        <value>Stays in DLRS</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupBuilder_DlrsImportFills</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import from DLRS or NPSP line; {0} is the field, {1} the operation</shortDescription>
+        <value>Fills {0}. Operation: {1}.</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupBuilder_DlrsImportCopy</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import from DLRS button that copies the chosen rollups</shortDescription>
+        <value>Copy Switched Off</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupBuilder_DlrsImportActive</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import from DLRS outcome once a copy is on</shortDescription>
+        <value>Turned on.</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupBuilder_DlrsImportValueNow</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import from DLRS compare column: the value DLRS wrote</shortDescription>
+        <value>Value Now (DLRS)</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupBuilder_DlrsImportValueBarn</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import from DLRS compare column: the value BarnCRM calculates</shortDescription>
+        <value>BarnCRM Value</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupBuilder_DlrsImportSame</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import from DLRS compare result when both values agree</shortDescription>
+        <value>Same</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupBuilder_NpspImportTitle</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import from NPSP title and button</shortDescription>
+        <value>Import From NPSP</value>
+    </labels>
+</CustomLabels>

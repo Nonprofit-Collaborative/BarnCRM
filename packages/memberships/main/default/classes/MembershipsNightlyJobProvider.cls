@@ -1,0 +1,15 @@
+/**
+ * The class Core finds by name (registered in its catalog row) to add the Memberships step,
+ * renewals, lapse handling and reminders, to the one nightly run.
+ */
+@NamespaceAccessible
+public with sharing class MembershipsNightlyJobProvider implements NightlyStepProvider {
+	@NamespaceAccessible
+	public MembershipsNightlyJobProvider() {
+		// Built by name from Core (NightlyJobs), so it needs a public constructor.
+	}
+
+	public List<NightlyStep> nightlySteps() {
+		return new List<NightlyStep>{ MembershipRenewals.step() };
+	}
+}

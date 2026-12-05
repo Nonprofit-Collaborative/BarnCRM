@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+  <compactLayoutAssignment>Run_Log_Compact</compactLayoutAssignment>
+  <deploymentStatus>Deployed</deploymentStatus>
+  <description>
+    The Run Log: what a BarnCRM tool or job keeps so it can show progress or be undone, one row
+    per item, by Kind: Merge (one merge), Scan and Deactivation (an automation snapshot), Migration (one Migration Kit run), Household Adoption (one
+    adopted Account), Connection (one replaced connector key), Receipt Run,
+    Acknowledgment Run and Territory Run. Every query reads one kind. Public Read
+    Only: each audience's permission set grants the object and only its own kinds' fields, so
+    someone outside an audience sees that a row exists (number, kind, status, dates) and nothing
+    it holds. BarnCRM processes write the rows; BarnCRM Admin changes all of them.
+  </description>
+  <enableActivities>false</enableActivities>
+  <enableBulkApi>true</enableBulkApi>
+  <enableFeeds>false</enableFeeds>
+  <enableHistory>false</enableHistory>
+  <enableReports>true</enableReports>
+  <enableSearch>false</enableSearch>
+  <enableSharing>true</enableSharing>
+  <enableStreamingApi>true</enableStreamingApi>
+  <externalSharingModel>Private</externalSharingModel>
+  <label>Run Log</label>
+  <nameField>
+    <displayFormat>RL-{000000}</displayFormat>
+    <label>Run Log Number</label>
+    <type>AutoNumber</type>
+  </nameField>
+  <pluralLabel>Run Logs</pluralLabel>
+  <sharingModel>Read</sharingModel>
+  <visibility>Public</visibility>
+</CustomObject>

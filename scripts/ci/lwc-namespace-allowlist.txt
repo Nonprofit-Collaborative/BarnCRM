@@ -1,0 +1,12 @@
+# Custom names an LWC writes as text that check-lwc-namespace.py would flag, each with its reason.
+# Format: `path: literal`. A stale entry (nothing matches it) fails the check, so remove a line
+# when its literal goes. New code must not be added here without a reason above the line.
+
+# Match Source form: keys of the plain values map MatchSourceController.getView returns and
+# CustomMetadataManagerService.save qualifies server side (NamespaceUtil.qualify); never handed
+# to Lightning Data Service.
+packages/core/main/default/lwc/matchSourceModal/matchSourceModal.js: Object_Name__c
+packages/core/main/default/lwc/matchSourceModal/matchSourceModal.js: Value_Field__c
+packages/core/main/default/lwc/matchSourceModal/matchSourceModal.js: Postal_Code_Field__c
+packages/core/main/default/lwc/matchSourceModal/matchSourceModal.js: Parent_Field__c
+packages/core/main/default/lwc/matchSourceModal/matchSourceModal.js: Normalization__c

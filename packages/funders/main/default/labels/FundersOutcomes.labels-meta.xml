@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>Funders_Outcomes_Title</fullName>
+        <categories>Funders</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Logic Model Outcomes card title</shortDescription>
+        <value>Logic Model Outcomes</value>
+    </labels>
+    <labels>
+        <fullName>Funders_Outcomes_Saved</fullName>
+        <categories>Funders</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Outcome saved on a requirement</shortDescription>
+        <value>Outcome saved.</value>
+    </labels>
+    <labels>
+        <fullName>Funders_Outcomes_PeriodLine</fullName>
+        <categories>Funders</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>One indicator period: {0} period name, {1} target, {2} result</shortDescription>
+        <value>{0}: target {1}, result {2}</value>
+    </labels>
+    <labels>
+        <fullName>Funders_Outcomes_NotSet</fullName>
+        <categories>Funders</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>A target or result with no value</shortDescription>
+        <value>not set</value>
+    </labels>
+</CustomLabels>

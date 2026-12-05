@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>Rollups_RollupBuilder_InstantTitle</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Instant totals: section title on the Rollup Builder</shortDescription>
+        <value>Instant Totals</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupBuilder_InstantTurnOn</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Instant totals: button that shows the steps or switches back on</shortDescription>
+        <value>Turn On Instant Totals</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupBuilder_InstantTurnOff</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Instant totals: button that switches the trigger off</shortDescription>
+        <value>Turn Off Instant Totals</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupBuilder_InstantRemove</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Instant totals: button that shows the removal steps</shortDescription>
+        <value>Remove the Trigger</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupBuilder_InstantCopied</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Instant totals: the code was copied</shortDescription>
+        <value>Copied.</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupBuilder_InstantDownloadDeploy</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Instant totals: link that downloads the deploy zip</shortDescription>
+        <value>Download Deploy Package</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupBuilder_InstantDownloadRemoval</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Instant totals: link that downloads the removal zip</shortDescription>
+        <value>Download Removal Package</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupBuilder_InstantSetupTitle</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Instant totals: setup steps title. {0} is the object label.</shortDescription>
+        <value>Turn On Instant Totals for {0}</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupBuilder_InstantRemoveTitle</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Instant totals: removal steps title. {0} is the object label.</shortDescription>
+        <value>Remove the Trigger for {0}</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupBuilder_InstantTriggerHeading</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Instant totals: heading over the trigger code</shortDescription>
+        <value>Trigger</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupBuilder_InstantTestHeading</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Instant totals: heading over the test class code</shortDescription>
+        <value>Test Class</value>
+    </labels>
+</CustomLabels>

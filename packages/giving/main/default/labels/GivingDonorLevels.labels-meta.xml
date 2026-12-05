@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+  <labels>
+    <fullName>Giving_DonorLevels_MeasuredOn</fullName>
+    <categories>Giving, Donor Levels</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Donor levels page: which total the ladder reads</shortDescription>
+    <value>Measured on</value>
+  </labels>
+  <labels>
+    <fullName>Giving_DonorLevels_LastRecalculated</fullName>
+    <categories>Giving, Donor Levels</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Donor levels page: freshness stamp</shortDescription>
+    <value>Donors last placed</value>
+  </labels>
+  <labels>
+    <fullName>Giving_DonorLevels_NeverRecalculated</fullName>
+    <categories>Giving, Donor Levels</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Donor levels page: never recalculated</shortDescription>
+    <value>Not yet</value>
+  </labels>
+  <labels>
+    <fullName>Giving_DonorLevels_NewLevel</fullName>
+    <categories>Giving, Donor Levels</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Donor levels page: create a rung</shortDescription>
+    <value>New Level</value>
+  </labels>
+  <labels>
+    <fullName>Giving_DonorLevels_Recalculate</fullName>
+    <categories>Giving, Donor Levels</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Donor levels page: recalculate button</shortDescription>
+    <value>Recalculate Now</value>
+  </labels>
+  <labels>
+    <fullName>Giving_DonorLevels_ColumnLevel</fullName>
+    <categories>Giving, Donor Levels</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Donor levels page: level column</shortDescription>
+    <value>Level</value>
+  </labels>
+  <labels>
+    <fullName>Giving_DonorLevels_EmptyHeading</fullName>
+    <categories>Giving, Donor Levels</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Donor levels page: empty ladder heading</shortDescription>
+    <value>No Levels Yet</value>
+  </labels>
+  <labels>
+    <fullName>Giving_DonorLevels_ColumnUpTo</fullName>
+    <categories>Giving, Donor Levels</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Donor levels page: maximum column</shortDescription>
+    <value>Up To</value>
+  </labels>
+  <labels>
+    <fullName>Giving_DonorLevels_ColumnDonors</fullName>
+    <categories>Giving, Donor Levels</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Donor levels page: donor count column</shortDescription>
+    <value>Donors</value>
+  </labels>
+  <labels>
+    <fullName>Giving_DonorLevels_TopOfLadder</fullName>
+    <categories>Giving, Donor Levels</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Donor levels page: no maximum on the top rung</shortDescription>
+    <value>and above</value>
+  </labels>
+</CustomLabels>

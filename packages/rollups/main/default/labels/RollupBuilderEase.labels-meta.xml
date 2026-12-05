@@ -1,0 +1,427 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>Rollups_RollupEase_CalcSum</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Rollup sentence, a sum: {0} is the counted field's label.</shortDescription>
+        <value>Total of {0}</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupEase_CalcCount</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Rollup sentence, a count, followed by the records counted.</shortDescription>
+        <value>Number of</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupEase_CalcMin</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Rollup sentence, a minimum: {0} is the counted field's label.</shortDescription>
+        <value>Smallest {0}</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupEase_CalcMax</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Rollup sentence, a maximum: {0} is the counted field's label.</shortDescription>
+        <value>Largest {0}</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupEase_CalcAvg</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Rollup sentence, an average: {0} is the counted field's label.</shortDescription>
+        <value>Average {0}</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupEase_CalcFirst</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Rollup sentence, the first value: {0} is the field's label.</shortDescription>
+        <value>First {0}</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupEase_CalcLast</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Rollup sentence, the last value: {0} is the field's label.</shortDescription>
+        <value>Last {0}</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupEase_CalcCountDistinct</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Rollup sentence, a count distinct: {0} is the field's label.</shortDescription>
+        <value>Number of different {0} values</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupEase_CalcAny</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Rollup sentence, Any into a checkbox, followed by the records.</shortDescription>
+        <value>Whether there are any</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupEase_CalcNone</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Rollup sentence, None into a checkbox, followed by the records.</shortDescription>
+        <value>Whether there are no</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupEase_CalcTextList</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Rollup sentence, a text list: {0} is the field's label.</shortDescription>
+        <value>List of {0}</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupEase_CalcTextListDistinct</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Rollup sentence, a text list of each value once: {0} is the field.</shortDescription>
+        <value>List of each different {0}</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupEase_LinkHousehold</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Rollup sentence, link through a household: {0} is the person field.</shortDescription>
+        <value>{0}'s household</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupEase_LinkHouseholdMembers</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Rollup sentence, link through household members: {0} is the field.</shortDescription>
+        <value>{0}'s household members</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupEase_StatusOff</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Rollup list status: the rollup is switched off.</shortDescription>
+        <value>Switched off</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupEase_StatusWaiting</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Rollup list status: {0} is how many records wait in the queue.</shortDescription>
+        <value>{0} records waiting</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupEase_StatusClear</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Rollup list status: no record waits for this rollup.</shortDescription>
+        <value>Nothing waiting</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupEase_Search</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Rollup list search box label.</shortDescription>
+        <value>Search rollups</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupEase_NotChosen</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Builder sentence: a part not chosen yet.</shortDescription>
+        <value>(not chosen yet)</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupEase_EveryRecord</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Builder sentence: the rollup has no conditions.</shortDescription>
+        <value>every record</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupEase_SomeRecords</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Builder sentence: {0} is how many conditions the records must meet.</shortDescription>
+        <value>only those that meet its conditions ({0})</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupEase_ModeHeading</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Builder step 5 heading over what each mode means.</shortDescription>
+        <value>What Each Choice Means</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupEase_PickSamples</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Builder preview: button that picks sample records.</shortDescription>
+        <value>Pick Sample Records</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupEase_SamplesHeading</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Builder preview: heading over the sample records.</shortDescription>
+        <value>Sample Records</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupEase_ShowRows</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Builder preview: button that lists a sample's source records.</shortDescription>
+        <value>Show Records Read</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupEase_RowsHeading</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Builder preview: heading over the source records read.</shortDescription>
+        <value>Records Read for This Record</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupEase_RowCounted</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Builder preview: a source record that counts.</shortDescription>
+        <value>Counted</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupEase_RowFails</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Builder preview: {0} is the numbers of the conditions not met.</shortDescription>
+        <value>Left out: does not meet condition {0}</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupEase_RowNoOrder</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Builder preview: {0} is the blank field that orders records.</shortDescription>
+        <value>Left out: {0} is blank</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupEase_RowBeyondLimit</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Builder preview: {0} is the row limit.</shortDescription>
+        <value>Left out: only the first {0} count</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupEase_RowOutsideWindow</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Builder preview: a source record outside the year counted.</shortDescription>
+        <value>Left out: outside the year this rollup counts</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupEase_DeleteHeading</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Rollup list: heading of the delete panel.</shortDescription>
+        <value>Delete This Rollup</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupEase_DeleteChoice</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Rollup list delete panel: label of the keep or clear choice.</shortDescription>
+        <value>What happens to the values it wrote</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupEase_DeleteKeep</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Rollup list delete panel: keep the values (default).</shortDescription>
+        <value>Keep them on the records (nothing updates them again)</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupEase_DeleteClear</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Rollup list delete panel: clear the values.</shortDescription>
+        <value>Clear them from every record it fills, in the background</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupEase_CreateField</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Builder step 1: button and heading of the Create a Field panel.</shortDescription>
+        <value>Create a Field</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupEase_NewFieldLabel</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Builder step 1: label of the new field's label box.</shortDescription>
+        <value>Field label</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupEase_NewFieldKind</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Builder step 1: label of the new field's type box.</shortDescription>
+        <value>Field type</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupEase_KindLongText</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Field type, as Setup names it.</shortDescription>
+        <value>Text Area (Long)</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupEase_WriteField</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Builder step 1: button that writes the new field.</shortDescription>
+        <value>Write the Field</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupEase_DownloadField</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Create a Field: link that downloads the field package.</shortDescription>
+        <value>Download Field Package</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupEase_ExplainTitle</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Record page card: title of Explain These Totals.</shortDescription>
+        <value>Explain These Totals</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupEase_TplButton</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Rollup Builder: button and heading of the starter templates.</shortDescription>
+        <value>Starter Templates</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupEase_TplAdd</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Starter Templates: button that adds the ticked rollups.</shortDescription>
+        <value>Add the Chosen Rollups</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupEase_TplOpen</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Starter Templates: opens one rollup in the Builder, prefilled.</shortDescription>
+        <value>Open in Builder</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupEase_TplStarter</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Name of the nonprofit starter template.</shortDescription>
+        <value>Nonprofit Starter</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupEase_TplAverageGift</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Starter template rollup and field name.</shortDescription>
+        <value>Average Gift</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupEase_TplFirstGiftAmount</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Starter template rollup and field name.</shortDescription>
+        <value>First Gift Amount</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupEase_TplLastGiftAmount</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Starter template rollup and field name.</shortDescription>
+        <value>Last Gift Amount</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupEase_TplSmallestGift</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Starter template rollup and field name.</shortDescription>
+        <value>Smallest Gift</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupEase_TplGiftsThisYear</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Starter template rollup and field name.</shortDescription>
+        <value>Gifts This Fiscal Year</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupEase_TplAppealAverageGift</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Starter template rollup and field name.</shortDescription>
+        <value>Appeal Average Gift</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupEase_TplAppealDonors</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Starter template rollup and field name.</shortDescription>
+        <value>Number of Donors</value>
+    </labels>
+</CustomLabels>

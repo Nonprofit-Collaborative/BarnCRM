@@ -1,0 +1,95 @@
+<template>
+  <template lwc:if={helpReady}>
+    <c-barn-page-shell title={labels.title} purpose={labels.intro} icon-name={icon} data-id="shell">
+      <div slot="actions">
+        <template lwc:if={canCreate}>
+          <lightning-button data-id="new-program" variant="brand" label={labels.firstRunNew} onclick={handleNewProgram}></lightning-button>
+        </template>
+      </div>
+      <template lwc:if={isLoading}>
+        <lightning-spinner alternative-text={labels.title} size="small"></lightning-spinner>
+      </template>
+      <template lwc:if={errorMessage}>
+        <c-barn-notice variant="error" message={errorMessage} data-id="error-message" class="slds-var-m-bottom_small"></c-barn-notice>
+      </template>
+
+      <template lwc:if={firstRun}>
+        <c-barn-empty-state
+          illustration="setup"
+          heading={labels.firstRunHeading}
+          message={labels.firstRunMessage}
+          heading-level="2"
+          data-id="first-run"
+        >
+          <lightning-button
+            variant="brand"
+            label={labels.firstRunNew}
+            onclick={handleNewProgram}
+            data-id="first-run-new"
+          ></lightning-button>
+        </c-barn-empty-state>
+      </template>
+
+      <template lwc:if={showTiles}>
+        <div class="slds-grid slds-wrap slds-gutters_x-small slds-var-m-bottom_small" data-id="tiles">
+          <template for:each={tiles} for:item="tile">
+            <div key={tile.key} class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4 slds-var-m-bottom_x-small">
+              <c-barn-stat-tile data-id={tile.key} label={tile.label} value={tile.value} href={tile.href} align="start" bordered></c-barn-stat-tile>
+            </div>
+          </template>
+        </div>
+      </template>
+
+      <section class="slds-var-m-bottom_medium" data-id="reviews">
+        <h2 class="slds-text-heading_small slds-var-m-bottom_x-small">{labels.reviews}</h2>
+        <template lwc:if={hasReviews}>
+          <ul class="slds-has-dividers_bottom-space">
+            <template for:each={reviews} for:item="row">
+              <li key={row.id} class="slds-item"><a href={row.href}>{row.name}</a> <span class="slds-text-color_weak">{row.detail}</span></li>
+            </template>
+          </ul>
+        </template>
+        <template lwc:else><p class="slds-text-color_weak">{labels.noReviews}</p></template>
+      </section>
+
+      <section class="slds-var-m-bottom_medium" data-id="cycles">
+        <h2 class="slds-text-heading_small slds-var-m-bottom_x-small">{labels.cycles}</h2>
+        <template lwc:if={hasCycles}>
+          <ul class="slds-has-dividers_bottom-space">
+            <template for:each={cycles} for:item="row">
+              <li key={row.id} class="slds-item"><a href={row.href}>{row.name}</a> <span class="slds-text-color_weak">{row.detailText}</span></li>
+            </template>
+          </ul>
+        </template>
+        <template lwc:else><p class="slds-text-color_weak">{labels.noCycles}</p></template>
+      </section>
+
+      <section class="slds-var-m-bottom_medium" data-id="due">
+        <h2 class="slds-text-heading_small slds-var-m-bottom_x-small">{labels.due}</h2>
+        <template lwc:if={hasDue}>
+          <ul class="slds-has-dividers_bottom-space">
+            <template for:each={due} for:item="row">
+              <li key={row.id} class="slds-item">
+                <a href={row.href}>{row.name}</a> {row.recipient} <lightning-formatted-number value={row.amount} format-style="currency"></lightning-formatted-number>
+                <lightning-formatted-date-time value={row.scheduled} class="slds-var-m-left_x-small"></lightning-formatted-date-time>
+                <template lwc:if={row.held}><span class="slds-badge slds-var-m-left_x-small">{labels.held}</span></template>
+              </li>
+            </template>
+          </ul>
+        </template>
+        <template lwc:else><p class="slds-text-color_weak">{labels.noDue}</p></template>
+      </section>
+
+      <template lwc:if={canManage}>
+        <section data-id="export">
+          <h2 class="slds-text-heading_small slds-var-m-bottom_x-small">{labels.exportTitle}</h2>
+          <div class="slds-grid slds-gutters slds-grid_vertical-align-end slds-wrap">
+            <lightning-input class="slds-col" type="date" label={labels.from} value={exportFrom} data-field="exportFrom" onchange={handleRange}></lightning-input>
+            <lightning-input class="slds-col" type="date" label={labels.to} value={exportTo} data-field="exportTo" onchange={handleRange}></lightning-input>
+            <lightning-button class="slds-col" data-id="export-button" label={labels.exportButton} disabled={isWorking} onclick={handleExport}></lightning-button>
+          </div>
+        </section>
+      </template>
+    </c-barn-page-shell>
+  </template>
+</template>

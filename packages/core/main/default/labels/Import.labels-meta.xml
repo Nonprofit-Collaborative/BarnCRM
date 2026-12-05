@@ -1,0 +1,603 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>Core_Import_TargetHouseholdField</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: column target, a household field; {0} is the field</shortDescription>
+        <value>Household: {0}</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_TargetAffiliationField</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: column target, an affiliation field; {0} is the field</shortDescription>
+        <value>Affiliation: {0}</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_TargetAttributeTitle</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: column target attribute, a person&apos;s title, such as Ms.</shortDescription>
+        <value>title</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_TargetAttributeFirstName</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: column target attribute, first name</shortDescription>
+        <value>first name</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_TargetAttributeLastName</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: column target attribute, last name</shortDescription>
+        <value>last name</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_TargetAttributeFullName</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: column target attribute, a whole name in one column</shortDescription>
+        <value>full name in one column</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_TargetAttributePhone</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: column target attribute, phone</shortDescription>
+        <value>phone</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_TargetAttributeJobTitle</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: column target attribute, job title</shortDescription>
+        <value>job title</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_TargetAttributeStreet</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: column target attribute, street</shortDescription>
+        <value>street</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_TargetAttributeCity</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: column target attribute, city</shortDescription>
+        <value>city</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_TargetAttributeState</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: column target attribute, state or province</shortDescription>
+        <value>state or province</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_TargetAttributeCountry</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: column target attribute, country</shortDescription>
+        <value>country</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_TargetAttributeName</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: column target attribute, name</shortDescription>
+        <value>name</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_TargetAttributeWebsite</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: column target attribute, website</shortDescription>
+        <value>website</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_TargetAttributeRole</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: column target attribute, an affiliation&apos;s role</shortDescription>
+        <value>role</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_SuggestedFields</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import columns step: heading of the fields suggested for columns not yet matched</shortDescription>
+        <value>Suggested Fields</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_SeeEveryRow</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import results: link that opens every row of this import</shortDescription>
+        <value>See Every Row</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_StepTemplate</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Import wizard: label of the template picker on step one</shortDescription>
+        <value>Template</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_StepFileType</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: step one name on the path</shortDescription>
+        <value>What You Are Importing</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_StepUpload</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: step two name on the path</shortDescription>
+        <value>Upload File</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_StepColumns</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: step three name on the path and the columns table name</shortDescription>
+        <value>Check Columns</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_StepMatching</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: step four name on the path</shortDescription>
+        <value>Match Rows</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_MoreOptions</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: collapsed section of the matching step's extra choices</shortDescription>
+        <value>More Options</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_DownloadMenu</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: results step menu holding the two file downloads</shortDescription>
+        <value>Download</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_NextButton</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Shared: button that moves to the next step</shortDescription>
+        <value>Next</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_StartOverButton</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: button that starts a new import</shortDescription>
+        <value>Import Another File</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_DownloadExceptionsButton</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: button that downloads the rejected rows</shortDescription>
+        <value>Download Rejected Rows</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_ColumnHeader</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: column of the picker showing the file's headings</shortDescription>
+        <value>Column in Your File</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_TargetHeader</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: column of the picker showing what it becomes</shortDescription>
+        <value>What It Means</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_SampleHeader</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: column of the picker showing example values</shortDescription>
+        <value>Examples</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_DoNotLoad</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: the mapping choice that loads nothing</shortDescription>
+        <value>Do not load</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_MatchingRuleLabel</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: the matching rule picker label</shortDescription>
+        <value>Match a row to someone you already have by</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_PreviewWouldCreate</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: dry run count of rows that would create</shortDescription>
+        <value>Would create</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_PreviewWouldUpdate</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: dry run count of rows that would update</shortDescription>
+        <value>Would update</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_PreviewWouldMatch</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: dry run count of rows that match and change nothing</shortDescription>
+        <value>Would match and change nothing</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_PreviewWouldReject</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: dry run count of rows that would be rejected</shortDescription>
+        <value>Would be rejected</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_ResultCreated</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Import results: count of rows that created something</shortDescription>
+        <value>Created</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_ResultUpdated</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Import results: count of rows that updated something</shortDescription>
+        <value>Updated</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_ResultMatched</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import results: count of rows that changed nothing</shortDescription>
+        <value>Matched, nothing changed</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_ResultRejected</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Import results: count of rows that failed</shortDescription>
+        <value>Rejected</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_RunLogHeading</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import results: heading above the run log</shortDescription>
+        <value>What Happened</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_RejectedHeading</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import results: heading above the table of failed rows</shortDescription>
+        <value>Rows That Were Rejected</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_HistoryHeading</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import history: card title</shortDescription>
+        <value>Recent Imports</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_UndoConfirmHeading</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import history: confirm heading, {0} is the import</shortDescription>
+        <value>Undo {0}?</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_UndoConfirmPeople</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import history: count of people to remove</shortDescription>
+        <value>People to remove</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_UndoConfirmHouseholds</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import history: count of households to remove</shortDescription>
+        <value>Households to remove</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_UndoConfirmOrganizations</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import history: count of organizations to remove</shortDescription>
+        <value>Organizations to remove</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_UndoConfirmUpdates</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import history: count of values to put back</shortDescription>
+        <value>Changed values to put back</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_UndoConfirmButton</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import history: the button that starts the undo</shortDescription>
+        <value>Undo This Import</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_RecurringLabel</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: mark the mapping as a regular file</shortDescription>
+        <value>This file arrives regularly</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_SourceNameLabel</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: the name of a regular file</shortDescription>
+        <value>Source name</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_ControlTotalsHeading</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: control totals heading</shortDescription>
+        <value>Control Totals (Optional)</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_ExpectedCountLabel</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: expected row count label</shortDescription>
+        <value>Rows in the file</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_ExpectedAmountLabel</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: expected amount total label</shortDescription>
+        <value>Total of the gift amounts</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_PaymentMatchingHeading</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: payment matching heading</shortDescription>
+        <value>Scheduled Payments</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_PaymentMatchingLabel</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: payment matching choice label</shortDescription>
+        <value>Matching gifts to scheduled payments</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_PaymentMatchingMatchOrCreate</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: payment matching option Match or create</shortDescription>
+        <value>Match or create: pay the payment it matches, or create it on its own</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_PaymentMatchingAlwaysCreate</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: payment matching option Always create</shortDescription>
+        <value>Always create: never look for payments</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_PaymentMatchingMatchOnly</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: payment matching option Match only</shortDescription>
+        <value>Match only: reject a gift that matches no payment</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_PaymentMatchingNeverMatch</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: payment matching option Never match</shortDescription>
+        <value>Never match: reject a gift that matches a payment or a gift you already have</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_MatchWindowLabel</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: payment matching date window label</shortDescription>
+        <value>Days either side of a payment's due date</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_MatchToleranceLabel</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: payment matching amount tolerance label</shortDescription>
+        <value>Amount difference allowed</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_PersonMatchFieldLabel</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: the ID field people are matched on</shortDescription>
+        <value>ID field people are matched on</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_OrganizationRuleLabel</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: the organization matching rule picker label</shortDescription>
+        <value>Match a row to an organization you already have by</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_OrganizationMatchFieldLabel</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: the ID field organizations are matched on</shortDescription>
+        <value>ID field organizations are matched on</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_SeveralMatchesLabel</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: the several matches picker label</shortDescription>
+        <value>When more than one record matches a row</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_SeveralRecentOption</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: several matches option, most recently changed</shortDescription>
+        <value>Use the most recently changed record</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_FileValuesHeading</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: values for every row heading</shortDescription>
+        <value>Values for Every Row</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_AddFileValueButton</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: add a value for every row</shortDescription>
+        <value>Add a Value</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_RemoveFileValueLabel</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: remove a value for every row</shortDescription>
+        <value>Remove this value</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_FileValueTargetLabel</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: what a value for every row is for</shortDescription>
+        <value>Value for</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_TargetFirstPersonField</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: column target on the first person; {0} is the field</shortDescription>
+        <value>Person: {0}</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_TargetSecondPersonField</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: column target on the second person; {0} is the field</shortDescription>
+        <value>Second person: {0}</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_TargetOrganizationField</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: column target on the organization; {0} is the field</shortDescription>
+        <value>Organization: {0}</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_MatchOnlyLabel</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: the match-only checkbox</shortDescription>
+        <value>Match only: update records you already have, add none</value>
+    </labels>
+</CustomLabels>

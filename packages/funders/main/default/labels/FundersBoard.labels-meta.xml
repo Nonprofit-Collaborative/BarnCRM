@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>Funders_Board_Title</fullName>
+        <categories>Funders</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Grants Home page title</shortDescription>
+        <value>Grants Home</value>
+    </labels>
+    <labels>
+        <fullName>Funders_Board_Mix</fullName>
+        <categories>Funders</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Board Dashboard revenue mix section title</shortDescription>
+        <value>Revenue Mix</value>
+    </labels>
+    <labels>
+        <fullName>Funders_Board_Gifts</fullName>
+        <categories>Funders</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Board Dashboard revenue mix line for Giving gifts</shortDescription>
+        <value>Gifts to Funds</value>
+    </labels>
+    <labels>
+        <fullName>Funders_Board_Concentration</fullName>
+        <categories>Funders</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Board Dashboard concentration section title</shortDescription>
+        <value>Concentration</value>
+    </labels>
+    <labels>
+        <fullName>Funders_Board_Restricted</fullName>
+        <categories>Funders</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Board Dashboard restricted balances section title</shortDescription>
+        <value>Restricted Balances</value>
+    </labels>
+    <labels>
+        <fullName>Funders_Board_Funds</fullName>
+        <categories>Funders</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Board Dashboard restricted funds heading</shortDescription>
+        <value>Restricted Funds: Raised This Fiscal Year</value>
+    </labels>
+    <labels>
+        <fullName>Funders_Board_Grants</fullName>
+        <categories>Funders</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Board Dashboard restricted grants heading</shortDescription>
+        <value>Restricted Grants: Balance</value>
+    </labels>
+    <labels>
+        <fullName>Funders_Board_Revenue</fullName>
+        <categories>Funders</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Board Dashboard tile: this fiscal year's revenue</shortDescription>
+        <value>Revenue This Fiscal Year</value>
+    </labels>
+    <labels>
+        <fullName>Funders_Board_NothingYet</fullName>
+        <categories>Funders</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Board Dashboard empty section heading</shortDescription>
+        <value>Nothing Yet</value>
+    </labels>
+</CustomLabels>

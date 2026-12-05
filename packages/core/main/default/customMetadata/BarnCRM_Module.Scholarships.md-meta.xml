@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <label>BarnCRM Scholarships and Outbound Grants</label>
+  <protected>true</protected>
+  <values>
+    <field>Editions__c</field>
+    <value xsi:type="xsd:string">Nonprofit</value>
+  </values>
+  <values>
+    <field>Package_Folder__c</field>
+    <value xsi:type="xsd:string">scholarships</value>
+  </values>
+  <values>
+    <field>Install_Version_Id__c</field>
+    <value xsi:nil="true" />
+  </values>
+  <values>
+    <field>Sort_Order__c</field>
+    <value xsi:type="xsd:double">42</value>
+  </values>
+  <values>
+    <field>App_Name__c</field>
+    <value xsi:type="xsd:string">BarnCRM_Funders</value>
+  </values>
+  <values>
+    <field>Staff_Tabs__c</field>
+    <value xsi:type="xsd:string">Scholarships:Scholarships Home;Award_Program__c;Award_Application__c;Award__c</value>
+  </values>
+  <values>
+    <field>Admin_Tabs__c</field>
+    <value xsi:nil="true" />
+  </values>
+  <values>
+    <field>Probe_Object__c</field>
+    <value xsi:nil="true" />
+  </values>
+  <values>
+    <field>Access_By_Permission_Set__c</field>
+    <value xsi:type="xsd:string">Scholarships_Admin=BarnCRM_Admin</value>
+  </values>
+  <values>
+    <field>Access_By_Role__c</field>
+    <value xsi:type="xsd:string">Scholarships_Staff=Program_Staff,Fundraising_Staff;Scholarships_Read_Only=Read_Only</value>
+  </values>
+  <values>
+    <field>Extensions__c</field>
+    <value xsi:type="xsd:string">NightlyStepProvider: ScholarshipsNightlyJobProvider; FormAttachmentExtension: ScholarshipFormAttachment; PortalActionExtension: ScholarshipsPortalExtension</value>
+  </values>
+  <values>
+    <field>Beta__c</field>
+    <value xsi:type="xsd:boolean">true</value>
+  </values>
+</CustomMetadata>

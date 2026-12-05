@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+  <labels>
+    <fullName>Giving_GiftBatch_AddLine</fullName>
+    <categories>Giving, Gift Batch</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Gift batch: add a line</shortDescription>
+    <value>Add Line</value>
+  </labels>
+  <labels>
+    <fullName>Giving_GiftBatch_CellLabel</fullName>
+    <categories>Giving, Gift Batch</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Gift batch: hidden label of a cell, {0} is the column and {1} the line number</shortDescription>
+    <value>{0}, line {1}</value>
+  </labels>
+  <labels>
+    <fullName>Giving_GiftBatch_ColumnDonor</fullName>
+    <categories>Giving, Gift Batch</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Gift batch: column: donor</shortDescription>
+    <value>Donor</value>
+  </labels>
+  <labels>
+    <fullName>Giving_GiftBatch_ColumnFund</fullName>
+    <categories>Giving, Gift Batch</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Gift batch: column: fund</shortDescription>
+    <value>Fund</value>
+  </labels>
+  <labels>
+    <fullName>Giving_GiftBatch_ColumnLine</fullName>
+    <categories>Giving, Gift Batch</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Gift batch: column: line number</shortDescription>
+    <value>Line</value>
+  </labels>
+  <labels>
+    <fullName>Giving_GiftBatch_ColumnReference</fullName>
+    <categories>Giving, Gift Batch</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Gift batch: column: check number</shortDescription>
+    <value>Check Number</value>
+  </labels>
+  <labels>
+    <fullName>Giving_GiftBatch_ControlTotalLabel</fullName>
+    <categories>Giving, Gift Batch</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Gift batch: control total caption</shortDescription>
+    <value>Control total</value>
+  </labels>
+  <labels>
+    <fullName>Giving_GiftBatch_DonorKind</fullName>
+    <categories>Giving, Gift Batch</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Gift batch: hidden label of the person or organization choice</shortDescription>
+    <value>Person or organization</value>
+  </labels>
+  <labels>
+    <fullName>Giving_GiftBatch_EnteredLabel</fullName>
+    <categories>Giving, Gift Batch</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Gift batch: entered total caption</shortDescription>
+    <value>Entered</value>
+  </labels>
+  <labels>
+    <fullName>Giving_GiftBatch_FromBatch</fullName>
+    <categories>Giving, Gift Batch</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Gift batch: method follows the batch</shortDescription>
+    <value>As the batch</value>
+  </labels>
+  <labels>
+    <fullName>Giving_GiftBatch_Post</fullName>
+    <categories>Giving, Gift Batch</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Gift batch: post the batch</shortDescription>
+    <value>Create Gifts</value>
+  </labels>
+  <labels>
+    <fullName>Giving_GiftBatch_RemoveLine</fullName>
+    <categories>Giving, Gift Batch</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Gift batch: remove a line, {0} is the line number</shortDescription>
+    <value>Remove line {0}</value>
+  </labels>
+  <labels>
+    <fullName>Giving_GiftBatch_Title</fullName>
+    <categories>Giving, Gift Batch</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Gift batch: grid card title</shortDescription>
+    <value>Lines</value>
+  </labels>
+  <labels>
+    <fullName>Giving_GiftBatch_NoLines</fullName>
+    <categories>Giving, Gift Batch</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Gift batch: empty grid heading</shortDescription>
+    <value>No Lines Yet</value>
+  </labels>
+</CustomLabels>

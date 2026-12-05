@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+  <fullName>Acknowledgment_Runs</fullName>
+  <columns>NAME</columns>
+  <columns>Channel__c</columns>
+  <columns>Status__c</columns>
+  <columns>Started__c</columns>
+  <columns>Finished__c</columns>
+  <columns>Produced__c</columns>
+  <columns>Errors__c</columns>
+  <filterScope>Everything</filterScope>
+  <filters>
+    <field>Kind__c</field>
+    <operation>equals</operation>
+    <value>Acknowledgment Run</value>
+  </filters>
+  <label>Acknowledgment Runs</label>
+</ListView>

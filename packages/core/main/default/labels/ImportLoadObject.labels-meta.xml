@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>Core_Import_RecordIdOption</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Load one object: the record ID choice for a column or lookup</shortDescription>
+        <value>Salesforce record ID</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_LoadObjectNameLabel</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: name of a new one-object mapping</shortDescription>
+        <value>Template name</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_LoadObjectCreateButton</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Import wizard: button that creates a one-object mapping</shortDescription>
+        <value>Create</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_LookupFieldLabel</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: picker for the field a lookup column names its record by</shortDescription>
+        <value>Find it by</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_LoadOperationLabel</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: picker for what each row does to the object</shortDescription>
+        <value>What each row does</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_OperationInsert</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: the Insert load operation</shortDescription>
+        <value>Create new records</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_OperationUpdate</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: the Update by record ID load operation</shortDescription>
+        <value>Update by record ID</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_OperationUpsert</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: the Upsert by external ID load operation</shortDescription>
+        <value>Update or create, matched by external ID</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_LoadMatchFieldLabel</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: picker for the external ID field an upsert matches on</shortDescription>
+        <value>Match rows on</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_LookupNotFoundLabel</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: what a row does when a lookup finds no record</shortDescription>
+        <value>When a lookup finds no record</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_LookupRejectOption</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: option to reject a row whose lookup finds nothing</shortDescription>
+        <value>Reject the row</value>
+    </labels>
+    <labels>
+        <fullName>Core_Import_LookupLeaveEmptyOption</fullName>
+        <categories>Import</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import wizard: option to load a row with the lookup left empty</shortDescription>
+        <value>Leave it empty</value>
+    </labels>
+</CustomLabels>

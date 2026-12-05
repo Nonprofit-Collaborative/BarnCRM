@@ -1,0 +1,37 @@
+/**
+ * What the BarnCRM Scholarships and Outbound Grants module does at install and at every upgrade.
+ * Each step is safe to run twice and
+ * none can abort an install, since every failure is written to the Error Log instead:
+ *
+ * 1. Queue `ModuleAccessSyncs`, which gives Scholarships Admin to every BarnCRM Admin holder
+ *    (the installer among them, given BarnCRM Admin by Core's own install) and the other sets to
+ *    BarnCRM's roles. Queued, since a permission set assignment is a setup object write.
+ *
+ * The steps are `runSetup`, which also adds the module to Core's setup marker and is what Finish
+ * Setup runs for a module copied into an org by hand (`ModuleSetups`).
+ */
+@NamespaceAccessible
+public with sharing class ScholarshipsPostInstall implements InstallHandler, ModuleSetup {
+	public static final String MODULE_KEY = 'Scholarships';
+	@NamespaceAccessible
+	public ScholarshipsPostInstall() {
+		// Built by name from Core (`ModuleSetups`) for Finish Setup, so it needs a public constructor.
+	}
+
+	/** Called by the platform after the module is installed or upgraded. */
+	public void onInstall(InstallContext context) {
+		if (context != null) {
+			runSetup(context.installerId());
+		}
+	}
+
+	/** The install's steps, then the module's key added to the setup marker. Never throws. */
+	public void runSetup(Id installerId) {
+		ModuleSetups.markRan(MODULE_KEY);
+		try {
+			ModuleAccessSyncs.requestFor(MODULE_KEY);
+		} catch (Exception e) {
+			ErrorLogger.log(e, 'ScholarshipsPostInstall');
+		}
+	}
+}

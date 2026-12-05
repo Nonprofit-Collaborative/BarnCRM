@@ -1,0 +1,87 @@
+<template>
+  <template lwc:if={helpReady}>
+    <c-barn-page-shell
+      title={labels.title}
+      purpose={purpose}
+      icon-name={icon}
+      title-hidden
+      data-id="shell"
+    >
+      <template lwc:if={showHeaderEnterGift}>
+        <lightning-button
+          slot="actions"
+          variant="brand"
+          icon-name="utility:add"
+          label={labels.enterGift}
+          onclick={handleEnterGift}
+          data-id="enter-gift"
+        ></lightning-button>
+      </template>
+      <template lwc:if={loading}>
+        <lightning-spinner alternative-text={labels.loading} size="small"></lightning-spinner>
+      </template>
+      <template lwc:if={showError}>
+        <c-barn-notice variant="error" message={errorMessage} data-id="error"></c-barn-notice>
+      </template>
+      <template lwc:if={firstRun}>
+        <c-barn-empty-state
+          illustration="setup"
+          heading={firstRunText.heading}
+          message={firstRunText.message}
+          heading-level="2"
+          data-id="first-run"
+        >
+          <lightning-button
+            variant="brand"
+            label={labels.enterGift}
+            onclick={handleEnterGift}
+            data-id="first-run-gift"
+          ></lightning-button>
+          <template lwc:if={canImport}>
+            <lightning-button
+              class="slds-var-m-left_x-small"
+              label={firstRunText.importFile}
+              onclick={handleImport}
+              data-id="first-run-import"
+            ></lightning-button>
+          </template>
+        </c-barn-empty-state>
+      </template>
+      <template lwc:if={hasTiles}>
+        <div class="slds-grid slds-wrap slds-gutters_x-small slds-var-m-bottom_small" data-id="tiles">
+          <template for:each={tiles} for:item="tile">
+            <div
+              key={tile.name}
+              class="slds-col slds-size_1-of-2 slds-medium-size_1-of-3 slds-large-size_1-of-5 slds-var-m-bottom_x-small"
+            >
+              <c-barn-stat-tile
+                label={tile.label}
+                value={tile.value}
+                icon-name={tile.iconName}
+                badge-label={tile.badgeLabel}
+                badge-variant={tile.badgeVariant}
+                align="start"
+                bordered
+                clickable
+                name={tile.name}
+                onselect={handleTileSelect}
+                data-id={tile.name}
+              ></c-barn-stat-tile>
+            </div>
+          </template>
+        </div>
+      </template>
+      <template lwc:if={hasSetup}>
+        <c-barn-tool-grid
+          groups={setupGroups}
+          heading-level="2"
+          onselect={handleSetupSelect}
+          data-id="setup"
+        ></c-barn-tool-grid>
+      </template>
+      <p class="slds-text-body_small slds-text-color_weak slds-var-m-top_small" data-id="charts-note">
+        {chartsNote}
+      </p>
+    </c-barn-page-shell>
+  </template>
+</template>

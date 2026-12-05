@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>Core_ModuleSetup_FindingTitle</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Health Check title, several packages. {0} is the count.</shortDescription>
+        <value>Setup Never Ran for {0} BarnCRM Packages</value>
+    </labels>
+    <labels>
+        <fullName>Core_ModuleSetup_FindingTitleOne</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Health Check title, one package. {1} is its name.</shortDescription>
+        <value>Setup Never Ran for {1}</value>
+    </labels>
+    <labels>
+        <fullName>Core_ModuleSetup_FinishButton</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Button that runs a package's setup steps (Health Check, Modules).</shortDescription>
+        <value>Finish Setup</value>
+    </labels>
+</CustomLabels>

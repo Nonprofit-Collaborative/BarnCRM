@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>Core_ModuleManager_StatusOn</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Module Manager: status of an installed module that is on</shortDescription>
+        <value>Installed</value>
+    </labels>
+    <labels>
+        <fullName>Core_ModuleManager_Beta</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Beta badge beside a module name (Module Manager, Setup Assistant, Home)</shortDescription>
+        <value>Beta</value>
+    </labels>
+    <labels>
+        <fullName>Core_ModuleManager_OpenApp</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Module Manager: link to an installed module's own app</shortDescription>
+        <value>Open the App</value>
+    </labels>
+    <labels>
+        <fullName>Core_ModuleManager_StatusOff</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Module Manager: status of an installed module turned off</shortDescription>
+        <value>Installed and off</value>
+    </labels>
+    <labels>
+        <fullName>Core_ModuleManager_TurnOffButton</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Module Manager: button that turns a module off</shortDescription>
+        <value>Turn Off</value>
+    </labels>
+    <labels>
+        <fullName>Core_ModuleManager_TurnOnButton</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Module Manager: button that turns a module on</shortDescription>
+        <value>Turn On</value>
+    </labels>
+    <labels>
+        <fullName>Core_ModuleManager_ReportButton</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Module Manager: button that shows the uninstall report</shortDescription>
+        <value>What an Uninstall Deletes</value>
+    </labels>
+    <labels>
+        <fullName>Core_ModuleManager_InstalledPackagesLink</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Module Manager: link to Installed Packages in Setup</shortDescription>
+        <value>Open Installed Packages</value>
+    </labels>
+    <labels>
+        <fullName>Core_ModuleManager_NonprofitTitle</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Module Manager: heading of the section for nonprofit modules</shortDescription>
+        <value>Nonprofit Modules</value>
+    </labels>
+    <labels>
+        <fullName>Core_ModuleManager_ShowNonprofit</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Module Manager: checkbox that shows or hides the nonprofit modules</shortDescription>
+        <value>Show Nonprofit Modules</value>
+    </labels>
+</CustomLabels>

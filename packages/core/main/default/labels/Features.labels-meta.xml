@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>Core_Feature_Addresses_Name</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Name of the Addresses feature in Settings, General.</shortDescription>
+        <value>Addresses</value>
+    </labels>
+    <labels>
+        <fullName>Core_Feature_Relationships_Name</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Name of the Relationships feature in Settings, General.</shortDescription>
+        <value>Relationships</value>
+    </labels>
+    <labels>
+        <fullName>Core_Feature_Affiliations_Name</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Name of the Affiliations feature in Settings, General.</shortDescription>
+        <value>Affiliations</value>
+    </labels>
+    <labels>
+        <fullName>Core_Feature_PreferredEmail_Name</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Name of the Preferred email and phone feature in Settings, General.</shortDescription>
+        <value>Preferred Email and Phone</value>
+    </labels>
+    <labels>
+        <fullName>Core_Feature_TurnOn</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Button that turns a feature on, and the confirm button.</shortDescription>
+        <value>Turn on</value>
+    </labels>
+    <labels>
+        <fullName>Core_Feature_On</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>State of a feature that is on.</shortDescription>
+        <value>On</value>
+    </labels>
+    <labels>
+        <fullName>Core_Feature_Off</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>State of a feature that is off.</shortDescription>
+        <value>Off</value>
+    </labels>
+    <labels>
+        <fullName>Core_Feature_ConfirmTitle</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Title of the confirmation before a feature is turned on. {0} is its name.</shortDescription>
+        <value>Turn on {0}?</value>
+    </labels>
+</CustomLabels>

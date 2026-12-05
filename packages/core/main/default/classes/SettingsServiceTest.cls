@@ -1,0 +1,1238 @@
+/**
+ * Maria changes a setting in the console and expects three things: the value sticks, the
+ * change is recorded, and a value that makes no sense is refused before anything is saved.
+ */
+@IsTest(testFor='ApexClass:SettingsService')
+private class SettingsServiceTest {
+	private static final String TEXT_KEY = 'Household_Name_Pattern__c';
+	private static final String CHECKBOX_KEY = 'Auto_Create_Households__c';
+	private static final String DATETIME_KEY = 'Automation_Paused_Until__c';
+	private static final String PROGRESS_KEY = 'Setup_Steps_Completed__c';
+
+	@TestSetup
+	static void grantPermission() {
+		System.runAs(TestUsers.admin()) {
+			SettingsTestPermissions.grantTo('C03_Settings_Service_Test', UserInfo.getUserId());
+		}
+	}
+
+	@IsTest
+	static void theCustomPermissionThisFeatureNeedsIsInstalled() {
+		System.runAs(TestUsers.admin()) {
+			Assert.isTrue(
+				SettingsTestPermissions.customPermissionExists(),
+				'Manage BarnCRM Settings has to ship and merge first: without it nobody can save'
+			);
+		}
+	}
+
+	private static void stubDefinitions() {
+		SettingDefinitionSelector.stubbedRows = new List<Setting_Definition__mdt>{
+			new Setting_Definition__mdt(
+				DeveloperName = 'Household_Name_Pattern',
+				MasterLabel = 'Household name pattern',
+				Setting_Key__c = TEXT_KEY,
+				Section__c = 'Households',
+				Module__c = 'Core',
+				Data_Type__c = 'Text',
+				Sort_Order__c = 1
+			),
+			new Setting_Definition__mdt(
+				DeveloperName = 'Auto_Create_Households',
+				MasterLabel = 'Create households automatically',
+				Setting_Key__c = CHECKBOX_KEY,
+				Section__c = 'Households',
+				Module__c = 'Core',
+				Data_Type__c = 'Checkbox',
+				Sort_Order__c = 2
+			),
+			new Setting_Definition__mdt(
+				DeveloperName = 'Automation_Paused_Until',
+				MasterLabel = 'Automation paused until',
+				Setting_Key__c = DATETIME_KEY,
+				Section__c = 'Automation',
+				Module__c = 'Core',
+				Data_Type__c = 'DateTime',
+				Sort_Order__c = 1
+			)
+		};
+	}
+
+	@IsTest
+	static void savesValueAndRecordsTheChange() {
+		System.runAs(TestUsers.admin()) {
+			stubDefinitions();
+
+			Test.startTest();
+			SettingsService.saveValues(new Map<String, Object>{ TEXT_KEY => 'The {LastName} Family' });
+			Test.stopTest();
+
+			Assert.areEqual(
+				'The {LastName} Family',
+				SettingsService.getValue(TEXT_KEY),
+				'Maria expects the pattern she typed to be the one in force'
+			);
+			List<Setting_Change__c> changes = SettingChangeSelector.getRecent(10);
+			Assert.areEqual(1, changes.size(), 'One changed setting writes exactly one audit record');
+			Assert.areEqual(
+				'BarnCRM_Settings__c.' + TEXT_KEY,
+				changes[0].Setting_Name__c,
+				'The audit record names the settings object and the setting, because each package owns one'
+			);
+			Assert.areEqual(
+				null,
+				changes[0].Old_Value__c,
+				'A setting that had never been set has no old value: unset is null, not empty text'
+			);
+			Assert.areEqual('The {LastName} Family', changes[0].New_Value__c, 'The audit record holds the new value');
+			Assert.areEqual(UserInfo.getUserId(), changes[0].Changed_By__c, 'The audit record names who changed it');
+		}
+	}
+
+	@IsTest
+	static void savesADateAndTimeThePackageItselfHandsIn() {
+		System.runAs(TestUsers.admin()) {
+			stubDefinitions();
+			Datetime chosen = Datetime.newInstanceGmt(2026, 9, 7, 17, 0, 0);
+
+			Test.startTest();
+			SettingsService.saveValues(new Map<String, Object>{ DATETIME_KEY => chosen });
+			Test.stopTest();
+
+			Assert.areEqual(
+				chosen,
+				SettingsService.getValue(DATETIME_KEY),
+				'A Datetime handed in as a Datetime is stored as it is: the Setup Assistant records ' +
+				'when setup started this way, and text is not the only shape a value arrives in'
+			);
+		}
+	}
+
+	@IsTest
+	static void savingWithoutChangingAnythingRecordsNothing() {
+		System.runAs(TestUsers.admin()) {
+			stubDefinitions();
+			SettingsService.saveValues(new Map<String, Object>{ TEXT_KEY => 'The {LastName} Family' });
+
+			Test.startTest();
+			SettingsService.saveValues(new Map<String, Object>{ TEXT_KEY => 'The {LastName} Family' });
+			Test.stopTest();
+
+			Assert.areEqual(
+				1,
+				SettingChangeSelector.getRecent(10).size(),
+				'Saving a page without changing anything writes nothing'
+			);
+		}
+	}
+
+	@IsTest
+	static void savesSeveralSettingsInOneGo() {
+		System.runAs(TestUsers.admin()) {
+			stubDefinitions();
+
+			Test.startTest();
+			SettingsService.saveValues(
+				new Map<String, Object>{
+					TEXT_KEY => 'The {LastName} Household',
+					CHECKBOX_KEY => 'false',
+					DATETIME_KEY => '2026-09-07T17:00:00.000Z'
+				}
+			);
+			Test.stopTest();
+
+			Assert.areEqual(3, SettingChangeSelector.getRecent(10).size(), 'One audit record per changed setting');
+			Assert.areEqual(
+				false,
+				SettingsService.getValue(CHECKBOX_KEY),
+				'A checkbox sent as text is read as a checkbox'
+			);
+			Assert.areNotEqual(
+				null,
+				SettingsService.getValue(DATETIME_KEY),
+				'A date and time sent as text is read as one'
+			);
+		}
+	}
+
+	@IsTest
+	static void recordsAChangeThatIsOnlyACapitalLetter() {
+		System.runAs(TestUsers.admin()) {
+			stubDefinitions();
+			SettingsService.saveValues(new Map<String, Object>{ TEXT_KEY => 'The {LastName} household' });
+
+			Test.startTest();
+			SettingsService.saveValues(new Map<String, Object>{ TEXT_KEY => 'The {LastName} Household' });
+			Test.stopTest();
+
+			Assert.areEqual(
+				'The {LastName} Household',
+				SettingsService.getValue(TEXT_KEY),
+				'Capitalising a word is a real edit and has to stick'
+			);
+			Assert.areEqual(
+				2,
+				SettingChangeSelector.getRecent(10).size(),
+				'A change of case is recorded like any other change'
+			);
+		}
+	}
+
+	@IsTest
+	static void refusesAPicklistValueTheConsoleWouldNeverOffer() {
+		System.runAs(TestUsers.admin()) {
+			SettingDefinitionSelector.stubbedRows = new List<Setting_Definition__mdt>{
+				new Setting_Definition__mdt(
+					DeveloperName = 'Coexistence_Mode_Choice',
+					MasterLabel = 'How BarnCRM fits your org',
+					Setting_Key__c = 'Coexistence_Mode__c',
+					Section__c = SettingSections.GENERAL,
+					Module__c = 'Core',
+					Data_Type__c = 'Picklist',
+					Picklist_Values__c = 'Standalone:On its own;NonprofitCloud:Alongside Nonprofit Cloud',
+					Sort_Order__c = 1
+				)
+			};
+			Boolean refused = false;
+
+			Test.startTest();
+			try {
+				SettingsService.saveValues(new Map<String, Object>{ 'Coexistence_Mode__c' => 'SomethingElse' });
+			} catch (SettingsService.SettingsException e) {
+				refused = true;
+				Assert.isTrue(
+					e.getMessage().endsWith(BarnHelp.text('Core', 'Core_Settings_InvalidValueError')),
+					'The message says the value is not one this setting takes: ' + e.getMessage()
+				);
+			}
+			Test.stopTest();
+
+			Assert.isTrue(refused, 'A choice that is not on the list is refused, whoever calls');
+		}
+	}
+
+	@IsTest
+	static void refusesASettingThatDoesNotExist() {
+		System.runAs(TestUsers.admin()) {
+			stubDefinitions();
+			Boolean refused = false;
+
+			Test.startTest();
+			try {
+				SettingsService.saveValues(new Map<String, Object>{ 'Not_A_Setting__c' => 'anything' });
+			} catch (SettingsService.SettingsException e) {
+				refused = true;
+				Assert.areEqual(
+					BarnHelp.text('Core', 'Core_Settings_UnknownKeyError'),
+					e.getMessage(),
+					'The message tells Maria what to do'
+				);
+			}
+			Test.stopTest();
+
+			Assert.isTrue(refused, 'A setting that does not exist is refused');
+			Assert.areEqual(
+				0,
+				SettingChangeSelector.getRecent(10).size(),
+				'Nothing is saved when one value is refused'
+			);
+		}
+	}
+
+	@IsTest
+	static void refusesASettingThatIsNotOnTheConsole() {
+		System.runAs(TestUsers.admin()) {
+			SettingDefinitionSelector.stubbedRows = new List<Setting_Definition__mdt>();
+			Boolean refused = false;
+
+			Test.startTest();
+			try {
+				SettingsService.saveValues(new Map<String, Object>{ TEXT_KEY => 'The {LastName} Family' });
+			} catch (SettingsService.SettingsException e) {
+				refused = true;
+			}
+			Test.stopTest();
+
+			Assert.isTrue(refused, 'A field with no console row is not editable from the console');
+		}
+	}
+
+	@IsTest
+	static void refusesAValueInTheWrongFormat() {
+		System.runAs(TestUsers.admin()) {
+			stubDefinitions();
+			Boolean refused = false;
+
+			Test.startTest();
+			try {
+				SettingsService.saveValues(new Map<String, Object>{ DATETIME_KEY => 'next Tuesday' });
+			} catch (SettingsService.SettingsException e) {
+				refused = true;
+				Assert.areEqual(
+					String.format(
+						System.Label.Core_Format_Pair,
+						new List<Object>{
+							'Automation paused until',
+							BarnHelp.text('Core', 'Core_Settings_InvalidValueError')
+						}
+					),
+					e.getMessage(),
+					'The message names the setting, the problem and what to do'
+				);
+			}
+			Test.stopTest();
+
+			Assert.isTrue(refused, 'A date and time that cannot be read is refused');
+		}
+	}
+
+	@IsTest
+	static void savesTheProgressKeyThePackageOwns() {
+		System.runAs(TestUsers.admin()) {
+			SettingDefinitionSelector.stubbedRows = new List<Setting_Definition__mdt>();
+
+			Test.startTest();
+			SettingsService.saveSystemValue(PROGRESS_KEY, 'coexistence,naming');
+			Test.stopTest();
+
+			Assert.areEqual(
+				'coexistence,naming',
+				SettingsService.getValue(PROGRESS_KEY),
+				'The package writes its own progress key without a console row'
+			);
+		}
+	}
+
+	@IsTest
+	static void readingAnUnknownSettingIsRefused() {
+		System.runAs(TestUsers.admin()) {
+			Boolean refused = false;
+
+			Test.startTest();
+			try {
+				SettingsService.getValue('Not_A_Setting__c');
+			} catch (SettingsService.SettingsException e) {
+				refused = true;
+			}
+			Test.stopTest();
+
+			Assert.isTrue(refused, 'Reading a setting that does not exist is refused');
+			Assert.isFalse(SettingsService.hasKey('Not_A_Setting__c'), 'The org does not have that setting');
+			Assert.isTrue(SettingsService.hasKey(TEXT_KEY), 'The org does have the household name pattern');
+		}
+	}
+
+	@IsTest
+	static void refusesASettingsObjectNoShippedRowNames() {
+		System.runAs(TestUsers.admin()) {
+			stubDefinitions();
+			Boolean refused = false;
+
+			Test.startTest();
+			try {
+				SettingsService.saveValues(
+					'Not_A_Settings_Object__c',
+					new Map<String, Object>{ TEXT_KEY => 'anything' }
+				);
+			} catch (SettingsService.SettingsException e) {
+				refused = true;
+			}
+			Test.stopTest();
+
+			Assert.isTrue(refused, 'Only a settings object a shipped row names can be written');
+		}
+	}
+
+	@IsTest
+	static void readsCoreSettingsByNameAsWellAsByDefault() {
+		System.runAs(TestUsers.admin()) {
+			stubDefinitions();
+			SettingsService.saveValues(new Map<String, Object>{ TEXT_KEY => 'The {LastName} Family' });
+
+			Test.startTest();
+			Object named = SettingsService.getValue('BarnCRM_Settings__c', TEXT_KEY);
+			Test.stopTest();
+
+			Assert.areEqual('The {LastName} Family', named, 'Naming Core\'s own object reads the same value');
+			Assert.isTrue(
+				SettingsService.hasKey('BarnCRM_Settings__c', TEXT_KEY),
+				'Core owns the household name pattern'
+			);
+			Assert.isFalse(
+				SettingsService.hasKey('BarnCRM_Settings__c', 'Not_A_Setting__c'),
+				'Core does not own a setting that does not exist'
+			);
+		}
+	}
+
+	/**
+	 * The console asks once per Setting Definition row. The type and its fields are cached for
+	 * the transaction, so asking again gives the same answer, an absent object included.
+	 */
+	@IsTest
+	static void hasKeyAnswersEveryRowFromTheSameLookup() {
+		System.runAs(TestUsers.admin()) {
+			Test.startTest();
+			for (Integer row = 0; row < 200; row++) {
+				Assert.isTrue(SettingsService.hasKey('BarnCRM_Settings__c', TEXT_KEY), 'Row ' + row);
+				Assert.isFalse(
+					SettingsService.hasKey('Not_A_Settings_Object__c', TEXT_KEY),
+					'An object the org lacks has no keys, row ' + row
+				);
+			}
+			Test.stopTest();
+
+			Assert.areEqual(
+				SettingsService.typeByName('BarnCRM_Settings__c'),
+				SettingsService.typeByName(' barncrm_settings__c '),
+				'The cached lookup ignores case and spacing, like the describe it replaces'
+			);
+			Assert.isNull(SettingsService.typeByName('Not_A_Settings_Object__c'), 'Absent stays null');
+		}
+	}
+
+	@IsTest
+	static void readsSettingsWithoutQueryingEveryTime() {
+		System.runAs(TestUsers.admin()) {
+			Test.startTest();
+			Integer before = Limits.getQueries();
+			String first = SettingsService.coreText(TEXT_KEY);
+			String second = SettingsService.coreText(TEXT_KEY);
+			Integer used = Limits.getQueries() - before;
+			Test.stopTest();
+
+			Assert.areNotEqual(null, first, 'An org that has never saved still reads its settings');
+			Assert.areEqual(first, second, 'The second read comes from the cache');
+			Assert.areEqual(0, used, 'Neither read costs a query');
+		}
+	}
+
+	@IsTest
+	static void theOrgSettingsAreReadOncePerTransaction() {
+		System.runAs(TestUsers.admin()) {
+			TestDataFactory.defaultSettings();
+
+			String first = SettingsService.coreText(TEXT_KEY);
+			String second = SettingsService.coreText(TEXT_KEY);
+
+			Assert.areEqual(first, second, 'The second read is the cached one.');
+			Assert.areEqual('The {LastName} Family', first, 'The shipped naming pattern is there on install.');
+		}
+	}
+
+	@IsTest
+	static void aWriteIsSeenByTheNextRead() {
+		System.runAs(TestUsers.admin()) {
+			stubDefinitions();
+			Assert.areEqual('The {LastName} Family', SettingsService.coreText(TEXT_KEY), 'The shipped pattern.');
+
+			SettingsService.saveValues(new Map<String, Object>{ TEXT_KEY => '{LastName} Household' });
+
+			Assert.areEqual(
+				'{LastName} Household',
+				SettingsService.coreText(TEXT_KEY),
+				'Clearing the cache on write means the next read is not stale.'
+			);
+		}
+	}
+
+	@IsTest
+	static void aModeIsReadBackAsItWasSaved() {
+		System.runAs(TestUsers.admin()) {
+			TestDataFactory.defaultSettings();
+			TestDataFactory.putSetting('Household_Membership_Mode__c', 'Junction');
+
+			Assert.areEqual('Junction', SettingsService.householdMembershipMode(), 'Maria chose junction membership.');
+		}
+	}
+
+	@IsTest
+	static void aModeNobodyRecognizesFallsBackToTheShippedDefault() {
+		System.runAs(TestUsers.admin()) {
+			TestDataFactory.defaultSettings();
+			TestDataFactory.putSetting('Household_Membership_Mode__c', 'Something a data load put here');
+
+			Assert.areEqual(
+				SettingsService.MEMBERSHIP_MODE_DEFAULT,
+				SettingsService.householdMembershipMode(),
+				'A value outside the list reads as the shipped default.'
+			);
+		}
+	}
+
+	@IsTest
+	static void theShippedDefaultsAreExactlyWhatTheDefinitionsSay() {
+		System.runAs(TestUsers.admin()) {
+			// A Setting Definition's default is a JSON literal, so whatever sits inside the quotes
+			// is the value a fresh org reads: a padded pattern puts spaces into every household
+			// name the naming service computes. The two modes ship none: blank means not chosen yet, and their
+			// readers fall back to the code default below.
+			Map<String, String> expectedByName = new Map<String, String>{
+				'Household_Name_Pattern' => '"The {LastName} Family"',
+				'Formal_Greeting_Pattern' => '"{Salutation} {FirstName} {LastName}"',
+				'Informal_Greeting_Pattern' => '"{FirstName}"'
+			};
+
+			for (String name : expectedByName.keySet()) {
+				String literal = SettingStore.defaultOf(name);
+				Assert.isNotNull(literal, name + ' ships a default value.');
+				Assert.areEqual(
+					expectedByName.get(name),
+					literal,
+					'The shipped default for ' + name + ' is exactly the literal we mean, with no padding.'
+				);
+			}
+			Assert.isNull(SettingStore.parse(SettingStore.defaultOf('Coexistence_Mode')), 'Not chosen yet');
+			Assert.isNull(SettingStore.parse(SettingStore.defaultOf('Household_Membership_Mode')), 'Not chosen yet');
+			Assert.areEqual(
+				SettingsService.MEMBERSHIP_MODE_DEFAULT,
+				SettingsService.householdMembershipMode(),
+				'A membership mode nobody chose reads as the code default'
+			);
+
+			Assert.isTrue(
+				SettingsService.COEXISTENCE_MODES.contains(SettingsService.COEXISTENCE_MODE_DEFAULT),
+				'And the code default is itself one of the offered values.'
+			);
+			Assert.isTrue(
+				SettingsService.MEMBERSHIP_MODES.contains(SettingsService.MEMBERSHIP_MODE_DEFAULT),
+				'For both keys.'
+			);
+		}
+	}
+
+	@IsTest
+	static void everyChangeIsRecordedWithWhoWhenAndWhat() {
+		System.runAs(TestUsers.admin()) {
+			Test.startTest();
+			SettingsService.logChange('Household naming pattern', 'The {LastName} Family', '{LastName}');
+			SettingsService.logChange('  ', 'something', 'something else');
+			Test.stopTest();
+
+			List<Setting_Change__c> audit = [
+				SELECT Setting_Name__c, Old_Value__c, New_Value__c, Changed_By__c, Changed_At__c
+				FROM Setting_Change__c
+			];
+			Assert.areEqual(1, audit.size(), 'A change with no setting name is not an audit row.');
+			Assert.areEqual('Household naming pattern', audit[0].Setting_Name__c, 'What changed.');
+			Assert.areEqual('The {LastName} Family', audit[0].Old_Value__c, 'What it was.');
+			Assert.areEqual('{LastName}', audit[0].New_Value__c, 'What it is now.');
+			Assert.areEqual(UserInfo.getUserId(), audit[0].Changed_By__c, 'Who changed it.');
+			Assert.isNotNull(audit[0].Changed_At__c, 'And when.');
+		}
+	}
+
+	/**
+	 * The trap to avoid: a checkbox that ships on must read on in an org that has never
+	 * saved, or a feature guarded by one does nothing on a fresh install and says nothing
+	 * about it.
+	 */
+	@IsTest
+	static void aCheckboxThatShipsOnReadsOnBeforeTheOrgHasSavedAnything() {
+		System.runAs(TestUsers.admin()) {
+			Test.startTest();
+			Boolean reciprocal = SettingsService.coreFlag('Relationship_Auto_Reciprocal__c');
+			Test.stopTest();
+
+			Assert.isFalse(SettingStore.hasAnyValue(), 'This org has never saved its settings');
+			Assert.isTrue(reciprocal, 'A setting that ships switched on reads on before anyone has saved anything');
+		}
+	}
+
+	/**
+	 * The second half of the same trap: the console writes only the keys it was given, so a
+	 * record created by saving something else would carry a false for every checkbox nobody
+	 * touched, and would switch a shipped feature off on the way past.
+	 */
+	@IsTest
+	static void savingAnUnrelatedSettingKeepsAShippedDefaultOn() {
+		System.runAs(TestUsers.admin()) {
+			stubDefinitions();
+
+			Test.startTest();
+			SettingsService.saveValues(new Map<String, Object>{ TEXT_KEY => 'The {LastName} Family' });
+			Test.stopTest();
+
+			Assert.areEqual(
+				'The {LastName} Family',
+				SettingsService.coreText(TEXT_KEY),
+				'With the value that was saved'
+			);
+			Assert.isTrue(
+				SettingsService.coreFlag('Relationship_Auto_Reciprocal__c'),
+				'And the shipped defaults it never asked about, rather than a false nobody chose'
+			);
+		}
+	}
+
+	/**
+	 * Two administrators with the console open: this transaction read its copy, then the other
+	 * one saved the naming pattern. The cache here never heard of that save.
+	 */
+	private static void staleCopyThenAnotherSave() {
+		stubDefinitions();
+		SettingStore.setForTest('Household_Name_Pattern', 'The {LastName} Family');
+		SettingStore.setForTest('Auto_Create_Households', true);
+		SettingsService.clearCaches();
+		Assert.areEqual('The {LastName} Family', SettingsService.coreText(TEXT_KEY), 'This transaction holds its copy');
+		// The other administrator's save, which this transaction's cache never hears of.
+		SettingStore.setForTest('Household_Name_Pattern', '{LastName} Household');
+	}
+
+	@IsTest
+	static void aSaveKeepsAKeyAnotherAdministratorSavedMeanwhile() {
+		System.runAs(TestUsers.admin()) {
+			staleCopyThenAnotherSave();
+
+			Test.startTest();
+			SettingsService.saveValues(new Map<String, Object>{ CHECKBOX_KEY => false });
+			Test.stopTest();
+
+			Assert.isFalse(SettingsService.coreFlag(CHECKBOX_KEY), 'The key Maria changed is saved');
+			Assert.areEqual(
+				'{LastName} Household',
+				SettingsService.coreText(TEXT_KEY),
+				'And the pattern the other administrator saved is not written back from her stale copy'
+			);
+			List<Setting_Change__c> changes = SettingChangeSelector.getRecent(10);
+			Assert.areEqual(1, changes.size(), 'One audit row, for the one key she changed');
+			Assert.areEqual(
+				SettingsService.CORE_SETTINGS_OBJECT + '.' + CHECKBOX_KEY,
+				changes[0].Setting_Name__c,
+				'Only the changed key is saved'
+			);
+		}
+	}
+
+	@IsTest
+	static void aValueComparedAgainstTheStoredRecordNotAStaleCopy() {
+		System.runAs(TestUsers.admin()) {
+			staleCopyThenAnotherSave();
+
+			Test.startTest();
+			SettingsService.saveValues(new Map<String, Object>{ TEXT_KEY => 'The {LastName} Family' });
+			Test.stopTest();
+
+			Assert.areEqual(
+				'The {LastName} Family',
+				SettingsService.coreText(TEXT_KEY),
+				'Her value matched only her stale copy, and it is still saved over the stored one'
+			);
+			List<Setting_Change__c> changes = SettingChangeSelector.getRecent(10);
+			Assert.areEqual(1, changes.size(), 'The change is audited');
+			Assert.areEqual(
+				'{LastName} Household',
+				changes[0].Old_Value__c,
+				'With the old value that was really stored, not the one in her copy'
+			);
+		}
+	}
+
+	private static final String RECORD_KEY = 'Organization_Legal_Name__c';
+	private static final String RECORD_TYPES_KEY = 'Formal_Greeting_Pattern__c';
+
+	/** A Record row on Account and a Record Type List row on Account, both on Core keys. */
+	private static void stubPickerDefinitions() {
+		SettingDefinitionSelector.stubbedRows = new List<Setting_Definition__mdt>{
+			new Setting_Definition__mdt(
+				DeveloperName = 'Picked_Account',
+				MasterLabel = 'Picked account',
+				Setting_Key__c = RECORD_KEY,
+				Section__c = SettingSections.GENERAL,
+				Module__c = 'Core',
+				Data_Type__c = SettingsService.RECORD,
+				Record_Object__c = 'Account',
+				Sort_Order__c = 1
+			),
+			new Setting_Definition__mdt(
+				DeveloperName = 'Picked_Record_Types',
+				MasterLabel = 'Picked record types',
+				Setting_Key__c = RECORD_TYPES_KEY,
+				Section__c = SettingSections.GENERAL,
+				Module__c = 'Core',
+				Data_Type__c = SettingsService.RECORD_TYPE_LIST,
+				Record_Object__c = 'Account',
+				Sort_Order__c = 2
+			)
+		};
+	}
+
+	/** An Id of the given object that no record needs to carry: only its prefix is read. */
+	private static String idOf(Schema.SObjectType type) {
+		return FakeIds.of(type, 1);
+	}
+
+	private static String refusalOf(String key, Object value) {
+		try {
+			SettingsService.saveValues(new Map<String, Object>{ key => value });
+		} catch (SettingsService.SettingsException e) {
+			return e.getMessage();
+		}
+		return null;
+	}
+
+	@IsTest
+	static void aNumberOutsideItsRangeIsRefusedNamingTheSettingAndTheRange() {
+		System.runAs(TestUsers.admin()) {
+			SettingDefinitionSelector.stubbedRows = new List<Setting_Definition__mdt>{
+				new Setting_Definition__mdt(
+					DeveloperName = 'Import_Chunk_Size',
+					MasterLabel = 'Rows per import chunk',
+					Setting_Key__c = 'Import_Chunk_Size__c',
+					Section__c = SettingSections.GENERAL,
+					Module__c = 'Core',
+					Data_Type__c = 'Number',
+					Min_Value__c = 1,
+					Max_Value__c = 2000,
+					Sort_Order__c = 1
+				)
+			};
+
+			Test.startTest();
+			String tooLow = refusalOf('Import_Chunk_Size__c', '0');
+			String tooHigh = refusalOf('Import_Chunk_Size__c', '2001');
+			String notANumber = refusalOf('Import_Chunk_Size__c', 'lots');
+			String highest = refusalOf('Import_Chunk_Size__c', '2000');
+			Test.stopTest();
+
+			String expected = String.format(
+				BarnHelp.text('Core', 'Core_Settings_NumberOutOfRange'),
+				new List<Object>{ 'Rows per import chunk', '1', '2000' }
+			);
+			Assert.areEqual(expected, tooLow, 'Below the range is refused, naming both ends');
+			Assert.areEqual(expected, tooHigh, 'and so is above it');
+			Assert.isNotNull(notANumber, 'Something that is not a number is refused');
+			Assert.isNull(highest, 'The ends of the range are accepted');
+			Assert.areEqual(2000, Integer.valueOf(SettingsService.getValue('Import_Chunk_Size__c')), 'and saved');
+		}
+	}
+
+	@IsTest
+	static void everyShippedNumberSettingHasARange() {
+		System.runAs(TestUsers.admin()) {
+			Test.startTest();
+			List<Setting_Definition__mdt> rows = SettingDefinitionSelector.getAll();
+			Test.stopTest();
+
+			Integer numbers = 0;
+			for (Setting_Definition__mdt row : rows) {
+				if (row.Data_Type__c == 'Number') {
+					numbers++;
+					Assert.isNotNull(row.Min_Value__c, row.DeveloperName + ' has a lowest value');
+					Assert.isNotNull(row.Max_Value__c, row.DeveloperName + ' has a highest value');
+					Assert.isTrue(row.Min_Value__c <= row.Max_Value__c, 'in the right order');
+				}
+			}
+			Assert.isTrue(numbers > 0, 'Core ships number settings');
+		}
+	}
+
+	@IsTest
+	static void aRecordSettingTakesOnlyARecordOfItsObject() {
+		System.runAs(TestUsers.admin()) {
+			stubPickerDefinitions();
+			String accountId = idOf(Account.SObjectType);
+
+			Test.startTest();
+			String wrongObject = refusalOf(RECORD_KEY, idOf(Contact.SObjectType));
+			String notAnId = refusalOf(RECORD_KEY, 'General Fund');
+			String accepted = refusalOf(RECORD_KEY, accountId);
+			Test.stopTest();
+
+			Assert.isTrue(
+				wrongObject.endsWith(BarnHelp.text('Core', 'Core_Settings_InvalidValueError')),
+				'A record of another object is refused: ' + wrongObject
+			);
+			Assert.isTrue(
+				notAnId.endsWith(BarnHelp.text('Core', 'Core_Settings_InvalidValueError')),
+				'A name typed instead of a picked record is refused: ' + notAnId
+			);
+			Assert.isNull(accepted, 'A record of the row object is accepted');
+			Assert.areEqual(
+				accountId,
+				String.valueOf(SettingsService.getValue(RECORD_KEY)),
+				'The picked record Id is what is stored'
+			);
+		}
+	}
+
+	@IsTest
+	static void aRecordTypeListTakesOnlyRecordTypesTheObjectHas() {
+		System.runAs(TestUsers.admin()) {
+			stubPickerDefinitions();
+			List<Schema.RecordTypeInfo> offered = SettingsService.recordTypes(Account.SObjectType);
+			Assert.isFalse(offered.isEmpty(), 'Core ships active Account record types');
+			String known = offered[0].getDeveloperName();
+
+			Test.startTest();
+			String unknown = refusalOf(RECORD_TYPES_KEY, known + ',Not_A_Record_Type');
+			String accepted = refusalOf(RECORD_TYPES_KEY, known);
+			String cleared = refusalOf(RECORD_TYPES_KEY, '');
+			Test.stopTest();
+
+			Assert.isTrue(
+				unknown.endsWith(BarnHelp.text('Core', 'Core_Settings_InvalidValueError')),
+				'A record type the object does not have is refused, with the known one beside it'
+			);
+			Assert.isNull(accepted, 'A record type the object has is accepted');
+			Assert.isNull(cleared, 'None ticked is accepted and means every record type');
+			for (Schema.RecordTypeInfo info : offered) {
+				Assert.isTrue(info.isActive() && !info.isMaster(), 'Only active real record types');
+			}
+		}
+	}
+
+	@IsTest
+	static void theOrganizationRecordTypeTakesOnlyACandidateOrNoRecordType() {
+		System.runAs(TestUsers.admin()) {
+			String key = AccountKinds.KEY_ORGANIZATION_RECORD_TYPE;
+			List<Schema.RecordTypeInfo> offered = AccountKinds.candidateRecordTypes();
+			Set<Id> personTypes = OrgShapeDetector.personRecordTypeIds();
+
+			Test.startTest();
+			String unknown = refusalOf(key, 'Not_A_Record_Type');
+			String household = HouseholdService.householdRecordTypeId() == null
+				? 'refused'
+				: refusalOf(key, 'Household');
+			String person = 'refused';
+			for (Schema.RecordTypeInfo info : SettingsService.recordTypes(Account.SObjectType)) {
+				if (personTypes.contains(info.getRecordTypeId())) {
+					person = refusalOf(key, info.getDeveloperName());
+				}
+			}
+			String none = refusalOf(key, AccountKinds.NO_RECORD_TYPE);
+			String candidate = offered.isEmpty() ? null : refusalOf(key, offered[0].getDeveloperName());
+			Test.stopTest();
+
+			Assert.isTrue(
+				unknown.endsWith(BarnHelp.text('Core', 'Core_Settings_InvalidValueError')),
+				'A record type the org does not have is refused'
+			);
+			Assert.isNotNull(household, 'The Household record type is refused');
+			Assert.isNotNull(person, 'A person account record type is refused');
+			if (offered.isEmpty()) {
+				Assert.isNull(none, 'No record type is accepted where the org has no candidate');
+			} else {
+				Assert.isTrue(
+					none != null && none.contains(BarnHelp.text('Core', 'Core_Settings_NoRecordTypeNotAllowed')),
+					'No record type is refused where a candidate exists, saying why'
+				);
+			}
+			Assert.isNull(candidate, 'A candidate record type is accepted');
+			Assert.areEqual(
+				offered.isEmpty() ? AccountKinds.NO_RECORD_TYPE : offered[0].getDeveloperName(),
+				SettingsService.coreText('Organization_Record_Type__c'),
+				'Saved org-wide'
+			);
+		}
+	}
+
+	private static void stubFieldPicklistRow(String source) {
+		SettingDefinitionSelector.stubbedRows = new List<Setting_Definition__mdt>{
+			new Setting_Definition__mdt(
+				DeveloperName = 'Address_Card_Fields',
+				MasterLabel = 'Address Card Fields',
+				Setting_Key__c = 'Address_Card_Fields__c',
+				Section__c = 'Addresses',
+				Module__c = 'Core',
+				Data_Type__c = SettingsService.PICKLIST_FROM_FIELD,
+				Record_Object__c = source,
+				Sort_Order__c = 1
+			)
+		};
+	}
+
+	@IsTest
+	static void aPicklistFromFieldTakesOnlyActiveValuesAndKeepsAStoredOneThatWentInactive() {
+		System.runAs(TestUsers.admin()) {
+			stubFieldPicklistRow('Account.Industry');
+			String active;
+			for (Schema.PicklistEntry entry : Account.Industry.getDescribe().getPicklistValues()) {
+				if (entry.isActive()) {
+					active = entry.getValue();
+					break;
+				}
+			}
+
+			Test.startTest();
+			String refused = refusalOf('Address_Card_Fields__c', 'Not An Industry Value');
+			String accepted = refusalOf('Address_Card_Fields__c', active);
+			Test.stopTest();
+
+			Assert.isTrue(
+				refused.endsWith(BarnHelp.text('Core', 'Core_Settings_InvalidValueError')),
+				'A value the field does not list as active is refused: ' + refused
+			);
+			Assert.isNull(accepted, 'An active value is accepted');
+			Assert.areEqual(active, SettingsService.coreText('Address_Card_Fields__c'), 'Saved org-wide');
+			Assert.isNull(refusalOf('Address_Card_Fields__c', active), 'The stored value saves again unchanged');
+		}
+	}
+
+	@IsTest
+	static void aPicklistFromFieldTheOrgLacksTakesAnyText() {
+		System.runAs(TestUsers.admin()) {
+			stubFieldPicklistRow('Not_An_Object__c.Status__c');
+
+			Test.startTest();
+			Assert.isNull(
+				SettingsService.activeFieldValues(SettingDefinitionSelector.getAll()[0]),
+				'No field, no choices'
+			);
+			String accepted = refusalOf('Address_Card_Fields__c', 'Anything');
+			Test.stopTest();
+
+			Assert.isNull(accepted, 'Any text saves while the field is absent');
+		}
+	}
+
+	@IsTest
+	static void aPicklistFromFieldSavesItsShownDefaultAndMatchesCaseExactly() {
+		System.runAs(TestUsers.admin()) {
+			SettingDefinitionSelector.stubbedRows = new List<Setting_Definition__mdt>{
+				new Setting_Definition__mdt(
+					DeveloperName = 'Error_Digest_Frequency',
+					MasterLabel = 'Error Digest Frequency',
+					Setting_Key__c = 'Error_Digest_Frequency__c',
+					Section__c = 'Errors',
+					Module__c = 'Core',
+					Data_Type__c = SettingsService.PICKLIST_FROM_FIELD,
+					Record_Object__c = 'Account.Industry',
+					Sort_Order__c = 1
+				)
+			};
+			// Nothing saved for this setting: the console shows the declared default.
+			String active;
+			for (Schema.PicklistEntry entry : Account.Industry.getDescribe().getPicklistValues()) {
+				if (entry.isActive()) {
+					active = entry.getValue();
+					break;
+				}
+			}
+
+			Test.startTest();
+			String keptDefault = refusalOf('Error_Digest_Frequency__c', 'Daily');
+			String otherCase = refusalOf('Error_Digest_Frequency__c', active.toLowerCase());
+			Test.stopTest();
+
+			Assert.isNull(keptDefault, 'The shown default saves although the field does not list it');
+			Assert.isNotNull(otherCase, 'An active value in another case is refused');
+		}
+	}
+
+	@IsTest
+	static void aFieldListTakesOnlyFieldsTheObjectOffersAndSavesOrgWide() {
+		System.runAs(TestUsers.admin()) {
+			SettingDefinitionSelector.stubbedRows = new List<Setting_Definition__mdt>{
+				new Setting_Definition__mdt(
+					DeveloperName = 'Address_Card_Fields',
+					MasterLabel = 'Address Card Fields',
+					Setting_Key__c = 'Address_Card_Fields__c',
+					Section__c = 'Addresses',
+					Module__c = 'Core',
+					Data_Type__c = SettingsService.FIELD_LIST,
+					Record_Object__c = 'Address__c',
+					Sort_Order__c = 1
+				)
+			};
+			String verification = Address__c.Verification_Status__c.getDescribe().getName();
+
+			Test.startTest();
+			String unknown = refusalOf('Address_Card_Fields__c', verification + ',Not_A_Field__c');
+			String accepted = refusalOf('Address_Card_Fields__c', verification + ',Name');
+			Test.stopTest();
+
+			Assert.isTrue(
+				unknown.endsWith(BarnHelp.text('Core', 'Core_Settings_InvalidValueError')),
+				'A field the object does not have is refused: ' + unknown
+			);
+			Assert.isNull(accepted, 'Fields the object offers are accepted');
+			Assert.areEqual(
+				verification + ',Name',
+				SettingsService.coreText('Address_Card_Fields__c'),
+				'Saved org-wide'
+			);
+		}
+	}
+
+	@IsTest
+	static void aDateSettingReadsAsTheSameDayNotAMidnightDateTime() {
+		System.runAs(TestUsers.admin()) {
+			Date closedThrough = Date.newInstance(2026, 9, 30);
+			Datetime pausedUntil = Datetime.newInstanceGmt(2026, 10, 1, 14, 30, 0);
+
+			Test.startTest();
+			String dateText = SettingsService.asText(closedThrough);
+			String datetimeText = SettingsService.asText(pausedUntil);
+			Test.stopTest();
+
+			Assert.areEqual(
+				'2026-09-30',
+				dateText,
+				'A Date is also instanceof Datetime, so it must be read as a date first'
+			);
+			Assert.areEqual('2026-10-01T14:30:00Z', datetimeText, 'A date-time keeps its GMT form');
+			Assert.areEqual('', SettingsService.asText(null), 'Unset reads as empty');
+		}
+	}
+
+	private static final List<String> ADDRESS_KEYS = new List<String>{
+		'Organization_Street__c',
+		'Organization_Street_2__c',
+		'Organization_City__c',
+		'Organization_State__c',
+		'Organization_Postal_Code__c',
+		'Organization_Country__c'
+	};
+
+	private static void stubAddressDefinitions() {
+		List<Setting_Definition__mdt> rows = new List<Setting_Definition__mdt>();
+		for (String key : ADDRESS_KEYS) {
+			rows.add(
+				new Setting_Definition__mdt(
+					DeveloperName = key.removeEnd('__c'),
+					MasterLabel = key,
+					Setting_Key__c = key,
+					Section__c = SettingSections.ORGANIZATION,
+					Module__c = 'Core',
+					Data_Type__c = 'Text'
+				)
+			);
+		}
+		SettingDefinitionSelector.stubbedRows = rows;
+	}
+
+	private static Map<String, Object> completeAddress() {
+		return new Map<String, Object>{
+			'Organization_Street__c' => '14 Bridge Street',
+			'Organization_City__c' => 'Springfield',
+			'Organization_State__c' => 'IL',
+			'Organization_Postal_Code__c' => '62701'
+		};
+	}
+
+	@IsTest
+	static void aCompleteAddressIsSavedWithStreetTwoAndCountryLeftBlank() {
+		System.runAs(TestUsers.admin()) {
+			stubAddressDefinitions();
+
+			Test.startTest();
+			SettingsService.saveValues(completeAddress());
+			Test.stopTest();
+
+			Assert.areEqual(
+				'14 Bridge Street',
+				SettingsService.getValue('Organization_Street__c'),
+				'The street is saved'
+			);
+			Assert.isNull(SettingsService.coreText('Organization_Street_2__c'), 'Street 2 stays optional');
+			Assert.areEqual(4, SettingChangeSelector.getRecent(10).size(), 'One change per part');
+		}
+	}
+
+	@IsTest
+	static void anAddressMayBeLeftEntirelyBlank() {
+		System.runAs(TestUsers.admin()) {
+			stubAddressDefinitions();
+			Map<String, Object> blanks = new Map<String, Object>();
+			for (String key : ADDRESS_KEYS) {
+				blanks.put(key, '');
+			}
+
+			Test.startTest();
+			SettingsService.saveValues(blanks);
+			Test.stopTest();
+
+			Assert.isNull(SettingsService.getValue('Organization_City__c'), 'A blank address is a valid answer');
+		}
+	}
+
+	@IsTest
+	static void aPartialAddressIsRefusedNamingWhatIsMissingAndNothingIsSaved() {
+		System.runAs(TestUsers.admin()) {
+			stubAddressDefinitions();
+
+			Test.startTest();
+			String refusal = refusalOf('Organization_City__c', 'Springfield');
+			Test.stopTest();
+
+			Assert.isNotNull(refusal, 'A city alone is not an address');
+			Assert.isTrue(refusal.contains(System.Label.Core_OrganizationAddress_Street), 'Street');
+			Assert.isTrue(refusal.contains(System.Label.Core_OrganizationAddress_State), 'State');
+			Assert.isTrue(refusal.contains(System.Label.Core_OrganizationAddress_PostalCode), 'Zip Code');
+			Assert.isNull(SettingsService.getValue('Organization_City__c'), 'A refused save writes nothing');
+			Assert.isTrue(SettingChangeSelector.getRecent(10).isEmpty(), 'And records no change');
+		}
+	}
+
+	@IsTest
+	static void clearingARequiredPartOfASavedAddressIsRefused() {
+		System.runAs(TestUsers.admin()) {
+			stubAddressDefinitions();
+			SettingsService.saveValues(completeAddress());
+
+			Test.startTest();
+			String refusal = refusalOf('Organization_Postal_Code__c', '');
+			Test.stopTest();
+
+			Assert.isNotNull(refusal, 'The rest of the address is still there, so Zip is needed');
+			Assert.areEqual(
+				'62701',
+				SettingsService.getValue('Organization_Postal_Code__c'),
+				'The saved Zip Code is unchanged'
+			);
+		}
+	}
+
+	@IsTest
+	static void aStreetTwoOrCountryAloneIsRefused() {
+		System.runAs(TestUsers.admin()) {
+			stubAddressDefinitions();
+
+			Test.startTest();
+			String street2Only = refusalOf('Organization_Street_2__c', 'Suite 3');
+			String countryOnly = refusalOf('Organization_Country__c', 'USA');
+			Test.stopTest();
+
+			Assert.isNotNull(street2Only, 'Street 2 is optional but is not an address by itself');
+			Assert.isNotNull(countryOnly, 'Neither is Country');
+		}
+	}
+
+	@IsTest
+	static void savingAnotherSettingNeverChecksTheAddress() {
+		System.runAs(TestUsers.admin()) {
+			stubDefinitions();
+
+			Test.startTest();
+			String refusal = refusalOf(TEXT_KEY, 'The {LastName} Clan');
+			Test.stopTest();
+
+			Assert.isNull(refusal, 'A save that leaves the address alone is not held to the rule');
+		}
+	}
+
+	@IsTest
+	static void anUnsavedPicklistAndNumberShowTheirDeclaredDefault() {
+		System.runAs(TestUsers.admin()) {
+			Assert.isFalse(SettingStore.hasAnyValue(), 'The org has never saved.');
+
+			Assert.areEqual(
+				'Daily',
+				SettingsService.getEffectiveValue(
+					SettingsService.CORE_SETTINGS_OBJECT,
+					'Error_Digest_Frequency__c',
+					'Picklist'
+				),
+				'A picklist nobody has saved shows the choice the org is running on'
+			);
+			Assert.areEqual(
+				180,
+				SettingsService.getEffectiveValue(
+					SettingsService.CORE_SETTINGS_OBJECT,
+					'Error_Log_Retention_Days__c',
+					'Number'
+				),
+				'And so does a number'
+			);
+			Assert.isFalse(SettingStore.hasAnyValue(), 'Reading the default writes nothing');
+			Assert.areEqual(0, [SELECT COUNT() FROM Setting_Change__c], 'And audits nothing.');
+		}
+	}
+
+	@IsTest
+	static void aSavedValueWinsOverTheDefault() {
+		System.runAs(TestUsers.admin()) {
+			TestDataFactory.defaultSettings();
+			TestDataFactory.putSetting('Error_Digest_Frequency__c', 'Weekly');
+
+			Assert.areEqual(
+				'Weekly',
+				SettingsService.getEffectiveValue(
+					SettingsService.CORE_SETTINGS_OBJECT,
+					'Error_Digest_Frequency__c',
+					'Picklist'
+				),
+				'What the administrator chose is shown, not the default'
+			);
+		}
+	}
+
+	@IsTest
+	static void coexistenceModeShowsTheRecommendedModeButStoresNothing() {
+		System.runAs(TestUsers.admin()) {
+			OrgShapeDetector.overrideShape = new OrgShapeDetector.OrgShape();
+
+			Assert.areEqual(
+				CoexistenceService.MODE_STANDALONE,
+				SettingsService.getEffectiveValue(
+					SettingsService.CORE_SETTINGS_OBJECT,
+					'Coexistence_Mode__c',
+					'Picklist'
+				),
+				'An org nobody has confirmed is shown the mode detection recommends'
+			);
+			Assert.isFalse(SettingStore.hasAnyValue(), 'Showing it stores nothing, so the mode stays unconfirmed');
+			Assert.isTrue(
+				String.isBlank(SettingsService.coreText('Coexistence_Mode__c')),
+				'The stored value stays blank'
+			);
+		}
+	}
+
+	@IsTest
+	static void theMembershipModeIsLeftAsStored() {
+		System.runAs(TestUsers.admin()) {
+			Assert.isTrue(
+				String.isBlank(
+					(String) SettingsService.getEffectiveValue(
+						SettingsService.CORE_SETTINGS_OBJECT,
+						'Household_Membership_Mode__c',
+						'Picklist'
+					)
+				),
+				'Its default is decided on its own branch, so this shows what is stored'
+			);
+		}
+	}
+
+	@IsTest
+	static void aFreeTextRowShowsItsShippedPattern() {
+		System.runAs(TestUsers.admin()) {
+			Assert.areEqual(
+				'The {LastName} Family',
+				SettingsService.getEffectiveValue(SettingsService.CORE_SETTINGS_OBJECT, TEXT_KEY, 'Text'),
+				'A pattern nobody has set shows the one the household names are built from'
+			);
+		}
+	}
+
+	/** The typed readers fall back to the declared default, inside the shipped range. */
+	@IsTest
+	static void typedReadersFallBackToTheDeclaredDefault() {
+		System.runAs(TestUsers.admin()) {
+			String core = SettingsService.CORE_SETTINGS_OBJECT;
+			TestDataFactory.putSettings(
+				new Map<String, Object>{
+					'Bulk_Chunk_Size__c' => 5,
+					'Fuzzy_Match_Threshold__c' => 85,
+					TEXT_KEY => '  ',
+					CHECKBOX_KEY => false
+				}
+			);
+
+			Assert.areEqual(200, SettingsService.number(core, 'Bulk_Chunk_Size__c'), 'Below 10');
+			Assert.areEqual(85, SettingsService.number(core, 'Fuzzy_Match_Threshold__c'), 'Kept');
+			Assert.areEqual(
+				'The {LastName} Family',
+				SettingsService.text(core, TEXT_KEY),
+				'Blank reads as the default'
+			);
+			Assert.isFalse(SettingsService.flag(core, CHECKBOX_KEY), 'A stored false stands');
+			Assert.isFalse(SettingsService.flag(core, 'No_Such_Key__c'), 'Unknown reads false');
+			Assert.isNull(SettingsService.number(core, 'No_Such_Key__c'), 'Unknown, no default');
+			Assert.areEqual(5, SettingsService.storedNumber('Bulk_Chunk_Size__c'), 'As stored');
+			Assert.isNull(SettingsService.toNumber('ten'), 'Not a number');
+		}
+	}
+}

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+  <fullName>Queue_Key__c</fullName>
+  <description>Received while the event waits to be processed, else empty. Set by the trigger from Status; an external ID so the processor reads only waiting events through its index.</description>
+  <externalId>true</externalId>
+  <inlineHelpText>Set by BarnCRM from Status. Not for editing.</inlineHelpText>
+  <label>Queue Key</label>
+  <length>10</length>
+  <required>false</required>
+  <trackTrending>false</trackTrending>
+  <type>Text</type>
+  <unique>false</unique>
+</CustomField>

@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>Core_Duplicates_ActivateLink</fullName>
+        <categories>Duplicates</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Duplicates panel: link to Duplicate Rules in Setup</shortDescription>
+        <value>Open Duplicate Rules in Setup</value>
+    </labels>
+    <labels>
+        <fullName>Core_Duplicates_DismissButton</fullName>
+        <categories>Duplicates</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Duplicates panel: not a duplicate button</shortDescription>
+        <value>Not a Duplicate</value>
+    </labels>
+    <labels>
+        <fullName>Core_Duplicates_DismissedCount</fullName>
+        <categories>Duplicates</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Duplicates panel: dismissed suggestion count label</shortDescription>
+        <value>Dismissed suggestions</value>
+    </labels>
+    <labels>
+        <fullName>Core_Duplicates_LastScan</fullName>
+        <categories>Duplicates</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Duplicates panel: last scan time label</shortDescription>
+        <value>Last scan finished</value>
+    </labels>
+    <labels>
+        <fullName>Core_Duplicates_MergeButton</fullName>
+        <categories>Duplicates</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Duplicates panel: merge two households button</shortDescription>
+        <value>Merge Households</value>
+    </labels>
+    <labels>
+        <fullName>Core_Duplicates_MergeConfirm</fullName>
+        <categories>Duplicates</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Duplicates panel: confirm merge button</shortDescription>
+        <value>Merge These Two</value>
+    </labels>
+    <labels>
+        <fullName>Core_Duplicates_MergeDropping</fullName>
+        <categories>Duplicates</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Duplicates panel: value dropped in a merge</shortDescription>
+        <value>dropping</value>
+    </labels>
+    <labels>
+        <fullName>Core_Duplicates_MergeHeading</fullName>
+        <categories>Duplicates</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Duplicates panel: merge dialog heading</shortDescription>
+        <value>Merge Two Households</value>
+    </labels>
+    <labels>
+        <fullName>Core_Duplicates_MergeKeepLabel</fullName>
+        <categories>Duplicates</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Duplicates panel: which household to keep</shortDescription>
+        <value>Household to keep</value>
+    </labels>
+    <labels>
+        <fullName>Core_Duplicates_MergeKeeping</fullName>
+        <categories>Duplicates</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Duplicates panel: value kept in a merge</shortDescription>
+        <value>keeping</value>
+    </labels>
+    <labels>
+        <fullName>Core_Duplicates_CompareMerge</fullName>
+        <categories>Duplicates</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Duplicates panel: button that opens a person pair's first record to merge</shortDescription>
+        <value>Compare and Merge</value>
+    </labels>
+    <labels>
+        <fullName>Core_Duplicates_RulesHeading</fullName>
+        <categories>Duplicates</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Duplicates panel: rules heading</shortDescription>
+        <value>Duplicate Rules</value>
+    </labels>
+    <labels>
+        <fullName>Core_Duplicates_ScanButton</fullName>
+        <categories>Duplicates</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Duplicates panel: scan button</shortDescription>
+        <value>Scan for Duplicates</value>
+    </labels>
+    <labels>
+        <fullName>Core_Duplicates_EmptyHeading</fullName>
+        <categories>Duplicates</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Duplicates panel: empty state heading</shortDescription>
+        <value>No Possible Duplicates</value>
+    </labels>
+    <labels>
+        <fullName>Core_Duplicates_Different</fullName>
+        <categories>Duplicates</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Duplicates panel: badge on a value that differs from the first record</shortDescription>
+        <value>Different</value>
+    </labels>
+    <labels>
+        <fullName>Core_Duplicates_DifferentFrom</fullName>
+        <categories>Duplicates</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Duplicates panel: screen reader text after Different; {0} first record</shortDescription>
+        <value>from {0}</value>
+    </labels>
+    <labels>
+        <fullName>Core_Duplicates_Blank</fullName>
+        <categories>Duplicates</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Duplicates panel: shown for an empty compared field</shortDescription>
+        <value>Blank</value>
+    </labels>
+    <labels>
+        <fullName>Core_Duplicates_CountAlt</fullName>
+        <categories>Duplicates</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Duplicates panel: screen reader text for the count badge; {0} the count</shortDescription>
+        <value>{0} suggestions waiting</value>
+    </labels>
+    <labels>
+        <fullName>Core_Duplicates_SuggestionsHeading</fullName>
+        <categories>Duplicates</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Duplicates panel: suggestions heading</shortDescription>
+        <value>Possible Duplicates</value>
+    </labels>
+    <labels>
+        <fullName>Core_Duplicates_Title</fullName>
+        <categories>Duplicates</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Duplicates panel: title</shortDescription>
+        <value>Duplicates</value>
+    </labels>
+    <labels>
+        <fullName>Core_Duplicates_ReasonEmail</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Why a pair is proposed; {0} is the match source name</shortDescription>
+        <value>Same email on {0}</value>
+    </labels>
+    <labels>
+        <fullName>Core_Duplicates_ReasonPhone</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Why a pair is proposed; {0} is the match source name</shortDescription>
+        <value>Same phone on {0}</value>
+    </labels>
+    <labels>
+        <fullName>Core_Duplicates_ReasonAddress</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Why a pair is proposed; {0} is the match source name</shortDescription>
+        <value>Same address on {0}</value>
+    </labels>
+</CustomLabels>

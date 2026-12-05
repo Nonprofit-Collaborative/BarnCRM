@@ -1,0 +1,419 @@
+<template>
+    <template lwc:if={helpReady}>
+    <c-barn-page-shell
+        title={labels.title}
+        purpose={labels.purpose}
+        help-storage-key="findRecords"
+        data-id="shell"
+    >
+        <lightning-button
+            slot="actions"
+            data-id="new"
+            label={labels.newQuery}
+            icon-name="utility:add"
+            disabled={busy}
+            onclick={handleNew}
+        ></lightning-button>
+        <div slot="help" class="slds-var-p-bottom_small">
+            <p>
+                {labels.intro}
+                <c-barn-help class="slds-var-m-left_xx-small" learn-more-url={labels.guideUrl}></c-barn-help>
+            </p>
+        </div>
+
+        <div class="slds-is-relative">
+            <template lwc:if={busy}>
+                <lightning-spinner alternative-text={labels.loading} size="small"></lightning-spinner>
+            </template>
+
+            <template lwc:if={hasStartNote}>
+                <c-barn-notice
+                    class="slds-show slds-var-m-bottom_small"
+                    variant="info"
+                    message={startNote}
+                    data-id="start-note"
+                ></c-barn-notice>
+            </template>
+            <template lwc:if={hasError}>
+                <c-barn-notice
+                    class="slds-show slds-var-m-bottom_small"
+                    variant="error"
+                    message={errorMessage}
+                    data-id="error-message"
+                ></c-barn-notice>
+            </template>
+            <template lwc:if={hasNotice}>
+                <c-barn-notice
+                    class="slds-show slds-var-m-bottom_small"
+                    variant="success"
+                    message={noticeMessage}
+                    data-id="notice-message"
+                ></c-barn-notice>
+            </template>
+
+            <div class="slds-grid slds-wrap slds-gutters_x-small">
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12">
+                    <lightning-combobox
+                        data-id="object"
+                        label={labels.object}
+                        placeholder={labels.chooseObject}
+                        options={objectOptions}
+                        value={objectApiName}
+                        disabled={busy}
+                        onchange={handleObjectChange}
+                    ></lightning-combobox>
+                </div>
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_6-of-12">
+                    <lightning-combobox
+                        data-id="saved"
+                        label={labels.savedQueries}
+                        placeholder={labels.chooseSaved}
+                        options={savedOptions}
+                        value={openQueryId}
+                        disabled={busy}
+                        onchange={handleOpenSaved}
+                    ></lightning-combobox>
+                </div>
+            </div>
+
+            <template lwc:if={hasObject}>
+                <div class="slds-var-m-top_medium">
+                    <lightning-dual-listbox
+                        data-id="columns"
+                        label={labels.columns}
+                        source-label={labels.availableFields}
+                        selected-label={labels.chosenFields}
+                        options={fieldOptions}
+                        value={columns}
+                        onchange={handleColumnsChange}
+                    ></lightning-dual-listbox>
+                    <template lwc:if={canOrderColumns}>
+                        <p class="slds-assistive-text" id="column-drag-help">{dragHelp}</p>
+                        <p class="slds-assistive-text" role="status" aria-live="polite" data-id="column-live">{columnAnnouncement}</p>
+                        <div
+                            class="slds-var-m-top_small"
+                            data-drop-zone="columns"
+                            data-drop-label={labels.chosenFields}
+                            data-id="column-zone"
+                        >
+                            <p class="slds-form-element__label slds-var-m-bottom_xx-small">{labels.chosenFields}</p>
+                            <template for:each={columnViews} for:item="column">
+                                <div key={column.key} class={column.itemClass} data-id="column">
+                                    <span
+                                        class="drag-handle"
+                                        role="button"
+                                        tabindex="0"
+                                        title={dragHelp}
+                                        aria-label={column.label}
+                                        aria-describedby="column-drag-help"
+                                        data-drag-id={column.key}
+                                        data-drag-label={column.label}
+                                        data-id="column-drag"
+                                        onpointerdown={handleColumnPointerDown}
+                                        onkeydown={handleColumnDragKey}
+                                    >
+                                        <lightning-icon icon-name="utility:drag_and_drop" size="x-small"></lightning-icon>
+                                    </span>
+                                    <span class="slds-col slds-var-p-horizontal_x-small">{column.label}</span>
+                                    <lightning-button-icon
+                                        data-id="column-up"
+                                        data-key={column.key}
+                                        icon-name="utility:up"
+                                        variant="border-filled"
+                                        alternative-text={column.moveUpLabel}
+                                        title={column.moveUpLabel}
+                                        disabled={column.moveUpDisabled}
+                                        onclick={handleColumnMoveUp}
+                                    ></lightning-button-icon>
+                                    <lightning-button-icon
+                                        class="slds-var-m-left_xx-small"
+                                        data-id="column-down"
+                                        data-key={column.key}
+                                        icon-name="utility:down"
+                                        variant="border-filled"
+                                        alternative-text={column.moveDownLabel}
+                                        title={column.moveDownLabel}
+                                        disabled={column.moveDownDisabled}
+                                        onclick={handleColumnMoveDown}
+                                    ></lightning-button-icon>
+                                </div>
+                            </template>
+                        </div>
+                    </template>
+                    <div class="slds-size_1-of-1 slds-medium-size_4-of-12 slds-var-m-top_x-small">
+                        <lightning-combobox
+                            data-id="related"
+                            label={labels.addFieldsFrom}
+                            placeholder={labels.chooseLookup}
+                            options={lookupOptions}
+                            onchange={handleAddRelated}
+                        ></lightning-combobox>
+                    </div>
+                </div>
+
+                <h2 class="slds-text-heading_small slds-var-m-top_medium slds-var-m-bottom_x-small">
+                    {labels.conditions}
+                </h2>
+                <c-filter-builder
+                    object-api-name={objectApiName}
+                    value={filterJson}
+                    onchange={handleFilterChange}
+                ></c-filter-builder>
+
+                <div class="slds-var-m-top_medium">
+                    <c-find-related-panel
+                        object-api-name={objectApiName}
+                        related={related}
+                        children={children}
+                        onchange={handleRelatedChange}
+                    ></c-find-related-panel>
+                </div>
+
+                <div class="slds-var-m-top_medium">
+                    <c-find-radius-panel
+                        object-api-name={objectApiName}
+                        radius={radius}
+                        onchange={handleRadiusChange}
+                    ></c-find-radius-panel>
+                </div>
+
+                <div class="slds-grid slds-wrap slds-gutters_x-small slds-var-m-top_medium">
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12">
+                        <lightning-combobox
+                            data-id="sort"
+                            label={labels.sortBy}
+                            options={sortOptions}
+                            value={sortField}
+                            onchange={handleSortChange}
+                        ></lightning-combobox>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_3-of-12">
+                        <lightning-combobox
+                            data-id="direction"
+                            label={labels.direction}
+                            options={directionOptions}
+                            value={sortDirection}
+                            onchange={handleDirectionChange}
+                        ></lightning-combobox>
+                    </div>
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_2-of-12">
+                        <lightning-input
+                            data-id="row-limit"
+                            type="number"
+                            label={labels.rowsToShow}
+                            min="1"
+                            max={maxRows}
+                            step="1"
+                            value={rowLimit}
+                            onchange={handleRowLimitChange}
+                        ></lightning-input>
+                    </div>
+                </div>
+
+                <lightning-accordion class="slds-var-m-top_small" allow-multiple-sections-open active-section-name={closedSections}>
+                    <lightning-accordion-section name="query" label={labels.showQuery} data-id="show-query">
+                        <lightning-textarea
+                            data-id="soql"
+                            label={labels.soql}
+                            field-level-help={labels.soqlHelp}
+                            value={soql}
+                            read-only
+                        ></lightning-textarea>
+                        <div class="slds-var-m-top_x-small">
+                            <c-find-query-text-panel
+                                soql={soql}
+                                disabled={busy}
+                                onapply={handleTypedQuery}
+                            ></c-find-query-text-panel>
+                        </div>
+                    </lightning-accordion-section>
+                </lightning-accordion>
+
+                <div class="slds-var-m-top_small" data-id="actions">
+                    <lightning-button
+                        data-id="run"
+                        variant="brand"
+                        label={labels.run}
+                        disabled={actionDisabled}
+                        onclick={handleRun}
+                    ></lightning-button>
+                    <lightning-button-menu
+                        class="slds-var-m-left_x-small"
+                        data-id="export-menu"
+                        label={labels.exportMenu}
+                        icon-name="utility:download"
+                        disabled={actionDisabled}
+                        onselect={handleMenuSelect}
+                    >
+                        <lightning-menu-item data-id="export" value="export" label={labels.export}></lightning-menu-item>
+                        <lightning-menu-item
+                            data-id="export-excel"
+                            value="export-excel"
+                            label={labels.exportExcel}
+                        ></lightning-menu-item>
+                        <lightning-menu-item
+                            data-id="export-files"
+                            value="export-files"
+                            label={labels.exportFiles}
+                        ></lightning-menu-item>
+                    </lightning-button-menu>
+                    <template lwc:if={canChangeRecords}>
+                        <lightning-button-menu
+                            class="slds-var-m-left_x-small"
+                            data-id="change-menu"
+                            label={labels.changeRecords}
+                            icon-name="utility:edit"
+                            disabled={actionDisabled}
+                            onselect={handleMenuSelect}
+                        >
+                            <template lwc:if={canBulkUpdate}>
+                                <lightning-menu-item
+                                    data-id="bulk-update"
+                                    value="bulk-update"
+                                    label={labels.bulkUpdate}
+                                    prefix-icon-name="utility:edit"
+                                ></lightning-menu-item>
+                            </template>
+                            <template lwc:if={canBulkDelete}>
+                                <lightning-menu-item
+                                    data-id="bulk-delete"
+                                    value="bulk-delete"
+                                    label={labels.bulkDelete}
+                                    prefix-icon-name="utility:delete"
+                                ></lightning-menu-item>
+                                <lightning-menu-item
+                                    data-id="archive"
+                                    value="archive"
+                                    label={labels.archive}
+                                    prefix-icon-name="utility:archive"
+                                ></lightning-menu-item>
+                            </template>
+                        </lightning-button-menu>
+                    </template>
+                </div>
+                <c-find-export-files data-id="export-files-panel"></c-find-export-files>
+
+                <template lwc:if={showBulkDelete}>
+                    <div class="slds-var-m-top_medium">
+                        <c-bulk-delete
+                            query-json={deleteQueryJson}
+                            archive={deleteArchive}
+                            onclose={handleDeleteClose}
+                        ></c-bulk-delete>
+                    </div>
+                </template>
+
+                <template lwc:if={rows}>
+                    <h2 class="slds-text-heading_small slds-var-m-top_medium">{labels.results}</h2>
+                    <p class="slds-var-m-bottom_x-small" data-id="result-line" role="status">{resultLine}</p>
+                </template>
+                <template lwc:if={hasRows}>
+                    <div class="slds-scrollable_x">
+                        <lightning-datatable
+                            data-id="results"
+                            key-field="Id"
+                            columns={tableColumns}
+                            data={visibleRows}
+                            draft-values={draftValues}
+                            errors={tableErrors}
+                            hide-checkbox-column
+                            oncellchange={handleCellChange}
+                            onsave={handleSaveEdits}
+                            oncancel={handleCancelEdits}
+                        ></lightning-datatable>
+                    </div>
+                    <template lwc:if={hasMore}>
+                        <div class="slds-grid slds-grid_align-center slds-grid_vertical-align-center slds-var-m-top_x-small">
+                            <span class="slds-text-body_small slds-var-m-right_small" data-id="showing-line">
+                                {showingLine}
+                            </span>
+                            <lightning-button
+                                data-id="show-more"
+                                label={labels.showMore}
+                                onclick={handleShowMore}
+                            ></lightning-button>
+                        </div>
+                    </template>
+                </template>
+                <template lwc:if={showNoResults}>
+                    <c-barn-empty-state
+                        data-id="no-results"
+                        illustration="no-data"
+                        heading={labels.noResultsHeading}
+                        message={labels.noResults}
+                    ></c-barn-empty-state>
+                </template>
+
+                <h2 class="slds-text-heading_small slds-var-m-top_medium slds-var-m-bottom_x-small">
+                    {labels.summarize}
+                </h2>
+                <c-find-summary-panel
+                    object-api-name={objectApiName}
+                    query-json={summaryQueryJson}
+                    aggregate={aggregate}
+                    onchange={handleSummaryChange}
+                ></c-find-summary-panel>
+
+                <h2 class="slds-text-heading_small slds-var-m-top_medium">{labels.saveHeading}</h2>
+                <div class="slds-grid slds-wrap slds-gutters_x-small slds-grid_vertical-align-end">
+                    <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12">
+                        <lightning-input
+                            data-id="query-name"
+                            label={labels.queryName}
+                            max-length="80"
+                            value={queryName}
+                            onchange={handleNameChange}
+                        ></lightning-input>
+                    </div>
+                    <div class="slds-col slds-shrink-none">
+                        <lightning-input
+                            data-id="share"
+                            type="checkbox"
+                            label={labels.share}
+                            checked={shared}
+                            onchange={handleShareChange}
+                        ></lightning-input>
+                    </div>
+                    <div class="slds-col slds-shrink-none">
+                        <lightning-button
+                            data-id="save"
+                            label={labels.save}
+                            disabled={saveDisabled}
+                            onclick={handleSave}
+                        ></lightning-button>
+                        <lightning-button-menu
+                            class="slds-var-m-left_xx-small"
+                            data-id="query-menu"
+                            alternative-text={labels.moreQueryActions}
+                            menu-alignment="right"
+                            onselect={handleMenuSelect}
+                        >
+                            <lightning-menu-item
+                                data-id="save-as"
+                                value="save-as"
+                                label={labels.saveAs}
+                                disabled={actionDisabled}
+                            ></lightning-menu-item>
+                            <lightning-menu-item
+                                data-id="delete"
+                                value="delete"
+                                label={labels.delete}
+                                disabled={deleteDisabled}
+                            ></lightning-menu-item>
+                        </lightning-button-menu>
+                    </div>
+                </div>
+            </template>
+            <template lwc:else>
+                <c-barn-empty-state
+                    data-id="choose-object"
+                    illustration="setup"
+                    heading={labels.emptyHeading}
+                    message={labels.emptyMessage}
+                    heading-level="2"
+                ></c-barn-empty-state>
+            </template>
+        </div>
+    </c-barn-page-shell>
+    </template>
+</template>

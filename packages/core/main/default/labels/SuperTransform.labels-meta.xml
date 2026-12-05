@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>Core_SuperTransform_Title</fullName>
+        <categories>SuperTransform</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Super Transformer: Page heading</shortDescription>
+        <value>Super Transformer</value>
+    </labels>
+    <labels>
+        <fullName>Core_SuperTransform_StepObject</fullName>
+        <categories>SuperTransform</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Super Transformer: Card heading, step 1</shortDescription>
+        <value>1. Kind of Record</value>
+    </labels>
+    <labels>
+        <fullName>Core_SuperTransform_StepRecords</fullName>
+        <categories>SuperTransform</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Super Transformer: Card heading, step 2</shortDescription>
+        <value>2. Which Records</value>
+    </labels>
+    <labels>
+        <fullName>Core_SuperTransform_StepChanges</fullName>
+        <categories>SuperTransform</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Super Transformer: Card heading, step 3</shortDescription>
+        <value>3. What to Change</value>
+    </labels>
+    <labels>
+        <fullName>Core_SuperTransform_StepPreview</fullName>
+        <categories>SuperTransform</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Super Transformer: Card heading, step 4</shortDescription>
+        <value>4. Preview</value>
+    </labels>
+    <labels>
+        <fullName>Core_SuperTransform_StepRun</fullName>
+        <categories>SuperTransform</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Super Transformer: Card heading, step 5</shortDescription>
+        <value>5. Run</value>
+    </labels>
+    <labels>
+        <fullName>Core_SuperTransform_SearchObjects</fullName>
+        <categories>SuperTransform</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Super Transformer: Search box label over the object list</shortDescription>
+        <value>Search Kinds of Record</value>
+    </labels>
+    <labels>
+        <fullName>Core_SuperTransform_Action</fullName>
+        <categories>SuperTransform</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Super Transformer: Action picker label in a change row</shortDescription>
+        <value>Action</value>
+    </labels>
+    <labels>
+        <fullName>Core_SuperTransform_ActionSet</fullName>
+        <categories>SuperTransform</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Super Transformer: Action option: set a value</shortDescription>
+        <value>Set To</value>
+    </labels>
+    <labels>
+        <fullName>Core_SuperTransform_ActionCopy</fullName>
+        <categories>SuperTransform</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Super Transformer: Action option: copy another field</shortDescription>
+        <value>Copy From Another Field</value>
+    </labels>
+    <labels>
+        <fullName>Core_SuperTransform_ActionTransform</fullName>
+        <categories>SuperTransform</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Super Transformer: Action option: transform steps</shortDescription>
+        <value>Change With Steps</value>
+    </labels>
+    <labels>
+        <fullName>Core_SuperTransform_NewValue</fullName>
+        <categories>SuperTransform</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Super Transformer: Value input label in a change row</shortDescription>
+        <value>New Value</value>
+    </labels>
+    <labels>
+        <fullName>Core_SuperTransform_CopyFrom</fullName>
+        <categories>SuperTransform</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Super Transformer: Source field picker label</shortDescription>
+        <value>Copy From</value>
+    </labels>
+    <labels>
+        <fullName>Core_SuperTransform_AddField</fullName>
+        <categories>SuperTransform</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Super Transformer: Button: add a change row</shortDescription>
+        <value>Add a Field</value>
+    </labels>
+    <labels>
+        <fullName>Core_SuperTransform_ChangesTo</fullName>
+        <categories>SuperTransform</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Super Transformer: Screen reader text of the arrow between old and new values</shortDescription>
+        <value>changes to</value>
+    </labels>
+    <labels>
+        <fullName>Core_SuperTransform_NoChange</fullName>
+        <categories>SuperTransform</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Super Transformer: Screen reader text of a cell that keeps its value</shortDescription>
+        <value>no change</value>
+    </labels>
+    <labels>
+        <fullName>Core_SuperTransform_Run</fullName>
+        <categories>SuperTransform</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Super Transformer: Button and confirmation heading: start the run</shortDescription>
+        <value>Run Super Transformer</value>
+    </labels>
+    <labels>
+        <fullName>Core_SuperTransform_TypeToConfirm</fullName>
+        <categories>SuperTransform</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Super Transformer: Typed confirmation field label; {0} count</shortDescription>
+        <value>Type {0} to confirm</value>
+    </labels>
+    <labels>
+        <fullName>Core_SuperTransform_StartAnother</fullName>
+        <categories>SuperTransform</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Super Transformer: Button after a run: keep the object and start again</shortDescription>
+        <value>Start Another</value>
+    </labels>
+    <labels>
+        <fullName>Core_SuperTransform_NoPermissionHeading</fullName>
+        <categories>SuperTransform</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Super Transformer: empty state heading without the permissions</shortDescription>
+        <value>Super Transformer Is Not Turned On for You</value>
+    </labels>
+    <labels>
+        <fullName>Core_SuperTransform_NoObjectsHeading</fullName>
+        <categories>SuperTransform</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Super Transformer: empty state heading, no object to change</shortDescription>
+        <value>No Kinds of Record to Change</value>
+    </labels>
+    <labels>
+        <fullName>Core_SuperTransform_Matching</fullName>
+        <categories>SuperTransform</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Super Transformer: label under the live match count</shortDescription>
+        <value>Matching Records</value>
+    </labels>
+    <labels>
+        <fullName>Core_SuperTransform_BadgeEvery</fullName>
+        <categories>SuperTransform</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Super Transformer: count badge when no condition is set</shortDescription>
+        <value>Every Record</value>
+    </labels>
+    <labels>
+        <fullName>Core_SuperTransform_BadgeOver</fullName>
+        <categories>SuperTransform</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Super Transformer: count badge when over the run limit</shortDescription>
+        <value>Over the Limit</value>
+    </labels>
+    <labels>
+        <fullName>Core_SuperTransform_ActionNameCase</fullName>
+        <categories>SuperTransform</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Super Transformer: action option, shipped steps for name capitals</shortDescription>
+        <value>Fix Name Capitals</value>
+    </labels>
+</CustomLabels>

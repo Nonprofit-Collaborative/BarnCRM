@@ -1,0 +1,2 @@
+# References check-cross-package-visibility.py reports that are accepted for now.
+# One per line: ReferencingClass Target: reason. An entry that matches nothing fails the check.

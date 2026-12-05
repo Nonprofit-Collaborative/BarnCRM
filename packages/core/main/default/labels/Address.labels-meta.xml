@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>Core_Address_AddButton</fullName>
+        <categories>Addresses</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Address panel: button that opens the new address form</shortDescription>
+        <value>Add Address</value>
+    </labels>
+    <labels>
+        <fullName>Core_Address_AddFormTitle</fullName>
+        <categories>Addresses</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Address panel: heading above the new address form</shortDescription>
+        <value>New Address</value>
+    </labels>
+    <labels>
+        <fullName>Core_Address_EmptyHeading</fullName>
+        <categories>Addresses</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Address panel: heading shown when there are no addresses yet</shortDescription>
+        <value>No Addresses Yet</value>
+    </labels>
+    <labels>
+        <fullName>Core_Address_Loading</fullName>
+        <categories>Addresses</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Address panel: what a screen reader hears while the card loads</shortDescription>
+        <value>Loading addresses</value>
+    </labels>
+    <labels>
+        <fullName>Core_Address_SeasonalRange</fullName>
+        <categories>Addresses</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Address panel: prefix for the dates a seasonal address is used</shortDescription>
+        <value>Used from</value>
+    </labels>
+    <labels>
+        <fullName>Core_Address_SeasonalRangeTo</fullName>
+        <categories>Addresses</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Address panel: joins the two ends of a seasonal date range</shortDescription>
+        <value>to</value>
+    </labels>
+    <labels>
+        <fullName>Core_Address_SetDefaultButton</fullName>
+        <categories>Addresses</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Address panel: button that makes an address the one in use</shortDescription>
+        <value>Set as Primary</value>
+    </labels>
+    <labels>
+        <fullName>Core_Address_UpdateEveryoneButton</fullName>
+        <categories>Addresses</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Address panel: More menu item on a household's primary address</shortDescription>
+        <value>Give This Address to Members</value>
+    </labels>
+    <labels>
+        <fullName>Core_Address_UpdateEveryoneMoving</fullName>
+        <categories>Addresses</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Address panel: heads the list of people who will get the address</shortDescription>
+        <value>These people will get this address:</value>
+    </labels>
+    <labels>
+        <fullName>Core_Address_UpdateEveryoneTitle</fullName>
+        <categories>Addresses</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Address panel: heading of the Update Everyone's Address confirmation</shortDescription>
+        <value>Give the Household's People This Address?</value>
+    </labels>
+    <labels>
+        <fullName>Core_Address_UseForHouseholdButton</fullName>
+        <categories>Addresses</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Address panel: More menu item on a person's own address</shortDescription>
+        <value>Move the Household Here</value>
+    </labels>
+    <labels>
+        <fullName>Core_Address_UseForHouseholdPick</fullName>
+        <categories>Addresses</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Address panel: label of the household picker</shortDescription>
+        <value>Which household?</value>
+    </labels>
+    <labels>
+        <fullName>Core_Address_UseForHouseholdTitle</fullName>
+        <categories>Addresses</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Address panel: heading of the Use for Whole Household confirmation</shortDescription>
+        <value>Make This the Household's Primary Address?</value>
+    </labels>
+    <labels>
+        <fullName>Core_Address_FormerHeading</fullName>
+        <categories>Addresses</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Address panel: former addresses group heading; {0} is the count</shortDescription>
+        <value>Former Addresses ({0})</value>
+    </labels>
+    <labels>
+        <fullName>Core_Address_DateRange</fullName>
+        <categories>Addresses</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Address panel: dates used; {0} is the start date, {1} the end date</shortDescription>
+        <value>{0} to {1}</value>
+    </labels>
+    <labels>
+        <fullName>Core_Address_DateSince</fullName>
+        <categories>Addresses</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Address panel: in use since a date; {0} is the start date</shortDescription>
+        <value>Since {0}</value>
+    </labels>
+    <labels>
+        <fullName>Core_Address_DateUntil</fullName>
+        <categories>Addresses</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Address panel: used until a date, start unknown; {0} is the end date</shortDescription>
+        <value>Until {0}</value>
+    </labels>
+    <labels>
+        <fullName>Core_Address_UndeliverableBadge</fullName>
+        <categories>Addresses</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Address panel: badge on an address whose mail comes back</shortDescription>
+        <value>Undeliverable</value>
+    </labels>
+    <labels>
+        <fullName>Core_Address_MarkCurrent</fullName>
+        <categories>Addresses</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Address panel: status menu item that marks an address Current</shortDescription>
+        <value>Mark as Current</value>
+    </labels>
+    <labels>
+        <fullName>Core_Address_MarkFormer</fullName>
+        <categories>Addresses</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Address panel: status menu item that marks an address Former</shortDescription>
+        <value>Mark as Former</value>
+    </labels>
+    <labels>
+        <fullName>Core_Address_MarkUndeliverable</fullName>
+        <categories>Addresses</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Address panel: status menu item that marks an address Undeliverable</shortDescription>
+        <value>Mark as Undeliverable</value>
+    </labels>
+    <labels>
+        <fullName>Core_Address_SameNameBorn</fullName>
+        <categories>Addresses</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Address moves: same-named person; {0} is the name, {1} the birthdate</shortDescription>
+        <value>{0} (born {1})</value>
+    </labels>
+</CustomLabels>

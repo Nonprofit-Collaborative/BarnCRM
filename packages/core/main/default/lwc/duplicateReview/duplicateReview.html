@@ -1,0 +1,360 @@
+<template>
+    <template lwc:if={helpReady}>
+  <div class="slds-var-p-vertical_small">
+    <!-- The tab already names this area, so the heading is for screen readers only. -->
+    <h2 class="slds-assistive-text" data-id="title">{labels.title}</h2>
+
+    <template lwc:if={errorMessage}>
+      <c-barn-notice
+        class="slds-show slds-var-m-vertical_small"
+        variant="error"
+        message={errorMessage}
+        data-id="error"
+      ></c-barn-notice>
+    </template>
+    <template lwc:if={noticeMessage}>
+      <c-barn-notice
+        class="slds-show slds-var-m-vertical_small"
+        variant="success"
+        message={noticeMessage}
+        data-id="notice"
+      ></c-barn-notice>
+    </template>
+
+    <div class="slds-box slds-box_x-small slds-var-m-bottom_small">
+      <h3 class="slds-text-title_bold">{labels.rulesHeading}</h3>
+      <template lwc:if={showNoRulesNotice}>
+        <c-barn-notice
+          class="slds-show slds-var-m-vertical_x-small"
+          variant="warning"
+          message={labels.noRulesNotice}
+          data-id="no-rules"
+        ></c-barn-notice>
+      </template>
+      <ul class="slds-var-m-vertical_x-small">
+        <template for:each={rules} for:item="rule">
+          <li key={rule.key} data-id="rule" class="slds-text-body_small">{rule.text}</li>
+        </template>
+      </ul>
+      <a href={setupUrl} target="_blank" rel="noopener noreferrer" data-id="setup-link">
+        {labels.activateLink}
+        <lightning-icon class="slds-var-m-left_xx-small" icon-name="utility:new_window" size="xx-small"></lightning-icon>
+        <span class="slds-assistive-text">{labels.newTab}</span>
+      </a>
+
+      <div class="slds-var-m-top_x-small">
+        <lightning-button
+          data-id="scan-button"
+          label={labels.scanButton}
+          disabled={scanDisabled}
+          onclick={handleScan}
+        ></lightning-button>
+        <lightning-button
+          class="slds-var-m-left_x-small"
+          data-id="refresh-button"
+          label={labels.refresh}
+          disabled={busy}
+          onclick={handleRefresh}
+        ></lightning-button>
+        <template lwc:if={canManage}>
+          <lightning-button
+            class="slds-var-m-left_x-small"
+            data-id="starter-button"
+            label={starterLabel}
+            aria-expanded={starterExpanded}
+            onclick={handleToggleStarter}
+          ></lightning-button>
+        </template>
+      </div>
+      <template lwc:if={starterOpen}>
+        <c-duplicate-rules-starter data-id="starter"></c-duplicate-rules-starter>
+      </template>
+
+      <template lwc:if={scanRunning}>
+        <p role="status" class="slds-text-body_small slds-var-m-top_x-small" data-id="scan-running">
+          {labels.scanRunning}
+        </p>
+      </template>
+      <template lwc:if={hasLastScan}>
+        <p class="slds-text-body_small slds-var-m-top_x-small" data-id="last-scan">
+          {labels.lastScan}:
+          <lightning-formatted-date-time
+            value={lastScanFinished}
+            year="numeric"
+            month="short"
+            day="2-digit"
+            hour="2-digit"
+            minute="2-digit"
+          ></lightning-formatted-date-time>
+        </p>
+      </template>
+
+      <template lwc:if={lastScanSummary}>
+        <template lwc:if={lastScanHadFailures}>
+          <c-barn-notice
+            class="slds-show slds-var-m-top_x-small"
+            variant="warning"
+            message={lastScanSummary}
+            data-id="last-scan-summary"
+          ></c-barn-notice>
+        </template>
+        <template lwc:else>
+          <p class="slds-text-body_small slds-var-m-top_x-small" data-id="last-scan-summary">{lastScanSummary}</p>
+        </template>
+      </template>
+
+      <p class="slds-text-body_small slds-var-m-top_x-small" data-id="dismissed-count">
+        {labels.dismissedCount}: {dismissedCount}
+        <template lwc:if={hasDismissed}>
+          <lightning-button
+            class="slds-var-m-left_x-small"
+            variant="base"
+            data-id="view-dismissed"
+            label={labels.viewDismissed}
+            onclick={handleViewDismissed}
+          ></lightning-button>
+        </template>
+      </p>
+
+      <template lwc:if={showReadOnlyNote}>
+        <p class="slds-text-body_small slds-var-m-top_x-small" data-id="read-only">
+          {labels.readOnly}
+        </p>
+      </template>
+    </div>
+
+    <h3 class="slds-text-title_bold">
+      {labels.suggestionsHeading}
+      <template lwc:if={hasCount}>
+        <span aria-hidden="true">
+          <c-barn-status-badge
+            class="slds-var-m-left_x-small"
+            status="neutral"
+            label={countLabel}
+            data-id="count-badge"
+          ></c-barn-status-badge>
+        </span>
+        <span class="slds-assistive-text">{countAlt}</span>
+      </template>
+    </h3>
+    <template lwc:if={showNoAccessNotice}>
+      <c-barn-notice
+        class="slds-show slds-var-m-top_x-small"
+        variant="info"
+        message={labels.noAccess}
+        data-id="no-access"
+      ></c-barn-notice>
+    </template>
+    <template lwc:elseif={hasSuggestions}>
+      <ul class="slds-var-m-top_x-small">
+        <template for:each={visibleSuggestions} for:item="suggestion">
+          <li
+            key={suggestion.setId}
+            data-id="suggestion"
+            class="slds-box slds-box_x-small slds-var-m-bottom_x-small"
+          >
+            <div class="slds-grid slds-wrap slds-grid_align-spread slds-grid_vertical-align-center">
+              <div class="slds-col slds-var-p-right_small">
+                <template lwc:if={suggestion.reason}>
+                  <p class="slds-text-body_small slds-text-color_weak" data-id="reason">
+                    {suggestion.reason}
+                  </p>
+                </template>
+              </div>
+              <div class="slds-col slds-no-flex">
+                <template lwc:if={suggestion.canMerge}>
+                  <lightning-button
+                    class="slds-var-m-right_x-small"
+                    variant="brand"
+                    data-id="merge-button"
+                    data-set-id={suggestion.setId}
+                    label={labels.merge}
+                    disabled={controlsDisabled}
+                    onclick={handleMergeClick}
+                  ></lightning-button>
+                </template>
+                <template lwc:if={suggestion.isPeople}>
+                  <lightning-button
+                    class="slds-var-m-right_x-small"
+                    variant="brand"
+                    data-id="compare-button"
+                    data-record-id={suggestion.firstRecordId}
+                    label={labels.compareMerge}
+                    onclick={handleCompareClick}
+                  ></lightning-button>
+                </template>
+                <lightning-button
+                  data-id="dismiss-button"
+                  data-set-id={suggestion.setId}
+                  label={labels.dismiss}
+                  disabled={controlsDisabled}
+                  onclick={handleDismissClick}
+                ></lightning-button>
+              </div>
+            </div>
+
+            <template lwc:if={suggestion.isGroup}>
+              <p class="slds-text-body_small slds-var-m-top_x-small" data-id="compared-with-first">
+                {suggestion.comparedWithFirst}
+              </p>
+            </template>
+            <!-- The records side by side; they stack below the medium breakpoint, and three or
+                 more wrap in up to three columns. -->
+            <ul class="slds-grid slds-wrap slds-gutters_x-small slds-var-m-top_x-small">
+              <template for:each={suggestion.records} for:item="record">
+                <li
+                  key={record.recordId}
+                  class={record.sizeClass}
+                  data-id="side"
+                >
+                  <p class="slds-text-body_regular">
+                    <a
+                      href={record.url}
+                      data-id="record-link"
+                      data-record-id={record.recordId}
+                      onclick={handleRecordClick}
+                      >{record.name}</a
+                    >
+                    <span class="slds-text-body_small slds-text-color_weak slds-var-m-left_x-small"
+                      >{record.kind}</span
+                    >
+                  </p>
+                  <template lwc:if={record.hasFields}>
+                    <dl class="slds-text-body_small">
+                      <template for:each={record.fields} for:item="field">
+                        <div key={field.key} class="slds-var-m-top_xx-small" data-id="field">
+                          <dt class="slds-text-color_weak">{field.label}</dt>
+                          <dd data-id="value">
+                            {field.text}
+                            <template lwc:if={field.differs}>
+                              <c-barn-status-badge
+                                class="slds-var-m-left_x-small"
+                                status="warning"
+                                label={labels.different}
+                                data-id="differs"
+                              ></c-barn-status-badge>
+                              <span class="slds-assistive-text">{record.differentFrom}</span>
+                            </template>
+                          </dd>
+                        </div>
+                      </template>
+                    </dl>
+                  </template>
+                  <template lwc:else>
+                    <p class="slds-text-body_small slds-text-color_weak" data-id="detail">{record.detail}</p>
+                  </template>
+                </li>
+              </template>
+            </ul>
+
+            <template lwc:if={suggestion.dismissOpen}>
+              <!-- An inline box inside the pair's card, not a modal: focus moves to its heading. -->
+              <section
+                role="region"
+                aria-label={labels.dismissHeading}
+                class="slds-var-m-top_small slds-var-p-top_x-small slds-border_top"
+                data-id="dismiss-dialog"
+              >
+                <h4 class="slds-text-heading_small" tabindex="-1" data-id="dismiss-heading">
+                  {labels.dismissHeading}
+                </h4>
+                <p class="slds-text-body_small">{labels.dismissBody}</p>
+                <lightning-input
+                  data-id="dismiss-reason"
+                  label={labels.dismissReasonLabel}
+                  value={dismissReason}
+                  max-length="255"
+                  onchange={handleReasonChange}
+                ></lightning-input>
+                <div class="slds-var-m-top_x-small">
+                  <lightning-button
+                    data-id="dismiss-confirm"
+                    variant="brand"
+                    label={labels.dismiss}
+                    disabled={busy}
+                    onclick={handleDismissConfirm}
+                  ></lightning-button>
+                  <lightning-button
+                    class="slds-var-m-left_x-small"
+                    label={labels.cancel}
+                    onclick={handleCancel}
+                  ></lightning-button>
+                </div>
+              </section>
+            </template>
+
+            <template lwc:if={suggestion.mergeOpen}>
+              <!-- An inline box inside the pair's card, not a modal: focus moves to its heading. -->
+              <section
+                role="region"
+                aria-label={labels.mergeHeading}
+                class="slds-var-m-top_small slds-var-p-top_x-small slds-border_top"
+                data-id="merge-dialog"
+              >
+                <h4 class="slds-text-heading_small" tabindex="-1" data-id="merge-heading">
+                  {labels.mergeHeading}
+                </h4>
+                <p class="slds-text-body_small">{labels.mergeBody}</p>
+                <lightning-combobox
+                  data-id="keep-choice"
+                  label={labels.mergeKeepLabel}
+                  value={keepId}
+                  options={keepOptions}
+                  onchange={handleKeepChange}
+                ></lightning-combobox>
+                <template lwc:if={hasConflictingFields}>
+                  <ul class="slds-var-m-top_x-small">
+                    <template for:each={conflictingFields} for:item="field">
+                      <li key={field.key} class="slds-text-body_small" data-id="conflict">
+                        {field.text}
+                      </li>
+                    </template>
+                  </ul>
+                </template>
+                <p class="slds-text-body_small slds-var-m-top_x-small">{labels.mergeFullScreen}</p>
+                <div class="slds-var-m-top_x-small">
+                  <lightning-button
+                    data-id="merge-confirm"
+                    variant="brand"
+                    label={labels.mergeConfirm}
+                    disabled={busy}
+                    onclick={handleMergeConfirm}
+                  ></lightning-button>
+                  <lightning-button
+                    class="slds-var-m-left_x-small"
+                    label={labels.cancel}
+                    onclick={handleCancel}
+                  ></lightning-button>
+                </div>
+              </section>
+            </template>
+          </li>
+        </template>
+      </ul>
+      <template lwc:if={showingCount}>
+        <p class="slds-text-body_small slds-var-m-top_x-small" data-id="showing-count" role="status">
+          {showingCount}
+        </p>
+      </template>
+      <template lwc:if={hasMoreToShow}>
+        <lightning-button
+          class="slds-var-m-top_x-small"
+          data-id="show-more"
+          label={labels.showMore}
+          onclick={handleShowMore}
+        ></lightning-button>
+      </template>
+    </template>
+    <template lwc:else>
+      <c-barn-empty-state
+        data-id="empty"
+        illustration="all-clear"
+        size="small"
+        heading={labels.emptyHeading}
+        message={labels.empty}
+        heading-level="4"
+      ></c-barn-empty-state>
+    </template>
+  </div>
+    </template>
+</template>

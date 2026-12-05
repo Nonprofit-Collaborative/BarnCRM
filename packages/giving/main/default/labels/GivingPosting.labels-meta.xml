@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>Giving_PostingCard_Title</fullName>
+        <categories>Giving</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Posting card title</shortDescription>
+        <value>Posting</value>
+    </labels>
+    <labels>
+        <fullName>Giving_PostingCard_PostedBy</fullName>
+        <categories>Giving</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Posted by prefix</shortDescription>
+        <value>Posted to accounting by</value>
+    </labels>
+    <labels>
+        <fullName>Giving_PostingCard_ReasonLabel</fullName>
+        <categories>Giving</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Unpost reason label</shortDescription>
+        <value>Why is this gift being unposted?</value>
+    </labels>
+    <labels>
+        <fullName>Giving_PostingCard_UnpostButton</fullName>
+        <categories>Giving</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Unpost button</shortDescription>
+        <value>Unpost</value>
+    </labels>
+</CustomLabels>

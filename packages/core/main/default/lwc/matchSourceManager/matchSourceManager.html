@@ -1,0 +1,189 @@
+<template>
+    <template lwc:if={helpReady}>
+  <div class="slds-var-p-around_medium">
+    <div class="slds-grid slds-grid_vertical-align-center slds-var-m-bottom_small">
+      <p data-id="intro">{labels.intro}</p>
+      <c-barn-help
+        class="slds-var-m-left_xx-small"
+        content={helpText}
+        alternative-text={labels.helpAlt}
+        data-id="help"
+      ></c-barn-help>
+    </div>
+
+    <template lwc:if={errorMessage}>
+      <c-barn-notice
+        class="slds-show slds-var-m-vertical_small"
+        variant="error"
+        message={errorMessage}
+        data-id="error"
+      ></c-barn-notice>
+    </template>
+    <template lwc:if={statusMessage}>
+      <p class="slds-var-m-vertical_small" data-id="status" role="status" aria-live="polite">
+        {statusMessage}
+      </p>
+    </template>
+    <template lwc:if={showCheckAgain}>
+      <lightning-button
+        data-id="check-again"
+        label={labels.checkAgain}
+        onclick={handleCheckAgain}
+      ></lightning-button>
+    </template>
+
+    <template lwc:if={showReadOnly}>
+      <p class="slds-text-body_small slds-var-m-bottom_small" data-id="read-only">
+        {labels.readOnly}
+      </p>
+    </template>
+    <template lwc:if={canEdit}>
+      <lightning-button
+        data-id="add"
+        label={labels.add}
+        disabled={busy}
+        onclick={handleAdd}
+      ></lightning-button>
+    </template>
+
+    <ul class="slds-var-m-top_small">
+      <template for:each={sources} for:item="source">
+        <li key={source.developerName} data-id="source" class="slds-box slds-box_x-small slds-var-m-bottom_x-small">
+          <div class="slds-grid slds-wrap slds-grid_align-spread slds-grid_vertical-align-center">
+            <div class="slds-col slds-var-p-right_small">
+              <div class="slds-grid slds-wrap slds-grid_vertical-align-center">
+                <h2 class="slds-text-heading_small slds-var-m-right_x-small">{source.label}</h2>
+                <template lwc:if={source.shipped}>
+                  <c-barn-status-badge status="info" label={labels.shipped} data-id="shipped"></c-barn-status-badge>
+                </template>
+                <template lwc:if={showReadOnly}>
+                  <c-barn-status-badge
+                    status={source.statusTone}
+                    label={source.statusText}
+                    data-id="status-badge"
+                  ></c-barn-status-badge>
+                </template>
+              </div>
+              <p class="slds-text-body_small" data-id="summary">{source.summary}</p>
+            </div>
+            <template lwc:if={canEdit}>
+              <div class="slds-col slds-no-flex">
+                <lightning-input
+                  type="toggle"
+                  data-id="toggle"
+                  data-name={source.developerName}
+                  label={source.switchLabel}
+                  variant="label-hidden"
+                  message-toggle-active={labels.active}
+                  message-toggle-inactive={labels.inactive}
+                  checked={source.active}
+                  disabled={busy}
+                  onchange={handleToggle}
+                ></lightning-input>
+              </div>
+            </template>
+          </div>
+          <template lwc:if={source.notUsable}>
+            <p class="slds-text-body_small slds-text-color_weak" data-id="not-usable">{labels.notUsable}</p>
+          </template>
+          <template lwc:if={source.showDetails}>
+            <dl class="slds-dl_horizontal slds-text-body_small slds-var-m-top_x-small" data-id="details">
+              <dt class="slds-dl_horizontal__label">{labels.object}</dt>
+              <dd class="slds-dl_horizontal__detail" data-id="object">{source.objectText}</dd>
+              <dt class="slds-dl_horizontal__label">{labels.valueField}</dt>
+              <dd class="slds-dl_horizontal__detail">{source.valueText}</dd>
+              <template lwc:if={source.isAddress}>
+                <dt class="slds-dl_horizontal__label">{labels.postalField}</dt>
+                <dd class="slds-dl_horizontal__detail">{source.postalText}</dd>
+              </template>
+              <dt class="slds-dl_horizontal__label">{labels.linksTo}</dt>
+              <dd class="slds-dl_horizontal__detail" data-id="links-to">{source.linksTo}</dd>
+              <dt class="slds-dl_horizontal__label">{labels.parentField}</dt>
+              <dd class="slds-dl_horizontal__detail">{source.parentText}</dd>
+              <dt class="slds-dl_horizontal__label">{labels.compare}</dt>
+              <dd class="slds-dl_horizontal__detail" data-id="compare">{source.compareText}</dd>
+            </dl>
+          </template>
+          <div class="slds-var-m-top_x-small">
+            <lightning-button
+              variant="base"
+              data-id="details-toggle"
+              data-name={source.developerName}
+              label={source.detailsLabel}
+              aria-expanded={source.detailsExpanded}
+              onclick={handleDetailsToggle}
+            ></lightning-button>
+            <template lwc:if={source.canChange}>
+              <lightning-button
+                class="slds-var-m-left_small"
+                data-id="edit"
+                data-name={source.developerName}
+                label={labels.edit}
+                disabled={busy}
+                onclick={handleEdit}
+              ></lightning-button>
+            </template>
+            <lightning-button
+              class="slds-var-m-left_x-small"
+              data-id="try"
+              data-name={source.developerName}
+              label={source.tryLabel}
+              aria-label={source.tryOpenLabel}
+              onclick={handleTryOpen}
+            ></lightning-button>
+          </div>
+          <template lwc:if={source.isTrying}>
+            <div class="slds-var-m-top_x-small" data-id="try-box">
+              <lightning-input
+                data-id="try-value"
+                data-input="value"
+                label={labels.tryValue}
+                value={tryInput.value}
+                onchange={handleTryInput}
+              ></lightning-input>
+              <template lwc:if={tryIsAddress}>
+                <lightning-input
+                  data-id="try-postal"
+                  data-input="postal"
+                  label={labels.tryPostal}
+                  value={tryInput.postal}
+                  onchange={handleTryInput}
+                ></lightning-input>
+              </template>
+              <div class="slds-var-m-top_x-small">
+                <lightning-button
+                  data-id="try-run"
+                  variant="brand"
+                  label={labels.tryRun}
+                  onclick={handleTryRun}
+                ></lightning-button>
+                <lightning-button
+                  class="slds-var-m-left_x-small"
+                  label={labels.cancel}
+                  onclick={handleTryClose}
+                ></lightning-button>
+              </div>
+              <template lwc:if={tryComparedAs}>
+                <p class="slds-text-body_small slds-var-m-top_x-small" data-id="try-compared" role="status">
+                  {tryComparedAs}
+                </p>
+              </template>
+              <template lwc:if={tryFoundAny}>
+                <p class="slds-text-body_small">{labels.tryFound}</p>
+                <ul data-id="try-records">
+                  <template for:each={tryRecords} for:item="record">
+                    <li key={record.value} class="slds-text-body_small">{record.label}</li>
+                  </template>
+                </ul>
+              </template>
+              <template lwc:if={tryFoundNone}>
+                <p class="slds-text-body_small" data-id="try-none">{tryNoneText}</p>
+              </template>
+            </div>
+          </template>
+        </li>
+      </template>
+    </ul>
+  </div>
+    </template>
+</template>

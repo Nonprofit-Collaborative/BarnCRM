@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <label>BarnCRM Volunteers</label>
+  <protected>true</protected>
+  <values>
+    <field>Editions__c</field>
+    <value xsi:type="xsd:string">Nonprofit</value>
+  </values>
+  <values>
+    <field>Package_Folder__c</field>
+    <value xsi:type="xsd:string">volunteers</value>
+  </values>
+  <values>
+    <field>Install_Version_Id__c</field>
+    <value xsi:nil="true" />
+  </values>
+  <values>
+    <field>Sort_Order__c</field>
+    <value xsi:type="xsd:double">20</value>
+  </values>
+  <values>
+    <field>App_Name__c</field>
+    <value xsi:type="xsd:string">BarnCRM_Volunteers</value>
+  </values>
+  <values>
+    <field>Staff_Tabs__c</field>
+    <value xsi:type="xsd:string">Volunteer_Shift__c;Volunteer_Hours__c</value>
+  </values>
+  <values>
+    <field>Admin_Tabs__c</field>
+    <value xsi:nil="true" />
+  </values>
+  <values>
+    <field>Probe_Object__c</field>
+    <value xsi:nil="true" />
+  </values>
+  <values>
+    <field>Requires__c</field>
+    <value xsi:type="xsd:string">Rollups</value>
+  </values>
+  <values>
+    <field>Access_By_Permission_Set__c</field>
+    <value xsi:type="xsd:string">Volunteers_Admin=BarnCRM_Admin</value>
+  </values>
+  <values>
+    <field>Access_By_Role__c</field>
+    <value xsi:type="xsd:string">Volunteers_Staff=Program_Staff,Fundraising_Staff;Volunteers_Read_Only=Read_Only</value>
+  </values>
+  <values>
+    <field>Extensions__c</field>
+    <value xsi:type="xsd:string">NightlyStepProvider: VolunteersNightlyJobProvider
+HealthCheckExtension: VolunteersHealthCheckExtension
+RecordGlanceExtension: VolunteersRecordGlanceExtension
+PersonErasureExtension: VolunteersErasureExtension
+HouseholdDependentsExtension: VolunteersHouseholdDependentsExtension
+EventVolunteerExtension: VolunteersEventExtension
+FormAttachmentExtension: VolunteerFormAttachment
+PublicPageExtension: VolunteerPublicPage
+PortalActionExtension: VolunteersPortalExtension</value>
+  </values>
+  <values>
+    <field>Quick_Links__c</field>
+    <value xsi:type="xsd:string">Log_Hours:Log Hours:Core_HubHome_QuickLinkLogHoursLine</value>
+  </values>
+  <values>
+    <field>Beta__c</field>
+    <value xsi:type="xsd:boolean">true</value>
+  </values>
+</CustomMetadata>

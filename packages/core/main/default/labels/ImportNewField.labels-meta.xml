@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>Core_ImportNewField_ConnectionLabel</fullName>
+        <categories>Import New Field</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Named Credential label for the org's own connection</shortDescription>
+        <value>BarnCRM: this org</value>
+    </labels>
+    <labels>
+        <fullName>Core_ImportNewField_ModalTitle</fullName>
+        <categories>Import New Field</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Create New Field picker option and dialog title</shortDescription>
+        <value>Create New Field</value>
+    </labels>
+    <labels>
+        <fullName>Core_ImportNewField_ObjectPerson</fullName>
+        <categories>Import New Field</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>New field object choice: people</shortDescription>
+        <value>Person (Contact)</value>
+    </labels>
+    <labels>
+        <fullName>Core_ImportNewField_ObjectOrganization</fullName>
+        <categories>Import New Field</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>New field object choice: organizations</shortDescription>
+        <value>Organization (Account)</value>
+    </labels>
+    <labels>
+        <fullName>Core_ImportNewField_LabelField</fullName>
+        <categories>Import New Field</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>New field form: field label</shortDescription>
+        <value>Field Label</value>
+    </labels>
+    <labels>
+        <fullName>Core_ImportNewField_TypeField</fullName>
+        <categories>Import New Field</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>New field form: field type</shortDescription>
+        <value>Field Type</value>
+    </labels>
+    <labels>
+        <fullName>Core_ImportNewField_DecimalsField</fullName>
+        <categories>Import New Field</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>New field form: decimal places</shortDescription>
+        <value>Decimal Places</value>
+    </labels>
+    <labels>
+        <fullName>Core_ImportNewField_ValuesField</fullName>
+        <categories>Import New Field</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>New field form: picklist values</shortDescription>
+        <value>Picklist Values (One per Line)</value>
+    </labels>
+    <labels>
+        <fullName>Core_ImportNewField_PermissionSetField</fullName>
+        <categories>Import New Field</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>New field form: extra permission set</shortDescription>
+        <value>Also Give Access Through</value>
+    </labels>
+    <labels>
+        <fullName>Core_ImportNewField_NoPermissionSet</fullName>
+        <categories>Import New Field</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>New field form: no extra permission set</shortDescription>
+        <value>No other permission set</value>
+    </labels>
+    <labels>
+        <fullName>Core_ImportNewField_CreateButton</fullName>
+        <categories>Import New Field</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>New field dialog: create button</shortDescription>
+        <value>Create Field</value>
+    </labels>
+    <labels>
+        <fullName>Core_ImportNewField_RefreshButton</fullName>
+        <categories>Import New Field</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>New field dialog: refresh button</shortDescription>
+        <value>Refresh Fields</value>
+    </labels>
+    <labels>
+        <fullName>Core_ImportNewField_DetailsField</fullName>
+        <categories>Import New Field</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>New field dialog: details to copy</shortDescription>
+        <value>Field Details</value>
+    </labels>
+    <labels>
+        <fullName>Core_ImportNewField_TypeText</fullName>
+        <categories>Import New Field</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Field type: Text</shortDescription>
+        <value>Text</value>
+    </labels>
+    <labels>
+        <fullName>Core_ImportNewField_TypeLongTextArea</fullName>
+        <categories>Import New Field</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Field type: Long Text Area</shortDescription>
+        <value>Long Text Area</value>
+    </labels>
+    <labels>
+        <fullName>Core_ImportNewField_TypeNumber</fullName>
+        <categories>Import New Field</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Field type: Number</shortDescription>
+        <value>Number</value>
+    </labels>
+    <labels>
+        <fullName>Core_ImportNewField_TypeCurrency</fullName>
+        <categories>Import New Field</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Field type: Currency</shortDescription>
+        <value>Currency</value>
+    </labels>
+    <labels>
+        <fullName>Core_ImportNewField_TypePercent</fullName>
+        <categories>Import New Field</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Field type: Percent</shortDescription>
+        <value>Percent</value>
+    </labels>
+    <labels>
+        <fullName>Core_ImportNewField_TypeDate</fullName>
+        <categories>Import New Field</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Field type: Date</shortDescription>
+        <value>Date</value>
+    </labels>
+    <labels>
+        <fullName>Core_ImportNewField_TypeDateTime</fullName>
+        <categories>Import New Field</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Field type: Date/Time</shortDescription>
+        <value>Date/Time</value>
+    </labels>
+    <labels>
+        <fullName>Core_ImportNewField_TypeCheckbox</fullName>
+        <categories>Import New Field</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Field type: Checkbox</shortDescription>
+        <value>Checkbox</value>
+    </labels>
+    <labels>
+        <fullName>Core_ImportNewField_TypeEmail</fullName>
+        <categories>Import New Field</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Field type: Email</shortDescription>
+        <value>Email</value>
+    </labels>
+    <labels>
+        <fullName>Core_ImportNewField_TypePhone</fullName>
+        <categories>Import New Field</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Field type: Phone</shortDescription>
+        <value>Phone</value>
+    </labels>
+    <labels>
+        <fullName>Core_ImportNewField_TypeUrl</fullName>
+        <categories>Import New Field</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Field type: URL</shortDescription>
+        <value>URL</value>
+    </labels>
+    <labels>
+        <fullName>Core_ImportNewField_TypePicklist</fullName>
+        <categories>Import New Field</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Field type: Picklist</shortDescription>
+        <value>Picklist</value>
+    </labels>
+    <labels>
+        <fullName>Core_ImportNewField_PanelConnected</fullName>
+        <categories>Import New Field</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Connection panel: connected</shortDescription>
+        <value>Connected</value>
+    </labels>
+    <labels>
+        <fullName>Core_ImportNewField_PanelNotConnected</fullName>
+        <categories>Import New Field</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Connection panel: not set up</shortDescription>
+        <value>Not set up</value>
+    </labels>
+    <labels>
+        <fullName>Core_ImportNewField_SetUpButton</fullName>
+        <categories>Import New Field</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Connection panel: set up button</shortDescription>
+        <value>Set Up Connection</value>
+    </labels>
+    <labels>
+        <fullName>Core_ImportNewField_PanelCalloutsOff</fullName>
+        <categories>Import New Field</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Connection panel: callouts off</shortDescription>
+        <value>Set up, one step left</value>
+    </labels>
+</CustomLabels>

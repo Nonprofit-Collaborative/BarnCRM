@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>Core_NpspAdoption_ErrorContext</fullName>
+        <categories>Coexistence</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Error Log context for NPSP adoption and Nonprofit Cloud conversion.</shortDescription>
+        <value>Household adoption</value>
+    </labels>
+    <labels>
+        <fullName>Core_HealthCheck_MembershipHiddenTitle</fullName>
+        <categories>Coexistence</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Health Check title: current mode cannot see some existing membership</shortDescription>
+        <value>Some Household Members Cannot Be Seen</value>
+    </labels>
+    <labels>
+        <fullName>Core_HealthCheck_MembershipHiddenFix</fullName>
+        <categories>Coexistence</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Health Check finding: button that opens the household settings</shortDescription>
+        <value>Open Household Settings</value>
+    </labels>
+    <labels>
+        <fullName>Core_HealthCheck_PeopleAsAccountsTitle</fullName>
+        <categories>Coexistence</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Health Check title: simple mode, person accounts appeared; {0} people</shortDescription>
+        <value>{0} People Are Stored As Accounts and Cannot Join a Household</value>
+    </labels>
+    <labels>
+        <fullName>Core_HealthCheck_PeopleAsAccountsTitleOne</fullName>
+        <categories>Coexistence</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Health Check title: simple mode, one person account appeared</shortDescription>
+        <value>1 Person Is Stored As an Account and Cannot Join a Household</value>
+    </labels>
+</CustomLabels>

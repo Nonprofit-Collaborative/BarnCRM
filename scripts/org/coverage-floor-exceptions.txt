@@ -1,0 +1,7 @@
+# Apex classes below the per-class coverage floor (COVERAGE_CLASS_FLOOR, 75%) when the floor
+# was introduced, read from the last full gate run (2,805 tests, 2026-10-13). Each may not fall
+# below the figure here; a class not listed has to meet the floor. Raise a figure when tests
+# improve, and take the line out once the class reaches 75%: the gate prints which ones have.
+# Read by scripts/org/run-org-tests.sh. Format: Name  percent  # note.
+# 2026-11-12 release run: twelve classes reached 75% and were taken out.
+InstallmentTopUpSchedulable 60  # 3 of 5 lines

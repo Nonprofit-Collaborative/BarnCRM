@@ -1,0 +1,74 @@
+{
+  "trailingComma": "none",
+  "printWidth": 100,
+  "tabWidth": 2,
+  "singleQuote": true,
+  "plugins": ["prettier-plugin-apex", "@prettier/plugin-xml"],
+  "overrides": [
+    {
+      "files": "*.{cls,trigger}",
+      "options": {
+        "printWidth": 120,
+        "tabWidth": 4,
+        "useTabs": true,
+        "apexInsertFinalNewline": true
+      }
+    },
+    {
+      "files": "*.xml",
+      "options": {
+        "printWidth": 100,
+        "xmlWhitespaceSensitivity": "ignore"
+      }
+    },
+    {
+      "files": "*.labels-meta.xml",
+      "options": {
+        "xmlWhitespaceSensitivity": "strict",
+        "printWidth": 400
+      }
+    },
+    {
+      "files": "*.md-meta.xml",
+      "options": {
+        "xmlWhitespaceSensitivity": "strict",
+        "printWidth": 400
+      }
+    },
+    {
+      "files": [
+        "*.field-meta.xml",
+        "*.flow-meta.xml",
+        "*.validationRule-meta.xml",
+        "*.object-meta.xml",
+        "*.permissionset-meta.xml",
+        "*.js-meta.xml",
+        "*.prompt-meta.xml",
+        "*.genAiPlugin-meta.xml",
+        "*.genAiFunction-meta.xml"
+      ],
+      "options": {
+        "xmlWhitespaceSensitivity": "strict",
+        "printWidth": 400
+      }
+    },
+    {
+      "files": "**/lwc/**/*.html",
+      "options": {
+        "parser": "lwc"
+      }
+    },
+    {
+      "files": "**/aura/**/*.cmp",
+      "options": {
+        "parser": "html"
+      }
+    },
+    {
+      "files": "**/pages/*.page",
+      "options": {
+        "parser": "html"
+      }
+    }
+  ]
+}

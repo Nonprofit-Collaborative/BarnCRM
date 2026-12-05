@@ -1,0 +1,251 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>Core_Settings_ColumnOldValue</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Settings console: recent changes column for the value before the change</shortDescription>
+        <value>Old Value</value>
+    </labels>
+    <labels>
+        <fullName>Core_Settings_ColumnSetting</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Settings console: recent changes column naming the setting</shortDescription>
+        <value>Setting</value>
+    </labels>
+    <labels>
+        <fullName>Core_Settings_KeepDefaultButton</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Settings console: button that saves the default a setting shows</shortDescription>
+        <value>Keep This Setting</value>
+    </labels>
+    <labels>
+        <fullName>Core_Settings_KeepDefaultAria</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Settings console: screen reader name of the keep button; {0} is the setting</shortDescription>
+        <value>Keep {0} as a saved setting</value>
+    </labels>
+    <labels>
+        <fullName>Core_Settings_NotSet</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Settings console: default shown in a blank organization detail box</shortDescription>
+        <value>Not set</value>
+    </labels>
+    <labels>
+        <fullName>Core_Settings_DigestRecipientsDefault</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Settings console: who gets the error digest while the setting is blank</shortDescription>
+        <value>Everyone with the Manage BarnCRM Settings permission</value>
+    </labels>
+    <labels>
+        <fullName>Core_Settings_UseSuggestion</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Settings console: button that fills a blank row from Company Information</shortDescription>
+        <value>Use This Value</value>
+    </labels>
+    <labels>
+        <fullName>Core_Settings_UseSuggestionAria</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Settings console: screen reader name of Use This Value; {0} is the setting</shortDescription>
+        <value>Fill in {0} from Company Information</value>
+    </labels>
+    <labels>
+        <fullName>Core_Settings_FeaturesTurnedOn</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Settings console: Recent Changes name of the features-turned-on row</shortDescription>
+        <value>Features turned on</value>
+    </labels>
+    <labels>
+        <fullName>Core_Settings_NoFeaturesOn</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Settings console: Recent Changes value when no feature is on</shortDescription>
+        <value>No features</value>
+    </labels>
+    <labels>
+        <fullName>Core_Settings_NoRecordType</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Settings console: the choice for accounts with no record type</shortDescription>
+        <value>No record type</value>
+    </labels>
+    <labels>
+        <fullName>Core_Settings_RecordUnavailable</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Recent Changes: a record the user cannot view or that is gone</shortDescription>
+        <value>A record you cannot view</value>
+    </labels>
+    <labels>
+        <fullName>Core_Settings_FeedbackLink</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Settings console: footer link to report a problem or give feedback</shortDescription>
+        <value>Report a Problem or Give Feedback</value>
+    </labels>
+    <labels>
+        <fullName>Core_Settings_FeedbackAria</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Settings console: screen reader name of the feedback link</shortDescription>
+        <value>Report a problem or give feedback (opens a new tab)</value>
+    </labels>
+    <labels>
+        <fullName>Core_Settings_FeedbackUrl</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Settings console: address the feedback link opens (GitHub support page)</shortDescription>
+        <value>https://github.com/Nonprofit-Collaborative/BarnCRM/blob/main/SUPPORT.md</value>
+    </labels>
+    <labels>
+        <fullName>Core_Settings_OpenSectionButton</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Settings console: button that opens a module's own settings page</shortDescription>
+        <value>Open This Page</value>
+    </labels>
+    <labels>
+        <fullName>Core_Settings_OpenNamedButton</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Settings console: button that opens a module's own page; {0} is the page name</shortDescription>
+        <value>Open {0}</value>
+    </labels>
+    <labels>
+        <fullName>Core_Settings_RecentChangesHeading</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Settings console: heading above the audit list</shortDescription>
+        <value>Recent Changes</value>
+    </labels>
+    <labels>
+        <fullName>Core_Settings_SectionsHeading</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Settings console: heading above the left navigation</shortDescription>
+        <value>Sections</value>
+    </labels>
+    <labels>
+        <fullName>Core_Settings_Title</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Settings console: the page title</shortDescription>
+        <value>BarnCRM Settings</value>
+    </labels>
+    <labels>
+        <fullName>Core_Settings_HelpAria</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Settings console: screen reader name of a setting info icon; {0} is the setting</shortDescription>
+        <value>About {0}</value>
+    </labels>
+    <labels>
+        <fullName>Core_Settings_DefaultBadge</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Settings console: badge on a setting that shows a default nobody saved</shortDescription>
+        <value>Default</value>
+    </labels>
+    <labels>
+        <fullName>Core_Settings_SavesOnItsOwn</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Settings console: cue beside a panel that saves itself, not through the save bar</shortDescription>
+        <value>Saves on its own</value>
+    </labels>
+    <labels>
+        <fullName>Core_Settings_DefaultsBannerTitle</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Settings console: title of the banner on a section with unsaved defaults</shortDescription>
+        <value>These Are Defaults</value>
+    </labels>
+    <labels>
+        <fullName>Core_Settings_KeepAllDefaults</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Settings console: button that saves every default the section shows</shortDescription>
+        <value>Keep All Defaults</value>
+    </labels>
+    <labels>
+        <fullName>Core_Settings_NavGroup_Organization</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Settings console: section list group heading</shortDescription>
+        <value>Organization</value>
+    </labels>
+    <labels>
+        <fullName>Core_Settings_NavGroup_Data</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Settings console: section list group heading</shortDescription>
+        <value>Data</value>
+    </labels>
+    <labels>
+        <fullName>Core_Settings_NavGroup_Fundraising</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Settings console: section list group heading</shortDescription>
+        <value>Fundraising</value>
+    </labels>
+    <labels>
+        <fullName>Core_Settings_NavGroup_Programs</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Settings console: section list group heading</shortDescription>
+        <value>Programs</value>
+    </labels>
+    <labels>
+        <fullName>Core_Settings_NavGroup_More</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Settings console: section list group heading for sections no group names</shortDescription>
+        <value>More</value>
+    </labels>
+    <labels>
+        <fullName>Core_Settings_NavGroup_System</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Settings console: section list group heading</shortDescription>
+        <value>System</value>
+    </labels>
+</CustomLabels>

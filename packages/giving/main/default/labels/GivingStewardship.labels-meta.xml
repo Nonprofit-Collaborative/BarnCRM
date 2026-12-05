@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+  <labels>
+    <fullName>Giving_Stewardship_Title</fullName>
+    <categories>Giving, Stewardship</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Stewardship: the page title</shortDescription>
+    <value>Stewardship Plan Setup</value>
+  </labels>
+  <labels>
+    <fullName>Giving_Stewardship_NewPlan</fullName>
+    <categories>Giving, Stewardship</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Stewardship: button, create a template</shortDescription>
+    <value>New Plan</value>
+  </labels>
+  <labels>
+    <fullName>Giving_Stewardship_TurnOff</fullName>
+    <categories>Giving, Stewardship</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Stewardship: button, make a template inactive</shortDescription>
+    <value>Turn Off</value>
+  </labels>
+  <labels>
+    <fullName>Giving_Stewardship_ColumnPlan</fullName>
+    <categories>Giving, Stewardship</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Stewardship: column, the plan name</shortDescription>
+    <value>Plan</value>
+  </labels>
+  <labels>
+    <fullName>Giving_Stewardship_ColumnEvent</fullName>
+    <categories>Giving, Stewardship</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Stewardship: column, what starts the plan</shortDescription>
+    <value>What Starts It</value>
+  </labels>
+  <labels>
+    <fullName>Giving_Stewardship_ColumnRunning</fullName>
+    <categories>Giving, Stewardship</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Stewardship: column, how many plans are running</shortDescription>
+    <value>Running Now</value>
+  </labels>
+  <labels>
+    <fullName>Giving_Stewardship_FieldName</fullName>
+    <categories>Giving, Stewardship</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Stewardship: field, the plan name</shortDescription>
+    <value>Plan name</value>
+  </labels>
+  <labels>
+    <fullName>Giving_Stewardship_FieldEvent</fullName>
+    <categories>Giving, Stewardship</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Stewardship: field, the trigger event</shortDescription>
+    <value>What starts it</value>
+  </labels>
+  <labels>
+    <fullName>Giving_Stewardship_FieldMinimum</fullName>
+    <categories>Giving, Stewardship</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Stewardship: field, the smallest gift that starts a plan</shortDescription>
+    <value>Smallest gift that starts it</value>
+  </labels>
+  <labels>
+    <fullName>Giving_Stewardship_StepsHeading</fullName>
+    <categories>Giving, Stewardship</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Stewardship: heading above the steps of a plan</shortDescription>
+    <value>Steps</value>
+  </labels>
+  <labels>
+    <fullName>Giving_Stewardship_StepSubject</fullName>
+    <categories>Giving, Stewardship</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Stewardship: field, the task subject</shortDescription>
+    <value>Subject</value>
+  </labels>
+  <labels>
+    <fullName>Giving_Stewardship_StepDays</fullName>
+    <categories>Giving, Stewardship</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Stewardship: field, days after the plan starts</shortDescription>
+    <value>Days after start</value>
+  </labels>
+  <labels>
+    <fullName>Giving_Stewardship_StepAssign</fullName>
+    <categories>Giving, Stewardship</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Stewardship: field, who gets the task</shortDescription>
+    <value>Assign to</value>
+  </labels>
+  <labels>
+    <fullName>Giving_Stewardship_StepUser</fullName>
+    <categories>Giving, Stewardship</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Stewardship: field, the named assignee</shortDescription>
+    <value>Assigned user</value>
+  </labels>
+  <labels>
+    <fullName>Giving_Stewardship_StepPriority</fullName>
+    <categories>Giving, Stewardship</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Stewardship: field, the task priority</shortDescription>
+    <value>Priority</value>
+  </labels>
+  <labels>
+    <fullName>Giving_Stewardship_StepComments</fullName>
+    <categories>Giving, Stewardship</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Stewardship: field, the task description</shortDescription>
+    <value>Comments</value>
+  </labels>
+  <labels>
+    <fullName>Giving_Stewardship_StartHeading</fullName>
+    <categories>Giving, Stewardship</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Start plan action: heading</shortDescription>
+    <value>Start a Stewardship Plan</value>
+  </labels>
+  <labels>
+    <fullName>Giving_Stewardship_StartChoose</fullName>
+    <categories>Giving, Stewardship</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Start plan action: placeholder of the plan picker</shortDescription>
+    <value>Choose a plan</value>
+  </labels>
+  <labels>
+    <fullName>Giving_Stewardship_StartButton</fullName>
+    <categories>Giving, Stewardship</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Start plan action: the button that starts the plan</shortDescription>
+    <value>Start Plan</value>
+  </labels>
+</CustomLabels>

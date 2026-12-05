@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+  <labels>
+    <fullName>Giving_GiftBatch_ColumnPays</fullName>
+    <categories>Giving, Gift Batch</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Gift batch: column header for the scheduled payment a line pays</shortDescription>
+    <value>Pays</value>
+  </labels>
+  <labels>
+    <fullName>Giving_GiftEntryPays_Choice</fullName>
+    <categories>Giving, Gift Entry</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Gift entry: one scheduled payment a gift can pay</shortDescription>
+    <value>{0}, payment {1}, due {2}, {3} expected</value>
+  </labels>
+  <labels>
+    <fullName>Giving_GiftEntryPays_SuggestedChoice</fullName>
+    <categories>Giving, Gift Entry</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Gift entry: a scheduled payment marked as suggested</shortDescription>
+    <value>{0} (suggested)</value>
+  </labels>
+  <labels>
+    <fullName>Giving_GiftEntryPays_Label</fullName>
+    <categories>Giving, Gift Entry</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Gift entry: label of the scheduled payment list</shortDescription>
+    <value>Pays a Scheduled Payment</value>
+  </labels>
+  <labels>
+    <fullName>Giving_GiftEntryPays_NoLongerOpen</fullName>
+    <categories>Giving, Gift Entry</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Gift entry: a chosen payment that can no longer be paid</shortDescription>
+    <value>A payment that is no longer open: choose again</value>
+  </labels>
+  <labels>
+    <fullName>Giving_GiftEntryPays_None</fullName>
+    <categories>Giving, Gift Entry</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Gift entry: the choice to pay no scheduled payment</shortDescription>
+    <value>None: a new gift on its own</value>
+  </labels>
+</CustomLabels>

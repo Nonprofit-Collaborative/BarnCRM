@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>Core_AiExport_IncludeRecords</fullName>
+        <categories>AiReadinessExport</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>AI-Readiness Export: include records checkbox</shortDescription>
+        <value>Include Records</value>
+    </labels>
+    <labels>
+        <fullName>Core_AiExport_IncludeChecks</fullName>
+        <categories>AiReadinessExport</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>AI-Readiness Export: include checks checkbox</shortDescription>
+        <value>Include Data Quality Checks</value>
+    </labels>
+    <labels>
+        <fullName>Core_AiExport_Review</fullName>
+        <categories>AiReadinessExport</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>AI-Readiness Export: review button</shortDescription>
+        <value>Review Sensitive Fields</value>
+    </labels>
+    <labels>
+        <fullName>Core_AiExport_SensitiveHeading</fullName>
+        <categories>AiReadinessExport</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>AI-Readiness Export: sensitive fields heading</shortDescription>
+        <value>Sensitive Fields</value>
+    </labels>
+    <labels>
+        <fullName>Core_AiExport_ColWhy</fullName>
+        <categories>AiReadinessExport</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>AI-Readiness Export: column, why a field is flagged</shortDescription>
+        <value>Why It Is Flagged</value>
+    </labels>
+    <labels>
+        <fullName>Core_AiExport_ColHandling</fullName>
+        <categories>AiReadinessExport</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>AI-Readiness Export: column, what the pack does</shortDescription>
+        <value>In the Pack</value>
+    </labels>
+    <labels>
+        <fullName>Core_AiExport_LeaveOut</fullName>
+        <categories>AiReadinessExport</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>AI-Readiness Export: handling choice, leave out</shortDescription>
+        <value>Leave Out</value>
+    </labels>
+    <labels>
+        <fullName>Core_AiExport_Mask</fullName>
+        <categories>AiReadinessExport</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>AI-Readiness Export: handling choice, mask</shortDescription>
+        <value>Mask</value>
+    </labels>
+    <labels>
+        <fullName>Core_AiExport_Keep</fullName>
+        <categories>AiReadinessExport</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>AI-Readiness Export: handling choice, keep</shortDescription>
+        <value>Keep</value>
+    </labels>
+    <labels>
+        <fullName>Core_AiExport_ReasonEmail</fullName>
+        <categories>AiReadinessExport</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>AI-Readiness Export: flag reason, email</shortDescription>
+        <value>Email address</value>
+    </labels>
+    <labels>
+        <fullName>Core_AiExport_ReasonPhone</fullName>
+        <categories>AiReadinessExport</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>AI-Readiness Export: flag reason, phone</shortDescription>
+        <value>Phone number</value>
+    </labels>
+    <labels>
+        <fullName>Core_AiExport_ReasonEncrypted</fullName>
+        <categories>AiReadinessExport</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>AI-Readiness Export: flag reason, encrypted</shortDescription>
+        <value>Encrypted</value>
+    </labels>
+    <labels>
+        <fullName>Core_AiExport_ReasonBirthDate</fullName>
+        <categories>AiReadinessExport</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>AI-Readiness Export: flag reason, birth date</shortDescription>
+        <value>Birth date</value>
+    </labels>
+    <labels>
+        <fullName>Core_AiExport_ReasonAddress</fullName>
+        <categories>AiReadinessExport</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>AI-Readiness Export: flag reason, address</shortDescription>
+        <value>Address</value>
+    </labels>
+    <labels>
+        <fullName>Core_AiExport_ReasonIdentity</fullName>
+        <categories>AiReadinessExport</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>AI-Readiness Export: flag reason, identity or financial number</shortDescription>
+        <value>Identity or financial number</value>
+    </labels>
+    <labels>
+        <fullName>Core_AiExport_ReasonPrivate</fullName>
+        <categories>AiReadinessExport</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>AI-Readiness Export: flag reason, private detail</shortDescription>
+        <value>Private detail</value>
+    </labels>
+    <labels>
+        <fullName>Core_AiExport_ReasonFreeText</fullName>
+        <categories>AiReadinessExport</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>AI-Readiness Export: flag reason, long free text</shortDescription>
+        <value>Long free text</value>
+    </labels>
+    <labels>
+        <fullName>Core_AiExport_Download</fullName>
+        <categories>AiReadinessExport</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>AI-Readiness Export: download button</shortDescription>
+        <value>Download Pack</value>
+    </labels>
+    <labels>
+        <fullName>Core_AiExport_ReadmeIntro</fullName>
+        <categories>AiReadinessExport</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>AI-Readiness Export README: intro, {0} is the date</shortDescription>
+        <value>This pack describes your organization's Salesforce data so an AI tool can understand it. BarnCRM made it on {0} and sent it nowhere: you choose the AI tool and what to upload.</value>
+    </labels>
+    <labels>
+        <fullName>Core_AiExport_ReadmeFiles</fullName>
+        <categories>AiReadinessExport</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>AI-Readiness Export README: files heading</shortDescription>
+        <value>What Is in This Pack</value>
+    </labels>
+    <labels>
+        <fullName>Core_AiExport_ReadmeRelationships</fullName>
+        <categories>AiReadinessExport</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>AI-Readiness Export README: relationships heading</shortDescription>
+        <value>How Records Connect</value>
+    </labels>
+    <labels>
+        <fullName>Core_AiExport_ReadmePrivacy</fullName>
+        <categories>AiReadinessExport</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>AI-Readiness Export README: privacy heading</shortDescription>
+        <value>Privacy</value>
+    </labels>
+    <labels>
+        <fullName>Core_AiExport_ReadmeQuality</fullName>
+        <categories>AiReadinessExport</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>AI-Readiness Export README: data quality heading</shortDescription>
+        <value>Data Quality Notes</value>
+    </labels>
+    <labels>
+        <fullName>Core_AiExport_ReadmeUse</fullName>
+        <categories>AiReadinessExport</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>AI-Readiness Export README: how to use heading</shortDescription>
+        <value>How to Use It With an AI Tool</value>
+    </labels>
+</CustomLabels>

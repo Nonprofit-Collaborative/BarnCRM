@@ -1,0 +1,210 @@
+<template>
+    <template lwc:if={helpReady}>
+    <section class="slds-box slds-is-relative" aria-labelledby="bulk-delete-title" data-id="panel">
+        <div class="slds-grid slds-grid_vertical-align-center slds-var-m-bottom_small">
+            <lightning-icon icon-name="utility:delete" size="small" class="slds-var-m-right_x-small"></lightning-icon>
+            <h2 class="slds-text-heading_small slds-col" id="bulk-delete-title" data-id="title">{title}</h2>
+            <lightning-button data-id="close" label={labels.close} onclick={handleClose}></lightning-button>
+        </div>
+        <lightning-progress-indicator
+            class="slds-var-m-bottom_small"
+            data-id="path"
+            type="path"
+            variant="base"
+            current-step={currentStep}
+        >
+            <template for:each={steps} for:item="step">
+                <lightning-progress-step key={step.value} label={step.label} value={step.value}></lightning-progress-step>
+            </template>
+        </lightning-progress-indicator>
+        <div>
+            <template lwc:if={busy}>
+                <lightning-spinner alternative-text={labels.loading} size="small"></lightning-spinner>
+            </template>
+
+            <template lwc:if={hasError}>
+                <c-barn-notice
+                    class="slds-show slds-var-m-bottom_small"
+                    variant="error"
+                    message={errorMessage}
+                    data-id="error-message"
+                ></c-barn-notice>
+            </template>
+            <template lwc:if={hasNotice}>
+                <c-barn-notice
+                    class="slds-show slds-var-m-bottom_small"
+                    variant="success"
+                    message={noticeMessage}
+                    data-id="notice-message"
+                ></c-barn-notice>
+            </template>
+
+            <p class="slds-var-m-bottom_small" data-id="intro">{intro}</p>
+            <lightning-button
+                class="slds-var-m-bottom_small"
+                data-id="preview"
+                variant="brand"
+                label={labels.preview}
+                disabled={previewDisabled}
+                onclick={handlePreview}
+            ></lightning-button>
+
+            <template lwc:if={noMatches}>
+                <c-barn-empty-state
+                    data-id="no-matches"
+                    size="compact"
+                    illustration="all-clear"
+                    heading={labels.noMatchesHeading}
+                    message={labels.noMatches}
+                ></c-barn-empty-state>
+            </template>
+            <template lwc:elseif={preview}>
+                <section class="slds-box slds-var-m-vertical_medium" data-id="preview-box">
+                    <p class="slds-text-title_bold" data-id="preview-line" role="status">{previewLine}</p>
+                    <ul class="slds-list_dotted slds-var-m-vertical_x-small">
+                        <template for:each={preview.sample} for:item="record">
+                            <li key={record.recordId} data-id="sample-row">{record.name}</li>
+                        </template>
+                    </ul>
+                    <template lwc:if={hasCascades}>
+                        <c-barn-notice
+                            class="slds-show slds-var-m-bottom_small"
+                            variant="warning"
+                            message={labels.cascades}
+                            data-id="cascades"
+                        >
+                            <ul class="slds-list_horizontal slds-wrap slds-var-m-top_xx-small">
+                                <template for:each={preview.cascades} for:item="cascade">
+                                    <li key={cascade} class="slds-var-m-right_xx-small slds-var-m-bottom_xx-small">
+                                        <lightning-badge label={cascade} data-id="cascade"></lightning-badge>
+                                    </li>
+                                </template>
+                                <template lwc:if={cascadesMoreLine}>
+                                    <li class="slds-var-m-bottom_xx-small" data-id="cascades-more">{cascadesMoreLine}</li>
+                                </template>
+                            </ul>
+                        </c-barn-notice>
+                    </template>
+                    <template lwc:if={showUndoUntil}>
+                        <p class="slds-text-body_small slds-var-m-bottom_small" data-id="undo-until">
+                            {labels.undoUntil}
+                            <lightning-formatted-date-time
+                                class="slds-var-m-left_xx-small"
+                                value={preview.undoDeadline}
+                                year="numeric"
+                                month="short"
+                                day="numeric"
+                            ></lightning-formatted-date-time>
+                        </p>
+                    </template>
+                    <template lwc:if={showBackup}>
+                        <div class="slds-grid slds-grid_vertical-align-center slds-var-m-bottom_small">
+                            <lightning-button
+                                data-id="backup"
+                                icon-name="utility:download"
+                                label={labels.backup}
+                                disabled={busy}
+                                onclick={handleBackup}
+                            ></lightning-button>
+                            <c-barn-help
+                                class="slds-var-m-left_x-small"
+                                data-id="backup-help"
+                                content={labels.backupHelp}
+                                alternative-text={labels.backup}
+                            ></c-barn-help>
+                        </div>
+                    </template>
+                    <template lwc:else>
+                        <template lwc:if={offPlatformAvailable}>
+                            <lightning-input
+                                type="checkbox"
+                                class="slds-var-m-bottom_x-small"
+                                data-id="off-platform"
+                                label={offPlatformLabel}
+                                checked={offPlatform}
+                                onchange={handleOffPlatform}
+                            ></lightning-input>
+                        </template>
+                        <template lwc:if={offPlatformNote}>
+                            <p class="slds-text-body_small slds-text-color_weak slds-var-m-bottom_x-small" data-id="off-platform-note">{offPlatformNote}</p>
+                        </template>
+                        <lightning-input
+                            type="checkbox"
+                            class="slds-var-m-bottom_x-small"
+                            data-id="empty-bin"
+                            label={labels.emptyBin}
+                            checked={emptyBin}
+                            onchange={handleEmptyBin}
+                        ></lightning-input>
+                        <template lwc:if={emptyBin}>
+                            <c-barn-notice
+                                class="slds-show slds-var-m-bottom_x-small"
+                                variant="warning"
+                                message={labels.emptyWarning}
+                                data-id="empty-warning"
+                            ></c-barn-notice>
+                            <div class="slds-var-m-bottom_small slds-size_1-of-1 slds-medium-size_4-of-12">
+                                <lightning-input
+                                    data-id="empty-confirm"
+                                    label={labels.emptyConfirm}
+                                    value={emptyConfirmText}
+                                    onchange={handleEmptyConfirmText}
+                                ></lightning-input>
+                            </div>
+                        </template>
+                    </template>
+                    <div class="slds-grid slds-wrap slds-gutters_x-small slds-grid_vertical-align-end">
+                        <div class="slds-col slds-size_1-of-1 slds-medium-size_4-of-12">
+                            <lightning-input
+                                data-id="confirm"
+                                label={labels.confirm}
+                                value={confirmText}
+                                onchange={handleConfirmText}
+                            ></lightning-input>
+                        </div>
+                        <div class="slds-col slds-no-flex">
+                            <lightning-button
+                                data-id="start"
+                                variant="destructive"
+                                label={deleteLabel}
+                                disabled={startDisabled}
+                                onclick={handleStart}
+                            ></lightning-button>
+                        </div>
+                    </div>
+                </section>
+            </template>
+
+            <template lwc:if={jobView}>
+                <section class="slds-box slds-var-m-vertical_medium" data-id="job">
+                    <p class="slds-text-title_bold">{jobView.name}: {jobView.status}</p>
+                    <template lwc:if={jobView.running}>
+                        <p class="slds-assistive-text" role="status" aria-live="polite">{jobView.progressLine}</p>
+                        <c-barn-meter
+                            data-id="progress"
+                            label={labels.run}
+                            value={jobView.progressValue}
+                            value-text={jobView.progressLine}
+                            size="large"
+                        ></c-barn-meter>
+                    </template>
+                    <template lwc:else>
+                        <p data-id="job-summary">{jobView.summary}</p>
+                        <template lwc:if={jobView.hasFailures}>
+                            <h3 class="slds-text-heading_small slds-var-m-top_small">{labels.failures}</h3>
+                            <ul class="slds-list_dotted">
+                                <template for:each={jobView.failures} for:item="failure">
+                                    <li key={failure.recordId}>{failure.recordId}: {failure.reason}</li>
+                                </template>
+                            </ul>
+                        </template>
+                        <template lwc:if={jobView.showUndo}>
+                            <p class="slds-var-m-top_small" data-id="undo-from-tab">{labels.undoFromTab}</p>
+                        </template>
+                    </template>
+                </section>
+            </template>
+        </div>
+    </section>
+    </template>
+</template>

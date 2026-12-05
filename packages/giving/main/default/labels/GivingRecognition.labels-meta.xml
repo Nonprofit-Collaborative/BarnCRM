@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+  <labels>
+    <fullName>Giving_SoftCredits_Add</fullName>
+    <categories>Giving, Soft Credits</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Add credit button</shortDescription>
+    <value>Add Credit</value>
+  </labels>
+  <labels>
+    <fullName>Giving_SoftCredits_AutomaticBadge</fullName>
+    <categories>Giving, Soft Credits</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Automatic badge</shortDescription>
+    <value>Automatic</value>
+  </labels>
+  <labels>
+    <fullName>Giving_SoftCredits_CustomRoleLabel</fullName>
+    <categories>Giving, Soft Credits</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Custom role field label</shortDescription>
+    <value>Your own wording</value>
+  </labels>
+  <labels>
+    <fullName>Giving_SoftCredits_PersonLabel</fullName>
+    <categories>Giving, Soft Credits</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Person picker label</shortDescription>
+    <value>Person to recognize</value>
+  </labels>
+  <labels>
+    <fullName>Giving_SoftCredits_RoleLabel</fullName>
+    <categories>Giving, Soft Credits</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Role field label</shortDescription>
+    <value>Why they are recognized</value>
+  </labels>
+  <labels>
+    <fullName>Giving_SoftCredits_EmptyHeading</fullName>
+    <categories>Giving, Soft Credits</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Soft credits panel: empty heading</shortDescription>
+    <value>No Soft Credits Yet</value>
+  </labels>
+  <labels>
+    <fullName>Giving_SoftCredits_Title</fullName>
+    <categories>Giving, Soft Credits</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Soft credits panel title</shortDescription>
+    <value>Soft Credits</value>
+  </labels>
+  <labels>
+    <fullName>Giving_TributeNotification_MarkSent</fullName>
+    <categories>Giving, Tributes</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Mark notification sent button</shortDescription>
+    <value>Mark Notification Sent</value>
+  </labels>
+  <labels>
+    <fullName>Giving_TributeNotification_None</fullName>
+    <categories>Giving, Tributes</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Tribute panel: empty heading</shortDescription>
+    <value>No Tribute</value>
+  </labels>
+  <labels>
+    <fullName>Giving_TributeNotification_NotifyPrefix</fullName>
+    <categories>Giving, Tributes</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Notification recipient prefix</shortDescription>
+    <value>Notify</value>
+  </labels>
+  <labels>
+    <fullName>Giving_TributeNotification_NotSent</fullName>
+    <categories>Giving, Tributes</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Notification not sent yet</shortDescription>
+    <value>Not sent yet</value>
+  </labels>
+  <labels>
+    <fullName>Giving_TributeNotification_Sent</fullName>
+    <categories>Giving, Tributes</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Notification sent</shortDescription>
+    <value>Notification sent</value>
+  </labels>
+  <labels>
+    <fullName>Giving_TributeNotification_Title</fullName>
+    <categories>Giving, Tributes</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Tribute panel title</shortDescription>
+    <value>Tribute</value>
+  </labels>
+</CustomLabels>

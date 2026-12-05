@@ -1,0 +1,241 @@
+/**
+ * The Acknowledgments page's Apex: the counts it shows and the refusals it reports.
+ *
+ * The page counts the queue by matching the rules rather than by reading a field, because that is
+ * what a send does. These tests are the proof that the two agree.
+ */
+@IsTest(testFor='ApexClass:AcknowledgmentController')
+private class AcknowledgmentControllerTest {
+	@TestSetup
+	static void setUp() {
+		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+			GivingTestDataFactory.insertDefaultFund();
+		}
+	}
+
+	private static void twoRules() {
+		Acknowledgment_Rule__c major = AcknowledgmentTestData.buildRule(
+			'Major gifts',
+			10,
+			AcknowledgmentRuleService.CHANNEL_LETTER,
+			null
+		);
+		major.Minimum_Amount__c = 1000;
+		Acknowledgment_Rule__c everything = AcknowledgmentTestData.buildRule(
+			'Everything else',
+			100,
+			AcknowledgmentRuleService.CHANNEL_EMAIL,
+			'BarnCRM_Thank_You'
+		);
+		insert new List<Acknowledgment_Rule__c>{ major, everything };
+	}
+
+	@IsTest
+	static void theQueueIsCountedByWhatEachGiftWouldActuallyGet() {
+		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+			AcknowledgmentTestData.enable();
+			twoRules();
+			Contact donor = AcknowledgmentTestData.insertDonor('Ada', 'Byron', 'ada@example.org');
+			Account organization = GivingTestDataFactory.insertOrganization('Riverside Trust');
+			insert new List<Gift__c>{
+				GivingTestDataFactory.buildGift(donor.Id, 50),
+				GivingTestDataFactory.buildGift(donor.Id, 75),
+				GivingTestDataFactory.buildGift(donor.Id, 2500),
+				GivingTestDataFactory.buildAccountGift(organization.Id, 200)
+			};
+
+			Test.startTest();
+			AcknowledgmentController.PageView view = AcknowledgmentController.getPage();
+			Test.stopTest();
+
+			Assert.areEqual(
+				2,
+				view.emailQueue,
+				'The two small gifts from a person with an address are the emails waiting.'
+			);
+			Assert.areEqual(1, view.letterQueue, 'The 2500 gift is a letter, by the major gift rule.');
+			Assert.areEqual(
+				1,
+				view.withoutRecipient,
+				'The organization gift matches the email rule but has no primary contact, so it is ' +
+				'counted separately rather than quietly included in a send that would skip it.'
+			);
+			Assert.areEqual(
+				0,
+				view.unmatchedQueue,
+				'Every waiting gift is matched, because the second rule has no criteria on it.'
+			);
+		}
+	}
+
+	@IsTest
+	static void aGiftNoRuleCoversIsCountedAsUnmatchedRatherThanHidden() {
+		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+			AcknowledgmentTestData.enable();
+			Acknowledgment_Rule__c narrow = AcknowledgmentTestData.buildRule(
+				'Major gifts only',
+				10,
+				AcknowledgmentRuleService.CHANNEL_LETTER,
+				null
+			);
+			narrow.Minimum_Amount__c = 1000;
+			insert narrow;
+			Contact donor = AcknowledgmentTestData.insertDonor('Ada', 'Byron', 'ada@example.org');
+			insert GivingTestDataFactory.buildGift(donor.Id, 20);
+
+			AcknowledgmentController.PageView view = AcknowledgmentController.getPage();
+
+			Assert.areEqual(
+				1,
+				view.unmatchedQueue,
+				'A gift waiting that no rule covers is shown, because otherwise an incomplete set of ' +
+				'rules looks exactly like an empty queue.'
+			);
+			Assert.areEqual(0, view.emailQueue, 'And it is not counted as something about to be sent.');
+		}
+	}
+
+	@IsTest
+	static void aRuleNamingATemplateThisOrgDoesNotHaveIsFlagged() {
+		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+			AcknowledgmentTestData.enable();
+			Acknowledgment_Rule__c wrong = AcknowledgmentTestData.buildRule(
+				'Typo',
+				10,
+				AcknowledgmentRuleService.CHANNEL_EMAIL,
+				'BarnCRM: thank you for your gift'
+			);
+			insert wrong;
+
+			AcknowledgmentController.PageView view = AcknowledgmentController.getPage();
+
+			Assert.areEqual(1, view.rules.size(), 'The rule is listed.');
+			Assert.isFalse(
+				view.rules[0].templateFound,
+				'A rule that names a template label rather than a developer name is flagged on the ' +
+				'page, rather than failing silently on the night of the send.'
+			);
+		}
+	}
+
+	/** The page shows the template the way the picker offers it: by its name. */
+	@IsTest
+	static void aRuleShowsItsTemplateByName() {
+		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+			AcknowledgmentTestData.enable();
+			EmailTemplate shipped = [
+				SELECT Name, DeveloperName
+				FROM EmailTemplate
+				WHERE DeveloperName = 'BarnCRM_Thank_You'
+				WITH SYSTEM_MODE
+				LIMIT 1
+			];
+			insert AcknowledgmentTestData.buildRule(
+				'Everything else',
+				100,
+				AcknowledgmentRuleService.CHANNEL_EMAIL,
+				shipped.DeveloperName
+			);
+
+			AcknowledgmentController.PageView view = AcknowledgmentController.getPage();
+
+			Assert.isTrue(view.rules[0].templateFound, 'The shipped template is found.');
+			Assert.areEqual(
+				shipped.Name,
+				view.rules[0].templateLabel,
+				'It is shown by the name an administrator recognizes, not the developer name.'
+			);
+		}
+	}
+
+	@IsTest
+	static void aUserWithoutThePermissionIsToldRatherThanRefusedSilently() {
+		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+			AcknowledgmentTestData.enable();
+			twoRules();
+			AcknowledgmentService.sendPermission = false;
+
+			String message;
+			try {
+				AcknowledgmentController.sendEmailsNow();
+			} catch (Exception refused) {
+				message = refused.getMessage();
+			}
+
+			Assert.isNotNull(
+				message,
+				'A user without Send Acknowledgments gets a message naming the permission, not a ' +
+				'button that appears to work.'
+			);
+			Assert.isFalse(
+				AcknowledgmentController.getPage().canSend,
+				'And the page knows to disable the button in the first place.'
+			);
+		}
+	}
+
+	@IsTest
+	static void thePageSaysWhenTheLastSendFinishedAndWhatItDid() {
+		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+			AcknowledgmentTestData.enable();
+
+			Test.startTest();
+			AcknowledgmentService.recordLastRun('Emailed thank yous: 12 sent, 0 did not go.');
+			AcknowledgmentController.PageView view = AcknowledgmentController.getPage();
+			Test.stopTest();
+
+			Assert.areEqual(
+				'Emailed thank yous: 12 sent, 0 did not go.',
+				view.lastRunSummary,
+				'A bare timestamp says the job woke up, not that it sent anything.'
+			);
+			Assert.isNotNull(view.lastRun, 'And the time it finished is kept beside it.');
+		}
+	}
+
+	@IsTest
+	static void theRulesAreRenumberedInTheOrderGiven() {
+		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+			twoRules();
+			List<Acknowledgment_Rule__c> rules = [
+				SELECT Id, Name
+				FROM Acknowledgment_Rule__c
+				WITH SYSTEM_MODE
+				ORDER BY Order__c
+			];
+
+			Test.startTest();
+			AcknowledgmentController.PageView view = AcknowledgmentController.reorderRules(
+				new List<Id>{ rules[1].Id, rules[0].Id }
+			);
+			Test.stopTest();
+
+			Assert.areEqual('Everything else', view.rules[0].name, 'The moved rule is first.');
+			Assert.areEqual(10, view.rules[0].order, 'Numbered 10.');
+			Assert.areEqual(20, view.rules[1].order, 'The other follows at 20.');
+		}
+	}
+
+	@IsTest
+	static void someoneWhoCannotManageSettingsCannotReorder() {
+		Id ruleId;
+		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+			twoRules();
+			ruleId = [SELECT Id FROM Acknowledgment_Rule__c WITH SYSTEM_MODE LIMIT 1].Id;
+		}
+		User staff = TestUsers.standardUserWith('AckOrder', new List<String>{ 'Giving_Staff' });
+		System.runAs(staff) {
+			String message;
+			try {
+				AcknowledgmentController.reorderRules(new List<Id>{ ruleId });
+			} catch (Exception refused) {
+				message = refused.getMessage();
+			}
+			Assert.areEqual(
+				BarnHelp.text('Giving', 'Giving_Acknowledgments_ErrorReorderNotPermitted'),
+				message,
+				'The refusal names the permission.'
+			);
+		}
+	}
+}

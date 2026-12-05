@@ -1,0 +1,74 @@
+<template>
+    <template lwc:if={helpReady}>
+    <template for:each={shownNotes} for:item="note">
+        <div
+            key={note.key}
+            class="slds-scoped-notification slds-scoped-notification_light slds-media slds-media_top slds-var-m-bottom_small"
+            role="status"
+            data-key={note.key}
+        >
+            <div class="slds-media__figure">
+                <lightning-icon
+                    icon-name={note.iconName}
+                    variant={note.iconVariant}
+                    size="small"
+                    alternative-text={note.statusText}
+                ></lightning-icon>
+            </div>
+            <div class="slds-media__body">
+                <p class="slds-text-title_bold">{labels.heading}</p>
+                <p>{note.what}</p>
+                <!-- Why and the steps start closed so the settings stay near the top (UX PR 6). -->
+                <details class="slds-var-m-top_xx-small" data-id="details">
+                    <summary class="slds-text-link">{labels.showSteps}</summary>
+                    <p class="slds-text-color_weak">{note.why}</p>
+                    <template lwc:if={note.hasSteps}>
+                        <ol class="slds-list_ordered slds-var-m-vertical_x-small" data-id="steps">
+                            <template for:each={note.stepList} for:item="step">
+                                <li key={step}>{step}</li>
+                            </template>
+                        </ol>
+                    </template>
+                </details>
+                <template lwc:if={note.hasStatus}>
+                    <p class="slds-text-title_bold" data-id="status">{note.statusText}</p>
+                </template>
+                <template lwc:if={note.showUnconfirmed}>
+                    <p class="slds-text-color_weak slds-var-m-top_xx-small" data-id="unconfirmed">
+                        {note.unconfirmed}
+                    </p>
+                </template>
+                <div class="slds-var-m-top_x-small">
+                    <template lwc:if={note.url}>
+                        <a
+                            class="slds-button slds-button_neutral"
+                            href={note.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            data-id="open-setup"
+                        >
+                            <lightning-icon
+                                icon-name="utility:new_window"
+                                size="xx-small"
+                                class="slds-button__icon slds-button__icon_left"
+                            ></lightning-icon>
+                            {labels.openInSetup}
+                            <span class="slds-assistive-text">{labels.newTab}</span>
+                        </a>
+                    </template>
+                    <template lwc:if={note.canCheckAgain}>
+                        <lightning-button
+                            class="slds-var-m-left_x-small"
+                            label={labels.checkAgain}
+                            icon-name="utility:refresh"
+                            disabled={checking}
+                            onclick={handleCheckAgain}
+                            data-id="check-again"
+                        ></lightning-button>
+                    </template>
+                </div>
+            </div>
+        </div>
+    </template>
+    </template>
+</template>

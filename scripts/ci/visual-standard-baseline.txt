@@ -1,0 +1,2 @@
+# Screens built before the visual standard: path rule count (scripts/ci/check-visual-standard.py).
+# Lower a count, or delete a line, when a screen adopts the kit. Never raise one.

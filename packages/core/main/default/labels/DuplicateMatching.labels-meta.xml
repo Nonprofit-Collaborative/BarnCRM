@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>Core_DuplicateMatching_Title</fullName>
+        <categories>DuplicateMatching</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Duplicate Matching: page title</shortDescription>
+        <value>Duplicate Matching</value>
+    </labels>
+    <labels>
+        <fullName>Core_DuplicateMatching_Review</fullName>
+        <categories>DuplicateMatching</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Duplicate Matching: name of the review list tab</shortDescription>
+        <value>Review</value>
+    </labels>
+    <labels>
+        <fullName>Core_DuplicateMatching_ReviewCount</fullName>
+        <categories>DuplicateMatching</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Duplicate Matching: review tab name with the pairs waiting; {0} the count</shortDescription>
+        <value>Review ({0})</value>
+    </labels>
+    <labels>
+        <fullName>Core_DuplicateMatching_MatchingLogic</fullName>
+        <categories>DuplicateMatching</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Duplicate Matching: name of the match sources tab</shortDescription>
+        <value>Matching Logic</value>
+    </labels>
+    <labels>
+        <fullName>Core_MatchLogic_NewTitle</fullName>
+        <categories>DuplicateMatching</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Matching Logic: heading of the window that adds a source</shortDescription>
+        <value>New Match Source</value>
+    </labels>
+    <labels>
+        <fullName>Core_MatchLogic_HelpAlt</fullName>
+        <categories>DuplicateMatching</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Matching Logic: screen reader name of the help icon</shortDescription>
+        <value>About match sources</value>
+    </labels>
+    <labels>
+        <fullName>Core_MatchLogic_Summary</fullName>
+        <categories>DuplicateMatching</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Matching Logic: source card summary; {0} field, {1} object, {2} comparison</shortDescription>
+        <value>{0} on {1}, compared as {2}</value>
+    </labels>
+    <labels>
+        <fullName>Core_MatchLogic_ShowDetails</fullName>
+        <categories>DuplicateMatching</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Matching Logic: button that shows a source card's details</shortDescription>
+        <value>Show Details</value>
+    </labels>
+    <labels>
+        <fullName>Core_MatchLogic_HideDetails</fullName>
+        <categories>DuplicateMatching</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Matching Logic: button that hides a source card's details</shortDescription>
+        <value>Hide Details</value>
+    </labels>
+    <labels>
+        <fullName>Core_MatchLogic_ActiveSwitch</fullName>
+        <categories>DuplicateMatching</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Matching Logic: screen reader name of a card's on and off switch; {0} the source</shortDescription>
+        <value>Active: {0}</value>
+    </labels>
+    <labels>
+        <fullName>Core_MatchLogic_Active</fullName>
+        <categories>DuplicateMatching</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Matching Logic: a source in use</shortDescription>
+        <value>Active</value>
+    </labels>
+    <labels>
+        <fullName>Core_MatchLogic_Inactive</fullName>
+        <categories>DuplicateMatching</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Matching Logic: a source not in use</shortDescription>
+        <value>Inactive</value>
+    </labels>
+    <labels>
+        <fullName>Core_MatchLogic_Object</fullName>
+        <categories>DuplicateMatching</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Shared: object picker or form label</shortDescription>
+        <value>Object</value>
+    </labels>
+    <labels>
+        <fullName>Core_MatchLogic_ValueField</fullName>
+        <categories>DuplicateMatching</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Matching Logic: the field whose value is compared</shortDescription>
+        <value>Value compared</value>
+    </labels>
+    <labels>
+        <fullName>Core_MatchLogic_PostalField</fullName>
+        <categories>DuplicateMatching</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Matching Logic: an address source's postal code field</shortDescription>
+        <value>Postal code field</value>
+    </labels>
+    <labels>
+        <fullName>Core_MatchLogic_LinksTo</fullName>
+        <categories>DuplicateMatching</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Matching Logic: whether a value belongs to a person or household</shortDescription>
+        <value>Belongs to</value>
+    </labels>
+    <labels>
+        <fullName>Core_MatchLogic_ParentField</fullName>
+        <categories>DuplicateMatching</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Matching Logic: the lookup to the person or household</shortDescription>
+        <value>Linked through the field</value>
+    </labels>
+    <labels>
+        <fullName>Core_MatchLogic_Compare</fullName>
+        <categories>DuplicateMatching</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Matching Logic: how values are normalized</shortDescription>
+        <value>How values are compared</value>
+    </labels>
+    <labels>
+        <fullName>Core_MatchLogic_LinksPerson</fullName>
+        <categories>DuplicateMatching</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Matching Logic: a source tied to a contact or an Individual</shortDescription>
+        <value>A person</value>
+    </labels>
+    <labels>
+        <fullName>Core_MatchLogic_LinksHousehold</fullName>
+        <categories>DuplicateMatching</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Matching Logic: a source tied to an account</shortDescription>
+        <value>A household, or a person account</value>
+    </labels>
+    <labels>
+        <fullName>Core_MatchLogic_LinksEither</fullName>
+        <categories>DuplicateMatching</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Matching Logic: a source whose lookup can point at either</shortDescription>
+        <value>A person or a household</value>
+    </labels>
+    <labels>
+        <fullName>Core_MatchLogic_CompareEmail</fullName>
+        <categories>DuplicateMatching</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Matching Logic: how an email is compared</shortDescription>
+        <value>Email: spaces trimmed, capitals ignored</value>
+    </labels>
+    <labels>
+        <fullName>Core_MatchLogic_ComparePhone</fullName>
+        <categories>DuplicateMatching</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Matching Logic: how a phone number is compared</shortDescription>
+        <value>Phone: digits only, without a leading 1 on an 11 digit number</value>
+    </labels>
+    <labels>
+        <fullName>Core_MatchLogic_CompareAddress</fullName>
+        <categories>DuplicateMatching</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Matching Logic: how an address is compared</shortDescription>
+        <value>Address: street without punctuation or capitals, common words shortened (Street to St), with the postal code</value>
+    </labels>
+    <labels>
+        <fullName>Core_MatchLogic_FindFields</fullName>
+        <categories>DuplicateMatching</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Matching Logic: button that lists the object's fields</shortDescription>
+        <value>Find Fields</value>
+    </labels>
+    <labels>
+        <fullName>Core_MatchLogic_Try</fullName>
+        <categories>DuplicateMatching</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Matching Logic: button that opens the try a value box</shortDescription>
+        <value>Try a Value</value>
+    </labels>
+    <labels>
+        <fullName>Core_MatchLogic_TryPostal</fullName>
+        <categories>DuplicateMatching</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Matching Logic: the postal code to try with a street</shortDescription>
+        <value>Postal code</value>
+    </labels>
+    <labels>
+        <fullName>Core_MatchLogic_TryRun</fullName>
+        <categories>DuplicateMatching</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Matching Logic: button that runs the try</shortDescription>
+        <value>Try</value>
+    </labels>
+    <labels>
+        <fullName>Core_MatchLogic_TryComparedAs</fullName>
+        <categories>DuplicateMatching</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Matching Logic: the value as compared; {0} is that value</shortDescription>
+        <value>Compared as: {0}</value>
+    </labels>
+    <labels>
+        <fullName>Core_MatchLogic_TryFound</fullName>
+        <categories>DuplicateMatching</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Matching Logic: heading over the records found</shortDescription>
+        <value>These records would match:</value>
+    </labels>
+    <labels>
+        <fullName>Core_DuplicateStarter_Title</fullName>
+        <categories>DuplicateMatching</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Duplicate Rules Starter: section title and the button that opens it</shortDescription>
+        <value>Turn On Recommended Rules</value>
+    </labels>
+    <labels>
+        <fullName>Core_DuplicateStarter_SetUp</fullName>
+        <categories>DuplicateMatching</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Duplicate Rules Starter: button that creates or repairs the chosen rules</shortDescription>
+        <value>Set Up Rules</value>
+    </labels>
+</CustomLabels>

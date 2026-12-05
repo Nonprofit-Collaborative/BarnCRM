@@ -1,0 +1,315 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+  <labels>
+    <fullName>Giving_AskPipeline_Title</fullName>
+    <categories>Giving, Asks</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Ask Pipeline: page title</shortDescription>
+    <value>Ask Pipeline</value>
+  </labels>
+  <labels>
+    <fullName>Giving_AskPipeline_ViewBoard</fullName>
+    <categories>Giving, Asks</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Ask Pipeline: button showing the board</shortDescription>
+    <value>Board</value>
+  </labels>
+  <labels>
+    <fullName>Giving_AskPipeline_ViewList</fullName>
+    <categories>Giving, Asks</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Ask Pipeline: button showing the list</shortDescription>
+    <value>List</value>
+  </labels>
+  <labels>
+    <fullName>Giving_AskPipeline_ScopeEveryone</fullName>
+    <categories>Giving, Asks</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Ask Pipeline: button showing every fundraiser's asks</shortDescription>
+    <value>Everyone's Asks</value>
+  </labels>
+  <labels>
+    <fullName>Giving_AskPipeline_ScopeMine</fullName>
+    <categories>Giving, Asks</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Ask Pipeline: button showing only my asks</shortDescription>
+    <value>My Asks</value>
+  </labels>
+  <labels>
+    <fullName>Giving_AskPipeline_NewAsk</fullName>
+    <categories>Giving, Asks</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Ask Pipeline: button creating an ask</shortDescription>
+    <value>New Ask</value>
+  </labels>
+  <labels>
+    <fullName>Giving_AskPipeline_ReopenAsk</fullName>
+    <categories>Giving, Asks</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Ask Pipeline: card menu item and confirm button reopening a closed ask</shortDescription>
+    <value>Reopen Ask</value>
+  </labels>
+  <labels>
+    <fullName>Giving_AskPipeline_RecentlyClosed</fullName>
+    <categories>Giving, Asks</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Ask Pipeline: column of asks closed in the last 30 days</shortDescription>
+    <value>Recently Closed</value>
+  </labels>
+  <labels>
+    <fullName>Giving_AskPipeline_TileOpen</fullName>
+    <categories>Giving, Asks</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Ask Pipeline: total of open asks</shortDescription>
+    <value>Open Asks</value>
+  </labels>
+  <labels>
+    <fullName>Giving_AskPipeline_TileOpenAmount</fullName>
+    <categories>Giving, Asks</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Ask Pipeline: sum of open ask amounts</shortDescription>
+    <value>Open Ask Total</value>
+  </labels>
+  <labels>
+    <fullName>Giving_AskPipeline_TileWon</fullName>
+    <categories>Giving, Asks</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Ask Pipeline: asks won this fiscal year</shortDescription>
+    <value>Won This Fiscal Year</value>
+  </labels>
+  <labels>
+    <fullName>Giving_AskPipeline_TileDeclined</fullName>
+    <categories>Giving, Asks</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Ask Pipeline: asks declined this fiscal year</shortDescription>
+    <value>Declined This Fiscal Year</value>
+  </labels>
+  <labels>
+    <fullName>Giving_AskPipeline_WonDetail</fullName>
+    <categories>Giving, Asks</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Ask Pipeline: won tile detail ({0} is the number of asks)</shortDescription>
+    <value>{0} asks</value>
+  </labels>
+  <labels>
+    <fullName>Giving_AskPipeline_OtherColumn</fullName>
+    <categories>Giving, Asks</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Ask Pipeline: column for asks at a removed stage</shortDescription>
+    <value>Not in Your Stage List</value>
+  </labels>
+  <labels>
+    <fullName>Giving_AskPipeline_NoDonor</fullName>
+    <categories>Giving, Asks</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Ask Pipeline: a card whose donor was deleted</shortDescription>
+    <value>No donor</value>
+  </labels>
+  <labels>
+    <fullName>Giving_AskPipeline_DaysInStage</fullName>
+    <categories>Giving, Asks</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Ask Pipeline: time at the stage ({0} is the number of days)</shortDescription>
+    <value>{0} days in this stage</value>
+  </labels>
+  <labels>
+    <fullName>Giving_AskPipeline_CloseAsk</fullName>
+    <categories>Giving, Asks</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Ask Pipeline: card menu item and dialog title for closing</shortDescription>
+    <value>Close Ask</value>
+  </labels>
+  <labels>
+    <fullName>Giving_AskPipeline_ColAsk</fullName>
+    <categories>Giving, Asks</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Ask Pipeline list: ask number column</shortDescription>
+    <value>Ask</value>
+  </labels>
+  <labels>
+    <fullName>Giving_AskPipeline_ColAmount</fullName>
+    <categories>Giving, Asks</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Ask Pipeline list: ask amount column</shortDescription>
+    <value>Ask Amount</value>
+  </labels>
+  <labels>
+    <fullName>Giving_AskPipeline_ColNextStep</fullName>
+    <categories>Giving, Asks</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Ask Pipeline list: next step column</shortDescription>
+    <value>Next Step</value>
+  </labels>
+  <labels>
+    <fullName>Giving_AskPipeline_ColDays</fullName>
+    <categories>Giving, Asks</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Ask Pipeline list: days in stage column</shortDescription>
+    <value>Days in Stage</value>
+  </labels>
+  <labels>
+    <fullName>Giving_AskPipeline_OutcomeLabel</fullName>
+    <categories>Giving, Asks</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Close Ask: the outcome question</shortDescription>
+    <value>How Did It End?</value>
+  </labels>
+  <labels>
+    <fullName>Giving_AskPipeline_OutcomeWon</fullName>
+    <categories>Giving, Asks</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Close Ask: outcome Won</shortDescription>
+    <value>Won</value>
+  </labels>
+  <labels>
+    <fullName>Giving_AskPipeline_OutcomeDeclined</fullName>
+    <categories>Giving, Asks</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Close Ask: outcome Declined</shortDescription>
+    <value>Declined</value>
+  </labels>
+  <labels>
+    <fullName>Giving_AskPipeline_OutcomeWithdrawn</fullName>
+    <categories>Giving, Asks</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Close Ask: outcome Withdrawn</shortDescription>
+    <value>Withdrawn</value>
+  </labels>
+  <labels>
+    <fullName>Giving_AskPipeline_ResultLabel</fullName>
+    <categories>Giving, Asks</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Close Ask: the result question for a win</shortDescription>
+    <value>What Did It Produce?</value>
+  </labels>
+  <labels>
+    <fullName>Giving_AskPipeline_ResultGift</fullName>
+    <categories>Giving, Asks</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Close Ask: record the gift now</shortDescription>
+    <value>Record the Gift Now</value>
+  </labels>
+  <labels>
+    <fullName>Giving_AskPipeline_ResultPledge</fullName>
+    <categories>Giving, Asks</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Close Ask: record a pledge</shortDescription>
+    <value>Record a Pledge</value>
+  </labels>
+  <labels>
+    <fullName>Giving_AskPipeline_ResultLink</fullName>
+    <categories>Giving, Asks</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Close Ask: link an existing gift or pledge</shortDescription>
+    <value>Link a Gift or Commitment Already Entered</value>
+  </labels>
+  <labels>
+    <fullName>Giving_AskPipeline_ResultLater</fullName>
+    <categories>Giving, Asks</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Close Ask: record the result later</shortDescription>
+    <value>Record It Later</value>
+  </labels>
+  <labels>
+    <fullName>Giving_AskPipeline_FieldAmount</fullName>
+    <categories>Giving, Asks</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Giving: gift amount field</shortDescription>
+    <value>Amount</value>
+  </labels>
+  <labels>
+    <fullName>Giving_AskPipeline_FieldGiftDate</fullName>
+    <categories>Giving, Asks</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Close Ask: gift date field</shortDescription>
+    <value>Gift Date</value>
+  </labels>
+  <labels>
+    <fullName>Giving_AskPipeline_FieldGiftType</fullName>
+    <categories>Giving, Asks</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Close Ask: how the gift arrived</shortDescription>
+    <value>How It Arrived</value>
+  </labels>
+  <labels>
+    <fullName>Giving_AskPipeline_FieldPledgeTotal</fullName>
+    <categories>Giving, Asks</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Close Ask: pledge total field</shortDescription>
+    <value>Pledge Total</value>
+  </labels>
+  <labels>
+    <fullName>Giving_AskPipeline_FieldFirstPayment</fullName>
+    <categories>Giving, Asks</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Close Ask: first pledge payment date field</shortDescription>
+    <value>First Payment Date</value>
+  </labels>
+  <labels>
+    <fullName>Giving_AskPipeline_FieldFrequency</fullName>
+    <categories>Giving, Asks</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Close Ask: pledge frequency field</shortDescription>
+    <value>How Often</value>
+  </labels>
+  <labels>
+    <fullName>Giving_AskPipeline_FieldPayments</fullName>
+    <categories>Giving, Asks</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Close Ask: number of pledge payments field</shortDescription>
+    <value>Number of Payments</value>
+  </labels>
+  <labels>
+    <fullName>Giving_AskPipeline_FieldLinkPledge</fullName>
+    <categories>Giving, Asks</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Close Ask: pledge picker</shortDescription>
+    <value>Or a Commitment</value>
+  </labels>
+  <labels>
+    <fullName>Giving_AskPipeline_FieldNextAsk</fullName>
+    <categories>Giving, Asks</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Close Ask: next ask date field</shortDescription>
+    <value>Next Ask Date</value>
+  </labels>
+</CustomLabels>

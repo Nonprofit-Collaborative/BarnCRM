@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>Giving_Fund_DefaultName</fullName>
+        <categories>Giving</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Name of the fund a new org starts with</shortDescription>
+        <value>Uncategorized</value>
+    </labels>
+    <labels>
+        <fullName>Giving_RefundGift_AmountLabel</fullName>
+        <categories>Giving</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Refund screen: amount field</shortDescription>
+        <value>How much is going back</value>
+    </labels>
+    <labels>
+        <fullName>Giving_RefundGift_Confirm</fullName>
+        <categories>Giving</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Refund screen: confirm button</shortDescription>
+        <value>Record It</value>
+    </labels>
+    <labels>
+        <fullName>Giving_FundSplit_AddFund</fullName>
+        <categories>Giving</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Fund split editor: add a row button</shortDescription>
+        <value>Add a Fund</value>
+    </labels>
+    <labels>
+        <fullName>Giving_FundSplit_EditFunds</fullName>
+        <categories>Giving</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Gift Allocations card: open the fund split editor</shortDescription>
+        <value>Edit Funds</value>
+    </labels>
+    <labels>
+        <fullName>Giving_RefundGift_Heading</fullName>
+        <categories>Giving</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Refund screen: heading</shortDescription>
+        <value>Record Money Going Back</value>
+    </labels>
+    <labels>
+        <fullName>Giving_RefundGift_ModeRefund</fullName>
+        <categories>Giving</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Refund screen: refund option</shortDescription>
+        <value>Refund part or all of this gift</value>
+    </labels>
+    <labels>
+        <fullName>Giving_RefundGift_ModeWriteOff</fullName>
+        <categories>Giving</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Refund screen: write-off option</shortDescription>
+        <value>Write off what is left of this gift</value>
+    </labels>
+    <labels>
+        <fullName>Giving_RefundGift_ReasonLabel</fullName>
+        <categories>Giving</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Refund screen: reason field</shortDescription>
+        <value>Why is it going back</value>
+    </labels>
+    <labels>
+        <fullName>Giving_RefundGift_RemainingLabel</fullName>
+        <categories>Giving</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Refund screen: remaining amount</shortDescription>
+        <value>Left on this gift</value>
+    </labels>
+    <labels>
+        <fullName>Giving_QuickStatus_CancelPendingGift</fullName>
+        <categories>Giving</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Gift quick action: title and button that cancel a pending gift</shortDescription>
+        <value>Cancel Pending Gift</value>
+    </labels>
+    <labels>
+        <fullName>Giving_QuickStatus_ThankAgain</fullName>
+        <categories>Giving</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Gift quick action: title and button that re-queue the thank-you</shortDescription>
+        <value>Thank Again</value>
+    </labels>
+    <labels>
+        <fullName>Giving_QuickStatus_DoNotThank</fullName>
+        <categories>Giving</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Gift quick action: title and button that skip the thank-you</shortDescription>
+        <value>Do Not Thank</value>
+    </labels>
+    <labels>
+        <fullName>Giving_QuickStatus_MarkPlanComplete</fullName>
+        <categories>Giving</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Stewardship plan quick action: title and button that complete the plan</shortDescription>
+        <value>Mark Plan Complete</value>
+    </labels>
+</CustomLabels>

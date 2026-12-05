@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+  <apiVersion>67.0</apiVersion>
+  <description>
+    Grants Home: this fiscal year's revenue mix, funder concentration and restricted balances,
+    from grants and, when installed, Fundraising.
+  </description>
+  <isExposed>true</isExposed>
+  <masterLabel>Grants Home</masterLabel>
+  <targets>
+    <target>lightning__AppPage</target>
+    <target>lightning__Tab</target>
+  </targets>
+</LightningComponentBundle>

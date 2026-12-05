@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomTab xmlns="http://soap.sforce.com/2006/04/metadata">
+  <description>
+    Copies appeals to Salesforce Campaigns: status, counts and Sync all appeals.
+  </description>
+  <label>Campaign Sync</label>
+  <lwcComponent>campaignSync</lwcComponent>
+  <motif>Custom35: Microphone</motif>
+</CustomTab>

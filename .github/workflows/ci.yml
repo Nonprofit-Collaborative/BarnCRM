@@ -1,0 +1,402 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  static:
+    name: Static checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up Node
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Set up Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Prettier check
+        run: npm run prettier:verify
+
+      - name: Lint
+        run: npm run lint
+
+      - name: SLDS 2 lint (styling hooks, retired classes, no hard-coded style values)
+        run: npm run lint:slds
+
+      - name: Unit tests with coverage
+        run: npm run test:unit:coverage
+
+      - name: Check namespace
+        run: bash scripts/ci/check-namespace.sh
+
+      - name: Check standard object references
+        run: bash scripts/ci/check-standard-objects.sh
+
+      - name: Check Core names no module class or component
+        run: python3 scripts/ci/check-core-names-no-module.py
+
+      - name: Check Person Account fields are reached only by name
+        run: python3 scripts/ci/check-person-account-fields.py
+
+      - name: Check every reference to a BarnCRM custom field or object names one the repo defines
+        run: python3 scripts/ci/check-field-references.py
+
+      - name: Check every object named in packages is on the allowlist
+        run: python3 scripts/ci/check-object-allowlist.py
+
+      - name: Check the suite stays under the 200 custom object limit
+        run: python3 scripts/ci/check-custom-object-count.py
+
+      - name: Check every tabbed custom object has a fallback page layout
+        run: python3 scripts/ci/check-fallback-layouts.py
+
+      - name: Check no packaged layout lists a standard activity action
+        run: python3 scripts/ci/check-layout-standard-actions.py
+
+      - name: Check custom metadata records against their types
+        run: python3 scripts/ci/check-custom-metadata.py
+
+      - name: Check custom labels against the platform limits
+        run: python3 scripts/ci/check-labels.py
+
+      - name: Check the custom label budget and that every label is used
+        run: python3 scripts/ci/check-label-budget.py
+
+      - name: Check a label is unprotected only when another package uses it
+        run: python3 scripts/ci/check-label-protection.py
+
+      - name: Check every tabbed object has All and My list views
+        run: python3 scripts/ci/check-list-views.py
+
+      - name: Check no Error Log call runs once per failed row of a partial save
+        run: python3 scripts/ci/check-log-in-loop.py
+
+      - name: Check the shipped permission set list matches the packages
+        run: python3 scripts/ci/check-shipped-permission-sets.py
+
+      - name: Check test users get the standard access the permission sets declare
+        run: python3 scripts/ci/check-test-standard-access.py
+
+      - name: Check each package's Apex code size against its budget
+        run: python3 scripts/ci/check-apex-budget.py
+
+      - name: Check no new Aura method is a single query or record write that LDS can do
+        run: python3 scripts/ci/check-aura-lds.py
+
+      - name: Check no LWC hands the platform a custom API name as text (namespaced installs)
+        run: python3 scripts/ci/check-lwc-namespace.py
+
+      - name: Check trigger handlers read their records only through the accessors
+        run: python3 scripts/ci/check-trigger-handler-records.py
+
+      - name: Check trigger handlers add to, never replace, their static before-to-after state
+        run: python3 scripts/ci/check-trigger-static-state.py
+
+      - name: Check the global describe is read only through NamespaceUtil
+        run: python3 scripts/ci/check-global-describe.py
+
+      - name: Check background work starts through AsyncStarter
+        run: python3 scripts/ci/check-async-starter.py
+
+      - name: Check every help text key is used and present
+        run: python3 scripts/ci/check-help-text.py
+
+      - name: Check help texts filled in by String.format have no lone apostrophe
+        run: python3 scripts/ci/check-help-text-apostrophes.py
+
+      - name: Check custom metadata records fill every required field
+        run: python3 scripts/ci/check-mdt-required-fields.py
+
+      - name: Check descriptions, field limits, layout actions and Apex type names
+        run: python3 scripts/ci/check-metadata-lengths.py
+
+      - name: Check the uninstall report counts every object a module owns
+        run: python3 scripts/ci/check-module-objects.py
+
+      - name: Check no tracked symlink leaves the repository
+        run: bash scripts/ci/check-symlinks.sh
+
+      - name: Check permission sets grant only what exists
+        run: python3 scripts/ci/check-permission-sets.py
+
+      - name: Check permission sets match their generator
+        run: python3 scripts/ci/check-generated-permission-sets.py
+
+      - name: Check every Learn more link points at a page that exists
+        run: python3 scripts/ci/check-help-links.py
+
+      - name: Check every exposed component is reachable from something
+        run: python3 scripts/ci/check-components-reachable.py
+
+      - name: Check components add no look the visual standard replaced
+        run: python3 scripts/ci/check-visual-standard.py
+
+      - name: Check every packaged record page is actually assigned
+        run: python3 scripts/ci/check-record-pages-assigned.py
+
+      - name: Check module copies of the person and organization pages keep every Core component
+        run: python3 scripts/ci/check-record-page-copies.py
+
+      - name: Check the inbound gift API OpenAPI document parses and matches the Apex
+        run: node scripts/ci/check-openapi.js
+
+      - name: Check every setting that ships switched on actually reads on
+        run: python3 scripts/ci/check-setting-defaults.py
+
+      - name: Check every Setting Definition record states its settings object
+        run: python3 scripts/ci/check-setting-object-explicit.py
+
+      - name: Check every Apex class states its sharing and every query and DML its access mode
+        run: python3 scripts/ci/check-apex-access-modes.py
+
+      - name: Check a risky @AuraEnabled method (system mode, email, callout, bulk delete, settings change) calls a permission guard
+        run: python3 scripts/ci/check-auraenabled-guards.py
+
+      - name: Check no @AuraEnabled field is also @NamespaceAccessible
+        run: python3 scripts/ci/check-aura-namespace-accessible.py
+
+      - name: Check module Apex and its tests reach only @NamespaceAccessible Apex in other packages
+        run: python3 scripts/ci/check-cross-package-visibility.py
+
+      - name: Check every class built by name across packages is @NamespaceAccessible with a constructor
+        run: python3 scripts/ci/check-dynamic-class-visibility.py
+
+      - name: Check cross-package components and labels are shared, and no LWC writes a c__ state key
+        run: python3 scripts/ci/check-namespace-readiness.py
+
+      - name: Check no global or @NamespaceAccessible Apex signature was removed or changed
+        run: python3 scripts/ci/check-api-surface.py
+
+      - name: Warn about @NamespaceAccessible Apex no other package names (warning only)
+        run: python3 scripts/ci/check-unused-namespace-accessible.py
+
+      - name: Check every Apex test runs as a user it creates, not as the deploying user
+        run: python3 scripts/ci/check-tests-run-as.py
+
+      - name: Check Apex tests build Contacts and Accounts through TestDataFactory
+        run: python3 scripts/ci/check-test-data-factory.py
+
+      - name: Check no Apex local or parameter hides a constant of its class (names ignore case)
+        run: python3 scripts/ci/check-shadowed-constants.py
+
+      - name: Check every Apex controller has a test running as a non-admin user (ratchet)
+        run: python3 scripts/ci/check-aura-non-admin-tests.py
+
+      - name: Check every Apex test class names what it tests, for the incremental org gate
+        run: python3 scripts/ci/check-test-relevance.py
+
+      - name: Check every component test asserts accessibility (baseline only shrinks)
+        run: python3 scripts/ci/check-jest-a11y.py
+
+      - name: Check every LWC call to Apex names that method's parameters
+        run: python3 scripts/ci/check-lwc-apex-params.py
+
+      - name: Check no @AuraEnabled method takes a custom Apex type (empty in a namespaced org)
+        run: python3 scripts/ci/check-aura-param-types.py
+
+      - name: Check every Apex class an LWC calls is granted in a permission set of its package
+        run: python3 scripts/ci/check-aura-class-access.py
+
+      - name: Check every component calls Apex in its own package (a version build refuses another)
+        run: python3 scripts/ci/check-aura-same-package.py
+
+      - name: Test the migration kit
+        run: python3 -m unittest discover -s scripts/migration/tests
+
+      - name: Check every switchable Core automation has a Flow template or a reason
+        run: python3 scripts/ci/check-flow-templates.py
+
+      - name: Check deploy readiness (staged Core folders, object API flags)
+        run: |
+          python3 scripts/ci/check-deploy-readiness.py
+          python3 -m unittest discover -s scripts/ci/tests
+
+      - name: Fail on em dash characters
+        run: |
+          set +e
+          git grep -n -I $'\xe2\x80\x94' -- . ':!package-lock.json'
+          status=$?
+          set -e
+          if [ "$status" -eq 0 ]; then
+            echo "Em dash characters found in tracked files. See lines above."
+            exit 1
+          elif [ "$status" -eq 1 ]; then
+            echo "No em dash characters found."
+          else
+            echo "git grep failed unexpectedly."
+            exit "$status"
+          fi
+
+      - name: Check no file names an internal document or a private org
+        run: bash scripts/ci/check-public-terms.sh
+
+      - name: Install Salesforce CLI
+        run: npm install -g @salesforce/cli
+
+      - name: Install Code Analyzer plugin
+        run: echo y | sf plugins install code-analyzer
+
+      - name: Cache apex-ls (offline Apex checker)
+        uses: actions/cache@v6
+        with:
+          path: |
+            ~/.m2/repository
+            .tools/apex-ls
+          key: apex-ls-${{ hashFiles('scripts/ci/check-apex-offline.sh') }}
+
+      - name: Offline Apex compile check
+        run: bash scripts/ci/check-apex-offline.sh
+
+      - name: Run Salesforce Code Analyzer
+        id: analyzer
+        run: |
+          sf code-analyzer run \
+            --workspace packages \
+            --rule-selector Recommended \
+            --severity-threshold 2 \
+            --output-file code-analyzer-results.html \
+            --output-file code-analyzer-results.json
+
+      # The rules an AppExchange security reviewer runs: every rule
+      # tagged AppExchange or Security, which Recommended does not fully cover. Same gate: no
+      # High or Critical finding. It runs whenever the Recommended run ran, even when it failed,
+      # so both reports are uploaded (not when an earlier step failed and the CLI is missing).
+      # The Graph Engine (sfge) needs its own engine set-up and runs in
+      # scripts/org/release-gate.sh once per version.
+      - name: Run Code Analyzer (AppExchange and Security rules)
+        if: ${{ !cancelled() && (steps.analyzer.outcome == 'success' || steps.analyzer.outcome == 'failure') }}
+        run: |
+          sf code-analyzer run \
+            --workspace packages \
+            --rule-selector "(pmd,eslint,regex,retire-js,flow,cpd):(AppExchange,Security)" \
+            --severity-threshold 2 \
+            --output-file code-analyzer-appexchange.html \
+            --output-file code-analyzer-appexchange.json
+
+      - name: Upload Code Analyzer results
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: code-analyzer-results
+          path: |
+            code-analyzer-results.html
+            code-analyzer-results.json
+            code-analyzer-appexchange.html
+            code-analyzer-appexchange.json
+          if-no-files-found: ignore
+
+  # The main ruleset requires the "Org tests (local)" status on every pull request, and
+  # scripts/org/run-org-tests.sh is what posts it. A pull request that changes nothing an org
+  # deploy would pick up (documentation, the workflow itself, a Dependabot bump of an action)
+  # has nothing an org run could catch, so this posts the status for it instead. A pull
+  # request that does change deployable source gets nothing from here, and stays blocked until
+  # someone runs the org tests on its head commit.
+  org-tests-not-needed:
+    name: Org tests not needed
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      statuses: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Post the org test status when no deployable source changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          changed=$(git diff --name-only "$BASE_SHA...$HEAD_SHA" -- \
+            packages scripts/org config sfdx-project.json)
+          if [ -n "$changed" ]; then
+            echo "Deployable source changed, so this needs a real org run:"
+            echo "$changed"
+            echo "Run scripts/org/run-org-tests.sh <alias> on the head commit."
+            exit 0
+          fi
+          gh api "repos/${GITHUB_REPOSITORY}/statuses/${HEAD_SHA}" --silent \
+            -f state=success \
+            -f context="Org tests (local)" \
+            -f description="No deployable source changed, so no org run is needed"
+          echo "No deployable source changed. Posted the org test status."
+
+  dco:
+    name: DCO sign-off check
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Check Signed-off-by trailer on PR commits
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          missing=0
+          # Merge commits carry no authored content, so nobody certifies their origin: the
+          # certification belongs on the commits a merge brings in, every one of which this
+          # loop still checks. The Developer Certificate of Origin's own tooling skips them
+          # for the same reason.
+          for sha in $(git rev-list --no-merges "$BASE_SHA..$HEAD_SHA"); do
+            if ! git show -s --format=%B "$sha" | grep -q '^Signed-off-by: '; then
+              echo "Commit $sha is missing a Signed-off-by trailer:"
+              git show -s --format='  %h %s' "$sha"
+              missing=1
+            fi
+          done
+          if [ "$missing" -eq 1 ]; then
+            echo ""
+            echo "Fix with 'git commit --amend -s' for the last commit, or 'git rebase --signoff <base>' to sign off a whole branch, then force-push."
+            exit 1
+          fi
+
+      - name: Check Signed-off-by trailer on pushed commits
+        if: github.event_name == 'push'
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+          AFTER_SHA: ${{ github.sha }}
+        run: |
+          zero_sha="0000000000000000000000000000000000000000"
+          if [ "$BEFORE_SHA" = "$zero_sha" ]; then
+            echo "New branch push detected (before sha is zero); skipping DCO range check."
+            exit 0
+          fi
+          missing=0
+          # Merge commits are exempt here for the same reason as above.
+          for sha in $(git rev-list --no-merges "$BEFORE_SHA..$AFTER_SHA"); do
+            if ! git show -s --format=%B "$sha" | grep -q '^Signed-off-by: '; then
+              echo "Commit $sha is missing a Signed-off-by trailer:"
+              git show -s --format='  %h %s' "$sha"
+              missing=1
+            fi
+          done
+          if [ "$missing" -eq 1 ]; then
+            echo ""
+            echo "Fix with 'git commit --amend -s' for the last commit, or 'git rebase --signoff <base>' to sign off a whole branch, then force-push."
+            exit 1
+          fi

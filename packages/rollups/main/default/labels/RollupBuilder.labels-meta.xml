@@ -1,0 +1,475 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>Rollups_RollupBuilder_ParentField</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Filter field on a parent record. {0} is the lookup, {1} the field.</shortDescription>
+        <value>{0} &gt; {1}</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupBuilder_SourceBy</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Step 2 option: records and the field that links them. {0} object, {1} field.</shortDescription>
+        <value>{0}, by {1}</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupBuilder_SourceByHousehold</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Step 2 option: through the person's household. {0} object, {1} field.</shortDescription>
+        <value>{0}, by {1} (their household)</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupFilter_Operator</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Filter builder label for the comparison of a condition.</shortDescription>
+        <value>Comparison</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupFilter_Logic</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Filter builder label for the logic string.</shortDescription>
+        <value>Combine conditions</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupFilter_Whose</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Filter sentence. {0} is the records, {1} the conditions.</shortDescription>
+        <value>{0} whose {1}</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupFilter_And</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Word joining two conditions in the filter sentence.</shortDescription>
+        <value>and</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupFilter_Or</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Word for either of two conditions or values in the filter sentence.</shortDescription>
+        <value>or</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupFilter_Not</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Word negating a condition in the filter sentence.</shortDescription>
+        <value>not</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupFilter_OpEquals</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Filter comparison: equals.</shortDescription>
+        <value>is</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupFilter_OpNotEquals</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Filter comparison: not equals.</shortDescription>
+        <value>is not</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupFilter_OpNotIn</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Filter comparison: not in a list.</shortDescription>
+        <value>is none of</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupBuilder_Step1</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Rollup Builder step 1 title.</shortDescription>
+        <value>Where should the number appear?</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupBuilder_Step2</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Rollup Builder step 2 title.</shortDescription>
+        <value>What should be counted?</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupBuilder_Step3</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Rollup Builder step 3 title.</shortDescription>
+        <value>How should it be calculated?</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupBuilder_Step4</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Rollup Builder step 4 title.</shortDescription>
+        <value>Which records count?</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupBuilder_Step5</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Rollup Builder step 5 title.</shortDescription>
+        <value>Check and save</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupBuilder_TargetObject</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Step 1 label: the kind of record that shows the total.</shortDescription>
+        <value>Record that shows the total</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupBuilder_TargetField</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Step 1 label: the field that shows the total.</shortDescription>
+        <value>Field that shows the total</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupBuilder_TargetSearch</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Step 1 label: a search box that finds any object to show the total on.</shortDescription>
+        <value>Find another object</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupBuilder_FilledBy</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Step 1 field option already filled by a rollup. {0} field, {1} rollup.</shortDescription>
+        <value>{0} (filled by {1})</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupBuilder_Source</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Step 2 label: the records counted and how they link.</shortDescription>
+        <value>Records to count</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupBuilder_Aggregate</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Step 3 label: the calculation.</shortDescription>
+        <value>Calculation</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupBuilder_SourceField</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Step 3 label: the field calculated.</shortDescription>
+        <value>Field to calculate</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupBuilder_OrderBy</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Step 3 label: the field that decides which record comes first.</shortDescription>
+        <value>Which record comes first, by</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupBuilder_OrderDirection</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Step 3 label: ascending or descending order.</shortDescription>
+        <value>Order</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupBuilder_RowLimit</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Step 3 label: calculate only the first N records.</shortDescription>
+        <value>Only the first N records</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupBuilder_CustomDelimiter</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Step 3 label: the characters a Custom delimiter writes.</shortDescription>
+        <value>Custom delimiter</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupBuilder_IncludeDeleted</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Step 4 label: count deleted and archived records too.</shortDescription>
+        <value>Include deleted and archived records</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupBuilder_Delimiter</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Step 3 label: what separates a text list's values.</shortDescription>
+        <value>Separate the values with</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupBuilder_Window</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Step 3 label: the time window.</shortDescription>
+        <value>Time window</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupBuilder_WindowAll</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Time window option: all time.</shortDescription>
+        <value>All time</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupBuilder_WindowThisYear</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Time window option: this fiscal year.</shortDescription>
+        <value>This fiscal year</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupBuilder_WindowLastYear</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Time window option: last fiscal year.</shortDescription>
+        <value>Last fiscal year</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupBuilder_WindowTwoYears</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Time window option: two fiscal years ago.</shortDescription>
+        <value>Two fiscal years ago</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupBuilder_WindowDate</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Step 3 label: the date that decides the fiscal year.</shortDescription>
+        <value>Date that decides the year</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupBuilder_TargetFilter</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Step 4 label: the conditions on the records that show the total.</shortDescription>
+        <value>Only for some records</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupBuilder_Description</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Step 5 label: the rollup's description.</shortDescription>
+        <value>What this number means</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupBuilder_BypassPermission</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Step 5 label: the optional bypass custom permission</shortDescription>
+        <value>Skip for people with this custom permission (optional)</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupBuilder_SaveAndCalculate</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Rollup Builder button: save and start the recalculation.</shortDescription>
+        <value>Save and Calculate Now</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupBuilder_New</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Rollup Builder button: create a rollup.</shortDescription>
+        <value>New Rollup</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupBuilder_PreviewRecord</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Step 5: record to preview the total on</shortDescription>
+        <value>See it on a record</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupBuilder_PreviewEmpty</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Preview: a value that is empty</shortDescription>
+        <value>(empty)</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupBuilder_StartNow</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Recalculate all: button that starts the run now</shortDescription>
+        <value>Start Now</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupBuilder_RunTonight</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Recalculate all: button that runs it tonight</shortDescription>
+        <value>Run Tonight</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupBuilder_FailedTitle</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Needs attention: list of records that could not be saved</shortDescription>
+        <value>Could Not Be Saved</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupBuilder_ColumnError</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Needs attention: what went wrong column</shortDescription>
+        <value>What Went Wrong</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupBuilder_ColumnTries</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Needs attention: number of tries column</shortDescription>
+        <value>Tries</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupBuilder_Retry</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Needs attention: retry the selected records</shortDescription>
+        <value>Retry</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupBuilder_RetryAll</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Needs attention: retry every failed record</shortDescription>
+        <value>Retry All</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupBuilder_Advanced</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Rollup Builder: heading of the collapsed Advanced section</shortDescription>
+        <value>Advanced</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupBuilder_Export</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Button: download the ticked rollups, or all admin-made ones, as a file</shortDescription>
+        <value>Export to a File</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupBuilder_ExportSelect</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Row checkbox: include this rollup in the export</shortDescription>
+        <value>Include in the export</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupBuilder_ImportFile</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>File input: a rollups file made by Export</shortDescription>
+        <value>Import From a File</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupBuilder_ImportApply</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Button: save the rollups the file holds</shortDescription>
+        <value>Import These Rollups</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupBuilder_ImportWillCreate</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import preview: the rollup is new here</shortDescription>
+        <value>New: will be created</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupBuilder_ImportWillUpdate</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import preview: the rollup replaces the one with the same key</shortDescription>
+        <value>Will replace the rollup here with the same Definition Key</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupBuilder_ImportRefused</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Import: the rollup is not saved; the reason follows</shortDescription>
+        <value>Not saved</value>
+    </labels>
+    <labels>
+        <fullName>Rollups_RollupBuilder_InstantSwitchName</fullName>
+        <categories>Rollups</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Automation page: generated trigger switch. {0} is the object label.</shortDescription>
+        <value>Instant rollups on {0}</value>
+    </labels>
+</CustomLabels>

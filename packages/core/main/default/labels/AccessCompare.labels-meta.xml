@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>Core_AccessCompare_ViewCompare</fullName>
+        <categories>AccessExplorer</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Access compare: view choice</shortDescription>
+        <value>Compare Two</value>
+    </labels>
+    <labels>
+        <fullName>Core_AccessCompare_ViewModifyAll</fullName>
+        <categories>AccessExplorer</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Access compare: view choice</shortDescription>
+        <value>Modify All Report</value>
+    </labels>
+    <labels>
+        <fullName>Core_AccessCompare_Compare</fullName>
+        <categories>AccessExplorer</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Access compare: what is compared</shortDescription>
+        <value>Compare</value>
+    </labels>
+    <labels>
+        <fullName>Core_AccessCompare_Sets</fullName>
+        <categories>AccessExplorer</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Access compare: permission sets choice</shortDescription>
+        <value>Permission Sets</value>
+    </labels>
+    <labels>
+        <fullName>Core_AccessCompare_First</fullName>
+        <categories>AccessExplorer</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Access compare: first side</shortDescription>
+        <value>First</value>
+    </labels>
+    <labels>
+        <fullName>Core_AccessCompare_Second</fullName>
+        <categories>AccessExplorer</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Access compare: second side</shortDescription>
+        <value>Second</value>
+    </labels>
+    <labels>
+        <fullName>Core_AccessCompare_Similarity</fullName>
+        <categories>AccessExplorer</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Access compare: similarity, {0} is the percentage</shortDescription>
+        <value>Similarity: {0}%</value>
+    </labels>
+    <labels>
+        <fullName>Core_AccessCompare_DifferencesOnly</fullName>
+        <categories>AccessExplorer</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Access compare: filter</shortDescription>
+        <value>Differences Only</value>
+    </labels>
+    <labels>
+        <fullName>Core_AccessCompare_KindsHeading</fullName>
+        <categories>AccessExplorer</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Shared: heading over a list of objects</shortDescription>
+        <value>Kinds of Record</value>
+    </labels>
+    <labels>
+        <fullName>Core_AccessCompare_FieldsFor</fullName>
+        <categories>AccessExplorer</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Access compare: field object picker</shortDescription>
+        <value>Compare Fields For</value>
+    </labels>
+    <labels>
+        <fullName>Core_AccessCompare_FieldsHeading</fullName>
+        <categories>AccessExplorer</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Access compare: field table heading</shortDescription>
+        <value>Fields</value>
+    </labels>
+    <labels>
+        <fullName>Core_AccessCompare_NoDifferences</fullName>
+        <categories>AccessExplorer</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Access compare: nothing differs</shortDescription>
+        <value>No differences.</value>
+    </labels>
+    <labels>
+        <fullName>Core_AccessCompare_None</fullName>
+        <categories>AccessExplorer</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Access compare: no access</shortDescription>
+        <value>None</value>
+    </labels>
+    <labels>
+        <fullName>Core_AccessCompare_ColDifference</fullName>
+        <categories>AccessExplorer</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Access compare: difference column</shortDescription>
+        <value>Difference</value>
+    </labels>
+    <labels>
+        <fullName>Core_AccessModifyAll_DataHeading</fullName>
+        <categories>AccessExplorer</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Modify all report: data-wide table heading</shortDescription>
+        <value>Data-Wide Access</value>
+    </labels>
+    <labels>
+        <fullName>Core_AccessModifyAll_ColViewAllData</fullName>
+        <categories>AccessExplorer</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Modify all report: column</shortDescription>
+        <value>View All Data</value>
+    </labels>
+    <labels>
+        <fullName>Core_AccessModifyAll_ColModifyAllData</fullName>
+        <categories>AccessExplorer</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Modify all report: column</shortDescription>
+        <value>Modify All Data</value>
+    </labels>
+    <labels>
+        <fullName>Core_AccessModifyAll_ColAuthorApex</fullName>
+        <categories>AccessExplorer</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Modify all report: column</shortDescription>
+        <value>Author Apex</value>
+    </labels>
+    <labels>
+        <fullName>Core_AccessModifyAll_ColInGroups</fullName>
+        <categories>AccessExplorer</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Modify all report: column</shortDescription>
+        <value>In Groups</value>
+    </labels>
+    <labels>
+        <fullName>Core_AccessModifyAll_ColScope</fullName>
+        <categories>AccessExplorer</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Modify all report: column</shortDescription>
+        <value>Scope</value>
+    </labels>
+    <labels>
+        <fullName>Core_AccessModifyAll_ScopeStandard</fullName>
+        <categories>AccessExplorer</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Modify all report: standard object</shortDescription>
+        <value>Standard</value>
+    </labels>
+</CustomLabels>

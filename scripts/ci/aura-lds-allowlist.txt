@@ -1,0 +1,26 @@
+# @AuraEnabled methods that are a single user-mode query or a single-record DML.
+# Seeded with every match when scripts/ci/check-aura-lds.py was added. Remove an entry when its
+# method is converted to Lightning Data Service or GraphQL; a stale entry fails the check.
+# New code must not be added here without a reason written beside the line.
+# Each line is marked: "keep" lines stay in Apex for the reason given; "convert" lines are
+# waiting for their module's follow-up conversion.
+
+AccessExplorerController.searchPeople  # keep: SOSL name search and the Access Explorer permission
+AccessExplorerController.searchPermissionSets  # keep: PermissionSet is not in the UI API
+CommitmentEntryController.save  # keep: server validation and the draft built from the entry
+EligibilityController.saveRules  # keep: rules validated against the program's fields
+EventProposalReview.saveCriteria  # keep: criteria JSON validated on the server
+EventVolunteersController.getVolunteers  # keep: Volunteers jobs through the extension point
+FundraisingHomeController.getHome  # keep: composes the home tiles
+LwcBuilderController.getStudio  # keep: also returns the module settings (store, no query), which LDS cannot read
+LwcBuilderController.loadComponent  # keep: also returns the Components Enabled setting (store, no query)
+ProjectBillingController.getInvoiceActions  # keep: billing setting, manage permission, payment availability
+ProjectBillingController.getProjectBilling  # keep: billing setting and manage permission
+ProjectRequestsController.getRequest  # keep: Change Requests setting read with the request
+ProjectRequestsController.getRequests  # keep: requests setting read with the list
+ProjectTimesheetController.addExpense  # keep: expenses setting
+ProjectsController.logTime  # keep: time tracking setting
+ScholarshipsController.getBoard  # keep: review board across objects, blind review
+ScholarshipsController.getReview  # keep: rubric, the reviewer's own review, blind review
+StewardshipPlanController.deleteStep  # keep: Manage BarnCRM Settings permission
+StewardshipPlanController.setActive  # keep: Manage BarnCRM Settings permission

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+  <labels>
+    <fullName>Mirror_CampaignSync_Title</fullName>
+    <categories>Mirror, Campaign Sync</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Campaign sync page: heading</shortDescription>
+    <value>Campaign Sync</value>
+  </labels>
+  <labels>
+    <fullName>Mirror_CampaignSync_SyncAll</fullName>
+    <categories>Mirror, Campaign Sync</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Campaign sync page: sync all button</shortDescription>
+    <value>Sync All Appeals</value>
+  </labels>
+</CustomLabels>

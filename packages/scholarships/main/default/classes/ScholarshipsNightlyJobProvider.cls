@@ -1,0 +1,15 @@
+/**
+ * The class Core finds by name (registered in its catalog row) to add the Scholarships
+ * reminders and cycle dates to the one nightly run.
+ */
+@NamespaceAccessible
+public with sharing class ScholarshipsNightlyJobProvider implements NightlyStepProvider {
+	@NamespaceAccessible
+	public ScholarshipsNightlyJobProvider() {
+		// Built by name from Core (NightlyJobs), so it needs a public constructor.
+	}
+
+	public List<NightlyStep> nightlySteps() {
+		return new List<NightlyStep>{ ScholarshipReminders.step() };
+	}
+}

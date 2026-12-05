@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>Giving_Erase_HouseholdCreditsLabel</fullName>
+        <categories>Erase</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Erase a person: the automatic household soft credits deleted</shortDescription>
+        <value>Automatic household soft credits</value>
+    </labels>
+</CustomLabels>

@@ -1,0 +1,50 @@
+/**
+ * The daily Error Log run: a step of the nightly run at 07:00, switched on and off from the Error Log page of the BarnCRM Settings
+ * console. It sends the digest when one is due, so changing the frequency from daily to weekly
+ * never needs the schedule changed. Entries past their retention are deleted by the
+ * nightly Record Cleanup step (`RecordRetentionBatch`).
+ */
+@NamespaceAccessible
+public with sharing class ErrorDigestScheduler implements Schedulable {
+	/** The name the job was scheduled under, now the step's key. */
+	public static final String JOB_NAME = 'BarnCRM Error Digest';
+
+	public void execute(SchedulableContext context) {
+		try {
+			ErrorDigestService.runScheduled();
+		} catch (Exception failed) {
+			ErrorLogger.log(failed, 'Error digest');
+		}
+	}
+
+	/** Switches the daily run on, scheduling the nightly run when it is not. */
+	@NamespaceAccessible
+	public static Id start() {
+		return NightlyJobs.turnOn(JOB_NAME);
+	}
+
+	/** Switches the daily run off. Nothing already sent is affected. */
+	public static void stop() {
+		NightlyJobs.turnOff(JOB_NAME);
+	}
+
+	/** True when the daily run is switched on and the nightly run is scheduled. */
+	public static Boolean isScheduled() {
+		return NightlyJobs.isStepScheduled(JOB_NAME, true);
+	}
+
+	/**
+	 * The daily run as a step of the nightly run: seven in the morning, after the night's other
+	 * steps, so a failure in any of them is in the digest read with the morning coffee.
+	 */
+	public static NightlyStep step() {
+		return new NightlyStep(JOB_NAME, System.Label.Core_HealthCheck_JobErrorDigest, 7, 0, new ErrorDigestScheduler())
+			.withSwitch(true);
+	}
+
+	/** When the digest step runs next, or null when it is not scheduled. */
+	@NamespaceAccessible
+	public static Datetime nextRunAt() {
+		return isScheduled() ? NightlyJobs.nextRunAt(step()) : null;
+	}
+}

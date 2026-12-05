@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>Core_Find_Summarize</fullName>
+        <categories>Find</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Button and heading: summarize the query's records.</shortDescription>
+        <value>Summarize</value>
+    </labels>
+    <labels>
+        <fullName>Core_Find_SummaryFunction</fullName>
+        <categories>Find</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Label: what the summary works out.</shortDescription>
+        <value>Summary</value>
+    </labels>
+    <labels>
+        <fullName>Core_Find_Count</fullName>
+        <categories>Find</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Summary choice: count the records.</shortDescription>
+        <value>Count of records</value>
+    </labels>
+    <labels>
+        <fullName>Core_Find_Sum</fullName>
+        <categories>Find</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Summary choice: total of a number field.</shortDescription>
+        <value>Total of</value>
+    </labels>
+    <labels>
+        <fullName>Core_Find_Min</fullName>
+        <categories>Find</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Summary choice: lowest value of a field.</shortDescription>
+        <value>Lowest</value>
+    </labels>
+    <labels>
+        <fullName>Core_Find_Max</fullName>
+        <categories>Find</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Summary choice: highest value of a field.</shortDescription>
+        <value>Highest</value>
+    </labels>
+    <labels>
+        <fullName>Core_Find_SummaryField</fullName>
+        <categories>Find</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Label: the field a total, lowest or highest measures.</shortDescription>
+        <value>Field to measure</value>
+    </labels>
+    <labels>
+        <fullName>Core_Find_GroupBy</fullName>
+        <categories>Find</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Label: the field a summary is grouped by.</shortDescription>
+        <value>Group by</value>
+    </labels>
+    <labels>
+        <fullName>Core_Find_NoGroup</fullName>
+        <categories>Find</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Group by choice: one line for every record.</shortDescription>
+        <value>No grouping (one line)</value>
+    </labels>
+    <labels>
+        <fullName>Core_Find_Group</fullName>
+        <categories>Find</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Summary table column: the group.</shortDescription>
+        <value>Group</value>
+    </labels>
+    <labels>
+        <fullName>Core_Find_Result</fullName>
+        <categories>Find</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Summary table column: the count or total.</shortDescription>
+        <value>Result</value>
+    </labels>
+    <labels>
+        <fullName>Core_Find_Blank</fullName>
+        <categories>Find</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Summary group for records with the field empty.</shortDescription>
+        <value>(blank)</value>
+    </labels>
+    <labels>
+        <fullName>Core_Find_TypeQuery</fullName>
+        <categories>Find</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Button and heading: type a query as text.</shortDescription>
+        <value>Type a Query</value>
+    </labels>
+    <labels>
+        <fullName>Core_Find_QueryText</fullName>
+        <categories>Find</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Label: the typed query text box.</shortDescription>
+        <value>Query (SOQL)</value>
+    </labels>
+    <labels>
+        <fullName>Core_Find_UseQuery</fullName>
+        <categories>Find</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Button: read the typed query into the builder.</shortDescription>
+        <value>Use This Query</value>
+    </labels>
+    <labels>
+        <fullName>Core_Find_Radius</fullName>
+        <categories>Find</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Heading: distance from a place condition.</shortDescription>
+        <value>Distance From a Place</value>
+    </labels>
+    <labels>
+        <fullName>Core_Find_RadiusAddress</fullName>
+        <categories>Find</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Field label: which address or location field the distance is measured on.</shortDescription>
+        <value>Address to Measure</value>
+    </labels>
+    <labels>
+        <fullName>Core_Find_RadiusMilesLabel</fullName>
+        <categories>Find</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Field label: the distance in miles.</shortDescription>
+        <value>Within (Miles)</value>
+    </labels>
+    <labels>
+        <fullName>Core_Find_RadiusPlace</fullName>
+        <categories>Find</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Field label: the postal code or record Id the distance is measured from.</shortDescription>
+        <value>Postal Code or Record Id</value>
+    </labels>
+    <labels>
+        <fullName>Core_Find_RadiusUse</fullName>
+        <categories>Find</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Button: look up the place the distance is measured from.</shortDescription>
+        <value>Use This Place</value>
+    </labels>
+    <labels>
+        <fullName>Core_Find_RelatedRecords</fullName>
+        <categories>Find</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Heading: related records conditions.</shortDescription>
+        <value>Related Records</value>
+    </labels>
+    <labels>
+        <fullName>Core_Find_AddRelated</fullName>
+        <categories>Find</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Button: add a related records condition.</shortDescription>
+        <value>Add Related Records</value>
+    </labels>
+    <labels>
+        <fullName>Core_Find_Has</fullName>
+        <categories>Find</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Choice: keep records that have matching related records.</shortDescription>
+        <value>Has related records</value>
+    </labels>
+    <labels>
+        <fullName>Core_Find_HasNo</fullName>
+        <categories>Find</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Choice: keep records with no matching related records.</shortDescription>
+        <value>Has no related records</value>
+    </labels>
+    <labels>
+        <fullName>Core_Find_Which</fullName>
+        <categories>Find</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Label: has or has no related records.</shortDescription>
+        <value>Which records</value>
+    </labels>
+    <labels>
+        <fullName>Core_Find_RelatedKind</fullName>
+        <categories>Find</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Label: the kind of related record.</shortDescription>
+        <value>Kind of related record</value>
+    </labels>
+    <labels>
+        <fullName>Core_Find_ChooseRelated</fullName>
+        <categories>Find</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Placeholder: choose a kind of related record.</shortDescription>
+        <value>Choose a kind of related record</value>
+    </labels>
+    <labels>
+        <fullName>Core_Find_RelatedColumns</fullName>
+        <categories>Find</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Heading: related record columns.</shortDescription>
+        <value>Related Record Columns</value>
+    </labels>
+    <labels>
+        <fullName>Core_Find_AddRelatedColumn</fullName>
+        <categories>Find</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Button: add a related record column.</shortDescription>
+        <value>Add a Related Record Column</value>
+    </labels>
+    <labels>
+        <fullName>Core_Find_RelatedFields</fullName>
+        <categories>Find</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Label: the related record fields a column shows.</shortDescription>
+        <value>Fields to show (up to 5)</value>
+    </labels>
+    <labels>
+        <fullName>Core_Find_RelatedRows</fullName>
+        <categories>Find</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Label: how many related records a column shows.</shortDescription>
+        <value>Records per row (newest first)</value>
+    </labels>
+    <labels>
+        <fullName>Core_Find_Remove</fullName>
+        <categories>Find</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Button: remove a related records condition or column.</shortDescription>
+        <value>Remove</value>
+    </labels>
+    <labels>
+        <fullName>Core_Find_ExportExcel</fullName>
+        <categories>Find</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Button: download the results as an Excel workbook.</shortDescription>
+        <value>Export to Excel</value>
+    </labels>
+</CustomLabels>

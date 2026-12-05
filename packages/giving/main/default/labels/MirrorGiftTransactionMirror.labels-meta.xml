@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+  <labels>
+    <fullName>Mirror_GiftTransactionMirror_DiffNoGiftTransaction</fullName>
+    <categories>Mirror</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Gift Transaction mirror: difference, not copied</shortDescription>
+    <value>No Gift Transaction</value>
+  </labels>
+  <labels>
+    <fullName>Mirror_GiftTransactionMirror_DiffMissing</fullName>
+    <categories>Mirror</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Gift Transaction mirror: difference, link gone</shortDescription>
+    <value>Gift Transaction deleted or not visible to you</value>
+  </labels>
+  <labels>
+    <fullName>Mirror_GiftTransactionMirror_DiffStatus</fullName>
+    <categories>Mirror</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Gift Transaction mirror: difference, status</shortDescription>
+    <value>Gift Transaction does not have the paid status</value>
+  </labels>
+  <labels>
+    <fullName>Mirror_GiftTransactionMirror_DiffNoGift</fullName>
+    <categories>Mirror</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Gift Transaction mirror: difference, no gift</shortDescription>
+    <value>Paid Gift Transaction with no received gift visible to you</value>
+  </labels>
+  <labels>
+    <fullName>Mirror_HealthCheck_GiftTransactionMirrorNotRunTitle</fullName>
+    <categories>Mirror</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Health Check: Gift Transaction mirror stale, title</shortDescription>
+    <value>The Gift Transaction Mirror Has Not Run</value>
+  </labels>
+  <labels>
+    <fullName>Mirror_GiftTransactionMirror_Title</fullName>
+    <categories>Mirror</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Gift Transaction mirror page: title</shortDescription>
+    <value>Gift Transaction Mirror</value>
+  </labels>
+  <labels>
+    <fullName>Mirror_GiftTransactionMirror_ColumnGiftTransaction</fullName>
+    <categories>Mirror</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Gift Transaction mirror page: column</shortDescription>
+    <value>Gift Transaction</value>
+  </labels>
+  <labels>
+    <fullName>Mirror_GiftTransactionMirror_ColumnGiftTransactionAmount</fullName>
+    <categories>Mirror</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Gift Transaction mirror page: column</shortDescription>
+    <value>Original Amount</value>
+  </labels>
+  <labels>
+    <fullName>Mirror_GiftTransactionMirror_ColumnTransactionDate</fullName>
+    <categories>Mirror</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Gift Transaction mirror page: column</shortDescription>
+    <value>Transaction Date</value>
+  </labels>
+</CustomLabels>

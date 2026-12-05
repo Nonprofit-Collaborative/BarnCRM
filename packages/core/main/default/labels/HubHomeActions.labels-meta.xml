@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>Core_HubHomeActions_NewHousehold</fullName>
+        <categories>Hub Home</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Hub home: button that creates a household and opens it</shortDescription>
+        <value>New Household</value>
+    </labels>
+    <labels>
+        <fullName>Core_HubHomeActions_NewPerson</fullName>
+        <categories>Hub Home</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Hub home: button that opens the new contact form</shortDescription>
+        <value>New Person</value>
+    </labels>
+</CustomLabels>

@@ -1,0 +1,256 @@
+import { LightningElement } from 'lwc';
+import LOCALE from '@salesforce/i18n/locale';
+import TIME_ZONE from '@salesforce/i18n/timeZone';
+import getSummary from '@salesforce/apex/SetupChangeController.getSummary';
+import getChanges from '@salesforce/apex/SetupChangeController.getChanges';
+import copyNow from '@salesforce/apex/SetupChangeController.copyNow';
+import { messageFrom, zonedDateTime, downloadCsv } from 'c/findCsv';
+import {
+  tableColumns,
+  csvColumns,
+  csvRows,
+  keptText,
+  copyText,
+  sectionOptions,
+  filterArgs,
+  datesReversed,
+  fill,
+  countText
+} from './setupChangeModel';
+
+import TITLE from '@salesforce/label/c.Core_SetupChanges_Title';
+import COPY_NOW from '@salesforce/label/c.Core_SetupChanges_CopyNow';
+import REFRESH from '@salesforce/label/c.Core_OrgOptimizer_Refresh';
+import FROM_DATE from '@salesforce/label/c.Core_SetupChanges_From';
+import TO_DATE from '@salesforce/label/c.Core_SetupChanges_To';
+import SECTION from '@salesforce/label/c.Core_SetupChanges_ColSection';
+import ALL_SECTIONS from '@salesforce/label/c.Core_SetupChanges_AllSections';
+import SEARCH from '@salesforce/label/c.Core_SetupChanges_Search';
+import RUN_SEARCH from '@salesforce/label/c.Core_SetupChanges_Search';
+import DOWNLOAD from '@salesforce/label/c.Core_AccessExplorer_Download';
+import CHANGED_AT from '@salesforce/label/c.Core_SetupChanges_ColChangedAt';
+import CHANGED_BY from '@salesforce/label/c.Core_SetupChanges_ColChangedBy';
+import LOGGED_IN_AS from '@salesforce/label/c.Core_SetupChanges_ColLoggedInAs';
+import SECTION_COL from '@salesforce/label/c.Core_SetupChanges_ColSection';
+import ACTION_COL from '@salesforce/label/c.Core_SuperTransform_Action';
+import WHAT_CHANGED from '@salesforce/label/c.Core_SetupChanges_ColWhatChanged';
+import { helpText, isHelpLoaded, loadHelp } from 'c/barnHelpText';
+
+const FILE_BASE = 'Setup_Changes';
+const COLUMN_LABELS = {
+  changedAt: CHANGED_AT,
+  changedBy: CHANGED_BY,
+  loggedInAs: LOGGED_IN_AS,
+  section: SECTION_COL,
+  action: ACTION_COL,
+  whatChanged: WHAT_CHANGED
+};
+
+/**
+ * The Setup Changes section of Org Optimizer (admin guide setup-changes.md): the kept copy
+ * of the Setup Audit Trail with filters, a CSV download and Copy New Changes Now. Read only
+ * toward Setup; the controller checks Manage BarnCRM Settings on every call.
+ */
+export default class SetupChangeLog extends LightningElement {
+  helpReady = isHelpLoaded('Core');
+
+  labels = {
+    title: TITLE,
+    get intro() {
+      return helpText('Core', 'Core_SetupChanges_Intro');
+    },
+    copyNow: COPY_NOW,
+    refresh: REFRESH,
+    fromDate: FROM_DATE,
+    toDate: TO_DATE,
+    section: SECTION,
+    search: SEARCH,
+    get searchHelp() {
+      return helpText('Core', 'Core_SetupChanges_SearchHelp');
+    },
+    runSearch: RUN_SEARCH,
+    download: DOWNLOAD,
+    get empty() {
+      return helpText('Core', 'Core_SetupChanges_Empty');
+    }
+  };
+
+  columns = tableColumns(COLUMN_LABELS);
+  summary;
+  rows = [];
+  more = false;
+  scanStopped = false;
+  scanCap = 0;
+  filters = { fromDate: '', toDate: '', section: '', search: '' };
+  loading = false;
+  copying = false;
+  downloading = false;
+  searched = false;
+  errorMessage;
+  noticeMessage;
+
+  connectedCallback() {
+    if (!this.helpReady) {
+      loadHelp('Core').then(() => {
+        this.helpReady = true;
+      });
+    }
+    this.load();
+  }
+
+  get keptLine() {
+    return this.summary
+      ? keptText(
+          this.summary,
+          {
+            kept: helpText('Core', 'Core_SetupChanges_Kept'),
+            nothingKept: helpText('Core', 'Core_SetupChanges_NothingKept')
+          },
+          LOCALE,
+          TIME_ZONE
+        )
+      : '';
+  }
+
+  get copyLine() {
+    return copyText(this.summary, {
+      copyRunning: helpText('Core', 'Core_SetupChanges_CopyRunning'),
+      scheduled: helpText('Core', 'Core_SetupChanges_Scheduled'),
+      notScheduled: helpText('Core', 'Core_SetupChanges_NotScheduled')
+    });
+  }
+
+  get sectionChoices() {
+    return sectionOptions(this.summary && this.summary.sections, ALL_SECTIONS);
+  }
+
+  get hasRows() {
+    return this.rows.length > 0;
+  }
+
+  get showEmpty() {
+    return this.searched && !this.loading && !this.hasRows && !this.errorMessage;
+  }
+
+  get moreText() {
+    if (!this.more || !this.summary) {
+      return '';
+    }
+    return fill(
+      helpText('Core', 'Core_SetupChanges_More'),
+      countText(this.summary.pageRows, LOCALE),
+      countText(this.summary.exportRows, LOCALE)
+    );
+  }
+
+  get scanStoppedText() {
+    return this.scanStopped
+      ? fill(helpText('Core', 'Core_SetupChanges_ScanStopped'), countText(this.scanCap, LOCALE))
+      : '';
+  }
+
+  get busy() {
+    return this.loading || this.copying || this.downloading;
+  }
+
+  get downloadDisabled() {
+    return this.busy || !this.hasRows;
+  }
+
+  async load() {
+    this.loading = true;
+    this.errorMessage = undefined;
+    try {
+      this.summary = await getSummary();
+      await this.search();
+    } catch (error) {
+      this.errorMessage = messageFrom(error);
+    } finally {
+      this.loading = false;
+    }
+  }
+
+  async search() {
+    if (datesReversed(this.filters)) {
+      this.errorMessage = helpText('Core', 'Core_SetupChanges_DatesReversed');
+      this.rows = [];
+      return;
+    }
+    const pageRows = (this.summary && this.summary.pageRows) || 200;
+    const result = await getChanges(filterArgs(this.filters, pageRows));
+    this.rows = (result && result.rows) || [];
+    this.more = Boolean(result && result.more);
+    this.scanStopped = Boolean(result && result.scanStopped);
+    this.scanCap = (result && result.scanCap) || 0;
+    this.searched = true;
+  }
+
+  handleFilter(event) {
+    const name = event.target.dataset.filter;
+    this.filters = { ...this.filters, [name]: event.detail.value };
+  }
+
+  handleSearchKey(event) {
+    if (event.key === 'Enter') {
+      this.handleSearch();
+    }
+  }
+
+  async handleSearch() {
+    this.loading = true;
+    this.errorMessage = undefined;
+    this.noticeMessage = undefined;
+    try {
+      await this.search();
+    } catch (error) {
+      this.errorMessage = messageFrom(error);
+    } finally {
+      this.loading = false;
+    }
+  }
+
+  handleRefresh() {
+    this.noticeMessage = undefined;
+    this.load();
+  }
+
+  async handleCopyNow() {
+    this.copying = true;
+    this.errorMessage = undefined;
+    try {
+      const result = await copyNow();
+      this.noticeMessage =
+        result && result.started
+          ? helpText('Core', 'Core_SetupChanges_CopyStarted')
+          : helpText('Core', 'Core_SetupChanges_CopyRunning');
+      this.summary = await getSummary();
+    } catch (error) {
+      this.errorMessage = messageFrom(error);
+    } finally {
+      this.copying = false;
+    }
+  }
+
+  async handleDownload() {
+    if (datesReversed(this.filters)) {
+      this.errorMessage = helpText('Core', 'Core_SetupChanges_DatesReversed');
+      return;
+    }
+    this.downloading = true;
+    this.errorMessage = undefined;
+    try {
+      const exportRows = (this.summary && this.summary.exportRows) || 5000;
+      const result = await getChanges(filterArgs(this.filters, exportRows));
+      const rows = csvRows(result && result.rows, (value) => zonedDateTime(value, TIME_ZONE));
+      downloadCsv(FILE_BASE, csvColumns(COLUMN_LABELS), rows);
+      this.noticeMessage = fill(
+        helpText('Core', 'Core_SetupChanges_Downloaded'),
+        countText(rows.length, LOCALE)
+      );
+    } catch (error) {
+      this.errorMessage = messageFrom(error);
+    } finally {
+      this.downloading = false;
+    }
+  }
+}

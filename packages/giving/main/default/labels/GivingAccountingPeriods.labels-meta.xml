@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>Giving_Periods_Title</fullName>
+        <categories>Giving</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Accounting periods page title</shortDescription>
+        <value>Accounting Periods</value>
+    </labels>
+    <labels>
+        <fullName>Giving_Periods_ClosedThroughHeading</fullName>
+        <categories>Giving</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Books closed through heading</shortDescription>
+        <value>Books Closed Through</value>
+    </labels>
+    <labels>
+        <fullName>Giving_Periods_NoDate</fullName>
+        <categories>Giving</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Reopened period log entry: no close date</shortDescription>
+        <value>no date</value>
+    </labels>
+</CustomLabels>

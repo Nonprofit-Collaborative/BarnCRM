@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Target_Filter_JSON__c</fullName>
+    <description>Which target records this rollup maintains, in the same format. Empty means all of them.</description>
+    <externalId>false</externalId>
+    <inlineHelpText>Which target records this rollup writes to, as JSON, left empty to write to all of them. Change it in the Rollup Builder, step 4, under Only for some records.</inlineHelpText>
+    <label>Target Filter</label>
+    <length>32768</length>
+    <required>false</required>
+    <trackHistory>true</trackHistory>
+    <type>LongTextArea</type>
+    <visibleLines>6</visibleLines>
+</CustomField>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+  <apiVersion>67.0</apiVersion>
+  <isExposed>true</isExposed>
+  <masterLabel>Health Check</masterLabel>
+  <description>What BarnCRM found in this org, and what to do about it.</description>
+  <targets>
+    <target>lightning__AppPage</target>
+    <target>lightning__HomePage</target>
+  </targets>
+  <targetConfigs>
+    <targetConfig targets="lightning__AppPage,lightning__HomePage">
+      <property name="lastResultFirst" type="Boolean" default="false" label="Show the last result first" description="Show when Health Check last ran and what it found, with Run now, instead of running every check each time the page opens." />
+    </targetConfig>
+  </targetConfigs>
+</LightningComponentBundle>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+  <fullName>Status__c</fullName>
+  <externalId>false</externalId>
+  <inlineHelpText>
+    Where the gift stands. Giving totals count Received, and count Refunded and Written off
+    so that a reversed gift and the negative gift reversing it cancel. Pending is never
+    counted, and neither is Cancelled: a Pending gift that will never be paid.
+  </inlineHelpText>
+  <label>Status</label>
+  <required>true</required>
+  <trackTrending>false</trackTrending>
+  <type>Picklist</type>
+  <valueSet>
+    <restricted>true</restricted>
+    <valueSetDefinition>
+      <sorted>false</sorted>
+      <value>
+        <fullName>Received</fullName>
+        <default>true</default>
+        <label>Received</label>
+      </value>
+      <value>
+        <fullName>Pending</fullName>
+        <default>false</default>
+        <label>Pending</label>
+      </value>
+      <value>
+        <fullName>Refunded</fullName>
+        <default>false</default>
+        <label>Refunded</label>
+      </value>
+      <value>
+        <fullName>Written off</fullName>
+        <default>false</default>
+        <label>Written off</label>
+      </value>
+      <value>
+        <fullName>Cancelled</fullName>
+        <default>false</default>
+        <label>Cancelled</label>
+      </value>
+    </valueSetDefinition>
+  </valueSet>
+</CustomField>
