@@ -133,12 +133,12 @@ For every script on this page:
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | In **BarnCRM Settings**, **Fundraising**, turn on **Send thank-yous** and select **Save**. On the **Thank-Yous** row select **Open Thank-Yous**. | The **Thank-Yous** page opens with **Waiting to Go**, then **Recent Runs**, then **Rules (Admin)**, which is open for an admin. |
+| 1 | In **BarnCRM Settings**, **Fundraising**, turn on **Send thank-yous** and select **Save**. On the **Thank-Yous and Reminders** row select **Open Thank-Yous and Reminders**. | The **Thank-Yous and Reminders** page opens with **Waiting to Go**, then **Recent Runs**, then **Rules (Admin)**, which is open for an admin, then the **Pledge Reminders** section with no card or icon of its own. |
 | 2 | Select **New Rule**. **Rule Name**: `Test email`, **Order** 10, **Active** on, **Channel** Email, **Email Template** **BarnCRM: thank you for your gift**, **Minimum Amount** 7777, **Maximum Amount** 7777. Select **Save**. | Toast "The rule has been saved." The rule is listed with **Matches** "7777 and up, up to 7777". |
 | 3 | Select **New Rule**, **Channel** Email, leave **Email Template** at **Choose a template**, select **Save**. | Refused: "An email rule needs an email template. Choose one from the list." Select **Cancel**. |
 | 4 | Open **Susan Ortiz**. Set **Work Email** to `susan.work@example.org`, **Preferred Email** to **Work**, select **Save**. | The ordinary **Email** now reads `susan.work@example.org` ([Email addresses](../admin-guide/emails.md)). |
 | 5 | As staff, enter a gift from **Susan Ortiz** for 7777. Open the gift. | **Thank-You Status** is **To acknowledge**. |
-| 6 | Open the **Thank-Yous** tab in the BarnCRM Fundraising app. | **Emails Ready to Send** is at least 1. |
+| 6 | Open the **Thank-Yous and Reminders** tab in the BarnCRM Fundraising app. | **Emails Ready to Send** is at least 1. |
 | 7 | Select **Send Emails Now**. | "The email send has started. The run below shows how it goes." After a refresh, a run under **Recent Runs** with **Sent** 1 and **Did Not Go** 0. |
 | 8 | Open the gift again, then the newest row in its **Thank-Yous** list. | The gift's **Thank-You Status** is **Acknowledged** with today's **Thank-You Date**. The thank-you has **Status** Sent, **Recipient Email** `susan.work@example.org`. |
 
@@ -151,18 +151,18 @@ For every script on this page:
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | On the Thank-Yous page select **New Rule**: `Test letter`, **Order** 5, **Channel** Letter, **Minimum Amount** 8888, **Maximum Amount** 8888. **Save**. | The rule is listed first (lowest order). |
-| 2 | As staff, enter a gift from **Rosa Hall** for 8888. Open the Thank-Yous page. | **Letters Ready to Merge** is at least 1. **Rules (Admin)** is closed; opened, it shows no **New Rule**, **Edit**, **Move Up** or **Move Down** buttons and no drag handles for staff. |
+| 1 | On the Thank-Yous and Reminders page select **New Rule**: `Test letter`, **Order** 5, **Channel** Letter, **Minimum Amount** 8888, **Maximum Amount** 8888. **Save**. | The rule is listed first (lowest order). |
+| 2 | As staff, enter a gift from **Rosa Hall** for 8888. Open the Thank-Yous and Reminders page. | **Letters Ready to Merge** is at least 1. **Rules (Admin)** is closed; opened, it shows no **New Rule**, **Edit**, **Move Up** or **Move Down** buttons and no drag handles for staff. |
 | 3 | Select **Download Letters to Merge**. | "The letter file is ready on the run below. Merge it, print it, and then choose Mark as Sent." The run shows **Download File** and **Mark as Sent**. |
 | 4 | Select **Download File**. | A CSV with a row for the 8888 gift: donor name, greeting, address, amount, gift date, appeal, fund. |
 | 5 | Select **Mark as Sent**. | "Those letters are recorded as sent." The 8888 gift's **Thank-You Status** is **Acknowledged**. |
 | 6 | Select **Download Letters to Merge** again (or note it is disabled). | The 8888 gift is not in a new file: a thanked gift never returns to the queue by itself. |
-| 7 | As read-only, open the Thank-Yous page. | The queue counts show. **Send Emails Now**, **Download Letters to Merge** and **Send Emails Nightly** are disabled; no **New Rule** or **Edit**. |
+| 7 | As read-only, open the Thank-Yous and Reminders page. | The queue counts show. **Send Emails Now**, **Download Letters to Merge** and **Send Emails Nightly** are disabled; no **New Rule** or **Edit**. |
 | 8 | As staff, set Rosa Hall's mailing street to `=1+1`, enter another 8888 gift from her, select **Download Letters to Merge** and open the file in a spreadsheet. | The street cell reads `'=1+1` as text, not `2`. On the run, **Files** shows the CSV; in Setup, the file's sharing lists the run with **Internal users** where the org has a site or portal (otherwise **All users**). |
 
 | 9 | As admin, in **Rules (Admin)** select **Move Down** on `Test letter`. | It is listed second, and "Test letter is now rule 2 of 2." is shown. |
 | 10 | Drag `Test letter` by its handle back above `Test email`. Then focus `Test email`, press Space, Down arrow and Enter. | Each move saves and is announced; the order numbers read 10, 20 in the new order. |
-| 11 | Edit `Test email`, choose a template, then delete that template in Setup (or use a scratch one). Enter a 7777 gift and select **Send Emails Now**. | The failed thank-you's **Failure Reason** names the template and rule `Test email`, and says to edit the rule on the Thank-Yous page. |
+| 11 | Edit `Test email`, choose a template, then delete that template in Setup (or use a scratch one). Enter a 7777 gift and select **Send Emails Now**. | The failed thank-you's **Failure Reason** names the template and rule `Test email`, and says to edit the rule on the Thank-Yous and Reminders page. |
 
 **Cleanup:** As admin, **Edit** `Test letter` and clear **Active**. Put `Test email` back on **BarnCRM: thank you for your gift**. Put Rosa Hall's street back and mark the second letter sent.
 
@@ -233,7 +233,7 @@ For every script on this page:
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open the **Thank-Yous** tab and the list view menu. | **All Thank-Yous**, **Queued Thank-Yous** and **Failed Thank-Yous** are listed. |
+| 1 | From the App Launcher open the **Messages** tab and the list view menu. | **All Messages**, **All Thank-Yous**, **My Thank-Yous**, **Queued Thank-Yous**, **Failed Thank-Yous**, **All Pledge Reminders** and **My Pledge Reminders** are listed. Open a thank-you: its **Kind** is **Thank-You**. |
 | 2 | Open **Thank-You Rules** and the **Run Log** tab and open each list view menu. | **All Thank-You Rules**, **Active Thank-You Rules**, **Inactive Thank-You Rules**; on the Run Log, **Receipt Runs** and **Thank-You Runs** among the views. |
 | 3 | Untick **Active** on a rule and refresh **Active Thank-You Rules**. | The rule has left **Active Thank-You Rules** and shows in **Inactive Thank-You Rules**. Tick it again. |
 | 4 | Open **Stewardship Plan Templates**. | **All Plan Templates**, **Active Plan Templates**, **Inactive Plan Templates** and **Automatic Plan Templates** are listed. |
@@ -248,13 +248,13 @@ For every script on this page:
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | On the Thank-Yous page, **Edit** `Test email` and tick **Active**. Select **Save**. | The rule is listed as active (Email, 7777 to 7777). |
+| 1 | On the Thank-Yous and Reminders page, **Edit** `Test email` and tick **Active**. Select **Save**. | The rule is listed as active (Email, 7777 to 7777). |
 | 2 | Open **Rosa Hall**, tick **Email Opt Out**, select **Save**. | Saved. |
-| 3 | As staff, enter a gift from **Rosa Hall** for 7777. Open the Thank-Yous page. | **Opted Out of Email, Sent by Letter** is at least 1, and **Letters Ready to merge** counts it too. **Emails ready to send** does not. |
+| 3 | As staff, enter a gift from **Rosa Hall** for 7777. Open the Thank-Yous and Reminders page. | **Opted Out of Email, Sent by Letter** is at least 1, and **Letters Ready to merge** counts it too. **Emails ready to send** does not. |
 | 4 | If **Send Emails Now** is enabled, select it and refresh after the run finishes (it is greyed out when Rosa's gift is the only email gift waiting). | Any new run shows **Did Not Go** 0. The 7777 gift has no row in its **Thank-Yous** list and its **Thank-You Status** is still **To acknowledge**. Rosa receives no email. |
 | 5 | Select **Download Letters to Merge**, then **Download File**. | The CSV has a row for Rosa's 7777 gift, with **Rule** `Test email`. |
 | 6 | Select **Mark as Sent** on that run. | The 7777 gift's **Thank-You Status** is **Acknowledged**; its thank-you row has **Channel** Letter. |
-| 7 | Open an organization with a primary contact, tick **Email Opt Out** on that contact, and enter a 7777 gift from the organization. Open the Thank-Yous page. | The gift is counted under **Opted Out of Email, Sent by Letter**: an organization's thank-you follows its primary contact's opt-out. |
+| 7 | Open an organization with a primary contact, tick **Email Opt Out** on that contact, and enter a 7777 gift from the organization. Open the Thank-Yous and Reminders page. | The gift is counted under **Opted Out of Email, Sent by Letter**: an organization's thank-you follows its primary contact's opt-out. |
 
 **Cleanup:** As admin, **Edit** `Test email` and clear **Active**. Clear **Email Opt Out** on Rosa Hall and the primary contact, and mark the step 7 gift **Do not acknowledge**.
 
@@ -268,7 +268,7 @@ For every script on this page:
 | 1 | Open the Pending gift. | **Cancel Pending Gift** is at the top of the page. |
 | 2 | Click **Cancel Pending Gift** and confirm. | A success toast. **Status** is **Cancelled**; the button is gone. |
 | 3 | Open the Received, acknowledged gift. | **Thank Again** shows; **Do Not Thank** and **Cancel Pending Gift** do not. |
-| 4 | Click **Thank Again** and confirm. | **Thank-You Status** is **To acknowledge**; the gift is counted on the Thank-Yous page. **Do Not Thank** now shows instead of **Thank Again**. |
+| 4 | Click **Thank Again** and confirm. | **Thank-You Status** is **To acknowledge**; the gift is counted on the Thank-Yous and Reminders page. **Do Not Thank** now shows instead of **Thank Again**. |
 | 5 | Click **Do Not Thank** and confirm. | **Thank-You Status** is **Do not acknowledge**; the gift leaves the Thank-Yous count. |
 | 6 | Open the Running plan and click **Mark Plan Complete**, then confirm. | **Status** is **Complete** and **Completed Date** is today. Its open tasks are untouched. |
 | 7 | Click **Mark Plan Complete** again. | The window says the plan is not running and offers only **Close**. |
@@ -283,10 +283,10 @@ For every script on this page:
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | As admin A, start a year-end statement run on the receipt settings page, then open the **Run Log** tab in **BarnCRM Fundraising** and the **Receipt Runs** list view. | The tab sits after **Thank-Yous**; the run is listed with an `RL-` number, Kind **Receipt Run**, its status, counts and dates. Its record shows Receipt Type, Statement Year, Started, Finished, Processed, Produced, Errors and the **Receipts** related list. No merge, adoption or snapshot field shows. |
+| 1 | As admin A, start a year-end statement run on the receipt settings page, then open the **Run Log** tab in **BarnCRM Fundraising** and the **Receipt Runs** list view. | The tab sits after **Thank-Yous and Reminders**; the run is listed with an `RL-` number, Kind **Receipt Run**, its status, counts and dates. Its record shows Receipt Type, Statement Year, Started, Finished, Processed, Produced, Errors and the **Receipts** related list. No merge, adoption or snapshot field shows. |
 | 2 | As the staff user and as the read-only user, open the same list view and record. | Both see the run admin A started, with the same fields; neither has **Edit** or **New**. The receipt settings page lists it under recent runs. |
-| 3 | As admin A, on the Thank-Yous page press **Download Letters to Merge**. | The CSV downloads. The run is listed under **Thank-You Runs** with Channel **Letter** and Status **Ready to merge**; its **Thank-Yous** related list has the letter row. The run record has no file in **Notes and Attachments** or **Files**. |
-| 4 | As admin B, open the Thank-Yous page. | Admin A's letter run is listed, without a **Download** link. **Mark as Sent** works on it. |
+| 3 | As admin A, on the Thank-Yous and Reminders page press **Download Letters to Merge**. | The CSV downloads. The run is listed under **Thank-You Runs** with Channel **Letter** and Status **Ready to merge**; its **Thank-Yous** related list has the letter row. The run record has no file in **Notes and Attachments** or **Files**. |
+| 4 | As admin B, open the Thank-Yous and Reminders page. | Admin A's letter run is listed, without a **Download** link. **Mark as Sent** works on it. |
 | 5 | As that user, open **All Run Logs** in BarnCRM Admin Console, if the user has the app, or query `SELECT Name, Kind__c, Merge_File_Document_Id__c FROM Merge_Journal__c`. | The receipt and thank-you runs show their number, kind and dates only: Giving's fields are not readable, and querying `SELECT Id FROM ContentDocument` returns no merge file. |
 
 **Cleanup:** delete the two runs from the Run Log as BarnCRM Admin, and the merge file as admin A.

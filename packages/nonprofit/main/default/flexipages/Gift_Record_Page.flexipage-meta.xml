@@ -604,7 +604,7 @@
         </componentInstanceProperties>
         <componentInstanceProperties>
           <name>relatedListApiName</name>
-          <value>Acknowledgments__r</value>
+          <value>Message_Logs__r</value>
         </componentInstanceProperties>
         <componentInstanceProperties>
           <name>relatedListDisplayType</name>

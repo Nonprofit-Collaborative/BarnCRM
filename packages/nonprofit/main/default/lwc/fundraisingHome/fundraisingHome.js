@@ -168,8 +168,6 @@ export default class FundraisingHome extends NavigationMixin(LightningElement) {
         return helpText('Giving', 'Giving_FundraisingHome_DonorLevelsHelp');
       case 'Stewardship_Plans':
         return helpText('Giving', 'Giving_FundraisingHome_StewardshipPlansHelp');
-      case 'Pledge_Reminders':
-        return helpText('Giving', 'Giving_FundraisingHome_PledgeRemindersHelp');
       case 'Receipts':
         return helpText('Giving', 'Giving_FundraisingHome_ReceiptsHelp');
       default:

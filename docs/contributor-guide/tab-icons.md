@@ -28,6 +28,7 @@ Rules:
 | core | Import | Custom18: Form |
 | core | Import_Row__c | Custom83: Pencil |
 | core | Merge_Journal__c | Custom36: Train |
+| core | Message_Log__c | Custom22: Telephone |
 | core | Org_Checkup | Custom58: Caduceus |
 | core | Organizations | Custom24: Building |
 | core | Record_Inspector | Custom38: Camera |
@@ -47,7 +48,6 @@ Rules:
 | nonprofit | Grant_Requirement__c | Custom84: Presenter |
 | nonprofit | Grant__c | Custom8: Diamond |
 | nonprofit | Acknowledgment_Rule__c | Custom76: Keys |
-| nonprofit | Acknowledgment__c | Custom22: Telephone |
 | nonprofit | Acknowledgments | Custom71: Headset |
 | nonprofit | Appeal__c | Custom11: Star |
 | nonprofit | Ask_Pipeline | Custom54: Boat |
@@ -64,8 +64,6 @@ Rules:
 | nonprofit | Giving_Accounting_Periods | Custom63: Chip |
 | nonprofit | Installment__c | Custom45: Ticket |
 | nonprofit | Pledge_Reminder_Step__c | Custom79: MeasuringTape |
-| nonprofit | Pledge_Reminder__c | Custom25: Alarmclock |
-| nonprofit | Pledge_Reminders | Custom95: Stopwatch |
 | nonprofit | Quick_Gift_Entry | Custom40: Creditcard |
 | nonprofit | Receipt__c | Custom23: Envelope |
 | nonprofit | Receipts | Custom27: Laptop |
@@ -183,7 +181,7 @@ Every card with a `custom:*` icon is listed here. `scripts/ci/tests/test_core_na
 | nonprofit | giftAllocations | custom:custom17 | Gift_Allocation__c |
 | nonprofit | giftBatchEntry | custom:custom13 | Gift_Batch__c |
 | nonprofit | giftSoftCredits | custom:custom26 | Soft_Credit__c |
-| nonprofit | pledgeReminders | custom:custom95 | Pledge_Reminders |
+| nonprofit | pledgeReminders | custom:custom71 | Acknowledgments |
 | nonprofit | quickGiftEntry | custom:custom40 | Quick_Gift_Entry |
 | nonprofit | receiptActions | custom:custom23 | Receipt__c |
 | nonprofit | recurringDonorHealth | custom:custom94 | Recurring_Donor_Health |

@@ -73,7 +73,7 @@ private class FundraisingHomeControllerTest {
 			);
 			Assert.isTrue(view.canEnterGift, 'An administrator may create gifts.');
 			Assert.areEqual(
-				new Set<String>{ 'Donor_Levels', 'Stewardship_Plans', 'Pledge_Reminders', 'Receipts' },
+				new Set<String>{ 'Donor_Levels', 'Stewardship_Plans', 'Receipts' },
 				setupNames(view),
 				'An administrator with Manage BarnCRM Settings sees every setup tile.'
 			);
@@ -157,10 +157,7 @@ private class FundraisingHomeControllerTest {
 				names.contains('Donor_Levels') || names.contains('Stewardship_Plans'),
 				'The org-wide setup pages need Manage BarnCRM Settings.'
 			);
-			Assert.isTrue(
-				names.contains('Pledge_Reminders') && names.contains('Receipts'),
-				'A reader may open the pages that list what they can read.'
-			);
+			Assert.isTrue(names.contains('Receipts'), 'A reader may open the pages that list what they can read.');
 			Assert.isFalse(view.tiles.isEmpty(), 'A reader still sees the figures they can read.');
 			Assert.isFalse(view.firstRun, 'The first-run panel is for someone who can enter gifts.');
 			Assert.isFalse(view.moreTiles.isEmpty(), 'A reader sees the More lists they can read.');

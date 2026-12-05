@@ -167,7 +167,7 @@ async function produceLetters(sf, api, data) {
   });
   const [donor] = twoDonors(api, data);
   const giftId = gift(api, data, donor, amount);
-  data.sweep('thank-yous', `SELECT Id FROM Acknowledgment__c WHERE Gift__c = '${giftId}'`, {
+  data.sweep('thank-yous', `SELECT Id FROM Message_Log__c WHERE Gift__c = '${giftId}'`, {
     optional: true
   });
 

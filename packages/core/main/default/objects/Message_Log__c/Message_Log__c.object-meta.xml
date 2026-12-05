@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+  <compactLayoutAssignment>Message_Log_Compact</compactLayoutAssignment>
+  <deploymentStatus>Deployed</deploymentStatus>
+  <description>
+    One message to a person, recorded: what kind it was (a thank-you, a pledge reminder), by email
+    or letter, to which address, on what date, and whether it failed. Modules add the fields that
+    link a message to their own records, and kinds of their own.
+  </description>
+  <enableActivities>false</enableActivities>
+  <enableBulkApi>true</enableBulkApi>
+  <enableFeeds>false</enableFeeds>
+  <enableHistory>false</enableHistory>
+  <enableReports>true</enableReports>
+  <enableSearch>true</enableSearch>
+  <enableSharing>true</enableSharing>
+  <enableStreamingApi>true</enableStreamingApi>
+  <label>Message</label>
+  <nameField>
+    <displayFormat>MSG-{000000}</displayFormat>
+    <label>Message Number</label>
+    <type>AutoNumber</type>
+  </nameField>
+  <pluralLabel>Messages</pluralLabel>
+  <sharingModel>Private</sharingModel>
+  <visibility>Public</visibility>
+</CustomObject>

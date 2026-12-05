@@ -1,4 +1,4 @@
-import { LightningElement, wire } from 'lwc';
+import { LightningElement, api, wire } from 'lwc';
 import { NavigationMixin } from 'lightning/navigation';
 import STEP from '@salesforce/schema/Pledge_Reminder_Step__c';
 import STEP_DAYS from '@salesforce/schema/Pledge_Reminder_Step__c.Days_From_Due__c';
@@ -72,8 +72,12 @@ const TONE_BY_STATUS = { Sent: 'success', Queued: 'queued', Failed: 'failed' };
  *
  * Whether reminders are on at all is a setting in BarnCRM Settings, under Giving, and this page
  * says so when it is off rather than offering a second switch.
+ *
+ * It is the Pledge Reminders section of the Thank-Yous and Reminders page, placed there with
+ * `embedded`, which draws it as a section of that page rather than a page of its own.
  */
 export default class PledgeReminders extends NavigationMixin(LightningElement) {
+  @api embedded = false;
   helpReady = isHelpLoaded('Giving');
   /** The step form's object and fields, from schema imports so they carry any namespace. */
   stepForm = {

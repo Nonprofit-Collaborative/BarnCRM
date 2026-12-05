@@ -182,7 +182,7 @@
     <fields>Channel__c</fields>
     <fields>Status__c</fields>
     <fields>Sent_On__c</fields>
-    <relatedList>Acknowledgment__c.Gift__c</relatedList>
+    <relatedList>Message_Log__c.Gift__c</relatedList>
   </relatedLists>
   <showEmailCheckbox>false</showEmailCheckbox>
   <showHighlightsPanel>false</showHighlightsPanel>

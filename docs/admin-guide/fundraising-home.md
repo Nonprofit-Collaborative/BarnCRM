@@ -7,7 +7,7 @@ me today" in one look, so a fundraiser starts on one page rather than a menu of 
 
 - Five figures, each a link to the list behind it:
   - **Gifts** with **To acknowledge**: received gifts waiting for a thank you. Opens the
-    **Thank-Yous** page.
+    **Thank-Yous and Reminders** page.
   - **Scheduled Payments** with **Overdue**: scheduled payments past due. Opens the Scheduled
     Payments list view **Overdue**.
   - **My Asks Due This Month**: your own open asks whose Target Date falls this month. Opens the
@@ -18,8 +18,8 @@ me today" in one look, so a fundraiser starts on one page rather than a menu of 
     **Running Plans**.
 - **Enter a Gift**, which opens Quick Gift Entry.
 - **Fundraising Setup**: a tile for each setup page, none of which is in the app's menu
-  (**Donor Levels and Scores**, **Stewardship Plan Setup**, **Pledge Reminders**, **Receipt
-  Letters**). All four are also tabs in **BarnCRM Admin Console**, before **Error Log**.
+  (**Donor Levels and Scores**, **Stewardship Plan Setup**, **Receipt
+  Letters**). All three are also tabs in **BarnCRM Admin Console**, before **Error Log**.
 - **More**: a tile for each list not in the app's menu: **Asks**, **Scheduled Payments**,
   **Funds**, **Appeals**, **Tributes**, **Donor Segments**, **Recurring Donor Health** and
   **Dashboards**. Each opens its list or page, and each is in the App Launcher.
@@ -41,8 +41,8 @@ A figure counts at most 2,000 records and shows "2,000+" past that.
 
 Each figure, tile and button shows only to someone who can read the records behind it:
 **Enter a Gift** needs create access to gifts, the **Donor Levels and Scores** and **Stewardship
-Plan Setup** tiles need the **Manage BarnCRM Settings** permission, and the other two setup
-tiles need read access to pledge reminders or receipts. A **More** tile needs read access to
+Plan Setup** tiles need the **Manage BarnCRM Settings** permission, and the **Receipt Letters**
+tile needs read access to receipts. A **More** tile needs read access to
 its object (gifts, for Donor Segments and Recurring Donor Health). The first-run panel shows only
 to someone who can create gifts, and **Import a File** only to someone who can create import
 batches.

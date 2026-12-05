@@ -252,7 +252,7 @@ private class AcknowledgmentRunCoverageTest {
 				TWO_HUNDRED,
 				[
 					SELECT COUNT()
-					FROM Acknowledgment__c
+					FROM Message_Log__c
 					WHERE Status__c = :AcknowledgmentService.STATUS_SENT
 				],
 				'And every letter row is sent'
@@ -281,9 +281,9 @@ private class AcknowledgmentRunCoverageTest {
 			Test.stopTest();
 
 			Assert.areEqual(1, run.Produced__c, 'Only Grace is in the letter file.');
-			Acknowledgment__c row = [
+			Message_Log__c row = [
 				SELECT Gift__c, Channel__c
-				FROM Acknowledgment__c
+				FROM Message_Log__c
 				WHERE Run_Log__c = :run.Id
 				WITH SYSTEM_MODE
 			];

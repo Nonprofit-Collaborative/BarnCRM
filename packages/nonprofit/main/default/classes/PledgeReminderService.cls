@@ -17,13 +17,16 @@
  * - **Only recent steps fire.** A step fires from its day until `CATCH_UP_DAYS` later, so a run
  *   that missed a night still sends, and turning the feature on does not send a final notice to
  *   an installment that went overdue last spring.
- * - **A reminder is claimed before it is sent.** `Reminder_Key__c` is unique, so the row is the
+ * - **A reminder is claimed before it is sent.** Each reminder is a row of Core's message log
+ *   (`Message_Log__c`, Kind Pledge Reminder) whose `Message_Key__c` is unique, so the row is the
  *   claim and the same step cannot remind the same installment twice. A failed send releases the
  *   key so the next run tries again while the step is still recent. A failure before the send
  *   rolls the claims back; a send the platform refuses, or a settle that fails, still leaves
  *   every claimed email row Sent or Failed, never Queued with its key held.
  */
 public with sharing class PledgeReminderService {
+	/** The message log's Kind for a pledge reminder. */
+	public static final String KIND = 'Pledge Reminder';
 	public static final String CHANNEL_EMAIL = 'Email';
 	public static final String CHANNEL_LETTER = 'Letter';
 	public static final String STATUS_QUEUED = 'Queued';
@@ -154,7 +157,7 @@ public with sharing class PledgeReminderService {
 				emailRecipients.add(item.recipientId);
 			}
 		}
-		Set<Id> notEmailable = PledgeReminderSelector.cannotBeEmailed(emailRecipients);
+		Set<Id> notEmailable = MessageLog.cannotBeEmailed(emailRecipients);
 		List<Planned> kept = new List<Planned>();
 		for (Planned item : planned) {
 			if (CHANNEL_EMAIL.equals(item.channel)) {
@@ -287,12 +290,13 @@ public with sharing class PledgeReminderService {
 		Map<Id, Contact> recipients = PledgeReminderSelector.contactsById(recipientIds);
 
 		// Claim: the row is written before anything is sent, so the claim is real.
-		List<Pledge_Reminder__c> rows = new List<Pledge_Reminder__c>();
+		List<Message_Log__c> rows = new List<Message_Log__c>();
 		for (Planned item : planned) {
 			Contact recipient = item.recipientId == null ? null : recipients.get(item.recipientId);
 			Boolean isEmail = CHANNEL_EMAIL.equals(item.channel);
 			rows.add(
-				new Pledge_Reminder__c(
+				new Message_Log__c(
+					Kind__c = KIND,
 					Installment__c = item.installment.Id,
 					Commitment__c = item.installment.Commitment__c,
 					Step__c = item.step.Id,
@@ -303,7 +307,7 @@ public with sharing class PledgeReminderService {
 					Recipient_Contact__c = item.recipientId,
 					Recipient_Email__c = isEmail && recipient != null ? recipient.Email : null,
 					Days_Overdue__c = item.installment.Due_Date__c.daysBetween(today),
-					Reminder_Key__c = keyFor(item.installment.Id, item.step.Id)
+					Message_Key__c = keyFor(item.installment.Id, item.step.Id)
 				)
 			);
 		}
@@ -311,7 +315,7 @@ public with sharing class PledgeReminderService {
 		// claims are rolled back with it, so no row is left Queued holding its key.
 		Savepoint beforeClaim = Database.setSavepoint();
 		List<Messaging.SingleEmailMessage> messages = new List<Messaging.SingleEmailMessage>();
-		List<Pledge_Reminder__c> messageRows = new List<Pledge_Reminder__c>();
+		List<Message_Log__c> messageRows = new List<Message_Log__c>();
 		try {
 			claimAndCompose(planned, rows, messages, messageRows, counts);
 		} catch (Exception beforeSend) {
@@ -331,9 +335,9 @@ public with sharing class PledgeReminderService {
 	 */
 	private static void claimAndCompose(
 		List<Planned> planned,
-		List<Pledge_Reminder__c> rows,
+		List<Message_Log__c> rows,
 		List<Messaging.SingleEmailMessage> messages,
-		List<Pledge_Reminder__c> messageRows,
+		List<Message_Log__c> messageRows,
 		Counts counts
 	) {
 		List<Database.SaveResult> claimed = PledgeReminderWriter.claim(rows);
@@ -347,13 +351,13 @@ public with sharing class PledgeReminderService {
 		Map<String, Id> templateIds = GivingEmailTemplates.idsByDeveloperName(templateNames);
 		Id fromAddressId = AcknowledgmentService.fromAddressId();
 
-		List<Pledge_Reminder__c> unsendable = new List<Pledge_Reminder__c>();
+		List<Message_Log__c> unsendable = new List<Message_Log__c>();
 		for (Integer index = 0; index < claimed.size(); index++) {
 			if (!claimed[index].isSuccess()) {
 				// The unique key: this step has already reminded this installment.
 				continue;
 			}
-			Pledge_Reminder__c row = rows[index];
+			Message_Log__c row = rows[index];
 			row.Id = claimed[index].getId();
 			if (CHANNEL_LETTER.equals(row.Channel__c)) {
 				counts.letters++;
@@ -366,7 +370,7 @@ public with sharing class PledgeReminderService {
 					BarnHelp.text('Giving', 'Giving_PledgeReminders_TemplateNotFound'),
 					new List<String>{ String.valueOf(row.Template__c) }
 				);
-				row.Reminder_Key__c = null;
+				row.Message_Key__c = null;
 				unsendable.add(row);
 				counts.errors++;
 				continue;
@@ -416,11 +420,11 @@ public with sharing class PledgeReminderService {
 	 * Marks each sent row Sent and each failed row Failed with its reason and its key released,
 	 * so the next run tries it again while the step is still recent.
 	 */
-	private static void settle(List<Pledge_Reminder__c> messageRows, List<EmailSendOutcome> outcomes, Counts counts) {
-		List<Pledge_Reminder__c> settled = new List<Pledge_Reminder__c>();
+	private static void settle(List<Message_Log__c> messageRows, List<EmailSendOutcome> outcomes, Counts counts) {
+		List<Message_Log__c> settled = new List<Message_Log__c>();
 		List<String> failures = new List<String>();
 		for (Integer index = 0; index < messageRows.size(); index++) {
-			Pledge_Reminder__c row = messageRows[index];
+			Message_Log__c row = messageRows[index];
 			EmailSendOutcome outcome = index < outcomes.size() ? outcomes[index] : null;
 			if (outcome != null && outcome.sent == true) {
 				row.Status__c = STATUS_SENT;
@@ -433,7 +437,7 @@ public with sharing class PledgeReminderService {
 					BarnHelp.text('Giving', 'Giving_Acknowledgment_SendFailedUnknown')
 				);
 				// The key goes, so the next run tries this reminder again while it is recent.
-				row.Reminder_Key__c = null;
+				row.Message_Key__c = null;
 				failures.add(row.Failure_Reason__c);
 				counts.errors++;
 			}
@@ -453,16 +457,16 @@ public with sharing class PledgeReminderService {
 		}
 	}
 
-	private static void settleEachPlainly(List<Pledge_Reminder__c> settled) {
-		List<Pledge_Reminder__c> plain = new List<Pledge_Reminder__c>();
-		for (Pledge_Reminder__c row : settled) {
+	private static void settleEachPlainly(List<Message_Log__c> settled) {
+		List<Message_Log__c> plain = new List<Message_Log__c>();
+		for (Message_Log__c row : settled) {
 			Boolean sent = STATUS_SENT.equals(row.Status__c);
 			plain.add(
-				new Pledge_Reminder__c(
+				new Message_Log__c(
 					Id = row.Id,
 					Status__c = row.Status__c,
 					Sent_On__c = row.Sent_On__c,
-					Reminder_Key__c = row.Reminder_Key__c,
+					Message_Key__c = row.Message_Key__c,
 					Failure_Reason__c = sent ? null : BarnHelp.text('Giving', 'Giving_Acknowledgment_SendFailedUnknown')
 				)
 			);
@@ -488,7 +492,7 @@ public with sharing class PledgeReminderService {
 	 */
 	public static Integer produceLetters() {
 		requireSendPermission();
-		List<Pledge_Reminder__c> letters = PledgeReminderSelector.lettersWithoutFile(LETTER_LIMIT);
+		List<Message_Log__c> letters = PledgeReminderSelector.lettersWithoutFile(LETTER_LIMIT);
 		if (letters.isEmpty()) {
 			return 0;
 		}
@@ -500,7 +504,7 @@ public with sharing class PledgeReminderService {
 			csvFor(letters),
 			letters[0].Id
 		);
-		for (Pledge_Reminder__c letter : letters) {
+		for (Message_Log__c letter : letters) {
 			letter.Letter_File_Document_Id__c = documentId;
 		}
 		PledgeReminderWriter.updateReminders(letters);
@@ -510,8 +514,8 @@ public with sharing class PledgeReminderService {
 	/** Says the letters in a file went out. Returns how many were marked. */
 	public static Integer markLettersSent() {
 		requireSendPermission();
-		List<Pledge_Reminder__c> waiting = PledgeReminderSelector.lettersAwaitingConfirmation();
-		for (Pledge_Reminder__c letter : waiting) {
+		List<Message_Log__c> waiting = PledgeReminderSelector.lettersAwaitingConfirmation();
+		for (Message_Log__c letter : waiting) {
 			letter.Status__c = STATUS_SENT;
 			letter.Sent_On__c = System.now();
 		}
@@ -539,9 +543,9 @@ public with sharing class PledgeReminderService {
 
 	/** One CSV, one row per letter, with the header first. */
 	@TestVisible
-	private static String csvFor(List<Pledge_Reminder__c> letters) {
+	private static String csvFor(List<Message_Log__c> letters) {
 		List<String> lines = new List<String>{ String.join(HEADERS, ',') };
-		for (Pledge_Reminder__c letter : letters) {
+		for (Message_Log__c letter : letters) {
 			Installment__c installment = letter.Installment__r;
 			Contact person = letter.Commitment__r == null ? null : letter.Commitment__r.Donor_Contact__r;
 			Account organization = letter.Commitment__r == null ? null : letter.Commitment__r.Donor_Account__r;

@@ -185,7 +185,7 @@ public with sharing class FundraisingHomeController {
 					Acknowledgment_Status__c = :toAcknowledge
 					AND Status__c = 'Received'
 					AND Amount__c > 0
-					AND Id NOT IN (SELECT Gift__c FROM Acknowledgment__c WHERE Gift_Key__c != NULL)
+					AND Id NOT IN (SELECT Gift__c FROM Message_Log__c WHERE Gift__c != NULL AND Message_Key__c != NULL)
 				WITH USER_MODE
 				LIMIT :cap
 			];
@@ -282,8 +282,9 @@ public with sharing class FundraisingHomeController {
 	/**
 	 * The setup pages not in the app's menu, each named by its own tab label. The Donor Levels
 	 * and Scores and Stewardship Plan Setup pages change org-wide setup, so they need Manage BarnCRM
-	 * Settings; Pledge Reminders and Receipt Letters show to anyone who can read what they list,
-	 * as their tabs do in the Giving permission sets.
+	 * Settings; Receipt Letters shows to anyone who can read what it lists, as its tab does in the
+	 * Giving permission sets. Pledge reminders are on the Thank-Yous and Reminders page, which
+	 * the app's menu opens.
 	 */
 	private static List<SetupTile> setupTiles() {
 		Boolean canManage = BarnCRMPermissions.canManageSettings();
@@ -293,9 +294,6 @@ public with sharing class FundraisingHomeController {
 		}
 		if (canManage && Schema.SObjectType.Stewardship_Plan_Template__c.isAccessible()) {
 			names.add('Stewardship_Plans');
-		}
-		if (Schema.SObjectType.Pledge_Reminder__c.isAccessible()) {
-			names.add('Pledge_Reminders');
 		}
 		if (Schema.SObjectType.Receipt__c.isAccessible()) {
 			names.add('Receipts');

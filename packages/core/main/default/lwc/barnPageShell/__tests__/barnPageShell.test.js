@@ -62,6 +62,29 @@ describe('c-barn-page-shell', () => {
     expect(one(element, 'figure').className).toBe('slds-hide');
   });
 
+  it('story: embedded in another page, a tool is a section with no card or icon', () => {
+    const element = render(
+      {
+        iconName: 'custom:custom95',
+        title: 'Pledge Reminders',
+        purpose: 'Reminders for scheduled payments.',
+        embedded: true
+      },
+      { default: 'Body', actions: 'Send Now' }
+    );
+
+    const shell = one(element, 'shell');
+    expect(shell.tagName).toBe('SECTION');
+    const title = one(element, 'title');
+    expect(title.tagName).toBe('H2');
+    expect(title.textContent).toBe('Pledge Reminders');
+    expect(one(element, 'purpose').textContent).toBe('Reminders for scheduled payments.');
+    expect(one(element, 'icon')).toBeNull();
+    expect(element.shadowRoot.querySelector('.slds-card')).toBeNull();
+    expect(element.shadowRoot.querySelector('slot[name="actions"]')).not.toBeNull();
+    expect(one(element, 'footer').className).toBe('slds-hide');
+  });
+
   it('story: an image beside the title shows once the figure slot has content', async () => {
     const element = render({ title: 'Welcome to BarnCRM' }, { figure: 'Patch' });
     expect(one(element, 'figure').className).toBe('slds-hide');

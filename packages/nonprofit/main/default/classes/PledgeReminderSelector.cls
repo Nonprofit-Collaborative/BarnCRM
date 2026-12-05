@@ -104,30 +104,8 @@ public with sharing class PledgeReminderSelector {
 		return AcknowledgmentSelector.contactsById(contactIds);
 	}
 
-	/**
-	 * Which of these contacts cannot be emailed: Email Opt Out set, no email address, or an
-	 * address that bounced. Ids only, read in system mode for the reason
-	 * `AcknowledgmentSelector.optedOutOfEmail` gives: the answer only moves a reminder to the
-	 * letter channel and never reaches the person running the job.
-	 */
-	public static Set<Id> cannotBeEmailed(Set<Id> contactIds) {
-		Set<Id> blocked = new Set<Id>();
-		if (contactIds == null || contactIds.isEmpty()) {
-			return blocked;
-		}
-		for (Contact person : [
-			SELECT Id
-			FROM Contact
-			WHERE Id IN :contactIds AND (HasOptedOutOfEmail = TRUE OR Email = NULL OR IsEmailBounced = TRUE)
-			WITH SYSTEM_MODE
-		]) {
-			blocked.add(person.Id);
-		}
-		return blocked;
-	}
-
 	/** Letters waiting for a file: queued, with no file yet, oldest first. */
-	public static List<Pledge_Reminder__c> lettersWithoutFile(Integer maximum) {
+	public static List<Message_Log__c> lettersWithoutFile(Integer maximum) {
 		return [
 			SELECT
 				Id,
@@ -152,8 +130,12 @@ public with sharing class PledgeReminderSelector {
 				Commitment__r.Donor_Account__r.BillingState,
 				Commitment__r.Donor_Account__r.BillingPostalCode,
 				Commitment__r.Donor_Account__r.BillingCountry
-			FROM Pledge_Reminder__c
-			WHERE Channel__c = 'Letter' AND Status__c = 'Queued' AND Letter_File_Document_Id__c = NULL
+			FROM Message_Log__c
+			WHERE
+				Kind__c = :PledgeReminderService.KIND
+				AND Channel__c = 'Letter'
+				AND Status__c = 'Queued'
+				AND Letter_File_Document_Id__c = NULL
 			WITH USER_MODE
 			ORDER BY CreatedDate ASC, Id ASC
 			LIMIT :maximum
@@ -161,11 +143,15 @@ public with sharing class PledgeReminderSelector {
 	}
 
 	/** Letters in a file that a person has not yet said were posted. */
-	public static List<Pledge_Reminder__c> lettersAwaitingConfirmation() {
+	public static List<Message_Log__c> lettersAwaitingConfirmation() {
 		return [
 			SELECT Id, Status__c, Letter_File_Document_Id__c
-			FROM Pledge_Reminder__c
-			WHERE Channel__c = 'Letter' AND Status__c = 'Queued' AND Letter_File_Document_Id__c != NULL
+			FROM Message_Log__c
+			WHERE
+				Kind__c = :PledgeReminderService.KIND
+				AND Channel__c = 'Letter'
+				AND Status__c = 'Queued'
+				AND Letter_File_Document_Id__c != NULL
 			WITH USER_MODE
 			ORDER BY CreatedDate ASC, Id ASC
 			LIMIT 10000
@@ -173,7 +159,7 @@ public with sharing class PledgeReminderSelector {
 	}
 
 	/** The newest reminders, for the log on the page. */
-	public static List<Pledge_Reminder__c> recent(Integer howMany) {
+	public static List<Message_Log__c> recent(Integer howMany) {
 		return [
 			SELECT
 				Id,
@@ -188,7 +174,8 @@ public with sharing class PledgeReminderSelector {
 				Installment__r.Name,
 				Commitment__c,
 				Commitment__r.Name
-			FROM Pledge_Reminder__c
+			FROM Message_Log__c
+			WHERE Kind__c = :PledgeReminderService.KIND
 			WITH USER_MODE
 			ORDER BY CreatedDate DESC, Id DESC
 			LIMIT :howMany

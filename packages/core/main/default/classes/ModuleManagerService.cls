@@ -48,7 +48,6 @@ public with sharing class ModuleManagerService {
 	@TestVisible
 	private static Map<String, List<String>> ownedObjects = new Map<String, List<String>>{
 		'Giving' => new List<String>{
-			'Acknowledgment__c',
 			'Acknowledgment_Rule__c',
 			'Appeal__c',
 			'Ask__c',
@@ -60,7 +59,6 @@ public with sharing class ModuleManagerService {
 			'Gift_Batch__c',
 			'Gift_Batch_Row__c',
 			'Installment__c',
-			'Pledge_Reminder__c',
 			'Pledge_Reminder_Step__c',
 			'Receipt__c',
 			'Receipt_Number_Sequence__c',

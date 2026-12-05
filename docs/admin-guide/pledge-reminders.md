@@ -10,7 +10,8 @@ has to guess whether a donor was already asked.
 
 It is built on the same pieces as [thank-yous](acknowledgments.md): the email wording is a
 standard Salesforce email template, a letter is a spreadsheet you merge with your own letter, and
-the same permission and from address apply.
+the same permission and from address apply. Both live on one page, **Thank-Yous and Reminders**:
+the thank-yous first, then the **Pledge Reminders** section.
 
 **Nothing is ever sent until you turn it on.** The setting is off by default, it is visible in
 BarnCRM Settings, and while it is off neither the **Send Reminders Now** button nor the nightly
@@ -19,14 +20,15 @@ run does anything.
 ## How to Turn It On
 
 1. Open **BarnCRM Settings**, then **Fundraising**. Under **Commitments and Installments**, open
-   **Pledge Reminders**. This is the page where you write and watch the steps.
+   **Thank-Yous and Reminders** and scroll to its **Pledge Reminders** section. This is where you
+   write and watch the steps.
 2. Write your steps (below) and choose your email templates. BarnCRM ships two to start from:
    **BarnCRM: pledge installment coming due** and **BarnCRM: pledge installment overdue**. Edit
    them, or write your own in Salesforce's email template editor.
 3. Back in **BarnCRM Settings**, under **Commitments and Installments**, turn on **Send pledge
-   reminders**. Until you do, the Pledge Reminders page says reminders are off.
-4. Press **Send Reminders Now** to run once, or turn on **Run every night** on the Pledge
-   Reminders page to switch on the Pledge Reminders step of [BarnCRM Nightly Jobs](nightly-jobs.md), the one
+   reminders**. Until you do, the Pledge Reminders section says reminders are off.
+4. Press **Send Reminders Now** to run once, or turn on **Run every night** in the Pledge
+   Reminders section to switch on the Pledge Reminders step of [BarnCRM Nightly Jobs](nightly-jobs.md), the one
    nightly run, so it happens at 3:15 each morning. Its row on the **Nightly Jobs** panel of
    BarnCRM Settings is the same switch, with **Run Now**, its last run and what it sent.
    The step only does
@@ -35,7 +37,7 @@ run does anything.
 
 ## Steps
 
-Choose **New Step** on the Pledge Reminders page. To change a step later, click **Edit** beside
+Choose **New Step** in the Pledge Reminders section. To change a step later, click **Edit** beside
 it. Each step has:
 
 - a **name**, which is also shown on each reminder it makes;
@@ -72,7 +74,7 @@ an organization. The template merges the person (`{!Contact.FirstName}`) and the
   bounced (Salesforce's **Email Bounced** flag) is reminded by letter instead, the same as for
   thank yous.
 - A pledge with nobody to email (an organization with no primary contact) gets no reminder. The
-  page counts these under **No donor email address** and the run names them in one Error Log
+  section counts these under **No donor email address** and the run names them in one Error Log
   entry.
 
 ## Letters
@@ -85,10 +87,13 @@ cannot tell whether anything was printed.
 
 ## The Log
 
-Every reminder is a **Pledge Reminder** record, on the **Pledge Reminders Log** tab and in the
-**Recent Reminders** list on the page: which pledge and installment, which step, the channel, the
-status (Queued, Sent or Failed), when it went, and why it failed. List view **All Pledge
-Reminders** is the full history.
+Every reminder is a **Message** record of Kind **Pledge Reminder**, in the same message log as
+the thank-yous. It is on the **Messages** tab and in the **Recent Reminders** list in the
+section: which pledge and installment, which step, the channel, the status (Queued, Sent or
+Failed), when it went, and why it failed. List view **All Pledge Reminders** on the **Messages**
+tab is the full history. A person who opted
+out of email is never emailed by any kind of message, because every kind checks the same opt-out
+in one place.
 
 A failed email keeps its row as history and is tried again by the next run while its step is
 still recent. Each reminder row is claimed (Queued) before anything is sent. If Salesforce
@@ -98,8 +103,8 @@ again on its own with a fixed reason, so no email row is left Queued.
 
 ## A Five-Minute Walkthrough
 
-1. Open **BarnCRM Settings**, then **Fundraising**, then **Pledge Reminders**. The page says
-   reminders are off.
+1. Open **BarnCRM Settings**, then **Fundraising**, then **Thank-Yous and Reminders**. The
+   Pledge Reminders section says reminders are off.
 2. Choose **New Step**. Name it `Week late`, days from due date `7`, channel `Email`, and pick
    **BarnCRM: pledge installment overdue**. Save.
 3. Choose **New Step** again. Name it `Final letter`, days from due date `30`, channel `Letter`.
@@ -107,9 +112,9 @@ again on its own with a fixed reason, so no email row is left Queued.
 4. Create a pledge for a donor with an email address, starting seven days ago. Its first
    installment is seven days overdue.
 5. Back in **BarnCRM Settings**, turn on **Send pledge reminders**. Return to the Pledge
-   Reminders page: **Emails** reads 1.
+   Reminders section: **Emails** reads 1.
 6. Press **Send Reminders Now**. The log shows one reminder, `Week late`, by email, with its
-   status, and the same row is on the **Pledge Reminders Log** tab. Press the button again:
+   status, and the same row is on the **Messages** tab, list view **All Pledge Reminders**. Press the button again:
    nothing new is sent.
 
 ## Common Mistakes
@@ -120,7 +125,7 @@ is left alone. Reminders on installments that are months overdue are a phone cal
 template.
 
 **A template that is no longer there.** If the template a step uses is deleted or switched off,
-the page shows **Template not found** beside the step, and any reminder that tries to use it is
+the section shows **Template not found** beside the step, and any reminder that tries to use it is
 marked Failed with that reason rather than sending an empty message. Click **Edit** beside the
 step and choose another template.
 

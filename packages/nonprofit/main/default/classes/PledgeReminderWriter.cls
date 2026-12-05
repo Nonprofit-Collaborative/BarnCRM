@@ -25,14 +25,14 @@ public without sharing class PledgeReminderWriter {
 	 * not. The unique key on each row is the claim: a row whose installment and step already have
 	 * a standing reminder fails, and that failure is the answer "already reminded".
 	 */
-	public static List<Database.SaveResult> claim(List<Pledge_Reminder__c> rows) {
+	public static List<Database.SaveResult> claim(List<Message_Log__c> rows) {
 		if (rows == null || rows.isEmpty()) {
 			return new List<Database.SaveResult>();
 		}
 		return Database.insert(rows, false, AccessLevel.SYSTEM_MODE);
 	}
 
-	public static void updateReminders(List<Pledge_Reminder__c> rows) {
+	public static void updateReminders(List<Message_Log__c> rows) {
 		if (rows == null || rows.isEmpty()) {
 			return;
 		}
@@ -40,7 +40,7 @@ public without sharing class PledgeReminderWriter {
 	}
 
 	/** Updates rows one by one, reporting each, for settling after an all-or-none update failed. */
-	public static List<Database.SaveResult> settleEach(List<Pledge_Reminder__c> rows) {
+	public static List<Database.SaveResult> settleEach(List<Message_Log__c> rows) {
 		if (rows == null || rows.isEmpty()) {
 			return new List<Database.SaveResult>();
 		}

@@ -151,7 +151,7 @@ private class PledgeReminderServiceTest {
 
 			Assert.areEqual(0, counts.emails + counts.letters + counts.errors);
 			Assert.isTrue(sender.received.isEmpty());
-			Assert.areEqual(0, [SELECT COUNT() FROM Pledge_Reminder__c]);
+			Assert.areEqual(0, [SELECT COUNT() FROM Message_Log__c]);
 			try {
 				PledgeReminderService.startRun();
 				Assert.fail('A run cannot start while reminders are off.');
@@ -205,7 +205,7 @@ private class PledgeReminderServiceTest {
 			Assert.areEqual(due[0].Id, sender.received[0].getWhatId(), 'The template merges the installment.');
 			Assert.areEqual(donor.Id, sender.received[0].getTargetObjectId());
 
-			Pledge_Reminder__c logged = [
+			Message_Log__c logged = [
 				SELECT
 					Status__c,
 					Channel__c,
@@ -215,9 +215,9 @@ private class PledgeReminderServiceTest {
 					Recipient_Email__c,
 					Days_Overdue__c,
 					Sent_On__c,
-					Reminder_Key__c,
+					Message_Key__c,
 					Commitment__c
-				FROM Pledge_Reminder__c
+				FROM Message_Log__c
 			];
 			Assert.areEqual('Sent', logged.Status__c);
 			Assert.areEqual('Email', logged.Channel__c);
@@ -230,7 +230,7 @@ private class PledgeReminderServiceTest {
 			Assert.areEqual(pledge.Id, logged.Commitment__c);
 			Assert.areEqual(
 				PledgeReminderService.keyFor(due[0].Id, step.Id),
-				logged.Reminder_Key__c,
+				logged.Message_Key__c,
 				'A sent reminder keeps its key, which is what stops a second one.'
 			);
 		}
@@ -252,20 +252,20 @@ private class PledgeReminderServiceTest {
 
 			PledgeReminderService.Counts failed = PledgeReminderService.process(due);
 			Assert.areEqual(1, failed.errors);
-			Pledge_Reminder__c row = [
-				SELECT Status__c, Failure_Reason__c, Reminder_Key__c
-				FROM Pledge_Reminder__c
+			Message_Log__c row = [
+				SELECT Status__c, Failure_Reason__c, Message_Key__c
+				FROM Message_Log__c
 			];
 			Assert.areEqual('Failed', row.Status__c);
 			Assert.areEqual('The address bounced.', row.Failure_Reason__c);
-			Assert.isNull(row.Reminder_Key__c, 'The key is released so the next run retries.');
+			Assert.isNull(row.Message_Key__c, 'The key is released so the next run retries.');
 
 			sender.failAt = new Set<Integer>();
 			PledgeReminderService.Counts retried = PledgeReminderService.process(due);
 			Assert.areEqual(1, retried.emails);
 			Assert.areEqual(
 				2,
-				[SELECT COUNT() FROM Pledge_Reminder__c],
+				[SELECT COUNT() FROM Message_Log__c],
 				'Two rows: the failure stays as history, and the retry is its own row.'
 			);
 		}
@@ -287,7 +287,7 @@ private class PledgeReminderServiceTest {
 
 			Assert.areEqual(1, counts.errors);
 			Assert.isTrue(sender.received.isEmpty());
-			Pledge_Reminder__c row = [SELECT Status__c, Failure_Reason__c FROM Pledge_Reminder__c];
+			Message_Log__c row = [SELECT Status__c, Failure_Reason__c FROM Message_Log__c];
 			Assert.areEqual('Failed', row.Status__c);
 			Assert.isTrue(row.Failure_Reason__c.contains('No_Such_Template'));
 		}
@@ -314,13 +314,13 @@ private class PledgeReminderServiceTest {
 			);
 
 			Assert.areEqual(1, counts.errors);
-			Pledge_Reminder__c row = [
-				SELECT Status__c, Failure_Reason__c, Reminder_Key__c
-				FROM Pledge_Reminder__c
+			Message_Log__c row = [
+				SELECT Status__c, Failure_Reason__c, Message_Key__c
+				FROM Message_Log__c
 			];
 			Assert.areEqual('Failed', row.Status__c, 'Never left Queued.');
 			Assert.areEqual('The mail server said no.', row.Failure_Reason__c);
-			Assert.isNull(row.Reminder_Key__c, 'The key is released so the next run retries.');
+			Assert.isNull(row.Message_Key__c, 'The key is released so the next run retries.');
 		}
 	}
 
@@ -341,13 +341,13 @@ private class PledgeReminderServiceTest {
 				new List<Installment__c>{ PledgeReminderTestData.installmentDue(pledge.Id, Date.today().addDays(-7)) }
 			);
 
-			Pledge_Reminder__c row = [
-				SELECT Status__c, Failure_Reason__c, Reminder_Key__c
-				FROM Pledge_Reminder__c
+			Message_Log__c row = [
+				SELECT Status__c, Failure_Reason__c, Message_Key__c
+				FROM Message_Log__c
 			];
 			Assert.areEqual('Failed', row.Status__c, 'Settled again on its own, not left Queued.');
 			Assert.areEqual(BarnHelp.text('Giving', 'Giving_Acknowledgment_SendFailedUnknown'), row.Failure_Reason__c);
-			Assert.isNull(row.Reminder_Key__c);
+			Assert.isNull(row.Message_Key__c);
 		}
 	}
 
@@ -393,7 +393,7 @@ private class PledgeReminderServiceTest {
 			Assert.areEqual(0, counts.emails);
 			Assert.areEqual(1, counts.letters, 'No address goes by letter, like an opt-out.');
 			Assert.isTrue(sender.received.isEmpty());
-			Assert.areEqual('Letter', [SELECT Channel__c FROM Pledge_Reminder__c].Channel__c);
+			Assert.areEqual('Letter', [SELECT Channel__c FROM Message_Log__c].Channel__c);
 		}
 	}
 
@@ -416,7 +416,7 @@ private class PledgeReminderServiceTest {
 			Assert.areEqual(0, counts.emails);
 			Assert.areEqual(1, counts.letters, 'The same rule as acknowledgments.');
 			Assert.isTrue(sender.received.isEmpty());
-			Pledge_Reminder__c row = [SELECT Channel__c, Status__c FROM Pledge_Reminder__c];
+			Message_Log__c row = [SELECT Channel__c, Status__c FROM Message_Log__c];
 			Assert.areEqual('Letter', row.Channel__c);
 			Assert.areEqual('Queued', row.Status__c);
 		}
@@ -439,15 +439,15 @@ private class PledgeReminderServiceTest {
 			);
 			Assert.areEqual(
 				'Queued',
-				[SELECT Status__c FROM Pledge_Reminder__c].Status__c,
+				[SELECT Status__c FROM Message_Log__c].Status__c,
 				'A letter is queued, not sent, until a person says it went.'
 			);
 
 			Integer filed = PledgeReminderService.produceLetters();
 			Assert.areEqual(1, filed);
-			Pledge_Reminder__c row = [
+			Message_Log__c row = [
 				SELECT Status__c, Letter_File_Document_Id__c
-				FROM Pledge_Reminder__c
+				FROM Message_Log__c
 			];
 			Assert.isNotNull(row.Letter_File_Document_Id__c);
 			Assert.areEqual('Queued', row.Status__c, 'Still waiting for a person.');
@@ -466,7 +466,7 @@ private class PledgeReminderServiceTest {
 			Assert.isTrue(csv.contains('Final letter'));
 
 			Assert.areEqual(1, PledgeReminderService.markLettersSent());
-			Pledge_Reminder__c sent = [SELECT Status__c, Sent_On__c FROM Pledge_Reminder__c];
+			Message_Log__c sent = [SELECT Status__c, Sent_On__c FROM Message_Log__c];
 			Assert.areEqual('Sent', sent.Status__c);
 			Assert.isNotNull(sent.Sent_On__c);
 		}
@@ -475,11 +475,11 @@ private class PledgeReminderServiceTest {
 	@IsTest
 	static void aLetterRowCannotLeakAFormulaIntoTheFile() {
 		// runs-as: deploying user (pure CSV text over an in-memory record, no DML or SOQL)
-		Pledge_Reminder__c letter = new Pledge_Reminder__c(
+		Message_Log__c letter = new Message_Log__c(
 			Step_Name__c = '=HYPERLINK("http://example.org")',
 			Days_Overdue__c = 3
 		);
-		String csv = PledgeReminderService.csvFor(new List<Pledge_Reminder__c>{ letter });
+		String csv = PledgeReminderService.csvFor(new List<Message_Log__c>{ letter });
 		Assert.isFalse(csv.contains('\n=HYPERLINK'), 'Formula starts are neutralised.');
 		Assert.isTrue(csv.contains('\'=HYPERLINK'));
 	}
@@ -500,7 +500,7 @@ private class PledgeReminderServiceTest {
 
 			Assert.areEqual(1, counts.emails);
 			Assert.areEqual(0, counts.letters);
-			Assert.areEqual(0, [SELECT COUNT() FROM Pledge_Reminder__c], 'A preview writes nothing.');
+			Assert.areEqual(0, [SELECT COUNT() FROM Message_Log__c], 'A preview writes nothing.');
 		}
 	}
 
@@ -519,7 +519,7 @@ private class PledgeReminderServiceTest {
 			Test.stopTest();
 
 			Assert.areEqual(1, sender.received.size());
-			Assert.areEqual(1, [SELECT COUNT() FROM Pledge_Reminder__c WHERE Status__c = 'Sent']);
+			Assert.areEqual(1, [SELECT COUNT() FROM Message_Log__c WHERE Status__c = 'Sent']);
 			Assert.isNotNull(GivingState.moment(GivingState.PLEDGE_REMINDERS_LAST_RUN));
 			Assert.isTrue(GivingState.text(GivingState.PLEDGE_REMINDERS_SUMMARY).contains('1 reminder emails sent'));
 		}
@@ -543,7 +543,7 @@ private class PledgeReminderServiceTest {
 			PledgeReminderScheduler.stop();
 			Test.stopTest();
 			Assert.isFalse(PledgeReminderScheduler.isScheduled());
-			Assert.areEqual(0, [SELECT COUNT() FROM Pledge_Reminder__c]);
+			Assert.areEqual(0, [SELECT COUNT() FROM Message_Log__c]);
 		}
 	}
 }

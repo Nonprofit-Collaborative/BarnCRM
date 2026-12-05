@@ -176,7 +176,7 @@ public with sharing class PledgeReminderController {
 		view.lettersDue = due.letters;
 		view.withoutRecipient = due.withoutRecipient;
 		view.lettersWaiting = PledgeReminderSelector.lettersWithoutFile(PledgeReminderService.LETTER_LIMIT).size();
-		List<Pledge_Reminder__c> awaiting = PledgeReminderSelector.lettersAwaitingConfirmation();
+		List<Message_Log__c> awaiting = PledgeReminderSelector.lettersAwaitingConfirmation();
 		view.lettersAwaitingConfirmation = awaiting.size();
 		view.lettersFileId = awaiting.isEmpty() ? null : awaiting[0].Letter_File_Document_Id__c;
 		view.reminders = reminderViews();
@@ -203,7 +203,7 @@ public with sharing class PledgeReminderController {
 
 	private static List<ReminderView> reminderViews() {
 		List<ReminderView> views = new List<ReminderView>();
-		for (Pledge_Reminder__c reminder : PledgeReminderSelector.recent(15)) {
+		for (Message_Log__c reminder : PledgeReminderSelector.recent(15)) {
 			ReminderView view = new ReminderView();
 			view.id = reminder.Id;
 			view.name = reminder.Name;
