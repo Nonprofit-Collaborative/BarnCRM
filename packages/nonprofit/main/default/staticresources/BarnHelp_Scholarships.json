@@ -7,7 +7,7 @@
     "Scholarships_Reminder_Title": "{0} for {1} is due {2}",
     "Scholarships_Reminder_Email": "This is a reminder that {0} is due {1}. You can send it here: {2}",
     "Scholarships_Error_Generic": "Scholarships could not do that. The details are in the Error Log.",
-    "Scholarships_Error_NoPermission": "You need the Manage Scholarships permission (in Scholarships Admin) to do this.",
+    "Scholarships_Error_NoPermission": "You need the Manage Scholarships permission (in Grantmaking Admin) to do this.",
     "Scholarships_Assign_NoPanel": "Put the API name of a public group with active members in this cycle's Reviewer Panel first.",
     "Scholarships_Award_NotOffered": "Only an Offered award can be accepted or declined.",
     "Scholarships_Award_Closed": "This award is Declined or Cancelled, so nothing can be scheduled or paid on it.",

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
   <hasActivationRequired>false</hasActivationRequired>
-  <label>Scholarships Read Only</label>
+  <label>Grantmaking Read Only</label>
   <description>
     Read every Grantmaking (Scholarships and Awards) record. Given to the Read Only role.
   </description>

@@ -6,7 +6,7 @@ Advanced Reporting, part of the optional BarnCRM Admin and Data Management packa
 edition), gives dashboards inside BarnCRM. It is in beta.
 
 - **Dashboards** for the modules installed: Board Governance (Governance Hub), Giving Overview
-  (Fundraising), Scholarships and Grants (Grantmaking) and Volunteers. A
+  (Fundraising), Scholarships and Awards (Grantmaking) and Volunteers. A
   dashboard shows only when its module is installed and the person can read its records.
 - **Widgets**: lists with fields across lookups and related records, totals per row of related
   records, and groupings with totals, shown as a table, bar, column, line or donut chart, or a
@@ -73,7 +73,7 @@ Contents:
 |---|---|---|---|
 | Board Governance | Governance Hub is turned on | Board | Current members by board; attendance this year by member (stacked by attendance); terms ending in the next 90 days; open disclosures |
 | Giving Overview | Fundraising is installed | Gift date, Fund, Appeal | Given this month; giving by day this month; giving by month for 12 months; allocations by fund; giving by appeal (donut); top donors this year |
-| Scholarships and Grants | Grantmaking is installed | Cycle, Program | Applications by cycle and status; awards by program (awarded and paid); ranked applications; payments due in 30 days; requirements due |
+| Scholarships and Awards | Grantmaking is installed | Cycle, Program | Applications by cycle and status; awards by program (awarded and paid); ranked applications; payments due in 30 days; requirements due |
 | Volunteers | Volunteers is installed | Date worked, Job | Approved hours by job this year; lapsing volunteers (last served 182 to 365 days ago); hours awaiting approval with days waiting; unfilled shifts in the next 14 days |
 
 Giving totals count gifts with status Received, Refunded or Written off, as the Fundraising

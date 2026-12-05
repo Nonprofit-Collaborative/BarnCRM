@@ -2,7 +2,7 @@
 
 ## 1. What It Does
 
-**Bulk Editor** changes many records at once without a file and without building a Find
+**Bulk Editor** changes many records at once without a file and without building a Record Finder
 query first. It is the top of the **Bulk Editor** tab, and it walks you down one page in five numbered cards:
 
 1. **Kind of Record**: search for and choose the kind of record to change, for example Contact. Only

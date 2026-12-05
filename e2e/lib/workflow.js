@@ -432,11 +432,13 @@ async function changeSetting(sf, section, label, value) {
 }
 
 /**
- * The Run Log row of a kind (Receipt Run, Acknowledgment Run) made since `since`,
+ * The Run Log row of a kind (API value: Receipt Run, Acknowledgment Run) made since `since`,
  * found in the database, then on the Run Log tab in BarnCRM Fundraising in the list view for
  * its kind, then on its own page. Returns the row.
  */
 async function expectInRunLog(sf, api, kind, since) {
+  // The picklist value is the API value; the list view and the record page show its label.
+  const kindLabel = kind === 'Acknowledgment Run' ? 'Thank-You Run' : kind;
   const row = await waitFor(
     () =>
       api.one(
@@ -449,8 +451,8 @@ async function expectInRunLog(sf, api, kind, since) {
   const main = sf.main();
   await main.getByRole('button', { name: /Select a List View/ }).click();
   await sf.page
-    // Each kind's list view is the kind in the plural: Receipt Runs, Acknowledgment Runs.
-    .getByRole('option', { name: new RegExp(`^${kind}s\\b`) })
+    // Each kind's list view is the kind's label in the plural: Receipt Runs, Thank-You Runs.
+    .getByRole('option', { name: new RegExp(`^${kindLabel}s\\b`) })
     .first()
     .click();
   await sf.waitLoaded();
@@ -460,7 +462,7 @@ async function expectInRunLog(sf, api, kind, since) {
   ).toBeVisible();
 
   await openRecord(sf, RUN_LOG_APP, row.Id);
-  await expect(sf.main().getByText(kind, { exact: true }).first()).toBeVisible();
+  await expect(sf.main().getByText(kindLabel, { exact: true }).first()).toBeVisible();
   return row;
 }
 

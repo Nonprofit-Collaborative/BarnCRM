@@ -47,7 +47,7 @@ Logic Model Builder has no app of its own. A logic model opens on its builder pa
 record page.
 
 Logic Model Builder has no org-wide settings yet: each logic model is set up on its own record.
-BarnCRM Settings has a **Logic Models** section with one row, **Open Logic Model Builder**, which opens
+BarnCRM Settings has a **Logic Model Builder** section with one row, **Open Logic Model Builder**, which opens
 the Logic Models tab. That row is also how BarnCRM knows Logic Model Builder is installed.
 
 ### Roles and Permission Sets
@@ -261,7 +261,7 @@ offers the starters your org can use, then **Saved Query**:
 Pick the template and the record it is about, then **Save**. BarnCRM writes the saved query in
 **Record Finder** for you, named after the template and the record (for example "Services Delivered:
 Tutoring"), as your own private query, then makes the indicator computed from it and works out its
-results as below. The query is an ordinary saved query: open it in Find to read, share or change
+results as below. The query is an ordinary saved query: open it in Record Finder to read, share or change
 it. A starter needs you to be able to save queries in Record Finder and read its object and fields; if you
 cannot, the builder says so and **Saved Query** still works.
 

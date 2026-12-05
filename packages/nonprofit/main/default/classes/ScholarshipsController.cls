@@ -1,5 +1,5 @@
 /**
- * The Scholarships and Grants page, the review board, the review panel and the award panel.
+ * The Scholarships Home page, the review board, the review panel and the award panel.
  * Thin by design: it
  * returns plain shapes and leaves the work to `ScholarshipReviews` and `ScholarshipAwards`, in
  * user mode. A refusal written for the person, or a save's own message, is shown as it is;
@@ -14,7 +14,7 @@ public with sharing class ScholarshipsController {
 		)
 		.showingDml();
 
-	/** One line of a list on the Scholarships and Grants page. */
+	/** One line of a list on the Scholarships Home page. */
 	public class Row {
 		@AuraEnabled
 		public Id id;

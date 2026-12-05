@@ -212,7 +212,7 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 | Fundraising Home and report charts | [fundraising-home.md](fundraising-home.md) | BarnCRM Nonprofit |
 | Importing gifts and donation matching | [gift-import.md](gift-import.md) | BarnCRM Nonprofit |
 
-### Gift Mirrors (Connections to Other Systems)
+### Gift Syncs (Connections to Other Systems)
 
 | Feature | Page | Package |
 |---|---|---|

@@ -83,11 +83,11 @@ the contacts that have no current membership (Record Finder's **Has no related r
 account. The date "today" is written into the query when you press **Open in Record Finder**, so press
 it again for an up-to-date list. The count and the list can differ, and the check says so:
 people kept as person accounts are in the count but not in the Record Finder list, because Record Finder lists one
-kind of record at a time; and the count leaves out people who have been erased, which Find
+kind of record at a time; and the count leaves out people who have been erased, which Record Finder
 cannot do because people who run Record Finder cannot read the erasure records, so it may list an erased
 contact. Org Checkup links the first five of the people counted.
 
-Each count stops at 2,000 and then says **More than 2,000**, the same as the most rows Find
+Each count stops at 2,000 and then says **More than 2,000**, the same as the most rows Record Finder
 shows at once. Record Finder's export reads every matching record.
 
 ## 5. How Open in Record Finder Works

@@ -55,10 +55,10 @@
     "LogicModels_Source_DateField": "{0} is not a date field. Choose a date or date and time field to place records in periods.",
     "LogicModels_Source_Invalid": "Choose a source, and for Computed a saved query, a date field and what to work out.",
     "LogicModels_Source_LastRun": "Last worked out {0}.",
-    "LogicModels_Source_NoQueries": "No saved queries yet. Build and save one in Find first.",
+    "LogicModels_Source_NoQueries": "No saved queries yet. Build and save one in Record Finder first.",
     "LogicModels_Source_NotComputed": "Only a computed indicator's results can be refreshed.",
     "LogicModels_Source_NotRunYet": "Not worked out yet.",
-    "LogicModels_Source_QueryHelp": "Build and save the query in Find. Leave dates out of it: each period adds its own.",
+    "LogicModels_Source_QueryHelp": "Build and save the query in Record Finder. Leave dates out of it: each period adds its own.",
     "LogicModels_Source_QueryMissing": "The saved query can't be found. It may have been deleted or not shared with you: choose another under Source.",
     "LogicModels_Source_QueryRefused": "The saved query can''t be used: {0}",
     "LogicModels_Source_RefreshFailed": "The results were not worked out. Try again. If it happens again, ask your BarnCRM admin to check the Error Log.",
@@ -70,8 +70,8 @@
     "LogicModels_Source_WorkedOut": "The results are worked out.",
     "LogicModels_Source_Working": "Working out results. This takes a few minutes; this panel updates when it is done.",
     "LogicModels_Starter_ChooseRecord": "Choose one of the records listed. The one chosen can no longer be found, or is not of the right kind.",
-    "LogicModels_Starter_Help": "Pick what to count and BarnCRM builds the saved query in Find for you, as your own private query. Choose Saved Query to use one you built.",
-    "LogicModels_Starter_NoFind": "You can't save queries in Find, so this indicator can't be built for you. Ask your BarnCRM admin, or choose Saved Query.",
+    "LogicModels_Starter_Help": "Pick what to count and BarnCRM builds the saved query in Record Finder for you, as your own private query. Choose Saved Query to use one you built.",
+    "LogicModels_Starter_NoFind": "You can't save queries in Record Finder, so this indicator can't be built for you. Ask your BarnCRM admin, or choose Saved Query.",
     "LogicModels_Starter_Unavailable": "That choice is not available in this org. Choose another, or choose Saved Query."
   }
 }

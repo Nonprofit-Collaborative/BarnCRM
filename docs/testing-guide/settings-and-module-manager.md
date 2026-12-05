@@ -499,7 +499,7 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | In an org where they were never scheduled, choose **Schedule Nightly Jobs**, then open Setup, **Scheduled Jobs**. | The names read "BarnCRM Fundraising Installment Top Up", "BarnCRM Fundraising Installments Overdue", "BarnCRM Fundraising Donor Levels" and "BarnCRM Fundraising Ask Reminders". When scheduled, the other two read "BarnCRM Fundraising Thank-Yous" and "BarnCRM Fundraising Pledge Reminders", and the two gift mirrors read "BarnCRM Fundraising Opportunity Sync" and "BarnCRM Fundraising Gift Transaction Sync". |
+| 1 | In an org where they were never scheduled, choose **Schedule Nightly Jobs**, then open Setup, **Scheduled Jobs**. | The names read "BarnCRM Fundraising Installment Top Up", "BarnCRM Fundraising Installments Overdue", "BarnCRM Fundraising Donor Levels" and "BarnCRM Fundraising Ask Reminders". When scheduled, the other two read "BarnCRM Fundraising Thank-Yous" and "BarnCRM Fundraising Pledge Reminders", and the two gift syncs read "BarnCRM Fundraising Opportunity Sync" and "BarnCRM Fundraising Gift Transaction Sync". |
 | 2 | Open **BarnCRM Settings**, **General**, panel **Nightly Jobs**. | Each scheduled job shows as scheduled; none is offered for scheduling again or shown twice. |
 | 3 | Open **Data Manager**, select **Import a File**, and open the **Template** picker. | Template names are in title casing, for example "Generic Gift List" and "NPSP: Opportunities and Payments". A template you renamed keeps your name. |
 | 4 | Open the **Programs Admin** permission set in Setup. | Its description names case notes and service deliveries. |
@@ -566,7 +566,7 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **BarnCRM Settings**, **Fundraising**, **Gift Mirrors and Exports**. | **Gift Transaction Sync paid status** is a dropdown showing `Paid` (the default, with the Default badge); it lists only the active Gift Transaction Status values. |
+| 1 | Open **BarnCRM Settings**, **Fundraising**, **Gift Syncs and Exports**. | **Gift Transaction Sync paid status** is a dropdown showing `Paid` (the default, with the Default badge); it lists only the active Gift Transaction Status values. |
 | 2 | Choose another value and save. | The save succeeds and the page keeps the choice. Recent changes lists it. |
 | 3 | In Setup, make that Status value inactive; reload the setting. | The dropdown still shows the saved value, and saving the section keeps it. |
 | 4 | In an org without Nonprofit Cloud, open the same setting. | A text box showing `Paid`; any text saves. |
@@ -580,7 +580,7 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 |---|---|---|
 | 1 | Open **BarnCRM Settings**, **Modules**. | **BarnCRM Form Builder** and **BarnCRM Logic Model Builder** read **Installed**. |
 | 2 | Open the **Forms** section (under People), then select **Open Forms**. | The Forms tab opens on its list view. |
-| 3 | Open the **Logic Models** section (under Programs), then select **Open Logic Model Builder**. | The Logic Models tab opens on its list view. |
+| 3 | Open the **Logic Model Builder** section (under Programs), then select **Open Logic Model Builder**. | The Logic Models tab opens on its list view. |
 | 4 | In an org with Core only, open **BarnCRM Settings**. | No Form Builder or Logic Model Builder section; **Modules** lists both as not installed. |
 
 ## T-SET-29: Admin and Read Only Permission Sets Match Staff

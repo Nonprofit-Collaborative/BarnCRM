@@ -26,7 +26,7 @@ Fundraising Staff) cannot work with people or households. For example:
 
 - An error that says "Access to entity 'Contact' denied" or "Access to entity 'Account' denied".
 - Empty lists of people, households or organizations, although the records exist.
-- A Find that returns nothing for a query that returns records for you.
+- A Record Finder query that returns nothing for a query that returns records for you.
 - Access Manager refusing to give a role or an extra permission, or the Access page showing the
   cards with no buttons, for someone who holds BarnCRM Access Manager.
 - Reports or dashboards missing for someone who holds a Fundraising or Volunteers permission set.

@@ -82,17 +82,17 @@ public with sharing class SettingSections {
 	/** The Forms module's row, which opens its Forms tab and announces the module. */
 	@NamespaceAccessible
 	public static final String FORMS = 'Forms';
-	/** The Logic Models module's row, which opens its Logic Models tab. */
-	public static final String LOGIC_MODELS = 'Logic Models';
+	/** The Logic Model Builder module's row, which opens its Logic Models tab. */
+	public static final String LOGIC_MODELS = 'Logic Model Builder';
 	/** Governance Hub's reminder and acknowledgment settings. */
 	@NamespaceAccessible
 	public static final String CORPORATE_HUB = 'Governance Hub';
 	/** The Payments module's processor, mode and currency, and the link to Payments Setup. */
 	@NamespaceAccessible
 	public static final String PAYMENTS = 'Payments';
-	/** The Scholarships and Outbound Grants module's reminder settings. */
+	/** The Grantmaking module's (Scholarships and Awards) reminder settings. */
 	@NamespaceAccessible
-	public static final String SCHOLARSHIPS = 'Scholarships and Outbound Grants';
+	public static final String SCHOLARSHIPS = 'Grantmaking';
 	/** The Memberships module's renewal reminders and gift renewals. */
 	@NamespaceAccessible
 	public static final String MEMBERSHIPS = 'Memberships';

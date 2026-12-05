@@ -88,7 +88,7 @@ Only point it at a scratch or test org: the tests create, change and delete reco
 | | Gift allocations | Edit Funds on a gift of 100: two of the test's funds at 60 and 40, Save; two allocations. |
 | | Stewardship plan template | Stewardship Plan Setup: New Plan (name, minimum amount typed), Save; Add Step (subject, days after start typed), Save; the template and its step. |
 | | Run Log: statement run | A year end statement run for 2001 (no gifts, so no statement is issued); the run appears in the Run Log, in its list view, as Receipt Run. |
-| | Run Log: thank-you run | A letter run as above; the run appears in the Run Log as Acknowledgment Run. |
+| | Run Log: thank-you run | A letter run as above; the run appears in the Run Log as Thank-You Run. |
 | `volunteers.spec.js` | Job, shift, sign-up | New Volunteer Job on its tab, a shift on it, Add Sign-Up on the shift; one sign-up for the person. |
 | `forms.spec.js` | Publish and submit | A draft form asking name and email; Publish in the Form Builder; Fill In tab, Submit; a submission and the person it added. |
 | `events.spec.js` | Ticket type and attendee | An event; Tickets, New Ticket Type; Registrations, New Registration on that ticket; one registration for the person. |
@@ -118,7 +118,7 @@ Only point it at a scratch or test org: the tests create, change and delete reco
 Receipt and thank-you runs are kept in the Run Log (Core's Merge Journal object, with
 a Kind field naming the run). Each of the two Run Log tests starts a run, finds its row, opens
 the Run Log tab in BarnCRM Fundraising, picks the list view for its kind (Receipt Runs,
-Acknowledgment Runs), sees the row listed, and opens it. They skip when the Run
+Thank-You Runs), sees the row listed, and opens it. They skip when the Run
 Log tab is not in the org.
 
 ## Screens That Send JSON Text

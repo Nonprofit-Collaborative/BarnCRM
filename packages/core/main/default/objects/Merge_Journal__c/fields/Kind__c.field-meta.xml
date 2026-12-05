@@ -39,7 +39,7 @@
       <value>
         <fullName>Acknowledgment Run</fullName>
         <default>false</default>
-        <label>Acknowledgment Run</label>
+        <label>Thank-You Run</label>
       </value>
     </valueSetDefinition>
   </valueSet>

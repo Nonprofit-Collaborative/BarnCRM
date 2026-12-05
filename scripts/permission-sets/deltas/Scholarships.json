@@ -1,6 +1,6 @@
 {
   "Admin": {
-    "label": "Scholarships Admin",
+    "label": "Grantmaking Admin",
     "description": ["Everything in Grantmaking (Scholarships and Awards), delete, and Manage Scholarships (decide", "awards, assign reviewers, mark disbursements paid). Given to BarnCRM Admin holders."],
     "add": {
       "fieldPermissions": {
@@ -23,7 +23,7 @@
     }
   },
   "Read_Only": {
-    "label": "Scholarships Read Only",
+    "label": "Grantmaking Read Only",
     "description": ["Read every Grantmaking (Scholarships and Awards) record. Given to the Read Only role."],
     "readOnly": true
   }

@@ -149,7 +149,7 @@ Test contacts for the delete scripts: create three contacts with first names `De
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | As admin (without **BarnCRM Bulk Delete**), run any Record Finder query. | **Bulk Editor** is offered; **Bulk Delete** is not. |
-| 2 | Log in as read-only. Search the App Launcher for "Find", "Bulk Editor" and "Data Manager". | None of these BarnCRM tabs is found. |
+| 2 | Log in as read-only. Search the App Launcher for "Record Finder", "Bulk Editor" and "Data Manager". | None of these BarnCRM tabs is found. |
 | 3 | As admin, on **Access**, give staff **BarnCRM Record Finder and Export** only. Log in as staff and run a Record Finder query. | Neither **Bulk Editor** nor **Bulk Delete** is offered. No **Bulk Editor** tab in the App Launcher. |
 | 4 | As admin, give staff **BarnCRM Bulk Editor** as well. Log in as staff and run a Record Finder query. | **Bulk Editor** is offered in the **Change Records** menu, and the **Bulk Editor** tab is available. |
 | 5 | As staff, open the **Bulk Editor** tab. | The five Bulk Editor steps, then **Data Jobs** with "Start a change with Bulk Editor above, or from a saved query in Record Finder (Change Records, Bulk Editor). Recent Bulk Editor runs and their undo are listed here." and **Open Record Finder**. Only staff's own jobs are listed; **Show everyone's jobs** is not offered. |

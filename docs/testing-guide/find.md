@@ -143,7 +143,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Log in as read-only. Search the App Launcher for "Find". | No BarnCRM **Record Finder** tab. |
+| 1 | Log in as read-only. Search the App Launcher for "Record Finder". | No BarnCRM **Record Finder** tab. |
 | 2 | Log in as staff and repeat. | No **Record Finder** tab. |
 | 3 | As admin, on BarnCRM Settings, **Access**, give staff **BarnCRM Record Finder and Export** under **Extra Permissions**. Log in as staff again. | The **Record Finder** and **Data Manager** tabs are available. |
 | 4 | As staff, run a Contact query. | Results show. **Run**, the **Export** menu (**Export to CSV**, **Export to Excel**, **Export to Files**) and **Summarize** are offered; there is no **Change Records** menu (no **Bulk Editor** or **Bulk Delete**). Cells show no edit pencil. |

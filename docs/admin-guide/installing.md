@@ -30,7 +30,7 @@ stop mattering once BarnCRM is on AppExchange.
 |---|---|---|---|
 | Core | 1,886,210 | 1,253 | 35 |
 | Rollup Builder | 366,890 | 166 | 2 |
-| Nonprofit (Fundraising, Volunteers, Programs, Logic Models, Grants and Scholarships) | 1,361,961 | 727 | 67 |
+| Nonprofit (Fundraising, Volunteers, Programs, Logic Model Builder, Grants and Grantmaking) | 1,361,961 | 727 | 67 |
 | **These three** | **3,615,061** | **2,146** | **104** |
 | **Org limit** | 6,000,000 (can be raised) | 5,000 | 200 Enterprise, 2,000 Unlimited, 400 Developer |
 

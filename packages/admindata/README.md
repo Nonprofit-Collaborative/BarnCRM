@@ -89,7 +89,7 @@ sees totals of only the records they can read. In beta.
 - Permission sets: `Reporting_Admin`, `Reporting_Staff`, `Reporting_Read_Only`.
 - Tab: `Advanced_Reporting`. Setting Definition: `Reporting_Page` (section Advanced Reporting).
 - Static resources: `BarnHelp_Reporting` (help text), `BarnReporting_Templates` (the Board
-  Governance, Giving Overview, Scholarships and Grants and Volunteers dashboards).
+  Governance, Giving Overview, Scholarships and Awards and Volunteers dashboards).
 
 ## Address Verification
 

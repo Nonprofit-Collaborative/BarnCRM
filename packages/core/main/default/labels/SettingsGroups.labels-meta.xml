@@ -125,8 +125,8 @@
         <categories>Core</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Settings console, Fundraising page: box heading for the gift mirrors and exports</shortDescription>
-        <value>Gift Mirrors and Exports</value>
+        <shortDescription>Settings console, Fundraising page: box heading for the gift syncs and exports</shortDescription>
+        <value>Gift Syncs and Exports</value>
     </labels>
     <labels>
         <fullName>Core_SettingsGroup_OrganizationDetails</fullName>
