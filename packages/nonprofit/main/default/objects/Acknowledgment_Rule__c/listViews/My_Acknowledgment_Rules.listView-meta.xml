@@ -9,5 +9,5 @@
   <columns>Maximum_Amount__c</columns>
   <columns>Active__c</columns>
   <filterScope>Mine</filterScope>
-  <label>My Acknowledgment Rules</label>
+  <label>My Thank-You Rules</label>
 </ListView>

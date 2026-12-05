@@ -354,7 +354,7 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 | 7 | Search the console for `zip`, and click the **Organization ZIP code** result. | The console opens **Organization** and focuses the **Organization Address** block, not a separate row. |
 | 8 | As read-only (T-SET-13), open **Organization**. | The address boxes are greyed out and there is no **Save Address** button. |
 | 9 | Open **BarnCRM Settings**, **Organization** and clear all six boxes. Click **Save Address**. | "Organization address saved." A blank address is allowed. |
-| 10 | Enter a Street 2 `Suite 3` and the four required parts again and save. Issue a receipt (see [Fundraising receipts and acknowledgments](giving-receipts-and-acknowledgments.md)) or make a volunteer hours letter, and open the document. | The receipt letterhead shows the address as `14 Bridge Street`, `Suite 3`, `Springfield, IL 62701` on separate lines. A letter using `{OrganizationAddress}` shows `14 Bridge Street, Suite 3, Springfield, IL 62701` on one line. |
+| 10 | Enter a Street 2 `Suite 3` and the four required parts again and save. Issue a receipt (see [Fundraising receipts and thank-yous](giving-receipts-and-acknowledgments.md)) or make a volunteer hours letter, and open the document. | The receipt letterhead shows the address as `14 Bridge Street`, `Suite 3`, `Springfield, IL 62701` on separate lines. A letter using `{OrganizationAddress}` shows `14 Bridge Street, Suite 3, Springfield, IL 62701` on one line. |
 
 **Cleanup:** restore the address you noted in the prerequisites (or clear it) and save.
 
@@ -499,7 +499,7 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | In an org where they were never scheduled, choose **Schedule Nightly Jobs**, then open Setup, **Scheduled Jobs**. | The names read "BarnCRM Fundraising Installment Top Up", "BarnCRM Fundraising Installments Overdue", "BarnCRM Fundraising Donor Levels" and "BarnCRM Fundraising Ask Reminders". When scheduled, the other two read "BarnCRM Fundraising Acknowledgments" and "BarnCRM Fundraising Pledge Reminders", and the two gift mirrors read "BarnCRM Fundraising Opportunity Mirror" and "BarnCRM Fundraising Gift Transaction Mirror". |
+| 1 | In an org where they were never scheduled, choose **Schedule Nightly Jobs**, then open Setup, **Scheduled Jobs**. | The names read "BarnCRM Fundraising Installment Top Up", "BarnCRM Fundraising Installments Overdue", "BarnCRM Fundraising Donor Levels" and "BarnCRM Fundraising Ask Reminders". When scheduled, the other two read "BarnCRM Fundraising Thank-Yous" and "BarnCRM Fundraising Pledge Reminders", and the two gift mirrors read "BarnCRM Fundraising Opportunity Mirror" and "BarnCRM Fundraising Gift Transaction Mirror". |
 | 2 | Open **BarnCRM Settings**, **General**, panel **Nightly Jobs**. | Each scheduled job shows as scheduled; none is offered for scheduling again or shown twice. |
 | 3 | Open **Data Manager**, select **Import a File**, and open the **Template** picker. | Template names are in title casing, for example "Generic Gift List" and "NPSP: Opportunities and Payments". A template you renamed keeps your name. |
 | 4 | Open the **Programs Admin** permission set in Setup. | Its description names case notes and service deliveries. |

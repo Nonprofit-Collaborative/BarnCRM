@@ -5,5 +5,5 @@
   <fields>Order__c</fields>
   <fields>Channel__c</fields>
   <fields>Active__c</fields>
-  <label>Acknowledgment Rule Compact</label>
+  <label>Thank-You Rule Compact</label>
 </CompactLayout>

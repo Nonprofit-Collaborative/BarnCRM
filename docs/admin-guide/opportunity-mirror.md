@@ -170,9 +170,9 @@ pasting an ID another gift holds fails the save with a duplicate value error.
 Opportunity after the start date becomes a gift, including a sale. Use this direction only when
 won Opportunities in your org are donations.
 
-**Gifts from Opportunities are thanked twice.** They are ordinary gifts, so your acknowledgment
-rules apply. If your giving tool already sends the thank you, add an acknowledgment rule with
-channel None for gifts of type Other (see [Acknowledgments](acknowledgments.md)).
+**Gifts from Opportunities are thanked twice.** They are ordinary gifts, so your thank-you
+rules apply. If your giving tool already sends the thank you, add a thank-you rule with
+channel None for gifts of type Other (see [Thank-Yous](acknowledgments.md)).
 
 **Turning the mirror off and expecting the copies to go.** They stay. Switching it off stops the
 copying and deletes nothing.

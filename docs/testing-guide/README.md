@@ -62,7 +62,7 @@ page, even if that puts it out of reading order.
 | [Fundraising: commitments](giving-commitments.md) | COM | 11 | Pledges, recurring gifts, payments, nightly jobs, pledge reminders |
 | [Fundraising: asks](giving-asks.md) | ASK | 10 | Ask stages, the Ask Pipeline board, moving and closing asks, gifts and pledges from won asks, reopening (board and ask page), history, read only access, the donor's Next Ask Date from open asks, a person account as one donor |
 | [Fundraising: soft credits, tributes and matching](giving-soft-credits-tributes-matching.md) | CRED | 11 | Soft credits, tributes, matching gifts |
-| [Fundraising: receipts and acknowledgments](giving-receipts-and-acknowledgments.md) | RCPT | 16 | Receipts, year-end statements, void and reissue, receipt lock, acknowledgments, one-step gift and plan actions, runs on the Run Log |
+| [Fundraising: receipts and thank-yous](giving-receipts-and-acknowledgments.md) | RCPT | 16 | Receipts, year-end statements, void and reissue, receipt lock, thank-yous, one-step gift and plan actions, runs on the Run Log |
 | [Fundraising: ask cadence](giving-ask-cadence.md) | ASK | 2 | Next Ask Date, nightly reminder task, Who Is Due list |
 | [Fundraising: donor scoring](giving-donor-scoring.md) | RFM | 4 | Scores and segment on the donor, cutoffs, segment templates, wealth screening fields and import |
 | [Fundraising: refunds and write-offs](giving-refunds.md) | REF | 7 | Refunds and their effect on totals |

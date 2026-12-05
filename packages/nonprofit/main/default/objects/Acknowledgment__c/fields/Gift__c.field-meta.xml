@@ -5,7 +5,7 @@
   <deleteConstraint>Cascade</deleteConstraint>
   <label>Gift</label>
   <referenceTo>Gift__c</referenceTo>
-  <relationshipLabel>Acknowledgments</relationshipLabel>
+  <relationshipLabel>Thank-Yous</relationshipLabel>
   <relationshipName>Acknowledgments</relationshipName>
   <required>true</required>
   <type>Lookup</type>

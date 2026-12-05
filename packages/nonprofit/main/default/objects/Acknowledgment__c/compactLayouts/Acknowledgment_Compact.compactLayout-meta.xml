@@ -5,5 +5,5 @@
   <fields>Channel__c</fields>
   <fields>Status__c</fields>
   <fields>Sent_On__c</fields>
-  <label>Acknowledgment Compact</label>
+  <label>Thank-You Compact</label>
 </CompactLayout>

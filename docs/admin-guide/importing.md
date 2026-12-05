@@ -881,7 +881,7 @@ may create or edit records. Never listed, whatever your access:
 - BarnCRM's own bookkeeping (import templates, imports, import rows and journals, the error log,
   setting changes, automation settings, rollup definitions) and household membership rows,
   which households manage themselves. With Fundraising, receipts, receipt runs, receipt number
-  series and acknowledgments are never listed either.
+  series and thank-yous are never listed either.
 
 **People and organizations load by Update only.** Contacts and accounts can be updated by record
 ID, for example to load back an export you corrected in Excel, or by a field you choose, such

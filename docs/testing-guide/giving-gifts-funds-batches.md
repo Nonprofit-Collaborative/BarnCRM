@@ -203,7 +203,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core a
 | 4 | On **Quick Gift Entry**, enter a gift for Harper Garcia, 20, Cash, **Gift Date** in last month. Save. | Not saved; the message starts "The books are closed through", naming the date. |
 | 5 | Change **Gift Date** to today and save. | Saved. |
 | 6 | Open a Received sample gift dated last month. Its **Posting** card says it is dated in a closed period. Edit **Amount**, save. | Refused: "This gift is dated in a closed accounting period (the books are closed through ...), so its date, amount, donor, payment method, reference and funds cannot change..." |
-| 7 | Cancel, edit **Acknowledgment Status** instead, save. | Saved. |
+| 7 | Cancel, edit **Thank-You Status** instead, save. | Saved. |
 | 8 | Click **Refund or Write Off**, refund `10` with a reason. | Recorded; the refund gift is dated today. |
 | 9 | Back on **Accounting Periods**, set an earlier date and click **Save**. | Refused: "A closed period cannot be reopened here. Moving the date back or clearing it needs the Override Posting Lock permission..." |
 
@@ -324,9 +324,9 @@ Hal,Badfund,hal.badfund@example.org,30,2026-10-05,Cash,,Genral Fund,TX-T-3
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open any sample gift with a soft credit. | Tabs **Details**, **Credits and Tributes**, **Related**, with **Details** open: sections **Gift** and **Acknowledgment, Receipt and Recognition**. The sidebar shows **Posting**, **Gift Allocations** (with **Edit Funds**), **Receipt Actions** and the activity panel. |
+| 1 | Open any sample gift with a soft credit. | Tabs **Details**, **Credits and Tributes**, **Related**, with **Details** open: sections **Gift** and **Thank-You, Receipt and Recognition**. The sidebar shows **Posting**, **Gift Allocations** (with **Edit Funds**), **Receipt Actions** and the activity panel. |
 | 2 | Click **Credits and Tributes**. | The **Soft Credits** and **Tribute** cards. |
-| 3 | Click **Related**. | The **Gift Allocations**, **Refunds and Write-offs**, **Tributes** and **Acknowledgments** lists. |
+| 3 | Click **Related**. | The **Gift Allocations**, **Refunds and Write-offs**, **Tributes** and **Thank-Yous** lists. |
 | 4 | Open a sample pledge from the **Commitments** tab. | The payment schedule at the top, then tabs **Details** (sections **Commitment**, **Schedule**, **Totals**) and **Related** (the **Gifts** list). |
 
 **Cleanup:** none.

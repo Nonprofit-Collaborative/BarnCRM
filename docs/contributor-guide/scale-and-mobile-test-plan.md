@@ -54,13 +54,13 @@ time, failed rows and the top errors.
 | Full rollup recalculation | Rollups page, **Recalculate All** (`RollupFullRecalcBatch`) | Completes with no failed batches; Error Log has no limit errors; spot check 20 households and 20 contacts against a SOQL aggregate |
 | Household naming | **Recompute all households** on the household naming settings (`HouseholdNamingBatch`) | Completes; names match the naming preview for a sample |
 | Duplicate scan | **Scan for duplicates** (`DuplicateScanBatch`) | Completes; no batch reported as not checked; no CPU limit errors on the largest match groups |
-| Donor levels | Turn the feature on and build a ladder first (see "Donor levels and acknowledgments" below), then **Recalculate Now** on the Donor levels page (`DonorLevelController.recalculate()`, which starts `DonorLevelBatch`) | Completes with no failed batches; the rungs show donor counts that add up |
-| Acknowledgments | `AcknowledgmentRunService.startEmailRun()` from anonymous Apex (starts `AcknowledgmentBatch`), after the acknowledgment setup below | Completes with no failed batches; processed items match the "To acknowledge" gifts |
+| Donor levels | Turn the feature on and build a ladder first (see "Donor levels and thank-yous" below), then **Recalculate Now** on the Donor levels page (`DonorLevelController.recalculate()`, which starts `DonorLevelBatch`) | Completes with no failed batches; the rungs show donor counts that add up |
+| Thank-Yous | `AcknowledgmentRunService.startEmailRun()` from anonymous Apex (starts `AcknowledgmentBatch`), after the thank-you setup below | Completes with no failed batches; processed items match the "To acknowledge" gifts |
 | Field utilization | Org Optimizer, Field utilization section, choose the gift object and Contact (`FieldUtilizationController`) | Each call returns in under 30 seconds; no limit errors; no Error Log rows |
 | Import | Import wizard with a 250k-row file on tier 2 (a 25k-row file on tier 1), contacts plus gifts | Completes; rows processed per minute recorded; undo of the whole batch (`ImportUndoBatch`) completes |
 | Interactive pages | Open a household with 30 members, a contact with 500 gifts, the Giving dashboard, Find with a broad search | Each page usable in under 5 seconds; no `Too many query rows` error |
 
-Donor levels and acknowledgments need setup the load does not do, so do it after the loads (levels
+Donor levels and thank-yous need setup the load does not do, so do it after the loads (levels
 and a rule switched on earlier run in the gift triggers and change the load timings):
 
 - **Donor levels.** The feature is off until the organization turns it on, and
@@ -72,11 +72,11 @@ and a rule switched on earlier run in the gift triggers and change the load timi
   Giving, **Donor Levels**, create three rungs (for example Friend 100 to 1,000, Sustainer 1,000
   to 5,000, Leadership Circle 5,000 and up, as in the donor levels admin guide), turn **Donor
   levels** on in Giving, then **Recalculate Now**.
-- **Acknowledgments.** The generator loads every 10th gift (3,000) as "To acknowledge"
+- **Thank-Yous.** The generator loads every 10th gift (3,000) as "To acknowledge"
   (`--acknowledge-every`, 0 turns it off); the rest are "Not required". Gifts are only queued by a
   rule (the trigger leaves a gift with no matching rule as loaded), so the loaded status is what
   `AcknowledgmentBatch` finds. The batch still sends nothing without an active **Email** rule, so
-  for the full send path create one on the Acknowledgments page before starting the run, and
+  for the full send path create one on the Thank-Yous page before starting the run, and
   remember that every match sends an email (about 3,000 against the org's daily email limit; use
   a larger `--acknowledge-every` to shrink it).
 - **Field utilization** uses the 10-fields-per-call path only above 100,000 records of the

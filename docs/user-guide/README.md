@@ -38,7 +38,7 @@ Every BarnCRM module is in Beta right now: a **Beta** badge beside a module's na
 - [Pledges and recurring gifts](commitments.md): commitments, installments and paying them.
 - [The Ask Pipeline](ask-pipeline.md): tracking asks by step on a board, and closing them as won, declined or withdrawn.
 - [Refunds and write-offs](refunds.md): recording money that went back, and cancelling a pending gift.
-- [Receipts and acknowledgments](receipts-and-acknowledgments.md): receipts, thank-yous and stewardship plans.
+- [Receipts and thank-yous](receipts-and-acknowledgments.md): receipts, thank-yous and stewardship plans.
 - [Ask reminders](ask-reminders.md): a next ask date on a donor, the task that reminds you, and the Who Is Due list.
 
 ### Volunteers (Nonprofit Edition)

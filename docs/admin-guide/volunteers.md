@@ -438,7 +438,7 @@ at the person account's own **Email**, greeted by its first name.
 
 **Email limits.** Reminders go out through your Salesforce org's own email, so your org's daily
 limit on emails sent by Apex applies, and the same limit is shared with every other BarnCRM email
-(for example donor acknowledgments). Salesforce says what your edition allows under **Setup**,
+(for example donor thank-yous). Salesforce says what your edition allows under **Setup**,
 **Company Information**. When the limit is reached the rest are not sent: their stamps are
 cleared, a Warning in the **Error Log** counts them, and the next morning's run tries them again while
 their shift is still ahead. The emails come from the address of the person who scheduled the

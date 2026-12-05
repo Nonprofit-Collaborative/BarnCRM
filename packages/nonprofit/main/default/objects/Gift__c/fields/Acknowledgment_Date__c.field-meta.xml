@@ -3,7 +3,7 @@
   <fullName>Acknowledgment_Date__c</fullName>
   <externalId>false</externalId>
   <inlineHelpText>The date the thank you was sent.</inlineHelpText>
-  <label>Acknowledgment Date</label>
+  <label>Thank-You Date</label>
   <required>false</required>
   <trackTrending>false</trackTrending>
   <type>Date</type>

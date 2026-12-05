@@ -39,7 +39,7 @@ queries over everything you can read. You still cannot change records.
 |---|---|---|
 | Gifts, commitments, installments, allocations, soft credits, tributes | Read them | Enter, change or delete |
 | Funds, appeals, gift batches | Read them | Create, change or post |
-| Receipts, acknowledgments and rules; statement and acknowledgment runs on the Run Log (number, kind, status, counts and dates) | Read them | Issue receipts or send acknowledgments |
+| Receipts, thank-yous and rules; statement and thank-you runs on the Run Log (number, kind, status, counts and dates) | Read them | Issue receipts or send thank-yous |
 | Stewardship plans and templates, donor levels | Read them | Change them |
 | Quick Gift Entry | Nothing: the tab is not given | Enter gifts |
 | Fundraising reports and dashboards | Run them and view dashboards | Create or change reports and dashboards |
@@ -83,7 +83,7 @@ not offered, or say you do not have access.
   administrator for the Fundraising Staff Access permission set, or for edit access to this batch."
 - Issuing a receipt (Fundraising): "You do not have permission to issue receipts. Ask your
   administrator for the Fundraising Staff role."
-- Sending thank yous (Fundraising): "Sending thank yous needs the Send Acknowledgments permission.
+- Sending thank yous (Fundraising): "Sending thank yous needs the Send Thank-Yous permission.
   ..."
 - Approving hours (Volunteers): "You need the Manage Volunteers permission to approve, reject
   or reopen volunteer hours. Ask your BarnCRM administrator."

@@ -43,7 +43,7 @@ objects those rows name are not in the org yet.
 ## Fundraising
 
 Gifts, funds and allocations, commitments (pledges and recurring gifts) and installments, soft
-credits, tributes, matching gifts, appeals, acknowledgments and receipts, giving rollups and
+credits, tributes, matching gifts, appeals, thank-yous and receipts, giving rollups and
 dashboards, and gift batches.
 
 - **Objects:** `Gift__c`, `Gift_Allocation__c`, `Fund__c`, `Appeal__c` and the rest of the

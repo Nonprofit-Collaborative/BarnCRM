@@ -8,7 +8,7 @@ due date, a second email two weeks after, a letter a month after"), and BarnCRM 
 time it runs, which step each open installment is due for. Every reminder is recorded, so nobody
 has to guess whether a donor was already asked.
 
-It is built on the same pieces as [acknowledgments](acknowledgments.md): the email wording is a
+It is built on the same pieces as [thank-yous](acknowledgments.md): the email wording is a
 standard Salesforce email template, a letter is a spreadsheet you merge with your own letter, and
 the same permission and from address apply.
 

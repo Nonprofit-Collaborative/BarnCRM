@@ -156,7 +156,7 @@ whose name or last name holds the marker. The things a test can leave behind:
 | Change a setting | Days to keep Error Log entries at 364 or 365 instead of its value before |
 | Gift batch | The batch, its lines and its two gifts (a batch whose gifts were created may refuse deletion) |
 | Issue a receipt | The receipt, its PDF and the gift (a receipted gift is locked); Organization legal name left as `Zze2e Test Nonprofit` when it was blank |
-| Letter thank-yous, Run Log thank-you run | The letter rule (named with the marker), the gift, its acknowledgment, the run and its letter file; Send thank-yous left on |
+| Letter thank-yous, Run Log thank-you run | The letter rule (named with the marker), the gift, its thank-you, the run and its letter file; Send thank-yous left on |
 | Run Log statement run | The run row (a 2001 run with no statements) |
 | Volunteers | The job (named with the marker), its shift and the sign-up |
 | Forms | The form (named with the marker), its version and the submission |

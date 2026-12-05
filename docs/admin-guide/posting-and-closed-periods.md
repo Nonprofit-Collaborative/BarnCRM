@@ -19,7 +19,7 @@ were and the refund lands in the month it happened.
 Only gifts that are in the books are protected: Received, Refunded and Written off gifts that
 are not in-kind, the same gifts the accounting export writes. A Pending, Cancelled or in-kind
 gift is in no export file, so it stays editable. Everything that is not in the export stays
-editable on any gift: the appeal, the acknowledgment, the receipt, soft credits, tributes and
+editable on any gift: the appeal, the thank-you, the receipt, soft credits, tributes and
 the matching gift link.
 
 A gift batch that has been **Posted** is a different thing: it means the batch's lines became
@@ -58,7 +58,7 @@ You need the sample data, Jen with the **Accounting Export** permission set (wit
 4. Open one of those gifts. The **Posting** card on the right says when it was posted and by
    whom.
 5. As David, open the same gift, change its **Amount**, and save. BarnCRM refuses:
-   `This gift has been posted to accounting...`. Change the **Acknowledgment Status** instead: that
+   `This gift has been posted to accounting...`. Change the **Thank-You Status** instead: that
    saves.
 6. As David, click **Refund or Write Off** on the gift and refund 10. It works: the refund is a
    new gift dated today and is not posted. It will be in this month's export.

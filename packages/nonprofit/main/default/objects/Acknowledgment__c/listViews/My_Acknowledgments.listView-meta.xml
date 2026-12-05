@@ -8,5 +8,5 @@
   <columns>Status__c</columns>
   <columns>Sent_On__c</columns>
   <filterScope>Mine</filterScope>
-  <label>My Acknowledgments</label>
+  <label>My Thank-Yous</label>
 </ListView>

@@ -124,12 +124,12 @@ active and its BarnCRM copy not yet made. T-MIG-06 needs an org with NPSP.
 | 5 | Run and load the three soft credit steps. | On Ana's gift: Ben **Solicitor** for 300, Cara **Other** (custom role Soft Credit) for 50. On Test Org's gift: Ana with her NPSP role. No credit for Ana on her own gift. Each step **Verified**. |
 | 6 | Set **Opportunity mirror direction** to Opportunities to Gifts with a start date before the Opportunities, and click **Run Now**. | No new gift: each Opportunity already has its gift. |
 
-**Cleanup:** set the direction back to Off; undo the steps in reverse order; switch acknowledgments back on if they were on.
+**Cleanup:** set the direction back to Off; undo the steps in reverse order; switch thank-yous back on if they were on.
 
 ## T-MIG-09: Nonprofit Cloud Gifts and Soft Credits Copies Paid Gift Transactions Once
 
 **Purpose:** confirm the Nonprofit Cloud Gifts and Soft Credits kit (Fundraising) copies designations, commitments, paid gift transactions and soft credits with the right donors, and that neither a rerun nor the Gift Transaction mirror duplicates a gift.
-**Prerequisites:** an org with Nonprofit Cloud Fundraising (person accounts on) and Core, Rollup Builder and Fundraising deployed; admin user with **Salesforce Records Sync** and the Fundraising admin permission set; Gift Transaction mirror **Off**; **Send gift acknowledgments** off; a fund **General Fund** in BarnCRM. In Nonprofit Cloud: a Campaign **Spring Appeal**; gift designations **General Fund** and **Building Fund**; person account Ana with a recurring gift commitment of 25 every month; a paid gift transaction of 300 from Ana on Spring Appeal, designated 200 Building Fund and 100 General Fund, with a memorial tribute for "Grace" and a soft credit to person account Ben (role Solicitor, no amount); a paid gift transaction of 500 from business account **Test Org**; an unpaid gift transaction.
+**Prerequisites:** an org with Nonprofit Cloud Fundraising (person accounts on) and Core, Rollup Builder and Fundraising deployed; admin user with **Salesforce Records Sync** and the Fundraising admin permission set; Gift Transaction mirror **Off**; **Send gift thank-yous** off; a fund **General Fund** in BarnCRM. In Nonprofit Cloud: a Campaign **Spring Appeal**; gift designations **General Fund** and **Building Fund**; person account Ana with a recurring gift commitment of 25 every month; a paid gift transaction of 300 from Ana on Spring Appeal, designated 200 Building Fund and 100 General Fund, with a memorial tribute for "Grace" and a soft credit to person account Ben (role Solicitor, no amount); a paid gift transaction of 500 from business account **Test Org**; an unpaid gift transaction.
 
 | Step | Action | Expected result |
 |---|---|---|
@@ -140,7 +140,7 @@ active and its BarnCRM copy not yet made. T-MIG-06 needs an org with NPSP.
 | 5 | Run and load **Soft Credits**. | On Ana's gift: Ben **Solicitor** for 300. **Verified**. |
 | 6 | Set the Gift Transaction mirror to Gifts to Gift Transactions with a start date before the gifts, and click **Run Now**. | No new gift transaction: each copied gift already has its link. |
 
-**Cleanup:** set the mirror back to Off; undo the steps in reverse order; switch acknowledgments back on if they were on.
+**Cleanup:** set the mirror back to Off; undo the steps in reverse order; switch thank-yous back on if they were on.
 ## T-MIG-10: Nonprofit Cloud Relationships and Affiliations Copies Each Pair Once and Skips Households
 
 **Purpose:** confirm the Nonprofit Cloud Relationships and Affiliations kit (Mirror) copies relationships once per pair of people and affiliations with organizations only.

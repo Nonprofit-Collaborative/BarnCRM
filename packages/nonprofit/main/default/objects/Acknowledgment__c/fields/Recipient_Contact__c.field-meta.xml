@@ -5,7 +5,7 @@
   <deleteConstraint>SetNull</deleteConstraint>
   <label>Recipient Contact</label>
   <referenceTo>Contact</referenceTo>
-  <relationshipLabel>Acknowledgments</relationshipLabel>
+  <relationshipLabel>Thank-Yous</relationshipLabel>
   <relationshipName>Acknowledgments</relationshipName>
   <required>false</required>
   <type>Lookup</type>

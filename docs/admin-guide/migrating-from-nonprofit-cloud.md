@@ -254,7 +254,7 @@ Before you run it:
   permission set.
 - Set the Gift Transaction mirror ([Gift Transaction Mirror](gift-transaction-mirror.md)) to
   **Off** while the kit runs.
-- Turn off acknowledgment rules, so copied gifts send no thank-you letters.
+- Turn off thank-you rules, so copied gifts send no thank-you letters.
 - Check your completed status: the kit copies the status `Paid` only. Gifts with another
   status (pledged, unpaid, written off, refunded) are not copied.
 

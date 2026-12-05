@@ -15,13 +15,13 @@
   <enableSearch>true</enableSearch>
   <enableSharing>true</enableSharing>
   <enableStreamingApi>true</enableStreamingApi>
-  <label>Acknowledgment Rule</label>
+  <label>Thank-You Rule</label>
   <nameField>
     <label>Rule Name</label>
     <trackHistory>false</trackHistory>
     <type>Text</type>
   </nameField>
-  <pluralLabel>Acknowledgment Rules</pluralLabel>
+  <pluralLabel>Thank-You Rules</pluralLabel>
   <sharingModel>ReadWrite</sharingModel>
   <visibility>Public</visibility>
 </CustomObject>

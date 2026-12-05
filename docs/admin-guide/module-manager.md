@@ -100,7 +100,7 @@ cleans up her data, and check what removing a module would cost.
    Its automation stops (for example totals stop updating) and its records stay. Its tabs stay
    visible; to hide them from someone, change their role on the Access page." Click **Turn
    Off** to go ahead, or **Cancel** to leave it on. The row says **Installed and off**. Fundraising's
-   automation stops: new gifts are not added to totals and no acknowledgment is queued, until
+   automation stops: new gifts are not added to totals and no thank-you is queued, until
    you turn it back on. Automation that protects your records, such as the lock on a posted
    gift, keeps running. Your records stay exactly as they are.
 4. Click **Turn On**. The row says **Installed** again, Fundraising's automation runs again with every switch on

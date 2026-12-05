@@ -556,7 +556,7 @@ form at the top of that page:
 |---|---|---|---|
 | Fundraising, Thank-Yous | Add and verify the shared From address | Organization-Wide Addresses | No |
 | Fundraising, Thank-Yous | Allow the org to send email (Access level: All email) | Deliverability | Yes, with Check Again |
-| Fundraising, Thank-Yous | Write or change the thank you wording in an email template, folder BarnCRM Acknowledgments | Classic Email Templates | No |
+| Fundraising, Thank-Yous | Write or change the thank you wording in an email template, folder BarnCRM Thank-Yous | Classic Email Templates | No |
 | Receipts | Assign **Gift Record Page** as the org default for Gift, and **Fundraising Contact Record Page** and **Fundraising Account Record Page** to the BarnCRM app | Lightning App Builder (click Edit next to the page, then Activation) | No |
 | Fundraising, Campaign Sync | Campaign create and edit for the people who create appeals | Permission Sets (click the set, then Object Settings, Campaigns) | No |
 | Fundraising, Campaign Sync | **Marketing User** ticked on the user of each person who creates appeals | Users | No |

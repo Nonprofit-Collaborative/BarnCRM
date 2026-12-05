@@ -32,7 +32,7 @@ without a switch runs whenever its module is on):
 | 1:35 | Gift Transaction mirror | Fundraising | Gift Transaction mirror page, while the mirror is on |
 | 2:00 (the **Time of the nightly run** setting) | Rollup recalculation | Rollup Builder | Rollups page |
 | 2:40 | Connector cleanup: deletes finished recipe runs older than each recipe's Keep Runs Days and restarts a recipe clock that stopped (see [BarnCRM Connector](connector.md#the-recipe-clock)) | Connector | **Nightly Jobs** panel (on unless switched off) |
-| 2:45 | Acknowledgment emails | Fundraising | Acknowledgments page (off until switched on) |
+| 2:45 | Thank-You emails | Fundraising | Thank-Yous page (off until switched on) |
 | 3:00 | Volunteer schedules | Volunteers | No switch |
 | 3:15 | Pledge reminders | Fundraising | Pledge Reminders page (off until switched on) |
 | 3:40 | Indicator results | Logic Models | No switch |
@@ -43,7 +43,7 @@ without a switch runs whenever its module is on):
 
 In Setup, **Scheduled Jobs**, every Fundraising job reads "BarnCRM Fundraising" and its name:
 Installment Top Up, Installments Overdue, Donor Levels, Ask Reminders, Opportunity Mirror, Gift
-Transaction Mirror, Acknowledgments and Pledge Reminders.
+Transaction Mirror, Thank-Yous and Pledge Reminders.
 
 The rollup recalculation goes over every record once a week (Sunday unless the **Night of the
 full recalculation** setting says otherwise) and over what changed on the other nights; see
@@ -69,7 +69,7 @@ The panel shows:
 
 A result other than Done comes with a short reason. Done With Errors means the job finished but
 some of its records failed: the [Error Log](error-log.md) has the details. A job that keeps its
-own summary of what it did (the Fundraising installment, reminder and acknowledgment jobs) shows it
+own summary of what it did (the Fundraising installment, reminder and thank-you jobs) shows it
 under its result, and a job that is on but did not run when the last nightly run did is marked
 **Missed Last Run**.
 
@@ -80,8 +80,8 @@ People who can manage BarnCRM Settings also see, on each job's row:
 - **Run Now**, for a job that is safe to start by hand at any time (the Fundraising installment top
   up, installments overdue, pledge reminders and ask reminders). It starts the job's work now
   without waiting for tonight; the job still runs tonight as usual. Donor levels and
-  acknowledgment emails have no **Run Now** here: the **Donor Levels and Scores** page has its own
-  **Recalculate Now**, and acknowledgments are sent from the Acknowledgments page.
+  thank-you emails have no **Run Now** here: the **Donor Levels and Scores** page has its own
+  **Recalculate Now**, and thank-yous are sent from the Thank-Yous page.
 
 Every module's jobs, Fundraising's included, are on this one panel.
 
@@ -112,7 +112,7 @@ and applies to the whole organization:
 
 | Setting | Section | Default | Accepted | What is deleted |
 |---|---|---|---|---|
-| **Days to keep merge history** | Duplicate Matching | 365 | 30 to 3650 | Run Log entries of Kind Merge; every other kind (scan, deactivation, migration, household adoption, connection, receipt run and acknowledgment run) is kept until deleted (undo is offered for 15 days, so this does not shorten it) |
+| **Days to keep merge history** | Duplicate Matching | 365 | 30 to 3650 | Run Log entries of Kind Merge; every other kind (scan, deactivation, migration, household adoption, connection, receipt run and thank-you run) is kept until deleted (undo is offered for 15 days, so this does not shorten it) |
 | **Days to keep field history** | Field History | 730 | 30 to 3650 | The changes [Field History](field-history.md) kept |
 | **Days to keep settings changes** | General | 730 | 180 to 3650 | The record of who changed which setting |
 | **Days to keep import history** | Import | 365 | 30 to 3650 | Finished imports and bulk jobs, with their rows and journal, once they can no longer be undone; and imports abandoned in Draft, Parsing or Preview (started and never committed), with their staged rows |

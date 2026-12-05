@@ -5,7 +5,7 @@
 Some BarnCRM work takes longer than a page can wait for: an import, a Super Transformer run or bulk
 delete, undoing one of those, loading the sample data, recalculating every rollup, the field
 utilization count, the seasonal address swap, a duplicate scan, or recomputing every household
-name. With Fundraising installed, the year end statement run, sending acknowledgment emails and
+name. With Fundraising installed, the year end statement run, sending thank-you emails and
 recalculating donor levels count too. When you start one of these yourself, BarnCRM tells you when it is done. A notification
 appears under the bell at the top of every Salesforce page (and in the Salesforce mobile app),
 saying what finished, how it went in numbers, and where to look. Click it to open the job's own
@@ -47,7 +47,7 @@ Start with no sample data loaded.
 - **The person who started the job, and nobody else.** If Maria starts an import, Maria is told.
 - **Only jobs somebody started by hand.** The nightly rollup run, the nightly seasonal address
   swap run on a schedule and send nothing; their results
-  are on the Hub and the settings pages as before. With Fundraising, the nightly acknowledgment
+  are on the Hub and the settings pages as before. With Fundraising, the nightly thank-you
   send and the nightly donor level pass are quiet in the same way. Clicking **Run Now** or **Recalculate** on
   those pages does send one, because you are waiting for it. A Field Use count runs on
   its own tab while you watch it, so it sends none.
@@ -67,7 +67,7 @@ Start with no sample data loaded.
 | Duplicate scan | BarnCRM Settings, Duplicate Matching |
 | Household name recompute | BarnCRM Settings, People and Households, at the **Household Names and Greetings** box |
 | With Fundraising: year end statement run | The run's Run Log record |
-| With Fundraising: acknowledgment email send (Send now) | The run's Run Log record |
+| With Fundraising: thank-you email send (Send now) | The run's Run Log record |
 | With Fundraising: donor level recalculation (Recalculate now) | BarnCRM Settings, Fundraising |
 
 Removing the sample data runs as background batch jobs, like the load, and sends a

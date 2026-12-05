@@ -13,8 +13,8 @@
     <categories>Giving, Job Notifications</categories>
     <language>en_US</language>
     <protected>true</protected>
-    <shortDescription>Job notification: name of an acknowledgment send</shortDescription>
-    <value>Acknowledgment send</value>
+    <shortDescription>Job notification: name of a thank-you send</shortDescription>
+    <value>Thank-you send</value>
   </labels>
   <labels>
     <fullName>Giving_JobNotice_DonorLevels</fullName>

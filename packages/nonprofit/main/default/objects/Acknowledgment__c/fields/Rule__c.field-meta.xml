@@ -5,7 +5,7 @@
   <deleteConstraint>SetNull</deleteConstraint>
   <label>Rule</label>
   <referenceTo>Acknowledgment_Rule__c</referenceTo>
-  <relationshipLabel>Acknowledgments</relationshipLabel>
+  <relationshipLabel>Thank-Yous</relationshipLabel>
   <relationshipName>Acknowledgments</relationshipName>
   <required>false</required>
   <type>Lookup</type>
