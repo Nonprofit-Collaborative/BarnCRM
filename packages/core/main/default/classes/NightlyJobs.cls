@@ -118,7 +118,6 @@ public with sharing class NightlyJobs {
 		return new List<NightlyStep>{
 			SeasonalAddressScheduler.step(),
 			RecordRetentionBatch.step(),
-			SetupChangeCopyJob.step(),
 			EmptyHouseholdTidyScheduler.step(),
 			BackupSetSchedule.step(),
 			EngagementScoreJob.step(),

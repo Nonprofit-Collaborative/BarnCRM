@@ -114,9 +114,7 @@ called **Event Volunteers** (no license) if you do not have one to try this on.
   someone changed since (in Setup, or with another change here) is kept as it is now, and the
   change's result says how many were kept. A change is undone once.
 - **Where it is recorded.** Each change is a data job: **Recent Changes** lists the newest 20.
-  Salesforce also writes every row change to its Setup Audit Trail, which the
-  [Setup Changes](setup-changes.md) section copies every night (or press **Copy New Changes
-  Now** there).
+  Salesforce also writes every row change to its Setup Audit Trail.
 
 ## Large Orgs
 

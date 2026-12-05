@@ -17,7 +17,6 @@ The jobs in the run, by time of night:
 |---|---|---|---|
 | 0:30 | Seasonal Address Swap | Core | **Turn on seasonal addresses**, Addresses section |
 | 1:20 | Record Cleanup | Core | Always on; how long each kind of history is kept is set as below (the staged rows of finished imports follow **Delete import rows**, Import section) |
-| 1:30 | Setup Changes Copy | Core | Runs while BarnCRM Org Optimizer is installed |
 | 1:45 | Empty Household Tidy-Up | Core | **Delete empty households**, People and Households section |
 | 2:30 | Engagement Score | Core | **Turn on engagement score**, People and Households section (off until turned on); see [Engagement Score](engagement-score.md) |
 | 7:00 | Error Log digest | Core | **Schedule Daily Run** and **Stop Daily Run**, Error Log section |

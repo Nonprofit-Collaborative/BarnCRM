@@ -60,7 +60,6 @@ Before you start: an org from [Before you test](before-you-test.md), with Core a
 | 1 | Create a connection with Base URL `http://example.org`, then `https://user:pw@example.org`, then `https://example.org/?key=1`, then `https://example.org/{!$Credential.X}`. | Each refused with the address message; no new Named Credential in Setup. |
 | 2 | Run in Anonymous Apex as an admin: `ConnectorConnectionsController.deleteConnection('Barn_Org_Connection');` | Refused with `That is not a BarnCRM connection`; Core's `Barn_Org_Connection` is unchanged. |
 | 3 | Select **Replace Key** on the Secret URL connection and enter an address on another host. Then do it again with an address on the same host and another path. | The other host is refused: the host must stay the same. The same host is saved (`Key replaced`), the row still shows only the host and the new last four characters, and the Named Credential URL in Setup is the new address. Within a minute the Run Log has a **Key Replaced** row for it. |
-| 4 | On **Org Optimizer**, **Setup Changes**, press **Copy New Changes Now**, then **Refresh**, and search for `BarnConn_`. | The rows for the Secret URL connection show the address as its host and `/****` only, never its path. |
 
 **Cleanup:** None.
 

@@ -119,18 +119,14 @@ administrator would otherwise have to go looking for:
 - BarnCRM data jobs (imports, Super Transformer runs, bulk deletes and their undos) that failed since the
   last digest, up to ten, each with a link that opens it;
 - how many duplicate suggestions are waiting for review (counted only when the person who
-  scheduled the digest holds the BarnCRM Duplicate Review permission set);
-- how many Setup changes were kept (copied into the Setup Changes Log) this week, counted by
-  when each was kept, not when it was made, so a change copied late is counted once, in the
-  next digest (see [Setup Changes](setup-changes.md); counted only when the person who
-  scheduled the digest holds BarnCRM Admin, the only set that can read the log).
+  scheduled the digest holds the BarnCRM Duplicate Review permission set).
 
 An email is sent when there are new Error Log entries or something to report; when there is
 neither, nothing is sent. With no new entries the subject reads **BarnCRM: Weekly Admin
 Summary**. Like the rest of the digest, it counts and names; it never copies record content.
 The summary is on by default for a weekly digest. To turn it off,
 clear **Weekly admin summary** on the same page; it then stays off through later upgrades. A daily digest never carries it. The setting reads: the weekly
-summary reports BarnCRM jobs that failed this week, how many Setup changes were kept this week,
+summary reports BarnCRM jobs that failed this week,
 and two standing counts as they are when sent: org limits at 80 percent or more and duplicates
 waiting for review. If reading the admin summary fails, the failure is logged to the Error Log
 and the digest still goes, without the summary.

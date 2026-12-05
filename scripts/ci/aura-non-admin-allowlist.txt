@@ -74,7 +74,6 @@ ScholarshipReviews # not yet
 ScholarshipsController # not yet
 SetupAssistantController # admin only: Setup Assistant, needs Manage BarnCRM Settings
 SetupAssistantService # admin only: called only by the Setup Assistant
-SetupChangeController # admin only: Setup Changes log, needs Manage BarnCRM Settings
 ShiftScheduleController # not yet
 StewardshipPlanController # not yet
 TerritoryController # not yet

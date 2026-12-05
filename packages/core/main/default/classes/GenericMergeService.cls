@@ -30,8 +30,7 @@ public with sharing class GenericMergeService {
 		'import_row__c',
 		'merge_journal__c',
 		'nightly_job__c',
-		'setting_change__c',
-		'setup_change__c'
+		'setting_change__c'
 	};
 
 	/** One field of the two records, as the merge page compares them. */

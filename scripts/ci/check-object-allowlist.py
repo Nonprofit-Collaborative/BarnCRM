@@ -139,7 +139,6 @@ ALLOWED = {
     "FlowDefinition": "a flow's active version, saved before Deactivate Org Flows and Validation Rules turns it off and put back by Restore. Tooling API, every edition with API access.",
     "WorkflowRule": "the org's workflow rules on the Automation tab. Tooling API, every edition with API access.",
     "PlatformEventSubscriberConfig": "the running user of the Connector Integration User lane's event trigger, written when an admin chooses the integration user. Tooling API text only, never compiled; every edition with platform events and API access.",
-    "SetupAuditTrail":"the Setup changes the nightly Setup Changes copy keeps beyond 180 days. Platform setup object, every edition; queried dynamically, read only.",
     "Site": "the org's active Salesforce Sites and their guest users, for public forms' Health Check and links. Setup object in every edition BarnCRM supports, read only.",
     "SiteDetail": "a Salesforce Site's secure address, for public form links. Setup object in every edition BarnCRM supports, read only.",
     # Setup objects. These are how a package inspects or assigns its own access.

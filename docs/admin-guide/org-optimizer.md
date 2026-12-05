@@ -29,10 +29,9 @@ the section, so a screen reader reads its name and you can Tab straight into it.
 | **AI-Readiness Export** | One zip for an AI tool you choose: a plain-language README, a schema.json of your kinds of record, fields and relationships, the data dictionary, data quality notes and, if you want, record files with sensitive fields left out or masked. BarnCRM calls no AI service. See [AI-Readiness Export](ai-readiness-export.md). | Administrators |
 | **Health Check** | Whether BarnCRM is set up the way it should be, with a fix for some findings. Runs only when you ask: opening it shows the last full run (when it ran and its counts, with **Run Again**), or **Run Health Check** when it has never run. See [Health Check](health-check.md). | Everyone who can open the page; only someone with **Manage BarnCRM Settings** can run a fix |
 | **Errors** | How many Error Log entries nobody has read, the most recent ones, **Mark Acknowledged**, and a link to the full Error Log. See [Error Log](error-log.md). | Administrators |
-| **Storage and Limits** | How much of your org's data and file storage, daily API requests, background jobs and single emails are used, each as a bar with a **Near Limit** badge at 80% or more, and how many records BarnCRM keeps for imports, undo, errors, saved field counts and Setup changes, at about 2 KB a record. Read only. For a holder of **BarnCRM Bulk Delete**, **Archive Records** opens Find ready to [archive](archive-by-query.md) old records to a file and free storage. For a holder of **BarnCRM Admin**, **View Archived Records** opens Data Manager's [Archived Records](archive-rules.md#6-archived-records-looking-records-up) panel. | Administrators |
+| **Storage and Limits** | How much of your org's data and file storage, daily API requests, background jobs and single emails are used, each as a bar with a **Near Limit** badge at 80% or more, and how many records BarnCRM keeps for imports, undo, errors, and saved field counts, at about 2 KB a record. Read only. For a holder of **BarnCRM Bulk Delete**, **Archive Records** opens Find ready to [archive](archive-by-query.md) old records to a file and free storage. For a holder of **BarnCRM Admin**, **View Archived Records** opens Data Manager's [Archived Records](archive-rules.md#6-archived-records-looking-records-up) panel. | Administrators |
 | **Unused Setup** | Setup nobody seems to use: active users who have not logged in for 90 days, permission sets nobody is assigned, reports not run for 365 days, email templates never used, flows left inactive, scheduled jobs owned by inactive users, objects near their custom field limit, and record types no record uses. Each line gives a count, up to five names and **Open in Setup**. Read only: you decide what to remove, in Setup. See section 5. | Administrators |
 | **Access Explorer** | Who can see or change what, and why: one person's (or one permission set's) object and field access with the profile, permission sets and groups that give it; who has access to one kind of record or field; BarnCRM's own permission sets with the Tab Access Check; a side-by-side comparison of two people or two permission sets; and a Modify All report of who holds Modify All Data, View All Data and object-level Modify All and View All, each read only with a CSV download; and **Change Field Access**, which gives or removes Read and Edit on your own permission sets with a preview and undo. See [Access Explorer](access-explorer.md) and [Field Access Manager](field-access-manager.md). | Administrators |
-| **Setup Changes** | Who changed what in Setup, and when, from the Salesforce Setup Audit Trail, kept beyond Salesforce's 180 days (two years unless you change it). Filter by day, section and words, and download as CSV. A nightly job copies new changes; **Copy New Changes Now** copies them at once. Read only toward Setup. See [Setup Changes](setup-changes.md). | Administrators |
 | **Report Subscriptions** | BarnCRM's reports (every report in a BarnCRM folder you can see, such as New Versus Retained Donors, LYBUNT Donors or Errors Logged by Day), each a link to the report and, once the org connection is set up, a **Subscribe** button: choose **Daily**, **Weekly** (and the day) or **Monthly** (and the date), and the time in your own time zone, then **Save**. A background job creates your own Salesforce report subscription through the org connection (`Barn_Org_Connection`), or updates it if you already subscribe to that report, and the line under the report says **Subscribed** or why not. Salesforce sends the email; change or remove the subscription from the report's own **Subscribe** button. Salesforce allows each person 7 report subscriptions in most orgs; when none are left the page says so. Subscribing here needs **BarnCRM Metadata Admin**, Customize Application and Modify Metadata (the connection's own rule); anyone else opens the report and uses its **Subscribe** button. See [Creating a New Field From an Import](import-new-fields.md) for the connection. | Administrators |
 
 "Administrators" means anyone with the **Manage BarnCRM Settings** permission, which the
@@ -55,8 +54,8 @@ already known:
 `c__section=` and the section's name to the page address, for example
 `/lightning/n/Data_Hygiene?c__section=healthCheck` (once BarnCRM has a namespace, the key and
 the tab carry its prefix instead of `c__`). The names are `overview`, `quality`,
-`fieldUtilization`, `dataDictionary`, `aiExport`, `healthCheck`, `errors`, `storage`, `setup`,
-`setupChanges` and `accessExplorer`. A name you cannot use, or one the page does not know,
+`fieldUtilization`, `dataDictionary`, `aiExport`, `healthCheck`, `errors`, `storage`, `setup`
+and `accessExplorer`. A name you cannot use, or one the page does not know,
 leaves the page on **Overview**. Opening **Health Check** this way shows the last run; it does
 not start a new one.
 
@@ -101,11 +100,8 @@ Start from the sample data (see [Sample data](sample-data.md)).
    used, and **What BarnCRM Stores** lists the sample data's import and error records.
 6. Choose **Unused Setup**. In a fresh org most lines say **0**; any with a count list the
    first five names, and **Open in Setup** takes you to the page where you can remove them.
-7. Choose **Setup Changes** and press **Copy New Changes Now**, then **Refresh** after a minute:
-   the last 180 days of Setup changes are listed, newest first. Type a field's name in
-   **Search** to see who changed it.
-8. Go back to **Data Quality** and press **Recount**: the counts are fresh each time you ask.
-9. Choose **Overview**. The **Data Quality**, **Health Check** and **Storage and Limits** tiles
+7. Go back to **Data Quality** and press **Recount**: the counts are fresh each time you ask.
+8. Choose **Overview**. The **Data Quality**, **Health Check** and **Storage and Limits** tiles
    now carry badges for what you just looked at.
 
 ## 4. Why Sections Load Only When Opened
@@ -186,5 +182,4 @@ what it covers and leaves the rest to Setup. Open **Setup**, **Flows**, **Apex C
 ## Field Reference
 
 Org Optimizer itself adds no object and no field. Each section reads and writes what its own
-page in this guide lists; the Setup Changes section keeps its copy in **Setup Change** records
-(see [Setup Changes](setup-changes.md)).
+page in this guide lists.

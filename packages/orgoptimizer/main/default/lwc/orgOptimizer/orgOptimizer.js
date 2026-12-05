@@ -19,7 +19,6 @@ import HEALTH_CHECK from '@salesforce/label/c.Core_HealthCheck_Title';
 import ERRORS from '@salesforce/label/c.Core_OrgOptimizer_Errors';
 import STORAGE from '@salesforce/label/c.Core_OrgOptimizer_Storage';
 import SETUP from '@salesforce/label/c.Core_OrgOptimizer_Setup';
-import SETUP_CHANGES from '@salesforce/label/c.Core_SetupChanges_Title';
 import REPORT_SUBSCRIPTIONS from '@salesforce/label/c.Core_ReportSubscriptions_Title';
 import RUN_HEALTH_CHECK from '@salesforce/label/c.Core_OrgOptimizer_RunHealthCheck';
 import HEALTH_CHECK_NOT_RUN from '@salesforce/label/c.Core_OrgOptimizer_HealthCheckNotRunHeading';
@@ -85,7 +84,6 @@ export default class OrgOptimizer extends LightningElement {
     errors: ERRORS,
     storage: STORAGE,
     setup: SETUP,
-    setupChanges: SETUP_CHANGES,
     reportSubscriptions: REPORT_SUBSCRIPTIONS,
     runHealthCheck: RUN_HEALTH_CHECK,
     get healthCheckIntro() {
@@ -193,12 +191,6 @@ export default class OrgOptimizer extends LightningElement {
           SETUP,
           helpText('Core', 'Core_OrgOptimizer_SetupText'),
           'standard:settings'
-        ),
-        this.tile(
-          'setupChanges',
-          SETUP_CHANGES,
-          helpText('Core', 'Core_OrgOptimizer_SetupChangesText'),
-          'standard:timeslot'
         ),
         this.tile(
           'reportSubscriptions',
@@ -354,10 +346,6 @@ export default class OrgOptimizer extends LightningElement {
 
   get setupOpened() {
     return Boolean(this.opened.setup);
-  }
-
-  get setupChangesOpened() {
-    return Boolean(this.opened.setupChanges);
   }
 
   get reportSubscriptionsOpened() {

@@ -13,8 +13,8 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | In the BarnCRM app, open the **Org Optimizer** tab. | The page name **Org Optimizer** once (no second title card), then **What in your org needs attention, one section at a time.** On your first visit **About This Tool** is open with a **Learn More** link that opens the admin guide in a new tab. **Overview** is selected. |
-| 2 | Read **Overview**. | Tiles with an icon and one line each, under **Check Your Data** (**Data Quality**, **Field Use**, **Data Dictionary**, **AI-Readiness Export**) and **Check Your Setup** (**Health Check**, **Errors**, **Storage and Limits**, **Unused Setup**, **Setup Changes**, **Access Explorer**). **Errors** has a badge (**{n} New** or **All Clear**); **Health Check** has **Not Run Yet** on a new org, otherwise the last run's result. No **Duplicates** (they are on the **Duplicate Matching** tab). |
-| 3 | Look at the section list on the left. | The same look as **BarnCRM Settings**: each section with its icon (the Overview tile's icon), **Overview** first, then **Check Your Data** (**Data Quality**, **Field Use**, **Data Dictionary**, **AI-Readiness Export**) and **Check Your Setup** (**Health Check**, **Errors**, **Storage and Limits**, **Unused Setup**, **Setup Changes**, **Access Explorer**). Each section has one heading and no card inside the page's card. |
+| 2 | Read **Overview**. | Tiles with an icon and one line each, under **Check Your Data** (**Data Quality**, **Field Use**, **Data Dictionary**, **AI-Readiness Export**) and **Check Your Setup** (**Health Check**, **Errors**, **Storage and Limits**, **Unused Setup**, **Access Explorer**). **Errors** has a badge (**{n} New** or **All Clear**); **Health Check** has **Not Run Yet** on a new org, otherwise the last run's result. No **Duplicates** (they are on the **Duplicate Matching** tab). |
+| 3 | Look at the section list on the left. | The same look as **BarnCRM Settings**: each section with its icon (the Overview tile's icon), **Overview** first, then **Check Your Data** (**Data Quality**, **Field Use**, **Data Dictionary**, **AI-Readiness Export**) and **Check Your Setup** (**Health Check**, **Errors**, **Storage and Limits**, **Unused Setup**, **Access Explorer**). Each section has one heading and no card inside the page's card. |
 | 3a | Choose **Storage and Limits** in the list with the keyboard (Tab to the list, arrow keys, Enter). | The section opens and the focus moves to it; a screen reader reads **Storage and Limits**. |
 | 3b | Narrow the window below tablet width (or open the page on a phone). | The list is replaced by a **Show** box at the top. Choose **Unused Setup** in it: the section opens below and the focus moves to it. Widen the window again: the list is back with **Unused Setup** selected. |
 | 4 | Select the **Errors** tile. | The **Errors** section opens with the **Error Log** card: a count of new entries (or **Nothing has gone wrong. There is nothing to read here.**) and **Open the Error Log**. |
@@ -248,35 +248,13 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | Open **BarnCRM Settings**, **Error Log**. Set **Digest frequency** to **Once a week**. | **Send weekly admin summary** is shown ticked with a **Default** badge. |
-| 2 | In **Error Digest**, click **Send Now** in an org with no new entries, no failed jobs, no duplicates waiting, no limit at 80 percent and no Setup change kept since the last digest. | The panel says there was nothing new and no email goes out. |
+| 2 | In **Error Digest**, click **Send Now** in an org with no new entries, no failed jobs, no duplicates waiting, and no limit at 80 percent. | The panel says there was nothing new and no email goes out. |
 | 3 | Make a Contact Import fail (load a file, then break the job) and, if the org has an active duplicate rule, save a duplicate Contact past the alert. Click **Send Now**. | An email arrives titled **BarnCRM: Weekly Admin Summary**. Under **Admin Summary** it lists **Failed BarnCRM jobs** with a link to each and **Duplicates waiting for review**. No record content is in it. |
 | 4 | Add a New Error Log entry (for example by running a failing action), then **Send Now**. | The email is titled **BarnCRM: 1 new Error Log entries** and carries the error counts first, then the **Admin Summary**. |
 | 5 | Untick **Send weekly admin summary**, save, and **Send Now** again after step 3's problems are still present. | No summary section is sent; with no new entries, no email. |
 | 6 | Set **Digest frequency** back to **Every day** and **Send Now** with a New entry. | The email has the error counts only, with no **Admin Summary**. |
-| 7 | Set **Digest frequency** to **Once a week** and tick **Send weekly admin summary**. In Setup, change the help text of any Contact field. Open **Org Optimizer**, **Setup Changes**, click **Copy New Changes Now**, wait a minute, then **Send Now** in **Error Digest**. | Under **Admin Summary**: **Setup changes since the last digest: {n} (see Org Optimizer, Setup Changes)**, counting your change (counted once, by when it was kept: a second **Send Now** after the next digest does not count it again). |
 
-**Cleanup:** Restore **Digest frequency** and **Send weekly admin summary** to their earlier values, and change the help text from step 7 back.
-
-## T-HC-16: Setup Changes Keeps Who Changed What
-
-**Purpose:** Confirm an admin can copy the Setup Audit Trail into BarnCRM, find a change by its words, day and section, download it, and that nobody else sees it.
-**Prerequisites:** admin (a System Administrator, so the trail can be read) and staff (see [Test users](before-you-test.md#test-users)). This script copies real Setup changes into **Setup Change** records; in a real-org sandbox that uses about 2 KB of data storage per change.
-
-| Step | Action | Expected result |
-|---|---|---|
-| 1 | As the admin, open **Org Optimizer**. | **Overview** has a **Setup Changes** tile under **Check Your Setup**: **Who changed what in Setup, and when, kept beyond Salesforce's 180 days.** |
-| 2 | Choose **Setup Changes** on an org where nothing has been copied yet. | **Nothing is kept yet. Press Copy New Changes Now to copy the last 180 days of Setup changes.** and **The nightly copy is not scheduled.** (or **This shows changes up to the last copy. New changes are copied every night at 1:30 and kept for 730 days. To see changes made since then, press Copy New Changes Now.** if Health Check already scheduled it). The empty state reads **No kept change matches these filters.** |
-| 3 | Click **Copy New Changes Now**. | **The copy has started and runs in the background.** The status line reads **A copy is running.** |
-| 4 | Wait a minute or two (longer in a busy org) and click **Refresh**. | **Kept: {n} changes, from {day} to {day}.**, the status line says the copy runs every night at 1:30 and keeps changes for 730 days, and the table lists changes newest first with **Changed At**, **Changed By**, **Logged In As**, **Section** and **What Changed**. |
-| 5 | In Setup, change the help text of any Contact field. Back on **Setup Changes**, click **Copy New Changes Now**, wait, then **Refresh**. | Your change is at the top, with your name in **Changed By** and the field in **What Changed**. |
-| 6 | Type the field's label in **Search** and click **Search**. | Only changes that mention it. Add a second word that is not in any of them: **No kept change matches these filters.** |
-| 7 | Clear **Search**. Choose a **Section**, and set **From** to today. | Only today's changes in that section. Set **To** to yesterday and click **Search**: **From is after To.** and nothing is asked of the server. |
-| 8 | Clear the filters and click **Download CSV**. | A file named **Setup_Changes-** and today's date ending .csv downloads, and **Saved {n} changes as CSV.** shows. Its header row is **Changed At**, **Changed By**, **Logged In As**, **Section**, **Action**, **What Changed**. |
-| 9 | In **BarnCRM Settings**, **Org Optimizer**, find **Days to keep setup changes**. Set it to `100` and click **Save**. | Shows **730** before you change it. Nothing is saved; the value is marked as outside its range (180 to 3,650). |
-| 10 | Open **Org Optimizer**, **Health Check**, and run it. | If the nightly jobs finding lists jobs, **Setup Changes Copy** is one of them unless step 3 already scheduled it. |
-| 11 | As staff (no Manage BarnCRM Settings), open **Org Optimizer**. | There is no **Setup Changes** tile or tab. |
-
-**Cleanup:** Change the help text from step 5 back. The copied **Setup Change** records stay until the nightly copy deletes them after **Days to keep setup changes**; nobody edits or deletes them by hand.
+**Cleanup:** Restore **Digest frequency** and **Send weekly admin summary** to their earlier values.
 
 ## T-HC-17: AI-Readiness Export Downloads a Pack With Sensitive Fields Handled
 
@@ -329,9 +307,8 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 | 9 | Back on **Change Field Access**, with both sets chosen, choose **Contact**, set **Access to the Kind of Record** to **No Access**, press **Add to Changes**, then **Preview**. | Per set: **Contact** **Read** to **No Access** with **Asked**, and **Email** and **Phone** **Read and Edit** to **No Access** with **Removed with the kind of record**. |
 | 10 | Press **Clear** under **Changes**. In **Recent Changes**, press **Undo** on the change from step 7 and confirm. | **Status** reads **Undone**. Look up `FAM Test One` again: it gives nothing. |
 | 11 | In Setup, give **FAM Test One** Read on Account, then add **Account**, **Read** here and press **Preview** but not **Apply**. In Setup, remove that Read again, then press **Apply Changes**. | Nothing is saved, and the page asks you to preview again, because the number of rows to change is different. |
-| 12 | Open **Org Optimizer**, **Setup Changes**, and press **Copy New Changes Now**. | Rows for **FAM Test One** and **FAM Test Two** field and object permission changes are listed. |
-| 13 | As staff (no Manage BarnCRM Settings), open **Org Optimizer**. | There is no **Access Explorer** tile, so **Change Field Access** is not reachable. |
-| 14 | As an admin who holds BarnCRM Admin but not Manage Profiles and Permission Sets, open **Change Field Access**. | **You need the Manage Profiles and Permission Sets permission to change field access.** and nothing to choose. |
+| 12 | As staff (no Manage BarnCRM Settings), open **Org Optimizer**. | There is no **Access Explorer** tile, so **Change Field Access** is not reachable. |
+| 13 | As an admin who holds BarnCRM Admin but not Manage Profiles and Permission Sets, open **Change Field Access**. | **You need the Manage Profiles and Permission Sets permission to change field access.** and nothing to choose. |
 
 **Cleanup:** In Setup, delete **FAM Test One** and **FAM Test Two**.
 

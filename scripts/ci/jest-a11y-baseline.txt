@@ -201,7 +201,6 @@ sessionScheduler
 settingsSearch
 settingsSetupNotes
 setupAssistant
-setupChangeLog
 setupStepCoexistence
 setupStepFields
 setupStepModules
