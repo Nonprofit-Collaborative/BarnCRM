@@ -23,11 +23,11 @@ the automation always runs. See "Automations that always run" below.
 Automation control is on as soon as BarnCRM is installed. There is nothing to enable
 and nothing to install: installing or upgrading each package creates the switch for every
 automation it ships, and leaves every switch you already have as you set it. If a switch is
-ever missing, the automation still runs, and Health Check names it and offers to restore it.
+ever missing, the automation still runs, and Org Checkup names it and offers to restore it.
 
 You will find it in these places:
 
-- **The Automation tab** in **BarnCRM Admin Console** (BarnCRM Admin
+- **The Automation Control tab** in **BarnCRM Admin Console** (BarnCRM Admin
   only). This is the full page. It opens with the page header every BarnCRM page shares,
   saying what the page is for. Its first card, **Pause and Catch Up**, holds the pause
   button and **Catch Up Now**. Its second card, **Automations**, holds the list of every
@@ -92,7 +92,7 @@ with its start and its end.
 Clicking **Resume Automation** early, or pausing again to get more time, replaces the
 scheduled end: the new length counts from the moment you click.
 
-If Health Check says **Automation Is Paused with No Automatic Resume**, a pause is in effect
+If Org Checkup says **Automation Is Paused with No Automatic Resume**, a pause is in effect
 that nothing is set to end: usually one started before this version of BarnCRM, or one
 set somewhere other than this page. Open this page, click **Resume Automation**, and pause
 again for a set time if you still need to.
@@ -246,7 +246,7 @@ Selecting it again while a catch-up is still waiting or running does nothing but
 catch-up is already running", so two runs never overlap.
 Anything else that was skipped (a preferred email or phone copied to the
 standard field, an address copied to its household, the other side of a relationship) is caught
-up by saving those records again, for example with **Bulk Update** changing nothing but a
+up by saving those records again, for example with **Bulk Editor** changing nothing but a
 harmless field.
 
 ## Automations That Are Flows

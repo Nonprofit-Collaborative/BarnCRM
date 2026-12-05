@@ -34,9 +34,9 @@ Settings** permission to install, turn on, turn off, or check what an uninstall 
 Which modules are listed depends on the edition chosen in first-run setup (see
 [BarnCRM Settings, First-run setup](barncrm-settings.md#first-run-setup)). The Standard Edition (or no edition chosen yet) lists
 Core and the 11 modules both editions offer: BarnCRM Rollup Builder,
-BarnCRM Event Management, BarnCRM Forms, BarnCRM Portal Builder, BarnCRM Address Verification,
+BarnCRM Events, BarnCRM Forms, BarnCRM Portal Builder, BarnCRM Address Verification,
 BarnCRM Payments, BarnCRM Memberships,
-BarnCRM Project Management, BarnCRM Advanced Reporting,
+BarnCRM Projects, BarnCRM Advanced Reporting,
 BarnCRM Migration (the Migration Assistant) and
 BarnCRM Org Optimizer. The Nonprofit Edition lists all 18: those 12 plus BarnCRM Fundraising, BarnCRM Volunteers,
 BarnCRM Programs, BarnCRM Logic Models, BarnCRM Grants and BarnCRM Scholarships and Outbound
@@ -63,7 +63,7 @@ one. Rollup Builder has no app of its own: its **Rollup Builder** tab is in **Ba
 Admin Console**, Event Management
 and Project Management have their own apps (**BarnCRM Events**, **BarnCRM Projects**);
 Memberships shares **BarnCRM Members and Partners** with Core's Governance Hub; Scholarships and Outbound
-Grants joins **BarnCRM Grants**. Forms, Portal Builder and BarnCRM Connector have no app: their
+Grants joins **BarnCRM Grants**. Forms, Portal Builder and BarnCRM Integration Builder have no app: their
 pages are in **BarnCRM Console** and **BarnCRM Admin Console** (see
 [The BarnCRM Apps](barncrm-app.md)). No module app has a Settings tab: Volunteers' settings are the **Volunteers** section of
 BarnCRM Settings, and the BarnCRM Fundraising app has no Settings tab. (Some module settings
@@ -137,8 +137,8 @@ notice goes away. For Core, the install gives the BarnCRM Admin role to the inst
 Setup gives it to you only when you also hold Salesforce's **Assign Permission Sets** (or
 **Manage Users**) permission, as giving a role on the Access page does, and otherwise runs the
 other steps without it. The steps only add what is missing, so pressing it twice does no harm. It is
-recorded under **Recent Changes** in BarnCRM Settings. Health Check reports the same thing (see
-[Health Check](health-check.md#how-a-fix-button-works)).
+recorded under **Recent Changes** in BarnCRM Settings. Org Checkup reports the same thing (see
+[Org Checkup](health-check.md#how-a-fix-button-works)).
 
 Setup is what gives anyone the **Manage BarnCRM Settings** permission, so an org where it never
 ran can have nobody who holds it. While no active user in the org holds that permission, a user

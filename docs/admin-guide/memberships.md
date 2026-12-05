@@ -237,5 +237,5 @@ off.
 |---|---|
 | A gift did not renew a membership | The level's Fund ID, the gift is Received and allocated to that fund, the gift meets the level's dues, Renew memberships from gifts is on, the gift is from the last 45 days |
 | Email Payment Link says Payments is not ready | Payments is installed, turned on and its keys are entered on Payments Setup |
-| A paid membership is still Pending | Payments processing is scheduled (Health Check); payments are applied every 15 minutes |
+| A paid membership is still Pending | Payments processing is scheduled (Org Checkup); payments are applied every 15 minutes |
 | No reminder was sent | Reminders are on, the membership has a contact with an email address who has not opted out, and the reminder template exists and is active |

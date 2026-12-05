@@ -1,6 +1,6 @@
 # Payments
 
-Scripts for the optional BarnCRM Payments module: settings and connecting through Named Credentials, Health Check, a Stripe and a PayPal test payment end to end, refunds, each processor event used once, abandoned checkouts and access. Setup detail: [Payments](../admin-guide/payments.md). Online giving through Zapier is guidance only and has no script.
+Scripts for the optional BarnCRM Payments module: settings and connecting through Named Credentials, Org Checkup, a Stripe and a PayPal test payment end to end, refunds, each processor event used once, abandoned checkouts and access. Setup detail: [Payments](../admin-guide/payments.md). Online giving through Zapier is guidance only and has no script.
 
 Before you start: an org from [Before you test](before-you-test.md), with Core and Payments deployed, an active Salesforce Site, a Stripe account in test mode and a PayPal developer account with a sandbox app and a sandbox buyer. No module charges through Payments yet, so the scripts start a checkout from **Developer Console**, **Debug**, **Open Execute Anonymous Window**, with:
 
@@ -14,9 +14,9 @@ System.debug(api.call('startCheckout', new Map<String, Object>{
 
 Open the debug log and copy the `checkoutUrl` value into a browser.
 
-## T-PAY-01: Settings and Health Check
+## T-PAY-01: Settings and Org Checkup
 
-**Purpose:** confirm the settings show their defaults and Health Check lists what is missing.
+**Purpose:** confirm the settings show their defaults and Org Checkup lists what is missing.
 **Prerequisites:** admin (BarnCRM Admin, which gives Payments Admin).
 **Smoke:** yes
 
@@ -24,7 +24,7 @@ Open the debug log and copy the `checkoutUrl` value into a browser.
 |---|---|---|
 | 1 | Open **BarnCRM Settings**, **Payments**. | **Processor** Stripe, **Mode** Test, **Default currency** USD, and a **Payments Setup** link. |
 | 1a | Change **Default currency** to CAD and save. Reload the page. | The save shows Saving, then Saved; after the reload **Default currency** is still CAD. Set it back to USD. |
-| 2 | Open **Health Check**. | `Payment Processor Is Not Connected` for Stripe, `Payment Processing Is Not Scheduled` with **Schedule Payment Processing**, and, if the Site guest lacks it, `A Site Guest User Can't Receive Payment News` with **Give Payments Webhook Guest**. |
+| 2 | Open **Org Checkup**. | `Payment Processor Is Not Connected` for Stripe, `Payment Processing Is Not Scheduled` with **Schedule Payment Processing**, and, if the Site guest lacks it, `A Site Guest User Can't Receive Payment News` with **Give Payments Webhook Guest**. |
 | 3 | Select both fixes. | Both findings are gone after the page refreshes. **Setup > Scheduled Jobs** lists four `BarnCRM Payments Processing` jobs. |
 | 4 | Open **Payments Setup**. | "Processing is scheduled" and no **Schedule Processing** button. |
 | 5 | In **Setup > Scheduled Jobs**, delete the four `BarnCRM Payments Processing` jobs. Reload **Payments Setup**. | A warning that processing is not scheduled and a **Schedule Processing** button. |
@@ -42,11 +42,11 @@ Open the debug log and copy the `checkoutUrl` value into a browser.
 | 1 | Open **Payments Setup**. | A Stripe address and a PayPal address on your Site, ending `/payments/v1/stripe?token=` and `/payments/v1/paypal?token=`, a warning that the addresses need a token, and **Generate Token**. A Stripe and a PayPal card, each **Not connected**, naming its External Credential, principal and parameters (`SecretKey`; `ClientId, ClientSecret`) with the Setup steps. No box for a secret. |
 | 1a | Select **Generate Token** (no confirmation is asked). Copy both addresses. | Each address now ends with a 64-character token, with a warning that it is shown only once. The button reads **Regenerate Token**. |
 | 2 | Select **Check Connection** on the Stripe card before entering anything in Setup. | A message that Stripe could not be reached through its Named Credential; still **Not connected**. The **Error Log** has a row for it. |
-| 3 | In **Setup > Named Credentials > External Credentials**, open **BarnCRM Stripe**, edit the principal `Barn_Stripe_Key`, add the parameter `SecretKey` with your Stripe test secret key and save. Select **Check Connection** again. | `Stripe is connected (Test mode).`; the card reads **Connected**. `Payment Processor Is Not Connected` is gone from Health Check. |
+| 3 | In **Setup > Named Credentials > External Credentials**, open **BarnCRM Stripe**, edit the principal `Barn_Stripe_Key`, add the parameter `SecretKey` with your Stripe test secret key and save. Select **Check Connection** again. | `Stripe is connected (Test mode).`; the card reads **Connected**. `Payment Processor Is Not Connected` is gone from Org Checkup. |
 | 4 | Reload Payments Setup and look at the page's network responses. | No secret appears anywhere. |
-| 5 | In **BarnCRM Settings**, set **Mode** to Live. Open **Health Check**. | `Stripe Key Does Not Match the Mode`. Set **Mode** back to Test: the finding is gone. |
-| 6 | In Setup, change `SecretKey` to `sk_test_wrong` and open **Health Check**. | `Payment Processor Connection Failed`. Put the right key back; select **Check Connection**: connected again, and the finding is gone. |
-| 7 | Select **Disconnect** on the Stripe card. Select **Cancel** in the dialog "Disconnect Stripe?", then select **Disconnect** again and confirm. | Cancel changes nothing and the card stays connected. After confirming: **Not connected**, the Stripe **Disconnect** button is gone, and Health Check shows `Payment Processor Is Not Connected`. Select **Check Connection** to connect again. |
+| 5 | In **BarnCRM Settings**, set **Mode** to Live. Open **Org Checkup**. | `Stripe Key Does Not Match the Mode`. Set **Mode** back to Test: the finding is gone. |
+| 6 | In Setup, change `SecretKey` to `sk_test_wrong` and open **Org Checkup**. | `Payment Processor Connection Failed`. Put the right key back; select **Check Connection**: connected again, and the finding is gone. |
+| 7 | Select **Disconnect** on the Stripe card. Select **Cancel** in the dialog "Disconnect Stripe?", then select **Disconnect** again and confirm. | Cancel changes nothing and the card stays connected. After confirming: **Not connected**, the Stripe **Disconnect** button is gone, and Org Checkup shows `Payment Processor Is Not Connected`. Select **Check Connection** to connect again. |
 
 **Cleanup:** None (Stripe stays connected for T-PAY-03).
 
@@ -88,7 +88,7 @@ Open the debug log and copy the `checkoutUrl` value into a browser.
 | 2a | `curl -i -X POST <Stripe address without ?token=...> -d '{}'`, then again with a wrong token. | Both answers are 404 with an empty body. No Payment Event is added. |
 | 2b | On **Payments Setup**, select **Regenerate Token** and confirm. Post to the old address. | The addresses show a new token, with a warning that it is shown only once, and the old address answers 404. Put the new address in Stripe and PayPal. |
 | 2b1 | Reload **Payments Setup**. | The addresses end in `?token=` with nothing after it, a line says only a fingerprint of the token is kept, and the button reads **Regenerate Token**. The address copied in 2b still answers 400 to `curl -X POST <address> -d '{}'`. |
-| 2c | Optional: with the receiver at its hourly cap (500 events from one processor in an hour), post again. | The answer is 429; the **Error Log** gains one Warning for the hour (not one per post) and **Health Check** shows `Payment Receiver Hit Its Hourly Limit`. |
+| 2c | Optional: with the receiver at its hourly cap (500 events from one processor in an hour), post again. | The answer is 429; the **Error Log** gains one Warning for the hour (not one per post) and **Org Checkup** shows `Payment Receiver Hit Its Hourly Limit`. |
 | 3 | `curl -X POST <Stripe address> -H 'Content-Type: application/json' -d '{"id":"evt_forged123","type":"checkout.session.completed","data":{"object":{"client_reference_id":"<a Pending payment Id>"}}}'`, then process. | The answer is 200 and a Payment Event `stripe:evt_forged123` is **Received**. After processing it is **Rejected**, "Stripe has no event with this ID", and the payment is still **Pending**. |
 | 4 | Post the same body with `"type":"customer.created"`. | The answer is 200 and nothing is stored: Payments does not use that type. |
 

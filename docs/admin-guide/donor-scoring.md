@@ -12,7 +12,7 @@ Nothing is typed in. The three inputs are totals the Rollup Builder keeps on eve
 household and organization, so a score always agrees with the numbers printed beside it.
 The pattern shows in the **Giving** section of the donor's record and the scores in **Giving
 Details** below it, on the **Details** tab. Every one is a normal field,
-so Find can filter, sort and show them, and donor segments can use them.
+so Record Finder can filter, sort and show them, and donor segments can use them.
 
 | Score | What it measures | Where it comes from |
 |---|---|---|
@@ -78,7 +78,7 @@ accounts or both; scores already on records stay as they are.
 - **On the donor:** the **Giving** section shows the **Giving Pattern**; **Giving Details**
   shows the **Donor Score**, the three scores, days since the last gift, the recent gift count
   and recent giving.
-- **In Find:** choose **Giving Pattern**, **Donor Score** or any score as a column or a condition.
+- **In Record Finder:** choose **Giving Pattern**, **Donor Score** or any score as a column or a condition.
 - **In donor segments:** [Donor segments](donor-segments.md) has two starter templates,
   **Champions** and **Slipping Donors**.
 

@@ -19,8 +19,8 @@ Before you start:
    shape: Platform only, Sales or Service Cloud, NPSP installed, or Nonprofit Cloud.
 2. Check the edition and room needed in [Installing BarnCRM](installing.md), then install.
 3. Run the **Setup Assistant** to the end ([Setup Assistant](setup-assistant.md)).
-4. Run **Health Check** on the Org Checkup tab and fix anything it marks as needing attention
-   ([Health Check](health-check.md)).
+4. Run **Org Checkup** on the Org Checkup tab and fix anything it marks as needing attention
+   ([Org Checkup](health-check.md)).
 5. Load the sample data, or a small copy of your own data with names changed
    ([Sample Data](sample-data.md)).
 6. Switch on the error digest, so a failure reaches you without looking
@@ -34,7 +34,7 @@ The first week, one task a day:
 
 1. Add a household with two people, and an organization with an affiliation.
 2. Import a small spreadsheet with Super Importer, then undo it from Data Jobs.
-3. Find a group of people with Find and export them.
+3. Find a group of people with Record Finder and export them.
 4. If you use Fundraising, enter a gift, a soft credit and a gift batch.
 5. Open Org Optimizer, Errors. If an entry is there, read its message and do what it says.
 

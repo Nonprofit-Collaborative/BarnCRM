@@ -54,7 +54,7 @@ Site for Forms, and your processor keys entered on Payments Setup (see
    name, last name, email). Keys `email`, `firstName` and `lastName` also fill in the
    processor's page. Publish it and turn on **Public**.
 2. On the appeal, paste the form's record ID into **Donation Form ID** and tick **Donation
-   Page**. The appeal must be **Active**. Health Check lists any active appeal with Donation
+   Page**. The appeal must be **Active**. Org Checkup lists any active appeal with Donation
    Page on whose form has no `amount` question.
 3. Share `<your Site address>/FormsPublic?record=<the appeal's record ID>`. The page shows
    the appeal's name, description and goal, then the form under **Give Now**.

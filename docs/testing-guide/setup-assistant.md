@@ -35,9 +35,9 @@ With Fundraising installed the assistant has nine steps; with Core alone it has 
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | Open the **BarnCRM Console** app. Click the **Standard Edition** card. | The **Set Up BarnCRM** window shows both questions. |
-| 2 | Choose **Let me choose features**. | "Untick what you do not want yet. You can turn it on later in BarnCRM Settings, General. Turning a feature on cannot be undone." Eight ticked boxes: **Data Manager**, **Duplicate Matching**, **Org Optimizer and Health Check**, **Households**, **Addresses**, **Relationships**, **Affiliations**, **Preferred Email and Phone**, each with a help icon describing it. |
-| 3 | Untick **Data Manager** and **Duplicate Matching**. Click **Finish Setup**. | **BarnCRM Settings** opens on **General**. Without reloading the browser page, **Edition** reads **Standard Edition** (never "Not chosen yet"). **Data Manager** and **Duplicate Matching** show **Turn On**; the other six say **On**. |
-| 4 | Wait a few minutes (the tab sync runs in the background), reload, and open the app's navigation menu. | **Data Manager** is not listed (nor **Find**, which opens from Data Manager). **Org Optimizer** is listed. |
+| 2 | Choose **Let me choose features**. | "Untick what you do not want yet. You can turn it on later in BarnCRM Settings, General. Turning a feature on cannot be undone." Eight ticked boxes: **Data Manager**, **Duplicate Manager**, **Org Optimizer and Org Checkup**, **Households**, **Addresses**, **Relationships**, **Affiliations**, **Preferred Email and Phone**, each with a help icon describing it. |
+| 3 | Untick **Data Manager** and **Duplicate Manager**. Click **Finish Setup**. | **BarnCRM Settings** opens on **General**. Without reloading the browser page, **Edition** reads **Standard Edition** (never "Not chosen yet"). **Data Manager** and **Duplicate Manager** show **Turn On**; the other six say **On**. |
+| 4 | Wait a few minutes (the tab sync runs in the background), reload, and open the app's navigation menu. | **Data Manager** is not listed (nor **Record Finder**, which opens from Data Manager). **Org Optimizer** is listed. |
 | 5 | Look at the **Sections** list. | **Import** is not listed. |
 | 6 | Open **Modules**. | **Core** and **BarnCRM Rollup Builder** only (no nonprofit module is offered in the Standard Edition). |
 
@@ -126,7 +126,7 @@ Note: in an org that stores people as accounts, confirming step 2 also switches 
 | 6 | Open **Households** and search for `Garcia`, then `Staff Household`. | Neither is found. |
 | 7 | Search **Contacts** for `Rita Real`. | Rita Real is still there. |
 | 8 | With Fundraising, open the **Gifts** tab, **All** list view. | No sample gifts remain. |
-| 9 | Run **Health Check** on **Org Checkup** and look for addresses with no owner. | No address is reported without a person, household or organization; no sample address is left behind. An address you gave Rita Real is still there. |
+| 9 | Run **Org Checkup** on **Org Checkup** and look for addresses with no owner. | No address is reported without a person, household or organization; no sample address is left behind. An address you gave Rita Real is still there. |
 
 **Cleanup:** run T-SA-08 to load the sample data again.
 
@@ -145,7 +145,7 @@ Note: in an org that stores people as accounts, confirming step 2 also switches 
 | 6 | Open **Households**, find **The Garcia Family**. | It exists, with its members. In the simple way of belonging, **Primary Contact** names its first person, and so does every other sample household's (a list view with a Primary Contact column shows none blank). |
 | 7 | With Fundraising, open **BarnCRM Settings**, **Rollups**, and select **Recalculate**. | Giving totals fill in (see [Load sample data](before-you-test.md#load-sample-data)). |
 | 8 | On an org where **Households** is **Off** (for example one where first-run setup left it unticked), load sample data, then open the **Accounts** tab and search for "Garcia". | **The Garcia Family** is named from its people, with both greetings and a member count filled in. No sample household is named just "Household". |
-| 9 | Back on **Sample Data**, read the tiles; then open **Find**, **Saved Queries**, and, with Admin and Data Management, **Archive and Backup**, **Backup Sets**. | A **Saved Queries** tile shows 3. Find lists **Sample: People in Rochester**, **Sample: People Born Before 1960** and **Sample: Organizations Backup**, and each runs. Backup Sets lists **Sample: Organizations Backup**. |
+| 9 | Back on **Sample Data**, read the tiles; then open **Record Finder**, **Saved Queries**, and, with Admin and Data Management, **Archive and Backup**, **Backup Sets**. | A **Saved Queries** tile shows 3. Record Finder lists **Sample: People in Rochester**, **Sample: People Born Before 1960** and **Sample: Organizations Backup**, and each runs. Backup Sets lists **Sample: Organizations Backup**. |
 | 10 | Open Susan Patel's household, then Susan Patel. | The household's addresses include a **Seasonal** address in Naples, FL from 1 December to 31 March. Susan's activity history holds the completed meeting **Call before the winter move**. |
 
 **Cleanup:** None (leave sample data loaded).
@@ -167,17 +167,17 @@ Note: in an org that stores people as accounts, confirming step 2 also switches 
 ## T-SA-10: In-App Tips
 
 **Purpose:** confirm the BarnCRM tips show once per person.
-**Prerequisites:** staff user who has never opened BarnCRM Settings or Find, with **BarnCRM Find and Export** given on the Access page. Tips are not shown in the Salesforce mobile app.
+**Prerequisites:** staff user who has never opened BarnCRM Settings or Record Finder, with **BarnCRM Record Finder and Export** given on the Access page. Tips are not shown in the Salesforce mobile app.
 
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | As staff, open the **BarnCRM Console** app and, under **Quick Links** on **Home**, click **BarnCRM Settings**. | A docked panel at the bottom right headed **BarnCRM tips**, titled **Getting Around BarnCRM Settings**. |
 | 2 | Minimize the panel and reload. | It does not come back. |
-| 3 | At least 24 hours later, open the **Find** tab. | A floating tip, **Find Exactly the Records You Need**, with **Got it**. |
+| 3 | At least 24 hours later, open the **Record Finder** tab. | A floating tip, **Find Exactly the Records You Need**, with **Got it**. |
 | 4 | Click **Got it** and reload. | The tip does not come back. |
-| 5 | In Setup, **In-App Guidance**, find the prompts. | Four start with "BarnCRM tips": BarnCRM Settings, Import, Find and Super Transformer. |
+| 5 | In Setup, **In-App Guidance**, find the prompts. | Four start with "BarnCRM tips": BarnCRM Settings, Import, Record Finder and Bulk Editor. |
 
-**Cleanup:** remove **BarnCRM Find and Export** from the staff user.
+**Cleanup:** remove **BarnCRM Record Finder and Export** from the staff user.
 
 ## T-SA-11: An Org Deployed From Source
 
@@ -189,7 +189,7 @@ Note: in an org that stores people as accounts, confirming step 2 also switches 
 | 1 | Run `scripts/org/deploy-packages.sh <alias>-src --core-only`. | The output includes **== Giving the person deploying the BarnCRM Admin permission set ==** and **== Running Core's post-install steps ==** with no error, and ends **== Every stage deployed ==**. The **Error Log** tab has no **You need the Manage BarnCRM Settings permission** entry from this run. |
 | 2 | Open the **BarnCRM Console** app as the admin who deployed. | The **Set Up BarnCRM** window shows, as in T-SA-01. |
 | 3 | Click the **Standard Edition** card, keep **Turn on all the default core features**, and click **Finish Setup**. | **BarnCRM Settings** opens on **General**. Every row under **Features** says **On**. |
-| 4 | Wait a few minutes, reload, and open the app's navigation menu. | **Data Manager** is listed (**Find** opens from it). In Setup, **Scheduled Jobs** lists **BarnCRM Tab Access Check**. |
+| 4 | Wait a few minutes, reload, and open the app's navigation menu. | **Data Manager** is listed (**Record Finder** opens from it). In Setup, **Scheduled Jobs** lists **BarnCRM Tab Access Check**. |
 | 5 | Open **BarnCRM Settings**, **Automation**. | The automation switches are listed. |
 | 6 | Run the deploy script from step 1 again. | Before **Core (Apex)** it prints **== Pausing scheduled jobs whose class this stage deploys: BarnCRM Tab Access Check ==**, after it **== Scheduling the paused jobs again ==**, and it ends **== Every stage deployed ==**. In BarnCRM Settings, **Edition** still reads **Standard Edition**, every feature is still **On**, the setup window does not come back, and **Scheduled Jobs** still lists one **BarnCRM Tab Access Check**. |
 

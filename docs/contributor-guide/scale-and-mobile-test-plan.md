@@ -56,9 +56,9 @@ time, failed rows and the top errors.
 | Duplicate scan | **Scan for duplicates** (`DuplicateScanBatch`) | Completes; no batch reported as not checked; no CPU limit errors on the largest match groups |
 | Donor levels | Turn the feature on and build a ladder first (see "Donor levels and acknowledgments" below), then **Recalculate Now** on the Donor levels page (`DonorLevelController.recalculate()`, which starts `DonorLevelBatch`) | Completes with no failed batches; the rungs show donor counts that add up |
 | Acknowledgments | `AcknowledgmentRunService.startEmailRun()` from anonymous Apex (starts `AcknowledgmentBatch`), after the acknowledgment setup below | Completes with no failed batches; processed items match the "To acknowledge" gifts |
-| Field utilization | Org Optimizer, Field utilization section, choose the gift object and Contact (`FieldUtilizationController`) | Each call returns in under 30 seconds; no limit errors; no Error Log rows |
+| Field Usage | Org Optimizer, Field Usage section, choose the gift object and Contact (`FieldUtilizationController`) | Each call returns in under 30 seconds; no limit errors; no Error Log rows |
 | Import | Import wizard with a 250k-row file on tier 2 (a 25k-row file on tier 1), contacts plus gifts | Completes; rows processed per minute recorded; undo of the whole batch (`ImportUndoBatch`) completes |
-| Interactive pages | Open a household with 30 members, a contact with 500 gifts, the Giving dashboard, Find with a broad search | Each page usable in under 5 seconds; no `Too many query rows` error |
+| Interactive pages | Open a household with 30 members, a contact with 500 gifts, the Giving dashboard, Record Finder with a broad search | Each page usable in under 5 seconds; no `Too many query rows` error |
 
 Donor levels and acknowledgments need setup the load does not do, so do it after the loads (levels
 and a rule switched on earlier run in the gift triggers and change the load timings):
@@ -79,7 +79,7 @@ and a rule switched on earlier run in the gift triggers and change the load timi
   for the full send path create one on the Acknowledgments page before starting the run, and
   remember that every match sends an email (about 3,000 against the org's daily email limit; use
   a larger `--acknowledge-every` to shrink it).
-- **Field utilization** uses the 10-fields-per-call path only above 100,000 records of the
+- **Field Usage** uses the 10-fields-per-call path only above 100,000 records of the
   object. Tier 1 has 30,000 gifts and about 10,000 contacts, so it uses the larger chunk and
   cannot measure the 10-field path; that needs tier 2.
 
@@ -218,7 +218,7 @@ user holding the BarnCRM user permission sets, not an administrator.
 | Contact record page | Giving summary, relationships, interaction notes render; related lists open |
 | Quick gift entry | A gift can be entered and saved one handed; amount and date pickers usable; errors visible without scrolling |
 | Gift record page and soft credits | Read and edit work |
-| Find | Search and result list usable; results open the record |
+| Record Finder | Search and result list usable; results open the record |
 | Global actions | Every BarnCRM quick action that is on the mobile action bar opens and saves |
 | Settings console, Setup Assistant, import wizard, gift batches | Desktop only: confirm each says so or is hidden on mobile rather than rendering broken |
 

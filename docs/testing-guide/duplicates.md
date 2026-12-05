@@ -2,19 +2,19 @@
 
 Scripts for the duplicate scan, the review list, merges, dismissals, match sources and the permissions behind them. Setup detail: [Duplicates](../admin-guide/duplicates.md); match sources: [Matching Logic](../admin-guide/duplicates.md#matching-logic).
 
-Before you start: an org from [Before you test](before-you-test.md) on the Person Accounts shape (duplicate review needs a Sales Cloud or Service Cloud license), with Core deployed and sample data loaded unless a script says otherwise. In a [Core-only real-org sandbox](before-you-test.md#core-only-real-org-sandbox) there is no sample data: create the Zztest fixture first and read Garcia as Zztest. A scan reads every contact and household in the org and writes duplicate suggestion records for pairs among real people (it does not change the people); never merge or dismiss a pair that is not a fixture pair. In **BarnCRM Settings**, **General**, the **Duplicate Matching**, **Addresses** and **Org Optimizer and Health Check** features are **On** (Addresses before the sample data loads, so each household has its address record). In Setup, **Duplicate Rules**, the **Standard Contact Duplicate Rule** and **Standard Account Duplicate Rule** are active.
+Before you start: an org from [Before you test](before-you-test.md) on the Person Accounts shape (duplicate review needs a Sales Cloud or Service Cloud license), with Core deployed and sample data loaded unless a script says otherwise. In a [Core-only real-org sandbox](before-you-test.md#core-only-real-org-sandbox) there is no sample data: create the Zztest fixture first and read Garcia as Zztest. A scan reads every contact and household in the org and writes duplicate suggestion records for pairs among real people (it does not change the people); never merge or dismiss a pair that is not a fixture pair. In **BarnCRM Settings**, **General**, the **Duplicate Manager**, **Addresses** and **Org Optimizer and Org Checkup** features are **On** (Addresses before the sample data loads, so each household has its address record). In Setup, **Duplicate Rules**, the **Standard Contact Duplicate Rule** and **Standard Account Duplicate Rule** are active.
 
 **T-DUP-14, T-DUP-16, T-DUP-17, T-DUP-20 and T-DUP-21 need the BarnCRM Admin and Data Management package**, which holds similar-name pairing, Auto-Merge and Merge Records.
 
 ## T-DUP-01: The Duplicates Section and a Scan
 
 **Purpose:** Confirm the section lists the rules and a scan runs in the background and reports what it did.
-**Prerequisites:** admin (see [Test users](before-you-test.md#test-users)), holding **BarnCRM Duplicate Review** (the create script gives it; in a real-org sandbox give it on the **Access** page) and **Manage BarnCRM Settings** (the BarnCRM Admin role has it). Both are needed: the **Scan for Duplicates** button works only with Manage BarnCRM Settings, and the suggestion list needs Duplicate Review. A holder of Duplicate Review without Manage BarnCRM Settings can read the section but not scan. At least the **Standard Contact Duplicate Rule** must be active in Setup, **Duplicate Rules**; a real org may have its own rules instead, so read the rule list in step 1 as it is.
+**Prerequisites:** admin (see [Test users](before-you-test.md#test-users)), holding **BarnCRM Duplicate Manager** (the create script gives it; in a real-org sandbox give it on the **Access** page) and **Manage BarnCRM Settings** (the BarnCRM Admin role has it). Both are needed: the **Scan for Duplicates** button works only with Manage BarnCRM Settings, and the suggestion list needs Duplicate Manager. A holder of Duplicate Manager without Manage BarnCRM Settings can read the section but not scan. At least the **Standard Contact Duplicate Rule** must be active in Setup, **Duplicate Rules**; a real org may have its own rules instead, so read the rule list in step 1 as it is.
 **Smoke:** yes
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open the **Duplicate Matching** tab. | The page header shows the merge icon and **Review possible duplicate people and households, and choose what pairs them.**, with no second **Duplicate Matching** title under the page name. The **Review** tab opens. Under **Duplicate Rules** each rule for people and accounts is listed with **On** or **Off**; at least two read **On**. A link **Open Duplicate Rules in Setup** is under them. |
+| 1 | Open the **Duplicate Manager** tab. | The page header shows the merge icon and **Review possible duplicate people and households, and choose what pairs them.**, with no second **Duplicate Manager** title under the page name. The **Review** tab opens. Under **Duplicate Rules** each rule for people and accounts is listed with **On** or **Off**; at least two read **On**. A link **Open Duplicate Rules in Setup** is under them. |
 | 2 | Read the buttons and counts. | **Scan for Duplicates** and **Refresh** are enabled. **Dismissed suggestions** shows a number. |
 | 3 | Click **Scan for Duplicates**. | A green notice **Scan started. The bell tells you when it finishes.** **Scan for Duplicates** is disabled and **A scan is running. The bell tells you when it finishes.** shows. Nothing asks you to refresh the page. |
 | 4 | When the bell shows **Duplicate scan finished**, click **Refresh**. | **Last scan finished** with a date and time, and a line **Duplicate scan of ... finished: N new possible duplicates recorded.** in normal (not red) text. **Scan for Duplicates** is enabled again. |
@@ -30,7 +30,7 @@ Before you start: an org from [Before you test](before-you-test.md) on the Perso
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | Create a contact: First Name `Harper`, Last Name `Garcia`, Email `harper.garcia1@example.org`. | Salesforce warns that a similar record exists. Save anyway. |
-| 2 | On **Duplicate Matching**, **Review**, click **Scan for Duplicates**, wait, click **Refresh**. | Under **Possible Duplicates** a pair of two **Harper Garcia** records, each with **Person:** and its detail. A grey line under them names the duplicate rule that found the pair. |
+| 2 | On **Duplicate Manager**, **Review**, click **Scan for Duplicates**, wait, click **Refresh**. | Under **Possible Duplicates** a pair of two **Harper Garcia** records, each with **Person:** and its detail. A grey line under them names the duplicate rule that found the pair. |
 | 3 | Read the pair's buttons. | The pair has **Compare and Merge** (the main button) and **Not a Duplicate** on the right, and no **Merge Households** button. There is no note above the list telling you to open a record. |
 | 4 | Click **Compare and Merge**. On the first **Harper Garcia**'s record page, which opens (a subtab in a console app), on the **Potential Duplicates** card choose **View Duplicates**, then **Compare and merge**, keep the sample record as the master, and confirm. | Salesforce merges the two. |
 | 5 | Open the kept **Harper Garcia** and the **The Garcia Family** household. | Harper is still a member of **The Garcia Family**. The household made for the new contact still exists, now empty. |
@@ -74,13 +74,13 @@ Before you start: an org from [Before you test](before-you-test.md) on the Perso
 ## T-DUP-05: A Match Source Finds a Pair the Rules Cannot
 
 **Purpose:** Confirm the scan pairs households that share an address held on BarnCRM addresses, and says why.
-**Prerequisites:** admin. **Address (household)** is **Active** on the **Duplicate Matching** tab, **Matching Logic**.
+**Prerequisites:** admin. **Address (household)** is **Active** on the **Duplicate Manager** tab, **Matching Logic**.
 
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | On **Home**, click **New Household** and rename it `Sunset Test Household` (a name no rule would match). | The household saves. |
 | 2 | Open the **Addresses** tab and create an address: **Household or Organization** `Sunset Test Household`, **Street** `6830 SUNSET LN.`, **City** `Springfield`, **Postal Code** `62756`, **Primary** ticked. | The address saves. |
-| 3 | On **Duplicate Matching**, **Matching Logic**, choose **Try a Value** on **Address (household)**. Enter **Value** `6830 Sunset Ln`, **Postal code** `62756`, and choose **Try**. | **Compared as: 6830 sunset ln\|62756**, then **These records would match:** with **Household: The Garcia Family** and **Household: Sunset Test Household**. |
+| 3 | On **Duplicate Manager**, **Matching Logic**, choose **Try a Value** on **Address (household)**. Enter **Value** `6830 Sunset Ln`, **Postal code** `62756`, and choose **Try**. | **Compared as: 6830 sunset ln\|62756**, then **These records would match:** with **Household: The Garcia Family** and **Household: Sunset Test Household**. |
 | 4 | On **Review**, scan and refresh. | A pair of `Sunset Test Household` and **The Garcia Family**, both **Household:**, with the grey line **Same address on Address (household)**. Capitals and the full stop did not stop the match. |
 | 5 | Click **Not a Duplicate**, give the reason `Test: match source`, confirm. | **Noted. This suggestion will not come back.** |
 | 6 | Scan again and refresh. | The pair does not come back. |
@@ -94,9 +94,9 @@ Before you start: an org from [Before you test](before-you-test.md) on the Perso
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open the **Duplicate Matching** tab and choose **Matching Logic**. | Under one intro line with a help icon, six cards, each with a **Shipped with BarnCRM** badge and its **Active** switch on: **Contact Point Email**, **Contact Point Phone**, **Contact Point Address**, **Address (person)**, **Address (household)**, **Address (person account)**. Each has one line such as **Email Address on Contact Point Email, compared as Email**. In an org without contact point objects, those three say **Not used in this org**. Shipped cards have **Show Details** and **Try a Value**, and no **Edit**. |
+| 1 | Open the **Duplicate Manager** tab and choose **Matching Logic**. | Under one intro line with a help icon, six cards, each with a **Shipped with BarnCRM** badge and its **Active** switch on: **Contact Point Email**, **Contact Point Phone**, **Contact Point Address**, **Address (person)**, **Address (household)**, **Address (person account)**. Each has one line such as **Email Address on Contact Point Email, compared as Email**. In an org without contact point objects, those three say **Not used in this org**. Shipped cards have **Show Details** and **Try a Value**, and no **Edit**. |
 | 2 | Choose **Show Details** on the **Address (household)** card. | **Object** Address, **Value compared** Street, **Postal code field** Postal Code, **Belongs to** a household or a person account, **Linked through the field** the household lookup, **How values are compared** starting **Address:**. The button now reads **Hide Details**. |
-| 3 | Turn off the **Active** switch on **Address (household)**. | At once, with no saving wait: **Address (household) is turned off. Duplicate Matching and import matching no longer use it.** and the switch is off. In Setup, **Custom Metadata Types**, **Match Source**, the **Address (household)** row still has **Active** ticked (the row is never changed). |
+| 3 | Turn off the **Active** switch on **Address (household)**. | At once, with no saving wait: **Address (household) is turned off. Duplicate Manager and import matching no longer use it.** and the switch is off. In Setup, **Custom Metadata Types**, **Match Source**, the **Address (household)** row still has **Active** ticked (the row is never changed). |
 | 4 | Create a household `Pine Test Household` with a primary address **Street** `5616 Pine Dr`, **Postal Code** `78728` (the **Staff Household**'s address). | Both save. |
 | 5 | On **Review**, scan and refresh. | No pair with `Pine Test Household`. |
 | 6 | Back on **Matching Logic**, turn on the **Active** switch on **Address (household)**. | At once: **Address (household) is turned on and used for matching again.** The switch is on. |
@@ -121,43 +121,43 @@ Before you start: an org from [Before you test](before-you-test.md) on the Perso
 
 **Cleanup:** Turn off the **Active** switch on `Test: assistant phone 2` (Salesforce does not let an app delete custom metadata; delete it in Setup, **Custom Metadata Types**, **Match Source**, **Manage Records**, if you want it gone).
 
-## T-DUP-08: Without BarnCRM Duplicate Review
+## T-DUP-08: Without BarnCRM Duplicate Manager
 
 **Purpose:** Confirm an admin without the permission set sees why, and cannot scan, merge or dismiss.
 **Prerequisites:** admin; a second admin session or the CLI to restore the set.
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | In **BarnCRM Settings**, **Access**, **Extra Permissions**, remove **BarnCRM Duplicate Review** from yourself and confirm. | A message says you no longer have it. |
-| 2 | Reload **Duplicate Matching**, **Review**. | Under **Possible Duplicates**, an info notice: **Possible duplicates can be listed only for people with a Sales Cloud or Service Cloud license. Duplicate rules still check records as they are saved.** No pairs are listed. |
+| 1 | In **BarnCRM Settings**, **Access**, **Extra Permissions**, remove **BarnCRM Duplicate Manager** from yourself and confirm. | A message says you no longer have it. |
+| 2 | Reload **Duplicate Manager**, **Review**. | Under **Possible Duplicates**, an info notice: **Possible duplicates can be listed only for people with a Sales Cloud or Service Cloud license. Duplicate rules still check records as they are saved.** No pairs are listed. |
 | 3 | Look at **Scan for Duplicates**. | Disabled. |
 
-**Cleanup:** Give yourself **BarnCRM Duplicate Review** again on the **Access** page.
+**Cleanup:** Give yourself **BarnCRM Duplicate Manager** again on the **Access** page.
 
-## T-DUP-09: Who Sees the Duplicate Matching Tab
+## T-DUP-09: Who Sees the Duplicate Manager Tab
 
-**Purpose:** Confirm the tab is for administrators and BarnCRM Duplicate Review holders, a holder who is not an admin can read the review list but not act, Org Optimizer no longer lists duplicates, and BarnCRM Settings links to the tab.
-**Prerequisites:** admin; staff given **BarnCRM Find and Export** on the **Access** page; T-DUP-01 done (at least one pair waiting).
+**Purpose:** Confirm the tab is for administrators and BarnCRM Duplicate Manager holders, a holder who is not an admin can read the review list but not act, Org Optimizer no longer lists duplicates, and BarnCRM Settings links to the tab.
+**Prerequisites:** admin; staff given **BarnCRM Record Finder and Export** on the **Access** page; T-DUP-01 done (at least one pair waiting).
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | As staff, open **Org Optimizer**. | Only **Overview** and **Data Quality**. No **Duplicates**. There is no **Duplicate Matching** tab. |
-| 2 | As admin, in **BarnCRM Settings**, **Access**, **Extra Permissions**, remove **BarnCRM Find and Export** from the staff user and give them **BarnCRM Duplicate Review**. | A message says the staff user now has it. |
-| 3 | As staff, wait a minute, reload, and open the **Duplicate Matching** tab (from the app launcher if it is not in the navigation bar). | Only the **Review** area. |
+| 1 | As staff, open **Org Optimizer**. | Only **Overview** and **Data Quality**. No **Duplicates**. There is no **Duplicate Manager** tab. |
+| 2 | As admin, in **BarnCRM Settings**, **Access**, **Extra Permissions**, remove **BarnCRM Record Finder and Export** from the staff user and give them **BarnCRM Duplicate Manager**. | A message says the staff user now has it. |
+| 3 | As staff, wait a minute, reload, and open the **Duplicate Manager** tab (from the app launcher if it is not in the navigation bar). | Only the **Review** area. |
 | 4 | Read the **Review** area. | The waiting pairs are listed, with **You can see this list. Scanning, dismissing and merging here need the Manage BarnCRM Settings permission.** **Scan for Duplicates** and the pair actions are disabled. |
-| 5 | As admin, open **BarnCRM Settings**. Under **People and Households**, look for a duplicates row; then choose the **Duplicate Matching** section. | **People and Households** has no duplicates row and no duplicates note. **Duplicate Matching** shows the note about duplicate rules and Duplicate Review, and the **Duplicate Matching** row with **Open This Page**. |
-| 6 | Click **Open This Page**. | The **Duplicate Matching** tab opens on **Review**. |
+| 5 | As admin, open **BarnCRM Settings**. Under **People and Households**, look for a duplicates row; then choose the **Duplicate Manager** section. | **People and Households** has no duplicates row and no duplicates note. **Duplicate Manager** shows the note about duplicate rules and Duplicate Manager, and the **Duplicate Manager** row with **Open This Page**. |
+| 6 | Click **Open This Page**. | The **Duplicate Manager** tab opens on **Review**. |
 
-**Cleanup:** Remove **BarnCRM Duplicate Review** from the staff user.
+**Cleanup:** Remove **BarnCRM Duplicate Manager** from the staff user.
 
 ## T-DUP-10: Matching Logic Without Permission to Save
 
 **Purpose:** Confirm a person without BarnCRM Admin or BarnCRM Metadata Admin can read the match sources and try a value, but not change them.
-**Prerequisites:** a user who has the **Duplicate Matching** tab through **BarnCRM Duplicate Review** only: no BarnCRM Admin, no BarnCRM Metadata Admin. (An admin cannot do this by removing Metadata Admin, because BarnCRM Admin carries the permission.)
+**Prerequisites:** a user who has the **Duplicate Manager** tab through **BarnCRM Duplicate Manager** only: no BarnCRM Admin, no BarnCRM Metadata Admin. (An admin cannot do this by removing Metadata Admin, because BarnCRM Admin carries the permission.)
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Sign in as that user and open **Duplicate Matching**. | The tab shows. |
+| 1 | Sign in as that user and open **Duplicate Manager**. | The tab shows. |
 | 2 | Choose **Matching Logic**. | **You can see the match sources. Adding or changing one needs the BarnCRM Metadata Admin permission set.** No **Add**, no **Edit** and no **Active** switch; each card shows an **Active** or **Inactive** badge instead. |
 | 3 | Choose **Try a Value** on **Contact Point Email** (or **Address (person)** where there are no contact point objects), enter `Someone@Example.org` (for the address source, `1 Main St` and postal code `12345`), and choose **Try**. | A **Compared as:** line with the value as compared, then the matching records or a line saying nobody holds it. Nothing is saved. |
 
@@ -170,7 +170,7 @@ Before you start: an org from [Before you test](before-you-test.md) on the Perso
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **Duplicate Matching**, **Review**. | The tab reads **Review (40)** (or **Review (50+)**), and **Possible Duplicates** has a badge with the same number. 10 pair cards, each with the reason and buttons at the top and the two records side by side under them. Under the cards **Showing 10 of 40 suggestions, newest first.** and **Show More**. |
+| 1 | Open **Duplicate Manager**, **Review**. | The tab reads **Review (40)** (or **Review (50+)**), and **Possible Duplicates** has a badge with the same number. 10 pair cards, each with the reason and buttons at the top and the two records side by side under them. Under the cards **Showing 10 of 40 suggestions, newest first.** and **Show More**. |
 | 2 | Look at a pair of two people and a pair of two households. | The people pair has **Compare and Merge**; the household pair has **Merge Households**; both have **Not a Duplicate**. No note sits above the list. A value that differs carries an amber **Different** badge with a warning icon. |
 | 3 | With the keyboard, tab to **Show More** and press Enter. | 10 more pairs; focus is on the first new pair's first name; the line says **Showing 20 of 40**. Repeat until all show: **Show More** and the line go away (unless the badge reads **50+**). |
 | 4 | Click **Not a Duplicate** on the third pair, then **Cancel**. | The **Not a Duplicate** box opens inside the third pair's card, with focus on its heading; **Cancel** closes it. |
@@ -198,7 +198,7 @@ Before you start: an org from [Before you test](before-you-test.md) on the Perso
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | Create a contact: First Name `Harper`, Last Name `Garcia`, Email `harper.garcia1@example.org`, and save past the warning. Then create a second one the same way with Email `harper.garcia3@example.org`, and save past the warning. | Both save. The second save's warning names two existing records. |
-| 2 | On **Duplicate Matching**, **Review**, click **Refresh**. | A card with three **Harper Garcia** records and the line "Each record is compared with Harper Garcia, the first one." On a wide screen the records sit in up to three columns. |
+| 2 | On **Duplicate Manager**, **Review**, click **Refresh**. | A card with three **Harper Garcia** records and the line "Each record is compared with Harper Garcia, the first one." On a wide screen the records sit in up to three columns. |
 | 3 | Read the **Email** values. | The first record has no **Different** badge. Each other record whose email differs from the first one's has one. A screen reader reads it as different from the first record's name. |
 | 4 | Read the counts. | The tab and **Possible Duplicates** count suggestions, and the dismissed count reads **Dismissed suggestions**. |
 
@@ -207,14 +207,14 @@ Before you start: an org from [Before you test](before-you-test.md) on the Perso
 ## T-DUP-14: Similar Names, Household Aware
 
 **Purpose:** Confirm the scan pairs similar names only with something else in common, and treats one household as family.
-**Prerequisites:** admin. In **BarnCRM Settings**, **Duplicate Matching**, **Fuzzy name match** reads **90**.
+**Prerequisites:** admin. In **BarnCRM Settings**, **Duplicate Manager**, **Fuzzy name match** reads **90**.
 
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | Create a contact: First Name `Jonathan`, Last Name `Zzfuzz`, Email `jz.fuzz@example.org`. Create another: First Name `Jonathon`, Last Name `Zzfuzz`, Email `JZ.Fuzz@example.org`; save past any warning. | Both save, each in a household of its own. |
 | 2 | Create a contact `Jonathen Zzfuzz` with Email `other.fuzz@example.org`. | It saves. |
 | 3 | Create a household `Zzfuzz Family Household`, and in it four contacts with no email or phone: `Daniel Zzfuzz`, `Danielle Zzfuzz`, `Sam Zzfuzz` and `Sam Zzfuzz` (save past any warning). | All save in that household. |
-| 4 | On **Duplicate Matching**, **Review**, scan and refresh. | A pair of **Jonathan Zzfuzz** and **Jonathon Zzfuzz**, with the line **Similar names (95%) and the same email** (the percentage varies a little with the last name), or the name of a duplicate rule when an active rule found the pair first. A pair of the two **Sam Zzfuzz**, with **Same name in the same household** (or a rule's name, if your rules found it first). No pair names **Jonathen Zzfuzz** (nothing else in common), and no pair of **Daniel** and **Danielle**. |
+| 4 | On **Duplicate Manager**, **Review**, scan and refresh. | A pair of **Jonathan Zzfuzz** and **Jonathon Zzfuzz**, with the line **Similar names (95%) and the same email** (the percentage varies a little with the last name), or the name of a duplicate rule when an active rule found the pair first. A pair of the two **Sam Zzfuzz**, with **Same name in the same household** (or a rule's name, if your rules found it first). No pair names **Jonathen Zzfuzz** (nothing else in common), and no pair of **Daniel** and **Danielle**. |
 
 **Cleanup:** Delete the `Zzfuzz` contacts and `Zzfuzz Family Household`; their pairs go with them.
 
@@ -225,7 +225,7 @@ Before you start: an org from [Before you test](before-you-test.md) on the Perso
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | In **BarnCRM Settings**, open **Duplicate Matching**. | **Fuzzy name match** reads **90** and **Merge rule for other fields** reads **Not blank**, each with a description. Change **Merge rule for other fields** to **Most recent** and save: **Saved.** Change it back to **Not blank** and save. |
+| 1 | In **BarnCRM Settings**, open **Duplicate Manager**. | **Fuzzy name match** reads **90** and **Merge rule for other fields** reads **Not blank**, each with a description. Change **Merge rule for other fields** to **Most recent** and save: **Saved.** Change it back to **Not blank** and save. |
 | 2 | Open **Custom Metadata**. | Two lists: **Relationship types** and **Merge Rules**, the second empty with a line explaining it. |
 | 3 | Under **Merge Rules**, add a row: **Field Name** `AccountId`, **Rule** **Most recent**, and save. | Refused: **AccountId is not a person field a merge can change.** and the rest of the sentence. |
 | 4 | Change **Field Name** to `Email` and save. | **Saved** once Salesforce applies it. The row lists **Email**, **Most recent**. |
@@ -236,12 +236,12 @@ Before you start: an org from [Before you test](before-you-test.md) on the Perso
 ## T-DUP-16: Auto-Merge Previews, Confirms and Merges Exact Matches
 
 **Purpose:** Confirm Auto-Merge previews only exact people matches from the review list, merges them in the background after a confirm, and lists the run.
-**Prerequisites:** admin with **BarnCRM Admin** and **BarnCRM Duplicate Review**. Two Zztest pairs: **Zztest Ann Auto** twice with the same email `zztest.ann.auto@example.org` (different phones), and **Zztest Ben Auto** twice with different emails. A duplicate scan has run, so the Ann pair is in the review list; the Ben pair is not, because two people with different emails and no phone in common are no match.
+**Prerequisites:** admin with **BarnCRM Admin** and **BarnCRM Duplicate Manager**. Two Zztest pairs: **Zztest Ann Auto** twice with the same email `zztest.ann.auto@example.org` (different phones), and **Zztest Ben Auto** twice with different emails. A duplicate scan has run, so the Ann pair is in the review list; the Ben pair is not, because two people with different emails and no phone in common are no match.
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | In **BarnCRM Settings**, open **Duplicate Matching**. | **Exact match for auto-merge** reads **Name and email**, with a description. |
-| 2 | Open the **Duplicate Matching** tab and, under **More Duplicate Tools**, select **Auto-Merge**. | The **Advanced Duplicates** tab opens on **Auto-Merge**: the intro, **Exact match: Name and email.**, **Preview Exact Matches**, and **Recent Runs** reading **No auto-merge in the last 15 days.** |
+| 1 | In **BarnCRM Settings**, open **Duplicate Manager**. | **Exact match for auto-merge** reads **Name and email**, with a description. |
+| 2 | Open the **Duplicate Manager** tab and, under **More Duplicate Tools**, select **Auto-Merge**. | The **Advanced Duplicates** tab opens on **Auto-Merge**: the intro, **Exact match: Name and email.**, **Preview Exact Matches**, and **Recent Runs** reading **No auto-merge in the last 15 days.** |
 | 3 | Click **Preview Exact Matches**. | **Pairs To Merge (1)**: the Ann pair only, with **Keep:**, **Merge away:** and the values that will change (for example **Phone: (blank) becomes ...**), or **No values change.** The Ben pair is not listed. |
 | 4 | Click **Merge 1 Pairs**, then **Cancel**. | Nothing is merged; the preview stays. |
 | 5 | Click **Merge 1 Pairs** and confirm. | **Auto-merge started.** The bell reports **Auto-Merge Finished** with 1 pair merged. |
@@ -260,7 +260,7 @@ Before you start: an org from [Before you test](before-you-test.md) on the Perso
 | 2 | Confirm. | **Undo started.** The bell reports **Auto-Merge Undo Finished**. |
 | 3 | Click **Refresh**. | The run reads **1 people merged, 0 undone, 1 not fully undone**, with a note: **Phone was changed after the merge and was left as it is.** **Undo** is gone. |
 | 4 | Open both Ann records. | The merged-away Ann is back (same record Id as before, not a copy), with her activities and relationships. The kept Ann keeps the phone you typed. |
-| 5 | As a user without **BarnCRM Admin**, open the **Duplicate Matching** tab. | No **More Duplicate Tools**, so no **Auto-Merge**. |
+| 5 | As a user without **BarnCRM Admin**, open the **Duplicate Manager** tab. | No **More Duplicate Tools**, so no **Auto-Merge**. |
 
 **Cleanup:** Delete the Zztest Auto records.
 
@@ -272,7 +272,7 @@ Before you start: an org from [Before you test](before-you-test.md) on the Perso
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | On **Home**, click **New Household** twice, then edit them: `The Zztest Hall Family`, Billing Street `8848 Highland Ln`, City `Toledo`, State `OH`, Zip `43622`; and `The Zztest Shah Family`, Billing Street `9719 Harbor Dr`, City `Toledo`, State `OH`, Zip `43621`. Save past any warning. | Both save. |
-| 2 | On **Duplicate Matching**, **Review**, scan and refresh. | No suggestion pairs `The Zztest Hall Family` with `The Zztest Shah Family`, and neither appears on a card with only households that share its city. |
+| 2 | On **Duplicate Manager**, **Review**, scan and refresh. | No suggestion pairs `The Zztest Hall Family` with `The Zztest Shah Family`, and neither appears on a card with only households that share its city. |
 | 3 | Create a third household `The Zztest Hall Family`, Billing Street `8848 Highland Lane`, City `Toledo`, State `OH`, Zip `43622`. Save past the warning. Scan and refresh. | A pair of the two `The Zztest Hall Family` households, with **Merge Households**. `The Zztest Shah Family` is not on it. |
 
 **Cleanup:** Dismiss the pair with **Not a Duplicate** (or merge it) and delete the Zztest households.
@@ -284,7 +284,7 @@ Before you start: an org from [Before you test](before-you-test.md) on the Perso
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | On **Duplicate Matching**, **Review**, choose **Turn On Recommended Rules**. | A section **Turn On Recommended Rules** opens under the rules box with its intro, a notice that the org connection is needed and the connection panel. **Set Up Rules** is disabled. Under **People** and **Households**, the rule in words and your own rules, each "(active, left as it is)" or "(inactive, left as it is)". |
+| 1 | On **Duplicate Manager**, **Review**, choose **Turn On Recommended Rules**. | A section **Turn On Recommended Rules** opens under the rules box with its intro, a notice that the org connection is needed and the connection panel. **Set Up Rules** is disabled. Under **People** and **Households**, the rule in words and your own rules, each "(active, left as it is)" or "(inactive, left as it is)". |
 | 2 | Set up the connection from the panel, then choose **Refresh**. | The notice is gone. Both sets are ticked with **Set Up will:** two steps each (create the matching rule, create the duplicate rule). |
 | 3 | Choose **Set Up Rules**. | A dialog lists the four steps. Confirm. A line says BarnCRM is writing the rules. |
 | 4 | Wait a few minutes. | The line is replaced by a green notice **The recommended rules are on. Set up and active: People, Households.** Both sets read **Set up and active.** |
@@ -300,8 +300,8 @@ Before you start: an org from [Before you test](before-you-test.md) on the Perso
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open the **Duplicate Matching** tab and, under **More Duplicate Tools**, select **Merge Records**. | The **Advanced Duplicates** tab opens on **Merge Records**. The area says Merge Records is off, with nothing to choose. |
-| 2 | In **BarnCRM Settings**, **Duplicate Matching**, turn on **Turn on merge records** and save. Reopen **Advanced Duplicates**, then **Merge Records**. | The intro, **Object**, a disabled **Compare** and **Recent Merges** reading that nothing was merged in the last 15 days. |
+| 1 | Open the **Duplicate Manager** tab and, under **More Duplicate Tools**, select **Merge Records**. | The **Advanced Duplicates** tab opens on **Merge Records**. The area says Merge Records is off, with nothing to choose. |
+| 2 | In **BarnCRM Settings**, **Duplicate Manager**, turn on **Turn on merge records** and save. Reopen **Advanced Duplicates**, then **Merge Records**. | The intro, **Object**, a disabled **Compare** and **Recent Merges** reading that nothing was merged in the last 15 days. |
 | 3 | Choose **Object** Fund, pick `Zztest Fund A` as **First Record** and `Zztest Fund B` as **Second Record**, click **Compare**. | The two funds side by side, `Zztest Fund A` chosen as **Record to Keep**. **Description** shows the value `Merge test` selected (merge rule Not blank). No owner, record type or unique field rows. |
 | 4 | Tick **Only Differences**. | Only rows whose values differ remain. |
 | 5 | Click **Merge** and confirm. | A message: merged, 2 related records moved (the gift and the file link), 1 value changed. The comparison closes. **Recent Merges** lists `Fund: Zztest Fund B` with **Undo**. |
@@ -320,20 +320,20 @@ Before you start: an org from [Before you test](before-you-test.md) on the Perso
 | 1 | Under **Recent Merges**, click **Undo** on `Zztest Fund B` and confirm. | The row reads **Undone** and **Undo** is gone. |
 | 2 | Open both funds. | `Zztest Fund B` is back (same record Id), with its gift. Fund A's Description is blank again and the file is no longer in Fund A's **Files**. |
 | 3 | Compare two records where the person merging cannot read a related object (for example as an admin without access to one module's objects), and click **Merge**. | An error names the records that could not be read and says nothing was merged. Both records are unchanged. |
-| 4 | As a user without **BarnCRM Admin**, open the **Duplicate Matching** tab. | No **More Duplicate Tools**, so no **Merge Records**. |
+| 4 | As a user without **BarnCRM Admin**, open the **Duplicate Manager** tab. | No **More Duplicate Tools**, so no **Merge Records**. |
 
 **Cleanup:** Delete the Zztest funds and gift.
 
 ## T-DUP-22: Address Match Keys
 
-**Purpose:** Confirm every address gets a Match Key on save, older addresses are filled from Health Check, and the scan still pairs people at one address written two ways.
+**Purpose:** Confirm every address gets a Match Key on save, older addresses are filled from Org Checkup, and the scan still pairs people at one address written two ways.
 **Prerequisites:** admin with BarnCRM Admin; the shipped Address match sources on; Workbench or the Developer Console to read a field the page does not show.
 
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | Add an address `77 Massachusetts Avenue`, `02139-4307` to Zztest Ana Ruiz, then read its **Match Key**. | `02139\|77`. |
 | 2 | Change its street to `North Main St.` and postal code to `02140`, then read the key again. | `02140\|main`. |
-| 3 | Run Health Check. | On an org upgraded from before 1.22, **Match Keys Not Filled** with **Fill Match Keys**. |
+| 3 | Run Org Checkup. | On an org upgraded from before 1.22, **Match Keys Not Filled** with **Fill Match Keys**. |
 | 4 | Click **Fill Match Keys** and confirm. | **Filling match keys in the background.** After a minute or two, **Run Again** shows no such finding. |
 | 5 | Give Zztest Anna Ruiz-Lopez the address `77 massachusetts ave.`, `02139`, put Ana back on `77 Massachusetts Avenue`, `02139`, and run the duplicate scan. | Ana and Anna are listed, with "Same address on" the Address source. |
 
@@ -347,7 +347,7 @@ Before you start: an org from [Before you test](before-you-test.md) on the Perso
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | Add a validation rule on Address that fails when **Match Key** changes and **Street** contains `Zzblock` (`AND(ISCHANGED(Match_Key__c), CONTAINS(Street__c, "Zzblock"))`, with the namespace prefix in a packaged org). Rename one older address without a key to `1 Zzblock Road` through Workbench with the rule off, then turn the rule on. | Saved. |
-| 2 | Run Health Check, click **Fill Match Keys**, confirm, and wait for the job. | The Error Log has a Warning for that address with the rule's message, and one more Warning saying 1 address could not be saved with its key and where to look. |
+| 2 | Run Org Checkup, click **Fill Match Keys**, confirm, and wait for the job. | The Error Log has a Warning for that address with the rule's message, and one more Warning saying 1 address could not be saved with its key and where to look. |
 | 3 | **Run Again**. | **Match Keys Not Filled** is gone; it does not offer the fill again. |
 | 4 | Turn the validation rule off, edit the address (any field) and save. Read its **Match Key**. | `<postal code>\|1`: the edit gave it its key. |
 

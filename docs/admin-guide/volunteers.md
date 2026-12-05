@@ -279,7 +279,7 @@ task due today, named for the volunteer, for each contact who:
 - started volunteering on this day one or more years ago (**Volunteer Since**).
 
 The task goes to the contact's owner when that user is active, otherwise to the user the nightly
-run belongs to. Health Check's fix for unscheduled nightly jobs schedules the run. Contacts only:
+run belongs to. Org Checkup's fix for unscheduled nightly jobs schedules the run. Contacts only:
 where your people are person accounts, add a report of milestones instead.
 
 ## Waitlists and Shift Minimums
@@ -381,7 +381,7 @@ one, and asks the person to tell you if they cannot come.
 **Turning it on.** The setting ships off, because turning it on emails real people. Switch it on
 in **BarnCRM Settings**, **Volunteers**. The 7:00 AM job is a step of
 [BarnCRM Nightly Jobs](nightly-jobs.md), the one nightly run, and has no switch of its own:
-it runs whenever Volunteers is on and the setting is on. If Health Check shows the nightly
+it runs whenever Volunteers is on and the setting is on. If Org Checkup shows the nightly
 run as not scheduled, use its **Schedule all nightly jobs** fix once. Nothing else needs
 setting up.
 
@@ -513,7 +513,7 @@ Read Only users see schedules and change nothing.
 
 **The nightly run** is a step of [BarnCRM Nightly Jobs](nightly-jobs.md), **Volunteer
 Schedules** at 3:00 AM (Setup's **Scheduled Jobs** page lists only the one run, BarnCRM
-Nightly Jobs). The step has no switch of its own. If **Health Check** says the nightly run is
+Nightly Jobs). The step has no switch of its own. If **Org Checkup** says the nightly run is
 not scheduled, use its **Schedule All Nightly Jobs** fix. While Volunteers is turned
 off, no shifts are created; the first night after you turn it back on catches up.
 
@@ -598,7 +598,7 @@ option in BarnCRM Settings turns it off.
 
 ## Jobs Made for an Event
 
-When BarnCRM Event Management is installed, its event page can add volunteer jobs and shifts here
+When BarnCRM Events is installed, its event page can add volunteer jobs and shifts here
 for an event. Such a job carries the event's record ID in **Event ID** (text, not a link) and is
 otherwise an ordinary job: sign-up, reminders, nudges, hours and totals work on its shifts as on
 any other. Leave **Event ID** as it is; clearing it makes the job disappear from the event page.
@@ -818,9 +818,9 @@ activate the page for the BarnCRM Volunteers app.
 **Subscribing.** With the dashboard open, choose **Subscribe** to have it emailed to you on a
 schedule you pick.
 
-## Health Check Findings
+## Org Checkup Findings
 
-With Volunteers installed, [Health Check](health-check.md) also asks five questions about it.
+With Volunteers installed, [Org Checkup](health-check.md) also asks five questions about it.
 They are asked only of someone who may manage BarnCRM Settings, and not at all while Volunteers
 is turned off. Counts stop at 1,000, and each finding about records links the first five.
 
@@ -828,7 +828,7 @@ is turned off. Counts stop at 1,000, and each finding about records links the fi
 |---|---|---|
 | **Volunteer hours entries have waited more than 14 days for approval** (amber) | Hours count in no total and no letter until a coordinator approves them, so the volunteer looks as if they gave less time than they did. | **Open Approve Hours**, choose Submitted, and approve each entry, or reject it with a reason when it is wrong. |
 | **Past shifts are still Open** (blue) | Nothing closes a shift by itself. A shift that ended more than 7 days ago and is still Open usually means attendance was never marked, so the people who came have no hours. | **Open the shift list** opens the **Past Shifts Still Open** list view, which shows the same shifts the finding counts. Open each shift, mark who came on its Sign-Ups panel, then click **Close Shift** there (or set Status to Cancelled if it did not happen). |
-| **Shift schedules have not created shifts far enough ahead** (amber) | A schedule should keep shifts created as many weeks ahead as **Weeks ahead to create shifts** says. One more than two days short (or short of its End Date) means nobody can be signed up for the days missing. | Usually the nightly Volunteer Schedules job is not running: if Health Check also lists nightly jobs that are not scheduled, use that fix. To fill one schedule now, open it from the finding and click **Create Shifts Now**. |
+| **Shift schedules have not created shifts far enough ahead** (amber) | A schedule should keep shifts created as many weeks ahead as **Weeks ahead to create shifts** says. One more than two days short (or short of its End Date) means nobody can be signed up for the days missing. | Usually the nightly Volunteer Schedules job is not running: if Org Checkup also lists nightly jobs that are not scheduled, use that fix. To fill one schedule now, open it from the finding and click **Create Shifts Now**. |
 | **Shipped volunteer totals are turned off** (blue) | The fields those totals fill stop updating, and the reports, list views and dashboard that use them go stale. | If you turned them off on purpose, nothing is wrong. Otherwise **Open Rollup Builder**, set each one Active, then choose **Recalculate**. A shipped total that is missing altogether is the Rollup Builder's own **Shipped totals are missing** finding, which can restore it. |
 
 ## Erasing a Volunteer

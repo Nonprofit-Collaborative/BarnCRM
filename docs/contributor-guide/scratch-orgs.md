@@ -95,7 +95,7 @@ usable rather than empty.
 rather than by the script, because walking through them is itself worth testing. Open the
 BarnCRM app; the Setup Assistant offers the coexistence mode it detected. Set it to
 Agentforce Nonprofit coexistence, which moves household membership to the junction records
-that person accounts need in the same save. Health Check will then report an org shape that
+that person accounts need in the same save. Org Checkup will then report an org shape that
 matches the mode. What still differs from a real Nonprofit Cloud org is that its objects are
 absent, so `OrgShapeDetector` reports them missing; that difference is the reason the
 `nonprofit-cloud` shape exists. When it prints the expiry date, put a reminder in your calendar for

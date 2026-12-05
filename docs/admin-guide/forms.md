@@ -64,7 +64,7 @@ it, and a change applies to every user:
 | Visitor emails an hour | 200 | The most save-for-later links your public forms email in an hour, all forms together (1 to 5,000). See [Files and Save for Later](#files-and-save-for-later). |
 | Days a personal link works | 30 | How long a link that opens a person's own record works (14 to 365). See [Personal Links Expire](#personal-links-expire). |
 
-Forms has no nightly job. Public forms add their own checks to **Health Check** and a
+Forms has no nightly job. Public forms add their own checks to **Org Checkup** and a
 processing job you schedule from there (see [Public Forms](#public-forms)).
 
 ### Roles and Permission Sets
@@ -191,7 +191,7 @@ Salesforce requires these steps in **Setup**, and no app can do them for you:
 7. Only if a public form lets people save and finish later: check **Setup > Deliverability**
    allows **All email**, so the link can be emailed.
 
-Then open **Health Check** in the Settings console. With a public form published it checks:
+Then open **Org Checkup** in the Settings console. With a public form published it checks:
 
 | Check | What to do |
 |---|---|

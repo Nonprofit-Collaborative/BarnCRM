@@ -62,9 +62,9 @@ directly.
 confirm, then saves the earlier value on the record as you, so your field access and the
 object's validation rules apply. The restore is itself kept as a change.
 
-## Health Check
+## Org Checkup
 
-While Field History is on, Health Check warns when no field is chosen, or when a chosen field
+While Field History is on, Org Checkup warns when no field is chosen, or when a chosen field
 can no longer be kept (deleted, or changed into a formula, for example), and names it.
 
 ## Common Mistakes

@@ -2,7 +2,7 @@
 
 ## What It Does
 
-The BarnCRM Event Management module runs your organization's events, from an evening talk or a
+The BarnCRM Events module runs your organization's events, from an evening talk or a
 monthly class to a gala or a multi-day community conference. Each **event** has its dates, its
 format (in person, virtual or hybrid), where it is held, its capacity and its registration
 window. A repeating event, such as a class every month, is a **series**: **Repeat Event** adds
@@ -23,7 +23,7 @@ own Stripe or PayPal checkout page and recorded on the registration (see Paid Re
 
 ### Installing
 
-Install the BarnCRM Event Management package after Core. The install:
+Install the BarnCRM Events package after Core. The install:
 
 - gives the installing administrator the **Events Admin** permission set, and
 - gives each BarnCRM role its Event Management set: **Events Admin** to BarnCRM Admin holders,
@@ -31,7 +31,7 @@ Install the BarnCRM Event Management package after Core. The install:
   Only** to the Read Only role. Someone given a role later gets the set within the hour, or at
   once when the role is given on the **Access** page.
 
-A copy of the module deployed by hand (not installed) is finished from **Health Check** or the
+A copy of the module deployed by hand (not installed) is finished from **Org Checkup** or the
 **Module Manager** with **Finish Setup**, which runs the same steps.
 
 ### Roles
@@ -128,7 +128,7 @@ warns you. It refuses nothing, since not every ticket sells.
 
 Each code shows **Active**, **Inactive**, **Scheduled** (its dates have not started) or
 **Expired**. The one-per-event rule is an automation that always runs (**Promo Code: one per
-event** on the **Automation** tab); it cannot be switched off.
+event** on the **Automation Control** tab); it cannot be switched off.
 
 **Repeat Event** copies the event's ticket types to each occurrence, their sales dates moved
 with it; promo codes are not copied.
@@ -183,7 +183,7 @@ Speakers** tab in the app lists every speaker at every event.
 or **Panelist**; the same speaker is in a session once. A speaker in two sessions at the same
 time is flagged on the **Agenda**, never refused. One speaker per person and one place per
 session are automations that always run (**Event Speaker: one per person** and **Session
-Speaker: once per session** on the **Automation** tab).
+Speaker: once per session** on the **Automation Control** tab).
 
 ### Call for Speakers
 
@@ -359,7 +359,7 @@ reads **Failed** and the **Error Log** says why; fix the cause and use **Send Pa
 
 BarnCRM issues no refunds and stores no card details: refund in your Stripe or PayPal dashboard
 and the refund is recorded here. Cancelling a paid registration does not refund it. Payment Status,
-Amount Paid, Payment Key and Payment Link are set only by BarnCRM. Health Check warns when **Take
+Amount Paid, Payment Key and Payment Link are set only by BarnCRM. Org Checkup warns when **Take
 payment online** is on and Payments is not installed or its processor is not connected; until it is ready,
 form registrations are confirmed at once as before.
 
@@ -367,7 +367,7 @@ form registrations are confirmed at once as before.
 
 An event can have a public page on your Salesforce Site, the same Site public forms use (see
 [Forms](forms.md), Public Forms). Public pages need **BarnCRM Forms**: without it there is no
-public page, the rest of Event Management works as before, and Health Check says so.
+public page, the rest of Event Management works as before, and Org Checkup says so.
 
 On the event's **Details** tab, in **Public Page**, choose what is published. Nothing is public
 until you turn it on.
@@ -593,7 +593,7 @@ setting you never changed uses the default below.
 
 A step of [BarnCRM Nightly Jobs](nightly-jobs.md) named **Event reminders, follow-ups and
 no-shows** runs each morning at 7:30 AM while Event Management and at least one of the three
-settings are on. It has no switch of its own; if Health Check shows the nightly run as not
+settings are on. It has no switch of its own; if Org Checkup shows the nightly run as not
 scheduled, use its **Schedule all nightly jobs** fix once. All three settings ship off, because
 turning them on emails real people. While **Take payment online** is on, the same morning run
 also starts checkouts for any registration still Pending Payment and Unpaid, so one whose

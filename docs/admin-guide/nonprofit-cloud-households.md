@@ -51,7 +51,7 @@ account. Merging and the empty-household tidy-up still leave converted household
 because their Nonprofit Cloud group would be deleted with them. There is no sync afterwards in
 either direction.
 
-**The drift report.** Health Check lists accounts whose Household Model and Nonprofit Cloud
+**The drift report.** Org Checkup lists accounts whose Household Model and Nonprofit Cloud
 group disagree, so you can settle each one. It changes nothing for you.
 
 ## How to Turn It On
@@ -79,7 +79,7 @@ Before you convert:
 
 There is nothing to do in Salesforce Setup.
 
-Health Check's **What We Found in Your Org** card (the **Org Checkup** tab) says how many
+Org Checkup's **What We Found in Your Org** card (the **Org Checkup** tab) says how many
 Nonprofit Cloud households BarnCRM found, as information. If it cannot count them, it says that
 instead, and BarnCRM assumes they are there and stays out of their way.
 
@@ -118,7 +118,7 @@ Her colleagues have grouped 1,240 families there.
 5. When it finishes, **Last conversion** shows 1,238 converted. She opens the Lee household:
    it is a BarnCRM household with Sam Lee as its primary member and greetings filled in, and
    Household Model reads Converted.
-6. She opens the **Org Checkup** tab, runs Health Check, and sees no **Household Model Disagrees With Nonprofit Cloud** warning.
+6. She opens the **Org Checkup** tab, runs Org Checkup, and sees no **Household Model Disagrees With Nonprofit Cloud** warning.
 7. On the same tab she starts the **NPC Households** kit, marks its step done and ticks the
    retire checklist.
 
@@ -135,7 +135,7 @@ households it covers. Remove that member and undo again.
 
 ## The Drift Report
 
-Health Check shows **Household Model Disagrees With Nonprofit Cloud** when any account is:
+Org Checkup shows **Household Model Disagrees With Nonprofit Cloud** when any account is:
 
 - a BarnCRM household with a Nonprofit Cloud household group, not marked **Converted** (both
   models claim it);
@@ -169,5 +169,5 @@ Nonprofit Cloud household only through membership data BarnCRM cannot see can st
 BarnCRM household. Setting Household Model to **Nonprofit Cloud** on that household's account
 makes the guards leave it alone whatever they can see.
 
-**Reading a missing number as a zero.** If Health Check cannot count Nonprofit Cloud households,
+**Reading a missing number as a zero.** If Org Checkup cannot count Nonprofit Cloud households,
 nobody could count them, not that there are none. Ask a colleague with fuller access to look.

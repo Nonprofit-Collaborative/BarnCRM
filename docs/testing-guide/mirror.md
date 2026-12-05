@@ -266,13 +266,13 @@ BarnCRM Nonprofit deployed by `scripts/org/deploy-packages.sh`; admin user.
 | 4 | Open **Access**, **Extra Permissions**. | **Salesforce Records Sync**, **Accounting Export** and **Inbound Gifts** are offered with the Fundraising sets. |
 | 5 | Give yourself **Salesforce Records Sync** and open **Campaign Sync** from the App Launcher. | The page opens and offers **Sync All Appeals**. |
 | 6 | Open **General**, **Nightly Jobs**. | The Opportunity mirror and Gift Transaction mirror steps are listed with Fundraising's other jobs. |
-| 7 | Open the **Org Checkup** tab and run Health Check. | No finding says the gift mirrors need another module. |
+| 7 | Open the **Org Checkup** tab and run Org Checkup. | No finding says the gift mirrors need another module. |
 
 **Cleanup:** delete the scratch org.
 
 ## T-MIR-20: Opportunity Mirror Extra Fields Through a Map
 
-**Purpose:** confirm the Opportunity mirror copies extra fields through the map chosen in **Opportunity mirror map**, never replaces its own fields, and that Where Used names the setting. Setup detail: [Opportunity Mirror](../admin-guide/opportunity-mirror.md) and [The Mapper and Saved Maps](../admin-guide/mapper.md), section 7.
+**Purpose:** confirm the Opportunity mirror copies extra fields through the map chosen in **Opportunity mirror map**, never replaces its own fields, and that Where Used names the setting. Setup detail: [Opportunity Mirror](../admin-guide/opportunity-mirror.md) and [The Field Mapper and Saved Maps](../admin-guide/mapper.md), section 7.
 **Prerequisites:** an org with Opportunities and Fundraising; admin with **Salesforce Records Sync**; **Opportunity mirror direction** set to **Gifts to Opportunities**.
 
 | Step | Action | Expected result |
@@ -281,7 +281,7 @@ BarnCRM Nonprofit deployed by `scripts/org/deploy-packages.sh`; admin user.
 | 2 | In **BarnCRM Settings**, **Fundraising**, **Gift Mirrors and Exports**, search for `Gift extras` in **Opportunity mirror map**, choose it and save. | The save succeeds. |
 | 3 | Enter a gift of 100 with **Payment Reference** `chk 42`. Open its Opportunity. | **Description** `CHK 42`, **Next Step** `Mirrored`, **Amount** 100 (the map never replaces the mirror's own fields). |
 | 4 | Change the gift's **Payment Reference** to `chk 43` and save. | The Opportunity's **Description** becomes `CHK 43`. |
-| 5 | Open **Gift extras** in the Mapper and change a line. Before saving, read the Where Used list. | **Opportunity mirror map** is listed as a setting that uses the map. |
+| 5 | Open **Gift extras** in the Field Mapper and change a line. Before saving, read the Where Used list. | **Opportunity mirror map** is listed as a setting that uses the map. |
 | 6 | In **Saved Maps**, rename **Gift extras** to `Gift extras 2`. Read the confirmation, confirm, then change the gift's **Payment Reference** to `chk 44`. | The confirmation names **Opportunity mirror map**. The setting still shows the map, and the Opportunity's **Description** becomes `CHK 44`. |
 | 7 | Clear **Opportunity mirror map** and save. Enter another gift. | Its Opportunity has no **Next Step**: nothing extra is copied. |
 

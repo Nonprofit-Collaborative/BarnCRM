@@ -88,7 +88,7 @@ because they have not had the same amount of time.
    fiscal year starts, change it in **Setup, Company Settings, Fiscal Year**. The reports and
    the donor fields they rest on both read this one fiscal year, so they always draw the year
    boundary in the same place. BarnCRM follows the standard fiscal year; with a custom fiscal
-   year, Health Check explains how the two can differ.
+   year, Org Checkup explains how the two can differ.
 2. **Run the rollups once.** On the same **Rollups** page, choose **Recalculate All**.
    These reports read First Gift Date, Last Gift Date, Gift Count and Gifts Last Year, and a
    donor whose rollups have never run is invisible to them. After the first run the rollups

@@ -60,7 +60,7 @@ Start from the sample data (see [Sample data](sample-data.md)).
 
 ## What Is Listed
 
-- **Kinds of records.** The list offers the same kinds of record Field Use and Find do:
+- **Kinds of records.** The list offers the same kinds of record Field Usage and Record Finder do:
   everything you can open, with Salesforce's own system tables and settings left out.
 - **Fields.** Every field you have field-level security access to read. A field hidden from you
   is not listed, so an administrator who can see everything gets the full dictionary.
@@ -73,7 +73,7 @@ Start from the sample data (see [Sample data](sample-data.md)).
 
 ## Fill Rates
 
-**Include Fill Rates** reuses [Field Use](field-utilization.md): the same counting, the
+**Include Fill Rates** reuses [Field Usage](field-utilization.md): the same counting, the
 same limits, and the same wait. For each kind of record, the page counts the fields a chunk at a
 time, then shows one **Fill Rate** per field (across record types). It adds time in proportion to
 the number of records and fields, so leave it off when you only want the structure.
@@ -81,10 +81,10 @@ the number of records and fields, so leave it off when you only want the structu
 - A kind of record with more than 1,000,000 records is not counted. Its fill rates stay blank and
   the page names it.
 - A kind of record with no records has blank fill rates.
-- A field Field Use does not count (formulas, checkboxes, automatic numbers) has a blank fill
+- A field Field Usage does not count (formulas, checkboxes, automatic numbers) has a blank fill
   rate.
-- A long text field's fill rate is for the 200 most recently changed records, as in Field Use.
-- Fill rates are not saved. To keep a count for trends, use **Save Snapshot** in Field Use.
+- A long text field's fill rate is for the 200 most recently changed records, as in Field Usage.
+- Fill rates are not saved. To keep a count for trends, use **Save Snapshot** in Field Usage.
 
 ## Download CSV
 
@@ -94,7 +94,7 @@ UTF-8 file with a byte-order mark, so Excel reads accents correctly. Text that s
 never runs it as a formula. The file name is `Data_Dictionary-` and the date.
 
 Saving the file to the **Files** tab is not offered: the export-to-Files service writes the
-results of a Find query, not a table the page built.
+results of a Record Finder query, not a table the page built.
 
 ## Automation Inventory
 
@@ -144,5 +144,5 @@ outside what this section reads. Use Setup for those. Flows and triggers are in 
 ## Related
 
 - [Org Optimizer](org-optimizer.md)
-- [Field Use](field-utilization.md)
-- [Find and export](find.md)
+- [Field Usage](field-utilization.md)
+- [Record Finder and Export](find.md)

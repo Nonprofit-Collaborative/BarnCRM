@@ -24,7 +24,7 @@ What loads, exactly:
 | Organizations | 25 | Local businesses, schools and a college, Rotary clubs, two foundations and a church |
 | Connections | 60 | Parents, siblings, friends, colleagues and grandparents in different households, a few marked Former; the other side of each one is created by the connection rules, as it would be for a connection you enter |
 | Affiliations | 80 | Board members, employees, volunteers and owners, one primary each, a quarter of them Former |
-| Saved Find queries | 3 | **Sample: People in Rochester**, **Sample: People Born Before 1960** and **Sample: Organizations Backup**, saved under your name in [Find](find.md); the last is marked as a [Backup Set](backup-sets.md), so Data Manager's Backup Sets panel has one to run. They are private to you, as any saved query is |
+| Saved Record Finder queries | 3 | **Sample: People in Rochester**, **Sample: People Born Before 1960** and **Sample: Organizations Backup**, saved under your name in [Record Finder](find.md); the last is marked as a [Backup Set](backup-sets.md), so Data Manager's Backup Sets panel has one to run. They are private to you, as any saved query is |
 | Seasonal addresses | 2 | Winter addresses (1 December to 31 March) for the Patel household in Naples, Florida and the Ortiz household in Tucson, Arizona ([Addresses](addresses.md)) |
 | Interaction notes | 3 | Completed meetings logged on Maria Whitfield, Priya Nguyen and Susan Patel, as **Log an Interaction** records them ([Interaction notes](interaction-notes.md)) |
 
@@ -327,9 +327,9 @@ household records, names, greetings, member counts, and Members panel.
   or job skills) point at sample data, the Warning may not name every kept record; nothing of
   yours is deleted either way, and running the removal again after you move them logs a new
   Warning naming whatever is still kept.
-- **Removing sample data loaded by someone else.** The three sample Find queries belong to the
+- **Removing sample data loaded by someone else.** The three sample Record Finder queries belong to the
   person who loaded the set and are private to them, as any saved query is. When another admin
-  removes the set, those three stay; the person who loaded it can delete them in **Find**, or
+  removes the set, those three stay; the person who loaded it can delete them in **Record Finder**, or
   select **Remove Sample Data** again.
 - **Not having the permission.** If the **Load Sample Data** button does not appear, you
   are missing **Manage BarnCRM Settings**. Ask an administrator to grant it from the
@@ -343,7 +343,7 @@ household records, names, greetings, member counts, and Members panel.
 | Sample Data checkbox on households, contacts, and organizations | `Sample_Data__c` on Account and Contact |
 | Sample Data checkbox on connections and affiliations | `Sample_Data__c` on `Relationship__c` and `Affiliation__c` |
 | Sample Data checkbox on gifts, funds, appeals, commitments and asks (with Fundraising) | `Sample_Data__c` on `Gift__c`, `Fund__c`, `Appeal__c`, `Commitment__c` and `Ask__c` |
-| Sample Data checkbox on saved Find queries | `Sample_Data__c` on `Saved_Query__c`; the seasonal addresses are found through their sample household, and the interaction notes go with the sample people they are logged on |
+| Sample Data checkbox on saved Record Finder queries | `Sample_Data__c` on `Saved_Query__c`; the seasonal addresses are found through their sample household, and the interaction notes go with the sample people they are logged on |
 | Sample Data checkbox on event venues (with Event Management) | `Sample_Data__c` on `Event_Venue__c`; its rooms go with it |
 | Sample Data checkbox on volunteer jobs and skills (with Volunteers) | `Sample_Data__c` on `Volunteer_Job__c` and `Skill__c`; shifts, schedules, sign-ups and hours are found through their job |
 | The key that ties a sample gift to the person who gave it | `Sample_Data_Key__c` on Account and Contact |

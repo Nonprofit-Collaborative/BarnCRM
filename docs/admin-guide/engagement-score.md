@@ -15,7 +15,7 @@ have been lately, across four parts:
 
 You decide how much each part counts and what earns it full marks. BarnCRM works the score out
 each night and shows it on the person page as a meter, with the day it was scored. It is a
-plain number field, **Engagement Score**, so Find, list views and reports can sort and filter
+plain number field, **Engagement Score**, so Record Finder, list views and reports can sort and filter
 by it.
 
 Fundraising's [Donor Scoring](donor-scoring.md) still rates gifts alone (recency, frequency and
@@ -81,7 +81,7 @@ person who cannot be saved (a validation rule of your own, say) is listed in the
 [Error Log](error-log.md) and the others are saved. It is skipped while the setting is off.
 
 Turning the setting off hides the meter and stops scoring; the last scores stay on the records
-until you clear them (for example with Super Transformer).
+until you clear them (for example with Bulk Editor).
 
 ## Who Sees It
 

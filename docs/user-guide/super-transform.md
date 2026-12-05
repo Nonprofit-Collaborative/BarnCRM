@@ -1,13 +1,13 @@
 # Changing Many Records at Once
 
-**Super Transformer** changes the same fields on many records in one go, for example every
+**Bulk Editor** changes the same fields on many records in one go, for example every
 contact in one city, without a spreadsheet. You need the bulk update permissions; if the tab
-says Super Transformer is not turned on for you, ask your BarnCRM administrator (setup detail:
-[Super Transformer](../admin-guide/super-transform.md)).
+says Bulk Editor is not turned on for you, ask your BarnCRM administrator (setup detail:
+[Bulk Editor](../admin-guide/super-transform.md)).
 
 ## Making a Change
 
-Open the **Super Transformer** tab and work down the five steps.
+Open the **Bulk Editor** tab and work down the five steps.
 
 1. **Kind of Record**: type part of the name in **Search Kinds of Record**, then choose it in **Kind of record**.
 2. **Which Records**: add conditions, for example **Mailing City** **equals** `Springfield`.
@@ -34,7 +34,7 @@ Open the **Super Transformer** tab and work down the five steps.
    old value, an arrow and the new value. Shaded cells will change; the rest already hold
    the new value. A red message in a cell means that record cannot take the value and will be
    left as it is.
-5. **Run**: press **Run Super Transformer**, check the object, number and fields in the
+5. **Run**: press **Run Bulk Editor**, check the object, number and fields in the
    confirmation, type the number if asked, and press **Run**. The bar shows the progress, and
    the result says how many records were updated, already held the values, or failed.
 
@@ -43,8 +43,8 @@ Open the **Super Transformer** tab and work down the five steps.
 The **Saved Step Lists** card at the top keeps what you have set up. Type a **List Name** and
 press **Save as New List**. Later, choose it in **Saved List** and press **Load List**: the
 object, conditions and changes fill in again and nothing runs until you press **Preview** and
-**Run Super Transformer**. **Rename List** and **Delete List** work on the list you chose. Lists
-are shared with everyone who uses Super Transformer, and a saved list changes no records.
+**Run Bulk Editor**. **Rename List** and **Delete List** work on the list you chose. Lists
+are shared with everyone who uses Bulk Editor, and a saved list changes no records.
 
 ## Undoing a Change
 

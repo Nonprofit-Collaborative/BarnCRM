@@ -14,7 +14,7 @@ opening the same dashboard each see totals of only the records they may read.
 
 1. Under **Dashboards**, select one (for example Giving Overview).
 2. Use the filters at the top: a date range, or a record such as a fund. Type part of a name in
-   **Find** to narrow a long list. Every widget the filter applies to updates; a widget the filter
+   **Record Finder** to narrow a long list. Every widget the filter applies to updates; a widget the filter
    does not apply to says so under its title.
 3. Select **Refresh** to run every widget again, and **Back** to return to the list.
 

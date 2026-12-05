@@ -116,10 +116,10 @@ administrator would otherwise have to go looking for:
 
 - any org limit at 80 percent or more (data and file storage, daily API requests, daily
   asynchronous Apex runs and single emails), each with its percentage;
-- BarnCRM data jobs (imports, Super Transformer runs, bulk deletes and their undos) that failed since the
+- BarnCRM data jobs (imports, Bulk Editor runs, bulk deletes and their undos) that failed since the
   last digest, up to ten, each with a link that opens it;
 - how many duplicate suggestions are waiting for review (counted only when the person who
-  scheduled the digest holds the BarnCRM Duplicate Review permission set).
+  scheduled the digest holds the BarnCRM Duplicate Manager permission set).
 
 An email is sent when there are new Error Log entries or something to report; when there is
 neither, nothing is sent. With no new entries the subject reads **BarnCRM: Weekly Admin
@@ -168,7 +168,7 @@ their status, every night in the Record Cleanup step of the nightly run (see
 2. In **Days to keep Error Log entries**, type how many days to keep them, from 1 to
    3,650, or 0 to keep every entry forever. Click **Save**. The next night's run deletes
    anything older; nothing is deleted when you save.
-3. Make sure the nightly run is scheduled: Health Check lists it under **Nightly Jobs Are
+3. Make sure the nightly run is scheduled: Org Checkup lists it under **Nightly Jobs Are
    Not Scheduled** when it is not. Old entries are deleted whenever the nightly run runs,
    whether or not the daily digest is on.
 
@@ -211,7 +211,7 @@ Maria has heard from a colleague that "something did not save this morning."
   sent. The panel's last run says so, and an entry appears in the Error Log (once, not
   every day). Whoever administers your Salesforce can change the setting.
 - **Deactivating the person who scheduled the digest.** The digest runs as that person, so
-  it stops. Health Check warns when a scheduled digest has not run for two days: open the
+  it stops. Org Checkup warns when a scheduled digest has not run for two days: open the
   Error Log section of BarnCRM Settings, click **Stop Daily Run**, then **Schedule Daily Run** again as
   yourself.
 - **Marking entries Acknowledged and expecting them in the digest.** The digest counts only

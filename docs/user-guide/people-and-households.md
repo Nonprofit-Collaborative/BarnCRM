@@ -130,7 +130,7 @@ the record can read it, so write accordingly.
 
 Households, organizations and the records of BarnCRM's modules (gifts, grants, programs and
 others) also have Salesforce's **Log a Call**, **New Task** and **New Event** in the action bar
-once your admin has finished setup. If they are missing, ask your admin: Health Check adds them.
+once your admin has finished setup. If they are missing, ask your admin: Org Checkup adds them.
 
 ## To Read a Person's Engagement Score
 
@@ -143,7 +143,7 @@ meter from 0 to 100 and the day it was scored. A person who has not been scored 
 
 A higher score means more recent giving, volunteering, event attendance and logged activity,
 weighted the way your organization chose. It is worked out each night, so a gift entered today
-counts from tomorrow. To list people by score, use **Engagement Score** in Find or a list view.
+counts from tomorrow. To list people by score, use **Engagement Score** in Record Finder or a list view.
 
 ## To Add an Organization
 

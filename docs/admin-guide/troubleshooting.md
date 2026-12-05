@@ -56,7 +56,7 @@ Your own permission sets are never changed by a BarnCRM upgrade, so this is done
 
 **What you see.** A household, gift, grant, program or other BarnCRM record page has no **Log a
 Call**, **New Task** or **New Event** button in its action bar, while other buttons such as
-**Edit** are there. Health Check may also report **BarnCRM Layouts Are Missing Activity
+**Edit** are there. Org Checkup may also report **BarnCRM Layouts Are Missing Activity
 Actions**.
 
 **Why it happens.** Salesforce cannot install a packaged page layout that lists these standard
@@ -71,7 +71,7 @@ BarnCRM has passed Salesforce's security review.
 
 1. In Setup, Apex Settings, check that **Deploy Metadata from Non-Certified Package Versions via
    Apex** is on.
-2. Open [Health Check](health-check.md), find **BarnCRM Layouts Are Missing Activity Actions**,
+2. Open [Org Checkup](health-check.md), find **BarnCRM Layouts Are Missing Activity Actions**,
    and choose **Add Activity Actions**. It adds only the actions each named layout lacks.
 3. Wait two minutes and reload the record page. If the buttons are still missing, open the Error
    Log tile on the Hub home page and look for an **Activity actions** entry.
@@ -83,7 +83,7 @@ the actions by hand instead, use Setup, Object Manager, the object, Page Layouts
 ### Every User Can Change BarnCRM Settings or Erase People
 
 **What you see.** People who hold no BarnCRM Admin role can open BarnCRM Settings, erase people,
-bulk delete records or use other admin tools. Health Check reports **BarnCRM Permissions on
+bulk delete records or use other admin tools. Org Checkup reports **BarnCRM Permissions on
 Profiles**, naming profiles such as Standard User.
 
 **Why it happens.** BarnCRM was installed with **Install for All Users**. That choice gives every
@@ -94,14 +94,14 @@ finishes it, for every profile except System Administrator. System Administrator
 few permissions BarnCRM gives nobody by default, such as Override Receipt Lock: give those person
 by person. A module installed for all users
 after that, or a BarnCRM permission added to a profile by hand, leaves the permissions on the
-profile, and Health Check reports them.
+profile, and Org Checkup reports them.
 
 **How to fix it.**
 
-1. Open [Health Check](health-check.md), find **BarnCRM Permissions on Profiles**, and choose
+1. Open [Org Checkup](health-check.md), find **BarnCRM Permissions on Profiles**, and choose
    **Remove From Profiles**. It removes only the BarnCRM permissions on the profiles it names, and
    leaves System Administrator alone.
-2. Wait a minute and run Health Check again; the finding is gone.
+2. Wait a minute and run Org Checkup again; the finding is gone.
 3. Make sure the people who need BarnCRM hold the right role (see [Access](access.md)).
 
 To remove them by hand instead: in Setup, open

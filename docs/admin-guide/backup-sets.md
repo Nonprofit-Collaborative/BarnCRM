@@ -4,7 +4,7 @@
 
 ## 1. What It Does
 
-A **Backup Set** is a saved [Find](find.md) query whose records BarnCRM saves to files, when you
+A **Backup Set** is a saved [Record Finder](find.md) query whose records BarnCRM saves to files, when you
 press **Run Now** or automatically on a schedule (daily, weekly or monthly): before a big cleanup,
 before a bulk update, or every night. Each run saves every record the query returns, with every
 field the person running it can see, as CSV files in **Files**. The files are the same kind
@@ -25,7 +25,7 @@ Backup Sets come with the optional **BarnCRM Admin and Data Management** package
 
 - **Manage BarnCRM Settings**, because the files hold every field of many records and restoring
   them is an import;
-- **Find and Export Records**, to save and run Find queries.
+- **Record Finder and Export Records**, to save and run Record Finder queries.
 
 Each run saves at most the **Export row limit** (BarnCRM Settings, Import; default 50,000).
 A larger set is saved up to the limit, and the run says so.
@@ -37,7 +37,7 @@ Set](#scheduling-a-backup-set)).
 
 Maria is about to tidy every household's mailing address and wants a copy first.
 
-1. Open **Find**, choose **Household**, add the columns you care about (a Backup Set saves every
+1. Open **Record Finder**, choose **Household**, add the columns you care about (a Backup Set saves every
    field anyway), and press **Save** to save the query as `Households before cleanup`.
 2. Open **Data Manager** and select **Backup Sets**. The **Archive and Backup** tab opens on
    **Backup Sets**, which lists your Backup Sets and your last runs.
@@ -65,7 +65,7 @@ How scheduled runs work:
   nightly jobs are not scheduled, or their Backup Sets step is off, the panel says so: turn them
   on in **BarnCRM Settings**, **General**, **Nightly Jobs**.
 - They run as the user who scheduled the nightly jobs, not as the set's owner. That user needs
-  **Manage BarnCRM Settings** and **Find and Export Records**; without them nothing runs and the
+  **Manage BarnCRM Settings** and **Record Finder and Export Records**; without them nothing runs and the
   Error Log says why. The files are owned by that user, and hold what that user can see.
 - **Backup runs kept** (BarnCRM Settings, Org Optimizer; default 7, from 1 to 365) is how many runs of
   each scheduled set keep their files. When a run finishes, the files of that set's older runs
@@ -77,17 +77,17 @@ How scheduled runs work:
 ## Sending Backups Off Platform
 
 A copy inside Salesforce does not help if you lose access to the org. With the optional **BarnCRM
-Connector** module installed, each run can also be sent to storage your organization owns outside
+Integration Builder** module installed, each run can also be sent to storage your organization owns outside
 Salesforce, such as a storage container or a file server that accepts files over HTTPS. BarnCRM
 sends the files; it never stores them anywhere else, and nothing here is a paid service.
 
-Without the Connector, **Edit Schedule** has no **Save To** choice and shows a short note instead.
+Without the Integration Builder, **Edit Schedule** has no **Save To** choice and shows a short note instead.
 
 **Step by step:**
 
-1. Install BarnCRM Connector, set up a connection to your storage, and make it the **Backup
-   Destination** on the Connections tab of Super Connector (see
-   [BarnCRM Connector, Backup Destination](connector.md#backup-destination)). The connection holds
+1. Install BarnCRM Integration Builder, set up a connection to your storage, and make it the **Backup
+   Destination** on the Connections tab of Integration Builder (see
+   [BarnCRM Integration Builder, Backup Destination](connector.md#backup-destination)). The connection holds
    the key; BarnCRM never shows or stores it anywhere else.
 2. Open **Data Manager**, **Backup Sets** (the **Archive and Backup** tab), and press **Edit
    Schedule** beside one of your sets.
@@ -129,7 +129,7 @@ undone like any other.
 
 - **Remove from Backup Sets** takes the mark off the saved query. The query and the files of past
   runs are kept.
-- A Backup Set is a saved query: rename, share or delete it in Find. Only its owner can add it to
+- A Backup Set is a saved query: rename, share or delete it in Record Finder. Only its owner can add it to
   or remove it from Backup Sets; a query someone shared with you can be run but not removed.
 - Files count against your org's file storage. For a set you run only with Run Now, delete old
   runs' files in **Files** when you no longer need them; BarnCRM keeps them. A scheduled set
@@ -145,7 +145,7 @@ undone like any other.
   its older runs keep their files.
 - **A scheduled set did not run.** Check the panel's note about the nightly jobs, then the
   Nightly Jobs panel's last result for **Backup Sets**, then the Error Log: the nightly jobs'
-  user may lack Manage BarnCRM Settings or Find and Export Records.
+  user may lack Manage BarnCRM Settings or Record Finder and Export Records.
 - **The restore created duplicates.** The file was loaded with **Create** instead of **Update by
   record ID**. Undo that import and load it again.
 

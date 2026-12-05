@@ -2,7 +2,7 @@
 
 ## What It Does
 
-The PSA (professional services automation) parts of BarnCRM Project Management are for organizations that staff, bill or account for project work, such
+The PSA (professional services automation) parts of BarnCRM Projects are for organizations that staff, bill or account for project work, such
 as a consultant running Salesforce implementations for clients, or a nonprofit that bills a
 partner for program work. Each part has its own setting and ships off, so nothing changes until
 you turn a part on. Turning Track time and budgets off hides every part.

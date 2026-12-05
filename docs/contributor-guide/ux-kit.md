@@ -72,7 +72,7 @@ Notes:
 
 | Component | Use it for | Main properties |
 |---|---|---|
-| `c-barn-step-flow` | A wizard: the SLDS path, the step body, and one footer with Back left and the step's actions right (Import, Super Transformer, Bulk Delete) | `steps` (each `value`, `label`), `current-step`, `can-go-back`; slot `actions` and the default body; fires `back` |
+| `c-barn-step-flow` | A wizard: the SLDS path, the step body, and one footer with Back left and the step's actions right (Import, Bulk Editor, Bulk Delete) | `steps` (each `value`, `label`), `current-step`, `can-go-back`; slot `actions` and the default body; fires `back` |
 | `c-barn-visual-picker` | One choice from a few as icon cards (Import's What Are You Importing?, the first-run edition) | `label` (the legend), `options` (each `value`, `label`, `description`, `iconName`, `warning`), `value`; fires `change` with `detail.value` |
 | `c-barn-stat-tile` | One figure as a big value over a label (import preview and results, Org Optimizer counts, pipeline totals, dashboards) | `label`, `value` (a number is formatted; text is shown as given), `format-style` (`decimal`, `currency`, `percent`; percent takes a fraction, 0.25 is 25%), `currency-code`, `icon-name`, `badge-label`, `badge-variant` (a status word, drawn by `c-barn-status-badge`), `align` (`center` default, `start`), `bordered`, `href` (the tile is one link), `clickable` with `name` (the tile is one button; fires `select` with `detail.name`) |
 | `c-barn-save-bar` | The save footer of a settings form, docked to the bottom while anything is unsaved | `dirty-count`, `saving`; fires `save` and `discard` |
@@ -93,7 +93,7 @@ Notes:
 | Data Jobs (`dataJobHistory`) | Each job row shows its status as a `lightning-badge` (green when done, amber while it runs, red when it failed) and keeps the job's actions, Undo for now, in a small row menu (`lightning-button-menu`) instead of a button on every row. The undo confirmations still open in place above the list. |
 | Org Optimizer storage (`optimizerStorage`) | Each limit is a `c-barn-meter` (name, bar, "N of N (N%)"), with a warning `c-barn-status-badge` for Near Limit. |
 | Home Quick Links (`hubQuickLinks`) | Each tile's icon comes from `c/barnIcons`, so it matches its tab. |
-| Find export files (`findExportFiles`) | A refused export shows an error `c-barn-notice`. |
+| Record Finder export files (`findExportFiles`) | A refused export shows an error `c-barn-notice`. |
 
 Each component has Jest tests written as stories (one case per variant a screen uses). Add a story when you add a variant.
 
@@ -125,7 +125,7 @@ An `@AuraEnabled` method never takes an Apex class, an inner class, or a List, S
 
 | Module | Use it for | Main exports |
 |---|---|---|
-| `c/barnDrag` | Moving an item between board columns, reordering a list, or dropping one part onto another (Grant Pipeline, Logic Model builder, Cohort Members, Eligibility Rules, import and Super Transformer steps) | `createDragController(options)` returning `pointerDown(event)`, `keyDown(event)`, `cancel()`, `state`, `destroy()`; list helpers `moveItem(list, from, to)` (a copy with one item moved; use it in `onDrop` with `toIndex`) and `targetIndex(index, delta, length)` (where Move Up or Move Down goes, -1 at an end) |
+| `c/barnDrag` | Moving an item between board columns, reordering a list, or dropping one part onto another (Grant Pipeline, Logic Model builder, Cohort Members, Eligibility Rules, import and Bulk Editor steps) | `createDragController(options)` returning `pointerDown(event)`, `keyDown(event)`, `cancel()`, `state`, `destroy()`; list helpers `moveItem(list, from, to)` (a copy with one item moved; use it in `onDrop` with `toIndex`) and `targetIndex(index, delta, length)` (where Move Up or Move Down goes, -1 at an end) |
 | `c/barnDragText` | The words the controller announces, from the Core help catalog | `dragMessages()`, `dragInstructions()` |
 
 `c/barnDrag` is framework free. Rules:
@@ -136,7 +136,7 @@ An `@AuraEnabled` method never takes an Apex class, an inner class, or a List, S
 - Pointer: a mouse or pen drag starts after a few pixels of movement; touch starts after a 250 ms press and hold, so a swipe still scrolls. The click that ends a drag does not open the card under it. Uses pointer events, never HTML5 `draggable` (it does not fire on iOS Safari).
 - Keyboard: Space on the item picks it up, the arrow keys move it, Space or Enter drops, Escape or Tab cancels. Space on a button or link inside the item keeps its own job. Focus returns to the moved item after the drop.
 - Call `destroy()` in `disconnectedCallback`.
-- A list whose rows hold inputs (import and Super Transformer steps, `importColumnTransforms`) puts `data-drag-id` and the handlers on a small handle `span` (`role="button"`, `tabindex="0"`, `aria-label` the item's name) rather than on the row, so typing and clicking in the row are untouched. Its Move Up and Move Down buttons announce through the same region with `Core_Drag_Position`.
+- A list whose rows hold inputs (import and Bulk Editor steps, `importColumnTransforms`) puts `data-drag-id` and the handlers on a small handle `span` (`role="button"`, `tabindex="0"`, `aria-label` the item's name) rather than on the row, so typing and clicking in the row are untouched. Its Move Up and Move Down buttons announce through the same region with `Core_Drag_Position`.
 - Never for a destructive or single-choice action (a delete, a merge, a setting).
 
 ## Visual Standard

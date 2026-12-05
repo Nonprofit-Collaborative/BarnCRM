@@ -105,7 +105,7 @@ requires these steps in **Setup**, and no app can do them for you:
 1. **Setup > Sites**: register your Sites domain, if the org has none yet.
 2. Select **New**, give the Site a label and name, and save.
 3. **Activate** the Site.
-4. Open **Health Check** in the Settings console and select **Give Payments Webhook Guest** if it
+4. Open **Org Checkup** in the Settings console and select **Give Payments Webhook Guest** if it
    is listed. It gives the Site's guest user the address the processor calls and access to the
    processor credentials (never their values), so public pages on the Site can start checkouts.
    The guest user gets no access to any record.
@@ -170,7 +170,7 @@ shown.
 ### 4. Schedule Processing
 
 **Payments Setup** says whether processing is scheduled. If it is not, select **Schedule
-Processing** there (or **Schedule Payment Processing** in Health Check). Nothing is scheduled
+Processing** there (or **Schedule Payment Processing** in Org Checkup). Nothing is scheduled
 until you choose to. It runs every 15 minutes as you, so keep your user active. It checks each processor event, records the payment's new status
 and tells the module the payment belongs to.
 
@@ -279,12 +279,12 @@ Recurring gifts set up outside BarnCRM (for example through a Zapier recipe) kee
 before; for Stripe ones, fill **Processor Customer Id** (`cus_...`) on the recurring gift to let
 the donor use Update Card.
 
-## Health Check
+## Org Checkup
 
 | Check | What to do |
 |---|---|
 | Payment Processor Is Not Connected | Enter the processor's secrets on its External Credential in Setup, then select **Check Connection** on **Payments Setup** (PayPal also needs its webhook id). |
-| Payment Processor Connection Failed | Stripe is connected but a test call now fails (Health Check calls Stripe each time it runs). Check the secret on the External Credential principal and your permission sets, then **Check Connection**. |
+| Payment Processor Connection Failed | Stripe is connected but a test call now fails (Org Checkup calls Stripe each time it runs). Check the secret on the External Credential principal and your permission sets, then **Check Connection**. |
 | Stripe Key Does Not Match the Mode | A live key with Mode Test, or a test key with Mode Live. Enter the right key in Setup or change Mode. |
 | No Active Site for Payments | Set up a Site (above). |
 | A Site Guest User Can't Receive Payment News | Select **Give Payments Webhook Guest**. |
@@ -299,7 +299,7 @@ with no dependency on Payments: see the
 
 ## Common Mistakes
 
-- **Test keys with Mode Live** (or the other way round): Health Check says so for Stripe;
+- **Test keys with Mode Live** (or the other way round): Org Checkup says so for Stripe;
   PayPal sandbox credentials fail to sign in when Mode is Live.
 - **The webhook pointed at the Salesforce login address** instead of the Site address shown on
   Payments Setup: the processor gets an error and nothing is recorded.
@@ -307,7 +307,7 @@ with no dependency on Payments: see the
   receiver answers 404 and stores nothing. Copy the full address from Payments Setup again.
 - **The hourly limit**: each processor's address stores at most 500 events an hour and refuses
   the rest (the processor sends them again later). The first refusal each hour writes one
-  Warning to the Error Log and Health Check shows `Payment Receiver Hit Its Hourly Limit` for a
+  Warning to the Error Log and Org Checkup shows `Payment Receiver Hit Its Hourly Limit` for a
   day. If the volume is not yours, regenerate the token.
 - **The webhook created before the processor is connected**: until **Check Connection** has
   succeeded (and, for PayPal, the webhook id is saved), the processor's address refuses every
@@ -319,7 +319,7 @@ with no dependency on Payments: see the
   fails, because only the Payments sets give access to the credential. Give them a BarnCRM role
   on the Access page.
 - **Processing not scheduled, or scheduled by a user who was then deactivated**: payments stay
-  Pending. Health Check reports both.
+  Pending. Org Checkup reports both.
 - **Refunding in BarnCRM**: there is no refund button; refund in the processor's dashboard.
   For a Fundraising gift, the refund is then recorded on the gift as a negative gift
   ([Refunds](refunds.md)).

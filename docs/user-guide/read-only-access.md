@@ -22,7 +22,7 @@ module, your admin gives **Fundraising Read Only** separately, if you should see
 | Home tab | **What's New in BarnCRM**, the welcome and **Quick Links** | Use **New Person** or **New Household** (they are hidden) |
 | BarnCRM Settings | Read every setting and its **Learn More** link | Change anything |
 | Error Log | Read entries (open it from the navigation menu if it is not shown) | Change entries |
-| Find, Data Manager, Org Optimizer | Nothing, unless your admin also gives the **BarnCRM Find and Export** add-on | Run Super Transformer or bulk delete |
+| Record Finder, Data Manager, Org Optimizer | Nothing, unless your admin also gives the **BarnCRM Record Finder and Export** add-on | Run Bulk Editor or bulk delete |
 
 Tabs you see in the **BarnCRM Console** app: **Home**, **Households** and **Organizations**, plus
 **Contacts** if your Salesforce profile shows it. **BarnCRM Console** adds **Addresses**,
@@ -30,7 +30,7 @@ Tabs you see in the **BarnCRM Console** app: **Home**, **Households** and **Orga
 **Error Log** are in BarnCRM Admin Console, which you do not see; open them by typing their name in
 the App Launcher.
 
-If your admin gives you **BarnCRM Find and Export**, you can build, run, save and export Find
+If your admin gives you **BarnCRM Record Finder and Export**, you can build, run, save and export Record Finder
 queries over everything you can read. You still cannot change records.
 
 ### Fundraising (with Fundraising Read Only)
@@ -77,8 +77,8 @@ not offered, or say you do not have access.
   try. **Add Address**, **Set as Primary**, **Add Relationship**, **Remove**, **Add
   affiliation**, **Make Primary**, **Add Member** and **Move to Another Household** are not
   shown to you.
-- On the **Find** tab without the add-on: "Find needs the Find and Export Records permission.
-  Ask your administrator to assign you the BarnCRM Find and Export permission set."
+- On the **Record Finder** tab without the add-on: "Record Finder needs the Record Finder and Export Records permission.
+  Ask your administrator to assign you the BarnCRM Record Finder and Export permission set."
 - On a gift batch (Fundraising): "You can see this batch but not change or post it. Ask your
   administrator for the Fundraising Staff Access permission set, or for edit access to this batch."
 - Issuing a receipt (Fundraising): "You do not have permission to issue receipts. Ask your

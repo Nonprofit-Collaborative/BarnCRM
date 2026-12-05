@@ -19,12 +19,12 @@ Every BarnCRM module is in Beta right now: a **Beta** badge beside a module's na
 - [Getting around BarnCRM](getting-around.md): the apps, tabs, Home, What's new, in-app tips and notifications.
 - [Read only access](read-only-access.md): what a person with the Read Only role can and cannot do.
 - Moving from another app: when your organization moves records from another app in the same org (for example DLRS rollups, NPSP relationships, affiliations, addresses, funds, levels, recurring donations and engagement plans, gifts and soft credits, Nonprofit Cloud gifts, commitments, soft credits, relationships and affiliations, or Volunteers for Salesforce jobs, shifts and hours), your admin runs the [Migration Assistant](../admin-guide/migration-assistant.md). Nothing changes in your daily work until they finish; ask them when the old app's screens stop being updated.
-- Records from a file or another system: your admin decides which value fills which field with the [Mapper](../admin-guide/mapper.md) and saves it as a map. If a value lands in the wrong field after an import, tell your admin which record and which field; the map is theirs to change.
+- Records from a file or another system: your admin decides which value fills which field with the [Field Mapper](../admin-guide/mapper.md) and saves it as a map. If a value lands in the wrong field after an import, tell your admin which record and which field; the map is theirs to change.
 
 ### People and Households
 
-- [Finding people and records](find.md): search, list views and the Find tab.
-- [Changing many records at once](super-transform.md): Super Transformer, with a preview and an undo, saved lists and a phone format.
+- [Finding people and records](find.md): search, list views and the Record Finder tab.
+- [Changing many records at once](super-transform.md): Bulk Editor, with a preview and an undo, saved lists and a phone format.
 - [Field history](field-history.md): who changed a field on a record, when, and what it was before.
 - [People and households](people-and-households.md): adding people, household members, names and greetings, merge and split, interaction notes, the engagement score.
 - [Addresses, email and phone](addresses-email-phone.md): several addresses, seasonal addresses, the preferred email and phone.
@@ -82,9 +82,9 @@ Every BarnCRM module is in Beta right now: a **Beta** badge beside a module's na
 
 - [Advanced Reporting](advanced-reporting.md): opening a dashboard, its filters, charts and exporting.
 
-### BarnCRM Connector
+### BarnCRM Integration Builder
 
-- [BarnCRM Connector](connector.md): what the module does, why there is nothing for staff to do yet, and keeping keys with your admin.
+- [BarnCRM Integration Builder](connector.md): what the module does, why there is nothing for staff to do yet, and keeping keys with your admin.
 
 ### Project Management
 

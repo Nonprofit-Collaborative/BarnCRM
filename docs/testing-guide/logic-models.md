@@ -128,16 +128,16 @@ role) and read-only (Read Only role). Each gets its Logic Models permission set 
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | As admin, in **Find**, query **Contacts** with no filter and save it as `All people`. | Saved. |
+| 1 | As admin, in **Record Finder**, query **Contacts** with no filter and save it as `All people`. | Saved. |
 | 2 | On `Sessions held` add the indicator `People in our records`. Add a period `This year` from 1 January to 31 December of this year, and `Next year` for next year. | Two rows; no results. |
 | 3 | Click **Source**, choose **Computed**, **Saved Query** `All people`, **Date Field** `Created Date`, **Work Out** `Count`, **Save**. | The indicator shows `Working out results. This takes a few minutes; this panel updates when it is done.` The line reads `Results: computed from All people, count of records by Created Date.` |
 | 4 | Wait, without reloading. | Within a few minutes the notice goes and `This year` shows the number of contacts created this year; `Next year` stays blank. The line under the indicator says when it was last worked out. (If it takes over three minutes, the notice offers **Check Again**.) |
 | 5 | Click **Edit** on `This year`. | **Result** is disabled, with help saying it is worked out from the source. Change the target and save: the result does not change. |
 | 6 | Click **Source**, change **Work Out** to **Count Unique** with **Field** `Account ID`, save and wait. | `This year` shows how many different accounts the new contacts belong to. |
 | 7 | Choose **Sum** with **Date Field** `Created Date`: open **Field**. | Only number fields are offered. Cancel. |
-| 8 | As staff (Program Staff role, no Find access), open the model. | The indicator line reads `computed from a saved query`; there is no **Source** button; **Refresh Results** is there and works. |
-| 9 | As admin, delete `All people` in **Find**, then click **Refresh Results** and wait. | The indicator shows a red notice that the saved query can't be found; the results are unchanged. |
-| 10 | In **Health Check**, look at nightly jobs. | `Indicator Results` is a step of [BarnCRM Nightly Jobs](../admin-guide/nightly-jobs.md) on the Nightly Jobs panel; **Schedule all nightly jobs** schedules the run. |
+| 8 | As staff (Program Staff role, no Record Finder access), open the model. | The indicator line reads `computed from a saved query`; there is no **Source** button; **Refresh Results** is there and works. |
+| 9 | As admin, delete `All people` in **Record Finder**, then click **Refresh Results** and wait. | The indicator shows a red notice that the saved query can't be found; the results are unchanged. |
+| 10 | In **Org Checkup**, look at nightly jobs. | `Indicator Results` is a step of [BarnCRM Nightly Jobs](../admin-guide/nightly-jobs.md) on the Nightly Jobs panel; **Schedule all nightly jobs** schedules the run. |
 
 **Cleanup:** Delete `People in our records`.
 
@@ -181,14 +181,14 @@ periods `2026 Q2` (1 April to 30 June 2026, target 30, result 25), `2026 Q3`, `2
 
 ## T-LM-11: Computed Indicator Starters
 
-**Purpose:** confirm the starters write the Find saved query and compute the indicator, and are offered only where their module is installed.
+**Purpose:** confirm the starters write the Record Finder saved query and compute the indicator, and are offered only where their module is installed.
 **Prerequisites:** admin. Programs installed with a service `Tutoring` and at least two service deliveries of it this year (one marked Excused Absence); Volunteers installed. A model indicator `Tutoring sessions` with a period for this year.
 
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | Click **Source** under `Tutoring sessions` and choose **Computed**. | **Template** shows **People Served by a Service** first, then **Services Delivered**, **Approved Volunteer Hours**, and **Saved Query** last (**Grants Awarded** too where Grants is installed). A **Service** box is required; **Save** is disabled until one is chosen. |
 | 2 | Choose **Services Delivered**, **Service** `Tutoring`, **Save**. | `Working out results` shows, then this year's result: the deliveries of Tutoring that are not absences. The source line names the query `Services Delivered: Tutoring`. |
-| 3 | Open **Find**. | A private saved query `Services Delivered: Tutoring` on Service Deliveries, filtered to Tutoring and leaving out both absence values, with no date filter. |
+| 3 | Open **Record Finder**. | A private saved query `Services Delivered: Tutoring` on Service Deliveries, filtered to Tutoring and leaving out both absence values, with no date filter. |
 | 4 | Back on the indicator, click **Source**. | **Template** shows **Saved Query** with the new query picked. |
 | 5 | Choose **Approved Volunteer Hours** and look at **Volunteer Job**. | **All** is first; **Save** is enabled without a choice. Cancel. |
 | 6 | In an org with Core and Logic Models only, open **Source**, choose **Computed**. | No **Template** box: only the saved query form. |

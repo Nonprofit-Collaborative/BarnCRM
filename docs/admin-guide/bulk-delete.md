@@ -2,13 +2,13 @@
 
 ## 1. What It Does
 
-**Bulk Delete** deletes every record a [Find](find.md) query returns, in one go. It is for
+**Bulk Delete** deletes every record a [Record Finder](find.md) query returns, in one go. It is for
 clearing out what should not be there: a test load, a list of contacts a partner sent twice,
 last year's event sign-ups.
 
 To delete the records a file lists by their record IDs instead, use **Delete the Records a File Lists**
 (which starts on **Delete by record ID**) on the **Super Importer** tab ([Importing](importing.md), section 9). It needs
-**Bulk Delete Records** but not Find, and runs, journals and undoes exactly as below.
+**Bulk Delete Records** but not Record Finder, and runs, journals and undoes exactly as below.
 
 To keep the records in a file in your Files before they are deleted, and free their storage,
 use **Archive Records** instead ([Archive by Query](archive-by-query.md)): the same preview and
@@ -40,11 +40,11 @@ refused is listed with the reason; the rest are still deleted.
 
 ## 2. How to Turn It On
 
-1. Bulk delete needs two permissions: **Bulk Delete Records**, and **Find and Export Records**,
-   because every bulk delete starts from a Find query. **Bulk Delete Records is in no role, not
+1. Bulk delete needs two permissions: **Bulk Delete Records**, and **Record Finder and Export Records**,
+   because every bulk delete starts from a Record Finder query. **Bulk Delete Records is in no role, not
    even BarnCRM Admin**: assign the **BarnCRM Bulk Delete** permission set to the few people
    who should have it (BarnCRM Settings, Access, Extra Permissions), with
-   **BarnCRM Find and Export** if they do not have it already. Neither grants access to any
+   **BarnCRM Record Finder and Export** if they do not have it already. Neither grants access to any
    record. Seeing the list of recent bulk deletes, and undoing one, needs only **Bulk Delete
    Records**, as does deleting by file from the **Super Importer** tab.
 2. Optional: open **BarnCRM Settings**, choose **Import**, and set **Bulk delete run limit**
@@ -59,7 +59,7 @@ refused is listed with the reason; the rest are still deleted.
 A volunteer loaded the spring gala sign-up sheet twice, and Maria wants the second copy gone.
 Every record of the second copy has the description `Gala sign-up, copy 2`.
 
-1. Open **Find**. Choose **Contact**, add the column **Name**, and add the condition
+1. Open **Record Finder**. Choose **Contact**, add the column **Name**, and add the condition
    **Description**, **equals**, `Gala sign-up, copy 2`. Press **Run**, and check the results.
 2. Open the **Change Records** menu and choose **Bulk Delete**. The bulk delete panel opens
    right under the buttons, with its steps along the top: **Preview**, **Confirm**, **Run**.
@@ -74,7 +74,7 @@ Every record of the second copy has the description `Gala sign-up, copy 2`.
 4. Optional, and recommended: press **Download a Backup First** (the info icon beside it says
    what the file holds). BarnCRM reads all 112
    records, with every field you can see, and saves them as a CSV file (the same format as
-   Find's export). Nothing is deleted. Keep the file: it is your copy if a record is ever needed
+   Record Finder's export). Nothing is deleted. Keep the file: it is your copy if a record is ever needed
    after the Recycle Bin has emptied. Related records deleted with them are not in it.
 5. Type `112` into **Type the number of records to confirm**, then press **Delete 112
    records**.
@@ -92,7 +92,7 @@ Every record of the second copy has the description `Gala sign-up, copy 2`.
 
 ## 4. What Can and Cannot Be Deleted
 
-- **Every matching record, not only the rows shown.** Find's **Rows to show** and sort order
+- **Every matching record, not only the rows shown.** Record Finder's **Rows to show** and sort order
   only shape the results table. A bulk delete covers every record the object and conditions
   match, and the preview count says how many that is.
 - **Related records can go too.** Salesforce deletes some related records with their parent:
@@ -146,4 +146,4 @@ Every record of the second copy has the description `Gala sign-up, copy 2`.
 | Data Job | Rows Deleted | How many records the bulk delete deleted. |
 | Data Job | Rows Rejected | How many records the platform refused, each with its reason in the journal. |
 | BarnCRM Settings, Import | Bulk delete run limit | The most records one bulk delete may delete. Default 10,000, at most 48,000. |
-| BarnCRM Settings, Import | Records per batch in background jobs | Records each chunk of a Super Transformer run or bulk delete handles. Default and highest 200, lowest 10. |
+| BarnCRM Settings, Import | Records per batch in background jobs | Records each chunk of a Bulk Editor run or bulk delete handles. Default and highest 200, lowest 10. |

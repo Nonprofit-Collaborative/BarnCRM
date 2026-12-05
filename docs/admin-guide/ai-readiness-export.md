@@ -23,17 +23,17 @@ The pack holds:
 | `data/<Object>.csv` | Only with **Include Records**: one file of records per kind of record, headed by field API names |
 
 It reuses what BarnCRM already has: the Data Dictionary's reading of fields, Field
-Utilization's fill rates, the Data Quality checks, and Find's export (the same permission, the
+Utilization's fill rates, the Data Quality checks, and Record Finder's export (the same permission, the
 same row limit, the same field security).
 
 ## How to Turn It On
 
 You need the BarnCRM Admin role (the BarnCRM Admin permission set, which carries the Manage
-BarnCRM Settings and Find and Export Records permissions). It shows you the **AI-Readiness
+BarnCRM Settings and Record Finder and Export Records permissions). It shows you the **AI-Readiness
 Export** section of the **Org Optimizer** tab. Nobody else sees it. There is nothing to schedule
 and no setting to change.
 
-**Include Records** and **Include Data Quality Checks** need Find and Export Records. Without it
+**Include Records** and **Include Data Quality Checks** need Record Finder and Export Records. Without it
 they are turned off and the page says why; the schema and dictionary still download.
 
 ## A Five-Minute Walkthrough
@@ -87,9 +87,9 @@ leave out anything your AI tool does not need.
 
 ## Records
 
-**Include Records** reads each kind of record through Find's export: you need Find and Export
+**Include Records** reads each kind of record through Record Finder's export: you need Record Finder and Export
 Records, you get only the records and fields you can read, and each kind of record stops at the
-**Find export row limit** in BarnCRM Settings (50,000 unless changed). When a kind of record has
+**Record Finder export row limit** in BarnCRM Settings (50,000 unless changed). When a kind of record has
 more, the page names it and `schema.json` marks it with `"recordsStoppedAtLimit": true`.
 
 - The first column is **Id**, and lookup fields hold record Ids, so the AI tool can join files
@@ -171,12 +171,12 @@ unless you turn that off. Start with `schema.json` alone; it holds no records.
 **Treating the flags as a privacy review.** The flags catch common field names and types. A
 custom field named `Notes_2__c` of short text is not flagged. Read the field list.
 
-**Expecting every record.** Each kind of record stops at the Find export row limit, and you get
+**Expecting every record.** Each kind of record stops at the Record Finder export row limit, and you get
 only what you can read.
 
 ## Related
 
 - [Org Optimizer](org-optimizer.md)
 - [Data Dictionary](data-dictionary.md)
-- [Field Use](field-utilization.md)
-- [Find and export](find.md)
+- [Field Usage](field-utilization.md)
+- [Record Finder and Export](find.md)

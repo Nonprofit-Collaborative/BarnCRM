@@ -35,16 +35,16 @@ Before you start: an org from [Before you test](before-you-test.md), with Core, 
 
 **Cleanup:** Put the default `5000,1000,250,50` back.
 
-## T-RFM-03: Score-Based Donor Segments and Find
+## T-RFM-03: Score-Based Donor Segments and Record Finder
 
-**Purpose:** Confirm the Champions and Slipping Donors templates and Find use the scores.
-**Prerequisites:** admin or Fundraising staff with Find; at least one Champion and one At Risk donor.
+**Purpose:** Confirm the Champions and Slipping Donors templates and Record Finder use the scores.
+**Prerequisites:** admin or Fundraising staff with Record Finder; at least one Champion and one At Risk donor.
 
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | Open **Donor Segments**. | Seven starter templates, including **Champions** and **Slipping Donors**. |
 | 2 | Choose **Champions**, **People**, then **Save as Segment**, and open its list. | Only donors whose segment is Champion, highest **Donor Score** first. |
-| 3 | In **Find**, choose **Contacts**, add **Giving Pattern** and **Days Since Last Gift** as columns and filter **Giving Pattern** equals At Risk. | The At Risk donors list with both columns. |
+| 3 | In **Record Finder**, choose **Contacts**, add **Giving Pattern** and **Days Since Last Gift** as columns and filter **Giving Pattern** equals At Risk. | The At Risk donors list with both columns. |
 | 4 | Open **Automation** and turn off **Donor score assignment** for contacts. Change a donor's gift and open them. | Their scores do not change. Turn the switch back on. |
 
 **Cleanup:** Delete the saved segment.
@@ -61,6 +61,6 @@ Before you start: an org from [Before you test](before-you-test.md), with Core, 
 | 3 | As staff, open Luis Garcia, **Details** tab. | **Giving Details** shows **Capacity Rating** `250,000 to 499,999`, **Affinity Rating** `High`, **Screening Score** `87.50`, **Screening Date** today and **Screening Source** `Example Screening Co`. **Donor Score** is unchanged. |
 | 4 | As staff, edit **Affinity Rating** to `Medium` and save. | Saved. |
 | 5 | As the read-only user, open Luis Garcia. | None of the five fields shows. |
-| 6 | In **Find**, choose **Contacts** and filter **Screening Score** greater than `50`. | Luis Garcia is listed. |
+| 6 | In **Record Finder**, choose **Contacts** and filter **Screening Score** greater than `50`. | Luis Garcia is listed. |
 
 **Cleanup:** clear the five fields on Luis Garcia.

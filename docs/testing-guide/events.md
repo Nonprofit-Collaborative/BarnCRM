@@ -445,7 +445,7 @@ a Confirmed speaker and an Invited one, and the form's record ID in **Registrati
 | 8 | Open the event page in a second private window and leave it open. Set **Registration Closes** to yesterday; reload the first window. | `Registration for this event is closed.`; no form. |
 | 9 | In the second window, fill in the form as `Kim Zzpage` and send; process it. | The submission is **Needs Review**, its message ending `Registration for this event is closed.`; Kim is not registered. Set the event to **Draft**: the page is unavailable and the list no longer shows it. |
 | 10 | As the integration user (see Forms, Integrations and Portals), GET `/services/apexrest/barncrm/forms/v1/pages/<event ID>` (`/services/apexrest/barn/barncrm/...` in a namespaced org) with the event Open again. | The same page as JSON, with `formId`; no online link, codes or attendee data. |
-| 11 | In an org with Event Management and no Forms, tick **Public Page** on an Open event and run **Health Check**. | Warning **Public Event Pages Need BarnCRM Forms**. Events, tickets and registrations work as before. |
+| 11 | In an org with Event Management and no Forms, tick **Public Page** on an Open event and run **Org Checkup**. | Warning **Public Event Pages Need BarnCRM Forms**. Events, tickets and registrations work as before. |
 
 **Cleanup:** delete Robin Zzpage's registration and contact and the Kim and Lee Zzpage contacts; untick
 **Public Page**.
@@ -472,7 +472,7 @@ address you can read.
 | 7 | On **Registrations**, open the menu of Pat's registration (made with the setting off) and choose **Send Payment Link**. | `The payment link was emailed to the registrant.`; Payment Status **Link Sent**; the registration stays **Registered**. |
 | 8 | Open the menu of a free registration, then of Sam's paid one. | Neither menu offers **Send Payment Link**. |
 | 9 | Register `Lee Zzpay` (General, your test email) and process it; keep the first link email (link A). On **Registrations**, choose **Send Payment Link** on Lee's registration (link B). Pay link A with `4242 4242 4242 4242`. Then set link B's payment created date back three days in a scratch org, or wait two days, and let processing run. | Within 15 minutes of paying, Lee's registration is **Registered**, Payment Status **Paid**, **Payment Link** empty, and the **Error Log** has a warning that an older link was paid. After link B is cancelled, the registration stays **Registered** and **Paid** and Lee keeps the seat. |
-| 10 | Uninstall or disable Payments in a scratch org with the setting on and run **Health Check**. | Warning **Event Payments Are Not Ready**; form registrations are confirmed at once as in step 1. |
+| 10 | Uninstall or disable Payments in a scratch org with the setting on and run **Org Checkup**. | Warning **Event Payments Are Not Ready**; form registrations are confirmed at once as in step 1. |
 
 **Cleanup:** delete the Zzpay registrations and contacts; turn **Take payment online** off.
 

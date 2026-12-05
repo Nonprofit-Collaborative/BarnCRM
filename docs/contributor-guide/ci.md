@@ -935,8 +935,8 @@ first run is a sandbox-only managed beta. Until the namespace is in
    dependency order (`sf package install --wait --publish-wait --security-type AdminsOnly
    --no-prompt`).
 3. Checks N-1 as the installing admin: the installed versions (`sf package installed list`),
-   Health Check with no error finding (`health-check.apex`; Health Check is in Core, so it fails
-   when Health Check did not run), and no Error Log
+   Org Checkup with no error finding (`health-check.apex`; Org Checkup is in Core, so it fails
+   when Org Checkup did not run), and no Error Log
    row since the org was created.
 4. Loads the sample data (`scripts/org/seed-sample-data.sh <alias> --namespace <ns>`) and
    records the counts of the records it writes (households and contacts, members,
@@ -948,7 +948,7 @@ first run is a sandbox-only managed beta. Until the namespace is in
    as the admin and rolled back with a savepoint.
 6. With `--uninstall-check[=<key>]` (default `volunteers`; a module nothing chosen depends
    on): uninstalls it, checks it is gone, that none of its classes, objects or Core automation
-   switches remain (`uninstall-check.apex`), and that Health Check and the
+   switches remain (`uninstall-check.apex`), and that Org Checkup and the
    Core smoke assertion still pass.
 7. Deletes each org unless `--keep-orgs`, and writes the report.
 
@@ -1283,7 +1283,7 @@ gate no longer uses) close that gap, and every test class carries one:
   Five classes carry it, one smoke test for each core path: `SettingsControllerTest` (settings
   console save), `HouseholdServiceTest` (a new person gets a household), `GiftRealTimeRollupTest`
   (a saved gift moves its totals), `ImportProcessorBatchTest` (an import commit) and
-  `FindControllerTest` (Find and export). Together they take about 110 seconds of the full run's
+  `FindControllerTest` (Record Finder and export). Together they take about 110 seconds of the full run's
   35 minutes. Add another only for a path that has to be proven on every change, since each one
   runs every time.
 
@@ -1332,7 +1332,7 @@ stage the script runs
 post-install script and would otherwise leave the org without the rollup definitions a real
 install creates. It then runs `TabAccessService.requestSync()` the same way, so the
 tool tabs, which live only in the `BarnCRM_Tab_*` permission sets, reach users without waiting
-for the nightly sync. Unless `--core-only` is given (and `SOURCE_POST_INSTALL` is not 0, which the test gate sets, because the Apex tests assume an org with no funds) it also runs each deployed module's `runSetup` (`RollupsPostInstall`, `GivingPostInstall`, `VolunteersPostInstall`, `MirrorPostInstall`), exactly the steps its install runs (Giving's among them create the starting General Fund when the org has no fund and no default fund set), each recording the module in the setup marker `Modules_Setup_Run__c` so Health Check offers no Finish Setup there. Unless `--core-only` is given it then queues `ModuleAccessSyncs.requestAll()`,
+for the nightly sync. Unless `--core-only` is given (and `SOURCE_POST_INSTALL` is not 0, which the test gate sets, because the Apex tests assume an org with no funds) it also runs each deployed module's `runSetup` (`RollupsPostInstall`, `GivingPostInstall`, `VolunteersPostInstall`, `MirrorPostInstall`), exactly the steps its install runs (Giving's among them create the starting General Fund when the org has no fund and no default fund set), each recording the module in the setup marker `Modules_Setup_Run__c` so Org Checkup offers no Finish Setup there. Unless `--core-only` is given it then queues `ModuleAccessSyncs.requestAll()`,
 which gives every module's permission sets to the BarnCRM roles its catalog row names. Before the first stage the script fails if a folder under
 `packages/core/main/default` is named by no stage, so a folder cannot be left out silently
 (a stage list that omitted `flows` once left Core's flows undeployed).
@@ -1524,7 +1524,7 @@ Programs, or Funders names a standard object the Platform-license floor does not
 (Opportunity, Campaign, Lead, Case), a Person Account field, or an Industries object.
 
 Detecting that one of those exists is not the same as depending on it. Core has to tell an
-administrator what is installed in their org: that is the Health Check,
+administrator what is installed in their org: that is the Org Checkup,
 and it is how the coexistence mode is recommended. Detection is done
 with `Schema.getGlobalDescribe()` and field maps, against names held in String constants,
 so nothing is bound at compile time and Core still deploys on an org where those objects
