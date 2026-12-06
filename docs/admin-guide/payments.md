@@ -180,6 +180,25 @@ the secrets on the External Credential in Setup with the live ones (and, for Pay
 live webhook id), set **Mode** to **Live**, then select **Check Connection** again. Payments
 started in test mode keep Mode **Test**, so reports can leave them out.
 
+## A Five-Minute Walkthrough
+
+Do this as Maria, in Test mode, after the setup steps above. The sample data is not the starting
+point here, because a payment comes from the processor: use one of the modules that charges, such
+as a paid event registration.
+
+1. Open the **Payments Setup** page. The processor you use reads **Connected**; if it reads
+   **Not connected**, select **Check Connection** on its card. A Stripe card also says which mode
+   the key is for: it must say test.
+2. Check that the page says processing is scheduled. If it does not, select **Schedule
+   Processing**.
+3. From the module that charges, make a test payment with Stripe's test card
+   `4242 4242 4242 4242` (or a PayPal sandbox buyer).
+4. Open the **Payments** tab. Within 15 minutes the payment shows **Paid**, with **Paid At**
+   filled in.
+5. Open **Payment Events**. The processor's messages are listed, each marked **Applied**.
+6. In the processor's dashboard, refund the payment. At the next run the payment shows
+   **Refunded**.
+
 ## The Payments Setup Page
 
 It shows the address to give each processor and, for each processor, a card with:

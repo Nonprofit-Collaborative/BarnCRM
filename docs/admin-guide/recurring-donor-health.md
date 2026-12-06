@@ -80,6 +80,29 @@ can: matching by id is exact, matching by email is a fallback.
 The matching and updating can be switched off on the **Automation** page (registry row
 **Recurring Gift Event: match and apply**).
 
+## A Five-Minute Walkthrough
+
+Do this as Maria (Fundraising Admin, who sees every commitment), with the sample data loaded.
+
+1. Open **Recurring Donor Health** from Fundraising Home. It shows **Monthly Recurring
+   Revenue**, **Active Recurring Gifts**, **Monthly Revenue at Risk** and **Recurring Gifts
+   Received, Last 12 Months** by month. The sample data's active recurring gifts are counted.
+2. Open the **Commitments** tab and open an active recurring commitment. Type `sub_test_1` in
+   **Processor Subscription Id** and save.
+3. Open the **Recurring Gift Events** tab and create an event: **Event Type** **Charge
+   Failed**, **Event Date** today, **Subscription Id** `sub_test_1`. Save.
+4. Open the event. **Match Status** is **Matched**. Open the commitment: **Failed Charges** is 1
+   and **Last Failed Charge** is today.
+5. Return to **Recurring Donor Health**. **Gifts That Need Attention** lists the gift with the
+   reason `1 failed charges, last on` today's date.
+6. Select **Create Follow-Up Task** on that row. A message says `Follow-up task created for
+   you, due today.`
+7. Create a second event with **Event Type** **Charge Succeeded** and the same **Subscription
+   Id**. The commitment's **Failed Charges** goes back to 0 and the gift leaves the list.
+8. Create a third event with **Subscription Id** `sub_nobody`. Its **Match Status** is
+   **Unmatched**, and the page shows a warning that one processor event matches no recurring
+   gift.
+
 ## Who Can Use It
 
 | Permission set | Recurring Donor Health page | Recurring Gift Events | Health fields on Commitment |
@@ -98,3 +121,28 @@ figures are that person's share. Fundraising Admin sees all.
   Twice a year / 6, Yearly / 12.
 - **Create Follow-Up Task** makes a task for you, due today, on the commitment and its donor.
 - Nothing here is paid or sends anything; the recipe runs in your own Zapier account.
+
+## Common Mistakes
+
+**A processor event is Unmatched.** The page warns that processor events match no recurring
+gift. The event's **Subscription Id** equals no commitment's **Processor Subscription Id**, or
+the **Donor Email** fits no donor or fits a donor with two or more active recurring gifts (none
+is chosen then). Open **Recurring Gift Events**, list view **Unmatched Events**, choose the
+**Commitment** on each, and the event is applied. Fill in **Processor Subscription Id** on
+each commitment so matching is exact.
+
+**The page shows fewer gifts than expected.** Commitments are private, so each person sees only
+the ones they may see, and the page lists at most 200 gifts. Check as Fundraising Admin, who
+sees all.
+
+**A gift is not on the list although the card is about to expire.** The list uses **Card
+expiry warning days** (default 60). Raise it in **BarnCRM Settings**, Fundraising, if you want
+earlier warning.
+
+**A commitment stays Active after the donor has really stopped.** BarnCRM never changes the
+Status by itself. A **Cancelled at the processor** reason tells you to look; set the
+commitment to Cancelled when the donor has stopped.
+
+**The same event recorded twice.** A recipe that creates events without an **External Id**
+adds one every time it runs. Use the processor's event id as **External Id** with Zapier's
+upsert action.
