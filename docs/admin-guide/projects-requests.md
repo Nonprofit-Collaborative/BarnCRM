@@ -30,6 +30,24 @@ Retention** box):
 
 The due date is filled in only when it is blank, so staff can always set their own.
 
+## A Five-Minute Walkthrough
+
+Do this as Maria, with the Projects module on and the sample data loaded.
+
+1. In BarnCRM Settings, **Projects**, turn on **Track requests and issues** and save. If the
+   sample data was loaded before you turned the setting on, load it again so the sample
+   requests appear.
+2. Open the **BarnCRM Projects** app and its **Requests** tab. The sample requests are listed.
+   The **Unassigned** view lists the ones a queue owns.
+3. Open a request and set its **Status** to In Progress. Add a comment and leave **Shared With
+   Requester** unchecked: it is internal and the requester is not emailed.
+4. Add a second comment with **Shared With Requester** checked. When the request has a requester
+   with an email address, that comment is emailed to them.
+5. On the request panel click **Create Task**. A task named from the subject is added to the
+   request's project and linked to the request.
+6. Set the **Status** to Resolved. Enter a Resolution first, because the requester is emailed
+   it. Save.
+
 ## Who Does What
 
 | Permission set | Requests and comments |

@@ -64,6 +64,28 @@ person's own), **Overdue Obligations** (active, past their due date), **Active A
 and **Data Breaches**. A tile shows only to someone who can read its records. Before the first
 board or committee, the page opens on its first-run panel instead.
 
+## A Five-Minute Walkthrough
+
+This walks one path: asking people to read a policy and seeing who has. Do it as Maria, with
+Governance Hub turned on and the sample data loaded.
+
+1. Open the **BarnCRM Members and Partners** app and **Governance Hub Home**. The four figures
+   **Policies to Read**, **Overdue Obligations**, **Active Agreements** and **Active Boards and
+   Committees** are shown.
+2. Open the **Library Documents** tile and then **Conflict of Interest Policy**, an Active
+   policy at version 2. Check **Needs Acknowledgment** and save if it is not checked.
+3. In the **Policy** panel, the count shows how many people have acknowledged and how many are
+   outstanding for this version. Press **Request Acknowledgments**, leave the public group
+   blank to ask everyone who holds a BarnCRM role, and confirm. The panel says how many
+   people were asked. Each person gets a bell notification and a request due in **Days to
+   acknowledge**.
+4. Back on **Governance Hub Home**, under **Policies to Acknowledge**, press **I Have Read
+   This** on the request. The page says `Acknowledgment recorded.`
+5. Open the document again. The count now shows one more acknowledged and one fewer
+   outstanding.
+6. Press **Publish New Version**. The version goes up by one, and everyone asked before is
+   asked again for the new one.
+
 ## Access
 
 | Permission set | Who gets it automatically | What it allows |
@@ -320,6 +342,22 @@ everyone who opens it sees what that user can see. Share the folder only with pe
 allowed to see board records and disclosures. To change the running user, open the dashboard,
 choose **Edit**, open the dashboard's properties, and in **View dashboard as** choose another
 person.
+
+## Common Mistakes
+
+**No Request Acknowledgments button, or nobody is asked.** The document must have **Needs Acknowledgment** checked and its status must be Active. A Draft or Retired document asks no one, and asking again skips anyone already asked for that version.
+
+**Someone cannot mark a request Acknowledged.** Only the person asked, or a holder of Manage Governance Hub, can. An admin can **Record** an acknowledgment for someone else, such as a signed paper copy.
+
+**A document will not delete.** A document with acknowledgments cannot be deleted. Use **Retire**: open requests are closed and the document asks no one.
+
+**A template obligation sends no reminder.** Templates load with Status Off. Set **Next Due Date**, the owner and the jurisdiction, then set **Status** to Active.
+
+**`No quorum yet: ... voting members present, ... needed.`** The meeting does not have enough voting members marked present. Check the attendees before opening a vote.
+
+**`Voting is not open on this motion, so it cannot be closed.`** Open voting on the motion first.
+
+**Settings or reminders do not appear.** **Turn on Governance Hub** in BarnCRM Settings, **Governance Hub**: while it is off, its settings and reminders stay hidden and do nothing.
 
 ## Reports
 

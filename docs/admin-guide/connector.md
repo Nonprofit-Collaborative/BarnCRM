@@ -39,6 +39,26 @@ when you want it, and nothing of it is kept afterwards except the connection and
    select **Check Again**.
 5. Select **Check Connection**.
 
+## A Five-Minute Walkthrough
+
+This walks one path: a working connection to another app. Integration Builder has no sample
+data, so you need an app that offers an HTTPS API and a key you have already created there. Do
+this as Maria, a system administrator.
+
+1. Open **BarnCRM Admin Console** and its **Integration Builder** tab. Open **Connections**.
+2. Select **New Connection**. Enter a **Name**, choose **Bearer Token** as the **Sign-in kind**,
+   enter the app's **Base URL** (it must start with `https://`) and paste the token in the key
+   box. Save. The connection shows **Callouts Off** with the steps for Setup.
+3. In **Setup**, search for **Named Credentials**, select the connection's name, then **Edit**.
+   Tick **Enabled for Callouts** and **Save**.
+4. Back on **Integration Builder**, select **Check Again**. If the connection shows **Access
+   Missing**, follow the steps it shows, then select **Check Again**.
+5. Select **Check Connection**. BarnCRM sends one GET request and shows the app's answer:
+   **Connected**, with **Connected as ...** when the app names the account. Check that it is
+   your organization's account.
+6. Select **Replace Key**, enter the same token again and save. Org Checkup now lists the key as
+   replaced in the last 7 days.
+
 ## Creating a Connection
 
 | Field | What to enter |
@@ -755,6 +775,20 @@ map's Match, or creates one.
 **Where Used** (see [Where Used](where-used.md)) lists recipes whose Find steps or Record Change
 trigger name the field or object you ask about, and the Field Mapper warns before you change a map a
 recipe links.
+
+## Common Mistakes
+
+**The connection shows Callouts Off.** Salesforce turns callouts off for every new Named Credential, and only Setup can turn them on. In **Setup**, **Named Credentials**, edit the connection, tick **Enabled for Callouts**, save, and select **Check Again**. A recipe will not publish until it is done: `The connection ... is not ready: it needs a key and its callouts turned on. Fix it on the Connections tab, then publish.`
+
+**The connection shows Access Missing.** BarnCRM could not add it to the **BarnCRM Connections** permission set. In **Setup**, **Permission Sets**, **BarnCRM Connections**, **External Credential Principal Access**, **Edit**, add the connection's principal, save, and select **Check Again**.
+
+**`Key refused: the app answered with status ... Replace the key.`** The app answered 401 or 403. Create a fresh key in the other app and use **Replace Key**. A run that meets the same refusal says `The app refused the key (status ...). Replace the key on the Connections tab.`
+
+**`A recipe uses this connection. Take it out of every recipe first, then delete it.`** Delete is refused while a published recipe or a draft names the connection. Remove it from each recipe, then delete.
+
+**`The new address must keep the same host. To use another host, create a new connection.`** A saved connection never changes its host. Create a new connection and delete the old one once no recipe uses it.
+
+**A record step is refused: `The recipe is not allowed to do this. Check Recipe Access, or the permission sets it gives.`** Recipes run as the Automated Process user, so they need **Recipe Access**. Open Recipe Access on the Recipes tab, tick the permission sets the recipe needs and select **Save Access**.
 
 ## Access
 

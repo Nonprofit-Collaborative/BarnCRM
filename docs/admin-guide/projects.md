@@ -41,6 +41,28 @@ program launch, internal work or client work.
    Reports and Error Log. Every org gets it (see
    [The Module Apps](barncrm-app.md#the-module-apps)).
 
+## A Five-Minute Walkthrough
+
+Do this as Maria, with the module on and the sample data loaded (**Load Sample Data** in
+BarnCRM Settings).
+
+1. Open the App Launcher, search for `BarnCRM Projects` and open it. **Projects Home** shows
+   the figures row: **Active Projects**, **My Open Tasks**, **Hours This Month** and, with
+   Requests on, **Open Requests**.
+2. Click **Active Projects** and open Volunteer Program Launch. The health badge reads At Risk
+   and lists its reasons. Click **Refresh Health** to recalculate it.
+3. In one of its phases, click **Add Task**, name the task and save it. Use the status menu on
+   a task to set it to Done. The task's Completed Date is stamped and the percent complete
+   goes up.
+4. Click **Log Time**, enter 2 hours for today, leave it billable and save. The Actual Hours
+   on the project page go up by 2.
+5. Click **Draft Status Update**. A dated Project Status Update is written with the health,
+   percent complete and hours, what was done, what is due in the next 14 days and the risks.
+   Edit it.
+6. Go back to Projects Home and open **New Project From Template**. Choose **Program Launch**
+   and enter a start date. The new project has the phases Plan, Prepare, Launch and Review, with
+   every task Not Started and no person on any of them.
+
 ## Access
 
 | Permission set | Who gets it | What it allows |

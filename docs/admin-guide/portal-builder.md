@@ -121,6 +121,24 @@ licenses (where your organization has them) may be simpler than a portal.
    whose email matches exactly one person in BarnCRM can sign in.
 10. **Turn Portal sign-in on** in BarnCRM Settings, Portals.
 
+## A Five-Minute Walkthrough
+
+Do this as Maria, with the module turned on and the sample data loaded. It covers the
+Salesforce side; the integration user and the website are set up first (steps 1 to 7 above).
+
+1. Open **BarnCRM Admin Console** and **Portal Builder Home**. The figures **Active Portals**,
+   **People With Access**, **Suspended Access** and **Signed In, Last 30 Days** are shown, and
+   the portals list holds **Sample Supporter Portal**, which is Inactive.
+2. Open **Sample Supporter Portal**. It uses the **My Account** template (a My Details page and
+   a My Roles page) and invites people only. Set **Status** to Active and save.
+3. Open its **Portal Accesses** list. Three people have access and one of them is Suspended. A
+   Suspended person gets no code.
+4. In BarnCRM Settings, **Portals**, turn **Portal sign-in** on.
+5. Run the second call from step 6 above with this portal's **Key** in place of `none`. It no
+   longer answers `portal_unavailable`: the portal is open and the integration user works.
+6. Set the portal's **Status** back to Inactive. The same call answers `portal_unavailable`
+   again: sessions and sign-in stop the moment a portal is Inactive.
+
 ## Portal Builder Home
 
 **Portal Builder Home** is in BarnCRM Admin Console, before Portals, and follows the Module
