@@ -16,8 +16,10 @@ another, and nobody has to maintain separate page layouts for them.
 
 There is nothing to turn on, and nothing to do in Salesforce Setup. The pages arrive with
 Core, and the **BarnCRM Console** app opens households, organizations and people on them, on the
-desktop and on the phone. Core ships one Account record type, **Household**, which no user has
-until Households is on ([Households](households.md)), and no Contact record type, so it
+desktop and on the phone. Core ships two Account record types, **Household**, which no user has
+until Households is on ([Households](households.md)), and **BarnCRM Organization**, which
+organizations use where your org has none of its own
+([BarnCRM Settings](barncrm-settings.md#record-type-for-organizations)), and no Contact record type, so it
 does not disturb any you already have. An account is an organization when it has the record
 type chosen in **Record type for organizations** on **General** (or, when **No record type** is
 chosen, no record type); the pages and the **Organizations** list read that through the

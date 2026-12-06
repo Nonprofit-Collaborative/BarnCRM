@@ -157,9 +157,9 @@ private class CorePostInstallTest {
 			Test.startTest();
 			new CorePostInstall().onInstall(new InstallBy(null, null, false));
 			String afterInstall = SettingsService.coreText('Organization_Record_Type__c');
-			// A choice an administrator could save here: the last candidate, or No record type
-			// in an org with none (it is refused where a candidate exists).
-			List<Schema.RecordTypeInfo> offered = AccountKinds.candidateRecordTypes();
+			// A choice an administrator could save here: the last record type the setting offers
+			// (a candidate, or with none Core's own), or No record type where it offers none.
+			List<Schema.RecordTypeInfo> offered = AccountKinds.organizationChoices();
 			String chosen = offered.isEmpty()
 				? AccountKinds.NO_RECORD_TYPE
 				: offered[offered.size() - 1].getDeveloperName();

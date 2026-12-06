@@ -1,14 +1,15 @@
 /**
- * Organization test data for Core and every module. Core ships no Organization
- * record type, so a test never names one: it asks here for the record type the org uses for
- * organizations, which is what `AccountKinds` detects in the test context (null for No record
- * type, which saves an account with none).
+ * Organization test data for Core and every module. A test never names the record type for
+ * organizations: it asks here for the one the org uses, which is what `AccountKinds` resolves
+ * in the test context (an org's own, Core's own BarnCRM Organization where the org has none,
+ * or null for No record type, which saves an account with none).
  *
  * A test must pass on any org shape, whatever record types and access the org was left with.
  * Detection weighs the org's active record types, not the running user's access, and BarnCRM's
  * roles give only Core's own Organization record type, so in an org with a record type of its
- * own that the test user's profile does not give, the detected one cannot be saved. `useRecordTypeTheUserCanUse` then stores, for this
- * test only, the first record type the user can use, or No record type when they can use none.
+ * own that the test user's profile does not give, the detected one cannot be saved.
+ * `useRecordTypeTheUserCanUse` then stores, for this test only, the first candidate the user
+ * can use, else Core's own record type when they can use it, else No record type.
  */
 @IsTest
 @NamespaceAccessible
@@ -40,13 +41,16 @@ public class AccountKindsTestData {
 	 * organizations the product creates (import, sample data). Call it as the user the tests run
 	 * as (inside `System.runAs`), before anything that creates an organization: a class's static
 	 * block runs as the deploying user, whose profile may give a record type the test user's
-	 * does not, so a call there alone is not enough. Stores nothing when the record type in
-	 * force is already usable, so on most orgs it changes nothing. The value lasts one
-	 * transaction (the settings store), so a test method that creates organizations calls it too.
+	 * does not, so a call there alone is not enough. Stores nothing when a record type in force
+	 * is already usable, so on most orgs it changes nothing. No record type is kept only while
+	 * the user can use no other record type for organizations: the platform refuses the master
+	 * record type Id for a user who can use another one. The value lasts one transaction (the
+	 * settings store), so a test method that creates organizations calls it too.
 	 */
 	@NamespaceAccessible
 	public static void useRecordTypeTheUserCanUse() {
-		if (AccountKinds.organizationRecordTypeUsable()) {
+		Boolean none = AccountKinds.NO_RECORD_TYPE.equalsIgnoreCase(AccountKinds.organizationRecordTypeName());
+		if (!none && AccountKinds.organizationRecordTypeUsable()) {
 			return;
 		}
 		String usable = AccountKinds.NO_RECORD_TYPE;
@@ -56,8 +60,33 @@ public class AccountKindsTestData {
 				break;
 			}
 		}
-		// Put in the store as if deployed: the Settings save refuses No record type where a
-		// candidate exists, which is exactly the org this test may be running in.
+		Schema.RecordTypeInfo shipped = Schema.SObjectType.Account.getRecordTypeInfosByDeveloperName()
+			.get(AccountKinds.SHIPPED_RECORD_TYPE);
+		Boolean shippedActive = AccountKinds.shippedActiveOverride != false && shipped != null && shipped.isActive();
+		if (usable == AccountKinds.NO_RECORD_TYPE && shippedActive && shipped.isAvailable()) {
+			usable = AccountKinds.SHIPPED_RECORD_TYPE;
+		}
+		if (usable == AccountKinds.NO_RECORD_TYPE) {
+			// The user can use no other record type, so No record type works for them; it is put
+			// in force even where the org has record types this user cannot use.
+			if (!none) {
+				useNoRecordType();
+			}
+			return;
+		}
+		// Put in the store as if deployed, for this test only.
 		SettingsService.setForTest('Organization_Record_Type__c', usable);
+	}
+
+	/**
+	 * Puts No record type in force for this test, whatever the org's shape: no candidate, and
+	 * Core's own record type read as deactivated, the one shape where it works.
+	 */
+	@NamespaceAccessible
+	public static void useNoRecordType() {
+		AccountKinds.reset();
+		AccountKinds.candidatesOverride = new List<AccountKinds.Candidate>();
+		AccountKinds.shippedActiveOverride = false;
+		SettingsService.setForTest('Organization_Record_Type__c', AccountKinds.NO_RECORD_TYPE);
 	}
 }

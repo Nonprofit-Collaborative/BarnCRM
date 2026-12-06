@@ -1043,17 +1043,16 @@ public with sharing class SettingsController {
 	}
 
 	/**
-	 * For organizations, "No record type" is offered only where it works: in an org with no
-	 * Account record type to offer (AccountKinds.noRecordTypeAllowed). It is also listed while
-	 * it is the value in force, so the row shows what is stored until the next upgrade replaces
-	 * it; saving it again changes nothing, and choosing it anew is refused (SettingsService).
+	 * For organizations, "No record type" is offered only where it works
+	 * (AccountKinds.noRecordTypeAllowed): an org with no Account record type of its own whose
+	 * copy of Core's own is deactivated. Only there is it ever the value in force, so the row
+	 * never shows a value it does not offer; choosing it anywhere else is refused (SettingsService).
 	 */
 	private static Boolean offersNoRecordType(Schema.SObjectType type) {
 		if (type != Account.SObjectType) {
 			return true;
 		}
-		return AccountKinds.noRecordTypeAllowed() ||
-			AccountKinds.NO_RECORD_TYPE.equalsIgnoreCase(AccountKinds.organizationRecordTypeName());
+		return AccountKinds.noRecordTypeAllowed();
 	}
 
 	private static Boolean isOrganizationRecordType(String settingsObject, String key) {
