@@ -16,6 +16,105 @@ private class ConnectorFlowActionsTest {
 		return TestUsers.adminWith(ConnectorConnections.ADMIN_SET);
 	}
 
+	/** A BarnCRM Admin without Integration Builder's sets, so without its Manage permission. */
+	private static User staff() {
+		return TestUsers.admin();
+	}
+
+	/** A saved Record Finder query the running user owns: a private record only they can read. */
+	private static Id ownQuery(String name) {
+		Saved_Query__c query = new Saved_Query__c(Name = name, Object_Name__c = 'Contact');
+		insert as user query;
+		return query.Id;
+	}
+
+	private static ConnectorRunRecipeAction.Request request(String recipeName, Id recordId, List<Id> recordIds) {
+		ConnectorRunRecipeAction.Request request = new ConnectorRunRecipeAction.Request();
+		request.recipeName = recipeName;
+		request.recordId = recordId;
+		request.recordIds = recordIds;
+		return request;
+	}
+
+	@IsTest
+	static void aSystemRecipeRunsFromAFlowOnlyForAHolderOfManage() {
+		Id theirs;
+		System.runAs(admin()) {
+			ConnectorRecipeTestData.recipe(
+				'As System',
+				ConnectorRecipeTestData.document('[{"id":"end","kind":"stop","outcome":"Succeeded"}]'),
+				true,
+				ConnectorRecipes.RUN_AS_SYSTEM
+			);
+			theirs = ownQuery('Admin Query');
+		}
+		List<ConnectorRunRecipeAction.Result> refused;
+		System.runAs(staff()) {
+			refused = ConnectorRunRecipeAction.run(
+				new List<ConnectorRunRecipeAction.Request>{ request('As System', theirs, null) }
+			);
+		}
+		List<ConnectorRunRecipeAction.Result> queued;
+		System.runAs(admin()) {
+			queued = ConnectorRunRecipeAction.run(
+				new List<ConnectorRunRecipeAction.Request>{ request('As System', theirs, null) }
+			);
+		}
+
+		Assert.isFalse(refused[0].queued, 'Refused without Manage BarnCRM Integration Builder');
+		Assert.areEqual(
+			BarnHelp.text('Connector', 'Connector_Flow_SystemNeedsManage', new List<Object>{ 'As System' }),
+			refused[0].message,
+			'Said in plain words'
+		);
+		Assert.isTrue(queued[0].queued, 'Queued for a holder of the permission');
+		Assert.areEqual(1, [SELECT COUNT() FROM Connector_Run__c WITH SYSTEM_MODE], 'One run only');
+	}
+
+	@IsTest
+	static void recordsThePersonCannotReadAreLeftOutForAnyOtherRunAs() {
+		Id theirs;
+		System.runAs(admin()) {
+			ConnectorRecipeTestData.recipe(
+				'As Automation',
+				ConnectorRecipeTestData.document('[{"id":"end","kind":"stop","outcome":"Succeeded"}]'),
+				true,
+				ConnectorRecipes.RUN_AS_AUTOMATION
+			);
+			theirs = ownQuery('Admin Query');
+		}
+		Id mine;
+		List<ConnectorRunRecipeAction.Result> results;
+		System.runAs(staff()) {
+			mine = ownQuery('Staff Query');
+			results = ConnectorRunRecipeAction.run(
+				new List<ConnectorRunRecipeAction.Request>{
+					request('As Automation', theirs, new List<Id>{ mine, theirs })
+				}
+			);
+		}
+
+		Assert.isTrue(results[0].queued, 'Still queued');
+		Assert.areEqual(
+			BarnHelp.text('Connector', 'Connector_Flow_RecordsLeftOut', new List<Object>{ 2 }),
+			results[0].message,
+			'Says how many were left out'
+		);
+		Connector_Run__c run = [
+			SELECT Input_JSON__c
+			FROM Connector_Run__c
+			WHERE Id = :results[0].runId
+			WITH SYSTEM_MODE
+		];
+		Map<String, Object> input = (Map<String, Object>) JSON.deserializeUntyped(run.Input_JSON__c);
+		Assert.isNull(input.get('recordId'), 'A record the person cannot read is left out');
+		Assert.areEqual(
+			new List<Object>{ String.valueOf(mine) },
+			(List<Object>) input.get('recordIds'),
+			'Only the record the person can read is kept'
+		);
+	}
+
 	@IsTest
 	static void aFlowQueuesARunOfAnActiveRecipeOnly() {
 		System.runAs(admin()) {
@@ -31,11 +130,12 @@ private class ConnectorFlowActionsTest {
 				false,
 				ConnectorRecipes.RUN_AS_AUTOMATION
 			);
+			Id mine = ownQuery('Flow Query');
 			List<ConnectorRunRecipeAction.Request> requests = new List<ConnectorRunRecipeAction.Request>();
 			for (String name : new List<String>{ 'From Flow', 'Still Draft', 'From Flow' }) {
 				ConnectorRunRecipeAction.Request request = new ConnectorRunRecipeAction.Request();
 				request.recipeName = name;
-				request.recordId = UserInfo.getUserId();
+				request.recordId = mine;
 				request.dataJson = '{"amount":5}';
 				requests.add(request);
 			}
@@ -55,7 +155,8 @@ private class ConnectorFlowActionsTest {
 			Assert.areEqual('Flow', run.Started_By__c);
 			Assert.areEqual(ConnectorRecipes.RUN_AS_AUTOMATION, run.Ran_As__c);
 			Map<String, Object> input = (Map<String, Object>) JSON.deserializeUntyped(run.Input_JSON__c);
-			Assert.areEqual(String.valueOf(UserInfo.getUserId()), String.valueOf(input.get('recordId')));
+			Assert.areEqual(String.valueOf(mine), String.valueOf(input.get('recordId')));
+			Assert.isNull(results[0].message, 'Nothing left out of a record the person can see');
 			Assert.areEqual(5, ((Map<String, Object>) input.get('data')).get('amount'));
 			Assert.isFalse(results[1].queued);
 			Assert.areEqual(

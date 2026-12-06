@@ -772,6 +772,18 @@ the recipe gains none from the flow. **Apply a Saved Map** saves at once as the 
 the flow, with their own access: it updates the record given, or finds the record through the
 map's Match, or creates one.
 
+Because the recipe runs with its own identity, the action checks who is asking before it
+queues anything, whoever built the flow or agent topic it sits in:
+
+- **A recipe whose Run As is System** is queued only when the person running the flow holds the
+  **Manage BarnCRM Integration Builder** permission (in the BarnCRM Integration Builder Admin
+  permission set). For anyone else Queued is false and Message says so. To let everyone who runs
+  the flow start the recipe, choose BarnCRM Automation or Integration User as its Run As.
+- **For any other Run As**, the record Ids given (Record Id and Record Ids) are checked against
+  what the person running the flow can see, and the ones they cannot read are left out before
+  the run is queued. The run is still queued; Message says how many records were left out. A
+  System recipe started by a holder of the permission gets every record given.
+
 ## Where Used
 
 **Where Used** (see [Where Used](where-used.md)) lists recipes whose Find steps or Record Change
