@@ -10,7 +10,10 @@ Limits checked, on the XML text with leading and trailing whitespace trimmed but
 breaks and indentation inside it counted (filterBuilder's wrapped description, 256 characters
 that way, was refused; duplicateReview's, 251, deployed):
 - description 255: custom permission, permission set, permission set group, FlexiPage, LWC
-  bundle (js-meta), custom tab, custom application, static resource
+  bundle (js-meta), custom tab, custom application, static resource; custom notification type
+  too, counted untrimmed
+- permission sets grant no field access on a required field (the platform refuses the whole set:
+  "You cannot deploy to a required field")
 - field label 40, field inline help 510, field and object description 1000
 - custom label value 1000
 - validation rule errorMessage 255
@@ -41,6 +44,9 @@ DESCRIPTION_255 = [
     "packages/*/main/default/applications/*.app-meta.xml",
     "packages/*/main/default/staticresources/*.resource-meta.xml",
 ]
+# A custom notification type counts its description untrimmed: 251 characters trimmed (259 with
+# the wrapped line's leading and trailing whitespace) was refused on 2026-12-06.
+NOTIFICATION_TYPES = "packages/*/main/default/notificationtypes/*.notiftype-meta.xml"
 FIELDS = "packages/*/main/default/objects/*/fields/*.field-meta.xml"
 OBJECTS = "packages/*/main/default/objects/*/*.object-meta.xml"
 LABELS = "packages/*/main/default/labels/*.labels-meta.xml"
@@ -217,6 +223,22 @@ def main():
     for path in sorted(glob.glob(OBJECTS)):
         checked += 1
         check_length(problems, path, read(path), "description", 1000)
+
+    for path in sorted(glob.glob(NOTIFICATION_TYPES)):
+        checked += 1
+        raw = re.search(r"<description>(.*?)</description>", read(path), re.DOTALL)
+        if raw and len(raw.group(1)) > 255:
+            problems.append(f"{path}: description is {len(raw.group(1))} characters untrimmed, over 255")
+
+    required = set()
+    for path in glob.glob(FIELDS):
+        if re.search(r"<required>true</required>", read(path)):
+            parts = path.split("/")
+            required.add(parts[-3] + "." + parts[-1].replace(".field-meta.xml", ""))
+    for path in sorted(glob.glob("packages/*/main/default/permissionsets/*.permissionset-meta.xml")):
+        for field in re.findall(r"<fieldPermissions>.*?<field>(.*?)</field>", read(path), re.DOTALL):
+            if field in required:
+                problems.append(f"{path}: grants field access on required field {field}; leave it out")
 
     for path in sorted(glob.glob(LABELS)):
         for block in re.findall(r"<labels>(.*?)</labels>", read(path), re.DOTALL):

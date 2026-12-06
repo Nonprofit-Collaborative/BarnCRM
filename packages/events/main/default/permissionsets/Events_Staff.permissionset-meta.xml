@@ -586,11 +586,6 @@
   </fieldPermissions>
   <fieldPermissions>
     <editable>true</editable>
-    <field>Event_Sponsor__c.Type__c</field>
-    <readable>true</readable>
-  </fieldPermissions>
-  <fieldPermissions>
-    <editable>true</editable>
     <field>Event_Sponsor__c.Linked_Record_Id__c</field>
     <readable>true</readable>
   </fieldPermissions>

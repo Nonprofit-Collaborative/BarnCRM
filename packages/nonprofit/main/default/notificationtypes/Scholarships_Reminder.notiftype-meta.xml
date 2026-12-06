@@ -3,9 +3,8 @@
   <customNotifTypeName>Scholarships reminder</customNotifTypeName>
   <description>
     Reminds the program owner before a recipient report or condition is due, and a reviewer of
-    applications assigned to them. Sent by Grantmaking (Scholarships and Awards); turned off in
-    BarnCRM
-    Settings, Grantmaking (Scholarships and Awards).
+    applications assigned to them. Sent by Grantmaking; turned off in BarnCRM Settings,
+    Grantmaking.
   </description>
   <desktop>true</desktop>
   <masterLabel>Scholarships reminder</masterLabel>
