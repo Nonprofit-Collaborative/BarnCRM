@@ -60,7 +60,7 @@ const KINDS = {
       copyRangeAgain: copyOpportunitiesAgain
     },
     title: opportunityTitle,
-    icon: 'Opportunity_Mirror',
+    icon: 'Fundraising_Settings',
     linked: 'opportunity',
     columnLinked: columnOpportunity,
     columnLinkedAmount: columnOpportunityAmount,
@@ -104,7 +104,7 @@ const KINDS = {
       copyRangeAgain: copyGiftTransactionsAgain
     },
     title: giftTransactionTitle,
-    icon: 'Gift_Transaction_Mirror',
+    icon: 'Fundraising_Settings',
     linked: 'giftTransaction',
     columnLinked: columnGiftTransaction,
     columnLinkedAmount: columnGiftTransactionAmount,
@@ -136,14 +136,16 @@ const KINDS = {
 };
 
 /**
- * One gift mirror's page (features X-01 and X-07), shared by `c/opportunityMirror` and
- * `c/giftTransactionMirror`, which name their `kind`. The controller decides what the org and the
- * person allow and refuses in words; the page shows the direction, the run and schedule buttons,
- * and the reconciliation of a date range. What shows is worked out in `mirrorView`.
+ * One gift mirror's section of Fundraising Settings (features X-01 and X-07): Connections names
+ * its `kind`. The controller decides what the org and the person allow and refuses in words; the
+ * section shows the direction, the run and schedule buttons, and the reconciliation of a date
+ * range. What shows is worked out in `mirrorView`.
  */
 export default class MirrorPage extends LightningElement {
   /** `opportunity` or `giftTransaction`. */
   @api kind;
+  /** True inside another page: a section with no card or icon of its own. */
+  @api embedded = false;
 
   helpReady = isHelpLoaded('Giving');
   status;

@@ -1,4 +1,4 @@
-import { LightningElement, wire } from 'lwc';
+import { LightningElement, api, wire } from 'lwc';
 import { refreshApex } from '@salesforce/apex';
 import BarnConfirmModal from 'c/barnConfirmModal';
 import getPage from '@salesforce/apex/StewardshipPlanController.getPage';
@@ -86,9 +86,11 @@ const EMPTY_STEP = {
  * announced in a live region.
  */
 export default class StewardshipPlans extends LightningElement {
+  /** True inside another page: a section with no card or icon of its own. */
+  @api embedded = false;
   helpReady = isHelpLoaded(['Giving', 'Core']);
 
-  icons = { page: iconFor('Stewardship_Plans') };
+  icons = { page: iconFor('Fundraising_Settings') };
 
   liveMessage = '';
   /** The drag in progress, as c/barnDrag reports it. */

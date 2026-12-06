@@ -15,11 +15,9 @@ import GIFT_DEFAULTS from '@salesforce/label/c.Core_SettingsGroup_GiftDefaults';
 import INSTALLMENTS from '@salesforce/label/c.Core_SettingsGroup_Installments';
 import DONOR_LEVELS from '@salesforce/label/c.Core_SettingsGroup_DonorLevels';
 import ACKNOWLEDGMENTS from '@salesforce/label/c.Core_SettingsGroup_Acknowledgments';
-import GIVING_JOBS from '@salesforce/label/c.Core_SettingsGroup_GivingJobs';
 import MIRROR from '@salesforce/label/c.Core_SettingsGroup_Mirror';
 import RECEIPT_DETAILS from '@salesforce/label/c.Core_SettingsGroup_ReceiptDetails';
 import RECEIPT_PRINTING from '@salesforce/label/c.Core_SettingsGroup_ReceiptPrinting';
-import RECEIPT_RUNS from '@salesforce/label/c.Core_SettingsGroup_ReceiptRuns';
 import ROLLUP_PROCESSING from '@salesforce/label/c.Core_SettingsGroup_RollupProcessing';
 import ROLLUP_BUILDER from '@salesforce/label/c.Core_SettingsGroup_RollupBuilder';
 import HOURS_AND_SHIFTS from '@salesforce/label/c.Core_SettingsGroup_HoursAndShifts';
@@ -129,7 +127,12 @@ const PAGE_GROUPS = {
       id: 'Gift Defaults',
       label: GIFT_DEFAULTS,
       fallback: true,
-      keys: ['Default_Fund__c', 'Default_Appeal__c', 'Automatic_Household_Soft_Credits__c']
+      keys: [
+        'Giving_Fundraising_Settings_Page',
+        'Default_Fund__c',
+        'Default_Appeal__c',
+        'Automatic_Household_Soft_Credits__c'
+      ]
     },
     {
       id: 'Commitments and Installments',
@@ -148,7 +151,6 @@ const PAGE_GROUPS = {
       keys: [
         'Donor_Levels_Enabled__c',
         'Donor_Level_Source_Field__c',
-        'Donor_Levels_Page',
         'Donor_Score_Recency_Days__c',
         'Donor_Score_Frequency_Gifts__c',
         'Donor_Score_Monetary_Amount__c'
@@ -161,31 +163,21 @@ const PAGE_GROUPS = {
         'Acknowledgments_Enabled__c',
         'Acknowledgment_From_Address__c',
         'Giving_Acknowledgments_Page',
-        'Stewardship_Plans_Page',
         'Ask_Reminders_Enabled__c'
       ]
-    },
-    {
-      id: 'Accounting Periods',
-      label: GIVING_JOBS,
-      keys: ['Giving_Accounting_Periods']
     },
     {
       id: 'Gift Syncs and Exports',
       label: MIRROR,
       keys: [
-        'Mirror_Accounting_Export',
         'Campaign_Sync_Enabled__c',
-        'Mirror_Campaign_Sync',
         'Opportunity_Mirror_Direction__c',
         'Opportunity_Mirror_Start__c',
         'Opportunity_Mirror_Record_Types__c',
         'Opportunity_Mirror_Map__c',
-        'Mirror_Opportunity_Mirror',
         'Gift_Transaction_Mirror_Direction__c',
         'Gift_Transaction_Mirror_Status__c',
-        'Gift_Transaction_Mirror_Start__c',
-        'Mirror_Gift_Transaction_Mirror'
+        'Gift_Transaction_Mirror_Start__c'
       ]
     }
   ],
@@ -210,11 +202,6 @@ const PAGE_GROUPS = {
         'Receipt_Logo_Width_Mm__c',
         'Receipt_Logo_Delivery__c'
       ]
-    },
-    {
-      id: 'Receipt Letters and Year End Statements',
-      label: RECEIPT_RUNS,
-      keys: ['Giving_Receipts_Console']
     }
   ],
   rollups: [

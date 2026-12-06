@@ -47,32 +47,27 @@ Rules:
 | nonprofit | Grant_Pipeline | Custom92: Ship |
 | nonprofit | Grant_Requirement__c | Custom84: Presenter |
 | nonprofit | Grant__c | Custom8: Diamond |
-| nonprofit | Acknowledgment_Rule__c | Custom76: Keys |
 | nonprofit | Acknowledgments | Custom71: Headset |
 | nonprofit | Appeal__c | Custom11: Star |
 | nonprofit | Ask_Pipeline | Custom54: Boat |
 | nonprofit | Ask__c | Custom64: Compass |
 | nonprofit | Commitment__c | Custom46: Stamp |
 | nonprofit | Donor_Level__c | Custom48: Trophy |
-| nonprofit | Donor_Levels | Custom65: Cup |
 | nonprofit | Donor_Segments | Custom68: Globe |
 | nonprofit | Fund__c | Custom42: Treasurechest |
 | nonprofit | Fundraising_Home | Custom61: Castle |
+| nonprofit | Fundraising_Settings | Custom63: Chip |
 | nonprofit | Gift_Allocation__c | Custom17: Sack |
 | nonprofit | Gift_Batch__c | Custom13: Box |
 | nonprofit | Gift__c | Custom41: Cash |
-| nonprofit | Giving_Accounting_Periods | Custom63: Chip |
 | nonprofit | Installment__c | Custom45: Ticket |
-| nonprofit | Pledge_Reminder_Step__c | Custom79: MeasuringTape |
 | nonprofit | Quick_Gift_Entry | Custom40: Creditcard |
 | nonprofit | Receipt__c | Custom23: Envelope |
-| nonprofit | Receipts | Custom27: Laptop |
 | nonprofit | Recurring_Donor_Health | Custom94: Stethoscope |
 | nonprofit | Recurring_Gift_Event__c | Custom21: Computer |
 | nonprofit | Soft_Credit__c | Custom26: Flag |
 | nonprofit | Stewardship_Plan_Template__c | Custom7: Square |
 | nonprofit | Stewardship_Plan__c | Custom43: Jewel |
-| nonprofit | Stewardship_Plans | Custom4: Hexagon |
 | nonprofit | Tribute__c | Custom5: Leaf |
 | forms | Form_Submission__c | Custom51: Apple |
 | forms | Form__c | Custom28: Cellphone |
@@ -111,10 +106,6 @@ Rules:
 | admindata | Advanced_Reporting | Custom84: Presenter |
 | admindata | Migration_Assistant | Custom98: Truck |
 | admindata | Data_Hygiene | Custom94: Stethoscope |
-| nonprofit | Accounting_Export | Custom16: Bank |
-| nonprofit | Campaign_Sync | Custom35: Microphone |
-| nonprofit | Gift_Transaction_Mirror | Custom31: Car |
-| nonprofit | Opportunity_Mirror | Custom30: Radardish |
 | nonprofit | Case_Note__c | Custom56: Bottle |
 | nonprofit | Cohort__c | Custom50: Bigtop |
 | nonprofit | Enrollment__c | Custom60: Umbrella |
@@ -176,7 +167,7 @@ Every card with a `custom:*` icon is listed here. `scripts/ci/tests/test_core_na
 | nonprofit | acknowledgments | custom:custom71 | Acknowledgments |
 | nonprofit | askPipeline | custom:custom54 | Ask_Pipeline |
 | nonprofit | commitmentNew | custom:custom46 | Commitment__c |
-| nonprofit | donorLevels | custom:custom65 | Donor_Levels |
+| nonprofit | donorLevels | custom:custom63 | Fundraising_Settings |
 | nonprofit | donorSegments | custom:custom68 | Donor_Segments |
 | nonprofit | giftAllocations | custom:custom17 | Gift_Allocation__c |
 | nonprofit | giftBatchEntry | custom:custom13 | Gift_Batch__c |
@@ -185,7 +176,7 @@ Every card with a `custom:*` icon is listed here. `scripts/ci/tests/test_core_na
 | nonprofit | quickGiftEntry | custom:custom40 | Quick_Gift_Entry |
 | nonprofit | receiptActions | custom:custom23 | Receipt__c |
 | nonprofit | recurringDonorHealth | custom:custom94 | Recurring_Donor_Health |
-| nonprofit | stewardshipPlans | custom:custom4 | Stewardship_Plans |
+| nonprofit | stewardshipPlans | custom:custom63 | Fundraising_Settings |
 | nonprofit | tributeNotification | custom:custom5 | Tribute__c |
 | core | hubBoardPanel | custom:custom12 | Board__c |
 | core | hubMeetingPanel | custom:custom10 | Board_Meeting__c |
@@ -200,8 +191,8 @@ Every card with a `custom:*` icon is listed here. `scripts/ci/tests/test_core_na
 | nonprofit | awardPanel | custom:custom51 | Award__c |
 | projects | projectBoard | custom:custom62 | Project__c |
 | projects | projectsAtRisk | custom:custom62 | Project__c |
-| nonprofit | accountingExport | custom:custom16 | Accounting_Export |
-| nonprofit | campaignSync | custom:custom35 | Campaign_Sync |
+| nonprofit | accountingExport | custom:custom63 | Fundraising_Settings |
+| nonprofit | campaignSync | custom:custom63 | Fundraising_Settings |
 | nonprofit | cohortMembers | custom:custom50 | Cohort__c |
 | nonprofit | personEnrollments | custom:custom60 | Enrollment__c |
 | nonprofit | programDashboard | custom:custom9 | Programs_Dashboard |

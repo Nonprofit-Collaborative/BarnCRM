@@ -56,9 +56,10 @@ const HOME = {
       filterName: 'My_Asks_Due_This_Month'
     }
   ],
+  panelKey: 'c__panel',
   setupTiles: [
-    { name: 'Donor_Levels', label: 'Donor Levels and Scores' },
-    { name: 'Receipts', label: 'Receipt Letters' }
+    { name: 'donorLevels', label: 'Donor Levels and Scores' },
+    { name: 'receipts', label: 'Receipts and Letters' }
   ]
 };
 
@@ -122,19 +123,20 @@ describe('c-fundraising-home', () => {
     });
   });
 
-  it('lists the setup pages under Fundraising Setup with their tab icons', async () => {
+  it('lists the Fundraising Settings sections as setup tiles that open their section', async () => {
     const element = await render();
     const grid = element.shadowRoot.querySelector('[data-id="setup"]');
     const [group] = grid.groups;
     expect(group.label).toBe('c.Giving_FundraisingHome_SetupGroup');
-    expect(group.tiles.map((tile) => tile.name)).toEqual(['Donor_Levels', 'Receipts']);
-    expect(group.tiles[0].iconName).toBe('custom:custom65');
+    expect(group.tiles.map((tile) => tile.name)).toEqual(['donorLevels', 'receipts']);
+    expect(group.tiles[0].iconName).toBe('custom:custom63');
     expect(group.tiles[0].description).toBe('c.Giving_FundraisingHome_DonorLevelsHelp');
-    grid.dispatchEvent(new CustomEvent('select', { detail: { name: 'Receipts' } }));
+    grid.dispatchEvent(new CustomEvent('select', { detail: { name: 'receipts' } }));
     await flush();
     expect(getNavigateCalledWith().pageReference).toEqual({
       type: 'standard__navItemPage',
-      attributes: { apiName: 'Receipts' }
+      attributes: { apiName: 'Fundraising_Settings' },
+      state: { c__panel: 'receipts' }
     });
   });
 

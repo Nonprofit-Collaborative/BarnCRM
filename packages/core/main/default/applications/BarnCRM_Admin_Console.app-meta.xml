@@ -89,6 +89,7 @@
   <tabs>Automation</tabs>
   <tabs>Org_Checkup</tabs>
   <tabs>Merge_Journal__c</tabs>
+  <tabs>Message_Log__c</tabs>
   <tabs>Sample_Data</tabs>
   <tabs>Error_Log__c</tabs>
   <uiType>Lightning</uiType>
@@ -110,6 +111,9 @@
     </mappings>
     <mappings>
       <tab>Merge_Journal__c</tab>
+    </mappings>
+    <mappings>
+      <tab>Message_Log__c</tab>
     </mappings>
     <mappings>
       <tab>Sample_Data</tab>

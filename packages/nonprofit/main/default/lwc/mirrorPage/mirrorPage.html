@@ -1,6 +1,6 @@
 <template>
     <template lwc:if={helpReady}>
-    <c-barn-page-shell title={labels.title} purpose={labels.intro} icon-name={iconName} data-id="shell">
+    <c-barn-page-shell title={labels.title} purpose={labels.intro} icon-name={iconName} embedded={embedded} data-id="shell">
         <div class="slds-is-relative">
             <template lwc:if={spinnerShown}>
                 <lightning-spinner alternative-text={labels.loading} size="small" data-id="spinner"></lightning-spinner>

@@ -1,4 +1,4 @@
-import { LightningElement } from 'lwc';
+import { LightningElement, api } from 'lwc';
 import getStatus from '@salesforce/apex/CampaignSyncController.getStatus';
 import syncAll from '@salesforce/apex/CampaignSyncController.syncAll';
 import title from '@salesforce/label/c.Mirror_CampaignSync_Title';
@@ -7,10 +7,12 @@ import { helpText, isHelpLoaded, loadHelp } from 'c/barnHelpText';
 import { iconFor } from 'c/barnIcons';
 
 /**
- * The Campaign sync page. The controller decides what the org and the person
- * allow and refuses in words; the page shows the state, the counts, and the one button.
+ * The Campaign Sync section of Fundraising Settings. The controller decides what the org and the
+ * person allow and refuses in words; the section shows the state, the counts, and the one button.
  */
 export default class CampaignSync extends LightningElement {
+  /** True inside another page: a section with no card or icon of its own. */
+  @api embedded = false;
   helpReady = isHelpLoaded('Giving');
 
   /**
@@ -72,7 +74,7 @@ export default class CampaignSync extends LightningElement {
     }
   };
 
-  icons = { campaignSync: iconFor('Campaign_Sync') };
+  icons = { campaignSync: iconFor('Fundraising_Settings') };
 
   status;
   working = false;

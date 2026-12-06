@@ -209,6 +209,7 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 | A donor's giving on their record | [donor-records.md](donor-records.md) | BarnCRM Nonprofit |
 | Fundraising dashboard | [giving-dashboard.md](giving-dashboard.md) | BarnCRM Nonprofit |
 | Fundraising Home and report charts | [fundraising-home.md](fundraising-home.md) | BarnCRM Nonprofit |
+| Fundraising Settings | [fundraising-settings.md](fundraising-settings.md) | BarnCRM Nonprofit |
 | Importing gifts and donation matching | [gift-import.md](gift-import.md) | BarnCRM Nonprofit |
 
 ### Gift Syncs (Connections to Other Systems)

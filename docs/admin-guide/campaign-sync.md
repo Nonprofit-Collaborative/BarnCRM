@@ -78,7 +78,8 @@ time, as Data Loader does by default, is copied as usual.
 Do this as Maria, in an org that has Campaigns, with the sample data loaded and Campaign
 sync switched on as above.
 
-1. Open **BarnCRM Settings**, **Fundraising**, **Campaign Sync**. Note the numbers: for
+1. Open **BarnCRM Settings**, **Fundraising**, **Open Fundraising Settings**, **Connections**,
+   and find **Campaign Sync**. Note the numbers: for
    example `0 of 6 appeals have a Campaign.`
 2. Click **Sync All Appeals**. The page says the sync has started. Wait a minute and reload
    the page: every appeal now has a Campaign.

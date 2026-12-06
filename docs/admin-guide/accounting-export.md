@@ -51,8 +51,9 @@ are private by default, so check that Jen can see all of them: export the same m
 as yourself and once as Jen, and compare the totals the page shows. If hers is lower, her visibility is a sharing
 setting in Setup (her role, or the organization-wide default for gifts), not something BarnCRM can change. The page says this beside the button.
 
-Open it from **BarnCRM Settings**, **Fundraising**, **Accounting Export**, or search the App
-Launcher for **Accounting Export**. There are no settings.
+It is in the **Connections** section of [Fundraising Settings](fundraising-settings.md): open
+**BarnCRM Settings**, **Fundraising**, **Open Fundraising Settings**, or search the App Launcher
+for **Fundraising Settings**. There are no settings.
 
 The **Accounting Export** permission set includes **Export Accounting**, the permission the
 page checks before it builds or marks a file. Someone without it who opens the page, or calls
@@ -67,7 +68,8 @@ gifts posted** button and lets Jen unpost a single gift from its page.
 
 Do this as Jen, with the sample data loaded.
 
-1. Open the App Launcher, search for `Accounting Export` and open it.
+1. Open the App Launcher, search for `Fundraising Settings`, open it, and open the
+   **Connections** tab.
 2. Set **From** to the first day of last month and **To** to the last day of last month.
    Leave **Fund** and **Payment Method** empty.
 3. Click **Download File**. A file named like

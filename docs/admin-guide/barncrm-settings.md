@@ -309,8 +309,8 @@ section's name.
 | Organization | Organization Details (the rest); Organization Address; Receipt Logo and Signature |
 | People and Households | People; Households (the rest); Household Names and Greetings; Relationships |
 | Addresses | Address Updates (the rest); Address Card; Seasonal Addresses |
-| Fundraising | Gift Defaults (the rest); Commitments and Installments; Donor Levels; Thank-Yous and Stewardship; Accounting Periods; Gift Syncs and Exports |
-| Receipts | Receipt Details (the rest); Receipt Printing; Receipt Letters and Year End Statements |
+| Fundraising | Gift Defaults (the **Open Fundraising Settings** link, and the rest); Commitments and Installments; Donor Levels; Thank-Yous and Stewardship; Gift Syncs and Exports |
+| Receipts | Receipt Details (the rest); Receipt Printing |
 | Rollups | Rollup Processing (the rest); Rollup Builder |
 | Volunteers | Hours and Shifts |
 | Error Log | Error Log (the **Open the Error Log** link); Error Digest (the rest); Error Log Retention |

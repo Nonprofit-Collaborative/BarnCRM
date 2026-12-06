@@ -229,7 +229,7 @@ class CoreAppOrder(unittest.TestCase):
         self.assertNotIn("Import_Row__c", admin)
         # Automation is its own tab, then Org Checkup, before Error Log.
         # The Org Optimizer module adds its tab when installed (its catalog row's Admin_Tabs__c).
-        # The Run Log tab sits just before Error Log.
+        # The Run Log and Messages tabs sit together before Sample Data and Error Log.
         self.assertEqual(
             admin,
             [
@@ -239,6 +239,7 @@ class CoreAppOrder(unittest.TestCase):
                 "Automation",
                 "Org_Checkup",
                 "Merge_Journal__c",
+                "Message_Log__c",
                 "Sample_Data",
                 "Error_Log__c",
             ],

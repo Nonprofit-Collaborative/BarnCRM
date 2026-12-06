@@ -43,6 +43,10 @@
     <enabled>true</enabled>
   </classAccesses>
   <classAccesses>
+    <apexClass>FundraisingSettingsController</apexClass>
+    <enabled>true</enabled>
+  </classAccesses>
+  <classAccesses>
     <apexClass>GiftBatchController</apexClass>
     <enabled>true</enabled>
   </classAccesses>
@@ -1669,10 +1673,6 @@
     <viewAllRecords>false</viewAllRecords>
   </objectPermissions>
   <tabSettings>
-    <tab>Acknowledgment_Rule__c</tab>
-    <visibility>Visible</visibility>
-  </tabSettings>
-  <tabSettings>
     <tab>Acknowledgments</tab>
     <visibility>Visible</visibility>
   </tabSettings>
@@ -1697,10 +1697,6 @@
     <visibility>Visible</visibility>
   </tabSettings>
   <tabSettings>
-    <tab>Donor_Levels</tab>
-    <visibility>Visible</visibility>
-  </tabSettings>
-  <tabSettings>
     <tab>Donor_Segments</tab>
     <visibility>Visible</visibility>
   </tabSettings>
@@ -1710,6 +1706,10 @@
   </tabSettings>
   <tabSettings>
     <tab>Fundraising_Home</tab>
+    <visibility>Visible</visibility>
+  </tabSettings>
+  <tabSettings>
+    <tab>Fundraising_Settings</tab>
     <visibility>Visible</visibility>
   </tabSettings>
   <tabSettings>
@@ -1725,10 +1725,6 @@
     <visibility>Visible</visibility>
   </tabSettings>
   <tabSettings>
-    <tab>Giving_Accounting_Periods</tab>
-    <visibility>Visible</visibility>
-  </tabSettings>
-  <tabSettings>
     <tab>Installment__c</tab>
     <visibility>Visible</visibility>
   </tabSettings>
@@ -1741,19 +1737,11 @@
     <visibility>Visible</visibility>
   </tabSettings>
   <tabSettings>
-    <tab>Pledge_Reminder_Step__c</tab>
-    <visibility>Visible</visibility>
-  </tabSettings>
-  <tabSettings>
     <tab>Quick_Gift_Entry</tab>
     <visibility>Visible</visibility>
   </tabSettings>
   <tabSettings>
     <tab>Receipt__c</tab>
-    <visibility>Visible</visibility>
-  </tabSettings>
-  <tabSettings>
-    <tab>Receipts</tab>
     <visibility>Visible</visibility>
   </tabSettings>
   <tabSettings>
@@ -1774,10 +1762,6 @@
   </tabSettings>
   <tabSettings>
     <tab>Stewardship_Plan__c</tab>
-    <visibility>Visible</visibility>
-  </tabSettings>
-  <tabSettings>
-    <tab>Stewardship_Plans</tab>
     <visibility>Visible</visibility>
   </tabSettings>
   <tabSettings>

@@ -1,4 +1,4 @@
-import { LightningElement } from 'lwc';
+import { LightningElement, api } from 'lwc';
 import getPeriod from '@salesforce/apex/AccountingPeriodController.getPeriod';
 import closeThrough from '@salesforce/apex/AccountingPeriodController.closeThrough';
 
@@ -9,8 +9,7 @@ import { bodyMessage } from 'c/findCsv';
 import { helpText, isHelpLoaded, loadHelp } from 'c/barnHelpText';
 
 /**
- * The Accounting Periods page, reached from the Giving section of the Nonprofit
- * Settings console.
+ * The Accounting Periods section of Fundraising Settings.
  *
  * It shows the date the books are closed through and moves it. The rules live in the controller:
  * the date moves forward only, never past the day before yesterday, and moving it back needs Override Posting
@@ -18,6 +17,8 @@ import { helpText, isHelpLoaded, loadHelp } from 'c/barnHelpText';
  * says when it refuses.
  */
 export default class AccountingPeriods extends LightningElement {
+  /** True inside another page: a section with no card or icon of its own. */
+  @api embedded = false;
   helpReady = isHelpLoaded('Giving');
 
   labels = {

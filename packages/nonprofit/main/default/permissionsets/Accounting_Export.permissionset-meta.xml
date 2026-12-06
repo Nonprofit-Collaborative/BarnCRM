@@ -10,6 +10,10 @@
     <apexClass>AccountingExportController</apexClass>
     <enabled>true</enabled>
   </classAccesses>
+  <classAccesses>
+    <apexClass>FundraisingSettingsController</apexClass>
+    <enabled>true</enabled>
+  </classAccesses>
   <customPermissions>
     <enabled>true</enabled>
     <name>Export_Accounting</name>
@@ -104,7 +108,7 @@
     <viewAllRecords>false</viewAllRecords>
   </objectPermissions>
   <tabSettings>
-    <tab>Accounting_Export</tab>
+    <tab>Fundraising_Settings</tab>
     <visibility>Visible</visibility>
   </tabSettings>
 </PermissionSet>

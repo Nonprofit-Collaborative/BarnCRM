@@ -35,6 +35,10 @@
     <enabled>true</enabled>
   </classAccesses>
   <classAccesses>
+    <apexClass>FundraisingSettingsController</apexClass>
+    <enabled>true</enabled>
+  </classAccesses>
+  <classAccesses>
     <apexClass>GiftBatchController</apexClass>
     <enabled>true</enabled>
   </classAccesses>
@@ -1583,10 +1587,6 @@
     <viewAllRecords>false</viewAllRecords>
   </objectPermissions>
   <tabSettings>
-    <tab>Acknowledgment_Rule__c</tab>
-    <visibility>Visible</visibility>
-  </tabSettings>
-  <tabSettings>
     <tab>Acknowledgments</tab>
     <visibility>Visible</visibility>
   </tabSettings>
@@ -1623,6 +1623,10 @@
     <visibility>Visible</visibility>
   </tabSettings>
   <tabSettings>
+    <tab>Fundraising_Settings</tab>
+    <visibility>Visible</visibility>
+  </tabSettings>
+  <tabSettings>
     <tab>Gift_Allocation__c</tab>
     <visibility>Visible</visibility>
   </tabSettings>
@@ -1647,15 +1651,7 @@
     <visibility>Visible</visibility>
   </tabSettings>
   <tabSettings>
-    <tab>Pledge_Reminder_Step__c</tab>
-    <visibility>Visible</visibility>
-  </tabSettings>
-  <tabSettings>
     <tab>Receipt__c</tab>
-    <visibility>Visible</visibility>
-  </tabSettings>
-  <tabSettings>
-    <tab>Receipts</tab>
     <visibility>Visible</visibility>
   </tabSettings>
   <tabSettings>

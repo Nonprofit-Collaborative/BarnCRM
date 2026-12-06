@@ -73,14 +73,6 @@
         <value>Gift Matching on Import</value>
     </labels>
     <labels>
-        <fullName>Core_SettingsGroup_GivingJobs</fullName>
-        <categories>Core</categories>
-        <language>en_US</language>
-        <protected>true</protected>
-        <shortDescription>Settings console, Fundraising page: box heading for accounting periods</shortDescription>
-        <value>Accounting Periods</value>
-    </labels>
-    <labels>
         <fullName>Core_SettingsGroup_HoursAndShifts</fullName>
         <categories>Core</categories>
         <language>en_US</language>
@@ -167,14 +159,6 @@
         <protected>true</protected>
         <shortDescription>Settings console, Receipts page: box heading for how receipts print</shortDescription>
         <value>Receipt Printing</value>
-    </labels>
-    <labels>
-        <fullName>Core_SettingsGroup_ReceiptRuns</fullName>
-        <categories>Core</categories>
-        <language>en_US</language>
-        <protected>true</protected>
-        <shortDescription>Settings console, Receipts page: box heading for sending receipt runs</shortDescription>
-        <value>Receipt Letters and Year End Statements</value>
     </labels>
     <labels>
         <fullName>Core_SettingsGroup_ReceiptSignature</fullName>

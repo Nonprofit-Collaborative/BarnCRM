@@ -65,7 +65,7 @@ is the answer to that question. You start in **BarnCRM Console**.
 | Setup checklist, What's new | The **Home** tab of **BarnCRM Console** |
 | Org Checkup | The **Org Checkup** tab in **BarnCRM Admin Console** |
 | BarnCRM Settings, Access, Module Manager, Features | **BarnCRM Settings** tab in **BarnCRM Admin Console** |
-| Org Optimizer, Duplicate Manager, Automation Control, Run Log, Sample Data, Error Log | **BarnCRM Admin Console** |
+| Org Optimizer, Duplicate Manager, Automation Control, Run Log, Messages (the log of thank-yous and reminders sent), Sample Data, Error Log | **BarnCRM Admin Console** |
 | Run Log: merges, migrations, household adoptions, key replacements, statement and thank-you runs | The **Run Log** tab in **BarnCRM Admin Console** (all kinds) and in **BarnCRM Fundraising** (with the Receipt Runs and Thank-You Runs list views) |
 | Record Inspector | The **Inspect This Record** button at the top of the right column on Contact and Account pages (it has no tab in the apps) |
 | Rollup Builder (Rollup Builder module) | **BarnCRM Admin Console** |
@@ -131,7 +131,7 @@ from the module catalog, not from the app's own file:
 | Module | Everyday pages go to | Admin pages go to |
 |---|---|---|
 | Rollup Builder | | **BarnCRM Admin Console**: Rollup Builder |
-| Fundraising | (its own app) | **BarnCRM Admin Console**: Accounting Periods, Donor Levels and Scores, Stewardship Plan Setup, Receipt Letters, Campaign Sync, Opportunity Sync, Gift Transaction Sync, Accounting Export |
+| Fundraising | (its own app) | **BarnCRM Admin Console**: Fundraising Settings |
 | Programs | (its own app) | **BarnCRM Admin Console**: Programs Settings |
 | Form Builder | **BarnCRM Console**: Forms, Form Submissions | **BarnCRM Admin Console**: Form Builder Home, Forms |
 | Portal Builder | | **BarnCRM Admin Console**: Portal Builder Home, Portals, Portal Accesses |

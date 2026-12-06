@@ -404,7 +404,7 @@ test('Giving: create a stewardship plan template with a step', async ({
   api,
   data
 }, testInfo) => {
-  skipUnlessInOrg(org, ADMIN_APP, 'Stewardship_Plans');
+  skipUnlessInOrg(org, ADMIN_APP, 'Fundraising_Settings');
   const name = data.marker;
   // The steps go with their template; swept on their own too, in case they do not.
   data.sweep(
@@ -417,7 +417,7 @@ test('Giving: create a stewardship plan template with a step', async ({
     { optional: true }
   );
 
-  await sf.open(ADMIN_APP, '/n/Stewardship_Plans');
+  await sf.open(ADMIN_APP, '/n/Fundraising_Settings?c__panel=stewardship');
   const main = sf.main();
   await main.locator('[data-id="new-plan"]').getByRole('button').click();
   const planForm = main.locator('[data-id="plan-form"]');
@@ -462,7 +462,7 @@ test.describe('Run Log', () => {
   }, testInfo) => {
     test.slow();
     skipUnlessInOrg(org, APP, RUN_LOG);
-    skipUnlessInOrg(org, ADMIN_APP, 'Receipts');
+    skipUnlessInOrg(org, ADMIN_APP, 'Fundraising_Settings');
     const since = sinceNow();
     data.sweep(
       'Receipt Run rows made by this test',
@@ -471,7 +471,7 @@ test.describe('Run Log', () => {
 
     // A statement year with no gifts in it: the run issues nothing, so no statement is made
     // (statements cannot be deleted).
-    await sf.open(ADMIN_APP, '/n/Receipts');
+    await sf.open(ADMIN_APP, '/n/Fundraising_Settings?c__panel=receipts');
     const main = sf.main();
     await main.getByRole('tab', { name: 'Year End Statements' }).click();
     // The box comes filled with last year, shown as "2,025", and a number box cannot be

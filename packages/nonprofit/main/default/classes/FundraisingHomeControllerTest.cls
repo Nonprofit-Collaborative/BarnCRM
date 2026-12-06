@@ -26,7 +26,7 @@ private class FundraisingHomeControllerTest {
 		Set<String> names = new Set<String>();
 		for (FundraisingHomeController.SetupTile tile : view.setupTiles) {
 			names.add(tile.name);
-			Assert.isTrue(String.isNotBlank(tile.label), 'Each setup tile carries its tab label.');
+			Assert.isTrue(String.isNotBlank(tile.label), 'Each setup tile carries its section title.');
 		}
 		return names;
 	}
@@ -73,7 +73,7 @@ private class FundraisingHomeControllerTest {
 			);
 			Assert.isTrue(view.canEnterGift, 'An administrator may create gifts.');
 			Assert.areEqual(
-				new Set<String>{ 'Donor_Levels', 'Stewardship_Plans', 'Receipts' },
+				new Set<String>{ 'donorLevels', 'stewardship', 'receipts' },
 				setupNames(view),
 				'An administrator with Manage BarnCRM Settings sees every setup tile.'
 			);
@@ -154,10 +154,10 @@ private class FundraisingHomeControllerTest {
 			Assert.isFalse(view.canEnterGift, 'A reader cannot create gifts.');
 			Set<String> names = setupNames(view);
 			Assert.isFalse(
-				names.contains('Donor_Levels') || names.contains('Stewardship_Plans'),
-				'The org-wide setup pages need Manage BarnCRM Settings.'
+				names.contains('donorLevels') || names.contains('stewardship'),
+				'The org-wide setup sections need Manage BarnCRM Settings.'
 			);
-			Assert.isTrue(names.contains('Receipts'), 'A reader may open the pages that list what they can read.');
+			Assert.isTrue(names.contains('receipts'), 'A reader may open the sections that list what they can read.');
 			Assert.isFalse(view.tiles.isEmpty(), 'A reader still sees the figures they can read.');
 			Assert.isFalse(view.firstRun, 'The first-run panel is for someone who can enter gifts.');
 			Assert.isFalse(view.moreTiles.isEmpty(), 'A reader sees the More lists they can read.');

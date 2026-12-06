@@ -1,4 +1,4 @@
-import { LightningElement, wire } from 'lwc';
+import { LightningElement, api, wire } from 'lwc';
 import { NavigationMixin } from 'lightning/navigation';
 import DONOR_LEVEL from '@salesforce/schema/Donor_Level__c';
 import { refreshApex } from '@salesforce/apex';
@@ -30,6 +30,8 @@ import { helpText, isHelpLoaded, loadHelp } from 'c/barnHelpText';
  * a second editor.
  */
 export default class DonorLevels extends NavigationMixin(LightningElement) {
+  /** True inside another page: a section with no card or icon of its own. */
+  @api embedded = false;
   helpReady = isHelpLoaded('Giving');
 
   connectedCallback() {

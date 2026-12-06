@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-    <label>Accounting Export</label>
+    <label>Fundraising Settings</label>
     <protected>true</protected>
     <values>
         <field>Setting_Key__c</field>
@@ -8,7 +8,7 @@
     </values>
     <values>
         <field>Settings_Object__c</field>
-        <value xsi:nil="true" />
+        <value xsi:type="xsd:string">Giving_Settings__c</value>
     </values>
     <values>
         <field>Section__c</field>
@@ -28,22 +28,22 @@
     </values>
     <values>
         <field>Navigation_Target__c</field>
-        <value xsi:type="xsd:string">Accounting_Export</value>
+        <value xsi:type="xsd:string">Fundraising_Settings</value>
     </values>
     <values>
         <field>Navigation_Label__c</field>
-        <value xsi:type="xsd:string">Accounting Export</value>
+        <value xsi:type="xsd:string">Fundraising Settings</value>
     </values>
     <values>
         <field>Sort_Order__c</field>
-        <value xsi:type="xsd:double">90</value>
+        <value xsi:type="xsd:double">5</value>
     </values>
     <values>
         <field>Description__c</field>
-        <value xsi:type="xsd:string">Download the gifts in a date range as a CSV file for your accounting system, by fund and payment method. Needs the Accounting Export permission set.</value>
+        <value xsi:type="xsd:string">Receipt letters and year end statements, donor levels and scores, stewardship plans, accounting periods, and the connections to Salesforce records and your accounting system (each where it applies), one section each.</value>
     </values>
     <values>
         <field>Help_Path__c</field>
-        <value xsi:type="xsd:string">accounting-export.md</value>
+        <value xsi:type="xsd:string">fundraising-settings.md</value>
     </values>
 </CustomMetadata>

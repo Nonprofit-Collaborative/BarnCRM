@@ -30,13 +30,15 @@ gifts. Those gifts are not in the books until Jen exports them and marks them po
 Posting and closed periods arrive with the Fundraising module. Nothing is locked until someone marks
 a gift posted or closes a period.
 
-- **Marking gifts posted** is on the Accounting Export page, which is part of the Fundraising module (see
+- **Marking gifts posted** is in Accounting Export, in the Connections section of Fundraising
+  Settings (see
   [Accounting Export](accounting-export.md)). The **Accounting Export** permission set includes
   the **Post Gifts** permission, so Jen can mark gifts posted and unpost them. **Fundraising Admin**
   includes it too.
-- **Closing a period** is in **BarnCRM Settings**, **Fundraising**, **Accounting Periods**, for
-  anyone with the **Manage BarnCRM Settings** permission and the **Fundraising Admin** permission
-  set. Choose **Open**, and the Accounting Periods page shows the date the books are closed
+- **Closing a period** is on the **Accounting Periods** tab of [Fundraising
+  Settings](fundraising-settings.md) (**BarnCRM Settings**, **Fundraising**, **Open Fundraising
+  Settings**), for anyone with the **Manage BarnCRM Settings** permission and the **Fundraising
+  Admin** permission set. The tab shows the date the books are closed
   through. The latest date it takes is the day before yesterday: a refund is dated today, and
   today has to stay open for it in every time zone your staff work in.
 
@@ -62,7 +64,8 @@ You need the sample data, Jen with the **Accounting Export** permission set (wit
    saves.
 6. As David, click **Refund or Write Off** on the gift and refund 10. It works: the refund is a
    new gift dated today and is not posted. It will be in this month's export.
-7. As Maria, open **BarnCRM Settings**, **Fundraising**, **Accounting Periods**, **Open**. Set **Books
+7. As Maria, open **BarnCRM Settings**, **Fundraising**, **Open Fundraising Settings**,
+   **Accounting Periods**. Set **Books
    closed through** to the last day of last month (on the 1st or 2nd, the month before) and click
    **Save**. The page shows the new date.
 8. As David, open **Quick Gift Entry** and enter a gift dated in last month. BarnCRM refuses:
