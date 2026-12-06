@@ -46,6 +46,25 @@ Helper until you switch its rollup off yourself.
 Repeat for each rollup. When the last one is moved, you can remove Rollup Helper's triggers or
 uninstall Rollup Helper whenever suits you; BarnCRM does not need it gone.
 
+## A Five-Minute Walkthrough
+
+Do this as Maria, in a sandbox, with Rollup Helper installed and one simple rollup of its
+own to move (for example a total that counts records under a parent). No sample data is
+needed: the rollup and its records are yours.
+
+1. Write down the Rollup Helper rollup: the object and field that shows the total, the
+   records counted and their lookup, the calculation, the field it reads and any filter.
+2. On the **Rollup Builder** tab, click **New Rollup** and fill in the five steps with those
+   values. In the last step, **Check and save**, untick **Active**.
+3. Before saving, use **See it on a record** on a record you know. It reads `Calculated: ...`
+   next to `On the record now: ...`. They should match. If not, compare the filter and the
+   calculation with Rollup Helper's. Then save.
+4. Switch the Rollup Helper rollup off in Rollup Helper.
+5. In the Rollup Builder list, switch **Active** on for the new rollup and click
+   **Recalculate** on its row. The page says
+   `Recalculation started.` and updates as it finishes.
+6. Open the record again. The field holds the total.
+
 ## What Does Not Move
 
 - **Real time on objects BarnCRM does not own.** A total that counts a standard object or one of
@@ -54,3 +73,25 @@ uninstall Rollup Helper whenever suits you; BarnCRM does not need it gone.
 - **Anything the Builder cannot express.** If a Rollup Helper rollup needs something the five
   steps do not offer, keep it in Rollup Helper. The two tools can run side by side as long as
   they never fill the same field.
+
+## Common Mistakes
+
+**Both tools fill the same field.** BarnCRM cannot see Rollup Helper's rollups, so nothing warns
+you. The total flips between two values. Switch the Rollup Helper rollup off before you turn the
+BarnCRM one on (step 3 of Move One Rollup).
+
+**The totals differ from Rollup Helper's.** Compare the filter and the calculation. The usual
+causes are a filter written differently, blank values counted as zero, and records in the
+Recycle Bin (see **Include deleted and archived records**).
+
+**`BarnCRM cannot write to the field this rollup fills. Choose a field that exists and is not a
+formula or read only.`** The field you chose to show the total cannot hold it. Pick a writable
+field, or one of the right type: `That field cannot show this calculation. Choose a number,
+currency, percent or date field, or choose another calculation.`
+
+**`BarnCRM Rollup Builder is turned off on Modules. Turn it on to recalculate.`** **Recalculate**
+needs the module on. Turn it on in BarnCRM Settings, **Modules**, then click **Recalculate**
+again.
+
+**`You do not have permission to change rollups.`** Give yourself the **Rollup Builder Admin**
+permission set and the Manage BarnCRM Settings permission.

@@ -58,6 +58,27 @@ To change a key later, edit the parameter's value the same way and check the con
 With a namespaced package install, the names on the card carry the package prefix; use them as
 shown.
 
+## A Five-Minute Walkthrough
+
+Do this as Maria, with the sample data loaded and your Smarty Auth ID and Auth Token ready.
+
+1. Enter the key in Setup as described in Entering the Key in Setup: **BarnCRM Smarty**,
+   principal `Barn_Smarty_Key`, parameters `AuthId` and `AuthToken`.
+2. Back in BarnCRM, select **Address Verification Setup**. On the Smarty card, click **Check
+   Connection**. The card says Smarty is connected and that one test lookup was made, which
+   counts against your Smarty account.
+3. On the **Access** page, give yourself **Address Verification User**, so your own saves are
+   checked at once.
+4. Open a person who has a current United States address and change the address's street, for
+   example to `123 main street`, then save. The address goes back to **Unverified** at once.
+5. Wait a moment and open the address again. **Verification Status** reads **Verified** and
+   **Latest Verified Date** is today. With **Apply corrections** on, the street also reads
+   `123 Main St`.
+6. Change the address's street to something Smarty cannot find and save. Wait a moment. The
+   status reads **Failed** and **Latest Verified Date** keeps the earlier date.
+7. On Address Verification Setup, click **Verify Waiting Addresses**. The page says
+   `Started.` and that waiting addresses are checked in the background.
+
 ## Settings
 
 All in **BarnCRM Settings**, **Addresses** (see [Saving Your
@@ -106,6 +127,36 @@ writes as the person who saved the address, or as whoever scheduled the nightly 
 - **Nightly**: the **Address Verification** switch on the Nightly Jobs panel stops the nightly
   check.
 - **Module**: Turn off in the Module Manager stops both.
+
+## Common Mistakes
+
+**Nothing is checked, and Check Connection fails.** The card says the provider `could not be
+reached through its Named Credential`, with Smarty's answer. In Setup, check that `AuthId` and
+`AuthToken` are on the principal exactly as the card names them, and that your permission sets
+give access to that principal. The Error Log has the detail. Then click **Check Connection**
+again.
+
+**Saved addresses stay Unverified until the next morning.** The person saving does not hold
+**Address Verification User**, so no lookup is queued on save. The nightly check, which runs as
+the admin who scheduled it, picks them up, and the Error Log gets one Warning a day saying so.
+Add the permission on the **Access** page.
+
+**`Smarty did not answer for ... addresses. They stay Unverified and are tried again tonight.`**
+The key is wrong or missing, the person saving lacks access to it, or your Smarty allowance is
+used up. Check the key, the permission, and your Smarty plan, and set **Most addresses checked a
+night** to what the plan covers.
+
+**An address outside the United States stays Unverified.** Smarty checks United States
+addresses only, and an address whose country is not blank, US, USA or United States is left
+alone, as are Former and Undeliverable addresses. This is expected; do not wait for it.
+
+**`Only someone with the Manage BarnCRM Settings permission can check a connection, disconnect
+or start a check.`** Ask a BarnCRM Admin to do it, or to assign you the BarnCRM Admin permission
+set.
+
+**`Nothing was started: the module is off, the provider is not connected, or the nightly limit
+is 0.`** Turn the module on, check the connection, and set **Most addresses checked a night**
+above 0, then click **Verify Waiting Addresses** again.
 
 ## Org Checkup
 

@@ -33,6 +33,23 @@ The **Advanced Reporting** tab is added at the end of the BarnCRM Console app (i
 adds it in App Manager; the Module Manager lists the tab names).
 BarnCRM Settings has an **Advanced Reporting** row that opens it. There is nothing to set up.
 
+## A Five-Minute Walkthrough
+
+Do this as Maria, with Fundraising installed and the sample data loaded.
+
+1. In BarnCRM Settings, **Modules**, turn on **Advanced Reporting** if it is off, and run
+   Finish Setup.
+2. Open the **Advanced Reporting** tab (or the **Advanced Reporting** row in BarnCRM
+   Settings). The page lists the dashboards you can open, each with its number of widgets.
+3. Open **Giving Overview**. Each widget loads. Read the first one, **Given this month**.
+4. Under **Dashboard Filters**, change the date range, for example to **Last Year**. Every
+   widget bound to the date filter reloads for that range.
+5. On a chart, such as giving by month, click **Show Table**. Every value is listed. Click
+   **Show Chart** to return.
+6. On a list widget, such as top donors this year, click **Export CSV**. A file downloads and
+   the page says `Exported` followed by the number of rows.
+7. Click **Back** to return to the list of dashboards.
+
 ## Access
 
 | Permission set | Who gets it automatically | What it allows |
@@ -101,3 +118,27 @@ dashboard does.
 | "This report is too large to total ... more than one currency" | Multi-currency org, money total, too many records for one aggregate query | Choose a filter or a date range |
 
 Errors are written to the Error Log with the request that failed.
+
+## Common Mistakes
+
+**No dashboard to open.** The page says `No Dashboards Yet`. A dashboard shows only once its
+module is installed and you can read its records. Install the module, or give access through the
+module's permission sets.
+
+**There is no Export CSV button, or `Exporting needs the Export Reports permission in Salesforce.`**
+Export follows Salesforce's own Export Reports permission. Add it to the person's profile or a
+permission set.
+
+**`Totals cover the first 1,000,000 records only.` or `Exported the first 100,000 rows`.** The
+widget matches more records than one read holds, so the totals or file are partial. Add a
+filter or a date range, then run it again, and export in parts if you need every row.
+
+**`Too many related records to total. Add a filter or a date range.`** A total of related
+records matched more child records than one query may total. Narrow it the same way.
+
+**`This report is too large to total ... because your org uses more than one currency.`** A money
+total cannot be added across currencies when the data is too large for one query. Add a filter
+or a date range so it fits.
+
+**Totals differ between two people.** Each person sees totals of only the records their own
+access lets them read. Compare with the same person's access before suspecting the dashboard.

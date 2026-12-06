@@ -61,6 +61,24 @@ these field lists are:
   field that is almost never filled in.
 - **Record Inspector:** each field row has a **Where Used** button.
 
+## A Five-Minute Walkthrough
+
+Do this as Maria, with the sample data loaded.
+
+1. Open **Record Finder**, choose **Contact**, add **Email** as a column, press **Save** and
+   name the query `Where used test`.
+2. Open any person's record and click **Inspect This Record**. In **Search Fields**, type
+   `Email`, and click the **Where Used** button beside the **Email** row.
+3. The window opens. Under **Saved Record Finder Queries**, `Where used test` is listed, with
+   where in it the field is named (a column), what stops working if the field is deleted, and
+   a link.
+4. Click the query's name. The page that edits it opens in a new tab. Close that tab.
+5. Click **Show Uses of the Whole Kind of Record**. The list now covers everything that works
+   on people. Click **Show Uses of This Field** to go back.
+6. Read the note on what BarnCRM does not check, then work down the **Retire a Field**
+   checklist and tick each step. Nothing is saved and no field is deleted.
+7. Click **Close**. In Record Finder, delete `Where used test`.
+
 ## How to Use It
 
 1. Open one of the three places above and find the field.
@@ -84,3 +102,25 @@ these field lists are:
   deletion, Salesforce keeps a deleted custom field for 15 days under **Deleted Fields** on the
   object's Fields and Relationships page in Setup.
 - **The list is long for a large org.** BarnCRM reads up to 2,000 records of each kind per check.
+
+## Common Mistakes
+
+**`You need the Manage BarnCRM Settings permission to see where a field is used.`** Where Used
+is for BarnCRM Admins. Ask one to assign you the BarnCRM Admin permission set.
+
+**`No BarnCRM setup uses this field.` and you delete the field.** That answer covers BarnCRM's
+own setup only. The window says `BarnCRM checks its own setup only` and names what is not
+checked: flows, Apex code, page layouts, reports, list views, validation rules and formula
+fields. Open the field in Setup, click **Where is this used?**, and hide the field for a few
+weeks before you delete it.
+
+**`Some module setup could not be checked.`** One module's check failed, so the list may be
+short. The Error Log has the details; check that module's setup by hand before you delete the
+field.
+
+**A field you cannot delete.** The checklist says `This field can't be deleted: it is a
+standard field or a managed package installed it. Keep it hidden instead.` Take it off page
+layouts and remove field access, as the checklist says.
+
+**The ticks are gone after you closed the window.** They are only for you while the window is
+open and are not saved. Finish the checklist in one sitting, or write down where you stopped.
