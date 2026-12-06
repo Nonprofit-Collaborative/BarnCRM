@@ -31,9 +31,7 @@ public with sharing class EventPaymentListener implements Callable {
 		} else {
 			return null;
 		}
-		for (Map<String, Object> payment : told) {
-			EventPayments.apply(payment);
-		}
+		EventPayments.apply(told);
 		EventIncomeGifts.record(told);
 		return action == 'paymentsChanged' ? true : null;
 	}

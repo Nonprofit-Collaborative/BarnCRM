@@ -94,8 +94,9 @@ CAPS = {
     # Event Management: events, tickets, agenda and speakers, registration, seating, badges,
     # surveys, calendar, public pages, paid registration through Payments, proposal scoring,
     # budget, venue and room fills and the speaker checklist, and paid tickets told to
-    # Fundraising as gifts.
-    "events": 177_400,
+    # Fundraising as gifts. The payment listener applies a whole run of payments at once (one
+    # query per object), which keeps 50 abandoned checkouts inside the SOQL limit.
+    "events": 179_000,
     # Payments: checkout, receiver, processing, Org Checkup, the Payments Setup page,
     # Stripe subscriptions and Update Card, PayPal one-time orders, Named Credentials checks, the
     # receiver's address token, sharing through a group, the privacy preset, and a Queue Key on

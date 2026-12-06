@@ -212,7 +212,7 @@ public with sharing class GivingDonations implements Callable {
 	}
 
 	/**
-	 * Records, through the staff Refund (`GiftService.refund`), the part of each gift's refunded
+	 * Records, through the staff Refund (`GiftService.refundEach`, `refund` for many), the part of each gift's refunded
 	 * amount that its existing reversals do not hold yet; nothing when they already do, so a
 	 * repeated report records nothing twice. `IncomeGifts` refunds its gifts the same way.
 	 */
@@ -225,13 +225,14 @@ public with sharing class GivingDonations implements Callable {
 			Decimal sum = held.get(reversal.Original_Gift__c) ?? 0;
 			held.put(reversal.Original_Gift__c, sum - (reversal.Amount__c ?? 0));
 		}
-		String reason = BarnHelp.text('Giving', 'Giving_Donate_RefundReason');
+		Map<Id, Decimal> due = new Map<Id, Decimal>();
 		for (Id giftId : refunded.keySet()) {
 			Decimal now = refunded.get(giftId) - (held.get(giftId) ?? 0);
 			if (now > 0) {
-				GiftService.refund(giftId, now, reason);
+				due.put(giftId, now);
 			}
 		}
+		GiftService.refundEach(due, BarnHelp.text('Giving', 'Giving_Donate_RefundReason'));
 	}
 
 	/**

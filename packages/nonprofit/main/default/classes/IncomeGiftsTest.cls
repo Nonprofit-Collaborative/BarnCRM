@@ -117,6 +117,60 @@ private class IncomeGiftsTest {
 	}
 
 	@IsTest
+	static void twentyEventPaymentsRecordedAndRefundedInOneCallStayWithinTheLimits() {
+		System.runAs(admin()) {
+			List<Contact> donors = new List<Contact>();
+			for (Integer i = 0; i < 20; i++) {
+				donors.add(TestDataFactory.person(new Contact(FirstName = 'Bulk' + i, LastName = 'Zzincome')));
+			}
+			insert as user donors;
+			List<Map<String, Object>> reports = new List<Map<String, Object>>();
+			for (Integer i = 0; i < 20; i++) {
+				Map<String, Object> paid = report(IncomeGifts.EVENTS, IncomeGifts.PAID, donors[i].Id, 40);
+				paid.put('key', 'bulk-' + i);
+				// The whole payment has gone back: written, then reversed, in the same call.
+				paid.put('amountRefunded', 40);
+				reports.add(paid);
+			}
+
+			Test.startTest();
+			Integer queries = Limits.getQueries();
+			Integer statements = Limits.getDmlStatements();
+			Object answered = tell(reports);
+			queries = Limits.getQueries() - queries;
+			statements = Limits.getDmlStatements() - statements;
+			Test.stopTest();
+
+			Assert.areEqual(20, ((Map<String, Id>) answered).size(), 'Every payment is answered with its gift');
+			Assert.areEqual(
+				20,
+				[
+					SELECT COUNT()
+					FROM Gift__c
+					WHERE External_Id__c LIKE 'events:bulk-%' AND Status__c = 'Refunded'
+					WITH USER_MODE
+				],
+				'Every gift is fully refunded'
+			);
+			Assert.areEqual(
+				20,
+				[
+					SELECT COUNT()
+					FROM Gift__c
+					WHERE Original_Gift__r.External_Id__c LIKE 'events:bulk-%' AND Amount__c = -40
+					WITH USER_MODE
+				],
+				'Each gift has its reversal'
+			);
+			Assert.isTrue(queries < 60, 'Queries stay well under ' + Limits.getLimitQueries() + ', used ' + queries);
+			Assert.isTrue(
+				statements < 40,
+				'DML statements stay well under ' + Limits.getLimitDmlStatements() + ', used ' + statements
+			);
+		}
+	}
+
+	@IsTest
 	static void theBenefitIsNeverMoreThanWhatWasPaidAndUnknownSourcesAreIgnored() {
 		System.runAs(admin()) {
 			Id donorId = donor().Id;

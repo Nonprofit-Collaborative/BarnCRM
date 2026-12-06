@@ -172,41 +172,97 @@ public with sharing class EventPayments {
 	}
 
 	/**
-	 * Applies what Payments reported about one of a registration's payments to it. Payments
-	 * names the registration as the payment's source, so another registration's payment never
-	 * reaches it. The current payment (the Payment Key) counts in every status. An older link that
-	 * was paid or refunded counts too while the current payment is not paid: the registration moves
-	 * to that payment, with a warning. Once the current payment is paid, another link's payment is
-	 * a second payment (warned, to refund) and its refund changes nothing. A Cancelled or Failed
-	 * report about any other link changes nothing. Safe to call twice with the same status.
+	 * Applies what Payments reported about registrations' payments to them: one query for the
+	 * registrations, one for the attendees of those that are cancelled, one update for each
+	 * object, however many payments come. Payments names the registration as the payment's
+	 * source, so another registration's payment never reaches it. The current payment (the
+	 * Payment Key) counts in every status. An older link that was paid or refunded counts too
+	 * while the current payment is not paid: the registration moves to that payment, with a
+	 * warning. Once the current payment is paid, another link's payment is a second payment
+	 * (warned, to refund) and its refund changes nothing. A Cancelled or Failed report about any
+	 * other link changes nothing. Payments for one registration apply in order, each seeing what
+	 * the one before left. Safe to call twice with the same status.
 	 *
-	 * @param payment the seam's payment map
+	 * @param payments the seam's payment maps
 	 */
-	public static void apply(Map<String, Object> payment) {
-		Id registrationId = idOf(payment.get('sourceRecordId'));
-		Id paymentId = idOf(payment.get('paymentId'));
-		if (registrationId == null || paymentId == null) {
+	public static void apply(List<Map<String, Object>> payments) {
+		Set<Id> registrationIds = new Set<Id>();
+		for (Map<String, Object> payment : payments) {
+			Id registrationId = idOf(payment.get('sourceRecordId'));
+			if (registrationId != null && idOf(payment.get('paymentId')) != null) {
+				registrationIds.add(registrationId);
+			}
+		}
+		if (registrationIds.isEmpty()) {
 			return;
 		}
-		List<Event_Registration__c> found = [
-			SELECT Id, Status__c, Payment_Key__c, Payment_Status__c
-			FROM Event_Registration__c
-			WHERE Id = :registrationId
-			WITH SYSTEM_MODE
-			LIMIT 1
-		];
-		if (found.isEmpty()) {
+		Map<Id, Event_Registration__c> registrations = new Map<Id, Event_Registration__c>(
+			[
+				SELECT Id, Status__c, Payment_Key__c, Payment_Status__c
+				FROM Event_Registration__c
+				WHERE Id IN :registrationIds
+				WITH SYSTEM_MODE
+			]
+		);
+		Map<Id, Event_Registration__c> changes = new Map<Id, Event_Registration__c>();
+		Set<Id> cancelledIds = new Set<Id>();
+		for (Map<String, Object> payment : payments) {
+			Id registrationId = idOf(payment.get('sourceRecordId'));
+			Id paymentId = idOf(payment.get('paymentId'));
+			Event_Registration__c registration = registrations.get(registrationId);
+			if (registration == null || paymentId == null) {
+				continue;
+			}
+			Event_Registration__c change = changes.get(registration.Id);
+			if (change == null) {
+				change = new Event_Registration__c(Id = registration.Id);
+			}
+			if (applyOne(payment, paymentId, registration, change, cancelledIds)) {
+				changes.put(registration.Id, change);
+			}
+		}
+		if (changes.isEmpty()) {
 			return;
 		}
-		Event_Registration__c registration = found[0];
+		if (!cancelledIds.isEmpty()) {
+			List<Event_Attendee__c> attendees = new List<Event_Attendee__c>();
+			for (Event_Attendee__c attendee : [
+				SELECT Id
+				FROM Event_Attendee__c
+				WHERE Event_Registration__c IN :cancelledIds
+				WITH SYSTEM_MODE
+			]) {
+				attendees.add(
+					new Event_Attendee__c(Id = attendee.Id, Status__c = EventRegistrationService.STATUS_CANCELLED)
+				);
+			}
+			if (!attendees.isEmpty()) {
+				update as system attendees;
+			}
+		}
+		update as system changes.values();
+	}
+
+	/**
+	 * One payment against its registration. `registration` is the working copy (what the
+	 * payments before it left) and `change` collects the fields to save. Answers whether the
+	 * registration changes.
+	 */
+	private static Boolean applyOne(
+		Map<String, Object> payment,
+		Id paymentId,
+		Event_Registration__c registration,
+		Event_Registration__c change,
+		Set<Id> cancelledIds
+	) {
 		Decimal amount = (Decimal) payment.get('amount');
 		// Apex names ignore case, so this may not be called `refunded` (the REFUNDED constant).
 		Decimal amountRefunded = payment.get('amountRefunded') == null ? 0 : (Decimal) payment.get('amountRefunded');
 		String status = String.valueOf(payment.get('status'));
-		Event_Registration__c change = new Event_Registration__c(Id = registration.Id);
+		Decimal none = 0;
 		if (idOf(registration.Payment_Key__c) != paymentId) {
 			if (status != PAID && status != REFUNDED) {
-				return;
+				return false;
 			}
 			// When the current payment is already paid, another link's payment is a second payment
 			// (warn on Paid so staff refund it) and its refund changes nothing.
@@ -220,11 +276,8 @@ public with sharing class EventPayments {
 						registration.Id
 					);
 				}
-				return;
+				return false;
 			}
-			// The newer link stays unpaid, so its address no longer belongs with the key.
-			change.Payment_Key__c = paymentId;
-			change.Payment_Link__c = null;
 			warn(
 				BarnHelp.text(
 					'Events',
@@ -233,44 +286,57 @@ public with sharing class EventPayments {
 				),
 				registration.Id
 			);
+			// The newer link stays unpaid, so its address no longer belongs with the key.
+			stage(registration, change, Event_Registration__c.Payment_Key__c, String.valueOf(paymentId));
+			stage(registration, change, Event_Registration__c.Payment_Link__c, null);
 		}
 		Boolean cancel = false;
 		Boolean waiting = registration.Status__c == EventRegistrationService.STATUS_PENDING_PAYMENT;
 		if (status == PAID) {
-			change.Payment_Status__c = amountRefunded > 0 ? PARTLY_REFUNDED : PAID;
-			change.Amount_Paid__c = amount - amountRefunded;
+			stage(
+				registration,
+				change,
+				Event_Registration__c.Payment_Status__c,
+				amountRefunded > 0 ? PARTLY_REFUNDED : PAID
+			);
+			stage(registration, change, Event_Registration__c.Amount_Paid__c, amount - amountRefunded);
 			if (waiting) {
-				change.Status__c = EventRegistrationService.STATUS_REGISTERED;
-			}
-		} else if (status == REFUNDED) {
-			change.Payment_Status__c = REFUNDED;
-			change.Amount_Paid__c = 0;
-			cancel = true;
-		} else if (status == FAILED) {
-			change.Payment_Status__c = FAILED;
-		} else if (status == CANCELLED) {
-			change.Payment_Status__c = CANCELLED;
-			cancel = waiting;
-		} else {
-			return;
-		}
-		if (cancel && registration.Status__c != EventRegistrationService.STATUS_CANCELLED) {
-			change.Status__c = EventRegistrationService.STATUS_CANCELLED;
-			change.Amount_Owed__c = 0;
-			List<Event_Attendee__c> attendees = new List<Event_Attendee__c>();
-			for (Event_Attendee__c attendee : [
-				SELECT Id
-				FROM Event_Attendee__c
-				WHERE Event_Registration__c = :registration.Id
-				WITH SYSTEM_MODE
-			]) {
-				attendees.add(
-					new Event_Attendee__c(Id = attendee.Id, Status__c = EventRegistrationService.STATUS_CANCELLED)
+				stage(
+					registration,
+					change,
+					Event_Registration__c.Status__c,
+					EventRegistrationService.STATUS_REGISTERED
 				);
 			}
-			update as system attendees;
+		} else if (status == REFUNDED) {
+			stage(registration, change, Event_Registration__c.Payment_Status__c, REFUNDED);
+			stage(registration, change, Event_Registration__c.Amount_Paid__c, none);
+			cancel = true;
+		} else if (status == FAILED) {
+			stage(registration, change, Event_Registration__c.Payment_Status__c, FAILED);
+		} else if (status == CANCELLED) {
+			stage(registration, change, Event_Registration__c.Payment_Status__c, CANCELLED);
+			cancel = waiting;
+		} else {
+			return false;
 		}
-		update as system change;
+		if (cancel && registration.Status__c != EventRegistrationService.STATUS_CANCELLED) {
+			stage(registration, change, Event_Registration__c.Status__c, EventRegistrationService.STATUS_CANCELLED);
+			stage(registration, change, Event_Registration__c.Amount_Owed__c, none);
+			cancelledIds.add(registration.Id);
+		}
+		return true;
+	}
+
+	/** Records a field on the working copy, for the payments after it, and on the saved change. */
+	private static void stage(
+		Event_Registration__c registration,
+		Event_Registration__c change,
+		SObjectField field,
+		Object value
+	) {
+		registration.put(field, value);
+		change.put(field, value);
 	}
 
 	private static void warn(String message, Id registrationId) {

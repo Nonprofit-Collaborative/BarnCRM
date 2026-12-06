@@ -511,6 +511,81 @@ private class EventPaymentsTest {
 	}
 
 	@IsTest
+	static void fiftyAbandonedCheckoutsInOneCallAreCancelledWithinTheQueryLimit() {
+		System.runAs(staff()) {
+			online(true);
+			Id first = register(EventRegistrationService.SOURCE_FORM, 25);
+			Event_Registration__c template = [
+				SELECT Event__c, Contact__c
+				FROM Event_Registration__c
+				WHERE Id = :first
+			];
+			List<Event_Registration__c> registrations = new List<Event_Registration__c>();
+			for (Integer i = 1; i < 50; i++) {
+				registrations.add(
+					new Event_Registration__c(
+						Event__c = template.Event__c,
+						Contact__c = template.Contact__c,
+						Source__c = EventRegistrationService.SOURCE_FORM,
+						Status__c = EventRegistrationService.STATUS_PENDING_PAYMENT
+					)
+				);
+			}
+			insert as system registrations;
+			List<Id> ids = new List<Id>{ first };
+			for (Event_Registration__c one : registrations) {
+				ids.add(one.Id);
+			}
+			List<Event_Attendee__c> guests = new List<Event_Attendee__c>();
+			List<Event_Registration__c> keyed = new List<Event_Registration__c>();
+			for (Id registrationId : ids) {
+				keyed.add(new Event_Registration__c(Id = registrationId, Payment_Key__c = OLDER));
+				if (registrationId != first) {
+					guests.add(
+						new Event_Attendee__c(
+							Name = 'Guest',
+							Event_Registration__c = registrationId,
+							Status__c = 'Registered'
+						)
+					);
+				}
+			}
+			update as system keyed;
+			insert as system guests;
+			List<Map<String, Object>> told = new List<Map<String, Object>>();
+			for (Id registrationId : ids) {
+				told.add(report(registrationId, 'Cancelled', 0));
+			}
+
+			Test.startTest();
+			Integer before = Limits.getQueries();
+			new EventPaymentListener().call('paymentsChanged', new Map<String, Object>{ 'payments' => told });
+			Integer used = Limits.getQueries() - before;
+			Test.stopTest();
+
+			Assert.isTrue(used < 20, 'One run of 50 payments uses a handful of queries, used ' + used);
+			Assert.areEqual(
+				50,
+				[
+					SELECT COUNT()
+					FROM Event_Registration__c
+					WHERE Id IN :ids AND Status__c = 'Cancelled' AND Payment_Status__c = :EventPayments.CANCELLED
+				],
+				'Every abandoned registration is cancelled'
+			);
+			Assert.areEqual(
+				0,
+				[
+					SELECT COUNT()
+					FROM Event_Attendee__c
+					WHERE Event_Registration__c IN :ids AND Status__c != 'Cancelled'
+				],
+				'Every seat is freed'
+			);
+		}
+	}
+
+	@IsTest
 	static void healthCheckWarnsWhenPaymentsAreNotReady() {
 		System.runAs(staff()) {
 			FakePayments fake = online(true);

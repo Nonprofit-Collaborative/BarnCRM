@@ -20,6 +20,12 @@ Core) and from the string
 literals in PRODUCTION classes that call resolveType, NamespaceUtil.build or Type.forName (test
 classes are skipped for now) whose value is the name of a class in another package. Same-package lookups (Core's own
 handlers, Giving's receipt renderers) need nothing and are not checked.
+
+Three more by-name channels cross packages without a resolver call in the module's own class
+(apex_visibility.by_name_channels): `Migration_Kit__mdt.Extension_Class__c` (built by the
+Migration Assistant), the `'listener' => X` of a payment a module starts (X a literal or a
+constant, built by Payments), and each `X.class` passed to FindExportBatch.for*,
+OffPlatformSendBatch.start or ExportFinish.nameOf (Core builds the finish handler from its name).
 """
 
 import os
@@ -35,9 +41,12 @@ RESOLVES = re.compile(
 )
 
 
-def named_classes(index, handlers):
-    """[(where, resolver package, class name)] for every class named as a string."""
-    out = [(path, RESOLVER_PACKAGE, name) for path, name in handlers]
+def named_classes(index, handlers, channels=()):
+    """[(where, resolver package, class name)] for every class named as a string.
+
+    `channels` is apex_visibility.by_name_channels: names that already carry their resolver.
+    """
+    out = [(path, RESOLVER_PACKAGE, name) for path, name in handlers] + list(channels)
     for name, me in sorted(index.types.items()):
         text = index.text[name]
         if me.is_test or not RESOLVES.search(text):
@@ -66,10 +75,10 @@ def literals(raw, text):
     return out
 
 
-def problems(index, handlers):
+def problems(index, handlers, channels=()):
     """[(where, message)] for each class built by name in another package that cannot be built."""
     out, seen = [], set()
-    for where, resolver, name in named_classes(index, handlers):
+    for where, resolver, name in named_classes(index, handlers, channels):
         t = index.find(name)
         if t is None:
             continue  # check-custom-metadata.py owns registry names that match no class
@@ -88,7 +97,9 @@ def problems(index, handlers):
 
 def main():
     index = av.load(".")
-    found = problems(index, av.registry_handlers(".") + av.module_extension_classes("."))
+    found = problems(
+        index, av.registry_handlers(".") + av.module_extension_classes("."), av.by_name_channels(index, ".")
+    )
     for where, message in found:
         print(f"{where}: {message}")
     if found:

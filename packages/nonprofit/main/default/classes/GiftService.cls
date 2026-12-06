@@ -891,7 +891,14 @@ public with sharing class GiftService {
 		if (gifts.isEmpty()) {
 			throw new GiftServiceException(BarnHelp.text('Giving', 'Giving_Gift_OriginalNotFound'));
 		}
-		Gift__c original = gifts[0];
+		return checkedReversible(gifts[0]);
+	}
+
+	/** The gift when it can be reversed, else the error the staff Refund gives. */
+	private static Gift__c checkedReversible(Gift__c original) {
+		if (original == null) {
+			throw new GiftServiceException(BarnHelp.text('Giving', 'Giving_Gift_OriginalNotFound'));
+		}
 		if (original.Amount__c == null || original.Amount__c <= 0) {
 			throw new GiftServiceException(BarnHelp.text('Giving', 'Giving_Gift_CannotReverseNegative'));
 		}
@@ -918,28 +925,86 @@ public with sharing class GiftService {
 		return remaining;
 	}
 
+	/**
+	 * `refund` for many gifts at once (gift identifier to the amount going back): the gifts and
+	 * their reversals are read once and the reversals, their mirrored allocations and the
+	 * status changes are each written in one statement, so a run of refunds from Payments stays
+	 * within the limits. Every gift is checked as `refund` checks it, and the first that fails
+	 * throws before anything is written.
+	 */
+	public static void refundEach(Map<Id, Decimal> amounts, String reason) {
+		if (amounts.isEmpty()) {
+			return;
+		}
+		Map<Id, Gift__c> originals = new Map<Id, Gift__c>(GiftSelector.selectWithAllocations(amounts.keySet()));
+		Map<Id, Decimal> remaining = new Map<Id, Decimal>();
+		for (Id giftId : amounts.keySet()) {
+			Gift__c original = checkedReversible(originals.get(giftId));
+			remaining.put(giftId, original.Amount__c);
+		}
+		for (Gift__c reversal : GiftSelector.selectReversalsFor(amounts.keySet())) {
+			remaining.put(
+				reversal.Original_Gift__c,
+				remaining.get(reversal.Original_Gift__c) + (reversal.Amount__c == null ? 0 : reversal.Amount__c)
+			);
+		}
+		List<Gift__c> plain = new List<Gift__c>();
+		List<Gift__c> mirrored = new List<Gift__c>();
+		List<Gift__c> settled = new List<Gift__c>();
+		for (Id giftId : amounts.keySet()) {
+			Decimal amount = amounts.get(giftId);
+			if (amount == null || amount <= 0) {
+				throw new GiftServiceException(BarnHelp.text('Giving', 'Giving_Gift_RefundAmountRequired'));
+			}
+			if (amount > remaining.get(giftId)) {
+				throw new GiftServiceException(BarnHelp.text('Giving', 'Giving_Gift_RefundExceedsRemaining'));
+			}
+		}
+		for (Id giftId : amounts.keySet()) {
+			Gift__c original = originals.get(giftId);
+			Gift__c reversal = newReversal(original, -amounts.get(giftId), reason);
+			List<Gift_Allocation__c> own = original.Gift_Allocations__r;
+			if (own != null && !own.isEmpty()) {
+				mirrored.add(reversal);
+			} else {
+				plain.add(reversal);
+			}
+			if (amounts.get(giftId) == remaining.get(giftId)) {
+				settled.add(new Gift__c(Id = giftId, Status__c = STATUS_REFUNDED));
+			}
+		}
+		Boolean callerSuppression = suppressDefaultAllocations;
+		try {
+			// A reversal with allocations mirrors them; the others get the default allocation.
+			suppressDefaultAllocations = false;
+			Database.insert(plain, AccessLevel.USER_MODE);
+			suppressDefaultAllocations = true;
+			Database.insert(mirrored, AccessLevel.USER_MODE);
+		} finally {
+			suppressDefaultAllocations = callerSuppression;
+		}
+		List<Gift_Allocation__c> allocations = new List<Gift_Allocation__c>();
+		for (Gift__c reversal : mirrored) {
+			Gift__c original = originals.get(reversal.Original_Gift__c);
+			allocations.addAll(
+				mirroredAllocations(reversal.Id, original.Gift_Allocations__r, original.Amount__c, reversal.Amount__c)
+			);
+		}
+		if (!allocations.isEmpty()) {
+			Database.insert(allocations, AccessLevel.USER_MODE);
+		}
+		if (!settled.isEmpty()) {
+			Database.update(settled, AccessLevel.USER_MODE);
+		}
+	}
+
 	private static Id recordReversal(
 		Gift__c original,
 		Decimal negativeAmount,
 		String reason,
 		String newOriginalStatus
 	) {
-		Gift__c reversal = new Gift__c(
-			Donor_Contact__c = original.Donor_Contact__c,
-			Donor_Account__c = original.Donor_Account__c,
-			Appeal__c = original.Appeal__c,
-			Type__c = original.Type__c,
-			Gift_Date__c = Date.today(),
-			Amount__c = negativeAmount,
-			Status__c = STATUS_RECEIVED,
-			Acknowledgment_Status__c = ACKNOWLEDGMENT_NOT_REQUIRED,
-			Original_Gift__c = original.Id,
-			Refund_Reason__c = reason,
-			// The pledge and the payment the original paid, so what came back is taken off
-			// the pledge's paid to date and that payment's paid amount.
-			Commitment__c = original.Commitment__c,
-			Installment__c = original.Installment__c
-		);
+		Gift__c reversal = newReversal(original, negativeAmount, reason);
 
 		List<Gift_Allocation__c> originalAllocations = original.Gift_Allocations__r;
 		Boolean mirrorAllocations = originalAllocations != null && !originalAllocations.isEmpty();
@@ -965,6 +1030,26 @@ public with sharing class GiftService {
 			Database.update(new Gift__c(Id = original.Id, Status__c = newOriginalStatus), AccessLevel.USER_MODE);
 		}
 		return reversal.Id;
+	}
+
+	/** The negative gift that records money going back against `original`, not yet inserted. */
+	private static Gift__c newReversal(Gift__c original, Decimal negativeAmount, String reason) {
+		return new Gift__c(
+			Donor_Contact__c = original.Donor_Contact__c,
+			Donor_Account__c = original.Donor_Account__c,
+			Appeal__c = original.Appeal__c,
+			Type__c = original.Type__c,
+			Gift_Date__c = Date.today(),
+			Amount__c = negativeAmount,
+			Status__c = STATUS_RECEIVED,
+			Acknowledgment_Status__c = ACKNOWLEDGMENT_NOT_REQUIRED,
+			Original_Gift__c = original.Id,
+			Refund_Reason__c = reason,
+			// The pledge and the payment the original paid, so what came back is taken off
+			// the pledge's paid to date and that payment's paid amount.
+			Commitment__c = original.Commitment__c,
+			Installment__c = original.Installment__c
+		);
 	}
 
 	/**
