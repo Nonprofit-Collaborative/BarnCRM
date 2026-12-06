@@ -28,7 +28,7 @@ Install the BarnCRM Events package after Core. The install:
 - gives the installing administrator the **Events Admin** permission set, and
 - gives each BarnCRM role its Events set: **Events Admin** to BarnCRM Admin holders,
   **Events Staff** to the Team Member and Fundraising Staff roles, and **Events Read
-  Only** to the Read Only role. Someone given a role later gets the set within the hour, or at
+  Only** to the Read Only role. Someone given a role later gets the set with the nightly Role Access Check, or at
   once when the role is given on the **Access** page.
 
 A copy of the module deployed by hand (not installed) is finished from **Org Checkup** or the

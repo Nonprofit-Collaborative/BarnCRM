@@ -64,12 +64,4 @@
         <shortDescription>State of a feature that is off.</shortDescription>
         <value>Off</value>
     </labels>
-    <labels>
-        <fullName>Core_Feature_ConfirmTitle</fullName>
-        <categories>Core</categories>
-        <language>en_US</language>
-        <protected>true</protected>
-        <shortDescription>Title of the confirmation before a feature is turned on. {0} is its name.</shortDescription>
-        <value>Turn on {0}?</value>
-    </labels>
 </CustomLabels>

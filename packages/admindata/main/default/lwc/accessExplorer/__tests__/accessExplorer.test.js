@@ -319,7 +319,7 @@ describe('c-access-explorer', () => {
     expect(byId(element, 'may-miss-people')).toBeNull();
   });
 
-  it('shows BarnCRM permission sets and the Tab Access Check, and downloads the table', async () => {
+  it('shows BarnCRM permission sets and the Role Access Check, and downloads the table', async () => {
     getOverview.mockResolvedValue({
       sets: [
         {
@@ -330,7 +330,7 @@ describe('c-access-explorer', () => {
           activePeople: 2
         }
       ],
-      tabAccessCheckScheduled: false
+      accessCheckScheduled: false
     });
     const element = await render();
     await choose(element, 'view', 'barncrm');
@@ -370,7 +370,7 @@ describe('c-access-explorer', () => {
         },
         { id: '0PS3', label: 'BarnCRM Staff', name: 'BarnCRM_Staff', kind: 'permissionSet' }
       ],
-      tabAccessCheckScheduled: false
+      accessCheckScheduled: false
     });
     const element = await render();
     await choose(element, 'view', 'barncrm');

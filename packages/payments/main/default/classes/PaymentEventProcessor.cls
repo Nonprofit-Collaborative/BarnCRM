@@ -2,8 +2,8 @@
  * Processes received processor events. Scheduled from Org Checkup by an administrator, it runs as them, in user mode; their
  * Payments Admin permission set gives the principal access its Named Credential callouts need.
  *
- * Four scheduled jobs, at :10, :25, :40 and :55, offset from Forms (:05, :20, :35, :50) and the
- * hourly Core jobs (:00, :15) so they do not all start in the same second (perf review P-07).
+ * Four scheduled jobs, at :10, :25, :40 and :55, offset from Forms (:05, :20, :35, :50) and
+ * Core's jobs (:00, :15) so they do not all start in the same second.
  * Each enqueues `Abandon`, which cancels abandoned
  * checkouts, and `Run` when events wait. `Run` reads up to PER_RUN events with every callout first
  * (fetching each Stripe event back from Stripe; PayPal verification and capture), then writes them

@@ -1,6 +1,6 @@
 /**
- * Core features are off on a new install, all on in an org already in use, and turned on for
- * good: a tool through Features Turned On, a feature group with its automations too.
+ * Core switches are ordinary "Turn on ..." checkboxes: off on a new install, turned on and off
+ * again in BarnCRM Settings, a feature group's automations following its switch both ways.
  */
 @IsTest(testFor='ApexClass:FeatureSwitchService')
 private class FeatureSwitchServiceTest {
@@ -10,43 +10,20 @@ private class FeatureSwitchServiceTest {
 	}
 
 	@IsTest
-	static void aBlankListMeansNoFeatureIsOn() {
+	static void anUnsavedSwitchIsOffByDefault() {
 		System.runAs(TestUsers.admin()) {
-			TestSettings.neverSetUp();
-			FeatureSwitchService.blankIsAllOnInTests = false;
-
-			Assert.isTrue(FeatureSwitchService.featuresOn().isEmpty(), 'Blank: none on');
-			Assert.isFalse(FeatureSwitchService.awaitingFirstRun(), 'And no first-run setup');
-		}
-	}
-
-	@IsTest
-	static void anOrgInUseHasEveryFeatureOn() {
-		System.runAs(TestUsers.admin()) {
-			TestSettings.neverSetUp();
-			FeatureSwitchService.blankIsAllOnInTests = false;
-			FeatureSwitchService.fillBlankList(false);
-			FeatureSwitchService.fillBlankList(true);
+			FeatureSwitchService.unsavedIsOnInTests = false;
 
 			Test.startTest();
-			Set<String> tabSets = FeatureSwitchService.tabSetsOn();
-			Set<String> hidden = FeatureSwitchService.hiddenSettingRows();
-			Set<String> stopped = FeatureSwitchService.automationsOff();
+			Boolean dataManagerOn = FeatureSwitchService.isOn(FeatureSwitchService.DATA_MANAGER);
 			Test.stopTest();
 
-			Assert.areEqual(6, tabSets.size(), 'Every feature tab and the Households tab are on');
-			Assert.isTrue(
-				tabSets.contains(TabAccessService.HOUSEHOLDS_SET),
-				'Household Upkeep carries the Households set'
-			);
-			Assert.isTrue(tabSets.contains(TabAccessService.DUPLICATE_MATCHING_TAB), 'Duplicate Manager is among them');
-			Assert.isTrue(hidden.isEmpty(), 'No settings row is hidden');
-			Assert.isTrue(stopped.isEmpty(), 'And no automation is stopped');
+			Assert.isFalse(dataManagerOn, 'The shipped default is off');
 		}
 	}
 
 	@IsTest
-	static void aNewInstallHidesEverythingUntilFirstRunSetup() {
+	static void aNewInstallHidesEverythingUntilASwitchIsOn() {
 		System.runAs(TestUsers.admin()) {
 			TestSettings.newInstall();
 
@@ -57,11 +34,12 @@ private class FeatureSwitchServiceTest {
 			Test.stopTest();
 
 			Assert.isFalse(dataManagerOn, 'Data Manager is off');
-			Assert.isTrue(FeatureSwitchService.tabSetsOn().isEmpty(), 'No feature tab is on');
-			Assert.isTrue(hidden.contains('Duplicate_Review'), 'Feature rows are hidden');
+			Assert.isTrue(FeatureSwitchService.featuresOn().isEmpty(), 'No switch is on');
+			Assert.isTrue(hidden.contains('Duplicate_Review'), 'Switch rows are hidden');
 			Assert.isTrue(hidden.contains('Household_Name_Pattern'), 'Name pattern is hidden');
 			Assert.isTrue(hidden.contains('Formal_Greeting_Pattern'), 'Formal greeting is hidden');
 			Assert.isTrue(hidden.contains('Informal_Greeting_Pattern'), 'Informal greeting is hidden');
+			Assert.isFalse(hidden.contains('Households_Enabled'), 'The switch itself always shows');
 			Assert.isFalse(relationshipsRun, 'A feature that is off runs no automation');
 			Assert.isTrue(
 				FeatureSwitchService.catalogRowsOff().contains('corporatehub'),
@@ -76,35 +54,73 @@ private class FeatureSwitchServiceTest {
 	}
 
 	@IsTest
-	static void mariaTurnsRelationshipsOnForGood() {
+	static void mariaTurnsRelationshipsOnFromSettings() {
 		System.runAs(TestUsers.admin()) {
 			TestSettings.newInstall();
 			SettingStore.dmlAtLastSend = null;
 
 			Test.startTest();
-			FeatureSwitchService.turnOn(FeatureSwitchService.RELATIONSHIPS);
-			Integer dmlAfterFirst = Limits.getDmlStatements();
-			FeatureSwitchService.turnOn(FeatureSwitchService.RELATIONSHIPS);
+			SettingsService.saveValues(new Map<String, Object>{ 'Relationships_Enabled__c' => true });
+			Integer dmlAfterSave = Limits.getDmlStatements();
 			Test.stopTest();
 
-			// B1: the list is sent after the switch records, never before them (mixed DML).
-			Assert.areEqual(SettingStore.dmlAtLastSend, dmlAfterFirst, 'No record is written after the list is sent');
-			Assert.areEqual(
-				FeatureSwitchService.RELATIONSHIPS,
-				SettingsService.coreText('Features_Turned_On__c'),
-				'Only the feature turned on is listed, once'
-			);
+			// The store save is sent after the switch records, never before them (mixed DML).
+			Assert.areEqual(SettingStore.dmlAtLastSend, dmlAfterSave, 'No record is written after the save is sent');
+			Assert.isTrue(FeatureSwitchService.isOn(FeatureSwitchService.RELATIONSHIPS), 'Relationships is on');
 			Assert.isTrue(AutomationControl.isEnabled('Relationship_Reciprocal'), 'Its automation runs');
 			Assert.isFalse(
 				FeatureSwitchService.hiddenSettingRows().contains('Relationship_Auto_Reciprocal'),
 				'Its settings row shows'
 			);
-			Assert.isFalse(FeatureSwitchService.isOn(FeatureSwitchService.ADDRESSES), 'Other features stay off');
+			Assert.isFalse(FeatureSwitchService.isOn(FeatureSwitchService.ADDRESSES), 'Other switches stay off');
 		}
 	}
 
 	@IsTest
-	static void firstRunSetupTurnsOnTheTickedFeatures() {
+	static void turningAFeatureOffSwitchesItsAutomationsOff() {
+		System.runAs(TestUsers.admin()) {
+			TestSettings.newInstall();
+			FeatureSwitchService.turnOn(FeatureSwitchService.RELATIONSHIPS);
+
+			Test.startTest();
+			SettingsService.saveValues(new Map<String, Object>{ 'Relationships_Enabled__c' => false });
+			Test.stopTest();
+
+			AutomationControl.clearCache();
+			Assert.isFalse(FeatureSwitchService.isOn(FeatureSwitchService.RELATIONSHIPS), 'Relationships is off again');
+			Assert.isFalse(AutomationControl.isEnabled('Relationship_Reciprocal'), 'Its automation is switched off');
+			Assert.isTrue(
+				FeatureSwitchService.hiddenSettingRows().contains('Relationship_Auto_Reciprocal'),
+				'Its settings row is hidden again'
+			);
+		}
+	}
+
+	@IsTest
+	static void onlyARealChangeCounts() {
+		System.runAs(TestUsers.admin()) {
+			TestSettings.newInstall();
+
+			Test.startTest();
+			Map<String, Boolean> changes = FeatureSwitchService.changing(
+				new Map<String, Object>{
+					'Addresses_Enabled__c' => true,
+					'Relationships_Enabled__c' => false,
+					'Fiscal_Year_Start_Month__c' => '7'
+				}
+			);
+			Test.stopTest();
+
+			Assert.areEqual(
+				new Map<String, Boolean>{ FeatureSwitchService.ADDRESSES => true },
+				changes,
+				'Only the switch whose value changes, and no other setting'
+			);
+		}
+	}
+
+	@IsTest
+	static void firstRunSetupTurnsOnTheTickedSwitches() {
 		System.runAs(TestUsers.admin()) {
 			TestSettings.newInstall();
 
@@ -117,17 +133,13 @@ private class FeatureSwitchServiceTest {
 			Assert.areEqual(
 				new Set<String>{ 'datamanager', 'householdupkeep' },
 				FeatureSwitchService.featuresOn(),
-				'The two ticked features are on'
-			);
-			Assert.isTrue(
-				FeatureSwitchService.tabSetsOn().contains(TabAccessService.FIND_TAB),
-				'Data Manager brings its tabs'
+				'The two ticked switches are on'
 			);
 		}
 	}
 
 	@IsTest
-	static void refusesAKeyThatIsNotAFeature() {
+	static void refusesAKeyThatIsNotASwitch() {
 		System.runAs(TestUsers.admin()) {
 			Exception refused;
 
@@ -139,20 +151,23 @@ private class FeatureSwitchServiceTest {
 			}
 			Test.stopTest();
 
-			Assert.isNotNull(refused, 'Rollup Builder is a module, not a Core feature');
+			Assert.isNotNull(refused, 'Rollup Builder is a module, not a Core switch');
 			Assert.areEqual(
 				BarnHelp.text('Core', 'Core_Feature_UnknownKeyError'),
 				refused.getMessage(),
-				'The message names a feature, not a setting'
+				'The message names a switch, not a setting'
 			);
 		}
 	}
 
 	@IsTest
-	static void everyAutomationAndRowItNamesShips() {
+	static void everySettingAutomationAndRowItNamesShips() {
 		System.runAs(TestUsers.admin()) {
 			Test.startTest();
 			for (FeatureSwitchService.Item item : FeatureSwitchService.all()) {
+				Setting_Definition__mdt definition = Setting_Definition__mdt.getInstance(item.rowName());
+				Assert.isNotNull(definition, item.key + ' has a shipped switch row: ' + item.rowName());
+				Assert.areEqual('Checkbox', definition.Data_Type__c, item.key + ' switch is a checkbox');
 				for (String automation : item.automations) {
 					Assert.isNotNull(
 						Automation_Registry__mdt.getInstance(automation),

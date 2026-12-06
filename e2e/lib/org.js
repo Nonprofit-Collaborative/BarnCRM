@@ -94,7 +94,29 @@ function orgShape(alias) {
     `SELECT DeveloperName FROM AppDefinition WHERE NamespacePrefix = ${appNamespace}`,
     false
   ).map(namer(namespace).app);
-  return { namespace, allTabs, visibleTabs: visible, apps };
+  return {
+    namespace,
+    allTabs,
+    visibleTabs: visible,
+    apps,
+    switchesOn: switchesOn(alias, namespace)
+  };
+}
+
+/** The tool switches the tool tabs open with: a tab of a tool that is off shows an off panel. */
+const TOOL_SWITCHES = ['Data_Manager_Enabled', 'Duplicate_Manager_Enabled'];
+
+/** The tool switches saved on in BarnCRM Settings, by row name. An unsaved switch is off. */
+function switchesOn(alias, namespace) {
+  const names = namer(namespace);
+  const value = names.object('Value__c');
+  const soql =
+    `SELECT DeveloperName, ${value} FROM ${names.object('Setting_Value__mdt')} ` +
+    `WHERE DeveloperName IN ('${TOOL_SWITCHES.join("','")}')`;
+  const json = sfJson(['data', 'query', '-o', alias, '-q', soql], `data query on ${alias}`);
+  return (json.result.records || [])
+    .filter((record) => String(record[value] || '').includes('true'))
+    .map((record) => record.DeveloperName);
 }
 
 module.exports = { frontDoorUrl, orgNamespace, orgShape };

@@ -66,8 +66,8 @@ pages are in **BarnCRM Console** and **BarnCRM Admin Console** (see
 [The BarnCRM Apps](barncrm-app.md)). No module app has a Settings tab: Volunteers' settings are the **Volunteers** section of
 BarnCRM Settings, and the BarnCRM Fundraising app has no Settings tab. (Some module settings
 still show in BarnCRM Settings.) Core's own
-features are turned on in General instead (see
-[BarnCRM Settings, Features](barncrm-settings.md#features-general)).
+features are turned on and off with their own **Turn on** settings instead (see
+[BarnCRM Settings, Turn On Switches](barncrm-settings.md#turn-on-switches)).
 
 ## A Five-Minute Walkthrough
 

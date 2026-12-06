@@ -312,11 +312,7 @@ private class AccessExplorerControllerTest {
 			);
 			Assert.isTrue(admin.activePeople >= 1, 'Maria holds it.');
 			Assert.areEqual(AccessExplorerController.KIND_GROUP, overview.sets[0].kind, 'Roles come first.');
-			Assert.areEqual(
-				TabAccessScheduler.isScheduled(),
-				overview.tabAccessCheckScheduled,
-				'The Tab Access Check state.'
-			);
+			Assert.areEqual(NightlyJobs.isScheduled(), overview.accessCheckScheduled, 'The nightly run state.');
 		}
 	}
 

@@ -66,7 +66,7 @@ private class DataManagerControllerTest {
 			rows[1].Target_Object__c = 'Relationship__c';
 			insert rows;
 			DataManagerController.permissionOverride = true;
-			SettingsService.saveSystemValue('Features_Turned_On__c', FeatureSwitchService.ADDRESSES);
+			TestSettings.onlySwitchOn(FeatureSwitchService.ADDRESSES);
 
 			Test.startTest();
 			List<DataManagerController.Mapping> whileOff = DataManagerController.getMappings();

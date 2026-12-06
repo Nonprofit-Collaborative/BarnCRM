@@ -47,9 +47,9 @@ FAKE_SF = textwrap.dedent(
     elif args[:2] == ["data", "query"] and "AsyncApexJob" in args[args.index("--query") + 1]:
         jobs = []
         if os.environ.get("FAKE_SCHEDULED_JOB"):
-            jobs = [{"CronTriggerId": "08e000000000001AAA", "ApexClass": {"Name": "TabAccessScheduler"},
-                     "CronTrigger": {"CronJobDetail": {"Name": "BarnCRM Tab Access Check"},
-                                     "CronExpression": "0 0 * * * ?", "State": "WAITING"}}]
+            jobs = [{"CronTriggerId": "08e000000000001AAA", "ApexClass": {"Name": "NightlyJobs"},
+                     "CronTrigger": {"CronJobDetail": {"Name": "BarnCRM Nightly Jobs"},
+                                     "CronExpression": "0 0 0 * * ?", "State": "WAITING"}}]
         out({"records": jobs})
     elif args[:2] == ["org", "display"]:
         out({"id": os.environ["FAKE_ORG_ID"]})
@@ -254,8 +254,8 @@ class DeploySkipUnchanged(unittest.TestCase):
         after = [d for kind, d in events[core_apex + 1:] if kind == "apex"]
         self.assertIn("System.abortJob('08e000000000001AAA');", before[-1])
         self.assertIn(
-            "System.schedule('BarnCRM Tab Access Check', '0 0 * * * ?', "
-            "(Schedulable) Type.forName('TabAccessScheduler').newInstance());",
+            "System.schedule('BarnCRM Nightly Jobs', '0 0 0 * * ?', "
+            "(Schedulable) Type.forName('NightlyJobs').newInstance());",
             after[0],
         )
 
@@ -301,7 +301,7 @@ class DeploySkipUnchanged(unittest.TestCase):
             self.assertEqual(proc.returncode, 130 if sig == signal.SIGINT else 143, output[-2000:])
             applied = [d for kind, d in self.events() if kind == "apex"]
             self.assertIn("System.abortJob('08e000000000001AAA');", applied[0])
-            self.assertIn("System.schedule('BarnCRM Tab Access Check'", applied[-1], output[-2000:])
+            self.assertIn("System.schedule('BarnCRM Nightly Jobs'", applied[-1], output[-2000:])
             self.assertEqual(
                 sum("System.schedule(" in d for d in applied), 1, "restored exactly once"
             )

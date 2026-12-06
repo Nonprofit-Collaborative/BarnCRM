@@ -300,7 +300,7 @@
                         data-table="barncrm"
                         onclick={handleDownload}
                     ></lightning-button>
-                    <template lwc:if={overview.tabAccessCheckScheduled}>
+                    <template lwc:if={overview.accessCheckScheduled}>
                         <p class="slds-var-m-top_small" data-id="tab-check">
                             {labels.tabCheckScheduled}
                             <lightning-formatted-date-time

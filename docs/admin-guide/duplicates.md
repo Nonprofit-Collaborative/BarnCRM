@@ -45,10 +45,10 @@ than two households is not shown.
 ## How to Turn It On
 
 There is nothing to install, but on a new install the **Duplicate Manager** feature is off
-until you turn it on: choose **Turn On** in the **Duplicate Manager** row in **BarnCRM
-Settings**, **General** (or leave it ticked in first-run setup); see
-[BarnCRM Settings](barncrm-settings.md). While it is off the **Duplicate Manager** tab is
-hidden for everyone. Salesforce switches on its standard duplicate rules
+until you turn it on: tick **Turn on Duplicate Manager** in **BarnCRM Settings**, **Duplicate
+Manager**, and save (or leave it ticked in first-run setup); untick it to turn it off again.
+See [BarnCRM Settings](barncrm-settings.md#turn-on-switches). While it is off the **Duplicate
+Manager** page says so. Salesforce switches on its standard duplicate rules
 for people and accounts in every new org, and BarnCRM uses them. There is one permission
 step, because of a Salesforce licensing rule:
 
@@ -65,9 +65,8 @@ as they type, but nobody can review or merge suggestions: not on this panel, and
 **Potential Duplicates** card on a contact's page, which reads the same records and shows a
 Platform user nothing usable.
 
-**Who sees the tab.** BarnCRM gives the **Duplicate Manager** tab automatically, while the
-feature is on, to holders of **BarnCRM Admin**, **BarnCRM Duplicate Manager** and **BarnCRM
-Metadata Admin** (see [Access](access.md)).
+**Who sees the tab.** The **Duplicate Manager** tab comes with **BarnCRM Admin**, **BarnCRM
+Duplicate Manager** and **BarnCRM Metadata Admin** (see [Access](access.md)).
 
 1. Open the **BarnCRM Admin Console** app and choose the **Duplicate Manager** tab (someone without
    that app, such as a Duplicate Manager holder, finds the tab in the App Launcher). (In **BarnCRM

@@ -1,46 +1,27 @@
 /**
- * Gives and takes the BarnCRM Tab permission sets, so a tool feature's tabs (Data Manager,
- * Import, Find, Bulk Editor, Org Optimizer, Duplicate Manager) show only while the feature is
- * on (edition gates visibility).
+ * Gives and takes the two account tab permission sets the Account Tabs setting chooses
+ * between, and gives a module's own permission sets to the holders of BarnCRM's roles.
  *
- * Each feature tab has a packaged permission set that shows that tab and nothing else. Its
- * audience is everyone who holds one of the permission sets the tab used to ride on, directly
- * or through a permission set group such as a BarnCRM role (`AUDIENCE`). Once the feature is
- * on the audience holds the tab set; while it is off nobody does. An upgraded org has every
- * feature on, so it keeps every tab it had: the install queues the first sync.
+ * The Account Tabs setting picks the Organizations tab set, the standard Accounts tab set, or
+ * both. Each shows that tab and nothing else, and its audience is everyone who holds a BarnCRM
+ * role, directly or through a permission set group (`AUDIENCE`). While a set is chosen its
+ * audience holds it; while it is not, nobody does. Every other Core tab and app comes with the
+ * role or permission set that opens it.
  *
  * The sync is a setup object write, which the platform will not mix with the setting write that
- * turned a feature on, so it always runs in a queued job (`requestSync`). It writes in system
- * mode: it is the package keeping its own permission sets in step with a feature an
- * administrator turned on, not a person assigning access, and it never touches a set outside
- * `AUDIENCE`'s keys. A large org is done a slice at a time, the job queuing itself again until
- * nothing is left, and an hourly run (`TabAccessScheduler`) catches people given a role outside
- * BarnCRM's Access page.
+ * chose the tabs, so it always runs in a queued job (`requestSync`). It writes in system mode:
+ * it is the package keeping its own permission sets in step with a setting an administrator
+ * saved, not a person assigning access, and it never touches a set outside `AUDIENCE`'s keys. A
+ * large org is done a slice at a time, the job queuing itself again until nothing is left. It
+ * runs when Account Tabs is saved, when a role is given or taken on BarnCRM's Access page, at
+ * install, and as a step of the nightly run (`step`), which catches people given a role in Setup.
  *
  * A module that keeps its own permission sets with BarnCRM's roles uses the same audience
- * logic through `giveToHolders`, naming its sets and Core's (D2), or through `giveToGroupHolders`, naming the roles
- * themselves; Core names no module set.
- *
- * The Households tab follows the same way: `BarnCRM_Households` shows that tab and nothing
- * else (no record type), is carried by the Household Upkeep feature, and goes to
- * every BarnCRM role while the feature is on.
- *
- * The Account Tabs setting picks the Organizations tab set (with Households), the
- * standard Accounts tab set, or both, each going to every BarnCRM role while chosen.
- *
- * The two Core role apps follow the same way: each has a
- * BarnCRM App set that shows that app and nothing else, and its audience is every BarnCRM role
- * (BarnCRM Admin Console: BarnCRM Admin only). The sets are always on.
+ * logic through `giveToHolders`, naming its sets and Core's, or through `giveToGroupHolders`,
+ * naming the roles themselves; Core names no module set. The nightly step asks every module's
+ * sync too (`ModuleAccessSyncs.requestAll`).
  */
 public with sharing class TabAccessService {
-	public static final String DATA_MANAGER_TAB = 'BarnCRM_Tab_Data_Manager';
-	public static final String IMPORT_TAB = 'BarnCRM_Tab_Import';
-	public static final String FIND_TAB = 'BarnCRM_Tab_Find';
-	public static final String BULK_UPDATE_TAB = 'BarnCRM_Tab_Bulk_Update';
-	public static final String DUPLICATE_MATCHING_TAB = 'BarnCRM_Tab_Duplicate_Matching';
-
-	/** Shows the Households tab only, no record type; carried by Household Upkeep. */
-	public static final String HOUSEHOLDS_SET = 'BarnCRM_Households';
 	/** The Organizations tab and the standard Accounts tab, chosen by Account Tabs. */
 	public static final String ORGANIZATIONS_TAB = 'BarnCRM_Organizations_Tab';
 	public static final String ACCOUNTS_TAB = 'BarnCRM_Accounts_Tab';
@@ -49,45 +30,43 @@ public with sharing class TabAccessService {
 	public static final String ACCOUNT_TABS_ACCOUNTS = 'Accounts';
 	public static final String ACCOUNT_TABS_BOTH = 'Both';
 
-	public static final String CONSOLE_APP = 'BarnCRM_App_Console';
-	public static final String ADMIN_CONSOLE_APP = 'BarnCRM_App_Admin_Console';
-
 	private static final String ADMIN = 'BarnCRM_Admin';
 	private static final String STAFF = 'BarnCRM_Staff';
 	private static final String READ_ONLY = 'BarnCRM_Read_Only';
-	private static final String FIND_AND_EXPORT = 'BarnCRM_Find_And_Export';
-	private static final String BULK_UPDATE = 'BarnCRM_Bulk_Update';
-	private static final String BULK_DELETE = 'BarnCRM_Bulk_Delete';
-	private static final String DUPLICATE_REVIEW = 'BarnCRM_Duplicate_Review';
-	private static final String METADATA_ADMIN = 'BarnCRM_Metadata_Admin';
 
-	/**
-	 * Each tab set, and the permission sets whose holders see that tab while it is on.
-	 * Duplicate Manager holders see Duplicate Manager, where the review list is,
-	 * and so do Metadata Admin holders, who change its matching logic. Bulk Editor and Bulk
-	 * Delete include Find and Export's grants (D5), so their holders see its tabs.
-	 */
+	/** Each account tab set, and the role building blocks whose holders see it while it is chosen. */
 	@TestVisible
 	private static final Map<String, List<String>> AUDIENCE = new Map<String, List<String>>{
-		DATA_MANAGER_TAB => new List<String>{ ADMIN, FIND_AND_EXPORT, BULK_UPDATE, BULK_DELETE },
-		IMPORT_TAB => new List<String>{ ADMIN },
-		FIND_TAB => new List<String>{ ADMIN, FIND_AND_EXPORT, BULK_UPDATE, BULK_DELETE },
-		BULK_UPDATE_TAB => new List<String>{ ADMIN, BULK_UPDATE, BULK_DELETE },
-		DUPLICATE_MATCHING_TAB => new List<String>{ ADMIN, DUPLICATE_REVIEW, METADATA_ADMIN },
-		HOUSEHOLDS_SET => new List<String>{ ADMIN, STAFF, READ_ONLY },
 		ORGANIZATIONS_TAB => new List<String>{ ADMIN, STAFF, READ_ONLY },
-		ACCOUNTS_TAB => new List<String>{ ADMIN, STAFF, READ_ONLY },
-		CONSOLE_APP => new List<String>{ ADMIN, STAFF, READ_ONLY },
-		ADMIN_CONSOLE_APP => new List<String>{ ADMIN }
+		ACCOUNTS_TAB => new List<String>{ ADMIN, STAFF, READ_ONLY }
 	};
 
-	/** The app sets are always on: each goes to its audience whatever the features say. */
-	private static final Set<String> APP_SETS = new Set<String>{ CONSOLE_APP, ADMIN_CONSOLE_APP };
+	/** The nightly step's key: the row its last result is kept on. */
+	public static final String STEP_KEY = 'BarnCRM Role Access Check';
+
+	/**
+	 * The nightly step that gives the account tab sets and every module's own sets to people
+	 * given a BarnCRM role since the last run, in Setup as well as on the Access page.
+	 * Salesforce has no trigger on permission set assignments, so a schedule is the only way.
+	 * Safe to start by hand at any time.
+	 */
+	public static NightlyStep step() {
+		return new NightlyStep(STEP_KEY, System.Label.Core_HealthCheck_JobTabAccess, 0, 15, new NightlyCheck())
+			.runnableNow();
+	}
+
+	/** The nightly step's work: the account tab sync and every module's access sync, queued. */
+	public with sharing class NightlyCheck implements Schedulable {
+		public void execute(SchedulableContext context) {
+			requestSync();
+			ModuleAccessSyncs.requestAll();
+		}
+	}
 
 	/**
 	 * The account tab sets the Account Tabs setting turns on: Organizations for
 	 * Organizations and Households, the standard Accounts tab for Accounts, both for Both. A
-	 * blank or unknown value reads as Organizations and Households, today's tabs.
+	 * blank or unknown value reads as Organizations and Households.
 	 */
 	public static Set<String> accountTabSetsOn() {
 		String choice = SettingsService.coreText('Account_Tabs__c');
@@ -119,7 +98,7 @@ public with sharing class TabAccessService {
 
 	/**
 	 * Queues one sync for this transaction; asking again changes nothing. Never throws: a
-	 * switch that saved must not fail over its tabs, and the nightly run puts them right.
+	 * setting or role that saved must not fail over its tabs, and the nightly run puts them right.
 	 */
 	public static void requestSync() {
 		if (requested) {
@@ -160,19 +139,13 @@ public with sharing class TabAccessService {
 	}
 
 	/**
-	 * Gives each tab set to its audience while its feature is on, and takes it from everyone
-	 * while the feature is off, up to `budget` assignments. Returns true when more is left.
+	 * Gives each account tab set to its audience while Account Tabs chooses it, and takes it from
+	 * everyone while it does not, up to `budget` assignments. Returns true when more is left.
 	 */
 	public static Boolean syncOnce(Integer budget) {
 		Map<String, Id> setIds = packagedSetIds();
 		Map<Id, Set<Id>> groupIdsBySet = groupsContaining(setIds.values());
-		Set<String> turnedOn = FeatureSwitchService.tabSetsOn();
-		turnedOn.addAll(APP_SETS);
-		turnedOn.addAll(accountTabSetsOn());
-		// Accounts Tab (Standard) hides the Households tab too, whatever its feature says.
-		if (!turnedOn.contains(ORGANIZATIONS_TAB)) {
-			turnedOn.remove(HOUSEHOLDS_SET);
-		}
+		Set<String> turnedOn = accountTabSetsOn();
 		List<PermissionSetAssignment> toInsert = new List<PermissionSetAssignment>();
 		List<PermissionSetAssignment> toDelete = new List<PermissionSetAssignment>();
 		Boolean more = false;
@@ -215,8 +188,7 @@ public with sharing class TabAccessService {
 	 * directly or through a permission set group such as a BarnCRM role, up to `budget`
 	 * assignments. Never takes it away: a module's set may also be given by hand, to the person
 	 * who installed the module or to an integration user. For a module keeping its own sets with
-	 * BarnCRM's roles (D2); it names its set and the
-	 * audience, and Core names no module set. Written in system mode, as the tab sync is, and a
+	 * BarnCRM's roles; it names its set and the audience, and Core names no module set. Written in system mode, as the tab sync is, and a
 	 * refused assignment is logged as a Warning under `context`. Returns true when more is left,
 	 * and false when every assignment of this slice was refused, so the caller does not queue
 	 * itself again only to be refused again (the nightly run tries again). Does nothing when the

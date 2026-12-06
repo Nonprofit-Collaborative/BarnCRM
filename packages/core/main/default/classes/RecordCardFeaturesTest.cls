@@ -12,7 +12,7 @@ private class RecordCardFeaturesTest {
 	@IsTest
 	static void eachKeyMatchesItsCardsOwnSwitch() {
 		System.runAs(TestUsers.admin()) {
-			SettingsService.saveSystemValue('Features_Turned_On__c', FeatureSwitchService.RELATIONSHIPS);
+			TestSettings.onlySwitchOn(FeatureSwitchService.RELATIONSHIPS);
 			Map<String, Boolean> states = RecordCardFeatures.states();
 
 			Assert.areEqual(4, states.size(), 'One key per card');
@@ -36,7 +36,7 @@ private class RecordCardFeaturesTest {
 	static void staffReadTheSameSwitches() {
 		User staff;
 		System.runAs(TestUsers.admin()) {
-			SettingsService.saveSystemValue('Features_Turned_On__c', FeatureSwitchService.AFFILIATIONS);
+			TestSettings.onlySwitchOn(FeatureSwitchService.AFFILIATIONS);
 			staff = TestDataFactory.createUser('Staff', new List<String>{ 'BarnCRM_Staff' });
 		}
 		Map<String, Boolean> states;

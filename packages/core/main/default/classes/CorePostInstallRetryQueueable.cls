@@ -96,8 +96,8 @@ public with sharing class CorePostInstallRetryQueueable implements Queueable {
 	private void assignPermissionSet() {
 		try {
 			AccessService.assignPermissionSetDuringInstall(installerId, AccessService.ADMIN_PERMISSION_SET);
-			// The switchable tabs come from the BarnCRM Tab sets: one pass here
-			// gives the installer theirs at once; the install's own queued sync does the rest.
+			// The Organizations tab comes from its account tab set: one pass here gives the
+			// installer theirs at once; the install's own queued sync does the rest.
 			TabAccessService.syncNow();
 		} catch (Exception e) {
 			ErrorLogger.log(e, CONTEXT);

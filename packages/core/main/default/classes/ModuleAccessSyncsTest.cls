@@ -1,5 +1,5 @@
 /**
- * Core's access sync for every module, read from the catalog: the hourly
+ * Core's access sync for every module, read from the catalog: the nightly
  * check asks every module with sets, Turn on only that module, a pass runs the module's own
  * step, a failing step never stops it, nothing runs while the module is off, and the install
  * gives the installer the admin sets. No module is needed: the catalog is supplied in memory.
@@ -45,12 +45,12 @@ private class ModuleAccessSyncsTest {
 	}
 
 	@IsTest
-	static void theHourlyCheckAsksEveryModuleWithSets() {
+	static void theNightlyCheckAsksEveryModuleWithSets() {
 		System.runAs(TestUsers.admin()) {
 			catalogOf();
 
 			Test.startTest();
-			new TabAccessScheduler().execute(null);
+			new TabAccessService.NightlyCheck().execute(null);
 			Test.stopTest();
 
 			Assert.areEqual(

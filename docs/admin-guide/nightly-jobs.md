@@ -9,12 +9,13 @@ each job in turn, one at a time, at its usual time or as soon as the job before 
 finished, whichever is later. A job never starts while the one before it is still working, so
 the jobs never compete with each other for the platform's limits.
 
-There is one schedule for every job, plus the hourly tab access check Org Checkup keeps.
+There is one schedule for every job.
 
 The jobs in the run, by time of night:
 
 | Time | Job | Package | Switched on and off |
 |---|---|---|---|
+| 0:15 | Role Access Check: gives the account tab permission set and each module's matching sets to people given a BarnCRM role in Setup | Core | Always on |
 | 0:30 | Seasonal Address Swap | Core | **Turn on seasonal addresses**, Addresses section |
 | 1:20 | Record Cleanup | Core | Always on; how long each kind of history is kept is set as below (the staged rows of finished imports follow **Delete import rows**, General, Limits and Retention) |
 | 1:45 | Empty Household Tidy-Up | Core | **Delete empty households**, People and Households section |

@@ -35,18 +35,20 @@ Files count against your org's file storage. Reports and dashboards are standard
 
 ## Turn It On
 
-Governance Hub comes with BarnCRM Core. Turn it on in BarnCRM Settings, **General**, under
-**Features** (or tick it in first-run setup). Like every feature, it cannot be turned off again.
-Turning it on does three things:
+Governance Hub comes with BarnCRM Core. Tick **Turn on Governance Hub** in BarnCRM Settings,
+**Governance Hub**, and save (or tick it in first-run setup). Turning it on does three things:
 
 1. Gives you, and every holder of the BarnCRM Admin role, the Governance Hub Admin permission set.
 2. Gives its Staff set to Team Member and Fundraising Staff holders, and its Read Only set to
-   Read Only holders (see Access below). The hourly access check keeps giving them to people
-   who get a role later.
+   Read Only holders (see Access below). The nightly run's access check keeps giving them to
+   people who get a role later.
 3. Loads the shipped templates that your org does not have yet (see Templates). Each BarnCRM
    upgrade adds any new template.
 
-While it is off, its tabs, settings, reminders and automations stay hidden and do nothing.
+While it is off, its settings, reminders and automations stay hidden and do nothing. Untick
+it to turn it off again: its automations stop and its settings are hidden, and its records,
+templates and permission sets stay, so ticking it again picks up where you left off. People
+who were given its permission sets keep them, and with them its tabs.
 
 Governance Hub's pages are in **BarnCRM Members and Partners**, a Core app shown to everyone
 with a Governance Hub permission set: **Governance Hub Home**, **Library Documents**,

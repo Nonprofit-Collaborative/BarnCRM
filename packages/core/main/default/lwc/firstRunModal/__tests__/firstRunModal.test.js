@@ -133,7 +133,7 @@ describe('c-first-run-modal', () => {
     expect(listed[0].textContent).toContain('Data Manager');
     expect(listed[0].textContent).toContain('Bulk tools.');
     expect(byId(element, 'stays-on').message).toBe('c.Core_FirstRun_StaysOnWarning');
-    expect(byId(element, 'stays-on').variant).toBe('warning');
+    expect(byId(element, 'stays-on').variant).toBe('info');
 
     choose(element, 'mode', 'choose');
     await settle();

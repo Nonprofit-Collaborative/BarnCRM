@@ -248,10 +248,9 @@ class CoreAppOrder(unittest.TestCase):
 
 
 # Every shipped permission set that shows an app. Each must show at least one shipped app, so
-# nobody who has an app loses it. Holders of the standard and admin standard sets get the
-# Console sets from the same roles (TabAccessService).
+# nobody who has an app loses it. Core's apps come with its three role sets.
 SETS_THAT_SHOWED_AN_APP = (
-    "BarnCRM_App_Admin_Console BarnCRM_App_Console Connector_Admin Connector_Viewer "
+    "BarnCRM_Admin BarnCRM_Read_Only BarnCRM_Staff Connector_Admin Connector_Viewer "
     "Corporate_Hub_Admin Corporate_Hub_Read_Only Corporate_Hub_Staff Events_Admin Events_Read_Only "
     "Events_Staff Forms_Admin Forms_Read_Only Forms_Staff Funders_Admin Funders_Read_Only "
     "Funders_Staff Giving_Admin Giving_Read_Only Giving_Staff Memberships_Admin "

@@ -176,21 +176,22 @@ private class HouseholdCatchUpBatchTest {
 			insert maria;
 			Test.stopTest();
 
-			Assert.isNull(accountOf(maria.Id), 'Household upkeep is off until first-run setup');
+			Assert.isNull(accountOf(maria.Id), 'Household upkeep is off until an administrator turns it on');
 		}
 	}
 
 	@IsTest
-	static void anUpgradedOrgStillGivesANewContactAHousehold() {
+	static void withHouseholdsOnANewContactGetsAHousehold() {
 		System.runAs(TestUsers.admin()) {
 			HouseholdTestDataFactory.settings(HouseholdTestDataFactory.MODE_CONTACT);
+			TestSettings.onlySwitchOn(FeatureSwitchService.HOUSEHOLD_UPKEEP);
 			Contact maria = HouseholdTestDataFactory.newContact('Ms.', 'Maria', 'Garcia');
 
 			Test.startTest();
 			insert maria;
 			Test.stopTest();
 
-			Assert.isNotNull(accountOf(maria.Id), 'An empty features list means every one is on');
+			Assert.isNotNull(accountOf(maria.Id), 'The Turn on households switch gives her a household');
 		}
 	}
 

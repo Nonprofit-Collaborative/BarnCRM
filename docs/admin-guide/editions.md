@@ -22,8 +22,8 @@ them, and the Modules section then offers **Finish Setup** as a recovery step (s
 [Module Manager](module-manager.md#when-a-modules-setup-never-ran)). Which editions
 offer each module ships with BarnCRM as data (BarnCRM Module records), so a module offered to
 both editions, such as BarnCRM Rollup Builder, simply appears in both. The Modules section
-links each installed module that has an app of its own to that app. The Core features
-(see [BarnCRM Settings, Features](barncrm-settings.md#features-general)) are the same in both
+links each installed module that has an app of its own to that app. The Core switches
+(see [BarnCRM Settings, Turn On Switches](barncrm-settings.md#turn-on-switches)) are the same in both
 editions.
 
 You choose the edition once, in the first-run setup window that the BarnCRM home page and

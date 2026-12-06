@@ -1,5 +1,5 @@
 /**
- * Maria finishes first-run setup: the edition and the features she ticked, in one step. David,
+ * Maria finishes first-run setup: the edition and the switches she ticked, in one step. David,
  * without Manage BarnCRM Settings, sees the window but cannot finish it.
  */
 @IsTest(testFor='ApexClass:FirstRunController')
@@ -52,11 +52,10 @@ private class FirstRunControllerTest {
 	}
 
 	@IsTest
-	static void finishingWithEveryFeatureAlreadyOnStillGivesTheToolTabs() {
+	static void finishingWithEverySwitchAlreadyOnStillQueuesTheAccountTabSync() {
 		System.runAs(TestUsers.admin()) {
-			// No feature list saved: a test reads every feature on (FeatureSwitchService's seam).
+			// No switch saved: a test reads every switch on (FeatureSwitchService's seam).
 			TestSettings.neverSetUp();
-			FirstRunController.startTabCheckInTests = true;
 
 			Test.startTest();
 			FirstRunController.finish(
@@ -66,8 +65,7 @@ private class FirstRunControllerTest {
 			Integer queued = Limits.getQueueableJobs();
 			Test.stopTest();
 
-			Assert.isTrue(queued > 0, 'The tab access sync is queued though nothing was newly on');
-			Assert.isTrue(TabAccessScheduler.isScheduled(), 'And the hourly check is running');
+			Assert.isTrue(queued > 0, 'The account tab sync is queued though nothing was newly on');
 		}
 	}
 
@@ -75,7 +73,7 @@ private class FirstRunControllerTest {
 	static void finishingSchedulesTheNightlyRunOnceAndKeepsAnExistingSchedule() {
 		System.runAs(TestUsers.admin()) {
 			TestSettings.neverSetUp();
-			FirstRunController.startTabCheckInTests = true;
+			FirstRunController.startNightlyInTests = true;
 			TestDataFactory.clearScheduledJobs(new List<String>{ NightlyJobs.jobName() });
 			ScheduledJobSelector.forget();
 
@@ -170,26 +168,7 @@ private class FirstRunControllerTest {
 	}
 
 	@IsTest
-	static void anEditionSavedInSetupStillAsksForFeaturesAndIsPreselected() {
-		System.runAs(TestUsers.admin()) {
-			TestSettings.newInstall();
-			SettingsService.saveSystemValue('Suite__c', ModuleDetectionService.SUITE_NONPROFIT);
-
-			Test.startTest();
-			FirstRunController.FirstRunState state = FirstRunController.getState();
-			Test.stopTest();
-
-			Assert.isTrue(state.needsSetup, 'The features are still to be chosen');
-			Assert.areEqual(
-				ModuleDetectionService.SUITE_NONPROFIT,
-				state.recommendedSuite,
-				'The saved edition is pre-selected'
-			);
-		}
-	}
-
-	@IsTest
-	static void finishingWithEveryFeatureUntickedDoesNotLoop() {
+	static void finishingWithEverySwitchUntickedDoesNotLoop() {
 		System.runAs(TestUsers.admin()) {
 			TestSettings.newInstall();
 
@@ -201,17 +180,11 @@ private class FirstRunControllerTest {
 			Test.stopTest();
 
 			Assert.isFalse(state.needsSetup, 'The window does not come back');
-			Assert.areEqual(
-				FeatureSwitchService.NONE_CHOSEN,
-				SettingsService.coreText('Features_Turned_On__c'),
-				'Setup is marked done with nothing on'
-			);
-			Assert.isTrue(FeatureSwitchService.featuresOn().isEmpty(), 'No feature is on');
+			Assert.isTrue(FeatureSwitchService.featuresOn().isEmpty(), 'No switch is on');
 			FeatureSwitchService.turnOn(FeatureSwitchService.RELATIONSHIPS);
-			Assert.areEqual(
-				FeatureSwitchService.RELATIONSHIPS,
-				SettingsService.coreText('Features_Turned_On__c'),
-				'A feature turned on later replaces the marker'
+			Assert.isTrue(
+				FeatureSwitchService.isOn(FeatureSwitchService.RELATIONSHIPS),
+				'A switch can still be turned on later'
 			);
 		}
 	}
@@ -226,7 +199,7 @@ private class FirstRunControllerTest {
 			FirstRunController.FirstRunState state = FirstRunController.getState();
 			Test.stopTest();
 
-			Assert.isFalse(state.needsSetup, 'Every feature is on and the edition is saved');
+			Assert.isFalse(state.needsSetup, 'The edition is saved');
 		}
 	}
 
@@ -278,7 +251,7 @@ private class FirstRunControllerTest {
 		System.runAs(TestUsers.admin()) {
 			// The org already finished first-run setup and saved its settings.
 			SettingsService.saveSystemValue('Suite__c', ModuleDetectionService.SUITE_STANDARD);
-			SettingsService.saveSystemValue('Features_Turned_On__c', FeatureSwitchService.DATA_MANAGER);
+			SettingsService.saveSystemValue('Data_Manager_Enabled__c', true);
 			SettingsService.saveBookkeeping(new Map<String, Object>{ 'Setup_Steps_Completed__c' => 'one' });
 			TestSettings.newInstall();
 

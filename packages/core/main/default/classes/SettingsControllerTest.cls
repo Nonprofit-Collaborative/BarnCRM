@@ -782,13 +782,13 @@ private class SettingsControllerTest {
 	@IsTest
 	static void recentChangesHideRowsWhoseShownValuesMatch() {
 		System.runAs(TestUsers.admin()) {
-			String featuresName = SettingsService.CORE_SETTINGS_OBJECT + '.Features_Turned_On__c';
+			String sameName = 'Org Checkup: A fix that changed nothing shown';
 			insert new List<Setting_Change__c>{
-				// "None" and "NoneChosen" both show as "No features": not a visible change.
+				// Both sides read the same: not a visible change.
 				new Setting_Change__c(
-					Setting_Name__c = featuresName,
-					Old_Value__c = FeatureSwitchService.NONE_CHOSEN,
-					New_Value__c = FeatureSwitchService.NONE_ON,
+					Setting_Name__c = sameName,
+					Old_Value__c = 'Same',
+					New_Value__c = 'Same',
 					Changed_By__c = UserInfo.getUserId(),
 					Changed_At__c = System.now()
 				),
@@ -808,7 +808,7 @@ private class SettingsControllerTest {
 
 			Assert.areEqual(1, changes.size(), 'Only the row that reads differently is listed');
 			Assert.areNotEqual(
-				System.Label.Core_Settings_FeaturesTurnedOn,
+				sameName,
 				changes[0].settingName,
 				'The row with matching shown values is the one hidden'
 			);
@@ -935,41 +935,6 @@ private class SettingsControllerTest {
 			);
 			Assert.areEqual('On its own', changes[1].oldValue, 'A choice reads as its label');
 			Assert.areEqual('Retired', changes[1].newValue, 'A value no choice names reads as stored');
-		}
-	}
-
-	@IsTest
-	static void theFeaturesRowReadsAsFeatureNamesNotStoredKeys() {
-		System.runAs(TestUsers.admin()) {
-			stubDefinitions();
-			Datetime now = System.now();
-			String stored = SettingsService.CORE_SETTINGS_OBJECT + '.Features_Turned_On__c';
-			insert new List<Setting_Change__c>{
-				new Setting_Change__c(
-					Setting_Name__c = stored,
-					Old_Value__c = FeatureSwitchService.NONE_ON,
-					New_Value__c = 'DataManager,HouseholdUpkeep',
-					Changed_By__c = UserInfo.getUserId(),
-					Changed_At__c = now
-				)
-			};
-
-			Test.startTest();
-			List<SettingsController.ChangeModel> changes = SettingsController.getRecentChanges(5);
-			Test.stopTest();
-
-			Assert.areEqual(1, changes.size(), 'The change is listed');
-			Assert.areEqual(
-				System.Label.Core_Settings_FeaturesTurnedOn,
-				changes[0].settingName,
-				'The row reads as a label, not the stored name'
-			);
-			Assert.areEqual(System.Label.Core_Settings_NoFeaturesOn, changes[0].oldValue, 'None reads as No features');
-			Assert.areEqual(
-				System.Label.Core_DataManager_Title + ', ' + System.Label.Core_SettingsGroup_Households,
-				changes[0].newValue,
-				'Each key reads as its feature name'
-			);
 		}
 	}
 

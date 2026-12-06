@@ -143,7 +143,7 @@ Test contacts for the delete scripts: create three contacts with first names `De
 
 ## T-BULK-09: Permissions and Tabs
 
-**Purpose:** confirm the **BarnCRM Bulk Editor** and **BarnCRM Bulk Delete** permission sets, and that the BarnCRM Tab sets follow them.
+**Purpose:** confirm the **BarnCRM Bulk Editor** and **BarnCRM Bulk Delete** permission sets, and that the tool tabs come with them.
 **Prerequisites:** admin; staff and read-only with no extra permissions.
 
 | Step | Action | Expected result |
@@ -155,9 +155,9 @@ Test contacts for the delete scripts: create three contacts with first names `De
 | 5 | As staff, open the **Bulk Editor** tab. | The five Bulk Editor steps, then **Data Jobs** with "Start a change with Bulk Editor above, or from a saved query in Record Finder (Change Records, Bulk Editor). Recent Bulk Editor runs and their undo are listed here." and **Open Record Finder**. Only staff's own jobs are listed; **Show everyone's jobs** is not offered. |
 | 6 | As admin, open the **Bulk Editor** tab. | **Show everyone's jobs** is offered; ticking it lists other people's jobs too. |
 | 7 | As admin, give staff **BarnCRM Bulk Delete**. Log in as staff and run a Record Finder query. | **Bulk Delete** is offered. On **Access**, the Bulk Delete give step showed the warning "This permission lets the person remove data. Give it only to someone you trust to do that." |
-| 8 | As admin, in Setup, open staff's user and check **Permission Set Assignments**. | **BarnCRM Auto: Bulk Editor Tab**, **BarnCRM Auto: Record Finder Tab** and **BarnCRM Auto: Data Manager Tab** are assigned (given by BarnCRM, not by hand). |
+| 8 | As admin, in Setup, open the **BarnCRM Bulk Editor** permission set's tab settings. | **Bulk Editor**, **Record Finder** and **Data Manager** are **Visible**: the tabs come with the permission set. |
 | 9 | As admin, remove **BarnCRM Bulk Editor**, **BarnCRM Bulk Delete** and **BarnCRM Record Finder and Export** from staff on **Access**. Log in as staff. | The **Record Finder**, **Bulk Editor** and **Data Manager** tabs are gone. |
-| 10 | As admin, give staff **BarnCRM Bulk Editor** only (no Record Finder and Export). Wait a minute. Log in as staff, open **Record Finder** and run a query. | The **Record Finder** tab is there, the query runs and **Bulk Editor** is offered in **Change Records**: Bulk Editor includes Record Finder and Export. |
+| 10 | As admin, give staff **BarnCRM Bulk Editor** only (no Record Finder and Export). Log in as staff, open **Record Finder** and run a query. | The **Record Finder** tab is there, the query runs and **Bulk Editor** is offered in **Change Records**: Bulk Editor includes Record Finder and Export. |
 | 11 | As admin, remove **BarnCRM Bulk Editor** from staff. | Staff is back to no extra permissions. |
 
 **Cleanup:** none (step 11 resets staff).

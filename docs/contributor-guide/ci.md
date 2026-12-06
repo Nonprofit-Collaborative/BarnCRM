@@ -1088,8 +1088,8 @@ open the Coverage Report for API 67.0 and tick each row; a type the report does 
 
 | Type (shipped in) | Expected in 2GP managed | Notes to confirm |
 |---|---|---|
-| `Group` `Programs_Participants` (programs) | No (a version create refuses it: "These entities are not supported: [Group]") | Not shipped: `ProgramsSharing.applyPreset` creates the group from the install's job and the hourly access check; tests make their own (`ProgramsTestGroup`) |
-| `Group` `Payments_Viewers` (payments) | No (as above) | Not shipped: `PaymentsSharing.repair` creates the group from the access sync at install and in the hourly access check; tests make their own (`PaymentsSharingTest`) |
+| `Group` `Programs_Participants` (programs) | No (a version create refuses it: "These entities are not supported: [Group]") | Not shipped: `ProgramsSharing.applyPreset` creates the group from the install's job and the nightly Role Access Check; tests make their own (`ProgramsTestGroup`) |
+| `Group` `Payments_Viewers` (payments) | No (as above) | Not shipped: `PaymentsSharing.repair` creates the group from the access sync at install and in the nightly Role Access Check; tests make their own (`PaymentsSharingTest`) |
 | `PlatformEventSubscriberConfig` (core) | Yes | It names no running user (only the batch size), which is what lets it install |
 | `Prompt` in-app guidance, 3 (core) | Yes | In-App Guidance prompts, not Prompt Builder templates; none of the GenAI types ship |
 | `ExternalCredential` `Barn_Org_Connection` (core) | Yes | Principals and their credentials are set per org after install; check the principal-access permission set entries survive packaging |
@@ -1325,8 +1325,8 @@ applications, tabs, quick actions, Lightning components), then the modules, Roll
 org for the component level report, by job id, in human form and then as JSON. Once Core's last
 stage is in, the script runs `CorePostInstall.runAsSourceDeploy()` as anonymous Apex: the steps
 Core's install handler runs, which a deployment never triggers (first-run setup on a fresh org,
-the Automation switches, the import templates, the recommended coexistence mode, the hourly tab
-access check, and the BarnCRM Admin permission set for the person deploying). It is safe on an
+the Automation switches, the import templates, the recommended coexistence mode, the account tab
+sync, and the BarnCRM Admin permission set for the person deploying). It is safe on an
 org that already has BarnCRM: an org with saved BarnCRM Settings or a household is treated as an
 upgrade, so no setting, feature or edition an administrator chose changes, and a second run
 changes nothing. `run-org-tests.sh` sets `SOURCE_POST_INSTALL=0` to skip it, because the Apex
@@ -1335,8 +1335,8 @@ stage the script runs
 `RollupService.ensureDefaults()` as anonymous Apex, because a source deployment runs no
 post-install script and would otherwise leave the org without the rollup definitions a real
 install creates. It then runs `TabAccessService.requestSync()` the same way, so the
-tool tabs, which live only in the `BarnCRM_Tab_*` permission sets, reach users without waiting
-for the nightly sync. Unless `--core-only` is given (and `SOURCE_POST_INSTALL` is not 0, which the test gate sets, because the Apex tests assume an org with no funds) it also runs each deployed module's `runSetup` (`RollupsPostInstall`, `GivingPostInstall`, `VolunteersPostInstall`, `MirrorPostInstall`), exactly the steps its install runs (Giving's among them create the starting General Fund when the org has no fund and no default fund set), each recording the module in the setup marker `Modules_Setup_Run__c` so Org Checkup offers no Finish Setup there. Unless `--core-only` is given it then queues `ModuleAccessSyncs.requestAll()`,
+account tab the **Account tabs** setting chooses reaches role holders without waiting for the
+nightly Role Access Check. Unless `--core-only` is given (and `SOURCE_POST_INSTALL` is not 0, which the test gate sets, because the Apex tests assume an org with no funds) it also runs each deployed module's `runSetup` (`RollupsPostInstall`, `GivingPostInstall`, `VolunteersPostInstall`, `MirrorPostInstall`), exactly the steps its install runs (Giving's among them create the starting General Fund when the org has no fund and no default fund set), each recording the module in the setup marker `Modules_Setup_Run__c` so Org Checkup offers no Finish Setup there. Unless `--core-only` is given it then queues `ModuleAccessSyncs.requestAll()`,
 which gives every module's permission sets to the BarnCRM roles its catalog row names. Before the first stage the script fails if a folder under
 `packages/core/main/default` is named by no stage, so a folder cannot be left out silently
 (a stage list that omitted `flows` once left Core's flows undeployed).

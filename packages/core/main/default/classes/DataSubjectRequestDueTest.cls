@@ -1,7 +1,7 @@
 /**
  * A data subject request's due date follows its received date: one month on, unless a person
  * set it. The before-save flow Data_Subject_Request_Due does the work and follows the
- * BarnCRM switches (before-save flows), the Governance Hub feature among them;
+ * BarnCRM switches (before-save flows), the Turn on Governance Hub setting among them;
  * record-triggered flows run in Apex tests.
  */
 @IsTest(testFor='ApexTrigger:DataSubjectRequestTrigger')
@@ -25,14 +25,13 @@ private class DataSubjectRequestDueTest {
 	/**
 	 * Whether the flow runs in this org, the way its Switch decision reads it: custom metadata
 	 * is visible to tests and cannot be written by one, so the flow reads the org's own saved
-	 * Features Turned On list and Modules Turned Off list. With no saved list, or one naming
-	 * Governance Hub, and Governance Hub not turned off as a module, it runs.
+	 * Turn on Governance Hub setting and Modules Turned Off list. With the setting saved as on,
+	 * and Governance Hub not turned off as a module, it runs.
 	 */
 	private static Boolean flowRuns() {
-		Setting_Value__mdt features = Setting_Value__mdt.getInstance('Features_Turned_On');
+		Setting_Value__mdt hub = Setting_Value__mdt.getInstance('Governance_Hub_Enabled');
 		Setting_Value__mdt modules = Setting_Value__mdt.getInstance('Modules_Turned_Off');
-		Boolean featureOff =
-			features != null && (features.Value__c == null || !features.Value__c.containsIgnoreCase('GovernanceHub'));
+		Boolean featureOff = hub == null || hub.Value__c == null || !hub.Value__c.containsIgnoreCase('true');
 		Boolean moduleOff =
 			modules != null &&
 			modules.Value__c != null &&

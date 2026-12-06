@@ -101,10 +101,11 @@ again for a set time if you still need to.
 ## Automations Whose Feature Is Off
 
 An automation that belongs to a Core feature (Addresses, Relationships, Affiliations,
-Households, Preferred Email) does not run while that feature is off in BarnCRM Settings,
-General, Features. Its row stays in the list, with its own switch as you left it, and underneath
-the description reads "Stopped: its feature is turned off in BarnCRM Settings, General, Features.
-It runs again when the feature is turned on."
+Households, Preferred Email) does not run while that feature's **Turn on ...** switch is off in
+BarnCRM Settings (see [Turn On Switches](barncrm-settings.md#turn-on-switches)). Turning the
+switch on turns its automations on, and turning it off turns the same automations off. Its row
+stays in the list, and underneath the description reads "Stopped: its feature's switch is turned
+off in BarnCRM Settings. It runs again when the switch is turned on."
 
 An automation on an object your org does not have, such as one a module you removed left
 behind, is not listed: it has nothing to run on.

@@ -228,7 +228,8 @@ loads with **Import Files** show in each record's **Files** list, owned by that 
 
 - Problem: you cannot find the **BarnCRM Console** app. You have no BarnCRM role yet. Ask your admin.
 - Problem: a tab such as **Record Finder** or **Data Manager** is missing. Those tabs appear only once
-  the feature is turned on and you have the matching add-on. Ask your admin.
+  you have the matching add-on. A tool's page that says the tool is turned off needs your admin to
+  turn it on in BarnCRM Settings. Ask your admin.
 - Problem: a record replaced the page instead of opening in a tab. You are in an app that is
   not a BarnCRM app. Switch to **BarnCRM Console**.
 - Problem: "What's new could not be updated. Refresh the page and try again. The problem is

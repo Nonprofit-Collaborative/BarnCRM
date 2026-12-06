@@ -1,11 +1,12 @@
 /**
- * BarnCRM Settings, General, Features: the eight Core features with their names,
- * descriptions and state, and the one-way Turn on. First-run setup lists the same rows.
+ * The eight Core switches as first-run setup lists them, with their names, descriptions and
+ * state, and whether a tool is on, for the tool pages that show an "off" panel until an
+ * administrator turns the tool on in BarnCRM Settings.
  */
 public with sharing class FeatureController {
 	private static final String ERROR_CONTEXT = 'FeatureController';
 
-	/** One feature as the page shows it. */
+	/** One switch as first-run setup shows it. */
 	public class FeatureRow {
 		@AuraEnabled
 		public String key;
@@ -15,81 +16,42 @@ public with sharing class FeatureController {
 		public String description;
 		@AuraEnabled
 		public Boolean isOn;
-		/** Extra sentence for the turn-on confirmation, or null. */
-		@AuraEnabled
-		public String confirmNote;
-		/**
-		 * Why the feature cannot be turned on now, or null. Shown whether the feature
-		 * is on or off: an upgraded org may already have Household Upkeep on.
-		 */
+		/** Why the switch cannot be turned on now, or null. */
 		@AuraEnabled
 		public String blockedReason;
 	}
 
-	/** The feature list and whether this person may turn features on. */
-	public class FeaturesModel {
-		@AuraEnabled
-		public Boolean canEdit;
-		@AuraEnabled
-		public List<FeatureRow> features;
-	}
-
+	/**
+	 * Whether the tool or feature with this key is on, for its page. Not cacheable: it changes
+	 * the moment an administrator saves the switch.
+	 */
 	@AuraEnabled
-	public static FeaturesModel getFeatures() {
+	public static Boolean isOn(String key) {
 		try {
-			return model();
+			return FeatureSwitchService.isOn(key);
 		} catch (Exception e) {
 			ErrorLogger.log(e, ERROR_CONTEXT);
 			throw UserErrors.message(BarnHelp.text('Core', 'Core_Feature_LoadError'));
 		}
 	}
 
-	/** Turns one feature on, for good, after the page's confirmation. */
-	@AuraEnabled
-	public static FeaturesModel turnOn(String key) {
-		if (!BarnCRMPermissions.canManageSettings()) {
-			throw UserErrors.message(BarnHelp.text('Core', 'Core_Settings_PermissionRequiredError'));
-		}
-		try {
-			FeatureSwitchService.turnOn(key);
-			return model();
-		} catch (FeatureSwitchService.FeatureBlockedException e) {
-			// Its message is written for the admin: why the feature cannot be turned on.
-			throw UserErrors.message(e.getMessage());
-		} catch (Exception e) {
-			ErrorLogger.log(e, ERROR_CONTEXT);
-			throw UserErrors.message(BarnHelp.text('Core', 'Core_Feature_SaveError'));
-		}
-	}
-
-	/** Every feature in the order General lists them, with its state. */
+	/** Every switch in the order first-run setup lists them, with its state. */
 	public static List<FeatureRow> rows() {
-		Set<String> turnedOn = FeatureSwitchService.featuresOn();
 		List<FeatureRow> rows = new List<FeatureRow>();
 		for (FeatureSwitchService.Item item : FeatureSwitchService.all()) {
 			FeatureRow row = new FeatureRow();
 			row.key = item.key;
 			row.name = nameOf(item.key);
 			row.description = descriptionOf(item.key);
-			row.isOn = turnedOn.contains(item.key.toLowerCase());
-			row.confirmNote = item.key == FeatureSwitchService.HOUSEHOLD_UPKEEP
-				? BarnHelp.text('Core', 'Core_Feature_HouseholdUpkeep_ConfirmNote')
-				: null;
+			row.isOn = FeatureSwitchService.isOn(item.key);
 			row.blockedReason = FeatureSwitchService.blockedReason(item.key);
 			rows.add(row);
 		}
 		return rows;
 	}
 
-	private static FeaturesModel model() {
-		FeaturesModel model = new FeaturesModel();
-		model.canEdit = BarnCRMPermissions.canManageSettings();
-		model.features = rows();
-		return model;
-	}
-
 	@TestVisible
-	public static String nameOf(String key) {
+	private static String nameOf(String key) {
 		switch on key {
 			when 'DataManager' {
 				return System.Label.Core_DataManager_Title;

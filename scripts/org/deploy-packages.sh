@@ -439,17 +439,15 @@ last_failure_opaque() {
 
 # SCHEDULED JOBS. Salesforce refuses to deploy a schedulable class that has a scheduled job
 # ("This schedulable class has jobs pending or in progress") unless the org's DeploymentSettings
-# doesSkipAsyncApexValidation is on. Post-install schedules the hourly "BarnCRM Tab Access Check"
-# (TabAccessScheduler) in every org, and an administrator may schedule others (Error Digest,
-# Import Row Cleanup, Seasonal Addresses, Rollups), so without this every upgrade deploy over a
-# set-up org without that setting failed at the first Apex stage. The refusal is not only for the
-# scheduled class itself: a validation on barn-platform (2026-10-29) that sent TabAccessService
-# but not TabAccessScheduler was refused on TabAccessService, a class the job uses. So a job of
-# any BarnCRM class can block any Apex stage (a module's job uses Core classes). Before each Apex
-# stage, every live scheduled job whose class is in any of the packages is recorded and aborted,
-# and straight after the stage (deployed or not) each is scheduled again under its own name and
-# cron expression, so an administrator's schedule is kept. Post-install would schedule the Tab Access Check again even if
-# that restore failed; it finds the restored one by name and does not double it. A job is
+# doesSkipAsyncApexValidation is on. First-run setup schedules the "BarnCRM Nightly Jobs" run,
+# and an administrator may schedule others (Error Digest, Import Row Cleanup, Seasonal Addresses,
+# Rollups), so without this every upgrade deploy over a set-up org without that setting failed at
+# the first Apex stage. The refusal is not only for the scheduled class itself: a validation that
+# sent a class a scheduled job uses, but not the scheduled class, was refused on the class sent.
+# So a job of any BarnCRM class can block any Apex stage (a module's job uses Core classes).
+# Before each Apex stage, every live scheduled job whose class is in any of the packages is
+# recorded and aborted, and straight after the stage (deployed or not) each is scheduled again
+# under its own name and cron expression, so an administrator's schedule is kept. A job is
 # restored with its class's no-argument constructor, so one that was scheduled with arguments
 # (the Rollup Builder's one-off full run, the automation pause's resume job) comes back as the
 # class's default run, or, with no such constructor, is named as not scheduled again.
@@ -917,7 +915,6 @@ if ! package_skipped core; then
 fi
 
 # A deployment is not an install, so CorePostInstall never runs and the org would start with
-# every feature on before first-run setup, automatic households on, no hourly tab access check,
 # no Automation switches or import templates, and nobody able to open BarnCRM Settings. This runs
 # the same steps, as the person deploying. After the UI and permissions stage, because that is
 # where the BarnCRM Admin permission set this person is given first arrives. Safe on an org that already has BarnCRM: one with
@@ -1021,7 +1018,7 @@ if [[ "$CORE_ONLY" -eq 0 ]]; then
   }
   # A scheduled job (the Rollup Builder's "BarnCRM Rollups", Giving's acknowledgments) blocks a
   # module's deploy as Core's does, so the jobs are paused around the module stages the same way
-  # (see SCHEDULED JOBS). Post-install has rescheduled the Tab Access Check by now.
+  # (see SCHEDULED JOBS).
   pause_scheduled_jobs packages/*/main/default/classes
   deploy_modules && status=0 || status=$?
   restore_scheduled_jobs
@@ -1090,27 +1087,27 @@ if [[ "$CORE_ONLY" -eq 0 ]]; then
   fi
 fi
 
-# The same gap for tabs: the five tool tabs live only in the BarnCRM_Tab_* permission sets, and
-# a deployment runs no post-install, so users would not see them until TabAccessService next
-# syncs. requestSync() queues that sync and never throws. It runs in Core, so --core-only
-# keeps it.
+# The same gap for the account tab: the Organizations and Accounts tabs the Account Tabs setting
+# chooses live only in their own permission sets, and a deployment runs no post-install, so
+# users would not see them until TabAccessService next syncs. requestSync() queues that sync and
+# never throws. It runs in Core, so --core-only keeps it.
 echo ""
-echo "== Queueing the tab access sync =="
+echo "== Queueing the account tab sync =="
 if ! printf '%s\n' 'TabAccessService.requestSync();' | sf apex run --target-org "$ALIAS"; then
-  echo "The tab access sync was not queued. Nothing else is affected: the nightly run syncs"
+  echo "The account tab sync was not queued. Nothing else is affected: the nightly run syncs"
   echo "the tabs."
 fi
 
 if [[ "$CORE_ONLY" -eq 0 ]]; then
   # The same gap for every module's permission sets: each module's install
   # gives its sets to the BarnCRM roles its catalog row names, and a deployment runs no
-  # post-install, so people could not open a module until the hourly access check. One call
+  # post-install, so people could not open a module until the nightly access check. One call
   # queues every module's sync (ModuleAccessSyncs, a module turned off is skipped) and never
   # throws. --core-only leaves the modules out, so it leaves this out too.
   echo ""
   echo "== Queueing the module access syncs =="
   if ! printf '%s\n' 'ModuleAccessSyncs.requestAll();' | sf apex run --target-org "$ALIAS"; then
-    echo "The module access syncs were not queued. Nothing else is affected: the hourly access"
+    echo "The module access syncs were not queued. Nothing else is affected: the nightly access"
     echo "check syncs the access."
   fi
 fi

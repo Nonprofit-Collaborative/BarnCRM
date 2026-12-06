@@ -120,9 +120,9 @@ export default class HubQuickLinks extends NavigationMixin(LightningElement) {
     }
     if (name === HOUSEHOLDS_TAB) {
       // The Households tab is the Households list view in a page, and a person may not have
-      // the tab yet: it arrives with the BarnCRM Households permission set, which the nightly
-      // Tab Access Check assigns. The list view itself needs only read access to accounts, so
-      // the link opens it directly and works for everyone from the first day.
+      // the tab: it comes with the BarnCRM role permission sets, and a profile can hide it.
+      // The list view itself needs only read access to accounts, so the link opens it
+      // directly and works for everyone.
       this[NavigationMixin.Navigate]({
         type: 'standard__objectPage',
         attributes: { objectApiName: 'Account', actionName: 'list' },

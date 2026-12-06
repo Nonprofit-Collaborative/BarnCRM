@@ -60,7 +60,7 @@ the payments they own and those shared with them. Payments Admin sees every paym
 
 BarnCRM creates the group when Payments is installed, with **All Internal Users** in it, so to
 start with everyone a Payments set lets read payments sees them all. A public group cannot be
-part of a package, so the hourly access check creates it again if it is deleted, and shares every
+part of a package, so the nightly Role Access Check creates it again if it is deleted, and shares every
 payment with it again. BarnCRM changes only the **All Internal Users** member, and only when you
 change the preset below.
 
@@ -70,7 +70,7 @@ settings), saved at once for the whole organization:
 - **Everyone with Payments access** (the default): the group holds All Internal Users.
 - **Only people I choose**: All Internal Users are taken out within a minute, and a list appears.
   Type two letters of a name in **Find a person or public group**, click **Add**, and click the
-  close icon beside a name to remove it. The hourly access check never puts All Internal Users
+  close icon beside a name to remove it. The nightly Role Access Check never puts All Internal Users
   back; choosing **Everyone with Payments access** again does. The change is recorded in the
   settings change history.
 

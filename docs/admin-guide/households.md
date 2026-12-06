@@ -24,11 +24,12 @@ is checked by your rules as usual.
 ## How to Turn It On
 
 Households belong to the **Households** feature. Turn it on in first-run setup, or later
-with **Turn On** in its row on **General** in BarnCRM Settings. Everything you can change is on
-the BarnCRM Settings page, so nobody needs to open Salesforce Setup.
+by ticking **Turn on households** on **People and Households** in BarnCRM Settings and saving.
+Untick it to stop household upkeep again. Everything you can change is on the BarnCRM
+Settings page, so nobody needs to open Salesforce Setup.
 
 In an org with NPSP, Households cannot be turned on while NPSP households are in use (NPSP
-still creates household accounts, or some are not yet adopted). The row says why;
+still creates household accounts, or some are not yet adopted). The save says why;
 [Adopting Your NPSP Households](npsp-households.md#then-turn-on-households) gives the
 steps.
 
@@ -41,14 +42,9 @@ and by merge and split. Staff open and edit a household like any account. Do not
 Household record type to profiles or permission sets yourself: anyone who has it, and whose
 profile has no default Account record type, gets Household for every account they create.
 
-The **Households** tab is hidden until you turn Households on. Turning it on shows the
-tab to everyone with a BarnCRM role (Admin, Staff or Read Only), through the permission set
-**BarnCRM Auto: Households Tab**, within a few minutes. The confirmation says so, and reminds staff to
-create households with **New Household** on BarnCRM Home, not the standard **New** button.
-The permission set shows the tab and nothing else, and gives no record type. BarnCRM keeps it
-in step like the tool tab sets, so do not assign it by hand: the nightly run removes it from
-anyone without a BarnCRM role, who should be given a role on the Access page instead. The
-three role permission sets give no Household record type either.
+The **Households** tab comes with every BarnCRM role (Admin, Staff or Read Only). Staff create
+households with **New Household** on BarnCRM Home, not the standard **New** button. The three
+role permission sets give no Household record type.
 
 BarnCRM does not add an Organization record type. Organizations are the accounts of the
 record type you choose in **Record type for organizations** on **General** (see
@@ -163,13 +159,12 @@ The Households and Organizations tabs open the standard Account list page
 **"We would rather use the standard Accounts tab."**
 Set **Account tabs** on **General** in BarnCRM Settings to **Accounts Tab (Standard)**: people
 see the Accounts tab, with the same Households and Organizations list views in its menu, and the
-Households and Organizations tabs go. **Both: Organization, Household and Accounts Tabs** keeps
-all three. See
+Organizations tab goes. **Both: Organizations and Accounts Tabs** keeps both. The Households tab
+stays with every BarnCRM role. See
 [Account Tabs](barncrm-settings.md#account-tabs).
 
 **"There is no Households tab."**
-Households is off. Turn it on in **General**; the tab reaches everyone with a BarnCRM
-role within a few minutes. Someone without a BarnCRM role does not get it: give them a role on
+The tab comes with a BarnCRM role. Someone without one does not get it: give them a role on
 the Access page.
 
 **"Nobody can choose Household when creating an account."**

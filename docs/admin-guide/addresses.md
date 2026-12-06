@@ -30,8 +30,9 @@ job you cannot trust, which is why the last run is shown rather than assumed.
 ## How to Turn It On
 
 Addresses is part of Core, but on a new install it is off until you turn it on. In
-**BarnCRM Settings**, **General**, choose **Turn On** in the **Addresses** row (or leave it
-ticked in first-run setup); see [BarnCRM Settings](barncrm-settings.md). There is nothing to
+**BarnCRM Settings**, **Addresses**, tick **Turn on addresses** and save (or leave it ticked in
+first-run setup); untick it to turn it off again. See
+[BarnCRM Settings](barncrm-settings.md#turn-on-switches). There is nothing to
 install and no Setup step. Once it is on, two things are worth setting once.
 
 1. Open the **BarnCRM Admin Console** app and choose **BarnCRM Settings**.

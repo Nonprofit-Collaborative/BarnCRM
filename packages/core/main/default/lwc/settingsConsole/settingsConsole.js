@@ -47,7 +47,6 @@ import NightlyJobsPanel from 'c/nightlyJobsPanel';
 import ModuleManager from 'c/moduleManager';
 import CustomMetadataManager from 'c/customMetadataManager';
 import EditionSetting from 'c/editionSetting';
-import FeatureSettings from 'c/featureSettings';
 import OrganizationAddressSettings from 'c/organizationAddressSettings';
 import IntegrationsPanel from 'c/integrationsPanel';
 import ImportFieldConnection from 'c/importFieldConnection';
@@ -155,8 +154,6 @@ function coreComponent(name) {
       return CustomMetadataManager;
     case 'editionSetting':
       return EditionSetting;
-    case 'featureSettings':
-      return FeatureSettings;
     case 'organizationAddressSettings':
       return OrganizationAddressSettings;
     case 'integrationsPanel':
@@ -637,7 +634,7 @@ export default class SettingsConsole extends NavigationMixin(LightningElement) {
     }
   }
 
-  /** First-run setup finished: the edition and features changed what shows. */
+  /** First-run setup finished: the edition and switches changed what shows. */
   handleSetupFinished() {
     this.reloadAndRefreshPanels();
   }
@@ -663,11 +660,6 @@ export default class SettingsConsole extends NavigationMixin(LightningElement) {
         panel.refresh();
       }
     });
-  }
-
-  /** A feature turned on in General: its settings rows now show, without a reload. */
-  handleFeatureTurnedOn() {
-    this.load();
   }
 
   /** A panel saved its own settings (the organization address): Recent changes now lists them. */

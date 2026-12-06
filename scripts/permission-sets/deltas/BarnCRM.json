@@ -3,6 +3,9 @@
     "label": "BarnCRM Admin Access",
     "description": ["Part of the BarnCRM Admin role. Give the role, not this set. Settings, custom metadata,", "automation control, Error Log; View All and Modify All on Account and Contact."],
     "add": {
+      "applicationVisibilities": {
+        "BarnCRM_Admin_Console": {"visible": "true"}
+      },
       "classAccesses": {
         "BulkUpdateController": {"enabled": "true"},
         "CustomMetadataManagerController": {"enabled": "true"},
@@ -126,6 +129,11 @@
       },
       "tabSettings": {
         "Automation": {"visibility": "Visible"},
+        "Bulk_Update": {"visibility": "Visible"},
+        "Data_Manager": {"visibility": "Visible"},
+        "Duplicate_Matching": {"visibility": "Visible"},
+        "Find": {"visibility": "Visible"},
+        "Import": {"visibility": "Visible"},
         "Merge_Journal__c": {"visibility": "Visible"},
         "Record_Inspector": {"visibility": "Visible"},
         "Sample_Data": {"visibility": "Visible"}

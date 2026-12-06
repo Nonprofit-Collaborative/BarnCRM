@@ -94,11 +94,11 @@ private class PaymentsSharingTest {
 			'The people the admin chose stay'
 		);
 
-		// The hourly check works in its own transaction and queues nothing while the group is there.
+		// The nightly check works in its own transaction and queues nothing while the group is there.
 		System.runAs(TestUsers.setupRunner()) {
 			new PaymentsAccessStep().afterSync();
 		}
-		Assert.areEqual(0, everyoneMembers(groupId), 'The hourly check does not add All Internal Users again');
+		Assert.areEqual(0, everyoneMembers(groupId), 'The nightly check does not add All Internal Users again');
 	}
 
 	@IsTest

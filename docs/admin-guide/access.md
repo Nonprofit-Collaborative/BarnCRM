@@ -241,7 +241,7 @@ The other module sets (Volunteers Admin, Staff and Read Only, Rollup Builder, Or
 Admin and Org Optimizer, and every other module's) are not listed, because they follow the roles
 automatically (see the top of this page; Org Optimizer Admin goes to BarnCRM Admin holders, Org
 Optimizer to BarnCRM Staff, Read Only, Record Finder and Export, Bulk Editor and Bulk Delete holders):
-removing one here would only be undone within the hour. The same holds for Fundraising Admin given to
+removing one here would only be undone by the nightly Role Access Check. The same holds for Fundraising Admin given to
 a BarnCRM Admin.
 
 These are the only permissions this section gives. It never lists or assigns any other
@@ -278,28 +278,29 @@ let you remove it from is named with the reason ("BarnCRM Bulk Editor could not 
 Priya Nair. Salesforce said: ..."), and the others are still removed. Nothing is written to the
 Error Log when it works.
 
-## Tabs That Follow a Feature
+## Tool Tabs
 
-Four tabs stay hidden for everyone until their feature is turned on in BarnCRM Settings,
-General, Features: Data Manager, Import, Record Finder and Bulk Editor. So no role or
-extra permission grants them. Each comes from its own permission set, **BarnCRM Auto:
-(tab name) Tab**, which BarnCRM gives automatically to the people who should see it once its
-feature is on:
+The tool tabs come with the role or extra permission that opens the tool:
 
-| Tab | Given to holders of |
+| Tab | Shown to holders of |
 |---|---|
 | Data Manager | BarnCRM Admin, Record Finder and Export, Bulk Editor, Bulk Delete |
-| Import | BarnCRM Admin |
+| Super Importer | BarnCRM Admin |
 | Record Finder | BarnCRM Admin, Record Finder and Export, Bulk Editor, Bulk Delete |
 | Bulk Editor | BarnCRM Admin, Bulk Editor, Bulk Delete |
 | Duplicate Manager | BarnCRM Admin, Duplicate Manager, Metadata Admin |
 
-This page keeps them in step when you give a role or extra permission. A role given in Setup or
-by a user access policy is caught up within the hour, and every upgrade catches everyone up, so an
-upgraded org keeps exactly the tabs it had. The BarnCRM Auto sets (these tab sets, the
-Households tab set and the four app sets) are never listed on this page and should not be
-assigned by hand. Nobody needs Assign Permission Sets for this: BarnCRM
-does it itself, and the tab sets grant nothing but the tab.
+Every BarnCRM role shows the BarnCRM app and the Households tab, and BarnCRM Admin also shows
+BarnCRM Admin Console. A tool's tab shows even while the tool is turned off in BarnCRM Settings:
+its page then says the tool is off and that an administrator can turn it on there.
+
+The one tab BarnCRM gives itself is the account tab the **Account tabs** setting chooses
+(Organizations, Accounts or both; see [BarnCRM Settings](barncrm-settings.md#account-tabs)).
+This page gives it when you give a role, and a role given in Setup or by a user access policy
+is caught up by the nightly run's **Role Access Check**. Its two sets, **BarnCRM Auto:
+Organizations Tab** and **BarnCRM Auto: Accounts Tab**, are never listed on this page and
+should not be assigned by hand. Nobody needs Assign Permission Sets for this: BarnCRM does it
+itself, and the tab sets grant nothing but the tab.
 
 ## What Still Needs Setup
 

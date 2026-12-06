@@ -110,39 +110,28 @@ private class CorePostInstallTest {
 	}
 
 	@IsTest
-	static void aNewInstallStartsWithEveryFeatureOffAndAnUpgradeKeepsThemOn() {
+	static void aNewInstallAndAnUpgradeTurnNoSwitchOn() {
 		System.runAs(TestUsers.admin()) {
 			Id installer = newInstaller();
 			CorePostInstall handler = new CorePostInstall();
+			forgetSavedSettings();
+			FeatureSwitchService.unsavedIsOnInTests = false;
 
 			Test.startTest();
 			upgrade(handler, installer);
-			Boolean onAfterUpgrade = FeatureSwitchService.isOn(FeatureSwitchService.DATA_MANAGER);
-			String storedAfterUpgrade = SettingsService.coreText('Features_Turned_On__c');
-			// A list with a value is never changed, so the new install starts from
-			// a fresh org's blank list, not from the upgraded one.
+			Set<String> onAfterUpgrade = FeatureSwitchService.featuresOn();
 			forgetSavedSettings();
 			install(handler, installer);
 			Test.stopTest();
 
-			Assert.isTrue(onAfterUpgrade, 'An upgraded org keeps every feature it used');
-			Assert.areEqual(
-				FeatureSwitchService.all().size(),
-				storedAfterUpgrade.split(',').size(),
-				'The upgrade stored every feature key, so a blank list never reads as on'
-			);
-			Assert.areEqual(
-				FeatureSwitchService.NONE_ON,
-				SettingsService.coreText('Features_Turned_On__c'),
-				'A new install stores None until first-run setup'
-			);
-			Assert.isTrue(FeatureSwitchService.featuresOn().isEmpty(), 'So no feature is on yet');
+			Assert.isTrue(onAfterUpgrade.isEmpty(), 'An upgrade turns no switch on');
+			Assert.isTrue(FeatureSwitchService.featuresOn().isEmpty(), 'Nor does a new install');
 		}
 	}
 
-	/** The install user holds no BarnCRM permission, yet the feature list is stored. */
+	/** The install user holds no BarnCRM permission, yet the install saves its settings. */
 	@IsTest
-	static void installStoresTheFeatureListForAUserWithoutTheSettingsPermission() {
+	static void installSavesItsSettingsForAUserWithoutTheSettingsPermission() {
 		System.runAs(TestUsers.admin()) {
 			TestSettings.neverSetUp();
 		}
@@ -154,9 +143,9 @@ private class CorePostInstallTest {
 			Test.stopTest();
 
 			Assert.areEqual(
-				FeatureSwitchService.NONE_ON,
-				SettingsService.coreText('Features_Turned_On__c'),
-				'The install saved Features Turned On without the permission'
+				0,
+				[SELECT COUNT() FROM Error_Log__c WHERE Context__c = 'CorePostInstall.sendSettings'],
+				'The install saved its settings without the permission'
 			);
 			Assert.isFalse(BarnCRMPermissions.canSaveSettings(), 'The allowance ended with the install');
 		}
@@ -203,35 +192,6 @@ private class CorePostInstallTest {
 
 			Assert.areEqual(ModuleDetectionService.SUITE_NONPROFIT, afterUpgrade, 'The edition chosen is kept');
 			Assert.isNull(ModuleDetectionService.chosenSuite(), 'A new install leaves the edition to first-run setup');
-		}
-	}
-
-	@IsTest
-	static void everySetupRunSchedulesTheTabCheckOnceAndAPackageInstallLeavesItToAnAdmin() {
-		System.runAs(TestUsers.admin()) {
-			CorePostInstall.scheduleTabCheckInTests = true;
-			// The org's own check, if an install already scheduled it, would be counted too.
-			TestDataFactory.clearScheduledJobs(new List<String>{ TabAccessScheduler.JOB_NAME });
-			ScheduledJobSelector.forget();
-
-			new CorePostInstall().onInstall(new InstallBy(null, null, false));
-			new CorePostInstall().onInstall(new InstallBy(null, new Version(1, 0), false));
-			Assert.isFalse(
-				TabAccessScheduler.isScheduled(),
-				'A package install schedules nothing: the job would run as the install user'
-			);
-			CorePostInstall.runAsSourceDeploy();
-			CorePostInstall.runAsSourceDeploy();
-
-			Assert.areEqual(
-				1,
-				[
-					SELECT COUNT()
-					FROM CronTrigger
-					WHERE CronJobDetail.Name = :TabAccessScheduler.JOB_NAME
-				],
-				'Setup run by an administrator, twice, leaves one hourly tab access check'
-			);
 		}
 	}
 
@@ -362,6 +322,7 @@ private class CorePostInstallTest {
 	static void aSourceDeployOnAFreshOrgStartsLikeANewInstall() {
 		System.runAs(TestUsers.admin()) {
 			forgetSavedSettings();
+			FeatureSwitchService.unsavedIsOnInTests = false;
 
 			Test.startTest();
 			CorePostInstall.runAsSourceDeploy();
@@ -369,11 +330,8 @@ private class CorePostInstallTest {
 			Test.stopTest();
 
 			SettingsService.clearCaches();
-			Assert.areEqual(
-				FeatureSwitchService.NONE_ON,
-				SettingsService.coreText('Features_Turned_On__c'),
-				'A fresh org waits for first-run setup, as after a package install'
-			);
+			Assert.isNull(ModuleDetectionService.chosenSuite(), 'A fresh org waits for first-run setup');
+			Assert.isTrue(FeatureSwitchService.featuresOn().isEmpty(), 'With every switch off, as after an install');
 			Assert.isTrue([SELECT COUNT() FROM Automation_Setting__c] > 0, 'The Automation page lists its switches');
 		}
 	}
@@ -382,27 +340,19 @@ private class CorePostInstallTest {
 	static void aSourceDeployOnAnOrgWithSavedSettingsChangesNothingChosen() {
 		System.runAs(TestUsers.admin()) {
 			forgetSavedSettings();
+			FeatureSwitchService.unsavedIsOnInTests = false;
 			SettingsService.saveSystemValue('Suite__c', ModuleDetectionService.SUITE_NONPROFIT);
+			SettingsService.saveSystemValue('Data_Manager_Enabled__c', true);
 			SettingsService.clearCaches();
 
 			CorePostInstall.runAsSourceDeploy();
 
 			SettingsService.clearCaches();
-			String stored = SettingsService.coreText('Features_Turned_On__c');
-			Assert.areNotEqual(
-				FeatureSwitchService.NONE_ON,
-				stored,
-				'An org already in use is never marked as a new install'
-			);
-			Assert.areEqual(
-				FeatureSwitchService.all().size(),
-				stored.split(',').size(),
-				'Its blank list is filled with every feature key'
-			);
 			Assert.isTrue(
 				FeatureSwitchService.isOn(FeatureSwitchService.DATA_MANAGER),
-				'So every feature it used stays on'
+				'A switch it turned on stays on'
 			);
+			Assert.isFalse(FeatureSwitchService.isOn(FeatureSwitchService.ADDRESSES), 'And one it left off stays off');
 			Assert.areEqual(
 				ModuleDetectionService.SUITE_NONPROFIT,
 				ModuleDetectionService.chosenSuite(),

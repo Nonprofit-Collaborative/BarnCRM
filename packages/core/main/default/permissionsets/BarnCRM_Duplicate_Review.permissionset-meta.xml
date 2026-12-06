@@ -29,4 +29,8 @@
     <object>DuplicateRecordSet</object>
     <viewAllRecords>false</viewAllRecords>
   </objectPermissions>
+  <tabSettings>
+    <tab>Duplicate_Matching</tab>
+    <visibility>Visible</visibility>
+  </tabSettings>
 </PermissionSet>

@@ -127,10 +127,10 @@ have a Private organization-wide default. Each one is shared, Read/Write, with t
 takes them out. To let a few people see every record while the preset is Private (for example a
 program manager outside the role hierarchy), add them, their role or another group to
 **Programs Participant Records** in Setup under **Public Groups**. BarnCRM only ever adds or
-removes All Internal Users there, so your own members stay. With the hourly access check it puts
+removes All Internal Users there, so your own members stay. With the nightly Role Access Check it puts
 All Internal Users back, or takes them out, if the group was changed by hand against the preset.
-BarnCRM creates the group when Programs is installed, and again at the next hourly access check
-if it is ever deleted.
+BarnCRM creates the group when Programs is installed, and again at the next nightly Role Access
+Check if it is ever deleted.
 
 What Private means day to day:
 
@@ -160,7 +160,7 @@ When it happens:
 - **At install**, for everyone who already has a role.
 - **When you give a role on the Access page**, within a minute.
 - **When you turn the module back on** in Module Manager, for anyone given a role while it was off.
-- **Every hour**, with BarnCRM's hourly access check, for anyone given a role in Setup rather
+- **Every night**, with BarnCRM's Role Access Check, for anyone given a role in Setup rather
   than on the Access page.
 
 The module only ever gives a set: it never takes one away. If someone leaves a role, remove

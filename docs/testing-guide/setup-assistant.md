@@ -20,7 +20,7 @@ With Fundraising installed the assistant has nine steps; with Core alone it has 
 | 4 | Look at **Finish Setup** before choosing an edition. | It is disabled. |
 | 5 | Press Escape, then press Tab several times. | The window stays open and focus stays inside it. |
 | 6 | Tab to the edition cards and press the Right arrow until **Nonprofit Edition** is selected. | The **Nonprofit Edition** card shows as selected. **Finish Setup** is enabled. |
-| 7 | Click **Finish Setup**. | The window closes and **BarnCRM Settings** opens on **General**. Without reloading the browser page, **Edition** reads **Nonprofit Edition** (never "Not chosen yet"). Every row under **Features** says **On**. |
+| 7 | Click **Finish Setup**. | The window closes and **BarnCRM Settings** opens on **General**. Without reloading the browser page, **Edition** reads **Nonprofit Edition** (never "Not chosen yet"). On **People and Households**, **Turn on households**, **Turn on relationships**, **Turn on affiliations** and **Turn on preferred email** are ticked, and so is every other **Turn on** switch. |
 | 8 | Go back to the **Home** tab without reloading. | The **Setup Checklist** shows step 1, **Choose Your Edition**, as **Done**, and opens on step 2. The edition is not asked again. |
 | 9 | Reload **Home**. | The window does not come back. |
 | 10 | As staff, reload the home page. | No window. Staff sees **Welcome to BarnCRM** and **Quick Links**. |
@@ -29,16 +29,16 @@ With Fundraising installed the assistant has nine steps; with Core alone it has 
 
 ## T-SA-02: First-Run Setup, Choosing Features
 
-**Purpose:** confirm unticked features stay off with their tabs hidden, ready for [T-SET-08](settings-and-module-manager.md#t-set-08-turn-on-a-feature-left-off).
+**Purpose:** confirm unticked features stay off, ready for [T-SET-08](settings-and-module-manager.md#t-set-08-turn-a-feature-on-and-off).
 **Prerequisites:** admin user in another new org, as in T-SA-01 (`<alias>-fr2`), never opened.
 
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | Open the **BarnCRM Console** app. Click the **Standard Edition** card. | The **Set Up BarnCRM** window shows both questions. |
-| 2 | Choose **Let me choose features**. | "Untick what you do not want yet. You can turn it on later in BarnCRM Settings, General. Turning a feature on cannot be undone." Eight ticked boxes: **Data Manager**, **Duplicate Manager**, **Org Optimizer and Org Checkup**, **Households**, **Addresses**, **Relationships**, **Affiliations**, **Preferred Email and Phone**, each with a help icon describing it. |
-| 3 | Untick **Data Manager** and **Duplicate Manager**. Click **Finish Setup**. | **BarnCRM Settings** opens on **General**. Without reloading the browser page, **Edition** reads **Standard Edition** (never "Not chosen yet"). **Data Manager** and **Duplicate Manager** show **Turn On**; the other six say **On**. |
-| 4 | Wait a few minutes (the tab sync runs in the background), reload, and open the app's navigation menu. | **Data Manager** is not listed (nor **Record Finder**, which opens from Data Manager). **Org Optimizer** is listed. |
-| 5 | Look at the **Sections** list. | **Import** is not listed. |
+| 2 | Choose **Let me choose features**. | "Untick what you do not want yet." and "You can turn each one on or off later in BarnCRM Settings." Eight ticked boxes: **Data Manager**, **Duplicate Manager**, **Governance Hub**, **Households**, **Addresses**, **Relationships**, **Affiliations**, **Preferred Email and Phone**, each with a help icon describing it. |
+| 3 | Untick **Data Manager** and **Duplicate Manager**. Click **Finish Setup**. | **BarnCRM Settings** opens on **General**. Without reloading the browser page, **Edition** reads **Standard Edition** (never "Not chosen yet"). On **Import**, **Turn on Data Manager** is unticked, and on **Duplicate Manager**, **Turn on Duplicate Manager** is unticked; the other six **Turn on** switches are ticked. |
+| 4 | Open the app's navigation menu, then the **Data Manager** tab. | **Data Manager** is listed (it comes with the BarnCRM Admin role). The page says "Data Manager is turned off. An administrator can turn it on in BarnCRM Settings." |
+| 5 | Look at **Import** in the **Sections** list. | Only **Turn on Data Manager** shows; the section's other rows are hidden. |
 | 6 | Open **Modules**. | **Core** and **BarnCRM Rollup Builder** only (no nonprofit module is offered in the Standard Edition). |
 
 **Cleanup:** keep this org for T-SET-08, then delete it.
@@ -181,16 +181,16 @@ Note: in an org that stores people as accounts, confirming step 2 also switches 
 
 ## T-SA-11: An Org Deployed From Source
 
-**Purpose:** confirm a source deploy runs Core's install steps on a fresh org, changes nothing on an org already set up, and that finishing first-run setup gives the tool tabs.
+**Purpose:** confirm a source deploy runs Core's install steps on a fresh org, changes nothing on an org already set up, and that finishing first-run setup turns the ticked switches on and schedules the nightly run.
 **Prerequisites:** a new org with nothing of BarnCRM in it (`<alias>-src`), and the CLI logged in to it as an admin.
 
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | Run `scripts/org/deploy-packages.sh <alias>-src --core-only`. | The output includes **== Giving the person deploying the BarnCRM Admin permission set ==** and **== Running Core's post-install steps ==** with no error, and ends **== Every stage deployed ==**. The **Error Log** tab has no **You need the Manage BarnCRM Settings permission** entry from this run. |
 | 2 | Open the **BarnCRM Console** app as the admin who deployed. | The **Set Up BarnCRM** window shows, as in T-SA-01. |
-| 3 | Click the **Standard Edition** card, keep **Turn on all the default core features**, and click **Finish Setup**. | **BarnCRM Settings** opens on **General**. Every row under **Features** says **On**. |
-| 4 | Wait a few minutes, reload, and open the app's navigation menu. | **Data Manager** is listed (**Record Finder** opens from it). In Setup, **Scheduled Jobs** lists **BarnCRM Tab Access Check**. |
+| 3 | Click the **Standard Edition** card, keep **Turn on all the default core features**, and click **Finish Setup**. | **BarnCRM Settings** opens on **General**. Every **Turn on** switch is ticked (**Turn on Data Manager** on **Import**, for example). |
+| 4 | Open the app's navigation menu. | **Data Manager** is listed and its page shows its tiles (**Record Finder** opens from it). In Setup, **Scheduled Jobs** lists **BarnCRM Nightly Jobs**. |
 | 5 | Open **BarnCRM Settings**, **Automation**. | The automation switches are listed. |
-| 6 | Run the deploy script from step 1 again. | Before **Core (Apex)** it prints **== Pausing scheduled jobs whose class this stage deploys: BarnCRM Tab Access Check ==**, after it **== Scheduling the paused jobs again ==**, and it ends **== Every stage deployed ==**. In BarnCRM Settings, **Edition** still reads **Standard Edition**, every feature is still **On**, the setup window does not come back, and **Scheduled Jobs** still lists one **BarnCRM Tab Access Check**. |
+| 6 | Run the deploy script from step 1 again. | Before **Core (Apex)** it prints **== Pausing scheduled jobs whose class this stage deploys: BarnCRM Nightly Jobs ==**, after it **== Scheduling the paused jobs again ==**, and it ends **== Every stage deployed ==**. In BarnCRM Settings, **Edition** still reads **Standard Edition**, every **Turn on** switch is still ticked, the setup window does not come back, and **Scheduled Jobs** still lists one **BarnCRM Nightly Jobs**. |
 
 **Cleanup:** None. Delete the org when done.

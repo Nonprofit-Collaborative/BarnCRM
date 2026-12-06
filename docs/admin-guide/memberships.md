@@ -59,7 +59,7 @@ they may read. It stores nothing and has no settings.
 ### Who Gets What
 
 BarnCRM gives the Memberships permission sets from the roles on the **Access** page (see
-[Access](access.md)), every hour and whenever a role is given. It never takes one away.
+[Access](access.md)), every night and whenever a role is given. It never takes one away.
 
 | Role | Permission set | What they can do |
 |---|---|---|
