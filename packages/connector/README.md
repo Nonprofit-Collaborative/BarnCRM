@@ -54,8 +54,9 @@ Beta, offered in both editions, not installed by default.
   Data), `ConnectorRecipeFiles` (Export Recipe and the import of templates and recipe files,
   storing nothing), field `Previous_JSON__c` for Roll Back. `c/connectorTemplates` (the
   Templates tab) and `c/connectorFileRules` (framework-free file checks).
-- `ConnectorHealthCheckExtension` (registered in Core's `HealthCheckExtensions`),
-  `ConnectorWhereUsedExtension` (registered in Core's `WhereUsedExtensions`) and
+- `ConnectorHealthCheckExtension` (Core's `HealthCheckExtension` seam),
+  `ConnectorWhereUsedExtension` (Core's `WhereUsedExtension` seam), both registered in the
+  module's catalog row, and
   `ConnectorPostInstall`.
 - No app: tab `Super_Connector` joins BarnCRM Admin Console through the catalog
   row's `Admin_Tabs__c`;

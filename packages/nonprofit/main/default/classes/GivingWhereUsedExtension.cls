@@ -3,7 +3,7 @@
  * columns and default values that load gifts, allocations, soft credits and tributes. Core reads
  * a mapping's people, household and organization columns itself; only Giving knows which object
  * each of its row entities loads, so it passes them to Core's reader. Core finds
- * this class by name (`WhereUsedExtensions`).
+ * this class by name (`ModuleExtensions`).
  *
  * Donor segments are saved Find queries, so Core's saved query list already covers them.
  */
@@ -20,7 +20,7 @@ public with sharing class GivingWhereUsedExtension implements WhereUsedExtension
 
 	@NamespaceAccessible
 	public GivingWhereUsedExtension() {
-		// Built by name from Core (WhereUsedExtensions), so it needs a public constructor.
+		// Built by name from Core (ModuleExtensions), so it needs a public constructor.
 	}
 
 	public List<WhereUsedService.Reference> references(WhereUsedService.Target target) {

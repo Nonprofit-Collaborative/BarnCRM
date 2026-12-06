@@ -8,9 +8,7 @@
  * Runs as permission-set users. Merge rules and matching sources are injected, since custom
  * metadata cannot be inserted in a test.
  */
-@IsTest(
-	testFor='ApexClass:WhereUsedService, ApexClass:WhereUsedController, ApexClass:WhereUsedExtensions, ApexClass:WhereUsedSelector'
-)
+@IsTest(testFor='ApexClass:WhereUsedService, ApexClass:WhereUsedController, ApexClass:WhereUsedSelector')
 private class WhereUsedServiceTest {
 	@TestSetup
 	static void createTestUser() {
@@ -375,7 +373,7 @@ private class WhereUsedServiceTest {
 					Extensions__c = 'WhereUsedExtension: NoSuchClassAnywhere'
 				)
 			};
-			Map<String, WhereUsedExtension> found = WhereUsedExtensions.findAll();
+			Map<String, Object> found = ModuleExtensions.byModule(WhereUsedExtension.class);
 			Assert.isTrue(found.isEmpty(), 'Only installed extensions are returned: ' + found);
 		}
 	}

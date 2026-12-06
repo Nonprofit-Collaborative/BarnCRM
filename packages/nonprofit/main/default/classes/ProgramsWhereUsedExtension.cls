@@ -2,7 +2,7 @@
  * Programs' part of Where Used: every program
  * whose eligibility rules (P-14) read an enrollment field, or a person's field through the
  * enrollment's Contact lookup (P-14b, `Contact__r.Birthdate`). Core finds this class by name
- * (`WhereUsedExtensions`) and adds its answer to the one list.
+ * (`ModuleExtensions`) and adds its answer to the one list.
  *
  * Programs are read in system mode: Core's controller has already checked Manage BarnCRM
  * Settings, and rules are setup, not organization data. A rule names an Enrollment field by its
@@ -16,7 +16,7 @@ public with sharing class ProgramsWhereUsedExtension implements WhereUsedExtensi
 
 	@NamespaceAccessible
 	public ProgramsWhereUsedExtension() {
-		// Built by name from Core (WhereUsedExtensions), so it needs a public constructor.
+		// Built by name from Core (ModuleExtensions), so it needs a public constructor.
 	}
 
 	public List<WhereUsedService.Reference> references(WhereUsedService.Target target) {

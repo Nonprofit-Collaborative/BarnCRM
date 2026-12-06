@@ -45,7 +45,10 @@ private class ProgramsWhereUsedExtensionTest {
 			Assert.areEqual(BarnHelp.text('Core', 'Core_WhereUsed_BreaksModuleRecord'), source[0].getBreaks());
 			Assert.isTrue(other.isEmpty(), 'A field no rule reads is not listed.');
 			Assert.isTrue(wholeObject.isEmpty(), 'The module\'s own object is not reported.');
-			Assert.isInstanceOfType(WhereUsedExtensions.findAll().get('Programs'), ProgramsWhereUsedExtension.class);
+			Assert.isInstanceOfType(
+				ModuleExtensions.forModule(WhereUsedExtension.class, 'Programs'),
+				ProgramsWhereUsedExtension.class
+			);
 		}
 	}
 

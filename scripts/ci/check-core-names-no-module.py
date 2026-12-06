@@ -3,7 +3,7 @@
 another package ships.
 
 Core installs alone and depends on no module. It reaches a module only by name at run time
-(`HealthCheckExtensions`, `NightlyJobs`, `RollupEngineExtensions` and the other resolvers),
+(`ModuleExtensions`, `NightlyJobs`, `RollupEngineExtensions` and the other resolvers),
 and those names are string literals. A static reference compiles or deploys only where the
 module is installed, so a Core-only deploy would fail, and nothing else would notice until it
 did. So:

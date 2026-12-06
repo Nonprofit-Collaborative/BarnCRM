@@ -23,7 +23,7 @@ public with sharing class ConnectorHealthCheckExtension implements HealthCheckEx
 
 	@NamespaceAccessible
 	public ConnectorHealthCheckExtension() {
-		// Built by name from Core (HealthCheckExtensions), so it needs a public constructor.
+		// Built by name from Core (ModuleExtensions), so it needs a public constructor.
 	}
 
 	public List<String> fixScope(String fixKey) {

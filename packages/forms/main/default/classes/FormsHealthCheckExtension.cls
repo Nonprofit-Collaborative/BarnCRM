@@ -23,7 +23,7 @@ public with sharing class FormsHealthCheckExtension implements HealthCheckExtens
 
 	@NamespaceAccessible
 	public FormsHealthCheckExtension() {
-		// Built by name from Core (HealthCheckExtensions), so it needs a public constructor.
+		// Built by name from Core (ModuleExtensions), so it needs a public constructor.
 	}
 
 	public List<HealthCheckService.Finding> findings() {

@@ -4,7 +4,7 @@
  * counts the distinct values of a field, that is the target. The saved Find query it reads is
  * already in Core's own list (its object and filter); only the fields kept in the indicator's
  * Source Definition are this module's to report. Core finds this class by name
- * (`WhereUsedExtensions`).
+ * (`ModuleExtensions`).
  *
  * Indicators are read in system mode: Core's controller has already checked Manage BarnCRM
  * Settings, and a source is setup, not organization data.
@@ -15,7 +15,7 @@ public with sharing class LogicModelsWhereUsedExtension implements WhereUsedExte
 
 	@NamespaceAccessible
 	public LogicModelsWhereUsedExtension() {
-		// Built by name from Core (WhereUsedExtensions), so it needs a public constructor.
+		// Built by name from Core (ModuleExtensions), so it needs a public constructor.
 	}
 
 	public List<WhereUsedService.Reference> references(WhereUsedService.Target target) {

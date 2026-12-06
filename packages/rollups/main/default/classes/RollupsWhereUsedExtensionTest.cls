@@ -82,7 +82,10 @@ private class RollupsWhereUsedExtensionTest {
 	@IsTest
 	static void coreFindsThisExtensionByName() {
 		System.runAs(TestUsers.adminWith('Rollup_Builder_Admin')) {
-			Assert.isInstanceOfType(WhereUsedExtensions.findAll().get('Rollups'), RollupsWhereUsedExtension.class);
+			Assert.isInstanceOfType(
+				ModuleExtensions.forModule(WhereUsedExtension.class, 'Rollups'),
+				RollupsWhereUsedExtension.class
+			);
 		}
 	}
 }

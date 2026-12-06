@@ -6,7 +6,7 @@
  * panel.
  *
  * Found by `EventVolunteerExtensions` with `NamespaceUtil.resolveType`, the mechanism of
- * `FormAttachmentExtensions` and `HealthCheckExtensions`. Everything runs with the person's own
+ * `FormAttachmentExtensions` and `ModuleExtensions`. Everything runs with the person's own
  * access, so Volunteers' own permission sets decide who may list or create.
  */
 @NamespaceAccessible

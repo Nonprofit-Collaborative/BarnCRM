@@ -2,7 +2,7 @@
  * Finds the rollup engine the BarnCRM Rollup Builder module installs, or answers that there is
  * none, which is the ordinary case in an org that keeps its totals with another tool.
  *
- * Found by namespace and class name, as `HealthCheckExtensions` finds its extensions.
+ * Found by namespace and class name, as `ModuleExtensions` finds the other seams.
  * A class that cannot be built, or does not implement the interface, is treated as
  * absent and logged: a save, a merge or the home page must not fail over totals Core can do
  * without.

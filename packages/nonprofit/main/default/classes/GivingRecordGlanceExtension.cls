@@ -1,7 +1,7 @@
 /**
  * Giving at a Glance: the card Giving adds to Core's Contact and Account record
  * pages, so staff working in the BarnCRM app see what a donor gave and can enter a gift without
- * switching to BarnCRM Fundraising. Core finds this class by name (`RecordGlanceExtensions`) and draws what it returns.
+ * switching to BarnCRM Fundraising. Core finds this class by name (`ModuleExtensions`) and draws what it returns.
  *
  * Everything is read with the viewer's own access. Someone who cannot read gifts, or the
  * giving fields, gets no card; the Enter a Gift button shows only to someone who can create a
@@ -16,7 +16,7 @@ public with sharing class GivingRecordGlanceExtension implements RecordGlanceExt
 
 	@NamespaceAccessible
 	public GivingRecordGlanceExtension() {
-		// Built by name from Core (RecordGlanceExtensions), so it needs a public constructor.
+		// Built by name from Core (ModuleExtensions), so it needs a public constructor.
 	}
 
 	public RecordGlance.Card glance(Id recordId) {

@@ -28,7 +28,7 @@ public with sharing class PaymentsHealthCheckExtension implements HealthCheckExt
 
 	@NamespaceAccessible
 	public PaymentsHealthCheckExtension() {
-		// Built by name from Core (HealthCheckExtensions), so it needs a public constructor.
+		// Built by name from Core (ModuleExtensions), so it needs a public constructor.
 	}
 
 	public List<HealthCheckService.Finding> findings() {

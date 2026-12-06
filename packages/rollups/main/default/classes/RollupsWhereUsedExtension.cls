@@ -1,7 +1,7 @@
 /**
  * The Rollup Builder's part of Where Used: every
  * rollup definition that counts, filters, sorts on, travels through or writes to the target.
- * Core finds this class by name (`WhereUsedExtensions`) and adds its answer to the one list.
+ * Core finds this class by name (`ModuleExtensions`) and adds its answer to the one list.
  *
  * Definitions are read in system mode: Core's controller has already checked Manage BarnCRM
  * Settings, and a definition is setup, not organization data. The relationship path is read
@@ -14,7 +14,7 @@ public with sharing class RollupsWhereUsedExtension implements WhereUsedExtensio
 
 	@NamespaceAccessible
 	public RollupsWhereUsedExtension() {
-		// Built by name from Core (WhereUsedExtensions), so it needs a public constructor.
+		// Built by name from Core (ModuleExtensions), so it needs a public constructor.
 	}
 
 	public List<WhereUsedService.Reference> references(WhereUsedService.Target target) {

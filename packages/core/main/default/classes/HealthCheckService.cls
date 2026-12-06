@@ -9,8 +9,8 @@
  * (`healthCheckPanel`) shows the report on the Org Checkup tab.
  *
  * A dependent package that owns data Core may not name (a gift, a receipt, an accounting
- * period) adds its own findings through `HealthCheckExtension`, found by `HealthCheckExtensions` with
- * `Type.forName`, never by Core learning what a gift is.
+ * period) adds its own findings through `HealthCheckExtension`, registered in its catalog row and
+ * found through `ModuleExtensions`, never by Core learning what a gift is.
  *
  * Every check is isolated. A check that throws becomes a finding of its own and is written
  * to the Error Log; the other checks still run, because a report that hides eight answers
@@ -143,9 +143,12 @@ public with sharing class HealthCheckService {
 		if (String.isBlank(fixKey)) {
 			return null;
 		}
-		for (HealthCheckFixExtension fixer : HealthCheckExtensions.fixExtensions()) {
-			if (fixer.fixLabel(fixKey) != null) {
-				return fixer;
+		for (Object extension : ModuleExtensions.all(HealthCheckExtension.class)) {
+			if (extension instanceof HealthCheckFixExtension) {
+				HealthCheckFixExtension fixer = (HealthCheckFixExtension) extension;
+				if (fixer.fixLabel(fixKey) != null) {
+					return fixer;
+				}
 			}
 		}
 		return null;
@@ -511,13 +514,16 @@ public with sharing class HealthCheckService {
 	 * Findings a dependent package adds through `HealthCheckExtension`, isolated the same way a check that throws is: the rest of the report still
 	 * stands, and the failure is written to the Error Log rather than shown as this package's
 	 * own answer. An extension the run reaches near the limits is added to `skipped` instead;
-	 * `only`, when not null, limits the run to those keys.
+	 * `only`, when not null, limits the run to those keys. Each extension is keyed by the name
+	 * a failure of it is reported under (its module's catalog name in lower case:
+	 * `giving_extension`), so one that throws never hides another's.
 	 */
 	@NamespaceAccessible
 	public static List<Finding> extensionFindings(List<String> skipped, Set<String> only) {
 		List<Finding> all = new List<Finding>();
-		Map<String, HealthCheckExtension> byKey = HealthCheckExtensions.findAll();
-		for (String key : byKey.keySet()) {
+		Map<String, Object> byModule = ModuleExtensions.byModule(HealthCheckExtension.class);
+		for (String module : byModule.keySet()) {
+			String key = module.toLowerCase() + '_extension';
 			if (only != null && !only.contains(key)) {
 				continue;
 			}
@@ -526,7 +532,7 @@ public with sharing class HealthCheckService {
 				continue;
 			}
 			try {
-				List<Finding> extra = byKey.get(key).findings();
+				List<Finding> extra = ((HealthCheckExtension) byModule.get(module)).findings();
 				if (extra != null) {
 					all.addAll(extra);
 				}
