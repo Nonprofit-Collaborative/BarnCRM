@@ -5,16 +5,16 @@
         <categories>DataJobs</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Data job history: heading of the list of every kind of job</shortDescription>
-        <value>Data Jobs</value>
+        <shortDescription>Job History: heading of the list of every kind of job</shortDescription>
+        <value>Job History</value>
     </labels>
     <labels>
         <fullName>Core_DataJobs_Empty</fullName>
         <categories>DataJobs</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Data job history: empty state heading, nothing to list</shortDescription>
-        <value>No Data Jobs Yet</value>
+        <shortDescription>Job History: empty state heading, nothing to list</shortDescription>
+        <value>No Jobs Yet</value>
     </labels>
     <labels>
         <fullName>Core_DataJobs_Show</fullName>

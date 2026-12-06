@@ -34,7 +34,7 @@ query first. It is the top of the **Bulk Editor** tab, and it walks you down one
 Bulk Editor is a new front for the same bulk update engine
 ([Bulk Editor runs and undo](bulk-update.md)): the preview is worked out by the code the run uses, the run
 is a Bulk Editor job in the background with your own access, every change is journaled, and
-each run is listed under **Data Jobs** right below the cards with its **Undo**, for as
+each run is listed under **Job History** right below the cards with its **Undo**, for as
 long as an import can be undone.
 
 ## 2. How to Turn It On
@@ -65,7 +65,7 @@ Maria wants every volunteer in Springfield whose **Title** is empty to read `Vol
    contacts." Press **Run**.
 7. The progress bar fills. When it finishes, the card says how many were updated, how many
    already held the value and how many failed, with each reason. To put it back, press
-   **Undo** on the run under **Data Jobs**.
+   **Undo** on the run under **Job History**.
 
 ## 4. How It Compares to a Bulk Editor Run from Record Finder
 

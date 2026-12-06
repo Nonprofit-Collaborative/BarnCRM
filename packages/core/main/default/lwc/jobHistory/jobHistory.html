@@ -127,7 +127,16 @@
                                 <div class="slds-grid slds-grid_vertical-align-center">
                                     <div class="slds-col">
                                         <p class="slds-text-title_bold">
-                                            {row.title}
+                                            <template lwc:if={row.opensRecord}>
+                                                <lightning-button
+                                                    variant="base"
+                                                    data-id="open-record"
+                                                    data-record-id={row.id}
+                                                    label={row.title}
+                                                    onclick={handleOpenRecord}
+                                                ></lightning-button>
+                                            </template>
+                                            <template lwc:else>{row.title}</template>
                                             <c-barn-status-badge
                                                 class="slds-var-m-left_x-small"
                                                 data-id="status-badge"

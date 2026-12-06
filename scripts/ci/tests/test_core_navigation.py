@@ -39,6 +39,12 @@ def tabs(app):
     return [tab.text for tab in root.findall("m:tabs", NS)]
 
 
+# Tab pairs that show the same records and so share one icon: Job History lists the job runs
+# whose object tab (Merge_Journal__c, Job Runs) is in no app's navigation and opens from the
+# App Launcher for its list views.
+SAME_RECORDS = [{"Job_History", "Merge_Journal__c"}]
+
+
 class CoreTabMotifs(unittest.TestCase):
     def test_each_core_tab_names_its_real_icon_once(self):
         self.assertEqual(len(MOTIFS), 100)
@@ -59,6 +65,8 @@ class CoreTabMotifs(unittest.TestCase):
                 label, MOTIFS[number - 1], f"{name}: Custom{number} is {MOTIFS[number - 1]}"
             )
             for other_package, other in seen.get(number, []):
+                if {name, other} in SAME_RECORDS:
+                    continue
                 self.assertFalse(
                     other_package == package or "core" in (package, other_package),
                     f"{name} and {other} share Custom{number}",
@@ -229,7 +237,9 @@ class CoreAppOrder(unittest.TestCase):
         self.assertNotIn("Import_Row__c", admin)
         # Automation is its own tab, then Org Checkup, before Error Log.
         # The Org Optimizer module adds its tab when installed (its catalog row's Admin_Tabs__c).
-        # The Run Log tab sits just before Error Log.
+        # The Job History tab sits after Org Checkup; the Job Runs object tab, for its list
+        # views, opens from the App Launcher, not the nav.
+        self.assertNotIn("Merge_Journal__c", admin)
         self.assertEqual(
             admin,
             [
@@ -238,7 +248,7 @@ class CoreAppOrder(unittest.TestCase):
                 "Duplicate_Matching",
                 "Automation",
                 "Org_Checkup",
-                "Merge_Journal__c",
+                "Job_History",
                 "Sample_Data",
                 "Error_Log__c",
             ],

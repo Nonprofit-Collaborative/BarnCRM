@@ -87,8 +87,8 @@ Only point it at a scratch or test org: the tests create, change and delete reco
 | | New Commitment | New on Commitments: donor, a 1,200 pledge in 4 monthly payments from today; the preview shows the payments before saving; Save opens the commitment. |
 | | Gift allocations | Edit Funds on a gift of 100: two of the test's funds at 60 and 40, Save; two allocations. |
 | | Stewardship plan template | Stewardship Plan Setup: New Plan (name, minimum amount typed), Save; Add Step (subject, days after start typed), Save; the template and its step. |
-| | Run Log: statement run | A year end statement run for 2001 (no gifts, so no statement is issued); the run appears in the Run Log, in its list view, as Receipt Run. |
-| | Run Log: thank-you run | A letter run as above; the run appears in the Run Log as Thank-You Run. |
+| | Job History: statement run | A year end statement run for 2001 (no gifts, so no statement is issued); the run appears on the Job History tab and in its Job Runs list view as Receipt Run. |
+| | Job History: thank-you run | A letter run as above; the run appears in Job History as Thank-You Run. |
 | `volunteers.spec.js` | Job, shift, sign-up | New Volunteer Job on its tab, a shift on it, Add Sign-Up on the shift; one sign-up for the person. |
 | `forms.spec.js` | Publish and submit | A draft form asking name and email; Publish in the Form Builder; Fill In tab, Submit; a submission and the person it added. |
 | `events.spec.js` | Ticket type and attendee | An event; Tickets, New Ticket Type; Registrations, New Registration on that ticket; one registration for the person. |
@@ -113,13 +113,13 @@ Only point it at a scratch or test org: the tests create, change and delete reco
 | `mirror.spec.js` | Campaign Sync | Copy appeals to campaigns on; the Campaign Sync page says it is on; a new appeal gets its Campaign. |
 | | Opportunity Sync | Opportunity Sync direction Gifts to Opportunities; the page shows the direction; a new gift gets a won Opportunity for its amount. |
 
-## Run Log Tests
+## Job History Tests
 
-Receipt and thank-you runs are kept in the Run Log (Core's Merge Journal object, with
-a Kind field naming the run). Each of the two Run Log tests starts a run, finds its row, opens
-the Run Log tab in BarnCRM Fundraising, picks the list view for its kind (Receipt Runs,
-Thank-You Runs), sees the row listed, and opens it. They skip when the Run
-Log tab is not in the org.
+Receipt and thank-you runs are Job Run records (Core's `Merge_Journal__c` object, with
+a Kind field naming the run). Each of the two Job History tests starts a run, finds its row,
+opens the Job History tab in BarnCRM Fundraising and sees the run listed, then opens the list
+view for its kind (Receipt Runs, Thank-You Runs), sees the row listed, and opens it. They skip
+when the Job History tab is not in the org.
 
 ## Screens That Send JSON Text
 
@@ -156,8 +156,8 @@ whose name or last name holds the marker. The things a test can leave behind:
 | Change a setting | Days to keep Error Log entries at 364 or 365 instead of its value before |
 | Gift batch | The batch, its lines and its two gifts (a batch whose gifts were created may refuse deletion) |
 | Issue a receipt | The receipt, its PDF and the gift (a receipted gift is locked); Organization legal name left as `Zze2e Test Nonprofit` when it was blank |
-| Letter thank-yous, Run Log thank-you run | The letter rule (named with the marker), the gift, its thank-you, the run and its letter file; Send thank-yous left on |
-| Run Log statement run | The run row (a 2001 run with no statements) |
+| Letter thank-yous, Job History thank-you run | The letter rule (named with the marker), the gift, its thank-you, the run and its letter file; Send thank-yous left on |
+| Job History statement run | The run row (a 2001 run with no statements) |
 | Volunteers | The job (named with the marker), its shift and the sign-up |
 | Form Builder | The form (named with the marker), its version and the submission |
 | Events | The event (named with the marker), its ticket type, registration and attendee |

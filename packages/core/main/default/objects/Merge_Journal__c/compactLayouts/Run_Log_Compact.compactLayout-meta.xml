@@ -6,5 +6,5 @@
   <fields>Status__c</fields>
   <fields>Started__c</fields>
   <fields>Finished__c</fields>
-  <label>Run Log Compact Layout</label>
+  <label>Job Run Compact Layout</label>
 </CompactLayout>

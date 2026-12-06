@@ -75,7 +75,7 @@ reason is in the job's log and the Error Log. Without the Integration Builder, a
 ## 4. Bringing Records Back
 
 - **Within the undo window, if you did not empty the Recycle Bin:** open **Data Manager**,
-  **Data Jobs**, and select **Undo** beside the job, as for any bulk delete. The records come
+  **Job History**, and select **Undo** beside the job, as for any bulk delete. The records come
   back with their Ids, relationships and related records.
 - **Later, or after emptying the Recycle Bin:** load the file with **Load one object** on the
   **Super Importer** tab ([Importing](importing.md)). The file's headings are field API names, so each

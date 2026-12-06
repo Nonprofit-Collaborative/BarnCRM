@@ -102,7 +102,7 @@ const SALESFORCE_TILES = [
 
 /**
  * The Data Manager tab (admin guide data-manager.md), built on the UX kit: a hub of tool tiles
- * in groups, the import templates, every data job with its undo (c-data-job-history), and tiles
+ * in groups, the import templates, Job History with each data job's undo (c-job-history), and tiles
  * for Salesforce's own export, Recycle Bin and Data Import Wizard. Each tool keeps its own
  * permission check; the tiles only hide what the tool would refuse. Delete Many Records is last,
  * alone in the Careful group, and first shows in a confirmation box that the records go to the

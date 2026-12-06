@@ -1664,6 +1664,10 @@
     <visibility>Visible</visibility>
   </tabSettings>
   <tabSettings>
+    <tab>Job_History</tab>
+    <visibility>Visible</visibility>
+  </tabSettings>
+  <tabSettings>
     <tab>Merge_Journal__c</tab>
     <visibility>Visible</visibility>
   </tabSettings>

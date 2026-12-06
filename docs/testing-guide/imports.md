@@ -204,8 +204,8 @@ Jana,Stone,jana.stone@example.org,77 Match Lane,Springfield,IL,62702
 | 5 | Select **Next**. | **What each row does** offers update choices only, for example **Update by record ID** and **Update by a field you choose**; **Create new records** is not offered for accounts. |
 | 6 | Choose **Update by record ID** and select **Preview**. | **Would update** 1, **Would be rejected** 0. |
 | 7 | Select **Import All {n} Rows**. Open Bayview Hardware. | **Phone** reads `555-0199`. |
-| 8 | Open the **Data Manager** tab. | **Import Templates** lists **Test org phone update**. **Data Jobs** lists the import first. |
-| 9 | In **Data Jobs**, select **Undo** beside the import. | The box shows **Changed values to put back** 1 and 0 people, households and organizations to remove. |
+| 8 | Open the **Data Manager** tab. | **Import Templates** lists **Test org phone update**. **Job History** lists the import first. |
+| 9 | In **Job History**, select **Undo** beside the import. | The box shows **Changed values to put back** 1 and 0 people, households and organizations to remove. |
 | 10 | Select **Undo This Import**, then **Refresh** until the job reads **Undone**. Open Bayview Hardware. | **Phone** is back to the value you noted. |
 
 **Cleanup:** none (the test template may stay; it changes nothing on its own).
@@ -551,7 +551,7 @@ ana.rowe@example.org,Rivergate Library,Volunteer,true,2026-03-01
 | 3 | Press **Load Files**. | A progress line counts the files, then the panel says 2 files were saved. **Recent Loads** lists the job. |
 | 4 | Open contact A and contact B. | A's **Files** list shows **Pledge**; B's shows **b**. You own both. |
 | 5 | On B's file, upload a new version. Then in **Recent Loads** select **Undo Load**, type 2 and press **Delete the Files**. | The load is undone: **Pledge** is deleted; B's file is kept, and the job's run log counts it as kept. |
-| 6 | Open **Data Jobs** on Data Manager and filter by **Files imports**. | The job shows **Undone** with no Undo. |
+| 6 | Open **Job History** on Data Manager and filter by **Files imports**. | The job shows **Undone** with no Undo. |
 | 7 | Choose a zip whose manifest is inside a folder. | The panel says the zip has no manifest.csv at its top. |
 
 **Cleanup:** delete B's kept file.

@@ -48,5 +48,5 @@ are shared with everyone who uses Bulk Editor, and a saved list changes no recor
 
 ## Undoing a Change
 
-Every run is listed under **Data Jobs**, below the steps. Press **Undo** on it and confirm
+Every run is listed under **Job History**, below the steps. Press **Undo** on it and confirm
 the number. A value someone changed since your run is kept.

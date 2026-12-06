@@ -249,16 +249,17 @@ Recorded here rather than hidden, because each may change what you see:
    or after the run rather than during it.
 3. **The speed of a very large year-end run has not been measured.** If you have tens of
    thousands of donors, run your statements early in January rather than the night before you
-   want to post them, and watch the run's record on the **Run Log** tab (the **Receipt Runs**
-   list view).
+   want to post them, and watch the run on the **Job History** tab (or the **Receipt Runs**
+   list view of **Job Runs**).
 
-## Statement Runs on the Run Log
+## Statement Runs in Job History
 
-Each year-end statement run is a **Run Log** record of Kind **Receipt Run**, on the **Run Log**
-tab in Fundraising. It shows the type and statement year, the status, when it started and
+Each year-end statement run is a **Job Run** record of Kind **Receipt Run**, listed on the
+**Job History** tab in Fundraising (select it to open the record). It shows the type and statement year, the status, when it started and
 finished, how many donors it examined (**Processed**), how many statements it issued
 (**Produced**), how many chunks failed (**Errors**), and the receipts it issued in its
-**Receipts** related list. The **Receipt Runs** list view lists them all. Everyone with a
+**Receipts** related list. The **Receipt Runs** list view of **Job Runs**, from the App
+Launcher, lists them all. Everyone with a
 Fundraising permission set sees every statement run, whoever started it, so the team can tell
 whether this year's run has already happened. Runs are kept until someone deletes them.
 
@@ -267,6 +268,6 @@ whether this year's run has already happened. Runs are kept until someone delete
 | What you want to report on | Object |
 |---|---|
 | Each document issued, its number, status and amount | Receipt |
-| Each generation run, its counts and outcome | Run Log, filtered on Kind **Receipt Run** |
+| Each generation run, its counts and outcome | Job Run, filtered on Kind **Receipt Run** |
 | The number series and where each one has got to | Receipt Number Sequence |
 | The letters themselves | Receipt Template |

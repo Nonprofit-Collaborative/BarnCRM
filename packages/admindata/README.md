@@ -122,7 +122,7 @@ BarnCRM households in place. In beta.
 
 - Fields on Core objects: `Import_Batch__c.Migration_Journal__c` and `Migration_Step__c` (the
   run and step a data job loads), `Merge_Journal__c.Kit__c` (a run's kit). Runs and adoptions
-  are Run Log rows.
+  are Job Run records, listed in Job History.
 - Apex: `MigrationKitService` (kits, a run's view, actions, the source reader),
   `MigrationStageBatch` (stages a source into an Import Batch), `MigrationController`,
   `NpspHouseholdAdoptionService`, `NpspHouseholdAdoptionBatch` (adopt and undo),

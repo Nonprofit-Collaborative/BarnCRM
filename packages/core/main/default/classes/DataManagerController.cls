@@ -1,9 +1,9 @@
 /**
  * The Data Manager tab's import mappings card (admin guide data-manager.md), the tools modules
- * add to it (`ToolLinkProvider`), and the backup runs its job history lists.
+ * add to it (`ToolLinkProvider`), and the backup runs and job runs Job History lists.
  *
- * Core's own tool cards are gated by custom permission imports in the browser, and its job
- * history reads the import, bulk update and bulk delete controllers directly. The mappings are
+ * Core's own tool cards are gated by custom permission imports in the browser, and Job History
+ * reads the import, bulk update and bulk delete controllers directly. The mappings are
  * read in user mode, and only for a holder of Manage BarnCRM Settings, the permission the Import
  * tab itself requires.
  */
@@ -123,6 +123,137 @@ public with sharing class DataManagerController {
 		} catch (Exception caught) {
 			throw UserErrors.wrap(caught, 'DataManagerController.getBackupRuns', true);
 		}
+	}
+
+	/** One job run (merge, migration, household adoption, key replacement, long run) as Job History lists it. */
+	public class JobRun {
+		@AuraEnabled
+		public String id;
+		@AuraEnabled
+		public String name;
+		/** The Kind's API value, which the list filters by. */
+		@AuraEnabled
+		public String kind;
+		@AuraEnabled
+		public String kindLabel;
+		/** What the run was of: a merge's record name; null when there is none to show. */
+		@AuraEnabled
+		public String detail;
+		@AuraEnabled
+		public String status;
+		@AuraEnabled
+		public Boolean running;
+		@AuraEnabled
+		public Datetime startedAt;
+		@AuraEnabled
+		public Integer processed;
+		@AuraEnabled
+		public Integer errors;
+	}
+
+	/**
+	 * The newest job runs the person may read, at most `JOB_RUNS_SHOWN` of each kind, newest
+	 * first, for Job History; null for someone who may not read job runs. Read in user mode, with
+	 * only the fields the person may read, so each audience sees its own kinds as the record page
+	 * shows them.
+	 */
+	@AuraEnabled
+	public static List<JobRun> getJobRuns() {
+		try {
+			Schema.DescribeSObjectResult described = Merge_Journal__c.SObjectType.getDescribe(
+				SObjectDescribeOptions.DEFERRED
+			);
+			if (!described.isAccessible()) {
+				return null;
+			}
+			Map<String, Schema.SObjectField> fields = described.fields.getMap();
+			List<String> selected = new List<String>{ 'Id', 'Name', 'CreatedDate' };
+			for (String field : JOB_RUN_FIELDS) {
+				if (fields.get(field).getDescribe().isAccessible()) {
+					selected.add(field);
+				}
+			}
+			Map<String, String> kindLabels = picklistLabels(fields.get('Kind__c'));
+			Map<String, String> statusLabels = picklistLabels(fields.get('Status__c'));
+			Map<String, Integer> perKind = new Map<String, Integer>();
+			List<JobRun> result = new List<JobRun>();
+			for (
+				Merge_Journal__c row : Database.queryWithBinds(
+					'SELECT ' +
+						String.join(selected, ', ') +
+						' FROM Merge_Journal__c ORDER BY CreatedDate DESC LIMIT :howMany',
+					new Map<String, Object>{ 'howMany' => JOB_RUNS_READ },
+					AccessLevel.USER_MODE
+				)
+			) {
+				String kind = (String) valueOf(row, selected, 'Kind__c');
+				Integer seen = perKind.containsKey(kind) ? perKind.get(kind) : 0;
+				if (seen >= JOB_RUNS_SHOWN) {
+					continue;
+				}
+				perKind.put(kind, seen + 1);
+				result.add(jobRunOf(row, selected, kindLabels, statusLabels));
+			}
+			return result;
+		} catch (Exception caught) {
+			throw UserErrors.wrap(caught, 'DataManagerController.getJobRuns', true);
+		}
+	}
+
+	/** Job runs Job History lists of each kind, as many as it lists of each data job kind. */
+	@TestVisible
+	private static final Integer JOB_RUNS_SHOWN = 10;
+	/** The newest job runs read to find them. */
+	private static final Integer JOB_RUNS_READ = 500;
+	/** The fields a job run row shows, each read only when the person may read it. */
+	private static final List<String> JOB_RUN_FIELDS = new List<String>{
+		'Kind__c',
+		'Status__c',
+		'Started__c',
+		'Processed__c',
+		'Errors__c',
+		'Merged_Name__c'
+	};
+	/** The statuses of a run still going, which the list keeps reading until they end. */
+	private static final Set<String> RUNNING_STATUSES = new Set<String>{ 'Running', 'In Progress', 'Queued' };
+
+	private static JobRun jobRunOf(
+		Merge_Journal__c row,
+		List<String> selected,
+		Map<String, String> kindLabels,
+		Map<String, String> statusLabels
+	) {
+		String kind = (String) valueOf(row, selected, 'Kind__c');
+		String status = (String) valueOf(row, selected, 'Status__c');
+		Datetime started = (Datetime) valueOf(row, selected, 'Started__c');
+		Decimal processed = (Decimal) valueOf(row, selected, 'Processed__c');
+		Decimal errors = (Decimal) valueOf(row, selected, 'Errors__c');
+		JobRun view = new JobRun();
+		view.id = row.Id;
+		view.name = row.Name;
+		view.kind = kind;
+		view.kindLabel = kindLabels.containsKey(kind) ? kindLabels.get(kind) : kind;
+		view.detail = (String) valueOf(row, selected, 'Merged_Name__c');
+		view.status = statusLabels.containsKey(status) ? statusLabels.get(status) : status;
+		view.running = RUNNING_STATUSES.contains(status);
+		view.startedAt = started == null ? row.CreatedDate : started;
+		view.processed = processed == null ? null : processed.intValue();
+		view.errors = errors == null ? null : errors.intValue();
+		return view;
+	}
+
+	/** A field's value when the person could read it, else null. */
+	private static Object valueOf(Merge_Journal__c row, List<String> selected, String field) {
+		return selected.contains(field) ? row.get(field) : null;
+	}
+
+	/** A picklist's labels by API value, in the person's language. */
+	private static Map<String, String> picklistLabels(Schema.SObjectField field) {
+		Map<String, String> labels = new Map<String, String>();
+		for (Schema.PicklistEntry entry : field.getDescribe().getPicklistValues()) {
+			labels.put(entry.getValue(), entry.getLabel());
+		}
+		return labels;
 	}
 
 	/** Whether the Org Optimizer module is installed, so its card shows only when it opens. */

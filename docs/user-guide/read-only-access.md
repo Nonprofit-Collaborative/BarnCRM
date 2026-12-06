@@ -39,7 +39,7 @@ queries over everything you can read. You still cannot change records.
 |---|---|---|
 | Gifts, commitments, installments, allocations, soft credits, tributes | Read them | Enter, change or delete |
 | Funds, appeals, gift batches | Read them | Create, change or post |
-| Receipts, thank-yous and rules; statement and thank-you runs on the Run Log (number, kind, status, counts and dates) | Read them | Issue receipts or send thank-yous |
+| Receipts, thank-yous and rules; statement and thank-you runs in Job History (number, kind, status, counts and dates) | Read them | Issue receipts or send thank-yous |
 | Stewardship plans and templates, donor levels | Read them | Change them |
 | Quick Gift Entry | Nothing: the tab is not given | Enter gifts |
 | Fundraising reports and dashboards | Run them and view dashboards | Create or change reports and dashboards |

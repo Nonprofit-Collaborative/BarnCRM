@@ -38,7 +38,7 @@ the standard **Accounts** tab instead, you see **Accounts** in place of **Househ
 **Organizations**: open its list view menu for **Households** or **Organizations** (or both
 kinds of tab, if your admin chose Both). **BarnCRM Admin Console**
 has **BarnCRM Settings**, **Data Manager**, **Duplicate Manager**, **Automation Control**,
-**Org Checkup**, **Run Log**, **Sample Data** and **Error Log**, plus **Org Optimizer** where
+**Org Checkup**, **Job History**, **Sample Data** and **Error Log**, plus **Org Optimizer** where
 your admin installed the optional Admin and Data Management package, and each installed
 module's admin pages. You see only the tabs your access allows, so your menu may be shorter. **Record Finder**,
 **Super Importer** and **Bulk Editor** are not in the navigation: open them from their
@@ -210,12 +210,12 @@ tool you may use, in short groups:
 
 Deleted records go to the Recycle Bin, not away for good: choosing **Delete Many Records**
 first shows a box that says so. Choose **Continue** to go on to Record Finder, or **Cancel** to stay on
-Data Manager. You can undo a bulk delete from **Data Jobs** for up to 15 days.
+Data Manager. You can undo a bulk delete from **Job History** for up to 15 days.
 
 1. Choose the tile you want: anywhere on it works. Not sure which? Type the task in **What Do
    You Want to Do?** above the tiles (for example "find people without email") and choose a
    result to open its tool.
-2. Under **Data Jobs**, use **Show** to filter to **All**, **Bulk Editor runs** or **Bulk
+2. Under **Job History**, use **Show** to filter to **All**, **Bulk Editor runs** or **Bulk
    deletes**, and press **Refresh** to see the latest.
 
 You should see: your recent jobs, newest first, each with its counts and an **Undo** while

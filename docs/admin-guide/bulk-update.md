@@ -6,7 +6,7 @@
 one go. The **Bulk Editor** tile on the Data Manager tab opens it, and the same page opens
 from [Record Finder](find.md): run a search, then choose **Change Records**, **Bulk Editor**, and
 Bulk Editor opens already filled in with the search's kind of record and conditions
-(there is no second change screen in Record Finder). The **Open Record Finder** button under **Data Jobs** on the
+(there is no second change screen in Record Finder). The **Open Record Finder** button under **Job History** on the
 Bulk Editor page opens Record Finder with a note. For each field
 you choose one of:
 
@@ -33,7 +33,7 @@ record, as they do on any save. A record that is refused is listed with the reas
 still save.
 
 Values you change by editing Record Finder's results table ([Record Finder](find.md), section 7.6) are saved
-the same way, and each save is listed with the Bulk Editor runs under **Data Jobs** on the **Data Manager** tab, its
+the same way, and each save is listed with the Bulk Editor runs under **Job History** on the **Data Manager** tab, its
 run log starting "Edited in Record Finder", with the same undo.
 
 ## 2. How to Turn It On
@@ -44,7 +44,7 @@ run log starting "Edited in Record Finder", with the same undo.
    let a staff member run Bulk Editor without making them an admin, assign them the **BarnCRM Bulk
    Update** and **BarnCRM Record Finder and Export** permission sets (BarnCRM Settings, Access,
    Extra Permissions). Neither grants access to any record or field.
-   A person without both sees no Bulk Editor runs under **Data Jobs** on the **Data Manager** tab,
+   A person without both sees no Bulk Editor runs under **Job History** on the **Data Manager** tab,
    and no error.
 2. Optional: open **BarnCRM Settings**, choose **General**, open **Limits and Retention**, and set **Bulk Editor run limit**
    (default 48,000). A Bulk Editor run that matches more records than this is refused before it
@@ -77,7 +77,7 @@ Springfield should now say "Springfield" with a capital S; some were typed in lo
    were updated, how many already held the new value and how many failed, with the reason for
    each failure. The job's run log, on the Data Job record, also says how many no longer matched
    the query.
-7. To undo it, open the **Data Manager** tab. Find the job under **Data Jobs** (choose **Super
+7. To undo it, open the **Data Manager** tab. Find the job under **Job History** (choose **Super
    Transformer runs** in **Show** to list only those), press **Undo**, type the number, and confirm.
    The list shows your own Bulk Editor runs. Someone who manages BarnCRM Settings can tick **Show
    everyone's jobs** to see and undo anyone's.

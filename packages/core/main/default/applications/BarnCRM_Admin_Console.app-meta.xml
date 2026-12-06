@@ -50,7 +50,7 @@
   </actionOverrides>
   <actionOverrides>
     <actionName>View</actionName>
-    <comment>Run Log</comment>
+    <comment>Job Run</comment>
     <content>Run_Log_Record_Page</content>
     <formFactor>Large</formFactor>
     <type>Flexipage</type>
@@ -58,7 +58,7 @@
   </actionOverrides>
   <actionOverrides>
     <actionName>View</actionName>
-    <comment>Run Log</comment>
+    <comment>Job Run</comment>
     <content>Run_Log_Record_Page</content>
     <formFactor>Small</formFactor>
     <type>Flexipage</type>
@@ -72,7 +72,7 @@
   </brand>
   <description>
     The administrators' app with console navigation: BarnCRM Settings, the data tools,
-    Duplicate Manager, Automation Control, Org Checkup, Run Log, Sample Data and Error Log, plus
+    Duplicate Manager, Automation Control, Org Checkup, Job History, Sample Data and Error Log, plus
     each
     installed module's admin tools, open side by side.
   </description>
@@ -88,7 +88,7 @@
   <tabs>Duplicate_Matching</tabs>
   <tabs>Automation</tabs>
   <tabs>Org_Checkup</tabs>
-  <tabs>Merge_Journal__c</tabs>
+  <tabs>Job_History</tabs>
   <tabs>Sample_Data</tabs>
   <tabs>Error_Log__c</tabs>
   <uiType>Lightning</uiType>
@@ -109,7 +109,7 @@
       <tab>Org_Checkup</tab>
     </mappings>
     <mappings>
-      <tab>Merge_Journal__c</tab>
+      <tab>Job_History</tab>
     </mappings>
     <mappings>
       <tab>Sample_Data</tab>

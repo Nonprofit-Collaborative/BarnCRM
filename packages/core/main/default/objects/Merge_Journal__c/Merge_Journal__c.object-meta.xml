@@ -3,10 +3,11 @@
   <compactLayoutAssignment>Run_Log_Compact</compactLayoutAssignment>
   <deploymentStatus>Deployed</deploymentStatus>
   <description>
-    The Run Log: what a BarnCRM tool or job keeps so it can show progress or be undone, one row
+    Job Runs: what a BarnCRM tool or job keeps so it can show progress or be undone, one row
     per item, by Kind: Merge (one merge), Migration (one Migration Kit run), Household Adoption (one
     adopted Account), Connection (one replaced connector key), Receipt Run
-    and Acknowledgment Run. Every query reads one kind. Public Read
+    and Acknowledgment Run. Every tool's query reads its own kind; Job History lists the newest
+    of every kind beside the data jobs. Public Read
     Only: each audience's permission set grants the object and only its own kinds' fields, so
     someone outside an audience sees that a row exists (number, kind, status, dates) and nothing
     it holds. BarnCRM processes write the rows; BarnCRM Admin changes all of them.
@@ -20,13 +21,13 @@
   <enableSharing>true</enableSharing>
   <enableStreamingApi>true</enableStreamingApi>
   <externalSharingModel>Private</externalSharingModel>
-  <label>Run Log</label>
+  <label>Job Run</label>
   <nameField>
-    <displayFormat>RL-{000000}</displayFormat>
-    <label>Run Log Number</label>
+    <displayFormat>JR-{000000}</displayFormat>
+    <label>Job Run Number</label>
     <type>AutoNumber</type>
   </nameField>
-  <pluralLabel>Run Logs</pluralLabel>
+  <pluralLabel>Job Runs</pluralLabel>
   <sharingModel>Read</sharingModel>
   <visibility>Public</visibility>
 </CustomObject>

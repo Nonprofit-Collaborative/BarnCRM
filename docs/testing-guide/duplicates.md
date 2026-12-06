@@ -355,7 +355,7 @@ Before you start: an org from [Before you test](before-you-test.md) on the Perso
 
 ## T-DUP-24: Match Reasons and Merges Share Objects With Other Records
 
-**Purpose:** Confirm match reasons, now stored on Duplicate Dismissal, and merges, stored in the Run Log, behave as before and never mix with other records.
+**Purpose:** Confirm match reasons, now stored on Duplicate Dismissal, and merges, stored as Job Run records, behave as before and never mix with other records.
 **Prerequisites:** T-DUP-22 step 5 done, before its cleanup (a pair found by a match source is listed); admin with BarnCRM Admin; Workbench or the Developer Console for queries.
 
 | Step | Action | Expected result |
@@ -363,6 +363,6 @@ Before you start: an org from [Before you test](before-you-test.md) on the Perso
 | 1 | Read the pair's reason on the review list, then note the dismissal count on the panel. | The reason names the Address source, as before. The count does not include the reason. |
 | 2 | Query `SELECT Kind__c, Pair_Key__c, Reason__c FROM Duplicate_Dismissal__c`. | One row of Kind **Match Reason** whose Pair Key is the suggestion's 18 character Id. |
 | 3 | Dismiss the pair with a reason, then repeat the query. | One row of Kind **Dismissal** for the pair; the Match Reason row is gone with its suggestion. The panel's count goes up by one. |
-| 4 | Run T-DUP-16 to merge one exact pair, then query `SELECT Kind__c, Status__c FROM Merge_Journal__c WHERE Kind__c = 'Merge'`. | One row, Kind **Merge**, Status **Merged**. **Recent Runs** lists the run with **Undo**, as before; Run Log rows of other kinds (migration runs, household adoptions, receipt and thank-you runs) never appear there or under **Recent Merges**. |
+| 4 | Run T-DUP-16 to merge one exact pair, then query `SELECT Kind__c, Status__c FROM Merge_Journal__c WHERE Kind__c = 'Merge'`. | One row, Kind **Merge**, Status **Merged**. **Recent Runs** lists the run with **Undo**, as before; Job Run records of other kinds (migration runs, household adoptions, receipt and thank-you runs) never appear there or under **Recent Merges**. |
 
 **Cleanup:** Undo the merge (T-DUP-17), delete the dismissal and the Zztest addresses.

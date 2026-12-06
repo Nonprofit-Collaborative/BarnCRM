@@ -26,7 +26,7 @@ Beta, offered in both editions, not installed by default.
 
 - `ConnectorConnections`: the connection rules: names `BarnConn_rest_*`, the four auth
   kinds (API key header, Bearer, Basic, Secret URL), URL and header checks, the refusal of any
-  credential BarnCRM did not create, the BarnCRM Connections access set, the Run Log entry
+  credential BarnCRM did not create, the BarnCRM Connections access set, the Job Run record
   on a key replaced, redacted error logs.
 - `ConnectorOrg`: the seam over `ConnectApi.NamedCredentials` and the setup objects, faked in tests.
 - `ConnectorConnectionsController` and `c/superConnector`, `c/connectorKeyForm`: the Super
