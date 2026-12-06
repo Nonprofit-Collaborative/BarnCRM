@@ -85,6 +85,7 @@ page, even if that puts it out of reading order.
 | [Payments](payments.md) | PAY | 12 | Settings and Org Checkup, scheduling from Payments Setup, write-only keys and the mode check, Stripe and PayPal test payments end to end, partial and full refunds, each event used once and forged events refused, abandoned checkouts, staff and read only access, automatic recurring payments with Stripe (renewals, failed charges, card updates, cancellations), payment dates in the org's time zone, events kept, one processor's outage |
 | [Memberships](memberships.md) | MEM | 13 | Memberships Home; Membership at a Glance; levels and access, dates filled on save, renewing by hand, gift and recurring gift renewals, lapse to Grace and Lapsed, reminders, dues paid online, the member directory portal, the Memberships Essentials kit, erasure, the org's date for every user |
 | [Accessibility and mobile](accessibility-and-mobile.md) | A11Y | 10 | Keyboard, focus, screen reader labels, zoom, Salesforce mobile app |
+| [Golden money scenarios](golden-money-scenarios.md) | | | Seven small money scenarios with totals worked out by hand, each matched by an Apex test: gifts and fund totals, soft credits and donor levels, pledge installments, receipt deductible amounts, membership dues, event tickets with fair market value, grant payments and restricted balance. Walk through them before a package version is promoted. |
 
 ## Smoke List (Every Build, About One Hour)
 
