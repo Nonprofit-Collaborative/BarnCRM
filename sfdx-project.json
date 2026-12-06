@@ -13,16 +13,6 @@
       "postInstallScript": "CorePostInstall"
     },
     {
-      "path": "packages/rollups",
-      "default": false,
-      "package": "BarnCRM Rollup Builder",
-      "versionName": "v1.0",
-      "versionNumber": "1.0.0.NEXT",
-      "definitionFile": "config/scratch-defs/sales-cloud.json",
-      "postInstallScript": "RollupsPostInstall",
-      "dependencies": [{ "package": "BarnCRM Core", "versionNumber": "1.0.0.LATEST" }]
-    },
-    {
       "path": "packages/nonprofit",
       "default": false,
       "package": "BarnCRM Nonprofit",
@@ -30,10 +20,7 @@
       "versionNumber": "1.0.0.NEXT",
       "definitionFile": "config/scratch-defs/sales-cloud.json",
       "postInstallScript": "NonprofitPostInstall",
-      "dependencies": [
-        { "package": "BarnCRM Core", "versionNumber": "1.0.0.LATEST" },
-        { "package": "BarnCRM Rollup Builder", "versionNumber": "1.0.0.LATEST" }
-      ]
+      "dependencies": [{ "package": "BarnCRM Core", "versionNumber": "1.0.0.LATEST" }]
     },
     {
       "path": "packages/forms",
@@ -53,16 +40,6 @@
       "versionNumber": "1.0.0.NEXT",
       "definitionFile": "config/scratch-defs/sales-cloud.json",
       "postInstallScript": "EventsPostInstall",
-      "dependencies": [{ "package": "BarnCRM Core", "versionNumber": "1.0.0.LATEST" }]
-    },
-    {
-      "path": "packages/payments",
-      "default": false,
-      "package": "BarnCRM Payments",
-      "versionName": "v1.0",
-      "versionNumber": "1.0.0.NEXT",
-      "definitionFile": "config/scratch-defs/sales-cloud.json",
-      "postInstallScript": "PaymentsPostInstall",
       "dependencies": [{ "package": "BarnCRM Core", "versionNumber": "1.0.0.LATEST" }]
     },
     {
