@@ -7,7 +7,7 @@
 # loads the sample data, upgrades every package to version N, and checks again: installed
 # versions, Org Checkup, Error Log, record counts and smoke assertions. With
 # --uninstall-check it then removes one module and checks that Core still works and that the
-# module left nothing behind (plan Principle 3). See docs/contributor-guide/ci.md, "Package
+# module left nothing behind. See docs/contributor-guide/ci.md, "Package
 # install and upgrade test".
 #
 # WHY IT REFUSES TO RUN TODAY. It installs real package versions, which need the namespace,
