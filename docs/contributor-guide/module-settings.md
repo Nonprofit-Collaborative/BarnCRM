@@ -77,7 +77,7 @@ A row that names only `Section__c` still shows (in More, in a box titled with it
 place it:
 
 1. Keep `Section__c`. If it names a box rather than a page (`Households`, `Relationships`), set
-   `Section__c` to the page (`People and Households`) and `Box__c` to the old name.
+   `Section__c` to the page (`People and Households`) and `Box__c` to the box it named.
 2. Add `Group__c`: the group of the page (Fundraising for Fundraising, Data for Rollups and
    Import, System for Access, Automation, Health and Error Log; see a row already on the page).
 3. Add `Box__c`: the box the row belongs in on that page. Leave it blank on a page with no

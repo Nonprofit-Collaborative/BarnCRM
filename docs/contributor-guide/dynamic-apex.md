@@ -424,12 +424,11 @@ insert runs it once per 200 records.
   `CustomPermissionSelector.holdersOverride`, the resolver overrides in section 3,
   `CampaignSyncService.unavailableForTest` (Campaign absent: `CampaignSyncUnavailableTest`),
   `HealthCheckOrgShapeChecks.giftSyncInstalledOverride`.
-- **Test orgs:** `barn-pa` (Person Accounts) and the other test orgs (see [ci.md](ci.md)) have the
-  Sales Cloud objects. Every feature-present branch runs on them; no feature-absent branch
-  does.
-- **Known gap:** no org runs the Platform-only shape. A scratch org cannot remove the
-  standard objects, and the four-shape test matrix does not run (ci.md, opening section).
-  Absent-object paths are covered only by the seams above and by the static gates in
+- **Test orgs:** every test org (see [Environment](environment.md#test-org-shapes-and-snapshots))
+  has the Sales Cloud objects. Every feature-present branch runs on them; no feature-absent
+  branch does.
+- **Known gap:** no org run proves the Platform-only shape, because even a Platform-only
+  scratch org keeps the standard objects ([CI](ci.md#the-test-org)). Absent-object paths are covered only by the seams above and by the static gates in
   section 2. A manual check on a real Platform-license org is still to do.
 - **Opportunity absent:** `OpportunityMirrorService.unavailableForTest` hides Opportunity and
   its contact roles; `OpportunityMirrorUnavailableTest` runs that path. Each Mirror test that
