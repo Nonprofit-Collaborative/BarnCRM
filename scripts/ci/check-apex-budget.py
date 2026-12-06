@@ -59,16 +59,18 @@ CAPS = {
     # controller), Automation Control, namespace readiness helpers, bulk
     # delete and Archive by Query, and the extension seams the modules plug into. Governance
     # Hub (boards, policies, compliance, agreements and the GDPR set) is a Core feature, off
-    # until turned on. Optional pieces (Admin and Data Management) live in their own packages to
-    # keep Core under its 2,000,000 target. A component may call only Apex in its own package,
+    # until turned on. Rollup Builder (the rollup engine, NPSP customizable rollup import, the
+    # large parent throttle, the processor request stamp and the nightly batch) is a Core tool,
+    # on by default. Payments (checkout, receiver, processing, Org Checkup, the Payments Setup
+    # page, Stripe subscriptions and Update Card, PayPal one-time orders, sharing through a
+    # group and a Queue Key on Payment_Event__c) is a Core tool shown once a module that charges
+    # is installed. Those two put Core above its 2,000,000 target; the cap is their combined
+    # measured size plus about 1,000. Optional pieces (Admin and Data Management) live in their
+    # own packages. A component may call only Apex in its own package,
     # so Core carries @NamespaceAccessible twins of the calls other packages' components make
     # into Core. The access sync walks every module as one chained job, so the nightly run's
     # access step queues one job, and switch jobs start once their settings save is in effect.
-    "core": 1_892_000,
-    # Rollups: the rollup engine, NPSP customizable rollup import, the large parent throttle,
-    # the processor request stamp and the nightly batch (weekly full sweep plus a nightly pass
-    # over what changed). Module wiring is Core's catalog data.
-    "rollups": 371_000,
+    "core": 2_333_300,
     # Nonprofit: six areas in one package.
     # Fundraising: gifts, commitments, pledges, donor levels and the nightly donor pass, Edit
     # Funds, Quick Gift Entry, Giving at a Glance, Thank-Yous, the Ask Pipeline, donation pages
@@ -98,11 +100,6 @@ CAPS = {
     # Fundraising as gifts. The payment listener applies a whole run of payments at once (one
     # query per object), which keeps 50 abandoned checkouts inside the SOQL limit.
     "events": 179_000,
-    # Payments: checkout, receiver, processing, Org Checkup, the Payments Setup page,
-    # Stripe subscriptions and Update Card, PayPal one-time orders, Named Credentials checks, the
-    # receiver's address token, sharing through a group, the privacy preset, and a Queue Key on
-    # Payment_Event__c so the queue read uses an index.
-    "payments": 76_800,
     # Memberships: terms, renewals, the nightly run, payment links, the Essentials kit, portal
     # and erasure seams, and online dues told to Fundraising as gifts.
     "memberships": 38_800,

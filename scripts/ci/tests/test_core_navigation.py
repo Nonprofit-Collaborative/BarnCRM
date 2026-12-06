@@ -246,6 +246,9 @@ class CoreAppOrder(unittest.TestCase):
                 "Job_History",
                 "Message_Log__c",
                 "Sample_Data",
+                "Rollup_Builder",
+                "Payments_Setup",
+                "Payment_Event__c",
                 "Error_Log__c",
             ],
         )

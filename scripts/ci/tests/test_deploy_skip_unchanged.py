@@ -162,7 +162,7 @@ class DeploySkipUnchanged(unittest.TestCase):
         self.assertIn("packages/core/main/default/customMetadata", config[0])
         modules = [r for r in requests if "packages/nonprofit" in r]
         self.assertEqual(len(modules), 1)
-        self.assertIn("packages/rollups", modules[0])
+        self.assertIn("packages/events", modules[0])
         self.assertIn("packages/forms", modules[0])
         rec = read_json(self.record())
         self.assertEqual(rec["orgId"], self.org)
@@ -183,7 +183,7 @@ class DeploySkipUnchanged(unittest.TestCase):
         self.commit_change("packages/nonprofit/README.md")
         sent = self.sent()
         self.assertIn("packages/nonprofit", sent)
-        self.assertNotIn("packages/rollups", sent)
+        self.assertNotIn("packages/events", sent)
         self.assertNotIn(OBJECTS, sent)
 
         # The gate's own test deploy, adopted: the record stays good.

@@ -40,8 +40,8 @@ import sys
 import xml.etree.ElementTree as ET
 
 NS = "http://soap.sforce.com/2006/04/metadata"
-# Core and the packages whose registry rows this check reads, including the Rollup Builder.
-PACKAGES = ("core", "rollups", "nonprofit", "events")
+# Core (Rollup Builder included) and the packages whose registry rows this check reads.
+PACKAGES = ("core", "nonprofit", "events")
 # Areas of those packages whose templates are not built yet: their rows are left out (the
 # Fundraising rollup rows name no module and start Giving_).
 UNCHECKED_MODULES = {"Giving", "Scholarships"}

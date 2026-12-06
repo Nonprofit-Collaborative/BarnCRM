@@ -12,7 +12,11 @@ packages/core/main/default/classes/DuplicateScanBatch.cls 1
 packages/core/main/default/classes/ImportNewFieldService.cls 1
 packages/core/main/default/classes/ImportUndoBatch.cls 1
 packages/core/main/default/classes/NightlyRun.cls 1
+packages/core/main/default/classes/PaymentEventProcessor.cls 4
 packages/core/main/default/classes/RecordRetentionBatch.cls 1
+packages/core/main/default/classes/RollupFullRecalcBatch.cls 2
+packages/core/main/default/classes/RollupLargeParentBatch.cls 2
+packages/core/main/default/classes/RollupNightlyBatch.cls 1
 packages/events/main/default/classes/EventCheckoutJob.cls 1
 packages/forms/main/default/classes/FormPublicProcessor.cls 2
 packages/nonprofit/main/default/classes/AskReminderBatch.cls 1
@@ -20,10 +24,6 @@ packages/nonprofit/main/default/classes/CampaignSyncBatch.cls 1
 packages/nonprofit/main/default/classes/DonorLevelBatch.cls 1
 packages/nonprofit/main/default/classes/ProgramsSharingBatch.cls 1
 packages/nonprofit/main/default/classes/ReceiptStatementBatch.cls 1
-packages/payments/main/default/classes/PaymentEventProcessor.cls 4
-packages/rollups/main/default/classes/RollupFullRecalcBatch.cls 2
-packages/rollups/main/default/classes/RollupLargeParentBatch.cls 2
-packages/rollups/main/default/classes/RollupNightlyBatch.cls 1
 
 # Started from a trigger, a platform event or a record save, where a refusal must not fail the
 # save; each has its own fallback (a nightly catch-up, a queue row, a retry).
@@ -51,7 +51,7 @@ packages/core/main/default/classes/SampleDataStageBatch.cls 1
 packages/nonprofit/main/default/classes/VolunteerLetterBatch.cls 2
 
 # Owned by another workstream in Batch K (the rollup engine, Projects); to move later.
+packages/core/main/default/classes/RollupClearBatch.cls 1
+packages/core/main/default/classes/RollupQueue.cls 2
+packages/core/main/default/classes/RollupService.cls 1
 packages/projects/main/default/classes/ProjectRevenue.cls 2
-packages/rollups/main/default/classes/RollupClearBatch.cls 1
-packages/rollups/main/default/classes/RollupQueue.cls 2
-packages/rollups/main/default/classes/RollupService.cls 1

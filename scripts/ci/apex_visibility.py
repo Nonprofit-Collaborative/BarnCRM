@@ -265,7 +265,7 @@ def module_extension_classes(root="."):
 
 # Channels where a module hands another package a class name that package builds later.
 KIT_RESOLVER = "admindata"  # MigrationKitService builds Migration_Kit__mdt.Extension_Class__c
-LISTENER_RESOLVER = "payments"  # PaymentEventProcessor builds the payment's listener name
+LISTENER_RESOLVER = "core"  # PaymentEventProcessor builds the payment's listener name
 EXPORT_RESOLVER = "core"  # ExportFinish.nameOf: Core builds the finish handler from its name
 LISTENER_VALUE = re.compile(r"'listener'\s*=>\s*(?:'(\w+)'|(\w+)(?:\s*\.\s*(\w+))?)")
 EXPORT_CALL = re.compile(

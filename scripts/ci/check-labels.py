@@ -26,7 +26,6 @@ LIMITS = {"fullName": 80, "shortDescription": 80, "value": 1000}
 PLACEHOLDER = re.compile(r"\{\d+\}")
 PLACEHOLDER_PACKAGES = {
     "core",
-    "rollups",
     "nonprofit",
     "forms",
     "events",

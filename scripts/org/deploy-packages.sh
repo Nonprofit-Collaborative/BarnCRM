@@ -9,8 +9,8 @@
 # about which of 982 things caused it. Deploying Core before Giving means the next such
 # failure names a stage.
 #
-# It also matches how the packages actually depend on each other: the Rollup Builder module
-# depends on Core, and Giving depends on both.
+# It also matches how the packages actually depend on each other: every module depends on
+# Core.
 #
 # WHY CORE IS SEVERAL STAGES. An undivided Core stage of about 900 to 1,000 components failed
 # repeatedly with UNKNOWN_EXCEPTION, zero components deployed and zero component errors: a
@@ -769,7 +769,7 @@ fi
 # undeployed this way until 2026-10-13.
 CORE_DIR="packages/core/main/default"
 CORE_STAGED=(objects customMetadata labels staticresources customPermissions notificationtypes
-  messageChannels externalCredentials classes triggers contentassets permissionsets permissionsetgroups layouts reportTypes reports dashboards flexipages applications
+  messageChannels externalCredentials namedCredentials classes triggers contentassets permissionsets permissionsetgroups layouts reportTypes reports dashboards flexipages applications
   tabs quickActions lwc prompts flows PlatformEventSubscriberConfigs)
 unstaged=()
 for dir in "$CORE_DIR"/*/; do
@@ -911,14 +911,16 @@ deploy_config_separately() {
     "${CORE_DIR}/customPermissions" \
     "${CORE_DIR}/notificationtypes" \
     "${CORE_DIR}/messageChannels" \
-    "${CORE_DIR}/externalCredentials" || return $?
+    "${CORE_DIR}/externalCredentials" \
+    "${CORE_DIR}/namedCredentials" || return $?
 }
 deploy_config() {
   if [[ "$CONFIG_STAGES" == "combined" ]]; then
-    if ! deploy_stage "Core (config: custom metadata, labels, static resources, custom permissions, notification types, message channels)" \
+    if ! deploy_stage "Core (config: custom metadata, labels, static resources, custom permissions, notification types, message channels, credentials)" \
       "${CORE_DIR}/customMetadata" "${CORE_DIR}/labels" "${CORE_DIR}/staticresources" \
       "${CORE_DIR}/customPermissions" "${CORE_DIR}/notificationtypes" \
-      "${CORE_DIR}/messageChannels" "${CORE_DIR}/externalCredentials"; then
+      "${CORE_DIR}/messageChannels" "${CORE_DIR}/externalCredentials" \
+      "${CORE_DIR}/namedCredentials"; then
       last_failure_opaque || return 1
       echo "== The one-request config deploy failed with no component error. Falling back to three stages =="
       deploy_config_separately || return $?
@@ -1007,9 +1009,8 @@ if [[ "$SOURCE_POST_INSTALL" == "1" ]]; then
 fi
 
 if [[ "$CORE_ONLY" -eq 0 ]]; then
-  # The Rollup Builder module depends on Core only, and Nonprofit depends on it,
-  # so it goes between them. --core-only leaves it out, which is
-  # how a Core-only org (no rollup engine at all) is built.
+  # Every module depends on Core, which is already in. --core-only leaves the modules out,
+  # which is how a Core-only org is built.
   #
   # FEWER MODULE STAGES. By default (MODULE_STAGES=combined) every
   # module goes in one request: the Metadata API orders the components of one request itself. On
@@ -1078,7 +1079,7 @@ if [[ "$CORE_ONLY" -eq 0 ]]; then
       deploy_modules_separately || return $?
     fi
   }
-  # A scheduled job (the Rollup Builder's "BarnCRM Rollups", Giving's acknowledgments) blocks a
+  # A scheduled job (Giving's acknowledgments, or one that uses a module's classes) blocks a
   # module's deploy as Core's does, so the jobs are paused around the module stages the same way
   # (see SCHEDULED JOBS).
   pause_scheduled_jobs packages/*/main/default/classes
@@ -1112,13 +1113,14 @@ if [[ "$CORE_ONLY" -eq 0 ]]; then
   deploy_stage "Module tabs in the BarnCRM apps" --metadata-dir "$APP_TABS_DIR" || exit $?
   rm -rf "$APP_TABS_DIR"
 
-  # A deployment is not an install, so no post-install script runs here and the shipped rollup
-  # definitions would not exist in a development org. This is the same call
-  # RollupsPostInstall and GivingPostInstall make, run once the last stage is in, so a
-  # development org holds the rollups a real install would have. It creates only what is
-  # missing. A Core-only org has no engine, so there is nothing to call. The same step gives an
-  # org with no Rollup Settings row one holding the shipped defaults (Default Rollup Mode Both,
-  # processing Background), as RollupsPostInstall does at install.
+  # A deployment is not an install, so no post-install script runs here, and Core's own steps
+  # (CorePostInstall.runAsSourceDeploy, which runs Rollup Builder's) ran before the modules were
+  # in, so the shipped rollup definitions on module objects would not exist in a development
+  # org. This is the same call RollupsPostInstall and GivingPostInstall make, run once the last
+  # stage is in, so a development org holds the rollups a real install would have. It creates
+  # only what is missing. The same step gives an org with no Rollup Settings row one holding the
+  # shipped defaults (Default Rollup Mode Both, processing Background), as RollupsPostInstall
+  # does at install.
   echo ""
   echo "== Creating the shipped rollup definitions =="
   if ! printf '%s\n' 'RollupsPostInstall.ensureSettingsRow();' 'RollupService.ensureDefaults();' |
@@ -1133,10 +1135,12 @@ if [[ "$CORE_ONLY" -eq 0 ]]; then
   # exactly what its install runs, safe on an org that already has them, and it records the
   # module in the setup marker so Org Checkup does not offer Finish Setup here (FS1). Skipped
   # with SOURCE_POST_INSTALL=0, because the Apex tests assume an org with no funds and no saved
-  # BarnCRM Settings.
+  # BarnCRM Settings. Rollup Builder's steps ran with Core's. Payments' steps run last, as
+  # Core's install runs them, only while its switch is shown (a module that charges is now
+  # here) and on, which Core's steps could not see before the modules were in.
   if [[ "$SOURCE_POST_INSTALL" == "1" ]]; then
-    SETUP_MODULES=(Rollups Giving Volunteers Programs LogicModels Funders Scholarships)
-    SETUP_MODULES+=(Forms Events Portal Payments Memberships Projects AddressVerification Reporting Connector Migration OrgOptimizer)
+    SETUP_MODULES=(Giving Volunteers Programs LogicModels Funders Scholarships)
+    SETUP_MODULES+=(Forms Events Portal Memberships Projects AddressVerification Reporting Connector Migration OrgOptimizer)
     for module in "${SETUP_MODULES[@]}"; do
       echo ""
       echo "== Running the ${module} module's setup steps =="
@@ -1146,6 +1150,13 @@ if [[ "$CORE_ONLY" -eq 0 ]]; then
         echo "Modules page with Finish Setup, which runs exactly the same steps."
       fi
     done
+    echo ""
+    echo "== Running Payments' setup steps =="
+    if ! printf '%s\n' 'if (FeatureSwitchService.isOn(FeatureSwitchService.PAYMENTS)) { new PaymentsPostInstall().runSetup(UserInfo.getUserId()); }' |
+      sf apex run --target-org "$ALIAS"; then
+      echo "Payments' setup steps did not run. Turning Payments off and on in BarnCRM Settings"
+      echo "gives its permission sets to BarnCRM's roles."
+    fi
   fi
 fi
 

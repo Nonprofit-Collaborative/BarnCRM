@@ -77,7 +77,7 @@ class PackageUpgradePlanTest(unittest.TestCase):
 
     def test_a_module_brings_the_packages_it_needs_in_order(self):
         output = self.plan("--shapes", "platform", "--packages", "nonprofit")
-        self.assertEqual(steps(output, "install-n1"), ["core", "rollups", "nonprofit"])
+        self.assertEqual(steps(output, "install-n1"), ["core", "nonprofit"])
 
     def test_plan_touches_nothing(self):
         before = subprocess.run(["git", "worktree", "list"], cwd=ROOT, capture_output=True, text=True).stdout
@@ -97,8 +97,8 @@ class PackageUpgradePlanTest(unittest.TestCase):
 
     def test_unlocked_runs_each_post_install_as_the_admin(self):
         output = self.plan("--shapes", "platform", "--type", "unlocked", "--packages", "nonprofit")
-        self.assertEqual(steps(output, "setup-n1"), ["core", "rollups", "nonprofit"])
-        self.assertEqual(steps(output, "setup-n"), ["core", "rollups", "nonprofit"])
+        self.assertEqual(steps(output, "setup-n1"), ["core", "nonprofit"])
+        self.assertEqual(steps(output, "setup-n"), ["core", "nonprofit"])
         self.assertNotIn("[setup-n1:", self.plan("--shapes", "platform", "--packages", "nonprofit"))
 
     def test_a_04t_file_skips_the_build(self):
@@ -125,10 +125,21 @@ class PackageUpgradePlanTest(unittest.TestCase):
         self.assertIn("MISSING", result.stdout)
 
     def test_uninstall_check_needs_a_module_nothing_chosen_depends_on(self):
-        result = run("--plan", "--project", self.project_file, "--from", "HEAD", "--to", "HEAD",
-                     "--packages", "nonprofit", "--uninstall-check=rollups")
+        # No shipped module depends on another, so a copy of the project makes Events depend on
+        # Form Builder's package.
+        project = json.loads(json.dumps(self.project))
+        for directory in project["packageDirectories"]:
+            if os.path.basename(directory["path"]) == "events":
+                directory["dependencies"].append(
+                    {"package": "BarnCRM Forms and Portals", "versionNumber": "1.0.0.LATEST"}
+                )
+        project_file = os.path.join(self.tmp.name, "dependent-sfdx-project.json")
+        with open(project_file, "w", encoding="utf-8") as handle:
+            json.dump(dict(project, namespace=FAKE_NAMESPACE), handle)
+        result = run("--plan", "--project", project_file, "--from", "HEAD", "--to", "HEAD",
+                     "--packages", "events", "--uninstall-check=forms")
         self.assertEqual(result.returncode, 2)
-        self.assertIn("nonprofit", result.stderr)
+        self.assertIn("is needed by events", result.stderr)
         output = self.plan("--shapes", "platform", "--packages", "nonprofit", "--uninstall-check")
         self.assertIn("[uninstall:nonprofit]", output)
         self.assertIn("--absent BarnCRM Nonprofit", output)

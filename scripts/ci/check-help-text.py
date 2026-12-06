@@ -31,12 +31,10 @@ import sys
 # Each package folder and the catalogs it ships: one per feature area, so a package that holds
 # several areas ships several catalogs, and its code may read any of them.
 PACKAGES = {
-    "core": ("Core", "CorporateHub"),
-    "rollups": "Rollups",
+    "core": ("Core", "CorporateHub", "Rollups", "Payments"),
     "nonprofit": ("Giving", "Volunteers", "Programs", "LogicModels", "Funders", "Scholarships"),
     "forms": ("Forms", "Portal"),
     "events": "Events",
-    "payments": "Payments",
     "memberships": "Memberships",
     "connector": "Connector",
     "projects": "Projects",

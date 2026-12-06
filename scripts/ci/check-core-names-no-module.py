@@ -39,6 +39,11 @@ ALLOWED_LITERALS = {
     "NamespaceUtilTest.cls": "resolves a module object name without the module",
     "LinkedRecords.cls": "the optional-module objects a link may name, found by describe",
     "TestStandardAccess.cls": "the standard access each shipped set declares, for test users (generated)",
+    "RollupTemplates.cls": "the Fundraising starter rollups, offered only when describe finds their objects",
+    "RollupTemplatesTest.cls": "asserts the Fundraising starter rollups and who may add them",
+    "RollupDefinitionGuardTest.cls": "a rollup definition that names a module object as text",
+    "RollupPathTest.cls": "relationship paths through module objects, parsed as text",
+    "RollupPlannerTest.cls": "a rollup plan that names a module object as text",
 }
 
 # Module catalog records (BarnCRM_Module__mdt): their Probe_Object__c values name a module
