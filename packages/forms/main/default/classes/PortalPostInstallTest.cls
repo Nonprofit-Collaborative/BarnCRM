@@ -26,7 +26,7 @@ private class PortalPostInstallTest {
 			Id alreadyHolding = TestDataFactory.createUser('Holder', new List<String>{ 'Portal_Admin' }).Id;
 
 			Test.startTest();
-			Test.testInstall(new PortalPostInstall(), null);
+			new PortalPostInstall().runSetup(fresh);
 			System.enqueueJob(new ModuleAccessSyncs.Job('Portal', fresh));
 			System.enqueueJob(new ModuleAccessSyncs.Job('Portal', alreadyHolding));
 			Test.stopTest();
@@ -43,7 +43,6 @@ private class PortalPostInstallTest {
 			Id notAUser = TestUsers.admin().ProfileId;
 
 			Test.startTest();
-			new PortalPostInstall().onInstall(null);
 			new PortalPostInstall().runSetup(null);
 			System.enqueueJob(new ModuleAccessSyncs.Job('Portal', notAUser));
 			Test.stopTest();

@@ -22,13 +22,7 @@ public without sharing class BackupSetSchedule implements Schedulable {
 	 * Run Now is safe: it starts today's due sets once more.
 	 */
 	public static NightlyStep step() {
-		return new NightlyStep(
-				STEP_KEY,
-				BarnHelp.text('Core', 'Core_NightlyJobs_BackupSets'),
-				2,
-				0,
-				new BackupSetSchedule()
-			)
+		return new NightlyStep(STEP_KEY, 'Core', 'Core_NightlyJobs_BackupSets', 2, 0, new BackupSetSchedule())
 			.withSwitch(true)
 			.runnableNow();
 	}

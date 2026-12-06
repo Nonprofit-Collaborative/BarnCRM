@@ -230,15 +230,17 @@ private class RollupSchedulerTest {
 			Assert.areEqual(120, RollupScheduler.step().minute, 'The step is at 2:00 first');
 
 			Test.startTest();
-			saveHour(22);
+			saveHour(1);
 			Test.stopTest();
 
-			Assert.areEqual(22, RollupScheduler.nightlyHour(), 'The saved hour');
+			Assert.areEqual(1, RollupScheduler.nightlyHour(), 'The saved hour');
 			Assert.areEqual(
-				22 * 60,
+				1 * 60,
 				RollupScheduler.step().minute,
 				'The step moves with the hour, with no schedule to move'
 			);
+
+			Assert.areEqual(2, RollupScheduler.LATEST_HOUR, 'The latest hour offered is 2 AM');
 		}
 	}
 
@@ -248,7 +250,7 @@ private class RollupSchedulerTest {
 			useJobNameOfItsOwn();
 
 			Test.startTest();
-			saveHour(5);
+			saveHour(1);
 			Test.stopTest();
 
 			Assert.isFalse(RollupScheduler.isScheduled(), 'The hour alone starts nothing');
@@ -259,7 +261,7 @@ private class RollupSchedulerTest {
 	static void theTonightRunIsSetForTheNightlyHour() {
 		System.runAs(TestUsers.adminWith('Rollup_Builder_Admin')) {
 			useJobNameOfItsOwn();
-			saveHour(23);
+			saveHour(1);
 
 			Test.startTest();
 			RollupScheduler.scheduleTonight();
@@ -273,7 +275,7 @@ private class RollupSchedulerTest {
 				WITH SYSTEM_MODE
 				LIMIT 1
 			];
-			Assert.isTrue(tonight.CronExpression.startsWith('0 0 23 '), 'At 23 that night');
+			Assert.isTrue(tonight.CronExpression.startsWith('0 0 1 '), 'At 1 that night');
 		}
 	}
 }

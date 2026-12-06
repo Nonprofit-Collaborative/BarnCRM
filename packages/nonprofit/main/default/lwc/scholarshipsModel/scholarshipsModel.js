@@ -1,10 +1,8 @@
 /**
  * Scholarships' shared logic in plain JavaScript: a review's weighted total as
- * the reviewer types (Apex recomputes it on save) and the disbursement export as CSV.
+ * the reviewer types (Apex recomputes it on save) and the disbursement export's columns, which
+ * c/findCsv writes as CSV.
  */
-import { csvCell } from 'c/barnFormat';
-
-export { csvCell };
 
 /** Each criterion's score, between 0 and its max, times its weight, added together. */
 export function weightedTotal(criteria, scores) {
@@ -18,27 +16,18 @@ export function weightedTotal(criteria, scores) {
   return Math.round(total * 100) / 100;
 }
 
-/** The export's columns: the row key and its heading. */
+/** The export's columns: the heading and the row key it reads. */
 export const EXPORT_COLUMNS = [
-  ['name', 'Disbursement'],
-  ['award', 'Award'],
-  ['recipient', 'Recipient'],
-  ['payee', 'Payee'],
-  ['amount', 'Amount'],
-  ['status', 'Status'],
-  ['scheduled', 'Scheduled Date'],
-  ['paid', 'Paid Date'],
-  ['method', 'Payment Method'],
-  ['reference', 'Reference'],
-  ['program', 'Program'],
-  ['cycle', 'Cycle']
+  { label: 'Disbursement', path: 'name' },
+  { label: 'Award', path: 'award' },
+  { label: 'Recipient', path: 'recipient' },
+  { label: 'Payee', path: 'payee' },
+  { label: 'Amount', path: 'amount' },
+  { label: 'Status', path: 'status' },
+  { label: 'Scheduled Date', path: 'scheduled' },
+  { label: 'Paid Date', path: 'paid' },
+  { label: 'Payment Method', path: 'method' },
+  { label: 'Reference', path: 'reference' },
+  { label: 'Program', path: 'program' },
+  { label: 'Cycle', path: 'cycle' }
 ];
-
-/** Rows as CSV text with a heading line. */
-export function toCsv(rows, columns = EXPORT_COLUMNS) {
-  const lines = [columns.map(([, heading]) => csvCell(heading)).join(',')];
-  (rows || []).forEach((row) => {
-    lines.push(columns.map(([key]) => csvCell(row[key])).join(','));
-  });
-  return lines.join('\r\n') + '\r\n';
-}

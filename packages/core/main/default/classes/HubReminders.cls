@@ -35,13 +35,7 @@ public with sharing class HubReminders implements Schedulable {
 	 * now from the Nightly Jobs panel: a second run the same day sends no second bell.
 	 */
 	public static NightlyStep step() {
-		return new NightlyStep(
-				JOB_NAME,
-				BarnHelp.text('CorporateHub', 'CorporateHub_Nightly_StepName'),
-				6,
-				45,
-				new HubReminders()
-			)
+		return new NightlyStep(JOB_NAME, 'CorporateHub', 'CorporateHub_Nightly_StepName', 6, 45, new HubReminders())
 			.withSwitch(true)
 			.runnableNow();
 	}

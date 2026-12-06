@@ -1,5 +1,5 @@
 /**
- * The first-fit rule both waitlists share, on records held in memory: Core has no module object, so accounts stand in, the
+ * The first-fit rule both waitlists share, on records held in memory: accounts stand in, the
  * parent account as the shift or program and Number of Employees as a group's size.
  */
 // runs-as: deploying user (pure logic: records held in memory, no DML or SOQL)

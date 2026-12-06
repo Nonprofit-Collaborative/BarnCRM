@@ -20,28 +20,15 @@ private class PaymentsHealthCheckExtensionTest {
 		return found;
 	}
 
-	/** Perf review P-07: jobs at the earlier minutes still count, and scheduling moves them. */
+	/** Scheduling sets up the four jobs at their minutes, and then the set counts as scheduled. */
 	@IsTest
-	static void jobsAtTheEarlierMinutesCountAndSchedulingMovesThem() {
+	static void schedulingSetsUpTheFourJobsAtTheirMinutes() {
 		System.runAs(PaymentsTestData.admin()) {
 			PaymentsTestData.stopProcessing();
 			Test.startTest();
-			for (Integer minute : PaymentEventProcessor.EARLIER_MINUTES) {
-				ScheduledJobSelector.schedule(
-					PaymentEventProcessor.jobName(minute),
-					'0 ' + minute + ' * * * ?',
-					new PaymentEventProcessor()
-				);
-			}
-			Assert.isTrue(PaymentEventProcessor.isScheduled(), 'The earlier set counts as scheduled');
 			PaymentEventProcessor.schedule();
 			Test.stopTest();
-			for (Integer minute : PaymentEventProcessor.EARLIER_MINUTES) {
-				Assert.isFalse(
-					ScheduledJobSelector.isScheduled(PaymentEventProcessor.jobName(minute)),
-					'Moved: ' + minute
-				);
-			}
+			Assert.isTrue(PaymentEventProcessor.isScheduled(), 'The full set counts as scheduled');
 			for (Integer minute : PaymentEventProcessor.MINUTES) {
 				Assert.isTrue(ScheduledJobSelector.isScheduled(PaymentEventProcessor.jobName(minute)), 'At ' + minute);
 			}

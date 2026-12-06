@@ -30,10 +30,16 @@ public with sharing class RollupScheduler implements Schedulable {
 	 */
 	public static final Integer DEFAULT_HOUR = 2;
 
-	/** The hour the nightly run starts, 0 to 23, in the scheduling user's time zone. */
+	/**
+	 * The latest hour the setting accepts. Donor levels, reminders and the digest read the
+	 * rollup totals, so the run stays in the small hours, before them.
+	 */
+	public static final Integer LATEST_HOUR = 2;
+
+	/** The hour the nightly run starts, 0 to 2, in the scheduling user's time zone. */
 	public static Integer nightlyHour() {
 		Decimal hour = SettingsService.number(RollupService.SETTINGS_OBJECT, HOUR_SETTING);
-		return hour == null || hour < 0 || hour > 23 ? DEFAULT_HOUR : hour.intValue();
+		return hour == null || hour < 0 || hour > LATEST_HOUR ? DEFAULT_HOUR : hour.intValue();
 	}
 
 	/** The nightly run's hour as the person reading it writes a time, for example 2:00 AM. */
@@ -62,8 +68,6 @@ public with sharing class RollupScheduler implements Schedulable {
 	 * (ROLLUPS-7), so a queued total never waits longer than a night. Nothing while the module
 	 * is turned off, a one-off Run tonight included, and an Info entry
 	 * says the run was skipped; the schedule stays, so it runs again once it is on.
-	 * The nightly run also gives the Rollup Builder sets to anyone given a BarnCRM role since
-	 * (`ModuleAccessSyncs`, D2).
 	 */
 	public void execute(SchedulableContext context) {
 		if (RollupService.isTurnedOff()) {
@@ -78,7 +82,6 @@ public with sharing class RollupScheduler implements Schedulable {
 			RollupService.startFullRunOfEveryDefinition();
 		} else {
 			RollupService.startNightlyRun();
-			ModuleAccessSyncs.requestFor(RollupService.MODULE_NAME);
 		}
 		RollupQueue.processPending();
 	}

@@ -489,6 +489,8 @@ export default class SettingsConsole extends NavigationMixin(LightningElement) {
 
   async load() {
     this.loading = true;
+    // Both lists are asked for together; each is shown as it arrives and has its own error handling.
+    const changesLoaded = this.loadChanges();
     try {
       const model = await getConsoleModel();
       this.applyModel(model);
@@ -498,7 +500,7 @@ export default class SettingsConsole extends NavigationMixin(LightningElement) {
       this.message = this.labels.loadError;
     }
     this.loading = false;
-    await this.loadChanges();
+    await changesLoaded;
   }
 
   /**

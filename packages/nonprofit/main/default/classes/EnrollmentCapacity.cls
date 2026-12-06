@@ -1,7 +1,7 @@
 /**
  * Program capacity and the waitlist (P-09). With Waitlist When Full on and Capacity set, an
  * enrollment saved as Enrolled into a full program is saved as Waitlisted, and Waitlisted
- * enrollments move to Enrolled, oldest first, when places free. Core's `WaitlistQueue` decides who
+ * enrollments move to Enrolled, oldest first, when places free. `WaitlistQueue` decides who
  * fits; each enrollment takes one place.
  *
  * The enrollment half is called from `EnrollmentRulesHandler`, which always runs. This class is

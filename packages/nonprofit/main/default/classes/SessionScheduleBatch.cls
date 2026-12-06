@@ -31,7 +31,8 @@ public with sharing class SessionScheduleBatch implements Database.Batchable<SOb
 	public static NightlyStep step() {
 		return new NightlyStep(
 			JOB_NAME,
-			BarnHelp.text('Programs', 'Programs_NightlyJobs_SchedulesName'),
+			'Programs',
+			'Programs_NightlyJobs_SchedulesName',
 			3,
 			10,
 			new SessionScheduleBatch()

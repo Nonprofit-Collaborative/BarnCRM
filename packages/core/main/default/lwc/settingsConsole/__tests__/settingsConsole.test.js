@@ -392,6 +392,22 @@ describe('c-settings-console', () => {
     await expectAccessible(element);
   });
 
+  it('asks for the settings and the recent changes together, not one after the other', async () => {
+    let finishModel;
+    getConsoleModel.mockReturnValue(
+      new Promise((resolve) => {
+        finishModel = () => resolve(model(true));
+      })
+    );
+    build();
+    await settle();
+
+    expect(getConsoleModel).toHaveBeenCalledTimes(1);
+    expect(getRecentChanges).toHaveBeenCalledTimes(1);
+    finishModel();
+    await settle();
+  });
+
   describe('Recent Changes', () => {
     const change = {
       id: 'a01',

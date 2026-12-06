@@ -63,6 +63,8 @@ LOADER_FILES = (
     "packages/core/main/default/classes/BarnHelpTest.cls",
     # UserErrors.Screen reads its fallback key only when a failure needs it.
     "packages/core/main/default/classes/UserErrors.cls",
+    # NightlyStep reads its name's key the first time the name is asked for.
+    "packages/core/main/default/classes/NightlyStep.cls",
     "packages/core/test/jest-mocks/",
 )
 JS_CALL = re.compile(r"\bhelpText\(\s*([^,)]*?)\s*,\s*([^,)]*?)\s*[,)]")
@@ -70,6 +72,8 @@ APEX_CALL = re.compile(r"\bBarnHelp\.text\(\s*([^,)]*?)\s*,\s*([^,)]*?)\s*[,)]")
 # new UserErrors.Screen(context, '<Package>', '<key>'): the key read on failure; a null package
 # means the fallback is a label's text, not help text.
 SCREEN_CALL = re.compile(r"\bnew UserErrors\.Screen\(\s*[^,()]*?,\s*([^,)]*?)\s*,\s*([^,)]*?)\s*[,)]")
+# new NightlyStep(key, '<Package>', '<key>', hour, minute, work): the step's name, read when asked.
+STEP_CALL = re.compile(r"\bnew NightlyStep\(\s*[^,()]*?,\s*('[A-Za-z0-9_]+')\s*,\s*('[A-Za-z0-9_]+')\s*,\s*\d+\s*,")
 MARKUP = re.compile(r"<c-barn-help\b[^>]*>", re.S)
 LITERAL = re.compile(r"^'([A-Za-z0-9_]+)'$")
 
@@ -149,7 +153,7 @@ def references(problems):
         elif path.endswith(".cls"):
             calls = APEX_CALL.findall(text) + [
                 (pkg, key) for pkg, key in SCREEN_CALL.findall(text) if pkg != "null"
-            ]
+            ] + STEP_CALL.findall(text)
         for pkg, key in calls:
             p, k = LITERAL.match(pkg), LITERAL.match(key)
             if p and k:

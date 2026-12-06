@@ -19,7 +19,7 @@ public with sharing class ConnectorNightlyJobProvider implements NightlyStepProv
 
 	public List<NightlyStep> nightlySteps() {
 		return new List<NightlyStep>{
-			new NightlyStep(STEP_KEY, BarnHelp.text('Connector', 'Connector_NightlyStep'), 2, 40, new Cleanup())
+			new NightlyStep(STEP_KEY, 'Connector', 'Connector_NightlyStep', 2, 40, new Cleanup())
 				.withSwitch(true)
 				.activeWhen(!ModuleManagerService.turnedOff().contains(ConnectorConnections.MODULE.toLowerCase()))
 		};

@@ -41,13 +41,7 @@ public with sharing class MembershipRenewals implements Schedulable {
 	private static EmailSender emailSender = new MessagingEmailSender();
 
 	public static NightlyStep step() {
-		return new NightlyStep(
-				JOB_NAME,
-				BarnHelp.text('Memberships', 'Memberships_Nightly_Step'),
-				6,
-				55,
-				new MembershipRenewals()
-			)
+		return new NightlyStep(JOB_NAME, 'Memberships', 'Memberships_Nightly_Step', 6, 55, new MembershipRenewals())
 			.activeWhen(MembershipService.moduleOn());
 	}
 

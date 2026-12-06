@@ -7,10 +7,10 @@ import AWARD_APPLICATION from '@salesforce/schema/Award_Application__c';
 import AWARD from '@salesforce/schema/Award__c';
 import APPLICATION_REVIEW from '@salesforce/schema/Application_Review__c';
 import exportDisbursements from '@salesforce/apex/ScholarshipsController.exportDisbursements';
-import { localIsoDate, messageFrom } from 'c/findCsv';
+import { localIsoDate, messageFrom, saveBlob, toCsv } from 'c/findCsv';
 import { iconFor } from 'c/barnIcons';
 import { helpText, isHelpLoaded, loadHelp } from 'c/barnHelpText';
-import { toCsv } from 'c/scholarshipsModel';
+import { EXPORT_COLUMNS } from 'c/scholarshipsModel';
 import { recordHref } from 'c/barnFormat';
 
 const PKG = 'Scholarships';
@@ -183,10 +183,10 @@ export default class ScholarshipsHome extends NavigationMixin(LightningElement) 
     this.isWorking = true;
     try {
       const rows = await exportDisbursements({ fromDate: this.exportFrom, toDate: this.exportTo });
-      const link = document.createElement('a');
-      link.href = 'data:text/csv;charset=utf-8,' + encodeURIComponent(toCsv(rows));
-      link.download = `disbursements-${this.exportFrom}-${this.exportTo}.csv`;
-      link.click();
+      saveBlob(
+        new Blob([toCsv(EXPORT_COLUMNS, rows || [])], { type: 'text/csv;charset=utf-8' }),
+        `disbursements-${this.exportFrom}-${this.exportTo}.csv`
+      );
       this.errorMessage = undefined;
     } catch (error) {
       this.errorMessage = messageFrom(error);
