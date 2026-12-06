@@ -153,7 +153,7 @@ If someone has paused automation (for example during a large import), a warning 
 welcome says "BarnCRM automation is paused. Households and greetings are not being updated
 until it resumes." It goes away by itself. Admins also see **Resume Automation** in the warning.
 
-Admins also see the setup checklist and status tiles with a badge
+Admins also see Getting Started and status tiles with a badge
 each (for example **All Clear**, **Not Run Yet** or **Overdue**). See
 [The BarnCRM Apps and Navigation](../admin-guide/barncrm-app.md). Org Checkup is on the
 **Org Checkup** tab ([Org Checkup](../admin-guide/health-check.md)).

@@ -22,7 +22,7 @@ and downloads as a spreadsheet or a page to print for a funder.
 
 ### Before You Install
 
-- Logic Model Builder is offered in the **Nonprofit Edition** only (see [Editions](editions.md)).
+- Logic Model Builder is offered in the **Nonprofit Edition** only (see [Module Manager](module-manager.md)).
 - It needs BarnCRM Core and nothing else. With the Programs module installed, a model can be
   chosen for one program; without it, every model is the organization's.
 

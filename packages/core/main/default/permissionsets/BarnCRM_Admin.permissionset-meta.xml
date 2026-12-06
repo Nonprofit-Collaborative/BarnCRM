@@ -87,10 +87,6 @@
     <enabled>true</enabled>
   </classAccesses>
   <classAccesses>
-    <apexClass>FirstRunController</apexClass>
-    <enabled>true</enabled>
-  </classAccesses>
-  <classAccesses>
     <apexClass>GetDataJobStatusAction</apexClass>
     <enabled>true</enabled>
   </classAccesses>
@@ -1611,6 +1607,10 @@
     <object>Setting_Change__c</object>
     <viewAllRecords>true</viewAllRecords>
   </objectPermissions>
+  <recordTypeVisibilities>
+    <recordType>Account.BarnCRM_Organization</recordType>
+    <visible>true</visible>
+  </recordTypeVisibilities>
   <tabSettings>
     <tab>Address__c</tab>
     <visibility>Visible</visibility>

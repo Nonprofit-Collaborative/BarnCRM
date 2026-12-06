@@ -2,7 +2,6 @@ import { createElement } from 'lwc';
 import BarnConfirmModal from 'c/barnConfirmModal';
 import HealthCheckPanel from 'c/healthCheckPanel';
 import getReport from '@salesforce/apex/HealthCheckController.getReport';
-import applyRecommendedMode from '@salesforce/apex/HealthCheckController.applyRecommendedMode';
 import applyJunctionMembership from '@salesforce/apex/HealthCheckController.applyJunctionMembership';
 import enableAutomaticHouseholds from '@salesforce/apex/HealthCheckController.enableAutomaticHouseholds';
 import applyFix from '@salesforce/apex/HealthCheckController.applyFix';
@@ -16,11 +15,6 @@ jest.mock('@salesforce/apex/HealthCheckController.getReport', () => ({ default: 
 jest.mock('@salesforce/apex/HealthCheckController.getLastRun', () => ({ default: jest.fn() }), {
   virtual: true
 });
-jest.mock(
-  '@salesforce/apex/HealthCheckController.applyRecommendedMode',
-  () => ({ default: jest.fn() }),
-  { virtual: true }
-);
 jest.mock(
   '@salesforce/apex/HealthCheckController.applyJunctionMembership',
   () => ({ default: jest.fn() }),
@@ -60,13 +54,10 @@ jest.mock(
   { virtual: true }
 );
 
-/** Maria's org: Person Accounts on, Nonprofit Cloud objects present, no mode confirmed. */
+/** Maria's org: Person Accounts on, Nonprofit Cloud objects present. */
 function agentforceReport(overrides = {}) {
   return {
     canManageSettings: true,
-    modeNeedsAttention: true,
-    currentModeLabel: 'not confirmed yet',
-    recommendedModeLabel: 'Nonprofit Cloud coexistence',
     orgShapeSummary: 'Person Accounts enabled. Nonprofit Cloud objects detected.',
     orgShape: { hasPersonAccounts: true, hasIndustriesNonprofit: true },
     // Both come from Apex, which computes them from the running namespace. Unmanaged, which
@@ -199,34 +190,6 @@ describe('c-health-check-panel', () => {
 
     const groups = element.shadowRoot.querySelectorAll('[data-id="group"]');
     expect(groups.length).toBe(3);
-  });
-
-  it('offers the recommended mode when the mode needs attention', async () => {
-    getReport.mockResolvedValue(agentforceReport());
-    applyRecommendedMode.mockResolvedValue(
-      agentforceReport({ modeNeedsAttention: false, findings: [] })
-    );
-    const element = createPanel();
-    await flush();
-
-    const button = element.shadowRoot.querySelector('[data-id="use-recommended"]');
-    expect(button).not.toBeNull();
-    const answer = answerLater();
-    button.click();
-    await flush();
-
-    expect(applyRecommendedMode).not.toHaveBeenCalled();
-    expect(BarnConfirmModal.open).toHaveBeenCalledTimes(1);
-    // admin-6: the change line says what coexistence mode means (help catalog, not a label).
-    expect(BarnConfirmModal.open.mock.calls[0][0].details[1]).toBe(
-      'c.Core_HealthCheck_ConfirmModeChange'
-    );
-    answer(true);
-    await flush();
-    await flush();
-
-    expect(applyRecommendedMode).toHaveBeenCalled();
-    expect(element.shadowRoot.querySelector('[data-id="use-recommended"]')).toBeNull();
   });
 
   it('runs the junction membership fix from the finding', async () => {
@@ -571,7 +534,6 @@ describe('c-health-check-panel', () => {
 
     expect(element.shadowRoot.querySelector('[data-id="read-only"]')).not.toBeNull();
     expect(element.shadowRoot.querySelectorAll('[data-id="fix"]').length).toBe(0);
-    expect(element.shadowRoot.querySelector('[data-id="use-recommended"]')).toBeNull();
   });
 
   it('re-runs on demand', async () => {

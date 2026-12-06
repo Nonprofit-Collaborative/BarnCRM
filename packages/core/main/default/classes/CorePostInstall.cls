@@ -23,11 +23,11 @@
  *    attempted, and if the group is not ready the job waits and tries again a few times.
  *    Either way the person is already working, thanks to step 1.
  *
- * The second is to put the coexistence mode detection recommends in force, and with it, in
- * a Person Accounts org, the flexible way of belonging to a household, because the simple
- * way cannot hold a person stored as an account and households would silently never form.
- * Only an org that has never chosen a mode is touched: an upgrade of an org whose
- * administrator has chosen is a no-op here, whatever they chose.
+ * The second is to put the way of belonging to a household that detection proposes in force:
+ * in a Person Accounts or Nonprofit Cloud org, the flexible way, because the simple way cannot
+ * hold a person stored as an account and households would silently never form. Only an org
+ * that has never chosen one is touched: an upgrade of an org whose administrator has chosen
+ * is a no-op here, whatever they chose.
  *
  * The shipped Rollup Definitions are not Core's: the BarnCRM Rollup Builder module creates
  * them from its own post-install script, `RollupsPostInstall`.
@@ -46,11 +46,11 @@
  * Every run also makes the org's key for stored secrets if it has none (`SecretBox`).
  *
  * An install does not take BarnCRM's custom permissions off profiles: it runs as the
- * install user, whose queued job cannot remove them. Finish Setup does it as the administrator
- * (`ProfilePermissionCleanup.startQuietly`), and Org Checkup reports any left.
+ * install user, whose queued job cannot remove them. Getting Started's first step does it as
+ * the administrator (`ProfilePermissionCleanup.startQuietly`), and Org Checkup reports any left.
  *
  * Alongside these: every run queues the account tab sync. Outside a package install it also
- * schedules the nightly run on a new org; a package install leaves it to first-run setup and
+ * schedules the nightly run on a new org; a package install leaves it to Getting Started and
  * Org Checkup, because a job scheduled there runs as the install user, who holds no permission
  * set. When Seasonal Addresses
  * is on and its nightly job is missing, the job is scheduled too.
@@ -68,7 +68,7 @@
  */
 public with sharing class CorePostInstall implements InstallHandler, ModuleSetup {
 	private static final String ACCESS_CONTEXT = 'CorePostInstall.grantInstallerAccess';
-	private static final String MODE_CONTEXT = 'CorePostInstall.applyRecommendedMode';
+	private static final String MODE_CONTEXT = 'CorePostInstall.applyDetectedMembership';
 	private static final String SWITCH_CONTEXT = 'CorePostInstall.ensureAutomationSwitches';
 	private static final String TEMPLATE_CONTEXT = 'CorePostInstall.ensureImportTemplates';
 	private static final String SETUP_CHECK_CONTEXT = 'CorePostInstall.hasBeenSetUp';
@@ -114,8 +114,8 @@ public with sharing class CorePostInstall implements InstallHandler, ModuleSetup
 	 * for the installer.
 	 *
 	 * Safe on an org that already has BarnCRM: one that has saved its settings or holds a
-	 * household is treated as an upgrade, so its settings, a saved edition, its coexistence
-	 * mode, switches and templates stay exactly as the administrator left them. Only an org with
+	 * household is treated as an upgrade, so its settings, its way of belonging to a household,
+	 * switches and templates stay exactly as the administrator left them. Only an org with
 	 * neither is treated as a new install. Running it again changes nothing. Never throws.
 	 */
 	public static void runAsSourceDeploy() {
@@ -187,13 +187,13 @@ public with sharing class CorePostInstall implements InstallHandler, ModuleSetup
 	 * platform refuses (a Beta install before its Setup switch is on) leaves Core to Finish Setup.
 	 *
 	 * @param scheduleJobs false inside a package install: a job scheduled there runs as the install
-	 *        user, who holds no permission set, so the nightly run is left to first-run setup and
+	 *        user, who holds no permission set, so the nightly run is left to Getting Started and
 	 *        Org Checkup's Schedule fix, which a real administrator runs
 	 */
 	private void run(Boolean isNewInstall, Id installerId, Boolean scheduleJobs) {
 		SettingsService.collectSaves();
 		try {
-			applyRecommendedMode();
+			applyDetectedMembership();
 			storeOrganizationRecordType();
 			AutomationControl.ensureDefaultsDuringInstall(SWITCH_CONTEXT);
 			ensureSecretKey();
@@ -242,7 +242,7 @@ public with sharing class CorePostInstall implements InstallHandler, ModuleSetup
 	/**
 	 * A new org built from source schedules the nightly run, so its steps run once an admin
 	 * switches them on without anyone scheduling it by hand (a package install leaves it to
-	 * first-run setup). Idempotent (an existing schedule is kept) and it
+	 * Getting Started). Idempotent (an existing schedule is kept) and it
 	 * leaves every step switch as it is. Never throws.
 	 */
 	private void scheduleNightlyRunOnANewInstall(Boolean isNewInstall) {
@@ -270,14 +270,14 @@ public with sharing class CorePostInstall implements InstallHandler, ModuleSetup
 	}
 
 	/**
-	 * Puts the recommended coexistence mode in force on an org that has never chosen one, and
-	 * leaves an org that has exactly as its administrator left it. Like every step here it
-	 * never throws: an org left in the shipped default is what Org Checkup exists to report,
-	 * and an install the platform rolled back is not.
+	 * Puts the way of belonging to a household that detection proposes in force on an org that
+	 * has never chosen one, and leaves an org that has exactly as its administrator left it.
+	 * Like every step here it never throws: an org left in the shipped default is what Org
+	 * Checkup exists to report, and an install the platform rolled back is not.
 	 */
-	private void applyRecommendedMode() {
+	private void applyDetectedMembership() {
 		try {
-			CoexistenceService.applyRecommendedIfUnset();
+			CoexistenceService.applyDetectedMembershipIfUnset();
 		} catch (Exception e) {
 			ErrorLogger.log(e, MODE_CONTEXT);
 		}

@@ -439,7 +439,7 @@ last_failure_opaque() {
 
 # SCHEDULED JOBS. Salesforce refuses to deploy a schedulable class that has a scheduled job
 # ("This schedulable class has jobs pending or in progress") unless the org's DeploymentSettings
-# doesSkipAsyncApexValidation is on. First-run setup schedules the "BarnCRM Nightly Jobs" run,
+# doesSkipAsyncApexValidation is on. Getting Started schedules the "BarnCRM Nightly Jobs" run,
 # and an administrator may schedule others (Error Digest, Import Row Cleanup, Seasonal Addresses,
 # Rollups), so without this every upgrade deploy over a set-up org without that setting failed at
 # the first Apex stage. The refusal is not only for the scheduled class itself: a validation that
@@ -923,7 +923,7 @@ fi
 if [[ "$SOURCE_POST_INSTALL" == "1" ]]; then
   # The person deploying needs Manage BarnCRM Settings before the steps run, not after. The
   # steps can only queue the BarnCRM Admin grant (a setup object write cannot share their
-  # transaction), so on a first deploy every settings save in them (coexistence mode, the
+  # transaction), so on a first deploy every settings save in them (membership mode, the
   # organization record type, the new-install feature list, each module's setup) was refused
   # with "You need the Manage BarnCRM Settings permission" and left in the Error Log. Assigned
   # here, in its own transaction; an assignment already held is reported as a duplicate.

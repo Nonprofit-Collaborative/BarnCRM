@@ -6,7 +6,8 @@ import getState from '@salesforce/apex/SetupAssistantController.getState';
 import completeStep from '@salesforce/apex/SetupAssistantController.completeStep';
 import skipStep from '@salesforce/apex/SetupAssistantController.skipStep';
 import resetSetup from '@salesforce/apex/SetupAssistantController.reset';
-import applyCoexistence from '@salesforce/apex/SetupAssistantController.applyCoexistence';
+import startBarnCRM from '@salesforce/apex/SetupAssistantController.startBarnCRM';
+import checkSettingsSave from '@salesforce/apex/SetupAssistantController.checkSettingsSave';
 import saveStepValues from '@salesforce/apex/SetupAssistantController.saveStepValues';
 import assignAccess from '@salesforce/apex/SetupAssistantController.assignAccess';
 
@@ -27,6 +28,12 @@ import CREATE_USER from '@salesforce/label/c.Core_Access_CreateUserLink';
 import AUTOMATIC_ACCESS from '@salesforce/label/c.Core_Access_AutomaticAccessLink';
 import LOAD_SAMPLE from '@salesforce/label/c.Core_SetupAssistant_LoadSampleButton';
 import IMPORT_BUTTON from '@salesforce/label/c.Core_HubHome_RecurringLink';
+import START_BUTTON from '@salesforce/label/c.Core_SetupAssistant_StartButton';
+import SHOW_NONPROFIT from '@salesforce/label/c.Core_ModuleManager_ShowNonprofit';
+import FEATURES_QUESTION from '@salesforce/label/c.Core_SetupAssistant_FeaturesQuestion';
+import SAVE_CHECK_HEADING from '@salesforce/label/c.Core_SetupAssistant_SaveCheckHeading';
+import OPEN_IN_SETUP from '@salesforce/label/c.Core_SetupNote_OpenInSetup';
+import CHECK_AGAIN from '@salesforce/label/c.Core_SuiteChoice_CheckAgain';
 import BarnConfirmModal from 'c/barnConfirmModal';
 // Static, as every Core panel is: a dynamic import('c/x') is not namespaced in a managed
 // install (settingsConsole, scripts/ci/check-lwc-namespace.py). A module's own screen, such as
@@ -41,25 +48,46 @@ import NEW_TAB from '@salesforce/label/c.Core_Kit_NewTab';
 import { setupPath } from 'c/setupLinks';
 import { tabPageReference } from 'c/barnTabs';
 import { bodyMessage } from 'c/findCsv';
+import { waitForSave } from 'c/settingSaveOutcome';
 import { helpText, isHelpLoaded, loadHelp } from 'c/barnHelpText';
 
 const CREATE_USER_URL = setupPath('users');
+const APEX_SETTINGS_URL = setupPath('apexSettings');
 // User access policies are created in Setup, not by a package, so the step links to the guide.
 const AUTOMATIC_ACCESS_GUIDE =
   'https://github.com/Nonprofit-Collaborative/BarnCRM/blob/main/docs/admin-guide/automatic-access.md';
-// The tabs the assistant opens, by page reference rather than by URL, so the links keep
+// The tabs Getting Started opens, by page reference rather than by URL, so the links keep
 // working on the mobile app and once a namespace is assigned.
 const IMPORT_TAB = 'Import';
 const SAMPLE_DATA_TAB = 'Sample_Data';
 
+/** Step one, finished only by its own Start BarnCRM button. */
+const START_STEP = 'start';
+const HOUSEHOLDS_STEP = 'households';
+
+/** Where the settings save check has got. */
+const CHECKING = 'checking';
+const ACCEPTED = 'accepted';
+const REFUSED = 'refused';
+
+/** The one sentence the Households step leads with, for what detection found. */
+const SHAPE_SENTENCES = {
+  PersonAccounts: () => helpText('Core', 'Core_SetupAssistant_ShapePersonAccounts'),
+  Npsp: () => helpText('Core', 'Core_SetupAssistant_ShapeNpsp'),
+  Fresh: () => helpText('Core', 'Core_SetupAssistant_ShapeFresh')
+};
+
 /**
- * The guided Setup Assistant in the SLDS Setup Assistant layout: every step listed with a
- * progress ring and a Done, Skipped or To Do badge, one step open in place (any step opens
- * on click), Skip for Now and Next, and it opens on the step Maria stopped at. It reloads when
- * the page is refreshed, so finishing the first-run window marks the edition step done. The naming step hosts Core's household naming
- * panel; a step that belongs to a module opens that module's own tab, and shows a notice
- * instead when the module is not installed. A step's fields, including the ones a module adds, come from
- * Apex and are shown by one field panel.
+ * Getting Started in the SLDS Setup Assistant layout: every step listed with a progress ring
+ * and a Done, Skipped or To Do badge, one step open in place (any step opens on click), Skip
+ * for Now and Next, and it opens on the step Maria stopped at.
+ *
+ * Step one, Start BarnCRM, first tries one settings save: if Salesforce refuses it, the step
+ * shows the one Setup change that fixes it, with Open in Setup and Check Again. It then asks
+ * whether the nonprofit modules show and which switches to turn on, and its Start BarnCRM
+ * button saves both. The Households step says what was detected and hosts Core's household
+ * naming panel. A step's fields, including the ones a module adds, come from Apex and are
+ * shown by one field panel.
  */
 export default class SetupAssistant extends NavigationMixin(LightningElement) {
   helpReady = isHelpLoaded('Core');
@@ -69,7 +97,7 @@ export default class SetupAssistant extends NavigationMixin(LightningElement) {
 
   reopenedHere = false;
   // Set when Maria clicks Finish on the last step, so a setup she reopened collapses back
-  // to the completion screen rather than sitting on step eight with nowhere to go.
+  // to the completion screen rather than sitting on the last step with nowhere to go.
   finishedHere = false;
   state;
   activeIndex = 0;
@@ -80,6 +108,12 @@ export default class SetupAssistant extends NavigationMixin(LightningElement) {
   chosenRole;
   accessGranted = false;
   userFilter = { criteria: [{ fieldPath: 'IsActive', operator: 'eq', value: true }] };
+
+  // Start BarnCRM's answers, until it is clicked.
+  showNonprofitChoice;
+  unticked = new Set();
+  starting = false;
+  saveCheck;
 
   labels = {
     newTab: NEW_TAB,
@@ -104,10 +138,32 @@ export default class SetupAssistant extends NavigationMixin(LightningElement) {
     loadSample: LOAD_SAMPLE,
     importButton: IMPORT_BUTTON,
     startAgain: START_AGAIN,
-    openSection: OPEN_SECTION
+    openSection: OPEN_SECTION,
+    startButton: START_BUTTON,
+    showNonprofit: SHOW_NONPROFIT,
+    get showNonprofitHelp() {
+      return helpText('Core', 'Core_SetupAssistant_ShowNonprofitHelp');
+    },
+    featuresQuestion: FEATURES_QUESTION,
+    get staysOn() {
+      return helpText('Core', 'Core_SetupAssistant_StaysOnNote');
+    },
+    get modulesNote() {
+      return helpText('Core', 'Core_SetupAssistant_ModulesNote');
+    },
+    saveCheckHeading: SAVE_CHECK_HEADING,
+    get saveCheckRefused() {
+      return helpText('Core', 'Core_SetupAssistant_SaveCheckRefused');
+    },
+    get saveCheckRunning() {
+      return helpText('Core', 'Core_SetupAssistant_SaveCheckRunning');
+    },
+    openInSetup: OPEN_IN_SETUP,
+    checkAgain: CHECK_AGAIN
   };
 
   createUserUrl = CREATE_USER_URL;
+  apexSettingsUrl = APEX_SETTINGS_URL;
   automaticAccessUrl = AUTOMATIC_ACCESS_GUIDE;
 
   connectedCallback() {
@@ -124,7 +180,7 @@ export default class SetupAssistant extends NavigationMixin(LightningElement) {
     unregisterRefreshHandler(this.refreshHandlerId);
   }
 
-  /** The page asked to refresh (first-run setup asks when it finishes). */
+  /** The page asked to refresh. */
   refreshHandler() {
     return this.load().then(() => true);
   }
@@ -159,11 +215,12 @@ export default class SetupAssistant extends NavigationMixin(LightningElement) {
         }
       })
     );
+    this.checkSaveWhenStarting();
   }
 
   // A skipped step is not a finished step, so a later visit opens on it again, which is what
   // the admin guide promises. Skipping only moves past it for the rest of this sitting.
-  // With nothing left unfinished the assistant is being reopened, and the admin guide says
+  // With nothing left unfinished Getting Started is being reopened, and the admin guide says
   // that opens on the first step, not on the last one.
   firstUnfinishedIndex(state) {
     const steps = state.steps || [];
@@ -194,6 +251,9 @@ export default class SetupAssistant extends NavigationMixin(LightningElement) {
   get ruleText() {
     if (!this.activeStep) {
       return '';
+    }
+    if (this.isStartStep) {
+      return helpText('Core', 'Core_SetupAssistant_RuleStart');
     }
     return this.activeStep.completionRule === 'Setting'
       ? helpText('Core', 'Core_SetupAssistant_RuleSetting')
@@ -227,6 +287,11 @@ export default class SetupAssistant extends NavigationMixin(LightningElement) {
 
   get forwardLabel() {
     return this.isLastStep ? this.labels.finish : this.labels.next;
+  }
+
+  /** Next waits on step one until Start BarnCRM has been clicked; Skip for Now does not. */
+  get showForward() {
+    return !this.showStartForm;
   }
 
   /** Every step with its ring, badge and whether it is the open one. */
@@ -266,28 +331,71 @@ export default class SetupAssistant extends NavigationMixin(LightningElement) {
       : '';
   }
 
-  get isSuiteStep() {
-    return this.activeKey === 'suite';
+  get isStartStep() {
+    return this.activeKey === START_STEP;
   }
 
-  get suite() {
-    return (this.state && this.state.suite) || {};
+  /** Start BarnCRM's questions show until it has been clicked, to editors only. */
+  get showStartForm() {
+    return Boolean(
+      this.isStartStep && this.canEdit && this.activeStep && !this.activeStep.completed
+    );
   }
 
-  get isCoexistenceStep() {
-    return this.activeKey === 'coexistence';
+  get start() {
+    return (this.state && this.state.start) || {};
   }
 
-  get isNamingStep() {
-    return this.activeKey === 'naming';
+  get showNonprofitChecked() {
+    if (this.showNonprofitChoice !== undefined) {
+      return this.showNonprofitChoice;
+    }
+    return this.start.showNonprofitModules !== false;
+  }
+
+  get features() {
+    return (this.start.features || []).map((feature) => ({
+      ...feature,
+      // A switch that waits (its row says why) cannot be ticked; one already on stays on.
+      checked: feature.isOn || (!feature.blockedReason && !this.unticked.has(feature.key)),
+      disabled: feature.isOn || this.starting || Boolean(feature.blockedReason)
+    }));
+  }
+
+  get saveCheckRunning() {
+    return this.saveCheck === CHECKING;
+  }
+
+  get saveCheckRefused() {
+    return this.saveCheck === REFUSED;
+  }
+
+  get startDisabled() {
+    return this.starting || this.saveCheck === CHECKING || this.saveCheck === REFUSED;
+  }
+
+  get isHouseholdsStep() {
+    return this.activeKey === HOUSEHOLDS_STEP;
+  }
+
+  get households() {
+    return (this.state && this.state.households) || {};
+  }
+
+  get detectedSentence() {
+    const sentence = SHAPE_SENTENCES[this.households.detectedShape] || SHAPE_SENTENCES.Fresh;
+    return sentence();
+  }
+
+  get otherRollupTools() {
+    return (this.households.otherRollupTools || []).map((message, index) => ({
+      key: String(index),
+      message
+    }));
   }
 
   get isAccessStep() {
     return this.activeKey === 'access';
-  }
-
-  get isModulesStep() {
-    return this.activeKey === 'modules';
   }
 
   get isDataStep() {
@@ -302,7 +410,7 @@ export default class SetupAssistant extends NavigationMixin(LightningElement) {
     return helpText('Core', 'Core_SetupAssistant_ImportMissing');
   }
 
-  /** Start Setup Again sits in a reopened, finished checklist, for editors only. */
+  /** Start Over sits in a reopened, finished checklist, for editors only. */
   get canStartAgain() {
     return this.canEdit && Boolean(this.state && this.state.isComplete);
   }
@@ -323,12 +431,67 @@ export default class SetupAssistant extends NavigationMixin(LightningElement) {
     return this.stepFields.length > 0;
   }
 
-  get modules() {
-    return (this.state && this.state.modules) || [];
+  /**
+   * Tries one settings save the first time Start BarnCRM is open and unfinished, so a refusal
+   * shows before Maria answers anything. A save still running when the check stops asking is
+   * not a refusal: Start BarnCRM stays available.
+   */
+  checkSaveWhenStarting() {
+    if (this.saveCheck || !this.showStartForm) {
+      return;
+    }
+    this.runSaveCheck();
   }
 
-  get coexistence() {
-    return (this.state && this.state.coexistence) || {};
+  async runSaveCheck() {
+    this.saveCheck = CHECKING;
+    try {
+      const check = await checkSettingsSave();
+      if (check && check.refused) {
+        this.saveCheck = REFUSED;
+        return;
+      }
+      const outcome = await waitForSave(check && check.deploymentId);
+      this.saveCheck = outcome.status === 'Failed' ? REFUSED : ACCEPTED;
+    } catch {
+      this.saveCheck = REFUSED;
+    }
+  }
+
+  handleCheckSaveAgain() {
+    this.runSaveCheck();
+  }
+
+  handleShowNonprofitChange(event) {
+    this.showNonprofitChoice = event.target.checked;
+  }
+
+  handleFeatureChange(event) {
+    const key = event.target.dataset.key;
+    const unticked = new Set(this.unticked);
+    if (event.target.checked) {
+      unticked.delete(key);
+    } else {
+      unticked.add(key);
+    }
+    this.unticked = unticked;
+  }
+
+  async handleStart() {
+    const featureKeys = this.features
+      .filter((feature) => feature.checked)
+      .map((feature) => feature.key);
+    this.starting = true;
+    try {
+      await this.call(
+        startBarnCRM,
+        { showNonprofitModules: this.showNonprofitChecked, featureKeys },
+        false,
+        () => this.advance()
+      );
+    } finally {
+      this.starting = false;
+    }
   }
 
   /** Opens the settings section this step's answers live in afterwards. */
@@ -363,9 +526,14 @@ export default class SetupAssistant extends NavigationMixin(LightningElement) {
   }
 
   // Nothing moves on until the save has answered, so an error is never reported about a step
-  // Maria has already left.
+  // Maria has already left. Start BarnCRM is recorded only by its own button.
   async handleForward() {
-    if (this.canEdit && this.activeStep && this.activeStep.completionRule === 'Action') {
+    if (
+      this.canEdit &&
+      this.activeStep &&
+      this.activeStep.completionRule === 'Action' &&
+      !this.isStartStep
+    ) {
       await this.call(completeStep, { stepKey: this.activeKey }, false, () => this.advance());
       return;
     }
@@ -393,10 +561,11 @@ export default class SetupAssistant extends NavigationMixin(LightningElement) {
     this.activeIndex = index;
     this.focusStepHeading = true;
     this.finishedHere = false;
+    this.checkSaveWhenStarting();
   }
 
   /**
-   * Start setup again: the recorded progress is forgotten, the settings are not. It asks first,
+   * Start over: the recorded progress is forgotten, the settings are not. It asks first,
    * since every Done and Skipped mark goes.
    */
   async handleReset() {
@@ -431,17 +600,8 @@ export default class SetupAssistant extends NavigationMixin(LightningElement) {
     }
   }
 
-  // Re-reads what is installed without moving off the step, so Maria sees Giving arrive.
-  handleCheckAgain() {
-    this.call(getState, {}, false);
-  }
-
-  handleCoexistenceConfirm(event) {
-    this.call(applyCoexistence, { mode: event.detail.mode }, false, () => this.advance());
-  }
-
   handleNamingSaved() {
-    this.call(completeStep, { stepKey: 'naming' }, false);
+    this.call(completeStep, { stepKey: HOUSEHOLDS_STEP }, false);
   }
 
   // A step that asks one question moves on once it is answered; a step with several answers

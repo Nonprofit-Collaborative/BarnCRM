@@ -1,16 +1,23 @@
 /**
- * The guided Setup Assistant's Apex surface: what the panels show, and what they save.
- * Everything a panel needs to render is in one call, so the assistant opens on the step Maria
- * stopped at without a chain of round trips. A step's fields, Core's or a module's, are saved
- * by one method that accepts only the keys that step declares.
+ * Getting Started's Apex surface: what the steps show, and what they save. Everything a step
+ * needs to render is in one call, so the checklist opens on the step Maria stopped at without
+ * a chain of round trips. A step's fields, Core's or a module's, are saved by one method that
+ * accepts only the keys that step declares.
  *
  * Every method that changes something checks the `Manage_BarnCRM_Settings` custom
  * permission first, logs what went wrong, and returns a message Maria can act on.
  */
 public with sharing class SetupAssistantController {
-	private static final String ERROR_CONTEXT = 'Setup Assistant';
+	private static final String ERROR_CONTEXT = 'Getting Started';
 
-	/** Everything the assistant needs to draw itself. */
+	/**
+	 * The Hidden setting the settings save check writes. Its value is only the moment of the
+	 * last check: what matters is whether Salesforce accepted the save.
+	 */
+	@TestVisible
+	private static final String SAVE_CHECK_KEY = 'Getting_Started_Save_Check__c';
+
+	/** Everything Getting Started needs to draw itself. */
 	public class SetupState {
 		@AuraEnabled
 		public Boolean canEdit;
@@ -25,43 +32,40 @@ public with sharing class SetupAssistantController {
 		@AuraEnabled
 		public Integer elapsedMinutes;
 		@AuraEnabled
-		public SuiteModel suite;
+		public StartModel start;
 		@AuraEnabled
-		public CoexistenceModel coexistence;
-		@AuraEnabled
-		public List<ModuleDetectionService.ModuleInfo> modules;
+		public HouseholdsModel households;
 		@AuraEnabled
 		public List<AccessService.Role> roles;
 		@AuraEnabled
 		public Boolean importAvailable;
 	}
 
-	/**
-	 * What the suite step shows: the saved choice, what to preselect, and whether Giving is
-	 * here or where its installer and description are. Nothing is installed from here.
-	 */
-	public class SuiteModel {
+	/** What Start BarnCRM asks: whether the nonprofit modules show, and the switches to turn on. */
+	public class StartModel {
 		@AuraEnabled
-		public String currentSuite;
+		public Boolean showNonprofitModules;
 		@AuraEnabled
-		public String recommendedSuite;
-		@AuraEnabled
-		public ModuleDetectionService.ModuleInfo giving;
+		public List<FeatureController.FeatureRow> features;
 	}
 
-	/** What the coexistence step shows: what was detected, what is recommended, what is in force. */
-	public class CoexistenceModel {
+	/** What the Households step shows: what detection found, and the way of belonging in force. */
+	public class HouseholdsModel {
 		@AuraEnabled
 		public String detectedShape;
 		@AuraEnabled
-		public String recommendedMode;
-		@AuraEnabled
-		public String currentMode;
-		@AuraEnabled
-		public List<String> modes;
+		public String membershipMode;
 		/** A plain notice for each other rollup tool in the org, DLRS or Rollup Helper. */
 		@AuraEnabled
 		public List<String> otherRollupTools;
+	}
+
+	/** The settings save check: refused at once, or the deployment the page follows. */
+	public class SaveCheck {
+		@AuraEnabled
+		public Boolean refused;
+		@AuraEnabled
+		public String deploymentId;
 	}
 
 	@AuraEnabled
@@ -73,9 +77,13 @@ public with sharing class SetupAssistantController {
 		}
 	}
 
+	/** Marks a step done. Start BarnCRM is done only by its own button (`startBarnCRM`). */
 	@AuraEnabled
 	public static SetupState completeStep(String stepKey) {
 		requireEdit();
+		if (stepKey != null && stepKey.trim() == SetupAssistantService.STEP_START) {
+			throw UserErrors.message(BarnHelp.text('Core', 'Core_SetupAssistant_StartFirstError'));
+		}
 		try {
 			SetupAssistantService.markComplete(stepKey);
 			return buildState();
@@ -106,76 +114,69 @@ public with sharing class SetupAssistantController {
 		}
 	}
 
-	/** What the console's Edition row shows: the edition in force and whether it may be changed. */
-	public class EditionModel {
-		@AuraEnabled
-		public String currentSuite;
-		@AuraEnabled
-		public Boolean canEdit;
-	}
-
-	/** The console's read-only Edition row. */
+	/**
+	 * Step one, Start BarnCRM: saves whether the nonprofit modules show, turns on the ticked
+	 * switches, starts the nightly run and records the step, in one transaction. If any part
+	 * fails, the thrown error rolls all of it back and the step stays open. A switch already on
+	 * stays on, and one that cannot be turned on yet (its row says why) is left off rather than
+	 * failing the save. Both answers stay ordinary settings, changed later in BarnCRM Settings.
+	 */
 	@AuraEnabled
-	public static EditionModel getEdition() {
+	public static SetupState startBarnCRM(Boolean showNonprofitModules, List<String> featureKeys) {
+		requireEdit();
 		try {
-			return editionModel();
+			SetupAssistantService.ensureStarted();
+			// The choice and the switches are store saves, setup operations: sent together after
+			// the record writes (the step's progress, the automation switch records), which would
+			// be refused after them (mixed DML). Each reads back at once.
+			SettingsService.collectSaves();
+			try {
+				ModuleManagerService.setShowNonprofitModules(showNonprofitModules != false);
+				FeatureSwitchService.turnOn(allowed(featureKeys));
+				startJobs();
+				SetupAssistantService.markComplete(SetupAssistantService.STEP_START);
+				SettingsService.sendCollected();
+			} finally {
+				SettingsService.stopCollecting();
+			}
+			// Adds the standard activity actions to BarnCRM layouts: queued, so the layout
+			// deployment runs where no record was written. Never throws.
+			LayoutActivityActions.startQuietly();
+			// An install cannot remove profile grants (it runs as the install user), so Start
+			// BarnCRM does, as the administrator. Never throws.
+			ProfilePermissionCleanup.startQuietly();
+			return buildState();
 		} catch (Exception e) {
-			throw UserErrors.wrap(e, ERROR_CONTEXT, BarnHelp.text('Core', 'Core_SetupAssistant_LoadErrorMessage'));
+			throw UserErrors.wrap(e, ERROR_CONTEXT, BarnHelp.text('Core', 'Core_SetupAssistant_StartErrorMessage'));
 		}
 	}
 
 	/**
-	 * The console's Change edition control, after its confirmation. Saved as an audited
-	 * settings change, like any console save; the Setup Assistant's progress is not touched.
+	 * Tries one settings save, so Start BarnCRM can say before anything else whether
+	 * Salesforce accepts BarnCRM's settings saves in this org. A package install needs
+	 * "Deploy Metadata from Non-Certified Package Versions via Apex" turned on in Setup for
+	 * that. A refusal Salesforce gives at once comes back as `refused`; otherwise the page
+	 * follows the deployment until it ends.
 	 */
 	@AuraEnabled
-	public static EditionModel changeEdition(String suite) {
+	public static SaveCheck checkSettingsSave() {
 		requireEdit();
-		String chosen = knownSuite(suite);
+		SaveCheck check = new SaveCheck();
+		check.refused = false;
+		SettingsService.collectSaves();
 		try {
-			SettingsService.saveValues(new Map<String, Object>{ 'Suite__c' => chosen });
-			return editionModel();
+			SettingsService.saveBookkeeping(
+				new Map<String, Object>{ SAVE_CHECK_KEY => String.valueOf(System.now().getTime()) }
+			);
+			Id deploymentId = SettingsService.sendCollected();
+			check.deploymentId = deploymentId == null ? null : String.valueOf(deploymentId);
 		} catch (Exception e) {
-			throw UserErrors.wrap(e, ERROR_CONTEXT, BarnHelp.text('Core', 'Core_SetupAssistant_SaveErrorMessage'));
+			ErrorLogger.log(e, ERROR_CONTEXT);
+			check.refused = true;
+		} finally {
+			SettingsService.stopCollecting();
 		}
-	}
-
-	private static EditionModel editionModel() {
-		EditionModel model = new EditionModel();
-		model.currentSuite = ModuleDetectionService.chosenSuite();
-		model.canEdit = BarnCRMPermissions.canManageSettings();
-		return model;
-	}
-
-	/** The stored value for one of the two editions, or a message Maria can act on. */
-	private static String knownSuite(String suite) {
-		String chosen = suite == null ? '' : suite.trim();
-		Set<String> suites = new Set<String>{
-			ModuleDetectionService.SUITE_STANDARD,
-			ModuleDetectionService.SUITE_NONPROFIT
-		};
-		if (!suites.contains(chosen)) {
-			throw UserErrors.message(BarnHelp.text('Core', 'Core_SuiteChoice_UnknownSuiteError'));
-		}
-		return chosen;
-	}
-
-	/** The coexistence step: put the confirmed mode in force and record the step as done. */
-	@AuraEnabled
-	public static SetupState applyCoexistence(String mode) {
-		requireEdit();
-		String chosen = mode == null ? '' : mode.trim();
-		if (!new Set<String>(SetupAssistantService.modes()).contains(chosen)) {
-			throw UserErrors.message(BarnHelp.text('Core', 'Core_SetupAssistant_UnknownModeError'));
-		}
-		try {
-			SetupAssistantService.ensureStarted();
-			CoexistenceService.applyMode(chosen);
-			SetupAssistantService.markComplete('coexistence');
-			return buildState();
-		} catch (Exception e) {
-			throw UserErrors.wrap(e, ERROR_CONTEXT, BarnHelp.text('Core', 'Core_SetupAssistant_SaveErrorMessage'));
-		}
+		return check;
 	}
 
 	/**
@@ -245,7 +246,7 @@ public with sharing class SetupAssistantController {
 	}
 
 	/**
-	 * Step four: give one colleague one packaged role, without leaving the assistant.
+	 * The Access step: give one colleague one packaged role, without leaving Getting Started.
 	 *
 	 * Only the role is written here. A role is a setup object record and the step's progress
 	 * is an ordinary one, and the platform refuses both in one transaction (mixed DML), so
@@ -269,6 +270,39 @@ public with sharing class SetupAssistantController {
 		}
 	}
 
+	/** The ticked keys that can be turned on now: a switch that waits is left out. */
+	private static Set<String> allowed(List<String> featureKeys) {
+		Set<String> keys = new Set<String>();
+		for (String key : featureKeys == null ? new List<String>() : featureKeys) {
+			if (FeatureSwitchService.blockedReason(key) == null) {
+				keys.add(key);
+			}
+		}
+		return keys;
+	}
+
+	/**
+	 * Gives the account tab set to everyone holding a BarnCRM role, and schedules the nightly
+	 * run, whose access step catches people given a role later. Neither step throws: the sync
+	 * logs its own failure, and a run that cannot be scheduled is logged and listed by Org
+	 * Checkup.
+	 */
+	private static void startJobs() {
+		TabAccessService.requestSync();
+		if (Test.isRunningTest() && !startNightlyInTests) {
+			return;
+		}
+		try {
+			NightlyJobs.start();
+		} catch (Exception e) {
+			ErrorLogger.log(e, ERROR_CONTEXT);
+		}
+	}
+
+	/** Test seam: true lets a test see the nightly run started. */
+	@TestVisible
+	private static Boolean startNightlyInTests = false;
+
 	private static SetupState buildState() {
 		SetupState state = new SetupState();
 		state.canEdit = BarnCRMPermissions.canManageSettings();
@@ -277,40 +311,36 @@ public with sharing class SetupAssistantController {
 		state.stepsCompleted = SetupAssistantService.countCompleted(state.steps);
 		state.isComplete = state.stepsCompleted == state.stepsTotal;
 		state.elapsedMinutes = SetupAssistantService.elapsedMinutes();
-		state.suite = suite();
-		state.coexistence = coexistence();
-		state.modules = ModuleDetectionService.getModules();
+		state.start = start(state.canEdit);
+		state.households = households();
 		state.roles = roles();
 		state.importAvailable = ModuleDetectionService.isImportPresent();
 		return state;
 	}
 
-	private static SuiteModel suite() {
-		SuiteModel model = new SuiteModel();
-		model.currentSuite = ModuleDetectionService.chosenSuite();
-		model.recommendedSuite = SetupAssistantService.recommendedSuite();
-		model.giving = ModuleDetectionService.givingModule();
+	private static StartModel start(Boolean canEdit) {
+		StartModel model = new StartModel();
+		model.showNonprofitModules = ModuleDetectionService.showNonprofitModules();
+		model.features = canEdit == true ? FeatureController.rows() : new List<FeatureController.FeatureRow>();
 		return model;
 	}
 
-	private static CoexistenceModel coexistence() {
-		CoexistenceModel model = new CoexistenceModel();
+	private static HouseholdsModel households() {
+		HouseholdsModel model = new HouseholdsModel();
 		model.detectedShape = SetupAssistantService.detectedShape();
-		model.recommendedMode = SetupAssistantService.recommendedMode();
-		model.modes = SetupAssistantService.modes();
 		model.otherRollupTools = OtherRollupTools.notices();
 		try {
-			model.currentMode = CoexistenceService.getCurrentMode();
+			model.membershipMode = CoexistenceService.getMembershipMode();
 		} catch (Exception e) {
 			ErrorLogger.log(e, ERROR_CONTEXT);
-			model.currentMode = null;
+			model.membershipMode = null;
 		}
 		return model;
 	}
 
 	/**
-	 * The roles step four can give out. Each role ships with a label and a plain
-	 * language description, so the assistant shows the label rather than a developer name
+	 * The roles the Access step can give out. Each role ships with a label and a plain
+	 * language description, so the step shows the label rather than a developer name
 	 * with its underscores taken out.
 	 */
 	private static List<AccessService.Role> roles() {

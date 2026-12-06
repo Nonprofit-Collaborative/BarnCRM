@@ -1,6 +1,6 @@
 /**
  * Other rollup tools in this org: DLRS (Declarative Lookup Rollup Summaries) and Rollup Helper.
- * BarnCRM says they are here, on the Rollup Builder tab, in the Setup Assistant and on the
+ * BarnCRM says they are here, on the Rollup Builder tab, in Getting Started and on the
  * Modules page; it never manages, edits or switches off their rollups.
  *
  * Detection is not dependency: each tool is found by the namespace prefix of its

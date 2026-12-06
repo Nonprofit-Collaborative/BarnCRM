@@ -14,7 +14,7 @@ private class ModuleDetectionServiceTest {
 		System.runAs(TestUsers.admin()) {
 			SettingDefinitionSelector.stubbedRows = new List<Setting_Definition__mdt>();
 			ModuleDetectionService.givingPresentOverride = true;
-			chooseSuite(ModuleDetectionService.SUITE_NONPROFIT);
+			showNonprofit(true);
 
 			Test.startTest();
 			List<ModuleDetectionService.ModuleInfo> modules = ModuleDetectionService.getModules();
@@ -23,7 +23,7 @@ private class ModuleDetectionServiceTest {
 			Assert.areEqual(
 				nonprofitOffered(),
 				modules.size(),
-				'The Nonprofit Edition is offered every module in the catalog'
+				'With the nonprofit modules shown, every module in the catalog is offered'
 			);
 			Assert.areEqual('Core', modules[0].name, 'Core comes first and is always here');
 			Assert.isTrue(modules[0].present, 'Core is the package this code is in');
@@ -43,10 +43,11 @@ private class ModuleDetectionServiceTest {
 	}
 
 	@IsTest
-	static void offersOnlyEveryEditionModulesBeforeAnEditionIsChosen() {
+	static void offersOnlyEveryEditionModulesWhileTheNonprofitModulesAreHidden() {
 		System.runAs(TestUsers.admin()) {
 			SettingDefinitionSelector.stubbedRows = new List<Setting_Definition__mdt>();
 			ModuleDetectionService.givingPresentOverride = false;
+			showNonprofit(false);
 
 			Test.startTest();
 			List<ModuleDetectionService.ModuleInfo> modules = ModuleDetectionService.getModules();
@@ -59,7 +60,7 @@ private class ModuleDetectionServiceTest {
 			assertListed(
 				new List<String>{ 'Core', 'Rollups' },
 				names,
-				'No nonprofit module is shown until the Nonprofit Edition is chosen'
+				'No nonprofit module is shown while they are hidden'
 			);
 			// Rollup_Definition__c ships in the Rollups package, so the answer depends on the
 			// org: installed exactly when its probe object is here (a Core-only org has none).
@@ -84,6 +85,7 @@ private class ModuleDetectionServiceTest {
 				)
 			};
 			ModuleDetectionService.givingPresentOverride = false;
+			showNonprofit(false);
 
 			Test.startTest();
 			List<ModuleDetectionService.ModuleInfo> modules = ModuleDetectionService.getModules();
@@ -134,11 +136,11 @@ private class ModuleDetectionServiceTest {
 	}
 
 	@IsTest
-	static void offersEveryModuleOnceTheNonprofitEditionIsChosen() {
+	static void offersEveryModuleWhileTheNonprofitModulesAreShown() {
 		System.runAs(TestUsers.admin()) {
 			SettingDefinitionSelector.stubbedRows = new List<Setting_Definition__mdt>();
 			ModuleDetectionService.givingPresentOverride = false;
-			chooseSuite(ModuleDetectionService.SUITE_NONPROFIT);
+			showNonprofit(true);
 
 			Test.startTest();
 			List<ModuleDetectionService.ModuleInfo> modules = ModuleDetectionService.getModules();
@@ -147,7 +149,7 @@ private class ModuleDetectionServiceTest {
 			Assert.areEqual(
 				nonprofitOffered(),
 				modules.size(),
-				'Any org that chose the Nonprofit Edition is offered every module, before Giving is here'
+				'Any org that shows the nonprofit modules is offered every module, before Giving is here'
 			);
 			Assert.areEqual('Giving', modules[2].name, 'Giving follows Rollup Builder');
 			Assert.isFalse(modules[2].present, 'And Giving is still shown as not installed');
@@ -156,18 +158,18 @@ private class ModuleDetectionServiceTest {
 	}
 
 	@IsTest
-	static void keepsTheStandardEditionToTheModulesThatFitEveryOrg() {
+	static void hidingTheNonprofitModulesKeepsTheModulesThatFitEveryOrg() {
 		System.runAs(TestUsers.admin()) {
 			SettingDefinitionSelector.stubbedRows = new List<Setting_Definition__mdt>();
 			ModuleDetectionService.givingPresentOverride = false;
-			chooseSuite(ModuleDetectionService.SUITE_STANDARD);
+			showNonprofit(false);
 
 			Test.startTest();
 			List<ModuleDetectionService.ModuleInfo> modules = ModuleDetectionService.getModules();
-			String chosen = ModuleDetectionService.chosenSuite();
+			Boolean shown = ModuleDetectionService.showNonprofitModules();
 			Test.stopTest();
 
-			Assert.areEqual(ModuleDetectionService.SUITE_STANDARD, chosen, 'The saved choice is read');
+			Assert.isFalse(shown, 'The saved choice is read');
 			Assert.areEqual(
 				2 + standardExtras().size(),
 				modules.size(),
@@ -177,11 +179,11 @@ private class ModuleDetectionServiceTest {
 	}
 
 	@IsTest
-	static void givingInstalledInTheStandardEditionShowsGivingAlone() {
+	static void givingInstalledWithTheNonprofitModulesHiddenShowsGivingAlone() {
 		System.runAs(TestUsers.admin()) {
 			SettingDefinitionSelector.stubbedRows = new List<Setting_Definition__mdt>();
 			ModuleDetectionService.givingPresentOverride = true;
-			chooseSuite(ModuleDetectionService.SUITE_STANDARD);
+			showNonprofit(false);
 
 			Test.startTest();
 			List<String> names = new List<String>();
@@ -193,31 +195,26 @@ private class ModuleDetectionServiceTest {
 			assertListed(
 				new List<String>{ 'Core', 'Rollups', 'Giving' },
 				names,
-				'An installed module stays listed; the others stay hidden in the Standard Edition'
+				'An installed module stays listed; the other nonprofit modules stay hidden'
 			);
 		}
 	}
 
 	@IsTest
-	static void aValueTypedInSetupCountsOnlyWhenItIsAnEdition() {
+	static void theNonprofitModulesShipShownAndTheChoiceIsReversible() {
 		System.runAs(TestUsers.admin()) {
-			chooseSuite('nonprofit');
-			String lowerCase = ModuleDetectionService.chosenSuite();
-			chooseSuite(' Community ');
-			String oldValue = ModuleDetectionService.chosenSuite();
-			chooseSuite('Premium');
+			Setting_Definition__mdt row = Setting_Definition__mdt.getInstance('Show_Nonprofit_Modules');
+			showNonprofit(false);
+			Boolean hidden = ModuleDetectionService.showNonprofitModules();
 
 			Test.startTest();
-			String unknown = ModuleDetectionService.chosenSuite();
+			showNonprofit(true);
+			Boolean shownAgain = ModuleDetectionService.showNonprofitModules();
 			Test.stopTest();
 
-			Assert.areEqual(ModuleDetectionService.SUITE_NONPROFIT, lowerCase, 'Lower case is forgiven');
-			Assert.areEqual(
-				ModuleDetectionService.SUITE_STANDARD,
-				oldValue,
-				'A value stored before the rename reads as the edition that replaced it'
-			);
-			Assert.isNull(unknown, 'Anything but Standard or Nonprofit is no edition');
+			Assert.areEqual('true', row.Default_Value__c, 'Shown until an administrator hides them');
+			Assert.isFalse(hidden, 'Unticked hides them');
+			Assert.isTrue(shownAgain, 'And ticking it again shows them');
 		}
 	}
 
@@ -231,25 +228,19 @@ private class ModuleDetectionServiceTest {
 				catalogRow('Volunteers', 'Nonprofit', 'not a version id', 20),
 				catalogRow('Programs', 'Nonprofit', null, 30)
 			};
-			chooseSuite(ModuleDetectionService.SUITE_NONPROFIT);
+			showNonprofit(true);
 
 			Test.startTest();
 			Map<String, ModuleDetectionService.ModuleInfo> byName = new Map<String, ModuleDetectionService.ModuleInfo>();
 			for (ModuleDetectionService.ModuleInfo module : ModuleDetectionService.getModules()) {
 				byName.put(module.name, module);
 			}
-			ModuleDetectionService.ModuleInfo giving = ModuleDetectionService.givingModule();
 			Test.stopTest();
 
 			Assert.areEqual(
 				'/packaging/installPackage.apexp?p0=04t000000000001AAA',
 				byName.get('Giving').installUrl,
 				'A published module that is not here links to Salesforce\'s installer'
-			);
-			Assert.areEqual(
-				byName.get('Giving').installUrl,
-				giving.installUrl,
-				'The suite step links to the same installer'
 			);
 			Assert.isNull(byName.get('Volunteers').installUrl, 'Anything but a version Id is no link');
 			Assert.isNull(byName.get('Programs').installUrl, 'An unpublished module has no link');
@@ -269,11 +260,11 @@ private class ModuleDetectionServiceTest {
 			ModuleDetectionService.appIdsOverride = new Map<String, String>{ 'Fundraising' => appId };
 
 			Test.startTest();
-			ModuleDetectionService.ModuleInfo giving = ModuleDetectionService.givingModule();
+			ModuleDetectionService.ModuleInfo giving = byName().get('Giving');
 			Test.stopTest();
 
 			Assert.isTrue(giving.present, 'Giving is here');
-			Assert.isNull(giving.installUrl, 'So the step offers no installer');
+			Assert.isNull(giving.installUrl, 'So no installer is offered');
 			Assert.areEqual(
 				'/lightning/app/' + appId,
 				giving.appUrl,
@@ -295,7 +286,7 @@ private class ModuleDetectionServiceTest {
 			NamespaceUtil.cachedPrefix = '';
 
 			Test.startTest();
-			ModuleDetectionService.ModuleInfo giving = ModuleDetectionService.givingModule();
+			ModuleDetectionService.ModuleInfo giving = byName().get('Giving');
 			Test.stopTest();
 
 			Assert.areEqual(
@@ -318,7 +309,7 @@ private class ModuleDetectionServiceTest {
 			NamespaceUtil.cachedPrefix = 'barn__';
 
 			Test.startTest();
-			ModuleDetectionService.ModuleInfo giving = ModuleDetectionService.givingModule();
+			ModuleDetectionService.ModuleInfo giving = byName().get('Giving');
 			Test.stopTest();
 
 			Assert.areEqual(
@@ -340,7 +331,7 @@ private class ModuleDetectionServiceTest {
 			NamespaceUtil.cachedPrefix = '';
 
 			Test.startTest();
-			ModuleDetectionService.ModuleInfo giving = ModuleDetectionService.givingModule();
+			ModuleDetectionService.ModuleInfo giving = byName().get('Giving');
 			Test.stopTest();
 
 			Assert.areEqual(
@@ -411,7 +402,7 @@ private class ModuleDetectionServiceTest {
 			ModuleDetectionService.catalogOverride = new List<BarnCRM_Module__mdt>{ row };
 			NamespaceUtil.cachedPrefix = '';
 
-			ModuleDetectionService.ModuleInfo info = ModuleDetectionService.givingModule();
+			ModuleDetectionService.ModuleInfo info = byName().get('Giving');
 
 			Assert.areEqual(
 				'/lightning/app/c__BarnCRM_Volunteers',
@@ -432,7 +423,7 @@ private class ModuleDetectionServiceTest {
 				beta,
 				catalogRow('Mailings', 'Standard;Nonprofit', null, 6)
 			};
-			chooseSuite(ModuleDetectionService.SUITE_STANDARD);
+			showNonprofit(false);
 
 			Test.startTest();
 			Map<String, ModuleDetectionService.ModuleInfo> modules = byName();
@@ -455,11 +446,11 @@ private class ModuleDetectionServiceTest {
 				catalogRow('Mailings', 'nonprofit', null, 6),
 				catalogRow('Everywhere', 'Standard', null, 7)
 			};
-			chooseSuite(ModuleDetectionService.SUITE_NONPROFIT);
+			showNonprofit(true);
 
 			Test.startTest();
 			Map<String, ModuleDetectionService.ModuleInfo> modules = byName();
-			// A Standard-only module is not listed while the Nonprofit Edition is chosen, so it is
+			// A Standard-only module is not listed while the nonprofit modules are shown, so it is
 			// checked on its row.
 			Boolean standardOnly = ModuleDetectionService.isNonprofitOnly(
 				catalogRow('Everywhere', 'Standard', null, 7)
@@ -488,7 +479,7 @@ private class ModuleDetectionServiceTest {
 				catalogRow('Giving', 'Nonprofit', null, 10),
 				catalogRow('Events', 'Standard; Nonprofit', null, 5)
 			};
-			chooseSuite(ModuleDetectionService.SUITE_STANDARD);
+			showNonprofit(false);
 
 			Test.startTest();
 			List<String> names = new List<String>();
@@ -522,8 +513,8 @@ private class ModuleDetectionServiceTest {
 				Assert.areEqual('Nonprofit', shipped.get(name).Editions__c, name + ' is nonprofit only');
 			}
 			Assert.isTrue(
-				ModuleDetectionService.offeredIn(shipped.get('Rollups'), ModuleDetectionService.SUITE_STANDARD) &&
-				ModuleDetectionService.offeredIn(shipped.get('Rollups'), ModuleDetectionService.SUITE_NONPROFIT),
+				ModuleDetectionService.offeredIn(shipped.get('Rollups'), ModuleDetectionService.EDITION_STANDARD) &&
+				ModuleDetectionService.offeredIn(shipped.get('Rollups'), ModuleDetectionService.EDITION_NONPROFIT),
 				'BarnCRM Rollup Builder is offered to both editions'
 			);
 			BarnCRM_Module__mdt rollups = shipped.get('Rollups');
@@ -585,7 +576,7 @@ private class ModuleDetectionServiceTest {
 				funders,
 				programs
 			};
-			chooseSuite(ModuleDetectionService.SUITE_NONPROFIT);
+			showNonprofit(true);
 
 			Test.startTest();
 			Map<String, ModuleDetectionService.ModuleInfo> before = byName();
@@ -667,7 +658,7 @@ private class ModuleDetectionServiceTest {
 			if (
 				row.DeveloperName != 'Rollups' &&
 				row.DeveloperName != 'Giving' &&
-				ModuleDetectionService.offeredIn(row, ModuleDetectionService.SUITE_STANDARD)
+				ModuleDetectionService.offeredIn(row, ModuleDetectionService.EDITION_STANDARD)
 			) {
 				names.add(row.DeveloperName);
 			}
@@ -679,7 +670,7 @@ private class ModuleDetectionServiceTest {
 	private static Integer nonprofitOffered() {
 		Integer count = 1;
 		for (BarnCRM_Module__mdt row : BarnCRM_Module__mdt.getAll().values()) {
-			if (ModuleDetectionService.offeredIn(row, ModuleDetectionService.SUITE_NONPROFIT)) {
+			if (ModuleDetectionService.offeredIn(row, ModuleDetectionService.EDITION_NONPROFIT)) {
 				count++;
 			}
 		}
@@ -697,8 +688,8 @@ private class ModuleDetectionServiceTest {
 		Assert.areEqual(standardExtras(), rest, message);
 	}
 
-	private static void chooseSuite(String suite) {
-		SettingsService.setForTest('Suite__c', suite);
+	private static void showNonprofit(Boolean show) {
+		SettingsService.setForTest(ModuleDetectionService.KEY_SHOW_NONPROFIT_MODULES, show);
 	}
 
 	@IsTest

@@ -7,7 +7,6 @@ import { healthCheckBadge } from 'c/healthCheckBadge';
 
 import getReport from '@salesforce/apex/HealthCheckController.getReport';
 import getLastRun from '@salesforce/apex/HealthCheckController.getLastRun';
-import applyRecommendedMode from '@salesforce/apex/HealthCheckController.applyRecommendedMode';
 import applyJunctionMembership from '@salesforce/apex/HealthCheckController.applyJunctionMembership';
 import enableAutomaticHouseholds from '@salesforce/apex/HealthCheckController.enableAutomaticHouseholds';
 import applyFix from '@salesforce/apex/HealthCheckController.applyFix';
@@ -20,23 +19,19 @@ import CATEGORY_SETTINGS from '@salesforce/label/c.Core_HealthCheck_CategorySett
 import CANCEL from '@salesforce/label/c.Core_CmdtManager_CancelButton';
 import CONFIRM from '@salesforce/label/c.Core_HealthCheck_ConfirmButton';
 import CONFIRM_HEADING from '@salesforce/label/c.Core_HealthCheck_ConfirmHeading';
-import CURRENT_MODE from '@salesforce/label/c.Core_HealthCheck_CurrentModeLabel';
 import LAST_RUN from '@salesforce/label/c.Core_HealthCheck_LastRunLabel';
 import RUN_HEALTH_CHECK from '@salesforce/label/c.Core_OrgOptimizer_RunHealthCheck';
 import LOADING from '@salesforce/label/c.Core_HealthCheck_Loading';
 import ORG_SHAPE_CARD from '@salesforce/label/c.Core_HealthCheck_OrgShapeCardTitle';
-import RECOMMENDED_MODE from '@salesforce/label/c.Core_HealthCheck_RecommendedModeLabel';
 import RERUN from '@salesforce/label/c.Core_HealthCheck_RerunButton';
 import SEVERITY_ERROR from '@salesforce/label/c.Core_HealthCheck_SeverityError';
 import SEVERITY_INFO from '@salesforce/label/c.Core_HealthCheck_SeverityInfo';
 import SEVERITY_WARNING from '@salesforce/label/c.Core_HealthCheck_SeverityWarning';
 import TITLE from '@salesforce/label/c.Core_HealthCheck_Title';
-import USE_RECOMMENDED from '@salesforce/label/c.Core_HealthCheck_UseRecommendedButton';
 import { messageFrom } from 'c/findCsv';
 import { helpText, isHelpLoaded, loadHelp } from 'c/barnHelpText';
 
 const ACTION_PREFIX = 'action:';
-const ACTION_RECOMMENDED_MODE = 'action:applyRecommendedMode';
 const ACTION_JUNCTION_MEMBERSHIP = 'action:applyJunctionMembership';
 const ACTION_AUTOMATIC_HOUSEHOLDS = 'action:enableAutomaticHouseholds';
 
@@ -97,7 +92,6 @@ export default class HealthCheckPanel extends NavigationMixin(LightningElement) 
     get runRemaining() {
       return helpText('Core', 'Core_HealthCheck_RunRemaining');
     },
-    useRecommended: USE_RECOMMENDED,
     orgShapeCard: ORG_SHAPE_CARD,
     get readOnly() {
       return helpText('Core', 'Core_HealthCheck_ReadOnlyNotice');
@@ -106,8 +100,6 @@ export default class HealthCheckPanel extends NavigationMixin(LightningElement) 
     get noFindings() {
       return helpText('Core', 'Core_HealthCheck_NoFindings');
     },
-    currentMode: CURRENT_MODE,
-    recommendedMode: RECOMMENDED_MODE,
     lastRun: LAST_RUN,
     get neverRun() {
       return helpText('Core', 'Core_HealthCheck_NeverRunText');
@@ -203,19 +195,6 @@ export default class HealthCheckPanel extends NavigationMixin(LightningElement) 
 
   get orgShapeSummary() {
     return this.report ? this.report.orgShapeSummary : '';
-  }
-
-  get currentModeLabel() {
-    return this.report ? this.report.currentModeLabel : '';
-  }
-
-  get recommendedModeLabel() {
-    return this.report ? this.report.recommendedModeLabel : '';
-  }
-
-  /** The "Use recommended mode" button only makes sense when the mode is wrong. */
-  get showUseRecommended() {
-    return this.canManageSettings && !!(this.report && this.report.modeNeedsAttention);
   }
 
   get hasFindings() {
@@ -330,20 +309,6 @@ export default class HealthCheckPanel extends NavigationMixin(LightningElement) 
     }
   }
 
-  handleUseRecommended() {
-    return this.confirmFix({
-      target: ACTION_RECOMMENDED_MODE,
-      title: USE_RECOMMENDED,
-      // admin-6: the confirm box says in one line what coexistence mode means.
-      detail: helpText(
-        'Core',
-        'Core_HealthCheck_ConfirmModeChange',
-        this.currentModeLabel,
-        this.recommendedModeLabel
-      )
-    });
-  }
-
   /**
    * Show what a fix will do in a confirm dialog, and run it only when the viewer confirms.
    * Cancel, Escape and the close button run nothing.
@@ -365,10 +330,6 @@ export default class HealthCheckPanel extends NavigationMixin(LightningElement) 
 
   /** Run the fix the viewer has just seen described and confirmed. */
   runFix(pending) {
-    if (pending.target === ACTION_RECOMMENDED_MODE) {
-      this.runAction(applyRecommendedMode);
-      return;
-    }
     if (pending.target === ACTION_JUNCTION_MEMBERSHIP) {
       this.runAction(applyJunctionMembership);
       return;

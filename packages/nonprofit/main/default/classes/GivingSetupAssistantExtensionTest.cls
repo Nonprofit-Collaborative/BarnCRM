@@ -1,8 +1,7 @@
 /**
- * Proves, in an org with both packages installed, that Core's Setup Assistant finds
- * `GivingSetupAssistantExtension` by name and reads as it did before Core was made neutral:
- * eight steps, the fund and appeal step third, the receipt fields on the
- * organization step, and the first gift button last.
+ * Proves, in an org with both packages installed, that Core's Getting Started finds
+ * `GivingSetupAssistantExtension` by name: the fund and appeal step after Households, the
+ * receipt fields on the Organization step, and the first gift button on Bring In Data.
  *
  * `SetupAssistantService.Step` and `StepField` fields are `@AuraEnabled` only, not
  * `@NamespaceAccessible`, so under a future namespace prefix this package cannot read them
@@ -38,7 +37,7 @@ private class GivingSetupAssistantExtensionTest {
 	}
 
 	@IsTest
-	static void keepsTheEightStepFlowWithGivingInstalled() {
+	static void addsTheFundAndAppealStepAfterHouseholds() {
 		System.runAs(TestUsers.adminWith('Giving_Admin')) {
 			Test.startTest();
 			List<Object> steps = asList(SetupAssistantService.getSteps());
@@ -49,22 +48,12 @@ private class GivingSetupAssistantExtensionTest {
 				keys.add((String) ((Map<String, Object>) step).get('key'));
 			}
 			System.assertEquals(
-				new List<String>{
-					'suite',
-					'coexistence',
-					'naming',
-					'funddefaults',
-					'access',
-					'identity',
-					'modules',
-					'data',
-					'verify'
-				},
+				new List<String>{ 'start', 'households', 'funddefaults', 'access', 'identity', 'data' },
 				keys,
-				'Giving adds the fund and appeal step after naming, as before'
+				'Giving adds the fund and appeal step after Households'
 			);
 			Map<String, Object> defaults = stepByKey(steps, 'funddefaults');
-			System.assertEquals(4, defaults.get('position'));
+			System.assertEquals(3, defaults.get('position'));
 			System.assertEquals(Label.Giving_SetupAssistant_FundAppealStepLabel, defaults.get('label'));
 			System.assertEquals(true, defaults.get('advanceOnSave'));
 		}
@@ -104,13 +93,18 @@ private class GivingSetupAssistantExtensionTest {
 	}
 
 	@IsTest
-	static void endsWithTheFirstGiftButton() {
+	static void bringInDataOffersTheFirstGiftButton() {
 		System.runAs(TestUsers.adminWith('Giving_Admin')) {
 			Test.startTest();
-			Map<String, Object> verify = stepByKey(asList(SetupAssistantService.getSteps()), 'verify');
+			Map<String, Object> data = stepByKey(asList(SetupAssistantService.getSteps()), 'data');
 			Test.stopTest();
 
-			Map<String, Object> button = (Map<String, Object>) ((List<Object>) verify.get('fields'))[0];
+			System.assertEquals(
+				BarnHelp.text('Giving', 'Giving_SetupAssistant_DataDescription'),
+				data.get('description'),
+				'With Giving the step asks for a first gift'
+			);
+			Map<String, Object> button = (Map<String, Object>) ((List<Object>) data.get('fields'))[0];
 			System.assertEquals(SetupAssistantService.FIELD_NAVIGATE, button.get('fieldType'));
 			System.assertEquals(NamespaceUtil.qualify('Quick_Gift_Entry'), button.get('navigationTarget'));
 		}

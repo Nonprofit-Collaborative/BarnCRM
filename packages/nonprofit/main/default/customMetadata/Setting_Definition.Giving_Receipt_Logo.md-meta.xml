@@ -32,11 +32,11 @@
   </values>
   <values>
     <field>Description__c</field>
-    <value xsi:type="xsd:string">The Salesforce file holding the logo printed on receipts and letters. Upload it in step five of the Setup Assistant rather than typing a value here.</value>
+    <value xsi:type="xsd:string">The Salesforce file holding the logo printed on receipts and letters. Upload it in the Organization step of Getting Started rather than typing a value here.</value>
   </values>
   <values>
     <field>Help_Path__c</field>
-    <value xsi:type="xsd:string">setup-assistant.md</value>
+    <value xsi:type="xsd:string">getting-started.md</value>
   </values>
   <values>
     <field>Sort_Order__c</field>

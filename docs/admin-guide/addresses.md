@@ -31,7 +31,7 @@ job you cannot trust, which is why the last run is shown rather than assumed.
 
 Addresses is part of Core, but on a new install it is off until you turn it on. In
 **BarnCRM Settings**, **Addresses**, tick **Turn on addresses** and save (or leave it ticked in
-first-run setup); untick it to turn it off again. See
+Start BarnCRM); untick it to turn it off again. See
 [BarnCRM Settings](barncrm-settings.md#turn-on-switches). There is nothing to
 install and no Setup step. Once it is on, two things are worth setting once.
 

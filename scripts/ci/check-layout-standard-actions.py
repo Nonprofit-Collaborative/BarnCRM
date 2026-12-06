@@ -5,7 +5,7 @@ A managed package whose layout names one of the global actions LogACall, NewTask
 fails every install into an org without the package's namespace ("In field: QuickAction - no
 QuickAction named LogACall found"; Salesforce known issues a028c00000gAxUgAAK and
 a028c00000qPwxgAAC). So no layout ships them: Core adds them in the
-customer's org through the Apex Metadata API (LayoutActivityActions), from first-run setup and
+customer's org through the Apex Metadata API (LayoutActivityActions), from Start BarnCRM and
 from Org Checkup's fix, and each module lists its own layouts in its catalog row's
 (BarnCRM_Module__mdt) Activity_Layouts__c. Both platformActionList items and quickActionList items are checked.
 """

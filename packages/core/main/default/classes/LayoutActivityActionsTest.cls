@@ -207,7 +207,7 @@ private class LayoutActivityActionsTest {
 	}
 
 	@IsTest
-	static void firstRunSetupIsNotStoppedWhenTheOrgIsBusy() {
+	static void startBarnCrmIsNotStoppedWhenTheOrgIsBusy() {
 		System.runAs(TestUsers.admin()) {
 			AsyncStarter.busyForTest = true;
 

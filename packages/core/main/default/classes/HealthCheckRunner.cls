@@ -7,7 +7,7 @@
  * targets) is `HealthCheckService`'s, with the extension seam a module's checks implement. What
  * each Core check says lives in one of the classes grouped by the question it asks:
  *
- * - HealthCheckOrgShapeChecks: what is installed, and whether the mode matches it.
+ * - HealthCheckOrgShapeChecks: what is installed, and whether the household settings fit it.
  * - HealthCheckAccessChecks: who administers the app and who cannot see it. Only asked of a
  *   viewer who may manage settings.
  * - HealthCheckSettingsChecks: automation, fiscal year, Error Log, and the package defaults and
@@ -146,7 +146,6 @@ public with sharing class HealthCheckRunner {
 	private static Map<String, String> stepLabels() {
 		return new Map<String, String>{
 			'org_shape' => BarnHelp.text('Core', 'Core_HealthCheck_Step_OrgShape'),
-			'coexistence_mode' => BarnHelp.text('Core', 'Core_HealthCheck_Step_CoexistenceMode'),
 			'membership_mode' => BarnHelp.text('Core', 'Core_HealthCheck_Step_MembershipMode'),
 			'membership_data' => BarnHelp.text('Core', 'Core_HealthCheck_Step_MembershipData'),
 			'household_creation' => BarnHelp.text('Core', 'Core_HealthCheck_Step_HouseholdCreation'),
@@ -211,7 +210,6 @@ public with sharing class HealthCheckRunner {
 		}
 
 		steps.add(new CheckStep('org_shape', new HealthCheckOrgShapeChecks.OrgShapeCheck()));
-		steps.add(new CheckStep('coexistence_mode', new HealthCheckOrgShapeChecks.CoexistenceModeCheck()));
 		steps.add(new CheckStep('membership_mode', new HealthCheckOrgShapeChecks.MembershipModeCheck()));
 		steps.add(new CheckStep('membership_data', new HealthCheckOrgShapeChecks.MembershipDataCheck()));
 		steps.add(new CheckStep('household_creation', new HealthCheckOrgShapeChecks.HouseholdCreationCheck()));
@@ -297,20 +295,6 @@ public with sharing class HealthCheckRunner {
 		try {
 			report.put('orgShape', OrgShapeDetector.detect());
 			report.put('orgShapeSummary', detectedSummary(report.getOrgShape()));
-			report.put('recommendedMode', OrgShapeDetector.recommendedCoexistenceMode());
-			report.put('recommendedModeLabel', HealthCheckService.modeLabel(report.getRecommendedMode()));
-		} catch (Exception e) {
-			logQuietly(e);
-		}
-
-		try {
-			report.put('currentMode', CoexistenceService.getCurrentMode());
-			report.put('currentModeLabel', HealthCheckService.modeLabel(report.getCurrentMode()));
-			report.put(
-				'modeNeedsAttention',
-				String.isBlank(report.getCurrentMode()) ||
-				(report.getRecommendedMode() != null && !report.getRecommendedMode().equals(report.getCurrentMode()))
-			);
 		} catch (Exception e) {
 			logQuietly(e);
 		}

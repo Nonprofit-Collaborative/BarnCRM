@@ -62,7 +62,6 @@ public with sharing class HealthCheckService {
 	 */
 	@NamespaceAccessible
 	public static final String FIX_ACTION_PREFIX = 'action:';
-	public static final String FIX_APPLY_RECOMMENDED_MODE = 'action:applyRecommendedMode';
 	public static final String FIX_APPLY_JUNCTION_MEMBERSHIP = 'action:applyJunctionMembership';
 	public static final String FIX_ENABLE_AUTOMATIC_HOUSEHOLDS = 'action:enableAutomaticHouseholds';
 
@@ -342,16 +341,6 @@ public with sharing class HealthCheckService {
 		@AuraEnabled
 		public String orgShapeSummary;
 		@AuraEnabled
-		public String currentMode;
-		@AuraEnabled
-		public String currentModeLabel;
-		@AuraEnabled
-		public String recommendedMode;
-		@AuraEnabled
-		public String recommendedModeLabel;
-		@AuraEnabled
-		public Boolean modeNeedsAttention;
-		@AuraEnabled
 		public Boolean canManageSettings;
 
 		/**
@@ -378,7 +367,6 @@ public with sharing class HealthCheckService {
 		public Report() {
 			this.findings = new List<Finding>();
 			this.skippedChecks = new List<String>();
-			this.modeNeedsAttention = false;
 			this.canManageSettings = false;
 			this.settingsTabApiName = NamespaceUtil.qualify(SETTINGS_TAB);
 			this.sectionStateKey = NamespaceUtil.stateKey(SECTION_STATE_PARAMETER);
@@ -410,23 +398,6 @@ public with sharing class HealthCheckService {
 			return orgShapeSummary;
 		}
 
-		@NamespaceAccessible
-		public String getCurrentMode() {
-			return currentMode;
-		}
-
-		public String getRecommendedMode() {
-			return recommendedMode;
-		}
-
-		public String getRecommendedModeLabel() {
-			return recommendedModeLabel;
-		}
-
-		public Boolean getModeNeedsAttention() {
-			return modeNeedsAttention;
-		}
-
 		/**
 		 * Sets one field by its name, for the Org Optimizer runner that fills the report: an
 		 * `@AuraEnabled` field cannot also be `@NamespaceAccessible`.
@@ -448,21 +419,6 @@ public with sharing class HealthCheckService {
 				}
 				when 'orgShapeSummary' {
 					orgShapeSummary = (String) value;
-				}
-				when 'currentMode' {
-					currentMode = (String) value;
-				}
-				when 'currentModeLabel' {
-					currentModeLabel = (String) value;
-				}
-				when 'recommendedMode' {
-					recommendedMode = (String) value;
-				}
-				when 'recommendedModeLabel' {
-					recommendedModeLabel = (String) value;
-				}
-				when 'modeNeedsAttention' {
-					modeNeedsAttention = (Boolean) value;
 				}
 				when 'fixOutcome' {
 					fixOutcome = (String) value;
@@ -565,22 +521,6 @@ public with sharing class HealthCheckService {
 			SEVERITY_WARNING,
 			CATEGORY_SETTINGS
 		);
-	}
-
-	/**
-	 * A mode's name as an administrator sees it.
-	 */
-	public static String modeLabel(String mode) {
-		if (CoexistenceService.MODE_NONPROFIT_CLOUD.equals(mode)) {
-			return System.Label.Core_CoexistenceMode_NonprofitCloud;
-		}
-		if (CoexistenceService.MODE_NPSP.equals(mode)) {
-			return System.Label.Core_CoexistenceMode_Npsp;
-		}
-		if (CoexistenceService.MODE_STANDALONE.equals(mode)) {
-			return System.Label.Core_CoexistenceMode_Standalone;
-		}
-		return System.Label.Core_CoexistenceMode_Unset;
 	}
 
 	/**

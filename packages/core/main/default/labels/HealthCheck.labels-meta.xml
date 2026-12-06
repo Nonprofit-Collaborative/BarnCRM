@@ -105,14 +105,6 @@
         <value>{0} or more</value>
     </labels>
     <labels>
-        <fullName>Core_HealthCheck_CurrentModeLabel</fullName>
-        <categories>Core</categories>
-        <language>en_US</language>
-        <protected>true</protected>
-        <shortDescription>Label of the current mode on the org shape card.</shortDescription>
-        <value>Coexistence mode</value>
-    </labels>
-    <labels>
         <fullName>Core_HealthCheck_EmptyHouseholdsTitle</fullName>
         <categories>Core</categories>
         <language>en_US</language>
@@ -239,30 +231,6 @@
         <protected>true</protected>
         <shortDescription>Title of the household membership finding.</shortDescription>
         <value>Household Membership Does Not Fit Person Accounts</value>
-    </labels>
-    <labels>
-        <fullName>Core_HealthCheck_ModeMatchTitle</fullName>
-        <categories>Core</categories>
-        <language>en_US</language>
-        <protected>true</protected>
-        <shortDescription>Title of the finding shown when the mode matches.</shortDescription>
-        <value>Coexistence Mode Matches Your Org</value>
-    </labels>
-    <labels>
-        <fullName>Core_HealthCheck_ModeMismatchTitle</fullName>
-        <categories>Core</categories>
-        <language>en_US</language>
-        <protected>true</protected>
-        <shortDescription>Title of the mode mismatch finding.</shortDescription>
-        <value>Coexistence Mode Does Not Match Your Org</value>
-    </labels>
-    <labels>
-        <fullName>Core_HealthCheck_ModeUnsetTitle</fullName>
-        <categories>Core</categories>
-        <language>en_US</language>
-        <protected>true</protected>
-        <shortDescription>Title of the finding shown when no mode is confirmed.</shortDescription>
-        <value>Coexistence Mode Is Not Confirmed Yet</value>
     </labels>
     <labels>
         <fullName>Core_HealthCheck_MultiCurrencyTitle</fullName>
@@ -409,14 +377,6 @@
         <value>Person Accounts enabled</value>
     </labels>
     <labels>
-        <fullName>Core_HealthCheck_RecommendedModeLabel</fullName>
-        <categories>Core</categories>
-        <language>en_US</language>
-        <protected>true</protected>
-        <shortDescription>Label of the recommended mode on the org shape card.</shortDescription>
-        <value>Recommended</value>
-    </labels>
-    <labels>
         <fullName>Core_HealthCheck_RerunButton</fullName>
         <categories>Core</categories>
         <language>en_US</language>
@@ -495,14 +455,6 @@
         <protected>false</protected>
         <shortDescription>Heading of the Org Checkup panel.</shortDescription>
         <value>Org Checkup</value>
-    </labels>
-    <labels>
-        <fullName>Core_HealthCheck_UseRecommendedButton</fullName>
-        <categories>Core</categories>
-        <language>en_US</language>
-        <protected>true</protected>
-        <shortDescription>Button that applies the recommended coexistence mode.</shortDescription>
-        <value>Use Recommended Mode</value>
     </labels>
     <labels>
         <fullName>Core_HealthCheck_UsersWithoutAccessTitle</fullName>

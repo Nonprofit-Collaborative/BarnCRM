@@ -74,7 +74,7 @@ def catalog(root):
 
 def names(text):
     """The tab names in a catalog field. An entry may carry its label after a colon
-    (`Donor_Levels:Donor Level Ladder`) for the Setup Assistant; only the name is used here."""
+    (`Donor_Levels:Donor Level Ladder`) for the Module Manager; only the name is used here."""
     return [part.split(":")[0].strip() for part in (text or "").split(";") if part.strip()]
 
 

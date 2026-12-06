@@ -1,8 +1,8 @@
 # Settings and Module Manager
 
-Scripts for the BarnCRM Settings console, Access, the Module Manager, Automation, Features, the edition, Custom metadata, the Error Log tile and the BarnCRM home page. Setup detail: [BarnCRM Settings](../admin-guide/barncrm-settings.md).
+Scripts for the BarnCRM Settings console, Access, the Module Manager, Automation, Features, Show Nonprofit Modules, Custom metadata, the Error Log tile and the BarnCRM home page. Setup detail: [BarnCRM Settings](../admin-guide/barncrm-settings.md).
 
-Before you start: an org from [Before you test](before-you-test.md), with every module deployed, the Nonprofit Edition chosen, every feature turned on in first-run setup, and sample data loaded unless a script says otherwise. Create the staff and read-only users from [Test users](before-you-test.md#test-users) first. In a [Core-only real-org sandbox](before-you-test.md#core-only-real-org-sandbox) there is no sample data and no module: skip the scripts that need a module, a staff user or the Nonprofit Edition, and put back any setting you change.
+Before you start: an org from [Before you test](before-you-test.md), with every module deployed, **Show Nonprofit Modules** ticked, every feature turned on in Start BarnCRM, and sample data loaded unless a script says otherwise. Create the staff and read-only users from [Test users](before-you-test.md#test-users) first. In a [Core-only real-org sandbox](before-you-test.md#core-only-real-org-sandbox) there is no sample data and no module: skip the scripts that need a module or a staff user, and put back any setting you change.
 
 The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the role's label in Salesforce (its API name stays `BarnCRM_Admin_Group`).
 
@@ -16,7 +16,7 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 |---|---|---|
 | 1 | From the App Launcher, open the **BarnCRM Admin Console** app and click the **BarnCRM Settings** tab. | The page name **BarnCRM Settings** shows once, in the page header, with the line "Choose how BarnCRM works for your whole organization." under it. A **Search settings** box and the section list are on the left; the first section shows on the right. No read-only notice is shown. |
 | 2 | Read the section list. | Sections sit under group headings, each with an icon: **Organization** (**General**, **Organization**), **People** (**People and Households**, **Addresses**), **Data** (**Import**, **Duplicate Manager**, **Rollups** with Rollup Builder installed, **Org Optimizer**, **Advanced Reporting** with Advanced Reporting installed), **Fundraising** (**Fundraising** and **Receipts** with Fundraising installed), **Programs** (**Volunteers** with Volunteers installed) and **System** (**Modules**, **Access**, **Automation**, **Integrations**, **Health**, **Error Log**). **Error Log** is the last item. A Core-only org has no Fundraising or Programs group. |
-| 3 | Click **General**. | **Edition**, **Features**, **Sample Data**, **Custom Metadata** and the setting rows show. No description is printed under a row: each row has an info icon, and clicking it shows the plain description. Unless a Custom Metadata save has already worked here, a **Needs a Change in Setup** note at the top shows one line, an **Open in Setup** button and **Show Steps** (T-SET-20). No note asks you to match a fiscal year: **Fiscal year start month** is a read-only row (T-SET-15). In **Features**, no description says "tab" or "Data Hygiene". |
+| 3 | Click **General**. | **Sample Data**, **Custom Metadata** and the setting rows show. No description is printed under a row: each row has an info icon, and clicking it shows the plain description. Unless a Custom Metadata save has already worked here, a **Needs a Change in Setup** note at the top shows one line, an **Open in Setup** button and **Show Steps** (T-SET-20). No note asks you to match a fiscal year: **Fiscal year start month** is a read-only row (T-SET-15). In **Features**, no description says "tab" or "Data Hygiene". |
 | 4 | Click **Learn More** beside the info icon of any setting. | **Learn More** stands apart from any text, with a new-window icon. A new browser tab opens the matching admin-guide page on GitHub. The console tab is unchanged. |
 | 5 | Scroll to the bottom of the page. | A **Recent Changes** heading with a table (columns **Setting**, **Old Value**, **New Value**, **Changed By**, **Changed At**), or "No settings have been changed yet. Every change you make is listed here." |
 | 6 | In a console app, look at the workspace tab label. | The tab reads **BarnCRM Settings: General** (the open section). |
@@ -67,7 +67,7 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 | 3 | Open **Volunteers** and find **Self-service profile form**. | "Blank means volunteers get no personal page: shift reminders carry no link to one, and the public page offers no profile form." |
 | 4 | Open **Projects** and find **Invoice payment return page**. | The box shows your My Domain address, not an empty box. |
 | 5 | Type a value in **Receipt signer name** and click away. | The grey sentence is replaced by what you typed. Click **Discard** and it returns. |
-| 6 | Install the package into a fresh org as a person who has no BarnCRM permission yet (the installing user), then open **BarnCRM Settings**, **General**, **Features**. | **Features turned on** is not blank: it reads `None` until first-run setup. |
+| 6 | Install the package into a fresh org as a person who has no BarnCRM permission yet (the installing user), then open **BarnCRM Settings**, **General**, **Features**. | **Features turned on** is not blank: it reads `None` until Start BarnCRM. |
 
 **Cleanup:** none (step 5 was discarded).
 
@@ -111,11 +111,11 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 ## T-SET-06: Module Manager
 
 **Purpose:** confirm the module list, Turn off and Turn on, the uninstall report and Check again.
-**Prerequisites:** admin user. Nonprofit Edition.
+**Prerequisites:** admin user. **Show Nonprofit Modules** ticked.
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **BarnCRM Settings**, **Modules**. | **Core** first, then the 11 modules both editions offer, in catalog order: **BarnCRM Rollup Builder**, **BarnCRM Events**, **BarnCRM Form Builder**, **BarnCRM Portal Builder**, **BarnCRM Address Verification**, **BarnCRM Payments**, **BarnCRM Memberships**, **BarnCRM Projects**, **BarnCRM Advanced Reporting**, **BarnCRM Migration** and **BarnCRM Org Optimizer**. Then a **Nonprofit Modules** section at the bottom with the 6 modules only the Nonprofit Edition offers: **BarnCRM Fundraising**, **BarnCRM Volunteers**, **BarnCRM Programs**, **BarnCRM Logic Model Builder**, **BarnCRM Grants** and **BarnCRM Grantmaking (Scholarships and Awards)**. Each row says **Installed** or **Not installed** by what this org has deployed, shows a **Beta** badge (Core has none; see T-SET-06A) and has **What this module does**. || 2 | Look at a **Not installed** row. | "No install link is published for this module yet." (no module has a published install version on main). |
+| 1 | Open **BarnCRM Settings**, **Modules**. | **Core** first, then the 11 modules every organization can use, in catalog order: **BarnCRM Rollup Builder**, **BarnCRM Events**, **BarnCRM Form Builder**, **BarnCRM Portal Builder**, **BarnCRM Address Verification**, **BarnCRM Payments**, **BarnCRM Memberships**, **BarnCRM Projects**, **BarnCRM Advanced Reporting**, **BarnCRM Migration** and **BarnCRM Org Optimizer**. Then a **Nonprofit Modules** section at the bottom with the 6 nonprofit modules: **BarnCRM Fundraising**, **BarnCRM Volunteers**, **BarnCRM Programs**, **BarnCRM Logic Model Builder**, **BarnCRM Grants** and **BarnCRM Grantmaking (Scholarships and Awards)**. Each row says **Installed** or **Not installed** by what this org has deployed, shows a **Beta** badge (Core has none; see T-SET-06A) and has **What this module does**. || 2 | Look at a **Not installed** row. | "No install link is published for this module yet." (no module has a published install version on main). |
 | 3 | Look at the **Core** row. | **Installed**, with no **Turn Off** button. |
 | 4 | On the **BarnCRM Volunteers** row, click **Turn Off**. | The row says **Installed and off**. **Turn On** replaces **Turn Off**. |
 | 5 | Open the **Home** tab and find the **Modules** card. | **BarnCRM Volunteers** shows **Off**. |
@@ -124,7 +124,7 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 | 8 | Click **Check again**. | The report box closes and the list reloads with the same statuses. |
 | 9 | Read the line under the list. | "Turning a module off stops its automation and keeps its records. It does not hide its tabs: to hide a module from someone, change their role on the Access page." |
 | 10 | In the **Nonprofit Modules** section, look at **Show Nonprofit Modules**. | It is ticked (it is ticked on every org until someone clears it, including an org that saved its settings earlier) and the six nonprofit modules from step 1 are listed under it. No "Installed nonprofit modules hidden" line shows. |
-| 11 | Clear **Show Nonprofit Modules**. | The six nonprofit rows disappear; **Core** and the 13 modules both editions offer stay, and the checkbox stays, now clear. A line under it reads "Installed nonprofit modules hidden: N" (N is however many of the six this org has installed). No error shows. |
+| 11 | Clear **Show Nonprofit Modules**. | The six nonprofit rows disappear; **Core** and the 11 modules every organization can use stay, and the checkbox stays, now clear. A line under it reads "Installed nonprofit modules hidden: N" (N is however many of the six this org has installed). No error shows. |
 | 12 | Reload the page. | The checkbox is still clear and the nonprofit rows are still hidden: the choice is saved for the whole org. |
 | 13 | Tick **Show Nonprofit Modules**. | The nonprofit rows are back in the **Nonprofit Modules** section and the "hidden" line is gone. **Recent changes** in General lists both changes. |
 
@@ -139,9 +139,8 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 |---|---|---|
 | 1 | Open **BarnCRM Settings**, **Modules**. | A **Beta** badge shows beside the name of every module row (installed or not). The **Core** row has none. A screen reader reads the badge as "Beta". |
 | 2 | Open the **Home** tab and find the **Modules** card. | Each installed module's name is followed by a **Beta** badge; Core's is not. |
-| 3 | Open the Setup Assistant's modules step. | Each module in the list has a **Beta** badge beside its name; Core has none. |
-| 4 | In Setup, open **Custom Metadata Types**, **BarnCRM Module**, **Manage Records**, and clear **Beta** on one module's record. Reload the three places above. | That module's badge is gone everywhere; every other module still has it. |
-| 5 | Tick **Beta** on the record again. | The badge returns. |
+| 3 | In Setup, open **Custom Metadata Types**, **BarnCRM Module**, **Manage Records**, and clear **Beta** on one module's record. Reload the two places above. | That module's badge is gone everywhere; every other module still has it. |
+| 4 | Tick **Beta** on the record again. | The badge returns. |
 
 **Cleanup:** make sure **Beta** is ticked on every module record.
 
@@ -243,7 +242,7 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 ## T-SET-08: Turn on a Feature Left Off
 
 **Purpose:** confirm a feature that is off can be turned on once, behind a confirmation, and its tabs appear.
-**Prerequisites:** admin user, in the org from [T-SA-02](setup-assistant.md#t-sa-02-first-run-setup-choosing-features) (Data Manager and Duplicate Manager left off).
+**Prerequisites:** admin user, in the org from [T-GS-02](getting-started.md#t-gs-02-start-barncrm-choosing-features-and-hiding-the-nonprofit-modules) (Data Manager and Duplicate Manager left off).
 
 | Step | Action | Expected result |
 |---|---|---|
@@ -256,21 +255,20 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 
 **Cleanup:** None (a feature cannot be turned off).
 
-## T-SET-09: Change the Edition
+## T-SET-09: Show Nonprofit Modules Beyond the Module Manager
 
-**Purpose:** confirm the edition can be changed from General with a confirmation, and module lists follow it.
-**Prerequisites:** admin user. Nonprofit Edition.
+**Purpose:** confirm the one choice also decides what the Home page offers and whether Org Checkup mentions Gift Transaction Sync.
+**Prerequisites:** admin user. **Show Nonprofit Modules** ticked. For step 4, an org with Nonprofit Cloud gift objects and without BarnCRM Nonprofit installed (skip it on other shapes).
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **BarnCRM Settings**, **General**. Find **Edition**. | It reads **Nonprofit Edition**, with a **Change Edition** link under it. |
-| 2 | Click **Change Edition**. | It opens: "The edition decides which modules BarnCRM shows and offers to everyone. Changing it installs, removes and turns off nothing, and changes no records." and a **Switch to the Standard Edition** button. |
-| 3 | Click **Switch to the Standard Edition**. | A dialog "Change the Edition?" says modules already installed stay listed and keep working, with **Change Edition** and **Cancel**. |
-| 4 | Click **Change Edition**. | "Edition changed. Reload open BarnCRM pages to see the new module lists." **Edition** reads **Standard Edition**. |
-| 5 | Reload and open **Modules**. | **BarnCRM Programs** and **BarnCRM Grants** (not installed) are gone. Installed modules are still listed. |
-| 6 | Switch back to the Nonprofit Edition the same way. | **Edition** reads **Nonprofit Edition**; after a reload Programs and Grants are listed again. **Recent Changes** lists both edition changes as **Edition**, with old and new values that read **Nonprofit Edition** and **Standard Edition** (never the stored codes "Standard" or "Nonprofit" alone, nor the old codes "Community" or "Impact"). |
+| 1 | Open **BarnCRM Settings**, **General**. | No **Edition** row: the choice lives in **Modules**. |
+| 2 | Open **Modules** and clear **Show Nonprofit Modules**. | The nonprofit rows are hidden. |
+| 3 | Open the **Home** tab and find the **Modules** card. | No nonprofit module that is not installed is listed. Installed ones still are. |
+| 4 | Open **Org Checkup** and click **Run Org Checkup**. | No **Gift Transaction Sync Comes With BarnCRM Nonprofit** finding. |
+| 5 | Tick **Show Nonprofit Modules** again, reload **Home** and run Org Checkup again. | The nonprofit modules are listed on Home; on the step 4 org the Gift Transaction Sync finding is back. **General**, **Recent Changes** lists both changes as **Show nonprofit modules**. |
 
-**Cleanup:** leave the Nonprofit Edition.
+**Cleanup:** leave **Show Nonprofit Modules** ticked.
 
 ## T-SET-10: Custom Metadata: Relationship Types
 
@@ -296,12 +294,12 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | As admin, open the **BarnCRM Console** app, **Home** tab. | **What's New in BarnCRM** at the top ("Here is what changed since you last dismissed this card.", a **Version** heading showing **0.11**, the bold headline "A simpler way to work with your data, plus faster saves" and nine lines under it covering Data Manager, Import, Org Optimizer, Duplicate Manager, Settings, Setup Checklist and Home, record panels, faster saves and polish; no 0.6 note), then **Welcome to BarnCRM**, **Setup Checklist** or **Setup Complete**, **Errors to Review**, the rollups and seasonal address tiles, **Modules** and **Quick Links**. |
+| 1 | As admin, open the **BarnCRM Console** app, **Home** tab. | **What's New in BarnCRM** at the top ("Here is what changed since you last dismissed this card.", a **Version** heading showing **0.11**, the bold headline "A simpler way to work with your data, plus faster saves" and nine lines under it covering Data Manager, Import, Org Optimizer, Duplicate Manager, Settings, Setup Checklist and Home, record panels, faster saves and polish; no 0.6 note), then **Welcome to BarnCRM**, **Getting Started** or **Getting Started Complete**, **Errors to Review**, the rollups and seasonal address tiles, **Modules** and **Quick Links**. |
 | 2 | In **Quick Links**, click the **Households** tile, go back, then the **BarnCRM Settings** tile. | Three icon tiles, each with a one-line description; each opens its tab. **Organizations** is also listed. |
 | 3 | In **Modules**, click **Open the Module Manager**. | **BarnCRM Settings** opens on **Modules**. |
 | 4 | Look at the status tiles. | Each card has an icon. There is no Org Checkup card: Org Checkup is on the **Org Checkup** tab. **Errors to Review** shows **All Clear** at zero. In an org where rollups never ran, the rollups tile shows **Not Run Yet** with no warning; once they ran and are more than 36 hours old it shows an **Overdue** badge. |
 | 5 | On **Home**, click **Dismiss** on What's new. Reload. | The card is gone and stays gone. |
-| 6 | As staff, open the **Home** tab. | What's new is still shown (dismissing is per person). Staff sees **Welcome to BarnCRM**, **New Household** and **Quick Links** only: no setup checklist, Org Checkup, Errors to Review or Modules card. |
+| 6 | As staff, open the **Home** tab. | What's new is still shown (dismissing is per person). Staff sees **Welcome to BarnCRM**, **New Household** and **Quick Links** only: no Getting Started, Org Checkup, Errors to Review or Modules card. |
 | 7 | As staff, click **New Household**. | A household named **New Household** is created and its page opens, with no record type prompt. As admin, delete it. |
 
 **Cleanup:** None.
@@ -329,7 +327,7 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | As read-only, open **BarnCRM Settings**, **General**. | A notice: "You can read these settings but not change them. Ask your BarnCRM admin for the Manage BarnCRM Settings permission." Every control is greyed out and no save bar appears. **Edition** shows with no **Change Edition** link. **Features** shows **On** and no **Turn On** buttons. |
+| 1 | As read-only, open **BarnCRM Settings**, **General**. | A notice: "You can read these settings but not change them. Ask your BarnCRM admin for the Manage BarnCRM Settings permission." Every control is greyed out and no save bar appears. **Features** shows **On** and no **Turn On** buttons. |
 | 2 | Open **Access**. | "You can see this page but you cannot change roles. Ask someone with the BarnCRM Admin role to make the change, or to give you that role." No **Find a person**, **Role**, **Give Access** or **Remove**. Role cards list holders, or say "You can see this page but you cannot see who holds each role." |
 | 3 | Open **Modules**. | "You can see the modules but not change them. Ask your BarnCRM admin for the Manage BarnCRM Settings permission." No **Turn Off**, **Turn On** or **What an Uninstall Deletes**. **Show Nonprofit Modules** is greyed out. |
 | 4 | Open **Automation**. | "You can read this page but not change it. Ask your BarnCRM admin for the Manage BarnCRM Settings permission." **Pause All Automation**, **How long** and every switch are disabled (with automation running, **Resume Automation** is not shown). |
@@ -409,7 +407,7 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 | 5 | Open each other section in turn: **General**, **Organization**, **Duplicate Manager**, **Addresses**, **Fundraising**, **Receipts**, **Rollups**, **Volunteers**, **Error Log**, **Import**, **Modules**, **Automation**, **Access**, **Org Optimizer**, **Integrations**, **Health**. | Every setting is inside a bordered box with a Title Case heading, as listed in the admin guide's "Sections and their boxes". A section with no list, such as **Access**, shows one box headed with its own name. No setting that showed before is missing. |
 | 6 | In the browser address bar, change the end of the console's address to `?c__section=Relationships` and press Enter. | **People and Households** opens, scrolled to the **Relationships** box. |
 | 7 | Do the same with `?c__section=Households`. | **People and Households** opens, scrolled to the **Households** box. |
-| 8 | Open **Setup Assistant** on the Home page, go to **Confirm how households are named** and click **Where This Lives in Settings**. | **People and Households** opens at the **Household Names and Greetings** box. |
+| 8 | Open **Getting Started** on the Home page, go to **Households** and click **Where This Lives in Settings**. | **People and Households** opens at the **Household Names and Greetings** box. |
 
 **Cleanup:** leave **Keep households of deleted people** unticked (the default).
 
@@ -524,16 +522,16 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 
 **Cleanup:** none.
 
-## T-SET-24: Module Turn Off Confirmation, First-Run Feature List and Household Name Parts
+## T-SET-24: Module Turn Off Confirmation, Start BarnCRM Feature List and Household Name Parts
 
-**Purpose:** confirm Turn Off asks first, the first-run window names the default features, and the name pattern parts insert by click and by drag.
-**Prerequisites:** admin user; an installed module that is on (Fundraising); for step 3, a fresh org where first-run setup has not run (or read the window in a scratch org).
+**Purpose:** confirm Turn Off asks first, Start BarnCRM names the default features, and the name pattern parts insert by click and by drag.
+**Prerequisites:** admin user; an installed module that is on (Fundraising); for step 3, a fresh org where Start BarnCRM has not run (or reopen Getting Started and open step 1).
 
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | **BarnCRM Settings**, **Modules**, on **BarnCRM Fundraising** click **Turn Off**, then **Cancel**. | A window titled "Turn Off BarnCRM Fundraising?" says its automation stops, its records stay, and its tabs stay visible (change a role on the Access page to hide them). After **Cancel** Fundraising is still on. |
 | 2 | Click **Turn Off** again and confirm with **Turn Off**. Then **Turn On**. | The row reads **Installed and off**, then back on. |
-| 3 | In the first-run window, leave **Turn on all the default core features** chosen. | Each default feature is listed by name with one plain line, and a warning reads "You can turn more features on later in BarnCRM Settings, General. A feature you turn on stays on, so if you are unsure, leave it off for now." |
+| 3 | On **Home**, open step 1 of Getting Started, **Start BarnCRM**. | Under **What should BarnCRM turn on?** each default feature is listed by name, ticked, with a help icon, and a line reads "You can turn each one on or off later in BarnCRM Settings." |
 | 4 | **People and Households**, household naming panel: click in **Household name pattern** before `Family`, then click the `{FirstName}` part under it. | `{FirstName}` is added at the cursor with spaces around it, the preview updates, and a screen reader hears "Added {FirstName} to Household name pattern." |
 | 5 | Drag the `and` part (on a touch screen, press and hold, then drag) onto the formal greeting box and let go between two words. | `and` is added where you let go and the preview updates. Do not save. |
 | 6 | Reload the page. | The patterns are back to their saved values. |
@@ -574,7 +572,7 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 ## T-SET-28: Form Builder and Logic Model Builder Are Found by Their Settings Rows
 
 **Purpose:** confirm Form Builder and Logic Model Builder show as installed through the settings row each ships, not an object name, and the row opens the module's tab.
-**Prerequisites:** the admin user; Form Builder and Logic Model Builder installed, Nonprofit Edition chosen.
+**Prerequisites:** the admin user; Form Builder and Logic Model Builder installed, **Show Nonprofit Modules** ticked.
 
 | Step | Action | Expected result |
 |---|---|---|

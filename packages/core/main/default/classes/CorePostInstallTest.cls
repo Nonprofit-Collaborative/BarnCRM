@@ -12,7 +12,7 @@ private class CorePostInstallTest {
 
 	private static final String SWITCH_CONTEXT = 'CorePostInstall.ensureAutomationSwitches';
 	private static final String RETRY_CONTEXT = 'CorePostInstallRetryQueueable.execute';
-	private static final String MODE_CONTEXT = 'CorePostInstall.applyRecommendedMode';
+	private static final String MODE_CONTEXT = 'CorePostInstall.applyDetectedMembership';
 
 	/**
 	 * The BarnCRM Admin group as the platform leaves it in the minutes after an install:
@@ -181,22 +181,18 @@ private class CorePostInstallTest {
 	}
 
 	@IsTest
-	static void anUpgradeKeepsASavedEditionAndANewInstallSavesNone() {
+	static void anUpgradeKeepsTheNonprofitModulesChoice() {
 		System.runAs(TestUsers.admin()) {
-			SettingsService.saveSystemValue('Suite__c', ModuleDetectionService.SUITE_NONPROFIT);
+			SettingsService.saveSystemValue(ModuleDetectionService.KEY_SHOW_NONPROFIT_MODULES, false);
 
 			new CorePostInstall().onInstall(new InstallBy(null, new Version(1, 0), false));
-			String afterUpgrade = ModuleDetectionService.chosenSuite();
-			SettingsService.saveSystemValue('Suite__c', null);
-			new CorePostInstall().onInstall(new InstallBy(null, null, false));
 
-			Assert.areEqual(ModuleDetectionService.SUITE_NONPROFIT, afterUpgrade, 'The edition chosen is kept');
-			Assert.isNull(ModuleDetectionService.chosenSuite(), 'A new install leaves the edition to first-run setup');
+			Assert.isFalse(ModuleDetectionService.showNonprofitModules(), 'The choice made is kept');
 		}
 	}
 
 	@IsTest
-	static void aNewOrgSchedulesTheNightlyRunOnceAndAPackageInstallLeavesItToFirstRun() {
+	static void aNewOrgSchedulesTheNightlyRunOnceAndAPackageInstallLeavesItToGettingStarted() {
 		System.runAs(TestUsers.admin()) {
 			CorePostInstall.scheduleNightlyInTests = true;
 			TestDataFactory.clearScheduledJobs(new List<String>{ NightlyJobs.jobName() });
@@ -204,7 +200,7 @@ private class CorePostInstallTest {
 			Integer rowsBefore = [SELECT COUNT() FROM Nightly_Job__c WHERE Kind__c = NULL OR Kind__c = 'Job'];
 
 			new CorePostInstall().onInstall(new InstallBy(null, null, false));
-			Assert.isFalse(NightlyJobs.isScheduled(), 'A package install leaves the nightly run to first-run setup');
+			Assert.isFalse(NightlyJobs.isScheduled(), 'A package install leaves the nightly run to Getting Started');
 			forgetSavedSettings();
 			CorePostInstall.runAsSourceDeploy();
 			Assert.isTrue(NightlyJobs.isScheduled(), 'A new org built from source schedules the nightly run');
@@ -330,7 +326,6 @@ private class CorePostInstallTest {
 			Test.stopTest();
 
 			SettingsService.clearCaches();
-			Assert.isNull(ModuleDetectionService.chosenSuite(), 'A fresh org waits for first-run setup');
 			Assert.isTrue(FeatureSwitchService.featuresOn().isEmpty(), 'With every switch off, as after an install');
 			Assert.isTrue([SELECT COUNT() FROM Automation_Setting__c] > 0, 'The Automation page lists its switches');
 		}
@@ -341,7 +336,7 @@ private class CorePostInstallTest {
 		System.runAs(TestUsers.admin()) {
 			forgetSavedSettings();
 			FeatureSwitchService.unsavedIsOnInTests = false;
-			SettingsService.saveSystemValue('Suite__c', ModuleDetectionService.SUITE_NONPROFIT);
+			SettingsService.saveSystemValue(ModuleDetectionService.KEY_SHOW_NONPROFIT_MODULES, false);
 			SettingsService.saveSystemValue('Data_Manager_Enabled__c', true);
 			SettingsService.clearCaches();
 
@@ -353,10 +348,9 @@ private class CorePostInstallTest {
 				'A switch it turned on stays on'
 			);
 			Assert.isFalse(FeatureSwitchService.isOn(FeatureSwitchService.ADDRESSES), 'And one it left off stays off');
-			Assert.areEqual(
-				ModuleDetectionService.SUITE_NONPROFIT,
-				ModuleDetectionService.chosenSuite(),
-				'And its edition is kept'
+			Assert.isFalse(
+				ModuleDetectionService.showNonprofitModules(),
+				'And its choice to hide the nonprofit modules is kept'
 			);
 		}
 	}
@@ -897,12 +891,11 @@ private class CorePostInstallTest {
 	}
 
 	@IsTest
-	static void installPutsTheRecommendedModeInForceSoHouseholdsCanForm() {
+	static void installPutsTheDetectedMembershipInForceSoHouseholdsCanForm() {
 		System.runAs(TestUsers.admin()) {
 			Id installer = newInstaller();
-			// The defect this covers: applyRecommendedIfUnset was never called from the install,
-			// so a Person Accounts org stayed in contact membership, which cannot hold a person
-			// stored as an account, and households silently never formed.
+			// A Person Accounts org left in contact membership, which cannot hold a person stored
+			// as an account, would never form households.
 			OrgShapeDetector.OrgShape shape = new OrgShapeDetector.OrgShape();
 			shape.hasPersonAccounts = true;
 			OrgShapeDetector.overrideShape = shape;
@@ -913,14 +906,9 @@ private class CorePostInstallTest {
 			Test.stopTest();
 
 			Assert.areEqual(
-				CoexistenceService.MODE_STANDALONE,
-				CoexistenceService.getCurrentMode(),
-				'A fresh install takes the mode detection recommends, so Maria is not asked first.'
-			);
-			Assert.areEqual(
 				CoexistenceService.MEMBERSHIP_JUNCTION,
 				CoexistenceService.getMembershipMode(),
-				'And in a Person Accounts org the flexible way of belonging comes with it.'
+				'In a Person Accounts org a fresh install takes the flexible way of belonging.'
 			);
 			Assert.areEqual(
 				0,
@@ -931,12 +919,11 @@ private class CorePostInstallTest {
 	}
 
 	@IsTest
-	static void upgradingLeavesAModeTheAdministratorChoseAlone() {
+	static void upgradingLeavesAWayOfBelongingTheAdministratorChoseAlone() {
 		System.runAs(TestUsers.admin()) {
 			Id installer = newInstaller();
-			// Maria chose standalone and the simple way of belonging on purpose. An upgrade that
-			// detects Person Accounts must not argue with her: that is what IfUnset means.
-			CoexistenceService.setMode(CoexistenceService.MODE_STANDALONE);
+			// Maria chose the simple way of belonging on purpose. An upgrade that detects Person
+			// Accounts must not argue with her: that is what IfUnset means.
 			SettingsService.saveValues(
 				new Map<String, Object>{
 					CoexistenceService.KEY_MEMBERSHIP_MODE => CoexistenceService.MEMBERSHIP_CONTACT
@@ -952,24 +939,22 @@ private class CorePostInstallTest {
 			Test.stopTest();
 
 			Assert.areEqual(
-				CoexistenceService.MODE_STANDALONE,
-				CoexistenceService.getCurrentMode(),
-				'An upgrade leaves the coexistence mode Maria chose.'
-			);
-			Assert.areEqual(
 				CoexistenceService.MEMBERSHIP_CONTACT,
 				CoexistenceService.getMembershipMode(),
-				'And the way of belonging she chose.'
+				'An upgrade leaves the way of belonging she chose.'
 			);
 		}
 	}
 
 	@IsTest
-	static void aModeThatCannotBeSavedIsLoggedRatherThanFailingTheInstall() {
+	static void aMembershipThatCannotBeSavedIsLoggedRatherThanFailingTheInstall() {
 		System.runAs(TestUsers.admin()) {
 			Id installer = newInstaller();
-			// A recommendation nothing in the org can store: a settings row the console does not
+			// A proposal nothing in the org can store: a settings row the console does not
 			// know is refused by SettingsService, which is the shape of any failure on this step.
+			OrgShapeDetector.OrgShape shape = new OrgShapeDetector.OrgShape();
+			shape.hasPersonAccounts = true;
+			OrgShapeDetector.overrideShape = shape;
 			SettingDefinitionSelector.stubbedRows = new List<Setting_Definition__mdt>();
 			CorePostInstall handler = new CorePostInstall();
 
@@ -979,10 +964,9 @@ private class CorePostInstallTest {
 			install(handler, installer);
 			Test.stopTest();
 
-			Assert.areEqual(
-				null,
-				CoexistenceService.getCurrentMode(),
-				'The mode is left unset for Org Checkup to report.'
+			Assert.isFalse(
+				CoexistenceService.membershipModeChosen(),
+				'The way of belonging is left unset for Org Checkup to report.'
 			);
 			Assert.areEqual(
 				1,

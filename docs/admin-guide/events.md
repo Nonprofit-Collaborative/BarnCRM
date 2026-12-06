@@ -17,7 +17,7 @@ own Stripe or PayPal checkout page and recorded on the registration (see Paid Re
 
 ### Before You Install
 
-- Events is offered in both editions (see [Editions](editions.md)).
+- Events is offered in both editions (see [Module Manager](module-manager.md)).
 - It needs BarnCRM Core and nothing else. Nothing here needs Volunteers, Fundraising, Grants or
   Programs.
 

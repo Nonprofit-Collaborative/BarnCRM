@@ -1,7 +1,6 @@
 /**
  * The Health Check questions about what this org is: what is installed alongside BarnCRM,
- * which coexistence mode that implies, and whether the settings match it.
- *
+ * and whether the household settings fit it.
  *
  * These checks are the ones that run for everybody, because none of them asks a question
  * about other people. HealthCheckService.steps() decides the order they are read in; this
@@ -29,17 +28,10 @@ public with sharing class HealthCheckOrgShapeChecks {
 	/** Whether BarnCRM Nonprofit is installed, looked up once per transaction. */
 	private static Boolean giftSyncInstalled;
 
-	/** What this org has installed, and the mode that shape recommends. */
+	/** What this org has installed. */
 	public class OrgShapeCheck implements HealthCheckService.Check {
 		public HealthCheckService.Finding run() {
 			return orgShapeFinding(OrgShapeDetector.detect());
-		}
-	}
-
-	/** Whether the coexistence mode in settings is the one the org shape recommends. */
-	public class CoexistenceModeCheck implements HealthCheckService.Check {
-		public HealthCheckService.Finding run() {
-			return coexistenceModeFinding();
 		}
 	}
 
@@ -124,7 +116,7 @@ public with sharing class HealthCheckOrgShapeChecks {
 
 	/**
 	 * Whether an org with Industries objects has BarnCRM Nonprofit, whose Fundraising area
-	 * holds Gift Transaction Sync. Asked only in the Nonprofit Edition.
+	 * holds Gift Transaction Sync. Asked only while the nonprofit modules are shown.
 	 */
 	public class GiftSyncCheck implements HealthCheckService.Check {
 		public HealthCheckService.Finding run() {
@@ -170,71 +162,14 @@ public with sharing class HealthCheckOrgShapeChecks {
 	}
 
 	private static HealthCheckService.Finding orgShapeFinding(OrgShapeDetector.OrgShape shape) {
-		String recommended = OrgShapeDetector.recommendedCoexistenceMode();
 		String detail = String.format(
 			BarnHelp.text('Core', 'Core_HealthCheck_OrgShapeDetail'),
-			new List<Object>{ detectedSummary(shape), HealthCheckService.modeLabel(recommended) }
+			new List<Object>{ detectedSummary(shape) }
 		);
 		return new HealthCheckService.Finding(
 			'org_shape',
 			System.Label.Core_HealthCheck_OrgShapeTitle,
 			detail,
-			HealthCheckService.SEVERITY_INFO,
-			HealthCheckService.CATEGORY_ORG_SHAPE
-		);
-	}
-
-	private static HealthCheckService.Finding coexistenceModeFinding() {
-		String recommended = OrgShapeDetector.recommendedCoexistenceMode();
-		String current = CoexistenceService.getCurrentMode();
-
-		if (String.isBlank(current)) {
-			String detail = String.format(
-				BarnHelp.text('Core', 'Core_HealthCheck_ModeUnsetDetail'),
-				new List<Object>{
-					HealthCheckService.modeLabel(CoexistenceService.MODE_STANDALONE),
-					HealthCheckService.modeLabel(recommended)
-				}
-			);
-			return new HealthCheckService.Finding(
-					'coexistence_mode_unset',
-					System.Label.Core_HealthCheck_ModeUnsetTitle,
-					detail,
-					HealthCheckService.SEVERITY_WARNING,
-					HealthCheckService.CATEGORY_ORG_SHAPE
-				)
-				.withFix(
-					System.Label.Core_HealthCheck_UseRecommendedButton,
-					HealthCheckService.FIX_APPLY_RECOMMENDED_MODE
-				);
-		}
-
-		if (!current.equals(recommended)) {
-			String detail = String.format(
-				BarnHelp.text('Core', 'Core_HealthCheck_ModeMismatchDetail'),
-				new List<Object>{ HealthCheckService.modeLabel(current), HealthCheckService.modeLabel(recommended) }
-			);
-			return new HealthCheckService.Finding(
-					'coexistence_mode_mismatch',
-					System.Label.Core_HealthCheck_ModeMismatchTitle,
-					detail,
-					HealthCheckService.SEVERITY_WARNING,
-					HealthCheckService.CATEGORY_ORG_SHAPE
-				)
-				.withFix(
-					System.Label.Core_HealthCheck_UseRecommendedButton,
-					HealthCheckService.FIX_APPLY_RECOMMENDED_MODE
-				);
-		}
-
-		String matchDetail = String.format(
-			BarnHelp.text('Core', 'Core_HealthCheck_ModeMatchDetail'),
-			new List<Object>{ HealthCheckService.modeLabel(current) }
-		);
-		return new HealthCheckService.Finding(
-			'coexistence_mode_match',
-			System.Label.Core_HealthCheck_ModeMatchTitle,
-			matchDetail,
 			HealthCheckService.SEVERITY_INFO,
 			HealthCheckService.CATEGORY_ORG_SHAPE
 		);
@@ -427,7 +362,7 @@ public with sharing class HealthCheckOrgShapeChecks {
 		if (shape == null || shape.getHasIndustriesNonprofit() != true) {
 			return null;
 		}
-		// Only an edition whose module catalog offers Fundraising is told about the syncs.
+		// Only an org shown the nonprofit modules, which include Fundraising, is told about the syncs.
 		if (!ModuleDetectionService.isOffered(GIFT_SYNC_MODULE) || isGiftSyncInstalled()) {
 			return null;
 		}

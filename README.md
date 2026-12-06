@@ -42,7 +42,7 @@ Supported org shapes. Each is tested from the [Testing Guide](docs/testing-guide
 
 - Platform only (Salesforce Platform or Lightning Platform Plus licenses, no Opportunity, Campaign, Case, or Lead objects). This is the floor: Core and Nonprofit (Fundraising, Volunteers, Programs, Grants and the rest) all work here.
 - Sales and Service Cloud (Enterprise Edition via Power of Us).
-- An org with NPSP installed (coexistence mode: adopt existing NPSP household accounts, optionally mirror gifts to Opportunities).
+- An org with NPSP installed (adopt existing NPSP household accounts, optionally mirror gifts to Opportunities).
 - Agentforce Nonprofit (Person Accounts likely enabled; household junction mode).
 
 ## Install

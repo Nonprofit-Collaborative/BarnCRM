@@ -220,7 +220,7 @@ user holding the BarnCRM user permission sets, not an administrator.
 | Gift record page and soft credits | Read and edit work |
 | Record Finder | Search and result list usable; results open the record |
 | Global actions | Every BarnCRM quick action that is on the mobile action bar opens and saves |
-| Settings console, Setup Assistant, import wizard, gift batches | Desktop only: confirm each says so or is hidden on mobile rather than rendering broken |
+| Settings console, Getting Started, import wizard, gift batches | Desktop only: confirm each says so or is hidden on mobile rather than rendering broken |
 
 For each screen record: device, OS, app version, pass or the problem with a screenshot. A
 component that should not appear on a phone gets `formFactor` limits in its

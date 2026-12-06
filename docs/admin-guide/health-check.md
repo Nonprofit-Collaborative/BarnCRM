@@ -4,7 +4,7 @@
 
 Org Checkup looks at your org and tells you, in plain language, whether BarnCRM is set
 up the way it should be. It reports what it found in your org (what else is installed, which
-licenses are in play), whether your coexistence mode matches that, who can and cannot get
+licenses are in play), whether household membership fits that, who can and cannot get
 into the app, and anything that is currently getting in the way, such as paused automation
 or errors nobody has looked at.
 
@@ -59,8 +59,6 @@ yet.
 1. Maria opens the **BarnCRM Admin Console** app, clicks **Org Checkup**, and clicks **Run
    Org Checkup**.
 2. The first card is **What We Found in Your Org**. It says Person Accounts are enabled.
-   Under it, the card shows the mode this org is in now and the mode BarnCRM recommends:
-   **Standalone**.
 3. Below the card, the findings are grouped: **Your Org**, **Licenses**, **Access**, and
    **Settings**. Each finding has an icon: a red circle for something that needs fixing, an
    amber triangle for something to be aware of, a blue dot for information.
@@ -68,43 +66,38 @@ yet.
    sentence, adds that BarnCRM supports this org shape directly, and says that Shield
    Platform Encryption cannot be detected from inside the app. If her org uses it, she should
    say so before she loads data.
-5. The next finding is amber: **Coexistence Mode Is Not Confirmed Yet**. It explains which
-   mode BarnCRM recommends for what it found. There is a button, **Use Recommended Mode**.
-6. Maria clicks **Use Recommended Mode**. The confirm box says what changes, starting
-   **Coexistence mode (how BarnCRM shares people and households with NPSP or Nonprofit Cloud)
-   changes from**, and she clicks **Confirm**. The page saves Standalone and re-runs. The amber
-   finding is replaced by a blue one: **Coexistence Mode Matches Your Org**. If household
-   membership were still set to the person's account, the red finding **Household
+5. BarnCRM chose the flexible way of belonging to a household when it was installed, because a
+   person stored as an account needs a membership record, so there is no household finding. If
+   household membership were set to the person's account, the red finding **Household
    membership does not fit Person Accounts** would offer its own one-click fix.
-7. Under **Access** there is a red finding: **No One Is Assigned the BarnCRM Admin Role**.
+6. Under **Access** there is a red finding: **No One Is Assigned the BarnCRM Admin Role**.
    She clicks **Open the Access Page**, which takes her to the Access section of BarnCRM
    Settings, adds herself, and comes back to the Org Checkup tab.
-8. Another finding is amber: **4 Users Cannot See the App**. Four active users have a
+7. Another finding is amber: **4 Users Cannot See the App**. Four active users have a
    Salesforce license but none of the BarnCRM roles, so the BarnCRM app is invisible to
    them. She clicks **Open the Access Page** again and assigns roles.
-9. She clicks **Run Again**. The red finding is gone, the amber ones are gone, and what is left
-   is blue: her org shape, the mode, and **Automation Is Running Normally**.
+8. She clicks **Run Again**. The red finding is gone, the amber one is gone, and what is left
+   is blue: her org shape and **Automation Is Running Normally**.
 
 Total time: about five minutes, most of it assigning roles.
 
 **Only if your org has NPSP or Nonprofit Cloud.** With the Nonprofit Success Pack, step 2
-reads **NPSP detected** and the recommendation is **NPSP coexistence**. With Nonprofit Cloud,
-step 2 reads **Nonprofit Cloud objects detected**, the recommendation is **Nonprofit Cloud
-coexistence**, and **Use Recommended Mode** switches household membership to the flexible way of belonging, with one membership record per person,
-with it. If that org has Nonprofit Cloud gift objects and BarnCRM Nonprofit is not
-installed, there is also a blue finding, **Gift Transaction Sync Comes With BarnCRM
-Nonprofit**: Gift Transaction Sync and Opportunity Sync are in its Fundraising area, so install
-BarnCRM Nonprofit if you want Nonprofit Cloud's own summaries to keep working.
-Nothing is broken today.
+reads **NPSP detected**. With Nonprofit Cloud, step 2 reads **Nonprofit Cloud objects
+detected**, and BarnCRM chose the flexible way of belonging, with one membership record per
+person, when it was installed. If that org has Nonprofit Cloud gift objects, BarnCRM Nonprofit
+is not installed and **Show Nonprofit Modules** is ticked (see
+[Module Manager](module-manager.md)), there is also a blue finding, **Gift Transaction Sync
+Comes With BarnCRM Nonprofit**: Gift Transaction Sync and Opportunity Sync are in its
+Fundraising area, so install BarnCRM Nonprofit if you want Nonprofit Cloud's own summaries to
+keep working. Nothing is broken today.
 
 ## What Org Checkup Looks At
 
 | Group | What it checks |
 |---|---|
 | Your Org | What else is installed: Person Accounts, Nonprofit Cloud objects, the Nonprofit Success Pack, standard Sales and Service Cloud objects. |
-| Your Org | Whether your coexistence mode matches what was found. |
 | Your Org | Whether household membership is still set to the person's account while Person Accounts are on, which does not work. |
-| Your Org | Only with Nonprofit Cloud: whether your org has Nonprofit Cloud gift objects while BarnCRM Nonprofit (with Gift Transaction Sync) is not installed. |
+| Your Org | Only with Nonprofit Cloud, while **Show Nonprofit Modules** is ticked: whether your org has Nonprofit Cloud gift objects while BarnCRM Nonprofit (with Gift Transaction Sync) is not installed. |
 | Settings | Whether household membership uses membership records while automatic household creation is off, which means no new person gets a household. |
 | Licenses | Whether the org uses more than one currency, which BarnCRM does not support yet. |
 | Access | Whether anyone holds the BarnCRM Admin role. |
@@ -127,7 +120,7 @@ Nothing is broken today.
 | Settings | Whether the one nightly run, **BarnCRM Nightly Jobs**, is not scheduled. The nightly run takes every BarnCRM nightly job in turn, Core's and each installed module's (see [Nightly Jobs](nightly-jobs.md)); each job is switched on and off on its own page. |
 | Settings | Whether any scheduled BarnCRM job belongs to a person who has been deactivated. A scheduled job runs as the person who scheduled it, and stops running the day that person is deactivated, while it still looks scheduled on its page. |
 | Settings | Whether Core or any installed module never ran the setup steps its package install runs, which happens when source is copied into an org by hand (**Setup never ran for** followed by the names). Its **Finish Setup** button runs those steps. |
-| Settings | Whether any BarnCRM page layout in your org is missing the standard **Log a Call**, **New Task** or **New Event** action (**BarnCRM Layouts Are Missing Activity Actions**, information only, followed by the layout names). A package cannot ship those actions on its layouts, so BarnCRM adds them in your org: first-run setup does it for what is installed then, and this finding catches a module installed later. **Add Activity Actions** adds whichever are missing after each layout's other actions and changes nothing else; it takes a minute or two, so run Org Checkup again to see it. If you removed them on purpose, leave the finding: nothing puts them back unless you press the button. With a package install, **Deploy Metadata from Non-Certified Package Versions via Apex** must be on in Setup (Apex Settings); if Salesforce refuses, the Error Log says so. |
+| Settings | Whether any BarnCRM page layout in your org is missing the standard **Log a Call**, **New Task** or **New Event** action (**BarnCRM Layouts Are Missing Activity Actions**, information only, followed by the layout names). A package cannot ship those actions on its layouts, so BarnCRM adds them in your org: Start BarnCRM in Getting Started does it for what is installed then, and this finding catches a module installed later. **Add Activity Actions** adds whichever are missing after each layout's other actions and changes nothing else; it takes a minute or two, so run Org Checkup again to see it. If you removed them on purpose, leave the finding: nothing puts them back unless you press the button. With a package install, **Deploy Metadata from Non-Certified Package Versions via Apex** must be on in Setup (Apex Settings); if Salesforce refuses, the Error Log says so. |
 | Settings | With the Rollup Builder module: whether a total is set to be recalculated nightly while the nightly run is not scheduled. |
 | Settings | With the Rollup Builder module: whether totals waiting in the rollup queue failed five times (the Error Log says why), or have waited more than an hour. **Open Needs Attention** takes you to the Rollup Builder, where **Retry** and **Start Now** put them through again. |
 | Settings | With Fundraising: whether any gift dated in a closed accounting period has not been marked posted to accounting. |
@@ -199,9 +192,9 @@ undone on their own page:
 | **Nightly Jobs Are Not Scheduled** | Schedules the nightly run, to run as you. One already scheduled is left alone. | Switch any one job off on the **Nightly Jobs** panel in BarnCRM Settings, General (which lists them all, Fundraising's among them), or on its own page where it has one: the Rollup Builder, the Addresses section and the Error Log section of BarnCRM Settings, and the Opportunity Sync page for the gift mirrors. |
 | **Match Keys Not Filled** | Starts a background job, 200 addresses at a time, that gives every address saved before version 1.22 its Match Key, then marks the keys filled, so duplicate matching reads addresses by key. Nothing else on an address changes. If Salesforce is busy with other background jobs, it says so and you try again in a few minutes. In an org where no address is left without a key (a new org, where every address gets its key when saved), Org Checkup marks the keys filled itself and the finding does not appear. An address whose save fails during the job (a validation rule or another automation refusing it) keeps no key; each one gets a Warning in the Error Log with the reason, the job still marks the keys filled when it ends so later runs do not try them again and again, and one more Warning says how many were left. Such an address is not found by address in duplicate matching until it has a key: fix the cause, then edit and save it, and it gets its key on that save. | Nothing to undo: the key only speeds up matching, and BarnCRM keeps it up to date on every save. |
 | **Scheduled Jobs Belong to a Deactivated Person** | Stops each job the finding lists and schedules it again at its usual time, to run as you. The end of a running automation pause is scheduled again too. A job Org Checkup never schedules for you, such as the thank-you send (it emails donors), is stopped and named, so you can schedule it again on its own page. | Stop any one of them on its own page, as for the finding above. |
-| **Setup never ran for** a package (Core or a module) | Runs the setup steps the package's install runs, for every package the finding names, with you standing in for the installer, then records that they ran: for Core, its automation switches, import templates, coexistence mode, account tab sync and your BarnCRM Admin access; for a module, its own switches, templates, shipped totals and records, and its administrator access. The panel says **Done. Setup steps ran for:** and the names. This is a recovery step for source copied into an org by hand: install BarnCRM as packages, which run these steps themselves. The same button is on the module's row on the Modules page. | Each step only adds what is missing, so there is nothing to undo; switch off anything you do not want on its own page. |
+| **Setup never ran for** a package (Core or a module) | Runs the setup steps the package's install runs, for every package the finding names, with you standing in for the installer, then records that they ran: for Core, its automation switches, import templates, the detected household membership, account tab sync and your BarnCRM Admin access; for a module, its own switches, templates, shipped totals and records, and its administrator access. The panel says **Done. Setup steps ran for:** and the names. This is a recovery step for source copied into an org by hand: install BarnCRM as packages, which run these steps themselves. The same button is on the module's row on the Modules page. | Each step only adds what is missing, so there is nothing to undo; switch off anything you do not want on its own page. |
 | **BarnCRM Permissions on Profiles** | Starts a background job that takes the BarnCRM custom permissions off exactly the profiles the finding names. System Administrator keeps them, and nobody loses what their BarnCRM role or permission sets give them. The panel says the removal started; run Org Checkup again a minute later to see the finding gone. If Salesforce refuses to remove one, the Error Log says so. | Give the people who need it a BarnCRM role or permission set that carries it, on the **Access** page. Putting it back on the profile in Setup works only until Finish Setup or this fix runs again, which removes it again. |
-| **Coexistence Mode Is Not Confirmed**, **Household Membership Does Not Fit Person Accounts**, **No New Person Is Getting a Household** | As described in the walkthrough and Common mistakes. | Change the setting back in BarnCRM Settings. |
+| **Household Membership Does Not Fit Person Accounts**, **No New Person Is Getting a Household** | As described in the walkthrough and Common mistakes. | Change the setting back in BarnCRM Settings. |
 
 Some findings deliberately have no fix button, because the answer is yours to choose: who
 should be a BarnCRM Admin when nobody is, whether paused automation should resume, what

@@ -136,4 +136,12 @@
         <shortDescription>Access page: heading above the list of people who hold a role</shortDescription>
         <value>People in This Role</value>
     </labels>
+    <labels>
+        <fullName>Core_Access_OrganizationsHeading</fullName>
+        <categories>Access</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Access page: heading of the section that says who can create organizations</shortDescription>
+        <value>Who Can Create Organizations</value>
+    </labels>
 </CustomLabels>

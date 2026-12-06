@@ -14,9 +14,9 @@ goes through `e2e/lib/names.js`.
 
 Once per org, before the first run, give the test user what an admin gives staff:
 
-- **In an org that installed the packages** (rather than deployed the source): finish first-run
-  setup, give the test user the BarnCRM Admin role in Setup Assistant step 5 (Give Your
-  Colleagues Access), and add each module's pages to the BarnCRM apps as step 7 lists. Without
+- **In an org that installed the packages** (rather than deployed the source): click **Start
+  BarnCRM** in Getting Started, give the test user the BarnCRM Admin role in its **Access** step,
+  and add each module's pages to the BarnCRM apps as the Module Manager lists. Without
   the role, the account record types are refused and the module pages stay hidden; without the
   app entries, a module page with no app of its own opens BarnCRM Home instead.
 

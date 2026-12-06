@@ -46,7 +46,6 @@ import ErrorDigestJob from 'c/errorDigestJob';
 import NightlyJobsPanel from 'c/nightlyJobsPanel';
 import ModuleManager from 'c/moduleManager';
 import CustomMetadataManager from 'c/customMetadataManager';
-import EditionSetting from 'c/editionSetting';
 import OrganizationAddressSettings from 'c/organizationAddressSettings';
 import IntegrationsPanel from 'c/integrationsPanel';
 import ImportFieldConnection from 'c/importFieldConnection';
@@ -152,8 +151,6 @@ function coreComponent(name) {
       return ModuleManager;
     case 'customMetadataManager':
       return CustomMetadataManager;
-    case 'editionSetting':
-      return EditionSetting;
     case 'organizationAddressSettings':
       return OrganizationAddressSettings;
     case 'integrationsPanel':
@@ -266,7 +263,7 @@ export default class SettingsConsole extends NavigationMixin(LightningElement) {
 
   @wire(CurrentPageReference)
   handlePageReference(pageReference) {
-    // The Setup Assistant links here with the section its step belongs to.
+    // Getting Started links here with the section its step belongs to.
     const state = (pageReference && pageReference.state) || {};
     const key = Object.keys(state).find((name) => name.endsWith(SECTION_STATE));
     const requested = key && state[key];
@@ -632,21 +629,6 @@ export default class SettingsConsole extends NavigationMixin(LightningElement) {
       this.focusSectionHeading = false;
       heading.focus();
     }
-  }
-
-  /** First-run setup finished: the edition and switches changed what shows. */
-  handleSetupFinished() {
-    this.reloadAndRefreshPanels();
-  }
-
-  /**
-   * Reloads the rows, then asks each panel that stayed mounted to re-read its own data. A panel
-   * fetches once when it connects and the same instance survives a reload, so without this the
-   * Edition row kept saying "Not chosen yet" until the browser page was refreshed.
-   */
-  async reloadAndRefreshPanels() {
-    await this.load();
-    this.refreshPanels();
   }
 
   /**

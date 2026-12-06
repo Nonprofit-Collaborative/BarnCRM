@@ -44,18 +44,18 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 ## T-HC-03: Org Checkup Report and Run Again
 
 **Purpose:** Confirm the full report reads the org, groups findings and re-runs.
-**Prerequisites:** admin. Setup Assistant steps you skipped (for example the module and access steps) add findings beyond the ones named here: read them, they are expected, and they do not fail this script.
+**Prerequisites:** admin. Getting Started steps you skipped (for example the Access step) add findings beyond the ones named here: read them, they are expected, and they do not fail this script.
 **Smoke:** yes
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open the **Org Checkup** tab (from the App Launcher, or **BarnCRM Admin Console**) and click **Run Org Checkup** (or **Run Again**). | **Org Checkup**, **What BarnCRM found in your org, and what to do about it.** The part **What We Found in Your Org** shows what was detected (for example **Person Accounts enabled**), **Coexistence mode** and **Recommended**. |
+| 1 | Open the **Org Checkup** tab (from the App Launcher, or **BarnCRM Admin Console**) and click **Run Org Checkup** (or **Run Again**). | **Org Checkup**, **What BarnCRM found in your org, and what to do about it.** The part **What We Found in Your Org** shows what was detected (for example **Person Accounts enabled**), with no mode or recommendation under it. |
 | 2 | Read the findings. | Grouped under **Your Org**, **Licenses**, **Access** and **Settings**. Each has a severity icon read as **Needs Fixing**, **Worth Knowing** or **Information**, a title in Title Case, a sentence on what to do and, for most, a button. |
 | 3 | Find **Your Org at a Glance**. | An **Information** finding that ends by saying Shield Platform Encryption cannot be detected from inside the app. |
 | 4 | Find the automation finding. | **Automation Is Running Normally**, **Information**. |
 | 5 | Look for a fiscal year finding. | With a standard fiscal year in Setup (the default), there is none. An org that uses a custom fiscal year shows **Your Org Uses a Custom Fiscal Year**, **Information**, naming the start month, with no button. |
 | 6 | Click **Run Again**. | **Reading your org**, then the report again. |
-| 7 | If **Use Recommended Mode** shows, click it. | The confirm box reads **Coexistence mode (how BarnCRM shares people and households with NPSP or Nonprofit Cloud) changes from ... to ....** Click **Cancel**: nothing changes. |
+| 7 | Look for a coexistence finding. | There is none: no **Coexistence Mode** finding and no **Use Recommended Mode** button. |
 
 **Cleanup:** None.
 
@@ -385,14 +385,14 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 
 ## T-HC-27: Standard Activity Actions Are Added to BarnCRM Layouts
 
-**Purpose:** Confirm a managed install succeeds with no standard activity action on its layouts, that first-run setup and Org Checkup add **Log a Call**, **New Task** and **New Event** after install, and that nothing re-adds an action an admin removed.
+**Purpose:** Confirm a managed install succeeds with no standard activity action on its layouts, that Start BarnCRM and Org Checkup add **Log a Call**, **New Task** and **New Event** after install, and that nothing re-adds an action an admin removed.
 **Prerequisites:** a scratch org with no namespace; BarnCRM Core and Fundraising installed from the managed packages; **Deploy Metadata from Non-Certified Package Versions via Apex** on in Setup (Apex Settings); admin with BarnCRM Admin; Org Optimizer installed for steps 4 to 7.
 
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | Install Core and Fundraising. | Both install with no "no QuickAction named LogACall found" error. |
 | 2 | Open a household. | The action bar has no **Log a Call**, **New Task** or **New Event** yet. |
-| 3 | Finish first-run setup, wait two minutes, then open a household and a gift. | Both show **Log a Call**, **New Task** and **New Event** after their other actions. The Error Log has no **Activity actions** entry. |
+| 3 | Click **Start BarnCRM** in Getting Started, wait two minutes, then open a household and a gift. | Both show **Log a Call**, **New Task** and **New Event** after their other actions. The Error Log has no **Activity actions** entry. |
 | 4 | Install Programs, then run Org Checkup. | **7 BarnCRM Layouts Are Missing Activity Actions**, information only, names the Programs layouts (for example Program Layout, Enrollment Layout). |
 | 5 | Click **Add Activity Actions** and confirm. | The outcome says it is adding the actions to those layouts; the finding is not in the report right after. Wait two minutes, **Run Again**: the finding is gone and a program shows the three actions. |
 | 6 | In Setup, remove **New Task** from the Gift layout's Lightning actions, then run Org Checkup. | **1 BarnCRM Layout Is Missing Activity Actions** names Gift Layout. Nothing adds it back unless you click **Add Activity Actions**. |

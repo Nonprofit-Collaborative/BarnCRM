@@ -32,7 +32,6 @@ donorLevels
 donorSegments
 duplicateReview
 duplicateRulesStarter
-editionSetting
 eligibilityRules
 engagementMeter
 errorDigestJob
@@ -61,8 +60,6 @@ findExportFiles
 findQueryTextPanel
 findRelatedPanel
 findSummaryPanel
-firstRunModal
-firstRunSetup
 formBuilder
 formPublic
 formPublicPage
@@ -187,10 +184,7 @@ sessionScheduler
 settingsSearch
 settingsSetupNotes
 setupAssistant
-setupStepCoexistence
 setupStepFields
-setupStepModules
-setupStepSuite
 shiftScheduleForm
 shiftScheduleShifts
 shiftSignups

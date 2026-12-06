@@ -23,7 +23,7 @@ they are installed.
 
 ### Before You Install
 
-- Memberships is offered in **both editions** (see [Editions](editions.md)).
+- Memberships is offered in **both editions** (see [Module Manager](module-manager.md)).
 - It needs BarnCRM Core only. Fundraising (renewals from gifts) and Payments (dues paid online) are
   optional.
 

@@ -127,13 +127,13 @@ private class ModuleManagerControllerTest {
 			ModuleManagerController.ManagerState fresh = ModuleManagerController.getState();
 			ModuleManagerController.ManagerState cleared = ModuleManagerController.saveShowNonprofitModules(false);
 			SettingsService.clearCaches();
-			Boolean stored = (Boolean) SettingsService.coreValue('Hide_Nonprofit_Modules__c');
+			Boolean stored = SettingsService.coreFlag(ModuleDetectionService.KEY_SHOW_NONPROFIT_MODULES);
 			ModuleManagerController.ManagerState shown = ModuleManagerController.saveShowNonprofitModules(true);
 			Test.stopTest();
 
 			Assert.isTrue(fresh.showNonprofitModules, 'Shown until someone clears it');
 			Assert.isFalse(cleared.showNonprofitModules, 'Cleared is returned');
-			Assert.isTrue(stored, 'Cleared is stored for the whole org as Hide Nonprofit Modules');
+			Assert.isFalse(stored, 'Cleared is stored for the whole org as Show Nonprofit Modules');
 			Assert.isTrue(shown.showNonprofitModules, 'Ticked again is returned');
 			Map<String, Boolean> nonprofit = new Map<String, Boolean>();
 			for (ModuleManagerService.ModuleStatus module : cleared.modules) {
@@ -147,7 +147,7 @@ private class ModuleManagerControllerTest {
 				[
 					SELECT COUNT()
 					FROM Setting_Change__c
-					WHERE Setting_Name__c LIKE '%Hide_Nonprofit_Modules__c'
+					WHERE Setting_Name__c LIKE '%Show_Nonprofit_Modules__c'
 				],
 				'Each change is audited like any other setting'
 			);
@@ -158,8 +158,8 @@ private class ModuleManagerControllerTest {
 	static void anExistingSettingsRowThatNeverSetTheFieldShowsTheNonprofitModules() {
 		System.runAs(TestUsers.admin()) {
 			volunteersInstalled();
-			// An org that saved other settings and nothing about hiding.
-			SettingsService.setForTest('Suite__c', ModuleDetectionService.SUITE_NONPROFIT);
+			// An org that saved other settings and nothing about the nonprofit modules.
+			SettingsService.setForTest('Household_Name_Pattern__c', 'The {LastName} Household');
 
 			Test.startTest();
 			ModuleManagerController.ManagerState state = ModuleManagerController.getState();
@@ -167,7 +167,10 @@ private class ModuleManagerControllerTest {
 
 			Assert.isTrue(state.showNonprofitModules, 'A saved row that never hid them shows them');
 			Assert.isTrue(ModuleManagerService.showNonprofitModules(), 'The service agrees');
-			Assert.isFalse(SettingsService.coreFlag('Hide_Nonprofit_Modules__c'), 'Nothing was hidden');
+			Assert.isTrue(
+				SettingsService.coreFlag(ModuleDetectionService.KEY_SHOW_NONPROFIT_MODULES),
+				'The shipped default shows them'
+			);
 		}
 	}
 

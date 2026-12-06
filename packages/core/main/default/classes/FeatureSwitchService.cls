@@ -2,7 +2,7 @@
  * The Core switches of BarnCRM Settings: one place that knows what each one covers.
  *
  * Each switch is an ordinary "Turn on ..." checkbox setting, off on a new install and
- * reversible: an administrator turns it on and off in BarnCRM Settings, and first-run setup
+ * reversible: an administrator turns it on and off in BarnCRM Settings, and Getting Started
  * turns on the ones ticked there (`turnOn`). A module is a separate package with its own on and
  * off (the Module Manager).
  *
@@ -18,7 +18,7 @@
  *   Validations that enforce a rule belong to no group; the rollup automations belong to the
  *   BarnCRM Rollup Builder module.
  *
- * Saving a switch from the console or first-run setup runs `apply` inside the save
+ * Saving a switch from the console or Getting Started runs `apply` inside the save
  * (`SettingsService`), as the administrator. While a switch is off its rows in BarnCRM Settings
  * are hidden (`hiddenSettingRows`), all but the switch itself.
  */
@@ -78,7 +78,7 @@ public with sharing class FeatureSwitchService {
 		}
 	}
 
-	/** The three tools, in the order first-run setup lists them. */
+	/** The three tools, in the order Getting Started lists them. */
 	public static List<Item> tools() {
 		return new List<Item>{
 			new Item(DATA_MANAGER, 'Data_Manager_Enabled__c')
@@ -110,7 +110,7 @@ public with sharing class FeatureSwitchService {
 		};
 	}
 
-	/** The five Core feature groups, in the order first-run setup lists them. */
+	/** The five Core feature groups, in the order Getting Started lists them. */
 	public static List<Item> featureGroups() {
 		return new List<Item>{
 			new Item(HOUSEHOLD_UPKEEP, 'Households_Enabled__c')
@@ -244,7 +244,7 @@ public with sharing class FeatureSwitchService {
 
 	/**
 	 * Turns switches on: saves each checkbox on, which runs `apply` inside the save. One
-	 * already on changes nothing. Used by first-run setup.
+	 * already on changes nothing. Used by Start BarnCRM in Getting Started.
 	 */
 	public static void turnOn(Set<String> keys) {
 		Map<String, Object> values = new Map<String, Object>();

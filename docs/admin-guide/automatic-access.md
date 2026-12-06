@@ -36,7 +36,7 @@ Policies** permission (System Administrators have it).
    the policies below.
 
 The **Set Up Automatic Access** link on the Access page in BarnCRM Settings, and on the
-access step of the Setup Assistant, opens this page.
+Access step of Getting Started, opens this page.
 
 ## A Five-Minute Walkthrough
 

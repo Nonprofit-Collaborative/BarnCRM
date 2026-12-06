@@ -24,7 +24,7 @@ Fundraising depends on this module. Offered in both editions.
 - **Engine:** `RollupService`, `RollupEngine` and the classes it plans and writes with, the
   queue and its processors, `RollupFullRecalcBatch` and `RollupScheduler`.
 - **Tab:** Rollup Builder. The module has no app of its own: a source deploy adds
-  the tab to Core's BarnCRM Admin apps, and after a package install the Setup Assistant lists it
+  the tab to Core's BarnCRM Admin apps, and after a package install the Module Manager lists it
   to add. The module's settings rows are in the Rollups section of BarnCRM Settings; there is
   no settings tab of its own.
 - **Screens:** the Rollup Builder tab and app page (`rollupBuilder`, `rollupDefinitions`,

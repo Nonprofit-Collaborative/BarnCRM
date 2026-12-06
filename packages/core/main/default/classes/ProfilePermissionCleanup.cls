@@ -6,7 +6,7 @@
  * the package ships (Manage BarnCRM Settings, Erase People, Bulk Delete Records and the rest),
  * which makes every user a BarnCRM administrator. Install for Admins Only gives them to System
  * Administrator and any profile with Customize Application. BarnCRM's access comes from its
- * permission sets and roles, never from profiles, so Finish Setup, run by an administrator,
+ * permission sets and roles, never from profiles, so Start BarnCRM, run by an administrator,
  * takes them off every profile but System Administrator (`startQuietly`), and Org Checkup
  * reports any profile that holds one, with a fix that runs the same removal. An install cannot
  * do it: its queued job runs as the package's install user and the removal does nothing there.
@@ -29,16 +29,16 @@
  *
  * A profile's grant is a `SetupEntityAccess` row whose parent is the permission set the profile
  * owns (`IsOwnedByProfile`). Removing one is a setup object write, which the platform will not
- * mix with the ordinary records Finish Setup or an Org Checkup fix writes, so the removal always
- * runs in a queued job. Nothing here throws from Finish Setup: a failure is written to the
+ * mix with the ordinary records Start BarnCRM or an Org Checkup fix writes, so the removal always
+ * runs in a queued job. Nothing here throws from Start BarnCRM: a failure is written to the
  * Error Log, and Org Checkup reports what is left.
  */
 public with sharing class ProfilePermissionCleanup {
 	/** The Org Checkup fix (`HealthCheckFixes`): the key after the action prefix. */
 	public static final String FIX_KEY = 'removeProfilePermissions';
 
-	/** What Finish Setup's failure is logged under. */
-	private static final String FIRST_RUN_CONTEXT = 'FirstRunController.removeProfilePermissions';
+	/** What Start BarnCRM's failure is logged under. */
+	private static final String FIRST_RUN_CONTEXT = 'SetupAssistantController.removeProfilePermissions';
 	private static final String FIX_CONTEXT = 'ProfilePermissionCleanup.fix';
 
 	/** What a finding puts between one profile and the next; a profile's permissions use commas. */
@@ -61,8 +61,8 @@ public with sharing class ProfilePermissionCleanup {
 	}
 
 	/**
-	 * What Finish Setup calls: queues the removal for every profile, as the
-	 * administrator who finishes setup. Does nothing in an org with no namespace. Never throws.
+	 * What Start BarnCRM in Getting Started calls: queues the removal for every profile, as the
+	 * administrator who starts BarnCRM. Does nothing in an org with no namespace. Never throws.
 	 */
 	public static void startQuietly() {
 		if (!applies()) {

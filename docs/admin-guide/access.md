@@ -112,6 +112,22 @@ and its Forget this Individual field, or the erasure stops with "You can't chang
 Individuals". The standard fields your own page layouts show beyond the ones
 above need Read, and Edit where people change them, from the profile as well.
 
+## Who Can Create Organizations
+
+Every BarnCRM role gives BarnCRM's own **BarnCRM Organization** record type. Under the role
+cards, a **Who Can Create Organizations** box on the Access page says who can create
+organizations with the record type chosen in
+**Record type for organizations** ([BarnCRM Settings](barncrm-settings.md#record-type-for-organizations)):
+
+- **BarnCRM Organization** or **No record type**: everyone with the Admin or Team Member role
+  and Create on Accounts (see the table above). Nothing else to do.
+- **A record type of your org's own**: BarnCRM's roles do not give it. People need it from their
+  profile's Record Type Settings or from a permission set of your own. The page names the record
+  type and has an **Open in Setup** link to the permission sets page.
+
+The **Household** record type is not in any role. BarnCRM makes every household itself, so an
+administrator gives it in Setup only to someone who needs it.
+
 ## Who Can Read a Donor's Receipts and Tax Statements (with Fundraising)
 
 This section applies only when the Fundraising module is installed. Nobody sees a receipt PDF unless they hold one of the Fundraising module's permission sets. This is

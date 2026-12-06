@@ -31,40 +31,9 @@ private class HealthCheckControllerTest {
 				System.assertNotEquals(null, report, 'The report is readable without any permission.');
 				System.assertNotEquals(null, report.getFindings(), 'It carries its findings.');
 				System.assertEquals(
-					CoexistenceService.MODE_NPSP,
-					report.getRecommendedMode(),
-					'It says what this org shape calls for.'
-				);
-				System.assertEquals(
 					false,
 					report.getCanManageSettings(),
 					'Priya has not been given the permission, and the report says so.'
-				);
-			}
-
-		}
-	}
-
-	@IsTest
-	static void applyingTheRecommendationNeedsThePermission() {
-		System.runAs(TestUsers.admin()) {
-			User priya = HealthCheckTestHelper.priyaWithoutManageSettings();
-
-			System.runAs(priya) {
-				OrgShapeDetector.overrideShape = npspShape();
-
-				Boolean refused = false;
-				try {
-					HealthCheckController.applyRecommendedMode();
-				} catch (AuraHandledException e) {
-					refused = true;
-				}
-
-				System.assert(refused, 'Without the permission, the fix is refused rather than applied.');
-				System.assertEquals(
-					null,
-					CoexistenceService.getCurrentMode(),
-					'Nothing was written on the way to being refused.'
 				);
 			}
 
@@ -98,38 +67,6 @@ private class HealthCheckControllerTest {
 	}
 
 	@IsTest
-	static void withThePermissionTheRecommendationIsApplied() {
-		System.runAs(TestUsers.admin()) {
-			User maria = HealthCheckTestHelper.mariaWithManageSettings();
-
-			System.runAs(maria) {
-				OrgShapeDetector.overrideShape = npspShape();
-
-				Test.startTest();
-				HealthCheckService.Report report = HealthCheckController.applyRecommendedMode();
-				Test.stopTest();
-
-				System.assertEquals(
-					true,
-					report.getCanManageSettings(),
-					'Maria holds the permission, so she sees the fix buttons.'
-				);
-				System.assertEquals(
-					CoexistenceService.MODE_NPSP,
-					CoexistenceService.getCurrentMode(),
-					'Taking the recommendation saves it.'
-				);
-				System.assertEquals(
-					false,
-					report.getModeNeedsAttention(),
-					'Once applied, the mode no longer needs attention.'
-				);
-			}
-
-		}
-	}
-
-	@IsTest
 	static void withThePermissionMembershipIsSwitched() {
 		System.runAs(TestUsers.admin()) {
 			User maria = HealthCheckTestHelper.mariaWithManageSettings();
@@ -138,9 +75,14 @@ private class HealthCheckControllerTest {
 				OrgShapeDetector.overrideShape = personAccountsShape();
 
 				Test.startTest();
-				HealthCheckController.applyJunctionMembership();
+				HealthCheckService.Report report = HealthCheckController.applyJunctionMembership();
 				Test.stopTest();
 
+				System.assertEquals(
+					true,
+					report.getCanManageSettings(),
+					'Maria holds the permission, so she sees the fix buttons.'
+				);
 				System.assertEquals(
 					CoexistenceService.MEMBERSHIP_JUNCTION,
 					CoexistenceService.getMembershipMode(),
@@ -224,38 +166,6 @@ private class HealthCheckControllerTest {
 	}
 
 	@IsTest
-	static void takingTheRecommendationIsRefusedWhileItWouldStrandAPerson() {
-		System.runAs(TestUsers.admin()) {
-			User maria = HealthCheckTestHelper.mariaWithManageSettings();
-			// The org has not chosen how people belong to households, so the recommendation
-			// would choose the junction for it.
-			Account household = HouseholdTestDataFactory.newHousehold('The Garcia Family');
-			Database.insert(household, AccessLevel.SYSTEM_MODE);
-			insert AddressTestDataFactory.newContact('Maria', 'Garcia', household.Id);
-
-			System.runAs(maria) {
-				OrgShapeDetector.overrideShape = personAccountsShape();
-				String before = CoexistenceService.getCurrentMode();
-				Boolean refused = false;
-				try {
-					HealthCheckController.applyRecommendedMode();
-				} catch (AuraHandledException e) {
-					refused = true;
-				}
-
-				Assert.isTrue(refused, 'The recommendation moves membership, which is refused.');
-				SettingsService.clearCaches();
-				Assert.areEqual(before, CoexistenceService.getCurrentMode(), 'The mode is as it was.');
-				Assert.areEqual(
-					CoexistenceService.MEMBERSHIP_CONTACT,
-					CoexistenceService.getMembershipMode(),
-					'So is how people belong to households.'
-				);
-			}
-		}
-	}
-
-	@IsTest
 	static void aFixThatCannotSaveIsRefusedAndLoggedForEachButton() {
 		System.runAs(TestUsers.admin()) {
 			User maria = HealthCheckTestHelper.mariaWithManageSettings();
@@ -267,11 +177,6 @@ private class HealthCheckControllerTest {
 				Test.startTest();
 				Test.setReadOnlyApplicationMode(true);
 				Integer refused = 0;
-				try {
-					HealthCheckController.applyRecommendedMode();
-				} catch (AuraHandledException e) {
-					refused++;
-				}
 				try {
 					HealthCheckController.applyJunctionMembership();
 				} catch (AuraHandledException e) {
@@ -285,7 +190,7 @@ private class HealthCheckControllerTest {
 				Test.setReadOnlyApplicationMode(false);
 				Test.stopTest();
 
-				Assert.areEqual(3, refused, 'Each button reports a failure rather than crashing.');
+				Assert.areEqual(2, refused, 'Each button reports a failure rather than crashing.');
 				SettingsService.clearCaches();
 				Assert.areNotEqual(
 					true,

@@ -16,14 +16,6 @@
                     data-id="run-remaining"
                 ></lightning-button>
             </template>
-            <template if:true={showUseRecommended}>
-                <lightning-button
-                    variant="brand"
-                    label={labels.useRecommended}
-                    onclick={handleUseRecommended}
-                    data-id="use-recommended"
-                ></lightning-button>
-            </template>
         </div>
 
         <div class="slds-var-p-horizontal_medium">
@@ -91,12 +83,6 @@
                 <section class="slds-var-m-bottom_medium" data-id="org-shape-card">
                     <h3 class="slds-text-heading_small">{labels.orgShapeCard}</h3>
                     <p class="slds-var-m-top_x-small" data-id="org-shape-summary">{orgShapeSummary}</p>
-                    <dl class="slds-var-m-top_x-small slds-text-body_small">
-                        <dt class="slds-text-title_bold">{labels.currentMode}</dt>
-                        <dd data-id="current-mode">{currentModeLabel}</dd>
-                        <dt class="slds-text-title_bold slds-var-m-top_xx-small">{labels.recommendedMode}</dt>
-                        <dd data-id="recommended-mode">{recommendedModeLabel}</dd>
-                    </dl>
                 </section>
             </template>
 

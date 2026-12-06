@@ -48,21 +48,6 @@ public with sharing class HealthCheckController {
 	}
 
 	/**
-	 * Take the recommendation: set the coexistence mode detection proposes, and return the
-	 * re-run report so the panel shows the result of what it just did.
-	 */
-	@AuraEnabled
-	public static HealthCheckService.Report applyRecommendedMode() {
-		requireManageSettings();
-		try {
-			CoexistenceService.applyMode(OrgShapeDetector.recommendedCoexistenceMode());
-			return HealthCheckRunner.buildReport();
-		} catch (Exception e) {
-			throw fixFailed(e, e instanceof CoexistenceService.CoexistenceException);
-		}
-	}
-
-	/**
 	 * Move household membership to the junction, which is what a Person Accounts org needs.
 	 */
 	@AuraEnabled

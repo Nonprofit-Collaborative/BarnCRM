@@ -46,7 +46,7 @@ than two households is not shown.
 
 There is nothing to install, but on a new install the **Duplicate Manager** feature is off
 until you turn it on: tick **Turn on Duplicate Manager** in **BarnCRM Settings**, **Duplicate
-Manager**, and save (or leave it ticked in first-run setup); untick it to turn it off again.
+Manager**, and save (or leave it ticked in Start BarnCRM); untick it to turn it off again.
 See [BarnCRM Settings](barncrm-settings.md#turn-on-switches). While it is off the **Duplicate
 Manager** page says so. Salesforce switches on its standard duplicate rules
 for people and accounts in every new org, and BarnCRM uses them. There is one permission

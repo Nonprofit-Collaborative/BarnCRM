@@ -1,12 +1,12 @@
 /**
- * The eight Core switches as first-run setup lists them, with their names, descriptions and
+ * The eight Core switches as Getting Started lists them, with their names, descriptions and
  * state, and whether a tool is on, for the tool pages that show an "off" panel until an
  * administrator turns the tool on in BarnCRM Settings.
  */
 public with sharing class FeatureController {
 	private static final String ERROR_CONTEXT = 'FeatureController';
 
-	/** One switch as first-run setup shows it. */
+	/** One switch as Getting Started shows it. */
 	public class FeatureRow {
 		@AuraEnabled
 		public String key;
@@ -35,7 +35,7 @@ public with sharing class FeatureController {
 		}
 	}
 
-	/** Every switch in the order first-run setup lists them, with its state. */
+	/** Every switch in the order Getting Started lists them, with its state. */
 	public static List<FeatureRow> rows() {
 		List<FeatureRow> rows = new List<FeatureRow>();
 		for (FeatureSwitchService.Item item : FeatureSwitchService.all()) {

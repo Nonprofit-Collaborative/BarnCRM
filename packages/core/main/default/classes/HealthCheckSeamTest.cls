@@ -353,11 +353,6 @@ private class HealthCheckSeamTest {
 				.put('canManageSettings', true)
 				.put('orgShape', shape)
 				.put('orgShapeSummary', 'Summary')
-				.put('currentMode', CoexistenceService.MODE_NPSP)
-				.put('currentModeLabel', 'NPSP label')
-				.put('recommendedMode', CoexistenceService.MODE_STANDALONE)
-				.put('recommendedModeLabel', 'Standalone label')
-				.put('modeNeedsAttention', true)
 				.put('fixOutcome', 'Done');
 
 			Assert.areEqual(findings, report.getFindings(), 'findings');
@@ -365,11 +360,6 @@ private class HealthCheckSeamTest {
 			Assert.isTrue(report.getCanManageSettings(), 'canManageSettings');
 			Assert.areEqual(shape, report.getOrgShape(), 'orgShape');
 			Assert.areEqual('Summary', report.getOrgShapeSummary(), 'orgShapeSummary');
-			Assert.areEqual(CoexistenceService.MODE_NPSP, report.getCurrentMode(), 'currentMode');
-			Assert.areEqual('NPSP label', report.currentModeLabel, 'currentModeLabel');
-			Assert.areEqual(CoexistenceService.MODE_STANDALONE, report.getRecommendedMode(), 'recommendedMode');
-			Assert.areEqual('Standalone label', report.getRecommendedModeLabel(), 'recommendedModeLabel');
-			Assert.isTrue(report.getModeNeedsAttention(), 'modeNeedsAttention');
 			Assert.areEqual('Done', report.getFixOutcome(), 'fixOutcome');
 			Assert.areEqual(NamespaceUtil.qualify(HealthCheckService.SETTINGS_TAB), report.settingsTabApiName, 'Tab');
 			try {
@@ -437,17 +427,6 @@ private class HealthCheckSeamTest {
 			HealthCheckService.extensionFindings(skipped, null);
 			Assert.isTrue(skipped.contains('giving_extension'), 'Once a run has stopped, the rest are skipped.');
 			Assert.isFalse(HealthCheckService.nearLimits(), 'A small test is far from the limits.');
-
-			for (
-				String mode : new List<String>{
-					CoexistenceService.MODE_NONPROFIT_CLOUD,
-					CoexistenceService.MODE_NPSP,
-					CoexistenceService.MODE_STANDALONE,
-					null
-				}
-			) {
-				Assert.isNotNull(HealthCheckService.modeLabel(mode), 'Every mode has a name: ' + mode);
-			}
 
 			Assert.isNotNull(HealthCheckService.runInstalled(), 'Core always runs Org Checkup.');
 		}

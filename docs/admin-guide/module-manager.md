@@ -8,7 +8,7 @@ see what removing it would delete. It lives in BarnCRM Settings, so you never ha
 a module's state in Salesforce Setup.
 
 Every module is in Beta right now. A **Beta** badge shows beside each module's name,
-here, in the Setup Assistant and on the Home page Modules card; Core has none. The badge comes
+here and on the Home page Modules card; Core has none. The badge comes
 from the **Beta** checkbox on the module's record in the module catalog (BarnCRM Module custom
 metadata): clear it on a record and that module's badge goes away.
 
@@ -31,32 +31,39 @@ There is nothing to turn on.
 Everyone who can open BarnCRM Settings sees the list. You need the **Manage BarnCRM
 Settings** permission to install, turn on, turn off, or check what an uninstall would delete.
 
-Which modules are listed depends on the edition chosen in first-run setup (see
-[BarnCRM Settings, First-run setup](barncrm-settings.md#first-run-setup)). The Standard Edition (or no edition chosen yet) lists
-Core and the 11 modules both editions offer: BarnCRM Rollup Builder,
-BarnCRM Events, BarnCRM Form Builder, BarnCRM Portal Builder, BarnCRM Address Verification,
-BarnCRM Payments, BarnCRM Memberships,
-BarnCRM Projects, BarnCRM Advanced Reporting,
-BarnCRM Migration (the Migration Assistant) and
-BarnCRM Org Optimizer. The Nonprofit Edition lists all 18: those 12 plus BarnCRM Fundraising, BarnCRM Volunteers,
-BarnCRM Programs, BarnCRM Logic Model Builder, BarnCRM Grants and BarnCRM Grantmaking (Scholarships and Awards). Those six are the areas of one package, **BarnCRM Nonprofit**: installing it installs
-all six, and each area is still turned on and off on its own row. A module that is installed is
-always listed, whatever the edition. BarnCRM Form Builder and BarnCRM Portal Builder are likewise the
-two areas of one package, **BarnCRM Form Builder and Portals**. See [Editions](editions.md).
+BarnCRM comes as two installs built from the same parts. The **Standard Edition** is BarnCRM
+Core, for any organization. The **Nonprofit Edition** is Core with the nonprofit modules. Which
+modules this list offers is decided by one choice, **Show Nonprofit Modules**, asked in the first
+step of [Getting Started](getting-started.md) and changed here at any time.
 
-The modules that only the Nonprofit Edition offers (Fundraising, Volunteers, Programs, Logic Model Builder,
-Grants and Grantmaking (Scholarships and Awards); the module catalog decides, not a fixed list) are grouped in their own section at the
-bottom of the list, titled **Nonprofit Modules**. Core and the modules both editions offer come
-first. The section has a **Show Nonprofit Modules** checkbox, ticked by default. Clear it and
-the nonprofit modules are hidden from the list; the checkbox stays so you can tick it again.
-The choice is saved for the whole org, needs the **Manage BarnCRM Settings** permission to
-change (others see the checkbox greyed out), and hides rows only: it installs, removes and
-turns off nothing. If any of the hidden modules is installed, a line under the checkbox says
-"Installed nonprofit modules hidden: " and how many, so an installed module never disappears
-without a sign. A Standard Edition org that has no nonprofit module installed lists none, so it
-shows no section.
+The list starts with Core and the 11 modules every organization can use: BarnCRM Rollup
+Builder, BarnCRM Events, BarnCRM Form Builder, BarnCRM Portal Builder, BarnCRM Address
+Verification, BarnCRM Payments, BarnCRM Memberships, BarnCRM Projects, BarnCRM Advanced
+Reporting, BarnCRM Migration (the Migration Assistant) and BarnCRM Org Optimizer. BarnCRM Form
+Builder and BarnCRM Portal Builder are the two areas of one package, **BarnCRM Form Builder and
+Portals**.
 
-No module is installed with Core or by first-run setup: a module is installed only when you
+The nonprofit modules (Fundraising, Volunteers, Programs, Logic Model Builder, Grants and
+Grantmaking (Scholarships and Awards); the module catalog decides, not a fixed list) are grouped
+in their own section at the bottom of the list, titled **Nonprofit Modules**. Those six are the
+areas of one package, **BarnCRM Nonprofit**: installing it installs all six, and each area is
+still turned on and off on its own row. The section has the **Show Nonprofit Modules**
+checkbox, ticked by default. Clear it and the nonprofit modules are hidden from this list, and
+the ones not installed from the Home page's Modules card too; the section and its checkbox stay
+so you can tick it again. The choice is saved for the whole org, needs the **Manage BarnCRM
+Settings** permission to change (others see the checkbox greyed out), and hides rows only: it
+installs, removes and turns off nothing. If any hidden nonprofit module is installed, a line
+under the checkbox says "Installed nonprofit modules hidden: " and how many, so an installed
+module never disappears without a sign. Cleared, it also leaves out Org Checkup's **Gift
+Transaction Sync Comes With BarnCRM Nonprofit** finding.
+
+An installed module whose package adds pages lists them on its row: **Add to the module's app if
+they are not there, or to BarnCRM Console for a module with no app:** and **Add to BarnCRM Admin
+Console:**, each followed by the pages' names. Under the list, a line says how: in App Manager,
+edit an app, add the pages to its Navigation Items and save. A package cannot add pages to an
+app it does not own, so this is the one step a module install leaves to you.
+
+No module is installed with Core or by Getting Started: a module is installed only when you
 install it from this section. An installed module's row links to its own app, where it has
 one. Rollup Builder has no app of its own: its **Rollup Builder** tab is in **BarnCRM
 Admin Console**, Events

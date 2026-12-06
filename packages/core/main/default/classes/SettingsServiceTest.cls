@@ -200,9 +200,9 @@ private class SettingsServiceTest {
 		System.runAs(TestUsers.admin()) {
 			SettingDefinitionSelector.stubbedRows = new List<Setting_Definition__mdt>{
 				new Setting_Definition__mdt(
-					DeveloperName = 'Coexistence_Mode_Choice',
+					DeveloperName = 'Test_Fit_Choice',
 					MasterLabel = 'How BarnCRM fits your org',
-					Setting_Key__c = 'Coexistence_Mode__c',
+					Setting_Key__c = 'Test_Fit_Choice__c',
 					Section__c = SettingSections.GENERAL,
 					Module__c = 'Core',
 					Data_Type__c = 'Picklist',
@@ -214,7 +214,7 @@ private class SettingsServiceTest {
 
 			Test.startTest();
 			try {
-				SettingsService.saveValues(new Map<String, Object>{ 'Coexistence_Mode__c' => 'SomethingElse' });
+				SettingsService.saveValues(new Map<String, Object>{ 'Test_Fit_Choice__c' => 'SomethingElse' });
 			} catch (SettingsService.SettingsException e) {
 				refused = true;
 				Assert.isTrue(
@@ -499,7 +499,6 @@ private class SettingsServiceTest {
 					'The shipped default for ' + name + ' is exactly the literal we mean, with no padding.'
 				);
 			}
-			Assert.isNull(SettingStore.parse(SettingStore.defaultOf('Coexistence_Mode')), 'Not chosen yet');
 			Assert.isNull(SettingStore.parse(SettingStore.defaultOf('Household_Membership_Mode')), 'Not chosen yet');
 			Assert.areEqual(
 				SettingsService.MEMBERSHIP_MODE_DEFAULT,
@@ -507,10 +506,6 @@ private class SettingsServiceTest {
 				'A membership mode nobody chose reads as the code default'
 			);
 
-			Assert.isTrue(
-				SettingsService.COEXISTENCE_MODES.contains(SettingsService.COEXISTENCE_MODE_DEFAULT),
-				'And the code default is itself one of the offered values.'
-			);
 			Assert.isTrue(
 				SettingsService.MEMBERSHIP_MODES.contains(SettingsService.MEMBERSHIP_MODE_DEFAULT),
 				'For both keys.'
@@ -1171,28 +1166,6 @@ private class SettingsServiceTest {
 					'Picklist'
 				),
 				'What the administrator chose is shown, not the default'
-			);
-		}
-	}
-
-	@IsTest
-	static void coexistenceModeShowsTheRecommendedModeButStoresNothing() {
-		System.runAs(TestUsers.admin()) {
-			OrgShapeDetector.overrideShape = new OrgShapeDetector.OrgShape();
-
-			Assert.areEqual(
-				CoexistenceService.MODE_STANDALONE,
-				SettingsService.getEffectiveValue(
-					SettingsService.CORE_SETTINGS_OBJECT,
-					'Coexistence_Mode__c',
-					'Picklist'
-				),
-				'An org nobody has confirmed is shown the mode detection recommends'
-			);
-			Assert.isFalse(SettingStore.hasAnyValue(), 'Showing it stores nothing, so the mode stays unconfirmed');
-			Assert.isTrue(
-				String.isBlank(SettingsService.coreText('Coexistence_Mode__c')),
-				'The stored value stays blank'
 			);
 		}
 	}

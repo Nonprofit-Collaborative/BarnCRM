@@ -316,4 +316,38 @@ describe('c-access-manager', () => {
 
     expect(element.shadowRoot.querySelector('[data-id="open-access-explorer"]')).toBeNull();
   });
+
+  it('says who can create organizations, with no Setup link for the BarnCRM record type', async () => {
+    const element = createComponent();
+    getAccessOverview.emit({
+      ...OVERVIEW,
+      organizationTypeKind: 'Shipped',
+      organizationTypeLabel: 'BarnCRM Organization'
+    });
+    await flush();
+
+    expect(element.shadowRoot.querySelector('[data-id="organizations-section"]')).not.toBeNull();
+    expect(element.shadowRoot.querySelector('[data-id="organizations-setup-link"]')).toBeNull();
+  });
+
+  it('links to Setup when organizations use a record type of the org own', async () => {
+    const element = createComponent();
+    getAccessOverview.emit({
+      ...OVERVIEW,
+      organizationTypeKind: 'Own',
+      organizationTypeLabel: 'Partner Organization'
+    });
+    await flush();
+
+    const link = element.shadowRoot.querySelector('[data-id="organizations-setup-link"]');
+    expect(link.getAttribute('href')).toBe('/lightning/setup/PermSets/home');
+  });
+
+  it('says nothing about organizations when the record type could not be read', async () => {
+    const element = createComponent();
+    getAccessOverview.emit(OVERVIEW);
+    await flush();
+
+    expect(element.shadowRoot.querySelector('[data-id="organizations-section"]')).toBeNull();
+  });
 });

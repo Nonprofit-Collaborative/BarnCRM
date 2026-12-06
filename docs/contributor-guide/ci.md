@@ -1324,11 +1324,11 @@ flows, then everything that wires the two together: permission sets and groups, 
 applications, tabs, quick actions, Lightning components), then the modules, Rollup Builder and BarnCRM Nonprofit first (all left out by `--core-only`). A failed stage asks the
 org for the component level report, by job id, in human form and then as JSON. Once Core's last
 stage is in, the script runs `CorePostInstall.runAsSourceDeploy()` as anonymous Apex: the steps
-Core's install handler runs, which a deployment never triggers (first-run setup on a fresh org,
-the Automation switches, the import templates, the recommended coexistence mode, the account tab
+Core's install handler runs, which a deployment never triggers (the automation hold on a fresh org,
+the Automation switches, the import templates, the detected household membership, the account tab
 sync, and the BarnCRM Admin permission set for the person deploying). It is safe on an
 org that already has BarnCRM: an org with saved BarnCRM Settings or a household is treated as an
-upgrade, so no setting, feature or edition an administrator chose changes, and a second run
+upgrade, so no setting or feature an administrator chose changes, and a second run
 changes nothing. `run-org-tests.sh` sets `SOURCE_POST_INSTALL=0` to skip it, because the Apex
 tests assume an org that has never saved BarnCRM Settings. After the last
 stage the script runs
@@ -1529,7 +1529,7 @@ Programs, or Grants names a standard object the Platform-license floor does not 
 
 Detecting that one of those exists is not the same as depending on it. Core has to tell an
 administrator what is installed in their org: that is the Org Checkup,
-and it is how the coexistence mode is recommended. Detection is done
+and it is how household membership is proposed. Detection is done
 with `Schema.getGlobalDescribe()` and field maps, against names held in String constants,
 so nothing is bound at compile time and Core still deploys on an org where those objects
 are absent. The grep cannot tell the difference, so it is told explicitly.

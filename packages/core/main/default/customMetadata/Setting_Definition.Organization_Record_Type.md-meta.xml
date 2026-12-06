@@ -19,6 +19,14 @@
     <value xsi:type="xsd:string">Preferences</value>
   </values>
   <values>
+    <field>Section_Icon__c</field>
+    <value xsi:type="xsd:string">utility:settings</value>
+  </values>
+  <values>
+    <field>Section_Order__c</field>
+    <value xsi:type="xsd:double">10</value>
+  </values>
+  <values>
     <field>Module__c</field>
     <value xsi:type="xsd:string">Core</value>
   </values>

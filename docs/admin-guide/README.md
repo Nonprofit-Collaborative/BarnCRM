@@ -101,9 +101,8 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 |---|---|---|
 | Installing BarnCRM: supported editions, room needed, install pre-check, production install, upgrades | [installing.md](installing.md) | Every package |
 | Pilot checklist: set up, first weeks, reporting what you find | [pilot-checklist.md](pilot-checklist.md) | Every package |
-| BarnCRM Apps, Navigation and Setup Checklist | [barncrm-app.md](barncrm-app.md) | Core |
-| Setup Assistant | [setup-assistant.md](setup-assistant.md) | Core, with steps from Fundraising |
-| Editions | [editions.md](editions.md) | Core |
+| BarnCRM Apps and Navigation | [barncrm-app.md](barncrm-app.md) | Core |
+| Getting Started: the setup checklist, Start BarnCRM, Show Nonprofit Modules | [getting-started.md](getting-started.md) | Core, with steps from Fundraising |
 | Module Manager | [module-manager.md](module-manager.md) | Core |
 | Integrations page, detected apps and migration links | [integrations.md](integrations.md) | Core |
 | Migration Assistant: its tab, kits from another app in the same org, ordered steps, verification, undo, retire checklist, when you are done; adding a kit | [migration-assistant.md](migration-assistant.md) | BarnCRM Admin and Data Management, kits in modules |
@@ -125,7 +124,6 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 | Household members and people stored as person accounts | [household-members.md](household-members.md) | Core |
 | Household names and greetings | [household-naming.md](household-naming.md) | Core |
 | Household merge and split | [household-merge-split.md](household-merge-split.md) | Core |
-| Coexistence mode | [coexistence-mode.md](coexistence-mode.md) | Core |
 | Nonprofit Cloud households, Household Model and conversion | [nonprofit-cloud-households.md](nonprofit-cloud-households.md) | Core (guards, Household Model), BarnCRM Admin and Data Management (the conversion section, its source and kit) and BarnCRM Nonprofit (drift report), only in an org with Nonprofit Cloud |
 | Adopt NPSP households | [npsp-households.md](npsp-households.md) | BarnCRM Admin and Data Management (Core detects NPSP), only in an org with NPSP |
 | Relationships | [relationships.md](relationships.md) | Core |

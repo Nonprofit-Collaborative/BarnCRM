@@ -120,7 +120,7 @@ private class FeatureSwitchServiceTest {
 	}
 
 	@IsTest
-	static void firstRunSetupTurnsOnTheTickedSwitches() {
+	static void startBarnCrmTurnsOnTheTickedSwitches() {
 		System.runAs(TestUsers.admin()) {
 			TestSettings.newInstall();
 

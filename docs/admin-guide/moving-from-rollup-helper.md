@@ -2,7 +2,7 @@
 
 Rollup Helper (by Passage Technology, managed namespace `rh2`) is a separate rollup tool. When
 it is installed, the **Rollup Builder** tab says so under **Other Rollup Tools**, and so do the
-Setup Assistant and the **Modules** section of BarnCRM Settings (see
+Households step of Getting Started and the **Modules** section of BarnCRM Settings (see
 [DLRS and Rollup Helper in the Same Org](rollups.md#dlrs-and-rollup-helper-in-the-same-org)).
 
 BarnCRM does not import Rollup Helper's rollups. Their definitions are kept inside Rollup

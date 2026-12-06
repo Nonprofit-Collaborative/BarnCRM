@@ -1,5 +1,5 @@
 /**
- * Finds the Setup Assistant extensions dependent packages installed, or answers that there are
+ * Finds the Getting Started extensions dependent packages installed, or answers that there are
  * none, which is the ordinary case in an org with Core alone. Each module
  * registers its class in its catalog row (`ModuleExtensions`), and a class that cannot be built
  * or does not implement the interface is treated as absent and logged, because the assistant

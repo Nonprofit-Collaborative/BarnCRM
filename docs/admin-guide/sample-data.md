@@ -11,7 +11,7 @@ data that already has the variety your real list has. You can remove every sampl
 one action when you are done with it.
 
 Sample data is never loaded for you. Installing or upgrading BarnCRM does not load it, the
-Setup Assistant does not load it unless you choose to, and no scheduled job loads it. It
+Getting Started does not load it unless you choose to, and no scheduled job loads it. It
 arrives only when someone with the **Manage BarnCRM Settings** permission selects **Load
 sample data** (developers' scratch-org scripts load it too, in their own test orgs).
 
@@ -206,7 +206,7 @@ someone else see it, give them the **Sample Data** extra permission on the
    open **BarnCRM Settings > Rollups** and select **Recalculate**; the nightly run would also
    correct it tonight.
 
-If you came here from the Setup Assistant, its **Sample data** step opens this tab. Loading sample data is entirely optional; skipping it does not block any
+If you came here from Getting Started, its **Bring In Data** step opens this tab. Loading sample data is entirely optional; skipping it does not block any
 other step.
 
 You need the **Manage BarnCRM Settings** permission to load or remove sample data.

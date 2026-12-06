@@ -6,7 +6,7 @@ import REOPEN_SETUP from '@salesforce/label/c.Core_SetupAssistant_ReopenButton';
 import PROGRESS_FORMAT from '@salesforce/label/c.Core_SetupAssistant_ProgressFormat';
 
 /**
- * The setup checklist on the BarnCRM home page: the Setup Assistant until setup is finished,
+ * Getting Started on the BarnCRM home page: the step list until setup is finished,
  * then a small Setup complete tile one click from reopening it. The assistant loads its own
  * steps, so a home model that fails to load still leaves the checklist working.
  *

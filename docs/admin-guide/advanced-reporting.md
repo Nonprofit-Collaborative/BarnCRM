@@ -30,7 +30,7 @@ Advanced Reporting Admin, and gives the module's Staff and Read Only sets to Bar
 roles (see Access below).
 
 The **Advanced Reporting** tab is added at the end of the BarnCRM Console app (in a package install the admin
-adds it in App Manager; the Setup Assistant lists the tab names).
+adds it in App Manager; the Module Manager lists the tab names).
 BarnCRM Settings has an **Advanced Reporting** row that opens it. There is nothing to set up.
 
 ## Access
