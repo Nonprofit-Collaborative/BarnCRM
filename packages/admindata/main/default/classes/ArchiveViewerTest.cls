@@ -79,7 +79,9 @@ private class ArchiveViewerTest {
 	);
 
 	private static User archivist() {
-		return TestUsers.withPermissionSets(new List<String>{ TestUsers.CORE_ADMIN, 'BarnCRM_Bulk_Delete', 'Archive_Admin' });
+		return TestUsers.withPermissionSets(
+			new List<String>{ TestUsers.CORE_ADMIN, 'BarnCRM_Bulk_Delete', 'Archive_Admin' }
+		);
 	}
 
 	private static Integer drain() {

@@ -34,7 +34,9 @@ private class ArchiveRuleServiceTest {
 	);
 
 	private static User archivist() {
-		return TestUsers.withPermissionSets(new List<String>{ TestUsers.CORE_ADMIN, 'BarnCRM_Bulk_Delete', 'Archive_Admin' });
+		return TestUsers.withPermissionSets(
+			new List<String>{ TestUsers.CORE_ADMIN, 'BarnCRM_Bulk_Delete', 'Archive_Admin' }
+		);
 	}
 
 	/** Runs start without the backup before them: these tests drive the archive alone. */

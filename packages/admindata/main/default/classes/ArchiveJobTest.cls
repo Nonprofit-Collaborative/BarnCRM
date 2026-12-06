@@ -37,7 +37,9 @@ private class ArchiveJobTest {
 	);
 
 	private static User archivist() {
-		return TestUsers.withPermissionSets(new List<String>{ TestUsers.CORE_ADMIN, 'BarnCRM_Bulk_Delete', 'Archive_Admin' });
+		return TestUsers.withPermissionSets(
+			new List<String>{ TestUsers.CORE_ADMIN, 'BarnCRM_Bulk_Delete', 'Archive_Admin' }
+		);
 	}
 
 	/** Only Contact children are read: the tests' links share one transaction's queries. */
