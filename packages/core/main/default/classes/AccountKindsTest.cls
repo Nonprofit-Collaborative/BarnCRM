@@ -321,12 +321,18 @@ private class AccountKindsTest {
 				WHERE Id IN :accounts
 				WITH SYSTEM_MODE
 			]) {
+				Schema.RecordTypeInfo info = read.RecordTypeId == null ? null : byId.get(read.RecordTypeId);
+				if (read.Id == blank.Id && info != null && !info.isMaster()) {
+					// Saved under the user's default record type instead (a profile that gives
+					// one, as in a person account org): not the No record type shape, and the
+					// field reads the org's stored choice, not this test's.
+					continue;
+				}
 				Assert.areEqual(
 					AccountKinds.isOrganization(read.RecordTypeId),
 					read.Is_Organization_Account__c,
 					'The field and the resolver agree for ' + read.Name + '.'
 				);
-				Schema.RecordTypeInfo info = read.RecordTypeId == null ? null : byId.get(read.RecordTypeId);
 				if (read.Id == household.Id) {
 					Assert.isFalse(read.Is_Organization_Account__c, 'A household never is.');
 				} else if (info == null || info.isMaster()) {

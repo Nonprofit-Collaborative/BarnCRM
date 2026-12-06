@@ -26,6 +26,20 @@ private class OrgOptimizerPageControllerTest {
 		}
 	}
 
+	/** A read that fails reaches the page as one plain message, not the platform's. */
+	@IsTest
+	static void aFailedReadIsAPlainMessage() {
+		System.runAs(TestUsers.admin()) {
+			OrgOptimizerPageController.readFault = new IllegalArgumentException('Zzopt read failed');
+			try {
+				OrgOptimizerPageController.getLastRun();
+				Assert.fail('A failed read is reported');
+			} catch (AuraHandledException e) {
+				Assert.areEqual(BarnHelp.text('Core', 'Core_HealthCheck_LoadFailed'), e.getMessage());
+			}
+		}
+	}
+
 	/** Staff open the page too: the Org Checkup badge reads for them. */
 	@IsTest
 	static void staffReadTheLastRun() {

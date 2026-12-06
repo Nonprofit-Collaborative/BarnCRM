@@ -292,7 +292,9 @@ public with sharing class AccountKinds {
 	public static List<Schema.RecordTypeInfo> organizationChoices() {
 		List<Schema.RecordTypeInfo> choices = candidateRecordTypes();
 		Schema.RecordTypeInfo shipped = shippedRecordType();
-		if (shipped != null && (choices.isEmpty() || isShippedInForce(storedValue()))) {
+		// A test's injected candidates stand for the org's, here as in detection.
+		Boolean noCandidate = candidatesOverride != null ? candidatesOverride.isEmpty() : choices.isEmpty();
+		if (shipped != null && (noCandidate || isShippedInForce(storedValue()))) {
 			choices.add(shipped);
 		}
 		return choices;

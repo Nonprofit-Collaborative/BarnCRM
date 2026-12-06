@@ -5,6 +5,10 @@
  * Checkup tab, which the page opens.
  */
 public with sharing class OrgOptimizerPageController {
+	/** Injected by the tests: a read that fails, to prove the badge gets a plain message. */
+	@TestVisible
+	private static Exception readFault;
+
 	/** The Error Log tile: the unread count the Errors badge shows. */
 	@AuraEnabled(cacheable=true)
 	public static ErrorLogController.ErrorLogTileView getErrorLogTile(Integer rowCount) {
@@ -15,6 +19,9 @@ public with sharing class OrgOptimizerPageController {
 	@AuraEnabled
 	public static HealthCheckLastRun.Summary getLastRun() {
 		try {
+			if (readFault != null) {
+				throw readFault;
+			}
 			return HealthCheckLastRun.read();
 		} catch (Exception e) {
 			throw UserErrors.wrap(

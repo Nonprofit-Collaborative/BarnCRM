@@ -46,9 +46,23 @@ public class AccountKindsTestData {
 	 * the user can use no other record type for organizations: the platform refuses the master
 	 * record type Id for a user who can use another one. The value lasts one transaction (the
 	 * settings store), so a test method that creates organizations calls it too.
+	 *
+	 * Core's own record type, while it is active and this user can use it, is put in force before
+	 * anything else: every BarnCRM role gives it, so the test users a test later runs as can
+	 * create organizations under it too, even when this call runs as the deploying user (an org
+	 * whose own Business Account record type only the administrator's profile gives, barn-pa).
 	 */
 	@NamespaceAccessible
 	public static void useRecordTypeTheUserCanUse() {
+		Schema.RecordTypeInfo shipped = Schema.SObjectType.Account.getRecordTypeInfosByDeveloperName()
+			.get(AccountKinds.SHIPPED_RECORD_TYPE);
+		Boolean shippedActive = AccountKinds.shippedActiveOverride != false && shipped != null && shipped.isActive();
+		if (shippedActive && shipped.isAvailable()) {
+			if (!AccountKinds.SHIPPED_RECORD_TYPE.equalsIgnoreCase(AccountKinds.organizationRecordTypeName())) {
+				SettingsService.setForTest('Organization_Record_Type__c', AccountKinds.SHIPPED_RECORD_TYPE);
+			}
+			return;
+		}
 		Boolean none = AccountKinds.NO_RECORD_TYPE.equalsIgnoreCase(AccountKinds.organizationRecordTypeName());
 		if (!none && AccountKinds.organizationRecordTypeUsable()) {
 			return;
@@ -59,12 +73,6 @@ public class AccountKindsTestData {
 				usable = info.getDeveloperName();
 				break;
 			}
-		}
-		Schema.RecordTypeInfo shipped = Schema.SObjectType.Account.getRecordTypeInfosByDeveloperName()
-			.get(AccountKinds.SHIPPED_RECORD_TYPE);
-		Boolean shippedActive = AccountKinds.shippedActiveOverride != false && shipped != null && shipped.isActive();
-		if (usable == AccountKinds.NO_RECORD_TYPE && shippedActive && shipped.isAvailable()) {
-			usable = AccountKinds.SHIPPED_RECORD_TYPE;
 		}
 		if (usable == AccountKinds.NO_RECORD_TYPE) {
 			// The user can use no other record type, so No record type works for them; it is put
