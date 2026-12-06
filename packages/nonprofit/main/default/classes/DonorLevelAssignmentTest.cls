@@ -62,7 +62,7 @@ private class DonorLevelAssignmentTest {
 				'A donor placed for the first time has no rung to have come from.'
 			);
 			Assert.areEqual(
-				Date.today(),
+				OrgDate.today(),
 				saved.Donor_Level_Changed_Date__c,
 				'The move is dated even when it is the donor first joining the ladder.'
 			);

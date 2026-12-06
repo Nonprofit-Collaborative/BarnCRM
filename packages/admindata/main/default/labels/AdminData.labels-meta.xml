@@ -116,7 +116,7 @@
         <fullName>OrgOptimizer_Access_AddOnArchiveAdmin</fullName>
         <categories>Access</categories>
         <language>en_US</language>
-        <protected>true</protected>
+        <protected>false</protected>
         <shortDescription>Access page: what Archive Admin grants</shortDescription>
         <value>See records archived to the big object, for someone who is not a BarnCRM Admin. Each archived record shows every field the person who archived it could read. Add BarnCRM Bulk Delete as well to run archive rules and restore records.</value>
     </labels>

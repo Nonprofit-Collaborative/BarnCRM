@@ -35,7 +35,7 @@ private class DonorScoreServiceTest {
 			Contact ana = [SELECT Id FROM Contact LIMIT 1];
 
 			Test.startTest();
-			ana.Last_Gift_Date__c = Date.today().addDays(-30);
+			ana.Last_Gift_Date__c = OrgDate.today().addDays(-30);
 			ana.Recent_Gift_Count__c = 7;
 			ana.Recent_Giving__c = 6000;
 			update as system ana;
@@ -55,7 +55,7 @@ private class DonorScoreServiceTest {
 	static void aDonorWithNoGiftHasNoScoresAndLosesOnesHeld() {
 		System.runAs(TestUsers.adminWith('Giving_Admin')) {
 			Contact ana = [SELECT Id FROM Contact LIMIT 1];
-			ana.Last_Gift_Date__c = Date.today();
+			ana.Last_Gift_Date__c = OrgDate.today();
 			ana.Recent_Gift_Count__c = 1;
 			ana.Recent_Giving__c = 10;
 			update as system ana;
@@ -79,7 +79,7 @@ private class DonorScoreServiceTest {
 			ModuleSettings.setForTest('Donor_Score_Monetary_Amount', 'not numbers');
 
 			Contact ana = [SELECT Id FROM Contact LIMIT 1];
-			ana.Last_Gift_Date__c = Date.today().addDays(-35);
+			ana.Last_Gift_Date__c = OrgDate.today().addDays(-35);
 			ana.Recent_Gift_Count__c = 1;
 			ana.Recent_Giving__c = 300;
 			update as system ana;
@@ -96,7 +96,7 @@ private class DonorScoreServiceTest {
 		System.runAs(TestUsers.adminWith('Giving_Admin')) {
 			AutomationControl.bypass('Donor_Score_Assignment_Contact');
 			Contact ana = [SELECT Id FROM Contact LIMIT 1];
-			ana.Last_Gift_Date__c = Date.today();
+			ana.Last_Gift_Date__c = OrgDate.today();
 			ana.Recent_Gift_Count__c = 9;
 			ana.Recent_Giving__c = 9000;
 			update as system ana;
@@ -110,13 +110,13 @@ private class DonorScoreServiceTest {
 	static void theNightlyPassScoresADonorWhoseDaysMovedWithNoSave() {
 		System.runAs(TestUsers.adminWith('Giving_Admin')) {
 			Contact ana = [SELECT Id FROM Contact LIMIT 1];
-			ana.Last_Gift_Date__c = Date.today().addDays(-100);
+			ana.Last_Gift_Date__c = OrgDate.today().addDays(-100);
 			ana.Recent_Gift_Count__c = 7;
 			ana.Recent_Giving__c = 6000;
 			update as system ana;
 			Assert.areEqual(4, scored(ana.Id).RFM_Recency_Score__c, '100 days is inside 180.');
 
-			DonorScoreService.todayOverride = Date.today().addDays(120);
+			DonorScoreService.todayOverride = OrgDate.today().addDays(120);
 			Test.startTest();
 			Database.executeBatch(new DonorLevelBatch(DonorLevelBatch.CONTACTS));
 			Test.stopTest();
@@ -133,7 +133,7 @@ private class DonorScoreServiceTest {
 			Contact ana = [SELECT Id FROM Contact LIMIT 1];
 			List<Gift__c> gifts = GivingTestDataFactory.buildGifts(ana.Id, 3, 100);
 			Gift__c old = GivingTestDataFactory.buildGift(ana.Id, 800);
-			old.Gift_Date__c = Date.today().addDays(-800);
+			old.Gift_Date__c = OrgDate.today().addDays(-800);
 			gifts.add(old);
 			insert gifts;
 

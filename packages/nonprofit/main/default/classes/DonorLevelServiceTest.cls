@@ -161,7 +161,7 @@ private class DonorLevelServiceTest {
 				household.Previous_Donor_Level__c,
 				'The rung they came from is retained, which is what makes the movement visible.'
 			);
-			Assert.areEqual(Date.today(), household.Donor_Level_Changed_Date__c, 'The date says when the donor moved.');
+			Assert.areEqual(OrgDate.today(), household.Donor_Level_Changed_Date__c, 'The date says when the donor moved.');
 		}
 	}
 
@@ -205,12 +205,12 @@ private class DonorLevelServiceTest {
 			String source = DonorLevelService.DEFAULT_SOURCE_FIELD;
 
 			DonorLevelService.assign(household, ladder, source);
-			household.Donor_Level_Changed_Date__c = Date.today().addDays(-30);
+			household.Donor_Level_Changed_Date__c = OrgDate.today().addDays(-30);
 			Boolean movedAgain = DonorLevelService.assign(household, ladder, source);
 
 			Assert.isFalse(movedAgain, 'The second placement produces the level already held.');
 			Assert.areEqual(
-				Date.today().addDays(-30),
+				OrgDate.today().addDays(-30),
 				household.Donor_Level_Changed_Date__c,
 				'The changed date says when the donor last moved, not when the job last ran.'
 			);

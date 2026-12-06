@@ -66,7 +66,7 @@ public with sharing class DonorScoreService {
 				wanted.put(output, null);
 			}
 		} else {
-			Date today = todayOverride == null ? Date.today() : todayOverride;
+			Date today = todayOverride == null ? OrgDate.today() : todayOverride;
 			Integer days = Math.max(lastGift.daysBetween(today), 0);
 			Integer recency = DonorScoreMath.recencyScore(days, cutoffs.recency);
 			Integer frequency = DonorScoreMath.highScore(

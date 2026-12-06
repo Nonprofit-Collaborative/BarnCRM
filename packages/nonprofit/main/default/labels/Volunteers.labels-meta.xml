@@ -4,7 +4,7 @@
         <fullName>Volunteers_Access_AddOnCoordinator</fullName>
         <categories>Access</categories>
         <language>en_US</language>
-        <protected>true</protected>
+        <protected>false</protected>
         <shortDescription>Access page: what Volunteers Coordinator grants</shortDescription>
         <value>Approve, reject and correct everyone's volunteer hours, and manage skills, requirements and onboarding steps, on top of what the person's role gives.</value>
     </labels>

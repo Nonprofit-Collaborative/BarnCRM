@@ -17,6 +17,7 @@
  *
  * Giving does not depend on Payments: the seam is `PaymentsApi`, built by name.
  */
+@NamespaceAccessible
 public with sharing class GivingDonations implements Callable {
 	public static final String LISTENER = 'GivingDonations';
 	private static final String RECEIVED = 'Received';
@@ -37,6 +38,7 @@ public with sharing class GivingDonations implements Callable {
 	@TestVisible
 	private static Callable paymentsForTest;
 
+	@NamespaceAccessible
 	public GivingDonations() {
 		// Built by name by BarnCRM Payments, so it needs a public constructor.
 	}

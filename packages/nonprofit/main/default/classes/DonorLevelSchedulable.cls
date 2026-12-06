@@ -94,6 +94,6 @@ public with sharing class DonorLevelSchedulable implements Schedulable {
 	}
 
 	private static Date today() {
-		return todayOverride == null ? Date.today() : todayOverride;
+		return todayOverride == null ? OrgDate.today() : todayOverride;
 	}
 }

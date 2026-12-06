@@ -62,7 +62,7 @@ private class DonorLevelSchedulableTest {
 	static void aNewFiscalYearMeansEveryDonor() {
 		System.runAs(TestUsers.adminWith('Giving_Admin')) {
 			Integer month = FiscalYearSelector.fiscalYearStartMonth();
-			Date today = Date.today();
+			Date today = OrgDate.today();
 			Date fiscalStart = Date.newInstance(today.month() >= month ? today.year() : today.year() - 1, month, 1);
 			DonorLevelSchedulable.todayOverride = fiscalStart.addYears(1);
 			Assert.isTrue(
@@ -81,12 +81,12 @@ private class DonorLevelSchedulableTest {
 			for (Integer i = 0; i < 200; i++) {
 				crossing.add(
 					TestDataFactory.organization(
-						new Account(Name = 'Crossing ' + i, Last_Gift_Date__c = Date.today().addDays(-91))
+						new Account(Name = 'Crossing ' + i, Last_Gift_Date__c = OrgDate.today().addDays(-91))
 					)
 				);
 				steady.add(
 					TestDataFactory.organization(
-						new Account(Name = 'Steady ' + i, Last_Gift_Date__c = Date.today().addDays(-50))
+						new Account(Name = 'Steady ' + i, Last_Gift_Date__c = OrgDate.today().addDays(-50))
 					)
 				);
 			}
@@ -110,7 +110,7 @@ private class DonorLevelSchedulableTest {
 				insert as system all;
 			}
 
-			List<Date> edges = DonorLevelSchedulable.recencyEdges(Date.today().addDays(-1));
+			List<Date> edges = DonorLevelSchedulable.recencyEdges(OrgDate.today().addDays(-1));
 			Set<Id> read = new Set<Id>();
 			Database.QueryLocatorIterator rows = DonorLevelSelector.recencyEdgeLocator('Account', edges).iterator();
 			while (rows.hasNext()) {

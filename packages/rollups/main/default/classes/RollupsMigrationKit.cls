@@ -4,10 +4,17 @@
  * many of them have a BarnCRM copy that is on. Their one step is done in the Rollup Builder,
  * so there are no rows to stage.
  */
+@NamespaceAccessible
 public with sharing class RollupsMigrationKit implements MigrationKitExtension {
 	/** The NPSP kit's step; any other step checks DLRS. */
 	@TestVisible
 	private static final String NPSP_STEP = 'copy_npsp';
+
+	/** Built by name by the Migration Assistant in another package. */
+	@NamespaceAccessible
+	public RollupsMigrationKit() {
+		return;
+	}
 
 	public List<Map<String, Object>> rows(String stepKey, List<Map<String, Object>> rows) {
 		return null;

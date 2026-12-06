@@ -4,7 +4,7 @@
         <fullName>AddressVerification_Access_AddOnUser</fullName>
         <categories>Access</categories>
         <language>en_US</language>
-        <protected>true</protected>
+        <protected>false</protected>
         <shortDescription>Access page: what Address Verification User grants</shortDescription>
         <value>Looks up this person's new and changed addresses as they save, on top of what the person's role gives. Without it their addresses wait for the nightly check.</value>
     </labels>

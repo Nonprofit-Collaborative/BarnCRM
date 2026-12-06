@@ -201,7 +201,7 @@ public with sharing class DonorLevelService {
 		}
 		record.put(names.get(FIELD_PREVIOUS), held);
 		record.put(names.get(FIELD_LEVEL), assigned);
-		record.put(names.get(FIELD_CHANGED), Date.today());
+		record.put(names.get(FIELD_CHANGED), OrgDate.today());
 		return true;
 	}
 
