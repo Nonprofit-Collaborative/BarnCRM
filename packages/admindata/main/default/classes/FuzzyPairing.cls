@@ -85,7 +85,7 @@ public with sharing class FuzzyPairing implements DuplicatePairSource {
 			if (candidates.size() >= maxCandidates) {
 				ErrorLogger.logMessage(
 					String.format(
-						BarnHelp.text('Core', 'Core_DuplicateManagement_CandidateCap'),
+						BarnHelp.text('AdminData', 'Core_DuplicateManagement_CandidateCap'),
 						new List<Object>{ maxCandidates }
 					),
 					CONTEXT,

@@ -19,7 +19,7 @@ const WEEKDAYS = [1, 2, 3, 4, 5, 6, 7];
  * shown, with a warning near the cap. Runs still going are read again until they end.
  */
 export default class ArchiveRules extends LightningElement {
-  helpReady = isHelpLoaded('Core');
+  helpReady = isHelpLoaded('AdminData');
   page;
   loading = true;
   busy = false;
@@ -36,38 +36,38 @@ export default class ArchiveRules extends LightningElement {
 
   get labels() {
     return {
-      title: helpText('Core', 'Core_ArchiveRules_Title'),
-      intro: helpText('Core', 'Core_ArchiveRules_Intro'),
-      accessNote: helpText('Core', 'Core_ArchiveRules_AccessNote'),
-      usage: helpText('Core', 'Core_ArchiveRules_Usage'),
-      rulesHeading: helpText('Core', 'Core_ArchiveRules_RulesHeading'),
-      none: helpText('Core', 'Core_ArchiveRules_None'),
-      addLabel: helpText('Core', 'Core_ArchiveRules_AddLabel'),
-      addNone: helpText('Core', 'Core_ArchiveRules_AddNone'),
-      add: helpText('Core', 'Core_BackupSets_Add'),
-      edit: helpText('Core', 'Core_ArchiveRules_Edit'),
-      remove: helpText('Core', 'Core_BackupSets_Remove'),
-      previewRun: helpText('Core', 'Core_ArchiveRules_PreviewRun'),
-      destination: helpText('Core', 'Core_ArchiveRules_Destination'),
-      frequency: helpText('Core', 'Core_ArchiveRules_Frequency'),
-      weekday: helpText('Core', 'Core_ArchiveRules_Weekday'),
-      monthDay: helpText('Core', 'Core_ArchiveRules_MonthDay'),
-      active: helpText('Core', 'Core_ArchiveRules_Active'),
-      emptyBin: helpText('Core', 'Core_ArchiveRules_EmptyBin'),
-      emptyBinWarning: helpText('Core', 'Core_ArchiveRules_EmptyBinWarning'),
-      typedCount: helpText('Core', 'Core_ArchiveRules_TypedCount'),
-      save: helpText('Core', 'Core_ArchiveRules_Save'),
-      cancel: helpText('Core', 'Core_ArchiveRules_Cancel'),
-      runNow: helpText('Core', 'Core_ArchiveRules_RunNow'),
-      runsHeading: helpText('Core', 'Core_ArchiveRules_RunsHeading'),
-      runsNone: helpText('Core', 'Core_ArchiveRules_RunsNone'),
-      log: helpText('Core', 'Core_ArchiveRules_Log')
+      title: helpText('AdminData', 'Core_ArchiveRules_Title'),
+      intro: helpText('AdminData', 'Core_ArchiveRules_Intro'),
+      accessNote: helpText('AdminData', 'Core_ArchiveRules_AccessNote'),
+      usage: helpText('AdminData', 'Core_ArchiveRules_Usage'),
+      rulesHeading: helpText('AdminData', 'Core_ArchiveRules_RulesHeading'),
+      none: helpText('AdminData', 'Core_ArchiveRules_None'),
+      addLabel: helpText('AdminData', 'Core_ArchiveRules_AddLabel'),
+      addNone: helpText('AdminData', 'Core_ArchiveRules_AddNone'),
+      add: helpText('AdminData', 'Core_BackupSets_Add'),
+      edit: helpText('AdminData', 'Core_ArchiveRules_Edit'),
+      remove: helpText('AdminData', 'Core_BackupSets_Remove'),
+      previewRun: helpText('AdminData', 'Core_ArchiveRules_PreviewRun'),
+      destination: helpText('AdminData', 'Core_ArchiveRules_Destination'),
+      frequency: helpText('AdminData', 'Core_ArchiveRules_Frequency'),
+      weekday: helpText('AdminData', 'Core_ArchiveRules_Weekday'),
+      monthDay: helpText('AdminData', 'Core_ArchiveRules_MonthDay'),
+      active: helpText('AdminData', 'Core_ArchiveRules_Active'),
+      emptyBin: helpText('AdminData', 'Core_ArchiveRules_EmptyBin'),
+      emptyBinWarning: helpText('AdminData', 'Core_ArchiveRules_EmptyBinWarning'),
+      typedCount: helpText('AdminData', 'Core_ArchiveRules_TypedCount'),
+      save: helpText('AdminData', 'Core_ArchiveRules_Save'),
+      cancel: helpText('AdminData', 'Core_ArchiveRules_Cancel'),
+      runNow: helpText('AdminData', 'Core_ArchiveRules_RunNow'),
+      runsHeading: helpText('AdminData', 'Core_ArchiveRules_RunsHeading'),
+      runsNone: helpText('AdminData', 'Core_ArchiveRules_RunsNone'),
+      log: helpText('AdminData', 'Core_ArchiveRules_Log')
     };
   }
 
   connectedCallback() {
     if (!this.helpReady) {
-      loadHelp('Core').then(() => {
+      loadHelp('AdminData').then(() => {
         this.helpReady = true;
       });
     }
@@ -108,31 +108,31 @@ export default class ArchiveRules extends LightningElement {
     return {
       percent: Math.min(100, Math.round((count * 100) / cap)),
       text: format(
-        helpText('Core', 'Core_ArchiveRules_UsageText'),
+        helpText('AdminData', 'Core_ArchiveRules_UsageText'),
         count.toLocaleString(),
         cap.toLocaleString()
       ),
       near: count >= warnAt,
-      warning: format(helpText('Core', 'Core_ArchiveRules_NearCap'), cap.toLocaleString())
+      warning: format(helpText('AdminData', 'Core_ArchiveRules_NearCap'), cap.toLocaleString())
     };
   }
 
   scheduleText(rule) {
     if (!rule || rule.frequency === 'off') {
-      return helpText('Core', 'Core_ArchiveRules_ScheduleOff');
+      return helpText('AdminData', 'Core_ArchiveRules_ScheduleOff');
     }
-    let when = helpText('Core', 'Core_ArchiveRules_FrequencyDaily');
+    let when = helpText('AdminData', 'Core_ArchiveRules_FrequencyDaily');
     if (rule.frequency === 'weekly') {
       when = format(
-        helpText('Core', 'Core_ArchiveRules_ScheduleWeekly'),
+        helpText('AdminData', 'Core_ArchiveRules_ScheduleWeekly'),
         this.weekdayName(rule.weekday)
       );
     } else if (rule.frequency === 'monthly') {
-      when = format(helpText('Core', 'Core_ArchiveRules_ScheduleMonthly'), rule.monthDay);
+      when = format(helpText('AdminData', 'Core_ArchiveRules_ScheduleMonthly'), rule.monthDay);
     }
     return rule.active
       ? when
-      : format(helpText('Core', 'Core_ArchiveRules_ScheduleInactive'), when);
+      : format(helpText('AdminData', 'Core_ArchiveRules_ScheduleInactive'), when);
   }
 
   weekdayName(day) {
@@ -150,7 +150,7 @@ export default class ArchiveRules extends LightningElement {
         ...rule,
         scheduleText:
           rule.rule && rule.rule.emptyRecycleBin
-            ? `${schedule}, ${helpText('Core', 'Core_ArchiveRules_EmptiesBin')}`
+            ? `${schedule}, ${helpText('AdminData', 'Core_ArchiveRules_EmptiesBin')}`
             : schedule
       };
     });
@@ -191,10 +191,10 @@ export default class ArchiveRules extends LightningElement {
 
   get frequencyOptions() {
     const labels = {
-      off: helpText('Core', 'Core_ArchiveRules_FrequencyOff'),
-      daily: helpText('Core', 'Core_ArchiveRules_FrequencyDaily'),
-      weekly: helpText('Core', 'Core_ArchiveRules_FrequencyWeekly'),
-      monthly: helpText('Core', 'Core_ArchiveRules_FrequencyMonthly')
+      off: helpText('AdminData', 'Core_ArchiveRules_FrequencyOff'),
+      daily: helpText('AdminData', 'Core_ArchiveRules_FrequencyDaily'),
+      weekly: helpText('AdminData', 'Core_ArchiveRules_FrequencyWeekly'),
+      monthly: helpText('AdminData', 'Core_ArchiveRules_FrequencyMonthly')
     };
     return FREQUENCIES.map((value) => ({ label: labels[value], value }));
   }
@@ -231,8 +231,8 @@ export default class ArchiveRules extends LightningElement {
       return '';
     }
     const message = this.turningScheduleOn
-      ? helpText('Core', 'Core_ArchiveRules_ScheduleConfirm')
-      : helpText('Core', 'Core_ArchiveRules_EmptyBinConfirm');
+      ? helpText('AdminData', 'Core_ArchiveRules_ScheduleConfirm')
+      : helpText('AdminData', 'Core_ArchiveRules_EmptyBinConfirm');
     return format(message, this.scheduleCount);
   }
 
@@ -260,7 +260,7 @@ export default class ArchiveRules extends LightningElement {
   }
 
   get stillRunningText() {
-    return helpText('Core', 'Core_ArchiveRules_ErrorRunning');
+    return helpText('AdminData', 'Core_ArchiveRules_ErrorRunning');
   }
 
   get runDisabled() {
@@ -271,7 +271,7 @@ export default class ArchiveRules extends LightningElement {
     return ((this.page && this.page.runs) || []).map((run) => ({
       ...run,
       detail: format(
-        helpText('Core', 'Core_ArchiveRules_RunDetail'),
+        helpText('AdminData', 'Core_ArchiveRules_RunDetail'),
         run.moved || 0,
         run.leftOut || 0
       )
@@ -385,7 +385,7 @@ export default class ArchiveRules extends LightningElement {
           ruleJson: JSON.stringify(this.editing.rule),
           confirmedCount: this.needsScheduleCount ? this.typedCount : null
         }),
-      helpText('Core', 'Core_ArchiveRules_Saved')
+      helpText('AdminData', 'Core_ArchiveRules_Saved')
     );
     if (saved) {
       this.handleCancel();
@@ -412,12 +412,12 @@ export default class ArchiveRules extends LightningElement {
         ruleId: rule.id,
         ruleName: rule.name,
         countText: format(
-          helpText('Core', 'Core_ArchiveRules_PreviewCount'),
+          helpText('AdminData', 'Core_ArchiveRules_PreviewCount'),
           shown.count,
           shown.objectLabel
         ),
         whereText: format(
-          helpText('Core', 'Core_ArchiveRules_PreviewWhere'),
+          helpText('AdminData', 'Core_ArchiveRules_PreviewWhere'),
           rule.destinationLabel
         ),
         emptiesBin: Boolean(rule.rule && rule.rule.emptyRecycleBin),
@@ -426,7 +426,7 @@ export default class ArchiveRules extends LightningElement {
         cascades,
         hasCascades: cascades.length > 0,
         cascadeText: format(
-          helpText('Core', 'Core_ArchiveRules_PreviewChildren'),
+          helpText('AdminData', 'Core_ArchiveRules_PreviewChildren'),
           cascades.join(', ')
         )
       };
@@ -440,7 +440,7 @@ export default class ArchiveRules extends LightningElement {
   async handleRun() {
     const ran = await this.act(
       () => runRule({ queryId: this.preview.ruleId, confirmedCount: this.typedCount }),
-      helpText('Core', 'Core_ArchiveRules_Started')
+      helpText('AdminData', 'Core_ArchiveRules_Started')
     );
     if (ran) {
       this.handleCancel();

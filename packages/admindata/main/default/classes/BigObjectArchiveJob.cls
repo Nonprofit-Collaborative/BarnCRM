@@ -131,7 +131,7 @@ public with sharing class BigObjectArchiveJob implements Queueable {
 	}
 
 	public void execute(QueueableContext context) {
-		Finisher finisher = new Finisher(jobId, BarnHelp.text('Core', 'Core_ArchiveRules_LogStopped'));
+		Finisher finisher = new Finisher(jobId, BarnHelp.text('AdminData', 'Core_ArchiveRules_LogStopped'));
 		lastFinisher = finisher;
 		if (context != null) {
 			System.attachFinalizer(finisher);
@@ -178,7 +178,7 @@ public with sharing class BigObjectArchiveJob implements Queueable {
 			}
 			if (archivedCount() + page.size() > CAP) {
 				stopReason = String.format(
-					BarnHelp.text('Core', 'Core_ArchiveRules_LogCap'),
+					BarnHelp.text('AdminData', 'Core_ArchiveRules_LogCap'),
 					new List<Object>{ CAP.format() }
 				);
 				done = true;
@@ -191,7 +191,7 @@ public with sharing class BigObjectArchiveJob implements Queueable {
 					copiedNames.put(rows[i].Original_Id__c, rows[i].Record_Name__c);
 					finisher.copied.add(new ArchiveStore.Key(objectName, copiedAt, rows[i].Original_Id__c));
 				} else {
-					notes.add(note(BarnHelp.text('Core', 'Core_ArchiveRules_NoteNotSaved'), rows[i].Record_Name__c));
+					notes.add(note(BarnHelp.text('AdminData', 'Core_ArchiveRules_NoteNotSaved'), rows[i].Record_Name__c));
 				}
 			}
 		} catch (Exception failed) {
@@ -321,7 +321,7 @@ public with sharing class BigObjectArchiveJob implements Queueable {
 			String name = checked.nameOf(record);
 			Datetime changed = (Datetime) record.get('SystemModstamp');
 			if (changed != null && changed > notChangedAfter) {
-				notes.add(note(BarnHelp.text('Core', 'Core_ArchiveRules_NoteChanged'), name));
+				notes.add(note(BarnHelp.text('AdminData', 'Core_ArchiveRules_NoteChanged'), name));
 				continue;
 			}
 			Map<String, List<SObject>> mine = children.containsKey(record.Id)
@@ -329,7 +329,7 @@ public with sharing class BigObjectArchiveJob implements Queueable {
 				: new Map<String, List<SObject>>();
 			String body = tooMany ? null : ArchiveRecordJson.toJson(record, mine, fieldByObject);
 			if (body == null || body.length() > ArchiveRecordJson.MAX_JSON) {
-				notes.add(note(BarnHelp.text('Core', 'Core_ArchiveRules_NoteTooLarge'), name));
+				notes.add(note(BarnHelp.text('AdminData', 'Core_ArchiveRules_NoteTooLarge'), name));
 				continue;
 			}
 			List<SObject> allChildren = new List<SObject>();
@@ -424,7 +424,7 @@ public with sharing class BigObjectArchiveJob implements Queueable {
 				: ArchiveStore.get().present(objectName, copiedAt, copiedNames.keySet());
 			for (String copied : copiedNames.keySet()) {
 				if (!present.contains(copied)) {
-					notes.add(note(BarnHelp.text('Core', 'Core_ArchiveRules_NoteNotSaved'), copiedNames.get(copied)));
+					notes.add(note(BarnHelp.text('AdminData', 'Core_ArchiveRules_NoteNotSaved'), copiedNames.get(copied)));
 				}
 			}
 			if (!present.isEmpty()) {
@@ -468,9 +468,9 @@ public with sharing class BigObjectArchiveJob implements Queueable {
 			if (original == null) {
 				gone++;
 			} else if ((Datetime) original.get('SystemModstamp') > notChangedAfter) {
-				kept = BarnHelp.text('Core', 'Core_ArchiveRules_NoteChanged');
+				kept = BarnHelp.text('AdminData', 'Core_ArchiveRules_NoteChanged');
 			} else if (grown.contains(one)) {
-				kept = BarnHelp.text('Core', 'Core_ArchiveRules_NoteChildAdded');
+				kept = BarnHelp.text('AdminData', 'Core_ArchiveRules_NoteChildAdded');
 			} else {
 				toDelete.add(original);
 			}
@@ -490,7 +490,7 @@ public with sharing class BigObjectArchiveJob implements Queueable {
 				orphans.add(new ArchiveStore.Key(objectName, copiedAt, String.valueOf(toDelete[i].Id)));
 				notes.add(
 					String.format(
-						BarnHelp.text('Core', 'Core_ArchiveRules_NoteNotDeleted'),
+						BarnHelp.text('AdminData', 'Core_ArchiveRules_NoteNotDeleted'),
 						new List<Object>{
 							copiedNames.get(String.valueOf(toDelete[i].Id)),
 							results[i].getErrors()[0].getMessage()
@@ -574,7 +574,7 @@ public with sharing class BigObjectArchiveJob implements Queueable {
 		List<String> lines = new List<String>{ job.Run_Log__c };
 		if (copiesLeft > 0) {
 			lines.add(
-				BarnHelp.text('Core', 'Core_ArchiveRules_NoteCopiesLeft', new List<Object>{ copiesLeft.format() })
+				BarnHelp.text('AdminData', 'Core_ArchiveRules_NoteCopiesLeft', new List<Object>{ copiesLeft.format() })
 			);
 			copiesLeft = 0;
 		}
@@ -584,7 +584,7 @@ public with sharing class BigObjectArchiveJob implements Queueable {
 		if (notes.size() > NOTES_SHOWN) {
 			lines.add(
 				String.format(
-					BarnHelp.text('Core', 'Core_ArchiveRules_NoteMore'),
+					BarnHelp.text('AdminData', 'Core_ArchiveRules_NoteMore'),
 					new List<Object>{ (notes.size() - NOTES_SHOWN).format() }
 				)
 			);
@@ -595,7 +595,7 @@ public with sharing class BigObjectArchiveJob implements Queueable {
 		if (finished) {
 			lines.add(
 				String.format(
-					BarnHelp.text('Core', 'Core_ArchiveRules_LogDone'),
+					BarnHelp.text('AdminData', 'Core_ArchiveRules_LogDone'),
 					new List<Object>{ totalDeleted.format(), rejected.format() }
 				)
 			);
@@ -676,7 +676,7 @@ public with sharing class BigObjectArchiveJob implements Queueable {
 	/** Refuses to start a rule whose last run is still going. */
 	public static void requireIdle(Id savedQueryId) {
 		if (savedQueryId != null && running('archive', 'savedQueryId').contains(savedQueryId)) {
-			throw new ArchiveRules.ArchiveRuleException(BarnHelp.text('Core', 'Core_ArchiveRules_ErrorRunning'));
+			throw new ArchiveRules.ArchiveRuleException(BarnHelp.text('AdminData', 'Core_ArchiveRules_ErrorRunning'));
 		}
 	}
 

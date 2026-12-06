@@ -9,11 +9,11 @@ public with sharing class ArchiveToBigObject implements ArchiveDestination {
 
 	public String unavailableReason() {
 		if (!Schema.SObjectType.Archived_Record__b.isCreateable()) {
-			return BarnHelp.text('Core', 'Core_ArchiveRules_BigObjectNoAccess');
+			return BarnHelp.text('AdminData', 'Core_ArchiveRules_BigObjectNoAccess');
 		}
 		if (BigObjectArchiveJob.archivedCount() >= BigObjectArchiveJob.CAP) {
 			return BarnHelp.text(
-				'Core',
+				'AdminData',
 				'Core_ArchiveRules_BigObjectFull',
 				new List<Object>{ BigObjectArchiveJob.CAP.format() }
 			);
@@ -53,7 +53,7 @@ public with sharing class ArchiveToBigObject implements ArchiveDestination {
 			Started_At__c = now,
 			Committed_By__c = UserInfo.getUserId(),
 			Run_Log__c = String.format(
-					BarnHelp.text('Core', 'Core_ArchiveRules_LogStarted'),
+					BarnHelp.text('AdminData', 'Core_ArchiveRules_LogStarted'),
 					new List<Object>{ UserInfo.getName(), now.format(), run.ruleName, run.confirmedCount.format() }
 				) + ArchiveRecordJson.notKeptLine(QueryFieldCatalog.describeObject(run.objectName))
 		);

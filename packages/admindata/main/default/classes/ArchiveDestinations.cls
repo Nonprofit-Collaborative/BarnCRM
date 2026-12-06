@@ -51,11 +51,11 @@ public with sharing class ArchiveDestinations {
 	public static String labelOf(String key) {
 		String wanted = ArchiveRules.destinationOf(key);
 		if (wanted == ArchiveRules.BIG_OBJECT) {
-			return BarnHelp.text('Core', 'Core_ArchiveRules_DestinationBigObject');
+			return BarnHelp.text('AdminData', 'Core_ArchiveRules_DestinationBigObject');
 		}
 		if (wanted == ArchiveRules.OFF_PLATFORM) {
-			return BarnHelp.text('Core', 'Core_ArchiveRules_DestinationOffPlatform');
+			return BarnHelp.text('AdminData', 'Core_ArchiveRules_DestinationOffPlatform');
 		}
-		return BarnHelp.text('Core', 'Core_ArchiveRules_DestinationFiles');
+		return BarnHelp.text('AdminData', 'Core_ArchiveRules_DestinationFiles');
 	}
 }

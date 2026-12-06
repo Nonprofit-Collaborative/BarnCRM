@@ -46,16 +46,16 @@ export default class AccessModifyAll extends LightningElement {
   /** Show the API Name column (Access Explorer's toggle). */
   @api showTechnicalNames = false;
 
-  helpReady = isHelpLoaded('Core');
+  helpReady = isHelpLoaded('AdminData');
 
   labels = {
     get intro() {
-      return helpText('Core', 'Core_AccessModifyAll_Intro');
+      return helpText('AdminData', 'Core_AccessModifyAll_Intro');
     },
     dataHeading: DATA_HEADING,
     objectsHeading: OBJECTS_HEADING,
     get nothingToShow() {
-      return helpText('Core', 'Core_AccessExplorer_NothingToShow');
+      return helpText('AdminData', 'Core_AccessExplorer_NothingToShow');
     },
     download: DOWNLOAD,
     loading: LOADING
@@ -68,7 +68,7 @@ export default class AccessModifyAll extends LightningElement {
 
   async connectedCallback() {
     if (!this.helpReady) {
-      loadHelp('Core').then(() => {
+      loadHelp('AdminData').then(() => {
         this.helpReady = true;
       });
     }
@@ -83,7 +83,7 @@ export default class AccessModifyAll extends LightningElement {
 
   get truncatedMessage() {
     return this.report && this.report.truncated
-      ? format(helpText('Core', 'Core_AccessModifyAll_Truncated'), MAX_ROWS)
+      ? format(helpText('AdminData', 'Core_AccessModifyAll_Truncated'), MAX_ROWS)
       : undefined;
   }
 
@@ -92,8 +92,8 @@ export default class AccessModifyAll extends LightningElement {
     const grants = this.report ? this.report.dataGrants : [];
     const objects = this.report ? this.report.objects : [];
     const patterns = {
-      role: helpText('Core', 'Core_AccessExplorer_RoleName'),
-      extraPermission: helpText('Core', 'Core_AccessExplorer_ExtraPermissionName')
+      role: helpText('AdminData', 'Core_AccessExplorer_RoleName'),
+      extraPermission: helpText('AdminData', 'Core_AccessExplorer_ExtraPermissionName')
     };
     return {
       data: {
@@ -165,7 +165,7 @@ export default class AccessModifyAll extends LightningElement {
     const columns = table.columns.map((each) => ({ label: each.label, path: each.fieldName }));
     downloadCsv(FILE_BASE, columns, table.rows);
     this.noticeMessage = format(
-      helpText('Core', 'Core_AccessExplorer_Downloaded'),
+      helpText('AdminData', 'Core_AccessExplorer_Downloaded'),
       String(table.rows.length)
     );
   }

@@ -41,7 +41,7 @@ PACKAGES = {
     "connector": "Connector",
     "projects": "Projects",
     # A package of several areas holds one catalog per area.
-    "admindata": ("Reporting", "AddressVerification", "Migration"),
+    "admindata": ("AdminData", "Reporting", "AddressVerification", "Migration"),
 }
 
 

@@ -46,8 +46,8 @@ public with sharing class ArchiveRestoreJob implements Queueable {
 				new BigObjectArchiveJob.Finisher(
 					jobId,
 					phase == REMOVE
-						? BarnHelp.text('Core', 'Core_ArchiveViewer_LogRemoveStopped')
-						: BarnHelp.text('Core', 'Core_ArchiveViewer_LogStopped')
+						? BarnHelp.text('AdminData', 'Core_ArchiveViewer_LogRemoveStopped')
+						: BarnHelp.text('AdminData', 'Core_ArchiveViewer_LogStopped')
 				)
 			);
 		}
@@ -127,7 +127,7 @@ public with sharing class ArchiveRestoreJob implements Queueable {
 	private void settleRemoved(Outcome outcome) {
 		ArchiveCountSettle.Settled settled = ArchiveCountSettle.settle(jobId);
 		for (String originalId : settled.kept) {
-			outcome.lines.add(BarnHelp.text('Core', 'Core_ArchiveViewer_NoteCopyKept', new List<Object>{ originalId }));
+			outcome.lines.add(BarnHelp.text('AdminData', 'Core_ArchiveViewer_NoteCopyKept', new List<Object>{ originalId }));
 		}
 		if (removeError != null) {
 			outcome.lines.add(removeError);
@@ -159,13 +159,13 @@ public with sharing class ArchiveRestoreJob implements Queueable {
 			Archived_Record__b row = rowById.get(rowId);
 			String originalId = rowId.substringAfter('|');
 			if (row == null || String.isBlank(row.Record_JSON__c)) {
-				outcome.fail(BarnHelp.text('Core', 'Core_ArchiveViewer_NoteGone', new List<Object>{ originalId }));
+				outcome.fail(BarnHelp.text('AdminData', 'Core_ArchiveViewer_NoteGone', new List<Object>{ originalId }));
 				continue;
 			}
 			ArchiveRecordJson.Restored restored = ArchiveRecordJson.restore(row.Record_JSON__c, existing);
 			if (restored.record == null) {
 				outcome.fail(
-					BarnHelp.text('Core', 'Core_ArchiveViewer_NoteCannotCreate', new List<Object>{ originalId })
+					BarnHelp.text('AdminData', 'Core_ArchiveViewer_NoteCannotCreate', new List<Object>{ originalId })
 				);
 				continue;
 			}
@@ -182,7 +182,7 @@ public with sharing class ArchiveRestoreJob implements Queueable {
 			if (!saved[i].isSuccess()) {
 				outcome.fail(
 					String.format(
-						BarnHelp.text('Core', 'Core_ArchiveViewer_NoteNotCreated'),
+						BarnHelp.text('AdminData', 'Core_ArchiveViewer_NoteNotCreated'),
 						new List<Object>{ tried[i].substringAfter('|'), saved[i].getErrors()[0].getMessage() }
 					)
 				);
@@ -222,7 +222,7 @@ public with sharing class ArchiveRestoreJob implements Queueable {
 			undo.add(parents[owner]);
 			outcome.fail(
 				String.format(
-					BarnHelp.text('Core', 'Core_ArchiveViewer_NoteChildFailed'),
+					BarnHelp.text('AdminData', 'Core_ArchiveViewer_NoteChildFailed'),
 					new List<Object>{ tried[owner].substringAfter('|'), childFailure.get(owner) }
 				)
 			);
@@ -237,14 +237,14 @@ public with sharing class ArchiveRestoreJob implements Queueable {
 			outcome.restored++;
 			outcome.lines.add(
 				String.format(
-					BarnHelp.text('Core', 'Core_ArchiveViewer_NoteRestored'),
+					BarnHelp.text('AdminData', 'Core_ArchiveViewer_NoteRestored'),
 					new List<Object>{ tried[i].substringAfter('|'), saved[i].getId() }
 				)
 			);
 			if (!made[i].dropped.isEmpty()) {
 				outcome.lines.add(
 					String.format(
-						BarnHelp.text('Core', 'Core_ArchiveViewer_NoteDropped'),
+						BarnHelp.text('AdminData', 'Core_ArchiveViewer_NoteDropped'),
 						new List<Object>{ tried[i].substringAfter('|'), String.join(made[i].dropped, ', ') }
 					)
 				);
@@ -313,7 +313,7 @@ public with sharing class ArchiveRestoreJob implements Queueable {
 		if (finished) {
 			lines.add(
 				String.format(
-					BarnHelp.text('Core', 'Core_ArchiveViewer_LogDone'),
+					BarnHelp.text('AdminData', 'Core_ArchiveViewer_LogDone'),
 					new List<Object>{ removed.format(), rejected.format() }
 				)
 			);

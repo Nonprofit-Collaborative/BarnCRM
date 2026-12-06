@@ -52,8 +52,8 @@ public with sharing class AdminDataToolLinks implements ToolLinkProvider {
 			links.add(
 				link(
 					BACKUP,
-					BarnHelp.text('Core', 'Core_DataManager_BackupTitle'),
-					BarnHelp.text('Core', 'Core_DataManager_BackupText'),
+					BarnHelp.text('AdminData', 'Core_DataManager_BackupTitle'),
+					BarnHelp.text('AdminData', 'Core_DataManager_BackupText'),
 					'standard:database'
 				)
 			);
@@ -62,8 +62,8 @@ public with sharing class AdminDataToolLinks implements ToolLinkProvider {
 			links.add(
 				link(
 					ARCHIVE,
-					BarnHelp.text('Core', 'Core_ArchiveRules_Title'),
-					BarnHelp.text('Core', 'Core_DataManager_ArchiveText'),
+					BarnHelp.text('AdminData', 'Core_ArchiveRules_Title'),
+					BarnHelp.text('AdminData', 'Core_DataManager_ArchiveText'),
 					'standard:shipment'
 				)
 			);
@@ -72,8 +72,8 @@ public with sharing class AdminDataToolLinks implements ToolLinkProvider {
 			links.add(
 				link(
 					ARCHIVED,
-					BarnHelp.text('Core', 'Core_ArchiveViewer_Title'),
-					BarnHelp.text('Core', 'Core_DataManager_ArchivedText'),
+					BarnHelp.text('AdminData', 'Core_ArchiveViewer_Title'),
+					BarnHelp.text('AdminData', 'Core_DataManager_ArchivedText'),
 					'standard:record_lookup'
 				)
 			);
@@ -95,7 +95,7 @@ public with sharing class AdminDataToolLinks implements ToolLinkProvider {
 			new ToolLink(
 				AUTO_MERGE,
 				System.Label.Core_AutoMerge_Tab,
-				BarnHelp.text('Core', 'Core_DuplicateMatching_AutoMergeText'),
+				BarnHelp.text('AdminData', 'Core_DuplicateMatching_AutoMergeText'),
 				'standard:merge',
 				DUPLICATES_TAB,
 				AUTO_MERGE
@@ -105,7 +105,7 @@ public with sharing class AdminDataToolLinks implements ToolLinkProvider {
 			new ToolLink(
 				MERGE_RECORDS,
 				System.Label.Core_GenericMerge_Tab,
-				BarnHelp.text('Core', 'Core_DuplicateMatching_MergeRecordsText'),
+				BarnHelp.text('AdminData', 'Core_DuplicateMatching_MergeRecordsText'),
 				'standard:record',
 				DUPLICATES_TAB,
 				MERGE_RECORDS

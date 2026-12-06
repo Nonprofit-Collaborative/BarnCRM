@@ -272,7 +272,7 @@ private class ArchiveViewerTest {
 	static void aRemoveThatDiesIsCountedByItsFinisherOrTheNightlySweep() {
 		ArchiveStoreMemory store = archiveVolunteers();
 		System.Assert.areEqual(2, BigObjectArchiveJob.archivedCount(), 'Two counted');
-		String stopped = BarnHelp.text('Core', 'Core_ArchiveViewer_LogRemoveStopped');
+		String stopped = BarnHelp.text('AdminData', 'Core_ArchiveViewer_LogRemoveStopped');
 		List<Id> jobIds = new List<Id>();
 		System.runAs(archivist()) {
 			List<String> rowIds = new List<String>();
@@ -304,7 +304,7 @@ private class ArchiveViewerTest {
 		Import_Batch__c swept = reread(jobIds[1]);
 		System.Assert.areEqual(ImportBatchService.STATUS_FAILED, swept.Status__c, 'Marked failed');
 		System.Assert.isTrue(
-			swept.Run_Log__c.contains(BarnHelp.text('Core', 'Core_ArchiveRules_LogSwept')),
+			swept.Run_Log__c.contains(BarnHelp.text('AdminData', 'Core_ArchiveRules_LogSwept')),
 			'Saying why: ' + swept.Run_Log__c
 		);
 		System.Assert.isFalse(swept.Operation_JSON__c.contains('"pending"'), 'Nothing left pending');
@@ -327,7 +327,7 @@ private class ArchiveViewerTest {
 				System.Assert.fail('A row in a restore still going is refused');
 			} catch (ArchiveRules.ArchiveRuleException expected) {
 				System.Assert.areEqual(
-					BarnHelp.text('Core', 'Core_ArchiveViewer_ErrorRestoring'),
+					BarnHelp.text('AdminData', 'Core_ArchiveViewer_ErrorRestoring'),
 					expected.getMessage(),
 					'In plain words'
 				);
@@ -452,7 +452,7 @@ private class ArchiveViewerTest {
 				Committed_By__c = UserInfo.getUserId()
 			);
 			insert as system job;
-			new BigObjectArchiveJob.Finisher(job.Id, BarnHelp.text('Core', 'Core_ArchiveViewer_LogRemoveStopped'))
+			new BigObjectArchiveJob.Finisher(job.Id, BarnHelp.text('AdminData', 'Core_ArchiveViewer_LogRemoveStopped'))
 				.execute(null);
 			System.Assert.areEqual(
 				ImportBatchService.STATUS_COMMITTING,
@@ -462,17 +462,17 @@ private class ArchiveViewerTest {
 			Set<Id> found = ArchiveRestoreJob.existingOf(new Set<Id>{ UserInfo.getUserId(), job.Id });
 			System.Assert.isTrue(found.contains(UserInfo.getUserId()), 'An active user exists');
 			// A restore's Write link finishes with the restore's own line.
-			new BigObjectArchiveJob.Finisher(job.Id, BarnHelp.text('Core', 'Core_ArchiveViewer_LogStopped'))
+			new BigObjectArchiveJob.Finisher(job.Id, BarnHelp.text('AdminData', 'Core_ArchiveViewer_LogStopped'))
 				.stopped('Because');
 		}
 		Import_Batch__c failed = reread(job.Id);
 		System.Assert.areEqual(ImportBatchService.STATUS_FAILED, failed.Status__c, 'Failed');
 		System.Assert.isTrue(
-			failed.Run_Log__c.endsWith(BarnHelp.text('Core', 'Core_ArchiveViewer_LogStopped') + ' Because'),
+			failed.Run_Log__c.endsWith(BarnHelp.text('AdminData', 'Core_ArchiveViewer_LogStopped') + ' Because'),
 			'A restore names the restore, with the reason: ' + failed.Run_Log__c
 		);
 		System.Assert.isFalse(
-			failed.Run_Log__c.contains(BarnHelp.text('Core', 'Core_ArchiveRules_LogStopped')),
+			failed.Run_Log__c.contains(BarnHelp.text('AdminData', 'Core_ArchiveRules_LogStopped')),
 			'Never "run the rule again"'
 		);
 	}

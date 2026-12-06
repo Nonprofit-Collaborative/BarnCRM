@@ -9,7 +9,7 @@
 public with sharing class FieldUtilizationController {
 	private static final UserErrors.Screen ERRORS = new UserErrors.Screen(
 		null,
-		'Core',
+		'AdminData',
 		'Core_FieldUtilization_UnexpectedError'
 	);
 
@@ -268,7 +268,7 @@ public with sharing class FieldUtilizationController {
 			if (sent.size() > MAX_SAVE_ROWS) {
 				throw new FieldUtilizationException(
 					String.format(
-						BarnHelp.text('Core', 'Core_FieldUtilization_TooManyRows'),
+						BarnHelp.text('AdminData', 'Core_FieldUtilization_TooManyRows'),
 						new List<Object>{ sent.size(), MAX_SAVE_ROWS }
 					)
 				);
@@ -360,7 +360,7 @@ public with sharing class FieldUtilizationController {
 			requirePermission();
 			Schema.DescribeSObjectResult described = requireObject(objectName);
 			if (!canDeleteSnapshots()) {
-				throw new FieldUtilizationException(BarnHelp.text('Core', 'Core_FieldUtilization_DeleteNoAccess'));
+				throw new FieldUtilizationException(BarnHelp.text('AdminData', 'Core_FieldUtilization_DeleteNoAccess'));
 			}
 			if (takenAt == null) {
 				return 0;
@@ -369,7 +369,7 @@ public with sharing class FieldUtilizationController {
 			try {
 				Database.delete(rows, AccessLevel.USER_MODE);
 			} catch (DmlException notAllowed) {
-				throw new FieldUtilizationException(BarnHelp.text('Core', 'Core_FieldUtilization_DeleteFailed'));
+				throw new FieldUtilizationException(BarnHelp.text('AdminData', 'Core_FieldUtilization_DeleteFailed'));
 			}
 			return rows.size();
 		} catch (Exception caught) {
@@ -701,7 +701,7 @@ public with sharing class FieldUtilizationController {
 		if (described == null) {
 			throw new FieldUtilizationException(
 				String.format(
-					BarnHelp.text('Core', 'Core_FieldUtilization_UnknownObject'),
+					BarnHelp.text('AdminData', 'Core_FieldUtilization_UnknownObject'),
 					new List<Object>{ String.isBlank(objectName) ? '' : objectName }
 				)
 			);
@@ -713,7 +713,7 @@ public with sharing class FieldUtilizationController {
 		if (total > FieldUtilizationService.largeObjectLimit()) {
 			throw new FieldUtilizationException(
 				String.format(
-					BarnHelp.text('Core', 'Core_FieldUtilization_TooLarge'),
+					BarnHelp.text('AdminData', 'Core_FieldUtilization_TooLarge'),
 					new List<Object>{ FieldUtilizationService.largeObjectLimit().format() }
 				)
 			);
@@ -722,13 +722,13 @@ public with sharing class FieldUtilizationController {
 
 	private static void requirePermission() {
 		if (!FeatureManagement.checkPermission(PERMISSION)) {
-			throw new FieldUtilizationException(BarnHelp.text('Core', 'Core_FieldUtilization_PermissionRequired'));
+			throw new FieldUtilizationException(BarnHelp.text('AdminData', 'Core_FieldUtilization_PermissionRequired'));
 		}
 	}
 
 	/** The page's catch-all message, from the Core help catalog. */
 	@TestVisible
 	private static String unexpectedError() {
-		return BarnHelp.text('Core', 'Core_FieldUtilization_UnexpectedError');
+		return BarnHelp.text('AdminData', 'Core_FieldUtilization_UnexpectedError');
 	}
 }

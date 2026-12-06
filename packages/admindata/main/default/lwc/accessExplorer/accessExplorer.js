@@ -88,8 +88,8 @@ const API_NAME = text('name', COL_API_NAME, { technical: true });
 
 /** How a BarnCRM role or extra permission is named, as on the Access page. */
 const barnNames = () => ({
-  role: helpText('Core', 'Core_AccessExplorer_RoleName'),
-  extraPermission: helpText('Core', 'Core_AccessExplorer_ExtraPermissionName')
+  role: helpText('AdminData', 'Core_AccessExplorer_RoleName'),
+  extraPermission: helpText('AdminData', 'Core_AccessExplorer_ExtraPermissionName')
 });
 /** A row as the table and CSV show it (c/accessExplorerRows, framework free). */
 const withFlags = (row) =>
@@ -104,11 +104,11 @@ const withFlags = (row) =>
  * BarnCRM Settings, and Org Optimizer shows the section only to people who hold it.
  */
 export default class AccessExplorer extends LightningElement {
-  helpReady = isHelpLoaded('Core');
+  helpReady = isHelpLoaded('AdminData');
 
   connectedCallback() {
     if (!this.helpReady) {
-      loadHelp('Core').then(() => {
+      loadHelp('AdminData').then(() => {
         this.helpReady = true;
       });
     }
@@ -117,16 +117,16 @@ export default class AccessExplorer extends LightningElement {
   labels = {
     title: TITLE,
     get intro() {
-      return helpText('Core', 'Core_AccessExplorer_Intro');
+      return helpText('AdminData', 'Core_AccessExplorer_Intro');
     },
     show: SHOW,
     lookUp: LOOK_UP,
     searchPlaceholder: SEARCH_PLACEHOLDER,
     get noMatches() {
-      return helpText('Core', 'Core_AccessExplorer_NoMatches');
+      return helpText('AdminData', 'Core_AccessExplorer_NoMatches');
     },
     get chooseSubject() {
-      return helpText('Core', 'Core_AccessExplorer_ChooseSubject');
+      return helpText('AdminData', 'Core_AccessExplorer_ChooseSubject');
     },
     inactive: INACTIVE,
     sourcesHeading: SOURCES_HEADING,
@@ -136,26 +136,26 @@ export default class AccessExplorer extends LightningElement {
     kindOfRecord: KIND_OF_RECORD,
     field: FIELD,
     get chooseObject() {
-      return helpText('Core', 'Core_AccessExplorer_ChooseObject');
+      return helpText('AdminData', 'Core_AccessExplorer_ChooseObject');
     },
     grantsHeading: GRANTS_HEADING,
     peopleHeading: PEOPLE_HEADING,
     get mayMissPeople() {
-      return helpText('Core', 'Core_AccessExplorer_MayMissPeople');
+      return helpText('AdminData', 'Core_AccessExplorer_MayMissPeople');
     },
     showMore: SHOW_MORE,
     get alwaysField() {
-      return helpText('Core', 'Core_AccessExplorer_AlwaysField');
+      return helpText('AdminData', 'Core_AccessExplorer_AlwaysField');
     },
     get tabCheckScheduled() {
-      return helpText('Core', 'Core_AccessExplorer_TabCheckScheduled');
+      return helpText('AdminData', 'Core_AccessExplorer_TabCheckScheduled');
     },
     get tabCheckNotScheduled() {
-      return helpText('Core', 'Core_AccessExplorer_TabCheckNotScheduled');
+      return helpText('AdminData', 'Core_AccessExplorer_TabCheckNotScheduled');
     },
     download: DOWNLOAD,
     get nothingToShow() {
-      return helpText('Core', 'Core_AccessExplorer_NothingToShow');
+      return helpText('AdminData', 'Core_AccessExplorer_NothingToShow');
     },
     loading: LOADING,
     showTechnicalNames: SHOW_TECHNICAL_NAMES
@@ -270,12 +270,12 @@ export default class AccessExplorer extends LightningElement {
       if (source.modifyAllData) {
         notes.push({
           key: source.id,
-          text: format(helpText('Core', 'Core_AccessExplorer_ModifyAllDataNote'), source.label)
+          text: format(helpText('AdminData', 'Core_AccessExplorer_ModifyAllDataNote'), source.label)
         });
       } else if (source.viewAllData) {
         notes.push({
           key: source.id,
-          text: format(helpText('Core', 'Core_AccessExplorer_ViewAllDataNote'), source.label)
+          text: format(helpText('AdminData', 'Core_AccessExplorer_ViewAllDataNote'), source.label)
         });
       }
     }
@@ -294,7 +294,7 @@ export default class AccessExplorer extends LightningElement {
 
   get truncatedMessage() {
     return this.objectAccess && this.objectAccess.truncated
-      ? format(helpText('Core', 'Core_AccessExplorer_Truncated'), MAX_GRANTS)
+      ? format(helpText('AdminData', 'Core_AccessExplorer_Truncated'), MAX_GRANTS)
       : undefined;
   }
 
@@ -526,7 +526,7 @@ export default class AccessExplorer extends LightningElement {
     }));
     downloadCsv(FILE_BASE, columns, table.rows);
     this.noticeMessage = format(
-      helpText('Core', 'Core_AccessExplorer_Downloaded'),
+      helpText('AdminData', 'Core_AccessExplorer_Downloaded'),
       String(table.rows.length)
     );
   }

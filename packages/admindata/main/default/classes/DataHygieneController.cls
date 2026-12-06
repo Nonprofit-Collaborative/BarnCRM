@@ -7,7 +7,7 @@
  * FindController.saveFor, so it is compiled, checked and stored exactly as Find stores one.
  */
 public with sharing class DataHygieneController {
-	private static final UserErrors.Screen ERRORS = new UserErrors.Screen(null, 'Core', 'Core_DataHygiene_CheckFailed');
+	private static final UserErrors.Screen ERRORS = new UserErrors.Screen(null, 'AdminData', 'Core_DataHygiene_CheckFailed');
 
 	private static final String FIND_TAB = 'Find';
 	private static final String SAVED_QUERY_STATE = 'savedQueryId';
@@ -82,7 +82,7 @@ public with sharing class DataHygieneController {
 	private static void requirePermission() {
 		if (!FeatureManagement.checkPermission(FindController.PERMISSION)) {
 			throw new DataHygieneService.DataHygieneException(
-				BarnHelp.text('Core', 'Core_DataHygiene_ErrorNoPermission')
+				BarnHelp.text('AdminData', 'Core_DataHygiene_ErrorNoPermission')
 			);
 		}
 	}

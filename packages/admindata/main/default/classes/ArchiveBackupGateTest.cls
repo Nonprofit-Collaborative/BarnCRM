@@ -123,7 +123,7 @@ private class ArchiveBackupGateTest {
 			backup.Run_Log__c + ' Error Log: ' + String.join(logged, ' | ')
 		);
 		System.Assert.isTrue(
-			backup.Run_Log__c.contains(BarnHelp.text('Core', 'Core_ArchiveBackup_LogArchiveStarted')),
+			backup.Run_Log__c.contains(BarnHelp.text('AdminData', 'Core_ArchiveBackup_LogArchiveStarted')),
 			backup.Run_Log__c
 		);
 		System.Assert.isTrue(backup.Operation_JSON__c.contains('"documents"'), 'The backup files are kept');
@@ -131,7 +131,7 @@ private class ArchiveBackupGateTest {
 		System.Assert.areEqual(ImportBatchService.STATUS_COMPLETE, archive.Status__c, archive.Run_Log__c);
 		System.Assert.isTrue(
 			archive.Run_Log__c.contains(
-				BarnHelp.text('Core', 'Core_ArchiveBackup_LogBackedUp', new List<Object>{ (2).format() })
+				BarnHelp.text('AdminData', 'Core_ArchiveBackup_LogBackedUp', new List<Object>{ (2).format() })
 			),
 			'Says what was backed up: ' + archive.Run_Log__c
 		);
@@ -170,7 +170,7 @@ private class ArchiveBackupGateTest {
 			System.Assert.areEqual(1, panel.runs.size(), 'The skipped run is listed');
 			System.Assert.areEqual(ImportBatchService.STATUS_FAILED, panel.runs[0].status, 'As Failed');
 			System.Assert.isTrue(
-				panel.runs[0].log.contains(BarnHelp.text('Core', 'Core_ArchiveBackup_NotSaved')),
+				panel.runs[0].log.contains(BarnHelp.text('AdminData', 'Core_ArchiveBackup_NotSaved')),
 				panel.runs[0].log
 			);
 		}

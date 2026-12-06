@@ -80,30 +80,30 @@ function readmeText() {
     title: README_TITLE,
     intro: README_INTRO,
     filesHeading: README_FILES,
-    fileSchema: helpText('Core', 'Core_AiExport_ReadmeFileSchema'),
-    fileDictionary: helpText('Core', 'Core_AiExport_ReadmeFileDictionary'),
-    fileData: helpText('Core', 'Core_AiExport_ReadmeFileData'),
+    fileSchema: helpText('AdminData', 'Core_AiExport_ReadmeFileSchema'),
+    fileDictionary: helpText('AdminData', 'Core_AiExport_ReadmeFileDictionary'),
+    fileData: helpText('AdminData', 'Core_AiExport_ReadmeFileData'),
     objectsHeading: README_OBJECTS,
-    objectLine: helpText('Core', 'Core_AiExport_ReadmeObjectLine'),
-    objectWithRecords: helpText('Core', 'Core_AiExport_ReadmeObjectRecords'),
-    objectStopped: helpText('Core', 'Core_AiExport_ReadmeObjectStopped'),
+    objectLine: helpText('AdminData', 'Core_AiExport_ReadmeObjectLine'),
+    objectWithRecords: helpText('AdminData', 'Core_AiExport_ReadmeObjectRecords'),
+    objectStopped: helpText('AdminData', 'Core_AiExport_ReadmeObjectStopped'),
     relationshipsHeading: README_RELATIONSHIPS,
-    relationshipLine: helpText('Core', 'Core_AiExport_ReadmeRelationshipLine'),
+    relationshipLine: helpText('AdminData', 'Core_AiExport_ReadmeRelationshipLine'),
     privacyHeading: README_PRIVACY,
-    privacyNone: helpText('Core', 'Core_AiExport_ReadmePrivacyNone'),
-    privacyLeftOut: helpText('Core', 'Core_AiExport_ReadmePrivacyLeftOut'),
-    privacyMasked: helpText('Core', 'Core_AiExport_ReadmePrivacyMasked'),
-    privacyKept: helpText('Core', 'Core_AiExport_ReadmePrivacyKept'),
-    privacyAdvice: helpText('Core', 'Core_AiExport_ReadmePrivacyAdvice'),
+    privacyNone: helpText('AdminData', 'Core_AiExport_ReadmePrivacyNone'),
+    privacyLeftOut: helpText('AdminData', 'Core_AiExport_ReadmePrivacyLeftOut'),
+    privacyMasked: helpText('AdminData', 'Core_AiExport_ReadmePrivacyMasked'),
+    privacyKept: helpText('AdminData', 'Core_AiExport_ReadmePrivacyKept'),
+    privacyAdvice: helpText('AdminData', 'Core_AiExport_ReadmePrivacyAdvice'),
     qualityHeading: README_QUALITY,
-    qualityLowFill: helpText('Core', 'Core_AiExport_ReadmeQualityLowFill'),
+    qualityLowFill: helpText('AdminData', 'Core_AiExport_ReadmeQualityLowFill'),
     qualityCheck: README_QUALITY_CHECK,
-    qualityNone: helpText('Core', 'Core_AiExport_ReadmeQualityNone'),
+    qualityNone: helpText('AdminData', 'Core_AiExport_ReadmeQualityNone'),
     useHeading: README_USE,
-    useStep1: helpText('Core', 'Core_AiExport_ReadmeUseStep1'),
-    useStep2: helpText('Core', 'Core_AiExport_ReadmeUseStep2'),
-    useStep3: helpText('Core', 'Core_AiExport_ReadmeUseStep3'),
-    useStep4: helpText('Core', 'Core_AiExport_ReadmeUseStep4')
+    useStep1: helpText('AdminData', 'Core_AiExport_ReadmeUseStep1'),
+    useStep2: helpText('AdminData', 'Core_AiExport_ReadmeUseStep2'),
+    useStep3: helpText('AdminData', 'Core_AiExport_ReadmeUseStep3'),
+    useStep4: helpText('AdminData', 'Core_AiExport_ReadmeUseStep4')
   };
 }
 
@@ -115,11 +115,11 @@ function readmeText() {
  * server check, and calls no outside service: the pack is built here and downloaded.
  */
 export default class AiReadinessExport extends LightningElement {
-  helpReady = isHelpLoaded('Core');
+  helpReady = isHelpLoaded('AdminData');
 
   connectedCallback() {
     if (!this.helpReady) {
-      loadHelp('Core').then(() => {
+      loadHelp('AdminData').then(() => {
         this.helpReady = true;
       });
     }
@@ -128,36 +128,36 @@ export default class AiReadinessExport extends LightningElement {
   labels = {
     title: TITLE,
     get intro() {
-      return helpText('Core', 'Core_AiExport_Intro');
+      return helpText('AdminData', 'Core_AiExport_Intro');
     },
     chooseLabel: CHOOSE_LABEL,
     sourceLabel: SOURCE_LABEL,
     selectedLabel: SELECTED_LABEL,
     includeRecords: INCLUDE_RECORDS,
     get includeRecordsHelp() {
-      return helpText('Core', 'Core_AiExport_IncludeRecordsHelp');
+      return helpText('AdminData', 'Core_AiExport_IncludeRecordsHelp');
     },
     includeFillRates: INCLUDE_FILL_RATES,
     get includeFillRatesHelp() {
-      return helpText('Core', 'Core_DataDictionary_IncludeFillRatesHelp');
+      return helpText('AdminData', 'Core_DataDictionary_IncludeFillRatesHelp');
     },
     includeChecks: INCLUDE_CHECKS,
     get includeChecksHelp() {
-      return helpText('Core', 'Core_AiExport_IncludeChecksHelp');
+      return helpText('AdminData', 'Core_AiExport_IncludeChecksHelp');
     },
     get needsFind() {
-      return helpText('Core', 'Core_AiExport_NeedsFind');
+      return helpText('AdminData', 'Core_AiExport_NeedsFind');
     },
     review: REVIEW,
     get reviewFirst() {
-      return helpText('Core', 'Core_AiExport_ReviewFirst');
+      return helpText('AdminData', 'Core_AiExport_ReviewFirst');
     },
     sensitiveHeading: SENSITIVE_HEADING,
     get sensitiveIntro() {
-      return helpText('Core', 'Core_AiExport_SensitiveIntro');
+      return helpText('AdminData', 'Core_AiExport_SensitiveIntro');
     },
     get noSensitive() {
-      return helpText('Core', 'Core_AiExport_NoSensitive');
+      return helpText('AdminData', 'Core_AiExport_NoSensitive');
     },
     colObject: COL_OBJECT,
     colField: COL_FIELD,
@@ -272,7 +272,7 @@ export default class AiReadinessExport extends LightningElement {
       const described = [];
       for (const objectName of names) {
         this.progressText = format(
-          helpText('Core', 'Core_DataDictionary_Progress'),
+          helpText('AdminData', 'Core_DataDictionary_Progress'),
           String(described.length),
           String(names.length)
         );
@@ -310,7 +310,7 @@ export default class AiReadinessExport extends LightningElement {
       if (run !== this.run) {
         return;
       }
-      this.progressText = helpText('Core', 'Core_AiExport_Writing');
+      this.progressText = helpText('AdminData', 'Core_AiExport_Writing');
       const schema = buildSchema(objects, { handlingByKey, fillRates, records, checks });
       const dictionaryRows = objects.flatMap((object) =>
         object.fields.map((field) => {
@@ -330,7 +330,7 @@ export default class AiReadinessExport extends LightningElement {
       );
       const total = Object.values(records).reduce((sum, info) => sum + info.count, 0);
       this.noticeMessage = [
-        format(helpText('Core', 'Core_AiExport_Done'), String(objects.length), String(total)),
+        format(helpText('AdminData', 'Core_AiExport_Done'), String(objects.length), String(total)),
         ...notes
       ].join(' ');
     });
@@ -342,7 +342,7 @@ export default class AiReadinessExport extends LightningElement {
     const skipped = [];
     for (const object of objects) {
       this.progressText = format(
-        helpText('Core', 'Core_DataDictionary_FillProgress'),
+        helpText('AdminData', 'Core_DataDictionary_FillProgress'),
         object.objectLabel
       );
       try {
@@ -359,7 +359,7 @@ export default class AiReadinessExport extends LightningElement {
       }
     }
     if (skipped.length) {
-      notes.push(format(helpText('Core', 'Core_DataDictionary_NotCounted'), skipped.join(', ')));
+      notes.push(format(helpText('AdminData', 'Core_DataDictionary_NotCounted'), skipped.join(', ')));
     }
     return fillRates;
   }
@@ -368,7 +368,7 @@ export default class AiReadinessExport extends LightningElement {
     try {
       return await getChecks();
     } catch {
-      notes.push(helpText('Core', 'Core_AiExport_ChecksFailed'));
+      notes.push(helpText('AdminData', 'Core_AiExport_ChecksFailed'));
       return [];
     }
   }
@@ -425,11 +425,11 @@ export default class AiReadinessExport extends LightningElement {
     }
     if (stopped.length) {
       notes.push(
-        format(helpText('Core', 'Core_AiExport_Stopped'), String(limit), stopped.join(', '))
+        format(helpText('AdminData', 'Core_AiExport_Stopped'), String(limit), stopped.join(', '))
       );
     }
     if (failed.length) {
-      notes.push(format(helpText('Core', 'Core_AiExport_RecordsFailed'), failed.join(', ')));
+      notes.push(format(helpText('AdminData', 'Core_AiExport_RecordsFailed'), failed.join(', ')));
     }
     return records;
   }
@@ -461,7 +461,7 @@ export default class AiReadinessExport extends LightningElement {
         afterId = page.lastId;
         done = page.done;
         this.progressText = format(
-          helpText('Core', 'Core_AiExport_RecordsProgress'),
+          helpText('AdminData', 'Core_AiExport_RecordsProgress'),
           object.objectLabel,
           String(byId.size)
         );

@@ -16,7 +16,7 @@ Rules for any screen:
 Help and guidance prose (an intro, a description, an explanation, an empty-state explanation, a setup note, a tooltip longer than a short phrase) lives in the package's JSON help catalog, not in custom labels. Custom labels of an unmanaged or source install count toward the org's 5,000, and BarnCRM installs that way for a long time.
 
 - **Where:** `packages/<dir>/main/default/staticresources/BarnHelp_<Area>.json` (one catalog per product area, such as `BarnHelp_Core`, `BarnHelp_Giving` or `BarnHelp_Payments`; a package that holds several areas has one per area), shaped `{ "languages": ["en"], "texts": { "<key>": "<text>" } }`. An area's first help text adds its catalog and a `.resource-meta.xml` copied from Core's. Catalogs are English only.
-- **Keys:** named like labels, `<Package>_<Area>_<What>` (`Core_OrgOptimizer_Intro`). Keep the keys sorted.
+- **Keys:** named like labels, `<Package>_<Area>_<What>` (`Core_Settings_ConfirmTurnOnTitle`). Keep the keys sorted.
 - **Messages too:** every error, toast, confirmation, validation message, notice, log line and run result, and any sentence with `{0}` about the current state, goes into the catalog the same way. Read it in a getter or handler with `helpText`, or in Apex with `BarnHelp.text` (an exception thrown from a trigger reads it like any other).
 - **What stays a label:** titles, buttons, tabs, column headers, field labels, short status words, text written into emails, notifications and files, and anything named from FlexiPage, Flow or custom metadata (a Flow's error message, for one).
 - **In a component:**

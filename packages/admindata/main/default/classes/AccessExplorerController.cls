@@ -15,7 +15,7 @@
 public with sharing class AccessExplorerController {
 	private static final UserErrors.Screen ERRORS = new UserErrors.Screen(
 		null,
-		'Core',
+		'AdminData',
 		'Core_AccessExplorer_UnexpectedError'
 	);
 
@@ -1091,7 +1091,7 @@ public with sharing class AccessExplorerController {
 		try {
 			return Id.valueOf(value);
 		} catch (Exception invalid) {
-			throw new AccessExplorerException(BarnHelp.text('Core', 'Core_AccessExplorer_UnknownSubject'));
+			throw new AccessExplorerException(BarnHelp.text('AdminData', 'Core_AccessExplorer_UnknownSubject'));
 		}
 	}
 
@@ -1104,7 +1104,7 @@ public with sharing class AccessExplorerController {
 			LIMIT 1
 		];
 		if (found.isEmpty()) {
-			throw new AccessExplorerException(BarnHelp.text('Core', 'Core_AccessExplorer_UnknownSubject'));
+			throw new AccessExplorerException(BarnHelp.text('AdminData', 'Core_AccessExplorer_UnknownSubject'));
 		}
 		return found[0];
 	}
@@ -1114,7 +1114,7 @@ public with sharing class AccessExplorerController {
 			? querySets('Id = :setId', new Map<String, Object>{ 'setId' => permissionSetId })
 			: new List<PermissionSet>();
 		if (found.isEmpty()) {
-			throw new AccessExplorerException(BarnHelp.text('Core', 'Core_AccessExplorer_UnknownSubject'));
+			throw new AccessExplorerException(BarnHelp.text('AdminData', 'Core_AccessExplorer_UnknownSubject'));
 		}
 		return found[0];
 	}
@@ -1127,7 +1127,7 @@ public with sharing class AccessExplorerController {
 		if (described == null || !FindController.isOffered(described)) {
 			throw new AccessExplorerException(
 				String.format(
-					BarnHelp.text('Core', 'Core_AccessExplorer_UnknownObject'),
+					BarnHelp.text('AdminData', 'Core_AccessExplorer_UnknownObject'),
 					new List<Object>{ String.isBlank(objectName) ? '' : objectName }
 				)
 			);
@@ -1142,7 +1142,7 @@ public with sharing class AccessExplorerController {
 		Schema.SObjectField token = NamespaceUtil.field(described.fields.getMap(), fieldName);
 		if (token == null) {
 			throw new AccessExplorerException(
-				String.format(BarnHelp.text('Core', 'Core_AccessExplorer_UnknownField'), new List<Object>{ fieldName })
+				String.format(BarnHelp.text('AdminData', 'Core_AccessExplorer_UnknownField'), new List<Object>{ fieldName })
 			);
 		}
 		return token.getDescribe();
@@ -1150,7 +1150,7 @@ public with sharing class AccessExplorerController {
 
 	private static void requirePermission() {
 		if (!FeatureManagement.checkPermission(PERMISSION)) {
-			throw new AccessExplorerException(BarnHelp.text('Core', 'Core_AccessExplorer_PermissionRequired'));
+			throw new AccessExplorerException(BarnHelp.text('AdminData', 'Core_AccessExplorer_PermissionRequired'));
 		}
 	}
 }

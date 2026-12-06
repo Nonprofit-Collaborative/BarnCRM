@@ -30,33 +30,33 @@ function format(label, ...values) {
  * background run after a confirm, and undo a recent run. The server checks every permission.
  */
 export default class AutoMergePanel extends LightningElement {
-  helpReady = isHelpLoaded('Core');
+  helpReady = isHelpLoaded(['AdminData', 'Core']);
 
   labels = {
     get intro() {
-      return helpText('Core', 'Core_AutoMerge_Intro');
+      return helpText('AdminData', 'Core_AutoMerge_Intro');
     },
     preview: PREVIEW,
     refresh: REFRESH,
     loading: LOADING,
     get running() {
-      return helpText('Core', 'Core_AutoMerge_Running');
+      return helpText('AdminData', 'Core_AutoMerge_Running');
     },
     get none() {
-      return helpText('Core', 'Core_AutoMerge_None');
+      return helpText('AdminData', 'Core_AutoMerge_None');
     },
     keep: KEEP,
     mergeAway: MERGE_AWAY,
     get noChanges() {
-      return helpText('Core', 'Core_AutoMerge_NoChanges');
+      return helpText('AdminData', 'Core_AutoMerge_NoChanges');
     },
     recentRuns: RECENT_RUNS,
     get noRuns() {
-      return helpText('Core', 'Core_AutoMerge_NoRuns');
+      return helpText('AdminData', 'Core_AutoMerge_NoRuns');
     },
     undo: UNDO,
     get noAccess() {
-      return helpText('Core', 'Core_AutoMerge_NoAccess');
+      return helpText('AdminData', 'Core_AutoMerge_NoAccess');
     }
   };
 
@@ -68,7 +68,7 @@ export default class AutoMergePanel extends LightningElement {
 
   connectedCallback() {
     if (!this.helpReady) {
-      loadHelp('Core').then(() => {
+      loadHelp(['AdminData', 'Core']).then(() => {
         this.helpReady = true;
       });
     }
@@ -97,7 +97,7 @@ export default class AutoMergePanel extends LightningElement {
   }
 
   get ruleText() {
-    return this.view ? format(helpText('Core', 'Core_AutoMerge_Rule'), this.view.exactRule) : '';
+    return this.view ? format(helpText('AdminData', 'Core_AutoMerge_Rule'), this.view.exactRule) : '';
   }
 
   get running() {
@@ -146,7 +146,7 @@ export default class AutoMergePanel extends LightningElement {
   get moreText() {
     return this.previewed
       ? format(
-          helpText('Core', 'Core_AutoMerge_More'),
+          helpText('AdminData', 'Core_AutoMerge_More'),
           this.previewed.pairs.length,
           this.previewed.total
         )
@@ -163,7 +163,7 @@ export default class AutoMergePanel extends LightningElement {
       startedAt: run.startedAt,
       canUndo: run.canUndo,
       summary: format(
-        helpText('Core', 'Core_AutoMerge_RunSummary'),
+        helpText('AdminData', 'Core_AutoMerge_RunSummary'),
         run.merged,
         run.undone,
         run.notUndone
@@ -192,7 +192,7 @@ export default class AutoMergePanel extends LightningElement {
     const total = this.previewed ? this.previewed.total : 0;
     const confirmed = await BarnConfirmModal.open({
       label: CONFIRM_HEADING,
-      message: format(helpText('Core', 'Core_AutoMerge_ConfirmBody'), total),
+      message: format(helpText('AdminData', 'Core_AutoMerge_ConfirmBody'), total),
       confirmLabel: this.mergeLabel,
       cancelLabel: CANCEL,
       size: 'small'
@@ -203,7 +203,7 @@ export default class AutoMergePanel extends LightningElement {
     await this.call(async () => {
       this.view = await startRun();
       this.previewed = undefined;
-      this.message = helpText('Core', 'Core_AutoMerge_Started');
+      this.message = helpText('AdminData', 'Core_AutoMerge_Started');
     });
   }
 
@@ -211,7 +211,7 @@ export default class AutoMergePanel extends LightningElement {
     const runId = event.target.dataset.run;
     const confirmed = await BarnConfirmModal.open({
       label: UNDO_HEADING,
-      message: helpText('Core', 'Core_AutoMerge_UndoBody'),
+      message: helpText('AdminData', 'Core_AutoMerge_UndoBody'),
       confirmLabel: UNDO,
       cancelLabel: CANCEL,
       confirmVariant: 'destructive',
@@ -222,7 +222,7 @@ export default class AutoMergePanel extends LightningElement {
     }
     await this.call(async () => {
       this.view = await undoRun({ runId });
-      this.message = helpText('Core', 'Core_AutoMerge_UndoStarted');
+      this.message = helpText('AdminData', 'Core_AutoMerge_UndoStarted');
     });
   }
 }

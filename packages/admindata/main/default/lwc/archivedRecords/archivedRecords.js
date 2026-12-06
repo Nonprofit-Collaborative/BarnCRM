@@ -14,7 +14,7 @@ import { format, messageFrom } from 'c/findCsv';
  * panel says. Restored records get new Ids; the restore's log keeps old and new.
  */
 export default class ArchivedRecords extends LightningElement {
-  helpReady = isHelpLoaded('Core');
+  helpReady = isHelpLoaded('AdminData');
   viewer;
   loading = true;
   busy = false;
@@ -32,33 +32,33 @@ export default class ArchivedRecords extends LightningElement {
 
   get labels() {
     return {
-      title: helpText('Core', 'Core_ArchiveViewer_Title'),
-      intro: helpText('Core', 'Core_ArchiveViewer_Intro'),
-      everyField: helpText('Core', 'Core_ArchiveViewer_EveryField'),
-      object: helpText('Core', 'Core_ArchiveViewer_Object'),
-      fromDay: helpText('Core', 'Core_ArchiveViewer_From'),
-      toDay: helpText('Core', 'Core_ArchiveViewer_To'),
-      show: helpText('Core', 'Core_ArchiveViewer_Show'),
-      noObjects: helpText('Core', 'Core_ArchiveViewer_NoObjects'),
-      noRows: helpText('Core', 'Core_ArchiveViewer_NoRows'),
-      rowsHeading: helpText('Core', 'Core_ArchiveViewer_RowsHeading'),
-      next: helpText('Core', 'Core_ArchiveViewer_Next'),
-      previous: helpText('Core', 'Core_ArchiveViewer_Previous'),
-      restore: helpText('Core', 'Core_ArchiveViewer_Restore'),
-      restoreNote: helpText('Core', 'Core_ArchiveViewer_RestoreNote'),
-      fieldsHeading: helpText('Core', 'Core_ArchiveViewer_FieldsHeading'),
-      relatedHeading: helpText('Core', 'Core_ArchiveViewer_RelatedHeading'),
-      close: helpText('Core', 'Core_ArchiveViewer_Close'),
-      cancel: helpText('Core', 'Core_ArchiveRules_Cancel')
+      title: helpText('AdminData', 'Core_ArchiveViewer_Title'),
+      intro: helpText('AdminData', 'Core_ArchiveViewer_Intro'),
+      everyField: helpText('AdminData', 'Core_ArchiveViewer_EveryField'),
+      object: helpText('AdminData', 'Core_ArchiveViewer_Object'),
+      fromDay: helpText('AdminData', 'Core_ArchiveViewer_From'),
+      toDay: helpText('AdminData', 'Core_ArchiveViewer_To'),
+      show: helpText('AdminData', 'Core_ArchiveViewer_Show'),
+      noObjects: helpText('AdminData', 'Core_ArchiveViewer_NoObjects'),
+      noRows: helpText('AdminData', 'Core_ArchiveViewer_NoRows'),
+      rowsHeading: helpText('AdminData', 'Core_ArchiveViewer_RowsHeading'),
+      next: helpText('AdminData', 'Core_ArchiveViewer_Next'),
+      previous: helpText('AdminData', 'Core_ArchiveViewer_Previous'),
+      restore: helpText('AdminData', 'Core_ArchiveViewer_Restore'),
+      restoreNote: helpText('AdminData', 'Core_ArchiveViewer_RestoreNote'),
+      fieldsHeading: helpText('AdminData', 'Core_ArchiveViewer_FieldsHeading'),
+      relatedHeading: helpText('AdminData', 'Core_ArchiveViewer_RelatedHeading'),
+      close: helpText('AdminData', 'Core_ArchiveViewer_Close'),
+      cancel: helpText('AdminData', 'Core_ArchiveRules_Cancel')
     };
   }
 
   get columns() {
     return [
-      { label: helpText('Core', 'Core_ArchiveViewer_ColumnName'), fieldName: 'name' },
-      { label: helpText('Core', 'Core_ArchiveViewer_ColumnOriginalId'), fieldName: 'originalId' },
+      { label: helpText('AdminData', 'Core_ArchiveViewer_ColumnName'), fieldName: 'name' },
+      { label: helpText('AdminData', 'Core_ArchiveViewer_ColumnOriginalId'), fieldName: 'originalId' },
       {
-        label: helpText('Core', 'Core_ArchiveViewer_ColumnArchivedAt'),
+        label: helpText('AdminData', 'Core_ArchiveViewer_ColumnArchivedAt'),
         fieldName: 'archivedAt',
         type: 'date',
         typeAttributes: {
@@ -69,13 +69,13 @@ export default class ArchivedRecords extends LightningElement {
           minute: '2-digit'
         }
       },
-      { label: helpText('Core', 'Core_ArchiveViewer_ColumnRule'), fieldName: 'ruleName' },
-      { label: helpText('Core', 'Core_ArchiveViewer_ColumnArchivedBy'), fieldName: 'archivedBy' },
+      { label: helpText('AdminData', 'Core_ArchiveViewer_ColumnRule'), fieldName: 'ruleName' },
+      { label: helpText('AdminData', 'Core_ArchiveViewer_ColumnArchivedBy'), fieldName: 'archivedBy' },
       {
         type: 'button',
         initialWidth: 120,
         typeAttributes: {
-          label: helpText('Core', 'Core_ArchiveViewer_View'),
+          label: helpText('AdminData', 'Core_ArchiveViewer_View'),
           name: 'view',
           variant: 'base'
         }
@@ -85,7 +85,7 @@ export default class ArchivedRecords extends LightningElement {
 
   connectedCallback() {
     if (!this.helpReady) {
-      loadHelp('Core').then(() => {
+      loadHelp('AdminData').then(() => {
         this.helpReady = true;
       });
     }
@@ -121,7 +121,7 @@ export default class ArchivedRecords extends LightningElement {
     const count = (this.viewer && this.viewer.archivedCount) || 0;
     const cap = (this.viewer && this.viewer.cap) || 0;
     return format(
-      helpText('Core', 'Core_ArchiveRules_UsageText'),
+      helpText('AdminData', 'Core_ArchiveRules_UsageText'),
       count.toLocaleString(),
       cap.toLocaleString()
     );
@@ -167,7 +167,7 @@ export default class ArchivedRecords extends LightningElement {
 
   get restoreLabel() {
     return this.selectedIds.length
-      ? format(helpText('Core', 'Core_ArchiveViewer_RestoreCount'), this.selectedIds.length)
+      ? format(helpText('AdminData', 'Core_ArchiveViewer_RestoreCount'), this.selectedIds.length)
       : this.labels.restore;
   }
 
@@ -240,7 +240,7 @@ export default class ArchivedRecords extends LightningElement {
       this.detail = {
         ...found,
         heading: format(
-          helpText('Core', 'Core_ArchiveViewer_DetailHeading'),
+          helpText('AdminData', 'Core_ArchiveViewer_DetailHeading'),
           found.name || row.name
         ),
         fields: (found.fields || []).map((field) => ({
@@ -251,7 +251,7 @@ export default class ArchivedRecords extends LightningElement {
         children: (found.children || []).map((group) => ({
           ...group,
           text: format(
-            helpText('Core', 'Core_ArchiveViewer_RelatedCount'),
+            helpText('AdminData', 'Core_ArchiveViewer_RelatedCount'),
             group.label,
             group.count
           )
@@ -273,7 +273,7 @@ export default class ArchivedRecords extends LightningElement {
     const confirmed = await BarnConfirmModal.open({
       size: 'small',
       label: this.restoreLabel,
-      message: format(helpText('Core', 'Core_ArchiveViewer_RestoreConfirm'), count),
+      message: format(helpText('AdminData', 'Core_ArchiveViewer_RestoreConfirm'), count),
       confirmLabel: this.labels.restore,
       cancelLabel: this.labels.cancel
     });
@@ -285,7 +285,7 @@ export default class ArchivedRecords extends LightningElement {
     let started = false;
     try {
       await restoreArchivedRows({ objectName: this.objectName, rowIds: this.selectedIds });
-      this.noticeMessage = format(helpText('Core', 'Core_ArchiveViewer_RestoreStarted'), count);
+      this.noticeMessage = format(helpText('AdminData', 'Core_ArchiveViewer_RestoreStarted'), count);
       this.selectedIds = [];
       const table = this.template.querySelector('[data-id="rows"]');
       if (table) {

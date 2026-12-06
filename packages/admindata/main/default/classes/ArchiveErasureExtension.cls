@@ -29,9 +29,9 @@ public with sharing class ArchiveErasureExtension implements PersonErasureExtens
 		changes.add(
 			new PersonErasure.Change(
 				PersonErasure.DELETED,
-				BarnHelp.text('Core', 'Core_ArchiveViewer_ErasureLabel'),
+				BarnHelp.text('AdminData', 'Core_ArchiveViewer_ErasureLabel'),
 				0,
-				BarnHelp.text('Core', 'Core_ArchiveViewer_ErasureNote')
+				BarnHelp.text('AdminData', 'Core_ArchiveViewer_ErasureNote')
 			)
 		);
 		return changes;

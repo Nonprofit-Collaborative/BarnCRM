@@ -186,7 +186,7 @@ public with sharing class BackupSetService {
 		requireAllowed();
 		Saved_Query__c query = readOwnQuery(queryId);
 		if (!isBackupSet(query.Query_JSON__c)) {
-			throw new BackupSetException(BarnHelp.text('Core', 'Core_BackupSets_ErrorNotSet'));
+			throw new BackupSetException(BarnHelp.text('AdminData', 'Core_BackupSets_ErrorNotSet'));
 		}
 		String chosen = String.isBlank(frequency) ? ArchiveRules.OFF : frequency.trim().toLowerCase();
 		// One schedule check for archive rules and Backup Sets; a set stores the month day as `day`.
@@ -195,7 +195,7 @@ public with sharing class BackupSetService {
 			// An unknown frequency reads as off, so it is checked as no rule at all.
 			ArchiveRules.check(asked.frequency == chosen ? asked : null);
 		} catch (ArchiveRules.ArchiveRuleException invalid) {
-			throw new BackupSetException(BarnHelp.text('Core', 'Core_BackupSets_ErrorSchedule'));
+			throw new BackupSetException(BarnHelp.text('AdminData', 'Core_BackupSets_ErrorSchedule'));
 		}
 		Map<String, Object> document = (Map<String, Object>) JSON.deserializeUntyped(query.Query_JSON__c);
 		Map<String, Object> backup = backupOf(document);
@@ -239,7 +239,7 @@ public with sharing class BackupSetService {
 	 */
 	public static Import_Batch__c start(Saved_Query__c query, String scheduled) {
 		if (!isBackupSet(query.Query_JSON__c)) {
-			throw new BackupSetException(BarnHelp.text('Core', 'Core_BackupSets_ErrorNotSet'));
+			throw new BackupSetException(BarnHelp.text('AdminData', 'Core_BackupSets_ErrorNotSet'));
 		}
 		QueryCompiler.Compiled compiled = QueryCompiler.compile(query.Query_JSON__c);
 		Schema.SObjectType objectType = NamespaceUtil.objectType(compiled.objectName);
@@ -255,11 +255,11 @@ public with sharing class BackupSetService {
 		List<String> fields = BulkDeleteService.backupFieldNames(objectType);
 		Datetime now = Datetime.now();
 		String started = String.format(
-			BarnHelp.text('Core', 'Core_BackupSets_LogStarted'),
+			BarnHelp.text('AdminData', 'Core_BackupSets_LogStarted'),
 			new List<Object>{ UserInfo.getName(), now.format(), query.Name }
 		);
 		if (scheduled != null) {
-			started += ' ' + BarnHelp.text('Core', 'Core_BackupSets_LogScheduled', new List<Object>{ scheduled });
+			started += ' ' + BarnHelp.text('AdminData', 'Core_BackupSets_LogScheduled', new List<Object>{ scheduled });
 		}
 		Import_Batch__c job = new Import_Batch__c(
 			Operation__c = OPERATION_BACKUP,
@@ -320,16 +320,16 @@ public with sharing class BackupSetService {
 			Boolean beforeArchive = definition.get(ArchiveBackupGate.RUN_KEY) instanceof Map<String, Object>;
 			List<String> lines = new List<String>{ job.Run_Log__c };
 			if (failed) {
-				lines.add(BarnHelp.text('Core', 'Core_BackupSets_LogFailed'));
+				lines.add(BarnHelp.text('AdminData', 'Core_BackupSets_LogFailed'));
 			} else {
 				lines.add(
 					String.format(
-						BarnHelp.text('Core', 'Core_BackupSets_LogSaved'),
+						BarnHelp.text('AdminData', 'Core_BackupSets_LogSaved'),
 						new List<Object>{ rows.format(), parts.format(), firstTitle }
 					)
 				);
 				if (full && !beforeArchive) {
-					lines.add(BarnHelp.text('Core', 'Core_BackupSets_LogFull'));
+					lines.add(BarnHelp.text('AdminData', 'Core_BackupSets_LogFull'));
 				}
 			}
 			if (!failed && documentIds != null) {
@@ -418,7 +418,7 @@ public with sharing class BackupSetService {
 			String line = done
 				? BarnHelp.text('Core', 'Core_OffPlatform_LogSent', new List<Object>{ allSent.size() })
 				: BarnHelp.text(
-						'Core',
+						'AdminData',
 						'Core_OffPlatform_LogWaiting',
 						new List<Object>{ waiting.size(), failures.isEmpty() ? '' : failures[0] }
 				  );
@@ -431,7 +431,7 @@ public with sharing class BackupSetService {
 				BackupSetSchedule.removeFiles(documents);
 				changed.File_Id__c = null;
 				changed.File_Name__c = null;
-				line += '\n' + BarnHelp.text('Core', 'Core_OffPlatform_LogFilesRemoved');
+				line += '\n' + BarnHelp.text('AdminData', 'Core_OffPlatform_LogFilesRemoved');
 			}
 			changed.Run_Log__c = (job.Run_Log__c + '\n' + line).right(32768);
 			Database.update(changed, AccessLevel.SYSTEM_MODE);
@@ -567,7 +567,7 @@ public with sharing class BackupSetService {
 
 	private static void requireAllowed() {
 		if (!allowed()) {
-			throw new BackupSetException(BarnHelp.text('Core', 'Core_BackupSets_ErrorNoPermission'));
+			throw new BackupSetException(BarnHelp.text('AdminData', 'Core_BackupSets_ErrorNoPermission'));
 		}
 	}
 }

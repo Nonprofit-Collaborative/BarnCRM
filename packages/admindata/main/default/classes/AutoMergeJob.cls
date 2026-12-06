@@ -99,8 +99,8 @@ public with sharing class AutoMergeJob implements Database.Batchable<String>, Da
 		String summary =
 			String.format(
 				undoing
-					? BarnHelp.text('Core', 'Core_AutoMerge_UndoFinished')
-					: BarnHelp.text('Core', 'Core_AutoMerge_RunFinished'),
+					? BarnHelp.text('AdminData', 'Core_AutoMerge_UndoFinished')
+					: BarnHelp.text('AdminData', 'Core_AutoMerge_RunFinished'),
 				new List<Object>{ done, skipped, failed }
 			) + (stopped ? ' ' + BarnHelp.text('Core', 'Core_DataJobs_PartStopped') : '');
 		ErrorLogger.logMessage(

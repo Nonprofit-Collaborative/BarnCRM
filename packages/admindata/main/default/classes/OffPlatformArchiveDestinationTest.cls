@@ -59,7 +59,7 @@ private class OffPlatformArchiveDestinationTest {
 			System.Assert.areEqual(ArchiveRules.OFF_PLATFORM, destination.key(), 'Its key');
 			String reason = destination.unavailableReason();
 			System.Assert.areEqual(
-				BarnHelp.text('Core', 'Core_ArchiveRules_OffPlatformMissing'),
+				BarnHelp.text('AdminData', 'Core_ArchiveRules_OffPlatformMissing'),
 				reason,
 				'Says no destination is installed'
 			);

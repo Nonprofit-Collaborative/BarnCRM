@@ -17,19 +17,19 @@ const AREAS = [AUTO_MERGE_AREA, MERGE_RECORDS_AREA];
  * merging from the review list does; each embedded component keeps its own server check.
  */
 export default class AdvancedDuplicates extends LightningElement {
-  helpReady = isHelpLoaded('Core');
+  helpReady = isHelpLoaded('AdminData');
 
   labels = {
     get title() {
-      return helpText('Core', 'Core_AdvancedDuplicates_Title');
+      return helpText('AdminData', 'Core_AdvancedDuplicates_Title');
     },
     get intro() {
-      return helpText('Core', 'Core_AdvancedDuplicates_Intro');
+      return helpText('AdminData', 'Core_AdvancedDuplicates_Intro');
     },
     autoMerge: AUTO_MERGE,
     mergeRecords: MERGE_RECORDS,
     get noAccess() {
-      return helpText('Core', 'Core_AdvancedDuplicates_NoAccess');
+      return helpText('AdminData', 'Core_AdvancedDuplicates_NoAccess');
     }
   };
 
@@ -39,7 +39,7 @@ export default class AdvancedDuplicates extends LightningElement {
 
   connectedCallback() {
     if (!this.helpReady) {
-      loadHelp('Core').then(() => {
+      loadHelp('AdminData').then(() => {
         this.helpReady = true;
       });
     }

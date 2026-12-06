@@ -22,7 +22,7 @@ public without sharing class BackupSetSchedule implements Schedulable {
 	 * Run Now is safe: it starts today's due sets once more.
 	 */
 	public static NightlyStep step() {
-		return new NightlyStep(STEP_KEY, 'Core', 'Core_NightlyJobs_BackupSets', 2, 0, new BackupSetSchedule())
+		return new NightlyStep(STEP_KEY, 'AdminData', 'Core_NightlyJobs_BackupSets', 2, 0, new BackupSetSchedule())
 			.withSwitch(true)
 			.runnableNow();
 	}
@@ -39,7 +39,7 @@ public without sharing class BackupSetSchedule implements Schedulable {
 	public static Integer startDue(Date day) {
 		if (!BackupSetService.allowed()) {
 			ErrorLogger.logMessage(
-				BarnHelp.text('Core', 'Core_BackupSets_ErrorScheduleUser'),
+				BarnHelp.text('AdminData', 'Core_BackupSets_ErrorScheduleUser'),
 				CONTEXT,
 				ErrorLogger.SEVERITY_WARNING
 			);
@@ -110,7 +110,7 @@ public without sharing class BackupSetSchedule implements Schedulable {
 						File_Name__c = null,
 						Run_Log__c = (job.Run_Log__c +
 							'\n' +
-							BarnHelp.text('Core', 'Core_BackupSets_LogRemoved', new List<Object>{ kept }))
+							BarnHelp.text('AdminData', 'Core_BackupSets_LogRemoved', new List<Object>{ kept }))
 							.right(32768)
 					)
 				);

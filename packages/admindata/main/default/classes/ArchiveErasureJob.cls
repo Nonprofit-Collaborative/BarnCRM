@@ -47,7 +47,7 @@ public with sharing class ArchiveErasureJob implements Queueable {
 			// erased); its finisher settles the count and marks the erasure's job Failed.
 			BigObjectArchiveJob.Finisher finisher = new BigObjectArchiveJob.Finisher(
 				null,
-				BarnHelp.text('Core', 'Core_ArchiveErasure_Stopped')
+				BarnHelp.text('AdminData', 'Core_ArchiveErasure_Stopped')
 			);
 			finisher.pendingJobId = jobId;
 			System.attachFinalizer(finisher);
@@ -186,7 +186,7 @@ public with sharing class ArchiveErasureJob implements Queueable {
 				new Map<String, Object>{
 					'version' => 1,
 					'action' => 'erase',
-					'name' => BarnHelp.text('Core', 'Core_ArchiveErasure_RunName'),
+					'name' => BarnHelp.text('AdminData', 'Core_ArchiveErasure_RunName'),
 					ArchiveCountSettle.PENDING => pending
 				}
 			),
@@ -197,7 +197,7 @@ public with sharing class ArchiveErasureJob implements Queueable {
 			Rows_Rejected__c = 0,
 			Started_At__c = Datetime.now(),
 			Committed_By__c = UserInfo.getUserId(),
-			Run_Log__c = BarnHelp.text('Core', 'Core_ArchiveErasure_RunName')
+			Run_Log__c = BarnHelp.text('AdminData', 'Core_ArchiveErasure_RunName')
 		);
 		Database.insert(job, AccessLevel.SYSTEM_MODE);
 		jobId = job.Id;
@@ -212,7 +212,7 @@ public with sharing class ArchiveErasureJob implements Queueable {
 			return;
 		}
 		Import_Batch__c job = DataJobs.forFinish(jobId);
-		String done = BarnHelp.text('Core', 'Core_ArchiveErasure_LogDone', new List<Object>{ deleted.format() });
+		String done = BarnHelp.text('AdminData', 'Core_ArchiveErasure_LogDone', new List<Object>{ deleted.format() });
 		Database.update(
 			new Import_Batch__c(
 				Id = jobId,

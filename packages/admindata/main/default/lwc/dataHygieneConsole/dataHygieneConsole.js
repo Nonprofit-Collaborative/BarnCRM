@@ -23,15 +23,15 @@ import { helpText, isHelpLoaded, loadHelp } from 'c/barnHelpText';
  * checks that found records, for the Overview tile. Nothing here changes a record.
  */
 export default class DataHygieneConsole extends NavigationMixin(LightningElement) {
-  helpReady = isHelpLoaded('Core');
+  helpReady = isHelpLoaded('AdminData');
 
   labels = {
     pageTitle: PAGE_TITLE,
     get intro() {
-      return helpText('Core', 'Core_DataHygiene_Intro');
+      return helpText('AdminData', 'Core_DataHygiene_Intro');
     },
     get healthCheckNote() {
-      return helpText('Core', 'Core_DataHygiene_HealthCheckNote');
+      return helpText('AdminData', 'Core_DataHygiene_HealthCheckNote');
     },
     recount: RECOUNT,
     loading: LOADING,
@@ -45,7 +45,7 @@ export default class DataHygieneConsole extends NavigationMixin(LightningElement
 
   connectedCallback() {
     if (!this.helpReady) {
-      loadHelp('Core').then(() => {
+      loadHelp('AdminData').then(() => {
         this.helpReady = true;
       });
     }
@@ -77,7 +77,7 @@ export default class DataHygieneConsole extends NavigationMixin(LightningElement
       const needsAttention = this.checks.filter((check) => check.count > 0).length;
       this.dispatchEvent(new CustomEvent('summary', { detail: { needsAttention } }));
     } catch (error) {
-      this.errorMessage = bodyMessage(error, helpText('Core', 'Core_DataHygiene_CheckFailed'));
+      this.errorMessage = bodyMessage(error, helpText('AdminData', 'Core_DataHygiene_CheckFailed'));
     } finally {
       this.busy = false;
     }
@@ -96,7 +96,7 @@ export default class DataHygieneConsole extends NavigationMixin(LightningElement
       // admin-5: Find opens the saved query by page state, so the toast says it is open.
       Toast.show(
         {
-          label: helpText('Core', 'Core_DataHygiene_OpenedInFind', target.savedQueryName),
+          label: helpText('AdminData', 'Core_DataHygiene_OpenedInFind', target.savedQueryName),
           variant: 'info'
         },
         this
@@ -107,7 +107,7 @@ export default class DataHygieneConsole extends NavigationMixin(LightningElement
         state: { [target.stateKey]: target.savedQueryId }
       });
     } catch (error) {
-      this.errorMessage = bodyMessage(error, helpText('Core', 'Core_DataHygiene_CheckFailed'));
+      this.errorMessage = bodyMessage(error, helpText('AdminData', 'Core_DataHygiene_CheckFailed'));
     } finally {
       this.busy = false;
     }

@@ -57,15 +57,15 @@ function badge(label, variant) {
  * embedded component keeps its own server check. Duplicates are on the Duplicate Manager tab.
  */
 export default class OrgOptimizer extends NavigationMixin(LightningElement) {
-  helpReady = isHelpLoaded('Core');
+  helpReady = isHelpLoaded('AdminData');
 
   labels = {
     title: TITLE,
     get intro() {
-      return helpText('Core', 'Core_OrgOptimizer_Intro');
+      return helpText('AdminData', 'Core_OrgOptimizer_Intro');
     },
     get helpText() {
-      return helpText('Core', 'Core_OrgOptimizer_HelpText');
+      return helpText('AdminData', 'Core_OrgOptimizer_HelpText');
     },
     overview: OVERVIEW,
     quality: QUALITY,
@@ -91,7 +91,7 @@ export default class OrgOptimizer extends NavigationMixin(LightningElement) {
 
   connectedCallback() {
     if (!this.helpReady) {
-      loadHelp('Core').then(() => {
+      loadHelp('AdminData').then(() => {
         this.helpReady = true;
       });
     }
@@ -117,7 +117,7 @@ export default class OrgOptimizer extends NavigationMixin(LightningElement) {
         this.tile(
           'quality',
           QUALITY,
-          helpText('Core', 'Core_OrgOptimizer_QualityText'),
+          helpText('AdminData', 'Core_OrgOptimizer_QualityText'),
           'standard:data_integration_hub'
         )
       );
@@ -127,7 +127,7 @@ export default class OrgOptimizer extends NavigationMixin(LightningElement) {
       this.tile(
         'healthCheck',
         HEALTH_CHECK,
-        helpText('Core', 'Core_OrgOptimizer_HealthCheckText'),
+        helpText('AdminData', 'Core_OrgOptimizer_HealthCheckText'),
         'standard:approval'
       )
     ];
@@ -136,7 +136,7 @@ export default class OrgOptimizer extends NavigationMixin(LightningElement) {
         this.tile(
           'fieldUtilization',
           FIELD_UTILIZATION,
-          helpText('Core', 'Core_OrgOptimizer_FieldUtilizationText'),
+          helpText('AdminData', 'Core_OrgOptimizer_FieldUtilizationText'),
           'standard:metrics'
         )
       );
@@ -144,7 +144,7 @@ export default class OrgOptimizer extends NavigationMixin(LightningElement) {
         this.tile(
           'dataDictionary',
           DATA_DICTIONARY,
-          helpText('Core', 'Core_OrgOptimizer_DataDictionaryText'),
+          helpText('AdminData', 'Core_OrgOptimizer_DataDictionaryText'),
           'standard:article'
         )
       );
@@ -152,13 +152,13 @@ export default class OrgOptimizer extends NavigationMixin(LightningElement) {
         this.tile(
           'errors',
           ERRORS,
-          helpText('Core', 'Core_OrgOptimizer_ErrorsText'),
+          helpText('AdminData', 'Core_OrgOptimizer_ErrorsText'),
           'standard:incident'
         ),
         this.tile(
           'accessExplorer',
           ACCESS_EXPLORER,
-          helpText('Core', 'Core_OrgOptimizer_AccessExplorerText'),
+          helpText('AdminData', 'Core_OrgOptimizer_AccessExplorerText'),
           'standard:user_role'
         )
       );

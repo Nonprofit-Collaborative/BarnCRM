@@ -37,7 +37,7 @@ public with sharing class ArchiveBackupGate {
 			Import_Batch__c started = destination.start(run);
 			appendLog(
 				started.Id,
-				BarnHelp.text('Core', 'Core_ArchiveBackup_LogSkipped', new List<Object>{ turnedOnNote() })
+				BarnHelp.text('AdminData', 'Core_ArchiveBackup_LogSkipped', new List<Object>{ turnedOnNote() })
 			);
 			return started;
 		}
@@ -74,7 +74,7 @@ public with sharing class ArchiveBackupGate {
 			Started_At__c = now,
 			Committed_By__c = UserInfo.getUserId(),
 			Run_Log__c = BarnHelp.text(
-					'Core',
+					'AdminData',
 					'Core_ArchiveBackup_LogStarted',
 					new List<Object>{ UserInfo.getName(), now.format(), run.ruleName, run.confirmedCount.format() }
 				) + ArchiveRecordJson.notKeptLine(objectType.getDescribe(SObjectDescribeOptions.DEFERRED))
@@ -135,19 +135,19 @@ public with sharing class ArchiveBackupGate {
 		String reason;
 		try {
 			if (failed) {
-				reason = BarnHelp.text('Core', 'Core_ArchiveBackup_NotSaved');
+				reason = BarnHelp.text('AdminData', 'Core_ArchiveBackup_NotSaved');
 			} else if (rows == null || rows < 1) {
-				appendLog(jobId, BarnHelp.text('Core', 'Core_ArchiveBackup_NothingToArchive'));
+				appendLog(jobId, BarnHelp.text('AdminData', 'Core_ArchiveBackup_NothingToArchive'));
 				return;
 			} else if (!unchanged(run)) {
-				reason = BarnHelp.text('Core', 'Core_ArchiveBackup_RuleChanged');
+				reason = BarnHelp.text('AdminData', 'Core_ArchiveBackup_RuleChanged');
 			} else {
 				run.confirmedCount = Math.min(run.confirmedCount, rows);
 				Import_Batch__c started = ArchiveDestinations.forKey((String) pending.get('destination')).start(run);
-				appendLog(jobId, BarnHelp.text('Core', 'Core_ArchiveBackup_LogArchiveStarted'));
+				appendLog(jobId, BarnHelp.text('AdminData', 'Core_ArchiveBackup_LogArchiveStarted'));
 				appendLog(
 					started.Id,
-					BarnHelp.text('Core', 'Core_ArchiveBackup_LogBackedUp', new List<Object>{ rows.format() })
+					BarnHelp.text('AdminData', 'Core_ArchiveBackup_LogBackedUp', new List<Object>{ rows.format() })
 				);
 				return;
 			}
@@ -162,7 +162,7 @@ public with sharing class ArchiveBackupGate {
 	 * Recent Runs say why, and so does an Error in the Error Log. Never throws.
 	 */
 	private static void skip(Id backupJobId, ArchiveRun run, String reason) {
-		String line = BarnHelp.text('Core', 'Core_ArchiveBackup_Skipped', new List<Object>{ run.ruleName, reason });
+		String line = BarnHelp.text('AdminData', 'Core_ArchiveBackup_Skipped', new List<Object>{ run.ruleName, reason });
 		try {
 			appendLog(backupJobId, line);
 			ArchiveRuleService.recordSkipped(run, run.scheduled == true, line);
@@ -222,7 +222,7 @@ public with sharing class ArchiveBackupGate {
 	/** Refuses a rule whose backup is still running, as a run still going is refused. */
 	public static void requireIdle(Id savedQueryId) {
 		if (savedQueryId != null && waiting().contains(savedQueryId)) {
-			throw new ArchiveRules.ArchiveRuleException(BarnHelp.text('Core', 'Core_ArchiveRules_ErrorRunning'));
+			throw new ArchiveRules.ArchiveRuleException(BarnHelp.text('AdminData', 'Core_ArchiveRules_ErrorRunning'));
 		}
 	}
 

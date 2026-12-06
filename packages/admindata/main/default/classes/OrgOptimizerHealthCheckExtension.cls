@@ -73,9 +73,9 @@ public with sharing class OrgOptimizerHealthCheckExtension implements HealthChec
 				}
 			}
 			String detail = names.isEmpty()
-				? BarnHelp.text('Core', 'Core_OrgOptimizer_SetupFoundDetail', new List<Object>{ counted })
+				? BarnHelp.text('AdminData', 'Core_OrgOptimizer_SetupFoundDetail', new List<Object>{ counted })
 				: BarnHelp.text(
-						'Core',
+						'AdminData',
 						'Core_OrgOptimizer_SetupFoundExamples',
 						new List<Object>{ counted, String.join(names, ', ') }
 				  );
@@ -97,9 +97,9 @@ public with sharing class OrgOptimizerHealthCheckExtension implements HealthChec
 			found.add(
 				new HealthCheckService.Finding(
 					NOT_CHECKED_KEY,
-					BarnHelp.text('Core', 'Core_OrgOptimizer_SetupNotCheckedTitle'),
+					BarnHelp.text('AdminData', 'Core_OrgOptimizer_SetupNotCheckedTitle'),
 					BarnHelp.text(
-						'Core',
+						'AdminData',
 						'Core_OrgOptimizer_SetupNotCheckedDetail',
 						new List<Object>{ String.join(notChecked, '; ') }
 					),

@@ -51,7 +51,7 @@ import { shownColumns } from 'c/accessExplorerRows';
 
 const PERCENT = { maximumFractionDigits: 1 };
 /** The catch-all message, read when it is needed (the help catalog loads after the module). */
-const unexpectedError = () => helpText('Core', 'Core_FieldUtilization_UnexpectedError');
+const unexpectedError = () => helpText('AdminData', 'Core_FieldUtilization_UnexpectedError');
 
 const COLUMNS = [
   { label: COL_FIELD, fieldName: 'fieldLabel', sortable: true },
@@ -98,10 +98,10 @@ const isBlank = (value) => value === null || value === undefined;
 const HISTORY_LABELS = {
   title: HISTORY_TITLE,
   get intro() {
-    return helpText('Core', 'Core_FieldUtilization_HistoryIntro');
+    return helpText('AdminData', 'Core_FieldUtilization_HistoryIntro');
   },
   get empty() {
-    return helpText('Core', 'Core_FieldUtilization_HistoryEmpty');
+    return helpText('AdminData', 'Core_FieldUtilization_HistoryEmpty');
   },
   viewClose: VIEW_CLOSE
 };
@@ -130,11 +130,11 @@ const formatWhen = (value) => new Date(value).toLocaleString(undefined, WHEN);
  * BarnCRM Settings on every call.
  */
 export default class FieldUtilization extends LightningElement {
-  helpReady = isHelpLoaded('Core');
+  helpReady = isHelpLoaded('AdminData');
 
   connectedCallback() {
     if (!this.helpReady) {
-      loadHelp('Core').then(() => {
+      loadHelp('AdminData').then(() => {
         this.helpReady = true;
       });
     }
@@ -143,24 +143,24 @@ export default class FieldUtilization extends LightningElement {
   labels = {
     title: TITLE,
     get intro() {
-      return helpText('Core', 'Core_FieldUtilization_PageIntro');
+      return helpText('AdminData', 'Core_FieldUtilization_PageIntro');
     },
     chooseLabel: CHOOSE_LABEL,
     choosePlaceholder: CHOOSE_PLACEHOLDER,
     countAgain: COUNT_AGAIN,
     save: SAVE,
     get saveHelp() {
-      return helpText('Core', 'Core_FieldUtilization_SaveHelp');
+      return helpText('AdminData', 'Core_FieldUtilization_SaveHelp');
     },
     comparedWith: COMPARED_WITH,
     get neverSaved() {
-      return helpText('Core', 'Core_FieldUtilization_NeverSaved');
+      return helpText('AdminData', 'Core_FieldUtilization_NeverSaved');
     },
     get noRecords() {
-      return helpText('Core', 'Core_FieldUtilization_NoRecords');
+      return helpText('AdminData', 'Core_FieldUtilization_NoRecords');
     },
     get noFields() {
-      return helpText('Core', 'Core_FieldUtilization_NoFields');
+      return helpText('AdminData', 'Core_FieldUtilization_NoFields');
     },
     showTechnicalNames: SHOW_TECHNICAL_NAMES
   };
@@ -214,7 +214,7 @@ export default class FieldUtilization extends LightningElement {
   }
 
   get progressText() {
-    return helpText('Core', 'Core_FieldUtilization_Progress')
+    return helpText('AdminData', 'Core_FieldUtilization_Progress')
       .replace('{0}', this.fieldsDone)
       .replace('{1}', this.fieldTotal);
   }
@@ -227,7 +227,7 @@ export default class FieldUtilization extends LightningElement {
     if (!this.plan || !this.plan.tooLarge) {
       return undefined;
     }
-    return helpText('Core', 'Core_FieldUtilization_TooLarge').replace(
+    return helpText('AdminData', 'Core_FieldUtilization_TooLarge').replace(
       '{0}',
       Number(this.plan.largeObjectLimit).toLocaleString()
     );
@@ -247,7 +247,7 @@ export default class FieldUtilization extends LightningElement {
 
   get notCountedMessage() {
     return this.failed.length
-      ? helpText('Core', 'Core_FieldUtilization_NotCounted').replace('{0}', this.failed.join(', '))
+      ? helpText('AdminData', 'Core_FieldUtilization_NotCounted').replace('{0}', this.failed.join(', '))
       : undefined;
   }
 
@@ -269,7 +269,7 @@ export default class FieldUtilization extends LightningElement {
 
   get historyLimitMessage() {
     return this.hasHistory && this.history.snapshots.length >= this.history.maxSnapshots
-      ? helpText('Core', 'Core_FieldUtilization_HistoryLimit').replace(
+      ? helpText('AdminData', 'Core_FieldUtilization_HistoryLimit').replace(
           '{0}',
           this.history.maxSnapshots
         )
@@ -429,7 +429,7 @@ export default class FieldUtilization extends LightningElement {
         objectName: this.objectName,
         rowsJson: JSON.stringify(rows)
       });
-      this.noticeMessage = helpText('Core', 'Core_FieldUtilization_Saved').replace('{0}', saved);
+      this.noticeMessage = helpText('AdminData', 'Core_FieldUtilization_Saved').replace('{0}', saved);
       const plan = await getPlan({ objectName: this.objectName });
       if (run === this.run) {
         this.applyPlan(plan);
@@ -575,7 +575,7 @@ export default class FieldUtilization extends LightningElement {
     const confirmed = await BarnConfirmModal.open({
       size: 'small',
       label: DELETE_TITLE,
-      message: helpText('Core', 'Core_FieldUtilization_DeleteConfirm')
+      message: helpText('AdminData', 'Core_FieldUtilization_DeleteConfirm')
         .replace('{0}', formatWhen(row.takenAt))
         .replace('{1}', row.rowCount),
       confirmLabel: DELETE_BUTTON,
@@ -594,7 +594,7 @@ export default class FieldUtilization extends LightningElement {
     if (this.viewTakenAt === row.takenAt) {
       this.closeView();
     }
-    this.noticeMessage = helpText('Core', 'Core_FieldUtilization_Deleted');
+    this.noticeMessage = helpText('AdminData', 'Core_FieldUtilization_Deleted');
     // The latest saved count may be the one that went, so the comparison starts again from it.
     this.applyPlan(await getPlan({ objectName }));
     this.refreshRows();

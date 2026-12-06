@@ -120,15 +120,15 @@ public with sharing class ArchiveRules {
 	/** Refuses a rule whose destination, frequency or day is not one the rule may hold. */
 	public static void check(Rule rule) {
 		if (rule == null || !DESTINATIONS.contains(rule.destination) || !FREQUENCIES.contains(rule.frequency)) {
-			throw new ArchiveRuleException(BarnHelp.text('Core', 'Core_ArchiveRules_ErrorRule'));
+			throw new ArchiveRuleException(BarnHelp.text('AdminData', 'Core_ArchiveRules_ErrorRule'));
 		}
 		if (rule.frequency == WEEKLY && (rule.weekday == null || rule.weekday < 1 || rule.weekday > 7)) {
-			throw new ArchiveRuleException(BarnHelp.text('Core', 'Core_ArchiveRules_ErrorWeekday'));
+			throw new ArchiveRuleException(BarnHelp.text('AdminData', 'Core_ArchiveRules_ErrorWeekday'));
 		}
 		if (
 			rule.frequency == MONTHLY && (rule.monthDay == null || rule.monthDay < 1 || rule.monthDay > LAST_MONTH_DAY)
 		) {
-			throw new ArchiveRuleException(BarnHelp.text('Core', 'Core_ArchiveRules_ErrorMonthDay'));
+			throw new ArchiveRuleException(BarnHelp.text('AdminData', 'Core_ArchiveRules_ErrorMonthDay'));
 		}
 	}
 

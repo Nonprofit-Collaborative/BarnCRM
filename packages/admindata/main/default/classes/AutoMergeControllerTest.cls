@@ -128,7 +128,7 @@ private class AutoMergeControllerTest {
 				AutoMergeController.undoRun('run-undo');
 				Assert.fail('A run undone already is refused.');
 			} catch (AuraHandledException expected) {
-				Assert.areEqual(BarnHelp.text('Core', 'Core_AutoMerge_ErrorNoUndo'), expected.getMessage());
+				Assert.areEqual(BarnHelp.text('AdminData', 'Core_AutoMerge_ErrorNoUndo'), expected.getMessage());
 			}
 		}
 	}
@@ -145,7 +145,7 @@ private class AutoMergeControllerTest {
 				AutoMergeController.startRun();
 				Assert.fail('Nothing to merge is refused.');
 			} catch (AuraHandledException expected) {
-				Assert.areEqual(BarnHelp.text('Core', 'Core_AutoMerge_ErrorNothing'), expected.getMessage());
+				Assert.areEqual(BarnHelp.text('AdminData', 'Core_AutoMerge_ErrorNothing'), expected.getMessage());
 			}
 		}
 	}

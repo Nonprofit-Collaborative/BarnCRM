@@ -50,10 +50,10 @@ const FILE_BASE = 'Access_Explorer_Compare';
 const nameOf = (choice) =>
   barnName(choice.label, choice.barnKind, {
     get role() {
-      return helpText('Core', 'Core_AccessExplorer_RoleName');
+      return helpText('AdminData', 'Core_AccessExplorer_RoleName');
     },
     get extraPermission() {
-      return helpText('Core', 'Core_AccessExplorer_ExtraPermissionName');
+      return helpText('AdminData', 'Core_AccessExplorer_ExtraPermissionName');
     }
   });
 const SEARCH_DELAY = 300;
@@ -84,11 +84,11 @@ const blankSide = (key, label) => ({
  * administrators reach.
  */
 export default class AccessCompare extends LightningElement {
-  helpReady = isHelpLoaded('Core');
+  helpReady = isHelpLoaded('AdminData');
 
   connectedCallback() {
     if (!this.helpReady) {
-      loadHelp('Core').then(() => {
+      loadHelp('AdminData').then(() => {
         this.helpReady = true;
       });
     }
@@ -100,7 +100,7 @@ export default class AccessCompare extends LightningElement {
   labels = {
     compare: COMPARE,
     get choose() {
-      return helpText('Core', 'Core_AccessCompare_Choose');
+      return helpText('AdminData', 'Core_AccessCompare_Choose');
     },
     differencesOnly: DIFFERENCES_ONLY,
     kindsHeading: KINDS_HEADING,
@@ -109,7 +109,7 @@ export default class AccessCompare extends LightningElement {
     noDifferences: NO_DIFFERENCES,
     searchPlaceholder: SEARCH_PLACEHOLDER,
     get noMatches() {
-      return helpText('Core', 'Core_AccessExplorer_NoMatches');
+      return helpText('AdminData', 'Core_AccessExplorer_NoMatches');
     },
     download: DOWNLOAD,
     loading: LOADING
@@ -177,7 +177,7 @@ export default class AccessCompare extends LightningElement {
   get words() {
     return {
       flags: FLAG_WORDS,
-      onlyIn: helpText('Core', 'Core_AccessCompare_OnlyIn'),
+      onlyIn: helpText('AdminData', 'Core_AccessCompare_OnlyIn'),
       nameA: this.names[0],
       nameB: this.names[1],
       none: NONE
@@ -234,7 +234,7 @@ export default class AccessCompare extends LightningElement {
     const shown = (diff) => {
       const rows = visibleRows(diff, this.differencesOnly);
       const count = format(
-        helpText('Core', 'Core_AccessCompare_Counts'),
+        helpText('AdminData', 'Core_AccessCompare_Counts'),
         String(countDifferences(diff)),
         String(diff.length)
       );
@@ -354,7 +354,7 @@ export default class AccessCompare extends LightningElement {
     }));
     downloadCsv(FILE_BASE, columns, table.rows);
     this.noticeMessage = format(
-      helpText('Core', 'Core_AccessExplorer_Downloaded'),
+      helpText('AdminData', 'Core_AccessExplorer_Downloaded'),
       String(table.rows.length)
     );
   }

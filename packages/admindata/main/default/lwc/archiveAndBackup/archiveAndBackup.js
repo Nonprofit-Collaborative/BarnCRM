@@ -20,26 +20,26 @@ const AREAS = [BACKUP_AREA, ARCHIVE_AREA, ARCHIVED_AREA];
  * component keeps its own server check.
  */
 export default class ArchiveAndBackup extends LightningElement {
-  helpReady = isHelpLoaded('Core');
+  helpReady = isHelpLoaded('AdminData');
 
   labels = {
     get title() {
-      return helpText('Core', 'Core_ArchiveAndBackup_Title');
+      return helpText('AdminData', 'Core_ArchiveAndBackup_Title');
     },
     get intro() {
-      return helpText('Core', 'Core_ArchiveAndBackup_Intro');
+      return helpText('AdminData', 'Core_ArchiveAndBackup_Intro');
     },
     get backup() {
-      return helpText('Core', 'Core_DataManager_BackupTitle');
+      return helpText('AdminData', 'Core_DataManager_BackupTitle');
     },
     get archive() {
-      return helpText('Core', 'Core_ArchiveRules_Title');
+      return helpText('AdminData', 'Core_ArchiveRules_Title');
     },
     get archived() {
-      return helpText('Core', 'Core_ArchiveViewer_Title');
+      return helpText('AdminData', 'Core_ArchiveViewer_Title');
     },
     get noAccess() {
-      return helpText('Core', 'Core_ArchiveAndBackup_NoAccess');
+      return helpText('AdminData', 'Core_ArchiveAndBackup_NoAccess');
     }
   };
 
@@ -54,7 +54,7 @@ export default class ArchiveAndBackup extends LightningElement {
 
   connectedCallback() {
     if (!this.helpReady) {
-      loadHelp('Core').then(() => {
+      loadHelp('AdminData').then(() => {
         this.helpReady = true;
       });
     }

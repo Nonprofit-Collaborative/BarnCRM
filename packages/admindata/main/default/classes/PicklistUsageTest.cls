@@ -222,12 +222,12 @@ private class PicklistUsageTest {
 				}
 			}
 			Assert.areEqual(
-				BarnHelp.text('Core', 'Core_FieldUtilization_UnexpectedError'),
+				BarnHelp.text('AdminData', 'Core_FieldUtilization_UnexpectedError'),
 				foreign,
 				'A start Id of another kind of record is refused.'
 			);
 			Assert.areEqual(
-				BarnHelp.text('Core', 'Core_FieldUtilization_UnexpectedError'),
+				BarnHelp.text('AdminData', 'Core_FieldUtilization_UnexpectedError'),
 				garbage,
 				'Text that is not an Id is refused.'
 			);
@@ -316,7 +316,7 @@ private class PicklistUsageTest {
 				}
 			}
 			Assert.areEqual(
-				BarnHelp.text('Core', 'Core_FieldUtilization_PermissionRequired'),
+				BarnHelp.text('AdminData', 'Core_FieldUtilization_PermissionRequired'),
 				refusal,
 				'Manage BarnCRM Settings is required.'
 			);

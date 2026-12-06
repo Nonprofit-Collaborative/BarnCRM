@@ -183,7 +183,7 @@ public with sharing class ArchiveCountSettle {
 				try {
 					settle(job.Id);
 					if (stuck) {
-						BigObjectArchiveJob.fail(job.Id, BarnHelp.text('Core', 'Core_ArchiveRules_LogSwept'), null);
+						BigObjectArchiveJob.fail(job.Id, BarnHelp.text('AdminData', 'Core_ArchiveRules_LogSwept'), null);
 					}
 				} catch (Exception notSettled) {
 					ErrorLogger.log(notSettled, CONTEXT, job.Id);

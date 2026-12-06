@@ -56,12 +56,6 @@
         <shortDescription>Open the error log</shortDescription>
         <value>Open the Error Log</value>
     </labels>
-    <!-- Core_HouseholdNaming_SampleHouseholds, for translators: translate the names and titles
-         only. The bar, semicolon and comma are structure, not punctuation: one bar between
-         households, one semicolon between people, and six comma separated values per person
-         (title, first name, last name, preferred name, role, Y or N for deceased). A row with
-         fewer than six values is left out of the preview. The short description is capped at
-         80 characters, so the full rule lives here. -->
     <labels>
         <fullName>Core_HouseholdNaming_SampleHouseholds</fullName>
         <categories>Households</categories>
@@ -277,14 +271,6 @@
         <protected>false</protected>
         <shortDescription>Shared: button that moves an item up</shortDescription>
         <value>Move Up</value>
-    </labels>
-    <labels>
-        <fullName>Core_Shared_ShowTechnicalNames</fullName>
-        <categories>Core, Shared</categories>
-        <language>en_US</language>
-        <protected>false</protected>
-        <shortDescription>Shared: toggle that shows API name columns (Field Usage, Access Explorer)</shortDescription>
-        <value>Show technical names</value>
     </labels>
     <labels>
         <fullName>Core_Shared_Program</fullName>

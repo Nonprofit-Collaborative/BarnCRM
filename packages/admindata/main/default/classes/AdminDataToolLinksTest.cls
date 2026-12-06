@@ -36,7 +36,7 @@ private class AdminDataToolLinksTest {
 			Assert.isNotNull(backup, 'Backup Sets: ' + links.keySet());
 			Assert.areEqual(AdminDataToolLinks.ARCHIVE_TAB, backup.get('tabName'));
 			Assert.areEqual(AdminDataToolLinks.BACKUP, backup.get('panel'));
-			Assert.areEqual(BarnHelp.text('Core', 'Core_DataManager_BackupTitle'), backup.get('label'));
+			Assert.areEqual(BarnHelp.text('AdminData', 'Core_DataManager_BackupTitle'), backup.get('label'));
 			Assert.isFalse(links.containsKey(AdminDataToolLinks.ARCHIVE), 'Archive Rules needs Bulk Delete Records');
 			Assert.areEqual(ArchiveViewerService.allowed(), links.containsKey(AdminDataToolLinks.ARCHIVED));
 		}

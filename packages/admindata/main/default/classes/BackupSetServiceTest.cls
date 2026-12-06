@@ -104,7 +104,7 @@ private class BackupSetServiceTest {
 			];
 			Assert.areEqual(ImportBatchService.STATUS_FAILED, job.Status__c, job.Run_Log__c);
 			Assert.isNull(job.File_Id__c, 'Not kept as a backup');
-			Assert.isTrue(job.Run_Log__c.contains(BarnHelp.text('Core', 'Core_BackupSets_LogFailed')));
+			Assert.isTrue(job.Run_Log__c.contains(BarnHelp.text('AdminData', 'Core_BackupSets_LogFailed')));
 		}
 	}
 
@@ -137,7 +137,7 @@ private class BackupSetServiceTest {
 				BackupSetController.runNow(query.Id);
 				Assert.fail('Refused.');
 			} catch (AuraHandledException refused) {
-				Assert.areEqual(BarnHelp.text('Core', 'Core_BackupSets_ErrorNotSet'), refused.getMessage());
+				Assert.areEqual(BarnHelp.text('AdminData', 'Core_BackupSets_ErrorNotSet'), refused.getMessage());
 			}
 			Import_Batch__c job = new Import_Batch__c(
 				Operation__c = 'Backup',
@@ -154,7 +154,7 @@ private class BackupSetServiceTest {
 			];
 			Assert.areEqual(ImportBatchService.STATUS_FAILED, job.Status__c);
 			Assert.isNull(job.File_Id__c);
-			Assert.isTrue(job.Run_Log__c.contains(BarnHelp.text('Core', 'Core_BackupSets_LogFailed')));
+			Assert.isTrue(job.Run_Log__c.contains(BarnHelp.text('AdminData', 'Core_BackupSets_LogFailed')));
 		}
 	}
 
@@ -167,7 +167,7 @@ private class BackupSetServiceTest {
 				BackupSetController.getPage();
 				Assert.fail('Refused.');
 			} catch (AuraHandledException refused) {
-				Assert.areEqual(BarnHelp.text('Core', 'Core_BackupSets_ErrorNoPermission'), refused.getMessage());
+				Assert.areEqual(BarnHelp.text('AdminData', 'Core_BackupSets_ErrorNoPermission'), refused.getMessage());
 			}
 		}
 	}
@@ -220,13 +220,13 @@ private class BackupSetServiceTest {
 				BackupSetController.setBackup(null, true);
 				Assert.fail('Refused');
 			} catch (AuraHandledException refused) {
-				Assert.areEqual(BarnHelp.text('Core', 'Core_BackupSets_ErrorNoPermission'), refused.getMessage());
+				Assert.areEqual(BarnHelp.text('AdminData', 'Core_BackupSets_ErrorNoPermission'), refused.getMessage());
 			}
 			try {
 				BackupSetController.runNow(null);
 				Assert.fail('Refused');
 			} catch (AuraHandledException refused) {
-				Assert.areEqual(BarnHelp.text('Core', 'Core_BackupSets_ErrorNoPermission'), refused.getMessage());
+				Assert.areEqual(BarnHelp.text('AdminData', 'Core_BackupSets_ErrorNoPermission'), refused.getMessage());
 			}
 		}
 	}

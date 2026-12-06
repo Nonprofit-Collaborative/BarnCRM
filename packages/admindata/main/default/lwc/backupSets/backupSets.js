@@ -18,7 +18,7 @@ import { tabPageReference } from 'c/barnTabs';
  * (c/jobPoller). Restoring is an import: the panel links to Import and says which load to choose.
  */
 export default class BackupSets extends NavigationMixin(LightningElement) {
-  helpReady = isHelpLoaded('Core');
+  helpReady = isHelpLoaded('AdminData');
   page;
   loading = true;
   busy = false;
@@ -31,31 +31,31 @@ export default class BackupSets extends NavigationMixin(LightningElement) {
   draft = {};
 
   get title() {
-    return helpText('Core', 'Core_DataManager_BackupTitle');
+    return helpText('AdminData', 'Core_DataManager_BackupTitle');
   }
 
   get labels() {
     return {
-      intro: helpText('Core', 'Core_BackupSets_Intro'),
-      setsHeading: helpText('Core', 'Core_BackupSets_SetsHeading'),
-      none: helpText('Core', 'Core_BackupSets_None'),
-      addLabel: helpText('Core', 'Core_BackupSets_AddLabel'),
-      addNone: helpText('Core', 'Core_BackupSets_AddNone'),
-      add: helpText('Core', 'Core_BackupSets_Add'),
-      run: helpText('Core', 'Core_BackupSets_Run'),
-      remove: helpText('Core', 'Core_BackupSets_Remove'),
-      runsHeading: helpText('Core', 'Core_BackupSets_RunsHeading'),
-      runsNone: helpText('Core', 'Core_BackupSets_RunsNone'),
-      restore: helpText('Core', 'Core_BackupSets_Restore'),
-      openImport: helpText('Core', 'Core_BackupSets_OpenImport'),
-      editSchedule: helpText('Core', 'Core_BackupSets_EditSchedule'),
-      frequency: helpText('Core', 'Core_BackupSets_Frequency'),
-      weekday: helpText('Core', 'Core_BackupSets_Weekday'),
-      dayOfMonth: helpText('Core', 'Core_BackupSets_DayOfMonth'),
-      saveSchedule: helpText('Core', 'Core_BackupSets_SaveSchedule'),
-      cancel: helpText('Core', 'Core_BackupSets_Cancel'),
-      nightlyOff: helpText('Core', 'Core_BackupSets_NightlyOff'),
-      destination: helpText('Core', 'Core_BackupSets_Destination')
+      intro: helpText('AdminData', 'Core_BackupSets_Intro'),
+      setsHeading: helpText('AdminData', 'Core_BackupSets_SetsHeading'),
+      none: helpText('AdminData', 'Core_BackupSets_None'),
+      addLabel: helpText('AdminData', 'Core_BackupSets_AddLabel'),
+      addNone: helpText('AdminData', 'Core_BackupSets_AddNone'),
+      add: helpText('AdminData', 'Core_BackupSets_Add'),
+      run: helpText('AdminData', 'Core_BackupSets_Run'),
+      remove: helpText('AdminData', 'Core_BackupSets_Remove'),
+      runsHeading: helpText('AdminData', 'Core_BackupSets_RunsHeading'),
+      runsNone: helpText('AdminData', 'Core_BackupSets_RunsNone'),
+      restore: helpText('AdminData', 'Core_BackupSets_Restore'),
+      openImport: helpText('AdminData', 'Core_BackupSets_OpenImport'),
+      editSchedule: helpText('AdminData', 'Core_BackupSets_EditSchedule'),
+      frequency: helpText('AdminData', 'Core_BackupSets_Frequency'),
+      weekday: helpText('AdminData', 'Core_BackupSets_Weekday'),
+      dayOfMonth: helpText('AdminData', 'Core_BackupSets_DayOfMonth'),
+      saveSchedule: helpText('AdminData', 'Core_BackupSets_SaveSchedule'),
+      cancel: helpText('AdminData', 'Core_BackupSets_Cancel'),
+      nightlyOff: helpText('AdminData', 'Core_BackupSets_NightlyOff'),
+      destination: helpText('AdminData', 'Core_BackupSets_Destination')
     };
   }
 
@@ -70,17 +70,17 @@ export default class BackupSets extends NavigationMixin(LightningElement) {
 
   get destinationOptions() {
     return [
-      { label: helpText('Core', 'Core_BackupSets_DestinationFiles'), value: 'files' },
-      { label: helpText('Core', 'Core_BackupSets_DestinationOffPlatform'), value: 'offPlatform' }
+      { label: helpText('AdminData', 'Core_BackupSets_DestinationFiles'), value: 'files' },
+      { label: helpText('AdminData', 'Core_BackupSets_DestinationOffPlatform'), value: 'offPlatform' }
     ];
   }
 
   get frequencyOptions() {
     return [
-      { label: helpText('Core', 'Core_BackupSets_FrequencyOff'), value: 'off' },
-      { label: helpText('Core', 'Core_BackupSets_FrequencyDaily'), value: 'daily' },
-      { label: helpText('Core', 'Core_BackupSets_FrequencyWeekly'), value: 'weekly' },
-      { label: helpText('Core', 'Core_BackupSets_FrequencyMonthly'), value: 'monthly' }
+      { label: helpText('AdminData', 'Core_BackupSets_FrequencyOff'), value: 'off' },
+      { label: helpText('AdminData', 'Core_BackupSets_FrequencyDaily'), value: 'daily' },
+      { label: helpText('AdminData', 'Core_BackupSets_FrequencyWeekly'), value: 'weekly' },
+      { label: helpText('AdminData', 'Core_BackupSets_FrequencyMonthly'), value: 'monthly' }
     ];
   }
 
@@ -106,7 +106,7 @@ export default class BackupSets extends NavigationMixin(LightningElement) {
 
   connectedCallback() {
     if (!this.helpReady) {
-      loadHelp('Core').then(() => {
+      loadHelp('AdminData').then(() => {
         this.helpReady = true;
       });
     }
@@ -156,7 +156,7 @@ export default class BackupSets extends NavigationMixin(LightningElement) {
 
   get scheduleNote() {
     return this.page
-      ? format(helpText('Core', 'Core_BackupSets_ScheduleNote'), this.page.runsKept)
+      ? format(helpText('AdminData', 'Core_BackupSets_ScheduleNote'), this.page.runsKept)
       : '';
   }
 
@@ -180,7 +180,7 @@ export default class BackupSets extends NavigationMixin(LightningElement) {
   }
 
   get limitText() {
-    return this.page ? format(helpText('Core', 'Core_BackupSets_Limit'), this.page.rowLimit) : '';
+    return this.page ? format(helpText('AdminData', 'Core_BackupSets_Limit'), this.page.rowLimit) : '';
   }
 
   get runs() {
@@ -244,7 +244,7 @@ export default class BackupSets extends NavigationMixin(LightningElement) {
   handleRun(event) {
     return this.act(
       () => runNow({ queryId: event.target.dataset.id }),
-      helpText('Core', 'Core_BackupSets_Started')
+      helpText('AdminData', 'Core_BackupSets_Started')
     );
   }
 
@@ -291,7 +291,7 @@ export default class BackupSets extends NavigationMixin(LightningElement) {
           day: frequency === 'monthly' ? Number(day) : null,
           destination: this.destinationAvailable ? destination : 'files'
         }),
-      helpText('Core', 'Core_BackupSets_ScheduleSaved')
+      helpText('AdminData', 'Core_BackupSets_ScheduleSaved')
     );
     if (!this.errorMessage) {
       this.editingId = undefined;
@@ -306,13 +306,13 @@ export default class BackupSets extends NavigationMixin(LightningElement) {
 /** What a run's off-platform state reads as; empty for Files only. */
 function offPlatformText(state) {
   if (state === 'sending') {
-    return helpText('Core', 'Core_BackupSets_RunSending');
+    return helpText('AdminData', 'Core_BackupSets_RunSending');
   }
   if (state === 'sent') {
-    return helpText('Core', 'Core_BackupSets_RunSent');
+    return helpText('AdminData', 'Core_BackupSets_RunSent');
   }
   if (state === 'waiting') {
-    return helpText('Core', 'Core_BackupSets_RunWaiting');
+    return helpText('AdminData', 'Core_BackupSets_RunWaiting');
   }
   return '';
 }
@@ -327,13 +327,13 @@ function weekdayName(day) {
 /** What a set's schedule reads as beside its name. */
 function scheduleText(set) {
   if (set.frequency === 'daily') {
-    return helpText('Core', 'Core_BackupSets_FrequencyDaily');
+    return helpText('AdminData', 'Core_BackupSets_FrequencyDaily');
   }
   if (set.frequency === 'weekly') {
-    return format(helpText('Core', 'Core_BackupSets_WeeklyOn'), weekdayName(set.weekday));
+    return format(helpText('AdminData', 'Core_BackupSets_WeeklyOn'), weekdayName(set.weekday));
   }
   if (set.frequency === 'monthly') {
-    return format(helpText('Core', 'Core_BackupSets_MonthlyOn'), set.day);
+    return format(helpText('AdminData', 'Core_BackupSets_MonthlyOn'), set.day);
   }
-  return helpText('Core', 'Core_BackupSets_FrequencyOff');
+  return helpText('AdminData', 'Core_BackupSets_FrequencyOff');
 }

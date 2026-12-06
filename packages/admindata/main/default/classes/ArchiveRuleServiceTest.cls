@@ -157,7 +157,7 @@ private class ArchiveRuleServiceTest {
 				System.Assert.fail('Emptying the Recycle Bin needs the current count');
 			} catch (AuraHandledException expected) {
 				System.Assert.areEqual(
-					BarnHelp.text('Core', 'Core_ArchiveRules_ErrorEmptyBinConfirm', new List<Object>{ '2' }),
+					BarnHelp.text('AdminData', 'Core_ArchiveRules_ErrorEmptyBinConfirm', new List<Object>{ '2' }),
 					expected.getMessage()
 				);
 			}
@@ -192,7 +192,7 @@ private class ArchiveRuleServiceTest {
 		}
 		ArchiveStoreMemory.install();
 		BigObjectArchiveJob.queuedForTest = new List<Object>();
-		String running = BarnHelp.text('Core', 'Core_ArchiveRules_ErrorRunning');
+		String running = BarnHelp.text('AdminData', 'Core_ArchiveRules_ErrorRunning');
 		System.runAs(archivist()) {
 			ArchiveRules.Rule settings = new ArchiveRules.Rule();
 			settings.destination = ArchiveRules.BIG_OBJECT;
@@ -348,7 +348,7 @@ private class ArchiveRuleServiceTest {
 				job.Run_Log__c
 			);
 		}
-		String inactive = BarnHelp.text('Core', 'Core_ArchiveRules_SkipInactive', new List<Object>{ 'X' })
+		String inactive = BarnHelp.text('AdminData', 'Core_ArchiveRules_SkipInactive', new List<Object>{ 'X' })
 			.substringAfter('X');
 		// A run that did not reach the owner check says why only in the Error Log.
 		List<String> logged = new List<String>();
@@ -363,7 +363,7 @@ private class ArchiveRuleServiceTest {
 			logByRule.containsKey('Leaver Rule') && logByRule.get('Leaver Rule').contains(inactive),
 			'Says the owner is inactive: ' + logByRule + ' Error Log: ' + String.join(logged, ' | ')
 		);
-		String noAccess = BarnHelp.text('Core', 'Core_ArchiveRules_SkipPermissions', new List<Object>{ 'X', 'Y' })
+		String noAccess = BarnHelp.text('AdminData', 'Core_ArchiveRules_SkipPermissions', new List<Object>{ 'X', 'Y' })
 			.substringBetween('X', 'Y');
 		System.Assert.isTrue(logByRule.get('Staff Rule').contains(noAccess), 'Says what the owner lacks: ' + logByRule);
 		System.Assert.areEqual(

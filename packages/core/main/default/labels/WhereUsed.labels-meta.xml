@@ -113,14 +113,6 @@
         <value>A private saved query owned by {0}</value>
     </labels>
     <labels>
-        <fullName>Core_WhereUsed_Action</fullName>
-        <categories>Core</categories>
-        <language>en_US</language>
-        <protected>false</protected>
-        <shortDescription>Row action and button that opens Where Used for a field.</shortDescription>
-        <value>Where Used</value>
-    </labels>
-    <labels>
         <fullName>Core_WhereUsed_Title</fullName>
         <categories>Core</categories>
         <language>en_US</language>

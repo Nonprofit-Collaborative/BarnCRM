@@ -45,11 +45,11 @@ const WHERE_USED_COLUMN = {
  * and hides it again.
  */
 export default class DataDictionary extends LightningElement {
-  helpReady = isHelpLoaded('Core');
+  helpReady = isHelpLoaded('AdminData');
 
   connectedCallback() {
     if (!this.helpReady) {
-      loadHelp('Core').then(() => {
+      loadHelp('AdminData').then(() => {
         this.helpReady = true;
       });
     }
@@ -58,30 +58,30 @@ export default class DataDictionary extends LightningElement {
   labels = {
     title: TITLE,
     get intro() {
-      return helpText('Core', 'Core_DataDictionary_PageIntro');
+      return helpText('AdminData', 'Core_DataDictionary_PageIntro');
     },
     chooseLabel: CHOOSE_LABEL,
     sourceLabel: SOURCE_LABEL,
     selectedLabel: SELECTED_LABEL,
     includeFillRates: INCLUDE_FILL_RATES,
     get includeFillRatesHelp() {
-      return helpText('Core', 'Core_DataDictionary_IncludeFillRatesHelp');
+      return helpText('AdminData', 'Core_DataDictionary_IncludeFillRatesHelp');
     },
     build: BUILD,
     download: DOWNLOAD,
     get empty() {
-      return helpText('Core', 'Core_DataDictionary_Empty');
+      return helpText('AdminData', 'Core_DataDictionary_Empty');
     },
     includeAutomation: INCLUDE_AUTOMATION,
     get includeAutomationHelp() {
-      return helpText('Core', 'Core_DataDictionary_IncludeAutomationHelp');
+      return helpText('AdminData', 'Core_DataDictionary_IncludeAutomationHelp');
     },
     automationTitle: AUTOMATION_TITLE,
     get automationNote() {
-      return helpText('Core', 'Core_DataDictionary_AutomationNote');
+      return helpText('AdminData', 'Core_DataDictionary_AutomationNote');
     },
     get automationEmpty() {
-      return helpText('Core', 'Core_DataDictionary_AutomationEmpty');
+      return helpText('AdminData', 'Core_DataDictionary_AutomationEmpty');
     },
     downloadAutomation: DOWNLOAD_AUTOMATION,
     aiExport: AI_EXPORT
@@ -178,9 +178,9 @@ export default class DataDictionary extends LightningElement {
       return undefined;
     }
     return this.fillingLabel
-      ? format(helpText('Core', 'Core_DataDictionary_FillProgress'), this.fillingLabel)
+      ? format(helpText('AdminData', 'Core_DataDictionary_FillProgress'), this.fillingLabel)
       : format(
-          helpText('Core', 'Core_DataDictionary_Progress'),
+          helpText('AdminData', 'Core_DataDictionary_Progress'),
           String(this.done),
           String(this.total)
         );
@@ -209,7 +209,7 @@ export default class DataDictionary extends LightningElement {
   get automationNotReadMessage() {
     return this.automationNotRead.length
       ? format(
-          helpText('Core', 'Core_DataDictionary_AutomationNotRead'),
+          helpText('AdminData', 'Core_DataDictionary_AutomationNotRead'),
           this.automationNotRead.join(', ')
         )
       : undefined;
@@ -218,7 +218,7 @@ export default class DataDictionary extends LightningElement {
   get automationTruncatedMessage() {
     return this.automationTruncated.length
       ? format(
-          helpText('Core', 'Core_DataDictionary_AutomationTruncated'),
+          helpText('AdminData', 'Core_DataDictionary_AutomationTruncated'),
           this.automationTruncated.join(', ')
         )
       : undefined;
@@ -226,7 +226,7 @@ export default class DataDictionary extends LightningElement {
 
   get notCountedMessage() {
     return this.skipped.length
-      ? format(helpText('Core', 'Core_DataDictionary_NotCounted'), this.skipped.join(', '))
+      ? format(helpText('AdminData', 'Core_DataDictionary_NotCounted'), this.skipped.join(', '))
       : undefined;
   }
 
@@ -317,7 +317,7 @@ export default class DataDictionary extends LightningElement {
       fileName(AUTOMATION_FILE_BASE)
     );
     this.noticeMessage = format(
-      helpText('Core', 'Core_DataDictionary_DownloadedAutomation'),
+      helpText('AdminData', 'Core_DataDictionary_DownloadedAutomation'),
       String(this.automationRows.length)
     );
   }
@@ -352,7 +352,7 @@ export default class DataDictionary extends LightningElement {
       fileName(FILE_BASE)
     );
     this.noticeMessage = format(
-      helpText('Core', 'Core_DataDictionary_Downloaded'),
+      helpText('AdminData', 'Core_DataDictionary_Downloaded'),
       String(this.rows.length)
     );
   }

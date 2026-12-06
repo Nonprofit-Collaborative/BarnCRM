@@ -131,7 +131,7 @@ public with sharing class GenericMergeService {
 			String field = name == null ? null : choosable.get(name.toLowerCase());
 			if (field == null) {
 				throw new DuplicateService.DuplicateException(
-					String.format(BarnHelp.text('Core', 'Core_GenericMerge_ErrorField'), new List<Object>{ name })
+					String.format(BarnHelp.text('AdminData', 'Core_GenericMerge_ErrorField'), new List<Object>{ name })
 				);
 			}
 			taking.add(field);
@@ -142,7 +142,7 @@ public with sharing class GenericMergeService {
 		if (!moved.notes.isEmpty()) {
 			throw new DuplicateService.DuplicateException(
 				String.format(
-					BarnHelp.text('Core', 'Core_GenericMerge_ErrorUnread'),
+					BarnHelp.text('AdminData', 'Core_GenericMerge_ErrorUnread'),
 					new List<Object>{ String.join(moved.notes, ' ') }
 				)
 			);
@@ -244,7 +244,7 @@ public with sharing class GenericMergeService {
 			if (held > 0) {
 				throw new DuplicateService.DuplicateException(
 					String.format(
-						BarnHelp.text('Core', 'Core_GenericMerge_ErrorLost'),
+						BarnHelp.text('AdminData', 'Core_GenericMerge_ErrorLost'),
 						new List<Object>{ child.getLabelPlural() }
 					)
 				);
@@ -256,12 +256,12 @@ public with sharing class GenericMergeService {
 
 	private static Schema.SObjectType requireType(String objectName, Id firstId, Id secondId) {
 		if (!SettingsService.flag(SettingsService.CORE_SETTINGS_OBJECT, 'Generic_Merge_Enabled__c')) {
-			throw new DuplicateService.DuplicateException(BarnHelp.text('Core', 'Core_GenericMerge_ErrorOff'));
+			throw new DuplicateService.DuplicateException(BarnHelp.text('AdminData', 'Core_GenericMerge_ErrorOff'));
 		}
 		Schema.SObjectType type = offeredType(objectName);
 		if (type == null) {
 			throw new DuplicateService.DuplicateException(
-				String.format(BarnHelp.text('Core', 'Core_GenericMerge_ErrorObject'), new List<Object>{ objectName })
+				String.format(BarnHelp.text('AdminData', 'Core_GenericMerge_ErrorObject'), new List<Object>{ objectName })
 			);
 		}
 		if (
@@ -271,7 +271,7 @@ public with sharing class GenericMergeService {
 			firstId.getSObjectType() != type ||
 			secondId.getSObjectType() != type
 		) {
-			throw new DuplicateService.DuplicateException(BarnHelp.text('Core', 'Core_GenericMerge_ErrorPair'));
+			throw new DuplicateService.DuplicateException(BarnHelp.text('AdminData', 'Core_GenericMerge_ErrorPair'));
 		}
 		return type;
 	}
@@ -299,7 +299,7 @@ public with sharing class GenericMergeService {
 			)
 		);
 		if (records.size() < 2) {
-			throw new DuplicateService.DuplicateException(BarnHelp.text('Core', 'Core_GenericMerge_ErrorNotFound'));
+			throw new DuplicateService.DuplicateException(BarnHelp.text('AdminData', 'Core_GenericMerge_ErrorNotFound'));
 		}
 		return records;
 	}

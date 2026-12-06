@@ -137,7 +137,7 @@ public with sharing class ArchiveViewerService {
 	public static RowPage rows(String objectName, Date fromDay, Date toDay, String afterRowId) {
 		requireAllowed();
 		if (String.isBlank(objectName)) {
-			throw new ArchiveRules.ArchiveRuleException(BarnHelp.text('Core', 'Core_ArchiveViewer_ErrorNoObject'));
+			throw new ArchiveRules.ArchiveRuleException(BarnHelp.text('AdminData', 'Core_ArchiveViewer_ErrorNoObject'));
 		}
 		Datetime fromAt = fromDay == null
 			? Datetime.newInstance(0)
@@ -186,7 +186,7 @@ public with sharing class ArchiveViewerService {
 		List<Archived_Record__b> found = ArchiveStore.get()
 			.rows(objectName, key.archivedAt, new Set<String>{ key.originalId });
 		if (found.isEmpty() || String.isBlank(found[0].Record_JSON__c)) {
-			throw new ArchiveRules.ArchiveRuleException(BarnHelp.text('Core', 'Core_ArchiveViewer_ErrorGone'));
+			throw new ArchiveRules.ArchiveRuleException(BarnHelp.text('AdminData', 'Core_ArchiveViewer_ErrorGone'));
 		}
 		Detail result = new Detail();
 		result.id = rowId;
@@ -228,13 +228,13 @@ public with sharing class ArchiveViewerService {
 	/** Starts restoring rows of one object; returns the Archive data job. */
 	public static Import_Batch__c restore(String objectName, List<String> rowIds) {
 		if (!canRestore()) {
-			throw new ArchiveRules.ArchiveRuleException(BarnHelp.text('Core', 'Core_ArchiveViewer_ErrorNoRestore'));
+			throw new ArchiveRules.ArchiveRuleException(BarnHelp.text('AdminData', 'Core_ArchiveViewer_ErrorNoRestore'));
 		}
 		Set<String> distinct = rowIds == null ? new Set<String>() : new Set<String>(rowIds);
 		distinct.remove(null);
 		if (distinct.isEmpty() || distinct.size() > PAGE_SIZE) {
 			throw new ArchiveRules.ArchiveRuleException(
-				BarnHelp.text('Core', 'Core_ArchiveViewer_ErrorPick', new List<Object>{ PAGE_SIZE })
+				BarnHelp.text('AdminData', 'Core_ArchiveViewer_ErrorPick', new List<Object>{ PAGE_SIZE })
 			);
 		}
 		for (String one : distinct) {
@@ -244,7 +244,7 @@ public with sharing class ArchiveViewerService {
 		Set<String> restoring = BigObjectArchiveJob.running('restore', 'rowIds');
 		restoring.retainAll(distinct);
 		if (!restoring.isEmpty()) {
-			throw new ArchiveRules.ArchiveRuleException(BarnHelp.text('Core', 'Core_ArchiveViewer_ErrorRestoring'));
+			throw new ArchiveRules.ArchiveRuleException(BarnHelp.text('AdminData', 'Core_ArchiveViewer_ErrorRestoring'));
 		}
 		String label = labelOf(objectName);
 		Datetime now = Datetime.now();
@@ -254,7 +254,7 @@ public with sharing class ArchiveViewerService {
 				new Map<String, Object>{
 					'version' => 1,
 					'action' => 'restore',
-					'name' => BarnHelp.text('Core', 'Core_ArchiveViewer_RunName', new List<Object>{ label }),
+					'name' => BarnHelp.text('AdminData', 'Core_ArchiveViewer_RunName', new List<Object>{ label }),
 					'object' => objectName,
 					'rowIds' => distinct
 				}
@@ -268,7 +268,7 @@ public with sharing class ArchiveViewerService {
 			Started_At__c = now,
 			Committed_By__c = UserInfo.getUserId(),
 			Run_Log__c = BarnHelp.text(
-				'Core',
+				'AdminData',
 				'Core_ArchiveViewer_LogStarted',
 				new List<Object>{ UserInfo.getName(), now.format(), distinct.size().format(), label }
 			)
@@ -283,7 +283,7 @@ public with sharing class ArchiveViewerService {
 	public static ArchiveStore.Key keyOf(String objectName, String rowId) {
 		List<String> parts = String.isBlank(rowId) ? new List<String>() : rowId.split('\\|');
 		if (String.isBlank(objectName) || parts.size() != 2 || !parts[0].isNumeric() || String.isBlank(parts[1])) {
-			throw new ArchiveRules.ArchiveRuleException(BarnHelp.text('Core', 'Core_ArchiveViewer_ErrorGone'));
+			throw new ArchiveRules.ArchiveRuleException(BarnHelp.text('AdminData', 'Core_ArchiveViewer_ErrorGone'));
 		}
 		return new ArchiveStore.Key(objectName, Datetime.newInstance(Long.valueOf(parts[0])), parts[1]);
 	}
@@ -306,7 +306,7 @@ public with sharing class ArchiveViewerService {
 
 	private static void requireAllowed() {
 		if (!allowed()) {
-			throw new ArchiveRules.ArchiveRuleException(BarnHelp.text('Core', 'Core_ArchiveViewer_ErrorNoAccess'));
+			throw new ArchiveRules.ArchiveRuleException(BarnHelp.text('AdminData', 'Core_ArchiveViewer_ErrorNoAccess'));
 		}
 	}
 }

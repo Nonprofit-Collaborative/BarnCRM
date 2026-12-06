@@ -29,26 +29,26 @@ function format(label, ...values) {
  * keeps, merge after a confirm, and undo a recent merge. The server checks every permission.
  */
 export default class GenericMerge extends LightningElement {
-  helpReady = isHelpLoaded('Core');
+  helpReady = isHelpLoaded(['AdminData', 'Core']);
 
   labels = {
     get intro() {
-      return helpText('Core', 'Core_GenericMerge_Intro');
+      return helpText('AdminData', 'Core_GenericMerge_Intro');
     },
     get off() {
-      return helpText('Core', 'Core_GenericMerge_Off');
+      return helpText('AdminData', 'Core_GenericMerge_Off');
     },
     get noMerges() {
-      return helpText('Core', 'Core_GenericMerge_NoMerges');
+      return helpText('AdminData', 'Core_GenericMerge_NoMerges');
     },
     get first() {
-      return helpText('Core', 'Core_GenericMerge_First');
+      return helpText('AdminData', 'Core_GenericMerge_First');
     },
     get second() {
-      return helpText('Core', 'Core_GenericMerge_Second');
+      return helpText('AdminData', 'Core_GenericMerge_Second');
     },
     get recentMerges() {
-      return helpText('Core', 'Core_GenericMerge_RecentMerges');
+      return helpText('AdminData', 'Core_GenericMerge_RecentMerges');
     },
     object: OBJECT,
     compare: COMPARE,
@@ -76,7 +76,7 @@ export default class GenericMerge extends LightningElement {
 
   connectedCallback() {
     if (!this.helpReady) {
-      loadHelp('Core').then(() => {
+      loadHelp(['AdminData', 'Core']).then(() => {
         this.helpReady = true;
       });
     }
@@ -214,8 +214,8 @@ export default class GenericMerge extends LightningElement {
     const otherName =
       this.keep === 'second' ? this.comparison.firstName : this.comparison.secondName;
     const confirmed = await BarnConfirmModal.open({
-      label: helpText('Core', 'Core_GenericMerge_ConfirmHeading'),
-      message: format(helpText('Core', 'Core_GenericMerge_ConfirmBody'), otherName, keepName),
+      label: helpText('AdminData', 'Core_GenericMerge_ConfirmHeading'),
+      message: format(helpText('AdminData', 'Core_GenericMerge_ConfirmBody'), otherName, keepName),
       confirmLabel: MERGE,
       cancelLabel: CANCEL,
       size: 'small'
@@ -231,7 +231,7 @@ export default class GenericMerge extends LightningElement {
         fromOther: fromOther(this.comparison.fields, this.choices, this.keep)
       });
       this.message = format(
-        helpText('Core', 'Core_GenericMerge_Merged'),
+        helpText('AdminData', 'Core_GenericMerge_Merged'),
         outcome.moved,
         outcome.changed
       );
@@ -245,8 +245,8 @@ export default class GenericMerge extends LightningElement {
   async handleUndo(event) {
     const journalId = event.target.dataset.journal;
     const confirmed = await BarnConfirmModal.open({
-      label: helpText('Core', 'Core_GenericMerge_UndoHeading'),
-      message: helpText('Core', 'Core_GenericMerge_UndoBody'),
+      label: helpText('AdminData', 'Core_GenericMerge_UndoHeading'),
+      message: helpText('AdminData', 'Core_GenericMerge_UndoBody'),
       confirmLabel: UNDO,
       cancelLabel: CANCEL,
       confirmVariant: 'destructive',
@@ -257,7 +257,7 @@ export default class GenericMerge extends LightningElement {
     }
     await this.call(async () => {
       this.view = await undo({ journalId });
-      this.message = helpText('Core', 'Core_GenericMerge_Undone');
+      this.message = helpText('AdminData', 'Core_GenericMerge_Undone');
     });
   }
 

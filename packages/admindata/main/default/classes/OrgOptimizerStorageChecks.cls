@@ -71,7 +71,7 @@ public with sharing class OrgOptimizerStorageChecks {
 		HealthCheckService.Finding finding = new HealthCheckService.Finding(
 			'org_optimizer_storage_limits',
 			Label.Core_OrgOptimizer_Storage,
-			BarnHelp.text('Core', 'Core_OrgOptimizer_LimitsDetail', new List<Object>{ String.join(lines, '; ') }),
+			BarnHelp.text('AdminData', 'Core_OrgOptimizer_LimitsDetail', new List<Object>{ String.join(lines, '; ') }),
 			severity,
 			HealthCheckService.CATEGORY_ORG_SHAPE
 		);
@@ -97,7 +97,7 @@ public with sharing class OrgOptimizerStorageChecks {
 				: own.records.format();
 			lines.add(
 				BarnHelp.text(
-					'Core',
+					'AdminData',
 					'Core_OrgOptimizer_OwnLine',
 					new List<Object>{ own.label, records, own.estimatedMB.format() }
 				)
@@ -109,13 +109,13 @@ public with sharing class OrgOptimizerStorageChecks {
 		HealthCheckService.Finding finding = new HealthCheckService.Finding(
 			'org_optimizer_barncrm_storage',
 			Label.Core_OrgOptimizer_OwnHeading,
-			BarnHelp.text('Core', 'Core_OrgOptimizer_OwnDetail', new List<Object>{ String.join(lines, '; ') }),
+			BarnHelp.text('AdminData', 'Core_OrgOptimizer_OwnDetail', new List<Object>{ String.join(lines, '; ') }),
 			HealthCheckService.SEVERITY_INFO,
 			HealthCheckService.CATEGORY_ORG_SHAPE
 		);
 		if (ArchiveViewerService.allowed()) {
 			finding.withFix(
-				BarnHelp.text('Core', 'Core_OrgOptimizer_ViewArchived'),
+				BarnHelp.text('AdminData', 'Core_OrgOptimizer_ViewArchived'),
 				'/lightning/n/' +
 					NamespaceUtil.qualify('Archive_And_Backup') +
 					'?' +

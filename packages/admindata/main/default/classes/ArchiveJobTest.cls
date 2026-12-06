@@ -241,7 +241,7 @@ private class ArchiveJobTest {
 		System.runAs(archivist()) {
 			System.Assert.areEqual(
 				BarnHelp.text(
-					'Core',
+					'AdminData',
 					'Core_ArchiveRules_BigObjectFull',
 					new List<Object>{ BigObjectArchiveJob.CAP.format() }
 				),
@@ -265,7 +265,7 @@ private class ArchiveJobTest {
 			insert as system job;
 			BigObjectArchiveJob.Finisher finisher = new BigObjectArchiveJob.Finisher(
 				job.Id,
-				BarnHelp.text('Core', 'Core_ArchiveRules_LogStopped')
+				BarnHelp.text('AdminData', 'Core_ArchiveRules_LogStopped')
 			);
 			finisher.execute(null);
 			System.Assert.areEqual(
@@ -278,7 +278,7 @@ private class ArchiveJobTest {
 		job = reread(job.Id);
 		System.Assert.areEqual(ImportBatchService.STATUS_FAILED, job.Status__c, 'Failed');
 		System.Assert.isTrue(
-			job.Run_Log__c.endsWith(BarnHelp.text('Core', 'Core_ArchiveRules_LogStopped') + ' Because'),
+			job.Run_Log__c.endsWith(BarnHelp.text('AdminData', 'Core_ArchiveRules_LogStopped') + ' Because'),
 			'An archive run says to run the rule again, with the reason: ' + job.Run_Log__c
 		);
 	}
@@ -353,7 +353,7 @@ private class ArchiveJobTest {
 				new Archived_Record__b(Object_Name__c = 'Contact', Archived_At__c = at, Original_Id__c = 'kept2')
 			}
 		);
-		String left = BarnHelp.text('Core', 'Core_ArchiveRules_NoteCopiesLeft', new List<Object>{ '1' });
+		String left = BarnHelp.text('AdminData', 'Core_ArchiveRules_NoteCopiesLeft', new List<Object>{ '1' });
 		Import_Batch__c job;
 		System.runAs(archivist()) {
 			// One refusal: the retry deletes the copy there; the one already gone is counted.
@@ -446,7 +446,7 @@ private class ArchiveJobTest {
 		System.Assert.areEqual(0, job.Rows_Deleted__c, 'Nothing deleted');
 		System.Assert.isTrue(
 			job.Run_Log__c.contains(
-				BarnHelp.text('Core', 'Core_ArchiveRules_NoteChildAdded', new List<Object>{ 'Kids Org Late' })
+				BarnHelp.text('AdminData', 'Core_ArchiveRules_NoteChildAdded', new List<Object>{ 'Kids Org Late' })
 			),
 			'The log says why and that the next run takes it whole: ' + job.Run_Log__c
 		);

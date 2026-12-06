@@ -104,7 +104,7 @@ private class ArchiveErasureTest {
 			System.Assert.areEqual(before, BigObjectArchiveJob.archivedCount(), 'Not counted yet');
 			BigObjectArchiveJob.Finisher finisher = new BigObjectArchiveJob.Finisher(
 				null,
-				BarnHelp.text('Core', 'Core_ArchiveErasure_Stopped')
+				BarnHelp.text('AdminData', 'Core_ArchiveErasure_Stopped')
 			);
 			finisher.pendingJobId = link.jobId;
 			finisher.stopped('Died');
@@ -136,7 +136,7 @@ private class ArchiveErasureTest {
 			// The erasure chain's finalizer: no job, so an Error naming no record.
 			BigObjectArchiveJob.Finisher finisher = new BigObjectArchiveJob.Finisher(
 				null,
-				BarnHelp.text('Core', 'Core_ArchiveErasure_Stopped')
+				BarnHelp.text('AdminData', 'Core_ArchiveErasure_Stopped')
 			);
 			finisher.execute(null);
 			System.Assert.areEqual(0, [SELECT COUNT() FROM Error_Log__c WITH SYSTEM_MODE], 'No context, no log');

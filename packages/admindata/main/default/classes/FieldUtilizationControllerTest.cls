@@ -222,7 +222,7 @@ private class FieldUtilizationControllerTest {
 			Assert.isTrue(planned.fields.isEmpty(), 'No field is offered for counting.');
 			Assert.areEqual(
 				String.format(
-					BarnHelp.text('Core', 'Core_FieldUtilization_TooLarge'),
+					BarnHelp.text('AdminData', 'Core_FieldUtilization_TooLarge'),
 					new List<Object>{ Integer.valueOf(100).format() }
 				),
 				refusal,
@@ -318,14 +318,14 @@ private class FieldUtilizationControllerTest {
 
 			Assert.areEqual(
 				String.format(
-					BarnHelp.text('Core', 'Core_FieldUtilization_UnknownObject'),
+					BarnHelp.text('AdminData', 'Core_FieldUtilization_UnknownObject'),
 					new List<Object>{ 'Not_A_Real_Object__c' }
 				),
 				unknown,
 				'An object describe does not offer is refused by name.'
 			);
 			Assert.areEqual(
-				BarnHelp.text('Core', 'Core_FieldUtilization_UnexpectedError'),
+				BarnHelp.text('AdminData', 'Core_FieldUtilization_UnexpectedError'),
 				oversized,
 				'More fields than one chunk is refused.'
 			);
@@ -341,7 +341,7 @@ private class FieldUtilizationControllerTest {
 				refusal = refusalOf(DISMISSAL, new List<String>{ REASON });
 			}
 
-			Assert.areEqual(BarnHelp.text('Core', 'Core_FieldUtilization_PermissionRequired'), refusal, 'Refused.');
+			Assert.areEqual(BarnHelp.text('AdminData', 'Core_FieldUtilization_PermissionRequired'), refusal, 'Refused.');
 		}
 	}
 
@@ -712,7 +712,7 @@ private class FieldUtilizationControllerTest {
 			}
 
 			Assert.areEqual(
-				BarnHelp.text('Core', 'Core_FieldUtilization_DeleteNoAccess'),
+				BarnHelp.text('AdminData', 'Core_FieldUtilization_DeleteNoAccess'),
 				refusal,
 				'Refused without delete access.'
 			);
@@ -746,7 +746,7 @@ private class FieldUtilizationControllerTest {
 			Assert.areEqual(3, refusals.size(), 'Each call is refused.');
 			for (String refusal : refusals) {
 				Assert.areEqual(
-					BarnHelp.text('Core', 'Core_FieldUtilization_PermissionRequired'),
+					BarnHelp.text('AdminData', 'Core_FieldUtilization_PermissionRequired'),
 					refusal,
 					'The permission is required.'
 				);

@@ -51,11 +51,11 @@ const COLUMNS = [
  * records at a time, with progress, Cancel, and Continue from where a chunk stopped.
  */
 export default class PicklistUsage extends LightningElement {
-  helpReady = isHelpLoaded('Core');
+  helpReady = isHelpLoaded('AdminData');
 
   connectedCallback() {
     if (!this.helpReady) {
-      loadHelp('Core').then(() => {
+      loadHelp('AdminData').then(() => {
         this.helpReady = true;
       });
     }
@@ -64,14 +64,14 @@ export default class PicklistUsage extends LightningElement {
   labels = {
     title: TITLE,
     get intro() {
-      return helpText('Core', 'Core_PicklistUsage_Intro');
+      return helpText('AdminData', 'Core_PicklistUsage_Intro');
     },
     show: SHOW,
     get noFields() {
-      return helpText('Core', 'Core_PicklistUsage_NoFields');
+      return helpText('AdminData', 'Core_PicklistUsage_NoFields');
     },
     get note() {
-      return helpText('Core', 'Core_PicklistUsage_LastUsedNote');
+      return helpText('AdminData', 'Core_PicklistUsage_LastUsedNote');
     },
     cancel: CANCEL,
     retry: CONTINUE
@@ -139,7 +139,7 @@ export default class PicklistUsage extends LightningElement {
   }
 
   get progressText() {
-    return helpText('Core', 'Core_PicklistUsage_Progress')
+    return helpText('AdminData', 'Core_PicklistUsage_Progress')
       .replace('{0}', this.fieldsDone)
       .replace('{1}', this.fieldTotal);
   }
@@ -153,7 +153,7 @@ export default class PicklistUsage extends LightningElement {
 
   get datesProgressText() {
     const state = this.scanState;
-    return helpText('Core', 'Core_PicklistUsage_DatesProgress')
+    return helpText('AdminData', 'Core_PicklistUsage_DatesProgress')
       .replace('{0}', state.read.toLocaleString())
       .replace('{1}', state.of.toLocaleString());
   }
@@ -172,7 +172,7 @@ export default class PicklistUsage extends LightningElement {
       .slice(this.scan.group)
       .flat()
       .map((name) => labelOf.get(name) || name);
-    return helpText('Core', 'Core_PicklistUsage_DatesStopped')
+    return helpText('AdminData', 'Core_PicklistUsage_DatesStopped')
       .replace('{0}', state.read.toLocaleString())
       .replace('{1}', state.of.toLocaleString())
       .replace('{2}', waiting.join(', '));
@@ -180,13 +180,13 @@ export default class PicklistUsage extends LightningElement {
 
   get notCheckedMessage() {
     return this.failed.length
-      ? helpText('Core', 'Core_PicklistUsage_NotChecked').replace('{0}', this.failed.join(', '))
+      ? helpText('AdminData', 'Core_PicklistUsage_NotChecked').replace('{0}', this.failed.join(', '))
       : undefined;
   }
 
   get truncatedMessage() {
     return this.truncated.length
-      ? helpText('Core', 'Core_PicklistUsage_Truncated').replace('{0}', this.truncated.join(', '))
+      ? helpText('AdminData', 'Core_PicklistUsage_Truncated').replace('{0}', this.truncated.join(', '))
       : undefined;
   }
 
@@ -249,7 +249,7 @@ export default class PicklistUsage extends LightningElement {
       if (run === this.run) {
         this.errorMessage = bodyMessage(
           error,
-          helpText('Core', 'Core_FieldUtilization_UnexpectedError')
+          helpText('AdminData', 'Core_FieldUtilization_UnexpectedError')
         );
       }
     } finally {

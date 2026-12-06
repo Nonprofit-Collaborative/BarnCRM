@@ -204,12 +204,12 @@ public with sharing class ArchiveRuleService {
 					throw new ArchiveRules.ArchiveRuleException(
 						turningOn
 							? BarnHelp.text(
-									'Core',
+									'AdminData',
 									'Core_ArchiveRules_ErrorScheduleConfirm',
 									new List<Object>{ count.format() }
 							  )
 							: BarnHelp.text(
-									'Core',
+									'AdminData',
 									'Core_ArchiveRules_ErrorEmptyBinConfirm',
 									new List<Object>{ count.format() }
 							  )
@@ -322,7 +322,7 @@ public with sharing class ArchiveRuleService {
 		List<User> owner = [SELECT Name, IsActive FROM User WHERE Id = :ownerId WITH SYSTEM_MODE LIMIT 1];
 		if (owner.isEmpty() || !owner[0].IsActive) {
 			return BarnHelp.text(
-				'Core',
+				'AdminData',
 				'Core_ArchiveRules_SkipInactive',
 				new List<Object>{ owner.isEmpty() ? String.valueOf(ownerId) : owner[0].Name }
 			);
@@ -383,12 +383,12 @@ public with sharing class ArchiveRuleService {
 				WITH SYSTEM_MODE
 			] == 0
 		) {
-			missing.add(BarnHelp.text('Core', 'Core_ArchiveRules_SkipBigObject'));
+			missing.add(BarnHelp.text('AdminData', 'Core_ArchiveRules_SkipBigObject'));
 		}
 		return missing.isEmpty()
 			? null
 			: BarnHelp.text(
-					'Core',
+					'AdminData',
 					'Core_ArchiveRules_SkipPermissions',
 					new List<Object>{ owner[0].Name, String.join(missing, ', ') }
 			  );
@@ -401,7 +401,7 @@ public with sharing class ArchiveRuleService {
 	 */
 	private static void skip(Saved_Query__c query, String reason) {
 		String line = BarnHelp.text(
-			'Core',
+			'AdminData',
 			'Core_ArchiveRules_LogSkipped',
 			new List<Object>{ query.Name, Datetime.now().format(), reason }
 		);
@@ -461,7 +461,7 @@ public with sharing class ArchiveRuleService {
 	private static Saved_Query__c readRule(Id queryId) {
 		Saved_Query__c query = readQuery(queryId);
 		if (!ArchiveRules.isRule(query.Query_JSON__c)) {
-			throw new ArchiveRules.ArchiveRuleException(BarnHelp.text('Core', 'Core_ArchiveRules_ErrorNotRule'));
+			throw new ArchiveRules.ArchiveRuleException(BarnHelp.text('AdminData', 'Core_ArchiveRules_ErrorNotRule'));
 		}
 		return query;
 	}
@@ -482,7 +482,7 @@ public with sharing class ArchiveRuleService {
 
 	private static void requireAllowed() {
 		if (!allowed()) {
-			throw new ArchiveRules.ArchiveRuleException(BarnHelp.text('Core', 'Core_ArchiveRules_ErrorNoPermission'));
+			throw new ArchiveRules.ArchiveRuleException(BarnHelp.text('AdminData', 'Core_ArchiveRules_ErrorNoPermission'));
 		}
 	}
 }
