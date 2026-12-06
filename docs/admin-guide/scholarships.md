@@ -163,8 +163,16 @@ reviewers a custom permission set without access to the applicant fields.
 
 With an Application Form set, each submission from the form's public link (or from the applicant
 portal) creates an Award Application with the matched person and organization, the answers in Form
-Answers, and the uploaded files linked to the application. A person who applies twice to the same
-cycle updates their Draft or Submitted application rather than creating a second one.
+Answers, and the uploaded files linked to the application. A second submission for the same person
+and cycle updates their application while it is Draft, Submitted, Eligible or Ineligible, rather
+than creating a second one, when it comes from the application's own signed link (the form link a
+portal draft and its reminders carry) or from staff.
+
+The cycle's public link is not signed: anyone can fill it in with any email address. So a public
+submission that matches a person who already has an application in the cycle never changes that
+application. The submission goes to Needs Review with a message saying so; check who sent it, then
+copy what belongs on the application by hand. A public submission from a person with no
+application in the cycle still creates one.
 
 Staff can also add an application on the cycle's Applications related list.
 

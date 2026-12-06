@@ -105,12 +105,20 @@ cleans up her data, and check what removing a module would cost.
    first: Salesforce refuses BarnCRM Nonprofit (Fundraising, Volunteers and the other nonprofit
    modules) until BarnCRM Rollup Builder is installed.
 3. On the **Fundraising** row, click **Turn Off**. A window asks first: "Turn off BarnCRM Fundraising?
-   Its automation stops (for example totals stop updating) and its records stay. Its tabs stay
-   visible; to hide them from someone, change their role on the Access page." Click **Turn
-   Off** to go ahead, or **Cancel** to leave it on. The row says **Installed and off**. Fundraising's
-   automation stops: new gifts are not added to totals and no thank-you is queued, until
-   you turn it back on. Automation that protects your records, such as the lock on a posted
-   gift, keeps running. Your records stay exactly as they are.
+   Its automation stops (for example totals stop updating), its public pages and webhooks stop
+   answering, and its records stay. Its tabs stay visible; to hide them from someone, change
+   their role on the Access page." Click **Turn Off** to go ahead, or **Cancel** to leave it on.
+   The row says **Installed and off**. Fundraising's automation stops: new gifts are not added
+   to totals and no thank-you is queued, until you turn it back on. Its public pages and
+   webhooks stop answering too: Fundraising's donation pages show nothing and start no
+   checkout. The same holds for every module: event and volunteer pages show nothing, BarnCRM
+   Form Builder serves no public form and stores no answers, BarnCRM Portal Builder's portal
+   answers that it is unavailable, the BarnCRM Integration Builder webhook answers as an unknown
+   address (404), and the BarnCRM Payments webhook answers "try later" (503), so Stripe and
+   PayPal send the event again, as they do for a few days, and it is stored once Payments is
+   back on. Automation that
+   protects your records, such as the lock on a posted gift, keeps running. Your records stay
+   exactly as they are.
 4. Click **Turn On**. The row says **Installed** again, Fundraising's automation runs again with every switch on
    the Automation page as you left it, and you are given the module's administrator access
    (for Fundraising, the Fundraising Admin permission set) if you did not have it. Giving it takes

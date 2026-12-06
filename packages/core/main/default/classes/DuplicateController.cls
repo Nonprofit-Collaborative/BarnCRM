@@ -159,6 +159,7 @@ public with sharing class DuplicateController {
 	@AuraEnabled
 	public static DuplicateView startScan() {
 		try {
+			FeatureSwitchService.requireOn(FeatureSwitchService.DUPLICATE_REVIEW);
 			requirePermission();
 			requireSuggestionAccess();
 			if (DuplicateSelector.scanRunning(SCAN_CLASS)) {
@@ -181,6 +182,7 @@ public with sharing class DuplicateController {
 	@AuraEnabled
 	public static DuplicateView dismiss(Id duplicateRecordSetId, String reason) {
 		try {
+			FeatureSwitchService.requireOn(FeatureSwitchService.DUPLICATE_REVIEW);
 			requirePermission();
 			requireSuggestionAccess();
 			DuplicateService.dismiss(duplicateRecordSetId, reason);
@@ -213,6 +215,7 @@ public with sharing class DuplicateController {
 		Map<String, String> fieldChoices
 	) {
 		try {
+			FeatureSwitchService.requireOn(FeatureSwitchService.DUPLICATE_REVIEW);
 			requirePermission();
 			requireSuggestionAccess();
 			// Checked before the merge: afterwards one of the two records no longer exists.

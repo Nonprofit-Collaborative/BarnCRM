@@ -50,8 +50,8 @@ public with sharing class FeatureController {
 		return rows;
 	}
 
-	@TestVisible
-	private static String nameOf(String key) {
+	/** The switch's name as Getting Started and the tool's off panel show it. */
+	public static String nameOf(String key) {
 		switch on key {
 			when 'DataManager' {
 				return System.Label.Core_DataManager_Title;

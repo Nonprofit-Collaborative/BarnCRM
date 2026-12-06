@@ -4,7 +4,9 @@
  * updates the person's application with its eligibility; one filled from a Draft
  * application fills it; one filled from a requirement is the recipient's report. The last two
  * name a person's own record, so their links carry a signed claim. Files on the
- * submission are linked to the record they fill.
+ * submission are linked to the record they fill. An anonymous submission from a cycle's public
+ * link never changes an application already on file for the person it matched: it is refused,
+ * so the submission waits in Needs Review for staff.
  *
  * Core finds this class by name (the module catalog's `Extensions__c`). Without Forms it
  * is never called and staff enter applications by hand.
@@ -115,6 +117,12 @@ public with sharing class ScholarshipFormAttachment implements FormAttachmentExt
 		}
 		if (row != null && !UPDATABLE.contains(row.Status__c)) {
 			return null;
+		}
+		if (row != null && kind == Award_Cycle__c.SObjectType && receipt.anonymous == true) {
+			// Matched only by what was typed: the person's own application is not changed from it.
+			throw new Scholarships.ScholarshipException(
+				BarnHelp.text('Scholarships', 'Scholarships_Form_AnonymousMatch')
+			);
 		}
 		Award_Cycle__c cycle = [
 			SELECT Eligibility_Rules__c

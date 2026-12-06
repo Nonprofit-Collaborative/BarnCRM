@@ -21,7 +21,11 @@ On a new install the **Data Manager** feature is off until you turn it on: tick
 **Turn on Data Manager** in **BarnCRM Settings**, **Import**, and save (or leave it ticked in Start BarnCRM);
 untick it to turn it off again. See [BarnCRM Settings](barncrm-settings.md#turn-on-switches).
 While it is off, its pages (Data Manager, Import, Record Finder and Bulk Editor) say so and that
-an administrator can turn it on in BarnCRM Settings. The **Data Manager** tab is in the
+an administrator can turn it on in BarnCRM Settings, and every action that changes records is
+refused with the same words wherever it is asked from: committing or undoing an import (a trial
+commit included), starting or undoing a bulk update or a bulk delete (archive and delete by file
+included, also from Job History), and starting an export to Files. Reading stays open. An
+import step of the Migration Assistant, its own module, still commits and undoes. The **Data Manager** tab is in the
 navigation of every BarnCRM app (BarnCRM, BarnCRM Console, BarnCRM Admin Console) for anyone with
 the **BarnCRM Admin** role or one of the **BarnCRM Record Finder and Export**, **BarnCRM Bulk Editor**
 or **BarnCRM Bulk Delete** permission sets.

@@ -74,6 +74,31 @@ private class PaymentWebhookRestTest {
 	}
 
 	@IsTest
+	static void whileTurnedOffAnEventIsAnswered503SoTheProcessorSendsItAgain() {
+		System.runAs(PaymentsTestData.admin()) {
+			PaymentsTestData.connect(PaymentService.STRIPE);
+			String body = PaymentsTestData.stripeEvent(
+				'evt_10',
+				'checkout.session.completed',
+				new Map<String, Object>()
+			);
+			TestDataFactory.putSetting('Modules_Turned_Off__c', 'Payments');
+
+			Assert.areEqual(503, stripe(body), 'Not taken while Payments is off');
+			Assert.areEqual(
+				404,
+				PaymentWebhookRest.store(bare('stripe', body, new Map<String, String>())),
+				'Without the token it is still an unknown address'
+			);
+			Assert.areEqual(0, storedEvents(), 'Nothing stored');
+
+			TestDataFactory.putSetting('Modules_Turned_Off__c', null);
+			Assert.areEqual(200, stripe(body), 'Sent again once it is on, it is stored');
+			Assert.areEqual(1, storedEvents(), 'Once');
+		}
+	}
+
+	@IsTest
 	static void postsThatCannotBeAStripeEventAreRefused() {
 		System.runAs(PaymentsTestData.admin()) {
 			String body = PaymentsTestData.stripeEvent('evt_8', 'charge.refunded', new Map<String, Object>());

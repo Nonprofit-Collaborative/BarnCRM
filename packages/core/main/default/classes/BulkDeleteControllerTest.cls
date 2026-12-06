@@ -314,4 +314,45 @@ private class BulkDeleteControllerTest {
 			}
 		}
 	}
+
+	@IsTest
+	static void everyStartAndUndoIsRefusedWhileDataManagerIsOff() {
+		System.runAs(TestUsers.admin()) {
+			makeVolunteers(3);
+		}
+		System.runAs(deleter()) {
+			TestDataFactory.putSetting('Data_Manager_Enabled__c', false);
+			String off = BarnHelp.text(
+				'Core',
+				'Core_Feature_ToolOff',
+				new List<Object>{ FeatureController.nameOf(FeatureSwitchService.DATA_MANAGER) }
+			);
+			List<String> refused = new List<String>();
+
+			try {
+				BulkDeleteController.start(VOLUNTEERS, 3);
+			} catch (AuraHandledException expected) {
+				refused.add(expected.getMessage());
+			}
+			try {
+				BulkDeleteController.startArchive(VOLUNTEERS, 3, null, null);
+			} catch (AuraHandledException expected) {
+				refused.add(expected.getMessage());
+			}
+			try {
+				BulkDeleteController.startFile(UserInfo.getUserId(), 3);
+			} catch (AuraHandledException expected) {
+				refused.add(expected.getMessage());
+			}
+			try {
+				BulkDeleteController.undo(UserInfo.getUserId(), 3);
+			} catch (AuraHandledException expected) {
+				refused.add(expected.getMessage());
+			}
+
+			Assert.areEqual(new List<String>{ off, off, off, off }, refused, 'Each refused as the off panel says');
+			Assert.areEqual(3, [SELECT COUNT() FROM Contact WHERE Title = 'Volunteer'], 'Nothing deleted');
+			Assert.isNotNull(BulkDeleteController.preview(VOLUNTEERS), 'A preview still reads');
+		}
+	}
 }

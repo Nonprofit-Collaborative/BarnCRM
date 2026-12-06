@@ -28,6 +28,13 @@ public with sharing class FormSubmissionReceipt {
 	/** Every record the submission wrote or matched, by the record key the form gives it. */
 	@NamespaceAccessible
 	public Map<String, Id> recordIds = new Map<String, Id>();
+	/**
+	 * True when the answers came from a public link that carried no checked signed claim, so the
+	 * person was matched only by what was typed: a module must not change that person's records
+	 * from it. False for staff, signed links and signed-in callers.
+	 */
+	@NamespaceAccessible
+	public Boolean anonymous = false;
 
 	@NamespaceAccessible
 	public FormSubmissionReceipt() {

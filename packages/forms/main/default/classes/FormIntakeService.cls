@@ -102,14 +102,28 @@ public without sharing class FormIntakeService {
 	/** The reserved answer key that keeps a page's payment with its submission. */
 	public static final String PAYMENT_KEY = '_payment';
 
-	/** The form to fill in, or null when it is not published or not public. */
+	/**
+	 * Whether BarnCRM Forms is turned off in the Module Manager: then no public form, page or
+	 * list is served and nothing is stored, until it is turned on again.
+	 */
+	private static Boolean turnedOff() {
+		return ModuleManagerService.turnedOff().contains(FormsPostInstall.MODULE_KEY.toLowerCase());
+	}
+
+	/** The form to fill in, or null when it is not published or not public, or Forms is off. */
 	public static PublicForm load(Id formId) {
+		if (turnedOff()) {
+			return null;
+		}
 		Form_Version__c version = latestPublicVersion(formId);
 		return version == null ? null : viewOf(version);
 	}
 
 	/** The form opened from a record's link (`<id>.<claim>`): only `linkExpired` once its claim is too old. */
 	public static PublicForm load(Id formId, String recordId) {
+		if (turnedOff()) {
+			return null;
+		}
 		Id given = idOrNull(idPart(recordId));
 		if (given != null && claimRefusal(formId, given, claimPart(recordId)) == LINK_EXPIRED) {
 			PublicForm expired = new PublicForm();
@@ -129,6 +143,9 @@ public without sharing class FormIntakeService {
 	 * past Days a Personal Link Works gets only `{"linkExpired":true}`.
 	 */
 	public static String publicPage(String recordId) {
+		if (turnedOff()) {
+			return null;
+		}
 		Id given = idOrNull(idPart(recordId));
 		String claim = claimPart(recordId);
 		Boolean signed = false;
@@ -163,6 +180,9 @@ public without sharing class FormIntakeService {
 
 	/** A module's public list of one kind of page, as JSON, or null when none offers it. */
 	public static String publicList(String kind) {
+		if (turnedOff()) {
+			return null;
+		}
 		Map<String, Object> listed = PublicPageExtensions.listPage(kind);
 		return listed == null ? null : JSON.serialize(listed);
 	}
@@ -172,6 +192,9 @@ public without sharing class FormIntakeService {
 	 * or null when the link is unknown or expired or the form is no longer public.
 	 */
 	public static PublicForm resume(Id formId, String token) {
+		if (turnedOff()) {
+			return null;
+		}
 		Form_Draft__c draft = draftFor(token);
 		if (draft == null || draft.Form__c != formId || draft.Form_Version__c == null) {
 			return null;
@@ -410,6 +433,10 @@ public without sharing class FormIntakeService {
 	 * status saying why: Expired, Closed, Retry or Busy.
 	 */
 	private static Form_Version__c checked(String ticket, Receipt receipt) {
+		if (turnedOff()) {
+			receipt.status = CLOSED;
+			return null;
+		}
 		List<String> parts = String.isBlank(ticket) ? new List<String>() : ticket.split(':');
 		Form_Version__c version = parts.size() == 3 ? versionOf(parts[0]) : null;
 		if (version == null || !isOpen(version)) {

@@ -261,7 +261,9 @@ or key.
 **What the receiver refuses, with an empty answer:** a post with no token, a wrong token or a
 recipe never published (404, nothing kept); a body over 131,072 characters (413); a body that is
 neither JSON nor form fields (415, or 400 when unreadable); a post past the hourly cap (429). A
-Paused recipe still keeps posts, up to its cap, and runs them when you select **Resume**.
+Paused recipe still keeps posts, up to its cap, and runs them when you select **Resume**. While
+BarnCRM Integration Builder is turned off in the Module Manager, every post is answered 404 and
+nothing is kept; the app's own retries decide whether it is sent again.
 
 **Keep a stolen token from doing harm.** Anyone with the token can post data, so a post is
 untrusted: it can only do what the recipe's steps do, and a value holding a Salesforce merge
@@ -769,6 +771,18 @@ Run As, never as the person whose flow started it, so the flow needs no access t
 the recipe gains none from the flow. **Apply a Saved Map** saves at once as the person running
 the flow, with their own access: it updates the record given, or finds the record through the
 map's Match, or creates one.
+
+Because the recipe runs with its own identity, the action checks who is asking before it
+queues anything, whoever built the flow or agent topic it sits in:
+
+- **A recipe whose Run As is System** is queued only when the person running the flow holds the
+  **Manage BarnCRM Integration Builder** permission (in the BarnCRM Integration Builder Admin
+  permission set). For anyone else Queued is false and Message says so. To let everyone who runs
+  the flow start the recipe, choose BarnCRM Automation or Integration User as its Run As.
+- **For any other Run As**, the record Ids given (Record Id and Record Ids) are checked against
+  what the person running the flow can see, and the ones they cannot read are left out before
+  the run is queued. The run is still queued; Message says how many records were left out. A
+  System recipe started by a holder of the permission gets every record given.
 
 ## Where Used
 

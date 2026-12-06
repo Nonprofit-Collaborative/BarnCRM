@@ -89,6 +89,31 @@ private class FormSubmitServiceTest {
 			Assert.areEqual(1, FormsTestModule.heard.size(), 'The module heard it');
 			Assert.areEqual(person.Id, FormsTestModule.heard[0].personId, 'With the person');
 			Assert.areEqual(link.Id, FormsTestModule.heard[0].recordIds.get('link'), 'And every record');
+			Assert.isFalse(FormsTestModule.heard[0].anonymous, 'A staff submission is not anonymous');
+		}
+	}
+
+	@IsTest
+	static void onlyAPublicAnswerWithoutASignedClaimIsAnonymous() {
+		System.runAs(admin()) {
+			AccountKindsTestData.useRecordTypeTheUserCanUse();
+			Account gala = AccountKindsTestData.organization('Zzform Spring Gala');
+			insert as user gala;
+			FormsTestModule.register();
+			Form_Submission__c open = new Form_Submission__c(Source__c = FormIntakeService.SOURCE_PUBLIC);
+			Form_Submission__c staff = new Form_Submission__c(Source__c = 'Staff');
+
+			Assert.isTrue(FormSubmitService.isAnonymous(open, null), 'A public answer with no record is anonymous');
+			Assert.isTrue(
+				FormSubmitService.isAnonymous(open, gala.Id),
+				'A public answer naming a record that asks for no signed claim is anonymous'
+			);
+			Assert.isFalse(FormSubmitService.isAnonymous(staff, gala.Id), 'A staff answer is not anonymous');
+			FormsTestModule.signed = true;
+			Assert.isFalse(
+				FormSubmitService.isAnonymous(open, gala.Id),
+				'A public answer naming a record that needs a signed claim passed the claim check at intake'
+			);
 		}
 	}
 

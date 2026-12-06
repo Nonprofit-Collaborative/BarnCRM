@@ -369,4 +369,17 @@ public with sharing class FeatureSwitchService {
 		}
 		return hidden;
 	}
+
+	/**
+	 * Refuses, with the words the tool's off panel shows, while the switch is off: called first
+	 * by a tool's entry points that change records, so turning the tool off stops them and not
+	 * only its pages. Reads stay open.
+	 */
+	public static void requireOn(String key) {
+		if (!isOn(key)) {
+			throw new FeatureSwitchException(
+				BarnHelp.text('Core', 'Core_Feature_ToolOff', new List<Object>{ FeatureController.nameOf(key) })
+			);
+		}
+	}
 }

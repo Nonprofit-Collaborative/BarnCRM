@@ -771,4 +771,44 @@ private class ImportControllerTest {
 			}
 		}
 	}
+
+	@IsTest
+	static void commitTrialAndUndoAreRefusedWhileDataManagerIsOffButNotForTheMigrationAssistant() {
+		System.runAs(TestUsers.admin()) {
+			ImportController.permissionOverride = true;
+			TestDataFactory.putSetting('Data_Manager_Enabled__c', false);
+			String off = BarnHelp.text(
+				'Core',
+				'Core_Feature_ToolOff',
+				new List<Object>{ FeatureController.nameOf(FeatureSwitchService.DATA_MANAGER) }
+			);
+			String noBatch = UserInfo.getUserId();
+			List<String> refused = new List<String>();
+
+			try {
+				ImportController.startCommit(noBatch);
+			} catch (AuraHandledException expected) {
+				refused.add(expected.getMessage());
+			}
+			try {
+				ImportController.startTrial(noBatch, 5);
+			} catch (AuraHandledException expected) {
+				refused.add(expected.getMessage());
+			}
+			try {
+				ImportController.startUndo(noBatch, 5);
+			} catch (AuraHandledException expected) {
+				refused.add(expected.getMessage());
+			}
+			String fromAssistant;
+			try {
+				ImportController.commitBatch(noBatch);
+			} catch (AuraHandledException expected) {
+				fromAssistant = expected.getMessage();
+			}
+
+			Assert.areEqual(new List<String>{ off, off, off }, refused, 'Each refused as the off panel says');
+			Assert.areNotEqual(off, fromAssistant, 'The Migration Assistant does not wait on the Data Manager switch');
+		}
+	}
 }

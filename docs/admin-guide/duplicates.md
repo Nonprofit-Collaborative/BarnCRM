@@ -45,7 +45,8 @@ There is nothing to install, but on a new install the **Duplicate Manager** feat
 until you turn it on: tick **Turn on Duplicate Manager** in **BarnCRM Settings**, **Duplicate
 Manager**, and save (or leave it ticked in Start BarnCRM); untick it to turn it off again.
 See [BarnCRM Settings](barncrm-settings.md#turn-on-switches). While it is off the **Duplicate
-Manager** page says so. Salesforce switches on its standard duplicate rules
+Manager** page says so, and starting a scan, dismissing a suggestion or merging two households
+is refused with the same words, wherever it is asked from. Salesforce switches on its standard duplicate rules
 for people and accounts in every new org, and BarnCRM uses them. There is one permission
 step, because of a Salesforce licensing rule:
 

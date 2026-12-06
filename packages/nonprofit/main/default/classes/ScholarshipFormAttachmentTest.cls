@@ -78,6 +78,77 @@ private class ScholarshipFormAttachmentTest {
 	}
 
 	@IsTest
+	static void anAnonymousAnswerNeverChangesAnApplicationOnFile() {
+		System.runAs(ScholarshipsTestData.admin()) {
+			Award_Cycle__c cycle = ScholarshipsTestData.cycle(null, RULES);
+			Contact lee = ScholarshipsTestData.person('Lee');
+			Contact sam = ScholarshipsTestData.person('Sam');
+			Award_Application__c onFile = ScholarshipsTestData.application(cycle.Id, lee.Id, 'Ineligible');
+			ScholarshipFormAttachment seam = new ScholarshipFormAttachment();
+			Map<String, Object> meets = new Map<String, Object>{ 'gpa' => 4, 'enrolled' => true };
+			FormSubmissionReceipt tamper = receipt(cycle.Id, lee.Id, meets);
+			tamper.anonymous = true;
+			FormSubmissionReceipt fresh = receipt(cycle.Id, sam.Id, meets);
+			fresh.anonymous = true;
+
+			Test.startTest();
+			try {
+				seam.received(tamper);
+				Assert.fail('An anonymous answer matching an application on file is refused');
+			} catch (Scholarships.ScholarshipException expected) {
+				Assert.areEqual(
+					BarnHelp.text('Scholarships', 'Scholarships_Form_AnonymousMatch'),
+					expected.getMessage(),
+					'Refused in plain words, so the submission waits in Needs Review'
+				);
+			}
+			seam.received(fresh);
+			Test.stopTest();
+
+			Award_Application__c kept = [
+				SELECT Status__c, Answers__c
+				FROM Award_Application__c
+				WHERE Id = :onFile.Id
+			];
+			Assert.areEqual('Ineligible', kept.Status__c, 'The status on file is unchanged');
+			Assert.isNull(kept.Answers__c, 'The answers on file are unchanged');
+			List<Award_Application__c> samApplied = [
+				SELECT Status__c
+				FROM Award_Application__c
+				WHERE Cycle__c = :cycle.Id AND Contact__c = :sam.Id
+			];
+			Assert.areEqual(1, samApplied.size(), 'An anonymous answer with no application on file still applies');
+			Assert.areEqual('Eligible', samApplied[0].Status__c, 'With its eligibility');
+		}
+	}
+
+	@IsTest
+	static void aSignedLinkAndStaffStillUpdateTheApplication() {
+		System.runAs(ScholarshipsTestData.admin()) {
+			Award_Cycle__c cycle = ScholarshipsTestData.cycle(null, RULES);
+			Contact lee = ScholarshipsTestData.person('Lee');
+			Contact sam = ScholarshipsTestData.person('Sam');
+			Award_Application__c leeDraft = ScholarshipsTestData.application(cycle.Id, lee.Id, 'Draft');
+			Award_Application__c samOnFile = ScholarshipsTestData.application(cycle.Id, sam.Id, 'Ineligible');
+			ScholarshipFormAttachment seam = new ScholarshipFormAttachment();
+			Map<String, Object> meets = new Map<String, Object>{ 'gpa' => 4, 'enrolled' => true };
+
+			Test.startTest();
+			// A signed link names the application itself; staff answers are never anonymous.
+			seam.received(receipt(leeDraft.Id, lee.Id, meets));
+			seam.received(receipt(cycle.Id, sam.Id, meets));
+			Test.stopTest();
+
+			Map<Id, Award_Application__c> rows = new Map<Id, Award_Application__c>(
+				[SELECT Status__c FROM Award_Application__c WHERE Cycle__c = :cycle.Id]
+			);
+			Assert.areEqual(2, rows.size(), 'No second application made');
+			Assert.areEqual('Eligible', rows.get(leeDraft.Id).Status__c, 'The signed link filled the draft');
+			Assert.areEqual('Eligible', rows.get(samOnFile.Id).Status__c, 'Staff updated the application on file');
+		}
+	}
+
+	@IsTest
 	static void aDraftIsFilledAndAReportFillsItsRequirement() {
 		System.runAs(ScholarshipsTestData.admin()) {
 			Award_Cycle__c cycle = ScholarshipsTestData.cycle(null, RULES);

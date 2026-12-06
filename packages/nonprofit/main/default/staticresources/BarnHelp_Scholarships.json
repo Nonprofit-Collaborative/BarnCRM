@@ -17,6 +17,7 @@
     "Scholarships_Export_TooMany": "More than {0} disbursements fall in these dates. Choose a shorter date range and export each part.",
     "Scholarships_Letter_Title": "Award letter {0}",
     "Scholarships_Letter_Default": "{Date}\n\nDear {Recipient},\n\nWe are pleased to tell you that you have been awarded {Amount} from {Program} ({Cycle}).\n\n{Conditions}\n\nPlease let us know that you accept this award.\n\nWith congratulations,\n{Organization}",
+    "Scholarships_Form_AnonymousMatch": "These answers came from the cycle's public link and match a person who already has an application in this cycle, so that application was not changed. Check who sent them, then copy what belongs on the application by hand.",
     "Scholarships_Paid_Held": "A condition of this award is still open. Mark it Met or Waived before marking this disbursement Paid.",
     "Scholarships_Portal_Accepted": "Thank you. Your award is accepted.",
     "Scholarships_Portal_AlreadyApplied": "You have already applied to this cycle. Find it under My Applications.",

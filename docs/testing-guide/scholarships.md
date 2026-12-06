@@ -36,6 +36,7 @@ two users with the Team Member role (reviewer A and reviewer B), and a public gr
 | 2 | Open the link in a private window; submit as a new person with gpa 3.5 and a small PDF. | Thank-you page. |
 | 3 | Open the cycle's Applications. | One application, Status Eligible, Applicant the new person, Submitted Date today, the PDF in Files, the answers in Form Answers. |
 | 4 | Submit again with another new person and gpa 2.0. | A second application, Status Ineligible; Eligibility Notes names the gpa rule. |
+| 5 | From the public link again, submit with the first person's name and email and gpa 1.0; wait for public submissions to be processed. | The first application is unchanged (still Eligible, same answers); the Form Submission is Needs Review with a message that the answers match a person who already has an application in this cycle. |
 
 **Cleanup:** None (used by T-SG-03).
 
