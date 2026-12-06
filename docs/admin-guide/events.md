@@ -99,6 +99,25 @@ related lists in the sidebar. The **Details** tab holds the event's fields:
 | Capacity | The most people it can take; empty for no limit. |
 | Registration Opens, Registration Closes | When registration is taken; Closes must be after Opens. |
 | Series | On a repeated occurrence, the first event of its series. |
+| Appeal ID | Optional: the Fundraising appeal this event raises money for. See [The Event's Appeal](#the-events-appeal). |
+
+### Event Features
+
+Every event shows the **Details**, **Tickets**, **Registrations** and **Check-In** tabs. The
+other tabs show only on an event that uses them: tick them in the **Event Features** section of
+the event's details. A 20-person workshop leaves them all off; a conference ticks them all.
+
+| Event feature | Shows the tab |
+|---|---|
+| Agenda | Agenda (tracks and sessions) |
+| Speakers | Speakers |
+| Call for Speakers | Applications |
+| Seating | Seating |
+| Badges | Badges |
+| Sponsors | Sponsors (sponsors and partners) |
+
+A new event starts with every feature off. Clearing a feature hides its tab only: the event's
+sessions, speakers, tables or sponsors stay, and come back when the feature is ticked again.
 
 ### Tickets
 
@@ -255,12 +274,15 @@ new sponsor at that level starts with. A line that starts with Logo, Booth or Pa
 any other line is type Other.
 
 To add a sponsor, optionally choose a **Level**, then pick the organization in **Add Sponsor**. The
-organization is a Core account. The sponsor starts as **Prospect**, with the level's amount and the
-level's checklist; an organization can sponsor an event once. A sponsor's row menu has **Edit**
-(level, status, amount, contact, notes and the linked record), **Add Deliverable** and **Remove**
-(which removes its checklist). Each checklist item has its own status: Pending, Requested,
-Received or Done; the **Deliverables** column shows how many are done. The line above the table
-adds up the amounts of **Committed** and **Confirmed** sponsors.
+organization is a Core account. The sponsor starts as **Prospect**, of **Type** Sponsorship, with the
+level's amount as **Expected** and the level's checklist; an organization can sponsor an event once.
+A sponsor's row menu has **Edit** (type, level, status, expected, received, contact, notes and the
+linked record), **Add Deliverable** and **Remove** (which removes its checklist). The same record
+holds a partner, a grant for the event or an in-kind gift: set its **Type** (Sponsorship, Partner,
+Grant, In-Kind, Other). **Received** is what has come in so far; the Budget panel counts it. Each
+checklist item has its own status: Pending, Requested, Received or Done; the **Deliverables** column
+shows how many are done. The line above the table adds up the Expected amounts of **Committed** and
+**Confirmed** sponsors.
 
 | Sponsor status | Meaning |
 |---|---|
@@ -269,7 +291,7 @@ adds up the amounts of **Committed** and **Confirmed** sponsors.
 | Confirmed | The commitment is in hand; counted. |
 | Declined | Said no; not counted. |
 
-BarnCRM takes no payments: the amount is what the sponsor has agreed to give. To tie a sponsorship
+BarnCRM takes no payments: Expected is what the sponsor has agreed to give. To tie a sponsorship
 to the money, paste the record identifier of the Fundraising gift or commitment, or the Grants award,
 into **Linked Record** on the sponsor (**Edit**). When Fundraising or Grants is installed and you can
 read that record, its name shows under the sponsor; otherwise nothing shows. Sponsorship needs
@@ -552,19 +574,32 @@ The **Budget** panel on the event's **Details** tab, under the dashboard, tracks
   Beverage, Audio Visual, Speakers, Travel, Marketing, Printing, Staff, Technology, Other), a
   **Budgeted** amount, the **Actual** spent, a **Vendor**, a **Status** (Planned, Committed, Paid)
   and a **Due Date**. **Add Expense** adds one; a line's menu edits or removes it.
-- **Funding** is money a sponsor or partner gives toward the event: its **Source**, a **Type**
-  (Sponsorship, Partner Funds (MDF), Grant, In-Kind, Other), an optional **Partner Organization**
-  and **Sponsor**, what is **Expected** and what is **Received**. **Add Funding** adds one.
+- **Funding** lists the event's sponsors and partners, the same records as the Sponsors tab, except
+  any that **Declined**: each with its **Type** (Sponsorship, Partner, Grant, In-Kind, Other), its
+  **Organization**, what is **Expected** and what is **Received**. **Add Funding** adds one (a
+  partner's contribution or a grant for the event, say); a line's menu edits or removes it. A
+  sponsorship is entered once, on either page, and counted once.
 - The panel shows budgeted against actual for each category, funding expected against received,
   and **Net Cost**: actual spend less funding received and the registrations' amount paid (shown
   as **Paid online**: it counts only payments taken through Paid Registration, not money you
-  collected outside BarnCRM; record that as Funding). Below
+  collected outside BarnCRM; record that as a sponsor or partner's Received). Below
   it, **Budgeted Net Cost** uses budgeted spend and expected funding. The event dashboard shows Net
   Cost too.
+- **Raised through the appeal**: when the event names a Fundraising appeal, the appeal's name and
+  its **Total Raised**, linked to the appeal, so event staff and development staff read the same
+  number. See [The Event's Appeal](#the-events-appeal).
 
-A sponsor's amount on the Sponsors tab is what they agreed to give; it is not counted until you
-record the money as funding (Type Sponsorship, with the sponsor picked), so nothing is counted
-twice. Events Read Only see the panel; Events Staff and Admin add and change lines.
+Events Read Only see the panel; Events Staff and Admin add and change lines.
+
+### The Event's Appeal
+
+A gala or fundraising event is often an appeal in Fundraising too. To link them, open the appeal,
+copy its record ID (the 18 characters after `/Appeal__c/` in the address bar), and paste it into
+**Appeal ID** on the event's **Details** (**Edit**). The Budget panel then shows what the appeal has
+raised. Gifts are recorded on the appeal in Fundraising; the event only reads the appeal's total.
+
+The link is optional. Events never needs Fundraising: without it, or for someone who cannot read
+appeals, or when the ID is not an appeal's, the panel says nothing about an appeal.
 
 ## Settings
 
@@ -666,6 +701,17 @@ changes in Summit are not copied, so change the attendee in BarnCRM. Registratio
 imported (for example two people match) are counted in a Warning in the **Error Log** and tried
 again while they stay recently changed. Summit's own handling of people outside its contact field
 is left alone.
+
+## Events at a Glance
+
+In the **BarnCRM Console** app, a person or organization opens on Core's page. Events adds an
+**Events at a Glance** card to that page's glance area (the record glance seam). For a person:
+**Next Event** and **Next Event Date** (the next event they are registered for) and **Attended
+This Year**. For an organization: **Attended This Year by Its People** (attendees whose
+**Primary Affiliation** is the organization) and **Events Sponsored This Year** (sponsor records
+not declined). It reads the attendee and sponsor records themselves, so a report on them shows
+the same. A record with nothing to show gets no card, and nor does anyone who cannot read
+attendees. There is nothing to set up.
 
 ## Not Yet
 

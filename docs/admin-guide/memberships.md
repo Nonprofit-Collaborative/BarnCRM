@@ -75,6 +75,8 @@ BarnCRM gives the Memberships permission sets from the roles on the **Access** p
    - **Type** and **Tier**: optional, to group levels (Type Household, Tier 2, say). Tier 1 is
      the entry tier.
    - **Dues**: what one term costs.
+   - **Benefits**: optional, what a member at this level receives (a newsletter, free admission,
+     a discount), one per line. Staff read it on the level.
    - **Term Months**: how long a term lasts (default 12). Enter **0** for a membership that does
      not expire, such as a lifetime membership.
    - **Grace Days**: how long a member stays in **Grace** after the end before **Lapsed**
@@ -212,6 +214,15 @@ membership terms (their account, primary contact, dates and level), each with So
 membership that has not ended is Current, one that has ended is Lapsed. Dues are not copied
 (Essentials keeps prices in price books): enter them on each level. Essentials itself is never
 changed; retire it with the kit's checklist when you are ready.
+
+## Membership at a Glance
+
+In the **BarnCRM Console** app, a person, household or organization opens on Core's page.
+Memberships adds a **Membership at a Glance** card to that page's glance area (the record glance
+seam): the **Level**, **Status** and **End Date** of the current membership (or the latest one when
+none is current). It reads the membership records themselves, so a report on memberships shows
+the same. A record with no membership gets no card, and nor does anyone who cannot read
+memberships. There is nothing to set up.
 
 ## Sample Data
 

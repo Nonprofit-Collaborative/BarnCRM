@@ -1,8 +1,9 @@
 /**
- * The GDPR records: the nightly step reminds once of a
+ * The GDPR records: with Data protection (GDPR) on, the nightly step reminds once of a
  * DPIA review, an open data subject request and an unreported breach, leaves a breach judged
- * unlikely to be a risk alone, links an erasure to its request by reference, and the
- * Governance Hub page lists open requests and unreported breaches.
+ * unlikely to be a risk alone, and the Governance Hub page lists open requests and unreported
+ * breaches; with it off (the default) neither happens. An erasure is linked to its request by
+ * reference either way.
  */
 @IsTest(testFor='ApexClass:HubReminders, ApexClass:CorporateHubController')
 private class HubDataProtectionTest {
@@ -38,6 +39,7 @@ private class HubDataProtectionTest {
 	@IsTest
 	static void eachRecordIsRemindedOnceAndALowRiskBreachIsNot() {
 		System.runAs(TestUsers.adminWith(ADMIN_SET)) {
+			ModuleSettings.setForTest('CorporateHub_Data_Protection_Enabled', true);
 			insert new Processing_Activity__c(
 				Name = 'Donor records',
 				Status__c = 'Active',
@@ -94,8 +96,28 @@ private class HubDataProtectionTest {
 	}
 
 	@IsTest
+	static void withDataProtectionOffNothingIsRemindedOrListed() {
+		System.runAs(TestUsers.adminWith(ADMIN_SET)) {
+			request('Access');
+			breach('Risk');
+			// Logging the breach rings its own bell; only the morning run is measured here.
+			HubReminders.sentTitles.clear();
+
+			Test.startTest();
+			new HubReminders().execute(null);
+			CorporateHubController.Home home = CorporateHubController.getHome();
+			Test.stopTest();
+
+			Assert.isTrue(HubReminders.sentTitles.isEmpty(), 'No data protection reminders while it is off');
+			Assert.isFalse(home.dataProtection, 'The page hides the data protection lists');
+			Assert.isTrue(home.privacy.isEmpty(), 'And its Data Protection section');
+		}
+	}
+
+	@IsTest
 	static void thePageListsOpenRequestsAndUnreportedBreaches() {
 		System.runAs(TestUsers.adminWith(ADMIN_SET)) {
+			ModuleSettings.setForTest('CorporateHub_Data_Protection_Enabled', true);
 			Data_Subject_Request__c open = request('Access');
 			Data_Breach__c risky = breach('High Risk');
 			Data_Breach__c reported = breach('Risk');

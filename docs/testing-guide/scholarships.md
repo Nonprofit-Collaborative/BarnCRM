@@ -179,3 +179,16 @@ two users with the Team Member role (reviewer A and reviewer B), and a public gr
 | 6 | At phone width, open the page. | Figures two to a row. |
 
 **Cleanup:** None.
+
+## T-SG-12: Scholarships at a Glance
+
+**Purpose:** confirm a recipient's page shows their awards in the BarnCRM Console app.
+**Prerequisites:** Scholarships sample data loaded; a Grantmaking Staff user; a sample recipient with an Accepted or Active award; a person whose only award is Declined; a Read Only user without Grantmaking.
+
+| Step | Action | Expected result |
+|---|---|---|
+| 1 | In **BarnCRM Console**, open the recipient. | **Scholarships at a Glance**: **Awards Held**, **Amount Awarded** and **Amount Paid** matching the awards on the person's related list (declined and cancelled left out). |
+| 2 | Open the person whose only award is Declined. | No card. |
+| 3 | As the user without Grantmaking, open the recipient. | No card. |
+
+**Cleanup:** None.

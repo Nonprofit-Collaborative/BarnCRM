@@ -59,6 +59,10 @@
         </div>
       </template>
 
+      <template lwc:if={home}>
+        <c-barn-tool-grid class="slds-var-m-bottom_medium" groups={listGroups} data-id="lists"></c-barn-tool-grid>
+      </template>
+
       <section class="slds-var-m-bottom_medium" data-id="requests">
         <h2 class="slds-text-heading_small slds-var-m-bottom_x-small">{labels.requests}</h2>
         <template lwc:if={hasRequests}>

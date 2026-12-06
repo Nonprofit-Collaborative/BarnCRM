@@ -51,6 +51,7 @@ public with sharing class HubReminders implements Schedulable {
 			today = Date.today();
 			settingDays = CorporateHubSettings.reminderDays();
 			Boolean remind = CorporateHubSettings.remindersEnabled();
+			Boolean remindPrivacy = remind && CorporateHubSettings.dataProtectionEnabled();
 			List<Agreement__c> agreements = agreements(remind);
 			List<Compliance_Obligation__c> obligations = new List<Compliance_Obligation__c>();
 			List<Hub_Document__c> documents = new List<Hub_Document__c>();
@@ -60,6 +61,8 @@ public with sharing class HubReminders implements Schedulable {
 				obligations = obligations();
 				documents = documents();
 				seats = seats();
+			}
+			if (remindPrivacy) {
 				privacy.addAll(dpiaReviews());
 				privacy.addAll(breaches());
 			}
@@ -68,7 +71,7 @@ public with sharing class HubReminders implements Schedulable {
 			save(documents);
 			save(seats);
 			save(privacy);
-			save(requests(remind));
+			save(requests(remindPrivacy));
 		} catch (Exception e) {
 			ErrorLogger.log(e, CONTEXT);
 		}

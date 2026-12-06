@@ -13,6 +13,7 @@ private class ProjectBillingTest {
 
 	/** Turns Create invoices on or off for the org. */
 	public static void billing(Boolean turnedOn) {
+		ModuleSettings.setForTest('Projects_PSA_Enabled', true);
 		ModuleSettings.setForTest('Projects_Billing_Enabled', turnedOn);
 		SettingsService.clearCaches();
 	}

@@ -41,9 +41,15 @@ public with sharing class CorporateHubController {
 		public List<Row> obligations = new List<Row>();
 		@AuraEnabled
 		public List<Row> agreements = new List<Row>();
-		/** Open data subject requests and breaches not yet reported, the person's share. */
+		/**
+		 * Open data subject requests and breaches not yet reported, the person's share; empty
+		 * while the Data protection (GDPR) setting is off.
+		 */
 		@AuraEnabled
 		public List<Row> privacy = new List<Row>();
+		/** The Data protection (GDPR) setting: the page shows the data protection lists. */
+		@AuraEnabled
+		public Boolean dataProtection = false;
 		@AuraEnabled
 		public Boolean canManage = false;
 		/** True when the person may create a board or committee and none exists yet. */
@@ -122,7 +128,10 @@ public with sharing class CorporateHubController {
 					row(agreement.Id, agreement.Name, due, agreement.Owner.Name, agreement.Organization__r?.Name, null)
 				);
 			}
-			addPrivacy(home);
+			home.dataProtection = CorporateHubSettings.dataProtectionEnabled();
+			if (home.dataProtection) {
+				addPrivacy(home);
+			}
 			home.figures.put(
 				'overdue',
 				[

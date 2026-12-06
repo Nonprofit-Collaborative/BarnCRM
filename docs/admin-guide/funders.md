@@ -52,9 +52,10 @@ finishes, BarnCRM does three things on its own:
 
 Then open the **BarnCRM Grants** app from the App Launcher. It opens on **Grants Home**, the
 module's home. Its tabs are **Grants Home**, **Grant Pipeline**, **Grant Calendar**,
-**Grant Finder**, **Grants**, **Grant Requirements**, **Grant Answers**,
-**Funder Report Templates** (admins only), **Grant Checklist**, **Reports** and **Error Log**; Grant Pipeline and
-Grants also join the BarnCRM apps. The morning reminder job is a step of
+**Grant Finder**, **Grants**, **Reports** and **Error Log**; Grant Pipeline and
+Grants also join the BarnCRM apps. The four setup lists, **Grant Requirements**, **Grant
+Answers**, **Funder Report Templates** (admins only) and **Grant Checklist Items**, open from
+tiles on Grants Home. The morning reminder job is a step of
 [BarnCRM Nightly Jobs](nightly-jobs.md), which a new install schedules; if Org Checkup says
 the nightly run is not scheduled, run its **Schedule all nightly jobs** fix once (see
 [Reminders](#reminders)).
@@ -91,10 +92,10 @@ On the **Grants** tab click **New** and fill in:
 | Funder | The organization you are asking. Required. Use the organization's own record, the one its gifts are on. |
 | Funder Contact | The program officer, if you know one. |
 | Stage | Where it stands (see below). Starts at Prospect. |
-| Amount Requested, Amount Awarded | What you asked for, and what they gave. |
+| Amount Requested, Amount Granted | What you asked for, and what they gave. |
 | Application Deadline | When the application or letter of inquiry is due. |
 | Submitted Date, Decision Date | Filled in for you as the stage moves, or type them. |
-| Award Start Date, Award End Date | The award period, once awarded. |
+| Grant Start Date, Grant End Date | The award period, once awarded. |
 | Purpose | What the money is for, in words you can reuse in a report. |
 | Next Step | The next thing to do. |
 | Owner | The staff member responsible. |
@@ -107,7 +108,7 @@ A grant's page groups its panels into tabs, on a phone too:
 | Tab | What is on it |
 |---|---|
 | Overview | The grant's details, and the Program and Fund cards (each only with its module). |
-| Money | The Award Schedule card, the Grant Payments list (Due Date, Amount, Status, Received Date; soonest due first) and the Restricted Fund Entries list (Type, Amount, Entry Date, Description; newest first). |
+| Money | The Payment Schedule card, the Grant Payments list (Due Date, Amount, Status, Received Date; soonest due first) and the Restricted Fund Entries list (Type, Amount, Entry Date, Description; newest first). |
 | Reporting | The Grant Requirements list (Type, Due Date, Status, Assigned To; soonest due first), the Logic Model Outcomes card (with Logic Model Builder) and the Funder Report card. |
 | Writing | The Answer Library card. |
 | Related | Every related list, including any your organization adds. |
@@ -124,14 +125,14 @@ it) carries. Every field is optional:
 | Field | What to put |
 |---|---|
 | Assistance Listing Number | The federal Assistance Listing number (formerly CFDA), for example 84.287: two digits, a point and three digits or capital letters. |
-| Award Number | The funder's number for the award: the FAIN on a direct federal award, the subaward number from a pass-through. |
+| Grant Number | The funder's number for the award: the FAIN on a direct federal award, the subaward number from a pass-through. |
 | Federal Agency | The federal agency the money comes from, also when it reaches you through a state or another pass-through. |
 | Indirect Cost Rate | The indirect (overhead) rate the award allows, from 0 to 100 percent. |
 | Match Required | The match or cost share you must put in. Leave it blank when there is none. |
 
 For federal money passed on by a state agency or another body, set **Funding Source** to
 **Federal Pass-Through**, make that body the **Funder**, and name the federal agency in **Federal
-Agency**. The period of performance is the award period (**Award Start Date** and **Award End
+Agency**. The period of performance is the award period (**Grant Start Date** and **Award End
 Date**). Drawdowns are recorded as money received in the fund ledger (restricted fund tracking).
 
 ### Stages
@@ -152,7 +153,7 @@ or **Withdrawn** fills an empty **Decision Date**. A date you typed is kept. To 
 with their own dates, switch **Grant: fill in the stage dates** off on the **Automation** page
 while you import, then on again.
 
-Changes to Stage, Amount Requested and Amount Awarded are kept in the grant's history.
+Changes to Stage, Amount Requested and Amount Granted are kept in the grant's history.
 
 ### A Funder With Grants Is Kept
 
@@ -202,9 +203,9 @@ The **Grant Pipeline** tab is where most people work:
   **Withdrawn** zones after the last column. Dragging works with a mouse, by touch (press and
   hold first) and by keyboard (Space, the arrow keys, Space; Escape cancels), and a screen
   reader hears each step. The menu stays for every move.
-- **Record the Award**: moving a grant to **Awarded** opens a dialog that also asks **Amount
-  Awarded** (the amount requested is filled in), **Award Start Date**, **Award End Date** and
-  **Restricted**, all optional. On save a message links to the grant, where the Award Schedule
+- **Record the Grant**: moving a grant to **Awarded** opens a dialog that also asks **Amount
+  Awarded** (the amount requested is filled in), **Grant Start Date**, **Grant End Date** and
+  **Restricted**, all optional. On save a message links to the grant, where the Payment Schedule
   card builds the payments.
 - **Everyone's Grants** or **My Grants**: all open grants, or only those you own.
 - **Upcoming Deadlines**: every open grant whose application deadline is past or within the next
@@ -222,8 +223,9 @@ and answers the questions a board asks
 about money, for the current fiscal year. Everyone with a Grants set sees it; it only reads, and
 it stores nothing. At the top, tiles show **Revenue This Fiscal Year**, **Awarded This Fiscal
 Year**, with Fundraising **Gifts to Funds**, and, with restricted fund tracking, **Restricted Grants:
-Balance**. Under them, a tile for each Grants tab the person can open (Grant Pipeline, Grant
-Calendar, Grants, Grant Requirements, Grant Answers and, for admins, Funder Report Templates).
+Balance**. Under them, a tile for each Grants page and list the person can open (Grant Pipeline,
+Grant Calendar, Grants, Grant Requirements, Grant Answers, Grant Checklist Items and, for admins,
+Funder Report Templates).
 Until the org has a grant, the page opens on **Track Your First Grant** for anyone who may create
 one, with **New Grant**, instead of empty figures.
 
@@ -302,7 +304,7 @@ Most applications ask the same questions: the mission, the need, the people serv
 are measured, the budget. Keep your best answers once, as **grant answers**, and copy them into
 each application instead of hunting through old proposals.
 
-On the **Grant Answers** tab click **New**:
+On **Grants Home**, click the **Grant Answers** tile, then **New**:
 
 | Field | What to put |
 |---|---|
@@ -329,7 +331,7 @@ in a browser to print it or save it as a PDF, or in a word processor to edit it 
 it. Nothing is saved in BarnCRM.
 
 BarnCRM ships one template, **Grant report**, copied in at install. To change it or add your own,
-open the **Funder Report Templates** tab (Grants Admin only):
+click the **Funder Report Templates** tile on **Grants Home** (Grants Admin only):
 
 | Field | What to put |
 |---|---|
@@ -379,7 +381,7 @@ it active in Setup, **Remote Site Settings**. To hide the search, turn **Turn on
 
 A **Grant Checklist Item** is one step you take on every application at a stage, for example
 "Ask the program officer about fit" at Prospect or "Attach the board list" at Applied. Admins
-keep them on the **Grant Checklist** tab:
+keep them in the **Grant Checklist Items** list, opened from its tile on **Grants Home**:
 
 | Field | What to put |
 |---|---|
@@ -411,16 +413,16 @@ access to the requirement.
 ## Budget Lines
 
 On a grant's **Money** tab, add the budget's lines in the **Budget Lines** list (for example
-Personnel, Supplies), each with **Amount Requested** and, once awarded, **Amount Awarded**. A
+Personnel, Supplies), each with **Amount Requested** and, once awarded, **Amount Granted**. A
 **Spent** restricted fund entry can name its **Budget Line**. The **Budget** card shows each
 line's requested, awarded, spent and remaining amounts, the line totals against the grant's
-Amount Requested and Amount Awarded (flagged when they differ), and spending not on a line.
+Amount Requested and Amount Granted (flagged when they differ), and spending not on a line.
 Grants Admin and Staff add and change lines; Read Only sees them.
 
 ## Renewals
 
 Tick **Renewable** on an award the funder may renew. Once the grant is **Awarded** and has an
-**Award End Date**, BarnCRM adds one **Renewal** requirement due 90 days before the end date (the
+**Grant End Date**, BarnCRM adds one **Renewal** requirement due 90 days before the end date (the
 **Days before an award ends to renew** setting; never before today), so it is reminded
 like any requirement; moving the end date moves it. The automation is **Grant: add the renewal
 requirement** on the Automation page.
@@ -459,14 +461,14 @@ people who can manage BarnCRM Settings and not while Grants is turned off:
 | **Grant applications are past their deadline** | Information | Open grants at Prospect, Letter of Inquiry or Invited to Apply whose Application Deadline has passed. | Open each linked grant: move it to Applied if it went in, set Withdrawn if you did not apply, or move the deadline if the funder extended it. |
 | **Grant requirements are overdue** | Information | Requirements still Not Started or In Progress whose Due Date has passed. | Open each linked requirement: mark it Submitted if it went in, Waived if the funder excused it, or move the due date if the funder agreed a new one. |
 
-## Award Schedules
+## Payment Schedules
 
 An award paid over several years, or in parts, has **payments**: each with a **Due Date**, an
 **Amount**, a **Status** (Expected, Received or Cancelled) and a **Received Date**. The grant
 shows **Amount Scheduled** (every payment not Cancelled) and **Amount Received**.
 
-The grant's page has an **Award Schedule** card. Once the grant is **Awarded** with an **Amount
-Awarded**, an **Award Start Date** and an **Award End Date**, and has no expected or received
+The grant's page has an **Payment Schedule** card. Once the grant is **Awarded** with an **Amount
+Awarded**, an **Grant Start Date** and an **Grant End Date**, and has no expected or received
 payment yet, the card offers **Build Schedule**. Until then it names only what is missing: the
 Awarded stage, one of those fields, or award dates in the wrong order. The card shows Amount
 Awarded, Amount Scheduled and Amount Received as tiles, with a bar for the share received.
@@ -529,6 +531,17 @@ requirements assigned to you). A month with nothing due says so and what puts en
 Deadlines**, plus payments with their amounts in your currency. **Print** prints the month
 without the app's header and navigation.
 
+## Grants at a Glance
+
+In the **BarnCRM Console** app, an organization or person opens on Core's page. Grants adds a
+**Grants at a Glance** card to that page's glance area (the record glance seam) for an
+organization that is a grant's **Funder**, or a person who is a grant's **Funder Contact**:
+**Open Grants** (not yet Awarded or Declined), **Granted This Fiscal Year** (the Amount Granted of
+grants awarded this fiscal year) and **Next Deadline** (the earliest upcoming application deadline
+of an open grant). It reads the grants themselves, so a grants report shows the same. A record
+with no grants gets no card, and nor does anyone who cannot read grants. There is nothing to set
+up.
+
 ## Sample Data
 
 **Load Sample Data** in BarnCRM Settings also loads eight sample grants to Core's sample
@@ -558,8 +571,8 @@ Do this as Maria, who holds the Admin role, with a second user, Dana, who has no
 4. Open **Grant Pipeline**. The grant is in the **Prospect** column, and in **Upcoming
    Deadlines**.
 5. From the card's menu choose **Move to Applied**. Open the grant: **Submitted Date** is today.
-6. Back on the board, choose **Move to Awarded**. In **Record the Award** accept 25,000, set
-   **Award Start Date** to January 1 next year and **Award End Date** to December 31 the year
+6. Back on the board, choose **Move to Awarded**. In **Record the Grant** accept 25,000, set
+   **Grant Start Date** to January 1 next year and **Grant End Date** to December 31 the year
    after, tick **Restricted** and click **Save**. The grant leaves the board, **Awarded This
    Fiscal Year** shows 25,000 and its **Decision Date** is today.
 7. Try to delete the organization. Salesforce refuses and names the grant.
@@ -569,13 +582,13 @@ Do this as Maria, who holds the Admin role, with a second user, Dana, who has no
    email, if you turned **Email reminders** on).
    Click **Mark Submitted**: the row leaves the list and the requirement's **Submitted Date** is
    today. Click **Undo**: it is back, not submitted; mark it again.
-10. Open the grant. On the **Award Schedule** card choose **Annual**: two payments of 12,500, a
+10. Open the grant. On the **Payment Schedule** card choose **Annual**: two payments of 12,500, a
     year apart. Click **Build Schedule**.
 11. Open **Grant Calendar** and move to January next year: the first payment is on January 1.
 12. Back on the grant, click **Mark Received** on the first payment. **Amount Received** and
     **Restricted Received** show 12,500, and the **Restricted Fund Entries** list has its Received
     entry. Add a Spent entry of 2,000: **Restricted Balance** shows 10,500.
-13. On **Grant Checklist**, add "Ask the program officer about fit", Stage **Prospect**, Days
+13. In **Grant Checklist Items** (a tile on Grants Home), add "Ask the program officer about fit", Stage **Prospect**, Days
     Before Deadline 7. Open **Grant Finder**, search "literacy" and click **Save to Pipeline** on
     a result: the new grant is at Prospect and its **Checklist** card shows the task.
 14. On the 2027 Literacy Grant, add a budget line "Tutors", requested and awarded 20,000, and set

@@ -328,7 +328,8 @@
     "Events_Registrations_EditBadge": "Edit Badge",
     "Events_Speakers_Checklist": "Checklist {0} of 3",
     "Events_Budget_Title": "Budget",
-    "Events_Budget_Intro": "What the event costs and what pays for it. A sponsor's amount counts only once you record the money as funding.",
+    "Events_Budget_Intro": "What the event costs and what pays for it. Funding lists the event's sponsors and partners that have not declined; what they have given counts once it is entered as Received.",
+    "Events_Budget_AppealRaised": "Raised through the appeal {0}: {1}",
     "Events_Budget_AddExpense": "Add Expense",
     "Events_Budget_AddFunding": "Add Funding",
     "Events_Budget_ExpensesEmpty": "No expense lines yet.",
@@ -370,6 +371,12 @@
     "Events_Applications_RemovePresenter": "Remove presenter {0}",
     "Events_Applications_PresenterLimit": "A proposal can name up to {0} more presenters.",
     "Events_Applications_PresenterTwice": "That person is already on this proposal.",
-    "Events_Applications_Hidden": "Hidden for blind review"
+    "Events_Applications_Hidden": "Hidden for blind review",
+    "Events_Glance_Title": "Events at a Glance",
+    "Events_Glance_NextEvent": "Next Event",
+    "Events_Glance_NextDate": "Next Event Date",
+    "Events_Glance_Attended": "Attended This Year",
+    "Events_Glance_PeopleAttended": "Attended This Year by Its People",
+    "Events_Glance_Sponsored": "Events Sponsored This Year"
   }
 }

@@ -61,10 +61,23 @@ private class ProjectRatesTest {
 	}
 
 	@IsTest
+	static void enablePsaOffHidesEveryPartButKeepsTheCostSetting() {
+		System.runAs(ProjectsTestData.admin()) {
+			turnOn(new Map<String, Object>{ 'Rates_Enabled__c' => true, 'Billing_Enabled__c' => true });
+			Assert.isFalse(ProjectsSettings.psaEnabled(), 'Enable PSA ships off');
+			Assert.isFalse(ProjectsSettings.ratesEnabled(), 'rate cards stay hidden while PSA is off');
+			Assert.isFalse(ProjectsSettings.billingEnabled(), 'invoices stay hidden while PSA is off');
+			Assert.isTrue(ProjectsSettings.ratesSetting(), 'the cost still follows the saved rate card setting');
+			turnOn(new Map<String, Object>{ 'PSA_Enabled__c' => true });
+			Assert.isTrue(ProjectsSettings.ratesEnabled(), 'turning PSA on shows the parts already turned on');
+		}
+	}
+
+	@IsTest
 	static void aPersonBeatsTheRoleWhichBeatsTheProjectAndCostIsResolvedSeparately() {
 		User developer = ProjectsTestData.staff('Developer');
 		System.runAs(ProjectsTestData.admin()) {
-			turnOn(new Map<String, Object>{ 'Rates_Enabled__c' => true });
+			turnOn(new Map<String, Object>{ 'PSA_Enabled__c' => true, 'Rates_Enabled__c' => true });
 			Project__c project = cards(developer);
 			Time_Entry__c now = entry(project.Id, developer.Id, Date.today(), 2);
 			Time_Entry__c before = entry(project.Id, developer.Id, Date.today().addDays(-45), 2);
@@ -88,7 +101,7 @@ private class ProjectRatesTest {
 	static void aCardChangeDoesNotRepriceButADateChangeDoesUntilApproved() {
 		User developer = ProjectsTestData.staff('Developer');
 		System.runAs(ProjectsTestData.admin()) {
-			turnOn(new Map<String, Object>{ 'Rates_Enabled__c' => true });
+			turnOn(new Map<String, Object>{ 'PSA_Enabled__c' => true, 'Rates_Enabled__c' => true });
 			Project__c project = cards(developer);
 			Time_Entry__c logged = entry(project.Id, developer.Id, Date.today(), 4);
 			insert logged;
@@ -138,7 +151,7 @@ private class ProjectRatesTest {
 	static void twoHundredEntriesAreStampedTogether() {
 		User developer = ProjectsTestData.staff('Developer');
 		System.runAs(ProjectsTestData.admin()) {
-			turnOn(new Map<String, Object>{ 'Rates_Enabled__c' => true });
+			turnOn(new Map<String, Object>{ 'PSA_Enabled__c' => true, 'Rates_Enabled__c' => true });
 			Project__c project = cards(developer);
 			List<Time_Entry__c> entries = new List<Time_Entry__c>();
 			for (Integer i = 0; i < 200; i++) {
@@ -174,7 +187,7 @@ private class ProjectRatesTest {
 			}
 			insert older;
 			update new Time_Entry__c(Id = older[0].Id, Status__c = 'Approved');
-			turnOn(new Map<String, Object>{ 'Rates_Enabled__c' => true });
+			turnOn(new Map<String, Object>{ 'PSA_Enabled__c' => true, 'Rates_Enabled__c' => true });
 
 			Integer filled = ProjectRates.applyRates();
 

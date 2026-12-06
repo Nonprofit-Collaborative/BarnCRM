@@ -152,7 +152,7 @@ Developer; the project's Hourly Rate 100.
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Log 2 hours as staff A. Turn on **Use rate cards** in BarnCRM Settings, Projects, after step 1 only. | The entry from step 1 has no Bill Rate. |
+| 1 | Log 2 hours as staff A. Turn on **Use rate cards** in BarnCRM Settings, Projects, after step 1 only, with **Enable PSA** still off. Reload Projects Home. | The entry from step 1 has no Bill Rate. No Apply Rates button and no PSA tiles on Projects Home. Turn on **Enable PSA** and save. |
 | 2 | Project Rates tab: add a Role rate Developer, Bill Rate 150, Cost Rate 80, Effective From 60 days ago. Add a Person rate for staff A, Bill Rate 175, no Cost Rate, Effective From 30 days ago. | Both saved. A rate with both a Person and a Role is refused. |
 | 3 | Projects Home, **Apply Rates**. | "Time entries given rates: 1." The step 1 entry now has Bill Rate 175 and Amount 350; Cost Rate is visible to admin only (80). |
 | 4 | As staff A, log 1 hour today. As the admin, log 1 hour. | Staff A: Bill Rate 175, Cost Rate 80. Admin: Bill Rate 100 (the project rate), no Cost Rate. |

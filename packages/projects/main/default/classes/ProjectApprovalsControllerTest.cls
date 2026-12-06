@@ -25,7 +25,11 @@ private class ProjectApprovalsControllerTest {
 	private static void turnOn() {
 		SettingsService.saveValues(
 			'Projects_Settings__c',
-			new Map<String, Object>{ 'Approvals_Enabled__c' => true, 'Expenses_Enabled__c' => true }
+			new Map<String, Object>{
+				'PSA_Enabled__c' => true,
+				'Approvals_Enabled__c' => true,
+				'Expenses_Enabled__c' => true
+			}
 		);
 	}
 

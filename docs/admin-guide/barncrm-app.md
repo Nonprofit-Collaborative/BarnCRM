@@ -9,11 +9,11 @@ Five serve every organization, nonprofit or for-profit; four are for nonprofits.
 |---|---|---|---|
 | **BarnCRM Console** | Universal | Everyone with a BarnCRM role | Home, Contacts, Households, Organizations, Accounts, Addresses, Relationships, Affiliations, Household Members, Data Manager, then the everyday pages of modules with no app of their own (Forms, Form Submissions, Logic Model Builder, Payments, Advanced Reporting) and of Grantmaking (Scholarships and Awards) |
 | **BarnCRM Admin Console** | Universal | The BarnCRM Admin role only | BarnCRM Settings, Data Manager, Duplicate Manager, Automation Control, every installed module's admin pages (among them Form Builder Home and Forms, Portal Builder Home, Portals and Portal Accesses, and Integration Builder), Job History, Error Log |
-| **BarnCRM Members and Partners** | Universal | Governance Hub and Memberships role holders | Governance Hub Home, Library Documents, Compliance Obligations, Agreements, Boards and Committees, Board Meetings, Processing Activities, Data Subject Requests, Data Breaches, Memberships Home, Memberships, Membership Levels, Reports, Dashboards |
+| **BarnCRM Members and Partners** | Universal | Governance Hub and Memberships role holders | Governance Hub Home (with tiles for Library Documents, Compliance Obligations, Agreements and, with Data protection (GDPR) on, the data protection lists), Boards and Committees, Board Meetings, Memberships Home, Memberships, Membership Levels, Reports, Dashboards |
 | **BarnCRM Events** | Universal | Events role holders | Events Home, Event Calendar, Events, Event Speakers, Venues, Reports |
 | **BarnCRM Projects** | Universal | Projects role holders | Projects Home, Timesheet, Approvals, Requests, Projects, Time Entries, Project Expenses, Project Resources, Staffing, Project Rates, Project Invoices, Reports |
 | **BarnCRM Fundraising** | Nonprofit | Fundraising role holders | Fundraising Home, Quick Gift Entry, Contacts, Households, Organizations, Gifts, Commitments, Ask Pipeline, Gift Batches, Receipts, Stewardship Plans, Thank-Yous, Job History, Reports, with its utility bar |
-| **BarnCRM Grants** | Nonprofit | Grants role holders | Grants Home, Grant Pipeline, Grant Calendar, Grant Finder, Grants, Grant Requirements, Grant Answers, Funder Report Templates, Grant Checklist Items, then Scholarships Home, Award Programs, Award Applications and Awards (with Grantmaking (Scholarships and Awards)), Reports, Dashboards |
+| **BarnCRM Grants** | Nonprofit | Grants role holders | Grants Home, Grant Pipeline, Grant Calendar, Grant Finder, Grants (the four setup lists open from Grants Home tiles), then Scholarships Home, Award Programs, Award Applications and Awards (with Grantmaking (Scholarships and Awards)), Reports, Dashboards |
 | **BarnCRM Programs** | Nonprofit | Programs role holders | Programs Home, Programs, Cohorts, Sessions, Enrollments, Service Deliveries, Case Notes, Referrals, Service Counts, Goals, Reports |
 | **BarnCRM Volunteers** | Nonprofit | Volunteers role holders | Volunteers Home, Volunteer Jobs, Shifts, Sign-Ups, Hours, Approve Hours, Letter Templates, Skills, Requirements, Reports, Dashboards |
 
@@ -137,7 +137,7 @@ from the module catalog, not from the app's own file:
 | Portal Builder | | **BarnCRM Admin Console**: Portal Builder Home, Portals, Portal Accesses |
 | BarnCRM Integration Builder | | **BarnCRM Admin Console**: Integration Builder |
 | Memberships | **BarnCRM Members and Partners**: Memberships Home, Memberships | **BarnCRM Members and Partners** and **BarnCRM Admin Console**: Membership Levels |
-| Governance Hub (Core) | **BarnCRM Members and Partners**: Governance Hub Home, Library Documents, Compliance Obligations, Agreements, Boards and Committees, Board Meetings, Processing Activities, Data Subject Requests, Data Breaches | |
+| Governance Hub (Core) | **BarnCRM Members and Partners**: Governance Hub Home, Boards and Committees, Board Meetings | Library Documents, Compliance Obligations and Agreements open from Governance Hub Home tiles; Processing Activities, Data Subject Requests and Data Breaches too, with Data protection (GDPR) on |
 | Projects | (its own app) | **BarnCRM Admin Console**: Project Rates, Project Invoices |
 | Grantmaking (Scholarships and Awards) | **BarnCRM Grants** and **BarnCRM Console**: Scholarships Home, Award Programs, Award Applications, Awards | |
 | Logic Model Builder, Payments, Advanced Reporting | **BarnCRM Console** | **BarnCRM Admin Console**: their setup pages |

@@ -21,7 +21,7 @@
     "CorporateHub_Home_FirstRunHeading": "Set Up Your Board",
     "CorporateHub_Home_FirstRunMessage": "No board or committee yet. Add your board of directors, then its members' seats and its meetings. Turn on the compliance obligations you file under Compliance Obligations.",
     "CorporateHub_Home_FirstRunNew": "New Board or Committee",
-    "CorporateHub_Home_Intro": "Policies you are asked to read, compliance obligations due in the next 60 days and agreements whose notice or end date falls in the next 90. The figures count your policies to read, active obligations past their due date, active agreements and active boards and committees; each opens its list.",
+    "CorporateHub_Home_Intro": "Policies you are asked to read, compliance obligations due in the next 60 days and agreements whose notice or end date falls in the next 90. The figures count your policies to read, active obligations past their due date, active agreements and active boards and committees; each opens its list. The tiles open your library documents, compliance obligations and agreements.",
     "CorporateHub_Home_FigureToRead": "Policies to Read",
     "CorporateHub_Home_FigureOverdue": "Overdue Obligations",
     "CorporateHub_Home_FigureAgreements": "Active Agreements",
@@ -104,6 +104,17 @@
     "CorporateHub_Portal_MinutesClosed": "These minutes are not open for approval.",
     "CorporateHub_Portal_Voted": "Your vote ({0}) is recorded.",
     "CorporateHub_Portal_VotingClosed": "Voting on this motion is closed.",
-    "CorporateHub_Portal_Acknowledged": "Thank you. Your acknowledgment is recorded."
+    "CorporateHub_Portal_Acknowledged": "Thank you. Your acknowledgment is recorded.",
+    "CorporateHub_Home_RecordsGroup": "Records",
+    "CorporateHub_Home_DocumentsTile": "Policies, bylaws and other documents, with versions, owners and review dates.",
+    "CorporateHub_Home_ObligationsTile": "Filings and renewals your organization owes, with due dates and each cycle done.",
+    "CorporateHub_Home_AgreementsTile": "Contracts and agreements, with their notice and end dates.",
+    "CorporateHub_Home_ProcessingTile": "The personal data you process, why, and on what lawful basis.",
+    "CorporateHub_Home_RequestsTile": "Requests from people to see, correct or erase their data, with due dates.",
+    "CorporateHub_Home_BreachesTile": "Personal data breaches, their risk and when the authority was told.",
+    "CorporateHub_Glance_Title": "Board Service at a Glance",
+    "CorporateHub_Glance_Board": "Board",
+    "CorporateHub_Glance_Seats": "Current Board Seats",
+    "CorporateHub_Glance_PeopleSeats": "Board Seats Held by Its People"
   }
 }

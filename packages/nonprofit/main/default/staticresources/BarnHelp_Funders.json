@@ -1,7 +1,7 @@
 {
   "languages": ["en"],
   "texts": {
-    "Funders_Answers_Empty": "Keep the application answers you reuse on the Grant Answers tab.",
+    "Funders_Answers_Empty": "Keep the application answers you reuse in Grant Answers, a tile on Grants Home.",
     "Funders_Award_Saved": "Awarded. Open {0} to build its payment schedule.",
     "Funders_Board_Empty": "Nothing to show for this fiscal year yet.",
     "Funders_Board_FirstRunHeading": "Track Your First Grant",
@@ -10,7 +10,7 @@
     "Funders_Board_Help": "This fiscal year: grants awarded and, with Fundraising, gifts designated to funds. Each person sees totals of what they can read.",
     "Funders_Board_LoadFailed": "Grants Home did not load. Try again. If it happens again, ask your BarnCRM admin to check the Error Log.",
     "Funders_Budget_Awarded": "Awarded",
-    "Funders_Budget_AwardedGap": "The lines' awarded amounts add up to {0}, which is not the grant's Amount Awarded.",
+    "Funders_Budget_AwardedGap": "The lines' awarded amounts add up to {0}, which is not the grant's Amount Granted.",
     "Funders_Budget_Empty": "No budget lines yet. Click New Line to split the request into lines.",
     "Funders_Budget_Line": "Line",
     "Funders_Budget_New": "New Line",
@@ -60,8 +60,9 @@
     "Funders_Home_CalendarTile": "Deadlines, requirements and payments by month.",
     "Funders_Home_GrantsTile": "Every grant: open, awarded or closed.",
     "Funders_Home_PipelineTile": "Open grants by stage, and what is due soon.",
-    "Funders_Home_RequirementsTile": "The reports and deliverables each award asks for.",
+    "Funders_Home_RequirementsTile": "The reports and deliverables each grant asks for.",
     "Funders_Home_TemplatesTile": "The templates the Funder Report is built from.",
+    "Funders_Home_ChecklistTile": "The steps each grant gets as it reaches a stage.",
     "Funders_Manage_Due": "Due",
     "Funders_Manage_LoadFailed": "This card did not load. Try again. If it happens again, ask your BarnCRM admin to check the Error Log.",
     "Funders_Outcomes_LoadFailed": "The Logic Model Outcomes did not load. Try again. If it happens again, ask your BarnCRM admin to check the Error Log.",
@@ -82,7 +83,7 @@
     "Funders_Report_Help": "Open the file in a browser to print it or save it as a PDF, or in a word processor to edit it before you send it.",
     "Funders_Report_LoadFailed": "The Funder Report was not prepared. Try again. If it happens again, ask your BarnCRM admin to check the Error Log.",
     "Funders_Schedule_DatesReversed": "The {0} is before the {1}. Correct the dates to build a schedule.",
-    "Funders_Schedule_LoadFailed": "The Award Schedule did not load. Try again. If it happens again, ask your BarnCRM admin to check the Error Log.",
+    "Funders_Schedule_LoadFailed": "The Payment Schedule did not load. Try again. If it happens again, ask your BarnCRM admin to check the Error Log.",
     "Funders_Schedule_NeedsAwarded": "Record the award first: move the grant to Awarded, then build its schedule here.",
     "Funders_Schedule_NeedsFields": "Add the {0} to build a schedule.",
     "Funders_Shared_NotSaved": "The change was not saved. Try again. If it happens again, ask your BarnCRM admin to check the Error Log.",
@@ -118,9 +119,13 @@
     "Funders_Reminder_TaskFailed": "{0} of {1} grant requirement reminder tasks could not be saved and will be tried again tomorrow: {2}",
     "Funders_Reminder_TaskSubject": "{0} due for {1}",
     "Funders_Report_ErrorLoad": "The report could not be prepared. Reload the page; if it happens again, tell your BarnCRM admin.",
-    "Funders_Report_NoTemplates": "No active report template. A Grants admin adds one on the Funder Report Templates tab.",
-    "Funders_Schedule_CannotBuild": "To build a schedule, the grant must be Awarded, with an Amount Awarded, an Award Start Date and an Award End Date, and have no expected or received payments.",
+    "Funders_Report_NoTemplates": "No active report template. A Grants admin adds one in Funder Report Templates, a tile on Grants Home.",
+    "Funders_Schedule_CannotBuild": "To build a schedule, the grant must be Awarded, with an Amount Granted, a Grant Start Date and a Grant End Date, and have no expected or received payments.",
     "Funders_Schedule_ErrorRows": "Each payment needs a due date within the award period and an amount above zero, and together they must add up to the amount awarded.",
-    "Funders_Schedule_PreviewTable": "Schedule Preview"
+    "Funders_Schedule_PreviewTable": "Schedule Preview",
+    "Funders_Glance_Title": "Grants at a Glance",
+    "Funders_Glance_Open": "Open Grants",
+    "Funders_Glance_GrantedThisYear": "Granted This Fiscal Year",
+    "Funders_Glance_NextDeadline": "Next Deadline"
   }
 }

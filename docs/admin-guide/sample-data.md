@@ -166,7 +166,7 @@ is there, for the sample people (and the sample organizations, for sponsors):
 | Speaker application | 1 with 2 reviews | **Small Teams, Big Data** (In Review, Technology track), scored 4 by you and 5 by another reviewer |
 | Venue and rooms | 1 venue, 4 rooms | **Riverside Meeting Hall** with Main Hall, Room A, Room B and Dining Room; the conference is held there and every session is in one of its rooms |
 | Seating | 2 tables | **Dinner Table 1** (hosted by Harper Garcia for the Gold sponsor) and **Dinner Table 2**, with five conference guests seated |
-| Budget | 4 expenses, 2 funding lines | Hall rental, catering, sound and printing in different statuses (sound over budget), the Gold sponsorship received and a foundation grant half received |
+| Budget | 4 expenses, 2 sponsors with money received | Hall rental, catering, sound and printing in different statuses (sound over budget), the Gold sponsorship received and a foundation grant (a sponsor of type Grant) half received |
 | Feedback | 2 survey responses | Two post-event survey answers from checked-in attendees |
 
 Removal deletes the sample registrations first, then the sample events with everything under

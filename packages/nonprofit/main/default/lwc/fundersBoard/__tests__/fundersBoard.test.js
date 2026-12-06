@@ -151,6 +151,41 @@ describe('c-funders-board', () => {
     expect(getNavigateCalledWith().attributes.apiName).toBe('Grant_Calendar');
   });
 
+  it('reaches the four setup lists from tiles, by object', async () => {
+    const element = await render(BOARD);
+    getObjectInfos.emit({
+      results: [
+        {
+          statusCode: 200,
+          result: { apiName: 'Grant_Requirement__c', labelPlural: 'Grant Requirements' }
+        },
+        { statusCode: 200, result: { apiName: 'Grant_Answer__c', labelPlural: 'Grant Answers' } },
+        {
+          statusCode: 200,
+          result: { apiName: 'Funder_Report_Template__c', labelPlural: 'Funder Report Templates' }
+        },
+        {
+          statusCode: 200,
+          result: { apiName: 'Grant_Checklist_Item__c', labelPlural: 'Grant Checklist Items' }
+        }
+      ]
+    });
+    await flush();
+    const grid = one(element, '[data-id="tools"]');
+    const names = grid.groups[0].tiles.map((tile) => tile.name);
+    expect(names).toEqual([
+      'Grant_Pipeline',
+      'Grant_Calendar',
+      'Grant_Requirement__c',
+      'Grant_Answer__c',
+      'Funder_Report_Template__c',
+      'Grant_Checklist_Item__c'
+    ]);
+    grid.dispatchEvent(new CustomEvent('select', { detail: { name: 'Grant_Checklist_Item__c' } }));
+    await flush();
+    expect(getNavigateCalledWith().attributes.objectApiName).toBe('Grant_Checklist_Item__c');
+  });
+
   it('prints with the print stylesheet', async () => {
     const element = await render(BOARD);
     loadStyle.mockResolvedValue();

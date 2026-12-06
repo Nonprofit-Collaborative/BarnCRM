@@ -75,3 +75,9 @@ reminder before each is due. When the recipient sends a report through their rep
 Submitted with their answers and files; review it and press **Met**. Report links expire after 30
 days unless your admin set another number; BarnCRM renews the link on the requirement each week,
 so copy it from the record when you send it yourself.
+
+## On a Person or Organization Page
+
+In the **BarnCRM Console** app, a recipient's page has a **Scholarships at a Glance** card:
+**Awards Held** (Accepted or Active), **Amount Awarded** and **Amount Paid** on their awards that
+are not declined or cancelled. A recipient organization's page has it too.

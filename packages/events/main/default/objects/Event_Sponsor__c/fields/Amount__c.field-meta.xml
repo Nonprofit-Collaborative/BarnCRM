@@ -2,8 +2,8 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
   <fullName>Amount__c</fullName>
   <externalId>false</externalId>
-  <inlineHelpText>What the sponsor has agreed to give. Starts as the level's amount.</inlineHelpText>
-  <label>Amount</label>
+  <inlineHelpText>What the sponsor or partner has agreed to give. A sponsorship starts with the level's amount.</inlineHelpText>
+  <label>Expected</label>
   <precision>16</precision>
   <required>false</required>
   <trackTrending>false</trackTrending>

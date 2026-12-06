@@ -20,7 +20,10 @@ open their lists: **Policies to Read**, **Overdue Obligations**, **Active Agreem
   with their owner.
 - **Agreements to Act On**: agreements whose notice date (or end date) is in the next 90 days.
 - **Data Protection**: open data subject requests by due date and personal data breaches not yet
-  reported to the authority, when there are any you can see.
+  reported to the authority, when there are any you can see (only when your admin has turned on
+  data protection).
+
+The **Records** tiles open **Library Documents**, **Compliance Obligations** and **Agreements**.
 
 Admins also see **Add Missing Templates**, which loads any shipped template the org does not
 have yet.
@@ -36,7 +39,7 @@ Acknowledgments**.
 
 ## Completing a Compliance Obligation
 
-Open the obligation (from Governance Hub Home or the **Compliance Obligations** tab), do the
+Open the obligation (from Governance Hub Home or its **Compliance Obligations** tile), do the
 filing, then on the **Compliance** panel press **Complete This Cycle**. Choose the date it was
 done, the outcome and any notes (a confirmation number, say), then attach the proof with
 **Upload Files**. The due date moves on to the next cycle, and the cycle is kept in the
@@ -44,7 +47,7 @@ done, the outcome and any notes (a confirmation number, say), then attach the pr
 
 ## Agreements
 
-The **Agreements** tab lists your contracts, leases and subscriptions. Keep the signed copy in
+The **Agreements** tile on Governance Hub Home lists your contracts, leases and subscriptions. Keep the signed copy in
 the agreement's **Files**. If you own an agreement, you get a bell notification before its notice
 date, so there is time to renew, renegotiate or give notice.
 
@@ -78,7 +81,8 @@ and press **Send Poll**; then press **Choose This Time** on the time that suits 
 
 ## Data Protection
 
-Open these in the **BarnCRM Members and Partners** app, or from the App Launcher:
+When your admin has turned on data protection, open these from the **Data Protection** tiles on
+Governance Hub Home, or from the App Launcher:
 
 - **Data Subject Requests**: when someone asks to see, correct, delete or move their data, or
   objects to how it is used, create a request with its type and the person. The due date is 30
@@ -100,6 +104,12 @@ once before each member's term ends. When you own a data subject request or a pr
 activity with a DPIA review date, you are reminded before its date. When you own a breach not yet
 reported, you are told the moment it is logged, with the deadline in the notification, and not a
 second time for the same deadline.
+
+## On a Person or Organization Page
+
+In the **BarnCRM Console** app, a board member's page has a **Board Service at a Glance** card:
+the **Board**, their **Role** and **Term End**. An organization's page shows how many current
+board seats its people hold.
 
 > Templates and starter policies are general guidance, not legal advice. Check with your
 > organization's counsel or accountant.

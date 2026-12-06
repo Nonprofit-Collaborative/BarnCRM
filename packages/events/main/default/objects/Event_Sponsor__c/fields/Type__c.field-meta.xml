@@ -2,7 +2,7 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
   <fullName>Type__c</fullName>
   <externalId>false</externalId>
-  <inlineHelpText>What kind of money it is. Record a sponsor's payment as Sponsorship.</inlineHelpText>
+  <inlineHelpText>What kind of support this is: a sponsorship at a level, a partner's contribution, a grant for the event, an in-kind gift, or other.</inlineHelpText>
   <label>Type</label>
   <required>true</required>
   <trackTrending>false</trackTrending>
@@ -13,13 +13,13 @@
       <sorted>false</sorted>
       <value>
         <fullName>Sponsorship</fullName>
-        <default>false</default>
+        <default>true</default>
         <label>Sponsorship</label>
       </value>
       <value>
-        <fullName>Partner Funds (MDF)</fullName>
+        <fullName>Partner</fullName>
         <default>false</default>
-        <label>Partner Funds (MDF)</label>
+        <label>Partner</label>
       </value>
       <value>
         <fullName>Grant</fullName>

@@ -248,6 +248,15 @@ The Outbound Funds names the kit reads come from its public repository, not from
 package version: if your version differs, the step stops before reading anything and names the
 field it could not find.
 
+## Scholarships at a Glance
+
+In the **BarnCRM Console** app, a person or organization opens on Core's page. Grantmaking adds
+a **Scholarships at a Glance** card to that page's glance area (the record glance seam) for an
+award's recipient or **Recipient Organization**: **Awards Held** (Accepted or Active), **Amount
+Awarded** and **Amount Paid**, over the awards that are not declined or cancelled. It reads the
+awards themselves, so an awards report shows the same. A record with no awards gets no card, and
+nor does anyone who cannot read awards. There is nothing to set up.
+
 ## Sample Data
 
 **BarnCRM Settings**, **Load Sample Data** (see [Sample Data](sample-data.md)) adds a small

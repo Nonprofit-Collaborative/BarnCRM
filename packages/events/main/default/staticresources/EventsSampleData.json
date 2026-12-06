@@ -72,6 +72,12 @@
           "key": "conference",
           "Name": "Harvest Community Conference",
           "Status__c": "Open",
+          "Feature_Agenda__c": true,
+          "Feature_Speakers__c": true,
+          "Feature_Call_For_Speakers__c": true,
+          "Feature_Seating__c": true,
+          "Feature_Badges__c": true,
+          "Feature_Sponsors__c": true,
           "Format__c": "In Person",
           "Start__c": {
             "days": -1,
@@ -567,7 +573,9 @@
           "Level__c": {
             "ref": "level-0"
           },
+          "Type__c": "Sponsorship",
           "Amount__c": 2500,
+          "Received__c": 2500,
           "Status__c": "Confirmed"
         },
         {
@@ -599,6 +607,20 @@
           },
           "Amount__c": 250,
           "Status__c": "Prospect"
+        },
+        {
+          "key": "sponsor-3",
+          "Event__c": {
+            "ref": "conference"
+          },
+          "Account__c": {
+            "sample": "O006"
+          },
+          "Name": "Summit Foundation event grant",
+          "Type__c": "Grant",
+          "Amount__c": 3000,
+          "Received__c": 1500,
+          "Status__c": "Committed"
         }
       ]
     },
@@ -1135,41 +1157,6 @@
           "Due_Date__c": {
             "days": 10
           }
-        }
-      ]
-    },
-    {
-      "object": "Event_Funding__c",
-      "records": [
-        {
-          "Event__c": {
-            "ref": "conference"
-          },
-          "Name": "Ashford Coffee Roasters sponsorship",
-          "Type__c": "Sponsorship",
-          "Event_Sponsor__c": {
-            "ref": "sponsor-0",
-            "optional": true
-          },
-          "Account__c": {
-            "sample": "O022",
-            "optional": true
-          },
-          "Expected__c": 2500,
-          "Received__c": 2500
-        },
-        {
-          "Event__c": {
-            "ref": "conference"
-          },
-          "Name": "Summit Foundation event grant",
-          "Type__c": "Grant",
-          "Account__c": {
-            "sample": "O006",
-            "optional": true
-          },
-          "Expected__c": 3000,
-          "Received__c": 1500
         }
       ]
     }

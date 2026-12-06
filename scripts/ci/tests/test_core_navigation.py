@@ -210,19 +210,14 @@ class CoreAppOrder(unittest.TestCase):
 
     def test_members_and_partners_holds_governance_hub_then_closing_tabs(self):
         # Governance Hub (Core) lists its tabs first; Memberships adds its tabs before the
-        # closing tabs (module-app-tabs.py). A staff app, so no Error Log.
+        # closing tabs (module-app-tabs.py). A staff app, so no Error Log. Documents,
+        # obligations, agreements and the data protection lists open from Governance Hub Home.
         self.assertEqual(
             tabs("BarnCRM_Members_Partners"),
             [
                 "Corporate_Hub",
-                "Hub_Document__c",
-                "Compliance_Obligation__c",
-                "Agreement__c",
                 "Board__c",
                 "Board_Meeting__c",
-                "Processing_Activity__c",
-                "Data_Subject_Request__c",
-                "Data_Breach__c",
                 "standard-report",
                 "standard-Dashboard",
             ],

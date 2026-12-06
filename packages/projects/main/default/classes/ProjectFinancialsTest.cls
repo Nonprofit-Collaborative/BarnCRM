@@ -18,7 +18,7 @@ private class ProjectFinancialsTest {
 		update project;
 		SettingsService.saveValues(
 			'Projects_Settings__c',
-			new Map<String, Object>{ 'Change_Requests_Enabled__c' => true }
+			new Map<String, Object>{ 'PSA_Enabled__c' => true, 'Change_Requests_Enabled__c' => true }
 		);
 		insert new Project_Change_Request__c(
 			Project__c = project.Id,

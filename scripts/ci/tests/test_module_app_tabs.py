@@ -338,6 +338,16 @@ class CoreAppsTest(unittest.TestCase):
         "Merge_Journal__c",
         "Record_Inspector",
     }
+    # Governance Hub's lists open from Governance Hub Home tiles, not the app's nav; the data
+    # protection ones only while its Data protection (GDPR) setting is on.
+    GOVERNANCE_HOME_TILES = {
+        "Hub_Document__c",
+        "Compliance_Obligation__c",
+        "Agreement__c",
+        "Processing_Activity__c",
+        "Data_Subject_Request__c",
+        "Data_Breach__c",
+    }
 
     def core_apps(self):
         root = os.path.join(HERE, "..", "..", "..")
@@ -361,9 +371,9 @@ class CoreAppsTest(unittest.TestCase):
             self.assertEqual(set(tabs), set(mapped_tabs), f"{app_name}: every tab has a workspace mapping")
             in_apps.update(tabs)
         self.assertEqual(
-            self.DATA_MANAGER_ONLY,
+            self.DATA_MANAGER_ONLY | self.GOVERNANCE_HOME_TILES,
             shipped - in_apps,
-            "every Core tab is in at least one Core app, except those Data Manager opens",
+            "every Core tab is in at least one Core app, except those Data Manager or Governance Hub Home opens",
         )
         for app_name in CORE_ROLE_APPS:
             self.assertIn("Data_Manager", [tab.text for tab in apps[app_name].findall("m:tabs", NS)], app_name)

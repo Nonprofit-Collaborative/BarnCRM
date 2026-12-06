@@ -93,7 +93,7 @@ CAPS = {
     # Event Management: events, tickets, agenda and speakers, registration, seating, badges,
     # surveys, calendar, public pages, paid registration through Payments, proposal scoring,
     # budget, venue and room fills and the speaker checklist.
-    "events": 171_800,
+    "events": 175_000,
     # Payments: checkout, receiver, processing, Org Checkup, the Payments Setup page,
     # Stripe subscriptions and Update Card, PayPal one-time orders, Named Credentials checks, the
     # receiver's address token, sharing through a group, the privacy preset, and a Queue Key on
@@ -101,7 +101,7 @@ CAPS = {
     "payments": 76_800,
     # Memberships: terms, renewals, the nightly run, payment links, the Essentials kit, portal
     # and erasure seams.
-    "memberships": 34_000,
+    "memberships": 36_000,
     # Project Management: access sync, post-install, health, templates, reporting and the page
     # controller, the PSA model (rates, entry handler, timesheet and approvals, staffing,
     # billing, Pay Online through Payments, financials and recognized revenue), and requests

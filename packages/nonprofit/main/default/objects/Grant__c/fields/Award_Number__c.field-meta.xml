@@ -4,8 +4,8 @@
   <length>50</length>
   <required>false</required>
   <externalId>false</externalId>
-  <inlineHelpText>The funder's number for the award: the FAIN on a direct federal award, the subaward number from a pass-through.</inlineHelpText>
-  <label>Award Number</label>
+  <inlineHelpText>The funder's number for the grant: the FAIN on a direct federal grant, the subaward number from a pass-through.</inlineHelpText>
+  <label>Grant Number</label>
   <trackTrending>false</trackTrending>
   <type>Text</type>
 </CustomField>

@@ -26,14 +26,23 @@ public with sharing class ProjectsSettings {
 		return ModuleSettings.integerValue('Projects_Weekly_Capacity_Hours');
 	}
 
-	/** Rate cards. Each PSA part ships off and needs time tracking on. */
+	/**
+	 * Professional services (PSA): whether the parts below may show at all. Ships off. Each part
+	 * also ships off and needs time tracking on.
+	 */
+	public static Boolean psaEnabled() {
+		return ModuleSettings.flag('Projects_PSA_Enabled');
+	}
+
+	/** Rate cards. */
 	public static Boolean ratesEnabled() {
 		return part('Projects_Rates_Enabled');
 	}
 
 	/**
-	 * The Use rate cards setting alone, without time tracking: what a project's Actual Cost
-	 * follows (`ProjectCostHandler`), as the cost always has.
+	 * The Use rate cards setting alone, without time tracking or Enable PSA: what a project's
+	 * Actual Cost follows (`ProjectCostHandler`), so turning PSA off hides rate cards without
+	 * recalculating every project's cost.
 	 */
 	public static Boolean ratesSetting() {
 		return ModuleSettings.flag('Projects_Rates_Enabled');
@@ -75,8 +84,8 @@ public with sharing class ProjectsSettings {
 	}
 
 	/**
-	 * The Track change requests setting alone, without time tracking: whether a new change
-	 * request may be saved (`ProjectChangeRequestHandler`).
+	 * The Track change requests setting alone, without time tracking or Enable PSA: whether a new
+	 * change request may be saved (`ProjectChangeRequestHandler`).
 	 */
 	public static Boolean changeRequestsSetting() {
 		return ModuleSettings.flag('Projects_Change_Requests_Enabled');
@@ -131,6 +140,6 @@ public with sharing class ProjectsSettings {
 	}
 
 	private static Boolean part(String name) {
-		return timeTracking() && ModuleSettings.flag(name);
+		return psaEnabled() && timeTracking() && ModuleSettings.flag(name);
 	}
 }

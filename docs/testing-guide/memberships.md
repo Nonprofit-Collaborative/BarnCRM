@@ -8,8 +8,8 @@ Before you start: an org from [Before you test](before-you-test.md), with Core a
 
 **Purpose:** confirm levels are set up by admins and read by staff.
 **Prerequisites:** an admin, a Team Member and a Read Only user.
-**Steps:** 1. As admin, add a level Family Gold, Dues 120, Term Months 12, Grace Days 30. 2. As Team Member, open it. 3. As Read Only, open the Memberships tab.
-**Expected:** 1. Saved. 2. Read only; no New on levels. 3. Memberships readable, no New.
+**Steps:** 1. As admin, add a level Family Gold, Dues 120, Term Months 12, Grace Days 30, Benefits "Newsletter" and "Free admission" on two lines. 2. As Team Member, open it. 3. As Read Only, open the Memberships tab.
+**Expected:** 1. Saved, with both benefits on their own lines. 2. Read only, Benefits shown; no New on levels. 3. Memberships readable, no New.
 
 ## T-MEM-02: Dates Filled on Save
 
@@ -90,3 +90,11 @@ Before you start: an org from [Before you test](before-you-test.md), with Core a
 **Steps:** 1. Run the Memberships step as that user (**Nightly Jobs**, **Memberships**, **Run Now**). 2. As that user, renew the Lapsed membership. 3. As that user, add a membership with only the level and a contact.
 **Expected:** 1. The one ending the org's today stays Current; the one ending the org's yesterday moves to Grace. 2. The new term starts on the org's today. 3. Start Date is the org's today and End Date is a year later less a day.
 **Cleanup:** Put the user's time zone back.
+
+## T-MEM-13: Membership at a Glance
+
+**Purpose:** confirm a member's page shows their membership in the BarnCRM Console app.
+**Prerequisites:** Memberships sample data loaded; a Memberships Staff user; a person with a Current membership and a later Pending one; a Read Only user without Memberships.
+**Steps:** 1. As staff, open the person in **BarnCRM Console**. 2. Open a sample organization with a Lapsed membership. 3. Open a person with no membership. 4. As the user without Memberships, open the first person.
+**Expected:** 1. **Membership at a Glance** shows **Level**, **Status** Current and **End Date** of the current term (not the Pending one). 2. The card shows its level, **Status** Lapsed and end date. 3. No card. 4. No card.
+**Cleanup:** None.

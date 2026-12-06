@@ -8,6 +8,10 @@ Before you start: an org from [Before you test](before-you-test.md), with Core a
 roles on the **Access** page: admin (Admin role), staff (Program Staff role) and read-only (Read
 Only role). Each gets its Events permission set from the role.
 
+A script that opens the **Agenda**, **Speakers**, **Applications**, **Seating**, **Badges** or
+**Sponsors** tab first ticks that event's matching **Event Features** box (Agenda, Speakers, Call
+for Speakers, Seating, Badges, Sponsors); see [T-EV-31](#t-ev-31-event-features).
+
 Messages on every Events page: a refusal shows BarnCRM's own sentence, or the org's validation
 rule wording when a save breaks one. Only an unexpected failure shows the general text,
 such as `Nothing was saved. Try again. If it happens again, ask your BarnCRM admin to check the
@@ -24,7 +28,7 @@ Error Log.`, and the Error Log then has the detail.
 | 1 | Open the App Launcher, then **BarnCRM Events** and its tabs. | The App Launcher lists **BarnCRM Events** and no BarnCRM Form Builder or BarnCRM Portal Builder app; **BarnCRM Events** opens on **Events Home**, followed by **Event Calendar**, **Events** and **Event Speakers**, and **BarnCRM Admin Console** has **Portals** and **Portal Accesses** before **Error Log**, which is last. Open **Events Home**: the page says nothing is coming up and offers **New Event**. |
 | 2 | Click **New Event**. Name `Spring Gala`, Start next Saturday 6:00 PM, End the same day 5:00 PM, save. | Refused: `End must be after Start.` |
 | 3 | Set End to 10:00 PM, Capacity `0`, save. | Refused: `Capacity must be at least 1. Leave it empty for no limit.` |
-| 4 | Set Capacity `200`, Venue Name `Town Hall`, save. | Saved as **Draft**, **In Person**. The page shows the highlights, a **Details** tab and the related lists in the sidebar. |
+| 4 | Set Capacity `200`, Venue Name `Town Hall`, save. | Saved as **Draft**, **In Person**. The page shows the highlights, the **Details**, **Tickets**, **Registrations** and **Check-In** tabs only, and the related lists in the sidebar. |
 | 5 | Back on **Events Home**. | `Spring Gala` is listed with next Saturday's date, `6:00 PM to 10:00 PM`, a grey **Draft** badge and `Town Hall`. |
 | 6 | Create `Admin Week` from next Monday 9:00 AM to next Wednesday 5:00 PM, Format **Virtual**, Online Link `https://example.org/join`. | On **Events Home** its dates read Monday to Wednesday and **Where** says `Online`. |
 | 7 | Change `Spring Gala` to **Cancelled**, then click **Past**. | `Spring Gala` is under **Past**, not **Upcoming**. |
@@ -159,7 +163,7 @@ statuses, the totals and the one-per-organization rule.
 |---|---|---|
 | 1 | Open the event, click **Sponsors**. | Empty states for levels and sponsors; **Add Level**. |
 | 2 | **Add Level**: Level Name `Gold`, Amount `5000`, Deliverables `Logo for the program`, `Booth`, `Passes` on three lines. Save. | A `Gold` row with amount 5,000. |
-| 3 | Choose level `Gold`, pick `Acme Software` in **Add Sponsor**. | A sponsor row, **Prospect**, amount 5,000, `0/3` deliverables; the checklist lists a Logo, a Booth and a Passes item. |
+| 3 | Choose level `Gold`, pick `Acme Software` in **Add Sponsor**. | A sponsor row, Type **Sponsorship**, **Prospect**, Expected 5,000, Received blank, `0/3` deliverables; the checklist lists a Logo, a Booth and a Passes item. |
 | 4 | Pick `Acme Software` again. | Refused: Acme Software is already a sponsor of this event. |
 | 5 | Set the Logo item to **Done**. | The row shows `1/3`. |
 | 6 | Menu **Add Deliverable**: `Banner at the entrance`, Other, **Save**. | `1/4`; the new item is listed. |
@@ -318,7 +322,7 @@ registration.
 | 3 | Open the conference, **Check-In**. | Four attendees are **Attended**, three still **Registered**. |
 | 4 | **Agenda**, **Speakers**, **Applications**, **Sponsors**. | Eight sessions in three tracks, three speakers, one In Review application `Small Teams, Big Data` with two scores (average `4.5`), three sponsors at three levels with deliverables. |
 | 5 | **Tickets**. | General, Student and Volunteer, and the code `EARLYBIRD`. |
-| 5a | **Seating**, then the **Budget** panel on **Details**; then open **Venues**. | Dinner Table 1 and 2 with five guests seated; four expenses and two funding lines; **Riverside Meeting Hall** with four rooms. On **Agenda**, the Opening Keynote is in Main Hall. |
+| 5a | **Seating**, then the **Budget** panel on **Details**; then open **Venues**. | Dinner Table 1 and 2 with five guests seated; four expenses and four sponsors as funding, two with money received; **Riverside Meeting Hall** with four rooms. On **Agenda**, the Opening Keynote is in Main Hall. |
 | 6 | **Remove Sample Data**. | Both sample events and every registration under them are gone, and so is **Riverside Meeting Hall**; your own event and its registration stay. |
 
 **Cleanup:** None.
@@ -557,10 +561,13 @@ room or capacity.
 |---|---|---|
 | 1 | Open the event's **Details** tab. | A Budget panel under the dashboard, with Add Expense and Add Funding. |
 | 2 | Add Expense `Hall` (Venue, Budgeted 1000, Actual 1200) and `Lunch` (Food and Beverage, Budgeted 500). | Venue 1,000 budgeted and 1,200 actual; Food and Beverage 500 and 0; totals 1,500 and 1,200. |
-| 3 | Add Funding `Acme MDF` (Partner Funds (MDF), Expected 800, Received 300). | Funding 800 expected, 300 received. |
+| 3 | Add Funding `Acme partnership` (Type Partner, Status Committed, Expected 800, Received 300). | Funding 800 expected, 300 received. With **Sponsors** ticked in Event Features, the **Sponsors** tab lists `Acme partnership` with Type Partner, Expected 800 and Received 300. |
 | 4 | Read the totals. | Net Cost 800 (1,200 less 300 less 100); Budgeted Net Cost 600 (1,500 less 800 less 100). The dashboard shows Net Cost 800. |
-| 5 | As read-only, open the event. | The panel shows; no Add buttons and no row menus. |
-| 6 | Read the line that shows the registrations' payments. | It reads `Paid online: 100`. |
+| 5 | On the Sponsors tab, add `Beta Org` and edit it: Status **Declined**, Expected 5000, Received 5000. Back on **Details**. | The Budget panel does not list `Beta Org`; the totals and Net Cost are unchanged. |
+| 6 | As read-only, open the event. | The panel shows; no Add buttons and no row menus. |
+| 7 | Read the line that shows the registrations' payments. | It reads `Paid online: 100`. |
+| 8 | With Fundraising installed, copy the ID of an appeal with gifts and paste it into the event's **Appeal ID**. Reload. | A line `Raised through the appeal {appeal name}: {its Total Raised}` that opens the appeal. |
+| 9 | Change **Appeal ID** to `abc`, then clear it. Without Fundraising, paste any ID. | No appeal line and no error in each case. |
 
 **Cleanup:** remove the lines.
 
@@ -582,3 +589,33 @@ room or capacity.
 | 8 | At phone width, open the page. | Figures two to a row. |
 
 **Cleanup:** delete the two events.
+
+## T-EV-31: Event Features
+
+**Purpose:** confirm each event shows only the tabs its Event Features name.
+**Prerequisites:** staff and read-only users; Events sample data loaded.
+**Smoke:** yes
+
+| Step | Action | Expected result |
+|---|---|---|
+| 1 | As staff, create `Board Workshop` (Start tomorrow 9:00 AM, End 11:00 AM) and open it. | Tabs **Details**, **Tickets**, **Registrations** and **Check-In** only. The details show an **Event Features** section with Agenda, Speakers, Call for Speakers, Seating, Badges and Sponsors, all off. |
+| 2 | Tick **Seating** and **Sponsors**, save. | **Seating** and **Sponsors** tabs appear; no Agenda, Speakers, Applications or Badges tab. |
+| 3 | Add a table on **Seating**, then clear **Seating** and save. | The Seating tab is gone. Tick it again: the table is still there. |
+| 4 | Open **Harvest Community Conference** (sample data). | All ten tabs: Details, Tickets, Registrations, Check-In, Seating, Badges, Agenda, Speakers, Applications, Sponsors. |
+| 5 | As read-only, open `Board Workshop`. | The same tabs as staff sees (Seating and Sponsors); the Event Features boxes are read only. |
+
+**Cleanup:** delete `Board Workshop`.
+
+## T-EV-32: Events at a Glance
+
+**Purpose:** confirm a person's and an organization's pages show their events in the BarnCRM Console app.
+**Prerequisites:** Events Staff user; a person whose **Primary Affiliation** is an organization, checked in (Attended) at an event this year and registered for an event next month; that organization a Committed sponsor of an event this year; a person with no registrations; a Read Only user without Events.
+
+| Step | Action | Expected result |
+|---|---|---|
+| 1 | In **BarnCRM Console**, open the person. | **Events at a Glance**: **Next Event** and **Next Event Date** (next month's event) and **Attended This Year** 1. |
+| 2 | Open the organization. | **Attended This Year by Its People** 1 and **Events Sponsored This Year** 1. |
+| 3 | Open the person with no registrations. | No card. |
+| 4 | As the user without Events, open the first person. | No card. |
+
+**Cleanup:** None.

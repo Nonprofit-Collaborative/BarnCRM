@@ -1,5 +1,7 @@
+/* eslint-disable @lwc/lwc/no-unexpected-wire-adapter-usages */
 import { createElement } from 'lwc';
 import CorporateHubHome from 'c/corporateHubHome';
+import { getObjectInfos } from 'lightning/uiObjectInfoApi';
 import getHome from '@salesforce/apex/CorporateHubController.getHome';
 import acknowledge from '@salesforce/apex/CorporateHubController.acknowledge';
 import addMissingTemplates from '@salesforce/apex/CorporateHubController.addMissingTemplates';
@@ -31,6 +33,15 @@ const HOME = {
   ],
   agreements: []
 };
+
+const LIST_INFOS = [
+  ['Hub_Document__c', 'Library Documents'],
+  ['Compliance_Obligation__c', 'Compliance Obligations'],
+  ['Agreement__c', 'Agreements'],
+  ['Processing_Activity__c', 'Processing Activities'],
+  ['Data_Subject_Request__c', 'Data Subject Requests'],
+  ['Data_Breach__c', 'Data Breaches']
+];
 
 function flush() {
   // eslint-disable-next-line @lwc/lwc/no-async-operation
@@ -88,6 +99,47 @@ describe('c-corporate-hub-home', () => {
     expect(privacy.textContent).toContain('DSR-00001');
     expect(privacy.querySelector('a').getAttribute('href')).toBe('/a05000000000001AAA');
     expect(privacy.querySelector('div.slds-text-color_error')).not.toBeNull();
+  });
+
+  it('opens documents, obligations and agreements from tiles, data protection only when on', async () => {
+    getHome.mockResolvedValue(HOME);
+    const element = mount();
+    await flush();
+    getObjectInfos.emit({
+      results: LIST_INFOS.map(([apiName, labelPlural]) => ({
+        statusCode: 200,
+        result: { apiName, labelPlural }
+      }))
+    });
+    await flush();
+
+    const grid = find(element, 'lists');
+    expect(grid.groups.map((group) => group.name)).toEqual(['records']);
+    expect(grid.groups[0].tiles.map((tile) => tile.name)).toEqual([
+      'Hub_Document__c',
+      'Compliance_Obligation__c',
+      'Agreement__c'
+    ]);
+    expect(grid.groups[0].tiles[0].label).toBe('Library Documents');
+    expect(grid.groups[0].tiles[0].href).toBe('/lightning/o/Hub_Document__c/list');
+
+    getHome.mockResolvedValue({ ...HOME, dataProtection: true });
+    const withPrivacy = mount();
+    await flush();
+    getObjectInfos.emit({
+      results: LIST_INFOS.map(([apiName, labelPlural]) => ({
+        statusCode: 200,
+        result: { apiName, labelPlural }
+      }))
+    });
+    await flush();
+    const privacyGroup = find(withPrivacy, 'lists').groups[1];
+    expect(privacyGroup.label).toBe('c.CorporateHub_Home_Privacy');
+    expect(privacyGroup.tiles.map((tile) => tile.name)).toEqual([
+      'Processing_Activity__c',
+      'Data_Subject_Request__c',
+      'Data_Breach__c'
+    ]);
   });
 
   it('records I Have Read This and reloads', async () => {

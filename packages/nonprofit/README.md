@@ -163,7 +163,7 @@ templates and Grants Home. A grant may name a program and a Fundraising fund by 
   `grantPipelineModel` and the thin controller `GrantPipelineController`; the program picker
   (`grantLinkedRecord`, kind Program, `GrantProgramController`) on the Grant record page.
 - The morning reminder job (`GrantReminderScheduler`, `GrantReminderBatch`).
-- `Grant_Payment__c`, an award's schedule, with the Award Schedule card (`grantSchedule`,
+- `Grant_Payment__c`, an award's schedule, with the Payment Schedule card (`grantSchedule`,
   framework-free `grantScheduleModel`, `GrantScheduleController`) on the Grant record page.
 - `Grant_Fund_Entry__c`, a restricted grant's ledger, kept in step with received payments
   by `GrantPaymentService.syncLedger`; the Fund card (`grantLinkedRecord`, kind Fund, `GrantFundController`,

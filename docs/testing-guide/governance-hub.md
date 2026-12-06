@@ -19,12 +19,12 @@ hidden while off.
 | Step | Action | Expected result |
 |---|---|---|
 | 0 | In an org where Governance Hub is off, open BarnCRM Settings. | The **Governance Hub** section shows only **Turn on Governance Hub**, unticked. The admin holds no Governance Hub set. Tick it and save. |
-| 1 | Open the **BarnCRM Members and Partners** app. | Governance Hub Home, Library Documents, Compliance Obligations, Agreements, Boards and Committees, Board Meetings, Processing Activities, Data Subject Requests and Data Breaches tabs, then Reports and Dashboards. |
+| 1 | Open the **BarnCRM Members and Partners** app. | Governance Hub Home, Boards and Committees and Board Meetings tabs, then Reports and Dashboards. On Governance Hub Home, **Records** tiles for Library Documents, Compliance Obligations and Agreements; no Data Protection tiles. |
 | 1a | Before any board or committee exists, open **Governance Hub Home** as admin. | **Set Up Your Board** shows. **New Board or Committee** opens the new record form. After the first board is saved and the page reloaded, the panel is gone. |
 | 2 | Open Setup, the staff user's permission set assignments. | Governance Hub Staff is assigned (within a few minutes, or at the nightly Role Access Check). |
-| 3 | Open the Compliance Obligations tab, All. | Eight template obligations, each Status Off, including Annual tax return (US: IRS Form 990 series) and the two Data Protection ones. |
-| 4 | Open the Library Documents tab, All. | Eight Draft policies: conflict of interest, whistleblower, document retention and destruction, gift acceptance, data protection, privacy notice, data subject request procedure, personal data breach response procedure. Each summary says it is not legal advice. |
-| 5 | In the App Launcher, open **Processing Activities**, All. | Five Draft activities, from Donor records and fundraising to Staff and board records. |
+| 3 | On Governance Hub Home, click the **Compliance Obligations** tile, All. | Eight template obligations, each Status Off, including Annual tax return (US: IRS Form 990 series) and the two Data Protection ones. |
+| 4 | Click the **Library Documents** tile, All. | Eight Draft policies: conflict of interest, whistleblower, document retention and destruction, gift acceptance, data protection, privacy notice, data subject request procedure, personal data breach response procedure. Each summary says it is not legal advice. |
+| 5 | In the App Launcher, open **Processing Activities**, All (data protection tiles show only with the setting on). | Five Draft activities, from Donor records and fundraising to Staff and board records. |
 | 6 | Edit the annual tax return obligation's Instructions; on Governance Hub Home press **Add Missing Templates**. | A message that nothing was missing; your edit is unchanged; still eight obligations. |
 | 7 | Delete the Registered agent renewal obligation, then press **Add Missing Templates** again. | One template added; it is back, Off. |
 
@@ -201,7 +201,7 @@ hidden while off.
 ## T-CH-14: Data Subject Requests and the Erasure Link
 
 **Purpose:** confirm a data subject request is reminded once, shows on Governance Hub Home and is linked to Core's erasure.
-**Prerequisites:** admin; a staff user; a test Contact you may erase. **Send Governance Hub reminders** on.
+**Prerequisites:** admin; a staff user; a test Contact you may erase. **Send Governance Hub reminders** and **Data protection (GDPR)** on.
 
 | Step | Action | Expected result |
 |---|---|---|
@@ -221,7 +221,7 @@ hidden while off.
 ## T-CH-15: Breaches and DPIA Reviews
 
 **Purpose:** confirm the breach log's 72-hour deadline and reminders, and DPIA review reminders.
-**Prerequisites:** admin. **Send Governance Hub reminders** on.
+**Prerequisites:** admin. **Send Governance Hub reminders** and **Data protection (GDPR)** on.
 
 | Step | Action | Expected result |
 |---|---|---|
@@ -273,3 +273,34 @@ Governance Hub not yet turned on.
 | 6 | At phone width, open the page. | Figures two to a row. |
 
 **Cleanup:** None.
+
+## T-CH-18: Board Service at a Glance
+
+**Purpose:** confirm a board member's page and their organization's page show board service in the BarnCRM Console app.
+**Prerequisites:** Governance Hub on; a Governance Hub Staff user; a board with a current seat for a person whose **Primary Affiliation** is an organization; a person whose only seat ended; a Read Only user without Governance Hub.
+
+| Step | Action | Expected result |
+|---|---|---|
+| 1 | In **BarnCRM Console**, open the current member. | **Board Service at a Glance**: **Board**, **Role** and **Term End** of the seat. |
+| 2 | Give the person a second current seat on another board and reload. | **Current Board Seats** 2 also shows. |
+| 3 | Open the member's organization. | **Board Seats Held by Its People** 2. |
+| 4 | Open the person whose seat ended. | No card. |
+| 5 | As the user without Governance Hub, open the current member. | No card. |
+
+**Cleanup:** delete the second seat.
+
+## T-CH-19: Data Protection Setting
+
+**Purpose:** confirm the data protection lists and reminders show only with Data protection (GDPR) on.
+**Prerequisites:** admin; Governance Hub on; **Send Governance Hub reminders** on; an open data subject request due in 10 days and a breach judged a risk, both owned by the admin.
+
+| Step | Action | Expected result |
+|---|---|---|
+| 1 | Open BarnCRM Settings, **Governance Hub**. | **Data protection (GDPR)** shows, off. |
+| 2 | Open Governance Hub Home. | **Records** tiles only; no **Data Protection** tiles or section. |
+| 3 | On Nightly Jobs, run **Governance Hub reminders** now. | No bell for the request or the breach. |
+| 4 | Turn **Data protection (GDPR)** on, save, and reload Governance Hub Home. | **Data Protection** tiles for Processing Activities, Data Subject Requests and Data Breaches; the **Data Protection** section lists the request and the breach. |
+| 5 | Click the **Data Subject Requests** tile. | The Data Subject Requests list opens. |
+| 6 | Run **Governance Hub reminders** again. | One bell for the request and one for the breach (unless the breach rang when logged). |
+
+**Cleanup:** turn the setting off if the org does not keep GDPR records.

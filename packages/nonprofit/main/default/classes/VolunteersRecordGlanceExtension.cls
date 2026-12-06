@@ -4,14 +4,17 @@
  * year and last volunteer date, and log hours, without switching to BarnCRM Volunteers.
  *
  * Read with the viewer's own access: someone who cannot read volunteer hours or those fields
- * gets no card, and Log Hours shows only to someone who can create hours. A household or an
- * organization gets no card (hours belong to a person). The figures are the rollups already
- * on the record, so nothing is counted here.
+ * gets no card, and Log Hours shows only to someone who can create hours. A person's figures are
+ * the rollups already on the record. An organization's are counted from the approved hours of
+ * its people (contacts whose Primary Affiliation is the organization) this year: their hours, how
+ * many volunteered and the last date, the same records a volunteer hours report reads. An
+ * account whose people logged no approved hours this year, a household among them, gets no card.
  */
 @NamespaceAccessible
 public with sharing class VolunteersRecordGlanceExtension implements RecordGlanceExtension {
 	@TestVisible
 	private static final String LOG_HOURS_TAB = 'Log_Hours';
+	private static final String APPROVED = 'Approved';
 
 	@NamespaceAccessible
 	public VolunteersRecordGlanceExtension() {
@@ -32,10 +35,10 @@ public with sharing class VolunteersRecordGlanceExtension implements RecordGlanc
 					WHERE Id = :recordId
 					WITH USER_MODE
 				];
-			} else if (
-				objectType == Account.SObjectType &&
-				!VolunteerLetterSelector.personAccounts(new Set<Id>{ recordId }).isEmpty()
-			) {
+			} else if (objectType == Account.SObjectType) {
+				if (VolunteerLetterSelector.personAccounts(new Set<Id>{ recordId }).isEmpty()) {
+					return organizationCard(recordId);
+				}
 				rows = [
 					SELECT Id, Volunteer_Hours_This_Year__c, Last_Volunteer_Date__c
 					FROM Account
@@ -67,6 +70,27 @@ public with sharing class VolunteersRecordGlanceExtension implements RecordGlanc
 			card.addAction(Label.Volunteers_LogHours_Title, logHoursReference((Id) person.get('Id')));
 		}
 		return card;
+	}
+
+	/** An organization's people this year, from their approved hours; null when there are none. */
+	private static RecordGlance.Card organizationCard(Id accountId) {
+		AggregateResult totals = [
+			SELECT SUM(Hours__c) hours, COUNT_DISTINCT(Contact__c) people, MAX(Date_Worked__c) lastDate
+			FROM Volunteer_Hours__c
+			WHERE
+				Contact__r.Primary_Affiliation__c = :accountId
+				AND Status__c = :APPROVED
+				AND Date_Worked__c = THIS_YEAR
+			WITH USER_MODE
+		];
+		Integer people = (Integer) totals.get('people');
+		if (people == null || people == 0) {
+			return null;
+		}
+		return new RecordGlance.Card('volunteers', Label.Volunteers_Glance_Title, 'custom:custom3')
+			.addNumber(BarnHelp.text('Volunteers', 'Volunteers_Glance_PeopleHours'), (Decimal) totals.get('hours'))
+			.addNumber(BarnHelp.text('Volunteers', 'Volunteers_Glance_PeopleCount'), people)
+			.addDate(BarnHelp.text('Volunteers', 'Volunteers_Glance_PeopleLast'), (Date) totals.get('lastDate'));
 	}
 
 	/** The Log Hours tab with the person (`c__personId`), the contract with volunteerLogHours. */

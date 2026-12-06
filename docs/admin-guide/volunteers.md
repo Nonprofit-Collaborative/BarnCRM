@@ -705,8 +705,12 @@ In the **BarnCRM Console** app a person opens on Core's page, which shows no vol
 adds a **Volunteering at a Glance** card to that page's glance area (the record glance seam):
 **Volunteer Hours This Year** and **Last Volunteer Date** (the rollups already on
 the person), with **Log Hours** (the tab above, on that person) for someone who may create
-hours. Households and organizations get no card, and nor does anyone who cannot read volunteer
-hours. There is nothing to set up: the card shows while Volunteers is installed.
+hours. An organization's page gets the card when its people (contacts whose **Primary
+Affiliation** is the organization) have approved hours this year: **Approved Hours This Year by
+Its People**, **Volunteers This Year** and **Last Volunteer Date**, counted from the hours
+entries themselves, so a volunteer hours report shows the same. Households get no card, and nor
+does anyone who cannot read volunteer hours. There is nothing to set up: the card shows while
+Volunteers is installed.
 
 ## Approving Hours
 

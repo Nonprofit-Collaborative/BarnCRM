@@ -13,7 +13,11 @@ private class ProjectRequestsTest {
 	private static void turnOn() {
 		SettingsService.saveValues(
 			'Projects_Settings__c',
-			new Map<String, Object>{ 'Requests_Enabled__c' => true, 'Change_Requests_Enabled__c' => true }
+			new Map<String, Object>{
+				'PSA_Enabled__c' => true,
+				'Requests_Enabled__c' => true,
+				'Change_Requests_Enabled__c' => true
+			}
 		);
 	}
 

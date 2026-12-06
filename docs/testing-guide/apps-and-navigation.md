@@ -182,7 +182,7 @@ Console instead. Every org, scratch and Developer Edition included, gets all nin
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | As admin, open the App Launcher and type `Members`. | **BarnCRM Members and Partners** is listed with Patch wearing a green Member sash. |
-| 2 | Open it and its navigation menu. | Console navigation with the Barn Navy header. It opens on **Governance Hub Home**. Tabs: **Governance Hub Home**, **Library Documents**, **Compliance Obligations**, **Agreements**, **Boards and Committees**, **Board Meetings**, **Processing Activities**, **Data Subject Requests**, **Data Breaches**, **Reports**, **Dashboards** (last). No **Error Log** tab. |
+| 2 | Open it and its navigation menu. | Console navigation with the Barn Navy header. It opens on **Governance Hub Home**. Tabs: **Governance Hub Home**, **Boards and Committees**, **Board Meetings**, **Reports**, **Dashboards** (last). No **Error Log** tab. |
 | 3 | Open **Board Meetings** and a meeting. | It opens on the Board Meeting record page with its panel. |
 | 4 | Open **BarnCRM Console**. | No Governance Hub page is listed. |
 | 5 | As staff, open the App Launcher and type `Members`. | **BarnCRM Members and Partners** is listed. A user with neither a Governance Hub nor a Memberships permission set does not see it. |
