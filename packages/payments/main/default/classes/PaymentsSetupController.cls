@@ -15,6 +15,13 @@ public with sharing class PaymentsSetupController {
 	private static final String WEBHOOK_ID = 'payPalWebhookId';
 	private static final Integer WEBHOOK_ID_LENGTH = 64;
 
+	/**
+	 * The receiver's path under a Site's address, with the namespace once managed
+	 * (`PaymentWebhookRest`'s mapping); the processor's name follows it.
+	 */
+	@TestVisible
+	private static final String RECEIVER_PATH = NamespaceUtil.restPath('barncrm/payments/v1/');
+
 	public class KeyStatus {
 		@AuraEnabled
 		public String name;
@@ -291,12 +298,12 @@ public with sharing class PaymentsSetupController {
 			result.viewers = PaymentsSharing.viewers();
 		}
 		String suffix = token == null ? '' : token;
-		for (PaymentSites.SiteInfo site : PaymentSites.active()) {
+		for (PublicSites.SiteInfo site : PublicSites.active()) {
 			if (site.url != null) {
 				Receiver receiver = new Receiver();
 				receiver.site = site.name;
-				receiver.stripeUrl = site.url + PaymentSites.RECEIVER_PATH + 'stripe?token=' + suffix;
-				receiver.payPalUrl = site.url + PaymentSites.RECEIVER_PATH + 'paypal?token=' + suffix;
+				receiver.stripeUrl = site.url + RECEIVER_PATH + 'stripe?token=' + suffix;
+				receiver.payPalUrl = site.url + RECEIVER_PATH + 'paypal?token=' + suffix;
 				result.receivers.add(receiver);
 			}
 		}

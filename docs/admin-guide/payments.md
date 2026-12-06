@@ -26,8 +26,8 @@ stores them.
 - It needs BarnCRM Core and nothing else.
 - You need a Stripe account, a PayPal Business account, or both. BarnCRM charges nothing; the
   processor charges its usual fees to your account.
-- You need a Salesforce Site, the same one public forms use (see
-  [Setting Up a Site](#setting-up-a-site-once)). The processor sends its news to an address on it.
+- You need a Salesforce Site, the one every BarnCRM public page shares (see
+  [Public Site](public-site.md)). The processor sends its news to an address on it.
 
 ### Installing
 
@@ -99,16 +99,11 @@ Open **BarnCRM Settings**, **Payments**:
 
 ### Setting Up a Site (Once)
 
-If you already set up a Site for public forms, use the same one and skip to step 4. Salesforce
-requires these steps in **Setup**, and no app can do them for you:
-
-1. **Setup > Sites**: register your Sites domain, if the org has none yet.
-2. Select **New**, give the Site a label and name, and save.
-3. **Activate** the Site.
-4. Open **Org Checkup** in the Settings console and select **Give Payments Webhook Guest** if it
-   is listed. It gives the Site's guest user the address the processor calls and access to the
-   processor credentials (never their values), so public pages on the Site can start checkouts.
-   The guest user gets no access to any record.
+Payments uses the one Site every BarnCRM public page shares: if one is already active, there is
+nothing to add. Otherwise set it up as [Public Site](public-site.md) shows. Org Checkup then
+checks the Site and, with **Give Guest Access**, gives its guest user **Payments Webhook Guest**:
+the address the processor calls and access to the processor credentials (never their values), so
+public pages on the Site can start checkouts. The guest user gets no access to any record.
 
 ### Entering a Secret in Setup
 
@@ -281,13 +276,14 @@ the donor use Update Card.
 
 ## Org Checkup
 
+The Site and its guest access are checked once for every module, as [Public Site](public-site.md)
+shows. Payments adds:
+
 | Check | What to do |
 |---|---|
 | Payment Processor Is Not Connected | Enter the processor's secrets on its External Credential in Setup, then select **Check Connection** on **Payments Setup** (PayPal also needs its webhook id). |
 | Payment Processor Connection Failed | Stripe is connected but a test call now fails (Org Checkup calls Stripe each time it runs). Check the secret on the External Credential principal and your permission sets, then **Check Connection**. |
 | Stripe Key Does Not Match the Mode | A live key with Mode Test, or a test key with Mode Live. Enter the right key in Setup or change Mode. |
-| No Active Site for Payments | Set up a Site (above). |
-| A Site Guest User Can't Receive Payment News | Select **Give Payments Webhook Guest**. |
 | Payment Processing Is Not Scheduled | Select **Schedule Payment Processing**. |
 | Payment News Is Waiting | Processor messages have waited over an hour: check processing is scheduled, its user is active, then the Error Log. |
 

@@ -63,7 +63,7 @@ public with sharing class FormsCatalogExtension implements FormCatalogExtension 
 			);
 		}
 		Boolean isPublic = publicForms.get(formId);
-		List<String> urls = FormsSites.activeSiteUrls();
+		List<String> urls = PublicSites.activeSiteUrls();
 		if (!isPublic || urls.isEmpty()) {
 			return null;
 		}

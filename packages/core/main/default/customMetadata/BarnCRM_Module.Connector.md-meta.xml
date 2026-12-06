@@ -40,7 +40,7 @@
   </values>
   <values>
     <field>Extensions__c</field>
-    <value xsi:type="xsd:string">NightlyStepProvider: ConnectorNightlyJobProvider; OffPlatformDestination: ConnectorBackupDestination; HealthCheckExtension: ConnectorHealthCheckExtension; WhereUsedExtension: ConnectorWhereUsedExtension; PersonErasureExtension: ConnectorErasureExtension</value>
+    <value xsi:type="xsd:string">NightlyStepProvider: ConnectorNightlyJobProvider; OffPlatformDestination: ConnectorBackupDestination; HealthCheckExtension: ConnectorHealthCheckExtension; WhereUsedExtension: ConnectorWhereUsedExtension; PersonErasureExtension: ConnectorErasureExtension; PublicSiteExtension: ConnectorHealthCheckExtension</value>
   </values>
   <values>
     <field>Beta__c</field>

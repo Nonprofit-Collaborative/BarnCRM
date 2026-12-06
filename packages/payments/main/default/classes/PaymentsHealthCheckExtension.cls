@@ -7,20 +7,20 @@
  * - Stripe chosen and connected, but a test call through the `Barn_Stripe` Named Credential
  *   fails now, or its key is for the other mode (a test key in Live, or a live key in Test),
  *   checked only while the transaction has written nothing, since a callout after a write fails;
- * - no active Salesforce Site to receive processor events;
- * - a Site guest user without `Payments_Webhook_Guest` (fix: assign it), which receives events
- *   and holds the credential access a public page's checkout needs;
  * - processing not scheduled (fix: schedule it as the viewer);
  * - received events waiting over an hour;
  * - the receiver reached its hourly cap in the last day.
+ *
+ * The Site itself (an active Site to receive processor events, and its guest user's
+ * `Payments_Webhook_Guest`, which receives events and holds the credential access a public page's
+ * checkout needs) is Core's one check for every public feature: this class tells Core, through
+ * `PublicSiteExtension`, that Payments needs it.
  *
  * `@NamespaceAccessible`, public, with a public no-argument constructor, because Core resolves it
  * with `Type.forName`.
  */
 @NamespaceAccessible
-public with sharing class PaymentsHealthCheckExtension implements HealthCheckExtension, HealthCheckFixExtension {
-	@TestVisible
-	private static final String FIX_GUEST = 'payments_guest_access';
+public with sharing class PaymentsHealthCheckExtension implements HealthCheckExtension, HealthCheckFixExtension, PublicSiteExtension {
 	@TestVisible
 	private static final String FIX_SCHEDULE = 'payments_processing';
 	public static final String GUEST_PERMISSION_SET = 'Payments_Webhook_Guest';
@@ -48,6 +48,19 @@ public with sharing class PaymentsHealthCheckExtension implements HealthCheckExt
 		return found;
 	}
 
+	/** The receiver's guest permission set, for Core's Site check. */
+	public String guestPermissionSet() {
+		return GUEST_PERMISSION_SET;
+	}
+
+	/**
+	 * True while Payments is installed and on (Core skips a module turned off): processors send
+	 * their news to the Site whatever is set up yet.
+	 */
+	public Boolean servesPublicPages() {
+		return true;
+	}
+
 	private static void addFindings(List<HealthCheckService.Finding> found) {
 		String processor = PaymentService.defaultProcessor();
 		if (!PaymentService.isReady(processor)) {
@@ -61,29 +74,6 @@ public with sharing class PaymentsHealthCheckExtension implements HealthCheckExt
 			);
 		}
 		addStripeCheck(found, processor);
-		if (PaymentSites.active().isEmpty()) {
-			found.add(
-				finding(
-					'payments_no_site',
-					BarnHelp.text('Payments', 'Payments_Health_NoSiteTitle'),
-					BarnHelp.text('Payments', 'Payments_Health_NoSiteDetail'),
-					HealthCheckService.SEVERITY_WARNING
-				)
-			);
-		}
-		List<String> missing = sitesWithoutGuestAccess();
-		if (!missing.isEmpty()) {
-			found.add(
-				finding(
-						FIX_GUEST,
-						BarnHelp.text('Payments', 'Payments_Health_GuestAccessTitle'),
-						BarnHelp.text('Payments', 'Payments_Health_GuestAccessDetail'),
-						HealthCheckService.SEVERITY_WARNING
-					)
-					.withScope(missing)
-					.withFix(labelOf(FIX_GUEST), HealthCheckService.FIX_ACTION_PREFIX + FIX_GUEST)
-			);
-		}
 		if (!PaymentEventProcessor.isScheduled()) {
 			found.add(
 				finding(
@@ -184,26 +174,6 @@ public with sharing class PaymentsHealthCheckExtension implements HealthCheckExt
 		return new HealthCheckService.Finding(key, title, detail, severity, HealthCheckService.CATEGORY_SETTINGS);
 	}
 
-	/** The names of active Sites whose guest user lacks the receiver's permission set. */
-	private static List<String> sitesWithoutGuestAccess() {
-		Set<Id> granted = new Set<Id>();
-		for (PermissionSetAssignment assignment : [
-			SELECT AssigneeId
-			FROM PermissionSetAssignment
-			WHERE PermissionSet.Name = :GUEST_PERMISSION_SET AND AssigneeId IN :PaymentSites.guestUserIds()
-			WITH SYSTEM_MODE
-		]) {
-			granted.add(assignment.AssigneeId);
-		}
-		List<String> names = new List<String>();
-		for (PaymentSites.SiteInfo site : PaymentSites.active()) {
-			if (site.guestUserId != null && !granted.contains(site.guestUserId)) {
-				names.add(site.name);
-			}
-		}
-		return names;
-	}
-
 	public List<String> fixScope(String fixKey) {
 		return scopeOf(fixKey);
 	}
@@ -213,42 +183,18 @@ public with sharing class PaymentsHealthCheckExtension implements HealthCheckExt
 	}
 
 	private static List<String> scopeOf(String fixKey) {
-		if (fixKey == FIX_GUEST) {
-			return sitesWithoutGuestAccess();
-		}
 		return fixKey == FIX_SCHEDULE ? new List<String>{ PaymentEventProcessor.JOB_NAME } : null;
 	}
 
 	private static String labelOf(String fixKey) {
-		if (fixKey == FIX_GUEST) {
-			return BarnHelp.text('Payments', 'Payments_Health_GuestAccessFix');
-		}
 		return fixKey == FIX_SCHEDULE ? BarnHelp.text('Payments', 'Payments_Health_NotScheduledFix') : null;
 	}
 
 	public String runFix(String fixKey, List<String> scope) {
-		if (fixKey == FIX_SCHEDULE) {
-			PaymentEventProcessor.schedule();
-			return BarnHelp.text('Payments', 'Payments_Health_NotScheduledDone');
-		}
-		if (fixKey != FIX_GUEST) {
+		if (fixKey != FIX_SCHEDULE) {
 			return null;
 		}
-		Set<String> names = new Set<String>(scope == null ? new List<String>() : scope);
-		PermissionSet permissionSet = SetupObjectSelector.permissionSet(GUEST_PERMISSION_SET);
-		List<PermissionSetAssignment> added = new List<PermissionSetAssignment>();
-		for (PaymentSites.SiteInfo site : PaymentSites.active()) {
-			if (permissionSet != null && names.contains(site.name) && site.guestUserId != null) {
-				added.add(
-					new PermissionSetAssignment(AssigneeId = site.guestUserId, PermissionSetId = permissionSet.Id)
-				);
-			}
-		}
-		insert as user added;
-		return BarnHelp.text(
-			'Payments',
-			'Payments_Health_GuestAccessDone',
-			new List<Object>{ String.join(new List<String>(names), ', ') }
-		);
+		PaymentEventProcessor.schedule();
+		return BarnHelp.text('Payments', 'Payments_Health_NotScheduledDone');
 	}
 }

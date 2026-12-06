@@ -16,6 +16,12 @@ public with sharing class SetupValueSelector {
 	/** The month the fiscal year starts, from Setup, Company Settings, Fiscal Year. */
 	public static final String KEY_FISCAL_YEAR_START = 'FiscalYearStartMonth';
 
+	/**
+	 * The active Salesforce Sites every public feature sits on, from Setup, Sites, with their
+	 * addresses (`PublicSites`).
+	 */
+	public static final String KEY_SITES = 'Sites';
+
 	/** Injected by tests, which cannot rename the org. */
 	@TestVisible
 	private static String organizationNameOverride;
@@ -27,7 +33,9 @@ public with sharing class SetupValueSelector {
 	public static Boolean supports(String settingsObject, String key) {
 		return String.isNotBlank(settingsObject) &&
 			ORGANIZATION.equalsIgnoreCase(settingsObject.trim()) &&
-			(KEY_ORGANIZATION_NAME.equalsIgnoreCase(key) || KEY_FISCAL_YEAR_START.equalsIgnoreCase(key));
+			(KEY_ORGANIZATION_NAME.equalsIgnoreCase(key) ||
+			KEY_FISCAL_YEAR_START.equalsIgnoreCase(key) ||
+			KEY_SITES.equalsIgnoreCase(key));
 	}
 
 	/** The value as a person reads it, or null when the key is not one this class shows. */
@@ -37,6 +45,9 @@ public with sharing class SetupValueSelector {
 		}
 		if (KEY_FISCAL_YEAR_START.equalsIgnoreCase(key)) {
 			return FiscalYearSelector.monthName(FiscalYearSelector.fiscalYearStartMonth());
+		}
+		if (KEY_SITES.equalsIgnoreCase(key)) {
+			return PublicSites.summary();
 		}
 		return organizationName();
 	}

@@ -209,6 +209,10 @@ fails the build. Never assume there is none either:
 - Visualforce and Site links: `FormsPublic.page` loads its Lightning Out app from the namespace
   `FormPublicController.lightningNamespace` gives (`c` with none), and Apex builds a public
   link from `FormsSites.pagePath()` (`Page.FormsPublic`), never a literal `/FormsPublic`.
+  Every module reads the Site addresses from Core's `PublicSites` (`active`, `activeSiteUrls`;
+  a test sets them with `PublicSites.setSitesForTest`), never from Site itself, and tells Core's
+  one Site check its guest permission set and whether it serves public pages now through a
+  `PublicSiteExtension` named in its catalog row.
 - Apex REST addresses: a managed package's `@RestResource` is served at
   `/services/apexrest/<namespace>/<urlMapping>`. An address Apex shows (a webhook receiver) or
   calls is built with `NamespaceUtil.restPath('barncrm/...')`, never a literal

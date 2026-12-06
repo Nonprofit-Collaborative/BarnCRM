@@ -176,28 +176,20 @@ no Salesforce license. BarnCRM keeps the people on your Site away from your data
 
 ### Setting Up a Site (Once)
 
-Salesforce requires these steps in **Setup**, and no app can do them for you:
+Public forms use the one Site every BarnCRM public page shares. Set it up, with the
+**FormsPublic** page, as [Public Site](public-site.md) shows; Org Checkup then checks the Site
+and gives its guest user **Form Builder Public Guest** (the public form page and its Apex class,
+nothing else). Two more steps apply to public forms only:
 
-1. **Setup > Sites**: register your Sites domain, if the org has none yet.
-2. Select **New**, give the Site a label and name, set **Active Site Home Page** to
-   **FormsPublic**, and save.
-3. On the Site, select **Public Access Settings** only if you want to check it: the guest user
-   needs no object access for forms. Under **Site Visualforce Pages**, add **FormsPublic** if it
-   is not listed.
-4. Choose the Site's default owner for records its guest user creates, if Salesforce asks.
-5. **Activate** the Site.
-6. Only if a public form asks for a file: **Setup > Salesforce Files > General Settings**, turn
+1. Only if a public form asks for a file: **Setup > Salesforce Files > General Settings**, turn
    on **Allow site guest users to upload files**. Salesforce does not let an app change this.
-7. Only if a public form lets people save and finish later: check **Setup > Deliverability**
+2. Only if a public form lets people save and finish later: check **Setup > Deliverability**
    allows **All email**, so the link can be emailed.
 
-Then open **Org Checkup** in the Settings console. With a public form published it checks:
+With a public form published, **Org Checkup** in the Settings console also checks:
 
 | Check | What to do |
 |---|---|
-| No Active Site for Public Forms | Do the steps above. |
-| A Site Guest User Can't Open Public Forms | Select **Give Form Builder Public Guest**. It gives the Site's guest user the Form Builder Public Guest permission set: the public form page and its Apex class, nothing else. |
-| A Site Guest User Can Read People or Organizations | Remove Read on Contact and Account from the guest user's profile and permission sets in Setup. BarnCRM never changes this for you. |
 | Public Form Answers Are Not Being Processed | Select **Schedule Processing**. It runs every 15 minutes as you, so keep your user active. |
 | Public Form Answers Are Waiting | Answers have waited over an hour: check processing is scheduled and its user is active, then the Error Log. |
 

@@ -278,6 +278,10 @@ public with sharing class HealthCheckRunner {
 			steps.add(new CheckStep('match_keys', new AddressMatchKeyHandler.FilledCheck()));
 			// Layouts lacking the standard activity actions no package can ship.
 			steps.add(new CheckStep('activity_actions', new LayoutActivityActions.MissingCheck()));
+			// The Salesforce Site every module's public pages sit on, and its guest users.
+			steps.add(new CheckStep('public_site', new PublicSiteChecks.SiteMissingCheck()));
+			steps.add(new CheckStep('public_site_guest_access', new PublicSiteChecks.GuestAccessCheck()));
+			steps.add(new CheckStep('public_site_guest_reads_people', new PublicSiteChecks.GuestReadsPeopleCheck()));
 			// The rollup checks are the Rollup Builder module's (RollupsHealthCheckExtension),
 			// asked with the other extensions after these.
 		}

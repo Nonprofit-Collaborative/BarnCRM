@@ -134,6 +134,9 @@ public with sharing class HealthCheckFixes {
 		if (ProfilePermissionCleanup.FIX_KEY.equals(fixKey)) {
 			return BarnHelp.text('Core', 'Core_ProfilePermissions_Fix');
 		}
+		if (PublicSiteChecks.FIX_KEY.equals(fixKey)) {
+			return BarnHelp.text('Core', 'Core_PublicSite_GuestAccessFix');
+		}
 		HealthCheckFixExtension owner = HealthCheckService.fixOwner(fixKey);
 		return owner == null ? null : owner.fixLabel(fixKey);
 	}
@@ -157,6 +160,9 @@ public with sharing class HealthCheckFixes {
 		}
 		if (LayoutActivityActions.FIX_KEY.equals(fixKey)) {
 			return LayoutActivityActions.runFix(scope);
+		}
+		if (PublicSiteChecks.FIX_KEY.equals(fixKey)) {
+			return PublicSiteChecks.runFix(scope);
 		}
 		HealthCheckFixExtension owner = HealthCheckService.fixOwner(fixKey);
 		if (owner != null) {
