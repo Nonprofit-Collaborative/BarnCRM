@@ -149,6 +149,21 @@
                             onchange={handleRuleChange}
                             data-id="active"
                         ></lightning-input>
+                        <lightning-input
+                            type="checkbox"
+                            label={labels.emptyBin}
+                            checked={editing.rule.emptyRecycleBin}
+                            data-field="emptyRecycleBin"
+                            onchange={handleRuleChange}
+                            data-id="empty-bin"
+                        ></lightning-input>
+                        <template lwc:if={showEmptyBinWarning}>
+                            <c-barn-notice
+                                variant="warning"
+                                message={labels.emptyBinWarning}
+                                data-id="empty-bin-warning"
+                            ></c-barn-notice>
+                        </template>
                         <template lwc:if={needsScheduleCount}>
                             <p class="slds-var-m-top_x-small" data-id="schedule-confirm">{scheduleConfirmText}</p>
                             <lightning-input
@@ -192,6 +207,13 @@
                             <p class="slds-text-body_small" data-id="cascades">{preview.cascadeText}</p>
                         </template>
                         <p class="slds-text-body_small slds-text-color_weak" data-id="preview-where">{preview.whereText}</p>
+                        <template lwc:if={preview.emptiesBin}>
+                            <c-barn-notice
+                                variant="warning"
+                                message={labels.emptyBinWarning}
+                                data-id="preview-empty-bin"
+                            ></c-barn-notice>
+                        </template>
                         <lightning-input
                             type="number"
                             label={labels.typedCount}

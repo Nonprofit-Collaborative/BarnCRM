@@ -3,7 +3,7 @@
 **Bulk Editor** changes the same fields on many records in one go, for example every
 contact in one city, without a spreadsheet. You need the bulk update permissions; if the tab
 says Bulk Editor is not turned on for you, ask your BarnCRM administrator (setup detail:
-[Bulk Editor](../admin-guide/super-transform.md)).
+[Bulk Editor](../admin-guide/bulk-update.md)).
 
 ## Making a Change
 

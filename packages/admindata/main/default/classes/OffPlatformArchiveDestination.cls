@@ -22,7 +22,7 @@ public with sharing class OffPlatformArchiveDestination implements ArchiveDestin
 		return BulkDeleteService.startArchive(
 			run.queryJson,
 			run.confirmedCount,
-			null,
+			run.emptyConfirmedCount(),
 			OffPlatformSendBatch.OFF_PLATFORM
 		);
 	}

@@ -30,7 +30,18 @@ private class ArchiveRulesTest {
 		System.Assert.areEqual(3, read.weekday, 'Weekday read back');
 		System.Assert.isNull(read.monthDay, 'A weekly rule keeps no month day');
 		System.Assert.isTrue(read.active, 'Active by default');
+		System.Assert.isFalse(read.emptyRecycleBin, 'The Recycle Bin is left as it is unless chosen');
 		System.Assert.isTrue(ArchiveRules.isRule(saved), 'It is a rule');
+		ArchiveRun run = new ArchiveRun(null, 'Rule', saved, 'Contact', 7);
+		System.Assert.isNull(run.emptyConfirmedCount(), 'No second count: the Recycle Bin is left');
+
+		ArchiveRules.Rule emptying = rule(ArchiveRules.FILES, ArchiveRules.OFF, null, null);
+		emptying.emptyRecycleBin = true;
+		String emptyingJson = ArchiveRules.withRule(QUERY, emptying);
+		System.Assert.isTrue(ArchiveRules.of(emptyingJson).emptyRecycleBin, 'The choice is read back');
+		run = new ArchiveRun(null, 'Rule', emptyingJson, 'Contact', 7);
+		System.Assert.isTrue(run.emptiesRecycleBin(), 'The run empties the Recycle Bin');
+		System.Assert.areEqual(7, run.emptyConfirmedCount(), 'The confirmed count again, as the second count');
 
 		String removed = ArchiveRules.withRule(saved, null);
 		System.Assert.isFalse(ArchiveRules.isRule(removed), 'A null rule takes the key off');

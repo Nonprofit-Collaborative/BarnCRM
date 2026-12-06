@@ -146,8 +146,7 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 | The Field Mapper and Saved Maps (one mapping screen, also drawing Super Importer's Check Columns step; maps reused by Super Importer, Bulk Editor, the Opportunity Sync and the Integration Builder) | [mapper.md](mapper.md) | Core |
 | Super Importer rows: browse, correct and retry import rows | [import-rows.md](import-rows.md) | Core |
 | Record Finder and export | [find.md](find.md) | Core |
-| Bulk Editor runs and undo | [bulk-update.md](bulk-update.md) | Core |
-| Bulk Editor (bulk change without a file or a Record Finder query) | [super-transform.md](super-transform.md) | Core |
+| Bulk Editor (bulk change without a file, runs and undo, saved step lists) | [bulk-update.md](bulk-update.md) | Core |
 | Bulk delete | [bulk-delete.md](bulk-delete.md) | Core |
 | Archive by Query (save old records to a file in Files, then delete them; optionally empty the Recycle Bin) | [archive-by-query.md](archive-by-query.md) | Core |
 | Backup Sets (saved Record Finder queries saved to files in Files on demand; restore through Load one object) | [backup-sets.md](backup-sets.md) | BarnCRM Admin and Data Management |

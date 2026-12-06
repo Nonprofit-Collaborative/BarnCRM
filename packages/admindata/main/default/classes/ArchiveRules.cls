@@ -1,5 +1,6 @@
 /**
- * The `archive` key of a saved query document: its destination, schedule and Active switch, read, checked, written and
+ * The `archive` key of a saved query document: its destination, schedule, Active switch and
+ * Recycle Bin choice, read, checked, written and
  * asked whether it is due on a day. Backup Sets use the same schedule logic. Pure logic
  * over JSON: no query, no DML.
  */
@@ -38,6 +39,9 @@ public with sharing class ArchiveRules {
 		public Integer monthDay;
 		@AuraEnabled
 		public Boolean active = true;
+		/** True when each run empties the records it deletes from the Recycle Bin. Off unless chosen. */
+		@AuraEnabled
+		public Boolean emptyRecycleBin = false;
 
 		/** True when the nightly run may start this rule on some day. */
 		public Boolean scheduled() {
@@ -61,6 +65,7 @@ public with sharing class ArchiveRules {
 		Rule rule = schedule(stored.get('frequency'), stored.get('weekday'), stored.get('monthDay'));
 		rule.destination = destinationOf(stringOf(stored.get('destination')));
 		rule.active = stored.get('active') != false;
+		rule.emptyRecycleBin = stored.get('emptyRecycleBin') == true;
 		return rule;
 	}
 
@@ -98,7 +103,8 @@ public with sharing class ArchiveRules {
 				'version' => VERSION,
 				'destination' => rule.destination,
 				'frequency' => rule.frequency,
-				'active' => rule.active == true
+				'active' => rule.active == true,
+				'emptyRecycleBin' => rule.emptyRecycleBin == true
 			};
 			if (rule.frequency == WEEKLY) {
 				stored.put('weekday', rule.weekday);

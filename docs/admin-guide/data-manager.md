@@ -40,7 +40,7 @@ section and kind of job is shown only to people who may use it:
 | **Find and Change** | **Backup Sets** ("Save the records of a saved Record Finder query to files, when you choose or on a schedule.") | No | The **Archive and Backup** tab on its **Backup Sets** tab: your Backup Sets, **Run Now**, **Edit Schedule**, and your recent runs ([Backup Sets](backup-sets.md)); the tile shows only while the optional BarnCRM Admin and Data Management package is installed | Administrators with **Record Finder and Export Records** |
 | **Find and Change** | **Archive Rules** ("Move old records out of their object to a file or the big object, now or on a schedule, and look them up or move them back later.") | No | The **Archive and Backup** tab on its **Archive Rules** tab: your rules, the archived record count, **Preview and Run**, and recent runs ([Archive Rules](archive-rules.md)); with the BarnCRM Admin and Data Management package | Administrators, and holders of **Archive Admin**, with **Record Finder and Export Records** and **Bulk Delete Records** |
 | **Find and Change** | **Archived Records** ("Look up records archived to the big object and move chosen ones back.") | No | The **Archive and Backup** tab on its **Archived Records** tab: archived records by kind and date, each record's fields, and **Restore** ([Archive Rules](archive-rules.md#6-archived-records-looking-records-up)). Org Optimizer's **View Archived Records** opens the same tab; with the BarnCRM Admin and Data Management package | Holders of the **BarnCRM Admin** or **Archive Admin** permission set; **Restore** also needs **Record Finder and Export Records** and **Bulk Delete Records** |
-| **Find and Change** | **Bulk Editor** | No | The **Bulk Editor** tab ("Change fields on many records at once, no file needed."): choose the object and the records, then change up to five fields on every record that matches ([Bulk Editor](super-transform.md)). To start from a saved query, use Record Finder's **Change Records**, **Bulk Editor** instead | Anyone with **Bulk Update Records** |
+| **Find and Change** | **Bulk Editor** | No | The **Bulk Editor** tab ("Change fields on many records at once, no file needed."): choose the object and the records, then change up to five fields on every record that matches ([Bulk Editor](bulk-update.md)). To start from a saved query, use Record Finder's **Change Records**, **Bulk Editor** instead | Anyone with **Bulk Update Records** |
 | **Check and Tidy** | **Org Optimizer** | No | The **Org Optimizer** tab; the tile shows only while the optional BarnCRM Admin and Data Management package is installed ([Org Optimizer](org-optimizer.md)) | Anyone with **Record Finder and Export Records**, and administrators |
 | **Check and Tidy** | **Duplicate Manager** ("Review possible duplicates and merge them.") | No | The **Duplicate Manager** tab ([Duplicates](duplicates.md)) | Administrators, and anyone with **BarnCRM Duplicate Manager** or **BarnCRM Metadata Admin** |
 | **Careful** | **Delete Many Records** | No | The **Record Finder** tab, after a confirmation: run a query, then **Bulk Delete** | Anyone with **Bulk Delete Records** |
@@ -96,7 +96,7 @@ which opens **Super Importer**.
 
 The **Super Importer**, **Record Finder** and **Bulk Editor** tabs are not in
 the apps' navigation: open them from here or the App Launcher (the **Bulk Editor** tab
-changes many records without a file, see [Bulk Editor](super-transform.md), and lists
+changes many records without a file, see [Bulk Editor](bulk-update.md), and lists
 recent Bulk Editor runs, which **Data Jobs** below shows too). Bookmarks to them still work, and so do the links that open Record Finder from elsewhere
 (**Open in Record Finder** on the Org Optimizer page, for example).
 
@@ -111,7 +111,7 @@ Start from the sample data (see [Sample data](sample-data.md)).
    green **Complete** badge, how many people it created, and the date it can be undone until.
    The **Show** list filters by **Imports**, **Bulk Editor runs** or **Bulk deletes**.
 4. Choose **Record Finder**, run a query for five people, and use **Change Records**, **Bulk Editor** to
-   set a field on them (see [Bulk Editor runs and undo](bulk-update.md)). Back on **Data Manager**, press
+   set a field on them (see [Bulk Editor](bulk-update.md)). Back on **Data Manager**, press
    **Refresh**: the Bulk Editor run is now first.
 5. In **Show**, choose **Imports**. Only your import is listed. Choose **All** again.
 6. Press **Undo** beside the Bulk Editor run. The box says how many values the undo puts back. Type
@@ -126,7 +126,7 @@ first, so nothing is undone by a stray click:
 | Job | What Undo does | How you confirm |
 |---|---|---|
 | Import | Removes the people, households, organizations (and gifts, with Fundraising) it created and puts back the values it changed, keeping anything that has since gained a life of its own ([Importing](importing.md), section 5) | The box counts what it would remove and put back, by kind; press **Undo This Import** |
-| Bulk Editor run | Puts back the values it changed ([Bulk Editor runs and undo](bulk-update.md)) | Type the number of values it puts back |
+| Bulk Editor run | Puts back the values it changed ([Bulk Editor](bulk-update.md)) | Type the number of values it puts back |
 | Bulk delete | Brings the records back from the Recycle Bin ([Bulk delete](bulk-delete.md)) | Type the number of records it brings back |
 
 **Undo** is shown only while a job can still be undone: before its **Undo until** date, and
@@ -152,4 +152,4 @@ only once. A job that can no longer be undone is still listed, with its counts.
 
 Data Manager adds no object and no field. Every data job is a **Data Job** record
 (`Import_Batch__c`), with **Operation** Import, Update or Delete; see the field reference of
-[Importing](importing.md), [Bulk Editor runs and undo](bulk-update.md) and [Bulk delete](bulk-delete.md).
+[Importing](importing.md), [Bulk Editor](bulk-update.md) and [Bulk delete](bulk-delete.md).

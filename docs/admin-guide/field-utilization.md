@@ -153,8 +153,7 @@ each value with:
 
 Click a column heading to sort. Sort by **Status** to bring the retired values still in your
 data together, or by **Records** to see the least used values first. To replace a retired value
-in bulk, use [Bulk Editor](super-transform.md) or
-[Bulk Editor runs and undo](bulk-update.md).
+in bulk, use [Bulk Editor](bulk-update.md).
 
 How it counts: one query per picklist field, run as you (so you see the counts for the records
 you can see), 20 fields at a time with a progress bar. Only the 500 most used values found in

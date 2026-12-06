@@ -394,8 +394,8 @@ public with sharing class BulkDeleteService {
 	}
 
 	/**
-	 * Starts an archive: the job now, and the export of every readable field to Files,
-	 * whose finish starts the delete. `emptyConfirmedCount`, the count typed a second time, asks
+	 * Starts an archive: the job now, and the export of every readable field to Files, with
+	 * the related records the delete takes with each record, whose finish starts the delete. `emptyConfirmedCount`, the count typed a second time, asks
 	 * for the Recycle Bin to be emptied too; null leaves it.
 	 */
 	@NamespaceAccessible
@@ -426,13 +426,26 @@ public with sharing class BulkDeleteService {
 		Integer count = confirmedMatches(checked, confirmedCount);
 		checked.notChangedAfter = Datetime.now();
 		checked.emptyRecycleBin = emptyConfirmedCount != null;
+		// The related records the delete takes with each record are saved with it.
+		Schema.DescribeSObjectResult described = checked.objectType.getDescribe(SObjectDescribeOptions.DEFERRED);
+		List<ArchiveRecordJson.ChildKind> childKinds = ArchiveRecordJson.childKinds(described);
 		Import_Batch__c job = jobFields(checked, count, confirmedCount);
-		job.Run_Log__c += '\n' + BarnHelp.text('Core', 'Core_Archive_LogSaving');
+		job.Run_Log__c +=
+			'\n' +
+			BarnHelp.text('Core', 'Core_Archive_LogSaving') +
+			ArchiveRecordJson.notKeptLine(described);
 		Database.insert(job, AccessLevel.SYSTEM_MODE);
 		String tag = EncodingUtil.convertToHex(Crypto.generateAesKey(128)).left(6);
 		job.Job_Id__c = AsyncStarter.batch(
-			FindExportBatch.forArchive(queryJson, backupFieldNames(checked.objectType), tag, confirmedCount, job.Id),
-			BACKUP_PAGE_SIZE,
+			FindExportBatch.forArchive(
+				queryJson,
+				backupFieldNames(checked.objectType),
+				tag,
+				confirmedCount,
+				job.Id,
+				childKinds
+			),
+			childKinds.isEmpty() ? BACKUP_PAGE_SIZE : ARCHIVE_WITH_CHILDREN_PAGE_SIZE,
 			'BulkDeleteService'
 		);
 		Database.update(new Import_Batch__c(Id = job.Id, Job_Id__c = job.Job_Id__c), AccessLevel.SYSTEM_MODE);
@@ -751,6 +764,8 @@ public with sharing class BulkDeleteService {
 	/** Records read per page of a download: every readable field, so fewer than Find's. */
 	@NamespaceAccessible
 	public static final Integer BACKUP_PAGE_SIZE = 200;
+	/** Records per chunk of an archive that also saves related records, which each chunk reads. */
+	private static final Integer ARCHIVE_WITH_CHILDREN_PAGE_SIZE = 100;
 
 	/** One column of a download: a field the person may read. */
 	public class BackupColumn {

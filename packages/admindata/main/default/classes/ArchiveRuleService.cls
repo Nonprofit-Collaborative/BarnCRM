@@ -179,7 +179,8 @@ public with sharing class ArchiveRuleService {
 
 	/**
 	 * Saves a rule on one of the person's own saved queries, or takes it off (null). Turning a
-	 * schedule on needs the count the preview shows now, typed once.
+	 * schedule on, or turning on emptying the Recycle Bin after each run, needs the count the
+	 * preview shows now, typed once.
 	 */
 	public static void save(Id queryId, ArchiveRules.Rule rule, Integer confirmedCount) {
 		requireAllowed();
@@ -196,14 +197,22 @@ public with sharing class ArchiveRuleService {
 			BulkDeleteService.Plan checked = BulkDeleteService.plan(query.Query_JSON__c);
 			ArchiveRules.Rule before = ArchiveRules.of(query.Query_JSON__c);
 			Boolean turningOn = rule.scheduled() && (before == null || !before.scheduled());
-			if (turningOn) {
+			Boolean emptyingOn = rule.emptyRecycleBin == true && (before == null || before.emptyRecycleBin != true);
+			if (turningOn || emptyingOn) {
 				Integer count = BulkDeleteService.countWithin(checked, BulkDeleteService.runLimit());
 				if (confirmedCount == null || confirmedCount != count) {
 					throw new ArchiveRules.ArchiveRuleException(
-						String.format(
-							BarnHelp.text('Core', 'Core_ArchiveRules_ErrorScheduleConfirm'),
-							new List<Object>{ count.format() }
-						)
+						turningOn
+							? BarnHelp.text(
+									'Core',
+									'Core_ArchiveRules_ErrorScheduleConfirm',
+									new List<Object>{ count.format() }
+							  )
+							: BarnHelp.text(
+									'Core',
+									'Core_ArchiveRules_ErrorEmptyBinConfirm',
+									new List<Object>{ count.format() }
+							  )
 					);
 				}
 			}
