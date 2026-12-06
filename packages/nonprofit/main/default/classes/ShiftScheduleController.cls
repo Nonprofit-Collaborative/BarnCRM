@@ -93,12 +93,9 @@ public with sharing class ShiftScheduleController {
 		}
 		Date runDay = ShiftScheduleService.today();
 		Date horizon = runDay.addDays(7 * VolunteerSettings.shiftHorizonWeeks());
-		Date untilDay = schedule.End_Date__c != null && schedule.End_Date__c < horizon ? schedule.End_Date__c : horizon;
+		Date untilDay = Recurrence.lastDayToFill(horizon, schedule.End_Date__c);
 		preview.through = untilDay;
-		Date fromDay = later(runDay, schedule.Start_Date__c);
-		if (schedule.Created_Through__c != null) {
-			fromDay = later(fromDay, schedule.Created_Through__c.addDays(1));
-		}
+		Date fromDay = Recurrence.firstDayToFill(runDay, schedule.Start_Date__c, schedule.Created_Through__c);
 		if (fromDay > untilDay) {
 			return preview;
 		}
@@ -118,13 +115,6 @@ public with sharing class ShiftScheduleController {
 			}
 		}
 		return preview;
-	}
-
-	private static Date later(Date first, Date second) {
-		if (second == null) {
-			return first;
-		}
-		return first == null || second > first ? second : first;
 	}
 
 	private static String loadFailed() {

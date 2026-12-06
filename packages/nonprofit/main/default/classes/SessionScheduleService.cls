@@ -18,19 +18,6 @@ public with sharing class SessionScheduleService {
 	public static final String MODULE_NAME = 'Programs';
 	private static Integer horizonWeeks;
 
-	/** Monday first, as the multi-select stores them. Not named WEEKDAYS (case-insensitive). */
-	private static final List<String> DAY_NAMES = new List<String>{
-		'Monday',
-		'Tuesday',
-		'Wednesday',
-		'Thursday',
-		'Friday',
-		'Saturday',
-		'Sunday'
-	};
-	/** A Monday, from which the weekday of any later date is counted. */
-	private static final Date A_MONDAY = Date.newInstance(1900, 1, 1);
-
 	/** Set by tests so a run does not depend on the real date. */
 	@TestVisible
 	private static Date todayOverride;
@@ -54,8 +41,7 @@ public with sharing class SessionScheduleService {
 
 	/** The last day a run fills: the horizon, or End Date when sooner. */
 	public static Date lastDay(Session_Schedule__c schedule) {
-		Date horizon = today().addDays(7 * horizonWeeks());
-		return schedule.End_Date__c != null && schedule.End_Date__c < horizon ? schedule.End_Date__c : horizon;
+		return Recurrence.lastDayToFill(today().addDays(7 * horizonWeeks()), schedule.End_Date__c);
 	}
 
 	/**
@@ -139,37 +125,19 @@ public with sharing class SessionScheduleService {
 	}
 
 	/**
-	 * The days from `fromDay` to `untilDay`, both included, that are session days: the weekday is chosen, the day is within Start Date and End Date, and the whole
-	 * weeks between the Monday of Start Date's week and the Monday of its own divide by Repeat
-	 * Every.
+	 * The days from `fromDay` to `untilDay`, both included, that are session days: the weekday
+	 * is chosen, the day is within Start Date and End Date, and the whole weeks between the
+	 * Monday of Start Date's week and the Monday of its own divide by Repeat Every (the Core
+	 * `Recurrence` weekly pattern). Dates only: no time zone applies.
 	 */
 	public static List<Date> sessionDays(Session_Schedule__c schedule, Date fromDay, Date untilDay) {
-		List<Date> days = new List<Date>();
-		Set<Integer> chosen = new Set<Integer>();
-		for (String part : (schedule.Weekdays__c == null ? '' : schedule.Weekdays__c).split(';')) {
-			Integer index = DAY_NAMES.indexOf(part.trim());
-			if (index >= 0) {
-				chosen.add(index);
-			}
-		}
-		if (chosen.isEmpty() || schedule.Start_Date__c == null || fromDay == null) {
-			return days;
-		}
-		Integer everyN = schedule.Every_N_Weeks__c == null ||
-			schedule.Every_N_Weeks__c < 1
-			? 1
-			: schedule.Every_N_Weeks__c.intValue();
-		Date firstMonday = mondayOf(schedule.Start_Date__c);
-		Date day = fromDay < schedule.Start_Date__c ? schedule.Start_Date__c : fromDay;
-		Date endDay = schedule.End_Date__c != null && schedule.End_Date__c < untilDay ? schedule.End_Date__c : untilDay;
-		while (day <= endDay) {
-			Integer weeks = firstMonday.daysBetween(mondayOf(day)) / 7;
-			if (chosen.contains(weekdayIndex(day)) && Math.mod(weeks, everyN) == 0) {
-				days.add(day);
-			}
-			day = day.addDays(1);
-		}
-		return days;
+		return Recurrence.weekly(
+				schedule.Start_Date__c,
+				schedule.End_Date__c,
+				schedule.Every_N_Weeks__c?.intValue(),
+				Recurrence.weekdays(schedule.Weekdays__c)
+			)
+			.dates(fromDay, untilDay);
 	}
 
 	/**
@@ -191,23 +159,16 @@ public with sharing class SessionScheduleService {
 	/** Monday to Sunday names, from the panel's JavaScript weekday numbers (0 is Sunday). */
 	public static String weekdayNames(List<String> jsWeekdays) {
 		List<String> names = new List<String>();
-		for (Integer index = 0; index < DAY_NAMES.size(); index++) {
+		for (Integer index = 0; index < Recurrence.WEEKDAY_NAMES.size(); index++) {
 			if (jsWeekdays != null && jsWeekdays.contains(String.valueOf(Math.mod(index + 1, 7)))) {
-				names.add(DAY_NAMES[index]);
+				names.add(Recurrence.WEEKDAY_NAMES[index]);
 			}
 		}
 		return String.join(names, ';');
 	}
 
 	private static Date firstDay(Session_Schedule__c schedule) {
-		Date fromDay = today();
-		if (schedule.Start_Date__c != null && schedule.Start_Date__c > fromDay) {
-			fromDay = schedule.Start_Date__c;
-		}
-		if (schedule.Created_Through__c != null && schedule.Created_Through__c >= fromDay) {
-			fromDay = schedule.Created_Through__c.addDays(1);
-		}
-		return fromDay;
+		return Recurrence.firstDayToFill(today(), schedule.Start_Date__c, schedule.Created_Through__c);
 	}
 
 	private static Session__c newSession(Session_Schedule__c schedule, Date day) {
@@ -221,14 +182,5 @@ public with sharing class SessionScheduleService {
 			End_Time__c = schedule.End_Time__c,
 			Status__c = SessionAttendance.SCHEDULED
 		);
-	}
-
-	/** 0 for Monday to 6 for Sunday, whatever the user's locale calls the first day. */
-	private static Integer weekdayIndex(Date day) {
-		return Math.mod(A_MONDAY.daysBetween(day), 7);
-	}
-
-	private static Date mondayOf(Date day) {
-		return day.addDays(-weekdayIndex(day));
 	}
 }
