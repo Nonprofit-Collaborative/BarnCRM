@@ -82,8 +82,8 @@ contact and custom name go back to what they were.
 
 ## Then Turn On Households
 
-While NPSP households are in use, BarnCRM's **Households** cannot be turned on: its row
-on **General** (and in first-run setup) says why, and **Turn On** is not offered. Otherwise a
+While NPSP households are in use, BarnCRM's **Households** cannot be turned on: saving **Turn
+on households** says why, and first-run setup does not offer it. Otherwise a
 new person could get a BarnCRM household and an NPSP household at once, and NPSP's household
 rollups, soft credits and Opportunity accounts would drift apart from BarnCRM's.
 
@@ -98,10 +98,9 @@ When you are ready for BarnCRM to keep your households:
 1. Adopt every NPSP household (above), until the section says none are left.
 2. In NPSP Settings, **People**, **Account Model**, set **Account Model** to **One-to-One** or
    **Individual**, and save. BarnCRM cannot change NPSP's settings for you.
-3. In BarnCRM Settings, **General**, choose **Turn On** in the **Households** row.
+3. In BarnCRM Settings, **People and Households**, tick **Turn on households** and save.
 
-An org upgraded with Households already on keeps it on, and its row shows the same
-explanation until both are done, so you know to finish them. Org Checkup also watches for it:
+An org that already has Households on keeps it on. Org Checkup watches for it:
 if Households is on and NPSP households come into use afterwards, it reports **NPSP and
 BarnCRM Both Make Households** with a button to this panel (with BarnCRM Admin and Data Management installed)
 or to **General** (without it).

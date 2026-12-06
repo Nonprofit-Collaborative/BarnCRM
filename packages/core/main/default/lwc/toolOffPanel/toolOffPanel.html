@@ -1,0 +1,7 @@
+<template>
+    <c-barn-page-shell title={toolName} data-id="shell">
+        <template lwc:if={helpReady}>
+            <c-barn-notice variant="info" message={message} data-id="tool-off"></c-barn-notice>
+        </template>
+    </c-barn-page-shell>
+</template>

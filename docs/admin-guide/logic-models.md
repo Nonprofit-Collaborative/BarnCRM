@@ -62,7 +62,7 @@ You never assign the Logic Model Builder permission sets by hand. Give people th
 | Read Only | Logic Model Builder Read Only | Look at logic models, evidence, indicators and results |
 
 The sets are given at install, when you give a role on the Access page (within a minute), when
-you turn the module back on, and every hour with BarnCRM's access check, for roles given in
+you turn the module back on, and every night with BarnCRM's Role Access Check, for roles given in
 Setup. The module only ever gives a set; if someone leaves a role, remove their Logic Model Builder set
 in Setup under **Users**, **Permission Set Assignments**.
 

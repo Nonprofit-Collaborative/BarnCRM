@@ -302,14 +302,12 @@ private class SampleDataModulesTest {
 	@IsTest
 	static void governanceHubSampleDataLoadsOnlyWhileTheFeatureIsOn() {
 		System.runAs(TestUsers.adminWithInstalledModules()) {
+			TestSettings.onlySwitchOn(FeatureSwitchService.GOVERNANCE_HUB);
 			Set<String> whileOn = installedNames();
-			FeatureSwitchService.blankIsAllOnInTests = false;
+			TestSettings.onlySwitchOn(null);
 			Set<String> whileOff = installedNames();
 
-			System.assert(
-				FeatureSwitchService.isOn(FeatureSwitchService.GOVERNANCE_HUB) == false,
-				'the feature is off'
-			);
+			System.assert(FeatureSwitchService.isOn(FeatureSwitchService.GOVERNANCE_HUB) == false, 'the switch is off');
 			System.assert(whileOn.contains('CorporateHub'), 'with Governance Hub on, its set loads: ' + whileOn);
 			System.assert(!whileOff.contains('CorporateHub'), 'with it off, its set is left out: ' + whileOff);
 			System.assert(whileOff.contains('Core'), 'Core\'s own set still loads: ' + whileOff);

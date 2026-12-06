@@ -28,8 +28,8 @@ The entries BarnCRM ships are shown on the same page, marked **Shipped with Barn
 and cannot be changed. Upgrades keep them up to date, and they never overwrite what you
 added. A shipped relationship type your organization does not use can be turned off (see
 [Turning Off a Shipped Relationship Type](#turning-off-a-shipped-relationship-type)).
-The Relationship types list is shown only while the **Relationships** feature is on
-(BarnCRM Settings, General, Features).
+The Relationship types list is shown only while **Turn on relationships** is on
+(BarnCRM Settings, People and Households section).
 
 ## How to Turn It On
 

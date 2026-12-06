@@ -100,7 +100,7 @@ const withFlags = (row) =>
  * guide access-explorer.md): who can see or change what, and why. Three views: one person or
  * permission set (sources, object access, field access for one kind of record), one kind of
  * record or field (grants with active holders, people 50 at a time), and BarnCRM's own sets with
- * the Tab Access Check. Read only; every table downloads as CSV. The server checks Manage
+ * the Role Access Check. Read only; every table downloads as CSV. The server checks Manage
  * BarnCRM Settings, and Org Optimizer shows the section only to people who hold it.
  */
 export default class AccessExplorer extends LightningElement {
@@ -307,7 +307,7 @@ export default class AccessExplorer extends LightningElement {
   }
 
   get tabCheckNextRun() {
-    return this.overview && this.overview.tabAccessCheckNextRun;
+    return this.overview && this.overview.accessCheckNextRun;
   }
 
   /** Every table the section shows, by name: its columns and rows (the CSV uses the same). */

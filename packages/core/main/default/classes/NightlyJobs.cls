@@ -116,6 +116,7 @@ public with sharing class NightlyJobs {
 
 	private static List<NightlyStep> coreSteps() {
 		return new List<NightlyStep>{
+			TabAccessService.step(),
 			SeasonalAddressScheduler.step(),
 			RecordRetentionBatch.step(),
 			EmptyHouseholdTidyScheduler.step(),
@@ -255,33 +256,28 @@ public with sharing class NightlyJobs {
 	// Org Checkup
 	// -------------------------------------------------------------------------------------
 
-	/** The labels of what is not scheduled: the nightly run and the hourly tab access check. */
+	/** The labels of what is not scheduled: the nightly run. */
 	public static List<String> unscheduledLabels() {
 		List<String> labels = new List<String>();
 		if (!isScheduled()) {
 			labels.add(System.Label.Core_NightlyJobs_Title);
 		}
-		if (!TabAccessScheduler.isScheduled()) {
-			labels.add(System.Label.Core_HealthCheck_JobTabAccess);
-		}
 		return labels;
 	}
 
 	/**
-	 * Schedules the nightly run and the hourly check where they
-	 * are missing. Returns the labels of those that were missing.
+	 * Schedules the nightly run where it is missing. Returns the labels of what was missing.
 	 */
 	public static List<String> scheduleAll() {
 		List<String> scheduled = unscheduledLabels();
 		start();
-		TabAccessScheduler.start();
 		return scheduled;
 	}
 
 	/**
 	 * Stops each named job and schedules it again to run as the running user, for jobs whose
 	 * owner was deactivated: such a job stops running but keeps its trigger, so it
-	 * reads as scheduled. The nightly run and the hourly check are scheduled again by
+	 * reads as scheduled. The nightly run is scheduled again by
 	 * `scheduleAll`, and the end of a running automation pause by AutomationResumeJob. Returns
 	 * the names that are not scheduled afterwards.
 	 */

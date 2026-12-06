@@ -29,7 +29,7 @@ program launch, internal work or client work.
 
 1. Install BarnCRM Projects from BarnCRM Settings, **Modules** (both editions).
 2. Turn it on in the same list. Install leaves it off.
-3. Within the hour (or at once with **Finish Setup**) BarnCRM Admin holders get Projects Admin,
+3. With the nightly Role Access Check (or at once with **Finish Setup**) BarnCRM Admin holders get Projects Admin,
    the Team Member and Fundraising Staff roles get Projects Staff, and Read Only gets Projects
    Read Only.
 4. The Project Rates and Project Invoices tabs appear in BarnCRM Admin

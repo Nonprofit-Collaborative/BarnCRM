@@ -53,7 +53,7 @@
     </rules>
   </decisions>
   <decisions>
-    <description>Ends the flow when this automation's switch is off, Governance Hub's catalog key is listed in Modules Turned Off, or the Governance Hub feature is not turned on (a saved Features Turned On list that does not name it), as the trigger dispatcher does for Governance Hub's other automations.</description>
+    <description>Ends the flow when this automation's switch is off, Governance Hub's catalog key is listed in Modules Turned Off, or the Turn on Governance Hub setting is not saved as on, as the trigger dispatcher does for Governance Hub's other automations.</description>
     <name>Switch</name>
     <label>Switch</label>
     <locationX>50</locationX>
@@ -64,7 +64,7 @@
     <defaultConnectorLabel>On</defaultConnectorLabel>
     <rules>
       <name>Switched_Off</name>
-      <conditionLogic>1 OR 2 OR (3 AND 4)</conditionLogic>
+      <conditionLogic>1 OR 2 OR 3</conditionLogic>
       <conditions>
         <leftValueReference>Get_Switch_Off</leftValueReference>
         <operator>IsNull</operator>
@@ -80,14 +80,7 @@
         </rightValue>
       </conditions>
       <conditions>
-        <leftValueReference>Get_Feature_List</leftValueReference>
-        <operator>IsNull</operator>
-        <rightValue>
-          <booleanValue>false</booleanValue>
-        </rightValue>
-      </conditions>
-      <conditions>
-        <leftValueReference>Get_Feature_On</leftValueReference>
+        <leftValueReference>Get_Hub_On</leftValueReference>
         <operator>IsNull</operator>
         <rightValue>
           <booleanValue>true</booleanValue>
@@ -133,34 +126,11 @@
   </processMetadataValues>
   <processType>AutoLaunchedFlow</processType>
   <recordLookups>
-    <description>The saved Features Turned On list, when there is one. A new install saves one with no feature on; with no saved list the flow runs, as Apex tests read a blank list.</description>
-    <name>Get_Feature_List</name>
-    <label>Get feature list</label>
+    <description>The saved Turn on Governance Hub setting, when it is on (FeatureSwitchService.GOVERNANCE_HUB). The setting is off until it is saved as on.</description>
+    <name>Get_Hub_On</name>
+    <label>Get hub on</label>
     <locationX>50</locationX>
-    <locationY>450</locationY>
-    <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
-    <connector>
-      <targetReference>Get_Feature_On</targetReference>
-    </connector>
-    <filterLogic>and</filterLogic>
-    <filters>
-      <field>DeveloperName</field>
-      <operator>EqualTo</operator>
-      <value>
-        <stringValue>Features_Turned_On</stringValue>
-      </value>
-    </filters>
-    <getFirstRecordOnly>true</getFirstRecordOnly>
-    <object>Setting_Value__mdt</object>
-    <queriedFields>Id</queriedFields>
-    <storeOutputAutomatically>true</storeOutputAutomatically>
-  </recordLookups>
-  <recordLookups>
-    <description>The saved Features Turned On list, when it names the Governance Hub feature (FeatureSwitchService.GOVERNANCE_HUB).</description>
-    <name>Get_Feature_On</name>
-    <label>Get feature on</label>
-    <locationX>50</locationX>
-    <locationY>525</locationY>
+    <locationY>500</locationY>
     <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
     <connector>
       <targetReference>Switch</targetReference>
@@ -170,14 +140,14 @@
       <field>DeveloperName</field>
       <operator>EqualTo</operator>
       <value>
-        <stringValue>Features_Turned_On</stringValue>
+        <stringValue>Governance_Hub_Enabled</stringValue>
       </value>
     </filters>
     <filters>
       <field>Value__c</field>
       <operator>Contains</operator>
       <value>
-        <stringValue>GovernanceHub</stringValue>
+        <stringValue>true</stringValue>
       </value>
     </filters>
     <getFirstRecordOnly>true</getFirstRecordOnly>
@@ -193,7 +163,7 @@
     <locationY>400</locationY>
     <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
     <connector>
-      <targetReference>Get_Feature_List</targetReference>
+      <targetReference>Get_Hub_On</targetReference>
     </connector>
     <filterLogic>and</filterLogic>
     <filters>

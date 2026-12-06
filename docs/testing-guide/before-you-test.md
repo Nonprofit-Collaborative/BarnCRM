@@ -75,7 +75,8 @@ Do these in order.
    **Finish Setup**; everyone else sees "An administrator needs to finish setting up
    BarnCRM." If Core was deployed to this sandbox before, open **BarnCRM Settings**,
    **General** first: if no window shows, setup is finished and T-SA-01 is Skipped.
-   **Warning:** turning **Households** on (in first-run setup or in **General**) queues a
+   **Warning:** turning **Households** on (in first-run setup or with **Turn on households** on
+   **People and Households**) queues a
    background catch-up that gives a household to existing contacts that have none, on real
    records. That is a bulk change to real data. Decide before you finish setup or switch it on;
    the household scripts need it on, so run them only in a sandbox you can refresh.
@@ -197,7 +198,7 @@ Steps:
    **Access**, find each user in **Find a person**, choose the role, and select **Give Access**.
    Add the Fundraising set under the extra permissions on the same page. The Volunteers and Rollup
    Builder sets are not listed there: they follow the role, given automatically when the role
-   is given on this page (and by the hourly access check). See
+   is given on this page (and by the nightly Role Access Check). See
    [Access](../admin-guide/access.md).
 
    Or assign the permission sets from the CLI. This assigns the sets directly rather than the

@@ -17,9 +17,9 @@ private class AffiliationControllerTest {
 	@IsTest
 	static void theCardIsHiddenWhileAffiliationsIsOff() {
 		System.runAs(TestUsers.admin()) {
-			SettingsService.saveSystemValue('Features_Turned_On__c', FeatureSwitchService.RELATIONSHIPS);
+			TestSettings.onlySwitchOn(FeatureSwitchService.RELATIONSHIPS);
 			Boolean whileOff = AffiliationController.isFeatureOn();
-			SettingsService.saveSystemValue('Features_Turned_On__c', FeatureSwitchService.AFFILIATIONS);
+			TestSettings.onlySwitchOn(FeatureSwitchService.AFFILIATIONS);
 			Boolean whileOn = AffiliationController.isFeatureOn();
 
 			Assert.isFalse(whileOff, 'The card is hidden while the feature is off');
@@ -146,7 +146,7 @@ private class AffiliationControllerTest {
 		List<Account> orgs;
 		User staff;
 		System.runAs(TestUsers.admin()) {
-			SettingsService.saveSystemValue('Features_Turned_On__c', FeatureSwitchService.AFFILIATIONS);
+			TestSettings.onlySwitchOn(FeatureSwitchService.AFFILIATIONS);
 			RelationshipTestDataFactory.quietOtherAutomations();
 			orgs = RelationshipTestDataFactory.organizations(1, 'Union Foundation');
 			staff = TestDataFactory.createUser('Staff', new List<String>{ 'BarnCRM_Staff' });

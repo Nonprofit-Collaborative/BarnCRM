@@ -3,13 +3,13 @@
  * the BarnCRM roles (permission set groups) its catalog row names (`ModuleExtensions`), a slice
  * at a time through `TabAccessService`, then runs the module's `ModuleAccessStep` when it
  * registers one. The Module Manager asks for the one module it turns on, and the Access page and
- * the hourly access check (`TabAccessScheduler`) ask for every one. A module's install asks
+ * the nightly run's access step (`TabAccessService.step`) ask for every one. A module's install asks
  * through `setUp`, which first gives the installer the module's admin sets.
  *
  * It only gives, never takes away: a set may also be given by hand. It does nothing while the
  * module is turned off. A permission set assignment is a setup object write, so every pass is
  * queued and never shares a transaction with the record writes of an install or Turn on (mixed
- * DML). Nothing here throws: a failure is logged and the hourly check tries again.
+ * DML). Nothing here throws: a failure is logged and the nightly run tries again.
  */
 @NamespaceAccessible
 public with sharing class ModuleAccessSyncs {

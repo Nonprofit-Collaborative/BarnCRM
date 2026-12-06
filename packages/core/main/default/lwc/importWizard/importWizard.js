@@ -3,6 +3,7 @@ import { EnclosingTabId } from 'lightning/platformWorkspaceApi';
 import { labelTab } from 'c/workspaceTabs';
 import { toRecords } from 'c/csvParser';
 import { createDragController } from 'c/barnDrag';
+import { toolIsOn } from 'c/toolOffPanel';
 import { dragMessages } from 'c/barnDragText';
 import { suggestFields } from 'c/importFieldPicker';
 import suggestedHeading from '@salesforce/label/c.Core_Import_SuggestedFields';
@@ -323,6 +324,8 @@ const LOOKUP_BY_ID = 'Id';
  */
 export default class ImportWizard extends LightningElement {
   helpReady = isHelpLoaded('Core');
+  /** True while Data Manager is turned off in BarnCRM Settings: the page shows the off panel. */
+  toolOff = false;
 
   step = 1;
   loading = true;
@@ -598,6 +601,9 @@ export default class ImportWizard extends LightningElement {
         this.helpReady = true;
       });
     }
+    toolIsOn('DataManager').then((on) => {
+      this.toolOff = !on;
+    });
     this.drag = createDragController({
       root: this.template,
       layout: 'columns',

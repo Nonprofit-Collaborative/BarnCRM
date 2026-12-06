@@ -170,7 +170,7 @@ public with sharing class AccessController {
 				// them and gives Salesforce's reason, and is already in the Error Log.
 				throw new AccessService.AccessException(String.join(refusals, ' '));
 			}
-			TabAccessService.requestSync();
+			// A tool's tab comes with its add-on; a module's own sets may follow one.
 			ModuleAccessSyncs.requestAll();
 		} catch (AccessService.AccessException e) {
 			result.success = false;
@@ -258,7 +258,7 @@ public with sharing class AccessController {
 			} else {
 				AccessService.removeRole(assigneeId, roleDeveloperName);
 			}
-			// The switchable tabs follow the role, and so do the modules' own sets.
+			// The account tab set follows the role, and so do the modules' own sets.
 			TabAccessService.requestSync();
 			ModuleAccessSyncs.requestAll();
 		} catch (AccessService.AccessException e) {

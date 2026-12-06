@@ -2,7 +2,7 @@ import { createElement } from 'lwc';
 import SettingsConsole from 'c/settingsConsole';
 import { expectAccessible } from 'barn/a11y';
 import { openPageReference } from '../settingsNavigation';
-import FeatureSettings from 'c/featureSettings';
+import OrganizationAddressSettings from 'c/organizationAddressSettings';
 import BarnConfirmModal from 'c/barnConfirmModal';
 import getConsoleModel from '@salesforce/apex/SettingsController.getConsoleModel';
 import saveSettings from '@salesforce/apex/SettingsController.saveSettings';
@@ -74,9 +74,6 @@ jest.mock(
 // The naming panel is replaced by a stub so these tests see only the console's own work.
 jest.mock('c/householdNamingSettings', () =>
   require('../../../../../test/jest-mocks/settingsConsole/householdNamingSettings')
-);
-jest.mock('c/featureSettings', () =>
-  require('../../../../../test/jest-mocks/settingsConsole/featureSettings')
 );
 jest.mock('c/organizationAddressSettings', () =>
   require('../../../../../test/jest-mocks/settingsConsole/organizationAddressSettings')
@@ -1184,45 +1181,6 @@ describe('c-settings-console', () => {
       expect(focus.mock.instances[0].dataset.key).toBe('Include_Deceased_In_Name__c');
     });
 
-    it('reloads when a feature is turned on, so its settings rows appear', async () => {
-      const general = {
-        canEdit: true,
-        sections: [
-          {
-            name: 'General',
-            settings: [
-              {
-                key: 'Feature_List',
-                label: 'Features',
-                description: null,
-                dataType: 'Component',
-                section: 'General',
-                settingsObject: 'BarnCRM_Settings__c',
-                component: 'featureSettings',
-                navigationTarget: null,
-                helpUrl: null,
-                value: null,
-                checked: false,
-                options: []
-              }
-            ]
-          }
-        ]
-      };
-      getConsoleModel.mockResolvedValue(general);
-      const element = build();
-      await settle();
-      await settle();
-      expect(getConsoleModel).toHaveBeenCalledTimes(1);
-
-      const panel = element.shadowRoot.querySelector('h3[data-key="Feature_List"]').parentElement
-        .nextElementSibling;
-      panel.dispatchEvent(new CustomEvent('featureturnedon', { detail: { key: 'Addresses' } }));
-      await settle();
-
-      expect(getConsoleModel).toHaveBeenCalledTimes(2);
-    });
-
     it('asks a mounted panel to refresh after first-run setup finishes', async () => {
       const general = {
         canEdit: true,
@@ -1231,13 +1189,13 @@ describe('c-settings-console', () => {
             name: 'General',
             settings: [
               {
-                key: 'Feature_List',
-                label: 'Features',
+                key: 'Organization_Address_Panel',
+                label: 'Organization Address',
                 description: null,
                 dataType: 'Component',
                 section: 'General',
                 settingsObject: 'BarnCRM_Settings__c',
-                component: 'featureSettings',
+                component: 'organizationAddressSettings',
                 navigationTarget: null,
                 helpUrl: null,
                 value: null,
@@ -1249,11 +1207,11 @@ describe('c-settings-console', () => {
         ]
       };
       getConsoleModel.mockResolvedValue(general);
-      FeatureSettings.refreshCount = 0;
+      OrganizationAddressSettings.refreshCount = 0;
       const element = build();
       await settle();
       await settle();
-      expect(FeatureSettings.refreshCount).toBe(0);
+      expect(OrganizationAddressSettings.refreshCount).toBe(0);
 
       element.shadowRoot
         .querySelector('c-first-run-setup')
@@ -1262,7 +1220,7 @@ describe('c-settings-console', () => {
       await settle();
 
       expect(getConsoleModel).toHaveBeenCalledTimes(2);
-      expect(FeatureSettings.refreshCount).toBe(1);
+      expect(OrganizationAddressSettings.refreshCount).toBe(1);
     });
 
     // A saved switch can change what a panel shows (Seasonal Addresses schedules the swap the
@@ -1289,13 +1247,13 @@ describe('c-settings-console', () => {
                 options: []
               },
               {
-                key: 'Feature_List',
-                label: 'Features',
+                key: 'Organization_Address_Panel',
+                label: 'Organization Address',
                 description: null,
                 dataType: 'Component',
                 section: 'General',
                 settingsObject: 'BarnCRM_Settings__c',
-                component: 'featureSettings',
+                component: 'organizationAddressSettings',
                 navigationTarget: null,
                 helpUrl: null,
                 value: null,
@@ -1308,7 +1266,7 @@ describe('c-settings-console', () => {
       };
       getConsoleModel.mockResolvedValue(general);
       saveSettings.mockResolvedValue(general);
-      FeatureSettings.refreshCount = 0;
+      OrganizationAddressSettings.refreshCount = 0;
       const element = build();
       await settle();
       await settle();
@@ -1317,14 +1275,14 @@ describe('c-settings-console', () => {
       input.value = '7';
       input.dispatchEvent(new CustomEvent('change'));
       await settle();
-      expect(FeatureSettings.refreshCount).toBe(0);
+      expect(OrganizationAddressSettings.refreshCount).toBe(0);
 
       clickSave(element);
       await settle();
       await settle();
 
       expect(saveSettings).toHaveBeenCalledWith({ values: { Fiscal_Year_Start_Month__c: '7' } });
-      expect(FeatureSettings.refreshCount).toBe(1);
+      expect(OrganizationAddressSettings.refreshCount).toBe(1);
     });
 
     it('does not refresh the panels when a save fails', async () => {
@@ -1349,13 +1307,13 @@ describe('c-settings-console', () => {
                 options: []
               },
               {
-                key: 'Feature_List',
-                label: 'Features',
+                key: 'Organization_Address_Panel',
+                label: 'Organization Address',
                 description: null,
                 dataType: 'Component',
                 section: 'General',
                 settingsObject: 'BarnCRM_Settings__c',
-                component: 'featureSettings',
+                component: 'organizationAddressSettings',
                 navigationTarget: null,
                 helpUrl: null,
                 value: null,
@@ -1368,7 +1326,7 @@ describe('c-settings-console', () => {
       };
       getConsoleModel.mockResolvedValue(general);
       saveSettings.mockRejectedValue({ body: { message: 'No access' } });
-      FeatureSettings.refreshCount = 0;
+      OrganizationAddressSettings.refreshCount = 0;
       const element = build();
       await settle();
       await settle();
@@ -1382,7 +1340,7 @@ describe('c-settings-console', () => {
       await settle();
       await settle();
 
-      expect(FeatureSettings.refreshCount).toBe(0);
+      expect(OrganizationAddressSettings.refreshCount).toBe(0);
     });
 
     it('keeps the plain pattern rows when the section has no naming panel', async () => {

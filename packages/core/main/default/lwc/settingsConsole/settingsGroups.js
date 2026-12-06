@@ -49,7 +49,7 @@ import NIGHTLY_JOBS from '@salesforce/label/c.Core_NightlyJobs_Title';
  */
 const PAGE_GROUPS = {
   general: [
-    { id: 'Edition and Features', label: EDITION_AND_FEATURES, keys: ['Suite', 'Features'] },
+    { id: 'Edition and Features', label: EDITION_AND_FEATURES, keys: ['Suite'] },
     {
       id: 'Preferences',
       label: PREFERENCES,
@@ -92,6 +92,8 @@ const PAGE_GROUPS = {
       id: 'People',
       label: PEOPLE,
       keys: [
+        'Affiliations_Enabled__c',
+        'Preferred_Email_Enabled__c',
         'Household_Membership_Mode__c',
         'Auto_Create_Households__c',
         'Engagement_Score_Enabled__c',
@@ -103,7 +105,11 @@ const PAGE_GROUPS = {
       id: 'Households',
       label: HOUSEHOLDS,
       fallback: true,
-      keys: ['Delete_Empty_Households__c', 'Keep_Households_Of_Deleted_People__c']
+      keys: [
+        'Households_Enabled__c',
+        'Delete_Empty_Households__c',
+        'Keep_Households_Of_Deleted_People__c'
+      ]
     },
     {
       id: 'Household Names and Greetings',
@@ -113,7 +119,7 @@ const PAGE_GROUPS = {
     {
       id: 'Relationships',
       label: RELATIONSHIPS,
-      keys: ['Relationship_Auto_Reciprocal__c']
+      keys: ['Relationships_Enabled__c', 'Relationship_Auto_Reciprocal__c']
     }
   ],
   addresses: [
@@ -121,7 +127,7 @@ const PAGE_GROUPS = {
       id: 'Address Updates',
       label: ADDRESS_UPDATES,
       fallback: true,
-      keys: ['Contact_Address_Change_Behavior__c']
+      keys: ['Addresses_Enabled__c', 'Contact_Address_Change_Behavior__c']
     },
     { id: 'Address Card', label: ADDRESS_CARD, keys: ['Address_Card_Fields__c'] },
     {
@@ -280,6 +286,7 @@ const PAGE_GROUPS = {
       label: IMPORTING,
       fallback: true,
       keys: [
+        'Data_Manager_Enabled__c',
         'Import_Wizard',
         'Import_Chunk_Size__c',
         'Import_Trial_Rows__c',

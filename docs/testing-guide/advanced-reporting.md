@@ -20,7 +20,7 @@ allocations). Set the Gift object to Private sharing for T-AR-04 if it is not al
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | As admin, open the BarnCRM app. | An Advanced Reporting tab, at the end of the app (in a package install, add it in App Manager first). |
-| 2 | Open Setup, staff user A's permission set assignments. | Advanced Reporting Staff is assigned (within the hour, or after Finish Setup). |
+| 2 | Open Setup, staff user A's permission set assignments. | Advanced Reporting Staff is assigned (after the nightly Role Access Check, or after Finish Setup). |
 | 3 | Open Setup, the read only user's assignments. | Advanced Reporting Read Only is assigned. |
 | 4 | As admin, open BarnCRM Settings. | An **Advanced Reporting** row that opens the tab. |
 | 5 | Open BarnCRM Settings, **Modules**. | Advanced Reporting is listed, marked Beta, in both editions. |

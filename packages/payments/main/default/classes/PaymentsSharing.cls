@@ -8,10 +8,10 @@
  * they own or are given chooses Only people I choose on Payments Setup, which takes All Internal
  * Users out and lists the people or public groups it picks there. Payments Admin keeps View All.
  *
- * A public group cannot ship in a package, so the install's access sync and the hourly access
+ * A public group cannot ship in a package, so the install's access sync and the nightly access
  * check create the group when it is missing (`PaymentsAccessStep`), with its one member (none
  * under Only people I choose), and then share every payment again, since a deleted group takes its
- * shares with it. The hourly check also keeps All Internal Users out under Only people I choose,
+ * shares with it. The nightly check also keeps All Internal Users out under Only people I choose,
  * and never puts them back. Other members are only the admin's.
  *
  * System mode, `without sharing`, in the manner of A user cannot write a share with an
@@ -98,7 +98,7 @@ public without sharing class PaymentsSharing {
 
 	/**
 	 * Takes All Internal Users out of the group for Only people I choose; with `restore`, puts
-	 * them back for Everyone. The hourly check never restores: a group narrowed in Setup before
+	 * them back for Everyone. The nightly check never restores: a group narrowed in Setup before
 	 * the preset existed stays as it is. A group's members are setup objects, so this runs in its
 	 * own transaction. A test never writes the org's group (see `repair`).
 	 */
@@ -209,7 +209,7 @@ public without sharing class PaymentsSharing {
 
 	/**
 	 * Adds an active person or a public group to the group, or takes one out. Returns false when
-	 * the group is not made yet (the hourly check makes it) or the id is not a person or public
+	 * the group is not made yet (the nightly check makes it) or the id is not a person or public
 	 * group, so the group itself, All Internal Users and roles are never changed from here.
 	 */
 	public static Boolean changeMember(Id memberId, Boolean add) {

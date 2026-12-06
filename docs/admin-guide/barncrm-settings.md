@@ -51,10 +51,10 @@ the same setup window in front of everything else. An administrator cannot close
 finishing; anyone else can close it (see below).
 
 **On a new install, BarnCRM's automation does nothing until first-run setup is finished.**
-Every Core feature starts off, so its automation is held: no household is created for a new
+Every Core switch starts off, so its automation is held: no household is created for a new
 contact, no address is copied, no reciprocal relationship is made, no primary affiliation is
-set and no preferred email is filled in. Households are caught up automatically: when
-**Households** is turned on (in first-run setup or in **General**), BarnCRM gives a
+set and no preferred email is filled in. Households are caught up automatically: each time
+**Turn on households** is ticked (in first-run setup or on **People and Households**), BarnCRM gives a
 household to every person added while it was off, in the background, usually within a few
 minutes, exactly as it would have when they were saved. That includes people stored as
 accounts (Person Accounts) when your org uses the flexible way of belonging to a household:
@@ -73,21 +73,21 @@ turned on, so finish first-run setup before you add or import people.
   2. **What to turn on**: **Turn on all the default core features** (every feature on, the
      usual choice), with the features listed under it by name, one plain line each, or **Let
      me choose features**, which lists the same features, all ticked, each with a help icon.
-     Untick what you do not want yet. Under the choice the window says: "You can turn more
-     features on later in BarnCRM Settings, General. A feature you turn on stays on, so if you
-     are unsure, leave it off for now."
+     Untick what you do not want yet. Under the choice the window says: "You can turn each one
+     on or off later in BarnCRM Settings."
 
   The window is a standard Salesforce dialog: focus stays inside it, and neither Escape nor
-  its close button closes it (the close button is shown greyed out). Click **Finish Setup**. What you left ticked is turned on fully: its tabs, its settings and
-  its automations. Finishing also gives the tool tabs (Data Manager, Import, Record Finder, Org
-  Optimizer, Bulk Editor) of every feature that is on to everyone holding a BarnCRM role, within
-  a few minutes, and starts the hourly tab access check if it is not already scheduled. Its
+  its close button closes it (the close button is shown greyed out). Click **Finish Setup**.
+  What you left ticked is turned on fully: its settings and its automations. Finishing also
+  gives the account tab (see "Account Tabs" below) to everyone holding a BarnCRM role, within
+  a few minutes, and schedules the nightly run if it is not already scheduled. Its
   last step, **Add the standard activity actions to BarnCRM layouts**, puts **Log a Call**,
   **New Task** and **New Event** on the BarnCRM page layouts installed now, within a minute or
   two (a package cannot ship them; see [Org Checkup](health-check.md) for layouts added
   later). With a package install it needs **Deploy Metadata from Non-Certified Package Versions
   via Apex** on in Setup; if Salesforce refuses, the Error Log says so and setup still
-  finishes. What you unticked stays off, and you can turn it on later in **General**.
+  finishes. What you unticked stays off, and you can turn it on later in its own section (see
+  "Turn On Switches" below).
   You land on **General** in BarnCRM Settings, and the setup window never shows again on
   either page. No module is installed by first-run setup: install modules later from the
   **Modules** section.
@@ -95,9 +95,10 @@ turned on, so finish first-run setup before you add or import people.
   button. **Close**, the close button or Escape closes the window, and it shows again the next
   time they open either page, until an administrator finishes.
 
-If someone set the edition in Salesforce Setup on a new install, the window still shows, with that edition
-already selected, because the features have not been chosen yet. Finishing with every feature
-unticked still finishes setup: the window does not come back.
+The window shows only while no edition is saved. If someone saves the edition in Salesforce
+Setup first, the window does not show, and every switch stays off until you tick it in its
+section. Finishing with every feature unticked still finishes setup: the window does not come
+back.
 
 If BarnCRM was deployed from its source rather than installed as a package, the deploy script
 runs the same install steps once Core is in, so a fresh org gets first-run setup exactly as
@@ -105,67 +106,62 @@ above. An org that has already saved BarnCRM Settings or holds a household is tr
 upgrade: nothing you chose changes. To run the steps by hand, run
 `CorePostInstall.runAsSourceDeploy();` as anonymous Apex (it is safe to run again).
 
-## Features (General)
+## Turn On Switches
 
-Features come with BarnCRM Core. On a new install every feature is off until you turn it on,
-in first-run setup or here.
+Core's three tools and five feature groups come with BarnCRM Core. Each has its own **Turn
+on** checkbox, an ordinary setting in the section it belongs to. On a new install every switch
+is off until you tick it, in first-run setup or here, and you can untick it again at any time.
 
-The **General** section starts with **Edition** (read-only, see [Editions](editions.md)) and
-then **Features**: one row per feature, each with a short description and its state. Above
-the rows a warning says that **a feature cannot be turned off once it is turned on**. A
-feature that is off has a **Turn On** button, which asks you to confirm before it does
-anything; a feature that is on just says **On**. Only people with Manage BarnCRM Settings see
-the Turn on buttons.
+While a switch is off, its other rows in this page are hidden (a box left empty disappears), its
+automations do not run, and a tool's pages say the tool is off and that an administrator can
+turn it on in BarnCRM Settings. Ticking it shows its settings and starts its automations.
+Unticking it stops them again: the Automation page switches its automations off, as ticking
+switched them on. Nothing is deleted: records, saved values and permission sets stay as they
+are, and ticking it again brings everything back.
 
-While a feature is off its tabs are hidden for everyone, its rows in this page are hidden (a
-section left empty disappears), and its automations do not run. Turning it on shows its tabs
-to the people who should see them, shows its settings, and starts its automations.
+| Switch | Section | What it covers | Hidden or stopped while off |
+|---|---|---|---|
+| **Turn on Data Manager** | Import | Data Manager, Super Importer, Record Finder and Bulk Editor | Those four pages say the tool is off, and the Import section's other rows are hidden |
+| **Turn on Duplicate Manager** | Duplicate Manager | Duplicate suggestions, review and matching logic | The Duplicate Manager page says it is off, and the section's other rows are hidden |
+| **Turn on Governance Hub** | Governance Hub | Boards, policies, compliance, agreements and the data protection log | Its automations, its settings rows, and its place in the module list and access syncs. Ticking it runs its setup: its templates, and its permission sets for you and BarnCRM's roles |
+| **Turn on households** | People and Households | Creating, naming and tidying households | Its three automations and the household naming and tidy-up rows |
+| **Turn on addresses** | Addresses | Address capture, the primary address, and the addresses of deleted records | Its five automations, the Addresses section and the Addresses card on every record page that shows it |
+| **Turn on relationships** | People and Households | Keeping both sides of a relationship in step | Its automation, the Relationships box on People and Households, the Relationships card on a person's Connections tab, the Relationships tile on the Sample Data card, the Relationship types list in Custom Metadata, and import mappings that load relationships (in Data Manager and the Import wizard; kept, and listed again when it is turned back on) |
+| **Turn on affiliations** | People and Households | The primary affiliation | Its automation and the Affiliations card on every record page that shows it |
+| **Turn on preferred email** | People and Households | Copying the preferred email into the standard email and the preferred phone into the standard phone | Its three automations |
 
-| Feature | What it covers | Hidden or stopped while off |
-|---|---|---|
-| Data Manager | Data Manager, Import, Record Finder and Bulk Editor | Those four tabs and the Import section |
-| Duplicate Manager | Duplicate suggestions, review and matching logic | The Duplicate Manager tab and the Duplicate Manager section |
-| Households | Creating, naming and tidying households | Its three automations and the household naming and tidy-up rows |
-| Addresses | Address capture, the primary address, and the addresses of deleted records | Its five automations, the Addresses section and the Addresses card on every record page that shows it |
-| Relationships | Keeping both sides of a relationship in step | Its automation, the Relationships box on People and Households, the Relationships card on a person's Connections tab, the Relationships tile on the Sample Data card, the Relationship types list in Custom Metadata, and import mappings that load relationships (in Data Manager and the Import wizard; kept, and listed again when it is turned back on) |
-| Affiliations | The primary affiliation | Its automation and the Affiliations card on every record page that shows it |
-| Preferred email and phone | Copying the preferred email into the standard email and the preferred phone into the standard phone | Its three automations |
+**Turn on households** cannot be saved on while NPSP households are in use: the save says why
+(see [Households](households.md)).
 
 Rules that enforce data (relationship, affiliation and rollup definition checks) belong to no
-feature and always run. Once a feature is on, the Automation section still lets you pause any
-single automation for fine-grained control; that is not turning the feature off.
+switch and always run. While a switch is on, the Automation section still lets you pause any
+single automation for fine-grained control.
 
-**How tab hiding works.** Salesforce shows a tab to anyone holding a permission set that
-grants it, and an app cannot hide a tab any other way. So each feature tab has its own small
-packaged permission set (for example **BarnCRM Auto: Record Finder Tab**) that grants only that tab, and
-BarnCRM gives it, once the feature is on, to the people who should see the tab: whoever holds
-a role or extra permission that used to include the tab (BarnCRM Admin for all four, Record Finder and
-Export, Bulk Editor or Bulk Delete for Record Finder and Data Manager, Bulk Editor or
-Bulk Delete for Bulk Editor). BarnCRM keeps these in step when a feature is turned on, when a role or extra
-permission is given or removed on the Access page, after every upgrade, and every hour (for
-roles given in Setup or by user access policies). A large org may take a few minutes to catch
-up. Do not assign the BarnCRM Auto permission sets by hand: the hourly run removes them from
-anyone who should not have them.
-
-The Households tab works the same way. **Households** carries the **BarnCRM Auto: Households Tab**
-permission set, which shows the Households tab and nothing else (it gives no record type). Once
-the feature is on, BarnCRM gives it to everyone with a BarnCRM Admin, Staff or Read Only role.
+**Which tabs people see.** Each tab comes with the role or extra permission that opens it, so
+no job gives or takes tabs. Every BarnCRM role (Admin, Staff and Read Only) shows the BarnCRM
+app and the Households tab, and BarnCRM Admin also shows BarnCRM Admin Console. BarnCRM Admin
+shows Data Manager, Super Importer, Record Finder, Bulk Editor and Duplicate Manager; Record Finder and
+Export shows Data Manager and Record Finder; Bulk Editor and Bulk Delete show Data Manager,
+Record Finder and Bulk Editor; Duplicate Manager and Metadata Admin show Duplicate Manager. A
+tool's tab shows while the tool is off; its page then says so.
 
 ### Account Tabs
 
-**Account tabs**, on **General**, chooses which tabs people with a BarnCRM role see for
-households and organizations:
+**Account tabs**, on **General**, chooses which tab people with a BarnCRM role see for
+organizations. The **Households** tab comes with every BarnCRM role whatever you choose.
 
 | Choice | Tabs shown |
 |---|---|
-| **Organization and Household Tabs** (the default) | **Households** and **Organizations**, as before |
-| **Accounts Tab (Standard)** | Salesforce's own **Accounts** tab, instead of Households and Organizations. Its list view menu already holds **Households**, **My Households**, **Organizations** and **My Organizations** |
-| **Both: Organization, Household and Accounts Tabs** | All three |
+| **Organizations Tab** (the default) | **Organizations** |
+| **Accounts Tab (Standard)** | Salesforce's own **Accounts** tab, instead of Organizations. Its list view menu already holds **Households**, **My Households**, **Organizations** and **My Organizations** |
+| **Both: Organizations and Accounts Tabs** | Both |
 
-It works like the Households tab: **BarnCRM Auto: Organizations Tab** and **BarnCRM Auto:
-Accounts Tab** each show one tab, and BarnCRM gives the chosen ones to everyone with a BarnCRM
-Admin, Staff or Read Only role within a few minutes of saving (and takes the others away). The
-Households tab still needs the **Households** feature on. The setting only adds tabs: a person
+**BarnCRM Auto: Organizations Tab** and **BarnCRM Auto: Accounts Tab** each show one tab, and
+BarnCRM gives the chosen ones to everyone with a BarnCRM Admin, Staff or Read Only role within
+a few minutes of saving (and takes the others away). It does the same when a role is given or
+taken on the Access page, and each night (the nightly run's **Role Access Check**, for roles
+given in Setup or by user access policies). Do not assign these two sets by hand: the sync
+takes them from anyone the setting does not choose. The setting only adds tabs: a person
 whose profile already shows the Accounts tab keeps it whatever you choose, so to hide it, change
 the profile's tab setting in Setup. The BarnCRM Console app lists the Accounts tab,
 so it shows in their navigation bar for anyone who can see it.
@@ -209,7 +205,7 @@ Start with the sample data loaded. Steps 1 to 6 are Maria. Step 7 is David.
    **Section** box at the top of the page: choose a section there, and the page moves to that
    section's first heading. Each section's settings sit in bordered boxes with a heading, such as **People** and
    **Households** on People and Households. You only see
-   the ones that have something in them, and a feature that is off hides its sections: Fundraising and
+   the ones that have something in them, and a module that is not installed adds no sections: Fundraising and
    Receipts come with the Fundraising module, Grants with the Grants module, and Fundraising also adds the receipt details to the
    Organization section, so BarnCRM Core on its own shows fewer. General starts with
    **Edition**, shown read-only: it is chosen once in first-run setup, and the
@@ -610,5 +606,5 @@ changes.
 | A setting's value | The settings record of the module that owns it, one field per setting. Core's is BarnCRM Settings; a module such as Fundraising brings its own. |
 | A row in Recent Changes | Setting Change: setting name, old value, new value, changed by, changed at |
 | The list of settings the console shows | Setting Definition, a package-shipped list that upgrades bring you |
-| Which features are on | BarnCRM Settings, Features Turned On (a comma-separated list; `None` on a new install until first-run setup, which the install itself saves even though the person installing holds no BarnCRM permission yet; `NoneChosen` when first-run setup was finished with every feature unticked) |
+| Which tools and feature groups are on | BarnCRM Settings, one checkbox each: Data Manager Enabled, Duplicate Manager Enabled, Governance Hub Enabled, Households Enabled, Addresses Enabled, Relationships Enabled, Affiliations Enabled and Preferred Email Enabled (off until saved on) |
 | Which modules are off | BarnCRM Settings, Modules Turned Off |

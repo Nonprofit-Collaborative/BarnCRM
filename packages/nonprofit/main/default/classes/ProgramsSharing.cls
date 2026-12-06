@@ -4,14 +4,14 @@
  * `Programs_Participants` through the Apex sharing reason `Programs_Participants__c`. The
  * Participant Privacy preset (the `Programs.Private_Participants__c` run-state row) decides only
  * whether All Internal Users are in that group, so changing it never touches a record. A public
- * group cannot ship in a package, so the install's job and the hourly access check create the
+ * group cannot ship in a package, so the install's job and the nightly access check create the
  * group when it is missing.
  *
  * System mode, `without sharing`, in the manner of A user cannot write a share with an
  * Apex sharing reason, nor a group member. It writes only those shares, that one group, its one
  * member and the preset's run-state row, and is reached from the always-run sharing handler, from the
  * settings page after its caller is checked as a settings manager, and from the install and the
- * hourly access check.
+ * nightly access check.
  */
 public without sharing class ProgramsSharing {
 	/** The public group every enrollment and delivery is shared with. */
@@ -103,7 +103,7 @@ public without sharing class ProgramsSharing {
 	/**
 	 * Creates the group when it is missing, then puts All Internal Users in it for Shared, or
 	 * takes them out for Private. Members an admin added are left alone. A group and its members
-	 * are setup objects, so this runs in its own transaction (the queued job or the hourly access
+	 * are setup objects, so this runs in its own transaction (the queued job or the nightly access
 	 * check).
 	 *
 	 * The org's group is real data that every test sees, so a test never writes it: tests running

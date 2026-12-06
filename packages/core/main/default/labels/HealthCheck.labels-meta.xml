@@ -205,8 +205,8 @@
         <categories>Core</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Name of the hourly job that keeps feature tabs with the right people.</shortDescription>
-        <value>Tab Access Check</value>
+        <shortDescription>Nightly step name: gives role holders the account tab and module sets</shortDescription>
+        <value>Role Access Check</value>
     </labels>
     <labels>
         <fullName>Core_HealthCheck_JobSeasonalAddresses</fullName>

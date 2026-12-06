@@ -19,9 +19,9 @@ private class AddressMoveControllerTest {
 	@IsTest
 	static void theCardIsHiddenWhileAddressesIsOff() {
 		System.runAs(TestUsers.admin()) {
-			SettingsService.saveSystemValue('Features_Turned_On__c', FeatureSwitchService.RELATIONSHIPS);
+			TestSettings.onlySwitchOn(FeatureSwitchService.RELATIONSHIPS);
 			Boolean whileOff = AddressMoveController.isFeatureOn();
-			SettingsService.saveSystemValue('Features_Turned_On__c', FeatureSwitchService.ADDRESSES);
+			TestSettings.onlySwitchOn(FeatureSwitchService.ADDRESSES);
 			Boolean whileOn = AddressMoveController.isFeatureOn();
 
 			Assert.isFalse(whileOff, 'The card is hidden while the feature is off');

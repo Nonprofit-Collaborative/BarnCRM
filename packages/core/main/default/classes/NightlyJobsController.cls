@@ -80,7 +80,7 @@ public with sharing class NightlyJobsController {
 		}
 	}
 
-	/** Schedules the nightly run (and the hourly check) to run as the person pressing it. */
+	/** Schedules the nightly run to run as the person pressing it. */
 	@AuraEnabled
 	public static PanelView schedule() {
 		try {

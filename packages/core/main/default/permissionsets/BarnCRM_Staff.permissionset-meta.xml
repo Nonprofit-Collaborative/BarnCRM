@@ -6,6 +6,10 @@
     Part of the Team Member and Fundraising Staff roles. Give a role, not this set. The day job;
     reads the Error Log, and changes nothing about how BarnCRM is configured.
   </description>
+  <applicationVisibilities>
+    <application>BarnCRM</application>
+    <visible>true</visible>
+  </applicationVisibilities>
   <classAccesses>
     <apexClass>AccessController</apexClass>
     <enabled>true</enabled>
@@ -1054,6 +1058,10 @@
   <tabSettings>
     <tab>Household_Member__c</tab>
     <visibility>Available</visibility>
+  </tabSettings>
+  <tabSettings>
+    <tab>Households</tab>
+    <visibility>Visible</visibility>
   </tabSettings>
   <tabSettings>
     <tab>BarnCRM_Home</tab>

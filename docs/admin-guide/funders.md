@@ -72,7 +72,7 @@ You never assign the Grants permission sets by hand. Give people their BarnCRM r
 | Read Only | Grants Read Only | Look at grants, the pipeline and the calendar |
 
 The sets are given at install, when you give a role on the Access page (within a minute), when
-you turn the module back on, and every hour with BarnCRM's access check, for roles given in
+you turn the module back on, and every night with BarnCRM's Role Access Check, for roles given in
 Setup. The module only ever gives a set; if someone leaves a role, remove their Grants set in
 Setup under **Users**, **Permission Set Assignments**.
 

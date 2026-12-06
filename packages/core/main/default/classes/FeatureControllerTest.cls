@@ -1,67 +1,19 @@
 /**
- * Maria sees every Core feature in General and turns one on for good; David, without Manage
- * BarnCRM Settings, sees the list and cannot.
+ * First-run setup lists every Core switch with its name, description and state; a tool page
+ * asks whether its tool is on.
  */
 @IsTest(testFor='ApexClass:FeatureController')
 private class FeatureControllerTest {
 	@TestSetup
 	static void createTestUsers() {
 		System.runAs(TestUsers.admin()) {
-			TestUsers.standardUserWith('Okonkwo', new List<String>{ 'BarnCRM_Read_Only' });
+			TestUsers.standardUserWith('Okonkwo', new List<String>{ 'BarnCRM_Staff' });
 		}
 	}
 
 	@IsTest
-	static void listsEveryFeatureWithItsNameAndState() {
-		System.runAs(TestUsers.admin()) {
-			TestSettings.newInstall();
-
-			Test.startTest();
-			FeatureController.FeaturesModel model = FeatureController.getFeatures();
-			Test.stopTest();
-
-			Assert.isTrue(model.canEdit, 'Maria may turn features on');
-			Assert.areEqual(8, model.features.size(), 'Three tools and five groups');
-			Map<String, String> labelNames = new Map<String, String>{
-				'DataManager' => System.Label.Core_DataManager_Title,
-				'DuplicateReview' => System.Label.Core_DuplicateMatching_Title,
-				'HouseholdUpkeep' => System.Label.Core_SettingsGroup_Households,
-				'Addresses' => System.Label.Core_Feature_Addresses_Name,
-				'Relationships' => System.Label.Core_Feature_Relationships_Name,
-				'Affiliations' => System.Label.Core_Feature_Affiliations_Name,
-				'PreferredEmail' => System.Label.Core_Feature_PreferredEmail_Name
-			};
-			for (FeatureController.FeatureRow row : model.features) {
-				Assert.isTrue(labelNames.containsKey(row.key), 'A known feature: ' + row.key);
-				Assert.areEqual(labelNames.get(row.key), row.name, 'Its label name: ' + row.key);
-				Assert.isNotNull(row.description, 'And a description: ' + row.key);
-				Assert.isFalse(row.isOn, 'A new install has every feature off');
-			}
-		}
-	}
-
-	@IsTest
-	static void mariaTurnsAFeatureOn() {
-		System.runAs(TestUsers.admin()) {
-			TestSettings.newInstall();
-
-			Test.startTest();
-			FeatureController.FeaturesModel model = FeatureController.turnOn(FeatureSwitchService.AFFILIATIONS);
-			Test.stopTest();
-
-			for (FeatureController.FeatureRow row : model.features) {
-				Assert.areEqual(
-					row.key == FeatureSwitchService.AFFILIATIONS,
-					row.isOn,
-					'Only Affiliations is on: ' + row.key
-				);
-			}
-		}
-	}
-
-	@IsTest
-	static void davidCannotTurnAFeatureOn() {
-		User david = [
+	static void staffReadWhetherAToolIsOn() {
+		User staff = [
 			SELECT Id
 			FROM User
 			WHERE LastName = 'Okonkwo'
@@ -69,38 +21,67 @@ private class FeatureControllerTest {
 			ORDER BY CreatedDate DESC
 			LIMIT 1
 		];
-		System.runAs(david) {
-			Exception refused;
+		Boolean expected;
+		System.runAs(TestUsers.admin()) {
+			expected = FeatureSwitchService.isOn(FeatureSwitchService.DUPLICATE_REVIEW);
+		}
+		Boolean shown;
+		System.runAs(staff) {
+			Test.startTest();
+			shown = FeatureController.isOn(FeatureSwitchService.DUPLICATE_REVIEW);
+			Test.stopTest();
+		}
+
+		Assert.areEqual(expected, shown, 'A Staff holder reads the same answer as an admin');
+	}
+
+	@IsTest
+	static void listsEverySwitchWithItsNameAndState() {
+		System.runAs(TestUsers.admin()) {
+			TestSettings.newInstall();
 
 			Test.startTest();
-			try {
-				FeatureController.turnOn(FeatureSwitchService.AFFILIATIONS);
-			} catch (AuraHandledException e) {
-				refused = e;
-			}
+			List<FeatureController.FeatureRow> rows = FeatureController.rows();
 			Test.stopTest();
 
-			Assert.isNotNull(refused, 'Turning a feature on needs Manage BarnCRM Settings');
+			Assert.areEqual(8, rows.size(), 'Three tools and five groups');
+			Map<String, String> labelNames = new Map<String, String>{
+				'DataManager' => System.Label.Core_DataManager_Title,
+				'DuplicateReview' => System.Label.Core_DuplicateMatching_Title,
+				'GovernanceHub' => System.Label.Core_Feature_GovernanceHub_Name,
+				'HouseholdUpkeep' => System.Label.Core_SettingsGroup_Households,
+				'Addresses' => System.Label.Core_Feature_Addresses_Name,
+				'Relationships' => System.Label.Core_Feature_Relationships_Name,
+				'Affiliations' => System.Label.Core_Feature_Affiliations_Name,
+				'PreferredEmail' => System.Label.Core_Feature_PreferredEmail_Name
+			};
+			for (FeatureController.FeatureRow row : rows) {
+				Assert.isTrue(labelNames.containsKey(row.key), 'A known switch: ' + row.key);
+				Assert.areEqual(labelNames.get(row.key), row.name, 'Its label name: ' + row.key);
+				Assert.isNotNull(row.description, 'And a description: ' + row.key);
+				Assert.isFalse(row.isOn, 'A new install has every switch off');
+			}
 		}
 	}
 
 	@IsTest
-	static void reportsAKeyThatIsNotAFeature() {
+	static void aToolPageReadsWhetherItsToolIsOn() {
 		System.runAs(TestUsers.admin()) {
-			Exception refused;
+			TestSettings.newInstall();
+			Boolean before = FeatureController.isOn(FeatureSwitchService.DATA_MANAGER);
 
 			Test.startTest();
-			try {
-				FeatureController.turnOn('Rollups');
-			} catch (AuraHandledException e) {
-				refused = e;
-			}
+			FeatureSwitchService.turnOn(FeatureSwitchService.DATA_MANAGER);
+			Boolean after = FeatureController.isOn(FeatureSwitchService.DATA_MANAGER);
 			Test.stopTest();
 
+			Assert.isFalse(before, 'Data Manager starts off');
+			Assert.isTrue(after, 'And reads on once turned on');
+			Assert.isFalse(FeatureController.isOn('Rollups'), 'A key that is not a switch reads off');
 			Assert.areEqual(
-				BarnHelp.text('Core', 'Core_Feature_SaveError'),
-				refused.getMessage(),
-				'The page shows a message Maria can act on'
+				System.Label.Core_DataManager_Title,
+				FeatureController.nameOf(FeatureSwitchService.DATA_MANAGER),
+				'A switch is named by its label'
 			);
 		}
 	}

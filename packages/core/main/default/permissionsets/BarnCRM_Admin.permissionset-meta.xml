@@ -6,6 +6,14 @@
     Part of the BarnCRM Admin role. Give the role, not this set. Settings, custom metadata,
     automation control, Error Log; View All and Modify All on Account and Contact.
   </description>
+  <applicationVisibilities>
+    <application>BarnCRM</application>
+    <visible>true</visible>
+  </applicationVisibilities>
+  <applicationVisibilities>
+    <application>BarnCRM_Admin_Console</application>
+    <visible>true</visible>
+  </applicationVisibilities>
   <classAccesses>
     <apexClass>AccessController</apexClass>
     <enabled>true</enabled>
@@ -1616,7 +1624,23 @@
     <visibility>Visible</visibility>
   </tabSettings>
   <tabSettings>
+    <tab>Bulk_Update</tab>
+    <visibility>Visible</visibility>
+  </tabSettings>
+  <tabSettings>
+    <tab>Data_Manager</tab>
+    <visibility>Visible</visibility>
+  </tabSettings>
+  <tabSettings>
+    <tab>Duplicate_Matching</tab>
+    <visibility>Visible</visibility>
+  </tabSettings>
+  <tabSettings>
     <tab>Error_Log__c</tab>
+    <visibility>Visible</visibility>
+  </tabSettings>
+  <tabSettings>
+    <tab>Find</tab>
     <visibility>Visible</visibility>
   </tabSettings>
   <tabSettings>
@@ -1624,11 +1648,19 @@
     <visibility>Available</visibility>
   </tabSettings>
   <tabSettings>
+    <tab>Households</tab>
+    <visibility>Visible</visibility>
+  </tabSettings>
+  <tabSettings>
     <tab>BarnCRM_Home</tab>
     <visibility>Visible</visibility>
   </tabSettings>
   <tabSettings>
     <tab>BarnCRM_Settings</tab>
+    <visibility>Visible</visibility>
+  </tabSettings>
+  <tabSettings>
+    <tab>Import</tab>
     <visibility>Visible</visibility>
   </tabSettings>
   <tabSettings>

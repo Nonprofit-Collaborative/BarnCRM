@@ -235,7 +235,7 @@ private class CustomMetadataManagerServiceTest {
 	static void relationshipTypesAreHiddenWhileRelationshipsAreOff() {
 		System.runAs(TestUsers.admin()) {
 			shippedSpouseAndOwnFriend();
-			SettingsService.saveSystemValue('Features_Turned_On__c', FeatureSwitchService.ADDRESSES);
+			TestSettings.onlySwitchOn(FeatureSwitchService.ADDRESSES);
 			String refused;
 
 			Test.startTest();

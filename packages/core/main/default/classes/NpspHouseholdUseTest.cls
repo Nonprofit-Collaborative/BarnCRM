@@ -130,7 +130,7 @@ private class NpspHouseholdUseTest {
 			Test.startTest();
 			try {
 				FeatureSwitchService.turnOn(FeatureSwitchService.HOUSEHOLD_UPKEEP);
-			} catch (FeatureSwitchService.FeatureSwitchException e) {
+			} catch (SettingsService.SettingsException e) {
 				refused = e;
 			}
 			Test.stopTest();
@@ -152,22 +152,23 @@ private class NpspHouseholdUseTest {
 			useSource(new FakeSource(true, true));
 
 			Test.startTest();
-			FeatureSwitchService.finishFirstRun(
-				new Set<String>{ FeatureSwitchService.RELATIONSHIPS, FeatureSwitchService.HOUSEHOLD_UPKEEP }
+			FirstRunController.FirstRunState state = FirstRunController.finish(
+				ModuleDetectionService.SUITE_STANDARD,
+				new List<String>{ FeatureSwitchService.RELATIONSHIPS, FeatureSwitchService.HOUSEHOLD_UPKEEP }
 			);
 			Test.stopTest();
 
 			Assert.areEqual(
 				new Set<String>{ 'relationships' },
 				FeatureSwitchService.featuresOn(),
-				'The other ticked feature is on, Household Upkeep is not'
+				'The other ticked switch is on, Household Upkeep is not'
 			);
-			Assert.isFalse(FeatureSwitchService.awaitingFirstRun(), 'Setup is finished');
+			Assert.isFalse(state.needsSetup, 'Setup is finished');
 		}
 	}
 
 	@IsTest
-	static void theFeaturesRowSaysWhyAndTheControllerPassesTheReasonOn() {
+	static void theSetupRowSaysWhyAndASettingsSavePassesTheReasonOn() {
 		System.runAs(TestUsers.admin()) {
 			TestSettings.newInstall();
 			useSource(new FakeSource(true, true));
@@ -176,7 +177,7 @@ private class NpspHouseholdUseTest {
 			Test.startTest();
 			List<FeatureController.FeatureRow> rows = FeatureController.rows();
 			try {
-				FeatureController.turnOn(FeatureSwitchService.HOUSEHOLD_UPKEEP);
+				SettingsController.saveSettings(new Map<String, Object>{ 'Households_Enabled__c' => true });
 			} catch (AuraHandledException e) {
 				message = e.getMessage();
 			}

@@ -16,7 +16,7 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 |---|---|---|
 | 1 | From the App Launcher, open the **BarnCRM Admin Console** app and click the **BarnCRM Settings** tab. | The page name **BarnCRM Settings** shows once, in the page header, with the line "Choose how BarnCRM works for your whole organization." under it. A **Search settings** box and the section list are on the left; the first section shows on the right. No read-only notice is shown. |
 | 2 | Read the section list. | Sections sit under group headings, each with an icon: **Organization** (**General**, **Organization**), **People** (**People and Households**, **Addresses**), **Data** (**Import**, **Duplicate Manager**, **Rollups** with Rollup Builder installed, **Org Optimizer**, **Advanced Reporting** with Advanced Reporting installed), **Fundraising** (**Fundraising** and **Receipts** with Fundraising installed), **Programs** (**Volunteers** with Volunteers installed) and **System** (**Modules**, **Access**, **Automation**, **Integrations**, **Health**, **Error Log**). **Error Log** is the last item. A Core-only org has no Fundraising or Programs group. |
-| 3 | Click **General**. | **Edition**, **Features**, **Sample Data**, **Custom Metadata** and the setting rows show. No description is printed under a row: each row has an info icon, and clicking it shows the plain description. Unless a Custom Metadata save has already worked here, a **Needs a Change in Setup** note at the top shows one line, an **Open in Setup** button and **Show Steps** (T-SET-20). No note asks you to match a fiscal year: **Fiscal year start month** is a read-only row (T-SET-15). In **Features**, no description says "tab" or "Data Hygiene". |
+| 3 | Click **General**. | **Edition**, **Sample Data**, **Custom Metadata** and the setting rows show, and no **Features** list. No description is printed under a row: each row has an info icon, and clicking it shows the plain description. Unless a Custom Metadata save has already worked here, a **Needs a Change in Setup** note at the top shows one line, an **Open in Setup** button and **Show Steps** (T-SET-20). No note asks you to match a fiscal year: **Fiscal year start month** is a read-only row (T-SET-15). |
 | 4 | Click **Learn More** beside the info icon of any setting. | **Learn More** stands apart from any text, with a new-window icon. A new browser tab opens the matching admin-guide page on GitHub. The console tab is unchanged. |
 | 5 | Scroll to the bottom of the page. | A **Recent Changes** heading with a table (columns **Setting**, **Old Value**, **New Value**, **Changed By**, **Changed At**), or "No settings have been changed yet. Every change you make is listed here." |
 | 6 | In a console app, look at the workspace tab label. | The tab reads **BarnCRM Settings: General** (the open section). |
@@ -57,7 +57,7 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 
 ## T-SET-03A: A Blank Module Text Setting Says What Blank Means
 
-**Purpose:** confirm a module text setting with no default explains its empty box, and that a fresh install fills Features Turned On.
+**Purpose:** confirm a module text setting with no default explains its empty box, and that a fresh install shows every Turn on switch off.
 **Prerequisites:** admin user; Fundraising and Volunteers installed with none of the seven settings below saved.
 
 | Step | Action | Expected result |
@@ -67,7 +67,7 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 | 3 | Open **Volunteers** and find **Self-service profile form**. | "Blank means volunteers get no personal page: shift reminders carry no link to one, and the public page offers no profile form." |
 | 4 | Open **Projects** and find **Invoice payment return page**. | The box shows your My Domain address, not an empty box. |
 | 5 | Type a value in **Receipt signer name** and click away. | The grey sentence is replaced by what you typed. Click **Discard** and it returns. |
-| 6 | Install the package into a fresh org as a person who has no BarnCRM permission yet (the installing user), then open **BarnCRM Settings**, **General**, **Features**. | **Features turned on** is not blank: it reads `None` until first-run setup. |
+| 6 | Install the package into a fresh org as a person who has no BarnCRM permission yet (the installing user), then open **BarnCRM Settings**, **People and Households**. | **Turn on households**, **Turn on relationships**, **Turn on affiliations** and **Turn on preferred email** show, each unticked with the **Default** badge. |
 
 **Cleanup:** none (step 5 was discarded).
 
@@ -240,21 +240,21 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 
 **Cleanup:** None.
 
-## T-SET-08: Turn on a Feature Left Off
+## T-SET-08: Turn a Feature On and Off
 
-**Purpose:** confirm a feature that is off can be turned on once, behind a confirmation, and its tabs appear.
-**Prerequisites:** admin user, in the org from [T-SA-02](setup-assistant.md#t-sa-02-first-run-setup-choosing-features) (Data Manager and Duplicate Manager left off).
+**Purpose:** confirm a feature's Turn on switch is an ordinary setting that can be turned on and off again, and that its tabs come with the roles.
+**Prerequisites:** admin user, in the org from [T-SA-02](setup-assistant.md#t-sa-02-first-run-setup-choosing-features) (Data Manager and Duplicate Manager left off); a staff user with the Team Member role and no extra permission.
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **BarnCRM Settings**, **General**, **Features**. | A warning: "A feature can't be turned off once it is turned on. Turn on only what your organization will use." Eight rows. **Data Manager** and **Duplicate Manager** have **Turn On**; the rest say **On**. |
-| 2 | Open the app's navigation menu. | **Data Manager** is not listed (nor **Record Finder**, which opens from Data Manager). **Import** is not in the **Sections** list. |
-| 3 | Click **Turn On** on **Data Manager**. | A dialog "Turn on Data Manager?": "Data Manager will be turned on for everyone, with its tabs, settings and automations. It can't be turned off again." |
-| 4 | Click **Cancel**. | The row still shows **Turn On**. |
-| 5 | Click **Turn On** again and confirm with **Turn On**. | "Data Manager is on. Its tabs appear for the right people within a few minutes." The row says **On** with no button. |
-| 6 | Wait a few minutes, reload, and open the navigation menu. | **Data Manager** is listed, and its **Record Finder and Export Records** tile opens Record Finder. The **Import** section is now in the **Sections** list. |
+| 1 | Open **BarnCRM Settings**, **Import**. | **Turn on Data Manager** is the only row, unticked. No warning says a feature cannot be turned off. |
+| 2 | Open the app's navigation menu, then the **Data Manager** tab. | **Data Manager** is listed (it comes with the BarnCRM Admin role). The page says "Data Manager is turned off. An administrator can turn it on in BarnCRM Settings." |
+| 3 | Back in **Import**, tick **Turn on Data Manager** and save. | "Your settings are saved." The Import section's other rows appear. |
+| 4 | Reload the **Data Manager** tab. | The Data Manager page shows its tiles, and its **Record Finder and Export Records** tile opens Record Finder. |
+| 5 | As the staff user, open the navigation menu. | **Data Manager**, **Super Importer**, **Record Finder**, **Bulk Editor** and **Duplicate Manager** are not listed; **Households** is. |
+| 6 | As admin, untick **Turn on Data Manager** and save, then reload the **Data Manager** tab. | "Your settings are saved." The Import section's other rows are hidden, and the page says Data Manager is turned off again. |
 
-**Cleanup:** None (a feature cannot be turned off).
+**Cleanup:** tick **Turn on Data Manager** again and save if later tests need it.
 
 ## T-SET-09: Change the Edition
 
@@ -533,7 +533,7 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 |---|---|---|
 | 1 | **BarnCRM Settings**, **Modules**, on **BarnCRM Fundraising** click **Turn Off**, then **Cancel**. | A window titled "Turn Off BarnCRM Fundraising?" says its automation stops, its records stay, and its tabs stay visible (change a role on the Access page to hide them). After **Cancel** Fundraising is still on. |
 | 2 | Click **Turn Off** again and confirm with **Turn Off**. Then **Turn On**. | The row reads **Installed and off**, then back on. |
-| 3 | In the first-run window, leave **Turn on all the default core features** chosen. | Each default feature is listed by name with one plain line, and a warning reads "You can turn more features on later in BarnCRM Settings, General. A feature you turn on stays on, so if you are unsure, leave it off for now." |
+| 3 | In the first-run window, leave **Turn on all the default core features** chosen. | Each default feature is listed by name with one plain line, and a line reads "You can turn each one on or off later in BarnCRM Settings." |
 | 4 | **People and Households**, household naming panel: click in **Household name pattern** before `Family`, then click the `{FirstName}` part under it. | `{FirstName}` is added at the cursor with spaces around it, the preview updates, and a screen reader hears "Added {FirstName} to Household name pattern." |
 | 5 | Drag the `and` part (on a touch screen, press and hold, then drag) onto the formal greeting box and let go between two words. | `and` is added where you let go and the preview updates. Do not save. |
 | 6 | Reload the page. | The patterns are back to their saved values. |
@@ -547,14 +547,14 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open Setup, **Scheduled Jobs**. | One **BarnCRM Nightly Jobs** job at midnight, plus **BarnCRM Tab Access Check**; no other BarnCRM nightly job. |
-| 2 | Open **BarnCRM Settings**, **General**, **Nightly Jobs**. | Says the run is scheduled; lists each job in time order with its time and On or Off. |
+| 1 | Open Setup, **Scheduled Jobs**. | One **BarnCRM Nightly Jobs** job at midnight and no other BarnCRM scheduled job. |
+| 2 | Open **BarnCRM Settings**, **General**, **Nightly Jobs**. | Says the run is scheduled; lists each job in time order with its time and On or Off, starting with **Role Access Check** at 0:15. |
 | 3 | Delete **BarnCRM Nightly Jobs** in Setup, then reload the panel. | Says it is not scheduled and shows **Schedule Nightly Jobs**. Org Checkup lists **Nightly Jobs Are Not Scheduled**. |
 | 4 | Press **Schedule Nightly Jobs**. | The panel says it is scheduled. |
 | 5 | On the **Error Log** section, press **Stop Daily Run**; back on **Nightly Jobs**. | The Error Log digest reads Off; the run stays scheduled. |
 | 6 | The next morning, read the panel. | Each job shows a last run and a result (Done, Done With Errors, Skipped for jobs that are off). |
 | 7 | Sign in as a user without Manage BarnCRM Settings and open the panel. | The list shows; there is no Schedule button. |
-| 8 | As the admin, open **General**, then **Duplicate Manager**, **Import** and **Org Optimizer**. | Each shows its "Days to keep" setting with its default (730, 365, 365, 730); the panel lists **Record Cleanup** at 1:20, On. |
+| 8 | As the admin, with **Turn on Duplicate Manager** and **Turn on Data Manager** ticked, open **General**, then **Duplicate Manager**, **Import** and **Org Optimizer**. | Each shows its "Days to keep" setting with its default (730, 365, 365, 730); the panel lists **Record Cleanup** at 1:20, On. |
 | 9 | Set **Days to keep merge history** to 5 and save. | A value below 30 is not accepted (the range is 30 to 3650). Set it back to 365. |
 
 **Cleanup:** press **Schedule Daily Run** on the Error Log section again.

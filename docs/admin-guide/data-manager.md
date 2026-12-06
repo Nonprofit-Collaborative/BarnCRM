@@ -17,11 +17,12 @@ records, **Bulk Editor** changes many records without a file.
 
 ## 2. How to Turn It On
 
-On a new install the **Data Manager** feature is off until you turn it on: choose **Turn
-on** in the **Data Manager** row in **BarnCRM Settings**, **General** (or leave it ticked in
-first-run setup); see [BarnCRM Settings](barncrm-settings.md). While it is off its tabs are
-hidden for everyone. Once it is on, the **Data Manager** tab is in the navigation of every
-BarnCRM app (BarnCRM, BarnCRM Console, BarnCRM Admin Console) for anyone with
+On a new install the **Data Manager** feature is off until you turn it on: tick
+**Turn on Data Manager** in **BarnCRM Settings**, **Import**, and save (or leave it ticked in first-run setup);
+untick it to turn it off again. See [BarnCRM Settings](barncrm-settings.md#turn-on-switches).
+While it is off, its pages (Data Manager, Import, Record Finder and Bulk Editor) say so and that
+an administrator can turn it on in BarnCRM Settings. The **Data Manager** tab is in the
+navigation of every BarnCRM app (BarnCRM, BarnCRM Console, BarnCRM Admin Console) for anyone with
 the **BarnCRM Admin** role or one of the **BarnCRM Record Finder and Export**, **BarnCRM Bulk Editor**
 or **BarnCRM Bulk Delete** permission sets.
 

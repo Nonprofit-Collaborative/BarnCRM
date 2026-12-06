@@ -18,6 +18,7 @@ import deleteSavedList from '@salesforce/apex/BulkUpdateController.deleteSavedLi
 import listMaps from '@salesforce/apex/MapController.listMaps';
 import loadMap from '@salesforce/apex/MapController.loadMap';
 import { PHONE_PRESET_STEPS } from 'c/transformFormat';
+import { toolIsOn } from 'c/toolOffPanel';
 import { parseMap, toChanges } from 'c/mapDocument';
 
 import RECORD from '@salesforce/label/c.Core_BulkUpdate_Record';
@@ -128,6 +129,8 @@ function shown(value) {
  */
 export default class SuperTransform extends LightningElement {
   helpReady = isHelpLoaded('Core');
+  /** True while Data Manager is turned off in BarnCRM Settings: the page shows the off panel. */
+  toolOff = false;
 
   labels = {
     title: TITLE,
@@ -297,6 +300,9 @@ export default class SuperTransform extends LightningElement {
         this.helpReady = true;
       });
     }
+    toolIsOn('DataManager').then((on) => {
+      this.toolOff = !on;
+    });
     this.load();
     this.loadMaps();
   }

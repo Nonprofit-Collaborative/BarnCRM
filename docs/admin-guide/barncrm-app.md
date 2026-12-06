@@ -177,10 +177,9 @@ to anyone who cannot use it.
 ## How to Turn It On
 
 There is nothing to turn on. The apps are installed with their packages, and BarnCRM gives each
-one to the right people itself: **BarnCRM Console** to everyone with a BarnCRM role, **BarnCRM
-Admin Console** to the **BarnCRM Admin** role only. It does this through two permission sets
-named **BarnCRM Auto: ... App**, which it gives and takes as roles change on the Access page and
-again every hour; do not assign them by hand. A module app comes with its module's role sets.
+one to the right people with its role permission sets: **BarnCRM Console** comes with every
+BarnCRM role, **BarnCRM Admin Console** with the **BarnCRM Admin** role only. A module app comes
+with its module's role sets.
 The sets of modules with no app show a Core app instead, so everyone who works in a module
 has an app: the Form Builder and Grantmaking (Scholarships and Awards) sets show **BarnCRM Console**,
 **Form Builder Admin** also shows **BarnCRM Admin Console**, and **Portal Builder Admin** and both

@@ -207,14 +207,14 @@ public with sharing class AccessExplorerController {
 		public String afterId;
 	}
 
-	/** BarnCRM's own roles and permission sets, and the Tab Access Check. */
+	/** BarnCRM's own roles and permission sets, and the nightly run whose access step syncs them. */
 	public class Overview {
 		@AuraEnabled
 		public List<Grant> sets = new List<Grant>();
 		@AuraEnabled
-		public Boolean tabAccessCheckScheduled = false;
+		public Boolean accessCheckScheduled = false;
 		@AuraEnabled
-		public Datetime tabAccessCheckNextRun;
+		public Datetime accessCheckNextRun;
 	}
 
 	/** One profile, permission set or group holding View All or Modify All on one object. */
@@ -560,7 +560,8 @@ public with sharing class AccessExplorerController {
 
 	/**
 	 * BarnCRM's roles and permission sets with their active holders (direct holders, for a
-	 * permission set), and whether the hourly Tab Access Check is scheduled.
+	 * permission set), and whether the nightly run, whose Role Access Check step gives the tabs
+	 * and module sets that follow a role, is scheduled.
 	 * @return the overview
 	 */
 	@AuraEnabled
@@ -595,8 +596,8 @@ public with sharing class AccessExplorerController {
 			countHolders(sets);
 			result.sets.addAll(sortedGrants(roles.values()));
 			result.sets.addAll(sortedGrants(sets.values()));
-			result.tabAccessCheckScheduled = TabAccessScheduler.isScheduled();
-			result.tabAccessCheckNextRun = ScheduledJobSelector.nextFireTime(TabAccessScheduler.JOB_NAME);
+			result.accessCheckScheduled = NightlyJobs.isScheduled();
+			result.accessCheckNextRun = ScheduledJobSelector.nextFireTime(NightlyJobs.JOB_NAME);
 			return result;
 		} catch (Exception caught) {
 			throw ERRORS.wrap(caught, 'Access explorer overview');

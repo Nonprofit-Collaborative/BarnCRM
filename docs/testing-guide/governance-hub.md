@@ -6,7 +6,7 @@ Setup detail:
 [Governance Hub](../admin-guide/governance-hub.md).
 
 Before you start: an org from [Before you test](before-you-test.md), with Core deployed and
-Governance Hub turned on in BarnCRM Settings, **General**, **Features**. You need an admin
+**Turn on Governance Hub** ticked in BarnCRM Settings, **Governance Hub**. You need an admin
 (BarnCRM Admin) and a second user with the Team Member role, called the staff user below.
 
 ## T-CH-01: Turn On, Access and Templates
@@ -18,10 +18,10 @@ hidden while off.
 
 | Step | Action | Expected result |
 |---|---|---|
-| 0 | In an org where Governance Hub is off, open BarnCRM Settings. | No **Governance Hub** section; General lists Governance Hub under Features, off. The admin holds no Governance Hub set. Turn it on there. |
+| 0 | In an org where Governance Hub is off, open BarnCRM Settings. | The **Governance Hub** section shows only **Turn on Governance Hub**, unticked. The admin holds no Governance Hub set. Tick it and save. |
 | 1 | Open the **BarnCRM Members and Partners** app. | Governance Hub Home, Library Documents, Compliance Obligations, Agreements, Boards and Committees, Board Meetings, Processing Activities, Data Subject Requests and Data Breaches tabs, then Reports and Dashboards. |
 | 1a | Before any board or committee exists, open **Governance Hub Home** as admin. | **Set Up Your Board** shows. **New Board or Committee** opens the new record form. After the first board is saved and the page reloaded, the panel is gone. |
-| 2 | Open Setup, the staff user's permission set assignments. | Governance Hub Staff is assigned (within a few minutes, or the hourly access check). |
+| 2 | Open Setup, the staff user's permission set assignments. | Governance Hub Staff is assigned (within a few minutes, or at the nightly Role Access Check). |
 | 3 | Open the Compliance Obligations tab, All. | Eight template obligations, each Status Off, including Annual tax return (US: IRS Form 990 series) and the two Data Protection ones. |
 | 4 | Open the Library Documents tab, All. | Eight Draft policies: conflict of interest, whistleblower, document retention and destruction, gift acceptance, data protection, privacy notice, data subject request procedure, personal data breach response procedure. Each summary says it is not legal advice. |
 | 5 | In the App Launcher, open **Processing Activities**, All. | Five Draft activities, from Donor records and fundraising to Staff and board records. |

@@ -136,7 +136,7 @@ Open the debug log and copy the `checkoutUrl` value into a browser.
 | 7 | As admin, open **Payments Setup**, **Who Sees Payments**. | **Everyone with Payments access** is chosen, with the line `Default: Everyone with Payments access.`, and no member list. |
 | 8 | Choose **Only people I choose**. | **Saved. The change takes effect within a minute.** A member list shows `No one is chosen yet.` After a minute **Payments Viewers** in Setup no longer has All Internal Users. |
 | 9 | Type the first letters of the Team Member's name in **Find a person or public group** and click **Add**. Repeat steps 1 and 2. | The Team Member is listed and still sees every payment; the Read Only user sees none on the Payments tab. |
-| 10 | Wait for the hourly access check (or ask a developer to run it). | All Internal Users are not back in the group; the Team Member stays. |
+| 10 | Wait for the nightly Role Access Check (or ask a developer to run it). | All Internal Users are not back in the group; the Team Member stays. |
 | 11 | As the Team Member (no Manage BarnCRM Settings), open **Payments Setup** if it is reachable. | The preset and list are disabled; no change can be saved. |
 | 12 | As admin, choose **Everyone with Payments access**. | After a minute All Internal Users are in the group again and the Read Only user sees every payment. |
 

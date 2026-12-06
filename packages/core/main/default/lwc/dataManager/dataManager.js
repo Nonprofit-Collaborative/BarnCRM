@@ -42,6 +42,7 @@ import RECYCLE_BIN from '@salesforce/label/c.Core_DataManager_RecycleBin';
 import DATA_IMPORT_WIZARD from '@salesforce/label/c.Core_DataManager_DataImportWizard';
 import { helpText, isHelpLoaded, loadHelp } from 'c/barnHelpText';
 import { iconFor } from 'c/barnIcons';
+import { toolIsOn } from 'c/toolOffPanel';
 import { matchTasks } from 'c/dataManagerTasks';
 import { tabPageReference } from 'c/barnTabs';
 
@@ -116,6 +117,8 @@ const SALESFORCE_TILES = [
  */
 export default class DataManager extends NavigationMixin(LightningElement) {
   helpReady = isHelpLoaded('Core');
+  /** True while Data Manager is turned off in BarnCRM Settings: the page shows the off panel. */
+  toolOff = false;
 
   /** The tools installed modules add, each opening the tab it lives on. */
   toolLinks = [];
@@ -126,6 +129,9 @@ export default class DataManager extends NavigationMixin(LightningElement) {
         this.helpReady = true;
       });
     }
+    toolIsOn('DataManager').then((on) => {
+      this.toolOff = !on;
+    });
     getToolLinks()
       .then((links) => {
         this.toolLinks = Array.isArray(links) ? links : [];

@@ -250,8 +250,8 @@ public with sharing class SetupAssistantController {
 	 * Only the role is written here. A role is a setup object record and the step's progress
 	 * is an ordinary one, and the platform refuses both in one transaction (mixed DML), so
 	 * the page records the step with completeStep once this has succeeded. As on the Access page,
-	 * the switchable tabs and the modules' own sets follow the role at once,
-	 * not at the next hourly access check.
+	 * the account tab set and the modules' own sets follow the role at once,
+	 * not at the next nightly run.
 	 */
 	@AuraEnabled
 	public static SetupState assignAccess(Id userId, String roleDeveloperName) {

@@ -37,8 +37,8 @@
         <categories>Core</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Settings console, General page: box heading for edition and features</shortDescription>
-        <value>Edition and Features</value>
+        <shortDescription>Settings console, General page: box heading for the edition</shortDescription>
+        <value>Edition</value>
     </labels>
     <labels>
         <fullName>Core_SettingsGroup_ErrorLogRetention</fullName>

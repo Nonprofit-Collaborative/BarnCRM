@@ -12,6 +12,7 @@ import REVIEW_COUNT from '@salesforce/label/c.Core_DuplicateMatching_ReviewCount
 import MATCHING_LOGIC from '@salesforce/label/c.Core_DuplicateMatching_MatchingLogic';
 import { helpText, isHelpLoaded, loadHelp } from 'c/barnHelpText';
 import { tabPageReference } from 'c/barnTabs';
+import { toolIsOn } from 'c/toolOffPanel';
 
 const REVIEW_AREA = 'review';
 const MATCHING_LOGIC_AREA = 'matchingLogic';
@@ -29,6 +30,8 @@ const MATCHING_LOGIC_AREA = 'matchingLogic';
  */
 export default class DuplicateMatching extends NavigationMixin(LightningElement) {
   helpReady = isHelpLoaded('Core');
+  /** True while Duplicate Manager is turned off in BarnCRM Settings: the page shows the off panel. */
+  toolOff = false;
 
   labels = {
     title: TITLE,
@@ -77,6 +80,9 @@ export default class DuplicateMatching extends NavigationMixin(LightningElement)
         this.helpReady = true;
       });
     }
+    toolIsOn('DuplicateReview').then((on) => {
+      this.toolOff = !on;
+    });
     const first = this.areas[0];
     if (first) {
       this.activeArea = first;

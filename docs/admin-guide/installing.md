@@ -148,7 +148,7 @@ module's row in **BarnCRM Settings**, **Modules**
 
 Open the BarnCRM app and follow the first-run setup window and the
 [Setup Assistant](setup-assistant.md). Finishing first-run setup also schedules BarnCRM's
-nightly run and hourly tab access check as you: a package install schedules no job, because a
+nightly run as you: a package install schedules no job, because a
 job scheduled during an install would run as Salesforce's install user, who holds no BarnCRM
 permission set.
 

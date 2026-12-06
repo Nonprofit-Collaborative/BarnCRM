@@ -2,7 +2,7 @@
  * Participant privacy (P-08): every enrollment and delivery is
  * shared with the Programs Participant Records group; Shared, the default, puts All Internal Users
  * in the group, Private takes them out; the save is audited and refused to anyone who cannot
- * manage settings; the hourly check repairs the group; and the batch shares older records.
+ * manage settings; the nightly check repairs the group; and the batch shares older records.
  *
  * The org's group is real data, and a package build org has none, so each test makes a group of
  * its own (ProgramsTestGroup); tests running in parallel never lock the org's row.
@@ -209,7 +209,7 @@ private class ProgramsSharingTest {
 		Assert.areEqual('Shared', change.Old_Value__c, 'Audited from Shared.');
 		Assert.areEqual('Private', change.New_Value__c, 'Audited to Private.');
 
-		// An administrator puts All Internal Users back by hand in Setup; the hourly check takes
+		// An administrator puts All Internal Users back by hand in Setup; the nightly check takes
 		// them out again.
 		System.runAs(TestUsers.setupRunner()) {
 			insert as system new GroupMember(GroupId = groupId(), UserOrGroupId = everyone());

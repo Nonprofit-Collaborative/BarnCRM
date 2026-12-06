@@ -1,6 +1,6 @@
 /**
- * What Governance Hub sets up when an administrator turns the feature on
- * (`FeatureSwitchService.turnOn`), and again at every Core upgrade while it is on
+ * What Governance Hub sets up when an administrator turns its switch on
+ * (`FeatureSwitchService.apply`), and again at every Core upgrade while it is on
  * (`CorePostInstall`).
  *
  * Each step is safe to run twice and none can abort the caller, since every failure is written

@@ -12,7 +12,7 @@ answer five ways:
 |---|---|
 | **By Person or Permission Set** | Everything one person can read, create, edit or delete, kind of record by kind of record, and the profile, permission sets and permission set groups that give it. Choose **Permission Set** instead to see what one profile, permission set or group gives. Choose a kind of record to see field access too. |
 | **By Kind of Record** | For one kind of record (or one of its fields), every profile, permission set and permission set group that gives access, how many active people hold each, and a list of the people who have access, 50 at a time. |
-| **BarnCRM Roles and Extra Permissions** | Every role, extra permission and other permission set BarnCRM ships, how many active people hold each, and whether the hourly Tab Access Check is scheduled. |
+| **BarnCRM Roles and Extra Permissions** | Every role, extra permission and other permission set BarnCRM ships, how many active people hold each, and whether the nightly run, with its Role Access Check, is scheduled. |
 | **Compare Two** | Two people, or two profiles, permission sets or groups, side by side: what each can do on every kind of record (and on the fields of one), showing only the differences unless you ask for everything, with a similarity score. |
 | **Modify All Report** | Every profile, permission set and group that holds **Modify All Data**, **View All Data** or **Author Apex**, and every one that holds **Modify All** or **View All** on a kind of record, with how many active people hold each and the groups it sits inside. |
 
@@ -69,7 +69,7 @@ Start from the sample data (see [Sample data](sample-data.md)).
    `Staff`. Choose **BarnCRM Staff**: the table shows only what that permission set gives.
 7. Choose **BarnCRM Roles and Extra Permissions**. Each BarnCRM role, extra permission and
    other permission set shows how many
-   active people hold it directly, and the **Tab Access Check** line says when it runs next.
+   active people hold it directly, and the **Role Access Check** line says when it runs next.
 8. Choose **Compare Two**. Leave **Compare** on **People**, type part of one colleague's name
    under **First** and choose them, then do the same under **Second**. The page shows a
    **Similarity** percentage and a **Kinds of Record** table with only the rows where the two
@@ -170,9 +170,10 @@ they can open that kind of record at all.
 **Missing people.** Without View All Users you see only the people Salesforce shows you. Give
 yourself the BarnCRM Access Manager permission set (Salesforce licenses only) to see everyone.
 
-**Forgetting the Tab Access Check.** Someone given a BarnCRM role in Setup gets the matching tabs
-at the next hourly Tab Access Check. If **BarnCRM Roles and Extra Permissions** says the check is not
-scheduled, run **Org Checkup** and use its **Schedule All Nightly Jobs** fix.
+**Forgetting the Role Access Check.** Someone given a BarnCRM role in Setup gets the account tab
+and module permission sets that go with it at the next nightly Role Access Check. If **BarnCRM
+Roles and Extra Permissions** says the nightly run is not scheduled, run **Org Checkup** and use
+its **Schedule All Nightly Jobs** fix.
 
 ## Related
 

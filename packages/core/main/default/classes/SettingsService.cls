@@ -652,8 +652,31 @@ public with sharing class SettingsService {
 		if (!changed.isEmpty()) {
 			refuseIfAddressWouldBeIncomplete(changed);
 		}
-		SettingsState.put(state);
-		sendStoreChanges(changes, audit, null);
+		// A Core switch saved from the console or first-run setup brings its automations and
+		// setup with it (`FeatureSwitchService.apply`), as the person saving. Those are record
+		// writes, so the store save is held, read back, and sent after them (mixed DML).
+		Map<String, Boolean> switches = requireDefinition
+			? FeatureSwitchService.changing(changed)
+			: new Map<String, Boolean>();
+		if (switches.isEmpty()) {
+			SettingsState.put(state);
+			sendStoreChanges(changes, audit, null);
+			return;
+		}
+		try {
+			FeatureSwitchService.refuseIfBlocked(switches);
+		} catch (FeatureSwitchService.FeatureBlockedException blocked) {
+			throw new SettingsException(blocked.getMessage());
+		}
+		collectSaves();
+		try {
+			SettingsState.put(state);
+			sendStoreChanges(changes, audit, null);
+			FeatureSwitchService.apply(switches);
+			sendCollected();
+		} finally {
+			stopCollecting();
+		}
 	}
 
 	/**
@@ -820,7 +843,7 @@ public with sharing class SettingsService {
 
 	/**
 	 * What a Core save does once its deployment has succeeded (SettingValueDeployCallback): the
-	 * apps and account tabs people see follow their settings, the seasonal job follows its switch, the rollup
+	 * account tabs people see follow their setting, the seasonal job follows its switch, the rollup
 	 * engine hears of every change, and organization flags follow the organization
 	 * record type.
 	 */
