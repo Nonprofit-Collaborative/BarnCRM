@@ -45,11 +45,10 @@ so it is listed only where Fundraising is installed, which makes four:
 Someone who approves volunteer hours gets that through the **Volunteers Coordinator** extra
 permission, given on top of their role.
 
-The role names fit any organization, nonprofit or not. In Setup, Team Member keeps its original
-API name, `Program_Staff`, and BarnCRM Admin its `BarnCRM_Admin_Group`, so that upgrades keep
-working; you only need those names for an [automatic access](automatic-access.md) policy. In
-Setup the permission sets inside the roles read **BarnCRM Admin Access**, **BarnCRM Staff
-Access** and **BarnCRM Read Only Access**: give the role, not those sets.
+The role names fit any organization, nonprofit or not. In Setup the permission sets inside the
+roles read **BarnCRM Admin Access**, **BarnCRM Staff Access** and **BarnCRM Read Only Access**:
+give the role, not those sets. (The names Setup uses for the roles themselves matter only for an
+[automatic access](automatic-access.md) policy, which lists them.)
 
 Of the roles, only BarnCRM Admin gives Delete on accounts and contacts (a person's Salesforce
 profile may give it too). The other roles leave it out on purpose, and they do not need it for
@@ -125,8 +124,7 @@ organizations with the record type chosen in
   profile's Record Type Settings or from a permission set of your own. The page names the record
   type and has an **Open in Setup** link to the permission sets page.
 
-The **Household** record type is not in any role. BarnCRM makes every household itself, so an
-administrator gives it in Setup only to someone who needs it.
+The **Household** record type is not in any role (see [Households](households.md#how-to-turn-it-on)).
 
 ## Who Can Read a Donor's Receipts and Tax Statements (with Fundraising)
 
@@ -189,7 +187,7 @@ Three things control who can use the page:
    Creating users is one of the few things Salesforce does not let an app do for you, so
    that step happens in Setup. See "What still needs Setup" below.
 
-Fundraising the extra permissions (see "Extra Permissions" below) needs the same two
+Giving the extra permissions (see "Extra Permissions" below) needs the same two
 permissions as giving a role.
 
 ## A Five-Minute Walkthrough
@@ -279,12 +277,6 @@ button beside each name. Removing it leaves the person's roles in place.
 A card lists only people given the permission directly. Someone who has it through a role (every
 BarnCRM Admin has Record Finder and Export) is not listed, and removing it here could not take it away.
 
-Who can give extra permissions: you need Manage BarnCRM Settings, as for roles, and also what
-Salesforce itself asks for to assign a permission set in Setup: **Assign Permission Sets** (or
-**Manage Users**). A system administrator has it; anyone else gets it from BarnCRM Access
-Manager (see "How to turn it on"). Without it, the cards are shown with no buttons, under the
-notice described there.
-
 If Salesforce refuses one person, usually because their license does not allow what the
 permission grants (Duplicate Manager on a Salesforce Platform license, for example), the page says
 so by name: "Priya Nair could not be given BarnCRM Duplicate Manager. Their Salesforce license
@@ -310,13 +302,9 @@ Every BarnCRM role shows the BarnCRM app and the Households tab, and BarnCRM Adm
 BarnCRM Admin Console. A tool's tab shows even while the tool is turned off in BarnCRM Settings:
 its page then says the tool is off and that an administrator can turn it on there.
 
-The one tab BarnCRM gives itself is the account tab the **Account tabs** setting chooses
-(Organizations, Accounts or both; see [BarnCRM Settings](barncrm-settings.md#account-tabs)).
-This page gives it when you give a role, and a role given in Setup or by a user access policy
-is caught up by the nightly run's **Role Access Check**. Its two sets, **BarnCRM Auto:
-Organizations Tab** and **BarnCRM Auto: Accounts Tab**, are never listed on this page and
-should not be assigned by hand. Nobody needs Assign Permission Sets for this: BarnCRM does it
-itself, and the tab sets grant nothing but the tab.
+The one tab BarnCRM gives itself is the account tab the **Account tabs** setting chooses (see
+[BarnCRM Settings](barncrm-settings.md#account-tabs)). Its two sets are never listed on this
+page, grant nothing but the tab, and need nobody to hold Assign Permission Sets.
 
 ## What Still Needs Setup
 

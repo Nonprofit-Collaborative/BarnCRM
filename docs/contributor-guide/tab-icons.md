@@ -222,6 +222,24 @@ are nine console apps:
   go before an app's Reports, Dashboards and Error Log tabs.
 - Record Finder, Import, Bulk Editor, Import Rows and Record Inspector are in no app: they open from Data
   Manager cards or buttons.
+- Salesforce does not let an app name a tab its own package does not ship, so a module's tabs
+  reach the Core apps from its catalog row, not from the app file. Deployed from source,
+  `scripts/org/deploy-packages.sh` adds the tabs of every module it deployed as its last step,
+  setting each app to exactly its own tabs plus those modules' tabs (before Reports, Dashboards
+  and Error Log, or at the end of BarnCRM Console). Before deleting a module's components from
+  a source install, set the apps back without its tabs, naming only the module folders you keep:
+
+  ```
+  python3 scripts/org/module-app-tabs.py --all apps-out rollups giving
+  sf project deploy start --metadata-dir apps-out --target-org myorg
+  ```
+
+  With no module left, leave the folder names out. In a package install the admin adds the
+  tabs by hand in App Manager (the Admin Guide's BarnCRM Apps page gives the steps).
+- Scratch and Developer Edition orgs allow only about 10 custom apps; the nine apps fit, so
+  `scripts/org/capped-org-apps.py` leaves none out.
+- Home's module quick links come from the module's catalog row (`Quick_Links__c` on
+  `BarnCRM_Module__mdt`), never from module code; each one's description is Core BarnHelp text.
 
 `test_error_log_is_in_admin_apps_only_and_always_last` in
 `scripts/ci/tests/test_module_app_tabs.py` enforces the Error Log rules; the same file and

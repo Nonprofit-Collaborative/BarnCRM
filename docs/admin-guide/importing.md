@@ -52,30 +52,16 @@ to give you the BarnCRM Admin role on the **Access** page.
 
 Every import, Bulk Editor run ([Bulk Editor](bulk-update.md)) and bulk delete
 ([Bulk delete](bulk-delete.md)) is saved as one **Data Job** record, with its counts, run log
-and undo deadline. In reports and list views look for **Data Jobs**; the object's API name,
-`Import_Batch__c`, has not changed.
+and undo deadline. In reports and list views look for **Data Jobs**.
 
-A few things are worth knowing before your first large file:
-
-1. Open **BarnCRM Settings**, choose **General**, and open the **Limits and Retention** box at
-   the bottom of the page.
-2. **Records per batch in imports** controls how many rows are processed at a time. Leave it at 200.
-   A row that BarnCRM's own automation cannot handle is rejected on its own; the other rows of its
-   batch still load ([When Automation Fails on One Record](automation-control.md#when-automation-fails-on-one-record)).
-   Lower it to 50 if your org has a lot of custom automation and an import fails with a
-   limit error; raise it only if a very large file is running slowly and nothing else
-   fires on save.
-3. **Days an import can be undone** is 30 unless you change it, and can be anything from 1
-   to 365. Each import keeps the window it was imported with.
-   **Rows in a trial import** is how many of a file's first rows **Import the First {n} Rows**
-   imports before the rest (section 3, step 8). It is 25 unless you change it, from 1 to
-   2,000, and the wizard lets you change it for one file.
-4. **Delete import rows** is **After 30 Days** unless you change it to **Once Complete**,
-   **After 90 Days** or **Never**. See [How long the rows are kept](#how-long-the-rows-are-kept).
-5. The **Import** section has an **Open Super Importer** button, which is the same
-   place the **Super Importer** tab takes you.
-6. With the Fundraising module installed, the same page has the two payment matching settings
-   ([Importing gifts](gift-import.md), section 2).
+Before your first large file, check four settings in **BarnCRM Settings**, **General**,
+**Limits and Retention** (each one's info icon explains it): **Records per batch in imports**
+(200), **Days an import can be undone** (30), **Rows in a trial import** (25) and **Delete
+import rows** (After 30 Days; see [How long the rows are kept](#how-long-the-rows-are-kept)).
+A row that BarnCRM's own automation cannot handle is rejected on its own; the other rows of its
+batch still load ([When Automation Fails on One Record](automation-control.md#when-automation-fails-on-one-record)).
+With the Fundraising module installed, the **Import** section also has the two payment
+matching settings ([Importing gifts](gift-import.md), section 2).
 
 BarnCRM Core ships three ready-made people templates, added at install and on upgrade:
 
@@ -99,9 +85,7 @@ journaled, so **Undo** works as for any one-object load. A file that lists both 
 relationship (A is Parent of B, and B is Child of A) loads without duplicates, but one row is
 enough.
 
-In an org installed before 2026-10-28 the first is called **Generic contact list**: an upgrade
-adds the two new templates but never renames or changes one you already have. You can edit
-any of them, and your edits are never overwritten by an upgrade. With the Fundraising module installed (and
+You can edit any of them, and your edits are never overwritten by an upgrade. With the Fundraising module installed (and
 only then), Fundraising adds a **generic gift list** and templates that read the exports of the
 system you are moving from, without renaming a column: see [Migrating from Nonprofit
 Cloud](migrating-from-nonprofit-cloud.md) and [Migrating from NPSP](migrating-from-npsp.md).
@@ -112,8 +96,7 @@ You need a CSV file (or another text file whose columns are separated by semicol
 pipes) or an Excel workbook (.xlsx). A small one is best for the first run: five or six rows.
 
 1. Open the **Super Importer** tab. Under **What Are You Importing?**, choose **People and
-   Organizations**. **People and Organizations List** (or **Generic contact list** in an older
-   org) is chosen for you; select **Next**.
+   Organizations**. **People and Organizations List** is chosen for you; select **Next**.
 2. Drop your file on the dashed **Upload or drop a file here** area, or select **Choose File**
    in it and pick the file (on a phone, the file picker is the way). The area appears on this
    step and wherever the wizard asks for a file. BarnCRM reads the header row and shows
@@ -238,7 +221,7 @@ shipped **Couples and Households** template already maps columns headed "Contact
 whether your org keeps people as contacts or as person accounts. The shipped templates follow
 how your org stores people: as person accounts only when Person Accounts are on and the
 household model is Junction; an org that has Person Accounts on but keeps people as contacts in
-households imports contacts. Upgrading an org that had them wrong fixes the shipped templates.
+households imports contacts.
 
 Where your org keeps people as person accounts, map the columns exactly as you would for
 contacts (Email, Mailing Street, Email Opt Out and so on). BarnCRM writes each to the
@@ -349,9 +332,8 @@ both parts.
 An undo that stops part way, for example because of a limit error, shows **Undo failed**.
 Select **Undo** again: it finishes the job without repeating what it already did.
 
-**Days an import can be undone** in **BarnCRM Settings**, **General**, **Limits and Retention**, sets the window, from
-1 to 365 days. The window is fixed when an import runs, so changing the setting only
-affects imports you run afterwards.
+**Days an import can be undone** in **BarnCRM Settings**, **General**, **Limits and
+Retention**, sets the window for imports you run afterwards.
 
 ### How Long the Rows Are Kept
 
@@ -375,10 +357,9 @@ progress) keeps them. The import itself stays: its counts, run log and file name
 undo, which never reads the rows. A preview whose rows were deleted cannot be committed, and a
 row that was deleted cannot be retried: upload the file again.
 
-The nightly **Record Cleanup** job applies this choice (it runs at twenty past one in the
-morning, as part of the nightly run Org Checkup reports on). Record Cleanup also deletes an
-import you started and abandoned in Draft, Parsing or Preview, with its rows, once it is
-older than **Days to keep import history** (365 days by default; see [Nightly Jobs](nightly-jobs.md)).
+The nightly **Record Cleanup** job ([Nightly Jobs](nightly-jobs.md)) applies this choice. It
+also deletes an import you started and abandoned in Draft, Parsing or Preview, with its rows,
+once it is older than **Days to keep import history** (365 days by default).
 
 ## 6. Files That Arrive Every Month
 
@@ -575,10 +556,10 @@ log says this when the record type chosen in **Record type for organizations** (
 BarnCRM Settings) is not available to the user who loaded the file. Organizations already in
 Salesforce are still matched, but each row whose organization would be new is rejected with
 **"This row's organization is not in Salesforce yet, and you cannot use the ... record type"**,
-rather than loaded without it. BarnCRM's permission sets give no Account record type, so give
-that user the record type in Setup (on their profile or a permission set of your own), or
-choose a record type they have in the setting, then load the rejected rows again. With **No
-record type** chosen this never happens.
+rather than loaded without it. BarnCRM's roles give only the **BarnCRM Organization** record
+type, so for a record type of your own give that user the record type in Setup (on their
+profile or a permission set of your own), or choose a record type they have in the setting,
+then load the rejected rows again. With **No record type** chosen this never happens.
 
 **"Nothing matches this row, and this file only matches".** The file was marked **Match only**,
 so a row whose person or organization is not already in Salesforce is rejected instead of
@@ -1002,11 +983,6 @@ How it loads:
 
 **Undo** works as in section 5: it deletes the records the import created, children before
 their parents, and puts back the values it changed.
-
-**Templates made before this update** that load related records with one object still load the
-same way: the first row of a key loads the parent, later rows add a related record, each row's
-related record is its second resulting record, and the run log counts them. To change one, start
-a **Several Kinds of Record in One File** template with both objects.
 
 ## 10. Changing Values as They Load
 

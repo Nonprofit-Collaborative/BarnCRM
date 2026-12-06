@@ -20,11 +20,7 @@ and the section of this page that depends on it says so at the top (see "When a 
 needs a change in Setup" below).
 
 No module has a settings tab of its own: a module's settings are a section of this page, for
-example **Rollups** and **Volunteers**. The **Rollups** section holds **Default rollup
-mode**, **When instant totals are calculated**, **Time of the nightly run**, **Night of the
-full recalculation** and **Hours between large record runs**. Saving a new
-**Time of the nightly run** moves the scheduled nightly rollup run at once (see
-[Rollups](rollups.md#how-the-nightly-run-works)).
+example **Rollups** (see [Rollups](rollups.md#how-the-nightly-run-works)) and **Volunteers**.
 
 The footer of the page has a **Report a Problem or Give Feedback** link. It opens the
 BarnCRM support page on GitHub in a new tab.
@@ -52,31 +48,12 @@ nonprofit modules, and turns on the features you leave ticked. See
 [Getting Started](getting-started.md) for every step.
 
 **On a new install, BarnCRM's automation does nothing until Start BarnCRM is finished.**
-Every Core switch starts off, so its automation is held: no household is created for a new
-contact, no address is copied, no reciprocal relationship is made, no primary affiliation is
-set and no preferred email is filled in. Households are caught up automatically: each time
-**Turn on households** is ticked (in Start BarnCRM or on **People and Households**), BarnCRM gives a
-household to every person added while it was off, in the background, usually within a few
-minutes, exactly as it would have when they were saved. That includes people stored as
-accounts (Person Accounts) when your org uses the flexible way of belonging to a household:
-each gets a household of their own and is its primary member. In the simple way a person
-stored as an account is given no household, on save or in the catch-up. A person who already
-belongs to a household is left in it, and nobody is caught up while **Create households
-automatically** is off. The other four features are not caught up: records added or imported before
-Addresses, Relationships, Affiliations or Preferred Email is on are not processed when it is
-turned on, so finish Start BarnCRM before you add or import people.
-
-Start BarnCRM also gives the account tab (see "Account Tabs" below) to everyone holding a
-BarnCRM role, schedules the nightly run if it is not already scheduled, and puts **Log a Call**,
-**New Task** and **New Event** on the BarnCRM page layouts installed now (a package cannot ship
-them; see [Org Checkup](health-check.md) for layouts added later). What you unticked stays off,
-and you can turn it on later in its own section (see "Turn On Switches" below). No module is
-installed by Start BarnCRM: install modules later from the **Modules** section.
-
-If BarnCRM was deployed from its source rather than installed as a package, the deploy script
-runs the same install steps once Core is in, so a fresh org starts exactly as above. An org that has already saved BarnCRM Settings or holds a household is treated as an
-upgrade: nothing you chose changes. To run the steps by hand, run
-`CorePostInstall.runAsSourceDeploy();` as anonymous Apex (it is safe to run again).
+Every Core switch starts off, so its automation is held. Turning on households catches up
+everyone added while it was off (see [Households](households.md#people-added-while-households-was-off)); Addresses, Relationships,
+Affiliations and Preferred Email do not catch up, so finish Start BarnCRM before you add or
+import people. What Start BarnCRM does besides turning features on is listed in
+[Getting Started](getting-started.md). What you unticked stays off, and you can turn it on later
+in its own section (see "Turn On Switches" below).
 
 ## Turn On Switches
 
@@ -109,62 +86,35 @@ Rules that enforce data (relationship, affiliation and rollup definition checks)
 switch and always run. While a switch is on, the Automation section still lets you pause any
 single automation for fine-grained control.
 
-**Which tabs people see.** Each tab comes with the role or extra permission that opens it, so
-no job gives or takes tabs. Every BarnCRM role (Admin, Staff and Read Only) shows the BarnCRM
-app and the Households tab, and BarnCRM Admin also shows BarnCRM Admin Console. BarnCRM Admin
-shows Data Manager, Super Importer, Record Finder, Bulk Editor and Duplicate Manager; Record Finder and
-Export shows Data Manager and Record Finder; Bulk Editor and Bulk Delete show Data Manager,
-Record Finder and Bulk Editor; Duplicate Manager and Metadata Admin show Duplicate Manager. A
-tool's tab shows while the tool is off; its page then says so.
+**Which tabs people see.** Each tab comes with the role or extra permission that opens it (see
+[Access](access.md)). A tool's tab shows while the tool is off; its page then says so.
 
 ### Account Tabs
 
 **Account tabs**, on **General**, chooses which tab people with a BarnCRM role see for
-organizations. The **Households** tab comes with every BarnCRM role whatever you choose.
+organizations: **Organizations Tab** (the default), **Accounts Tab (Standard)** or **Both:
+Organizations and Accounts Tabs**. The setting's description says what each shows.
 
-| Choice | Tabs shown |
-|---|---|
-| **Organizations Tab** (the default) | **Organizations** |
-| **Accounts Tab (Standard)** | Salesforce's own **Accounts** tab, instead of Organizations. Its list view menu already holds **Households**, **My Households**, **Organizations** and **My Organizations** |
-| **Both: Organizations and Accounts Tabs** | Both |
-
-**BarnCRM Auto: Organizations Tab** and **BarnCRM Auto: Accounts Tab** each show one tab, and
-BarnCRM gives the chosen ones to everyone with a BarnCRM Admin, Staff or Read Only role within
-a few minutes of saving (and takes the others away). It does the same when a role is given or
-taken on the Access page, and each night (the nightly run's **Role Access Check**, for roles
-given in Setup or by user access policies). Do not assign these two sets by hand: the sync
-takes them from anyone the setting does not choose. The setting only adds tabs: a person
-whose profile already shows the Accounts tab keeps it whatever you choose, so to hide it, change
-the profile's tab setting in Setup. The BarnCRM Console app lists the Accounts tab,
-so it shows in their navigation bar for anyone who can see it.
+BarnCRM gives the chosen tab to everyone with a BarnCRM Admin, Staff or Read Only role within
+a few minutes of saving, through two permission sets, **BarnCRM Auto: Organizations Tab** and
+**BarnCRM Auto: Accounts Tab**. It does the same when a role is given or taken on the Access
+page, and each night for roles given in Setup or by user access policies. Do not assign these
+two sets by hand: BarnCRM takes them from anyone the setting does not choose. The setting only
+adds tabs: a person whose profile already shows the Accounts tab keeps it whatever you choose,
+so to hide it, change the profile's tab setting in Setup.
 
 ## Modules
 
-Modules are separate packages, not installed with Core. The **Modules** section lists every
-module, plus any module already installed; with **Show Nonprofit Modules** unticked (see
-[Module Manager](module-manager.md)), the nonprofit modules are hidden:
-
-- A module that is not installed shows **Not installed** with **Install**, which opens
-  Salesforce's installer, and **What this module does**.
-- An installed module shows **Installed** and a link to its own app, where it has one.
-  No module app has a Settings tab: the Rollup Builder's settings are in the **Rollups**
-  section and Volunteers' in the **Volunteers** section of BarnCRM Settings; Fundraising's BarnCRM Fundraising app has no Settings tab. (Some module
-  sections still show in BarnCRM Settings for now; they move to the module's app in a later
-  release.)
-
-The modules include BarnCRM Rollup Builder (for every organization), and the nonprofit modules
-BarnCRM Fundraising, BarnCRM Volunteers, BarnCRM Programs, BarnCRM Logic Model Builder, BarnCRM
-Grants and BarnCRM Grantmaking (Scholarships and Awards), all six installed together as the
-BarnCRM Nonprofit package. BarnCRM Rollup
-Builder ships as its own package, installed from this section like the others. See the
-[Module Manager](module-manager.md) for what else you can do with an installed module.
+Modules are separate packages, not installed with Core. The **Modules** section is the
+[Module Manager](module-manager.md): it lists each module, installs one through Salesforce's
+installer, and links an installed module to its own app. No module app has a Settings tab: a
+module's settings are its section on this page.
 
 ## A Five-Minute Walkthrough
 
 Start with the sample data loaded. Steps 1 to 6 are Maria. Step 7 is David.
 
-1. Open the app launcher, type `BarnCRM`, and choose **BarnCRM Admin Console** (or **BarnCRM Admin
-   Console**). It opens on the **BarnCRM Settings** tab.
+1. Open the app launcher, type `BarnCRM`, and choose **BarnCRM Admin Console**. It opens on the **BarnCRM Settings** tab.
 2. The console opens with the section list on the
    left and the first section showing on the right. The page name shows once, in the page
    header. The sections are listed in groups: **Organization** (General, Organization),
@@ -235,21 +185,18 @@ record of the same name holding your value. A setting with no Setting Value uses
 and so does one whose Setting Value is blank or was edited in Setup into something that is
 not a valid value.
 
-Saving sends one small metadata deployment with every setting you changed. The page says
+Saving sends one small metadata deployment with every setting you changed (one deployment
+even when the changes span several sections or modules). The page says
 **Saving...** while Salesforce applies it, usually a few seconds, then **Your settings are
 saved.** If Salesforce refuses it, the page shows Salesforce's reason, puts back what is really
 saved, and records the reason in the [Error Log](error-log.md). If it is still running after
 two minutes, the page says so; refresh it in a minute to see your values. **Recent Changes**
 lists a change once its deployment has finished. A package install needs one Setup switch
-before saves work (see [Installing](installing.md#step-3-set-it-up)). One save that changes
-settings in several sections or modules is still one deployment, and a module's own settings
-page saves and reports the same way.
+before saves work (see [Installing](installing.md#step-3-set-it-up)).
 
-What BarnCRM records about its own runs (the last error digest, the last Org Checkup, the
-last seasonal swap, setup progress) is not a setting: it describes this org only, is never
-deployed, and is kept on BarnCRM's own job records. Who dismissed **What's New** is kept the
-same way, per person. The automation pause is kept on **BarnCRM Automation Control** (see
-[Automation Control](automation-control.md)).
+What BarnCRM records about its own runs (the last error digest, the last Org Checkup, setup
+progress) and the automation pause are not settings: they describe this org only and are
+never deployed.
 
 Every panel inside a section (Module Manager, Error Digest, Adopt NPSP
 Households, household naming, the organization address, Sample Data, Custom Metadata,
@@ -302,16 +249,6 @@ Log** button that opens the **Error Log** tab, shown to anyone who can read the 
 rest of the section is the Error Digest. How long entries are kept is under **General**,
 **Limits and Retention**.
 
-### Setting Names
-
-A setting's name is a form label, so it is written in sentence case ("Create households
-automatically", "Records per batch in background jobs"); the titles of sections, boxes and
-panels are in Title Case. Two settings decide how many records a background job handles at a
-time: **Records per batch in imports** and **Records per batch in background jobs**, both in
-**General**, **Limits and Retention**. Leave both at 200, and
-lower one only when a job of that kind fails with a limit error, which happens in orgs with
-a lot of their own automation.
-
 ### People and Households
 
 People and Households holds the settings for households and relationships. Duplicates
@@ -319,8 +256,8 @@ are not here: they have their own **Duplicate Manager** section, right after thi
 
 | Box | Settings |
 |---|---|
-| People | How people belong to a household; Create a household automatically |
-| Households | Delete a household once it is empty; Keep the households of deleted people |
+| People | How people belong to a household; Create households automatically |
+| Households | Delete empty households; Keep households of deleted people |
 | Household Names and Greetings | The **Preview and Recompute** naming panel (the three patterns); Include people who have died in names |
 | Relationships | Keep both sides of relationships in step |
 
@@ -362,25 +299,18 @@ without a record type takes the user's default record type, so **No record type*
 work and saving it is refused.
 
 On install BarnCRM picks a record type you already have and saves it, so the row is never
-blank:
-
-1. A record type your accounts already use comes first.
-2. Among those (or among all, when none is used), **Organization**, then **Business
-   Account**, then **Business**, then **Default**, by the name in Setup; otherwise the first
-   by name.
-3. A household or person account record type is never offered or picked, and neither is
-   BarnCRM's own **BarnCRM Organization** (below).
-4. With none left, **No record type**.
+blank: one your accounts already use comes first, then by name **Organization**, **Business
+Account**, **Business** or **Default**, otherwise the first by name, and **No record type**
+when none is left. A household or person account record type is never offered or picked.
 
 **BarnCRM Organization, for an org with no record type of its own**. BarnCRM ships one
-Account record type for organizations, **BarnCRM Organization**. It is active but given to
-nobody, so no one is offered it and nobody's default changes, and BarnCRM never chooses it for
-you. This row offers it, beside **No record type**, only while your org has no Account record
-type of its own. Choose it when you want organizations to have a record type (for their own
-page layout, list views and reports) and have none: save it here, then give it to everyone who
-creates organizations in Setup (their profile's Record Type Settings, or a permission set of
-your own). Once chosen it stays chosen, even if you later add a record type of your own, until
-you change this row. Orgs that already have a record type of their own never see it offered.
+Account record type for organizations, **BarnCRM Organization**. Every BarnCRM role gives it,
+no profile has it as a default, and BarnCRM never chooses it for you. This row offers it only
+while your org has no Account record type of its own. Choose it when you want organizations to
+have a record type (for their own page layout, list views and reports). Someone who creates
+organizations without a BarnCRM role needs it from their profile or a permission set of your
+own. Once chosen it stays chosen, even if you later add a record type of your own, until you
+change this row.
 
 Change it if the guess is wrong. Saving a person account record type or one named Household
 is refused. Accounts already saved keep their record type; only which accounts count as
@@ -477,7 +407,7 @@ this page to see the new value.
 
 | Section | Shown | Open in Setup opens |
 |---|---|---|
-| General | **Fiscal year start month**: the month your fiscal year starts. Totals for this year, last year and two years ago, and every report by fiscal year, follow it. After changing it, click **Recalculate All** on the Rollups page | Company Settings, Fiscal Year |
+| General | **Fiscal year start month**. After changing it, click **Recalculate All** on the Rollups page | Company Settings, Fiscal Year |
 | Organization | **Organization name**, at the top of the section, directly above **Organization legal name** | Company Settings, Company Information |
 | Organization | **Public Site**, in its own box: each active Salesforce Site with its address, or **No active Site.** Public forms, payments and webhooks all use it (see [Public Site](public-site.md)) | Sites |
 
@@ -582,8 +512,5 @@ changes.
 
 | What you see | Where it is stored |
 |---|---|
-| A setting's value | The settings record of the module that owns it, one field per setting. Core's is BarnCRM Settings; a module such as Fundraising brings its own. |
 | A row in Recent Changes | Setting Change: setting name, old value, new value, changed by, changed at |
-| The list of settings the console shows | Setting Definition, a package-shipped list that upgrades bring you |
-| Which tools and feature groups are on | BarnCRM Settings, one checkbox each: Data Manager Enabled, Duplicate Manager Enabled, Governance Hub Enabled, Households Enabled, Addresses Enabled, Relationships Enabled, Affiliations Enabled and Preferred Email Enabled (off until saved on) |
-| Which modules are off | BarnCRM Settings, Modules Turned Off |
+| A setting's value, and the list of settings the console shows | Setting Value and Setting Definition custom metadata (see "Where Your Settings Are Kept"). Salesforce reports cannot read custom metadata, so read these in the console |

@@ -179,8 +179,8 @@ Sample data is part of BarnCRM Core, so there is nothing to install. Load it onl
 sandbox, scratch org or demo org. The sample sets of the other modules (Fundraising,
 Volunteers and the rest) ship in those modules and load through Core's loader. Governance
 Hub's sample set (a document library, a compliance calendar, agreements, processing activities
-and a board with its meetings) ships in Core and loads only once the Governance Hub feature is
-turned on in **BarnCRM Settings**, **General**; turn it on first, then load or reload sample data.
+and a board with its meetings) ships in Core and loads only once **Turn on Governance Hub** is
+saved on (**BarnCRM Settings**, **Governance Hub**); turn it on first, then load or reload sample data.
 
 The **BarnCRM Admin** role gives the **Sample Data** tab; no other role has it. To let
 someone else see it, give them the **Sample Data** extra permission on the
@@ -193,18 +193,13 @@ someone else see it, give them the **Sample Data** extra permission on the
 2. Read the warning, then select **Load Sample Data**.
 3. Confirm in the dialog. Loading runs in the background; the card shows progress and
    updates automatically until it finishes. With Fundraising installed there are several
-   thousand records to write, so allow a few minutes rather than one. The load runs as
-   background batch jobs (Setup > Apex Jobs lists them as SampleDataStageBatch), one step
-   at a time, so it finishes in any org, Developer Edition, trial and scratch orgs included.
-   If a step stops on an error, the load stops there: the card shows what did load, the
-   error is in the [Error Log](error-log.md), and **Remove Sample Data** clears it for
-   another try.
-4. With Fundraising installed: when it says **Loaded**, give the totals a few minutes. Giving
-   totals (total giving, this year, largest gift, fund and appeal totals) are shipped in
-   **Both** mode, so they are worked out in the background queue as the gifts are saved, and
-   a bulk load like this one catches up within minutes. If a total is still empty after that,
-   open **BarnCRM Settings > Rollups** and select **Recalculate**; the nightly run would also
-   correct it tonight.
+   thousand records to write, so allow a few minutes rather than one. The load runs in the
+   background one step at a time, so it finishes in any org, Developer Edition, trial and
+   scratch orgs included. If a step stops on an error, the load stops there: the card shows
+   what did load, the error is in the [Error Log](error-log.md), and **Remove Sample Data**
+   clears it for another try.
+4. With Fundraising installed: when it says **Loaded**, give the giving totals a few minutes
+   (see "Expecting the giving totals to appear straight away" under Common Mistakes).
 
 If you came here from Getting Started, its **Bring In Data** step opens this tab. Loading sample data is entirely optional; skipping it does not block any
 other step.
@@ -256,9 +251,9 @@ household records, names, greetings, member counts, and Members panel.
    Its installments are generated from the schedule and the ones a gift has paid are marked
    Paid. One monthly donor in the set has three installments marked Overdue: that is the
    lapsed recurring donor a fundraiser would want to call this week.
-8. With Fundraising installed, open the **Giving Overview** dashboard. If the numbers are empty, go to **BarnCRM
-   Settings > Rollups** and select **Recalculate**: the totals are worked out by the rollup
-   run rather than as each gift is saved.
+8. With Fundraising installed, open the **Giving Overview** dashboard. If the numbers are
+   empty, the totals have not caught up yet: wait a few minutes, or go to **BarnCRM
+   Settings > Rollups** and select **Recalculate**.
 9. Return to the **Sample Data** tab and select **Remove Sample Data**.
    Confirm the dialog. The card shows **Removing** while it deletes the set in steps of
    about a hundred records, the same way it loaded, then returns to **Not loaded**. Every
@@ -344,17 +339,12 @@ household records, names, greetings, member counts, and Members panel.
 
 ## Reference
 
-| What you see | Underlying field or object |
+| Field label | Where |
 |---|---|
-| Sample Data checkbox on households, contacts, and organizations | `Sample_Data__c` on Account and Contact |
-| Sample Data checkbox on connections and affiliations | `Sample_Data__c` on `Relationship__c` and `Affiliation__c` |
-| Sample Data checkbox on gifts, funds, appeals, commitments and asks (with Fundraising) | `Sample_Data__c` on `Gift__c`, `Fund__c`, `Appeal__c`, `Commitment__c` and `Ask__c` |
-| Sample Data checkbox on saved Record Finder queries | `Sample_Data__c` on `Saved_Query__c`; the seasonal addresses are found through their sample household, and the interaction notes go with the sample people they are logged on |
-| Sample Data checkbox on event venues (with Events) | `Sample_Data__c` on `Event_Venue__c`; its rooms go with it |
-| Sample Data checkbox on volunteer jobs and skills (with Volunteers) | `Sample_Data__c` on `Volunteer_Job__c` and `Skill__c`; shifts, schedules, sign-ups and hours are found through their job |
-| The key that ties a sample gift to the person who gave it | `Sample_Data_Key__c` on Account and Contact |
-| Addresses BarnCRM made for sample people and households | `Address__c`, found through the sample owner (no checkbox of their own) and removed before it; addresses on records you entered stay |
-| The join between a sample person and their household, flexible mode only | `Household_Member__c`, removed with the household it belongs to |
-| Allocations, soft credits and tributes on a sample gift | Details of the gift, removed with it; they carry no checkbox of their own |
-| Installments on a sample commitment | Details of the commitment, removed with it |
-| Sample Data settings entry | `Setting_Definition__mdt` record `Sample_Data` |
+| Sample Data | A checkbox on households, people, organizations, connections, affiliations and saved Record Finder queries, and with modules on gifts, funds, appeals, commitments, asks, event venues, volunteer jobs and skills |
+| Sample Data Key | On households and people: ties a sample gift to the person who gave it |
+
+Records that hang off a sample record carry no checkbox and are removed with it: addresses,
+household members, seasonal addresses, interaction notes, gift allocations, soft credits,
+tributes, installments, rooms, and volunteer shifts, schedules, sign-ups and hours. Addresses
+on records you entered stay.

@@ -21,12 +21,9 @@ sources are listed, added, deactivated and tried out in the tool's **Matching Lo
 see [Matching Logic](#matching-logic).
 
 BarnCRM addresses are read by their **Match Key**, a field BarnCRM fills on every save with the
-postal code and house number, so a large org's scan does not search every street. Addresses
-saved before version 1.22 get their key when you choose **Fill Match Keys** on Org Checkup's
-**Match Keys Not Filled** finding; until it finishes, matching on addresses works as before,
-only slower. An address the job could not save is named in the Error Log with the reason, and
-is read by address again once you fix it and save it (see
-[Org Checkup](health-check.md)).
+postal code and house number, so a large org's scan does not search every street. An address
+without a key is matched more slowly until it gets one: see Org Checkup's **Match Keys Not
+Filled** finding ([Org Checkup](health-check.md#how-a-fix-button-works)).
 
 The scan also compares **people's names**, ignoring case, spacing and punctuation, so "Jonathan
 Smith" and "Jonathon Smith" are noticed. A similar name is never enough on its own, and the
@@ -59,7 +56,7 @@ access in its own permission set, **BarnCRM Duplicate Manager**, which is in no 
 Settings, open **Access** and, under **Extra Permissions**, give **BarnCRM Duplicate Manager** to
 each person who will review duplicates. Salesforce refuses the assignment for a user
 without one of those licenses. A holder who is not an administrator also gets the **Duplicate
-Matching** tab with its **Review** area, which they can read; scanning, dismissing and
+Manager** tab with its **Review** area, which they can read; scanning, dismissing and
 merging there stay with BarnCRM Admin. If nobody in your org has one, duplicate rules still warn people
 as they type, but nobody can review or merge suggestions: not on this panel, and not on the
 **Potential Duplicates** card on a contact's page, which reads the same records and shows a
@@ -143,24 +140,15 @@ with person accounts the people rule covers people stored as contacts only.
 
 ### Settings
 
-In **BarnCRM Settings**, the **Duplicate Manager** section holds the tool's settings: a note
-on the one Setup step (keep the duplicate rules active, give reviewers Duplicate Manager) and
-the **Duplicate Manager** row, whose **Open This Page** button opens the tab. The scan always
-checks every person and household with your active duplicate rules, your active match sources
-and, with the optional BarnCRM Admin and Data Management package, similar names. These settings
-sit beside the row, each with a default you can change (the package brings all but **Merge rule
-for other fields**):
+In **BarnCRM Settings**, the **Duplicate Manager** section holds the tool's settings, each
+explained by its info icon. The scan always checks every person and household with your
+active duplicate rules, your active match sources and, with the optional BarnCRM Admin and
+Data Management package, similar names. The package brings all but the second of these:
 
-- **Fuzzy name match** (default 90): how alike two names must be, in percent, before the scan
-  pairs two people by name. From 80 to 100; 100 pairs only names that are the same once case,
-  spacing and punctuation are ignored.
-- **Merge rule for other fields** (default **Not blank**): which value a field keeps when two
-  people are merged and the field has no [merge rule](#merge-rules) of its own.
-- **Exact match for auto-merge** (default **Name and email**): what two people must share
-  exactly before [auto-merge](#auto-merge) takes them: **Name and email**, **Name and phone**,
-  **Name, email and phone** or **Name and birthdate**.
-- **Turn on merge records** (default off): turns on [Merge Records](#merge-records) on the
-  **Advanced Duplicates** tab.
+- **Fuzzy name match** (default 90, from 80 to 100): see [Similar Names](#similar-names).
+- **Merge rule for other fields** (default **Not blank**): see [Merge Rules](#merge-rules).
+- **Exact match for auto-merge** (default **Name and email**): see [Auto-Merge](#auto-merge).
+- **Turn on merge records** (default off): see [Merge Records](#merge-records).
 
 ### Similar Names
 
@@ -209,7 +197,7 @@ when two funds are compared; you can still change it before you merge.
 time. It comes with the optional BarnCRM Admin and Data Management package ([Installing](installing.md)).
 It needs Manage BarnCRM Settings (BarnCRM Admin) and BarnCRM Duplicate Manager, like the
 review list it works from. It is on the **Advanced Duplicates** tab: on the **Duplicate
-Matching** tab, under **More Duplicate Tools**, select **Auto-Merge**.
+Manager** tab, under **More Duplicate Tools**, select **Auto-Merge**.
 
 1. Click **Preview Exact Matches**. BarnCRM reads the people pairs waiting in the review list
    and keeps only those that meet **Exact match for auto-merge**: the same first and last name
@@ -429,15 +417,11 @@ Limits to know:
   Sets** tab, and any report on it, shows a match source pair under that active rule's name,
   because Salesforce makes every suggestion name a rule; the reason is shown only here, on the
   review list.
-- **A value shared by more than ten people or households is ignored**, such as an office's
-  main number, because it says nothing about whether two of them are the same.
 - **People in the same household are not paired by a shared phone or address**, since that
   is what living together looks like. A shared email still pairs them.
 - **Pairs are proposed between contacts or between households.** A person stored as a person
   account is never proposed by the scan, by a rule or by a source.
-- **Each lookup reads at most 5,000 related records.** If a source's values are so common
-  that a lookup reaches that limit, some pairs are missed and a warning naming the source is
-  written to the Error Log.
+- **Very common values are ignored or cut short**: see the end of [Matching Logic](#matching-logic).
 
 ## Common Mistakes
 
