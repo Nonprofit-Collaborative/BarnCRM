@@ -212,7 +212,7 @@ private class RollupLargeParentBatchTest {
 			Assert.isTrue(again, 'The same transaction holds it already');
 			Assert.areEqual(
 				1,
-				[SELECT COUNT() FROM Nightly_Job__c WHERE Name = :RollupLargeParentBatch.LOCK_KEY],
+				[SELECT COUNT() FROM BarnCRM_State__c WHERE Name = :RollupLargeParentBatch.LOCK_KEY],
 				'One lock row, created the first time'
 			);
 			SettingsState.clearCache();

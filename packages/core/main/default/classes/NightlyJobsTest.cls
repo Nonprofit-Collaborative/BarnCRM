@@ -107,7 +107,7 @@ private class NightlyJobsTest {
 			Assert.isTrue(NightlyJobs.isScheduled(), 'Switching on scheduled the run');
 			Assert.isFalse(NightlyJobs.isSwitchedOn(OLD_A, true), 'Saved off beats shipped on');
 			Assert.isTrue(NightlyJobs.isScheduled(), 'The run stays for the other steps');
-			Assert.areEqual(1, [SELECT COUNT() FROM Nightly_Job__c WHERE Name = :OLD_A], 'One row per step');
+			Assert.areEqual(1, [SELECT COUNT() FROM BarnCRM_State__c WHERE Name = :OLD_A], 'One row per step');
 		}
 	}
 

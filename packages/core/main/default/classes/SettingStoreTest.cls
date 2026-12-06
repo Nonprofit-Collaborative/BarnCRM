@@ -91,7 +91,7 @@ private class SettingStoreTest {
 
 			Test.startTest();
 			// State rows are the store's to write in system mode, never a person's.
-			insert as system new Nightly_Job__c(Name = 'Mixed DML probe', Kind__c = 'State');
+			insert as system new BarnCRM_State__c(Name = 'Mixed DML probe', Kind__c = 'State');
 			Id deploymentId = SettingStore.save(
 				new List<SettingStore.Change>{ change('Merge_Journal_Retention_Days', '85') },
 				true
@@ -260,7 +260,7 @@ private class SettingStoreTest {
 
 			Assert.areEqual(ranAt, SettingsState.moment('Error_Digest_Last_Run__c'), 'the time read back');
 			Assert.isTrue(SettingsState.flag('Match_Keys_Filled__c'), 'the marker read back');
-			Assert.areEqual(2, [SELECT COUNT() FROM Nightly_Job__c WHERE Kind__c = 'State'], 'one row per key');
+			Assert.areEqual(2, [SELECT COUNT() FROM BarnCRM_State__c WHERE Kind__c = 'State'], 'one row per key');
 			Assert.isTrue(SettingsState.isStateKey('Setup_Steps_Completed__c'), 'a setup marker is state');
 			Assert.isFalse(SettingsState.isStateKey('Merge_Journal_Retention_Days__c'), 'a setting is not');
 		}
@@ -270,8 +270,8 @@ private class SettingStoreTest {
 	@IsTest
 	static void theNewestStateRowForAKeyWins() {
 		System.runAs(TestUsers.admin()) {
-			insert as system new Nightly_Job__c(Name = 'Modules_Setup_Run__c', Kind__c = 'State', Value__c = '"Old"');
-			insert as system new Nightly_Job__c(Name = 'Modules_Setup_Run__c', Kind__c = 'State', Value__c = '"New"');
+			insert as system new BarnCRM_State__c(Name = 'Modules_Setup_Run__c', Kind__c = 'State', Value__c = '"Old"');
+			insert as system new BarnCRM_State__c(Name = 'Modules_Setup_Run__c', Kind__c = 'State', Value__c = '"New"');
 			SettingsState.clearCache();
 
 			Assert.areEqual('New', SettingsState.text('Modules_Setup_Run__c'), 'the newer copy is read');

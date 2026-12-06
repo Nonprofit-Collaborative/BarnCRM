@@ -197,7 +197,7 @@ private class CorePostInstallTest {
 			CorePostInstall.scheduleNightlyInTests = true;
 			TestDataFactory.clearScheduledJobs(new List<String>{ NightlyJobs.jobName() });
 			ScheduledJobSelector.forget();
-			Integer rowsBefore = [SELECT COUNT() FROM Nightly_Job__c WHERE Kind__c = NULL OR Kind__c = 'Job'];
+			Integer rowsBefore = [SELECT COUNT() FROM BarnCRM_State__c WHERE Kind__c = NULL OR Kind__c = 'Job'];
 
 			new CorePostInstall().onInstall(new InstallBy(null, null, false));
 			Assert.isFalse(NightlyJobs.isScheduled(), 'A package install leaves the nightly run to Getting Started');
@@ -218,7 +218,7 @@ private class CorePostInstallTest {
 			);
 			Assert.areEqual(
 				rowsBefore,
-				[SELECT COUNT() FROM Nightly_Job__c WHERE Kind__c = NULL OR Kind__c = 'Job'],
+				[SELECT COUNT() FROM BarnCRM_State__c WHERE Kind__c = NULL OR Kind__c = 'Job'],
 				'No step switch was written or changed'
 			);
 		}

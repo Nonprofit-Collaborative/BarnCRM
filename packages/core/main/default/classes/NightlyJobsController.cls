@@ -148,8 +148,8 @@ public with sharing class NightlyJobsController {
 		PanelView view = new PanelView();
 		view.canManage = BarnCRMPermissions.canManageSettings();
 		view.scheduled = NightlyJobs.isScheduled();
-		Map<String, Nightly_Job__c> rows = NightlyJobs.rows();
-		Nightly_Job__c run = rows.get(ScheduledJobSelector.nameKey(NightlyJobs.JOB_NAME));
+		Map<String, BarnCRM_State__c> rows = NightlyJobs.rows();
+		BarnCRM_State__c run = rows.get(ScheduledJobSelector.nameKey(NightlyJobs.JOB_NAME));
 		if (run != null) {
 			view.lastRunStarted = run.Last_Started__c;
 			view.lastRunFinished = run.Last_Finished__c;
@@ -165,7 +165,7 @@ public with sharing class NightlyJobsController {
 			item.switchedOn = !step.hasSwitch() || NightlyJobs.isSwitchedOn(step.key, step.switchDefault);
 			item.canRunNow = step.canRunNow == true;
 			item.summary = step.summary;
-			Nightly_Job__c row = rows.get(ScheduledJobSelector.nameKey(step.key));
+			BarnCRM_State__c row = rows.get(ScheduledJobSelector.nameKey(step.key));
 			if (row != null) {
 				item.lastStarted = row.Last_Started__c;
 				item.outcome = outcomeLabel(row.Last_Outcome__c);
@@ -206,7 +206,7 @@ public with sharing class NightlyJobsController {
 		if (String.isBlank(value)) {
 			return null;
 		}
-		for (Schema.PicklistEntry entry : Nightly_Job__c.Last_Outcome__c.getDescribe().getPicklistValues()) {
+		for (Schema.PicklistEntry entry : BarnCRM_State__c.Last_Outcome__c.getDescribe().getPicklistValues()) {
 			if (entry.getValue() == value) {
 				return entry.getLabel();
 			}

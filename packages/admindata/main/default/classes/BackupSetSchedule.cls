@@ -9,7 +9,7 @@
  * user (`FindExportBatch`, user mode). Listed in the without-sharing register.
  */
 public without sharing class BackupSetSchedule implements Schedulable {
-	/** The step's key and its row on `Nightly_Job__c`. */
+	/** The step's key and its row on `BarnCRM_State__c`. */
 	public static final String STEP_KEY = 'BarnCRM Backup Sets';
 	private static final String CONTEXT = 'BackupSetSchedule';
 	private static final Integer QUERIES_READ = 500;

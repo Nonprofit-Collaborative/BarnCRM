@@ -294,7 +294,7 @@ private class RollupsPostInstallTest {
 
 			Assert.areEqual(
 				RollupsPostInstall.STATE_NAMES.size(),
-				[SELECT COUNT() FROM Nightly_Job__c WHERE Kind__c = 'State' AND Name LIKE 'Rollups.%'],
+				[SELECT COUNT() FROM BarnCRM_State__c WHERE Kind__c = 'State' AND Name LIKE 'Rollups.%'],
 				'One row per run-state value, run twice.'
 			);
 			Assert.areEqual(0, [SELECT COUNT() FROM Setting_Change__c], 'Nothing audited.');
@@ -321,7 +321,7 @@ private class RollupsPostInstallTest {
 			SettingsState.clearCache();
 
 			Assert.areEqual(covered, SettingsState.moment(key), 'An upgrade keeps the watermark the org had.');
-			Assert.areEqual(1, [SELECT COUNT() FROM Nightly_Job__c WHERE Name = :key], 'No second row.');
+			Assert.areEqual(1, [SELECT COUNT() FROM BarnCRM_State__c WHERE Name = :key], 'No second row.');
 		}
 	}
 
@@ -335,7 +335,7 @@ private class RollupsPostInstallTest {
 			String key = RollupService.stateKey('Last_Run_Started__c');
 			Assert.areEqual(
 				1,
-				[SELECT COUNT() FROM Nightly_Job__c WHERE Kind__c = 'State' AND Name = :key],
+				[SELECT COUNT() FROM BarnCRM_State__c WHERE Kind__c = 'State' AND Name = :key],
 				'A new install leaves the run lock row in place, so two first runs share it.'
 			);
 		}

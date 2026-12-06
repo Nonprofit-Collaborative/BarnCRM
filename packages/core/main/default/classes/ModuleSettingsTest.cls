@@ -178,7 +178,7 @@ private class ModuleSettingsTest {
 			Assert.isNull(SettingsState.lockOrCreate(key), 'Created empty the first time.');
 			Assert.areEqual(
 				1,
-				[SELECT COUNT() FROM Nightly_Job__c WHERE Name = :key AND Kind__c = 'State' WITH SYSTEM_MODE]
+				[SELECT COUNT() FROM BarnCRM_State__c WHERE Name = :key AND Kind__c = 'State' WITH SYSTEM_MODE]
 			);
 			SettingsState.put(new Map<String, Object>{ key => 42 });
 			SettingsState.clearCache();
@@ -186,7 +186,7 @@ private class ModuleSettingsTest {
 			Assert.areEqual(42, SettingsState.number(key).intValue());
 			Assert.areEqual(
 				1,
-				[SELECT COUNT() FROM Nightly_Job__c WHERE Name = :key AND Kind__c = 'State' WITH SYSTEM_MODE]
+				[SELECT COUNT() FROM BarnCRM_State__c WHERE Name = :key AND Kind__c = 'State' WITH SYSTEM_MODE]
 			);
 		}
 	}

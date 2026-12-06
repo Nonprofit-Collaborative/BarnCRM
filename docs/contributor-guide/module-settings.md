@@ -142,7 +142,7 @@ lives in Apex.
 
 ## 4. Run state
 
-`SettingsState` (Core), synchronous, system mode, rows of `Nightly_Job__c` (Kind State):
+`SettingsState` (Core), synchronous, system mode, rows of `BarnCRM_State__c` (Kind State):
 
 - Key: `SettingsState.moduleKey(prefix, name)`, for example `Rollups.Last_Run_Started__c`.
 - `put(Map<String, Object>)`, `get`, `text`, `flag`, `number`, `moment`.

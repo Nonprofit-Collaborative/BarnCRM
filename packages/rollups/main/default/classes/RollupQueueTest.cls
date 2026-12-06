@@ -776,7 +776,11 @@ private class RollupQueueTest {
 			Test.stopTest();
 			Assert.areEqual(
 				1,
-				[SELECT COUNT() FROM Nightly_Job__c WHERE Kind__c = 'State' AND Name = :RollupQueue.PROCESSOR_LOCK_KEY],
+				[
+					SELECT COUNT()
+					FROM BarnCRM_State__c
+					WHERE Kind__c = 'State' AND Name = :RollupQueue.PROCESSOR_LOCK_KEY
+				],
 				'Its run-state row exists'
 			);
 		}

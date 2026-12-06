@@ -7,7 +7,7 @@
  * `NightlyStepProvider` (`ModuleExtensions`), asked in catalog order. A provider that
  * is missing or cannot be built is skipped; one that throws is skipped and logged.
  *
- * Switches and results are rows of `Nightly_Job__c`, one per step key plus one for the run,
+ * Switches and results are rows of `BarnCRM_State__c`, one per step key plus one for the run,
  * read once per transaction and written in system mode: they are the package's own
  * bookkeeping, and the run writes them as whoever scheduled it.
  */
@@ -43,7 +43,7 @@ public with sharing class NightlyJobs {
 	private static List<NightlyStep> stepsOverride;
 
 	/** The rows by key, read once per transaction; null until asked. */
-	private static Map<String, Nightly_Job__c> rowsByKey;
+	private static Map<String, BarnCRM_State__c> rowsByKey;
 
 	/** The steps, built once per transaction; null until asked. */
 	private static List<NightlyStep> builtSteps;
@@ -165,7 +165,7 @@ public with sharing class NightlyJobs {
 	 */
 	@NamespaceAccessible
 	public static Boolean isSwitchedOn(String key, Boolean shippedOn) {
-		Nightly_Job__c saved = rows().get(rowKey(key));
+		BarnCRM_State__c saved = rows().get(rowKey(key));
 		if (saved == null || String.isBlank(saved.Switch__c)) {
 			return shippedOn == true;
 		}
@@ -207,9 +207,9 @@ public with sharing class NightlyJobs {
 	}
 
 	private static void saveSwitch(String key, String value) {
-		Nightly_Job__c row = rowFor(key);
+		BarnCRM_State__c row = rowFor(key);
 		row.Switch__c = value;
-		save(new List<Nightly_Job__c>{ row });
+		save(new List<BarnCRM_State__c>{ row });
 	}
 
 	// -------------------------------------------------------------------------------------
@@ -247,7 +247,7 @@ public with sharing class NightlyJobs {
 
 	/** When the step with this key last started, or null when it never has. */
 	public static Datetime lastStarted(String key) {
-		Nightly_Job__c row = rows().get(rowKey(key));
+		BarnCRM_State__c row = rows().get(rowKey(key));
 		return row == null ? null : row.Last_Started__c;
 	}
 
@@ -306,12 +306,12 @@ public with sharing class NightlyJobs {
 	 * Every job row by key (matched as job names are, ignoring case and spacing). State and Seen
 	 * rows share the object and are not jobs (SettingsState), so they are left out.
 	 */
-	public static Map<String, Nightly_Job__c> rows() {
+	public static Map<String, BarnCRM_State__c> rows() {
 		if (rowsByKey == null) {
-			rowsByKey = new Map<String, Nightly_Job__c>();
-			for (Nightly_Job__c row : [
+			rowsByKey = new Map<String, BarnCRM_State__c>();
+			for (BarnCRM_State__c row : [
 				SELECT Id, Name, Switch__c, Last_Started__c, Last_Finished__c, Last_Outcome__c, Last_Message__c
-				FROM Nightly_Job__c
+				FROM BarnCRM_State__c
 				WHERE Kind__c = NULL OR Kind__c = 'Job'
 				WITH SYSTEM_MODE
 				ORDER BY CreatedDate
@@ -324,17 +324,17 @@ public with sharing class NightlyJobs {
 	}
 
 	/** The row for this key, made (not saved) when there is none yet. */
-	public static Nightly_Job__c rowFor(String key) {
-		Nightly_Job__c row = rows().get(rowKey(key));
+	public static BarnCRM_State__c rowFor(String key) {
+		BarnCRM_State__c row = rows().get(rowKey(key));
 		if (row == null) {
-			row = new Nightly_Job__c(Name = key.left(80), Kind__c = 'Job');
+			row = new BarnCRM_State__c(Name = key.left(80), Kind__c = 'Job');
 			rowsByKey.put(rowKey(key), row);
 		}
 		return row;
 	}
 
 	/** Saves rows in system mode; a failure is logged, never thrown, so a run goes on. */
-	public static void save(List<Nightly_Job__c> changed) {
+	public static void save(List<BarnCRM_State__c> changed) {
 		if (changed == null || changed.isEmpty()) {
 			return;
 		}
