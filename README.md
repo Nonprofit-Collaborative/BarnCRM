@@ -24,15 +24,21 @@ BarnCRM is in Beta, released as second-generation managed packages. If you run a
 
 ## Packages
 
-BarnCRM is a Core package plus optional module packages that depend on Core.
+BarnCRM is a Core package plus optional module packages that depend on Core. Each package's
+README links its Admin Guide pages, feature catalog section and contributor pages.
 
 | Package | Contains | Depends on |
 |---|---|---|
-| Core | Constituent model (Contacts, Accounts, Households, Relationships, Affiliations, Addresses), the BarnCRM app, Settings framework and UI, Module Manager, permission sets, trigger framework, error log, Import framework, health check | (none) |
-| Rollup Builder | The rollup engine and the Rollup Builder page where you manage totals | Core |
-| Nonprofit | Fundraising (gifts, funds and allocations, commitments and installments, soft credits, tributes, matching gifts, appeals, thank-yous and receipts, giving rollups and dashboards, gift batches, the Opportunity Sync, Campaign sync, the inbound gift REST API, the accounting export, and the NPSP and Nonprofit Cloud migration kits); Volunteers (profiles, jobs, shifts, sign-ups, hours, skills); Programs (services, enrollments, attendance, service deliveries, case notes, outcomes); Logic Model Builder; Grants (funder pipeline, reporting deadlines, restricted fund tracking, government award fields); Grantmaking (Scholarships and Awards) | Core, Rollup Builder |
-| Form Builder and Portals | Form Builder (forms staff build, public forms on a Salesforce Site, files and save for later) and Portal Builder (portals on the organization's own website for people verified against their record, with the WordPress plugin) | Core |
-| Events | Event registration and attendance, tickets, agenda and speakers | Core |
+| [Core](packages/core/README.md) | People, households, relationships, affiliations and addresses, the BarnCRM apps, BarnCRM Settings, Module Manager, imports, Record Finder and bulk tools, duplicate review, Org Checkup, the Error Log, Governance Hub and Sample Data | (none) |
+| [Rollup Builder](packages/rollups/README.md) | The rollup engine and the Rollup Builder page where you manage totals | Core |
+| [Nonprofit](packages/nonprofit/README.md) | Fundraising, Volunteers, Programs, Logic Model Builder, Grants, and Grantmaking (Scholarships and Awards) | Core, Rollup Builder |
+| [Form Builder and Portals](packages/forms/README.md) | Form Builder (forms staff build, public forms on a Salesforce Site) and Portal Builder (portals on the organization's own website, with the WordPress plugin) | Core |
+| [Events](packages/events/README.md) | Events, tickets, registrations, agenda, speakers, sponsorship and check-in | Core |
+| [Payments](packages/payments/README.md) | Payments through the organization's own Stripe or PayPal account | Core |
+| [Memberships](packages/memberships/README.md) | Members, membership levels and terms, renewals and reminders | Core |
+| [Projects](packages/projects/README.md) | Projects, tasks, time and budgets, requests, and optional professional services tools | Core |
+| [Integration Builder](packages/connector/README.md) | Connections to other apps and recipes that move data between them | Core |
+| [Admin and Data Management](packages/admindata/README.md) | Org Optimizer, Archive and Backup, Advanced Duplicates, Advanced Reporting, Address Verification and the Migration Assistant | Core |
 
 The [Overview](docs/overview.md) lists every module and what it does.
 

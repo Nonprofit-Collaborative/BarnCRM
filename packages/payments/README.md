@@ -1,44 +1,23 @@
 # BarnCRM Payments
 
-## Purpose
-
 Takes payments through the organization's own Stripe or PayPal account on the processor's hosted
-checkout page, records each as a `Payment__c` with one status flow, and receives the processors'
-webhooks on the org's Salesforce Site.
-BarnCRM holds no money and stores no card data. Setup and use:
-[Admin Guide, Payments](../../docs/admin-guide/payments.md).
+checkout page, records each as a payment with one status flow, and receives the processors'
+webhooks on the org's Salesforce Site. BarnCRM holds no money and stores no card data or secret.
+Modules that charge (Events, Memberships, Fundraising, Projects) reach it only through the seam
+below.
 
-## Depends on
+## Depends On
 
 - BarnCRM Core
 
-No consumer is a dependency, and no consumer depends on this package (the seam below).
+No module depends on this package, and it depends on none.
 
-## Contents
+## Links
 
-- Objects: `Payment__c`, `Payment_Event__c`; settings group `Payments_Settings__c`
-  in the settings store; connection flags, the PayPal webhook
-  and product ids, the cap time and the receiver token's SHA-256 hash are run state
-  (`Payments.<Name>` rows). No secret and no token is kept.
-- `PaymentsApi`: the seam (`System.Callable`).
-- `PaymentService`: starting a checkout, the status moves and telling listeners.
-- `PaymentStripe`, `PaymentPayPal`: each processor's checkout call, event reading and
-  verification (a Stripe event is fetched back from Stripe; a PayPal event is verified by
-  PayPal), and Check Connection.
-- `PaymentWebhookRest`: the receiver, `/services/apexrest/<ns>/barncrm/payments/v1/stripe` (`<ns>/` absent in an unmanaged org) and
-  `/paypal`, for the Site guest (`Payments_Webhook_Guest`).
-- `PaymentEventProcessor`: four jobs every 15 minutes, scheduled from Org Checkup. It reads
-  waiting events by Queue Key, which `PaymentEventQueueKey` (on `PaymentEventTrigger`, registry
-  row `Payment_Event_Queue_Key`) sets from Status.
-- `PaymentsHealthCheckExtension`, `PaymentsSetupController` and the `paymentsSetup` page.
-- Permission sets `Payments_Admin`, `Payments_Staff`, `Payments_Read_Only` (given by
-  `PaymentsAccessSync`) and `Payments_Webhook_Guest`; all but Read Only give principal access
-  to both External Credentials.
-- External Credentials `Barn_Stripe` (principal `Barn_Stripe_Key`, parameter `SecretKey`) and
-  `Barn_PayPal` (principal `Barn_PayPal_App`, parameters `ClientId`, `ClientSecret`), shipped
-  with no value; Named Credentials `Barn_Stripe` (`api.stripe.com`), `Barn_PayPal_Live`
-  (`api-m.paypal.com`) and `Barn_PayPal_Sandbox` (`api-m.sandbox.paypal.com`). Apex merges the
-  secrets into headers and never reads them.
+- Admin Guide: [Payments](../../docs/admin-guide/payments.md)
+- Feature catalog: [Payments](../../docs/barncrm-features.md#payments)
+- Contributor guide: [CI](../../docs/contributor-guide/ci.md),
+  [Dynamic Apex](../../docs/contributor-guide/dynamic-apex.md)
 
 ## The Payment Seam
 

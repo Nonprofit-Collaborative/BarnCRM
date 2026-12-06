@@ -424,15 +424,56 @@ insert runs it once per 200 records.
   `CustomPermissionSelector.holdersOverride`, the resolver overrides in section 3,
   `CampaignSyncService.unavailableForTest` (Campaign absent: `CampaignSyncUnavailableTest`),
   `HealthCheckOrgShapeChecks.giftSyncInstalledOverride`.
-- **Test orgs:** `barn-pa` (Person Accounts) and the other test orgs (see [ci.md](ci.md)) have the
-  Sales Cloud objects. Every feature-present branch runs on them; no feature-absent branch
-  does.
-- **Known gap:** no org runs the Platform-only shape. A scratch org cannot remove the
-  standard objects, and the four-shape test matrix does not run (ci.md, opening section).
-  Absent-object paths are covered only by the seams above and by the static gates in
+- **Test orgs:** every test org (see [Environment](environment.md#test-org-shapes-and-snapshots))
+  has the Sales Cloud objects. Every feature-present branch runs on them; no feature-absent
+  branch does.
+- **Known gap:** no org run proves the Platform-only shape, because even a Platform-only
+  scratch org keeps the standard objects ([CI](ci.md#the-test-org)). Absent-object paths are covered only by the seams above and by the static gates in
   section 2. A manual check on a real Platform-license org is still to do.
 - **Opportunity absent:** `OpportunityMirrorService.unavailableForTest` hides Opportunity and
   its contact roles; `OpportunityMirrorUnavailableTest` runs that path. Each Mirror test that
   stops where Opportunity is absent first asserts the absent case through its class's
   `assertNothingMirrored()` (for the page `assertRefusedAsUnavailable`, for Org Checkup
   `assertNothingReported`).
+
+## 10. Trigger Framework
+
+Every package's automation runs through Core's dispatcher, so a module adds automation to any
+object without editing another feature's trigger, and every automation can be switched off in
+the app.
+
+- **One trigger per object, one line in it:** `TriggerDispatcher.run('Contact');`, declared for
+  every context the object needs. The dispatcher reads `Automation_Registry__mdt` for that
+  object in `Execution_Order__c` order and builds each `Handler_Class__c` by name (section 3). A
+  module ships its handler class and its registry record. A handler that cannot be built is
+  skipped with an Error Log warning. `TriggerDispatcher.run(handler, context)` runs one handler
+  with no registry row, for tests and a module's own trigger entry point.
+- **A handler extends `TriggerHandler`** and overrides only the contexts it needs:
+  `beforeInsert()`, `afterInsert()`, `beforeUpdate()`, `afterUpdate()`, `beforeDelete()`,
+  `afterDelete()`, `afterUndelete()`. The methods take no arguments. `getName()` returns the
+  automation's stable name (the class name without a namespace by default).
+- **Records come only from the accessors** `newRecords()`, `newRecordsById()`, `oldRecords()` and
+  `oldRecordsById()`, never `Trigger.new` and its companions (`check-trigger-handler-records.py`).
+  When a handler fails on several records, the dispatcher rolls back to a savepoint and runs the
+  handlers again over halves of the records until the failure is pinned on single records, which
+  are refused with a message while the rest save; only the accessors see the half being run. So
+  a handler must be safe to run again over records it already worked on, as a partial save's
+  retry also requires.
+- **Before running a handler** the dispatcher checks the transaction bypass
+  (`AutomationControl.bypass(name)`), the org pause and the BarnCRM Automation Control setting,
+  and the automation's own switch (`Automation_Setting__c`). A registry row with
+  `Always_Runs__c` skips all three: it enforces a rule, and its failure refuses every record in
+  front of it.
+- **Failures** go to the Error Log first, through the `Error_Log_Event__e` platform event
+  published immediately (`ErrorLogWriter`), so the entry survives the rollback it describes.
+- **Recursion:** `claimRunFor(phase, recordIds)` returns the records this handler has not yet
+  processed in the transaction. The guard is per record, so a 400-record load (two trigger
+  chunks) still processes all 400.
+- **Static state** carried from a before event to an after event is added to by record Id,
+  never replaced (`check-trigger-static-state.py`).
+- **Tests driving a handler outside a trigger** set the stand-ins `testNew`, `testNewMap`,
+  `testOld` and `testOldMap` (`@TestVisible`), or `TriggerHandler.setTestRecords(newRecords,
+  oldRecordsById)` from a module's test.
+- **New automations run at once:** an automation with no `Automation_Setting__c` row runs, and
+  `AutomationControl.ensureDefaults()` creates missing rows from the registry without touching
+  existing ones. Each package's install handler calls `ensureDefaultsDuringInstall`.
