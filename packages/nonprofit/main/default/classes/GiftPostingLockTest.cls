@@ -518,7 +518,7 @@ private class GiftPostingLockTest {
 				FROM Gift__c
 				WHERE Id = :refundId
 			];
-			Assert.areEqual(Date.today(), refund.Gift_Date__c, 'The refund lands in an open month.');
+			Assert.areEqual(OrgDate.today(), refund.Gift_Date__c, 'The refund lands in an open month.');
 			Assert.isNull(refund.Accounting_Posted_At__c, 'And waits for the next export.');
 			Gift__c original = giftOf(250);
 			Assert.areEqual('Refunded', original.Status__c, 'The original moved within the books.');

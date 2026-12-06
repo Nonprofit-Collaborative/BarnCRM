@@ -49,7 +49,7 @@ private class GiftServiceTest {
 			System.assertEquals(-100, refund.Amount__c, 'A refund is a negative gift.');
 			System.assertEquals('Received', refund.Status__c, 'The refund itself is a transaction that happened.');
 			System.assertEquals(original.Id, refund.Original_Gift__c, 'It is linked to the original.');
-			System.assertEquals(Date.today(), refund.Gift_Date__c, 'It is dated the day it was made.');
+			System.assertEquals(OrgDate.today(), refund.Gift_Date__c, 'It is dated the day it was made.');
 			System.assert(refund.Refund_Reason__c.contains('misdirected'), 'The reason is carried on the refund.');
 
 			Gift__c reloaded = [

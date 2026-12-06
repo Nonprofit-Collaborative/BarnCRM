@@ -1039,7 +1039,7 @@ public with sharing class GiftService {
 			Donor_Account__c = original.Donor_Account__c,
 			Appeal__c = original.Appeal__c,
 			Type__c = original.Type__c,
-			Gift_Date__c = Date.today(),
+			Gift_Date__c = OrgDate.today(),
 			Amount__c = negativeAmount,
 			Status__c = STATUS_RECEIVED,
 			Acknowledgment_Status__c = ACKNOWLEDGMENT_NOT_REQUIRED,
