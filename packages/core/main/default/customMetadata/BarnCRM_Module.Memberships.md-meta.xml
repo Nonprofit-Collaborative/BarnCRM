@@ -48,7 +48,7 @@
   </values>
   <values>
     <field>Extensions__c</field>
-    <value xsi:type="xsd:string">NightlyStepProvider: MembershipsNightlyJobProvider; PersonErasureExtension: MembershipsErasureExtension; PortalActionExtension: MembershipsPortalExtension</value>
+    <value xsi:type="xsd:string">NightlyStepProvider: MembershipsNightlyJobProvider; PersonErasureExtension: MembershipsErasureExtension; PortalActionExtension: MembershipsPortalExtension; RecordGlanceExtension: MembershipsRecordGlanceExtension</value>
   </values>
   <values>
     <field>Beta__c</field>

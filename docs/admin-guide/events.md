@@ -702,6 +702,17 @@ imported (for example two people match) are counted in a Warning in the **Error 
 again while they stay recently changed. Summit's own handling of people outside its contact field
 is left alone.
 
+## Events at a Glance
+
+In the **BarnCRM Console** app, a person or organization opens on Core's page. Events adds an
+**Events at a Glance** card to that page's glance area (the record glance seam). For a person:
+**Next Event** and **Next Event Date** (the next event they are registered for) and **Attended
+This Year**. For an organization: **Attended This Year by Its People** (attendees whose
+**Primary Affiliation** is the organization) and **Events Sponsored This Year** (sponsor records
+not declined). It reads the attendee and sponsor records themselves, so a report on them shows
+the same. A record with nothing to show gets no card, and nor does anyone who cannot read
+attendees. There is nothing to set up.
+
 ## Not Yet
 
 Ticket emails with the QR code for an event are not offered.

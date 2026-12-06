@@ -327,6 +327,17 @@ Governance Hub also ships the report types **Board Members**, **Board Meeting At
 **Policy Acknowledgments**, and four reports in the **BarnCRM Governance Hub** folder: Current
 Board Roster, Terms Ending Next 90 Days, Attendance This Year and Open Board Disclosures.
 
+## Board Service at a Glance
+
+In the **BarnCRM Console** app, a person or organization opens on Core's page. Governance Hub
+adds a **Board Service at a Glance** card to that page's glance area (the record glance seam).
+For a person with a current board seat: **Board**, **Role** and **Term End**, and **Current Board
+Seats** when they hold more than one. For an organization: **Board Seats Held by Its People**,
+the current seats held by contacts whose **Primary Affiliation** is the organization. It reads
+the board member records themselves, so a report on them shows the same. A record with no
+current seat gets no card, and nor does anyone who cannot read board members. There is nothing
+to set up.
+
 ## Sample Data
 
 Once Governance Hub is turned on, **Load Sample Data** in BarnCRM Settings also loads a small,

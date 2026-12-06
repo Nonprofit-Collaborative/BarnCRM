@@ -44,7 +44,7 @@
   </values>
   <values>
     <field>Extensions__c</field>
-    <value xsi:type="xsd:string">NightlyStepProvider: EventsNightlyJobProvider; HealthCheckExtension: EventsHealthCheckExtension; FormAttachmentExtension: EventFormAttachment; PublicPageExtension: EventPublicPage; PortalActionExtension: EventsPortalExtension</value>
+    <value xsi:type="xsd:string">NightlyStepProvider: EventsNightlyJobProvider; HealthCheckExtension: EventsHealthCheckExtension; FormAttachmentExtension: EventFormAttachment; PublicPageExtension: EventPublicPage; PortalActionExtension: EventsPortalExtension; RecordGlanceExtension: EventsRecordGlanceExtension</value>
   </values>
   <values>
     <field>Beta__c</field>

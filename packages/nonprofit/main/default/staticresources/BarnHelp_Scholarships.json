@@ -100,6 +100,10 @@
     "Scholarships_Schedule_Months": "Months apart",
     "Scholarships_Requirement_Met": "Met",
     "Scholarships_Requirement_Waive": "Waive",
-    "Scholarships_Requirement_Link": "Report link"
+    "Scholarships_Requirement_Link": "Report link",
+    "Scholarships_Glance_Title": "Scholarships at a Glance",
+    "Scholarships_Glance_Held": "Awards Held",
+    "Scholarships_Glance_Awarded": "Amount Awarded",
+    "Scholarships_Glance_Paid": "Amount Paid"
   }
 }

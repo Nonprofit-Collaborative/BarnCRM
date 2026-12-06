@@ -101,5 +101,11 @@ activity with a DPIA review date, you are reminded before its date. When you own
 reported, you are told the moment it is logged, with the deadline in the notification, and not a
 second time for the same deadline.
 
+## On a Person or Organization Page
+
+In the **BarnCRM Console** app, a board member's page has a **Board Service at a Glance** card:
+the **Board**, their **Role** and **Term End**. An organization's page shows how many current
+board seats its people hold.
+
 > Templates and starter policies are general guidance, not legal advice. Check with your
 > organization's counsel or accountant.

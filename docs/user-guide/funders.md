@@ -335,3 +335,6 @@ every year.
   grant.
 - **A changed deadline.** If the funder extends a deadline, change the Application Deadline; the
   grant moves down the Upcoming Deadlines list.
+- **A funder's page.** In the **BarnCRM Console** app, a funder organization's page has a
+  **Grants at a Glance** card: **Open Grants**, **Granted This Fiscal Year** and **Next
+  Deadline**. The funder contact's page has it too.

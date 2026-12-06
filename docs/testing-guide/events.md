@@ -605,3 +605,17 @@ room or capacity.
 | 5 | As read-only, open `Board Workshop`. | The same tabs as staff sees (Seating and Sponsors); the Event Features boxes are read only. |
 
 **Cleanup:** delete `Board Workshop`.
+
+## T-EV-32: Events at a Glance
+
+**Purpose:** confirm a person's and an organization's pages show their events in the BarnCRM Console app.
+**Prerequisites:** Events Staff user; a person whose **Primary Affiliation** is an organization, checked in (Attended) at an event this year and registered for an event next month; that organization a Committed sponsor of an event this year; a person with no registrations; a Read Only user without Events.
+
+| Step | Action | Expected result |
+|---|---|---|
+| 1 | In **BarnCRM Console**, open the person. | **Events at a Glance**: **Next Event** and **Next Event Date** (next month's event) and **Attended This Year** 1. |
+| 2 | Open the organization. | **Attended This Year by Its People** 1 and **Events Sponsored This Year** 1. |
+| 3 | Open the person with no registrations. | No card. |
+| 4 | As the user without Events, open the first person. | No card. |
+
+**Cleanup:** None.

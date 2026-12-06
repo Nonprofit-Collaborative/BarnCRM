@@ -273,3 +273,18 @@ Governance Hub not yet turned on.
 | 6 | At phone width, open the page. | Figures two to a row. |
 
 **Cleanup:** None.
+
+## T-CH-18: Board Service at a Glance
+
+**Purpose:** confirm a board member's page and their organization's page show board service in the BarnCRM Console app.
+**Prerequisites:** Governance Hub on; a Governance Hub Staff user; a board with a current seat for a person whose **Primary Affiliation** is an organization; a person whose only seat ended; a Read Only user without Governance Hub.
+
+| Step | Action | Expected result |
+|---|---|---|
+| 1 | In **BarnCRM Console**, open the current member. | **Board Service at a Glance**: **Board**, **Role** and **Term End** of the seat. |
+| 2 | Give the person a second current seat on another board and reload. | **Current Board Seats** 2 also shows. |
+| 3 | Open the member's organization. | **Board Seats Held by Its People** 2. |
+| 4 | Open the person whose seat ended. | No card. |
+| 5 | As the user without Governance Hub, open the current member. | No card. |
+
+**Cleanup:** delete the second seat.

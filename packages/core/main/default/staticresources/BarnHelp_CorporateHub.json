@@ -104,6 +104,10 @@
     "CorporateHub_Portal_MinutesClosed": "These minutes are not open for approval.",
     "CorporateHub_Portal_Voted": "Your vote ({0}) is recorded.",
     "CorporateHub_Portal_VotingClosed": "Voting on this motion is closed.",
-    "CorporateHub_Portal_Acknowledged": "Thank you. Your acknowledgment is recorded."
+    "CorporateHub_Portal_Acknowledged": "Thank you. Your acknowledgment is recorded.",
+    "CorporateHub_Glance_Title": "Board Service at a Glance",
+    "CorporateHub_Glance_Board": "Board",
+    "CorporateHub_Glance_Seats": "Current Board Seats",
+    "CorporateHub_Glance_PeopleSeats": "Board Seats Held by Its People"
   }
 }

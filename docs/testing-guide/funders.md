@@ -404,3 +404,17 @@ permission set from the role. Have one organization, `Lakeside Foundation`, with
 | 3 | As admin, click **New Grant**. | The new Grant form opens. Save a grant and reload: the panel is gone and the figures show. |
 
 **Cleanup:** delete the grant from step 3.
+
+## T-FUN-24: Grants at a Glance
+
+**Purpose:** confirm a funder's page shows its grants in the BarnCRM Console app.
+**Prerequisites:** Grants Staff user; a funder organization with one Applied grant (Application Deadline in two weeks, a Funder Contact) and one grant Awarded this fiscal year (Amount Granted 25,000); an organization with no grants; a Read Only user without Grants.
+
+| Step | Action | Expected result |
+|---|---|---|
+| 1 | In **BarnCRM Console**, open the funder. | **Grants at a Glance**: **Open Grants** 1, **Granted This Fiscal Year** 25,000, **Next Deadline** the Applied grant's deadline. |
+| 2 | Open the Funder Contact. | The card shows **Open Grants** 1. |
+| 3 | Open the organization with no grants. | No card. |
+| 4 | As the user without Grants, open the funder. | No card. |
+
+**Cleanup:** None.

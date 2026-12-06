@@ -531,6 +531,17 @@ requirements assigned to you). A month with nothing due says so and what puts en
 Deadlines**, plus payments with their amounts in your currency. **Print** prints the month
 without the app's header and navigation.
 
+## Grants at a Glance
+
+In the **BarnCRM Console** app, an organization or person opens on Core's page. Grants adds a
+**Grants at a Glance** card to that page's glance area (the record glance seam) for an
+organization that is a grant's **Funder**, or a person who is a grant's **Funder Contact**:
+**Open Grants** (not yet Awarded or Declined), **Granted This Fiscal Year** (the Amount Granted of
+grants awarded this fiscal year) and **Next Deadline** (the earliest upcoming application deadline
+of an open grant). It reads the grants themselves, so a grants report shows the same. A record
+with no grants gets no card, and nor does anyone who cannot read grants. There is nothing to set
+up.
+
 ## Sample Data
 
 **Load Sample Data** in BarnCRM Settings also loads eight sample grants to Core's sample

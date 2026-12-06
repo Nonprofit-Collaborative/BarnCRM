@@ -174,6 +174,8 @@ core/CoexistenceService.cls | public class CoexistenceService
 core/CoexistenceService.cls | public static String getCurrentMode()
 core/CoexistenceService.cls | public static final String MODE_NPSP
 core/CoexistenceService.cls | public static void setMode(String)
+core/CorporateHubRecordGlanceExtension.cls | public CorporateHubRecordGlanceExtension()
+core/CorporateHubRecordGlanceExtension.cls | public class CorporateHubRecordGlanceExtension
 core/CreatePersonAction.cls | global String email
 core/CreatePersonAction.cls | global String errorMessage
 core/CreatePersonAction.cls | global String firstName
@@ -1300,6 +1302,8 @@ events/EventsPortalExtension.cls | public EventsPortalExtension()
 events/EventsPortalExtension.cls | public class EventsPortalExtension
 events/EventsPostInstall.cls | public EventsPostInstall()
 events/EventsPostInstall.cls | public class EventsPostInstall
+events/EventsRecordGlanceExtension.cls | public EventsRecordGlanceExtension()
+events/EventsRecordGlanceExtension.cls | public class EventsRecordGlanceExtension
 forms/FormDeleteGuard.cls | public FormDeleteGuard()
 forms/FormDeleteGuard.cls | public class FormDeleteGuard
 forms/FormPublicRest.cls | global class FormPublicRest
@@ -1336,6 +1340,8 @@ memberships/MembershipsPortalExtension.cls | public MembershipsPortalExtension()
 memberships/MembershipsPortalExtension.cls | public class MembershipsPortalExtension
 memberships/MembershipsPostInstall.cls | public MembershipsPostInstall()
 memberships/MembershipsPostInstall.cls | public class MembershipsPostInstall
+memberships/MembershipsRecordGlanceExtension.cls | public MembershipsRecordGlanceExtension()
+memberships/MembershipsRecordGlanceExtension.cls | public class MembershipsRecordGlanceExtension
 nonprofit/AppealTriggerHandler.cls | public AppealTriggerHandler()
 nonprofit/AppealTriggerHandler.cls | public class AppealTriggerHandler
 nonprofit/AskNextAskDateHandler.cls | public AskNextAskDateHandler()
@@ -1366,6 +1372,8 @@ nonprofit/FundersNightlyJobProvider.cls | public FundersNightlyJobProvider()
 nonprofit/FundersNightlyJobProvider.cls | public class FundersNightlyJobProvider
 nonprofit/FundersPostInstall.cls | public FundersPostInstall()
 nonprofit/FundersPostInstall.cls | public class FundersPostInstall
+nonprofit/FundersRecordGlanceExtension.cls | public FundersRecordGlanceExtension()
+nonprofit/FundersRecordGlanceExtension.cls | public class FundersRecordGlanceExtension
 nonprofit/GiftAcknowledgmentHandler.cls | public GiftAcknowledgmentHandler()
 nonprofit/GiftAcknowledgmentHandler.cls | public class GiftAcknowledgmentHandler
 nonprofit/GiftAllocationPostingLockHandler.cls | public GiftAllocationPostingLockHandler()
@@ -1513,6 +1521,8 @@ nonprofit/ScholarshipsPortalExtension.cls | public ScholarshipsPortalExtension()
 nonprofit/ScholarshipsPortalExtension.cls | public class ScholarshipsPortalExtension
 nonprofit/ScholarshipsPostInstall.cls | public ScholarshipsPostInstall()
 nonprofit/ScholarshipsPostInstall.cls | public class ScholarshipsPostInstall
+nonprofit/ScholarshipsRecordGlanceExtension.cls | public ScholarshipsRecordGlanceExtension()
+nonprofit/ScholarshipsRecordGlanceExtension.cls | public class ScholarshipsRecordGlanceExtension
 nonprofit/ServiceDeliveryRulesHandler.cls | public ServiceDeliveryRulesHandler()
 nonprofit/ServiceDeliveryRulesHandler.cls | public class ServiceDeliveryRulesHandler
 nonprofit/ServicePlanDatesHandler.cls | public ServicePlanDatesHandler()

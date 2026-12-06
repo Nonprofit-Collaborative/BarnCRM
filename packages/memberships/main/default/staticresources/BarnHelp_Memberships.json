@@ -40,6 +40,7 @@
     "Memberships_Home_LevelFirstMessage": "A level sets the dues and how long a membership lasts. Create one, then add your first member.",
     "Memberships_Home_MemberFirstHeading": "Add Your First Member",
     "Memberships_Home_MemberFirstMessage": "Create a membership for a person or organization at one of your levels.",
-    "Memberships_Home_LoadFailed": "Memberships Home did not load. Try again. If it happens again, ask your BarnCRM admin to check the Error Log."
+    "Memberships_Home_LoadFailed": "Memberships Home did not load. Try again. If it happens again, ask your BarnCRM admin to check the Error Log.",
+    "Memberships_Glance_Title": "Membership at a Glance"
   }
 }

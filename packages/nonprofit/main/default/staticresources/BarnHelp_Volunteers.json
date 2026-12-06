@@ -151,6 +151,9 @@
     "Volunteers_Signups_NoHoursWarning": "{0} is marked Attended, but no hours entry was created. A shift needs a start and end time for automatic hours. Otherwise enter the hours by hand.",
     "Volunteers_Signups_PersonRequired": "Choose the person to sign up first.",
     "Volunteers_Suggestions_Booked": "{0} is signed up for this shift.",
-    "Volunteers_Suggestions_MoreConsidered": "Ranked from the {0} active volunteers with the most hours. More exist; use Add Sign-Up for anyone not shown."
+    "Volunteers_Suggestions_MoreConsidered": "Ranked from the {0} active volunteers with the most hours. More exist; use Add Sign-Up for anyone not shown.",
+    "Volunteers_Glance_PeopleHours": "Approved Hours This Year by Its People",
+    "Volunteers_Glance_PeopleCount": "Volunteers This Year",
+    "Volunteers_Glance_PeopleLast": "Last Volunteer Date"
   }
 }

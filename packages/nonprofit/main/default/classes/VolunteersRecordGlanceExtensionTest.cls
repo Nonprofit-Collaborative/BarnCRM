@@ -46,11 +46,42 @@ private class VolunteersRecordGlanceExtensionTest {
 	}
 
 	@IsTest
-	static void anOrganizationGetsNoCard() {
+	static void anOrganizationSeesItsPeoplesApprovedHoursThisYear() {
 		System.runAs(TestUsers.adminWith(VolunteersTestData.ADMIN)) {
 			Account organization = AccountKindsTestData.organization('Glance Hardware');
 			insert organization;
-			Assert.isNull(new VolunteersRecordGlanceExtension().glance(organization.Id), 'Hours belong to a person');
+			Assert.isNull(
+				new VolunteersRecordGlanceExtension().glance(organization.Id),
+				'No hours from its people, no card'
+			);
+			List<Contact> people = VolunteersTestData.contacts(2);
+			for (Contact person : people) {
+				person.Primary_Affiliation__c = organization.Id;
+			}
+			update as user people;
+			Volunteer_Job__c job = VolunteersTestData.job('Glance Pantry');
+			List<Volunteer_Hours__c> hours = new List<Volunteer_Hours__c>();
+			for (Contact person : people) {
+				Volunteer_Hours__c entry = VolunteersTestData.newHours(person.Id, job.Id, 3);
+				entry.Date_Worked__c = Date.today();
+				entry.Status__c = 'Approved';
+				hours.add(entry);
+			}
+			Volunteer_Hours__c submitted = VolunteersTestData.newHours(people[0].Id, job.Id, 10);
+			submitted.Date_Worked__c = Date.today();
+			submitted.Status__c = 'Submitted';
+			hours.add(submitted);
+			insert as user hours;
+
+			Test.startTest();
+			Map<String, Object> card = view(new VolunteersRecordGlanceExtension().glance(organization.Id));
+			Test.stopTest();
+
+			Assert.isNotNull(card, 'The organization gets the card');
+			List<Object> tiles = (List<Object>) card.get('tiles');
+			Assert.areEqual(6, (Decimal) ((Map<String, Object>) tiles[0]).get('numberValue'), 'Approved hours only');
+			Assert.areEqual(2, (Decimal) ((Map<String, Object>) tiles[1]).get('numberValue'), 'Two volunteers');
+			Assert.isTrue(((List<Object>) card.get('actions')).isEmpty(), 'Hours are logged for a person');
 		}
 	}
 

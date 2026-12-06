@@ -272,3 +272,10 @@ is emailed). People who register through the page appear on **Registrations** wi
    funding received and registration payments. The dashboard shows it too.
 5. When the event raises money for a Fundraising appeal, ask your admin to put the appeal's ID in
    **Appeal ID** on the event. The panel then shows what the appeal has raised.
+
+## On a Person or Organization Page
+
+In the **BarnCRM Console** app, a person's page has an **Events at a Glance** card: the next
+event they are registered for and its date, and how many events they attended this year. An
+organization's page shows how many events its people attended this year and how many of this
+year's events it sponsors.

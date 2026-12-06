@@ -64,3 +64,9 @@ renewed.
 A member chooses whether they appear in your online member directory, from your member portal.
 On the membership, **Listed in Directory**, **Directory Location** and **Directory Bio** show
 what they chose. Change them only when the member asks you to.
+
+## On a Person or Organization Page
+
+In the **BarnCRM Console** app, a member's page (a person, household or organization) has a
+**Membership at a Glance** card with the **Level**, **Status** and **End Date** of their current
+membership, or of the latest one when none is current.

@@ -122,6 +122,10 @@
     "Funders_Report_NoTemplates": "No active report template. A Grants admin adds one in Funder Report Templates, a tile on Grants Home.",
     "Funders_Schedule_CannotBuild": "To build a schedule, the grant must be Awarded, with an Amount Granted, a Grant Start Date and a Grant End Date, and have no expected or received payments.",
     "Funders_Schedule_ErrorRows": "Each payment needs a due date within the award period and an amount above zero, and together they must add up to the amount awarded.",
-    "Funders_Schedule_PreviewTable": "Schedule Preview"
+    "Funders_Schedule_PreviewTable": "Schedule Preview",
+    "Funders_Glance_Title": "Grants at a Glance",
+    "Funders_Glance_Open": "Open Grants",
+    "Funders_Glance_GrantedThisYear": "Granted This Fiscal Year",
+    "Funders_Glance_NextDeadline": "Next Deadline"
   }
 }
