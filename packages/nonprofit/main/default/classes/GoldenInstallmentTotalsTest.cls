@@ -73,16 +73,19 @@ private class GoldenInstallmentTotalsTest {
 			insert pledge;
 			GivingRollupTestData.nextSave();
 
-			Test.startTest();
+			// Both payments are saved together, as an import saves them; each links to the
+			// earliest payment not yet claimed, so the first pays payment 1 and the second
+			// payment 2. Two saves in one test method share one transaction's limits, so the
+			// second would queue its totals, and the pledge's new balance would reach Ana only
+			// on a second queue run, which a test cannot chain.
 			Gift__c first = GivingTestDataFactory.buildGift(ana.Id, 333.33);
 			first.Gift_Date__c = Date.newInstance(2027, 1, 15);
 			first.Commitment__c = pledge.Id;
-			insert first;
-			GivingRollupTestData.nextSave();
 			Gift__c second = GivingTestDataFactory.buildGift(ana.Id, 200);
 			second.Gift_Date__c = Date.newInstance(2027, 2, 15);
 			second.Commitment__c = pledge.Id;
-			insert second;
+			Test.startTest();
+			insert new List<Gift__c>{ first, second };
 			GivingRollupTestData.nextSave();
 			Test.stopTest();
 

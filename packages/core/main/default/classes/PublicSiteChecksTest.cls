@@ -142,7 +142,9 @@ private class PublicSiteChecksTest {
 	@IsTest
 	static void aGuestThatCanReadPeopleIsAnError() {
 		User reader = TestUsers.peopleReaderWith('GuestReader', new List<String>());
-		User bare = TestUsers.standardUser('GuestBare');
+		// The Standard User profile reads accounts and contacts, so the guest who reads nobody
+		// is on Minimum Access.
+		User bare = TestUsers.minimumAccessUserWith('GuestNobody', new List<String>());
 		System.runAs(TestUsers.admin()) {
 			modules(new Map<String, PublicSiteExtension>{ 'Zz_Forms' => new Serving(true, false) });
 			PublicSites.setSitesForTest(new List<PublicSites.SiteInfo>{ site('Bare Site', bare.Id) });

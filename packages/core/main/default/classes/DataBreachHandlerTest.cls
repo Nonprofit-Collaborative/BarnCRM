@@ -88,6 +88,8 @@ private class DataBreachHandlerTest {
 	@IsTest
 	static void twoHundredBreachesStayWithinLimitsAndTheNightlyRunSendsTheRest() {
 		System.runAs(TestUsers.adminWith(ADMIN_SET)) {
+			// The nightly run reminds about breaches only with Data Protection on (it ships off).
+			ModuleSettings.setForTest('CorporateHub_Data_Protection_Enabled', true);
 			List<Data_Breach__c> rows = new List<Data_Breach__c>();
 			for (Integer i = 0; i < 200; i++) {
 				rows.add(breach('Breach ' + i, 'Risk'));

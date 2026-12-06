@@ -1014,7 +1014,12 @@ private class CorePostInstallTest {
 			// role still being calculated would have the access job try to wait, which a test
 			// cannot do, and log that as well.
 			TestDataFactory.prepareRoleGroup(AccessService.ADMIN_ROLE);
-			SettingDefinitionSelector.stubbedRows = new List<Setting_Definition__mdt>();
+			// Every feature off (none adds steps of its own), and a stored organization record
+			// type that no longer exists, so the install saves it again. Salesforce refuses that
+			// save: the one failure this test causes.
+			TestSettings.newInstall();
+			SettingsService.setForTest(AccountKinds.KEY_ORGANIZATION_RECORD_TYPE, 'Retired_Record_Type');
+			SettingStore.deployer = new RefusingDeployer();
 			CorePostInstall handler = new CorePostInstall();
 
 			// The Error Log is written through a platform event, delivered at Test.stopTest, so

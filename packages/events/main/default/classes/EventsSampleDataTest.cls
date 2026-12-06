@@ -51,7 +51,8 @@ private class EventsSampleDataTest {
 		}
 		insert people;
 		List<Account> organizations = new List<Account>();
-		for (String key : new List<String>{ 'O022', 'O014', 'O001' }) {
+		// The three sponsors and the foundation that gives the event grant (O006).
+		for (String key : new List<String>{ 'O022', 'O014', 'O001', 'O006' }) {
 			Account organization = (Account) TestDataFactory.pastDuplicateRules(
 				AccountKindsTestData.organization('Sample Org ' + key)
 			);

@@ -184,6 +184,8 @@ private class AutoMergeControllerTest {
 			AutoMergeJob.jobErrorsForTest = 1;
 
 			new AutoMergeJob(false, new List<String>(), 'run').finish(null);
+			// The Error Log is written through a platform event: delivered before it is read.
+			Test.getEventBus().deliver();
 
 			List<JobNotifier.Notice> sent = JobNotifier.sentNotices();
 			Assert.areEqual(1, sent.size(), 'One notification');

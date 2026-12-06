@@ -106,6 +106,8 @@ private class IncomeGiftsTest {
 
 			tell(new List<Map<String, Object>>{ report(IncomeGifts.EVENTS, IncomeGifts.PAID, null, 50) });
 			Assert.areEqual(0, gifts().size(), 'No donor, no gift');
+			// The Error Log is written through a platform event: delivered before it is counted.
+			Test.getEventBus().deliver();
 			Assert.areEqual(
 				1,
 				[SELECT COUNT() FROM Error_Log__c WHERE Context__c = 'IncomeGifts' WITH SYSTEM_MODE],
