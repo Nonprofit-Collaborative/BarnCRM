@@ -6,7 +6,9 @@ how to sign off commits under the project's DCO policy.
 The workflow never touches a Salesforce org and holds no org credential: it sets
 `permissions: contents: read` (the one job that posts a status adds `statuses: write`). Apex
 tests run only on a maintainer's or contributor's machine, through
-`scripts/org/run-org-tests.sh`, which posts the required `Org tests (local)` status.
+`scripts/org/run-org-tests.sh`, which posts the required `Org tests (local)` status. To run the
+gates and package builds from a new machine, see the
+[fresh machine runbook](fresh-machine-runbook.md).
 
 ## Jobs
 
@@ -1589,6 +1591,12 @@ The workflow uses no repository secret and no org credential, so a fork can open
 request and get the same `Static checks` and `DCO sign-off check` as anyone else. Only the
 `Org tests (local)` status needs someone to run the gate script on the pull request's head
 commit with their own Dev Hub and org (see "Connecting a Dev Hub").
+
+## Pinned Actions and Vendored Code
+
+Every third-party action in `.github/workflows/` is pinned to a full commit SHA with the release tag in a trailing comment. Dependabot (`github-actions`, weekly) opens the pull requests that move the pins. Review the diff of each bump rather than merging it blind.
+
+The one vendored third-party script, the QR code library (`BarnQrCode.js`, listed in `NOTICE`), is reviewed once a year for a newer release and known issues. The `retire-js` scan stays in the second Code Analyzer run (see "Severity threshold policy").
 
 ## Reading Code Analyzer results
 
