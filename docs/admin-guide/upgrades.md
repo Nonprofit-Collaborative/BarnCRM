@@ -4,8 +4,8 @@
 
 This page says how a new BarnCRM version reaches your org, what it will and will not do when it
 arrives, and how to see which version you have. It applies to the managed packages. A source
-install takes a later release a different way, described in
-[Installing BarnCRM](installing.md#upgrading-to-a-later-release).
+install is upgraded a different way, described in
+[Installing BarnCRM](installing.md#upgrading-a-source-install).
 
 ## How Versions Are Delivered
 
@@ -30,7 +30,7 @@ install takes a later release a different way, described in
 
 An upgrade does replace the items BarnCRM ships, such as a record page, a permission set or a
 flow template, with the new version of them. If you changed one of those, clone it first and
-change the clone (see [Installing BarnCRM](installing.md#upgrading-to-a-later-release)).
+change the clone (see [Installing BarnCRM](installing.md#upgrading-a-source-install)).
 
 ## Checking the Installed Version
 

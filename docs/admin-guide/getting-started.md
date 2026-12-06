@@ -108,9 +108,8 @@ Then the step asks two things:
    Programs and the rest) are listed on Home and in the Module Manager even before they are
    installed. Unticked, only the modules every organization can use are listed, plus any module
    that is already installed. Nothing is installed or removed either way, and you can change it
-   later in the [Module Manager](module-manager.md). BarnCRM comes as two installs built from the
-   same parts, the **Standard Edition** (BarnCRM Core) and the **Nonprofit Edition** (Core with
-   the nonprofit modules); this one choice is what decides which modules BarnCRM offers.
+   later in the [Module Manager](module-manager.md). This one choice decides which modules
+   BarnCRM offers (the two editions are described in the [Overview](../overview.md#two-editions)).
 2. **What should BarnCRM turn on?**: Core's three tools and five feature groups, each by name
    with a help icon, all ticked. Untick what you do not want yet. Under the list: "You can turn
    each one on or off later in BarnCRM Settings." **Household Upkeep** cannot be ticked while NPSP

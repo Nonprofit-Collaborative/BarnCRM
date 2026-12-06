@@ -1,6 +1,6 @@
 # User Guide
 
-Applies to: BarnCRM main at 815c00ddc. Pre-release: no package version exists yet; this tracks the newest code on main.
+Applies to: BarnCRM main at 815c00ddc. Pre-release: there is no package version; this tracks the newest code on main.
 
 ## Who This Is For
 
@@ -10,7 +10,7 @@ Each page is a set of short recipes ("To do X: 1. 2. 3.") using the names you se
 
 What you can do depends on the role your admin gave you on the Access page (for example Fundraising Staff, Team Member or Read Only) and on which modules your organization uses. If a tab, button or panel in this guide is missing for you, ask your admin.
 
-Every BarnCRM module is in Beta right now: it is still maturing and may change. Core is not in Beta.
+BarnCRM is in Beta, and every module shows a **Beta** badge in the Module Manager: it is still maturing and may change.
 
 ## Pages
 
@@ -18,7 +18,7 @@ Every BarnCRM module is in Beta right now: it is still maturing and may change. 
 
 - [Getting around BarnCRM](getting-around.md): the apps, tabs, Home, What's new, in-app tips and notifications.
 - [Read only access](read-only-access.md): what a person with the Read Only role can and cannot do.
-- Moving from another app: when your organization moves records from another app in the same org (for example DLRS rollups, NPSP relationships, affiliations, addresses, funds, levels, recurring donations and engagement plans, gifts and soft credits, Nonprofit Cloud gifts, commitments, soft credits, relationships and affiliations, or Volunteers for Salesforce jobs, shifts and hours), your admin runs the [Migration Assistant](../admin-guide/migration-assistant.md). Nothing changes in your daily work until they finish; ask them when the old app's screens stop being updated.
+- Moving from another app: when your organization moves records from another app in the same org (for example NPSP, Nonprofit Cloud or Volunteers for Salesforce), your admin runs the [Migration Assistant](../admin-guide/migration-assistant.md). Nothing changes in your daily work until they finish; ask them when the old app's screens stop being updated.
 - Records from a file or another system: your admin decides which value fills which field with the [Field Mapper](../admin-guide/mapper.md) and saves it as a map. If a value lands in the wrong field after an import, tell your admin which record and which field; the map is theirs to change.
 
 ### People and Households
@@ -84,7 +84,7 @@ Every BarnCRM module is in Beta right now: it is still maturing and may change. 
 
 ### BarnCRM Integration Builder
 
-- [BarnCRM Integration Builder](connector.md): what the module does, why there is nothing for staff to do yet, and keeping keys with your admin.
+- [BarnCRM Integration Builder](connector.md): what the module does, reading Run History, and keeping keys with your admin.
 
 ### Projects
 

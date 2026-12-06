@@ -155,7 +155,8 @@ has. With the people already loaded, every gift row finds its donor by email. An
 to 500,000 rows can be previewed as one file; split anything larger.
 
 1. **Appeals and funds.** Create them in BarnCRM by hand, with the names your NPSP
-   campaigns and general accounting units have. There is no import for them yet.
+   campaigns and general accounting units have, or load a file of each with **One Kind of
+   Record** ([Importing](importing.md), section 9). No shipped template loads them.
 2. **Contacts.** Export them with this query and load the file with **NPSP: Contacts**.
 
    ```sql
@@ -248,15 +249,15 @@ file shape. The shapes differ in ways that matter:
 - **Payments from organizations have their own file** because a column that makes the donor an
   organization would make every person in the same file an organization too.
 
-## 6. What Does Not Come Across Yet
+## 6. What the Templates Do Not Load
 
-These are not loaded by the three templates. Each has what to do in the meantime.
+These are not loaded by the three templates. Each has what to do instead.
 
-| Not loaded | What to do meanwhile |
+| Not loaded | What to do instead |
 |---|---|
 | Households and who is in them | When BarnCRM is installed in the NPSP org itself, do not load contacts at all: adopt NPSP's households in place ([Adopting Your NPSP Households](npsp-households.md)), which keeps every family and its people as they are. When you load files into another org, each contact gets a household of their own. Merge the households of people who live together ([Household merge and split](household-merge-split.md)), or load couples in one row with the second person's columns mapped to **Contact 2** ([Importing](importing.md), section 4). Household names are made by BarnCRM's naming. |
 | Relationships and affiliations | In the NPSP org itself, the **NPSP People and Addresses** kit copies them ([In-Org Migration Kits](#in-org-migration-kits)). From files, no ready-made template ships for them. After the people and organizations are loaded, load each as a file of its own with **One Kind of Record** ([Importing](importing.md), section 9), naming each person and organization by Salesforce record ID or by name. Or enter the ones you need by hand ([Relationships](relationships.md), [Affiliations](affiliations.md)). |
-| Recurring donations and their schedules | No import yet. Create each active recurring gift by hand as a commitment ([Commitments](commitments.md)) before loading payments. With **Match or create**, a payment dated near one of its scheduled payments pays it; older payments load as gifts on their own. |
+| Recurring donations and their schedules | In the NPSP org itself, the **Recurring Donations of People** kit copies them ([In-Org Migration Kits](#in-org-migration-kits)). From files, create each active recurring gift by hand as a commitment ([Commitments](commitments.md)) before loading payments. With **Match or create**, a payment dated near one of its scheduled payments pays it; older payments load as gifts on their own. |
 | General accounting unit allocations | In the NPSP org itself, the **NPSP Gifts and Soft Credits** kit copies them ([In-Org Migration Kits](#in-org-migration-kits)). From files, every gift goes to the default fund. For opportunities with one allocation, export `SELECT npsp__Opportunity__c, npsp__General_Accounting_Unit__r.Name FROM npsp__Allocation__c`, add `npe01__Opportunity__c` to the payment query, and fill a new column headed `Fund` from the allocation file with a lookup on the opportunity. Delete the opportunity column before loading, and check on the column step that `Fund` reads **Gift: fund**. |
 | Soft credits (contact roles, partial and account soft credits) | In the NPSP org itself, the **NPSP Gifts and Soft Credits** kit copies them. From files, a soft credit loads only on the same row as a new gift, and NPSP exports them separately. Credits between household members are made automatically; add others by hand ([Soft credits](soft-credits.md)). |
 | More than one tribute on a gift | Only the tribute on the opportunity loads. Add others by hand ([Tributes](tributes.md)). |

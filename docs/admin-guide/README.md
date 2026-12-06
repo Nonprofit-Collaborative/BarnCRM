@@ -1,8 +1,8 @@
 # Admin Guide
 
-Applies to: BarnCRM main at 815c00ddc. Pre-release: no package version exists yet; this tracks the newest code on main. The page list is in the [Index](#index).
+Applies to: BarnCRM main at 815c00ddc. Pre-release: there is no package version; this tracks the newest code on main. The page list is in the [Index](#index).
 
-> **Not for production orgs:** BarnCRM is in pilot. We do not recommend installing pilot or testing versions in a production Salesforce org. Use a sandbox, a free Developer Edition org or a scratch org.
+> **Not for production orgs:** BarnCRM is in Beta. We do not recommend installing Beta versions in a production Salesforce org. Use a sandbox, a free Developer Edition org or a scratch org.
 
 ## Purpose
 
@@ -93,7 +93,7 @@ these pages, so that everyone is talking about the same person.
 
 Every page in this folder is listed once, below, grouped by what you are trying to do. A feature that adds a page adds its row here in the same pull request, and the version line is refreshed with it. For a short description of what BarnCRM is and which modules exist, read the [Overview](../overview.md). Staff who use BarnCRM daily (and are not administrators) have the [User Guide](../user-guide/README.md); someone checking a build step by step has the [Testing Guide](../testing-guide/README.md).
 
-The Package column says what has to be installed for the page to apply. BarnCRM Core on its own is the Standard Edition, the full core suite of tools for any organization, so a Core page describes only what every organization has: its wording is neutral, and anything about gifts, donors or receipts on a Core page is marked as coming from Fundraising, and anything about NPSP or Nonprofit Cloud is marked as applying only when that product is in the org.
+The Package column says what has to be installed for the page to apply. BarnCRM Core on its own is the Standard Edition, the full core suite of tools for any organization, so a Core page describes only what every organization has (see the first style rule above).
 
 ### Set Up BarnCRM
 
@@ -247,7 +247,7 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 |---|---|---|
 | Grants: install, roles, grants and their stages, the program a grant pays for, the Grant Pipeline tab | [funders.md](funders.md) | BarnCRM Nonprofit |
 | Reporting requirements and deadlines: grant requirements, morning reminder tasks and emails, the Grants settings, overdue requirements in Org Checkup | [funders.md](funders.md#grant-requirements) | BarnCRM Nonprofit |
-| Multi-year award schedules: payments, Build Schedule, Mark Received | [funders.md](funders.md#award-schedules) | BarnCRM Nonprofit |
+| Multi-year award schedules: payments, Build Schedule, Mark Received | [funders.md](funders.md#payment-schedules) | BarnCRM Nonprofit |
 | Restricted fund tracking: the restricted ledger, its balance, received payments entered for you, the Fundraising fund a grant is booked to | [funders.md](funders.md#restricted-funds) | BarnCRM Nonprofit |
 | Deadline calendar: the Grant Calendar tab | [funders.md](funders.md#the-grant-calendar-tab) | BarnCRM Nonprofit |
 | Government award fields: funding source, federal agency, Assistance Listing number, award number, indirect cost rate, match | [funders.md](funders.md#government-awards) | BarnCRM Nonprofit |

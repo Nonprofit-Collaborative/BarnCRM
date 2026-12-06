@@ -21,7 +21,7 @@ it on, for the paperwork that keeps an organization in good standing:
   to Core's Erase a Person, DPIA review dates and a personal data breach log with its 72-hour
   deadline, plus GDPR starter templates.
 - **Board governance**: boards and committees with seats and terms, meetings
-  with attendance, quorum, packets, minutes approval, motions and votes, carried action items, an
+  with attendance, quorum, packets, minutes approval, motions and votes, carried action items,
   yearly conflict-of-interest disclosures and a board
   dashboard. Members take part through the board portal template.
 
@@ -33,7 +33,7 @@ Files count against your org's file storage. Reports and dashboards are standard
 > policy with your own counsel or accountant before relying on it; rules differ by country,
 > state and the kind of organization you are.
 
-## Turn It On
+## How to Turn It On
 
 Governance Hub comes with BarnCRM Core. Tick **Turn on Governance Hub** in BarnCRM Settings,
 **Governance Hub**, and save (or tick it in Start BarnCRM). Turning it on does three things:
@@ -85,7 +85,7 @@ own, Read Only reads their own.
 
 ## Settings
 
-BarnCRM Settings, **Governance Hub**. Every setting is org-wide; a save shows **Saving**, then **Saved**, and the value is still there when you reload:
+BarnCRM Settings, **Governance Hub**:
 
 | Setting | Default | What it does |
 |---|---|---|
@@ -97,17 +97,15 @@ BarnCRM Settings, **Governance Hub**. Every setting is org-wide; a save shows **
 The reminder step is **Governance Hub reminders** on the Nightly Jobs page, at 6:45 AM, with its
 own switch. It runs once a night, but a breach is different: its bell goes the moment the breach
 is logged, and the 6:45 AM run then sends no second bell for the same deadline date. The
-**Data Breach: ring the bell when logged** row on the Automations page turns the immediate bell off, and
-**Send Governance Hub reminders** turns off both; with either off, the first bell comes with the
-6:45 AM run. A breach logged in a bulk load tells its owner at once for the first 50 only; the
-6:45 AM run sends the rest. Each record the run updates is saved on its own: one that Salesforce
-refuses (a validation rule you added, say) is named in the Error Log, and every other record's
-reminder and renewal is still saved.
+**Data Breach: ring the bell when logged** row on the [Automation Control](automation-control.md)
+tab turns the immediate bell off, and **Send Governance Hub reminders** turns off both; with
+either off, the first bell comes with the 6:45 AM run. A breach logged in a bulk load tells its
+owner at once for the first 50 only; the 6:45 AM run sends the rest. A record the run cannot
+save is named in the Error Log, and every other record's reminder and renewal is still saved.
 
 ## Templates
 
-The templates ship in the static resource `BarnCorporateHubTemplates` and are loaded as ordinary
-records you can change:
+The templates are loaded as ordinary records you can change:
 
 | Template | Loads as |
 |---|---|
@@ -217,7 +215,7 @@ Objection or Other), the person (a Contact, when you have one) or the requester'
 the date received (today by default) and the **Due Date** (left blank, it becomes the date
 received plus 30 days when you save, and follows the date received if you correct it and never
 edited the due date; change it when you extend the deadline and it stays as you set it). The
-**Data Subject Request: set the due date** row on the Automations page turns this
+**Data Subject Request: set the due date** row on the Automation Control tab turns this
 off; it also stands down while Governance Hub is not turned on. Tick **Identity Verified** once
 checked. Status is
 Received, In Progress, Completed, Refused or Withdrawn; a closed request needs its **Completed
@@ -297,7 +295,7 @@ On the **Meeting** panel:
   vote to cast in the portal; staff can also fill in votes. **Close Voting** records Passed (more
   For than Against) or Failed and the date. When the meeting has not reached quorum, the outcome
   is recorded the same way, a warning says to check your bylaws before relying on the vote, and
-  the motion's **Closed Without Quorum** box is ticked and shown under the motion in the panel
+  the motion's **Closed Without Quorum** box is ticked and shown under the motion in the panel.
   A meeting with no attendance recorded has not reached quorum, so closing voting on it
   always warns and ticks **Closed Without Quorum**: record attendance before closing. A vote
   cannot change once voting closes, except by an admin recording a vote taken by voice.
@@ -337,7 +335,7 @@ Board Roster, Terms Ending Next 90 Days, Attendance This Year and Open Board Dis
 ## Board Service at a Glance
 
 In the **BarnCRM Console** app, a person or organization opens on Core's page. Governance Hub
-adds a **Board Service at a Glance** card to that page's glance area (the record glance seam).
+adds a **Board Service at a Glance** card to that page's glance area.
 For a person with a current board seat: **Board**, **Role** and **Term End**, and **Current Board
 Seats** when they hold more than one. For an organization: **Board Seats Held by Its People**,
 the current seats held by contacts whose **Primary Affiliation** is the organization. It reads
@@ -347,7 +345,7 @@ to set up.
 
 ## Sample Data
 
-Once Governance Hub is turned on, **Load Sample Data** in BarnCRM Settings also loads a small,
+Once Governance Hub is turned on, **Load Sample Data** on the **Sample Data** tab also loads a small,
 complete governance set; until then it loads none of it. The set holds five
 Library Documents (three active, one draft, one retired) with three acknowledgments, five
 compliance obligations with three past cycles, five agreements with Core's sample organizations,

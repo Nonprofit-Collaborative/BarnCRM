@@ -58,17 +58,11 @@ install and no Setup step. Once it is on, two things are worth setting once.
      move before a mailing goes out.
 4. Choose **Save**. The change applies to the next address you edit.
 
-**Addresses of deleted records** (on the same page) says what happens to a household's,
-organization's or person's addresses when it is deleted. It always shows one of these
-two; a new install shows the first.
-
-- **Delete their addresses** (the default): the addresses go to the Recycle Bin with the
-  record, and come back, linked to it again, when you restore it. Each address belongs to one
-  household, organization or person, so no one else's address is touched. Deleting a
-  household whose people are its contacts deletes those people too, and their addresses go
-  with them. A merge is not a delete: the addresses move to the record you keep.
-- **Keep their addresses**: the addresses stay on file, belonging to nobody, as they did
-  before this setting. Restoring the record does not link them again.
+**Addresses of deleted records** (on the same page, default **Delete their addresses**) says
+what happens to a household's, organization's or person's addresses when it is deleted; its
+info icon explains both choices. Deleting a household whose people are its contacts deletes
+those people too, and their addresses go with them. With **Keep their addresses**, restoring
+the record does not link them again.
 
 BarnCRM's own clean-ups (the nightly tidy-up of empty households, and erasing a person) delete
 the addresses whichever you choose. The work is done by two automations on the
@@ -81,8 +75,6 @@ Then turn on the seasonal address swap, which is off until you turn it on.
    BarnCRM schedules the nightly job for you: there is no separate button to press.
 6. Under **Seasonal Address Swap** the message now reads "The swap runs every night at
    12:30 AM, in your organization's time zone" and the date of the next run appears under it.
-   Before you turned the switch on, it read "Seasonal Addresses is off, so seasonal
-   addresses will not move on their own."
 7. Choose **Run the Swap Now** once, so you do not have to wait until tomorrow to see that it
    works. Refresh the page after a minute: **Seasonal Addresses Last Swapped** shows the time
    it finished and a sentence saying how many addresses moved.
@@ -95,10 +87,8 @@ You need the **Manage BarnCRM Settings** permission, which the BarnCRM Admin acc
 gives you, to save the switch or to use **Run the Swap Now**. Everyone else sees the same
 last run and cannot change either.
 
-There is nothing to do in Setup. Scheduling Apex is normally a Setup task, and BarnCRM
-does not ask you to do that: the **Turn on seasonal addresses** switch is the supported way to
-schedule the swap. The Module Manager switches whole modules on and off; the seasonal swap
-belongs to Core, which is always on, so it is scheduled here.
+There is nothing to do in Setup: the **Turn on seasonal addresses** switch is the supported way
+to schedule the swap.
 
 Two things to know about the schedule.
 
@@ -120,10 +110,10 @@ Addresses appear in two places once you are set up: an **Addresses** card on eve
 household, organization, and person record, and an **Addresses** tab in the BarnCRM
 app for reporting and list views.
 
-The card reads and saves addresses as the person using it, through Salesforce's own record
-service, so it shows exactly what their object and field access allows and nothing more. An
-address edited elsewhere on the page shows on the card without a reload, and after **Set as
-Primary** the record's own address boxes refresh too.
+The card reads and saves addresses as the person using it, so it shows exactly what their
+object and field access allows and nothing more. An address edited elsewhere on the page shows
+on the card without a reload, and after **Set as Primary** the record's own address boxes
+refresh too.
 
 ## A Five-Minute Walkthrough
 
@@ -258,11 +248,9 @@ started when that is known. Below them, **Former Addresses** is a closed group, 
 **Former** address and any address whose end date has passed, each with its dates (for
 example "January 5, 2020 to October 1, 2026"). Select the group's heading to open it.
 
-**Address card fields** (BarnCRM Settings, **Addresses**) adds fields of your choice to every
-address on the card: tick them in the list, which holds every custom Address field, yours
-included, and the address number. Nothing is ticked on a new install, so the card shows only
-its usual fields. A field someone cannot see is left out for them, and a field the card
-already shows is not repeated.
+**Address card fields** (BarnCRM Settings, **Addresses**, nothing ticked by default) adds
+fields of your choice to every address on the card; a field the card already shows is not
+repeated.
 
 **How the card looks.** The addresses are a list divided by lines. Each line has the address
 icon, its type (a link to the address record) and its badges (**Primary** with a star,

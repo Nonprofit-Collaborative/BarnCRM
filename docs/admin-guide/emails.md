@@ -33,11 +33,11 @@ copy row off only if you want the ordinary email box left exactly as typed.
 
 Who can do what comes from the permission set somebody already holds:
 
-| Permission set | What they can do with the three addresses |
+| Role | What they can do with the three addresses |
 |---|---|
 | BarnCRM Admin | Read and change all three addresses and the choice |
-| BarnCRM Staff | Read and change all three addresses and the choice |
-| BarnCRM Read Only | Read them, change nothing |
+| Team Member | Read and change all three addresses and the choice |
+| Read Only | Read them, change nothing |
 
 ## A Five-Minute Walkthrough
 

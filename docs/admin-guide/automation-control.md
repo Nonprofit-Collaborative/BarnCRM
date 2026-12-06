@@ -59,7 +59,7 @@ the records in first and the automatic housekeeping to happen afterwards, so not
    automation is paused, and **Resume Automation** shows only in that bar, so only the button
    that does something is ever offered. Every switch in the list is still where you left it:
    pausing does not change anything you have chosen.
-4. Click **Home**. The same banner appears at the top of the Hub, so anyone else working
+4. Click **Home**. The same banner appears at the top of the home page, so anyone else working
    today can see why records are not updating themselves.
 5. Load your spreadsheet. Nothing runs automatically while you do.
 6. Come back to **BarnCRM Settings**, then **Automation**, and click **Resume
@@ -94,8 +94,7 @@ Clicking **Resume Automation** early, or pausing again to get more time, replace
 scheduled end: the new length counts from the moment you click.
 
 If Org Checkup says **Automation Is Paused with No Automatic Resume**, a pause is in effect
-that nothing is set to end: usually one started before this version of BarnCRM, or one
-set somewhere other than this page. Open this page, click **Resume Automation**, and pause
+that nothing is set to end, usually one set somewhere other than this page. Open this page, click **Resume Automation**, and pause
 again for a set time if you still need to.
 
 ## Automations Whose Feature Is Off

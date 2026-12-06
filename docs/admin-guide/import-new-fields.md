@@ -46,11 +46,11 @@ to copy, with the steps to create the field in Setup, and **Refresh Fields** to 
 
 ## 4. Who Gets Access
 
-| Permission set | Access |
+| Role | Access |
 |---|---|
 | BarnCRM Admin | Read and edit |
-| BarnCRM Staff | Read and edit |
-| BarnCRM Read Only | Read |
+| Team Member | Read and edit |
+| Read Only | Read |
 | The permission set you choose (optional) | Read and edit |
 
 A permission set that cannot read the object is skipped, and the Error Log says so. Page

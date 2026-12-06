@@ -130,27 +130,19 @@ button. Clearing the **Active** box is the durable way to say no to a total: an 
 rollup stays inactive across every upgrade, and the values it has already calculated stay
 on the records.
 
-Two settings in the **Rollups** section of **BarnCRM Settings** change how every rollup
-behaves. The Rollup Builder module has no settings tab of its own: open **BarnCRM Settings**
-and choose **Rollups**.
+The module's settings are in the **Rollups** section of **BarnCRM Settings** (it has no
+settings tab of its own): **Default rollup mode** (**Both (recommended)**, see the three modes
+below), **When instant totals are calculated** (**After the save (recommended)**, see [After
+the save, or during it](#after-the-save-or-during-it)), and the nightly run's time, full
+recalculation night and hours between large record runs (see [How the Nightly Run
+Works](#how-the-nightly-run-works)).
 
-Where "this year", "last year" and "two years ago" begin is not a BarnCRM setting: it is your
-org's fiscal year in Salesforce Setup (**Setup, Company Settings, Fiscal Year**), the same one
-every Salesforce report uses. The **General** section of **BarnCRM Settings** shows it, read
-only, as **Fiscal year start month**. After changing it in Setup, click **Recalculate All** to
-correct every year based total in **Every night** or **Both** mode, which is every year based
-total the Builder saves (see [What the Builder will not save](#what-the-builder-will-not-save)).
-BarnCRM follows the standard fiscal year: each year starts on the first day of the start
+Where "this year", "last year" and "two years ago" begin is your org's fiscal year in
+Salesforce Setup, shown read only as **Fiscal year start month** on **General** in BarnCRM
+Settings. After changing it in Setup, click **Recalculate All** to correct every year based
+total. BarnCRM follows the standard fiscal year: each year starts on the first day of the start
 month. If your org uses a custom fiscal year, see
-[Org Checkup](health-check.md#what-health-check-looks-at).
-
-- **Default rollup mode** decides how a newly created rollup starts out: **Instantly**,
-  **Every night**, or **Both (recommended)**. The next section says what each one means.
-- **When instant totals are calculated** decides when a save updates the totals in
-  **Instantly** and **Both** mode. See [After the save, or during
-  it](#after-the-save-or-during-it) below. A fresh org shows **Both (recommended)** and
-  **After the save (recommended)** here: they are the settings in use even before anyone has
-  saved this section, and the fields are never left empty.
+[Org Checkup](health-check.md#what-org-checkup-looks-at).
 
 You need the **Manage BarnCRM Settings** permission to change any of this. Without it,
 the Rollup Builder page still opens and still shows every total and its last calculated
@@ -162,7 +154,7 @@ Every rollup has a mode.
 
 | Mode | What happens |
 |---|---|
-| **Instantly** | A gift saved by a person updates the totals a few seconds after the save: refresh the household a moment later and its total giving already includes it. A bulk change (an import, a data loader run, a big update) goes through the same queue and catches up within minutes, also when many batches or people save at the same moment. A change made by a background job is also queued, and the queue run starts as soon as that job's step is saved, so those totals catch up within minutes too. If that start fails, the next queue run or the nightly run picks them up. |
+| **Instantly** | A gift saved by a person updates the totals a few seconds after the save: refresh the household a moment later and its total giving already includes it. A bulk change (an import, a data loader run, a background job) goes through the same queue and catches up within minutes. Anything the queue misses, the next queue run or the nightly run picks up. |
 | **Every night** | Recalculated in the nightly run (2:00 AM unless you change **Time of the nightly run**), and when you click **Recalculate**. A gift entered this afternoon shows up tomorrow morning. |
 | **Both (recommended)** | Instantly, and checked again every night. The nightly run is the safety net: if anything was missed during the day (an automation switched off, a record changed while automation was paused), the next morning's numbers are right. Most nights it checks only what changed; once a week it checks every record (see [How the Nightly Run Works](#how-the-nightly-run-works)). Every shipped total uses this mode. |
 
@@ -183,9 +175,7 @@ soft credit totals on that person and household, not their gift or pledge totals
 - **After the save (recommended)**, the default. The save notes which households,
   people, organizations, appeals, funds and pledges it changed, and returns. BarnCRM
   recalculates them in the background a few seconds later, usually within a minute. Every
-  save stays fast, and a save can never fail because the rollups ran out of room: with the
-  shipped totals, recalculating a gift's totals takes more than half of what one save is
-  allowed to do.
+  save stays fast, and a save can never fail because the rollups ran out of room.
 - **During the save**. A normal save recalculates its totals before it returns, so the totals
   are already right when the page refreshes. Each gift save is slower. When a save has too
   little room left (because your own Flows or triggers on gifts already used most of it), or
@@ -204,9 +194,7 @@ run, and is switched on and off here, on the Rollups page. To run it at another 
 **Time of the nightly run** (any hour from 12 AM (midnight) to 11 PM). Saving a new
 hour moves the scheduled run straight away, once the save finishes; if the nightly run is not
 scheduled, the new hour is used when you schedule it. Pick a quiet hour after the day's data
-entry and before the morning's reports. Every Rollups setting saves like the rest of BarnCRM
-Settings: **Saving...** for a few seconds, then **Your settings are saved.** (see
-[Saving Your Changes](barncrm-settings.md#saving-your-changes)).
+entry and before the morning's reports.
 
 **Every record once a week, what changed the other nights.** Each save already keeps its
 totals right, so most nights the run only checks what a save could have missed. Once a week,
@@ -231,7 +219,7 @@ The full nightly run, **Recalculate** and **Recalculate All** work
 through every record a rollup writes, one kind of record at a time (all accounts, then all
 contacts, then all funds), and calculate all of a record's totals together:
 
-- **A record is saved only when one of its totals changed.** Its **Rollups last calculated**
+- **A record is saved only when one of its totals changed.** Its **Totals Last Updated**
   time then moves to the time of that run. A record whose totals were already right is not
   saved, so it keeps its earlier time: the run checked it and found nothing to change. The
   **Last Calculated** time in the Rollup Builder is what tells you the run happened.
@@ -241,12 +229,9 @@ contacts, then all funds), and calculate all of a record's totals together:
   later.
 - **Records with a very large number of gifts are calculated separately.** A record with
   about 20,000 or more gifts or allocations behind its totals (a General Fund most gifts go to,
-  a catch-all donor such as "Anonymous") has more rows than one step of the run may read. The
-  run hands it to the queue's separate background job for large records, which reads its rows
-  a few thousand at a time, so it cannot hold up everyone else's totals. Its totals arrive a
-  few minutes after the run finishes; until then it shows among the records waiting. A record
-  that has grown since its count was last calculated (a large import into one fund) is caught
-  while it is being recalculated and handed on the same way. Nothing to do.
+  a catch-all donor such as "Anonymous") is recalculated in a separate background job, one at
+  a time, so it cannot hold up everyone else's totals. Its totals arrive a few minutes after
+  the run finishes; until then it shows among the records waiting. Nothing to do.
 - **A large record is recalculated at most once an hour.** Every gift saved to a General Fund
   would otherwise start another long background job for it. So once that job has run, the
   next waits until an hour has passed, and every gift saved in between is counted in that one
@@ -259,30 +244,23 @@ contacts, then all funds), and calculate all of a record's totals together:
   The Error Log Warning for the run quotes Salesforce's first reasons (up to three), so a
   record someone was editing ("unable to obtain exclusive access") reads apart from a
   validation rule that will refuse every try.
-- **One queue run at a time.** Saves made while the queue is being worked through never start
-  a second run beside it: the next one starts after it, so two runs never recalculate the same
-  records or hold each other's records.
-- **A part of the run the platform stops is tried again.** If Salesforce stops a group of
-  records part way (for example because they had more gifts than one step can read), those
-  records go to the queue and are recalculated within minutes, not left until the next night.
+- **A part of the run the platform stops is tried again** through the queue, within minutes,
+  not left until the next night.
 - **One full run at a time.** If you click **Recalculate All** or **Recalculate** while a run
   is still going (for example the nightly run), nothing new starts and the page says "A full
   recalculation is already running. Its totals will be on the records when it finishes, so
   try again after that." The nightly run does the same when a run you started is still going.
 - **A run does nothing while all automation is paused.** The next night catches up.
-- **If anything could not be saved, one summary goes to the Error Log**, so the Hub's error
-  tile shows it.
+- **If anything could not be saved, one summary goes to the Error Log.**
 
 ## What a Rollup Can Calculate
 
 Each rollup has a **calculation**, and the calculation decides what kind of field can show
 the result. BarnCRM refuses to save a rollup whose field cannot hold its result, and says
 which kind of field to choose instead. That check is the **Rollup Definition: check before saving**
-automation on the **Automation** page; if it is switched off, such a rollup still saves, but
-BarnCRM skips it on every run and the Error Log says why. It is part of the module, so it
-also pauses while BarnCRM Rollup Builder is turned off on **Modules**. A rollup saved then is
-not checked, but the engine still skips and logs one it cannot calculate, so the
-recalculation **Turn On** starts never writes a wrong total.
+automation on the **Automation** page; while it is switched off (or the module is turned off on
+**Modules**), such a rollup still saves, but BarnCRM skips it on every run and the Error Log
+says why, so no wrong total is ever written.
 
 | Calculation | What it gives you | Shown in |
 |---|---|---|
@@ -385,21 +363,10 @@ Admin**, whether directly or through a role on the [Access](access.md) page, so 
 a role today has the set after tonight's run. It never takes a set away, so one you give by
 hand stays. While the module is turned off it gives nothing.
 
-**A user who holds neither Rollup Builder set, such as an integration user.** Some saves have
-to announce, once they are saved, that totals are waiting: saves that run inside a
-background job (a Queueable), and ordinary saves made while a recalculation was already
-asked for or could not be started. The announcement needs the **Rollup Builder Read Only** or
-**Rollup Builder Admin** set. Without one, the save still goes through and its totals are
-queued, but they wait for the next queue run or the nightly run, and the Error Log gets a
-Warning from `RollupQueue.announceReady`. To have them catch up within minutes, give that
-user **Rollup Builder Read Only**. People with a BarnCRM role get it at install, at each **Turn
-on** and with each nightly run; until then the same wait applies to them.
-
-The **Rollups** section of **BarnCRM Settings** holds the module's own settings: **Default
-rollup mode**, **When instant totals are calculated**, **Time of the nightly run**, **Night of
-the full recalculation**, **Hours between large record runs**, and a
-button that opens the Builder.
-The fiscal year is your org's, shown read only in the **General** section.
+**A user who holds neither Rollup Builder set, such as an integration user.** Their saves
+still go through and their totals are queued, but some of them (saves inside a background job,
+for example) wait for the next queue run or the nightly run instead of catching up within
+minutes, and the Error Log gets a Warning. Give that user **Rollup Builder Read Only**.
 
 **Copy** is the quickest way to make a total like one you already have: it opens the Builder
 with everything filled in from that rollup, under a new name, for you to change. Editing a
@@ -593,9 +560,7 @@ It says what to change instead of saving:
 - An **Instantly** total of records that have no instant updates yet (records of a Salesforce
   object such as Opportunity or Task, or of your own object): "Instant totals are not
   available yet for Opportunities, so this total cannot be Instantly only." Choose **Both
-  (recommended)** or **Every night**. Changing the mode on the Rollups list refuses it too. A
-  rollup you saved as **Instantly** before keeps working; the next time you edit it, choose
-  **Both (recommended)**, which stays instant if you use the Flow template.
+  (recommended)** or **Every night**. Changing the mode on the Rollups list refuses it too.
 - Conditions that name a field the records do not have, a field more than one lookup away,
   or a field of another record you cannot see.
 - A picklist filled from anything but a picklist or a text field, or from a picklist with
@@ -626,23 +591,14 @@ queue shows nothing). It shows what the engine has not finished:
   totals from recent saves and bulk changes, queued and calculated within a minute or a few.
   Nothing to do unless the oldest is more than an hour old, which Org Checkup also reports.
   Then click **Start Now** to recalculate them now; the nightly run also picks them up.
-  A long queue is worked through in a series of background runs. Salesforce limits how long
-  such a series may be (five runs in Developer Edition, trial and scratch orgs), so at that
-  point BarnCRM starts a fresh series. Nothing to do.
-  A record with a very large number of gifts or allocations behind its totals (a General Fund
-  most gifts go to, an organization with tens of thousands of gifts) has more rows than one
-  background run may read. BarnCRM recalculates such a record in a separate background job that
-  reads its rows a few thousand at a time, so its totals take a few minutes rather than seconds.
-  One such job runs at a time. A record with fewer than about 20,000 rows behind its totals
-  stays in the queue. BarnCRM sizes a record from its active count rollups (such as a fund's
-  gift count), so switching off a count rollup on an object leaves it out of that sizing. A
-  record that has grown since its count was last calculated (a large import into one fund) is
-  caught while it is being recalculated and moved to that job, with nothing to do.
-  While that job runs, the record shows among the records waiting. Nothing to do. If a run ever
-  stops partway (often an automation of yours failing on one record), the records it was
-  working on are counted as one try and retried in ever smaller groups, then one at a time,
-  while the rest of the queue carries on. Only the record that keeps stopping its run appears
-  under **Could Not Be Saved**, after five tries.
+  A record with a very large number of gifts behind its totals is recalculated separately and
+  shows among the records waiting for a few minutes (see "Records with a very large number of
+  gifts" under [How the Nightly Run Works](#how-the-nightly-run-works)). BarnCRM sizes a record
+  from its active count rollups (such as a fund's gift count), so switching off a count rollup
+  on an object leaves it out of that sizing. If a run stops partway (often an automation of
+  yours failing on one record), the records are retried in smaller groups while the rest of
+  the queue carries on; only the record that keeps stopping its run appears under **Could Not
+  Be Saved**, after five tries.
 - **Could Not Be Saved**: each record whose totals failed five times, with a link to it,
   what went wrong in plain words, when, and how many tries. Fix the cause (often a validation
   rule or a record someone was editing), then click **Retry** for the ones you selected, or
@@ -1070,18 +1026,11 @@ An NPSP rollup stays in NPSP, and the wizard says why, when:
 
 ## Current Limits
 
-Fund totals and soft credit totals, including a household's soft credit totals, now update
-instantly like every other giving total: saving a gift allocation or a soft credit moves them,
-and so does changing a gift's status or deleting a gift. What is not here yet:
-
 - **The Builder does not deploy the instant-totals trigger for you.** You add it in a sandbox
   and move it with a change set (or the Salesforce CLI), as in
-  [With a Generated Trigger](#with-a-generated-trigger). A one-click deploy may come later.
+  [With a Generated Trigger](#with-a-generated-trigger).
 - **The Builder does not create a field itself.** **Create a Field** in step 1 writes it (Setup
   steps, its source, and a package to deploy); you create it, then click **Refresh Fields**.
-- **BarnCRM is checked against its previous rollup engine** before that engine is removed
-  from the package. A developer runs the comparison on a test org; it changes nothing in your
-  data.
 
 ## A Five-Minute Walkthrough
 
@@ -1093,9 +1042,8 @@ need the Fundraising module; without it, do them on a rollup you have added.
    Rollups Page**, a link to the Rollups section of **BarnCRM Settings**, which opens the
    Rollup Builder. Click that link, or open the **Rollup Builder** tab in **BarnCRM Admin**.
 2. You are looking at every total the rollup engine maintains, a little over forty rows.
-   Each row says what the number means in plain language, what it counts ("Sum Amount__c
-   on Gift__c", or for a text list "Text list Name on Program__c, separated by semicolon"),
-   where it shows ("Account.Total_Giving__c"), its mode, and when it was
+   Each row says in one sentence what it counts and where it shows ("Total of Amount from
+   Gifts by Household, shown in Total Giving on each Account."), its mode, and when it was
    last calculated. The names begin with the kind of record the number lands on, so
    **Household total giving**, **Account total giving**, and **Contact total giving** sit
    next to each other.
@@ -1108,7 +1056,7 @@ need the Fundraising module; without it, do them on a rollup you have added.
    last calculated time moves to a moment ago when the run finishes. **Recalculate All**
    at the top does the same for every active rollup at once, **Instantly** ones included.
 5. Open any household record. Its giving totals now match what you just recalculated. If
-   any of them changed, the **Rollups last calculated** field on the record shows the time
+   any of them changed, the **Totals Last Updated** field on the record shows the time
    of that run; if none did, it keeps its earlier time, because the run found nothing to
    change. That field is
    the answer to "is this number current" for one record; the Rollup Builder answers it for
@@ -1189,30 +1137,12 @@ After changing it, click **Recalculate All**, or wait for the nightly run.
 
 For report builders only. Nothing on this page requires you to know these.
 
-| What you see | Field |
-|---|---|
-| Rollups last calculated, on a record | `Rollups_Last_Calculated__c` |
-| Last calculated, in the Rollup Builder | `Last_Calculated__c` on Rollup Definition |
-| Calculation, and the delimiter of a text list | `Aggregate__c` and `Delimiter__c` on Rollup Definition |
-| Which record comes first, by; Order; Only the first N records | `Order_By_Field__c`, `Order_Direction__c` and `Row_Limit__c` on Rollup Definition |
-| Custom delimiter; Include deleted and archived records | `Custom_Delimiter__c` and `Include_Deleted__c` on Rollup Definition |
-| Skip for people with this custom permission | `Bypass_Permission__c` on Rollup Definition |
-| Member count on a household, maintained by the household automation rather than by a rollup | `Member_Count__c` |
+| What you see | Object | Field label |
+|---|---|---|
+| When a record's totals were last updated | Any record a Fundraising or Volunteers rollup fills | Totals Last Updated |
+| Last calculated, in the Rollup Builder | Rollup Definition | Last Calculated |
+| How a rollup is calculated | Rollup Definition | Aggregate, Delimiter, Custom Delimiter, Order By Field, Order Direction, Row Limit, Include Deleted, Bypass Permission |
 
-With Fundraising installed:
-
-| What you see | Field |
-|---|---|
-| Total giving, on an account or a contact | `Total_Giving__c` |
-| Gift count, on an account or a contact | `Gift_Count__c` |
-| First gift date | `First_Gift_Date__c` |
-| Last gift date | `Last_Gift_Date__c` |
-| Largest gift | `Largest_Gift__c` |
-| Giving this year, last year, two years ago | `Giving_This_Year__c`, `Giving_Last_Year__c`, `Giving_Two_Years_Ago__c` |
-| Pledge balance | `Pledge_Balance__c` |
-| Total soft credits, soft credit count | `Total_Soft_Credits__c`, `Soft_Credit_Count__c` |
-| In-kind value, in-kind gift count | `In_Kind_Value__c`, `In_Kind_Gift_Count__c` |
-| Total raised, on a fund or an appeal | `Total_Raised__c` |
-| Total raised this year, on a fund | `Total_Raised_This_Year__c` |
-| Paid to date, on a commitment | `Paid_To_Date__c` |
-| Paid amount, on a scheduled payment | `Paid_Amount__c` |
+With Fundraising installed, each giving total in the tables at the top of this page is a field
+with that label on the household, organization, person, fund, appeal, commitment or
+installment it shows on.

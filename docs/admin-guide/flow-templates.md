@@ -61,9 +61,9 @@ copy pauses and bypasses exactly as BarnCRM's own automation does. Keep that ste
 | Contact: copy preferred phone | None | Which of a person's numbers (home, mobile, work or other) is the preferred one, and the standard phone it fills, are fixed by BarnCRM. It has its own switch, separate from the household automations. Switch this one off to leave the standard phone as typed. |
 | Person Account: copy preferred email | None | The same copy for people held as accounts in orgs that use them. A flow in Core cannot name the fields of a person held as an account, because an org without them would refuse to install BarnCRM. |
 | Address: copy primary to standard fields | None | The copy reaches every member of a household, in either way of holding household membership, people held as accounts in orgs that use them, and seasonal addresses. A flow in Core cannot name the fields of a person held as an account, because an org without them would refuse to install BarnCRM. |
-| Rollups: update when a person changes | None yet | Totals are worked out by the rollup engine. A flow that runs the engine for records you choose arrives with the next rollup update: see "Rollups on your own objects" below. |
-| Rollups: update when membership changes | None yet | The same as above. |
-| Rollup Definition: check before saving | None | It checks a rollup definition against the field it fills, which only BarnCRM's rollup engine knows how to read. A flow copy could let a rollup save that the engine then skips on every run. Leave it on, or switch it off and read the Error Log. It also pauses while BarnCRM Rollup Builder is turned off on **Modules**; a rollup saved then that the engine cannot calculate is skipped and logged, never written wrong. |
+| Rollups: update when a person changes | None | Totals are worked out by the rollup engine. For totals from your own objects, see "Rollups on Your Own Objects" below. |
+| Rollups: update when membership changes | None | The same as above. |
+| Rollup Definition: check before saving | None | It checks a rollup definition against the field it fills, which only BarnCRM's rollup engine knows how to read. A flow copy could let a rollup save that the engine then skips on every run. Leave it on, or switch it off and read the Error Log ([Rollups](rollups.md#what-a-rollup-can-calculate)). |
 | Volunteer Hours: status and household | None | It decides whether new hours wait for a coordinator, refuses a status change made any way other than approving, rejecting or reopening, and fills in the household the way your organization holds household membership. A flow cannot read membership the way BarnCRM does, and a copy that let a status through would count hours nobody approved. Switch it off only to load past hours with an import. |
 | Volunteer Shift: name from job and start | None | It only names a shift saved without a name. Switch it off to leave unnamed shifts named by their record ID, or type the names yourself. |
 | Shift Schedule: keep its shifts | None | It removes a schedule's future shifts that have no sign-ups or hours, even for a coordinator who may not delete shifts, and starts the run that creates shifts in your organization's time zone; a flow can do neither safely. Switch it off and a schedule's shifts appear only with the nightly run, and edits and endings leave existing shifts alone. |
@@ -84,8 +84,7 @@ copy pauses and bypasses exactly as BarnCRM's own automation does. Keep that ste
 | Session: fill room from the room record | None | It only copies a newly picked room's name into Room, and its capacity into an empty Capacity, which a record-triggered flow can copy. Switch it off to type room names yourself. |
 | Data Breach: ring the bell when logged | None | It sends the same bell the 6:45 AM Governance Hub run sends, through the same notification and recipient, and marks the deadline date so the nightly run sends no second bell. A copy could not mark that date the way the nightly run reads it. Switch it off to have the first bell come with the nightly run. |
 
-With Fundraising, Fundraising's automations are listed on the same page. Their templates are not built
-yet, and this page lists them when they are.
+With Fundraising, Fundraising's automations are listed on the same page. They have no templates.
 
 ## A Five-Minute Walkthrough
 
@@ -151,12 +150,10 @@ as ours in a few places, and you should know where before you switch ours off.
 
 ## Rollups on Your Own Objects
 
-The rollup update that is coming adds a flow action, **Recalculate rollups for these
-records**, and a template, **BarnCRM template: Recalculate rollups**, for totals that come
-from an object your organization added itself. BarnCRM can only keep totals up to date
-instantly for objects it ships. For your own object you will copy the template, point it at
-your object, and activate it. Until then, set rollups from your own objects to **Every
-night** on the **Rollups** page.
+BarnCRM can only keep totals up to date instantly for objects it ships. For totals that come
+from an object your organization added itself, the Rollup Builder module ships the flow
+template **Recalculate rollups (template)**: copy it, point it at your object, and activate
+it. The steps are in [Rollups, With the Flow Template](rollups.md#with-the-flow-template).
 
 ## Common Mistakes
 
@@ -189,8 +186,8 @@ For whoever maintains your flows. The API name is what a deployment or a change 
 | Relationship: check before saving | `Template_Relationship_Validation` | Relationship | Before a relationship is created or changed |
 | Relationship: keep both sides in step | `Template_Relationship_Reciprocal` | Relationship | After a relationship is created or changed |
 | Keep both sides of relationships in step (delete) | `Template_Relationship_Reciprocal_Delete` | Relationship | Before a relationship is deleted |
-| Recalculate rollups (coming with the rollup update) | `Template_Recalculate_Rollups` | Your object | After a record is saved, and before it is deleted |
+| Recalculate rollups (template), with Rollup Builder | `Recalculate_Rollups_Template` | Your object | After a record is saved (a second copy for deletes) |
 
-A template's API name is `Template_` followed by the name of the automation it copies, and
-`_Delete` for the delete half, so a template can always be matched to its row on the
-Automation page.
+A Core template's API name is `Template_` followed by the name of the automation it copies,
+and `_Delete` for the delete half, so it can always be matched to its row on the Automation
+page.

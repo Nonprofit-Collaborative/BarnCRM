@@ -28,14 +28,13 @@ notification stops. Tick the box again to bring notifications back.
 
 Start with no sample data loaded.
 
-1. Open the **BarnCRM Settings** tab, choose **General**, and check that **Tell people when
-   their long jobs finish** is ticked.
-2. On the same section, click **Load Sample Data** on the sample data card. You can leave the
-   page and carry on working.
+1. Open the **BarnCRM Settings** tab, choose **General**, and check that **Send long job
+   notifications** is ticked.
+2. Open the **Sample Data** tab and click **Load Sample Data**. You can leave the page and
+   carry on working.
 3. After a minute or two the bell at the top of the page shows a new notification:
    **Sample data load finished**, with the number of households, people and organizations.
-4. Click the notification. The BarnCRM Settings console opens at the General section, where the
-   sample data card shows the same counts.
+4. Click the notification. The **Sample Data** tab opens and shows the same counts.
 5. Open the **Record Finder** tab, run a query that returns a few sample records, choose **Change Records**,
    **Bulk Editor** and set a field on them (the [Bulk Editor](bulk-update.md)
    page has the steps). When it finishes, the bell shows **Bulk Editor run finished** with how many
@@ -47,7 +46,7 @@ Start with no sample data loaded.
 - **The person who started the job, and nobody else.** If Maria starts an import, Maria is told.
 - **Only jobs somebody started by hand.** The nightly rollup run, the nightly seasonal address
   swap run on a schedule and send nothing; their results
-  are on the Hub and the settings pages as before. With Fundraising, the nightly thank-you
+  are on BarnCRM Home and the settings pages. With Fundraising, the nightly thank-you
   send and the nightly donor level pass are quiet in the same way. Clicking **Run Now** or **Recalculate** on
   those pages does send one, because you are waiting for it. A Field Usage count runs on
   its own tab while you watch it, so it sends none.
@@ -61,7 +60,7 @@ Start with no sample data loaded.
 | Import, check before importing (dry run), import undo | The import's record |
 | Bulk Editor run and Bulk Editor undo | The Bulk Editor run's record |
 | Bulk delete and its undo | The bulk delete's record |
-| Sample data load, and removal if it stops part way | BarnCRM Settings, General |
+| Sample data load, and removal if it stops part way | The **Sample Data** tab |
 | Rollup recalculation (Recalculate, Recalculate all) | BarnCRM Settings, Rollups |
 | Seasonal address swap (Run now) | BarnCRM Settings, Addresses |
 | Duplicate scan | BarnCRM Settings, Duplicate Manager |
@@ -77,7 +76,7 @@ finishes normally, the Sample Data card returns to **Not loaded** and nothing is
 ## Common Mistakes
 
 - **Expecting a notification for the nightly jobs.** Scheduled runs send nothing on purpose,
-  so nobody gets a bell every morning. Check the Hub tiles or the job's settings page instead.
+  so nobody gets a bell every morning. Check BarnCRM Home or the job's settings page instead.
 - **Expecting someone else to be told.** Only the person who clicked the button is notified.
   If a colleague started the import, ask them, or open the import's record yourself.
 - **No notification at all, with the setting on.** Check the bell's settings in your own
@@ -92,5 +91,5 @@ finishes normally, the Sample Data card returns to **Not loaded** and nothing is
 
 | What you see | Where it is stored |
 |---|---|
-| Tell people when their long jobs finish | BarnCRM Settings: `Job_Notifications__c` |
+| Send long job notifications | A BarnCRM setting, kept as custom metadata, not reportable |
 | The notification itself | Salesforce's own notifications, type **BarnCRM job finished**; not stored on a BarnCRM record |

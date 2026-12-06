@@ -37,7 +37,9 @@ Data Manager tab opens it), and it walks you down one page in five numbered card
 
 The same page opens from [Record Finder](find.md): run a search, then choose **Change Records**,
 **Bulk Editor**, and Bulk Editor opens already filled in with the search's kind of record and
-conditions (there is no second change screen in Record Finder). The **Open Record Finder**
+conditions (conditions on related records stay in the count but are not shown). Nothing runs
+until you preview and run. The columns, sort order and **Rows to show** do not carry over: a
+change always covers every record the conditions match. The **Open Record Finder**
 button under **Job History** on the Bulk Editor page opens Record Finder with a note.
 
 Every change is recorded in the import journal, and each run is listed under **Job History**

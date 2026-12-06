@@ -266,20 +266,16 @@ and press **Save** at the foot of the table. Record Finder saves up to 200 chang
   **Job History**, and can be undone there within the same window as an import. The
   undo puts back each value nobody has changed since.
 
-## 8. What Record Finder Does Not Do (Yet)
+## 8. What Record Finder Does Not Do
 
-An export to Files runs once, when you press it: scheduled or recurring exports and sending a
-file elsewhere are not offered. Totals are a summary table, not a chart. To change many records to the same
-value at once, run a search, open the **Change Records** menu and choose **Bulk Editor**,
-shown to people who also hold the Bulk Update Records permission. Record Finder does not build a second
-change screen: it opens the **Bulk Editor** page already filled in with the search's kind
-of record and conditions (including its conditions on related records, which stay in the count
-but are not shown there), so you only choose what to change, then preview and run. Nothing runs
-until you do. The columns, sort order and **Rows to show** do not carry over: a change always
-covers every record the conditions match. See
-[Bulk Editor](bulk-update.md). To delete every record a query returns, choose **Bulk Delete**
-in the same menu, shown only to people who hold the Bulk Delete Records permission. See
-[Bulk delete](bulk-delete.md).
+An export to Files runs once, when you press it; Record Finder has no scheduled export and
+sends no file elsewhere (with BarnCRM Admin and Data Management, [Backup Sets](backup-sets.md)
+save a query's records on a schedule). Totals are a summary table, not a chart. Record Finder
+has no change screen of its own: to change many records, open the **Change Records** menu and
+choose **Bulk Editor** ([Bulk Editor](bulk-update.md), shown to people who also hold the Bulk
+Update Records permission). To delete every record a query returns, choose **Bulk Delete** in
+the same menu, shown only to people who hold the Bulk Delete Records permission
+([Bulk delete](bulk-delete.md)).
 
 ## 9. The Record Finder Page
 
