@@ -255,7 +255,7 @@ A module's sets are listed after them, only where that module is installed:
 The other module sets (Volunteers Admin, Staff and Read Only, Rollup Builder, Org Optimizer
 Admin and Org Optimizer, and every other module's) are not listed, because they follow the roles
 automatically (see the top of this page; Org Optimizer Admin goes to BarnCRM Admin holders, Org
-Optimizer to BarnCRM Staff, Read Only, Record Finder and Export, Bulk Editor and Bulk Delete holders):
+Optimizer to Team Member, Read Only, Record Finder and Export, Bulk Editor and Bulk Delete holders):
 removing one here would only be undone by the nightly Role Access Check. The same holds for Fundraising Admin given to
 a BarnCRM Admin.
 

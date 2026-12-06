@@ -25,7 +25,7 @@ Before you start:
    ([Sample Data](sample-data.md)).
 6. Switch on the error digest, so a failure reaches you without looking
    ([Error Log](error-log.md)).
-7. Give each colleague who will try BarnCRM a role (BarnCRM Staff or BarnCRM Read Only) and
+7. Give each colleague who will try BarnCRM a role (Team Member or Read Only) and
    have them sign in once ([Access](access.md)).
 
 ## A Five-Minute Walkthrough
@@ -52,10 +52,10 @@ modules you tried, what worked and what stopped you.
 
 ## Common Mistakes
 
-- **Trying it in production.** Pilot versions change often and are not ready for live data.
+- **Trying it in production.** Beta versions change often and are not ready for live data.
 - **Pasting record data into an issue.** GitHub issues are public. Use **Copy for Bug Report**,
   which leaves out names, emails and values, and blur any screenshot.
-- **Testing only with the administrator.** Sign in as a BarnCRM Staff user too: most problems
+- **Testing only with the administrator.** Sign in as a Team Member too: most problems
   people meet are about what their role lets them see.
 - **Waiting for someone to reply before going on.** Issues are read,
   but nobody is on call. Keep trying the rest of the checklist.

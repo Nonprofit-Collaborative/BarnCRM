@@ -74,7 +74,7 @@ Core's.
    from its **Org Optimizer** card.
 2. The package gives the tab by role, through two permission sets you never assign by hand:
    BarnCRM Admin holders get **Org Optimizer Admin**, with every section (the person who
-   installs the package gets it too); BarnCRM Staff, Read Only, Record Finder and Export, Bulk Editor
+   installs the package gets it too); Team Member, Read Only, Record Finder and Export, Bulk Editor
    and Bulk Delete holders get **Org Optimizer**, the tab with **Overview** and the **Health
    Check** link, and **Data Quality** when they also have **Record Finder and Export Records**.
 

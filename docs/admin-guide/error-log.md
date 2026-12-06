@@ -27,8 +27,8 @@ You will find it in three places:
   the last 30 days, reviewed or not, from the **BarnCRM Admin** report folder (the **BarnCRM
   Error Logs** report type). With no new errors there is no row. The card shows only to
   people with Manage BarnCRM Settings.
-- **The Org Optimizer tab, Errors section**, the home for working through errors (a link can
-  open it directly with `c__section=errors`; see [Org Optimizer](org-optimizer.md)). The
+- **The Org Optimizer tab, Errors section**, the home for working through errors (see
+  [Org Optimizer](org-optimizer.md); it comes with BarnCRM Admin and Data Management). The
   **Error Log** card shows the count of new
   entries and the five most recent, each with its message and where it came from (and,
   when it happened more than once, how many times, for example "12 times"), an
@@ -40,7 +40,7 @@ You will find it in three places:
   it, filter it, and build reports on it like any other list in Salesforce. Its list views
   (**All Errors**, **My Error Log** and **New**) show each entry's **Occurrences**.
 
-Everyone with the BarnCRM Staff, BarnCRM Admin or BarnCRM Read Only role can read the
+Everyone with the BarnCRM Admin, Team Member or Read Only role can read the
 Error Log entries. Only the BarnCRM Admin role can change an entry's status, and only the BarnCRM Admin role sees an
 entry's **Technical detail**: the error Salesforce raised can repeat values from a record
 that a colleague's own access would not show them.
@@ -126,12 +126,9 @@ administrator would otherwise have to go looking for:
 An email is sent when there are new Error Log entries or something to report; when there is
 neither, nothing is sent. With no new entries the subject reads **BarnCRM: Weekly Admin
 Summary**. Like the rest of the digest, it counts and names; it never copies record content.
-The summary is on by default for a weekly digest. To turn it off,
-clear **Weekly admin summary** on the same page; it then stays off through later upgrades. A daily digest never carries it. The setting reads: the weekly
-summary reports BarnCRM jobs that failed this week,
-and two standing counts as they are when sent: org limits at 80 percent or more and duplicates
-waiting for review. If reading the admin summary fails, the failure is logged to the Error Log
-and the digest still goes, without the summary.
+The summary is on by default for a weekly digest; to turn it off, clear **Weekly admin
+summary** on the same page. A daily digest never carries it. If reading the admin summary
+fails, the failure is logged to the Error Log and the digest still goes, without the summary.
 
 ### Switch It On
 

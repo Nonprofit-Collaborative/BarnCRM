@@ -25,11 +25,11 @@ its own switch on the Automation page: **Contact: copy preferred phone**. It is 
 and separate from the household automations. Switch it off only if you want the ordinary Phone box left
 exactly as typed.
 
-| Permission set | What they can do with Preferred Phone |
+| Role | What they can do with Preferred Phone |
 |---|---|
 | BarnCRM Admin | Read and change it and Work Phone |
-| BarnCRM Staff | Read and change it and Work Phone |
-| BarnCRM Read Only | Read them, change nothing |
+| Team Member | Read and change it and Work Phone |
+| Read Only | Read them, change nothing |
 
 Preferred Phone is on people held as contacts. People held as accounts in an org that uses
 person accounts are not touched, because their phone numbers live on fields only some orgs have.
