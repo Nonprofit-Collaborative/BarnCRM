@@ -120,6 +120,50 @@ describe('dashboardRows (framework free)', () => {
     expect(isoDate(new Date(2026, 1, 3))).toBe('2026-02-03');
   });
 
+  it('turns the periods over between 31 December and 1 January', () => {
+    const lastDay = new Date(2026, 11, 31);
+    const firstDay = new Date(2027, 0, 1);
+    expect(periodRange('thisYear', lastDay)).toEqual({
+      fromDate: '2026-01-01',
+      toDate: '2026-12-31'
+    });
+    expect(periodRange('last12Months', lastDay)).toEqual({
+      fromDate: '2026-01-01',
+      toDate: '2026-12-31'
+    });
+    expect(periodRange('thisYear', firstDay)).toEqual({
+      fromDate: '2027-01-01',
+      toDate: '2027-12-31'
+    });
+    expect(periodRange('lastYear', firstDay)).toEqual({
+      fromDate: '2026-01-01',
+      toDate: '2026-12-31'
+    });
+    expect(periodRange('lastMonth', firstDay)).toEqual({
+      fromDate: '2026-12-01',
+      toDate: '2026-12-31'
+    });
+    expect(periodRange('last12Months', firstDay)).toEqual({
+      fromDate: '2026-02-01',
+      toDate: '2027-01-31'
+    });
+  });
+
+  it('ends February on the 29th in a leap year and the 28th otherwise', () => {
+    expect(periodRange('thisMonth', new Date(2028, 1, 29))).toEqual({
+      fromDate: '2028-02-01',
+      toDate: '2028-02-29'
+    });
+    expect(periodRange('lastMonth', new Date(2028, 2, 15))).toEqual({
+      fromDate: '2028-02-01',
+      toDate: '2028-02-29'
+    });
+    expect(periodRange('lastMonth', new Date(2027, 2, 15))).toEqual({
+      fromDate: '2027-02-01',
+      toDate: '2027-02-28'
+    });
+  });
+
   it('gives the attendance rate, or the none label', () => {
     expect(attendanceRate({ delivered: 30, deliveries: 40 }, 'None')).toBe('75%');
     expect(attendanceRate({ delivered: 0, deliveries: 0 }, 'None')).toBe('None');

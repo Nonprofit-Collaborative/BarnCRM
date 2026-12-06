@@ -18,7 +18,9 @@ private class VolunteerRecognitionTest {
 			people[0].Volunteer_Hours_Total__c = 60;
 			people[1].Volunteer_Hours_Total__c = 30;
 			people[1].Last_Hour_Milestone__c = 25;
-			people[2].Volunteer_Since__c = Date.today().addYears(-2);
+			// Four years back keeps today's month and day on every date, 29 February included:
+			// two years back from a leap day is 28 February, which is no anniversary today.
+			people[2].Volunteer_Since__c = Date.today().addYears(-4);
 			Database.insert(people, AccessLevel.SYSTEM_MODE);
 		}
 	}
