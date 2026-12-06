@@ -345,12 +345,9 @@ compare it with the page that came with the package.
 - **Wondering where the checklist went for a staff member.** The checklist and the Needs
   Attention card show only to people with the Manage BarnCRM Settings permission. A staff
   member sees the welcome and the quick links, on purpose.
-- **Treating Skip for now as done.** Skipping moves you on without finishing the step, on
-  purpose, so that a step waiting for a module you have not installed does not block you. A
-  skipped step is still waiting for you next time.
-- **Reading Getting Started as a one-time task.** When every step is done it collapses to a
-  small **Getting Started Complete** tile with a **Reopen Getting Started** button. Re-run it
-  whenever your organization changes: a new fiscal year, a new staff member, a new address.
+- **Getting Started mistakes** (skipping a step, re-running it to fix one thing) are on
+  [Getting Started](getting-started.md#common-mistakes). When every step is done it collapses to
+  a small **Getting Started Complete** tile with a **Reopen Getting Started** button.
 - **Expecting a record to replace the page.** In the console, a record opens in a tab and
   the page you were on stays open in its own tab. If the screen feels crowded, close the tabs
   you have finished with.

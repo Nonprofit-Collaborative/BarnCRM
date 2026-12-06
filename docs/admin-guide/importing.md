@@ -364,8 +364,8 @@ once it is older than **Days to keep import history** (365 days by default).
 ## 6. Files That Arrive Every Month
 
 Some files come back on a schedule: a monthly export from your payment processor, a
-quarterly list from a partner. Mark the template you use for one as recurring and the Hub
-keeps track of it for you.
+quarterly list from a partner. Mark the template you use for one as recurring and the BarnCRM
+home page keeps track of it for you.
 
 1. Open the **Super Importer** tab and choose the template.
 2. Select **This file arrives regularly**, and give the source a name you will recognize,

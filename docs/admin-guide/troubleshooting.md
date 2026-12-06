@@ -73,8 +73,8 @@ BarnCRM has passed Salesforce's security review.
    Apex** is on.
 2. Open [Org Checkup](health-check.md), find **BarnCRM Layouts Are Missing Activity Actions**,
    and choose **Add Activity Actions**. It adds only the actions each named layout lacks.
-3. Wait two minutes and reload the record page. If the buttons are still missing, open the Error
-   Log tile on the Hub home page and look for an **Activity actions** entry.
+3. Wait two minutes and reload the record page. If the buttons are still missing, open the
+   **Error Log** tab and look for an **Activity actions** entry.
 
 If you removed an action on purpose, leave the finding as it is; it is information only. To add
 the actions by hand instead, use Setup, Object Manager, the object, Page Layouts, under

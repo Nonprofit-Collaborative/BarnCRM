@@ -414,7 +414,7 @@ this page to see the new value.
 BarnCRM follows the standard fiscal year: each year starts on the first day of the start month.
 If your org uses a custom fiscal year, Org Checkup says so, because reports then follow your
 custom periods while BarnCRM totals stay in whole years (see
-[Org Checkup](health-check.md#what-health-check-looks-at)).
+[Org Checkup](health-check.md#what-org-checkup-looks-at)).
 
 ## When a Section Needs a Change in Setup
 

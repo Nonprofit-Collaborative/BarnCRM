@@ -2,13 +2,13 @@
 
 ## What It Does
 
-This page is the checklist for an organization trying BarnCRM during its pilot. It lists what
+This page is the checklist for an organization trying BarnCRM during its Beta. It lists what
 to set up, what to try in the first weeks, and how to report what you find, so your trial
 tells you whether BarnCRM fits and tells the project what to fix. BarnCRM is free and
 self-service: this checklist is everything you need, and there is no support service or
 promised response time.
 
-> **Not for production orgs:** BarnCRM is in pilot. Install it in a sandbox, a free Developer
+> **Not for production orgs:** BarnCRM is in Beta. Install it in a sandbox, a free Developer
 > Edition org or a scratch org, never in a production Salesforce org.
 
 ## How to Turn It On

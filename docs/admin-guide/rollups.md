@@ -142,7 +142,7 @@ Salesforce Setup, shown read only as **Fiscal year start month** on **General** 
 Settings. After changing it in Setup, click **Recalculate All** to correct every year based
 total. BarnCRM follows the standard fiscal year: each year starts on the first day of the start
 month. If your org uses a custom fiscal year, see
-[Org Checkup](health-check.md#what-health-check-looks-at).
+[Org Checkup](health-check.md#what-org-checkup-looks-at).
 
 You need the **Manage BarnCRM Settings** permission to change any of this. Without it,
 the Rollup Builder page still opens and still shows every total and its last calculated

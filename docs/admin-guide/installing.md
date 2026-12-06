@@ -1,6 +1,6 @@
 # Installing BarnCRM
 
-> **Not for production orgs:** BarnCRM is in pilot. We do not recommend installing pilot or testing versions in a production Salesforce org. Use a sandbox, a free Developer Edition org or a scratch org. The production steps below are for when a release says it is ready for production.
+> **Not for production orgs:** BarnCRM is in Beta. We do not recommend installing Beta versions in a production Salesforce org. Use a sandbox, a free Developer Edition org or a scratch org. The production steps below are for when a release says it is ready for production.
 
 ## 1. What It Does
 
@@ -152,7 +152,7 @@ nightly run as you: a package install schedules no job, because a
 job scheduled during an install would run as Salesforce's install user, who holds no BarnCRM
 permission set.
 
-### Upgrading to a Later Release
+### Upgrading a Source Install
 
 For the managed packages, how upgrades are delivered and what they never do is on
 [Upgrades](upgrades.md); each package's version and install link is on
