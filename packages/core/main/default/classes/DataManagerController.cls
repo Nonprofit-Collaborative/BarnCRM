@@ -155,26 +155,26 @@ public with sharing class DataManagerController {
 	 * The newest job runs the person may read, at most `JOB_RUNS_SHOWN` of each kind, newest
 	 * first, for Job History; null for someone who may not read job runs. Read in user mode, with
 	 * only the fields the person may read, so each audience sees its own kinds as the record page
-	 * shows them.
+	 * shows them. The fields are named by token, so the query and the reads carry whatever prefix
+	 * the org's copy of the package has.
 	 */
 	@AuraEnabled
 	public static List<JobRun> getJobRuns() {
 		try {
-			Schema.DescribeSObjectResult described = Merge_Journal__c.SObjectType.getDescribe(
-				SObjectDescribeOptions.DEFERRED
-			);
-			if (!described.isAccessible()) {
+			if (!Merge_Journal__c.SObjectType.getDescribe(SObjectDescribeOptions.DEFERRED).isAccessible()) {
 				return null;
 			}
-			Map<String, Schema.SObjectField> fields = described.fields.getMap();
+			Set<Schema.SObjectField> readable = new Set<Schema.SObjectField>();
 			List<String> selected = new List<String>{ 'Id', 'Name', 'CreatedDate' };
-			for (String field : JOB_RUN_FIELDS) {
-				if (fields.get(field).getDescribe().isAccessible()) {
-					selected.add(field);
+			for (Schema.SObjectField field : JOB_RUN_FIELDS) {
+				Schema.DescribeFieldResult fieldDescribe = field.getDescribe();
+				if (fieldDescribe.isAccessible()) {
+					readable.add(field);
+					selected.add(fieldDescribe.getName());
 				}
 			}
-			Map<String, String> kindLabels = picklistLabels(fields.get('Kind__c'));
-			Map<String, String> statusLabels = picklistLabels(fields.get('Status__c'));
+			Map<String, String> kindLabels = picklistLabels(Merge_Journal__c.Kind__c);
+			Map<String, String> statusLabels = picklistLabels(Merge_Journal__c.Status__c);
 			Map<String, Integer> perKind = new Map<String, Integer>();
 			List<JobRun> result = new List<JobRun>();
 			List<Merge_Journal__c> rows = Database.queryWithBinds(
@@ -185,13 +185,13 @@ public with sharing class DataManagerController {
 				AccessLevel.USER_MODE
 			);
 			for (Merge_Journal__c row : rows) {
-				String kind = (String) valueOf(row, selected, 'Kind__c');
+				String kind = (String) valueOf(row, readable, Merge_Journal__c.Kind__c);
 				Integer seen = perKind.containsKey(kind) ? perKind.get(kind) : 0;
 				if (seen >= JOB_RUNS_SHOWN) {
 					continue;
 				}
 				perKind.put(kind, seen + 1);
-				result.add(jobRunOf(row, selected, kindLabels, statusLabels));
+				result.add(jobRunOf(row, readable, kindLabels, statusLabels));
 			}
 			return result;
 		} catch (Exception caught) {
@@ -205,34 +205,34 @@ public with sharing class DataManagerController {
 	/** The newest job runs read to find them. */
 	private static final Integer JOB_RUNS_READ = 500;
 	/** The fields a job run row shows, each read only when the person may read it. */
-	private static final List<String> JOB_RUN_FIELDS = new List<String>{
-		'Kind__c',
-		'Status__c',
-		'Started__c',
-		'Processed__c',
-		'Errors__c',
-		'Merged_Name__c'
+	private static final List<Schema.SObjectField> JOB_RUN_FIELDS = new List<Schema.SObjectField>{
+		Merge_Journal__c.Kind__c,
+		Merge_Journal__c.Status__c,
+		Merge_Journal__c.Started__c,
+		Merge_Journal__c.Processed__c,
+		Merge_Journal__c.Errors__c,
+		Merge_Journal__c.Merged_Name__c
 	};
 	/** The statuses of a run still going, which the list keeps reading until they end. */
 	private static final Set<String> RUNNING_STATUSES = new Set<String>{ 'Running', 'In Progress', 'Queued' };
 
 	private static JobRun jobRunOf(
 		Merge_Journal__c row,
-		List<String> selected,
+		Set<Schema.SObjectField> readable,
 		Map<String, String> kindLabels,
 		Map<String, String> statusLabels
 	) {
-		String kind = (String) valueOf(row, selected, 'Kind__c');
-		String status = (String) valueOf(row, selected, 'Status__c');
-		Datetime started = (Datetime) valueOf(row, selected, 'Started__c');
-		Decimal processed = (Decimal) valueOf(row, selected, 'Processed__c');
-		Decimal errors = (Decimal) valueOf(row, selected, 'Errors__c');
+		String kind = (String) valueOf(row, readable, Merge_Journal__c.Kind__c);
+		String status = (String) valueOf(row, readable, Merge_Journal__c.Status__c);
+		Datetime started = (Datetime) valueOf(row, readable, Merge_Journal__c.Started__c);
+		Decimal processed = (Decimal) valueOf(row, readable, Merge_Journal__c.Processed__c);
+		Decimal errors = (Decimal) valueOf(row, readable, Merge_Journal__c.Errors__c);
 		JobRun view = new JobRun();
 		view.id = row.Id;
 		view.name = row.Name;
 		view.kind = kind;
 		view.kindLabel = kindLabels.containsKey(kind) ? kindLabels.get(kind) : kind;
-		view.detail = (String) valueOf(row, selected, 'Merged_Name__c');
+		view.detail = (String) valueOf(row, readable, Merge_Journal__c.Merged_Name__c);
 		view.status = statusLabels.containsKey(status) ? statusLabels.get(status) : status;
 		view.running = RUNNING_STATUSES.contains(status);
 		view.startedAt = started == null ? row.CreatedDate : started;
@@ -242,8 +242,8 @@ public with sharing class DataManagerController {
 	}
 
 	/** A field's value when the person could read it, else null. */
-	private static Object valueOf(Merge_Journal__c row, List<String> selected, String field) {
-		return selected.contains(field) ? row.get(field) : null;
+	private static Object valueOf(Merge_Journal__c row, Set<Schema.SObjectField> readable, Schema.SObjectField field) {
+		return readable.contains(field) ? row.get(field) : null;
 	}
 
 	/** A picklist's labels by API value, in the person's language. */

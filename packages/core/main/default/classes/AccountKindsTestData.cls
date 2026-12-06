@@ -50,14 +50,26 @@ public class AccountKindsTestData {
 	 * Core's own record type, while it is active and this user can use it, is put in force before
 	 * anything else: every BarnCRM role gives it, so the test users a test later runs as can
 	 * create organizations under it too, even when this call runs as the deploying user (an org
-	 * whose own Business Account record type only the administrator's profile gives, barn-pa).
+	 * whose own Business Account record type only the administrator's profile gives). It is put
+	 * in force too for a user who can use no Account record type at all: such a user holds no
+	 * BarnCRM role, so it is the deploying user of an org that gave its profile none (the
+	 * package build org), never a test user. No record type would work for that user alone, and
+	 * the platform refuses it for every test user.
+	 *
+	 * No record type this call put in force for an earlier user is undone before it decides
+	 * again: the overrides that make No record type work hide Core's own record type, so the
+	 * call inside `System.runAs` could otherwise never see that its user can use it.
 	 */
 	@NamespaceAccessible
 	public static void useRecordTypeTheUserCanUse() {
+		if (noRecordTypeForced) {
+			AccountKinds.reset();
+			noRecordTypeForced = false;
+		}
 		Schema.RecordTypeInfo shipped = Schema.SObjectType.Account.getRecordTypeInfosByDeveloperName()
 			.get(AccountKinds.SHIPPED_RECORD_TYPE);
 		Boolean shippedActive = AccountKinds.shippedActiveOverride != false && shipped != null && shipped.isActive();
-		if (shippedActive && shipped.isAvailable()) {
+		if (shippedActive && (shipped.isAvailable() || !canUseAnAccountRecordType())) {
 			if (!AccountKinds.SHIPPED_RECORD_TYPE.equalsIgnoreCase(AccountKinds.organizationRecordTypeName())) {
 				SettingsService.setForTest('Organization_Record_Type__c', AccountKinds.SHIPPED_RECORD_TYPE);
 			}
@@ -79,11 +91,25 @@ public class AccountKindsTestData {
 			// in force even where the org has record types this user cannot use.
 			if (!none) {
 				useNoRecordType();
+				noRecordTypeForced = true;
 			}
 			return;
 		}
 		// Put in the store as if deployed, for this test only.
 		SettingsService.setForTest('Organization_Record_Type__c', usable);
+	}
+
+	/** Whether useRecordTypeTheUserCanUse put No record type in force, so its next call undoes it. */
+	private static Boolean noRecordTypeForced = false;
+
+	/** Whether the running user can use any active Account record type other than the master. */
+	private static Boolean canUseAnAccountRecordType() {
+		for (Schema.RecordTypeInfo info : Schema.SObjectType.Account.getRecordTypeInfos()) {
+			if (!info.isMaster() && info.isActive() && info.isAvailable()) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	/**

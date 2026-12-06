@@ -246,6 +246,42 @@ private class AccountKindsTest {
 		}
 	}
 
+	/**
+	 * No record type the test data put in force for one user (a class's static block runs as the
+	 * deploying user) is decided again for the next: a test user who can use Core's own record
+	 * type gets it, since the platform refuses No record type for them.
+	 */
+	@IsTest
+	static void testDataDecidesAgainAfterPuttingNoRecordTypeInForce() {
+		System.runAs(TestUsers.admin()) {
+			// A user who can use none of the record types in force: Core's own read as deactivated,
+			// and the org's own one unusable.
+			AccountKinds.shippedActiveOverride = false;
+			AccountKinds.candidatesOverride = new List<AccountKinds.Candidate>{
+				candidate('Zztest_Business_Rt3', 'Zztest Business', false)
+			};
+			AccountKinds.usableOverride = false;
+			AccountKindsTestData.useRecordTypeTheUserCanUse();
+			if (!AccountKinds.NO_RECORD_TYPE.equalsIgnoreCase(AccountKinds.organizationRecordTypeName())) {
+				// This org gives the test user a record type of its own, so No record type never applies.
+				return;
+			}
+
+			AccountKindsTestData.useRecordTypeTheUserCanUse();
+
+			Schema.RecordTypeInfo shipped = Schema.SObjectType.Account.getRecordTypeInfosByDeveloperName()
+				.get(AccountKinds.SHIPPED_RECORD_TYPE);
+			if (shipped != null && shipped.isActive() && shipped.isAvailable()) {
+				Assert.areEqual(
+					AccountKinds.SHIPPED_RECORD_TYPE,
+					AccountKinds.organizationRecordTypeName(),
+					'Core\'s own record type replaces No record type for a user who can use it.'
+				);
+			}
+			Assert.isTrue(AccountKinds.organizationRecordTypeUsable(), 'Usable by this user.');
+		}
+	}
+
 	@IsTest
 	static void aStoredRecordTypeThatIsGoneFallsBackToDetection() {
 		System.runAs(TestUsers.admin()) {

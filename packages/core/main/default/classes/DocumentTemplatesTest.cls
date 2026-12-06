@@ -42,14 +42,19 @@ private class DocumentTemplatesTest {
 		return provider;
 	}
 
+	/**
+	 * A shipped row built from JSON. The packaged fields carry the org's prefix (`qualify`): a
+	 * namespaced org drops an unprefixed field name from the JSON silently, which would leave
+	 * every row without a body.
+	 */
 	private static Document_Template_Default__mdt shippedRow(String key, String kind, String body) {
 		return (Document_Template_Default__mdt) JSON.deserialize(
 			JSON.serialize(
 				new Map<String, Object>{
 					'DeveloperName' => key,
-					'Template_Name__c' => key.replace('_', ' '),
-					'Kind__c' => kind,
-					'Body__c' => body
+					NamespaceUtil.qualify('Template_Name__c') => key.replace('_', ' '),
+					NamespaceUtil.qualify('Kind__c') => kind,
+					NamespaceUtil.qualify('Body__c') => body
 				}
 			),
 			Document_Template_Default__mdt.class
