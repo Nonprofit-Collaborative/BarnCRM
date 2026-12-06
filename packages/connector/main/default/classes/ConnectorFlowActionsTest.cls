@@ -38,14 +38,17 @@ private class ConnectorFlowActionsTest {
 
 	@IsTest
 	static void aSystemRecipeRunsFromAFlowOnlyForAHolderOfManage() {
-		Id theirs;
-		System.runAs(admin()) {
+		// Only a full administrator makes a System recipe; the org's own stands for one.
+		System.runAs(TestUsers.setupRunner()) {
 			ConnectorRecipeTestData.recipe(
 				'As System',
 				ConnectorRecipeTestData.document('[{"id":"end","kind":"stop","outcome":"Succeeded"}]'),
 				true,
 				ConnectorRecipes.RUN_AS_SYSTEM
 			);
+		}
+		Id theirs;
+		System.runAs(admin()) {
 			theirs = ownQuery('Admin Query');
 		}
 		List<ConnectorRunRecipeAction.Result> refused;
