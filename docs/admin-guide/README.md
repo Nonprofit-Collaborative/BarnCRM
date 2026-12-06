@@ -104,7 +104,6 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 | BarnCRM Apps and Navigation | [barncrm-app.md](barncrm-app.md) | Core |
 | Getting Started: the setup checklist, Start BarnCRM, Show Nonprofit Modules | [getting-started.md](getting-started.md) | Core, with steps from Fundraising |
 | Module Manager | [module-manager.md](module-manager.md) | Core |
-| Integrations page, detected apps and migration links | [integrations.md](integrations.md) | Core |
 | Migration Assistant: its tab, kits from another app in the same org, ordered steps, verification, undo, retire checklist, when you are done; adding a kit | [migration-assistant.md](migration-assistant.md) | BarnCRM Admin and Data Management, kits in modules |
 | BarnCRM Settings console | [barncrm-settings.md](barncrm-settings.md) | Core |
 | Custom metadata (CMDT Manager) | [custom-metadata.md](custom-metadata.md) | Core |
@@ -145,14 +144,13 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 | The Field Mapper and Saved Maps (one mapping screen, also drawing Super Importer's Check Columns step; maps reused by Super Importer, Bulk Editor, the Opportunity Sync and the Integration Builder) | [mapper.md](mapper.md) | Core |
 | Super Importer rows: browse, correct and retry import rows | [import-rows.md](import-rows.md) | Core |
 | Record Finder and export | [find.md](find.md) | Core |
-| Bulk Editor runs and undo | [bulk-update.md](bulk-update.md) | Core |
-| Bulk Editor (bulk change without a file or a Record Finder query) | [super-transform.md](super-transform.md) | Core |
+| Bulk Editor (bulk change without a file, runs and undo, saved step lists) | [bulk-update.md](bulk-update.md) | Core |
 | Bulk delete | [bulk-delete.md](bulk-delete.md) | Core |
 | Archive by Query (save old records to a file in Files, then delete them; optionally empty the Recycle Bin) | [archive-by-query.md](archive-by-query.md) | Core |
 | Backup Sets (saved Record Finder queries saved to files in Files on demand; restore through Load one object) | [backup-sets.md](backup-sets.md) | BarnCRM Admin and Data Management |
 | Archive Rules (saved Record Finder queries that move records to Files or the Archived Record big object, now or on a schedule) | [archive-rules.md](archive-rules.md) | BarnCRM Admin and Data Management |
 | Import Files (a zip with a manifest loaded into Files linked to records, with dry run and undo) | [files-import.md](files-import.md) | Core |
-| Org Optimizer (Data Quality, Field Usage, Data Dictionary, Errors, Storage and Limits, Unused Setup, Access Explorer) | [org-optimizer.md](org-optimizer.md) | BarnCRM Admin and Data Management |
+| Org Optimizer (Data Quality, Field Usage, Data Dictionary, Errors, Access Explorer, and its storage and unused setup findings in Org Checkup) | [org-optimizer.md](org-optimizer.md) | BarnCRM Admin and Data Management |
 | Data Quality (the Data Quality section of Org Optimizer) | [data-hygiene.md](data-hygiene.md) | BarnCRM Admin and Data Management |
 | Duplicates (the Duplicate Manager tab: review and matching logic; Auto-Merge, Merge Records and similar names come with BarnCRM Admin and Data Management) | [duplicates.md](duplicates.md) | Core |
 | Field Usage | [field-utilization.md](field-utilization.md) | BarnCRM Admin and Data Management |
@@ -161,7 +159,7 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 | Record Inspector (every readable field of one record, on a page of its own opened from record pages) | [record-inspector.md](record-inspector.md) | Core |
 | Where Used and Retire a Field (which BarnCRM setup uses a field or object; from the Data Dictionary, Field Usage and the Record Inspector) | [where-used.md](where-used.md) | Core |
 | Field History (changes to chosen fields of BarnCRM's own objects, beyond 20 fields, with restore) | [field-history.md](field-history.md) | Core |
-| AI-Readiness Export (the AI-Readiness Export section of Org Optimizer) | [ai-readiness-export.md](ai-readiness-export.md) | BarnCRM Admin and Data Management |
+| AI-Readiness Export (a button on the Data Dictionary section of Org Optimizer) | [ai-readiness-export.md](ai-readiness-export.md) | BarnCRM Admin and Data Management |
 
 ### Automation, Totals and Health
 

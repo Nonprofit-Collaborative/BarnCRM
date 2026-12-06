@@ -1,12 +1,13 @@
 /**
- * The two object checks of Org Optimizer's Unused setup section (admin guide org-optimizer.md):
- * objects near their custom field limit, and record types no record uses or that are inactive.
+ * The two object checks of Org Optimizer's unused setup findings in Org Checkup (admin guide
+ * health-check.md): objects near their custom field limit, and record types no record uses or
+ * that are inactive.
  *
  * Only BarnCRM's own objects plus Account and Contact are looked at, never the whole schema, so
  * the work is bounded: one describe per object (the field map's names, no field describes), one
  * RecordType query, and at most MAX_RECORD_TYPES one-row queries on RecordTypeId, which is
- * indexed. Read only, in user mode. Called from OrgOptimizerSetupController, which checks the
- * Manage BarnCRM Settings permission first.
+ * indexed, stopping as "could not check" when Org Checkup nears this transaction's limits. Read
+ * only, in user mode. Called from OrgOptimizerSetupChecks, for a viewer who may manage settings.
  */
 public with sharing class OrgOptimizerObjectChecks {
 	/** An object at this share of its limit or more is listed. */
@@ -50,8 +51,8 @@ public with sharing class OrgOptimizerObjectChecks {
 	 * installed package (a namespace prefix in its name) does not count against the limit and
 	 * is left out.
 	 */
-	public static OrgOptimizerSetupController.Finding nearFieldLimit() {
-		OrgOptimizerSetupController.Finding finding = new OrgOptimizerSetupController.Finding();
+	public static OrgOptimizerSetupChecks.Finding nearFieldLimit() {
+		OrgOptimizerSetupChecks.Finding finding = new OrgOptimizerSetupChecks.Finding();
 		finding.key = 'objectsNearFieldLimit';
 		finding.setupUrl = '/lightning/setup/ObjectManager/home';
 		try {
@@ -86,8 +87,8 @@ public with sharing class OrgOptimizerObjectChecks {
 	}
 
 	/** Inactive record types, and active ones no record uses, on the objects looked at. */
-	public static OrgOptimizerSetupController.Finding unusedRecordTypes() {
-		OrgOptimizerSetupController.Finding finding = new OrgOptimizerSetupController.Finding();
+	public static OrgOptimizerSetupChecks.Finding unusedRecordTypes() {
+		OrgOptimizerSetupChecks.Finding finding = new OrgOptimizerSetupChecks.Finding();
 		finding.key = 'unusedRecordTypes';
 		finding.setupUrl = '/lightning/setup/ObjectManager/home';
 		try {
@@ -112,6 +113,10 @@ public with sharing class OrgOptimizerObjectChecks {
 						)
 					);
 				} else if (read < MAX_RECORD_TYPES) {
+					if (HealthCheckService.nearLimits()) {
+						fail(finding);
+						return finding;
+					}
 					read++;
 					if (!isUsed(recordType)) {
 						found.add(
@@ -157,7 +162,7 @@ public with sharing class OrgOptimizerObjectChecks {
 		return known == null ? DEFAULT_FIELD_LIMIT : known;
 	}
 
-	private static void fail(OrgOptimizerSetupController.Finding finding) {
+	private static void fail(OrgOptimizerSetupChecks.Finding finding) {
 		finding.failed = true;
 		finding.count = null;
 		finding.examples.clear();

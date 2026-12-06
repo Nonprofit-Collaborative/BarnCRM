@@ -17,8 +17,7 @@ export function kitFromState(state) {
  * The Migration Assistant tab: the Migration Kits for the products
  * detected in this org, each with Start, and the two household tools, Adopt NPSP Households and
  * Convert Nonprofit Cloud Households, where they apply. A kit opens in place, from Start here or
- * from Start Migration on Settings, Integrations, which names it in the page state; Back returns
- * to the list.
+ * from a link that names it in the page state; Back returns to the list.
  */
 export default class MigrationHome extends NavigationMixin(LightningElement) {
   helpReady = isHelpLoaded('Migration');

@@ -77,7 +77,7 @@ takes the apps in a queued job: wait a minute and reload before checking the App
 ## T-APP-05: Home Works From the First Day, on Any Screen
 
 **Purpose:** confirm the Households quick link, Getting Started on a phone, the held automation
-before Start BarnCRM and the Storage and Limits icon.
+before Start BarnCRM and the Org Optimizer tile icons.
 **Prerequisites:** admin; a staff user who has never opened **Households** (a new user is
 best); for step 5, an org where Start BarnCRM has not been clicked.
 
@@ -89,8 +89,8 @@ best); for step 5, an org where Start BarnCRM has not been clicked.
 | 3 | Widen the window past 768 pixels. | The checklist moves to the side column. It shows once. |
 | 4 | In an org where setup is finished, repeat step 2. | The **Getting Started Complete** tile is at the bottom of the page, not the top. |
 | 5 | In an org where Start BarnCRM has not been clicked, open the home page as admin, then as staff. | Admin: Getting Started opens on step 1, **Start BarnCRM**, and no window covers the page. Staff: the home page with no window and no Getting Started card. |
-| 6 | Open **Org Optimizer**, **Overview**. | The **Storage and Limits** tile shows an icon, not an empty square. |
-| 7 | Open **BarnCRM Settings**, **Integrations**, in an org without DLRS. | DLRS is not listed. In an org with DLRS installed, it is listed under **Complementary Apps** as **Installed in this org**. |
+| 6 | Open **Org Optimizer**, **Overview**. | Every tile, **Access Explorer** included, shows an icon, not an empty square. |
+| 7 | Run **Org Checkup** in an org without DLRS. | No finding names DLRS. In an org with DLRS installed, **Another App Does the Work of a BarnCRM Module** names it. |
 
 **Cleanup:** none.
 

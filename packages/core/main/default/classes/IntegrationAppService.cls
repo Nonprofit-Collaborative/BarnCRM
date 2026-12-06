@@ -1,25 +1,19 @@
 /**
- * The other products the Settings, Integrations page lists, and whether each is in this org.
+ * The other products BarnCRM recognizes, and whether each is in this org: Org Checkup names an
+ * installed one that overlaps a BarnCRM module, and the Migration Assistant offers the kits that
+ * move one into BarnCRM.
  *
  * Core never depends on any of them. The catalog is `Integration_App__mdt`, shipped records that
  * name each product's own objects as strings, and a product counts as installed when the org's
  * describe has one of those objects. Nothing here references another product's schema or class,
  * so Core deploys and runs on an org with none of them. The names are data
  * a row can change without code. A packaged object is written `namespace.Object__c` in the row,
- * with a dot where the platform has two underscores.
+ * with a dot where the platform has two underscores. Only an installed product is ever named.
  *
  * The global describe is read once per transaction.
  */
 @NamespaceAccessible
 public with sharing class IntegrationAppService {
-	public static final String CATEGORY_COMPLEMENT = 'Complement';
-	public static final String CATEGORY_IN_DEVELOPMENT = 'InDevelopment';
-	public static final String CATEGORY_ALTERNATIVE = 'Alternative';
-
-	/** Planned and not built; the status of every row until an integration exists. */
-	public static final String STATUS_IN_PROGRESS = 'InProgress';
-	public static final String STATUS_AVAILABLE = 'Available';
-
 	/** Stands in for the shipped catalog in tests. */
 	@TestVisible
 	private static List<Integration_App__mdt> catalogOverride;
@@ -30,46 +24,14 @@ public with sharing class IntegrationAppService {
 
 	private static Set<String> objectNames;
 
-	/** One product as the page shows it. */
-	public class AppInfo {
-		@AuraEnabled
-		public String key;
-		@AuraEnabled
+	/** An installed product that overlaps a BarnCRM module, as Org Checkup names it. */
+	public class Overlap {
 		public String name;
-		@AuraEnabled
-		public String category;
-		/** InProgress (planned, not built) or Available. */
-		@AuraEnabled
-		public String status;
-		@AuraEnabled
-		public String description;
-		@AuraEnabled
-		public String maintainer;
-		@AuraEnabled
-		public String licenseCost;
-		@AuraEnabled
-		public String linkUrl;
-		@AuraEnabled
 		public String relatedModule;
-		@AuraEnabled
-		public String compatibility;
-		/** Where to find BarnCRM's migration to the matching module, or null while none exists. */
-		@AuraEnabled
-		public String migrationPath;
-		/** True when one of the product's objects is in this org. */
-		@AuraEnabled
-		public Boolean installed;
-		/**
-		 * The Migration Kits that move this installed product into BarnCRM, or empty,
-		 * also empty while the Migration package that runs them is not installed.
-		 */
-		@AuraEnabled
-		public List<KitRef> migrationKits = new List<KitRef>();
 	}
 
 	/**
-	 * A kit a product offers: the Integrations page names it on its Start Migration button and
-	 * the Migration Assistant tab lists it.
+	 * A kit a product offers, as the Migration Assistant tab lists it.
 	 */
 	@NamespaceAccessible
 	public class KitRef {
@@ -81,7 +43,7 @@ public with sharing class IntegrationAppService {
 		public String description;
 	}
 
-	/** The kit row as a `KitRef`, for this page and the Migration Assistant tab. */
+	/** The kit row as a `KitRef`, for the Migration Assistant tab. */
 	@NamespaceAccessible
 	public static KitRef kitRef(Migration_Kit__mdt kit) {
 		KitRef ref = new KitRef();
@@ -134,7 +96,7 @@ public with sharing class IntegrationAppService {
 		}
 	}
 
-	/** The keys of the catalog's products detected in this org, listed or not. */
+	/** The keys of the catalog's products detected in this org. */
 	@NamespaceAccessible
 	public static Set<String> detectedKeys() {
 		Set<String> keys = new Set<String>();
@@ -147,59 +109,21 @@ public with sharing class IntegrationAppService {
 	}
 
 	/**
-	 * Every product the page lists, lowest Sort Order first, each saying whether it is here and,
-	 * when it is and a kit ships for it, which Migration Kit moves it. A product marked Show Only
-	 * When Installed is left out of an org that does not have it.
+	 * The installed products that overlap a BarnCRM module (a row with a Related Module), by
+	 * name. A product that is not installed is never named.
 	 */
-	public static List<AppInfo> getApps() {
-		List<AppInfo> apps = new List<AppInfo>();
-		Map<String, List<KitRef>> kits = kitsByApp();
+	public static List<Overlap> installedOverlaps() {
+		List<Overlap> found = new List<Overlap>();
 		for (Integration_App__mdt row : catalog()) {
-			Boolean installed = isDetected(row);
-			if (row.Show_Only_When_Installed__c == true && !installed) {
+			if (String.isBlank(row.Related_Module__c) || !isDetected(row)) {
 				continue;
 			}
-			AppInfo info = new AppInfo();
-			info.key = row.DeveloperName;
-			info.name = String.isBlank(row.MasterLabel) ? row.DeveloperName : row.MasterLabel;
-			info.category = categoryOf(row);
-			info.status = STATUS_AVAILABLE.equalsIgnoreCase(row.Status__c) ? STATUS_AVAILABLE : STATUS_IN_PROGRESS;
-			info.description = row.Description__c;
-			info.maintainer = row.Maintainer__c;
-			info.licenseCost = row.License_Cost__c;
-			info.linkUrl = row.Link_Url__c;
-			info.relatedModule = row.Related_Module__c;
-			info.compatibility = row.Compatibility__c;
-			info.migrationPath = row.Migration_Path__c;
-			info.installed = installed;
-			if (installed && kits.containsKey(row.DeveloperName)) {
-				info.migrationKits = kits.get(row.DeveloperName);
-			}
-			apps.add(info);
+			Overlap overlap = new Overlap();
+			overlap.name = String.isBlank(row.MasterLabel) ? row.DeveloperName : row.MasterLabel;
+			overlap.relatedModule = row.Related_Module__c;
+			found.add(overlap);
 		}
-		return apps;
-	}
-
-	/**
-	 * The kits for each product key, in Sort Order, when the Migration package is installed: a
-	 * kit row ships with the package that owns its records, and the Assistant that runs it with
-	 * the Migration package, so without it no kit can start.
-	 */
-	private static Map<String, List<KitRef>> kitsByApp() {
-		Map<String, List<KitRef>> byApp = new Map<String, List<KitRef>>();
-		if (!migrationInstalled()) {
-			return byApp;
-		}
-		for (Migration_Kit__mdt kit : kits()) {
-			if (kit.Source_App__c == null) {
-				continue;
-			}
-			if (!byApp.containsKey(kit.Source_App__c)) {
-				byApp.put(kit.Source_App__c, new List<KitRef>());
-			}
-			byApp.get(kit.Source_App__c).add(kitRef(kit));
-		}
-		return byApp;
+		return found;
 	}
 
 	/** Whether the Migration package (the Migration Assistant tab) is installed. */
@@ -210,20 +134,9 @@ public with sharing class IntegrationAppService {
 		return ModuleDetectionService.isInstalled(MIGRATION_MODULE);
 	}
 
-	/** The row's category, or Complement when it is blank or none of the three. */
-	@TestVisible
-	private static String categoryOf(Integration_App__mdt row) {
-		for (String known : new List<String>{ CATEGORY_COMPLEMENT, CATEGORY_IN_DEVELOPMENT, CATEGORY_ALTERNATIVE }) {
-			if (known.equalsIgnoreCase((row.Category__c == null ? '' : row.Category__c).trim())) {
-				return known;
-			}
-		}
-		return CATEGORY_COMPLEMENT;
-	}
-
 	/** True when the org has any one of the objects the row names. */
 	private static Boolean isDetected(Integration_App__mdt row) {
-		if (String.isBlank(row.Detection_Objects__c)) {
+		if (row == null || String.isBlank(row.Detection_Objects__c)) {
 			return false;
 		}
 		Set<String> present = presentObjects();
@@ -246,52 +159,16 @@ public with sharing class IntegrationAppService {
 		return objectNames;
 	}
 
-	/** The shipped catalog, lowest Sort Order first, then by name. */
+	/** The shipped catalog, by label. */
 	private static List<Integration_App__mdt> catalog() {
-		// A query, not getAll(): getAll() cuts every long text area to 255 characters, which clipped
-		// the Compatibility notes mid-word.
-		List<Integration_App__mdt> rows = catalogOverride != null
-			? catalogOverride
-			: [
-					SELECT
-						DeveloperName,
-						MasterLabel,
-						Category__c,
-						Status__c,
-						Description__c,
-						Maintainer__c,
-						License_Cost__c,
-						Link_Url__c,
-						Related_Module__c,
-						Compatibility__c,
-						Migration_Path__c,
-						Detection_Objects__c,
-						Show_Only_When_Installed__c,
-						Sort_Order__c
-					FROM Integration_App__mdt
-					WITH SYSTEM_MODE
-			  ];
-		List<Integration_App__mdt> sorted = new List<Integration_App__mdt>();
-		for (Integration_App__mdt row : rows) {
-			Integer at = sorted.size();
-			while (at > 0 && comesAfter(sorted[at - 1], row)) {
-				at--;
-			}
-			if (at == sorted.size()) {
-				sorted.add(row);
-			} else {
-				sorted.add(at, row);
-			}
+		if (catalogOverride != null) {
+			return catalogOverride;
 		}
-		return sorted;
-	}
-
-	private static Boolean comesAfter(Integration_App__mdt first, Integration_App__mdt second) {
-		Decimal firstOrder = first.Sort_Order__c == null ? 1000 : first.Sort_Order__c;
-		Decimal secondOrder = second.Sort_Order__c == null ? 1000 : second.Sort_Order__c;
-		if (firstOrder != secondOrder) {
-			return firstOrder > secondOrder;
-		}
-		return String.valueOf(first.DeveloperName) > String.valueOf(second.DeveloperName);
+		return [
+			SELECT DeveloperName, MasterLabel, Related_Module__c, Detection_Objects__c
+			FROM Integration_App__mdt
+			WITH SYSTEM_MODE
+			ORDER BY MasterLabel
+		];
 	}
 }

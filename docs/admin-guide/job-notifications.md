@@ -37,7 +37,7 @@ Start with no sample data loaded.
 4. Click the notification. The BarnCRM Settings console opens at the General section, where the
    sample data card shows the same counts.
 5. Open the **Record Finder** tab, run a query that returns a few sample records, choose **Change Records**,
-   **Bulk Editor** and set a field on them (the [Bulk Editor runs and undo](bulk-update.md)
+   **Bulk Editor** and set a field on them (the [Bulk Editor](bulk-update.md)
    page has the steps). When it finishes, the bell shows **Bulk Editor run finished** with how many
    records were updated, left as they were, and could not be saved. Click it to open the
    run's record, with the full run log.

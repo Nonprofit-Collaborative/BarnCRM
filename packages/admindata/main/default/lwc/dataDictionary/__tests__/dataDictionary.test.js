@@ -189,6 +189,25 @@ describe('c-data-dictionary', () => {
     expect(find(element, 'fill-rates').checked).toBe(false);
   });
 
+  it('shows and hides the AI-Readiness Export from its button', async () => {
+    const element = render();
+    await flush();
+
+    const toggle = find(element, 'ai-export-toggle');
+    expect(toggle.label).toBe('c.Core_OrgOptimizer_AiExport');
+    expect(toggle.ariaExpanded).toBe('false');
+    expect(find(element, 'ai-export')).toBeNull();
+
+    toggle.click();
+    await flush();
+    expect(element.shadowRoot.querySelector('c-ai-readiness-export')).not.toBeNull();
+    expect(find(element, 'ai-export-toggle').ariaExpanded).toBe('true');
+
+    find(element, 'ai-export-toggle').click();
+    await flush();
+    expect(find(element, 'ai-export')).toBeNull();
+  });
+
   it('describes each chosen object in turn and shows a row per field', async () => {
     describeObject
       .mockResolvedValueOnce(

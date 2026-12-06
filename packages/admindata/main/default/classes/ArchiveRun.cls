@@ -28,4 +28,18 @@ public with sharing class ArchiveRun {
 		this.objectName = objectName;
 		this.confirmedCount = confirmedCount;
 	}
+
+	/** True when the rule empties the records each run deletes from the Recycle Bin. */
+	public Boolean emptiesRecycleBin() {
+		ArchiveRules.Rule rule = ArchiveRules.of(queryJson);
+		return rule != null && rule.emptyRecycleBin == true;
+	}
+
+	/**
+	 * The count Archive by Query takes a second time to empty the Recycle Bin: the confirmed
+	 * count when the rule empties it, otherwise null, which leaves the Recycle Bin as it is.
+	 */
+	public Integer emptyConfirmedCount() {
+		return emptiesRecycleBin() ? confirmedCount : null;
+	}
 }

@@ -959,8 +959,8 @@ own permissions.
 
 When Volunteers for Salesforce (V4S) is installed in the same org, the
 [Migration Assistant](migration-assistant.md) offers the **V4S Jobs, Shifts and Hours** kit:
-open **BarnCRM Settings**, **Integrations**, find **Volunteers for Salesforce** and select
-**Start Migration**. It reads V4S in your org and never changes it. Your volunteers stay the same
+open the **Migration Assistant** tab, find **V4S Jobs, Shifts and Hours** and select **Start**.
+It reads V4S in your org and never changes it. Your volunteers stay the same
 Contact records, so nothing about the people is copied.
 
 Run the four steps in order. Each one previews, loads, can be checked against the V4S count and

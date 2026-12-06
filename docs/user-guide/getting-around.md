@@ -46,13 +46,13 @@ cards on the **Data Manager** tab. A finished import's **See Every Row** link op
 of its rows, which has no tab of its own in BarnCRM Admin Console. Every tab, including those Fundraising, Volunteers and Programs add,
 has its own icon, so a tab is easy to spot in the menu. Administrators also find a **Data
 Dictionary** section inside **Org Optimizer**, which lists every field (and, when asked, the
-flows and Apex triggers that run on each kind of record) and downloads it as a CSV, an
-**AI-Readiness Export** section, which downloads a zip that explains your data to an AI tool of
+flows and Apex triggers that run on each kind of record) and downloads it as a CSV, with an
+**AI-Readiness Export** button, which downloads a zip that explains your data to an AI tool of
 their choice, and an **Access Explorer** section that shows who can see or change what, and why, compares two
 people side by side and lists who holds Modify All Data. Its **Field Usage** section also
-shows, for any picklist, how many records hold each value and when they were last changed, and
-its **Unused Setup** section lists Apex and flows on old API versions in a closed part titled
-**For Developers: Old Code and Flows**. Org Optimizer lists its sections on the left, like
+shows, for any picklist, how many records hold each value and when they were last changed.
+Storage and limits, setup nobody uses, and Apex and flows on old API versions are findings in
+**Org Checkup**. Org Optimizer lists its sections on the left, like
 BarnCRM Settings; on a phone, choose a section in the **Show** box at the top.
 Each field row in the Data Dictionary, Field Usage and the Record Inspector has a **Where
 Used** action, which lists the BarnCRM setup (saved queries, import mappings, rollups and more)

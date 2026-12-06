@@ -55,8 +55,9 @@ public with sharing class FindExportBatch implements Database.Batchable<SObject>
 	/** An archive's or a data job export's parts, in order, so they can be found again. */
 	private List<Id> documentIds = new List<Id>();
 	/**
-	 * A backup before an archive rule run: the cascade-delete related records the archive
-	 * would take with each record, written as CSV parts of their own, by child object and field.
+	 * An archive, or the backup before an archive rule run: the cascade-delete related records
+	 * the delete would take with each record, written as CSV parts of their own, by child object
+	 * and field.
 	 */
 	private Map<String, ChildPart> childParts;
 	/** Related rows one chunk reads at most; past it the backup fails, so no archive starts. */
@@ -89,7 +90,39 @@ public with sharing class FindExportBatch implements Database.Batchable<SObject>
 		Type finishHandler
 	) {
 		FindExportBatch backup = forBackup(queryJson, fields, tag, rowLimit, jobId, finishHandler);
-		backup.childParts = new Map<String, ChildPart>();
+		backup.addChildParts(childKinds);
+		return backup;
+	}
+
+	/**
+	 * An archive's export: the query's records with these fields, at most `rowLimit`, and the
+	 * related records of each kind in `childKinds`, which the delete takes with them, each kind
+	 * in parts of its own; its finish hands the bulk delete job the rows written
+	 * (`BulkDeleteExportFinish`). A chunk whose related records cannot all be read fails the
+	 * export, so nothing is deleted.
+	 */
+	public static FindExportBatch forArchive(
+		String queryJson,
+		List<String> fields,
+		String tag,
+		Integer rowLimit,
+		Id jobId,
+		List<ArchiveRecordJson.ChildKind> childKinds
+	) {
+		FindExportBatch archive = fileExport(queryJson, fields, tag, rowLimit);
+		archive.archiveJobId = jobId;
+		archive.finishJobId = jobId;
+		archive.finishHandler = ExportFinish.nameOf(BulkDeleteExportFinish.class);
+		archive.addChildParts(childKinds);
+		return archive;
+	}
+
+	/** One part per kind of related record, headed by API name, written as the chunks read them. */
+	private void addChildParts(List<ArchiveRecordJson.ChildKind> childKinds) {
+		if (childKinds == null || childKinds.isEmpty()) {
+			return;
+		}
+		childParts = new Map<String, ChildPart>();
 		for (ArchiveRecordJson.ChildKind kind : childKinds) {
 			ChildPart part = new ChildPart();
 			part.objectName = kind.objectName;
@@ -100,27 +133,8 @@ public with sharing class FindExportBatch implements Database.Batchable<SObject>
 				names.add(cell(path, false));
 			}
 			part.header = String.join(names, ',');
-			backup.childParts.put(kind.objectName + '.' + kind.fieldName, part);
+			childParts.put(kind.objectName + '.' + kind.fieldName, part);
 		}
-		return backup;
-	}
-
-	/**
-	 * An archive's export: the query's records with these fields, at most `rowLimit`,
-	 * whose finish hands the bulk delete job the rows written (`BulkDeleteExportFinish`).
-	 */
-	public static FindExportBatch forArchive(
-		String queryJson,
-		List<String> fields,
-		String tag,
-		Integer rowLimit,
-		Id jobId
-	) {
-		FindExportBatch archive = fileExport(queryJson, fields, tag, rowLimit);
-		archive.archiveJobId = jobId;
-		archive.finishJobId = jobId;
-		archive.finishHandler = ExportFinish.nameOf(BulkDeleteExportFinish.class);
-		return archive;
 	}
 
 	/**

@@ -98,9 +98,14 @@ public with sharing class BigObjectArchiveJob implements Queueable {
 	private Integer copiesLeft = 0;
 	private Boolean done = false;
 	private String stopReason;
+	/** True when the rule empties the records each Settle deletes from the Recycle Bin. */
+	private final Boolean emptyBin;
+	/** The deleted records emptied from the Recycle Bin so far. */
+	private Integer emptied = 0;
 
 	public BigObjectArchiveJob(Id jobId, ArchiveRun run, Datetime notChangedAfter) {
 		this.jobId = jobId;
+		this.emptyBin = run.emptiesRecycleBin();
 		this.queryJson = run.queryJson;
 		this.objectName = run.objectName;
 		this.ruleId = run.savedQueryId;
@@ -475,10 +480,12 @@ public with sharing class BigObjectArchiveJob implements Queueable {
 			}
 		}
 		Integer deleted = 0;
+		List<Id> deletedIds = new List<Id>();
 		List<Database.DeleteResult> results = Database.delete(toDelete, false, AccessLevel.USER_MODE);
 		for (Integer i = 0; i < results.size(); i++) {
 			if (results[i].isSuccess()) {
 				deleted++;
+				deletedIds.add(toDelete[i].Id);
 			} else {
 				orphans.add(new ArchiveStore.Key(objectName, copiedAt, String.valueOf(toDelete[i].Id)));
 				notes.add(
@@ -492,7 +499,26 @@ public with sharing class BigObjectArchiveJob implements Queueable {
 				);
 			}
 		}
+		if (emptyBin && !deletedIds.isEmpty()) {
+			emptyFromBin(deletedIds);
+		}
 		return new List<Integer>{ deleted, gone };
+	}
+
+	/**
+	 * The rule asked for it: empties the records this Settle deleted from the Recycle Bin, as the
+	 * person. A refusal leaves them there, to be restored with undelete, and is logged.
+	 */
+	private void emptyFromBin(List<Id> deletedIds) {
+		try {
+			for (Database.EmptyRecycleBinResult result : Database.emptyRecycleBin(deletedIds)) {
+				if (result.isSuccess()) {
+					emptied++;
+				}
+			}
+		} catch (Exception e) {
+			ErrorLogger.log(e, CONTEXT + '.emptyFromBin', jobId);
+		}
 	}
 
 	/**
@@ -573,6 +599,14 @@ public with sharing class BigObjectArchiveJob implements Queueable {
 					new List<Object>{ totalDeleted.format(), rejected.format() }
 				)
 			);
+			if (emptyBin) {
+				lines.add(
+					String.format(
+						BarnHelp.text('Core', 'Core_Archive_LogEmptied'),
+						new List<Object>{ emptied.format(), Math.max(0, totalDeleted - emptied).format() }
+					)
+				);
+			}
 			if (stopReason != null) {
 				lines.add(stopReason);
 			}

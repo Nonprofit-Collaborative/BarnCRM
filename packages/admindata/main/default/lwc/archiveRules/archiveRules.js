@@ -14,8 +14,8 @@ const WEEKDAYS = [1, 2, 3, 4, 5, 6, 7];
  * The Archive Rules panel on Data Manager (admin guide
  * archive-rules.md): saved Find queries that move their records to Files, the big object or an
  * off-platform store, now or on a schedule. Each rule shows where it sends records and when it
- * runs; Preview and Run is the bulk delete preview with the typed count; turning a schedule on
- * asks for the same count once. The big object's use against the one million rows included is
+ * runs; Preview and Run is the bulk delete preview with the typed count; turning a schedule on,
+ * or emptying the Recycle Bin after each run, asks for the same count once. The big object's use against the one million rows included is
  * shown, with a warning near the cap. Runs still going are read again until they end.
  */
 export default class ArchiveRules extends LightningElement {
@@ -28,6 +28,7 @@ export default class ArchiveRules extends LightningElement {
   chosen;
   editing;
   scheduledBefore = false;
+  emptyBinBefore = false;
   preview;
   typedCount;
   scheduleCount;
@@ -52,6 +53,8 @@ export default class ArchiveRules extends LightningElement {
       weekday: helpText('Core', 'Core_ArchiveRules_Weekday'),
       monthDay: helpText('Core', 'Core_ArchiveRules_MonthDay'),
       active: helpText('Core', 'Core_ArchiveRules_Active'),
+      emptyBin: helpText('Core', 'Core_ArchiveRules_EmptyBin'),
+      emptyBinWarning: helpText('Core', 'Core_ArchiveRules_EmptyBinWarning'),
       typedCount: helpText('Core', 'Core_ArchiveRules_TypedCount'),
       save: helpText('Core', 'Core_ArchiveRules_Save'),
       cancel: helpText('Core', 'Core_ArchiveRules_Cancel'),
@@ -141,10 +144,16 @@ export default class ArchiveRules extends LightningElement {
   }
 
   get rules() {
-    return ((this.page && this.page.rules) || []).map((rule) => ({
-      ...rule,
-      scheduleText: this.scheduleText(rule.rule)
-    }));
+    return ((this.page && this.page.rules) || []).map((rule) => {
+      const schedule = this.scheduleText(rule.rule);
+      return {
+        ...rule,
+        scheduleText:
+          rule.rule && rule.rule.emptyRecycleBin
+            ? `${schedule}, ${helpText('Core', 'Core_ArchiveRules_EmptiesBin')}`
+            : schedule
+      };
+    });
   }
 
   get hasRules() {
@@ -202,18 +211,36 @@ export default class ArchiveRules extends LightningElement {
     return this.editing && this.editing.rule.frequency === 'monthly';
   }
 
-  get needsScheduleCount() {
+  get turningScheduleOn() {
     const rule = this.editing && this.editing.rule;
     return Boolean(rule && rule.active && rule.frequency !== 'off' && !this.scheduledBefore);
   }
 
-  get scheduleConfirmText() {
-    return this.scheduleCount === undefined
-      ? ''
-      : format(helpText('Core', 'Core_ArchiveRules_ScheduleConfirm'), this.scheduleCount);
+  get turningEmptyBinOn() {
+    const rule = this.editing && this.editing.rule;
+    return Boolean(rule && rule.emptyRecycleBin && !this.emptyBinBefore);
   }
 
-  /** The count a schedule is turned on with, read once per editor while it is needed. */
+  /** Turning a schedule on, or emptying the Recycle Bin, is saved with the count typed once. */
+  get needsScheduleCount() {
+    return this.turningScheduleOn || this.turningEmptyBinOn;
+  }
+
+  get scheduleConfirmText() {
+    if (this.scheduleCount === undefined) {
+      return '';
+    }
+    const message = this.turningScheduleOn
+      ? helpText('Core', 'Core_ArchiveRules_ScheduleConfirm')
+      : helpText('Core', 'Core_ArchiveRules_EmptyBinConfirm');
+    return format(message, this.scheduleCount);
+  }
+
+  get showEmptyBinWarning() {
+    return Boolean(this.editing && this.editing.rule.emptyRecycleBin);
+  }
+
+  /** The count the rule is saved with, read once per editor while it is needed. */
   async loadScheduleCount() {
     if (!this.needsScheduleCount || this.scheduleCount !== undefined) {
       return;
@@ -313,6 +340,7 @@ export default class ArchiveRules extends LightningElement {
     this.scheduledBefore = Boolean(
       rule.active && rule.frequency && rule.frequency !== 'off' && query.rule
     );
+    this.emptyBinBefore = Boolean(query.rule && rule.emptyRecycleBin);
     this.editing = {
       id: query.id,
       name: query.name,
@@ -324,7 +352,7 @@ export default class ArchiveRules extends LightningElement {
   handleRuleChange(event) {
     const field = event.target.dataset.field;
     let value = event.detail.value;
-    if (field === 'active') {
+    if (field === 'active' || field === 'emptyRecycleBin') {
       value = event.detail.checked;
     } else if (field === 'weekday' || field === 'monthDay') {
       value = value ? Number.parseInt(value, 10) : null;
@@ -392,6 +420,7 @@ export default class ArchiveRules extends LightningElement {
           helpText('Core', 'Core_ArchiveRules_PreviewWhere'),
           rule.destinationLabel
         ),
+        emptiesBin: Boolean(rule.rule && rule.rule.emptyRecycleBin),
         sample,
         hasSample: sample.length > 0,
         cascades,

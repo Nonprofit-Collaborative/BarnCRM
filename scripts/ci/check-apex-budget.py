@@ -122,8 +122,9 @@ CAPS = {
     # lookups, the handler, the job, the setup page controller and Org Checkup); the Migration
     # Assistant (kits, runs, the staging job) and the NPSP and Nonprofit Cloud household
     # adoption and undo, with the Nonprofit Cloud household source beside them (so the
-    # conversion needs no BarnCRM Nonprofit); each area's post-install.
-    "admindata": 378_000,
+    # conversion needs no BarnCRM Nonprofit); each area's post-install; Org Optimizer's storage
+    # and unused setup findings in Org Checkup.
+    "admindata": 383_000,
 }
 # Full suite means Core and every module in one development org. The target is
 # informational; the ceiling fails the check.

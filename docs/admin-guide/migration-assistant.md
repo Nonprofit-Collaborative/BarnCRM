@@ -51,9 +51,8 @@ org. These kits ship:
   BarnCRM household on the same account, with its members, and can be undone there. See
   [Nonprofit Cloud Households](nonprofit-cloud-households.md).
 
-An app can have several kits, one for each BarnCRM module that receives its records. Its
-listing then shows one **Start Migration** button per kit, each with the kit's name. Run them
-in the order they are listed.
+An app can have several kits, one for each BarnCRM module that receives its records. The
+tab then lists each kit with its own **Start**. Run them in the order they are listed.
 
 Until a kit
 covers what you need, the import templates in [Migrating From NPSP](migrating-from-npsp.md) and
@@ -74,13 +73,12 @@ Admin** role has both).
    that apply to your org.
 3. Click **Start** on the kit you want.
 
-You can also start from **BarnCRM Settings**, **Integrations**: a detected app with a kit shows
-**Start Migration**, which opens the same kit on the Migration Assistant tab.
+**BarnCRM Settings**, **Integrations**, **Open Migration Assistant** opens the same tab. When
+[Org Checkup](health-check.md) finds an installed app that overlaps a BarnCRM module, its
+**Open Migration Assistant** button opens it too.
 
-If a kit you expect is not listed, either the app is not detected in your org (on Integrations
-the listing says **Not installed**, or is not shown at all), the module that ships the kit is
-not installed, or you do not have Manage BarnCRM Settings. Without the BarnCRM Admin and Data
-Management package, Integrations shows no **Start Migration** button at all.
+If a kit you expect is not listed, either the app is not detected in your org, the module that
+ships the kit is not installed, or you do not have Manage BarnCRM Settings.
 
 ## Running a Kit
 
@@ -158,7 +156,7 @@ earlier run can still be undone.
 When every migration is done, work through each kit's retire checklist. The records the kits
 moved are ordinary BarnCRM records. Keep the package installed while you might still undo a
 step or an adoption: uninstalling **BarnCRM Admin and Data Management** takes the Migration
-Assistant tab, the kits' runs, Start Migration on Integrations and every undo with it, along
+Assistant tab, the kits' runs and every undo with it, along
 with the package's other tools (Org Optimizer, Advanced Reporting and Address Verification).
 
 ## The Rollup Kits

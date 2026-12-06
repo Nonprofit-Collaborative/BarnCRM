@@ -480,8 +480,8 @@ Before you start: an org from [Before you test](before-you-test.md), with Core, 
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **BarnCRM Settings**, **Integrations**. | Volunteers for Salesforce shows **Installed in this org** and a **Start Migration** button. |
-| 2 | Select **Start Migration**, then preview and load **Volunteer Jobs**. | One job named as J, Location "street, city", Active. **Check this step** matches. |
+| 1 | Run Org Checkup, then open the **Migration Assistant** tab. | The **Another App Does the Work of a BarnCRM Module** finding names Volunteers for Salesforce. The tab lists **V4S Jobs, Shifts and Hours** with **Start**. |
+| 2 | Select **Start**, then preview and load **Volunteer Jobs**. | One job named as J, Location "street, city", Active. **Check this step** matches. |
 | 3 | Load **Volunteer Shifts**. | Two shifts on the new job: the past one ends three hours after its start and is Completed; the future one ends one hour after its start and is Open. |
 | 4 | Load **Sign-Ups**. | Two sign-ups on the new future shift: Confirmed and No show, for the same contacts. No Attended sign-up and no hours are made. |
 | 5 | Load **Completed Hours**. | One hours entry of 2.5 for the contact on the new job and past shift, Submitted, listed in **Approve Hours**. |

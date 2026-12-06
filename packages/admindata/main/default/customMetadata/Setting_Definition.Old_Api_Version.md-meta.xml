@@ -32,7 +32,7 @@
   </values>
   <values>
     <field>Description__c</field>
-    <value xsi:type="xsd:string">The API version below which Org Optimizer's Technical Debt checks list an Apex class, Apex trigger or flow as old. The default is 50, and anything from 21 to 80 is accepted; a value outside that range is read as the nearest end.</value>
+    <value xsi:type="xsd:string">The API version below which Org Checkup's technical debt findings list an Apex class, Apex trigger or flow as old. The default is 50, and anything from 21 to 80 is accepted; a value outside that range is read as the nearest end.</value>
   </values>
   <values>
     <field>Help_Path__c</field>

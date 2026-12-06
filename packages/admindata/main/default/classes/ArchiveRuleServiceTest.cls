@@ -128,6 +128,60 @@ private class ArchiveRuleServiceTest {
 		}
 	}
 
+	/**
+	 * Emptying the Recycle Bin after each run is turned on with the typed count, kept on the rule,
+	 * and done by the big object run, whose log says so. (A test cannot see the bin emptied.)
+	 */
+	@IsTest
+	static void aRuleThatEmptiesTheRecycleBinNeedsTheCountAndSaysSo() {
+		System.runAs(TestUsers.admin()) {
+			makePeople(2);
+			skipBackups();
+		}
+		ArchiveStoreMemory.install();
+		BigObjectArchiveJob.queuedForTest = new List<Object>();
+		System.runAs(archivist()) {
+			Saved_Query__c query = new Saved_Query__c(
+				Name = 'Volunteers',
+				Object_Name__c = 'Contact',
+				Query_JSON__c = VOLUNTEERS
+			);
+			insert as user query;
+			ArchiveRules.Rule emptying = new ArchiveRules.Rule();
+			emptying.destination = ArchiveRules.BIG_OBJECT;
+			emptying.emptyRecycleBin = true;
+			try {
+				ArchiveController.saveRule(query.Id, JSON.serialize(emptying), null);
+				System.Assert.fail('Emptying the Recycle Bin needs the current count');
+			} catch (AuraHandledException expected) {
+				System.Assert.areEqual(
+					BarnHelp.text('Core', 'Core_ArchiveRules_ErrorEmptyBinConfirm', new List<Object>{ '2' }),
+					expected.getMessage()
+				);
+			}
+			ArchiveRuleService.Panel panel = ArchiveController.saveRule(query.Id, JSON.serialize(emptying), 2);
+			System.Assert.isTrue(panel.rules[0].rule.emptyRecycleBin, 'Kept on the rule');
+			// Saved again unchanged, nothing new is turned on, so no count is asked.
+			ArchiveController.saveRule(query.Id, JSON.serialize(emptying), null);
+
+			Test.startTest();
+			ArchiveController.runRule(query.Id, 2);
+			drain();
+			panel = ArchiveController.getRules();
+			Test.stopTest();
+
+			System.Assert.areEqual(2, panel.runs[0].moved, 'Two moved');
+			System.Assert.isTrue(
+				panel.runs[0]
+					.log
+					.contains(
+						String.format(BarnHelp.text('Core', 'Core_Archive_LogEmptied'), new List<Object>{ '2', '0' })
+					),
+				'The log says the deleted records were emptied from the Recycle Bin: ' + panel.runs[0].log
+			);
+		}
+	}
+
 	@IsTest
 	static void aRuleStillRunningIsNotStartedAgain() {
 		System.runAs(TestUsers.admin()) {

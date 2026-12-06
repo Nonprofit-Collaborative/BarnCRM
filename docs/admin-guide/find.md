@@ -258,7 +258,7 @@ and press **Save** at the foot of the table. Record Finder saves up to 200 chang
 
 - Only the query object's own fields that Bulk Editor may change can be edited: not fields
   of a related record, not formula or system fields, and not the fields BarnCRM keeps itself
-  ([Bulk Editor runs and undo](bulk-update.md), section 4).
+  ([Bulk Editor](bulk-update.md), section 4).
 - Each save runs with your access, and your organization's validation rules and automation
   run, as on any save. A record that is refused is marked in the table with the reason; the
   rest still save.
@@ -277,7 +277,7 @@ of record and conditions (including its conditions on related records, which sta
 but are not shown there), so you only choose what to change, then preview and run. Nothing runs
 until you do. The columns, sort order and **Rows to show** do not carry over: a change always
 covers every record the conditions match. See
-[Bulk Editor runs and undo](bulk-update.md). To delete every record a query returns, choose **Bulk Delete**
+[Bulk Editor](bulk-update.md). To delete every record a query returns, choose **Bulk Delete**
 in the same menu, shown only to people who hold the Bulk Delete Records permission. See
 [Bulk delete](bulk-delete.md).
 

@@ -1,6 +1,6 @@
 # Bulk Editor and Bulk Delete
 
-Scripts for changing and deleting the records a Record Finder query returns, editing in Record Finder's table, deleting by file, undo, and the permissions behind them. Setup detail: [Bulk Editor runs and undo](../admin-guide/bulk-update.md) and [Bulk delete](../admin-guide/bulk-delete.md).
+Scripts for changing and deleting the records a Record Finder query returns, editing in Record Finder's table, deleting by file, undo, and the permissions behind them. Setup detail: [Bulk Editor](../admin-guide/bulk-update.md) and [Bulk delete](../admin-guide/bulk-delete.md).
 
 Before you start: an org from [Before you test](before-you-test.md), with Core deployed and sample data loaded unless a script says otherwise. In a [Core-only real-org sandbox](before-you-test.md#core-only-real-org-sandbox) there is no sample data: create the Zztest fixture first and read Garcia as Zztest, so every query names only fixture contacts. Check the preview count before you confirm any bulk step: 3 for Zztest, 3 for Bulkdeltest. If it is higher, cancel. The **Data Manager** feature must be on (BarnCRM Settings, **General**). These scripts assume people are stored as contacts.
 
@@ -180,7 +180,7 @@ Test contacts for the delete scripts: create three contacts with first names `De
 
 ## T-BULK-11: Bulk Editor from Start to Undo
 
-**Purpose:** confirm the five Bulk Editor steps: live count, typed value inputs, preview with highlighted changes, confirmation, run and undo. Setup detail: [Bulk Editor](../admin-guide/super-transform.md).
+**Purpose:** confirm the five Bulk Editor steps: live count, typed value inputs, preview with highlighted changes, confirmation, run and undo. Setup detail: [Bulk Editor](../admin-guide/bulk-update.md).
 **Prerequisites:** admin; the Garcia contacts have an empty **Title**.
 **Smoke:** yes
 
@@ -229,7 +229,7 @@ Test contacts for the delete scripts: create three contacts with first names `De
 
 ## T-BULK-14: Bulk Editor Saved Step Lists
 
-**Purpose:** confirm a Bulk Editor can be saved by name, loaded, renamed and deleted, org-wide. Setup detail: [Bulk Editor](../admin-guide/super-transform.md), section 5.
+**Purpose:** confirm a Bulk Editor can be saved by name, loaded, renamed and deleted, org-wide. Setup detail: [Bulk Editor](../admin-guide/bulk-update.md), section 7.
 **Prerequisites:** admin; a second user holding **BarnCRM Record Finder and Export** and **BarnCRM Bulk Editor** (see [Test users](before-you-test.md#test-users)); no saved list named `Sttest list` yet.
 
 | Step | Action | Expected result |
@@ -251,7 +251,7 @@ Test contacts for the delete scripts: create three contacts with first names `De
 ## T-BULK-15: Format Phone Number and the Format Digits Step
 
 **Purpose:** confirm the one-click phone format and the Format digits step on phone values with a country code and an extension.
-**Prerequisites:** admin; five contacts with last name `Phtest` and **Phone** values `5551234567`, `1-555-123-4567`, `+1 (555) 123-4567 ext. 12`, `555-1234` and `call the office`. Setup detail: [Bulk Editor](../admin-guide/super-transform.md), section 6.
+**Prerequisites:** admin; five contacts with last name `Phtest` and **Phone** values `5551234567`, `1-555-123-4567`, `+1 (555) 123-4567 ext. 12`, `555-1234` and `call the office`. Setup detail: [Bulk Editor](../admin-guide/bulk-update.md), section 8.
 
 | Step | Action | Expected result |
 |---|---|---|
@@ -265,22 +265,24 @@ Test contacts for the delete scripts: create three contacts with first names `De
 
 ## T-BULK-16: Archive by Query
 
-**Purpose:** confirm an archive saves every matching record to Files before deleting, deletes only what is in the file (the Ids journaled as the file was written, never the query run again), and empties the Recycle Bin only after the second typed count. A record that starts to match after the file is saved (a "more than N days ago" condition crossing midnight) cannot be timed by hand; the Apex test `ArchiveByQueryTest.deletesOnlyTheRecordsTheFileHolds` covers it.
+**Purpose:** confirm an archive saves every matching record, and the related records deleted with them, to Files before deleting, deletes only what is in the file (the Ids journaled as the file was written, never the query run again), and empties the Recycle Bin only after the second typed count. A record that starts to match after the file is saved (a "more than N days ago" condition crossing midnight) cannot be timed by hand; the Apex test `ArchiveByQueryTest.deletesOnlyTheRecordsTheFileHolds` covers it.
 **Prerequisites:** admin with **BarnCRM Bulk Delete**; four contacts with Last Name `Arctest` (First Name Arc1 to Arc4). Not in a sandbox copy of a real org.
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **Org Optimizer**, **Storage and Limits**, and select **Archive Records**. | Record Finder opens with a note that the Change Records menu offers Archive Records. As a user without BarnCRM Bulk Delete the button is not shown. |
+| 1 | Run **Org Checkup** and select **Archive Records** on the **Storage and Limits** finding. | Record Finder opens with a note that the Change Records menu offers Archive Records. As a user without BarnCRM Bulk Delete the button is not shown. |
 | 2 | Query **Contact** where **Last Name** **equals** `Arctest` and **First Name** **not equal to** `Arc4`, **Run**, open **Change Records** and choose **Archive Records**. | A panel **Archive Records** with **Preview**, **Confirm**, **Run**, and no **Download a Backup First** button. |
 | 3 | **Preview**, type `3`, and select **Archive and Delete 3 Records**. | The progress shows the file being saved, then the delete; finally "3 matched: 3 deleted, 0 refused." Two notifications: the file is saved, and the delete finished. |
-| 4 | Open **Files**. | A file `Contact-<today>-<tag>-part-1` owned by you: a heading row of field API names (`Id`, `FirstName`, `LastName` and the rest you can read) and three rows. |
+| 4 | Open **Files**. | A file `Contact-<today>-<tag>-part-1` owned by you: a heading row of field API names (`Id`, `FirstName`, `LastName` and the rest you can read) and three rows. Any kind of related record Salesforce deleted with them has a file of its own, named by its object and link field. |
 | 5 | In the Developer Console, query `SELECT Phase__c, Entry_Count__c FROM Import_Journal__c WHERE Import_Batch__c = '<the job's Id>'`. | An **Archived** page with 3 entries (the Ids in the file) and a **Commit** page with 3 entries (the records deleted). |
 | 6 | Open **Data Manager**, **Job History**, and **Undo** the job. | The three contacts come back. |
 | 7 | Run the query again, choose **Archive Records**, **Preview**, type `3`, tick **Also empty them from the Recycle Bin**. | A warning that this cannot be undone, and a second box **Type the number again to empty the Recycle Bin**; the start button stays disabled until it holds `3`. |
 | 8 | Type `3` in the second box and start. When it finishes, open **Job History**. | The job shows 3 deleted and no **Undo**. Its run log says the records were emptied from the Recycle Bin. The Recycle Bin does not list them. |
 | 9 | On the **Super Importer** tab, **Load one object**, **Contact**, insert, with the step 8 file. | Every column with a field you can create maps by its heading; the three contacts come back as new records. |
+| 10 | Make a **Board or Committee** named `Arctest Board` with two **Board Members** (any contacts). In Record Finder, query **Board or Committee** where **Name** **equals** `Arctest Board`, choose **Archive Records**, **Preview**, type `1` and start. | The preview lists the board members among what Salesforce deletes with it. The job deletes 1 record. |
+| 11 | Open **Files**. | Two files: `Board__c-<today>-<tag>-part-1` with one row, and `Board_Member__c.Board__c-<today>-<tag>-part-1` with the two board members, each with a heading row. |
 
-**Cleanup:** delete the Arctest contacts, their households and the archive files.
+**Cleanup:** delete the Arctest contacts, their households, the board members' contacts if made for this script, and the archive files.
 
 ## T-BULK-17: Backup Sets
 
@@ -303,7 +305,7 @@ Test contacts for the delete scripts: create three contacts with first names `De
 ## T-BULK-18: Apply a Map and Copy With Steps
 
 **Purpose:** confirm **Apply a Map** fills the changes from a saved map from a kind of record to itself, and that **Copy From Another Field** takes steps.
-**Prerequisites:** admin; two contacts with last name `Maptest` and an empty **Description**. In **Data Manager**, **Saved Maps**, a map `Contact tidy` **From** a record of kind **Contact** **To** a record of kind **Contact**: **Description** gets **Last Name** with **All capitals**, **Title** **Always Use** `Volunteer`, **Department** **When Blank, Use** `None`. Setup detail: [Bulk Editor](../admin-guide/super-transform.md), section 1, and [The Field Mapper and Saved Maps](../admin-guide/mapper.md), section 6.
+**Prerequisites:** admin; two contacts with last name `Maptest` and an empty **Description**. In **Data Manager**, **Saved Maps**, a map `Contact tidy` **From** a record of kind **Contact** **To** a record of kind **Contact**: **Description** gets **Last Name** with **All capitals**, **Title** **Always Use** `Volunteer`, **Department** **When Blank, Use** `None`. Setup detail: [Bulk Editor](../admin-guide/bulk-update.md), section 1, and [The Field Mapper and Saved Maps](../admin-guide/mapper.md), section 6.
 
 | Step | Action | Expected result |
 |---|---|---|
@@ -353,7 +355,7 @@ Test contacts for the delete scripts: create three contacts with first names `De
 **Cleanup:** turn **Remove Files copy after sending** off; set `Baktest people` back to **Not scheduled** and **Files**; delete the endpoint's test files and the runs' files; then T-BULK-17's cleanup.
 ## T-BULK-21: Archive Rules to the Big Object
 
-**Purpose:** confirm an archive rule copies records into the Archived Record big object before deleting them, keeps records changed during the run, counts archived rows, runs on its schedule, and skips a scheduled rule whose owner lost access. A record given a related record between its copy and its delete is kept live; the Apex tests cover that timing.
+**Purpose:** confirm an archive rule copies records into the Archived Record big object before deleting them, keeps records changed during the run, counts archived rows, runs on its schedule, empties the Recycle Bin only when chosen, and skips a scheduled rule whose owner lost access. A record given a related record between its copy and its delete is kept live; the Apex tests cover that timing.
 **Prerequisites:** run in a Platform-only org. Admin with the **BarnCRM Admin** permission set; four contacts with Last Name `Arcbig` (First Name Big1 to Big4); a saved Record Finder query `Arcbig people` (Contact, Last Name equals `Arcbig`). A second user with only **BarnCRM Record Finder and Export**. Setup detail: [Archive Rules](../admin-guide/archive-rules.md).
 
 | Step | Action | Expected result |
@@ -371,8 +373,10 @@ Test contacts for the delete scripts: create three contacts with first names `De
 | 11 | In **BarnCRM Settings**, **General**, **Nightly Jobs**, find **Archive Rules**, then let the nightly run happen. | The step is listed and on. After the run, **Recent Runs** lists a run that moved Big4. |
 | 12 | Change the owner of the saved query `Arcbig people` to the second user, then let the nightly run happen again. | **Recent Runs** (of the person who scheduled the nightly jobs) lists a **Failed** run of `Arcbig people` whose log says the scheduled run was skipped because its owner no longer holds the permissions, naming them. The Error Log has a Warning naming the rule. Nothing was archived. |
 | 13 | Change the owner back to the admin. | The next nightly run starts the rule again. |
-| 14 | Untick **Active**, type the count if asked, and **Save**. | The rule shows "(paused)" and the next nightly run starts nothing for it. |
-| 15 | **Remove** the rule. | It moves back to **Add a Rule**; the saved query and the archived rows remain. |
+| 14 | Create a contact `Big5 Arcbig`. **Edit** the rule and tick **Also Empty the Recycle Bin**, then press **Save**. | A warning says Undo cannot bring the records back. A box asks for the current count, 1; with `1` the rule is saved and its schedule line ends "Recycle Bin emptied". |
+| 15 | Press **Preview and Run**, type `1` and press **Run Now**. | The preview warns the Recycle Bin is emptied. The run moves Big5; its run log says 1 emptied from the Recycle Bin, and the Recycle Bin does not list Big5. |
+| 16 | Untick **Active**, type the count if asked, and **Save**. | The rule shows "(paused)" and the next nightly run starts nothing for it. |
+| 17 | **Remove** the rule. | It moves back to **Add a Rule**; the saved query and the archived rows remain. |
 
 **Cleanup:** none before T-BULK-22, which views, restores and erases these archived rows. Afterwards delete the Arcbig households and the saved query.
 
@@ -384,7 +388,7 @@ Test contacts for the delete scripts: create three contacts with first names `De
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | Open **Data Manager** as the second user. | No **Archived Records** tile. |
-| 2 | As the admin, open **Org Optimizer**, **Storage and Limits**, and press **View Archived Records**. | The **Archive and Backup** tab opens on **Archived Records**, which says each archived record holds every field the archiving person could read. |
+| 2 | As the admin, run **Org Checkup** and press **View Archived Records** on the **What BarnCRM Stores** finding. | The **Archive and Backup** tab opens on **Archived Records**, which says each archived record holds every field the archiving person could read. |
 | 3 | Choose **Contact** and press **Show**. | Big1 to Big4 are listed newest first, with Original Id, Archived, Rule `Arcbig people` and Archived By. Setting **Archived From** and **Archived To** to yesterday and pressing **Show** lists nothing. |
 | 4 | Press **View** on Big1. | Its fields (First Name Big1, Last Name Arcbig, Reports To Id and the others) are listed. |
 | 5 | As the third user, open the panel and show Contact. | Rows show, but no tick boxes and no **Restore**. |

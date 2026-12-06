@@ -128,9 +128,9 @@ ALLOWED = {
     "Organization": "org level facts read by Org Checkup; the fiscal year start and name the settings console shows.",
     "FiscalYearSettings": "whether the org defined a custom fiscal year, read by Org Checkup. Platform setup object; queried dynamically, so it cannot break the compile.",
     "Profile": "user setup in tests, and Org Checkup reporting.",
-    "Report": "reports not run for a year, read by Org Optimizer's Unused setup section. Platform feature, every edition; queried dynamically, so it cannot break the compile.",
+    "Report": "reports not run for a year, read by Org Optimizer's unused setup findings. Platform feature, every edition; queried dynamically, so it cannot break the compile.",
     "PermissionSetGroupComponent": "which permission sets are inside a group, so Unused setup does not call them unassigned. Platform feature, every edition; queried dynamically.",
-    "FlowDefinitionView":"inactive flows, read by Org Optimizer's Unused setup section. Platform feature, every edition; queried dynamically.",
+    "FlowDefinitionView":"inactive flows, read by Org Optimizer's unused setup findings. Platform feature, every edition; queried dynamically.",
     # Tooling API objects, written through the org connection.
     # Named only in callout strings, so they cannot break the compile.
     "PlatformEventSubscriberConfig": "the running user of the Integration Builder Integration User lane's event trigger, written when an admin chooses the integration user. Tooling API text only, never compiled; every edition with platform events and API access.",

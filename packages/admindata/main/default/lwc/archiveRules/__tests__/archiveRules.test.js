@@ -133,6 +133,49 @@ describe('c-archive-rules', () => {
     expect(one(element, 'editor')).toBeNull();
   });
 
+  it('turns on emptying the Recycle Bin with a warning and the typed count', async () => {
+    previewRule.mockResolvedValue({ count: 9, sample: [], cascades: [] });
+    saveRule.mockResolvedValue(PAGE);
+    const element = await render();
+    element.shadowRoot.querySelector('[data-action="edit"]').click();
+    await flush();
+    expect(one(element, 'empty-bin-warning')).toBeNull();
+    expect(one(element, 'schedule-count')).toBeNull();
+
+    one(element, 'empty-bin').dispatchEvent(
+      new CustomEvent('change', { detail: { checked: true } })
+    );
+    await flush();
+    expect(one(element, 'empty-bin-warning').message).toBe('c.Core_ArchiveRules_EmptyBinWarning');
+    expect(one(element, 'schedule-confirm').textContent).toContain(
+      'c.Core_ArchiveRules_EmptyBinConfirm'
+    );
+    one(element, 'schedule-count').dispatchEvent(
+      new CustomEvent('change', { detail: { value: '9' } })
+    );
+    await flush();
+    one(element, 'save').click();
+    await flush();
+    expect(saveRule).toHaveBeenCalledWith({
+      queryId: 'q1',
+      ruleJson: JSON.stringify({ ...PAGE.rules[0].rule, emptyRecycleBin: true }),
+      confirmedCount: 9
+    });
+    await expectAccessible(element);
+  });
+
+  it('names a rule that empties the Recycle Bin and warns in its preview', async () => {
+    previewRule.mockResolvedValue({ count: 3, objectLabel: 'Contacts', sample: [], cascades: [] });
+    const element = await render({
+      ...PAGE,
+      rules: [{ ...PAGE.rules[0], rule: { ...PAGE.rules[0].rule, emptyRecycleBin: true } }]
+    });
+    expect(one(element, 'rules').textContent).toContain('c.Core_ArchiveRules_EmptiesBin');
+    element.shadowRoot.querySelector('[data-action="preview"]').click();
+    await flush();
+    expect(one(element, 'preview-empty-bin')).not.toBeNull();
+  });
+
   it('previews and runs a rule with the typed count', async () => {
     previewRule.mockResolvedValue({
       count: 12,

@@ -1,24 +1,23 @@
 /**
- * Org Optimizer's Unused setup section (admin
- * guide org-optimizer.md): setup that nobody seems to use any more, so an administrator can
- * decide whether to tidy it up. Users who have not logged in for 90 days, permission sets with
- * nobody assigned, reports not run for a year, email templates never used, flows left
- * inactive, and scheduled jobs owned by inactive users.
+ * Org Optimizer's unused setup checks, shown as Org Checkup findings
+ * (`OrgOptimizerHealthCheckExtension`, admin guide health-check.md): setup that nobody seems to
+ * use any more, so an administrator can decide whether to tidy it up. Users who have not logged
+ * in for 90 days, permission sets with nobody assigned, reports not run for a year, email
+ * templates never used, and scheduled jobs owned by inactive users.
  *
- * Read only: it changes nothing and links each finding to its Setup page. Requires Manage
- * BarnCRM Settings (owner decision 2026-10-13: these checks are admin only). Every query is
- * dynamic and runs in user mode, so an org that hides one of these objects from the person, or
- * lacks one, reports that check as "could not check" instead of failing the section.
+ * Read only: it changes nothing and links each finding to its Setup page. Asked only for a
+ * viewer who may manage settings (the extension checks). Every query is dynamic and runs in user
+ * mode, so an org that hides one of these objects from the person, or lacks one, reports that
+ * check as "could not check" instead of failing the others.
  *
- * The same section carries the Technical Debt checks: Apex classes, Apex triggers and flows saved on an API version
- * older than the Old API Version setting, flows with no description, and flows with no active
- * version. Only what a user-mode SOQL query can read: ApexClass, ApexTrigger and
+ * The technical debt checks run here too: Apex classes, Apex triggers and flows saved on an API
+ * version older than the Old API Version setting, flows with no description, and flows with no
+ * active version. Only what a user-mode SOQL query can read: ApexClass, ApexTrigger and
  * FlowDefinitionView. Validation rules, workflow rules, process builders, Lightning and
  * Visualforce components and anything else that needs the Tooling API are not covered.
  */
-public with sharing class OrgOptimizerSetupController {
-	private static final String PERMISSION = 'Manage_BarnCRM_Settings';
-	/** The most rows read per check; above it the page says "more than". */
+public with sharing class OrgOptimizerSetupChecks {
+	/** The most rows read per check; above it the finding says "more than". */
 	@TestVisible
 	private static final Integer COUNT_CAP = 1000;
 	/** How many names each check shows as examples. */
@@ -41,14 +40,12 @@ public with sharing class OrgOptimizerSetupController {
 	public static final Integer DEFAULT_API_VERSION = 50;
 	public static final Integer MIN_API_VERSION = 21;
 	public static final Integer MAX_API_VERSION = 80;
-	/** The check groups the page lists under separate headings. */
+	/** The two kinds of check: unused setup, and technical debt. */
 	public static final String KIND_UNUSED = 'unused';
 	public static final String KIND_DEBT = 'debt';
 	/** Templates and flows younger than this are left out: they may be new work. */
 	private static final Integer NEW_DAYS = 90;
 
-	@TestVisible
-	private static Boolean permissionOverride;
 	/**
 	 * The `NamespacePrefix` of what the organization made: always null in an org that installs
 	 * BarnCRM. A test in the namespace's own org sets it to that namespace, which Salesforce
@@ -62,36 +59,25 @@ public with sharing class OrgOptimizerSetupController {
 
 	/** One check's result. */
 	public class Finding {
-		@AuraEnabled
 		public String key;
-		/** Which heading the page lists it under: unused or debt. */
-		@AuraEnabled
+		/** Unused setup or technical debt. */
 		public String kind = KIND_UNUSED;
-		@AuraEnabled
 		public Integer count;
 		/** True when the count stopped at the cap. */
-		@AuraEnabled
 		public Boolean moreThan = false;
 		/** True when the query could not run; count is then null. */
-		@AuraEnabled
 		public Boolean failed = false;
-		@AuraEnabled
 		public List<String> examples = new List<String>();
-		@AuraEnabled
 		public String setupUrl;
 	}
 
+	/** Every check's result, with the thresholds the titles name. */
 	public class Result {
-		@AuraEnabled
 		public List<Finding> findings = new List<Finding>();
-		@AuraEnabled
 		public Integer countCap = COUNT_CAP;
-		@AuraEnabled
 		public Integer loginDays = loginDays();
-		@AuraEnabled
 		public Integer reportDays = reportDays();
 		/** API versions below this are listed as technical debt. */
-		@AuraEnabled
 		public Integer apiVersion = apiVersion();
 	}
 
@@ -103,7 +89,7 @@ public with sharing class OrgOptimizerSetupController {
 		String setupUrl;
 		String kind = KIND_UNUSED;
 
-		/** Lists the check under Technical Debt. */
+		/** Lists the check as technical debt. */
 		Check debt() {
 			this.kind = KIND_DEBT;
 			return this;
@@ -117,11 +103,11 @@ public with sharing class OrgOptimizerSetupController {
 		}
 	}
 
-	@AuraEnabled
-	public static Result getFindings() {
-		if (!hasPermission()) {
-			throw UserErrors.message(BarnHelp.text('Core', 'Core_OrgOptimizer_ErrorNoPermission'));
-		}
+	/**
+	 * Runs every check. A check reached when Org Checkup is near this transaction's limits is
+	 * reported as "could not check" rather than run.
+	 */
+	public static Result run() {
 		Datetime now = Datetime.now();
 		Result result = new Result();
 		Map<String, Object> binds = new Map<String, Object>{
@@ -133,7 +119,7 @@ public with sharing class OrgOptimizerSetupController {
 			'orgMade' => orgMadeNamespace
 		};
 		for (Check check : checks()) {
-			result.findings.add(run(check, binds));
+			result.findings.add(HealthCheckService.nearLimits() ? notRun(check) : run(check, binds));
 		}
 		result.findings.add(OrgOptimizerObjectChecks.nearFieldLimit());
 		result.findings.add(OrgOptimizerObjectChecks.unusedRecordTypes());
@@ -226,13 +212,11 @@ public with sharing class OrgOptimizerSetupController {
 	}
 
 	private static Finding run(Check check, Map<String, Object> binds) {
-		Finding finding = new Finding();
-		finding.key = check.key;
-		finding.setupUrl = check.setupUrl;
-		finding.kind = check.kind;
+		Finding finding = notRun(check);
 		try {
 			String soql = check.key == failCheck ? check.soql + ' BROKEN' : check.soql;
 			List<SObject> rows = Database.queryWithBinds(soql + ' LIMIT :readUpTo', binds, AccessLevel.USER_MODE);
+			finding.failed = false;
 			finding.moreThan = rows.size() > COUNT_CAP;
 			finding.count = Math.min(rows.size(), COUNT_CAP);
 			for (Integer index = 0; index < Math.min(rows.size(), EXAMPLES); index++) {
@@ -240,11 +224,19 @@ public with sharing class OrgOptimizerSetupController {
 			}
 		} catch (Exception caught) {
 			// One check that cannot run (no access, or an object this org lacks) must not hide
-			// the others; the page says "could not check" for it.
-			finding.failed = true;
-			finding.count = null;
-			finding.examples.clear();
+			// the others; it is listed as "could not check".
+			finding = notRun(check);
 		}
+		return finding;
+	}
+
+	/** A check that did not run, listed as "could not check". */
+	private static Finding notRun(Check check) {
+		Finding finding = new Finding();
+		finding.key = check.key;
+		finding.setupUrl = check.setupUrl;
+		finding.kind = check.kind;
+		finding.failed = true;
 		return finding;
 	}
 
@@ -274,12 +266,5 @@ public with sharing class OrgOptimizerSetupController {
 			return parent == null ? null : String.valueOf(parent.get(field.substringAfter('.')));
 		}
 		return String.valueOf(row.get(field));
-	}
-
-	private static Boolean hasPermission() {
-		if (permissionOverride != null) {
-			return permissionOverride;
-		}
-		return FeatureManagement.checkPermission(PERMISSION);
 	}
 }

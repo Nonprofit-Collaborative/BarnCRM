@@ -119,7 +119,7 @@ function shown(value) {
 }
 
 /**
- * Bulk Editor (admin guide super-transform.md): a bulk update built on one page, in
+ * Bulk Editor (admin guide bulk-update.md): a bulk update built on one page, in
  * five numbered cards (object, which records, what to change, preview, run), without a file or
  * a Find query.
  *
@@ -827,7 +827,7 @@ export default class SuperTransform extends LightningElement {
     this.preview = undefined;
   }
 
-  /* ---------- Apply a Map (admin guide super-transform.md section 5) ---------- */
+  /* ---------- Apply a Map (admin guide bulk-update.md section 1) ---------- */
 
   maps = [];
   mapId;

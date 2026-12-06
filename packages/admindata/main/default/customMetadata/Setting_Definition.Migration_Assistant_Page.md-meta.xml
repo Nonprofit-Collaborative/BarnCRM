@@ -10,6 +10,14 @@
         <field>Group__c</field>
         <value xsi:type="xsd:string">System</value>
     </values>
+    <values>
+        <field>Section_Icon__c</field>
+        <value xsi:type="xsd:string">utility:connected_apps</value>
+    </values>
+    <values>
+        <field>Section_Order__c</field>
+        <value xsi:type="xsd:double">40</value>
+    </values>
     <values><field>Data_Type__c</field><value xsi:type="xsd:string">Component</value></values>
     <values><field>Component__c</field><value xsi:nil="true" /></values>
     <values><field>Navigation_Target__c</field><value xsi:type="xsd:string">Migration_Assistant</value></values>

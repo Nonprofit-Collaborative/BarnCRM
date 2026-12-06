@@ -26,6 +26,7 @@ import DOWNLOAD from '@salesforce/label/c.Core_AccessExplorer_Download';
 import INCLUDE_AUTOMATION from '@salesforce/label/c.Core_DataDictionary_IncludeAutomation';
 import AUTOMATION_TITLE from '@salesforce/label/c.Core_DataDictionary_AutomationTitle';
 import DOWNLOAD_AUTOMATION from '@salesforce/label/c.Core_DataDictionary_DownloadAutomation';
+import AI_EXPORT from '@salesforce/label/c.Core_OrgOptimizer_AiExport';
 import { helpText, isHelpLoaded, loadHelp } from 'c/barnHelpText';
 const FILE_BASE = 'Data_Dictionary';
 const AUTOMATION_FILE_BASE = 'Automation_Inventory';
@@ -40,6 +41,8 @@ const WHERE_USED_COLUMN = {
  * data-dictionary.md): choose kinds of record, and the page describes them one at a time, then
  * (when asked) adds fill rates from Field Usage's own counting, one call at a time. The
  * rows can be downloaded as CSV. Describe only; the controllers check Manage BarnCRM Settings.
+ * The AI-Readiness Export button shows the export (c-ai-readiness-export) above the dictionary,
+ * and hides it again.
  */
 export default class DataDictionary extends LightningElement {
   helpReady = isHelpLoaded('Core');
@@ -80,8 +83,20 @@ export default class DataDictionary extends LightningElement {
     get automationEmpty() {
       return helpText('Core', 'Core_DataDictionary_AutomationEmpty');
     },
-    downloadAutomation: DOWNLOAD_AUTOMATION
+    downloadAutomation: DOWNLOAD_AUTOMATION,
+    aiExport: AI_EXPORT
   };
+
+  /** Whether the AI-Readiness Export is shown. */
+  showAiExport = false;
+
+  get aiExportExpanded() {
+    return String(this.showAiExport);
+  }
+
+  handleAiExportToggle() {
+    this.showAiExport = !this.showAiExport;
+  }
 
   automationColumns = AUTOMATION_COLUMNS;
   includeAutomation = false;

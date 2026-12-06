@@ -3,8 +3,9 @@
 ## Purpose
 
 The administrator's tools beyond Core, in one optional package for both editions: Org
-Optimizer (Data Quality, Field Usage, Picklist Usage,
-the Data Dictionary, the AI Readiness export, Storage, Unused Setup and Access Explorer),
+Optimizer (Data Quality, Field Usage with picklist use, the Data Dictionary with the AI
+Readiness export, Errors and Access Explorer, plus its storage and unused setup findings in
+Core's Org Checkup),
 Advanced Reporting, Address Verification and the Migration Assistant. Install it from Module
 Manager. Without it, Core runs as before and its pages that link here hide the link.
 
@@ -31,9 +32,10 @@ and is found as a `Migration_Kit__mdt` row, so any mix of modules works.
 - Apex: `OrgOptimizerObjectChecks`, the page controllers (`OrgOptimizerPageController`, which
   reads Core's Error Log tile and last Org Checkup run for the Overview badges,
   `DataHygieneController`, `FieldUtilizationController`, `DataDictionaryController`,
-  `OrgOptimizerSetupController`, `OrgOptimizerStorageController`, `AccessExplorerController`)
-  and their services (among them `PicklistUsageService` and `AutomationInventoryService`), and
-  `OrgOptimizerPostInstall`.
+  `AccessExplorerController`) and their services (among them `PicklistUsageService` and
+  `AutomationInventoryService`), `OrgOptimizerHealthCheckExtension` (a `HealthCheckExtension`
+  that adds the storage findings of `OrgOptimizerStorageChecks` and the unused setup findings of
+  `OrgOptimizerSetupChecks` to Org Checkup), and `OrgOptimizerPostInstall`.
 - LWC: `orgOptimizer` (the page) and the section components. Its Org Checkup tile and list
   item open Core's `Org_Checkup` tab.
 - Custom metadata: the Org Optimizer section's Setting Definitions (thresholds, retention, the
@@ -150,5 +152,7 @@ Home page's Needs Attention card (`hubNeedsAttention`); the Org Checkup badge
 (`healthCheckBadge`); and the Help catalog entries and labels that Core and other modules also
 use. For migration: `MigrationKitExtension` and `MigrationCheck` (the seam a module's kit
 implements), `Migration_Kit__mdt`, `NpspHouseholdSource` (NPSP detection and the Household
-Upkeep guard), `HouseholdWriter.saveAdoptionChanges`, and the Integrations page, which shows
-Start Migration only while this package is installed.
+Upkeep guard), `HouseholdWriter.saveAdoptionChanges`, and `IntegrationAppService` (which other
+products are installed: the kits this package offers, and Org Checkup's note about an installed
+app that overlaps a BarnCRM module, whose fix opens the Migration Assistant while this package is
+installed).

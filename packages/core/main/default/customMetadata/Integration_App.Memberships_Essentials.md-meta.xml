@@ -3,49 +3,11 @@
   <label>Memberships Essentials</label>
   <protected>true</protected>
   <values>
-    <field>Category__c</field>
-    <value xsi:type="xsd:string">Alternative</value>
-  </values>
-  <values>
-    <field>Status__c</field>
-    <value xsi:type="xsd:string">InProgress</value>
-  </values>
-  <values>
-    <field>Description__c</field>
-    <value xsi:type="xsd:string">Membership management from the Open Source Commons community (the Commons Project: Memberships). It does the same work as BarnCRM Memberships.</value>
-  </values>
-  <values>
-    <field>Maintainer__c</field>
-    <value xsi:type="xsd:string">Open Source Commons community</value>
-  </values>
-  <values>
-    <field>License_Cost__c</field>
-    <value xsi:type="xsd:string">Free, BSD-3-Clause license</value>
-  </values>
-  <values>
-    <field>Link_Url__c</field>
-    <value xsi:type="xsd:string">https://github.com/SFDO-Community-Sprints/Membership-Essentials-App</value>
-  </values>
-  <values>
     <field>Detection_Objects__c</field>
     <value xsi:type="xsd:string">Membership__c</value>
   </values>
   <values>
-    <field>Show_Only_When_Installed__c</field>
-    <value xsi:type="xsd:boolean">true</value>
-  </values>
-  <values>
     <field>Related_Module__c</field>
     <value xsi:type="xsd:string">BarnCRM Memberships</value>
-  </values>
-  <values>
-    <field>Compatibility__c</field>
-    <value
-      xsi:type="xsd:string"
-    >Use one or the other for the same members, not both. BarnCRM Memberships uses its own objects, so the two install side by side without a clash, and its Memberships Essentials migration kit copies levels and memberships across; not yet tested against a live Essentials org. Essentials needs Opportunities and Products, so it will not run on a Platform-only org, and it books dues as Opportunities, outside BarnCRM Fundraising totals.</value>
-  </values>
-  <values>
-    <field>Sort_Order__c</field>
-    <value xsi:type="xsd:double">10</value>
   </values>
 </CustomMetadata>

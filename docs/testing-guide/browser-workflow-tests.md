@@ -107,7 +107,7 @@ Only point it at a scratch or test org: the tests create, change and delete reco
 | `rollups.spec.js` | Define and recalculate | New Rollup: Account, Employees; Contacts by Account; Count; only the test household; Save and Calculate Now; the count shows; a third person, Recalculate, the new count shows. |
 | `connector.spec.js` | Create and delete a connection | New Connection, Bearer Token, a `.invalid` base URL and a placeholder key; Connection created; Delete; Connection deleted. |
 | `reporting.spec.js` | Open a dashboard | The first dashboard on the home opens with its widgets; Back returns to the list. Skipped when no dashboard applies. |
-| `migration.spec.js` | Migration Assistant | With kits: open the first and see its steps, then Back. With none (no NPSP, DLRS or Nonprofit Cloud): the empty state, and no Start Migration on Integrations. |
+| `migration.spec.js` | Migration Assistant | With kits: open the first and see its steps, then Back. With none (no NPSP, DLRS or Nonprofit Cloud): the empty state, with no kit to start. |
 | `org-optimizer.spec.js` | Org Checkup | Run Org Checkup (or Run Again); findings in groups; reopened, the page shows the last run's time. |
 | | Field Usage | Field Usage section, Contact: the fields are counted; Save; the counts saved as snapshots (deleted after). |
 | `address-verification.spec.js` | An address waits as Unverified | Address Verification Setup shows Smarty Not connected and Verify Waiting Addresses unavailable; an address saved on a household reads Unverified. |

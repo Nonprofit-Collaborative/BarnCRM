@@ -10,27 +10,28 @@ Date is more than 1825 days ago goes to the big object, every Sunday night".
 
 Each rule sends its records to one **destination**:
 
-- **Files (CSV):** the records are saved as a CSV file in your **Files**, then deleted, as
-  [Archive by Query](archive-by-query.md) does. The Recycle Bin is left as it is. The file holds
-  only the records the query finds: the related records Salesforce deletes with them are not in
-  it, so they are kept only in the Recycle Bin, for 15 days.
+- **Files (CSV):** the records are saved as a CSV file in your **Files**, with the related
+  records Salesforce deletes with them in a file of their own for each kind, then deleted. This
+  is [Archive by Query](archive-by-query.md), the same engine Record Finder's **Archive Records**
+  uses for one run.
 - **Big Object:** each record, with every field you can read and the related records Salesforce
   would delete with it, is copied into BarnCRM's **Archived Record** big object, then deleted.
   Big object rows do not use your data storage.
-- **Off Platform:** your own storage outside Salesforce. The records are saved to a file in your
-  Files as with **Files (CSV)**, the file is sent to your backup destination, and records are
-  deleted only once every part of the file was accepted. It needs BarnCRM Integration Builder with a
-  connection set as the **Backup Destination** ([BarnCRM Integration Builder, Backup Destination](connector.md#backup-destination)); until then it
-  shows as not set up and a rule cannot use it. As with **Files (CSV)**, the file holds only the
-  records the query finds, so their related records are kept only in the Recycle Bin, for 15
-  days.
+- **Off Platform:** your own storage outside Salesforce. The records and their related records
+  are saved to files in your Files as with **Files (CSV)**, the files are sent to your backup
+  destination, and records are deleted only once every part was accepted. It needs BarnCRM
+  Integration Builder with a connection set as the **Backup Destination**
+  ([BarnCRM Integration Builder, Backup Destination](connector.md#backup-destination)); until
+  then it shows as not set up and a rule cannot use it.
 
-Only **Big Object** keeps the related records with each record. Choose it when you may need them
-back. A few kinds of related record cannot be read by their record, so no destination keeps them,
-though Salesforce still deletes them: today that is Actionable List Members (a contact's place on
-an actionable list). Each run's log names any such kind.
+Every destination keeps the related records with the records. A few kinds of related record
+cannot be read by their record, so no destination keeps them, though Salesforce still deletes
+them: today that is Actionable List Members (a contact's place on an actionable list). Each
+run's log names any such kind.
 
-A record is only deleted after its copy is saved and read back. A record changed after the run
+Every archive, a rule's run or Record Finder's **Archive Records**, follows one safety rule:
+nothing is deleted until the records and the related records deleted with them are saved, and a
+record is only deleted after its copy is saved and read back. A record changed after the run
 started is left alone and named in the run's log. So is a Big Object record that gained a
 related record after it was copied: deleting it would delete that related record with no copy,
 so it stays live, its copy is removed, and the next run archives it with all its related records.
@@ -53,8 +54,19 @@ file per kind of related record). The archive starts only once that backup is sa
   and the Error Log says so. If the rule was changed, paused or removed while its backup was being
   saved, the run is skipped the same way.
 
-[Archive by Query](archive-by-query.md) is not backed up again: it already saves every record to a
-file in Files before deleting anything.
+[Archive by Query](archive-by-query.md) run once from Record Finder is not backed up again: it
+already saves every record, with its related records, to files in Files before deleting anything.
+
+### Emptying the Recycle Bin After Each Run
+
+By default a run leaves the records it deletes in the Recycle Bin, where they still count against
+your storage for 15 days and can be brought back with Undo. Tick **Also Empty the Recycle Bin** on
+a rule to have each run empty the records it deleted from the Recycle Bin straight away, which
+frees the storage at once. Undo cannot bring them back then: only the backup and the archive
+hold them. Ticking it shows a warning and, as turning a schedule on does, asks you to type the
+number of records the rule matches now before it saves. The rule's line then ends "Recycle Bin
+emptied", its preview repeats the warning, and each run's log says how many records it emptied
+from the Recycle Bin.
 
 **Skip backup before archive** (BarnCRM Settings, Org Optimizer; off by default) starts runs without the backup. It is riskier: if a run goes wrong, there is
 no backup to restore from. Turning it on asks you to confirm. BarnCRM records who turned it on and
@@ -129,8 +141,8 @@ Maria wants closed lost opportunities older than five years out of the way every
 
 ## 5. Managing Rules
 
-- **Edit** changes where records go, how often, and **Active**. Untick **Active** to pause a rule
-  and keep its schedule.
+- **Edit** changes where records go, how often, **Active** and **Also Empty the Recycle Bin**.
+  Untick **Active** to pause a rule and keep its schedule.
 - **Remove** takes the rule off the saved query. The query, files of past runs and archived
   records are kept.
 - A rule is a saved query: rename, share or delete it in Record Finder. Only its owner can edit or remove
@@ -153,8 +165,8 @@ Maria wants closed lost opportunities older than five years out of the way every
 ## 6. Archived Records: Looking Records Up
 
 Records a Big Object rule moved are listed on the **Archive and Backup** tab, **Archived
-Records**: select **Archived Records** in **Data Manager**, or press **View Archived Records** in
-Org Optimizer's **Storage and Limits**; both open it.
+Records**: select **Archived Records** in **Data Manager**, or press **View Archived Records** on
+the **What BarnCRM Stores** finding in Org Checkup; both open it.
 
 1. Choose a **Kind of Record**. Only kinds that have archived records are offered.
 2. Optionally set **Archived From** and **Archived To** to the dates the records were archived
@@ -226,7 +238,7 @@ stops unexpectedly, an Error in the Error Log says so, naming no record, and the
 
 | Where | Field | What it holds |
 |---|---|---|
-| Saved query | Query (the `archive` key) | Where records go, how often, the day, and Active. |
+| Saved query | Query (the `archive` key) | Where records go, how often, the day, Active, and whether each run empties the Recycle Bin. |
 | Data Job | Operation | Archive, for a big object run. |
 | Data Job | Bulk Update Definition | The rule's saved query, name, object, and when the run started; while it runs, the archived rows its next step writes or removes, until they are counted. |
 | Data Job | Row Count | The most records the run may move. |

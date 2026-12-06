@@ -15,7 +15,7 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | From the App Launcher, open the **BarnCRM Admin Console** app and click the **BarnCRM Settings** tab. | The page name **BarnCRM Settings** shows once, in the page header, with the line "Choose how BarnCRM works for your whole organization." under it. A **Search settings** box and the section list are on the left; the first section shows on the right. No read-only notice is shown. |
-| 2 | Read the section list. | Sections sit under group headings, each with an icon: **Organization** (**General**, **Organization**), **People** (**People and Households**, **Addresses**), **Data** (**Import**, **Duplicate Manager**, **Rollups** with Rollup Builder installed, **Org Optimizer**, **Advanced Reporting** with Advanced Reporting installed), **Fundraising** (**Fundraising** and **Receipts** with Fundraising installed), **Programs** (**Volunteers** with Volunteers installed) and **System** (**Modules**, **Access**, **Automation**, **Integrations**, **Health**, **Error Log**). **Error Log** is the last item. A Core-only org has no Fundraising or Programs group. |
+| 2 | Read the section list. | Sections sit under group headings, each with an icon: **Organization** (**General**, **Organization**), **People** (**People and Households**, **Addresses**), **Data** (**Import**, **Duplicate Manager**, **Rollups** with Rollup Builder installed, **Org Optimizer**, **Advanced Reporting** with Advanced Reporting installed), **Fundraising** (**Fundraising** and **Receipts** with Fundraising installed), **Programs** (**Volunteers** with Volunteers installed) and **System** (**Modules**, **Access**, **Automation**, **Integrations** with Admin and Data Management or Integration Builder installed, **Health**, **Error Log**). **Error Log** is the last item. A Core-only org has no Fundraising or Programs group. |
 | 3 | Click **General**. | **Sample Data**, **Custom Metadata** and the setting rows show. No description is printed under a row: each row has an info icon, and clicking it shows the plain description. Unless a Custom Metadata save has already worked here, a **Needs a Change in Setup** note at the top shows one line, an **Open in Setup** button and **Show Steps** (T-SET-20). No note asks you to match a fiscal year: **Fiscal year start month** is a read-only row (T-SET-15). In **Features**, no description says "tab" or "Data Hygiene". |
 | 4 | Click **Learn More** beside the info icon of any setting. | **Learn More** stands apart from any text, with a new-window icon. A new browser tab opens the matching admin-guide page on GitHub. The console tab is unchanged. |
 | 5 | Scroll to the bottom of the page. | A **Recent Changes** heading with a table (columns **Setting**, **Old Value**, **New Value**, **Changed By**, **Changed At**), or "No settings have been changed yet. Every change you make is listed here." |
@@ -372,26 +372,18 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 
 **Cleanup:** In Setup, **Company Information**, set **Organization Name** back to what it was. Set **Organization legal name** back if you changed it in step 4.
 
-## T-SET-16: Integrations Page
+## T-SET-16: Overlapping Apps Are an Org Checkup Note
 
-**Purpose:** confirm the Integrations page, that alternatives to a BarnCRM module appear only when installed, and the request links.
-**Prerequisites:** admin user. No Volunteers for Salesforce, Program Management Module or Outbound Funds Module installed in the test org, and not a Nonprofit Cloud org with Program Management (the usual case). In a Nonprofit Cloud org with the standard **Program** object, **Alternatives to BarnCRM Modules** shows **Nonprofit Cloud Program Management**, **Installed in this org**, in step 2: that is expected.
+**Purpose:** confirm an installed app that overlaps a BarnCRM module is named in Org Checkup, only when installed, and that Settings lists no other products.
+**Prerequisites:** admin user. One test org with none of NPSP, Nonprofit Cloud Fundraising, Volunteers for Salesforce, the Program Management Module, the Outbound Funds Module, Memberships Essentials or DLRS (the usual scratch org), and one with NPSP installed (`barn-npsp`).
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **BarnCRM Settings**, **Integrations**. | The introduction reads "Other free apps that work alongside BarnCRM, and alternatives to BarnCRM modules already in your org. None is integrated with BarnCRM yet, and BarnCRM depends on none of them." Each product's status and installed state are badges with icons (In Progress amber with a clock, Installed in this org green, Not installed grey). |
-| 2 | Read the headings. | **Complementary Apps** and **In Development**. There is no **Alternatives to BarnCRM Modules** heading, and no empty group. |
-| 3 | Read one product's row. | Its name, **In Progress**, **Not installed**, a description, who maintains it, **Cost and license**, **Compatibility with BarnCRM** with a note, and **Learn More**. No row has an **Install** link. The Summit Events App note says it is not yet tested and mentions the Salesforce Site and guest user. |
-| 4 | Click **Learn More** on any row. | The product's page opens in a new tab. A screen reader reads "(Opens in a New Tab)" after the link name. |
-| 5 | Read the last section, **Request an Integration**. | "Tell us what you need; requests shape what is added," says nothing is promised, and has **Request an Integration**, **Propose an Integration for Your Product** and **How an Integration Is Built**. |
-| 6 | Click **Request an Integration**. | The GitHub form **Integration request** opens in a new tab with product name, link, what it does and how you use it. Close it without submitting. |
-| 7 | Click **Propose an Integration for Your Product**. | The GitHub form **Integration proposal from a solution provider** opens in a new tab and asks for a role only, not a name or email. Close it without submitting. |
-| 8 | In Setup, open **Custom Metadata Types**, **Integration App**, **Manage Integration App**, and edit **Volunteers for Salesforce (V4S)**: set **Show Only When Installed** off. Save, then click **Check again** on the page. | **Alternatives to BarnCRM Modules** appears with **Volunteers for Salesforce (V4S)**, **Not installed**, and its note says to use one or the other, not both. |
-| 9 | Set **Show Only When Installed** back on, save and click **Check again**. | The **Alternatives to BarnCRM Modules** heading is gone again. |
-| 10 | As an admin, look below the **Request an Integration** section. | Change a setting in another section, then come back: no save bar shows on this page (other sections show it to an admin while anything is unsaved). |
-| 11 | As a read-only user, open **Integrations**. | The same page, with no setting to change. |
-
-**Cleanup:** make sure **Show Only When Installed** is on for the four alternatives.
+| 1 | In the org with none of those apps, open **BarnCRM Settings**, **Integrations** (shown while BarnCRM Admin and Data Management or Integration Builder is installed). | Only the **Open Migration Assistant** and **Open Integration Builder** rows of the installed packages. No list of other products, and no product roadmap. |
+| 2 | Open the **Org Checkup** tab and click **Run Org Checkup** (or **Run Again**). | No **Another App Does the Work of a BarnCRM Module** finding. |
+| 3 | In the NPSP org, run Org Checkup. | Under **Your Org**, a blue finding **Another App Does the Work of a BarnCRM Module** names **Nonprofit Success Pack (NPSP)** and the BarnCRM module it overlaps, and says to use one or the other for the same records. No app that is not installed is named. |
+| 4 | With BarnCRM Admin and Data Management installed, click **Open Migration Assistant** on that finding. | The **Migration Assistant** tab opens and lists the NPSP kits, each with **Start**. Without that package the finding has no button. |
+| 5 | Open **BarnCRM Settings**, **Integrations**, and click **Open Migration Assistant**. | The same tab opens. |
 
 ## T-SET-17: People and Households, and Boxes on Every Page
 
