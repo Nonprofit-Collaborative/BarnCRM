@@ -20,7 +20,8 @@ people in one of two ways:
 
 - **Every module's sets follow the roles for you.** Each module gives its Admin set to every
   BarnCRM Admin (Fundraising Admin included), its Staff set to every Team Member, and its Read Only
-  set to every Read Only holder, at the latest within an hour. Fundraising Staff gets every
+  set to every Read Only holder: within a few minutes of the module being turned on or a role
+  being given on this page, and again in every nightly run. Fundraising Staff gets every
   staff set Team Member gets except **Programs Staff**, which carries case notes: give a
   fundraiser who works a program the Team Member role as well.
 - **A few sets are chosen per person, on this page.** Fundraising Staff Access and Fundraising Read Only for
