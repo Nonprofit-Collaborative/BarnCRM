@@ -42,7 +42,7 @@ function moreDescription(name) {
 /**
  * Fundraising Home (people-giving-22): five "today" figures that open their lists, Enter a Gift,
  * the Fundraising Setup tiles for the setup pages that left the app's menu, and the More tiles
- * for the lists that left it in release 1.24. Before the first gift, a first-run
+ * for the lists that are not in it. Before the first gift, a first-run
  * panel offers Enter a Gift and Import a File instead of empty figures. The report
  * charts beside it are standard Report Chart components on the same page (vis-core-18).
  */

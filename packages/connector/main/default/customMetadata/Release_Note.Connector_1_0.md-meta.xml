@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Integration Builder 1.0</label>
+    <protected>true</protected>
+    <values>
+        <field>Version__c</field>
+        <value xsi:type="xsd:string">1.0</value>
+    </values>
+    <values>
+        <field>Headline__c</field>
+        <value xsi:type="xsd:string">Connect BarnCRM to other apps without code</value>
+    </values>
+    <values>
+        <field>Details__c</field>
+        <value xsi:type="xsd:string">Recipes run "when this happens, do these steps" automations, and Run History shows every run with Retry.
+Connections keep a checked sign-in to another app's REST API, with the key held in Salesforce's own credential store.
+Templates bring in a ready-made recipe for an app.
+The Admin Guide page Integration Builder has the steps.</value>
+    </values>
+    <values>
+        <field>Sort_Order__c</field>
+        <value xsi:type="xsd:double">10</value>
+    </values>
+    <values>
+        <field>Module__c</field>
+        <value xsi:type="xsd:string">Integration Builder</value>
+    </values>
+</CustomMetadata>

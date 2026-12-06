@@ -113,6 +113,8 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 | Sample data loader | [sample-data.md](sample-data.md) | BarnCRM Core |
 | Record pages | [record-pages.md](record-pages.md) | Core |
 | What's new after an upgrade | [whats-new.md](whats-new.md) | Core, with notes from any module |
+| Upgrades: how versions are delivered, push upgrades, what an upgrade never does, checking the installed version | [upgrades.md](upgrades.md) | Every package |
+| Version notes: what each version contains (in `docs/`) | [version-notes.md](../version-notes.md) | Every package |
 | In-app tips | [in-app-guidance.md](in-app-guidance.md) | Core |
 
 ### People, Households and Relationships

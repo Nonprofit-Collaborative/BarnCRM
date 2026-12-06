@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Forms and Portals 1.0</label>
+    <protected>true</protected>
+    <values>
+        <field>Version__c</field>
+        <value xsi:type="xsd:string">1.0</value>
+    </values>
+    <values>
+        <field>Headline__c</field>
+        <value xsi:type="xsd:string">Public forms and member portals</value>
+    </values>
+    <values>
+        <field>Details__c</field>
+        <value xsi:type="xsd:string">Form Builder makes forms your staff build and publish on a Salesforce Site, with file uploads and save for later.
+Portal Builder makes portals on your own website for people verified against their record.
+The Admin Guide pages Form Builder and Portal Builder have the steps.</value>
+    </values>
+    <values>
+        <field>Sort_Order__c</field>
+        <value xsi:type="xsd:double">10</value>
+    </values>
+    <values>
+        <field>Module__c</field>
+        <value xsi:type="xsd:string">Forms and Portals</value>
+    </values>
+</CustomMetadata>

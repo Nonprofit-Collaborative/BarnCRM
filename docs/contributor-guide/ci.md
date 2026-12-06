@@ -1044,9 +1044,10 @@ then `namespace` stays empty in `sfdx-project.json` and no package or version is
 rest of `sfdx-project.json` is ready, so setting the namespace and pasting the
 package ids is all that is left:
 
-- **Version numbers.** Every package carries the same `<major>.<minor>.0.NEXT` number in
-  `sfdx-project.json`. One shared number keeps the dependency pins simple; a
-  package moves to its own number only once it ships a change the others do not.
+- **Version numbers.** One number per package, and every package starts at `1.0.0.NEXT`
+  (`versionName` `v1.0`) in `sfdx-project.json`. A package moves to its own number only once it
+  ships a change the others do not. The public ledger is [Versions](../versions.md); the tagging
+  and push rules are in "Tags, Version Ledger and Push Upgrades" below.
 - **Dependencies** name `<that package's major.minor.patch>.LATEST`, so a build picks up the
   newest build of the package it needs. Raising a package's `versionNumber` means raising every
   pin on it; `check-namespace-readiness.py` fails until they match.
@@ -1125,6 +1126,43 @@ scripts/packaging/create-versions.sh --devhub <devhub> --packages giving
 
 `--no-code-coverage` skips the test run, but a version built that way can never be promoted.
 `scripts/ci/tests/test_create_versions.py` runs the plan mode and the refusals.
+
+### Tags, Version Ledger and Push Upgrades
+
+**Tags.** Tag every published package version in git, on the commit it was built from, as
+`<package-dir>-v<version>`, where `<package-dir>` is the folder under `packages/` and
+`<version>` is the Salesforce version with its build number, for example `core-v1.0.0-1` or
+`nonprofit-v1.0.0-3`. Push the tag with the branch. A version that is never published gets no
+tag.
+
+**Ledger.** Add a row to [Versions](../versions.md) in the same change that publishes a
+version: package, version, kind (Beta or Released), date, and the install link once it exists.
+Beta versions come before the first released version of a package.
+
+**What may go in a push upgrade.** A push upgrade installs in a subscriber's org with no admin
+present, so it carries only a patch version (the third number) that fixes a bug or a security
+issue. It never adds or changes a feature. A version may be pushed only when it has:
+
+- no new required field and no new validation rule on existing objects;
+- no new permission requirement: no new custom permission that existing roles need, and no
+  change to what a role can already do;
+- no changed default setting, and no setting turned on or off (a new setting ships with the
+  value that keeps today's behavior);
+- a post-install script that is safe to run unattended and twice: it deletes nothing, changes no
+  admin setting, and reports a problem to the Error Log instead of failing the install;
+- no removed or renamed component that a subscriber's own customizations may use.
+
+**Before pushing.**
+
+1. Install the previous published version in a sandbox, add sample data, then upgrade it to the
+   candidate with `scripts/org/package-upgrade-test.sh` (see "Package install and upgrade test").
+2. Open the pages the fix touches, Org Checkup and the Error Log: nothing new.
+3. Confirm the settings changed before the upgrade are unchanged after it.
+4. Read the version's diff once against the list above.
+
+**Announce first.** Tell subscribers what the patch changes, in plain words, at least seven days
+before the push. A security fix may go sooner, with the announcement made at the same time. Put
+the announcement in the [Version Notes](../version-notes.md) and in the [Versions](../versions.md) ledger.
 
 ### Global and namespace-accessible API
 

@@ -154,6 +154,10 @@ permission set.
 
 ### Upgrading to a Later Release
 
+For the managed packages, how upgrades are delivered and what they never do is on
+[Upgrades](upgrades.md); each package's version and install link is on
+[Versions](../versions.md). The steps below are for a source install.
+
 A release is installed the same way, with two differences:
 
 1. **Removed items.** A deploy adds and updates but never deletes, so each release lists the
