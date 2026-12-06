@@ -213,7 +213,6 @@ public with sharing class Recurrence {
 		 * The moments of the pattern from `fromDay` to `untilDay`, each day at `localTime` in the
 		 * time zone `timeZoneId`.
 		 */
-		@NamespaceAccessible
 		public List<Datetime> datetimes(Date fromDay, Date untilDay, Time localTime, String timeZoneId) {
 			List<Datetime> moments = new List<Datetime>();
 			for (Date day : dates(fromDay, untilDay)) {

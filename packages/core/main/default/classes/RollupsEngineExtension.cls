@@ -1,11 +1,8 @@
 /**
- * The rollup engine's answer to Core's `RollupEngineExtension`. It only delegates: each method is the engine call Core made
- * directly before the engine became the BarnCRM Rollup Builder module, plus the calls Core's
- * Module Manager makes on Turn on and its settings service after a save.
+ * The rollup engine's answer to Core's `RollupEngineExtension`. It only delegates: each method is
+ * an engine call Core's saves, merges, Module Manager and settings service make through the seam.
  */
-@NamespaceAccessible
 public with sharing class RollupsEngineExtension implements RollupEngineExtension {
-	@NamespaceAccessible
 	public RollupsEngineExtension() {
 		// Built by name from Core (RollupEngineExtensions), so it needs a public constructor.
 	}

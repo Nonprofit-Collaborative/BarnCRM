@@ -8,6 +8,6 @@
   </values>
   <values>
     <field>Related_Module__c</field>
-    <value xsi:type="xsd:string">BarnCRM Rollup Builder</value>
+    <value xsi:type="xsd:string">BarnCRM Core's Rollup Builder</value>
   </values>
 </CustomMetadata>

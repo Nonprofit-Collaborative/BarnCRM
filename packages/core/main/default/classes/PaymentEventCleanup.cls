@@ -11,7 +11,6 @@
  * Private, and the run works for the organization, not for what whoever scheduled it can see
  * (Without Sharing Register, Payments). Registered in the Payments catalog row's `Extensions__c`.
  */
-@NamespaceAccessible
 public without sharing class PaymentEventCleanup implements RecordCleanupExtension {
 	/** The setting's Setting Definition name. */
 	public static final String SETTING = 'Payments_Event_Retention_Days';
@@ -21,7 +20,6 @@ public without sharing class PaymentEventCleanup implements RecordCleanupExtensi
 	@TestVisible
 	private static final List<String> PROCESSED = new List<String>{ 'Applied', 'Ignored', 'Rejected', 'Failed' };
 
-	@NamespaceAccessible
 	public PaymentEventCleanup() {
 		// Built by name from Core (ModuleExtensions), so it needs a public constructor.
 	}

@@ -36,7 +36,7 @@
   </values>
   <values>
     <field>Requires__c</field>
-    <value xsi:type="xsd:string">Rollups</value>
+    <value xsi:nil="true" />
   </values>
   <values>
     <field>Access_By_Permission_Set__c</field>

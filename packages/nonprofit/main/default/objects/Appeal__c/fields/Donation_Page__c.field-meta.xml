@@ -4,7 +4,7 @@
   <defaultValue>false</defaultValue>
   <description>Whether BarnCRM Form Builder serves this appeal's public donation page.</description>
   <externalId>false</externalId>
-  <inlineHelpText>Publishes this appeal's online donation page on your BarnCRM Form Builder site. It also needs a Donation Form Key and BarnCRM Payments set up.</inlineHelpText>
+  <inlineHelpText>Publishes this appeal's online donation page on your BarnCRM Form Builder site. It also needs a Donation Form Key and Payments set up.</inlineHelpText>
   <label>Donation Page</label>
   <trackTrending>false</trackTrending>
   <type>Checkbox</type>

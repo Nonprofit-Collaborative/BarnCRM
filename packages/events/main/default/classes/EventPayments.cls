@@ -1,8 +1,8 @@
 /**
- * Paid event registration. BarnCRM Payments is reached only by name:
- * this class builds `PaymentsApi` with `NamespaceUtil.build` (null when Payments is not
- * installed), and Payments builds `EventPaymentListener` by the name stored on each payment, so
- * neither package depends on the other.
+ * Paid event registration. Payments, a Core tool, is reached only by name:
+ * this class builds `PaymentsApi` with `NamespaceUtil.build` (its `isReady` is false while
+ * Payments is turned off), and Payments builds `EventPaymentListener` by the name stored on each
+ * payment, so Core never names Events.
  *
  * The payment fields (Payment Status, Amount Paid, Payment Key, Payment Link) are written in
  * system mode: no person edits them, and they change only from a checkout this class started for
@@ -32,7 +32,7 @@ public with sharing class EventPayments {
 	@TestVisible
 	private static Boolean checkoutsQueued = false;
 
-	/** Payments' seam, or null when Payments is not installed. */
+	/** Payments' seam, or null when it cannot be built. */
 	public static Callable api() {
 		return apiForTest != null ? apiForTest : (Callable) NamespaceUtil.build('PaymentsApi', Callable.class, CONTEXT);
 	}

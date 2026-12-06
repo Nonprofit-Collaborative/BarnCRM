@@ -93,7 +93,6 @@ public with sharing class HouseholdService {
 		public String salutation;
 		@NamespaceAccessible
 		public String role;
-		@NamespaceAccessible
 		public String sourceObject;
 		public Boolean isDeceased = false;
 		@NamespaceAccessible
@@ -457,7 +456,6 @@ public with sharing class HouseholdService {
 	 * Junction mode only. In contact mode a person's household is the account their
 	 * contact record points at, and the contact trigger reads it from the record itself.
 	 */
-	@NamespaceAccessible
 	public static Set<Id> householdIdsForPeople(Set<Id> personIds) {
 		Set<Id> result = new Set<Id>();
 		if (personIds == null || personIds.isEmpty() || !isJunctionMode()) {
@@ -506,13 +504,10 @@ public with sharing class HouseholdService {
 	}
 
 	/** Who joined or left which households in one save, for `membershipChangeOf`. */
-	@NamespaceAccessible
 	public class MembershipChange {
 		/** The households on both sides of the change. */
-		@NamespaceAccessible
 		public Set<Id> householdIds = new Set<Id>();
 		/** The people who joined or left. */
-		@NamespaceAccessible
 		public Set<Id> personIds = new Set<Id>();
 	}
 
@@ -529,7 +524,6 @@ public with sharing class HouseholdService {
 	 * @param records the saved records, or the deleted ones as they were
 	 * @param oldRecords the same records before an update, or null for any other save
 	 */
-	@NamespaceAccessible
 	public static MembershipChange membershipChangeOf(List<SObject> records, Map<Id, SObject> oldRecords) {
 		MembershipChange change = new MembershipChange();
 		if (records == null || records.isEmpty()) {

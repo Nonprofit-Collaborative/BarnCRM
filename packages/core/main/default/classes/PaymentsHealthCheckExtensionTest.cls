@@ -117,7 +117,7 @@ private class PaymentsHealthCheckExtensionTest {
 	@IsTest
 	static void quietWhenTurnedOff() {
 		System.runAs(PaymentsTestData.admin()) {
-			SettingsService.setForTest('Modules_Turned_Off__c', 'Payments');
+			SettingsService.setForTest('Payments_Enabled__c', false);
 			AutomationControl.clearCache();
 			Assert.isTrue(new PaymentsHealthCheckExtension().findings().isEmpty(), 'Turned off');
 		}

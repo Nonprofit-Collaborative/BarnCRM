@@ -11,9 +11,7 @@
  * It also refuses a Bypass Permission that names no custom permission in the org, on an insert and when the value changes, with one query for the whole save: a
  * mistyped name would otherwise bypass nobody and say nothing.
  */
-@NamespaceAccessible
 public with sharing class RollupDefinitionValidationHandler extends TriggerHandler {
-	@NamespaceAccessible
 	public RollupDefinitionValidationHandler() {
 		return;
 	}

@@ -1,6 +1,6 @@
 /**
- * Maria installs Payments and can open it straight away: she holds Payments Admin, the roles hold
- * their sets, and nothing in the install can fail it.
+ * Maria installs Core with a module that charges and can open Payments straight away: she holds
+ * Payments Admin, the roles hold their sets, and nothing in the install can fail it.
  */
 @IsTest(testFor='ApexClass:PaymentsPostInstall, ApexClass:PaymentService')
 private class PaymentsPostInstallTest {
@@ -39,7 +39,7 @@ private class PaymentsPostInstallTest {
 			);
 
 			Test.startTest();
-			Test.testInstall(new PaymentsPostInstall(), null);
+			new PaymentsPostInstall().runSetup(null);
 			System.enqueueJob(new ModuleAccessSyncs.Job('Payments', fresh));
 			System.enqueueJob(new ModuleAccessSyncs.Job('Payments', holding));
 			Test.stopTest();
@@ -66,7 +66,6 @@ private class PaymentsPostInstallTest {
 			Id notAUser = TestUsers.admin().ProfileId;
 
 			Test.startTest();
-			new PaymentsPostInstall().onInstall(null);
 			new PaymentsPostInstall().runSetup(null);
 			System.enqueueJob(new ModuleAccessSyncs.Job('Payments', notAUser));
 			Test.stopTest();

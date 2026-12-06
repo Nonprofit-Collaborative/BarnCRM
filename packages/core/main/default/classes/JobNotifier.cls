@@ -33,7 +33,6 @@ public with sharing class JobNotifier {
 	/** The household naming panel's box on People and Households. */
 	public static final String SECTION_HOUSEHOLD_NAMES = SettingSections.HOUSEHOLD_NAMES;
 	public static final String SECTION_ADDRESSES = 'Addresses';
-	@NamespaceAccessible
 	public static final String SECTION_ROLLUPS = 'Rollups';
 	public static final String SECTION_HEALTH = 'Org Checkup';
 

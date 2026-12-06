@@ -56,7 +56,6 @@ public with sharing class ImportObjectSchema {
 	};
 
 	/** The field types a file's text is read into; any other is not offered. */
-	@NamespaceAccessible
 	public static final Set<Schema.DisplayType> TEXT_TYPES = new Set<Schema.DisplayType>{
 		Schema.DisplayType.STRING,
 		Schema.DisplayType.TEXTAREA,
@@ -652,7 +651,6 @@ public with sharing class ImportObjectSchema {
 	 * on (`matchFields`). A lookup that can point at more than one object is named by record ID
 	 * only, as is a field that is not a lookup of this object.
 	 */
-	@NamespaceAccessible
 	public static List<ImportMapping.Target> parentFields(Schema.SObjectType type, String lookupName) {
 		List<ImportMapping.Target> result = new List<ImportMapping.Target>{
 			new ImportMapping.Target(ID_ATTRIBUTE, Label.Core_Import_RecordIdOption)
@@ -707,7 +705,6 @@ public with sharing class ImportObjectSchema {
 	}
 
 	/** The object's name field when the user may read and filter on it, or null. */
-	@NamespaceAccessible
 	public static String nameFieldOf(Schema.SObjectType type) {
 		if (type == null) {
 			return null;

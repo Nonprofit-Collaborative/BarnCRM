@@ -13,7 +13,10 @@ public class TestSettings {
 		SettingsService.saveBookkeeping(new Map<String, Object>{ 'Setup_Steps_Completed__c' => '' });
 	}
 
-	/** A new install: never set up, with every Turn on switch of FeatureSwitchService off. */
+	/**
+	 * A new install: never set up, with every Turn on switch of FeatureSwitchService off, the
+	 * two that ship on (Rollup Builder, Payments) included.
+	 */
 	@NamespaceAccessible
 	public static void newInstall() {
 		neverSetUp();

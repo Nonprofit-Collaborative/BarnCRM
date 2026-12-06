@@ -115,7 +115,6 @@ public with sharing class RollupEngine {
 		@NamespaceAccessible
 		public Boolean planned = false;
 		/** False when the record is not one the definition writes (its target filter). */
-		@NamespaceAccessible
 		public Boolean admitted = false;
 		/** The value the definition would write. */
 		@NamespaceAccessible

@@ -44,11 +44,13 @@ private class FeatureControllerTest {
 			List<FeatureController.FeatureRow> rows = FeatureController.rows();
 			Test.stopTest();
 
-			Assert.areEqual(8, rows.size(), 'Three tools and five groups');
+			Assert.areEqual(10, rows.size(), 'Five tools and five groups');
 			Map<String, String> labelNames = new Map<String, String>{
 				'DataManager' => System.Label.Core_DataManager_Title,
 				'DuplicateReview' => System.Label.Core_DuplicateMatching_Title,
 				'GovernanceHub' => System.Label.Core_Feature_GovernanceHub_Name,
+				'RollupBuilder' => System.Label.Core_Feature_RollupBuilder_Name,
+				'Payments' => System.Label.Core_Feature_Payments_Name,
 				'HouseholdUpkeep' => System.Label.Core_SettingsGroup_Households,
 				'Addresses' => System.Label.Core_Feature_Addresses_Name,
 				'Relationships' => System.Label.Core_Feature_Relationships_Name,
@@ -59,7 +61,7 @@ private class FeatureControllerTest {
 				Assert.isTrue(labelNames.containsKey(row.key), 'A known switch: ' + row.key);
 				Assert.areEqual(labelNames.get(row.key), row.name, 'Its label name: ' + row.key);
 				Assert.isNotNull(row.description, 'And a description: ' + row.key);
-				Assert.isFalse(row.isOn, 'A new install has every switch off');
+				Assert.isFalse(row.isOn, 'Every switch is off here (TestSettings.newInstall)');
 			}
 		}
 	}

@@ -106,7 +106,6 @@ public with sharing class ScheduledJobSelector {
 	}
 
 	/** Aborts the named job when it is scheduled; does nothing when it is not. */
-	@NamespaceAccessible
 	public static void stopNamed(String jobName) {
 		Id existing = triggerIdByName(jobName);
 		if (existing != null) {

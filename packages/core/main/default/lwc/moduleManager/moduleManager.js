@@ -133,7 +133,7 @@ export default class ModuleManager extends LightningElement {
     return Boolean(this.state) && !this.state.canEdit;
   }
 
-  /** DLRS or Rollup Helper, named when Rollup Builder or Giving is installed. */
+  /** DLRS or Rollup Helper, named while Rollup Builder is on or Giving is installed. */
   get otherRollupTools() {
     return (this.state && this.state.otherRollupTools) || [];
   }

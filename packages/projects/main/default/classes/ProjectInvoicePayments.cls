@@ -1,8 +1,8 @@
 /**
- * Pay Online on a project invoice. BarnCRM Payments is reached only by
- * name, as Events reaches it: `PaymentsApi` is built with `NamespaceUtil.build` (null
- * when Payments is not installed), and Payments builds `ProjectInvoicePaymentListener` by the name
- * stored on each payment, so neither package depends on the other. Projects charges nothing and
+ * Pay Online on a project invoice. Payments, a Core tool, is reached only by
+ * name, as Events reaches it: `PaymentsApi` is built with `NamespaceUtil.build` (its `isReady`
+ * is false while Payments is turned off), and Payments builds `ProjectInvoicePaymentListener` by
+ * the name stored on each payment, so Core never names Projects. Projects charges nothing and
  * keeps no card data.
  *
  * Send Payment Link runs in user mode (Manage Projects). A payment report is applied in system
@@ -20,12 +20,12 @@ public with sharing class ProjectInvoicePayments {
 	@TestVisible
 	private static EmailSender emailSender = new MessagingEmailSender();
 
-	/** Payments' seam, or null when Payments is not installed. */
+	/** Payments' seam, or null when it cannot be built. */
 	public static Callable api() {
 		return apiForTest != null ? apiForTest : (Callable) NamespaceUtil.build('PaymentsApi', Callable.class, CONTEXT);
 	}
 
-	/** Whether Send Payment Link shows: the setting is on and Payments is installed. */
+	/** Whether Send Payment Link shows: the setting is on and Payments is ready. */
 	public static Boolean available() {
 		return ProjectsSettings.onlinePaymentsEnabled() && api() != null;
 	}

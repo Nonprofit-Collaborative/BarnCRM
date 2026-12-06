@@ -4,7 +4,7 @@
  * uses a custom fiscal year, and whether anything is waiting in the Error Log.
  * It also asks whether the package defaults
  * materialized from shipped metadata are all here; those findings carry a fix button.
- * The rollup checks belong to the Rollup Builder module
+ * The rollup checks belong to Rollup Builder
  * (`RollupsHealthCheckExtension`).
  *
  * The fiscal year check reads Setup's fiscal year dynamically through FiscalYearSelector, so a

@@ -7,10 +7,8 @@
  * objects in the global describe, held as a String, so Core deploys and runs on an org without
  * either. The answer is kept for the transaction, because a global describe is expensive.
  */
-@NamespaceAccessible
 public with sharing class OtherRollupTools {
 	/** The managed namespace of DLRS. */
-	@NamespaceAccessible
 	public static final String DLRS_NAMESPACE = 'dlrs';
 	/** The managed namespace of Rollup Helper (Passage Technology). */
 	public static final String ROLLUP_HELPER_NAMESPACE = 'rh2';
@@ -24,7 +22,6 @@ public with sharing class OtherRollupTools {
 	 * test cannot reach a `@TestVisible` member across the package boundary, so this is the seam;
 	 * it does nothing outside a test.
 	 */
-	@NamespaceAccessible
 	public static void overrideForTest(Set<String> namespaces) {
 		if (Test.isRunningTest()) {
 			found = namespaces;
@@ -32,7 +29,6 @@ public with sharing class OtherRollupTools {
 	}
 
 	/** Whether DLRS is installed. */
-	@NamespaceAccessible
 	public static Boolean hasDlrs() {
 		return installed().contains(DLRS_NAMESPACE);
 	}
@@ -43,7 +39,6 @@ public with sharing class OtherRollupTools {
 	}
 
 	/** One plain notice per tool found, DLRS first; empty when neither is here. */
-	@NamespaceAccessible
 	public static List<String> notices() {
 		List<String> notices = new List<String>();
 		if (hasDlrs()) {

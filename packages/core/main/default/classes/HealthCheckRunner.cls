@@ -282,7 +282,7 @@ public with sharing class HealthCheckRunner {
 			steps.add(new CheckStep('public_site', new PublicSiteChecks.SiteMissingCheck()));
 			steps.add(new CheckStep('public_site_guest_access', new PublicSiteChecks.GuestAccessCheck()));
 			steps.add(new CheckStep('public_site_guest_reads_people', new PublicSiteChecks.GuestReadsPeopleCheck()));
-			// The rollup checks are the Rollup Builder module's (RollupsHealthCheckExtension),
+			// The rollup checks are Rollup Builder's (RollupsHealthCheckExtension),
 			// asked with the other extensions after these.
 		}
 

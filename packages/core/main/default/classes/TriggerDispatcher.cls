@@ -79,13 +79,11 @@ public with sharing class TriggerDispatcher {
 	 * `Runs_On_Rollup_Writes__c` or `Always_Runs__c`: the others react to edits a person makes,
 	 * and a total changing gives them nothing to do. Field history is kept as for any update.
 	 */
-	@NamespaceAccessible
 	public static void startRollupWrite() {
 		rollupWrites++;
 	}
 
 	/** The rollup write `startRollupWrite` began is over. */
-	@NamespaceAccessible
 	public static void endRollupWrite() {
 		rollupWrites = Math.max(0, rollupWrites - 1);
 	}

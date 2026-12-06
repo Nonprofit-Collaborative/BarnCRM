@@ -1,6 +1,7 @@
 /**
- * Core switches are ordinary "Turn on ..." checkboxes: off on a new install, turned on and off
- * again in BarnCRM Settings, a feature group's automations following its switch both ways.
+ * Core switches are ordinary "Turn on ..." checkboxes: most off on a new install, Rollup Builder
+ * and Payments on, turned on and off again in BarnCRM Settings, a feature group's automations
+ * following its switch both ways. Payments shows only once a module that charges is installed.
  */
 @IsTest(testFor='ApexClass:FeatureSwitchService')
 private class FeatureSwitchServiceTest {
@@ -20,6 +21,95 @@ private class FeatureSwitchServiceTest {
 
 			Assert.isFalse(dataManagerOn, 'The shipped default is off');
 		}
+	}
+
+	@IsTest
+	static void rollupBuilderAndPaymentsShipOn() {
+		System.runAs(TestUsers.admin()) {
+			FeatureSwitchService.unsavedIsOnInTests = false;
+
+			Test.startTest();
+			Boolean rollupsOn = FeatureSwitchService.isOn(FeatureSwitchService.ROLLUP_BUILDER);
+			Boolean paymentsOn = FeatureSwitchService.isOn(FeatureSwitchService.PAYMENTS);
+			Test.stopTest();
+
+			Assert.isTrue(rollupsOn, 'A new install keeps its totals: Rollup Builder ships on');
+			Assert.isTrue(paymentsOn, 'Payments ships on too');
+			Assert.isFalse(RollupService.isTurnedOff(), 'So the engine runs');
+		}
+	}
+
+	@IsTest
+	static void paymentsShowsOnlyOnceAModuleThatChargesIsInstalled() {
+		System.runAs(TestUsers.admin()) {
+			FeatureSwitchService.onlyWithIsMetInTests = false;
+			for (String moduleName : new List<String>{ 'Giving', 'Events', 'Memberships', 'Projects' }) {
+				ModuleDetectionService.installedOverride.put(moduleName, false);
+			}
+
+			Test.startTest();
+			Boolean shownAlone = FeatureSwitchService.isShown(FeatureSwitchService.PAYMENTS);
+			Boolean onAlone = FeatureSwitchService.isOn(FeatureSwitchService.PAYMENTS);
+			Set<String> hiddenAlone = FeatureSwitchService.hiddenSettingRows();
+			Set<String> rowsOffAlone = FeatureSwitchService.catalogRowsOff();
+			Set<String> listedAlone = keysOf(FeatureController.rows());
+			ModuleDetectionService.installedOverride.put('Events', true);
+			Boolean shownWithEvents = FeatureSwitchService.isShown(FeatureSwitchService.PAYMENTS);
+			Boolean onWithEvents = FeatureSwitchService.isOn(FeatureSwitchService.PAYMENTS);
+			Set<String> hiddenWithEvents = FeatureSwitchService.hiddenSettingRows();
+			Test.stopTest();
+
+			Assert.isFalse(shownAlone, 'With no module that charges, Payments is not shown');
+			Assert.isFalse(onAlone, 'And counts as off, though its switch ships on');
+			Assert.isTrue(hiddenAlone.contains('Payments_Enabled'), 'Its switch is hidden from Settings');
+			Assert.isTrue(hiddenAlone.contains('Payments_Setup_Page'), 'And Payments Setup with it');
+			Assert.isTrue(rowsOffAlone.contains('payments'), 'Its access sets and seams do not count');
+			Assert.isFalse(listedAlone.contains(FeatureSwitchService.PAYMENTS), 'Getting Started leaves it out');
+			Assert.isTrue(listedAlone.contains(FeatureSwitchService.ROLLUP_BUILDER), 'Rollup Builder always shows');
+			Assert.isTrue(shownWithEvents, 'Installing Events shows it');
+			Assert.isTrue(onWithEvents, 'On, as shipped');
+			Assert.isFalse(hiddenWithEvents.contains('Payments_Enabled'), 'Its switch shows');
+			Assert.isFalse(hiddenWithEvents.contains('Payments_Processor'), 'And its settings');
+			Assert.areEqual(
+				new List<String>{ 'Payments' },
+				FeatureSwitchService.catalogRowsServing('Events'),
+				'Events brings the Payments sets with its own access sync'
+			);
+			Assert.isTrue(
+				FeatureSwitchService.catalogRowsServing('Programs').isEmpty(),
+				'A module that never charges does not'
+			);
+		}
+	}
+
+	@IsTest
+	static void turningRollupBuilderOffStopsItsAutomationsAndHidesItsSettings() {
+		System.runAs(TestUsers.admin()) {
+			TestDataFactory.putSetting('Rollup_Builder_Enabled__c', false);
+			TestDataFactory.putSetting('Payments_Enabled__c', false);
+			AutomationControl.clearCache();
+
+			Test.startTest();
+			Boolean contactTotals = AutomationControl.isEnabled('Core_Rollups_Contact');
+			Boolean paymentQueueKey = AutomationControl.isEnabled('Payment_Event_Queue_Key');
+			Set<String> hidden = FeatureSwitchService.hiddenSettingRows();
+			Test.stopTest();
+
+			Assert.isTrue(RollupService.isTurnedOff(), 'The engine is off');
+			Assert.isFalse(contactTotals, 'Its automations stop');
+			Assert.isTrue(paymentQueueKey, 'An automation that always runs keeps running while Payments is off');
+			Assert.isTrue(hidden.contains('Rollup_Processing'), 'Its settings are hidden');
+			Assert.isFalse(hidden.contains('Rollup_Builder_Enabled'), 'But not its switch');
+			Assert.isTrue(FeatureSwitchService.catalogRowsOff().contains('rollups'), 'Its access sets and seams stop');
+		}
+	}
+
+	private static Set<String> keysOf(List<FeatureController.FeatureRow> rows) {
+		Set<String> keys = new Set<String>();
+		for (FeatureController.FeatureRow row : rows) {
+			keys.add(row.key);
+		}
+		return keys;
 	}
 
 	@IsTest
@@ -46,6 +136,7 @@ private class FeatureSwitchServiceTest {
 				'Governance Hub catalog row counts only once it is on'
 			);
 			Assert.isTrue(hidden.contains('CorporateHub_Reminder_Days'), 'Governance Hub rows are hidden');
+			Assert.isTrue(hidden.contains('Rollup_Nightly_Run_Hour'), 'Rollup Builder rows are hidden while it is off');
 			Assert.isTrue(
 				FeatureSwitchService.automationsOff().contains('data_breach_bell'),
 				'Governance Hub automations are stopped'
@@ -198,13 +289,13 @@ private class FeatureSwitchServiceTest {
 
 			Test.startTest();
 			try {
-				FeatureSwitchService.turnOn('Rollups');
+				FeatureSwitchService.turnOn('Giving');
 			} catch (FeatureSwitchService.FeatureSwitchException e) {
 				refused = e;
 			}
 			Test.stopTest();
 
-			Assert.isNotNull(refused, 'Rollup Builder is a module, not a Core switch');
+			Assert.isNotNull(refused, 'Giving is a module, not a Core switch');
 			Assert.areEqual(
 				BarnHelp.text('Core', 'Core_Feature_UnknownKeyError'),
 				refused.getMessage(),
@@ -236,7 +327,7 @@ private class FeatureSwitchServiceTest {
 			}
 			Test.stopTest();
 
-			Assert.areEqual(3, FeatureSwitchService.tools().size(), 'Three tools');
+			Assert.areEqual(5, FeatureSwitchService.tools().size(), 'Five tools');
 			Assert.areEqual(5, FeatureSwitchService.featureGroups().size(), 'Five groups');
 		}
 	}

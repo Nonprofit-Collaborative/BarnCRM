@@ -6,9 +6,9 @@
  *
  * 1. Create the switch rows of the Automation page for the module's own automations.
  * 2. Create the Rollup Definitions the module ships, as Giving does:
- * the Rollup Builder module's `RollupService` materializes every shipped
+ * Rollup Builder's `RollupService` (in Core) materializes every shipped
  *    `Rollup_Definition_Default__mdt` row whose objects exist, and leaves one already here as the
- *    administrator left it. Core and Rollup Builder install first, before the Volunteers objects
+ *    administrator left it. Core installs first, before the Volunteers objects
  *    exist, so this is the first moment the rows can be created.
  * 3. Queue the job that gives the installer the Volunteers Admin permission set. Queued because
  *    a permission set assignment is a setup object write, and this transaction has already

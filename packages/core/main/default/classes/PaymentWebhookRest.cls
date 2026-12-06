@@ -18,8 +18,8 @@
  * (PayPal) without every signing header or a resource, and one of a type the job does not act on
  * is answered 200 and not stored. A Stripe event is stored under its unique key, so a resend is a
  * duplicate and answered 200. The hourly cap is per processor. It reads no record, returns no
- * identifier and answers every outcome with an empty body. While Payments is turned off in the
- * Module Manager a post with the right token is answered 503 and not stored, so the processor
+ * identifier and answers every outcome with an empty body. While Payments is turned off (or
+ * hidden) in BarnCRM Settings a post with the right token is answered 503 and not stored, so the processor
  * sends it again later.
  *
  * `global` because the platform requires it of a REST resource.
@@ -57,8 +57,8 @@ global with sharing class PaymentWebhookRest {
 		if (processor == null || !PaymentService.tokenMatches(request.params.get('token'))) {
 			return 404;
 		}
-		// Turned off in the Module Manager: nothing is stored, and the processor sends it again later.
-		if (ModuleManagerService.turnedOff().contains(PaymentsPostInstall.MODULE_KEY.toLowerCase())) {
+		// Payments turned off in BarnCRM Settings: nothing is stored, and the processor sends it again later.
+		if (!FeatureSwitchService.isOn(FeatureSwitchService.PAYMENTS)) {
 			return 503;
 		}
 		if (request.requestBody == null || request.requestBody.size() > MAX_BYTES) {

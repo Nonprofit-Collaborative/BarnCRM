@@ -1,22 +1,28 @@
 /**
  * The Core switches of BarnCRM Settings: one place that knows what each one covers.
  *
- * Each switch is an ordinary "Turn on ..." checkbox setting, off on a new install and
- * reversible: an administrator turns it on and off in BarnCRM Settings, and Getting Started
- * turns on the ones ticked there (`turnOn`). A module is a separate package with its own on and
- * off (the Module Manager).
+ * Each switch is an ordinary "Turn on ..." checkbox setting, reversible: an administrator turns
+ * it on and off in BarnCRM Settings, and Getting Started turns on the ones ticked there
+ * (`turnOn`). Most are off on a new install; Rollup Builder and Payments ship on (their Setting
+ * Definition's default). A module is a separate package with its own on and off (the Module
+ * Manager).
  *
  * Two kinds of switch:
- * - a tool (Data Manager, Duplicate Manager, Governance Hub). The tool's tabs come with the
- *   permission sets that open it; while it is off its pages say so and point to Settings
- *   (`FeatureController.isOn`). Governance Hub keeps a catalog row (`BarnCRM_Module__mdt`,
- *   folder `core`) for its access sets and seam classes; the row counts only while it is on
- *   (`catalogRowsOff`);
+ * - a tool (Data Manager, Duplicate Manager, Governance Hub, Rollup Builder, Payments). The
+ *   tool's tabs come with the permission sets that open it; while it is off its pages say so and
+ *   point to Settings (`FeatureController.isOn`). Governance Hub, Rollup Builder and Payments
+ *   keep a catalog row (`BarnCRM_Module__mdt`, folder `core`) for their access sets and seam
+ *   classes; the row counts only while the switch is on (`catalogRowsOff`), and the Automation
+ *   Registry rows naming it as their module stop while it is off (`AutomationControl`), each
+ *   keeping its own switch;
  * - a Core feature group, whose Automation Registry switches are turned on with it and off with
  *   it, and whose automations do not run while it is off (`automationsOff`, read by
  *   `AutomationControl`), so nothing runs before an administrator turns it on.
- *   Validations that enforce a rule belong to no group; the rollup automations belong to the
- *   BarnCRM Rollup Builder module.
+ *   Validations that enforce a rule belong to no group.
+ *
+ * A switch may serve only some modules (`onlyWith`): Payments has nothing to take payments for
+ * until a module that charges is installed. Until one is, the switch and its rows are hidden
+ * from BarnCRM Settings and Getting Started and it counts as off everywhere (`isShown`).
  *
  * Saving a switch from the console or Getting Started runs `apply` inside the save
  * (`SettingsService`), as the administrator. While a switch is off its rows in BarnCRM Settings
@@ -31,6 +37,8 @@ public with sharing class FeatureSwitchService {
 	public static final String AFFILIATIONS = 'Affiliations';
 	public static final String PREFERRED_EMAIL = 'PreferredEmail';
 	public static final String GOVERNANCE_HUB = 'GovernanceHub';
+	public static final String ROLLUP_BUILDER = 'RollupBuilder';
+	public static final String PAYMENTS = 'Payments';
 
 	/** Raised for a key that is not a Core switch. */
 	public virtual class FeatureSwitchException extends Exception {
@@ -51,6 +59,11 @@ public with sharing class FeatureSwitchService {
 		public List<String> settingRows = new List<String>();
 		/** The module catalog row that counts only while the switch is on, or null. */
 		public String catalogRow;
+		/**
+		 * The catalog names of the modules the switch serves: until one of them is installed the
+		 * switch is hidden and counts as off. Empty for a switch that serves Core itself.
+		 */
+		public List<String> onlyWithModules = new List<String>();
 
 		Item(String key, String settingKey) {
 			this.key = key;
@@ -76,9 +89,14 @@ public with sharing class FeatureSwitchService {
 			this.catalogRow = rowName;
 			return this;
 		}
+
+		Item onlyWith(List<String> moduleNames) {
+			this.onlyWithModules = moduleNames;
+			return this;
+		}
 	}
 
-	/** The three tools, in the order Getting Started lists them. */
+	/** The five tools, in the order Getting Started lists them. */
 	public static List<Item> tools() {
 		return new List<Item>{
 			new Item(DATA_MANAGER, 'Data_Manager_Enabled__c')
@@ -105,6 +123,31 @@ public with sharing class FeatureSwitchService {
 						'CorporateHub_Reminders_Enabled',
 						'CorporateHub_Reminder_Days',
 						'CorporateHub_Acknowledgment_Days'
+					}
+				),
+			new Item(ROLLUP_BUILDER, 'Rollup_Builder_Enabled__c')
+				.catalog('Rollups')
+				.rows(
+					new List<String>{
+						'Rollup_Definitions',
+						'Rollup_Mode_Default',
+						'Rollup_Processing',
+						'Rollup_Nightly_Run_Hour',
+						'Rollup_Full_Recalc_Day',
+						'Rollup_Large_Parent_Hours'
+					}
+				),
+			new Item(PAYMENTS, 'Payments_Enabled__c')
+				.catalog('Payments')
+				.onlyWith(new List<String>{ 'Giving', 'Events', 'Memberships', 'Projects' })
+				.rows(
+					new List<String>{
+						'Payments_Processor',
+						'Payments_Mode',
+						'Payments_Currency',
+						'Payments_Recurring',
+						'Payments_Event_Retention_Days',
+						'Payments_Setup_Page'
 					}
 				)
 		};
@@ -203,16 +246,56 @@ public with sharing class FeatureSwitchService {
 	@TestVisible
 	private static Boolean unsavedIsOnInTests = true;
 
-	/** Whether the switch is on: its saved value, else its shipped default (off). */
+	/**
+	 * Test seam: Core's tests run where no module that a switch serves may be installed, so a
+	 * switch with `onlyWith` modules reads as shown there, unless a test of the hiding turns
+	 * this off.
+	 */
+	@TestVisible
+	private static Boolean onlyWithIsMetInTests = true;
+
+	/**
+	 * Whether the switch is on: shown (`isShown`) and its saved value, else its shipped default
+	 * (the Default Value of its Setting Definition row).
+	 */
 	public static Boolean isOn(String key) {
 		Item feature = item(key);
 		if (feature == null) {
 			return false;
 		}
-		if (Test.isRunningTest() && unsavedIsOnInTests && !SettingStore.has(feature.rowName())) {
+		Boolean saved = Test.isRunningTest() &&
+			unsavedIsOnInTests &&
+			!SettingStore.has(feature.rowName())
+			? true
+			: SettingsService.coreFlag(feature.settingKey);
+		return saved && isShown(feature);
+	}
+
+	/**
+	 * Whether the switch shows in BarnCRM Settings and Getting Started: always, unless it serves
+	 * only some modules (`onlyWith`) and none of them is installed.
+	 */
+	public static Boolean isShown(String key) {
+		Item feature = item(key);
+		return feature != null && isShown(feature);
+	}
+
+	private static Boolean isShown(Item feature) {
+		if (feature.onlyWithModules.isEmpty() || (Test.isRunningTest() && onlyWithIsMetInTests)) {
 			return true;
 		}
-		return SettingsService.coreFlag(feature.settingKey);
+		return ModuleDetectionService.anyModulePresent(feature.onlyWithModules);
+	}
+
+	/** The switches Getting Started and BarnCRM Settings show (`isShown`), in order. */
+	public static List<Item> shown() {
+		List<Item> found = new List<Item>();
+		for (Item feature : all()) {
+			if (isShown(feature)) {
+				found.add(feature);
+			}
+		}
+		return found;
 	}
 
 	/** The keys of the switches that are on, lower case. */
@@ -300,7 +383,8 @@ public with sharing class FeatureSwitchService {
 	 * Automation Registry switches follow it on and off; turning Governance Hub on loads its
 	 * templates. Writes records, so the caller sends the store save after it (mixed DML). The jobs
 	 * that read the switch itself wait until the save is in effect (`SettingsService.afterSaved`):
-	 * the household catch-up, and Governance Hub's permission sets.
+	 * the household catch-up, Rollup Builder's catch-up, and the permission sets of Governance
+	 * Hub, Rollup Builder and Payments.
 	 */
 	public static void apply(Map<String, Boolean> changes) {
 		if (changes == null || changes.isEmpty()) {
@@ -328,14 +412,38 @@ public with sharing class FeatureSwitchService {
 	}
 
 	/**
-	 * The module catalog rows, lower case, of the switches that are off: the module seams and
-	 * the access sync skip them (`ModuleExtensions`), and the module list leaves them out.
+	 * The module catalog rows, lower case, of the switches that are off (a switch not shown is
+	 * off): the module seams and the access sync skip them (`ModuleExtensions`), their automations
+	 * stop (`AutomationControl`), and the module list leaves them out.
 	 */
 	public static Set<String> catalogRowsOff() {
 		Set<String> names = new Set<String>();
 		for (Item feature : all()) {
 			if (feature.catalogRow != null && !isOn(feature.key)) {
 				names.add(feature.catalogRow.toLowerCase());
+			}
+		}
+		return names;
+	}
+
+	/**
+	 * The catalog rows of the switches that serve this module (`onlyWith`) and are on: a
+	 * module's install gives their permission sets too, since the switch shows from then on.
+	 */
+	public static List<String> catalogRowsServing(String moduleName) {
+		List<String> names = new List<String>();
+		if (String.isBlank(moduleName)) {
+			return names;
+		}
+		for (Item feature : all()) {
+			if (feature.catalogRow == null || !isOn(feature.key)) {
+				continue;
+			}
+			for (String served : feature.onlyWithModules) {
+				if (served.equalsIgnoreCase(moduleName)) {
+					names.add(feature.catalogRow);
+					break;
+				}
 			}
 		}
 		return names;
@@ -354,11 +462,17 @@ public with sharing class FeatureSwitchService {
 		return names;
 	}
 
-	/** The Setting Definition DeveloperNames hidden because their switch is off. */
+	/**
+	 * The Setting Definition DeveloperNames hidden because their switch is off, and the switch
+	 * itself too when it is not shown (`isShown`).
+	 */
 	public static Set<String> hiddenSettingRows() {
 		Set<String> hidden = new Set<String>();
 		for (Item feature : all()) {
-			if (!isOn(feature.key)) {
+			if (!isShown(feature)) {
+				hidden.add(feature.rowName());
+				hidden.addAll(feature.settingRows);
+			} else if (!isOn(feature.key)) {
 				hidden.addAll(feature.settingRows);
 			}
 		}

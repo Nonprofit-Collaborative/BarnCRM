@@ -15,9 +15,7 @@
 @NamespaceAccessible
 public with sharing class ModuleManagerService {
 	public static final String STATUS_NOT_INSTALLED = 'NotInstalled';
-	@NamespaceAccessible
 	public static final String STATUS_OFF = 'Off';
-	@NamespaceAccessible
 	public static final String STATUS_ON = 'On';
 
 	private static final String CORE = 'Core';
@@ -68,7 +66,6 @@ public with sharing class ModuleManagerService {
 			'Stewardship_Plan_Template__c',
 			'Tribute__c'
 		},
-		'Rollups' => new List<String>{ 'Rollup_Definition__c', 'Rollup_Queue__c' },
 		'Volunteers' => new List<String>{
 			'Job_Skill__c',
 			'Shift_Schedule__c',
@@ -136,7 +133,6 @@ public with sharing class ModuleManagerService {
 		},
 		'Portal' => new List<String>{ 'Portal__c', 'Portal_Access__c', 'Portal_Session__c' },
 		'Connector' => new List<String>{ 'Connector_Recipe__c', 'Connector_Run__c', 'Connector_Connection__c' },
-		'Payments' => new List<String>{ 'Payment__c', 'Payment_Event__c' },
 		'Scholarships' => new List<String>{
 			'Application_Review__c',
 			'Award__c',
@@ -192,7 +188,6 @@ public with sharing class ModuleManagerService {
 	 * `@AuraEnabled` field (see HealthCheckService), so the module tests read them through the
 	 * `@NamespaceAccessible` getters below, on a row they get from `getModules()`.
 	 */
-	@NamespaceAccessible
 	public class ModuleStatus {
 		@AuraEnabled
 		public String name;
@@ -235,17 +230,14 @@ public with sharing class ModuleManagerService {
 		@AuraEnabled
 		public String adminTabs;
 
-		@NamespaceAccessible
 		public String getName() {
 			return name;
 		}
 
-		@NamespaceAccessible
 		public String getStatus() {
 			return status;
 		}
 
-		@NamespaceAccessible
 		public Boolean getCanSwitch() {
 			return canSwitch;
 		}
@@ -263,7 +255,6 @@ public with sharing class ModuleManagerService {
 	}
 
 	/** The modules this org is offered, in catalog order. */
-	@NamespaceAccessible
 	public static List<ModuleStatus> getModules() {
 		Set<String> off = turnedOff();
 		Set<String> setupRan = ModuleSetups.ran();

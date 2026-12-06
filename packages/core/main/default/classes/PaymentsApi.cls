@@ -1,5 +1,5 @@
 /**
- * The payment seam (the module README, "The
+ * The payment seam (the Core README, "The
  * Payment Seam"). A module that charges builds this class by name
  * (`NamespaceUtil.build('PaymentsApi', Callable.class, context)`) and calls:
  *
@@ -7,7 +7,8 @@
  *                    payerName?, payerEmail?, personId?, sourceRecordId?, listener?, detail? }
  *                  returns { paymentId, checkoutUrl, status, reference }
  *   getPayment     { paymentId } returns the payment map, or null
- *   isReady        { processor?, recurring? } returns true when that processor is connected
+ *   isReady        { processor?, recurring? } returns true when Payments is on (its switch in
+ *                  BarnCRM Settings) and that processor is connected
  *                  (and, with recurring true, that it is Stripe and Automatic Recurring
  *                  Payments is on)
  *   updateCard     { subscriptionId, customerId, returnUrl } returns { url }, Stripe's own page
@@ -94,6 +95,10 @@ public with sharing class PaymentsApi implements Callable {
 				];
 			}
 			when 'isReady' {
+				// Off in BarnCRM Settings (or no module that charges is here): no paid option.
+				if (!FeatureSwitchService.isOn(FeatureSwitchService.PAYMENTS)) {
+					return false;
+				}
 				Object named = given.get('processor');
 				String processor = named == null ? PaymentService.defaultProcessor() : String.valueOf(named);
 				return PaymentService.isReady(processor) &&

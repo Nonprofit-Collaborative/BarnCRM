@@ -52,7 +52,6 @@ public with sharing class NightlyJobs {
 	 * Sets `stepsOverride` from a module's test, where `@TestVisible` does not reach once the
 	 * packages are separate. Does nothing outside a test.
 	 */
-	@NamespaceAccessible
 	public static void overrideStepsForTest(List<NightlyStep> steps) {
 		if (Test.isRunningTest()) {
 			stepsOverride = steps;

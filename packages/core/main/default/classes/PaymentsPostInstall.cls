@@ -1,5 +1,7 @@
 /**
- * What the BarnCRM Payments module does at install and at every upgrade.
+ * What Payments sets up at every Core install and upgrade while its switch is on and shown
+ * (`CorePostInstall`; a module that charges installed later brings its sets with its own access
+ * sync, `ModuleAccessSyncs.setUp`).
  *
  * Each step is safe to run twice and none can abort an install, since every failure is written
  * to the Error Log instead:
@@ -12,20 +14,10 @@
  * secrets are entered on the processor's External Credential in Setup and Check Connection on
  * Payments Setup connects it, so a fresh install takes no payment.
  */
-@NamespaceAccessible
-public with sharing class PaymentsPostInstall implements InstallHandler, ModuleSetup {
+public with sharing class PaymentsPostInstall implements ModuleSetup {
 	public static final String MODULE_KEY = 'Payments';
 
-	/** Called by the platform after the module is installed or upgraded. */
-	public void onInstall(InstallContext context) {
-		if (context == null) {
-			return;
-		}
-		runSetup(context.installerId());
-	}
-
-	/** Built by name from Core (`ModuleSetups`) for Finish Setup, so it needs a public constructor. */
-	@NamespaceAccessible
+	/** Built by `CorePostInstall`, so it needs a public constructor. */
 	public PaymentsPostInstall() {
 		// Nothing to set up: every step runs in runSetup.
 	}

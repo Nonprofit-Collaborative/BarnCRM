@@ -41,6 +41,22 @@
         <value>Governance Hub</value>
     </labels>
     <labels>
+        <fullName>Core_Feature_RollupBuilder_Name</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Name of the Rollup Builder feature in Settings, General.</shortDescription>
+        <value>Rollup Builder</value>
+    </labels>
+    <labels>
+        <fullName>Core_Feature_Payments_Name</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Name of the Payments feature in Settings, General.</shortDescription>
+        <value>Payments</value>
+    </labels>
+    <labels>
         <fullName>Core_Feature_TurnOn</fullName>
         <categories>Core</categories>
         <language>en_US</language>

@@ -20,7 +20,6 @@
  */
 @NamespaceAccessible
 public with sharing class AutomationControl {
-	@NamespaceAccessible
 	public static final String PAUSE_SETTING_NAME = 'Automation Paused Until';
 	// Bare, and correctly so: a custom permission defined in the same package resolves without a
 	// namespace prefix, so this is not the B5 problem that TriggerHandler.getName had.
@@ -107,7 +106,6 @@ public with sharing class AutomationControl {
 	 * switch it. Written through `AutomationSettingsWriter` like the shipped rows:
 	 * the caller builds every value from describe and its own labels, never from typed input.
 	 */
-	@NamespaceAccessible
 	public static void ensureSwitch(String automationName, String switchLabel, String objectName, String description) {
 		if (String.isBlank(automationName)) {
 			throw new AutomationControlException(BarnHelp.text('Core', 'Core_Automation_NameRequired'));
@@ -261,7 +259,7 @@ public with sharing class AutomationControl {
 	/**
 	 * Totals queued during the pause wait for a processor that the pause stopped from starting
 	 * (ROLLUPS-7). Resuming starts it; a failure is logged, never in the way of the resume.
-	 * Without the Rollup Builder module nothing waits.
+	 * While Rollup Builder is turned off nothing waits.
 	 */
 	private static void startWaitingRollups() {
 		try {
@@ -480,15 +478,16 @@ public with sharing class AutomationControl {
 	/**
 	 * A module turned off in the Module Manager stops every automation its registry rows name,
 	 * except one that always runs, whatever that automation's own switch says; the
-	 * switch keeps its value for when the module is turned on again.
-	 * The registry is read
-	 * only when some module is off.
+	 * switch keeps its value for when the module is turned on again. A Core tool with a catalog
+	 * row (Rollup Builder, Payments, Governance Hub) stops the rows naming it the same way while
+	 * its switch is off. The registry is read only when some module or such tool is off.
 	 */
 	private static void loadOffByModule() {
 		// A Core feature that is not turned on yet stops its automations the same way
 		// (features are off on a new install until turned on).
 		offByModule = FeatureSwitchService.automationsOff();
 		Set<String> modulesOff = ModuleManagerService.turnedOff();
+		modulesOff.addAll(FeatureSwitchService.catalogRowsOff());
 		if (modulesOff.isEmpty()) {
 			return;
 		}

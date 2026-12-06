@@ -43,7 +43,7 @@ public with sharing class GivingDonations implements Callable {
 		// Built by name by BarnCRM Payments, so it needs a public constructor.
 	}
 
-	/** The Payments seam; raises when Payments is not installed. */
+	/** The Payments seam; raises when it cannot be built. */
 	public static Callable payments() {
 		Callable found = paymentsForTest != null
 			? paymentsForTest
@@ -54,7 +54,7 @@ public with sharing class GivingDonations implements Callable {
 		return found;
 	}
 
-	/** Whether Payments is installed and its default processor's keys are entered. */
+	/** Whether Payments is turned on and its default processor's keys are entered. */
 	public static Boolean paymentsReady() {
 		try {
 			return payments().call('isReady', new Map<String, Object>()) == true;

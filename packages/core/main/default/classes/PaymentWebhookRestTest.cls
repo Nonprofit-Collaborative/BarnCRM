@@ -82,7 +82,7 @@ private class PaymentWebhookRestTest {
 				'checkout.session.completed',
 				new Map<String, Object>()
 			);
-			TestDataFactory.putSetting('Modules_Turned_Off__c', 'Payments');
+			TestDataFactory.putSetting('Payments_Enabled__c', false);
 
 			Assert.areEqual(503, stripe(body), 'Not taken while Payments is off');
 			Assert.areEqual(
@@ -92,7 +92,7 @@ private class PaymentWebhookRestTest {
 			);
 			Assert.areEqual(0, storedEvents(), 'Nothing stored');
 
-			TestDataFactory.putSetting('Modules_Turned_Off__c', null);
+			TestDataFactory.putSetting('Payments_Enabled__c', true);
 			Assert.areEqual(200, stripe(body), 'Sent again once it is on, it is stored');
 			Assert.areEqual(1, storedEvents(), 'Once');
 		}

@@ -127,9 +127,9 @@ private class ModuleManagerControllerTest {
 					Sort_Order__c = 20
 				),
 				new BarnCRM_Module__mdt(
-					DeveloperName = 'Rollups',
+					DeveloperName = 'Events',
 					Editions__c = 'Standard;Nonprofit',
-					Package_Folder__c = 'rollups',
+					Package_Folder__c = 'events',
 					Sort_Order__c = 10
 				)
 			};
@@ -151,7 +151,7 @@ private class ModuleManagerControllerTest {
 				nonprofit.put(module.name, module.nonprofitOnly);
 			}
 			Assert.isTrue(nonprofit.get('Volunteers'), 'A module only the Nonprofit Edition offers');
-			Assert.isFalse(nonprofit.get('Rollups'), 'A module both editions offer');
+			Assert.isFalse(nonprofit.get('Events'), 'A module both editions offer');
 			Assert.isFalse(nonprofit.get('Core'), 'Core is never nonprofit only');
 			Assert.areEqual(
 				2,
@@ -190,26 +190,27 @@ private class ModuleManagerControllerTest {
 		System.runAs(TestUsers.admin()) {
 			volunteersInstalled();
 			OtherRollupTools.overrideForTest(new Set<String>{ OtherRollupTools.DLRS_NAMESPACE });
+			TestDataFactory.putSetting('Rollup_Builder_Enabled__c', false);
+			ModuleDetectionService.givingPresentOverride = false;
 
 			ModuleManagerController.ManagerState volunteersOnly = ModuleManagerController.getState();
 			ModuleDetectionService.givingPresentOverride = true;
 			ModuleManagerController.ManagerState withGiving = ModuleManagerController.getState();
+			ModuleDetectionService.givingPresentOverride = false;
+			TestDataFactory.putSetting('Rollup_Builder_Enabled__c', true);
+			ModuleManagerController.ManagerState withRollupBuilder = ModuleManagerController.getState();
 
-			// Rollup Builder is found by its own object, so an org that has it is told too.
-			Boolean rollupsHere = false;
-			for (ModuleManagerService.ModuleStatus module : volunteersOnly.modules) {
-				rollupsHere |= module.name == 'Rollups' && module.status != ModuleManagerService.STATUS_NOT_INSTALLED;
-			}
-			Assert.areEqual(
-				rollupsHere ? 1 : 0,
-				volunteersOnly.otherRollupTools.size(),
-				'Volunteers calculates no totals, so DLRS is mentioned only beside Rollup Builder'
+			List<String> dlrs = new List<String>{ BarnHelp.text('Core', 'Core_OtherRollupTools_Dlrs') };
+			Assert.isTrue(
+				volunteersOnly.otherRollupTools.isEmpty(),
+				'Volunteers calculates no totals and Rollup Builder is off, so DLRS is not mentioned'
 			);
 			Assert.areEqual(
-				new List<String>{ BarnHelp.text('Core', 'Core_OtherRollupTools_Dlrs') },
+				dlrs,
 				withGiving.otherRollupTools,
 				'With Giving installed, the page says DLRS is a separate tool'
 			);
+			Assert.areEqual(dlrs, withRollupBuilder.otherRollupTools, 'And with Rollup Builder on');
 		}
 	}
 

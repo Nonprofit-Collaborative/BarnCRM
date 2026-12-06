@@ -1,8 +1,8 @@
 /**
- * Tests for RollupsPostInstall: Maria installs the Rollup Builder module and the shipped rollups
- * are in the org when she gets there, an upgrade changes none she edited, a bad shipped row
- * never breaks the install, and she can open the Rollup Builder straight away. Moved from
- * CorePostInstallTest with the engine.
+ * Tests for RollupsPostInstall: Maria installs BarnCRM Core and the shipped rollups are in the
+ * org when she gets there, an upgrade changes none she edited, a bad shipped row never breaks
+ * the install, and she can open the Rollup Builder straight away. `CorePostInstall` runs these
+ * steps at every install and upgrade.
  */
 @IsTest(testFor='ApexClass:RollupsPostInstall')
 private class RollupsPostInstallTest {
@@ -15,48 +15,19 @@ private class RollupsPostInstallTest {
 		return TestUsers.adminWith(RollupsPostInstall.ADMIN_PERMISSION_SET);
 	}
 
-	/** The person who installs the module in one test, holding no BarnCRM access yet. */
+	/** The person who installs Core in one test, holding no BarnCRM access yet. */
 	private static Id newInstaller() {
 		return TestDataFactory.createUser('Installer', new List<String>()).Id;
 	}
 
+	/** What Core's install runs for Rollup Builder. */
 	private static void install(RollupsPostInstall handler, Id installerId) {
-		handler.onInstall(new InstallBy(installerId, null));
+		handler.runSetup(installerId);
 	}
 
+	/** What Core's upgrade runs for Rollup Builder: the same steps again. */
 	private static void upgrade(RollupsPostInstall handler, Id installerId) {
-		handler.onInstall(new InstallBy(installerId, new Version(1, 0)));
-	}
-
-	/** What the platform tells an install handler, with the installer stated. */
-	private class InstallBy implements InstallContext {
-		private final Id installer;
-		private final Version previous;
-
-		InstallBy(Id installer, Version previous) {
-			this.installer = installer;
-			this.previous = previous;
-		}
-
-		public Id organizationId() {
-			return UserInfo.getOrganizationId();
-		}
-
-		public Id installerId() {
-			return installer;
-		}
-
-		public Version previousVersion() {
-			return previous;
-		}
-
-		public Boolean isUpgrade() {
-			return previous != null;
-		}
-
-		public Boolean isPush() {
-			return false;
-		}
+		handler.runSetup(installerId);
 	}
 
 	/**
@@ -234,19 +205,6 @@ private class RollupsPostInstallTest {
 				'The technical detail names what the platform refused.'
 			);
 			Assert.areEqual(1, adminSetsHeldBy(installer), 'And the rest of the install ran.');
-		}
-	}
-
-	@IsTest
-	static void aMissingContextChangesNothing() {
-		System.runAs(admin()) {
-			RollupSelector.defaultsOverride = new List<Rollup_Definition_Default__mdt>{ memberCountDefault() };
-
-			Test.startTest();
-			new RollupsPostInstall().onInstall(null);
-			Test.stopTest();
-
-			Assert.areEqual(0, [SELECT COUNT() FROM Rollup_Definition__c], 'Nothing ran.');
 		}
 	}
 

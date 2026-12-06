@@ -46,7 +46,7 @@ public with sharing class HubController {
 		public Integer stepsCompleted;
 		@AuraEnabled
 		public Integer stepsTotal;
-		/** True when the Rollup Builder module is installed; overdue rollups are reported only then. */
+		/** True while Rollup Builder is turned on; overdue rollups are reported only then. */
 		@AuraEnabled
 		public Boolean rollupsInstalled;
 		@AuraEnabled
@@ -338,12 +338,15 @@ public with sharing class HubController {
 	/**
 	 * "Rollups last completed", and whether the nightly run is overdue.
 	 * Optional like the rest: an org where the rollup engine cannot answer loses a row, not the
-	 * page. Without the Rollup Builder module there is no row.
+	 * page. While Rollup Builder is turned off in BarnCRM Settings there is no row.
 	 */
 	private static void readRollupFreshness(HomeModel model) {
 		model.rollupsInstalled = false;
 		model.rollupsStale = false;
 		try {
+			if (!FeatureSwitchService.isOn(FeatureSwitchService.ROLLUP_BUILDER)) {
+				return;
+			}
 			RollupEngineExtension engine = RollupEngineExtensions.find();
 			if (engine == null) {
 				return;

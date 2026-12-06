@@ -116,7 +116,7 @@ public with sharing class DataProtectedFields {
 
 	/**
 	 * Set only by tests: the rollup target fields by object to read in place of the ones the
-	 * Rollup Builder module reports (`RollupEngineExtension.targetFieldsByObject`).
+	 * rollup engine reports (`RollupEngineExtension.targetFieldsByObject`).
 	 */
 	@TestVisible
 	private static Map<String, Set<String>> targetsOverride;
@@ -331,8 +331,8 @@ public with sharing class DataProtectedFields {
 	}
 
 	/**
-	 * What the Rollup Builder module reports, or nothing when it is absent or fails. A failing
-	 * module is logged and costs only its targets, as at every other engine seam caller.
+	 * What the rollup engine reports, or nothing when it cannot be built or fails. A failure is
+	 * logged and costs only its targets, as at every other engine seam caller.
 	 */
 	private static Map<String, Set<String>> reportedRollupTargets() {
 		try {

@@ -8,11 +8,9 @@
  * segment by segment from the counted object; a `{Household}` token stops the walk, because the
  * household is resolved by HouseholdService, not by a field.
  */
-@NamespaceAccessible
 public with sharing class RollupsWhereUsedExtension implements WhereUsedExtension {
 	private static final String KIND = 'rollup';
 
-	@NamespaceAccessible
 	public RollupsWhereUsedExtension() {
 		// Built by name from Core (ModuleExtensions), so it needs a public constructor.
 	}

@@ -37,7 +37,6 @@ public with sharing class RollupService {
 	public static final String FRESHNESS_FIELD = 'Rollups_Last_Calculated__c';
 
 	/** The hours after which the Hub calls the nightly run overdue. */
-	@NamespaceAccessible
 	public static final Integer STALE_AFTER_HOURS = 36;
 
 	private static final String CONTEXT_REAL_TIME = 'RollupService.runRealTime';
@@ -85,24 +84,25 @@ public with sharing class RollupService {
 	 */
 	private static final Integer QUERIES_PER_TARGET = 4;
 
-	/** The module's name on the Module Manager. */
+	/** Rollup Builder's catalog name: its access sets, seams and run-state rows. */
 	@NamespaceAccessible
 	public static final String MODULE_NAME = 'Rollups';
 
 	/**
-	 * Whether BarnCRM Rollup Builder is turned off on the Module Manager.
+	 * Whether Rollup Builder is turned off in BarnCRM Settings (its Core switch,
+	 * `FeatureSwitchService.ROLLUP_BUILDER`, on by default).
 	 * While it is, every entry point of the engine returns without doing anything: the trigger
 	 * handler on every object that registers it (Giving's rows too), the Flow action, Core's
 	 * merge and queue calls, the Rollup Queue processor, the nightly and full runs (and the
-	 * passes they chain) and the scheduler. Nothing is processed and queued entries wait; Turn
-	 * on drains them and recalculates every active rollup (`catchUpAfterTurnedOn`).
+	 * passes they chain) and the scheduler. Nothing is processed and queued entries wait; turning
+	 * it on drains them and recalculates every active rollup (`catchUpAfterTurnedOn`).
 	 */
 	@NamespaceAccessible
 	public static Boolean isTurnedOff() {
-		return ModuleManagerService.turnedOff().contains(MODULE_NAME.toLowerCase());
+		return !FeatureSwitchService.isOn(FeatureSwitchService.ROLLUP_BUILDER);
 	}
 
-	/** Whether the engine must not run now: automation paused, or the module turned off. */
+	/** Whether the engine must not run now: automation paused, or Rollup Builder turned off. */
 	public static Boolean isStopped() {
 		return AutomationControl.isPaused() || isTurnedOff();
 	}
@@ -138,10 +138,10 @@ public with sharing class RollupService {
 	}
 
 	/**
-	 * Puts every total right after the module is turned on again (owner
+	 * Puts every total right after Rollup Builder is turned on again (owner
 	 * decision: totals are right after Turn on): starts the processor for the entries that
 	 * waited, and a full recalculation of every active rollup, since nothing recorded the saves
-	 * made while it was off. Core's Module Manager calls this through the engine seam.
+	 * made while it was off. Run once the switch's save is in effect (`SettingsService.afterSaved`).
 	 */
 	public static void catchUpAfterTurnedOn() {
 		if (isTurnedOff()) {
@@ -315,7 +315,6 @@ public with sharing class RollupService {
 	 * @param targetObject the entity whose totals the merge changed
 	 * @param survivorIds the records of that entity that survived the merge
 	 */
-	@NamespaceAccessible
 	public static void runForSurvivors(String targetObject, Set<Id> survivorIds) {
 		Schema.SObjectType targetType = SettingsService.typeByName(targetObject);
 		if (targetType == null || survivorIds == null || survivorIds.isEmpty() || isTurnedOff()) {
@@ -926,7 +925,6 @@ public with sharing class RollupService {
 	// ------------------------------------------------------------------------------- freshness
 
 	/** When the rollups were last calculated across every active definition. */
-	@NamespaceAccessible
 	public static Datetime lastCalculated() {
 		return RollupSelector.lastCalculatedAcrossActive();
 	}
@@ -935,7 +933,6 @@ public with sharing class RollupService {
 	 * True when rollups are defined (at least one active) and have not completed inside the
 	 * freshness window. An org with no active rollup has nothing to be overdue.
 	 */
-	@NamespaceAccessible
 	public static Boolean isStale() {
 		Datetime latest = lastCalculated();
 		if (latest == null) {

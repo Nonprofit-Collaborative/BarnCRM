@@ -836,10 +836,11 @@ public with sharing class SettingsService {
 	 * What a Core save does once its deployment has succeeded (SettingValueDeployCallback): the
 	 * account tabs people see follow their setting, the seasonal job follows its switch, the rollup
 	 * engine hears of every change, and organization flags follow the organization
-	 * record type. A module turned on in the Module Manager, and Governance Hub turned on, give
-	 * their permission sets to BarnCRM's roles, Governance Hub's admin sets also to `savedBy`;
-	 * turning household upkeep on gives a household to everyone added while it was off. These wait
-	 * for the deployment because each job reads the switch it follows.
+	 * record type. A module turned on in the Module Manager, and Governance Hub, Rollup Builder or
+	 * Payments turned on, give their permission sets to BarnCRM's roles, Governance Hub's admin
+	 * sets also to `savedBy`; turning household upkeep on gives a household to everyone added
+	 * while it was off, and turning Rollup Builder on drains its waiting queue and recalculates
+	 * every rollup. These wait for the deployment because each job reads the switch it follows.
 	 *
 	 * @param savedBy the person who saved, or null
 	 */
@@ -869,6 +870,15 @@ public with sharing class SettingsService {
 			installerKey = CorporateHubPostInstall.MODULE_KEY;
 			modulesOn.add(installerKey);
 		}
+		Boolean rollupsOn = jsonByKey.get('rollup_builder_enabled__c') == 'true';
+		if (rollupsOn) {
+			modulesOn.add(RollupService.MODULE_NAME);
+		}
+		if (
+			jsonByKey.get('payments_enabled__c') == 'true' && FeatureSwitchService.isOn(FeatureSwitchService.PAYMENTS)
+		) {
+			modulesOn.add(PaymentsPostInstall.MODULE_KEY);
+		}
 		// One queued job for the tabs and the modules: this transaction may not queue many.
 		Boolean tabs = jsonByKey.containsKey('account_tabs__c');
 		if (!modulesOn.isEmpty()) {
@@ -878,6 +888,14 @@ public with sharing class SettingsService {
 		}
 		if (jsonByKey.get('households_enabled__c') == 'true') {
 			HouseholdCatchUpBatch.enqueue();
+		}
+		if (rollupsOn) {
+			try {
+				RollupService.catchUpAfterTurnedOn();
+			} catch (Exception busy) {
+				// Logged; the nightly run and Recalculate all catch up later.
+				ErrorLogger.log(busy, 'RollupService.catchUpAfterTurnedOn');
+			}
 		}
 		if (jsonByKey.containsKey('organization_record_type__c')) {
 			try {

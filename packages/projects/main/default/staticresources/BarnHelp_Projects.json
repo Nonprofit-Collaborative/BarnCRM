@@ -244,7 +244,7 @@
     "Projects_Invoice_RetainerLine": "Retainer for {0}",
     "Projects_Invoice_PdfLabels": "Invoice|Bill To|Invoice Date|Due Date|Period|Total|Amount Paid|Balance Due|Notes",
     "Projects_Invoice_PdfColumns": "Description|Date|Quantity|Unit Price|Amount",
-    "Projects_Invoice_OnlineOff": "Online payment is not available: turn on Take invoice payments online in BarnCRM Settings, Projects, and install and set up the BarnCRM Payments module.",
+    "Projects_Invoice_OnlineOff": "Online payment is not available: turn on Take invoice payments online in BarnCRM Settings, Projects, and turn on and set up Payments.",
     "Projects_Invoice_NothingToPay": "Only a Sent invoice with a balance due can be paid online.",
     "Projects_Invoice_NoEmail": "Choose a Bill To Contact with an email address first.",
     "Projects_Invoice_PaymentDescription": "Invoice {0} for {1}",

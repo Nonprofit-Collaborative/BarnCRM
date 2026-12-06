@@ -73,7 +73,6 @@ public with sharing class HealthCheckService {
 	 */
 	public static final String FIX_KEY_RESTORE_AUTOMATION_SWITCHES = 'restoreAutomationSwitches';
 	public static final String FIX_KEY_RESTORE_IMPORT_TEMPLATES = 'restoreImportTemplates';
-	@NamespaceAccessible
 	public static final String FIX_KEY_SCHEDULE_NIGHTLY_JOBS = 'scheduleNightlyJobs';
 	public static final String FIX_KEY_RESCHEDULE_INACTIVE_OWNER_JOBS = 'rescheduleInactiveOwnerJobs';
 	public static final String FIX_KEY_FILL_MATCH_KEYS = 'fillMatchKeys';
@@ -82,14 +81,12 @@ public with sharing class HealthCheckService {
 	 * What a finding puts between the job names it lists. A job name can hold a comma
 	 * ("Installment top up, 1:15 AM"), so a comma between them would run two jobs together.
 	 */
-	@NamespaceAccessible
 	public static final String JOB_SEPARATOR = '; ';
 
 	/**
 	 * A finding's words for a count: `one` when the count is exactly 1, so it never reads
 	 * "1 households have", and `many` otherwise, a count past a cap included.
 	 */
-	@NamespaceAccessible
 	public static String forCount(Integer count, String one, String many, List<Object> values) {
 		return String.format(count == 1 ? one : many, values);
 	}
@@ -294,7 +291,6 @@ public with sharing class HealthCheckService {
 			return fixTarget;
 		}
 
-		@NamespaceAccessible
 		public List<String> getFixScope() {
 			return fixScope;
 		}
@@ -378,12 +374,10 @@ public with sharing class HealthCheckService {
 			this.sectionStateKey = NamespaceUtil.stateKey(SECTION_STATE_PARAMETER);
 		}
 
-		@NamespaceAccessible
 		public List<Finding> getFindings() {
 			return findings;
 		}
 
-		@NamespaceAccessible
 		public String getFixOutcome() {
 			return fixOutcome;
 		}

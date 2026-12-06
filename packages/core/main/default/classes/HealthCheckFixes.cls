@@ -10,7 +10,6 @@
  * org as it was, and a fix that ran is recorded in the settings change history like any other
  * change made on the console. Acting on a finding needs Manage BarnCRM Settings, checked here.
  */
-@NamespaceAccessible
 public with sharing class HealthCheckFixes {
 	/** What a fix is recorded under in the settings change history, before its button label. */
 	private static final String CHANGE_PREFIX = 'Org Checkup: ';
@@ -34,7 +33,6 @@ public with sharing class HealthCheckFixes {
 	 * @param fixKey which fix, one of the FIX_KEY constants on HealthCheckService or a module's
 	 * @param expectedScope the fix scope the confirmed finding carried
 	 */
-	@NamespaceAccessible
 	public static String apply(String fixKey, List<String> expectedScope) {
 		requireManageSettings();
 		String fixLabel = fixLabel(fixKey);
@@ -77,7 +75,6 @@ public with sharing class HealthCheckFixes {
 	 * The same fix, then every installed module's findings read again with what it did: how a
 	 * module's test presses its own fix without the full report.
 	 */
-	@NamespaceAccessible
 	public static HealthCheckService.Report applyForModules(String fixKey, List<String> expectedScope) {
 		String outcome = apply(fixKey, expectedScope);
 		HealthCheckService.Report report = new HealthCheckService.Report();
@@ -90,7 +87,6 @@ public with sharing class HealthCheckFixes {
 	 * The error a failed fix shows: a message written for a person as it is, anything else
 	 * logged and replaced by the fix failure text.
 	 */
-	@NamespaceAccessible
 	public static AuraHandledException failed(Exception caught, Boolean shown) {
 		return UserErrors.wrap(
 			caught,
@@ -101,7 +97,6 @@ public with sharing class HealthCheckFixes {
 	}
 
 	/** Refuses anyone without Manage BarnCRM Settings, with a sentence they can act on. */
-	@NamespaceAccessible
 	public static void requireManageSettings() {
 		if (!HealthCheckService.canManageSettings()) {
 			throw UserErrors.message(BarnHelp.text('Core', 'Core_HealthCheck_PermissionRequired'));

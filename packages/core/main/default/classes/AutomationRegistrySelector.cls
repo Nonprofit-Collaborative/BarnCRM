@@ -56,10 +56,9 @@ public with sharing class AutomationRegistrySelector {
 	 * cache, across transactions) and returns a long text area cut to 255 characters, which the
 	 * framework never reads. A query here selected the description and so cost one counted SOQL
 	 * in every transaction that fired a BarnCRM trigger.
-	 * The rows come back unordered: `selectForObject` sorts them. The Rollup Builder module reads
+	 * The rows come back unordered: `selectForObject` sorts them. Rollup Builder reads
 	 * them too, to tell which objects have a rollup trigger.
 	 */
-	@NamespaceAccessible
 	public static List<Automation_Registry__mdt> selectForFramework() {
 		if (registryOverride != null) {
 			return registryOverride;

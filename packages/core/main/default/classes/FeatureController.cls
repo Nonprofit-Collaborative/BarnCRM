@@ -1,7 +1,7 @@
 /**
- * The eight Core switches as Getting Started lists them, with their names, descriptions and
- * state, and whether a tool is on, for the tool pages that show an "off" panel until an
- * administrator turns the tool on in BarnCRM Settings.
+ * The Core switches as Getting Started lists them (those shown, `FeatureSwitchService.isShown`),
+ * with their names, descriptions and state, and whether a tool is on, for the tool pages that
+ * show an "off" panel until an administrator turns the tool on in BarnCRM Settings.
  */
 public with sharing class FeatureController {
 	private static final String ERROR_CONTEXT = 'FeatureController';
@@ -35,10 +35,10 @@ public with sharing class FeatureController {
 		}
 	}
 
-	/** Every switch in the order Getting Started lists them, with its state. */
+	/** Every switch shown, in the order Getting Started lists them, with its state. */
 	public static List<FeatureRow> rows() {
 		List<FeatureRow> rows = new List<FeatureRow>();
-		for (FeatureSwitchService.Item item : FeatureSwitchService.all()) {
+		for (FeatureSwitchService.Item item : FeatureSwitchService.shown()) {
 			FeatureRow row = new FeatureRow();
 			row.key = item.key;
 			row.name = nameOf(item.key);
@@ -77,6 +77,12 @@ public with sharing class FeatureController {
 			when 'GovernanceHub' {
 				return System.Label.Core_Feature_GovernanceHub_Name;
 			}
+			when 'RollupBuilder' {
+				return System.Label.Core_Feature_RollupBuilder_Name;
+			}
+			when 'Payments' {
+				return System.Label.Core_Feature_Payments_Name;
+			}
 			when else {
 				return key;
 			}
@@ -108,6 +114,12 @@ public with sharing class FeatureController {
 			}
 			when 'GovernanceHub' {
 				return BarnHelp.text('Core', 'Core_Feature_GovernanceHub_Description');
+			}
+			when 'RollupBuilder' {
+				return BarnHelp.text('Core', 'Core_Feature_RollupBuilder_Description');
+			}
+			when 'Payments' {
+				return BarnHelp.text('Core', 'Core_Feature_Payments_Description');
 			}
 			when else {
 				return null;

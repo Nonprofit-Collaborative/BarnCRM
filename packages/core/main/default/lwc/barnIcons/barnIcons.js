@@ -94,9 +94,9 @@ const ICONS = Object.freeze({
   Hub_Document__c: 'custom:custom49',
   Processing_Activity__c: 'custom:custom55',
   // Payments
-  Payment_Event__c: 'custom:custom95',
-  Payment__c: 'custom:custom40',
-  Payments_Setup: 'custom:custom70',
+  Payment_Event__c: 'custom:custom30',
+  Payment__c: 'custom:custom16',
+  Payments_Setup: 'custom:custom4',
   // Scholarships and Outbound Grants
   Award__c: 'custom:custom51',
   Award_Application__c: 'custom:custom28',
@@ -143,7 +143,7 @@ const ICONS = Object.freeze({
   Service_Delivery__c: 'custom:custom89',
   Session__c: 'custom:custom20',
   // Rollups
-  Rollup_Builder: 'custom:custom63',
+  Rollup_Builder: 'custom:custom79',
   // Volunteers
   Log_Hours: 'custom:custom66',
   Skill__c: 'custom:custom69',

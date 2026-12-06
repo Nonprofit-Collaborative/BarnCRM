@@ -29,8 +29,9 @@
  * that has never chosen one is touched: an upgrade of an org whose administrator has chosen
  * is a no-op here, whatever they chose.
  *
- * The shipped Rollup Definitions are not Core's: the BarnCRM Rollup Builder module creates
- * them from its own post-install script, `RollupsPostInstall`.
+ * Rollup Builder's setup (`RollupsPostInstall`) runs at every install and upgrade: its run-state
+ * rows, the shipped Rollup Definitions and its access sets. Payments' setup
+ * (`PaymentsPostInstall`) runs while its switch is shown and on, as Governance Hub's does while on.
  *
  * The third is to create the switch rows of the Automation page, one per automation the
  * shipped registry names, so the page lists every automation from the first install rather
@@ -211,6 +212,13 @@ public with sharing class CorePostInstall implements InstallHandler, ModuleSetup
 			// BarnCRM's roles (queued). It never throws.
 			if (FeatureSwitchService.isOn(FeatureSwitchService.GOVERNANCE_HUB)) {
 				new CorporateHubPostInstall().runSetup(installerId);
+			}
+			// Rollup Builder's run-state rows, shipped definitions, automation switches and its
+			// sets for BarnCRM's roles (queued; the sync gives nothing while it is off). It never throws.
+			new RollupsPostInstall().runSetup(installerId);
+			// Payments, while shown and on, gives its sets to BarnCRM's roles (queued). It never throws.
+			if (FeatureSwitchService.isOn(FeatureSwitchService.PAYMENTS)) {
+				new PaymentsPostInstall().runSetup(installerId);
 			}
 			SettingsService.markRanWhenSaved(ModuleSetups.CORE);
 			if (installerId != null) {

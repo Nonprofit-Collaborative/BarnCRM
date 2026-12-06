@@ -4,9 +4,7 @@
  * waiting events through an index holding only them. Run before insert and before update by the
  * Core trigger dispatcher through the registry row `Payment_Event_Queue_Key`, which always runs.
  */
-@NamespaceAccessible
 public with sharing class PaymentEventQueueKey extends TriggerHandler {
-	@NamespaceAccessible
 	public PaymentEventQueueKey() {
 		return;
 	}

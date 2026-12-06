@@ -91,6 +91,9 @@
   <tabs>Job_History</tabs>
   <tabs>Message_Log__c</tabs>
   <tabs>Sample_Data</tabs>
+  <tabs>Rollup_Builder</tabs>
+  <tabs>Payments_Setup</tabs>
+  <tabs>Payment_Event__c</tabs>
   <tabs>Error_Log__c</tabs>
   <uiType>Lightning</uiType>
   <workspaceConfig>
@@ -117,6 +120,15 @@
     </mappings>
     <mappings>
       <tab>Sample_Data</tab>
+    </mappings>
+    <mappings>
+      <tab>Rollup_Builder</tab>
+    </mappings>
+    <mappings>
+      <tab>Payments_Setup</tab>
+    </mappings>
+    <mappings>
+      <tab>Payment_Event__c</tab>
     </mappings>
     <mappings>
       <tab>Error_Log__c</tab>

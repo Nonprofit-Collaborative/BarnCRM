@@ -3,5 +3,5 @@
   <description>Create and edit the totals BarnCRM keeps up to date.</description>
   <label>Rollup Builder</label>
   <lwcComponent>rollupBuilder</lwcComponent>
-  <motif>Custom63: Chip</motif>
+  <motif>Custom79: MeasuringTape</motif>
 </CustomTab>

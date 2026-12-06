@@ -52,7 +52,7 @@
     "Giving_Donate_Goal": "Our Goal",
     "Giving_Donate_GoalItem": "What we set out to raise",
     "Giving_Donate_NoGift": "No gift was written for online payment {0}: the payment or the donor could not be found. Check the Form Submission and the payment, then enter the gift by hand.",
-    "Giving_Donate_NoPayments": "BarnCRM Payments is not installed, so online gifts cannot be taken.",
+    "Giving_Donate_NoPayments": "Payments is turned off or not set up, so online gifts cannot be taken.",
     "Giving_Donate_Offline": "Online giving for this appeal is not open right now. Contact us to give.",
     "Giving_Donate_RefundReason": "Refunded through the payment processor",
     "Giving_Donate_TooMany": "A donation page gift was refused: this appeal has started 30 checkouts in the last hour, the most allowed, which can be a sign of card testing. Gifts open again as the hour passes.",

@@ -188,7 +188,6 @@ public with sharing class WhereUsedService {
 		 * The object a lookup field on an object points to (the target object when it is one of
 		 * several), or null when the field is not a lookup or is not there.
 		 */
-		@NamespaceAccessible
 		public String objectOfLookup(String onObject, String lookupField) {
 			String canonical = canonicalObject(onObject);
 			if (canonical == null || String.isBlank(lookupField)) {

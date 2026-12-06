@@ -59,6 +59,34 @@ public with sharing class ModuleDetectionService {
 	}
 
 	/**
+	 * True when any of these modules (catalog names) is installed here, for a Core switch that
+	 * serves only them (`FeatureSwitchService.isShown`). Only module rows count: a Core feature's
+	 * row is never one of them, so the answer never asks a switch and cannot loop back to one.
+	 */
+	public static Boolean anyModulePresent(List<String> moduleNames) {
+		Set<String> announced = null;
+		for (String name : moduleNames == null ? new List<String>() : moduleNames) {
+			if (installedOverride.containsKey(name)) {
+				if (installedOverride.get(name)) {
+					return true;
+				}
+				continue;
+			}
+			if (announced == null) {
+				announced = announcedModules();
+			}
+			BarnCRM_Module__mdt row = catalogRow(name);
+			Boolean here = row == null
+				? announced.contains(name.toLowerCase())
+				: !isCoreFeature(row) && isPresent(row, announced);
+			if (here) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	/**
 	 * Stands in for the shipped module catalog (`BarnCRM_Module__mdt`) in tests. The catalog
 	 * says which editions offer each module and where its installer is; Core never installs
 	 * anything, it only links to Salesforce's installer.

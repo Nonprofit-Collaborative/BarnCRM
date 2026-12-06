@@ -212,7 +212,7 @@ public with sharing class SampleDataModules {
 		if (index >= modules.size()) {
 			// The load has ended. Start the Rollup Queue for any totals of the people and gifts
 			// it saved that are still pending; it starts nothing when none are, and
-			// there is none without the Rollup Builder module.
+			// nothing while Rollup Builder is turned off.
 			RollupEngineExtension engine = RollupEngineExtensions.find();
 			if (engine != null) {
 				engine.startQueuedRecalculation();

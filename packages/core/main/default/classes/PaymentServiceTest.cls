@@ -159,7 +159,9 @@ private class PaymentServiceTest {
 	static void noCheckoutStartsWhilePaymentsIsTurnedOff() {
 		System.runAs(PaymentsTestData.admin()) {
 			PaymentsTestData.connect(PaymentService.STRIPE);
-			TestDataFactory.putSetting('Modules_Turned_Off__c', 'Payments');
+			Assert.isTrue(new PaymentsApi().call('isReady', null) == true, 'Ready while on');
+			TestDataFactory.putSetting('Payments_Enabled__c', false);
+			Assert.isFalse(new PaymentsApi().call('isReady', null) == true, 'A module asking sees no paid option');
 			try {
 				PaymentService.startCheckout(checkout(5));
 				Assert.fail('A checkout must not start while Payments is turned off.');

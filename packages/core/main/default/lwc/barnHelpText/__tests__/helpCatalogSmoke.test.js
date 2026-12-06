@@ -7,9 +7,9 @@ const fs = require('fs');
 const PAGES = [
   'packages/admindata/main/default/lwc/orgOptimizer/orgOptimizer.js',
   'packages/core/main/default/lwc/importWizard/importWizard.js',
-  'packages/rollups/main/default/lwc/rollupWizard/rollupWizard.js'
+  'packages/core/main/default/lwc/rollupWizard/rollupWizard.js'
 ];
-const FOLDERS = { Core: 'core', Rollups: 'rollups' };
+const FOLDERS = { Core: 'core', Rollups: 'core', AdminData: 'admindata' };
 
 function catalogFile(name) {
   const pkg = name.replace('BarnHelp_', '');

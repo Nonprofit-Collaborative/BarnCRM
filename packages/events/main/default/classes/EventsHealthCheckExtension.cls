@@ -6,7 +6,7 @@
  * settings:
  * - no package that serves public pages (BarnCRM Forms) is installed: the pages cannot be shown;
  * - an Open public event names no registration form: its page shows details only;
- * - Take payment online is on but BarnCRM Payments is not installed or its keys are missing.
+ * - Take payment online is on but Payments is turned off or its keys are missing.
  *
  * `@NamespaceAccessible`, public, with a public no-argument constructor, because Core resolves it
  * with `Type.forName`.

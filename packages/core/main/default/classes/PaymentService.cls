@@ -213,7 +213,7 @@ public with sharing class PaymentService {
 	 */
 	public static Payment__c startCheckout(Map<String, Object> args) {
 		// While Payments is turned off its webhooks answer 503, so no new checkout starts.
-		if (ModuleManagerService.turnedOff().contains(PaymentsPostInstall.MODULE_KEY.toLowerCase())) {
+		if (!FeatureSwitchService.isOn(FeatureSwitchService.PAYMENTS)) {
 			throw problem(BarnHelp.text('Payments', 'Payments_Error_TurnedOff'));
 		}
 		Object given = args.get('amount');

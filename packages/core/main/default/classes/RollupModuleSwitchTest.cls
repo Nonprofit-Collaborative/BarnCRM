@@ -1,6 +1,6 @@
 /**
- * Turning BarnCRM Rollup Builder off on the Module Manager stops the whole engine, not only the
- * module's own registry rows: the trigger
+ * Turning Rollup Builder off in BarnCRM Settings stops the whole engine, not only its own
+ * registry rows: the trigger
  * handler wherever another package registers it, the Flow action, Core's merge seam, the queue
  * processor, the nightly and full runs and the scheduler. Recalculate is refused and says why.
  * Turning it on again drains what waited and recalculates every rollup.
@@ -91,13 +91,23 @@ private class RollupModuleSwitchTest {
 		TestDataFactory.useRegistry(new List<Automation_Registry__mdt>{ row });
 	}
 
-	private static ModuleManagerService.ModuleStatus moduleRow() {
-		for (ModuleManagerService.ModuleStatus row : ModuleManagerService.getModules()) {
-			if (row.getName() == RollupService.MODULE_NAME) {
-				return row;
-			}
-		}
-		return null;
+	/** Saves the Turn on Rollup Builder switch off, as an administrator does in BarnCRM Settings. */
+	private static void turnOff() {
+		TestDataFactory.putSetting('Rollup_Builder_Enabled__c', false);
+		AutomationControl.clearCache();
+	}
+
+	/** Saves the switch on and runs what follows once its save is in effect. */
+	private static void turnOn() {
+		TestDataFactory.putSetting('Rollup_Builder_Enabled__c', true);
+		AutomationControl.clearCache();
+		SettingStore.Change change = new SettingStore.Change();
+		change.name = 'Rollup_Builder_Enabled';
+		change.settingName = SettingsService.CORE_SETTINGS_OBJECT + '.Rollup_Builder_Enabled__c';
+		change.oldText = 'false';
+		change.newText = 'true';
+		change.json = 'true';
+		SettingsService.afterSaved(new List<SettingStore.Change>{ change }, UserInfo.getUserId());
 	}
 
 	@IsTest
@@ -106,7 +116,7 @@ private class RollupModuleSwitchTest {
 			insert staffCount();
 			Account employer = organization();
 			handlerRegisteredByAnotherModule();
-			ModuleManagerService.turnOff(RollupService.MODULE_NAME);
+			turnOff();
 
 			Test.startTest();
 			Contact person = TestDataFactory.person(new Contact(LastName = 'Ames', AccountId = employer.Id));
@@ -123,9 +133,11 @@ private class RollupModuleSwitchTest {
 			RollupService.startQueuedRecalculation();
 			Test.stopTest();
 
-			Assert.isTrue(RollupService.isTurnedOff(), 'The module is off');
-			Assert.areEqual(ModuleManagerService.STATUS_OFF, moduleRow().getStatus(), 'The Module Manager says so');
-			Assert.isTrue(moduleRow().getCanSwitch(), 'And offers the switch');
+			Assert.isTrue(RollupService.isTurnedOff(), 'Rollup Builder is off');
+			Assert.isFalse(
+				FeatureSwitchService.isOn(FeatureSwitchService.ROLLUP_BUILDER),
+				'Its switch in BarnCRM Settings says so'
+			);
 			Assert.areEqual(0, countOn(employer.Id), 'No entry point counted Ames');
 			Assert.areEqual(0, [SELECT COUNT() FROM Rollup_Queue__c], 'Nothing was queued');
 			Assert.isNull(nightly, 'The nightly run did not start');
@@ -153,7 +165,7 @@ private class RollupModuleSwitchTest {
 		System.runAs(TestUsers.adminWith('Rollup_Builder_Admin')) {
 			Rollup_Definition__c definition = staffCount();
 			insert definition;
-			ModuleManagerService.turnOff(RollupService.MODULE_NAME);
+			turnOff();
 			List<String> refusals = new List<String>();
 
 			Test.startTest();
@@ -190,7 +202,7 @@ private class RollupModuleSwitchTest {
 	@IsTest
 	static void theBuilderSavesAndSaysItCalculatesOnceItIsOn() {
 		System.runAs(TestUsers.adminWith('Rollup_Builder_Admin')) {
-			ModuleManagerService.turnOff(RollupService.MODULE_NAME);
+			turnOff();
 			RollupBuilderController.Draft draft = new RollupBuilderController.Draft();
 			draft.name = 'Staff count';
 			draft.targetObject = 'Account';
@@ -222,7 +234,7 @@ private class RollupModuleSwitchTest {
 			Account employer = organization();
 			insert TestDataFactory.person(new Contact(LastName = 'Ames', AccountId = employer.Id));
 			Integer queued = pending();
-			ModuleManagerService.turnOff(RollupService.MODULE_NAME);
+			turnOff();
 
 			Test.startTest();
 			System.enqueueJob(new RollupQueue());
@@ -239,7 +251,7 @@ private class RollupModuleSwitchTest {
 		System.runAs(TestUsers.adminWith('Rollup_Builder_Admin')) {
 			insert staffCount();
 			Account employer = organization();
-			ModuleManagerService.turnOff(RollupService.MODULE_NAME);
+			turnOff();
 			// A fifth failed attempt, so the entry is Failed and on the Needs attention list.
 			RollupQueue.retryLater(
 				'Account',
@@ -264,7 +276,7 @@ private class RollupModuleSwitchTest {
 			insert staffCount();
 			Account employer = organization();
 			Account other = organization();
-			ModuleManagerService.turnOff(RollupService.MODULE_NAME);
+			turnOff();
 			// Saved while off: nothing records them, so only a full recalculation counts them.
 			insert new List<Contact>{
 				TestDataFactory.person(new Contact(LastName = 'Ames', AccountId = employer.Id)),
@@ -275,7 +287,7 @@ private class RollupModuleSwitchTest {
 			Assert.areEqual(1, pending(), 'The entry waits while the module is off');
 
 			Test.startTest();
-			ModuleManagerService.turnOn(RollupService.MODULE_NAME);
+			turnOn();
 			Test.stopTest();
 
 			Assert.isFalse(RollupService.isTurnedOff(), 'The module is on');
@@ -293,15 +305,14 @@ private class RollupModuleSwitchTest {
 			insert staffCount();
 			Account employer = organization();
 			handlerRegisteredByAnotherModule();
-			ModuleManagerService.turnOff(RollupService.MODULE_NAME);
-			ModuleManagerService.turnOn(RollupService.MODULE_NAME);
+			turnOff();
+			turnOn();
 
 			Test.startTest();
 			insert TestDataFactory.person(new Contact(LastName = 'Ames', AccountId = employer.Id));
 			Test.stopTest();
 
-			Assert.isFalse(RollupService.isTurnedOff(), 'The module is on');
-			Assert.areEqual(ModuleManagerService.STATUS_ON, moduleRow().getStatus());
+			Assert.isFalse(RollupService.isTurnedOff(), 'Rollup Builder is on');
 			Assert.areEqual(1, countOn(employer.Id), 'Just after the save the queue counted Ames');
 		}
 	}

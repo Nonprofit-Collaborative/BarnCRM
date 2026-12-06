@@ -100,27 +100,42 @@ public with sharing class ModuleAccessSyncs {
 	/**
 	 * What a module's install runs: gives the installer the module's admin sets (those its
 	 * catalog row gives BarnCRM Admin holders), unless they hold them already, then queues the
-	 * sync, which then skips the installer. With no installer, only the sync. Never throws.
+	 * sync, which then skips the installer. With no installer, only the sync. The Core tools
+	 * that serve this module and are on (Payments for a module that charges,
+	 * `FeatureSwitchService.catalogRowsServing`) are synced in the same job, since they show from
+	 * this install on. Never throws.
 	 *
 	 * @param moduleKey the module's catalog key, for example `Programs`
 	 * @param installerId the person to give the admin sets, or null for nobody
 	 */
 	@NamespaceAccessible
 	public static void setUp(String moduleKey, Id installerId) {
-		if (installerId == null) {
-			requestFor(moduleKey);
-		} else if (String.isNotBlank(moduleKey)) {
-			requestWalk(false, new List<String>{ moduleKey }, moduleKey, installerId);
+		if (String.isBlank(moduleKey)) {
+			return;
 		}
+		List<String> companions = new List<String>();
+		try {
+			companions = FeatureSwitchService.catalogRowsServing(moduleKey);
+		} catch (Exception e) {
+			ErrorLogger.log(e, WALK_CONTEXT);
+		}
+		if (installerId == null && companions.isEmpty()) {
+			requestFor(moduleKey);
+			return;
+		}
+		List<String> keys = new List<String>{ moduleKey };
+		keys.addAll(companions);
+		requestWalk(false, keys, installerId == null ? null : moduleKey, installerId);
 	}
 
 	/**
 	 * One slice of each of the module's sets now, then its own step. Returns true when more is
-	 * left. Nothing while the module is turned off.
+	 * left. Nothing while the module is turned off, or while a Core tool's switch is off.
 	 */
 	@NamespaceAccessible
 	public static Boolean syncOnce(String moduleKey) {
-		if (ModuleManagerService.turnedOff().contains(moduleKey.toLowerCase())) {
+		String key = moduleKey.toLowerCase();
+		if (ModuleManagerService.turnedOff().contains(key) || FeatureSwitchService.catalogRowsOff().contains(key)) {
 			return false;
 		}
 		Map<String, List<String>> bySet = ModuleExtensions.setsByPermissionSet(moduleKey);

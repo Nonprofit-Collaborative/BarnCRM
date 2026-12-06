@@ -19,14 +19,12 @@
  * `@NamespaceAccessible`, public, with a public no-argument constructor, because Core resolves it
  * with `Type.forName`.
  */
-@NamespaceAccessible
 public with sharing class PaymentsHealthCheckExtension implements HealthCheckExtension, HealthCheckFixExtension, PublicSiteExtension {
 	@TestVisible
 	private static final String FIX_SCHEDULE = 'payments_processing';
 	public static final String GUEST_PERMISSION_SET = 'Payments_Webhook_Guest';
 	private static final Integer WAIT_MINUTES = 60;
 
-	@NamespaceAccessible
 	public PaymentsHealthCheckExtension() {
 		// Built by name from Core (ModuleExtensions), so it needs a public constructor.
 	}
@@ -35,7 +33,7 @@ public with sharing class PaymentsHealthCheckExtension implements HealthCheckExt
 		List<HealthCheckService.Finding> found = new List<HealthCheckService.Finding>();
 		if (
 			!HealthCheckService.canManageSettings() ||
-			ModuleManagerService.turnedOff().contains(PaymentsPostInstall.MODULE_KEY.toLowerCase()) ||
+			!FeatureSwitchService.isOn(FeatureSwitchService.PAYMENTS) ||
 			!Schema.SObjectType.Payment_Event__c.isAccessible()
 		) {
 			return found;
@@ -54,7 +52,7 @@ public with sharing class PaymentsHealthCheckExtension implements HealthCheckExt
 	}
 
 	/**
-	 * True while Payments is installed and on (Core skips a module turned off): processors send
+	 * True while Payments is on (Core skips a Core tool turned off): processors send
 	 * their news to the Site whatever is set up yet.
 	 */
 	public Boolean servesPublicPages() {

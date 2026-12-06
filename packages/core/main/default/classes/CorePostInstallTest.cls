@@ -109,6 +109,9 @@ private class CorePostInstallTest {
 		}
 	}
 
+	/** The switches that ship on (their Setting Definition's default): Rollup Builder and Payments. */
+	private static final Set<String> SHIPPED_ON = new Set<String>{ 'rollupbuilder', 'payments' };
+
 	@IsTest
 	static void aNewInstallAndAnUpgradeTurnNoSwitchOn() {
 		System.runAs(TestUsers.admin()) {
@@ -124,8 +127,8 @@ private class CorePostInstallTest {
 			install(handler, installer);
 			Test.stopTest();
 
-			Assert.isTrue(onAfterUpgrade.isEmpty(), 'An upgrade turns no switch on');
-			Assert.isTrue(FeatureSwitchService.featuresOn().isEmpty(), 'Nor does a new install');
+			Assert.areEqual(SHIPPED_ON, onAfterUpgrade, 'An upgrade turns no switch on: only those that ship on are');
+			Assert.areEqual(SHIPPED_ON, FeatureSwitchService.featuresOn(), 'Nor does a new install');
 		}
 	}
 
@@ -326,7 +329,11 @@ private class CorePostInstallTest {
 			Test.stopTest();
 
 			SettingsService.clearCaches();
-			Assert.isTrue(FeatureSwitchService.featuresOn().isEmpty(), 'With every switch off, as after an install');
+			Assert.areEqual(
+				SHIPPED_ON,
+				FeatureSwitchService.featuresOn(),
+				'With every switch at its shipped default, as after an install'
+			);
 			Assert.isTrue([SELECT COUNT() FROM Automation_Setting__c] > 0, 'The Automation page lists its switches');
 		}
 	}

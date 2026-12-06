@@ -1,15 +1,14 @@
 /**
  * The rollup engine's Org Checkup findings and its one fix: shipped rollups that are missing, nightly rollups with no
  * nightly run, and a Rollup Queue that failed or stalled. Core finds this class by name
- * (`ModuleExtensions`) and folds the findings into its report; an org without the Rollup
- * Builder module has no rollups, so it has none of these findings.
+ * (`ModuleExtensions`) and folds the findings into its report; while Rollup Builder is turned
+ * off in BarnCRM Settings it is not asked, so there are none of these findings.
  *
  * The checks read organization-wide state and their fix needs the settings permission, so they
  * are asked only of a viewer who may manage settings, as Core's own settings checks are. Each
  * check is isolated: one that throws becomes a single "check failed" finding, under the key it
  * had in Core's report, and the rest still stand.
  */
-@NamespaceAccessible
 public with sharing class RollupsHealthCheckExtension implements HealthCheckExtension, HealthCheckFixExtension {
 	/** The fix that creates the shipped rollups this org does not have. */
 	public static final String FIX_KEY_RESTORE_ROLLUPS = 'restoreShippedRollups';
@@ -18,7 +17,6 @@ public with sharing class RollupsHealthCheckExtension implements HealthCheckExte
 	@TestVisible
 	private static Integer queueStuckAfterMinutes = 60;
 
-	@NamespaceAccessible
 	public RollupsHealthCheckExtension() {
 		// Built by name from Core (ModuleExtensions), so it needs a public constructor.
 	}

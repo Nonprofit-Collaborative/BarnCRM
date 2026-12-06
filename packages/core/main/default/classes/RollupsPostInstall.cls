@@ -1,30 +1,29 @@
 /**
- * What the BarnCRM Rollup Builder module does at install and at every upgrade.
+ * What Rollup Builder sets up at every Core install and upgrade (`CorePostInstall`).
  *
  * Five things, each safe to run twice and none able to abort an install, since every failure
  * is written to the Error Log instead:
  *
- * 1. Create the module's run-state rows, the run lock among them, when the org lacks them. A
+ * 1. Create Rollup Builder's run-state rows, the run lock among them, when the org lacks them. A
  *    row that exists is never touched.
  * 2. Create the shipped Rollup Definitions this org does not have yet, so a fresh org has its
  *    totals without anybody pressing a button, and leave every definition already here exactly
- *    as the administrator left it. The module sees only the shipped defaults
- *    whose source and target are in the org; Giving makes the same call from its own script.
- * 3. Create the switch rows of the Automation page for the module's own automations.
+ *    as the administrator left it. Only the shipped defaults whose source and target are in
+ *    the org count; Giving makes the same call from its own script.
+ * 3. Create the switch rows of the Automation page for Rollup Builder's own automations.
  * 4. Queue the job that gives the installer the Rollup Builder Admin permission set. Queued
  *    because a permission set assignment is a setup object write, and this transaction has
  *    already written ordinary records (mixed DML).
  * 5. Give the Rollup Builder sets to BarnCRM's roles (`ModuleAccessSyncs`, D2), queued for the
  *    same reason. The installer's job runs it after its own grant, so the two never insert the
  *    installer's Rollup Builder Admin at the same moment; with no installer it is queued alone.
+ *    The sync gives nothing while Rollup Builder is turned off in BarnCRM Settings.
  *
- * The steps are `runSetup`, which also adds the module to Core's setup marker and is what
- * Finish Setup runs for a module copied into an org by hand (FS1, `ModuleSetups`).
+ * The steps are `runSetup`, which also adds Rollup Builder's catalog key to Core's setup marker.
  */
-@NamespaceAccessible
-public with sharing class RollupsPostInstall implements InstallHandler, ModuleSetup {
-	/** The module's key in the module catalog and the setup marker. */
-	private static final String MODULE_KEY = 'Rollups';
+public with sharing class RollupsPostInstall implements ModuleSetup {
+	/** Rollup Builder's key in the module catalog and the setup marker. */
+	public static final String MODULE_KEY = 'Rollups';
 
 	@TestVisible
 	private static final String ROLLUP_CONTEXT = 'RollupsPostInstall.ensureRollupDefaults';
@@ -35,27 +34,14 @@ public with sharing class RollupsPostInstall implements InstallHandler, ModuleSe
 	/** The permission set the installer is given. */
 	public static final String ADMIN_PERMISSION_SET = 'Rollup_Builder_Admin';
 
-	/**
-	 * Called by the platform after the module is installed or upgraded.
-	 *
-	 * @param context what the platform knows about this install
-	 */
-	public void onInstall(InstallContext context) {
-		if (context == null) {
-			return;
-		}
-		runSetup(context.installerId());
-	}
-
-	/** Built by name from Core (`ModuleSetups`) for Finish Setup, so it needs a public constructor. */
-	@NamespaceAccessible
+	/** Built by `CorePostInstall`, so it needs a public constructor. */
 	public RollupsPostInstall() {
 		// Nothing to set up: every step runs in runSetup.
 	}
 
 	/**
 	 * The install's steps (see the class comment), with the given person standing in for the
-	 * installer, then the module's key added to the setup marker. Never throws.
+	 * installer, then Rollup Builder's key added to the setup marker. Never throws.
 	 *
 	 * @param installerId the person to give Rollup Builder Admin, or null for nobody
 	 */
@@ -68,7 +54,7 @@ public with sharing class RollupsPostInstall implements InstallHandler, ModuleSe
 		ModuleAccessSyncs.setUp(MODULE_KEY, installerId);
 	}
 
-	/** The module's run-state rows, created at install so two first runs never each make one. */
+	/** Rollup Builder's run-state rows, created at install so two first runs never each make one. */
 	@TestVisible
 	private static final List<String> STATE_NAMES = new List<String>{
 		'Last_Run_Started__c',
@@ -78,7 +64,7 @@ public with sharing class RollupsPostInstall implements InstallHandler, ModuleSe
 	};
 
 	/**
-	 * Creates the module's run-state rows when the org lacks them: the run locks
+	 * Creates Rollup Builder's run-state rows when the org lacks them: the run locks
 	 * (`Rollups.Last_Run_Started__c`, which `RollupLargeParentBatch` locks, and
 	 * `Rollups.Processor_Lock__c`, which each `RollupQueue` run locks), the nightly
 	 * watermark and the processor stamp, each empty, so a row that exists is never changed. The settings themselves need nothing:
