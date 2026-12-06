@@ -22,12 +22,13 @@ Coordinator sets a new person's first status. On an account, the person details 
 account; a household or organization shows its hour totals once it has some. Other apps keep
 their own person page (see Readiness at a glance, under Onboarding requirements).
 
-Hours are entered by staff. When **Require hours approval** is on, a new entry waits as
-**Submitted** until a coordinator approves or rejects it, and only approved hours count in any
-total. Marking a sign-up **Attended** creates its hours for you (the **Create hours from attendance**
-setting, on by default), so nobody types them twice. While automation is paused, attendance
-creates no hours and nothing catches up later: enter those hours by hand. There is no volunteer
-portal: volunteers do not log in.
+Staff enter hours; with Portal Builder, volunteers can also sign up and log their own hours on
+a Volunteer Portal (see [Portal Builder](portal-builder.md)). When **Require hours approval** is
+on, a new entry waits as **Submitted** until a coordinator approves or rejects it, and only
+approved hours count in any total. Marking a sign-up **Attended** creates its hours for you (the
+**Create hours from attendance** setting, on by default), so nobody types them twice. While
+automation is paused, attendance creates no hours and nothing catches up later: enter those
+hours by hand.
 
 This page covers installing the module, who gets which access, its settings, the volunteer
 totals, the coordinator dashboard, the **Sign-Ups** panel on a shift, the **Approve Hours**
@@ -49,7 +50,7 @@ finishes, BarnCRM does five things on its own:
 2. Creates the volunteer totals on the **Rollups** page (see [Volunteer totals](#volunteer-totals)).
 3. Gives you, the person who installed it, the **Volunteers Admin** permission set.
 4. Gives everyone who already has a BarnCRM role the Volunteers permission set for that role
-   (next section). This runs in the background and takes a minute or two in a large org.
+   (next section).
 5. Adds the two shipped letter templates, an hours letter and a certificate (see
    [Hour letters and certificates](#hour-letters-and-certificates)). An upgrade adds only a
    shipped template you do not have, and never changes one you edited.
@@ -98,16 +99,9 @@ and correct everyone's hours to approve or reject them, and manage skills, requi
 onboarding steps. It is not a role: give it on the Access page under **Extra Permissions**, on
 top of the person's role (usually Team Member).
 
-When it happens:
-
-- **At install**, for everyone who already has a role.
-- **When you give a role on the Access page**, within a minute.
-- **When you turn the module back on** in Module Manager, for anyone given a role while it was off.
-- **Every night**, with BarnCRM's Role Access Check, for anyone given a role in Setup rather
-  than on the Access page.
-
-The module only ever gives a set: it never takes one away. If someone leaves a role, remove
-their Volunteers set too, in Setup under **Users**, **Permission Set Assignments**.
+How and when module sets follow roles is explained once, on [Access](access.md). The module
+only ever gives a set: it never takes one away. If someone leaves a role, remove their
+Volunteers set too, in Setup under **Users**, **Permission Set Assignments**.
 
 **Volunteer Hours are private by default.** A Team Member sees the hours they entered
 themselves; a Coordinator or Admin sees everyone's. A Read Only user enters none, so sees no
@@ -170,8 +164,8 @@ Open the **Volunteer Requirements** tab in the BarnCRM Volunteers app (Admins an
 only) and choose the **Not Current** list view to see every step that is not completed or has
 lapsed, or **All Requirements** for every row.
 
-**Show skills and requirements on the person.** BarnCRM Core's person page layout belongs to
-Core, so the module cannot add its lists to it. Add them once, in Setup: **Object Manager**,
+**Show skills and requirements on the person.** The module cannot add its lists to Core's
+person page layout. Add them once, in Setup: **Object Manager**,
 **Contact** (or **Account** where your people are person accounts), **Page Layouts**, open the
 layout your people use, choose **Related Lists**, and drag **Volunteer Skills** and **Volunteer
 Requirements** onto the layout. Save. Team Members and Read Only users never see the
@@ -229,28 +223,27 @@ and delete those entries (or reject them) before you delete the person.
 
 ## Settings
 
-As an admin, open the **Volunteers** section of **BarnCRM Settings**. It shows these
-settings, and each saves org-wide as you change it, like the rest of BarnCRM Settings:
-**Saving...** for a few seconds, then **Your settings are saved.** (see
-[Saving Your Changes](barncrm-settings.md#saving-your-changes)). A setting you never changed uses
-the default below.
+As an admin, open the **Volunteers** section of **BarnCRM Settings**. Each setting's own
+description there explains it, and it saves as you change it (see
+[Saving Your Changes](barncrm-settings.md#saving-your-changes)). The defaults, and when a change
+takes effect:
 
-| Setting | Default | What it does | Takes effect |
+| Setting | Default | Takes effect | More |
 |---|---|---|---|
-| Require hours approval | On | New hours wait as Submitted for a coordinator. Off means an entry counts as soon as it is saved. | Now |
-| Create hours from attendance | On | Marking a sign-up **Attended** writes the hours for that shift, so nobody types them twice. | Now |
-| Weeks ahead to create shifts | 8 | How many weeks ahead recurring schedules keep their shifts created, from 1 to 26. Default: 8. | A longer horizon at the next nightly run or schedule save; a shorter one removes no shift already created |
-| Send shift reminders | Off | Volunteers signed up for a shift get one reminder email before it. See Shift Reminders below. | At the next 7:00 AM run |
-| Days before a shift to remind | 1 | How many days before a shift its reminder goes out, from 1 to 14. Default: 1. | At the next 7:00 AM run |
-| Send unfilled shift nudges | Off | Active volunteers who have helped on a job before get one email when one of its upcoming shifts is still short. See Unfilled Shift Nudges below. | At the next 7:15 AM run |
-| Days before a shift to nudge | 3 | How many days before an unfilled shift its nudge goes out, from 1 to 14. Default: 3. | At the next 7:15 AM run |
-| Value of one volunteer hour | 34.79 | What one hour is worth in your currency. See Value of Volunteer Time below. 0 hides every value. | Now |
-| Send thank-you tasks | Off | A thank-you task when a volunteer reaches an hours milestone or an anniversary. See Thank-You Tasks below. | At the next 7:30 AM run |
-| Hour milestones | 25, 50, 100, 250, 500, 1000 | The total hours that earn a thank-you task, separated by commas. | At the next 7:30 AM run |
-| Waitlist when full | Off | A full shift waitlists new sign-ups and moves them up when a place frees. See Waitlists and Shift Minimums below. | Now |
-| Guardian consent required | Off | A young volunteer's sign-up is flagged and gets a guardian consent step. See Young Volunteers below. | Now |
-| Minor age | 18 | The age below which a volunteer needs guardian consent, from 1 to 21. | Now |
-| Self-service profile form | Empty | The public form volunteers use on their personal page. See Public Sign-Up Page below. While it is empty, volunteers get no personal page: reminders carry no link to one and the public page offers no profile form. | At the next 7:00 AM reminder run |
+| Require hours approval | On | Now | [Approving Hours](#approving-hours) |
+| Create hours from attendance | On | Now | [Logging Hours](#logging-hours) |
+| Weeks ahead to create shifts | 8 | A longer horizon at the next nightly run or schedule save; a shorter one removes no shift already created | [Recurring Shifts](#recurring-shifts) |
+| Send shift reminders | Off | At the next 7:00 AM run | [Shift Reminders](#shift-reminders) |
+| Days before a shift to remind | 1 | At the next 7:00 AM run | [Shift Reminders](#shift-reminders) |
+| Send unfilled shift nudges | Off | At the next 7:15 AM run | [Unfilled Shift Nudges](#unfilled-shift-nudges) |
+| Days before a shift to nudge | 3 | At the next 7:15 AM run | [Unfilled Shift Nudges](#unfilled-shift-nudges) |
+| Value of one volunteer hour | 34.79 | Now | [Value of Volunteer Time](#value-of-volunteer-time) |
+| Send thank-you tasks | Off | At the next 7:30 AM run | [Thank-You Tasks](#thank-you-tasks) |
+| Hour milestones | 25, 50, 100, 250, 500, 1000 | At the next 7:30 AM run | [Thank-You Tasks](#thank-you-tasks) |
+| Waitlist when full | Off | Now | [Waitlists and Shift Minimums](#waitlists-and-shift-minimums) |
+| Guardian consent required | Off | Now | [Young Volunteers and Guardian Consent](#young-volunteers-and-guardian-consent) |
+| Minor age | 18 | Now | [Young Volunteers and Guardian Consent](#young-volunteers-and-guardian-consent) |
+| Self-service profile form | Empty (no personal page) | At the next 7:00 AM reminder run | [Public Sign-Up Page](#public-sign-up-page) |
 
 ## Value of Volunteer Time
 
@@ -291,10 +284,10 @@ to come that are short. Nothing is cancelled for you. The minimum cannot be more
 Needed.
 
 With **Waitlist when full** off (the default), a full shift still takes sign-ups and **Slots
-Remaining** goes below zero, as before. Turn it on and:
+Remaining** goes below zero. Turn it on and:
 
 - A sign-up made as Signed up or Confirmed on a full shift is saved as **Waitlisted** instead,
-  from every screen: the Sign-Ups panel, the volunteer portal, the public sign-up page and
+  from every screen: the Sign-Ups panel, the Volunteer Portal, the public sign-up page and
   imports. A waitlisted sign-up takes no place.
 - When a place frees (a sign-up Cancelled or deleted, a group made smaller, or Volunteers Needed
   raised) on a shift still to come, waitlisted people move up to **Signed up**, oldest first. A
@@ -382,10 +375,8 @@ one, and asks the person to tell you if they cannot come.
 
 **Turning it on.** The setting ships off, because turning it on emails real people. Switch it on
 in **BarnCRM Settings**, **Volunteers**. The 7:00 AM job is a step of
-[BarnCRM Nightly Jobs](nightly-jobs.md), the one nightly run, and has no switch of its own:
-it runs whenever Volunteers is on and the setting is on. If Org Checkup shows the nightly
-run as not scheduled, use its **Schedule all nightly jobs** fix once. Nothing else needs
-setting up.
+[BarnCRM Nightly Jobs](nightly-jobs.md) with no switch of its own. Nothing else needs setting
+up.
 
 **One reminder per booking.** Each due booking is stamped first: its **Reminder Sent On** field
 holds the time, and only bookings whose stamp saved are emailed. That booking is never emailed
@@ -412,18 +403,16 @@ shift to nudge** days and still has open places (**Slots Remaining** above zero)
 to active volunteers (**Volunteer Status** Active) who have approved hours on that shift's job,
 are not already signed up for the shift in any status, have an email address and do not have
 Email Opt Out checked. It names the job, the day and time and the place, and asks the person to
-tell the coordinator if they can come. Nobody can sign up from the email: BarnCRM has no public
-sign-up page.
+tell the coordinator if they can come. The email carries no sign-up link.
 
 **How many people.** At most three people for each open place, and never more than 25 for one
 shift, starting with the people who have given the most hours on that job. A shift that needs
 one person writes to three, not to the whole roster.
 
 **Turning it on.** The setting ships off, because turning it on emails real people. Switch it on
-in **BarnCRM Settings**, **Volunteers**, and set **Days before a shift to nudge** (default 3,
-never blank). The job is a step of [BarnCRM Nightly Jobs](nightly-jobs.md) with no switch of its
-own: it runs whenever Volunteers is on and the setting is on. Emails go through your Salesforce
-org, so its daily email limit applies, and they come from the user who scheduled the nightly run.
+in **BarnCRM Settings**, **Volunteers**, and set **Days before a shift to nudge**. The job is a
+step of [BarnCRM Nightly Jobs](nightly-jobs.md) with no switch of its own. The emails come from
+the user who scheduled the nightly run.
 
 **Once per shift.** Each due shift is stamped first: its **Nudge Sent On** field holds the time.
 A stamped shift is never nudged again, even if it is still short the next day. A shift whose
@@ -438,14 +427,13 @@ Attended, and any shift that is Cancelled or has already started. Where your peo
 accounts, a sign-up that names the person account (as the Sign-Ups panel books one) is reminded
 at the person account's own **Email**, greeted by its first name.
 
-**Email limits.** Reminders go out through your Salesforce org's own email, so your org's daily
-limit on emails sent by Apex applies, and the same limit is shared with every other BarnCRM email
-(for example donor thank-yous). Salesforce says what your edition allows under **Setup**,
-**Company Information**. When the limit is reached the rest are not sent: their stamps are
-cleared, a Warning in the **Error Log** counts them, and the next morning's run tries them again while
-their shift is still ahead. The emails come from the address of the person who scheduled the
-job and are plain text, not logged on the person's page. There is no mass email tool, no text
-messages and no "still need you" message for unfilled shifts in this version.
+**Email limits.** Reminders and nudges go out through your Salesforce org's own email, so your
+org's daily email limit applies, shared with every other BarnCRM email (for example donor
+thank-yous). Salesforce says what your edition allows under **Setup**, **Company Information**.
+When the limit is reached the rest are not sent: their stamps are cleared, a Warning in the
+**Error Log** counts them, and the next morning's run tries them again while their shift is
+still ahead. The emails are plain text and are not logged on the person's page. There is no mass
+email tool and no text messages.
 
 ## Recurring Shifts
 
@@ -494,10 +482,9 @@ because they still have the old times. The next save that changes none of those 
 the end clears the number. Changing only the name changes no existing shift. Any save of an
 active schedule also creates the days up to the horizon it is still missing; to fill a
 schedule now without changing it, click **Create Shifts Now** on its page. When one save changes many
-schedules (an import or a mass edit), the ones beyond what a single save can handle are updated
-in the background a few minutes later, or by the nightly job at the latest: until then they keep
-their old shifts and show no Shifts Kept. Deleting many schedules at once works the same way:
-some of their future shifts may stay for a few minutes before they go.
+schedules (an import or a mass edit), some may be updated in the background a few minutes later,
+or by the nightly job at the latest: until then they keep their old shifts and show no Shifts
+Kept. Deleting many schedules at once works the same way.
 
 **Ending a schedule.** Untick **Active**, or set an earlier **End Date**: the future shifts it no
 longer covers that have no sign-ups or hours and are not cancelled are removed, and the rest
@@ -513,10 +500,8 @@ does not.
 shifts a change removes are removed for them, although they cannot delete shifts themselves.
 Read Only users see schedules and change nothing.
 
-**The nightly run** is a step of [BarnCRM Nightly Jobs](nightly-jobs.md), **Volunteer
-Schedules** at 3:00 AM (Setup's **Scheduled Jobs** page lists only the one run, BarnCRM
-Nightly Jobs). The step has no switch of its own. If **Org Checkup** says the nightly run is
-not scheduled, use its **Schedule All Nightly Jobs** fix. While Volunteers is turned
+**The nightly run** is the **Volunteer Schedules** step of
+[BarnCRM Nightly Jobs](nightly-jobs.md), with no switch of its own. While Volunteers is turned
 off, no shifts are created; the first night after you turn it back on catches up.
 
 ## Hour Letters and Certificates
@@ -590,14 +575,13 @@ at a time; each appears in that person's **Files** within a few minutes. The Typ
 value as written on the template, **Hours letter** or **Certificate**, and the action uses that
 type's active template. If the type has no active template, or the period is missing or
 reversed, the action stops before anything starts and its fault path carries a message saying
-why. Several requests in one transaction (for example a record-triggered flow on 200 records)
-run as one job.
+why. Many requests at once (for example a record-triggered flow on 200 records) run as one job.
 
 **When it ends.** The person who started the job gets one notification (the bell, and the mobile
 app) with how many letters were made, how many people were skipped and why (for example no
 approved hours in the period), and how many failed; for failures it says to try again and to
-ask a BarnCRM admin to check the [Error Log](error-log.md) if it happens again. It is the BarnCRM job notification, so the **Send long job notifications**
-option in BarnCRM Settings turns it off.
+ask a BarnCRM admin to check the [Error Log](error-log.md) if it happens again. It is a
+[job notification](job-notifications.md).
 
 ## Jobs Made for an Event
 
@@ -627,7 +611,7 @@ offers **Add Sign-Up**.
   change saves at once.
 - Once the shift has started, each row leads with **Attended** and **No Show**, which mark
   attendance in one click, and shows the status as a badge with a **Change** link that opens the
-  same status picker. When **Attendance creates hours** is on, marking someone Attended records
+  same status picker. When **Create hours from attendance** is on, marking someone Attended records
   their hours for the length of the shift, waiting for approval like any other entry, and the
   panel says so. Marking attendance a second time records nothing more, and changing it back
   deletes nothing.
@@ -705,7 +689,7 @@ opened on its own it starts empty and clears itself after each save.
 ### Volunteering at a Glance
 
 In the **BarnCRM Console** app a person opens on Core's page, which shows no volunteering. Volunteers
-adds a **Volunteering at a Glance** card to that page's glance area (the record glance seam):
+adds a **Volunteering at a Glance** card to that page's glance area:
 **Volunteer Hours This Year** and **Last Volunteer Date** (the rollups already on
 the person), with **Log Hours** (the tab above, on that person) for someone who may create
 hours. An organization's page gets the card when its people (contacts whose **Primary
@@ -764,7 +748,7 @@ approved again.
 | Person and household | Last Volunteer Date | The most recent day they gave time, which a lapsed volunteer report counts from. |
 | Volunteer job | Total Hours, Last Volunteer Date | Approved hours on the job, and the most recent day anybody worked it. |
 | Volunteer shift | Total Hours | Approved hours on the shift. |
-| Volunteer shift | Slots Filled | Sign-ups that are not Cancelled. Slots Remaining is Volunteers Needed less this. |
+| Volunteer shift | Slots Filled | Places taken by sign-ups that are not Cancelled or Waitlisted. Slots Remaining is Volunteers Needed less this. |
 
 The fiscal year is your org's fiscal year in Setup (shown read only in **BarnCRM Settings**,
 **General**). A total moves when
@@ -827,7 +811,7 @@ schedule you pick.
 
 ## Org Checkup Findings
 
-With Volunteers installed, [Org Checkup](health-check.md) also asks five questions about it.
+With Volunteers installed, [Org Checkup](health-check.md) also asks four questions about it.
 They are asked only of someone who may manage BarnCRM Settings, and not at all while Volunteers
 is turned off. Counts stop at 1,000, and each finding about records links the first five.
 
@@ -895,7 +879,7 @@ Do this as Maria, who holds the Admin role, with a second user, Priya, who has n
 6. Click **Attended** on that sign-up's row. The panel says an hours entry was recorded. On
    **Volunteer Hours**, a 3-hour entry for that person on that shift now exists. It is
    **Submitted** and appears in the **Awaiting Approval** list view (or **Approved** if
-   Hours require approval is off). You can also enter hours by hand there.
+   **Require hours approval** is off). You can also enter hours by hand there.
 7. Choose **Dashboards**, open the **BarnCRM Volunteers** folder and open **Volunteers**. The
    hours from step 6 show under **Hours awaiting approval** with their days waiting, and the
    shift from step 4 shows under **Unfilled shifts, next 14 days** until it has three sign-ups.
@@ -903,7 +887,7 @@ Do this as Maria, who holds the Admin role, with a second user, Priya, who has n
    **Approve**: the message says one entry was approved, and the list is empty.
 9. Change **Show** to **Approved**, tick the entry and click **Reopen**. It is back under
    **Submitted**. Tick it, click **Reject**, type "Wrong date" as the reason and confirm.
-10. Open **BarnCRM Settings**, **Volunteers**, and read the three settings. Leave them as they are.
+10. Open **BarnCRM Settings**, **Volunteers**, and read the settings. Leave them as they are.
 
 ## Importing Volunteer Hours
 
@@ -925,8 +909,8 @@ Use these headings in the first row of a CSV or Excel file. Order does not matte
 | Hours | Yes | **Hours**, greater than zero, to two decimal places. |
 | Notes | No | What the person did. |
 
-There is no Status column, and a file cannot approve its own hours. While **Hours require
-approval** is on in the Volunteers section of BarnCRM Settings (the default), every row starts **Submitted** and waits in
+There is no Status column, and a file cannot approve its own hours. While **Require hours
+approval** is on (the default), every row starts **Submitted** and waits in
 the **Awaiting Approval** list view for a coordinator; a template changed to name any other
 status has those rows rejected. When it is off, rows are **Approved** at once, by the person who
 runs the import, as for hours entered by hand. There is no Shift column, because shift names
@@ -937,7 +921,7 @@ repeat; the hours still count toward the job.
 1. Make a file with the columns above, for example `volunteer@example.org, Food pantry,
    2026-03-14, 3, Sorted donations`. Every job named must already exist under **Volunteer
    Jobs**, and every email must belong to someone already in BarnCRM.
-2. Open the **Import** tab, select **Volunteer Hours**, then **Next**, and upload the file.
+2. Open the **Super Importer** tab, select **Volunteer Hours**, then **Next**, and upload the file.
 3. Check that each column is matched to its field, then select **Preview**. Nothing is written.
 4. Read the counts. A row whose email matches nobody, or whose job matches no job, is
    **rejected** and named in the table with the reason; select **Download Rejected Rows**, correct
@@ -976,7 +960,7 @@ undone, like any import.
 | Sign-Ups | V4S hours that are not Completed and are on a shift | A sign-up of the same contact on the shift the second step made. Confirmed stays Confirmed; Web Sign Up and Prospect become Signed up; No-Show becomes No show; Canceled becomes Cancelled. Comments become Notes. |
 | Completed Hours | V4S hours that are Completed | Hours of the same contact on the job and shift the kit made, with Date Worked from the V4S start date, Hours from Hours Worked and Notes from Comments. |
 
-**Hours and approval.** A load cannot approve hours while **Hours require approval** is on (the
+**Hours and approval.** A load cannot approve hours while **Require hours approval** is on (the
 default), so completed V4S hours arrive **Submitted** and wait in **Approve Hours**. To bring
 them in already approved, turn the setting off in the Volunteers section of BarnCRM Settings for
 the Completed Hours step, then turn it back on.
