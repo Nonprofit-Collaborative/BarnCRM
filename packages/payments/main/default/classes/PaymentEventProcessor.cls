@@ -2,8 +2,8 @@
  * Processes received processor events. Scheduled from Org Checkup by an administrator, it runs as them, in user mode; their
  * Payments Admin permission set gives the principal access its Named Credential callouts need.
  *
- * Four scheduled jobs, at :10, :25, :40 and :55, offset from Forms (:05, :20, :35, :50) and
- * Core's jobs (:00, :15) so they do not all start in the same second.
+ * Four scheduled jobs, at :10, :25, :40 and :55, offset from Forms (:05, :20, :35, :50) so they
+ * do not start in the same second.
  * Each enqueues `Abandon`, which cancels abandoned
  * checkouts, and `Run` when events wait. `Run` reads up to PER_RUN events with every callout first
  * (fetching each Stripe event back from Stripe; PayPal verification and capture), then writes them
@@ -15,9 +15,6 @@ public with sharing class PaymentEventProcessor implements Schedulable {
 	public static final String RECEIVED = 'Received';
 	@TestVisible
 	private static final List<Integer> MINUTES = new List<Integer>{ 10, 25, 40, 55 };
-	/** The minutes the jobs were scheduled at before P-07: a full set still counts as scheduled. */
-	@TestVisible
-	private static final List<Integer> EARLIER_MINUTES = new List<Integer>{ 0, 15, 30, 45 };
 	/** Events per transaction: a PayPal event takes up to three callouts, plus one sign-in. */
 	@TestVisible
 	private static final Integer PER_RUN = 20;
@@ -34,25 +31,17 @@ public with sharing class PaymentEventProcessor implements Schedulable {
 	}
 
 	/**
-	 * Schedules the four jobs as the running user; those already scheduled are kept. Jobs at the
-	 * earlier minutes are stopped first, so events are never processed twice an interval.
+	 * Schedules the four jobs as the running user; those already scheduled are kept.
 	 */
 	public static void schedule() {
-		for (Integer minute : EARLIER_MINUTES) {
-			ScheduledJobSelector.stopNamed(jobName(minute));
-		}
 		for (Integer minute : MINUTES) {
 			ScheduledJobSelector.ensure(jobName(minute), '0 ' + minute + ' * * * ?', new PaymentEventProcessor());
 		}
 	}
 
-	/** True when every one of the four jobs is scheduled, at these minutes or the earlier ones. */
+	/** True when every one of the four jobs is scheduled. */
 	public static Boolean isScheduled() {
-		return allScheduled(MINUTES) || allScheduled(EARLIER_MINUTES);
-	}
-
-	private static Boolean allScheduled(List<Integer> minutes) {
-		for (Integer minute : minutes) {
+		for (Integer minute : MINUTES) {
 			if (!ScheduledJobSelector.isScheduled(jobName(minute))) {
 				return false;
 			}

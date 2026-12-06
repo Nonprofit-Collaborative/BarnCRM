@@ -15,17 +15,9 @@
  *
  * The steps are `runSetup`, which also adds the feature's catalog key to Core's setup marker.
  */
-public with sharing class CorporateHubPostInstall implements InstallHandler, ModuleSetup {
+public with sharing class CorporateHubPostInstall implements ModuleSetup {
 	public static final String MODULE_KEY = 'CorporateHub';
 	private static final String TEMPLATE_CONTEXT = 'CorporateHubPostInstall.loadTemplates';
-
-	/** Called by the platform after the module is installed or upgraded. */
-	public void onInstall(InstallContext context) {
-		if (context == null) {
-			return;
-		}
-		runSetup(context.installerId());
-	}
 
 	/** Built by name from Core (`ModuleSetups`) for Finish Setup, so it needs a public constructor. */
 	public CorporateHubPostInstall() {

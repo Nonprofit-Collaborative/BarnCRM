@@ -23,7 +23,8 @@ public with sharing class ScholarshipReminders implements Schedulable {
 	public static NightlyStep step() {
 		return new NightlyStep(
 				JOB_NAME,
-				BarnHelp.text('Scholarships', 'Scholarships_Nightly_StepName'),
+				'Scholarships',
+				'Scholarships_Nightly_StepName',
 				6,
 				50,
 				new ScholarshipReminders()

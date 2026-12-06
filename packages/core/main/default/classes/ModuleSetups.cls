@@ -16,25 +16,10 @@
  * `ModuleSetup`, so it is never flagged; its next upgrade runs its steps and adds its key. That
  * is the backfill: an org that ran setup before this change keeps a clean report.
  *
- * The marker is per package key and setup revision (N4): `Giving` means revision 1,
- * `Giving:2` revision 2. A post-install class that gains steps implements `Revisioned` and
- * raises its revision, so an org whose marker holds an older revision (an upgrade whose
- * post-install failed, or source copied in) is flagged again until those steps run. A class
- * that does not implement it is revision 1.
+ * The marker holds one entry per package key.
  */
 @NamespaceAccessible
 public with sharing class ModuleSetups {
-	/**
-	 * A post-install class whose setup steps have changed since its first version. Raise the
-	 * number whenever the steps gain something an existing org needs; never lower it.
-	 */
-	public interface Revisioned {
-		/** The current revision of the setup steps, 2 or more (1 is a class without this). */
-		Integer setupRevision();
-	}
-
-	private static final String REVISION_SEPARATOR = ':';
-
 	/** The suffix after the package key that names its post-install class. */
 	public static final String CLASS_SUFFIX = 'PostInstall';
 
@@ -75,16 +60,13 @@ public with sharing class ModuleSetups {
 				return;
 			}
 			String key = moduleKey.trim();
-			Integer revision = revisionOf(key);
-			List<String> entries = new List<String>();
-			for (String entry : stored()) {
-				if (!entry.substringBefore(REVISION_SEPARATOR).equalsIgnoreCase(key)) {
-					entries.add(entry);
-				} else if (revisionIn(entry) >= revision) {
+			List<String> entries = stored();
+			for (String entry : entries) {
+				if (entry.equalsIgnoreCase(key)) {
 					return;
 				}
 			}
-			entries.add(revision > 1 ? key + REVISION_SEPARATOR + revision : key);
+			entries.add(key);
 			SettingsService.saveBookkeeping(new Map<String, Object>{ MARKER_KEY => String.join(entries, ',') });
 		} catch (Exception e) {
 			ErrorLogger.log(e, CONTEXT);
@@ -92,32 +74,15 @@ public with sharing class ModuleSetups {
 	}
 
 	/**
-	 * The keys of the packages whose setup has run at their current revision, lower case. A key
-	 * marked at an older revision than its post-install class now declares is left out.
+	 * The keys of the packages whose setup has run, lower case.
 	 */
 	@NamespaceAccessible
 	public static Set<String> ran() {
 		Set<String> keys = new Set<String>();
 		for (String entry : stored()) {
-			String key = entry.substringBefore(REVISION_SEPARATOR);
-			if (revisionIn(entry) >= revisionOf(key)) {
-				keys.add(key.toLowerCase());
-			}
+			keys.add(entry.toLowerCase());
 		}
 		return keys;
-	}
-
-	/** The revision a marker entry records: the number after the separator, else 1. */
-	private static Integer revisionIn(String entry) {
-		String digits = entry.substringAfter(REVISION_SEPARATOR).trim();
-		return digits.isNumeric() ? Integer.valueOf(digits) : 1;
-	}
-
-	/** The revision the package's setup class declares now, 1 when it declares none. */
-	private static Integer revisionOf(String moduleKey) {
-		ModuleSetup setup = setupFor(moduleKey);
-		Integer revision = setup instanceof Revisioned ? ((Revisioned) setup).setupRevision() : null;
-		return revision == null || revision < 1 ? 1 : revision;
 	}
 
 	private static List<String> stored() {
@@ -125,7 +90,8 @@ public with sharing class ModuleSetups {
 		String value = SettingsState.text(MARKER_KEY);
 		for (String part : String.isBlank(value) ? new List<String>() : value.split(',')) {
 			if (String.isNotBlank(part)) {
-				keys.add(part.trim());
+				// A marker written with a revision ("Giving:2") still counts as that key.
+				keys.add(part.trim().substringBefore(':'));
 			}
 		}
 		return keys;

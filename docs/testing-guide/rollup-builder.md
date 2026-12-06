@@ -340,12 +340,12 @@ The **Records to count** option in step 2 is named from your org's object and fi
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **BarnCRM Settings**, **Rollups** section. | **Time of the nightly run** shows **2 AM**, never blank. Its list offers every hour from **12 AM (midnight)** to **11 PM**, and saving **11 PM** shows "Saving..." then "Your settings are saved.". Set it back to **2 AM**. |
-| 2 | Choose **11:00 PM** and save. | The setting saves and shows **11:00 PM**. |
-| 3 | Open the **Rollup Builder** tab. | The text above the buttons reads "Nightly recalculation is scheduled for 11:00 PM." |
-| 4 | In Setup, open **Scheduled Jobs**. | One job named **BarnCRM Nightly Jobs** (the nightly run all steps share, see [Nightly Jobs](../admin-guide/nightly-jobs.md)), next run at midnight; the Nightly Jobs panel lists the rollup step at 11:00 PM. |
-| 5 | On the **Rollup Builder** tab, click **Stop the Nightly Recalculation**, then **Recalculate All**, then **Run Tonight**. | The notice reads "One recalculation of every total is set for the next 11:00 PM." |
-| 6 | Click **Schedule Nightly Recalculation**. | The text reads "Nightly recalculation is scheduled for 11:00 PM." |
+| 1 | Open **BarnCRM Settings**, **Rollups** section. | **Time of the nightly run** shows **2 AM**, never blank. Its list offers only **12 AM (midnight)**, **1 AM** and **2 AM**, and its description says later nightly steps depend on fresh totals. Saving **1 AM** shows "Saving..." then "Your settings are saved.". |
+| 2 | Choose **1:00 AM** and save. | The setting saves and shows **1:00 AM**. |
+| 3 | Open the **Rollup Builder** tab. | The text above the buttons reads "Nightly recalculation is scheduled for 1:00 AM." |
+| 4 | In Setup, open **Scheduled Jobs**. | One job named **BarnCRM Nightly Jobs** (the nightly run all steps share, see [Nightly Jobs](../admin-guide/nightly-jobs.md)), next run at midnight; the Nightly Jobs panel lists the rollup step at 1:00 AM. |
+| 5 | On the **Rollup Builder** tab, click **Stop the Nightly Recalculation**, then **Recalculate All**, then **Run Tonight**. | The notice reads "One recalculation of every total is set for the next 1:00 AM." |
+| 6 | Click **Schedule Nightly Recalculation**. | The text reads "Nightly recalculation is scheduled for 1:00 AM." |
 
 **Cleanup:** set **Time of the nightly run** back to **2:00 AM** and check the Rollup Builder tab says 2:00 AM; in Setup, **Scheduled Jobs**, delete the one-off **BarnCRM Rollups** job with a date in its name (made by **Run Tonight** while the nightly run was stopped); leave **BarnCRM Nightly Jobs** scheduled.
 

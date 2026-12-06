@@ -195,21 +195,29 @@ private class HubControllerTest {
 		}
 	}
 
-	/** The words of a shipped quick link live in Core's BarnHelp catalog (N-08). */
+	/**
+	 * The words of a shipped quick link live in Core's BarnHelp catalog; the model carries the
+	 * key and the home page's tile reads it in the browser, so the call parses no catalog.
+	 */
 	@IsTest
-	static void aQuickLinkLineIsReadFromBarnHelp() {
+	static void aQuickLinkLineIsCarriedAsItsBarnHelpKey() {
 		System.runAs(TestUsers.admin()) {
 			HubController.visibleTabsOverride = new Set<String>{ 'Some_Tab' };
 			HubController.QuickLink link = HubController.quickLink(
 				'Some_Tab:Enter a Gift:Core_HubHome_QuickLinkEnterGiftLine'
 			);
 
+			Assert.areEqual('Core_HubHome_QuickLinkEnterGiftLine', link.line, 'The tile gets the key');
 			Assert.areEqual(
+				'Record a gift in a few keystrokes.',
 				BarnHelp.text('Core', 'Core_HubHome_QuickLinkEnterGiftLine'),
-				link.line,
-				'The catalog names the key; the tile shows its words'
+				'Which names these words'
 			);
-			Assert.areEqual('Record a gift in a few keystrokes.', link.line, 'The same words');
+			Assert.isTrue(
+				String.isNotBlank(BarnHelp.text('Core', 'Core_HubHome_QuickLinkLogHoursLine')) &&
+				String.isNotBlank(BarnHelp.text('Core', 'Core_HubHome_QuickLinkEnrollLine')),
+				'The other two keys have words too'
+			);
 
 			Integer shipped = 0;
 			for (BarnCRM_Module__mdt row : BarnCRM_Module__mdt.getAll().values()) {
@@ -224,8 +232,7 @@ private class HubControllerTest {
 							'Every shipped line is a BarnHelp key, never words: ' + entry
 						);
 						HubController.QuickLink shown = HubController.quickLink('Some_Tab:Title:' + key);
-						Assert.areNotEqual(key, shown.line, 'And the key resolves: ' + key);
-						Assert.isTrue(String.isNotBlank(shown.line), 'To words: ' + key);
+						Assert.areEqual(key, shown.line, 'And the model carries it as it is: ' + key);
 					}
 				}
 			}

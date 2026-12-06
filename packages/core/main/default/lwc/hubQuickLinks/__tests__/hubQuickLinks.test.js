@@ -79,7 +79,11 @@ describe('c-hub-quick-links', () => {
       canImport: true,
       quickLinks: [
         { tab: 'Quick_Gift_Entry', label: 'Enter a Gift', line: 'Record a gift.' },
-        { objectApiName: 'Enrollment__c', label: 'Enroll', line: 'Start someone.' }
+        {
+          objectApiName: 'Enrollment__c',
+          label: 'Enroll',
+          line: 'Core_HubHome_QuickLinkEnrollLine'
+        }
       ]
     });
 
@@ -94,6 +98,8 @@ describe('c-hub-quick-links', () => {
       'BarnCRM_Settings'
     ]);
     expect(tiles(element)[5].label).toBe('Enter a Gift');
+    expect(tiles(element)[5].description).toBe('Record a gift.');
+    expect(tiles(element)[6].description).toBe('c.Core_HubHome_QuickLinkEnrollLine');
     select(element, 'Quick_Gift_Entry');
     await settle();
     expect(mockNavigate).toHaveBeenCalledWith({

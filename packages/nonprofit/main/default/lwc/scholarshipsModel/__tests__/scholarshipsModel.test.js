@@ -1,4 +1,5 @@
-import { csvCell, toCsv, weightedTotal } from 'c/scholarshipsModel';
+import { BYTE_ORDER_MARK, toCsv } from 'c/findCsv';
+import { EXPORT_COLUMNS, weightedTotal } from 'c/scholarshipsModel';
 
 describe('c-scholarships-model', () => {
   const criteria = [
@@ -13,22 +14,12 @@ describe('c-scholarships-model', () => {
     expect(weightedTotal(null, null)).toBe(0);
   });
 
-  it('quotes cells and neutralizes formulas', () => {
-    expect(csvCell('a,b')).toBe('"a,b"');
-    expect(csvCell('say "hi"')).toBe('"say ""hi"""');
-    expect(csvCell('=SUM(A1)')).toBe("'=SUM(A1)");
-    expect(csvCell('-5')).toBe('-5');
-    expect(csvCell(null)).toBe('');
-  });
-
-  it('writes a heading and one line per row', () => {
-    const csv = toCsv(
-      [{ name: 'DSB-1', amount: 500 }],
-      [
-        ['name', 'Disbursement'],
-        ['amount', 'Amount']
-      ]
+  it('writes the export with the shared CSV writer: a byte order mark, a heading, a guarded formula', () => {
+    const csv = toCsv(EXPORT_COLUMNS, [{ name: 'DSB-1', award: '=1+1', amount: 500 }]);
+    expect(csv.startsWith(BYTE_ORDER_MARK + 'Disbursement,Award,Recipient,Payee,Amount,')).toBe(
+      true
     );
-    expect(csv).toBe('Disbursement,Amount\r\nDSB-1,500\r\n');
+    expect(csv).toContain("\r\nDSB-1,'=1+1,,,500,");
+    expect(EXPORT_COLUMNS).toHaveLength(12);
   });
 });

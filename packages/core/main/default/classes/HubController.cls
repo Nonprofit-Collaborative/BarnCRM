@@ -289,21 +289,12 @@ public with sharing class HubController {
 	}
 
 	/**
-	 * A tile's line: the catalog names a key in Core's BarnHelp catalog, where the words live
-	 * with the other quick link lines (N-08). Each key is written out here so the help
-	 * text check can find it. A value that is none of them is shown as written, so a row that
-	 * still carries its words keeps working.
+	 * A tile's line as the catalog holds it: a key in Core's BarnHelp catalog, which the home
+	 * page's tiles read in the browser (where the catalog is already loaded), or words shown
+	 * as written. Sent as is, so this call parses no catalog.
 	 */
 	private static String lineFor(String value) {
-		if (String.isBlank(value)) {
-			return null;
-		}
-		Map<String, String> lines = new Map<String, String>{
-			'Core_HubHome_QuickLinkEnterGiftLine' => BarnHelp.text('Core', 'Core_HubHome_QuickLinkEnterGiftLine'),
-			'Core_HubHome_QuickLinkLogHoursLine' => BarnHelp.text('Core', 'Core_HubHome_QuickLinkLogHoursLine'),
-			'Core_HubHome_QuickLinkEnrollLine' => BarnHelp.text('Core', 'Core_HubHome_QuickLinkEnrollLine')
-		};
-		return lines.containsKey(value) ? lines.get(value) : value;
+		return String.isBlank(value) ? null : value;
 	}
 
 	/**

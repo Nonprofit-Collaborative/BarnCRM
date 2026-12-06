@@ -29,20 +29,25 @@ public with sharing class MergeRuleService {
 	/** BarnCRM's own logs, journals and configuration, never offered to merge (by name, no prefix). */
 	private static final Set<String> NOT_OFFERED = new Set<String>{
 		'automation_setting__c',
-		'automation_snapshot__c',
+		'barncrm_state__c',
+		'connector_run__c',
 		'duplicate_dismissal__c',
-		'duplicate_reason__c',
 		'erasure__c',
 		'error_log__c',
 		'field_history__c',
 		'field_utilization_snapshot__c',
-		'household_adoption__c',
+		'form_draft__c',
 		'household_member__c',
 		'import_batch__c',
 		'import_journal__c',
 		'import_row__c',
 		'merge_journal__c',
-		'nightly_job__c',
+		'message_log__c',
+		'payment_event__c',
+		'portal_access__c',
+		'portal_session__c',
+		'receipt_number_sequence__c',
+		'rollup_queue__c',
 		'setting_change__c'
 	};
 

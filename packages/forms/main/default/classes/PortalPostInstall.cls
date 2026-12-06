@@ -12,16 +12,8 @@
  * Nothing is switched on: Portal Sign-In ships off, and no portal exists until an admin adds one.
  */
 @NamespaceAccessible
-public with sharing class PortalPostInstall implements InstallHandler, ModuleSetup {
+public with sharing class PortalPostInstall implements ModuleSetup {
 	public static final String MODULE_KEY = 'Portal';
-
-	/** Called by the platform after the module is installed or upgraded. */
-	public void onInstall(InstallContext context) {
-		if (context == null) {
-			return;
-		}
-		runSetup(context.installerId());
-	}
 
 	/** Built by name from Core (`ModuleSetups`) for Finish Setup, so it needs a public constructor. */
 	@NamespaceAccessible

@@ -35,27 +35,14 @@ private class FormPublicProcessorTest {
 		}
 	}
 
-	/** Perf review P-07: jobs at the earlier minutes still count, and scheduling moves them. */
+	/** Scheduling sets up the four jobs at their minutes, and then the set counts as scheduled. */
 	@IsTest
-	static void jobsAtTheEarlierMinutesCountAndSchedulingMovesThem() {
+	static void schedulingSetsUpTheFourJobsAtTheirMinutes() {
 		System.runAs(admin()) {
 			Test.startTest();
-			for (Integer minute : FormPublicProcessor.EARLIER_MINUTES) {
-				ScheduledJobSelector.schedule(
-					FormPublicProcessor.jobName(minute),
-					'0 ' + minute + ' * * * ?',
-					new FormPublicProcessor()
-				);
-			}
-			Assert.isTrue(FormPublicProcessor.isScheduled(), 'The earlier set counts as scheduled');
 			FormPublicProcessor.schedule();
 			Test.stopTest();
-			for (Integer minute : FormPublicProcessor.EARLIER_MINUTES) {
-				Assert.isFalse(
-					ScheduledJobSelector.isScheduled(FormPublicProcessor.jobName(minute)),
-					'Moved: ' + minute
-				);
-			}
+			Assert.isTrue(FormPublicProcessor.isScheduled(), 'The full set counts as scheduled');
 			for (Integer minute : FormPublicProcessor.MINUTES) {
 				Assert.isTrue(ScheduledJobSelector.isScheduled(FormPublicProcessor.jobName(minute)), 'At ' + minute);
 			}

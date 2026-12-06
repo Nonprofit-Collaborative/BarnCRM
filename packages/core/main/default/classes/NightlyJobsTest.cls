@@ -164,4 +164,23 @@ private class NightlyJobsTest {
 			Assert.isNull(NightlyJobs.lastStarted(OLD_B), 'It has never started');
 		}
 	}
+
+	@IsTest
+	static void aStepNamedFromAHelpCatalogReadsItWhenAsked() {
+		System.runAs(TestUsers.admin()) {
+			NightlyStep fromCatalog = new NightlyStep(
+				'Catalog Step',
+				'Core',
+				'Core_ArchiveRules_StepLabel',
+				3,
+				0,
+				new CountingWork()
+			);
+			NightlyStep plain = new NightlyStep('Plain Step', 'Plain', 3, 0, new CountingWork());
+
+			Assert.areEqual('Archive Rules', fromCatalog.label, 'The catalog entry, read on first use');
+			Assert.areEqual('Archive Rules', fromCatalog.label, 'The same on a second read');
+			Assert.areEqual('Plain', plain.label, 'A name given directly is kept');
+		}
+	}
 }

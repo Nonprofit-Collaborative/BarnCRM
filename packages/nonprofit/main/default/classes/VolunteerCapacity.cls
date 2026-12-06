@@ -1,7 +1,7 @@
 /**
  * The shift waitlist. With Waitlist When Full on, a booking that does not fit its shift is
  * saved as Waitlisted, and Waitlisted bookings move up to Signed up, oldest first, when places
- * free. Core's `WaitlistQueue` decides who fits; a group takes its Group Size.
+ * free. `WaitlistQueue` decides who fits; a group takes its Group Size.
  *
  * Places are counted from the sign-ups, not Slots Filled, which a roll-up brings up to date a
  * moment later, and in system mode, so a booking the user cannot see, or made from the portal

@@ -30,7 +30,7 @@ private class CorporateHubPostInstallTest {
 			);
 
 			Test.startTest();
-			Test.testInstall(new CorporateHubPostInstall(), null);
+			new CorporateHubPostInstall().runSetup(fresh);
 			System.enqueueJob(new ModuleAccessSyncs.Job('CorporateHub', fresh));
 			System.enqueueJob(new ModuleAccessSyncs.Job('CorporateHub', alreadyHolding));
 			Test.stopTest();
@@ -58,7 +58,7 @@ private class CorporateHubPostInstallTest {
 			Id notAUser = TestUsers.admin().ProfileId;
 
 			Test.startTest();
-			new CorporateHubPostInstall().onInstall(null);
+			new CorporateHubPostInstall().runSetup(null);
 			System.enqueueJob(new ModuleAccessSyncs.Job('CorporateHub', notAUser));
 			Test.stopTest();
 

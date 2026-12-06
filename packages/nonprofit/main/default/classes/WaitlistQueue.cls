@@ -1,10 +1,9 @@
 /**
- * The one first-fit rule both waitlists use: a full shift in Volunteers and a full program in Programs (P-09). Plain
- * Apex with no query or save, so each module counts its own places and saves its own records,
- * and Core names no module object. The same rule decides who is waitlisted on save and who is
- * promoted when places free up.
+ * The one first-fit rule both waitlists use: a full shift in Volunteers and a full program in
+ * Programs. Plain Apex with no query or save, so each module counts its own places and saves
+ * its own records. The same rule decides who is waitlisted on save and who is promoted when
+ * places free up.
  */
-@NamespaceAccessible
 public with sharing class WaitlistQueue {
 	/**
 	 * The candidates that fit, in the order given, each taking its places from its parent's free
@@ -17,7 +16,6 @@ public with sharing class WaitlistQueue {
 	 * @param placesField the field holding how many places one takes, or null for one each; a
 	 *   blank value or one below 1 takes one place
 	 */
-	@NamespaceAccessible
 	public static List<SObject> fitting(
 		Map<Id, Decimal> free,
 		List<SObject> candidates,
@@ -42,7 +40,6 @@ public with sharing class WaitlistQueue {
 	}
 
 	/** How many places a record takes: its places field, or 1 when blank or below 1. */
-	@NamespaceAccessible
 	public static Decimal placesOf(SObject record, String placesField) {
 		Object value = placesField == null ? null : record.get(placesField);
 		Decimal places = value == null ? 1 : Decimal.valueOf(String.valueOf(value));

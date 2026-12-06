@@ -16,7 +16,8 @@ public with sharing class AddressVerificationNightlyJobProvider implements Night
 		return new List<NightlyStep>{
 			new NightlyStep(
 					STEP_KEY,
-					BarnHelp.text('AddressVerification', 'AddressVerification_NightlyStep'),
+					'AddressVerification',
+					'AddressVerification_NightlyStep',
 					3,
 					50,
 					new AddressVerificationJob()

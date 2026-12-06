@@ -16,10 +16,7 @@ public class PaymentsTestData {
 	 * a test starts from "not scheduled" in an org that uses Payments; rolled back with the test.
 	 */
 	public static void stopProcessing() {
-		List<Integer> all = new List<Integer>();
-		all.addAll(PaymentEventProcessor.MINUTES);
-		all.addAll(PaymentEventProcessor.EARLIER_MINUTES);
-		for (Integer minute : all) {
+		for (Integer minute : PaymentEventProcessor.MINUTES) {
 			ScheduledJobSelector.stopNamed(PaymentEventProcessor.jobName(minute));
 		}
 	}
