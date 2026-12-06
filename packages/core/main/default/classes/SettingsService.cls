@@ -959,8 +959,9 @@ public with sharing class SettingsService {
 	}
 
 	/**
-	 * "No record type" for organizations works only in an org with no Account record type to
-	 * offer (AccountKinds.noRecordTypeAllowed), so choosing it anywhere else is refused. Checked
+	 * "No record type" for organizations works only in an org with no Account record type of its
+	 * own whose copy of Core's own is deactivated (AccountKinds.noRecordTypeAllowed), so choosing
+	 * it anywhere else is refused. Checked
 	 * only when the value changes, so a section saved with an older stored `Master` still saves.
 	 */
 	private static void refuseIfNoRecordTypeCannotWork(String key, String newText) {

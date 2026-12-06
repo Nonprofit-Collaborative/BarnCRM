@@ -1665,7 +1665,7 @@
     "Core_Settings_FromSetupHelp": "Read only. This comes from Salesforce Setup and is changed there; BarnCRM shows it and keeps no copy.",
     "Core_Settings_InvalidValueError": "That value is not in the format this setting expects, so nothing was saved. Check the value and save again.",
     "Core_Settings_LoadErrorMessage": "The settings page could not load. The error is recorded in the Error Log.",
-    "Core_Settings_NoRecordTypeNotAllowed": "No record type can be chosen only when your org has no Account record type for organizations. Choose one of the record types listed, then save again.",
+    "Core_Settings_NoRecordTypeNotAllowed": "No record type can be chosen only when your org has no Account record type for organizations of its own and BarnCRM Organization is inactive. Choose one of the record types listed, then save again.",
     "Core_Settings_NumberOutOfRange": "{0} takes a number from {1} to {2}, so nothing was saved. Change it and save again.",
     "Core_Settings_NumberOutOfRangeOnPage": "A number is outside the range its setting takes, so nothing was saved. Correct the marked value and save again.",
     "Core_Settings_PermissionRequiredError": "You need the Manage BarnCRM Settings permission to change settings. Ask your BarnCRM admin to add it.",

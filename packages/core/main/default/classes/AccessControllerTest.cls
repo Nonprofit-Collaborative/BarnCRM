@@ -186,7 +186,8 @@ private class AccessControllerTest {
 	@IsTest
 	static void anOrgThatUsesNoRecordTypeIsToldEveryoneCanCreateOrganizations() {
 		System.runAs(TestUsers.admin()) {
-			SettingsService.setForTest(AccountKinds.KEY_ORGANIZATION_RECORD_TYPE, AccountKinds.NO_RECORD_TYPE);
+			// No candidate and Core's own record type inactive, injected: the one shape where it works.
+			AccountKindsTestData.useNoRecordType();
 			AccessController.AccessResult result = new AccessController.AccessResult();
 
 			Test.startTest();
@@ -194,6 +195,22 @@ private class AccessControllerTest {
 			Test.stopTest();
 
 			Assert.areEqual(AccessController.ORGANIZATION_TYPE_NONE, result.organizationTypeKind, 'No record type');
+		}
+	}
+
+	/** An org with no record type of its own uses Core's own, even with No record type stored. */
+	@IsTest
+	static void anOrgWithoutItsOwnRecordTypeIsToldCoresOwn() {
+		System.runAs(TestUsers.admin()) {
+			AccountKinds.candidatesOverride = new List<AccountKinds.Candidate>();
+			SettingsService.setForTest(AccountKinds.KEY_ORGANIZATION_RECORD_TYPE, AccountKinds.NO_RECORD_TYPE);
+			AccessController.AccessResult result = new AccessController.AccessResult();
+
+			Test.startTest();
+			AccessController.fillOrganizationType(result);
+			Test.stopTest();
+
+			Assert.areEqual(AccessController.ORGANIZATION_TYPE_SHIPPED, result.organizationTypeKind, 'Core\'s own');
 		}
 	}
 

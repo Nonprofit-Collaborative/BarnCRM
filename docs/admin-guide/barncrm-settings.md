@@ -292,33 +292,37 @@ parts separated by commas.
 on, because import, addresses and Fundraising use organizations either way. Accounts of the record
 type chosen here are your organizations: they appear on the **Organizations** tab, get the
 organization parts of the record page, are matched as organizations by import, and an import
-creates new organizations with it. **No record type** is offered only when your org has no
-Account record type to choose (Household and person account record types do not count); then
-every account without one is an organization. Where your org has one, an account saved
-without a record type takes the user's default record type, so **No record type** would not
-work and saving it is refused.
+creates new organizations with it. Where your org has no Account record type of its own
+(Household and person account record types do not count), organizations use **BarnCRM
+Organization** (below). **No record type** is offered only when your org has none of its own
+and **BarnCRM Organization** is inactive; then every account without a record type is an
+organization. Anywhere else an account saved without a record type takes the user's default
+record type, and Salesforce refuses no record type for a user who can use another one, so **No
+record type** would not work and saving it is refused.
 
-On install BarnCRM picks a record type you already have and saves it, so the row is never
-blank: one your accounts already use comes first, then by name **Organization**, **Business
-Account**, **Business** or **Default**, otherwise the first by name, and **No record type**
-when none is left. A household or person account record type is never offered or picked.
+On install BarnCRM picks a record type and saves it, so the row is never blank: one your
+accounts already use comes first, then by name **Organization**, **Business Account**,
+**Business** or **Default**, otherwise the first by name. With none of your own it picks
+**BarnCRM Organization**, and **No record type** only when that is inactive. A household or
+person account record type is never offered or picked.
 
 **BarnCRM Organization, for an org with no record type of its own**. BarnCRM ships one
 Account record type for organizations, **BarnCRM Organization**. Every BarnCRM role gives it,
-no profile has it as a default, and BarnCRM never chooses it for you. This row offers it only
-while your org has no Account record type of its own. Choose it when you want organizations to
-have a record type (for their own page layout, list views and reports). Someone who creates
-organizations without a BarnCRM role needs it from their profile or a permission set of your
-own. Once chosen it stays chosen, even if you later add a record type of your own, until you
-change this row.
+and no profile has it as a default. While your org has no Account record type of its own,
+organizations use it and this row offers it, so everyone with a BarnCRM role can create
+organizations from the start, with their own page layout, list views and reports. Where your
+org has one of its own, BarnCRM never picks it, and this row offers it only while it is the
+chosen one. Someone who creates organizations without a BarnCRM role needs it from their
+profile or a permission set of your own. Once chosen it stays chosen, even if you later add a
+record type of your own, until you change this row.
 
 Change it if the guess is wrong. Saving a person account record type or one named Household
 is refused. Accounts already saved keep their record type; only which accounts count as
 organizations changes. Once the save finishes, BarnCRM updates the **Is Organization** field
 on every account it affects in the background, a few minutes in a large org, and on each
-account as it is saved. If you later deactivate or delete the chosen record type, or add an
-Account record type while **No record type** is chosen, BarnCRM picks again the same way on
-its next upgrade, so check this row after one.
+account as it is saved. If you later deactivate or delete the chosen record type, or, while
+**No record type** is chosen, add an Account record type or activate **BarnCRM Organization**,
+BarnCRM picks again the same way on its next upgrade, so check this row after one.
 
 BarnCRM's role permission sets give the **BarnCRM Organization** record type, so everyone with a
 BarnCRM role can create organizations with it. When you choose a record type of your own, the
@@ -339,7 +343,7 @@ at something, you choose it:
   a list of checkboxes, one per active record type in your org, by the name you see in Setup.
   Ticking none means every record type.
 - **One record type**, such as **Record type for organizations**, is a dropdown of your active
-  record types by the name you see in Setup, or **No record type** when there are none.
+  record types by the name you see in Setup, with **No record type** only where it can work.
 - **A choice from a fixed list**, such as **Default rollup mode**, is a dropdown.
 - **A choice from another field's values**, such as **Gift Transaction Sync paid status**, is
   a dropdown of the active values of that field in your org (here, Status on Gift Transaction),

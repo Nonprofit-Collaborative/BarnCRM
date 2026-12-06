@@ -795,10 +795,12 @@ private class SettingsServiceTest {
 	}
 
 	@IsTest
-	static void theOrganizationRecordTypeTakesOnlyACandidateOrNoRecordType() {
+	static void theOrganizationRecordTypeTakesOnlyAnOfferedOneOrNoRecordTypeWhereItWorks() {
 		System.runAs(TestUsers.admin()) {
 			String key = AccountKinds.KEY_ORGANIZATION_RECORD_TYPE;
-			List<Schema.RecordTypeInfo> offered = AccountKinds.candidateRecordTypes();
+			// The candidates, or with none Core's own record type while it is active.
+			List<Schema.RecordTypeInfo> offered = AccountKinds.organizationChoices();
+			Boolean noneWorks = AccountKinds.noRecordTypeAllowed();
 			Set<Id> personTypes = OrgShapeDetector.personRecordTypeIds();
 
 			Test.startTest();
@@ -812,8 +814,10 @@ private class SettingsServiceTest {
 					person = refusalOf(key, info.getDeveloperName());
 				}
 			}
-			String none = refusalOf(key, AccountKinds.NO_RECORD_TYPE);
+			// The offered one first, so choosing No record type after it is a change, whatever
+			// the org held before.
 			String candidate = offered.isEmpty() ? null : refusalOf(key, offered[0].getDeveloperName());
+			String none = refusalOf(key, AccountKinds.NO_RECORD_TYPE);
 			Test.stopTest();
 
 			Assert.isTrue(
@@ -822,17 +826,41 @@ private class SettingsServiceTest {
 			);
 			Assert.isNotNull(household, 'The Household record type is refused');
 			Assert.isNotNull(person, 'A person account record type is refused');
-			if (offered.isEmpty()) {
-				Assert.isNull(none, 'No record type is accepted where the org has no candidate');
+			if (noneWorks) {
+				Assert.isNull(none, 'No record type is accepted where it works');
 			} else {
 				Assert.isTrue(
 					none != null && none.contains(BarnHelp.text('Core', 'Core_Settings_NoRecordTypeNotAllowed')),
-					'No record type is refused where a candidate exists, saying why'
+					'No record type is refused where a candidate or Core\'s own record type exists, saying why'
 				);
 			}
-			Assert.isNull(candidate, 'A candidate record type is accepted');
+			Assert.isNull(candidate, 'An offered record type is accepted');
 			Assert.areEqual(
-				offered.isEmpty() ? AccountKinds.NO_RECORD_TYPE : offered[0].getDeveloperName(),
+				noneWorks || offered.isEmpty() ? AccountKinds.NO_RECORD_TYPE : offered[0].getDeveloperName(),
+				SettingsService.coreText('Organization_Record_Type__c'),
+				'Saved org-wide'
+			);
+		}
+	}
+
+	/** In the one shape where No record type works, injected so it holds in any org, it saves. */
+	@IsTest
+	static void noRecordTypeIsAcceptedWithoutACandidateOrCoresOwn() {
+		System.runAs(TestUsers.admin()) {
+			String key = AccountKinds.KEY_ORGANIZATION_RECORD_TYPE;
+			List<Schema.RecordTypeInfo> offered = AccountKinds.organizationChoices();
+
+			Test.startTest();
+			String first = offered.isEmpty() ? null : refusalOf(key, offered[0].getDeveloperName());
+			AccountKinds.candidatesOverride = new List<AccountKinds.Candidate>();
+			AccountKinds.shippedActiveOverride = false;
+			String none = refusalOf(key, AccountKinds.NO_RECORD_TYPE);
+			Test.stopTest();
+
+			Assert.isNull(first, 'An offered record type is accepted');
+			Assert.isNull(none, 'No candidate and Core\'s own inactive: No record type is accepted');
+			Assert.areEqual(
+				AccountKinds.NO_RECORD_TYPE,
 				SettingsService.coreText('Organization_Record_Type__c'),
 				'Saved org-wide'
 			);

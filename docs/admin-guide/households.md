@@ -45,8 +45,8 @@ profile has no default Account record type, gets Household for every account the
 The **Households** tab comes with every BarnCRM role (Admin, Staff or Read Only). Staff create
 households with **New Household** on BarnCRM Home, not the standard **New** button.
 
-BarnCRM does not add an Organization record type. Organizations are the accounts of the
-record type you choose in **Record type for organizations** on **General** (see
+Organizations are the accounts of the record type chosen in **Record type for organizations**
+on **General**: one of your own, or **BarnCRM Organization** where your org has none (see
 [BarnCRM Settings](barncrm-settings.md#record-type-for-organizations)), so your own business
 record type keeps working.
 
