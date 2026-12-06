@@ -177,15 +177,14 @@ public with sharing class DataManagerController {
 			Map<String, String> statusLabels = picklistLabels(fields.get('Status__c'));
 			Map<String, Integer> perKind = new Map<String, Integer>();
 			List<JobRun> result = new List<JobRun>();
-			for (
-				Merge_Journal__c row : Database.queryWithBinds(
-					'SELECT ' +
-						String.join(selected, ', ') +
-						' FROM Merge_Journal__c ORDER BY CreatedDate DESC LIMIT :howMany',
-					new Map<String, Object>{ 'howMany' => JOB_RUNS_READ },
-					AccessLevel.USER_MODE
-				)
-			) {
+			List<Merge_Journal__c> rows = Database.queryWithBinds(
+				'SELECT ' +
+					String.join(selected, ', ') +
+					' FROM Merge_Journal__c ORDER BY CreatedDate DESC LIMIT :howMany',
+				new Map<String, Object>{ 'howMany' => JOB_RUNS_READ },
+				AccessLevel.USER_MODE
+			);
+			for (Merge_Journal__c row : rows) {
 				String kind = (String) valueOf(row, selected, 'Kind__c');
 				Integer seen = perKind.containsKey(kind) ? perKind.get(kind) : 0;
 				if (seen >= JOB_RUNS_SHOWN) {
