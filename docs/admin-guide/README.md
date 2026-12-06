@@ -169,7 +169,7 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 |---|---|---|
 | Automation control, automatic pause expiry | [automation-control.md](automation-control.md) | Core |
 | Your own version of an automation | [flow-templates.md](flow-templates.md) | Core |
-| Rollups | [rollups.md](rollups.md) | BarnCRM Rollup Builder |
+| Rollups | [rollups.md](rollups.md) | Core (Rollup Builder, on by default) |
 | Error Log and error digest | [error-log.md](error-log.md) | Core |
 | Org Checkup | [health-check.md](health-check.md) | Core, with findings from Fundraising, Rollup Builder and Volunteers |
 | Public Site: the one Salesforce Site for public forms, payments and webhooks, the rule for a signed Site page versus the Portal, its setup and its Org Checkup checks | [public-site.md](public-site.md) | Core, for Form Builder, Payments and Integration Builder |
@@ -280,7 +280,7 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 
 | Feature | Page | Package |
 |---|---|---|
-| Payments: install, roles, the Site, connecting Stripe and PayPal, Payments Setup and keys, test and live mode, processing, payment statuses and refunds, Org Checkup checks, the seam for module builders | [payments.md](payments.md) | BarnCRM Payments |
+| Payments: turning it on, roles, the Site, connecting Stripe and PayPal, Payments Setup and keys, test and live mode, processing, payment statuses and refunds, Org Checkup checks, the seam for module builders | [payments.md](payments.md) | Core (Payments, shown with Fundraising, Events, Memberships or Projects) |
 | Online giving through Zapier: recipes for Givebutter, Donorbox and similar tools into Fundraising gifts | [online-giving-zapier.md](online-giving-zapier.md) | BarnCRM Nonprofit |
 
 ### Advanced Reporting
@@ -300,7 +300,7 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 | Feature | Page | Package |
 |---|---|---|
 | Projects: install, access, settings, projects, phases, tasks and milestones, templates (Salesforce Implementation, Program Launch, your own), time entries, assignments, budgets, utilization, Export Billable Time, health, status updates, the Projects at Risk card, reports | [projects.md](projects.md) | BarnCRM Projects |
-| Projects PSA: settings per part, who approves, rate cards, timesheets and approvals, expenses, resources and staffing, billing types and invoices, Pay Online through BarnCRM Payments, financials and recognized revenue, change requests | [projects-psa.md](projects-psa.md) | BarnCRM Projects |
+| Projects PSA: settings per part, who approves, rate cards, timesheets and approvals, expenses, resources and staffing, billing types and invoices, Pay Online through Payments, financials and recognized revenue, change requests | [projects-psa.md](projects-psa.md) | BarnCRM Projects |
 | Projects requests and issues: settings, assigning and queues, the request life cycle, shared and internal comments, Create Task and Create Change Request, reports | [projects-requests.md](projects-requests.md) | BarnCRM Projects |
 
 ### Grantmaking (Scholarships and Awards)
@@ -313,7 +313,7 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 
 | Feature | Page | Package |
 |---|---|---|
-| Memberships: install, roles, Memberships Home, levels, membership terms and their status, renewing by hand, from Fundraising gifts and recurring gifts, and online through Payments, lapse handling and reminders, the member directory portal, Memberships Essentials, erasure | [memberships.md](memberships.md) | BarnCRM Memberships (Fundraising, Payments and Portal Builder optional) |
+| Memberships: install, roles, Memberships Home, levels, membership terms and their status, renewing by hand, from Fundraising gifts and recurring gifts, and online through Payments, lapse handling and reminders, the member directory portal, Memberships Essentials, erasure | [memberships.md](memberships.md) | BarnCRM Memberships (Fundraising and Portal Builder optional) |
 
 ### Moving From Another System
 
@@ -322,7 +322,7 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 | NPSP import templates | [migrating-from-npsp.md](migrating-from-npsp.md) | BarnCRM Nonprofit |
 | Nonprofit Cloud import templates | [migrating-from-nonprofit-cloud.md](migrating-from-nonprofit-cloud.md) | BarnCRM Nonprofit |
 | DonorPerfect, Bloomerang, Little Green Light, Neon, CiviCRM and Raiser's Edge NXT gift templates | [moving-from-another-crm.md](moving-from-another-crm.md) | BarnCRM Nonprofit |
-| Moving rollups from Rollup Helper by hand | [moving-from-rollup-helper.md](moving-from-rollup-helper.md) | BarnCRM Rollup Builder |
+| Moving rollups from Rollup Helper by hand | [moving-from-rollup-helper.md](moving-from-rollup-helper.md) | Core (Rollup Builder) |
 | Moving a pilot to the managed packages | [moving-to-managed-packages.md](moving-to-managed-packages.md) | Every installed package |
 
 ## Report a Bug or Give Feedback

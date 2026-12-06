@@ -10,7 +10,7 @@ the next occurrences in one step, each its own event.
 
 Events works on its own: it needs BarnCRM Core and nothing else, and it uses no
 Campaign. BarnCRM never holds money: ticket prices are what you charge, paid outside BarnCRM, or,
-with the optional **BarnCRM Payments** module and **Take payment online** turned on, paid on your
+with Core's **Payments** and **Take payment online** turned on, paid on your
 own Stripe or PayPal checkout page and recorded on the registration (see Paid Registration).
 
 ## How to Turn It On
@@ -368,7 +368,7 @@ people on the tab.
 
 ### Paid Registration
 
-With the optional **BarnCRM Payments** module (see [Payments](payments.md)) set up with your own
+With **Payments** (a Core tool, see [Payments](payments.md)) turned on and set up with your own
 Stripe or PayPal keys, an event can take payment for its tickets online. Turn on **Take payment
 online** in the Events settings; it ships off.
 
@@ -409,7 +409,7 @@ reads **Failed** and the **Error Log** says why; fix the cause and use **Send Pa
 BarnCRM issues no refunds and stores no card details: refund in your Stripe or PayPal dashboard
 and the refund is recorded here. Cancelling a paid registration does not refund it. Payment Status,
 Amount Paid, Payment Key and Payment Link are set only by BarnCRM. Org Checkup warns when **Take
-payment online** is on and Payments is not installed or its processor is not connected; until it is ready,
+payment online** is on and Payments is turned off or its processor is not connected; until it is ready,
 form registrations are confirmed at once.
 
 ### Public Event Page

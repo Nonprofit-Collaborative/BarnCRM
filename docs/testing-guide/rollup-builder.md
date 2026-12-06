@@ -2,7 +2,7 @@
 
 Scripts for building, calculating, changing and switching off your own rollups, and for who may do it. Setup detail: [Rollups](../admin-guide/rollups.md).
 
-Before you start: an org from [Before you test](before-you-test.md), with Core and BarnCRM Rollup Builder deployed and sample data loaded unless a script says otherwise. Fundraising is not needed: these scripts use a rollup you build yourself, so the shipped giving totals are left alone.
+Before you start: an org from [Before you test](before-you-test.md), with Core deployed, **Turn on Rollup Builder** left on in BarnCRM Settings (the default) and sample data loaded unless a script says otherwise. Fundraising is not needed: these scripts use a rollup you build yourself, so the shipped giving totals are left alone.
 
 Every script after T-RB-02 uses the rollup T-RB-02 builds, **Test children per household**: a count of the people in a household whose **Household Role** is **Child**. In the sample data, **The Garcia Family** has three people: Harper (Head), Luis (Spouse or Partner) and Diego (Child), so the expected total is 1.
 
@@ -143,7 +143,7 @@ The **Records to count** option in step 2 is named from your org's object and fi
 ## T-RB-08: Staff and Read-Only Users See the Builder Read Only
 
 **Purpose:** confirm only a user with the Manage BarnCRM Settings permission can change rollups, and what everyone else sees.
-**Prerequisites:** staff and read-only users (see [Test users](before-you-test.md#test-users)); each holds **Rollup Builder Read Only** (BarnCRM gives it to holders of **BarnCRM Staff** and **BarnCRM Read Only** at install, at each Turn on and with each nightly run; assign it in Setup if it is missing); T-RB-02 done.
+**Prerequisites:** staff and read-only users (see [Test users](before-you-test.md#test-users)); each holds **Rollup Builder Read Only** (BarnCRM gives it to holders of **BarnCRM Staff** and **BarnCRM Read Only** at install, when Rollup Builder is turned on and with each nightly run; assign it in Setup if it is missing); T-RB-02 done.
 
 | Step | Action | Expected result |
 |---|---|---|
@@ -165,7 +165,7 @@ The **Records to count** option in step 2 is named from your org's object and fi
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **BarnCRM Settings** and choose the **Rollups** section. | **Default rollup mode**, **When instant totals are calculated** and a **Rollups** row with an **Open Rollup Builder** button are shown. **Fiscal year start month** is not here (it is the org's, shown read only in **General**). The **BarnCRM Rollup Builder** app has no Settings tab. On a fresh org **Default rollup mode** shows **Both (recommended)** and **When instant totals are calculated** shows **After the save (recommended)** (neither is empty). |
+| 1 | Open **BarnCRM Settings** and choose the **Rollups** section. | **Turn on Rollup Builder** (ticked), **Default rollup mode**, **When instant totals are calculated** and a **Rollups** row with an **Open Rollup Builder** button are shown. **Fiscal year start month** is not here (it is the org's, shown read only in **General**). On a fresh org **Default rollup mode** shows **Both (recommended)** and **When instant totals are calculated** shows **After the save (recommended)** (neither is empty). |
 | 2 | Change **Default rollup mode** to **Every night** and save. | The setting saves and shows **Every night**. |
 | 3 | Reload the page and open the **Rollups** section again. | **Default rollup mode** still shows **Every night**. |
 | 4 | On the **Rollup Builder** tab, click **New Rollup**, complete steps 1 to 4 (any valid choices) and go to **Check and save**. | **Mode** is preselected as **Every night**. |
@@ -369,7 +369,7 @@ The **Records to count** option in step 2 is named from your org's object and fi
 ## T-RB-25: Export Rollups to a File and Import Them Again
 
 **Purpose:** confirm Export writes only the rollups you made, keyed by Definition Key, and Import says what it will do, matches by key and reports each rollup.
-**Prerequisites:** admin user; T-RB-02 done. Step 7 needs a second org with Core and BarnCRM Rollup Builder but without the **Test Children Count** field; skip it if you have none.
+**Prerequisites:** admin user; T-RB-02 done. Step 7 needs a second org with Core but without the **Test Children Count** field; skip it if you have none.
 
 | Step | Action | Expected result |
 |---|---|---|
@@ -432,14 +432,14 @@ The **Records to count** option in step 2 is named from your org's object and fi
 ## T-RB-32: BarnCRM Names DLRS and Rollup Helper Where It Matters
 
 **Purpose:** confirm BarnCRM says when another rollup tool is installed, says nothing when none is, and changes nothing in the other tool.
-**Prerequisites:** admin user with Manage BarnCRM Settings; two sandboxes or Developer Edition orgs with BarnCRM Rollup Builder: one without DLRS or Rollup Helper, one with DLRS installed (free, from the AppExchange listing "Declarative Lookup Rollup Summaries Tool").
+**Prerequisites:** admin user with Manage BarnCRM Settings; two sandboxes or Developer Edition orgs with Core: one without DLRS or Rollup Helper, one with DLRS installed (free, from the AppExchange listing "Declarative Lookup Rollup Summaries Tool").
 
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | In the org without DLRS, open the **Rollup Builder** tab, the **Households** step of Getting Started, and the **Modules** section of BarnCRM Settings. | None shows **Other Rollup Tools**. |
 | 2 | In the org with DLRS, open the **Rollup Builder** tab. | **Other Rollup Tools** is at the top: "This org also runs DLRS (Declarative Lookup Rollup Summaries). It is a separate rollup tool; BarnCRM does not manage its rollups." |
 | 3 | Open Getting Started at the **Households** step, which says what BarnCRM found in your org. | The same **Other Rollup Tools** line is under what BarnCRM found. |
-| 4 | Open the **Modules** section of BarnCRM Settings. | The same line is at the top of the list (Rollup Builder is installed). |
+| 4 | Open the **Modules** section of BarnCRM Settings. | The same line is at the top of the list (Rollup Builder is turned on). |
 | 5 | In DLRS (the **Lookup Rollup Summaries** tab), open any DLRS rollup. | It is exactly as before: BarnCRM changed nothing. |
 | 6 | If you can, repeat step 2 in an org with Rollup Helper installed. | The line reads "This org also runs Rollup Helper. It is a separate rollup tool; BarnCRM does not manage its rollups." |
 
@@ -645,7 +645,7 @@ The **Records to count** option in step 2 is named from your org's object and fi
 ## T-RB-49: Import From NPSP Copies Customizable Rollups and Says Why Others Stay
 
 **Purpose:** confirm NPSP customizable rollups are read, copied switched off, compared and turned on with the NPSP question, and that NPSP is never changed.
-**Prerequisites:** an org with NPSP, Customizable Rollups enabled, Core and Rollup Builder deployed; admin user with Manage BarnCRM Settings; NPSP's shipped customizable rollups active.
+**Prerequisites:** an org with NPSP, Customizable Rollups enabled, Core deployed; admin user with Manage BarnCRM Settings; NPSP's shipped customizable rollups active.
 
 | Step | Action | Expected result |
 |---|---|---|
@@ -711,3 +711,19 @@ The **Records to count** option in step 2 is named from your org's object and fi
 | 1 | Load sample data (or the gift file in several batches). While it loads, open **Setup**, **Apex Jobs**, and refresh a few times. | At most one **RollupQueue** job is **Processing** at any moment; a further one may wait as **Queued**. |
 | 2 | When the load has finished, wait five minutes and open the **Rollup Builder** tab. | **Needs Attention** shows no records waiting. |
 | 3 | Open **Error Log**. | No Warning from **RollupQueue** for the load. If one appears, it quotes Salesforce's reasons after "The platform said:". |
+
+## T-RB-54: Turn Rollup Builder Off and On
+
+**Purpose:** confirm **Turn on Rollup Builder** is on by default, that turning it off stops every total and hides its settings, and that turning it back on puts every total right.
+**Prerequisites:** admin user; T-RB-02 done.
+**Smoke:** no
+
+| Step | Action | Expected result |
+|---|---|---|
+| 1 | Open **BarnCRM Settings**, **Rollups**. | **Turn on Rollup Builder** is ticked, with **Default rollup mode** and the other Rollups settings below it. |
+| 2 | Untick **Turn on Rollup Builder** and save. | The section shows only **Turn on Rollup Builder**. |
+| 3 | Open **The Garcia Family** and add a person with **Household Role** **Child**. | The save works; **Test children per household** stays at its old value. |
+| 4 | On the **Rollup Builder** tab, click **Recalculate** on **Test children per household**. | "Rollup Builder is turned off in BarnCRM Settings. Turn it on there to recalculate." Nothing is recalculated. |
+| 5 | Tick **Turn on Rollup Builder** again and save. Wait a minute and reload **The Garcia Family**. | The Rollups settings are back as they were, and **Test children per household** counts the new child. |
+
+**Cleanup:** delete the person added in step 3.

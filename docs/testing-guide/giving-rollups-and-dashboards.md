@@ -2,7 +2,7 @@
 
 Scripts for the giving totals on donors, funds and appeals, the Giving Overview dashboard and the retention reports. Setup detail: [Rollups](../admin-guide/rollups.md), [Fundraising dashboard](../admin-guide/giving-dashboard.md), [Retention reports](../admin-guide/retention-reports.md).
 
-Before you start: an org from [Before you test](before-you-test.md), with Core, BarnCRM Rollup Builder and Fundraising deployed and sample data loaded unless a script says otherwise. Building, editing and switching off your own rollups is covered in [Rollup Builder](rollup-builder.md); this page tests the giving totals Fundraising ships.
+Before you start: an org from [Before you test](before-you-test.md), with Core and Fundraising deployed and sample data loaded unless a script says otherwise. Building, editing and switching off your own rollups is covered in [Rollup Builder](rollup-builder.md); this page tests the giving totals Fundraising ships.
 
 For every script on this page:
 

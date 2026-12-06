@@ -252,8 +252,8 @@ A module's sets are listed after them, only where that module is installed:
 | Inbound Gifts | Fundraising | For an integration, flow or AI assistant user only: record gifts another system sends, through the Inbound Gift API or the Record Inbound Gift action. It needs nothing else from BarnCRM. |
 | Archive Admin | Admin and Data Management | See records archived to the big object ([Archive Rules](archive-rules.md#who-can-see-archived-records)) on the Archive and Backup tab, for someone who is not a BarnCRM Admin; the Data Manager tab comes with it, for its Archived Records tile. Each archived record shows every field the person who archived it could read. With BarnCRM Bulk Delete too, run archive rules and restore records. Nothing else of BarnCRM Admin. |
 
-The other module sets (Volunteers Admin, Staff and Read Only, Rollup Builder, Org Optimizer
-Admin and Org Optimizer, and every other module's) are not listed, because they follow the roles
+The other module and tool sets (Volunteers Admin, Staff and Read Only, Rollup Builder, Payments,
+Org Optimizer Admin and Org Optimizer, and every other module's) are not listed, because they follow the roles
 automatically (see the top of this page; Org Optimizer Admin goes to BarnCRM Admin holders, Org
 Optimizer to Team Member, Read Only, Record Finder and Export, Bulk Editor and Bulk Delete holders):
 removing one here would only be undone by the nightly Role Access Check. The same holds for Fundraising Admin given to

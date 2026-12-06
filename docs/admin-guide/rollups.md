@@ -4,8 +4,9 @@
 
 Rollups are the totals that appear on a household, a person, an organization, or another
 record without anyone adding them up: a count, a sum, a first or last date, a largest
-value. The rollup engine is its own module, **BarnCRM Rollup Builder**, offered in both
-editions and needed by Fundraising; without it BarnCRM keeps no totals. The totals themselves are
+value. The rollup engine, **Rollup Builder**, is a Core tool in both editions, on by default
+and turned on and off in BarnCRM Settings; while it is off BarnCRM keeps no totals current. The
+totals themselves are
 shipped by the modules that own the records being counted, and with the Fundraising module installed they
 include total giving, gift counts and dates, pledge balances and what a fund and an appeal
 have raised.
@@ -22,8 +23,8 @@ looking fresh.
 
 ## What BarnCRM Calculates for You (with Fundraising)
 
-This section applies only when the Fundraising module is installed. The Rollup Builder module on
-its own ships no totals, so without Fundraising it lists only rollups you add yourself.
+This section applies only when the Fundraising module is installed. Rollup Builder on
+its own ships no giving totals, so without Fundraising it lists only rollups you add yourself.
 
 Every total below is created when you install the module that owns it, switched on and
 ready to calculate, and every one of them can then be switched to another mode, made
@@ -92,8 +93,10 @@ about a number that looks wrong:
 
 ## How to Turn It On
 
-Install the **BarnCRM Rollup Builder** module after Core; Fundraising cannot be installed without
-it. Installing it gives you, the installer, the **Rollup Builder Admin** permission set.
+Rollup Builder comes with BarnCRM Core and is on from the start: **Turn on Rollup Builder**, in
+the **Rollups** section of BarnCRM Settings, is ticked on a new install (see
+[Turn On Switches](barncrm-settings.md#turn-on-switches)). Installing Core gives you, the
+installer, the **Rollup Builder Admin** permission set.
 
 After that most of it is already on. Installing a module creates its rollups, active and ready
 to calculate (with Fundraising, the giving totals), and an upgrade adds anything newly shipped
@@ -130,7 +133,7 @@ button. Clearing the **Active** box is the durable way to say no to a total: an 
 rollup stays inactive across every upgrade, and the values it has already calculated stay
 on the records.
 
-The module's settings are in the **Rollups** section of **BarnCRM Settings** (it has no
+Its settings are in the **Rollups** section of **BarnCRM Settings** (it has no
 settings tab of its own): **Default rollup mode** (**Both (recommended)**, see the three modes
 below), **When instant totals are calculated** (**After the save (recommended)**, see [After
 the save, or during it](#after-the-save-or-during-it)), and the nightly run's time, full
@@ -258,8 +261,8 @@ contacts, then all funds), and calculate all of a record's totals together:
 Each rollup has a **calculation**, and the calculation decides what kind of field can show
 the result. BarnCRM refuses to save a rollup whose field cannot hold its result, and says
 which kind of field to choose instead. That check is the **Rollup Definition: check before saving**
-automation on the **Automation** page; while it is switched off (or the module is turned off on
-**Modules**), such a rollup still saves, but BarnCRM skips it on every run and the Error Log
+automation on the **Automation** page; while it is switched off (or Rollup Builder is turned off in
+BarnCRM Settings), such a rollup still saves, but BarnCRM skips it on every run and the Error Log
 says why, so no wrong total is ever written.
 
 | Calculation | What it gives you | Shown in |
@@ -336,9 +339,9 @@ What to know about them:
 
 ## The Rollup Builder
 
-Rollups are their own module, **BarnCRM Rollup Builder**, with one tab, **Rollup Builder**,
-in the **BarnCRM Admin Console** app (the module has no app of its
-own). Its settings are in the **Rollups** section of **BarnCRM Settings**.
+Rollup Builder is a Core tool with one tab, **Rollup Builder**, in the **BarnCRM Admin
+Console** app. Its settings, its switch among them, are in the **Rollups** section of
+**BarnCRM Settings**.
 
 The **Rollup Builder** tab is where you create a new total and edit any existing one, shipped
 or your own, without typing a query. It lists every rollup with its controls (mode, active,
@@ -355,13 +358,14 @@ never goes on users, setup records (profiles, permission sets, roles, groups) or
 bookkeeping. A save that breaks one of these is refused with the reason. The rollups BarnCRM
 ships, and the time each run stamps on a rollup, are the only saves exempt.
 
-You do not assign these sets by hand for BarnCRM's roles. When the module is installed, each
-time it is turned on on **Modules**, and with each nightly run once that is scheduled,
+You do not assign these sets by hand for BarnCRM's roles. When Core is installed, each
+time Rollup Builder is turned on in BarnCRM Settings, and with each nightly run once that is
+scheduled,
 BarnCRM gives **Rollup Builder Read Only** to everyone holding the **BarnCRM Staff** or **BarnCRM
 Read Only** permission set, and **Rollup Builder Admin** to everyone holding **BarnCRM
 Admin**, whether directly or through a role on the [Access](access.md) page, so someone given
 a role today has the set after tonight's run. It never takes a set away, so one you give by
-hand stays. While the module is turned off it gives nothing.
+hand stays. While Rollup Builder is turned off it gives nothing.
 
 **A user who holds neither Rollup Builder set, such as an integration user.** Their saves
 still go through and their totals are queued, but some of them (saves inside a background job,
@@ -633,7 +637,7 @@ What to know:
 - **Rollups that came with BarnCRM are not moved.** Every org has them; use **Restore shipped
   rollups** if one is missing.
 - **The file holds no record Ids or dates**, only how each rollup is calculated, so it works
-  between any two orgs with BarnCRM Rollup Builder. A file from a newer version of BarnCRM is
+  between any two orgs with BarnCRM. A file from a newer version of BarnCRM is
   refused until this org is upgraded.
 - **A very large file** may stop part way, saying **Not imported yet** on the rest; import the
   same file again to finish.
@@ -762,7 +766,7 @@ What to know:
   fields or validation rules may refuse; the trigger has run by then, and that is all the
   test checks.
 - **Deletes and restores are seen too**, unlike the Flow template, and pausing all automation
-  or turning the Rollup Builder module off stops the trigger like any other BarnCRM automation.
+  or turning Rollup Builder off stops the trigger like any other BarnCRM automation.
 - **Who can do it.** Creating Apex in a sandbox and deploying a change set use your
   Salesforce permissions (an administrator has them). BarnCRM needs no extra permission and
   deploys nothing itself.
@@ -881,7 +885,8 @@ line per tool:
 
 - at the top of the **Rollup Builder** tab;
 - in Getting Started, on the Households step, which says what BarnCRM found in your org;
-- in the **Modules** section of BarnCRM Settings, when Rollup Builder or Fundraising is installed.
+- in the **Modules** section of BarnCRM Settings, while Rollup Builder is on or Fundraising is
+  installed.
 
 The line reads, for DLRS: "This org also runs DLRS (Declarative Lookup Rollup Summaries). It is
 a separate rollup tool; BarnCRM does not manage its rollups." An org without either tool sees
@@ -1103,16 +1108,16 @@ rollup in **Both (recommended)** mode is put right by the nightly run; one in **
 mode stays behind until you click **Recalculate** on its row. Switch the automation back on
 afterwards.
 
-**Turning the module off and forgetting it.** **Turn Off** on the BarnCRM Rollup Builder row
-of **BarnCRM Settings**, **Modules** stops every rollup at once, Fundraising's included: saves,
-the Flow action, the queue, the nightly run and a recalculation already running all stop,
-and nothing is processed while it is off. **Recalculate**, **Recalculate All** and **Run
-tonight** say the module is off; a rollup you save in the Builder then is saved and calculated
-once it is on. The values on your records stay. **Turn On** puts every total right: it starts
-the totals that waited and a recalculation of every active rollup, which runs in the
-background. **Rollup Definition: check before saving** pauses with the module, so a rollup saved while
-it is off is not checked; the recalculation skips one whose field cannot hold its result and
-the Error Log says why. See [Module Manager](module-manager.md).
+**Turning Rollup Builder off and forgetting it.** Unticking **Turn on Rollup Builder** in the
+**Rollups** section of **BarnCRM Settings** stops every rollup at once, Fundraising's included:
+saves, the Flow action, the queue, the nightly run and a recalculation already running all
+stop, and nothing is processed while it is off. **Recalculate**, **Recalculate All** and **Run
+tonight** say Rollup Builder is off; a rollup you save in the Builder then is saved and
+calculated once it is on. The values on your records stay. Ticking it again puts every total
+right: it starts the totals that waited and a recalculation of every active rollup, which runs
+in the background. **Rollup Definition: check before saving** pauses with it, so a rollup saved
+while it is off is not checked; the recalculation skips one whose field cannot hold its result
+and the Error Log says why. See [Turn On Switches](barncrm-settings.md#turn-on-switches).
 
 **Turning a rollup off and expecting the number to clear.** Setting a rollup to inactive
 stops it being recalculated; it does not erase the values already on the records. That is

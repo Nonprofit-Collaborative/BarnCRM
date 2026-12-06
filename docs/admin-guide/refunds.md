@@ -12,7 +12,7 @@ That keeps three things true at once: the bank reconciles, fund and donor totals
 themselves automatically, and anyone looking at the original gift can see what became of it.
 
 A gift paid online (a donation page or a portal payment) is refunded in the processor's
-dashboard, not here: when BarnCRM Payments reports the refund, Fundraising records the same
+dashboard, not here: when Payments reports the refund, Fundraising records the same
 negative gift for the amount refunded, once, with **Refund Reason** "Refunded through the
 payment processor" ([Appeals](appeals.md), online donation pages).
 

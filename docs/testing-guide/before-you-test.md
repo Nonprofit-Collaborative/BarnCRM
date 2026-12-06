@@ -119,8 +119,8 @@ Do these in order.
 
 ## Deploy the Modules
 
-`create-scratch-org.sh` deploys Core only. To deploy every module (Rollup Builder, Fundraising,
-Volunteers, Mirror and the rest) on top:
+`create-scratch-org.sh` deploys Core only, Rollup Builder and Payments included. To deploy every
+module (Fundraising, Volunteers, Mirror and the rest) on top:
 
 ```bash
 scripts/org/deploy-packages.sh <alias>
@@ -297,8 +297,8 @@ says what to include. Fill the bug report in like this:
 - **Org shape**: Person Accounts is "Agentforce Nonprofit or Person Accounts"; platform-only is
   "Platform only".
 - **BarnCRM version**: no package version exists yet, so write `main at <short sha>`.
-- **Module**: the package the script tests. Rollup Builder is not in the list: choose "Not
-  sure" and name it in the description.
+- **Module**: the package the script tests. For a Rollup Builder script choose Rollup Builder;
+  for a Payments script choose Core.
 - **Error Log message**: if the app showed an error, open **BarnCRM Settings**, **Error Log**,
   and copy the newest entry. See [Error log](../admin-guide/error-log.md).
 

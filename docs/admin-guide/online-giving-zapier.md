@@ -8,7 +8,7 @@ BarnCRM as a Fundraising gift, for the right person, recorded once however many 
 
 BarnCRM does not connect to these tools itself, and BarnCRM holds no Zapier account: you use
 your own. If you take payments through **your own Stripe or PayPal account**, you do not need
-Zapier: the Payments module receives them directly (see [Payments](payments.md)).
+Zapier: Payments, a Core tool, receives them directly (see [Payments](payments.md)).
 
 ## Before You Start
 
@@ -83,7 +83,7 @@ address that is not in BarnCRM.
 
 Recipes only add gifts. When a tool refunds a donation, record the refund in BarnCRM as for any
 refund (see [Refunds](refunds.md)). Payments through your own Stripe or PayPal account are the
-exception: the Payments module records their refunds itself.
+exception: Payments records their refunds itself.
 
 ## Tools That Write NPSP Opportunities
 

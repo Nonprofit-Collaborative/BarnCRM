@@ -250,17 +250,17 @@ and Track change requests are off.
 
 **Cleanup:** None.
 
-## T-PM-23: Pay Online Through BarnCRM Payments
+## T-PM-23: Pay Online Through Payments
 
-**Purpose:** confirm paying an invoice online (needs the Payments module set up with test keys).
-**Prerequisites:** T-PM-22; Payments installed and set up; turn on Take invoice payments online.
+**Purpose:** confirm paying an invoice online (needs Payments turned on and set up with test keys).
+**Prerequisites:** T-PM-22; Payments turned on and set up; turn on Take invoice payments online.
 
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | Give a Sent invoice a Bill To Contact with your email; Send Payment Link. | A message that the link was emailed; Payment Link and Payment Key are filled. |
 | 2 | Open the email and pay with a Stripe or PayPal test card. | After Payments processes the event: Amount Paid equals Total, Status Paid, Paid Date the payment's date. |
 | 3 | Refund part of the payment in the processor. | After processing: Amount Paid drops by the refund and the invoice is Sent again. |
-| 4 | Turn Take invoice payments online off (or test without Payments installed). | Send Payment Link does not show. |
+| 4 | Turn Take invoice payments online off (or untick **Turn on Payments** in BarnCRM Settings). | Send Payment Link does not show. |
 
 **Cleanup:** None.
 

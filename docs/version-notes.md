@@ -19,11 +19,13 @@ Version 1.0 is the first version of every package, so these notes describe what 
   running BarnCRM ([BarnCRM Settings](admin-guide/barncrm-settings.md)).
 - Erase a Person removes one person's records across every installed package
   ([Erase a Person](admin-guide/erase-a-person.md)).
-
-### BarnCRM Rollup Builder
-
-- The Rollup Builder page creates totals, counts, averages and latest values from related
-  records, and keeps them current ([Rollups](admin-guide/rollups.md)).
+- Rollup Builder, on by default and turned on and off in BarnCRM Settings: the Rollup Builder
+  page creates totals, counts, averages and latest values from related records, and keeps them
+  current ([Rollups](admin-guide/rollups.md)).
+- Payments, turned on and off in BarnCRM Settings and shown once Fundraising, Events,
+  Memberships or Projects is installed: payments recorded against gifts with their status,
+  automatic recurring payments, and a setup page that checks the connection
+  ([Payments](admin-guide/payments.md)).
 
 ### BarnCRM Nonprofit
 
@@ -48,11 +50,6 @@ Version 1.0 is the first version of every package, so these notes describe what 
 
 - Registration, tickets, agendas, speakers and attendance, with reminders, no-show follow-ups
   and a post-event survey ([Events](admin-guide/events.md)).
-
-### BarnCRM Payments
-
-- Payments recorded against gifts with their status, automatic recurring payments, and a setup
-  page that checks the connection ([Payments](admin-guide/payments.md)).
 
 ### BarnCRM Memberships
 

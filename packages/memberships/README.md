@@ -3,7 +3,7 @@
 Members (people, households, organizations) with one term per period at a membership level,
 renewals by hand, from Fundraising gifts and recurring gifts and from online payments, lapse
 handling and renewal reminders, a member directory portal template and a Migration Assistant kit
-for Memberships Essentials. Fundraising and Payments are read by name when installed. Its object
+for Memberships Essentials. Fundraising is read by name when installed, and Core's Payments while it is turned on. Its object
 names differ from Memberships Essentials' (`Membership__c`) so both can be deployed unpackaged into
 one org.
 

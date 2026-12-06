@@ -37,8 +37,8 @@ screen and recurring shifts.
 ## Before You Install
 
 - Volunteers is offered in the **Nonprofit Edition** only (see [Module Manager](module-manager.md)).
-- It needs the **BarnCRM Rollup Builder** module installed first: the volunteer totals are
-  rollups. Install order is BarnCRM Core, BarnCRM Rollup Builder, then BarnCRM Volunteers.
+- It needs BarnCRM Core with **Rollup Builder** on (it is on by default): the volunteer totals
+  are rollups.
 - Fundraising is not needed.
 
 ## Installing

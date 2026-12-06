@@ -29,12 +29,10 @@ README links its Admin Guide pages, feature catalog section and contributor page
 
 | Package | Contains | Depends on |
 |---|---|---|
-| [Core](packages/core/README.md) | People, households, relationships, affiliations and addresses, the BarnCRM apps, BarnCRM Settings, Module Manager, imports, Record Finder and bulk tools, duplicate review, Org Checkup, the Error Log, Governance Hub and Sample Data | (none) |
-| [Rollup Builder](packages/rollups/README.md) | The rollup engine and the Rollup Builder page where you manage totals | Core |
-| [Nonprofit](packages/nonprofit/README.md) | Fundraising, Volunteers, Programs, Logic Model Builder, Grants, and Grantmaking (Scholarships and Awards) | Core, Rollup Builder |
+| [Core](packages/core/README.md) | People, households, relationships, affiliations and addresses, the BarnCRM apps, BarnCRM Settings, Module Manager, imports, Record Finder and bulk tools, duplicate review, Org Checkup, the Error Log, Governance Hub, Rollup Builder, Payments and Sample Data | (none) |
+| [Nonprofit](packages/nonprofit/README.md) | Fundraising, Volunteers, Programs, Logic Model Builder, Grants, and Grantmaking (Scholarships and Awards) | Core |
 | [Form Builder and Portals](packages/forms/README.md) | Form Builder (forms staff build, public forms on a Salesforce Site) and Portal Builder (portals on the organization's own website, with the WordPress plugin) | Core |
 | [Events](packages/events/README.md) | Events, tickets, registrations, agenda, speakers, sponsorship and check-in | Core |
-| [Payments](packages/payments/README.md) | Payments through the organization's own Stripe or PayPal account | Core |
 | [Memberships](packages/memberships/README.md) | Members, membership levels and terms, renewals and reminders | Core |
 | [Projects](packages/projects/README.md) | Projects, tasks, time and budgets, requests, and optional professional services tools | Core |
 | [Integration Builder](packages/connector/README.md) | Connections to other apps and recipes that move data between them | Core |

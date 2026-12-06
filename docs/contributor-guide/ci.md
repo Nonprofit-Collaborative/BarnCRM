@@ -797,7 +797,7 @@ version that org has:
 
 ```
 python3 scripts/org/build-destructive-manifest.py <org's version> <release> \
-  --packages core,rollups --out release-<version>/destructive
+  --packages core,nonprofit --out release-<version>/destructive
 ```
 
 - Both versions are git refs. `--packages` names the packages the org has. A component that moved
@@ -870,11 +870,11 @@ report does not mark fails at version create, not at deploy.
 
 | Type (package) | Expected in 2GP managed | Notes |
 | --- | --- | --- |
-| `Group` (nonprofit, payments) | No | Not shipped: `ProgramsSharing` and `PaymentsSharing` create their groups at install and in the nightly Role Access Check; tests make their own |
+| `Group` (core, nonprofit) | No | Not shipped: `ProgramsSharing` and `PaymentsSharing` create their groups at install and in the nightly Role Access Check; tests make their own |
 | `Queue` `Project_Requests` (projects) | No | Not shipped: the first install's job creates it (`ProjectRequestsQueue`); tests make their own |
 | `PlatformEventSubscriberConfig` (core) | Yes | Names no running user, only the batch size |
 | `Prompt`, 4 (core) | Yes | In-App Guidance prompts |
-| `ExternalCredential` (core, payments, admindata) | Yes | Principals are set per org after install; check the principal-access permission set entries survive packaging |
+| `ExternalCredential` (core, admindata) | Yes | Principals are set per org after install; check the principal-access permission set entries survive packaging |
 | `CustomNotificationType`, 4 (core, nonprofit, projects) | Yes | |
 | `ContentAsset`, 15 (7 packages) | Yes | Check the asset still works after an upgrade replaces the file |
 | `GlobalValueSet` (projects) | Yes | Values a subscriber adds stay; values an upgrade removes stay in the org |

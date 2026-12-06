@@ -2,7 +2,7 @@
 
 Scripts for recording money that went back as a linked negative gift, and for what that does to totals. Setup detail: [Refunds and write-offs](../admin-guide/refunds.md).
 
-Before you start: an org from [Before you test](before-you-test.md), with Core, BarnCRM Rollup Builder and Fundraising deployed and sample data loaded unless a script says otherwise.
+Before you start: an org from [Before you test](before-you-test.md), with Core and Fundraising deployed and sample data loaded unless a script says otherwise.
 
 For every script on this page:
 

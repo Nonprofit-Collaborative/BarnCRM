@@ -189,7 +189,7 @@ second published form `Zzdelete Empty` with none.
 ## T-FORM-11: A Paying Page Through the API
 
 **Purpose:** confirm a donation page's form sent through the Form Builder API starts its checkout, and that another form sent with the same record starts no payment.
-**Prerequisites:** admin; Form Builder, Fundraising and Payments installed, Payments connected in test mode; a published donation appeal with its public form; an integration user set up as in the Form Builder admin guide (Public Forms).
+**Prerequisites:** admin; Form Builder and Fundraising installed, Payments turned on and connected in test mode; a published donation appeal with its public form; an integration user set up as in the Form Builder admin guide (Public Forms).
 
 | Step | Action | Expected result |
 |---|---|---|

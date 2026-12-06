@@ -20,7 +20,7 @@ BarnCRM Forms and Portals two and BarnCRM Admin and Data Management four. A modu
 your org. BarnCRM never installs or removes a package for you: Salesforce does not let one
 app do that, and you should see and approve what goes into your org.
 
-When Rollup Builder or Fundraising is installed and the org also runs DLRS or Rollup Helper, the
+When Rollup Builder is on or Fundraising is installed and the org also runs DLRS or Rollup Helper, the
 list starts with **Other Rollup Tools**: one line per tool, saying it is a separate rollup tool
 whose rollups BarnCRM does not manage. See
 [DLRS and Rollup Helper in the Same Org](rollups.md#dlrs-and-rollup-helper-in-the-same-org).
@@ -40,12 +40,15 @@ Core, for any organization. The **Nonprofit Edition** is Core with the nonprofit
 modules this list offers is decided by one choice, **Show Nonprofit Modules**, asked in the first
 step of [Getting Started](getting-started.md) and changed here at any time.
 
-The list starts with Core and the 12 modules every organization can use: BarnCRM Rollup
-Builder, BarnCRM Events, BarnCRM Form Builder, BarnCRM Portal Builder, BarnCRM Integration
-Builder, BarnCRM Address Verification, BarnCRM Payments, BarnCRM Memberships, BarnCRM Projects,
-BarnCRM Advanced Reporting, BarnCRM Migration Assistant and BarnCRM Org Optimizer. BarnCRM Form
-Builder and BarnCRM Portal Builder are the two areas of one package, **BarnCRM Forms and
-Portals**.
+The list starts with Core and the 10 modules every organization can use: BarnCRM Events,
+BarnCRM Form Builder, BarnCRM Portal Builder, BarnCRM Integration Builder, BarnCRM Address
+Verification, BarnCRM Memberships, BarnCRM Projects, BarnCRM Advanced Reporting, BarnCRM
+Migration Assistant and BarnCRM Org Optimizer. BarnCRM Form Builder and BarnCRM Portal Builder
+are the two areas of one package, **BarnCRM Forms and Portals**.
+
+Rollup Builder, Payments and Governance Hub come with Core, so they are not listed here: each
+is turned on and off with its switch in BarnCRM Settings (see
+[Turn On Switches](barncrm-settings.md#turn-on-switches)).
 
 The nonprofit modules (Fundraising, Volunteers, Programs, Logic Model Builder, Grants and
 Grantmaking (Scholarships and Awards); the module catalog decides, not a fixed list) are grouped
@@ -101,9 +104,7 @@ cleans up her data, and check what removing a module would cost.
    no version to install; read about it with **What this module does**. Until BarnCRM
    publishes package versions, every **Not installed** row says this and none has an **Install**
    link; the link appears once a version exists. If it says "Install these
-   first: BarnCRM Rollup Builder. This module needs them.", install the modules it names
-   first: Salesforce refuses BarnCRM Nonprofit (Fundraising, Volunteers and the other nonprofit
-   modules) until BarnCRM Rollup Builder is installed.
+   first: ... This module needs them.", install the modules it names first.
 3. On the **Fundraising** row, click **Turn Off**. A window asks first: "Turn off BarnCRM Fundraising?
    Its automation stops (for example totals stop updating), its public pages and webhooks stop
    answering, and its records stay. Its tabs stay visible; to hide them from someone, change
@@ -114,9 +115,7 @@ cleans up her data, and check what removing a module would cost.
    checkout. The same holds for every module: event and volunteer pages show nothing, BarnCRM
    Form Builder serves no public form and stores no answers, BarnCRM Portal Builder's portal
    answers that it is unavailable, the BarnCRM Integration Builder webhook answers as an unknown
-   address (404), and the BarnCRM Payments webhook answers "try later" (503), so Stripe and
-   PayPal send the event again, as they do for a few days, and it is stored once Payments is
-   back on. Automation that
+   address (404). Automation that
    protects your records, such as the lock on a posted gift, keeps running. Your records stay
    exactly as they are.
 4. Click **Turn On**. The row says **Installed** again, Fundraising's automation runs again with every switch on
@@ -181,12 +180,12 @@ BarnCRM: install the packages.
   organizations. Export what you need first.
 - **Looking for a version number.** Salesforce does not tell an app which version of another
   package is installed. Click **Open Installed Packages** to see versions in Setup.
-- **Turning off BarnCRM Rollup Builder and expecting Fundraising's totals to keep up.** Turning it
-  off stops every rollup at once, Fundraising's gift totals included: no save, Flow, queue run,
-  nightly run or Recalculate updates a total while it is **Installed and off**, a
-  recalculation already running stops, and nothing is processed while it is off. The values
-  already on your records stay. **Turn On** puts every total right: it starts the totals that
-  waited and a recalculation of every active rollup in the background. The check on a
-  rollup's save (**Rollup Definition: check before saving**) pauses with the module; a rollup saved while
-  it is off that cannot be calculated is skipped by that recalculation and logged in the Error
-  Log. See [Rollups](rollups.md).
+- **Turning off Rollup Builder and expecting Fundraising's totals to keep up.** Unticking
+  **Turn on Rollup Builder** in BarnCRM Settings stops every rollup at once, Fundraising's gift
+  totals included: no save, Flow, queue run, nightly run or Recalculate updates a total while it
+  is off, a recalculation already running stops, and nothing is processed while it is off. The
+  values already on your records stay. Ticking it again puts every total right: it starts the
+  totals that waited and a recalculation of every active rollup in the background. The check on
+  a rollup's save (**Rollup Definition: check before saving**) pauses with it; a rollup saved
+  while it is off that cannot be calculated is skipped by that recalculation and logged in the
+  Error Log. See [Rollups](rollups.md).

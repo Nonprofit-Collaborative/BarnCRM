@@ -10,8 +10,9 @@ straight from the payer to your account. BarnCRM never holds money and never see
 card number.
 
 On its own, Payments takes no payments: the modules that charge (Events' paid
-registration, Fundraising's online donations, memberships, donor portal payments) use it. On its own you can install it, connect your processor and check the
-setup.
+registration, Fundraising's online donations, memberships, donor portal payments, project
+invoices) use it. Payments comes with BarnCRM Core, and its switch shows in BarnCRM Settings
+once one of those modules is installed; then you can connect your processor and check the setup.
 
 Your processor's secrets (the Stripe secret key, the PayPal client id and secret) are entered in
 Salesforce **Setup**, on External Credentials that Payments ships empty. Salesforce keeps them
@@ -20,29 +21,33 @@ stores them.
 
 ## How to Turn It On
 
-### Before You Install
+### Before You Start
 
-- Payments is offered in **both editions** (see [Module Manager](module-manager.md)).
-- It needs BarnCRM Core and nothing else.
+- Payments is in **both editions** and comes with BarnCRM Core.
+- It shows in BarnCRM Settings and Getting Started only once a module that takes payments is
+  installed: Fundraising, Events, Memberships or Projects. Until then Payments counts as off.
 - You need a Stripe account, a PayPal Business account, or both. BarnCRM charges nothing; the
   processor charges its usual fees to your account.
 - You need a Salesforce Site, the one every BarnCRM public page shares (see
   [Public Site](public-site.md)). The processor sends its news to an address on it.
 
-### Installing
+### Turning It On
 
-Install it from **Module Manager** (see [Module Manager](module-manager.md)). When the install
-finishes, BarnCRM gives you, the person who installed it, the **Payments Admin** permission set,
-and gives everyone who already has a BarnCRM role their Payments permission set (see below).
+**Turn on Payments**, in the **Payments** section of BarnCRM Settings, is on from the start
+(see [Turn On Switches](barncrm-settings.md#turn-on-switches)). When Core is installed or
+upgraded while Payments shows and is on, BarnCRM gives you, the person who installed it, the
+**Payments Admin** permission set, and gives everyone who already has a BarnCRM role their
+Payments permission set (see below). A module that takes payments, installed later, gives the
+roles their Payments sets with its own. Unticking the switch stops checkouts and the receiver
+(see Common Mistakes).
 
-Payments has no app of its own: its **Payments** tab joins the **BarnCRM Console** app, and the **Payments Setup** and **Payment Events** tabs are for admins. A source
-install puts them there itself; after a package install, add them once in App Manager (see
-[The BarnCRM Apps](barncrm-app.md#a-modules-pages-in-the-barncrm-apps)).
+Payments has no app of its own: its **Payments** tab is in the **BarnCRM Console** app, and the
+**Payments Setup** and **Payment Events** tabs are in the **BarnCRM Admin Console** app.
 
 ### Roles and Permission Sets
 
 You never assign the Payments permission sets by hand. Give people their BarnCRM role on the
-[Access](access.md) page, and the module gives each role its set:
+[Access](access.md) page, and Payments gives each role its set while it is on:
 
 | BarnCRM role | Payments set they get | What they can do |
 |---|---|---|
@@ -58,7 +63,7 @@ Payments are private. Payments Staff and Payments Read Only do not see every pay
 own: each payment is shared, read only, with the public group **Payments Viewers**, and staff see
 the payments they own and those shared with them. Payments Admin sees every payment.
 
-BarnCRM creates the group when Payments is installed, with **All Internal Users** in it, so to
+BarnCRM creates the group when it first gives the Payments sets to BarnCRM's roles, with **All Internal Users** in it, so to
 start with everyone a Payments set lets read payments sees them all. Each night BarnCRM creates
 the group again if it was deleted, and shares every payment with it again. BarnCRM changes only
 the **All Internal Users** member, and only when you change the preset below.
@@ -304,7 +309,7 @@ shows. Payments adds:
 ## For Module Builders
 
 How another module starts a checkout and hears about status changes is in the
-[Payments module README](../../packages/payments/README.md#the-payment-seam).
+[Core README](../../packages/core/README.md#the-payment-seam).
 
 ## Common Mistakes
 
@@ -314,8 +319,8 @@ How another module starts a checkout and hears about status changes is in the
   Payments Setup: the processor gets an error and nothing is recorded.
 - **The address pasted without its token**, or an old address after **Regenerate Token**: the
   receiver answers 404 and stores nothing. Copy the full address from Payments Setup again.
-- **Payments turned off in the Module Manager**: the receiver answers 503 ("try later") and
-  stores nothing. Stripe and PayPal send each
+- **Payments turned off in BarnCRM Settings**: checkouts are refused, and the receiver answers
+  503 ("try later") and stores nothing. Stripe and PayPal send each
   event again for a few days, so turn Payments back on and the events arrive.
 - **The hourly limit**: each processor's address stores at most 500 events an hour and refuses
   the rest (the processor sends them again later). The first refusal each hour writes one

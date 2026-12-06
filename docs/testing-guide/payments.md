@@ -1,8 +1,8 @@
 # Payments
 
-Scripts for the optional BarnCRM Payments module: settings and connecting through Named Credentials, Org Checkup, a Stripe and a PayPal test payment end to end, refunds, each processor event used once, abandoned checkouts and access. Setup detail: [Payments](../admin-guide/payments.md). Online giving through Zapier is guidance only and has no script.
+Scripts for Payments, which comes with Core: its switch, settings and connecting through Named Credentials, Org Checkup, a Stripe and a PayPal test payment end to end, refunds, each processor event used once, abandoned checkouts and access. Setup detail: [Payments](../admin-guide/payments.md). Online giving through Zapier is guidance only and has no script.
 
-Before you start: an org from [Before you test](before-you-test.md), with Core and Payments deployed, an active Salesforce Site, a Stripe account in test mode and a PayPal developer account with a sandbox app and a sandbox buyer. No module charges through Payments yet, so the scripts start a checkout from **Developer Console**, **Debug**, **Open Execute Anonymous Window**, with:
+Before you start: an org from [Before you test](before-you-test.md), with Core and one of Fundraising, Events, Memberships or Projects deployed (Payments shows only alongside one of them), **Turn on Payments** left on in BarnCRM Settings (the default), an active Salesforce Site, a Stripe account in test mode and a PayPal developer account with a sandbox app and a sandbox buyer. So that they need none of those modules' pages, the scripts start a checkout from **Developer Console**, **Debug**, **Open Execute Anonymous Window**, with:
 
 ```apex
 Callable api = (Callable) Type.forName('PaymentsApi').newInstance();
@@ -177,7 +177,7 @@ Open the debug log and copy the `checkoutUrl` value into a browser.
 ## T-PAY-11: Payment Events Kept
 
 **Purpose:** confirm the setting Days to keep payment events shows its default and the nightly Record Cleanup deletes only processed events past it.
-**Prerequisites:** admin; Payments installed.
+**Prerequisites:** admin.
 **Smoke:** no
 
 | Step | Action | Expected result |
@@ -191,7 +191,7 @@ Open the debug log and copy the `checkoutUrl` value into a browser.
 ## T-PAY-12: One Processor's Outage Never Holds Up the Other
 
 **Purpose:** confirm a PayPal sign-in failure leaves PayPal messages waiting while Stripe messages are still applied, and that no second processing run starts beside one still going.
-**Prerequisites:** admin; Payments installed with both Stripe and PayPal connected in test mode; processing scheduled.
+**Prerequisites:** admin; both Stripe and PayPal connected in test mode; processing scheduled.
 **Smoke:** no
 
 | Step | Action | Expected result |
@@ -199,5 +199,21 @@ Open the debug log and copy the `checkoutUrl` value into a browser.
 | 1 | In Setup, change the `Barn_PayPal` External Credential's client secret to a wrong value. Pay one PayPal test checkout, then one Stripe test checkout. | Both messages show **Received** on **Payment Events**. |
 | 2 | Wait for the next quarter-hour run (or see the Apex test `PaymentBulkTest.aPayPalOutageNeverHoldsUpStripeEvents`). | The Stripe message is **Applied** and its payment **Paid**; the PayPal message stays **Received**; the Error Log has at most two PayPal entries for the run. |
 | 3 | Put the right client secret back and wait for the next run. | The PayPal message is **Applied**. |
+
+**Cleanup:** none.
+
+## T-PAY-13: Turn On Payments Shows Only With a Module That Takes Payments
+
+**Purpose:** confirm the Payments switch is on by default, shows only while Fundraising, Events, Memberships or Projects is installed, and that turning it off stops checkouts and the receiver.
+**Prerequisites:** admin; Stripe connected in test mode (T-PAY-02); a second org with Core deployed and none of those four modules, for step 1.
+**Smoke:** no
+
+| Step | Action | Expected result |
+|---|---|---|
+| 1 | In the org with Core only, open **BarnCRM Settings** and read the section list, then open **Org Checkup**. | No **Payments** section, so no **Turn on Payments** row; Org Checkup lists no Payments finding. |
+| 2 | In the test org, open **BarnCRM Settings**, **Payments**. | **Turn on Payments** is shown, ticked, with its settings below it. |
+| 3 | Untick **Turn on Payments** and save. Run the checkout snippet at the top of this page. | The section shows only **Turn on Payments**; the snippet fails with "Online payments are turned off. An administrator can turn Payments back on in BarnCRM Settings." |
+| 4 | Send a Stripe test event to the receiver address (Stripe dashboard, the webhook's **Send test event**). | Stripe shows the reply 503; **Payment Events** has no new row. |
+| 5 | Tick **Turn on Payments** again and save. Run the snippet. | The settings are back as they were; the snippet returns a `checkoutUrl`. |
 
 **Cleanup:** none.

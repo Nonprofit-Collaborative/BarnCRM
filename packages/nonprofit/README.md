@@ -21,9 +21,8 @@ name through describe, so the package installs on a Platform-only org.
 ## Depends On
 
 - BarnCRM Core
-- BarnCRM Rollup Builder
 
-Install it after both.
+Install it after Core.
 
 ## Links
 

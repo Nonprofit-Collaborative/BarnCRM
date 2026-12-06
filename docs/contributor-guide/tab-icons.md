@@ -86,14 +86,14 @@ Rules:
 | core | Data_Subject_Request__c | Custom91: Shield |
 | core | Hub_Document__c | Custom49: CD/DVD |
 | core | Processing_Activity__c | Custom55: Books |
-| payments | Payment__c | Custom40: Creditcard |
-| payments | Payment_Event__c | Custom95: Stopwatch |
+| core | Payment__c | Custom16: Bank |
+| core | Payment_Event__c | Custom30: Radardish |
 | memberships | Membership_Level__c | Custom48: Trophy |
 | memberships | Membership_Term__c | Custom45: Ticket |
 | memberships | Memberships_Home | Custom11: Star |
 | admindata | Address_Verification_Setup | Custom73: HighwaySign |
 | connector | Super_Connector | Custom76: Keys |
-| payments | Payments_Setup | Custom70: Handsaw |
+| core | Payments_Setup | Custom4: Hexagon |
 | nonprofit | Award__c | Custom51: Apple |
 | nonprofit | Award_Application__c | Custom28: Cellphone |
 | nonprofit | Award_Program__c | Custom47: Knight |
@@ -119,7 +119,7 @@ Rules:
 | nonprofit | Service_Count__c | Custom75: IPPhone |
 | nonprofit | Service_Delivery__c | Custom89: Saxophone |
 | nonprofit | Session__c | Custom20: Airplane |
-| rollups | Rollup_Builder | Custom63: Chip |
+| core | Rollup_Builder | Custom79: MeasuringTape |
 | nonprofit | Log_Hours | Custom66: Dice |
 | nonprofit | Skill__c | Custom69: Guitar |
 | nonprofit | Volunteer_Approve_Hours | Custom59: Can |
@@ -201,7 +201,7 @@ Every card with a `custom:*` icon is listed here. `scripts/ci/tests/test_core_na
 | nonprofit | servicePlan | custom:custom96 | Goal__c |
 | nonprofit | sessionScheduler | custom:custom20 | Session__c |
 | nonprofit | sessionScheduleSessions | custom:custom20 | Session__c |
-| rollups | rollupDefinitions | custom:custom63 | Rollup_Builder |
+| core | rollupDefinitions | custom:custom79 | Rollup_Builder |
 | nonprofit | shiftScheduleShifts | custom:custom74 | Volunteer_Shift__c |
 | nonprofit | shiftSignups | custom:custom2 | Volunteer_Signup__c |
 | nonprofit | volunteerHoursApproval | custom:custom59 | Volunteer_Approve_Hours |
@@ -230,7 +230,7 @@ are nine console apps:
   a source install, set the apps back without its tabs, naming only the module folders you keep:
 
   ```
-  python3 scripts/org/module-app-tabs.py --all apps-out rollups giving
+  python3 scripts/org/module-app-tabs.py --all apps-out nonprofit events
   sf project deploy start --metadata-dir apps-out --target-org myorg
   ```
 

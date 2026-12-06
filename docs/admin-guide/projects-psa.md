@@ -17,12 +17,12 @@ cards setting, so no cost is recalculated.
 | Timesheets and approvals | Approve time and expenses | A weekly timesheet; submit, approve or reject; approved time locked; only approved time counts |
 | Expenses | Track expenses | Project expenses with a receipt, through the same approvals |
 | Resource management | Manage resources | Skills and capacity per person, resource requests, a Staffing page and weekly allocation |
-| Billing and invoices | Create invoices | Billing types, invoice records, a printable invoice, Export Invoices, and Pay Online through BarnCRM Payments when installed |
+| Billing and invoices | Create invoices | Billing types, invoice records, a printable invoice, Export Invoices, and Pay Online through Payments when it is on |
 | Financials and revenue | Show financials and recognize revenue | Revenue, cost and margin against budget, and recognized revenue for each closed month |
 | Change requests | Track change requests | Scope changes with hours and an amount; approved ones add to the budget |
 
-Projects processes no payment of its own. Invoices are records for your own accounting; with the
-BarnCRM Payments module installed, a client can pay an invoice online through your own Stripe or
+Projects processes no payment of its own. Invoices are records for your own accounting; with
+Payments turned on in BarnCRM Settings, a client can pay an invoice online through your own Stripe or
 PayPal account, and the payment marks the invoice Paid.
 
 ## Settings
@@ -37,7 +37,7 @@ BarnCRM Settings, **Projects** (see [Saving Your Changes](barncrm-settings.md#sa
 | Track expenses | Off | The Project Expenses tab, Add Expense and expenses on the timesheet. |
 | Manage resources | Off | The Staffing page, resource requests and the allocation view. |
 | Create invoices | Off | Billing Type on projects, New Invoice, the invoice actions and Export Invoices. |
-| Take invoice payments online | Off | Send Payment Link on a sent invoice. Needs Create invoices and the Payments module. |
+| Take invoice payments online | Off | Send Payment Link on a sent invoice. Needs Create invoices, and Payments turned on in BarnCRM Settings. |
 | Invoice payment return page | Your My Domain address | The https page a client returns to after paying online, such as your website's thank you page. While it is blank, your My Domain address is used. |
 | Invoice due days | 30 | Days from the invoice date to its due date (1 to 365). |
 | Show financials and recognize revenue | Off | The financials card on the project page and the monthly recognized revenue rows. |
@@ -190,9 +190,9 @@ invoice is Draft.
 
 Invoice numbers are automatic (INV-000001 and up) and never reused.
 
-### Pay Online (With BarnCRM Payments)
+### Pay Online (With Payments)
 
-With the Payments module installed and set up (your own Stripe or PayPal keys), turn on **Take
+With Payments turned on and set up (your own Stripe or PayPal keys), turn on **Take
 invoice payments online**. On a Sent invoice, **Send Payment Link** emails the Bill To Contact a
 secure checkout link for the amount still owed. When the processor reports the payment paid,
 **Amount Paid** rises and, once it reaches the total, the invoice becomes **Paid** with the
@@ -241,7 +241,7 @@ Requests, Unbilled Approved Time, Invoices Outstanding and Recognized Revenue by
 - New Invoice adds no time: the time is not approved, not billable, outside the period, already
   invoiced, or the project is Not Billed.
 - Someone cannot approve: only the project's owner or Projects Admin can. Change the owner.
-- Send Payment Link is missing: the Payments module is not installed, Take invoice payments online
+- Send Payment Link is missing: Payments is turned off or not set up, Take invoice payments online
   is off, or the invoice is not Sent.
 
 ## Removing the Module

@@ -51,14 +51,14 @@ had none).
 2. **Log the computer into the org.** Run `sf org login web --alias pilot` and sign in as the
    administrator. For the rehearsal, add `--instance-url https://test.salesforce.com`.
 3. **Build the mapping.** From the repository folder, run
-   `python3 scripts/migration/build_mapping.py --packages core,rollups,nonprofit --output mapping.json`,
+   `python3 scripts/migration/build_mapping.py --packages core,nonprofit --output mapping.json`,
    listing the BarnCRM packages you have installed. It prints how many kinds of record it will
    copy and which it leaves out, and why.
 4. **Write down your settings.** Open **BarnCRM Settings** and go through every section. Step 7
    saves a list of them for you too, but Salesforce may not let the kit read every one, so a
    screenshot of each section is your backup.
 5. **Stop the scheduled jobs.** A package cannot be removed while one of its jobs is scheduled.
-   With Rollup Builder, on the **Rollup Builder** tab of **BarnCRM Admin Console**, click **Stop the nightly
+   On the **Rollup Builder** tab of **BarnCRM Admin Console**, click **Stop the nightly
    recalculation**. In BarnCRM Settings: on **Error Log**, click **Stop**; on **Addresses**, under **Seasonal Address Swap**, stop the nightly
    swap. With Fundraising, on **Commitments**, click **Stop the nightly jobs**, and on
    **Opportunity Sync**, click **Stop Nightly Run**. If automation is paused, click **Resume
@@ -73,13 +73,13 @@ had none).
    each. The folder holds every person's details: keep it on an encrypted disk, never email it,
    and delete it at step 16.
 8. **Remove the pilot packages**, last installed first: any other module, then BarnCRM
-   Nonprofit, then Rollup Builder, then Core. In Setup, **Installed Packages**, click **Uninstall** beside each one, or
+   Nonprofit, then Core. In Setup, **Installed Packages**, click **Uninstall** beside each one, or
    run `sf package uninstall --package <04t of that package> --target-org pilot --wait 30`
    (`sf package installed list --target-org pilot` shows the identifiers). If Salesforce refuses
    because one of your own reports, flows or fields uses a BarnCRM component, it lists them:
    note each one, delete it (after saving a copy if you need it), and try again.
-9. **Install the managed packages**, Core first, then Rollup Builder, then BarnCRM Nonprofit,
-   then any other module:
+9. **Install the managed packages**, Core first, then BarnCRM Nonprofit, then any other
+   module:
    `sf package install --package <04t> --target-org pilot --security-type AdminsOnly --wait 30`.
    `AdminsOnly` is **Install for Admins Only** on Salesforce's install screen; always choose it.
    Installing for all users gives every profile every BarnCRM custom permission, which makes

@@ -2,8 +2,8 @@
 
 Events the organization runs, from an evening talk to a conference: ticket types and promo codes,
 tracks, sessions and agenda, speakers, registrations, call for speakers, sponsorship, check-in,
-reminders and the Event Calendar. Registration forms use Form Builder and paid registration uses
-BarnCRM Payments when installed, each reached only by name, so neither is a dependency.
+reminders and the Event Calendar. Registration forms use Form Builder, reached only by name, so it is
+not a dependency. Paid registration uses Core's Payments while it is turned on.
 
 ## Depends On
 

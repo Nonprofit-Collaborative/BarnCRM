@@ -9,7 +9,7 @@ behind its own setting.
 
 - BarnCRM Core
 
-Online invoice payment uses BarnCRM Payments when installed, reached only by name.
+Online invoice payment uses Core's Payments while it is turned on.
 
 ## Links
 

@@ -151,7 +151,7 @@ as ours in a few places, and you should know where before you switch ours off.
 ## Rollups on Your Own Objects
 
 BarnCRM can only keep totals up to date instantly for objects it ships. For totals that come
-from an object your organization added itself, the Rollup Builder module ships the flow
+from an object your organization added itself, Rollup Builder ships the flow
 template **Recalculate rollups (template)**: copy it, point it at your object, and activate
 it. The steps are in [Rollups, With the Flow Template](rollups.md#with-the-flow-template).
 

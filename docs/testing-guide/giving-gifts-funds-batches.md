@@ -411,7 +411,7 @@ Hal,Badfund,hal.badfund@example.org,30,2026-10-05,Cash,,Genral Fund,TX-T-3
 ## T-GIFT-23: Online Donation Page, Paid
 
 **Purpose:** confirm an appeal's donation page sends the donor to the org's own checkout and the gift ends Received.
-**Prerequisites:** admin; Form Builder and Payments deployed, a public Form Builder Site, Payments in Test mode with Stripe test keys (see [Payments](payments.md)); a published public form "Give" with First Name, Last Name, Email and a Number question keyed `amount`; an active appeal "Winter Coats" with a Goal of 5,000.
+**Prerequisites:** admin; Form Builder deployed, a public Form Builder Site, Payments turned on and in Test mode with Stripe test keys (see [Payments](payments.md)); a published public form "Give" with First Name, Last Name, Email and a Number question keyed `amount`; an active appeal "Winter Coats" with a Goal of 5,000.
 
 | Step | Action | Expected result |
 |---|---|---|
@@ -456,7 +456,7 @@ Hal,Badfund,hal.badfund@example.org,30,2026-10-05,Cash,,Genral Fund,TX-T-3
 ## T-GIFT-26: Money From Other Modules as Gifts
 
 **Purpose:** confirm received grant payments become gifts from the funder, follow the payment, and stop when the setting is off. Setup detail: [Money From Other Modules as Gifts](../admin-guide/income-as-gifts.md).
-**Prerequisites:** admin with Fundraising and Grants access; an awarded grant from funder Lakeside Foundation with one Expected payment of `400`. For tickets and dues, see the Events and Memberships payment scripts (BarnCRM Payments in test mode).
+**Prerequisites:** admin with Fundraising and Grants access; an awarded grant from funder Lakeside Foundation with one Expected payment of `400`. For tickets and dues, see the Events and Memberships payment scripts (Payments in test mode).
 
 | Step | Action | Expected result |
 |---|---|---|

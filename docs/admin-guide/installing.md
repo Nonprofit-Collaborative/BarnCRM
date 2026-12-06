@@ -28,14 +28,13 @@ stop mattering once BarnCRM is on AppExchange.
 
 | Package | Apex code (characters) | Custom labels | Custom objects and settings |
 |---|---|---|---|
-| Core | 1,886,210 | 1,253 | 35 |
-| Rollup Builder | 366,890 | 166 | 2 |
-| Nonprofit (Fundraising, Volunteers, Programs, Logic Model Builder, Grants and Grantmaking) | 1,361,961 | 727 | 67 |
-| **These three** | **3,615,061** | **2,146** | **104** |
+| Core (with Rollup Builder and Payments) | 2,332,262 | 1,419 | 39 |
+| Nonprofit (Fundraising, Volunteers, Programs, Logic Model Builder, Grants and Grantmaking) | 1,373,878 | 727 | 67 |
+| **These two** | **3,706,140** | **2,146** | **106** |
 | **Org limit** | 6,000,000 (can be raised) | 5,000 | 200 Enterprise, 2,000 Unlimited, 400 Developer |
 
 BarnCRM Nonprofit is one package and installs every area in it together. Apex is counted as the
-org counts it (comments and tests left out). Measured 2026-12-05. The install pre-check below
+org counts it (comments and tests left out). Measured 2026-12-06. The install pre-check below
 measures the release you are installing, against your org.
 
 **BarnCRM Admin and Data Management** is optional and needs Core only: the Org Optimizer page
@@ -68,11 +67,11 @@ This is done from a computer's command line. You need:
 ### Step 1: Run the Pre-Check
 
 ```
-python3 scripts/org/install-precheck.py myorg --modules core,rollups,nonprofit
+python3 scripts/org/install-precheck.py myorg --modules core,nonprofit
 ```
 
-Name the packages you plan to install; the ones they need are added (BarnCRM Nonprofit adds Core and
-Rollup Builder). Leave `--modules` out to check every module. It only reads from your org,
+Name the packages you plan to install; the ones they need are added (BarnCRM Nonprofit adds
+Core). Leave `--modules` out to check every module. It only reads from your org,
 changes nothing and prints nothing about your login. Each line is PASS, WARN or FAIL:
 
 - **Edition:** your edition is supported, and no users are on Platform Starter.
@@ -113,9 +112,8 @@ scripts/org/deploy-packages.sh myorg
 Add `--core-only` for Core alone. Without it the command deploys every BarnCRM package (Core
 first, then each module package in dependency order).
 
-Install order: every package installs after Core, and BarnCRM Nonprofit also needs BarnCRM
-Rollup Builder installed first. So the order is Core, then Rollup Builder, then Nonprofit; the
-other packages can follow Core in any order.
+Install order: every package installs after Core, in any order. Rollup Builder and Payments
+come with Core and are turned on and off in BarnCRM Settings ([Turn On Switches](barncrm-settings.md)).
 
 **In a production org**, validate first, then deploy what was validated. Production runs
 Apex tests on every deploy that carries code. By default those are all the tests in your org,
@@ -125,9 +123,9 @@ packages you name:
 
 ```
 sf project deploy validate --target-org myorg \
-  --source-dir packages/core --source-dir packages/rollups --source-dir packages/nonprofit \
+  --source-dir packages/core --source-dir packages/nonprofit \
   --test-level RunSpecifiedTests \
-  --tests $(python3 scripts/org/list-package-tests.py core rollups nonprofit) \
+  --tests $(python3 scripts/org/list-package-tests.py core nonprofit) \
   --wait 120
 sf project deploy quick --job-id <the Id the validation printed> --target-org myorg --wait 60
 ```
@@ -170,7 +168,7 @@ A release is installed the same way, with two differences:
 
    ```
    python3 scripts/org/build-destructive-manifest.py <your release> <new release> \
-     --packages core,rollups,nonprofit --out destructive
+     --packages core,nonprofit --out destructive
    ```
 
    Then add `--post-destructive-changes destructive/destructiveChangesPost.xml --ignore-warnings`

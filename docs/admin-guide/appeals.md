@@ -72,7 +72,7 @@ back, the gift is **Refunded**. Fund, appeal, donor and pledge totals and the ye
 statement net the refund out. Each refund is recorded once, however often the processor reports
 it, and a refund you already entered by hand is not recorded again.
 
-If Payments is not installed or its processor is not connected, the page shows the appeal and says online
+If Payments is turned off or its processor is not connected, the page shows the appeal and says online
 giving is not open. Recurring online gifts are not offered here.
 
 Against card testing (stolen cards tried with tiny gifts), a page refuses a gift below

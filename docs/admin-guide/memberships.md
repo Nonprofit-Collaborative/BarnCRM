@@ -157,9 +157,9 @@ and while that recurring gift stays Active, the membership renews itself when it
 instead of lapsing. The recurring gift's later payments do not renew it again: only a gift of
 its own does that while the term is Current or in Grace.
 
-### Online, Through BarnCRM Payments
+### Online, Through Payments
 
-With BarnCRM Payments installed and connected (see [Payments](payments.md)), a member can pay dues
+With Payments turned on and connected (see [Payments](payments.md)), a member can pay dues
 online on Stripe's or PayPal's own page:
 
 - **Staff:** on a membership, click **Email Payment Link**. BarnCRM asks the processor for a
@@ -264,7 +264,7 @@ and memberships stay.
 
 **`The member has no email address. Add one to the contact first.`** A payment link goes to the membership's contact. Add an email address to the contact and send again.
 
-**`Payments is not ready: install it, turn it on and enter the processor keys on Payments Setup.`** Online dues need Payments installed, turned on and connected. Finish Payments Setup first.
+**`Payments is not ready: turn it on in BarnCRM Settings and enter the processor keys on Payments Setup.`** Online dues need Payments turned on and connected. Finish Payments Setup first.
 
 **`Renewal reminders are on but the reminder email template was not found or is not active.`** Check **Reminder template** in BarnCRM Settings, **Memberships**, and make sure the template exists and is active.
 
@@ -279,6 +279,6 @@ off.
 | Problem | What to check |
 |---|---|
 | A gift did not renew a membership | The level's Fund ID, the gift is Received and allocated to that fund, the gift meets the level's dues, Renew memberships from gifts is on, the gift is from the last 45 days |
-| Email Payment Link says Payments is not ready | Payments is installed, turned on and its keys are entered on Payments Setup |
+| Email Payment Link says Payments is not ready | Payments is turned on in BarnCRM Settings and its keys are entered on Payments Setup |
 | A paid membership is still Pending | Payments processing is scheduled (Org Checkup); payments are applied every 15 minutes |
 | No reminder was sent | Reminders are on, the membership has a contact with an email address who has not opted out, and the reminder template exists and is active |

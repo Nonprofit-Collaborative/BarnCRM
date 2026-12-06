@@ -12,11 +12,9 @@ BarnCRM](admin-guide/installing.md).
 | Package | Version | Kind | Date | Install link |
 |---|---|---|---|---|
 | BarnCRM Core | 1.0 | Beta | Not yet published | Not yet published |
-| BarnCRM Rollup Builder | 1.0 | Beta | Not yet published | Not yet published |
 | BarnCRM Nonprofit | 1.0 | Beta | Not yet published | Not yet published |
 | BarnCRM Forms and Portals | 1.0 | Beta | Not yet published | Not yet published |
 | BarnCRM Events | 1.0 | Beta | Not yet published | Not yet published |
-| BarnCRM Payments | 1.0 | Beta | Not yet published | Not yet published |
 | BarnCRM Memberships | 1.0 | Beta | Not yet published | Not yet published |
 | BarnCRM Projects | 1.0 | Beta | Not yet published | Not yet published |
 | BarnCRM Integration Builder | 1.0 | Beta | Not yet published | Not yet published |

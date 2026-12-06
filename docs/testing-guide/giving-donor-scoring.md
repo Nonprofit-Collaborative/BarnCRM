@@ -2,7 +2,7 @@
 
 Scripts for the recency, frequency and monetary scores, the cutoff settings, the segment and the two score-based donor segment templates. Setup detail: [Donor scoring](../admin-guide/donor-scoring.md).
 
-Before you start: an org from [Before you test](before-you-test.md), with Core, BarnCRM Rollup Builder and Fundraising deployed and sample data loaded.
+Before you start: an org from [Before you test](before-you-test.md), with Core and Fundraising deployed and sample data loaded.
 
 ## T-RFM-01: A Donor Is Scored From Their Gifts
 

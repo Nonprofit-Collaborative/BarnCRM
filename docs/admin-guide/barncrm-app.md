@@ -7,8 +7,8 @@ Five serve every organization, nonprofit or for-profit; four are for nonprofits.
 
 | App | Group | For | Pages |
 |---|---|---|---|
-| **BarnCRM Console** | Universal | Everyone with a BarnCRM role | Home, Contacts, Households, Organizations, Accounts, Addresses, Relationships, Affiliations, Household Members, Data Manager, then the everyday pages of modules with no app of their own (Forms, Form Submissions, Logic Model Builder, Payments, Advanced Reporting) and of Grantmaking (Scholarships and Awards) |
-| **BarnCRM Admin Console** | Universal | The BarnCRM Admin role only | BarnCRM Settings, Data Manager, Duplicate Manager, Automation Control, Org Checkup, Job History, Messages, Sample Data, every installed module's admin pages (among them Form Builder Home and Forms, Portal Builder Home, Portals and Portal Accesses, and Integration Builder), Error Log |
+| **BarnCRM Console** | Universal | Everyone with a BarnCRM role | Home, Contacts, Households, Organizations, Accounts, Addresses, Relationships, Affiliations, Household Members, Payments, Data Manager, then the everyday pages of modules with no app of their own (Forms, Form Submissions, Logic Model Builder, Advanced Reporting) and of Grantmaking (Scholarships and Awards) |
+| **BarnCRM Admin Console** | Universal | The BarnCRM Admin role only | BarnCRM Settings, Data Manager, Duplicate Manager, Automation Control, Org Checkup, Job History, Messages, Sample Data, Rollup Builder, Payments Setup, Payment Events, every installed module's admin pages (among them Form Builder Home and Forms, Portal Builder Home, Portals and Portal Accesses, and Integration Builder), Error Log |
 | **BarnCRM Members and Partners** | Universal | Governance Hub and Memberships role holders | Governance Hub Home (with tiles for Library Documents, Compliance Obligations, Agreements and, with Data protection (GDPR) on, the data protection lists), Boards and Committees, Board Meetings, Memberships Home, Memberships, Membership Levels, Reports, Dashboards |
 | **BarnCRM Events** | Universal | Events role holders | Events Home, Event Calendar, Events, Event Speakers, Venues, Reports |
 | **BarnCRM Projects** | Universal | Projects role holders | Projects Home, Timesheet, Approvals, Requests, Projects, Time Entries, Project Expenses, Project Resources, Staffing, Project Rates, Project Invoices, Reports |
@@ -53,7 +53,8 @@ is the answer to that question. You start in **BarnCRM Console**.
 | Org Optimizer, Duplicate Manager, Automation Control, Job History, Messages (the log of thank-yous and reminders sent), Sample Data, Error Log | **BarnCRM Admin Console** |
 | Job History: data jobs, and job runs (merges, migrations, household adoptions, key replacements, statement and thank-you runs) | The **Job History** tab in **BarnCRM Admin Console** (all kinds) and in **BarnCRM Fundraising**, and the **Job History** section of **Data Manager** ([Job History](job-history.md)). The **Job Runs** list views (among them Receipt Runs and Thank-You Runs) open from the App Launcher |
 | Record Inspector | The **Inspect This Record** button at the top of the right column on Contact and Account pages (it has no tab in the apps) |
-| Rollup Builder (Rollup Builder module) | **BarnCRM Admin Console** |
+| Rollup Builder, Payments Setup, Payment Events (Core) | **BarnCRM Admin Console** |
+| Payments (Core) | **BarnCRM Console** |
 | Gifts and everything around them (Fundraising module) | **BarnCRM Fundraising**; its admin pages also in **BarnCRM Admin Console** |
 | Grants (Grants module) | **BarnCRM Grants** |
 | Award programs, applications and awards (Grantmaking (Scholarships and Awards) module) | **BarnCRM Grants**, after the grant pages, and **BarnCRM Console** |
@@ -71,7 +72,7 @@ is the answer to that question. You start in **BarnCRM Console**.
 The Module Manager (BarnCRM Settings, Modules) names each module with its logo, marks each
 installed one **On** or **Off**, and gives it an **Open the App** link to the app its pages are in:
 **BarnCRM Members and Partners** for Memberships, **BarnCRM Grants** for
-Grantmaking (Scholarships and Awards). Form Builder, Portal Builder, Integration Builder, Rollup Builder and
+Grantmaking (Scholarships and Awards). Form Builder, Portal Builder, Integration Builder and
 the smaller modules have no app of their own: their pages are in BarnCRM Console and BarnCRM
 Admin Console.
 
@@ -111,7 +112,6 @@ BarnCRM Grants like this:
 
 | Module | Everyday pages go to | Admin pages go to |
 |---|---|---|
-| Rollup Builder | | **BarnCRM Admin Console**: Rollup Builder |
 | Fundraising | (its own app, which also has Fundraising Settings) | **BarnCRM Admin Console**: Fundraising Settings |
 | Programs | (its own app) | **BarnCRM Admin Console**: Programs Settings |
 | Form Builder | **BarnCRM Console**: Forms, Form Submissions | **BarnCRM Admin Console**: Form Builder Home, Forms |
@@ -121,7 +121,7 @@ BarnCRM Grants like this:
 | Governance Hub (Core) | **BarnCRM Members and Partners**: Governance Hub Home, Boards and Committees, Board Meetings | Library Documents, Compliance Obligations and Agreements open from Governance Hub Home tiles; Processing Activities, Data Subject Requests and Data Breaches too, with Data protection (GDPR) on |
 | Projects | (its own app) | **BarnCRM Admin Console**: Project Rates, Project Invoices |
 | Grantmaking (Scholarships and Awards) | **BarnCRM Grants** and **BarnCRM Console**: Scholarships Home, Award Programs, Award Applications, Awards | |
-| Logic Model Builder, Payments, Advanced Reporting | **BarnCRM Console** | **BarnCRM Admin Console**: their setup pages |
+| Logic Model Builder, Advanced Reporting | **BarnCRM Console** | **BarnCRM Admin Console**: their setup pages |
 
 Salesforce does not let one package add its pages to another package's app, so in a package
 install you add them once by hand. **BarnCRM Settings**, **Modules** lists the pages on each
@@ -193,7 +193,7 @@ while its problem lasts:
 |---|---|---|
 | New errors | The Error Log has new entries. The row counts up to 999 (past that it says `999+`, so a flooded log never slows the page) and says how many came from the install and upgrades. | **Open the Error Log** (the new entries) and **Open the Errors Logged by Day Report** |
 | Org Checkup | It has never run, or its last full run found something to fix or to be aware of. Opening Home never runs Org Checkup, so the row costs the page nothing. | **Open Org Checkup** |
-| Rollups | Rollup Builder is installed and the nightly rollups, having run before, are more than 36 hours late. | **Open the Rollups Page** |
+| Rollups | Rollup Builder is on and the nightly rollups, having run before, are more than 36 hours late. | **Open the Rollups Page** |
 | Seasonal addresses | The swap, having run before, is more than 36 hours late, or seasonal addresses are on but the nightly swap is not scheduled. | **Open the Addresses Settings** |
 
 A nightly job that has not had its first run yet is not a problem, so it gets no row.

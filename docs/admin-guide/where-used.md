@@ -1,6 +1,6 @@
 # Where Used and Retire a Field
 
-**Package:** Core (the Rollup Builder, Fundraising, Programs and Logic Model Builder modules add their own records when installed)
+**Package:** Core, Rollup Builder included (the Fundraising, Programs and Logic Model Builder modules add their own records when installed)
 
 ## What It Does
 
@@ -15,7 +15,7 @@ field, and BarnCRM lists every BarnCRM setup record that names it, grouped by ki
 | **Merge Rules** | The field a rule decides, including a whole address rule for any of its parts |
 | **Matching Sources** | The value, parent and postal code fields of each duplicate matching source |
 | **BarnCRM Settings** | Every setting whose value names a field: Address Card Fields, and the Household Name, Formal Greeting and Informal Greeting patterns (their {FirstName}, {LastName} and {Salutation} blanks; a blank pattern counts as its default) |
-| **Rollups** (Rollup Builder module) | The counted field, sort field, fiscal date field, both filters, the relationship path and the result field |
+| **Rollups** (Rollup Builder, while on) | The counted field, sort field, fiscal date field, both filters, the relationship path and the result field |
 | **BarnCRM Settings** (Fundraising module) | The Donor Level source total, on both people and organizations |
 | **Import Mappings** (Fundraising module) | Columns and default values that load gifts, allocations, soft credits and tributes |
 | **Programs** (Programs module) | The enrollment fields each program's eligibility rules read; the link opens the program |

@@ -59,9 +59,14 @@ in its own section (see "Turn On Switches" below).
 
 ## Turn On Switches
 
-Core's three tools and five feature groups come with BarnCRM Core. Each has its own **Turn
+Core's five tools and five feature groups come with BarnCRM Core. Each has its own **Turn
 on** checkbox, an ordinary setting in the section it belongs to. On a new install every switch
-is off until you tick it, in Start BarnCRM or here, and you can untick it again at any time.
+is off until you tick it, in Start BarnCRM or here, except **Turn on Rollup Builder** and
+**Turn on Payments**, which are on from the start; you can untick any of them at any time.
+
+**Turn on Payments** shows only once a module that takes payments is installed: Fundraising,
+Events, Memberships or Projects. Until then the Payments section is hidden here and in Getting
+Started, and Payments counts as off.
 
 While a switch is off, its other rows in this page are hidden (a box left empty disappears), its
 automations do not run, and a tool's pages say the tool is off and that an administrator can
@@ -75,6 +80,8 @@ are, and ticking it again brings everything back.
 | **Turn on Data Manager** | Import | Data Manager, Super Importer, Record Finder and Bulk Editor | Those four pages say the tool is off, and the Import section's other rows are hidden |
 | **Turn on Duplicate Manager** | Duplicate Manager | Duplicate suggestions, review and matching logic | The Duplicate Manager page says it is off, and the section's other rows are hidden |
 | **Turn on Governance Hub** | Governance Hub | Boards, policies, compliance, agreements and the data protection log | Its automations, its settings rows, and its place in the module list and access syncs. Ticking it runs its setup: its templates, and its permission sets for you and BarnCRM's roles |
+| **Turn on Rollup Builder** | Rollups | The rollup engine, the Rollup Builder page and the totals it keeps | Its automations (instant totals, the Rollup Queue and the nightly recalculation), the Rollups section's other rows and its permission sets for BarnCRM's roles. Its pages say it is off. Ticking it catches up on the totals it skipped |
+| **Turn on Payments** | Payments | Checkout, the payment receiver, processing and Payments Setup | Checkouts are refused, the receiver answers 503 ("try later") so Stripe and PayPal send again later, modules hide their pay online options, its permission sets are not given to BarnCRM's roles, and the Payments section's other rows are hidden |
 | **Turn on households** | People and Households | Creating, naming and tidying households | Its three automations and the household naming and tidy-up rows |
 | **Turn on addresses** | Addresses | Address capture, the primary address, and the addresses of deleted records | Its five automations, the Addresses section and the Addresses card on every record page that shows it |
 | **Turn on relationships** | People and Households | Keeping both sides of a relationship in step | Its automation, the Relationships box on People and Households, the Relationships card on a person's Connections tab, the Relationships tile on the Sample Data card, the Relationship types list in Custom Metadata, and import mappings that load relationships (in Data Manager and the Import wizard; kept, and listed again when it is turned back on) |
@@ -123,9 +130,9 @@ Start with the sample data loaded. Steps 1 to 6 are Maria. Step 7 is David.
    left and the first section showing on the right. The page name shows once, in the page
    header. The sections are listed in groups: **Organization** (General, Organization,
    Governance Hub), **People** (People and Households, Addresses, and with the module installed
-   Forms, Portals, Memberships), **Data** (Import, Duplicate Manager, Field History, and with the
-   module installed Rollups, Org Optimizer, Advanced Reporting), **Fundraising** (Fundraising,
-   Receipts, Grants, Grantmaking, and Payments with Payments installed),
+   Forms, Portals, Memberships), **Data** (Import, Duplicate Manager, Field History, Rollups,
+   and with the module installed Org Optimizer, Advanced Reporting), **Fundraising** (Fundraising,
+   Receipts, Grants, Grantmaking, and Payments once a module that takes payments is installed),
    **Programs** (Programs, Logic Model Builder, Volunteers, and with the module installed
    Events, Projects) and
    **System** (Modules, Access, Automation, Integrations, Org Checkup, Error Log). A section a

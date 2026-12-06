@@ -292,7 +292,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 ## T-HC-20: Where Used Lists the BarnCRM Setup That Uses a Field
 
 **Purpose:** Confirm Where Used finds saved queries, Bulk Editor step lists, import mappings and rollups that name a field, links each, offers the whole object, and ends in a Retire a Field checklist that never deletes anything. Setup detail: [Where Used and Retire a Field](../admin-guide/where-used.md).
-**Prerequisites:** admin (see [Test users](before-you-test.md#test-users)); the Rollup Builder module installed for step 6; a test custom field on Contact, such as **Test Retire** (`Test_Retire__c`, text), created in Setup.
+**Prerequisites:** admin (see [Test users](before-you-test.md#test-users)); Rollup Builder turned on for step 6 (the default); a test custom field on Contact, such as **Test Retire** (`Test_Retire__c`, text), created in Setup.
 **Smoke:** no
 
 | Step | Action | Expected result |
@@ -403,7 +403,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 ## T-HC-28: One Site Check for Every Public Feature
 
 **Purpose:** Confirm Org Checkup checks the Salesforce Site once for every module that serves public pages, names what each needs, and gives the guest user every missing set with one fix.
-**Prerequisites:** a scratch org; BarnCRM Core, Form Builder and Payments installed; admin with BarnCRM Admin and Assign Permission Sets; no active Site at first.
+**Prerequisites:** a scratch org; BarnCRM Core, Form Builder and Projects installed (Projects makes Payments show), **Turn on Payments** ticked; admin with BarnCRM Admin and Assign Permission Sets; no active Site at first.
 
 | Step | Action | Expected result |
 |---|---|---|
@@ -414,6 +414,6 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 | 5 | **Run Again**. | **No Active Site for Public Pages** is gone. **A Site Guest User Is Missing Guest Access** lists the Site with **Form Builder Public Guest** and with **Payments Webhook Guest**. |
 | 6 | Click **Give Guest Access** and confirm. | The outcome names both lines; the finding is gone on the re-run, and the guest user holds both sets. |
 | 7 | In Setup, give the Site's guest user profile Read on Contact, then **Run Again**. | **A Site Guest User Can Read People or Organizations**, an error, with no fix button. |
-| 8 | Turn Payments off in the Module Manager and unpublish the public form, then **Run Again**. | No Site finding at all: no module serves public pages. |
+| 8 | Untick **Turn on Payments** in BarnCRM Settings, Payments, and unpublish the public form, then **Run Again**. | No Site finding at all: no module serves public pages. |
 
-**Cleanup:** Remove Read on Contact from the guest user's profile, turn Payments back on, and deactivate the Site (or delete the scratch org).
+**Cleanup:** Remove Read on Contact from the guest user's profile, tick **Turn on Payments** again, and deactivate the Site (or delete the scratch org).

@@ -30,7 +30,7 @@ active and its BarnCRM copy not yet made. T-MIG-06 needs an org with NPSP.
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open the **Org Checkup** tab and click **Run Again**. | An Info finding **Another App Does the Work of a BarnCRM Module** names DLRS (overlaps BarnCRM Rollup Builder), with **Open Migration Assistant**. |
+| 1 | Open the **Org Checkup** tab and click **Run Again**. | An Info finding **Another App Does the Work of a BarnCRM Module** names DLRS (overlaps BarnCRM Core's Rollup Builder), with **Open Migration Assistant**. |
 | 2 | Click **Open Migration Assistant**, then **Start** on **DLRS Rollups**. | The kit opens on **DLRS Rollups** with **Back to Migration Kits**, its description, one step **Copy DLRS Rollups** (**Not Started**) with **Open Rollup Builder** and **Mark Done**, and **Retire the Old App** with its items, not yet tickable. |
 | 3 | Under the step, read **Verification**. | **In the other app now** is the number of active DLRS rollups (at least 1); **Done** is 0; **Check this step**. |
 | 4 | Click **Back to Migration Kits**, then reload the page. | The kit list stays, with **DLRS Rollups** and **Start**; the address no longer names the kit. |
@@ -82,7 +82,7 @@ active and its BarnCRM copy not yet made. T-MIG-06 needs an org with NPSP.
 ## T-MIG-06: NPSP and Its Rollup Kit Appear Only With NPSP
 
 **Purpose:** confirm NPSP is detected, noted in Org Checkup, and the NPSP rollup kit offered.
-**Prerequisites:** an org with NPSP and Customizable Rollups enabled (NPSP Settings, Customizable Rollups), Core and Rollup Builder deployed; admin user.
+**Prerequisites:** an org with NPSP and Customizable Rollups enabled (NPSP Settings, Customizable Rollups), Core deployed; admin user.
 
 | Step | Action | Expected result |
 |---|---|---|
@@ -177,7 +177,7 @@ active and its BarnCRM copy not yet made. T-MIG-06 needs an org with NPSP.
 ## T-MIG-12: The Migration Assistant Tab, and Uninstalling the Package
 
 **Purpose:** confirm the tab lists the offered kits and household tools, and that Core runs without the package.
-**Prerequisites:** the org with DLRS of T-MIG-02; admin user. Steps 4 to 6 in a sandbox you can uninstall a package from, or an org deployed with `--core-only` plus Rollup Builder.
+**Prerequisites:** the org with DLRS of T-MIG-02; admin user. Steps 4 to 6 in a sandbox you can uninstall a package from, or an org deployed with `--core-only`.
 **Smoke:** yes
 
 | Step | Action | Expected result |

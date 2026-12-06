@@ -15,7 +15,8 @@ Helper until you switch its rollup off yourself.
 
 ## Before You Start
 
-- Install BarnCRM Rollup Builder and give yourself the **Rollup Builder Admin** permission set
+- Have Rollup Builder turned on in BarnCRM Settings (it is on by default) and give yourself the
+  **Rollup Builder Admin** permission set
   and the Manage BarnCRM Settings permission.
 - Work in a sandbox first if you can, then move the finished rollups to production with
   **Export to a File** and **Import From a File** (see
@@ -89,9 +90,9 @@ formula or read only.`** The field you chose to show the total cannot hold it. P
 field, or one of the right type: `That field cannot show this calculation. Choose a number,
 currency, percent or date field, or choose another calculation.`
 
-**`BarnCRM Rollup Builder is turned off on Modules. Turn it on to recalculate.`** **Recalculate**
-needs the module on. Turn it on in BarnCRM Settings, **Modules**, then click **Recalculate**
-again.
+**`Rollup Builder is turned off in BarnCRM Settings. Turn it on there to recalculate.`**
+**Recalculate** needs Rollup Builder on. Tick **Turn on Rollup Builder** in the **Rollups**
+section of BarnCRM Settings, then click **Recalculate** again.
 
 **`You do not have permission to change rollups.`** Give yourself the **Rollup Builder Admin**
 permission set and the Manage BarnCRM Settings permission.
