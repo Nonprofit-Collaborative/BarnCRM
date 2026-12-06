@@ -5,7 +5,7 @@ scripts in `scripts/org/`; for how they work, read the comments at the top of ea
 
 ## Create a Test Org
 
-> **Not for production orgs:** BarnCRM is in pilot. We do not recommend installing pilot or testing versions in a production Salesforce org. Use a scratch org, a sandbox or a free Developer Edition org.
+> **Not for production orgs:** BarnCRM is in Beta. We do not recommend installing Beta or testing versions in a production Salesforce org. Use a scratch org, a sandbox or a free Developer Edition org.
 
 You need the Salesforce CLI (`sf`), a Dev Hub connected to it, and a clean checkout of `main`
 (see the repository README). Run every command from the

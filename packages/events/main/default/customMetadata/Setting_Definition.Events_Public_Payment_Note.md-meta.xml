@@ -32,7 +32,7 @@
     </values>
     <values>
         <field>Description__c</field>
-        <value xsi:type="xsd:string">Shown beside each ticket with a price on a public event page, since BarnCRM takes no payment. Default: Pay at the door or by arrangement with us.</value>
+        <value xsi:type="xsd:string">Shown beside each ticket with a price on a public event page when payment is not taken online. Default: Pay at the door or by arrangement with us.</value>
     </values>
     <values>
         <field>Help_Path__c</field>

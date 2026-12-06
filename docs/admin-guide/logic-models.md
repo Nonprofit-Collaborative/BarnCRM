@@ -377,7 +377,7 @@ Look At** shows the all-clear; the pantry model has one long term outcome withou
 so it lists that reminder. Without the Programs sample programs nothing is loaded, so the sample
 never takes the organization's own model. **Remove Sample Data** deletes the two sample models
 with all their parts; your own models are never touched. See
-[Sample data](sample-data.md#with-logic-models-installed).
+[Sample data](sample-data.md#with-logic-model-builder-installed).
 
 ## Common Mistakes
 

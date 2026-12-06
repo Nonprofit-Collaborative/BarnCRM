@@ -28,7 +28,7 @@ With Fundraising installed Getting Started has six steps; with Core alone it has
 
 ## T-GS-02: Start BarnCRM, Choosing Features and Hiding the Nonprofit Modules
 
-**Purpose:** confirm unticked features stay off, ready for [T-SET-08](settings-and-module-manager.md#t-set-08-turn-a-feature-on-and-off), and that Show Nonprofit Modules is reversible.
+**Purpose:** confirm unticked features stay off, ready for [T-SET-08](settings-and-module-manager.md#t-set-08-turn-on-a-feature-left-off), and that Show Nonprofit Modules is reversible.
 **Prerequisites:** admin user in another new org, as in T-GS-01 (`<alias>-gs2`), never opened.
 
 | Step | Action | Expected result |
