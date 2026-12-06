@@ -13,7 +13,7 @@ Version 1.0 is the first version of every package, so these notes describe what 
 
 - Households, household members, relationships, affiliations and addresses on standard Contacts
   and Accounts, with no Person Accounts needed ([Households](admin-guide/households.md)).
-- Importing, Find, Bulk Update, Bulk Delete, Duplicates and Job History for loading, fixing and
+- Importing, Record Finder, Bulk Editor, Bulk Delete, Duplicates and Job History for loading, fixing and
   merging records ([Importing](admin-guide/importing.md)).
 - BarnCRM Settings, Module Manager, Access, Org Checkup and the Error Log for setting up and
   running BarnCRM ([BarnCRM Settings](admin-guide/barncrm-settings.md)).
@@ -71,7 +71,7 @@ Version 1.0 is the first version of every package, so these notes describe what 
 
 ### BarnCRM Admin and Data Management
 
-- Org Optimizer, Data Hygiene, Backup Sets, Archive Rules and Address Verification for keeping
-  an org clean and protected ([Org Optimizer](admin-guide/org-optimizer.md)).
+- Org Optimizer (with Data Quality), Advanced Reporting, Backup Sets, Archive Rules and Address
+  Verification for keeping an org clean and protected ([Org Optimizer](admin-guide/org-optimizer.md)).
 - Migration Assistant for moving from another app in the same org, step by step
   ([Migration Assistant](admin-guide/migration-assistant.md)).

@@ -15,7 +15,7 @@
         <value xsi:type="xsd:string">BarnCRM Settings holds every setting, saved for the whole org, with a default you can change.
 Module Manager turns each installed module on or off, and Access gives people BarnCRM roles.
 Org Checkup finds problems such as a missing nightly job and offers the fix, and the Error Log records what went wrong.
-The Admin Guide pages BarnCRM Settings, Module Manager and Health Check explain each one.</value>
+The Admin Guide pages BarnCRM Settings, Module Manager and Org Checkup explain each one.</value>
     </values>
     <values>
         <field>Sort_Order__c</field>

@@ -12,7 +12,7 @@
     </values>
     <values>
         <field>Details__c</field>
-        <value xsi:type="xsd:string">Org Optimizer shows unused fields and automations, and Data Hygiene finds records that need attention.
+        <value xsi:type="xsd:string">Org Optimizer finds records that need tidying, shows how often each field is filled in, keeps a data dictionary and explains who can see what.
 Backup Sets and Archive Rules protect and tidy your data, and Address Verification checks addresses.
 Migration Assistant moves you from another app in the same org, step by step.
 The Admin Guide pages Org Optimizer, Backup Sets and Migration Assistant have the steps.</value>
