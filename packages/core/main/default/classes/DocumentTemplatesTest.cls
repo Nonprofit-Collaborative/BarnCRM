@@ -91,7 +91,7 @@ private class DocumentTemplatesTest {
 		Assert.isTrue(again.isEmpty(), 'Nothing is copied twice.');
 		Document_Template__c letter = byKey('Hours_Letter');
 		Assert.areEqual('<p>Ours</p>', letter.Body__c, 'The edit stays.');
-		Assert.areEqual('Hours letter', letter.Name, 'The copy takes the shipped name.');
+		Assert.areEqual('Hours Letter', letter.Name, 'The copy takes the shipped name.');
 		Assert.isTrue(letter.Active__c, 'A kind with no active template gets the copy active.');
 		Assert.isTrue(byKey('Grant_Report').Active__c, 'The copy arrives active.');
 	}

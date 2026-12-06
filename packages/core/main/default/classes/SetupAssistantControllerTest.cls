@@ -215,7 +215,7 @@ private class SetupAssistantControllerTest {
 			Test.stopTest();
 
 			Assert.areEqual(
-				BarnHelp.text('Core', 'Core_SetupAssistant_StartErrorMessage'),
+				BarnHelp.text('Core', 'Core_Feature_UnknownKeyError'),
 				refused.getMessage(),
 				'Maria sees a message she can act on'
 			);

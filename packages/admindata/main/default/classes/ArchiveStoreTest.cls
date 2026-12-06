@@ -12,7 +12,7 @@ private class ArchiveStoreTest {
 	@TestSetup
 	// runs-as: deploying user (creates the test user itself)
 	static void createUsers() {
-		TestUsers.admin();
+		TestUsers.adminWith('Archive_Admin');
 	}
 
 	private static String sampleJson() {
@@ -49,7 +49,7 @@ private class ArchiveStoreTest {
 
 	@IsTest
 	static void rowJsonRoundTripsTheRecordAndItsChildren() {
-		System.runAs(TestUsers.admin()) {
+		System.runAs(TestUsers.adminWith('Archive_Admin')) {
 			String body = sampleJson();
 			SObject record = ArchiveRecordJson.recordOf(body);
 			System.Assert.areEqual('Arcstore', record.get('LastName'), 'The record as it was read');
@@ -68,7 +68,7 @@ private class ArchiveStoreTest {
 
 	@IsTest
 	static void restoreKeepsWritableFieldsAndLiveLookupsOnly() {
-		System.runAs(TestUsers.admin()) {
+		System.runAs(TestUsers.adminWith('Archive_Admin')) {
 			ArchiveRecordJson.Restored made = ArchiveRecordJson.restore(sampleJson(), new Set<Id>{ ACCOUNT_ID });
 			System.Assert.isNull(made.record.Id, 'A new record');
 			System.Assert.areEqual('Arcstore', made.record.get('LastName'), 'Writable fields are kept');
@@ -103,7 +103,7 @@ private class ArchiveStoreTest {
 
 	@IsTest
 	static void childKindsLeaveOutSystemChildren() {
-		System.runAs(TestUsers.admin()) {
+		System.runAs(TestUsers.adminWith('Archive_Admin')) {
 			List<ArchiveRecordJson.ChildKind> kinds = ArchiveRecordJson.childKinds(
 				Contact.SObjectType.getDescribe(SObjectDescribeOptions.DEFERRED)
 			);
@@ -124,7 +124,7 @@ private class ArchiveStoreTest {
 
 	@IsTest
 	static void childrenThatCannotBeReadByTheirRecordAreNamedInTheLog() {
-		System.runAs(TestUsers.admin()) {
+		System.runAs(TestUsers.adminWith('Archive_Admin')) {
 			Schema.DescribeSObjectResult contacts = Contact.SObjectType.getDescribe(SObjectDescribeOptions.DEFERRED);
 			List<String> notKept = ArchiveRecordJson.notKept(contacts);
 			String line = ArchiveRecordJson.notKeptLine(contacts);
@@ -149,7 +149,7 @@ private class ArchiveStoreTest {
 
 	@IsTest
 	static void storeReadsByIndexAndGuardsItsWrites() {
-		System.runAs(TestUsers.admin()) {
+		System.runAs(TestUsers.adminWith('Archive_Admin')) {
 			ArchiveStore store = ArchiveStore.get();
 			Datetime now = Datetime.now();
 			ArchiveStore.Key key = new ArchiveStore.Key('Contact', now, String.valueOf(PERSON_ID));

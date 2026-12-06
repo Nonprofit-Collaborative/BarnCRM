@@ -612,7 +612,11 @@ private class AccessServiceTest {
 			for (PermissionSet held : [SELECT Name FROM PermissionSet WHERE NamespacePrefix = :namespace]) {
 				sets.add(held.Name);
 			}
-			for (BarnCRM_Module__mdt row : [SELECT NamespacePrefix, Access_Add_Ons__c FROM BarnCRM_Module__mdt]) {
+			for (BarnCRM_Module__mdt row : [
+				SELECT NamespacePrefix, Access_Add_Ons__c
+				FROM BarnCRM_Module__mdt
+				WITH SYSTEM_MODE
+			]) {
 				Boolean ownRow = (String.isBlank(row.NamespacePrefix) ? '' : row.NamespacePrefix) == own;
 				if (!ownRow || String.isBlank(row.Access_Add_Ons__c)) {
 					continue;

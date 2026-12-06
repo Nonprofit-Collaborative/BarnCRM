@@ -13,7 +13,7 @@ private class ArchiveJobTest {
 	@TestSetup
 	// runs-as: deploying user (creates the test users themselves)
 	static void createUsers() {
-		TestUsers.admin();
+		TestUsers.adminWith('Archive_Admin');
 		archivist();
 	}
 
@@ -37,7 +37,7 @@ private class ArchiveJobTest {
 	);
 
 	private static User archivist() {
-		return TestUsers.withPermissionSets(new List<String>{ TestUsers.CORE_ADMIN, 'BarnCRM_Bulk_Delete' });
+		return TestUsers.withPermissionSets(new List<String>{ TestUsers.CORE_ADMIN, 'BarnCRM_Bulk_Delete', 'Archive_Admin' });
 	}
 
 	/** Only Contact children are read: the tests' links share one transaction's queries. */
@@ -78,7 +78,7 @@ private class ArchiveJobTest {
 
 	@IsTest
 	static void copiesThenDeletesTheOriginals() {
-		System.runAs(TestUsers.admin()) {
+		System.runAs(TestUsers.adminWith('Archive_Admin')) {
 			makePeople(3);
 		}
 		ArchiveStoreMemory store = ArchiveStoreMemory.install();
@@ -106,7 +106,7 @@ private class ArchiveJobTest {
 
 	@IsTest
 	static void keepsRecordsChangedSinceTheStartAndRowsNotSaved() {
-		System.runAs(TestUsers.admin()) {
+		System.runAs(TestUsers.adminWith('Archive_Admin')) {
 			makePeople(2);
 		}
 		ArchiveStoreMemory store = ArchiveStoreMemory.install();
@@ -187,7 +187,7 @@ private class ArchiveJobTest {
 
 	@IsTest
 	static void theCursorStepsOverRecordsDeletedSinceItOpened() {
-		System.runAs(TestUsers.admin()) {
+		System.runAs(TestUsers.adminWith('Archive_Admin')) {
 			makePeople(3);
 		}
 		ArchiveStoreMemory store = ArchiveStoreMemory.install();
@@ -200,7 +200,7 @@ private class ArchiveJobTest {
 
 	@IsTest
 	static void aCursorThePlatformLetGoIsOpenedAgainWhereTheRunWas() {
-		System.runAs(TestUsers.admin()) {
+		System.runAs(TestUsers.adminWith('Archive_Admin')) {
 			makePeople(3);
 		}
 		ArchiveStoreMemory store = ArchiveStoreMemory.install();
@@ -214,7 +214,7 @@ private class ArchiveJobTest {
 
 	@IsTest
 	static void stopsAtTheCap() {
-		System.runAs(TestUsers.admin()) {
+		System.runAs(TestUsers.adminWith('Archive_Admin')) {
 			makePeople(2);
 			BigObjectArchiveJob.addToCount(BigObjectArchiveJob.CAP - 1);
 		}
@@ -233,7 +233,7 @@ private class ArchiveJobTest {
 		job = reread(job.Id);
 		System.Assert.areEqual(ImportBatchService.STATUS_FAILED, job.Status__c, 'Stopped');
 		System.Assert.areEqual(3, [SELECT COUNT() FROM Contact WITH SYSTEM_MODE], 'Nothing deleted');
-		System.runAs(TestUsers.admin()) {
+		System.runAs(TestUsers.adminWith('Archive_Admin')) {
 			BigObjectArchiveJob.addToCount(1);
 		}
 		System.runAs(archivist()) {
@@ -283,7 +283,7 @@ private class ArchiveJobTest {
 
 	@IsTest
 	static void aCopyThatDiesWithCopiesItCannotRemoveIsCountedAsItLeftThem() {
-		System.runAs(TestUsers.admin()) {
+		System.runAs(TestUsers.adminWith('Archive_Admin')) {
 			makePeople(2);
 		}
 		ArchiveStoreMemory store = ArchiveStoreMemory.install();
@@ -311,7 +311,7 @@ private class ArchiveJobTest {
 
 	@IsTest
 	static void aSettleThatCannotQueueTheNextLinkTakesItsCopiesBack() {
-		System.runAs(TestUsers.admin()) {
+		System.runAs(TestUsers.adminWith('Archive_Admin')) {
 			makePeople(2);
 		}
 		ArchiveStoreMemory store = ArchiveStoreMemory.install();
@@ -339,7 +339,7 @@ private class ArchiveJobTest {
 
 	@IsTest
 	static void copiesASettleKeptAreDeletedWithOneRetryAndCountedWhenTheyStay() {
-		System.runAs(TestUsers.admin()) {
+		System.runAs(TestUsers.adminWith('Archive_Admin')) {
 			makePeople(1);
 		}
 		ArchiveStoreMemory store = ArchiveStoreMemory.install();
@@ -372,7 +372,7 @@ private class ArchiveJobTest {
 		System.Assert.isTrue(finished.Run_Log__c.contains(left), 'One copy counted as left: ' + finished.Run_Log__c);
 		System.Assert.areEqual(1, finished.Rows_Deleted__c, 'The run went on');
 
-		System.runAs(TestUsers.admin()) {
+		System.runAs(TestUsers.adminWith('Archive_Admin')) {
 			makePeople(1);
 		}
 		// The second run gets its own limits, as a later run would.
@@ -401,7 +401,7 @@ private class ArchiveJobTest {
 		DataProtectedFields.useTargetsForTest(new Map<String, Set<String>>());
 		BigObjectArchiveJob.childObjectsForTest = CHILD_OBJECTS;
 		Account org;
-		System.runAs(TestUsers.admin()) {
+		System.runAs(TestUsers.adminWith('Archive_Admin')) {
 			org = TestDataFactory.organization(new Account(Name = 'Kids Org Late'));
 			insert org;
 			insert TestDataFactory.person(new Contact(LastName = 'First Kid', AccountId = org.Id));
@@ -459,7 +459,7 @@ private class ArchiveJobTest {
 			'Kids Org B' => 2,
 			'Kids Org C' => 6
 		};
-		System.runAs(TestUsers.admin()) {
+		System.runAs(TestUsers.adminWith('Archive_Admin')) {
 			Map<String, Account> orgs = new Map<String, Account>();
 			for (String name : childrenByName.keySet()) {
 				orgs.put(name, TestDataFactory.organization(new Account(Name = name)));

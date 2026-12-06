@@ -293,10 +293,7 @@ private class HealthCheckServiceTest {
 		System.runAs(TestUsers.admin()) {
 			OrgShapeDetector.overrideShape = shape(false, false, true, false);
 			HealthCheckOrgShapeChecks.giftSyncInstalledOverride = false;
-			SettingsService.saveValues(
-				SettingsService.CORE_SETTINGS_OBJECT,
-				new Map<String, Object>{ ModuleDetectionService.KEY_SHOW_NONPROFIT_MODULES => false }
-			);
+			SettingsService.saveSystemValue(ModuleDetectionService.KEY_SHOW_NONPROFIT_MODULES, false);
 
 			System.assertEquals(
 				null,
@@ -311,10 +308,7 @@ private class HealthCheckServiceTest {
 		System.runAs(TestUsers.admin()) {
 			OrgShapeDetector.overrideShape = shape(false, false, true, false);
 			HealthCheckOrgShapeChecks.giftSyncInstalledOverride = false;
-			SettingsService.saveValues(
-				SettingsService.CORE_SETTINGS_OBJECT,
-				new Map<String, Object>{ ModuleDetectionService.KEY_SHOW_NONPROFIT_MODULES => true }
-			);
+			SettingsService.saveSystemValue(ModuleDetectionService.KEY_SHOW_NONPROFIT_MODULES, true);
 
 			HealthCheckService.Finding finding = find(HealthCheckRunner.run(), 'gift_sync_absent');
 

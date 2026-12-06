@@ -13,6 +13,7 @@ private class ModuleManagerControllerTest {
 	private static void volunteersInstalled() {
 		SettingDefinitionSelector.stubbedRows = new List<Setting_Definition__mdt>{
 			new Setting_Definition__mdt(
+				DeveloperName = 'Volunteers_Shift_Reminder_Days',
 				Setting_Key__c = 'Shift_Reminder_Days__c',
 				Settings_Object__c = 'Example_Settings__c',
 				Section__c = 'Volunteers',
