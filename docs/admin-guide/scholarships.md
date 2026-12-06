@@ -48,8 +48,8 @@ For applications with files, also install BarnCRM Form Builder and set up its pu
 | Grantmaking Staff | Team Member and Fundraising Staff roles | Create and edit everything, no delete |
 | Grantmaking Read Only | Read Only role | Read everything |
 
-BarnCRM gives these sets when a role is given on the Access page, at Turn on and with the nightly
-Role Access Check; it never takes them away. **Manage Scholarships** (in Grantmaking Admin) is needed
+BarnCRM gives these sets from the roles on the Access page (see [Access](access.md) for when); it
+never takes them away. **Manage Scholarships** (in Grantmaking Admin) is needed
 to assign reviewers, decide awards, waive conditions and mark disbursements Paid. A reviewer who is
 not on staff (a volunteer committee member with a Salesforce login) needs Grantmaking Staff
 assigned by hand.
@@ -60,16 +60,18 @@ program to a team, set the Award Program default to Private in Sharing Settings 
 
 ## Settings
 
-BarnCRM Settings, **Grantmaking (Scholarships and Awards)**. Every setting is org-wide. A save shows **Saving**, then **Saved**, and the value is still there when you reload.
+BarnCRM Settings, **Grantmaking (Scholarships and Awards)** (see [Saving Your
+Changes](barncrm-settings.md#saving-your-changes)). Each setting's description there explains it.
 
 | Setting | Default | What it does |
 |---|---|---|
-| Send Scholarships reminders | On | The 6:50 AM run sends the owner of the award's program a bell notification before a report or condition is due, once per date. |
-| Days before a deadline to remind | 14 | How far ahead, 1 to 365. |
-| Email recipients about reports | Off | The same run also emails the award's Recipient their own report link. Uses your org's daily email limit. |
+| Send Scholarships reminders | On | Sends the owner of the award's program a bell notification before a report or condition is due, once per date. |
+| Days before a deadline to remind | 14 | How far ahead. |
+| Email recipients about reports | Off | Also emails the award's Recipient their own report link. Uses your org's daily email limit. |
 
-The nightly step is **Scholarships reminders** on the Nightly Jobs page. It also opens a Planned
-cycle on its Open Date and moves an Open cycle to Reviewing after its Close Date.
+The reminders are the **Scholarships reminders** step of [BarnCRM Nightly Jobs](nightly-jobs.md)
+(6:50 AM). The same step opens a Planned cycle on its Open Date and moves an Open cycle to
+Reviewing after its Close Date.
 
 ## Programs and Cycles
 
@@ -251,7 +253,7 @@ field it could not find.
 ## Scholarships at a Glance
 
 In the **BarnCRM Console** app, a person or organization opens on Core's page. Grantmaking adds
-a **Scholarships at a Glance** card to that page's glance area (the record glance seam) for an
+a **Scholarships at a Glance** card to that page's glance area for an
 award's recipient or **Recipient Organization**: **Awards Held** (Accepted or Active), **Amount
 Awarded** and **Amount Paid**, over the awards that are not declined or cancelled. It reads the
 awards themselves, so an awards report shows the same. A record with no awards gets no card, and

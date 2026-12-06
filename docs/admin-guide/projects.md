@@ -30,9 +30,9 @@ program launch, internal work or client work.
 
 1. Install BarnCRM Projects from BarnCRM Settings, **Modules** (both editions).
 2. Turn it on in the same list. Install leaves it off.
-3. With the nightly Role Access Check (or at once with **Finish Setup**) BarnCRM Admin holders get Projects Admin,
-   the Team Member and Fundraising Staff roles get Projects Staff, and Read Only gets Projects
-   Read Only.
+3. BarnCRM Admin holders get Projects Admin, the Team Member and Fundraising Staff roles get
+   Projects Staff, and Read Only gets Projects Read Only (see [Access](access.md) for when; **Finish
+   Setup** gives them at once).
 4. The Project Rates and Project Invoices tabs appear in BarnCRM Admin
    Console, before Error Log.
 5. The **BarnCRM Projects** app appears in the App Launcher for everyone with a Projects
@@ -64,8 +64,8 @@ BarnCRM Settings, **Projects**:
 | Budget warning percent | 90 | The share of Budget Hours that, once used, makes a project At Risk (1 to 100). |
 | Weekly capacity hours | 40 | One person's working hours in a week, for utilization (1 to 168). |
 
-The health check runs each morning at 6:40 AM as part of BarnCRM's nightly run (BarnCRM
-Settings, **Automation**, Nightly Jobs, where it can be switched off).
+Each setting's description in BarnCRM Settings explains it. The health check is a step of
+[BarnCRM Nightly Jobs](nightly-jobs.md) (6:40 AM), switched off on the **Nightly Jobs** panel.
 
 ## Projects, Phases and Tasks
 

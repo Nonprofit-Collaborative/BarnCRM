@@ -66,7 +66,7 @@ access of their own.
 
 ## Dashboards
 
-Dashboards are shipped as JSON (static resource `BarnReporting_Templates`). Opening one runs it.
+Dashboards ship with the module. Opening one runs it.
 Contents:
 
 | Dashboard | Shown when | Filters | Widgets |

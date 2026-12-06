@@ -164,8 +164,7 @@ To sign up a new member who pays online: add a membership with Status **Pending*
 
 ## Lapse Handling and Reminders
 
-The **Memberships** step of the nightly run (6:55 AM in your org time zone, see
-[Nightly Jobs](nightly-jobs.md)) does, in order: renewals from gifts, renewals from active
+The **Memberships** step of [BarnCRM Nightly Jobs](nightly-jobs.md) (6:55 AM) does, in order: renewals from gifts, renewals from active
 recurring gifts, then lapse handling (Current to Grace to Lapsed by the level's grace days), then
 reminders. A membership with no end date never lapses. Each part handles up to 2,000 memberships
 a morning; any more are handled the next morning. A reminder is only kept as sent once the email
@@ -173,15 +172,15 @@ goes out: if the org's daily email limit refuses the send, the reminders are tri
 morning.
 
 Reminders are **off** when you install, because they email your members. To turn them on, go to
-**BarnCRM Settings**, **Memberships**. Every setting is org-wide; a save shows **Saving**, then
-**Saved**, and the value is still there when you reload:
+**BarnCRM Settings**, **Memberships** (see [Saving Your
+Changes](barncrm-settings.md#saving-your-changes)). Each setting's description there explains it:
 
-| Setting | Default | What it does |
-|---|---|---|
-| Send renewal reminders | Off | Emails each member once before their membership ends |
-| Days before a term ends to remind | 30 | How many days before the end the reminder goes (1 to 365) |
-| Renewal reminder template | BarnCRM_Membership_Renewal | The email template used; BarnCRM ships one for you to edit |
-| Renew memberships from gifts | On | Gifts to a level's Fundraising fund pay memberships |
+| Setting | Default |
+|---|---|
+| Send renewal reminders | Off |
+| Days before a term ends to remind | 30 |
+| Renewal reminder template | BarnCRM_Membership_Renewal (shipped for you to edit) |
+| Renew memberships from gifts | On |
 
 A reminder goes to the membership's contact when they have an email address and have not opted
 out of email. A membership with no contact (a household with no named contact) gets no reminder;
@@ -218,8 +217,7 @@ changed; retire it with the kit's checklist when you are ready.
 ## Membership at a Glance
 
 In the **BarnCRM Console** app, a person, household or organization opens on Core's page.
-Memberships adds a **Membership at a Glance** card to that page's glance area (the record glance
-seam): the **Level**, **Status** and **End Date** of the current membership (or the latest one when
+Memberships adds a **Membership at a Glance** card to that page's glance area: the **Level**, **Status** and **End Date** of the current membership (or the latest one when
 none is current). It reads the membership records themselves, so a report on memberships shows
 the same. A record with no membership gets no card, and nor does anyone who cannot read
 memberships. There is nothing to set up.

@@ -51,7 +51,7 @@ Nothing is ever deleted. Deleting a gift leaves its Gift Transaction, and the Er
 Warning naming the gifts deleted and their Gift Transactions. Turning the sync off leaves every
 record where it is.
 
-Gift Transactions to Gifts, the other way round, is not available yet.
+Gift Transactions to Gifts, the other way round, is not available.
 
 ## How to Turn It On
 

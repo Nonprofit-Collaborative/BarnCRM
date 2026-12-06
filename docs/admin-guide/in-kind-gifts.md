@@ -41,8 +41,8 @@ Two things are worth doing once, so that the numbers are visible where people lo
    donor gave, which is the whole mistake this feature exists to prevent.
 2. Open **BarnCRM Settings**, then **Fundraising**, then **Rollups**, and choose **Recalculate
    now** after your first in-kind gifts are entered, unless you are content to wait for the
-   nightly run. In-kind value and in-kind gift count are maintained by the same rollup engine
-   as every other total on those records.
+   nightly run. In-kind value and in-kind gift count are kept up to date like every other total
+   on those records.
 
 If you want in-kind gifts on paper, the report **In-kind Gifts This Year** is in the Fundraising
 reports folder. It lists each gift with its description, its fair market value and its donor,
