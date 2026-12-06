@@ -18,7 +18,7 @@ BarnCRM is in Beta, released as second-generation managed packages. If you run a
 
 ## Status
 
-- Beta, as second-generation managed packages.
+- Beta, as second-generation managed packages. Installable Beta versions exist; none has been promoted for production use.
 - Not on AppExchange.
 - Governance: the project owner decides (benevolent dictator).
 
@@ -82,6 +82,7 @@ More documentation:
 
 - [docs/barncrm-features.md](docs/barncrm-features.md): the feature catalog, every feature by module.
 - [docs/contributor-guide/integrations.md](docs/contributor-guide/integrations.md): how to propose that BarnCRM work with another product.
+- [docs/contributor-guide/fresh-machine-runbook.md](docs/contributor-guide/fresh-machine-runbook.md): run the org test gates and package builds from a new machine.
 
 ## Report a bug or give feedback
 
