@@ -161,7 +161,11 @@ private class DonorLevelServiceTest {
 				household.Previous_Donor_Level__c,
 				'The rung they came from is retained, which is what makes the movement visible.'
 			);
-			Assert.areEqual(OrgDate.today(), household.Donor_Level_Changed_Date__c, 'The date says when the donor moved.');
+			Assert.areEqual(
+				OrgDate.today(),
+				household.Donor_Level_Changed_Date__c,
+				'The date says when the donor moved.'
+			);
 		}
 	}
 
