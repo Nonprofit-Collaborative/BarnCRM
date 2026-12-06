@@ -449,6 +449,21 @@ Hal,Badfund,hal.badfund@example.org,30,2026-10-05,Cash,,Genral Fund,TX-T-3
 | 1 | In the kit, run and load **Engagement Plans**. | An active stewardship plan template New Donor Welcome, started **Manual**. **Verified**. |
 | 2 | Run and load **Engagement Plan Tasks**. | Two steps: Call to thank, 3 days, Normal, **Specific user** you; Send impact report, 30 days, **Record owner**. **Verified**. |
 | 3 | Read **Verification** under **Levels, Engagement Plans and Rollups Parity**. | **In the other app now** counts the two active levels and one plan (3); **Done** is 2 (Friend and New Donor Welcome); **Check this step**. |
-| 4 | Create a BarnCRM donor level Patron, then **Refresh**. | **Done** is 3 and the step says **Verified**. Click **Open Stewardship Plan Setup**: the tab opens. Click **Mark Done**. |
+| 4 | Create a BarnCRM donor level Patron, then **Refresh**. | **Done** is 3 and the step says **Verified**. Click **Open Fundraising Settings**: the page opens; its **Stewardship Plans** tab holds the plan templates. Click **Mark Done**. |
 
 **Cleanup:** undo the two plan steps in reverse order; delete the Patron donor level.
+
+## T-GIFT-26: Money From Other Modules as Gifts
+
+**Purpose:** confirm received grant payments become gifts from the funder, follow the payment, and stop when the setting is off. Setup detail: [Money From Other Modules as Gifts](../admin-guide/income-as-gifts.md).
+**Prerequisites:** admin with Fundraising and Grants access; an awarded grant from funder Lakeside Foundation with one Expected payment of `400`. For tickets and dues, see the Events and Memberships payment scripts (BarnCRM Payments in test mode).
+
+| Step | Action | Expected result |
+|---|---|---|
+| 1 | Open BarnCRM Settings, Fundraising. | **Record online dues as gifts**, **Record paid event tickets as gifts** and **Record received grant payments as gifts** are all ticked. |
+| 2 | Mark the grant payment **Received**, Received Date today. | Lakeside Foundation has one **Received** gift of `400`, payment method **Grant**, dated today. |
+| 3 | Change the payment's amount to `450` and save. | The same gift now shows `450`. |
+| 4 | Set the payment back to **Expected**. | The gift is gone. |
+| 5 | Clear **Record received grant payments as gifts**, save, and mark the payment **Received** again. | No gift is written. Tick the setting again and save. |
+
+**Cleanup:** delete the grant payment.

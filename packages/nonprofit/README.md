@@ -78,8 +78,9 @@ does not exist, so the package installs where those objects do not.
   set: `Inbound_Gifts` (both classes and every record grant).
 - **Accounting export.** Permission set: `Accounting_Export`, which also reads the gift,
   allocation and fund fields the file shows. See `docs/admin-guide/accounting-export.md`.
-- **Access.** `Salesforce_Records_Sync` opens the Campaign sync, Opportunity Sync
-  and Gift Transaction Sync pages; `Inbound_Gifts` is the integration user's set. Both are
+- **Access.** `Salesforce_Records_Sync` opens Campaign Sync, Opportunity Sync and Gift
+  Transaction Sync, in the Connections section of the `fundraisingSettings` page
+  (`FundraisingSettingsController` says which sections and tools apply); `Inbound_Gifts` is the integration user's set. Both are
   listed in `Access_Add_Ons__c` on the Giving catalog row.
 - **Campaign sync.** The `Campaign_Sync` automation on Appeal (`CampaignSyncTriggerHandler`
   over `CampaignSyncService`) copies each appeal to a Campaign before it is saved, and stores the

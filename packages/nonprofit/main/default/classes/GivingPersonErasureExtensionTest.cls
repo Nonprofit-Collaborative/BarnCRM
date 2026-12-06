@@ -38,13 +38,14 @@ private class GivingPersonErasureExtensionTest {
 				Honoree_Name__c = 'Jordan Lee'
 			);
 			insert new List<Tribute__c>{ ownWords, namesJordan };
-			Acknowledgment__c sent = new Acknowledgment__c(
+			Message_Log__c sent = new Message_Log__c(
+				Kind__c = AcknowledgmentService.KIND,
 				Gift__c = own.Id,
 				Channel__c = 'Email',
 				Status__c = 'Sent',
 				Recipient_Contact__c = jordan.Id,
 				Recipient_Email__c = 'jordan@example.invalid',
-				Gift_Key__c = 'erase-test-1'
+				Message_Key__c = 'erase-test-1'
 			);
 			// The ledger is written by Giving's own jobs, never by a person.
 			Database.insert(sent, true, AccessLevel.SYSTEM_MODE);
@@ -84,7 +85,7 @@ private class GivingPersonErasureExtensionTest {
 				'Their name emptied'
 			);
 			Assert.isNull(
-				[SELECT Recipient_Email__c FROM Acknowledgment__c WHERE Id = :sent.Id].Recipient_Email__c,
+				[SELECT Recipient_Email__c FROM Message_Log__c WHERE Id = :sent.Id].Recipient_Email__c,
 				'Ledger email emptied'
 			);
 			Assert.areEqual(

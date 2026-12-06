@@ -19,7 +19,6 @@ import markLettersSent from '@salesforce/apex/AcknowledgmentController.markLette
 import setSchedule from '@salesforce/apex/AcknowledgmentController.setSchedule';
 import reorderRules from '@salesforce/apex/AcknowledgmentController.reorderRules';
 
-import TITLE from '@salesforce/label/c.Giving_Acknowledgments_Title';
 import QUEUE_HEADING from '@salesforce/label/c.Giving_Acknowledgments_QueueHeading';
 import EMAIL_QUEUE from '@salesforce/label/c.Giving_Acknowledgments_EmailQueue';
 import LETTER_QUEUE from '@salesforce/label/c.Giving_Acknowledgments_LetterQueue';
@@ -90,9 +89,10 @@ const RUN_STATUS_WORDS = {
 };
 
 /**
- * The Thank-Yous page, as Maria reads it: what is waiting, what would send it, the three buttons
- * that do it, and the recent runs, first. The rules come after, in a section headed Rules (Admin)
- * that starts open only for someone who may change them (people-giving-18).
+ * The Thank-Yous and Reminders page, as Maria reads it: what is waiting, what would send it, the
+ * three buttons that do it, and the recent runs, first. The rules come after, in a section headed
+ * Rules (Admin) that starts open only for someone who may change them (people-giving-18). The
+ * Pledge Reminders section (`c/pledgeReminders`, embedded) follows, with its own steps.
  *
  * The rule order can be changed by dragging a rule row (the Core kit's `c/barnDrag`: mouse, touch
  * after a press and hold, or Space and the arrow keys) or with Move Up and Move Down; either
@@ -196,7 +196,9 @@ export default class Acknowledgments extends NavigationMixin(LightningElement) {
   ];
 
   labels = {
-    title: TITLE,
+    get title() {
+      return helpText('Giving', 'Giving_ThankYousAndReminders_Title');
+    },
     get intro() {
       return helpText('Giving', 'Giving_Acknowledgments_Intro');
     },

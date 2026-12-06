@@ -30,14 +30,14 @@ public without sharing class AcknowledgmentWriter {
 	 * standing acknowledgment fails on the unique key, and that failure is the answer "already
 	 * thanked" rather than an error.
 	 */
-	public static List<Database.SaveResult> claim(List<Acknowledgment__c> rows) {
+	public static List<Database.SaveResult> claim(List<Message_Log__c> rows) {
 		if (rows == null || rows.isEmpty()) {
 			return new List<Database.SaveResult>();
 		}
 		return Database.insert(rows, false, AccessLevel.SYSTEM_MODE);
 	}
 
-	public static void updateAcknowledgments(List<Acknowledgment__c> rows) {
+	public static void updateAcknowledgments(List<Message_Log__c> rows) {
 		if (rows == null || rows.isEmpty()) {
 			return;
 		}

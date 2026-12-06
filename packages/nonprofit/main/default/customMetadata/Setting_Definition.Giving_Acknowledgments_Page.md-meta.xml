@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-    <label>Thank-Yous</label>
+    <label>Thank-Yous and Reminders</label>
     <protected>true</protected>
     <values>
         <field>Setting_Key__c</field>
@@ -40,7 +40,7 @@
     </values>
     <values>
         <field>Navigation_Label__c</field>
-        <value xsi:type="xsd:string">Thank-Yous</value>
+        <value xsi:type="xsd:string">Thank-Yous and Reminders</value>
     </values>
     <values>
         <field>Sort_Order__c</field>
@@ -48,7 +48,7 @@
     </values>
     <values>
         <field>Description__c</field>
-        <value xsi:type="xsd:string">Your thank you rules, what is waiting to go out by email and by letter, and the buttons that send it.</value>
+        <value xsi:type="xsd:string">Your thank you rules, what is waiting to go out by email and by letter, and the buttons that send it, followed by the pledge reminders.</value>
     </values>
     <values>
         <field>Help_Path__c</field>

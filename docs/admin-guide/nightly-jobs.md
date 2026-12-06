@@ -19,7 +19,6 @@ The jobs in the run, by time of night:
 | 0:30 | Seasonal Address Swap | Core | **Turn on seasonal addresses**, Addresses section |
 | 1:20 | Record Cleanup | Core | Always on; how long each kind of history is kept is set as below (the staged rows of finished imports follow **Delete import rows**, General, Limits and Retention) |
 | 1:45 | Empty Household Tidy-Up | Core | **Delete empty households**, People and Households section |
-| 2:30 | Engagement Score | Core | **Turn on engagement score**, People and Households section (off until turned on); see [Engagement Score](engagement-score.md) |
 | 7:00 | Error Log digest | Core | **Schedule Daily Run** and **Stop Daily Run**, Error Log section |
 
 With modules installed, these join the run (a job with a switch is turned on and off on the
@@ -33,9 +32,9 @@ without a switch runs whenever its module is on):
 | 1:35 | Gift Transaction Sync | Fundraising | Gift Transaction Sync page, while the sync is on |
 | 2:00 (the **Time of the nightly run** setting) | Rollup recalculation | Rollup Builder | Rollups page |
 | 2:40 | Integration Builder cleanup: deletes finished recipe runs older than each recipe's Keep Runs Days and restarts a recipe clock that stopped (see [BarnCRM Integration Builder](connector.md#the-recipe-clock)) | Integration Builder | **Nightly Jobs** panel (on unless switched off) |
-| 2:45 | Thank-You emails | Fundraising | Thank-Yous page (off until switched on) |
+| 2:45 | Thank-You emails | Fundraising | Thank-Yous and Reminders page (off until switched on) |
 | 3:00 | Volunteer schedules | Volunteers | No switch |
-| 3:15 | Pledge reminders | Fundraising | Pledge Reminders page (off until switched on) |
+| 3:15 | Pledge reminders | Fundraising | Pledge Reminders section of the Thank-Yous and Reminders page (off until switched on) |
 | 3:40 | Indicator results | Logic Model Builder | No switch |
 | 3:50 | Address verification | Address Verification | **Nightly Jobs** panel (on unless switched off; runs only while a provider is connected and the Nightly Limit is above 0) |
 | 6:00 | Grant reminders | Grants | No switch |
@@ -82,7 +81,7 @@ People who can manage BarnCRM Settings also see, on each job's row:
   up, installments overdue, pledge reminders and ask reminders). It starts the job's work now
   without waiting for tonight; the job still runs tonight as usual. Donor levels and
   thank-you emails have no **Run Now** here: the **Donor Levels and Scores** page has its own
-  **Recalculate Now**, and thank-yous are sent from the Thank-Yous page.
+  **Recalculate Now**, and thank-yous are sent from the Thank-Yous and Reminders page.
 
 Every module's jobs, Fundraising's included, are on this one panel.
 

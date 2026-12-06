@@ -30,7 +30,11 @@ the commitment to Cancelled.
 BarnCRM calls no payment processor and stores no card data; a card is known only by its expiry
 month. The news arrives as **Recurring Gift Event** records, written by a Zapier recipe from your
 own Stripe, PayPal or giving tool account (the same approach as
-[Online giving through Zapier](online-giving-zapier.md)), or entered by hand.
+[Online giving through Zapier](online-giving-zapier.md)), or entered by hand. With BarnCRM
+Payments as the processor, BarnCRM writes the failed charges, card updates and cancellations as
+events itself; a successful charge is recorded as its payment and its gift only, and sets Failed
+Charges back to 0 and clears Cancelled at Processor without an event, so the event list shows
+only what needs attention.
 
 Each event has an **Event Type** (Charge Failed, Charge Succeeded, Card Expiring, Card Updated or
 Cancelled), an **Event Date**, and a way to find the gift: a **Subscription Id** that matches the

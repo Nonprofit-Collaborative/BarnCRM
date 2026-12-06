@@ -23,7 +23,7 @@ is still `Installment__c`.
 
 **One set of words.** Staff see **Commitment** for the record of either kind,
 **Pledge** and **Recurring Gift** for its two kinds, and **Scheduled Payment** for each
-payment it expects (the Gift, Gift Batch Line and Pledge Reminder lookups to it carry that
+payment it expects (the Gift, Gift Batch Line and Message lookups to it carry that
 label too). The pledge reminders keep their name although they also remind recurring
 donors. Every one of these is a label, so an org that prefers other words renames the
 object or field in Setup (**Rename Tabs and Labels** or **Object Manager**); nothing in
@@ -77,7 +77,7 @@ row switches that one job and leaves the others as they were.
 | Pledge reminders | 03:15 | Sends the [pledge reminder](pledge-reminders.md) steps that are due. Sends nothing while **Send pledge reminders** is off, which is how it ships |
 | Ask reminders | 03:30 | Creates a task when a donor's Next Ask Date arrives ([Ask Cadence](ask-cadence.md)); nothing while Ask Reminders is off |
 
-The Pledge Reminders page keeps its own **Run every night** switch for that one step, the
+The Pledge Reminders section of the Thank-Yous and Reminders page keeps its own **Run every night** switch for that one step, the
 same switch as its row on the panel; stopping it there leaves the other four running.
 
 The times are fixed and are chosen to keep out of the way of the two other nightly jobs

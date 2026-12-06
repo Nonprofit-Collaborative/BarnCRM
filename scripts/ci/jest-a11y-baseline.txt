@@ -32,7 +32,6 @@ donorSegments
 duplicateReview
 duplicateRulesStarter
 eligibilityRules
-engagementMeter
 errorDigestJob
 eventAgenda
 eventApplications
@@ -74,7 +73,6 @@ giftFundSplit
 giftPosting
 giftRefund
 giftSoftCredits
-giftTransactionMirror
 givingQuickStatus
 grantAnswerLibrary
 grantAwardModal
@@ -123,7 +121,6 @@ membershipActions
 migrationAssistant
 moduleManager
 npspHouseholdAdoption
-opportunityMirror
 optimizerSetup
 optimizerStorage
 orgOptimizer

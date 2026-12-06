@@ -272,8 +272,8 @@ with the section's name.
 | Organization | Organization Details; Organization Address; Receipt Logo and Signature; Public Site |
 | People and Households | People; Households; Household Names and Greetings; Relationships |
 | Addresses | Address Updates; Address Card; Seasonal Addresses |
-| Fundraising | Gift Defaults; Commitments and Installments; Donor Levels and Scores; Thank-Yous and Stewardship; Accounting Periods; Gift Syncs and Exports |
-| Receipts | Receipt Details; Receipt Printing; Receipt Letters and Year End Statements |
+| Fundraising | Gift Defaults (with **Open Fundraising Settings**); Commitments and Installments; Donor Levels and Scores; Thank-Yous and Stewardship; Gift Syncs and Exports |
+| Receipts | Receipt Details; Receipt Printing |
 | Rollups | Rollup Processing; Rollup Builder |
 | Volunteers | Hours and Shifts |
 | Error Log | Error Log (the **Open Error Log** button); Error Digest |
@@ -319,7 +319,7 @@ are not here: they have their own **Duplicate Manager** section, right after thi
 
 | Box | Settings |
 |---|---|
-| People | How people belong to a household; Create a household automatically; Turn on engagement score, Engagement score weights and Engagement score targets ([Engagement Score](engagement-score.md)) |
+| People | How people belong to a household; Create a household automatically |
 | Households | Delete a household once it is empty; Keep the households of deleted people |
 | Household Names and Greetings | The **Preview and Recompute** naming panel (the three patterns); Include people who have died in names |
 | Relationships | Keep both sides of relationships in step |

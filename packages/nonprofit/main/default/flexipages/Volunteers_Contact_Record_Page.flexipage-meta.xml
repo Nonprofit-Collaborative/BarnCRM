@@ -609,12 +609,6 @@
     </itemInstances>
     <itemInstances>
       <componentInstance>
-        <componentName>engagementMeter</componentName>
-        <identifier>engagementMeter</identifier>
-      </componentInstance>
-    </itemInstances>
-    <itemInstances>
-      <componentInstance>
         <componentName>volunteerReadiness</componentName>
         <identifier>volunteerReadiness</identifier>
       </componentInstance>

@@ -15,11 +15,6 @@
         "Commitment__c.Sample_Data__c": {"editable": "true", "readable": "true"},
         "Fund__c.Sample_Data__c": {"editable": "true", "readable": "true"},
         "Gift__c.Sample_Data__c": {"editable": "true", "readable": "true"}
-      },
-      "tabSettings": {
-        "Donor_Levels": {"visibility": "Visible"},
-        "Giving_Accounting_Periods": {"visibility": "Visible"},
-        "Stewardship_Plans": {"visibility": "Visible"}
       }
     },
     "set": {

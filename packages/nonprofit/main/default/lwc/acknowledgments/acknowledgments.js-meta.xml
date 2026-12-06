@@ -3,10 +3,10 @@
   <apiVersion>67.0</apiVersion>
   <description>
     The thank you queue: what is waiting to go by email and by letter, the rules that decide which
-    thank you a gift gets, the buttons that send them, and the recent runs.
+    thank you a gift gets, the buttons that send them, the recent runs, and the pledge reminders.
   </description>
   <isExposed>true</isExposed>
-  <masterLabel>Thank-Yous</masterLabel>
+  <masterLabel>Thank-Yous and Reminders</masterLabel>
   <targets>
     <target>lightning__AppPage</target>
     <target>lightning__Tab</target>

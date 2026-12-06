@@ -151,9 +151,9 @@ private class AcknowledgmentLetterMergeTest {
 
 				Test.startTest();
 				Merge_Journal__c run = AcknowledgmentRunService.runLetterMerge();
-				Acknowledgment__c beforeMarking = [
+				Message_Log__c beforeMarking = [
 					SELECT Status__c, Sent_On__c
-					FROM Acknowledgment__c
+					FROM Message_Log__c
 					WHERE Gift__c = :gift.Id
 				];
 				AcknowledgmentRunService.markLetterRunSent(run.Id);
@@ -167,7 +167,7 @@ private class AcknowledgmentLetterMergeTest {
 				);
 				Assert.areEqual(
 					AcknowledgmentService.STATUS_SENT,
-					[SELECT Status__c FROM Acknowledgment__c WHERE Gift__c = :gift.Id].Status__c,
+					[SELECT Status__c FROM Message_Log__c WHERE Gift__c = :gift.Id].Status__c,
 					'Marking the run sent is the persons word that the letters went.'
 				);
 				Assert.areEqual(

@@ -232,7 +232,7 @@ class CoreAppOrder(unittest.TestCase):
         self.assertNotIn("Import_Row__c", admin)
         # Automation is its own tab, then Org Checkup, before Error Log.
         # The Org Optimizer module adds its tab when installed (its catalog row's Admin_Tabs__c).
-        # The Job History tab sits after Org Checkup; the Job Runs object tab, for its list
+        # Job History and Messages sit after Org Checkup; the Job Runs object tab, for its list
         # views, opens from the App Launcher, not the nav.
         self.assertNotIn("Merge_Journal__c", admin)
         self.assertEqual(
@@ -244,6 +244,7 @@ class CoreAppOrder(unittest.TestCase):
                 "Automation",
                 "Org_Checkup",
                 "Job_History",
+                "Message_Log__c",
                 "Sample_Data",
                 "Error_Log__c",
             ],

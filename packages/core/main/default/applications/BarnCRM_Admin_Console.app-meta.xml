@@ -89,6 +89,7 @@
   <tabs>Automation</tabs>
   <tabs>Org_Checkup</tabs>
   <tabs>Job_History</tabs>
+  <tabs>Message_Log__c</tabs>
   <tabs>Sample_Data</tabs>
   <tabs>Error_Log__c</tabs>
   <uiType>Lightning</uiType>
@@ -110,6 +111,9 @@
     </mappings>
     <mappings>
       <tab>Job_History</tab>
+    </mappings>
+    <mappings>
+      <tab>Message_Log__c</tab>
     </mappings>
     <mappings>
       <tab>Sample_Data</tab>

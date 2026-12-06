@@ -132,7 +132,6 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 | Multiple email addresses on a person | [emails.md](emails.md) | Core |
 | Preferred phone on a person | [preferred-phone.md](preferred-phone.md) | Core |
 | Interaction notes | [interaction-notes.md](interaction-notes.md) | Core |
-| Engagement score (a nightly 0 to 100 score and meter from gifts, hours, events and activity, admin-weighted) | [engagement-score.md](engagement-score.md) | Core (Fundraising, Volunteers and Events add their parts) |
 | Erase a person | [erase-a-person.md](erase-a-person.md) | Core (Fundraising extension) |
 
 ### Data Tools
@@ -196,6 +195,7 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 | Appeals | [appeals.md](appeals.md) | BarnCRM Nonprofit |
 | Thank-Yous | [acknowledgments.md](acknowledgments.md) | BarnCRM Nonprofit |
 | Pledge reminders | [pledge-reminders.md](pledge-reminders.md) | BarnCRM Nonprofit |
+| Money from other modules as gifts (dues, tickets, grant payments) | [income-as-gifts.md](income-as-gifts.md) | BarnCRM Nonprofit |
 | Receipts and year-end statements | [receipts.md](receipts.md) | BarnCRM Nonprofit |
 | Donor levels | [donor-levels.md](donor-levels.md) | BarnCRM Nonprofit |
 | Stewardship plans | [stewardship-plans.md](stewardship-plans.md) | BarnCRM Nonprofit |
@@ -210,6 +210,7 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 | A donor's giving on their record | [donor-records.md](donor-records.md) | BarnCRM Nonprofit |
 | Fundraising dashboard | [giving-dashboard.md](giving-dashboard.md) | BarnCRM Nonprofit |
 | Fundraising Home and report charts | [fundraising-home.md](fundraising-home.md) | BarnCRM Nonprofit |
+| Fundraising Settings | [fundraising-settings.md](fundraising-settings.md) | BarnCRM Nonprofit |
 | Importing gifts and donation matching | [gift-import.md](gift-import.md) | BarnCRM Nonprofit |
 
 ### Gift Syncs (Connections to Other Systems)

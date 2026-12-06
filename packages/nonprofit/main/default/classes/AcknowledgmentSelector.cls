@@ -100,7 +100,7 @@ public with sharing class AcknowledgmentSelector {
 				Acknowledgment_Status__c = :AcknowledgmentRuleService.STATUS_TO_ACKNOWLEDGE
 				AND Status__c = 'Received'
 				AND Amount__c > 0
-				AND Id NOT IN (SELECT Gift__c FROM Acknowledgment__c WHERE Gift_Key__c != NULL)
+				AND Id NOT IN (SELECT Gift__c FROM Message_Log__c WHERE Gift__c != NULL AND Message_Key__c != NULL)
 			WITH USER_MODE
 			ORDER BY Gift_Date__c ASC NULLS LAST, Id ASC
 			LIMIT :cap
@@ -136,8 +136,8 @@ public with sharing class AcknowledgmentSelector {
 					AND Amount__c > 0
 					AND Id NOT IN (
 						SELECT Gift__c
-						FROM Acknowledgment__c
-						WHERE Gift_Key__c != NULL
+						FROM Message_Log__c
+						WHERE Gift__c != NULL AND Message_Key__c != NULL
 					)
 				WITH USER_MODE
 				ORDER BY Gift_Date__c ASC NULLS LAST, Id ASC
@@ -160,50 +160,27 @@ public with sharing class AcknowledgmentSelector {
 		);
 	}
 
-	/**
-	 * Which of these contacts have Email Opt Out set.
-	 *
-	 * Read in system mode and returned as Ids only: whether a donor is emailed must not depend on
-	 * whether the person pressing Send has field access to Email Opt Out, and nothing read here is
-	 * shown to them. The Ids come from gifts the caller already read in user mode.
-	 */
-	public static Set<Id> optedOutOfEmail(Set<Id> contactIds) {
-		Set<Id> optedOut = new Set<Id>();
-		if (contactIds == null || contactIds.isEmpty()) {
-			return optedOut;
-		}
-		for (Contact person : [
-			SELECT Id
-			FROM Contact
-			WHERE Id IN :contactIds AND HasOptedOutOfEmail = TRUE
-			WITH SYSTEM_MODE
-		]) {
-			optedOut.add(person.Id);
-		}
-		return optedOut;
-	}
-
-	/** The acknowledgments a run produced, whatever their status. */
-	public static List<Acknowledgment__c> forRun(Id runId) {
+	/** The thank-yous a run produced, whatever their status. */
+	public static List<Message_Log__c> forRun(Id runId) {
 		return [
-			SELECT Id, Gift__c, Channel__c, Status__c, Gift_Key__c
-			FROM Acknowledgment__c
-			WHERE Run_Log__c = :runId
+			SELECT Id, Gift__c, Channel__c, Status__c, Message_Key__c
+			FROM Message_Log__c
+			WHERE Run_Log__c = :runId AND Kind__c = :AcknowledgmentService.KIND
 			WITH USER_MODE
 			LIMIT 10000
 		];
 	}
 
-	/** The standing acknowledgments for these gifts: the rows holding the claim key. */
-	public static List<Acknowledgment__c> claimsFor(Set<Id> giftIds) {
+	/** The standing thank-yous for these gifts: the rows holding the claim key. */
+	public static List<Message_Log__c> claimsFor(Set<Id> giftIds) {
 		List<String> keys = new List<String>();
 		for (Id giftId : giftIds) {
 			keys.add(String.valueOf(giftId));
 		}
 		return [
-			SELECT Id, Gift__c, Gift_Key__c, Status__c
-			FROM Acknowledgment__c
-			WHERE Gift_Key__c IN :keys
+			SELECT Id, Gift__c, Message_Key__c, Status__c
+			FROM Message_Log__c
+			WHERE Message_Key__c IN :keys AND Kind__c = :AcknowledgmentService.KIND
 			WITH USER_MODE
 			LIMIT 10000
 		];

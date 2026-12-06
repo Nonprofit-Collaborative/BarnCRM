@@ -56,7 +56,7 @@ CAPS = {
     # of about 0.1 to 2 percent, set when the package last grew or shrank.
     # Core holds the platform: settings, Error Log, Org Checkup (runner, checks, fixes and
     # the Org Checkup page's controller), Sample Data (the loader, its stages, selector and
-    # controller), Automation Control, engagement score, namespace readiness helpers, bulk
+    # controller), Automation Control, namespace readiness helpers, bulk
     # delete and Archive by Query, and the extension seams the modules plug into. Governance
     # Hub (boards, policies, compliance, agreements and the GDPR set) is a Core feature, off
     # until turned on. Optional pieces (Admin and Data Management) live in their own packages to
@@ -83,7 +83,8 @@ CAPS = {
     # renewals, Undo for Mark Received and Mark Submitted, and the award period.
     # Scholarships and Outbound Grants: reviews, awards, form intake, portal actions, reminders,
     # the payment rule and the page controller, plus the review and requirement DTOs.
-    "nonprofit": 1_375_000,
+    # Fundraising Settings, money from other modules as gifts, Grants Home setup tiles.
+    "nonprofit": 1_380_000,
     # Forms and Portals. Forms: the engine and builder, submit service, server rules, thin
     # controllers, public forms (guest intake, allowlist, processor, REST), files and save for
     # later, save-for-later caps, and the guard that lets only a Forms administrator delete a
@@ -92,16 +93,17 @@ CAPS = {
     "forms": 144_100,
     # Event Management: events, tickets, agenda and speakers, registration, seating, badges,
     # surveys, calendar, public pages, paid registration through Payments, proposal scoring,
-    # budget, venue and room fills and the speaker checklist.
-    "events": 175_000,
+    # budget, venue and room fills and the speaker checklist, and paid tickets told to
+    # Fundraising as gifts.
+    "events": 177_400,
     # Payments: checkout, receiver, processing, Org Checkup, the Payments Setup page,
     # Stripe subscriptions and Update Card, PayPal one-time orders, Named Credentials checks, the
     # receiver's address token, sharing through a group, the privacy preset, and a Queue Key on
     # Payment_Event__c so the queue read uses an index.
     "payments": 76_800,
     # Memberships: terms, renewals, the nightly run, payment links, the Essentials kit, portal
-    # and erasure seams.
-    "memberships": 36_000,
+    # and erasure seams, and online dues told to Fundraising as gifts.
+    "memberships": 38_800,
     # Project Management: access sync, post-install, health, templates, reporting and the page
     # controller, the PSA model (rates, entry handler, timesheet and approvals, staffing,
     # billing, Pay Online through Payments, financials and recognized revenue), and requests

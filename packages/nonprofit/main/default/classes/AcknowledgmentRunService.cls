@@ -105,17 +105,18 @@ public with sharing class AcknowledgmentRunService {
 				return run;
 			}
 
-			List<Acknowledgment__c> rows = new List<Acknowledgment__c>();
+			List<Message_Log__c> rows = new List<Message_Log__c>();
 			for (Integer index = 0; index < letters.size(); index++) {
 				rows.add(
-					new Acknowledgment__c(
+					new Message_Log__c(
+						Kind__c = AcknowledgmentService.KIND,
 						Gift__c = letters[index].Id,
 						Rule__c = matches[index].ruleId,
 						Channel__c = AcknowledgmentRuleService.CHANNEL_LETTER,
 						Status__c = AcknowledgmentService.STATUS_QUEUED,
 						Recipient_Contact__c = letters[index].Donor_Contact__c,
 						Run_Log__c = run.Id,
-						Gift_Key__c = String.valueOf(letters[index].Id)
+						Message_Key__c = String.valueOf(letters[index].Id)
 					)
 				);
 			}
@@ -190,10 +191,10 @@ public with sharing class AcknowledgmentRunService {
 			);
 		}
 
-		List<Acknowledgment__c> rows = AcknowledgmentSelector.forRun(runId);
-		List<Acknowledgment__c> settled = new List<Acknowledgment__c>();
+		List<Message_Log__c> rows = AcknowledgmentSelector.forRun(runId);
+		List<Message_Log__c> settled = new List<Message_Log__c>();
 		List<Gift__c> stamped = new List<Gift__c>();
-		for (Acknowledgment__c row : rows) {
+		for (Message_Log__c row : rows) {
 			if (!AcknowledgmentService.STATUS_QUEUED.equals(row.Status__c)) {
 				continue;
 			}

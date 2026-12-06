@@ -1,7 +1,8 @@
 /**
  * Payments subscriptions in Giving:
- * the listener fills a recurring gift's processor ids once and records each change once as a
- * Recurring Gift Event, which the health rules apply to the gift's health.
+ * the listener fills a recurring gift's processor ids once and records each failure, card update
+ * and cancellation once as a Recurring Gift Event, which the health rules apply to the gift's
+ * health; a successful charge resets the health with no event.
  */
 @IsTest(testFor='ApexClass:GivingDonations, ApexClass:RecurringGiftUpkeep')
 private class GivingSubscriptionsTest {
@@ -141,14 +142,41 @@ private class GivingSubscriptionsTest {
 					' vs ' +
 					oneQueries
 			);
-			Assert.areEqual(
-				41,
-				[
-					SELECT COUNT()
-					FROM Recurring_Gift_Event__c
-					WHERE Event_Type__c = 'Charge Succeeded' AND Match_Status__c = 'Matched'
-				]
+			Assert.areEqual(0, [SELECT COUNT() FROM Recurring_Gift_Event__c], 'a successful charge writes no event');
+			Assert.areEqual(41, [SELECT COUNT() FROM Commitment__c WHERE Failed_Charges__c = 0]);
+		}
+	}
+
+	@IsTest
+	static void aSuccessfulChargeResetsHealthWithoutAnEvent() {
+		System.runAs(admin()) {
+			List<Commitment__c> gifts = recurring(2);
+			Map<String, Object> failed = change(gifts[0].Id, 'chargeFailed', 'stripe:evt_f1');
+			failed.put('eventDate', Date.today().addDays(-2));
+			Map<String, Object> cancelled = change(gifts[0].Id, 'cancelled', 'stripe:evt_c1');
+			cancelled.put('eventDate', Date.today().addDays(-1));
+			Map<String, Object> laterFailure = change(gifts[1].Id, 'chargeFailed', 'stripe:evt_f2');
+			laterFailure.put('eventDate', Date.today().addDays(1));
+			Map<String, Object> earlierSuccess = change(gifts[1].Id, 'chargeSucceeded', 'stripe:evt_s2');
+
+			Test.startTest();
+			tell(new List<Map<String, Object>>{ failed, cancelled });
+			tell(new List<Map<String, Object>>{ change(gifts[0].Id, 'chargeSucceeded', 'stripe:evt_s1') });
+			tell(new List<Map<String, Object>>{ laterFailure, earlierSuccess });
+			Test.stopTest();
+
+			Map<Id, Commitment__c> after = new Map<Id, Commitment__c>(
+				[SELECT Failed_Charges__c, Processor_Cancelled__c FROM Commitment__c WHERE Id IN :gifts]
 			);
+			Assert.areEqual(0, after.get(gifts[0].Id).Failed_Charges__c, 'the success resets the failures');
+			Assert.isNull(after.get(gifts[0].Id).Processor_Cancelled__c, 'and clears the cancellation');
+			Assert.areEqual(1, after.get(gifts[1].Id).Failed_Charges__c, 'a failure after the success still counts');
+			Assert.areEqual(
+				0,
+				[SELECT COUNT() FROM Recurring_Gift_Event__c WHERE Event_Type__c = 'Charge Succeeded'],
+				'successes are kept as gifts and payments only'
+			);
+			Assert.areEqual(3, [SELECT COUNT() FROM Recurring_Gift_Event__c], 'failures and cancellations are kept');
 		}
 	}
 }

@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <CustomTab xmlns="http://soap.sforce.com/2006/04/metadata">
   <description>
-    The Thank-Yous page: what is waiting to be thanked, the buttons that send it, and the rules.
+    The Thank-Yous and Reminders page: what is waiting to be thanked, the buttons that send it,
+    the rules, and the pledge reminders.
   </description>
-  <label>Thank-Yous</label>
+  <label>Thank-Yous and Reminders</label>
   <lwcComponent>acknowledgments</lwcComponent>
   <motif>Custom71: Headset</motif>
 </CustomTab>

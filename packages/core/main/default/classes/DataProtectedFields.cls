@@ -15,8 +15,8 @@
 public with sharing class DataProtectedFields {
 	/**
 	 * The package's own bookkeeping objects, by local name: imports and the journal, the Run Log,
-	 * the error log, settings and setting changes, automation settings, rollup definitions,
-	 * duplicate dismissals and saved queries.
+	 * the message log, the error log, settings and setting changes, automation settings, rollup
+	 * definitions, duplicate dismissals and saved queries.
 	 */
 	private static final Set<String> BOOKKEEPING = new Set<String>{
 		'import_template__c',
@@ -24,6 +24,7 @@ public with sharing class DataProtectedFields {
 		'import_row__c',
 		'import_journal__c',
 		'merge_journal__c',
+		'message_log__c',
 		'error_log__c',
 		'barncrm_settings__c',
 		'setting_change__c',

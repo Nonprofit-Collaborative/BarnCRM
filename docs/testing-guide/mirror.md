@@ -46,8 +46,8 @@ Before you start: an org from [Before you test](before-you-test.md), with Core, 
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | As read-only, open the App Launcher and search `Campaign Sync`. | No **Campaign Sync** item is found. |
-| 2 | As staff, open the **Campaign Sync** tab from the App Launcher. | The card shows `You cannot create and edit Campaigns, so appeals you save get no Campaign...` and `Only someone with the Manage BarnCRM Settings permission can sync all appeals.` **Sync All Appeals** is disabled. |
+| 1 | As read-only, open **Fundraising Settings** from the App Launcher. | No **Connections** tab. |
+| 2 | As staff, open **Fundraising Settings**, then the **Connections** tab. | The **Campaign Sync** card shows `You cannot create and edit Campaigns, so appeals you save get no Campaign...` and `Only someone with the Manage BarnCRM Settings permission can sync all appeals.` **Sync All Appeals** is disabled. |
 | 3 | As admin, in **BarnCRM Settings**, **Fundraising**, untick **Copy appeals to campaigns** and save. | The setting saves. |
 | 4 | Change the **Goal** of `Giving Tuesday` to 9,000 and save. Reload its Campaign. | Expected Revenue is still 7,500. Every Campaign is still there. |
 | 5 | Tick **Copy appeals to campaigns** again and save `Giving Tuesday` once more. | The Campaign's Expected Revenue is 9,000. |
@@ -62,7 +62,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core, 
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open the App Launcher and the **Opportunity Sync** tab. | `The Opportunity Sync is off. Choose a direction in BarnCRM Settings, Fundraising, Opportunity Sync direction.` |
+| 1 | Open **Fundraising Settings** from the App Launcher, then the **Connections** tab, and read **Opportunity Sync**. | `The Opportunity Sync is off. Choose a direction in BarnCRM Settings, Fundraising, Opportunity Sync direction.` |
 | 2 | In **BarnCRM Settings**, **Fundraising**, set **Opportunity Sync direction** to **Gifts to Opportunities** and save. | The setting saves. |
 | 3 | Reopen **Opportunity Sync**. | `Direction: Gifts to Opportunities. Every gift in the totals gets a matching Opportunity.`, `The nightly run is not scheduled.` and `No run has completed yet.` |
 | 4 | Click **Run Now**. | `The run has started. Its summary is written to the Error Log when it ends.` |
@@ -112,8 +112,8 @@ Before you start: an org from [Before you test](before-you-test.md), with Core, 
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | As read-only, search the App Launcher for `Opportunity Sync`. | No **Opportunity Sync** item is found. |
-| 2 | As staff, open the **Opportunity Sync** tab. | `Starting or scheduling the sync needs the Manage BarnCRM Settings permission.` **Run Now** and **Schedule Nightly Run** are disabled. |
+| 1 | As read-only, open **Fundraising Settings**. | No **Connections** tab, so no **Opportunity Sync**. |
+| 2 | As staff, open **Fundraising Settings**, **Connections**, **Opportunity Sync**. | `Starting or scheduling the sync needs the Manage BarnCRM Settings permission.` **Run Now** and **Schedule Nightly Run** are disabled. |
 | 3 | As staff, run **Compare** for this year. | The comparison shows, limited to what staff can see. |
 
 **Cleanup:** remove the **Salesforce Records Sync** permission set from staff; set the direction to **Off**.
@@ -126,7 +126,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core, 
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open the App Launcher and the **Accounting Export** tab. | **Accounting Export** card with **From**, **To**, **Fund** (placeholder **All funds**), **Payment Method** (**All payment methods**), **Only gifts not yet posted** and **Download File**. |
+| 1 | Open **Fundraising Settings** from the App Launcher, then the **Connections** tab. | **Accounting Export** card with **From**, **To**, **Fund** (placeholder **All funds**), **Payment Method** (**All payment methods**), **Only gifts not yet posted** and **Download File**. |
 | 2 | Set **From** and **To** to the first and last day of last month. Click **Download File**. | `accounting-export-<from>-to-<to>.csv` downloads. The page says `<rows> rows from <gifts> gifts. Net total <amount>.` |
 | 3 | Open the file. | Header row: `Date,Gift Number,Original Gift,Donor,Fund,Accounting Code,Payment Method,Reference,Amount`. Every date is in the range, and Amount adds up to the net total. |
 | 4 | Choose **Building Fund** in **Fund** and download. | Every row says Building Fund, accounting code 4100. |

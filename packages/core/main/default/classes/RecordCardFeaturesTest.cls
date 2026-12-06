@@ -15,7 +15,7 @@ private class RecordCardFeaturesTest {
 			TestSettings.onlySwitchOn(FeatureSwitchService.RELATIONSHIPS);
 			Map<String, Boolean> states = RecordCardFeatures.states();
 
-			Assert.areEqual(4, states.size(), 'One key per card');
+			Assert.areEqual(3, states.size(), 'One key per card');
 			Assert.areEqual(AddressMoveController.isFeatureOn(), states.get(RecordCardFeatures.ADDRESSES), 'Addresses');
 			Assert.areEqual(
 				AffiliationController.isFeatureOn(),
@@ -24,11 +24,6 @@ private class RecordCardFeaturesTest {
 			);
 			Assert.isTrue(states.get(RecordCardFeatures.RELATIONSHIPS), 'Relationships is on');
 			Assert.isFalse(states.get(RecordCardFeatures.AFFILIATIONS), 'Affiliations is off');
-			Assert.areEqual(
-				EngagementScoreController.isFeatureOn(),
-				states.get(RecordCardFeatures.ENGAGEMENT_SCORE),
-				'Engagement score'
-			);
 		}
 	}
 

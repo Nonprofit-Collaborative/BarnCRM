@@ -1,4 +1,4 @@
-import { LightningElement, wire } from 'lwc';
+import { LightningElement, api, wire } from 'lwc';
 import FUND_OBJECT from '@salesforce/schema/Fund__c';
 import LOCALE from '@salesforce/i18n/locale';
 import CURRENCY from '@salesforce/i18n/currency';
@@ -25,15 +25,17 @@ import { iconFor } from 'c/barnIcons';
 const REVOKE_DELAY_MS = 1000;
 
 /**
- * The Accounting Export page. The service decides what is in the file and
- * refuses a bad range in words; the page only collects the choices, saves the file and says
- * what it held.
+ * The Accounting Export tool in the Connections section of Fundraising Settings. The service
+ * decides what is in the file and refuses a bad range in words; the page only collects the
+ * choices, saves the file and says what it held.
  *
  * After a download, someone holding Post Gifts can mark the gifts in that file posted.
  * The page remembers what it downloaded and forgets it when any choice changes, so the button
  * always marks the file on screen, and the server builds it again and compares its digest.
  */
 export default class AccountingExport extends LightningElement {
+  /** True inside another page: a section with no card or icon of its own. */
+  @api embedded = false;
   helpReady = isHelpLoaded('Giving');
 
   connectedCallback() {
@@ -44,7 +46,7 @@ export default class AccountingExport extends LightningElement {
     }
   }
 
-  icons = { accountingExport: iconFor('Accounting_Export') };
+  icons = { accountingExport: iconFor('Fundraising_Settings') };
 
   labels = {
     title,

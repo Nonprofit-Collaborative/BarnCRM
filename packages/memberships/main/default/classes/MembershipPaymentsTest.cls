@@ -4,7 +4,7 @@
  * it; the portal's Pay Dues works only on the person's own term. Payments is a test double.
  */
 @IsTest(
-	testFor='ApexClass:MembershipPayments, ApexClass:MembershipPaymentListener, ApexClass:MembershipsPortalExtension'
+	testFor='ApexClass:MembershipPayments, ApexClass:MembershipPaymentListener, ApexClass:MembershipIncomeGifts, ApexClass:MembershipsPortalExtension'
 )
 private class MembershipPaymentsTest {
 	private static final String ADMIN = 'Memberships_Admin';
@@ -272,6 +272,59 @@ private class MembershipPaymentsTest {
 				'a refund cancels the term it paid'
 			);
 			Assert.isNull(listener.call('somethingElse', payment), 'other calls are ignored');
+		}
+	}
+
+	/** Fundraising's IncomeGifts as a test sees it: answers one gift per key. */
+	private class FakeGifts implements Callable {
+		List<Map<String, Object>> told = new List<Map<String, Object>>();
+
+		public Object call(String action, Map<String, Object> args) {
+			Map<String, Id> answered = new Map<String, Id>();
+			for (Object one : (List<Object>) args.get('gifts')) {
+				Map<String, Object> gift = (Map<String, Object>) one;
+				told.add(gift);
+				answered.put(String.valueOf(gift.get('key')), UserInfo.getUserId());
+			}
+			return answered;
+		}
+	}
+
+	@IsTest
+	static void paidDuesAreToldToFundraisingTogetherAndTheGiftIsLinked() {
+		System.runAs(TestUsers.adminWith(ADMIN)) {
+			FakeGifts gifts = new FakeGifts();
+			MembershipIncomeGifts.giftsForTest = gifts;
+			Membership_Term__c pending = term('Pending', 'payer@example.org');
+			Object answered = new MembershipPaymentListener()
+				.call(
+					'paymentsChanged',
+					new Map<String, Object>{
+						'payments' => new List<Object>{
+							new Map<String, Object>{
+								'paymentId' => 'pay-3',
+								'sourceRecordId' => String.valueOf(pending.Id),
+								'status' => 'Paid',
+								'amount' => 50,
+								'processor' => 'Stripe',
+								'paidAt' => Datetime.newInstance(2026, 4, 1, 12, 0, 0)
+							}
+						}
+					}
+				);
+			Assert.areEqual(true, answered, 'The bulk form is handled');
+			Assert.areEqual(1, gifts.told.size(), 'One gift for the dues');
+			Map<String, Object> gift = gifts.told[0];
+			Assert.areEqual('Memberships', gift.get('source'));
+			Assert.areEqual('Paid', gift.get('status'));
+			Assert.areEqual(50, gift.get('amount'));
+			Assert.areEqual(pending.Contact__c, gift.get('contactId'), 'The member is the donor');
+			Assert.areEqual('Card', gift.get('paymentMethod'));
+			Assert.areEqual(
+				String.valueOf(UserInfo.getUserId()),
+				[SELECT Gift_Id__c FROM Membership_Term__c WHERE Id = :pending.Id WITH USER_MODE].Gift_Id__c,
+				'The term names its gift, so renewal from gifts skips it'
+			);
 		}
 	}
 

@@ -29,8 +29,9 @@ Three things to hold on to, because they are the questions people ask first:
 
 Everything is in the app. You never open Setup.
 
-Open **BarnCRM Settings**, choose the **Fundraising** section, and under **Stewardship Plan Templates** choose **Open
-Stewardship Plan Setup** (it is also a tab in **BarnCRM Admin Console**). The page lists every plan you have written down, how many steps each one lays out, how many
+Open **BarnCRM Settings**, choose the **Fundraising** section, choose **Open Fundraising
+Settings**, and open the **Stewardship Plans** tab (Fundraising Settings is also a tab in **BarnCRM
+Admin Console**). The section lists every plan you have written down, how many steps each one lays out, how many
 copies of it are running right now, and whether it is switched on.
 
 1. Choose **New Plan** and fill in:
@@ -82,7 +83,8 @@ offered no **Start Plan**.
 
 ## A Five-Minute Walkthrough
 
-1. Open **BarnCRM Settings**, **Fundraising**, **Open Stewardship Plan Setup**, and choose **New Plan**.
+1. Open **BarnCRM Settings**, **Fundraising**, **Open Fundraising Settings**, the **Stewardship
+   Plans** tab, and choose **New Plan**.
    Call it "First gift welcome", started by **First gift**, no
    smallest gift. Leave **On** unchecked and save.
 2. Choose the plan in the list, then add three steps:

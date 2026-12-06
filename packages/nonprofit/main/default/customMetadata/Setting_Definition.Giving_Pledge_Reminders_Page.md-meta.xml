@@ -36,11 +36,11 @@
     </values>
     <values>
         <field>Navigation_Target__c</field>
-        <value xsi:type="xsd:string">Pledge_Reminders</value>
+        <value xsi:type="xsd:string">Acknowledgments</value>
     </values>
     <values>
         <field>Navigation_Label__c</field>
-        <value xsi:type="xsd:string">Pledge Reminders</value>
+        <value xsi:type="xsd:string">Thank-Yous and Reminders</value>
     </values>
     <values>
         <field>Sort_Order__c</field>

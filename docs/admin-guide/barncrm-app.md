@@ -12,7 +12,7 @@ Five serve every organization, nonprofit or for-profit; four are for nonprofits.
 | **BarnCRM Members and Partners** | Universal | Governance Hub and Memberships role holders | Governance Hub Home (with tiles for Library Documents, Compliance Obligations, Agreements and, with Data protection (GDPR) on, the data protection lists), Boards and Committees, Board Meetings, Memberships Home, Memberships, Membership Levels, Reports, Dashboards |
 | **BarnCRM Events** | Universal | Events role holders | Events Home, Event Calendar, Events, Event Speakers, Venues, Reports |
 | **BarnCRM Projects** | Universal | Projects role holders | Projects Home, Timesheet, Approvals, Requests, Projects, Time Entries, Project Expenses, Project Resources, Staffing, Project Rates, Project Invoices, Reports |
-| **BarnCRM Fundraising** | Nonprofit | Fundraising role holders | Fundraising Home, Quick Gift Entry, Contacts, Households, Organizations, Gifts, Commitments, Ask Pipeline, Gift Batches, Receipts, Stewardship Plans, Thank-Yous, Job History, Reports, with its utility bar |
+| **BarnCRM Fundraising** | Nonprofit | Fundraising role holders | Fundraising Home, Quick Gift Entry, Contacts, Households, Organizations, Gifts, Commitments, Ask Pipeline, Gift Batches, Receipts, Stewardship Plans, Thank-Yous and Reminders, Job History, Reports, with its utility bar |
 | **BarnCRM Grants** | Nonprofit | Grants role holders | Grants Home, Grant Pipeline, Grant Calendar, Grant Finder, Grants (the four setup lists open from Grants Home tiles), then Scholarships Home, Award Programs, Award Applications and Awards (with Grantmaking (Scholarships and Awards)), Reports, Dashboards |
 | **BarnCRM Programs** | Nonprofit | Programs role holders | Programs Home, Programs, Cohorts, Sessions, Enrollments, Service Deliveries, Case Notes, Referrals, Service Counts, Goals, Reports |
 | **BarnCRM Volunteers** | Nonprofit | Volunteers role holders | Volunteers Home, Volunteer Jobs, Shifts, Sign-Ups, Hours, Approve Hours, Letter Templates, Skills, Requirements, Reports, Dashboards |
@@ -65,7 +65,7 @@ is the answer to that question. You start in **BarnCRM Console**.
 | Getting Started, What's new | The **Home** tab of **BarnCRM Console** |
 | Org Checkup | The **Org Checkup** tab in **BarnCRM Admin Console** |
 | BarnCRM Settings, Access, Module Manager, Features | **BarnCRM Settings** tab in **BarnCRM Admin Console** |
-| Org Optimizer, Duplicate Manager, Automation Control, Job History, Sample Data, Error Log | **BarnCRM Admin Console** |
+| Org Optimizer, Duplicate Manager, Automation Control, Job History, Messages (the log of thank-yous and reminders sent), Sample Data, Error Log | **BarnCRM Admin Console** |
 | Job History: data jobs, and job runs (merges, migrations, household adoptions, key replacements, statement and thank-you runs) | The **Job History** tab in **BarnCRM Admin Console** (all kinds) and in **BarnCRM Fundraising**, and the **Job History** section of **Data Manager** ([Job History](job-history.md)). The **Job Runs** list views (among them Receipt Runs and Thank-You Runs) open from the App Launcher |
 | Record Inspector | The **Inspect This Record** button at the top of the right column on Contact and Account pages (it has no tab in the apps) |
 | Rollup Builder (Rollup Builder module) | **BarnCRM Admin Console** |
@@ -131,7 +131,7 @@ from the module catalog, not from the app's own file:
 | Module | Everyday pages go to | Admin pages go to |
 |---|---|---|
 | Rollup Builder | | **BarnCRM Admin Console**: Rollup Builder |
-| Fundraising | (its own app) | **BarnCRM Admin Console**: Accounting Periods, Donor Levels and Scores, Stewardship Plan Setup, Pledge Reminders, Receipt Letters, Campaign Sync, Opportunity Sync, Gift Transaction Sync, Accounting Export |
+| Fundraising | (its own app) | **BarnCRM Admin Console**: Fundraising Settings |
 | Programs | (its own app) | **BarnCRM Admin Console**: Programs Settings |
 | Form Builder | **BarnCRM Console**: Forms, Form Submissions | **BarnCRM Admin Console**: Form Builder Home, Forms |
 | Portal Builder | | **BarnCRM Admin Console**: Portal Builder Home, Portals, Portal Accesses |

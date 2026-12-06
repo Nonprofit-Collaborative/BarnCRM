@@ -6,12 +6,16 @@
  * - **Nothing sends inside a trigger.** The gift handler reaches `applyRules` and
  *   `releaseClaims`, which set a picklist and clear a key. Sending is a run, started by a person
  *   or by the nightly schedule, so a two hundred gift import is not two hundred emails.
- * - **A gift is claimed before anything is sent.** `Gift_Key__c` is unique, so the row is the
- *   claim, and a retried chunk resumes rather than thanking a donor twice.
+ * - **A gift is claimed before anything is sent.** Each thank-you is a row of Core's message
+ *   log (`Message_Log__c`, Kind Thank You) whose `Message_Key__c` is unique and holds the gift's
+ *   identifier, so the row is the claim, and a retried chunk resumes rather than thanking a donor
+ *   twice.
  * - **One failure is one row.** A send that fails is recorded on its own row and in the Error
  *   Log, and the rest of the chunk goes out.
  */
 public with sharing class AcknowledgmentService {
+	/** The message log's Kind for a thank-you. */
+	public static final String KIND = 'Thank You';
 	public static final String STATUS_QUEUED = 'Queued';
 	public static final String STATUS_SENT = 'Sent';
 	public static final String STATUS_FAILED = 'Failed';
@@ -20,7 +24,7 @@ public with sharing class AcknowledgmentService {
 	public static final String SEND_PERMISSION = 'Send_Acknowledgments';
 
 	private static final String CONTEXT_SEND = 'AcknowledgmentService.sendEmails';
-	/** The length of `Acknowledgment__c.Failure_Reason__c`. */
+	/** The length of `Message_Log__c.Failure_Reason__c`. */
 	private static final Integer FAILURE_REASON_LENGTH = 255;
 
 	public class AcknowledgmentException extends Exception {
@@ -115,12 +119,12 @@ public with sharing class AcknowledgmentService {
 		if (requeued.isEmpty()) {
 			return;
 		}
-		List<Acknowledgment__c> standing = AcknowledgmentSelector.claimsFor(requeued);
+		List<Message_Log__c> standing = AcknowledgmentSelector.claimsFor(requeued);
 		if (standing.isEmpty()) {
 			return;
 		}
-		for (Acknowledgment__c row : standing) {
-			row.Gift_Key__c = null;
+		for (Message_Log__c row : standing) {
+			row.Message_Key__c = null;
 		}
 		AcknowledgmentWriter.updateAcknowledgments(standing);
 	}
@@ -199,11 +203,12 @@ public with sharing class AcknowledgmentService {
 		Map<String, Id> templateIds = GivingEmailTemplates.idsByDeveloperName(developerNamesOf(matches));
 
 		// Pass two: claim. The row is written before anything is sent, so the claim is real.
-		List<Acknowledgment__c> rows = new List<Acknowledgment__c>();
+		List<Message_Log__c> rows = new List<Message_Log__c>();
 		for (Integer index = 0; index < sendable.size(); index++) {
 			Contact recipient = recipients.get(recipientIds[index]);
 			rows.add(
-				new Acknowledgment__c(
+				new Message_Log__c(
+					Kind__c = KIND,
 					Gift__c = sendable[index].Id,
 					Rule__c = matches[index].ruleId,
 					Channel__c = AcknowledgmentRuleService.CHANNEL_EMAIL,
@@ -212,7 +217,7 @@ public with sharing class AcknowledgmentService {
 					Recipient_Contact__c = recipientIds[index],
 					Recipient_Email__c = recipient == null ? null : recipient.Email,
 					Run_Log__c = runId,
-					Gift_Key__c = String.valueOf(sendable[index].Id)
+					Message_Key__c = String.valueOf(sendable[index].Id)
 				)
 			);
 		}
@@ -220,8 +225,8 @@ public with sharing class AcknowledgmentService {
 
 		// Pass three: send the claims that are ours, one invocation for the whole chunk.
 		List<Messaging.SingleEmailMessage> messages = new List<Messaging.SingleEmailMessage>();
-		List<Acknowledgment__c> messageRows = new List<Acknowledgment__c>();
-		List<Acknowledgment__c> unsendable = new List<Acknowledgment__c>();
+		List<Message_Log__c> messageRows = new List<Message_Log__c>();
+		List<Message_Log__c> unsendable = new List<Message_Log__c>();
 		List<Gift__c> stamped = new List<Gift__c>();
 		Id fromAddressId = fromAddressId();
 
@@ -231,7 +236,7 @@ public with sharing class AcknowledgmentService {
 				// somebody has already thanked for it. Nothing to do and nothing to say.
 				continue;
 			}
-			Acknowledgment__c row = rows[index];
+			Message_Log__c row = rows[index];
 			row.Id = claimed[index].getId();
 			Id templateId = templateIds.get(row.Template__c);
 			if (templateId == null) {
@@ -242,7 +247,7 @@ public with sharing class AcknowledgmentService {
 						new List<Object>{ String.valueOf(row.Template__c), matches[index].ruleName }
 					)
 					.left(FAILURE_REASON_LENGTH);
-				row.Gift_Key__c = null;
+				row.Message_Key__c = null;
 				unsendable.add(row);
 				counts.errors++;
 				continue;
@@ -270,10 +275,10 @@ public with sharing class AcknowledgmentService {
 		}
 
 		List<EmailSendOutcome> outcomes = emailSender.send(messages);
-		List<Acknowledgment__c> settled = new List<Acknowledgment__c>();
+		List<Message_Log__c> settled = new List<Message_Log__c>();
 		List<String> failures = new List<String>();
 		for (Integer index = 0; index < messageRows.size(); index++) {
-			Acknowledgment__c row = messageRows[index];
+			Message_Log__c row = messageRows[index];
 			EmailSendOutcome outcome = index < outcomes.size() ? outcomes[index] : null;
 			if (outcome != null && outcome.sent == true) {
 				row.Status__c = STATUS_SENT;
@@ -294,7 +299,7 @@ public with sharing class AcknowledgmentService {
 					BarnHelp.text('Giving', 'Giving_Acknowledgment_SendFailedUnknown')
 				);
 				// The key goes, so the next send tries this gift again.
-				row.Gift_Key__c = null;
+				row.Message_Key__c = null;
 				settled.add(row);
 				failures.add(row.Failure_Reason__c);
 				counts.errors++;
@@ -341,7 +346,7 @@ public with sharing class AcknowledgmentService {
 				recipientByGift.put(gift.Id, recipientId);
 			}
 		}
-		Set<Id> optedOutContacts = AcknowledgmentSelector.optedOutOfEmail(new Set<Id>(recipientByGift.values()));
+		Set<Id> optedOutContacts = MessageLog.optedOutOfEmail(new Set<Id>(recipientByGift.values()));
 		for (Id giftId : recipientByGift.keySet()) {
 			if (optedOutContacts.contains(recipientByGift.get(giftId))) {
 				giftIds.add(giftId);

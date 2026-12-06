@@ -172,7 +172,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core a
 | 5 | Clear the Stripe keys on Payments Setup; repeat step 2. | Refused; no email is sent. |
 | 6 | Enter the Stripe test keys again. POST `page/action` `Giving.UpdateCard` on Pat's recurring gift. | Refused: the gift has no Processor Subscription Id. |
 | 7 | Turn on **Automatic recurring payments** (BarnCRM Settings, Payments). POST `Giving.PayOnline` on Pat's recurring gift; open the emailed link. | Stripe's page charges 20 monthly. |
-| 8 | Pay with 4242 4242 4242 4242; wait for the Payments run. | A **Received** gift of 20 on the recurring gift. The gift shows **Processor Subscription Id** (`sub_...`) and **Processor Customer Id** (`cus_...`), and a Recurring Gift Event **Charge Succeeded**, Matched. |
+| 8 | Pay with 4242 4242 4242 4242; wait for the Payments run. | A **Received** gift of 20 on the recurring gift. The gift shows **Processor Subscription Id** (`sub_...`) and **Processor Customer Id** (`cus_...`) and **Failed Charges** 0. No Recurring Gift Event is written for the successful charge: the gift and the payment record it. |
 | 9 | POST `Giving.PayOnline` on the same recurring gift. | Refused; no email. |
 | 10 | POST `Giving.UpdateCard` on it. Open the emailed link, enter 4242 4242 4242 4242 with expiry 12/34; wait for the Payments run. | 200 with "We've emailed you a secure link to update your card"; Stripe's page charges nothing. Then a Recurring Gift Event **Card Updated**, and the gift's **Card Expires** is 31/12/2034 (in your date format). |
 | 11 | POST `Giving.UpdateCard` on Pat's pledge. | Refused; no email. |

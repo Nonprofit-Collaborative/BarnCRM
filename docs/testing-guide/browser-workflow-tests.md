@@ -27,7 +27,8 @@ Once per org, before the first run, give the test user what an admin gives staff
   record type chosen for organizations (in that scratch org, `E2E_Account_Record_Types`, which grants
   Household and BarnCRM_Organization).
 - **Campaign Sync and the Opportunity Sync.** Assign the permission set Salesforce Records Sync
-  (`Salesforce_Records_Sync`, which shows the Campaign Sync and Opportunity Sync tabs), then
+  (`Salesforce_Records_Sync`, which shows Campaign Sync and Opportunity Sync in the Connections
+  section of Fundraising Settings), then
   in BarnCRM Settings, Fundraising, turn on Copy appeals to campaigns and set Opportunity Sync
   direction to Gifts to Opportunities. Without these, the two Mirror tests skip.
 
@@ -86,7 +87,7 @@ Only point it at a scratch or test org: the tests create, change and delete reco
 | | Close an ask as won | Ask Pipeline card menu, Close Ask, Won with a gift (the defaults), Check, Save; the ask is Won and holds a gift of its amount. |
 | | New Commitment | New on Commitments: donor, a 1,200 pledge in 4 monthly payments from today; the preview shows the payments before saving; Save opens the commitment. |
 | | Gift allocations | Edit Funds on a gift of 100: two of the test's funds at 60 and 40, Save; two allocations. |
-| | Stewardship plan template | Stewardship Plan Setup: New Plan (name, minimum amount typed), Save; Add Step (subject, days after start typed), Save; the template and its step. |
+| | Stewardship plan template | Fundraising Settings, Stewardship Plans: New Plan (name, minimum amount typed), Save; Add Step (subject, days after start typed), Save; the template and its step. |
 | | Job History: statement run | A year end statement run for 2001 (no gifts, so no statement is issued); the run appears on the Job History tab and in its Job Runs list view as Receipt Run. |
 | | Job History: thank-you run | A letter run as above; the run appears in Job History as Thank-You Run. |
 | `volunteers.spec.js` | Job, shift, sign-up | New Volunteer Job on its tab, a shift on it, Add Sign-Up on the shift; one sign-up for the person. |
@@ -110,8 +111,8 @@ Only point it at a scratch or test org: the tests create, change and delete reco
 | `org-optimizer.spec.js` | Org Checkup | Run Org Checkup (or Run Again); findings in groups; reopened, the page shows the last run's time. |
 | | Field Usage | Field Usage section, Contact: the fields are counted; Save; the counts saved as snapshots (deleted after). |
 | `address-verification.spec.js` | An address waits as Unverified | Address Verification Setup shows Smarty Not connected and Verify Waiting Addresses unavailable; an address saved on a household reads Unverified. |
-| `mirror.spec.js` | Campaign Sync | Copy appeals to campaigns on; the Campaign Sync page says it is on; a new appeal gets its Campaign. |
-| | Opportunity Sync | Opportunity Sync direction Gifts to Opportunities; the page shows the direction; a new gift gets a won Opportunity for its amount. |
+| `mirror.spec.js` | Campaign Sync | Copy appeals to campaigns on; Campaign Sync, in the Connections section of Fundraising Settings, says it is on; a new appeal gets its Campaign. Skipped when the org has no Campaign Sync. |
+| | Opportunity Sync | Opportunity Sync direction Gifts to Opportunities; Opportunity Sync, in the same section, shows the direction; a new gift gets a won Opportunity for its amount. |
 
 ## Job History Tests
 
@@ -127,7 +128,7 @@ In a namespaced org, Salesforce fills an Apex-class parameter of an `@AuraEnable
 empty values, so these screens send their input as JSON text instead (CI's
 `check-aura-param-types.py` keeps new ones from taking a class). Each has a test above that saves
 through it on a scratch org, with numbers typed the way people type them: Quick Gift Entry, Close
-Ask, New Commitment (preview and save), Edit Funds, Stewardship Plan Setup (template and step),
+Ask, New Commitment (preview and save), Edit Funds, Stewardship Plans (template and step),
 the Custom Metadata manager, Matching Logic, Import Files, Field Usage, the Timesheet and
 the service delivery log (day and session). The Rollup Builder's save is covered by the Rollup
 Builder test.

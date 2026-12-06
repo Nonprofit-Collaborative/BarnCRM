@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+  <fullName>Fair_Market_Value__c</fullName>
+  <description>What one attendee receives for this ticket, such as a meal, at fair market value. When Fundraising records a paid ticket as a gift, the attendees' values are its benefit value; empty counts as the ticket's price.</description>
+  <externalId>false</externalId>
+  <inlineHelpText>What one attendee receives for this ticket (a meal, a show) at its fair market value. A receipt shows the price above it as deductible. Leave empty when the ticket is worth its full price, so nothing is deductible; enter 0 when it buys nothing of value.</inlineHelpText>
+  <label>Fair Market Value</label>
+  <precision>16</precision>
+  <required>false</required>
+  <scale>2</scale>
+  <trackTrending>false</trackTrending>
+  <type>Currency</type>
+</CustomField>

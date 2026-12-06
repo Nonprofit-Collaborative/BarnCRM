@@ -24,6 +24,7 @@ public with sharing class GivingDonations implements Callable {
 	private static final String WRITTEN_OFF = 'Written off';
 	private static final String CANCELLED = 'Cancelled';
 	private static final String CONTEXT = 'GivingDonations';
+	private static final String CHARGE_SUCCEEDED = 'Charge Succeeded';
 	/** Payments' subscription news as Recurring Gift Event types. */
 	private static final Map<String, String> EVENT_TYPES = new Map<String, String>{
 		'chargeSucceeded' => 'Charge Succeeded',
@@ -211,9 +212,9 @@ public with sharing class GivingDonations implements Callable {
 	/**
 	 * Records, through the staff Refund (`GiftService.refund`), the part of each gift's refunded
 	 * amount that its existing reversals do not hold yet; nothing when they already do, so a
-	 * repeated report records nothing twice.
+	 * repeated report records nothing twice. `IncomeGifts` refunds its gifts the same way.
 	 */
-	private static void reverse(Map<Id, Decimal> refunded) {
+	public static void reverse(Map<Id, Decimal> refunded) {
 		if (refunded.isEmpty()) {
 			return;
 		}
@@ -305,8 +306,10 @@ public with sharing class GivingDonations implements Callable {
 	}
 
 	/**
-	 * Payments subscriptions: fills each commitment's processor ids when blank and records each change once as a
-	 * Recurring Gift Event (upsert by its event key), which the recurring gift health rules then apply.
+	 * Payments subscriptions: fills each commitment's processor ids when blank and records each
+	 * failure, card update and cancellation once as a Recurring Gift Event (upsert by its event
+	 * key), which the recurring gift health rules then apply. A successful charge writes no event:
+	 * its gift and payment already record it, so it only resets the commitment's health here.
 	 */
 	private static void subscriptionsChanged(List<Map<String, Object>> changes) {
 		Set<Id> sources = new Set<Id>();
@@ -323,12 +326,19 @@ public with sharing class GivingDonations implements Callable {
 		);
 		Map<Id, Commitment__c> filled = new Map<Id, Commitment__c>();
 		Map<String, Recurring_Gift_Event__c> events = new Map<String, Recurring_Gift_Event__c>();
+		Map<Id, Date> lastSucceeded = new Map<Id, Date>();
 		for (Map<String, Object> change : changes) {
 			Commitment__c commitment = commitments.get(idOf(change.get('sourceRecordId')));
 			String type = EVENT_TYPES.get(String.valueOf(change.get('event')));
 			String eventKey = (String) change.get('eventKey');
 			if (commitment == null) {
 				continue;
+			}
+			if (type == CHARGE_SUCCEEDED) {
+				Date day = dayOf(change);
+				Date known = lastSucceeded.get(commitment.Id);
+				lastSucceeded.put(commitment.Id, known == null || known < day ? day : known);
+				type = null;
 			}
 			String subscription = (String) change.get('subscriptionId');
 			String customer = (String) change.get('customerId');
@@ -359,6 +369,49 @@ public with sharing class GivingDonations implements Callable {
 		}
 		update as user filled.values();
 		upsert as user events.values() Recurring_Gift_Event__c.External_Id__c;
+		resetHealth(lastSucceeded, changes);
+	}
+
+	/**
+	 * What a successful charge does to a commitment's health (the Charge Succeeded rule of
+	 * `RecurringGiftUpkeep`): Failed Charges back to 0 and Cancelled at Processor cleared. Runs
+	 * after this run's events are applied, so a failure or cancellation dated after the latest
+	 * success of the run still counts.
+	 */
+	private static void resetHealth(Map<Id, Date> lastSucceeded, List<Map<String, Object>> changes) {
+		if (lastSucceeded.isEmpty()) {
+			return;
+		}
+		Map<Id, Commitment__c> reset = new Map<Id, Commitment__c>();
+		for (Id commitmentId : lastSucceeded.keySet()) {
+			reset.put(
+				commitmentId,
+				new Commitment__c(Id = commitmentId, Failed_Charges__c = 0, Processor_Cancelled__c = null)
+			);
+		}
+		Set<Object> counted = new Set<Object>();
+		for (Map<String, Object> change : changes) {
+			Id source = idOf(change.get('sourceRecordId'));
+			Commitment__c target = reset.get(source);
+			Object eventKey = change.get('eventKey');
+			Boolean skip = target == null || eventKey == null || dayOf(change) <= lastSucceeded.get(source);
+			if (skip || !counted.add(eventKey)) {
+				continue;
+			}
+			String type = EVENT_TYPES.get(String.valueOf(change.get('event')));
+			if (type == 'Charge Failed') {
+				target.Failed_Charges__c += 1;
+			} else if (type == 'Cancelled') {
+				// Left out of the write, so the cancellation the event recorded stays.
+				reset.put(source, new Commitment__c(Id = source, Failed_Charges__c = target.Failed_Charges__c));
+			}
+		}
+		update as user reset.values();
+	}
+
+	private static Date dayOf(Map<String, Object> change) {
+		Object day = change.get('eventDate');
+		return day instanceof Date ? (Date) day : OrgDate.today();
 	}
 
 	/**

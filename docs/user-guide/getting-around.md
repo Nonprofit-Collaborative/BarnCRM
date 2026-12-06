@@ -66,7 +66,7 @@ Admin Guide's Importing page has the detail.
 
 The **BarnCRM Fundraising** app opens on **Fundraising Home**, then has **Quick Gift Entry**,
 **Contacts**, **Households**, **Organizations**, **Gifts**, **Commitments**, **Ask Pipeline**,
-**Gift Batches**, **Receipts**, **Stewardship Plans**, **Thank-Yous** and **Reports**, plus
+**Gift Batches**, **Receipts**, **Stewardship Plans**, **Thank-Yous and Reminders** and **Reports**, plus
 **Quick Gift Entry** in the utility bar at the bottom of the screen. **Asks**, **Scheduled
 Payments** (each payment a commitment expects), **Funds**, **Appeals**, **Tributes**, **Donor
 Segments**, **Recurring Donor Health** and **Dashboards** are tiles under **More** on
@@ -74,10 +74,10 @@ Fundraising Home, and are in the App Launcher.
 
 **Fundraising Home** shows five figures, each a link to its list: gifts waiting for a thank
 you, overdue scheduled payments, your asks due this month, open gift batches and running
-stewardship plans. **Enter a Gift** opens Quick Gift Entry. Under **Fundraising Setup** are the
-setup pages that are not in the app's menu (**Donor Levels and Scores**, **Stewardship Plan Setup**,
-**Pledge Reminders**, **Receipt Letters**), each shown only to people who may use it; they are
-also tabs in **BarnCRM Admin Console**, and in the App Launcher. Before
+stewardship plans. **Enter a Gift** opens Quick Gift Entry. Under **Fundraising Setup** are tiles for
+the sections of **Fundraising Settings** (**Donor Levels and Scores**, **Stewardship Plans**,
+**Receipts and Letters**), each shown only to people who may use it. **Fundraising Settings** is
+also in the app's menu, in **BarnCRM Admin Console**, and in the App Launcher. Before
 the first gift is saved, **Record Your First Gift** offers **Enter a Gift** and **Import a
 File**. Below are two charts, **Giving by Month** and **Open Asks by Stage**; click a chart to
 open its report.

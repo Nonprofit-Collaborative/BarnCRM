@@ -159,9 +159,9 @@ private class AcknowledgmentSendTest {
 			Test.stopTest();
 
 			Assert.areEqual(1, counts.errors, 'The thank you did not go.');
-			Acknowledgment__c row = [
+			Message_Log__c row = [
 				SELECT Status__c, Failure_Reason__c
-				FROM Acknowledgment__c
+				FROM Message_Log__c
 				WHERE Gift__c = :gift.Id
 				WITH SYSTEM_MODE
 			];
@@ -201,9 +201,9 @@ private class AcknowledgmentSendTest {
 			Assert.areEqual(1, counts.sent, 'One gift was waiting and one thank you went out.');
 			Assert.areEqual(1, sender.received.size(), 'One message reached the platform.');
 
-			List<Acknowledgment__c> rows = [
-				SELECT Status__c, Channel__c, Template__c, Recipient_Email__c, Gift_Key__c, Sent_On__c
-				FROM Acknowledgment__c
+			List<Message_Log__c> rows = [
+				SELECT Status__c, Channel__c, Template__c, Recipient_Email__c, Message_Key__c, Sent_On__c
+				FROM Message_Log__c
 				WHERE Gift__c = :gift.Id
 			];
 			Assert.areEqual(1, rows.size(), 'One thank you produces one row, not two.');
@@ -221,7 +221,7 @@ private class AcknowledgmentSendTest {
 			);
 			Assert.areEqual(
 				String.valueOf(gift.Id),
-				rows[0].Gift_Key__c,
+				rows[0].Message_Key__c,
 				'The claim key stands, which is what stops a second thank you.'
 			);
 			Assert.areEqual(
@@ -254,7 +254,7 @@ private class AcknowledgmentSendTest {
 			Assert.areEqual(1, sender.received.size(), 'And the platform was handed one message in total, not two.');
 			Assert.areEqual(
 				1,
-				[SELECT COUNT() FROM Acknowledgment__c WHERE Gift__c = :gift.Id],
+				[SELECT COUNT() FROM Message_Log__c WHERE Gift__c = :gift.Id],
 				'One row, because the unique key refused the second one.'
 			);
 		}
@@ -286,10 +286,10 @@ private class AcknowledgmentSendTest {
 			Assert.areEqual(1, counts.sent, 'The first thank you went.');
 			Assert.areEqual(1, counts.errors, 'The second did not, and is counted.');
 
-			Map<Id, Acknowledgment__c> byGift = new Map<Id, Acknowledgment__c>();
-			for (Acknowledgment__c row : [
-				SELECT Gift__c, Status__c, Failure_Reason__c, Gift_Key__c
-				FROM Acknowledgment__c
+			Map<Id, Message_Log__c> byGift = new Map<Id, Message_Log__c>();
+			for (Message_Log__c row : [
+				SELECT Gift__c, Status__c, Failure_Reason__c, Message_Key__c
+				FROM Message_Log__c
 			]) {
 				byGift.put(row.Gift__c, row);
 			}
@@ -304,7 +304,7 @@ private class AcknowledgmentSendTest {
 				'The reason is on the row, in the words the platform used.'
 			);
 			Assert.isNull(
-				byGift.get(bad.Id).Gift_Key__c,
+				byGift.get(bad.Id).Message_Key__c,
 				'And the key is released, so the next send tries this gift again.'
 			);
 			Assert.areEqual(
@@ -338,7 +338,7 @@ private class AcknowledgmentSendTest {
 
 			Assert.areEqual(
 				2,
-				[SELECT COUNT() FROM Acknowledgment__c WHERE Gift__c = :gift.Id],
+				[SELECT COUNT() FROM Message_Log__c WHERE Gift__c = :gift.Id],
 				'Putting the gift back in the queue is the deliberate act that releases the key, and ' +
 				'afterwards the gift shows two thank yous rather than one.'
 			);
@@ -373,7 +373,7 @@ private class AcknowledgmentSendTest {
 			Assert.areEqual(1, counts.errors, 'It is counted, so the run says something needs doing.');
 			Assert.areEqual(
 				0,
-				[SELECT COUNT() FROM Acknowledgment__c WHERE Gift__c = :gift.Id],
+				[SELECT COUNT() FROM Message_Log__c WHERE Gift__c = :gift.Id],
 				'And no row is written: nothing was attempted, so there is nothing to record on the ' + 'donor.'
 			);
 			Assert.areEqual(
@@ -419,7 +419,7 @@ private class AcknowledgmentSendTest {
 			Assert.areEqual(0, counts.errors, 'An opt-out is not an error.');
 			Assert.areEqual(
 				0,
-				[SELECT COUNT() FROM Acknowledgment__c WHERE Gift__c IN (:toGrace.Id, :toTrust.Id)],
+				[SELECT COUNT() FROM Message_Log__c WHERE Gift__c IN (:toGrace.Id, :toTrust.Id)],
 				'Nothing was attempted for the opted-out donors, so no row is written.'
 			);
 			Assert.areEqual(

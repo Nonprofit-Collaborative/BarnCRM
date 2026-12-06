@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+  <fullName>Kind__c</fullName>
+  <description>
+    What the message was. Not restricted: a module that logs messages of its own writes its own
+    kind here.
+  </description>
+  <inlineHelpText>What the message was, such as a thank-you or a pledge reminder.</inlineHelpText>
+  <label>Kind</label>
+  <required>true</required>
+  <type>Picklist</type>
+  <valueSet>
+    <restricted>false</restricted>
+    <valueSetDefinition>
+      <sorted>false</sorted>
+      <value>
+        <fullName>Thank You</fullName>
+        <default>false</default>
+        <label>Thank-You</label>
+      </value>
+      <value>
+        <fullName>Pledge Reminder</fullName>
+        <default>false</default>
+        <label>Pledge Reminder</label>
+      </value>
+    </valueSetDefinition>
+  </valueSet>
+  <trackTrending>false</trackTrending>
+  <externalId>false</externalId>
+</CustomField>

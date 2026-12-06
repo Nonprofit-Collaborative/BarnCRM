@@ -1,4 +1,4 @@
-import { LightningElement, wire } from 'lwc';
+import { LightningElement, api, wire } from 'lwc';
 import { gql, graphql } from 'lightning/graphql';
 import TEMPLATE from '@salesforce/schema/Receipt_Template__c';
 import TEMPLATE_TYPE from '@salesforce/schema/Receipt_Template__c.Type__c';
@@ -183,7 +183,7 @@ const TONE_BY_STATUS = {
 };
 
 /**
- * The Receipts panel in the settings console: the letters, and the year end run.
+ * The Receipts and Letters section of Fundraising Settings: the letters, and the year end run.
  *
  * The letter is edited as rich text, and the letterhead is not in it: the package prints the
  * organization's name, address and logo above every document. The panel also does
@@ -192,6 +192,8 @@ const TONE_BY_STATUS = {
  * looking rather than typing them in twice.
  */
 export default class ReceiptSettings extends LightningElement {
+  /** True inside another page: a section with no card or icon of its own. */
+  @api embedded = false;
   helpReady = isHelpLoaded('Giving');
 
   connectedCallback() {

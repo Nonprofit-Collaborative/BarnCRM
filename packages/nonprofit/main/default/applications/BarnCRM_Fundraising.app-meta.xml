@@ -127,6 +127,7 @@
   <tabs>Acknowledgments</tabs>
   <tabs>Job_History</tabs>
   <tabs>standard-report</tabs>
+  <tabs>Fundraising_Settings</tabs>
   <uiType>Lightning</uiType>
   <utilityBar>Fundraising_Utility_Bar</utilityBar>
   <workspaceConfig>
@@ -171,6 +172,9 @@
     </mappings>
     <mappings>
       <tab>standard-report</tab>
+    </mappings>
+    <mappings>
+      <tab>Fundraising_Settings</tab>
     </mappings>
   </workspaceConfig>
 </CustomApplication>

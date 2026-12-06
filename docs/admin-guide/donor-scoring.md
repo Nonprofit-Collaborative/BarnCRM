@@ -47,8 +47,8 @@ The segment is the first line that fits, with R, F and M the three scores:
 
 Everything is in the app. You never open Setup.
 
-1. Open **BarnCRM Settings**, then **Fundraising**.
-2. Open **Donor Levels and Scores**.
+1. Open **BarnCRM Settings**, then **Fundraising**, then **Open Fundraising Settings**.
+2. Open the **Donor Levels and Scores** tab.
 3. Change any of the three cutoff settings. Each is four numbers separated by commas:
    - **Donor score recency days**, default `90,180,365,730`. Numbers rise.
    - **Donor score frequency gifts**, default `6,4,2,1`. Numbers fall.

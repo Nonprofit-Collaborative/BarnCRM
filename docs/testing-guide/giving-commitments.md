@@ -119,8 +119,8 @@ Before you start: an org from [Before you test](before-you-test.md), with Core a
 |---|---|---|
 | 1 | Open **BarnCRM Settings**, **General**, panel **Nightly Jobs**. | With the run not scheduled: "The nightly jobs are not scheduled, so none of them runs. Schedule them to run as you." and **Schedule Nightly Jobs**. Fundraising's five jobs are rows of the panel: **Payment Schedule Top Up**, **Overdue Pass**, **Donor Levels**, **Pledge Reminders** and **Ask Reminders**, each with **Turn On** or **Turn Off**; every one but **Donor Levels** also has **Run Now**. There is no **Fundraising Nightly Jobs** tab or Fundraising **Nightly Jobs** page. |
 | 2 | Click **Schedule Nightly Jobs**. | "The nightly jobs are scheduled to run as you." The top up, overdue pass, donor levels and ask reminders show **On**; **Pledge Reminders** shows **Off** (as shipped). |
-| 2a | Click **Turn On** on **Pledge Reminders**, then open the **Pledge Reminders** page. | "Saved for the whole organization." **Run every night** is on, and the page still says reminders are off: the step sends nothing while **Send pledge reminders** is off. |
-| 2b | On **Pledge Reminders**, turn **Run every night** off, then go back to the panel. | **Pledge Reminders** shows **Off** and the other four still show **On**: one switch leaves the others as they were. |
+| 2a | Click **Turn On** on **Pledge Reminders**, then open the **Thank-Yous and Reminders** page. | "Saved for the whole organization." In its **Pledge Reminders** section **Run every night** is on, and the section still says reminders are off: the step sends nothing while **Send pledge reminders** is off. |
+| 2b | In the **Pledge Reminders** section, turn **Run every night** off, then go back to the panel. | **Pledge Reminders** shows **Off** and the other four still show **On**: one switch leaves the others as they were. |
 | 2c | Click **Turn Off** on **Overdue Pass**, then **Turn On** (undo). | It shows **Off**, then **On**; no other row changes. |
 | 3 | Click **Run Now** on **Payment Schedule Top Up**, then on **Overdue Pass**. | "The job has started. Refresh this page in a minute to see what it did." each time. No pledge reminder is sent or logged. |
 | 4 | Refresh after a minute. | The top up and the overdue pass each show a last start time, **Done**, and a summary line (for example a count of payments marked overdue, or that none were). |
@@ -179,17 +179,17 @@ Before you start: an org from [Before you test](before-you-test.md), with Core a
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **BarnCRM Settings**, **Fundraising**, **Commitments and Installments**. | **Send pledge reminders** is off, and **Pledge Reminders** is listed below it. |
-| 2 | Open **Pledge Reminders**. | A warning notice says reminders are off. **Send Reminders Now** is disabled. The **No Steps Yet** empty state shows, and the log shows **No Reminders Yet**. The counts show as tiles. |
+| 1 | Open **BarnCRM Settings**, **Fundraising**, **Commitments and Installments**. | **Send pledge reminders** is off, and **Thank-Yous and Reminders** is listed below it. |
+| 2 | Open **Thank-Yous and Reminders** and scroll to the **Pledge Reminders** section. | A warning notice says reminders are off. **Send Reminders Now** is disabled. The **No Steps Yet** empty state shows, and the log shows **No Reminders Yet**. The counts show as tiles. |
 | 3 | Choose **New Step**. Name `Week late`, **Days From Due Date** `7`, **Channel** `Email`, choose **BarnCRM: pledge installment overdue**. Save. | The step is listed with timing `7 days after the due date` and its template name. |
 | 4 | Choose **New Step** again. Name `Final letter`, **Days From Due Date** `30`, **Channel** `Letter`. Save. | Listed with timing `30 days after the due date`; the template column is empty. |
 | 5 | Choose **New Step** a third time, **Channel** `Email`, and save without choosing a template. | The form asks for an email template and does not save. Cancel. |
-| 6 | In **BarnCRM Settings**, turn on **Send pledge reminders**. Return to **Pledge Reminders**. | The off notice is gone. **Emails** reads 1 and **Letters** reads 1. |
+| 6 | In **BarnCRM Settings**, turn on **Send pledge reminders**. Return to the **Pledge Reminders** section. | The off notice is gone. **Emails** reads 1 and **Letters** reads 1. |
 | 7 | Press **Send Reminders Now**. Wait a minute, then refresh. | Under **Recent Reminders**: `Week late` by Email for the first donor, status badge **Sent** (green); `Week late` by Letter for the opted-out donor, status badge **Queued**. |
 | 8 | Press **Send Reminders Now** again. | No new rows: the same step never reminds the same payment twice. |
 | 9 | Press **Produce Letter File**. | A **Download Letters** link appears. The CSV has one row with the opted-out donor, amount, 7 days overdue and the step name. The row is still **Queued**. |
 | 10 | Press **Mark Letters Sent**. | The row's status is **Sent**. |
-| 11 | Open the **Pledge Reminders Log** tab, list view **All Pledge Reminders**. | Both rows are listed with their pledge, payment, step, channel and status. |
+| 11 | From the App Launcher open the **Messages** tab, list view **All Pledge Reminders**. | Both rows are listed with their pledge, payment, step, channel and status, each with **Kind** **Pledge Reminder**. No thank-you is in this view. |
 | 11a | Repeat steps 7 to 10 for a donor whose email address is blank, and for one whose Email Bounced flag is set (one pledge each, Start Date seven days ago). | Each is reminded by a Queued letter, not an email. |
 | 11b | Add a step with **Days From Due Date** `-3`, **Channel** `Email`, and run reminders for a payment due today. | No reminder is made by that step: a heads-up step stops once the due date arrives. |
 | 12 | In **BarnCRM Settings**, turn **Send pledge reminders** off. Return to the page and press **Send Reminders Now**. | The button is disabled; if the page was open before the change, the error says reminders are turned off. |

@@ -12,6 +12,8 @@ import LOADING from '@salesforce/label/c.Core_AccessExplorer_Loading';
 const QUICK_GIFT_ENTRY = 'Quick_Gift_Entry';
 /** Core's Import tab, opened by name: the first-run panel's second action. */
 const IMPORT_TAB = 'Import';
+/** The page the Fundraising Setup tiles open, each at its own section. */
+const FUNDRAISING_SETTINGS = 'Fundraising_Settings';
 
 /** One line for each More tile, by tile name. */
 function moreDescription(name) {
@@ -141,7 +143,7 @@ export default class FundraisingHome extends NavigationMixin(LightningElement) {
       name: tile.name,
       label: tile.label,
       description: this.setupDescription(tile.name),
-      iconName: iconFor(tile.name)
+      iconName: iconFor(FUNDRAISING_SETTINGS)
     }));
     if (setup.length) {
       groups.push({ name: 'setup', label: SETUP_GROUP, tiles: setup });
@@ -164,13 +166,11 @@ export default class FundraisingHome extends NavigationMixin(LightningElement) {
 
   setupDescription(name) {
     switch (name) {
-      case 'Donor_Levels':
+      case 'donorLevels':
         return helpText('Giving', 'Giving_FundraisingHome_DonorLevelsHelp');
-      case 'Stewardship_Plans':
+      case 'stewardship':
         return helpText('Giving', 'Giving_FundraisingHome_StewardshipPlansHelp');
-      case 'Pledge_Reminders':
-        return helpText('Giving', 'Giving_FundraisingHome_PledgeRemindersHelp');
-      case 'Receipts':
+      case 'receipts':
         return helpText('Giving', 'Giving_FundraisingHome_ReceiptsHelp');
       default:
         return undefined;
@@ -189,6 +189,13 @@ export default class FundraisingHome extends NavigationMixin(LightningElement) {
   async handleSetupSelect(event) {
     const name = event.detail && event.detail.name;
     if (!name) {
+      return;
+    }
+    const setup = ((this.home && this.home.setupTiles) || []).find((tile) => tile.name === name);
+    if (setup) {
+      // A setup tile opens its section of Fundraising Settings, named in the page state.
+      const state = this.home.panelKey ? { [this.home.panelKey]: name } : undefined;
+      this[NavigationMixin.Navigate](await tabPageReference(FUNDRAISING_SETTINGS, state));
       return;
     }
     const more = ((this.home && this.home.moreTiles) || []).find((tile) => tile.name === name);

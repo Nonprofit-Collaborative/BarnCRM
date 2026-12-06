@@ -55,10 +55,6 @@
     <enabled>true</enabled>
   </classAccesses>
   <classAccesses>
-    <apexClass>EngagementScoreController</apexClass>
-    <enabled>true</enabled>
-  </classAccesses>
-  <classAccesses>
     <apexClass>ErrorDigestController</apexClass>
     <enabled>true</enabled>
   </classAccesses>
@@ -556,16 +552,6 @@
   <fieldPermissions>
     <editable>true</editable>
     <field>Contact.Email</field>
-    <readable>true</readable>
-  </fieldPermissions>
-  <fieldPermissions>
-    <editable>false</editable>
-    <field>Contact.Engagement_Score__c</field>
-    <readable>true</readable>
-  </fieldPermissions>
-  <fieldPermissions>
-    <editable>false</editable>
-    <field>Contact.Engagement_Scored_On__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>

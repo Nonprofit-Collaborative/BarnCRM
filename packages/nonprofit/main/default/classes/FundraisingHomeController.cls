@@ -2,9 +2,9 @@
  * Fundraising Home (people-giving-22): the first tab of the BarnCRM Fundraising app.
  *
  * One round trip returns the five "today" figures, whether the person may enter a gift, and the
- * Fundraising Setup tiles they may open. Every name on the page comes from the org's own
- * metadata (object and picklist labels, a list view's name, a tab's label), so a renamed object
- * or page shows its new name here and the page adds no custom labels for them.
+ * Fundraising Setup tiles (the Fundraising Settings sections) they may open. The figures and
+ * More tiles are named from the org's own metadata (object and picklist labels, a list view's
+ * name, a tab's label); the setup tiles carry their section titles from the help resource.
  *
  * Each figure is counted in user mode and capped, so a large org pays for at most COUNT_CAP rows
  * per figure. A figure whose object the person cannot read is left out, never shown as zero.
@@ -45,7 +45,7 @@ public with sharing class FundraisingHomeController {
 		public String tabName;
 	}
 
-	/** One Fundraising Setup tile: a setup page that left the app's menu. */
+	/** One Fundraising Setup tile (a section of Fundraising Settings), or a More tile. */
 	public class SetupTile {
 		@AuraEnabled
 		public String name;
@@ -73,6 +73,9 @@ public with sharing class FundraisingHomeController {
 		/** True when the person may start a file import, the first-run page's second action. */
 		@AuraEnabled
 		public Boolean canImport = false;
+		/** The page state key that opens a Fundraising Settings section (`c__panel`, or the namespace's). */
+		@AuraEnabled
+		public String panelKey = NamespaceUtil.stateKey('panel');
 	}
 
 	/** The page tabs among the More tiles, shown with the gifts they are about. */
@@ -185,7 +188,7 @@ public with sharing class FundraisingHomeController {
 					Acknowledgment_Status__c = :toAcknowledge
 					AND Status__c = 'Received'
 					AND Amount__c > 0
-					AND Id NOT IN (SELECT Gift__c FROM Acknowledgment__c WHERE Gift_Key__c != NULL)
+					AND Id NOT IN (SELECT Gift__c FROM Message_Log__c WHERE Gift__c != NULL AND Message_Key__c != NULL)
 				WITH USER_MODE
 				LIMIT :cap
 			];
@@ -279,38 +282,41 @@ public with sharing class FundraisingHomeController {
 		return value;
 	}
 
+	/** The Fundraising Settings sections that are home tiles, in tile order. */
+	private static final List<String> SETUP_SECTIONS = new List<String>{
+		FundraisingSettingsController.DONOR_LEVELS,
+		FundraisingSettingsController.STEWARDSHIP,
+		FundraisingSettingsController.RECEIPTS
+	};
+
 	/**
-	 * The setup pages not in the app's menu, each named by its own tab label. The Donor Levels
-	 * and Scores and Stewardship Plan Setup pages change org-wide setup, so they need Manage BarnCRM
-	 * Settings; Pledge Reminders and Receipt Letters show to anyone who can read what they list,
-	 * as their tabs do in the Giving permission sets.
+	 * Deep links into the Fundraising Settings page, one per section the person may open there
+	 * (FundraisingSettingsController decides who): Donor Levels and Scores, Stewardship Plans, and
+	 * Receipts and Letters. Each tile's name is its section, which the page opens as its `panel`.
+	 * Pledge reminders are on the Thank-Yous and Reminders page, which the app's menu opens.
 	 */
 	private static List<SetupTile> setupTiles() {
-		Boolean canManage = BarnCRMPermissions.canManageSettings();
-		List<String> names = new List<String>();
-		if (canManage && Schema.SObjectType.Donor_Level__c.isAccessible()) {
-			names.add('Donor_Levels');
-		}
-		if (canManage && Schema.SObjectType.Stewardship_Plan_Template__c.isAccessible()) {
-			names.add('Stewardship_Plans');
-		}
-		if (Schema.SObjectType.Pledge_Reminder__c.isAccessible()) {
-			names.add('Pledge_Reminders');
-		}
-		if (Schema.SObjectType.Receipt__c.isAccessible()) {
-			names.add('Receipts');
-		}
-		Map<String, String> labels = tabLabels(names);
+		Set<String> allowed = new Set<String>(FundraisingSettingsController.available());
 		List<SetupTile> tiles = new List<SetupTile>();
-		for (String name : names) {
-			if (labels.containsKey(name)) {
+		for (String name : SETUP_SECTIONS) {
+			if (allowed.contains(name)) {
 				SetupTile setup = new SetupTile();
 				setup.name = name;
-				setup.label = labels.get(name);
+				setup.label = sectionTitle(name);
 				tiles.add(setup);
 			}
 		}
 		return tiles;
+	}
+
+	private static String sectionTitle(String section) {
+		if (section == FundraisingSettingsController.DONOR_LEVELS) {
+			return BarnHelp.text('Giving', 'Giving_FundraisingSettings_DonorLevels');
+		}
+		if (section == FundraisingSettingsController.STEWARDSHIP) {
+			return BarnHelp.text('Giving', 'Giving_FundraisingSettings_Stewardship');
+		}
+		return BarnHelp.text('Giving', 'Giving_FundraisingSettings_Receipts');
 	}
 
 	/**

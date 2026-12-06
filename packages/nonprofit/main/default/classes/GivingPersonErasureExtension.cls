@@ -250,26 +250,27 @@ public with sharing class GivingPersonErasureExtension implements PersonErasureE
 	}
 
 	/**
-	 * The ledger's copy of the address an acknowledgment went to. The ledger is bookkeeping no
-	 * user edits, so the two text fields are emptied in system mode, on
-	 * rows sent to this person only: by recipient where people are contacts, and by the gift's
-	 * donor where they are accounts (the ledger names the person contact, which Giving does not
-	 * read).
+	 * The message log's copy of the address a thank-you or pledge reminder went to. The log is
+	 * bookkeeping no user edits, so the two text fields are emptied in system mode, on
+	 * rows sent to this person only: by recipient where people are contacts, and by the gift's or
+	 * commitment's donor where they are accounts (the log names the person contact, which Giving
+	 * does not read).
 	 */
 	private static List<PersonErasure.Change> eraseAcknowledgments(Set<Id> contacts, Set<Id> accounts) {
-		List<Acknowledgment__c> updates = new List<Acknowledgment__c>();
-		for (Acknowledgment__c row : [
+		List<Message_Log__c> updates = new List<Message_Log__c>();
+		for (Message_Log__c row : [
 			SELECT Id
-			FROM Acknowledgment__c
+			FROM Message_Log__c
 			WHERE
 				(Recipient_Contact__c IN :contacts
-				OR Gift__r.Donor_Account__c IN :accounts)
+				OR Gift__r.Donor_Account__c IN :accounts
+				OR Commitment__r.Donor_Account__c IN :accounts)
 				AND (Recipient_Email__c != NULL
 				OR Failure_Reason__c != NULL)
 			WITH SYSTEM_MODE
 			LIMIT 10000
 		]) {
-			updates.add(new Acknowledgment__c(Id = row.Id, Recipient_Email__c = null, Failure_Reason__c = null));
+			updates.add(new Message_Log__c(Id = row.Id, Recipient_Email__c = null, Failure_Reason__c = null));
 		}
 		if (updates.isEmpty()) {
 			return new List<PersonErasure.Change>();
@@ -278,11 +279,11 @@ public with sharing class GivingPersonErasureExtension implements PersonErasureE
 		return new List<PersonErasure.Change>{
 			new PersonErasure.Change(
 				PersonErasure.CLEARED,
-				labelOf(Acknowledgment__c.SObjectType),
-				new List<Id>(new Map<Id, Acknowledgment__c>(updates).keySet()),
+				labelOf(Message_Log__c.SObjectType),
+				new List<Id>(new Map<Id, Message_Log__c>(updates).keySet()),
 				new List<String>{
-					Acknowledgment__c.Recipient_Email__c.getDescribe().getLabel(),
-					Acknowledgment__c.Failure_Reason__c.getDescribe().getLabel()
+					Message_Log__c.Recipient_Email__c.getDescribe().getLabel(),
+					Message_Log__c.Failure_Reason__c.getDescribe().getLabel()
 				}
 			)
 		};

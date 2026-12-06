@@ -11,19 +11,22 @@ Emailed thank yous are sent for you, in a batch you press or overnight if you wa
 thank yous come out as a spreadsheet you merge with your own letter in Word or Google Docs
 and print. A donor who has opted out of email is thanked by letter instead (see "A donor
 who opted out of email" below). Every thank you that goes out is recorded on its own record: which letter, to
-which address, on what date, and whether it failed, so nobody has to guess in January.
+which address, on what date, and whether it failed, so nobody has to guess in January. That
+record is a **Message** of Kind **Thank-You**, in the one message log BarnCRM keeps for every
+kind of message, [pledge reminders](pledge-reminders.md) included.
 
 A thank-you is not a receipt. A receipt is the tax document with a number on it, which
 is [receipts.md](receipts.md). A donor usually gets both, and they are separate on purpose:
 the thank you is yours to write and rewrite, and the receipt is not.
 
-## The Thank-Yous Page
+## The Thank-Yous and Reminders Page
 
 The page opens on the
 work: **Waiting to Go** (emails ready, letters ready, opted out, no one to send to, no rule
 matches, last and next run, and the send buttons), then **Recent Runs**. The rules sit below in
 a collapsed **Rules (Admin)** section, which opens on its own for someone with Manage BarnCRM
-Settings and stays closed for everyone else.
+Settings and stays closed for everyone else. The **Pledge Reminders** section follows, with its
+own steps, queue and log ([Pledge reminders](pledge-reminders.md)).
 
 To change the order rules are tried in, drag a rule by its handle, or use **Move Up** and
 **Move Down** beside it. With a keyboard, focus the row, press Space to pick it up, the arrow
@@ -35,7 +38,7 @@ someone with Manage BarnCRM Settings can reorder rules.
 
 Everything is in the app, with one exception noted at step 3.
 
-1. Open **BarnCRM Settings**, then **Fundraising**, then **Thank-Yous**.
+1. Open **BarnCRM Settings**, then **Fundraising**, then **Thank-Yous and Reminders**.
 2. Turn on **Send thank-yous**. Nothing is queued until you do, because a thank you sent
    with the wrong wording cannot be recalled.
 3. Decide what your emailed thank you says. The wording lives in a standard Salesforce email
@@ -43,7 +46,7 @@ Everything is in the app, with one exception noted at step 3.
    BarnCRM ships one to start from, called **BarnCRM: thank you for your gift**. Writing or
    changing a template is the one place you may find yourself in Setup, under Email
    Templates, and it is where Salesforce keeps template editing for everybody.
-4. Create your rules with **New Rule** in **Rules (Admin)** on the Thank-Yous page. The rule form opens on the
+4. Create your rules with **New Rule** in **Rules (Admin)** on the Thank-Yous and Reminders page. The rule form opens on the
    page itself; to change a rule later, click **Edit** beside it. Each rule has:
    - an **order**, lowest first. The first rule that matches a gift wins, so put your most
      specific rule at the top;
@@ -71,7 +74,7 @@ Everything is in the app, with one exception noted at step 3.
 
 Start with the sample data loaded (see [sample-data.md](sample-data.md)).
 
-1. Open **BarnCRM Settings**, then **Fundraising**, then **Thank-Yous**. Turn on
+1. Open **BarnCRM Settings**, then **Fundraising**, then **Thank-Yous and Reminders**. Turn on
    **Send thank-yous**.
 2. Choose **New Rule**. Name it `Everything else`, order `100`, channel `Email`, and choose
    **BarnCRM: thank you for your gift** as the email template. Save.
@@ -80,7 +83,7 @@ Start with the sample data loaded (see [sample-data.md](sample-data.md)).
    everything else gets an email.
 4. Enter a gift for $50 from one of the sample households, using **Quick Gift Entry**. Enter
    a second gift for $2,500 from another one.
-5. Go back to the Thank-Yous page. The queue now reads **1 email** and **1 letter**,
+5. Go back to the Thank-Yous and Reminders page. The queue now reads **1 email** and **1 letter**,
    plus whatever the sample gifts added.
 6. Press **Send Emails Now**. The page shows the run finishing and the count sent. Open the
    $50 gift: its thank-you status is now **Acknowledged**, with today's date, and its
@@ -101,14 +104,14 @@ Everyone with a Fundraising permission set sees every run, whoever started it. R
 until someone deletes them.
 
 The letter merge file holds donors' names and addresses, so it belongs to the person who
-downloaded it: only they see the **Download** link for it on the Thank-Yous page, and the file
+downloaded it: only they see the **Download** link for it on the Thank-Yous and Reminders page, and the file
 is not attached to the run record. Anyone who can send thank-yous can press **Mark as
 Sent** on a letter run.
 
 ## List Views
 
-**Thank-Yous** has **All Thank-Yous**, **Queued Thank-Yous** and **Failed
-Thank-Yous**. **Thank-You Rules** has **All Thank-You Rules**, **Active
+**Messages** has **All Thank-Yous**, **My Thank-Yous**, **Queued Thank-Yous** and **Failed
+Thank-Yous**, beside **All Pledge Reminders**, **My Pledge Reminders** and **All Messages**. **Thank-You Rules** has **All Thank-You Rules**, **Active
 Thank-You Rules** and **Inactive Thank-You Rules**. **Job Runs** (from the App Launcher) has
 **Thank-You Runs**.
 
@@ -122,10 +125,10 @@ takes effect for gifts still in the queue: nothing is stored on a gift until it 
 **A template that is no longer there.** If the template a rule uses is deleted or switched
 off, the page shows **Template not found** beside the rule, and any thank-you that
 tries to use it is marked Failed rather than sending an empty message. Its **Failure Reason**
-names both the missing template and the rule, and says to edit the rule on the Thank-Yous
-page. Click **Edit** beside the rule and choose another template. The same happens to a rule
+names both the missing template and the rule, and says to edit the rule on the Thank-Yous and
+Reminders page. Click **Edit** beside the rule and choose another template. The same happens to a rule
 created on the standard record page with a template name typed by hand, which is why rules
-are best created on the Thank-Yous page.
+are best created on the Thank-Yous and Reminders page.
 
 **An organization gift with nobody to email.** A gift credited to an organization that has no
 primary contact has no email address to send to. The run counts it under **could not be
@@ -137,7 +140,7 @@ rule that sends organization gifts by letter.
 **Email Opt Out** is ticked. For a person's gift that is the donor; for an organization or
 household gift it is the account's primary contact, the person the email would have gone to.
 The gift is left in the queue with no thank-you record and no error, and the
-Thank-Yous page counts it on its own line, **Opted Out of Email, Sent by Letter**. Those
+Thank-Yous and Reminders page counts it on its own line, **Opted Out of Email, Sent by Letter**. Those
 gifts are also counted in **Letters Ready to Merge**, and the next **Download Letters to
 Merge** puts them in the file, so the donor is still thanked. If you do not send letters,
 they wait in the queue until you do, or until someone sets the gift's thank-you status

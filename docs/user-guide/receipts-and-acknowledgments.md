@@ -51,7 +51,7 @@ Enter all the year's gifts first. A donor who already has a statement for the ye
 
 The thank-you page shows what is waiting, sorted into queues by your organization's rules.
 
-1. Open the **Thank-Yous** tab. The rules are in **Rules (Admin)** at the bottom, closed unless you manage BarnCRM settings.
+1. Open the **Thank-Yous and Reminders** tab. The rules are in **Rules (Admin)** below the runs, closed unless you manage BarnCRM settings, and the **Pledge Reminders** section follows them.
 2. Read **Waiting to Go**: **Emails Ready to Send**, **Letters Ready to Merge**, **Opted Out of Email, Sent by Letter**, **Waiting, Matched by No Rule** and **Could Not Be Sent, Nobody to Email**. A donor who has ticked **Email Opt Out** (for an organization, its primary contact) is never emailed a thank-you; their gift goes in the letter file instead.
 3. Click **Send Emails Now** to send the email queue.
 4. Click **Download Letters to Merge** to get the letter queue as a spreadsheet. Under **Recent Runs**, click **Download File**, merge it with your letter, and print.
@@ -118,7 +118,7 @@ Marking gifts posted, and unposting, need the **Post Gifts** permission, which o
 - "Thank-yous are switched off, so nothing is joining the queue." Your admin turns on **Send thank-yous**.
 - Gifts sit under **Waiting, Matched by No Rule**. No rule covers them; tell your admin.
 - Gifts under **Opted Out of Email, Sent by Letter** are not emailed. Click **Download Letters to Merge** to thank those donors by post.
-- **Template not found** beside a rule. Its email template is gone; your admin picks another. The **Failed Thank-Yous** list view on Thank-Yous shows what did not send.
+- **Template not found** beside a rule. Its email template is gone; your admin picks another. The **Failed Thank-Yous** list view on the **Messages** tab shows what did not send.
 - "You need the Post Gifts permission to mark gifts posted to accounting or to unpost them."
 
 ## Related
