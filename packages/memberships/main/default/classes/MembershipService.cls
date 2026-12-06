@@ -88,10 +88,19 @@ public with sharing class MembershipService {
 		}
 	}
 
-	/** The last day of a term starting on `starts`, or null when the level does not expire. */
+	/**
+	 * The last day of a term starting on `starts`, or null when the level does not expire: the day
+	 * before its anniversary. When the anniversary day does not exist in that month (a term from
+	 * 31 January or 29 February), the term ends on that month's last day instead, so the next
+	 * term starts on the 1st rather than a day early.
+	 */
 	public static Date endOf(Date starts, Membership_Level__c level) {
 		Integer months = level == null || level.Term_Months__c == null ? 12 : level.Term_Months__c.intValue();
-		return starts == null || months <= 0 ? null : starts.addMonths(months).addDays(-1);
+		if (starts == null || months <= 0) {
+			return null;
+		}
+		Date anniversary = starts.addMonths(months);
+		return anniversary.day() < starts.day() ? anniversary : anniversary.addDays(-1);
 	}
 
 	/**

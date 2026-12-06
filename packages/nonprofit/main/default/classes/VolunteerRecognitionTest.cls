@@ -20,7 +20,7 @@ private class VolunteerRecognitionTest {
 			people[1].Last_Hour_Milestone__c = 25;
 			// Four years back keeps today's month and day on every date, 29 February included:
 			// two years back from a leap day is 28 February, which is no anniversary today.
-			people[2].Volunteer_Since__c = Date.today().addYears(-4);
+			people[2].Volunteer_Since__c = OrgDate.today().addYears(-4);
 			Database.insert(people, AccessLevel.SYSTEM_MODE);
 		}
 	}
@@ -63,7 +63,7 @@ private class VolunteerRecognitionTest {
 				WITH SYSTEM_MODE
 			];
 			Assert.isTrue(milestone.Subject.contains('50'), 'Names the milestone: ' + milestone.Subject);
-			Assert.areEqual(Date.today(), milestone.ActivityDate, 'Due today.');
+			Assert.areEqual(OrgDate.today(), milestone.ActivityDate, 'Due today.');
 			Assert.areEqual(
 				1,
 				[
@@ -98,5 +98,27 @@ private class VolunteerRecognitionTest {
 			Assert.areEqual(Label.Volunteers_NightlyJobs_RecognitionName, step.label, 'Its label.');
 			Assert.areEqual(2, [SELECT COUNT() FROM Task WITH SYSTEM_MODE], 'The batch made the tasks.');
 		}
+	}
+
+	@IsTest
+	static void aLeapDayStartIsThankedOnTheLastDayOfFebruaryInCommonYears() {
+		// runs-as: deploying user (pure logic: date comparison, no DML or SOQL)
+		Date leapDay = Date.newInstance(2024, 2, 29);
+		Assert.isTrue(
+			VolunteerRecognitionJob.isAnniversary(leapDay, Date.newInstance(2027, 2, 28)),
+			'2027 has no 29 February, so 28 February is the anniversary.'
+		);
+		Assert.isFalse(
+			VolunteerRecognitionJob.isAnniversary(leapDay, Date.newInstance(2028, 2, 28)),
+			'2028 has a 29 February, so 28 February is not.'
+		);
+		Assert.isTrue(
+			VolunteerRecognitionJob.isAnniversary(leapDay, Date.newInstance(2028, 2, 29)),
+			'In a leap year the anniversary is 29 February.'
+		);
+		Assert.isFalse(
+			VolunteerRecognitionJob.isAnniversary(Date.newInstance(2024, 2, 27), Date.newInstance(2027, 2, 28)),
+			'Another February start is thanked on its own day only.'
+		);
 	}
 }

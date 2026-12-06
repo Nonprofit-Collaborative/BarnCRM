@@ -79,6 +79,29 @@ private class MembershipCalendarEdgesTest {
 	}
 
 	@IsTest
+	static void aTermFromAMonthEndEndsOnTheLastDayOfAShorterMonth() {
+		// runs-as: deploying user (pure logic: date arithmetic on an unsaved level, no DML or SOQL)
+		// 29 Feb 2028 + 12 months lands on 28 Feb 2029 (no 29th), so the term ends that day.
+		Assert.areEqual(
+			Date.newInstance(2029, 2, 28),
+			MembershipService.endOf(Date.newInstance(2028, 2, 29), months(12)),
+			'A year from 29 February 2028 ends on 28 February 2029.'
+		);
+		// 31 Jan 2027 + 1 month lands on 28 Feb 2027 (no 31st), so the term ends that day.
+		Assert.areEqual(
+			Date.newInstance(2027, 2, 28),
+			MembershipService.endOf(Date.newInstance(2027, 1, 31), months(1)),
+			'A month from 31 January 2027 ends on 28 February 2027.'
+		);
+		// 31 Jan 2027 + 12 months lands on 31 Jan 2028, which exists: the day before, as usual.
+		Assert.areEqual(
+			Date.newInstance(2028, 1, 30),
+			MembershipService.endOf(Date.newInstance(2027, 1, 31), months(12)),
+			'A year from 31 January 2027 ends on 30 January 2028.'
+		);
+	}
+
+	@IsTest
 	static void aRenewalOnNewYearsEveStartsOnNewYearsDay() {
 		System.runAs(TestUsers.adminWith(ADMIN)) {
 			MembershipService.todayOverride = Date.newInstance(2026, 12, 31);

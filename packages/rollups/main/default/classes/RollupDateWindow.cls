@@ -55,7 +55,7 @@ public with sharing class RollupDateWindow {
 	public static Window windowFor(Integer offset) {
 		Integer resolvedOffset = offset == null ? 0 : offset;
 		Integer startMonth = fiscalYearStartMonth();
-		Date today = todayOverride == null ? Date.today() : todayOverride;
+		Date today = todayOverride == null ? OrgDate.today() : todayOverride;
 		Integer currentFiscalStartYear = today.month() >= startMonth ? today.year() : today.year() - 1;
 		Date windowStart = Date.newInstance(currentFiscalStartYear + resolvedOffset, startMonth, 1);
 		return new Window(windowStart, windowStart.addYears(1));

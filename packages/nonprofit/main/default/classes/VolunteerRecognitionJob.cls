@@ -24,9 +24,12 @@ public with sharing class VolunteerRecognitionJob implements Database.Batchable<
 		List<Integer> milestones = VolunteerSettings.hourMilestones();
 		Integer lowest = milestones[0];
 		Integer highest = milestones[milestones.size() - 1];
-		Date today = Date.today();
+		Date today = OrgDate.today();
 		Integer month = today.month();
-		Integer day = today.day();
+		Set<Integer> days = new Set<Integer>{ today.day() };
+		if (isLeapDayStandIn(today)) {
+			days.add(29);
+		}
 		return Database.getQueryLocator(
 			[
 				SELECT Id
@@ -36,7 +39,7 @@ public with sharing class VolunteerRecognitionJob implements Database.Batchable<
 					AND (Last_Hour_Milestone__c = NULL
 					OR Last_Hour_Milestone__c < :highest))
 					OR (CALENDAR_MONTH(Volunteer_Since__c) = :month
-					AND DAY_IN_MONTH(Volunteer_Since__c) = :day
+					AND DAY_IN_MONTH(Volunteer_Since__c) IN :days
 					AND Volunteer_Since__c < :today)
 				WITH SYSTEM_MODE
 			]
@@ -58,7 +61,7 @@ public with sharing class VolunteerRecognitionJob implements Database.Batchable<
 	/** Makes the thank-you Tasks for these Contacts and returns how many. */
 	public static Integer thank(Set<Id> contactIds) {
 		List<Integer> milestones = VolunteerSettings.hourMilestones();
-		Date today = Date.today();
+		Date today = OrgDate.today();
 		List<Task> tasks = new List<Task>();
 		List<Task> milestoneTasks = new List<Task>();
 		List<Contact> stamped = new List<Contact>();
@@ -84,7 +87,7 @@ public with sharing class VolunteerRecognitionJob implements Database.Batchable<
 				stamped.add(new Contact(Id = person.Id, Last_Hour_Milestone__c = reached));
 			}
 			Date since = person.Volunteer_Since__c;
-			if (since != null && since < today && since.month() == today.month() && since.day() == today.day()) {
+			if (since != null && since < today && isAnniversary(since, today)) {
 				List<Object> args = new List<Object>{ person.Name, (today.year() - since.year()).format() };
 				anniversaries.add(
 					task(
@@ -132,9 +135,23 @@ public with sharing class VolunteerRecognitionJob implements Database.Batchable<
 		return reached;
 	}
 
+	/** Whether `today` is the anniversary of `since`; a 29 February start is thanked on 28 February in common years. */
+	@TestVisible
+	private static Boolean isAnniversary(Date since, Date today) {
+		if (since.month() != today.month()) {
+			return false;
+		}
+		return since.day() == today.day() || (since.day() == 29 && isLeapDayStandIn(today));
+	}
+
+	/** True on 28 February of a common year, the day that stands in for 29 February. */
+	private static Boolean isLeapDayStandIn(Date today) {
+		return today.month() == 2 && today.day() == 28 && !Date.isLeapYear(today.year());
+	}
+
 	private static Set<String> subjectsToday(Set<Id> contactIds) {
 		Set<String> found = new Set<String>();
-		Date today = Date.today();
+		Date today = OrgDate.today();
 		for (Task existing : [
 			SELECT WhoId, Subject
 			FROM Task
@@ -151,7 +168,7 @@ public with sharing class VolunteerRecognitionJob implements Database.Batchable<
 			WhoId = person.Id,
 			Subject = subject.abbreviate(255),
 			Description = BarnHelp.text('Volunteers', 'Volunteers_Recognition_Description'),
-			ActivityDate = Date.today(),
+			ActivityDate = OrgDate.today(),
 			Status = 'Not Started',
 			Priority = 'Normal',
 			OwnerId = person.Owner.IsActive == true ? person.OwnerId : UserInfo.getUserId()
