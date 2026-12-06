@@ -59,10 +59,9 @@ own: each payment is shared, read only, with the public group **Payments Viewers
 the payments they own and those shared with them. Payments Admin sees every payment.
 
 BarnCRM creates the group when Payments is installed, with **All Internal Users** in it, so to
-start with everyone a Payments set lets read payments sees them all. A public group cannot be
-part of a package, so the nightly Role Access Check creates it again if it is deleted, and shares every
-payment with it again. BarnCRM changes only the **All Internal Users** member, and only when you
-change the preset below.
+start with everyone a Payments set lets read payments sees them all. Each night BarnCRM creates
+the group again if it was deleted, and shares every payment with it again. BarnCRM changes only
+the **All Internal Users** member, and only when you change the preset below.
 
 **Who Sees Payments** is a section of **Payments Setup** (for anyone who can manage BarnCRM
 settings), saved at once for the whole organization:
@@ -70,8 +69,8 @@ settings), saved at once for the whole organization:
 - **Everyone with Payments access** (the default): the group holds All Internal Users.
 - **Only people I choose**: All Internal Users are taken out within a minute, and a list appears.
   Type two letters of a name in **Find a person or public group**, click **Add**, and click the
-  close icon beside a name to remove it. The nightly Role Access Check never puts All Internal Users
-  back; choosing **Everyone with Payments access** again does. The change is recorded in the
+  close icon beside a name to remove it. BarnCRM never puts All Internal Users back on its own;
+  choosing **Everyone with Payments access** again does. The change is recorded in the
   settings change history.
 
 Until you add people, only Payments Admin and each payment's owner see payments. Keep in the list anyone who
@@ -195,8 +194,8 @@ It shows the address to give each processor and, for each processor, a card with
 - For PayPal, the **PayPal Webhook ID** box and **Save Webhook ID**.
 - **Generate Token** (under the addresses, until a token exists): makes the random token the
   addresses end with and shows the full addresses this once, with a reminder to copy them. BarnCRM
-  keeps only a fingerprint (SHA-256 hash) of the token, so on later visits each address ends in
-  `?token=` with nothing after it.
+  does not keep the token itself, so on later visits each address ends in `?token=` with nothing
+  after it.
 - **Regenerate Token** (once a token exists, after a confirmation): replaces the token and shows
   the new addresses once. The addresses already given to Stripe and PayPal stop working until you
   paste in the new ones. Use it if an address may have been shared, or if you no longer have it.
@@ -229,15 +228,10 @@ next day.
 (Applied, Ignored, Rejected, Failed) and why. Each processor message is used once, however many
 times it is sent. A Stripe message is fetched back from Stripe before it is used: if Stripe has
 no event with that id in your account, the message is **Rejected** ("Stripe has no event with
-this ID"); if Stripe cannot be reached, it stays **Received**, the Error Log says why, and it is
-tried again at the next run. A run reads up to 20 messages and stops early after a minute of waiting on
-PayPal, leaving the rest **Received** for the next run. It takes each processor's oldest messages
-in turn, so a backlog at one never holds up the other. A message whose processor could not be
-reached stays **Received** and is tried again at the next run; after two such failures in a run
-(PayPal sign-in refused, say), that processor's other messages wait for the next run, and the
-other processor's are still read. Abandoned checkouts are cancelled 50 at a time in a job of
-their own. A run still going when the next quarter-hour comes is left to finish: no second run
-starts beside it.
+this ID"). A message whose processor could not be reached stays **Received**, the Error Log says
+why, and it is tried again at the next run. A run takes a limited number of messages, each
+processor's oldest in turn, so a backlog at one never holds up the other; the rest wait,
+**Received**, for the next run.
 
 ### Payment Events Kept
 
@@ -271,8 +265,8 @@ of a recurring gift is paid through its own PayPal link. From then on:
 
 Before you turn it on, add the subscription events to your Stripe webhook (step 2 above). To
 stop a donor's automatic payments, cancel the subscription in your Stripe dashboard: BarnCRM records **Cancelled at Processor** and never changes the gift's Status.
-Recurring gifts set up outside BarnCRM (for example through a Zapier recipe) keep working as
-before; for Stripe ones, fill **Processor Customer Id** (`cus_...`) on the recurring gift to let
+Recurring gifts set up outside BarnCRM (for example through a Zapier recipe) keep working; for
+Stripe ones, fill **Processor Customer Id** (`cus_...`) on the recurring gift to let
 the donor use Update Card.
 
 ## Org Checkup
@@ -290,8 +284,7 @@ shows. Payments adds:
 
 ## For Module Builders
 
-Other modules start a checkout and hear about status changes through one documented seam,
-with no dependency on Payments: see the
+How another module starts a checkout and hears about status changes is in the
 [Payments module README](../../packages/payments/README.md#the-payment-seam).
 
 ## Common Mistakes
