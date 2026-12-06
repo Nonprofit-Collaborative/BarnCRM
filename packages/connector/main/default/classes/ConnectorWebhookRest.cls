@@ -13,7 +13,8 @@
  * a recipe never published: 404 with an empty body, nothing stored. Too large: 413. Neither
  * JSON nor form fields: 415, or 400 when unreadable. Past the hourly cap: 429, the first each
  * hour writing one Error Log warning. A resend with the same event id: answered as the first,
- * not stored again. The token is never logged or stored.
+ * not stored again. The token is never logged or stored. While the Integration Builder is turned
+ * off in the Module Manager every post is answered 404 and nothing is read or stored.
  *
  * `global` because the platform requires it of a REST resource.
  */
@@ -50,6 +51,10 @@ global with sharing class ConnectorWebhookRest {
 	/** What to answer a post, storing it when it is accepted. */
 	@TestVisible
 	private static ConnectorWebhooks.Reply answer(RestRequest request) {
+		if (ModuleManagerService.turnedOff().contains(ConnectorConnections.MODULE.toLowerCase())) {
+			// Turned off in the Module Manager: answered as an unknown address, nothing read or stored.
+			return refused(404);
+		}
 		String hash = ConnectorWebhooks.hashOf(tokenOf(request));
 		Connector_Recipe__c recipe = hash == null ? null : ConnectorRunStore.webhookRecipe(hash);
 		Map<String, Object> starter = recipe == null ? null : starterOf(recipe);

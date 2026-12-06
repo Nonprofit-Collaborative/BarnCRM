@@ -261,7 +261,9 @@ or key.
 **What the receiver refuses, with an empty answer:** a post with no token, a wrong token or a
 recipe never published (404, nothing kept); a body over 131,072 characters (413); a body that is
 neither JSON nor form fields (415, or 400 when unreadable); a post past the hourly cap (429). A
-Paused recipe still keeps posts, up to its cap, and runs them when you select **Resume**.
+Paused recipe still keeps posts, up to its cap, and runs them when you select **Resume**. While
+BarnCRM Integration Builder is turned off in the Module Manager, every post is answered 404 and
+nothing is kept; the app's own retries decide whether it is sent again.
 
 **Keep a stolen token from doing harm.** Anyone with the token can post data, so a post is
 untrusted: it can only do what the recipe's steps do, and a value holding a Salesforce merge

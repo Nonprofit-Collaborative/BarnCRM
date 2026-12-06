@@ -314,6 +314,9 @@ How another module starts a checkout and hears about status changes is in the
   Payments Setup: the processor gets an error and nothing is recorded.
 - **The address pasted without its token**, or an old address after **Regenerate Token**: the
   receiver answers 404 and stores nothing. Copy the full address from Payments Setup again.
+- **Payments turned off in the Module Manager**: the receiver answers 503 ("try later") and
+  stores nothing. Stripe and PayPal send each
+  event again for a few days, so turn Payments back on and the events arrive.
 - **The hourly limit**: each processor's address stores at most 500 events an hour and refuses
   the rest (the processor sends them again later). The first refusal each hour writes one
   Warning to the Error Log and Org Checkup shows `Payment Receiver Hit Its Hourly Limit` for a

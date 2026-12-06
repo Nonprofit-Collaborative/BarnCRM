@@ -106,6 +106,24 @@ private class ConnectorWebhookRestTest {
 	}
 
 	@IsTest
+	static void aPostWhileTheModuleIsTurnedOffIs404AndStoresNothing() {
+		System.runAs(admin()) {
+			String token = hookedRecipe('', ConnectorRunStore.ACTIVE);
+			TestDataFactory.putSetting('Modules_Turned_Off__c', 'Connector');
+			RestRequest request = post('{"a":1}', 'application/json');
+			request.addParameter('token', token);
+
+			RestResponse off = receive(request);
+			Assert.areEqual(404, off.statusCode, 'Answered as an unknown address while turned off');
+			Assert.isTrue(runs().isEmpty(), 'Nothing stored while turned off');
+
+			TestDataFactory.putSetting('Modules_Turned_Off__c', null);
+			Assert.areEqual(202, receive(request).statusCode, 'Turned on, the post is taken again');
+			Assert.areEqual(1, runs().size(), 'And stored');
+		}
+	}
+
+	@IsTest
 	static void aMissingWrongOrUnpublishedTokenIs404WithAnEmptyBody() {
 		System.runAs(admin()) {
 			String token = hookedRecipe('', ConnectorRunStore.ACTIVE);
