@@ -20,7 +20,7 @@ It runs locally only, like the org gate. CI never runs it: it needs a signed-in 
   metadata, so it never drifts. Skipped, with the reason in the summary: an app or tab not in
   the org (module not deployed), a tab hidden for the running user (feature off), and the
   Salesforce-only Reports and Dashboards tabs.
-- `e2e/release-1-24.spec.js`: deeper checks for the newer pages: Advanced Reporting home and
+- `e2e/newer-pages.spec.js`: deeper checks for the newer pages: Advanced Reporting home and
   its dashboards, Advanced Reporting under Data in BarnCRM Settings, Payments Setup, Address
   Verification Setup, and Org Checkup showing Run Remaining Checks exactly when a run left
   checks. Nothing in the smoke tests saves a record; opening pages is the only change they make.
@@ -30,6 +30,19 @@ It runs locally only, like the org gate. CI never runs it: it needs a signed-in 
   records, named with a run marker, and deletes them afterwards. The list, what each covers,
   what is skipped and what a failed cleanup leaves:
   [Browser workflow tests](../testing-guide/browser-workflow-tests.md).
+
+### Automated Accessibility Checks
+
+The smoke tests also run axe-core (`@axe-core/playwright`) on every BarnCRM page they open:
+each app's home and every page tab (`/n/`). `e2e/lib/accessibility.js` (`expectAccessible`)
+runs only the WCAG 2.1 A and AA rules, and only inside BarnCRM's own components, so
+Salesforce's header, navigation and footer are never judged. A serious or critical violation
+fails the test, with the rule, impact and element named. Minor and moderate violations do not
+fail; they are attached to the test as an `accessibility` annotation. A page with no BarnCRM
+component on it (an object list view) is not checked. To check a page in a new spec, call
+`await expectAccessible(sf, testInfo)` after the page has loaded. Automated rules catch only
+part of what a person with a disability meets: the manual scripts in the
+[Testing Guide](../testing-guide/accessibility-and-mobile.md) still apply.
 
 The two suites are Playwright projects in `playwright.config.js`: `smoke` (every spec outside
 `e2e/workflows/`) and `workflows` (up to seven minutes a test, for background jobs).

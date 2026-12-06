@@ -47,7 +47,7 @@ Supported org shapes. Each is tested from the [Testing Guide](docs/testing-guide
 
 ## Install
 
-BarnCRM is in Beta as second-generation managed packages. Install it from the install links in the Admin Guide; the full steps are in [Installing BarnCRM](docs/admin-guide/installing.md).
+BarnCRM is in Beta as second-generation managed packages. Install it from the install links in the Admin Guide; the full steps are in [Installing BarnCRM](docs/admin-guide/installing.md). Every package has one version number and all start at 1.0: see [Versions](docs/versions.md) for each version and its install link, [Version Notes](docs/version-notes.md) for what each contains, and [Upgrades](docs/admin-guide/upgrades.md) for how upgrades work.
 
 - **Supported:** Enterprise, Unlimited and Developer Edition orgs, including Nonprofit Cloud and Power of Us orgs, and staff on Salesforce Platform or Lightning Platform Plus licenses. **Professional Edition and Platform Starter are not supported** (a Starter user can use only 10 custom objects).
 - **Run the pre-check first:** `python3 scripts/org/install-precheck.py <alias> --modules core,nonprofit`. It is read-only and reports PASS, WARN or FAIL for the edition, Apex code room against BarnCRM's size for the modules you chose, custom label and custom object room, names BarnCRM shares with items already in the org, and validation rules or required fields on Account and Contact that its tests can trip.

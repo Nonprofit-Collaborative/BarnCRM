@@ -1,4 +1,4 @@
-// Deeper checks for the pages release 1.24 added or moved. Each asserts only what is the same in
+// Deeper checks for the newer pages. Each asserts only what is the same in
 // every org that has the page, and changes nothing: no button here saves anything.
 
 const { test, expect, skipUnlessInOrg } = require('./fixtures');

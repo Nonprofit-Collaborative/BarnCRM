@@ -7,8 +7,8 @@
       "path": "packages/core",
       "default": true,
       "package": "BarnCRM Core",
-      "versionName": "v1.21",
-      "versionNumber": "1.21.0.NEXT",
+      "versionName": "v1.0",
+      "versionNumber": "1.0.0.NEXT",
       "definitionFile": "config/scratch-defs/sales-cloud.json",
       "postInstallScript": "CorePostInstall"
     },
@@ -16,94 +16,94 @@
       "path": "packages/rollups",
       "default": false,
       "package": "BarnCRM Rollup Builder",
-      "versionName": "v1.21",
-      "versionNumber": "1.21.0.NEXT",
+      "versionName": "v1.0",
+      "versionNumber": "1.0.0.NEXT",
       "definitionFile": "config/scratch-defs/sales-cloud.json",
       "postInstallScript": "RollupsPostInstall",
-      "dependencies": [{ "package": "BarnCRM Core", "versionNumber": "1.21.0.LATEST" }]
+      "dependencies": [{ "package": "BarnCRM Core", "versionNumber": "1.0.0.LATEST" }]
     },
     {
       "path": "packages/nonprofit",
       "default": false,
       "package": "BarnCRM Nonprofit",
-      "versionName": "v1.21",
-      "versionNumber": "1.21.0.NEXT",
+      "versionName": "v1.0",
+      "versionNumber": "1.0.0.NEXT",
       "definitionFile": "config/scratch-defs/sales-cloud.json",
       "postInstallScript": "NonprofitPostInstall",
       "dependencies": [
-        { "package": "BarnCRM Core", "versionNumber": "1.21.0.LATEST" },
-        { "package": "BarnCRM Rollup Builder", "versionNumber": "1.21.0.LATEST" }
+        { "package": "BarnCRM Core", "versionNumber": "1.0.0.LATEST" },
+        { "package": "BarnCRM Rollup Builder", "versionNumber": "1.0.0.LATEST" }
       ]
     },
     {
       "path": "packages/forms",
       "default": false,
       "package": "BarnCRM Forms and Portals",
-      "versionName": "v1.21",
-      "versionNumber": "1.21.0.NEXT",
+      "versionName": "v1.0",
+      "versionNumber": "1.0.0.NEXT",
       "definitionFile": "config/scratch-defs/sales-cloud.json",
       "postInstallScript": "FormsPostInstall",
-      "dependencies": [{ "package": "BarnCRM Core", "versionNumber": "1.21.0.LATEST" }]
+      "dependencies": [{ "package": "BarnCRM Core", "versionNumber": "1.0.0.LATEST" }]
     },
     {
       "path": "packages/events",
       "default": false,
       "package": "BarnCRM Events",
-      "versionName": "v1.21",
-      "versionNumber": "1.21.0.NEXT",
+      "versionName": "v1.0",
+      "versionNumber": "1.0.0.NEXT",
       "definitionFile": "config/scratch-defs/sales-cloud.json",
       "postInstallScript": "EventsPostInstall",
-      "dependencies": [{ "package": "BarnCRM Core", "versionNumber": "1.21.0.LATEST" }]
+      "dependencies": [{ "package": "BarnCRM Core", "versionNumber": "1.0.0.LATEST" }]
     },
     {
       "path": "packages/payments",
       "default": false,
       "package": "BarnCRM Payments",
-      "versionName": "v1.21",
-      "versionNumber": "1.21.0.NEXT",
+      "versionName": "v1.0",
+      "versionNumber": "1.0.0.NEXT",
       "definitionFile": "config/scratch-defs/sales-cloud.json",
       "postInstallScript": "PaymentsPostInstall",
-      "dependencies": [{ "package": "BarnCRM Core", "versionNumber": "1.21.0.LATEST" }]
+      "dependencies": [{ "package": "BarnCRM Core", "versionNumber": "1.0.0.LATEST" }]
     },
     {
       "path": "packages/memberships",
       "default": false,
       "package": "BarnCRM Memberships",
-      "versionName": "v1.21",
-      "versionNumber": "1.21.0.NEXT",
+      "versionName": "v1.0",
+      "versionNumber": "1.0.0.NEXT",
       "definitionFile": "config/scratch-defs/sales-cloud.json",
       "postInstallScript": "MembershipsPostInstall",
-      "dependencies": [{ "package": "BarnCRM Core", "versionNumber": "1.21.0.LATEST" }]
+      "dependencies": [{ "package": "BarnCRM Core", "versionNumber": "1.0.0.LATEST" }]
     },
     {
       "path": "packages/projects",
       "default": false,
       "package": "BarnCRM Projects",
-      "versionName": "v1.21",
-      "versionNumber": "1.21.0.NEXT",
+      "versionName": "v1.0",
+      "versionNumber": "1.0.0.NEXT",
       "definitionFile": "config/scratch-defs/sales-cloud.json",
       "postInstallScript": "ProjectsPostInstall",
-      "dependencies": [{ "package": "BarnCRM Core", "versionNumber": "1.21.0.LATEST" }]
+      "dependencies": [{ "package": "BarnCRM Core", "versionNumber": "1.0.0.LATEST" }]
     },
     {
       "path": "packages/connector",
       "default": false,
       "package": "BarnCRM Integration Builder",
-      "versionName": "v1.21",
-      "versionNumber": "1.21.0.NEXT",
+      "versionName": "v1.0",
+      "versionNumber": "1.0.0.NEXT",
       "definitionFile": "config/scratch-defs/sales-cloud.json",
       "postInstallScript": "ConnectorPostInstall",
-      "dependencies": [{ "package": "BarnCRM Core", "versionNumber": "1.21.0.LATEST" }]
+      "dependencies": [{ "package": "BarnCRM Core", "versionNumber": "1.0.0.LATEST" }]
     },
     {
       "path": "packages/admindata",
       "default": false,
       "package": "BarnCRM Admin and Data Management",
-      "versionName": "v1.21",
-      "versionNumber": "1.21.0.NEXT",
+      "versionName": "v1.0",
+      "versionNumber": "1.0.0.NEXT",
       "definitionFile": "config/scratch-defs/sales-cloud.json",
       "postInstallScript": "OrgOptimizerPostInstall",
-      "dependencies": [{ "package": "BarnCRM Core", "versionNumber": "1.21.0.LATEST" }]
+      "dependencies": [{ "package": "BarnCRM Core", "versionNumber": "1.0.0.LATEST" }]
     }
   ],
   "packageAliases": {}
