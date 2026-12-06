@@ -212,6 +212,10 @@ public with sharing class PaymentService {
 	 * The callout comes first, so the caller makes it before its own writes.
 	 */
 	public static Payment__c startCheckout(Map<String, Object> args) {
+		// While Payments is turned off its webhooks answer 503, so no new checkout starts.
+		if (ModuleManagerService.turnedOff().contains(PaymentsPostInstall.MODULE_KEY.toLowerCase())) {
+			throw problem(BarnHelp.text('Payments', 'Payments_Error_TurnedOff'));
+		}
 		Object given = args.get('amount');
 		Decimal amount = given instanceof Decimal ||
 			given instanceof Integer ||

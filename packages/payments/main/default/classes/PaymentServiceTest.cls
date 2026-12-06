@@ -155,6 +155,25 @@ private class PaymentServiceTest {
 		}
 	}
 
+	@IsTest
+	static void noCheckoutStartsWhilePaymentsIsTurnedOff() {
+		System.runAs(PaymentsTestData.admin()) {
+			PaymentsTestData.connect(PaymentService.STRIPE);
+			TestDataFactory.putSetting('Modules_Turned_Off__c', 'Payments');
+			try {
+				PaymentService.startCheckout(checkout(5));
+				Assert.fail('A checkout must not start while Payments is turned off.');
+			} catch (PaymentsApi.PaymentException e) {
+				Assert.areEqual(
+					BarnHelp.text('Payments', 'Payments_Error_TurnedOff'),
+					e.getMessage(),
+					'The refusal says Payments is off and where to turn it on.'
+				);
+			}
+			Assert.areEqual(0, [SELECT COUNT() FROM Payment__c WITH SYSTEM_MODE], 'Nothing recorded');
+		}
+	}
+
 	private static void assertRefused(PaymentsApi api, Map<String, Object> args, String why) {
 		try {
 			api.call('startCheckout', args);
