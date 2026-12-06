@@ -1,7 +1,7 @@
 /**
  * Maria lands on the Hub home page and is told what to do next. David, without the
  * Manage BarnCRM Settings permission, sees the same page and cannot change anything.
- * Finishing a step belongs to the Setup Assistant's own controller.
+ * Finishing a step belongs to Getting Started's own controller.
  */
 @IsTest(testFor='ApexClass:HubController, ApexClass:HealthCheckResult')
 private class HubControllerTest {

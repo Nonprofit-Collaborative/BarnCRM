@@ -11,7 +11,9 @@ import finishSetup from '@salesforce/apex/ModuleManagerController.finishSetup';
 import { setHelpTextForTest } from 'c/barnHelpText';
 
 setHelpTextForTest({
-  Core_ModuleManager_NonprofitHidden: 'Installed nonprofit modules hidden: {0}'
+  Core_ModuleManager_NonprofitHidden: 'Installed nonprofit modules hidden: {0}',
+  Core_ModuleManager_StaffTabs: 'Add to the app: {0}',
+  Core_ModuleManager_AdminTabs: 'Add to BarnCRM Admin Console: {0}'
 });
 
 jest.mock('@salesforce/apex/ModuleManagerController.finishSetup', () => ({ default: jest.fn() }), {
@@ -518,5 +520,32 @@ describe('c-module-manager', () => {
         'The module could not be set up.'
       );
     });
+  });
+
+  it('lists the tabs an installed module adds, and how to add them', async () => {
+    const withTabs = state();
+    withTabs.modules = withTabs.modules.map((module) => {
+      const hasTabs = module.name === 'Giving' || module.name === 'Volunteers';
+      return hasTabs
+        ? { ...module, staffTabs: 'Gifts, Commitments', adminTabs: 'Donor Levels' }
+        : module;
+    });
+    getState.mockResolvedValue(withTabs);
+    const element = await build();
+
+    expect(row(element, 'Giving').querySelector('[data-id="staff-tabs"]').textContent).toContain(
+      'Add to the app: Gifts, Commitments'
+    );
+    expect(row(element, 'Giving').querySelector('[data-id="admin-tabs"]').textContent).toContain(
+      'Add to BarnCRM Admin Console: Donor Levels'
+    );
+    expect(row(element, 'Volunteers').querySelector('[data-id="staff-tabs"]')).toBeNull();
+    expect(element.shadowRoot.querySelector('[data-id="tabs-how"]')).not.toBeNull();
+  });
+
+  it('says nothing about tabs when no installed module names any', async () => {
+    const element = await build();
+
+    expect(element.shadowRoot.querySelector('[data-id="tabs-how"]')).toBeNull();
   });
 });

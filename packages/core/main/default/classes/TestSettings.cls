@@ -1,16 +1,15 @@
 /**
- * The org-wide BarnCRM settings a test starts from. Hierarchy custom settings saved in the org
- * are visible to tests, so an org that already finished first-run setup (an edition, checklist
- * progress) would change the result of any test that assumes a new install. These helpers put
- * those fields back to a never-set-up org inside the test; the change rolls back with the test.
+ * The org-wide BarnCRM settings a test starts from. Settings saved in the org are visible to
+ * tests, so an org that already worked through Getting Started (checklist progress, switches)
+ * would change the result of any test that assumes a new install. These helpers put those
+ * values back to a never-set-up org inside the test; the change rolls back with the test.
  * Call them inside `System.runAs(TestUsers.admin())`.
  */
 @NamespaceAccessible
 @IsTest
 public class TestSettings {
-	/** An org that never saved an edition or checklist progress. */
+	/** An org that never recorded checklist progress, so Start BarnCRM is not done. */
 	public static void neverSetUp() {
-		SettingsService.saveSystemValue('Suite__c', null);
 		SettingsService.saveBookkeeping(new Map<String, Object>{ 'Setup_Steps_Completed__c' => '' });
 	}
 

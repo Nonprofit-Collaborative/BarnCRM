@@ -100,7 +100,7 @@
 #
 # A module catalog row (customMetadata/BarnCRM_Module.*.md-meta.xml) lists a module's tabs as
 # Name:Label text, and a label such as "Opportunity Sync" must match the tab App Manager shows.
-# The Setup Assistant only reads the text, so the word refuses no deployment. Listed by path
+# The Module Manager only reads the text, so the word refuses no deployment. Listed by path
 # on the same terms: safe only while BarnCRM_Module has no MetadataRelationship field.
 
 set -euo pipefail

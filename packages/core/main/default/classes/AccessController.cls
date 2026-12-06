@@ -11,6 +11,14 @@ public with sharing class AccessController {
 	public static final String ERROR_INVALID_INPUT = 'INVALID_INPUT';
 	public static final String ERROR_FAILED = 'FAILED';
 
+	/**
+	 * Which record type new organizations use, as the page explains who can create them:
+	 * BarnCRM's own (every role gives it), none, or one of the org's own (no role gives it).
+	 */
+	public static final String ORGANIZATION_TYPE_SHIPPED = 'Shipped';
+	public static final String ORGANIZATION_TYPE_NONE = 'None';
+	public static final String ORGANIZATION_TYPE_OWN = 'Own';
+
 	/** What every method on this controller returns. Unused fields stay null. */
 	public class AccessResult {
 		@AuraEnabled
@@ -35,6 +43,12 @@ public with sharing class AccessController {
 		public List<AccessService.AddOn> addOns;
 		@AuraEnabled
 		public List<AccessService.AddOnAssignments> addOnAssignments;
+		/** `ORGANIZATION_TYPE_SHIPPED`, `_NONE` or `_OWN`, or null when it could not be read. */
+		@AuraEnabled
+		public String organizationTypeKind;
+		/** The record type new organizations use, by the name an administrator sees. */
+		@AuraEnabled
+		public String organizationTypeLabel;
 
 		/**
 		 * Starts a successful result that already knows who is looking at the page and
@@ -95,7 +109,31 @@ public with sharing class AccessController {
 			result.addOns = new List<AccessService.AddOn>();
 			result.addOnAssignments = new List<AccessService.AddOnAssignments>();
 		}
+		fillOrganizationType(result);
 		return result;
+	}
+
+	/**
+	 * Says which record type new organizations use, so the page can say who can create them.
+	 * A failure to read it leaves the fields null and the page says nothing about it.
+	 */
+	@TestVisible
+	private static void fillOrganizationType(AccessResult result) {
+		try {
+			String name = AccountKinds.organizationRecordTypeName();
+			if (AccountKinds.NO_RECORD_TYPE.equalsIgnoreCase(name)) {
+				result.organizationTypeKind = ORGANIZATION_TYPE_NONE;
+			} else if (AccountKinds.SHIPPED_RECORD_TYPE.equalsIgnoreCase(name)) {
+				result.organizationTypeKind = ORGANIZATION_TYPE_SHIPPED;
+			} else {
+				result.organizationTypeKind = ORGANIZATION_TYPE_OWN;
+			}
+			result.organizationTypeLabel = AccountKinds.organizationRecordTypeLabel();
+		} catch (Exception e) {
+			ErrorLogger.log(e, 'AccessController.fillOrganizationType');
+			result.organizationTypeKind = null;
+			result.organizationTypeLabel = null;
+		}
 	}
 
 	/**

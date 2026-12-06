@@ -260,7 +260,7 @@ BarnCRM Nonprofit deployed by `scripts/org/deploy-packages.sh`; admin user.
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **BarnCRM Settings**, **Modules** with the Nonprofit Edition chosen. | **BarnCRM Fundraising** says **Installed**. |
+| 1 | Open **BarnCRM Settings**, **Modules** with **Show Nonprofit Modules** ticked. | **BarnCRM Fundraising** says **Installed**. |
 | 2 | Open **Fundraising**, **Gift Syncs and Exports**. | **Copy appeals to campaigns**, **Opportunity Sync direction**, **Gift Transaction Sync direction** and **Gift Transaction Sync paid status** show their defaults (off, Off, Off, `Paid`). |
 | 3 | Tick **Copy appeals to campaigns** and save. | The save succeeds. Recent changes lists it. |
 | 4 | Open **Access**, **Extra Permissions**. | **Salesforce Records Sync**, **Accounting Export** and **Inbound Gifts** are offered with the Fundraising sets. |

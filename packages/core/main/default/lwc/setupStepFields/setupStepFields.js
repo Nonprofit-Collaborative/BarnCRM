@@ -12,7 +12,7 @@ const NAVIGATE = 'Navigate';
 const ADDRESS = 'Address';
 
 /**
- * The fields of one Setup Assistant step, whichever package declared them:
+ * The fields of one Getting Started step, whichever package declared them:
  * text boxes, record pickers, file uploads and buttons that open another tab. The step's
  * fields come from Apex with their labels, limits and current values, so a module adds a field
  * to a step without Core knowing what it is.

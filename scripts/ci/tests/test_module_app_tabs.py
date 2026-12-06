@@ -266,7 +266,7 @@ class ModuleAppTabsTest(unittest.TestCase):
 
 
 class RealCatalogTest(unittest.TestCase):
-    """The Setup Assistant shows each catalog tab by the label an entry carries, else by its
+    """The Module Manager shows each catalog tab by the label an entry carries, else by its
     name with spaces (an object tab is labelled from its object in Apex). For a page tab that
     must match the label App Manager shows, or the admin cannot find the page to add."""
 

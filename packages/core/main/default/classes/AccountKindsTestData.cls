@@ -6,9 +6,8 @@
  *
  * A test must pass on any org shape, whatever record types and access the org was left with.
  * Detection weighs the org's active record types, not the running user's access, and BarnCRM's
- * permission sets give no Account record type, so in an org that kept a record type the test
- * user's profile does not give (a gate org upgraded from a version that shipped Organization,
- * say) the detected one cannot be saved. `useRecordTypeTheUserCanUse` then stores, for this
+ * roles give only Core's own Organization record type, so in an org with a record type of its
+ * own that the test user's profile does not give, the detected one cannot be saved. `useRecordTypeTheUserCanUse` then stores, for this
  * test only, the first record type the user can use, or No record type when they can use none.
  */
 @IsTest

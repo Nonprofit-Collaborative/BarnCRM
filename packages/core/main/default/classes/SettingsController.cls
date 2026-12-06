@@ -42,7 +42,7 @@ public with sharing class SettingsController {
 	 * Core picklist settings whose blank means a choice, by key in lower case, with the value
 	 * a blank is shown as. Every reader already treats the blank as that choice, so the console
 	 * shows it rather than an empty box (Address Updates). A blank that means
-	 * "nobody has chosen yet", such as the coexistence mode, is not listed here.
+	 * "nobody has chosen yet", such as the household membership mode, is not listed here.
 	 */
 	private static final Map<String, String> BLANK_SHOWS_AS = new Map<String, String>{
 		'contact_address_change_behavior__c' => 'Update household'
@@ -432,9 +432,9 @@ public with sharing class SettingsController {
 
 	/**
 	 * Each choice setting's labels by stored value (lower case), keyed like
-	 * `labelsByStoredName`, so Recent Changes shows what the setting's own picker shows: the
-	 * Edition row reads "Nonprofit Edition", not the stored code "Nonprofit". Translated when read,
-	 * so rows logged before a label changed read the current label too.
+	 * `labelsByStoredName`, so Recent Changes shows what the setting's own picker shows, not the
+	 * stored code. Translated when read, so rows logged before a label changed read the current
+	 * label too.
 	 */
 	private static Map<String, Map<String, String>> choiceLabelsByStoredName() {
 		Map<String, Map<String, String>> choices = new Map<String, Map<String, String>>();
@@ -447,18 +447,6 @@ public with sharing class SettingsController {
 				choices.put(storedNameOf(definition), byValue);
 			}
 		}
-		// The Edition row is a component with its own picker, which names the stored codes with
-		// these labels (editionSetting). Rows logged with legacy codes read as the editions that
-		// replaced them.
-		Map<String, String> editionLabels = new Map<String, String>{
-			ModuleDetectionService.SUITE_STANDARD.toLowerCase() => System.Label.Core_SuiteChoice_StandardName,
-			ModuleDetectionService.SUITE_NONPROFIT.toLowerCase() => System.Label.Core_SuiteChoice_NonprofitName
-		};
-		for (String oldValue : ModuleDetectionService.SUITE_BY_OLD_VALUE.keySet()) {
-			String renamed = ModuleDetectionService.SUITE_BY_OLD_VALUE.get(oldValue);
-			editionLabels.put(oldValue, editionLabels.get(renamed.toLowerCase()));
-		}
-		choices.put((SettingsService.CORE_SETTINGS_OBJECT + '.Suite__c').toLowerCase(), editionLabels);
 		// A Record Type row logs the record type's API name; it reads as the record type's label.
 		for (Setting_Definition__mdt definition : SettingDefinitionSelector.getAll()) {
 			if (
@@ -816,9 +804,6 @@ public with sharing class SettingsController {
 		if (!addRecordChoices(definition, setting)) {
 			return null;
 		}
-		if (isCoexistenceMode(settingsObject, definition.Setting_Key__c)) {
-			setting.options = offeredModesOnly(setting.options);
-		}
 		if (isComponent) {
 			setting.checked = false;
 			return setting;
@@ -941,14 +926,10 @@ public with sharing class SettingsController {
 
 	/**
 	 * What BarnCRM's own detection would write for an unsaved row, or null for a row detection
-	 * never writes. The coexistence mode is shown as the recommended mode, which is what
-	 * detection writes; the membership mode is shown as the simple way, which detection
-	 * replaces on an org with Person Accounts or Nonprofit Cloud.
+	 * never writes. The membership mode is shown as the simple way, which detection replaces on
+	 * an org with Person Accounts or Nonprofit Cloud.
 	 */
 	private static String detectedValue(String settingsObject, String key) {
-		if (isCoexistenceMode(settingsObject, key)) {
-			return OrgShapeDetector.recommendedCoexistenceMode();
-		}
 		if (isMembershipMode(settingsObject, key)) {
 			return CoexistenceService.membershipDetectionWouldChoose();
 		}
@@ -1061,11 +1042,6 @@ public with sharing class SettingsController {
 		return options;
 	}
 
-	private static Boolean isCoexistenceMode(String settingsObject, String key) {
-		return SettingsService.CORE_SETTINGS_OBJECT.equalsIgnoreCase(settingsObject) &&
-			CoexistenceService.KEY_COEXISTENCE_MODE.equalsIgnoreCase(key);
-	}
-
 	/**
 	 * For organizations, "No record type" is offered only where it works: in an org with no
 	 * Account record type to offer (AccountKinds.noRecordTypeAllowed). It is also listed while
@@ -1088,22 +1064,6 @@ public with sharing class SettingsController {
 	private static Boolean isMembershipMode(String settingsObject, String key) {
 		return SettingsService.CORE_SETTINGS_OBJECT.equalsIgnoreCase(settingsObject) &&
 			CoexistenceService.KEY_MEMBERSHIP_MODE.equalsIgnoreCase(key);
-	}
-
-	/**
-	 * The coexistence options this org is offered: a mode named after another Salesforce
-	 * product appears only where that product is detected, or where it is already saved
-	 * (CoexistenceService.availableModes), in the order the definition lists them.
-	 */
-	private static List<Option> offeredModesOnly(List<Option> options) {
-		Set<String> offered = new Set<String>(CoexistenceService.availableModes());
-		List<Option> kept = new List<Option>();
-		for (Option option : options) {
-			if (offered.contains(option.value)) {
-				kept.add(option);
-			}
-		}
-		return kept;
 	}
 
 	/**

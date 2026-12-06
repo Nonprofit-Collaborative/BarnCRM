@@ -84,7 +84,7 @@ CI has a check for each of these, and a pull request that trips one does not mer
 
 1. **Namespace-agnostic.** No namespace prefix hard-coded anywhere: Apex, SOQL, LWC imports, Flow, custom labels, static resources, permission set files. Use relative references inside the package and `Schema` describes for anything dynamic.
 2. **No static standard object reference.** No hard reference to Opportunity, Campaign, Case, Lead, or any Industries object in any package. Only the gift mirror and Nonprofit Cloud kit classes of BarnCRM Nonprofit may name them, and only behind dynamic Apex (`Schema.getGlobalDescribe`, `Type.forName`) and generic `sObject` code so they degrade gracefully where the objects are absent. Follow the existing dynamic Apex patterns in those classes.
-3. **No Setup-only settings.** If a setting could live in the in-app Settings console, it lives there. Setup is only for things Salesforce does not allow an app to do, and then the Setup Assistant deep-links to it with instructions.
+3. **No Setup-only settings.** If a setting could live in the in-app Settings console, it lives there. Setup is only for things Salesforce does not allow an app to do, and then Getting Started deep-links to it with instructions.
 4. **Code Analyzer clean.** Zero high or critical findings on every pull request.
 
 CI also runs Prettier, ESLint, Jest, and the DCO sign-off check.

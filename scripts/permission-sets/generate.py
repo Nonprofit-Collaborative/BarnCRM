@@ -42,6 +42,7 @@ SECTIONS = {
     "externalCredentialPrincipalAccesses": "externalCredentialPrincipal",
     "fieldPermissions": "field",
     "objectPermissions": "object",
+    "recordTypeVisibilities": "recordType",
     "tabSettings": "tab",
     "userPermissions": "name",
 }

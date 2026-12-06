@@ -39,15 +39,15 @@ page, even if that puts it out of reading order.
 
 | Page | Area code | Scripts | Covers |
 |---|---|---|---|
-| [Before you test](before-you-test.md) | | | Test org, modules, sample data, test users, editions, recording and reporting results |
+| [Before you test](before-you-test.md) | | | Test org, modules, sample data, test users, showing the nonprofit modules, recording and reporting results |
 | [Browser workflow tests](browser-workflow-tests.md) | | | The automated journeys in `e2e/workflows/`: how to run them, what each covers, what is skipped and why, and what a failed cleanup leaves behind |
 | [Installing](installing.md) | INST | 5 | The install pre-check (edition, Apex, labels, objects, name collisions, test fit), the production test list, the release destructive manifest, the package upgrade test plan, and checks by hand after a real package upgrade |
 | [People and households](people-and-households.md) | HH | 23 | Households, members, naming and greetings, merge and split, preferred phone, interactions, record pages, record types, adopting NPSP households, the engagement score |
 | [Addresses](addresses.md) | ADDR | 21 | Address records, primary address, the Address Updates setting, Move the Household Here and Give This Address to Members, seasonal addresses and the nightly swap, address history (status, dates, former addresses, undeliverable), Address Card Fields and the addresses of deleted records |
 | [Relationships and affiliations](relationships-and-affiliations.md) | REL | 13 | Two-sided relationships, affiliations, primary affiliation, turning shipped types off, hiding while off |
 | [Apps and Navigation](apps-and-navigation.md) | APP | 18 | The nine BarnCRM console apps, who sees each, their tabs, module pages in them, full list views behind the Households and Organizations tabs, the Account Tabs setting, every module app opening on its home |
-| [Settings and Module Manager](settings-and-module-manager.md) | SET | 36 | BarnCRM Settings console, Access, Module Manager, editions, automation control, the Automation Control tab, home page, organization address, values from Setup, Integrations, People and Households and boxes, the Limits and Retention box, keeping a shown default, blank text settings, Finish Setup, save cues, Health, Error Log and Automation links, narrow screens, name pattern parts |
-| [Setup Assistant](setup-assistant.md) | SA | 11 | First-run setup, edition choice, Setup Assistant steps, sample data load and remove |
+| [Settings and Module Manager](settings-and-module-manager.md) | SET | 36 | BarnCRM Settings console, Access, Module Manager and Show Nonprofit Modules, automation control, the Automation Control tab, home page, organization address, values from Setup, Integrations, People and Households and boxes, the Limits and Retention box, keeping a shown default, blank text settings, Finish Setup, save cues, Health, Error Log and Automation links, narrow screens, name pattern parts |
+| [Getting Started](getting-started.md) | GS | 12 | Start BarnCRM and the automation hold, the settings save check, Show Nonprofit Modules, the Getting Started steps, sample data load and remove, in-app tips |
 | [Imports](imports.md) | IMP | 27 | Import wizard, templates, row rules, matching (including match sources), several sheets, two-part headings, best guesses for near spellings, several objects in one file, new fields from a column, undo, row retention, correcting and retrying rows, the field picker, Import Files from a zip, saved maps on Check Columns |
 | [Migration Assistant](migration-assistant.md) | MIG | 12 | The Migration Assistant tab of the optional Admin and Data Management package and Core without it, detected apps and Start Migration on the Integrations page (one button per kit), a kit's steps in order, tool steps, verification, retire checklist, administrators only, NPSP detection, the NPSP People and Addresses kit, the NPSP Gifts and Soft Credits kit, the Nonprofit Cloud Gifts and Soft Credits kit, the Nonprofit Cloud Relationships and Affiliations kit, the Nonprofit Cloud Households kit |
 | [Record Finder](find.md) | FIND | 10 | Query builder, typed queries, export, saved queries, summaries, Show More |
@@ -99,11 +99,11 @@ with `--core-only`, no sample data, work in the **BarnCRM Console** app, hold **
 and create the **Zztest** fixture first. Read Garcia as Zztest in every script. Extra
 permissions: **BarnCRM Duplicate Manager** for item 13 and **BarnCRM Erase People** for item
 15 only, removed straight after. Item 15 erases a fixture contact you created (Luis Zztest),
-never a real person. For item 3, give and remove the role on the other tester, never a real staff member. Item 1 (T-SA-01) is Skipped if setup was finished already, and its
-steps 1 and 2 need a staff user, so run steps 3 to 8 only.
+never a real person. For item 3, give and remove the role on the other tester, never a real staff member. Item 1 (T-GS-01) is Skipped if BarnCRM was started already, and its
+step 2 needs a staff user, so run steps 3 to 8 only.
 | # | Script | Checks |
 |---|---|---|
-| 1 | [T-SA-01](setup-assistant.md#t-sa-01-first-run-setup-every-feature-on), steps 3 to 8 | First-run setup, Nonprofit Edition. Run it on the test org the first time you open it, instead of a separate org; ignore the sentence about modules in step 3. |
+| 1 | [T-GS-01](getting-started.md#t-gs-01-start-barncrm-every-feature-on), steps 3 to 8 | Start BarnCRM with the nonprofit modules shown. Run it on the test org the first time you open it, instead of a separate org. |
 | 2 | [T-SET-01](settings-and-module-manager.md) | Settings console opens |
 | 3 | [T-SET-04](settings-and-module-manager.md) | Give and remove a role on the Access page |
 | 4 | [T-HH-01](people-and-households.md) | A new person gets a household |
@@ -140,7 +140,7 @@ Volunteers, Programs, Logic Model Builder, Grants and Rollup Builder, then Acces
 
 Run it on the Person Accounts shape, then repeat the Core pages and the Fundraising pages on the
 platform-only shape (Mirror needs Opportunity and Campaign, so skip it there). Scripts that need
-their own org (for example T-SA-01 and T-SA-02, which need an org never opened) say so in their
+their own org (for example T-GS-01 and T-GS-02, which need an org never opened) say so in their
 prerequisites.
 
 Two scripts change org state that other scripts are hard to run after: closing an accounting

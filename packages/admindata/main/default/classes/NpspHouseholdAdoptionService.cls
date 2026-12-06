@@ -98,15 +98,12 @@ public with sharing class NpspHouseholdAdoptionService {
 	}
 
 	/**
-	 * True when the panel belongs on the Migration Assistant tab: NPSP is detected, the coexistence mode
-	 * is NPSP, or something was adopted earlier (so an undo is never hidden). Core
-	 * names NPSP only where it applies.
+	 * True when the panel belongs on the Migration Assistant tab: detection finds NPSP, or
+	 * something was adopted earlier (so an undo is never hidden). Core names NPSP only where it
+	 * applies.
 	 */
 	public static Boolean isOffered() {
 		if (OrgShapeDetector.hasNpsp()) {
-			return true;
-		}
-		if (CoexistenceService.MODE_NPSP.equals(CoexistenceService.getCurrentMode())) {
 			return true;
 		}
 		return [

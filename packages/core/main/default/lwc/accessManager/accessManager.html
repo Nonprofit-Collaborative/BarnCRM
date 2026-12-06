@@ -279,6 +279,23 @@
                 </section>
             </template>
 
+            <template lwc:if={organizationTypeText}>
+                <section class="slds-var-m-top_medium" data-id="organizations-section">
+                    <h2 class="slds-text-heading_small">{labels.organizationsHeading}</h2>
+                    <p class="slds-text-body_small" data-id="organizations-text">{organizationTypeText}</p>
+                    <template lwc:if={showOrganizationSetupLink}>
+                        <a
+                            href={permissionSetsUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            data-id="organizations-setup-link"
+                            >{labels.openInSetup}<lightning-icon class="slds-var-m-left_xx-small" icon-name="utility:new_window" size="xx-small"></lightning-icon
+                            ><span class="slds-assistive-text">{labels.newTab}</span></a
+                        >
+                    </template>
+                </section>
+            </template>
+
             <p class="slds-var-m-top_small slds-text-body_small">
                 {labels.automaticAccessHelp}
                 <a href={automaticAccessGuide} target="_blank" rel="noopener noreferrer" data-id="automatic-access-link"

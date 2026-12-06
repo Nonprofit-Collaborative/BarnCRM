@@ -15,7 +15,7 @@ new tab. There is a search box for when you remember the word but not the sectio
 Every setting applies to the whole organization, never to one person.
 
 You never need Salesforce Setup for a normal day. When something genuinely can only be
-done in Setup, the setup checklist on the Hub home page sends you there with instructions,
+done in Setup, Getting Started on the BarnCRM home page sends you there with instructions,
 and the section of this page that depends on it says so at the top (see "When a section
 needs a change in Setup" below).
 
@@ -44,17 +44,18 @@ There is nothing to turn on, but there is one permission to give out.
 Everyone can open the page and read it. That is deliberate: David should be able to see
 how greetings are configured before he asks Maria to change them.
 
-## First-Run Setup
+## Getting Started and Automation
 
-Until BarnCRM's first-run setup is finished, the BarnCRM home page and this page both show
-the same setup window in front of everything else. An administrator cannot close it without
-finishing; anyone else can close it (see below).
+BarnCRM is set up from **Getting Started**, on the BarnCRM home page. Its first step, **Start
+BarnCRM**, checks that Salesforce accepts BarnCRM's settings saves, asks whether to show the
+nonprofit modules, and turns on the features you leave ticked. See
+[Getting Started](getting-started.md) for every step.
 
-**On a new install, BarnCRM's automation does nothing until first-run setup is finished.**
+**On a new install, BarnCRM's automation does nothing until Start BarnCRM is finished.**
 Every Core switch starts off, so its automation is held: no household is created for a new
 contact, no address is copied, no reciprocal relationship is made, no primary affiliation is
 set and no preferred email is filled in. Households are caught up automatically: each time
-**Turn on households** is ticked (in first-run setup or on **People and Households**), BarnCRM gives a
+**Turn on households** is ticked (in Start BarnCRM or on **People and Households**), BarnCRM gives a
 household to every person added while it was off, in the background, usually within a few
 minutes, exactly as it would have when they were saved. That includes people stored as
 accounts (Person Accounts) when your org uses the flexible way of belonging to a household:
@@ -63,46 +64,17 @@ stored as an account is given no household, on save or in the catch-up. A person
 belongs to a household is left in it, and nobody is caught up while **Create households
 automatically** is off. The other four features are not caught up: records added or imported before
 Addresses, Relationships, Affiliations or Preferred Email is on are not processed when it is
-turned on, so finish first-run setup before you add or import people.
+turned on, so finish Start BarnCRM before you add or import people.
 
-- **Someone with the BarnCRM Admin role** (Manage BarnCRM Settings) sees two questions:
-  1. **Which edition**: two cards, **Standard Edition** and **Nonprofit Edition**, each with an
-     icon and one line (see [Editions](editions.md)). Click a card, or use the arrow keys.
-     This is the only place the edition is asked; the Setup Assistant's first step shows the
-     same answer and is marked **Done** as soon as you finish.
-  2. **What to turn on**: **Turn on all the default core features** (every feature on, the
-     usual choice), with the features listed under it by name, one plain line each, or **Let
-     me choose features**, which lists the same features, all ticked, each with a help icon.
-     Untick what you do not want yet. Under the choice the window says: "You can turn each one
-     on or off later in BarnCRM Settings."
-
-  The window is a standard Salesforce dialog: focus stays inside it, and neither Escape nor
-  its close button closes it (the close button is shown greyed out). Click **Finish Setup**.
-  What you left ticked is turned on fully: its settings and its automations. Finishing also
-  gives the account tab (see "Account Tabs" below) to everyone holding a BarnCRM role, within
-  a few minutes, and schedules the nightly run if it is not already scheduled. Its
-  last step, **Add the standard activity actions to BarnCRM layouts**, puts **Log a Call**,
-  **New Task** and **New Event** on the BarnCRM page layouts installed now, within a minute or
-  two (a package cannot ship them; see [Org Checkup](health-check.md) for layouts added
-  later). With a package install it needs **Deploy Metadata from Non-Certified Package Versions
-  via Apex** on in Setup; if Salesforce refuses, the Error Log says so and setup still
-  finishes. What you unticked stays off, and you can turn it on later in its own section (see
-  "Turn On Switches" below).
-  You land on **General** in BarnCRM Settings, and the setup window never shows again on
-  either page. No module is installed by first-run setup: install modules later from the
-  **Modules** section.
-- **Anyone else** sees "An administrator needs to finish setting up BarnCRM." and a **Close**
-  button. **Close**, the close button or Escape closes the window, and it shows again the next
-  time they open either page, until an administrator finishes.
-
-The window shows only while no edition is saved. If someone saves the edition in Salesforce
-Setup first, the window does not show, and every switch stays off until you tick it in its
-section. Finishing with every feature unticked still finishes setup: the window does not come
-back.
+Start BarnCRM also gives the account tab (see "Account Tabs" below) to everyone holding a
+BarnCRM role, schedules the nightly run if it is not already scheduled, and puts **Log a Call**,
+**New Task** and **New Event** on the BarnCRM page layouts installed now (a package cannot ship
+them; see [Org Checkup](health-check.md) for layouts added later). What you unticked stays off,
+and you can turn it on later in its own section (see "Turn On Switches" below). No module is
+installed by Start BarnCRM: install modules later from the **Modules** section.
 
 If BarnCRM was deployed from its source rather than installed as a package, the deploy script
-runs the same install steps once Core is in, so a fresh org gets first-run setup exactly as
-above. An org that has already saved BarnCRM Settings or holds a household is treated as an
+runs the same install steps once Core is in, so a fresh org starts exactly as above. An org that has already saved BarnCRM Settings or holds a household is treated as an
 upgrade: nothing you chose changes. To run the steps by hand, run
 `CorePostInstall.runAsSourceDeploy();` as anonymous Apex (it is safe to run again).
 
@@ -110,7 +82,7 @@ upgrade: nothing you chose changes. To run the steps by hand, run
 
 Core's three tools and five feature groups come with BarnCRM Core. Each has its own **Turn
 on** checkbox, an ordinary setting in the section it belongs to. On a new install every switch
-is off until you tick it, in first-run setup or here, and you can untick it again at any time.
+is off until you tick it, in Start BarnCRM or here, and you can untick it again at any time.
 
 While a switch is off, its other rows in this page are hidden (a box left empty disappears), its
 automations do not run, and a tool's pages say the tool is off and that an administrator can
@@ -168,8 +140,9 @@ so it shows in their navigation bar for anyone who can see it.
 
 ## Modules
 
-Modules are separate packages, not installed with Core. The **Modules** section lists the
-modules your edition offers (see [Editions](editions.md)), plus any module already installed:
+Modules are separate packages, not installed with Core. The **Modules** section lists every
+module, plus any module already installed; with **Show Nonprofit Modules** unticked (see
+[Module Manager](module-manager.md)), the nonprofit modules are hidden:
 
 - A module that is not installed shows **Not installed** with **Install**, which opens
   Salesforce's installer, and **What this module does**.
@@ -179,11 +152,10 @@ modules your edition offers (see [Editions](editions.md)), plus any module alrea
   sections still show in BarnCRM Settings for now; they move to the module's app in a later
   release.)
 
-The modules include BarnCRM Rollup Builder (both editions), and BarnCRM
-Fundraising, BarnCRM Volunteers, BarnCRM Programs, BarnCRM Logic Model Builder, BarnCRM Grants and
-BarnCRM Grantmaking (Scholarships and Awards) (Nonprofit Edition, all six installed together as the
-BarnCRM Nonprofit package). The
-Standard Edition lists no Nonprofit Edition module that is not installed. BarnCRM Rollup
+The modules include BarnCRM Rollup Builder (for every organization), and the nonprofit modules
+BarnCRM Fundraising, BarnCRM Volunteers, BarnCRM Programs, BarnCRM Logic Model Builder, BarnCRM
+Grants and BarnCRM Grantmaking (Scholarships and Awards), all six installed together as the
+BarnCRM Nonprofit package. BarnCRM Rollup
 Builder ships as its own package, installed from this section like the others. See the
 [Module Manager](module-manager.md) for what else you can do with an installed module.
 
@@ -207,10 +179,7 @@ Start with the sample data loaded. Steps 1 to 6 are Maria. Step 7 is David.
    **Households** on People and Households. You only see
    the ones that have something in them, and a module that is not installed adds no sections: Fundraising and
    Receipts come with the Fundraising module, Grants with the Grants module, and Fundraising also adds the receipt details to the
-   Organization section, so BarnCRM Core on its own shows fewer. General starts with
-   **Edition**, shown read-only: it is chosen once in first-run setup, and the
-   **Change Edition** link under it is the way to change it later (see
-   [Editions](editions.md)).
+   Organization section, so BarnCRM Core on its own shows fewer.
 3. Click in the **Search settings** box and type `greeting`. Results appear as you type. If
    the search cannot run, the box says so and asks you to try again, instead of saying nothing
    matches.
@@ -234,12 +203,11 @@ Start with the sample data loaded. Steps 1 to 6 are Maria. Step 7 is David.
    It shows on **General** only, whichever section the change was made in. Your change is the first row,
    showing the setting by the name you see on this page, the old value, the new value, your
    name, and the time. A setting with a list of choices shows each value as the choice reads
-   on this page (the edition, for example, reads "Nonprofit Edition", and a record type reads by
-   its label), and a setting that holds one record, such as the default fund, shows the
+   on this page (a record type, for example, reads by its label), and a setting that holds one record, such as the default fund, shows the
    record's name. If that record has been deleted or you cannot open it, the row reads "A
    record you cannot view". Nothing is ever changed silently: one row is written per setting you
    actually changed, and saving a page without changing anything writes nothing. Ticking or
-   skipping a step in the setup checklist is not a settings change, so it is not listed.
+   skipping a step in Getting Started is not a settings change, so it is not listed.
 7. Now sign in as David, who has the Team Member role and not Manage BarnCRM
    Settings. He opens the same tab and sees the same sections and the same values, with a
    notice across the top: "You can read these settings but not change them. Ask your
@@ -283,7 +251,7 @@ deployed, and is kept on BarnCRM's own job records. Who dismissed **What's New**
 same way, per person. The automation pause is kept on **BarnCRM Automation Control** (see
 [Automation Control](automation-control.md)).
 
-Every panel inside a section (Edition, Features, Module Manager, Error Digest, Adopt NPSP
+Every panel inside a section (Module Manager, Error Digest, Adopt NPSP
 Households, household naming, the organization address, Sample Data, Custom Metadata,
 Automation, Access and the others) says **Saves on its own** beside its heading, except the
 read-only Integrations panel: what you do in it is saved by the panel itself, never
@@ -300,7 +268,7 @@ with the section's name.
 
 | Section | Boxes, in order |
 |---|---|
-| General | Edition and Features; Preferences; Nightly Jobs; Tools; Limits and Retention |
+| General | Preferences; Nightly Jobs; Tools; Limits and Retention |
 | Organization | Organization Details; Organization Address; Receipt Logo and Signature; Public Site |
 | People and Households | People; Households; Household Names and Greetings; Relationships |
 | Addresses | Address Updates; Address Card; Seasonal Addresses |
@@ -357,7 +325,7 @@ are not here: they have their own **Duplicate Manager** section, right after thi
 | Relationships | Keep both sides of relationships in step |
 
 A link to households or relationships settings, such as a job notification or an Org Checkup
-fix, opens People and Households scrolled to the **Households** or **Relationships** box. The Setup Assistant's naming step opens the
+fix, opens People and Households scrolled to the **Households** or **Relationships** box. The Households step of Getting Started opens the
 **Household Names and Greetings** box, and Org Checkup's fix for people hidden from their
 households opens the **People** box.
 
@@ -422,8 +390,10 @@ account as it is saved. If you later deactivate or delete the chosen record type
 Account record type while **No record type** is chosen, BarnCRM picks again the same way on
 its next upgrade, so check this row after one.
 
-BarnCRM's permission sets give no Account record type, so the people who create organizations
-need the chosen one from their profile or a permission set of your own. Without it, import
+BarnCRM's role permission sets give the **BarnCRM Organization** record type, so everyone with a
+BarnCRM role can create organizations with it. When you choose a record type of your own, the
+people who create organizations need it from their profile or a permission set of your own; the
+Access page says who can create organizations and links to Setup. Without it, import
 rejects the rows that would create an organization, sample data refuses to load, and Health
 Check warns **You Cannot Use the Record Type for Organizations**, each naming the record type.
 
@@ -440,7 +410,7 @@ at something, you choose it:
   Ticking none means every record type.
 - **One record type**, such as **Record type for organizations**, is a dropdown of your active
   record types by the name you see in Setup, or **No record type** when there are none.
-- **A choice from a fixed list**, such as **Coexistence mode**, is a dropdown.
+- **A choice from a fixed list**, such as **Default rollup mode**, is a dropdown.
 - **A choice from another field's values**, such as **Gift Transaction Sync paid status**, is
   a dropdown of the active values of that field in your org (here, Status on Gift Transaction),
   so you pick instead of typing. If your org no longer lists the value you saved as active, the
@@ -450,9 +420,7 @@ at something, you choose it:
 Every setting shows its default until you change it. A dropdown, a number or a text setting
 that has not been saved yet shows the value BarnCRM is already using (for example **Default
 rollup mode** shows **Both (recommended)** on a new org, and **Household name pattern** shows
-the shipped pattern), not an empty box. Opening the page saves nothing. **Coexistence mode**
-shows the mode BarnCRM detects as right for your org, and stays unconfirmed until you choose
-one and save. Settings that point at a record (such as a default fund), a list of record
+the shipped pattern), not an empty box. Opening the page saves nothing. Settings that point at a record (such as a default fund), a list of record
 types, or a date have no default to show and stay empty until you choose.
 
 A setting showing a default nobody has saved carries a **Default** badge under it. When a
@@ -463,8 +431,7 @@ default the section shows at once, in one save, each exactly as shown and each w
 setting with no button (see below). To keep just one, click **Keep This Setting** beside its
 badge: it saves exactly the
 value shown, as if you had chosen it yourself, with the same permission, checks and **Recent
-Changes** row, and anything choosing it by hand sets off (keeping **Coexistence mode**, for
-example, confirms that mode and completes its Setup Assistant step). Changes you have not saved
+Changes** row, and anything choosing it by hand sets off. Changes you have not saved
 yet stay on the page. A setting already saved shows no badge, and people without Manage
 BarnCRM Settings see the badge and the banner but no buttons. **How people belong to a household** has no button when
 BarnCRM would choose differently for your org (with Person Accounts or Nonprofit Cloud it

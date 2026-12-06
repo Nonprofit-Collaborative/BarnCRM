@@ -266,17 +266,17 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 
 ## T-HH-18: Households Tab With the Role, Household Record Type Never Offered
 
-**Purpose:** no install adds a record type anyone can pick; the Households tab comes with the BarnCRM roles, and households are still made only by BarnCRM.
-**Prerequisites:** a fresh scratch org of the Platform-only shape (no Account record types) with Core deployed and first-run setup not finished; a staff user with the Staff role.
+**Purpose:** the Household record type is never offered; the only record type a role gives is **BarnCRM Organization**; the Households tab comes with the BarnCRM roles, and households are still made only by BarnCRM.
+**Prerequisites:** a fresh scratch org of the Platform-only shape (no Account record types of its own) with Core deployed and Start BarnCRM not clicked; a staff user with the Staff role.
 
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | As the staff user, open the **BarnCRM Console** app. | The **Households** tab is there, from the Staff role. |
-| 2 | As the staff user, open Accounts and click **New**. | No record type choice; the new account form opens straight away. |
-| 3 | As admin, in Setup, open Object Manager, Account, Record Types. | **Household** is listed and active. No **Organization** record type. |
-| 4 | As admin, finish first-run setup with **Households** ticked (or tick **Turn on households** on **People and Households** and save). | **Turn on households** is ticked; its description says households are created with **New Household** on BarnCRM Home, not the standard **New** button. |
+| 2 | As the staff user, open Accounts and click **New**. | **Household** is not offered. If a record type choice shows, it offers **BarnCRM Organization**, which the Staff role gives. |
+| 3 | As admin, in Setup, open Object Manager, Account, Record Types. | **Household** and **BarnCRM Organization** are listed and active. |
+| 4 | As admin, click **Start BarnCRM** in Getting Started with **Households** ticked (or tick **Turn on households** on **People and Households** and save). | **Turn on households** is ticked; its description says households are created with **New Household** on BarnCRM Home, not the standard **New** button. |
 | 5 | As the staff user, reload the **BarnCRM Console** app. | The **Households** tab is still there. |
-| 6 | As the staff user, open Accounts and click **New**. | Still no record type choice and no **Household**; the account saves with no record type and appears on **Organizations**, not **Households**. |
+| 6 | As the staff user, open Accounts and click **New**. | Still no **Household**; the account saves and appears on **Organizations**, not **Households**. |
 | 7 | As the staff user, click **New Household** on BarnCRM Home, save, then edit the household's phone and save. | The household is created and appears on the **Households** tab; the edit saves. |
 | 8 | As the staff user, edit the account from step 6 and try to change its record type. | **Household** is not offered (Change Record Type shows no choice, or is not offered). |
 | 9 | As the staff user, open the household from step 7. On **Members** select **Add Member**, add `Zztest` `Rt`, then open the household's **Addresses** card. | Before the add the panel shows **No Members Yet**; the **Add Member** dialog opens and the new person shows as a tile. **Addresses** shows **No Addresses Yet** with **Add Address**. Nothing asks for a record type. |
@@ -331,7 +331,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | In an org without NPSP, open **BarnCRM Settings**, **People and Households**, tick **Turn on households** and save. | "Your settings are saved." Untick it and save again. |
-| 2 | In the NPSP org, tick **Turn on households** and save. | The save is refused with the reason: NPSP households are still in use, with the steps; after a reload the box is unticked. In first-run setup the **Households** box is unticked and cannot be ticked, and finishing turns the other ticked features on. |
+| 2 | In the NPSP org, tick **Turn on households** and save. | The save is refused with the reason: NPSP households are still in use, with the steps; after a reload the box is unticked. In Start BarnCRM the **Households** box is unticked and cannot be ticked, and starting turns the other ticked features on. |
 | 3 | Adopt every NPSP household (T-HH-21 steps 4 and 5) and try the save again. | Still refused: NPSP's Account Model is still Household Account. |
 | 4 | In NPSP Settings, set **Account Model** to **One-to-One** and save. Return to **People and Households**. | Nothing has changed: **Turn on households** is unticked. |
 | 5 | Tick **Turn on households** and save. | "Your settings are saved." Add a contact: it gets one BarnCRM household, and NPSP makes no household account for it. |

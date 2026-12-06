@@ -2,7 +2,7 @@
  * The BarnCRM home page's Apex surface: how far setup has got, whether automation is
  * paused, and how many errors nobody has looked at.
  *
- * The steps themselves belong to the Setup Assistant, which loads them itself, so the home
+ * The steps themselves belong to Getting Started, which loads them itself, so the home
  * page asks only for the two counters it uses to decide whether the assistant is still the
  * main panel.
  *

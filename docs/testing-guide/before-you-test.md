@@ -46,7 +46,7 @@ Do these in order.
 
 1. **Deploy Core only.** `scripts/org/deploy-packages.sh <alias> --core-only`. Never run it
    without `--core-only`, and never run `create-scratch-org.sh`, `seed-sample-data.sh` or script
-   T-SA-08. Skip the "Deploy the modules", "Load Sample Data" and "Test users" steps below.
+   T-GS-09. Skip the "Deploy the modules", "Load Sample Data" and "Test users" steps below.
    Core alone runs on Contacts and Accounts.
 2. **Work in the BarnCRM apps.** The BarnCRM Contact and Account record pages apply only in the
    BarnCRM apps (App Launcher, **BarnCRM Console** or **BarnCRM Admin Console**, or a module
@@ -70,15 +70,14 @@ Do these in order.
    | BarnCRM Metadata Admin | Only for a test user who is not a BarnCRM Admin and must save custom metadata (BarnCRM Admin already includes it) | When those are done |
    | BarnCRM Bulk Delete | The delete scripts in [Bulk Editor and bulk delete](bulk-update-and-delete.md), on `Bulkdeltest` contacts only | Straight after |
 
-4. **First-run setup and the household catch-up.** The setup window (T-SA-01) shows to every
-   user until someone with **Manage BarnCRM Settings** finishes it, and only that person gets
-   **Finish Setup**; everyone else sees "An administrator needs to finish setting up
-   BarnCRM." If Core was deployed to this sandbox before, open **BarnCRM Settings**,
-   **General** first: if no window shows, setup is finished and T-SA-01 is Skipped.
-   **Warning:** turning **Households** on (in first-run setup or with **Turn on households** on
+4. **Start BarnCRM and the household catch-up.** BarnCRM's automation is held until someone
+   with **Manage BarnCRM Settings** clicks **Start BarnCRM**, step 1 of Getting Started on the
+   home page (T-GS-01). If Core was deployed to this sandbox before, open **Home** first: if
+   step 1 shows **Done**, it was started and T-GS-01 is Skipped.
+   **Warning:** turning **Households** on (in Start BarnCRM or with **Turn on households** on
    **People and Households**) queues a
    background catch-up that gives a household to existing contacts that have none, on real
-   records. That is a bulk change to real data. Decide before you finish setup or switch it on;
+   records. That is a bulk change to real data. Decide before you start BarnCRM or switch it on;
    the household scripts need it on, so run them only in a sandbox you can refresh.
 5. **Create the fixture records first.** Scripts that say Garcia use records that exist only
    in sample data. Create these instead, all with the test prefix **Zztest**, so nothing
@@ -105,8 +104,8 @@ Do these in order.
    match a real person, and never choose a real record in a merge, move, erase or relationship
    step.
 7. **Scripts to skip** (record Skipped, "Core-only real-org sandbox"): every script on the
-   Fundraising (gift syncs included), Gift Syncs, Volunteers, Rollup Builder and Migration Assistant pages (except T-MIG-12 steps 4 to 6, which check Core without BarnCRM Admin and Data Management); T-SA-02 (needs a fresh org) and T-SA-07
-   to T-SA-09 (sample data); T-HH-14 (needs a person account); the Org Optimizer
+   Fundraising (gift syncs included), Gift Syncs, Volunteers, Rollup Builder and Migration Assistant pages (except T-MIG-12 steps 4 to 6, which check Core without BarnCRM Admin and Data Management); T-GS-02 and T-GS-03 (need a fresh org) and T-GS-08
+   to T-GS-10 (sample data); T-HH-14 (needs a person account); the Org Optimizer
    scripts (T-HC-01, T-HC-02, T-HC-08 to T-HC-14, T-HC-17, T-HC-18 and T-HC-20), unless BarnCRM
    Admin and Data Management was deployed too (`--core-only` leaves it out); and the whole smoke list from
    item 16 on. Run smoke items 1 to 15 ([Smoke list](README.md#smoke-list-every-build-about-one-hour)).
@@ -154,8 +153,8 @@ scripts/org/seed-sample-data.sh <alias>
 It loads 200 households, their contacts, 25 organizations, connections and affiliations, and,
 with the modules deployed, gifts, funds, appeals, commitments and volunteer records. It waits
 until every background job has finished, which takes a few minutes with Fundraising installed.
-Loading twice is refused; remove the set first (script T-SA-07 in
-[Setup Assistant](setup-assistant.md) covers removal through the app).
+Loading twice is refused; remove the set first (script T-GS-08 in
+[Getting Started](getting-started.md) covers removal through the app).
 
 Then, with Fundraising installed, open **BarnCRM Settings**, **Rollups**, and select
 **Recalculate**, so giving totals are filled in before you test them.
@@ -250,17 +249,17 @@ The Apex tests follow the same model: each test user is on a profile that holds 
 permission and gets the standard access its sets declare from a permission set the test builds
 (see "Tests run as a user they create" in the contributor guide's CI page).
 
-## Edition Modes
+## Showing the Nonprofit Modules
 
-BarnCRM has two editions: the **Standard Edition** (Core, no nonprofit modules offered) and the
-**Nonprofit Edition** (Core plus Fundraising and the other nonprofit modules). The edition is chosen
-once, in the first-run setup window, and decides what BarnCRM shows and offers; it never
-installs or removes anything. See [Editions](../admin-guide/editions.md).
+BarnCRM comes as two installs: the **Standard Edition** (Core) and the **Nonprofit Edition** (Core
+plus Fundraising and the other nonprofit modules). Which modules BarnCRM offers is decided by
+one choice, **Show Nonprofit Modules**, asked in Start BarnCRM and changed in the Module Manager;
+it never installs or removes anything. See [Module Manager](../admin-guide/module-manager.md).
 
-- Most scripts assume the **Nonprofit Edition**. Choose it the first time you open the app
-  (script T-SA-01 in [Setup Assistant](setup-assistant.md)).
-- Scripts that check what the Standard Edition hides say so in their prerequisites. Switch with
-  **BarnCRM Settings**, **General**, **Edition**, **Change Edition**, and switch back afterwards.
+- Most scripts assume **Show Nonprofit Modules** is ticked, as it is by default (script T-GS-01
+  in [Getting Started](getting-started.md)).
+- Scripts that check what clearing it hides say so in their prerequisites. Clear it with
+  **BarnCRM Settings**, **Modules**, **Show Nonprofit Modules**, and tick it again afterwards.
 
 ## Record Results
 

@@ -1,8 +1,7 @@
 /**
  * The class Core finds by name (in the module catalog's `Extensions__c`) to add
- * Giving's part of the Setup Assistant: the fund and appeal step, the receipt
- * fields and wording of the identity step, and the first gift check on the last step. With
- * these the assistant reads exactly as it did before Core was made neutral.
+ * Giving's part of Getting Started: the fund and appeal step, the receipt fields and wording
+ * of the Organization step, and the first gift check on the Bring In Data step.
  *
  * `@NamespaceAccessible`, public and with a public no-argument constructor, because Core
  * resolves it with `Type.forName`. Each field names the settings object its
@@ -29,10 +28,10 @@ public with sharing class GivingSetupAssistantExtension implements SetupAssistan
 	}
 
 	public List<SetupAssistantService.Step> contributions() {
-		return new List<SetupAssistantService.Step>{ fundAndAppeal(), identity(), verify() };
+		return new List<SetupAssistantService.Step>{ fundAndAppeal(), identity(), firstGift() };
 	}
 
-	/** Step three: the fund and appeal a gift falls back to. */
+	/** The fund and appeal a gift falls back to, after the Households step. */
 	private static SetupAssistantService.Step fundAndAppeal() {
 		return new SetupAssistantService.Step(
 				'funddefaults',
@@ -125,13 +124,13 @@ public with sharing class GivingSetupAssistantExtension implements SetupAssistan
 			);
 	}
 
-	/** Step eight: enter one gift, which proves the chain from donor to household to gift. */
-	private static SetupAssistantService.Step verify() {
+	/** On Bring In Data: enter one gift, which proves the chain from donor to household to gift. */
+	private static SetupAssistantService.Step firstGift() {
 		return new SetupAssistantService.Step(
-				'verify',
+				'data',
 				null,
 				null,
-				BarnHelp.text('Giving', 'Giving_SetupAssistant_VerifyDescription')
+				BarnHelp.text('Giving', 'Giving_SetupAssistant_DataDescription')
 			)
 			.withField(
 				new SetupAssistantService.StepField(

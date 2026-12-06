@@ -36,7 +36,7 @@ Files count against your org's file storage. Reports and dashboards are standard
 ## Turn It On
 
 Governance Hub comes with BarnCRM Core. Tick **Turn on Governance Hub** in BarnCRM Settings,
-**Governance Hub**, and save (or tick it in first-run setup). Turning it on does three things:
+**Governance Hub**, and save (or tick it in Start BarnCRM). Turning it on does three things:
 
 1. Gives you, and every holder of the BarnCRM Admin role, the Governance Hub Admin permission set.
 2. Gives its Staff set to Team Member and Fundraising Staff holders, and its Read Only set to

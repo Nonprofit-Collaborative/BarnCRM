@@ -122,7 +122,7 @@ export default class IntegrationsPanel extends NavigationMixin(LightningElement)
     this.load();
   }
 
-  /** The console calls this after first-run setup finishes, because this row stays mounted. */
+  /** The console calls this after a save, because this row stays mounted. */
   @api
   refresh() {
     return this.load();

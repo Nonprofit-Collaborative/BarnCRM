@@ -308,18 +308,17 @@ public with sharing class OrgShapeDetector {
 	}
 
 	/**
-	 * The coexistence mode this org shape calls for. Nonprofit Cloud
-	 * wins over NPSP: an org with both is a Nonprofit Cloud org that also has the older
-	 * package in it. A mode named after a product is recommended only where that product is
-	 * detected, so an org with Person
-	 * Accounts and neither product is Standalone; its people still get junction membership
-	 * (CoexistenceService.withMembership).
+	 * Which other product this org shape is run next to. Nonprofit Cloud wins over NPSP: an
+	 * org with both is a Nonprofit Cloud org that also has the older package in it. A product
+	 * is named only where it is detected, so an org with Person Accounts and neither product is
+	 * Standalone; its people still get junction membership
+	 * (CoexistenceService.membershipDetectionWouldChoose).
 	 */
 	public static String recommendedCoexistenceMode() {
 		return recommendedCoexistenceMode(detect());
 	}
 
-	/** The same rule for a given shape, so the Setup Assistant can ask it of its own. */
+	/** The same rule for a given shape, so Getting Started can ask it of its own. */
 	public static String recommendedCoexistenceMode(OrgShape shape) {
 		if (shape != null && shape.hasIndustriesNonprofit == true) {
 			return CoexistenceService.MODE_NONPROFIT_CLOUD;

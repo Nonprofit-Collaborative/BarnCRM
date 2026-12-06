@@ -2,7 +2,7 @@
 
 Scripts for jobs, shifts, sign-ups, hours approval, skills and Volunteers access. Setup detail: [Volunteers](../admin-guide/volunteers.md).
 
-Before you start: an org from [Before you test](before-you-test.md), with Core, BarnCRM Rollup Builder and Volunteers deployed and sample data loaded unless a script says otherwise. Volunteers is offered in the **Nonprofit Edition** only: run every script here in that edition (see [Edition modes](before-you-test.md#edition-modes)). Leave **Require hours approval** and **Create hours from attendance** on (the defaults) unless a script says otherwise.
+Before you start: an org from [Before you test](before-you-test.md), with Core, BarnCRM Rollup Builder and Volunteers deployed and sample data loaded unless a script says otherwise. Volunteers is a nonprofit module: run every script here with **Show Nonprofit Modules** ticked (see [Showing the nonprofit modules](before-you-test.md#showing-the-nonprofit-modules)). Leave **Require hours approval** and **Create hours from attendance** on (the defaults) unless a script says otherwise.
 
 ## T-VOL-01: Open the Volunteers App
 

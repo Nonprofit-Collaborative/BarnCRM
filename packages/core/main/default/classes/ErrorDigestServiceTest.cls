@@ -507,7 +507,6 @@ private class ErrorDigestServiceTest {
 				SettingsService.coreFlag('Auto_Create_Households__c'),
 				'Households are still created by default.'
 			);
-			Assert.isNull(SettingsService.coreText('Coexistence_Mode__c'), 'Nobody confirmed a coexistence mode.');
 			Assert.isNull(SettingsService.coreText('Household_Membership_Mode__c'), 'Nobody chose a membership mode.');
 		}
 	}

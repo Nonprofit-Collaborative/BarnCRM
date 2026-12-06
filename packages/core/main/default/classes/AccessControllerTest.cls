@@ -170,6 +170,30 @@ private class AccessControllerTest {
 			// The result was built inside System.runAs(maria), so it carries Maria's id, not
 			// the id of the user running the test.
 			Assert.areEqual(maria.Id, result.currentUserId, 'The page needs to know who is looking at it.');
+			Assert.isTrue(
+				new Set<String>{
+						AccessController.ORGANIZATION_TYPE_SHIPPED,
+						AccessController.ORGANIZATION_TYPE_NONE,
+						AccessController.ORGANIZATION_TYPE_OWN
+					}
+					.contains(result.organizationTypeKind),
+				'The page says which record type new organizations use: ' + result.organizationTypeKind
+			);
+			Assert.isTrue(String.isNotBlank(result.organizationTypeLabel), 'And names it.');
+		}
+	}
+
+	@IsTest
+	static void anOrgThatUsesNoRecordTypeIsToldEveryoneCanCreateOrganizations() {
+		System.runAs(TestUsers.admin()) {
+			SettingsService.setForTest(AccountKinds.KEY_ORGANIZATION_RECORD_TYPE, AccountKinds.NO_RECORD_TYPE);
+			AccessController.AccessResult result = new AccessController.AccessResult();
+
+			Test.startTest();
+			AccessController.fillOrganizationType(result);
+			Test.stopTest();
+
+			Assert.areEqual(AccessController.ORGANIZATION_TYPE_NONE, result.organizationTypeKind, 'No record type');
 		}
 	}
 

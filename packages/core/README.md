@@ -140,7 +140,7 @@ from `Automation_Registry__mdt` and never touches a row the administrator alread
 
 `CorePostInstall` implements `InstallHandler`. It runs after the package is installed and
 after every upgrade. Its first job is to make sure the installing user can open BarnCRM
-Settings; it also sets the recommended coexistence mode, the Automation page's switch rows
+Settings; it also sets the detected household membership mode, the Automation page's switch rows
 and the shipped import templates (the class comment has each).
 
 Without the access step, a fresh install leaves the console read only for everybody, including

@@ -23,7 +23,7 @@ is checked by your rules as usual.
 
 ## How to Turn It On
 
-Households belong to the **Households** feature. Turn it on in first-run setup, or later
+Households belong to the **Households** feature. Turn it on in Start BarnCRM, the first step of Getting Started, or later
 by ticking **Turn on households** on **People and Households** in BarnCRM Settings and saving.
 Untick it to stop household upkeep again. Everything you can change is on the BarnCRM
 Settings page, so nobody needs to open Salesforce Setup.
@@ -124,12 +124,14 @@ person who is stored as an account, and BarnCRM selects it for you when it is in
 and notices your org is shaped that way. It does that only when nobody has chosen a way of
 belonging yet: if you chose the simple way on purpose, because your org has Person Accounts
 switched on but stores everyone as a contact, an install leaves your choice
-alone, and Org Checkup warns you if people stored as accounts appear later.
+alone, and Org Checkup warns you if people stored as accounts appear later. The Households
+step of [Getting Started](getting-started.md) says in one sentence what BarnCRM found: Person
+Accounts, NPSP, or a fresh org.
 
 In the flexible way, a new person stored as an account gets a household of their own when
 they are saved, as a contact does. People stored as accounts who were added while Households
-was off are caught up when it is turned on, along with contacts: see "First-run setup" in
-the BarnCRM Settings guide.
+was off are caught up when it is turned on, along with contacts: see "Getting Started and
+Automation" in the BarnCRM Settings guide.
 
 In the flexible way a contact's account can be an employer, so it is not the household by
 itself. When you save a new contact whose account is a household, though, BarnCRM joins them

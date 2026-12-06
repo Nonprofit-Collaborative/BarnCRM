@@ -11,7 +11,7 @@ Nonprofit Cloud, which needs an entitlement, described below.
 | --------------- | ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
 | Platform only   | `config/scratch-defs/platform-only.json`   | The floor: Core, Giving, Volunteers, Programs, and Funders all work with no Opportunity, Lead, Campaign, Case, or Product objects available. |
 | Sales Cloud     | `config/scratch-defs/sales-cloud.json`     | Standard Sales/Service objects present; the Opportunity Sync and Campaign sync have real targets.                                         |
-| NPSP installed  | `config/scratch-defs/npsp.json`            | Sales Cloud plus NPSP installed; NPSP coexistence mode.                                                                                      |
+| NPSP installed  | `config/scratch-defs/npsp.json`            | Sales Cloud plus NPSP installed; NPSP detected.                                                                                              |
 | Person Accounts | `config/scratch-defs/person-accounts.json` | Person Accounts enabled, simulating the Agentforce Nonprofit shape; junction household mode is required here.                                |
 | Nonprofit Cloud | `config/scratch-defs/nonprofit-cloud.json` | The real Agentforce Nonprofit shape, with the Nonprofit Cloud objects present. Needs an entitled Dev Hub: see below.                          |
 | Multi-currency  | `config/scratch-defs/multi-currency.json`  | Multiple currencies on: amounts, rollups and donor levels in an org whose records carry different currencies. Run once per version (release gate). |
@@ -60,9 +60,9 @@ that org's auth URL in the secret, in place of the current one.
 
 **Most of what this shape would prove is already covered by Person Accounts**, which any Dev
 Hub grants: junction membership, the person account paths through households, naming and
-greetings, relationships, the sample data loader in junction mode. Coexistence mode is a
-setting rather than something inferred at run time, so it can be set explicitly in the Person
-Accounts shape. What genuinely needs this shape is `OrgShapeDetector` answering "is Nonprofit
+greetings, relationships, the sample data loader in junction mode. How people belong to a
+household is a setting, so junction membership can be set explicitly in the Person Accounts
+shape. What genuinely needs this shape is `OrgShapeDetector` answering "is Nonprofit
 Cloud installed" against a real org rather than a stub.
 
 ## A development org that lasts
@@ -91,12 +91,11 @@ That deploys Core only (modules come from `scripts/org/deploy-packages.sh`), ass
 permission sets, and seeds Core's sample data, so the org is
 usable rather than empty.
 
-**Two settings make it behave like an Agentforce Nonprofit org**, and both are set in the app
-rather than by the script, because walking through them is itself worth testing. Open the
-BarnCRM app; the Setup Assistant offers the coexistence mode it detected. Set it to
-Agentforce Nonprofit coexistence, which moves household membership to the junction records
-that person accounts need in the same save. Org Checkup will then report an org shape that
-matches the mode. What still differs from a real Nonprofit Cloud org is that its objects are
+**It behaves like an Agentforce Nonprofit org on its own.** Core's install steps detect Person
+Accounts and set household membership to the junction records that person accounts need,
+unless a membership was already chosen. Open the BarnCRM app and walk through Getting Started,
+which is itself worth testing: its Households step says what was detected, and Org Checkup
+reports the org shape. What still differs from a real Nonprofit Cloud org is that its objects are
 absent, so `OrgShapeDetector` reports them missing; that difference is the reason the
 `nonprofit-cloud` shape exists. When it prints the expiry date, put a reminder in your calendar for
 a day or two before. Re-running the same command refreshes it.

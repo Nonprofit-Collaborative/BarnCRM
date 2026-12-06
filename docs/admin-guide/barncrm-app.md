@@ -22,8 +22,8 @@ organization, so their pages never sit in a nonprofit app. An app shows only the
 modules installed, and each page shows only to the people whose access allows it, so a menu can
 be shorter than the list.
 
-**BarnCRM Console** gives you one home page that tells you what to do next, a setup checklist
-that remembers how far you got, and the places you go most: your households, your people and
+**BarnCRM Console** gives you one home page that tells you what to do next, a Getting Started
+checklist that remembers how far you got, and the places you go most: your households, your people and
 your organizations. **BarnCRM Admin Console** holds every BarnCRM tool and setting in one
 place. **Super Importer**, **Record Finder** and **Bulk Editor** are not in any app's navigation:
 open them from the tiles on the **Data Manager** tab, which also has tiles for **Org Optimizer**
@@ -62,7 +62,7 @@ is the answer to that question. You start in **BarnCRM Console**.
 |---|---|
 | People, households, organizations | **BarnCRM Console** |
 | Record Finder, Import and Bulk Editor | The **Data Manager** tab, in BarnCRM Console or BarnCRM Admin Console |
-| Setup checklist, What's new | The **Home** tab of **BarnCRM Console** |
+| Getting Started, What's new | The **Home** tab of **BarnCRM Console** |
 | Org Checkup | The **Org Checkup** tab in **BarnCRM Admin Console** |
 | BarnCRM Settings, Access, Module Manager, Features | **BarnCRM Settings** tab in **BarnCRM Admin Console** |
 | Org Optimizer, Duplicate Manager, Automation Control, Job History, Sample Data, Error Log | **BarnCRM Admin Console** |
@@ -163,8 +163,8 @@ its own record page from any app, since its module makes that page the org defau
 
   With no module left, leave the folder names out.
 - **Installed as packages**: Salesforce does not let one package add its pages to another
-  package's app, so you add them once by hand. **Home**, **Setup Checklist**, **Modules**
-  lists the pages for each installed module. For each app it names:
+  package's app, so you add them once by hand. **BarnCRM Settings**, **Modules** lists the
+  pages on each installed module's row. For each app it names:
   1. In Setup, open **App Manager** and click **Edit** next to the app.
   2. Open **Navigation Items** and move the listed pages to **Selected Items**. Skip any page
      that is already there.
@@ -200,7 +200,7 @@ person what they can act on:
 | **Welcome to BarnCRM** and the paused automation warning | Everyone |
 | **New Person** button (opens the standard new contact form; the household is made automatically) | People who can create contacts |
 | **New Household** button | People who can create and edit accounts (BarnCRM makes the household for them; nobody needs the Household record type) |
-| **Setup Checklist** (or the **Setup Complete** tile once it is finished) | Administrators |
+| **Getting Started** (or the **Getting Started Complete** tile once it is finished) | Administrators |
 | **Quick Links**: People, Households, Organizations and Record Finder | Everyone |
 | **Import a File** quick link | Anyone who can run an import (create Import Batches) |
 | Module quick links: **Enter a Gift** (Fundraising), **Log Hours** (Volunteers), **Enroll** (Programs, for someone who can create enrollments) | Everyone, while that module is installed and turned on in the Module Manager. Each module's links come from its row in the module catalog (`Quick_Links__c` on BarnCRM Module), never from module code; the one-line description under each comes from Core's in-app help text (BarnHelp), like the other quick links' |
@@ -279,24 +279,22 @@ Maria has just installed BarnCRM and has the sample data loaded. She has the Bar
 Admin role.
 
 1. Open the app launcher, type `BarnCRM`, and choose **BarnCRM Console**. The home page
-   opens with the page header **Welcome to BarnCRM** and the sentence "Start with the setup
-   checklist below.", with Patch waving hello beside it (on a wide screen) and **New Person**
+   opens with the page header **Welcome to BarnCRM** and the sentence "Start with Getting
+   Started below.", with Patch waving hello beside it (on a wide screen) and **New Person**
    and **New Household** on the right.
-2. Read the **Setup Checklist**. It lists every step with a progress ring and a **Done**,
+2. Read **Getting Started**. It lists every step with a progress ring and a **Done**,
    **Skipped** or **To Do** badge, opens the first step you have not finished, and counts how
-   far you have got, for example "3 of 9 steps done" (eight steps with Core alone, nine with
+   far you have got, for example "3 of 6 steps done" (five steps with Core alone, six with
    Fundraising). The steps are guided: each one is done here, on the home page.
-3. The first step, **Choose Your Edition**, is already **Done**: you chose the edition in the
-   first-run setup window, and the step only shows that answer.
-4. The next step, **Confirm How BarnCRM Fits Your Org**, says what it found in
-   your org and recommends a fit. On a fresh org it says "This looks like a fresh org, with
-   no other household model and no Person Accounts. BarnCRM can run on its own." and
-   recommends **Standalone**. If your org uses Person Accounts, it says so plainly, and
-   household membership uses one record per person so that what you already have keeps
-   working. Click **Confirm and Continue**.
+3. The first step, **Start BarnCRM**, checks that Salesforce accepts BarnCRM's settings saves,
+   asks whether to show the nonprofit modules, and turns on the features you leave ticked.
+   Until you click **Start BarnCRM**, BarnCRM's automation is held.
+4. The next step, **Households**, says in one sentence what BarnCRM found in your org. On a
+   fresh org it says "This looks like a fresh org with no other household model and no Person
+   Accounts, so BarnCRM runs on its own." Choose your household names there and save.
 5. Use **Next** and **Skip for Now**, or click any step's name, to move around. Skipping
    does not mark a step done: it moves the step out of the way and offers it to you again
-   next time. The full walkthrough of every step is in [setup-assistant.md](setup-assistant.md).
+   next time. The full walkthrough of every step is in [getting-started.md](getting-started.md).
 6. Use **Quick Links**, icon tiles, to open People, Households, Organizations, Record Finder, Import a
    File, each installed module's links (Enter a Gift, Log Hours, Enroll) or BarnCRM Settings
    without going back to the app launcher. A module link to a tab shows only to someone who
@@ -319,7 +317,7 @@ Admin role.
 That is the whole home page. Five minutes, and you know what is done, what is next, and
 whether anything went wrong.
 
-When every step is done, the checklist collapses to a small **Setup Complete** tile, and
+When every step is done, Getting Started collapses to a small **Getting Started Complete** tile, and
 the welcome sentence points at the tabs instead of the checklist.
 
 ## Working in Console Tabs
@@ -392,8 +390,8 @@ compare it with the page that came with the package.
 - **Treating Skip for now as done.** Skipping moves you on without finishing the step, on
   purpose, so that a step waiting for a module you have not installed does not block you. A
   skipped step is still waiting for you next time.
-- **Reading the checklist as a one-time task.** When every step is done the checklist
-  collapses to a small **Setup Complete** tile with a **Reopen Setup** button. Re-run it
+- **Reading Getting Started as a one-time task.** When every step is done it collapses to a
+  small **Getting Started Complete** tile with a **Reopen Getting Started** button. Re-run it
   whenever your organization changes: a new fiscal year, a new staff member, a new address.
 - **Expecting a record to replace the page.** In the console, a record opens in a tab and
   the page you were on stays open in its own tab. If the screen feels crowded, close the tabs

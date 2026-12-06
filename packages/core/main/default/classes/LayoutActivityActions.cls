@@ -5,7 +5,7 @@
  * without its namespace, so no packaged layout lists them (`check-layout-standard-actions.py`).
  * Core adds them in the customer's org instead, through the Apex Metadata API: it retrieves each
  * wanted layout, appends whichever of the three it lacks after its other actions, and deploys
- * the changed layouts in one container. Only an administrator starts it, from first-run setup
+ * the changed layouts in one container. Only an administrator starts it, from Getting Started
  * or Org Checkup's fix, never an install or upgrade, so an action an administrator removed on
  * purpose stays removed.
  *
@@ -220,7 +220,7 @@ public with sharing class LayoutActivityActions {
 		return jobId;
 	}
 
-	/** The same, for a step that must not fail over it (first-run setup): a refusal is logged. */
+	/** The same, for a step that must not fail over it (Start BarnCRM): a refusal is logged. */
 	public static void startQuietly() {
 		try {
 			start();

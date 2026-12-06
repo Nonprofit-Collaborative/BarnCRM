@@ -23,7 +23,7 @@ public with sharing class AccountKinds {
 	/** The setting's Core key. */
 	public static final String KEY_ORGANIZATION_RECORD_TYPE = 'Organization_Record_Type__c';
 
-	/** Core's own record type for organizations, given to nobody. */
+	/** Core's own record type for organizations, given by every BarnCRM role. */
 	public static final String SHIPPED_RECORD_TYPE = 'BarnCRM_Organization';
 
 	/** Developer names preferred, in this order, among the candidates detection weighs. */
@@ -129,9 +129,9 @@ public with sharing class AccountKinds {
 
 	/**
 	 * Whether the running user can create organizations: always with No record type, otherwise
-	 * when their profile or a permission set gives them the chosen record type. BarnCRM's
-	 * permission sets give no Account record type, so an org that upgraded from a
-	 * version that shipped Organization must give it to its users itself, or choose another one.
+	 * when their profile or a permission set gives them the chosen record type. BarnCRM's roles
+	 * give Core's own `BarnCRM_Organization`; an org's own record type has to be given by the
+	 * org, on a profile or a permission set of its own.
 	 * Import, sample data and Org Checkup ask here, so the user is told why rather than the
 	 * platform refusing the save.
 	 */

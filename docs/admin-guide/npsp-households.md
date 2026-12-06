@@ -35,8 +35,7 @@ a whole adoption later.
 
 Install the optional **BarnCRM Admin and Data Management** package (see [Installing](installing.md)). The
 **Adopt NPSP Households** section then appears under **Households** on the **Migration
-Assistant** tab when BarnCRM detects NPSP in your org, when the coexistence mode is NPSP
-coexistence, or when households were adopted before (so an undo is never hidden). Keep the
+Assistant** tab when BarnCRM detects NPSP in your org, or when households were adopted before (so an undo is never hidden). Keep the
 package installed for as long as you may want to undo an adoption (see
 [Migration Assistant](migration-assistant.md#when-you-are-done)).
 
@@ -83,7 +82,7 @@ contact and custom name go back to what they were.
 ## Then Turn On Households
 
 While NPSP households are in use, BarnCRM's **Households** cannot be turned on: saving **Turn
-on households** says why, and first-run setup does not offer it. Otherwise a
+on households** says why, and Start BarnCRM does not offer it. Otherwise a
 new person could get a BarnCRM household and an NPSP household at once, and NPSP's household
 rollups, soft credits and Opportunity accounts would drift apart from BarnCRM's.
 

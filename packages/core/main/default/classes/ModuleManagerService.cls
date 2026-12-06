@@ -23,7 +23,6 @@ public with sharing class ModuleManagerService {
 	private static final String CORE = 'Core';
 	private static final String TURNED_OFF_KEY = 'Modules_Turned_Off__c';
 	private static final Integer TURNED_OFF_LENGTH = 255;
-	private static final String HIDE_NONPROFIT_KEY = 'Hide_Nonprofit_Modules__c';
 
 	/** A count stops here, so no object is ever too big to count inside the query limits. */
 	@TestVisible
@@ -235,6 +234,12 @@ public with sharing class ModuleManagerService {
 		/** True when it is here but its setup steps never ran, so the page offers Finish Setup (FS1). */
 		@AuraEnabled
 		public Boolean setupPending;
+		/** An installed module's everyday tabs to add to its app, by label, or null. */
+		@AuraEnabled
+		public String staffTabs;
+		/** An installed module's admin tabs to add to BarnCRM Admin Console, by label, or null. */
+		@AuraEnabled
+		public String adminTabs;
 
 		@NamespaceAccessible
 		public String getName() {
@@ -263,7 +268,7 @@ public with sharing class ModuleManagerService {
 		public Boolean capped;
 	}
 
-	/** The modules this org is offered, in the order the Setup Assistant lists them. */
+	/** The modules this org is offered, in catalog order. */
 	@NamespaceAccessible
 	public static List<ModuleStatus> getModules() {
 		Set<String> off = turnedOff();
@@ -282,6 +287,8 @@ public with sharing class ModuleManagerService {
 			row.logo = info.logo;
 			row.iconTab = info.iconTab;
 			row.setupPending = info.present == true && ModuleSetups.isPending(info.name, setupRan);
+			row.staffTabs = info.staffTabs;
+			row.adminTabs = info.adminTabs;
 			row.canSwitch = info.present == true && info.name != CORE;
 			row.status = info.present != true
 				? STATUS_NOT_INSTALLED
@@ -291,23 +298,18 @@ public with sharing class ModuleManagerService {
 		return rows;
 	}
 
-	/**
-	 * Whether the Module Manager lists the nonprofit modules. The stored field is the opposite
-	 * sense, `Hide_Nonprofit_Modules__c`, so a settings row saved before the field existed, or a
-	 * blank value, shows them: only a deliberate tick hides.
-	 */
+	/** Whether the Module Manager lists the nonprofit modules (`ModuleDetectionService`). */
 	public static Boolean showNonprofitModules() {
-		return !SettingsService.coreFlag('Hide_Nonprofit_Modules__c');
+		return ModuleDetectionService.showNonprofitModules();
 	}
 
 	/**
-	 * Saves the Show Nonprofit Modules checkbox, org wide, as its opposite `Hide_Nonprofit_Modules__c`
-	 * through the settings save path, which audits the change. It hides rows only: nothing is
-	 * installed, removed or turned off. The caller checks Manage BarnCRM Settings
-	 * (`ModuleManagerController`).
+	 * Saves the Show Nonprofit Modules checkbox, org wide, through the settings save path, which
+	 * audits the change. It hides rows only: nothing is installed, removed or turned off. The
+	 * caller checks Manage BarnCRM Settings (`ModuleManagerController`, Getting Started).
 	 */
 	public static void setShowNonprofitModules(Boolean show) {
-		SettingsService.saveSystemValue(HIDE_NONPROFIT_KEY, show == false);
+		SettingsService.saveSystemValue(ModuleDetectionService.KEY_SHOW_NONPROFIT_MODULES, show != false);
 	}
 
 	/**

@@ -19,7 +19,7 @@ There is nothing to set up in Salesforce Setup. The three email boxes and the ch
 with Core and are on the person's page as soon as it is installed. The copying belongs to the
 **Preferred Email** feature, which on a new install is off until you turn it on: tick
 **Turn on preferred email** in **BarnCRM Settings**, **People and Households**, and save (or
-leave it ticked in first-run setup); untick it to turn it off again. See
+leave it ticked in Start BarnCRM); untick it to turn it off again. See
 [BarnCRM Settings](barncrm-settings.md#turn-on-switches).
 
 If you never fill any of them in, nothing changes: the ordinary email box keeps whatever

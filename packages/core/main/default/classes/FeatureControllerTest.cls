@@ -1,5 +1,5 @@
 /**
- * First-run setup lists every Core switch with its name, description and state; a tool page
+ * Getting Started lists every Core switch with its name, description and state; a tool page
  * asks whether its tool is on.
  */
 @IsTest(testFor='ApexClass:FeatureController')

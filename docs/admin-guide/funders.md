@@ -35,7 +35,7 @@ year's application from it.
 
 ## Before You Install
 
-- Grants is offered in the **Nonprofit Edition** only (see [Editions](editions.md)).
+- Grants is offered in the **Nonprofit Edition** only (see [Module Manager](module-manager.md)).
 - It needs only BarnCRM Core installed first.
 - It does not need the Programs, Fundraising or Logic Model Builder modules. With Programs installed, a grant
   can name a program; with Fundraising installed, it can name the Giving fund its money is booked to,

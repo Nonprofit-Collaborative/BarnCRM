@@ -23,7 +23,7 @@ when you want it, and nothing of it is kept afterwards except the connection and
 
 ## Before You Install
 
-- Offered in both editions (see [Editions](editions.md)). It needs BarnCRM Core only.
+- Offered in both editions (see [Module Manager](module-manager.md)). It needs BarnCRM Core only.
 - The app you connect must offer an HTTPS API and a key, token, user name and password, or a
   secret webhook address. Create the key in that app first.
 - To save a key you need **BarnCRM Integration Builder Admin** and either **Customize Application** or

@@ -53,9 +53,9 @@ private class SettingsControllerTest {
 				Sort_Order__c = 2
 			),
 			new Setting_Definition__mdt(
-				DeveloperName = 'Coexistence_Mode_Choice',
+				DeveloperName = 'Test_Fit_Choice',
 				MasterLabel = 'How BarnCRM fits your org',
-				Setting_Key__c = 'Coexistence_Mode__c',
+				Setting_Key__c = 'Test_Fit_Choice__c',
 				Section__c = SettingSections.GENERAL,
 				Group__c = 'Organization',
 				Section_Icon__c = 'utility:settings',
@@ -136,7 +136,7 @@ private class SettingsControllerTest {
 				keys.contains(TEXT_KEY),
 				'The naming pattern rows belong to Household upkeep, so they are hidden too'
 			);
-			Assert.isTrue(keys.contains('Coexistence_Mode__c'), 'A row of no feature still shows');
+			Assert.isTrue(keys.contains('Test_Fit_Choice__c'), 'A row of no feature still shows');
 		}
 	}
 
@@ -294,41 +294,6 @@ private class SettingsControllerTest {
 	}
 
 	@IsTest
-	static void offersAProductsCoexistenceModeOnlyWhereThatProductIsDetected() {
-		System.runAs(TestUsers.admin()) {
-			stubDefinitions();
-			OrgShapeDetector.overrideShape = new OrgShapeDetector.OrgShape();
-
-			Test.startTest();
-			List<SettingsController.Option> fresh = coexistenceOptions();
-			SettingsService.saveValues(
-				new Map<String, Object>{ 'Coexistence_Mode__c' => CoexistenceService.MODE_NONPROFIT_CLOUD }
-			);
-			List<SettingsController.Option> saved = coexistenceOptions();
-			Test.stopTest();
-
-			Assert.areEqual(1, fresh.size(), 'An org without Nonprofit Cloud is offered Standalone only');
-			Assert.areEqual(CoexistenceService.MODE_STANDALONE, fresh[0].value, 'Standalone is always there');
-			Assert.areEqual(
-				2,
-				saved.size(),
-				'A mode already saved stays visible, so the choice is never hidden from its maker'
-			);
-		}
-	}
-
-	private static List<SettingsController.Option> coexistenceOptions() {
-		for (SettingsController.SectionModel section : SettingsController.getConsoleModel().sections) {
-			for (SettingsController.SettingModel setting : section.settings) {
-				if (setting.key == 'Coexistence_Mode__c') {
-					return setting.options;
-				}
-			}
-		}
-		return new List<SettingsController.Option>();
-	}
-
-	@IsTest
 	static void findsSettingsByWordsMariaWouldUse() {
 		System.runAs(TestUsers.admin()) {
 			stubDefinitions();
@@ -444,18 +409,6 @@ private class SettingsControllerTest {
 				Module__c = 'Core',
 				Data_Type__c = 'Text',
 				Sort_Order__c = 2
-			),
-			// Detection saves the coexistence mode with the membership mode, and a save needs
-			// a row for every key it writes.
-			new Setting_Definition__mdt(
-				DeveloperName = 'Coexistence_Mode_Choice',
-				MasterLabel = 'How BarnCRM fits your org',
-				Setting_Key__c = CoexistenceService.KEY_COEXISTENCE_MODE,
-				Section__c = SettingSections.GENERAL,
-				Module__c = 'Core',
-				Data_Type__c = 'Picklist',
-				Picklist_Values__c = 'Standalone:On its own;NPSP:Alongside NPSP;NonprofitCloud:Alongside Nonprofit Cloud',
-				Sort_Order__c = 1
 			)
 		};
 	}
@@ -509,7 +462,7 @@ private class SettingsControllerTest {
 				CoexistenceService.membershipModeChosen(),
 				'An unrelated save must not write the household choice'
 			);
-			CoexistenceService.applyRecommendedIfUnset();
+			CoexistenceService.applyDetectedMembershipIfUnset();
 			Assert.areEqual(
 				CoexistenceService.MEMBERSHIP_JUNCTION,
 				CoexistenceService.getMembershipMode(),
@@ -902,19 +855,11 @@ private class SettingsControllerTest {
 			Datetime now = System.now();
 			insert new List<Setting_Change__c>{
 				new Setting_Change__c(
-					Setting_Name__c = SettingsService.CORE_SETTINGS_OBJECT + '.Suite__c',
-					// Logged under a legacy code for the Standard Edition
-					Old_Value__c = 'Community',
-					New_Value__c = ModuleDetectionService.SUITE_NONPROFIT,
-					Changed_By__c = UserInfo.getUserId(),
-					Changed_At__c = now
-				),
-				new Setting_Change__c(
-					Setting_Name__c = SettingsService.CORE_SETTINGS_OBJECT + '.Coexistence_Mode__c',
+					Setting_Name__c = SettingsService.CORE_SETTINGS_OBJECT + '.Test_Fit_Choice__c',
 					Old_Value__c = 'Standalone',
 					New_Value__c = 'Retired',
 					Changed_By__c = UserInfo.getUserId(),
-					Changed_At__c = now.addMinutes(-1)
+					Changed_At__c = now
 				)
 			};
 
@@ -922,19 +867,9 @@ private class SettingsControllerTest {
 			List<SettingsController.ChangeModel> changes = SettingsController.getRecentChanges(5);
 			Test.stopTest();
 
-			Assert.areEqual(2, changes.size(), 'Both changes are listed');
-			Assert.areEqual(
-				System.Label.Core_SuiteChoice_StandardName,
-				changes[0].oldValue,
-				'The old edition reads as the edition picker names it'
-			);
-			Assert.areEqual(
-				System.Label.Core_SuiteChoice_NonprofitName,
-				changes[0].newValue,
-				'The new edition reads as the edition picker names it'
-			);
-			Assert.areEqual('On its own', changes[1].oldValue, 'A choice reads as its label');
-			Assert.areEqual('Retired', changes[1].newValue, 'A value no choice names reads as stored');
+			Assert.areEqual(1, changes.size(), 'The change is listed');
+			Assert.areEqual('On its own', changes[0].oldValue, 'A choice reads as its label');
+			Assert.areEqual('Retired', changes[0].newValue, 'A value no choice names reads as stored');
 		}
 	}
 
@@ -1306,7 +1241,6 @@ private class SettingsControllerTest {
 				effectiveDefaultRow('Test_Digest', 'Error_Digest_Frequency__c', 'Picklist'),
 				effectiveDefaultRow('Test_Retention', 'Error_Log_Retention_Days__c', 'Number'),
 				effectiveDefaultRow('Test_Membership', 'Household_Membership_Mode__c', 'Picklist'),
-				effectiveDefaultRow('Test_Coexistence', 'Coexistence_Mode__c', 'Picklist'),
 				effectiveDefaultRow('Test_Pattern', 'Household_Name_Pattern__c', 'Text'),
 				setupValueRow()
 			};
@@ -1333,11 +1267,6 @@ private class SettingsControllerTest {
 			Assert.isTrue(
 				String.isBlank(SettingsService.coreText('Household_Membership_Mode__c')),
 				'Showing it stores nothing, so detection may still propose the flexible way'
-			);
-			Assert.areEqual(
-				CoexistenceService.MODE_STANDALONE,
-				valueByKey.get('Coexistence_Mode__c'),
-				'The recommended coexistence mode is selected, not an empty box'
 			);
 			Assert.areEqual(
 				'The {LastName} Family',
@@ -1369,12 +1298,10 @@ private class SettingsControllerTest {
 			SettingDefinitionSelector.stubbedRows = new List<Setting_Definition__mdt>{
 				effectiveDefaultRow('Test_Digest', 'Error_Digest_Frequency__c', 'Picklist'),
 				effectiveDefaultRow('Test_Membership', 'Household_Membership_Mode__c', 'Picklist'),
-				effectiveDefaultRow('Test_Coexistence', 'Coexistence_Mode__c', 'Picklist'),
 				effectiveDefaultRow('Test_Auto_Create', CHECKBOX_KEY, 'Checkbox')
 			};
 			OrgShapeDetector.overrideShape = new OrgShapeDetector.OrgShape();
 			Map<String, SettingsController.SettingModel> before = rowsByKey(SettingsController.getConsoleModel());
-			Assert.isTrue(before.get('Coexistence_Mode__c').unsavedDefault, 'Mode not saved');
 			Assert.isTrue(before.get('Household_Membership_Mode__c').unsavedDefault, 'Membership not saved');
 			Assert.isTrue(before.get('Error_Digest_Frequency__c').unsavedDefault, 'Not saved');
 			Assert.isFalse(before.get(CHECKBOX_KEY).unsavedDefault, 'A checkbox is never an unsaved default');
@@ -1382,16 +1309,11 @@ private class SettingsControllerTest {
 				before.get('Household_Membership_Mode__c').detectionMayChange,
 				'Without Person Accounts detection keeps the simple way, so it may be kept'
 			);
-			Assert.isFalse(
-				before.get('Coexistence_Mode__c').detectionMayChange,
-				'The shown mode is the one detection would write'
-			);
 
 			Test.startTest();
 			Map<String, SettingsController.SettingModel> after = rowsByKey(
 				SettingsController.saveSettings(
 					new Map<String, Object>{
-						'Coexistence_Mode__c' => before.get('Coexistence_Mode__c').value,
 						'Household_Membership_Mode__c' => before.get('Household_Membership_Mode__c').value
 					}
 				)
@@ -1399,21 +1321,15 @@ private class SettingsControllerTest {
 			Test.stopTest();
 
 			Assert.areEqual(
-				CoexistenceService.MODE_STANDALONE,
-				CoexistenceService.getCurrentMode(),
-				'Keeping the shown mode confirms exactly that mode'
-			);
-			Assert.areEqual(
 				CoexistenceService.MEMBERSHIP_CONTACT,
 				SettingsService.coreText('Household_Membership_Mode__c'),
 				'Keeping the shown household choice stores exactly that choice'
 			);
 			Assert.areEqual(
-				2,
+				1,
 				SettingsController.getRecentChanges(10).size(),
-				'Each kept default is in the change history, as a choice by hand would be'
+				'A kept default is in the change history, as a choice by hand would be'
 			);
-			Assert.isFalse(after.get('Coexistence_Mode__c').unsavedDefault, 'Now saved');
 			Assert.isFalse(after.get('Household_Membership_Mode__c').unsavedDefault, 'Saved');
 			Assert.isTrue(
 				after.get('Error_Digest_Frequency__c').unsavedDefault,
@@ -1446,36 +1362,6 @@ private class SettingsControllerTest {
 				CoexistenceService.membershipDetectionWouldChoose(),
 				'What detection would write'
 			);
-			Assert.isFalse(
-				rows.get(CoexistenceService.KEY_COEXISTENCE_MODE).detectionMayChange,
-				'The coexistence mode shown is what detection writes, so it may be kept'
-			);
-		}
-	}
-
-	@IsTest
-	static void keepingTheShownCoexistenceModeWritesNothingElse() {
-		System.runAs(TestUsers.admin()) {
-			stubMembershipRows();
-			OrgShapeDetector.OrgShape shape = new OrgShapeDetector.OrgShape();
-			shape.hasPersonAccounts = true;
-			OrgShapeDetector.overrideShape = shape;
-			String shown = rowsByKey(SettingsController.getConsoleModel())
-				.get(CoexistenceService.KEY_COEXISTENCE_MODE)
-				.value;
-
-			Test.startTest();
-			SettingsController.saveSettings(
-				new Map<String, Object>{ CoexistenceService.KEY_COEXISTENCE_MODE => shown }
-			);
-			Test.stopTest();
-
-			Assert.areEqual(shown, CoexistenceService.getCurrentMode(), 'The shown mode is kept');
-			Assert.isFalse(
-				CoexistenceService.membershipModeChosen(),
-				'The console save writes only the mode, as choosing it by hand does'
-			);
-			Assert.areEqual(1, SettingsController.getRecentChanges(10).size(), 'One change, one history row');
 		}
 	}
 

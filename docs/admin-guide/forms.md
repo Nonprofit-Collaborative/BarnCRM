@@ -22,7 +22,7 @@ and the module receives each submission. A module that does this says so on its 
 
 ### Before You Install
 
-- Form Builder is offered in **both editions** (see [Editions](editions.md)).
+- Form Builder is offered in **both editions** (see [Module Manager](module-manager.md)).
 - It needs BarnCRM Core and nothing else.
 
 ### Installing

@@ -110,7 +110,7 @@ One step is left for you, and nothing in the app does it on your behalf:
    is scheduled. The page then shows "Nightly recalculation is scheduled for 2:00 AM." (or
    the hour you chose in **Time of the nightly run**).
 
-Do that on the day you install. The Setup Assistant has no rollup step, so until you click
+Do that on the day you install. Getting Started has no rollup step, so until you click
 it the step stays off, nothing recalculates overnight and Org Checkup reports it (and so does
 the home page's **Needs Attention** card, once Org Checkup has run).
 
@@ -924,7 +924,7 @@ so nothing has to be set up. When either is installed, **Other Rollup Tools** ap
 line per tool:
 
 - at the top of the **Rollup Builder** tab;
-- in the Setup Assistant, on the step that says what BarnCRM found in your org;
+- in Getting Started, on the Households step, which says what BarnCRM found in your org;
 - in the **Modules** section of BarnCRM Settings, when Rollup Builder or Fundraising is installed.
 
 The line reads, for DLRS: "This org also runs DLRS (Declarative Lookup Rollup Summaries). It is

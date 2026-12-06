@@ -34,15 +34,14 @@ public with sharing class SettingsService {
 	/**
 	 * The Core text settings that hold less than the store's 255 characters, by key in lower
 	 * case: what each one's printed and matched uses take (the organization address on receipts
-	 * and letters, a record type or edition name). Every other text setting holds 255.
+	 * and letters, a record type name). Every other text setting holds 255.
 	 */
 	private static final Map<String, Integer> TEXT_LIMITS = new Map<String, Integer>{
 		'organization_city__c' => 40,
 		'organization_country__c' => 80,
 		'organization_postal_code__c' => 20,
 		'organization_state__c' => 80,
-		'organization_record_type__c' => 80,
-		'suite__c' => 20
+		'organization_record_type__c' => 80
 	};
 
 	private static Map<String, Setting_Definition__mdt> cachedCoreDefinitions;
@@ -441,13 +440,10 @@ public with sharing class SettingsService {
 
 	/**
 	 * The Core settings whose blank means "nobody has chosen yet", so they ship no default
-	 * (CoexistenceService reads a blank coexistence mode as unconfirmed and a blank membership
-	 * mode as the only one detection may change). Coexistence mode is still shown with the
-	 * recommended mode selected (see `getEffectiveValue`), nothing stored. The membership mode
-	 * is shown as stored here: `SettingsController.toSetting` shows `householdMembershipMode()`
-	 * for a blank one, display only. Lower-case keys.
+	 * (CoexistenceService reads a blank membership mode as the only one detection may change).
+	 * The membership mode is shown as stored here: `SettingsController.toSetting` shows
+	 * `householdMembershipMode()` for a blank one, display only. Lower-case keys.
 	 */
-	private static final String COEXISTENCE_FIELD = 'coexistence_mode__c';
 	private static final Set<String> SHOWN_AS_STORED = new Set<String>{ 'household_membership_mode__c' };
 	/**
 	 * Text settings that show the org's My Domain address while blank, as `object.field` in
@@ -466,9 +462,7 @@ public with sharing class SettingsService {
 	 *
 	 * Picklist, Number and Text rows are filled in (a setting shows its default until changed,
 	 * never an empty box; every reader treats a blank in these as the default). A checkbox is
-	 * never blank (it shows its default). Coexistence mode,
-	 * whose stored blank means "not confirmed", is shown as the mode detection recommends;
-	 * the stored value stays blank until somebody saves it. A row in `SHOWN_AS_STORED` is shown
+	 * never blank (it shows its default). A row in `SHOWN_AS_STORED` is shown
 	 * as stored. A SetupValue row never comes here: Setup holds its value and it has no default
 	 * of BarnCRM's, so `SettingsController.toSetting` reads it first and returns.
 	 */
@@ -494,9 +488,6 @@ public with sharing class SettingsService {
 		if (!fillable) {
 			// A Core checkbox nothing saved shows its shipped default.
 			return coreDefault(name);
-		}
-		if (COEXISTENCE_FIELD.equals(name)) {
-			return OrgShapeDetector.recommendedCoexistenceMode();
 		}
 		if (SHOWN_AS_STORED.contains(name)) {
 			return stored;
@@ -563,7 +554,7 @@ public with sharing class SettingsService {
 	}
 
 	/**
-	 * Saves the package's own bookkeeping, such as how far the setup checklist has got, in one
+	 * Saves the package's own bookkeeping, such as how far Getting Started has got, in one
 	 * write and with no audit row. A checklist click is not a settings change, and
 	 * auditing it pushed real changes out of the Recent changes list.
 	 */
@@ -652,7 +643,7 @@ public with sharing class SettingsService {
 		if (!changed.isEmpty()) {
 			refuseIfAddressWouldBeIncomplete(changed);
 		}
-		// A Core switch saved from the console or first-run setup brings its automations and
+		// A Core switch saved from the console or Getting Started brings its automations and
 		// setup with it (`FeatureSwitchService.apply`), as the person saving. Those are record
 		// writes, so the store save is held, read back, and sent after them (mixed DML).
 		Map<String, Boolean> switches = requireDefinition
@@ -917,7 +908,7 @@ public with sharing class SettingsService {
 	 * How people belong to a household is the one setting whose change can destroy data:
 	 * there is no migration between the two ways of belonging, so the records one way keeps
 	 * are invisible to the other. The guard lives here because this is the only place the
-	 * value is written, whether from the console, the Setup Assistant, or Org Checkup, and
+	 * value is written, whether from the console, Getting Started, or Org Checkup, and
 	 * it runs before anything is saved, so a refused change leaves the org exactly as it was.
 	 * CoexistenceService owns the reasoning and the wording.
 	 */
@@ -936,7 +927,7 @@ public with sharing class SettingsService {
 	 * postal code all present. The check is made on the address as it would be stored after this
 	 * save, the new values over the stored ones, so a save that touches one part cannot leave the
 	 * rest incomplete. It lives here because this is the one place the parts are written, whether
-	 * from the console, the Setup Assistant or a direct call. Nothing is saved when it refuses.
+	 * from the console, Getting Started or a direct call. Nothing is saved when it refuses.
 	 */
 	private static void refuseIfAddressWouldBeIncomplete(Map<String, Object> changed) {
 		Boolean touched = false;
@@ -1315,11 +1306,8 @@ public with sharing class SettingsService {
 		return String.valueOf(value);
 	}
 
-	public static final String COEXISTENCE_MODE_DEFAULT = 'Standalone';
 	public static final String MEMBERSHIP_MODE_DEFAULT = 'Contact';
 
-	@TestVisible
-	private static final Set<String> COEXISTENCE_MODES = new Set<String>{ 'Standalone', 'NPSP', 'NonprofitCloud' };
 	@TestVisible
 	private static final Set<String> MEMBERSHIP_MODES = new Set<String>{ 'Contact', 'Junction' };
 

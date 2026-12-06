@@ -64,7 +64,7 @@ Batch sizes, run limits and keep-for-days values go in the box `Limits and Reten
 always last on its page and closed until opened, and search still finds and opens it.
 
 A link to Settings may name a page or a box (`c__section=Households`): the console opens the
-page the box is on and scrolls to it. A Setup Assistant step's target is checked the same way
+page the box is on and scrolls to it. A Getting Started step's target is checked the same way
 (`SettingSections.isKnown`).
 
 A tool with a tab of its own has one home: its tab. Its Settings page shows its settings and a

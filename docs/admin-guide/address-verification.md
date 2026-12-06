@@ -14,7 +14,7 @@ against that account's allowance.
 
 ## Before You Install
 
-- Offered in both editions (see [Editions](editions.md)). It needs BarnCRM Core only.
+- Offered in both editions (see [Module Manager](module-manager.md)). It needs BarnCRM Core only.
 - A **Smarty** account (smarty.com). Its free plan has a monthly allowance and needs no billing
   account. Create a **secret key** pair in your Smarty account; you need its **Auth ID** and
   **Auth Token**. Smarty checks United States addresses only.

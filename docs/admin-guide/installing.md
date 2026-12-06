@@ -97,8 +97,8 @@ once: in Setup, search for **Apex Settings**, check **Deploy Metadata from Non-C
 Versions via Apex**, and save. Do it before installing, so the install's own setup can save
 its settings. If you install first, BarnCRM runs on its defaults, every save on BarnCRM Settings
 says it was refused, and Org Checkup reports **Setup never ran for** Core: turn the setting on,
-then choose **Finish Setup** on that finding. The same setting lets first-run setup and Health
-Check add **Log a Call**, **New Task** and **New Event** to BarnCRM's page layouts, which a
+then choose **Finish Setup** on that finding. The same setting lets Start BarnCRM and Org
+Checkup add **Log a Call**, **New Task** and **New Event** to BarnCRM's page layouts, which a
 package cannot ship. An org built by deploying the source needs no change.
 
 ### Step 2: Install
@@ -146,8 +146,8 @@ module's row in **BarnCRM Settings**, **Modules**
 
 ### Step 3: Set It Up
 
-Open the BarnCRM app and follow the first-run setup window and the
-[Setup Assistant](setup-assistant.md). Finishing first-run setup also schedules BarnCRM's
+Open the BarnCRM app and follow [Getting Started](getting-started.md) on the home page. Its
+first step, **Start BarnCRM**, also schedules BarnCRM's
 nightly run as you: a package install schedules no job, because a
 job scheduled during an install would run as Salesforce's install user, who holds no BarnCRM
 permission set.
@@ -215,7 +215,7 @@ instead.
    validation rules to look at before a production install.
 4. Run `scripts/org/deploy-packages.sh trial --core-only`. Each stage prints as it deploys,
    then Core's setup steps run.
-5. Open the BarnCRM app. The first-run setup window opens.
+5. Open the BarnCRM app. The home page opens on Getting Started.
 
 ## 4. Common Mistakes
 

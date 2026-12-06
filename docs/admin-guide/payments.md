@@ -22,7 +22,7 @@ stores them.
 
 ### Before You Install
 
-- Payments is offered in **both editions** (see [Editions](editions.md)).
+- Payments is offered in **both editions** (see [Module Manager](module-manager.md)).
 - It needs BarnCRM Core and nothing else.
 - You need a Stripe account, a PayPal Business account, or both. BarnCRM charges nothing; the
   processor charges its usual fees to your account.

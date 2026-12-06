@@ -38,7 +38,7 @@ takes the apps in a queued job: wait a minute and reload before checking the App
 
 ## T-APP-03: Module Pages Reach the Apps That Host Them
 
-**Purpose:** confirm a source deploy adds each deployed module's pages to the app that hosts them, the Setup Assistant lists them for a package install, and the home page links each module's app.
+**Purpose:** confirm a source deploy adds each deployed module's pages to the app that hosts them, the Module Manager lists them for a package install, and the home page links each module's app.
 **Prerequisites:** an org deployed with `scripts/org/deploy-packages.sh` (Core, Rollup Builder, Fundraising, Mirror, Form Builder, Memberships, Grants and Grantmaking (Scholarships and Awards)); admin user and staff user.
 
 | Step | Action | Expected result |
@@ -48,7 +48,7 @@ takes the apps in a queued job: wait a minute and reload before checking the App
 | 3 | Open **BarnCRM Console**. | After **Data Manager**: **Scholarships Home**, **Award Programs**, **Award Applications**, **Awards** (they are in **BarnCRM Grants** too), then **Forms**, **Form Submissions**. No **Gifts** or **Memberships** tab: those are in their own apps. |
 | 4 | Open **BarnCRM Console**, **Contacts**, a contact with gifts, then a gift from its related list. | The gift opens on the same record page as in **BarnCRM Fundraising**. |
 | 5 | From the App Launcher, search for "BarnCRM Rollup Builder". | No such app is listed; the **Rollup Builder** tab is. |
-| 6 | Open **BarnCRM Console**, **Home**, **Setup Checklist**, **Modules**. | Under **BarnCRM Memberships**: "Add to the module's app if they are not there, or to BarnCRM Console for a module with no app: Memberships Home, Memberships" and "Add to BarnCRM Admin Console: Membership Levels", then the App Manager steps. A module not installed lists no pages. |
+| 6 | Open **BarnCRM Settings**, **Modules**. | On the **BarnCRM Memberships** row: "Add to the module's app if they are not there, or to BarnCRM Console for a module with no app: Memberships Home, Memberships" and "Add to BarnCRM Admin Console: Membership Levels", then the App Manager steps. A module not installed lists no pages. |
 | 7 | Open **BarnCRM Settings**, **Modules** (the Module Manager). | Each installed module shows its logo beside its name. **BarnCRM Fundraising** has an **Open the App** link that opens **BarnCRM Fundraising**; Memberships opens **BarnCRM Members and Partners**; Grantmaking (Scholarships and Awards) opens **BarnCRM Grants**; Form Builder, Portal Builder and **BarnCRM Rollup Builder** have none. |
 | 8 | As staff, open **BarnCRM Console**. | A module page shows only if the staff user's access allows it; no admin page is listed. |
 
@@ -76,19 +76,19 @@ takes the apps in a queued job: wait a minute and reload before checking the App
 
 ## T-APP-05: Home Works From the First Day, on Any Screen
 
-**Purpose:** confirm the Households quick link, the setup checklist on a phone, the first-run
-window's close button and the Storage and Limits icon.
+**Purpose:** confirm the Households quick link, Getting Started on a phone, the held automation
+before Start BarnCRM and the Storage and Limits icon.
 **Prerequisites:** admin; a staff user who has never opened **Households** (a new user is
-best); for step 5, an org where first-run setup is not finished.
+best); for step 5, an org where Start BarnCRM has not been clicked.
 
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | As the new staff user, open the **BarnCRM Console** home page and click the **Households** quick link. | The households list opens, even though the user has no **Households** tab yet. |
 | 1a | Still as staff, look at the welcome and **Quick Links**, then click **New Person**. | The welcome reads "Find someone, add someone new, or pick up where you left off." Quick links are **People**, **Households**, **Organizations** and **Record Finder** (plus **Import a File** for someone who can import, **Enter a Gift** with Fundraising, **Log Hours** with Volunteers and **Enroll** with Programs, each only while its module is installed and on), with no **BarnCRM Settings**. **Enroll** opens a new enrollment; turn Programs off in the Module Manager and reload: **Enroll** is gone. **New Person** opens the new contact form; save a person and a household is made for them. As admin, **BarnCRM Settings** is also listed. |
-| 2 | As admin, in an org where a setup step is still **To Do**, open the home page in the Salesforce mobile app or a browser window about 400 pixels wide. | The **Setup Checklist** is the first card on the page, above the welcome. It shows once. |
+| 2 | As admin, in an org where a setup step is still **To Do**, open the home page in the Salesforce mobile app or a browser window about 400 pixels wide. | **Getting Started** is the first card on the page, above the welcome. It shows once. |
 | 3 | Widen the window past 768 pixels. | The checklist moves to the side column. It shows once. |
-| 4 | In an org where setup is finished, repeat step 2. | The **Setup Complete** tile is at the bottom of the page, not the top. |
-| 5 | In an org where first-run setup is not finished, open the home page as admin, then as staff. | Admin: the setup window's close button is greyed out and Escape does nothing. Staff: "An administrator needs to finish setting up BarnCRM." with a **Close** button; **Close**, the close button and Escape each close the window. |
+| 4 | In an org where setup is finished, repeat step 2. | The **Getting Started Complete** tile is at the bottom of the page, not the top. |
+| 5 | In an org where Start BarnCRM has not been clicked, open the home page as admin, then as staff. | Admin: Getting Started opens on step 1, **Start BarnCRM**, and no window covers the page. Staff: the home page with no window and no Getting Started card. |
 | 6 | Open **Org Optimizer**, **Overview**. | The **Storage and Limits** tile shows an icon, not an empty square. |
 | 7 | Open **BarnCRM Settings**, **Integrations**, in an org without DLRS. | DLRS is not listed. In an org with DLRS installed, it is listed under **Complementary Apps** as **Installed in this org**. |
 

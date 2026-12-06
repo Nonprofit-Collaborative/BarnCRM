@@ -24,7 +24,7 @@ private class HealthCheckServiceTest {
 	}
 
 	@IsTest
-	static void npspOrgReportsNpspDetectedAndRecommendsIt() {
+	static void npspOrgReportsNpspDetected() {
 		System.runAs(TestUsers.admin()) {
 			OrgShapeDetector.overrideShape = shape(true, false, false, false);
 
@@ -37,15 +37,6 @@ private class HealthCheckServiceTest {
 			System.assert(
 				orgShape.getDetail().contains(System.Label.Core_HealthCheck_NpspDetected),
 				'An org with NPSP installed is told, in those words, that NPSP was detected.'
-			);
-			System.assert(
-				orgShape.getDetail().contains(System.Label.Core_CoexistenceMode_Npsp),
-				'The org shape finding names the mode it recommends.'
-			);
-			System.assertEquals(
-				CoexistenceService.MODE_NPSP,
-				CoexistenceService.applyRecommendedIfUnset(),
-				'NPSP detected means the mode defaults to NPSP coexistence.'
 			);
 		}
 	}
@@ -88,57 +79,18 @@ private class HealthCheckServiceTest {
 	}
 
 	@IsTest
-	static void modeUnsetIsAWarningWithAOneClickFix() {
-		System.runAs(TestUsers.admin()) {
-			OrgShapeDetector.overrideShape = shape(false, true, false, false);
-
-			HealthCheckService.Finding finding = find(HealthCheckRunner.run(), 'coexistence_mode_unset');
-
-			System.assertNotEquals(null, finding, 'An unconfirmed mode is reported.');
-			System.assertEquals(
-				HealthCheckService.SEVERITY_WARNING,
-				finding.getSeverity(),
-				'Not confirming a mode is worth knowing about, not an error.'
-			);
-			System.assertEquals(
-				HealthCheckService.FIX_APPLY_RECOMMENDED_MODE,
-				finding.getFixTarget(),
-				'The fix applies the recommendation.'
-			);
-		}
-	}
-
-	@IsTest
-	static void modeThatDoesNotMatchTheOrgIsAWarning() {
-		System.runAs(TestUsers.admin()) {
-			CoexistenceService.setMode(CoexistenceService.MODE_STANDALONE);
-			OrgShapeDetector.overrideShape = shape(true, false, false, false);
-
-			HealthCheckService.Finding finding = find(HealthCheckRunner.run(), 'coexistence_mode_mismatch');
-
-			System.assertNotEquals(null, finding, 'A mode that does not match the org is reported.');
-			System.assertEquals(
-				HealthCheckService.SEVERITY_WARNING,
-				finding.getSeverity(),
-				'A mismatch may be deliberate, so it is a warning.'
-			);
-		}
-	}
-
-	@IsTest
-	static void modeThatMatchesTheOrgIsReportedAsFine() {
+	static void noCoexistenceFindingIsReported() {
 		System.runAs(TestUsers.admin()) {
 			OrgShapeDetector.overrideShape = shape(true, false, false, false);
-			CoexistenceService.setMode(CoexistenceService.MODE_NPSP);
 
-			HealthCheckService.Finding finding = find(HealthCheckRunner.run(), 'coexistence_mode_match');
+			List<HealthCheckService.Finding> findings = HealthCheckRunner.run();
 
-			System.assertNotEquals(null, finding, 'Health Check says when something is right.');
-			System.assertEquals(
-				HealthCheckService.SEVERITY_INFO,
-				finding.getSeverity(),
-				'A matching mode is information.'
-			);
+			for (HealthCheckService.Finding finding : findings) {
+				System.assert(
+					!finding.getKey().startsWith('coexistence_mode'),
+					'Detection proposes the membership mode, so no mode is asked for: ' + finding.getKey()
+				);
+			}
 		}
 	}
 
@@ -146,12 +98,6 @@ private class HealthCheckServiceTest {
 	static void contactMembershipWithPersonAccountsIsAnError() {
 		System.runAs(TestUsers.admin()) {
 			OrgShapeDetector.overrideShape = shape(false, true, false, false);
-			// Saved straight through the settings write: CoexistenceService would now propose
-			// the junction alongside the mode in a Person Accounts org, which is the fix itself.
-			SettingsService.saveValues(
-				SettingsService.CORE_SETTINGS_OBJECT,
-				new Map<String, Object>{ CoexistenceService.KEY_COEXISTENCE_MODE => CoexistenceService.MODE_STANDALONE }
-			);
 
 			HealthCheckService.Finding finding = find(HealthCheckRunner.run(), 'membership_mode_person_accounts');
 
@@ -267,7 +213,7 @@ private class HealthCheckServiceTest {
 	static void junctionMembershipWithPersonAccountsIsNotReported() {
 		System.runAs(TestUsers.admin()) {
 			OrgShapeDetector.overrideShape = shape(false, true, false, false);
-			CoexistenceService.setMode(CoexistenceService.MODE_NONPROFIT_CLOUD);
+			HouseholdTestDataFactory.settings(HouseholdTestDataFactory.MODE_JUNCTION);
 
 			System.assertEquals(
 				null,
@@ -343,19 +289,19 @@ private class HealthCheckServiceTest {
 	}
 
 	@IsTest
-	static void giftSyncIsNotSuggestedOutsideTheNonprofitEdition() {
+	static void giftSyncIsNotSuggestedWhileTheNonprofitModulesAreHidden() {
 		System.runAs(TestUsers.admin()) {
 			OrgShapeDetector.overrideShape = shape(false, false, true, false);
 			HealthCheckOrgShapeChecks.giftSyncInstalledOverride = false;
 			SettingsService.saveValues(
 				SettingsService.CORE_SETTINGS_OBJECT,
-				new Map<String, Object>{ 'Suite__c' => ModuleDetectionService.SUITE_STANDARD }
+				new Map<String, Object>{ ModuleDetectionService.KEY_SHOW_NONPROFIT_MODULES => false }
 			);
 
 			System.assertEquals(
 				null,
 				find(HealthCheckRunner.run(), 'gift_sync_absent'),
-				'The gift syncs come with BarnCRM Nonprofit, so the Standard Edition is not told.'
+				'The gift syncs come with BarnCRM Nonprofit, so an org that hid its modules is not told.'
 			);
 		}
 	}
@@ -367,7 +313,7 @@ private class HealthCheckServiceTest {
 			HealthCheckOrgShapeChecks.giftSyncInstalledOverride = false;
 			SettingsService.saveValues(
 				SettingsService.CORE_SETTINGS_OBJECT,
-				new Map<String, Object>{ 'Suite__c' => ModuleDetectionService.SUITE_NONPROFIT }
+				new Map<String, Object>{ ModuleDetectionService.KEY_SHOW_NONPROFIT_MODULES => true }
 			);
 
 			HealthCheckService.Finding finding = find(HealthCheckRunner.run(), 'gift_sync_absent');
@@ -1111,11 +1057,10 @@ private class HealthCheckServiceTest {
 				failed.getSeverity(),
 				'One check failing is a warning about the report, not an error about the org.'
 			);
-			System.assertNotEquals(null, find(findings, 'org_shape'), 'The other eight answers are still there.');
 			System.assertNotEquals(
 				null,
-				find(findings, 'coexistence_mode_unset'),
-				'Including the ones that come after the failure.'
+				find(findings, 'org_shape'),
+				'The other answers are still there, including the ones that come after the failure.'
 			);
 		}
 	}
@@ -1310,7 +1255,7 @@ private class HealthCheckServiceTest {
 	}
 
 	@IsTest
-	static void reportCarriesTheModesAndThePermission() {
+	static void reportCarriesTheFindingsAndTheSummary() {
 		System.runAs(TestUsers.admin()) {
 			OrgShapeDetector.overrideShape = shape(true, false, false, false);
 
@@ -1319,46 +1264,10 @@ private class HealthCheckServiceTest {
 			Test.stopTest();
 
 			System.assertNotEquals(null, report.getFindings(), 'The report carries the findings.');
-			System.assertEquals(
-				CoexistenceService.MODE_NPSP,
-				report.getRecommendedMode(),
-				'The report says what is recommended.'
-			);
-			System.assertEquals(
-				System.Label.Core_CoexistenceMode_Npsp,
-				report.getRecommendedModeLabel(),
-				'The recommendation is labelled for a person to read.'
-			);
-			System.assertEquals(
-				true,
-				report.getModeNeedsAttention(),
-				'An unconfirmed mode needs attention, which is what shows the button.'
-			);
 			System.assertNotEquals(
 				null,
 				report.getOrgShapeSummary(),
 				'The card summary is on the report, not rebuilt by the component.'
-			);
-		}
-	}
-
-	@IsTest
-	static void modeLabelFallsBackWhenNothingIsSet() {
-		System.runAs(TestUsers.admin()) {
-			System.assertEquals(
-				System.Label.Core_CoexistenceMode_Unset,
-				HealthCheckService.modeLabel(null),
-				'An unset mode reads as unset, never as blank.'
-			);
-			System.assertEquals(
-				System.Label.Core_CoexistenceMode_Standalone,
-				HealthCheckService.modeLabel(CoexistenceService.MODE_STANDALONE),
-				'Standalone has a name a person recognizes.'
-			);
-			System.assertEquals(
-				System.Label.Core_CoexistenceMode_NonprofitCloud,
-				HealthCheckService.modeLabel(CoexistenceService.MODE_NONPROFIT_CLOUD),
-				'Nonprofit Cloud coexistence has a name a person recognizes.'
 			);
 		}
 	}

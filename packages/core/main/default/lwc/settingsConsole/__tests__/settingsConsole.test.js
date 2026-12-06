@@ -1181,48 +1181,6 @@ describe('c-settings-console', () => {
       expect(focus.mock.instances[0].dataset.key).toBe('Include_Deceased_In_Name__c');
     });
 
-    it('asks a mounted panel to refresh after first-run setup finishes', async () => {
-      const general = {
-        canEdit: true,
-        sections: [
-          {
-            name: 'General',
-            settings: [
-              {
-                key: 'Organization_Address_Panel',
-                label: 'Organization Address',
-                description: null,
-                dataType: 'Component',
-                section: 'General',
-                settingsObject: 'BarnCRM_Settings__c',
-                component: 'organizationAddressSettings',
-                navigationTarget: null,
-                helpUrl: null,
-                value: null,
-                checked: false,
-                options: []
-              }
-            ]
-          }
-        ]
-      };
-      getConsoleModel.mockResolvedValue(general);
-      OrganizationAddressSettings.refreshCount = 0;
-      const element = build();
-      await settle();
-      await settle();
-      expect(OrganizationAddressSettings.refreshCount).toBe(0);
-
-      element.shadowRoot
-        .querySelector('c-first-run-setup')
-        .dispatchEvent(new CustomEvent('setupfinished'));
-      await settle();
-      await settle();
-
-      expect(getConsoleModel).toHaveBeenCalledTimes(2);
-      expect(OrganizationAddressSettings.refreshCount).toBe(1);
-    });
-
     // A saved switch can change what a panel shows (Seasonal Addresses schedules the swap the
     // panel below it reports on), so a successful save asks each mounted panel to re-read.
     it('asks a mounted panel to refresh after a save', async () => {

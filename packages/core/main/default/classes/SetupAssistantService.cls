@@ -1,12 +1,14 @@
 /**
- * The setup checklist Maria works through on the home page. It defines the
+ * Getting Started, the setup checklist Maria works through on the home page. It defines the
  * steps, says how each one finishes, and remembers where Maria got to, so that closing the
  * browser in the middle of step four opens on step four tomorrow.
  *
- * Core ships eight neutral steps, the first of which asks which suite. A dependent package adds its own steps, fields
- * and wording through `SetupAssistantExtension`: Giving adds the fund and
- * appeal step and the receipt fields, which makes nine. A step's fields are data, rendered by
- * one Core panel and saved through `SettingsService` on the settings object each field names.
+ * Core ships five steps: Start BarnCRM (whether the nonprofit modules show, and the switches
+ * to turn on; BarnCRM's automation is held until it is done), Households, Access,
+ * Organization and Bring In Data. A dependent package adds its own steps, fields and wording
+ * through `SetupAssistantExtension`: Giving adds the fund and appeal step, the receipt fields
+ * and the first gift check, which makes six. A step's fields are data, rendered by one Core
+ * panel and saved through `SettingsService` on the settings object each field names.
  *
  * A step is finished when the administrator finishes it, or when the setting that step
  * exists to fill in already has a value. A step can also be skipped, which moves it out of
@@ -37,12 +39,13 @@ public with sharing class SetupAssistantService {
 	 */
 	public static final String FIELD_ADDRESS = 'Address';
 
-	/** The coexistence modes. */
-	public static final String MODE_STANDALONE = 'Standalone';
-	public static final String MODE_NPSP = 'NPSP';
-	public static final String MODE_NONPROFIT_CLOUD = 'NonprofitCloud';
+	/**
+	 * The first step, Start BarnCRM. It is finished only by its own Start BarnCRM button
+	 * (`SetupAssistantController.startBarnCRM`), never by Next.
+	 */
+	public static final String STEP_START = 'start';
 
-	/** What detection found, in the order the assistant leads with. */
+	/** What detection found, in the order the Households step leads with. */
 	public static final String SHAPE_PERSON_ACCOUNTS = 'PersonAccounts';
 	public static final String SHAPE_NPSP = 'Npsp';
 	public static final String SHAPE_FRESH = 'Fresh';
@@ -64,7 +67,7 @@ public with sharing class SetupAssistantService {
 	}
 
 	/**
-	 * One step of the setup checklist, as the home page renders it. A dependent package builds
+	 * One step of Getting Started, as the home page renders it. A dependent package builds
 	 * one with the constructor and the `with` methods, because an `@AuraEnabled` field cannot
 	 * also be `@NamespaceAccessible` (dynamic-apex.md section 3).
 	 */
@@ -104,7 +107,7 @@ public with sharing class SetupAssistantService {
 		/** True when saving the panel's fields also moves on to the next step. */
 		@AuraEnabled
 		public Boolean advanceOnSave;
-		/** Where the step sits: Core's are 5, then 10 to 80 in tens; a module fills the gaps. */
+		/** Where the step sits: Core's are 10, 20, 40, 50 and 70; a module fills the gaps. */
 		public Integer sortOrder;
 
 		/** A step, or a contribution to a Core step when the key is one of Core's. */
@@ -325,34 +328,11 @@ public with sharing class SetupAssistantService {
 	}
 
 	/**
-	 * The suite the first step preselects: the one already chosen; otherwise the Nonprofit
-	 * Edition when Giving is installed or NPSP or Nonprofit Cloud is detected; otherwise null,
-	 * so the administrator picks.
+	 * True once Start BarnCRM, the first step, has been done: the switches ticked there are on
+	 * and BarnCRM's automation is no longer held by an unfinished setup.
 	 */
-	public static String recommendedSuite() {
-		String chosen = ModuleDetectionService.chosenSuite();
-		if (chosen != null) {
-			return chosen;
-		}
-		OrgShapeDetector.OrgShape shape = orgShape();
-		Boolean nonprofitProduct = shape != null && (shape.hasNpsp == true || shape.hasIndustriesNonprofit == true);
-		return ModuleDetectionService.isGivingPresent() || nonprofitProduct
-			? ModuleDetectionService.SUITE_NONPROFIT
-			: null;
-	}
-
-	/** The coexistence mode the assistant recommends for what detection found. */
-	public static String recommendedMode() {
-		return OrgShapeDetector.recommendedCoexistenceMode(orgShape());
-	}
-
-	/**
-	 * The modes this org is offered, so the page can offer a different one than the
-	 * recommendation: Standalone, plus a product's mode only where that product is detected,
-	 * plus whatever is saved already (CoexistenceService.availableModes).
-	 */
-	public static List<String> modes() {
-		return CoexistenceService.availableModes(orgShape());
+	public static Boolean isStarted() {
+		return keysIn(PROGRESS_KEY).contains(STEP_START);
 	}
 
 	private static OrgShapeDetector.OrgShape orgShape() {
@@ -362,7 +342,7 @@ public with sharing class SetupAssistantService {
 		try {
 			return OrgShapeDetector.detect();
 		} catch (Exception e) {
-			ErrorLogger.log(e, 'Setup Assistant org shape');
+			ErrorLogger.log(e, 'Getting Started org shape');
 			return null;
 		}
 	}
@@ -445,7 +425,7 @@ public with sharing class SetupAssistantService {
 	}
 
 	/**
-	 * Core's eight steps with every installed extension's contributions merged in, sorted and
+	 * Core's five steps with every installed extension's contributions merged in, sorted and
 	 * numbered. Built once per transaction: the page asks for the steps several times a call.
 	 */
 	private static List<Step> definitions() {
@@ -462,7 +442,7 @@ public with sharing class SetupAssistantService {
 			try {
 				contributed = ((SetupAssistantExtension) found).contributions();
 			} catch (Exception e) {
-				ErrorLogger.log(e, 'Setup Assistant extension');
+				ErrorLogger.log(e, 'Getting Started extension');
 				continue;
 			}
 			for (Step contribution : contributed == null ? new List<Step>() : contributed) {
@@ -536,45 +516,37 @@ public with sharing class SetupAssistantService {
 		return sortOrder == null ? 1000 : sortOrder;
 	}
 
-	/** The eight steps every organization answers, whatever else is installed. */
+	/**
+	 * The five steps every organization answers, whatever else is installed. The sort orders
+	 * leave gaps for a module's steps (Giving's fund and appeal step is 30).
+	 */
 	private static List<Step> coreSteps() {
 		List<Step> steps = new List<Step>();
 		steps.add(
 			new Step(
-					'suite',
-					5,
-					System.Label.Core_SuiteChoice_StepLabel,
-					BarnHelp.text('Core', 'Core_SuiteChoice_StepDescription')
-				)
-				.withTarget(SettingSections.GENERAL)
-				.completedBy(null, 'Suite__c')
-		);
-		steps.add(
-			new Step(
-					'coexistence',
+					STEP_START,
 					10,
-					System.Label.Core_SetupAssistant_Step1Label,
-					BarnHelp.text('Core', 'Core_SetupAssistant_Step1Description')
+					System.Label.Core_SetupAssistant_StartLabel,
+					BarnHelp.text('Core', 'Core_SetupAssistant_StartDescription')
 				)
-				.withTarget(SettingSections.GENERAL)
-				.completedBy(null, 'Coexistence_Mode__c')
+				.withTarget(SettingSections.MODULES)
 		);
 		steps.add(
 			new Step(
-					'naming',
+					'households',
 					20,
-					System.Label.Core_SetupAssistant_Step2Label,
-					BarnHelp.text('Core', 'Core_SetupAssistant_Step2Description')
+					System.Label.Core_SetupAssistant_HouseholdsLabel,
+					BarnHelp.text('Core', 'Core_SetupAssistant_HouseholdsDescription')
 				)
-				// The naming box of People and Households, which the console scrolls to (P1).
+				// The naming box of People and Households, which the console scrolls to.
 				.withTarget(SettingSections.HOUSEHOLD_NAMES)
 				.completedBy(null, 'Household_Name_Pattern__c')
 		);
 		Step access = new Step(
 				'access',
 				40,
-				System.Label.Core_SetupAssistant_Step4Label,
-				BarnHelp.text('Core', 'Core_SetupAssistant_Step4Description')
+				System.Label.Core_SetupAssistant_AccessLabel,
+				BarnHelp.text('Core', 'Core_SetupAssistant_AccessDescription')
 			)
 			.withTarget(SettingSections.ACCESS);
 		access.setupPath = '/lightning/setup/ManageUsers/home';
@@ -582,8 +554,8 @@ public with sharing class SetupAssistantService {
 		Step identity = new Step(
 				'identity',
 				50,
-				System.Label.Core_SetupAssistant_Step5Label,
-				BarnHelp.text('Core', 'Core_SetupAssistant_Step5Description')
+				System.Label.Core_SetupAssistant_OrganizationLabel,
+				BarnHelp.text('Core', 'Core_SetupAssistant_OrganizationDescription')
 			)
 			.withTarget(SettingSections.ORGANIZATION)
 			.completedBy(null, 'Organization_Legal_Name__c')
@@ -609,30 +581,12 @@ public with sharing class SetupAssistantService {
 		steps.add(identity);
 		steps.add(
 			new Step(
-					'modules',
-					60,
-					System.Label.Core_SetupAssistant_Step6Label,
-					BarnHelp.text('Core', 'Core_SetupAssistant_Step6Description')
-				)
-				.withTarget(SettingSections.MODULES)
-		);
-		steps.add(
-			new Step(
 					'data',
 					70,
-					System.Label.Core_SetupAssistant_Step7Label,
-					BarnHelp.text('Core', 'Core_SetupAssistant_Step7Description')
+					System.Label.Core_SetupAssistant_DataLabel,
+					BarnHelp.text('Core', 'Core_SetupAssistant_DataDescription')
 				)
 				.withTarget(SettingSections.IMPORTING)
-		);
-		steps.add(
-			new Step(
-					'verify',
-					80,
-					System.Label.Core_SetupAssistant_Step8Label,
-					BarnHelp.text('Core', 'Core_SetupAssistant_Step8Description')
-				)
-				.withTarget(SettingSections.HEALTH)
 		);
 		return steps;
 	}

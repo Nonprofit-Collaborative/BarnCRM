@@ -1,11 +1,19 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
     <labels>
+        <fullName>Core_SetupAssistant_AccessLabel</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Getting Started: the name of the Access step</shortDescription>
+        <value>Access</value>
+    </labels>
+    <labels>
         <fullName>Core_SetupAssistant_CompleteHeading</fullName>
         <categories>Core</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Setup assistant: heading of the final screen</shortDescription>
+        <shortDescription>Getting Started: heading of the final screen</shortDescription>
         <value>You Are Ready</value>
     </labels>
     <labels>
@@ -13,23 +21,23 @@
         <categories>Core</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Setup assistant: heading of the Hub tile shown once setup is finished</shortDescription>
-        <value>Setup Complete</value>
+        <shortDescription>Getting Started: heading of the Home tile shown once every step is done</shortDescription>
+        <value>Getting Started Complete</value>
     </labels>
     <labels>
-        <fullName>Core_SetupAssistant_ConfirmButton</fullName>
+        <fullName>Core_SetupAssistant_DataLabel</fullName>
         <categories>Core</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Setup assistant: button that puts the chosen coexistence mode in force</shortDescription>
-        <value>Confirm and Continue</value>
+        <shortDescription>Getting Started: the name of the Bring In Data step</shortDescription>
+        <value>Bring In Data</value>
     </labels>
     <labels>
         <fullName>Core_SetupAssistant_DoneBadge</fullName>
         <categories>Core</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Setup assistant: badge on a completed step</shortDescription>
+        <shortDescription>Getting Started: badge on a completed step</shortDescription>
         <value>Done</value>
     </labels>
     <labels>
@@ -37,15 +45,23 @@
         <categories>Core</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Setup assistant: how long setup took; {0} is the number of minutes</shortDescription>
+        <shortDescription>Getting Started: how long setup took; {0} is the number of minutes</shortDescription>
         <value>Time taken: {0} minutes</value>
+    </labels>
+    <labels>
+        <fullName>Core_SetupAssistant_FeaturesQuestion</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Getting Started: question above the switches Start BarnCRM turns on</shortDescription>
+        <value>What should BarnCRM turn on?</value>
     </labels>
     <labels>
         <fullName>Core_SetupAssistant_FinishButton</fullName>
         <categories>Core</categories>
         <language>en_US</language>
         <protected>false</protected>
-        <shortDescription>Setup assistant: button that finishes the last step</shortDescription>
+        <shortDescription>Getting Started: button that finishes the last step</shortDescription>
         <value>Finish</value>
     </labels>
     <labels>
@@ -53,15 +69,23 @@
         <categories>Core</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Setup assistant: the checklist heading</shortDescription>
-        <value>Setup Checklist</value>
+        <shortDescription>Getting Started: the checklist heading</shortDescription>
+        <value>Getting Started</value>
+    </labels>
+    <labels>
+        <fullName>Core_SetupAssistant_HouseholdsLabel</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Getting Started: the name of the Households step</shortDescription>
+        <value>Households</value>
     </labels>
     <labels>
         <fullName>Core_SetupAssistant_LegalNameLabel</fullName>
         <categories>Core</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Setup assistant: the legal name field on the identity step</shortDescription>
+        <shortDescription>Getting Started: the legal name field on the Organization step</shortDescription>
         <value>Legal name, as registered</value>
     </labels>
     <labels>
@@ -69,40 +93,32 @@
         <categories>Core</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Setup assistant: button that opens the sample data panel</shortDescription>
+        <shortDescription>Getting Started: button that opens the sample data panel</shortDescription>
         <value>Load the Sample Data</value>
-    </labels>
-    <labels>
-        <fullName>Core_SetupAssistant_ModeLabel</fullName>
-        <categories>Core</categories>
-        <language>en_US</language>
-        <protected>true</protected>
-        <shortDescription>Setup assistant: the label of the coexistence mode chooser</shortDescription>
-        <value>How BarnCRM fits this org</value>
     </labels>
     <labels>
         <fullName>Core_SetupAssistant_ModuleLearnMore</fullName>
         <categories>Core</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Setup assistant: link from a module to what it does</shortDescription>
+        <shortDescription>Module Manager: link from a module to what it does</shortDescription>
         <value>What this module does</value>
-    </labels>
-    <labels>
-        <fullName>Core_SetupAssistant_ModulePresent</fullName>
-        <categories>Core</categories>
-        <language>en_US</language>
-        <protected>true</protected>
-        <shortDescription>Setup assistant: status of a module that is in this org</shortDescription>
-        <value>Present</value>
     </labels>
     <labels>
         <fullName>Core_SetupAssistant_OpenSectionButton</fullName>
         <categories>Core</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Setup assistant: link to where a step's answers live in Settings</shortDescription>
+        <shortDescription>Getting Started: link to where a step's answers live in Settings</shortDescription>
         <value>Where This Lives in Settings</value>
+    </labels>
+    <labels>
+        <fullName>Core_SetupAssistant_OrganizationLabel</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Getting Started: the name of the Organization step</shortDescription>
+        <value>Organization</value>
     </labels>
     <labels>
         <fullName>Core_SetupAssistant_ProgressFormat</fullName>
@@ -113,27 +129,27 @@
         <value>{0} of {1} steps done</value>
     </labels>
     <labels>
-        <fullName>Core_SetupAssistant_RecommendedLabel</fullName>
-        <categories>Core</categories>
-        <language>en_US</language>
-        <protected>true</protected>
-        <shortDescription>Setup assistant: label in front of the recommended coexistence mode</shortDescription>
-        <value>Recommended for your org</value>
-    </labels>
-    <labels>
         <fullName>Core_SetupAssistant_ReopenButton</fullName>
         <categories>Core</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Setup assistant: button that opens the finished assistant again</shortDescription>
-        <value>Reopen Setup</value>
+        <shortDescription>Getting Started: button that opens the finished checklist again</shortDescription>
+        <value>Reopen Getting Started</value>
+    </labels>
+    <labels>
+        <fullName>Core_SetupAssistant_SaveCheckHeading</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Getting Started: heading above the Setup change that lets settings save</shortDescription>
+        <value>Turn On One Setting in Setup</value>
     </labels>
     <labels>
         <fullName>Core_SetupAssistant_SkipButton</fullName>
         <categories>Core</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Setup assistant: button that moves past a step without finishing it</shortDescription>
+        <shortDescription>Getting Started: button that moves past a step without finishing it</shortDescription>
         <value>Skip for Now</value>
     </labels>
     <labels>
@@ -141,7 +157,7 @@
         <categories>Core</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Setup assistant: badge on a step that was skipped</shortDescription>
+        <shortDescription>Getting Started: badge on a step that was skipped</shortDescription>
         <value>Skipped</value>
     </labels>
     <labels>
@@ -149,71 +165,31 @@
         <categories>Core</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Setup assistant: button that forgets recorded progress and runs setup again</shortDescription>
-        <value>Start Setup Again</value>
+        <shortDescription>Getting Started: button that forgets recorded progress and starts from step one</shortDescription>
+        <value>Start Over</value>
     </labels>
     <labels>
-        <fullName>Core_SetupAssistant_Step1Label</fullName>
+        <fullName>Core_SetupAssistant_StartButton</fullName>
         <categories>Core</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Setup assistant: the name of step one</shortDescription>
-        <value>Confirm How BarnCRM Fits Your Org</value>
+        <shortDescription>Getting Started: button that saves step one and starts BarnCRM's automation</shortDescription>
+        <value>Start BarnCRM</value>
     </labels>
     <labels>
-        <fullName>Core_SetupAssistant_Step2Label</fullName>
+        <fullName>Core_SetupAssistant_StartLabel</fullName>
         <categories>Core</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Setup assistant: the name of step two</shortDescription>
-        <value>Confirm How Households Are Named</value>
-    </labels>
-    <labels>
-        <fullName>Core_SetupAssistant_Step4Label</fullName>
-        <categories>Core</categories>
-        <language>en_US</language>
-        <protected>true</protected>
-        <shortDescription>Setup assistant: the name of step four</shortDescription>
-        <value>Give Your Colleagues Access</value>
-    </labels>
-    <labels>
-        <fullName>Core_SetupAssistant_Step5Label</fullName>
-        <categories>Core</categories>
-        <language>en_US</language>
-        <protected>true</protected>
-        <shortDescription>Setup assistant: the name of step five</shortDescription>
-        <value>Set Your Organization's Identity</value>
-    </labels>
-    <labels>
-        <fullName>Core_SetupAssistant_Step6Label</fullName>
-        <categories>Core</categories>
-        <language>en_US</language>
-        <protected>true</protected>
-        <shortDescription>Setup assistant: the name of step six</shortDescription>
-        <value>Choose Which Modules to Turn On</value>
-    </labels>
-    <labels>
-        <fullName>Core_SetupAssistant_Step7Label</fullName>
-        <categories>Core</categories>
-        <language>en_US</language>
-        <protected>true</protected>
-        <shortDescription>Setup assistant: the name of step seven</shortDescription>
-        <value>Bring In Your Data</value>
-    </labels>
-    <labels>
-        <fullName>Core_SetupAssistant_Step8Label</fullName>
-        <categories>Core</categories>
-        <language>en_US</language>
-        <protected>true</protected>
-        <shortDescription>Setup assistant: the name of step eight</shortDescription>
-        <value>Check That Everything Works</value>
+        <shortDescription>Getting Started: the name of step one</shortDescription>
+        <value>Start BarnCRM</value>
     </labels>
     <labels>
         <fullName>Core_SetupAssistant_ToDoBadge</fullName>
         <categories>Core</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Setup assistant: badge on a step that is not finished</shortDescription>
+        <shortDescription>Getting Started: badge on a step that is not finished</shortDescription>
         <value>To Do</value>
     </labels>
 </CustomLabels>

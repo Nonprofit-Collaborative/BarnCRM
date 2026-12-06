@@ -462,11 +462,7 @@ private class NpspHouseholdAdoptionTest {
 				adoptionRowShown(),
 				'the panel follows isOffered'
 			);
-			Assert.areEqual(
-				CoexistenceService.MODE_NPSP.equals(CoexistenceService.getCurrentMode()),
-				NpspHouseholdAdoptionService.isOffered(),
-				'otherwise only in NPSP mode, with no rows yet'
-			);
+			Assert.isFalse(NpspHouseholdAdoptionService.isOffered(), 'no NPSP and nothing adopted yet');
 		}
 	}
 }
