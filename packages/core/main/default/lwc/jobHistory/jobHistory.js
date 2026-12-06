@@ -239,6 +239,9 @@ export default class JobHistory extends NavigationMixin(LightningElement) {
   /** Which kinds this placement lists, comma separated (Import, Update, Delete, Backup, Files, Run); blank is all. */
   @api kinds;
 
+  /** Inside a page that already shows the title (the Job History tab): the card leaves out its own title and icon. */
+  @api embedded = false;
+
   labels = {
     show: SHOW,
     empty: EMPTY,
@@ -420,6 +423,14 @@ export default class JobHistory extends NavigationMixin(LightningElement) {
   /** Nothing renders for a person who may see none of the kinds this placement lists. */
   get visible() {
     return this.loading || this.allowedKinds.length > 0 || Boolean(this.errorMessage);
+  }
+
+  get cardTitle() {
+    return this.embedded ? undefined : this.heading;
+  }
+
+  get cardIcon() {
+    return this.embedded ? undefined : 'standard:data_integration_hub';
   }
 
   get heading() {

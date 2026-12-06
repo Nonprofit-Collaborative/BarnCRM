@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <CustomTab xmlns="http://soap.sforce.com/2006/04/metadata">
   <description>
-    Org Optimizer: what in the org needs attention, in sections loaded only when opened (data
-    quality checks, duplicates, field usage, Org Checkup). API name kept from Data Hygiene.
+    Org Optimizer: what in the org needs attention, in sections loaded only when opened (Data
+    Quality, Field Usage, Data Dictionary, Errors, Access Explorer).
   </description>
   <label>Org Optimizer</label>
   <lwcComponent>orgOptimizer</lwcComponent>

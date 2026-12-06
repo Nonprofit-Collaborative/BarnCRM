@@ -29,7 +29,7 @@ Python 3.
 | 2 | Run `python3 scripts/org/install-precheck.py <alias>-bare --modules core`. | The packages listed are `core` only. |
 | 3 | Read the Names lines. | "FAIL  Names: 1 CustomField name(s) the org already uses" with `Contact.Deceased__c` below it. |
 | 4 | Read the last line. | "Result: 1 fail, ..." and "Fix every FAIL before installing."; the exit status is 1. |
-| 5 | Run it with `--modules giving`. | The packages listed are `core, rollups, giving`: the ones Fundraising needs are added. |
+| 5 | Run it with `--modules nonprofit`. | The packages listed are `core, rollups, nonprofit`: the ones BarnCRM Nonprofit needs are added. |
 
 **Cleanup:** delete the scratch org.
 
@@ -54,10 +54,10 @@ to run before the namespace exists.
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | Run `scripts/org/package-upgrade-test.sh --from HEAD --to HEAD`. | "Refusing to run: the namespace in sfdx-project.json is empty." and the exit status is 2. Nothing is created. |
-| 2 | Run it again with `--plan --shapes platform,npc`. | "PLAN ONLY: nothing below is run, created or written." The packages are listed Core first, Rollup Builder before Fundraising and Volunteers. A Readiness list follows, with MISSING lines (namespace, package aliases). Exit status 0. |
+| 2 | Run it again with `--plan --shapes platform,npc`. | "PLAN ONLY: nothing below is run, created or written." The packages are listed Core first, then Rollup Builder, then Nonprofit. A Readiness list follows, with MISSING lines (namespace, package aliases). Exit status 0. |
 | 3 | Read the N-1 path line. | "REFUSED for managed (a beta cannot be upgraded)". |
 | 4 | Add `--promote-from` and read the Versions section. | A `promote-n1` step after each `build-n1` step, each with "PROMOTION IS PERMANENT". |
-| 5 | Run with `--plan --type unlocked --packages giving --shapes platform`. | Only Core, Rollup Builder and Fundraising. A `setup-n1` and a `setup-n` step for each, after the installs and after the upgrades. |
+| 5 | Run with `--plan --type unlocked --packages nonprofit --shapes platform`. | Only Core, Rollup Builder and Nonprofit. A `setup-n1` and a `setup-n` step for each, after the installs and after the upgrades. |
 | 6 | Run `git worktree list` before and after step 2. | The same list: the plan added nothing. |
 
 ## T-INST-05: After a Real Package Upgrade

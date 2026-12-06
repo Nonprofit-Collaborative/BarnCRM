@@ -318,14 +318,14 @@ function model(canEdit) {
         ]
       },
       {
-        name: 'Health',
+        name: 'Org Checkup',
         settings: [
           {
             key: 'Health_Check_Panel',
             label: 'Org Checkup',
             description: 'What BarnCRM found in your org.',
             dataType: 'Component',
-            section: 'Health',
+            section: 'Org Checkup',
             settingsObject: 'BarnCRM_Settings__c',
             component: 'notAComponentInThisBuild',
             navigationTarget: null,
@@ -853,7 +853,7 @@ describe('c-settings-console', () => {
 
   it('says so plainly when the module that brings a panel is not installed', async () => {
     const element = build();
-    openSection('Health');
+    openSection('Org Checkup');
     await settle();
 
     const notice = element.shadowRoot.querySelector('p[role="status"]');

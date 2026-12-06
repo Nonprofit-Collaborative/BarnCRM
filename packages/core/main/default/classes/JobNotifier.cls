@@ -35,7 +35,7 @@ public with sharing class JobNotifier {
 	public static final String SECTION_ADDRESSES = 'Addresses';
 	@NamespaceAccessible
 	public static final String SECTION_ROLLUPS = 'Rollups';
-	public static final String SECTION_HEALTH = 'Health';
+	public static final String SECTION_HEALTH = 'Org Checkup';
 
 	private static final String SETTINGS_TAB = 'BarnCRM_Settings';
 	@TestVisible

@@ -19,8 +19,10 @@ done in Setup, Getting Started on the BarnCRM home page sends you there with ins
 and the section of this page that depends on it says so at the top (see "When a section
 needs a change in Setup" below).
 
-No module has a settings tab of its own: a module's settings are a section of this page, for
-example **Rollups** (see [Rollups](rollups.md#how-the-nightly-run-works)) and **Volunteers**.
+A module's settings are a section of this page, for example **Rollups** (see
+[Rollups](rollups.md#how-the-nightly-run-works)) and **Volunteers**. Two modules also have a
+settings page for setup tools: **Programs Settings** and **Fundraising Settings**, the latter
+also a tab in the BarnCRM Fundraising app.
 
 The footer of the page has a **Report a Problem or Give Feedback** link. It opens the
 BarnCRM support page on GitHub in a new tab.
@@ -105,10 +107,12 @@ so to hide it, change the profile's tab setting in Setup.
 
 ## Modules
 
-Modules are separate packages, not installed with Core. The **Modules** section is the
+Modules come in packages that are not installed with Core: some packages hold one module,
+BarnCRM Nonprofit holds six, BarnCRM Forms and Portals two and BarnCRM Admin and Data
+Management four. The **Modules** section is the
 [Module Manager](module-manager.md): it lists each module, installs one through Salesforce's
-installer, and links an installed module to its own app. No module app has a Settings tab: a
-module's settings are its section on this page.
+installer, and links an installed module to its own app. A module's settings are its section
+on this page; Programs Settings and Fundraising Settings are module pages for setup tools.
 
 ## A Five-Minute Walkthrough
 
@@ -117,11 +121,14 @@ Start with the sample data loaded. Steps 1 to 6 are Maria. Step 7 is David.
 1. Open the app launcher, type `BarnCRM`, and choose **BarnCRM Admin Console**. It opens on the **BarnCRM Settings** tab.
 2. The console opens with the section list on the
    left and the first section showing on the right. The page name shows once, in the page
-   header. The sections are listed in groups: **Organization** (General, Organization),
-   **People** (People and Households, Addresses, Form Builder, Portals), **Data** (Import,
-   Duplicate Manager, Rollups, Org Optimizer, Advanced Reporting), **Fundraising** (Fundraising, Receipts, Grants),
-   **Programs** (Programs, Logic Model Builder, Volunteers, Events) and
-   **System** (Modules, Access, Automation, Integrations, Health, Error Log). A section a
+   header. The sections are listed in groups: **Organization** (General, Organization,
+   Governance Hub), **People** (People and Households, Addresses, and with the module installed
+   Forms, Portals, Memberships), **Data** (Import, Duplicate Manager, Field History, and with the
+   module installed Rollups, Org Optimizer, Advanced Reporting), **Fundraising** (Fundraising,
+   Receipts, Grants, Grantmaking, and Payments with Payments installed),
+   **Programs** (Programs, Logic Model Builder, Volunteers, and with the module installed
+   Events, Projects) and
+   **System** (Modules, Access, Automation, Integrations, Org Checkup, Error Log). A section a
    module adds that is not in these groups is listed under **More**, before System, so Error
    Log is always last. On a phone or other narrow screen the list is replaced by a
    **Section** box at the top of the page: choose a section there, and the page moves to that
@@ -210,7 +217,7 @@ Open Integration Builder) with nothing to save, so it has no save bar.
 
 Each section's page groups its settings into boxes. A box shows only when it has a setting
 to show, so nothing is ever hidden by the grouping. A section not listed here, such as
-Modules, Duplicate Manager, Automation, Access, Integrations or Health, shows one box headed
+Modules, Duplicate Manager, Automation, Access, Integrations or Org Checkup, shows one box headed
 with the section's name.
 
 | Section | Boxes, in order |
@@ -240,9 +247,9 @@ history, Error Log entries, field history and setting change history. A module w
 the same kind (Org Optimizer, Portals, Forms, Payments, Projects) has its own Limits and
 Retention box on its section.
 
-### Health and Error Log
+### Org Checkup and Error Log
 
-Each of these tools has one home: its own tab. The **Health** section holds an **Open Org
+Each of these tools has one home: its own tab. The **Org Checkup** section holds an **Open Org
 Checkup** button that opens the **Org Checkup** tab, with the last run and a way to run it
 again; every BarnCRM role has that tab. The **Error Log** section starts with an **Open Error
 Log** button that opens the **Error Log** tab, shown to anyone who can read the Error Log; the
@@ -328,8 +335,8 @@ BarnCRM's role permission sets give the **BarnCRM Organization** record type, so
 BarnCRM role can create organizations with it. When you choose a record type of your own, the
 people who create organizations need it from their profile or a permission set of your own; the
 Access page says who can create organizations and links to Setup. Without it, import
-rejects the rows that would create an organization, sample data refuses to load, and Health
-Check warns **You Cannot Use the Record Type for Organizations**, each naming the record type.
+rejects the rows that would create an organization, sample data refuses to load, and Org
+Checkup warns **You Cannot Use the Record Type for Organizations**, each naming the record type.
 
 ## You Never Type an Identifier
 

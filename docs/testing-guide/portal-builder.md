@@ -1,8 +1,8 @@
 # Portal Builder
 
-Scripts for the optional BarnCRM Portal Builder module, part of the BarnCRM Form Builder and Portals package: signing in by emailed code, the second factor, lockout, template pages scoped to the person, and staff ending sessions. Setup detail: [Portal Builder](../admin-guide/portal-builder.md).
+Scripts for the optional BarnCRM Portal Builder module, part of the BarnCRM Forms and Portals package: signing in by emailed code, the second factor, lockout, template pages scoped to the person, and staff ending sessions. Setup detail: [Portal Builder](../admin-guide/portal-builder.md).
 
-Before you start: an org from [Before you test](before-you-test.md), with Core and BarnCRM Form Builder and Portals deployed and sample data loaded, the integration user and External Client App set up as the Admin Guide describes, and **Portal sign-in** turned on in BarnCRM Settings, **Portals**. Calls are made with `curl` against `/services/apexrest/barncrm/portal/v1/`, using an access token from the client credentials flow, or through the WordPress plugin. Use a test inbox you can read.
+Before you start: an org from [Before you test](before-you-test.md), with Core and BarnCRM Forms and Portals deployed and sample data loaded, the integration user and External Client App set up as the Admin Guide describes, and **Portal sign-in** turned on in BarnCRM Settings, **Portals**. Calls are made with `curl` against `/services/apexrest/barncrm/portal/v1/`, using an access token from the client credentials flow, or through the WordPress plugin. Use a test inbox you can read.
 
 ## T-PB-01: Sign In With the Emailed Code
 
@@ -223,8 +223,8 @@ Before you start: an org from [Before you test](before-you-test.md), with Core a
 
 ## T-PB-20: One Install Sets Up Form Builder and Portal Builder
 
-**Purpose:** confirm that installing BarnCRM Form Builder and Portals runs the setup of both modules.
-**Prerequisites:** admin; an org with Core and BarnCRM Form Builder and Portals just installed; a second user who holds BarnCRM Admin.
+**Purpose:** confirm that installing BarnCRM Forms and Portals runs the setup of both modules.
+**Prerequisites:** admin; an org with Core and BarnCRM Forms and Portals just installed; a second user who holds BarnCRM Admin.
 **Smoke:** no
 
 | Step | Action | Expected result |

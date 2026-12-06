@@ -69,7 +69,7 @@ active and its BarnCRM copy not yet made. T-MIG-06 needs an org with NPSP.
 ## T-MIG-05: Only Administrators Can Run a Kit
 
 **Purpose:** confirm the server refuses a migration action without Manage BarnCRM Settings.
-**Prerequisites:** the org with DLRS; a test user with the Staff role and no Manage BarnCRM Settings.
+**Prerequisites:** the org with DLRS; a test user with the Team Member role and no Manage BarnCRM Settings.
 
 | Step | Action | Expected result |
 |---|---|---|

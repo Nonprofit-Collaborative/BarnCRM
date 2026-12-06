@@ -197,7 +197,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core, 
 
 **Cleanup:** None (step 3 restores the job).
 
-## T-VOL-13: Inactive List Views for Jobs, Skills and Letter Templates
+## T-VOL-13: Inactive List Views for Jobs, Skills and Document Templates
 
 **Purpose:** jobs, skills and letter templates open with All, Active and Inactive views.
 **Prerequisites:** volunteer coordinator or admin, sample data loaded.

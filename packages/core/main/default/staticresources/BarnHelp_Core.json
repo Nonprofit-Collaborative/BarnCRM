@@ -511,6 +511,8 @@
     "Core_DataJobs_ShowBackups": "Backup Set runs",
     "Core_DataJobs_ShowFiles": "Files imports",
     "Core_JobHistory_RunSummary": "{0} processed, {1} with errors.",
+    "Core_JobHistory_Purpose": "Every data job and job run in one list, with undo where a job allows it.",
+    "Core_JobHistory_Help": "Newest first, each row with its status, counts and dates. Use Show to list one kind of job. Undo appears beside a data job that can be undone, and asks you to confirm first.",
     "Core_DataManager_Back": "Back to Data Manager",
     "Core_ArchiveAndBackup_Title": "Archive and Backup",
     "Core_ArchiveAndBackup_Intro": "Save records to files, move old records out of their objects, and find archived records again.",

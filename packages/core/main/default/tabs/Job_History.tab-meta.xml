@@ -6,6 +6,6 @@
     list, filterable by kind, with each data job's undo.
   </description>
   <label>Job History</label>
-  <lwcComponent>jobHistory</lwcComponent>
+  <lwcComponent>jobHistoryPage</lwcComponent>
   <motif>Custom36: Train</motif>
 </CustomTab>

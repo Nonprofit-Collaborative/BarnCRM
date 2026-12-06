@@ -12,7 +12,7 @@ says in writing exactly who it counts.
 - **First to Second Gift Conversion**: of the people whose first gift fell in a completed
   fiscal year, how many have given a second one.
 
-They arrive with the Fundraising package, in the same **BarnCRM Fundraising** folder as the
+They arrive with the BarnCRM Nonprofit package (Fundraising module), in the same **BarnCRM Fundraising** folder as the
 dashboard reports, and they need no building and no filters set. They are ordinary
 Salesforce reports: open one, change a filter, save a copy of your own.
 

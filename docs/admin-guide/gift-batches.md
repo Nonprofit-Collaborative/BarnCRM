@@ -23,7 +23,7 @@ gift entered on Quick Gift Entry does.
 
 ## How to Turn It On
 
-Nothing to install and no Setup step. Gift batches arrive with the Fundraising package.
+Nothing to install and no Setup step. Gift batches arrive with the BarnCRM Nonprofit package (Fundraising module).
 
 1. Open the **BarnCRM Fundraising** app from the app launcher. **Gift Batches** is one of its tabs.
 2. Check that a default fund is set: **BarnCRM Settings**, then **Fundraising**, **Default

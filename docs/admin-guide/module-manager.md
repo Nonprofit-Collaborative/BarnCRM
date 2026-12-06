@@ -15,7 +15,8 @@ here; Core has none. The badge comes
 from the **Beta** checkbox on the module's record in the module catalog (BarnCRM Module custom
 metadata): clear it on a record and that module's badge goes away.
 
-Every module is a separate package. A module that is not installed leaves nothing behind in
+Modules come in packages: some packages hold one module, BarnCRM Nonprofit holds six,
+BarnCRM Forms and Portals two and BarnCRM Admin and Data Management four. A module that is not installed leaves nothing behind in
 your org. BarnCRM never installs or removes a package for you: Salesforce does not let one
 app do that, and you should see and approve what goes into your org.
 
@@ -39,11 +40,11 @@ Core, for any organization. The **Nonprofit Edition** is Core with the nonprofit
 modules this list offers is decided by one choice, **Show Nonprofit Modules**, asked in the first
 step of [Getting Started](getting-started.md) and changed here at any time.
 
-The list starts with Core and the 11 modules every organization can use: BarnCRM Rollup
-Builder, BarnCRM Events, BarnCRM Form Builder, BarnCRM Portal Builder, BarnCRM Address
-Verification, BarnCRM Payments, BarnCRM Memberships, BarnCRM Projects, BarnCRM Advanced
-Reporting, BarnCRM Migration (the Migration Assistant) and BarnCRM Org Optimizer. BarnCRM Form
-Builder and BarnCRM Portal Builder are the two areas of one package, **BarnCRM Form Builder and
+The list starts with Core and the 12 modules every organization can use: BarnCRM Rollup
+Builder, BarnCRM Events, BarnCRM Form Builder, BarnCRM Portal Builder, BarnCRM Integration
+Builder, BarnCRM Address Verification, BarnCRM Payments, BarnCRM Memberships, BarnCRM Projects,
+BarnCRM Advanced Reporting, BarnCRM Migration Assistant and BarnCRM Org Optimizer. BarnCRM Form
+Builder and BarnCRM Portal Builder are the two areas of one package, **BarnCRM Forms and
 Portals**.
 
 The nonprofit modules (Fundraising, Volunteers, Programs, Logic Model Builder, Grants and
@@ -72,9 +73,9 @@ Admin Console**, Events
 and Projects have their own apps (**BarnCRM Events**, **BarnCRM Projects**);
 Memberships shares **BarnCRM Members and Partners** with Core's Governance Hub; Grantmaking (Scholarships and Awards) joins **BarnCRM Grants**. Form Builder, Portal Builder and BarnCRM Integration Builder have no app: their
 pages are in **BarnCRM Console** and **BarnCRM Admin Console** (see
-[The BarnCRM Apps](barncrm-app.md)). No module app has a Settings tab: Volunteers' settings are the **Volunteers** section of
-BarnCRM Settings, and the BarnCRM Fundraising app has no Settings tab. (Some module settings
-still show in BarnCRM Settings.) Core's own
+[The BarnCRM Apps](barncrm-app.md)). Module settings are sections of BarnCRM Settings (Volunteers' settings are the **Volunteers**
+section). Two modules also have a settings page for setup tools: **Programs Settings** and
+**Fundraising Settings**, which is also a tab in the BarnCRM Fundraising app. Core's own
 features are turned on and off with their own **Turn on** settings instead (see
 [BarnCRM Settings, Turn On Switches](barncrm-settings.md#turn-on-switches)).
 

@@ -79,7 +79,7 @@ place it:
 1. Keep `Section__c`. If it names a box rather than a page (`Households`, `Relationships`), set
    `Section__c` to the page (`People and Households`) and `Box__c` to the box it named.
 2. Add `Group__c`: the group of the page (Fundraising for Fundraising, Data for Rollups and
-   Import, System for Access, Automation, Health and Error Log; see a row already on the page).
+   Import, System for Access, Automation, Org Checkup and Error Log; see a row already on the page).
 3. Add `Box__c`: the box the row belongs in on that page. Leave it blank on a page with no
    boxes. Use `Limits and Retention` for a batch size, run limit or keep-for-days value.
 4. A row that starts a new page also sets `Section_Icon__c` and `Section_Order__c`.
