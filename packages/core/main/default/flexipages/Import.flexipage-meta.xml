@@ -17,8 +17,8 @@
           <name>kinds</name>
           <value>Import</value>
         </componentInstanceProperties>
-        <componentName>dataJobHistory</componentName>
-        <identifier>dataJobHistory1</identifier>
+        <componentName>jobHistory</componentName>
+        <identifier>jobHistory1</identifier>
       </componentInstance>
     </itemInstances>
     <name>main</name>

@@ -72,7 +72,7 @@ How scheduled runs work:
   are deleted from Files and each such run says "Files removed" in its log. A set you only run
   with Run Now keeps every file.
 - Every run, scheduled or not, is listed under **Recent Runs** for the person who ran it, and in
-  **Data Jobs**, with a log line saying which schedule started it.
+  **Job History**, with a log line saying which schedule started it.
 
 ## Sending Backups Off Platform
 
@@ -119,7 +119,7 @@ Open **Import**, choose **One Kind of Record**, and load the file:
   and map the **Id** column to **Salesforce record ID**. The file's other headings are field API
   names, so each maps to its field. Leave out the columns you do not want to put back.
 - **To bring back records that were deleted:** first try **Undo** on the job that deleted them
-  (Data Manager, Data Jobs) or the Recycle Bin. Otherwise choose **Create**: the records come back
+  (Data Manager, Job History) or the Recycle Bin. Otherwise choose **Create**: the records come back
   as new records with new Ids, as described in [Archive by Query](archive-by-query.md), section 4.
 
 The import's preview shows what would change before anything is saved, and the import can be
@@ -140,7 +140,7 @@ undone like any other.
 - **"The set may hold more records than were saved."** The query returns more records than the
   Export row limit. Split it (for example by year) or raise the limit.
 - **The run failed.** Your file storage may be full, or the query no longer runs (a field was
-  deleted). The run log, in Data Manager's Data Jobs, says why. A run that Salesforce stopped
+  deleted). The run log, in Data Manager's Job History, says why. A run that Salesforce stopped
   part way (a limit on one batch of records) also fails rather than keep an incomplete file, and
   its older runs keep their files.
 - **A scheduled set did not run.** Check the panel's note about the nightly jobs, then the

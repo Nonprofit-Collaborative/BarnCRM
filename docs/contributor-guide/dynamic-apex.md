@@ -15,7 +15,7 @@ at runtime.
 | --- | --- | --- |
 | Fundraising's gift mirror classes, string literals only | Campaign, Opportunity, Gift Transaction and its designations | `CampaignSyncService`, `OpportunityMirrorContext`, `GiftTransactionMirrorSchema` (which also checks the field types it relies on, and which tests point at stand-in objects of the same shape) |
 | Core | Person Account fields (`PersonEmail`, `PersonMailingPostalCode`, `...__pc`) | `ImportMatcher`, `ImportRowProcessor.storedName` |
-| Core | Fundraising behaviour (classes) | `ImportEntityProcessors`, `SampleDataModules`, `HealthCheckExtensions`, `SetupAssistantExtensions` |
+| Core | Fundraising behaviour (classes) | `ImportEntityProcessors`, `SampleDataModules`, `ModuleExtensions` |
 | Core | Industries, NPSP, Sales Cloud detection | `OrgShapeDetector` |
 
 The shape, from `CampaignSyncService`:
@@ -68,9 +68,10 @@ check has no exemption marker.
 ## 3. Discovering a class in another package (`Type.forName`)
 
 Core defines an interface; a dependent package implements it under a known class name; Core
-looks the class up at runtime. Four resolvers share one shape (`ImportEntityProcessors`,
-`HealthCheckExtensions`, `SampleDataModules`, `SetupAssistantExtensions`), and
-`TriggerDispatcher` uses it for registry handlers.
+looks the class up at runtime. `ModuleExtensions` finds every seam a module registers in its
+catalog row (Org Checkup, Setup Assistant, Where Used, the record glance card and the rest),
+and the callers cast what it returns; `ImportEntityProcessors` and `SampleDataModules` share
+the same shape, and `TriggerDispatcher` uses it for registry handlers.
 
 ```apex
 private static HealthCheckExtension resolve() {
@@ -86,7 +87,7 @@ private static HealthCheckExtension resolve() {
     try {
         candidate = found.newInstance();
     } catch (Exception cannotBuild) {
-        ErrorLogger.log(cannotBuild, 'HealthCheckExtensions.resolve');
+        ErrorLogger.log(cannotBuild, 'ModuleExtensions');
         return null;
     }
     return candidate instanceof HealthCheckExtension ? (HealthCheckExtension) candidate : null;

@@ -457,10 +457,10 @@ public with sharing class SetupAssistantService {
 		for (Step step : steps) {
 			byKey.put(step.key, step);
 		}
-		for (SetupAssistantExtension extension : SetupAssistantExtensions.findAll()) {
+		for (Object found : ModuleExtensions.all(SetupAssistantExtension.class)) {
 			List<Step> contributed;
 			try {
-				contributed = extension.contributions();
+				contributed = ((SetupAssistantExtension) found).contributions();
 			} catch (Exception e) {
 				ErrorLogger.log(e, 'Setup Assistant extension');
 				continue;

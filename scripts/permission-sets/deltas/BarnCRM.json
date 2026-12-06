@@ -134,6 +134,7 @@
         "Duplicate_Matching": {"visibility": "Visible"},
         "Find": {"visibility": "Visible"},
         "Import": {"visibility": "Visible"},
+        "Job_History": {"visibility": "Visible"},
         "Merge_Journal__c": {"visibility": "Visible"},
         "Record_Inspector": {"visibility": "Visible"},
         "Sample_Data": {"visibility": "Visible"}

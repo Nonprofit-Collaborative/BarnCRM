@@ -328,11 +328,14 @@ class CoreAppsTest(unittest.TestCase):
 
     # Import_Row__c opens from Super Importer's results, not from an app's nav.
     # Record_Inspector opens from the Inspect This Record button only.
+    # Merge_Journal__c (Job Runs) keeps its list views for the App Launcher; Job History lists
+    # its records in the nav.
     DATA_MANAGER_ONLY = {
         "Find",
         "Import",
         "Bulk_Update",
         "Import_Row__c",
+        "Merge_Journal__c",
         "Record_Inspector",
     }
 

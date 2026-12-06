@@ -5,7 +5,7 @@ Every BarnCRM tab, Core and module, carries a motif whose number matches the ico
 Rules:
 
 - Write the motif as `CustomN: Name`, with the name the documented list gives for N.
-- No two Core tabs share a number, and no two tabs in one package share a number, so each tab is recognizable in the navigation, the page header and a console tab. Salesforce documents only 100 motifs and BarnCRM uses all of them, so a module tab may reuse a number another module uses, never a Core tab's.
+- No two Core tabs share a number, and no two tabs in one package share a number, so each tab is recognizable in the navigation, the page header and a console tab. Salesforce documents only 100 motifs and BarnCRM uses all of them, so a module tab may reuse a number another module uses, never a Core tab's. One exception: Job History and the Job Runs object tab (`Merge_Journal__c`) show the same records and share Custom36; the object tab is in no app's navigation and opens from the App Launcher for its list views.
 - A new tab takes a number no Core tab and no tab in its own package uses; prefer one no tab uses. Add it to the table below; `scripts/ci/tests/test_core_navigation.py` fails if it is invalid or reused against these rules.
 - Add the tab to the icon registry, `packages/core/main/default/lwc/barnIcons/barnIcons.js`, keyed by the tab's API name, in the same pull request. The same test fails when a tab is missing from the registry or listed with another number.
 - Navigation icon equals tab icon: a link or tile that opens a tab takes its icon from `iconFor('<tab API name>')` (c/barnIcons). See the [Visual Standard](ux-kit.md#visual-standard).
@@ -27,6 +27,7 @@ Rules:
 | core | Households | Custom15: People |
 | core | Import | Custom18: Form |
 | core | Import_Row__c | Custom83: Pencil |
+| core | Job_History | Custom36: Train |
 | core | Merge_Journal__c | Custom36: Train |
 | core | Org_Checkup | Custom58: Caduceus |
 | core | Organizations | Custom24: Building |

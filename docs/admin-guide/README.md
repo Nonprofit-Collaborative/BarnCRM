@@ -142,6 +142,7 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 | Feature | Page | Package |
 |---|---|---|
 | Data Manager (one place to start a data task, and every job's Undo) | [data-manager.md](data-manager.md) | Core |
+| Job History (data jobs and job runs in one list, on its own tab and in Data Manager) | [job-history.md](job-history.md) | Core |
 | Importing, import undo, matching rules and Load one object | [importing.md](importing.md) | Core |
 | Creating a new field from an import | [import-new-fields.md](import-new-fields.md) | Core |
 | The Field Mapper and Saved Maps (one mapping screen, also drawing Super Importer's Check Columns step; maps reused by Super Importer, Bulk Editor, the Opportunity Sync and the Integration Builder) | [mapper.md](mapper.md) | Core |

@@ -18,7 +18,7 @@ public with sharing class AddressVerificationHealthCheckExtension implements Hea
 
 	@NamespaceAccessible
 	public AddressVerificationHealthCheckExtension() {
-		// Built by name from Core (HealthCheckExtensions), so it needs a public constructor.
+		// Built by name from Core (ModuleExtensions), so it needs a public constructor.
 	}
 
 	public List<HealthCheckService.Finding> findings() {

@@ -590,7 +590,7 @@ describe('c-data-manager', () => {
   it("includes the job history and Salesforce's own tools as new-tab tiles", async () => {
     const element = await render();
 
-    expect(element.shadowRoot.querySelector('c-data-job-history')).not.toBeNull();
+    expect(element.shadowRoot.querySelector('c-job-history')).not.toBeNull();
     const salesforce = one(element, 'salesforce-tools');
     expect(salesforce.groups[0].label).toBe('c.Core_DataManager_SalesforceHeading');
     const links = tiles(element, 'salesforce-tools');

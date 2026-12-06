@@ -23,7 +23,7 @@ public with sharing class EventsHealthCheckExtension implements HealthCheckExten
 
 	@NamespaceAccessible
 	public EventsHealthCheckExtension() {
-		// Built by name from Core (HealthCheckExtensions), so it needs a public constructor.
+		// Built by name from Core (ModuleExtensions), so it needs a public constructor.
 	}
 
 	public List<HealthCheckService.Finding> findings() {

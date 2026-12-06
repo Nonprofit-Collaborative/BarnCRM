@@ -66,8 +66,8 @@ Start with no sample data loaded.
 | Seasonal address swap (Run now) | BarnCRM Settings, Addresses |
 | Duplicate scan | BarnCRM Settings, Duplicate Manager |
 | Household name recompute | BarnCRM Settings, People and Households, at the **Household Names and Greetings** box |
-| With Fundraising: year end statement run | The run's Run Log record |
-| With Fundraising: thank-you email send (Send now) | The run's Run Log record |
+| With Fundraising: year end statement run | The run's Job Run record |
+| With Fundraising: thank-you email send (Send now) | The run's Job Run record |
 | With Fundraising: donor level recalculation (Recalculate now) | BarnCRM Settings, Fundraising |
 
 Removing the sample data runs as background batch jobs, like the load, and sends a

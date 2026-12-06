@@ -6,7 +6,7 @@
  * - an object or field, when a Find step's query or a Record Change trigger's query names it as
  *   its object, a field it returns or a condition.
  * Both the published definition and the unpublished draft count. Core finds this class by name
- * (`WhereUsedExtensions`) and asks only someone who may manage settings, so it reads in system
+ * (`ModuleExtensions`) and asks only someone who may manage settings, so it reads in system
  * mode.
  */
 @NamespaceAccessible
@@ -15,7 +15,7 @@ public with sharing class ConnectorWhereUsedExtension implements WhereUsedExtens
 
 	@NamespaceAccessible
 	public ConnectorWhereUsedExtension() {
-		// Built by name from Core (WhereUsedExtensions), so it needs a public constructor.
+		// Built by name from Core (ModuleExtensions), so it needs a public constructor.
 	}
 
 	public List<WhereUsedService.Reference> references(WhereUsedService.Target target) {

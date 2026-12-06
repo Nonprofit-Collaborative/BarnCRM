@@ -15,7 +15,7 @@ public with sharing class VolunteersRecordGlanceExtension implements RecordGlanc
 
 	@NamespaceAccessible
 	public VolunteersRecordGlanceExtension() {
-		// Built by name from Core (RecordGlanceExtensions), so it needs a public constructor.
+		// Built by name from Core (ModuleExtensions), so it needs a public constructor.
 	}
 
 	public RecordGlance.Card glance(Id recordId) {

@@ -69,7 +69,7 @@ private class LogicModelsWhereUsedExtensionTest {
 			Assert.isTrue(other.isEmpty(), 'A field the source does not read is not listed.');
 			Assert.isTrue(wholeObject.isEmpty(), 'The counted object is the saved query\'s, in Core.');
 			Assert.isInstanceOfType(
-				WhereUsedExtensions.findAll().get('LogicModels'),
+				ModuleExtensions.forModule(WhereUsedExtension.class, 'LogicModels'),
 				LogicModelsWhereUsedExtension.class
 			);
 		}

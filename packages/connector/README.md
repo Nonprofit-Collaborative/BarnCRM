@@ -26,7 +26,7 @@ Beta, offered in both editions, not installed by default.
 
 - `ConnectorConnections`: the connection rules: names `BarnConn_rest_*`, the four auth
   kinds (API key header, Bearer, Basic, Secret URL), URL and header checks, the refusal of any
-  credential BarnCRM did not create, the BarnCRM Connections access set, the Run Log entry
+  credential BarnCRM did not create, the BarnCRM Connections access set, the Job Run record
   on a key replaced, redacted error logs.
 - `ConnectorOrg`: the seam over `ConnectApi.NamedCredentials` and the setup objects, faked in tests.
 - `ConnectorConnectionsController` and `c/superConnector`, `c/connectorKeyForm`: the Super
@@ -54,8 +54,9 @@ Beta, offered in both editions, not installed by default.
   Data), `ConnectorRecipeFiles` (Export Recipe and the import of templates and recipe files,
   storing nothing), field `Previous_JSON__c` for Roll Back. `c/connectorTemplates` (the
   Templates tab) and `c/connectorFileRules` (framework-free file checks).
-- `ConnectorHealthCheckExtension` (registered in Core's `HealthCheckExtensions`),
-  `ConnectorWhereUsedExtension` (registered in Core's `WhereUsedExtensions`) and
+- `ConnectorHealthCheckExtension` (Core's `HealthCheckExtension` seam),
+  `ConnectorWhereUsedExtension` (Core's `WhereUsedExtension` seam), both registered in the
+  module's catalog row, and
   `ConnectorPostInstall`.
 - No app: tab `Super_Connector` joins BarnCRM Admin Console through the catalog
   row's `Admin_Tabs__c`;

@@ -1,6 +1,6 @@
 // Giving (Fundraising) journeys: a gift batch entered and posted, a receipt issued for a
 // donor's gift, letter thank-yous produced and marked sent, and the runs those make showing in
-// the Run Log. No email is sent: the thank-you test uses a letter rule only and never presses
+// Job History. No email is sent: the thank-you test uses a letter rule only and never presses
 // Send Emails Now.
 //
 // The screens whose Apex takes its input as JSON text (a namespaced org fills an Apex-class
@@ -8,17 +8,18 @@
 // Ask, New Commitment's preview and save, a gift's fund split, and a stewardship plan template
 // with a step.
 //
-// The Run Log tests find each run's row (Core Merge_Journal__c, labeled Run Log, with Kind__c)
-// on the Run Log tab in BarnCRM Fundraising, in the list view for its kind. They skip when that
-// tab is not in the org.
+// The Job History tests find each run's row (Core Merge_Journal__c, labeled Job Run, with
+// Kind__c) on the Job History tab in BarnCRM Fundraising and in the list view for its kind.
+// They skip when that tab is not in the org.
 
 const { test, expect, skipUnlessInOrg } = require('../fixtures');
 const {
   ADMIN_APP,
+  JOB_HISTORY_TAB,
   RUN_LOG,
   RUN_LOG_APP: APP,
   choose,
-  expectInRunLog,
+  expectInJobHistory,
   frontWorkspaceTab,
   openRecord,
   openSettings,
@@ -453,15 +454,15 @@ test('Giving: create a stewardship plan template with a step', async ({
   await sf.expectHealthy(testInfo);
 });
 
-test.describe('Run Log', () => {
-  test('Giving: a year end statement run shows in the Run Log', async ({
+test.describe('Job History', () => {
+  test('Giving: a year end statement run shows in Job History', async ({
     sf,
     org,
     api,
     data
   }, testInfo) => {
     test.slow();
-    skipUnlessInOrg(org, APP, RUN_LOG);
+    skipUnlessInOrg(org, APP, JOB_HISTORY_TAB);
     skipUnlessInOrg(org, ADMIN_APP, 'Receipts');
     const since = sinceNow();
     data.sweep(
@@ -495,18 +496,18 @@ test.describe('Run Log', () => {
       { timeout: 240_000, interval: 10_000, message: 'the statement run to finish' }
     );
 
-    await expectInRunLog(sf, api, 'Receipt Run', since);
+    await expectInJobHistory(sf, api, 'Receipt Run', since);
     await sf.expectHealthy(testInfo);
   });
 
-  test('Giving: a thank-you letter run shows in the Run Log', async ({
+  test('Giving: a thank-you letter run shows in Job History', async ({
     sf,
     org,
     api,
     data
   }, testInfo) => {
     test.slow();
-    skipUnlessInOrg(org, APP, RUN_LOG);
+    skipUnlessInOrg(org, APP, JOB_HISTORY_TAB);
     skipUnlessInOrg(org, APP, 'Acknowledgments');
     const since = sinceNow();
     data.sweep(
@@ -517,7 +518,7 @@ test.describe('Run Log', () => {
     // Mark the letters sent, so the test's gift leaves the queue before it is deleted.
     await sf.main().locator('[data-id="mark-sent"]').first().getByRole('button').click();
 
-    await expectInRunLog(sf, api, 'Acknowledgment Run', since);
+    await expectInJobHistory(sf, api, 'Acknowledgment Run', since);
     await sf.expectHealthy(testInfo);
   });
 });

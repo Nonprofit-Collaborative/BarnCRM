@@ -137,7 +137,7 @@ Maria wants closed lost opportunities older than five years out of the way every
   the rule; someone it is shared with can preview and run it.
 - Each big object run is a data job with Operation **Archive**. **Recent Runs** shows how many
   records each run moved and left out, and its log names each one left out and says why. A Files run
-  is an Archive by Query delete job, listed in Data Jobs.
+  is an Archive by Query delete job, listed in Job History.
 - If a run stops unexpectedly, its log says so and the run is **Failed**: records already moved
   stay archived, the rest stay where they were, and running the rule again continues. In the rare
   case an archived copy of a record that was kept cannot be removed, the log counts it: that

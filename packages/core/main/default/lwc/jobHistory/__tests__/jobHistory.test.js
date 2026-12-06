@@ -1,5 +1,6 @@
 import { createElement } from 'lwc';
-import DataJobHistory from 'c/dataJobHistory';
+import JobHistory from 'c/jobHistory';
+import { expectAccessible } from 'barn/a11y';
 import getRecentBatches from '@salesforce/apex/ImportController.getRecentBatches';
 import previewUndo from '@salesforce/apex/ImportController.previewUndo';
 import startUndo from '@salesforce/apex/ImportController.startUndo';
@@ -18,7 +19,8 @@ setHelpTextForTest({
 
 setHelpTextForTest({
   Core_DataJobs_ImportSummaryOne: '{0} row: {1} created, {2} updated, {3} matched, {4} rejected.',
-  Core_DataJobs_ImportSummary: '{0} rows: {1} created, {2} updated, {3} matched, {4} rejected.'
+  Core_DataJobs_ImportSummary: '{0} rows: {1} created, {2} updated, {3} matched, {4} rejected.',
+  Core_JobHistory_RunSummary: '{0} processed, {1} with errors.'
 });
 
 jest.mock(
@@ -80,6 +82,10 @@ jest.mock('@salesforce/apex/DataManagerController.getBackupRuns', () => ({ defau
   virtual: true
 });
 import getBackupRuns from '@salesforce/apex/DataManagerController.getBackupRuns';
+jest.mock('@salesforce/apex/DataManagerController.getJobRuns', () => ({ default: jest.fn() }), {
+  virtual: true
+});
+import getJobRuns from '@salesforce/apex/DataManagerController.getJobRuns';
 jest.mock('@salesforce/apex/FilesImportController.getJobs', () => ({ default: jest.fn() }), {
   virtual: true
 });
@@ -164,7 +170,7 @@ function rows(element) {
 }
 
 async function render(kinds) {
-  const element = createElement('c-data-job-history', { is: DataJobHistory });
+  const element = createElement('c-job-history', { is: JobHistory });
   if (kinds) {
     element.kinds = kinds;
   }
@@ -180,13 +186,14 @@ async function change(target, value) {
   await flush();
 }
 
-describe('c-data-job-history', () => {
+describe('c-job-history', () => {
   beforeEach(() => {
     getRecentBatches.mockResolvedValue([IMPORT_JOB]);
     getUpdatePage.mockResolvedValue({ allowed: true, jobs: [UPDATE_JOB] });
     getDeletePage.mockResolvedValue({ allowed: true, jobs: [DELETE_JOB] });
     getBackupRuns.mockResolvedValue(null);
     getFilesJobs.mockResolvedValue(null);
+    getJobRuns.mockResolvedValue(null);
   });
 
   afterEach(() => {
@@ -249,6 +256,63 @@ describe('c-data-job-history', () => {
     expect(undoFiles).toHaveBeenCalledWith({ jobId: FILES_JOB.id, confirmedFiles: 12 });
     expect(one(element, 'bulk-undo-box')).toBeNull();
     expect(one(element, 'notice-message')).not.toBeNull();
+  });
+
+  it('lists job runs under their own kinds, each opening its record', async () => {
+    getJobRuns.mockResolvedValue([
+      {
+        id: 'a0C000000000001',
+        name: 'JR-000001',
+        kind: 'Merge',
+        kindLabel: 'Merge',
+        detail: 'Ana Lopez',
+        status: 'Merged',
+        running: false,
+        startedAt: '2026-10-06T10:00:00.000Z'
+      },
+      {
+        id: 'a0C000000000002',
+        name: 'JR-000002',
+        kind: 'Receipt Run',
+        kindLabel: 'Receipt Run',
+        status: 'Completed',
+        running: false,
+        processed: 40,
+        errors: 1,
+        startedAt: '2026-10-07T10:00:00.000Z'
+      }
+    ]);
+    const element = await render();
+    await expectAccessible(element);
+
+    const runs = rows(element).filter((row) => row.dataset.kind === 'Run');
+    expect(runs).toHaveLength(2);
+    expect(runs[0].textContent).toContain('40 processed, 1 with errors.');
+    expect(runs[1].querySelector('lightning-button-menu')).toBeNull();
+    expect(one(element, 'filter').options.map((option) => option.value)).toEqual([
+      'all',
+      'Import',
+      'Update',
+      'Delete',
+      'Run:Receipt Run',
+      'Run:Merge'
+    ]);
+
+    await change(one(element, 'filter'), 'Run:Merge');
+    expect(rows(element)).toHaveLength(1);
+    const open = rows(element)[0].querySelector('[data-id="open-record"]');
+    expect(open.label).toBe('JR-000001: Merge, Ana Lopez');
+    open.click();
+    expect(mockNavigate).toHaveBeenCalledWith({
+      type: 'standard__recordPage',
+      attributes: { recordId: 'a0C000000000001', actionName: 'view' }
+    });
+  });
+
+  it('reads no job runs where its placement lists only data jobs', async () => {
+    await render('Update,Delete');
+
+    expect(getJobRuns).not.toHaveBeenCalled();
   });
 
   it('says "1 row" for a one-row import', async () => {

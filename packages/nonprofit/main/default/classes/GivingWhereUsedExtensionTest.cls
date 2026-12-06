@@ -43,7 +43,10 @@ private class GivingWhereUsedExtensionTest {
 				'A default value names the field too.'
 			);
 			Assert.isTrue(email.isEmpty(), 'People columns are Core\'s to read.');
-			Assert.isInstanceOfType(WhereUsedExtensions.findAll().get('Giving'), GivingWhereUsedExtension.class);
+			Assert.isInstanceOfType(
+				ModuleExtensions.forModule(WhereUsedExtension.class, 'Giving'),
+				GivingWhereUsedExtension.class
+			);
 		}
 	}
 

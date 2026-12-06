@@ -90,7 +90,7 @@ Notes:
 
 | Screen | How it follows the kit |
 |---|---|
-| Data Jobs (`dataJobHistory`) | Each job row shows its status as a `lightning-badge` (green when done, amber while it runs, red when it failed) and keeps the job's actions, Undo for now, in a small row menu (`lightning-button-menu`) instead of a button on every row. The undo confirmations still open in place above the list. |
+| Job History (`jobHistory`) | Each job row shows its status as a `lightning-badge` (green when done, amber while it runs, red when it failed) and keeps the job's actions, Undo for now, in a small row menu (`lightning-button-menu`) instead of a button on every row. The undo confirmations still open in place above the list. |
 | Org Optimizer storage (`optimizerStorage`) | Each limit is a `c-barn-meter` (name, bar, "N of N (N%)"), with a warning `c-barn-status-badge` for Near Limit. |
 | Home Quick Links (`hubQuickLinks`) | Each tile's icon comes from `c/barnIcons`, so it matches its tab. |
 | Record Finder export files (`findExportFiles`) | A refused export shows an error `c-barn-notice`. |

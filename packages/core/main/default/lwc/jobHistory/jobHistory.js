@@ -10,6 +10,7 @@ import undoUpdate from '@salesforce/apex/BulkUpdateController.undo';
 import getDeletePage from '@salesforce/apex/BulkDeleteController.getPage';
 import undoDelete from '@salesforce/apex/BulkDeleteController.undo';
 import getBackupRuns from '@salesforce/apex/DataManagerController.getBackupRuns';
+import getJobRuns from '@salesforce/apex/DataManagerController.getJobRuns';
 import getFilesJobs from '@salesforce/apex/FilesImportController.getJobs';
 import undoFiles from '@salesforce/apex/FilesImportController.undo';
 import { startPolling } from 'c/jobPoller';
@@ -57,7 +58,8 @@ const UPDATE = 'Update';
 const DELETE = 'Delete';
 const BACKUP = 'Backup';
 const FILES = 'Files';
-const ALL_KINDS = [IMPORT, UPDATE, DELETE, BACKUP, FILES];
+const RUN = 'Run';
+const ALL_KINDS = [IMPORT, UPDATE, DELETE, BACKUP, FILES, RUN];
 const IMPORTS_SHOWN = 10;
 
 function errorText(error) {
@@ -180,6 +182,32 @@ function fromFilesJob(job) {
   };
 }
 
+/**
+ * One job run (a merge, a migration, a household adoption, a key replacement, a long run):
+ * listed under its own kind, its record opened from its title, where the tool that wrote it
+ * keeps its actions.
+ */
+function fromJobRun(run) {
+  const counted = run.processed !== null && run.processed !== undefined;
+  return {
+    key: run.id,
+    id: run.id,
+    kind: RUN,
+    filterKey: `${RUN}:${run.kind}`,
+    kindLabel: run.kindLabel,
+    name: run.name,
+    detail: run.detail,
+    status: run.status,
+    summary: counted
+      ? format(helpText('Core', 'Core_JobHistory_RunSummary'), run.processed, run.errors || 0)
+      : '',
+    startedAt: run.startedAt,
+    canUndo: false,
+    running: Boolean(run.running),
+    opensRecord: true
+  };
+}
+
 function newestFirst(left, right) {
   const leftTime = left.startedAt ? new Date(left.startedAt).getTime() : 0;
   const rightTime = right.startedAt ? new Date(right.startedAt).getTime() : 0;
@@ -191,20 +219,24 @@ function newestFirst(left, right) {
 }
 
 /**
- * Every data job in one list: imports, bulk updates and bulk deletes, newest first, with the
- * undo of each (admin guide data-manager.md).
+ * Job History: every job in one list, newest first, filterable by kind (admin guide
+ * job-history.md). Data jobs (imports, bulk updates, bulk deletes, Backup Set runs, files
+ * imports) with the undo of each, and job runs (merges, migrations, household adoptions, key
+ * replacements, receipt and thank-you runs), each opening its own record. On the Job History
+ * tab and Data Manager; the Import and Bulk Editor pages list only their own kinds.
  *
  * Each kind is read from its own controller, which keeps its own permission check, and only
  * for a holder of that tool's custom permission (whose permission set also grants the
  * controller): imports for Manage BarnCRM Settings, bulk updates for Bulk Update Records, bulk
- * deletes for Bulk Delete Records; a bulk kind is listed when its page says allowed. Undo uses each tool's own confirmation unchanged: the import undo shows what it
- * would remove and put back; a bulk undo is confirmed by typing the
- * number it acts on.
+ * deletes for Bulk Delete Records; a bulk kind is listed when its page says allowed. Job runs
+ * are read in user mode for anyone who may read them (the server says null otherwise). Undo
+ * uses each tool's own confirmation unchanged: the import undo shows what it would remove and
+ * put back; a bulk undo is confirmed by typing the number it acts on.
  */
-export default class DataJobHistory extends NavigationMixin(LightningElement) {
+export default class JobHistory extends NavigationMixin(LightningElement) {
   helpReady = isHelpLoaded('Core');
 
-  /** Which kinds this placement lists, comma separated (Import, Update, Delete); blank is all. */
+  /** Which kinds this placement lists, comma separated (Import, Update, Delete, Backup, Files, Run); blank is all. */
   @api kinds;
 
   labels = {
@@ -240,6 +272,14 @@ export default class DataJobHistory extends NavigationMixin(LightningElement) {
   async handleOpenFind() {
     const state = this.toolStateKey ? { [this.toolStateKey]: 'update' } : undefined;
     this[NavigationMixin.Navigate](await tabPageReference(FIND_TAB, state));
+  }
+
+  /** A job run's title opens its record, where the tool that wrote it keeps its actions. */
+  handleOpenRecord(event) {
+    this[NavigationMixin.Navigate]({
+      type: 'standard__recordPage',
+      attributes: { recordId: event.currentTarget.dataset.recordId, actionName: 'view' }
+    });
   }
 
   jobs = [];
@@ -331,7 +371,7 @@ export default class DataJobHistory extends NavigationMixin(LightningElement) {
   /** Reads every list this placement shows and replaces the rows; throws when a read fails. */
   async fetchJobs() {
     const wanted = this.wantedKinds;
-    const [imports, updates, deletes, backups, files] = await Promise.all([
+    const [imports, updates, deletes, backups, files, runs] = await Promise.all([
       wanted.includes(IMPORT) && canManageSettings
         ? getRecentBatches({ howMany: IMPORTS_SHOWN })
         : null,
@@ -339,7 +379,9 @@ export default class DataJobHistory extends NavigationMixin(LightningElement) {
       wanted.includes(DELETE) && canBulkDelete ? getDeletePage({ everyone: this.everyone }) : null,
       // The server says null to someone who may not use Backup Sets.
       wanted.includes(BACKUP) && canManageSettings ? getBackupRuns() : null,
-      wanted.includes(FILES) && canManageSettings ? getFilesJobs() : null
+      wanted.includes(FILES) && canManageSettings ? getFilesJobs() : null,
+      // The server says null to someone who may not read job runs.
+      wanted.includes(RUN) ? getJobRuns() : null
     ]);
     this.canSeeEveryone = Boolean(
       (updates && updates.allowed && updates.canSeeEveryone) ||
@@ -367,6 +409,10 @@ export default class DataJobHistory extends NavigationMixin(LightningElement) {
       allowed.push(FILES);
       jobs = jobs.concat(files.map(fromFilesJob));
     }
+    if (Array.isArray(runs)) {
+      allowed.push(RUN);
+      jobs = jobs.concat(runs.map(fromJobRun));
+    }
     this.allowedKinds = allowed;
     this.jobs = jobs.sort(newestFirst);
   }
@@ -392,10 +438,15 @@ export default class DataJobHistory extends NavigationMixin(LightningElement) {
     return helpText('Core', 'Core_BulkUpdate_TabIntro');
   }
 
+  /** The filter shows once there are two kinds to choose between. */
   get showFilter() {
-    return this.allowedKinds.length > 1;
+    return this.filterOptions.length > 2;
   }
 
+  /**
+   * All, then each data job kind the person may see, then each kind of job run the list holds
+   * (Merge, Migration, Receipt Run and so on), under its own label.
+   */
   get filterOptions() {
     const names = {
       [IMPORT]: SHOW_IMPORTS,
@@ -404,14 +455,22 @@ export default class DataJobHistory extends NavigationMixin(LightningElement) {
       [BACKUP]: helpText('Core', 'Core_DataJobs_ShowBackups'),
       [FILES]: helpText('Core', 'Core_DataJobs_ShowFiles')
     };
-    return [{ label: SHOW_ALL, value: 'all' }].concat(
-      this.allowedKinds.map((kind) => ({ label: names[kind], value: kind }))
-    );
+    const runKinds = new Map();
+    this.jobs
+      .filter((job) => job.kind === RUN)
+      .forEach((job) => runKinds.set(job.filterKey, job.kindLabel));
+    return [{ label: SHOW_ALL, value: 'all' }]
+      .concat(
+        this.allowedKinds
+          .filter((kind) => kind !== RUN)
+          .map((kind) => ({ label: names[kind], value: kind }))
+      )
+      .concat(Array.from(runKinds, ([value, label]) => ({ label, value })));
   }
 
   get rows() {
     return this.jobs
-      .filter((job) => this.filter === 'all' || job.kind === this.filter)
+      .filter((job) => this.filter === 'all' || (job.filterKey || job.kind) === this.filter)
       .map((job) => ({
         ...job,
         title: `${job.name}: ${[job.kindLabel, job.detail].filter(Boolean).join(', ')}`,

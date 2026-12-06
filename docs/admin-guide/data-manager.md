@@ -6,13 +6,13 @@
 
 **Data Manager** is the one place to start any data task and to answer "what changed last
 week, and can I undo it?" It has a tile for each data tool you may use, your import templates,
-and one list of every data job: imports, Bulk Editor runs and bulk deletes, newest first, each with
-its counts and its **Undo**.
+and **Job History**: one list of every job, imports, Bulk Editor runs, bulk deletes and job runs,
+newest first, each with its counts and its **Undo** ([Job History](job-history.md)).
 
 The tools themselves are unchanged. Super Importer, Record Finder, Bulk Editor, Bulk delete,
 Org Optimizer and Duplicate Manager work exactly as their own pages in this guide describe;
 Data Manager is how you reach them. Each tool has one name, used on its tab, its tile and in
-Data Jobs: **Super Importer** brings records in from a spreadsheet, **Record Finder** finds and exports
+Job History: **Super Importer** brings records in from a spreadsheet, **Record Finder** finds and exports
 records, **Bulk Editor** changes many records without a file.
 
 ## 2. How to Turn It On
@@ -46,7 +46,7 @@ section and kind of job is shown only to people who may use it:
 | **Check and Tidy** | **Duplicate Manager** ("Review possible duplicates and merge them.") | No | The **Duplicate Manager** tab ([Duplicates](duplicates.md)) | Administrators, and anyone with **BarnCRM Duplicate Manager** or **BarnCRM Metadata Admin** |
 | **Careful** | **Delete Many Records** | No | The **Record Finder** tab, after a confirmation: run a query, then **Bulk Delete** | Anyone with **Bulk Delete Records** |
 | | **Import Templates** section | | The templates you import with, and when each recurring file was last loaded | Administrators |
-| | **Data Jobs** section | | Imports (administrators), Bulk Editor runs (**Bulk Update Records**), bulk deletes (**Bulk Delete Records**), Backup Set runs (administrators with **Record Finder and Export Records**; nothing to undo), files imports (administrators; undo by typing the number of files saved) | As shown |
+| | **Job History** section | | Imports (administrators), Bulk Editor runs (**Bulk Update Records**), bulk deletes (**Bulk Delete Records**), Backup Set runs (administrators with **Record Finder and Export Records**; nothing to undo), files imports (administrators; undo by typing the number of files saved), job runs such as merges and statement runs (read access to **Job Runs**; each opens its record) ([Job History](job-history.md)) | As shown |
 | **Salesforce's Own Tools** | **Weekly Data Export** (your backup), **Recycle Bin**, **Data Import Wizard** (records BarnCRM does not load) | | Salesforce's own page, in a new browser tab | Administrators |
 
 A group with no tile you may use is left out. Each tile's icon is its tab's icon, the same as
@@ -72,7 +72,7 @@ spreadsheet lists by record ID, an administrator who also has **Bulk Delete Reco
 
 **Delete Many Records** is the last tile, alone in the **Careful** group. Choosing it shows a
 **Delete Many Records** box that reads "Deleted records go to the
-Recycle Bin. You can undo a bulk delete from Data Jobs, on this page, for up to 15 days."
+Recycle Bin. You can undo a bulk delete from Job History, on this page, for up to 15 days."
 **Continue** opens the Record Finder tab to choose the records; **Cancel** (or Escape) closes the box and
 nothing else happens. Nothing is deleted for good: a bulk delete, and a delete by file, go to
 the Recycle Bin, and **Undo** brings them back (section 4).
@@ -98,7 +98,7 @@ which opens **Super Importer**.
 The **Super Importer**, **Record Finder** and **Bulk Editor** tabs are not in
 the apps' navigation: open them from here or the App Launcher (the **Bulk Editor** tab
 changes many records without a file, see [Bulk Editor](super-transform.md), and lists
-recent Bulk Editor runs, which **Data Jobs** below shows too). Bookmarks to them still work, and so do the links that open Record Finder from elsewhere
+recent Bulk Editor runs, which **Job History** below shows too). Bookmarks to them still work, and so do the links that open Record Finder from elsewhere
 (**Open in Record Finder** on the Org Optimizer page, for example).
 
 ## 3. A Five-Minute Walkthrough (as Maria)
@@ -108,7 +108,7 @@ Start from the sample data (see [Sample data](sample-data.md)).
 1. Open the **Data Manager** tab. The tiles at the top are the tools you can use.
 2. Choose **Super Importer**. The Super Importer tab opens. Import a five-row file as
    [Importing](importing.md) describes, then come back to **Data Manager**.
-3. Under **Data Jobs** your import is first, named **Super Importer** with its file name, a
+3. Under **Job History** your import is first, named **Super Importer** with its file name, a
    green **Complete** badge, how many people it created, and the date it can be undone until.
    The **Show** list filters by **Imports**, **Bulk Editor runs** or **Bulk deletes**.
 4. Choose **Record Finder**, run a query for five people, and use **Change Records**, **Bulk Editor** to
@@ -143,7 +143,7 @@ only once. A job that can no longer be undone is still listed, with its counts.
   and its list views.
 - **A job is missing from the list.** Each person sees the kinds of jobs they may run: imports
   need the BarnCRM Admin role, Bulk Editor runs and bulk deletes their own permission sets. The list
-  shows the ten most recent jobs of each kind; report on **Data Jobs** for older ones.
+  shows the ten most recent jobs of each kind; report on **Data Jobs** or **Job Runs** for older ones.
 - **Undo is not offered.** The undo window has passed, the job was already undone, or it is
   still running. The job's status says which.
 - **Expecting Data Manager to back up your data.** It does not copy your records anywhere. Use

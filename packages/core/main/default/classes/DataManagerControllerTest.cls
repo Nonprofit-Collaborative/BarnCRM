@@ -252,4 +252,62 @@ private class DataManagerControllerTest {
 			Assert.isNull(DataManagerController.getBackupRuns(), 'Not an administrator');
 		}
 	}
+
+	@IsTest
+	static void jobRunsAreListedNewestFirstWithTheirKindAndAtMostTenOfEachKind() {
+		System.runAs(TestUsers.admin()) {
+			List<Merge_Journal__c> rows = new List<Merge_Journal__c>();
+			for (Integer index = 0; index < DataManagerController.JOB_RUNS_SHOWN + 2; index++) {
+				rows.add(
+					new Merge_Journal__c(
+						Kind__c = MergeRuleService.KIND_MERGE,
+						Status__c = 'Merged',
+						Merged_Name__c = 'Merged ' + index
+					)
+				);
+			}
+			Merge_Journal__c migration = new Merge_Journal__c(
+				Kind__c = 'Migration',
+				Status__c = 'In Progress',
+				Processed__c = 40,
+				Errors__c = 2
+			);
+			rows.add(migration);
+			insert as system rows;
+			Test.setCreatedDate(migration.Id, Datetime.now().addDays(1));
+
+			Test.startTest();
+			List<DataManagerController.JobRun> runs = DataManagerController.getJobRuns();
+			Test.stopTest();
+
+			Assert.areEqual(DataManagerController.JOB_RUNS_SHOWN + 1, runs.size(), 'Ten merges and the migration');
+			DataManagerController.JobRun first = runs[0];
+			Assert.areEqual(migration.Id, first.id, 'Newest first');
+			Assert.areEqual('Migration', first.kind);
+			Assert.isNotNull(first.kindLabel, 'The kind as the person reads it');
+			Assert.isTrue(first.running, 'In Progress is still running');
+			Assert.areEqual(40, first.processed);
+			Assert.areEqual(2, first.errors);
+			Assert.isNotNull(first.startedAt, 'Created date stands in for a run with no start');
+			DataManagerController.JobRun merged = runs[1];
+			Assert.areEqual(MergeRuleService.KIND_MERGE, merged.kind);
+			Assert.isFalse(merged.running, 'A merge is done');
+			Assert.isTrue(merged.detail.startsWith('Merged '), 'A merge names its record');
+		}
+	}
+
+	@IsTest
+	static void jobRunsAreNullForSomeoneWhoMayNotReadThem() {
+		System.runAs(TestUsers.admin()) {
+			insert as system new Merge_Journal__c(Kind__c = 'Migration', Status__c = 'Complete');
+		}
+		System.runAs(TestUsers.standardUser('NoJobRuns')) {
+			List<DataManagerController.JobRun> runs = DataManagerController.getJobRuns();
+			if (Schema.SObjectType.Merge_Journal__c.isAccessible()) {
+				Assert.isNotNull(runs, 'A reader gets a list');
+			} else {
+				Assert.isNull(runs, 'Someone who may not read job runs gets none, not an error');
+			}
+		}
+	}
 }

@@ -27,7 +27,6 @@ commitmentSchedulePreview
 corporateHubHome
 dataDictionary
 dataHygieneConsole
-dataJobHistory
 donorLevels
 donorSegments
 duplicateReview

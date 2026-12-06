@@ -91,10 +91,10 @@ Start with the sample data loaded (see [sample-data.md](sample-data.md)).
    the letter queue, because BarnCRM cannot tell whether you printed anything. Only the person
    who produced the letters, or a BarnCRM admin, can download them and mark them sent.
 
-## Runs on the Run Log
+## Runs in Job History
 
-Each send is a **Run Log** record of Kind **Thank-You Run**, on the **Run Log** tab in
-Fundraising: its channel (Email or Letter), status, when it started and finished, how many gifts
+Each send is a **Job Run** record of Kind **Thank-You Run**, listed on the **Job History** tab in
+Fundraising (select it to open the record): its channel (Email or Letter), status, when it started and finished, how many gifts
 it examined (**Processed**), how many thank yous it sent or put in the file (**Produced**), how
 many failed (**Errors**), and its thank-yous in the **Thank-Yous** related list.
 Everyone with a Fundraising permission set sees every run, whoever started it. Runs are kept
@@ -109,7 +109,7 @@ Sent** on a letter run.
 
 **Thank-Yous** has **All Thank-Yous**, **Queued Thank-Yous** and **Failed
 Thank-Yous**. **Thank-You Rules** has **All Thank-You Rules**, **Active
-Thank-You Rules** and **Inactive Thank-You Rules**. The **Run Log** has
+Thank-You Rules** and **Inactive Thank-You Rules**. **Job Runs** (from the App Launcher) has
 **Thank-You Runs**.
 
 ## Common Mistakes

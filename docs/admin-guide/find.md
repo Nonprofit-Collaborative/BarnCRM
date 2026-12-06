@@ -263,7 +263,7 @@ and press **Save** at the foot of the table. Record Finder saves up to 200 chang
   run, as on any save. A record that is refused is marked in the table with the reason; the
   rest still save.
 - Each save is recorded like a Bulk Editor run. It appears on the **Data Manager** tab under
-  **Data Jobs**, and can be undone there within the same window as an import. The
+  **Job History**, and can be undone there within the same window as an import. The
   undo puts back each value nobody has changed since.
 
 ## 8. What Record Finder Does Not Do (Yet)

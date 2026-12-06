@@ -23,6 +23,10 @@
     <enabled>true</enabled>
   </classAccesses>
   <classAccesses>
+    <apexClass>DataManagerController</apexClass>
+    <enabled>true</enabled>
+  </classAccesses>
+  <classAccesses>
     <apexClass>DonorLevelController</apexClass>
     <enabled>true</enabled>
   </classAccesses>
@@ -1669,6 +1673,10 @@
   </tabSettings>
   <tabSettings>
     <tab>Installment__c</tab>
+    <visibility>Visible</visibility>
+  </tabSettings>
+  <tabSettings>
+    <tab>Job_History</tab>
     <visibility>Visible</visibility>
   </tabSettings>
   <tabSettings>

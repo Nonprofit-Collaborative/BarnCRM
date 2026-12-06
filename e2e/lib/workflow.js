@@ -6,10 +6,12 @@
 const { expect } = require('@playwright/test');
 
 const ADMIN_APP = 'BarnCRM_Admin_Console';
-// The Run Log: Core's Merge_Journal__c (labeled Run Log), one row per receipt,
-// thank-you run with Kind__c saying which, on one tab in BarnCRM Fundraising.
+// Job runs: Core's Merge_Journal__c (labeled Job Run), one row per receipt or
+// thank-you run with Kind__c saying which, listed on the Job History tab in BarnCRM Fundraising
+// and in its own list views (the Job Runs object tab, from the App Launcher).
 const RUN_LOG = 'Merge_Journal__c';
 const RUN_LOG_APP = 'BarnCRM_Fundraising';
+const JOB_HISTORY_TAB = 'Job_History';
 
 /**
  * A short marker unique to one test run, used in every name a test gives a record, so its
@@ -432,12 +434,13 @@ async function changeSetting(sf, section, label, value) {
 }
 
 /**
- * The Run Log row of a kind (API value: Receipt Run, Acknowledgment Run) made since `since`,
- * found in the database, then on the Run Log tab in BarnCRM Fundraising in the list view for
- * its kind, then on its own page. Returns the row.
+ * The job run of a kind (API value: Receipt Run, Acknowledgment Run) made since `since`,
+ * found in the database, then on the Job History tab in BarnCRM Fundraising, then in the list
+ * view for its kind, then on its own page. Returns the row.
  */
-async function expectInRunLog(sf, api, kind, since) {
-  // The picklist value is the API value; the list view and the record page show its label.
+async function expectInJobHistory(sf, api, kind, since) {
+  // The picklist value is the API value; Job History, the list view and the record page show
+  // its label.
   const kindLabel = kind === 'Acknowledgment Run' ? 'Thank-You Run' : kind;
   const row = await waitFor(
     () =>
@@ -445,8 +448,17 @@ async function expectInRunLog(sf, api, kind, since) {
         `SELECT Id, Name FROM ${RUN_LOG} WHERE Kind__c = '${kind}' AND CreatedDate >= ${since} ` +
           'ORDER BY CreatedDate DESC LIMIT 1'
       ),
-    { timeout: 180_000, message: `a ${kind} row in the Run Log` }
+    { timeout: 180_000, message: `a ${kind} job run` }
   );
+  await sf.open(RUN_LOG_APP, `/n/${JOB_HISTORY_TAB}`);
+  // Each job run's title is its number and kind, and opens its record.
+  await expect(
+    sf
+      .main()
+      .getByRole('button', { name: `${row.Name}: ${kindLabel}`, exact: true })
+      .first()
+  ).toBeVisible({ timeout: 60_000 });
+
   await sf.open(RUN_LOG_APP, `/o/${RUN_LOG}/list`);
   const main = sf.main();
   await main.getByRole('button', { name: /Select a List View/ }).click();
@@ -456,7 +468,7 @@ async function expectInRunLog(sf, api, kind, since) {
     .first()
     .click();
   await sf.waitLoaded();
-  // The list view has no search box (Run Log is not a searchable object): the row is listed.
+  // The list view has no search box (Job Run is not a searchable object): the row is listed.
   await expect(
     main.getByRole('grid').getByRole('link', { name: row.Name, exact: true }).first()
   ).toBeVisible();
@@ -488,13 +500,14 @@ async function saveSettings(sf) {
 
 module.exports = {
   ADMIN_APP,
+  JOB_HISTORY_TAB,
   RUN_LOG,
   RUN_LOG_APP,
   TestData,
   changeSetting,
   choose,
   confirmDialog,
-  expectInRunLog,
+  expectInJobHistory,
   fieldLabel,
   fillNewForm,
   frontWorkspaceTab,

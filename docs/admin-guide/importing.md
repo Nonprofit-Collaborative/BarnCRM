@@ -925,7 +925,7 @@ ID**; every other column is ignored, and it loads no related records.
 3. The delete runs as a bulk delete: in chunks of up to 200, as you, with each record listed in
    the journal. A record deleted or hidden from you since the preview is left alone and counted;
    a record Salesforce refuses is listed with the reason.
-4. Once it starts, the job moves from the import history to **Data Jobs** on the **Data
+4. Once it starts, the job moves from the import history to **Job History** on the **Data
    Manager** tab, where **Undo** brings the records back from the Recycle Bin within the bulk
    delete's undo window (at most 15 days). The import's own **Undo** refuses it.
 

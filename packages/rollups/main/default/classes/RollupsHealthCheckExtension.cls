@@ -1,7 +1,7 @@
 /**
  * The rollup engine's Org Checkup findings and its one fix: shipped rollups that are missing, nightly rollups with no
  * nightly run, and a Rollup Queue that failed or stalled. Core finds this class by name
- * (`HealthCheckExtensions`) and folds the findings into its report; an org without the Rollup
+ * (`ModuleExtensions`) and folds the findings into its report; an org without the Rollup
  * Builder module has no rollups, so it has none of these findings.
  *
  * The checks read organization-wide state and their fix needs the settings permission, so they
@@ -20,7 +20,7 @@ public with sharing class RollupsHealthCheckExtension implements HealthCheckExte
 
 	@NamespaceAccessible
 	public RollupsHealthCheckExtension() {
-		// Built by name from Core (HealthCheckExtensions), so it needs a public constructor.
+		// Built by name from Core (ModuleExtensions), so it needs a public constructor.
 	}
 
 	public List<HealthCheckService.Finding> findings() {

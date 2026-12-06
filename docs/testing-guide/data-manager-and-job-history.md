@@ -1,6 +1,6 @@
 # Data Manager and Job History
 
-Scripts for the Data Manager tab, the data job list and its undo, the Data Quality checks, Field Usage and job notifications. Setup detail: [Data Manager](../admin-guide/data-manager.md), [Data Quality](../admin-guide/data-hygiene.md), [Field Usage](../admin-guide/field-utilization.md), [Job notifications](../admin-guide/job-notifications.md).
+Scripts for the Data Manager tab, the Job History list and its undo, the Data Quality checks, Field Usage and job notifications. Setup detail: [Data Manager](../admin-guide/data-manager.md), [Job History](../admin-guide/job-history.md), [Data Quality](../admin-guide/data-hygiene.md), [Field Usage](../admin-guide/field-utilization.md), [Job notifications](../admin-guide/job-notifications.md).
 
 Before you start: an org from [Before you test](before-you-test.md), with Core deployed and sample data loaded unless a script says otherwise. In **BarnCRM Settings**, **General**, the **Data Manager** and **Org Optimizer and Org Checkup** features are **On**.
 
@@ -16,7 +16,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 | 2 | Look at the tiles. | Four groups in this order: **Bring Data In** (**Super Importer**, **Import Files**, **Saved Maps**), **Find and Change** (**Record Finder**, **Bulk Editor**), **Check and Tidy** (**Org Optimizer**, **Duplicate Manager**), **Careful** (**Delete Many Records**, alone and last). Each tile has an icon, its name and one line of 12 words or fewer; there are no **Open** buttons. **Super Importer** reads "Add or update records from a spreadsheet.", **Record Finder** reads "Find records, then save or export them." and **Bulk Editor** reads "Change fields on many records at once, no file needed." The **Super Importer**, **Record Finder**, **Bulk Editor**, **Org Optimizer** and **Duplicate Manager** tiles show the same icon as their tabs. |
 | 3 | Look around the tiles. | There is no warning box anywhere on the page. |
 | 4 | Look under **Import Templates**. | The line "A template remembers how a file's columns match fields." with a **Learn More** link, then a table with the columns **Template**, **Loads**, **Arrives Regularly As**, **Last Loaded**, listing the shipped import templates. **Loads** reads **People and organizations** for the people templates, **Gifts** for a gift template, and a plural object name (for example **Accounts**) for a one-object template; never an API name such as `Account`. With no template at all it shows an illustration, **No Import Templates Yet**, and a **Create a Template** button that opens **Import**. |
-| 5 | Look at the job list card. | It is headed **Data Jobs**, with a **Refresh** button, a **Show** list and a **Show everyone's jobs** checkbox. With no jobs run yet it shows an illustration, the heading **No Data Jobs Yet** and the line "Each import, Bulk Editor run and bulk delete is listed here, with its undo." |
+| 5 | Look at the job list card. | It is headed **Job History**, with a **Refresh** button, a **Show** list and a **Show everyone's jobs** checkbox. With no jobs run yet it shows an illustration, the heading **No Jobs Yet** and the line "Each import, Bulk Editor run, bulk delete, merge and long run is listed here, with its undo where it has one." |
 | 6 | Look under **Salesforce's Own Tools**. | Three tiles: **Weekly Data Export**, **Recycle Bin**, **Data Import Wizard**, each with a small new-window icon after its name. |
 | 7 | Click the **Recycle Bin** tile. | A new browser tab opens Salesforce's Recycle Bin. Close it. |
 | 8 | Close **About This Tool** and reload the page. | It stays closed. |
@@ -34,10 +34,10 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 |---|---|---|
 | 1 | On **Data Manager**, click **Super Importer**. | The **Super Importer** tab opens. |
 | 2 | Go back to **Data Manager**. Press Tab until **Record Finder** has the focus ring, and press Enter. | The **Record Finder** tab opens. |
-| 3 | Go back. Click **Bulk Editor**. | The **Bulk Editor** tab opens, with its five steps above **Data Jobs**. |
+| 3 | Go back. Click **Bulk Editor**. | The **Bulk Editor** tab opens, with its five steps above **Job History**. |
 | 4 | Go back. Click **Org Optimizer**. | The **Org Optimizer** tab opens on **Overview**. |
 | 4a | Go back. Click **Duplicate Manager**. | The **Duplicate Manager** tab opens on **Review**. |
-| 5 | Go back. Click **Delete Many Records**. | A box titled **Delete Many Records** opens, reading "Deleted records go to the Recycle Bin. You can undo a bulk delete from Data Jobs, on this page, for up to 15 days.", with **Cancel** and a red **Continue** button. Nothing else has opened yet. |
+| 5 | Go back. Click **Delete Many Records**. | A box titled **Delete Many Records** opens, reading "Deleted records go to the Recycle Bin. You can undo a bulk delete from Job History, on this page, for up to 15 days.", with **Cancel** and a red **Continue** button. Nothing else has opened yet. |
 | 6 | Click **Cancel**. | The box closes and **Data Manager** stays open. No tab opens. |
 | 7 | Click **Delete Many Records** again, and press Escape. | The box closes and nothing opens. |
 | 8 | Click **Delete Many Records** again, and click **Continue**. | The **Record Finder** tab opens. |
@@ -76,7 +76,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 
 **Cleanup:** None.
 
-## T-DM-05: A Bulk Editor Run Appears in Data Jobs, with a Notification
+## T-DM-05: A Bulk Editor Run Appears in Job History, with a Notification
 
 **Purpose:** Confirm a Bulk Editor run is listed newest first with its counts, the filter works, and the starter gets one bell notification.
 **Prerequisites:** admin. In **BarnCRM Settings**, **General**, **Send long job notifications** is ticked.
@@ -87,13 +87,13 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 | 2 | Choose **Change Records**, **Bulk Editor** and set **Title** to `Test title` on all 6, confirming with the count (steps in [Bulk Editor runs and undo](../admin-guide/bulk-update.md)). | The Bulk Editor run starts. |
 | 3 | When it finishes, check the bell at the top of the page. | One new notification titled **Bulk Editor run finished**, reading **6 updated, 0 already right, 0 no longer matched, 0 could not be saved. Open the Bulk Editor run for its log.** |
 | 4 | Click the notification. | The Bulk Editor run's **Data Job** record opens, with its run log. |
-| 5 | Open **Data Manager** and press **Refresh** on **Data Jobs**. | The Bulk Editor run is first. Its title names the job, **Bulk Editor** and **Contact**, with its status as a badge beside it; the line under it reads **6 matched: 6 updated, 0 already held the new values, 0 failed.**, followed by **Started** and **Can be undone until** with dates, and a row menu holding **Undo**. |
+| 5 | Open **Data Manager** and press **Refresh** on **Job History**. | The Bulk Editor run is first. Its title names the job, **Bulk Editor** and **Contact**, with its status as a badge beside it; the line under it reads **6 matched: 6 updated, 0 already held the new values, 0 failed.**, followed by **Started** and **Can be undone until** with dates, and a row menu holding **Undo**. |
 | 6 | In **Show**, choose **Imports**. | The Bulk Editor run is no longer listed. |
 | 7 | In **Show**, choose **Bulk Editor runs**, then **All**. | The Bulk Editor run is listed again each time. |
 
 **Cleanup:** Leave the job for T-DM-06.
 
-## T-DM-06: Undo a Bulk Editor Run From Data Jobs
+## T-DM-06: Undo a Bulk Editor Run From Job History
 
 **Purpose:** Confirm the typed-count confirmation guards the undo and the values go back.
 **Prerequisites:** admin; T-DM-05 done.
@@ -101,7 +101,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | On **Data Manager**, under **Data Jobs**, press **Undo** beside the Bulk Editor run. | A box opens: **Undo puts back the values on 6 records, except any somebody changed since. Type 6 to confirm.**, with **Type the number of records to confirm**, **Cancel** and **Undo Bulk Editor Run**. |
+| 1 | On **Data Manager**, under **Job History**, press **Undo** beside the Bulk Editor run. | A box opens: **Undo puts back the values on 6 records, except any somebody changed since. Type 6 to confirm.**, with **Type the number of records to confirm**, **Cancel** and **Undo Bulk Editor Run**. |
 | 2 | Type `5`. | **Undo Bulk Editor Run** stays disabled. |
 | 3 | Press **Cancel**. | The box closes. Nothing is undone; the job still shows **Undo**. |
 | 4 | Press **Undo** again, type `6`, press **Undo Bulk Editor Run**. | A success message: **The undo started. Press Refresh to see when it has finished.** |
@@ -111,7 +111,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 
 **Cleanup:** None.
 
-## T-DM-07: Undo a Bulk Delete From Data Jobs
+## T-DM-07: Undo a Bulk Delete From Job History
 
 **Purpose:** Confirm a bulk delete is listed and its undo brings the record back from the Recycle Bin.
 **Prerequisites:** admin (holds **BarnCRM Bulk Delete** from the create script). Create a contact `Dana Deletetest`.
@@ -136,8 +136,8 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 | 1 | As staff, open the BarnCRM app. | No **Data Manager** and no **Org Optimizer** tab. |
 | 2 | As admin, open **BarnCRM Settings**, **Access**. Under **Extra Permissions**, give the staff user **BarnCRM Record Finder and Export** with **Give Permission**, and confirm. | A message says the staff user now has the permission. |
 | 3 | As staff, wait a minute and reload. Open **Data Manager**. | The tab is there. Only two tiles: **Record Finder** under **Find and Change** and **Org Optimizer** under **Check and Tidy**. There is no **Bring Data In** or **Careful** group. |
-| 4 | Look for **Import Templates**, **Data Jobs** and **Salesforce's Own Tools**. | None of them is shown. |
-| 5 | As admin, also give the staff user **BarnCRM Bulk Editor**. As staff, reload **Data Manager**. | A third tile, **Bulk Editor**, appears after **Record Finder**, and **Data Jobs** appears with the line **Start a change with Bulk Editor above, or from a saved query in Record Finder (Change Records, Bulk Editor). Recent Bulk Editor runs and their undo are listed here.** There is no **Show** list (one kind of job only) and no **Show everyone's jobs**. |
+| 4 | Look for **Import Templates**, **Job History** and **Salesforce's Own Tools**. | None of them is shown. |
+| 5 | As admin, also give the staff user **BarnCRM Bulk Editor**. As staff, reload **Data Manager**. | A third tile, **Bulk Editor**, appears after **Record Finder**, and **Job History** appears with the line **Start a change with Bulk Editor above, or from a saved query in Record Finder (Change Records, Bulk Editor). Recent Bulk Editor runs and their undo are listed here.** There is no **Show** list (one kind of job only) and no **Show everyone's jobs**. |
 | 6 | As staff, check whether the admin's Bulk Editor run from T-DM-05 is listed. | It is not: staff see their own jobs only. |
 
 **Cleanup:** As admin, remove both extra permissions from the staff user on the **Access** page.
@@ -200,7 +200,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | In **BarnCRM Settings**, **General**, clear **Send long job notifications** and click **Save**. | **Your settings are saved.** |
-| 2 | Run a Bulk Editor run as in T-DM-05, steps 1 and 2, setting **Title** to `Quiet`. | The job completes and is listed in **Data Jobs**. |
+| 2 | Run a Bulk Editor run as in T-DM-05, steps 1 and 2, setting **Title** to `Quiet`. | The job completes and is listed in **Job History**. |
 | 3 | Check the bell. | No new notification. |
 | 4 | Undo the job as in T-DM-06 (type `6`). | The job reaches undone; no notification. |
 
@@ -281,5 +281,23 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 | 7 | Open **Org Optimizer**, **Field Usage**, **Contact**, and choose **Where Used** on **Email**. | **Event sign-ups 2026** is listed as a **Saved Map** with **Column "profile.email"** and **Matching field**; on **Birthdate**, with **Column "profile.born"**. |
 | 8 | Back on **Saved Maps**, select **Delete** on the map, then **Cancel**; then **Delete** and confirm. | Cancel keeps it; confirming removes it from the list. |
 | 9 | As a staff user (no Manage BarnCRM Settings), open **Data Manager**. | There is no **Saved Maps** tile. |
+
+**Cleanup:** None.
+
+## T-DM-17: The Job History Tab Lists Data Jobs and Job Runs
+
+**Purpose:** Confirm the Job History tab lists data jobs and job runs in one list, filters them by kind, and opens a job run's record.
+**Prerequisites:** admin; T-DM-05 done, and at least one auto-merge run (T-DUP-16) or one year-end statement run with Fundraising.
+
+| Step | Action | Expected result |
+|---|---|---|
+| 1 | Open **BarnCRM Admin Console** and look at the navigation. | It has a **Job History** tab and no **Job Runs** tab. |
+| 2 | Open **Job History**. | One list, newest first: the Bulk Editor run and each job run, every row with its status badge and dates. A job run's line reads "N processed, N with errors." when it counted records. |
+| 3 | Open **Show**. | **All**, the data job kinds you may see, then one entry per kind of job run in the list, such as **Merge** or **Receipt Run**. |
+| 4 | Choose **Merge** (or **Receipt Run**). | Only runs of that kind are listed. Choose **All** again. |
+| 5 | Select a job run's name. | Its **Job Run** record opens, numbered `JR-` with six digits. |
+| 6 | Open **Data Manager**. | Its **Job History** section lists the same jobs and job runs. |
+| 7 | Type **Job Runs** in the App Launcher and open it. | The **Job Runs** tab opens with the list views **All Job Runs**, **My Job Runs**, **Merges** and **Runs That Had Errors** (with Fundraising, also **Receipt Runs** and **Thank-You Runs**). |
+| 8 | With Fundraising, as a Fundraising staff user, open **BarnCRM Fundraising**. | It has a **Job History** tab listing the statement and thank-you runs; no imports or other data jobs show unless the user may see them. |
 
 **Cleanup:** None.

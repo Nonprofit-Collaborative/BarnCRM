@@ -82,7 +82,7 @@
   </actionOverrides>
   <actionOverrides>
     <actionName>View</actionName>
-    <comment>Run Log: receipt and thank-you runs</comment>
+    <comment>Job Run: receipt and thank-you runs</comment>
     <content>Giving_Run_Log_Record_Page</content>
     <formFactor>Large</formFactor>
     <type>Flexipage</type>
@@ -90,7 +90,7 @@
   </actionOverrides>
   <actionOverrides>
     <actionName>View</actionName>
-    <comment>Run Log: receipt and thank-you runs</comment>
+    <comment>Job Run: receipt and thank-you runs</comment>
     <content>Giving_Run_Log_Record_Page</content>
     <formFactor>Small</formFactor>
     <type>Flexipage</type>
@@ -125,7 +125,7 @@
   <tabs>Receipt__c</tabs>
   <tabs>Stewardship_Plan__c</tabs>
   <tabs>Acknowledgments</tabs>
-  <tabs>Merge_Journal__c</tabs>
+  <tabs>Job_History</tabs>
   <tabs>standard-report</tabs>
   <uiType>Lightning</uiType>
   <utilityBar>Fundraising_Utility_Bar</utilityBar>
@@ -167,7 +167,7 @@
       <tab>Acknowledgments</tab>
     </mappings>
     <mappings>
-      <tab>Merge_Journal__c</tab>
+      <tab>Job_History</tab>
     </mappings>
     <mappings>
       <tab>standard-report</tab>

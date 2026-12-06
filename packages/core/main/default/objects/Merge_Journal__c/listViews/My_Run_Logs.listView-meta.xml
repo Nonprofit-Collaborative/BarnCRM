@@ -9,5 +9,5 @@
   <columns>Errors__c</columns>
   <columns>CREATED_DATE</columns>
   <filterScope>Mine</filterScope>
-  <label>My Run Logs</label>
+  <label>My Job Runs</label>
 </ListView>

@@ -85,7 +85,7 @@ Every record of the second copy has the description `Gala sign-up, copy 2`.
    refusal. The count of records that no longer matched the query (changed or removed by
    someone else while the job ran) is in the job's run log and in its notification, not in
    the panel.
-7. To undo it, find the job under **Data Jobs** on the **Data Manager** tab, press
+7. To undo it, find the job under **Job History** on the **Data Manager** tab, press
    **Undo**, type the number, and confirm. The records come back from the Recycle Bin. The list
    shows your own bulk deletes. Someone who manages BarnCRM Settings can tick **Show everyone's
    jobs** to see and undo anyone's.

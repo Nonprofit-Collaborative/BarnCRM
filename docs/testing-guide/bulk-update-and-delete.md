@@ -24,7 +24,7 @@ Test contacts for the delete scripts: create three contacts with first names `De
 | 4 | Select **Preview**. | "N records match. The first N, before and after:" and a table with **Record** and **Title**: each **Title** cell shows "(blank)", an arrow, then `test title`. The table scrolls sideways on a phone instead of stacking. |
 | 5 | Select **Run Bulk Editor**, then **Cancel**. | A confirmation reads "Change Title on N Contacts." Nothing changed. |
 | 6 | Select **Run Bulk Editor** again, then **Run**. Over 200 records the box also asks you to type the number; type a different number first. | With a wrong number **Run** stays disabled. When it is accepted, "Bulk Editor started. It keeps running if you leave this page." then a bar with "Updating: N% done." (a percent, never parts of a batch). |
-| 7 | Wait for it to finish. | "N matched: N updated, 0 already held the new values, 0 failed." and "To undo this run, press Undo on it under Data Jobs below." |
+| 7 | Wait for it to finish. | "N matched: N updated, 0 already held the new values, 0 failed." and "To undo this run, press Undo on it under Job History below." |
 | 8 | Go back to Record Finder and select **Run** again. | Every Garcia contact's **Title** reads `test title`. |
 
 **Cleanup:** keep the job for T-BULK-02, which undoes it.
@@ -38,7 +38,7 @@ Test contacts for the delete scripts: create three contacts with first names `De
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | Open Harper Garcia and change **Title** to `Changed by hand`. Save. | Saved. |
-| 2 | Open the **Data Manager** tab. In **Data Jobs**, choose **Bulk Editor runs** in **Show**. | The Bulk Editor run is listed first with "N matched: N updated, 0 already held the new values, 0 failed.", **Started**, **Can be undone until**, and **Undo**. |
+| 2 | Open the **Data Manager** tab. In **Job History**, choose **Bulk Editor runs** in **Show**. | The Bulk Editor run is listed first with "N matched: N updated, 0 already held the new values, 0 failed.", **Started**, **Can be undone until**, and **Undo**. |
 | 3 | Select **Undo**. | "Undo puts back the values on N records, except any somebody changed since. Type N to confirm." with **Cancel** and **Undo Bulk Editor Run** (disabled). |
 | 4 | Type N and select **Undo Bulk Editor Run**. | "The undo started. Press Refresh to see when it has finished." |
 | 5 | Select **Refresh** until the job's status reads **Undone**. | **Undone**; **Undo** is no longer offered. |
@@ -74,7 +74,7 @@ Test contacts for the delete scripts: create three contacts with first names `De
 | 4 | In Record Finder, query **Account** where **Account Name** **equals** `The Garcia Family` and **Run**. Select **Bulk Editor**, choose **Account Name**, **Set to a value**, `Renamed Household`, **Preview**, type `1`, and select **Update 1 records**. | The summary counts 1 failed, listed under **Records that failed, and why** with "This is a household, and household naming keeps its name, so it was left as it was. To name it yourself, check Custom name on the household." |
 | 5 | Open The Garcia Family. | The name is unchanged. |
 
-**Cleanup:** undo the title Bulk Editor run from **Data Jobs** (or clear both titles by hand).
+**Cleanup:** undo the title Bulk Editor run from **Job History** (or clear both titles by hand).
 
 ## T-BULK-05: Edit in Record Finder's Table, and Undo
 
@@ -84,8 +84,8 @@ Test contacts for the delete scripts: create three contacts with first names `De
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | In Record Finder, run the Garcia Contact query with the **Title** column. | Editable cells show a pencil. |
-| 2 | Double-click Luis Garcia's **Title**, type `Inline edit`, and select **Save** at the foot of the table. | "Saved 1 records. 0 already held the values. Undo from Data Jobs on the Data Manager tab." |
-| 3 | Open the **Data Manager** tab, **Data Jobs**. | A Bulk Editor run is listed first; its run log on the Data Job record starts "Edited in Record Finder". |
+| 2 | Double-click Luis Garcia's **Title**, type `Inline edit`, and select **Save** at the foot of the table. | "Saved 1 records. 0 already held the values. Undo from Job History on the Data Manager tab." |
+| 3 | Open the **Data Manager** tab, **Job History**. | A Bulk Editor run is listed first; its run log on the Data Job record starts "Edited in Record Finder". |
 | 4 | Select **Undo**, type `1`, and select **Undo Bulk Editor Run**. **Refresh** until **Undone**. | Luis Garcia's **Title** is empty again. |
 
 **Cleanup:** none.
@@ -99,13 +99,13 @@ Test contacts for the delete scripts: create three contacts with first names `De
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | In Record Finder, query **Contact** where **Last Name** **equals** `Bulkdeltest` with column **First Name**, and **Run**. | Three rows: Del1, Del2, Del3. |
-| 2 | Open **Change Records** and choose **Bulk Delete**. | A panel **Bulk Delete** with the path **Preview**, **Confirm**, **Run**: "Delete every record this query returns, with your own access. They go to the Recycle Bin, and Data Jobs in the Data Manager can undo it." |
+| 2 | Open **Change Records** and choose **Bulk Delete**. | A panel **Bulk Delete** with the path **Preview**, **Confirm**, **Run**: "Delete every record this query returns, with your own access. They go to the Recycle Bin, and Job History in the Data Manager can undo it." |
 | 3 | Select **Preview**. | A line saying 3 records match, "The first ones:" with the three names, and any related records Salesforce deletes with them, as badges, under "Salesforce also deletes these related records with them, and brings them back with an undo:". |
 | 4 | Select **Download a Backup First**. | "Reading records for the download..." then "Downloaded 3 records. Nothing has been deleted yet." A CSV with the three contacts and every field you can see downloads. |
 | 5 | Type `2` in **Type the number of records to confirm**. | **Delete 3 records** stays disabled. |
-| 6 | Type `3` and select **Delete 3 records**. | "The bulk delete started..." then "Deleting: N% done." and finally "3 matched: 3 deleted, 0 refused." with "To bring these records back, use Undo next to the job under Data Jobs on the Data Manager tab." |
+| 6 | Type `3` and select **Delete 3 records**. | "The bulk delete started..." then "Deleting: N% done." and finally "3 matched: 3 deleted, 0 refused." with "To bring these records back, use Undo next to the job under Job History on the Data Manager tab." |
 | 7 | Run the Record Finder query again. | "No records match these conditions." Their three households still exist (emptied households are kept). |
-| 8 | Open **Data Manager**, **Data Jobs**, choose **Bulk deletes** in **Show**, and select **Undo** beside the job. | "Undo brings back 3 records from the Recycle Bin, except any no longer there. Type 3 to confirm." |
+| 8 | Open **Data Manager**, **Job History**, choose **Bulk deletes** in **Show**, and select **Undo** beside the job. | "Undo brings back 3 records from the Recycle Bin, except any no longer there. Type 3 to confirm." |
 | 9 | Type `3`, select **Undo Bulk Delete**, and **Refresh** until **Undone**. | **Undone**. |
 | 10 | Run the Record Finder query again. | Del1, Del2 and Del3 are back, each in their household. |
 | 11 | Change the query to match one contact (**First Name** equals `Del1`), **Run**, and select **Preview** in a new Bulk Delete panel. | The line reads "1 Contact matches. It is:". The related-records badges list BarnCRM's kinds first and no Share, History or Feed kinds; a long list ends with "and N more kinds". |
@@ -133,11 +133,11 @@ Test contacts for the delete scripts: create three contacts with first names `De
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | Open the **Super Importer** tab (Data Manager, **Import a File**, **Open**). Under **What Are You Importing?**, choose **Delete the Records a File Lists**, choose **Contact**, name the template `Test delete by file`, and select **Create**. | The new template is chosen, already on **Delete by record ID**, and the line under it reads "Deletes: Contact". |
-| 2 | Select **Next**, upload `delete-ids.csv`, map **Id** to **Salesforce record ID** if needed, and select **Next**. | **What each row does** includes **Delete by record ID**, with its risk text ending "undo from Data Jobs on the Data Manager tab within 15 days." |
+| 2 | Select **Next**, upload `delete-ids.csv`, map **Id** to **Salesforce record ID** if needed, and select **Next**. | **What each row does** includes **Delete by record ID**, with its risk text ending "undo from Job History on the Data Manager tab within 15 days." |
 | 3 | Choose **Delete by record ID** and select **Preview**. | The preview finds 1 record. A delete panel opens: "Delete every record the preview found, with your own access..." with **Download these records first**, **Type the number of records to confirm** and the delete button. |
 | 4 | Type `1` and select **Delete 1 records**. | "1 matched: 1 deleted, 0 refused." Del1 is gone; Del2 and Del3 remain. |
-| 5 | Undo the job from **Data Jobs** on the **Data Manager** tab (type `1`, **Undo Bulk Delete**, **Refresh**). | **Undone**. Del1 is back. |
-| 6 | On the **Super Importer** tab, check **Recent Imports**. | The import's own Undo never undoes a delete: the job is either not offered there, or its Undo is refused with "This is a bulk delete. Undo it from Data Jobs on the Data Manager tab, which brings the records back from the Recycle Bin." |
+| 5 | Undo the job from **Job History** on the **Data Manager** tab (type `1`, **Undo Bulk Delete**, **Refresh**). | **Undone**. Del1 is back. |
+| 6 | On the **Super Importer** tab, check **Recent Imports**. | The import's own Undo never undoes a delete: the job is either not offered there, or its Undo is refused with "This is a bulk delete. Undo it from Job History on the Data Manager tab, which brings the records back from the Recycle Bin." |
 
 **Cleanup:** delete the three `Bulkdeltest` contacts and their households; remove **BarnCRM Bulk Delete** from admin.
 
@@ -152,7 +152,7 @@ Test contacts for the delete scripts: create three contacts with first names `De
 | 2 | Log in as read-only. Search the App Launcher for "Record Finder", "Bulk Editor" and "Data Manager". | None of these BarnCRM tabs is found. |
 | 3 | As admin, on **Access**, give staff **BarnCRM Record Finder and Export** only. Log in as staff and run a Record Finder query. | Neither **Bulk Editor** nor **Bulk Delete** is offered. No **Bulk Editor** tab in the App Launcher. |
 | 4 | As admin, give staff **BarnCRM Bulk Editor** as well. Log in as staff and run a Record Finder query. | **Bulk Editor** is offered in the **Change Records** menu, and the **Bulk Editor** tab is available. |
-| 5 | As staff, open the **Bulk Editor** tab. | The five Bulk Editor steps, then **Data Jobs** with "Start a change with Bulk Editor above, or from a saved query in Record Finder (Change Records, Bulk Editor). Recent Bulk Editor runs and their undo are listed here." and **Open Record Finder**. Only staff's own jobs are listed; **Show everyone's jobs** is not offered. |
+| 5 | As staff, open the **Bulk Editor** tab. | The five Bulk Editor steps, then **Job History** with "Start a change with Bulk Editor above, or from a saved query in Record Finder (Change Records, Bulk Editor). Recent Bulk Editor runs and their undo are listed here." and **Open Record Finder**. Only staff's own jobs are listed; **Show everyone's jobs** is not offered. |
 | 6 | As admin, open the **Bulk Editor** tab. | **Show everyone's jobs** is offered; ticking it lists other people's jobs too. |
 | 7 | As admin, give staff **BarnCRM Bulk Delete**. Log in as staff and run a Record Finder query. | **Bulk Delete** is offered. On **Access**, the Bulk Delete give step showed the warning "This permission lets the person remove data. Give it only to someone you trust to do that." |
 | 8 | As admin, in Setup, open the **BarnCRM Bulk Editor** permission set's tab settings. | **Bulk Editor**, **Record Finder** and **Data Manager** are **Visible**: the tabs come with the permission set. |
@@ -174,7 +174,7 @@ Test contacts for the delete scripts: create three contacts with first names `De
 | 3 | Choose **Title**, keep **Set To**, type `x`, and select **Preview**. | A before and after table shows. Go back to Record Finder without running; nothing changed. |
 | 4 | Choose **Change Records**, **Bulk Delete**, then **Preview**. | The **Bulk Delete** panel's path **Preview**, **Confirm**, **Run** is on **Confirm**. Any related records deleted with them show as badges. **Download a Backup First** has an info icon whose popover says what the file holds. Select **Close** without typing the count. |
 | 5 | Open **Data Manager**, choose the **Delete Many Records** tile, then **Continue**. | **Record Finder** opens with "Bulk Delete starts here: find the records, press Run, then choose Change Records, Bulk Delete." |
-| 6 | On **Data Manager**, under **Data Jobs**, select **Open Record Finder**. | **Record Finder** opens with a note: "Bulk Editor can start here: find the records, press Run, then choose Change Records, Bulk Editor." (the way to start from a saved query) |
+| 6 | On **Data Manager**, under **Job History**, select **Open Record Finder**. | **Record Finder** opens with a note: "Bulk Editor can start here: find the records, press Run, then choose Change Records, Bulk Editor." (the way to start from a saved query) |
 
 **Cleanup:** none (nothing was changed or deleted).
 
@@ -186,7 +186,7 @@ Test contacts for the delete scripts: create three contacts with first names `De
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open the **Bulk Editor** tab. | The tab reads **Bulk Editor**. Five numbered steps show above **Data Jobs**: **1. Kind of Record**, **2. Which Records**, **3. What to Change**, **4. Preview**, **5. Run**. Steps 2 and 3 say "Choose a kind of record first." **Preview** and **Run Bulk Editor** are disabled. |
+| 1 | Open the **Bulk Editor** tab. | The tab reads **Bulk Editor**. Five numbered steps show above **Job History**: **1. Kind of Record**, **2. Which Records**, **3. What to Change**, **4. Preview**, **5. Run**. Steps 2 and 3 say "Choose a kind of record first." **Preview** and **Run Bulk Editor** are disabled. |
 | 2 | Type `cont` in **Search Kinds of Record**, then open **Kind of record**. | Only kinds of record whose name contains "cont" are listed. No BarnCRM bookkeeping object (Data Job, Error Log) is offered anywhere in the list. Choose **Contact**. |
 | 3 | Wait a moment without adding a condition. | **Matching Records** shows the number of contacts with an **Every Record** badge, and a warning: "No condition is set. This changes every Contact: N records." |
 | 4 | Add the condition **Last Name** **equals** `Garcia`. | After about half a second the count changes to the number of Garcia contacts (note it as N) and the warning goes away. |
@@ -194,8 +194,8 @@ Test contacts for the delete scripts: create three contacts with first names `De
 | 6 | Press **Preview**. | "N records match. The first N, before and after:" and a table with **Record** and **Title**. Every **Title** cell is shaded and reads "(blank)", an arrow, then `st test` in bold. "0 of the N records shown already have these values and will not be saved." |
 | 7 | Change **New Value** to `st test2`. | The preview table disappears and **Run Bulk Editor** is disabled until you press **Preview** again. Press **Preview**. |
 | 8 | Press **Run Bulk Editor**, then **Cancel**. | The confirmation read "Change Title on N Contacts." Nothing changed. |
-| 9 | Press **Run Bulk Editor**, then **Run**. | "Bulk Editor started. It keeps running if you leave this page." then a progress bar, then "N matched: N updated, 0 already held the new values, 0 failed." and "To undo this run, press Undo on it under Data Jobs below." |
-| 10 | Reload the page. Under **Data Jobs**, press **Undo** on the newest Bulk Editor run, type the number and confirm. | When the undo finishes, every Garcia contact's **Title** is empty again. |
+| 9 | Press **Run Bulk Editor**, then **Run**. | "Bulk Editor started. It keeps running if you leave this page." then a progress bar, then "N matched: N updated, 0 already held the new values, 0 failed." and "To undo this run, press Undo on it under Job History below." |
+| 10 | Reload the page. Under **Job History**, press **Undo** on the newest Bulk Editor run, type the number and confirm. | When the undo finishes, every Garcia contact's **Title** is empty again. |
 
 **Cleanup:** none (the undo put the titles back).
 
@@ -222,7 +222,7 @@ Test contacts for the delete scripts: create three contacts with first names `De
 |---|---|---|
 | 1 | Open **Bulk Editor**, choose **Contact**, add **Last Name** **equals** `Sttest`, choose **First Name**, and open **Action**. | The actions are **Set To**, **Clear**, **Copy From Another Field**, **Change With Steps**, **Fix Name Capitals** and **Format Phone Number**. |
 | 2 | Choose **Fix Name Capitals**. | **Action** shows **Change With Steps**, with two steps already filled in: remove extra spaces, and capitalize each word. |
-| 3 | Press **Preview**, then **Run Bulk Editor** and **Run**. | The preview showed `  ana ` changing to `Ana`. After the run the contact's **First Name** is `Ana`. Undo it under **Data Jobs**. |
+| 3 | Press **Preview**, then **Run Bulk Editor** and **Run**. | The preview showed `  ana ` changing to `Ana`. After the run the contact's **First Name** is `Ana`. Undo it under **Job History**. |
 | 4 | Log in as the user with **BarnCRM Record Finder and Export** only and open **Bulk Editor** (App Launcher). | If the tab is shown, it says Bulk Editor is not turned on for them, with the permissions to ask for, and no error. |
 
 **Cleanup:** delete the Sttest contact.
@@ -259,7 +259,7 @@ Test contacts for the delete scripts: create three contacts with first names `De
 | 2 | Choose **Format Phone Number**. | **Action** shows **Change With Steps** with one step, **Format digits**, **Pattern** `(###) ###-####` and **Country code to drop** `1`. |
 | 3 | Press **Preview**. | After values: `(555) 123-4567`, `(555) 123-4567`, `(555) 123-4567 x12`, `555-1234` (unchanged, not highlighted) and `call the office` (unchanged, not highlighted). |
 | 4 | Change **Pattern** to `###-###-####` and clear **Country code to drop**. Press **Preview**. | `5551234567` becomes `555-123-4567`. `1-555-123-4567` is now unchanged (eleven digits and no country code to drop). |
-| 5 | Set **Country code to drop** back to `1`, press **Preview**, then **Run Bulk Editor** and **Run**. | Three phones are updated to `(555) 123-4567` form (the third with ` x12`); two are unchanged. Undo the run under **Data Jobs**; the original phones return. |
+| 5 | Set **Country code to drop** back to `1`, press **Preview**, then **Run Bulk Editor** and **Run**. | Three phones are updated to `(555) 123-4567` form (the third with ` x12`); two are unchanged. Undo the run under **Job History**; the original phones return. |
 
 **Cleanup:** delete the Phtest contacts.
 
@@ -275,9 +275,9 @@ Test contacts for the delete scripts: create three contacts with first names `De
 | 3 | **Preview**, type `3`, and select **Archive and Delete 3 Records**. | The progress shows the file being saved, then the delete; finally "3 matched: 3 deleted, 0 refused." Two notifications: the file is saved, and the delete finished. |
 | 4 | Open **Files**. | A file `Contact-<today>-<tag>-part-1` owned by you: a heading row of field API names (`Id`, `FirstName`, `LastName` and the rest you can read) and three rows. |
 | 5 | In the Developer Console, query `SELECT Phase__c, Entry_Count__c FROM Import_Journal__c WHERE Import_Batch__c = '<the job's Id>'`. | An **Archived** page with 3 entries (the Ids in the file) and a **Commit** page with 3 entries (the records deleted). |
-| 6 | Open **Data Manager**, **Data Jobs**, and **Undo** the job. | The three contacts come back. |
+| 6 | Open **Data Manager**, **Job History**, and **Undo** the job. | The three contacts come back. |
 | 7 | Run the query again, choose **Archive Records**, **Preview**, type `3`, tick **Also empty them from the Recycle Bin**. | A warning that this cannot be undone, and a second box **Type the number again to empty the Recycle Bin**; the start button stays disabled until it holds `3`. |
-| 8 | Type `3` in the second box and start. When it finishes, open **Data Jobs**. | The job shows 3 deleted and no **Undo**. Its run log says the records were emptied from the Recycle Bin. The Recycle Bin does not list them. |
+| 8 | Type `3` in the second box and start. When it finishes, open **Job History**. | The job shows 3 deleted and no **Undo**. Its run log says the records were emptied from the Recycle Bin. The Recycle Bin does not list them. |
 | 9 | On the **Super Importer** tab, **Load one object**, **Contact**, insert, with the step 8 file. | Every column with a field you can create maps by its heading; the three contacts come back as new records. |
 
 **Cleanup:** delete the Arctest contacts, their households and the archive files.
@@ -293,7 +293,7 @@ Test contacts for the delete scripts: create three contacts with first names `De
 | 2 | As the admin, select **Backup Sets**. | The **Archive and Backup** tab opens on **Backup Sets**: "No Backup Sets yet", and **Add a Backup Set** offers `Baktest people`. |
 | 3 | Choose `Baktest people` and press **Add**, then **Run Now**. | The set is listed; "Run started" shows and **Recent Runs** lists the run as Committing, then Complete with 3 records and a file name. A notification opens the file. |
 | 4 | Select the file name. | A file `Contact-<today>-<tag>-part-1` owned by you: a heading row of field API names (`Id` first) and three rows with every field you can read. The three contacts are unchanged. |
-| 5 | Open **Data Jobs** (Data Manager, Back). Filter by **Backup Set runs**. | The run is listed with "3 records saved to Files." and no **Undo**. It is not in the import history on the **Super Importer** tab. |
+| 5 | Open **Job History** (Data Manager, Back). Filter by **Backup Set runs**. | The run is listed with "3 records saved to Files." and no **Undo**. It is not in the import history on the **Super Importer** tab. |
 | 6 | In Record Finder, open `Baktest people`, change a column, and **Save**. Reopen Backup Sets. | `Baktest people` is still a Backup Set. |
 | 7 | Change the three contacts' Title to `After`. On the **Super Importer** tab choose **One Kind of Record**, **Contact**, **Update by record ID**, and load the step 4 file with only the **Id** and **Title** columns mapped. | The preview shows three updates to `Before`; after the load the three contacts' Title is `Before`. |
 | 8 | In Backup Sets, press **Remove** beside `Baktest people`. | It moves back to **Add a Backup Set**; the saved query and the run's file remain. |
@@ -329,7 +329,7 @@ Test contacts for the delete scripts: create three contacts with first names `De
 | 2 | Press **Edit Schedule** beside `Baktest people`, choose **Weekly**, then today's day of the week, and **Save Schedule**. | "Schedule saved."; the set shows "Weekly on" today's day. A note says scheduled sets run at 2:00 AM and keep the files of their newest 2 runs. |
 | 3 | Give `Baktest other` **Weekly** on tomorrow's day of the week. In Record Finder, open `Baktest people`, change a column and **Save**. Reopen Backup Sets. | `Baktest people` still shows its weekly schedule. |
 | 4 | In BarnCRM Settings, General, Nightly Jobs, press **Run Now** on **Backup Sets** if offered, or wait for the next night's run. | One new run of `Baktest people` only; its log says "Started by its weekly schedule." `Baktest other` did not run. |
-| 5 | Press **Run Now** on `Baktest people` twice, waiting for each to complete. | After the second, **Recent Runs** shows the oldest of the three runs with no file, and its log (Data Jobs) ends "Files removed: a scheduled set keeps the files of its newest 2 runs." Its file is gone from Files; the two newest files remain. |
+| 5 | Press **Run Now** on `Baktest people` twice, waiting for each to complete. | After the second, **Recent Runs** shows the oldest of the three runs with no file, and its log (Job History) ends "Files removed: a scheduled set keeps the files of its newest 2 runs." Its file is gone from Files; the two newest files remain. |
 | 6 | Turn the nightly jobs' **Backup Sets** step off. Reopen Backup Sets. | A warning says the nightly jobs are not scheduled or their Backup Sets step is off. Turn the step back on. |
 | 7 | **Edit Schedule** on `Baktest people`, choose **Not scheduled**, **Save Schedule**, then **Run Now** twice. | Every run keeps its file: a set run only on demand keeps every file. |
 

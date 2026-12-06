@@ -39,7 +39,7 @@ public with sharing class VolunteersHealthCheckExtension implements HealthCheckE
 
 	@NamespaceAccessible
 	public VolunteersHealthCheckExtension() {
-		// Built by name from Core (HealthCheckExtensions), so it needs a public constructor.
+		// Built by name from Core (ModuleExtensions), so it needs a public constructor.
 	}
 
 	public List<HealthCheckService.Finding> findings() {
