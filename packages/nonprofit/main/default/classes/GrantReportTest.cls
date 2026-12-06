@@ -3,7 +3,7 @@
  * an edited copy is kept, only active templates with a body are offered, and the
  * report data carries the grant's values and requirements for the browser merge.
  */
-@IsTest(testFor='ApexClass:FunderReportTemplates, ApexClass:GrantReportController, ApexClass:FundersPostInstall')
+@IsTest(testFor='ApexClass:FundersDocumentTemplates, ApexClass:GrantReportController, ApexClass:FundersPostInstall')
 private class GrantReportTest {
 	private static final String STAFF = 'Funders_Staff';
 
@@ -13,14 +13,24 @@ private class GrantReportTest {
 		TestUsers.adminWith(STAFF);
 	}
 
+	private static List<Document_Template__c> funderReports(List<Document_Template__c> templates) {
+		List<Document_Template__c> found = new List<Document_Template__c>();
+		for (Document_Template__c template : templates) {
+			if (FundersDocumentTemplates.KINDS.contains(template.Kind__c)) {
+				found.add(template);
+			}
+		}
+		return found;
+	}
+
 	@IsTest
 	static void theShippedTemplateIsCopiedOnceAndAnEditIsKept() {
 		System.runAs(TestUsers.adminWith(GrantTestData.ADMIN)) {
 			Test.startTest();
-			List<Funder_Report_Template__c> first = FunderReportTemplates.installDefaultsDuringInstall();
-			Funder_Report_Template__c copied = first[0];
-			update as user new Funder_Report_Template__c(Id = copied.Id, Body__c = '<p>Ours</p>');
-			List<Funder_Report_Template__c> second = FunderReportTemplates.installDefaultsDuringInstall();
+			List<Document_Template__c> first = funderReports(DocumentTemplates.installDefaultsDuringInstall(null));
+			Document_Template__c copied = first[0];
+			update as user new Document_Template__c(Id = copied.Id, Body__c = '<p>Ours</p>');
+			List<Document_Template__c> second = DocumentTemplates.installDefaultsDuringInstall(null);
 			Test.stopTest();
 
 			Assert.areEqual(1, first.size(), 'One shipped template');
@@ -32,7 +42,7 @@ private class GrantReportTest {
 				'<p>Ours</p>',
 				[
 					SELECT Body__c
-					FROM Funder_Report_Template__c
+					FROM Document_Template__c
 					WHERE Id = :copied.Id
 					WITH SYSTEM_MODE
 				]
@@ -43,11 +53,37 @@ private class GrantReportTest {
 	}
 
 	@IsTest
+	static void onlyAGrantsAdminChangesAFunderReport() {
+		Document_Template__c shipped;
+		System.runAs(TestUsers.adminWith(GrantTestData.ADMIN)) {
+			shipped = funderReports(DocumentTemplates.installDefaultsDuringInstall(null))[0];
+		}
+		System.runAs(TestUsers.adminWith(STAFF)) {
+			Test.startTest();
+			Boolean allowed = new FundersDocumentTemplates().canEdit(FundersDocumentTemplates.KIND_FUNDER_REPORT);
+			Database.SaveResult edited = Database.update(
+				new Document_Template__c(Id = shipped.Id, Body__c = '<p>Changed</p>'),
+				false,
+				AccessLevel.SYSTEM_MODE
+			);
+			Test.stopTest();
+
+			Assert.isFalse(allowed, 'Grants Staff do not change funder report templates.');
+			Assert.isFalse(edited.isSuccess(), 'The template trigger refuses the edit.');
+		}
+	}
+
+	@IsTest
 	static void staffGetTheGrantAndActiveTemplates() {
 		Grant__c grant;
 		System.runAs(TestUsers.adminWith(GrantTestData.ADMIN)) {
-			FunderReportTemplates.installDefaultsDuringInstall();
-			insert as user new Funder_Report_Template__c(Name = 'Retired', Body__c = '<p>x</p>', Active__c = false);
+			DocumentTemplates.installDefaultsDuringInstall(null);
+			insert as user new Document_Template__c(
+				Name = 'Retired',
+				Kind__c = FundersDocumentTemplates.KIND_FUNDER_REPORT,
+				Body__c = '<p>x</p>',
+				Active__c = false
+			);
 			Account funder = GrantTestData.funder('Lakeside Foundation');
 			grant = GrantTestData.grant('Reading <Grant>', funder.Id, GrantService.STAGE_AWARDED);
 			grant.Amount_Awarded__c = 25000;
@@ -62,7 +98,7 @@ private class GrantReportTest {
 			GrantReportController.ReportData data = GrantReportController.getReportData(grant.Id);
 			Test.stopTest();
 
-			Assert.areEqual(1, data.templates.size(), 'Only the active template');
+			Assert.areEqual(1, data.templates.size(), 'Only the active funder report template');
 			Assert.areEqual('Grant report', data.templates[0].get('name'), 'The shipped one');
 			Assert.areEqual('Reading <Grant>', data.grant.get('GrantName'), 'Raw: the browser escapes');
 			Assert.areEqual('Lakeside Foundation', data.grant.get('FunderName'), 'Funder');
@@ -80,7 +116,7 @@ private class GrantReportTest {
 	@IsTest
 	static void aGrantThePersonCannotSeeGivesNothing() {
 		System.runAs(TestUsers.adminWith(GrantTestData.ADMIN)) {
-			FunderReportTemplates.installDefaultsDuringInstall();
+			DocumentTemplates.installDefaultsDuringInstall(null);
 			Account funder = GrantTestData.funder('Lakeside Foundation');
 			Grant__c grant = GrantTestData.grant('Gone', funder.Id, GrantService.STAGE_PROSPECT);
 			insert as user grant;

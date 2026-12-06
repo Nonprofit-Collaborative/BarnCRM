@@ -162,7 +162,7 @@ describe('c-funders-board', () => {
         { statusCode: 200, result: { apiName: 'Grant_Answer__c', labelPlural: 'Grant Answers' } },
         {
           statusCode: 200,
-          result: { apiName: 'Funder_Report_Template__c', labelPlural: 'Funder Report Templates' }
+          result: { apiName: 'Document_Template__c', labelPlural: 'Document Templates' }
         },
         {
           statusCode: 200,
@@ -178,7 +178,7 @@ describe('c-funders-board', () => {
       'Grant_Calendar',
       'Grant_Requirement__c',
       'Grant_Answer__c',
-      'Funder_Report_Template__c',
+      'Document_Template__c',
       'Grant_Checklist_Item__c'
     ]);
     grid.dispatchEvent(new CustomEvent('select', { detail: { name: 'Grant_Checklist_Item__c' } }));

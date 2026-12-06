@@ -149,7 +149,7 @@ public with sharing class ReceiptController {
 	public static List<TemplateView> restoreDefaultTemplates() {
 		try {
 			ReceiptTemplateService.restoreDefaults();
-			return viewsOfTemplates(ReceiptSelector.allTemplates());
+			return viewsOfTemplates(ReceiptTemplateService.allTemplates());
 		} catch (Exception failure) {
 			throw ERRORS.wrap(failure, 'ReceiptController.restoreDefaultTemplates', null);
 		}
@@ -212,13 +212,13 @@ public with sharing class ReceiptController {
 
 	// ----------------------------------------------------------------------- internals
 
-	private static List<TemplateView> viewsOfTemplates(List<Receipt_Template__c> templates) {
+	private static List<TemplateView> viewsOfTemplates(List<Document_Template__c> templates) {
 		List<TemplateView> views = new List<TemplateView>();
-		for (Receipt_Template__c template : templates) {
+		for (Document_Template__c template : templates) {
 			TemplateView view = new TemplateView();
 			view.id = template.Id;
 			view.name = template.Name;
-			view.type = template.Type__c;
+			view.type = template.Kind__c;
 			view.body = template.Body__c;
 			view.active = template.Active__c;
 			views.add(view);

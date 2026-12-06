@@ -89,6 +89,10 @@ BarnCRM ships one letter of each kind:
 - **Per gift receipt**, for a single gift.
 - **Consolidated statement**, for a donor's whole year.
 
+The letters are document templates of those two kinds, kept with every other BarnCRM letter
+template in the one **Document Templates** list, and this tab is where you edit them. Only a
+person who may change BarnCRM settings can save a receipt letter.
+
 Both letters are created when the package is installed. If the list is empty, that step did
 not finish: click **Restore the Shipped Letters** and the two come back. Restoring is safe to
 run at any time, and it never touches a letter you have already edited.
@@ -271,4 +275,4 @@ whether this year's run has already happened. Runs are kept until someone delete
 | Each document issued, its number, status and amount | Receipt |
 | Each generation run, its counts and outcome | Job Run, filtered on Kind **Receipt Run** |
 | The number series and where each one has got to | Receipt Number Sequence |
-| The letters themselves | Receipt Template |
+| The letters themselves | Document Template, filtered on Kind **Per gift** or **Consolidated statement** |

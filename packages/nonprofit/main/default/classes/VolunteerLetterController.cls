@@ -83,10 +83,10 @@ public with sharing class VolunteerLetterController {
 		List<Map<String, String>> templates = new List<Map<String, String>>();
 		if (showTemplates) {
 			Map<String, String> typeLabels = typeLabels();
-			for (Volunteer_Letter_Template__c template : VolunteerLetterSelector.activeTemplates()) {
-				String typeLabel = typeLabels.containsKey(template.Type__c)
-					? typeLabels.get(template.Type__c)
-					: template.Type__c;
+			for (Document_Template__c template : VolunteerLetterSelector.activeTemplates()) {
+				String typeLabel = typeLabels.containsKey(template.Kind__c)
+					? typeLabels.get(template.Kind__c)
+					: template.Kind__c;
 				// A template named for its type is not shown as "Certificate (Certificate)".
 				String label = template.Name == typeLabel ? template.Name : template.Name + ' (' + typeLabel + ')';
 				templates.add(new Map<String, String>{ 'label' => label, 'value' => template.Id });
@@ -136,10 +136,10 @@ public with sharing class VolunteerLetterController {
 		}
 	}
 
-	/** The Type picklist's labels in the user's language, by value. */
+	/** The Kind picklist's labels in the user's language, by value. */
 	private static Map<String, String> typeLabels() {
 		Map<String, String> labels = new Map<String, String>();
-		for (Schema.PicklistEntry entry : Volunteer_Letter_Template__c.Type__c.getDescribe().getPicklistValues()) {
+		for (Schema.PicklistEntry entry : Document_Template__c.Kind__c.getDescribe().getPicklistValues()) {
 			labels.put(entry.getValue(), entry.getLabel());
 		}
 		return labels;

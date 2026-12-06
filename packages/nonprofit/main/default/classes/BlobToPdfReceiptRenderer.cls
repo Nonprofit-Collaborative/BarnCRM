@@ -18,7 +18,7 @@ public with sharing class BlobToPdfReceiptRenderer implements ReceiptRenderer {
 		if (String.isBlank(html)) {
 			throw new ReceiptRendererException(BarnHelp.text('Giving', 'Giving_Receipt_NothingToRender'));
 		}
-		return Blob.toPdf(html);
+		return DocumentTemplates.renderPdf(html);
 	}
 
 	public String describe() {

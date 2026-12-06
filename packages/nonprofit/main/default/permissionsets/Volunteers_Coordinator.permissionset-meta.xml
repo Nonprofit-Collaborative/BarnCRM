@@ -283,17 +283,17 @@
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Volunteer_Letter_Template__c.Active__c</field>
+    <field>Document_Template__c.Active__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Volunteer_Letter_Template__c.Body__c</field>
+    <field>Document_Template__c.Body__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Volunteer_Letter_Template__c.Template_Key__c</field>
+    <field>Document_Template__c.Template_Key__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
@@ -504,7 +504,7 @@
     <allowEdit>false</allowEdit>
     <allowRead>true</allowRead>
     <modifyAllRecords>false</modifyAllRecords>
-    <object>Volunteer_Letter_Template__c</object>
+    <object>Document_Template__c</object>
     <viewAllRecords>false</viewAllRecords>
   </objectPermissions>
   <objectPermissions>

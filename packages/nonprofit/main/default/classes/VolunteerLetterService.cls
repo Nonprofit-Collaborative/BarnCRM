@@ -42,12 +42,14 @@ public with sharing class VolunteerLetterService {
 		return mergeWith(personIds, loadTemplate(templateId), fromDate, toDate);
 	}
 
-	private static Volunteer_Letter_Template__c loadTemplate(Id templateId) {
+	private static Document_Template__c loadTemplate(Id templateId) {
 		requireManage();
-		Volunteer_Letter_Template__c template = templateId == null
-			? null
-			: VolunteerLetterSelector.template(templateId);
-		if (template == null || String.isBlank(template.Body__c)) {
+		Document_Template__c template = templateId == null ? null : DocumentTemplates.template(templateId);
+		if (
+			template == null ||
+			!VolunteersDocumentTemplates.KINDS.contains(template.Kind__c) ||
+			String.isBlank(template.Body__c)
+		) {
 			throw new VolunteerLetterException(BarnHelp.text('Volunteers', 'Volunteers_Letter_TemplateNotFound'));
 		}
 		if (template.Active__c != true) {
@@ -70,7 +72,10 @@ public with sharing class VolunteerLetterService {
 		if (String.isBlank(letterType)) {
 			throw new VolunteerLetterException(BarnHelp.text('Volunteers', 'Volunteers_Letter_TypeRequired'));
 		}
-		Volunteer_Letter_Template__c template = VolunteerLetterSelector.activeTemplateOfType(letterType.trim());
+		String kind = letterType.trim();
+		Document_Template__c template = VolunteersDocumentTemplates.KINDS.contains(kind)
+			? DocumentTemplates.activeTemplate(kind, false)
+			: null;
 		if (template == null || String.isBlank(template.Body__c)) {
 			throw new VolunteerLetterException(
 				String.format(
@@ -100,7 +105,7 @@ public with sharing class VolunteerLetterService {
 
 	private static List<Letter> mergeWith(
 		List<Id> personIds,
-		Volunteer_Letter_Template__c template,
+		Document_Template__c template,
 		Date fromDate,
 		Date toDate
 	) {
@@ -146,7 +151,7 @@ public with sharing class VolunteerLetterService {
 				values.put('Hours', escape(totals.get(personId).format()));
 				values.put('HoursValue', escape(money(totals.get(personId) * rate)));
 				values.put('JobList', jobLists.get(personId) + '</ul>');
-				letter.body = mergeTokens(template.Body__c, values);
+				letter.body = DocumentTemplates.mergeValues(template.Body__c, values, DocumentTemplates.SINGLE_BRACES);
 			}
 			letters.add(letter);
 		}
@@ -158,7 +163,7 @@ public with sharing class VolunteerLetterService {
 	 * person. Saved in user mode, so the file is the user's, on a person they can see.
 	 */
 	public static Outcome generate(List<Id> personIds, Id templateId, Date fromDate, Date toDate) {
-		Volunteer_Letter_Template__c template = loadTemplate(templateId);
+		Document_Template__c template = loadTemplate(templateId);
 		Outcome outcome = new Outcome();
 		List<ContentVersion> files = new List<ContentVersion>();
 		for (Letter letter : mergeWith(personIds, template, fromDate, toDate)) {
@@ -286,28 +291,6 @@ public with sharing class VolunteerLetterService {
 					'</li>'
 			);
 		}
-	}
-
-	private static final Pattern TOKEN = Pattern.compile('\\{(\\w+)\\}');
-
-	/**
-	 * Known tokens only, so a typo is left as typed and shows on the proof. One pass over
-	 * the template, so a merged value that happens to look like a token is never merged again.
-	 */
-	private static String mergeTokens(String body, Map<String, String> values) {
-		Matcher found = TOKEN.matcher(body);
-		List<String> parts = new List<String>();
-		Integer copied = 0;
-		while (found.find()) {
-			String value = values.get(found.group(1));
-			if (value != null) {
-				parts.add(body.substring(copied, found.start()));
-				parts.add(value);
-				copied = found.end();
-			}
-		}
-		parts.add(body.substring(copied));
-		return String.join(parts, '');
 	}
 
 	private static String escape(String value) {

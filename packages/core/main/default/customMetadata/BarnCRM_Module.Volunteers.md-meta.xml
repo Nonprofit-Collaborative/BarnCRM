@@ -56,7 +56,8 @@ HouseholdDependentsExtension: VolunteersHouseholdDependentsExtension
 EventVolunteerExtension: VolunteersEventExtension
 FormAttachmentExtension: VolunteerFormAttachment
 PublicPageExtension: VolunteerPublicPage
-PortalActionExtension: VolunteersPortalExtension</value>
+PortalActionExtension: VolunteersPortalExtension
+DocumentTemplateProvider: VolunteersDocumentTemplates</value>
   </values>
   <values>
     <field>Quick_Links__c</field>

@@ -20,6 +20,7 @@ const ICONS = Object.freeze({
   BarnCRM_Settings: 'custom:custom67',
   Bulk_Update: 'custom:custom19',
   Data_Manager: 'custom:custom57',
+  Document_Template__c: 'custom:custom29',
   Duplicate_Matching: 'custom:custom90',
   Error_Log__c: 'custom:custom53',
   Find: 'custom:custom39',
@@ -41,7 +42,6 @@ const ICONS = Object.freeze({
   Events_Calendar: 'custom:custom66',
   Events_Home: 'custom:custom81',
   // Funders
-  Funder_Report_Template__c: 'custom:custom99',
   Funders_Board: 'custom:custom100',
   Grant_Answer__c: 'custom:custom87',
   Grant_Calendar: 'custom:custom82',
@@ -150,7 +150,6 @@ const ICONS = Object.freeze({
   Volunteer_Approve_Hours: 'custom:custom59',
   Volunteer_Hours__c: 'custom:custom3',
   Volunteer_Job__c: 'custom:custom44',
-  Volunteer_Letter_Template__c: 'custom:custom29',
   Volunteer_Requirement__c: 'custom:custom77',
   Volunteer_Shift__c: 'custom:custom74',
   Volunteer_Signup__c: 'custom:custom2',

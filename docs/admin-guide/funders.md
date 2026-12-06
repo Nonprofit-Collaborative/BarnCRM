@@ -54,7 +54,7 @@ Then open the **BarnCRM Grants** app from the App Launcher. It opens on **Grants
 module's home. Its tabs are **Grants Home**, **Grant Pipeline**, **Grant Calendar**,
 **Grant Finder**, **Grants**, **Reports** and **Error Log**; Grant Pipeline and
 Grants also join the BarnCRM apps. The four setup lists, **Grant Requirements**, **Grant
-Answers**, **Funder Report Templates** (admins only) and **Grant Checklist Items**, open from
+Answers**, **Document Templates** (admins only) and **Grant Checklist Items**, open from
 tiles on Grants Home. The morning reminder job is a step of
 [BarnCRM Nightly Jobs](nightly-jobs.md), which a new install schedules; if Org Checkup says
 the nightly run is not scheduled, run its **Schedule all nightly jobs** fix once (see
@@ -225,7 +225,7 @@ it stores nothing. At the top, tiles show **Revenue This Fiscal Year**, **Awarde
 Year**, with Fundraising **Gifts to Funds**, and, with restricted fund tracking, **Restricted Grants:
 Balance**. Under them, a tile for each Grants page and list the person can open (Grant Pipeline,
 Grant Calendar, Grants, Grant Requirements, Grant Answers, Grant Checklist Items and, for admins,
-Funder Report Templates).
+Document Templates).
 Until the org has a grant, the page opens on **Track Your First Grant** for anyone who may create
 one, with **New Grant**, instead of empty figures.
 
@@ -330,12 +330,16 @@ with Logic Model Builder installed, the results of the outcomes its requirements
 in a browser to print it or save it as a PDF, or in a word processor to edit it before you send
 it. Nothing is saved in BarnCRM.
 
-BarnCRM ships one template, **Grant report**, copied in at install. To change it or add your own,
-click the **Funder Report Templates** tile on **Grants Home** (Grants Admin only):
+BarnCRM ships one template, **Grant report**, copied in at install. Funder report templates are
+document templates of the kind **Funder report**, kept with every other BarnCRM letter template in
+the one **Document Templates** list. To change one or add your own, click the **Document
+Templates** tile on **Grants Home** (Grants Admin only). Only a Grants Admin can save a template
+of this kind; other people can read it.
 
 | Field | What to put |
 |---|---|
 | Template Name | What staff choose, for example "Interim report". |
+| Kind | **Funder report**. |
 | Body | The report's HTML, with the tokens below. |
 | Active | Only active templates are offered. Clear it to retire one without deleting it. |
 | Template Key | Set by BarnCRM on the shipped template. Leave it blank on your own. |

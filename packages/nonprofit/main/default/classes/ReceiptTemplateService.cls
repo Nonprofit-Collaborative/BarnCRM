@@ -1,11 +1,12 @@
 /**
  * The letters an administrator writes, and the ones the package ships.
  *
- * Structured configuration an administrator manages lives as a list in a packaged custom
- * object, and package shipped defaults live in custom metadata materialized into that object. So the
- * two letters BarnCRM ships live in `Receipt_Template_Default__mdt` and are copied into
- * `Receipt_Template__c` records. An upgrade updates the metadata and never touches what Maria
- * wrote.
+ * Every receipt letter is a Core document template (`Document_Template__c`) whose Kind is the
+ * receipt type, Per gift or Consolidated statement, and the two letters BarnCRM ships are
+ * `Document_Template_Default__mdt` rows that Core copies into it (`DocumentTemplates`). An
+ * upgrade updates the metadata and never touches what Maria wrote. Only the storage is Core's:
+ * every amount, date and sentence on a receipt is computed here in Fundraising, by
+ * `ReceiptContentBuilder`.
  *
  * **Who may reach the copy, and when**:
  *
@@ -19,7 +20,9 @@
  *   worse outcome than a record created on the issuing path.
  *
  * Editing a letter (`saveBody`, `activate`) checks `Manage_BarnCRM_Settings`, like every other
- * write the settings console makes, and the DML stays in user mode on top of that.
+ * write the settings console makes, and the DML stays in user mode on top of that. The template
+ * trigger asks the same question (`GivingDocumentTemplates.canEdit`) of an edit made anywhere
+ * else.
  */
 public with sharing class ReceiptTemplateService {
 	private static final String INSTALL_CONTEXT = 'ReceiptTemplateService.installDefaults';
@@ -31,16 +34,19 @@ public with sharing class ReceiptTemplateService {
 	 * The body the renderer merges for one receipt type, materializing the shipped default the
 	 * first time a type is used so that an organization that has changed nothing still gets a
 	 * document rather than an error.
+	 *
+	 * Read in system mode: the batch needs the letter whether or not the person who scheduled the
+	 * run can read the template list.
 	 */
 	public static String activeBodyFor(String receiptType) {
-		Receipt_Template__c template = ReceiptSelector.activeTemplate(receiptType);
+		Document_Template__c template = DocumentTemplates.activeTemplate(receiptType, true);
 		if (template == null) {
 			// The only write on the issuing path, and it is authorized by the permission that
 			// authorizes the receipt itself. Stated here rather than trusted from the caller,
 			// because the writer's doorstep is where it has to be true.
 			ReceiptService.requireIssuePermission();
-			materializeDefaults(false);
-			template = ReceiptSelector.activeTemplate(receiptType);
+			DocumentTemplates.materializeDefaults(GivingDocumentTemplates.KINDS);
+			template = DocumentTemplates.activeTemplate(receiptType, true);
 		}
 		if (template == null || String.isBlank(template.Body__c)) {
 			throw new ReceiptTemplateException(BarnHelp.text('Giving', 'Giving_Receipt_NoActiveTemplate'));
@@ -48,13 +54,18 @@ public with sharing class ReceiptTemplateService {
 		return template.Body__c;
 	}
 
+	/** Every receipt letter the running user can see, by type then name, for the Receipts page. */
+	public static List<Document_Template__c> allTemplates() {
+		return DocumentTemplates.templates(GivingDocumentTemplates.KINDS, false);
+	}
+
 	/**
 	 * The console's Restore the shipped letters action: creates any shipped letter this org does
 	 * not have, and leaves every letter it does have exactly as it is. Safe to run repeatedly.
 	 */
-	public static List<Receipt_Template__c> restoreDefaults() {
+	public static List<Document_Template__c> restoreDefaults() {
 		requireManagePermission();
-		return materializeDefaults(false);
+		return DocumentTemplates.materializeDefaults(GivingDocumentTemplates.KINDS);
 	}
 
 	/**
@@ -63,15 +74,10 @@ public with sharing class ReceiptTemplateService {
 	 * failure goes to the Error Log and the Receipts page still offers the button that fixes it.
 	 *
 	 * @param context the calling script, so the Error Log entry names it
-	 * @return the letters created, empty when there were none to create or the step failed
+	 * @return the templates created, empty when there were none to create or the step failed
 	 */
-	public static List<Receipt_Template__c> installDefaultsDuringInstall(String context) {
-		try {
-			return materializeDefaults(true);
-		} catch (Exception failed) {
-			ErrorLogger.log(failed, String.isBlank(context) ? INSTALL_CONTEXT : context);
-			return new List<Receipt_Template__c>();
-		}
+	public static List<Document_Template__c> installDefaultsDuringInstall(String context) {
+		return DocumentTemplates.installDefaultsDuringInstall(String.isBlank(context) ? INSTALL_CONTEXT : context);
 	}
 
 	/** Whether the running user may write to the letters, for a screen deciding what to offer. */
@@ -83,30 +89,16 @@ public with sharing class ReceiptTemplateService {
 	}
 
 	/**
-	 * One active letter per type. Activating one deactivates the others of its type in the
+	 * One active letter per type. The template trigger deactivates the others of its type in the
 	 * same save, so there is never a moment where two are active or none is.
 	 */
 	public static void activate(Id templateId) {
 		requireManagePermission();
-		Receipt_Template__c chosen;
-		List<Receipt_Template__c> toDeactivate = new List<Receipt_Template__c>();
-		for (Receipt_Template__c template : ReceiptSelector.allTemplates()) {
-			if (template.Id == templateId) {
-				chosen = template;
-			}
-		}
-		if (chosen == null) {
+		Document_Template__c chosen = DocumentTemplates.template(templateId);
+		if (chosen == null || !GivingDocumentTemplates.KINDS.contains(chosen.Kind__c)) {
 			throw new ReceiptTemplateException(BarnHelp.text('Giving', 'Giving_Receipt_TemplateNotFound'));
 		}
-		for (Receipt_Template__c template : ReceiptSelector.allTemplates()) {
-			if (template.Id != templateId && template.Type__c == chosen.Type__c && template.Active__c) {
-				template.Active__c = false;
-				toDeactivate.add(template);
-			}
-		}
-		chosen.Active__c = true;
-		toDeactivate.add(chosen);
-		update as user toDeactivate;
+		update as user new List<Document_Template__c>{ new Document_Template__c(Id = templateId, Active__c = true) };
 	}
 
 	/** Saves a body an administrator edited. The letter is theirs; the tax sentences are not. */
@@ -115,7 +107,7 @@ public with sharing class ReceiptTemplateService {
 		if (String.isBlank(body)) {
 			throw new ReceiptTemplateException(BarnHelp.text('Giving', 'Giving_Receipt_EmptyTemplate'));
 		}
-		update as user new List<Receipt_Template__c>{ new Receipt_Template__c(Id = templateId, Body__c = body) };
+		update as user new List<Document_Template__c>{ new Document_Template__c(Id = templateId, Body__c = body) };
 	}
 
 	/**
@@ -172,51 +164,5 @@ public with sharing class ReceiptTemplateService {
 		if (!canManageTemplates()) {
 			throw new ReceiptTemplateException(BarnHelp.text('Giving', 'Giving_Receipt_NoTemplatePermission'));
 		}
-	}
-
-	/**
-	 * The copy itself. Private, so that every way in passes one of the three gates above.
-	 *
-	 * The insert goes through `ReceiptWriter` in system mode: the post-install user holds no
-	 * permission set, and the user issuing a receipt holds Read and not Create on
-	 * `Receipt_Template__c` unless they are also a Giving Admin. Every value written comes from
-	 * packaged custom metadata.
-	 *
-	 * @param asSystem true only from the post-install script: the install user holds no
-	 *        permission set, so the read of the letters already present runs in system mode
-	 *        (as `HubTemplates.loadMissing` does). Every user-facing path reads in user mode.
-	 */
-	private static List<Receipt_Template__c> materializeDefaults(Boolean asSystem) {
-		Set<String> typesPresent = new Set<String>();
-		List<Receipt_Template__c> existingTemplates = asSystem
-			? ReceiptSelector.allTemplatesSystem()
-			: ReceiptSelector.allTemplates();
-		for (Receipt_Template__c existing : existingTemplates) {
-			typesPresent.add(existing.Type__c);
-		}
-
-		List<Receipt_Template__c> created = new List<Receipt_Template__c>();
-		for (Receipt_Template_Default__mdt shipped : [
-			SELECT Template_Name__c, Receipt_Type__c, Body__c
-			FROM Receipt_Template_Default__mdt
-			WITH SYSTEM_MODE
-			LIMIT 500
-		]) {
-			// A long text area cannot be required on custom metadata, so a default with no body
-			// is skipped here rather than copied into an active template that could not be sent.
-			if (typesPresent.contains(shipped.Receipt_Type__c) || String.isBlank(shipped.Body__c)) {
-				continue;
-			}
-			created.add(
-				new Receipt_Template__c(
-					Name = shipped.Template_Name__c,
-					Type__c = shipped.Receipt_Type__c,
-					Body__c = shipped.Body__c,
-					Active__c = true
-				)
-			);
-		}
-		ReceiptWriter.insertTemplates(created);
-		return created;
 	}
 }

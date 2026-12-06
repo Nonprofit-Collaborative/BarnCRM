@@ -6,8 +6,8 @@
  * instead, out loud rather than by omission: `numbersInSeries`, so that
  * `ReceiptNumberSequence.reconcile` can account for a consumed number even when the receipt that
  * consumed it belongs to a donor the running user cannot see, and `giftsForReceipting`,
- * `donorLocator`, `issuedKeys` and `activeTemplate`, which the batch uses to build documents for
- * the whole org. The package allows a read whose only purpose is to compute a package owned value to
+ * `donorLocator` and `issuedKeys`, which the batch uses to build documents for the whole org (the
+ * letter itself is read the same way, through `ReceiptTemplateService.activeBodyFor`). The package allows a read whose only purpose is to compute a package owned value to
  * run in system mode alongside the write it feeds, provided the class says which reads are which.
  * These are those. Record level sharing still applies to every one of them: this class is
  * `with sharing`, and `WITH SYSTEM_MODE` waives object and field permissions, not who may see
@@ -254,46 +254,5 @@ public with sharing class ReceiptSelector {
 			WHERE Donor_Year_Key__c IN :donorYearKeys AND Status__c = 'Issued'
 			WITH SYSTEM_MODE
 		];
-	}
-
-	/** Every template, for the settings console. */
-	public static List<Receipt_Template__c> allTemplates() {
-		return [
-			SELECT Id, Name, Type__c, Body__c, Active__c
-			FROM Receipt_Template__c
-			WITH USER_MODE
-			ORDER BY Type__c, Name
-			LIMIT 2000
-		];
-	}
-
-	/**
-	 * Every template, in system mode, for the post-install script only: the install user holds
-	 * no permission set, so a user-mode read fails there. Never call it from a user-facing path.
-	 */
-	public static List<Receipt_Template__c> allTemplatesSystem() {
-		return [
-			SELECT Id, Name, Type__c, Body__c, Active__c
-			FROM Receipt_Template__c
-			WITH SYSTEM_MODE
-			ORDER BY Type__c, Name
-			LIMIT 2000
-		];
-	}
-
-	/**
-	 * The active template for one receipt type. System mode: the batch needs the letter whether or
-	 * not the person who scheduled the run can read the template list.
-	 */
-	public static Receipt_Template__c activeTemplate(String receiptType) {
-		List<Receipt_Template__c> templates = [
-			SELECT Id, Name, Type__c, Body__c, Active__c
-			FROM Receipt_Template__c
-			WHERE Type__c = :receiptType AND Active__c = TRUE
-			WITH SYSTEM_MODE
-			ORDER BY LastModifiedDate DESC
-			LIMIT 1
-		];
-		return templates.isEmpty() ? null : templates[0];
 	}
 }

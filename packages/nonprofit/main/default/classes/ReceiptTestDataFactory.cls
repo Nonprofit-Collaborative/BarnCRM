@@ -135,26 +135,28 @@ public class ReceiptTestDataFactory {
 
 		useReceiptSettings();
 
-		insert new List<Receipt_Template__c>{
-			new Receipt_Template__c(
+		ReceiptService.issuePermission = true;
+		// Maria configures BarnCRM, so the tests that edit a letter run as somebody who may.
+		// A custom permission cannot be granted to the user a test runs as without assigning a
+		// permission set, which would make every receipting test a test of that assignment.
+		// Set before the letters are saved: the template trigger asks the same question.
+		ReceiptTemplateService.managePermission = true;
+
+		insert new List<Document_Template__c>{
+			new Document_Template__c(
 				Name = 'Per gift receipt',
-				Type__c = ReceiptNumberSequence.TYPE_PER_GIFT,
+				Kind__c = ReceiptNumberSequence.TYPE_PER_GIFT,
 				Active__c = true,
 				Body__c = perGiftTemplateBody()
 			),
-			new Receipt_Template__c(
+			new Document_Template__c(
 				Name = 'Consolidated statement',
-				Type__c = ReceiptNumberSequence.TYPE_STATEMENT,
+				Kind__c = ReceiptNumberSequence.TYPE_STATEMENT,
 				Active__c = true,
 				Body__c = statementTemplateBody()
 			)
 		};
 
-		ReceiptService.issuePermission = true;
-		// Maria configures BarnCRM, so the tests that edit a letter run as somebody who may.
-		// A custom permission cannot be granted to the user a test runs as without assigning a
-		// permission set, which would make every receipting test a test of that assignment.
-		ReceiptTemplateService.managePermission = true;
 		RecordingRenderer renderer = new RecordingRenderer();
 		ReceiptRendererFactory.overrideRenderer = renderer;
 		return renderer;

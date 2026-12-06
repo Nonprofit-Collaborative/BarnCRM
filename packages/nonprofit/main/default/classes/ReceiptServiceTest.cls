@@ -91,25 +91,25 @@ private class ReceiptServiceTest {
 	static void theShippedLettersAreInstalledOnceAndOnlyOneOfEachKindIsActive() {
 		System.runAs(TestUsers.adminWith('Giving_Admin')) {
 			ReceiptTemplateService.managePermission = true;
-			Integer before = [SELECT COUNT() FROM Receipt_Template__c];
+			Integer before = [SELECT COUNT() FROM Document_Template__c];
 
 			Test.startTest();
-			List<Receipt_Template__c> firstRun = ReceiptTemplateService.restoreDefaults();
-			List<Receipt_Template__c> secondRun = ReceiptTemplateService.restoreDefaults();
+			List<Document_Template__c> firstRun = ReceiptTemplateService.restoreDefaults();
+			List<Document_Template__c> secondRun = ReceiptTemplateService.restoreDefaults();
 			Test.stopTest();
 
 			Assert.areEqual(0, before, 'This org started with no letters, so the first run creates.');
 			Assert.areEqual(
 				firstRun.size(),
-				[SELECT COUNT() FROM Receipt_Template__c],
-				'What the first run says it created is what the org actually has.'
+				[SELECT COUNT() FROM Document_Template__c],
+				'What the first run says it created is what the org actually has: receipt letters only.'
 			);
 			Assert.isTrue(secondRun.isEmpty(), 'Restoring defaults twice does not duplicate a letter.');
 			Map<String, Integer> activeByType = new Map<String, Integer>();
-			for (Receipt_Template__c template : ReceiptSelector.allTemplates()) {
+			for (Document_Template__c template : ReceiptTemplateService.allTemplates()) {
 				if (template.Active__c) {
-					Integer count = activeByType.containsKey(template.Type__c) ? activeByType.get(template.Type__c) : 0;
-					activeByType.put(template.Type__c, count + 1);
+					Integer count = activeByType.containsKey(template.Kind__c) ? activeByType.get(template.Kind__c) : 0;
+					activeByType.put(template.Kind__c, count + 1);
 				}
 			}
 			for (String type : activeByType.keySet()) {
@@ -122,9 +122,9 @@ private class ReceiptServiceTest {
 	static void activatingALetterSwitchesOffTheOtherOfItsKind() {
 		System.runAs(TestUsers.adminWith('Giving_Admin')) {
 			ReceiptTestDataFactory.setUpReceipting();
-			Receipt_Template__c second = new Receipt_Template__c(
+			Document_Template__c second = new Document_Template__c(
 				Name = 'Per gift receipt, shorter',
-				Type__c = ReceiptNumberSequence.TYPE_PER_GIFT,
+				Kind__c = ReceiptNumberSequence.TYPE_PER_GIFT,
 				Active__c = false,
 				Body__c = '<p>{{OrganizationName}} thanks you for {{Amount}}.</p>'
 			);
@@ -135,8 +135,8 @@ private class ReceiptServiceTest {
 			Test.stopTest();
 
 			Integer active = 0;
-			for (Receipt_Template__c template : ReceiptSelector.allTemplates()) {
-				if (template.Type__c == ReceiptNumberSequence.TYPE_PER_GIFT && template.Active__c) {
+			for (Document_Template__c template : ReceiptTemplateService.allTemplates()) {
+				if (template.Kind__c == ReceiptNumberSequence.TYPE_PER_GIFT && template.Active__c) {
 					active++;
 					Assert.areEqual(second.Id, template.Id, 'The one in use is the one just chosen.');
 				}

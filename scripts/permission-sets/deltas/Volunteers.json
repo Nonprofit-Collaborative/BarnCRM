@@ -10,11 +10,11 @@
         "Manage_Volunteers": {"enabled": "true"}
       },
       "fieldPermissions": {
+        "Document_Template__c.Active__c": {"editable": "true", "readable": "true"},
+        "Document_Template__c.Body__c": {"editable": "true", "readable": "true"},
+        "Document_Template__c.Template_Key__c": {"editable": "true", "readable": "true"},
         "Skill__c.Sample_Data__c": {"editable": "true", "readable": "true"},
         "Volunteer_Job__c.Sample_Data__c": {"editable": "true", "readable": "true"},
-        "Volunteer_Letter_Template__c.Active__c": {"editable": "true", "readable": "true"},
-        "Volunteer_Letter_Template__c.Body__c": {"editable": "true", "readable": "true"},
-        "Volunteer_Letter_Template__c.Template_Key__c": {"editable": "true", "readable": "true"},
         "Volunteer_Requirement__c.Account__c": {"editable": "true", "readable": "true"},
         "Volunteer_Requirement__c.Completed_Date__c": {"editable": "true", "readable": "true"},
         "Volunteer_Requirement__c.Contact__c": {"editable": "true", "readable": "true"},
@@ -27,12 +27,12 @@
         "Volunteer_Requirement__c.Reference_ID__c": {"editable": "true", "readable": "true"}
       },
       "objectPermissions": {
-        "Volunteer_Letter_Template__c": {"allowCreate": "true", "allowDelete": "true", "allowEdit": "true", "allowRead": "true", "modifyAllRecords": "true", "viewAllRecords": "true"},
+        "Document_Template__c": {"allowCreate": "true", "allowDelete": "true", "allowEdit": "true", "allowRead": "true", "modifyAllRecords": "true", "viewAllRecords": "true"},
         "Volunteer_Requirement__c": {"allowCreate": "true", "allowDelete": "true", "allowEdit": "true", "allowRead": "true", "modifyAllRecords": "true", "viewAllRecords": "true"}
       },
       "tabSettings": {
+        "Document_Template__c": {"visibility": "Visible"},
         "Volunteer_Approve_Hours": {"visibility": "Visible"},
-        "Volunteer_Letter_Template__c": {"visibility": "Visible"},
         "Volunteer_Requirement__c": {"visibility": "Visible"}
       }
     },

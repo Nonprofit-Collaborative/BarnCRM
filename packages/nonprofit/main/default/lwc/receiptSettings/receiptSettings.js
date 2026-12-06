@@ -1,9 +1,9 @@
 import { LightningElement, api, wire } from 'lwc';
 import { gql, graphql } from 'lightning/graphql';
-import TEMPLATE from '@salesforce/schema/Receipt_Template__c';
-import TEMPLATE_TYPE from '@salesforce/schema/Receipt_Template__c.Type__c';
-import TEMPLATE_BODY from '@salesforce/schema/Receipt_Template__c.Body__c';
-import TEMPLATE_ACTIVE from '@salesforce/schema/Receipt_Template__c.Active__c';
+import TEMPLATE from '@salesforce/schema/Document_Template__c';
+import TEMPLATE_TYPE from '@salesforce/schema/Document_Template__c.Kind__c';
+import TEMPLATE_BODY from '@salesforce/schema/Document_Template__c.Body__c';
+import TEMPLATE_ACTIVE from '@salesforce/schema/Document_Template__c.Active__c';
 import RUN from '@salesforce/schema/Merge_Journal__c';
 import RUN_KIND from '@salesforce/schema/Merge_Journal__c.Kind__c';
 import RUN_YEAR from '@salesforce/schema/Merge_Journal__c.Statement_Year__c';
@@ -73,12 +73,15 @@ const RUN_OBJECT = RUN.objectApiName;
 const RECENT_RUNS = 10;
 // Statement runs are Run Log rows of this kind (ReceiptRunService.KIND); every Run Log read names its kind.
 const RECEIPT_RUN_KIND = 'Receipt Run';
+// Receipt letters are the document templates of the two receipt kinds (GivingDocumentTemplates.KINDS).
+const RECEIPT_KINDS = '"Per gift", "Consolidated statement"';
 
 const TEMPLATES_QUERY = gql`
   query receiptTemplates {
     uiapi {
       query {
         ${TEMPLATE_OBJECT}(
+          where: { ${TEMPLATE_TYPE.fieldApiName}: { in: [${RECEIPT_KINDS}] } }
           orderBy: { ${TEMPLATE_TYPE.fieldApiName}: { order: ASC }, Name: { order: ASC } }
           first: 2000
         ) {

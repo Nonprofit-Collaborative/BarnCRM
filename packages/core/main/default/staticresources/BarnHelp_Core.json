@@ -479,6 +479,7 @@
     "Core_DataDictionary_Progress": "Described {0} of {1} kinds of record.",
     "Core_DataDictionary_UnexpectedError": "The data dictionary could not be built. The problem was written to the Error Log.",
     "Core_DataDictionary_UnknownObject": "There is no kind of record you can document named \"{0}\".",
+    "Core_DocumentTemplate_NoEditPermission": "You cannot change templates of this kind. Ask your BarnCRM admin for the permission the module that issues these documents needs.",
     "Core_DataHygiene_CheckFailed": "This check could not run. The details are in the Error Log.",
     "Core_DataHygiene_DeceasedDetail": "People marked Deceased who have an email address and are not opted out of email. Tick Email Opt Out so no message goes to them.",
     "Core_DataHygiene_ErrorNoPermission": "Data Quality needs the Record Finder and Export Records permission. Ask your BarnCRM admin to assign you the BarnCRM Record Finder and Export permission set.",

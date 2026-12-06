@@ -103,7 +103,7 @@
   <tabs>Volunteer_Signup__c</tabs>
   <tabs>Volunteer_Hours__c</tabs>
   <tabs>Volunteer_Approve_Hours</tabs>
-  <tabs>Volunteer_Letter_Template__c</tabs>
+  <tabs>Document_Template__c</tabs>
   <tabs>Skill__c</tabs>
   <tabs>Volunteer_Requirement__c</tabs>
   <tabs>standard-report</tabs>
@@ -120,7 +120,7 @@
       <tab>Volunteer_Job__c</tab>
     </mappings>
     <mappings>
-      <tab>Volunteer_Letter_Template__c</tab>
+      <tab>Document_Template__c</tab>
     </mappings>
     <mappings>
       <tab>Skill__c</tab>

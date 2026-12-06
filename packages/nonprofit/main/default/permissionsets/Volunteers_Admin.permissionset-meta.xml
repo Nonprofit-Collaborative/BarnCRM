@@ -158,6 +158,21 @@
   </fieldPermissions>
   <fieldPermissions>
     <editable>true</editable>
+    <field>Document_Template__c.Active__c</field>
+    <readable>true</readable>
+  </fieldPermissions>
+  <fieldPermissions>
+    <editable>true</editable>
+    <field>Document_Template__c.Body__c</field>
+    <readable>true</readable>
+  </fieldPermissions>
+  <fieldPermissions>
+    <editable>true</editable>
+    <field>Document_Template__c.Template_Key__c</field>
+    <readable>true</readable>
+  </fieldPermissions>
+  <fieldPermissions>
+    <editable>true</editable>
     <field>Shift_Schedule__c.Active__c</field>
     <readable>true</readable>
   </fieldPermissions>
@@ -289,21 +304,6 @@
   <fieldPermissions>
     <editable>false</editable>
     <field>Volunteer_Job__c.Total_Hours__c</field>
-    <readable>true</readable>
-  </fieldPermissions>
-  <fieldPermissions>
-    <editable>true</editable>
-    <field>Volunteer_Letter_Template__c.Active__c</field>
-    <readable>true</readable>
-  </fieldPermissions>
-  <fieldPermissions>
-    <editable>true</editable>
-    <field>Volunteer_Letter_Template__c.Body__c</field>
-    <readable>true</readable>
-  </fieldPermissions>
-  <fieldPermissions>
-    <editable>true</editable>
-    <field>Volunteer_Letter_Template__c.Template_Key__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
@@ -486,6 +486,15 @@
     <allowDelete>true</allowDelete>
     <allowEdit>true</allowEdit>
     <allowRead>true</allowRead>
+    <modifyAllRecords>true</modifyAllRecords>
+    <object>Document_Template__c</object>
+    <viewAllRecords>true</viewAllRecords>
+  </objectPermissions>
+  <objectPermissions>
+    <allowCreate>true</allowCreate>
+    <allowDelete>true</allowDelete>
+    <allowEdit>true</allowEdit>
+    <allowRead>true</allowRead>
     <modifyAllRecords>false</modifyAllRecords>
     <object>Shift_Schedule__c</object>
     <viewAllRecords>false</viewAllRecords>
@@ -507,15 +516,6 @@
     <modifyAllRecords>false</modifyAllRecords>
     <object>Volunteer_Job__c</object>
     <viewAllRecords>false</viewAllRecords>
-  </objectPermissions>
-  <objectPermissions>
-    <allowCreate>true</allowCreate>
-    <allowDelete>true</allowDelete>
-    <allowEdit>true</allowEdit>
-    <allowRead>true</allowRead>
-    <modifyAllRecords>true</modifyAllRecords>
-    <object>Volunteer_Letter_Template__c</object>
-    <viewAllRecords>true</viewAllRecords>
   </objectPermissions>
   <objectPermissions>
     <allowCreate>true</allowCreate>
@@ -572,6 +572,10 @@
     <viewAllRecords>true</viewAllRecords>
   </objectPermissions>
   <tabSettings>
+    <tab>Document_Template__c</tab>
+    <visibility>Visible</visibility>
+  </tabSettings>
+  <tabSettings>
     <tab>Log_Hours</tab>
     <visibility>Visible</visibility>
   </tabSettings>
@@ -589,10 +593,6 @@
   </tabSettings>
   <tabSettings>
     <tab>Volunteer_Job__c</tab>
-    <visibility>Visible</visibility>
-  </tabSettings>
-  <tabSettings>
-    <tab>Volunteer_Letter_Template__c</tab>
     <visibility>Visible</visibility>
   </tabSettings>
   <tabSettings>

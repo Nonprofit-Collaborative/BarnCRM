@@ -61,8 +61,8 @@ private class VolunteersPostInstallTest {
 				2,
 				[
 					SELECT COUNT()
-					FROM Volunteer_Letter_Template__c
-					WHERE Active__c = TRUE AND Template_Key__c != NULL
+					FROM Document_Template__c
+					WHERE Active__c = TRUE AND Template_Key__c != NULL AND Kind__c IN :VolunteersDocumentTemplates.KINDS
 					WITH SYSTEM_MODE
 				],
 				'The shipped letter templates arrive, one active per type'

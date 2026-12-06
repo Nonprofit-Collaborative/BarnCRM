@@ -34,6 +34,11 @@ classes, behind dynamic Apex.
   Builder module (`packages/rollups`); without it Core's calls do nothing.
 - **Import framework**: `Import_Template__c`, `Import_Batch__c`, `Import_Row__c`, and the
   wizard that lets an admin load a spreadsheet without a consultant.
+- **Document templates**: `Document_Template__c`, one store for every letter and report template
+  a module ships, with `Document_Template_Default__mdt` for the shipped copies, and
+  `DocumentTemplates`, the one merge and PDF service. A module registers the kinds it owns, which
+  kinds keep one active template, and who may change them through `DocumentTemplateProvider`;
+  `DocumentTemplateTriggerHandler` enforces both on every save.
 - **Org Checkup**: org shape and license detection, missing permission assignments, orphaned
   records, coexistence conflicts, and the checks modules add through `HealthCheckExtension`
   (rollup schedule staleness comes from the Rollup Builder module), on the Org Checkup tab.

@@ -12,7 +12,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core, 
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | From the App Launcher, open **BarnCRM Volunteers**. | It opens on **Volunteers Home** with three figures: **Hours This Month** (badge **Approved**), **Volunteer Hours** (badge **Submitted**, 4) and **Shifts Needing Volunteers**, and the **Approved Hours This Year by Job** chart. Clicking **Volunteer Hours** opens **Approve Hours**; clicking **Shifts Needing Volunteers** opens that list view. The tabs **Volunteers Home**, **Volunteer Jobs**, **Volunteer Shifts**, **Volunteer Sign-Ups**, **Volunteer Hours**, **Approve Hours**, **Volunteer Letter Templates**, **Skills**, **Volunteer Requirements**, **Reports** and **Dashboards** show. There is no **Volunteer Settings** tab. |
+| 1 | From the App Launcher, open **BarnCRM Volunteers**. | It opens on **Volunteers Home** with three figures: **Hours This Month** (badge **Approved**), **Volunteer Hours** (badge **Submitted**, 4) and **Shifts Needing Volunteers**, and the **Approved Hours This Year by Job** chart. Clicking **Volunteer Hours** opens **Approve Hours**; clicking **Shifts Needing Volunteers** opens that list view. The tabs **Volunteers Home**, **Volunteer Jobs**, **Volunteer Shifts**, **Volunteer Sign-Ups**, **Volunteer Hours**, **Approve Hours**, **Document Templates**, **Skills**, **Volunteer Requirements**, **Reports** and **Dashboards** show. There is no **Volunteer Settings** tab. |
 | 1b | On an org where nothing is counted yet (all three figures 0), open **Volunteers Home**. | A note under the figures says the charts fill in once hours are approved, and what to do. The page header is the shared one, with the **Volunteers Home** icon and a one-line purpose. |
 | 1a | On an org with Volunteers and no volunteer job yet (before sample data), open **Volunteers Home** as admin. | **Set Up Your First Volunteer Job** shows instead of the figures, with **New Volunteer Job** and **Import a File**. **New Volunteer Job** opens the new job form; **Import a File** opens the **Import** tab. Save a job and reload: the panel is gone and the figures show. |
 | 2 | Open **Volunteer Jobs**, list view **All Jobs**. | **Food pantry sort**, **Front desk** and **Community garden** are listed. |
@@ -160,7 +160,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core, 
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | As staff, open **BarnCRM Volunteers**. | No **Approve Hours**, **Volunteer Requirements**, or **Volunteer Letter Templates** tab. |
+| 1 | As staff, open **BarnCRM Volunteers**. | No **Approve Hours**, **Volunteer Requirements**, or **Document Templates** tab. |
 | 2 | Open **Volunteer Hours**, list view **All Hours**. | Only entries the staff user entered show; the sample entries do not. |
 | 3 | As admin, open **BarnCRM Settings**, **Access**. Under **Extra Permissions**, give the staff user **Volunteers Coordinator**, then confirm. The **Role** list does not offer Coordinator. | The staff user shows beside **Volunteers Coordinator**, still also on the Team Member card. |
 | 4 | In Setup, open the staff user's **Permission Set Assignments**. | **Volunteers Coordinator** is assigned. |
@@ -176,7 +176,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core, 
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **BarnCRM Volunteers**. | Tabs **Volunteer Jobs**, **Volunteer Shifts**, **Volunteer Hours** and **Skills** show. No **Approve Hours**, **Volunteer Requirements**, or **Volunteer Letter Templates**. |
+| 1 | Open **BarnCRM Volunteers**. | Tabs **Volunteer Jobs**, **Volunteer Shifts**, **Volunteer Hours** and **Skills** show. No **Approve Hours**, **Volunteer Requirements**, or **Document Templates**. |
 | 2 | Open **Volunteer Jobs**. | Jobs list; no **New** button. Opening a job shows no **Edit**. |
 | 3 | Open an upcoming **Front desk** shift. | The **Sign-Ups** card shows the figures and the people with their status as plain text. No **Add Sign-Up**, no status boxes, no **Attendance** column. |
 | 4 | Open **Volunteer Hours**, list view **All Hours**. | No entries are listed (hours are private, and this user entered none). |
@@ -207,7 +207,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core, 
 | 1 | Open the **Volunteer Jobs** tab and the list view menu. | **All Jobs**, **Active Jobs** and **Inactive Jobs** are listed. **Inactive Jobs** is empty. |
 | 2 | Untick **Active** on a sample job that has no shifts or hours and save. | The job shows in **Inactive Jobs** and has left **Active Jobs**. Tick **Active** again. |
 | 3 | Open the **Skills** tab and the list view menu. | **All Skills**, **Active Skills** and **Inactive Skills** are listed. |
-| 4 | Open **Volunteer Letter Templates** and the list view menu. | **All Volunteer Letter Templates**, **Active Volunteer Letter Templates** and **Inactive Volunteer Letter Templates** are listed. A shipped template that is switched off shows under the Inactive view. |
+| 4 | Open **Document Templates** and the list view menu. | **All Document Templates**, **Active Document Templates** and **Inactive Document Templates** are listed. A shipped template that is switched off shows under the Inactive view. |
 
 **Cleanup:** tick **Active** on anything you switched off.
 

@@ -24,7 +24,7 @@ private class VolunteerLetterControllerTest {
 			);
 			TestUsers.standardUserWith(STAFFER, new List<String>{ VolunteersTestData.CORE_STAFF, 'Volunteers_Staff' });
 			VolunteersTestData.contactModeWithoutAutomaticHouseholds();
-			VolunteerLetterTemplates.installDefaultsDuringInstall();
+			DocumentTemplates.installDefaultsDuringInstall(null);
 			Contact person = VolunteersTestData.contact('Rivera', null);
 			update new Contact(Id = person.Id, OwnerId = coordinator.Id);
 			insert VolunteersTestData.newHours(person.Id, VolunteersTestData.job('Food pantry').Id, 3);
@@ -42,7 +42,7 @@ private class VolunteerLetterControllerTest {
 	private static Id hoursLetterId() {
 		return [
 			SELECT Id
-			FROM Volunteer_Letter_Template__c
+			FROM Document_Template__c
 			WHERE Template_Key__c = 'Hours_Letter'
 			WITH SYSTEM_MODE
 		]
@@ -108,7 +108,7 @@ private class VolunteerLetterControllerTest {
 		Map<String, Object> blank;
 		Map<String, Object> filled;
 		System.runAs(TestUsers.adminWith(VolunteersTestData.ADMIN)) {
-			update new Volunteer_Letter_Template__c(Id = hoursLetterId(), Name = 'Hours letter');
+			update new Document_Template__c(Id = hoursLetterId(), Name = 'Hours letter');
 		}
 		Test.startTest();
 		System.runAs(user(COORDINATOR)) {

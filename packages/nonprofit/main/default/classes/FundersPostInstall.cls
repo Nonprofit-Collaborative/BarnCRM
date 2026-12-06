@@ -5,7 +5,8 @@
  * to the Error Log instead:
  *
  * 1. Create the switch rows of the Automation page for the module's own automations,
- *    and copy in the shipped funder report templates the org does not have.
+ *    and copy in the shipped document templates the org does not have, the funder report among
+ *    them (Core's `DocumentTemplates.installDefaultsDuringInstall`).
  *    An unsaved setting reads its shipped default, so no setting is written at install.
  * 2. Queue the job that gives the installer the Funders Admin permission set. Queued because a
  *    permission set assignment is a setup object write, and this transaction has already written
@@ -22,6 +23,7 @@ public with sharing class FundersPostInstall implements InstallHandler, ModuleSe
 	/** The module's key in the module catalog and the setup marker. */
 	public static final String MODULE_KEY = 'Funders';
 	private static final String SWITCH_CONTEXT = 'FundersPostInstall.ensureAutomationSwitches';
+	private static final String TEMPLATE_CONTEXT = 'FundersPostInstall.installDocumentTemplates';
 
 	/**
 	 * Called by the platform after the module is installed or upgraded.
@@ -50,7 +52,7 @@ public with sharing class FundersPostInstall implements InstallHandler, ModuleSe
 	public void runSetup(Id installerId) {
 		// Each entry point records its own failures and returns, so nothing here throws.
 		AutomationControl.ensureDefaultsDuringInstall(SWITCH_CONTEXT);
-		FunderReportTemplates.installDefaultsDuringInstall();
+		DocumentTemplates.installDefaultsDuringInstall(TEMPLATE_CONTEXT);
 		ModuleSetups.markRan(MODULE_KEY);
 		ModuleAccessSyncs.setUp(MODULE_KEY, installerId);
 	}
