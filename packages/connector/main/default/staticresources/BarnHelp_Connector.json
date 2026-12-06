@@ -237,7 +237,7 @@
     "Connector_Flow_NoSource": "The source record was not found, or you cannot see it.",
     "Connector_Flow_NotRecordMap": "That map builds a JSON body, not a record. Choose a map whose target is a record.",
     "Connector_Flow_RecordsLeftOut": "The run was queued without {0} of the records given, because the person running the flow cannot see them.",
-    "Connector_Flow_SystemNeedsManage": "The recipe {0} runs as System, so only a person with the Manage BarnCRM Integration Builder permission can run it from a flow. Ask an administrator, or choose BarnCRM Automation or Integration User as the recipe's Run As.",
+    "Connector_Flow_SystemNeedsManage": "The recipe {0} runs as System, so only a person with the Manage BarnCRM Integration Builder permission can run it from a flow. Ask an administrator, or set Run As on the recipe to BarnCRM Automation or Integration User.",
     "Connector_Flow_TooMany": "Too many records in one flow step, so this one was not saved. Run the flow on fewer records at a time.",
     "Connector_Form_BaseUrl": "Base URL",
     "Connector_Form_BaseUrlHelp": "The address every request starts with, such as https://api.example.org/v2. Its host cannot change later.",
