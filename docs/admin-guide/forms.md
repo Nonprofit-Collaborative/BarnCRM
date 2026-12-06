@@ -29,7 +29,7 @@ and the module receives each submission. A module that does this says so on its 
 ### Installing
 
 Install it from **Module Manager** (see [Module Manager](module-manager.md)). Form Builder ships in the
-BarnCRM Form Builder and Portals package, which also holds Portal Builder ([Portal Builder](portal-builder.md));
+BarnCRM Forms and Portals package, which also holds Portal Builder ([Portal Builder](portal-builder.md));
 each is turned on and off on its own row. When the install finishes, BarnCRM gives you, the person who installed it, the **Form Builder Admin** permission set,
 and gives everyone who already has a BarnCRM role their Form Builder permission set (see below).
 

@@ -96,7 +96,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | As read-only, open **BarnCRM Settings**, choose **Health** and click **Open Org Checkup**, then **Run Org Checkup** (or **Run Again**). | **Org Checkup** opens, and the report shows with **You can read this report but not change anything. Ask your BarnCRM admin for the Manage BarnCRM Settings permission.** |
+| 1 | As read-only, open **BarnCRM Settings**, choose **Org Checkup** and click **Open Org Checkup**, then **Run Org Checkup** (or **Run Again**). | **Org Checkup** opens, and the report shows with **You can read this report but not change anything. Ask your BarnCRM admin for the Manage BarnCRM Settings permission.** |
 | 2 | Look under **Access**. | **Only a BarnCRM Admin Can See the Access Checks**, instead of the admin and user counts. |
 | 3 | Find **Nightly Jobs Are Not Scheduled**. | It is not shown (only administrators see it), and no finding has a fix button. |
 | 4 | Open **Org Optimizer** and look at its section list. | **Overview** and **Org Checkup** only: no **Data Quality** (that needs **Record Finder and Export Records**) and no administrator section. |

@@ -1,7 +1,7 @@
 <template>
     <template lwc:if={helpReady}>
     <template lwc:if={visible}>
-        <lightning-card title={heading} icon-name="standard:data_integration_hub">
+        <lightning-card title={cardTitle} icon-name={cardIcon}>
             <lightning-button slot="actions" data-id="refresh" label={labels.refresh} onclick={handleRefresh}></lightning-button>
             <div class="slds-var-p-horizontal_medium slds-var-p-bottom_medium slds-is-relative">
                 <template lwc:if={busy}>

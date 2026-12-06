@@ -38,7 +38,7 @@ public with sharing class SettingSections {
 	@NamespaceAccessible
 	public static final String ACCESS = 'Access';
 	@NamespaceAccessible
-	public static final String HEALTH = 'Health';
+	public static final String HEALTH = 'Org Checkup';
 	@NamespaceAccessible
 	public static final String IMPORTING = 'Import';
 	/** Field History and Restore: its switch, in the Data group. */

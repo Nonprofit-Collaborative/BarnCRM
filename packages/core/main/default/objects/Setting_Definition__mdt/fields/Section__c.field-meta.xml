@@ -3,7 +3,7 @@
   <fullName>Section__c</fullName>
   <description>
     The page (section) this row shows on in the BarnCRM Settings console, in title case, for
-    example People and Households, Automation, Access, Health. A module names its own sections;
+    example People and Households, Automation, Access, Org Checkup. A module names its own sections;
     Group, Box, Section Icon and Section Order say where the section and the row sit.
   </description>
   <externalId>false</externalId>

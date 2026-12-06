@@ -68,10 +68,10 @@ This is done from a computer's command line. You need:
 ### Step 1: Run the Pre-Check
 
 ```
-python3 scripts/org/install-precheck.py myorg --modules core,rollups,giving
+python3 scripts/org/install-precheck.py myorg --modules core,rollups,nonprofit
 ```
 
-Name the modules you plan to install; the ones they need are added (Fundraising adds Core and
+Name the packages you plan to install; the ones they need are added (BarnCRM Nonprofit adds Core and
 Rollup Builder). Leave `--modules` out to check every module. It only reads from your org,
 changes nothing and prints nothing about your login. Each line is PASS, WARN or FAIL:
 
@@ -110,8 +110,12 @@ stages and runs their setup steps:
 scripts/org/deploy-packages.sh myorg
 ```
 
-Add `--core-only` for Core alone. Without it the command also deploys BarnCRM Admin and Data
-Management.
+Add `--core-only` for Core alone. Without it the command deploys every BarnCRM package (Core
+first, then each module package in dependency order).
+
+Install order: every package installs after Core, and BarnCRM Nonprofit also needs BarnCRM
+Rollup Builder installed first. So the order is Core, then Rollup Builder, then Nonprofit; the
+other packages can follow Core in any order.
 
 **In a production org**, validate first, then deploy what was validated. Production runs
 Apex tests on every deploy that carries code. By default those are all the tests in your org,
@@ -166,7 +170,7 @@ A release is installed the same way, with two differences:
 
    ```
    python3 scripts/org/build-destructive-manifest.py <your release> <new release> \
-     --packages core,rollups,giving --out destructive
+     --packages core,rollups,nonprofit --out destructive
    ```
 
    Then add `--post-destructive-changes destructive/destructiveChangesPost.xml --ignore-warnings`

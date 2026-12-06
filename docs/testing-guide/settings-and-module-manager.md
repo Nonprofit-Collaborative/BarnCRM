@@ -15,7 +15,7 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | From the App Launcher, open the **BarnCRM Admin Console** app and click the **BarnCRM Settings** tab. | The page name **BarnCRM Settings** shows once, in the page header, with the line "Choose how BarnCRM works for your whole organization." under it. A **Search settings** box and the section list are on the left; the first section shows on the right. No read-only notice is shown. |
-| 2 | Read the section list. | Sections sit under group headings, each with an icon: **Organization** (**General**, **Organization**), **People** (**People and Households**, **Addresses**), **Data** (**Import**, **Duplicate Manager**, **Rollups** with Rollup Builder installed, **Org Optimizer**, **Advanced Reporting** with Advanced Reporting installed), **Fundraising** (**Fundraising** and **Receipts** with Fundraising installed), **Programs** (**Volunteers** with Volunteers installed) and **System** (**Modules**, **Access**, **Automation**, **Integrations** with Admin and Data Management or Integration Builder installed, **Health**, **Error Log**). **Error Log** is the last item. A Core-only org has no Fundraising or Programs group. |
+| 2 | Read the section list. | Sections sit under group headings, each with an icon: **Organization** (**General**, **Organization**, **Governance Hub**), **People** (**People and Households**, **Addresses**, **Forms** with Form Builder installed, **Portals** with Portal Builder installed, **Memberships** with Memberships installed), **Data** (**Import**, **Duplicate Manager**, **Field History**, **Rollups** with Rollup Builder installed, **Org Optimizer** with Org Optimizer installed, **Advanced Reporting** with Advanced Reporting installed), **Fundraising** (**Fundraising**, **Receipts**, **Grants** and **Grantmaking** with BarnCRM Nonprofit installed, **Payments** with Payments installed), **Programs** (**Programs**, **Logic Model Builder** and **Volunteers** with BarnCRM Nonprofit installed, **Events** with Events installed, **Projects** with Projects installed) and **System** (**Modules**, **Access**, **Automation**, **Integrations** with Admin and Data Management or Integration Builder installed, **Org Checkup**, **Error Log**). **Error Log** is the last item. A Core-only org has no Fundraising or Programs group. |
 | 3 | Click **General**. | **Sample Data**, **Custom Metadata** and the setting rows show. No description is printed under a row: each row has an info icon, and clicking it shows the plain description. Unless a Custom Metadata save has already worked here, a **Needs a Change in Setup** note at the top shows one line, an **Open in Setup** button and **Show Steps** (T-SET-20). No note asks you to match a fiscal year: **Fiscal year start month** is a read-only row (T-SET-15). In **Features**, no description says "tab" or "Data Hygiene". |
 | 4 | Click **Learn More** beside the info icon of any setting. | **Learn More** stands apart from any text, with a new-window icon. A new browser tab opens the matching admin-guide page on GitHub. The console tab is unchanged. |
 | 5 | Scroll to the bottom of the page. | A **Recent Changes** heading with a table (columns **Setting**, **Old Value**, **New Value**, **Changed By**, **Changed At**), or "No settings have been changed yet. Every change you make is listed here." |
@@ -177,7 +177,7 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 ## T-SET-07B: Bypass Automation for One User
 
 **Purpose:** confirm the BarnCRM Automation Control setting skips automation for one user only.
-**Prerequisites:** admin user, Households on, **Create households automatically** on. A second user, Sam, with the BarnCRM Staff role.
+**Prerequisites:** admin user, Households on, **Create households automatically** on. A second user, Sam, with the BarnCRM Team Member role.
 
 | Step | Action | Expected result |
 |---|---|---|
@@ -231,7 +231,7 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open the **BarnCRM Admin Console** app. | The tabs read **BarnCRM Settings**, **Data Manager**, **Data Hygiene**, **Duplicate Manager**, **Automation**, then any module admin tabs, and **Error Log** last. **Automation** has a factory icon. |
+| 1 | Open the **BarnCRM Admin Console** app. | The tabs read **BarnCRM Settings**, **Data Manager**, **Duplicate Manager**, **Automation Control**, **Org Checkup**, **Job History**, **Messages**, **Sample Data**, then any module admin tabs, and **Error Log** last. **Automation** has a factory icon. |
 | 2 | Click **Automation**. | The **Automation** card (factory icon) shows the pause controls, the switches, **Pause or Bypass for Some People** and **Your Own Flows**, as on **BarnCRM Settings**, **Automation**. |
 | 3 | Open **BarnCRM Admin Console** and click **Automation**. | It opens as a workspace tab with the same card. |
 | 4 | Open **BarnCRM Settings**, **Automation**. | The same card shows there; a switch changed on one page shows changed on the other after a reload. |
@@ -294,7 +294,7 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | As admin, open the **BarnCRM Console** app, **Home** tab. | **What's New in BarnCRM** at the top ("Here is what changed since you last dismissed this card.", a **Version** heading showing **0.11**, the bold headline "A simpler way to work with your data, plus faster saves" and nine lines under it covering Data Manager, Import, Org Optimizer, Duplicate Manager, Settings, Setup Checklist and Home, record panels, faster saves and polish; no 0.6 note), then **Welcome to BarnCRM**, **Getting Started** or **Getting Started Complete**, **Quick Links**, and **Needs Attention** below them only if something needs action. There is no Modules card, no errors chart and no rollups or seasonal address card. |
+| 1 | As admin, open the **BarnCRM Console** app, **Home** tab. | **What's New in BarnCRM** at the top ("Here is what changed since you last dismissed this card.", a **Version** heading showing **1.0** and the 1.0 Core notes, each with a bold headline and lines under it: "One place to set up, check and control BarnCRM", "Data tools for loading, finding, fixing and merging records" and "People, households and relationships on standard Contacts and Accounts"; no note for an earlier version), then **Welcome to BarnCRM**, **Getting Started** or **Getting Started Complete**, **Quick Links**, and **Needs Attention** below them only if something needs action. There is no Modules card, no errors chart and no rollups or seasonal address card. |
 | 2 | In **Quick Links**, click the **Households** tile, go back, then the **BarnCRM Settings** tile. | Three icon tiles, each with a one-line description; each opens its tab. **Organizations** is also listed. |
 | 3 | In an org where Org Checkup has never run, look at **Needs Attention** and click **Open Org Checkup**. | One row reads "Org Checkup has not run yet. Open it to check this org." The link opens the **Org Checkup** tab. Run it there. |
 | 4 | Fix or clear what Org Checkup found until it is all clear, make sure the Error Log has no **New** entries, and reload **Home**. | **Needs Attention** is not shown at all. In an org where rollups or the seasonal swap have never run, there is still no row for them. |
@@ -396,7 +396,7 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 | 2 | Click **People and Households**. | Four bordered boxes, in order, each with a Title Case heading: **People** (**How people belong to a household**, **Create households automatically**), **Households** (**Delete empty households**, **Keep households of deleted people**), **Household Names and Greetings** (the **Preview and Recompute** panel, **Include people who have died in names**) and **Relationships** (**Keep both sides of relationships in step**). Every setting shows its value; none is blank. There is no duplicates row and no note about duplicate rules: those are on **Duplicate Manager**. |
 | 3 | Tick **Keep households of deleted people**, click **Save**, then untick it and save again. | Both saves say the settings were saved. **General**, **Recent Changes** lists both changes. |
 | 4 | Back on **People and Households**, click **Update All Household Names** and confirm. Wait for the bell, then open its **Household name recompute finished** notification. | The console opens on **People and Households**, scrolled to the **Household Names and Greetings** box, with focus on its heading. |
-| 5 | Open each other section in turn: **General**, **Organization**, **Duplicate Manager**, **Addresses**, **Fundraising**, **Receipts**, **Rollups**, **Volunteers**, **Error Log**, **Import**, **Modules**, **Automation**, **Access**, **Org Optimizer**, **Integrations**, **Health**. | Every setting is inside a bordered box with a Title Case heading, as listed in the admin guide's "Sections and their boxes". A section with no list, such as **Access**, shows one box headed with its own name. No setting that showed before is missing. |
+| 5 | Open each other section in turn: **General**, **Organization**, **Duplicate Manager**, **Addresses**, **Fundraising**, **Receipts**, **Rollups**, **Volunteers**, **Error Log**, **Import**, **Modules**, **Automation**, **Access**, **Org Optimizer**, **Integrations**, **Org Checkup**. | Every setting is inside a bordered box with a Title Case heading, as listed in the admin guide's "Sections and their boxes". A section with no list, such as **Access**, shows one box headed with its own name. No setting that showed before is missing. |
 | 6 | In the browser address bar, change the end of the console's address to `?c__section=Relationships` and press Enter. | **People and Households** opens, scrolled to the **Relationships** box. |
 | 7 | Do the same with `?c__section=Households`. | **People and Households** opens, scrolled to the **Households** box. |
 | 8 | Open **Getting Started** on the Home page, go to **Households** and click **Where This Lives in Settings**. | **People and Households** opens at the **Household Names and Greetings** box. |
@@ -496,9 +496,9 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 
 **Cleanup:** leave the jobs scheduled as they were.
 
-## T-SET-23: Settings Save Cues, Setting Names, Health and Error Log Links, Narrow Screens
+## T-SET-23: Settings Save Cues, Setting Names, Org Checkup and Error Log Links, Narrow Screens
 
-**Purpose:** confirm a panel says it saves on its own, the save bar says what it covers, setting names read as form labels, Health and Error Log open Org Optimizer, and a narrow screen gets a Section box.
+**Purpose:** confirm a panel says it saves on its own, the save bar says what it covers, setting names read as form labels, Org Checkup and Error Log open Org Optimizer, and a narrow screen gets a Section box.
 **Prerequisites:** admin user; the Org Optimizer and Households features on.
 
 | Step | Action | Expected result |
@@ -507,10 +507,10 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 | 2 | Tick **Delete empty households** (do not save). | The save bar reads "1 unsaved change in this section". |
 | 3 | Open **General** without saving. | The save bar reads "0 unsaved changes in this section and 1 in other sections". Click **Discard**. |
 | 4 | Open **General** and open **Limits and Retention** at the bottom. | **Records per batch in imports** and **Records per batch in background jobs** each read 200; each description says to lower it only after a limit error. Open **Import**: the first row's button reads **Open Super Importer**. |
-| 5 | Open **Health** and click **Open Org Checkup**. | The **Org Checkup** tab opens, showing the last run (it does not start a new one). |
+| 5 | Open **Org Checkup** and click **Open Org Checkup**. | The **Org Checkup** tab opens, showing the last run (it does not start a new one). |
 | 6 | Open **BarnCRM Settings**, **Error Log**. | The first box has **Open Error Log**; below it the digest settings only. Click it: the **Error Log** tab opens. Open **Automation**: an **Open Automation** button opens the **Automation Control** tab. |
 | 7 | Narrow the browser window to phone width (or open on a phone) and reopen **BarnCRM Settings**. | The section list is replaced by a **Section** box under the search. Choose **Addresses**: the Addresses section shows and focus moves to its first box heading. |
-| 8 | Log in as a user who can open BarnCRM Settings but has neither Record Finder and Export nor Manage BarnCRM Settings, and open **Health**, then **Error Log**. | Health shows the Org Checkup report itself, with no **Open Org Checkup** button; Error Log has no **Open the Error Log** button. |
+| 8 | Log in as a user who can open BarnCRM Settings but has neither Record Finder and Export nor Manage BarnCRM Settings, and open **Org Checkup**, then **Error Log**. | Org Checkup shows the Org Checkup report itself, with no **Open Org Checkup** button; Error Log has no **Open the Error Log** button. |
 
 **Cleanup:** none.
 
@@ -605,7 +605,7 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 
 ## T-SET-31: Limits and Retention Box, and One Home for Each Tool
 
-**Purpose:** confirm batch sizes, run limits and keep-for-days values sit in a closed Limits and Retention box that search still reaches, and that Automation, Health and Error Log each open their own tab.
+**Purpose:** confirm batch sizes, run limits and keep-for-days values sit in a closed Limits and Retention box that search still reaches, and that Automation, Org Checkup and Error Log each open their own tab.
 **Prerequisites:** admin user.
 
 | Step | Action | Expected result |
@@ -614,5 +614,5 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 | 2 | Choose the **Limits and Retention** heading. | The box opens and lists the two Records per batch settings, Rows in a trial import, Export row limit, the Bulk Editor and Bulk Delete run limits, Days an import can be undone, Delete import rows and the five Days to keep settings. Choose the heading again: it closes. |
 | 3 | Open **Import**. | Importing and Gift Matching on Import only; none of the limits shows here. |
 | 4 | In the settings search, type `merge history` and choose **Days to keep merge history**. | **General** opens with **Limits and Retention** open and the setting focused. |
-| 5 | Open **Automation**, then **Health**, then **Error Log**, and choose each **Open** button. | They open the **Automation Control**, **Org Checkup** and **Error Log** tabs. The Automation section shows no switches of its own. |
+| 5 | Open **Automation**, then **Org Checkup**, then **Error Log**, and choose each **Open** button. | They open the **Automation Control**, **Org Checkup** and **Error Log** tabs. The Automation section shows no switches of its own. |
 | 6 | Look at the section list. | Organization, People, Data, Fundraising (when installed), Programs (when installed), System, Error Log last; each section with its icon. |

@@ -38,7 +38,7 @@ that serves public pages is installed and turned on:
 
 | Module | Serves | Guest permission set | Gives the guest user |
 |---|---|---|---|
-| BarnCRM Form Builder and Portals | Public forms, while a public form is published | Form Builder Public Guest | The public form page and its Apex class, nothing else. |
+| BarnCRM Forms and Portals | Public forms, while a public form is published | Form Builder Public Guest | The public form page and its Apex class, nothing else. |
 | BarnCRM Payments | The payment receiver, always while installed | Payments Webhook Guest | The address the processor calls and access to the processor credentials (never their values), so public pages can start checkouts. |
 | BarnCRM Integration Builder | The webhook receiver, while a published recipe receives webhooks | BarnCRM Integration Builder Webhook Guest | The webhook receiver class and nothing else: no object, field, record, connection or key. |
 

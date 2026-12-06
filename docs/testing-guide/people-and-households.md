@@ -267,12 +267,12 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 ## T-HH-18: Households Tab With the Role, Household Record Type Never Offered
 
 **Purpose:** the Household record type is never offered; the only record type a role gives is **BarnCRM Organization**; the Households tab comes with the BarnCRM roles, and households are still made only by BarnCRM.
-**Prerequisites:** a fresh scratch org of the Platform-only shape (no Account record types of its own) with Core deployed and Start BarnCRM not clicked; a staff user with the Staff role.
+**Prerequisites:** a fresh scratch org of the Platform-only shape (no Account record types of its own) with Core deployed and Start BarnCRM not clicked; a staff user with the Team Member role.
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | As the staff user, open the **BarnCRM Console** app. | The **Households** tab is there, from the Staff role. |
-| 2 | As the staff user, open Accounts and click **New**. | **Household** is not offered. If a record type choice shows, it offers **BarnCRM Organization**, which the Staff role gives. |
+| 1 | As the staff user, open the **BarnCRM Console** app. | The **Households** tab is there, from the Team Member role. |
+| 2 | As the staff user, open Accounts and click **New**. | **Household** is not offered. If a record type choice shows, it offers **BarnCRM Organization**, which the Team Member role gives. |
 | 3 | As admin, in Setup, open Object Manager, Account, Record Types. | **Household** and **BarnCRM Organization** are listed and active. |
 | 4 | As admin, click **Start BarnCRM** in Getting Started with **Households** ticked (or tick **Turn on households** on **People and Households** and save). | **Turn on households** is ticked; its description says households are created with **New Household** on BarnCRM Home, not the standard **New** button. |
 | 5 | As the staff user, reload the **BarnCRM Console** app. | The **Households** tab is still there. |
@@ -318,7 +318,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 | 6 | Open the couple's household. | Same record and Opportunities as before; the BarnCRM household page with **Name and Greetings** and **Members**; record type **Household**; name and greetings exactly as NPSP had them; **Custom Name** ticked; Primary Contact is NPSP's primary contact; Member Count **2**. |
 | 7 | Edit one member's first name and save. Refresh the household. | BarnCRM does not rename it (Custom Name). NPSP does not rename it either; if NPSP does, record it as a defect with the NPSP version. |
 | 8 | Select **Undo This Adoption**, type N and select **Undo**. | **Last adoption** shows N undone. The couple's household has its NPSP record type again, Custom Name unticked, BarnCRM greetings and Primary Contact blank as before. |
-| 9 | Log in as a user without **Manage BarnCRM Settings** (for example the BarnCRM Staff role). | The **Migration Assistant** tab is not in the app; **BarnCRM Settings**, **General** has no **Adopt NPSP Households** section either. |
+| 9 | Log in as a user without **Manage BarnCRM Settings** (for example the BarnCRM Team Member role). | The **Migration Assistant** tab is not in the app; **BarnCRM Settings**, **General** has no **Adopt NPSP Households** section either. |
 | 10 | After step 8, query `SELECT Kind__c, Status__c, Account_Id__c FROM Merge_Journal__c WHERE Kind__c = 'Household Adoption'` (adoption records are Job Run records). | N rows, each Status **Undone** (or **Not Restored** with the reason in Notes). In an org that also has an auto-merge run, **Last adoption** still counts only adoption rows. |
 
 **Cleanup:** none after step 8.

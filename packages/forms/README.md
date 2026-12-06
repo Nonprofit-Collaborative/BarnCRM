@@ -1,4 +1,4 @@
-# BarnCRM Form Builder and Portals
+# BarnCRM Forms and Portals
 
 One package with two modules, each with its own catalog row and switch. **Form Builder**: forms
 staff build once and fill in many times, public or internal, matching people through Core and

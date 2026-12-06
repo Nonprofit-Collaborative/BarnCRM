@@ -27,7 +27,7 @@ Org Checkup's home is the **Org Checkup** tab:
 3. The page shows the last full run. Click **Run Org Checkup** the first time, and
    **Run Again** whenever you want a fresh look.
 
-**BarnCRM Settings**, **Health** keeps Org Checkup's settings and an **Open Org Checkup**
+**BarnCRM Settings**, **Org Checkup** keeps Org Checkup's settings and an **Open Org Checkup**
 link that opens the Org Checkup tab. A run by someone without the **Manage BarnCRM Settings**
 permission is not kept as the last result, because it skips the access checks.
 

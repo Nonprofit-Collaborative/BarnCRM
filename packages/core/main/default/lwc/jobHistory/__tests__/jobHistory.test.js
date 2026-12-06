@@ -217,6 +217,23 @@ describe('c-job-history', () => {
     ]);
   });
 
+  it('keeps its own card title unless it sits inside a page that has one', async () => {
+    const own = await render();
+    const card = own.shadowRoot.querySelector('lightning-card');
+    expect(card.title).toBe('c.Core_DataJobs_Heading');
+    expect(card.iconName).toBe('standard:data_integration_hub');
+    document.body.removeChild(own);
+
+    const element = createElement('c-job-history', { is: JobHistory });
+    element.embedded = true;
+    document.body.appendChild(element);
+    await flush();
+    await flush();
+    const embedded = element.shadowRoot.querySelector('lightning-card');
+    expect(embedded.title).toBeUndefined();
+    expect(embedded.iconName).toBeUndefined();
+  });
+
   it('lists Backup Set runs with nothing to undo', async () => {
     getBackupRuns.mockResolvedValue([
       {

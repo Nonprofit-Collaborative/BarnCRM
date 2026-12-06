@@ -8,14 +8,14 @@ Five serve every organization, nonprofit or for-profit; four are for nonprofits.
 | App | Group | For | Pages |
 |---|---|---|---|
 | **BarnCRM Console** | Universal | Everyone with a BarnCRM role | Home, Contacts, Households, Organizations, Accounts, Addresses, Relationships, Affiliations, Household Members, Data Manager, then the everyday pages of modules with no app of their own (Forms, Form Submissions, Logic Model Builder, Payments, Advanced Reporting) and of Grantmaking (Scholarships and Awards) |
-| **BarnCRM Admin Console** | Universal | The BarnCRM Admin role only | BarnCRM Settings, Data Manager, Duplicate Manager, Automation Control, every installed module's admin pages (among them Form Builder Home and Forms, Portal Builder Home, Portals and Portal Accesses, and Integration Builder), Job History, Error Log |
+| **BarnCRM Admin Console** | Universal | The BarnCRM Admin role only | BarnCRM Settings, Data Manager, Duplicate Manager, Automation Control, Org Checkup, Job History, Messages, Sample Data, every installed module's admin pages (among them Form Builder Home and Forms, Portal Builder Home, Portals and Portal Accesses, and Integration Builder), Error Log |
 | **BarnCRM Members and Partners** | Universal | Governance Hub and Memberships role holders | Governance Hub Home (with tiles for Library Documents, Compliance Obligations, Agreements and, with Data protection (GDPR) on, the data protection lists), Boards and Committees, Board Meetings, Memberships Home, Memberships, Membership Levels, Reports, Dashboards |
 | **BarnCRM Events** | Universal | Events role holders | Events Home, Event Calendar, Events, Event Speakers, Venues, Reports |
 | **BarnCRM Projects** | Universal | Projects role holders | Projects Home, Timesheet, Approvals, Requests, Projects, Time Entries, Project Expenses, Project Resources, Staffing, Project Rates, Project Invoices, Reports |
-| **BarnCRM Fundraising** | Nonprofit | Fundraising role holders | Fundraising Home, Quick Gift Entry, Contacts, Households, Organizations, Gifts, Commitments, Ask Pipeline, Gift Batches, Receipts, Stewardship Plans, Thank-Yous and Reminders, Job History, Reports, with its utility bar |
+| **BarnCRM Fundraising** | Nonprofit | Fundraising role holders | Fundraising Home, Quick Gift Entry, Contacts, Households, Organizations, Gifts, Commitments, Ask Pipeline, Gift Batches, Receipts, Stewardship Plans, Thank-Yous and Reminders, Job History, Reports, Fundraising Settings, with its utility bar |
 | **BarnCRM Grants** | Nonprofit | Grants role holders | Grants Home, Grant Pipeline, Grant Calendar, Grant Finder, Grants (the four setup lists open from Grants Home tiles), then Scholarships Home, Award Programs, Award Applications and Awards (with Grantmaking (Scholarships and Awards)), Reports, Dashboards |
 | **BarnCRM Programs** | Nonprofit | Programs role holders | Programs Home, Programs, Cohorts, Sessions, Enrollments, Service Deliveries, Case Notes, Referrals, Service Counts, Goals, Reports |
-| **BarnCRM Volunteers** | Nonprofit | Volunteers role holders | Volunteers Home, Volunteer Jobs, Shifts, Sign-Ups, Hours, Approve Hours, Letter Templates, Skills, Requirements, Reports, Dashboards |
+| **BarnCRM Volunteers** | Nonprofit | Volunteers role holders | Volunteers Home, Volunteer Jobs, Shifts, Sign-Ups, Hours, Approve Hours, Document Templates, Skills, Requirements, Reports, Dashboards |
 
 Memberships, Governance Hub, Form Builder, Events and Projects serve every
 organization, so their pages never sit in a nonprofit app. An app shows only the pages of the
@@ -112,7 +112,7 @@ BarnCRM Grants like this:
 | Module | Everyday pages go to | Admin pages go to |
 |---|---|---|
 | Rollup Builder | | **BarnCRM Admin Console**: Rollup Builder |
-| Fundraising | (its own app) | **BarnCRM Admin Console**: Fundraising Settings |
+| Fundraising | (its own app, which also has Fundraising Settings) | **BarnCRM Admin Console**: Fundraising Settings |
 | Programs | (its own app) | **BarnCRM Admin Console**: Programs Settings |
 | Form Builder | **BarnCRM Console**: Forms, Form Submissions | **BarnCRM Admin Console**: Form Builder Home, Forms |
 | Portal Builder | | **BarnCRM Admin Console**: Portal Builder Home, Portals, Portal Accesses |

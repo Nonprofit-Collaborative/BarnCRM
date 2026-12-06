@@ -230,7 +230,7 @@ or Open cycle, linked to the award by Renewal Of.
 
 ## Reports
 
-The **BarnCRM Scholarships** folder holds Applications by Cycle and Status, Applications Ranked by
+The **BarnCRM Grantmaking** folder holds Applications by Cycle and Status, Applications Ranked by
 Score, Awards by Program, Disbursements Due Next 30 Days and Recipient Reports Due, and the
 **Scholarships and Awards** dashboard. Copy them to change them.
 
