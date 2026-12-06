@@ -269,6 +269,7 @@ public with sharing class FindController {
 	@AuraEnabled
 	public static ServerExport startServerExport(String queryJson, String labelsJson) {
 		try {
+			FeatureSwitchService.requireOn(FeatureSwitchService.DATA_MANAGER);
 			requirePermission();
 			Integer rowLimit = exportLimit();
 			QueryCompiler.compileServerExport(queryJson, rowLimit);

@@ -187,4 +187,26 @@ private class FeatureSwitchServiceTest {
 			Assert.areEqual(5, FeatureSwitchService.featureGroups().size(), 'Five groups');
 		}
 	}
+
+	@IsTest
+	static void requireOnRefusesInTheOffPanelsWordsOnlyWhileOff() {
+		System.runAs(TestUsers.admin()) {
+			TestDataFactory.putSetting('Data_Manager_Enabled__c', false);
+			String expectedText = BarnHelp.text(
+				'Core',
+				'Core_Feature_ToolOff',
+				new List<Object>{ FeatureController.nameOf(FeatureSwitchService.DATA_MANAGER) }
+			);
+			try {
+				FeatureSwitchService.requireOn(FeatureSwitchService.DATA_MANAGER);
+				Assert.fail('Refused while Data Manager is off');
+			} catch (FeatureSwitchService.FeatureSwitchException expected) {
+				Assert.areEqual(expectedText, expected.getMessage(), 'The words the off panel shows');
+			}
+
+			TestDataFactory.putSetting('Data_Manager_Enabled__c', true);
+			FeatureSwitchService.requireOn(FeatureSwitchService.DATA_MANAGER);
+			Assert.isTrue(FeatureSwitchService.isOn(FeatureSwitchService.DATA_MANAGER), 'Passes while it is on');
+		}
+	}
 }

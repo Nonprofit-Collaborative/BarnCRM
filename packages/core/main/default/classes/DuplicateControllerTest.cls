@@ -578,4 +578,36 @@ private class DuplicateControllerTest {
 			Assert.isTrue(DuplicateController.panelStateKey().endsWith('__panel'));
 		}
 	}
+
+	@IsTest
+	static void scanDismissAndMergeAreRefusedWhileDuplicateManagerIsOff() {
+		System.runAs(reviewer()) {
+			TestDataFactory.putSetting('Duplicate_Manager_Enabled__c', false);
+			String off = BarnHelp.text(
+				'Core',
+				'Core_Feature_ToolOff',
+				new List<Object>{ FeatureController.nameOf(FeatureSwitchService.DUPLICATE_REVIEW) }
+			);
+			List<String> refused = new List<String>();
+
+			try {
+				DuplicateController.startScan();
+			} catch (AuraHandledException expected) {
+				refused.add(expected.getMessage());
+			}
+			try {
+				DuplicateController.dismiss(null, 'Different people');
+			} catch (AuraHandledException expected) {
+				refused.add(expected.getMessage());
+			}
+			try {
+				DuplicateController.mergeHouseholds(null, null, null, new Map<String, String>());
+			} catch (AuraHandledException expected) {
+				refused.add(expected.getMessage());
+			}
+
+			Assert.areEqual(new List<String>{ off, off, off }, refused, 'Each refused as the off panel says');
+			Assert.isNotNull(DuplicateController.getView(), 'The suggestions still read');
+		}
+	}
 }

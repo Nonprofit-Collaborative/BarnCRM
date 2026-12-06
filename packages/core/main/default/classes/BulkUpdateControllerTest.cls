@@ -269,4 +269,32 @@ private class BulkUpdateControllerTest {
 			System.Assert.areEqual(200, [SELECT COUNT() FROM Contact WHERE Title = 'Volunteer']);
 		}
 	}
+
+	@IsTest
+	static void startAndUndoAreRefusedWhileDataManagerIsOff() {
+		System.runAs(maria()) {
+			TestDataFactory.putSetting('Data_Manager_Enabled__c', false);
+			String off = BarnHelp.text(
+				'Core',
+				'Core_Feature_ToolOff',
+				new List<Object>{ FeatureController.nameOf(FeatureSwitchService.DATA_MANAGER) }
+			);
+			List<String> refused = new List<String>();
+
+			try {
+				BulkUpdateController.start(VOLUNTEERS, SET_COORDINATOR, 200);
+			} catch (AuraHandledException expected) {
+				refused.add(expected.getMessage());
+			}
+			try {
+				BulkUpdateController.undo(UserInfo.getUserId(), 200);
+			} catch (AuraHandledException expected) {
+				refused.add(expected.getMessage());
+			}
+
+			System.Assert.areEqual(new List<String>{ off, off }, refused, 'Both refused as the off panel says');
+			System.Assert.areEqual(200, [SELECT COUNT() FROM Contact WHERE Title = 'Volunteer'], 'Nothing changed');
+			System.Assert.isNotNull(BulkUpdateController.preview(VOLUNTEERS, SET_COORDINATOR), 'A preview still reads');
+		}
+	}
 }

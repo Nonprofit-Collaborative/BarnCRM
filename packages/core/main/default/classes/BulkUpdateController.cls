@@ -270,6 +270,7 @@ public with sharing class BulkUpdateController {
 	@AuraEnabled
 	public static JobView start(String queryJson, String changesJson, Integer confirmedCount) {
 		try {
+			FeatureSwitchService.requireOn(FeatureSwitchService.DATA_MANAGER);
 			requirePermission();
 			Import_Batch__c started = BulkUpdateService.start(queryJson, changesJson, confirmedCount);
 			return toView(requireJob(started.Id), true);
@@ -296,6 +297,7 @@ public with sharing class BulkUpdateController {
 	@AuraEnabled
 	public static JobView undo(String jobId, Integer confirmedUpdates) {
 		try {
+			FeatureSwitchService.requireOn(FeatureSwitchService.DATA_MANAGER);
 			requirePermission();
 			Import_Batch__c job = requireJob(jobId);
 			ImportUndoService.Preview undoPreview = ImportUndoService.preview(job.Id);

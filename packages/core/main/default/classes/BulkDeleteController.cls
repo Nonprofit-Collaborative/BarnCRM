@@ -119,6 +119,7 @@ public with sharing class BulkDeleteController {
 	@AuraEnabled
 	public static JobView start(String queryJson, Integer confirmedCount) {
 		try {
+			FeatureSwitchService.requireOn(FeatureSwitchService.DATA_MANAGER);
 			requirePermission();
 			Import_Batch__c started = BulkDeleteService.start(queryJson, confirmedCount);
 			return toView(requireJob(started.Id), true);
@@ -140,6 +141,7 @@ public with sharing class BulkDeleteController {
 		String destination
 	) {
 		try {
+			FeatureSwitchService.requireOn(FeatureSwitchService.DATA_MANAGER);
 			requirePermission();
 			Import_Batch__c started = BulkDeleteService.startArchive(
 				queryJson,
@@ -200,6 +202,7 @@ public with sharing class BulkDeleteController {
 	@AuraEnabled
 	public static JobView startFile(String batchId, Integer confirmedCount) {
 		try {
+			FeatureSwitchService.requireOn(FeatureSwitchService.DATA_MANAGER);
 			requireDeletePermission();
 			Import_Batch__c started = BulkDeleteService.startFromFile(Id.valueOf(batchId), confirmedCount);
 			return toView(requireJob(started.Id), true);
@@ -223,6 +226,7 @@ public with sharing class BulkDeleteController {
 	@AuraEnabled
 	public static JobView undo(String jobId, Integer confirmedRecords) {
 		try {
+			FeatureSwitchService.requireOn(FeatureSwitchService.DATA_MANAGER);
 			requireDeletePermission();
 			Import_Batch__c job = requireJob(jobId);
 			BulkDeleteService.undo(job.Id, confirmedRecords);
