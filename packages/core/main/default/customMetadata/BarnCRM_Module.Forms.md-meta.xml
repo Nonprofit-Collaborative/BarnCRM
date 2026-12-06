@@ -44,7 +44,7 @@
   </values>
   <values>
     <field>Extensions__c</field>
-    <value xsi:type="xsd:string">HealthCheckExtension: FormsHealthCheckExtension; FormCatalogExtension: FormsCatalogExtension</value>
+    <value xsi:type="xsd:string">HealthCheckExtension: FormsHealthCheckExtension; FormCatalogExtension: FormsCatalogExtension; PublicSiteExtension: FormsHealthCheckExtension</value>
   </values>
   <values>
     <field>Beta__c</field>

@@ -131,6 +131,9 @@ public with sharing class HealthCheckService {
 		if (LayoutActivityActions.FIX_KEY.equals(fixKey)) {
 			return LayoutActivityActions.fixScope();
 		}
+		if (PublicSiteChecks.FIX_KEY.equals(fixKey)) {
+			return PublicSiteChecks.fixScope();
+		}
 		HealthCheckFixExtension owner = fixOwner(fixKey);
 		return owner == null ? null : owner.fixScope(fixKey);
 	}

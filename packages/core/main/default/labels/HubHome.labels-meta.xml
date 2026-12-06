@@ -1,12 +1,20 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
     <labels>
-        <fullName>Core_HubHome_ErrorTileHeading</fullName>
+        <fullName>Core_HubHome_NeedsAttentionTitle</fullName>
         <categories>Core</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Hub home: heading of the tile counting unreviewed errors</shortDescription>
-        <value>Errors to Review</value>
+        <shortDescription>Hub home: title of the card listing what needs an administrator's action</shortDescription>
+        <value>Needs Attention</value>
+    </labels>
+    <labels>
+        <fullName>Core_HubHome_ErrorReportLink</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Hub home: Needs Attention link to the Errors Logged by Day report</shortDescription>
+        <value>Open the Errors Logged by Day Report</value>
     </labels>
     <labels>
         <fullName>Core_HubHome_QuickLinkImport</fullName>
@@ -77,7 +85,7 @@
         <categories>Core</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Hub home: Org Checkup tile link to the Org Checkup tab</shortDescription>
+        <shortDescription>Hub home: Needs Attention link to the Org Checkup tab</shortDescription>
         <value>Open Org Checkup</value>
     </labels>
 </CustomLabels>

@@ -42,6 +42,14 @@
                     <template for:each={group.rows} for:item="module">
                         <li key={module.name} class="slds-item slds-var-p-vertical_x-small" data-module={module.name}>
                             <div>
+                                <lightning-avatar
+                                    class="slds-var-m-right_x-small"
+                                    size="small"
+                                    src={module.logoUrl}
+                                    fallback-icon-name={module.fallbackIcon}
+                                    alternative-text=""
+                                    data-id="module-logo"
+                                ></lightning-avatar>
                                 <span class="slds-text-heading_x-small" data-id="name">{module.displayName}</span>
                                 <template lwc:if={module.beta}>
                                     <lightning-badge class="slds-var-m-left_x-small" label={labels.beta} data-id="beta"></lightning-badge>

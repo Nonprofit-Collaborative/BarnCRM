@@ -146,8 +146,8 @@ Org Checkup, whole: its seams (`HealthCheckService`, `HealthCheckExtension(s)`,
 against Core alone, the runner, Core's checks, `HealthCheckController`, `HealthCheckLastRun`,
 `healthCheckPanel` and its `Org_Checkup` tab; `BarnInstallCheck.runHealthCheck`;
 `OrgLimitReader` (the admin digest reads limits too); Field History; the Error Log tile; the
-Home page's Org Checkup tile (`hubHealthCheck`) and the badge it shares with this package's
-page (`healthCheckBadge`); and the Help catalog entries and labels that Core and other modules also
+Home page's Needs Attention card (`hubNeedsAttention`); the Org Checkup badge
+(`healthCheckBadge`); and the Help catalog entries and labels that Core and other modules also
 use. For migration: `MigrationKitExtension` and `MigrationCheck` (the seam a module's kit
 implements), `Migration_Kit__mdt`, `NpspHouseholdSource` (NPSP detection and the Household
 Upkeep guard), `HouseholdWriter.saveAdoptionChanges`, and the Integrations page, which shows

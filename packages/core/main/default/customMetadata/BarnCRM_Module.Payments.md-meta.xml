@@ -50,7 +50,8 @@
     <field>Extensions__c</field>
     <value xsi:type="xsd:string">RecordCleanupExtension: PaymentEventCleanup
 HealthCheckExtension: PaymentsHealthCheckExtension
-ModuleAccessStep: PaymentsAccessStep</value>
+ModuleAccessStep: PaymentsAccessStep
+PublicSiteExtension: PaymentsHealthCheckExtension</value>
   </values>
   <values>
     <field>Beta__c</field>

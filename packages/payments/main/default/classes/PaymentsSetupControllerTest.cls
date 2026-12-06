@@ -26,12 +26,12 @@ private class PaymentsSetupControllerTest {
 	@IsTest
 	static void showsAddressesConnectionsAndWhereEachSecretGoes() {
 		System.runAs(PaymentsTestData.admin()) {
-			PaymentSites.SiteInfo site = new PaymentSites.SiteInfo();
+			PublicSites.SiteInfo site = new PublicSites.SiteInfo();
 			site.name = 'Zzpay Site';
 			site.url = 'https://zzpay.example.org';
-			PaymentSites.SiteInfo noAddress = new PaymentSites.SiteInfo();
+			PublicSites.SiteInfo noAddress = new PublicSites.SiteInfo();
 			noAddress.name = 'Not Published';
-			PaymentSites.testSites = new List<PaymentSites.SiteInfo>{ site, noAddress };
+			PublicSites.setSitesForTest(new List<PublicSites.SiteInfo>{ site, noAddress });
 			PaymentsTestData.connect(PaymentService.STRIPE);
 
 			PaymentsSetupController.Setup setup = PaymentsSetupController.getSetup();

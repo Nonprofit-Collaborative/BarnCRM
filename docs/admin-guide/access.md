@@ -346,7 +346,7 @@ and the [standard access each role needs](#standard-salesforce-access-each-role-
 again."** Salesforce rebuilds a role in the background whenever it changes, for example
 just after the package is installed or upgraded, and it cannot hand the role out while that
 rebuild is running. It usually finishes in under a minute. If you still see the message
-after ten minutes, open the Error Log tile on the Hub home page and include what it says in a
+after ten minutes, open the Error Log tab and include what it says in a
 bug report on GitHub (see [SUPPORT.md](../../SUPPORT.md); remove names, emails and amounts
 first).
 

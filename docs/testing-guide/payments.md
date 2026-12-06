@@ -24,7 +24,7 @@ Open the debug log and copy the `checkoutUrl` value into a browser.
 |---|---|---|
 | 1 | Open **BarnCRM Settings**, **Payments**. | **Processor** Stripe, **Mode** Test, **Default currency** USD, and a **Payments Setup** link. |
 | 1a | Change **Default currency** to CAD and save. Reload the page. | The save shows Saving, then Saved; after the reload **Default currency** is still CAD. Set it back to USD. |
-| 2 | Open **Org Checkup**. | `Payment Processor Is Not Connected` for Stripe, `Payment Processing Is Not Scheduled` with **Schedule Payment Processing**, and, if the Site guest lacks it, `A Site Guest User Can't Receive Payment News` with **Give Payments Webhook Guest**. |
+| 2 | Open **Org Checkup**. | `Payment Processor Is Not Connected` for Stripe, `Payment Processing Is Not Scheduled` with **Schedule Payment Processing**, and, if the Site guest lacks it, `A Site Guest User Is Missing Guest Access` naming **Payments Webhook Guest**, with **Give Guest Access**. |
 | 3 | Select both fixes. | Both findings are gone after the page refreshes. **Setup > Scheduled Jobs** lists four `BarnCRM Payments Processing` jobs. |
 | 4 | Open **Payments Setup**. | "Processing is scheduled" and no **Schedule Processing** button. |
 | 5 | In **Setup > Scheduled Jobs**, delete the four `BarnCRM Payments Processing` jobs. Reload **Payments Setup**. | A warning that processing is not scheduled and a **Schedule Processing** button. |

@@ -13,7 +13,7 @@ stands on its own, under its own heading.
 2. Read **Why it happens** to confirm the entry fits your org.
 3. Follow **How to fix it**. Every fix is something an admin can do in a few minutes.
 
-If nothing here matches, open the Error Log tile on the Hub home page and include what it says
+If nothing here matches, open the Error Log tab and include what it says
 in a bug report on GitHub (see [SUPPORT.md](../../SUPPORT.md); remove names, emails and amounts
 first).
 

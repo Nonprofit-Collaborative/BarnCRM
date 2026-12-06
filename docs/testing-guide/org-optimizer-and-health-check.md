@@ -105,17 +105,17 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 
 ## T-HC-07: Org Checkup's Last Result on Home
 
-**Purpose:** Confirm BarnCRM Home's own **Org Checkup** tile shows the last full run without running it, opens the Org Checkup tab, and shows only to administrators; and that the Org Checkup component, added to Home in the Lightning App Builder, still runs it in place.
+**Purpose:** Confirm BarnCRM Home's **Needs Attention** card reports Org Checkup's last full run only when it needs action, without running it, opens the Org Checkup tab, and shows only to administrators; and that the Org Checkup component, added to Home in the Lightning App Builder, still runs it in place.
 **Prerequisites:** admin; a staff user; for step 6, an org without BarnCRM Admin and Data Management (Core only).
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | As admin, open the BarnCRM home page. | A **Org Checkup** tile with a badge (**Needs Fixing: {n}**, **Worth Knowing: {n}**, **All Clear**, or **Not Run Yet**), then **Last run** with a date and time and **{n} to fix, {n} to be aware of, {n} for your information.**, or **Org Checkup has not run yet. Open it to check this org.** No check runs. |
-| 2 | Click **Open Org Checkup**. | The **Org Checkup** tab opens, showing the same badge and last run. |
-| 3 | Click **Run Again** (or **Run Org Checkup**), then go back to Home and reload. | The tile shows the time of that run and its counts, with the same badge as the Org Optimizer **Org Checkup** tile. |
-| 4 | As staff, open the BarnCRM home page. | No **Org Checkup** tile. |
-| 5 | As admin, open the home page, then the gear icon, **Edit Page**. | **BarnCRM Home: Org Checkup** and **Org Checkup** are both listed under **Custom**. Drag **Org Checkup** onto the page, tick **Show the last result first**, save and go back: it shows the last run with **Run Again**, and clicking it shows the whole report in place. Remove it again and save. |
-| 6 | In the Core-only org, open the home page as admin and click **Open Org Checkup**. | The **Org Checkup** tile shows, and **Org Checkup** opens. |
+| 1 | As admin, open the BarnCRM home page. | If Org Checkup never ran, **Needs Attention** has the row **Org Checkup has not run yet. Open it to check this org.** If its last run found something, the row reads **The last Org Checkup found {n} to fix and {n} to be aware of.** If it was all clear, there is no Org Checkup row. No check runs. |
+| 2 | Click **Open Org Checkup** on the row. | The **Org Checkup** tab opens, showing the last run. |
+| 3 | Click **Run Again** (or **Run Org Checkup**), then go back to Home and reload. | The row shows that run's counts, or is gone when the run found nothing to fix or to be aware of. |
+| 4 | As staff, open the BarnCRM home page. | No **Needs Attention** card. |
+| 5 | As admin, open the home page, then the gear icon, **Edit Page**. | **BarnCRM Home: Needs Attention** and **Org Checkup** are both listed under **Custom**. Drag **Org Checkup** onto the page, tick **Show the last result first**, save and go back: it shows the last run with **Run Again**, and clicking it shows the whole report in place. Remove it again and save. |
+| 6 | In the Core-only org, where Org Checkup has not run, open the home page as admin and click **Open Org Checkup**. | The Org Checkup row shows, and **Org Checkup** opens. |
 
 **Cleanup:** None.
 
@@ -399,3 +399,21 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 | 7 | Turn off **Deploy Metadata from Non-Certified Package Versions via Apex**, click **Add Activity Actions**, wait two minutes. | The Error Log has an **Activity actions** entry saying Salesforce did not accept the change and naming that Setup switch; the Gift layout is unchanged. |
 
 **Cleanup:** Turn the Setup switch back on and put **New Task** back on the Gift layout (or delete the scratch org).
+
+## T-HC-28: One Site Check for Every Public Feature
+
+**Purpose:** Confirm Org Checkup checks the Salesforce Site once for every module that serves public pages, names what each needs, and gives the guest user every missing set with one fix.
+**Prerequisites:** a scratch org; BarnCRM Core, Form Builder and Payments installed; admin with BarnCRM Admin and Assign Permission Sets; no active Site at first.
+
+| Step | Action | Expected result |
+|---|---|---|
+| 1 | Open **Settings**, **Organization**, the **Public Site** box. | It says **No active Site.**, read only, with **Open in Setup** opening **Sites**. |
+| 2 | Run Org Checkup. | **No Active Site for Public Pages** names Payments. Form Builder is not named while no public form is published. |
+| 3 | Publish a public form, then **Run Again**. | The finding names Form Builder and Payments. |
+| 4 | Set up and activate a Site as the Admin Guide page Public Site shows. Reload the **Public Site** box. | The Site is listed with its address. |
+| 5 | **Run Again**. | **No Active Site for Public Pages** is gone. **A Site Guest User Is Missing Guest Access** lists the Site with **Form Builder Public Guest** and with **Payments Webhook Guest**. |
+| 6 | Click **Give Guest Access** and confirm. | The outcome names both lines; the finding is gone on the re-run, and the guest user holds both sets. |
+| 7 | In Setup, give the Site's guest user profile Read on Contact, then **Run Again**. | **A Site Guest User Can Read People or Organizations**, an error, with no fix button. |
+| 8 | Turn Payments off in the Module Manager and unpublish the public form, then **Run Again**. | No Site finding at all: no module serves public pages. |
+
+**Cleanup:** Remove Read on Contact from the guest user's profile, turn Payments back on, and deactivate the Site (or delete the scratch org).

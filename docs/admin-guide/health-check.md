@@ -31,11 +31,12 @@ Org Checkup's home is the **Org Checkup** tab:
 link that opens the Org Checkup tab. A run by someone without the **Manage BarnCRM Settings**
 permission is not kept as the last result, because it skips the access checks.
 
-The **BarnCRM Home** page shows the last result to administrators on its **Org Checkup**
-tile: a badge (**Needs Fixing: 2**, **Worth Knowing: 3**, **All Clear**, or **Not Run Yet**,
-in the same words as the report's findings), when it ran, the counts to fix, to be aware of
-and for your information, and **Open Org Checkup**, which opens the Org Checkup tab. Home
-never runs Org Checkup itself (see [BarnCRM app](barncrm-app.md)). With the optional
+The **BarnCRM Home** page tells administrators when the last result needs them: its **Needs
+Attention** card has an Org Checkup row while Org Checkup has never run ("Org Checkup has not
+run yet") or while its last full run found something to fix or to be aware of ("The last Org
+Checkup found 2 to fix and 3 to be aware of"), with **Open Org Checkup**, which opens the Org
+Checkup tab. An all clear result shows no row. Home never runs Org Checkup itself (see
+[BarnCRM app](barncrm-app.md)). With the optional
 BarnCRM Admin and Data Management package, the **Org Optimizer** page has a **Org Checkup**
 tile with the same badge, which opens the Org Checkup tab too.
 
@@ -128,6 +129,7 @@ Nothing is broken today.
 | Settings | Whether any scheduled BarnCRM job belongs to a person who has been deactivated. A scheduled job runs as the person who scheduled it, and stops running the day that person is deactivated, while it still looks scheduled on its page. |
 | Settings | Whether Core or any installed module never ran the setup steps its package install runs, which happens when source is copied into an org by hand (**Setup never ran for** followed by the names). Its **Finish Setup** button runs those steps. |
 | Settings | Whether any BarnCRM page layout in your org is missing the standard **Log a Call**, **New Task** or **New Event** action (**BarnCRM Layouts Are Missing Activity Actions**, information only, followed by the layout names). A package cannot ship those actions on its layouts, so BarnCRM adds them in your org: first-run setup does it for what is installed then, and this finding catches a module installed later. **Add Activity Actions** adds whichever are missing after each layout's other actions and changes nothing else; it takes a minute or two, so run Org Checkup again to see it. If you removed them on purpose, leave the finding: nothing puts them back unless you press the button. With a package install, **Deploy Metadata from Non-Certified Package Versions via Apex** must be on in Setup (Apex Settings); if Salesforce refuses, the Error Log says so. |
+| Settings | While a module serves public pages on a Salesforce Site (Form Builder, Payments, Integration Builder): whether a Site is active, whether each Site's guest user holds every guest permission set those modules need (**Give Guest Access** gives the missing ones), and whether a guest user can read people or organizations (an error, never changed for you). See [Public Site](public-site.md). |
 | Settings | With the Rollup Builder module: whether a total is set to be recalculated nightly while the nightly run is not scheduled. |
 | Settings | With the Rollup Builder module: whether totals waiting in the rollup queue failed five times (the Error Log says why), or have waited more than an hour. **Open Needs Attention** takes you to the Rollup Builder, where **Retry** and **Start Now** put them through again. |
 | Settings | With Fundraising: whether any gift dated in a closed accounting period has not been marked posted to accounting. |
@@ -201,6 +203,7 @@ undone on their own page:
 | **Scheduled Jobs Belong to a Deactivated Person** | Stops each job the finding lists and schedules it again at its usual time, to run as you. The end of a running automation pause is scheduled again too. A job Org Checkup never schedules for you, such as the thank-you send (it emails donors), is stopped and named, so you can schedule it again on its own page. | Stop any one of them on its own page, as for the finding above. |
 | **Setup never ran for** a package (Core or a module) | Runs the setup steps the package's install runs, for every package the finding names, with you standing in for the installer, then records that they ran: for Core, its automation switches, import templates, coexistence mode, account tab sync and your BarnCRM Admin access; for a module, its own switches, templates, shipped totals and records, and its administrator access. The panel says **Done. Setup steps ran for:** and the names. This is a recovery step for source copied into an org by hand: install BarnCRM as packages, which run these steps themselves. The same button is on the module's row on the Modules page. | Each step only adds what is missing, so there is nothing to undo; switch off anything you do not want on its own page. |
 | **BarnCRM Permissions on Profiles** | Starts a background job that takes the BarnCRM custom permissions off exactly the profiles the finding names. System Administrator keeps them, and nobody loses what their BarnCRM role or permission sets give them. The panel says the removal started; run Org Checkup again a minute later to see the finding gone. If Salesforce refuses to remove one, the Error Log says so. | Give the people who need it a BarnCRM role or permission set that carries it, on the **Access** page. Putting it back on the profile in Setup works only until Finish Setup or this fix runs again, which removes it again. |
+| **A Site Guest User Is Missing Guest Access** | Gives each Site guest user named every guest permission set listed for it, as you, so it needs Assign Permission Sets. None of those sets grants access to any record. | Remove the set from the guest user in Setup (the Site, **Public Access Settings**, **View Users**); the module's public pages on that Site stop answering. |
 | **Coexistence Mode Is Not Confirmed**, **Household Membership Does Not Fit Person Accounts**, **No New Person Is Getting a Household** | As described in the walkthrough and Common mistakes. | Change the setting back in BarnCRM Settings. |
 
 Some findings deliberately have no fix button, because the answer is yours to choose: who

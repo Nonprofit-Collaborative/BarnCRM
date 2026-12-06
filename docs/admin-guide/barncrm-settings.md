@@ -301,7 +301,7 @@ with the section's name.
 | Section | Boxes, in order |
 |---|---|
 | General | Edition and Features; Preferences; Nightly Jobs; Tools; Limits and Retention |
-| Organization | Organization Details; Organization Address; Receipt Logo and Signature |
+| Organization | Organization Details; Organization Address; Receipt Logo and Signature; Public Site |
 | People and Households | People; Households; Household Names and Greetings; Relationships |
 | Addresses | Address Updates; Address Card; Seasonal Addresses |
 | Fundraising | Gift Defaults; Commitments and Installments; Donor Levels and Scores; Thank-Yous and Stewardship; Accounting Periods; Gift Syncs and Exports |
@@ -512,6 +512,7 @@ this page to see the new value.
 |---|---|---|
 | General | **Fiscal year start month**: the month your fiscal year starts. Totals for this year, last year and two years ago, and every report by fiscal year, follow it. After changing it, click **Recalculate All** on the Rollups page | Company Settings, Fiscal Year |
 | Organization | **Organization name**, at the top of the section, directly above **Organization legal name** | Company Settings, Company Information |
+| Organization | **Public Site**, in its own box: each active Salesforce Site with its address, or **No active Site.** Public forms, payments and webhooks all use it (see [Public Site](public-site.md)) | Sites |
 
 BarnCRM follows the standard fiscal year: each year starts on the first day of the start month.
 If your org uses a custom fiscal year, Org Checkup says so, because reports then follow your

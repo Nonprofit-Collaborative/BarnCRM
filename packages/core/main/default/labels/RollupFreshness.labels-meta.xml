@@ -5,7 +5,7 @@
         <categories>Rollups</categories>
         <language>en_US</language>
         <protected>false</protected>
-        <shortDescription>Title of the rollup freshness tile on the Hub home page.</shortDescription>
+        <shortDescription>Heading over when rollups last completed, on the Rollup Builder.</shortDescription>
         <value>Rollups Last Completed</value>
     </labels>
     <labels>
@@ -13,7 +13,7 @@
         <categories>Rollups</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Link from the freshness tile to the Rollups page.</shortDescription>
+        <shortDescription>Needs Attention: link to the Rollups page.</shortDescription>
         <value>Open the Rollups Page</value>
     </labels>
 </CustomLabels>

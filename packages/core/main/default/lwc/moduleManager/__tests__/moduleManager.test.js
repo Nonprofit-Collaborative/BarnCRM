@@ -185,6 +185,24 @@ describe('c-module-manager', () => {
     expect(row(element, 'Giving').querySelector('[data-id="beta"]')).toBeNull();
   });
 
+  it('shows an installed module logo, and its tab icon or the apps icon without one', async () => {
+    const logos = {
+      Giving: 'BarnCRM_Patch_Fundraising_Logo',
+      Volunteers: 'BarnCRM_Patch_Volunteers_Logo'
+    };
+    const base = state('On');
+    getState.mockResolvedValue({
+      ...base,
+      modules: base.modules.map((module) => ({ ...module, logo: logos[module.name] }))
+    });
+    const element = await build();
+
+    const logoOf = (name) => row(element, name).querySelector('[data-id="module-logo"]');
+    expect(logoOf('Giving').src).toBe('/file-asset/BarnCRM_Patch_Fundraising_Logo');
+    expect(logoOf('Volunteers').src).toBeUndefined();
+    expect(logoOf('Core').fallbackIconName).toBe('standard:apps');
+  });
+
   it('shows no app link for a module that is not installed', async () => {
     getState.mockResolvedValue(state('NotInstalled'));
     const element = await build();

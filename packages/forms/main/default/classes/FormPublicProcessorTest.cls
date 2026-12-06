@@ -166,8 +166,8 @@ private class FormPublicProcessorTest {
 			Assert.areEqual(FormSubmitService.FAILED, after.Status__c, 'Failed');
 			Assert.isTrue(after.Message__c.contains('Zzbroken'), 'Says why');
 			Assert.isTrue(FormPublicProcessor.waiting(1).isEmpty(), 'Not taken up again');
-			FormsSites.testSites = null;
-			Assert.isNotNull(FormsSites.active(), 'The org is asked for its Sites');
+			PublicSites.setSitesForTest(null);
+			Assert.isNotNull(PublicSites.active(), 'The org is asked for its Sites');
 		}
 	}
 }

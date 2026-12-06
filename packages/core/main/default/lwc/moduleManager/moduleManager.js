@@ -29,9 +29,23 @@ import BarnConfirmModal from 'c/barnConfirmModal';
 import { setupPath } from 'c/setupLinks';
 import { bodyMessage } from 'c/findCsv';
 import { helpText, isHelpLoaded, loadHelp } from 'c/barnHelpText';
+import { iconFor } from 'c/barnIcons';
 
 const STATUS_TEXT = { On: STATUS_ON, Off: STATUS_OFF, NotInstalled: STATUS_NOT_INSTALLED };
 const INSTALLED_PACKAGES_URL = setupPath('installedPackages');
+
+// A module's logo is a content asset its own package ships, named on its catalog row (Logo), so
+// it shows only once the module is installed. Without one, or before it loads, the avatar shows
+// the icon of the tab the row names (Icon Tab), else the apps icon.
+const DEFAULT_ICON = 'standard:apps';
+
+function logoUrl(module) {
+  return module.logo && module.status !== 'NotInstalled' ? `/file-asset/${module.logo}` : undefined;
+}
+
+function fallbackIcon(module) {
+  return module.iconTab ? iconFor(module.iconTab, DEFAULT_ICON) : DEFAULT_ICON;
+}
 
 /**
  * The Module Manager, the BarnCRM Settings Modules section: every module this
@@ -132,6 +146,8 @@ export default class ModuleManager extends LightningElement {
       return {
         ...module,
         displayName: module.label || module.name,
+        logoUrl: logoUrl(module),
+        fallbackIcon: fallbackIcon(module),
         statusText: STATUS_TEXT[module.status] || module.status,
         badgeStatus: module.status === 'On' ? 'on' : 'off',
         isOn: module.canSwitch && module.status === 'On',

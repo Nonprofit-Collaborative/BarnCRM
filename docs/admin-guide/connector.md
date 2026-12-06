@@ -207,15 +207,12 @@ data to. BarnCRM only stores each post and answers at once; the recipe's steps r
 as the recipe's Run As, never as the visitor or the app.
 
 **Once per org: a Site.** The address is on a Salesforce Site, because an app posting data has
-no Salesforce login. Experience Cloud is not needed. Any active Site works, such as the one
-Payments or Form Builder already uses:
-
-1. If your org has no Site: in Setup, **Sites**, register a domain if asked, then select **New**,
-   give the Site a label and name, leave the home page as it is, tick **Active** and save.
-2. Open **Org Checkup**. **Site Guest Missing Webhook Access** lists each Site whose guest user
-   does not yet hold **BarnCRM Integration Builder Webhook Guest**; select **Give Webhook Access**. (In
-   Setup you can instead open the Site, **Public Access Settings**, **View Users**, the guest
-   user, and add that permission set.)
+no Salesforce login. It is the one Site every BarnCRM public page shares: set it up as
+[Public Site](public-site.md) shows, if your org has none. Once a published recipe receives
+webhooks, Org Checkup's **A Site Guest User Is Missing Guest Access** lists each Site whose guest
+user does not yet hold **BarnCRM Integration Builder Webhook Guest**; select **Give Guest
+Access**. (In Setup you can instead open the Site, **Public Access Settings**, **View Users**,
+the guest user, and add that permission set.)
 
 The guest set gives the receiver class and nothing else: no object, field, record, connection
 or key.
@@ -780,7 +777,7 @@ recipe links.
 |---|---|
 | BarnCRM Integration Builder Admin | The Integration Builder tab (in BarnCRM Admin Console), Manage BarnCRM Integration Builder, every recipe and run, and the start events that hand a run to its runner when you publish, resume, retry or run a recipe. Give it only to system administrators: whoever holds it decides where your data goes. Choosing System, saving Recipe Access and choosing the integration user also need a full administrator (Modify All Data, or Customize Application and Assign Permission Sets). |
 | BarnCRM Integration Builder Viewer | The Integration Builder tab (in BarnCRM Admin Console), to see recipes and Run History without changing them. The Connections tab tells a Viewer that Integration Builder admins manage connections. |
-| BarnCRM Integration Builder Webhook Guest | For a Site's guest user only: the webhook receiver and nothing else (no object, record, connection or key). Org Checkup's **Give Webhook Access** assigns it. |
+| BarnCRM Integration Builder Webhook Guest | For a Site's guest user only: the webhook receiver and nothing else (no object, record, connection or key). Org Checkup's **Give Guest Access** assigns it. |
 | BarnCRM Connections | Created by BarnCRM in your org, not part of the package. It holds each connection's principal access and is given only to Integration Builder admins when they create or check a connection, to the Automated Process user when you save Recipe Access, and to the integration user when you choose it. Do not add other permissions to it: Org Checkup warns when it holds anything else. |
 
 ## Org Checkup
@@ -800,10 +797,10 @@ With the module installed, Org Checkup reports:
 - runs Queued for more than 30 minutes, for example after a subscriber change not yet applied
   with Suspend and Resume;
 - recipes Paused by Failures, and Active recipes whose Owner of New Records is inactive;
-- Pause All Recipes on;
-- while a published recipe receives webhooks: no active Site, and **Site Guest Missing Webhook
-  Access** for each Site whose guest user lacks BarnCRM Integration Builder Webhook Guest, with **Give
-  Webhook Access**.
+- Pause All Recipes on.
+
+While a published recipe receives webhooks, the Site and its guest access are checked once for
+every module, as [Public Site](public-site.md) shows.
 
 ## Removing It
 

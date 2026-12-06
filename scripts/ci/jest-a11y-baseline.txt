@@ -101,13 +101,9 @@ householdOfPerson
 hubBoardPanel
 hubCompleteCycle
 hubDocumentPanel
-hubErrors
 hubMeetingPanel
-hubModules
 hubQuickLinks
 hubRecurringFiles
-hubRollups
-hubSeasonalAddresses
 hubSetup
 importColumnTransforms
 importFieldConnection

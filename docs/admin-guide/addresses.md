@@ -23,9 +23,10 @@ person account never moves a household: the address is theirs alone.
 A winter address does not have to be moved by hand. A **seasonal** address carries the dates
 it is used, and a nightly job makes it the address in use on the day its season starts and
 puts the previous address back on the day the season ends. The job records when it last ran
-and what it did, in two places you can see without leaving the app: the BarnCRM home
-page and the Addresses page of BarnCRM Settings. A nightly job you cannot see is a nightly
-job you cannot trust, which is why the last run is shown rather than assumed.
+and what it did, and the Addresses page of BarnCRM Settings shows both. If the job stops
+running, or seasonal addresses are on but the job is not scheduled, the **Needs Attention**
+card on the BarnCRM home page says so. A nightly job you cannot see is a nightly job you
+cannot trust, which is why the last run is shown rather than assumed.
 
 ## How to Turn It On
 
@@ -294,9 +295,9 @@ that the nightly job really works, before the winter mailing goes out.
 7. Now set the Arizona address's end date to yesterday, save, and choose **Run the Swap Now**
    again. The summary reads "0 moved to a seasonal address, 1 moved back", the badge is back
    on the home address, and the household's address boxes read Springfield again.
-8. Open the **BarnCRM Console** home page. The **Seasonal Addresses Last Swapped** tile shows
-   the same time and the same sentence. That tile is where you will notice, on an ordinary
-   morning, if the job has stopped running.
+8. Open the **BarnCRM Console** home page. **Needs Attention** has no seasonal address row,
+   because the swap ran. That card is where you will notice, on an ordinary morning, if the
+   job has stopped running.
 
 A range that crosses New Year works the same way and is entered as one range. November 1 to
 March 31 means the household is in Arizona on November 1, on Christmas Day, and on March 31,
@@ -393,9 +394,9 @@ where a mailing actually went.
 **Expecting the swap to happen without turning it on.** Entering seasonal dates is not enough:
 **Turn on seasonal addresses** has to be ticked and saved once, on the Addresses page of BarnCRM
 Settings, which schedules the nightly job. Until you do that, the page says so in as many
-words and the home page tile says the swap has not run. If
-the tile ever says the swap is scheduled but has not run in more than 36 hours, choose
-**Run the Swap Now** and check the Error Log.
+words and the swap has not run. If **Needs Attention** on the home page ever says the swap
+is scheduled but has not run in more than 36 hours, choose **Run the Swap Now** and check the
+Error Log.
 
 **Two seasonal addresses covering the same day.** If a household has a November to March
 address and a December to February address, both cover Christmas. BarnCRM uses the one

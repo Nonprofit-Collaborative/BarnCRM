@@ -1,10 +1,10 @@
 /**
  * Payments' Org Checkup: it reports a processor not
- * connected, a Stripe credential that fails a test call or holds a key for the other mode, no Site, a guest user without the receiver set (and gives it),
+ * connected, a Stripe credential that fails a test call or holds a key for the other mode,
  * processing not scheduled (and schedules it) and events waiting; it is quiet when Payments is
- * turned off.
+ * turned off, and tells Core's Site check it needs a Site with the receiver set.
  */
-@IsTest(testFor='ApexClass:PaymentsHealthCheckExtension, ApexClass:PaymentSites')
+@IsTest(testFor='ApexClass:PaymentsHealthCheckExtension')
 private class PaymentsHealthCheckExtensionTest {
 	@TestSetup
 	static void createTestUser() {
@@ -51,7 +51,6 @@ private class PaymentsHealthCheckExtensionTest {
 	@IsTest
 	static void missingSetupIsReportedAndFixed() {
 		System.runAs(PaymentsTestData.admin()) {
-			PaymentSites.testSites = new List<PaymentSites.SiteInfo>();
 			PaymentsTestData.stopProcessing();
 			PaymentsHealthCheckExtension extension = new PaymentsHealthCheckExtension();
 			Payment_Event__c waiting = PaymentsTestData.event(PaymentService.STRIPE, 'stripe:evt_w', '{}', null);
@@ -59,7 +58,6 @@ private class PaymentsHealthCheckExtensionTest {
 
 			Set<String> found = keys(extension.findings());
 			Assert.isTrue(found.contains('payments_keys_missing'), 'No keys: ' + found);
-			Assert.isTrue(found.contains('payments_no_site'), 'No Site: ' + found);
 			Assert.isTrue(found.contains(PaymentsHealthCheckExtension.FIX_SCHEDULE), 'Not scheduled');
 			Assert.isTrue(found.contains('payments_waiting'), 'Waiting: ' + found);
 			Assert.isFalse(found.contains('payments_cap_reached'), 'No cap hit yet: ' + found);
@@ -117,52 +115,24 @@ private class PaymentsHealthCheckExtensionTest {
 	}
 
 	@IsTest
-	static void aGuestWithoutAccessIsGivenIt() {
+	static void theReceiverNeedsASiteWithItsGuestSet() {
 		System.runAs(PaymentsTestData.admin()) {
-			User guest = TestUsers.standardUser('Zzpay Guest');
-			PaymentSites.SiteInfo site = new PaymentSites.SiteInfo();
-			site.name = 'Zzpay Site';
-			site.guestUserId = guest.Id;
-			site.url = 'https://zzpay.example.org';
-			PaymentSites.testSites = new List<PaymentSites.SiteInfo>{ site };
 			PaymentsHealthCheckExtension extension = new PaymentsHealthCheckExtension();
-
-			Assert.isTrue(keys(extension.findings()).contains(PaymentsHealthCheckExtension.FIX_GUEST), 'Reported');
-			Assert.areEqual(
-				new List<String>{ 'Zzpay Site' },
-				extension.fixScope(PaymentsHealthCheckExtension.FIX_GUEST),
-				'Names the Site'
-			);
-			// The fix assigns in user mode, which takes Assign Permission Sets: BarnCRM Access
-			// Manager declares it, the BarnCRM Admin role does not.
-			User assigner = TestUsers.withPermissionSets(
-				new List<String>{ 'BarnCRM_Admin', PaymentsTestData.ADMIN, 'BarnCRM_Access_Manager' }
-			);
-			System.runAs(assigner) {
-				extension.runFix(PaymentsHealthCheckExtension.FIX_GUEST, new List<String>{ 'Zzpay Site' });
-			}
-			Assert.isFalse(keys(extension.findings()).contains(PaymentsHealthCheckExtension.FIX_GUEST), 'Given');
-			Assert.isNotNull(extension.fixLabel(PaymentsHealthCheckExtension.FIX_GUEST), 'Labelled');
+			Assert.isTrue(extension.servesPublicPages(), 'Processors send their news to the Site');
+			Assert.areEqual(PaymentsHealthCheckExtension.GUEST_PERMISSION_SET, extension.guestPermissionSet());
+			Assert.isNotNull(extension.fixLabel(PaymentsHealthCheckExtension.FIX_SCHEDULE), 'Labelled');
 			Assert.isNull(extension.fixLabel('other'), 'Not its key');
+			Assert.isNull(extension.fixScope('other'), 'Not its key');
 			Assert.isNull(extension.runFix('other', null), 'Not its key');
 		}
 	}
 
 	@IsTest
-	static void quietWhenTurnedOffAndTheOrgsSitesAreRead() {
+	static void quietWhenTurnedOff() {
 		System.runAs(PaymentsTestData.admin()) {
 			SettingsService.setForTest('Modules_Turned_Off__c', 'Payments');
 			AutomationControl.clearCache();
 			Assert.isTrue(new PaymentsHealthCheckExtension().findings().isEmpty(), 'Turned off');
-
-			Integer expected = [
-				SELECT COUNT()
-				FROM Site
-				WHERE Status = 'Active' AND SiteType = 'Visualforce'
-				WITH SYSTEM_MODE
-			];
-			Assert.areEqual(Math.min(expected, 50), PaymentSites.active().size(), 'Every active Site');
-			Assert.isTrue(PaymentSites.guestUserIds().size() <= expected, 'Their guests');
 		}
 	}
 }

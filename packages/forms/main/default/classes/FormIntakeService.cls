@@ -759,7 +759,7 @@ public without sharing class FormIntakeService {
 	private static String resumeBase() {
 		String base = Site.getBaseSecureUrl();
 		if (String.isBlank(base)) {
-			List<String> urls = FormsSites.activeSiteUrls();
+			List<String> urls = PublicSites.activeSiteUrls();
 			base = urls.isEmpty() ? null : urls[0];
 		}
 		return base == null ? null : base.removeEnd('/');

@@ -83,8 +83,8 @@ is the answer to that question. You start in **BarnCRM Console**.
 | Portals (Portal Builder module) | **BarnCRM Admin Console** |
 | Integration Builder (BarnCRM Integration Builder module) | **BarnCRM Admin Console** |
 
-The home page's **Modules** list names each installed module, marked **On** or **Off** (turned
-off in BarnCRM Settings, Modules), with an **Open the App** link to the app its pages are in:
+The Module Manager (BarnCRM Settings, Modules) names each module with its logo, marks each
+installed one **On** or **Off**, and gives it an **Open the App** link to the app its pages are in:
 **BarnCRM Members and Partners** for Memberships, **BarnCRM Grants** for
 Grantmaking (Scholarships and Awards). Form Builder, Portal Builder, Integration Builder, Rollup Builder and
 the smaller modules have no app of their own: their pages are in BarnCRM Console and BarnCRM
@@ -201,23 +201,38 @@ person what they can act on:
 | **New Person** button (opens the standard new contact form; the household is made automatically) | People who can create contacts |
 | **New Household** button | People who can create and edit accounts (BarnCRM makes the household for them; nobody needs the Household record type) |
 | **Setup Checklist** (or the **Setup Complete** tile once it is finished) | Administrators |
-| **Org Checkup** (a summary of its last run, with **Open Org Checkup**) | Administrators |
-| **Errors to Review** | Administrators |
-| **Rollups Last Completed** | Administrators |
-| **Seasonal Addresses Last Swapped** | Administrators |
-| **Modules** | Administrators |
-| **Files That Arrive Regularly** | Anyone who can read import templates, and only when a file is marked as arriving regularly |
 | **Quick Links**: People, Households, Organizations and Record Finder | Everyone |
 | **Import a File** quick link | Anyone who can run an import (create Import Batches) |
 | Module quick links: **Enter a Gift** (Fundraising), **Log Hours** (Volunteers), **Enroll** (Programs, for someone who can create enrollments) | Everyone, while that module is installed and turned on in the Module Manager. Each module's links come from its row in the module catalog (`Quick_Links__c` on BarnCRM Module), never from module code; the one-line description under each comes from Core's in-app help text (BarnHelp), like the other quick links' |
 | **BarnCRM Settings** quick link | Administrators |
+| **Files That Arrive Regularly** | Anyone who can read import templates, and only when a file is marked as arriving regularly |
+| **Needs Attention**: only what needs action (new errors, an Org Checkup that has not run or found something, overdue nightly work), each with its link; hidden when all is clear | Administrators |
+
+The page leads with work: the welcome and its buttons, then **Quick Links** and the files that
+arrive regularly. **Needs Attention** comes after them and shows only when something needs
+doing, so on a healthy day an administrator's home page looks like everyone else's.
 
 "Administrators" means anyone with the **Manage BarnCRM Settings** permission, which the
 **BarnCRM Admin** role carries. Staff without it see a shorter page: the welcome, the
-**New Person** and **New Household** buttons, and the quick links. They are not shown a checklist they cannot
-finish or an error count for a log they cannot open. The page does not work those numbers
-out for staff at all, so it loads faster for them; if you edit the page to show an
-administrator tile to staff, it shows nothing to count.
+**New Person** and **New Household** buttons, the quick links and their regular files. They are
+not shown a checklist they cannot finish or an error count for a log they cannot open. The page
+does not work those numbers out for staff at all, so it loads faster for them; if you edit the
+page to show the Needs Attention card to staff, it has nothing to show.
+
+### What Needs Attention Lists
+
+Each row says what is wrong in one sentence and links to where you fix it. A row shows only
+while its problem lasts:
+
+| Row | Shows when | Link |
+|---|---|---|
+| New errors | The Error Log has new entries. The row counts up to 999 (past that it says `999+`, so a flooded log never slows the page) and says how many came from the install and upgrades. | **Open the Error Log** (the new entries) and **Open the Errors Logged by Day Report** |
+| Org Checkup | It has never run, or its last full run found something to fix or to be aware of. Opening Home never runs Org Checkup, so the row costs the page nothing. | **Open Org Checkup** |
+| Rollups | Rollup Builder is installed and the nightly rollups, having run before, are more than 36 hours late. | **Open the Rollups Page** |
+| Seasonal addresses | The swap, having run before, is more than 36 hours late, or seasonal addresses are on but the nightly swap is not scheduled. | **Open the Addresses Settings** |
+
+A nightly job that has not had its first run yet is not a problem, so it gets no row. The
+card's figures come from the one call the home page cards share, so it adds no call of its own.
 
 ## How Records Open: Tabs in a Console
 
@@ -229,7 +244,7 @@ for **BarnCRM Fundraising**, a safety vest for **BarnCRM Volunteers**, a cap and
 **BarnCRM Programs**, a monocle for **BarnCRM Grants**, a party hat for **BarnCRM Events**, a hard
 hat for **BarnCRM Projects** and a Member sash for **BarnCRM Members and Partners**). Logic Model Builder
 and Form Builder have no app; Patch with building blocks or with a pencil and tool belt marks their
-tiles under **Modules** on the BarnCRM home page. Every app is a console app: instead of
+rows in the Module Manager. Every app is a console app: instead of
 replacing the page each time you click, it keeps the records you are working on open side by
 side in tabs across the top.
 
@@ -282,35 +297,22 @@ Admin role.
 5. Use **Next** and **Skip for Now**, or click any step's name, to move around. Skipping
    does not mark a step done: it moves the step out of the way and offers it to you again
    next time. The full walkthrough of every step is in [setup-assistant.md](setup-assistant.md).
-6. The **Org Checkup** tile shows a summary of its last full run: a badge (**Needs
-   Fixing**, **Worth Knowing**, **All Clear** or **Not Run Yet**), when it ran, and how many
-   findings it had to fix, to be aware of and for your information. Click **Open Health
-   Check** to open the **Org Checkup** tab, where you run it again and fix what it found.
-   Opening Home never runs Org Checkup, so the tile costs the page nothing. The full guide
-   is [health-check.md](health-check.md).
-7. Look at the status tiles, each with an icon and a badge. **Errors to Review** shows the
-   count of new errors, with **All Clear** when there are none. If it ever shows a number,
-   click **Open the Error Log** and read the plain-language message on each row. The tile
-   counts up to 999; past that it says `999+`, so a flooded Error Log never slows the home
-   page down.
-8. Look at **Rollups Last Completed** and **Seasonal Addresses Last Swapped**. Each says
-   when that nightly job last finished. Before a job has ever run, the tile says so with a
-   **Not Run Yet** badge and no warning. If a job that has run before is more than 36 hours
-   late, the tile shows an **Overdue** badge and says so in words, and its link opens the
-   settings page where you can run it.
-9. If someone has paused automation (for example during a large import), a warning under
+6. Use **Quick Links**, icon tiles, to open People, Households, Organizations, Record Finder, Import a
+   File, each installed module's links (Enter a Gift, Log Hours, Enroll) or BarnCRM Settings
+   without going back to the app launcher. A module link to a tab shows only to someone who
+   can see that tab.
+7. Look for **Needs Attention**. On a fresh org it usually has one row, "Org Checkup has not
+   run yet":
+   click **Open Org Checkup** to open the **Org Checkup** tab, run it, and fix what it found
+   (the full guide is [health-check.md](health-check.md)). Later the card lists new errors,
+   an Org Checkup result with something to fix or to be aware of, and nightly work that is
+   overdue or not scheduled, each with its link. When none of that is true, the card is not
+   there at all.
+8. If someone has paused automation (for example during a large import), a warning under
    the welcome says BarnCRM automation is paused; administrators also get a **Resume
    Automation** link to the Automation section of BarnCRM Settings. The warning disappears by
    itself when the pause expires.
-10. Look at **Modules**. It lists BarnCRM Core and each module installed in your org (with
-    Fundraising, that is Fundraising), each with its app's logo, and says for each whether it is on or
-    installed and off. Click
-    **Open the Module Manager** to turn a module on or off.
-11. Use **Quick Links**, icon tiles, to open People, Households, Organizations, Record Finder, Import a
-    File, each installed module's links (Enter a Gift, Log Hours, Enroll) or BarnCRM Settings
-    without going back to the app launcher. A module link to a tab shows only to someone who
-    can see that tab.
-12. Click **New Person** under the welcome to add someone; the household is made for them.
+9. Click **New Person** under the welcome to add someone; the household is made for them.
     Once setup is finished, the welcome reads "Find someone, add someone new, or pick up
     where you left off."
 
@@ -340,21 +342,22 @@ as pages and nothing is renamed. There is nothing to turn on.
 
 ## Rearranging the Home Page
 
-The home page is a standard Lightning page, and each tile on it is its own component, so
-you can move, remove, or add tiles in the Lightning App Builder without any code.
+The home page is a standard Lightning page, and each card on it is its own component, so
+you can move, remove, or add cards in the Lightning App Builder without any code.
 
 1. Open the home page, click the gear icon, then **Edit Page**.
-2. Drag a tile to another region, or select it and click the delete icon to remove it.
-   The BarnCRM tiles are listed under **Custom** with names that start with
-   **BarnCRM Home**; **BarnCRM Home: Org Checkup** is the Org Checkup tile. The full
+2. Drag a card to another region, or select it and click the delete icon to remove it.
+   The BarnCRM cards are listed under **Custom** with names that start with
+   **BarnCRM Home**; **BarnCRM Home: Needs Attention** is the Needs Attention card. The full
    **Org Checkup** panel is listed too: add it and tick
    **Show the last result first** for the last run's summary with **Run Org Checkup** on
    the home page itself.
 3. To add something of your own, drag in a standard component: **List View** (for example
-   your households), **Report Chart**, or **Rich Text** for a note to your team.
-4. To show a tile only to some people, select it and use **Set Component Visibility**. The
-   administrator tiles use the filter **Permissions, Custom Permission, Manage BarnCRM
-   Settings, equals true**. Use the same filter to hide your own tiles from staff.
+   your households), **Report Chart** (for example **Errors Logged by Day** from the
+   **BarnCRM Admin** folder), or **Rich Text** for a note to your team.
+4. To show a card only to some people, select it and use **Set Component Visibility**. The
+   administrator cards use the filter **Permissions, Custom Permission, Manage BarnCRM
+   Settings, equals true**. Use the same filter to hide your own cards from staff.
 5. Click **Save**. If the App Builder says the page cannot be edited because it came with
    the package, click **Save As** to make your own copy, then **Activation** to make the
    copy the home page of the **BarnCRM Console** app.
@@ -383,9 +386,9 @@ compare it with the page that came with the package.
   navigation: open **Data Manager** and choose the **Record Finder and Export Records**, **Import a
   File** or **Bulk Editor** card. Recent Bulk Editor runs and their undo are under **Data
   Jobs** on the same page.
-- **Wondering where the checklist went for a staff member.** The checklist, the Health
-  Check and the status tiles show only to people with the Manage BarnCRM Settings
-  permission. A staff member sees the welcome and the quick links, on purpose.
+- **Wondering where the checklist went for a staff member.** The checklist and the Needs
+  Attention card show only to people with the Manage BarnCRM Settings permission. A staff
+  member sees the welcome and the quick links, on purpose.
 - **Treating Skip for now as done.** Skipping moves you on without finishing the step, on
   purpose, so that a step waiting for a module you have not installed does not block you. A
   skipped step is still waiting for you next time.
@@ -400,6 +403,7 @@ compare it with the page that came with the package.
   Setup, **App Manager**, click the arrow next to that app, choose **Edit**, then under **App
   Options** set **Navigation Style** to **Console Navigation** and save. A new installation
   needs nothing.
-- **Assuming an empty Errors tile means nothing failed.** The tile counts errors with the
+- **Assuming no errors row means nothing failed.** Needs Attention counts errors with the
   status **New**. If someone has already marked an error Acknowledged or Resolved, it
-  stops counting. Open the Error Log tab to see everything.
+  stops counting. Open the Error Log tab, or the **Errors Logged by Day** report in the
+  **BarnCRM Admin** folder, to see everything.

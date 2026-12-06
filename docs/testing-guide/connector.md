@@ -329,10 +329,10 @@ Before you start: an org from [Before you test](before-you-test.md), with Core a
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **Org Checkup**. | A warning **Site Guest Missing Webhook Access** names the Site. Select **Give Webhook Access**: the finding is gone, and the Site's guest user holds **BarnCRM Integration Builder Webhook Guest**. |
+| 1 | Open **Settings**, **Organization**, the **Public Site** box. | The active Site is listed with its address, read only, with **Open in Setup**. |
 | 2 | New recipe `Gifts In`: **When** **Another App Sends Data**. Before saving, the **Webhook** card says **Save the draft to get a webhook address and token.** Save Draft. | The card shows the Site's **Address**, the **Header** `X-BarnCRM-Token` and **No token yet**. |
 | 3 | Select **New Webhook Token**. | **Copy the token now.** The token and the **Address With Token** are shown. Copy both. |
-| 4 | Paste `{"id":"evt_1","email":"ada@example.org","last":"Lovelace"}` as sample data. Add a **Create or Update a Record** step using `Contact by Email`, reading `trigger`. Set **Event Id** `trigger.id` and **Reply Status** 200. Publish. | Publish succeeds. The value path hints list `trigger.email`. |
+| 4 | Paste `{"id":"evt_1","email":"ada@example.org","last":"Lovelace"}` as sample data. Add a **Create or Update a Record** step using `Contact by Email`, reading `trigger`. Set **Event Id** `trigger.id` and **Reply Status** 200. Publish. Then open **Org Checkup**. | Publish succeeds. The value path hints list `trigger.email`. Unless the Site's guest user already holds it, a warning **A Site Guest User Is Missing Guest Access** names the Site and **BarnCRM Integration Builder Webhook Guest**; select **Give Guest Access**: the finding is gone, and the guest user holds the set. |
 | 5 | Run `curl -i -X POST -H "X-BarnCRM-Token: <token>" -H "Content-Type: application/json" -d '{"id":"evt_1","email":"ada@example.org","last":"Lovelace"}' "<address>"`. | `200` at once, with the body `{"received": true, "reference": "..."}`. |
 | 6 | Open Run History. | A run started by **Webhook**, with the same **Reference**, Succeeded within a minute or two; the Contact exists. |
 | 7 | Send the same `curl` again. | The same reply and reference; no second run. |
