@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # package-upgrade-test.sh --from <ref|04t file> --to <ref|04t file> [options]
 #
-# The real package install-and-upgrade test (Brandon, 2026-11-12: "Please script a real package
-# install-and-upgrade test before the first pilot."). For each org shape it creates a scratch
+# The real package install-and-upgrade test, run before a version goes to a pilot org. For each
+# org shape it creates a scratch
 # org, installs version N-1 of every chosen BarnCRM package in dependency order, checks it,
 # loads the sample data, upgrades every package to version N, and checks again: installed
 # versions, Org Checkup, Error Log, record counts and smoke assertions. With

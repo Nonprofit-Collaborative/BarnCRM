@@ -15,7 +15,7 @@
 # WHY CORE IS SEVERAL STAGES. An undivided Core stage of about 900 to 1,000 components failed
 # repeatedly with UNKNOWN_EXCEPTION, zero components deployed and zero component errors: a
 # deterministic fault rather than a flake, so a re-run proves nothing (docs/contributor-guide/
-# ci.md, "Why Core is several stages, and why objects can deploy one at a time").
+# ci.md, "Deploys").
 #
 # Splitting Core into three (data model, Apex, UI and permissions) followed Salesforce's own
 # deploy dependency order and named a stage instead of nothing: the very next run, still on
@@ -406,8 +406,8 @@ deploy_stage() {
     echo "The stage that failed is ${label}. If the report above lists component failures,"
     echo "fix those components: that is an ordinary deploy error. If it shows UNKNOWN_EXCEPTION"
     echo "with zero component errors, suspect a file the metadata API could not parse at all"
-    echo "(on 2026-09-22 that was an undeclared xsd prefix in custom metadata records) before"
-    echo "suspecting the platform. See docs/contributor-guide/ci.md, \"Resolved 2026-09-22\"."
+    echo "(for example an undeclared xsd prefix in custom metadata records) before"
+    echo "suspecting the platform. See docs/contributor-guide/ci.md, \"When a Run Fails\"."
     return "$status"
   fi
 

@@ -20,7 +20,7 @@
 # This script never creates an org. An alias that is not authenticated on this machine stops the
 # run before anything deploys; set RELEASE_ORGS to the orgs that exist (for example while
 # barn-npsp waits for its approval) and say which shape was left out in the release notes.
-# Creating barn-npsp or a multi-currency scratch org needs Brandon's approval first.
+# Creating barn-npsp or a multi-currency scratch org needs the maintainer's approval first.
 #
 # Exit codes: 0 when the analyzer and every org passed; 1 otherwise. Each org's own log is in
 # test-results/release-gate/<alias>.log, and each run posts its own "Org tests (local)" status.
@@ -82,7 +82,7 @@ print(" ".join(sorted(n for n in names if n)))
 for alias in "${ORGS[@]}"; do
   if [[ " $KNOWN " != *" $alias "* ]]; then
     echo "release-gate.sh: no authenticated org '$alias'. Set RELEASE_ORGS to the orgs that exist;" >&2
-    echo "creating a new org needs Brandon's approval." >&2
+    echo "creating a new org needs the maintainer's approval." >&2
     exit 1
   fi
 done
