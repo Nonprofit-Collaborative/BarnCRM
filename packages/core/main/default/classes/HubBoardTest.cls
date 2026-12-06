@@ -312,12 +312,13 @@ private class HubBoardTest {
 	@IsTest
 	static void anUnexpectedFailureIsShownAsOneMessage() {
 		System.runAs(maria()) {
-			Contact notABoard = TestDataFactory.person(new Contact(LastName = 'Member'));
-			insert as user notABoard;
+			Contact notAMeeting = TestDataFactory.person(new Contact(LastName = 'Member'));
+			insert as user notAMeeting;
 
+			// Reading a meeting that is not there fails unexpectedly (no row to read).
 			String message;
 			try {
-				HubBoardController.getBoard(notABoard.Id);
+				HubBoardController.getMeeting(notAMeeting.Id);
 			} catch (AuraHandledException expected) {
 				message = expected.getMessage();
 			}

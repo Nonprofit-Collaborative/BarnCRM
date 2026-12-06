@@ -77,17 +77,17 @@ private class SettingsControllerTest {
 				Component__c = 'automationControl',
 				Sort_Order__c = 1
 			),
-			// A row from a module that is not in this org: its settings group is one no installed
-			// package registers, so the store has no such key and the page leaves the row out.
+			// A module's Hidden row: a value the module writes itself, never shown on the page.
+			// (A module's rows ship in its own package, so a module not in this org has none.)
 			new Setting_Definition__mdt(
-				DeveloperName = 'Not_Installed_Yet',
+				DeveloperName = 'Written_By_The_Module',
 				MasterLabel = 'Default grant program',
-				Settings_Object__c = 'Not_Installed_Settings__c',
+				Settings_Object__c = 'Grants_Settings__c',
 				Setting_Key__c = 'Default_Grant_Program__c',
 				Section__c = 'Fundraising',
 				Group__c = 'Fundraising',
 				Module__c = 'Grants',
-				Data_Type__c = 'Text',
+				Data_Type__c = 'Hidden',
 				Sort_Order__c = 1
 			)
 		};
@@ -160,7 +160,7 @@ private class SettingsControllerTest {
 			Assert.areEqual(
 				3,
 				model.sections.size(),
-				'Sections with something to show appear; Giving is not installed'
+				'Sections with something to show appear; a section of Hidden rows does not'
 			);
 			// The rows arrive People and Households first; sections are listed by the group their
 			// rows name (Organization, People, ..., System), so the console opens on General.
@@ -335,7 +335,7 @@ private class SettingsControllerTest {
 					Assert.areNotEqual(
 						'Default_Grant_Program__c',
 						setting.key,
-						'The page hides a row whose module is not installed'
+						'The page hides a Hidden row'
 					);
 				}
 			}

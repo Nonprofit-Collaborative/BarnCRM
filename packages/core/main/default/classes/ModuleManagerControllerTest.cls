@@ -29,6 +29,17 @@ private class ModuleManagerControllerTest {
 		ModuleManagerService.adminSetsOverride = new Map<String, List<String>>();
 	}
 
+	/** The module's row, wherever the modules this org has put it in the list. */
+	private static ModuleManagerService.ModuleStatus named(ModuleManagerController.ManagerState state, String name) {
+		for (ModuleManagerService.ModuleStatus module : state.modules) {
+			if (module.name == name) {
+				return module;
+			}
+		}
+		Assert.fail(name + ' should be listed');
+		return null;
+	}
+
 	@IsTest
 	static void mariaTurnsAModuleOffAndOn() {
 		System.runAs(TestUsers.admin()) {
@@ -43,9 +54,8 @@ private class ModuleManagerControllerTest {
 			Test.stopTest();
 
 			Assert.isTrue(opened.canEdit, 'Maria may switch modules');
-			// Core, then BarnCRM Rollup Builder (still shipped in Core), then Volunteers.
-			Assert.areEqual(ModuleManagerService.STATUS_OFF, off.modules[2].status, 'Off is shown');
-			Assert.areEqual(ModuleManagerService.STATUS_ON, backOn.modules[2].status, 'On again');
+			Assert.areEqual(ModuleManagerService.STATUS_OFF, named(off, 'Volunteers').status, 'Off is shown');
+			Assert.areEqual(ModuleManagerService.STATUS_ON, named(backOn, 'Volunteers').status, 'On again');
 			Assert.isFalse(granted, 'No admin set to give for this module');
 			Assert.areEqual(1, report.size(), 'The report has a line per object the module owns');
 		}

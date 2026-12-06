@@ -64,7 +64,7 @@ private class VolunteersRecordGlanceExtensionTest {
 			for (Contact person : people) {
 				Volunteer_Hours__c entry = VolunteersTestData.newHours(person.Id, job.Id, 3);
 				entry.Date_Worked__c = Date.today();
-				entry.Status__c = 'Approved';
+				entry.Status__c = 'Submitted';
 				hours.add(entry);
 			}
 			Volunteer_Hours__c submitted = VolunteersTestData.newHours(people[0].Id, job.Id, 10);
@@ -72,6 +72,8 @@ private class VolunteersRecordGlanceExtensionTest {
 			submitted.Status__c = 'Submitted';
 			hours.add(submitted);
 			insert as user hours;
+			// New hours start Submitted; the coordinator approves the three-hour entries.
+			VolunteerHoursService.approve(new Set<Id>{ hours[0].Id, hours[1].Id });
 
 			Test.startTest();
 			Map<String, Object> card = view(new VolunteersRecordGlanceExtension().glance(organization.Id));

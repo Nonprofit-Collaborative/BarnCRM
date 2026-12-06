@@ -71,7 +71,10 @@ public with sharing class ModuleSettings {
 		definitionsByObject = new Map<String, Map<String, Setting_Definition__mdt>>();
 		storeGroups = new Set<String>();
 		for (Setting_Definition__mdt row : SettingDefinitionSelector.getAllShortFields()) {
-			definitionsByName.put(row.DeveloperName.toLowerCase(), row);
+			// A row built in memory (a test's stand-in) may have no name to be found by.
+			if (row.DeveloperName != null) {
+				definitionsByName.put(row.DeveloperName.toLowerCase(), row);
+			}
 			if (String.isBlank(row.Settings_Object__c) || String.isBlank(row.Setting_Key__c)) {
 				continue;
 			}

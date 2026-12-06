@@ -46,6 +46,9 @@ private class GrantIncomeGiftsTest {
 			insert payment;
 			Assert.areEqual(0, fake.told.size(), 'An expected payment is not money yet');
 
+			// Updates carry only what changes: the grant it belongs to cannot be written again.
+			Id paymentId = payment.Id;
+			payment = new Grant_Payment__c(Id = paymentId);
 			payment.Status__c = GrantPaymentService.STATUS_RECEIVED;
 			payment.Received_Date__c = Date.newInstance(2027, 1, 5);
 			update payment;

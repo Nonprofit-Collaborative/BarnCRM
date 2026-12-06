@@ -59,6 +59,7 @@ private class ModuleManagerServiceTest {
 	static void saysWhatEachModuleIsDoing() {
 		System.runAs(TestUsers.admin()) {
 			volunteersInstalled();
+			SettingsService.saveSystemValue(ModuleDetectionService.KEY_SHOW_NONPROFIT_MODULES, false);
 
 			Test.startTest();
 			ModuleManagerService.ModuleStatus before = row(MODULE);
@@ -72,7 +73,7 @@ private class ModuleManagerServiceTest {
 			Assert.isTrue(after.canSwitch, 'An installed module can be switched');
 			Assert.areEqual(ModuleManagerService.STATUS_ON, core.status, 'Core is always on');
 			Assert.isFalse(core.canSwitch, 'And cannot be switched');
-			Assert.isNull(row('Giving'), 'The Standard Edition is not offered Giving');
+			Assert.isNull(row('Giving'), 'With the nonprofit modules hidden, Giving, not installed, is not offered');
 		}
 	}
 
