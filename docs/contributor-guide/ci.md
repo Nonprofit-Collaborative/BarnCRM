@@ -840,7 +840,13 @@ Developer Edition org linked to the Dev Hub. Until it is set, `namespace` stays 
   `versionNumber` means raising every pin on it; `check-namespace-readiness.py` fails until they
   match.
 - **`postInstallScript`** names each package's InstallHandler class (`<Module>PostInstall`); the
-  check fails when one is missing or names a class that is not one.
+  check fails when one is missing or names a class that is not one. An install handler runs at
+  install and every upgrade, never throws (failures go to the Error Log), is safe to run twice
+  and never changes what an administrator chose. A package holding several areas runs each
+  area's own `<Area>PostInstall` from its handler, one area's failure never stopping the others,
+  and each area records itself in Core's setup marker so Finish Setup can run it by name. Each
+  package creates its own rollup definitions and Automation switch rows: Core installs first, so
+  its handler skips rows whose objects are not in the org yet.
 - **`definitionFile`** gives every build org the Enterprise shape
   (`config/scratch-defs/sales-cloud.json`); in the default build org a dependency with a
   post-install script fails to install.
@@ -986,7 +992,9 @@ Once a managed version is promoted, a `global` signature can never be removed or
 `@NamespaceAccessible` one is what every other package compiles against. From the first promoted
 version on, **deprecate for one release, never remove**: mark the member `@Deprecated` (`global`)
 or say so in its doc comment, stop calling it, and keep it working. Keep the `global` surface
-small. Add `@NamespaceAccessible` only where another package calls the member.
+small: `BarnInstallCheck`, the invocable actions, the REST resources, `InboundGift` and
+`InboundGiftResult`, and Rollup Builder's `RollupApi` and `RollupInstantTrigger`. Add
+`@NamespaceAccessible` only where another package calls the member.
 
 `check-api-surface.py` keeps every `global` and `@NamespaceAccessible` signature in
 `scripts/ci/api-surface.txt` (`<package>/<file> | <signature>`). It fails when a snapshot line no
