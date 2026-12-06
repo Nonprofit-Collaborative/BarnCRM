@@ -60,7 +60,7 @@
         <fullName>Core_SetupAssistant_FinishButton</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Getting Started: button that finishes the last step</shortDescription>
         <value>Finish</value>
     </labels>

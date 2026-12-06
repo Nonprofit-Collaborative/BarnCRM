@@ -28,7 +28,7 @@
         <fullName>Core_Kit_Back</fullName>
         <categories>Core, UX kit</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Shared: button that returns to the previous step</shortDescription>
         <value>Back</value>
     </labels>

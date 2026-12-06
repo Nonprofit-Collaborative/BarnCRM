@@ -172,7 +172,7 @@
         <fullName>Core_Format_Pair</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Shared format: {0} a name, {1} what belongs to it, after a colon</shortDescription>
         <value>{0}: {1}</value>
     </labels>

@@ -52,7 +52,7 @@
         <fullName>Core_BulkUpdate_Record</fullName>
         <categories>BulkUpdate</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Sample column: the record.</shortDescription>
         <value>Record</value>
     </labels>

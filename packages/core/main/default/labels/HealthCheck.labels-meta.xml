@@ -132,7 +132,7 @@
         <fullName>Core_HealthCheck_FixCreated</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>After a restore fix: what it created. {0} names.</shortDescription>
         <value>Done. Created: {0}.</value>
     </labels>
@@ -140,7 +140,7 @@
         <fullName>Core_HealthCheck_FixScheduled</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>After the nightly jobs fix: what it did. {0} the job names.</shortDescription>
         <value>Done. Scheduled: {0}.</value>
     </labels>

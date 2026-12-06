@@ -60,7 +60,7 @@
         <fullName>Core_Find_Conditions</fullName>
         <categories>Find</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Heading of the conditions section on the Record Finder page.</shortDescription>
         <value>Conditions</value>
     </labels>

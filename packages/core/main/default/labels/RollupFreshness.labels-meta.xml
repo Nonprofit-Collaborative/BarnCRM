@@ -4,7 +4,7 @@
         <fullName>Core_Rollups_FreshnessTitle</fullName>
         <categories>Rollups</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Heading over when rollups last completed, on the Rollup Builder.</shortDescription>
         <value>Rollups Last Completed</value>
     </labels>

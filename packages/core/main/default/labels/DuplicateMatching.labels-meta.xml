@@ -12,7 +12,7 @@
         <fullName>Core_DuplicateMatching_Review</fullName>
         <categories>DuplicateMatching</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Duplicate Manager: name of the review list tab</shortDescription>
         <value>Review</value>
     </labels>

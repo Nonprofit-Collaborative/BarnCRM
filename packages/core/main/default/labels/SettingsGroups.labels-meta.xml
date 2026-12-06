@@ -36,7 +36,7 @@
         <fullName>Core_SettingsGroup_RollupBuilder</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Settings console, Rollups page: box heading for the Rollup Builder</shortDescription>
         <value>Rollup Builder</value>
     </labels>

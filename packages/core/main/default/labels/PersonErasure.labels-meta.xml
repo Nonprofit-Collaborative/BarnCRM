@@ -52,7 +52,7 @@
         <fullName>Core_EraseAction_ColumnAction</fullName>
         <categories>Erase</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Erase person action: column heading</shortDescription>
         <value>What Happens</value>
     </labels>
