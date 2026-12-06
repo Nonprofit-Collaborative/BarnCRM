@@ -31,11 +31,12 @@ Org Checkup's home is the **Org Checkup** tab:
 link that opens the Org Checkup tab. A run by someone without the **Manage BarnCRM Settings**
 permission is not kept as the last result, because it skips the access checks.
 
-The **BarnCRM Home** page shows the last result to administrators on its **Org Checkup**
-tile: a badge (**Needs Fixing: 2**, **Worth Knowing: 3**, **All Clear**, or **Not Run Yet**,
-in the same words as the report's findings), when it ran, the counts to fix, to be aware of
-and for your information, and **Open Org Checkup**, which opens the Org Checkup tab. Home
-never runs Org Checkup itself (see [BarnCRM app](barncrm-app.md)). With the optional
+The **BarnCRM Home** page tells administrators when the last result needs them: its **Needs
+Attention** card has an Org Checkup row while Org Checkup has never run ("Org Checkup has not
+run yet") or while its last full run found something to fix or to be aware of ("The last Org
+Checkup found 2 to fix and 3 to be aware of"), with **Open Org Checkup**, which opens the Org
+Checkup tab. An all clear result shows no row. Home never runs Org Checkup itself (see
+[BarnCRM app](barncrm-app.md)). With the optional
 BarnCRM Admin and Data Management package, the **Org Optimizer** page has a **Org Checkup**
 tile with the same badge, which opens the Org Checkup tab too.
 

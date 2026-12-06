@@ -1,0 +1,42 @@
+<template>
+    <template lwc:if={helpReady}>
+    <template lwc:if={shown}>
+        <lightning-card title={labels.heading} icon-name="standard:incident" data-id="needs-attention-card">
+            <div class="slds-var-p-horizontal_medium">
+                <template lwc:if={errorMessage}>
+                    <c-barn-notice variant="error" message={errorMessage} data-id="load-error"></c-barn-notice>
+                </template>
+                <ul class="slds-has-dividers_bottom-space">
+                    <template for:each={rows} for:item="row">
+                        <li key={row.key} class="slds-item" data-id="attention-row" data-key={row.key}>
+                            <div class="slds-grid slds-grid_vertical-align-start">
+                                <lightning-icon
+                                    class="slds-var-m-right_x-small slds-shrink-none"
+                                    icon-name={row.iconName}
+                                    variant={row.iconVariant}
+                                    size="x-small"
+                                    alternative-text=""
+                                ></lightning-icon>
+                                <div>
+                                    <p data-id="attention-text">{row.text}</p>
+                                    <template for:each={row.links} for:item="item">
+                                        <lightning-button
+                                            key={item.key}
+                                            class="slds-var-m-right_small"
+                                            variant="base"
+                                            label={item.label}
+                                            data-kind={item.kind}
+                                            data-id="attention-link"
+                                            onclick={handleLink}
+                                        ></lightning-button>
+                                    </template>
+                                </div>
+                            </div>
+                        </li>
+                    </template>
+                </ul>
+            </div>
+        </lightning-card>
+    </template>
+    </template>
+</template>

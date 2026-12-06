@@ -13,8 +13,8 @@ One `BarnCRM_Module__mdt` record (the module catalog) per module, in Core's
 
 | Field | What Core does with it |
 |---|---|
-| `Logo__c` | The content asset shown for the module on the Home Modules card. |
-| `Icon_Tab__c` | The tab whose icon that card shows when there is no logo. |
+| `Logo__c` | The content asset shown for the module in the Module Manager. |
+| `Icon_Tab__c` | The tab whose icon the Module Manager shows when there is no logo. |
 | `Access_Add_Ons__c` | `PermissionSet=Label;...`: the extra permissions the Access page lists, each with the module's one-sentence label. |
 | `Access_By_Role__c`, `Access_By_Permission_Set__c` | What Core's access sync gives, and the module's admin set. |
 | `Activity_Layouts__c` | Layouts that get Log a Call, New Task and New Event once installed. |

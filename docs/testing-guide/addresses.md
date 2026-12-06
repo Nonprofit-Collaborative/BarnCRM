@@ -95,7 +95,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 | 4 | Select **Run the Swap Now**. | **The swap has started. Refresh this page in a minute to see what it did.** |
 | 5 | Wait a minute and refresh. | **Seasonal Addresses Last Swapped** shows a time a minute ago and **1 moved to a seasonal address, 0 moved back, 0 could not be changed.** |
 | 6 | Open The Garcia Family. | **Primary** is on Phoenix; Billing Address reads Phoenix; the Home address record has **Replaced By Seasonal** ticked. |
-| 7 | Open **Home**. | The **Seasonal Addresses Last Swapped** tile shows the same time and sentence. |
+| 7 | Open **Home**. | **Needs Attention** has no seasonal address row (the swap has run and is scheduled). |
 
 **Cleanup:** keep **Turn on seasonal addresses** on for T-ADDR-07.
 

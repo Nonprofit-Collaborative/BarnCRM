@@ -17,7 +17,7 @@ member count looks wrong, the Households page is where to fix it.
 
 BarnCRM calculates them for you and shows you when each one was last calculated, so
 you never have to guess whether a number on a record is current. If the calculation has
-not run recently, the BarnCRM home page says so rather than leaving a stale number
+stopped running, the BarnCRM home page says so rather than leaving a stale number
 looking fresh.
 
 ## What BarnCRM Calculates for You (with Fundraising)
@@ -111,7 +111,8 @@ One step is left for you, and nothing in the app does it on your behalf:
    the hour you chose in **Time of the nightly run**).
 
 Do that on the day you install. The Setup Assistant has no rollup step, so until you click
-it the step stays off, nothing recalculates overnight and the home page tile stays in warning.
+it the step stays off, nothing recalculates overnight and Org Checkup reports it (and so does
+the home page's **Needs Attention** card, once Org Checkup has run).
 
 ### If a Rollup Is Missing
 
@@ -1087,11 +1088,10 @@ and so does changing a gift's status or deleting a gift. What is not here yet:
 Do this as Maria, with the sample data loaded. Steps 2 to 5 use the giving totals, so they
 need the Fundraising module; without it, do them on a rollup you have added.
 
-1. Open the **BarnCRM Console** app. On the home page, find the **Rollups** tile. It reads
-   "Rollups Last Completed" with a time. If it has been more than 36 hours, the tile turns
-   into a warning and offers a link to the Rollups section of **BarnCRM Settings**, which
-   opens the Rollup Builder. Click that link, or open the **Rollup Builder** tab in
-   **BarnCRM Admin**.
+1. Open the **BarnCRM Console** app. If the nightly rollups have run before and are now more
+   than 36 hours late, the home page's **Needs Attention** card says so, with **Open the
+   Rollups Page**, a link to the Rollups section of **BarnCRM Settings**, which opens the
+   Rollup Builder. Click that link, or open the **Rollup Builder** tab in **BarnCRM Admin**.
 2. You are looking at every total the rollup engine maintains, a little over forty rows.
    Each row says what the number means in plain language, what it counts ("Sum Amount__c
    on Gift__c", or for a text list "Text list Name on Program__c, separated by semicolon"),
@@ -1113,7 +1113,8 @@ need the Fundraising module; without it, do them on a rollup you have added.
    change. That field is
    the answer to "is this number current" for one record; the Rollup Builder answers it for
    the whole org.
-6. Go back to the BarnCRM home page. The Rollups tile shows the time you just recalculated.
+6. Go back to the BarnCRM home page. **Needs Attention** has no rollups row, because the
+   rollups have just run.
 
 ## Common Mistakes
 
@@ -1176,8 +1177,9 @@ BarnCRM, because a shipped rollup that is gone would be created again (an upgrad
 instead. That is remembered, and it leaves the numbers already calculated on the records.
 
 **Never starting the nightly schedule.** If nobody clicks **Schedule nightly
-recalculation**, nothing recalculates overnight and the home page tile stays in warning. Nothing
-schedules it for you. The tile is the only warning you get, so act on it.
+recalculation**, nothing recalculates overnight. Nothing schedules it for you. Org Checkup
+reports it, and once Org Checkup has run so does the home page's **Needs Attention** card, so
+act on it.
 
 **Changing the fiscal year in Setup and stopping there.** The year based totals are
 recalculated with the new fiscal year at the next run, not the moment you save it in Setup.

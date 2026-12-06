@@ -75,8 +75,9 @@ folder:
 A chart shows to anyone who may run reports and read the records. It refreshes about once a day,
 or at once with its refresh button. Every report reads BarnCRM's own objects only.
 
-The BarnCRM home page also carries an admin-only chart, **Errors Logged by Day**, from the **BarnCRM
-Admin** report folder: the Error Log entries of severity Error or Critical in the last 30 days.
+The **BarnCRM Admin** report folder holds **Errors Logged by Day**: the Error Log entries of
+severity Error or Critical in the last 30 days. The BarnCRM home page's **Needs Attention** card
+links to it while there are new errors.
 
 ## Changing the Page
 

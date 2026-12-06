@@ -7,8 +7,11 @@ is doing and the one thing you can do next with it: install it, turn it on, turn
 see what removing it would delete. It lives in BarnCRM Settings, so you never have to look for
 a module's state in Salesforce Setup.
 
+Each installed module shows its logo beside its name (the logo its package ships, named on its
+catalog record), or its main tab's icon when it has none.
+
 Every module is in Beta right now. A **Beta** badge shows beside each module's name,
-here, in the Setup Assistant and on the Home page Modules card; Core has none. The badge comes
+here and in the Setup Assistant; Core has none. The badge comes
 from the **Beta** checkbox on the module's record in the module catalog (BarnCRM Module custom
 metadata): clear it on a record and that module's badge goes away.
 

@@ -290,6 +290,11 @@ private class HubControllerTest {
 				model.seasonalAddressScheduled,
 				'Whether the nightly swap is scheduled'
 			);
+			Assert.areEqual(
+				SeasonalAddressScheduler.isEnabled(),
+				model.seasonalAddressEnabled,
+				'Whether seasonal addresses are on'
+			);
 			Assert.isFalse(model.seasonalAddressStale, 'A run two hours ago is not stale');
 			Assert.isTrue(model.rollupsInstalled, 'The Rollup Builder module answers');
 			Assert.areEqual(STUB_LAST_CALCULATED, model.rollupsLastCalculated, 'When the rollups last completed');
@@ -360,8 +365,26 @@ private class HubControllerTest {
 			Assert.isNull(model.rollupsLastCalculated, 'The rollup tile has nothing to show');
 			Assert.isFalse(model.rollupsStale, 'and raises no false alarm');
 			Assert.isNull(model.seasonalAddressLastRun, 'Nor does the seasonal tile');
+			Assert.isFalse(model.seasonalAddressEnabled, 'It does not claim the swap is on');
 			Assert.isFalse(model.seasonalAddressScheduled, 'It does not claim a schedule');
 			Assert.isFalse(model.seasonalAddressStale, 'or a missed run');
+		}
+	}
+
+	/** The Needs Attention card's report link: the packaged report, or null when it cannot be seen. */
+	@IsTest
+	static void findsTheErrorReportWithoutFailing() {
+		System.runAs(TestUsers.admin()) {
+			Test.startTest();
+			Id reportId = HubController.getErrorReportId();
+			Test.stopTest();
+
+			// A test sees reports only with all org data, so either answer is allowed here; what
+			// matters is that the link never fails the page.
+			Assert.isTrue(
+				reportId == null || reportId.getSObjectType() == Report.SObjectType,
+				'A report Id or nothing'
+			);
 		}
 	}
 

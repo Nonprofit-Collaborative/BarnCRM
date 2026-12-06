@@ -17,14 +17,16 @@ something actually fails, so on a healthy organization the list is empty.
 
 You will find it in three places:
 
-- **The BarnCRM home page.** The **Errors to Review** tile shows a count of the new
-  errors waiting, and an **Open the Error Log** link that opens the list of new entries.
-  The tile shows the count only, not the entries. When some of those errors came from the
-  install or an upgrade (including a package's setup steps), a line under the count says how many ("Of the new errors above, 3
-  came from the install and upgrades"); that number is part of the count, not added to it.
-  Below it, the **Errors Logged by Day** report chart shows the Error and Critical entries of each of
-  the last 30 days, reviewed or not, so it can show entries while the tile reads 0, from the
-  **BarnCRM Admin** report folder (the **BarnCRM Error Logs** report type). Both show only to people with Manage BarnCRM Settings.
+- **The BarnCRM home page.** While there are new errors, the **Needs Attention** card has a
+  row that counts them ("4 new errors are waiting in the Error Log"), with an **Open the Error
+  Log** link that opens the list of new entries. The row shows the count only, not the
+  entries. When some of those errors came from the install or an upgrade (including a
+  package's setup steps), the row says how many ("3 of them came from the install and
+  upgrades"); that number is part of the count, not added to it. The row's **Open the Errors
+  Logged by Day Report** link opens the report of the Error and Critical entries of each of
+  the last 30 days, reviewed or not, from the **BarnCRM Admin** report folder (the **BarnCRM
+  Error Logs** report type). With no new errors there is no row. The card shows only to
+  people with Manage BarnCRM Settings.
 - **The Org Optimizer tab, Errors section**, the home for working through errors (a link can
   open it directly with `c__section=errors`; see [Org Optimizer](org-optimizer.md)). The
   **Error Log** card shows the count of new
@@ -85,7 +87,7 @@ copy it yourself.
 
 ## The Error Digest Email
 
-If nobody opens the BarnCRM home page for a few days, nobody sees the tile. The error digest fixes that:
+If nobody opens the BarnCRM home page for a few days, nobody sees the Needs Attention card. The error digest fixes that:
 once a day (or once a week), BarnCRM emails a short summary of the new entries to the
 people who look after it. It is off until you switch it on.
 
@@ -180,8 +182,9 @@ an entry for longer, export the Error Log list or build a report on it before it
 
 Maria has heard from a colleague that "something did not save this morning."
 
-1. Open the **BarnCRM Console** app. On the home page, look at the **Errors to Review** tile. It
-   shows how many new errors there are, for example "3".
+1. Open the **BarnCRM Console** app. On the home page, look at the **Needs Attention** card. Its
+   errors row says how many new errors there are, for example "3 new errors are waiting in the
+   Error Log".
 2. Open the **Org Optimizer** tab and choose **Errors**. The **Error Log** card shows
    "3 new" and the five most recent entries. Each shows the message and where it came
    from, for example "Household naming".
@@ -195,12 +198,13 @@ Maria has heard from a colleague that "something did not save this morning."
 5. Do what it says on the record it names. The **Record reference** on the entry is the
    record involved, so you can open it and fix the data.
 6. Come back to the Error Log entry and set **Status** to **Resolved**, then save. It
-   drops out of the "New" count on the home page tile.
+   drops out of the "New" count on the home page.
 7. If you cannot fix an entry yourself, set **Status** to **Acknowledged** instead, so
    your colleagues know someone has seen it. To report it as a BarnCRM bug, click
    **Copy for Bug Report** on the card and paste the text into a new GitHub issue; it
    leaves out every name and value from your records.
-8. Go back to the home page. The **Errors to Review** count has gone down by one.
+8. Go back to the home page. The errors row on **Needs Attention** counts one fewer (and is
+   gone once nothing new is left).
 
 ## Common Mistakes
 
@@ -219,7 +223,7 @@ Maria has heard from a colleague that "something did not save this morning."
   entries that are still New, because those are the ones nobody has looked at.
 - **Deleting entries to clear the list.** Use the status instead. Marking something
   Resolved keeps the history, which is what you want the next time the same thing happens,
-  and it keeps the tile count accurate either way.
+  and it keeps the home page count accurate either way.
 - **Reading the technical detail first.** The message at the top is the one written for
   you. The technical detail underneath is for a bug report on GitHub (see [SUPPORT.md](../../SUPPORT.md);
   **Copy for Bug Report** copies it with names, emails and amounts already removed), and it will not tell you

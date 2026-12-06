@@ -27,7 +27,7 @@ Both editions include the full core suite of tools: people, households, relation
 | **Standard Edition** | Any organization on Salesforce, including businesses and clubs | BarnCRM Core alone. No nonprofit wording or module is shown. |
 | **Nonprofit Edition** | Nonprofits (any organization may choose it) | Core plus the nonprofit tools: Fundraising first, then the other modules as you turn them on. |
 
-Every module is in Beta: a **Beta** badge shows beside each module's name in the Module Manager, the Setup Assistant and the Home page Modules card. Core is not marked.
+Every module is in Beta: a **Beta** badge shows beside each module's name in the Module Manager and the Setup Assistant. Core is not marked.
 
 Every module app opens on its home, named for the module (Events Home, Grants Home, Programs Home and so on), with one layout: the module's quick actions, a row of figures that open their lists, the lists its daily work needs, and a setup panel before the first record.
 

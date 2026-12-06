@@ -226,10 +226,10 @@ public with sharing class ModuleManagerService {
 		/** True when the catalog marks it as in beta, so the page shows a Beta badge. */
 		@AuraEnabled
 		public Boolean beta;
-		/** The content asset that is its logo on the home page Modules card, or null. */
+		/** The content asset that is its logo in the Module Manager, or null. */
 		@AuraEnabled
 		public String logo;
-		/** The tab whose icon the Modules card shows when there is no logo, or null. */
+		/** The tab whose icon the Module Manager shows when there is no logo, or null. */
 		@AuraEnabled
 		public String iconTab;
 		/** True when it is here but its setup steps never ran, so the page offers Finish Setup (FS1). */

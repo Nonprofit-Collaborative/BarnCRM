@@ -12,6 +12,7 @@ EligibilityController.saveRules  # keep: rules validated against the program's f
 EventProposalReview.saveCriteria  # keep: criteria JSON validated on the server
 EventVolunteersController.getVolunteers  # keep: Volunteers jobs through the extension point
 FundraisingHomeController.getHome  # keep: composes the home tiles
+HubController.getErrorReportId  # keep: Report is not in the UI API
 ProjectBillingController.getInvoiceActions  # keep: billing setting, manage permission, payment availability
 ProjectBillingController.getProjectBilling  # keep: billing setting and manage permission
 ProjectRequestsController.getRequest  # keep: Change Requests setting read with the request

@@ -296,27 +296,27 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | As admin, open the **BarnCRM Console** app, **Home** tab. | **What's New in BarnCRM** at the top ("Here is what changed since you last dismissed this card.", a **Version** heading showing **0.11**, the bold headline "A simpler way to work with your data, plus faster saves" and nine lines under it covering Data Manager, Import, Org Optimizer, Duplicate Manager, Settings, Setup Checklist and Home, record panels, faster saves and polish; no 0.6 note), then **Welcome to BarnCRM**, **Setup Checklist** or **Setup Complete**, **Errors to Review**, the rollups and seasonal address tiles, **Modules** and **Quick Links**. |
+| 1 | As admin, open the **BarnCRM Console** app, **Home** tab. | **What's New in BarnCRM** at the top ("Here is what changed since you last dismissed this card.", a **Version** heading showing **0.11**, the bold headline "A simpler way to work with your data, plus faster saves" and nine lines under it covering Data Manager, Import, Org Optimizer, Duplicate Manager, Settings, Setup Checklist and Home, record panels, faster saves and polish; no 0.6 note), then **Welcome to BarnCRM**, **Setup Checklist** or **Setup Complete**, **Quick Links**, and **Needs Attention** below them only if something needs action. There is no Modules card, no errors chart and no rollups or seasonal address card. |
 | 2 | In **Quick Links**, click the **Households** tile, go back, then the **BarnCRM Settings** tile. | Three icon tiles, each with a one-line description; each opens its tab. **Organizations** is also listed. |
-| 3 | In **Modules**, click **Open the Module Manager**. | **BarnCRM Settings** opens on **Modules**. |
-| 4 | Look at the status tiles. | Each card has an icon. There is no Org Checkup card: Org Checkup is on the **Org Checkup** tab. **Errors to Review** shows **All Clear** at zero. In an org where rollups never ran, the rollups tile shows **Not Run Yet** with no warning; once they ran and are more than 36 hours old it shows an **Overdue** badge. |
+| 3 | In an org where Org Checkup has never run, look at **Needs Attention** and click **Open Org Checkup**. | One row reads "Org Checkup has not run yet. Open it to check this org." The link opens the **Org Checkup** tab. Run it there. |
+| 4 | Fix or clear what Org Checkup found until it is all clear, make sure the Error Log has no **New** entries, and reload **Home**. | **Needs Attention** is not shown at all. In an org where rollups or the seasonal swap have never run, there is still no row for them. |
 | 5 | On **Home**, click **Dismiss** on What's new. Reload. | The card is gone and stays gone. |
-| 6 | As staff, open the **Home** tab. | What's new is still shown (dismissing is per person). Staff sees **Welcome to BarnCRM**, **New Household** and **Quick Links** only: no setup checklist, Org Checkup, Errors to Review or Modules card. |
+| 6 | As staff, open the **Home** tab. | What's new is still shown (dismissing is per person). Staff sees **Welcome to BarnCRM**, **New Household** and **Quick Links** only: no setup checklist and no Needs Attention card. |
 | 7 | As staff, click **New Household**. | A household named **New Household** is created and its page opens, with no record type prompt. As admin, delete it. |
 
 **Cleanup:** None.
 
-## T-SET-12: Error Log Tile and Errors to Review
+## T-SET-12: Error Log Tile and Errors on Home
 
 **Purpose:** confirm a new error is counted on Home and can be acknowledged from the tile, and staff cannot change its status.
 **Prerequisites:** admin and staff users. Create one entry from the CLI: `sf apex run --target-org <alias>` with `insert new Error_Log__c(Message__c='Testing guide entry', Context__c='Testing guide', Severity__c='Error', Status__c='New', Timestamp__c=System.now());`.
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | As admin, open **Home**. | **Errors to Review** shows a count of at least 1, with **Open the Error Log**. |
+| 1 | As admin, open **Home**. Click **Open the Errors Logged by Day Report**, then go back. | **Needs Attention** has an errors row ("{n} new errors are waiting in the Error Log", or "1 new error ..."), with **Open the Error Log** and **Open the Errors Logged by Day Report**. The report opens and shows today's entry. |
 | 2 | Open the **Org Optimizer** tab and its **Errors** tab. | An **Error Log** card with a badge "{n} new" lists **Testing guide entry** with **Testing guide** and the time, **Open This Entry** and **Mark Acknowledged**. |
 | 3 | Click **Open This Entry**. | The Error Log record opens (as a subtab in the console). **Status** is **New**. |
-| 4 | Back on the tile, click **Mark Acknowledged**. | The badge count drops by one (the entry stays in the recent list). The record's **Status** reads **Acknowledged**. On **Home**, **Errors to Review** drops by one after a reload. |
+| 4 | Back on the tile, click **Mark Acknowledged**. | The badge count drops by one (the entry stays in the recent list). The record's **Status** reads **Acknowledged**. On **Home**, the errors row counts one fewer after a reload, and is gone when no **New** entry is left. |
 | 5 | As staff, open the **Error Log** tab and the entry. | The entry is readable. **Status** cannot be edited and **Technical Detail** is not shown. |
 | 6 | As admin, on the **Error Log** card click **Copy for Bug Report** on **Testing guide entry**, then paste into a text editor. | A toast says it was copied. The text starts "BarnCRM bug report." and names **Testing guide**, **Error** and the time in UTC; it does not contain "Testing guide entry" (the message). If the browser blocks copying, a box on the card shows the same text. |
 

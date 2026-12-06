@@ -49,7 +49,7 @@ takes the apps in a queued job: wait a minute and reload before checking the App
 | 4 | Open **BarnCRM Console**, **Contacts**, a contact with gifts, then a gift from its related list. | The gift opens on the same record page as in **BarnCRM Fundraising**. |
 | 5 | From the App Launcher, search for "BarnCRM Rollup Builder". | No such app is listed; the **Rollup Builder** tab is. |
 | 6 | Open **BarnCRM Console**, **Home**, **Setup Checklist**, **Modules**. | Under **BarnCRM Memberships**: "Add to the module's app if they are not there, or to BarnCRM Console for a module with no app: Memberships Home, Memberships" and "Add to BarnCRM Admin Console: Membership Levels", then the App Manager steps. A module not installed lists no pages. |
-| 7 | On the **BarnCRM Console** home page, look at **Modules**. | **BarnCRM Fundraising** has an **Open the App** link that opens **BarnCRM Fundraising**; Memberships opens **BarnCRM Members and Partners**; Grantmaking (Scholarships and Awards) opens **BarnCRM Grants**; Form Builder, Portal Builder and **BarnCRM Rollup Builder** have none. |
+| 7 | Open **BarnCRM Settings**, **Modules** (the Module Manager). | Each installed module shows its logo beside its name. **BarnCRM Fundraising** has an **Open the App** link that opens **BarnCRM Fundraising**; Memberships opens **BarnCRM Members and Partners**; Grantmaking (Scholarships and Awards) opens **BarnCRM Grants**; Form Builder, Portal Builder and **BarnCRM Rollup Builder** have none. |
 | 8 | As staff, open **BarnCRM Console**. | A module page shows only if the staff user's access allows it; no admin page is listed. |
 
 **Cleanup:** none.
