@@ -65,6 +65,27 @@ open **Contact recent gift count** (and the Account and Household versions of it
 three **recent giving** definitions), and change the 730 in the filter that reads **Gift Date
 in the last 730 days**. A total that depends on today's date is refreshed every night.
 
+## A Five-Minute Walkthrough
+
+Do this as David, with the sample data loaded.
+
+1. Open the **Contacts** tab and open a person from the sample data who has several gifts.
+2. On the **Details** tab, read the **Giving Pattern** in the **Giving** section, then the
+   **Donor Score**, **Recency Score**, **Frequency Score**, **Amount Score**, **Days Since Last
+   Gift**, **Recent Gift Count** and **Recent Giving** in **Giving Details**.
+3. Check the scores against the cutoff tables above: find **Days Since Last Gift** in the
+   recency row, **Recent Gift Count** in the frequency row and **Recent Giving** in the amount
+   row. Each score matches its column, and the **Donor Score** is the three added together.
+4. Check the **Giving Pattern** against the segment table: it is the first line that fits.
+5. Open Record Finder, choose **Giving Pattern** as a column and a condition, and filter for
+   **Champion**. Add **Donor Score** as a column. Every person listed scores high on all
+   three.
+6. Open **BarnCRM Settings**, then **Fundraising**, then **Open Fundraising Settings**, and
+   the **Donor Levels and Scores** tab. The three cutoff settings show the defaults
+   `90,180,365,730`, `6,4,2,1` and `5000,1000,250,50`.
+7. Open the **Donor Levels and Scores** page and select **Recalculate Now**. The scores on the
+   person you opened are unchanged, because nothing about their giving changed.
+
 ## When Scores Update
 
 A donor is scored in the same save that changes their totals, so a new gift moves the score
@@ -81,6 +102,25 @@ accounts or both; scores already on records stay as they are.
 - **In Record Finder:** choose **Giving Pattern**, **Donor Score** or any score as a column or a condition.
 - **In donor segments:** [Donor segments](donor-segments.md) has two starter templates,
   **Champions** and **Slipping Donors**.
+
+## Common Mistakes
+
+**A changed cutoff has no effect.** A value that is not four numbers separated by commas, or
+whose numbers run the wrong way, is ignored and the default is used, so scoring never stops. The
+recency days must rise (`90,180,365,730`); the frequency and amount cutoffs must fall
+(`6,4,2,1` and `5000,1000,250,50`). Retype the value in the right order and save.
+
+**The new cutoffs did not move anyone.** Scores update as each donor next changes, and every
+night. To see the change now, select **Recalculate Now** on **Donor Levels and Scores**.
+
+**The recent window was changed in one place only.** Frequency and amount use the same 730
+day window on three kinds of record. Change the **Gift Date in the last 730 days** filter in
+every recent gift count and recent giving definition in **Rollup Builder** (person, household
+and organization), or one kind of donor is scored on a different window from the rest.
+
+**Scores stopped changing.** **Donor score assignment** was turned off on the **Automation**
+page for contacts, accounts or both. Scores already on records stay as they were until it is
+turned back on.
 
 ## Common Problems
 

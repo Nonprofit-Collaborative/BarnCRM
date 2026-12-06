@@ -60,6 +60,25 @@ changes the amount. Send `externalId` as `tool:id`, `amount`, `paymentMethod` `C
 `giftDate`, `donorEmail` and, if you use one, `fundCode`. The contract and sign-in are in the
 [Inbound Gift API reference](../api/inbound-gift-api.md).
 
+## A Five-Minute Walkthrough
+
+Do this as Maria, with Recipe A built and its Zap turned on. The sample data is not the starting
+point here, because the gift comes from your giving tool: use a test donation made with an email
+address that is not in BarnCRM.
+
+1. In your giving tool, make a small test donation, or use the tool's own test mode.
+2. In Zapier, open the Zap's history and check that the run finished with no error on any step.
+3. In BarnCRM, open the **Contacts** tab and search for the donor's email. The person is there,
+   with a household, added by the **Find Record** step.
+4. Open the **Gifts** tab and open the new gift. **Amount** is the donation amount, **Gift
+   Date** is its date, **Status** is **Received**, **Payment Method** is **Card** (or **ACH**),
+   and **Payment Reference** and **External Id** hold the tool's ids, with the tool's name in
+   front of the **External Id**.
+5. In Zapier, replay the same run. Open the **Gifts** tab again: there is still one gift, not
+   two.
+6. Make a second test donation with the same email. No second person is added, and the new gift
+   is on the same person.
+
 ## Refunds
 
 Recipes only add gifts. When a tool refunds a donation, record the refund in BarnCRM as for any

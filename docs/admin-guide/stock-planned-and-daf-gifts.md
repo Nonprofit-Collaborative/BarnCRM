@@ -25,6 +25,25 @@ Only sees them.
 
 Nothing to turn on: the fields and the report come with the Fundraising module.
 
+## A Five-Minute Walkthrough
+
+Do this as David, with the sample data loaded.
+
+1. Open the **Gifts** tab and find a gift whose **Payment Method** is **Stock**. The sample
+   data has many, with the symbols `EXMP`, `SMPL` and `DEMO`.
+2. Open it and look at the **Gift** section of the **Details** tab. **Stock Symbol** and
+   **Shares** are filled in, and **Amount** holds the value that was recorded.
+3. Go back to the **Gifts** tab and find a gift whose **Gift Source** is **Donor-Advised
+   Fund**. One of the sample gifts has the **Gift Source Name** `Example Charitable Giving
+   Account`.
+4. Open it. **Gift Source** and **Gift Source Name** are shown, and **Stock Symbol** and
+   **Shares** are not, because the payment method is not Stock.
+5. Open the **BarnCRM Fundraising** report folder and run **DAF and Stock Gifts This Year**. It
+   lists this year's gifts that came through a donor-advised fund or were gifts of stock, with
+   the sponsor, the symbol and shares, and the total.
+6. On the donor of either gift, check that the gift is in their giving total: the donor is
+   credited as for any other gift.
+
 ## The DAF and Stock Gifts Report
 
 **DAF and Stock Gifts This Year**, in the **BarnCRM Fundraising** report folder, lists this year's
@@ -42,3 +61,24 @@ filter or add **Planned Gift Type** to make your own planned giving report.
   template of your own, as your accountant advises.
 - **A planned gift is a gift received.** Record a bequest or an annuity payment when the money
   arrives. An intention that has not paid yet is not a gift; keep it as a note or an ask.
+
+## Common Mistakes
+
+**Stock Symbol and Shares are not on the form.** They show only when **Payment Method** is
+**Stock**. Choose **Stock** first, and the two fields appear.
+
+**The gift is not on the DAF and Stock Gifts This Year report.** The report lists only gifts
+dated this year, with a status of Received, Refunded or Written off, that have **Gift Source**
+set to **Donor-Advised Fund** or **Payment Method** set to **Stock**. A Pending or Cancelled
+gift, a gift from an earlier year, or a donor-advised fund gift left with an empty **Gift
+Source** will not appear. Fix the field on the gift, or change the date filter on your own copy
+of the report.
+
+**`A gift amount cannot be zero.`** BarnCRM does not price stock, so a gift of shares still
+needs the value you record in **Amount**. Enter it, usually the average of the day's high and
+low price. For goods or services, set **Payment Method** to **In-kind** and put their worth in
+**Fair Market Value** instead.
+
+**A pledged bequest recorded as a gift.** An intention that has not paid is not a gift. Record
+the bequest or annuity payment when the money arrives, with **Planned Gift Type** filled in,
+and keep the intention as a note or an ask.
