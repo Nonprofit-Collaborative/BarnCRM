@@ -66,7 +66,7 @@ Everything is in the app, with one exception noted at step 3.
    your org has already verified as an organization wide address.
 6. If you want emailed thank yous to go out overnight without anybody pressing anything,
    turn on **Send Emails Nightly** on the same page. That switches on the thank-yous step
-   of [BarnCRM Nightly Jobs](nightly-jobs.md), the one nightly run, at 2:45 in the morning. Leave
+   of [BarnCRM Nightly Jobs](nightly-jobs.md). Leave
    it off if you would rather look at the queue first, which is what most organizations do
    for the first month.
 

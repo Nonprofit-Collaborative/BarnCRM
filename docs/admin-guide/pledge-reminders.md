@@ -28,10 +28,9 @@ run does anything.
 3. Back in **BarnCRM Settings**, under **Commitments and Installments**, turn on **Send pledge
    reminders**. Until you do, the Pledge Reminders section says reminders are off.
 4. Press **Send Reminders Now** to run once, or turn on **Run every night** in the Pledge
-   Reminders section to switch on the Pledge Reminders step of [BarnCRM Nightly Jobs](nightly-jobs.md), the one
-   nightly run, so it happens at 3:15 each morning. Its row on the **Nightly Jobs** panel of
-   BarnCRM Settings is the same switch, with **Run Now**, its last run and what it sent.
-   The step only does
+   Reminders section to switch on the Pledge Reminders step of
+   [BarnCRM Nightly Jobs](nightly-jobs.md); its row on the **Nightly Jobs** panel is the same
+   switch. The step only does
    anything while **Send pledge reminders** is on, so you can stop reminders at any time by
    clearing that setting.
 
