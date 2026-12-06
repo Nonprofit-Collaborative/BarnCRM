@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Data protection (GDPR)</label>
+    <protected>true</protected>
+    <values><field>Setting_Key__c</field><value xsi:type="xsd:string">Data_Protection_Enabled__c</value></values>
+    <values><field>Settings_Object__c</field><value xsi:type="xsd:string">Corporate_Hub_Settings__c</value></values>
+    <values><field>Section__c</field><value xsi:type="xsd:string">Governance Hub</value></values>
+    <values><field>Module__c</field><value xsi:type="xsd:string">CorporateHub</value></values>
+    <values><field>Data_Type__c</field><value xsi:type="xsd:string">Checkbox</value></values>
+    <values><field>Sort_Order__c</field><value xsi:type="xsd:double">40</value></values>
+    <values><field>Description__c</field><value
+      xsi:type="xsd:string"
+    >Whether Governance Hub Home shows the data protection lists (processing activities, data subject requests and data breaches) and its Data Protection section, and whether the morning run reminds owners of data subject request due dates, impact assessment reviews and breach deadlines. Turn it on when your organization must keep GDPR or similar records. Default: off.</value></values>
+    <values><field>Help_Path__c</field><value xsi:type="xsd:string">governance-hub.md</value></values>
+    <values><field>Default_Value__c</field><value xsi:type="xsd:string">false</value></values>
+</CustomMetadata>

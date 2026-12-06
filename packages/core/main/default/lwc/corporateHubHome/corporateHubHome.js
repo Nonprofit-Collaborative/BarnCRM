@@ -1,11 +1,16 @@
-import { LightningElement } from 'lwc';
+import { LightningElement, wire } from 'lwc';
 import { NavigationMixin } from 'lightning/navigation';
 import { ShowToastEvent } from 'lightning/platformShowToastEvent';
+import { getObjectInfos } from 'lightning/uiObjectInfoApi';
 import getHome from '@salesforce/apex/CorporateHubController.getHome';
 import BOARD from '@salesforce/schema/Board__c';
 import ACKNOWLEDGMENT from '@salesforce/schema/Policy_Acknowledgment__c';
 import OBLIGATION from '@salesforce/schema/Compliance_Obligation__c';
 import AGREEMENT from '@salesforce/schema/Agreement__c';
+import DOCUMENT from '@salesforce/schema/Hub_Document__c';
+import PROCESSING from '@salesforce/schema/Processing_Activity__c';
+import SUBJECT_REQUEST from '@salesforce/schema/Data_Subject_Request__c';
+import BREACH from '@salesforce/schema/Data_Breach__c';
 import acknowledge from '@salesforce/apex/CorporateHubController.acknowledge';
 import addMissingTemplates from '@salesforce/apex/CorporateHubController.addMissingTemplates';
 import { messageFrom } from 'c/findCsv';
@@ -15,6 +20,48 @@ import { helpText, isHelpLoaded, loadHelp } from 'c/barnHelpText';
 import { DUE_NONE, DUE_OVERDUE, DUE_TODAY, dueState, todayIso } from 'c/corporateHubModel';
 
 const HELP_PACKAGES = ['CorporateHub'];
+
+/**
+ * The lists the page opens: the records every Governance Hub user keeps, then the data
+ * protection lists, shown only with the Data protection (GDPR) setting on. A tile's name is the
+ * object as written (its icon key), its label the object's plural, so a list the person cannot
+ * read is left out.
+ */
+const RECORD_LISTS = [
+  {
+    name: 'Hub_Document__c',
+    object: DOCUMENT,
+    help: () => helpText('CorporateHub', 'CorporateHub_Home_DocumentsTile')
+  },
+  {
+    name: 'Compliance_Obligation__c',
+    object: OBLIGATION,
+    help: () => helpText('CorporateHub', 'CorporateHub_Home_ObligationsTile')
+  },
+  {
+    name: 'Agreement__c',
+    object: AGREEMENT,
+    help: () => helpText('CorporateHub', 'CorporateHub_Home_AgreementsTile')
+  }
+];
+const PRIVACY_LISTS = [
+  {
+    name: 'Processing_Activity__c',
+    object: PROCESSING,
+    help: () => helpText('CorporateHub', 'CorporateHub_Home_ProcessingTile')
+  },
+  {
+    name: 'Data_Subject_Request__c',
+    object: SUBJECT_REQUEST,
+    help: () => helpText('CorporateHub', 'CorporateHub_Home_RequestsTile')
+  },
+  {
+    name: 'Data_Breach__c',
+    object: BREACH,
+    help: () => helpText('CorporateHub', 'CorporateHub_Home_BreachesTile')
+  }
+];
+const LIST_OBJECTS = [...RECORD_LISTS, ...PRIVACY_LISTS].map((list) => list.object.objectApiName);
 
 /** When a line is due, in words. */
 function dueText(dateIso, today) {
@@ -36,7 +83,9 @@ function dueText(dateIso, today) {
  * I Have Read This; the compliance obligations due in the next 60 days; the agreements whose
  * notice or end date is in the next 90; and, for a holder of Manage Governance Hub, Add Missing
  * Templates. The lists come from `CorporateHubController.getHome`. Before the first board or
- * committee, a first-run panel offers New Board or Committee.
+ * committee, a first-run panel offers New Board or Committee. Tiles open the library documents,
+ * compliance obligations and agreements, and, with Data protection (GDPR) on, the data
+ * protection lists.
  */
 export default class CorporateHubHome extends NavigationMixin(LightningElement) {
   helpReady = isHelpLoaded(HELP_PACKAGES);
@@ -45,6 +94,50 @@ export default class CorporateHubHome extends NavigationMixin(LightningElement) 
   isLoading = true;
   isWorking = false;
   errorMessage;
+  objectInfos = {};
+
+  /** The plural names of the lists the person can read, for the tiles. */
+  @wire(getObjectInfos, { objectApiNames: LIST_OBJECTS })
+  wiredInfos({ data }) {
+    const infos = {};
+    ((data && data.results) || []).forEach((entry) => {
+      if (entry && entry.statusCode === 200 && entry.result) {
+        infos[entry.result.apiName] = entry.result;
+      }
+    });
+    this.objectInfos = infos;
+  }
+
+  /** The list tiles: records always, data protection only with its setting on. */
+  get listGroups() {
+    const groups = [
+      {
+        name: 'records',
+        label: helpText('CorporateHub', 'CorporateHub_Home_RecordsGroup'),
+        tiles: this.listTiles(RECORD_LISTS)
+      }
+    ];
+    if (this.home && this.home.dataProtection === true) {
+      groups.push({
+        name: 'data-protection',
+        label: helpText('CorporateHub', 'CorporateHub_Home_Privacy'),
+        tiles: this.listTiles(PRIVACY_LISTS)
+      });
+    }
+    return groups;
+  }
+
+  listTiles(lists) {
+    return lists
+      .filter((list) => this.objectInfos[list.object.objectApiName])
+      .map((list) => ({
+        name: list.name,
+        label: this.objectInfos[list.object.objectApiName].labelPlural,
+        description: list.help(),
+        iconName: iconFor(list.name),
+        href: listHref(list.object)
+      }));
+  }
 
   connectedCallback() {
     if (!this.helpReady) {

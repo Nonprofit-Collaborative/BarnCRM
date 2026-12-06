@@ -15,6 +15,11 @@ public with sharing class CorporateHubSettings {
 		return ModuleSettings.integerValue('CorporateHub_Reminder_Days');
 	}
 
+	/** Whether the data protection (GDPR) lists, section and reminders show. Ships off. */
+	public static Boolean dataProtectionEnabled() {
+		return ModuleSettings.flag('CorporateHub_Data_Protection_Enabled');
+	}
+
 	/** Days a person has to acknowledge a policy. */
 	public static Integer acknowledgmentDays() {
 		return ModuleSettings.integerValue('CorporateHub_Acknowledgment_Days');

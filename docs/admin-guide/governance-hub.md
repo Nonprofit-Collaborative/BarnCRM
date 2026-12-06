@@ -49,17 +49,18 @@ Turning it on does three things:
 While it is off, its tabs, settings, reminders and automations stay hidden and do nothing.
 
 Governance Hub's pages are in **BarnCRM Members and Partners**, a Core app shown to everyone
-with a Governance Hub permission set: **Governance Hub Home**, **Library Documents**,
-**Compliance Obligations**, **Agreements**, **Boards and Committees**, **Board Meetings**,
-**Processing Activities**, **Data Subject Requests** and **Data Breaches**, then **Reports**
-and **Dashboards** (Error Log is in BarnCRM Admin Console only). The app opens on Governance
-Hub Home; with Memberships installed, its pages follow (see
+with a Governance Hub permission set: **Governance Hub Home**, **Boards and Committees** and
+**Board Meetings**, then **Reports** and **Dashboards** (Error Log is in BarnCRM Admin Console
+only). The app opens on Governance Hub Home; with Memberships installed, its pages follow (see
 [The Module Apps](barncrm-app.md#the-module-apps)).
 
 Governance Hub Home starts with four figures, each opening its list: **Policies to Read** (the
 person's own), **Overdue Obligations** (active, past their due date), **Active Agreements** and
-**Active Boards and Committees**. Before the first board or committee, the page opens on its
-first-run panel instead.
+**Active Boards and Committees**. Under them, **Records** tiles open **Library Documents**,
+**Compliance Obligations** and **Agreements**. With the **Data protection (GDPR)** setting on, a
+**Data Protection** group adds tiles for **Processing Activities**, **Data Subject Requests**
+and **Data Breaches**. A tile shows only to someone who can read its records. Before the first
+board or committee, the page opens on its first-run panel instead.
 
 ## Access
 
@@ -89,6 +90,7 @@ BarnCRM Settings, **Governance Hub**. Every setting is org-wide; a save shows **
 | Send Governance Hub reminders | On | Whether the nightly run sends the bell reminders. |
 | Days before a deadline to remind | 30 | How many days ahead an owner is reminded, for any record that has no Reminder Days of its own (1 to 365). |
 | Days to acknowledge | 30 | The due date a new acknowledgment request gets (1 to 365). |
+| Data protection (GDPR) | Off | Shows the data protection tiles and the Data Protection section on Governance Hub Home, and has the nightly run remind owners of data subject request due dates, impact assessment reviews and breach deadlines. Turn it on when your organization keeps GDPR or similar records. |
 
 The reminder step is **Governance Hub reminders** on the Nightly Jobs page, at 6:45 AM, with its
 own switch. It runs once a night, but a breach is different: its bell goes the moment the breach
@@ -188,7 +190,9 @@ then 31 March), and any other Active agreement past its end date becomes Expired
 
 The data protection set is for organizations under the GDPR or a similar law (UK GDPR,
 for example). It records what you do; it decides nothing for you and sends nothing outside
-Salesforce.
+Salesforce. Turn on the **Data protection (GDPR)** setting (Settings above) to show its lists on
+Governance Hub Home and its reminders; it ships off. A logged breach still rings its owner's bell
+at once while the setting is off, and an erasure is still linked to its request.
 
 ### Processing Activities
 
@@ -235,8 +239,9 @@ closed while its risk is Not Yet Assessed.
 
 ### On the Governance Hub Page
 
-A **Data Protection** section lists open data subject requests by due date and breaches not
-yet reported, for the people who can see them. It does not show when there are none.
+With the setting on, a **Data Protection** section lists open data subject requests by due date
+and breaches not yet reported, for the people who can see them. It does not show when there are
+none.
 
 Until the org has a board or committee, the page opens with **Set Up Your Board** for anyone who
 may create one. Its **New Board or Committee** button opens the new record form (see
