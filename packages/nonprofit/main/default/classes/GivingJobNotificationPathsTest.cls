@@ -79,7 +79,7 @@ private class GivingJobNotificationPathsTest {
 
 			JobNotifier.Notice notice = onlyNotice(title(System.Label.Giving_JobNotice_DonorLevels));
 			Assert.isNull(notice.targetId, 'No record');
-			Assert.areEqual(SettingSections.GIVING, notice.section, 'Opening the Fundraising section');
+			Assert.areEqual('Fundraising', notice.section, 'Opening the Fundraising section');
 		}
 	}
 

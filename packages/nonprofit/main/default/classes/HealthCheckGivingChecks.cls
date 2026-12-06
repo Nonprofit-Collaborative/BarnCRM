@@ -397,7 +397,7 @@ public with sharing class HealthCheckGivingChecks {
 				HealthCheckService.SEVERITY_WARNING,
 				HealthCheckService.CATEGORY_SETTINGS
 			)
-			.withFix(Label.Giving_HealthCheck_UnpostedClosedPeriodFix, SettingSections.GIVING)
+			.withFix(Label.Giving_HealthCheck_UnpostedClosedPeriodFix, 'Fundraising')
 			.withLinks(links);
 	}
 }

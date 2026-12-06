@@ -28,7 +28,15 @@
   </values>
   <values>
     <field>Section__c</field>
-    <value xsi:type="xsd:string">Field History</value>
+    <value xsi:type="xsd:string">General</value>
+  </values>
+  <values>
+    <field>Group__c</field>
+    <value xsi:type="xsd:string">Organization</value>
+  </values>
+  <values>
+    <field>Box__c</field>
+    <value xsi:type="xsd:string">Limits and Retention</value>
   </values>
   <values>
     <field>Setting_Key__c</field>
@@ -40,7 +48,7 @@
   </values>
   <values>
     <field>Sort_Order__c</field>
-    <value xsi:type="xsd:double">20</value>
+    <value xsi:type="xsd:double">180</value>
   </values>
   <values>
     <field>Default_Value__c</field>

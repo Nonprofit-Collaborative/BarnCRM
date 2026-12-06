@@ -7,8 +7,8 @@
  * no row is remembered as such: only the keys a transaction uses are read, never every row with
  * its long value (P-06). A key that has no row reads as null.
  *
- * A module's keys are `Prefix.Name` (`moduleKey`), the prefix from its `Setting_Module__mdt`
- * record. `lockOrCreate` gives a module a run lock on one row.
+ * A module's keys are `Prefix.Name` (`moduleKey`), the prefix being its
+ * catalog name (`BarnCRM_Module__mdt`). `lockOrCreate` gives a module a run lock on one row.
  */
 @NamespaceAccessible
 public without sharing class SettingsState {
@@ -53,7 +53,7 @@ public without sharing class SettingsState {
 	private static Set<String> looked = new Set<String>();
 
 	/**
-	 * A module's state key: its registry record's `Key_Prefix__c`, a dot, and the name (such as
+	 * A module's state key: its catalog name, a dot, and the name (such as
 	 * `Rollups.Last_Run_Started__c`), so no two modules share a row.
 	 */
 	@NamespaceAccessible

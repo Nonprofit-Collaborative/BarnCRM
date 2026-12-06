@@ -46,7 +46,7 @@ run log starting "Edited in Record Finder", with the same undo.
    Extra Permissions). Neither grants access to any record or field.
    A person without both sees no Bulk Editor runs under **Data Jobs** on the **Data Manager** tab,
    and no error.
-2. Optional: open **BarnCRM Settings**, choose **Import**, and set **Bulk Editor run limit**
+2. Optional: open **BarnCRM Settings**, choose **General**, open **Limits and Retention**, and set **Bulk Editor run limit**
    (default 48,000). A Bulk Editor run that matches more records than this is refused before it
    starts. It cannot be set higher than 48,000, because one Salesforce request can count just
    under 50,000 records, and the count before you confirm has to be exact.
@@ -200,5 +200,5 @@ Deleting the records a query returns is a separate tool with its own permission:
 | Data Job | Rows Updated | How many records the Bulk Editor run saved. |
 | Data Job | Rows Matched | How many records already held the new values and were not saved. |
 | Data Job | Rows Rejected | How many records the platform refused, each with its reason in the journal. |
-| BarnCRM Settings, Import | Bulk Editor run limit | The most records one Bulk Editor run may change. Default 48,000, at most 48,000. |
-| BarnCRM Settings, Import | Records per batch in background jobs | Records each chunk of a Bulk Editor run or bulk delete handles. Default and highest 200, lowest 10; a job keeps the size it started with. |
+| BarnCRM Settings, General, Limits and Retention | Bulk Editor run limit | The most records one Bulk Editor run may change. Default 48,000, at most 48,000. |
+| BarnCRM Settings, General, Limits and Retention | Records per batch in background jobs | Records each chunk of a Bulk Editor run or bulk delete handles. Default and highest 200, lowest 10; a job keeps the size it started with. |

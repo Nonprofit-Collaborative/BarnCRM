@@ -29,6 +29,22 @@
     <value xsi:type="xsd:string">Addresses</value>
   </values>
   <values>
+    <field>Group__c</field>
+    <value xsi:type="xsd:string">People</value>
+  </values>
+  <values>
+    <field>Box__c</field>
+    <value xsi:type="xsd:string">Address Updates</value>
+  </values>
+  <values>
+    <field>Section_Icon__c</field>
+    <value xsi:type="xsd:string">utility:location</value>
+  </values>
+  <values>
+    <field>Section_Order__c</field>
+    <value xsi:type="xsd:double">20</value>
+  </values>
+  <values>
     <field>Setting_Key__c</field>
     <value xsi:type="xsd:string">Contact_Address_Change_Behavior__c</value>
   </values>

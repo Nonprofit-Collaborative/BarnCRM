@@ -57,7 +57,8 @@ and undo deadline. In reports and list views look for **Data Jobs**; the object'
 
 A few things are worth knowing before your first large file:
 
-1. Open **BarnCRM Settings** and choose **Import**.
+1. Open **BarnCRM Settings**, choose **General**, and open the **Limits and Retention** box at
+   the bottom of the page.
 2. **Records per batch in imports** controls how many rows are processed at a time. Leave it at 200.
    A row that BarnCRM's own automation cannot handle is rejected on its own; the other rows of its
    batch still load ([When Automation Fails on One Record](automation-control.md#when-automation-fails-on-one-record)).
@@ -71,7 +72,7 @@ A few things are worth knowing before your first large file:
    2,000, and the wizard lets you change it for one file.
 4. **Delete import rows** is **After 30 Days** unless you change it to **Once Complete**,
    **After 90 Days** or **Never**. See [How long the rows are kept](#how-long-the-rows-are-kept).
-5. **Import** on the same page has an **Open Super Importer** button, which is the same
+5. The **Import** section has an **Open Super Importer** button, which is the same
    place the **Super Importer** tab takes you.
 6. With the Fundraising module installed, the same page has the two payment matching settings
    ([Importing gifts](gift-import.md), section 2).
@@ -193,7 +194,7 @@ pipes) or an Excel workbook (.xlsx). A small one is best for the first run: five
    For a large file, try the first rows for real first. The preview writes nothing, so a
    validation rule, a required field or one of your org's own flows is first met when rows are
    saved. Above the footer, the box **Not sure? Try a few rows first.** holds the number (25
-   unless your org changed it in BarnCRM Settings, Import section, **Rows in a trial import**;
+   unless your org changed it in BarnCRM Settings, General, Limits and Retention, **Rows in a trial import**;
    you can change it for this file) and a button that names it, **Import the First 25 Rows**. Only those rows are saved; the results screen
    shows what became of them. If they are right, select **Import the Remaining Rows**: the rest
    of the file goes into the same import, under the same columns and matching choices, and one
@@ -348,7 +349,7 @@ both parts.
 An undo that stops part way, for example because of a limit error, shows **Undo failed**.
 Select **Undo** again: it finishes the job without repeating what it already did.
 
-**Days an import can be undone** in **BarnCRM Settings**, **Import**, sets the window, from
+**Days an import can be undone** in **BarnCRM Settings**, **General**, **Limits and Retention**, sets the window, from
 1 to 365 days. The window is fixed when an import runs, so changing the setting only
 affects imports you run afterwards.
 
@@ -358,7 +359,7 @@ Every row of every file is kept as an Import Row so you can see what happened to
 and retry a rejected row ([Super Importer rows](import-rows.md)), download the rejected rows
 and check what a re-import changed. Rows take storage, so a nightly job deletes the rows of a
 complete import (Complete, Failed or undone) by **Delete import rows** in **BarnCRM
-Settings**, **Import**:
+Settings**, **General**, **Limits and Retention**:
 
 | Choice | The rows of a complete import are deleted |
 |---|---|

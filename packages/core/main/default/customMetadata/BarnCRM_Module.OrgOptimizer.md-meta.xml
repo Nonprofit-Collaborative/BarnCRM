@@ -50,4 +50,8 @@
     <field>Beta__c</field>
     <value xsi:type="xsd:boolean">false</value>
   </values>
+  <values>
+    <field>Access_Add_Ons__c</field>
+    <value xsi:type="xsd:string">Archive_Admin=OrgOptimizer_Access_AddOnArchiveAdmin</value>
+  </values>
 </CustomMetadata>

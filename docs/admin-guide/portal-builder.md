@@ -300,7 +300,8 @@ edited in a portal").
 
 BarnCRM Settings, Portals (every change saves for the whole org, showing **Saving...** for a
 few seconds, then **Your settings are saved.**; see
-[Saving Your Changes](barncrm-settings.md#saving-your-changes)):
+[Saving Your Changes](barncrm-settings.md#saving-your-changes)). Every setting but Portal
+sign-in is in the section's **Limits and Retention** box:
 
 | Setting | Default | What it does |
 |---|---|---|

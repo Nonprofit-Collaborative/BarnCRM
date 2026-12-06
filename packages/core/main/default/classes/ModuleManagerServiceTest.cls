@@ -306,7 +306,9 @@ private class ModuleManagerServiceTest {
 		// BarnCRM Access Manager for Assign Permission Sets.
 		System.runAs(TestUsers.withPermissionSets(new List<String>{ TestUsers.CORE_ADMIN, 'BarnCRM_Access_Manager' })) {
 			volunteersInstalled();
-			ModuleManagerService.adminPermissionSets = new Map<String, String>{ MODULE => 'BarnCRM_Read_Only' };
+			ModuleManagerService.adminSetsOverride = new Map<String, List<String>>{
+				MODULE => new List<String>{ 'BarnCRM_Read_Only' }
+			};
 
 			Test.startTest();
 			Boolean first = ModuleManagerService.grantAdminAccess(MODULE);
@@ -329,10 +331,9 @@ private class ModuleManagerServiceTest {
 	@IsTest
 	static void namesTheShippedAdminSetOfEachModuleThatHasOne() {
 		System.runAs(TestUsers.admin()) {
-			Assert.areEqual(
-				'Volunteers_Admin',
-				ModuleManagerService.adminPermissionSets.get('Volunteers'),
-				'Turning Volunteers on gives its admin set'
+			Assert.isTrue(
+				ModuleAccessSyncs.adminSets('Volunteers').contains('Volunteers_Admin'),
+				'Turning Volunteers on gives the admin set its catalog row names'
 			);
 		}
 	}
@@ -341,7 +342,7 @@ private class ModuleManagerServiceTest {
 	static void givesNothingForAModuleWithNoAdminSet() {
 		System.runAs(TestUsers.admin()) {
 			volunteersInstalled();
-			ModuleManagerService.adminPermissionSets = new Map<String, String>();
+			ModuleManagerService.adminSetsOverride = new Map<String, List<String>>();
 
 			Test.startTest();
 			Boolean given = ModuleManagerService.grantAdminAccess(MODULE);

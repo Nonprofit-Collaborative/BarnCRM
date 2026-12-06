@@ -17,7 +17,7 @@ Fundraising depends on this module. Offered in both editions.
 
 - **Objects:** `Rollup_Definition__c`, `Rollup_Queue__c`, the `Rollup_Queue_Ready__e` platform
   event and the `Rollup_Definition_Default__mdt` shipped defaults type.
-- **Settings:** `Setting_Module.Rollups` and the module's Setting Definition rows, shown in the
+- **Settings:** the module's Setting Definition rows (group `Rollup_Settings__c`), shown in the
   Rollups section of BarnCRM Settings and read with `ModuleSettings`; run state (the large
   parent run lock, the nightly watermark, the processor stamp) is `SettingsState` rows
   `Rollups.<Name>`.

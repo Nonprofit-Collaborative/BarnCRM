@@ -25,6 +25,14 @@
     <value xsi:type="xsd:string">General</value>
   </values>
   <values>
+    <field>Group__c</field>
+    <value xsi:type="xsd:string">Organization</value>
+  </values>
+  <values>
+    <field>Box__c</field>
+    <value xsi:type="xsd:string">Preferences</value>
+  </values>
+  <values>
     <field>Setting_Key__c</field>
     <value xsi:type="xsd:string">Job_Notifications__c</value>
   </values>

@@ -139,7 +139,7 @@ private class HealthCheckGivingChecksTest {
 					'All three unposted gifts are linked, well under the cap.'
 				);
 				System.assertEquals(
-					SettingSections.GIVING,
+					'Fundraising',
 					finding.get('fixTarget'),
 					'The fix opens the Accounting Periods page, in the Giving settings section.'
 				);

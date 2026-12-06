@@ -32,8 +32,9 @@ public with sharing class AccessService {
 	 * includes). Each is resolved by API name in the package's own namespace at runtime,
 	 * never by Id.
 	 *
-	 * A module adds its own sets after these by shipping Access Add-On rows (modules list their permission sets on the Access page), so Core names no module set.
-	 * These and the registered rows are the whole allowlist: the page never assigns an
+	 * A module adds its own sets after these through its catalog row's Access Add-Ons
+	 * (`BarnCRM_Module__mdt.Access_Add_Ons__c`), so Core names no module set in code.
+	 * These and the catalog's entries are the whole allowlist: the page never assigns an
 	 * arbitrary permission set.
 	 */
 	@NamespaceAccessible
@@ -43,7 +44,8 @@ public with sharing class AccessService {
 		'BarnCRM_Bulk_Delete',
 		'BarnCRM_Erase_People',
 		'BarnCRM_Duplicate_Review',
-		'BarnCRM_Metadata_Admin'
+		'BarnCRM_Metadata_Admin',
+		'Sample_Data'
 	};
 
 	/** One plain sentence per add-on, and a warning flag on the two that remove data. */
@@ -53,7 +55,8 @@ public with sharing class AccessService {
 		'BarnCRM_Bulk_Delete' => new AddOnText(BarnHelp.text('Core', 'Core_Access_AddOnBulkDelete'), true),
 		'BarnCRM_Erase_People' => new AddOnText(BarnHelp.text('Core', 'Core_Access_AddOnErasePeople'), true),
 		'BarnCRM_Duplicate_Review' => new AddOnText(BarnHelp.text('Core', 'Core_Access_AddOnDuplicateReview'), false),
-		'BarnCRM_Metadata_Admin' => new AddOnText(BarnHelp.text('Core', 'Core_Access_AddOnMetadataAdmin'), false)
+		'BarnCRM_Metadata_Admin' => new AddOnText(BarnHelp.text('Core', 'Core_Access_AddOnMetadataAdmin'), false),
+		'Sample_Data' => new AddOnText(System.Label.Core_Access_AddOnSampleData, false)
 	};
 
 	/**
@@ -65,11 +68,11 @@ public with sharing class AccessService {
 	private static Boolean assignPermissionSetsOverride;
 
 	/**
-	 * Access Add-On rows used instead of the shipped ones. Custom metadata records cannot be
-	 * created in a test, so tests set this to in-memory rows.
+	 * Catalog rows used instead of the shipped ones for the module add-ons. Custom metadata
+	 * records cannot be created in a test, so tests set this to in-memory rows.
 	 */
 	@TestVisible
-	private static List<Access_Add_On__mdt> stubbedModuleAddOns;
+	private static List<BarnCRM_Module__mdt> stubbedModuleAddOns;
 
 	/** The module add-ons, read once per transaction: name to the sentence the page shows. */
 	private static Map<String, String> moduleAddOnText;
@@ -504,10 +507,11 @@ public with sharing class AccessService {
 	}
 
 	/**
-	 * The permission sets modules list on this page through their Access Add-On rows, in sort
-	 * order, each with the sentence its label holds. A row counts only in the package's own
-	 * namespace, so a row an org adds itself is never used, and a row naming a Core add-on
-	 * again is ignored. A row whose label cannot be read is still listed, with no sentence.
+	 * The permission sets modules list on this page through their catalog rows' Access Add-Ons
+	 * (`Set=Label;Set=Label`), in catalog order then written order, each with the sentence its
+	 * label holds. A row counts only in the package's own namespace, so a row an org adds
+	 * itself is never used, and an entry naming a Core add-on again is ignored. An entry whose
+	 * label cannot be read is still listed, with no sentence.
 	 *
 	 * @return the sentence for each module add-on, by API name, in the page's order
 	 */
@@ -518,38 +522,39 @@ public with sharing class AccessService {
 		String namespace = NamespaceUtil.prefix().removeEnd('__');
 		Set<String> coreNames = new Set<String>(ADD_ON_PERMISSION_SETS);
 		Map<String, String> textByName = new Map<String, String>();
-		for (Access_Add_On__mdt row : loadModuleAddOnRows()) {
+		for (BarnCRM_Module__mdt row : loadModuleAddOnRows()) {
 			String rowNamespace = String.isBlank(row.NamespacePrefix) ? '' : row.NamespacePrefix;
-			String name = row.Permission_Set__c;
-			if (
-				rowNamespace != namespace ||
-				String.isBlank(name) ||
-				coreNames.contains(name) ||
-				textByName.containsKey(name)
-			) {
+			if (rowNamespace != namespace || String.isBlank(row.Access_Add_Ons__c)) {
 				continue;
 			}
-			textByName.put(name, moduleLabel(namespace, row.Description_Label__c));
+			for (String entry : row.Access_Add_Ons__c.split(';')) {
+				String name = entry.substringBefore('=').trim();
+				if (String.isBlank(name) || coreNames.contains(name) || textByName.containsKey(name)) {
+					continue;
+				}
+				textByName.put(name, moduleLabel(namespace, entry.substringAfter('=').trim()));
+			}
 		}
 		moduleAddOnText = textByName;
 		return moduleAddOnText;
 	}
 
 	/**
-	 * The shipped Access Add-On rows, in sort order.
+	 * The shipped catalog rows, in catalog order.
 	 *
 	 * @return the rows
 	 */
-	private static List<Access_Add_On__mdt> loadModuleAddOnRows() {
+	private static List<BarnCRM_Module__mdt> loadModuleAddOnRows() {
 		if (stubbedModuleAddOns != null) {
 			return stubbedModuleAddOns;
 		}
 		// Package-shipped custom metadata holding no organization data, read as shipped (as
 		// the Setting Definition and Automation Registry catalogs are), so an org that limits
-		// custom metadata to the users granted it does not hide a module's add-ons.
+		// custom metadata to the users granted it does not hide a module's add-ons. A query,
+		// not getAll(), which would cut the long Access Add-Ons text to 255 characters.
 		return [
-			SELECT DeveloperName, NamespacePrefix, Permission_Set__c, Description_Label__c
-			FROM Access_Add_On__mdt
+			SELECT DeveloperName, NamespacePrefix, Access_Add_Ons__c
+			FROM BarnCRM_Module__mdt
 			WITH SYSTEM_MODE
 			ORDER BY Sort_Order__c, DeveloperName
 			LIMIT 200

@@ -50,4 +50,8 @@
     <field>Beta__c</field>
     <value xsi:type="xsd:boolean">true</value>
   </values>
+  <values>
+    <field>Activity_Layouts__c</field>
+    <value xsi:type="xsd:string">Data_Breach__c-Data Breach Layout;Data_Subject_Request__c-Data Subject Request Layout</value>
+  </values>
 </CustomMetadata>

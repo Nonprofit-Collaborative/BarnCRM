@@ -1,7 +1,6 @@
 /**
- * The Org Optimizer module's Settings rows: its thresholds sit
- * in their own Org Optimizer section, not under General, and the Health and Error Log rows
- * link out to Org Optimizer for an administrator.
+ * The Org Optimizer module's Settings rows: its thresholds sit in their own Org Optimizer
+ * section, not under General, and the Health and Error Log sections each open their own tab.
  */
 @IsTest(testFor='ApexClass:SettingsController')
 private class OrgOptimizerSettingsTest {
@@ -45,7 +44,7 @@ private class OrgOptimizerSettingsTest {
 					'Backup_Remove_Sent_Files__c',
 					'Skip_Backup_Before_Archive__c'
 				},
-				shown.get(SettingSections.ORG_OPTIMIZER),
+				shown.get('Org Optimizer'),
 				'The thresholds are under Org Optimizer'
 			);
 			Assert.isFalse(
@@ -56,8 +55,8 @@ private class OrgOptimizerSettingsTest {
 			for (Set<String> inSection : shown.values()) {
 				all.addAll(inSection);
 			}
-			Assert.isTrue(all.contains('Health_Check_Optimizer_Link'), 'Health links out');
-			Assert.isTrue(all.contains('Error_Log_Optimizer_Link'), 'Error Log links out');
+			Assert.isTrue(all.contains('Health_Check_Optimizer_Link'), 'Health opens Org Checkup');
+			Assert.isTrue(all.contains('Error_Log_Page'), 'Error Log opens its tab');
 		}
 	}
 }

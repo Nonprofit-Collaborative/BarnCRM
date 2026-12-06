@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8" ?>
-<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-    <label>Programs</label>
-    <protected>true</protected>
-    <values><field>Settings_Object__c</field><value xsi:type="xsd:string">Programs_Settings__c</value></values>
-    <values><field>Key_Prefix__c</field><value xsi:type="xsd:string">Programs</value></values>
-    <values><field>Activity_Layouts__c</field><value xsi:type="xsd:string">Case_Note__c-Case Note Layout;Enrollment__c-Enrollment Layout;Program__c-Program Layout;Referral__c-Referral Layout;Service__c-Service Layout;Service_Count__c-Service Count Layout;Service_Delivery__c-Service Delivery Layout</value></values>
-</CustomMetadata>

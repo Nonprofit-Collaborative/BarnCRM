@@ -19,6 +19,10 @@
         <value xsi:type="xsd:string">Integrations</value>
     </values>
     <values>
+        <field>Group__c</field>
+        <value xsi:type="xsd:string">System</value>
+    </values>
+    <values>
         <field>Data_Type__c</field>
         <value xsi:type="xsd:string">Component</value>
     </values>

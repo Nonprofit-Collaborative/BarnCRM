@@ -21,6 +21,22 @@ public with sharing class SettingsController {
 	@TestVisible
 	private static final String CHECK_METADATA = 'metadata';
 	private static final String METADATA_PERMISSION = 'Manage_BarnCRM_Metadata';
+	/**
+	 * The navigation groups in the order the console lists them (`Group__c` values). A section
+	 * whose rows name no group goes in More (blank), which sits before System so Error Log,
+	 * System's last section, is always the last item.
+	 */
+	private static final List<String> GROUP_ORDER = new List<String>{
+		'Organization',
+		'People',
+		'Data',
+		'Fundraising',
+		'Programs',
+		'',
+		'System'
+	};
+	/** A section none of whose rows gives its place comes last in its group. */
+	private static final Decimal LAST_IN_GROUP = 10000;
 
 	/**
 	 * Core picklist settings whose blank means a choice, by key in lower case, with the value
@@ -60,6 +76,12 @@ public with sharing class SettingsController {
 	public class SectionModel {
 		@AuraEnabled
 		public String name;
+		/** The navigation group it is listed under (`Group__c`), blank for More. */
+		@AuraEnabled
+		public String navigationGroup;
+		/** Its icon in the navigation (`Section_Icon__c`), or null for the settings icon. */
+		@AuraEnabled
+		public String iconName;
 		@AuraEnabled
 		public List<SettingModel> settings;
 	}
@@ -75,6 +97,9 @@ public with sharing class SettingsController {
 		public String dataType;
 		@AuraEnabled
 		public String section;
+		/** The box it shows in on its page (`Box__c`), or null for the box titled with the page. */
+		@AuraEnabled
+		public String box;
 		@AuraEnabled
 		public String settingsObject;
 		/** The module the row belongs to (Core when the row names none), for a module's page. */
@@ -616,8 +641,7 @@ public with sharing class SettingsController {
 				definition.MasterLabel,
 				definition.Description__c,
 				definition.Section__c,
-				// The page the row shows on, when its section names a sub-section (P1).
-				SettingSections.pageFor(definition.Section__c),
+				definition.Box__c,
 				definition.Setting_Key__c
 			}
 		) {
@@ -633,7 +657,9 @@ public with sharing class SettingsController {
 		model.canEdit = FeatureManagement.checkPermission(EDIT_PERMISSION);
 		model.sections = new List<SectionModel>();
 		Map<String, SectionModel> sectionsByName = new Map<String, SectionModel>();
-		for (Setting_Definition__mdt definition : SettingDefinitionSelector.getAll()) {
+		List<Setting_Definition__mdt> definitions = SettingDefinitionSelector.getAll();
+		SectionPlaces places = new SectionPlaces(definitions);
+		for (Setting_Definition__mdt definition : definitions) {
 			SettingModel setting;
 			try {
 				setting = toSetting(definition);
@@ -650,38 +676,89 @@ public with sharing class SettingsController {
 			if (section == null) {
 				section = new SectionModel();
 				section.name = setting.section;
+				section.navigationGroup = places.groupOf(setting.section);
+				section.iconName = places.iconOf(setting.section);
 				section.settings = new List<SettingModel>();
 				sectionsByName.put(section.name, section);
 				model.sections.add(section);
 			}
 			section.settings.add(setting);
 		}
-		model.sections = inShippedOrder(model.sections);
+		model.sections = inListedOrder(model.sections, places);
 		return model;
 	}
 
 	/**
-	 * Sections in the order SettingSections.all() gives, so the console opens on General.
-	 * A section no package declared there keeps its place after the known ones.
+	 * Where each section sits, read from every shipped row (shown or not), so a section keeps
+	 * its group, icon and place whichever of its rows this person sees: the first row of the
+	 * section that gives each one wins.
 	 */
-	private static List<SectionModel> inShippedOrder(List<SectionModel> sections) {
-		Map<String, Integer> rank = new Map<String, Integer>();
-		List<String> shipped = SettingSections.all();
-		for (Integer i = 0; i < shipped.size(); i++) {
-			rank.put(shipped[i].deleteWhitespace().toLowerCase(), i);
+	private class SectionPlaces {
+		private final Map<String, String> groupBySection = new Map<String, String>();
+		private final Map<String, String> iconBySection = new Map<String, String>();
+		private final Map<String, Decimal> orderBySection = new Map<String, Decimal>();
+
+		private SectionPlaces(List<Setting_Definition__mdt> definitions) {
+			for (Setting_Definition__mdt definition : definitions) {
+				String key = keyOf(definition.Section__c);
+				if (!groupBySection.containsKey(key) && String.isNotBlank(definition.Group__c)) {
+					groupBySection.put(key, definition.Group__c.trim());
+				}
+				if (!iconBySection.containsKey(key) && String.isNotBlank(definition.Section_Icon__c)) {
+					iconBySection.put(key, definition.Section_Icon__c.trim());
+				}
+				if (!orderBySection.containsKey(key) && definition.Section_Order__c != null) {
+					orderBySection.put(key, definition.Section_Order__c);
+				}
+			}
 		}
-		List<List<SectionModel>> slots = new List<List<SectionModel>>();
-		for (Integer i = 0; i <= shipped.size(); i++) {
-			slots.add(new List<SectionModel>());
+
+		private String groupOf(String section) {
+			String found = groupBySection.get(keyOf(section));
+			return found == null ? '' : found;
 		}
+
+		private String iconOf(String section) {
+			return iconBySection.get(keyOf(section));
+		}
+
+		private Decimal orderOf(String section) {
+			Decimal found = orderBySection.get(keyOf(section));
+			return found == null ? LAST_IN_GROUP : found;
+		}
+
+		private String keyOf(String section) {
+			return section == null ? '' : section.trim().toLowerCase();
+		}
+	}
+
+	/**
+	 * Sections in the order the navigation lists them: by group (GROUP_ORDER), then by their
+	 * place in the group, then by name. So the console opens on General, Organization's first.
+	 */
+	private static List<SectionModel> inListedOrder(List<SectionModel> sections, SectionPlaces places) {
+		Integer moreRank = GROUP_ORDER.indexOf('');
+		Map<String, List<SectionModel>> byKey = new Map<String, List<SectionModel>>();
 		for (SectionModel section : sections) {
-			String name = section.name == null ? '' : section.name.deleteWhitespace().toLowerCase();
-			Integer slot = rank.containsKey(name) ? rank.get(name) : shipped.size();
-			slots[slot].add(section);
+			Integer rank = GROUP_ORDER.indexOf(section.navigationGroup);
+			rank = rank < 0 ? moreRank : rank;
+			String place = String.valueOf(places.orderOf(section.name).setScale(0).intValue());
+			String key =
+				String.valueOf(rank).leftPad(2, '0') +
+				'|' +
+				place.leftPad(6, '0') +
+				'|' +
+				(section.name == null ? '' : section.name.toLowerCase());
+			if (!byKey.containsKey(key)) {
+				byKey.put(key, new List<SectionModel>());
+			}
+			byKey.get(key).add(section);
 		}
+		List<String> keys = new List<String>(byKey.keySet());
+		keys.sort();
 		List<SectionModel> ordered = new List<SectionModel>();
-		for (List<SectionModel> slot : slots) {
-			ordered.addAll(slot);
+		for (String key : keys) {
+			ordered.addAll(byKey.get(key));
 		}
 		return ordered;
 	}
@@ -713,32 +790,21 @@ public with sharing class SettingsController {
 		return hiddenByFeature.contains(definition.DeveloperName);
 	}
 
-	/**
-	 * Rows that open an Org Optimizer section only some people may open. Org Checkup
-	 * reads for everyone the Org Optimizer module gives its tab, so its link is not here.
-	 */
+	/** The row that opens the Error Log tab: shown only to someone who may read the log. */
 	@TestVisible
-	private static final Set<String> OPTIMIZER_LINK_ROWS = new Set<String>{ 'Error_Log_Optimizer_Link' };
+	private static final String ERROR_LOG_ROW = 'Error_Log_Page';
 
 	@TestVisible
-	private static Boolean canOpenOptimizerOverride;
-	private static Boolean canOpenOptimizer;
-
-	/** Org Optimizer opens for Find and Export or Manage BarnCRM Settings. */
-	private static Boolean canOpenOptimizer() {
-		if (canOpenOptimizerOverride != null) {
-			return canOpenOptimizerOverride;
-		}
-		if (canOpenOptimizer == null) {
-			canOpenOptimizer =
-				FeatureManagement.checkPermission(EDIT_PERMISSION) ||
-				FeatureManagement.checkPermission(FindController.PERMISSION);
-		}
-		return canOpenOptimizer;
-	}
+	private static Boolean canReadErrorLogOverride;
 
 	private static Boolean isHiddenByAccess(Setting_Definition__mdt definition) {
-		return OPTIMIZER_LINK_ROWS.contains(definition.DeveloperName) && !canOpenOptimizer();
+		if (!ERROR_LOG_ROW.equals(definition.DeveloperName)) {
+			return false;
+		}
+		Boolean canRead = canReadErrorLogOverride != null
+			? canReadErrorLogOverride
+			: Schema.SObjectType.Error_Log__c.isAccessible();
+		return !canRead;
 	}
 
 	private static SettingModel toSetting(Setting_Definition__mdt definition) {
@@ -769,9 +835,8 @@ public with sharing class SettingsController {
 		setting.dataType = definition.Data_Type__c;
 		setting.minValue = definition.Min_Value__c;
 		setting.maxValue = definition.Max_Value__c;
-		// A row that still names the old Households or Relationships page shows on People and
-		// Households (P1), so a module or a row not yet moved never makes a page of its own.
-		setting.section = String.isBlank(definition.Section__c) ? '' : SettingSections.pageFor(definition.Section__c);
+		setting.section = String.isBlank(definition.Section__c) ? '' : definition.Section__c.trim();
+		setting.box = String.isBlank(definition.Box__c) ? null : definition.Box__c.trim();
 		setting.component = definition.Component__c;
 		// Rows name a packaged tab or object as written; Lightning needs it qualified.
 		setting.navigationTarget = NamespaceUtil.qualify(definition.Navigation_Target__c);

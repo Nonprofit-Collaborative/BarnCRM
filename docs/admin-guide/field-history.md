@@ -34,10 +34,11 @@ a field. To stop keeping a field, archive its entry.
 
 ## Settings
 
-Both are in **BarnCRM Settings**, **Field History**, and apply to the whole organization:
+Both apply to the whole organization:
 
-- **Turn on field history** (default off): keeps the changes to the chosen fields.
-- **Days to keep field history** (default 730, accepted 30 to 3650): the nightly
+- **Turn on field history** (default off, **BarnCRM Settings**, **Field History**): keeps
+  the changes to the chosen fields.
+- **Days to keep field history** (default 730, accepted 30 to 3650, **BarnCRM Settings**, **General**, **Limits and Retention**): the nightly
   **Record Cleanup** job deletes kept changes older than this. See
   [Nightly Jobs](nightly-jobs.md#how-long-history-is-kept).
 

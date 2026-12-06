@@ -7,80 +7,19 @@ import MORE from '@salesforce/label/c.Core_Settings_NavGroup_More';
 import SYSTEM from '@salesforce/label/c.Core_Settings_NavGroup_System';
 
 /**
- * The section list in groups, each section with its icon. Sections are matched by their stored
- * name (case ignored). A section no group names, such as one a later module adds, goes in More,
- * which sits before System so Error Log is always the last item. A group with no section in
- * this org is left out. Rollups sits under Data, not Fundraising: the Rollup Builder is used
- * without Giving, in Standard Edition too (owner QA, 2026-10-31).
+ * The navigation groups, by the value a Setting Definition row gives in Group, in the order
+ * they show. Each section's rows say which group it is in, its icon and its place in the group;
+ * the server sends the sections in that order. A section whose rows name no group goes in More,
+ * which sits before System so Error Log is always the last item.
  */
 const GROUPS = [
-  {
-    name: 'organization',
-    label: ORGANIZATION,
-    sections: [
-      ['General', 'utility:settings'],
-      ['Organization', 'utility:company'],
-      ['Governance Hub', 'utility:knowledge_base']
-    ]
-  },
-  {
-    name: 'people',
-    label: PEOPLE,
-    sections: [
-      ['People and Households', 'utility:groups'],
-      ['Addresses', 'utility:location'],
-      ['Forms', 'utility:form'],
-      ['Portals', 'utility:identity'],
-      ['Memberships', 'utility:favorite']
-    ]
-  },
-  {
-    name: 'data',
-    label: DATA,
-    sections: [
-      ['Import', 'utility:upload'],
-      ['Duplicate Manager', 'utility:merge'],
-      ['Field History', 'utility:clock'],
-      ['Rollups', 'utility:summary'],
-      ['Org Optimizer', 'utility:magicwand'],
-      ['Advanced Reporting', 'utility:chart']
-    ]
-  },
-  {
-    name: 'fundraising',
-    label: FUNDRAISING,
-    sections: [
-      ['Fundraising', 'utility:moneybag'],
-      ['Payments', 'utility:currency'],
-      ['Receipts', 'utility:email'],
-      ['Grants', 'utility:ribbon'],
-      ['Grantmaking', 'utility:education']
-    ]
-  },
-  {
-    name: 'programs',
-    label: PROGRAMS,
-    sections: [
-      ['Programs', 'utility:education'],
-      ['Logic Model Builder', 'utility:hierarchy'],
-      ['Volunteers', 'utility:people'],
-      ['Events', 'utility:event'],
-      ['Projects', 'utility:task']
-    ]
-  },
-  { name: 'more', label: MORE, sections: [] },
-  {
-    name: 'system',
-    label: SYSTEM,
-    sections: [
-      ['Modules', 'utility:apps'],
-      ['Access', 'utility:lock'],
-      ['Automation', 'utility:flow'],
-      ['Integrations', 'utility:connected_apps'],
-      ['Health', 'utility:success'],
-      ['Error Log', 'utility:error']
-    ]
-  }
+  { name: 'organization', label: ORGANIZATION },
+  { name: 'people', label: PEOPLE },
+  { name: 'data', label: DATA },
+  { name: 'fundraising', label: FUNDRAISING },
+  { name: 'programs', label: PROGRAMS },
+  { name: 'more', label: MORE },
+  { name: 'system', label: SYSTEM }
 ];
 
 const OTHER_ICON = 'utility:settings';
@@ -95,22 +34,22 @@ export function openPageReference(target) {
     : { type: 'standard__navItemPage', attributes: { apiName: target } };
 }
 
-/** The groups to show for these section names: `{ name, label, items: [{ name, label, iconName }] }`. */
-export function navigationGroups(sectionNames) {
-  const remaining = new Map(sectionNames.map((name) => [String(name).toLowerCase(), name]));
-  const groups = GROUPS.map((group) => {
-    const items = [];
-    group.sections.forEach(([sectionName, iconName]) => {
-      const key = sectionName.toLowerCase();
-      if (remaining.has(key)) {
-        const name = remaining.get(key);
-        remaining.delete(key);
-        items.push({ name, label: name, iconName });
-      }
-    });
-    return { name: group.name, label: group.label, items };
-  });
+/**
+ * The groups to show for these sections (`{ name, navigationGroup, iconName }`, in the order
+ * the server sends them): `{ name, label, items: [{ name, label, iconName }] }`. A group with
+ * no section in this org is left out.
+ */
+export function navigationGroups(sections) {
+  const groups = GROUPS.map((group) => ({ name: group.name, label: group.label, items: [] }));
   const more = groups.find((group) => group.name === 'more');
-  remaining.forEach((name) => more.items.push({ name, label: name, iconName: OTHER_ICON }));
+  sections.forEach((section) => {
+    const wanted = String(section.navigationGroup || '').toLowerCase();
+    const group = groups.find((candidate) => candidate.name === wanted) || more;
+    group.items.push({
+      name: section.name,
+      label: section.name,
+      iconName: section.iconName || OTHER_ICON
+    });
+  });
   return groups.filter((group) => group.items.length > 0);
 }

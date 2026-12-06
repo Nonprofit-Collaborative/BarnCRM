@@ -958,25 +958,11 @@ if [[ "$CORE_ONLY" -eq 0 ]]; then
   # order; a failure that names components stops the run. MODULE_STAGES=separate deploys one per
   # stage from the start. A module unchanged since the last deploy to this org sends only its
   # Apex (or nothing, with DEPLOY_APEX_ALWAYS=0).
-  # Nonprofit (Fundraising, Volunteers, Programs, Logic Models, Grants, Scholarships and
-  # Outbound Grants) depends on Core and the Rollup Builder module.
-  MODULES=(rollups nonprofit)
-  # Forms and Portals (Forms and Portal Builder) depends on Core only.
-  MODULES+=(forms)
-  # Event Management depends on Core only (events module).
-  MODULES+=(events)
-  # Payments depends on Core only.
-  MODULES+=(payments)
-  # Memberships depends on Core only; Giving and Payments are read by name.
-  MODULES+=(memberships)
-  # Project Management depends on Core only (project management module).
-  MODULES+=(projects)
-  # BarnCRM Integration Builder depends on Core only.
-  MODULES+=(connector)
-  # Admin and Data Management (Org Optimizer, Advanced Reporting, Address Verification and the
-  # Migration Assistant) depends on Core only; Core finds each area by the class its catalog
-  # row names, and module objects and kits are read by name.
-  MODULES+=(admindata)
+  # The modules are every package directory in sfdx-project.json after Core, in dependency
+  # order (the one list of packages; each entry's dependencies say what it needs).
+  read -r -a MODULES <<<"$(python3 scripts/org/package-upgrade-helper.py packages \
+    --project sfdx-project.json --root . --select all | cut -f1 | grep -vx core | paste -sd' ' -)"
+  [[ ${#MODULES[@]} -gt 0 ]] || { echo "No module packages found in sfdx-project.json"; exit 1; }
   RECORD_PACKAGES+=("${MODULES[@]}")
   # MODULE APPS ON A CAPPED ORG (module apps). A scratch or Developer Edition org refuses
   # a custom app past about 10 (barn-sales and oi-test, 2026-11-07). On such an org the modules
@@ -1061,7 +1047,7 @@ if [[ "$CORE_ONLY" -eq 0 ]]; then
   # metadata-format package; the repository's app files are never changed. --all writes every
   # host app deployed here, so each holds exactly its own tabs plus the modules deployed here,
   # and a module left out has its tabs taken out.
-  deployed_modules=(rollups nonprofit forms events payments memberships projects connector admindata)
+  deployed_modules=("${MODULES[@]}")
   APP_TABS_DIR="$(mktemp -d)"
   python3 scripts/org/module-app-tabs.py --all "$APP_TABS_DIR" "${deployed_modules[@]}" || exit 1
   deploy_stage "Module tabs in the BarnCRM apps" --metadata-dir "$APP_TABS_DIR" || exit $?

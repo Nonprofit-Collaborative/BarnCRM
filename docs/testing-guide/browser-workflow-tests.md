@@ -75,7 +75,7 @@ Only point it at a scratch or test org: the tests create, change and delete reco
 | `core.spec.js` | A new person gets a household | New contact on the Contacts tab; a household is made and shows on the person's page. |
 | | Import a small contact list | Super Importer: People and Organizations, the contact list template, a three row CSV made in the test, Check Columns, Preview (nothing written), Import; three people, each in a household. |
 | | Find and merge a duplicate pair | Two households with the same name and address; Duplicate Manager, Scan for Duplicates, Refresh until the pair is listed, Merge Households; one household left, holding the member. |
-| | Change a setting and put it back | BarnCRM Settings, Error Log, Days to keep Error Log entries: change, save, see it after reopening, put it back and see that hold. |
+| | Change a setting and put it back | BarnCRM Settings, General, Limits and Retention, Days to keep Error Log entries: change, save, see it after reopening, put it back and see that hold. |
 | | Custom metadata row | BarnCRM Settings, General, Custom Metadata: Add a History Fields row (named with the marker) for `Address__c.Seasonal_End_Day__c`, Save; once Salesforce applies it, Archive it from its row menu. |
 | | Match source | Duplicate Manager, Matching Logic, Add: a source on Contact (Asst. Phone, Account ID, Phone), Save; once applied, turn it off with its switch. |
 | | Import Files and Undo | Data Manager, Import Files: a zip made in the test (a manifest and one text file for the test person), Dry Run, Load; one file on the person; Undo from Recent loads; the file is gone. |

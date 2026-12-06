@@ -34,7 +34,7 @@ permission set (BarnCRM Settings, Access, Extra Permissions). **Bulk Delete Reco
 role, not even BarnCRM Admin**: give it only to the few people who should delete records in
 bulk.
 
-The **Bulk delete run limit** (BarnCRM Settings, Import; default 10,000, at most 48,000) is
+The **Bulk delete run limit** (BarnCRM Settings, General, Limits and Retention; default 10,000, at most 48,000) is
 also the most records one archive may hold. Run a larger archive in parts, for example one
 year at a time.
 
@@ -108,4 +108,4 @@ reason is in the job's log and the Error Log. Without the Integration Builder, a
 | Data Job | Operation | Delete, as for a bulk delete. |
 | Data Job | Bulk Update Definition | The query, the confirmed count, and for an archive the time the file was started and whether the Recycle Bin is emptied. |
 | Data Job | Run Log | The file's name, then the bulk delete's lines. |
-| BarnCRM Settings, Import | Bulk delete run limit | The most records one archive or bulk delete may hold. Default 10,000, at most 48,000. |
+| BarnCRM Settings, General, Limits and Retention | Bulk delete run limit | The most records one archive or bulk delete may hold. Default 10,000, at most 48,000. |

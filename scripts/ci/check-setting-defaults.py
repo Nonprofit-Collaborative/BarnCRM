@@ -12,10 +12,10 @@ of what was expected.
 
 The gate:
 - Every Setting Definition's `Default_Value__c`, when present, is one JSON literal.
-- A registered module's Checkbox, Number and Picklist rows ship a default.
+- A module's Checkbox, Number and Picklist rows ship a default (a module's group is any
+  settings group a row names, other than Core's and Setup's Organization).
 - DeveloperNames, and group plus key, are unique across packages (the store names a value by
-  the DeveloperName, and every package shares one namespace), and each Setting Module record
-  names its own group and prefix.
+  the DeveloperName, and every package shares one namespace).
 - A module's Picklist_Values__c fits the short read.
 - No hierarchy custom setting ships a checkbox switched on: a hierarchy setting read through
   `getOrgDefaults()` on an org that has never saved it comes back with every checkbox false,
@@ -35,10 +35,8 @@ NS = "http://soap.sforce.com/2006/04/metadata"
 CORE_SETTINGS = "BarnCRM_Settings__c"
 APEX_CLASSES = "packages/*/main/default/classes/*.cls"
 DEFINITIONS = "packages/*/main/default/customMetadata/Setting_Definition.*.md-meta.xml"
-REGISTRY = "packages/*/main/default/customMetadata/Setting_Module.*.md-meta.xml"
-# Row types that always have a value to read, so a registered module ships it as the default.
+# Row types that always have a value to read, so a module ships it as the default.
 DEFAULT_REQUIRED = {"Checkbox", "Number", "Picklist"}
-PREFIX_SHAPE = re.compile(r"^[A-Za-z][A-Za-z0-9_]*$")
 # ModuleSettings reads a module's rows through SettingDefinitionSelector.getAllShortFields(),
 # which cuts every long text area to 255 characters, so a longer Picklist_Values__c loses its
 # last choices without a word. Core's rows are read in full.
@@ -96,30 +94,19 @@ def ship_on_checkboxes(object_name, fields_dir):
     return problems
 
 
-def registry_problems():
-    """Setting Module records: each names a settings group other than Core's and a prefix, and
-    neither repeats. Returns the registered groups and the problems."""
-    problems = []
-    groups = {}
-    prefixes = {}
-    for path in sorted(glob.glob(REGISTRY)):
+def module_groups():
+    """The modules' settings groups, in lower case, as ModuleSettings finds them: every group a
+    Setting Definition row names with a key, other than Core's and a SetupValue row's object."""
+    groups = set()
+    for path in sorted(glob.glob(DEFINITIONS)):
         text = open(path, encoding="utf-8").read()
         group = definition_value(text, "Settings_Object__c")
-        prefix = definition_value(text, "Key_Prefix__c")
-        if not group or not prefix:
-            problems.append(f"{path}: a Setting Module names both Settings_Object__c and Key_Prefix__c.")
+        if not group or group == CORE_SETTINGS or not definition_value(text, "Setting_Key__c"):
             continue
-        if group == CORE_SETTINGS:
-            problems.append(f"{path}: Core's settings are not a module's; register the module's own group.")
-        if not PREFIX_SHAPE.match(prefix):
-            problems.append(f"{path}: Key_Prefix__c {prefix!r} must be letters, digits and underscores.")
-        if group.lower() in groups:
-            problems.append(f"{path}: {group} is already registered by {groups[group.lower()]}.")
-        if prefix.lower() in prefixes:
-            problems.append(f"{path}: the prefix {prefix} is already used by {prefixes[prefix.lower()]}.")
-        groups[group.lower()] = path
-        prefixes[prefix.lower()] = path
-    return set(groups), problems
+        if definition_value(text, "Data_Type__c") == "SetupValue":
+            continue
+        groups.add(group.lower())
+    return groups
 
 
 def picklist_length_problems(path, group, values):
@@ -206,9 +193,7 @@ def raw_settings_saves(settings_objects):
 
 
 def main():
-    registered_groups, problems = registry_problems()
-    definition_problems, checked = store_definition_problems(registered_groups)
-    problems.extend(definition_problems)
+    problems, checked = store_definition_problems(module_groups())
     settings_objects = []
     for object_name, fields_dir in hierarchy_setting_objects():
         settings_objects.append(object_name)

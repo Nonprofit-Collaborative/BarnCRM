@@ -1760,19 +1760,33 @@ describe('c-settings-console', () => {
     });
   });
 
-  describe('Section list groups (UX PR 6)', () => {
-    it('groups sections with icons, puts unknown ones in More and Error Log last', async () => {
-      const names = ['General', 'Error Log', 'Fundraising', 'Kennels', 'Access', 'Import'];
+  describe('Section list groups', () => {
+    // The server sends each section with the group and icon its rows name, already in order.
+    const section = (name, navigationGroup, iconName) => ({
+      name,
+      navigationGroup,
+      iconName,
+      settings: []
+    });
+
+    it('groups sections by the group their rows name, puts the rest in More before System', async () => {
       getConsoleModel.mockResolvedValue({
         canEdit: true,
-        sections: names.map((name) => ({ name, settings: [] }))
+        sections: [
+          section('General', 'Organization', 'utility:settings'),
+          section('Import', 'Data', 'utility:upload'),
+          section('Fundraising', 'Fundraising', 'utility:moneybag'),
+          section('Kennels', null, null),
+          section('Access', 'System', 'utility:lock'),
+          section('Error Log', 'System', 'utility:warning')
+        ]
       });
       const element = build();
       await settle();
 
       const groups = Array.from(
         element.shadowRoot.querySelectorAll('lightning-vertical-navigation-section')
-      ).map((section) => section.label);
+      ).map((one) => one.label);
       expect(groups).toEqual([
         'c.Core_Settings_NavGroup_Organization',
         'c.Core_Settings_NavGroup_Data',
@@ -1791,14 +1805,18 @@ describe('c-settings-console', () => {
         'Access',
         'Error Log'
       ]);
-      expect(items.every((item) => item.iconName)).toBe(true);
+      expect(items[3].iconName).toBe('utility:settings');
+      expect(items[1].iconName).toBe('utility:upload');
     });
 
-    // Owner QA 2026-10-31: Standard Edition uses the Rollup Builder without Giving.
-    it('lists Rollups under Data, not Fundraising, with or without Giving', async () => {
+    it('leaves out a group no section in this org names', async () => {
       getConsoleModel.mockResolvedValue({
         canEdit: true,
-        sections: ['Rollups', 'Import', 'Error Log'].map((name) => ({ name, settings: [] }))
+        sections: [
+          section('Import', 'Data', 'utility:upload'),
+          section('Rollups', 'Data', 'utility:summary'),
+          section('Error Log', 'System', 'utility:warning')
+        ]
       });
       const element = build();
       await settle();
@@ -1806,7 +1824,7 @@ describe('c-settings-console', () => {
       const groups = Array.from(
         element.shadowRoot.querySelectorAll('lightning-vertical-navigation-section')
       );
-      expect(groups.map((section) => section.label)).toEqual([
+      expect(groups.map((one) => one.label)).toEqual([
         'c.Core_Settings_NavGroup_Data',
         'c.Core_Settings_NavGroup_System'
       ]);
@@ -1853,21 +1871,21 @@ describe('c-settings-console', () => {
       expect(saveBar(element).message).toBe('c.Core_Settings_UnsavedInSections');
     });
 
-    it('marks a panel that saves on its own, and opens Org Optimizer at a tool section', async () => {
+    it('marks a panel that saves on its own, and opens a tool on its own tab', async () => {
       getConsoleModel.mockResolvedValue({
         canEdit: true,
         sections: [
           {
-            name: 'Health',
+            name: 'Error Log',
             settings: [
               {
-                key: 'Error_Log_Optimizer_Link',
+                key: 'Error_Log_Page',
                 label: 'Error Log',
                 description: null,
                 dataType: 'Component',
-                section: 'Health',
+                section: 'Error Log',
                 component: null,
-                navigationTarget: 'Data_Hygiene',
+                navigationTarget: 'Error_Log__c',
                 navigationLabel: 'Error Log',
                 helpUrl: null,
                 value: null,
@@ -1883,8 +1901,7 @@ describe('c-settings-console', () => {
       await settle();
 
       const button = element.shadowRoot.querySelector('lightning-button[data-target]');
-      expect(button.dataset.target).toBe('Data_Hygiene');
-      expect(button.dataset.section).toBe('errors');
+      expect(button.dataset.target).toBe('Error_Log__c');
       expect(button.label).toBe('Open Error Log');
       expect(element.shadowRoot.querySelector('[data-saves-alone]')).toBeNull();
 

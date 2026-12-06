@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+  <fullName>Access_Add_Ons__c</fullName>
+  <description>Optional. The module's permission sets that the Access page lists as extra permissions, beside Core's, each with the custom label (shipped by the module) holding the one sentence the page shows about it: PermissionSetName=LabelName, entries separated by semicolons, both unprefixed. Listed in the catalog's order, then in written order. Empty means none.</description>
+  <fieldManageability>DeveloperControlled</fieldManageability>
+  <label>Access Add-Ons</label>
+  <length>4000</length>
+  <type>LongTextArea</type>
+  <visibleLines>3</visibleLines>
+</CustomField>

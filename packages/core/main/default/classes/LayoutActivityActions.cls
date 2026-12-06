@@ -9,9 +9,9 @@
  * or Org Checkup's fix, never an install or upgrade, so an action an administrator removed on
  * purpose stays removed.
  *
- * Which layouts: Core's own Household and Organization layout, and every layout a module lists
- * in its Setting Module row's `Activity_Layouts__c`, so Core names no module layout. A layout
- * that is not in the org is skipped.
+ * Which layouts: Core's own Household and Organization layout, and every layout an installed
+ * module lists in its catalog row's `Activity_Layouts__c` (`BarnCRM_Module__mdt`), so Core
+ * names no module layout in code. A layout that is not in the org is skipped.
  *
  * A deployment is a setup operation, refused in a transaction that has written records, so the
  * work runs in a queued job of its own (`AddJob`). Tests cannot call the Metadata API, so they
@@ -25,7 +25,7 @@ public with sharing class LayoutActivityActions {
 	/** The standard global actions, in the order they are added. */
 	public static final List<String> ACTIONS = new List<String>{ 'LogACall', 'NewTask', 'NewEvent' };
 
-	/** Core's own layout that wants them, as Setting Module rows write a module's. */
+	/** Core's own layout that wants them, as catalog rows write a module's. */
 	private static final String CORE_LAYOUT = 'Account-Household and Organization Layout';
 	private static final String SEPARATOR = ';';
 	/** Layouts asked for per retrieve call. */
@@ -87,7 +87,7 @@ public with sharing class LayoutActivityActions {
 	@TestVisible
 	private static List<String> wantedLayouts() {
 		List<String> entries = new List<String>{ CORE_LAYOUT };
-		for (Setting_Module__mdt row : ModuleSettings.modules().values()) {
+		for (BarnCRM_Module__mdt row : ModuleDetectionService.installedCatalog()) {
 			if (String.isNotBlank(row.Activity_Layouts__c)) {
 				entries.addAll(row.Activity_Layouts__c.split(SEPARATOR));
 			}

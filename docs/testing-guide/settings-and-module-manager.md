@@ -46,12 +46,12 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **BarnCRM Settings**, **Error Log**. Change **Days to keep Error Log entries** to `90`. | A bar docks to the bottom of the screen: "1 unsaved change", **Discard** and **Save**. Change **Digest frequency** too: the bar says "2 unsaved changes". |
+| 1 | Open **BarnCRM Settings**, **General**, and open **Limits and Retention** at the bottom. Change **Days to keep Error Log entries** to `90`. | A bar docks to the bottom of the screen: "1 unsaved change", **Discard** and **Save**. Change **Days to keep settings changes** too: the bar says "2 unsaved changes". |
 | 2 | Click **Discard**. | Both values return to what they were and the bar goes away. Nothing is added to **Recent Changes** (shown on **General** only). |
 | 3 | Change the value to `5000` and click **Save**. | The box is marked as out of range and the page says "A number is outside the range its setting takes, so nothing was saved. Correct the marked value and save again." |
 | 4 | Change the value to `90` and click **Save**. | "Saving..." for a few seconds, then "Your settings are saved." Open **General**: the top row of **Recent Changes** shows **Days to keep Error Log entries**, old value 180, new value 90, your name and the time. |
 | 5 | Open **Error Log** without changing anything, then open **General**. | No save bar shows while nothing is unsaved, and no new row appears in **Recent Changes**. |
-| 6 | Reload the page and open **Error Log**. | The box shows 90. |
+| 6 | Reload the page, open **General** and open **Limits and Retention**. | The box shows 90. |
 
 **Cleanup:** set **Days to keep Error Log entries** back to 180 and save.
 
@@ -516,9 +516,9 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 | 1 | Open **BarnCRM Settings**, **People and Households**. | Setting names are in sentence case (**Create households automatically**, **Delete empty households**); box titles stay in Title Case. The household naming panel shows **Saves on its own** by its heading and its **Save** button at the top of the panel. |
 | 2 | Tick **Delete empty households** (do not save). | The save bar reads "1 unsaved change in this section". |
 | 3 | Open **General** without saving. | The save bar reads "0 unsaved changes in this section and 1 in other sections". Click **Discard**. |
-| 4 | Open **Import**. | **Records per batch in imports** (Importing) and **Records per batch in background jobs** (Record Finder, Bulk Editor and Bulk Delete) each read 200; each description says to lower it only after a limit error. The first row's button reads **Open Super Importer**. |
+| 4 | Open **General** and open **Limits and Retention** at the bottom. | **Records per batch in imports** and **Records per batch in background jobs** each read 200; each description says to lower it only after a limit error. Open **Import**: the first row's button reads **Open Super Importer**. |
 | 5 | Open **Health** and click **Open Org Checkup**. | The **Org Checkup** tab opens, showing the last run (it does not start a new one). |
-| 6 | Open **BarnCRM Settings**, **Error Log**. | The first box has **Open the Error Log**; below it the digest and retention settings only. Click it: Org Optimizer opens on **Errors**. |
+| 6 | Open **BarnCRM Settings**, **Error Log**. | The first box has **Open Error Log**; below it the digest settings only. Click it: the **Error Log** tab opens. Open **Automation**: an **Open Automation** button opens the **Automation Control** tab. |
 | 7 | Narrow the browser window to phone width (or open on a phone) and reopen **BarnCRM Settings**. | The section list is replaced by a **Section** box under the search. Choose **Addresses**: the Addresses section shows and focus moves to its first box heading. |
 | 8 | Log in as a user who can open BarnCRM Settings but has neither Record Finder and Export nor Manage BarnCRM Settings, and open **Health**, then **Error Log**. | Health shows the Org Checkup report itself, with no **Open Org Checkup** button; Error Log has no **Open the Error Log** button. |
 
@@ -554,7 +554,7 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 | 5 | On the **Error Log** section, press **Stop Daily Run**; back on **Nightly Jobs**. | The Error Log digest reads Off; the run stays scheduled. |
 | 6 | The next morning, read the panel. | Each job shows a last run and a result (Done, Done With Errors, Skipped for jobs that are off). |
 | 7 | Sign in as a user without Manage BarnCRM Settings and open the panel. | The list shows; there is no Schedule button. |
-| 8 | As the admin, open **General**, then **Duplicate Manager**, **Import** and **Org Optimizer**. | Each shows its "Days to keep" setting with its default (730, 365, 365, 730); the panel lists **Record Cleanup** at 1:20, On. |
+| 8 | As the admin, open **General**, **Limits and Retention**, then **Org Optimizer**, **Limits and Retention**. | General shows its "Days to keep" settings with their defaults (settings changes 730, merge history 365, import history 365) and Org Optimizer shows field usage counts at 730; the panel lists **Record Cleanup** at 1:20, On. |
 | 9 | Set **Days to keep merge history** to 5 and save. | A value below 30 is not accepted (the range is 30 to 3650). Set it back to 365. |
 
 **Cleanup:** press **Schedule Daily Run** on the Error Log section again.
@@ -604,7 +604,7 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **BarnCRM Settings**, **Error Log**, set **Days to keep Error Log entries** to `90` and save. | "Saving...", then "Your settings are saved." In Setup, **Custom Metadata Types**, **Setting Value**, **Manage Records**: a record **Error_Log_Retention_Days** holds `90`. |
+| 1 | Open **BarnCRM Settings**, **General**, **Limits and Retention**, set **Days to keep Error Log entries** to `90` and save. | "Saving...", then "Your settings are saved." In Setup, **Custom Metadata Types**, **Setting Value**, **Manage Records**: a record **Error_Log_Retention_Days** holds `90`. |
 | 2 | Retrieve that record (`sf project retrieve start --metadata CustomMetadata:Setting_Value.Error_Log_Retention_Days`), change its value to `120` and deploy it to the other org. | The other org's **BarnCRM Settings** shows 120 for that setting, with no **Default** badge. |
 | 3 | In Setup, edit the record and empty **Value**. Reload **BarnCRM Settings**. | The setting shows its default (180) with the **Default** badge. |
 | 4 | In a package install without the Apex Settings switch (admin guide, Installing, Step 3), change any setting and save. | The page shows the refusal and the value on screen goes back to what is saved; the reason is in the **Error Log**. Turn the switch on and save again: it saves. |
@@ -612,3 +612,17 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 | 6 | Choose a different **Record type for organizations** and save; after a minute open the **Organizations** list. | Accounts of the new record type are listed and those of the old one are not. Change an account's record type to the chosen one: it shows in the list at once. |
 
 **Cleanup:** put the record type and **Days to keep Error Log entries** back as they were and save.
+
+## T-SET-31: Limits and Retention Box, and One Home for Each Tool
+
+**Purpose:** confirm batch sizes, run limits and keep-for-days values sit in a closed Limits and Retention box that search still reaches, and that Automation, Health and Error Log each open their own tab.
+**Prerequisites:** admin user.
+
+| Step | Action | Expected result |
+|---|---|---|
+| 1 | Open **BarnCRM Settings**, **General**. | **Limits and Retention** is the last box, closed, with a chevron beside its heading. No setting of it shows. |
+| 2 | Choose the **Limits and Retention** heading. | The box opens and lists the two Records per batch settings, Rows in a trial import, Export row limit, the Bulk Editor and Bulk Delete run limits, Days an import can be undone, Delete import rows and the five Days to keep settings. Choose the heading again: it closes. |
+| 3 | Open **Import**. | Importing and Gift Matching on Import only; none of the limits shows here. |
+| 4 | In the settings search, type `merge history` and choose **Days to keep merge history**. | **General** opens with **Limits and Retention** open and the setting focused. |
+| 5 | Open **Automation**, then **Health**, then **Error Log**, and choose each **Open** button. | They open the **Automation Control**, **Org Checkup** and **Error Log** tabs. The Automation section shows no switches of its own. |
+| 6 | Look at the section list. | Organization, People, Data, Fundraising (when installed), Programs (when installed), System, Error Log last; each section with its icon. |

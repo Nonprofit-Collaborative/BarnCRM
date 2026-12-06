@@ -55,7 +55,7 @@ Manager's tiles. Bulk delete, Archive by Query and Record Finder stay in Core; t
   they register in the `OrgOptimizer` catalog row.
 - LWC: `archiveAndBackup` (the tab), `backupSets`, `archiveRules`, `archivedRecords`.
 - Custom permission: `Manage_Archive`. Permission set: `Archive_Admin`, an add-on offered on
-  the Access page (an `Access_Add_On__mdt` row) for someone who is not a BarnCRM Admin; the
+  the Access page (listed in `Access_Add_Ons__c` on its catalog row) for someone who is not a BarnCRM Admin; the
   tab is then reached from the App Launcher.
 - Setting Definitions: Backup Runs Kept, Remove Files Copy After Sending, Skip Backup Before
   Archive (section Org Optimizer).

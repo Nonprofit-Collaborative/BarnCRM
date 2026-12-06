@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+  <fullName>Section_Icon__c</fullName>
+  <description>The icon of the row's section in the BarnCRM Settings navigation, such as utility:moneybag. Set on one row of the section, normally its first; rows that set it agree. A section none of whose rows sets it shows the settings icon.</description>
+  <externalId>false</externalId>
+  <fieldManageability>DeveloperControlled</fieldManageability>
+  <label>Section Icon</label>
+  <length>80</length>
+  <required>false</required>
+  <type>Text</type>
+  <unique>false</unique>
+</CustomField>

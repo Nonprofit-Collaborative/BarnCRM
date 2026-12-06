@@ -66,4 +66,16 @@ PortalActionExtension: VolunteersPortalExtension</value>
     <field>Beta__c</field>
     <value xsi:type="xsd:boolean">true</value>
   </values>
+  <values>
+    <field>Activity_Layouts__c</field>
+    <value xsi:type="xsd:string">Volunteer_Job__c-Volunteer Job Layout</value>
+  </values>
+  <values>
+    <field>Access_Add_Ons__c</field>
+    <value xsi:type="xsd:string">Volunteers_Coordinator=Volunteers_Access_AddOnCoordinator</value>
+  </values>
+  <values>
+    <field>Logo__c</field>
+    <value xsi:type="xsd:string">BarnCRM_Patch_Volunteers_Logo</value>
+  </values>
 </CustomMetadata>

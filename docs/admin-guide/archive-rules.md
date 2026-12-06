@@ -111,7 +111,7 @@ Maria wants closed lost opportunities older than five years out of the way every
 
 ## 4. Limits
 
-- **Run limit.** Each run moves at most the **Bulk delete run limit** (BarnCRM Settings, Import;
+- **Run limit.** Each run moves at most the **Bulk delete run limit** (BarnCRM Settings, General, Limits and Retention;
   default 10,000). A scheduled rule with more matching records moves that many each time it runs.
 - **One million archived records.** Salesforce includes one million big object rows in every org.
   The panel shows how many are used. From 900,000 it warns; a run that would pass 1,000,000 stops

@@ -17,7 +17,8 @@ it on, and it does not need Track time and budgets.
 
 ## Settings
 
-BarnCRM Settings, **Projects** (org-wide):
+BarnCRM Settings, **Projects** (org-wide; the four due days are in its **Limits and
+Retention** box):
 
 | Setting | Default | What it does |
 |---|---|---|

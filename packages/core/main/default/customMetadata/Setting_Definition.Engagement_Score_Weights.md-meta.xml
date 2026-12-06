@@ -23,6 +23,14 @@
     <value xsi:type="xsd:string">People and Households</value>
   </values>
   <values>
+    <field>Group__c</field>
+    <value xsi:type="xsd:string">People</value>
+  </values>
+  <values>
+    <field>Box__c</field>
+    <value xsi:type="xsd:string">People</value>
+  </values>
+  <values>
     <field>Setting_Key__c</field>
     <value xsi:type="xsd:string">Engagement_Score_Weights__c</value>
   </values>
@@ -32,7 +40,7 @@
   </values>
   <values>
     <field>Sort_Order__c</field>
-    <value xsi:type="xsd:double">70</value>
+    <value xsi:type="xsd:double">31</value>
   </values>
   <values>
     <field>Default_Value__c</field>

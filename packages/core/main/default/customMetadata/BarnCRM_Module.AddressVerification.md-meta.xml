@@ -50,4 +50,12 @@
     <field>Beta__c</field>
     <value xsi:type="xsd:boolean">true</value>
   </values>
+  <values>
+    <field>Access_Add_Ons__c</field>
+    <value xsi:type="xsd:string">Address_Verification_User=AddressVerification_Access_AddOnUser</value>
+  </values>
+  <values>
+    <field>Icon_Tab__c</field>
+    <value xsi:type="xsd:string">Address_Verification_Setup</value>
+  </values>
 </CustomMetadata>
