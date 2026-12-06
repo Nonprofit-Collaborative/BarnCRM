@@ -45,10 +45,15 @@ Governance Hub comes with BarnCRM Core. Tick **Turn on Governance Hub** in BarnC
 3. Loads the shipped templates that your org does not have yet (see Templates). Each BarnCRM
    upgrade adds any new template.
 
-While it is off, its settings, reminders and automations stay hidden and do nothing. Untick
-it to turn it off again: its automations stop and its settings are hidden, and its records,
-templates and permission sets stay, so ticking it again picks up where you left off. People
-who were given its permission sets keep them, and with them its tabs.
+The permission sets follow within a few minutes of the save, once BarnCRM Settings shows it as
+saved.
+
+While it is off, its settings, reminders and automations stay hidden and do nothing, and
+**Governance Hub Home** shows a short panel saying the tool is off and that an administrator
+turns it on in BarnCRM Settings. Untick it to turn it off again: its automations stop, its
+settings are hidden and its home page shows that panel. Its records, templates and permission
+sets stay, so ticking it again picks up where you left off. People who were given its
+permission sets keep them, and with them its tabs and records.
 
 Governance Hub's pages are in **BarnCRM Members and Partners**, a Core app shown to everyone
 with a Governance Hub permission set: **Governance Hub Home**, **Boards and Committees** and
@@ -358,6 +363,8 @@ person.
 **`Voting is not open on this motion, so it cannot be closed.`** Open voting on the motion first.
 
 **Settings or reminders do not appear.** **Turn on Governance Hub** in BarnCRM Settings, **Governance Hub**: while it is off, its settings and reminders stay hidden and do nothing.
+
+**Governance Hub Home says the tool is off.** Governance Hub is turned off. Tick **Turn on Governance Hub** in BarnCRM Settings, **Governance Hub**, and save; the page works again with every record as it was.
 
 ## Reports
 

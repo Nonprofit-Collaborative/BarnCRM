@@ -5,8 +5,12 @@ import { getObjectInfos } from 'lightning/uiObjectInfoApi';
 import getHome from '@salesforce/apex/CorporateHubController.getHome';
 import acknowledge from '@salesforce/apex/CorporateHubController.acknowledge';
 import addMissingTemplates from '@salesforce/apex/CorporateHubController.addMissingTemplates';
+import isOn from '@salesforce/apex/FeatureController.isOn';
 
 jest.mock('@salesforce/apex/CorporateHubController.getHome', () => ({ default: jest.fn() }), {
+  virtual: true
+});
+jest.mock('@salesforce/apex/FeatureController.isOn', () => ({ default: jest.fn() }), {
   virtual: true
 });
 jest.mock('@salesforce/apex/CorporateHubController.acknowledge', () => ({ default: jest.fn() }), {
@@ -215,5 +219,27 @@ describe('c-corporate-hub-home', () => {
     await flush();
 
     expect(find(element, 'error-message').message).toBe('No access');
+  });
+
+  it('shows the tool off panel in place of the page while Governance Hub is off', async () => {
+    isOn.mockResolvedValueOnce(false);
+    getHome.mockResolvedValue(HOME);
+    const element = mount();
+    await flush();
+
+    expect(isOn).toHaveBeenCalledWith({ key: 'GovernanceHub' });
+    expect(find(element, 'tool-off')).not.toBeNull();
+    expect(find(element, 'tool-off').toolName).toBe('c.CorporateHub_Home_Title');
+    expect(find(element, 'shell')).toBeNull();
+  });
+
+  it('shows the page while Governance Hub is on', async () => {
+    isOn.mockResolvedValueOnce(true);
+    getHome.mockResolvedValue(HOME);
+    const element = mount();
+    await flush();
+
+    expect(find(element, 'tool-off')).toBeNull();
+    expect(find(element, 'shell')).not.toBeNull();
   });
 });

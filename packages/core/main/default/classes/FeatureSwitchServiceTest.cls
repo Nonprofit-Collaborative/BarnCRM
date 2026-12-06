@@ -76,6 +76,59 @@ private class FeatureSwitchServiceTest {
 		}
 	}
 
+	private static SettingStore.Change turnedOn(String settingKey) {
+		SettingStore.Change change = new SettingStore.Change();
+		change.name = settingKey.removeEnd('__c');
+		change.settingName = SettingsService.CORE_SETTINGS_OBJECT + '.' + settingKey;
+		change.oldText = 'false';
+		change.newText = 'true';
+		change.json = 'true';
+		return change;
+	}
+
+	private static Integer catchUpJobs() {
+		return [
+			SELECT COUNT()
+			FROM AsyncApexJob
+			WHERE JobType = 'BatchApex' AND ApexClass.Name = 'HouseholdCatchUpBatch'
+			WITH SYSTEM_MODE
+		];
+	}
+
+	@IsTest
+	static void jobsThatReadASwitchWaitUntilItsSaveIsInEffect() {
+		System.runAs(TestUsers.admin()) {
+			// Inside the save, before the switch's deployment has landed: nothing that reads it.
+			FeatureSwitchService.apply(
+				new Map<String, Boolean>{
+					FeatureSwitchService.HOUSEHOLD_UPKEEP => true,
+					FeatureSwitchService.GOVERNANCE_HUB => true
+				}
+			);
+			Assert.isTrue(ModuleAccessSyncs.requested.isEmpty(), 'No access job is queued inside the save');
+			Assert.areEqual(0, catchUpJobs(), 'No household catch-up is queued inside the save');
+
+			Test.startTest();
+			// Once the deployment has succeeded (SettingValueDeployCallback).
+			SettingsService.afterSaved(
+				new List<SettingStore.Change>{
+					turnedOn('Households_Enabled__c'),
+					turnedOn('Governance_Hub_Enabled__c')
+				},
+				UserInfo.getUserId()
+			);
+			Test.stopTest();
+
+			Assert.areEqual(
+				new List<String>{ CorporateHubPostInstall.MODULE_KEY },
+				ModuleAccessSyncs.requested,
+				'Governance Hub gives its sets once its switch reads as on'
+			);
+			Assert.areEqual(1, ModuleAccessSyncs.walksQueued, 'As one queued job');
+			Assert.isTrue(catchUpJobs() >= 1, 'The household catch-up is queued once the switch reads as on');
+		}
+	}
+
 	@IsTest
 	static void turningAFeatureOffSwitchesItsAutomationsOff() {
 		System.runAs(TestUsers.admin()) {

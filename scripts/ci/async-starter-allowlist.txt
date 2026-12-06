@@ -29,7 +29,7 @@ packages/rollups/main/default/classes/RollupNightlyBatch.cls 1
 # save; each has its own fallback (a nightly catch-up, a queue row, a retry).
 packages/admindata/main/default/classes/AddressVerificationHandler.cls 1
 packages/core/main/default/classes/MergeSettlement.cls 2
-packages/core/main/default/classes/ModuleAccessSyncs.cls 2
+packages/core/main/default/classes/ModuleAccessSyncs.cls 1
 packages/core/main/default/classes/PersonErasure.cls 1
 packages/core/main/default/classes/TabAccessService.cls 2
 packages/events/main/default/classes/EventPayments.cls 1

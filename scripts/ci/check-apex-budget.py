@@ -62,8 +62,9 @@ CAPS = {
     # until turned on. Optional pieces (Admin and Data Management) live in their own packages to
     # keep Core under its 2,000,000 target. A component may call only Apex in its own package,
     # so Core carries @NamespaceAccessible twins of the calls other packages' components make
-    # into Core.
-    "core": 1_890_000,
+    # into Core. The access sync walks every module as one chained job, so the nightly run's
+    # access step queues one job, and switch jobs start once their settings save is in effect.
+    "core": 1_892_000,
     # Rollups: the rollup engine, NPSP customizable rollup import, the large parent throttle,
     # the processor request stamp and the nightly batch (weekly full sweep plus a nightly pass
     # over what changed). Module wiring is Core's catalog data.

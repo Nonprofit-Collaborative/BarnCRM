@@ -201,6 +201,8 @@ public with sharing class CorePostInstall implements InstallHandler, ModuleSetup
 			// Every install and upgrade gives the account tab set Account Tabs chooses to every
 			// BarnCRM role; queued, since it writes setup objects. It never throws.
 			TabAccessService.requestSync();
+			// A scheduled job no BarnCRM class schedules any more is stopped. It never throws.
+			NightlyJobs.stopRetired();
 			if (scheduleJobs) {
 				scheduleNightlyRunOnANewInstall(isNewInstall);
 			}

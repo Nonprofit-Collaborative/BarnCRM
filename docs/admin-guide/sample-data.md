@@ -181,6 +181,8 @@ Volunteers and the rest) ship in those modules and load through Core's loader. G
 Hub's sample set (a document library, a compliance calendar, agreements, processing activities
 and a board with its meetings) ships in Core and loads only once **Turn on Governance Hub** is
 saved on (**BarnCRM Settings**, **Governance Hub**); turn it on first, then load or reload sample data.
+Turning it off later does not hide that set from the card or from **Remove Sample Data**: its
+records are still counted and removed.
 
 The **BarnCRM Admin** role gives the **Sample Data** tab; no other role has it. To let
 someone else see it, give them the **Sample Data** extra permission on the

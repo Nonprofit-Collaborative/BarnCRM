@@ -27,6 +27,8 @@ hidden while off.
 | 5 | In the App Launcher, open **Processing Activities**, All (data protection tiles show only with the setting on). | Five Draft activities, from Donor records and fundraising to Staff and board records. |
 | 6 | Edit the annual tax return obligation's Instructions; on Governance Hub Home press **Add Missing Templates**. | A message that nothing was missing; your edit is unchanged; still eight obligations. |
 | 7 | Delete the Registered agent renewal obligation, then press **Add Missing Templates** again. | One template added; it is back, Off. |
+| 8 | Untick **Turn on Governance Hub** in BarnCRM Settings, save, and open **Governance Hub Home**. | A short panel says Governance Hub is off and an administrator turns it on in BarnCRM Settings; no figures, tiles or lists. The admin still holds the Governance Hub sets. |
+| 9 | Tick **Turn on Governance Hub** again and save; reload **Governance Hub Home**. | The page is back with every record from the steps above. |
 
 **Cleanup:** None.
 
@@ -254,6 +256,8 @@ Governance Hub not yet turned on.
 | 4 | Open **Boards**, then the Board of Directors. | Five seats (Chair, Treasurer, Secretary, two Members) and a Finance Committee under it. |
 | 5 | Open the past Quarterly Board Meeting. | Four Present, one Excused, quorum met, minutes Approved; the budget motion Passed with three For and one Abstain. |
 | 6 | **Remove Sample Data**. | Every sample record above is gone; your own document stays. |
+| 7 | Load sample data again, then turn Governance Hub off in **BarnCRM Settings** and open the **Sample Data** card. | The **Documents** count still shows `5`. |
+| 8 | **Remove Sample Data**, then turn Governance Hub on again. | The Governance Hub sample records are gone too; your own document stays. |
 
 **Cleanup:** None.
 

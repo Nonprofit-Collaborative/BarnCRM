@@ -18,8 +18,8 @@
  *
  * A module that keeps its own permission sets with BarnCRM's roles uses the same audience
  * logic through `giveToHolders`, naming its sets and Core's, or through `giveToGroupHolders`,
- * naming the roles themselves; Core names no module set. The nightly step asks every module's
- * sync too (`ModuleAccessSyncs.requestAll`).
+ * naming the roles themselves; Core names no module set. The nightly step runs the account tab
+ * sync and every installed module's sync in one queued walk (`ModuleAccessSyncs.requestAll`).
  */
 public with sharing class TabAccessService {
 	/** The Organizations tab and the standard Accounts tab, chosen by Account Tabs. */
@@ -55,11 +55,14 @@ public with sharing class TabAccessService {
 			.runnableNow();
 	}
 
-	/** The nightly step's work: the account tab sync and every module's access sync, queued. */
+	/**
+	 * The nightly step's work: the account tab sync, then every installed module's access sync,
+	 * as one queued job (`ModuleAccessSyncs.AllJob`). The run starts it from its own queued job,
+	 * which may queue only one more.
+	 */
 	public with sharing class NightlyCheck implements Schedulable {
 		public void execute(SchedulableContext context) {
-			requestSync();
-			ModuleAccessSyncs.requestAll();
+			ModuleAccessSyncs.requestAll(true);
 		}
 	}
 
@@ -94,6 +97,7 @@ public with sharing class TabAccessService {
 	private static String coreSetPrefix = 'BarnCRM_';
 
 	/** Whether this transaction has already queued a sync. */
+	@TestVisible
 	private static Boolean requested = false;
 
 	/**

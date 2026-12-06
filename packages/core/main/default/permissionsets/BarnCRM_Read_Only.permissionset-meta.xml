@@ -671,7 +671,7 @@
     <allowRead>true</allowRead>
     <modifyAllRecords>false</modifyAllRecords>
     <object>Automation_Setting__c</object>
-    <viewAllRecords>true</viewAllRecords>
+    <viewAllRecords>false</viewAllRecords>
   </objectPermissions>
   <objectPermissions>
     <allowCreate>false</allowCreate>
@@ -716,7 +716,7 @@
     <allowRead>true</allowRead>
     <modifyAllRecords>false</modifyAllRecords>
     <object>Error_Log__c</object>
-    <viewAllRecords>true</viewAllRecords>
+    <viewAllRecords>false</viewAllRecords>
   </objectPermissions>
   <objectPermissions>
     <allowCreate>false</allowCreate>
@@ -743,7 +743,7 @@
     <allowRead>true</allowRead>
     <modifyAllRecords>false</modifyAllRecords>
     <object>Setting_Change__c</object>
-    <viewAllRecords>true</viewAllRecords>
+    <viewAllRecords>false</viewAllRecords>
   </objectPermissions>
   <recordTypeVisibilities>
     <recordType>Account.BarnCRM_Organization</recordType>
