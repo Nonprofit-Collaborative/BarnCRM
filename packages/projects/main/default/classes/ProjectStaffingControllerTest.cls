@@ -14,7 +14,7 @@ private class ProjectStaffingControllerTest {
 	private static void turnOn() {
 		SettingsService.saveValues(
 			ProjectsSettings.SETTINGS_OBJECT,
-			new Map<String, Object>{ 'Resources_Enabled__c' => true }
+			new Map<String, Object>{ 'PSA_Enabled__c' => true, 'Resources_Enabled__c' => true }
 		);
 	}
 

@@ -4,8 +4,12 @@
 
 The PSA (professional services automation) parts of BarnCRM Projects are for organizations that staff, bill or account for project work, such
 as a consultant running Salesforce implementations for clients, or a nonprofit that bills a
-partner for program work. Each part has its own setting and ships off, so nothing changes until
-you turn a part on. Turning Track time and budgets off hides every part.
+partner for program work. **Enable PSA** ships off and hides every part while it is off; with it
+on, each part still has its own setting and ships off, so nothing changes until you turn a part
+on. Turning Track time and budgets off also hides every part. Requests (staff-logged requests,
+shared comments and the Requests queue) stay available whether PSA is on or off. Turning PSA off
+hides the parts and keeps their records; a project's Actual Cost keeps following the Use rate
+cards setting, so no cost is recalculated.
 
 | Part | Setting | What you get |
 |---|---|---|
@@ -28,6 +32,7 @@ BarnCRM Settings, **Projects** (org-wide; a save shows **Saving...** for a few s
 
 | Setting | Default | What it does |
 |---|---|---|
+| Enable PSA | Off | Shows the PSA parts below, each still turned on by its own setting, and their tiles on Projects Home. Off: every part is hidden and its records are kept. |
 | Use rate cards | Off | Rates by person and role. Off: one Hourly Rate per project, as before. |
 | Approve time and expenses | Off | Timesheets and approvals. Off: time and expenses count as soon as they are saved. |
 | Track expenses | Off | The Project Expenses tab, Add Expense and expenses on the timesheet. |

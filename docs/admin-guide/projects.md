@@ -22,8 +22,9 @@ program launch, internal work or client work.
   a Projects at Risk card for any home page; and four reports.
 - **PSA**: rate cards, timesheets and approvals, expenses,
   resource management, invoices (with Pay Online through BarnCRM Payments when installed),
-  financials and recognized revenue, and change requests, each behind its own setting and off
-  until you turn it on. See [Projects PSA](projects-psa.md).
+  financials and recognized revenue, and change requests, shown only while **Enable PSA** is on
+  (off by default), each behind its own setting and off until you turn it on. Requests stay
+  available either way. See [Projects PSA](projects-psa.md).
 
 ## Install and Turn On
 

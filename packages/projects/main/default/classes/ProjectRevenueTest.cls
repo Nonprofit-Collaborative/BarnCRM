@@ -12,6 +12,7 @@ public class ProjectRevenueTest {
 	}
 
 	public static void revenue(Boolean turnedOn) {
+		ModuleSettings.setForTest('Projects_PSA_Enabled', true);
 		ModuleSettings.setForTest('Projects_Revenue_Enabled', turnedOn);
 		SettingsService.clearCaches();
 	}
