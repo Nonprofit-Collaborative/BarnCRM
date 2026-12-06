@@ -195,6 +195,7 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 | Appeals | [appeals.md](appeals.md) | BarnCRM Nonprofit |
 | Thank-Yous | [acknowledgments.md](acknowledgments.md) | BarnCRM Nonprofit |
 | Pledge reminders | [pledge-reminders.md](pledge-reminders.md) | BarnCRM Nonprofit |
+| Money from other modules as gifts (dues, tickets, grant payments) | [income-as-gifts.md](income-as-gifts.md) | BarnCRM Nonprofit |
 | Receipts and year-end statements | [receipts.md](receipts.md) | BarnCRM Nonprofit |
 | Donor levels | [donor-levels.md](donor-levels.md) | BarnCRM Nonprofit |
 | Stewardship plans | [stewardship-plans.md](stewardship-plans.md) | BarnCRM Nonprofit |

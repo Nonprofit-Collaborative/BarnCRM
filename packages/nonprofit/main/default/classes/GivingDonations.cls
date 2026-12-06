@@ -212,9 +212,9 @@ public with sharing class GivingDonations implements Callable {
 	/**
 	 * Records, through the staff Refund (`GiftService.refund`), the part of each gift's refunded
 	 * amount that its existing reversals do not hold yet; nothing when they already do, so a
-	 * repeated report records nothing twice.
+	 * repeated report records nothing twice. `IncomeGifts` refunds its gifts the same way.
 	 */
-	private static void reverse(Map<Id, Decimal> refunded) {
+	public static void reverse(Map<Id, Decimal> refunded) {
 		if (refunded.isEmpty()) {
 			return;
 		}

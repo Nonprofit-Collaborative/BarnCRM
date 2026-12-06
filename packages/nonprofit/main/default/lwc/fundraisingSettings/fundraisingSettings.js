@@ -135,9 +135,9 @@ export default class FundraisingSettings extends LightningElement {
 
   /** The sections this person may open, in the order the tabs show them. */
   get sections() {
-    return SECTIONS.filter((name) =>
-      name === CONNECTIONS ? this.canSeeConnections : this.may(name)
-    );
+    return SECTIONS.filter((name) => {
+      return name === CONNECTIONS ? this.canSeeConnections : this.may(name);
+    });
   }
 
   get hasAnySection() {

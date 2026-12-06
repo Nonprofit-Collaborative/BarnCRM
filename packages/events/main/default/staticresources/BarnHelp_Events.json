@@ -317,6 +317,7 @@
     "Events_Payment_NothingToPay": "This registration owes nothing, is already paid or is cancelled, so no payment link was made.",
     "Events_Payment_NotReady": "BarnCRM Payments is not installed, so no payment link can be made.",
     "Events_Payment_Description": "{0}: registration {1}",
+    "Events_Gift_BenefitDescription": "Tickets to {0}",
     "Events_Payment_LinkSent": "The payment link was emailed to the registrant.",
     "Events_Payment_OlderLinkApplied": "An older payment link for this registration was reported {0} (payment {1}), so the registration now follows that payment in place of payment {2}, and the newer link will not cancel it.",
     "Events_Payment_PaidTwice": "This registration was already paid, and payment {0} on another of its payment links was paid too. Refund payment {0} in Stripe or PayPal; the registration stays as it is.",

@@ -31,6 +31,7 @@ import ACTIONS_FOR from '@salesforce/label/c.Core_HouseholdMembersPanel_ActionsF
 import TICKET_OBJECT from '@salesforce/schema/Ticket_Type__c';
 import TICKET_EVENT from '@salesforce/schema/Ticket_Type__c.Event__c';
 import TICKET_PRICE from '@salesforce/schema/Ticket_Type__c.Price__c';
+import TICKET_FAIR_MARKET_VALUE from '@salesforce/schema/Ticket_Type__c.Fair_Market_Value__c';
 import TICKET_QUANTITY from '@salesforce/schema/Ticket_Type__c.Quantity__c';
 import TICKET_SALES_START from '@salesforce/schema/Ticket_Type__c.Sales_Start__c';
 import TICKET_SALES_END from '@salesforce/schema/Ticket_Type__c.Sales_End__c';
@@ -57,6 +58,7 @@ const TICKET_FIELDS = [
   'Name',
   ...[
     TICKET_PRICE,
+    TICKET_FAIR_MARKET_VALUE,
     TICKET_QUANTITY,
     TICKET_SALES_START,
     TICKET_SALES_END,

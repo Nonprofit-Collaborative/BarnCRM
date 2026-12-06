@@ -344,6 +344,11 @@
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
+    <field>Ticket_Type__c.Fair_Market_Value__c</field>
+    <readable>true</readable>
+  </fieldPermissions>
+  <fieldPermissions>
+    <editable>false</editable>
     <field>Ticket_Type__c.Quantity__c</field>
     <readable>true</readable>
   </fieldPermissions>
