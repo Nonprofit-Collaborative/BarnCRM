@@ -5,7 +5,7 @@
  *
  * Passes, in order: Setting Change, Merge Journal, then finished imports and bulk jobs
  * whose undo window has closed (their journal and rows before the batch itself, so no single
- * delete cascades through thousands of children), then Field Utilization Snapshot, Error
+ * delete cascades through thousands of children), then Error
  * Log entries (whatever their status, and 0 days keeps every entry) and the staged rows of
  * complete imports by the Delete Import Rows choice (an uncommitted preview keeps its rows
  * at least 30 days), then Field History. An import left in Draft, Parsing or Dry run is
@@ -59,13 +59,11 @@ public without sharing class RecordRetentionBatch implements Database.Batchable<
 	@TestVisible
 	private static final Integer IMPORT_BATCHES = 4;
 	@TestVisible
-	private static final Integer FIELD_UTILIZATION = 5;
+	private static final Integer ERROR_LOG = 5;
 	@TestVisible
-	private static final Integer ERROR_LOG = 6;
+	private static final Integer IMPORT_ROW_CHOICE = 6;
 	@TestVisible
-	private static final Integer IMPORT_ROW_CHOICE = 7;
-	@TestVisible
-	private static final Integer FIELD_HISTORY = 8;
+	private static final Integer FIELD_HISTORY = 7;
 
 	/** False in a test that runs one pass and checks it. */
 	@TestVisible
@@ -154,10 +152,10 @@ public without sharing class RecordRetentionBatch implements Database.Batchable<
 		if (pass == SETTING_CHANGES) {
 			return 'SELECT Id FROM Setting_Change__c WHERE Changed_At__c < :cutoff ORDER BY Changed_At__c';
 		} else if (pass == MERGE_JOURNAL) {
-			// Merge rows only: the Run Log's other kinds (receipt, acknowledgment and territory runs
+			// Merge rows only: the Run Log's other kinds (receipt and acknowledgment runs
 			// included) are kept until deleted.
 			return 'SELECT Id FROM Merge_Journal__c WHERE Kind__c = \'' +
-				AutoMergeService.KIND_MERGE +
+				MergeRuleService.KIND_MERGE +
 				'\' AND CreatedDate < :cutoff ORDER BY CreatedDate';
 		} else if (pass == IMPORT_JOURNAL) {
 			return 'SELECT Id FROM Import_Journal__c WHERE ' + batchDone;
@@ -172,13 +170,11 @@ public without sharing class RecordRetentionBatch implements Database.Batchable<
 		String keepAll = daysFor(pass) == null ? 'Id = null AND ' : '';
 		if (pass == ERROR_LOG) {
 			return 'SELECT Id FROM Error_Log__c WHERE ' + keepAll + 'CreatedDate < :cutoff';
-		} else if (pass == IMPORT_ROW_CHOICE) {
-			return 'SELECT Id FROM Import_Row__c WHERE ' +
-				keepAll +
-				'((Import_Batch__r.Status__c IN :complete AND Import_Batch__r.Completed_At__c <= :cutoff)' +
-				' OR (Import_Batch__r.Status__c = :preview AND Import_Batch__r.Completed_At__c < :previewCutoff))';
 		}
-		return 'SELECT Id FROM Field_Utilization_Snapshot__c WHERE Taken_At__c < :cutoff ORDER BY Taken_At__c';
+		return 'SELECT Id FROM Import_Row__c WHERE ' +
+			keepAll +
+			'((Import_Batch__r.Status__c IN :complete AND Import_Batch__r.Completed_At__c <= :cutoff)' +
+			' OR (Import_Batch__r.Status__c = :preview AND Import_Batch__r.Completed_At__c < :previewCutoff))';
 	}
 
 	/** The days a pass keeps its rows; null keeps them all. */
@@ -187,8 +183,6 @@ public without sharing class RecordRetentionBatch implements Database.Batchable<
 			return settingChangeDays();
 		} else if (pass == MERGE_JOURNAL) {
 			return mergeJournalDays();
-		} else if (pass == FIELD_UTILIZATION) {
-			return fieldUtilizationDays();
 		} else if (pass == ERROR_LOG) {
 			return errorLogDays();
 		} else if (pass == IMPORT_ROW_CHOICE) {
@@ -232,10 +226,6 @@ public without sharing class RecordRetentionBatch implements Database.Batchable<
 
 	public static Integer importHistoryDays() {
 		return days('Import_History_Retention_Days__c', 365, 30);
-	}
-
-	public static Integer fieldUtilizationDays() {
-		return days('Field_Utilization_Retention_Days__c', 730, 90);
 	}
 
 	public static Integer fieldHistoryDays() {

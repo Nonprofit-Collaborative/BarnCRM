@@ -1,13 +1,13 @@
 /**
  * BarnCRM's nightly run: its steps, their switches and last results, its one schedule, and the
  * adoption of the separate schedules it replaced. `NightlyRun` runs the steps; this class is everything else, and what
- * every page, Health Check and the install steps call.
+ * every page, Org Checkup and the install steps call.
  *
  * Steps are Core's own plus those of each module whose catalog row registers a
  * `NightlyStepProvider` (`ModuleExtensions`), asked in catalog order. A provider that
  * is missing or cannot be built is skipped; one that throws is skipped and logged.
  *
- * Switches and results are rows of `Nightly_Job__c`, one per step key plus one for the run,
+ * Switches and results are rows of `BarnCRM_State__c`, one per step key plus one for the run,
  * read once per transaction and written in system mode: they are the package's own
  * bookkeeping, and the run writes them as whoever scheduled it.
  */
@@ -43,7 +43,7 @@ public with sharing class NightlyJobs {
 	private static List<NightlyStep> stepsOverride;
 
 	/** The rows by key, read once per transaction; null until asked. */
-	private static Map<String, Nightly_Job__c> rowsByKey;
+	private static Map<String, BarnCRM_State__c> rowsByKey;
 
 	/** The steps, built once per transaction; null until asked. */
 	private static List<NightlyStep> builtSteps;
@@ -52,7 +52,6 @@ public with sharing class NightlyJobs {
 	 * Sets `stepsOverride` from a module's test, where `@TestVisible` does not reach once the
 	 * packages are separate. Does nothing outside a test.
 	 */
-	@NamespaceAccessible
 	public static void overrideStepsForTest(List<NightlyStep> steps) {
 		if (Test.isRunningTest()) {
 			stepsOverride = steps;
@@ -116,13 +115,10 @@ public with sharing class NightlyJobs {
 
 	private static List<NightlyStep> coreSteps() {
 		return new List<NightlyStep>{
+			TabAccessService.step(),
 			SeasonalAddressScheduler.step(),
 			RecordRetentionBatch.step(),
-			SetupChangeCopyJob.step(),
 			EmptyHouseholdTidyScheduler.step(),
-			BackupSetSchedule.step(),
-			EngagementScoreJob.step(),
-			ArchiveRulesStep.step(),
 			ErrorDigestScheduler.step()
 		};
 	}
@@ -168,7 +164,7 @@ public with sharing class NightlyJobs {
 	 */
 	@NamespaceAccessible
 	public static Boolean isSwitchedOn(String key, Boolean shippedOn) {
-		Nightly_Job__c saved = rows().get(rowKey(key));
+		BarnCRM_State__c saved = rows().get(rowKey(key));
 		if (saved == null || String.isBlank(saved.Switch__c)) {
 			return shippedOn == true;
 		}
@@ -210,9 +206,9 @@ public with sharing class NightlyJobs {
 	}
 
 	private static void saveSwitch(String key, String value) {
-		Nightly_Job__c row = rowFor(key);
+		BarnCRM_State__c row = rowFor(key);
 		row.Switch__c = value;
-		save(new List<Nightly_Job__c>{ row });
+		save(new List<BarnCRM_State__c>{ row });
 	}
 
 	// -------------------------------------------------------------------------------------
@@ -225,10 +221,37 @@ public with sharing class NightlyJobs {
 		return ScheduledJobSelector.isScheduled(jobName());
 	}
 
-	/** Schedules the nightly run, or does nothing when it is already scheduled. */
+	/**
+	 * Schedules the nightly run, or does nothing when it is already scheduled. Stops the jobs
+	 * no BarnCRM class schedules first (`stopRetired`).
+	 */
 	@NamespaceAccessible
 	public static Id start() {
+		stopRetired();
 		return ScheduledJobSelector.ensure(jobName(), NIGHTLY_CRON, new NightlyRun());
+	}
+
+	/**
+	 * Scheduled job names no BarnCRM class schedules, whose work the nightly run does. An org can
+	 * still have one: it would keep running outside the Nightly Jobs page, and its class would
+	 * block a deploy of the classes it calls. Stopped at every install and upgrade and whenever
+	 * the nightly run is scheduled. Matched as job names are, ignoring case.
+	 */
+	@TestVisible
+	private static final List<String> RETIRED_JOB_NAMES = new List<String>{
+		'BarnCRM Tab Access Check',
+		'BarnCRM Mirror: case requests hourly'
+	};
+
+	/** Stops each job named in `RETIRED_JOB_NAMES` that is still scheduled. Never throws. */
+	public static void stopRetired() {
+		for (String name : RETIRED_JOB_NAMES) {
+			try {
+				ScheduledJobSelector.stopNamed(name);
+			} catch (Exception e) {
+				ErrorLogger.log(e, ERROR_CONTEXT);
+			}
+		}
 	}
 
 	/**
@@ -250,41 +273,36 @@ public with sharing class NightlyJobs {
 
 	/** When the step with this key last started, or null when it never has. */
 	public static Datetime lastStarted(String key) {
-		Nightly_Job__c row = rows().get(rowKey(key));
+		BarnCRM_State__c row = rows().get(rowKey(key));
 		return row == null ? null : row.Last_Started__c;
 	}
 
 	// -------------------------------------------------------------------------------------
-	// Health Check
+	// Org Checkup
 	// -------------------------------------------------------------------------------------
 
-	/** The labels of what is not scheduled: the nightly run and the hourly tab access check. */
+	/** The labels of what is not scheduled: the nightly run. */
 	public static List<String> unscheduledLabels() {
 		List<String> labels = new List<String>();
 		if (!isScheduled()) {
 			labels.add(System.Label.Core_NightlyJobs_Title);
 		}
-		if (!TabAccessScheduler.isScheduled()) {
-			labels.add(System.Label.Core_HealthCheck_JobTabAccess);
-		}
 		return labels;
 	}
 
 	/**
-	 * Schedules the nightly run and the hourly check where they
-	 * are missing. Returns the labels of those that were missing.
+	 * Schedules the nightly run where it is missing. Returns the labels of what was missing.
 	 */
 	public static List<String> scheduleAll() {
 		List<String> scheduled = unscheduledLabels();
 		start();
-		TabAccessScheduler.start();
 		return scheduled;
 	}
 
 	/**
 	 * Stops each named job and schedules it again to run as the running user, for jobs whose
 	 * owner was deactivated: such a job stops running but keeps its trigger, so it
-	 * reads as scheduled. The nightly run and the hourly check are scheduled again by
+	 * reads as scheduled. The nightly run is scheduled again by
 	 * `scheduleAll`, and the end of a running automation pause by AutomationResumeJob. Returns
 	 * the names that are not scheduled afterwards.
 	 */
@@ -314,12 +332,12 @@ public with sharing class NightlyJobs {
 	 * Every job row by key (matched as job names are, ignoring case and spacing). State and Seen
 	 * rows share the object and are not jobs (SettingsState), so they are left out.
 	 */
-	public static Map<String, Nightly_Job__c> rows() {
+	public static Map<String, BarnCRM_State__c> rows() {
 		if (rowsByKey == null) {
-			rowsByKey = new Map<String, Nightly_Job__c>();
-			for (Nightly_Job__c row : [
+			rowsByKey = new Map<String, BarnCRM_State__c>();
+			for (BarnCRM_State__c row : [
 				SELECT Id, Name, Switch__c, Last_Started__c, Last_Finished__c, Last_Outcome__c, Last_Message__c
-				FROM Nightly_Job__c
+				FROM BarnCRM_State__c
 				WHERE Kind__c = NULL OR Kind__c = 'Job'
 				WITH SYSTEM_MODE
 				ORDER BY CreatedDate
@@ -332,17 +350,17 @@ public with sharing class NightlyJobs {
 	}
 
 	/** The row for this key, made (not saved) when there is none yet. */
-	public static Nightly_Job__c rowFor(String key) {
-		Nightly_Job__c row = rows().get(rowKey(key));
+	public static BarnCRM_State__c rowFor(String key) {
+		BarnCRM_State__c row = rows().get(rowKey(key));
 		if (row == null) {
-			row = new Nightly_Job__c(Name = key.left(80), Kind__c = 'Job');
+			row = new BarnCRM_State__c(Name = key.left(80), Kind__c = 'Job');
 			rowsByKey.put(rowKey(key), row);
 		}
 		return row;
 	}
 
 	/** Saves rows in system mode; a failure is logged, never thrown, so a run goes on. */
-	public static void save(List<Nightly_Job__c> changed) {
+	public static void save(List<BarnCRM_State__c> changed) {
 		if (changed == null || changed.isEmpty()) {
 			return;
 		}

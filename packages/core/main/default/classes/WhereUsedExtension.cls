@@ -1,7 +1,7 @@
 /**
  * The seam a dependent package uses to add its own setup records to Where Used, without
  * Core depending on it: the same mechanism as `HealthCheckExtension`, found
- * by `WhereUsedExtensions` with `Type.forName`.
+ * by `ModuleExtensions` from the module's catalog row.
  *
  * An implementation lists the records of its own that name the target, using the target's
  * `matchesPath`, `matchesFilter` and `isObject` so every package reads a field path the same way.

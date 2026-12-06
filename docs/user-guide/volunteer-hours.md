@@ -37,7 +37,9 @@ coordinator approves it (if your organization requires approval).
 
 In the **BarnCRM Console** app, a person's page has a **Volunteering at a Glance** card with their
 **Volunteer Hours This Year** and **Last Volunteer Date**. Its **Log Hours** button opens the
-same form on them, and after **Save** you are back on their page.
+same form on them, and after **Save** you are back on their page. An organization's page has
+the card too when its people volunteered this year: their approved hours, how many volunteered
+and the last date.
 
 ## To Log Hours by Hand
 

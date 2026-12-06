@@ -5,8 +5,7 @@
  * module in the same transaction as the person it matched or created.
  *
  * Found by `FormAttachmentExtensions` with `NamespaceUtil.resolveType`, the mechanism of
- * `HealthCheckExtensions`, `WhereUsedExtensions` and
- * `RecordGlanceExtensions`. Everything runs with the person's own access.
+ * every seam registered in a module's catalog row (`ModuleExtensions`). Everything runs with the person's own access.
  */
 @NamespaceAccessible
 public interface FormAttachmentExtension {

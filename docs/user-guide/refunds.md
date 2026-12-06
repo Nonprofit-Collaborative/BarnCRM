@@ -65,5 +65,5 @@ Totals are recalculated by BarnCRM, sometimes a little later. **Totals Last Upda
 
 ## Related
 
-- [Entering gifts](gifts.md), [Pledges and recurring gifts](commitments.md), [Receipts and acknowledgments](receipts-and-acknowledgments.md)
+- [Entering gifts](gifts.md), [Pledges and recurring gifts](commitments.md), [Receipts and thank-yous](receipts-and-acknowledgments.md)
 - Admin Guide: [Refunds](../admin-guide/refunds.md), [Soft credits](../admin-guide/soft-credits.md), [Matching gifts](../admin-guide/matching-gifts.md), [Posting and closed periods](../admin-guide/posting-and-closed-periods.md)

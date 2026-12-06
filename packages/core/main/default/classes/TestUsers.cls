@@ -53,14 +53,11 @@ public class TestUsers {
 		'Logic_Models_Admin',
 		'Funders_Admin',
 		'Forms_Admin',
-		'Contact_Point_Sync_Admin',
 		'Events_Admin',
 		'Portal_Admin',
 		'Corporate_Hub_Admin',
 		'Payments_Admin',
-		'LWC_Builder_Admin',
 		'Scholarships_Admin',
-		'Territory_Admin',
 		'Memberships_Admin',
 		'Projects_Admin',
 		'Address_Verification_Admin',
@@ -69,9 +66,9 @@ public class TestUsers {
 	};
 
 	/**
-	 * The admin sets of the modules a module depends on, which its admins hold too: Giving
-	 * depends on the Rollup Builder module and reads its definitions, so a Giving
-	 * admin in a test holds Rollup Builder Admin, as an installing administrator does.
+	 * The admin sets of the tools a module depends on, which its admins hold too: Giving
+	 * reads Rollup Builder's definitions, so a Giving admin in a test holds Rollup Builder
+	 * Admin, as an installing administrator does.
 	 */
 	private static final Map<String, List<String>> REQUIRED_ADMINS = new Map<String, List<String>>{
 		'Giving_Admin' => new List<String>{ 'Rollup_Builder_Admin' }
@@ -1139,8 +1136,7 @@ public class TestUsers {
 
 	/**
 	 * Read and Edit on the Individual object and every field of it, as `grantAccess` entries: the
-	 * record access a person erasure needs where the org links people to Individuals (Contact Point
-	 * Sync makes them). BarnCRM Erase People carries no record access: the erasure runs with the
+	 * record access a person erasure needs where the org links people to Individuals. BarnCRM Erase People carries no record access: the erasure runs with the
 	 * eraser's own, which an administrator's profile gives in a customer org.
 	 */
 	@NamespaceAccessible

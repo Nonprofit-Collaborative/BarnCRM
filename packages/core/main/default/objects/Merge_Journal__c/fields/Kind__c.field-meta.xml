@@ -2,7 +2,7 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
   <fullName>Kind__c</fullName>
   <description
-  >Which tool or job wrote the row: Merge (one merge, undone from it), Scan (a read of the org's automation), Deactivation (a run of Deactivate Org Flows and Validation Rules), Migration (one administrator's progress through a Migration Kit), Household Adoption (one Account adopted as a household), Connection (one key replaced on a BarnCRM Connector connection), Receipt Run (one receipt or statement run, Giving), Acknowledgment Run (one acknowledgment send, Giving) or Territory Run (one territory preview or assignment). Every query reads one kind.</description>
+  >Which tool or job wrote the row: Merge (one merge, undone from it), Migration (one administrator's progress through a Migration Kit), Household Adoption (one Account adopted as a household), Connection (one key replaced on a BarnCRM Integration Builder connection), Receipt Run (one receipt or statement run, Giving) or Acknowledgment Run (one acknowledgment send, Giving). Every query reads one kind.</description>
   <label>Kind</label>
   <required>false</required>
   <trackTrending>false</trackTrending>
@@ -15,16 +15,6 @@
         <fullName>Merge</fullName>
         <default>false</default>
         <label>Merge</label>
-      </value>
-      <value>
-        <fullName>Scan</fullName>
-        <default>false</default>
-        <label>Scan</label>
-      </value>
-      <value>
-        <fullName>Deactivation</fullName>
-        <default>false</default>
-        <label>Deactivation</label>
       </value>
       <value>
         <fullName>Migration</fullName>
@@ -49,12 +39,7 @@
       <value>
         <fullName>Acknowledgment Run</fullName>
         <default>false</default>
-        <label>Acknowledgment Run</label>
-      </value>
-      <value>
-        <fullName>Territory Run</fullName>
-        <default>false</default>
-        <label>Territory Run</label>
+        <label>Thank-You Run</label>
       </value>
     </valueSetDefinition>
   </valueSet>

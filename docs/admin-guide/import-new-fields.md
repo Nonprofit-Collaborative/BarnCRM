@@ -46,11 +46,11 @@ to copy, with the steps to create the field in Setup, and **Refresh Fields** to 
 
 ## 4. Who Gets Access
 
-| Permission set | Access |
+| Role | Access |
 |---|---|
 | BarnCRM Admin | Read and edit |
-| BarnCRM Staff | Read and edit |
-| BarnCRM Read Only | Read |
+| Team Member | Read and edit |
+| Read Only | Read |
 | The permission set you choose (optional) | Read and edit |
 
 A permission set that cannot read the object is skipped, and the Error Log says so. Page
@@ -72,8 +72,8 @@ record page.
 - **"The BarnCRM org connection points to ..., not this org."** Someone changed the URL of
   **BarnCRM: this org** in Setup. BarnCRM sends your session only to your own org, so it sent
   nothing. Set the URL back to your org's My Domain address (the message gives it). The same
-  check covers the Automation tab, the Duplicate Rules Starter, report subscriptions and the
-  Connector's integration user setup.
+  check covers the Automation Control tab, the Duplicate Rules Starter and the
+  Integration Builder's integration user setup.
 - **"Salesforce refused the field."** The message names what Salesforce refused (for example,
   the org's custom field limit). The Error Log keeps the full detail.
 - **Production first.** A new field is a change to the org. Try it in a sandbox if your org

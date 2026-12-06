@@ -52,13 +52,13 @@ private class RecordRetentionBatchTest {
 	@IsTest
 	static void mergeJournalPastItsDaysIsDeleted() {
 		System.runAs(TestUsers.admin()) {
-			Merge_Journal__c old = new Merge_Journal__c(Kind__c = AutoMergeService.KIND_MERGE, Merged_Name__c = 'Old');
+			Merge_Journal__c old = new Merge_Journal__c(Kind__c = MergeRuleService.KIND_MERGE, Merged_Name__c = 'Old');
 			Merge_Journal__c recent = new Merge_Journal__c(
-				Kind__c = AutoMergeService.KIND_MERGE,
+				Kind__c = MergeRuleService.KIND_MERGE,
 				Merged_Name__c = 'Recent'
 			);
 			// An old row of another admin tool shares the object and is kept until deleted.
-			Merge_Journal__c oldSnapshot = new Merge_Journal__c(Kind__c = 'Deactivation', Status__c = 'Done');
+			Merge_Journal__c oldSnapshot = new Merge_Journal__c(Kind__c = 'Migration', Status__c = 'Complete');
 			insert as system new List<Merge_Journal__c>{ old, recent, oldSnapshot };
 			Test.setCreatedDate(old.Id, Datetime.now().addDays(-366));
 			Test.setCreatedDate(oldSnapshot.Id, Datetime.now().addDays(-366));
@@ -262,35 +262,6 @@ private class RecordRetentionBatchTest {
 				],
 				'Every entry is kept'
 			);
-		}
-	}
-
-	@IsTest
-	static void fieldUseCountsPastTheirDaysAreDeleted() {
-		System.runAs(TestUsers.admin()) {
-			Field_Utilization_Snapshot__c old = new Field_Utilization_Snapshot__c(
-				Object_Name__c = 'Account',
-				Field_Name__c = 'Name',
-				Taken_At__c = Datetime.now().addDays(-800)
-			);
-			Field_Utilization_Snapshot__c recent = new Field_Utilization_Snapshot__c(
-				Object_Name__c = 'Account',
-				Field_Name__c = 'Name',
-				Taken_At__c = Datetime.now().addDays(-1)
-			);
-			insert as system new List<Field_Utilization_Snapshot__c>{ old, recent };
-
-			Test.startTest();
-			runPass(RecordRetentionBatch.FIELD_UTILIZATION);
-			Test.stopTest();
-
-			List<Field_Utilization_Snapshot__c> left = [
-				SELECT Id
-				FROM Field_Utilization_Snapshot__c
-				WITH SYSTEM_MODE
-			];
-			Assert.areEqual(1, left.size(), 'Only the count past 730 days is deleted');
-			Assert.areEqual(recent.Id, left[0].Id, 'The recent count is kept');
 		}
 	}
 

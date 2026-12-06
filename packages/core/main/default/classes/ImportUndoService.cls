@@ -54,7 +54,6 @@ public with sharing class ImportUndoService {
 			return total;
 		}
 
-		@NamespaceAccessible
 		public String getReason() {
 			return reason;
 		}
@@ -89,11 +88,6 @@ public with sharing class ImportUndoService {
 		// mark it Undone and bring nothing back.
 		if (BulkDeleteService.OPERATION_DELETE.equals(batch.Operation__c)) {
 			view.reason = BarnHelp.text('Core', 'Core_Import_UndoErrorBulkDelete');
-			return view;
-		}
-		// A field access change puts permission rows back, on the Field Access Manager.
-		if (ImportBatchService.OPERATION_ACCESS.equals(batch.Operation__c)) {
-			view.reason = BarnHelp.text('Core', 'Core_Import_UndoErrorAccessChange');
 			return view;
 		}
 		countTagged(batch.Id, view);

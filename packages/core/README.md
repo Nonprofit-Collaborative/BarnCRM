@@ -1,206 +1,147 @@
 # BarnCRM Core
 
-Core is the foundation package. Every other BarnCRM module depends on it, and it depends on
-nothing else. It contains no Opportunity, Campaign, Case, Lead, Person Account, or Industries
-object references: those live only in the Mirror module, behind dynamic Apex.
+Core is the foundation package: people, households, relationships, affiliations and addresses,
+the BarnCRM apps, BarnCRM Settings, Module Manager, imports, Record Finder and bulk tools,
+duplicate review, Org Checkup, the Error Log, Governance Hub, Rollup Builder, Payments, Sample
+Data, and the trigger, settings and document template seams every module builds on. It runs on a
+Platform-only org and names no module: it reaches a module only by name at run time.
 
-## What Core contains
+## Depends On
 
-- **Constituent model**: Contacts, Accounts (the Household record type; organizations on the
-  record type the org chooses, read through `AccountKinds`),
-  Household membership (contact mode and junction mode via `HouseholdService`),
-  Relationships, Affiliations, and Addresses (`Address__c`).
-- **BarnCRM app**: the Lightning app and its tabs (Home, Households, Contacts,
-  Organizations, Import, Reports, BarnCRM Settings). Each module adds its own tabs (Volunteers, for
-  example) when it is installed.
-- **Settings framework**: the BarnCRM Settings console (LWC-based), protected hierarchy
-  Custom Settings for simple toggles, custom objects for structured configuration, and Custom
-  Metadata Types for package-shipped defaults. The console's rows come from
-  `Setting_Definition__mdt`, so a feature adds its settings to the console by shipping rows
-  rather than by editing the console.
+Nothing. Every other package depends on Core, so it installs first.
+`scripts/org/deploy-packages.sh <alias> --core-only` deploys it alone.
 
-  **No Platform Cache.** Settings and the shipped custom metadata are read through the
-  platform's own caches (`getOrgDefaults()` and custom metadata `getAll()`), which cost no
-  query and are refreshed when a save commits, plus a per-transaction static cache that every
-  write clears. Core ships no cache partition and needs no cache allocation.
-- **Trigger framework**: one trigger per object, bypassable handlers, a pause-all switch.
-- **Error Log** (`Error_Log__c`): every caught exception with context, user, record, and a
-  plain-language message, published as a platform event so the entry survives the rollback it
-  documents.
-- **Rollup seam**: `RollupEngineExtension`, the interface Core's saves and merges call to
-  recalculate totals, and `RollupFilterParser`, the filter grammar Core's saved queries share.
-  The engine itself, `Rollup_Definition__c` and the Rollup Builder are the BarnCRM Rollup
-  Builder module (`packages/rollups`); without it Core's calls do nothing.
-- **Import framework**: `Import_Template__c`, `Import_Batch__c`, `Import_Row__c`, and the
-  wizard that lets an admin load a spreadsheet without a consultant.
-- **Health Check**: org shape and license detection, missing permission assignments, orphaned
-  records, coexistence conflicts, and the checks modules add through `HealthCheckExtension`
-  (rollup schedule staleness comes from the Rollup Builder module).
+## Links
 
-## Trigger framework
+- Admin Guide: [Index](../../docs/admin-guide/README.md),
+  [Getting Started](../../docs/admin-guide/getting-started.md),
+  [BarnCRM Settings](../../docs/admin-guide/barncrm-settings.md),
+  [Module Manager](../../docs/admin-guide/module-manager.md),
+  [Rollups](../../docs/admin-guide/rollups.md), [Payments](../../docs/admin-guide/payments.md)
+- Feature catalog: [Core](../../docs/barncrm-features.md#core)
+- Contributor guide: [CI](../../docs/contributor-guide/ci.md),
+  [Dynamic Apex and the trigger framework](../../docs/contributor-guide/dynamic-apex.md),
+  [Module settings](../../docs/contributor-guide/module-settings.md),
+  [UX kit](../../docs/contributor-guide/ux-kit.md),
+  [Repeating schedules](../../docs/contributor-guide/repeating-schedules.md)
 
-One trigger per object, one line in it, and every automation switchable from the app.
+## Rollup Builder
+
+The rollup engine and the Rollup Builder: totals on households, people, organizations and module
+records, calculated from definitions an administrator creates in the app, instantly, every night
+or both, with a retry queue and a full nightly run. It is a Core tool with its own switch in
+BarnCRM Settings (Turn on Rollup Builder), on by default. While it is off its automations and
+nightly step do not run and its settings are hidden. Core's saves and merges reach it through the
+`RollupEngineExtension` seam.
+
+## Payments
+
+Takes payments through the organization's own Stripe or PayPal account on the processor's hosted
+checkout page, records each as a payment with one status flow, and receives the processors'
+webhooks on the org's Salesforce Site. BarnCRM holds no money and stores no card data or secret.
+It is a Core tool with its own switch in BarnCRM Settings (Turn on Payments), on by default and
+shown only while a module that takes payments (Fundraising, Events, Memberships, Projects) is
+installed; otherwise it counts as off. Modules that charge reach it only through the seam below.
+
+### The Payment Seam
+
+A module that charges never names a Payments class or object at compile time, and Payments never
+names it. Both directions are `System.Callable` classes found by name, passing plain maps.
+
+#### Starting a Checkout
 
 ```apex
-trigger ContactTrigger on Contact(
-    before insert,
-    after insert,
-    before update,
-    after update,
-    before delete,
-    after delete,
-    after undelete
-) {
-    TriggerDispatcher.run('Contact');
+Callable payments = (Callable) NamespaceUtil.build('PaymentsApi', Callable.class, 'MyModule');
+if (payments == null || payments.call('isReady', new Map<String, Object>()) != true) {
+	// Payments is off or has no processor keys: hide the paid option.
 }
+Map<String, Object> started = (Map<String, Object>) payments.call('startCheckout', new Map<String, Object>{
+	'amount' => 40.00,                         // required, over zero
+	'description' => 'Spring Gala: 2 tickets', // required, shown on the checkout page
+	'successUrl' => 'https://example.org/paid',     // required, https
+	'cancelUrl' => 'https://example.org/cancelled', // required, https
+	'currency' => 'USD',              // optional, default the setting
+	'processor' => 'Stripe',          // optional, Stripe or PayPal, default the setting
+	'payerName' => 'Ana Rivera',      // optional
+	'payerEmail' => 'ana@example.org',// optional, prefilled on Stripe
+	'personId' => contactId,          // optional, a Contact id
+	'sourceRecordId' => registration.Id, // optional, your record
+	'listener' => 'EventPaymentListener', // optional, your Callable class
+	'detail' => installmentId          // optional, kept as the payment's detail until the processor's
+});
+// started: { paymentId, checkoutUrl, status ('Pending'), reference }
 ```
 
-That is the whole trigger. The dispatcher reads `Automation_Registry__mdt` for that object, in
-`Execution_Order__c` order, builds each `Handler_Class__c` with `Type.forName` (qualified with the
-running package's namespace, falling back to the bare name when there is none), and runs each one.
-A module ships its handler class and its registry record and never edits another
-feature's trigger or handler. A handler that cannot be built is skipped with a warning in the
-Error Log: one broken automation does not stop a person saving a record.
+- It makes the processor callout before it writes the payment, so call it **before your own
+  writes** in the transaction (for example from its own controller call), then store
+  `paymentId` on your record and send the payer to `checkoutUrl`.
+- A bad argument, missing keys, Payments turned off or a processor refusal throws
+  `PaymentsApi.PaymentException` with a message fit to show the person; the cause is in the
+  Error Log.
+- It works for a Site guest (a public page): the payment is written in system mode. It is Apex
+  only; never expose it to a page directly.
 
-`TriggerDispatcher.run(new ContactTriggerHandler())` remains, for tests and for an object with
-exactly one handler.
+Other calls: `call('getPayment', new Map<String, Object>{ 'paymentId' => id })` returns the
+payment map below (null when not found); `call('isReady', new Map<String, Object>{ 'processor' =>
+'PayPal' })` returns true when Payments is on and that processor's keys are set; `call('countRecent', new
+Map<String, Object>{ 'sourceRecordId' => id, 'minutes' => 10, 'status' => 'Pending' })` returns
+how many payments for your record were started in the last minutes (default 60), of that status
+if given (a count only, so a public page may ask it, for example to refuse card testing).
 
-A handler extends `TriggerHandler` and overrides only the contexts it needs. **Every context
-method takes no arguments, and the handler reads its own records from the trigger context.** That
-is the contract every feature module is written against:
+#### Automatic Recurring Payments
 
-```apex
-public class ContactTriggerHandler extends TriggerHandler {
-    public override void beforeInsert() {
-        for (Contact person : (List<Contact>) Trigger.new) {
-            person.LastName = person.LastName.trim();
-        }
-    }
+With the setting **Automatic recurring payments** on, `startCheckout` with `'interval' =>
+'month'` (`week`, `month` or `year`) and `'intervalCount' => 1` (1 to 12) starts a Stripe
+subscription instead of one payment; with it off, or with PayPal, both keys are ignored and the
+checkout is one payment. Ask first with `call('isReady', new Map<String, Object>{ 'recurring' =>
+true })`, true only when the processor is Stripe, its keys are set and the setting is on. The
+first payment gains a Subscription Id once paid; each later charge Stripe reports paid is a new
+payment, copied from the first, told to your listener as usual. `call('updateCard', new
+Map<String, Object>{ 'subscriptionId' => 'sub_...', 'customerId' => 'cus_...', 'returnUrl' =>
+'https://...' })` returns `{ url }`, Stripe's own page for a new card. Your listener is also told,
+once per run, `call('subscriptionsChanged', new Map<String, Object>{ 'changes' => [change, ...]
+})`, each change `{ subscriptionId, customerId, sourceRecordId, personId, processor, mode, event,
+eventKey, eventDate, amount, cardExpires, detail }` with `event` one of `chargeSucceeded`,
+`chargeFailed`, `cardUpdated`, `cancelled`. `eventKey` is the processor event's unique key: use
+it to record each change once. It runs in a savepoint like `paymentsChanged`.
 
-    public override void afterUpdate() {
-        HouseholdNamingService.rename(Trigger.newMap.keySet());
-    }
-}
-```
+#### Being Told of a Change
 
-The seven overridable methods are `beforeInsert()`, `afterInsert()`, `beforeUpdate()`,
-`afterUpdate()`, `beforeDelete()`, `afterDelete()`, and `afterUndelete()`, plus `getName()`, which
-returns the automation's stable name and defaults to the class name with any namespace stripped.
-The bodies read `Trigger.new`, `Trigger.old`, `Trigger.newMap`, and `Trigger.oldMap`.
+Give `listener` the name of a class of yours that implements `System.Callable`, with a public
+no-argument constructor (and `@NamespaceAccessible` once packaged). When a payment's status or
+refunded amount changes, the processing job first calls your class once for the whole run,
+`call('paymentsChanged', new Map<String, Object>{ 'payments' => [payment, ...] })`, with every
+changed payment of yours. Answer `true` when you handled them, which keeps a run of many
+payments inside the limits (one query for all, not one per payment). Answer anything else (a
+listener written before this form answers null) and it calls `call('paymentChanged', payment)`
+once per payment instead. Each payment map holds:
 
-Outside a trigger those collections are null, so a unit test that wants to drive a handler without
-inserting records sets the `TriggerHandler` test overrides and the handler reads them through the
-matching accessor:
+| Key | Value |
+|---|---|
+| `paymentId` | The payment's id |
+| `sourceRecordId` | Your record, as you passed it |
+| `personId` | The Contact id, if given |
+| `status` | `Pending`, `Paid`, `Failed`, `Refunded` or `Cancelled` |
+| `previousStatus` | The status before |
+| `amount`, `amountRefunded` | Decimals |
+| `currency` | Three letters |
+| `processor`, `mode` | `Stripe` or `PayPal`; `Test` or `Live` |
+| `paidAt` | Datetime or null |
+| `detail` | The processor's failure, refund or cancellation reason, or null |
 
-```apex
-TriggerHandler.testNew = (List<SObject>) records;
-TriggerHandler.testNewMap = new Map<Id, SObject>(records);
-TriggerDispatcher.run(new ContactTriggerHandler(), context);
-```
+- It runs as the administrator who scheduled processing, in user mode, inside a savepoint: if
+  your listener throws, your writes are undone and the failure logged, and the payment keeps its
+  new status. A failed `paymentsChanged` is followed by `paymentChanged` for each payment, each
+  in its own savepoint. Make both safe to call twice with the same status.
+- Do no callout in it; enqueue a job if you need one.
+- Test mode payments arrive the same way with `mode` `Test`; decide whether to act on them.
 
-`newRecords()`, `newRecordsById()`, `oldRecords()`, and `oldRecordsById()` return the override when
-a test has set one and the trigger collection otherwise, so a handler written against them behaves
-the same in both places.
+#### Stability
 
-The dispatcher works out which context it is in, then checks three things before it invokes
-anything: a per transaction
-bypass (`AutomationControl.bypass(name)`), the org wide pause
-(`BarnCRM_Automation_Control__c.Paused_Until__c`), and the automation's own switch (a row on
-`Automation_Setting__c`, keyed by the registry's developer name). Anything a handler throws is
-written to the Error Log first, then reported to the person saving the record: `addError` with a
-plain language message in a before context, a rethrow in an after context.
+The action names and keys above are permanent once released: new optional keys may be added,
+none removed or renamed. Ignore keys you do not know.
 
-A handler guards itself against recursion with `claimRunFor(phase, recordIds)`, which hands back
-the records this handler has not already processed in this transaction. The guard is per record on
-purpose: one DML of 400 records fires the trigger twice with statics preserved, so a guard that
-claimed the whole phase would process 200 records and silently skip the rest.
+#### Testing a Consumer
 
-Whatever a handler throws reaches the Error Log through an `Error_Log_Event__e` platform event
-published immediately, not through an insert. Almost every failure worth recording ends in a
-rollback, and an insert in that transaction would be rolled back with it: the entry that says what
-went wrong would disappear exactly when it is needed. `ErrorLogWriter` publishes,
-`ErrorLogEventTrigger` and `ErrorLogEventHandler` write the row, and a direct system mode insert
-remains only as the fallback for when publishing itself fails.
-
-A handler another package ships must be `public`, annotated `@NamespaceAccessible`, and have a
-no-argument constructor, so that `Type.forName` can build it. Core's own shared classes
-(`TriggerDispatcher`, `TriggerHandler`, `AutomationControl`, `ErrorLogger`, `SettingsService`,
-`TestDataFactory`) are `public` and `@NamespaceAccessible` for the same reason, and never `global`:
-`global` is a permanent API commitment, and this is internal plumbing.
-
-An automation with no `Automation_Setting__c` row still runs, so a newly shipped automation works
-the moment it is installed. `AutomationControl.ensureDefaults()` materializes the missing rows
-from `Automation_Registry__mdt` and never touches a row the administrator already has.
-
-## Post-install script
-
-`CorePostInstall` implements `InstallHandler`. It runs after the package is installed and
-after every upgrade. Its first job is to make sure the installing user can open BarnCRM
-Settings; it also sets the recommended coexistence mode, the Automation page's switch rows
-and the shipped import templates (the class comment has each).
-
-Without the access step, a fresh install leaves the console read only for everybody, including
-the System Administrator who installed it, because a custom permission is not implied by
-Modify All Data.
-
-That takes two steps, because the platform makes the obvious one unreliable:
-
-1. **Assign the `BarnCRM_Admin` permission set.** A permission set has no calculation
-   status, so this works the moment the install finishes. This is the step that matters:
-   after it, the installer can use the app.
-2. **Assign the `BarnCRM_Admin_Group` permission set group**, which is the role the
-   Access page shows. Salesforce recalculates packaged groups in the background after an
-   install and refuses to assign one while that is running, which is the usual state in the
-   first minutes, so this is attempted and, if the group is not ready,
-   `CorePostInstallRetryQueueable` waits and looks again up to five times, one chained job
-   at a time. If it runs out of attempts it writes a warning to the Error Log naming the
-   one manual step left, and stops.
-
-Both steps are safe to run twice: a person who already holds a permission set or a role is
-left alone, so an upgrade is a no-op for an org that is already set up. Nothing throws: an
-install must never fail because of a bootstrap step, so every failure goes to the Error Log
-instead.
-
-Core creates no Rollup Definitions: the engine is the BarnCRM Rollup Builder module, and
-its `RollupsPostInstall` creates the shipped ones. Fundraising makes the
-same call from `GivingPostInstall` for its own.
-
-Once package versions exist, `sfdx-project.json` names it for the Core package directory:
-
-```json
-"postInstallScript": "CorePostInstall"
-```
-
-That line is not in `sfdx-project.json`, because no package version has been created.
-A source deployment runs no post-install script, so the same effect is achieved by the org
-scripts, which assign the permission sets after deploying.
-
-## Third party code
-
-Core carries none. Rollups run on BarnCRM's own engine, the BarnCRM Rollup Builder module.
-
-## Testing Core alone
-
-Core has no dependencies, so it can be deployed and tested by itself in an empty scratch org:
-
-```bash
-sf org create scratch --definition-file config/scratch-defs/platform-only.json \
-  --alias core-dev --set-default --wait 15
-sf project deploy start --source-dir packages/core --wait 30
-```
-
-Run Apex tests scoped to Core only:
-
-```bash
-sf apex run test --test-level RunLocalTests --code-coverage --result-format human
-```
-
-Run LWC Jest tests for Core's components only:
-
-```bash
-npx sfdx-lwc-jest --config-path packages/core/main/default/lwc
-```
-
-Because Core has no hard reference to Sales Cloud objects, it must deploy and pass its tests on
-the **Platform-only** scratch org shape (`config/scratch-defs/platform-only.json`), which is the
-strictest of the four shapes and the one CI treats as the floor.
+In your tests, inject your own `Callable` where you build `PaymentsApi`, and call your listener
+directly with a map shaped like the table above.

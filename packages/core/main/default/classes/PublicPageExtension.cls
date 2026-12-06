@@ -5,7 +5,7 @@
  * Management is the first user.
  *
  * Found by `PublicPageExtensions` with `NamespaceUtil.resolveType`, the mechanism of
- * `FormAttachmentExtensions` and `HealthCheckExtensions`. A page may be
+ * `FormAttachmentExtensions` and `ModuleExtensions`. A page may be
  * asked for by a Site guest user, who has no object access: the module reads, in system mode,
  * only what its own records were explicitly published to show, and returns plain values with
  * every text finished, so a host needs no module vocabulary.

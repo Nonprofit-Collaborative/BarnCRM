@@ -64,6 +64,77 @@ class DynamicClassVisibility(unittest.TestCase):
         self.assertIn("class is not @NamespaceAccessible", names[0])
         self.assertIn("no-argument constructor", names[0])
 
+    def channel_flagged(self, sources):
+        index = build(sources)
+        found = cdcv.problems(index, [], av.by_name_channels(index, "/nonexistent-root"))
+        # One finding per naming site; the tests ask which classes are flagged.
+        return sorted({message.split(" ")[0] for _, message in found if "BareExtension" not in message})
+
+    def test_payment_listener_constant_is_resolved_and_checked(self):
+        listener = "public with sharing class PayListener {\n    public PayListener() {}\n}\n"
+        starter = (
+            "public with sharing class Starter {\n"
+            "    public static final String LISTENER = 'PayListener';\n"
+            "    public static Object start() {\n"
+            "        // 'listener' => 'Commented'\n"
+            "        return new Map<String, Object>{ 'listener' => LISTENER };\n"
+            "    }\n"
+            "}\n"
+        )
+        other = (
+            "public with sharing class Other {\n"
+            "    public static Object start() {\n"
+            "        return new Map<String, Object>{ 'listener' => Starter.LISTENER };\n"
+            "    }\n"
+            "}\n"
+        )
+        sources = {
+            "packages/giving/main/default/classes/PayListener.cls": listener,
+            "packages/giving/main/default/classes/Starter.cls": starter,
+            "packages/giving/main/default/classes/Other.cls": other,
+        }
+        self.assertEqual(self.channel_flagged(sources), ["PayListener"])
+        annotated = "@NamespaceAccessible\npublic with sharing class PayListener {\n    @NamespaceAccessible\n    public PayListener() {}\n}\n"
+        sources["packages/giving/main/default/classes/PayListener.cls"] = annotated
+        self.assertEqual(self.channel_flagged(sources), [])
+
+    def test_export_finish_class_argument_is_checked(self):
+        finish = "public with sharing class SendFinish {\n    public SendFinish() {}\n}\n"
+        caller = (
+            "public with sharing class Sender {\n"
+            "    public static void go() {\n"
+            "        OffPlatformSendBatch.start(jobId, ids, SendFinish.class);\n"
+            "        FindExportBatch.forBackup(a, b, c, d, e, SendFinish.class);\n"
+            "        String n = ExportFinish.nameOf(SendFinish.class);\n"
+            "    }\n"
+            "}\n"
+        )
+        sources = {
+            "packages/giving/main/default/classes/SendFinish.cls": finish,
+            "packages/giving/main/default/classes/Sender.cls": caller,
+        }
+        self.assertEqual(self.channel_flagged(sources), ["SendFinish"])
+
+    def test_migration_kit_rows_are_read(self):
+        import tempfile
+
+        row = (
+            '<?xml version="1.0" encoding="UTF-8"?>\n<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata">\n'
+            "    <values><field>Extension_Class__c</field><value xsi:type=\"xsd:string\" "
+            'xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">'
+            "KitClass</value></values>\n</CustomMetadata>\n"
+        )
+        with tempfile.TemporaryDirectory() as root:
+            folder = os.path.join(root, "packages/giving/main/default/customMetadata")
+            os.makedirs(folder)
+            with open(os.path.join(folder, "Migration_Kit.Mine.md-meta.xml"), "w", encoding="utf-8") as f:
+                f.write(row)
+            self.assertEqual([n for _, n in av.migration_kit_classes(root)], ["KitClass"])
+            kit = "public with sharing class KitClass {\n}\n"
+            index = build({"packages/giving/main/default/classes/KitClass.cls": kit})
+            found = cdcv.problems(index, [], av.by_name_channels(index, root))
+            self.assertEqual([m.split(" ")[0] for _, m in found if m.startswith("KitClass")], ["KitClass"])
+
     def test_same_package_and_unknown_names_pass(self):
         self.assertEqual(flagged(build(), [("x", "AccountHandler"), ("y", "NoSuchClass")]), ["BareExtension"])
 

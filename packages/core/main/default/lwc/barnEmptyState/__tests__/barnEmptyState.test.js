@@ -57,7 +57,7 @@ describe('c-barn-empty-state', () => {
   });
 
   it('story: setup', () => {
-    const element = render({ illustration: 'setup', heading: 'Run Health Check First' });
+    const element = render({ illustration: 'setup', heading: 'Run Org Checkup First' });
     expect(one(element, 'art-setup')).not.toBeNull();
   });
 

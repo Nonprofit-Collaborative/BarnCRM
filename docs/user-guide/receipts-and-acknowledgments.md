@@ -1,8 +1,8 @@
-# Receipts and Acknowledgments
+# Receipts and Thank-Yous
 
-A receipt is the numbered tax document for a gift; an acknowledgment is the thank-you. They are separate on purpose: the thank-you is yours to word, the receipt is not. This page also covers year-end statements, stewardship plans and the gift's **Posting** panel.
+A receipt is the numbered tax document for a gift; a thank-you is the thank-you. They are separate on purpose: the thank-you is yours to word, the receipt is not. This page also covers year-end statements, stewardship plans and the gift's **Posting** panel.
 
-Before you start: you need the **Fundraising Staff** role. Its **Fundraising Staff Access** permission set carries the **Issue Receipts** and **Send Acknowledgments** permissions. With **Fundraising Read Only** you can read receipts and open their PDFs, but not issue or send. The letters, the thank-you rules and receipt numbering are set up by your admin ([Receipts](../admin-guide/receipts.md), [Thank-Yous](../admin-guide/acknowledgments.md)).
+Before you start: you need the **Fundraising Staff** role. Its **Fundraising Staff Access** permission set carries the **Issue Receipts** and **Send Thank-Yous** permissions. With **Fundraising Read Only** you can read receipts and open their PDFs, but not issue or send. The letters, the thank-you rules and receipt numbering are set up by your admin ([Receipts](../admin-guide/receipts.md), [Thank-Yous](../admin-guide/acknowledgments.md)).
 
 ## To Issue a Receipt for a Gift
 
@@ -51,13 +51,13 @@ Enter all the year's gifts first. A donor who already has a statement for the ye
 
 The thank-you page shows what is waiting, sorted into queues by your organization's rules.
 
-1. Open the **Thank-Yous** tab. The rules are in **Rules (Admin)** at the bottom, closed unless you manage BarnCRM settings.
+1. Open the **Thank-Yous and Reminders** tab. The rules are in **Rules (Admin)** below the runs, closed unless you manage BarnCRM settings, and the **Pledge Reminders** section follows them.
 2. Read **Waiting to Go**: **Emails Ready to Send**, **Letters Ready to Merge**, **Opted Out of Email, Sent by Letter**, **Waiting, Matched by No Rule** and **Could Not Be Sent, Nobody to Email**. A donor who has ticked **Email Opt Out** (for an organization, its primary contact) is never emailed a thank-you; their gift goes in the letter file instead.
 3. Click **Send Emails Now** to send the email queue.
 4. Click **Download Letters to Merge** to get the letter queue as a spreadsheet. Under **Recent Runs**, click **Download File**, merge it with your letter, and print.
 5. When the letters are posted, click **Mark as Sent** on that run.
 
-You should see: each run under **Recent Runs** with **Status**, **Sent** and **Errors**. A thanked gift's **Acknowledgment Status** is **Acknowledged**, with an **Acknowledgment Date**. Letters stay in the queue until you click **Mark as Sent**.
+You should see: each run under **Recent Runs** with **Status**, **Sent** and **Errors**. A thanked gift's **Thank-You Status** is **Acknowledged**, with an **Thank-You Date**. Letters stay in the queue until you click **Mark as Sent**.
 
 Only your admin can add or change rules, or turn on **Send Emails Nightly**. The **Gifts to Acknowledge** list view on **Gifts** shows every gift still waiting.
 
@@ -67,7 +67,7 @@ Only your admin can add or change rules, or turn on **Send Emails Nightly**. The
 2. Click **Thank Again** at the top of the page to queue it again, or **Do Not Thank** to leave it out. **Thank Again** shows when the gift is not already queued; **Do Not Thank** shows while it is.
 3. Click the same button in the window to confirm.
 
-You can still click **Edit** and set **Acknowledgment Status** to **To acknowledge** or **Do not acknowledge** instead.
+You can still click **Edit** and set **Thank-You Status** to **To acknowledge** or **Do not acknowledge** instead.
 
 You should see: the gift back in the queue, or out of it. BarnCRM never re-queues an acknowledged gift on its own.
 
@@ -113,12 +113,12 @@ Marking gifts posted, and unposting, need the **Post Gifts** permission, which o
 - "This receipt has already been voided. Look for the receipt that replaced it."
 - "A year end statement is reissued by voiding it and running statements again for that donor, not from this button."
 - "This gift has a receipt number, so its amount, date, donor and in-kind description cannot change." Void and reissue, or record a refund.
-- "Sending thank yous needs the Send Acknowledgments permission." Ask your admin for the Fundraising Staff role.
-- **Send Emails Now** is greyed out. The email queue is empty, or you lack **Send Acknowledgments**.
+- "Sending thank yous needs the Send Thank-Yous permission." Ask your admin for the Fundraising Staff role.
+- **Send Emails Now** is greyed out. The email queue is empty, or you lack **Send Thank-Yous**.
 - "Thank-yous are switched off, so nothing is joining the queue." Your admin turns on **Send thank-yous**.
 - Gifts sit under **Waiting, Matched by No Rule**. No rule covers them; tell your admin.
 - Gifts under **Opted Out of Email, Sent by Letter** are not emailed. Click **Download Letters to Merge** to thank those donors by post.
-- **Template not found** beside a rule. Its email template is gone; your admin picks another. The **Failed Acknowledgments** list view on Acknowledgments shows what did not send.
+- **Template not found** beside a rule. Its email template is gone; your admin picks another. The **Failed Thank-Yous** list view on the **Messages** tab shows what did not send.
 - "You need the Post Gifts permission to mark gifts posted to accounting or to unpost them."
 
 ## Related

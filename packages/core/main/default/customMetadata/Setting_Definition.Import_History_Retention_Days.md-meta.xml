@@ -8,7 +8,15 @@
   </values>
   <values>
     <field>Section__c</field>
-    <value xsi:type="xsd:string">Import</value>
+    <value xsi:type="xsd:string">General</value>
+  </values>
+  <values>
+    <field>Group__c</field>
+    <value xsi:type="xsd:string">Organization</value>
+  </values>
+  <values>
+    <field>Box__c</field>
+    <value xsi:type="xsd:string">Limits and Retention</value>
   </values>
   <values>
     <field>Module__c</field>
@@ -26,7 +34,7 @@
     <field>Description__c</field>
     <value
       xsi:type="xsd:string"
-    >How many days a finished import, Super Transformer run or bulk delete is kept on the Imports list, with its rows and journal, once it can no longer be undone. An import left in Draft, Parsing or Preview and never committed goes after the same number of days. The nightly run deletes older ones. The default is 365, and anything from 30 to 3650 is accepted; a value outside that range is read as the nearest end.</value>
+    >How many days a finished import, Bulk Editor run or bulk delete is kept on the Imports list, with its rows and journal, once it can no longer be undone. An import left in Draft, Parsing or Preview and never committed goes after the same number of days. The nightly run deletes older ones. The default is 365, and anything from 30 to 3650 is accepted; a value outside that range is read as the nearest end.</value>
   </values>
   <values>
     <field>Help_Path__c</field>
@@ -34,7 +42,7 @@
   </values>
   <values>
     <field>Sort_Order__c</field>
-    <value xsi:type="xsd:double">32.0</value>
+    <value xsi:type="xsd:double">150</value>
   </values>
   <values>
     <field>Settings_Object__c</field>

@@ -10,9 +10,7 @@ The website half of BarnCRM Portal Builder. It is not deployed to Salesforce. Se
 | `src/messages.js` | The words shown, English; pass a copy to `mountPortal` to change them. |
 | `src/portalTemplate.js` | `checkTemplate(json)`: the template shape rules Salesforce applies, to check a template before pasting it into a Portal. Salesforce also checks objects and fields against the org. |
 | `templates/sample.json` | A starting template: My Details (the person) and My Roles (their current affiliations). |
-| `templates/volunteer.json`, `speaker.json`, `donor.json`, `board.json`, `applicant.json` | The ready-made templates. Each names its module in `requiresModules` (Volunteers, Event Management, Giving, Corporate Hub, Scholarships); module actions go through Core's `PortalActionExtension`. Checked against the package metadata by `__tests__/portalTemplates.test.js`. |
-| `templates/attendee.json`, `sponsor.json`, `service.json`, `partner.json`, `partner-funders.json` | The event attendee app and sponsor lead scanning, both Event Management; the service portal (Programs) and the partner portal (Programs, and Programs with Funders). Their shared lists are `personScope` catalogs, so a person sees only the records of their own events, cohorts or partner organizations. |
-| `templates/requests.json` | Requests and issues (Projects): My Requests (send, reply, satisfaction) and Updates (the shared comments on their requests). Needs Take requests from outside on. |
+| `templates/volunteer.json`, `donor.json`, `board.json`, `applicant.json`, `member.json` | The ready-made templates. Each names its module in `requiresModules` (Volunteers, Giving, CorporateHub for Governance Hub, Scholarships, Memberships); module actions go through Core's `PortalActionExtension`. Checked against the package metadata by `__tests__/portalTemplates.test.js`. |
 | `wordpress/barncrm-portal/` | The WordPress plugin: settings page, the `[barncrm_portal key="..."]` shortcode, the proxy, and for `app="yes"` the web app manifest and service worker (`img/icon.svg` is the icon when the site has none). `css/portal.css` lays the portal out (one field per line, phone-width inputs, marked alerts) in the theme's own fonts and colors. |
 | `build-wordpress.sh` | Builds `barncrm-portal.zip` with the client inside, for Plugins, Add New, Upload Plugin. |
 | `__tests__/` | Jest tests, run with the repository's `npm run test:unit`. |
@@ -57,7 +55,7 @@ Paths under `/services/apexrest/barn/barncrm/portal/v1/` (`/services/apexrest/ba
 | `POST login/start` | `portal`, `email` | `challenge` (the same answer whether or not the email is on file) |
 | `POST login/verify` | `challenge`, `code` | `status`: `signedIn` (with `session`, `expires`), `secondFactor`, or `enroll` (with `secret`, `uri`) |
 | `POST login/second-factor` | `challenge`, `code` | `status` `signedIn`, `session`, `expires` |
-| `GET me` | | `title`, `firstName`, `secondFactor`, `pages`, `brand` (null, or `name`, `primaryColor`, `secondaryColor`, `phone`, `website`, `address` lines, while brands are on) |
+| `GET me` | | `title`, `firstName`, `secondFactor`, `pages` |
 | `GET page` | `key` | `fields`, `records` (`id`, `values`), `canUpdate`, `canCreate`, `actions` |
 | `POST page/save` | `page`, `recordId` (blank to add), `values` | `id` |
 | `POST page/action` | `page`, `recordId`, `action` | `message` |

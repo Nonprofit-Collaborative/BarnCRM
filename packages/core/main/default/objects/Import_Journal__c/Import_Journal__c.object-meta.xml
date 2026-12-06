@@ -3,8 +3,7 @@
   <deploymentStatus>Deployed</deploymentStatus>
   <description>
     The record of the changes an import made to records it did not create, kept so an undo can put
-    them back, and of what an undo left in place and why. One page per chunk. Canonical model
-    Section 17A.
+    them back, and of what an undo left in place and why. One page per chunk.
   </description>
   <enableActivities>false</enableActivities>
   <enableBulkApi>true</enableBulkApi>

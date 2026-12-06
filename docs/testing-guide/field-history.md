@@ -1,6 +1,6 @@
 # Field History
 
-Scripts for Field History Keeper. Setup detail: [Field History](../admin-guide/field-history.md).
+Scripts for Field History and Restore. Setup detail: [Field History](../admin-guide/field-history.md).
 
 Before you start: an org from [Before you test](before-you-test.md), with Core deployed and sample data loaded.
 
@@ -13,7 +13,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | Open the Address's **Record Inspector**. | No **Field History** card while Field History is off. |
-| 2 | In **BarnCRM Settings**, **Field History**, turn on **Turn on field history** and save. | **Days to keep field history** shows 730. |
+| 2 | In **BarnCRM Settings**, **Field History**, turn on **Turn on field history** and save. Open **General**, **Limits and Retention**. | **Days to keep field history** shows 730. |
 | 3 | In **BarnCRM Settings**, **Custom Metadata**, **History Fields**, add `Address__c.City__c` and save. Wait for the deployment to finish. | The entry is listed as active. Adding `Contact.LastName` instead is refused with a message naming it. |
 | 4 | Change the Address's **City** to `Shelbyville` and save. Open its Record Inspector. | The **Field History** card lists one change: City, `Springfield` to `Shelbyville`, your name and the time. |
 | 5 | Click **Restore** beside it and confirm. | The Address's City is `Springfield` again, and the card lists the restore as a new change at the top. |
@@ -34,16 +34,16 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 
 **Cleanup:** archive the entry; turn Field History off.
 
-## T-FH-03: Health Check and Retention
+## T-FH-03: Org Checkup and Retention
 
-**Purpose:** Confirm Health Check warns about an unusable choice and the nightly Record Cleanup applies the retention setting.
+**Purpose:** Confirm Org Checkup warns about an unusable choice and the nightly Record Cleanup applies the retention setting.
 **Prerequisites:** admin; Field History on.
 **Smoke:** no
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | With Field History on and no active History Fields entry, open **Org Optimizer**, **Health Check**, and run it. | A warning: Field History is on but no field is chosen. |
-| 2 | Add an entry, then run Health Check again. | The warning is gone. |
-| 3 | Set **Days to keep field history** to 30 and save. Ask a developer to run the nightly Record Cleanup in the test org with a change older than 30 days in place (or see the Apex test `RecordRetentionBatchTest.fieldHistoryPastItsDaysIsDeleted`). | Changes older than 30 days are deleted; newer ones stay. |
+| 1 | With Field History on and no active History Fields entry, open **Org Checkup** and run Org Checkup. | A warning: Field History is on but no field is chosen. |
+| 2 | Add an entry, then run Org Checkup again. | The warning is gone. |
+| 3 | In **General**, **Limits and Retention**, set **Days to keep field history** to 30 and save. Ask a developer to run the nightly Record Cleanup in the test org with a change older than 30 days in place (or see the Apex test `RecordRetentionBatchTest.fieldHistoryPastItsDaysIsDeleted`). | Changes older than 30 days are deleted; newer ones stay. |
 
 **Cleanup:** set **Days to keep field history** back to 730; archive the entry; turn Field History off.

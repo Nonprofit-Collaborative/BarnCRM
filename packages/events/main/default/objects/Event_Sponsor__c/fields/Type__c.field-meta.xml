@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+  <fullName>Type__c</fullName>
+  <externalId>false</externalId>
+  <inlineHelpText>What kind of support this is: a sponsorship at a level, a partner's contribution, a grant for the event, an in-kind gift, or other.</inlineHelpText>
+  <label>Type</label>
+  <required>true</required>
+  <trackTrending>false</trackTrending>
+  <type>Picklist</type>
+  <valueSet>
+    <restricted>true</restricted>
+    <valueSetDefinition>
+      <sorted>false</sorted>
+      <value>
+        <fullName>Sponsorship</fullName>
+        <default>true</default>
+        <label>Sponsorship</label>
+      </value>
+      <value>
+        <fullName>Partner</fullName>
+        <default>false</default>
+        <label>Partner</label>
+      </value>
+      <value>
+        <fullName>Grant</fullName>
+        <default>false</default>
+        <label>Grant</label>
+      </value>
+      <value>
+        <fullName>In-Kind</fullName>
+        <default>false</default>
+        <label>In-Kind</label>
+      </value>
+      <value>
+        <fullName>Other</fullName>
+        <default>false</default>
+        <label>Other</label>
+      </value>
+    </valueSetDefinition>
+  </valueSet>
+</CustomField>

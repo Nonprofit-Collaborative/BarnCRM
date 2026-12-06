@@ -1,5 +1,5 @@
 /**
- * The Memberships sample data set: five levels with their benefits and fourteen
+ * The Memberships sample data set: five levels and fourteen
  * memberships for Core's sample people and organizations, some current, some due for renewal, one
  * in grace and some lapsed. Counted on the card, removed again with real levels and memberships
  * left alone, and nothing loaded for people who are not there. Run as a BarnCRM admin holding
@@ -88,7 +88,7 @@ private class MembershipsSampleDataTest {
 	}
 
 	@IsTest
-	static void theLoadBuildsLevelsBenefitsAndMemberships() {
+	static void theLoadBuildsLevelsAndMemberships() {
 		System.runAs(admin()) {
 			samplePeopleAndOrganizations();
 
@@ -110,7 +110,6 @@ private class MembershipsSampleDataTest {
 				],
 				'Five levels'
 			);
-			Assert.areEqual(11, [SELECT COUNT() FROM Membership_Benefit__c WITH SYSTEM_MODE], 'Eleven benefits');
 			Assert.areEqual(1, terms('Renewed'), 'One earlier term was renewed');
 			Assert.areEqual(1, terms('Grace'), 'One member is in grace');
 			Assert.areEqual(2, terms('Lapsed'), 'Two have lapsed');
@@ -189,11 +188,6 @@ private class MembershipsSampleDataTest {
 			);
 			Assert.areEqual(1, [SELECT COUNT() FROM Membership_Term__c WITH SYSTEM_MODE], 'The real membership stays');
 			Assert.areEqual(1, [SELECT COUNT() FROM Membership_Level__c WITH SYSTEM_MODE], 'The real level stays');
-			Assert.areEqual(
-				0,
-				[SELECT COUNT() FROM Membership_Benefit__c WITH SYSTEM_MODE],
-				'The sample benefits went with their levels'
-			);
 		}
 	}
 

@@ -1,44 +1,25 @@
 /**
- * The org's coexistence mode: how BarnCRM behaves next to whatever is already installed.
- * One org-level setting, proposed by detection and confirmed by an
- * administrator, changeable at any time.
+ * How people belong to a household, next to whatever else is installed. Detection reads the
+ * org (Nonprofit Cloud, NPSP, Person Accounts) and proposes the way of belonging while nobody
+ * has chosen one; an administrator's choice is never overwritten.
  *
  * Every write goes through SettingsService so that it is cached, invalidated, and audited
  * the same way as every other setting.
  */
-@NamespaceAccessible
 public with sharing class CoexistenceService {
-	@NamespaceAccessible
+	/** What detection found, as `OrgShapeDetector.recommendedCoexistenceMode` names it. */
 	public static final String MODE_STANDALONE = 'Standalone';
-	@NamespaceAccessible
 	public static final String MODE_NPSP = 'NPSP';
-	@NamespaceAccessible
 	public static final String MODE_NONPROFIT_CLOUD = 'NonprofitCloud';
 
-	@NamespaceAccessible
 	public static final String MEMBERSHIP_CONTACT = 'Contact';
-	@NamespaceAccessible
 	public static final String MEMBERSHIP_JUNCTION = 'Junction';
 
-	@NamespaceAccessible
-	public static final String KEY_COEXISTENCE_MODE = 'Coexistence_Mode__c';
 	public static final String KEY_MEMBERSHIP_MODE = 'Household_Membership_Mode__c';
-
-	private static final Set<String> VALID_MODES = new Set<String>{ MODE_STANDALONE, MODE_NPSP, MODE_NONPROFIT_CLOUD };
-
-	/**
-	 * The mode this org is running in, or null when nobody has confirmed one yet.
-	 */
-	@NamespaceAccessible
-	public static String getCurrentMode() {
-		String mode = SettingsService.coreText('Coexistence_Mode__c');
-		return String.isBlank(mode) ? null : mode;
-	}
 
 	/**
 	 * How household membership is stored, defaulting to contact mode when unset.
 	 */
-	@NamespaceAccessible
 	public static String getMembershipMode() {
 		String mode = SettingsService.coreText('Household_Membership_Mode__c');
 		return String.isBlank(mode) ? MEMBERSHIP_CONTACT : mode;
@@ -48,109 +29,39 @@ public with sharing class CoexistenceService {
 	 * Whether somebody has chosen how people belong to a household. Blank is the shipped
 	 * default, read as contact mode, and it is the only state detection is allowed to change.
 	 */
-	@NamespaceAccessible
 	public static Boolean membershipModeChosen() {
 		return String.isNotBlank(SettingsService.coreText('Household_Membership_Mode__c'));
 	}
 
 	/**
-	 * Set the mode from detection, but only when the org has not chosen one. An
-	 * administrator's choice is never overwritten. Returns the mode in force afterward.
-	 *
-	 * Nonprofit Cloud coexistence, and any org with Person Accounts, implies junction
-	 * membership: the person is an account, so contact mode cannot express a household. The
-	 * two values are written
-	 * together, in one save, so the org is never briefly in an impossible state. The
-	 * membership half is only proposed, like the rest: an administrator who already chose the
-	 * simple way keeps it, and Health Check says so if people stored as accounts appear.
+	 * Proposes the way of belonging from detection, but only while nobody has chosen one: the
+	 * flexible way (the junction) in a Nonprofit Cloud org or any org with Person Accounts,
+	 * where the person is an account and the simple way cannot express a household. Otherwise
+	 * nothing is written, because a blank already reads as the simple way. An administrator
+	 * who already chose keeps the choice, and Org Checkup says so if people stored as accounts
+	 * appear. Returns the way of belonging in force afterward.
 	 */
-	@NamespaceAccessible
-	public static String applyRecommendedIfUnset() {
-		String current = getCurrentMode();
-		if (String.isNotBlank(current)) {
-			return current;
+	public static String applyDetectedMembershipIfUnset() {
+		if (membershipModeChosen()) {
+			return getMembershipMode();
 		}
-
-		String recommended = OrgShapeDetector.recommendedCoexistenceMode();
-		save(withMembership(recommended));
-		return recommended;
-	}
-
-	/**
-	 * Set the mode explicitly, as the settings console and Health Check do.
-	 */
-	@NamespaceAccessible
-	public static void setMode(String mode) {
-		if (String.isBlank(mode) || !VALID_MODES.contains(mode)) {
-			throw new CoexistenceException(
-				String.format(BarnHelp.text('Core', 'Core_CoexistenceMode_InvalidMode'), new List<Object>{ mode })
-			);
+		if (membershipDetectionWouldChoose() == MEMBERSHIP_JUNCTION) {
+			save(new Map<String, Object>{ KEY_MEMBERSHIP_MODE => MEMBERSHIP_JUNCTION });
+			return MEMBERSHIP_JUNCTION;
 		}
-		save(withMembership(mode));
-	}
-
-	/**
-	 * The modes this org is offered, in the order a person reads them.
-	 * Standalone always; a mode named
-	 * after another Salesforce product only when detection finds that product, because Core
-	 * names no other product in an org that does not have it. The mode already saved is
-	 * always included, so a choice made earlier is never hidden from the person who made it.
-	 */
-	public static List<String> availableModes(OrgShapeDetector.OrgShape shape) {
-		String current = getCurrentMode();
-		List<String> modes = new List<String>{ MODE_STANDALONE };
-		if ((shape != null && shape.hasNpsp == true) || MODE_NPSP.equals(current)) {
-			modes.add(MODE_NPSP);
-		}
-		if ((shape != null && shape.hasIndustriesNonprofit == true) || MODE_NONPROFIT_CLOUD.equals(current)) {
-			modes.add(MODE_NONPROFIT_CLOUD);
-		}
-		return modes;
-	}
-
-	/** The same, for the shape detection reports for this org. */
-	public static List<String> availableModes() {
-		OrgShapeDetector.OrgShape shape;
-		try {
-			shape = OrgShapeDetector.detect();
-		} catch (Exception e) {
-			ErrorLogger.log(e, 'BarnCRM coexistence modes');
-		}
-		return availableModes(shape);
-	}
-
-	/**
-	 * The coexistence mode to write, with junction membership alongside it when the mode
-	 * or the org calls for that and nobody has chosen a way of belonging yet: Nonprofit Cloud
-	 * coexistence, or any mode in an org with Person Accounts. A choice already made is
-	 * left alone, whichever way it went: forcing the junction over an explicit choice would
-	 * also be the destructive switch the settings write refuses.
-	 */
-	private static Map<String, Object> withMembership(String mode) {
-		Map<String, Object> values = new Map<String, Object>{ KEY_COEXISTENCE_MODE => mode };
-		if (needsJunction(mode) && !membershipModeChosen()) {
-			values.put(KEY_MEMBERSHIP_MODE, MEMBERSHIP_JUNCTION);
-		}
-		return values;
-	}
-
-	private static Boolean needsJunction(String mode) {
-		return MODE_NONPROFIT_CLOUD.equals(mode) || hasPersonAccounts();
+		return MEMBERSHIP_CONTACT;
 	}
 
 	/**
 	 * The way of belonging detection would write while nobody has chosen one: the junction
-	 * when the saved mode (or, with none saved, the recommended one) or the org calls for it,
-	 * else the simple way, which a blank already means. The console offers to keep a shown
-	 * membership default only when this agrees with it, so a one-click keep never pins a
-	 * value detection would have changed (RM1).
+	 * when detection finds Nonprofit Cloud or Person Accounts, else the simple way, which a
+	 * blank already means. The console offers to keep a shown membership default only when
+	 * this agrees with it, so a one-click keep never pins a value detection would have changed.
 	 */
 	public static String membershipDetectionWouldChoose() {
-		String mode = getCurrentMode();
-		if (String.isBlank(mode)) {
-			mode = OrgShapeDetector.recommendedCoexistenceMode();
-		}
-		return needsJunction(mode) ? MEMBERSHIP_JUNCTION : MEMBERSHIP_CONTACT;
+		Boolean junction =
+			MODE_NONPROFIT_CLOUD.equals(OrgShapeDetector.recommendedCoexistenceMode()) || hasPersonAccounts();
+		return junction ? MEMBERSHIP_JUNCTION : MEMBERSHIP_CONTACT;
 	}
 
 	private static Boolean hasPersonAccounts() {
@@ -158,7 +69,7 @@ public with sharing class CoexistenceService {
 			OrgShapeDetector.OrgShape shape = OrgShapeDetector.detect();
 			return shape != null && shape.hasPersonAccounts == true;
 		} catch (Exception e) {
-			ErrorLogger.log(e, 'BarnCRM coexistence modes');
+			ErrorLogger.log(e, 'BarnCRM household membership');
 			return false;
 		}
 	}
@@ -168,16 +79,14 @@ public with sharing class CoexistenceService {
 	 * Existing households are not touched: this changes how the next one is built. Refused,
 	 * with the reason, when people are linked straight to a household and would be stranded.
 	 */
-	@NamespaceAccessible
 	public static void applyJunctionMembership() {
 		save(new Map<String, Object>{ KEY_MEMBERSHIP_MODE => MEMBERSHIP_JUNCTION });
 	}
 
 	/**
 	 * One save for every write here. A settings write the service refuses, including the
-	 * membership guard below, comes back as this class's own exception so that the Health
-	 * Check and Setup Assistant fix paths show the person the reason rather than a generic
-	 * failure.
+	 * membership guard below, comes back as this class's own exception so that the Org
+	 * Checkup fix paths show the person the reason rather than a generic failure.
 	 */
 	private static void save(Map<String, Object> values) {
 		try {
@@ -224,7 +133,7 @@ public with sharing class CoexistenceService {
 	}
 
 	/**
-	 * The three counts the guard and Health Check are built on. They are the whole of the
+	 * The three counts the guard and Org Checkup are built on. They are the whole of the
 	 * SOQL in this class, and they run in system mode under the package's system mode rule for the same reason
 	 * the empty-household delete guard does: the answer has to describe the org, not the
 	 * reader. A count taken with the administrator's own sharing would read zero for rows
@@ -234,7 +143,6 @@ public with sharing class CoexistenceService {
 	 */
 
 	/** People who belong to a household today through a membership record. */
-	@NamespaceAccessible
 	public static Integer countPeopleWithMembershipRecords() {
 		Date today = OrgDate.today();
 		return [
@@ -250,7 +158,6 @@ public with sharing class CoexistenceService {
 	 * record joining them to any household. Nobody to count when the org has no household
 	 * record type at all.
 	 */
-	@NamespaceAccessible
 	public static Integer countPeopleLinkedWithoutMembershipRecords() {
 		Id householdRecordTypeId = HouseholdService.householdRecordTypeId();
 		if (householdRecordTypeId == null) {
@@ -269,10 +176,9 @@ public with sharing class CoexistenceService {
 	/**
 	 * People stored as accounts: accounts of a record type the org describes as a person
 	 * type. Zero in any org without Person Accounts, because there is no such record type.
-	 * Stops at `cap` when one is given, so that Health Check on an org with a great many person
+	 * Stops at `cap` when one is given, so that Org Checkup on an org with a great many person
 	 * accounts does not count every one of them against the query row limit.
 	 */
-	@NamespaceAccessible
 	public static Integer countPeopleStoredAsAccounts(Integer cap) {
 		Set<Id> personTypes = OrgShapeDetector.personRecordTypeIds();
 		if (personTypes.isEmpty()) {
@@ -290,26 +196,7 @@ public with sharing class CoexistenceService {
 		return [SELECT COUNT() FROM Account WHERE RecordTypeId IN :personTypes WITH SYSTEM_MODE];
 	}
 
-	/**
-	 * Change the mode on behalf of the person asking, which is what the settings console and
-	 * Health Check do. Unlike setMode, this refuses anyone without the Manage BarnCRM
-	 * Settings permission: the coexistence mode governs how the whole package behaves, so it
-	 * is an administrator's decision even where the calling code forgot to say so.
-	 *
-	 * Nonprofit Cloud brings junction household membership with it, in the same audited
-	 * save, because in a Person Accounts org the person is an account and contact membership
-	 * cannot express a household.
-	 */
-	@NamespaceAccessible
-	public static void applyMode(String mode) {
-		if (!BarnCRMPermissions.canManageSettings()) {
-			throw new CoexistenceException(BarnHelp.text('Core', 'Core_HealthCheck_PermissionRequired'));
-		}
-		setMode(mode);
-	}
-
-	/** Raised when a value that is not a coexistence mode is offered as one. */
-	@NamespaceAccessible
+	/** Raised when a household membership write is refused. */
 	public class CoexistenceException extends Exception {
 	}
 }

@@ -55,11 +55,6 @@
       <table>Project_Request__c</table>
     </columns>
     <columns>
-      <checkedByDefault>false</checkedByDefault>
-      <field>Channel__c</field>
-      <table>Project_Request__c</table>
-    </columns>
-    <columns>
       <checkedByDefault>true</checkedByDefault>
       <field>Due_Date__c</field>
       <table>Project_Request__c</table>

@@ -573,7 +573,6 @@
           "Priority__c": "High",
           "Status__c": "In Progress",
           "Category__c": "Technology",
-          "Channel__c": "Staff",
           "Project__c": { "ref": "caseMgmt" },
           "Description__c": "Staff report a long wait when the intake form opens on a tablet.",
           "Sample_Data__c": true
@@ -584,7 +583,6 @@
           "Priority__c": "Low",
           "Status__c": "New",
           "Category__c": "General",
-          "Channel__c": "Staff",
           "Project__c": { "ref": "volunteer" },
           "Description__c": "The partner college would like its logo on the orientation name tags.",
           "Sample_Data__c": true
@@ -595,7 +593,6 @@
           "Priority__c": "Medium",
           "Status__c": "Resolved",
           "Category__c": "Data and Reports",
-          "Channel__c": "Staff",
           "Resolution__c": "Open the Reports tab, choose Volunteer Hours, and set the date range.",
           "Resolved_Date__c": { "days": -3, "time": "14:00" },
           "Satisfaction__c": "Satisfied",

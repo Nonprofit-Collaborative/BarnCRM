@@ -1,8 +1,8 @@
 # Settings and Module Manager
 
-Scripts for the BarnCRM Settings console, Access, the Module Manager, Automation, Features, the edition, Custom metadata, the Error Log tile and the BarnCRM home page. Setup detail: [BarnCRM Settings](../admin-guide/barncrm-settings.md).
+Scripts for the BarnCRM Settings console, Access, the Module Manager, Automation, Features, Show Nonprofit Modules, Custom metadata, the Error Log tile and the BarnCRM home page. Setup detail: [BarnCRM Settings](../admin-guide/barncrm-settings.md).
 
-Before you start: an org from [Before you test](before-you-test.md), with every module deployed, the Nonprofit Edition chosen, every feature turned on in first-run setup, and sample data loaded unless a script says otherwise. Create the staff and read-only users from [Test users](before-you-test.md#test-users) first. In a [Core-only real-org sandbox](before-you-test.md#core-only-real-org-sandbox) there is no sample data and no module: skip the scripts that need a module, a staff user or the Nonprofit Edition, and put back any setting you change.
+Before you start: an org from [Before you test](before-you-test.md), with every module deployed, **Show Nonprofit Modules** ticked, every feature turned on in Start BarnCRM, and sample data loaded unless a script says otherwise. Create the staff and read-only users from [Test users](before-you-test.md#test-users) first. In a [Core-only real-org sandbox](before-you-test.md#core-only-real-org-sandbox) there is no sample data and no module: skip the scripts that need a module or a staff user, and put back any setting you change.
 
 The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the role's label in Salesforce (its API name stays `BarnCRM_Admin_Group`).
 
@@ -15,8 +15,8 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | From the App Launcher, open the **BarnCRM Admin Console** app and click the **BarnCRM Settings** tab. | The page name **BarnCRM Settings** shows once, in the page header, with the line "Choose how BarnCRM works for your whole organization." under it. A **Search settings** box and the section list are on the left; the first section shows on the right. No read-only notice is shown. |
-| 2 | Read the section list. | Sections sit under group headings, each with an icon: **Organization** (**General**, **Organization**), **People** (**People and Households**, **Addresses**), **Data** (**Import**, **Duplicate Matching**, **Rollups** with Rollup Builder installed, **Org Optimizer**, **Advanced Reporting** with Advanced Reporting installed), **Fundraising** (**Fundraising** and **Receipts** with Fundraising installed), **Programs** (**Volunteers** with Volunteers installed) and **System** (**Modules**, **Access**, **Automation**, **Integrations**, **Health**, **Error Log**). **Error Log** is the last item. A Core-only org has no Fundraising or Programs group. |
-| 3 | Click **General**. | **Edition**, **Features**, **Sample Data**, **Custom Metadata** and the setting rows show. No description is printed under a row: each row has an info icon, and clicking it shows the plain description. Unless a Custom Metadata save has already worked here, a **Needs a Change in Setup** note at the top shows one line, an **Open in Setup** button and **Show Steps** (T-SET-20). No note asks you to match a fiscal year: **Fiscal year start month** is a read-only row (T-SET-15). In **Features**, no description says "tab" or "Data Hygiene". |
+| 2 | Read the section list. | Sections sit under group headings, each with an icon: **Organization** (**General**, **Organization**, **Governance Hub**), **People** (**People and Households**, **Addresses**, **Forms** with Form Builder installed, **Portals** with Portal Builder installed, **Memberships** with Memberships installed), **Data** (**Import**, **Duplicate Manager**, **Field History**, **Rollups**, **Org Optimizer** with Org Optimizer installed, **Advanced Reporting** with Advanced Reporting installed), **Fundraising** (**Fundraising**, **Receipts**, **Grants** and **Grantmaking** with BarnCRM Nonprofit installed, **Payments** with Fundraising, Events, Memberships or Projects installed), **Programs** (**Programs**, **Logic Model Builder** and **Volunteers** with BarnCRM Nonprofit installed, **Events** with Events installed, **Projects** with Projects installed) and **System** (**Modules**, **Access**, **Automation**, **Integrations** with Admin and Data Management or Integration Builder installed, **Org Checkup**, **Error Log**). **Error Log** is the last item. A Core-only org has no Fundraising or Programs group. |
+| 3 | Click **General**. | **Sample Data**, **Custom Metadata** and the setting rows show. No description is printed under a row: each row has an info icon, and clicking it shows the plain description. Unless a Custom Metadata save has already worked here, a **Needs a Change in Setup** note at the top shows one line, an **Open in Setup** button and **Show Steps** (T-SET-20). No note asks you to match a fiscal year: **Fiscal year start month** is a read-only row (T-SET-15). In **Features**, no description says "tab" or "Data Hygiene". |
 | 4 | Click **Learn More** beside the info icon of any setting. | **Learn More** stands apart from any text, with a new-window icon. A new browser tab opens the matching admin-guide page on GitHub. The console tab is unchanged. |
 | 5 | Scroll to the bottom of the page. | A **Recent Changes** heading with a table (columns **Setting**, **Old Value**, **New Value**, **Changed By**, **Changed At**), or "No settings have been changed yet. Every change you make is listed here." |
 | 6 | In a console app, look at the workspace tab label. | The tab reads **BarnCRM Settings: General** (the open section). |
@@ -46,12 +46,12 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **BarnCRM Settings**, **Error Log**. Change **Days to keep Error Log entries** to `90`. | A bar docks to the bottom of the screen: "1 unsaved change", **Discard** and **Save**. Change **Digest frequency** too: the bar says "2 unsaved changes". |
+| 1 | Open **BarnCRM Settings**, **General**, and open **Limits and Retention** at the bottom. Change **Days to keep Error Log entries** to `90`. | A bar docks to the bottom of the screen: "1 unsaved change", **Discard** and **Save**. Change **Days to keep settings changes** too: the bar says "2 unsaved changes". |
 | 2 | Click **Discard**. | Both values return to what they were and the bar goes away. Nothing is added to **Recent Changes** (shown on **General** only). |
 | 3 | Change the value to `5000` and click **Save**. | The box is marked as out of range and the page says "A number is outside the range its setting takes, so nothing was saved. Correct the marked value and save again." |
 | 4 | Change the value to `90` and click **Save**. | "Saving..." for a few seconds, then "Your settings are saved." Open **General**: the top row of **Recent Changes** shows **Days to keep Error Log entries**, old value 180, new value 90, your name and the time. |
 | 5 | Open **Error Log** without changing anything, then open **General**. | No save bar shows while nothing is unsaved, and no new row appears in **Recent Changes**. |
-| 6 | Reload the page and open **Error Log**. | The box shows 90. |
+| 6 | Reload the page, open **General** and open **Limits and Retention**. | The box shows 90. |
 
 **Cleanup:** set **Days to keep Error Log entries** back to 180 and save.
 
@@ -67,7 +67,7 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 | 3 | Open **Volunteers** and find **Self-service profile form**. | "Blank means volunteers get no personal page: shift reminders carry no link to one, and the public page offers no profile form." |
 | 4 | Open **Projects** and find **Invoice payment return page**. | The box shows your My Domain address, not an empty box. |
 | 5 | Type a value in **Receipt signer name** and click away. | The grey sentence is replaced by what you typed. Click **Discard** and it returns. |
-| 6 | Install the package into a fresh org as a person who has no BarnCRM permission yet (the installing user), then open **BarnCRM Settings**, **General**, **Features**. | **Features turned on** is not blank: it reads `None` until first-run setup. |
+| 6 | Install the package into a fresh org as a person who has no BarnCRM permission yet (the installing user), then open **BarnCRM Settings**, **General**, **Features**. | **Features turned on** is not blank: it reads `None` until Start BarnCRM. |
 
 **Cleanup:** none (step 5 was discarded).
 
@@ -98,8 +98,8 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **BarnCRM Settings**, **Access**. Scroll to **Extra Permissions**. | One card each for **BarnCRM Find and Export**, **BarnCRM Bulk Update**, **BarnCRM Bulk Delete**, **BarnCRM Erase People**, **BarnCRM Duplicate Review** and **BarnCRM Metadata Admin**, then the Fundraising sets (with **Salesforce Records Sync**, **Accounting Export** and **Inbound Gifts**) and the Mirror set (**Provider Requests**). Bulk Delete and Erase People carry the warning "This permission lets the person remove data. Give it only to someone you trust to do that." |
-| 2 | Choose **Staff Tester** in **Find a person**. In **Extra permission**, choose **BarnCRM Bulk Delete**. | Under the picker: "Delete many records at once from a Find query, with undo from the Recycle Bin. Includes Find and Export, so nothing else is needed." and the remove-data warning. |
+| 1 | Open **BarnCRM Settings**, **Access**. Scroll to **Extra Permissions**. | One card each for **BarnCRM Record Finder and Export**, **BarnCRM Bulk Editor**, **BarnCRM Bulk Delete**, **BarnCRM Erase People**, **BarnCRM Duplicate Manager** and **BarnCRM Metadata Admin**, then the Fundraising sets (with **Salesforce Records Sync**, **Accounting Export** and **Inbound Gifts**). Bulk Delete and Erase People carry the warning "This permission lets the person remove data. Give it only to someone you trust to do that." |
+| 2 | Choose **Staff Tester** in **Find a person**. In **Extra permission**, choose **BarnCRM Bulk Delete**. | Under the picker: "Delete many records at once from a Record Finder query, with undo from the Recycle Bin. Includes Record Finder and Export, so nothing else is needed." and the remove-data warning. |
 | 3 | Click **Give Permission**. | The dialog asks "Give Staff Tester the BarnCRM Bulk Delete permission?" and repeats the warning. |
 | 4 | Confirm with **Give Permission**. | "Staff Tester now has the BarnCRM Bulk Delete permission." The name appears on the **BarnCRM Bulk Delete** card. |
 | 5 | Click **Remove** beside the name on that card and confirm. | "Staff Tester no longer has the BarnCRM Bulk Delete permission." The card reads "No one has been given this permission here." Staff Tester's role is unchanged. |
@@ -111,20 +111,20 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 ## T-SET-06: Module Manager
 
 **Purpose:** confirm the module list, Turn off and Turn on, the uninstall report and Check again.
-**Prerequisites:** admin user. Nonprofit Edition.
+**Prerequisites:** admin user. **Show Nonprofit Modules** ticked.
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **BarnCRM Settings**, **Modules**. | **Core** first, then the 17 modules both editions offer, in catalog order: **BarnCRM Rollup Builder**, **BarnCRM Contact Point Sync**, **BarnCRM Event Management**, **BarnCRM Forms**, **BarnCRM Portal Builder**, **BarnCRM Address Verification**, **BarnCRM Payments**, **BarnCRM Corporate Hub**, **BarnCRM Memberships**, **BarnCRM Territory Management**, **BarnCRM Mirror**, **BarnCRM Component Builder**, **BarnCRM Project Management**, **BarnCRM Advanced Reporting**, **BarnCRM Migration**, **BarnCRM Org Optimizer** and **BarnCRM Sample Data**. Then a **Nonprofit Modules** section at the bottom with the 6 modules only the Nonprofit Edition offers: **BarnCRM Fundraising**, **BarnCRM Volunteers**, **BarnCRM Programs**, **BarnCRM Logic Models**, **BarnCRM Grants** and **BarnCRM Scholarships and Outbound Grants**. Each row says **Installed** or **Not installed** by what this org has deployed, shows a **Beta** badge (Core has none; see T-SET-06A) and has **What this module does**. || 2 | Look at a **Not installed** row. | "No install link is published for this module yet." (no module has a published install version on main). |
+| 1 | Open **BarnCRM Settings**, **Modules**. | **Core** first, then the 9 modules every organization can use, in catalog order: **BarnCRM Events**, **BarnCRM Form Builder**, **BarnCRM Portal Builder**, **BarnCRM Address Verification**, **BarnCRM Memberships**, **BarnCRM Projects**, **BarnCRM Advanced Reporting**, **BarnCRM Migration** and **BarnCRM Org Optimizer**. Then a **Nonprofit Modules** section at the bottom with the 6 nonprofit modules: **BarnCRM Fundraising**, **BarnCRM Volunteers**, **BarnCRM Programs**, **BarnCRM Logic Model Builder**, **BarnCRM Grants** and **BarnCRM Grantmaking**. Each row says **Installed** or **Not installed** by what this org has deployed, shows a **Beta** badge (Core has none; see T-SET-06A) and has **What this module does**. || 2 | Look at a **Not installed** row. | "No install link is published for this module yet." (no module has a published install version on main). |
 | 3 | Look at the **Core** row. | **Installed**, with no **Turn Off** button. |
-| 4 | On the **BarnCRM Volunteers** row, click **Turn Off**. | The row says **Installed and off**. **Turn On** replaces **Turn Off**. |
+| 4 | On the **BarnCRM Volunteers** row, click **Turn Off**. | The row says **Installed and off**. **Turn On** replaces **Turn Off**. A volunteer shift's public page (if the org has a Site) now shows nothing. |
 | 5 | Open the **Home** tab and find the **Modules** card. | **BarnCRM Volunteers** shows **Off**. |
 | 6 | Back in **Modules**, click **Turn On** on the Volunteers row. | The row says **Installed** again. No error shows. |
-| 7 | Click **What an Uninstall Deletes** on the Volunteers row. | A box starts "Uninstalling this module deletes these records, and the fields it added to people, households and organizations. Export what you need first." and lists each object with a count (a `+` means at least that many), then **Open Installed Packages**. |
+| 7 | Click **What an Uninstall Deletes** on the Volunteers row. | A box starts "A package uninstalls whole, with every area it holds." and lists each object with a count (a `+` means at least that many): the Volunteers objects first, then those of the other BarnCRM Nonprofit areas installed (Fundraising, Programs and the rest), then **Open Installed Packages**. |
 | 8 | Click **Check again**. | The report box closes and the list reloads with the same statuses. |
-| 9 | Read the line under the list. | "Turning a module off stops its automation and keeps its records. It does not hide its tabs: to hide a module from someone, change their role on the Access page." |
+| 9 | Read the line under the list. | "Turning a module off stops its automation and its public pages and webhooks, and keeps its records. It does not hide its tabs: to hide a module from someone, change their role on the Access page." |
 | 10 | In the **Nonprofit Modules** section, look at **Show Nonprofit Modules**. | It is ticked (it is ticked on every org until someone clears it, including an org that saved its settings earlier) and the six nonprofit modules from step 1 are listed under it. No "Installed nonprofit modules hidden" line shows. |
-| 11 | Clear **Show Nonprofit Modules**. | The six nonprofit rows disappear; **Core** and the 13 modules both editions offer stay, and the checkbox stays, now clear. A line under it reads "Installed nonprofit modules hidden: N" (N is however many of the six this org has installed). No error shows. |
+| 11 | Clear **Show Nonprofit Modules**. | The six nonprofit rows disappear; **Core** and the 9 modules every organization can use stay, and the checkbox stays, now clear. A line under it reads "Installed nonprofit modules hidden: N" (N is however many of the six this org has installed). No error shows. |
 | 12 | Reload the page. | The checkbox is still clear and the nonprofit rows are still hidden: the choice is saved for the whole org. |
 | 13 | Tick **Show Nonprofit Modules**. | The nonprofit rows are back in the **Nonprofit Modules** section and the "hidden" line is gone. **Recent changes** in General lists both changes. |
 
@@ -139,9 +139,8 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 |---|---|---|
 | 1 | Open **BarnCRM Settings**, **Modules**. | A **Beta** badge shows beside the name of every module row (installed or not). The **Core** row has none. A screen reader reads the badge as "Beta". |
 | 2 | Open the **Home** tab and find the **Modules** card. | Each installed module's name is followed by a **Beta** badge; Core's is not. |
-| 3 | Open the Setup Assistant's modules step. | Each module in the list has a **Beta** badge beside its name; Core has none. |
-| 4 | In Setup, open **Custom Metadata Types**, **BarnCRM Module**, **Manage Records**, and clear **Beta** on one module's record. Reload the three places above. | That module's badge is gone everywhere; every other module still has it. |
-| 5 | Tick **Beta** on the record again. | The badge returns. |
+| 3 | In Setup, open **Custom Metadata Types**, **BarnCRM Module**, **Manage Records**, and clear **Beta** on one module's record. Reload the two places above. | That module's badge is gone everywhere; every other module still has it. |
+| 4 | Tick **Beta** on the record again. | The badge returns. |
 
 **Cleanup:** make sure **Beta** is ticked on every module record.
 
@@ -178,7 +177,7 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 ## T-SET-07B: Bypass Automation for One User
 
 **Purpose:** confirm the BarnCRM Automation Control setting skips automation for one user only.
-**Prerequisites:** admin user, Households on, **Create households automatically** on. A second user, Sam, with the BarnCRM Staff role.
+**Prerequisites:** admin user, Households on, **Create households automatically** on. A second user, Sam, with the BarnCRM Team Member role.
 
 | Step | Action | Expected result |
 |---|---|---|
@@ -232,99 +231,44 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open the **BarnCRM Admin Console** app. | The tabs read **BarnCRM Settings**, **Data Manager**, **Data Hygiene**, **Duplicate Matching**, **Automation**, then any module admin tabs, and **Error Log** last. **Automation** has a factory icon. |
+| 1 | Open the **BarnCRM Admin Console** app. | The tabs read **BarnCRM Settings**, **Data Manager**, **Duplicate Manager**, **Automation Control**, **Org Checkup**, **Job History**, **Messages**, **Sample Data**, then any module admin tabs, and **Error Log** last. **Automation** has a factory icon. |
 | 2 | Click **Automation**. | The **Automation** card (factory icon) shows the pause controls, the switches, **Pause or Bypass for Some People** and **Your Own Flows**, as on **BarnCRM Settings**, **Automation**. |
 | 3 | Open **BarnCRM Admin Console** and click **Automation**. | It opens as a workspace tab with the same card. |
 | 4 | Open **BarnCRM Settings**, **Automation**. | The same card shows there; a switch changed on one page shows changed on the other after a reload. |
-| 5 | As the staff user, open the App Launcher and search `Automation`. | No **Automation** tab is offered. |
+| 5 | As the staff user, open the App Launcher and search `Automation`. | No **Automation Control** tab is offered. |
 
 **Cleanup:** None.
-
-## T-SET-07E: Automation Inventory
-
-**Purpose:** confirm the Automation tab lists every automation with owner and Pause All coverage, filters, a CSV and the snippets.
-**Prerequisites:** admin user; `My_Test_Flow` from T-SET-07C (active, record-triggered on Contact); an active Apex trigger of your own on Account that does not check the setting, `MyAccountTrigger`.
-
-| Step | Action | Expected result |
-|---|---|---|
-| 1 | Open the **Automation** tab and scroll to **Automation Inventory**. | A table with **Name**, **Type**, **Object**, **Status**, **Owner**, **Runs** and **Covered by Pause All**. `Household naming` (or another BarnCRM automation) reads **BarnCRM Automation**, **On**, **BarnCRM**, **Yes**. `ContactTrigger` reads **Apex Trigger**, **BarnCRM**, **Yes**. `ErrorLogEventTrigger` reads **No**. |
-| 2 | Find `My_Test_Flow` and `MyAccountTrigger`. | The flow: **Flow**, **Contact**, **Active**, **This Org**, **Not Checked**, with a note under the intro explaining Not Checked. The trigger: **This Org**, **No**. |
-| 3 | Open the row menu of `MyAccountTrigger` and choose **How to Make This Respect Pause All**. | A section headed with that title and the trigger's name shows a sentence and four lines of Apex calling `CheckAutomationAction.check`, with **Copy** and **Close**. **Copy** puts the code on the clipboard. |
-| 4 | Do the same for `My_Test_Flow`. | The steps name the Check BarnCRM Automation action and a Decision on Run; the code reads `Flow:My_Test_Flow`. |
-| 5 | Open the row menu of a BarnCRM row. | No **How to Make This Respect Pause All** is offered. |
-| 6 | Set **Object** to **Account**, then **Owner** to **This Org**. | Only Account rows, then only your own Account automation. Set **Owner** to a value with nothing on Account: "No automation matches these filters." |
-| 7 | Clear the filters and click **Download CSV**. | A file `Automation-Inventory-<date>.csv` with every row shown, including API names and the object API name. |
-
-**Cleanup:** delete `MyAccountTrigger` if you made it for this script.
-
-## T-SET-07F: Scan Org Automation Through the Org Connection
-
-**Purpose:** confirm the scan lists validation and workflow rules and checks the org's own flows.
-**Prerequisites:** an admin with BarnCRM Admin and BarnCRM Metadata Admin, Customize Application and Modify Metadata; the org connection set up with Enabled for Callouts on ([T-IMP-18](imports.md#t-imp-18-create-a-new-field-from-a-column)); `My_Test_Flow` from T-SET-07C (calls Check BarnCRM Automation); a second active flow of your own, `My_Plain_Flow`, that does not; an active validation rule on Contact, `Test_Paused_Rule`, whose formula reads `$Setup.BarnCRM_Automation_Control__c.Pause_All__c`; an active validation rule on Account, `Test_Plain_Rule`, that does not.
-
-| Step | Action | Expected result |
-|---|---|---|
-| 1 | Open the **Automation** tab as an admin with BarnCRM Admin only. | No **Scan Org Automation** button; your flows read **Not Checked**. |
-| 2 | Open it as the admin from the prerequisites, before the connection is set up (or with Enabled for Callouts off). | "Set up the org connection to list validation and workflow rules..." with the connection's status and **Set Up Connection** (or the Setup steps and **Check Again**). |
-| 3 | With the connection ready, click **Scan Org Automation**. | "Scanning through the org connection..." and the button is greyed out. Within a minute the line reads "Last scanned" and a date and time. |
-| 4 | Find `My_Test_Flow` and `My_Plain_Flow`. | **Yes** and **No** under **Covered by Pause All**. |
-| 5 | Find `Test_Paused_Rule` and `Test_Plain_Rule`. | Both listed as **Validation Rule**, **Active**, **This Org**, on **Contact** and **Account**; **Yes** and **No**. A workflow rule, if the org has one, is listed with no status. |
-| 6 | Click **Scan Org Automation** again and wait. | The date and time update; the rows are the same. |
-| 7 | With Enabled for Callouts turned off in Setup, scan again. | The line names why the scan did not finish; an Error Log entry has the detail. Turn callouts back on. |
-
-**Cleanup:** keep the flows and rules for T-SET-07G.
-
-## T-SET-07G: Deactivate Org Flows and Validation Rules, Then Restore
-
-**Purpose:** confirm a snapshot is saved before the org's own flows and rules are turned off, each result is shown, and Restore puts back exactly the snapshot.
-**Prerequisites:** the admin, connection, flows and rules from T-SET-07F, scanned; a sandbox, then (for step 8 only) a production org or Developer Edition org, where the same steps apply.
-
-| Step | Action | Expected result |
-|---|---|---|
-| 1 | On the **Automation** tab, find **Deactivate Org Flows and Validation Rules** under the table. | A list of your own active flows and validation rules only; no BarnCRM switch or flow, no trigger, no workflow rule, nothing from a managed package. **Deactivate Selected** is greyed out. |
-| 2 | Set the owner filter to **BarnCRM**. | "No flow or validation rule of your own that is active matches these filters..." Set it back to all. |
-| 3 | Tick `My_Plain_Flow` and `Test_Plain_Rule`, click **Deactivate Selected**. | In a sandbox, a plain confirm naming both items; no phrase to type. |
-| 4 | Confirm. | Under **Deactivation Snapshots**, a new run (ASN- number) **In Progress** with both items **Waiting**, then within a minute **Completed** with both **Deactivated**. In Setup, `My_Plain_Flow` has no active version and `Test_Plain_Rule` is inactive. |
-| 5 | Save an Account that `Test_Plain_Rule` would have refused. | It saves. |
-| 6 | Click **Restore** on the run and confirm. | **Restoring**, then **Restored**; both items read **Restored**. In Setup the flow's same version is active again and the rule is active. No **Restore** button remains on that run. |
-| 7 | Turn `Test_Plain_Rule` off in Setup. Without refreshing the Automation tab, deactivate it with `My_Plain_Flow`. | The rule reads **Left As It Is**, "It was already inactive, so it was left as it is."; the flow reads **Deactivated**. Restore turns the flow back on and leaves the rule off. Turn the rule back on in Setup. |
-| 8 | In a production org, choose one item and click **Deactivate Selected**. | The dialog warns "This is a production org..." and **Deactivate Selected** stays greyed out until you type **DEACTIVATE**. Cancel. |
-| 9 | While a run shows **In Progress**, look at **Deactivate Selected** and **Restore**. | Both are unavailable; the run says "Working through the org connection...". |
-| 10 | On the **Run Log** tab, in **All Run Logs**, open the run's record. | One Run Log record of Kind **Deactivation** (the scan from T-SET-07F is Kind **Scan**); no separate Automation Snapshot object exists. **Recent Merges** on the Duplicate Matching tab does not list it. |
-
-**Cleanup:** restore every run, so all flows and rules are active again.
 
 ## T-SET-08: Turn on a Feature Left Off
 
 **Purpose:** confirm a feature that is off can be turned on once, behind a confirmation, and its tabs appear.
-**Prerequisites:** admin user, in the org from [T-SA-02](setup-assistant.md#t-sa-02-first-run-setup-choosing-features) (Data Manager and Duplicate Matching left off).
+**Prerequisites:** admin user, in the org from [T-GS-02](getting-started.md#t-gs-02-start-barncrm-choosing-features-and-hiding-the-nonprofit-modules) (Data Manager and Duplicate Manager left off).
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **BarnCRM Settings**, **General**, **Features**. | A warning: "A feature can't be turned off once it is turned on. Turn on only what your organization will use." Eight rows. **Data Manager** and **Duplicate Matching** have **Turn On**; the rest say **On**. |
-| 2 | Open the app's navigation menu. | **Data Manager** is not listed (nor **Find**, which opens from Data Manager). **Import** is not in the **Sections** list. |
+| 1 | Open **BarnCRM Settings**, **General**, **Features**. | A warning: "A feature can't be turned off once it is turned on. Turn on only what your organization will use." Eight rows. **Data Manager** and **Duplicate Manager** have **Turn On**; the rest say **On**. |
+| 2 | Open the app's navigation menu. | **Data Manager** is not listed (nor **Record Finder**, which opens from Data Manager). **Import** is not in the **Sections** list. |
 | 3 | Click **Turn On** on **Data Manager**. | A dialog "Turn on Data Manager?": "Data Manager will be turned on for everyone, with its tabs, settings and automations. It can't be turned off again." |
 | 4 | Click **Cancel**. | The row still shows **Turn On**. |
 | 5 | Click **Turn On** again and confirm with **Turn On**. | "Data Manager is on. Its tabs appear for the right people within a few minutes." The row says **On** with no button. |
-| 6 | Wait a few minutes, reload, and open the navigation menu. | **Data Manager** is listed, and its **Find and Export Records** tile opens Find. The **Import** section is now in the **Sections** list. |
+| 6 | Wait a few minutes, reload, and open the navigation menu. | **Data Manager** is listed, and its **Record Finder and Export Records** tile opens Record Finder. The **Import** section is now in the **Sections** list. |
 
 **Cleanup:** None (a feature cannot be turned off).
 
-## T-SET-09: Change the Edition
+## T-SET-09: Show Nonprofit Modules Beyond the Module Manager
 
-**Purpose:** confirm the edition can be changed from General with a confirmation, and module lists follow it.
-**Prerequisites:** admin user. Nonprofit Edition.
+**Purpose:** confirm the one choice also decides what the Home page offers and whether Org Checkup mentions Gift Transaction Sync.
+**Prerequisites:** admin user. **Show Nonprofit Modules** ticked. For step 4, an org with Nonprofit Cloud gift objects and without BarnCRM Nonprofit installed (skip it on other shapes).
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **BarnCRM Settings**, **General**. Find **Edition**. | It reads **Nonprofit Edition**, with a **Change Edition** link under it. |
-| 2 | Click **Change Edition**. | It opens: "The edition decides which modules BarnCRM shows and offers to everyone. Changing it installs, removes and turns off nothing, and changes no records." and a **Switch to the Standard Edition** button. |
-| 3 | Click **Switch to the Standard Edition**. | A dialog "Change the Edition?" says modules already installed stay listed and keep working, with **Change Edition** and **Cancel**. |
-| 4 | Click **Change Edition**. | "Edition changed. Reload open BarnCRM pages to see the new module lists." **Edition** reads **Standard Edition**. |
-| 5 | Reload and open **Modules**. | **BarnCRM Programs** and **BarnCRM Grants** (not installed) are gone. Installed modules are still listed. |
-| 6 | Switch back to the Nonprofit Edition the same way. | **Edition** reads **Nonprofit Edition**; after a reload Programs and Grants are listed again. **Recent Changes** lists both edition changes as **Edition**, with old and new values that read **Nonprofit Edition** and **Standard Edition** (never the stored codes "Standard" or "Nonprofit" alone, nor the old codes "Community" or "Impact"). |
+| 1 | Open **BarnCRM Settings**, **General**. | No **Edition** row: the choice lives in **Modules**. |
+| 2 | Open **Modules** and clear **Show Nonprofit Modules**. | The nonprofit rows are hidden. |
+| 3 | Open the **Home** tab and find the **Modules** card. | No nonprofit module that is not installed is listed. Installed ones still are. |
+| 4 | Open **Org Checkup** and click **Run Org Checkup**. | No **Gift Transaction Sync Comes With BarnCRM Nonprofit** finding. |
+| 5 | Tick **Show Nonprofit Modules** again, reload **Home** and run Org Checkup again. | The nonprofit modules are listed on Home; on the step 4 org the Gift Transaction Sync finding is back. **General**, **Recent Changes** lists both changes as **Show nonprofit modules**. |
 
-**Cleanup:** leave the Nonprofit Edition.
+**Cleanup:** leave **Show Nonprofit Modules** ticked.
 
 ## T-SET-10: Custom Metadata: Relationship Types
 
@@ -350,27 +294,27 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | As admin, open the **BarnCRM Console** app, **Home** tab. | **What's New in BarnCRM** at the top ("Here is what changed since you last dismissed this card.", a **Version** heading showing **0.11**, the bold headline "A simpler way to work with your data, plus faster saves" and nine lines under it covering Data Manager, Import, Org Optimizer, Duplicate Matching, Settings, Setup Checklist and Home, record panels, faster saves and polish; no 0.6 note), then **Welcome to BarnCRM**, **Setup Checklist** or **Setup Complete**, **Errors to Review**, the rollups and seasonal address tiles, **Modules** and **Quick Links**. |
+| 1 | As admin, open the **BarnCRM Console** app, **Home** tab. | **What's New in BarnCRM** at the top ("Here is what changed since you last dismissed this card.", a **Version** heading showing **1.0** and the 1.0 Core notes, each with a bold headline and lines under it: "One place to set up, check and control BarnCRM", "Data tools for loading, finding, fixing and merging records" and "People, households and relationships on standard Contacts and Accounts"; no note for an earlier version), then **Welcome to BarnCRM**, **Getting Started** or **Getting Started Complete**, **Quick Links**, and **Needs Attention** below them only if something needs action. There is no Modules card, no errors chart and no rollups or seasonal address card. |
 | 2 | In **Quick Links**, click the **Households** tile, go back, then the **BarnCRM Settings** tile. | Three icon tiles, each with a one-line description; each opens its tab. **Organizations** is also listed. |
-| 3 | In **Modules**, click **Open the Module Manager**. | **BarnCRM Settings** opens on **Modules**. |
-| 4 | Look at the status tiles. | Each card has an icon. There is no Health Check card: Health Check is on the **Org Optimizer** tab, **Health Check**. **Errors to Review** shows **All Clear** at zero. In an org where rollups never ran, the rollups tile shows **Not Run Yet** with no warning; once they ran and are more than 36 hours old it shows an **Overdue** badge. |
+| 3 | In an org where Org Checkup has never run, look at **Needs Attention** and click **Open Org Checkup**. | One row reads "Org Checkup has not run yet. Open it to check this org." The link opens the **Org Checkup** tab. Run it there. |
+| 4 | Fix or clear what Org Checkup found until it is all clear, make sure the Error Log has no **New** entries, and reload **Home**. | **Needs Attention** is not shown at all. In an org where rollups or the seasonal swap have never run, there is still no row for them. |
 | 5 | On **Home**, click **Dismiss** on What's new. Reload. | The card is gone and stays gone. |
-| 6 | As staff, open the **Home** tab. | What's new is still shown (dismissing is per person). Staff sees **Welcome to BarnCRM**, **New Household** and **Quick Links** only: no setup checklist, Health Check, Errors to Review or Modules card. |
+| 6 | As staff, open the **Home** tab. | What's new is still shown (dismissing is per person). Staff sees **Welcome to BarnCRM**, **New Household** and **Quick Links** only: no Getting Started and no Needs Attention card. |
 | 7 | As staff, click **New Household**. | A household named **New Household** is created and its page opens, with no record type prompt. As admin, delete it. |
 
 **Cleanup:** None.
 
-## T-SET-12: Error Log Tile and Errors to Review
+## T-SET-12: Error Log Tile and Errors on Home
 
 **Purpose:** confirm a new error is counted on Home and can be acknowledged from the tile, and staff cannot change its status.
 **Prerequisites:** admin and staff users. Create one entry from the CLI: `sf apex run --target-org <alias>` with `insert new Error_Log__c(Message__c='Testing guide entry', Context__c='Testing guide', Severity__c='Error', Status__c='New', Timestamp__c=System.now());`.
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | As admin, open **Home**. | **Errors to Review** shows a count of at least 1, with **Open the Error Log**. |
+| 1 | As admin, open **Home**. Click **Open the Errors Logged by Day Report**, then go back. | **Needs Attention** has an errors row ("{n} new errors are waiting in the Error Log", or "1 new error ..."), with **Open the Error Log** and **Open the Errors Logged by Day Report**. The report opens and shows today's entry. |
 | 2 | Open the **Org Optimizer** tab and its **Errors** tab. | An **Error Log** card with a badge "{n} new" lists **Testing guide entry** with **Testing guide** and the time, **Open This Entry** and **Mark Acknowledged**. |
 | 3 | Click **Open This Entry**. | The Error Log record opens (as a subtab in the console). **Status** is **New**. |
-| 4 | Back on the tile, click **Mark Acknowledged**. | The badge count drops by one (the entry stays in the recent list). The record's **Status** reads **Acknowledged**. On **Home**, **Errors to Review** drops by one after a reload. |
+| 4 | Back on the tile, click **Mark Acknowledged**. | The badge count drops by one (the entry stays in the recent list). The record's **Status** reads **Acknowledged**. On **Home**, the errors row counts one fewer after a reload, and is gone when no **New** entry is left. |
 | 5 | As staff, open the **Error Log** tab and the entry. | The entry is readable. **Status** cannot be edited and **Technical Detail** is not shown. |
 | 6 | As admin, on the **Error Log** card click **Copy for Bug Report** on **Testing guide entry**, then paste into a text editor. | A toast says it was copied. The text starts "BarnCRM bug report." and names **Testing guide**, **Error** and the time in UTC; it does not contain "Testing guide entry" (the message). If the browser blocks copying, a box on the card shows the same text. |
 
@@ -383,7 +327,7 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | As read-only, open **BarnCRM Settings**, **General**. | A notice: "You can read these settings but not change them. Ask your BarnCRM admin for the Manage BarnCRM Settings permission." Every control is greyed out and no save bar appears. **Edition** shows with no **Change Edition** link. **Features** shows **On** and no **Turn On** buttons. |
+| 1 | As read-only, open **BarnCRM Settings**, **General**. | A notice: "You can read these settings but not change them. Ask your BarnCRM admin for the Manage BarnCRM Settings permission." Every control is greyed out and no save bar appears. **Features** shows **On** and no **Turn On** buttons. |
 | 2 | Open **Access**. | "You can see this page but you cannot change roles. Ask someone with the BarnCRM Admin role to make the change, or to give you that role." No **Find a person**, **Role**, **Give Access** or **Remove**. Role cards list holders, or say "You can see this page but you cannot see who holds each role." |
 | 3 | Open **Modules**. | "You can see the modules but not change them. Ask your BarnCRM admin for the Manage BarnCRM Settings permission." No **Turn Off**, **Turn On** or **What an Uninstall Deletes**. **Show Nonprofit Modules** is greyed out. |
 | 4 | Open **Automation**. | "You can read this page but not change it. Ask your BarnCRM admin for the Manage BarnCRM Settings permission." **Pause All Automation**, **How long** and every switch are disabled (with automation running, **Resume Automation** is not shown). |
@@ -408,7 +352,7 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 | 7 | Search the console for `zip`, and click the **Organization ZIP code** result. | The console opens **Organization** and focuses the **Organization Address** block, not a separate row. |
 | 8 | As read-only (T-SET-13), open **Organization**. | The address boxes are greyed out and there is no **Save Address** button. |
 | 9 | Open **BarnCRM Settings**, **Organization** and clear all six boxes. Click **Save Address**. | "Organization address saved." A blank address is allowed. |
-| 10 | Enter a Street 2 `Suite 3` and the four required parts again and save. Issue a receipt (see [Fundraising receipts and acknowledgments](giving-receipts-and-acknowledgments.md)) or make a volunteer hours letter, and open the document. | The receipt letterhead shows the address as `14 Bridge Street`, `Suite 3`, `Springfield, IL 62701` on separate lines. A letter using `{OrganizationAddress}` shows `14 Bridge Street, Suite 3, Springfield, IL 62701` on one line. |
+| 10 | Enter a Street 2 `Suite 3` and the four required parts again and save. Issue a receipt (see [Fundraising receipts and thank-yous](giving-receipts-and-acknowledgments.md)) or make a volunteer hours letter, and open the document. | The receipt letterhead shows the address as `14 Bridge Street`, `Suite 3`, `Springfield, IL 62701` on separate lines. A letter using `{OrganizationAddress}` shows `14 Bridge Street, Suite 3, Springfield, IL 62701` on one line. |
 
 **Cleanup:** restore the address you noted in the prerequisites (or clear it) and save.
 
@@ -428,26 +372,18 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 
 **Cleanup:** In Setup, **Company Information**, set **Organization Name** back to what it was. Set **Organization legal name** back if you changed it in step 4.
 
-## T-SET-16: Integrations Page
+## T-SET-16: Overlapping Apps Are an Org Checkup Note
 
-**Purpose:** confirm the Integrations page, that alternatives to a BarnCRM module appear only when installed, and the request links.
-**Prerequisites:** admin user. No Volunteers for Salesforce, Program Management Module or Outbound Funds Module installed in the test org, and not a Nonprofit Cloud org with Program Management (the usual case). In a Nonprofit Cloud org with the standard **Program** object, **Alternatives to BarnCRM Modules** shows **Nonprofit Cloud Program Management**, **Installed in this org**, in step 2: that is expected.
+**Purpose:** confirm an installed app that overlaps a BarnCRM module is named in Org Checkup, only when installed, and that Settings lists no other products.
+**Prerequisites:** admin user. One test org with none of NPSP, Nonprofit Cloud Fundraising, Volunteers for Salesforce, the Program Management Module, the Outbound Funds Module, Memberships Essentials or DLRS (the usual scratch org), and one with NPSP installed (`barn-npsp`).
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **BarnCRM Settings**, **Integrations**. | The introduction reads "Other free apps that work alongside BarnCRM, and alternatives to BarnCRM modules already in your org. None is integrated with BarnCRM yet, and BarnCRM depends on none of them." Each product's status and installed state are badges with icons (In Progress amber with a clock, Installed in this org green, Not installed grey). |
-| 2 | Read the headings. | **Complementary Apps** and **In Development**. There is no **Alternatives to BarnCRM Modules** heading, and no empty group. |
-| 3 | Read one product's row. | Its name, **In Progress**, **Not installed**, a description, who maintains it, **Cost and license**, **Compatibility with BarnCRM** with a note, and **Learn More**. No row has an **Install** link. The Summit Events App note says it is not yet tested and mentions the Salesforce Site and guest user. |
-| 4 | Click **Learn More** on any row. | The product's page opens in a new tab. A screen reader reads "(Opens in a New Tab)" after the link name. |
-| 5 | Read the last section, **Request an Integration**. | "Tell us what you need; requests shape what is added," says nothing is promised, and has **Request an Integration**, **Propose an Integration for Your Product** and **How an Integration Is Built**. |
-| 6 | Click **Request an Integration**. | The GitHub form **Integration request** opens in a new tab with product name, link, what it does and how you use it. Close it without submitting. |
-| 7 | Click **Propose an Integration for Your Product**. | The GitHub form **Integration proposal from a solution provider** opens in a new tab and asks for a role only, not a name or email. Close it without submitting. |
-| 8 | In Setup, open **Custom Metadata Types**, **Integration App**, **Manage Integration App**, and edit **Volunteers for Salesforce (V4S)**: set **Show Only When Installed** off. Save, then click **Check again** on the page. | **Alternatives to BarnCRM Modules** appears with **Volunteers for Salesforce (V4S)**, **Not installed**, and its note says to use one or the other, not both. |
-| 9 | Set **Show Only When Installed** back on, save and click **Check again**. | The **Alternatives to BarnCRM Modules** heading is gone again. |
-| 10 | As an admin, look below the **Request an Integration** section. | Change a setting in another section, then come back: no save bar shows on this page (other sections show it to an admin while anything is unsaved). |
-| 11 | As a read-only user, open **Integrations**. | The same page, with no setting to change. |
-
-**Cleanup:** make sure **Show Only When Installed** is on for the four alternatives.
+| 1 | In the org with none of those apps, open **BarnCRM Settings**, **Integrations** (shown while BarnCRM Admin and Data Management or Integration Builder is installed). | Only the **Open Migration Assistant** and **Open Integration Builder** rows of the installed packages. No list of other products, and no product roadmap. |
+| 2 | Open the **Org Checkup** tab and click **Run Org Checkup** (or **Run Again**). | No **Another App Does the Work of a BarnCRM Module** finding. |
+| 3 | In the NPSP org, run Org Checkup. | Under **Your Org**, a blue finding **Another App Does the Work of a BarnCRM Module** names **Nonprofit Success Pack (NPSP)** and the BarnCRM module it overlaps, and says to use one or the other for the same records. No app that is not installed is named. |
+| 4 | With BarnCRM Admin and Data Management installed, click **Open Migration Assistant** on that finding. | The **Migration Assistant** tab opens and lists the NPSP kits, each with **Start**. Without that package the finding has no button. |
+| 5 | Open **BarnCRM Settings**, **Integrations**, and click **Open Migration Assistant**. | The same tab opens. |
 
 ## T-SET-17: People and Households, and Boxes on Every Page
 
@@ -457,13 +393,13 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | Open **BarnCRM Settings** and read the **Sections** list. | **People and Households** is the first item under **People**, right after **Organization**, then **Addresses**. There is no **Households** and no **Relationships** section. |
-| 2 | Click **People and Households**. | Four bordered boxes, in order, each with a Title Case heading: **People** (**How people belong to a household**, **Create households automatically**), **Households** (**Delete empty households**, **Keep households of deleted people**), **Household Names and Greetings** (the **Preview and Recompute** panel, **Include people who have died in names**) and **Relationships** (**Keep both sides of relationships in step**). Every setting shows its value; none is blank. There is no duplicates row and no note about duplicate rules: those are on **Duplicate Matching**. |
+| 2 | Click **People and Households**. | Four bordered boxes, in order, each with a Title Case heading: **People** (**How people belong to a household**, **Create households automatically**), **Households** (**Delete empty households**, **Keep households of deleted people**), **Household Names and Greetings** (the **Preview and Recompute** panel, **Include people who have died in names**) and **Relationships** (**Keep both sides of relationships in step**). Every setting shows its value; none is blank. There is no duplicates row and no note about duplicate rules: those are on **Duplicate Manager**. |
 | 3 | Tick **Keep households of deleted people**, click **Save**, then untick it and save again. | Both saves say the settings were saved. **General**, **Recent Changes** lists both changes. |
 | 4 | Back on **People and Households**, click **Update All Household Names** and confirm. Wait for the bell, then open its **Household name recompute finished** notification. | The console opens on **People and Households**, scrolled to the **Household Names and Greetings** box, with focus on its heading. |
-| 5 | Open each other section in turn: **General**, **Organization**, **Duplicate Matching**, **Addresses**, **Fundraising**, **Receipts**, **Rollups**, **Volunteers**, **Error Log**, **Import**, **Modules**, **Automation**, **Access**, **Org Optimizer**, **Integrations**, **Health**. | Every setting is inside a bordered box with a Title Case heading, as listed in the admin guide's "Sections and their boxes". A section with no list, such as **Access**, shows one box headed with its own name. No setting that showed before is missing. |
+| 5 | Open each other section in turn: **General**, **Organization**, **Duplicate Manager**, **Addresses**, **Fundraising**, **Receipts**, **Rollups**, **Volunteers**, **Error Log**, **Import**, **Modules**, **Automation**, **Access**, **Org Optimizer**, **Integrations**, **Org Checkup**. | Every setting is inside a bordered box with a Title Case heading, as listed in the admin guide's "Sections and their boxes". A section with no list, such as **Access**, shows one box headed with its own name. No setting that showed before is missing. |
 | 6 | In the browser address bar, change the end of the console's address to `?c__section=Relationships` and press Enter. | **People and Households** opens, scrolled to the **Relationships** box. |
 | 7 | Do the same with `?c__section=Households`. | **People and Households** opens, scrolled to the **Households** box. |
-| 8 | Open **Setup Assistant** on the Home page, go to **Confirm how households are named** and click **Where This Lives in Settings**. | **People and Households** opens at the **Household Names and Greetings** box. |
+| 8 | Open **Getting Started** on the Home page, go to **Households** and click **Where This Lives in Settings**. | **People and Households** opens at the **Household Names and Greetings** box. |
 
 **Cleanup:** leave **Keep households of deleted people** unticked (the default).
 
@@ -502,7 +438,7 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 
 ## T-SET-19: Finish Setup for a Module Whose Setup Never Ran
 
-**Purpose:** confirm Health Check and the Modules page flag a module whose setup steps never ran (source copied in by hand), Finish Setup runs them, and the flag clears.
+**Purpose:** confirm Org Checkup and the Modules page flag a module whose setup steps never ran (source copied in by hand), Finish Setup runs them, and the flag clears.
 **Prerequisites:** admin user and the read-only user (T-SET-13). An org deployed with `scripts/org/deploy-packages.sh <alias>` (default settings), which runs every module's setup steps, or installed as packages.
 
 | Step | Action | Expected result |
@@ -511,11 +447,11 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 | 2 | Imitate a module copied in by hand: in Setup, open **Custom Settings**, **BarnCRM Settings**, **Manage**, **Edit** the org default, remove `Giving` from **Modules Setup Run** (leave the rest, comma separated) and save. | Saved. |
 | 3 | Back in **Modules**, click **Check again**. | Only the **BarnCRM Fundraising** row says "Its setup steps never ran, which happens when source is copied in by hand. Finish Setup runs the steps a package install runs." and has a **Finish Setup** button. |
 | 4 | As the read-only user, open **Modules**. | The same sentence on **BarnCRM Fundraising**, with no **Finish Setup** button. |
-| 5 | As admin, open the **Org Optimizer** tab, **Health Check**, and run Health Check. | A warning **Setup Never Ran for BarnCRM Fundraising** names the module and has **Finish Setup**. |
+| 5 | As admin, open the **Org Checkup** tab and run Org Checkup. | A warning **Setup Never Ran for BarnCRM Fundraising** names the module and has **Finish Setup**. |
 | 6 | Click **Finish Setup**, then **Confirm**. | **Done. Setup steps ran for: BarnCRM Fundraising.**, and the report re-runs without the warning. |
 | 7 | Open **Modules**. | No row says "Its setup steps never ran". |
 | 8 | Repeat step 2, then in **Modules** click **Finish Setup** on the **BarnCRM Fundraising** row. | The sentence and the button go away. No error shows, although Fundraising's steps had already run once: they only add what is missing, so the org has one General Fund and one of each receipt letter, not two. |
-| 9 | Open **General** and scroll to **Recent Changes**. | **Finish Setup** and **Health Check: Finish Setup** each list **BarnCRM Fundraising**, with your name. |
+| 9 | Open **General** and scroll to **Recent Changes**. | **Finish Setup** and **Org Checkup: Finish Setup** each list **BarnCRM Fundraising**, with your name. |
 | 10 | In a scratch org where nobody holds **Manage BarnCRM Settings** (remove BarnCRM Admin from every user), repeat step 2, then open **Modules** as a System Administrator. | **Finish Setup** shows on the **BarnCRM Fundraising** row (no other button does). Click it: the steps run and the notice goes away. Give BarnCRM Admin back to one user: a System Administrator without it no longer sees the button. |
 
 **Cleanup:** None: **Modules Setup Run** lists Fundraising again.
@@ -530,15 +466,15 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 | 1 | As the user with settings access but neither BarnCRM Admin nor Metadata Admin, open **BarnCRM Settings**, **General**, and click **Open in Setup** on the **Custom Metadata** note. | The note shows **Not done yet** with a warning icon and **Check Again**. A new browser tab opens **Permission Sets**. The BarnCRM tab is unchanged. Every note in this test shows one line under **Needs a Change in Setup**, the button, and **Show Steps**, closed; opening **Show Steps** shows one sentence on why and 2 to 4 numbered steps (here: click BarnCRM Admin, or BarnCRM Metadata Admin; click Manage Assignments, then Add Assignment; tick the person, then click Next and Assign). |
 | 1a | As the admin with BarnCRM Admin, open **General**. | No **Custom Metadata** note is shown: BarnCRM Admin already holds the permission. The note does not mention the Apex Settings switch. |
 | 1b | Assign the first user **BarnCRM Metadata Admin** in Setup, then back on **General** click **Check Again**. | The note is gone, and stays gone after a reload. |
-| 2 | Click **Duplicate Matching**, then **Open in Setup**. | A new tab opens **Duplicate Rules**. |
-| 3 | Click **Rollups** (Rollup Builder installed), then **Open in Setup**. | A new tab opens **Object Manager**; the first step says to click the object the rollup totals onto. |
+| 2 | Click **Duplicate Manager**, then **Open in Setup**. | A new tab opens **Duplicate Rules**. |
+| 3 | Click **Rollups**, then **Open in Setup**. | A new tab opens **Object Manager**; the first step says to click the object the rollup totals onto. |
 | 4 | Click **Error Log**. | No email note: the org already sends all email. |
 | 5 | In Setup, **Deliverability**, set **Access level** to **System email only** and save. Back in BarnCRM, reload and click **Error Log**, then **Open in Setup** on the note. | The note shows **Not done yet** and **Check Again**; a new tab opens **Deliverability**. Set **Access level** back to **All email**, save, click **Check Again**: the note goes without reloading. |
 | 6 | Click **Access**, then **Open in Setup** on the note. | A new tab opens **Permission Sets**. |
 | 7 | Open **Fundraising**, **Thank-Yous**. Click **Open in Setup** on each note in turn. | The From address note opens **Organization-Wide Addresses** and the template note opens **Classic Email Templates**. There is no email note while the org sends all email; with **System email only** it shows, opens **Deliverability** and has **Check Again**. |
 | 8 | Open **Receipts**, then **Open in Setup** on the note. | A new tab opens **Lightning App Builder** (the Lightning Pages list). There is no note about Fundraising permission sets. |
 | 9 | Open **Fundraising**, **Campaign Sync**. Click **Open in Setup** on each of the two notes. | The Campaign access note opens **Permission Sets**; the Marketing User note opens **Users**. |
-| 10 | Open **Fundraising**, **Opportunity Mirror**, then **Open in Setup**; then open **Accounting Export**. | **Permission Sets** opens. **Accounting Export** shows no **Needs a Change in Setup** note. |
+| 10 | Open **Fundraising**, **Opportunity Sync**, then **Open in Setup**; then open **Accounting Export**. | **Permission Sets** opens. **Accounting Export** shows no **Needs a Change in Setup** note. |
 
 **Cleanup:** None, if Deliverability is back to **All email**.
 
@@ -553,16 +489,16 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | In an org where they were never scheduled, choose **Schedule Nightly Jobs**, then open Setup, **Scheduled Jobs**. | The names read "BarnCRM Fundraising Installment Top Up", "BarnCRM Fundraising Installments Overdue", "BarnCRM Fundraising Donor Levels" and "BarnCRM Fundraising Ask Reminders". When scheduled, the other two read "BarnCRM Fundraising Acknowledgments" and "BarnCRM Fundraising Pledge Reminders", and the two gift mirrors read "BarnCRM Fundraising Opportunity Mirror" and "BarnCRM Fundraising Gift Transaction Mirror". |
+| 1 | In an org where they were never scheduled, choose **Schedule Nightly Jobs**, then open Setup, **Scheduled Jobs**. | The names read "BarnCRM Fundraising Installment Top Up", "BarnCRM Fundraising Installments Overdue", "BarnCRM Fundraising Donor Levels" and "BarnCRM Fundraising Ask Reminders". When scheduled, the other two read "BarnCRM Fundraising Thank-Yous" and "BarnCRM Fundraising Pledge Reminders", and the two gift syncs read "BarnCRM Fundraising Opportunity Sync" and "BarnCRM Fundraising Gift Transaction Sync". |
 | 2 | Open **BarnCRM Settings**, **General**, panel **Nightly Jobs**. | Each scheduled job shows as scheduled; none is offered for scheduling again or shown twice. |
 | 3 | Open **Data Manager**, select **Import a File**, and open the **Template** picker. | Template names are in title casing, for example "Generic Gift List" and "NPSP: Opportunities and Payments". A template you renamed keeps your name. |
 | 4 | Open the **Programs Admin** permission set in Setup. | Its description names case notes and service deliveries. |
 
 **Cleanup:** leave the jobs scheduled as they were.
 
-## T-SET-23: Settings Save Cues, Setting Names, Health and Error Log Links, Narrow Screens
+## T-SET-23: Settings Save Cues, Setting Names, Org Checkup and Error Log Links, Narrow Screens
 
-**Purpose:** confirm a panel says it saves on its own, the save bar says what it covers, setting names read as form labels, Health and Error Log open Org Optimizer, and a narrow screen gets a Section box.
+**Purpose:** confirm a panel says it saves on its own, the save bar says what it covers, setting names read as form labels, Org Checkup and Error Log open Org Optimizer, and a narrow screen gets a Section box.
 **Prerequisites:** admin user; the Org Optimizer and Households features on.
 
 | Step | Action | Expected result |
@@ -570,24 +506,24 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 | 1 | Open **BarnCRM Settings**, **People and Households**. | Setting names are in sentence case (**Create households automatically**, **Delete empty households**); box titles stay in Title Case. The household naming panel shows **Saves on its own** by its heading and its **Save** button at the top of the panel. |
 | 2 | Tick **Delete empty households** (do not save). | The save bar reads "1 unsaved change in this section". |
 | 3 | Open **General** without saving. | The save bar reads "0 unsaved changes in this section and 1 in other sections". Click **Discard**. |
-| 4 | Open **Import**. | **Records per batch in imports** (Importing) and **Records per batch in background jobs** (Find, Super Transformer and Bulk Delete) each read 200; each description says to lower it only after a limit error. The first row's button reads **Open Super Importer**. |
-| 5 | Open **Health** and click **Open Health Check**. | The Org Optimizer tab opens on its **Health Check** section, showing the last run (it does not start a new one). |
-| 6 | Open **BarnCRM Settings**, **Error Log**. | The first box has **Open the Error Log**; below it the digest and retention settings only. Click it: Org Optimizer opens on **Errors**. |
+| 4 | Open **General** and open **Limits and Retention** at the bottom. | **Records per batch in imports** and **Records per batch in background jobs** each read 200; each description says to lower it only after a limit error. Open **Import**: the first row's button reads **Open Super Importer**. |
+| 5 | Open **Org Checkup** and click **Open Org Checkup**. | The **Org Checkup** tab opens, showing the last run (it does not start a new one). |
+| 6 | Open **BarnCRM Settings**, **Error Log**. | The first box has **Open Error Log**; below it the digest settings only. Click it: the **Error Log** tab opens. Open **Automation**: an **Open Automation** button opens the **Automation Control** tab. |
 | 7 | Narrow the browser window to phone width (or open on a phone) and reopen **BarnCRM Settings**. | The section list is replaced by a **Section** box under the search. Choose **Addresses**: the Addresses section shows and focus moves to its first box heading. |
-| 8 | Log in as a user who can open BarnCRM Settings but has neither Find and Export nor Manage BarnCRM Settings, and open **Health**, then **Error Log**. | Health shows the Health Check report itself, with no **Open Health Check** button; Error Log has no **Open the Error Log** button. |
+| 8 | Log in as a user who can open BarnCRM Settings but has neither Record Finder and Export nor Manage BarnCRM Settings, and open **Org Checkup**, then **Error Log**. | Org Checkup shows the Org Checkup report itself, with no **Open Org Checkup** button; Error Log has no **Open the Error Log** button. |
 
 **Cleanup:** none.
 
-## T-SET-24: Module Turn Off Confirmation, First-Run Feature List and Household Name Parts
+## T-SET-24: Module Turn Off Confirmation, Start BarnCRM Feature List and Household Name Parts
 
-**Purpose:** confirm Turn Off asks first, the first-run window names the default features, and the name pattern parts insert by click and by drag.
-**Prerequisites:** admin user; an installed module that is on (Fundraising); for step 3, a fresh org where first-run setup has not run (or read the window in a scratch org).
+**Purpose:** confirm Turn Off asks first, Start BarnCRM names the default features, and the name pattern parts insert by click and by drag.
+**Prerequisites:** admin user; an installed module that is on (Fundraising); for step 3, a fresh org where Start BarnCRM has not run (or reopen Getting Started and open step 1).
 
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | **BarnCRM Settings**, **Modules**, on **BarnCRM Fundraising** click **Turn Off**, then **Cancel**. | A window titled "Turn Off BarnCRM Fundraising?" says its automation stops, its records stay, and its tabs stay visible (change a role on the Access page to hide them). After **Cancel** Fundraising is still on. |
 | 2 | Click **Turn Off** again and confirm with **Turn Off**. Then **Turn On**. | The row reads **Installed and off**, then back on. |
-| 3 | In the first-run window, leave **Turn on all the default core features** chosen. | Each default feature is listed by name with one plain line, and a warning reads "You can turn more features on later in BarnCRM Settings, General. A feature you turn on stays on, so if you are unsure, leave it off for now." |
+| 3 | On **Home**, open step 1 of Getting Started, **Start BarnCRM**. | Under **What should BarnCRM turn on?** each default feature is listed by name, ticked, with a help icon, and a line reads "You can turn each one on or off later in BarnCRM Settings." |
 | 4 | **People and Households**, household naming panel: click in **Household name pattern** before `Family`, then click the `{FirstName}` part under it. | `{FirstName}` is added at the cursor with spaces around it, the preview updates, and a screen reader hears "Added {FirstName} to Household name pattern." |
 | 5 | Drag the `and` part (on a touch screen, press and hold, then drag) onto the formal greeting box and let go between two words. | `and` is added where you let go and the preview updates. Do not save. |
 | 6 | Reload the page. | The patterns are back to their saved values. |
@@ -603,12 +539,12 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 |---|---|---|
 | 1 | Open Setup, **Scheduled Jobs**. | One **BarnCRM Nightly Jobs** job at midnight, plus **BarnCRM Tab Access Check**; no other BarnCRM nightly job. |
 | 2 | Open **BarnCRM Settings**, **General**, **Nightly Jobs**. | Says the run is scheduled; lists each job in time order with its time and On or Off. |
-| 3 | Delete **BarnCRM Nightly Jobs** in Setup, then reload the panel. | Says it is not scheduled and shows **Schedule Nightly Jobs**. Health Check lists **Nightly Jobs Are Not Scheduled**. |
+| 3 | Delete **BarnCRM Nightly Jobs** in Setup, then reload the panel. | Says it is not scheduled and shows **Schedule Nightly Jobs**. Org Checkup lists **Nightly Jobs Are Not Scheduled**. |
 | 4 | Press **Schedule Nightly Jobs**. | The panel says it is scheduled. |
 | 5 | On the **Error Log** section, press **Stop Daily Run**; back on **Nightly Jobs**. | The Error Log digest reads Off; the run stays scheduled. |
 | 6 | The next morning, read the panel. | Each job shows a last run and a result (Done, Done With Errors, Skipped for jobs that are off). |
 | 7 | Sign in as a user without Manage BarnCRM Settings and open the panel. | The list shows; there is no Schedule button. |
-| 8 | As the admin, open **General**, then **Duplicate Matching**, **Import** and **Org Optimizer**. | Each shows its "Days to keep" setting with its default (730, 365, 365, 730); the panel lists **Record Cleanup** at 1:20, On. |
+| 8 | As the admin, open **General**, **Limits and Retention**, then **Org Optimizer**, **Limits and Retention**. | General shows its "Days to keep" settings with their defaults (settings changes 730, merge history 365, import history 365) and Org Optimizer shows field usage counts at 730; the panel lists **Record Cleanup** at 1:20, On. |
 | 9 | Set **Days to keep merge history** to 5 and save. | A value below 30 is not accepted (the range is 30 to 3650). Set it back to 365. |
 
 **Cleanup:** press **Schedule Daily Run** on the Error Log section again.
@@ -620,22 +556,22 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **BarnCRM Settings**, **Fundraising**, **Gift Mirrors and Exports**. | **Gift Transaction mirror paid status** is a dropdown showing `Paid` (the default, with the Default badge); it lists only the active Gift Transaction Status values. |
+| 1 | Open **BarnCRM Settings**, **Fundraising**, **Gift Syncs and Exports**. | **Gift Transaction Sync paid status** is a dropdown showing `Paid` (the default, with the Default badge); it lists only the active Gift Transaction Status values. |
 | 2 | Choose another value and save. | The save succeeds and the page keeps the choice. Recent changes lists it. |
 | 3 | In Setup, make that Status value inactive; reload the setting. | The dropdown still shows the saved value, and saving the section keeps it. |
 | 4 | In an org without Nonprofit Cloud, open the same setting. | A text box showing `Paid`; any text saves. |
 
-## T-SET-28: Forms and Logic Models Are Found by Their Settings Rows
+## T-SET-28: Form Builder and Logic Model Builder Are Found by Their Settings Rows
 
-**Purpose:** confirm Forms and Logic Models show as installed through the settings row each ships, not an object name, and the row opens the module's tab.
-**Prerequisites:** the admin user; Forms and Logic Models installed, Nonprofit Edition chosen.
+**Purpose:** confirm Form Builder and Logic Model Builder show as installed through the settings row each ships, not an object name, and the row opens the module's tab.
+**Prerequisites:** the admin user; Form Builder and Logic Model Builder installed, **Show Nonprofit Modules** ticked.
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **BarnCRM Settings**, **Modules**. | **BarnCRM Forms** and **BarnCRM Logic Models** read **Installed**. |
+| 1 | Open **BarnCRM Settings**, **Modules**. | **BarnCRM Form Builder** and **BarnCRM Logic Model Builder** read **Installed**. |
 | 2 | Open the **Forms** section (under People), then select **Open Forms**. | The Forms tab opens on its list view. |
-| 3 | Open the **Logic Models** section (under Programs), then select **Open Logic Models**. | The Logic Models tab opens on its list view. |
-| 4 | In an org with Core only, open **BarnCRM Settings**. | No Forms or Logic Models section; **Modules** lists both as not installed. |
+| 3 | Open the **Logic Model Builder** section (under Programs), then select **Open Logic Model Builder**. | The Logic Models tab opens on its list view. |
+| 4 | In an org with Core only, open **BarnCRM Settings**. | No Form Builder or Logic Model Builder section; **Modules** lists both as not installed. |
 
 ## T-SET-29: Admin and Read Only Permission Sets Match Staff
 
@@ -647,7 +583,7 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 | 1 | Open **BarnCRM Read Only Access**, **Object Settings**, **Merge Settlement Ready**. | **Read** is ticked and **Create** is not; the set cannot publish the event. |
 | 2 | In the same set open **Error Log Event**. | **Read** and **Create** are ticked, the same as BarnCRM Staff. Sign in as the read-only user, cause an error, and open the Error Log as an admin: the entry is there, written through the event. |
 | 3 | Open **BarnCRM Admin Access**, **Object Settings**, **Contact**, then field permissions. | Email, Phone, Mobile Phone, Home Phone, Mailing Address, Title, Birthdate, Email Opt Out, Fax Opt Out and Do Not Call are listed with Read and Edit: the import templates and Load Sample Data write them in user mode, Person Erasure empties them, and the opt-outs must never be dropped from a migration file (see the admin guide, Importing, Fields the BarnCRM Admin Role Can Import). |
-| 4 | Open **Corporate Hub Read Only**, **Object Settings**, **Policy Acknowledgment**. | **Edit** is ticked and **Create** is not, as for Corporate Hub Staff. As a read-only user answer your own acknowledgment on the hub: it saves. Marking another person's request Acknowledged (Data Loader or a flow) is refused with "Only the person asked can acknowledge this." |
+| 4 | Open **Governance Hub Read Only**, **Object Settings**, **Policy Acknowledgment**. | **Edit** is ticked and **Create** is not, as for Governance Hub Staff. As a read-only user answer your own acknowledgment on the hub: it saves. Marking another person's request Acknowledged (Data Loader or a flow) is refused with "Only the person asked can acknowledge this." |
 
 **Cleanup:** none.
 
@@ -658,7 +594,7 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **BarnCRM Settings**, **Error Log**, set **Days to keep Error Log entries** to `90` and save. | "Saving...", then "Your settings are saved." In Setup, **Custom Metadata Types**, **Setting Value**, **Manage Records**: a record **Error_Log_Retention_Days** holds `90`. |
+| 1 | Open **BarnCRM Settings**, **General**, **Limits and Retention**, set **Days to keep Error Log entries** to `90` and save. | "Saving...", then "Your settings are saved." In Setup, **Custom Metadata Types**, **Setting Value**, **Manage Records**: a record **Error_Log_Retention_Days** holds `90`. |
 | 2 | Retrieve that record (`sf project retrieve start --metadata CustomMetadata:Setting_Value.Error_Log_Retention_Days`), change its value to `120` and deploy it to the other org. | The other org's **BarnCRM Settings** shows 120 for that setting, with no **Default** badge. |
 | 3 | In Setup, edit the record and empty **Value**. Reload **BarnCRM Settings**. | The setting shows its default (180) with the **Default** badge. |
 | 4 | In a package install without the Apex Settings switch (admin guide, Installing, Step 3), change any setting and save. | The page shows the refusal and the value on screen goes back to what is saved; the reason is in the **Error Log**. Turn the switch on and save again: it saves. |
@@ -666,3 +602,17 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 | 6 | Choose a different **Record type for organizations** and save; after a minute open the **Organizations** list. | Accounts of the new record type are listed and those of the old one are not. Change an account's record type to the chosen one: it shows in the list at once. |
 
 **Cleanup:** put the record type and **Days to keep Error Log entries** back as they were and save.
+
+## T-SET-31: Limits and Retention Box, and One Home for Each Tool
+
+**Purpose:** confirm batch sizes, run limits and keep-for-days values sit in a closed Limits and Retention box that search still reaches, and that Automation, Org Checkup and Error Log each open their own tab.
+**Prerequisites:** admin user.
+
+| Step | Action | Expected result |
+|---|---|---|
+| 1 | Open **BarnCRM Settings**, **General**. | **Limits and Retention** is the last box, closed, with a chevron beside its heading. No setting of it shows. |
+| 2 | Choose the **Limits and Retention** heading. | The box opens and lists the two Records per batch settings, Rows in a trial import, Export row limit, the Bulk Editor and Bulk Delete run limits, Days an import can be undone, Delete import rows and the five Days to keep settings. Choose the heading again: it closes. |
+| 3 | Open **Import**. | Importing and Gift Matching on Import only; none of the limits shows here. |
+| 4 | In the settings search, type `merge history` and choose **Days to keep merge history**. | **General** opens with **Limits and Retention** open and the setting focused. |
+| 5 | Open **Automation**, then **Org Checkup**, then **Error Log**, and choose each **Open** button. | They open the **Automation Control**, **Org Checkup** and **Error Log** tabs. The Automation section shows no switches of its own. |
+| 6 | Look at the section list. | Organization, People, Data, Fundraising (when installed), Programs (when installed), System, Error Log last; each section with its icon. |

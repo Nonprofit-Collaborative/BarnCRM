@@ -42,10 +42,10 @@ private class FormFilesTest {
 	}
 
 	private static void useSite() {
-		FormsSites.SiteInfo site = new FormsSites.SiteInfo();
+		PublicSites.SiteInfo site = new PublicSites.SiteInfo();
 		site.name = 'Zzforms Site';
 		site.url = 'https://zzforms.example.org';
-		FormsSites.testSites = new List<FormsSites.SiteInfo>{ site };
+		PublicSites.setSitesForTest(new List<PublicSites.SiteInfo>{ site });
 	}
 
 	@IsTest
@@ -428,7 +428,7 @@ private class FormFilesTest {
 			FormPublicRest.getForm();
 			Assert.areEqual(404, RestContext.response.statusCode, 'An unknown link opens nothing');
 
-			FormsSites.testSites = new List<FormsSites.SiteInfo>();
+			PublicSites.setSitesForTest(new List<PublicSites.SiteInfo>());
 			RestContext.response = new RestResponse();
 			RestContext.request.requestBody = Blob.valueOf(
 				JSON.serialize(

@@ -1,6 +1,6 @@
 # Grants
 
-Scripts for the funder pipeline, reporting requirements with reminders, award schedules, restricted funds, the Grant Calendar, government award fields, the answer library, links to Logic Models outcomes, funder report templates, the board dashboard, the Grant Finder, application checklists, grant documents, budget versus awarded and renewals. Setup detail: [Grants](../admin-guide/funders.md).
+Scripts for the funder pipeline, reporting requirements with reminders, award schedules, restricted funds, the Grant Calendar, government award fields, the answer library, links to logic model outcomes, funder report templates, the board dashboard, the Grant Finder, application checklists, grant documents, budget versus awarded and renewals. Setup detail: [Grants](../admin-guide/funders.md).
 
 Before you start: an org from [Before you test](before-you-test.md), with Core, Rollup Builder
 and Grants deployed. Programs and Fundraising are optional; T-FUN-04 needs Programs and T-FUN-10
@@ -20,11 +20,11 @@ permission set from the role. Have one organization, `Lakeside Foundation`, with
 |---|---|---|
 | 1 | Open the **BarnCRM Grants** app. | It opens on **Grants Home** (first tab), then **Grant Pipeline**, **Grants**, **Reports**, **Dashboards** (last), and no **Error Log** tab. |
 | 2 | **Grants**, **New**. Name `2027 Literacy Grant`, leave **Funder** empty, **Save**. | Refused: **Funder** is required. |
-| 3 | Funder `Lakeside Foundation`, Funder Contact `Pat Rivera`, Amount Requested `25,000`, Application Deadline 10 days from today, **Save**. | The grant's page opens on **Overview** (details, and the **Program** card with Programs), with tabs **Money**, **Reporting**, **Writing** and **Related**; on a phone the same tabs. **Money** holds the Award Schedule, the **Grant Payments** list (Name, Due Date, Amount, Status, Received Date; soonest due first) and the **Restricted Fund Entries** list (Name, Type, Amount, Entry Date, Description; newest first); **Reporting** the **Grant Requirements** list (Name, Type, Due Date, Status, Assigned To; soonest due first), Logic Model Outcomes and Funder Report; each list has **New** and **View All**; **Writing** the Answer Library. **Stage** is **Prospect**; **Submitted Date** and **Decision Date** are empty. |
+| 3 | Funder `Lakeside Foundation`, Funder Contact `Pat Rivera`, Amount Requested `25,000`, Application Deadline 10 days from today, **Save**. | The grant's page opens on **Overview** (details, and the **Program** card with Programs), with tabs **Money**, **Reporting**, **Writing** and **Related**; on a phone the same tabs. **Money** holds the Payment Schedule, the **Grant Payments** list (Name, Due Date, Amount, Status, Received Date; soonest due first) and the **Restricted Fund Entries** list (Name, Type, Amount, Entry Date, Description; newest first); **Reporting** the **Grant Requirements** list (Name, Type, Due Date, Status, Assigned To; soonest due first), Logic Model Outcomes and Funder Report; each list has **New** and **View All**; **Writing** the Answer Library. **Stage** is **Prospect**; **Submitted Date** and **Decision Date** are empty. |
 | 4 | **Edit**, Stage **Applied**, **Save**. | **Submitted Date** is today. |
 | 5 | **Edit**, Submitted Date one week ago, Stage **Invited to Apply**, **Save**; then Stage **Applied** again. | **Submitted Date** stays one week ago. |
-| 6 | **Edit**, Amount Requested `-5`, **Save**. | Refused: `Amount Requested and Amount Awarded can't be negative.` |
-| 7 | **Edit**, Award Start Date today, Award End Date yesterday, **Save**. | Refused: `Award End Date can't be before Award Start Date.` |
+| 6 | **Edit**, Amount Requested `-5`, **Save**. | Refused: `Amount Requested and Amount Granted can't be negative.` |
+| 7 | **Edit**, Grant Start Date today, Grant End Date yesterday, **Save**. | Refused: `Grant End Date can't be before Grant Start Date.` |
 | 8 | Try to delete `Lakeside Foundation`. | Refused; Salesforce names the grant. |
 
 **Cleanup:** None (T-FUN-02 uses this grant).
@@ -54,14 +54,14 @@ permission set from the role. Have one organization, `Lakeside Foundation`, with
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | On `2027 Literacy Grant`, menu, **Move to Applied**. | `Moved to Applied.`; the card is in **Applied**, and the grant leaves **Upcoming Deadlines**. |
-| 2 | Menu, **Move to Awarded**. | A **Record the Award** dialog asks **Amount Awarded** (showing 25,000), **Award Start Date**, **Award End Date** and **Restricted**. Tab and Shift+Tab stay inside it; Escape closes it with nothing saved. |
+| 2 | Menu, **Move to Awarded**. | A **Record the Grant** dialog asks **Amount Granted** (showing 25,000), **Grant Start Date**, **Grant End Date** and **Restricted**. Tab and Shift+Tab stay inside it; Escape closes it with nothing saved. |
 | 3 | Set an end date before the start date, **Save**. | The dialog stays open with the reason. |
-| 4 | Change the amount to `24,000`, dates January 1 to December 31 next year, tick **Restricted**, **Save**. | `Awarded. Open 2027 Literacy Grant to build its payment schedule.` with the name as a link. The card leaves the board. **Awarded This Fiscal Year** shows 24,000 and `1 grants awarded`. The grant has **Decision Date** today, **Amount Awarded** 24,000, the award dates and **Restricted** ticked. |
+| 4 | Change the amount to `24,000`, dates January 1 to December 31 next year, tick **Restricted**, **Save**. | `Awarded. Open 2027 Literacy Grant to build its payment schedule.` with the name as a link. The card leaves the board. **Awarded This Fiscal Year** shows 24,000 and `1 grants awarded`. The grant has **Decision Date** today, **Amount Granted** 24,000, the award dates and **Restricted** ticked. |
 | 5 | On `Arts Grant`, menu, **Move to Withdrawn**. | It leaves the board and the deadlines list. |
 | 6 | Open `2027 Literacy Grant`'s **Grant History** related list. | Each move is listed. |
 | 7 | Create `Drag Grant` at **Prospect**. On the board drag its card by the handle to **Applied**. | `Moved to Applied.`; the card is in **Applied**. The column under the pointer is outlined while dragging. |
 | 8 | Tab to `Drag Grant`'s handle, press Space, Right Arrow once, then Escape. | A screen reader hears it picked up, the column and position, then cancelled; nothing moves. |
-| 9 | Press Space, Right Arrow until **Awarded**, then Space. | **Record the Award** opens; close it: the card stays in **Applied**. |
+| 9 | Press Space, Right Arrow until **Awarded**, then Space. | **Record the Grant** opens; close it: the card stays in **Applied**. |
 | 10 | On a touch device (or browser touch emulation), press and hold the handle, then drag to **Declined**. | It leaves the board. A quick swipe on the board scrolls instead of dragging. |
 | 11 | As read-only, open **Grant Pipeline**. | No handles and no Awarded, Declined or Withdrawn zones; the menu offers only **Open**. |
 
@@ -82,9 +82,9 @@ permission set from the role. Have one organization, `Lakeside Foundation`, with
 
 **Cleanup:** None.
 
-## T-FUN-05: Access, Health Check and Sample Data
+## T-FUN-05: Access, Org Checkup and Sample Data
 
-**Purpose:** confirm the role sets, the read-only view, the Health Check finding and sample data.
+**Purpose:** confirm the role sets, the read-only view, the Org Checkup finding and sample data.
 **Prerequisites:** admin, staff and read-only; `Arts Grant` moved back to **Prospect** with its deadline in the past.
 
 | Step | Action | Expected result |
@@ -92,8 +92,8 @@ permission set from the role. Have one organization, `Lakeside Foundation`, with
 | 1 | In Setup, look at each tester's **Permission Set Assignments**. | Staff holds **Grants Staff**, read-only **Grants Read Only**, the admin **Grants Admin**. |
 | 2 | As staff, try to delete a grant. | No **Delete** is offered. |
 | 3 | As read-only, open **Grant Pipeline**. | `You can look at the pipeline but not change it.`; card menus offer only **Open**; no **New Grant**. |
-| 4 | As the admin, open **Health Check**. | `1 grant application is past its deadline`, linked to `Arts Grant`. |
-| 5 | Move `Arts Grant` to **Applied** and run Health Check again. | The finding is gone. |
+| 4 | As the admin, open **Org Checkup**. | `1 grant application is past its deadline`, linked to `Arts Grant`. |
+| 5 | Move `Arts Grant` to **Applied** and run Org Checkup again. | The finding is gone. |
 | 6 | **BarnCRM Settings**, **Load Sample Data**. | Eight sample grants on the sample organizations: two Prospect, one Letter of Inquiry, one Invited to Apply, one Applied, two Awarded (Youth Programs Award and Summer Reading Sponsorship), one Declined. The Grant Pipeline, Grant Calendar and Board Dashboard tabs show them. |
 | 7 | **Remove Sample Data**. | The sample grants are gone; your own grants stay. |
 
@@ -119,7 +119,7 @@ permission set from the role. Have one organization, `Lakeside Foundation`, with
 ## T-FUN-07: Reminders and Their Settings
 
 **Purpose:** confirm one task and one email per due date, to the right person, as the settings say.
-**Prerequisites:** admin and staff; `Year 1 report` from T-FUN-06; the nightly run scheduled ([BarnCRM Nightly Jobs](../admin-guide/nightly-jobs.md); Health Check, **Schedule all nightly jobs**).
+**Prerequisites:** admin and staff; `Year 1 report` from T-FUN-06; the nightly run scheduled ([BarnCRM Nightly Jobs](../admin-guide/nightly-jobs.md); Org Checkup, **Schedule all nightly jobs**).
 
 | Step | Action | Expected result |
 |---|---|---|
@@ -134,7 +134,7 @@ permission set from the role. Have one organization, `Lakeside Foundation`, with
 
 **Cleanup:** Delete the test tasks.
 
-## T-FUN-08: Requirement Deadlines on the Pipeline and in Health Check
+## T-FUN-08: Requirement Deadlines on the Pipeline and in Org Checkup
 
 **Purpose:** confirm requirement rows, Mark Submitted and the overdue finding.
 **Prerequisites:** admin, staff and read-only; `Year 1 report` open and due in 7 days; a second open requirement `Q1 financial` due 3 days ago.
@@ -145,26 +145,26 @@ permission set from the role. Have one organization, `Lakeside Foundation`, with
 | 2 | Click **Mark Submitted** on `Year 1 report`. | `Marked submitted.` with an **Undo** link; the row leaves the list; its **Submitted Date** is today. |
 | 2a | Click **Undo**. | `Undone.`; the row is back with **Mark Submitted**; the requirement's **Status** is what it was and **Submitted Date** is empty. Mark it submitted again. |
 | 3 | As read-only, open **Grant Pipeline**. | `Q1 financial` is listed with no **Mark Submitted**. |
-| 4 | As the admin, open **Health Check**. | `1 grant requirement is overdue`, linked to `Q1 financial`. |
-| 5 | Set `Q1 financial` to **Waived** and run Health Check again. | The finding is gone. |
+| 4 | As the admin, open **Org Checkup**. | `1 grant requirement is overdue`, linked to `Q1 financial`. |
+| 5 | Set `Q1 financial` to **Waived** and run Org Checkup again. | The finding is gone. |
 | 6 | Load sample data. | The **Youth Programs Award** has three requirements: Site visit (Accepted), Quarter 1 financial report (In Progress, due in 10 days), Interim narrative report (Not Started). |
 
 **Cleanup:** Remove sample data; delete the test grants as the admin.
 
-## T-FUN-09: Award Schedules
+## T-FUN-09: Payment Schedules
 
 **Purpose:** confirm Build Schedule, its checks, Mark Received and the totals.
-**Prerequisites:** admin, staff and read-only; a grant `Two Year Award` to `Lakeside Foundation`, **Awarded**, **Amount Awarded** 25,000, **Award Start Date** January 1 next year, **Award End Date** December 31 the year after.
+**Prerequisites:** admin, staff and read-only; a grant `Two Year Award` to `Lakeside Foundation`, **Awarded**, **Amount Granted** 25,000, **Grant Start Date** January 1 next year, **Grant End Date** December 31 the year after.
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | As staff, open `Two Year Award`. | The **Award Schedule** card shows Amount Awarded 25,000, Amount Scheduled 0, Amount Received 0, **Payment Frequency** Annual and **Build Schedule**. |
+| 1 | As staff, open `Two Year Award`. | The **Payment Schedule** card shows Amount Granted 25,000, Amount Scheduled 0, Amount Received 0, **Payment Frequency** Annual and **Build Schedule**. |
 | 2 | Choose **Quarterly**, then **Annual**. | Eight payments of 3,125, then two of 12,500 on January 1 of each year. |
 | 3 | Click **Build Schedule**. | `Saved.`; two **Expected** payments; Amount Scheduled 25,000; **Build Schedule** is gone. The grant's **Payment Frequency** is Annual. |
 | 4 | Click **Mark Received** on the first payment. | `Saved.` with **Undo**; it is **Received** with today's date; Amount Received 12,500, on the card and on the grant; the received bar shows 50%. |
 | 4a | Click **Undo**, then **Mark Received** on the first payment again. | `Undone.`; the payment is **Expected** with no Received Date and Amount Received is 0; then Received again as in step 4. |
 | 5 | In the **Payments** list, set the second payment to **Cancelled**. | Scheduled 12,500. **Build Schedule** stays hidden (a payment is Received). |
-| 6 | Create a grant `Not Yet` at **Applied** and open it. Then set it **Awarded** with Amount Awarded and Award Start Date only. | First the card says to record the award first; then `Add the Award End Date to build a schedule.`; no **Build Schedule**. |
+| 6 | Create a grant `Not Yet` at **Applied** and open it. Then set it **Awarded** with Amount Granted and Grant Start Date only. | First the card says to record the award first; then `Add the Grant End Date to build a schedule.`; no **Build Schedule**. |
 | 7 | As read-only, open `Two Year Award`. | The payments show; no **Mark Received** and no **Build Schedule**. |
 | 8 | Load sample data and open **Youth Programs Award**. | Two payments of 17,500: the first Received on the award start date, the second Expected six months later. |
 | 9 | As the admin, delete `Two Year Award`. | Its payments go with it. |
@@ -174,7 +174,7 @@ permission set from the role. Have one organization, `Lakeside Foundation`, with
 ## T-FUN-10: Restricted Funds and the Fund Card
 
 **Purpose:** confirm the restricted ledger, its totals, the entries written for received payments, and the Fund card with and without Fundraising.
-**Prerequisites:** admin, staff and read-only; a grant `Restricted Award` to `Lakeside Foundation`, **Awarded**, **Amount Awarded** 10,000, award dates this year, with **Restricted** ticked and one **Expected** payment of 10,000.
+**Prerequisites:** admin, staff and read-only; a grant `Restricted Award` to `Lakeside Foundation`, **Awarded**, **Amount Granted** 10,000, award dates this year, with **Restricted** ticked and one **Expected** payment of 10,000.
 
 | Step | Action | Expected result |
 |---|---|---|
@@ -221,8 +221,8 @@ permission set from the role. Have one organization, `Lakeside Foundation`, with
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | As staff, open `Youth Grant` and click **Edit**. | A **Government Award** section with Assistance Listing Number, Award Number, Federal Agency, Indirect Cost Rate and Match Required; **Funding Source** in the first section. |
-| 2 | Set **Funding Source** to `Federal Pass-Through`, **Assistance Listing Number** `84.287`, **Award Number** `S287C250001`, **Federal Agency** `Department of Education`, **Indirect Cost Rate** `15`, **Match Required** `5000`; **Save**. | Saved; the values show as typed, the rate as `15.00%`. |
+| 1 | As staff, open `Youth Grant` and click **Edit**. | A **Government Award** section with Assistance Listing Number, Grant Number, Federal Agency, Indirect Cost Rate and Match Required; **Funding Source** in the first section. |
+| 2 | Set **Funding Source** to `Federal Pass-Through`, **Assistance Listing Number** `84.287`, **Grant Number** `S287C250001`, **Federal Agency** `Department of Education`, **Indirect Cost Rate** `15`, **Match Required** `5000`; **Save**. | Saved; the values show as typed, the rate as `15.00%`. |
 | 3 | Change **Assistance Listing Number** to `84287` and **Save**. | Refused: `Assistance Listing Number must be two digits, a point and three digits or capital letters, for example 84.287.` |
 | 4 | Set it back to `84.287`, set **Indirect Cost Rate** to `120` and **Save**. | Refused: `Indirect Cost Rate must be from 0 to 100.` |
 | 5 | Set the rate to `15` and **Match Required** to `-1`; **Save**. | Refused: `Match Required can't be negative.` |
@@ -237,7 +237,7 @@ permission set from the role. Have one organization, `Lakeside Foundation`, with
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | As staff, open `Youth Grant`. | An **Answer Library** card: `No answers yet. Keep the application answers you reuse on the Grant Answers tab.` and a **New Answer** button. |
+| 1 | As staff, open `Youth Grant`. | An **Answer Library** card: `No answers yet. Keep the application answers you reuse in Grant Answers, a tile on Grants Home.` and a **New Answer** button. |
 | 2 | Click **New Answer**: **Answer Title** `Mission (50 words)`, **Topics** `Mission, Organization`, **Answer** `We teach children to read.`; **Save**. Add `Need statement`, **Topics** `need`, with a paragraph of over 60 words. | Both saved; **Last Used Date** is blank. |
 | 3 | Back on `Youth Grant`, open the **Topic** list. | `All topics`, `Mission`, `need`, `Organization`. |
 | 4 | Choose `Mission`. | Only `Mission (50 words)`, with badges `Mission` and `Organization` and `6 words | Never used`. |
@@ -245,14 +245,14 @@ permission set from the role. Have one organization, `Lakeside Foundation`, with
 | 6 | Clear the search. On `Need statement` click **Show All**, then **Show Less**. | The whole text, then the start with `...`. |
 | 7 | Click **Copy** on `Mission (50 words)` and paste into a text editor. | `Copied. Paste it into the application.`; the text pastes exactly; the card shows `Last used` with today's date; the record's **Last Used Date** is today. |
 | 8 | As read-only, open `Youth Grant`, click **Copy** on `Need statement`. | The text is copied; no **New Answer** button; its **Last Used Date** stays blank. |
-| 9 | As read-only, open the **Grant Answers** tab. | The answers are listed; **New** is not offered. |
+| 9 | As read-only, on **Grants Home** click the **Grant Answers** tile. | The answers are listed; **New** is not offered. |
 
 **Cleanup:** delete the two answers as staff.
 
 ## T-FUN-14: Requirements Linked to Logic Model Outcomes
 
-**Purpose:** confirm the optional link from a requirement to a Logic Models outcome.
-**Prerequisites:** Logic Models deployed (steps 1 to 6) and an org without it (step 7); admin and staff with Logic Models access; a logic model "Reading" with an outcome "Students read at home" carrying an indicator "Students reading daily" (unit students) with periods 2024 (target 30, result 20) and 2026 (target 30, result 25), and an activity "Tutoring"; an awarded grant `Youth Grant` with award period 1 January to 31 December 2026 and a requirement `Final report`.
+**Purpose:** confirm the optional link from a requirement to a logic model outcome.
+**Prerequisites:** Logic Model Builder deployed (steps 1 to 6) and an org without it (step 7); admin and staff with Logic Model Builder access; a logic model "Reading" with an outcome "Students read at home" carrying an indicator "Students reading daily" (unit students) with periods 2024 (target 30, result 20) and 2026 (target 30, result 25), and an activity "Tutoring"; an awarded grant `Youth Grant` with award period 1 January to 31 December 2026 and a requirement `Final report`.
 
 | Step | Action | Expected result |
 |---|---|---|
@@ -262,24 +262,25 @@ permission set from the role. Have one organization, `Lakeside Foundation`, with
 | 4 | Open `Final report`. | **Logic Model Outcome** holds an 18-character record ID. |
 | 5 | Edit `Final report` and type `abc` into **Logic Model Outcome**; **Save**. | Refused: `Choose an outcome or output from a logic model in the Logic Model Outcomes card on the grant's page. This is not one.` |
 | 6 | As the admin, delete the outcome in the Logic Model Builder, then reopen `Youth Grant`. | The card says `The outcome this requirement named cannot be found. Choose another.` |
-| 7 | In an org without Logic Models, open a grant. | There is no **Logic Model Outcomes** card. |
+| 7 | In an org without Logic Model Builder, open a grant. | There is no **Logic Model Outcomes** card. |
 
 **Cleanup:** none.
 
 ## T-FUN-15: Funder Report from a Template
 
 **Purpose:** confirm the funder report merge template.
-**Prerequisites:** admin, staff and read-only users; the awarded grant `Youth Grant` from T-FUN-14 with its requirement `Final report` linked to the outcome; Award Number `S287C250001`.
+**Prerequisites:** admin, staff and read-only users; the awarded grant `Youth Grant` from T-FUN-14 with its requirement `Final report` linked to the outcome; Grant Number `S287C250001`.
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | As the admin, open the **Funder Report Templates** tab. | One active template, **Grant report**. |
+| 1 | As the admin, on **Grants Home** click the **Document Templates** tile. | One active template of Kind **Funder report**, **Grant report**. |
 | 2 | As staff, open `Youth Grant`. | A **Funder Report** card with **Grant report** chosen. |
 | 3 | Click **Download Printable**, then open the downloaded file. | `Report downloaded.`; the file shows the grant name, funder, amount awarded in currency, the award period, `S287C250001`, a requirements table with `Final report`, and the outcome with `2026: target 30, result 25`. |
-| 4 | As the admin, add a template `Short` with body `<p>{GrantName} for {FunderName} {Unknown}</p>`. As staff, reload the grant, choose `Short` and download. | The file shows `Youth Grant for` the funder's name, and `{Unknown}` as typed. |
+| 4 | As the admin, add a template `Short` of Kind **Funder report** with body `<p>{GrantName} for {FunderName} {Unknown}</p>`. As staff, reload the grant, choose `Short` and download. | The file shows `Youth Grant for` the funder's name, and `{Unknown}` as typed. |
 | 5 | As the admin, rename the grant `Youth <Grant>` and download again as staff. | The name shows as typed, not as markup. |
 | 6 | As the admin, clear **Active** on both templates; reload the grant as staff. | The card says no active template is available. |
-| 7 | Make **Grant report** active again. As read-only, open the **BarnCRM Grants** app, then `Youth Grant`. | No **Funder Report Templates** tab; the **Funder Report** card still downloads the report. |
+| 7 | Make **Grant report** active again. As read-only, open the **BarnCRM Grants** app, then `Youth Grant`. | No **Document Templates** tile on Grants Home; the **Funder Report** card still downloads the report. |
+| 8 | With Volunteers installed, as a Volunteers Admin who is not a Grants Admin, open **Grant report** from the **Document Templates** tab and change its body. | Refused: "You cannot change templates of this kind. Ask your BarnCRM admin for the permission the module that issues these documents needs." |
 
 **Cleanup:** delete `Short`, rename the grant `Youth Grant`.
 
@@ -290,7 +291,7 @@ permission set from the role. Have one organization, `Lakeside Foundation`, with
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | As staff with Fundraising access, open the **BarnCRM Grants** app. | It opens on **Grants Home**. Tiles: **Revenue This Fiscal Year** 100,000, **Awarded This Fiscal Year** 50,000, **Gifts to Funds** 50,000. A **Tools** group has a tile per Grants tab staff can open (no Funder Report Templates); each opens its tab. **Revenue Mix**: a bar per line, `Gifts to Funds` 50,000 (50%), `Federal` 30,000 (30%), `Not set` 20,000 (20%). `Old award` is not counted. |
+| 1 | As staff with Fundraising access, open the **BarnCRM Grants** app. | It opens on **Grants Home**. Tiles: **Revenue This Fiscal Year** 100,000, **Awarded This Fiscal Year** 50,000, **Gifts to Funds** 50,000. A **Tools** group has a tile per Grants page and list staff can open: Grant Pipeline, Grant Calendar, Grants, Grant Requirements, Grant Answers and Grant Checklist Items (no Document Templates); each opens its page or list. The app menu lists Grants Home, Grant Pipeline, Grant Calendar, Grant Finder and Grants, then the Grantmaking pages, Reports and Dashboards; no setup list. **Revenue Mix**: a bar per line, `Gifts to Funds` 50,000 (50%), `Federal` 30,000 (30%), `Not set` 20,000 (20%). `Old award` is not counted. |
 | 2 | Read **Concentration**. | `Lakeside Foundation` 35,000 (35%) first, then `State Agency`, each with a bar; one amber notice holding the two warnings: Lakeside gives 35% (above 25 percent), and the five largest give more than half. |
 | 3 | Read **Restricted Balances**. | Under **Restricted Funds: Raised This Fiscal Year**, `Scholarships` 12,000; the unrestricted fund is not listed. |
 | 4 | As staff without Fundraising access, open the tab. | Revenue Mix shows `Federal` and `Not set` only, total 50,000; Restricted Balances says `Nothing to show for this fiscal year yet.` |
@@ -298,6 +299,7 @@ permission set from the role. Have one organization, `Lakeside Foundation`, with
 | 6 | With restricted fund tracking installed, mark `Federal award` restricted and record 10,000 received; reload. | Under **Restricted Grants: Balance**, `Federal award` 10,000, and a **Restricted Grants: Balance** tile of 10,000. |
 | 7 | Click **Print**. | The print preview shows the dashboard without the app's header, navigation, Print button or tool tiles. |
 | 8 | At phone width, open the tab. | Tiles two to a row; the restricted tables stack each row. |
+| 9 | Open `Federal award`. | Its money fields read **Amount Granted**, **Grant Number**, **Grant Start Date** and **Grant End Date**, and its schedule card is **Payment Schedule**; no field of an incoming grant says Award. |
 
 **Cleanup:** none.
 
@@ -324,7 +326,7 @@ permission set from the role. Have one organization, `Lakeside Foundation`, with
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | As the admin, on **Grant Checklist** add `Call the program officer` (Stage Prospect, Days Before Deadline 7, Assigned To staff) and `Attach the budget` (Stage Applied, blank days). | Both saved. As staff, the tab is read only. |
+| 1 | As the admin, on **Grants Home** click the **Grant Checklist Items** tile and add `Call the program officer` (Stage Prospect, Days Before Deadline 7, Assigned To staff) and `Attach the budget` (Stage Applied, blank days). | Both saved. As staff, the list is read only. |
 | 2 | As staff, create `Checklist Grant` for Lakeside at Prospect with Application Deadline 30 days ahead. | Its **Checklist** card (Writing tab) shows `Call the program officer`, due 23 days ahead, assigned to staff, 0 of 1 done. |
 | 3 | Tick the task. | 1 of 1 done; the requirement's Status is Done. Untick it: Not Started. |
 | 4 | Move the grant to Applied. | `Attach the budget` is added, due on the deadline; the Prospect task is not added again. |
@@ -351,11 +353,11 @@ permission set from the role. Have one organization, `Lakeside Foundation`, with
 ## T-FUN-20: Budget Versus Awarded
 
 **Purpose:** confirm budget lines against the award and restricted spending.
-**Prerequisites:** staff user; an Awarded restricted grant `Budget Grant` with Amount Requested 30,000 and Amount Awarded 25,000, and a second grant `Other Grant`.
+**Prerequisites:** staff user; an Awarded restricted grant `Budget Grant` with Amount Requested 30,000 and Amount Granted 25,000, and a second grant `Other Grant`.
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | As staff, on `Budget Grant` add lines `Staff` (requested 20,000, awarded 18,000) and `Supplies` (requested 10,000, awarded 5,000). | The **Budget** card shows both lines and totals 30,000 requested and 23,000 awarded, with a note that the awarded lines differ from the grant's Amount Awarded by 2,000. |
+| 1 | As staff, on `Budget Grant` add lines `Staff` (requested 20,000, awarded 18,000) and `Supplies` (requested 10,000, awarded 5,000). | The **Budget** card shows both lines and totals 30,000 requested and 23,000 awarded, with a note that the awarded lines differ from the grant's Amount Granted by 2,000. |
 | 2 | Add a Spent fund entry of 4,000 with Budget Line `Staff`, and a Spent entry of 1,000 with no line. | `Staff`: spent 4,000, remaining 14,000; **Not on a line** 1,000. |
 | 3 | Add a Spent entry on `Other Grant` and choose `Staff` as its Budget Line. | Refused: `Pick a budget line of this entry's grant.` |
 | 4 | Set a line's Amount Requested to -1. | Refused: `A budget line's amounts can't be below zero.` |
@@ -365,12 +367,12 @@ permission set from the role. Have one organization, `Lakeside Foundation`, with
 ## T-FUN-21: Renewals
 
 **Purpose:** confirm the renewal requirement, Start Renewal and the history.
-**Prerequisites:** staff user; `Budget Grant` from T-FUN-20 with its lines, Award End Date 200 days ahead.
+**Prerequisites:** staff user; `Budget Grant` from T-FUN-20 with its lines, Grant End Date 200 days ahead.
 
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | As staff, tick **Renewable** on `Budget Grant`. | A **Renewal** requirement is added, due 110 days ahead (90 before the end date). |
-| 2 | Move the Award End Date 30 days later. | The Renewal requirement's due date moves 30 days later. |
+| 2 | Move the Grant End Date 30 days later. | The Renewal requirement's due date moves 30 days later. |
 | 3 | On the **Renewals** card click **Start Renewal**. | `Renewal started.`; the new grant opens at Prospect, Amount Requested 25,000, Renewal Of `Budget Grant`, Renewable ticked, with copies of `Staff` and `Supplies` asking their awarded amounts. The old Renewal requirement is Done. |
 | 3a | On the original grant, start a renewal again (the card button, or a second tab opened before step 3). | Refused: "A renewal of this grant already exists." No second grant is made. |
 | 4 | Read the **Renewals** card on either grant. | Both grants, oldest first, with stage, award period and amounts; the grant you are on is marked. |
@@ -385,7 +387,7 @@ permission set from the role. Have one organization, `Lakeside Foundation`, with
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | **BarnCRM Settings**, **Modules**. | The row reads **BarnCRM Grants**. In Setup Assistant step 7 the same name shows. |
+| 1 | **BarnCRM Settings**, **Modules**. | The row reads **BarnCRM Grants**. On the Home page **Modules** card the same name shows. |
 | 2 | **BarnCRM Settings**: read the Fundraising group. | It lists **Fundraising**, **Receipts** and **Grants**; **Grants** shows the five reminder, Grant Finder and renewal settings. |
 | 3 | In Setup, **Permission Sets**. | The three sets read **Grants Admin**, **Grants Staff** and **Grants Read Only**; Setup, **Custom Settings** lists **Grants Settings**. |
 | 4 | Open the **BarnCRM Grants** app, then **Grant Finder** with the Grant Finder setting off. | The tab says to turn it on in **BarnCRM Settings, Grants**. |
@@ -403,3 +405,17 @@ permission set from the role. Have one organization, `Lakeside Foundation`, with
 | 3 | As admin, click **New Grant**. | The new Grant form opens. Save a grant and reload: the panel is gone and the figures show. |
 
 **Cleanup:** delete the grant from step 3.
+
+## T-FUN-24: Grants at a Glance
+
+**Purpose:** confirm a funder's page shows its grants in the BarnCRM Console app.
+**Prerequisites:** Grants Staff user; a funder organization with one Applied grant (Application Deadline in two weeks, a Funder Contact) and one grant Awarded this fiscal year (Amount Granted 25,000); an organization with no grants; a Read Only user without Grants.
+
+| Step | Action | Expected result |
+|---|---|---|
+| 1 | In **BarnCRM Console**, open the funder. | **Grants at a Glance**: **Open Grants** 1, **Granted This Fiscal Year** 25,000, **Next Deadline** the Applied grant's deadline. |
+| 2 | Open the Funder Contact. | The card shows **Open Grants** 1. |
+| 3 | Open the organization with no grants. | No card. |
+| 4 | As the user without Grants, open the funder. | No card. |
+
+**Cleanup:** None.

@@ -5,6 +5,14 @@
     <values><field>Setting_Key__c</field><value xsi:type="xsd:string">Request_Days_Low__c</value></values>
     <values><field>Settings_Object__c</field><value xsi:type="xsd:string">Projects_Settings__c</value></values>
     <values><field>Section__c</field><value xsi:type="xsd:string">Projects</value></values>
+    <values>
+        <field>Group__c</field>
+        <value xsi:type="xsd:string">Programs</value>
+    </values>
+    <values>
+        <field>Box__c</field>
+        <value xsi:type="xsd:string">Limits and Retention</value>
+    </values>
     <values><field>Module__c</field><value xsi:type="xsd:string">Projects</value></values>
     <values><field>Data_Type__c</field><value xsi:type="xsd:string">Number</value></values>
     <values><field>Sort_Order__c</field><value xsi:type="xsd:double">180</value></values>

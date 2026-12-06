@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8" ?>
-<CustomTab xmlns="http://soap.sforce.com/2006/04/metadata">
-  <description>
-    Territories, their rules and members, and the runs that assign records to them.
-  </description>
-  <label>Territory Management</label>
-  <lwcComponent>territoryManager</lwcComponent>
-  <motif>Custom34: Insect</motif>
-</CustomTab>

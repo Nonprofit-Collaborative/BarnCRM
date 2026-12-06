@@ -4,7 +4,7 @@
 
 The Fundraising dashboard answers the four questions a board asks, without anybody building a
 report: how much came in this month, which funds it went to, which appeals produced it,
-and who the largest donors are this year. It arrives with the Fundraising package as a set of
+and who the largest donors are this year. It arrives with the BarnCRM Nonprofit package (Fundraising module) as a set of
 reports and one dashboard, already filtered to the current month and the current year, so
 Tom can open it the day after installation and read real numbers.
 

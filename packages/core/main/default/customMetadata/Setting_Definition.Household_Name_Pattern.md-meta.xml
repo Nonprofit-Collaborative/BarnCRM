@@ -23,12 +23,20 @@
     <value xsi:type="xsd:string">People and Households</value>
   </values>
   <values>
+    <field>Group__c</field>
+    <value xsi:type="xsd:string">People</value>
+  </values>
+  <values>
+    <field>Box__c</field>
+    <value xsi:type="xsd:string">Household Names and Greetings</value>
+  </values>
+  <values>
     <field>Setting_Key__c</field>
     <value xsi:type="xsd:string">Household_Name_Pattern__c</value>
   </values>
   <values>
     <field>Sort_Order__c</field>
-    <value xsi:type="xsd:double">10</value>
+    <value xsi:type="xsd:double">56</value>
   </values>
   <values>
     <field>Settings_Object__c</field>

@@ -5,9 +5,9 @@ A managed package whose layout names one of the global actions LogACall, NewTask
 fails every install into an org without the package's namespace ("In field: QuickAction - no
 QuickAction named LogACall found"; Salesforce known issues a028c00000gAxUgAAK and
 a028c00000qPwxgAAC). So no layout ships them: Core adds them in the
-customer's org through the Apex Metadata API (LayoutActivityActions), from first-run setup and
-from Health Check's fix, and each package lists its own layouts in its Setting Module row's
-Activity_Layouts__c. Both platformActionList items and quickActionList items are checked.
+customer's org through the Apex Metadata API (LayoutActivityActions), from Start BarnCRM and
+from Org Checkup's fix, and each module lists its own layouts in its catalog row's
+(BarnCRM_Module__mdt) Activity_Layouts__c. Both platformActionList items and quickActionList items are checked.
 """
 
 import glob
@@ -45,7 +45,7 @@ def main():
     if problems:
         print(
             f"{len(problems)} problem(s). Leave LogACall, NewTask and NewEvent off packaged layouts: "
-            "list the layout in its package's Setting Module row (Activity_Layouts__c) and Core adds "
+            "list the layout in its module's catalog row (Activity_Layouts__c) and Core adds "
             "them after install."
         )
         return 1

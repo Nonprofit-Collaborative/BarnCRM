@@ -49,7 +49,7 @@ private class PublicPageExtensionsTest {
 		}
 
 		public Map<String, Object> listPage() {
-			return null;
+			return new Map<String, Object>{ 'title' => 'Ways to Give' };
 		}
 
 		public Map<String, Object> startCheckout(Id recordId, Map<String, Object> answers, String returnUrl) {
@@ -142,6 +142,31 @@ private class PublicPageExtensionsTest {
 			Assert.isFalse((Boolean) PublicPageExtensions.page(recordId).get('signed'), 'Plain address');
 			Assert.isTrue((Boolean) PublicPageExtensions.page(recordId, true).get('signed'), 'Signed');
 			Assert.isFalse(PublicPageExtensions.isSignedRequest(), 'Only while the page is built');
+		}
+	}
+
+	@IsTest
+	static void aModuleTurnedOffServesNoPageListOrCheckout() {
+		System.runAs(TestUsers.admin()) {
+			register(new Charging());
+			Id recordId = accountId();
+			Map<String, Object> answers = new Map<String, Object>{ 'amount' => 25 };
+			TestDataFactory.putSetting('Modules_Turned_Off__c', PAGES_CLASS);
+
+			Assert.isNull(PublicPageExtensions.page(recordId), 'A module turned off shows no page');
+			Assert.isNull(PublicPageExtensions.listPage('accounts'), 'Nor its list');
+			Assert.isNull(
+				PublicPageExtensions.startCheckout(recordId, answers, 'https://example.org/page'),
+				'Nor starts a checkout'
+			);
+
+			TestDataFactory.putSetting('Modules_Turned_Off__c', null);
+			Assert.areEqual('Give', PublicPageExtensions.page(recordId).get('title'), 'Turned on, it serves again');
+			Assert.isNotNull(PublicPageExtensions.listPage('accounts'), 'Its list too');
+			Assert.isNotNull(
+				PublicPageExtensions.startCheckout(recordId, answers, 'https://example.org/page'),
+				'And takes payments again'
+			);
 		}
 	}
 

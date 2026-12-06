@@ -2,11 +2,11 @@
 <LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
   <apiVersion>67.0</apiVersion>
   <description>
-    The Super Connector tab: BarnCRM Connector's connections, their Setup step, Check Connection,
+    The Integration Builder tab: BarnCRM Integration Builder's connections, their Setup step, Check Connection,
     Replace Key, Disconnect and Delete.
   </description>
   <isExposed>true</isExposed>
-  <masterLabel>Super Connector</masterLabel>
+  <masterLabel>Integration Builder</masterLabel>
   <targets>
     <target>lightning__Tab</target>
   </targets>

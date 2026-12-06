@@ -170,6 +170,47 @@ private class AccessControllerTest {
 			// The result was built inside System.runAs(maria), so it carries Maria's id, not
 			// the id of the user running the test.
 			Assert.areEqual(maria.Id, result.currentUserId, 'The page needs to know who is looking at it.');
+			Assert.isTrue(
+				new Set<String>{
+						AccessController.ORGANIZATION_TYPE_SHIPPED,
+						AccessController.ORGANIZATION_TYPE_NONE,
+						AccessController.ORGANIZATION_TYPE_OWN
+					}
+					.contains(result.organizationTypeKind),
+				'The page says which record type new organizations use: ' + result.organizationTypeKind
+			);
+			Assert.isTrue(String.isNotBlank(result.organizationTypeLabel), 'And names it.');
+		}
+	}
+
+	@IsTest
+	static void anOrgThatUsesNoRecordTypeIsToldEveryoneCanCreateOrganizations() {
+		System.runAs(TestUsers.admin()) {
+			// No candidate and Core's own record type inactive, injected: the one shape where it works.
+			AccountKindsTestData.useNoRecordType();
+			AccessController.AccessResult result = new AccessController.AccessResult();
+
+			Test.startTest();
+			AccessController.fillOrganizationType(result);
+			Test.stopTest();
+
+			Assert.areEqual(AccessController.ORGANIZATION_TYPE_NONE, result.organizationTypeKind, 'No record type');
+		}
+	}
+
+	/** An org with no record type of its own uses Core's own, even with No record type stored. */
+	@IsTest
+	static void anOrgWithoutItsOwnRecordTypeIsToldCoresOwn() {
+		System.runAs(TestUsers.admin()) {
+			AccountKinds.candidatesOverride = new List<AccountKinds.Candidate>();
+			SettingsService.setForTest(AccountKinds.KEY_ORGANIZATION_RECORD_TYPE, AccountKinds.NO_RECORD_TYPE);
+			AccessController.AccessResult result = new AccessController.AccessResult();
+
+			Test.startTest();
+			AccessController.fillOrganizationType(result);
+			Test.stopTest();
+
+			Assert.areEqual(AccessController.ORGANIZATION_TYPE_SHIPPED, result.organizationTypeKind, 'Core\'s own');
 		}
 	}
 
@@ -349,7 +390,7 @@ private class AccessControllerTest {
 	@IsTest
 	static void getAccessOverviewListsTheAddOnsAndWhoMayGiveThem() {
 		// Core's add-ons only: a module's rows are counted in AccessServiceTest.
-		AccessService.stubbedModuleAddOns = new List<Access_Add_On__mdt>();
+		AccessService.stubbedModuleAddOns = new List<BarnCRM_Module__mdt>();
 		System.runAs(TestUsers.admin()) {
 			User maria = insertAdminUser();
 			User david = insertUser('David', 'Okafor');

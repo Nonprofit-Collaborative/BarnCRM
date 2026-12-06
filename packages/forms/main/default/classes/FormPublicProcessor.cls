@@ -1,11 +1,10 @@
 /**
- * Processes public submissions. Scheduled from Health Check by an administrator, it runs as that
+ * Processes public submissions. Scheduled from Org Checkup by an administrator, it runs as that
  * administrator, so Core's matchers find people in user mode exactly as for a staff submission;
  * the guest who sent the answers never reads a record.
  *
  * Four scheduled jobs, at :05, :20, :35 and :50 (a cron expression takes one minute value),
- * offset from Payments (:10, :25, :40, :55) and the hourly Core jobs (:00, :15) so they do not
- * all start in the same second (perf review P-07). Each enqueues `Run` when anything is waiting,
+ * offset from Payments (:10, :25, :40, :55) so they do not start in the same second. Each enqueues `Run` when anything is waiting,
  * which processes a few submissions per transaction and enqueues itself again while more wait (a
  * Queueable may not also be Schedulable).
  */
@@ -13,9 +12,6 @@ public with sharing class FormPublicProcessor implements Schedulable {
 	public static final String JOB_NAME = 'BarnCRM Forms Public Processing';
 	@TestVisible
 	private static final List<Integer> MINUTES = new List<Integer>{ 5, 20, 35, 50 };
-	/** The minutes the jobs were scheduled at before P-07: a full set still counts as scheduled. */
-	@TestVisible
-	private static final List<Integer> EARLIER_MINUTES = new List<Integer>{ 0, 15, 30, 45 };
 	/** Submissions per transaction: each may run several matcher queries and writes. */
 	@TestVisible
 	private static final Integer PER_RUN = 5;
@@ -27,25 +23,17 @@ public with sharing class FormPublicProcessor implements Schedulable {
 	}
 
 	/**
-	 * Schedules the four jobs as the running user; those already scheduled are kept. Jobs at the
-	 * earlier minutes are stopped first, so the submissions are never processed twice an interval.
+	 * Schedules the four jobs as the running user; those already scheduled are kept.
 	 */
 	public static void schedule() {
-		for (Integer minute : EARLIER_MINUTES) {
-			ScheduledJobSelector.stopNamed(jobName(minute));
-		}
 		for (Integer minute : MINUTES) {
 			ScheduledJobSelector.ensure(jobName(minute), '0 ' + minute + ' * * * ?', new FormPublicProcessor());
 		}
 	}
 
-	/** True when every one of the four jobs is scheduled, at these minutes or the earlier ones. */
+	/** True when every one of the four jobs is scheduled. */
 	public static Boolean isScheduled() {
-		return allScheduled(MINUTES) || allScheduled(EARLIER_MINUTES);
-	}
-
-	private static Boolean allScheduled(List<Integer> minutes) {
-		for (Integer minute : minutes) {
+		for (Integer minute : MINUTES) {
 			if (!ScheduledJobSelector.isScheduled(jobName(minute))) {
 				return false;
 			}

@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>Core_FieldUtilization_HistoryTitle</fullName>
+        <categories>FieldUtilization</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Field Usage: history section heading</shortDescription>
+        <value>Snapshot History</value>
+    </labels>
+    <labels>
+        <fullName>Core_FieldUtilization_HistoryColTakenAt</fullName>
+        <categories>FieldUtilization</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Field Usage: history taken column</shortDescription>
+        <value>Taken</value>
+    </labels>
+    <labels>
+        <fullName>Core_FieldUtilization_HistoryColSavedBy</fullName>
+        <categories>FieldUtilization</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Field Usage: history saved by column</shortDescription>
+        <value>Saved By</value>
+    </labels>
+    <labels>
+        <fullName>Core_FieldUtilization_HistoryColAverage</fullName>
+        <categories>FieldUtilization</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Field Usage: history average column</shortDescription>
+        <value>Average Fill Rate</value>
+    </labels>
+    <labels>
+        <fullName>Core_FieldUtilization_HistoryCompare</fullName>
+        <categories>FieldUtilization</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Field Usage: history compare button</shortDescription>
+        <value>Compare with this one</value>
+    </labels>
+    <labels>
+        <fullName>Core_FieldUtilization_ViewTitle</fullName>
+        <categories>FieldUtilization</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Field Usage: snapshot rows heading; {0} is the date and time taken</shortDescription>
+        <value>Snapshot Taken {0}</value>
+    </labels>
+    <labels>
+        <fullName>Core_FieldUtilization_DeleteTitle</fullName>
+        <categories>FieldUtilization</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Field Usage: delete confirm heading</shortDescription>
+        <value>Delete This Snapshot?</value>
+    </labels>
+    <labels>
+        <fullName>Core_FieldUtilization_DeleteButton</fullName>
+        <categories>FieldUtilization</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Field Usage: delete confirm button</shortDescription>
+        <value>Delete Snapshot</value>
+    </labels>
+</CustomLabels>

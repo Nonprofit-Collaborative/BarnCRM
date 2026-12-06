@@ -38,7 +38,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from apex_source import is_test_class, strip  # noqa: E402
 
 ALLOWLIST = "scripts/ci/auraenabled-guard-allowlist.txt"
-VENDORED = os.path.join("packages", "rollups", "main", "default", "classes", "vendor")
+VENDORED = os.path.join("packages", "core", "main", "default", "classes", "vendor")
 CLASS_NAME = re.compile(r"\bclass\s+(\w+)", re.I)
 AURA = re.compile(r"@AuraEnabled\b[^\n]*", re.I)
 # A method declaration: modifiers and annotations, a return type, the name, the parameters, `{`.

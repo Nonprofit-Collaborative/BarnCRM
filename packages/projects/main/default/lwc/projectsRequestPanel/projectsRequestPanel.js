@@ -104,13 +104,11 @@ export default class ProjectsRequestPanel extends LightningElement {
       addComment: helpText('Projects', 'Projects_Requests_AddComment'),
       shared: helpText('Projects', 'Projects_Requests_Shared'),
       internal: helpText('Projects', 'Projects_Requests_Internal'),
-      fromRequester: helpText('Projects', 'Projects_Requests_FromRequester'),
       createTask: helpText('Projects', 'Projects_Requests_CreateTask'),
       createChange: helpText('Projects', 'Projects_Requests_CreateChange'),
       task: helpText('Projects', 'Projects_Requests_Task'),
       changeRequest: helpText('Projects', 'Projects_Requests_ChangeRequest'),
       requester: helpText('Projects', 'Projects_Requests_Requester'),
-      channel: helpText('Projects', 'Projects_Requests_Channel'),
       satisfaction: helpText('Projects', 'Projects_Requests_Satisfaction')
     };
   }
@@ -122,11 +120,7 @@ export default class ProjectsRequestPanel extends LightningElement {
   get comments() {
     return (this.detail?.comments || []).map((row) => ({
       ...row,
-      tag: row.fromRequester
-        ? this.labels.fromRequester
-        : row.shared
-          ? this.labels.shared
-          : this.labels.internal,
+      tag: row.shared ? this.labels.shared : this.labels.internal,
       boxClass: row.shared
         ? 'slds-box slds-theme_shade slds-var-m-bottom_x-small'
         : 'slds-box slds-var-m-bottom_x-small'

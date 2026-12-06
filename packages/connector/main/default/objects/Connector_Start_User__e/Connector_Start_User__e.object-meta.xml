@@ -2,12 +2,12 @@
 <CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
   <deploymentStatus>Deployed</deploymentStatus>
   <description>
-    Says that BarnCRM Connector work for Integration User recipes is waiting. Its trigger runs as
+    Says that BarnCRM Integration Builder work for Integration User recipes is waiting. Its trigger runs as
     the chosen integration user through the PlatformEventSubscriberConfig BarnCRM writes, and starts
     that user's runner chain and recipe clock. Carries no data.
   </description>
   <eventType>HighVolume</eventType>
-  <label>Connector Start User</label>
-  <pluralLabel>Connector Start User Events</pluralLabel>
+  <label>Integration Builder Start User</label>
+  <pluralLabel>Integration Builder Start User Events</pluralLabel>
   <publishBehavior>PublishAfterCommit</publishBehavior>
 </CustomObject>

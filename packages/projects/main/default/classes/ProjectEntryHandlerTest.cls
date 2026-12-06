@@ -50,7 +50,11 @@ private class ProjectEntryHandlerTest {
 		System.runAs(ProjectsTestData.admin()) {
 			SettingsService.saveValues(
 				'Projects_Settings__c',
-				new Map<String, Object>{ 'Approvals_Enabled__c' => true, 'Expenses_Enabled__c' => true }
+				new Map<String, Object>{
+					'PSA_Enabled__c' => true,
+					'Approvals_Enabled__c' => true,
+					'Expenses_Enabled__c' => true
+				}
 			);
 			Project__c project = ProjectsTestData.project('Active', null);
 			List<Time_Entry__c> entries = new List<Time_Entry__c>();
@@ -101,7 +105,7 @@ private class ProjectEntryHandlerTest {
 		System.runAs(ProjectsTestData.admin()) {
 			SettingsService.saveValues(
 				'Projects_Settings__c',
-				new Map<String, Object>{ 'Approvals_Enabled__c' => true }
+				new Map<String, Object>{ 'PSA_Enabled__c' => true, 'Approvals_Enabled__c' => true }
 			);
 			Project__c project = ProjectsTestData.project('Active', null);
 			Project_Expense__c cost = expense(project.Id);

@@ -156,7 +156,7 @@ private class AutomationResumeJobTest {
 
 			Assert.isTrue(AutomationControl.isPaused(), 'The pause happens anyway.');
 			Assert.isTrue(resumeJobs().isEmpty(), 'With no resume scheduled.');
-			Assert.isTrue(AutomationControl.isPauseWithoutResume(), 'Which Health Check reports.');
+			Assert.isTrue(AutomationControl.isPauseWithoutResume(), 'Which Org Checkup reports.');
 			Assert.areEqual(
 				1,
 				[SELECT COUNT() FROM Error_Log__c WHERE Context__c LIKE 'Automation pause%'],

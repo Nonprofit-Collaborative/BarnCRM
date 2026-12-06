@@ -115,7 +115,6 @@ public with sharing class ErrorLogger {
 	 * A caught failure with a message of the caller's own in place of the generic one, for a
 	 * failure the caller can say more about; the technical detail is kept as `log` keeps it.
 	 */
-	@NamespaceAccessible
 	public static void logWithMessage(Exception thrown, String context, String message) {
 		if (thrown == null) {
 			return;

@@ -1,0 +1,53 @@
+<template>
+  <template lwc:if={helpReady}>
+    <c-barn-page-shell data-id="shell" icon-name="custom:custom84" title={labels.title} purpose={labels.purpose}>
+      <div slot="help">
+        <p>{labels.help}</p>
+      </div>
+
+      <div class="slds-is-relative home">
+        <template lwc:if={loading}>
+          <lightning-spinner alternative-text={labels.loading} size="small" data-id="loading"></lightning-spinner>
+        </template>
+        <template lwc:if={error}>
+          <c-barn-notice variant="error" message={error} class="slds-var-m-bottom_small" data-id="error"></c-barn-notice>
+        </template>
+
+        <template lwc:if={isHome}>
+          <template lwc:if={showTemplates}>
+            <h2 class="slds-text-heading_small slds-var-m-bottom_x-small">{labels.dashboards}</h2>
+            <ul class="slds-grid slds-wrap slds-gutters_x-small slds-var-m-bottom_medium" data-id="templates">
+              <template for:each={templateCards} for:item="card">
+                <li key={card.key} class="slds-col slds-grid slds-size_1-of-1 slds-medium-size_1-of-2 slds-large-size_1-of-4 slds-var-m-bottom_small">
+                  <button
+                    type="button"
+                    class="slds-size_1-of-1 template"
+                    data-entry={card.key}
+                    onclick={handleTemplate}
+                    aria-label={card.openLabel}
+                    data-id="template"
+                  >
+                    <span class="slds-text-heading_small template__title">{card.title}</span>
+                    <span class="slds-text-body_small template__text">{card.description}</span>
+                    <span class="slds-text-body_small slds-text-color_weak">{card.count}</span>
+                  </button>
+                </li>
+              </template>
+            </ul>
+          </template>
+          <template lwc:if={showNoDashboards}>
+            <c-barn-empty-state heading={labels.noDashboards} message={labels.noDashboardsHelp} data-id="no-dashboards"></c-barn-empty-state>
+          </template>
+        </template>
+        <template lwc:else>
+          <c-reporting-dashboard
+            context={context}
+            definition={openDefinition}
+            onclose={handleClose}
+            data-id="dashboard"
+          ></c-reporting-dashboard>
+        </template>
+      </div>
+    </c-barn-page-shell>
+  </template>
+</template>

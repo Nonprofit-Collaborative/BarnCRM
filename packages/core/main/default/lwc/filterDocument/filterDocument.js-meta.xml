@@ -3,7 +3,7 @@
   <apiVersion>67.0</apiVersion>
   <description>
     The filter document without markup: operators by field type, value
-    kinds, typed values, and condition logic checks. Imported by the filter builder, Find and
+    kinds, typed values, and condition logic checks. Imported by the filter builder, Record Finder and
     Advanced Reporting; exposed so a module can import it.
   </description>
   <isExposed>true</isExposed>

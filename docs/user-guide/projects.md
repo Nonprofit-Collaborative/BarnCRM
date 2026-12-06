@@ -1,8 +1,8 @@
 # Projects
 
-Your admin turns on BarnCRM Project Management. You then see Projects Home, Projects and Time
-Entries in the BarnCRM app, and every Project Management page in the **BarnCRM Projects** app
-(open it from the App Launcher). Setup detail: [Project Management](../admin-guide/projects.md).
+Your admin turns on BarnCRM Projects. You then see Projects Home, Projects and Time
+Entries in the BarnCRM app, and every Projects page in the **BarnCRM Projects** app
+(open it from the App Launcher). Setup detail: [Projects](../admin-guide/projects.md).
 
 ## Projects Home
 
@@ -102,7 +102,7 @@ Your admin turns each part on in BarnCRM Settings, Projects.
   the project's approved billable time, expenses, Done milestones or retainer months. Check the
   lines on the invoice, then **Send**. **Print** saves a PDF to the invoice's Files. **Mark Paid**
   records a payment the client made directly; **Void** cancels an invoice and frees its work to
-  bill again. Only a Draft invoice can be deleted: Void the others. With BarnCRM Payments, **Send Payment Link** emails the client a link to pay online,
+  bill again. Only a Draft invoice can be deleted: Void the others. With Payments turned on, **Send Payment Link** emails the client a link to pay online,
   and the invoice turns Paid when the payment goes through.
 - **Export Invoices** (admins, Projects Home): a CSV of sent and paid invoices with their lines for
   your accounting system.
@@ -126,12 +126,9 @@ Overdue requests show their due date in red.
   **Owner** (a person; use the record page to give it to a queue), **Due Date** or **Project**,
   then **Save**. **Resolved** needs a **Resolution**: the requester sees it and is emailed.
 - **Comments.** Type a comment and **Add Comment**. It stays internal unless you check **Share
-  with requester**, which shows it in the requester's portal and emails it to them. A requester's
-  reply from the portal appears marked **From Requester** and moves the request back to In
-  Progress.
+  with requester**, which emails it to them.
 - **Create Task** adds a task, named from the subject, to the request's project; **Create Change
   Request** adds a Draft change request (when your admin tracks change requests). Both are linked
   on the request. When you log time, the **Request** field on the time entry counts it against the
   request.
-- You get a bell notice when someone assigns you a request, when a requester replies, and when a
-  request arrives from outside on a queue you belong to.
+- You get a bell notice when someone assigns you a request.

@@ -68,8 +68,6 @@ public with sharing class ProjectRequestsController {
 		@AuraEnabled
 		public String resolution;
 		@AuraEnabled
-		public String channel;
-		@AuraEnabled
 		public String satisfaction;
 		@AuraEnabled
 		public Id taskId;
@@ -92,8 +90,6 @@ public with sharing class ProjectRequestsController {
 		public String body;
 		@AuraEnabled
 		public Boolean shared;
-		@AuraEnabled
-		public Boolean fromRequester;
 		@AuraEnabled
 		public String author;
 		@AuraEnabled
@@ -152,14 +148,13 @@ public with sharing class ProjectRequestsController {
 					CreatedDate,
 					Description__c,
 					Resolution__c,
-					Channel__c,
 					Satisfaction__c,
 					Project_Task__c,
 					Project_Task__r.Name,
 					Change_Request__c,
 					Change_Request__r.Name,
 					(
-						SELECT Id, Body__c, Shared__c, From_Requester__c, CreatedBy.Name, CreatedDate
+						SELECT Id, Body__c, Shared__c, CreatedBy.Name, CreatedDate
 						FROM Comments__r
 						ORDER BY CreatedDate ASC
 						LIMIT 500
@@ -171,7 +166,6 @@ public with sharing class ProjectRequestsController {
 			Detail detail = (Detail) fill(new Detail(), request);
 			detail.description = request.Description__c;
 			detail.resolution = request.Resolution__c;
-			detail.channel = request.Channel__c;
 			detail.satisfaction = request.Satisfaction__c;
 			detail.taskId = request.Project_Task__c;
 			detail.task = request.Project_Task__r?.Name;
@@ -183,7 +177,6 @@ public with sharing class ProjectRequestsController {
 				comment.id = row.Id;
 				comment.body = row.Body__c;
 				comment.shared = row.Shared__c;
-				comment.fromRequester = row.From_Requester__c;
 				comment.author = row.CreatedBy.Name;
 				comment.created = row.CreatedDate;
 				detail.comments.add(comment);

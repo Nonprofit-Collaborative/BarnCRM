@@ -30,7 +30,7 @@ import PAUSED_PREFIX from '@salesforce/label/c.Core_AutomationControl_PausedPref
 import PAUSED_BY from '@salesforce/label/c.Core_AutomationControl_PausedBy';
 import UNEXPECTED_ERROR from '@salesforce/label/c.Core_Automation_UnexpectedError';
 import ALWAYS_RUNS from '@salesforce/label/c.Core_Automation_AlwaysRuns';
-import ALWAYS_RUNS_SHORT from '@salesforce/label/c.Core_OrgAutomation_AlwaysRuns';
+import ALWAYS_RUNS_SHORT from '@salesforce/label/c.Core_Shared_AlwaysRuns';
 import SWITCH_ACTIVE from '@salesforce/label/c.Core_MatchLogic_Active';
 import SWITCH_INACTIVE from '@salesforce/label/c.Core_MatchLogic_Inactive';
 import PEOPLE_TITLE from '@salesforce/label/c.Core_AutomationControl_PeopleTitle';

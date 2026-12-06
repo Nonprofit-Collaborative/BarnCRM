@@ -1,15 +1,15 @@
-# Scholarships and Outbound Grants
+# Grantmaking (Scholarships and Awards)
 
 ## What It Does
 
-BarnCRM Scholarships and Outbound Grants is an optional Nonprofit Edition module for
-organizations that give money: scholarships, fellowships, mini-grants and other outbound grants.
+BarnCRM Grantmaking (Scholarships and Awards) is an optional Nonprofit Edition module for
+organizations that give money: scholarships, fellowships, mini-awards and other awards.
 
-- **Programs and cycles**: a program (a scholarship fund, a mini-grant program) runs in
+- **Programs and cycles**: a program (a scholarship fund, a mini-award program) runs in
   cycles, each with open and close dates, eligibility in words and as rules, a budget and a planned
   number of awards.
 - **Applications**: each from a BarnCRM person or organization, with the answers and files
-  from a BarnCRM Forms application form, or entered by staff.
+  from a BarnCRM Form Builder application form, or entered by staff.
 - **Reviews**: scoring rubrics, a reviewer panel, Assign Reviewers that spreads the
   work evenly, conflict-of-interest recusal, optional blind review, total and average scores and
   a ranked review board.
@@ -29,29 +29,48 @@ Migration Assistant (see [Moving From Outbound Funds](#moving-from-outbound-fund
 
 ## Install and Turn On
 
-1. Deploy or install the `BarnCRM Scholarships and Outbound Grants` package after Core.
-2. In BarnCRM Settings, **Modules**, turn on **Scholarships and Outbound Grants**. It ships off.
+1. Deploy or install the `BarnCRM Grantmaking (Scholarships and Awards)` package after Core.
+2. In BarnCRM Settings, **Modules**, turn on **BarnCRM Grantmaking**. It ships off.
 3. The Scholarships Home, Award Programs, Award Applications and Awards tabs are added to
    **BarnCRM Grants**, after the grant pages and before Reports and Dashboards, and to
    the end of the BarnCRM Console app (in a package install the admin adds them in App
-   Manager; the Setup Assistant lists the tab names). The Scholarships permission sets show
+   Manager; the Module Manager lists the tab names). The Scholarships permission sets show
    BarnCRM Console; BarnCRM Grants is shown by the Grants permission sets.
 
-For applications with files, also install BarnCRM Forms and set up its public site (see
-[Forms](forms.md)). For the applicant portal, install Portal Builder.
+For applications with files, also install BarnCRM Form Builder and set up its public site (see
+[Form Builder](forms.md)). For the applicant portal, install Portal Builder.
+
+## A Five-Minute Walkthrough
+
+Do this as Maria, who holds Manage Scholarships, with the module on and the sample data loaded.
+
+1. Open the **BarnCRM Grants** app and **Scholarships Home**. The figures **Active Award
+   Programs**, **My Reviews to Do**, **Applications in Review** and **Awards This Year** are
+   shown.
+2. Open **Award Programs** and then **Neighborhood Small Awards**. Open its cycle, which is in
+   review. The **Review Board** ranks the applications by Average Score.
+3. On a row with no award yet, press **Award**, enter an amount and confirm. An Offered award is
+   created and the application is marked Awarded.
+4. Open the award and press **Make Letter**. A PDF is filed on the award, under Files.
+5. Record the answer with **Accepted**. Then press **Build Schedule**, choose a number of
+   payments and the months between them. Equal payments are listed.
+6. On the first payment press **Mark Paid** and enter the date, method and reference. A payment
+   marked this way is recorded only: BarnCRM moves no money.
+7. On **Scholarships Home** press **Export Disbursements**, choose a date range that includes the
+   payment and download the CSV. The payment's Exported Date is stamped.
 
 ## Access
 
 | Permission set | Who gets it | What it allows |
 |---|---|---|
-| Scholarships Admin | BarnCRM Admin holders | Everything, delete, and Manage Scholarships |
-| Scholarships Staff | Team Member and Fundraising Staff roles | Create and edit everything, no delete |
-| Scholarships Read Only | Read Only role | Read everything |
+| Grantmaking Admin | BarnCRM Admin holders | Everything, delete, and Manage Scholarships |
+| Grantmaking Staff | Team Member and Fundraising Staff roles | Create and edit everything, no delete |
+| Grantmaking Read Only | Read Only role | Read everything |
 
-BarnCRM gives these sets when a role is given on the Access page, at Turn on and with the hourly
-access check; it never takes them away. **Manage Scholarships** (in Scholarships Admin) is needed
+BarnCRM gives these sets from the roles on the Access page (see [Access](access.md) for when); it
+never takes them away. **Manage Scholarships** (in Grantmaking Admin) is needed
 to assign reviewers, decide awards, waive conditions and mark disbursements Paid. A reviewer who is
-not on staff (a volunteer committee member with a Salesforce login) needs Scholarships Staff
+not on staff (a volunteer committee member with a Salesforce login) needs Grantmaking Staff
 assigned by hand.
 
 Award Programs are shared Public Read/Write so every reviewer can save a review; cycles,
@@ -60,16 +79,18 @@ program to a team, set the Award Program default to Private in Sharing Settings 
 
 ## Settings
 
-BarnCRM Settings, **Scholarships and Outbound Grants**. Every setting is org-wide. A save shows **Saving**, then **Saved**, and the value is still there when you reload.
+BarnCRM Settings, **Grantmaking (Scholarships and Awards)** (see [Saving Your
+Changes](barncrm-settings.md#saving-your-changes)). Each setting's description there explains it.
 
 | Setting | Default | What it does |
 |---|---|---|
-| Send Scholarships reminders | On | The 6:50 AM run sends the owner of the award's program a bell notification before a report or condition is due, once per date. |
-| Days before a deadline to remind | 14 | How far ahead, 1 to 365. |
-| Email recipients about reports | Off | The same run also emails the award's Recipient their own report link. Uses your org's daily email limit. |
+| Send Scholarships reminders | On | Sends the owner of the award's program a bell notification before a report or condition is due, once per date. |
+| Days before a deadline to remind | 14 | How far ahead. |
+| Email recipients about reports | Off | Also emails the award's Recipient their own report link. Uses your org's daily email limit. |
 
-The nightly step is **Scholarships reminders** on the Nightly Jobs page. It also opens a Planned
-cycle on its Open Date and moves an Open cycle to Reviewing after its Close Date.
+The reminders are the **Scholarships reminders** step of [BarnCRM Nightly Jobs](nightly-jobs.md)
+(6:50 AM). The same step opens a Planned cycle on its Open Date and moves an Open cycle to
+Reviewing after its Close Date.
 
 ## Programs and Cycles
 
@@ -80,12 +101,12 @@ From then on, **New Award Program** is in the page header for anyone who may cre
 above four figures that each open their list: **Active Award Programs**, **My Reviews to Do**,
 **Applications in Review** and **Awards This Year** (declined and cancelled awards left out).
 
-1. On **Award Programs**, press **New**: a name, a Type (Scholarship, Grant, Fellowship, Other),
+1. On **Award Programs**, press **New**: a name, a Type (Scholarship, Award, Fellowship, Other),
    a public description and, if you like, an award letter template (see Award Letters).
 2. On the program, add an **Award Cycle**: name (for example "2027 Spring"), Open Date, Close
    Date, Budget, Planned Awards, and Eligibility in words.
 3. Optional fields:
-   - **Application Form**: the record ID of a published BarnCRM Forms form. The cycle page then
+   - **Application Form**: the record ID of a published BarnCRM Form Builder form. The cycle page then
      shows the public application link to put on your website.
    - **Report Form**: the record ID of the form recipients use for progress and final reports.
    - **Eligibility Rules**, **Rubric**, **Reviewer Panel**, **Reviewers per Application** and
@@ -142,8 +163,16 @@ reviewers a custom permission set without access to the applicant fields.
 
 With an Application Form set, each submission from the form's public link (or from the applicant
 portal) creates an Award Application with the matched person and organization, the answers in Form
-Answers, and the uploaded files linked to the application. A person who applies twice to the same
-cycle updates their Draft or Submitted application rather than creating a second one.
+Answers, and the uploaded files linked to the application. A second submission for the same person
+and cycle updates their application while it is Draft, Submitted, Eligible or Ineligible, rather
+than creating a second one, when it comes from the application's own signed link (the form link a
+portal draft and its reminders carry) or from staff.
+
+The cycle's public link is not signed: anyone can fill it in with any email address. So a public
+submission that matches a person who already has an application in the cycle never changes that
+application. The submission goes to Needs Review with a message saying so; check who sent it, then
+copy what belongs on the application by hand. A public submission from a person with no
+application in the cycle still creates one.
 
 Staff can also add an application on the cycle's Applications related list.
 
@@ -199,9 +228,9 @@ Record the answer with **Accepted** or **Declined** on the award, or let the rec
 Add **Progress Report** and **Final Report** requirements with due dates. With a Report Form on the
 cycle, each requirement carries the recipient's own signed report link; a submission from that
 link fills Report or Evidence, links the files and marks the requirement Submitted. Staff then mark
-it **Met**. Signed links expire after **Days a personal link works** in the Forms settings
+it **Met**. Signed links expire after **Days a personal link works** in the Form Builder settings
 (default 30), so the nightly run renews the link kept on each open requirement and Draft
-application once it is a week old, and each report reminder carries a fresh one (see the Forms
+application once it is a week old, and each report reminder carries a fresh one (see the Form Builder
 guide, Personal Links Expire).
 
 On a Renewable award, **Start Renewal** creates a Draft application in the program's next Planned
@@ -209,9 +238,9 @@ or Open cycle, linked to the award by Renewal Of.
 
 ## Reports
 
-The **BarnCRM Scholarships** folder holds Applications by Cycle and Status, Applications Ranked by
+The **BarnCRM Grantmaking** folder holds Applications by Cycle and Status, Applications Ranked by
 Score, Awards by Program, Disbursements Due Next 30 Days and Recipient Reports Due, and the
-**Scholarships and Grants** dashboard. Copy them to change them.
+**Scholarships and Awards** dashboard. Copy them to change them.
 
 The dashboard runs as one specified user, the admin who installed or deployed the package, so
 everyone who opens it sees what that user can see. Share the folder only with people who are
@@ -221,16 +250,16 @@ person. BarnCRM has no dashboard that reads as each viewer.
 
 ## Moving From Outbound Funds
 
-When the Outbound Funds Module (the free Salesforce.org package for grants you give) is installed
+When the Outbound Funds Module (the free Salesforce.org package for awards you give) is installed
 in the same org, the [Migration Assistant](migration-assistant.md) copies its records into this
-module, with a preview, a check that the numbers match and undo for each step. Open **BarnCRM
-Settings**, **Integrations**, find **Outbound Funds Module** and click **Start Migration: Outbound
-Funds Programs and Awards**. You need Manage BarnCRM Settings and Manage Scholarships, and you
+module, with a preview, a check that the numbers match and undo for each step. Open the
+**Migration Assistant** tab, find **Outbound Funds Programs and Awards** and click **Start**. You
+need Manage BarnCRM Settings and Manage Scholarships, and you
 should see every Outbound Funds record.
 
 | Step | What it does |
 |---|---|
-| Programs | Copies each funding program as an award program of type **Grant**, with its description; a Completed or Closed program is inactive. |
+| Programs | Copies each funding program as an award program of type **Award**, with its description; a Completed or Closed program is inactive. |
 | Cycles | Outbound Funds has no cycles, so each copied program gets one cycle named after the funding program, with its start and end dates as open and close dates, its total amount as the budget, and its status (In progress becomes Open, Completed becomes Closed). |
 | Applications | Copies each funding request as an application in that cycle: its name as the title, applying contact and organization, requested amount, application date, what it is for as the summary, and status (In progress becomes Draft, Under Review becomes In Review, Rejected becomes Declined). |
 | Awards | Copies each funding request with an awarded amount as an award on its application: recipient, amount, award date as the decision date, and status (Awarded becomes Active, Closed becomes Completed, Withdrawn becomes Cancelled). |
@@ -238,7 +267,7 @@ should see every Outbound Funds record.
 | Requirements | Copies each requirement of an awarded request onto its award, linked to its disbursement: its name as the instructions, due date, type (a report becomes Progress Report or Final Report, anything else Condition) and status (Complete and Accepted become Met). |
 
 Before you load requirements, switch **Send Scholarships reminders** off (BarnCRM Settings,
-**Scholarships and Outbound Grants**) if you do not want reminders for old requirements, and switch it back
+**Grantmaking (Scholarships and Awards)**) if you do not want reminders for old requirements, and switch it back
 on afterwards. The retire checklist reminds you
 to point applicants at BarnCRM, deactivate your own flows on Outbound Funds objects, and rebuild
 your reports. Review scores, the review board and award letters start fresh in BarnCRM: Outbound
@@ -248,12 +277,33 @@ The Outbound Funds names the kit reads come from its public repository, not from
 package version: if your version differs, the step stops before reading anything and names the
 field it could not find.
 
+## Common Mistakes
+
+**`You need the Manage Scholarships permission (in Grantmaking Admin) to do this.`** Assigning reviewers, deciding awards, waiving conditions and marking payments Paid need Manage Scholarships. Give the person Grantmaking Admin, or have a holder do it.
+
+**`This application is already decided, or is not ready to decide. Refresh the page to see where it stands.`** Another manager pressed **Award** or **Decline** first, or the application is still a Draft. Refresh the Review Board and check its status.
+
+**`A condition of this award is still open. Mark it Met or Waived before marking this disbursement Paid.`** A holding condition on the award is Open or Submitted. Mark it **Met** (or **Waive** it, with Manage Scholarships), then mark the payment Paid. A condition with a name in **Blocks Disbursement** holds only that payment.
+
+**`This award is Declined or Cancelled, so nothing can be scheduled or paid on it.`** **Build Schedule** and **Mark Paid** are refused on a Declined or Cancelled award. Check the award's status before scheduling.
+
+**Applications arrive as Submitted when you expected Eligible or Ineligible.** The cycle has no **Eligibility Rules**, or the rules could not be read and were ignored (the Error Log says so). Fix the list and check each rule names an answer by its field key.
+
+## Scholarships at a Glance
+
+In the **BarnCRM Console** app, a person or organization opens on Core's page. Grantmaking adds
+a **Scholarships at a Glance** card to that page's glance area for an
+award's recipient or **Recipient Organization**: **Awards Held** (Accepted or Active), **Amount
+Awarded** and **Amount Paid**, over the awards that are not declined or cancelled. It reads the
+awards themselves, so an awards report shows the same. A record with no awards gets no card, and
+nor does anyone who cannot read awards. There is nothing to set up.
+
 ## Sample Data
 
 **BarnCRM Settings**, **Load Sample Data** (see [Sample Data](sample-data.md)) adds a small
-example of Scholarships and Outbound Grants after Core's people and organizations are loaded:
+example of Grantmaking (Scholarships and Awards) after Core's people and organizations are loaded:
 the Harvest Community Scholarship (a decided cycle, Last Spring, and an open one, This Fall) and
-Neighborhood Small Grants (a cycle in review). Fourteen applications sit at every stage (Draft,
+Neighborhood Small Awards (a cycle in review). Fourteen applications sit at every stage (Draft,
 Submitted, Eligible, Ineligible, In Review, Awarded, Declined, Withdrawn) with scored, unscored
 and recused reviews; three awards (Active, Completed, Accepted) carry five disbursements (two
 paid) and four requirements, one an open condition that holds the next payment back. Reviews are
@@ -262,5 +312,6 @@ programs and everything under them; your own programs stay.
 
 ## Removing the Module
 
-Turn it off in BarnCRM Settings, **Modules**; the records stay. Uninstalling deletes the seven
-objects and their records; the Module Manager's uninstall report counts them first.
+Turn it off in BarnCRM Settings, **Modules**; the records stay. Uninstalling BarnCRM Nonprofit
+deletes the seven objects and their records, with those of its other areas; the Module
+Manager's uninstall report counts them all first.

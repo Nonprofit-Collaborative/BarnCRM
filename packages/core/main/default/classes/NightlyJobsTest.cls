@@ -1,6 +1,6 @@
 /**
  * BarnCRM's nightly run as everything but the run itself sees it: the steps in order, their switches, the one schedule,
- * Health Check's view of it, and adopting the separate schedules of an earlier version. Every
+ * Org Checkup's view of it, and adopting the separate schedules of an earlier version. Every
  * test supplies its module steps in memory and schedules under the test name of the run, so none
  * depends on what the org it runs in has installed or scheduled.
  */
@@ -107,7 +107,7 @@ private class NightlyJobsTest {
 			Assert.isTrue(NightlyJobs.isScheduled(), 'Switching on scheduled the run');
 			Assert.isFalse(NightlyJobs.isSwitchedOn(OLD_A, true), 'Saved off beats shipped on');
 			Assert.isTrue(NightlyJobs.isScheduled(), 'The run stays for the other steps');
-			Assert.areEqual(1, [SELECT COUNT() FROM Nightly_Job__c WHERE Name = :OLD_A], 'One row per step');
+			Assert.areEqual(1, [SELECT COUNT() FROM BarnCRM_State__c WHERE Name = :OLD_A], 'One row per step');
 		}
 	}
 
@@ -147,6 +147,29 @@ private class NightlyJobsTest {
 	}
 
 	@IsTest
+	static void schedulingTheRunStopsAJobNoBarnCrmClassSchedules() {
+		System.runAs(TestUsers.admin()) {
+			TestDataFactory.clearScheduledJobs(NightlyJobs.RETIRED_JOB_NAMES);
+			ScheduledJobSelector.forget();
+			NightlyRun.chain = false;
+			for (String name : NightlyJobs.RETIRED_JOB_NAMES) {
+				System.schedule(name, '0 0 * * * ?', new CountingWork());
+			}
+			ScheduledJobSelector.forget();
+
+			Test.startTest();
+			NightlyJobs.scheduleAll();
+			Test.stopTest();
+			ScheduledJobSelector.forget();
+
+			for (String name : NightlyJobs.RETIRED_JOB_NAMES) {
+				Assert.isFalse(ScheduledJobSelector.isScheduled(name), name + ' is stopped');
+			}
+			Assert.isTrue(NightlyJobs.isScheduled(), 'And the nightly run is scheduled');
+		}
+	}
+
+	@IsTest
 	static void aStepSaysWhenItRunsNextOnlyWhileTheRunIsScheduled() {
 		System.runAs(TestUsers.admin()) {
 			TestDataFactory.clearScheduledJobs(new List<String>{ NightlyJobs.jobName() });
@@ -162,6 +185,25 @@ private class NightlyJobsTest {
 			Assert.areEqual(15, after.minute(), 'To the minute');
 			Assert.isTrue(after > Datetime.now(), 'And in the future');
 			Assert.isNull(NightlyJobs.lastStarted(OLD_B), 'It has never started');
+		}
+	}
+
+	@IsTest
+	static void aStepNamedFromAHelpCatalogReadsItWhenAsked() {
+		System.runAs(TestUsers.admin()) {
+			NightlyStep fromCatalog = new NightlyStep(
+				'Catalog Step',
+				'Core',
+				'Core_ArchiveRules_StepLabel',
+				3,
+				0,
+				new CountingWork()
+			);
+			NightlyStep plain = new NightlyStep('Plain Step', 'Plain', 3, 0, new CountingWork());
+
+			Assert.areEqual('Archive Rules', fromCatalog.label, 'The catalog entry, read on first use');
+			Assert.areEqual('Archive Rules', fromCatalog.label, 'The same on a second read');
+			Assert.areEqual('Plain', plain.label, 'A name given directly is kept');
 		}
 	}
 }

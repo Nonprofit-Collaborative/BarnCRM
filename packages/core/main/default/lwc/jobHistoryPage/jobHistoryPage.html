@@ -1,0 +1,16 @@
+<template>
+    <template lwc:if={helpReady}>
+        <c-barn-page-shell
+            title={title}
+            purpose={purpose}
+            help-storage-key="jobHistory"
+            data-id="shell"
+        >
+            <div slot="help" class="slds-var-p-bottom_small" data-id="help">
+                <p>{helpBody}</p>
+                <c-barn-help learn-more-url={learnMoreUrl}></c-barn-help>
+            </div>
+            <c-job-history embedded data-id="history"></c-job-history>
+        </c-barn-page-shell>
+    </template>
+</template>

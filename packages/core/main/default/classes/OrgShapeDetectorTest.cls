@@ -67,7 +67,7 @@ private class OrgShapeDetectorTest {
 			System.assertEquals(
 				null,
 				shape.platformEncryptionPossible,
-				'Platform Encryption cannot be detected, so it stays null and Health Check says so.'
+				'Platform Encryption cannot be detected, so it stays null and Org Checkup says so.'
 			);
 			System.assertNotEquals(
 				null,

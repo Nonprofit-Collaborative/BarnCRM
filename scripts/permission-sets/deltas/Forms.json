@@ -1,8 +1,8 @@
 {
   "Admin": {
-    "label": "Forms Admin",
+    "label": "Form Builder Admin",
     "description": [
-      "Builds, publishes and deletes forms, a form with submissions included (Manage Forms),",
+      "Builds, publishes and deletes forms, a form with submissions included (Manage Form Builder),",
       "fills them in and works their submissions."
     ],
     "add": {
@@ -42,7 +42,7 @@
     }
   },
   "Read_Only": {
-    "label": "Forms Read Only",
+    "label": "Form Builder Read Only",
     "description": "Reads forms and their submissions. Changes nothing.",
     "readOnly": true,
     "remove": {

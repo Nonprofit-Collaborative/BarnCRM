@@ -17,7 +17,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 | 3 | Type `email` in **Search Fields**. | Only fields with email in the label, API name, type or value remain, and the count updates. |
 | 4 | Clear the search, then click **Copy** beside the **Last Name** row. | A short confirmation shows. Pasting elsewhere gives `LastName`. |
 | 5 | Click **Open in Setup** beside **Last Name**. | A new tab opens on the Last Name field of Contact in Object Manager. |
-| 6 | Go back, then click **Open in Find**. | The Find tab opens with **Contact** already chosen as the kind of record. |
+| 6 | Go back, then click **Open in Record Finder**. | The Record Finder tab opens with **Contact** already chosen as the kind of record. |
 | 7 | Go back, change the Contact's phone number on its record page, return to the Record Inspector page and click **Refresh**. | The **Phone** value shows the new number. |
 | 8 | Click the Contact's name above the table. | The Contact's record page opens. |
 

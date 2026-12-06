@@ -1,17 +1,16 @@
-# The Mapper and Saved Maps
+# The Field Mapper and Saved Maps
 
 **Package:** Core
 
 ## 1. What It Does
 
-The **Mapper** is one screen for saying where each value goes: from the columns of a file, the
+The **Field Mapper** is one screen for saying where each value goes: from the columns of a file, the
 fields of a record, or a piece of JSON data another app sends, into the fields of a kind of
 record or the keys of a JSON body. A finished map is saved as a **Map** with a name, and any
 BarnCRM tool that understands maps can use it: **Super Importer** (copy a map in with **Use a
-Saved Map**, or save a template's columns with **Save as Map**; its **Check Columns** step is
-drawn by the Mapper for a template of one kind of record), **Super Transformer** (**Apply a
-Map** from a kind of record to itself), the **Opportunity mirror** of the Fundraising module
-(extra fields copied to each gift's Opportunity), and the tools of the BarnCRM Connector module
+Saved Map**, or save a template's columns with **Save as Map**), **Bulk Editor** (**Apply a
+Map** from a kind of record to itself), the **Opportunity Sync** of the Fundraising module
+(extra fields copied to each gift's Opportunity), and the tools of the BarnCRM Integration Builder module
 when it is installed.
 
 The screen has three panes side by side on a wide screen and one under the other on a phone:
@@ -30,7 +29,7 @@ The screen has three panes side by side on a wide screen and one under the other
 
 What makes it quick:
 
-- **Matched for you.** When the sources and fields are in, the Mapper fills every field whose
+- **Matched for you.** When the sources and fields are in, the Field Mapper fills every field whose
   name is the same as a source (ignoring capitals, spaces and punctuation). It then makes a best
   guess for the sources left, from words the names share, and marks each guess **Best Guess,
   Check It** until you press **Accept** or choose another source. **Match Fields** runs it again.
@@ -39,7 +38,7 @@ What makes it quick:
   Space, move with the arrow keys and press Space again on the field. Dragging is never the only
   way.
 - **Changes in plain words.** **Changes** on a field opens the same steps Super Importer and
-  Super Transformer use: remove extra spaces, all capitals, all lower case, capitalize each
+  Bulk Editor use: remove extra spaces, all capitals, all lower case, capitalize each
   word, find and replace, value when empty, add other columns, read as a date, map values, if
   then, keep part, first characters, last characters, shift a date, today's date and format
   digits. There is no formula language.
@@ -57,14 +56,14 @@ What makes it quick:
 
 ## 2. How to Turn It On
 
-There is nothing to turn on. The Mapper needs **Manage BarnCRM Settings**, which the
+There is nothing to turn on. The Field Mapper needs **Manage BarnCRM Settings**, which the
 **BarnCRM Admin** role has: it is how maps are made, changed, renamed and deleted. Maps are
 org-wide: every administrator sees and may change every map.
 
-The Mapper is reached from **Data Manager**: the **Saved Maps** tile in **Bring Data In**. It opens
+The Field Mapper is reached from **Data Manager**: the **Saved Maps** tile in **Bring Data In**. It opens
 on that page, with **Back to Data Manager** above it.
 
-A map that fills a record offers the kinds of record Super Transformer may change, and only the
+A map that fills a record offers the kinds of record Bulk Editor may change, and only the
 fields you may edit. Fields are checked against your access each time a map is opened,
 previewed or used, so a map is never a way past a field you cannot reach.
 
@@ -77,7 +76,7 @@ Maria gets a JSON export of event sign-ups and wants it to fill Contacts.
 3. Under **From**, choose **JSON Data**, paste one sign-up (or a list of them) into **Sample
    JSON** and press **Use This Sample**. The **From** pane lists **profile, email**, **profile,
    first_name** and so on, each with its value.
-4. Under **To**, keep **A Record** and choose **Contact**. The Mapper matches what it can:
+4. Under **To**, keep **A Record** and choose **Contact**. The Field Mapper matches what it can:
    **Email** gets **profile, email**; **Last Name** gets **profile, last_name** with the badge
    **Best Guess, Check It**. Press **Accept** beside it.
 5. On **Email**, press **Changes**, add **Remove extra spaces** and **All lower case**. The
@@ -96,18 +95,18 @@ Maria gets a JSON export of event sign-ups and wants it to fill Contacts.
 The **Saved Maps** panel lists every map with what it fills (a kind of record, a JSON body, or
 people and organizations for a map saved from a people template).
 
-- **Open** shows the map in the Mapper. **Save Map** changes it in place. Before a change is
-  saved, the Mapper lists every tool that uses the map (for example "Used by 3 recipes"), from
+- **Open** shows the map in the Field Mapper. **Save Map** changes it in place. Before a change is
+  saved, the Field Mapper lists every tool that uses the map (for example "Used by 3 recipes"), from
   **Where Used**, so you know what the change reaches.
 - **Rename** gives a map a new name; names are unique among maps, ignoring capitals. When a
   tool uses the map, a confirmation names each one first; they keep using it under the new name.
 - **Delete** removes a map after a confirmation, which names each tool that uses the map. A tool
   that copied the map keeps its copy.
-- **Where Used** (Data Dictionary, Field Utilization or the Record Inspector) lists a map that
+- **Where Used** (Data Dictionary, Field Usage or the Record Inspector) lists a map that
   names a field or a kind of record, under **Map**, so a field is never retired while a map
   still fills it.
 
-Maps are kept as rows of **Saved Transform** with the kind **Map**; Super Transformer's
+Maps are kept as rows of **Saved Transform** with the kind **Map**; Bulk Editor's
 **Saved Step Lists** never shows them, and the Saved Maps panel never shows a step list.
 
 ## 5. Super Importer: Use a Saved Map and Save as Map
@@ -123,31 +122,13 @@ On Super Importer's **Check Columns** step (see [Importing](importing.md), secti
   load**) are saved as a new map, with their changes and lookups. Row rules, matching and values
   for every row stay with the template.
 
-For a template that loads one kind of record into its own fields, the **Check Columns** step
-itself is drawn by the Mapper, with the file's columns in **From** and the template's fields in
-**To** (see [Importing](importing.md), section 3). In that view the file and the kind of record
-are fixed, a column fills one field (placing it again moves it), and matching, **Always Use** and
-**When Blank, Use** are left out, because the template sets matching and values for every row on
-its own steps. A lookup offers the parent fields the template allows, a filled field offers
-**Empty cells clear the field (updates)**, and **Create Field** beside a column not yet loaded
-opens Super Importer's Create New Field dialog. **Show as Table** switches to the table.
+## 6. Bulk Editor: Apply a Map
 
-The table stays the only view for these templates, because the Mapper does not do everything they need:
-
-| Template | Why the table stays |
-|---|---|
-| People (and organizations) | Its fields are grouped by person and organization, with record ID and matching columns, which the Mapper does not show |
-| Several kinds of record in one upload | Each sheet loads its own kind of record |
-| One kind of record whose rows also create a related record | The related record's fields are not the kind of record's own |
-| A file with more than 200 columns | A map holds 200 columns at most |
-
-## 6. Super Transformer: Apply a Map
-
-In Super Transformer's **What to Change** card, **Apply a Map** lists the saved maps whose
+In Bulk Editor's **What to Change** card, **Apply a Map** lists the saved maps whose
 target is the kind of record you chose. Choose one and press **Apply Map**: its lines take the
 place of the changes on the page, five at most, and nothing runs until **Preview** and **Run**.
 
-| Map line | Super Transformer change |
+| Map line | Bulk Editor change |
 |---|---|
 | **Always Use** a value | **Set to** that value |
 | A field into another field | **Copy From** that field, with the line's changes as steps |
@@ -157,19 +138,19 @@ place of the changes on the page, five at most, and nothing runs until **Preview
 Use a map made **From** a record of the same kind **To** a record of the same kind. A line from
 a parent's field, a lookup, a field you cannot change, a field copied into itself with no change
 and every line past the fifth are left out, and a message says how many. A map from or to
-another kind of record is refused with a message. Super Transformer keeps its own copy of the
+another kind of record is refused with a message. Bulk Editor keeps its own copy of the
 changes: changing the map later does not change a saved step list.
 
-## 7. Opportunity Mirror: Extra Fields
+## 7. Opportunity Sync: Extra Fields
 
-With the Fundraising module and **Gifts to Opportunities** chosen, the Opportunity mirror can
-copy more fields than its own (see [Opportunity Mirror](opportunity-mirror.md)). Make a map
+With the Fundraising module and **Gifts to Opportunities** chosen, the Opportunity Sync can
+copy more fields than its own (see [Opportunity Sync](opportunity-mirror.md)). Make a map
 **From** a record of kind **Gift** **To** a record of kind **Opportunity**, save it, and choose
-it in **BarnCRM Settings**, **Gift Mirrors and Exports**, **Opportunity mirror map**. Each line
-copies one gift field or a fixed value, with its changes and **When Blank, Use**. The mirror
+it in **BarnCRM Settings**, **Gift Syncs and Exports**, **Opportunity Sync map**. Each line
+copies one gift field or a fixed value, with its changes and **When Blank, Use**. The sync
 never lets a map replace what it writes itself (Amount, Close Date, Stage, Account, Campaign,
 Name, Record Type), and leaves out lookups, gift fields the person saving cannot read and
-Opportunity fields they cannot edit. Where Used lists the setting under the map, so the Mapper
+Opportunity fields they cannot edit. Where Used lists the setting under the map, so the Field Mapper
 warns before the map is changed, renamed or deleted. The setting holds the map itself, so
 renaming the map keeps it chosen.
 
@@ -190,6 +171,6 @@ renaming the map keeps it chosen.
 
 | Where | Field | What it holds |
 |---|---|---|
-| Saved Transform | Kind | **Map** for a saved map; **Step List** for a Super Transformer step list. |
+| Saved Transform | Kind | **Map** for a saved map; **Step List** for a Bulk Editor step list. |
 | Saved Transform | Definition | The map document (canonical model R-MAP1). |
 | Saved Transform | Object | The kind of record the map fills; blank for a JSON body or a people map. |

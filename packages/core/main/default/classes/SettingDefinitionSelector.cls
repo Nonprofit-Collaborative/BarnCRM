@@ -33,6 +33,10 @@ public with sharing class SettingDefinitionSelector {
 				Setting_Key__c,
 				Settings_Object__c,
 				Section__c,
+				Group__c,
+				Box__c,
+				Section_Icon__c,
+				Section_Order__c,
 				Module__c,
 				Data_Type__c,
 				Picklist_Values__c,
@@ -46,7 +50,8 @@ public with sharing class SettingDefinitionSelector {
 				Required_Permission__c,
 				Sort_Order__c,
 				Min_Value__c,
-				Max_Value__c
+				Max_Value__c,
+				Turn_On_Confirmation__c
 			FROM Setting_Definition__mdt
 			WITH SYSTEM_MODE
 			ORDER BY Section__c, Sort_Order__c, MasterLabel

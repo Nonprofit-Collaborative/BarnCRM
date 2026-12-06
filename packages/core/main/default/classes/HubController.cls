@@ -2,7 +2,7 @@
  * The BarnCRM home page's Apex surface: how far setup has got, whether automation is
  * paused, and how many errors nobody has looked at.
  *
- * The steps themselves belong to the Setup Assistant, which loads them itself, so the home
+ * The steps themselves belong to Getting Started, which loads them itself, so the home
  * page asks only for the two counters it uses to decide whether the assistant is still the
  * main panel.
  *
@@ -12,12 +12,16 @@
  */
 public with sharing class HubController {
 	private static final String ERROR_CONTEXT = 'BarnCRM home';
+	private static final String ORG_CHECKUP_TAB = 'Org_Checkup';
 	/** A quick link target that opens an object's new record form (`Enrollment__c.new`). */
 	private static final String NEW_RECORD = '.new';
 
+	/** The report the Needs Attention card's error row links to (BarnCRM Admin folder). */
+	private static final String ERROR_REPORT = 'Errors_by_Day';
+
 	/**
-	 * The tile counts this many new errors and then says "more", so a flooded Error Log costs
-	 * the home page at most this many query rows plus one. A test lowers it.
+	 * The Needs Attention card counts this many new errors and then says "more", so a flooded
+	 * Error Log costs the home page at most this many query rows plus one. A test lowers it.
 	 */
 	@TestVisible
 	private static Integer errorCountCap = 999;
@@ -29,7 +33,7 @@ public with sharing class HubController {
 		public Boolean automationPaused;
 		@AuraEnabled
 		public Integer newErrorCount;
-		/** True when there are more new errors than `newErrorCount`, the most the tile counts. */
+		/** True when there are more new errors than `newErrorCount`, the most the card counts. */
 		@AuraEnabled
 		public Boolean newErrorCountCapped;
 		/**
@@ -42,17 +46,14 @@ public with sharing class HubController {
 		public Integer stepsCompleted;
 		@AuraEnabled
 		public Integer stepsTotal;
-		/** True when the Rollup Builder module is installed; the rollups tile shows only then. */
+		/** True while Rollup Builder is turned on; overdue rollups are reported only then. */
 		@AuraEnabled
 		public Boolean rollupsInstalled;
 		@AuraEnabled
 		public Datetime rollupsLastCalculated;
 		@AuraEnabled
 		public Boolean rollupsStale;
-		/**
-		 * The Org Optimizer tab, qualified, while that module is installed; the Health Check tile
-		 * shows only then. With it, the stored last run.
-		 */
+		/** The Org Checkup tab, qualified, which the Org Checkup row opens; then the stored last run. */
 		@AuraEnabled
 		public String healthCheckTab;
 		/** When it last ran in full, or null when it never ran; then its counts by severity. */
@@ -64,6 +65,9 @@ public with sharing class HubController {
 		public Integer healthCheckWarnings;
 		@AuraEnabled
 		public Integer healthCheckInfos;
+		/** True when seasonal addresses are turned on, so an unscheduled swap is worth saying. */
+		@AuraEnabled
+		public Boolean seasonalAddressEnabled;
 		@AuraEnabled
 		public Datetime seasonalAddressLastRun;
 		@AuraEnabled
@@ -168,7 +172,7 @@ public with sharing class HubController {
 			readHealthCheckLastRun(model);
 			readSeasonalAddressRun(model);
 		} else {
-			// The checklist and the administrator tiles are hidden from staff (the page's
+			// The checklist and the Needs Attention card are hidden from staff (the page's
 			// visibility rules, barncrm-app.md), so their numbers are not worked out.
 			model.stepsTotal = 0;
 			model.stepsCompleted = 0;
@@ -176,10 +180,40 @@ public with sharing class HubController {
 			model.newErrorCountCapped = false;
 			model.rollupsInstalled = false;
 			model.rollupsStale = false;
+			model.seasonalAddressEnabled = false;
 			model.seasonalAddressScheduled = false;
 			model.seasonalAddressStale = false;
 		}
 		return model;
+	}
+
+	/**
+	 * The Errors Logged by Day report's Id, asked for when the Needs Attention card's report link
+	 * is clicked rather than on every page load; null when this person cannot see it. The
+	 * packaged report comes before an org's own report of the same name.
+	 */
+	@AuraEnabled
+	public static Id getErrorReportId() {
+		if (!Schema.SObjectType.Report.isAccessible()) {
+			return null;
+		}
+		try {
+			String own = NamespaceUtil.namespacePrefix();
+			for (Report row : [
+				SELECT Id
+				FROM Report
+				WHERE DeveloperName = :ERROR_REPORT AND (NamespacePrefix = NULL OR NamespacePrefix = :own)
+				WITH USER_MODE
+				ORDER BY NamespacePrefix NULLS LAST
+				LIMIT 1
+			]) {
+				return row.Id;
+			}
+			return null;
+		} catch (Exception e) {
+			ErrorLogger.log(e, ERROR_CONTEXT);
+			throw UserErrors.message(BarnHelp.text('Core', 'Core_HubHome_LoadErrorMessage'));
+		}
 	}
 
 	/**
@@ -255,21 +289,12 @@ public with sharing class HubController {
 	}
 
 	/**
-	 * A tile's line: the catalog names a key in Core's BarnHelp catalog, where the words live
-	 * with the other quick link lines (N-08). Each key is written out here so the help
-	 * text check can find it. A value that is none of them is shown as written, so a row that
-	 * still carries its words keeps working.
+	 * A tile's line as the catalog holds it: a key in Core's BarnHelp catalog, which the home
+	 * page's tiles read in the browser (where the catalog is already loaded), or words shown
+	 * as written. Sent as is, so this call parses no catalog.
 	 */
 	private static String lineFor(String value) {
-		if (String.isBlank(value)) {
-			return null;
-		}
-		Map<String, String> lines = new Map<String, String>{
-			'Core_HubHome_QuickLinkEnterGiftLine' => BarnHelp.text('Core', 'Core_HubHome_QuickLinkEnterGiftLine'),
-			'Core_HubHome_QuickLinkLogHoursLine' => BarnHelp.text('Core', 'Core_HubHome_QuickLinkLogHoursLine'),
-			'Core_HubHome_QuickLinkEnrollLine' => BarnHelp.text('Core', 'Core_HubHome_QuickLinkEnrollLine')
-		};
-		return lines.containsKey(value) ? lines.get(value) : value;
+		return String.isBlank(value) ? null : value;
 	}
 
 	/**
@@ -312,13 +337,16 @@ public with sharing class HubController {
 
 	/**
 	 * "Rollups last completed", and whether the nightly run is overdue.
-	 * Optional like the rest: an org where the rollup engine cannot answer loses a tile, not the
-	 * page. Without the Rollup Builder module there is no tile.
+	 * Optional like the rest: an org where the rollup engine cannot answer loses a row, not the
+	 * page. While Rollup Builder is turned off in BarnCRM Settings there is no row.
 	 */
 	private static void readRollupFreshness(HomeModel model) {
 		model.rollupsInstalled = false;
 		model.rollupsStale = false;
 		try {
+			if (!FeatureSwitchService.isOn(FeatureSwitchService.ROLLUP_BUILDER)) {
+				return;
+			}
 			RollupEngineExtension engine = RollupEngineExtensions.find();
 			if (engine == null) {
 				return;
@@ -333,22 +361,11 @@ public with sharing class HubController {
 		}
 	}
 
-	/**
-	 * The last Health Check result, while the Org Optimizer module that runs Health Check is
-	 * installed. Its tab comes from the module catalog and the result from the two
-	 * settings keys the module writes, so Core names nothing in the module.
-	 */
+	/** The last Org Checkup result, stored by the last full run, and the Org Checkup tab. */
 	private static void readHealthCheckLastRun(HomeModel model) {
 		try {
-			String moduleName = ModuleDetectionService.MODULE_ORG_OPTIMIZER;
-			String tab = ModuleDetectionService.isInstalled(moduleName)
-				? ModuleDetectionService.firstAdminTab(moduleName)
-				: null;
-			if (tab == null) {
-				return;
-			}
 			HealthCheckResult.Counts last = HealthCheckResult.read();
-			model.healthCheckTab = NamespaceUtil.qualify(tab);
+			model.healthCheckTab = NamespaceUtil.qualify(ORG_CHECKUP_TAB);
 			model.healthCheckRanAt = last.ranAt;
 			model.healthCheckErrors = last.errors;
 			model.healthCheckWarnings = last.warnings;
@@ -359,22 +376,24 @@ public with sharing class HubController {
 	}
 
 	/**
-	 * "Seasonal addresses last swapped", and whether the nightly job has missed its window.
-	 * A nightly job whose last run nobody can see is a job nobody trusts, so this
-	 * belongs on the page an administrator opens every morning rather than only on the settings
-	 * page they open twice a year.
+	 * "Seasonal addresses last swapped", whether the swap is on, and whether the nightly job has
+	 * missed its window or is not scheduled. A nightly job that stopped is worth saying on the
+	 * page an administrator opens every morning rather than only on the settings page they open
+	 * twice a year.
 	 *
-	 * Optional like the rest: an org that cannot answer loses a tile, not the page.
+	 * Optional like the rest: an org that cannot answer loses a row, not the page.
 	 */
 	private static void readSeasonalAddressRun(HomeModel model) {
 		try {
 			failIfTestSaysSo(PART_SEASONAL);
+			model.seasonalAddressEnabled = SeasonalAddressScheduler.isEnabled();
 			model.seasonalAddressLastRun = SeasonalAddressService.lastRun();
 			model.seasonalAddressLastRunSummary = SeasonalAddressService.lastRunSummary();
 			model.seasonalAddressScheduled = SeasonalAddressScheduler.isScheduled();
 			model.seasonalAddressStale = SeasonalAddressService.isStale(model.seasonalAddressScheduled);
 		} catch (Exception e) {
 			ErrorLogger.log(e, ERROR_CONTEXT);
+			model.seasonalAddressEnabled = false;
 			model.seasonalAddressScheduled = false;
 			model.seasonalAddressStale = false;
 		}

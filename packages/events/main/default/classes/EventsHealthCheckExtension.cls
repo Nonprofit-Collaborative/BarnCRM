@@ -1,12 +1,12 @@
 /**
- * Public event pages' checks in Health Check, in the Settings console. Core finds this class by name
+ * Public event pages' checks in Org Checkup, in the Settings console. Core finds this class by name
  * (the module catalog's `Extensions__c`).
  *
  * Asked only while an Open or Closed event has Public Page on, of a viewer who may manage
  * settings:
  * - no package that serves public pages (BarnCRM Forms) is installed: the pages cannot be shown;
  * - an Open public event names no registration form: its page shows details only;
- * - Take payment online is on but BarnCRM Payments is not installed or its keys are missing.
+ * - Take payment online is on but Payments is turned off or its keys are missing.
  *
  * `@NamespaceAccessible`, public, with a public no-argument constructor, because Core resolves it
  * with `Type.forName`.
@@ -23,7 +23,7 @@ public with sharing class EventsHealthCheckExtension implements HealthCheckExten
 
 	@NamespaceAccessible
 	public EventsHealthCheckExtension() {
-		// Built by name from Core (HealthCheckExtensions), so it needs a public constructor.
+		// Built by name from Core (ModuleExtensions), so it needs a public constructor.
 	}
 
 	public List<HealthCheckService.Finding> findings() {

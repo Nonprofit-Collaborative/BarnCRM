@@ -85,6 +85,20 @@ private class FormsPostInstallTest {
 		}
 	}
 
+	/** One install sets up both modules the package holds: Forms and Portal Builder. */
+	@IsTest
+	static void theInstallSetsUpPortalBuilderToo() {
+		System.runAs(TestUsers.admin()) {
+			Test.startTest();
+			new FormsPostInstall().runSetup(null);
+			Test.stopTest();
+
+			Set<String> ran = ModuleSetups.ran();
+			Assert.isTrue(ran.contains('forms'), 'Forms is set up');
+			Assert.isTrue(ran.contains('portal'), 'Portal Builder is set up');
+		}
+	}
+
 	@IsTest
 	static void anInstallWithNoInstallerStillSyncsTheRoles() {
 		System.runAs(TestUsers.admin()) {

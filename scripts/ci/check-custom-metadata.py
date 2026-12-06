@@ -8,12 +8,12 @@ This ran because three Automation Registry records reached main naming
 Default_Enabled__c, a field that belongs to Naming Pattern, not to that type.
 
 It also checks a Setting Definition row against the org it would be installed
-into: the field its Setting_Key__c names has to be defined on the settings
-object it points at, and its Section__c has to be a section name Core knows.
-A row naming a field that is not there deploys cleanly and then tells the
-administrator "That setting does not exist in this org" the first time anybody
-saves that panel, and a row in a section Core does not know is a section the
-Setup Assistant cannot send anybody to.
+into: when it saves to a custom object, the field its Setting_Key__c names has to
+be defined on that object. A row naming a field that is not there deploys cleanly
+and then tells the administrator "That setting does not exist in this org" the
+first time anybody saves that panel. And it checks each row's place in the
+Settings console (section, group, box, section icon and order) for agreement,
+since Core reads those as data and lists nothing by name.
 
 It also checks the other half of a Setting Definition row whose Data_Type__c is
 Component: the settings console can only render a component it names in its own
@@ -60,8 +60,8 @@ VALUE_FOR = (
 CONSOLE = "packages/core/main/default/lwc/settingsConsole/settingsConsole.js"
 SETUP_VALUE_SELECTOR = "packages/core/main/default/classes/SetupValueSelector.cls"
 CONSOLE_CASE = re.compile(r"case '([A-Za-z0-9_]+)':")
-SECTIONS = "packages/core/main/default/classes/SettingSections.cls"
-SECTION_CONSTANT = re.compile(r"public static final String [A-Z_]+ = '([^']+)';")
+NAVIGATION_GROUPS = ("Organization", "People", "Data", "Fundraising", "Programs", "System")
+LIMITS_BOX = "Limits and Retention"
 SETTING_DEFINITIONS = "packages/*/main/default/customMetadata/Setting_Definition.*.md-meta.xml"
 CORE_SETTINGS_OBJECT = "BarnCRM_Settings__c"
 IMPORT_TEMPLATES = "packages/*/main/default/customMetadata/Import_Template_Default.*.md-meta.xml"
@@ -131,35 +131,74 @@ def settings_objects():
     return objects
 
 
-def known_sections():
-    """Every section name Core knows, read from the one class that names them."""
-    return set(SECTION_CONSTANT.findall(open(SECTIONS, encoding="utf-8").read()))
+def check_placement(problems):
+    """Every shown Setting Definition row says where it sits, and a section's rows agree.
+
+    A row's place is data: Section__c (the page), Group__c (the navigation group, blank for
+    More), Box__c (the box on the page), and, on one row per section, Section_Icon__c and
+    Section_Order__c. Core reads them as they are, so the checks are here:
+    - rows of one section that set Group__c, Section_Icon__c or Section_Order__c agree;
+    - Group__c is one of the navigation groups;
+    - a section placed in a group gives its icon and its order on at least one row;
+    - on a page where any row names a box other than Limits and Retention, every row names
+      one, since a row that names none lands in a stray box titled with the page.
+    Hidden rows are never shown and are left out.
+    """
+    by_section = {}
+    for record in sorted(glob.glob(SETTING_DEFINITIONS)):
+        text = open(record, encoding="utf-8").read()
+        if value_of(text, "Data_Type__c") == "Hidden":
+            continue
+        section = value_of(text, "Section__c")
+        if not section:
+            problems.append(f"{record}: is shown but names no Section__c")
+            continue
+        by_section.setdefault(section, []).append((record, text))
+    for section, rows in sorted(by_section.items()):
+        for field in ("Group__c", "Section_Icon__c", "Section_Order__c"):
+            values = {value_of(text, field) for _, text in rows} - {None, ""}
+            if len(values) > 1:
+                problems.append(
+                    f"section {section}: its rows give different {field} values "
+                    f"({', '.join(sorted(values))}); give one, or the same on every row"
+                )
+        groups = {value_of(text, "Group__c") for _, text in rows} - {None, ""}
+        for record, text in rows:
+            group = value_of(text, "Group__c")
+            if group and group not in NAVIGATION_GROUPS:
+                problems.append(
+                    f"{record}: Group__c {group} is not one of {', '.join(NAVIGATION_GROUPS)}"
+                )
+        if groups:
+            for field in ("Section_Icon__c", "Section_Order__c"):
+                if not any(value_of(text, field) for _, text in rows):
+                    problems.append(
+                        f"section {section}: no row gives {field}, so the section has no "
+                        "icon or place of its own in its group"
+                    )
+        boxes = {value_of(text, "Box__c") for _, text in rows} - {None, ""}
+        if boxes - {LIMITS_BOX}:
+            for record, text in rows:
+                if not value_of(text, "Box__c"):
+                    problems.append(
+                        f"{record}: names no Box__c on the page {section}, where other rows "
+                        "do, so it would show in a stray box titled with the page"
+                    )
 
 
 def check_setting_rows(problems):
-    """Every Setting Definition row names a real field, on a real object, in a known section.
+    """Every Setting Definition row that saves to an object names a field that object defines.
 
     This ran because a settings panel can only refuse what it cannot find: `SettingsService`
     throws "That setting does not exist in this org" for a key its settings object does not
-    define, and nothing before this point compares the two. `Section__c` is checked in the same
-    pass because `SettingSections` is the vocabulary a Setup Assistant step and a shipped row
-    have to agree on, and a row can quietly invent a section name that no step can target.
+    define, and nothing before this point compares the two. A Settings_Object__c that no
+    package defines as an object is a settings group, held as custom metadata by name, and
+    check-setting-defaults.py checks those rows instead.
     """
     objects = settings_objects()
-    sections = known_sections()
     setup_values = set(re.findall(r"KEY_\w+ = '(\w+)'", open(SETUP_VALUE_SELECTOR).read()))
-    store_groups = {
-        (value_of(open(path, encoding="utf-8").read(), "Settings_Object__c") or "").lower()
-        for path in glob.glob("packages/*/main/default/customMetadata/Setting_Module.*.md-meta.xml")
-    }
     for record in sorted(glob.glob(SETTING_DEFINITIONS)):
         text = open(record, encoding="utf-8").read()
-        section = value_of(text, "Section__c")
-        if section and section not in sections:
-            problems.append(
-                f"{record}: is in the section {section}, which SettingSections.cls does not "
-                "name, so no setup step can send anybody to it"
-            )
         if value_of(text, "Data_Type__c") == "Component":
             continue
         if value_of(text, "Data_Type__c") == "Hidden" and not value_of(text, "Setting_Key__c"):
@@ -190,17 +229,10 @@ def check_setting_rows(problems):
             problems.append(f"{record}: is not a Component row and names no Setting_Key__c")
             continue
         settings_object = value_of(text, "Settings_Object__c") or CORE_SETTINGS_OBJECT
-        if settings_object.lower() in store_groups or settings_object == CORE_SETTINGS_OBJECT:
-            # Core and every registered module (Setting_Module__mdt) read and save the row from
-            # its definition alone: the group is a name, not an object (settings as
-            # custom metadata). check-setting-defaults.py checks these rows instead.
-            continue
         fields = objects.get(settings_object)
-        if fields is None:
-            problems.append(
-                f"{record}: names the settings object {settings_object}, "
-                "which no package in this repo defines"
-            )
+        if settings_object == CORE_SETTINGS_OBJECT or fields is None:
+            # Core's group and each module's: a name, not an object, read and saved from the
+            # row alone (settings as custom metadata).
             continue
         if key not in fields:
             problems.append(
@@ -266,6 +298,7 @@ def main():
 
     check_console_components(problems)
     check_setting_rows(problems)
+    check_placement(problems)
     check_migration_samples(problems)
 
     for problem in problems:

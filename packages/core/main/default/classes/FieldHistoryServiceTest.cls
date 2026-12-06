@@ -1,5 +1,5 @@
 /**
- * Field History Keeper: only offered objects and stored fields, one row
+ * Field History and Restore: only offered objects and stored fields, one row
  * per changed record in a bulk save, nothing while off or paused, the history shown with the
  * record and an earlier value restored. Addresses stand in for any BarnCRM object: Core ships
  * them with a dispatched trigger.

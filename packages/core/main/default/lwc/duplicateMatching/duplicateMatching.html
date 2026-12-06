@@ -1,5 +1,8 @@
 <template>
-    <template lwc:if={helpReady}>
+    <template lwc:if={toolOff}>
+        <c-tool-off-panel tool-name={labels.title} data-id="tool-off"></c-tool-off-panel>
+    </template>
+    <template lwc:elseif={helpReady}>
   <c-barn-page-shell title={labels.title} purpose={labels.intro} data-id="shell">
     <div>
       <template lwc:if={hasAnyArea}>
@@ -23,26 +26,14 @@
               </template>
             </lightning-tab>
           </template>
-          <template lwc:if={canSeeAutoMerge}>
-            <lightning-tab label={labels.autoMerge} value="autoMerge" onactive={handleActive} data-id="tab-autoMerge">
-              <template lwc:if={autoMergeOpened}>
-                <c-auto-merge-panel></c-auto-merge-panel>
-              </template>
-            </lightning-tab>
-            <lightning-tab
-              label={labels.mergeRecords}
-              value="mergeRecords"
-              onactive={handleActive}
-              data-id="tab-mergeRecords"
-            >
-              <template lwc:if={mergeRecordsOpened}>
-                <c-generic-merge></c-generic-merge>
-              </template>
-            </lightning-tab>
-          </template>
         </lightning-tabset>
       </template>
-      <template lwc:else>
+      <template lwc:if={hasToolLinks}>
+        <div class="slds-var-m-top_large">
+          <c-barn-tool-grid groups={toolGroups} onselect={handleToolSelect} data-id="more-tools"></c-barn-tool-grid>
+        </div>
+      </template>
+      <template lwc:if={showNoAccess}>
         <p class="slds-var-p-bottom_medium" data-id="no-access" role="status">{labels.noAccess}</p>
       </template>
     </div>

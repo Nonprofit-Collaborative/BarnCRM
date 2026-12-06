@@ -1,39 +1,37 @@
 #!/usr/bin/env bash
 # check-standard-objects.sh
 #
-# Fails (exit 1) if any file under packages/core, packages/rollups, packages/giving,
-# packages/volunteers, packages/programs, packages/logicmodels, packages/funders, packages/forms,
-# packages/contactpoints, packages/events, packages/portal, packages/corporatehub, packages/lwcbuilder, packages/scholarships or packages/territory (excluding README.md files; see the Contact Point
-# Sync note below)
+# Fails (exit 1) if any file under a package folder in DIRS below (excluding README.md files)
 # references, as whole
 # words, case-sensitive: Opportunity, Campaign, Lead, Case, OpportunityContactRole,
 # CampaignMember, PersonAccount, IsPersonAccount, or any Industries GiftTransaction / __dlm
-# name. Those objects and fields may only be referenced from packages/mirror, and even there
-# behind dynamic Apex, and from the gift mirror files of
-# packages/giving under the stricter rule below. packages/mirror is not in DIRS below.
+# name. Those objects and fields may only be referenced behind dynamic Apex from the gift mirror
+# and Nonprofit Cloud files of packages/nonprofit (and the Nonprofit Cloud household source of
+# packages/admindata), under the stricter rule below.
 #
-# Fundraising's gift mirrors (packages/giving)
+# Fundraising's gift mirrors and the Nonprofit Cloud kits (packages/nonprofit, packages/admindata)
 # ---------------------------------------------------------------------------
-# BarnCRM Fundraising (the giving package) holds the Opportunity mirror, Campaign sync, the Gift
-# Transaction mirror, the inbound gift API, the accounting export and the NPSP and Nonprofit
-# Cloud gift kits, and must still install on a Platform-only org. grep cannot tell a dynamic
-# reference from a static one, so giving stays in DIRS and two narrow exceptions apply there,
-# by path only:
-# - The Apex classes whose names match GIVING_MIRROR_APEX may hold these names in string
+# BarnCRM Nonprofit holds the Opportunity mirror, Campaign sync, the Gift Transaction mirror, the
+# inbound gift API, the accounting export, the NPSP and Nonprofit Cloud gift kits and the
+# Nonprofit Cloud relations kit, and must still install on a Platform-only org. BarnCRM Admin and
+# Data Management holds the Nonprofit Cloud household source beside the household conversion.
+# grep cannot tell a dynamic reference from a static one, so both stay in DIRS and two
+# narrow exceptions apply there, by path only:
+# - The Apex classes whose paths match GIVING_MIRROR_APEX may hold these names in string
 #   literals and comments, and nowhere else: each is read with its comments and strings blanked
 #   (apex_source.strip), and any name left over (a static query, an SObject type, a field
-#   token) fails. Every other giving class is checked exactly as every other package is.
+#   token) fails. Every other class is checked exactly as every other package's is.
 # - The files matching GIVING_MIRROR_TEXT (the mirror pages, labels, help catalog, settings
 #   rows, tabs and permission sets) hold the names as text a person reads, which refuses no
-#   deployment. Its object and field files are checked as Mirror's are, below.
+#   deployment. Its object and field files are checked as declarations, below.
 #
-# Mirror's object and field declarations
-# ---------------------------------------
-# Mirror's and Fundraising's gift mirror Apex may name these objects, as strings resolved
+# Object and field declarations
+# -----------------------------
+# The gift mirror and Nonprofit Cloud Apex may name these objects, as strings resolved
 # through describe, but their metadata may not: a lookup to Campaign, a formula through
 # Opportunity, or a field declared on Opportunity is resolved at deploy time and refuses the
 # install on an org without the object. So everything under
-# packages/mirror/**/objects/ and packages/giving/**/objects/ is checked too: a folder named
+# packages/nonprofit/**/objects/ is checked too: a folder named
 # after one of these objects fails, and so does one of these names anywhere in an object, field
 # or list view file outside its prose (label, description, help text, and other human-readable
 # values, which are text, not references). This is why Appeal__c.Campaign_Id__c is a Text
@@ -52,7 +50,7 @@
 # Detection-only exemptions
 # -------------------------
 # Detecting that an object exists is not depending on it. Core has to be able to tell an
-# administrator what is installed in their org (Health Check), and that
+# administrator what is installed in their org (Org Checkup), and that
 # means holding a few of these names as String constants passed to Schema.getGlobalDescribe
 # or to a field map, never as a compile-time reference.
 #
@@ -99,14 +97,16 @@
 # Fundraising. IntegrationAppService only looks the names up in the global describe to tell
 # whether the product is installed, so the word refuses no deployment. Listed by path
 # on the same terms: safe only while Integration_App has no MetadataRelationship field.
+#
+# A module catalog row (customMetadata/BarnCRM_Module.*.md-meta.xml) lists a module's tabs as
+# Name:Label text, and a label such as "Opportunity Sync" must match the tab App Manager shows.
+# The Module Manager only reads the text, so the word refuses no deployment. Listed by path
+# on the same terms: safe only while BarnCRM_Module has no MetadataRelationship field.
 
 set -euo pipefail
 
-DIRS=(packages/core packages/rollups packages/giving packages/volunteers packages/programs
-  packages/logicmodels packages/funders packages/forms packages/contactpoints
-  packages/events packages/portal packages/corporatehub packages/payments packages/lwcbuilder packages/scholarships packages/territory packages/memberships
-  packages/projects packages/addressverification packages/reporting packages/migration
-  packages/orgoptimizer packages/sampledata packages/connector)
+# Every package directory, from sfdx-project.json (the one list of packages).
+read -r -a DIRS <<<"$(python3 -c 'import json; print(" ".join(d["path"].rstrip("/") for d in json.load(open("sfdx-project.json"))["packageDirectories"]))')"
 
 PATTERN='\b(Opportunity|OpportunityContactRole|Campaign|CampaignMember|Lead|Case|PersonAccount|IsPersonAccount|GiftTransaction)\b|__dlm\b'
 
@@ -114,27 +114,17 @@ PATTERN='\b(Opportunity|OpportunityContactRole|Campaign|CampaignMember|Lead|Case
 NPC_PATTERN='\b(PartyRelationshipGroup|PartyRoleRelation|AccountAccountRelation|AccountContactRelation|ContactContactRelation|ContactPointAddress|ContactPointEmail|ContactPointPhone|ContactPointConsent|PersonLifeEvent|GiftTransactionDesignation|GiftDesignation|GiftDefaultDesignation|GiftCommitment|GiftCommitmentSchedule|GiftSoftCredit|GiftTribute|GiftRefund|GiftEntry|GiftBatch|OutreachSourceCode|OutreachSummary|DonorGiftSummary|ProgramEnrollment|BenefitAssignment|BenefitDisbursement|RecordAggregationDefinition)\b'
 NPC_INCLUDES=(--include='*.cls' --include='*.trigger' --include='*.xml')
 
-# Contact Point Sync
-# -------------------------------------------------------------------------
-# packages/contactpoints exists to keep ContactPointEmail, ContactPointPhone and
-# ContactPointAddress in step, so those three names, and only those, are allowed there. Its Apex
-# reaches them through describe; its object and field metadata may not name them (checked with
-# Mirror's declarations below), because such a reference refuses the install on an org without
-# them. Every other name in both patterns is still forbidden in the package.
-CONTACT_POINT_DIR=packages/contactpoints
-CONTACT_POINT_NAMES='ContactPointAddress|ContactPointEmail|ContactPointPhone'
-CONTACT_POINT_NPC_PATTERN="${NPC_PATTERN//|ContactPointAddress|ContactPointEmail|ContactPointPhone|/|}"
-
-# Fundraising's gift mirror files (see the note at the top). Paths are relative to the repo.
-GIVING_DIR=packages/giving
-GIVING_MIRROR_APEX='^packages/giving/main/default/classes/(CampaignSync|OpportunityMirror|OpportunityGiftService|GiftTransactionMirror|GiftMirror|MirrorSync|MirrorRunBatch|MirrorSettingsWriter|InboundGift|AccountingExport|NpspGiftsKit|NpcGiftsKit)[A-Za-z]*\.cls$'
-GIVING_MIRROR_TEXT='^packages/giving/main/default/(labels/Mirror[A-Za-z]+\.labels-meta\.xml|lwc/(campaignSync|opportunityMirror|giftTransactionMirror|accountingExport|mirrorPage)/.*|customMetadata/(Setting_Definition\.Mirror_[A-Za-z_]+|Migration_Kit\.(NPSP|NPC)_Gifts|Automation_Registry\.(Campaign_Sync|Opportunity_Mirror|Gift_Transaction_Mirror)|Access_Add_On\.(Salesforce_Records_Sync|Inbound_Gifts|Accounting_Export))\.md-meta\.xml|tabs/(Campaign_Sync|Opportunity_Mirror|Gift_Transaction_Mirror|Accounting_Export)\.tab-meta\.xml|permissionsets/(Salesforce_Records_Sync|Inbound_Gifts|Accounting_Export)\.permissionset-meta\.xml|customPermissions/Use_(Opportunity|Gift_Transaction)_Mirror\.customPermission-meta\.xml|staticresources/BarnHelp_Giving\.json|objects/.*)$'
+# The gift mirror and Nonprofit Cloud files (see the note at the top). Paths are relative to the repo.
+GIVING_DIR=packages/nonprofit
+GIVING_MIRROR_APEX='^packages/(nonprofit/main/default/classes/(CampaignSync|OpportunityMirror|OpportunityGiftService|GiftTransactionMirror|GiftMirror|MirrorSync|MirrorRunBatch|MirrorSettingsWriter|InboundGift|AccountingExport|NpspGiftsKit|NpcGiftsKit|NpcRelationsKit)|admindata/main/default/classes/NpcHouseholdSource)[A-Za-z]*\.cls$'
+GIVING_MIRROR_TEXT='^packages/nonprofit/main/default/(labels/Mirror[A-Za-z]+\.labels-meta\.xml|lwc/(campaignSync|accountingExport|mirrorPage)/.*|customMetadata/(Setting_Definition\.Mirror_[A-Za-z_]+|Migration_Kit\.(NPSP_Gifts|NPC_Gifts|NPC_Relations)|Automation_Registry\.(Campaign_Sync|Opportunity_Mirror|Gift_Transaction_Mirror))\.md-meta\.xml|permissionsets/(Salesforce_Records_Sync|Inbound_Gifts|Accounting_Export)\.permissionset-meta\.xml|customPermissions/Use_(Opportunity|Gift_Transaction)_Mirror\.customPermission-meta\.xml|staticresources/BarnHelp_Giving\.json|objects/.*)$'
 GIVING_TEXT=()
 
 MARKER='// detection-only:'
 TEMPLATE_HEADINGS='/customMetadata/Import_Template_Default.'
 MATCH_SOURCES='/customMetadata/Match_Source.'
 INTEGRATION_APPS='/customMetadata/Integration_App.'
+MODULE_CATALOG='/customMetadata/BarnCRM_Module.'
 
 FAILED=0
 EXEMPTED=()
@@ -144,11 +134,7 @@ VIOLATIONS=()
 for DIR in "${DIRS[@]}"; do
   [[ -d "$DIR" ]] || continue
   MATCHES=$(grep -rnwE "$PATTERN" "$DIR" --include='*' --exclude='README.md' 2>/dev/null || true)
-  DIR_NPC_PATTERN="$NPC_PATTERN"
-  if [[ "$DIR" == "$CONTACT_POINT_DIR" ]]; then
-    DIR_NPC_PATTERN="$CONTACT_POINT_NPC_PATTERN"
-  fi
-  NPC_MATCHES=$(grep -rnwE "$DIR_NPC_PATTERN" "$DIR" "${NPC_INCLUDES[@]}" \
+  NPC_MATCHES=$(grep -rnwE "$NPC_PATTERN" "$DIR" "${NPC_INCLUDES[@]}" \
     --exclude='README.md' 2>/dev/null || true)
   if [[ -n "$NPC_MATCHES" ]]; then
     MATCHES=$(printf '%s\n%s' "$MATCHES" "$NPC_MATCHES")
@@ -159,16 +145,17 @@ for DIR in "${DIRS[@]}"; do
     FILE="${LINE%%:*}"
     if [[ "$FILE" == *.cls || "$FILE" == *.trigger ]] && [[ "$LINE" == *"$MARKER"* ]]; then
       EXEMPTED+=("$LINE")
-    elif [[ "$DIR" == "$GIVING_DIR" ]] && [[ "$FILE" =~ $GIVING_MIRROR_APEX ]]; then
+    elif [[ "$FILE" =~ $GIVING_MIRROR_APEX ]]; then
       # Checked with comments and strings blanked, below.
       :
     elif [[ "$DIR" == "$GIVING_DIR" ]] && [[ "$FILE" =~ $GIVING_MIRROR_TEXT ]]; then
       GIVING_TEXT+=("$FILE")
     elif [[ "$FILE" == *"$TEMPLATE_HEADINGS"*.md-meta.xml ||
       "$FILE" == *"$MATCH_SOURCES"*.md-meta.xml ||
-      "$FILE" == *"$INTEGRATION_APPS"*.md-meta.xml ]]; then
+      "$FILE" == *"$INTEGRATION_APPS"*.md-meta.xml ||
+      "$FILE" == *"$MODULE_CATALOG"*.md-meta.xml ]]; then
       HEADINGS+=("$FILE")
-    elif [[ "$FILE" == packages/programs/* ]] &&
+    elif [[ "$FILE" == packages/nonprofit/* ]] &&
       ! printf '%s' "${LINE#*:*:}" | sed -E 's/Case Notes?([^A-Za-z0-9_]|$)/\1/g' | grep -qwE "$PATTERN"; then
       # The Programs module's Case Note is a name, not the standard Case
       # object: a line whose only match is "Case Note" or "Case Notes" passes.
@@ -185,7 +172,7 @@ if [[ "${#EXEMPTED[@]}" -gt 0 ]]; then
 fi
 
 if [[ "${#HEADINGS[@]}" -gt 0 ]]; then
-  echo "== Import template column headings and match sources, not references =="
+  echo "== Import template column headings, match sources and catalog rows, not references =="
   printf '%s\n' "${HEADINGS[@]}" | sort -u
 fi
 
@@ -203,7 +190,7 @@ sys.path.insert(0, "scripts/ci")
 from apex_source import strip
 names = re.compile(os.environ["PATTERN"] + "|" + os.environ["NPC_PATTERN"])
 apex = re.compile(os.environ["APEX"])
-for path in sorted(glob.glob("packages/giving/main/default/classes/*.cls")):
+for path in sorted(glob.glob("packages/*/main/default/classes/*.cls")):
     if " 2." in path or not apex.match(path):
         continue
     with open(path, encoding="utf-8") as handle:
@@ -228,20 +215,20 @@ if [[ "${#VIOLATIONS[@]}" -gt 0 ]]; then
   FAILED=1
 fi
 
-# Mirror's object and field declarations: see the note at the top. The prose is removed in
+# Object and field declarations: see the note at the top. The prose is removed in
 # Python because a description spans lines, which grep cannot follow.
 MIRROR_DECLARATIONS=$(
   PATTERN="$PATTERN" NPC_PATTERN="$NPC_PATTERN" python3 - <<'PY'
 import os, re
 names = re.compile(os.environ["PATTERN"] + "|" + os.environ["NPC_PATTERN"])
 prose = re.compile(
-    r"<(description|label|inlineHelpText|pluralLabel|errorMessage|value)\b[^>]*>.*?</\1>",
+    r"<(description|label|inlineHelpText|pluralLabel|relationshipLabel|errorMessage|value)\b[^>]*>.*?</\1>",
     re.DOTALL,
 )
 comment = re.compile(r"<!--.*?-->", re.DOTALL)
 def blank(match):
     return re.sub(r"[^\n]", " ", match.group(0))
-walked = [os.walk(root) for root in ("packages/mirror", "packages/giving", "packages/contactpoints")]
+walked = [os.walk(root) for root in ("packages/nonprofit",)]
 for directory, subdirs, files in (entry for walk in walked for entry in walk):
     subdirs.sort()
     parts = directory.split(os.sep)
@@ -266,7 +253,7 @@ PY
 )
 if [[ -n "$MIRROR_DECLARATIONS" ]]; then
   printf '%s\n' "$MIRROR_DECLARATIONS"
-  echo "FAIL: a Mirror, Fundraising or Contact Point Sync object or field declaration names a" >&2
+  echo "FAIL: a BarnCRM Nonprofit object or field declaration names a" >&2
   echo "  standard/Industries object above." >&2
   echo "  Store the record ID as text and reach the object through dynamic Apex." >&2
   FAILED=1

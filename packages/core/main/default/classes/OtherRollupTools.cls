@@ -1,16 +1,14 @@
 /**
  * Other rollup tools in this org: DLRS (Declarative Lookup Rollup Summaries) and Rollup Helper.
- * BarnCRM says they are here, on the Rollup Builder tab, in the Setup Assistant and on the
+ * BarnCRM says they are here, on the Rollup Builder tab, in Getting Started and on the
  * Modules page; it never manages, edits or switches off their rollups.
  *
  * Detection is not dependency: each tool is found by the namespace prefix of its
  * objects in the global describe, held as a String, so Core deploys and runs on an org without
  * either. The answer is kept for the transaction, because a global describe is expensive.
  */
-@NamespaceAccessible
 public with sharing class OtherRollupTools {
 	/** The managed namespace of DLRS. */
-	@NamespaceAccessible
 	public static final String DLRS_NAMESPACE = 'dlrs';
 	/** The managed namespace of Rollup Helper (Passage Technology). */
 	public static final String ROLLUP_HELPER_NAMESPACE = 'rh2';
@@ -24,7 +22,6 @@ public with sharing class OtherRollupTools {
 	 * test cannot reach a `@TestVisible` member across the package boundary, so this is the seam;
 	 * it does nothing outside a test.
 	 */
-	@NamespaceAccessible
 	public static void overrideForTest(Set<String> namespaces) {
 		if (Test.isRunningTest()) {
 			found = namespaces;
@@ -32,7 +29,6 @@ public with sharing class OtherRollupTools {
 	}
 
 	/** Whether DLRS is installed. */
-	@NamespaceAccessible
 	public static Boolean hasDlrs() {
 		return installed().contains(DLRS_NAMESPACE);
 	}
@@ -43,7 +39,6 @@ public with sharing class OtherRollupTools {
 	}
 
 	/** One plain notice per tool found, DLRS first; empty when neither is here. */
-	@NamespaceAccessible
 	public static List<String> notices() {
 		List<String> notices = new List<String>();
 		if (hasDlrs()) {

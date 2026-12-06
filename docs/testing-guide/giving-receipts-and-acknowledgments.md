@@ -1,8 +1,8 @@
-# Fundraising: Receipts and Acknowledgments
+# Fundraising: Receipts and Thank-Yous
 
-Scripts for gift receipts, year-end statements, the receipt lock, receipt letters, thank-you acknowledgments, donor levels and stewardship plans. Setup detail: [Receipts and year-end statements](../admin-guide/receipts.md), [Thank-Yous](../admin-guide/acknowledgments.md), [Donor levels](../admin-guide/donor-levels.md), [Stewardship plans](../admin-guide/stewardship-plans.md), [Email addresses](../admin-guide/emails.md).
+Scripts for gift receipts, year-end statements, the receipt lock, receipt letters, thank-yous, donor levels and stewardship plans. Setup detail: [Receipts and year-end statements](../admin-guide/receipts.md), [Thank-Yous](../admin-guide/acknowledgments.md), [Donor levels](../admin-guide/donor-levels.md), [Stewardship plans](../admin-guide/stewardship-plans.md), [Email addresses](../admin-guide/emails.md).
 
-Before you start: an org from [Before you test](before-you-test.md), with Core, BarnCRM Rollup Builder and Fundraising deployed and sample data loaded unless a script says otherwise.
+Before you start: an org from [Before you test](before-you-test.md), with Core and Fundraising deployed and sample data loaded unless a script says otherwise.
 
 For every script on this page:
 
@@ -20,7 +20,7 @@ For every script on this page:
 |---|---|---|
 | 1 | Open **BarnCRM Settings**, then the **Organization** section. | Your legal name and tax ID are filled in. If the legal name is blank, fill it in and select **Save** (receipts need it). |
 | 2 | Open the **Receipts** section. Set **Receipt number prefix** to `TEST`, leave **Receipt next counter** at 1, and leave **Statement year** at 0 (last year) or set it to last year. Select **Save**, then reload the page. | **Saving** shows, then **Saved**. After the reload **Receipt number prefix** still reads `TEST`. |
-| 3 | On the **Receipt Letters and Year End Statements** row, select **Open Receipt Letters**. | The Receipt Letters page opens with the page header **Receipt Letters** and its purpose line, then the **Receipt Templates** tab. |
+| 3 | Open the **Fundraising** section and select **Open Fundraising Settings**. | Fundraising Settings opens on the **Receipts and Letters** tab, with its purpose line, then the **Receipt Templates** tab. |
 | 4 | Open the **Letter** list. | Two letters are listed: the per gift receipt and the consolidated statement. Neither ends in ", not in use". |
 | 5 | Read the notes under the editor. | The tax note starts "The tax wording is not in this letter and cannot be edited." and a token list follows "Tokens you can use." |
 
@@ -85,7 +85,7 @@ For every script on this page:
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | In **BarnCRM Settings**, **Receipts**, on **Receipt Letters and Year End Statements** select **Open Receipt Letters**, then the **Year End Statements** tab. | **Statement year** shows last year. The runs table, or the **No Statement Runs Yet** empty state. |
+| 1 | In **BarnCRM Settings**, **Fundraising**, select **Open Fundraising Settings**, then on the **Receipts and Letters** tab the **Year End Statements** tab. | **Statement year** shows last year. The runs table, or the **No Statement Runs Yet** empty state. |
 | 2 | Select **Generate**. | A success notice above the tabs: "Year end statements are being generated. Click Refresh to see the run's progress below." |
 | 3 | Select **Refresh** until the run's **Status** badge stops changing (Queued, then Running, then Completed in green). | One row for last year with **Donors** and **Issued** above zero and **Errors** 0. |
 | 4 | Open the **Receipts** tab in the BarnCRM Fundraising app, list view **Year End Statements**. Open one record. | **Type** Consolidated statement, **Statement Year** last year, **Status** Issued, a **Total Amount**, and no **Gift**. |
@@ -125,7 +125,7 @@ For every script on this page:
 
 **Cleanup:** Give the staff user **Fundraising Staff Access** again.
 
-## T-RCPT-08: Acknowledgment Rules and an Emailed Thank You
+## T-RCPT-08: Thank-You Rules and an Emailed Thank You
 
 **Purpose:** Confirm rules queue a gift, an email send records the thank you, and it goes to the preferred email.
 **Prerequisites:** admin for steps 1 to 4, staff for steps 5 to 8. Setup, **Deliverability**, **Access level** set to **All email**. A scratch org sends only a few emails a day, so the rules below match only the test amounts.
@@ -133,14 +133,14 @@ For every script on this page:
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | In **BarnCRM Settings**, **Fundraising**, turn on **Send thank-yous** and select **Save**. On the **Thank-Yous** row select **Open Thank-Yous**. | The **Thank-Yous** page opens with **Waiting to Go**, then **Recent Runs**, then **Rules (Admin)**, which is open for an admin. |
+| 1 | In **BarnCRM Settings**, **Fundraising**, turn on **Send thank-yous** and select **Save**. On the **Thank-Yous and Reminders** row select **Open Thank-Yous and Reminders**. | The **Thank-Yous and Reminders** page opens with **Waiting to Go**, then **Recent Runs**, then **Rules (Admin)**, which is open for an admin, then the **Pledge Reminders** section with no card or icon of its own. |
 | 2 | Select **New Rule**. **Rule Name**: `Test email`, **Order** 10, **Active** on, **Channel** Email, **Email Template** **BarnCRM: thank you for your gift**, **Minimum Amount** 7777, **Maximum Amount** 7777. Select **Save**. | Toast "The rule has been saved." The rule is listed with **Matches** "7777 and up, up to 7777". |
 | 3 | Select **New Rule**, **Channel** Email, leave **Email Template** at **Choose a template**, select **Save**. | Refused: "An email rule needs an email template. Choose one from the list." Select **Cancel**. |
 | 4 | Open **Susan Ortiz**. Set **Work Email** to `susan.work@example.org`, **Preferred Email** to **Work**, select **Save**. | The ordinary **Email** now reads `susan.work@example.org` ([Email addresses](../admin-guide/emails.md)). |
-| 5 | As staff, enter a gift from **Susan Ortiz** for 7777. Open the gift. | **Acknowledgment Status** is **To acknowledge**. |
-| 6 | Open the **Thank-Yous** tab in the BarnCRM Fundraising app. | **Emails Ready to Send** is at least 1. |
+| 5 | As staff, enter a gift from **Susan Ortiz** for 7777. Open the gift. | **Thank-You Status** is **To acknowledge**. |
+| 6 | Open the **Thank-Yous and Reminders** tab in the BarnCRM Fundraising app. | **Emails Ready to Send** is at least 1. |
 | 7 | Select **Send Emails Now**. | "The email send has started. The run below shows how it goes." After a refresh, a run under **Recent Runs** with **Sent** 1 and **Did Not Go** 0. |
-| 8 | Open the gift again, then the newest row in its **Acknowledgments** list. | The gift's **Acknowledgment Status** is **Acknowledged** with today's **Acknowledgment Date**. The acknowledgment has **Status** Sent, **Recipient Email** `susan.work@example.org`. |
+| 8 | Open the gift again, then the newest row in its **Thank-Yous** list. | The gift's **Thank-You Status** is **Acknowledged** with today's **Thank-You Date**. The thank-you has **Status** Sent, **Recipient Email** `susan.work@example.org`. |
 
 **Cleanup:** On the rules list, **Edit** `Test email` and clear **Active**. Leave the gift (T-RCPT-10 uses Susan Ortiz).
 
@@ -151,18 +151,18 @@ For every script on this page:
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | On the Thank-Yous page select **New Rule**: `Test letter`, **Order** 5, **Channel** Letter, **Minimum Amount** 8888, **Maximum Amount** 8888. **Save**. | The rule is listed first (lowest order). |
-| 2 | As staff, enter a gift from **Rosa Hall** for 8888. Open the Thank-Yous page. | **Letters Ready to Merge** is at least 1. **Rules (Admin)** is closed; opened, it shows no **New Rule**, **Edit**, **Move Up** or **Move Down** buttons and no drag handles for staff. |
+| 1 | On the Thank-Yous and Reminders page select **New Rule**: `Test letter`, **Order** 5, **Channel** Letter, **Minimum Amount** 8888, **Maximum Amount** 8888. **Save**. | The rule is listed first (lowest order). |
+| 2 | As staff, enter a gift from **Rosa Hall** for 8888. Open the Thank-Yous and Reminders page. | **Letters Ready to Merge** is at least 1. **Rules (Admin)** is closed; opened, it shows no **New Rule**, **Edit**, **Move Up** or **Move Down** buttons and no drag handles for staff. |
 | 3 | Select **Download Letters to Merge**. | "The letter file is ready on the run below. Merge it, print it, and then choose Mark as Sent." The run shows **Download File** and **Mark as Sent**. |
 | 4 | Select **Download File**. | A CSV with a row for the 8888 gift: donor name, greeting, address, amount, gift date, appeal, fund. |
-| 5 | Select **Mark as Sent**. | "Those letters are recorded as sent." The 8888 gift's **Acknowledgment Status** is **Acknowledged**. |
+| 5 | Select **Mark as Sent**. | "Those letters are recorded as sent." The 8888 gift's **Thank-You Status** is **Acknowledged**. |
 | 6 | Select **Download Letters to Merge** again (or note it is disabled). | The 8888 gift is not in a new file: a thanked gift never returns to the queue by itself. |
-| 7 | As read-only, open the Thank-Yous page. | The queue counts show. **Send Emails Now**, **Download Letters to Merge** and **Send Emails Nightly** are disabled; no **New Rule** or **Edit**. |
+| 7 | As read-only, open the Thank-Yous and Reminders page. | The queue counts show. **Send Emails Now**, **Download Letters to Merge** and **Send Emails Nightly** are disabled; no **New Rule** or **Edit**. |
 | 8 | As staff, set Rosa Hall's mailing street to `=1+1`, enter another 8888 gift from her, select **Download Letters to Merge** and open the file in a spreadsheet. | The street cell reads `'=1+1` as text, not `2`. On the run, **Files** shows the CSV; in Setup, the file's sharing lists the run with **Internal users** where the org has a site or portal (otherwise **All users**). |
 
 | 9 | As admin, in **Rules (Admin)** select **Move Down** on `Test letter`. | It is listed second, and "Test letter is now rule 2 of 2." is shown. |
 | 10 | Drag `Test letter` by its handle back above `Test email`. Then focus `Test email`, press Space, Down arrow and Enter. | Each move saves and is announced; the order numbers read 10, 20 in the new order. |
-| 11 | Edit `Test email`, choose a template, then delete that template in Setup (or use a scratch one). Enter a 7777 gift and select **Send Emails Now**. | The failed acknowledgment's **Failure Reason** names the template and rule `Test email`, and says to edit the rule on the Thank-Yous page. |
+| 11 | Edit `Test email`, choose a template, then delete that template in Setup (or use a scratch one). Enter a 7777 gift and select **Send Emails Now**. | The failed thank-you's **Failure Reason** names the template and rule `Test email`, and says to edit the rule on the Thank-Yous and Reminders page. |
 
 **Cleanup:** As admin, **Edit** `Test letter` and clear **Active**. Put `Test email` back on **BarnCRM: thank you for your gift**. Put Rosa Hall's street back and mark the second letter sent.
 
@@ -173,7 +173,7 @@ For every script on this page:
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | In **BarnCRM Settings**, **Fundraising**, on the **Donor Levels** row select **Open Donor Levels and Scores**. | The **Donor Levels and Scores** page. With no rungs: the **No Levels Yet** empty state reading "You have not created any levels yet. Choose New Level to add the first rung of your ladder." An inactive level shows an **Inactive** badge. |
+| 1 | In **BarnCRM Settings**, **Fundraising**, select **Open Fundraising Settings**, then the **Donor Levels and Scores** tab. | The **Donor Levels and Scores** section. With no rungs: the **No Levels Yet** empty state reading "You have not created any levels yet. Choose New Level to add the first rung of your ladder." An inactive level shows an **Inactive** badge. |
 | 2 | Select **New Level**: **Level Name** `Friend`, **Minimum Amount** 100, **Maximum Amount** 1000, **Active** on. Save. Repeat for `Sustainer` 1000 to 5000 and `Leadership Circle` 5000 with no maximum. | The page lists three rungs, lowest first; the top one reads "and above". |
 | 3 | Try a fourth level with **Minimum Amount** 500 and **Maximum Amount** 200. | Refused: "The maximum amount has to be greater than the minimum amount. Leave the maximum empty for the top level of your ladder." Cancel. |
 | 4 | In **BarnCRM Settings**, **Fundraising**, turn on **Turn on donor levels**, leave **Donor level source** at total giving, **Save**. Back on the page select **Recalculate Now**. | "Placing every donor on the ladder. This runs in the background and the counts below update when it finishes." After a refresh, **Donors** counts appear and **Donors last placed** shows a time. |
@@ -193,7 +193,7 @@ For every script on this page:
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | In **BarnCRM Settings**, **Fundraising**, on **Stewardship Plan Templates** select **Open Stewardship Plan Setup**. With no templates yet the page shows **No Templates Yet**. Select **New Plan**: **Plan name** `First gift welcome`, **What Starts It** Manual, **Smallest gift that starts it** 100. **Save**. | Refused: "A minimum amount applies only to the First gift and Gift received events. Clear it, or choose one of those events." |
+| 1 | In **BarnCRM Settings**, **Fundraising**, select **Open Fundraising Settings**, then the **Stewardship Plans** tab. With no templates yet the section shows **No Templates Yet**. Select **New Plan**: **Plan name** `First gift welcome`, **What Starts It** Manual, **Smallest gift that starts it** 100. **Save**. | Refused: "A minimum amount applies only to the First gift and Gift received events. Clear it, or choose one of those events." |
 | 2 | Change **What Starts It** to **First gift**, clear the minimum, leave **On** off. **Save**. | "Saved." The plan is listed with **On** Off, **Steps** 0, **Running Now** 0. |
 | 3 | Select the plan, then **Add Step**: **Subject** `Call to say thank you`, **Days after start** 1, **Assign to** Specific user, no **Assigned user**. **Save**. | Refused: "Choose the person this task goes to, or change Assign To." |
 | 4 | Change **Assign to** to **Record owner**, **Save**. Add `Send the welcome packet`, 7 days, Record owner. | Two steps listed in order; **Move Up** and **Move Down**, dragging a step by its handle, and Space, arrow keys and Enter on a focused step each reorder them, and each move is announced ("... is now step 1 of 2."). |
@@ -202,7 +202,7 @@ For every script on this page:
 | 7 | Open **Stewardship Plans** in the BarnCRM Fundraising app, list view **Running Plans**. Open the new plan. | **Plan Template** `First gift welcome`, **Status** Running, **Started Date** today, **Contact** Valentina Singh. Its activity shows two open tasks due tomorrow and in 7 days, assigned to the contact's owner. |
 | 8 | Enter a second gift from Valentina Singh for 50. Reopen **Running Plans**. | Still one plan for her: the same plan does not start twice while running. |
 | 9 | Open Valentina Singh in the BarnCRM Fundraising app. | Her **Stewardship Plans** list shows the one running plan. |
-| 10 | As read-only, open the Stewardship Plan Setup page. | "You can read the plans here. Changing them needs the Manage BarnCRM Settings permission." **New Plan** is disabled. |
+| 10 | As read-only, open Fundraising Settings. Then, as a user with **Fundraising Admin** but without the Manage BarnCRM Settings permission, open its **Stewardship Plans** tab. | Read-only: no **Stewardship Plans** tab. Fundraising Admin without Manage BarnCRM Settings: "You can read the plans here. Changing them needs the Manage BarnCRM Settings permission." **New Plan** is disabled. |
 | 11 | As the admin, open the running plan, select **Edit**, set **Status** to **Complete** and leave **Completed Date** empty. **Save**. | Saved, with no error. **Completed Date** is today. |
 | 12 | Edit the plan again and set **Status** back to **Running**. **Save**. | Saved. **Completed Date** is empty. |
 
@@ -215,7 +215,7 @@ For every script on this page:
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | In **BarnCRM Settings**, **Fundraising**, on **Stewardship Plan Templates** select **Open Stewardship Plan Setup**. **New Plan**: `After a meeting`, **What Starts It** Manual, a **description** `Use after a donor meeting`. **Save**, add one step `Send a note`, 2 days, Record owner, then **Turn On**. | The plan is listed with **On** On. |
+| 1 | In **BarnCRM Settings**, **Fundraising**, select **Open Fundraising Settings**, then the **Stewardship Plans** tab. **New Plan**: `After a meeting`, **What Starts It** Manual, a **description** `Use after a donor meeting`. **Save**, add one step `Send a note`, 2 days, Record owner, then **Turn On**. | The plan is listed with **On** On. |
 | 2 | As staff, open **Harper Garcia** in the BarnCRM Fundraising app and select **Start Stewardship Plan**. | The **Start a Stewardship Plan** window lists the plans that are on, including `After a meeting`. |
 | 3 | Select **Start Plan** without choosing. | Toast "Choose the plan to start." Nothing starts. |
 | 4 | Choose `After a meeting`. | "Use after a donor meeting" shows under the list. Select **Start Plan**. Toast "The plan has started. Its tasks are in the task lists of the people they are assigned to." |
@@ -226,16 +226,16 @@ For every script on this page:
 
 **Cleanup:** As admin, set both plans' **Status** to Cancelled and select **Turn Off** on `After a meeting`.
 
-## T-RCPT-13: List Views for Acknowledgments, Rules, Plans and Templates
+## T-RCPT-13: List Views for Thank-Yous, Rules, Plans and Templates
 
-**Purpose:** the acknowledgment and stewardship objects open with All, status and (where it applies) My views.
+**Purpose:** the thank-you and stewardship objects open with All, status and (where it applies) My views.
 **Prerequisites:** staff user.
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open the **Acknowledgments** tab and the list view menu. | **All Acknowledgments**, **Queued Acknowledgments** and **Failed Acknowledgments** are listed. |
-| 2 | Open **Acknowledgment Rules** and the **Run Log** tab and open each list view menu. | **All Acknowledgment Rules**, **Active Acknowledgment Rules**, **Inactive Acknowledgment Rules**; on the Run Log, **Receipt Runs** and **Acknowledgment Runs** among the views. |
-| 3 | Untick **Active** on a rule and refresh **Active Acknowledgment Rules**. | The rule has left **Active Acknowledgment Rules** and shows in **Inactive Acknowledgment Rules**. Tick it again. |
+| 1 | From the App Launcher open the **Messages** tab and the list view menu. | **All Messages**, **All Thank-Yous**, **My Thank-Yous**, **Queued Thank-Yous**, **Failed Thank-Yous**, **All Pledge Reminders** and **My Pledge Reminders** are listed. Open a thank-you: its **Kind** is **Thank-You**. |
+| 2 | Open **Thank-You Rules**, then **Job Runs** from the App Launcher, and open each list view menu. | **All Thank-You Rules**, **Active Thank-You Rules**, **Inactive Thank-You Rules**; on Job Runs, **Receipt Runs** and **Thank-You Runs** among the views. |
+| 3 | Untick **Active** on a rule and refresh **Active Thank-You Rules**. | The rule has left **Active Thank-You Rules** and shows in **Inactive Thank-You Rules**. Tick it again. |
 | 4 | Open **Stewardship Plan Templates**. | **All Plan Templates**, **Active Plan Templates**, **Inactive Plan Templates** and **Automatic Plan Templates** are listed. |
 | 5 | Open **Stewardship Plans**. | **All Stewardship Plans**, **Running Plans** and **My Stewardship Plans** are listed. A plan you start shows in **My Stewardship Plans**. |
 
@@ -248,45 +248,45 @@ For every script on this page:
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | On the Thank-Yous page, **Edit** `Test email` and tick **Active**. Select **Save**. | The rule is listed as active (Email, 7777 to 7777). |
+| 1 | On the Thank-Yous and Reminders page, **Edit** `Test email` and tick **Active**. Select **Save**. | The rule is listed as active (Email, 7777 to 7777). |
 | 2 | Open **Rosa Hall**, tick **Email Opt Out**, select **Save**. | Saved. |
-| 3 | As staff, enter a gift from **Rosa Hall** for 7777. Open the Thank-Yous page. | **Opted Out of Email, Sent by Letter** is at least 1, and **Letters Ready to merge** counts it too. **Emails ready to send** does not. |
-| 4 | If **Send Emails Now** is enabled, select it and refresh after the run finishes (it is greyed out when Rosa's gift is the only email gift waiting). | Any new run shows **Did Not Go** 0. The 7777 gift has no row in its **Acknowledgments** list and its **Acknowledgment Status** is still **To acknowledge**. Rosa receives no email. |
+| 3 | As staff, enter a gift from **Rosa Hall** for 7777. Open the Thank-Yous and Reminders page. | **Opted Out of Email, Sent by Letter** is at least 1, and **Letters Ready to merge** counts it too. **Emails ready to send** does not. |
+| 4 | If **Send Emails Now** is enabled, select it and refresh after the run finishes (it is greyed out when Rosa's gift is the only email gift waiting). | Any new run shows **Did Not Go** 0. The 7777 gift has no row in its **Thank-Yous** list and its **Thank-You Status** is still **To acknowledge**. Rosa receives no email. |
 | 5 | Select **Download Letters to Merge**, then **Download File**. | The CSV has a row for Rosa's 7777 gift, with **Rule** `Test email`. |
-| 6 | Select **Mark as Sent** on that run. | The 7777 gift's **Acknowledgment Status** is **Acknowledged**; its acknowledgment row has **Channel** Letter. |
-| 7 | Open an organization with a primary contact, tick **Email Opt Out** on that contact, and enter a 7777 gift from the organization. Open the Thank-Yous page. | The gift is counted under **Opted Out of Email, Sent by Letter**: an organization's thank-you follows its primary contact's opt-out. |
+| 6 | Select **Mark as Sent** on that run. | The 7777 gift's **Thank-You Status** is **Acknowledged**; its thank-you row has **Channel** Letter. |
+| 7 | Open an organization with a primary contact, tick **Email Opt Out** on that contact, and enter a 7777 gift from the organization. Open the Thank-Yous and Reminders page. | The gift is counted under **Opted Out of Email, Sent by Letter**: an organization's thank-you follows its primary contact's opt-out. |
 
 **Cleanup:** As admin, **Edit** `Test email` and clear **Active**. Clear **Email Opt Out** on Rosa Hall and the primary contact, and mark the step 7 gift **Do not acknowledge**.
 
 ## T-RCPT-15: One-Step Actions on Gift and Plan Pages
 
 **Purpose:** confirm Cancel Pending Gift, Thank Again, Do Not Thank and Mark Plan Complete change one field after a confirm, and show only where they apply (people-giving-19).
-**Prerequisites:** a user with Fundraising Staff Access; a Pending gift; a Received gift whose **Acknowledgment Status** is **Acknowledged**; a Running stewardship plan.
+**Prerequisites:** a user with Fundraising Staff Access; a Pending gift; a Received gift whose **Thank-You Status** is **Acknowledged**; a Running stewardship plan.
 
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | Open the Pending gift. | **Cancel Pending Gift** is at the top of the page. |
 | 2 | Click **Cancel Pending Gift** and confirm. | A success toast. **Status** is **Cancelled**; the button is gone. |
 | 3 | Open the Received, acknowledged gift. | **Thank Again** shows; **Do Not Thank** and **Cancel Pending Gift** do not. |
-| 4 | Click **Thank Again** and confirm. | **Acknowledgment Status** is **To acknowledge**; the gift is counted on the Thank-Yous page. **Do Not Thank** now shows instead of **Thank Again**. |
-| 5 | Click **Do Not Thank** and confirm. | **Acknowledgment Status** is **Do not acknowledge**; the gift leaves the Thank-Yous count. |
+| 4 | Click **Thank Again** and confirm. | **Thank-You Status** is **To acknowledge**; the gift is counted on the Thank-Yous and Reminders page. **Do Not Thank** now shows instead of **Thank Again**. |
+| 5 | Click **Do Not Thank** and confirm. | **Thank-You Status** is **Do not acknowledge**; the gift leaves the Thank-Yous count. |
 | 6 | Open the Running plan and click **Mark Plan Complete**, then confirm. | **Status** is **Complete** and **Completed Date** is today. Its open tasks are untouched. |
 | 7 | Click **Mark Plan Complete** again. | The window says the plan is not running and offers only **Close**. |
 | 8 | As a read-only user, open a Pending gift and click **Cancel Pending Gift**, then confirm. | The window shows the save was refused and stays open; the gift is unchanged. |
 
 **Cleanup:** delete the test gifts and set the plan back to **Running** if it is shared test data.
 
-## T-RCPT-16: Statement and Thank-You Runs on the Run Log
+## T-RCPT-16: Statement and Thank-You Runs in Job History
 
-**Purpose:** confirm receipt and acknowledgment runs are Run Log records every Fundraising user can see, with only the run fields, and that the letter merge file stays with the person who made it.
-**Prerequisites:** admin A and admin B (both Giving Admin), a staff user, a read-only user (Giving Read Only), and a Territory Admin user without BarnCRM Admin; receipting and acknowledgments set up (T-RCPT-01, T-RCPT-08); one letter gift queued.
+**Purpose:** confirm receipt and thank-you runs are Job Run records every Fundraising user can see, with only the run fields, and that the letter merge file stays with the person who made it.
+**Prerequisites:** admin A and admin B (both Fundraising Admin), a staff user, a read-only user (Fundraising Read Only), and a user without BarnCRM Admin; receipting and thank-yous set up (T-RCPT-01, T-RCPT-08); one letter gift queued.
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | As admin A, start a year-end statement run on the receipt settings page, then open the **Run Log** tab in **BarnCRM Fundraising** and the **Receipt Runs** list view. | The tab sits after **Thank-Yous**; the run is listed with an `RL-` number, Kind **Receipt Run**, its status, counts and dates. Its record shows Receipt Type, Statement Year, Started, Finished, Processed, Produced, Errors and the **Receipts** related list. No merge, adoption or snapshot field shows. |
+| 1 | As admin A, start a year-end statement run on the receipt settings page, then open the **Job History** tab in **BarnCRM Fundraising**, and **Job Runs** from the App Launcher with its **Receipt Runs** list view. | The tab sits after **Thank-Yous and Reminders** and lists the run as **Receipt Run**; the list view lists it with a `JR-` number, Kind **Receipt Run**, its status, counts and dates. Selecting the run on Job History opens its record, which shows Receipt Type, Statement Year, Started, Finished, Processed, Produced, Errors and the **Receipts** related list. No merge, adoption or snapshot field shows. |
 | 2 | As the staff user and as the read-only user, open the same list view and record. | Both see the run admin A started, with the same fields; neither has **Edit** or **New**. The receipt settings page lists it under recent runs. |
-| 3 | As admin A, on the Thank-Yous page press **Download Letters to Merge**. | The CSV downloads. The run is listed under **Acknowledgment Runs** with Channel **Letter** and Status **Ready to merge**; its **Acknowledgments** related list has the letter row. The run record has no file in **Notes and Attachments** or **Files**. |
-| 4 | As admin B, open the Thank-Yous page. | Admin A's letter run is listed, without a **Download** link. **Mark as Sent** works on it. |
-| 5 | As the Territory Admin user, open **All Run Logs** in BarnCRM Admin Console, if the user has the app, or query `SELECT Name, Kind__c, Merge_File_Document_Id__c FROM Merge_Journal__c`. | The receipt and acknowledgment runs show their number, kind and dates only: Giving's fields are not readable, and querying `SELECT Id FROM ContentDocument` returns no merge file. |
+| 3 | As admin A, on the Thank-Yous and Reminders page press **Download Letters to Merge**. | The CSV downloads. The run is listed under **Thank-You Runs** with Channel **Letter** and Status **Ready to merge**; its **Thank-Yous** related list has the letter row. The run record has no file in **Notes and Attachments** or **Files**. |
+| 4 | As admin B, open the Thank-Yous and Reminders page. | Admin A's letter run is listed, without a **Download** link. **Mark as Sent** works on it. |
+| 5 | As that user, open the **All Job Runs** list view of **Job Runs**, if the user can open it, or query `SELECT Name, Kind__c, Merge_File_Document_Id__c FROM Merge_Journal__c`. | The receipt and thank-you runs show their number, kind and dates only: Giving's fields are not readable, and querying `SELECT Id FROM ContentDocument` returns no merge file. |
 
-**Cleanup:** delete the two runs from the Run Log as BarnCRM Admin, and the merge file as admin A.
+**Cleanup:** delete the two Job Run records as BarnCRM Admin, and the merge file as admin A.

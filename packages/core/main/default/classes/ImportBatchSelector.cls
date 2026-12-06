@@ -47,6 +47,7 @@ public with sharing class ImportBatchSelector {
 	 * updates and bulk deletes are listed on their own page; a
 	 * batch from before Operation existed has none, and is kept by the explicit null test.
 	 */
+	@NamespaceAccessible
 	public static List<Import_Batch__c> selectRecent(Integer howMany) {
 		Integer limitSize = howMany == null || howMany <= 0 ? 10 : Math.min(howMany, 200);
 		return Database.queryWithBinds(
@@ -59,8 +60,7 @@ public with sharing class ImportBatchSelector {
 				'notImports' => new List<String>{
 					BulkUpdateService.OPERATION_UPDATE,
 					BulkDeleteService.OPERATION_DELETE,
-					ImportBatchService.OPERATION_ACCESS,
-					BackupSetService.OPERATION_BACKUP,
+					DataJobs.OPERATION_BACKUP,
 					FilesImportService.OPERATION_FILES
 				}
 			},

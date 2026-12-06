@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+  <hasActivationRequired>false</hasActivationRequired>
+  <label>Address Verification User</label>
+  <description>
+    For everyone whose address saves should be looked up on save: principal access to the Smarty
+    credential (never its values), and nothing else. Without it, their new and changed addresses
+    wait for the nightly step.
+  </description>
+  <externalCredentialPrincipalAccesses>
+    <enabled>true</enabled>
+    <externalCredentialPrincipal>Barn_Smarty-Barn_Smarty_Key</externalCredentialPrincipal>
+  </externalCredentialPrincipalAccesses>
+</PermissionSet>

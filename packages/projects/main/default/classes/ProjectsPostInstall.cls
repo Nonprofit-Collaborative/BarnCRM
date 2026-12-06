@@ -1,5 +1,5 @@
 /**
- * What the BarnCRM Project Management module does at install and at every upgrade. Each step is safe to run twice and none can abort an
+ * What the BarnCRM Projects module does at install and at every upgrade. Each step is safe to run twice and none can abort an
  * install, since every failure is written to the Error Log instead:
  *
  * 1. Queue `ModuleAccessSyncs`, which gives Projects Admin to every BarnCRM Admin holder (the

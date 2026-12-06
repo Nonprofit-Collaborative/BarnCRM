@@ -8,14 +8,14 @@ In-App Guidance (prompts), so they look and behave like any other Salesforce tip
 
 | Page (tab) | Kind of tip | What it says |
 |---|---|---|
-| BarnCRM Settings | Docked, bottom right | How the sections and search work, that changing a setting needs the BarnCRM Admin role, and where the Setup Assistant and the What's new card are |
+| BarnCRM Settings | Docked, bottom right | How the sections and search work, that changing a setting needs the BarnCRM Admin role, and where Getting Started and the What's new card are |
 | Import | Floating | Check the preview before you import; an import can be undone from Recent imports |
-| Find | Floating | Run, save and export a query; bulk delete, and a Super Transformer run from a saved query, start here |
-| Super Transformer | Floating | Bulk changes start here, without a file; Find is for starting from a saved query; recent Super Transformer runs and deletes are listed below with their undo |
+| Record Finder | Floating | Run, save and export a query; bulk delete, and a Bulk Editor run from a saved query, start here |
+| Bulk Editor | Floating | Bulk changes start here, without a file; Record Finder is for starting from a saved query; recent Bulk Editor runs and deletes are listed below with their undo |
 
 Each tip appears once for each person, in the **BarnCRM Console** app only (a Salesforce tip
 names exactly one app, and this is the app the tips were first made for). The tips do not repeat the
-Setup Assistant or the What's new card on the Home tab: those already show themselves on the
+Getting Started or the What's new card on the Home tab: those already show themselves on the
 home page, so the Settings tip only says where they are.
 
 Nobody needs a licence for these tips. They are single prompts, not walkthroughs, so they do
@@ -43,7 +43,7 @@ There is nothing to turn on. The tips are active as soon as BarnCRM is installed
    under **Quick Links** on the Home tab, **BarnCRM Settings**. Result: a docked panel opens at the bottom right, headed "BarnCRM
    tips", with three short paragraphs.
 2. Minimize the panel. Result: it closes. It does not come back on your next visit.
-3. The next day, open the **Find** tab. Result: a small floating tip titled "Find exactly the
+3. The next day, open the **Record Finder** tab. Result: a small floating tip titled "Find exactly the
    records you need" appears.
 4. Choose **Got it**. Result: the tip closes for good.
 

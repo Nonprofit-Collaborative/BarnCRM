@@ -17,6 +17,7 @@ private class ModuleManagerServiceTest {
 	private static void volunteersInstalled() {
 		SettingDefinitionSelector.stubbedRows = new List<Setting_Definition__mdt>{
 			new Setting_Definition__mdt(
+				DeveloperName = 'Volunteers_Shift_Reminder_Days',
 				Setting_Key__c = 'Shift_Reminder_Days__c',
 				Settings_Object__c = 'Example_Settings__c',
 				Section__c = 'Volunteers',
@@ -58,6 +59,7 @@ private class ModuleManagerServiceTest {
 	static void saysWhatEachModuleIsDoing() {
 		System.runAs(TestUsers.admin()) {
 			volunteersInstalled();
+			SettingsService.saveSystemValue(ModuleDetectionService.KEY_SHOW_NONPROFIT_MODULES, false);
 
 			Test.startTest();
 			ModuleManagerService.ModuleStatus before = row(MODULE);
@@ -71,7 +73,7 @@ private class ModuleManagerServiceTest {
 			Assert.isTrue(after.canSwitch, 'An installed module can be switched');
 			Assert.areEqual(ModuleManagerService.STATUS_ON, core.status, 'Core is always on');
 			Assert.isFalse(core.canSwitch, 'And cannot be switched');
-			Assert.isNull(row('Giving'), 'The Standard Edition is not offered Giving');
+			Assert.isNull(row('Giving'), 'With the nonprofit modules hidden, Giving, not installed, is not offered');
 		}
 	}
 
@@ -98,13 +100,17 @@ private class ModuleManagerServiceTest {
 			volunteersInstalled();
 			volunteerAutomation(false);
 			ModuleManagerService.turnOff(MODULE);
+			SettingStore.dmlAtLastSend = null;
 			ModuleManagerService.turnOn(MODULE);
+			Integer dmlAfterTurnOn = Limits.getDmlStatements();
 			TestRegisteredHandler.reset();
 
 			Test.startTest();
 			insert people(200, 'On');
 			Test.stopTest();
 
+			// The switch row is written before the settings save is sent, never after it (mixed DML).
+			Assert.areEqual(SettingStore.dmlAtLastSend, dmlAfterTurnOn, 'No record is written after the save is sent');
 			Assert.areEqual(200, TestRegisteredHandler.handledIds.size(), 'All 200 were handled');
 			Assert.areEqual(
 				1,
@@ -243,6 +249,36 @@ private class ModuleManagerServiceTest {
 	}
 
 	@IsTest
+	static void theReportCountsEveryAreaOfThePackageThatUninstallsTogether() {
+		System.runAs(TestUsers.admin()) {
+			volunteersInstalled();
+			// Volunteers and Giving ship in one package, Events in its own.
+			ModuleManagerService.ownedObjects = new Map<String, List<String>>{
+				'Giving' => new List<String>{ 'Setting_Change__c' },
+				MODULE => new List<String>{ 'Error_Log__c' },
+				'Events' => new List<String>{ 'Merge_Journal__c' }
+			};
+
+			Test.startTest();
+			List<ModuleManagerService.RecordCount> report = ModuleManagerService.uninstallReport(MODULE);
+			Test.stopTest();
+
+			Assert.areEqual(2, report.size(), 'The other area of the same package is counted, another package is not');
+			Assert.areEqual(
+				Schema.SObjectType.Error_Log__c.getLabelPlural(),
+				report[0].objectLabel,
+				'The module\'s own records come first'
+			);
+			Assert.areEqual(Schema.SObjectType.Setting_Change__c.getLabelPlural(), report[1].objectLabel);
+			Assert.areEqual(
+				new List<String>{ 'CorporateHub' },
+				ModuleDetectionService.samePackage('CorporateHub'),
+				'A Core feature stands alone'
+			);
+		}
+	}
+
+	@IsTest
 	static void countsShareTheQueryRowLimitSoTheReportAlwaysOpens() {
 		System.runAs(TestUsers.admin()) {
 			volunteersInstalled();
@@ -276,7 +312,9 @@ private class ModuleManagerServiceTest {
 		// BarnCRM Access Manager for Assign Permission Sets.
 		System.runAs(TestUsers.withPermissionSets(new List<String>{ TestUsers.CORE_ADMIN, 'BarnCRM_Access_Manager' })) {
 			volunteersInstalled();
-			ModuleManagerService.adminPermissionSets = new Map<String, String>{ MODULE => 'BarnCRM_Read_Only' };
+			ModuleManagerService.adminSetsOverride = new Map<String, List<String>>{
+				MODULE => new List<String>{ 'BarnCRM_Read_Only' }
+			};
 
 			Test.startTest();
 			Boolean first = ModuleManagerService.grantAdminAccess(MODULE);
@@ -299,10 +337,9 @@ private class ModuleManagerServiceTest {
 	@IsTest
 	static void namesTheShippedAdminSetOfEachModuleThatHasOne() {
 		System.runAs(TestUsers.admin()) {
-			Assert.areEqual(
-				'Volunteers_Admin',
-				ModuleManagerService.adminPermissionSets.get('Volunteers'),
-				'Turning Volunteers on gives its admin set'
+			Assert.isTrue(
+				ModuleAccessSyncs.adminSets('Volunteers').contains('Volunteers_Admin'),
+				'Turning Volunteers on gives the admin set its catalog row names'
 			);
 		}
 	}
@@ -311,7 +348,7 @@ private class ModuleManagerServiceTest {
 	static void givesNothingForAModuleWithNoAdminSet() {
 		System.runAs(TestUsers.admin()) {
 			volunteersInstalled();
-			ModuleManagerService.adminPermissionSets = new Map<String, String>();
+			ModuleManagerService.adminSetsOverride = new Map<String, List<String>>();
 
 			Test.startTest();
 			Boolean given = ModuleManagerService.grantAdminAccess(MODULE);

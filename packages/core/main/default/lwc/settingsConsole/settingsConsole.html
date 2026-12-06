@@ -1,6 +1,5 @@
 <template>
     <template lwc:if={helpReady}>
-    <c-first-run-setup onsetupfinished={handleSetupFinished}></c-first-run-setup>
     <!-- The App Page prints the name above this component, so the shell's title is for screen readers only. -->
     <c-barn-page-shell
         title={labels.title}
@@ -86,7 +85,7 @@
                         <p class="slds-text-color_weak">{labels.emptySection}</p>
                     </template>
 
-                    <!-- One box per sub-section (P1). The row markup inside keeps its indentation. -->
+                    <!-- One box per sub-section; Limits and Retention is closed until opened. The row markup inside keeps its indentation. -->
                     <template for:each={currentGroups} for:item="group">
                     <section
                         key={group.id}
@@ -99,8 +98,25 @@
                         id={group.headingId}
                         tabindex="-1"
                     >
-                        {group.label}
+                        <template lwc:if={group.collapsible}>
+                            <button
+                                class="slds-button slds-text-heading_small"
+                                type="button"
+                                aria-expanded={group.expanded}
+                                data-box-toggle={group.id}
+                                onclick={handleToggleBox}
+                            >
+                                <lightning-icon
+                                    icon-name={group.chevron}
+                                    size="x-small"
+                                    class="slds-var-m-right_x-small"
+                                ></lightning-icon>
+                                {group.label}
+                            </button>
+                        </template>
+                        <template lwc:else>{group.label}</template>
                     </h2>
+                    <template lwc:if={group.showRows}>
                     <template for:each={group.rows} for:item="row">
                         <div
                             key={row.key}
@@ -286,7 +302,6 @@
                                     <lwc:component
                                         lwc:is={row.ctor}
                                         data-panel
-                                        onfeatureturnedon={handleFeatureTurnedOn}
                                         onsettingssaved={handleSettingsSaved}
                                     ></lwc:component>
                                 </template>
@@ -294,7 +309,6 @@
                                     <lightning-button
                                         label={row.openLabel}
                                         data-target={row.navigationTarget}
-                                        data-section={row.navigationSection}
                                         onclick={handleOpenSection}
                                     ></lightning-button>
                                 </template>
@@ -336,6 +350,7 @@
                                 </div>
                             </template>
                         </div>
+                    </template>
                     </template>
                     </section>
                     </template>

@@ -29,9 +29,23 @@ import BarnConfirmModal from 'c/barnConfirmModal';
 import { setupPath } from 'c/setupLinks';
 import { bodyMessage } from 'c/findCsv';
 import { helpText, isHelpLoaded, loadHelp } from 'c/barnHelpText';
+import { iconFor } from 'c/barnIcons';
 
 const STATUS_TEXT = { On: STATUS_ON, Off: STATUS_OFF, NotInstalled: STATUS_NOT_INSTALLED };
 const INSTALLED_PACKAGES_URL = setupPath('installedPackages');
+
+// A module's logo is a content asset its own package ships, named on its catalog row (Logo), so
+// it shows only once the module is installed. Without one, or before it loads, the avatar shows
+// the icon of the tab the row names (Icon Tab), else the apps icon.
+const DEFAULT_ICON = 'standard:apps';
+
+function logoUrl(module) {
+  return module.logo && module.status !== 'NotInstalled' ? `/file-asset/${module.logo}` : undefined;
+}
+
+function fallbackIcon(module) {
+  return module.iconTab ? iconFor(module.iconTab, DEFAULT_ICON) : DEFAULT_ICON;
+}
 
 /**
  * The Module Manager, the BarnCRM Settings Modules section: every module this
@@ -41,9 +55,9 @@ const INSTALLED_PACKAGES_URL = setupPath('installedPackages');
  *
  *
  * The modules only the Nonprofit Edition offers (`nonprofitOnly`, from the catalog's editions)
- * are listed last, in their own section with a Show Nonprofit Modules checkbox that is on until
- * an administrator clears it. Clearing it hides those rows only, and a line counts the installed
- * ones it hides so none disappears without a cue.
+ * are listed last, in their own section with a Show Nonprofit Modules checkbox (also asked in
+ * Getting Started). Clearing it stops the ones not installed being offered, and a line counts
+ * the installed ones it hides so none disappears without a cue.
  */
 export default class ModuleManager extends LightningElement {
   helpReady = isHelpLoaded('Core');
@@ -75,6 +89,9 @@ export default class ModuleManager extends LightningElement {
     get tabsNotice() {
       return helpText('Core', 'Core_ModuleManager_TabsNotice');
     },
+    get tabsHow() {
+      return helpText('Core', 'Core_ModuleManager_TabsHow');
+    },
     checkAgain: CHECK_AGAIN,
     get readOnly() {
       return helpText('Core', 'Core_ModuleManager_ReadOnlyNotice');
@@ -102,7 +119,7 @@ export default class ModuleManager extends LightningElement {
     return this.run(getState, {});
   }
 
-  /** The console calls this after first-run setup finishes, because this row stays mounted. */
+  /** The console calls this after a save, because this row stays mounted. */
   @api
   refresh() {
     return this.load();
@@ -116,7 +133,7 @@ export default class ModuleManager extends LightningElement {
     return Boolean(this.state) && !this.state.canEdit;
   }
 
-  /** DLRS or Rollup Helper, named when Rollup Builder or Giving is installed. */
+  /** DLRS or Rollup Helper, named while Rollup Builder is on or Giving is installed. */
   get otherRollupTools() {
     return (this.state && this.state.otherRollupTools) || [];
   }
@@ -132,6 +149,8 @@ export default class ModuleManager extends LightningElement {
       return {
         ...module,
         displayName: module.label || module.name,
+        logoUrl: logoUrl(module),
+        fallbackIcon: fallbackIcon(module),
         statusText: STATUS_TEXT[module.status] || module.status,
         badgeStatus: module.status === 'On' ? 'on' : 'off',
         isOn: module.canSwitch && module.status === 'On',
@@ -150,6 +169,14 @@ export default class ModuleManager extends LightningElement {
                 module.installFirst
               )
             : null,
+        staffTabsText:
+          module.status !== 'NotInstalled' && module.staffTabs
+            ? helpText('Core', 'Core_ModuleManager_StaffTabs').replace('{0}', module.staffTabs)
+            : null,
+        adminTabsText:
+          module.status !== 'NotInstalled' && module.adminTabs
+            ? helpText('Core', 'Core_ModuleManager_AdminTabs').replace('{0}', module.adminTabs)
+            : null,
         hasReport: Boolean(report),
         reportEmpty: Boolean(report) && report.length === 0,
         report: (report || []).map((line) => ({
@@ -160,9 +187,15 @@ export default class ModuleManager extends LightningElement {
     });
   }
 
+  /** True when an installed module names tabs to add, so the page says how to add them. */
+  get hasTabsToAdd() {
+    return this.rows.some((row) => row.staffTabsText || row.adminTabsText);
+  }
+
   /**
    * The rows in two groups: the modules both editions offer, then the nonprofit-only ones in a
-   * section of their own. The section exists only when the list holds a nonprofit module.
+   * section of their own. The section shows while the list holds a nonprofit module, and
+   * always while Show Nonprofit Modules is cleared, so its checkbox can be ticked again.
    */
   get groups() {
     const rows = this.rows;
@@ -175,7 +208,7 @@ export default class ModuleManager extends LightningElement {
       }
     ];
     const nonprofit = rows.filter((r) => r.nonprofitOnly);
-    if (nonprofit.length) {
+    if (nonprofit.length || !this.showNonprofit) {
       const hidden = this.showNonprofit
         ? 0
         : nonprofit.filter((r) => r.status !== 'NotInstalled').length;

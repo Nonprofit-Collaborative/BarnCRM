@@ -17,12 +17,10 @@
         { "field": "Meeting__r.Location__c", "label": "Where" },
         { "field": "Meeting__r.Agenda__c", "label": "Agenda" },
         { "field": "Meeting__r.Packet_Link__c", "label": "Packet" },
-        { "field": "Attendance__c" },
-        { "field": "Packet_Read_On__c", "label": "You Read the Packet" }
+        { "field": "Attendance__c" }
       ],
       "orderBy": "CreatedDate DESC",
-      "limit": 50,
-      "actions": [{ "extension": "CorporateHub.MarkPacketRead", "label": "I Have Read the Packet" }]
+      "limit": 50
     },
     {
       "key": "minutes",
@@ -89,42 +87,6 @@
         "update",
         { "extension": "CorporateHub.Acknowledge", "label": "I Have Read and Acknowledge" }
       ]
-    },
-    {
-      "key": "assessment",
-      "title": "Board Self-Assessment",
-      "kind": "related",
-      "object": "Assessment_Answer__c",
-      "personField": "Person__c",
-      "fields": [
-        { "field": "Question__c" },
-        { "field": "Rating__c", "label": "Rating 1 to 5", "edit": true },
-        { "field": "Comment__c", "edit": true }
-      ],
-      "where": [{ "field": "Open__c", "op": "equals", "value": "true" }],
-      "orderBy": "Sort_Order__c ASC",
-      "limit": 100,
-      "actions": ["update"]
-    },
-    {
-      "key": "availability",
-      "title": "Meeting Availability",
-      "kind": "related",
-      "object": "Meeting_Attendee__c",
-      "personField": "Person__c",
-      "fields": [
-        { "field": "Meeting__r.Name", "label": "Meeting" },
-        { "field": "Meeting__r.Poll_Time_1__c", "label": "Time 1" },
-        { "field": "Available_1__c", "label": "Available for Time 1", "edit": true },
-        { "field": "Meeting__r.Poll_Time_2__c", "label": "Time 2" },
-        { "field": "Available_2__c", "label": "Available for Time 2", "edit": true },
-        { "field": "Meeting__r.Poll_Time_3__c", "label": "Time 3" },
-        { "field": "Available_3__c", "label": "Available for Time 3", "edit": true }
-      ],
-      "where": [{ "field": "Poll_Open__c", "op": "equals", "value": "true" }],
-      "orderBy": "CreatedDate DESC",
-      "limit": 20,
-      "actions": ["update"]
     },
     {
       "key": "seats",

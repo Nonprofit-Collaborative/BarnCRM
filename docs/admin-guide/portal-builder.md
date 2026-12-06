@@ -2,7 +2,7 @@
 
 ## What It Does
 
-BarnCRM Portal Builder lets people outside your staff, such as volunteers, speakers or donors,
+BarnCRM Portal Builder lets people outside your staff, such as volunteers, members or donors,
 sign in to a portal and see or update their own records, without a Salesforce license each. The
 portal runs off Salesforce, for example on your WordPress site, and reaches Salesforce through
 **one integration user**. Inside Salesforce, the Portal Builder module checks every request:
@@ -30,8 +30,7 @@ org:
 
 - **Salesforce Integration user license (no extra cost where you have it).** Salesforce
   includes a small number of these API-only licenses in Enterprise, Unlimited, Performance and
-  Developer Editions ("one or more", Salesforce Spring '23 release notes; the BarnCRM test org,
-  an Enterprise Edition sandbox, shows 5). Check **Setup, Company Information, User Licenses**
+  Developer Editions ("one or more", Salesforce Spring '23 release notes). Check **Setup, Company Information, User Licenses**
   for **Salesforce Integration**. Professional Edition is not listed.
 - **A regular user with API access (the fallback).** If you have no Salesforce Integration
   license free, or the check in step 6 below fails, use a Salesforce Platform or Salesforce user
@@ -46,14 +45,19 @@ any user interface", and describe it as for system-to-system integrations. A por
 your website. Whether that use is allowed under your contract is a question for your Salesforce
 account executive, not something BarnCRM can answer. Ask before you go live.
 
+**No website?** A signed Site page, a link emailed to one person about one thing, needs no
+website and no login. See [Public Site](public-site.md#site-page-or-portal-one-rule) for when
+to use it and when to use a portal.
+
 **A small board?** If only a handful of people need access, donated or spare internal Salesforce
 licenses (where your organization has them) may be simpler than a portal.
 
 ## How to Set It Up
 
-1. **Install the module.** Install BarnCRM Portal Builder and turn it on in the Module Manager.
-   You get the Portal Builder Admin permission set; every BarnCRM Admin holder gets it within the
-   hour.
+1. **Install the module.** Install the BarnCRM Forms and Portals package, which holds
+   Portal Builder, and turn Portal Builder on in the Module Manager.
+   You get the Portal Builder Admin permission set, and every BarnCRM Admin holder gets it too
+   (see [Access](access.md)).
 2. **Create the integration user.** In Setup, Users, create a user such as "Portal Integration",
    with the **Salesforce Integration** license and the **Minimum Access - API Only Integrations**
    profile (or, for the fallback, a Platform or Salesforce license with API Enabled). Give it an
@@ -111,14 +115,29 @@ licenses (where your organization has them) may be simpler than a portal.
    **New Portal** on Portal Builder Home (or Portals, New): a name
    people see, a
    **Key** matching the shortcode, **Access Mode**, **Second Factor**, **Session Hours**,
-   **Sender Address**, and the **Template** (below). Set **Status** to Active. With brands on
-   ([Brands and Legal Entities](brands.md)), also pick the portal's **Brand**: the portal shows
-   the brand's colors and a footer with its name, address, phone and website, and with no
-   Sender Address its codes come from the brand's Sender Email.
+   **Sender Address**, and the **Template** (below). Set **Status** to Active.
 9. **Let people in.** For an Invited portal, add a Portal Access for each person (Portal
    Accesses, New, or the Portal Accesses list on the portal). For Any Matching Person, anyone
    whose email matches exactly one person in BarnCRM can sign in.
 10. **Turn Portal sign-in on** in BarnCRM Settings, Portals.
+
+## A Five-Minute Walkthrough
+
+Do this as Maria, with the module turned on and the sample data loaded. It covers the
+Salesforce side; the integration user and the website are set up first (steps 1 to 7 above).
+
+1. Open **BarnCRM Admin Console** and **Portal Builder Home**. The figures **Active Portals**,
+   **People With Access**, **Suspended Access** and **Signed In, Last 30 Days** are shown, and
+   the portals list holds **Sample Supporter Portal**, which is Inactive.
+2. Open **Sample Supporter Portal**. It uses the **My Account** template (a My Details page and
+   a My Roles page) and invites people only. Set **Status** to Active and save.
+3. Open its **Portal Accesses** list. Three people have access and one of them is Suspended. A
+   Suspended person gets no code.
+4. In BarnCRM Settings, **Portals**, turn **Portal sign-in** on.
+5. Run the second call from step 6 above with this portal's **Key** in place of `none`. It no
+   longer answers `portal_unavailable`: the portal is open and the integration user works.
+6. Set the portal's **Status** back to Inactive. The same call answers `portal_unavailable`
+   again: sessions and sign-in stop the moment a portal is Inactive.
 
 ## Portal Builder Home
 
@@ -189,7 +208,7 @@ A template is JSON in the portal's Template field. The sample in
   portal is unavailable.
 
 - A `related` page's `personField` may be `Parent__r.Contact__c`, a parent that itself looks up
-  to the person (such as a speaker's session assignments). A page like that is read only: it
+  to the person (such as an applicant's award requirements). A page like that is read only: it
   shows records, never edits or adds them.
 - **personScope** narrows a `catalog` page to records tied to the person through another object:
   `{ "field": "Event__c", "object": "Event_Attendee__c", "personField": "Contact__c",
@@ -209,8 +228,8 @@ A template is JSON in the portal's Template field. The sample in
 ### Installable App
 
 Add `app="yes"` to the shortcode, and optionally a `name`, to let people save the portal to their
-phone's home screen as an app (a progressive web app): `[barncrm_portal key="attendees" app="yes"
-name="Spring Summit"]`. The plugin then serves the app's manifest and a small service worker from
+phone's home screen as an app (a progressive web app): `[barncrm_portal key="volunteers" app="yes"
+name="Volunteer Portal"]`. The plugin then serves the app's manifest and a small service worker from
 your site. The home screen icon is the site's **Site Icon** (Appearance, Customize, Site Identity;
 use a square image of at least 512 pixels), else a plain BarnCRM icon. The worker keeps only the
 plugin's own files for offline use, never a person's data. No app store and nothing to pay. Use
@@ -229,36 +248,12 @@ marked `edit` can be changed. The portal's API user needs no access to any of th
 
 | Template | File and module | Pages |
 |---|---|---|
+| My Account | `sample.json`, none | My Details (edit mobile and description), My Roles (current affiliations, edit role) |
 | Volunteer Portal | `volunteer.json`, Volunteers | Open Shifts (Sign Up), My Shifts (Cancel Sign-Up), My Hours (view and log), My Profile |
-| Speaker Portal | `speaker.json`, Event Management | Events Open for Proposals (Propose a Talk), Open Proposals (edit, Withdraw), All My Proposals, My Sessions, My Speaker Details, My Details |
 | Donor Portal | `donor.json`, Fundraising | My Fundraising, Gift History, Pledges and Recurring Gifts, Receipts, My Contact Details |
-| Board Portal | `board.json`, Corporate Hub | My Meetings (I Have Read the Packet), Minutes (Approve Minutes), My Votes (Vote For, Vote Against, Abstain), Disclosures and Policies (edit, I Have Read and Acknowledge), Board Self-Assessment (edit), Meeting Availability (edit), My Board Seats, My Details |
+| Board Portal | `board.json`, Governance Hub | My Meetings, Minutes (Approve Minutes), My Votes (Vote For, Vote Against, Abstain), Disclosures and Policies (edit, I Have Read and Acknowledge), My Board Seats, My Details |
 | Applicant Portal | `applicant.json`, Scholarships | Open Cycles (Apply), My Applications (Withdraw), My Awards (Accept Award), My Reports and Conditions, My Details |
 | Member Portal | `member.json`, Memberships | My Membership (Pay Dues), My Directory Listing (edit: show me to other members, where I am, about me), Member Directory (searchable) |
-| Attendee App | `attendee.json`, Event Management | My Events (networking choices), Agenda (Add to My Agenda), My Agenda (Add to Calendar, rate, Remove), Attendees (searchable, Connect), Connections (Accept, Decline, Send Message), Messages (Reply), Sent, Announcements, Sponsors, Event Info, My Details |
-| Sponsor Portal | `sponsor.json`, Event Management | My Sponsorships, My Leads (Scan to add, notes and interest, Download CSV), My Details |
-| Service Portal | `service.json`, Programs | My Programs, My Services, Upcoming Sessions, My Goals, My Referrals, My Details |
-| Requests | `requests.json`, Project Management | My Requests (send a request, reply, satisfaction), Updates (comments your staff shared). See [Requests and Issues](projects-requests.md) |
-| Partner Portal | `partner.json`, Programs; `partner-funders.json`, Programs and Grants | Shared Referrals, My Organizations, My Details; with Grants also My Grants and Grant Reports |
-
-**Attendee and Sponsor.** See [Event Management, Attendee App](events.md#attendee-app): the
-attendee list, connections, messages and agenda, and how sponsor lead scanning works. Every page
-beyond the person's own rows shows only events they are registered for (a `personScope` through
-their attendee rows, not Cancelled).
-
-**Service.** For people your programs serve. My Programs lists their enrollments that are not
-Withdrawn, My Services the services delivered to them, Upcoming Sessions the sessions of the
-cohorts they are enrolled in from today on, My Goals their goals (read only) and My Referrals
-their referrals without notes. Case notes are never shown. Read only except phone and mailing
-address. See [Programs](programs.md).
-
-**Partner.** For staff of partner organizations. A person sees the referrals whose **Partner
-Organization** is an organization they have a Current affiliation with, and only those with
-**Shared With Partner** on (off by default), without notes. My Organizations lists their current
-affiliations. `partner-funders.json` adds, where Grants is installed, My Grants (grants whose
-Funder Contact is the person) and Grant Reports (those grants' report, application and other
-document requirements once submitted). Use `partner.json` where Grants is not installed: a
-template naming a missing module's object fails whole.
 
 **Member.** Pay Dues emails the member a payment link for the membership's dues, once Payments
 is ready (see [Memberships](memberships.md)). The Member Directory lists current members who
@@ -270,16 +265,8 @@ membership needs a narrower template (add a where test, for example one level).
 **Volunteer.** Sign Up adds the person to an open shift that has room and has not started, once
 per shift (a cancelled sign-up is reopened). Cancel Sign-Up works until the shift starts. A new
 hours entry takes a date, hours and notes; it starts Submitted, or Approved when Volunteers'
-**Hours Require Approval** setting is off, as any entry does, and the person cannot edit it
+**Require hours approval** setting is off, as any entry does, and the person cannot edit it
 afterwards. Coordinators approve hours as usual.
-
-**Speaker.** Propose a Talk starts a Submitted proposal named for the event, one per event at a
-time; the person then writes its title and abstract on Open Proposals, and can withdraw it until
-it is Accepted or Declined. Reviewers see it on the event's Applications tab like any other. An
-event is listed while its Status is Open and it has not ended. There is no call-for-speakers
-deadline in BarnCRM, so the portal shows event and session dates only. A speaker is shown each
-session staff assign them to, including its time and room, so assign a speaker only once the
-session's time can be public.
 
 **Donor.** Read only, except phone and mailing address on My Contact Details. Email is shown but
 not editable, because it is the person's sign-in. Receipts shows the list of issued receipts
@@ -296,24 +283,23 @@ refund at the processor sets it to **Refunded**.
 
 **Automatic payments and Update Card (donor template).** With **Automatic Recurring
 Payments** on in the Payments settings, **Pay Online** on a recurring gift sets up automatic
-payments for the gift's amount and frequency instead of one payment: the processor saves the
-card and charges it each period, and each charge becomes a **Received** gift (see
+payments for the gift's amount and frequency instead of one payment: Stripe saves the card and
+charges it each period, and each charge becomes a **Received** gift (see
 [Payments](payments.md#automatic-recurring-payments)). Pay Online is then refused on that gift.
-**Update Card**, on the same list, emails the donor a link to your processor's own page to change
-the card (Stripe) or the PayPal funding source; it works only on an Active recurring gift with a
-Processor Subscription Id, and for Stripe a Processor Customer Id. With the setting off, Pay
+**Update Card**, on the same list, emails the donor a link to Stripe's own page to change the
+card; it works only on an Active recurring gift with a Processor Subscription Id and a Processor
+Customer Id. With the setting off, Pay
 Online works as above and Update Card is refused. Paste the new `donor.json` to add the button.
 
-**Board.** For board and committee members (Corporate Hub board governance). My Meetings lists
+**Board.** For board and committee members (Governance Hub board governance). My Meetings lists
 the meetings the person is invited to, with the agenda and the meeting's Packet Link shown as
 text to open; the portal does not serve files. Minutes lists meetings whose minutes are
 Submitted for Approval or Approved; Approve Minutes records the person's approval while they are
 submitted. My Votes lists the person's vote on each motion put to them; a vote is cast only while
 the motion's voting is open and cannot be changed after it closes. Disclosures and Policies lists
 open requests made to the person (for example the yearly conflict-of-interest disclosure): they
-write any interests, say whether they have a conflict, then acknowledge. Board Self-Assessment
-and Meeting Availability appear while an assessment or a poll is open. Staff run everything from
-the board and meeting pages; see [Corporate Hub](corporate-hub.md#board-governance).
+write any interests, say whether they have a conflict, then acknowledge. Staff run everything
+from the board and meeting pages; see [Governance Hub](governance-hub.md#board-governance).
 
 **Applicant.** Open Cycles lists cycles whose Status is Open. Apply starts one Draft application
 per person per cycle (a withdrawn one does not count) while the cycle is open and its close date
@@ -322,7 +308,7 @@ which opens the cycle's application form; if the link cannot be made at once, th
 Scholarships run adds it. Withdraw works until the application is decided. Accept Award accepts
 an Offered award. My Reports and Conditions lists the open requirements on the person's awards,
 with a report form link where one is set. Read only otherwise; payments are not shown. See
-[Scholarships and Grants](scholarships.md).
+[Scholarships and Awards](scholarships.md).
 
 If your org has state and country picklists turned on, a changed State or Country must be a value
 in those lists.
@@ -333,9 +319,8 @@ edited in a portal").
 
 ## Settings
 
-BarnCRM Settings, Portals (every change saves for the whole org, showing **Saving...** for a
-few seconds, then **Your settings are saved.**; see
-[Saving Your Changes](barncrm-settings.md#saving-your-changes)):
+BarnCRM Settings, Portals (see [Saving Your Changes](barncrm-settings.md#saving-your-changes)).
+Every setting but Portal sign-in is in the section's **Limits and Retention** box:
 
 | Setting | Default | What it does |
 |---|---|---|
@@ -394,8 +379,7 @@ If someone tells you they keep getting codes they did not ask for, or keep being
 
 Sessions are not kept for ever. The nightly **Record Cleanup** job (see
 [Nightly Jobs](nightly-jobs.md)) deletes a session more than 30 days old once it is over: Ended,
-past its expiry, or a sign-in left at a code that has expired. An active session is kept, and
-the per-hour sign-in limits above are unchanged, since they count only the last hour.
+past its expiry, or a sign-in left at a code that has expired. An active session is kept.
 
 ## Sample Data
 

@@ -21,15 +21,15 @@ The third list is **History Fields**: the fields whose changes Field History kee
 
 Match sources, the related records the duplicate scan and imports compare, are custom
 metadata too, but they have their own editor: the **Matching Logic** area of the
-**Duplicate Matching** tab (see [Duplicates](duplicates.md#matching-logic)). It saves the
+**Duplicate Manager** tab (see [Duplicates](duplicates.md#matching-logic)). It saves the
 same way and needs the same permission set and Setup step as this page.
 
 The entries BarnCRM ships are shown on the same page, marked **Shipped with BarnCRM**,
 and cannot be changed. Upgrades keep them up to date, and they never overwrite what you
 added. A shipped relationship type your organization does not use can be turned off (see
 [Turning Off a Shipped Relationship Type](#turning-off-a-shipped-relationship-type)).
-The Relationship types list is shown only while the **Relationships** feature is on
-(BarnCRM Settings, General, Features).
+The Relationship types list is shown only while **Turn on relationships** is on
+(BarnCRM Settings, People and Households section).
 
 ## How to Turn It On
 
@@ -147,7 +147,7 @@ What turning off does:
 ## Match Sources
 
 Match sources are not on this page. They are listed, added, deactivated and tried out
-in the **Matching Logic** area of the **Duplicate Matching** tab; see
+in the **Matching Logic** area of the **Duplicate Manager** tab; see
 [Duplicates](duplicates.md#matching-logic). The permission to save
 (BarnCRM Admin, or **BarnCRM Metadata Admin**) and the Setup step above apply there too.
 
@@ -157,7 +157,7 @@ in the **Matching Logic** area of the **Duplicate Matching** tab; see
 |---|---|---|
 | Relationship types | Add, edit, archive; turn a shipped one off and on | BarnCRM reads the list directly, so an entry you add is used at once. Shown while the Relationships feature is on. |
 | Merge rules | Add, edit, archive | BarnCRM reads the list directly at each merge. |
-| Match sources | On the Duplicate Matching tab, Matching Logic: add, edit, deactivate; deactivate and activate a shipped one | BarnCRM reads the list directly when it scans for duplicates and matches an import. |
+| Match sources | On the Duplicate Manager tab, Matching Logic: add, edit, deactivate; deactivate and activate a shipped one | BarnCRM reads the list directly when it scans for duplicates and matches an import. |
 | Rollups, import templates | No | BarnCRM copies the shipped entries into the Rollups and Import pages, which is where you add and change your own. |
 | Automations, settings | No | These describe BarnCRM's own code and pages. An entry you added would point at nothing. |
-| Receipt templates (Fundraising) | No | Copied into the Receipt Letters page, where you edit your own. |
+| Document templates (receipt letters, volunteer letters, funder reports) | No | Copied into the Document Templates list, where you edit your own: receipt letters on the Receipt Letters page. |

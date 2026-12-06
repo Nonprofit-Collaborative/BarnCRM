@@ -5,17 +5,10 @@ import fs from 'fs';
 import path from 'path';
 import { checkTemplate } from '../src/portalTemplate.js';
 import volunteer from '../templates/volunteer.json';
-import speaker from '../templates/speaker.json';
 import donor from '../templates/donor.json';
 import board from '../templates/board.json';
 import applicant from '../templates/applicant.json';
 import member from '../templates/member.json';
-import attendee from '../templates/attendee.json';
-import sponsor from '../templates/sponsor.json';
-import service from '../templates/service.json';
-import partner from '../templates/partner.json';
-import partnerFunders from '../templates/partner-funders.json';
-import requests from '../templates/requests.json';
 
 const PACKAGES = path.join(__dirname, '..', '..', 'packages');
 const BUILT_IN = ['Id', 'Name', 'CreatedDate'];
@@ -49,27 +42,23 @@ const EDITABLE_TYPES = [
 ];
 // Module key (BarnCRM_Module row) to the package folder that holds its objects.
 const FOLDERS = {
-  Volunteers: 'volunteers',
+  Volunteers: 'nonprofit',
   Events: 'events',
-  Giving: 'giving',
-  CorporateHub: 'corporatehub',
-  Scholarships: 'scholarships',
+  Giving: 'nonprofit',
+  CorporateHub: 'core',
+  Scholarships: 'nonprofit',
   Memberships: 'memberships',
-  Programs: 'programs',
-  Funders: 'funders',
+  Programs: 'nonprofit',
+  Funders: 'nonprofit',
   Projects: 'projects'
 };
 const ACTION_CLASSES = {
-  Volunteers: 'volunteers/main/default/classes/VolunteersPortalExtension.cls',
-  // Events hands the attendee app's actions to EventAttendeeApp, which names them.
-  Events: [
-    'events/main/default/classes/EventsPortalExtension.cls',
-    'events/main/default/classes/EventAttendeeApp.cls'
-  ],
-  CorporateHub: 'corporatehub/main/default/classes/CorporateHubPortalExtension.cls',
-  Scholarships: 'scholarships/main/default/classes/ScholarshipsPortalExtension.cls',
+  Volunteers: 'nonprofit/main/default/classes/VolunteersPortalExtension.cls',
+  Events: 'events/main/default/classes/EventsPortalExtension.cls',
+  CorporateHub: 'core/main/default/classes/CorporateHubPortalExtension.cls',
+  Scholarships: 'nonprofit/main/default/classes/ScholarshipsPortalExtension.cls',
   Memberships: 'memberships/main/default/classes/MembershipsPortalExtension.cls',
-  Giving: 'giving/main/default/classes/GivingPortalPayments.cls'
+  Giving: 'nonprofit/main/default/classes/GivingPortalPayments.cls'
 };
 
 function fieldFile(objectName, field) {
@@ -98,17 +87,10 @@ function cases() {
   const out = [];
   [
     ['volunteer', volunteer],
-    ['speaker', speaker],
     ['donor', donor],
     ['board', board],
     ['applicant', applicant],
-    ['member', member],
-    ['attendee', attendee],
-    ['sponsor', sponsor],
-    ['service', service],
-    ['partner', partner],
-    ['partner-funders', partnerFunders],
-    ['requests', requests]
+    ['member', member]
   ].forEach(([name, template]) => {
     template.pages.forEach((page) => out.push([name + ' ' + page.key, template, page]));
   });
@@ -118,17 +100,10 @@ function cases() {
 describe('shipped portal templates', () => {
   it.each([
     ['volunteer', volunteer],
-    ['speaker', speaker],
     ['donor', donor],
     ['board', board],
     ['applicant', applicant],
-    ['member', member],
-    ['attendee', attendee],
-    ['sponsor', sponsor],
-    ['service', service],
-    ['partner', partner],
-    ['partner-funders', partnerFunders],
-    ['requests', requests]
+    ['member', member]
   ])('%s passes the shape rules and names its module', (name, template) => {
     expect(checkTemplate(template)).toEqual([]);
     expect(template.key).toBe(name);
@@ -242,7 +217,7 @@ describe('shipped portal templates', () => {
   });
 
   it('every module action a template names is offered by its module class', () => {
-    [volunteer, speaker, board, applicant, member, donor, attendee, sponsor].forEach((template) => {
+    [volunteer, board, applicant, member, donor].forEach((template) => {
       const source = []
         .concat(ACTION_CLASSES[template.requiresModules[0]])
         .map((file) => fs.readFileSync(path.join(PACKAGES, file), 'utf8'))
@@ -274,15 +249,6 @@ describe('shipped portal templates', () => {
     expect(directory.fields.map((f) => f.field)).not.toContain('Contact__c');
   });
 
-  it('the requests template shows only shared updates and never edits status or resolution', () => {
-    const [mine, updates] = requests.pages;
-    mine.fields
-      .filter((f) => f.edit)
-      .forEach((f) => expect(f.field).not.toMatch(/Status__c|Resolution__c|Due_Date__c|Owner/));
-    expect(updates.actions).toEqual([]);
-    expect(updates.where).toContainEqual({ field: 'Shared__c', op: 'equals', value: 'true' });
-  });
-
   it('titles and labels are in title case', () => {
     const small = ['a', 'an', 'and', 'for', 'in', 'of', 'the', 'to'];
     const titleCase = (text) =>
@@ -297,58 +263,29 @@ describe('shipped portal templates', () => {
     });
   });
 
-  it.each(cases().filter(([, , page]) => page.personScope))(
-    '%s: the person scope names real lookups to the same object',
-    (label, template, page) => {
-      const scope = page.personScope;
-      // A path's lookup (one hop allowed) and the object it points to.
-      const lookupOf = (objectName, fieldPath) => {
-        if (fieldPath === 'Id') {
-          return objectName;
-        }
-        const parts = fieldPath.split('.');
-        let xml = fieldFile(objectName, parts[0].replace(/__r$/, '__c'));
-        if (parts.length === 2) {
-          xml = fieldFile(tag(xml, 'referenceTo'), parts[1]);
-        }
-        expect([label, fieldPath, xml !== null]).toEqual([label, fieldPath, true]);
-        return tag(xml, 'referenceTo');
-      };
-      expect(lookupOf(scope.object, scope.valueField)).toBe(lookupOf(page.object, scope.field));
-      expect(lookupOf(scope.object, scope.personField)).toBe('Contact');
-      (scope.where || []).forEach((test) =>
-        expect(fieldFile(scope.object, test.field)).not.toBeNull()
-      );
-    }
-  );
-
-  it('the attendee app lists only opted-in attendees, without email, phone or address', () => {
-    const list = attendee.pages.find((page) => page.key === 'attendees');
-    expect(list.where).toContainEqual({
-      field: 'Networking_Opt_In__c',
-      op: 'equals',
-      value: 'true'
-    });
-    const fields = list.fields.map((f) => f.field).join(' ');
-    expect(fields).not.toMatch(/Email|Phone|Address|Contact|Networking_Contact__c/);
-    attendee.pages
-      .filter((page) => page.kind === 'catalog')
-      .forEach((page) => expect(page.personScope).toBeDefined());
-  });
-
-  it('sponsors scan badge codes, and partners never see referral notes', () => {
-    const leads = sponsor.pages.find((page) => page.key === 'leads');
-    expect(leads.fields.find((f) => f.field === 'Badge_Code__c').scan).toBe(true);
-    expect(leads.personField).toBe('Scanned_By__c');
-    [partner, partnerFunders, service].forEach((template) =>
-      expect(JSON.stringify(template)).not.toMatch(/Notes__c|Case_Note__c/)
-    );
-    const shared = partner.pages.find((page) => page.key === 'referrals');
-    expect(shared.where).toContainEqual({
-      field: 'Shared_With_Partner__c',
-      op: 'equals',
-      value: 'true'
-    });
-    expect(partnerFunders.pages.slice(0, 1)).toEqual(partner.pages.slice(0, 1));
+  it('every person scope names real lookups to the same object', () => {
+    cases()
+      .filter(([, , page]) => page.personScope)
+      .forEach(([label, , page]) => {
+        const scope = page.personScope;
+        // A path's lookup (one hop allowed) and the object it points to.
+        const lookupOf = (objectName, fieldPath) => {
+          if (fieldPath === 'Id') {
+            return objectName;
+          }
+          const parts = fieldPath.split('.');
+          let xml = fieldFile(objectName, parts[0].replace(/__r$/, '__c'));
+          if (parts.length === 2) {
+            xml = fieldFile(tag(xml, 'referenceTo'), parts[1]);
+          }
+          expect([label, fieldPath, xml !== null]).toEqual([label, fieldPath, true]);
+          return tag(xml, 'referenceTo');
+        };
+        expect(lookupOf(scope.object, scope.valueField)).toBe(lookupOf(page.object, scope.field));
+        expect(lookupOf(scope.object, scope.personField)).toBe('Contact');
+        (scope.where || []).forEach((test) =>
+          expect(fieldFile(scope.object, test.field)).not.toBeNull()
+        );
+      });
   });
 });

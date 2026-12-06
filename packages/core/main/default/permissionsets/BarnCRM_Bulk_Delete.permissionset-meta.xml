@@ -3,9 +3,9 @@
   <hasActivationRequired>false</hasActivationRequired>
   <label>BarnCRM Bulk Delete</label>
   <description>
-    Bulk delete: delete the records a Find query returns, and undo from the Recycle Bin.
-    Includes BarnCRM Find and Export's grants, so it needs no pair. In no role. Grants read on
-    data jobs and their journal, and no record access.
+    Bulk delete: delete the records a Record Finder query returns, and undo from the Recycle Bin.
+    Includes BarnCRM Record Finder and Export's grants, so it needs no pair. In no role. Reads
+    data jobs and their journal, no record access.
   </description>
   <classAccesses>
     <apexClass>BulkDeleteController</apexClass>
@@ -17,6 +17,10 @@
   </classAccesses>
   <classAccesses>
     <apexClass>DataManagerController</apexClass>
+    <enabled>true</enabled>
+  </classAccesses>
+  <classAccesses>
+    <apexClass>FeatureController</apexClass>
     <enabled>true</enabled>
   </classAccesses>
   <classAccesses>
@@ -256,4 +260,16 @@
     <object>Saved_Query__c</object>
     <viewAllRecords>false</viewAllRecords>
   </objectPermissions>
+  <tabSettings>
+    <tab>Bulk_Update</tab>
+    <visibility>Visible</visibility>
+  </tabSettings>
+  <tabSettings>
+    <tab>Data_Manager</tab>
+    <visibility>Visible</visibility>
+  </tabSettings>
+  <tabSettings>
+    <tab>Find</tab>
+    <visibility>Visible</visibility>
+  </tabSettings>
 </PermissionSet>

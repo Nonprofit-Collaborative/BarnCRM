@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <UserAccessPolicy xmlns="http://soap.sforce.com/2006/04/metadata">
     <booleanFilter>1 AND 2</booleanFilter>
-    <description>BarnCRM, with Giving: anyone active who holds the BarnCRM Admin role also gets the Giving Admin permission set. See docs/admin-guide/automatic-access.md.</description>
-    <masterLabel>BarnCRM: admins also get Giving Admin</masterLabel>
+    <description>BarnCRM, with Fundraising: anyone active who holds the BarnCRM Admin role also gets the Fundraising Admin permission set. See docs/admin-guide/automatic-access.md.</description>
+    <masterLabel>BarnCRM: admins also get Fundraising Admin</masterLabel>
     <order>20</order>
     <status>Design</status>
     <triggerType>CreateAndUpdate</triggerType>

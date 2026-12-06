@@ -3,7 +3,7 @@ import SuperConnector from 'c/superConnector';
 import getConnections from '@salesforce/apex/ConnectorConnectionsController.getConnections';
 import { expectAccessible } from 'barn/a11y';
 
-// A Connector Viewer: no Manage BarnCRM Connector, so no Connections Apex is called (m10).
+// A Connector Viewer: no Manage BarnCRM Integration Builder, so no Connections Apex is called (m10).
 jest.mock('@salesforce/customPermission/Manage_BarnCRM_Connector', () => ({ default: false }), {
   virtual: true
 });

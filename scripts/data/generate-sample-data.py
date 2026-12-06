@@ -21,8 +21,8 @@ Usage:
     python3 scripts/data/generate-sample-data.py
 
 Writes:
-    packages/sampledata/main/default/staticresources/SampleData.json
-    packages/giving/main/default/staticresources/GivingSampleData.json
+    packages/core/main/default/staticresources/SampleData.json
+    packages/nonprofit/main/default/staticresources/GivingSampleData.json
 
 See data/sample/README.md for the JSON structure and regeneration notes.
 """
@@ -38,7 +38,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 OUTPUT_PATH = (
     REPO_ROOT
     / "packages"
-    / "sampledata"
+    / "core"
     / "main"
     / "default"
     / "staticresources"
@@ -47,7 +47,7 @@ OUTPUT_PATH = (
 GIVING_OUTPUT_PATH = (
     REPO_ROOT
     / "packages"
-    / "giving"
+    / "nonprofit"
     / "main"
     / "default"
     / "staticresources"

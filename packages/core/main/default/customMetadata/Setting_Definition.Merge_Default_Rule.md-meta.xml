@@ -8,7 +8,11 @@
   </values>
   <values>
     <field>Section__c</field>
-    <value xsi:type="xsd:string">Duplicate Matching</value>
+    <value xsi:type="xsd:string">Duplicate Manager</value>
+  </values>
+  <values>
+    <field>Group__c</field>
+    <value xsi:type="xsd:string">Data</value>
   </values>
   <values>
     <field>Module__c</field>

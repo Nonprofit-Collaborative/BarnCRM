@@ -9,7 +9,7 @@
 # through scripts/org/package-upgrade-helper.py (the same reader the install and upgrade test
 # uses) and hard-codes none of them.
 #
-# It REFUSES while the namespace is empty (plan No version is ever created
+# It REFUSES while the namespace is empty (no version is ever created
 # without the registered namespace) and while a chosen package has no 0Ho id in
 # packageAliases: `sf package create` is the owner's step, and the ids it prints are pasted
 # there. It prints the Dev Hub's Package2VersionCreates limit before anything else, and it

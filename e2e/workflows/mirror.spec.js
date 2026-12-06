@@ -6,6 +6,24 @@
 const { test, expect, skipUnlessInOrg } = require('../fixtures');
 const { ADMIN_APP, today, useSetting, waitFor } = require('../lib/workflow');
 
+/** The Fundraising Settings section that holds the sync tools. */
+const CONNECTIONS = 'connections';
+
+/**
+ * One tool in the Connections section of Fundraising Settings. The page shows a tool only where
+ * it applies, so the test skips when this org or user has no such tool.
+ */
+async function connectionTool(main, id, name) {
+  await main
+    .locator('lightning-tabset, [data-id="no-access"]')
+    .first()
+    .waitFor({ state: 'attached', timeout: 60_000 });
+  const tool = main.locator(`[data-id="${id}"]`);
+  await tool.waitFor({ state: 'attached', timeout: 10_000 }).catch(() => {});
+  test.skip((await tool.count()) === 0, `${name} does not apply in this org or for this user`);
+  return tool;
+}
+
 /** Skips when the mirror page says this org or user cannot use it, naming why. */
 async function skipIfUnavailable(main) {
   for (const [id, reason] of [
@@ -27,14 +45,14 @@ test('Mirror: Campaign Sync copies a new appeal to a Campaign', async ({
   data
 }, testInfo) => {
   test.slow();
-  skipUnlessInOrg(org, ADMIN_APP, 'Campaign_Sync');
+  skipUnlessInOrg(org, ADMIN_APP, 'Fundraising_Settings');
   const marker = data.marker;
   await useSetting(sf, data, 'Fundraising', 'Copy appeals to campaigns', true);
 
-  await sf.open(ADMIN_APP, '/n/Campaign_Sync');
-  const main = sf.main();
-  await skipIfUnavailable(main);
-  await expect(main.locator('[data-id="on"]')).toBeVisible();
+  await sf.open(ADMIN_APP, `/n/Fundraising_Settings?c__panel=${CONNECTIONS}`);
+  const tool = await connectionTool(sf.main(), 'campaign-sync', 'Campaign Sync');
+  await skipIfUnavailable(tool);
+  await expect(tool.locator('[data-id="on"]')).toBeVisible();
 
   const appeal = data.create('Appeal__c', { Name: marker, Active__c: true });
   data.sweep('campaign', `SELECT Id FROM Campaign WHERE Name = '${marker}'`);
@@ -58,16 +76,16 @@ test('Mirror: the Opportunity mirror copies a new gift to an Opportunity', async
   data
 }, testInfo) => {
   test.slow();
-  skipUnlessInOrg(org, ADMIN_APP, 'Opportunity_Mirror');
+  skipUnlessInOrg(org, ADMIN_APP, 'Fundraising_Settings');
   const marker = data.marker;
-  await useSetting(sf, data, 'Fundraising', 'Opportunity mirror direction', {
+  await useSetting(sf, data, 'Fundraising', 'Opportunity Sync direction', {
     option: 'Gifts to Opportunities'
   });
 
-  await sf.open(ADMIN_APP, '/n/Opportunity_Mirror');
-  const main = sf.main();
-  await skipIfUnavailable(main);
-  await expect(main.locator('[data-id="direction"]')).toContainText('Gifts to Opportunities');
+  await sf.open(ADMIN_APP, `/n/Fundraising_Settings?c__panel=${CONNECTIONS}`);
+  const tool = await connectionTool(sf.main(), 'opportunity-sync', 'Opportunity Sync');
+  await skipIfUnavailable(tool);
+  await expect(tool.locator('[data-id="direction"]')).toContainText('Gifts to Opportunities');
 
   data.sweepPeople(marker);
   const donor = api.create('Contact', { FirstName: 'Oli', LastName: marker });

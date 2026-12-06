@@ -9,17 +9,17 @@ each job in turn, one at a time, at its usual time or as soon as the job before 
 finished, whichever is later. A job never starts while the one before it is still working, so
 the jobs never compete with each other for the platform's limits.
 
-There is one schedule for every job, plus the hourly tab access check Health Check keeps.
+There is one schedule for every job.
 
 The jobs in the run, by time of night:
 
 | Time | Job | Package | Switched on and off |
 |---|---|---|---|
+| 0:15 | Role Access Check: gives the account tab permission set and each module's matching sets to people given a BarnCRM role in Setup | Core | Always on |
 | 0:30 | Seasonal Address Swap | Core | **Turn on seasonal addresses**, Addresses section |
-| 1:20 | Record Cleanup | Core | Always on; how long each kind of history is kept is set as below (the staged rows of finished imports follow **Delete import rows**, Import section) |
-| 1:30 | Setup Changes Copy | Core | Runs while BarnCRM Org Optimizer is installed |
+| 1:20 | Record Cleanup | Core | Always on; how long each kind of history is kept is set as below (the staged rows of finished imports follow **Delete import rows**, General, Limits and Retention) |
 | 1:45 | Empty Household Tidy-Up | Core | **Delete empty households**, People and Households section |
-| 2:30 | Engagement Score | Core | **Turn on engagement score**, People and Households section (off until turned on); see [Engagement Score](engagement-score.md) |
+| 6:45 | Governance Hub reminders | Core | **Nightly Jobs** panel (on unless switched off) |
 | 7:00 | Error Log digest | Core | **Schedule Daily Run** and **Stop Daily Run**, Error Log section |
 
 With modules installed, these join the run (a job with a switch is turned on and off on the
@@ -29,24 +29,32 @@ without a switch runs whenever its module is on):
 | Time | Job | Module | Switched on and off |
 |---|---|---|---|
 | 1:15, 1:45, 3:00, 3:30 | Installment top up, installments overdue, donor levels, ask reminders | Fundraising | **Nightly Jobs** panel, each on its own (on unless switched off) |
-| 1:30 | Opportunity mirror | Fundraising | Opportunity mirror page, while a direction is chosen |
-| 1:35 | Gift Transaction mirror | Fundraising | Gift Transaction mirror page, while the mirror is on |
-| 1:40 | Cases Sent to a Service Provider: makes sure the hourly check (**BarnCRM Mirror: Case requests hourly**, at a quarter past each hour, working only while a request or a Case of the chosen Type is open) is scheduled, and checks once | Mirror | **Nightly Jobs** panel, while **Send Cases to a service provider** is on; switching it off stops the hourly check (see [Cases Sent to a Service Provider](mirror-case-requests.md)) |
+| 1:30 | Opportunity Sync | Fundraising | Opportunity Sync page, while a direction is chosen |
+| 1:35 | Gift Transaction Sync | Fundraising | Gift Transaction Sync page, while the sync is on |
 | 2:00 (the **Time of the nightly run** setting) | Rollup recalculation | Rollup Builder | Rollups page |
-| 2:40 | Connector cleanup: deletes finished recipe runs older than each recipe's Keep Runs Days and restarts a recipe clock that stopped (see [BarnCRM Connector](connector.md#the-recipe-clock)) | Connector | **Nightly Jobs** panel (on unless switched off) |
-| 2:45 | Acknowledgment emails | Fundraising | Acknowledgments page (off until switched on) |
+| 2:00 | Scheduled backup sets | Admin and Data Management | **Nightly Jobs** panel (on unless switched off) |
+| 2:40 | Integration Builder cleanup: deletes finished recipe runs older than each recipe's Keep Runs Days and restarts a recipe clock that stopped (see [BarnCRM Integration Builder](connector.md#the-recipe-clock)) | Integration Builder | **Nightly Jobs** panel (on unless switched off) |
+| 2:45 | Thank-You emails | Fundraising | Thank-Yous and Reminders page (off until switched on) |
 | 3:00 | Volunteer schedules | Volunteers | No switch |
-| 3:15 | Pledge reminders | Fundraising | Pledge Reminders page (off until switched on) |
-| 3:40 | Indicator results | Logic Models | No switch |
+| 3:00 | Scheduled archive rules | Admin and Data Management | **Nightly Jobs** panel (on unless switched off) |
+| 3:10 | Program session schedules | Programs | No switch |
+| 3:15 | Pledge reminders | Fundraising | Pledge Reminders section of the Thank-Yous and Reminders page (off until switched on) |
+| 3:40 | Indicator results | Logic Model Builder | No switch |
 | 3:50 | Address verification | Address Verification | **Nightly Jobs** panel (on unless switched off; runs only while a provider is connected and the Nightly Limit is above 0) |
-| 5:45 | Territory assignment (records with no territory yet) | Territory Management | **Nightly Jobs** panel (off until switched on) |
 | 6:00 | Grant reminders | Grants | No switch |
+| 6:40 | Project health | Projects | **Nightly Jobs** panel (on unless switched off) |
+| 6:42 | Project revenue | Projects | **Nightly Jobs** panel (on unless switched off; runs only while **Show financials and recognize revenue** is on) |
+| 6:50 | Grantmaking reminders | Grantmaking | **Nightly Jobs** panel (on unless switched off) |
+| 6:55 | Membership renewals | Memberships | No switch |
 | 7:00 | Volunteer shift reminders | Volunteers | No switch |
 | 7:15 | Volunteer unfilled shift nudges | Volunteers | No switch (the **Send unfilled shift nudges** setting decides) |
+| 7:15 | Summit Events import | Events | No switch (runs only while the Summit Events connection is set up) |
+| 7:30 | Event emails | Events | No switch (runs only while an event has an email to send or online payment is on) |
+| 7:30 | Volunteer anniversary thank-you tasks | Volunteers | No switch |
 
 In Setup, **Scheduled Jobs**, every Fundraising job reads "BarnCRM Fundraising" and its name:
-Installment Top Up, Installments Overdue, Donor Levels, Ask Reminders, Opportunity Mirror, Gift
-Transaction Mirror, Acknowledgments and Pledge Reminders.
+Installment Top Up, Installments Overdue, Donor Levels, Ask Reminders, Opportunity Sync, Gift
+Transaction Mirror, Thank-Yous and Pledge Reminders.
 
 The rollup recalculation goes over every record once a week (Sunday unless the **Night of the
 full recalculation** setting says otherwise) and over what changed on the other nights; see
@@ -54,8 +62,8 @@ full recalculation** setting says otherwise) and over what changed on the other 
 
 The donor levels pass writes a donor only when its level or scores changed.
 
-Modules add their own jobs to the same run when they are installed (Rollup Builder, Fundraising,
-Mirror, Volunteers, Logic Models, Grants, Connector). The Nightly Jobs panel lists every job your org has.
+Rollup Builder adds its job while it is on, and modules add their own jobs to the same run when
+they are installed (Fundraising, Volunteers, Logic Model Builder, Grants, Integration Builder). The Nightly Jobs panel lists every job your org has.
 
 ## Where to Find It
 
@@ -72,7 +80,7 @@ The panel shows:
 
 A result other than Done comes with a short reason. Done With Errors means the job finished but
 some of its records failed: the [Error Log](error-log.md) has the details. A job that keeps its
-own summary of what it did (the Fundraising installment, reminder and acknowledgment jobs) shows it
+own summary of what it did (the Fundraising installment, reminder and thank-you jobs) shows it
 under its result, and a job that is on but did not run when the last nightly run did is marked
 **Missed Last Run**.
 
@@ -83,8 +91,8 @@ People who can manage BarnCRM Settings also see, on each job's row:
 - **Run Now**, for a job that is safe to start by hand at any time (the Fundraising installment top
   up, installments overdue, pledge reminders and ask reminders). It starts the job's work now
   without waiting for tonight; the job still runs tonight as usual. Donor levels and
-  acknowledgment emails have no **Run Now** here: the **Donor Levels and Scores** page has its own
-  **Recalculate Now**, and acknowledgments are sent from the Acknowledgments page.
+  thank-you emails have no **Run Now** here: the **Donor Levels and Scores** page has its own
+  **Recalculate Now**, and thank-yous are sent from the Thank-Yous and Reminders page.
 
 Every module's jobs, Fundraising's included, are on this one panel.
 
@@ -93,10 +101,10 @@ Every module's jobs, Fundraising's included, are on this one panel.
 The nightly run is scheduled for you when:
 
 - BarnCRM is installed new (the install schedules it; a schedule that already exists is kept and
-  no job's switch is changed), or you finish first-run setup;
+  no job's switch is changed), or you finish Start BarnCRM in Getting Started;
 - you switch on a job that has its own switch, such as **Turn on seasonal addresses** or the
   Error Log's **Schedule Daily Run**;
-- you press **Schedule Nightly Jobs** on the panel, or Health Check's **Schedule All Nightly
+- you press **Schedule Nightly Jobs** on the panel, or Org Checkup's **Schedule All Nightly
   Jobs** fix.
 
 A scheduled job runs as the person who scheduled it, so press the button as the administrator the
@@ -110,17 +118,17 @@ a job off leaves it out of tonight's run; the run itself stays scheduled for the
 ## How Long History Is Kept
 
 The **Record Cleanup** job deletes history BarnCRM keeps for you once it is older than your
-organization's choice. Each choice is a number of days on BarnCRM Settings, shows its default,
-and applies to the whole organization:
+organization's choice. Each choice is a number of days in a **Limits and Retention** box on
+BarnCRM Settings, shows its default, and applies to the whole organization:
 
 | Setting | Section | Default | Accepted | What is deleted |
 |---|---|---|---|---|
-| **Days to keep merge history** | Duplicate Matching | 365 | 30 to 3650 | Run Log entries of Kind Merge; every other kind (scan, deactivation, migration, household adoption, connection, receipt run, acknowledgment run and territory run) is kept until deleted (undo is offered for 15 days, so this does not shorten it) |
-| **Days to keep field history** | Field History | 730 | 30 to 3650 | The changes [Field History](field-history.md) kept |
+| **Days to keep merge history** | General | 365 | 30 to 3650 | Job Run records of Kind Merge; every other kind (migration, household adoption, connection, receipt run and thank-you run) is kept until deleted (undo is offered for 15 days, so this does not shorten it) |
+| **Days to keep field history** | General | 730 | 30 to 3650 | The changes [Field History](field-history.md) kept |
 | **Days to keep settings changes** | General | 730 | 180 to 3650 | The record of who changed which setting |
-| **Days to keep import history** | Import | 365 | 30 to 3650 | Finished imports and bulk jobs, with their rows and journal, once they can no longer be undone; and imports abandoned in Draft, Parsing or Preview (started and never committed), with their staged rows |
-| **Days to keep field use counts** | Org Optimizer | 730 | 90 to 3650 | Saved Field Utilization counts |
-| **Days to keep Error Log entries** | Error Log | 180 | 1 to 3650, or 0 to keep every entry | Error Log entries, whatever their status |
+| **Days to keep import history** | General | 365 | 30 to 3650 | Finished imports and bulk jobs, with their rows and journal, once they can no longer be undone; and imports abandoned in Draft, Parsing or Preview (started and never committed), with their staged rows |
+| **Days to keep field usage counts** | Org Optimizer | 730 | 90 to 3650 | Saved Field Usage counts |
+| **Days to keep Error Log entries** | General | 180 | 1 to 3650, or 0 to keep every entry | Error Log entries, whatever their status |
 
 A value outside the accepted range is read as the nearest end. An import that is still running,
 or that can still be undone, is never deleted. An import is counted from the day it was
@@ -148,10 +156,10 @@ and the new run waits for what it started before beginning.
 
 ## Common Mistakes
 
-- **Deactivating the person who scheduled the run.** The run stops with them. Health Check
+- **Deactivating the person who scheduled the run.** The run stops with them. Org Checkup
   says so; press **Schedule Them Again as Me** on that finding.
 - **Deleting the BarnCRM Nightly Jobs job in Setup.** Every nightly job stops. The panel and
-  Health Check both say it is not scheduled; press **Schedule Nightly Jobs** to put it back.
+  Org Checkup both say it is not scheduled; press **Schedule Nightly Jobs** to put it back.
 - **Looking in Setup, Scheduled Jobs, for each job.** Only the one run is there, plus
   **BarnCRM Nightly Jobs Continue** while a run is waiting for a job that is due later in the
   night. The panel is where each job's result is.

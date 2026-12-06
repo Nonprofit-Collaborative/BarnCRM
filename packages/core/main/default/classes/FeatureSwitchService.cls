@@ -1,83 +1,78 @@
 /**
- * The Core features of BarnCRM Settings, General, Features and of first-run setup (edition gates visibility): one place that knows what each feature covers and turns it on.
+ * The Core switches of BarnCRM Settings: one place that knows what each one covers.
  *
- * A feature comes with Core; a module is a separate package with its own on and off (the
- * Module Manager). Features are off on a new install until an administrator turns them on, and
- * turning one on is one-way. `Features_Turned_On__c` lists the keys that are on: `None` means
- * none is (a new install before first-run setup), and `NoneChosen` means none is and first-run
- * setup is finished (every feature was unticked). Post-install fills a blank list
- * (`fillBlankList`), so a blank list means no feature is on.
+ * Each switch is an ordinary "Turn on ..." checkbox setting, reversible: an administrator turns
+ * it on and off in BarnCRM Settings, and Getting Started turns on the ones ticked there
+ * (`turnOn`). Most are off on a new install; Rollup Builder and Payments ship on (their Setting
+ * Definition's default). A module is a separate package with its own on and off (the Module
+ * Manager).
  *
- * Two kinds of feature:
- * - a tool (Data Manager, Duplicate Matching), whose tabs `TabAccessService` gives once it is on
- *   (Org Optimizer and Health Check are a module: installing it turns them on);
- * - a Core feature group, whose Automation Registry switches are turned on with it and whose
- *   automations do not run while it is off (`automationsOff`, read by `AutomationControl`).
- *   A group can also carry an access set: Household Upkeep carries `BarnCRM_Households`, which
- *   shows the Households tab.
- *   Validations that enforce a rule belong to no group; the rollup automations belong to the
- *   BarnCRM Rollup Builder module.
+ * Two kinds of switch:
+ * - a tool (Data Manager, Duplicate Manager, Governance Hub, Rollup Builder, Payments). The
+ *   tool's tabs come with the permission sets that open it; while it is off its pages say so and
+ *   point to Settings (`FeatureController.isOn`). Governance Hub, Rollup Builder and Payments
+ *   keep a catalog row (`BarnCRM_Module__mdt`, folder `core`) for their access sets and seam
+ *   classes; the row counts only while the switch is on (`catalogRowsOff`), and the Automation
+ *   Registry rows naming it as their module stop while it is off (`AutomationControl`), each
+ *   keeping its own switch;
+ * - a Core feature group, whose Automation Registry switches are turned on with it and off with
+ *   it, and whose automations do not run while it is off (`automationsOff`, read by
+ *   `AutomationControl`), so nothing runs before an administrator turns it on.
+ *   Validations that enforce a rule belong to no group.
  *
- * While a feature is off its rows in BarnCRM Settings are hidden (`hiddenSettingRows`). The
- * list is owner-overridable: it is held here, in one place, so a change is one edit.
+ * A switch may serve only some modules (`onlyWith`): Payments has nothing to take payments for
+ * until a module that charges is installed. Until one is, the switch and its rows are hidden
+ * from BarnCRM Settings and Getting Started and it counts as off everywhere (`isShown`).
+ *
+ * Saving a switch from the console or Getting Started runs `apply` inside the save
+ * (`SettingsService`), as the administrator. While a switch is off its rows in BarnCRM Settings
+ * are hidden (`hiddenSettingRows`), all but the switch itself.
  */
-@NamespaceAccessible
 public with sharing class FeatureSwitchService {
-	public static final String KIND_TOOL = 'Tool';
-	public static final String KIND_FEATURE = 'Feature';
-
 	public static final String DATA_MANAGER = 'DataManager';
 	public static final String DUPLICATE_REVIEW = 'DuplicateReview';
-	@NamespaceAccessible
 	public static final String HOUSEHOLD_UPKEEP = 'HouseholdUpkeep';
 	public static final String ADDRESSES = 'Addresses';
-	@NamespaceAccessible
 	public static final String RELATIONSHIPS = 'Relationships';
 	public static final String AFFILIATIONS = 'Affiliations';
 	public static final String PREFERRED_EMAIL = 'PreferredEmail';
+	public static final String GOVERNANCE_HUB = 'GovernanceHub';
+	public static final String ROLLUP_BUILDER = 'RollupBuilder';
+	public static final String PAYMENTS = 'Payments';
 
-	/** What a new install stores until first-run setup: no feature is on. */
-	public static final String NONE_ON = 'None';
-
-	/**
-	 * What first-run setup stores when the administrator finished it with every feature
-	 * unticked: still no feature on, but setup is done, so the window does not come back.
-	 * Turning any feature on later replaces it with that feature's key.
-	 */
-	public static final String NONE_CHOSEN = 'NoneChosen';
-
-	private static final String ON_KEY = 'Features_Turned_On__c';
-
-	/** Raised for a key that is not a Core feature. */
+	/** Raised for a key that is not a Core switch. */
 	public virtual class FeatureSwitchException extends Exception {
 	}
 
-	/** Raised for a feature that cannot be turned on yet; its message says why. */
+	/** Raised for a switch that cannot be turned on yet; its message says why. */
 	public class FeatureBlockedException extends FeatureSwitchException {
 	}
 
-	/** One feature: what it covers. */
+	/** One switch: its setting and what it covers. */
 	public class Item {
 		public String key;
-		public String kind;
-		/**
-		 * The access sets a feature carries: the BarnCRM Tab sets of a tool,
-		 * or the Households set of Household Upkeep. Given while the feature is on.
-		 */
-		public List<String> tabSets = new List<String>();
+		/** The checkbox setting's key on its Setting Definition row (`Households_Enabled__c`). */
+		public String settingKey;
 		/** The Automation Registry names a feature group runs. */
 		public List<String> automations = new List<String>();
-		/** The Setting Definition DeveloperNames hidden while the feature is off. */
+		/** The Setting Definition DeveloperNames hidden while the switch is off. */
 		public List<String> settingRows = new List<String>();
+		/** The module catalog row that counts only while the switch is on, or null. */
+		public String catalogRow;
+		/**
+		 * The catalog names of the modules the switch serves: until one of them is installed the
+		 * switch is hidden and counts as off. Empty for a switch that serves Core itself.
+		 */
+		public List<String> onlyWithModules = new List<String>();
 
-		Item(String key, String kind) {
+		Item(String key, String settingKey) {
 			this.key = key;
-			this.kind = kind;
+			this.settingKey = settingKey;
 		}
 
-		Item tabs(List<String> names) {
-			this.tabSets = names;
-			return this;
+		/** The Setting Definition DeveloperName of the switch: its key without `__c`. */
+		public String rowName() {
+			return settingKey.removeEndIgnoreCase('__c');
 		}
 
 		Item runs(List<String> names) {
@@ -89,20 +84,22 @@ public with sharing class FeatureSwitchService {
 			this.settingRows = names;
 			return this;
 		}
+
+		Item catalog(String rowName) {
+			this.catalogRow = rowName;
+			return this;
+		}
+
+		Item onlyWith(List<String> moduleNames) {
+			this.onlyWithModules = moduleNames;
+			return this;
+		}
 	}
 
-	/** The two tools, in the order General lists them. */
+	/** The five tools, in the order Getting Started lists them. */
 	public static List<Item> tools() {
 		return new List<Item>{
-			new Item(DATA_MANAGER, KIND_TOOL)
-				.tabs(
-					new List<String>{
-						TabAccessService.DATA_MANAGER_TAB,
-						TabAccessService.IMPORT_TAB,
-						TabAccessService.FIND_TAB,
-						TabAccessService.BULK_UPDATE_TAB
-					}
-				)
+			new Item(DATA_MANAGER, 'Data_Manager_Enabled__c')
 				.rows(
 					new List<String>{
 						'Import_Wizard',
@@ -114,23 +111,52 @@ public with sharing class FeatureSwitchService {
 						'Bulk_Chunk_Size',
 						'Bulk_Update_Run_Limit',
 						'Bulk_Delete_Run_Limit',
-						'Find_Export_Row_Limit',
-						'Backup_Runs_Kept',
-						'Backup_Remove_Sent_Files',
-						'Skip_Backup_Before_Archive'
+						'Find_Export_Row_Limit'
 					}
 				),
-			new Item(DUPLICATE_REVIEW, KIND_TOOL)
-				.tabs(new List<String>{ TabAccessService.DUPLICATE_MATCHING_TAB })
-				.rows(new List<String>{ 'Duplicate_Review' })
+			new Item(DUPLICATE_REVIEW, 'Duplicate_Manager_Enabled__c').rows(new List<String>{ 'Duplicate_Review' }),
+			new Item(GOVERNANCE_HUB, 'Governance_Hub_Enabled__c')
+				.catalog('CorporateHub')
+				.runs(new List<String>{ 'Data_Breach_Bell', 'Data_Subject_Request_Due' })
+				.rows(
+					new List<String>{
+						'CorporateHub_Reminders_Enabled',
+						'CorporateHub_Reminder_Days',
+						'CorporateHub_Acknowledgment_Days'
+					}
+				),
+			new Item(ROLLUP_BUILDER, 'Rollup_Builder_Enabled__c')
+				.catalog('Rollups')
+				.rows(
+					new List<String>{
+						'Rollup_Definitions',
+						'Rollup_Mode_Default',
+						'Rollup_Processing',
+						'Rollup_Nightly_Run_Hour',
+						'Rollup_Full_Recalc_Day',
+						'Rollup_Large_Parent_Hours'
+					}
+				),
+			new Item(PAYMENTS, 'Payments_Enabled__c')
+				.catalog('Payments')
+				.onlyWith(new List<String>{ 'Giving', 'Events', 'Memberships', 'Projects' })
+				.rows(
+					new List<String>{
+						'Payments_Processor',
+						'Payments_Mode',
+						'Payments_Currency',
+						'Payments_Recurring',
+						'Payments_Event_Retention_Days',
+						'Payments_Setup_Page'
+					}
+				)
 		};
 	}
 
-	/** The five Core feature groups, in the order General lists them. */
+	/** The five Core feature groups, in the order Getting Started lists them. */
 	public static List<Item> featureGroups() {
 		return new List<Item>{
-			new Item(HOUSEHOLD_UPKEEP, KIND_FEATURE)
-				.tabs(new List<String>{ TabAccessService.HOUSEHOLDS_SET })
+			new Item(HOUSEHOLD_UPKEEP, 'Households_Enabled__c')
 				.runs(
 					new List<String>{
 						'AccountTriggerHandler',
@@ -150,7 +176,7 @@ public with sharing class FeatureSwitchService {
 						'Informal_Greeting_Pattern'
 					}
 				),
-			new Item(ADDRESSES, KIND_FEATURE)
+			new Item(ADDRESSES, 'Addresses_Enabled__c')
 				.runs(
 					new List<String>{
 						'Account_Address_Capture',
@@ -168,11 +194,11 @@ public with sharing class FeatureSwitchService {
 						'Seasonal_Address_Job'
 					}
 				),
-			new Item(RELATIONSHIPS, KIND_FEATURE)
+			new Item(RELATIONSHIPS, 'Relationships_Enabled__c')
 				.runs(new List<String>{ 'Relationship_Reciprocal' })
 				.rows(new List<String>{ 'Relationship_Auto_Reciprocal' }),
-			new Item(AFFILIATIONS, KIND_FEATURE).runs(new List<String>{ 'Affiliation_Primary' }),
-			new Item(PREFERRED_EMAIL, KIND_FEATURE)
+			new Item(AFFILIATIONS, 'Affiliations_Enabled__c').runs(new List<String>{ 'Affiliation_Primary' }),
+			new Item(PREFERRED_EMAIL, 'Preferred_Email_Enabled__c')
 				.runs(
 					new List<String>{
 						'Preferred_Email_Contact',
@@ -183,15 +209,18 @@ public with sharing class FeatureSwitchService {
 		};
 	}
 
-	/** Every feature: the tools, then the groups. */
+	/** Every switch: the tools, then the groups. */
 	public static List<Item> all() {
 		List<Item> features = tools();
 		features.addAll(featureGroups());
 		return features;
 	}
 
-	/** The feature with this key, or null when there is none. */
+	/** The switch with this key, or null when there is none. */
 	public static Item item(String key) {
+		if (String.isBlank(key)) {
+			return null;
+		}
 		for (Item candidate : all()) {
 			if (candidate.key.equalsIgnoreCase(key)) {
 				return candidate;
@@ -200,73 +229,89 @@ public with sharing class FeatureSwitchService {
 		return null;
 	}
 
-	/**
-	 * Test seam: a test runs in an org whose list post-install never filled, so a blank list
-	 * reads as every feature on there unless a test of the blank list turns this off.
-	 */
-	@TestVisible
-	private static Boolean blankIsAllOnInTests = true;
-
-	/** The keys of the features that are on, lower case. */
-	public static Set<String> featuresOn() {
-		Set<String> keys = new Set<String>();
-		String stored = SettingsService.coreText('Features_Turned_On__c');
-		if (String.isBlank(stored)) {
-			if (Test.isRunningTest() && blankIsAllOnInTests) {
-				stored = String.join(allKeys(), ',');
-			} else {
-				return keys;
+	/** The switch whose setting has this key (any case), or null when there is none. */
+	private static Item itemForSetting(String settingKey) {
+		for (Item candidate : all()) {
+			if (candidate.settingKey.equalsIgnoreCase(settingKey)) {
+				return candidate;
 			}
 		}
-		for (String part : stored.split(',')) {
-			String key = part.trim();
-			if (String.isNotBlank(key) && key != NONE_ON && key != NONE_CHOSEN) {
-				keys.add(key.toLowerCase());
+		return null;
+	}
+
+	/**
+	 * Test seam: a test runs in an org that saved no settings, so a switch with no saved value
+	 * reads as on there, unless a test of the shipped default turns this off.
+	 */
+	@TestVisible
+	private static Boolean unsavedIsOnInTests = true;
+
+	/**
+	 * Test seam: Core's tests run where no module that a switch serves may be installed, so a
+	 * switch with `onlyWith` modules reads as shown there, unless a test of the hiding turns
+	 * this off.
+	 */
+	@TestVisible
+	private static Boolean onlyWithIsMetInTests = true;
+
+	/**
+	 * Whether the switch is on: shown (`isShown`) and its saved value, else its shipped default
+	 * (the Default Value of its Setting Definition row).
+	 */
+	public static Boolean isOn(String key) {
+		Item feature = item(key);
+		if (feature == null) {
+			return false;
+		}
+		Boolean saved = Test.isRunningTest() &&
+			unsavedIsOnInTests &&
+			!SettingStore.has(feature.rowName())
+			? true
+			: SettingsService.coreFlag(feature.settingKey);
+		return saved && isShown(feature);
+	}
+
+	/**
+	 * Whether the switch shows in BarnCRM Settings and Getting Started: always, unless it serves
+	 * only some modules (`onlyWith`) and none of them is installed.
+	 */
+	public static Boolean isShown(String key) {
+		Item feature = item(key);
+		return feature != null && isShown(feature);
+	}
+
+	private static Boolean isShown(Item feature) {
+		if (feature.onlyWithModules.isEmpty() || (Test.isRunningTest() && onlyWithIsMetInTests)) {
+			return true;
+		}
+		return ModuleDetectionService.anyModulePresent(feature.onlyWithModules);
+	}
+
+	/** The switches Getting Started and BarnCRM Settings show (`isShown`), in order. */
+	public static List<Item> shown() {
+		List<Item> found = new List<Item>();
+		for (Item feature : all()) {
+			if (isShown(feature)) {
+				found.add(feature);
+			}
+		}
+		return found;
+	}
+
+	/** The keys of the switches that are on, lower case. */
+	public static Set<String> featuresOn() {
+		Set<String> keys = new Set<String>();
+		for (Item feature : all()) {
+			if (isOn(feature.key)) {
+				keys.add(feature.key.toLowerCase());
 			}
 		}
 		return keys;
 	}
 
 	/**
-	 * Whether first-run setup is still to be finished as far as features go: the list holds
-	 * `None`, which only a new install stores.
-	 */
-	public static Boolean awaitingFirstRun() {
-		String stored = SettingsService.coreText('Features_Turned_On__c');
-		return stored != null && stored.trim() == NONE_ON;
-	}
-
-	/**
-	 * First-run setup's save: turns the ticked features on and always leaves the list saying
-	 * setup is done, as `NoneChosen` when nothing was ticked, so the window cannot loop.
-	 */
-	public static void finishFirstRun(Set<String> keys) {
-		Set<String> allowed = new Set<String>();
-		for (String key : keys == null ? new Set<String>() : keys) {
-			// A feature that cannot be turned on yet is left out rather than failing the save;
-			// its row says why.
-			if (blockedReason(key) == null) {
-				allowed.add(key);
-			}
-		}
-		if (!allowed.isEmpty()) {
-			turnOn(allowed);
-		}
-		if (awaitingFirstRun()) {
-			SettingsService.saveSystemValue(ON_KEY, NONE_CHOSEN);
-		}
-	}
-
-	/** Whether the feature is on. */
-	@NamespaceAccessible
-	public static Boolean isOn(String key) {
-		return String.isNotBlank(key) && featuresOn().contains(key.toLowerCase());
-	}
-
-	/**
-	 * Why the feature cannot be turned on now, or null. Household Upkeep waits while NPSP
-	 * households are in use, so NPSP and BarnCRM never both make
-	 * a household for the same person.
+	 * Why the switch cannot be turned on now, or null. Household Upkeep waits while NPSP
+	 * households are in use, so NPSP and BarnCRM never both make a household for the same person.
 	 */
 	public static String blockedReason(String key) {
 		if (String.isNotBlank(key) && key.equalsIgnoreCase(HOUSEHOLD_UPKEEP) && NpspHouseholdSource.householdsInUse()) {
@@ -275,126 +320,140 @@ public with sharing class FeatureSwitchService {
 		return null;
 	}
 
-	/** Turns one feature on, for good. Callers check Manage BarnCRM Settings first. */
-	@NamespaceAccessible
+	/** Turns one switch on. Callers check Manage BarnCRM Settings first. */
 	public static void turnOn(String key) {
 		turnOn(new Set<String>{ key });
 	}
 
 	/**
-	 * Turns features on, for good: lists them, switches on their automations and queues their
-	 * tabs. One already on changes nothing. Used by General and by first-run setup.
+	 * Turns switches on: saves each checkbox on, which runs `apply` inside the save. One
+	 * already on changes nothing. Used by Start BarnCRM in Getting Started.
 	 */
-	@NamespaceAccessible
 	public static void turnOn(Set<String> keys) {
-		Set<String> current = featuresOn();
-		List<Item> newlyOn = new List<Item>();
-		Set<String> newKeys = new Set<String>();
-		for (String key : keys) {
+		Map<String, Object> values = new Map<String, Object>();
+		for (String key : keys == null ? new Set<String>() : keys) {
 			Item feature = item(key);
 			if (feature == null) {
 				throw new FeatureSwitchException(BarnHelp.text('Core', 'Core_Feature_UnknownKeyError'));
 			}
-			String lower = feature.key.toLowerCase();
-			if (!current.contains(lower) && !newKeys.contains(lower)) {
-				String blocked = blockedReason(feature.key);
-				if (blocked != null) {
-					throw new FeatureBlockedException(blocked);
-				}
-				newlyOn.add(feature);
-				newKeys.add(lower);
-			}
+			values.put(feature.settingKey, true);
 		}
-		if (newlyOn.isEmpty()) {
-			return;
+		if (!values.isEmpty()) {
+			SettingsService.saveValues(values);
 		}
-		List<String> stored = new List<String>();
-		Boolean tabsChange = false;
-		for (Item feature : all()) {
-			String lower = feature.key.toLowerCase();
-			if (current.contains(lower) || newKeys.contains(lower)) {
-				stored.add(feature.key);
-			}
-		}
-		// The list is a store save, a setup operation: held back and sent after the switch
-		// records below, which the platform would refuse after it (mixed DML). It reads back at
-		// once. A caller already collecting (first-run setup) sends it with its own saves.
-		SettingsService.collectSaves();
-		try {
-			SettingsService.saveSystemValue(ON_KEY, String.join(stored, ','));
-			AutomationControl.clearCache();
-			Boolean defaultsEnsured = false;
-			for (Item feature : newlyOn) {
-				tabsChange = tabsChange || !feature.tabSets.isEmpty();
-				if (feature.automations.isEmpty()) {
-					continue;
-				}
-				if (!defaultsEnsured) {
-					AutomationControl.ensureDefaults();
-					defaultsEnsured = true;
-				}
-				for (String automation : feature.automations) {
-					AutomationControl.setEnabled(automation, true);
-				}
-			}
-			if (tabsChange) {
-				TabAccessService.requestSync();
-			}
-			// People added while household upkeep was off have no household: one batch gives
-			// them one, as the trigger would have (it never throws).
-			if (newKeys.contains(HOUSEHOLD_UPKEEP.toLowerCase())) {
-				HouseholdCatchUpBatch.enqueue();
-			}
-			SettingsService.sendCollected();
-		} finally {
-			SettingsService.stopCollecting();
-		}
-	}
-
-	/** Marks a new install: no feature on until first-run setup (`fillBlankList`). */
-	public static void markNewInstall() {
-		fillBlankList(true);
 	}
 
 	/**
-	 * Post-install's fill of a blank list: a new install stores `None`, no feature on until
-	 * first-run setup; an org already in use stores every feature's key, as it has run with them
-	 * on. A list that has a value is left as it is.
+	 * The switches a save changes, by key, with the value each takes: only those whose value
+	 * really changes, read against the value in force now. `values` is keyed by setting key.
 	 */
-	public static void fillBlankList(Boolean isNewInstall) {
-		if (String.isBlank(SettingsService.coreText('Features_Turned_On__c'))) {
-			SettingsService.saveBookkeeping(
-				new Map<String, Object>{ ON_KEY => isNewInstall ? NONE_ON : String.join(allKeys(), ',') }
-			);
+	public static Map<String, Boolean> changing(Map<String, Object> values) {
+		Map<String, Boolean> changes = new Map<String, Boolean>();
+		if (values == null || values.isEmpty()) {
+			return changes;
+		}
+		for (String settingKey : values.keySet()) {
+			Item feature = itemForSetting(settingKey);
+			if (feature == null) {
+				continue;
+			}
+			Boolean target = values.get(settingKey) == true;
+			if (target != isOn(feature.key)) {
+				changes.put(feature.key, target);
+			}
+		}
+		return changes;
+	}
+
+	/**
+	 * Refuses a save that turns on a switch that cannot be turned on yet (`blockedReason`),
+	 * before anything is written.
+	 */
+	public static void refuseIfBlocked(Map<String, Boolean> changes) {
+		for (String key : changes.keySet()) {
+			String blocked = changes.get(key) == true ? blockedReason(key) : null;
+			if (blocked != null) {
+				throw new FeatureBlockedException(blocked);
+			}
 		}
 	}
 
-	private static List<String> allKeys() {
-		List<String> keys = new List<String>();
-		for (Item feature : all()) {
-			keys.add(feature.key);
+	/**
+	 * What a switch change does, run inside the save once the new values read back: a group's
+	 * Automation Registry switches follow it on and off; turning Governance Hub on loads its
+	 * templates. Writes records, so the caller sends the store save after it (mixed DML). The jobs
+	 * that read the switch itself wait until the save is in effect (`SettingsService.afterSaved`):
+	 * the household catch-up, Rollup Builder's catch-up, and the permission sets of Governance
+	 * Hub, Rollup Builder and Payments.
+	 */
+	public static void apply(Map<String, Boolean> changes) {
+		if (changes == null || changes.isEmpty()) {
+			return;
 		}
-		return keys;
+		AutomationControl.clearCache();
+		Boolean defaultsEnsured = false;
+		for (String key : changes.keySet()) {
+			Item feature = item(key);
+			if (feature == null || feature.automations.isEmpty()) {
+				continue;
+			}
+			if (!defaultsEnsured) {
+				AutomationControl.ensureDefaults();
+				defaultsEnsured = true;
+			}
+			for (String automation : feature.automations) {
+				AutomationControl.setEnabled(automation, changes.get(key));
+			}
+		}
+		// Governance Hub's templates, owned by the person turning it on. It never throws.
+		if (changes.get(GOVERNANCE_HUB) == true) {
+			new CorporateHubPostInstall().runRecordSetup(UserInfo.getUserId());
+		}
 	}
 
-	/** The access sets (tab sets and the Households set) whose feature is on. */
-	public static Set<String> tabSetsOn() {
+	/**
+	 * The module catalog rows, lower case, of the switches that are off (a switch not shown is
+	 * off): the module seams and the access sync skip them (`ModuleExtensions`), their automations
+	 * stop (`AutomationControl`), and the module list leaves them out.
+	 */
+	public static Set<String> catalogRowsOff() {
 		Set<String> names = new Set<String>();
-		Set<String> turnedOn = featuresOn();
 		for (Item feature : all()) {
-			if (turnedOn.contains(feature.key.toLowerCase())) {
-				names.addAll(feature.tabSets);
+			if (feature.catalogRow != null && !isOn(feature.key)) {
+				names.add(feature.catalogRow.toLowerCase());
 			}
 		}
 		return names;
 	}
 
-	/** The automations, lower case, of the feature groups that are off. */
+	/**
+	 * The catalog rows of the switches that serve this module (`onlyWith`) and are on: a
+	 * module's install gives their permission sets too, since the switch shows from then on.
+	 */
+	public static List<String> catalogRowsServing(String moduleName) {
+		List<String> names = new List<String>();
+		if (String.isBlank(moduleName)) {
+			return names;
+		}
+		for (Item feature : all()) {
+			if (feature.catalogRow == null || !isOn(feature.key)) {
+				continue;
+			}
+			for (String served : feature.onlyWithModules) {
+				if (served.equalsIgnoreCase(moduleName)) {
+					names.add(feature.catalogRow);
+					break;
+				}
+			}
+		}
+		return names;
+	}
+
+	/** The automations, lower case, of the switches that are off. */
 	public static Set<String> automationsOff() {
 		Set<String> names = new Set<String>();
-		Set<String> turnedOn = featuresOn();
-		for (Item feature : featureGroups()) {
-			if (!turnedOn.contains(feature.key.toLowerCase())) {
+		for (Item feature : all()) {
+			if (!isOn(feature.key)) {
 				for (String automation : feature.automations) {
 					names.add(automation.toLowerCase());
 				}
@@ -403,15 +462,33 @@ public with sharing class FeatureSwitchService {
 		return names;
 	}
 
-	/** The Setting Definition DeveloperNames hidden because their feature is off. */
+	/**
+	 * The Setting Definition DeveloperNames hidden because their switch is off, and the switch
+	 * itself too when it is not shown (`isShown`).
+	 */
 	public static Set<String> hiddenSettingRows() {
 		Set<String> hidden = new Set<String>();
-		Set<String> turnedOn = featuresOn();
 		for (Item feature : all()) {
-			if (!turnedOn.contains(feature.key.toLowerCase())) {
+			if (!isShown(feature)) {
+				hidden.add(feature.rowName());
+				hidden.addAll(feature.settingRows);
+			} else if (!isOn(feature.key)) {
 				hidden.addAll(feature.settingRows);
 			}
 		}
 		return hidden;
+	}
+
+	/**
+	 * Refuses, with the words the tool's off panel shows, while the switch is off: called first
+	 * by a tool's entry points that change records, so turning the tool off stops them and not
+	 * only its pages. Reads stay open.
+	 */
+	public static void requireOn(String key) {
+		if (!isOn(key)) {
+			throw new FeatureSwitchException(
+				BarnHelp.text('Core', 'Core_Feature_ToolOff', new List<Object>{ FeatureController.nameOf(key) })
+			);
+		}
 	}
 }

@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8" ?>
-<StaticResource xmlns="http://soap.sforce.com/2006/04/metadata">
-  <cacheControl>Public</cacheControl>
-  <contentType>application/json</contentType>
-  <description>
-    ContactPoints help and guidance text in English. Read by
-    c/barnHelpText and the BarnHelp Apex class. Checked by scripts/ci/check-help-text.py.
-  </description>
-</StaticResource>

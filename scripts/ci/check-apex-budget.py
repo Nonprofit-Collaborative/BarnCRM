@@ -13,7 +13,7 @@ path, whose packages must still build and install together. CI runs on scratch o
 limit is 10,000,000, so no org test notices growth.
 
 Size is measured the way the org measures it (ApexClass.LengthWithoutComments): every
-character of a non-test class or trigger except comments. oi-test agreed within 2%.
+character of a non-test class or trigger except comments. A long-lived test org agreed within 2%.
 
 Deploys and package builds strip the leading indentation of every class and trigger (scripts/packaging/strip-apex-indent.py), so the measure, the caps and the
 targets below are the stripped size, which is what an org counts; the raw size of the
@@ -54,104 +54,77 @@ ORG_LIMIT = 6_000_000
 CAPS = {
     # Every number below is the stripped measure (indentation removed at deploy) plus a margin
     # of about 0.1 to 2 percent, set when the package last grew or shrank.
-    # Core holds the platform: settings, Error Log, Health Check seams, the Automation
-    # inventory, Radius Find, brands, engagement score, namespace readiness helpers, the
-    # archive and backup chains, and the extension seams the modules plug into. Optional
-    # pieces (Migration Assistant, Org Optimizer, Sample Data) live in their own packages
-    # to keep Core under its 2,000,000 target. A component may call only Apex in its own
-    # package, so Core carries @NamespaceAccessible twins of the calls other packages'
-    # components make into Core.
-    "core": 1_997_900,
-    # Rollups: the rollup engine, NPSP customizable rollup import, the large parent throttle,
-    # the processor request stamp and the nightly batch (weekly full sweep plus a nightly pass
-    # over what changed). Module wiring is Core's catalog data.
-    "rollups": 371_000,
-    # Giving: gifts, commitments, pledges, donor levels and the nightly donor pass, Edit Funds,
-    # Quick Gift Entry, Giving at a Glance, Thank-Yous, the Ask Pipeline, donation pages and
-    # portal payments, plus the gift mirrors, Campaign sync, the inbound gift API, the
-    # accounting export and the gift kits folded in from the Mirror package.
-    "giving": 802_000,
+    # Core holds the platform: settings, Error Log, Org Checkup (runner, checks, fixes and
+    # the Org Checkup page's controller), Sample Data (the loader, its stages, selector and
+    # controller), Automation Control, namespace readiness helpers, bulk
+    # delete and Archive by Query, and the extension seams the modules plug into. Governance
+    # Hub (boards, policies, compliance, agreements and the GDPR set) is a Core feature, off
+    # until turned on. Rollup Builder (the rollup engine, NPSP customizable rollup import, the
+    # large parent throttle, the processor request stamp and the nightly batch) is a Core tool,
+    # on by default. Payments (checkout, receiver, processing, Org Checkup, the Payments Setup
+    # page, Stripe subscriptions and Update Card, PayPal one-time orders, sharing through a
+    # group and a Queue Key on Payment_Event__c) is a Core tool shown once a module that charges
+    # is installed. Those two put Core above its 2,000,000 target; the cap is their combined
+    # measured size plus about 1,000. Optional pieces (Admin and Data Management) live in their
+    # own packages. A component may call only Apex in its own package,
+    # so Core carries @NamespaceAccessible twins of the calls other packages' components make
+    # into Core. The access sync walks every module as one chained job, so the nightly run's
+    # access step queues one job, and switch jobs start once their settings save is in effect.
+    "core": 2_333_300,
+    # Nonprofit: six areas in one package.
+    # Fundraising: gifts, commitments, pledges, donor levels and the nightly donor pass, Edit
+    # Funds, Quick Gift Entry, Giving at a Glance, Thank-Yous, the Ask Pipeline, donation pages
+    # and portal payments, plus the gift mirrors, Campaign sync, the inbound gift API, the
+    # accounting export, the gift kits, the Nonprofit Cloud relations kit and the household drift report.
     # Volunteers: Log Hours, Create Shifts Now, letters, the shift waitlist, groups and standing
     # sign-ups, the thank-you run, the minors check, public shift pages, shift and profile
     # forms, and sample volunteer profiles.
-    "volunteers": 216_100,
     # Programs: the Record Service action, repeating session schedules, program capacity and
     # the waitlist.
-    "programs": 148_900,
     # Logic models: the assumption evidence log, evidence on each arrow and the PDF method.
-    "logicmodels": 60_600,
-    # Funders: grant management with the Grant Finder, checklists, documents, budget lines and
+    # Grants: grant management with the Grant Finder, checklists, documents, budget lines and
     # renewals, Undo for Mark Received and Mark Submitted, and the award period.
-    "funders": 106_800,
-    # Forms engine and builder: submit service, server rules, thin controllers, public forms
-    # (guest intake, allowlist, processor, REST), files and save for later, save-for-later caps,
-    # and the guard that lets only a Forms administrator delete a form with submissions.
-    "forms": 88_900,
-    # Contact Point Sync: the page and backfill, person account and household-move sync, large
-    # saves queued, and the erasure start seam.
-    "contactpoints": 55_900,
+    # Scholarships and Outbound Grants: reviews, awards, form intake, portal actions, reminders,
+    # the payment rule and the page controller, plus the review and requirement DTOs.
+    # Fundraising Settings, money from other modules as gifts, Grants Home setup tiles.
+    "nonprofit": 1_380_000,
+    # Forms and Portals. Forms: the engine and builder, submit service, server rules, thin
+    # controllers, public forms (guest intake, allowlist, processor, REST), files and save for
+    # later, save-for-later caps, and the guard that lets only a Forms administrator delete a
+    # form with submissions. Portal Builder: sign-in, sessions, template checks and the
+    # person-scoped portal API (the API is the security boundary, so every check stays in Apex).
+    "forms": 144_100,
     # Event Management: events, tickets, agenda and speakers, registration, seating, badges,
     # surveys, calendar, public pages, paid registration through Payments, proposal scoring,
-    # session ratings, attendee app actions, budget, venue and room fills, speaker checklist,
-    # booth scans and agenda picks.
-    "events": 210_800,
-    # Portal Builder: sign-in, sessions, template checks and the person-scoped portal API (the
-    # API is the security boundary, so every check stays in Apex).
-    "portal": 55_200,
-    # Corporate Hub: the policy, compliance, reminder and template services, the page
-    # controller, board governance, the GDPR set (processing activity templates, DPIA, request
-    # and breach reminders, the erasure link) and the quorum warning.
-    "corporatehub": 52_100,
-    # Payments: checkout, receiver, processing, Health Check, the Payments Setup page,
-    # subscriptions for Stripe and PayPal, Update Card, PayPal plan reuse, Named Credentials
-    # checks, the receiver's address token, sharing through a group, the privacy preset, and a
-    # Queue Key on Payment_Event__c so the queue read uses an index.
-    "payments": 81_700,
-    # LWC Builder: the builder and renderer controller, the App Builder picklist, access sync
-    # and post-install, charts by two groupings and three totals.
-    "lwcbuilder": 16_800,
-    # Scholarships and Outbound Grants: reviews, awards, form intake, portal actions, reminders,
-    # the payment rule and the page controller, plus the review and requirement DTOs. A Declined
-    # or Cancelled award refuses Build Schedule and Paid; kept form links are renewed weekly.
-    "scholarships": 46_800,
-    # Territory Management: access sync, post-install, routing, the run batch, the page
-    # controller and the nightly step. The page checks Territory Admin before reading the Run
-    # Log in system mode.
-    "territory": 27_250,
+    # budget, venue and room fills and the speaker checklist, and paid tickets told to
+    # Fundraising as gifts. The payment listener applies a whole run of payments at once (one
+    # query per object), which keeps 50 abandoned checkouts inside the SOQL limit.
+    "events": 179_000,
     # Memberships: terms, renewals, the nightly run, payment links, the Essentials kit, portal
-    # and erasure seams, certifications.
-    "memberships": 42_200,
+    # and erasure seams, and online dues told to Fundraising as gifts.
+    "memberships": 38_800,
     # Project Management: access sync, post-install, health, templates, reporting and the page
     # controller, the PSA model (rates, entry handler, timesheet and approvals, staffing,
     # billing, Pay Online through Payments, financials and recognized revenue), and requests
-    # and issues with the org-to-org request API.
-    "projects": 123_700,
-    # Address Verification: the Smarty and Google lookups, the handler, the job, the setup page
-    # controller and Health Check, Named Credentials checks, and no queued lookup for a saver
-    # without principal access.
-    "addressverification": 23_600,
-    # Advanced Reporting: one query service (allow-listed by describe, user mode, binds only,
-    # aggregates and keyset pages), the library of saved reports and dashboards as Files with
-    # their sharing, and post-install.
-    "reporting": 28_600,
-    # BarnCRM Connector: Connections on External and Named Credentials, recipes and runs, flow
+    # and issues.
+    "projects": 114_800,
+    # BarnCRM Integration Builder: Connections on External and Named Credentials, recipes and runs, flow
     # actions, the recipe clock (lane heartbeat, Schedule and Record Change triggers, retries
     # with backoff and auto-pause), Load Rows with an Import Template, webhooks in and out, the
     # App Poll trigger, the erasure path, the backup destination and storage services, and the
     # full administrator check.
     "connector": 271_000,
-    # Mirror: the Case bridge to a service provider (hourly), the Nonprofit Cloud household and
-    # relationships kits, and the drift finding. The gift mirrors live in the giving package.
-    "mirror": 30_100,
-    # Migration: the Migration Assistant (kits, runs, the staging job, its controller) and the
-    # NPSP and Nonprofit Cloud household adoption and undo, with the post-install.
-    "migration": 54_000,
-    # Org Optimizer: Health Check's runner, checks, controller and last run, and every Org
-    # Optimizer section's controllers and services, with the post-install.
-    "orgoptimizer": 218_000,
-    # Sample Data: the loader, its stages, selector and controller, the package host and the
-    # post-install.
-    "sampledata": 28_200,
+    # Admin and Data Management: Org Optimizer (the page's badge controller, every section's
+    # controllers and services, the archive and backup chains, the archive viewer and restore,
+    # similar-name pairing, Auto-Merge and Merge Records); Advanced Reporting (one query service
+    # allow-listed by describe, user mode, binds only); Address Verification (the Smarty
+    # lookups, the handler, the job, the setup page controller and Org Checkup); the Migration
+    # Assistant (kits, runs, the staging job) and the NPSP and Nonprofit Cloud household
+    # adoption and undo, with the Nonprofit Cloud household source beside them (so the
+    # conversion needs no BarnCRM Nonprofit); each area's post-install; Org Optimizer's storage
+    # and unused setup findings in Org Checkup. Its help text now reads from its own catalog
+    # (BarnHelp_AdminData), so each of about 480 calls names 'AdminData' instead of 'Core'.
+    "admindata": 384_500,
 }
 # Full suite means Core and every module in one development org. The target is
 # informational; the ceiling fails the check.

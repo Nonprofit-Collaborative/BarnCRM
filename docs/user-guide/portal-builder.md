@@ -41,11 +41,6 @@ Whatever the portal, a person sees and changes only their own records.
   arrive Submitted, or Approved if your organization does not require approval, and appear on
   **Approve Hours** like any entry. A person cannot edit hours after saving: change them from
   Salesforce. A cancelled sign-up shows on the shift's Sign-ups panel as Cancelled.
-- **Speaker portal.** Speakers choose an open event and start a proposal, which appears on the
-  event's **Applications** tab as Submitted with a title like "New proposal for" the event until
-  they write their own title and abstract. They can edit it and withdraw it until it is decided,
-  see every proposal's decision, see their sessions, and update their speaker details. Their
-  sessions appear as soon as you assign them, with the session's time and room.
 - **Donor portal.** Donors see their giving totals, pledge balance, gifts, pledges and issued
   receipts, and can change their phone and mailing address. They cannot give, edit gifts or
   download receipts through it; BarnCRM takes no payments.
@@ -53,20 +48,6 @@ Whatever the portal, a person sees and changes only their own records.
   application on the cycle; they complete it through its form link, and it becomes Submitted when
   the form arrives. They can withdraw it until it is decided, accept an offered award, and open
   report forms for the reports and conditions they owe.
-- **Attendee app.** Attendees of your events see the agenda and build their own, add it to their
-  phone's calendar, rate sessions, see announcements, sponsors and the venue map, and, if they
-  choose to be listed, find and connect with each other. Picks show on each session's **Agenda
-  Picks**; ratings arrive anonymous like any session rating. Messages work only if your admin
-  turned them on, and only between people who accepted each other.
-- **Sponsor portal.** Sponsor contacts and booth staff scan attendees' badges. Only attendees who
-  chose to share their details become leads; download a sponsor's leads from the event's
-  **Sponsors** tab. The Scan button reads a code with the camera in Chrome and Edge; iPhone
-  Safari and Firefox cannot, so type the code there.
-- **Service portal.** People in your programs see their enrollments, services, upcoming sessions,
-  goals and referrals, and update their phone and address. They never see case notes.
-- **Partner portal.** Staff of partner organizations see the referrals you shared with their
-  organization, and, where your organization uses Grants, the grants they are the contact for and
-  the reports you submitted.
 
 ## When Someone Cannot Sign In
 

@@ -1,7 +1,7 @@
 # Adopting Your NPSP Households
 
 **Feature:** Adopt NPSP households
-**Package:** BarnCRM Migration (the adoption tool and its undo); Core (NPSP detection and the
+**Package:** BarnCRM Admin and Data Management (the adoption tool and its undo); Core (NPSP detection and the
 Households guard)
 
 This page applies only to an org with the Nonprofit Success Pack (NPSP). In any other org,
@@ -33,10 +33,9 @@ a whole adoption later.
 
 ## How to Turn It On
 
-Install the optional **BarnCRM Migration** package (see [Installing](installing.md)). The
+Install the optional **BarnCRM Admin and Data Management** package (see [Installing](installing.md)). The
 **Adopt NPSP Households** section then appears under **Households** on the **Migration
-Assistant** tab when BarnCRM detects NPSP in your org, when the coexistence mode is NPSP
-coexistence, or when households were adopted before (so an undo is never hidden). Keep the
+Assistant** tab when BarnCRM detects NPSP in your org, or when households were adopted before (so an undo is never hidden). Keep the
 package installed for as long as you may want to undo an adoption (see
 [Migration Assistant](migration-assistant.md#when-you-are-done)).
 
@@ -59,7 +58,7 @@ There is nothing to do in Salesforce Setup.
 Maria's org has had NPSP for six years and holds 3,214 household accounts. She has just
 installed BarnCRM.
 
-1. Maria installs BarnCRM Migration, opens the **BarnCRM Admin Console** app and clicks the
+1. Maria installs BarnCRM Admin and Data Management, opens the **BarnCRM Admin Console** app and clicks the
    **Migration Assistant** tab.
 2. Under **Households**, the **Adopt NPSP Households** section says **3,214 NPSP households can be adopted** and lists the first ten: each household's name,
    its NPSP formal and informal greetings, its primary contact and how many contacts it has.
@@ -82,8 +81,8 @@ contact and custom name go back to what they were.
 
 ## Then Turn On Households
 
-While NPSP households are in use, BarnCRM's **Households** cannot be turned on: its row
-on **General** (and in first-run setup) says why, and **Turn On** is not offered. Otherwise a
+While NPSP households are in use, BarnCRM's **Households** cannot be turned on: saving **Turn
+on households** says why, and Start BarnCRM does not offer it. Otherwise a
 new person could get a BarnCRM household and an NPSP household at once, and NPSP's household
 rollups, soft credits and Opportunity accounts would drift apart from BarnCRM's.
 
@@ -98,12 +97,11 @@ When you are ready for BarnCRM to keep your households:
 1. Adopt every NPSP household (above), until the section says none are left.
 2. In NPSP Settings, **People**, **Account Model**, set **Account Model** to **One-to-One** or
    **Individual**, and save. BarnCRM cannot change NPSP's settings for you.
-3. In BarnCRM Settings, **General**, choose **Turn On** in the **Households** row.
+3. In BarnCRM Settings, **People and Households**, tick **Turn on households** and save.
 
-An org upgraded with Households already on keeps it on, and its row shows the same
-explanation until both are done, so you know to finish them. Health Check also watches for it:
+An org that already has Households on keeps it on. Org Checkup watches for it:
 if Households is on and NPSP households come into use afterwards, it reports **NPSP and
-BarnCRM Both Make Households** with a button to this panel (with BarnCRM Migration installed)
+BarnCRM Both Make Households** with a button to this panel (with BarnCRM Admin and Data Management installed)
 or to **General** (without it).
 
 ## Names and Greetings
@@ -123,7 +121,7 @@ the record type it had before, BarnCRM's two greetings, the primary contact and 
 setting. It does not put back the member count, which NPSP does not use.
 
 A household is not put back when it was deleted since, when it is no longer a BarnCRM household,
-or when you cannot edit it. Each adopted account has a **Run Log** record of Kind **Household
+or when you cannot edit it. Each adopted account has a **Job Run** record of Kind **Household
 Adoption** (BarnCRM Admin can report on them), which says **Undone** or **Not Restored**. When an undo
 finishes, the Error Log has one Warning entry per reason a household was not put back, with how many
 households it covers.
@@ -151,7 +149,7 @@ more; run it again for the rest. Each run is undone on its own.
 **Expecting it in an org without NPSP.** The section is not shown, and there is nothing to
 adopt.
 
-**Uninstalling BarnCRM Migration too soon.** The adopted households stay BarnCRM households,
+**Uninstalling BarnCRM Admin and Data Management too soon.** The adopted households stay BarnCRM households,
 but undo goes with the package. Keep it installed until you are sure.
 
 ## What Cannot Be Proven Without NPSP

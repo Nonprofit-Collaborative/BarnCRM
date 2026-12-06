@@ -17,13 +17,15 @@ const SETUP_PATHS = Object.freeze({
   objectManager: '/lightning/setup/ObjectManager/home',
   orgWideAddresses: '/lightning/setup/OrgWideEmailAddresses/home',
   permissionSets: '/lightning/setup/PermSets/home',
+  sites: '/lightning/setup/CustomDomain/home',
   users: '/lightning/setup/ManageUsers/home'
 });
 
 /** The Setup page for each read-only value from Setup, by its Setting_Key__c. */
 const SETUP_VALUE_PATHS = Object.freeze({
   name: SETUP_PATHS.companyInformation,
-  fiscalyearstartmonth: SETUP_PATHS.fiscalYear
+  fiscalyearstartmonth: SETUP_PATHS.fiscalYear,
+  sites: SETUP_PATHS.sites
 });
 
 /** The path for a key, or undefined when the key is unknown (the caller then shows no link). */

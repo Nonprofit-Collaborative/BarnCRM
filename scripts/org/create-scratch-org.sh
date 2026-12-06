@@ -184,12 +184,12 @@ fi
 # features; there is no scratch-org setting that removes them. So the platform-only shape
 # cannot be verified simply by inspecting what exists in the org. Instead we verify it two ways:
 #   (a) a CI static check (scripts/ci/check-standard-objects.sh) that fails if any file under
-#       packages/core (or any other non-Mirror package) references a Sales/Service/Industries
+#       packages/core (or any package, outside its listed dynamic classes) references a Sales/Service/Industries
 #       object, so the source itself never depends on what a real Platform-only org lacks; and
 #   (b) here, at org-creation time for the platform-only shape only: we create a user with the
 #       "Salesforce Platform" user license and the "Standard Platform User" profile, then assign
 #       every Core permission set to that user, except the optional sets that only a Salesforce
-#       license can hold (Duplicate Review, Access Manager). Salesforce
+#       license can hold (Duplicate Manager, Access Manager). Salesforce
 #       refuses a set that grants an object or user permission that license cannot have, which
 #       is exactly the signal we want. scripts/org/check-platform-license.sh does this, tries
 #       every set, names every refusal, and can be rerun on an existing org.

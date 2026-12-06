@@ -9,7 +9,8 @@ token in `sf org create scratch --json` output is never echoed or written.
 Subcommands (all print to stdout, tab separated, one item per line):
   namespace   --project P                       the namespace (may be empty)
   packages    --project P --root R --select S   key, package name, path, install handler
-                                                class (or -), in dependency order; S is
+                                                class (or -), the catalog keys its setup
+                                                covers (comma list, or -), in dependency order; S is
                                                 "all" or a comma list, dependencies added
   dependents  --project P --key K --select S    selected packages that need K (any depth)
   shape       --root R NAME                     definition file, edition, org name
@@ -44,8 +45,7 @@ SHAPES = {
 # writes, per package. A package with no sample data has no entry.
 COUNTED = {
     "core": ["Account", "Contact", "Household_Member__c", "Relationship__c", "Affiliation__c"],
-    "giving": ["Gift__c", "Gift_Allocation__c", "Fund__c"],
-    "volunteers": ["Volunteer_Hours__c", "Volunteer_Job__c"],
+    "nonprofit": ["Gift__c", "Gift_Allocation__c", "Fund__c", "Volunteer_Hours__c", "Volunteer_Job__c"],
 }
 
 ID_04T = re.compile(r"^04t[0-9A-Za-z]{12}([0-9A-Za-z]{3})?$")
@@ -120,13 +120,38 @@ def select(project, wanted):
 
 
 def install_handler(root, path):
-    """The class in a package that implements InstallHandler, or None."""
+    """The class in a package that implements InstallHandler, or None. A package that holds
+    several (one per area) names its own `<Folder>PostInstall`, which runs the others."""
+    found = []
     for cls in sorted(glob.glob(os.path.join(root, path, "main", "default", "classes", "*.cls"))):
         with open(cls, encoding="utf-8") as handle:
             text = handle.read()
         if re.search(r"\bclass\s+\w+\s+implements\s+[^{]*\bInstallHandler\b", text):
-            return os.path.basename(cls)[:-4]
-    return None
+            found.append(os.path.basename(cls)[:-4])
+    own = os.path.basename(path.rstrip("/")).lower() + "postinstall"
+    for name in found:
+        if name.lower() == own:
+            return name
+    return found[0] if found else None
+
+
+def setup_keys(root, path, handler):
+    """The module catalog keys whose setup Finish Setup runs for this package: the handler's
+    own key when the catalog has it, otherwise every catalog row the package folder holds."""
+    if not handler:
+        return []
+    own = handler[: -len("PostInstall")] if handler.endswith("PostInstall") else handler
+    folder = os.path.basename(path.rstrip("/"))
+    rows = {}
+    pattern = os.path.join(root, "packages", "core", "main", "default", "customMetadata", "BarnCRM_Module.*.md-meta.xml")
+    for row in sorted(glob.glob(pattern)):
+        key = os.path.basename(row)[len("BarnCRM_Module."): -len(".md-meta.xml")]
+        with open(row, encoding="utf-8") as handle:
+            match = re.search(r"Package_Folder__c</field>\s*<value[^>]*>([^<]*)<", handle.read())
+        rows[key] = match.group(1) if match else ""
+    if own in rows or folder == "core":
+        return [own]
+    return [key for key, where in rows.items() if where == folder] or [own]
 
 
 def class_file(root, project, name):
@@ -149,7 +174,9 @@ def cmd_packages(args):
         print("added because a chosen package needs them: " + ", ".join(added), file=sys.stderr)
     for key in keys:
         d = entries[key]
-        print("\t".join([key, d.get("package", key), d["path"], install_handler(args.root, d["path"]) or "-"]))
+        handler = install_handler(args.root, d["path"])
+        keys_to_set_up = ",".join(setup_keys(args.root, d["path"], handler)) or "-"
+        print("\t".join([key, d.get("package", key), d["path"], handler or "-", keys_to_set_up]))
 
 
 def cmd_dependents(args):

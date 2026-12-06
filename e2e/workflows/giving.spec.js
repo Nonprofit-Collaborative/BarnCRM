@@ -1,6 +1,6 @@
 // Giving (Fundraising) journeys: a gift batch entered and posted, a receipt issued for a
 // donor's gift, letter thank-yous produced and marked sent, and the runs those make showing in
-// the Run Log. No email is sent: the thank-you test uses a letter rule only and never presses
+// Job History. No email is sent: the thank-you test uses a letter rule only and never presses
 // Send Emails Now.
 //
 // The screens whose Apex takes its input as JSON text (a namespaced org fills an Apex-class
@@ -8,17 +8,18 @@
 // Ask, New Commitment's preview and save, a gift's fund split, and a stewardship plan template
 // with a step.
 //
-// The Run Log tests find each run's row (Core Merge_Journal__c, labeled Run Log, with Kind__c)
-// on the Run Log tab in BarnCRM Fundraising, in the list view for its kind. They skip when that
-// tab is not in the org.
+// The Job History tests find each run's row (Core Merge_Journal__c, labeled Job Run, with
+// Kind__c) on the Job History tab in BarnCRM Fundraising and in the list view for its kind.
+// They skip when that tab is not in the org.
 
 const { test, expect, skipUnlessInOrg } = require('../fixtures');
 const {
   ADMIN_APP,
+  JOB_HISTORY_TAB,
   RUN_LOG,
   RUN_LOG_APP: APP,
   choose,
-  expectInRunLog,
+  expectInJobHistory,
   frontWorkspaceTab,
   openRecord,
   openSettings,
@@ -167,7 +168,7 @@ async function produceLetters(sf, api, data) {
   });
   const [donor] = twoDonors(api, data);
   const giftId = gift(api, data, donor, amount);
-  data.sweep('thank-yous', `SELECT Id FROM Acknowledgment__c WHERE Gift__c = '${giftId}'`, {
+  data.sweep('thank-yous', `SELECT Id FROM Message_Log__c WHERE Gift__c = '${giftId}'`, {
     optional: true
   });
 
@@ -404,7 +405,7 @@ test('Giving: create a stewardship plan template with a step', async ({
   api,
   data
 }, testInfo) => {
-  skipUnlessInOrg(org, ADMIN_APP, 'Stewardship_Plans');
+  skipUnlessInOrg(org, ADMIN_APP, 'Fundraising_Settings');
   const name = data.marker;
   // The steps go with their template; swept on their own too, in case they do not.
   data.sweep(
@@ -417,7 +418,7 @@ test('Giving: create a stewardship plan template with a step', async ({
     { optional: true }
   );
 
-  await sf.open(ADMIN_APP, '/n/Stewardship_Plans');
+  await sf.open(ADMIN_APP, '/n/Fundraising_Settings?c__panel=stewardship');
   const main = sf.main();
   await main.locator('[data-id="new-plan"]').getByRole('button').click();
   const planForm = main.locator('[data-id="plan-form"]');
@@ -453,16 +454,16 @@ test('Giving: create a stewardship plan template with a step', async ({
   await sf.expectHealthy(testInfo);
 });
 
-test.describe('Run Log', () => {
-  test('Giving: a year end statement run shows in the Run Log', async ({
+test.describe('Job History', () => {
+  test('Giving: a year end statement run shows in Job History', async ({
     sf,
     org,
     api,
     data
   }, testInfo) => {
     test.slow();
-    skipUnlessInOrg(org, APP, RUN_LOG);
-    skipUnlessInOrg(org, ADMIN_APP, 'Receipts');
+    skipUnlessInOrg(org, APP, JOB_HISTORY_TAB);
+    skipUnlessInOrg(org, ADMIN_APP, 'Fundraising_Settings');
     const since = sinceNow();
     data.sweep(
       'Receipt Run rows made by this test',
@@ -471,7 +472,7 @@ test.describe('Run Log', () => {
 
     // A statement year with no gifts in it: the run issues nothing, so no statement is made
     // (statements cannot be deleted).
-    await sf.open(ADMIN_APP, '/n/Receipts');
+    await sf.open(ADMIN_APP, '/n/Fundraising_Settings?c__panel=receipts');
     const main = sf.main();
     await main.getByRole('tab', { name: 'Year End Statements' }).click();
     // The box comes filled with last year, shown as "2,025", and a number box cannot be
@@ -495,18 +496,18 @@ test.describe('Run Log', () => {
       { timeout: 240_000, interval: 10_000, message: 'the statement run to finish' }
     );
 
-    await expectInRunLog(sf, api, 'Receipt Run', since);
+    await expectInJobHistory(sf, api, 'Receipt Run', since);
     await sf.expectHealthy(testInfo);
   });
 
-  test('Giving: a thank-you letter run shows in the Run Log', async ({
+  test('Giving: a thank-you letter run shows in Job History', async ({
     sf,
     org,
     api,
     data
   }, testInfo) => {
     test.slow();
-    skipUnlessInOrg(org, APP, RUN_LOG);
+    skipUnlessInOrg(org, APP, JOB_HISTORY_TAB);
     skipUnlessInOrg(org, APP, 'Acknowledgments');
     const since = sinceNow();
     data.sweep(
@@ -517,7 +518,7 @@ test.describe('Run Log', () => {
     // Mark the letters sent, so the test's gift leaves the queue before it is deleted.
     await sf.main().locator('[data-id="mark-sent"]').first().getByRole('button').click();
 
-    await expectInRunLog(sf, api, 'Acknowledgment Run', since);
+    await expectInJobHistory(sf, api, 'Acknowledgment Run', since);
     await sf.expectHealthy(testInfo);
   });
 });

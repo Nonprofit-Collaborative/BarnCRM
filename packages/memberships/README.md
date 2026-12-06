@@ -1,18 +1,19 @@
 # BarnCRM Memberships
 
-Optional module, both editions, depending on Core only.
-Members (people, households, organizations) with one `Membership_Term__c` per term at a
-`Membership_Level__c`, benefits per level (`Membership_Benefit__c`), renewals by hand, from Fundraising
-gifts and recurring gifts (read by name when Fundraising is installed) and from online payments
-through BarnCRM Payments (`PaymentsApi`, found by name), lapse handling and optional renewal
-reminders in one nightly step, a member directory portal template
-(`portal-client/templates/member.json`) and a Migration Assistant kit for Memberships Essentials.
+Members (people, households, organizations) with one term per period at a membership level,
+renewals by hand, from Fundraising gifts and recurring gifts and from online payments, lapse
+handling and renewal reminders, a member directory portal template and a Migration Assistant kit
+for Memberships Essentials. Fundraising is read by name when installed, and Core's Payments while it is turned on. Its object
+names differ from Memberships Essentials' (`Membership__c`) so both can be deployed unpackaged into
+one org.
 
-Object names differ from Memberships Essentials' (`Membership__c`) on purpose: both are
-unpackaged today, so a shared name would collide on deploy.
+## Depends On
 
-No app of its own: the catalog row's `App_Name__c` is `BarnCRM_Members_Partners` (a Core app,
-shown by the Memberships permission sets), so `scripts/org/module-app-tabs.py` adds
-`Staff_Tabs__c` there first and `Admin_Tabs__c` to BarnCRM Admin Console and that app.
+- BarnCRM Core
 
-Admin guide: `docs/admin-guide/memberships.md`.
+## Links
+
+- Admin Guide: [Memberships](../../docs/admin-guide/memberships.md)
+- Feature catalog: [Memberships](../../docs/barncrm-features.md#memberships)
+- Contributor guide: [CI](../../docs/contributor-guide/ci.md),
+  [Migration kit](../../docs/contributor-guide/migration-kit.md)

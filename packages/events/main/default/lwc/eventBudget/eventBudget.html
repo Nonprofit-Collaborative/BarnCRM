@@ -155,6 +155,11 @@
         <p class="slds-text-color_weak slds-var-m-top_x-small" data-id="registrations-paid">
           {registrationsText}
         </p>
+        <template lwc:if={hasAppeal}>
+          <p class="slds-var-m-top_x-small" data-id="appeal-raised">
+            <a href={appealHref}>{appealText}</a>
+          </p>
+        </template>
       </template>
     </div>
   </template>

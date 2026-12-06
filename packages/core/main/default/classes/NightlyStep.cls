@@ -13,9 +13,25 @@ public with sharing class NightlyStep {
 	@NamespaceAccessible
 	public final String key;
 
-	/** The step's name as an administrator reads it, from a custom label. */
+	/**
+	 * The step's name as an administrator reads it, from a custom label or a help catalog. A
+	 * catalog entry is read the first time the name is asked for, so building every step to
+	 * find one of them loads no catalog.
+	 */
 	@NamespaceAccessible
-	public final String label;
+	public String label {
+		get {
+			if (labelText == null && helpPackage != null) {
+				labelText = BarnHelp.text(helpPackage, helpKey);
+			}
+			return labelText;
+		}
+		private set;
+	}
+
+	private String labelText;
+	private final String helpPackage;
+	private final String helpKey;
 
 	/** Minutes after midnight: the step's place in the run and the earliest it starts. */
 	@NamespaceAccessible
@@ -52,7 +68,22 @@ public with sharing class NightlyStep {
 	@NamespaceAccessible
 	public NightlyStep(String key, String label, Integer hour, Integer minute, Schedulable work) {
 		this.key = key;
-		this.label = label;
+		this.labelText = label;
+		this.minute = hour * 60 + minute;
+		this.work = work;
+	}
+
+	/**
+	 * The same, with the name read from a package's help catalog the first time it is asked for.
+	 *
+	 * @param helpPackage the catalog's package name, as `BarnHelp.text` takes it
+	 * @param helpKey the entry that holds the step's name
+	 */
+	@NamespaceAccessible
+	public NightlyStep(String key, String helpPackage, String helpKey, Integer hour, Integer minute, Schedulable work) {
+		this.key = key;
+		this.helpPackage = helpPackage;
+		this.helpKey = helpKey;
 		this.minute = hour * 60 + minute;
 		this.work = work;
 	}

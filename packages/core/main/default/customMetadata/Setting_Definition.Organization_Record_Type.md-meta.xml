@@ -11,6 +11,22 @@
     <value xsi:type="xsd:string">General</value>
   </values>
   <values>
+    <field>Group__c</field>
+    <value xsi:type="xsd:string">Organization</value>
+  </values>
+  <values>
+    <field>Box__c</field>
+    <value xsi:type="xsd:string">Preferences</value>
+  </values>
+  <values>
+    <field>Section_Icon__c</field>
+    <value xsi:type="xsd:string">utility:settings</value>
+  </values>
+  <values>
+    <field>Section_Order__c</field>
+    <value xsi:type="xsd:double">10</value>
+  </values>
+  <values>
     <field>Module__c</field>
     <value xsi:type="xsd:string">Core</value>
   </values>
@@ -26,7 +42,7 @@
     <field>Description__c</field>
     <value
       xsi:type="xsd:string"
-    >Accounts of this record type are treated as organizations. On install BarnCRM picks one your org already has, or No record type when it has none. Where your org has none, BarnCRM Organization, which BarnCRM ships and gives to nobody, is offered too: choose it, then give it to the people who create organizations. A household or person account record type is never offered. Accounts keep their record type when you change this; only which accounts count as organizations changes.</value>
+    >Accounts of this record type are treated as organizations. On install BarnCRM picks one your org already has. Where your org has none of its own, organizations use BarnCRM Organization, which BarnCRM ships and its role permission sets give. No record type is offered only when your org has none of its own and BarnCRM Organization is inactive. A household or person account record type is never offered. Accounts keep their record type when you change this; only which accounts count as organizations changes.</value>
   </values>
   <values>
     <field>Help_Path__c</field>

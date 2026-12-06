@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
   <hasActivationRequired>false</hasActivationRequired>
-  <label>BarnCRM Connector Viewer</label>
+  <label>BarnCRM Integration Builder Viewer</label>
   <description>
-    Reads BarnCRM Connector recipes and their Run History on Super Connector, without changing,
+    Reads BarnCRM Integration Builder recipes and their Run History on Integration Builder, without changing,
     running or publishing anything.
   </description>
   <applicationVisibilities>

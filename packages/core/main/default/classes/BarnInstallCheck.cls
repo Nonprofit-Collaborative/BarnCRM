@@ -16,8 +16,8 @@
  */
 global with sharing class BarnInstallCheck {
 	/**
-	 * Runs every Health Check. Returns `available` (Boolean, false when the Org Optimizer module,
-	 * which holds Health Check, is not installed), `findings` (Integer, how many), `errors`
+	 * Runs every Org Checkup. Returns `available` (Boolean, always true; kept for callers that
+	 * read it), `findings` (Integer, how many), `errors`
 	 * (Integer, how many have Error severity) and `errorFindings` (List<String>, `key: title` per
 	 * error).
 	 */
@@ -41,12 +41,11 @@ global with sharing class BarnInstallCheck {
 	}
 
 	/**
-	 * Starts the sample data load in the Sample Data package (`SampleDataHost`); throws when it
-	 * is already loaded, or when that package is not installed.
+	 * Starts the sample data load; throws when it is already loaded or running.
 	 */
 	global static void loadSampleData() {
 		requireSetupAccess();
-		SampleDataModules.requireHost().load();
+		SampleDataLoader.load();
 	}
 
 	/**

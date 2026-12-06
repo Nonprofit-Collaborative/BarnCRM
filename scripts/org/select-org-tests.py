@@ -30,7 +30,7 @@ Why not RunRelevantTests: on landing batches 9 and 10 a deploy of 83 changed Ape
 60 of them test classes) with --test-level RunRelevantTests ran only the 5 critical classes
 (153 tests). The selection is beta and did not honour testFor or the test classes in the
 payload, so the gate passed without running the changed tests. See docs/contributor-guide/ci.md,
-"The incremental gate".
+"The Incremental Gate".
 """
 
 import importlib.util

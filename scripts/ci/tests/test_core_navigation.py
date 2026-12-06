@@ -39,6 +39,12 @@ def tabs(app):
     return [tab.text for tab in root.findall("m:tabs", NS)]
 
 
+# Tab pairs that show the same records and so share one icon: Job History lists the job runs
+# whose object tab (Merge_Journal__c, Job Runs) is in no app's navigation and opens from the
+# App Launcher for its list views.
+SAME_RECORDS = [{"Job_History", "Merge_Journal__c"}]
+
+
 class CoreTabMotifs(unittest.TestCase):
     def test_each_core_tab_names_its_real_icon_once(self):
         self.assertEqual(len(MOTIFS), 100)
@@ -59,6 +65,8 @@ class CoreTabMotifs(unittest.TestCase):
                 label, MOTIFS[number - 1], f"{name}: Custom{number} is {MOTIFS[number - 1]}"
             )
             for other_package, other in seen.get(number, []):
+                if {name, other} in SAME_RECORDS:
+                    continue
                 self.assertFalse(
                     other_package == package or "core" in (package, other_package),
                     f"{name} and {other} share Custom{number}",
@@ -200,11 +208,20 @@ class CoreAppOrder(unittest.TestCase):
         # The related-record tabs its subtab mappings need follow the main records.
         self.assertEqual(console[1:5], ["standard-Contact", "Households", "Organizations", "standard-Account"])
 
-    def test_members_and_partners_holds_only_closing_tabs_for_modules_to_fill(self):
-        # Memberships and Corporate Hub add their tabs before these (module-app-tabs.py), so the
-        # app opens on Memberships Home or Corporate Hub Home.
-        # A staff app, so no Error Log.
-        self.assertEqual(tabs("BarnCRM_Members_Partners"), ["standard-report", "standard-Dashboard"])
+    def test_members_and_partners_holds_governance_hub_then_closing_tabs(self):
+        # Governance Hub (Core) lists its tabs first; Memberships adds its tabs before the
+        # closing tabs (module-app-tabs.py). A staff app, so no Error Log. Documents,
+        # obligations, agreements and the data protection lists open from Governance Hub Home.
+        self.assertEqual(
+            tabs("BarnCRM_Members_Partners"),
+            [
+                "Corporate_Hub",
+                "Board__c",
+                "Board_Meeting__c",
+                "standard-report",
+                "standard-Dashboard",
+            ],
+        )
 
     def test_admin_console_ends_with_error_log(self):
         admin = tabs("BarnCRM_Admin_Console")
@@ -213,22 +230,36 @@ class CoreAppOrder(unittest.TestCase):
             self.assertNotIn(tool, admin, f"{tool} opens from its Data Manager card")
         # The raw Import Rows tab opens from Super Importer's results, not the nav.
         self.assertNotIn("Import_Row__c", admin)
-        # Automation is its own tab, before Error Log.
+        # Automation is its own tab, then Org Checkup, before Error Log.
         # The Org Optimizer module adds its tab when installed (its catalog row's Admin_Tabs__c).
-        # The Run Log tab sits just before Error Log.
+        # Job History and Messages sit after Org Checkup; the Job Runs object tab, for its list
+        # views, opens from the App Launcher, not the nav.
+        self.assertNotIn("Merge_Journal__c", admin)
         self.assertEqual(
             admin,
-            ["BarnCRM_Settings", "Data_Manager", "Duplicate_Matching", "Automation", "Merge_Journal__c", "Error_Log__c"],
+            [
+                "BarnCRM_Settings",
+                "Data_Manager",
+                "Duplicate_Matching",
+                "Automation",
+                "Org_Checkup",
+                "Job_History",
+                "Message_Log__c",
+                "Sample_Data",
+                "Rollup_Builder",
+                "Payments_Setup",
+                "Payment_Event__c",
+                "Error_Log__c",
+            ],
         )
         # The Record Inspector is button only; its tab stays for the button to open, not in the nav.
         self.assertNotIn("Record_Inspector", admin)
 
 
 # Every shipped permission set that shows an app. Each must show at least one shipped app, so
-# nobody who has an app loses it. Holders of the standard and admin standard sets get the
-# Console sets from the same roles (TabAccessService).
+# nobody who has an app loses it. Core's apps come with its three role sets.
 SETS_THAT_SHOWED_AN_APP = (
-    "BarnCRM_App_Admin_Console BarnCRM_App_Console Connector_Admin Connector_Viewer "
+    "BarnCRM_Admin BarnCRM_Read_Only BarnCRM_Staff Connector_Admin Connector_Viewer "
     "Corporate_Hub_Admin Corporate_Hub_Read_Only Corporate_Hub_Staff Events_Admin Events_Read_Only "
     "Events_Staff Forms_Admin Forms_Read_Only Forms_Staff Funders_Admin Funders_Read_Only "
     "Funders_Staff Giving_Admin Giving_Read_Only Giving_Staff Memberships_Admin "

@@ -1,6 +1,6 @@
 /**
  * Keeps System recipes a full administrator's choice however a recipe is saved, run by the Core trigger dispatcher through the registry row
- * `Connector_Recipe_Guard`, which always runs. BarnCRM Connector Admin may edit recipes
+ * `Connector_Recipe_Guard`, which always runs. BarnCRM Integration Builder Admin may edit recipes
  * through the API as well as the page, so a save that makes a recipe System, or changes the
  * published or previous definition of a System recipe, is refused in plain words unless the
  * person is a full administrator. Drafts, settings and the runner's own writes are not checked.

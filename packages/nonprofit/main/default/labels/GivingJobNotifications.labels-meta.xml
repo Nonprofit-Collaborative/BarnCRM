@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+  <labels>
+    <fullName>Giving_JobNotice_Statements</fullName>
+    <categories>Giving, Job Notifications</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Job notification: name of a year end statement run</shortDescription>
+    <value>Year end statement run</value>
+  </labels>
+  <labels>
+    <fullName>Giving_JobNotice_Acknowledgments</fullName>
+    <categories>Giving, Job Notifications</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Job notification: name of a thank-you send</shortDescription>
+    <value>Thank-you send</value>
+  </labels>
+  <labels>
+    <fullName>Giving_JobNotice_DonorLevels</fullName>
+    <categories>Giving, Job Notifications</categories>
+    <language>en_US</language>
+    <protected>true</protected>
+    <shortDescription>Job notification: name of a donor level recalculation</shortDescription>
+    <value>Donor level recalculation</value>
+  </labels>
+</CustomLabels>

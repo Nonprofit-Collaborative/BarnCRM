@@ -67,7 +67,7 @@ fi
 CLASSPATH="${APEX_LS_JAR}:$(cat "$CP_FILE")"
 
 # KNOWN APEX-LS STDLIB GAPS. apex-ls 6.2.0's standard library (API 67.0) lacks these three
-# ConnectApi.NamedCredentials methods, which BarnCRM Connector calls (ConnectorOrg and
+# ConnectApi.NamedCredentials methods, which BarnCRM Integration Builder calls (ConnectorOrg and
 # ConnectorConnectionsController). Each one compiled in an org: anonymous Apex on barn-sales
 # (API 67 scratch org), verified 2026-11-20. Only a "No matching method found" error naming one
 # of these methods on ConnectApi.NamedCredentials is ignored; every other error still fails.

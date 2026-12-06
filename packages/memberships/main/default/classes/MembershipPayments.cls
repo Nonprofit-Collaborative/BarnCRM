@@ -22,14 +22,14 @@ public with sharing class MembershipPayments implements Queueable, Database.Allo
 		this.termId = termId;
 	}
 
-	/** Payments' API, or null when it is not installed. */
+	/** Payments' API, or null when it cannot be built. */
 	public static Callable api() {
 		return apiOverride != null
 			? apiOverride
 			: (Callable) NamespaceUtil.build('PaymentsApi', Callable.class, CONTEXT);
 	}
 
-	/** True when Payments is installed and its chosen processor's keys are entered. */
+	/** True when Payments is turned on and its chosen processor's keys are entered. */
 	public static Boolean ready() {
 		Callable payments = api();
 		try {

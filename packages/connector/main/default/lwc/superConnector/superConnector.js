@@ -16,7 +16,7 @@ const PKG = 'Connector';
 const RECIPE_STATE = '__recipe';
 
 /**
- * The Super Connector tab: Recipes (c/connectorRecipes), Run History (c/connectorRuns) and
+ * The Integration Builder tab: Recipes (c/connectorRecipes), Run History (c/connectorRuns) and
  * Connections. The Connections tab lists the org's BarnCRM connections
  * by name, kind, host and status (never a key or a Secret URL), shows the one Setup step a new
  * connection needs with Check Again, and offers Check Connection, Replace Key, Disconnect and
@@ -132,7 +132,7 @@ export default class SuperConnector extends LightningElement {
   }
 
   /**
-   * Whether the person is a Connector admin (Manage BarnCRM Connector): Run History offers Retry
+   * Whether the person is a Connector admin (Manage BarnCRM Integration Builder): Run History offers Retry
    * and the Connections tab loads. A Viewer sees a plain notice there instead.
    */
   get canManage() {

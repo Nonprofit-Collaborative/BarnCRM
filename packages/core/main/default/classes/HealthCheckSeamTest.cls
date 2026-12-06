@@ -1,8 +1,7 @@
 /**
- * Core's side of Health Check on its own: each of Core's fix keys pressed through
+ * Core's side of Org Checkup on its own: each of Core's fix keys pressed through
  * `HealthCheckFixes.applyForModules`, a module's fix through `HealthCheckFixExtension`, the
- * refusals, and the report vocabulary `HealthCheckService` gives the Org Optimizer module. None
- * of it needs that module's runner, so these hold on an org with Core alone. Fixes run as Maria,
+ * refusals, and the report vocabulary `HealthCheckService` gives the runner. Fixes run as Maria,
  * who may manage settings; the refusal is asserted as Priya.
  */
 @IsTest(testFor='ApexClass:HealthCheckFixes, ApexClass:HealthCheckService')
@@ -58,21 +57,6 @@ private class HealthCheckSeamTest {
 		}
 	}
 
-	/** The Org Optimizer module's runner, stood in for. */
-	private class StubRun implements HealthCheckRun {
-		public List<HealthCheckService.Finding> findings() {
-			return new List<HealthCheckService.Finding>{
-				new HealthCheckService.Finding(
-					'stub_run',
-					'Title',
-					'Detail',
-					HealthCheckService.SEVERITY_INFO,
-					HealthCheckService.CATEGORY_ORG_SHAPE
-				)
-			};
-		}
-	}
-
 	/** Sees the org as having no module extension, so no test depends on what is installed. */
 	private static void noExtensions() {
 		ModuleExtensions.stubForTest(HealthCheckExtension.class, 'None', null, true);
@@ -107,7 +91,7 @@ private class HealthCheckSeamTest {
 		return [
 			SELECT COUNT()
 			FROM Setting_Change__c
-			WHERE Setting_Name__c = :('Health Check: ' + fixLabel)
+			WHERE Setting_Name__c = :('Org Checkup: ' + fixLabel)
 			WITH SYSTEM_MODE
 		];
 	}
@@ -327,7 +311,7 @@ private class HealthCheckSeamTest {
 			noExtensions();
 
 			System.runAs(maria) {
-				Assert.isNull(HealthCheckService.fixScope('deleteEverything'), 'Not a fix Health Check has.');
+				Assert.isNull(HealthCheckService.fixScope('deleteEverything'), 'Not a fix Org Checkup has.');
 				Assert.isNull(HealthCheckService.fixOwner(null), 'No key, no owner.');
 				try {
 					HealthCheckFixes.applyForModules('deleteEverything', new List<String>());
@@ -369,11 +353,6 @@ private class HealthCheckSeamTest {
 				.put('canManageSettings', true)
 				.put('orgShape', shape)
 				.put('orgShapeSummary', 'Summary')
-				.put('currentMode', CoexistenceService.MODE_NPSP)
-				.put('currentModeLabel', 'NPSP label')
-				.put('recommendedMode', CoexistenceService.MODE_STANDALONE)
-				.put('recommendedModeLabel', 'Standalone label')
-				.put('modeNeedsAttention', true)
 				.put('fixOutcome', 'Done');
 
 			Assert.areEqual(findings, report.getFindings(), 'findings');
@@ -381,11 +360,6 @@ private class HealthCheckSeamTest {
 			Assert.isTrue(report.getCanManageSettings(), 'canManageSettings');
 			Assert.areEqual(shape, report.getOrgShape(), 'orgShape');
 			Assert.areEqual('Summary', report.getOrgShapeSummary(), 'orgShapeSummary');
-			Assert.areEqual(CoexistenceService.MODE_NPSP, report.getCurrentMode(), 'currentMode');
-			Assert.areEqual('NPSP label', report.currentModeLabel, 'currentModeLabel');
-			Assert.areEqual(CoexistenceService.MODE_STANDALONE, report.getRecommendedMode(), 'recommendedMode');
-			Assert.areEqual('Standalone label', report.getRecommendedModeLabel(), 'recommendedModeLabel');
-			Assert.isTrue(report.getModeNeedsAttention(), 'modeNeedsAttention');
 			Assert.areEqual('Done', report.getFixOutcome(), 'fixOutcome');
 			Assert.areEqual(NamespaceUtil.qualify(HealthCheckService.SETTINGS_TAB), report.settingsTabApiName, 'Tab');
 			try {
@@ -436,7 +410,7 @@ private class HealthCheckSeamTest {
 	}
 
 	@IsTest
-	static void aBrokenExtensionBecomesOneFindingAndTheRunnerIsOptional() {
+	static void aBrokenExtensionBecomesOneFindingAndCoreAlwaysRuns() {
 		System.runAs(TestUsers.admin()) {
 			noExtensions();
 			ModuleExtensions.stubForTest(HealthCheckExtension.class, 'Giving', new ThrowingExtension(), true);
@@ -454,19 +428,7 @@ private class HealthCheckSeamTest {
 			Assert.isTrue(skipped.contains('giving_extension'), 'Once a run has stopped, the rest are skipped.');
 			Assert.isFalse(HealthCheckService.nearLimits(), 'A small test is far from the limits.');
 
-			for (
-				String mode : new List<String>{
-					CoexistenceService.MODE_NONPROFIT_CLOUD,
-					CoexistenceService.MODE_NPSP,
-					CoexistenceService.MODE_STANDALONE,
-					null
-				}
-			) {
-				Assert.isNotNull(HealthCheckService.modeLabel(mode), 'Every mode has a name: ' + mode);
-			}
-
-			ModuleExtensions.stubForTest(HealthCheckRun.class, 'OrgOptimizer', new StubRun(), true);
-			Assert.areEqual('stub_run', HealthCheckService.runInstalled()[0].getKey(), 'The runner, when installed.');
+			Assert.isNotNull(HealthCheckService.runInstalled(), 'Core always runs Org Checkup.');
 		}
 	}
 }

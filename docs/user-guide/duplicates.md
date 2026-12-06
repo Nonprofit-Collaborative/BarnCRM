@@ -5,9 +5,9 @@ as you type a new person who looks like someone already there. BarnCRM adds a sc
 records you already have, a list of possible pairs, and the tidy-up after a merge. Nothing is
 ever merged for you: every merge is a pair someone looked at and confirmed.
 
-Before you start: reviewing suggestions needs the **BarnCRM Duplicate Review** add-on, which
+Before you start: reviewing suggestions needs the **BarnCRM Duplicate Manager** add-on, which
 Salesforce allows only for users with a Sales Cloud or Service Cloud license. With it you see
-the **Duplicate Matching** tab and its **Review** list. Dismissing and merging from that list,
+the **Duplicate Manager** tab and its **Review** list. Dismissing and merging from that list,
 and running the scan, also need the admin role (**BarnCRM Admin** on the Access page).
 Ask your admin; see [Duplicates](../admin-guide/duplicates.md).
 
@@ -50,7 +50,7 @@ households this way, never with Salesforce's own account merge. The full steps a
 
 ## To Work Through the Duplicates List (Admins)
 
-1. Open the **Duplicate Matching** tab. The **Review** list opens; the tab name says how many
+1. Open the **Duplicate Manager** tab. The **Review** list opens; the tab name says how many
    suggestions are waiting, for example **Review (40)**. A suggestion is usually a pair of
    records, sometimes three or more.
 2. Under **Possible Duplicates**, read each suggestion. It says why it was suggested (see
@@ -68,13 +68,15 @@ households this way, never with Salesforce's own account merge. The full steps a
 
 You should see: "The two households are now one." Merged pairs leave the list.
 
-To merge the obvious duplicates in one go, an admin opens **Auto-Merge** on the same tab, clicks
+Where the BarnCRM Admin and Data Management package is installed, more tools are offered.
+To merge the obvious duplicates in one go, an admin selects **Auto-Merge** under **More
+Duplicate Tools** on the same tab, which opens it on the **Advanced Duplicates** tab, clicks
 **Preview Exact Matches**, reads the pairs and confirms. A run can be undone for 15 days from
 **Recent Runs**. See [Auto-Merge](../admin-guide/duplicates.md#auto-merge).
 
 Two copies of something else (two funds, two appeals, two programs) can be merged by an admin
-in **Merge Records** on the same tab, once it is turned on. Ask your admin; see
-[Merge Records](../admin-guide/duplicates.md#merge-records).
+in **Merge Records**, also under **More Duplicate Tools**, once it is turned on. Ask your admin;
+see [Merge Records](../admin-guide/duplicates.md#merge-records).
 
 ## Why a Pair Is Suggested
 
@@ -85,7 +87,7 @@ Each pair shows a short reason:
 - A shared value on a related record, such as "Same email on Contact Point Email", "Same phone
   on Contact Point Phone" or "Same address on Address (person)". BarnCRM also checks these
   related records (contact point emails, phones and addresses, and BarnCRM addresses). Your
-  admin chooses which on the **Duplicate Matching** tab, **Matching Logic**.
+  admin chooses which on the **Duplicate Manager** tab, **Matching Logic**.
 - Similar names with something else in common, such as "Similar names (97%) and the same
   email", or "Same name in the same household". Case, spacing and punctuation do not count, and
   a similar name alone never pairs two people: in one household similar names are usually
@@ -118,14 +120,14 @@ is never blocked, and the pair is reported for your admin's review list.
 ## Common Problems
 
 - Problem: "Possible duplicates can be listed only for people with a Sales Cloud or Service
-  Cloud license. Duplicate rules still check records as they are saved." You do not have the BarnCRM Duplicate Review
+  Cloud license. Duplicate rules still check records as they are saved." You do not have the BarnCRM Duplicate Manager
   add-on, or your license cannot have it. Ask a colleague with one of those licenses to
   review.
 - Problem: "You can see this list. Scanning, dismissing and merging here need the Manage
   BarnCRM Settings permission." Only admins act from the list. Merge people from their own
   page and households with **Merge or Split**.
-- Problem: there is no **Duplicate Matching** tab. The list of possible duplicates is on the
-  **Duplicate Matching** tab, which is for admins and holders of the BarnCRM Duplicate Review add-on. Ask your admin, or use the
+- Problem: there is no **Duplicate Manager** tab. The list of possible duplicates is on the
+  **Duplicate Manager** tab, which is for admins and holders of the BarnCRM Duplicate Manager add-on. Ask your admin, or use the
   **Potential Duplicates** card on the person.
 - Problem: **No Possible Duplicates**, "No possible duplicates are waiting. Scan again after a
   large import." Nothing to review. Ask your admin to scan after an import.

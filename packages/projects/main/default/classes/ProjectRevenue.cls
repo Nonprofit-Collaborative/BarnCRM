@@ -32,13 +32,7 @@ public with sharing class ProjectRevenue implements Schedulable {
 
 	/** The step as BarnCRM's nightly run lists it, with a switch that ships on. */
 	public static NightlyStep step() {
-		return new NightlyStep(
-				JOB_NAME,
-				BarnHelp.text('Projects', 'Projects_Revenue_StepName'),
-				6,
-				42,
-				new ProjectRevenue()
-			)
+		return new NightlyStep(JOB_NAME, 'Projects', 'Projects_Revenue_StepName', 6, 42, new ProjectRevenue())
 			.withSwitch(true)
 			.activeWhen(ProjectsSettings.revenueEnabled());
 	}

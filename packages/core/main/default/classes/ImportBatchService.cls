@@ -11,13 +11,6 @@
 public with sharing class ImportBatchService {
 	@NamespaceAccessible
 	public static final String STATUS_DRAFT = 'Draft';
-	/**
-	 * The operation of a Field Access Manager change, recorded as a data job by the Org
-	 * Optimizer module's `FieldAccessService`: Data Jobs lists it, and Import's retry and undo
-	 * leave it to that page.
-	 */
-	@NamespaceAccessible
-	public static final String OPERATION_ACCESS = 'Access';
 	public static final String STATUS_PARSING = 'Parsing';
 	@NamespaceAccessible
 	public static final String STATUS_DRY_RUN = 'Dry run';
@@ -29,7 +22,6 @@ public with sharing class ImportBatchService {
 	public static final String STATUS_COMPLETE = 'Complete';
 	@NamespaceAccessible
 	public static final String STATUS_FAILED = 'Failed';
-	@NamespaceAccessible
 	public static final String STATUS_UNDOING = 'Undoing';
 	@NamespaceAccessible
 	public static final String STATUS_UNDONE = 'Undone';
@@ -304,8 +296,7 @@ public with sharing class ImportBatchService {
 			batch.Rows_Rejected__c > 0;
 		Boolean dataJob =
 			BulkUpdateService.OPERATION_UPDATE.equals(batch.Operation__c) ||
-			BulkDeleteService.OPERATION_DELETE.equals(batch.Operation__c) ||
-			OPERATION_ACCESS.equals(batch.Operation__c);
+			BulkDeleteService.OPERATION_DELETE.equals(batch.Operation__c);
 		if (dataJob || !(complete || open) || isRunning(batch)) {
 			return BarnHelp.text('Core', 'Core_Import_ErrorRetryNotOpen');
 		}
@@ -1047,7 +1038,6 @@ public with sharing class ImportBatchService {
 	 * shipped thirty days, because an import that can never be undone is not a setting anybody
 	 * means to choose; anything over a year is held at a year.
 	 */
-	@NamespaceAccessible
 	public static Integer undoWindowDays() {
 		Decimal days = SettingsService.storedNumber('Import_Undo_Retention_Days__c');
 		return days == null || days < 1 ? UNDO_WINDOW_DAYS : Math.min(days.intValue(), MAX_UNDO_WINDOW_DAYS);

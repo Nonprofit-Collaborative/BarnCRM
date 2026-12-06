@@ -15,6 +15,10 @@
         <value xsi:type="xsd:string">Events</value>
     </values>
     <values>
+        <field>Group__c</field>
+        <value xsi:type="xsd:string">Programs</value>
+    </values>
+    <values>
         <field>Module__c</field>
         <value xsi:type="xsd:string">Events</value>
     </values>
@@ -28,7 +32,9 @@
     </values>
     <values>
         <field>Description__c</field>
-        <value xsi:type="xsd:string">Whether a registration from an event's form that owes money waits for an online payment: its seats are held, the registrant is emailed a link to your own Stripe or PayPal checkout, and it is confirmed when the payment arrives. Needs BarnCRM Payments with its keys entered. Off by default: registrations are confirmed at once and paid outside BarnCRM.</value>
+        <value
+      xsi:type="xsd:string"
+    >Whether a registration from an event's form that owes money waits for an online payment: its seats are held, the registrant is emailed a link to your own Stripe or PayPal checkout, and it is confirmed when the payment arrives. Needs Payments turned on in BarnCRM Settings, with its keys entered. Off by default: registrations are confirmed at once and paid outside BarnCRM.</value>
     </values>
     <values>
         <field>Help_Path__c</field>

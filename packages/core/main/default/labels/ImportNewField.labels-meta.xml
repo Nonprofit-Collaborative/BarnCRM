@@ -92,7 +92,7 @@
         <fullName>Core_ImportNewField_RefreshButton</fullName>
         <categories>Import New Field</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>New field dialog: refresh button</shortDescription>
         <value>Refresh Fields</value>
     </labels>
@@ -132,7 +132,7 @@
         <fullName>Core_ImportNewField_TypeCurrency</fullName>
         <categories>Import New Field</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Field type: Currency</shortDescription>
         <value>Currency</value>
     </labels>
@@ -156,7 +156,7 @@
         <fullName>Core_ImportNewField_TypeDateTime</fullName>
         <categories>Import New Field</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Field type: Date/Time</shortDescription>
         <value>Date/Time</value>
     </labels>

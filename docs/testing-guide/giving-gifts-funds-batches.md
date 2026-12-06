@@ -203,7 +203,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core a
 | 4 | On **Quick Gift Entry**, enter a gift for Harper Garcia, 20, Cash, **Gift Date** in last month. Save. | Not saved; the message starts "The books are closed through", naming the date. |
 | 5 | Change **Gift Date** to today and save. | Saved. |
 | 6 | Open a Received sample gift dated last month. Its **Posting** card says it is dated in a closed period. Edit **Amount**, save. | Refused: "This gift is dated in a closed accounting period (the books are closed through ...), so its date, amount, donor, payment method, reference and funds cannot change..." |
-| 7 | Cancel, edit **Acknowledgment Status** instead, save. | Saved. |
+| 7 | Cancel, edit **Thank-You Status** instead, save. | Saved. |
 | 8 | Click **Refund or Write Off**, refund `10` with a reason. | Recorded; the refund gift is dated today. |
 | 9 | Back on **Accounting Periods**, set an earlier date and click **Save**. | Refused: "A closed period cannot be reopened here. Moving the date back or clearing it needs the Override Posting Lock permission..." |
 
@@ -259,7 +259,7 @@ Hal,Badfund,hal.badfund@example.org,30,2026-10-05,Cash,,Genral Fund,TX-T-3
 | 1 | Open the **Funds** tab, list view **All Funds**. | Exactly one fund: **Uncategorized**, **Active** ticked, **Restricted** and **Accounting Code** empty, **Is Default** ticked. |
 | 2 | Enter a gift for any person without choosing a fund. | It saves, with one allocation for the whole amount to **Uncategorized**: while **Default fund** is blank, the fund ticked **Is Default** catches the gift. |
 | 3 | As the staff user, enter a gift with no fund in **Quick Gift Entry** and save. | It saves. Open it: one allocation for the whole amount to **Uncategorized**. |
-| 4 | Create a fund `General`, **Active**, not **Restricted**. Open the **Home** tab and the Setup Assistant step **Pick your default fund and appeal**. Choose `General` and save. | The step saves and is done. In **BarnCRM Settings**, **Fundraising**, **Default fund** shows `General`; **Is Default** moved from **Uncategorized** to `General`. |
+| 4 | Create a fund `General`, **Active**, not **Restricted**. Open the **Home** tab and the Getting Started step **Pick Your Default Fund and Appeal**. Choose `General` and save. | The step saves and is done. In **BarnCRM Settings**, **Fundraising**, **Default fund** shows `General`; **Is Default** moved from **Uncategorized** to `General`. |
 | 5 | Enter another gift without choosing a fund. | Its allocation is to `General`. The gifts from steps 2 and 3 stay in **Uncategorized**. |
 | 6 | Set **Default fund** back to **Uncategorized**. Rename it to `Undesignated`. Run the deploy script (or reinstall the package) again. | No second **Uncategorized** appears. **All Funds** shows `Undesignated` and `General`, and **Default fund** still names `Undesignated`. |
 | 7 | On a different org that already has a fund of your own, run the deploy script (or reinstall the package). | No fund is added and the Default Fund setting is not changed. |
@@ -324,9 +324,9 @@ Hal,Badfund,hal.badfund@example.org,30,2026-10-05,Cash,,Genral Fund,TX-T-3
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open any sample gift with a soft credit. | Tabs **Details**, **Credits and Tributes**, **Related**, with **Details** open: sections **Gift** and **Acknowledgment, Receipt and Recognition**. The sidebar shows **Posting**, **Gift Allocations** (with **Edit Funds**), **Receipt Actions** and the activity panel. |
+| 1 | Open any sample gift with a soft credit. | Tabs **Details**, **Credits and Tributes**, **Related**, with **Details** open: sections **Gift** and **Thank-You, Receipt and Recognition**. The sidebar shows **Posting**, **Gift Allocations** (with **Edit Funds**), **Receipt Actions** and the activity panel. |
 | 2 | Click **Credits and Tributes**. | The **Soft Credits** and **Tribute** cards. |
-| 3 | Click **Related**. | The **Gift Allocations**, **Refunds and Write-offs**, **Tributes** and **Acknowledgments** lists. |
+| 3 | Click **Related**. | The **Gift Allocations**, **Refunds and Write-offs**, **Tributes** and **Thank-Yous** lists. |
 | 4 | Open a sample pledge from the **Commitments** tab. | The payment schedule at the top, then tabs **Details** (sections **Commitment**, **Schedule**, **Totals**) and **Related** (the **Gifts** list). |
 
 **Cleanup:** none.
@@ -400,7 +400,7 @@ Hal,Badfund,hal.badfund@example.org,30,2026-10-05,Cash,,Genral Fund,TX-T-3
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **BarnCRM Settings**, **Integrations**, NPSP. | One **Start Migration** button per kit, including **Start Migration: NPSP Funds, Levels, Recurring Donations**. |
+| 1 | Open the **Migration Assistant** tab. | One row with **Start** per NPSP kit, including **NPSP Funds, Levels, Recurring Donations**. |
 | 2 | Start it; preview and load **Funds**, then **Donor Levels**. | A fund Building Fund and a donor level Friend with the same amounts. **Check this step** matches each. |
 | 3 | Load **Recurring Donations of People**. | A recurring commitment of 25, Monthly, Active, for the same contact, starting at the NPSP next payment date; no overdue payments. The one of 60 is **Quarterly**. |
 | 4 | Load **Recurring Donations of Organizations**. | A recurring commitment of 500, Yearly, Cancelled, for the organization. |
@@ -411,7 +411,7 @@ Hal,Badfund,hal.badfund@example.org,30,2026-10-05,Cash,,Genral Fund,TX-T-3
 ## T-GIFT-23: Online Donation Page, Paid
 
 **Purpose:** confirm an appeal's donation page sends the donor to the org's own checkout and the gift ends Received.
-**Prerequisites:** admin; Forms and Payments deployed, a public Forms Site, Payments in Test mode with Stripe test keys (see [Payments](payments.md)); a published public form "Give" with First Name, Last Name, Email and a Number question keyed `amount`; an active appeal "Winter Coats" with a Goal of 5,000.
+**Prerequisites:** admin; Form Builder deployed, a public Form Builder Site, Payments turned on and in Test mode with Stripe test keys (see [Payments](payments.md)); a published public form "Give" with First Name, Last Name, Email and a Number question keyed `amount`; an active appeal "Winter Coats" with a Goal of 5,000.
 
 | Step | Action | Expected result |
 |---|---|---|
@@ -419,7 +419,7 @@ Hal,Badfund,hal.badfund@example.org,30,2026-10-05,Cash,,Genral Fund,TX-T-3
 | 2 | In a private browser window open `<Site>/FormsPublic?record=<appeal ID>`. | The appeal's name, description, **Our Goal** with 5,000, and the form under **Give Now**. No gift, donor or total shows. |
 | 3 | Fill in Dana Zzdonor, an email and amount 40. Send. | "Taking you to the secure payment page", then Stripe's test checkout for 40. |
 | 4 | Pay with the card 4242 4242 4242 4242. | Back on the appeal page with "Thank you. Your payment is being confirmed". |
-| 5 | Wait for the Forms and Payments processing runs (about 15 minutes), then open the appeal's gifts. | One gift from Dana Zzdonor of 40, **Received**, **Payment Method** Card, dated today, with a **Payment Reference**. |
+| 5 | Wait for the Form Builder and Payments processing runs (about 15 minutes), then open the appeal's gifts. | One gift from Dana Zzdonor of 40, **Received**, **Payment Method** Card, dated today, with a **Payment Reference**. |
 | 6 | Refund it in the Stripe dashboard; wait for the Payments run. | The gift is **Refunded**, with one refund of -40.00 in **Refunds and Write-Offs** (**Refund Reason** "Refunded through the payment processor"). Partial refunds: [T-REF-08](giving-refunds.md). |
 
 **Cleanup:** delete the gift and Dana Zzdonor; untick **Donation Page**.
@@ -435,7 +435,7 @@ Hal,Badfund,hal.badfund@example.org,30,2026-10-05,Cash,,Genral Fund,TX-T-3
 | 2 | Wait for processing; open the appeal's gifts. | A **Pending** gift of 25 with a **Payment Reference**; after Payments cancels the abandoned checkout, **Cancelled**. |
 | 3 | Send the form with the amount blank or 0. | The form refuses a blank amount; for 0, "something went wrong" and nothing is stored. |
 | 4 | Send the form for amount 3. | "Something went wrong", no checkout, nothing stored; the Error Log says the amount is below the page minimum of 5.00 (**Donation page minimum amount** in Settings, Fundraising section). |
-| 5 | Open **Health Check** after editing the "Give" form to remove the `amount` question and publishing it. | `Donation Forms Without an Amount Question` links Winter Coats. Put the question back and publish: the finding is gone. |
+| 5 | Open **Org Checkup** after editing the "Give" form to remove the `amount` question and publishing it. | `Donation Forms Without an Amount Question` links Winter Coats. Put the question back and publish: the finding is gone. |
 | 6 | On Payments Setup, clear the Stripe keys; reload the page. | The appeal shows with "Online giving for this appeal is not open right now" and no form. |
 
 **Cleanup:** enter the Stripe test keys again; delete the gifts; untick **Donation Page**.
@@ -449,6 +449,21 @@ Hal,Badfund,hal.badfund@example.org,30,2026-10-05,Cash,,Genral Fund,TX-T-3
 | 1 | In the kit, run and load **Engagement Plans**. | An active stewardship plan template New Donor Welcome, started **Manual**. **Verified**. |
 | 2 | Run and load **Engagement Plan Tasks**. | Two steps: Call to thank, 3 days, Normal, **Specific user** you; Send impact report, 30 days, **Record owner**. **Verified**. |
 | 3 | Read **Verification** under **Levels, Engagement Plans and Rollups Parity**. | **In the other app now** counts the two active levels and one plan (3); **Done** is 2 (Friend and New Donor Welcome); **Check this step**. |
-| 4 | Create a BarnCRM donor level Patron, then **Refresh**. | **Done** is 3 and the step says **Verified**. Click **Open Stewardship Plan Setup**: the tab opens. Click **Mark Done**. |
+| 4 | Create a BarnCRM donor level Patron, then **Refresh**. | **Done** is 3 and the step says **Verified**. Click **Open Fundraising Settings**: the page opens; its **Stewardship Plans** tab holds the plan templates. Click **Mark Done**. |
 
 **Cleanup:** undo the two plan steps in reverse order; delete the Patron donor level.
+
+## T-GIFT-26: Money From Other Modules as Gifts
+
+**Purpose:** confirm received grant payments become gifts from the funder, follow the payment, and stop when the setting is off. Setup detail: [Money From Other Modules as Gifts](../admin-guide/income-as-gifts.md).
+**Prerequisites:** admin with Fundraising and Grants access; an awarded grant from funder Lakeside Foundation with one Expected payment of `400`. For tickets and dues, see the Events and Memberships payment scripts (Payments in test mode).
+
+| Step | Action | Expected result |
+|---|---|---|
+| 1 | Open BarnCRM Settings, Fundraising. | **Record online dues as gifts**, **Record paid event tickets as gifts** and **Record received grant payments as gifts** are all ticked. |
+| 2 | Mark the grant payment **Received**, Received Date today. | Lakeside Foundation has one **Received** gift of `400`, payment method **Grant**, dated today. |
+| 3 | Change the payment's amount to `450` and save. | The same gift now shows `450`. |
+| 4 | Set the payment back to **Expected**. | The gift is gone. |
+| 5 | Clear **Record received grant payments as gifts**, save, and mark the payment **Received** again. | No gift is written. Tick the setting again and save. |
+
+**Cleanup:** delete the grant payment.

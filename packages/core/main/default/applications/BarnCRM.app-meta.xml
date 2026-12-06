@@ -58,6 +58,7 @@
   <tabs>Relationship__c</tabs>
   <tabs>Affiliation__c</tabs>
   <tabs>Household_Member__c</tabs>
+  <tabs>Payment__c</tabs>
   <tabs>Data_Manager</tabs>
   <uiType>Lightning</uiType>
   <workspaceConfig>
@@ -75,6 +76,9 @@
     </mappings>
     <mappings>
       <tab>standard-Account</tab>
+    </mappings>
+    <mappings>
+      <tab>Payment__c</tab>
     </mappings>
     <mappings>
       <tab>Data_Manager</tab>

@@ -3,7 +3,7 @@
  * its own. No module is present in
  * Core's tests, so extensions are injected by class name, as modules register theirs.
  */
-@IsTest(testFor='ApexClass:RecordGlanceController, ApexClass:RecordGlanceExtensions')
+@IsTest(testFor='ApexClass:RecordGlanceController')
 private class RecordGlanceControllerTest {
 	private static final String GIVING = 'Giving';
 
@@ -43,6 +43,10 @@ private class RecordGlanceControllerTest {
 
 	private static void only(RecordGlanceExtension extension) {
 		ModuleExtensions.stubForTest(RecordGlanceExtension.class, GIVING, extension, true);
+	}
+
+	private static List<Object> installed() {
+		return ModuleExtensions.all(RecordGlanceExtension.class);
 	}
 
 	private static void registering(String className) {
@@ -104,7 +108,7 @@ private class RecordGlanceControllerTest {
 			[
 				SELECT COUNT()
 				FROM Error_Log__c
-				WHERE Context__c = 'RecordGlanceExtensions.cardsFor'
+				WHERE Context__c = 'RecordGlanceController.getCards'
 				WITH SYSTEM_MODE
 			],
 			'The failure is logged'
@@ -116,11 +120,11 @@ private class RecordGlanceControllerTest {
 		System.runAs(TestUsers.admin()) {
 			Test.startTest();
 			registering('NoSuchClassAnywhere');
-			Assert.isTrue(RecordGlanceExtensions.installed().isEmpty(), 'A class that is not installed is absent');
+			Assert.isTrue(installed().isEmpty(), 'A class that is not installed is absent');
 			registering('ExtensionFakeNotAnExtension');
-			Assert.isTrue(RecordGlanceExtensions.installed().isEmpty(), 'A class that is not an extension is absent');
+			Assert.isTrue(installed().isEmpty(), 'A class that is not an extension is absent');
 			registering('ExtensionFakeUnbuildable');
-			Assert.isTrue(RecordGlanceExtensions.installed().isEmpty(), 'A class that cannot be built is absent');
+			Assert.isTrue(installed().isEmpty(), 'A class that cannot be built is absent');
 			Test.stopTest();
 		}
 		// Both read as the unexpected error, so they are counted on one entry.

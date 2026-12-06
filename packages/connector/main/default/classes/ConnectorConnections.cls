@@ -1,5 +1,5 @@
 /**
- * BarnCRM Connector connections (design
+ * BarnCRM Integration Builder connections (design
  * `integration-hub-design.md` Section 3.5). Everything about a
  * connection except its key: who may write, the server-made names, the URL and header rules,
  * the ownership check before any `ConnectApi` call, the "BarnCRM Connections" permission set,
@@ -121,7 +121,7 @@ public with sharing class ConnectorConnections {
 		}
 	}
 
-	/** Manage BarnCRM Connector and Manage Named Credentials or Customize Application (F3). */
+	/** Manage BarnCRM Integration Builder and Manage Named Credentials or Customize Application (F3). */
 	public static void requireWriter() {
 		requireManager();
 		if (!holdsCredentialPermission()) {
@@ -582,7 +582,7 @@ public with sharing class ConnectorConnections {
 		return existing == null ? new Set<Id>() : org.grantedEntities(existing.Id);
 	}
 
-	/** Whether the running user holds the packaged BarnCRM Connector Admin set. */
+	/** Whether the running user holds the packaged BarnCRM Integration Builder Admin set. */
 	public static Boolean holdsAdminSet() {
 		return holds(UserInfo.getUserId(), ADMIN_SET, NamespaceUtil.namespacePrefix());
 	}
@@ -611,7 +611,7 @@ public with sharing class ConnectorConnections {
 	}
 
 	/**
-	 * Gives the running user, who must hold BarnCRM Connector Admin, the Connections set, creating
+	 * Gives the running user, who must hold BarnCRM Integration Builder Admin, the Connections set, creating
 	 * it once, and adds the connection's principal to it. User Ids never come from the browser.
 	 * Returns false when Salesforce refused the principal access, so the page shows the Setup
 	 * step instead (design Section 3.11, check 8).

@@ -1,6 +1,6 @@
 # Installing BarnCRM
 
-> **Not for production orgs:** BarnCRM is in pilot. We do not recommend installing pilot or testing versions in a production Salesforce org. Use a sandbox, a free Developer Edition org or a scratch org. The production steps below are for when a release says it is ready for production.
+> **Not for production orgs:** BarnCRM is in Beta. We do not recommend installing Beta versions in a production Salesforce org. Use a sandbox, a free Developer Edition org or a scratch org. The production steps below are for when a release says it is ready for production.
 
 ## 1. What It Does
 
@@ -28,37 +28,25 @@ stop mattering once BarnCRM is on AppExchange.
 
 | Package | Apex code (characters) | Custom labels | Custom objects and settings |
 |---|---|---|---|
-| Core | 2,336,034 | 2,354 | 22 |
-| Rollup Builder | 456,862 | 380 | 4 |
-| Fundraising (with its gift mirrors) | 904,103 | 698 | 25 |
-| Volunteers | 202,668 | 151 | 11 |
-| Programs | 181,195 | 203 | 12 |
-| Logic Models | 58,027 | 106 | 5 |
-| Grants | 116,136 | 100 | 7 |
-| Mirror (needs Core only) | 31,483 | 1 | 2 |
-| Contact Point Sync | 43,980 | 2 | 2 |
-| **Every package** | **4,324,007** | **4,122** | **89** |
+| Core (with Rollup Builder and Payments) | 2,332,262 | 1,419 | 39 |
+| Nonprofit (Fundraising, Volunteers, Programs, Logic Model Builder, Grants and Grantmaking) | 1,373,878 | 727 | 67 |
+| **These two** | **3,706,140** | **2,146** | **106** |
 | **Org limit** | 6,000,000 (can be raised) | 5,000 | 200 Enterprise, 2,000 Unlimited, 400 Developer |
 
-Measured 2026-11-04; the Mirror and Fundraising rows 2026-11-14. The install pre-check below measures the release you are installing,
-against your org.
+BarnCRM Nonprofit is one package and installs every area in it together. Apex is counted as the
+org counts it (comments and tests left out). Measured 2026-12-06. The install pre-check below
+measures the release you are installing, against your org.
 
-**BarnCRM Migration** is optional and needs Core only: the Migration Assistant and the NPSP and
-Nonprofit Cloud household tools, about 56,500 characters of Apex (comments left out), 10 custom
-labels and no custom objects. Install it only while you are moving records in from another
-product in the same org, then uninstall it (see
-[Migration Assistant](migration-assistant.md#when-you-are-done)).
-
-**BarnCRM Org Optimizer** is optional and needs Core only: the Org Optimizer page and every
-section on it (Data Quality, Field Utilization, Access Explorer, Field Access Manager and the
-rest) and Health Check, about 215,000 characters of Apex (comments left out), 63 custom labels
-and no custom objects. Without it there is no Org Optimizer tab and no Health Check; the rest
-of BarnCRM works as before (see [Org Optimizer](org-optimizer.md#2-where-it-comes-from)).
-
-**BarnCRM Sample Data** is optional and needs Core only: the Sample Data tab and the sample
-records it loads, about 30,000 characters of Apex and no custom labels or objects. Install it
-in a sandbox, scratch org or demo org; a production org does not need it (see
-[Sample Data](sample-data.md)).
+**BarnCRM Admin and Data Management** is optional and needs Core only: the Org Optimizer page
+and every section on it (Data Quality, Field Usage, Access Explorer and the rest), the
+Archive and Backup tab (Backup Sets, Archive Rules, Archived Records), the
+Advanced Duplicates tab (similar-name pairing, Auto-Merge, Merge Records), Advanced Reporting,
+Address Verification, and the Migration Assistant with the NPSP and Nonprofit Cloud household
+tools. It is about 385,000 characters of Apex (comments left out), 64 custom labels and two
+custom objects (the saved field usage counts and the archive big object). Without it there is
+no Org Optimizer tab, no Archive and Backup tab, no Advanced Duplicates tab,
+no Advanced Reporting, no Address Verification and no Migration Assistant; the rest of BarnCRM
+works as before (see [Org Optimizer](org-optimizer.md#2-where-it-comes-from)).
 
 **More room for Apex code.** If the pre-check says your Apex code will not fit, install fewer
 modules, or ask Salesforce for a higher limit: open a case with Salesforce Support from the
@@ -79,11 +67,11 @@ This is done from a computer's command line. You need:
 ### Step 1: Run the Pre-Check
 
 ```
-python3 scripts/org/install-precheck.py myorg --modules core,rollups,giving
+python3 scripts/org/install-precheck.py myorg --modules core,nonprofit
 ```
 
-Name the modules you plan to install; the ones they need are added (Fundraising adds Core and
-Rollup Builder). Leave `--modules` out to check every module. It only reads from your org,
+Name the packages you plan to install; the ones they need are added (BarnCRM Nonprofit adds
+Core). Leave `--modules` out to check every module. It only reads from your org,
 changes nothing and prints nothing about your login. Each line is PASS, WARN or FAIL:
 
 - **Edition:** your edition is supported, and no users are on Platform Starter.
@@ -107,9 +95,9 @@ Salesforce's security review, Salesforce accepts those deployments only after yo
 once: in Setup, search for **Apex Settings**, check **Deploy Metadata from Non-Certified Package
 Versions via Apex**, and save. Do it before installing, so the install's own setup can save
 its settings. If you install first, BarnCRM runs on its defaults, every save on BarnCRM Settings
-says it was refused, and Health Check reports **Setup never ran for** Core: turn the setting on,
-then choose **Finish Setup** on that finding. The same setting lets first-run setup and Health
-Check add **Log a Call**, **New Task** and **New Event** to BarnCRM's page layouts, which a
+says it was refused, and Org Checkup reports **Setup never ran for** Core: turn the setting on,
+then choose **Finish Setup** on that finding. The same setting lets Start BarnCRM and Org
+Checkup add **Log a Call**, **New Task** and **New Event** to BarnCRM's page layouts, which a
 package cannot ship. An org built by deploying the source needs no change.
 
 ### Step 2: Install
@@ -121,10 +109,11 @@ stages and runs their setup steps:
 scripts/org/deploy-packages.sh myorg
 ```
 
-Add `--core-only` for Core alone. Without it the command also deploys BarnCRM Migration,
-BarnCRM Org Optimizer and BarnCRM Sample Data; uninstall BarnCRM Migration from Setup,
-**Installed Packages** when you have nothing to migrate, and BarnCRM Sample Data when you no
-longer need sample records.
+Add `--core-only` for Core alone. Without it the command deploys every BarnCRM package (Core
+first, then each module package in dependency order).
+
+Install order: every package installs after Core, in any order. Rollup Builder and Payments
+come with Core and are turned on and off in BarnCRM Settings ([Turn On Switches](barncrm-settings.md)).
 
 **In a production org**, validate first, then deploy what was validated. Production runs
 Apex tests on every deploy that carries code. By default those are all the tests in your org,
@@ -134,9 +123,9 @@ packages you name:
 
 ```
 sf project deploy validate --target-org myorg \
-  --source-dir packages/core --source-dir packages/rollups --source-dir packages/giving \
+  --source-dir packages/core --source-dir packages/nonprofit \
   --test-level RunSpecifiedTests \
-  --tests $(python3 scripts/org/list-package-tests.py core rollups giving) \
+  --tests $(python3 scripts/org/list-package-tests.py core nonprofit) \
   --wait 120
 sf project deploy quick --job-id <the Id the validation printed> --target-org myorg --wait 60
 ```
@@ -151,8 +140,7 @@ sf org assign permset --name BarnCRM_Admin --target-org myorg
 echo 'CorePostInstall.runAsSourceDeploy();' | sf apex run --target-org myorg
 ```
 
-Then, with BarnCRM Org Optimizer installed, open **Health Check** in **Org Optimizer**
-([Health Check](health-check.md)). Its **Settings**
+Then open **Org Checkup** on the **Org Checkup** tab ([Org Checkup](health-check.md)). Its **Settings**
 finding, **Setup never ran for**, names Core and every module whose setup steps have not run;
 choose **Finish Setup** there to run them for all of them at once. The same button is on each
 module's row in **BarnCRM Settings**, **Modules**
@@ -160,13 +148,17 @@ module's row in **BarnCRM Settings**, **Modules**
 
 ### Step 3: Set It Up
 
-Open the BarnCRM app and follow the first-run setup window and the
-[Setup Assistant](setup-assistant.md). Finishing first-run setup also schedules BarnCRM's
-nightly run and hourly tab access check as you: a package install schedules no job, because a
+Open the BarnCRM app and follow [Getting Started](getting-started.md) on the home page. Its
+first step, **Start BarnCRM**, also schedules BarnCRM's
+nightly run as you: a package install schedules no job, because a
 job scheduled during an install would run as Salesforce's install user, who holds no BarnCRM
 permission set.
 
-### Upgrading to a Later Release
+### Upgrading a Source Install
+
+For the managed packages, how upgrades are delivered and what they never do is on
+[Upgrades](upgrades.md); each package's version and install link is on
+[Versions](../versions.md). The steps below are for a source install.
 
 A release is installed the same way, with two differences:
 
@@ -176,7 +168,7 @@ A release is installed the same way, with two differences:
 
    ```
    python3 scripts/org/build-destructive-manifest.py <your release> <new release> \
-     --packages core,rollups,giving --out destructive
+     --packages core,nonprofit --out destructive
    ```
 
    Then add `--post-destructive-changes destructive/destructiveChangesPost.xml --ignore-warnings`
@@ -191,8 +183,8 @@ A release is installed the same way, with two differences:
 
 If a deploy stops with "This schedulable class has jobs pending or in progress", delete
 BarnCRM's jobs in Setup, **Scheduled Jobs**, and deploy again. Then run Core's setup step above,
-and use the fix on Health Check's **Nightly Jobs Are Not Scheduled** finding (see
-[Health Check](health-check.md)) to schedule them again. `deploy-packages.sh` does this for you.
+and use the fix on Org Checkup's **Nightly Jobs Are Not Scheduled** finding (see
+[Org Checkup](health-check.md)) to schedule them again. `deploy-packages.sh` does this for you.
 
 ### Moving to AppExchange Later
 
@@ -212,10 +204,10 @@ BarnCRM administrator. BarnCRM gives people access through its roles and permiss
 the **Access** page of BarnCRM Settings, never through profiles.
 
 As a safety net, **Finish Setup** takes BarnCRM's custom permissions off every profile except
-System Administrator (an install cannot, because it runs as the install user). Health Check
+System Administrator (an install cannot, because it runs as the install user). Org Checkup
 reports any profile that holds one later, such as after a module installed for all users
 (**BarnCRM Permissions on Profiles**, with a **Remove From Profiles** fix; see
-[Health Check](health-check.md)). So if you have put a BarnCRM permission on another profile
+[Org Checkup](health-check.md)). So if you have put a BarnCRM permission on another profile
 yourself, Finish Setup or that fix removes it: give it through a BarnCRM role or a permission set
 instead.
 
@@ -229,7 +221,7 @@ instead.
    validation rules to look at before a production install.
 4. Run `scripts/org/deploy-packages.sh trial --core-only`. Each stage prints as it deploys,
    then Core's setup steps run.
-5. Open the BarnCRM app. The first-run setup window opens.
+5. Open the BarnCRM app. The home page opens on Getting Started.
 
 ## 4. Common Mistakes
 

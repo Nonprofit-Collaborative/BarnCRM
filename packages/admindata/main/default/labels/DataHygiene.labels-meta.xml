@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>Core_DataHygiene_PageTitle</fullName>
+        <categories>DataHygiene</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Data Quality checks: heading of Org Optimizer's Data Quality section.</shortDescription>
+        <value>Data Quality</value>
+    </labels>
+    <labels>
+        <fullName>Core_DataHygiene_Recount</fullName>
+        <categories>DataHygiene</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Button that runs every check again.</shortDescription>
+        <value>Recount</value>
+    </labels>
+    <labels>
+        <fullName>Core_DataHygiene_Loading</fullName>
+        <categories>DataHygiene</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Shown while the checks run.</shortDescription>
+        <value>Counting records</value>
+    </labels>
+    <labels>
+        <fullName>Core_DataHygiene_RecordsFound</fullName>
+        <categories>DataHygiene</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Caption under a check's count.</shortDescription>
+        <value>records found</value>
+    </labels>
+    <labels>
+        <fullName>Core_DataHygiene_SavedQueryName</fullName>
+        <categories>DataHygiene</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Name of the saved query a check opens, {0} is the check title.</shortDescription>
+        <value>Data Quality: {0}</value>
+    </labels>
+    <labels>
+        <fullName>Core_DataHygiene_PeopleTitle</fullName>
+        <categories>DataHygiene</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Check title: people with no household.</shortDescription>
+        <value>People with No Household</value>
+    </labels>
+    <labels>
+        <fullName>Core_DataHygiene_HouseholdsTitle</fullName>
+        <categories>DataHygiene</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Check title: households with nobody in them.</shortDescription>
+        <value>Households with Nobody in Them</value>
+    </labels>
+    <labels>
+        <fullName>Core_DataHygiene_MembershipsTitle</fullName>
+        <categories>DataHygiene</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Check title: memberships that name nobody.</shortDescription>
+        <value>Memberships That Name Nobody</value>
+    </labels>
+    <labels>
+        <fullName>Core_DataHygiene_OwnerlessTitle</fullName>
+        <categories>DataHygiene</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Check title: addresses that belong to nobody.</shortDescription>
+        <value>Addresses That Belong to Nobody</value>
+    </labels>
+    <labels>
+        <fullName>Core_DataHygiene_IncompleteTitle</fullName>
+        <categories>DataHygiene</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Check title: primary addresses with parts missing.</shortDescription>
+        <value>Primary Addresses with Parts Missing</value>
+    </labels>
+    <labels>
+        <fullName>Core_DataHygiene_FailedTitle</fullName>
+        <categories>DataHygiene</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Check title: primary addresses that failed verification.</shortDescription>
+        <value>Primary Addresses That Failed Verification</value>
+    </labels>
+    <labels>
+        <fullName>Core_DataHygiene_UndeliverableTitle</fullName>
+        <categories>DataHygiene</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Check title: primary addresses marked Undeliverable.</shortDescription>
+        <value>Primary Addresses Marked Undeliverable</value>
+    </labels>
+    <labels>
+        <fullName>Core_DataHygiene_UnreachableTitle</fullName>
+        <categories>DataHygiene</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Check title: people nobody can reach.</shortDescription>
+        <value>People with No Way to Reach Them</value>
+    </labels>
+    <labels>
+        <fullName>Core_DataHygiene_DeceasedTitle</fullName>
+        <categories>DataHygiene</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Check title: deceased people who can still be emailed.</shortDescription>
+        <value>Deceased People Who Can Still Be Emailed</value>
+    </labels>
+    <labels>
+        <fullName>Core_DataHygiene_NotUpdatedTitle</fullName>
+        <categories>DataHygiene</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Check title: people not changed for years; {0} is the years.</shortDescription>
+        <value>People Not Changed in {0} Years</value>
+    </labels>
+</CustomLabels>

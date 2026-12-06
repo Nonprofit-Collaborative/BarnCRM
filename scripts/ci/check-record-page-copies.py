@@ -6,7 +6,7 @@ A module that adds a panel to the Contact or Account page ships its own copy of 
 `Contact_Record_Page` or `Account_Record_Page`, because Core cannot place a module
 component. The copy is a fork: a component Core adds later is missing from it until someone
 adds it by hand, and in the module's app staff silently lose it. Copies have drifted that way (the Programs
-and Volunteers copies lacked `engagementMeter`, `recordGlance`, `recordInspectorButton` and
+and Volunteers copies lacked `recordGlance`, `recordInspectorButton` and
 the tabset), so this check is a gate.
 
 Checked: every `componentName` on Core's page appears on each module page named

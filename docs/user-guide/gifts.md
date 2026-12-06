@@ -83,11 +83,11 @@ A gift opens on the gift record page, with three tabs: **Details** (open first),
 
 - The action bar: **Edit**, **Refund or Write Off** (only while **Status** is `Received`) and **Delete**.
 - On **Details**, **Gift**: donor, **Household** (filled in from the donor, so you never set it), **Appeal**, **Commitment** and **Scheduled Payment** (the payment of a pledge or recurring gift the gift pays, if any), **Amount**, **Gift Date**, **Payment Method**, **Status**, **Payment Reference**.
-- **Acknowledgment, Receipt and Recognition**: **Acknowledgment Status**, **Acknowledgment Date**, **Receipt Number**, **Matched Gift**, **Tribute**, and on a refund, **Original Gift** and **Refund Reason**.
+- **Thank-You, Receipt and Recognition**: **Thank-You Status**, **Thank-You Date**, **Receipt Number**, **Matched Gift**, **Tribute**, and on a refund, **Original Gift** and **Refund Reason**.
 - **In-kind Gift**, only on an in-kind gift.
 - Side panels: **Posting**, **Gift Allocations** (which funds the gift went to, with **Edit Funds**: see [To split a gift across funds](#to-split-a-gift-across-funds)), **Receipts** and **Activity**.
 - On **Credits and Tributes**: the **Soft Credits** and **Tribute** panels.
-- On **Related**, lists: **Gift Allocations** (which funds the gift went to), **Refunds and Write-Offs**, **Tributes** and **Acknowledgments** (each thank-you sent for the gift).
+- On **Related**, lists: **Gift Allocations** (which funds the gift went to), **Refunds and Write-Offs**, **Tributes** and **Thank-Yous** (each thank-you sent for the gift).
 
 Gift statuses:
 
@@ -173,17 +173,17 @@ the pledge instead of an appeal: it appears as **Received** once the payment is 
 counts against the pledge's next payment.
 
 When your admin has turned on automatic recurring payments, a donor who chooses Pay Online on a
-recurring gift is charged automatically each period by Stripe or PayPal. Each charge appears as
+recurring gift is charged automatically each period by Stripe. Each charge appears as
 a **Received** gift on the recurring gift without anyone entering it. The recurring gift shows
 **Processor Subscription Id**, and a failed charge, a new card or a cancellation at the processor
 shows in **Failed Charges**, **Card Expires** and **Cancelled at Processor**, as on the Recurring
 Donor Health page. A donor fixes a failed or expiring card with **Update Card** in the donor
 portal; nobody at your organization handles the card. To stop the charges, cancel the
-subscription in Stripe or PayPal, then set the gift's Status yourself.
+subscription in Stripe, then set the gift's Status yourself.
 
 ## Common Problems
 
-- "This gift has a receipt number, so its amount, date, donor and in-kind description cannot change. Void the receipt and reissue it, or record a refund." The donor holds a receipt for this gift. Use **Void and Reissue** ([Receipts and acknowledgments](receipts-and-acknowledgments.md)) or record a refund.
+- "This gift has a receipt number, so its amount, date, donor and in-kind description cannot change. Void the receipt and reissue it, or record a refund." The donor holds a receipt for this gift. Use **Void and Reissue** ([Receipts and thank-yous](receipts-and-acknowledgments.md)) or record a refund.
 - "This gift has been posted to accounting, so its date, amount, donor, payment method, reference and funds cannot change and it cannot be deleted." The bookkeeper has exported it. Record a refund, or ask whoever posts gifts to unpost it.
 - "This gift is dated in a closed accounting period (the books are closed through ...)" The books for that month are closed. Record a refund instead: it is dated today.
 - "The books are closed through ..., so a gift dated on or before that day cannot be added to them." Date the gift after the close date, or ask your admin.
@@ -200,6 +200,6 @@ subscription in Stripe or PayPal, then set the gift's Status yourself.
 
 ## Related
 
-- [Gift batches](gift-batches.md), [Pledges and recurring gifts](commitments.md), [Refunds and write-offs](refunds.md), [Receipts and acknowledgments](receipts-and-acknowledgments.md)
+- [Gift batches](gift-batches.md), [Pledges and recurring gifts](commitments.md), [Refunds and write-offs](refunds.md), [Receipts and thank-yous](receipts-and-acknowledgments.md)
 - [People and households](people-and-households.md)
 - Admin Guide: [Gifts](../admin-guide/gifts.md), [Quick Gift Entry](../admin-guide/quick-gift-entry.md), [Soft credits](../admin-guide/soft-credits.md), [Tributes](../admin-guide/tributes.md), [In-kind gifts](../admin-guide/in-kind-gifts.md), [Matching gifts](../admin-guide/matching-gifts.md), [Funds](../admin-guide/funds.md), [Posting and closed periods](../admin-guide/posting-and-closed-periods.md)

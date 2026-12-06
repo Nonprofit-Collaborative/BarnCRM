@@ -1,6 +1,6 @@
 /**
  * Stores and reads, for the running user, the release whose What's new notes they dismissed:
- * one `Nightly_Job__c` row with `Kind__c` Seen, Name `WhatsNew:<UserId>`, the version in
+ * one `BarnCRM_State__c` row with `Kind__c` Seen, Name `WhatsNew:<UserId>`, the version in
  * `Value__c`.
  *
  * DOCUMENTED EXCEPTION to the user-mode DML rule, under the package's
@@ -20,9 +20,9 @@ public without sharing class WhatsNewSeenWriter {
 	private static final String PREFIX = 'WhatsNew:';
 
 	public static void markSeen(String version) {
-		Nightly_Job__c row = ownRow();
+		BarnCRM_State__c row = ownRow();
 		if (row == null) {
-			row = new Nightly_Job__c(Name = PREFIX + UserInfo.getUserId(), Kind__c = SettingsState.KIND_SEEN);
+			row = new BarnCRM_State__c(Name = PREFIX + UserInfo.getUserId(), Kind__c = SettingsState.KIND_SEEN);
 		}
 		row.Value__c = SettingStore.toJson(version);
 		Database.upsert(row, AccessLevel.SYSTEM_MODE);
@@ -30,16 +30,16 @@ public without sharing class WhatsNewSeenWriter {
 
 	/** The version the running user last dismissed, or null when they never have. */
 	public static String lastSeen() {
-		Nightly_Job__c row = ownRow();
+		BarnCRM_State__c row = ownRow();
 		Object version = row == null ? null : SettingStore.parse(row.Value__c);
 		return version == null ? null : String.valueOf(version);
 	}
 
-	private static Nightly_Job__c ownRow() {
+	private static BarnCRM_State__c ownRow() {
 		String name = PREFIX + UserInfo.getUserId();
-		List<Nightly_Job__c> rows = [
+		List<BarnCRM_State__c> rows = [
 			SELECT Id, Value__c
-			FROM Nightly_Job__c
+			FROM BarnCRM_State__c
 			WHERE Kind__c = :SettingsState.KIND_SEEN AND Name = :name
 			WITH SYSTEM_MODE
 			LIMIT 1

@@ -14,10 +14,10 @@ calculated.
 
 ## How to Turn It On
 
-Nothing to install and no Setup step. Quick Gift Entry arrives with the Fundraising package.
+Nothing to install and no Setup step. Quick Gift Entry arrives with the BarnCRM Nonprofit package (Fundraising module).
 
 1. Open the **BarnCRM Fundraising** app from the app launcher (the grid of dots in the top left
-   corner). The Fundraising package ships this app, and Quick Gift Entry is its first tab. On a
+   corner). The BarnCRM Nonprofit package ships this app, and Quick Gift Entry is its first tab. On a
    computer it is also in the app's utility bar at the bottom of the screen, so the form
    opens over whatever page you are on.
 2. Open **BarnCRM Settings**, then **Fundraising**, and check two values:

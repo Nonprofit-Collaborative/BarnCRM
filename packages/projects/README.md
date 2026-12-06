@@ -1,29 +1,20 @@
-# BarnCRM Project Management
+# BarnCRM Projects
 
-## Purpose
+Projects of any kind: phases, tasks and milestones, templates, time and budgets, health by rule
+and status updates, requests and issues, and optional professional services parts (rate cards,
+timesheets and approvals, expenses, resources, invoices, financials and change requests), each
+behind its own setting.
 
-Projects of any kind for any organization:
-projects with phases, tasks and milestones, templates (a shipped Salesforce Implementation and
-Program Launch template, and any project marked Is Template), a light PSA layer (time entries,
-assignments, budgets against actuals, utilization, a billable time CSV; no invoices or payments),
-health by rule and status updates.
-
-## Depends on
+## Depends On
 
 - BarnCRM Core
 
-No other module is referenced. Standard objects used: Account, Contact and User (lookups).
+Online invoice payment uses Core's Payments while it is turned on.
 
-## Contents
+## Links
 
-- Objects: `Project__c`, `Project_Phase__c`, `Project_Task__c`, `Project_Assignment__c`,
-  `Time_Entry__c`, `Project_Status_Update__c`, settings `Projects_Settings__c`.
-- Permission sets `Projects_Admin`, `Projects_Staff`, `Projects_Read_Only`, given by
-  `ProjectsAccessSync`; custom permission `Projects_Manage`.
-- Static resources `Projects_Templates` (the shipped templates) and `BarnHelp_Projects` (help
-  text).
-- One nightly step, `ProjectHealth` at 6:40 AM; no trigger.
-- App `BarnCRM_Projects` (BarnCRM Projects, logo `BarnCRM_Patch_Projects_Logo`) holds every tab,
-  visible through the Projects permission sets; every org gets it. The catalog row's `Admin_Tabs__c` also join BarnCRM Admin Console before
-  Error Log.
-- Settings in the Projects section of BarnCRM Settings.
+- Admin Guide: [Projects](../../docs/admin-guide/projects.md),
+  [Rates, Approvals, Billing and Resources](../../docs/admin-guide/projects-psa.md),
+  [Requests and Issues](../../docs/admin-guide/projects-requests.md)
+- Feature catalog: [Projects](../../docs/barncrm-features.md#projects)
+- Contributor guide: [CI](../../docs/contributor-guide/ci.md)

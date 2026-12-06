@@ -1,7 +1,7 @@
 {
   "Admin": {
-    "label": "Scholarships Admin",
-    "description": ["Everything in Scholarships and Outbound Grants, delete, and Manage Scholarships (decide", "awards, assign reviewers, mark disbursements paid). Given to BarnCRM Admin holders."],
+    "label": "Grantmaking Admin",
+    "description": ["Everything in Grantmaking (Scholarships and Awards), delete, and Manage Scholarships (decide", "awards, assign reviewers, mark disbursements paid). Given to BarnCRM Admin holders."],
     "add": {
       "fieldPermissions": {
         "Award_Program__c.Sample_Data__c": {"editable": "true", "readable": "true"}
@@ -23,8 +23,8 @@
     }
   },
   "Read_Only": {
-    "label": "Scholarships Read Only",
-    "description": ["Read every Scholarships and Outbound Grants record. Given to the Read Only role."],
+    "label": "Grantmaking Read Only",
+    "description": ["Read every Grantmaking (Scholarships and Awards) record. Given to the Read Only role."],
     "readOnly": true
   }
 }

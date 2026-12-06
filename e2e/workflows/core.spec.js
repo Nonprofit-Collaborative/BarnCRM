@@ -292,7 +292,7 @@ test('Core: add a History Fields row in the Custom Metadata manager, then archiv
 }, testInfo) => {
   test.slow();
   skipUnlessInOrg(org, ADMIN_APP, 'BarnCRM_Settings');
-  // History Fields: a row names one field Field History Keeper keeps. A seldom used field of a
+  // History Fields: a row names one field Field History and Restore keeps. A seldom used field of a
   // Core object, kept only while the row is active.
   const label = data.marker;
   const archive = () =>
@@ -325,7 +325,7 @@ test('Core: add a History Fields row in the Custom Metadata manager, then archiv
 
 const MATCH_SOURCE = 'Match_Source__mdt';
 
-/** Duplicate Matching, Matching Logic: the match source manager. */
+/** Duplicate Manager, Matching Logic: the match source manager. */
 async function openMatchingLogic(sf) {
   await sf.open(ADMIN_APP, '/n/Duplicate_Matching');
   const main = sf.main();
@@ -342,7 +342,7 @@ async function turnOffMatchSource(sf, label) {
   await source.locator('[data-id="toggle"] label').first().click();
 }
 
-test('Core: add a match source in Duplicate Matching, then turn it off', async ({
+test('Core: add a match source in Duplicate Manager, then turn it off', async ({
   sf,
   org,
   api,

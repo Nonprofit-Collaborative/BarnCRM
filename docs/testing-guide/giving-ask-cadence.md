@@ -2,7 +2,7 @@
 
 Scripts for the Next Ask Date and Last Touch Date fields, the nightly reminder task and the Who Is Due list. Setup detail: [Ask cadence reminders](../admin-guide/ask-cadence.md).
 
-Before you start: an org from [Before you test](before-you-test.md), with Core, BarnCRM Rollup Builder and Fundraising deployed and sample data loaded.
+Before you start: an org from [Before you test](before-you-test.md), with Core and Fundraising deployed and sample data loaded.
 
 ## T-ASK-09: A Next Ask Date Creates One Reminder Task
 

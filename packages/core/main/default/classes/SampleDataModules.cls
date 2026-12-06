@@ -34,18 +34,21 @@ public with sharing class SampleDataModules {
 		'ProjectsSampleData',
 		'CorporateHubSampleData',
 		'FormsSampleData',
-		'PortalSampleData',
-		'TerritorySampleData'
+		'PortalSampleData'
+	};
+
+	/**
+	 * Sample sets of a Core feature, by set, with the feature (`FeatureSwitchService`) that
+	 * must be on for the set to load: a feature that is off has no tabs to show its records.
+	 */
+	private static final Map<String, String> FEATURE_OF_SET = new Map<String, String>{
+		'CorporateHubSampleData' => FeatureSwitchService.GOVERNANCE_HUB
 	};
 
 	/** Injected by the tests, which have no other package to resolve a real module from. */
 	@NamespaceAccessible
 	@TestVisible
 	public static List<SampleDataModule> moduleOverride;
-
-	/** Injected by the tests in place of the Sample Data package's host. */
-	@TestVisible
-	private static SampleDataHost hostOverride;
 
 	/** One module sample set's own number, as the status card shows it. */
 	@NamespaceAccessible
@@ -60,32 +63,29 @@ public with sharing class SampleDataModules {
 		public Integer recordCount;
 	}
 
-	/**
-	 * The BarnCRM Sample Data package's host, found by the class name its catalog row gives,
-	 * or null when the package is not installed.
-	 */
-	@NamespaceAccessible
-	public static SampleDataHost host() {
-		if (hostOverride != null) {
-			return hostOverride;
-		}
-		return (SampleDataHost) ModuleExtensions.first(SampleDataHost.class);
-	}
-
-	/** The host, or a SampleDataException that says to install the Sample Data package. */
-	public static SampleDataHost requireHost() {
-		SampleDataHost sampleHost = host();
-		if (sampleHost == null) {
-			throw new SampleDataException(BarnHelp.text('Core', 'Core_SampleData_PackageMissing'));
-		}
-		return sampleHost;
-	}
-
 	/** Each class looked up so far this transaction, null when it is not installed. */
 	private static Map<String, SampleDataModule> found = new Map<String, SampleDataModule>();
 
-	/** Every module sample data set this org actually has, in load order. */
+	/**
+	 * Every module sample data set this org actually has, in load order, that loads now. A Core
+	 * feature's set (`FEATURE_OF_SET`) loads only while its feature is on, so turning the feature
+	 * on is what lets its sample records load.
+	 */
 	public static List<SampleDataModule> installed() {
+		return sets(false);
+	}
+
+	/**
+	 * Every module sample data set this org actually has, in load order, a Core feature's set
+	 * included while its feature is off: what the removal and the counts walk, so sample records
+	 * loaded while a feature was on are still counted and removed after it is turned off.
+	 */
+	@TestVisible
+	private static List<SampleDataModule> present() {
+		return sets(true);
+	}
+
+	private static List<SampleDataModule> sets(Boolean includeFeaturesOff) {
 		if (moduleOverride != null) {
 			return moduleOverride;
 		}
@@ -95,6 +95,13 @@ public with sharing class SampleDataModules {
 			SampleDataFile.preload(MODULE_CLASS_NAMES);
 		}
 		for (String className : MODULE_CLASS_NAMES) {
+			if (
+				!includeFeaturesOff &&
+				FEATURE_OF_SET.containsKey(className) &&
+				!FeatureSwitchService.isOn(FEATURE_OF_SET.get(className))
+			) {
+				continue;
+			}
 			if (!found.containsKey(className)) {
 				found.put(className, resolve(className));
 			}
@@ -107,7 +114,6 @@ public with sharing class SampleDataModules {
 	}
 
 	/** Starts the first installed module's load, if there is one. */
-	@NamespaceAccessible
 	public static void startFirst() {
 		start(0);
 	}
@@ -130,11 +136,12 @@ public with sharing class SampleDataModules {
 	/**
 	 * Starts the removal with the last installed module, or with Core's own when there is none.
 	 * Modules go in the reverse of their load order, and Core's records last, because a
-	 * module's records point at the ones loaded before them.
+	 * module's records point at the ones loaded before them. A Core feature's set is removed
+	 * whether the feature is on or off.
 	 */
 	@NamespaceAccessible
 	public static void startRemoval() {
-		removeFrom(installed().size() - 1);
+		removeFrom(present().size() - 1);
 	}
 
 	/**
@@ -144,7 +151,7 @@ public with sharing class SampleDataModules {
 	 */
 	@NamespaceAccessible
 	public static void removeAfter(String moduleName) {
-		List<SampleDataModule> modules = installed();
+		List<SampleDataModule> modules = present();
 		for (Integer index = 0; index < modules.size(); index++) {
 			if (modules[index].moduleName() == moduleName) {
 				removeFrom(index - 1);
@@ -155,37 +162,43 @@ public with sharing class SampleDataModules {
 
 	private static void removeFrom(Integer index) {
 		if (index < 0) {
-			// Core's own records go last, through the Sample Data package that loaded them.
-			SampleDataHost sampleHost = host();
-			if (sampleHost != null) {
-				SampleDataRemoveBatch.startRemoval(sampleHost.coreRemoveStages());
-			}
+			// Core's own records go last.
+			SampleDataRemoveBatch.startRemoval(new SampleDataRemoveStages());
 			return;
 		}
-		installed()[index].enqueueRemove();
+		present()[index].enqueueRemove();
 	}
 
-	/** One count per installed module, for the status card. */
+	/**
+	 * One count per installed module, for the status card. A Core feature's set that is off is
+	 * counted only while it still has records.
+	 */
 	@NamespaceAccessible
 	public static List<ModuleCount> counts() {
-		List<ModuleCount> counts = new List<ModuleCount>();
+		Set<String> loading = new Set<String>();
 		for (SampleDataModule module : installed()) {
+			loading.add(module.moduleName());
+		}
+		List<ModuleCount> counts = new List<ModuleCount>();
+		for (SampleDataModule module : present()) {
 			ModuleCount count = new ModuleCount();
 			count.name = module.moduleName();
 			count.label = module.countLabel();
 			count.recordCount = module.countLoaded();
-			counts.add(count);
+			if (loading.contains(count.name) || (count.recordCount != null && count.recordCount > 0)) {
+				counts.add(count);
+			}
 		}
 		return counts;
 	}
 
 	/**
 	 * True while any installed module still has sample records, for example ones its removal
-	 * kept because the organization's own records point at them.
+	 * kept because the organization's own records point at them, or a Core feature's set loaded
+	 * before the feature was turned off.
 	 */
-	@NamespaceAccessible
 	public static Boolean anyHasSampleRecords() {
-		for (SampleDataModule module : installed()) {
+		for (SampleDataModule module : present()) {
 			if (module.hasSampleRecords() == true) {
 				return true;
 			}
@@ -199,15 +212,12 @@ public with sharing class SampleDataModules {
 		if (index >= modules.size()) {
 			// The load has ended. Start the Rollup Queue for any totals of the people and gifts
 			// it saved that are still pending; it starts nothing when none are, and
-			// there is none without the Rollup Builder module.
+			// nothing while Rollup Builder is turned off.
 			RollupEngineExtension engine = RollupEngineExtensions.find();
 			if (engine != null) {
 				engine.startQueuedRecalculation();
 			}
-			SampleDataHost sampleHost = host();
-			if (sampleHost != null) {
-				sampleHost.notifyLoadFinished();
-			}
+			SampleDataLoader.notifyLoadFinished();
 			return;
 		}
 		if (index < 0) {

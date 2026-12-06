@@ -43,9 +43,9 @@ private class FormsCatalogExtensionTest {
 	@IsTest
 	static void buildsTheAddressOnAnActiveSite() {
 		System.runAs(admin()) {
-			FormsSites.SiteInfo site = new FormsSites.SiteInfo();
+			PublicSites.SiteInfo site = new PublicSites.SiteInfo();
 			site.url = 'https://zzforms.example.org';
-			FormsSites.testSites = new List<FormsSites.SiteInfo>{ site };
+			PublicSites.setSitesForTest(new List<PublicSites.SiteInfo>{ site });
 			Form__c publicForm = FormsTestData.publicVolunteerInterest(50);
 			Form__c privateForm = FormsTestData.volunteerInterest();
 			FormsCatalogExtension extension = new FormsCatalogExtension();
@@ -74,7 +74,7 @@ private class FormsCatalogExtensionTest {
 			);
 			Assert.isFalse(bare.contains('record='));
 			Assert.isNull(refused, 'A form that is not public has no address');
-			FormsSites.testSites = new List<FormsSites.SiteInfo>();
+			PublicSites.setSitesForTest(new List<PublicSites.SiteInfo>());
 			Assert.isNull(extension.publicLink(publicForm.Id, null), 'No Site, no address');
 		}
 	}

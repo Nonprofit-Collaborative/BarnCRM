@@ -1,5 +1,5 @@
 /**
- * Export Recipe, Import Recipe and template import on Super Connector (design Sections 3.6 and 3.8, F4, F7).
+ * Export Recipe, Import Recipe and template import on Integration Builder (design Sections 3.6 and 3.8, F4, F7).
  *
  * Nothing here stores anything. Export returns a file's text; import reads a file's text, checks
  * it as Save and Publish would, matches the maps, import templates and connections it names to

@@ -20,7 +20,6 @@
  */
 @NamespaceAccessible
 public with sharing class AutomationControl {
-	@NamespaceAccessible
 	public static final String PAUSE_SETTING_NAME = 'Automation Paused Until';
 	// Bare, and correctly so: a custom permission defined in the same package resolves without a
 	// namespace prefix, so this is not the B5 problem that TriggerHandler.getName had.
@@ -29,7 +28,6 @@ public with sharing class AutomationControl {
 	private static final Set<Integer> ALLOWED_PAUSE_HOURS = new Set<Integer>{ 1, 2, 4, 8, 24 };
 
 	/** The longest pause the page offers. A pause ending later than this is not one it set. */
-	@NamespaceAccessible
 	public static final Integer LONGEST_PAUSE_HOURS = 24;
 
 	private static final String RESUME_SCHEDULE_CONTEXT = 'Automation pause: scheduling the automatic resume';
@@ -108,7 +106,6 @@ public with sharing class AutomationControl {
 	 * switch it. Written through `AutomationSettingsWriter` like the shipped rows:
 	 * the caller builds every value from describe and its own labels, never from typed input.
 	 */
-	@NamespaceAccessible
 	public static void ensureSwitch(String automationName, String switchLabel, String objectName, String description) {
 		if (String.isBlank(automationName)) {
 			throw new AutomationControlException(BarnHelp.text('Core', 'Core_Automation_NameRequired'));
@@ -148,7 +145,6 @@ public with sharing class AutomationControl {
 	/**
 	 * When the current pause ends, or null when automation is running.
 	 */
-	@NamespaceAccessible
 	public static Datetime pausedUntil() {
 		Datetime until = storedPauseEnd();
 		return until != null && until > System.now() ? until : null;
@@ -225,7 +221,7 @@ public with sharing class AutomationControl {
 	/**
 	 * Pauses everything for the given number of hours and schedules the job that records the
 	 * end. A job that cannot be scheduled (the org already has 100) does not stop the pause:
-	 * automation still resumes on time, the failure goes to the Error Log, and Health Check
+	 * automation still resumes on time, the failure goes to the Error Log, and Org Checkup
 	 * reports a pause with no automatic resume.
 	 */
 	@NamespaceAccessible
@@ -263,7 +259,7 @@ public with sharing class AutomationControl {
 	/**
 	 * Totals queued during the pause wait for a processor that the pause stopped from starting
 	 * (ROLLUPS-7). Resuming starts it; a failure is logged, never in the way of the resume.
-	 * Without the Rollup Builder module nothing waits.
+	 * While Rollup Builder is turned off nothing waits.
 	 */
 	private static void startWaitingRollups() {
 		try {
@@ -334,7 +330,6 @@ public with sharing class AutomationControl {
 	 * or its end is further ahead than the longest pause the page offers. Such a pause was set
 	 * before automatic resume existed or somewhere other than the Automation page.
 	 */
-	@NamespaceAccessible
 	public static Boolean isPauseWithoutResume() {
 		Datetime until = pausedUntil();
 		if (until == null) {
@@ -390,7 +385,7 @@ public with sharing class AutomationControl {
 	 * install, every upgrade, and twice in a row. Returns how many rows it created.
 	 *
 	 * Called by each package's post-install script (through `ensureDefaultsDuringInstall`), so
-	 * the Automation page lists every switch from the first install, and by the Health Check fix,
+	 * the Automation page lists every switch from the first install, and by the Org Checkup fix,
 	 * which enforces Manage BarnCRM Settings before it gets here.
 	 */
 	@NamespaceAccessible
@@ -412,7 +407,7 @@ public with sharing class AutomationControl {
 	/**
 	 * The same thing, called from a post-install script, where nothing may throw. An install
 	 * must not fail because a switch row could not be created: an automation with no row still
-	 * runs, and Health Check names the missing switches and restores them. So a failure is
+	 * runs, and Org Checkup names the missing switches and restores them. So a failure is
 	 * written to the Error Log and the caller is told nothing was created.
 	 *
 	 * @param context the calling script, so the Error Log entry names it
@@ -430,7 +425,7 @@ public with sharing class AutomationControl {
 
 	/**
 	 * The names of the shipped automations that have no switch row yet, without creating them,
-	 * so Health Check can say what restoring them would add.
+	 * so Org Checkup can say what restoring them would add.
 	 */
 	@NamespaceAccessible
 	public static List<String> missingDefaultNames() {
@@ -483,15 +478,16 @@ public with sharing class AutomationControl {
 	/**
 	 * A module turned off in the Module Manager stops every automation its registry rows name,
 	 * except one that always runs, whatever that automation's own switch says; the
-	 * switch keeps its value for when the module is turned on again.
-	 * The registry is read
-	 * only when some module is off.
+	 * switch keeps its value for when the module is turned on again. A Core tool with a catalog
+	 * row (Rollup Builder, Payments, Governance Hub) stops the rows naming it the same way while
+	 * its switch is off. The registry is read only when some module or such tool is off.
 	 */
 	private static void loadOffByModule() {
 		// A Core feature that is not turned on yet stops its automations the same way
 		// (features are off on a new install until turned on).
 		offByModule = FeatureSwitchService.automationsOff();
 		Set<String> modulesOff = ModuleManagerService.turnedOff();
+		modulesOff.addAll(FeatureSwitchService.catalogRowsOff());
 		if (modulesOff.isEmpty()) {
 			return;
 		}

@@ -25,6 +25,17 @@ public with sharing class AsyncStarter {
 	@TestVisible
 	private static Boolean busyForTest = false;
 
+	/**
+	 * Acts as if the org were busy, from another package's test, where `@TestVisible` does not
+	 * reach. Does nothing outside a test.
+	 */
+	@NamespaceAccessible
+	public static void makeBusyForTest(Boolean busy) {
+		if (Test.isRunningTest()) {
+			busyForTest = busy == true;
+		}
+	}
+
 	/** Set by a test: the refusal the platform gives instead of starting the work. */
 	@TestVisible
 	private static AsyncException refusalForTest;

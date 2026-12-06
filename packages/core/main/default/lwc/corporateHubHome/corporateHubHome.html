@@ -1,0 +1,148 @@
+<template>
+  <template lwc:if={showToolOff}>
+    <c-tool-off-panel tool-name={labels.title} data-id="tool-off"></c-tool-off-panel>
+  </template>
+  <template lwc:elseif={helpReady}>
+    <c-barn-page-shell title={labels.title} purpose={labels.intro} icon-name={icon} data-id="shell">
+      <div slot="actions">
+        <template lwc:if={canManage}>
+          <lightning-button
+            data-id="add-templates"
+            label={labels.addTemplates}
+            disabled={isWorking}
+            onclick={handleAddTemplates}
+          ></lightning-button>
+        </template>
+      </div>
+
+      <template lwc:if={isLoading}>
+        <lightning-spinner alternative-text={labels.title} size="small"></lightning-spinner>
+      </template>
+
+      <template lwc:if={errorMessage}>
+        <c-barn-notice
+          variant="error"
+          message={errorMessage}
+          data-id="error-message"
+          class="slds-var-m-bottom_small"
+        ></c-barn-notice>
+      </template>
+
+      <template lwc:if={firstRun}>
+        <c-barn-empty-state
+          illustration="setup"
+          heading={labels.firstRunHeading}
+          message={labels.firstRunMessage}
+          heading-level="2"
+          data-id="first-run"
+        >
+          <lightning-button
+            variant="brand"
+            label={labels.firstRunNew}
+            onclick={handleNewBoard}
+            data-id="first-run-new"
+          ></lightning-button>
+        </c-barn-empty-state>
+      </template>
+
+      <template lwc:if={showTiles}>
+        <div class="slds-grid slds-wrap slds-gutters_x-small slds-var-m-bottom_small" data-id="tiles">
+          <template for:each={tiles} for:item="tile">
+            <div key={tile.key} class="slds-col slds-size_1-of-2 slds-medium-size_1-of-4 slds-var-m-bottom_x-small">
+              <c-barn-stat-tile
+                data-id={tile.key}
+                label={tile.label}
+                value={tile.value}
+                href={tile.href}
+                align="start"
+                bordered
+              ></c-barn-stat-tile>
+            </div>
+          </template>
+        </div>
+      </template>
+
+      <template lwc:if={home}>
+        <c-barn-tool-grid class="slds-var-m-bottom_medium" groups={listGroups} data-id="lists"></c-barn-tool-grid>
+      </template>
+
+      <section class="slds-var-m-bottom_medium" data-id="requests">
+        <h2 class="slds-text-heading_small slds-var-m-bottom_x-small">{labels.requests}</h2>
+        <template lwc:if={hasRequests}>
+          <ul class="slds-has-dividers_bottom-space">
+            <template for:each={requests} for:item="row">
+              <li key={row.id} class="slds-item slds-grid slds-grid_vertical-align-center">
+                <div class="slds-col">
+                  <a href={row.href}>{row.name}</a>
+                  <div class={row.dueClass}>{row.dueText}</div>
+                </div>
+                <lightning-button
+                  data-row-id={row.id}
+                  data-id="have-read"
+                  variant="brand"
+                  label={labels.haveRead}
+                  disabled={isWorking}
+                  onclick={handleHaveRead}
+                ></lightning-button>
+              </li>
+            </template>
+          </ul>
+        </template>
+        <template lwc:else>
+          <p class="slds-text-color_weak" data-id="no-requests">{labels.noRequests}</p>
+        </template>
+      </section>
+
+      <section class="slds-var-m-bottom_medium" data-id="obligations">
+        <h2 class="slds-text-heading_small slds-var-m-bottom_x-small">{labels.obligations}</h2>
+        <template lwc:if={hasObligations}>
+          <ul class="slds-has-dividers_bottom-space">
+            <template for:each={obligations} for:item="row">
+              <li key={row.id} class="slds-item">
+                <a href={row.href}>{row.name}</a>
+                <div class={row.dueClass}>{row.dueText}</div>
+                <div class="slds-text-color_weak">{row.detail}</div>
+              </li>
+            </template>
+          </ul>
+        </template>
+        <template lwc:else>
+          <p class="slds-text-color_weak" data-id="no-obligations">{labels.noObligations}</p>
+        </template>
+      </section>
+
+      <section data-id="agreements">
+        <h2 class="slds-text-heading_small slds-var-m-bottom_x-small">{labels.agreements}</h2>
+        <template lwc:if={hasAgreements}>
+          <ul class="slds-has-dividers_bottom-space">
+            <template for:each={agreements} for:item="row">
+              <li key={row.id} class="slds-item">
+                <a href={row.href}>{row.name}</a>
+                <div class={row.dueClass}>{row.dueText}</div>
+                <div class="slds-text-color_weak">{row.status}</div>
+              </li>
+            </template>
+          </ul>
+        </template>
+        <template lwc:else>
+          <p class="slds-text-color_weak" data-id="no-agreements">{labels.noAgreements}</p>
+        </template>
+      </section>
+
+      <template lwc:if={hasPrivacy}>
+        <section class="slds-var-m-top_medium" data-id="privacy">
+          <h2 class="slds-text-heading_small slds-var-m-bottom_x-small">{labels.privacy}</h2>
+          <ul class="slds-has-dividers_bottom-space">
+            <template for:each={privacy} for:item="row">
+              <li key={row.id} class="slds-item">
+                <a href={row.href}>{row.name}</a>
+                <div class={row.dueClass}>{row.dueText}</div>
+                <div class="slds-text-color_weak">{row.status}</div>
+              </li>
+            </template>
+          </ul>
+        </section>
+      </template>
+    </c-barn-page-shell>
+  </template>
+</template>

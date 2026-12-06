@@ -58,7 +58,7 @@ public without sharing class SettingValueDeployCallback implements Metadata.Depl
 			}
 		}
 		try {
-			SettingsService.afterSaved(changes);
+			SettingsService.afterSaved(changes, requestedBy);
 		} catch (Exception failed) {
 			ErrorLogger.log(failed, SettingStore.ERROR_CONTEXT);
 		}

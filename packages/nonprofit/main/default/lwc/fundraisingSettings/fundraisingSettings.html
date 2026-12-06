@@ -1,0 +1,79 @@
+<template>
+  <template lwc:if={helpReady}>
+    <c-barn-page-shell
+      title={labels.title}
+      purpose={labels.intro}
+      icon-name={icon}
+      data-id="shell"
+    >
+      <div>
+        <template lwc:if={hasAnySection}>
+          <lightning-tabset active-tab-value={activeSection}>
+            <template lwc:if={canSeeReceipts}>
+              <lightning-tab label={labels.receipts} value="receipts" onactive={handleActive} data-id="tab-receipts">
+                <template lwc:if={receiptsOpened}>
+                  <c-receipt-settings embedded></c-receipt-settings>
+                </template>
+              </lightning-tab>
+            </template>
+            <template lwc:if={canSeeDonorLevels}>
+              <lightning-tab label={labels.donorLevels} value="donorLevels" onactive={handleActive} data-id="tab-donorLevels">
+                <template lwc:if={donorLevelsOpened}>
+                  <c-donor-levels embedded></c-donor-levels>
+                </template>
+              </lightning-tab>
+            </template>
+            <template lwc:if={canSeeStewardship}>
+              <lightning-tab label={labels.stewardship} value="stewardship" onactive={handleActive} data-id="tab-stewardship">
+                <template lwc:if={stewardshipOpened}>
+                  <c-stewardship-plans embedded></c-stewardship-plans>
+                </template>
+              </lightning-tab>
+            </template>
+            <template lwc:if={canSeeAccountingPeriods}>
+              <lightning-tab
+                label={labels.accountingPeriods}
+                value="accountingPeriods"
+                onactive={handleActive}
+                data-id="tab-accountingPeriods"
+              >
+                <template lwc:if={accountingPeriodsOpened}>
+                  <c-accounting-periods embedded></c-accounting-periods>
+                </template>
+              </lightning-tab>
+            </template>
+            <template lwc:if={canSeeConnections}>
+              <lightning-tab label={labels.connections} value="connections" onactive={handleActive} data-id="tab-connections">
+                <template lwc:if={connectionsOpened}>
+                  <template lwc:if={canSeeOpportunitySync}>
+                    <div class="slds-var-m-bottom_large" data-id="opportunity-sync">
+                      <c-mirror-page kind="opportunity" embedded></c-mirror-page>
+                    </div>
+                  </template>
+                  <template lwc:if={canSeeCampaignSync}>
+                    <div class="slds-var-m-bottom_large" data-id="campaign-sync">
+                      <c-campaign-sync embedded></c-campaign-sync>
+                    </div>
+                  </template>
+                  <template lwc:if={canSeeGiftTransactionSync}>
+                    <div class="slds-var-m-bottom_large" data-id="gift-transaction-sync">
+                      <c-mirror-page kind="giftTransaction" embedded></c-mirror-page>
+                    </div>
+                  </template>
+                  <template lwc:if={canSeeAccountingExport}>
+                    <div class="slds-var-m-bottom_large" data-id="accounting-export">
+                      <c-accounting-export embedded></c-accounting-export>
+                    </div>
+                  </template>
+                </template>
+              </lightning-tab>
+            </template>
+          </lightning-tabset>
+        </template>
+        <template lwc:elseif={showNoAccess}>
+          <p class="slds-var-p-bottom_medium" data-id="no-access" role="status">{labels.noAccess}</p>
+        </template>
+      </div>
+    </c-barn-page-shell>
+  </template>
+</template>

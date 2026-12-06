@@ -22,9 +22,9 @@ a later version ships, so the **Import** tab normally lists them already. An upg
 changes a template you have edited. A shipped template you deleted comes back on the next
 upgrade: switch it off instead if you do not want it in the list.
 
-If one is missing (an install that logged a problem, for example), add it from Health Check:
+If one is missing (an install that logged a problem, for example), add it from Org Checkup:
 
-1. Open the **BarnCRM Admin Console** app, click the **Org Optimizer** tab and choose **Health Check**.
+1. Open the **BarnCRM Admin Console** app and click the **Org Checkup** tab.
 2. The last run opens (click **Run Again** if it is from earlier). A finding reads "4 shipped
    import templates are missing" (a higher number if other shipped templates are missing too)
    and names them.
@@ -68,7 +68,7 @@ in section 4 produce. Create a default fund called **General Fund**, a fund call
    already have: the gift transaction's record ID is each gift's external ID, so nothing is
    created twice.
 
-If you then turn on the [Gift Transaction Mirror](gift-transaction-mirror.md), set its start date
+If you then turn on the [Gift Transaction Sync](gift-transaction-mirror.md), set its start date
 to the day after your last gift load, so the gifts you loaded are not copied back to Nonprofit
 Cloud as a second Gift Transaction each.
 
@@ -81,7 +81,8 @@ has. With the people already loaded, every gift row finds its donor by email. An
 to 500,000 rows can be previewed as one file; split anything larger.
 
 1. **Funds and appeals.** Create them in BarnCRM by hand, with the names they have in
-   Nonprofit Cloud (gift designations and campaigns). There is no import for them yet.
+   Nonprofit Cloud (gift designations and campaigns), or load a file of each with **One Kind of
+   Record** ([Importing](importing.md), section 9). No shipped template loads them.
 2. **Check the gift statuses.** In Workbench or the Developer Console, run
    `SELECT Status, COUNT(Id) FROM GiftTransaction GROUP BY Status`. The queries below take the
    status `Paid`, money received. If your org uses another value for a completed gift, use it
@@ -177,17 +178,17 @@ file shape. The shapes differ in ways that matter:
   the parts then do not add up to the gift, and the line is rejected where you can see it,
   rather than loaded as a gift to one fund only.
 
-## 6. What Does Not Come Across Yet
+## 6. What the Templates Do Not Load
 
-These are not loaded by the four templates. Each has what to do in the meantime. In the org
+These are not loaded by the four templates. Each has what to do instead. In the org
 Nonprofit Cloud is in, the Nonprofit Cloud Gifts and Soft Credits kit (section 7) also copies
 funds, appeals, commitments, soft credits and tributes.
 
-| Not loaded | What to do meanwhile |
+| Not loaded | What to do instead |
 |---|---|
 | Households and who is in them | Each person gets a household of their own. Merge the households of people who live together ([Household merge and split](household-merge-split.md)), or load couples in one row with the second person's columns mapped to **Contact 2** ([Importing](importing.md), section 4). In the org Nonprofit Cloud is in, use the NPC Households kit instead: see [The Nonprofit Cloud Households Kit](#the-nonprofit-cloud-households-kit). |
 | Relationships and affiliations | In the org Nonprofit Cloud is in, use the kit below. For a new org, no ready-made template ships for them. After the people and organizations are loaded, load each as a file of its own with **One Kind of Record** ([Importing](importing.md), section 9), naming each person and organization by Salesforce record ID or by name. Or enter the ones you need by hand ([Relationships](relationships.md), [Affiliations](affiliations.md)). |
-| Gift commitments (pledges and recurring gifts) and their schedules | No import yet. Create each active commitment by hand ([Commitments](commitments.md)) before loading gifts. With **Match or create**, a gift dated near one of its scheduled payments pays it; older gifts load as gifts on their own. |
+| Gift commitments (pledges and recurring gifts) and their schedules | In the org Nonprofit Cloud is in, the Gifts and Soft Credits kit copies them (section 7). From files, create each active commitment by hand ([Commitments](commitments.md)) before loading gifts. With **Match or create**, a gift dated near one of its scheduled payments pays it; older gifts load as gifts on their own. |
 | Soft credits | A soft credit loads only on the same row as a new gift, and Nonprofit Cloud exports them separately. Credits between household members are made automatically; add others by hand ([Soft credits](soft-credits.md)). |
 | Tributes | Same: add them by hand to the gift ([Tributes](tributes.md)). |
 | Refunds and write-offs | The exports take paid gifts only. Record refunds in BarnCRM after the gift is loaded ([Refunds](refunds.md)). |
@@ -198,12 +199,12 @@ funds, appeals, commitments, soft credits and tributes.
 
 ### The Nonprofit Cloud Relationships and Affiliations Kit
 
-Every kit below needs the optional BarnCRM Migration package, which runs it (see
+Every kit below needs the optional BarnCRM Admin and Data Management package, which runs it (see
 [Migration Assistant](migration-assistant.md#how-to-turn-it-on)); each kit is also listed, with
 **Start**, on its **Migration Assistant** tab.
 
-With BarnCRM Mirror installed in the same org, on **Integrations**, Nonprofit Cloud
-Fundraising, click **Start Migration: NPC Relationships and Affiliations**. The
+With BarnCRM Nonprofit installed in the same org, on the **Migration Assistant** tab, find
+**NPC Relationships and Affiliations** and click **Start**. The
 Migration Assistant ([Migration Assistant](migration-assistant.md)) runs two steps, each with a
 preview, a check and an undo:
 
@@ -215,7 +216,7 @@ preview, a check and an undo:
 Before you run it, open one relationship in the preview and check its type reads the right
 way round (the related person's role). Households themselves are converted by the NPC
 Households kit, below. The Nonprofit Cloud field names
-the kit reads come from Salesforce's documentation and are not yet checked against a live org;
+the kit reads come from Salesforce's documentation and have not been checked against a live org;
 if your org differs, a step reports the missing field by name and copies nothing.
 
 ## 7. Loading Into the Org Nonprofit Cloud Is In
@@ -236,25 +237,25 @@ that keeps people as person accounts:
 
 With BarnCRM Fundraising installed in the same org,
 you need no files at all.
-On **Integrations**, Nonprofit Cloud Fundraising, click **Start Migration: Nonprofit Cloud
-Gifts and Soft Credits**. The Migration Assistant ([Migration Assistant](migration-assistant.md))
+On the **Migration Assistant** tab, find **Nonprofit Cloud Gifts and Soft Credits** and click
+**Start**. The Migration Assistant ([Migration Assistant](migration-assistant.md))
 runs these steps in order, each with a preview and an undo:
 
 | Step | Reads | Makes |
 |---|---|---|
 | Appeals | Every Campaign | One appeal per campaign, or updates the appeal already linked to it. |
-| Funds | Every gift designation | One fund per designation, linked to it for the Gift Transaction mirror. A designation that already has a fund, linked or of the same name, is skipped; the step's check counts designations that have a fund. |
+| Funds | Every gift designation | One fund per designation, linked to it for the Gift Transaction Sync. A designation that already has a fund, linked or of the same name, is skipped; the step's check counts designations that have a fund. |
 | Commitments | Every gift commitment | One commitment of the same person or organization: **Recurring** when its schedule type says recurring (the amount of the next transaction), else a **Pledge** (its expected total), with frequency, dates, status and appeal. |
-| Gifts | Every gift transaction with status `Paid` | One gift per transaction, of the same donor (a person account's contact, else the account as an organization), with amount, date, payment method and reference, appeal, designations as funds (up to five) and its tribute. Each gift keeps the transaction's ID as its **Gift Transaction ID**, so the Gift Transaction mirror never copies it back, and a rerun never duplicates it. |
+| Gifts | Every gift transaction with status `Paid` | One gift per transaction, of the same donor (a person account's contact, else the account as an organization), with amount, date, payment method and reference, appeal, designations as funds (up to five) and its tribute. Each gift keeps the transaction's ID as its **Gift Transaction ID**, so the Gift Transaction Sync never copies it back, and a rerun never duplicates it. |
 | Soft Credits | Every gift soft credit of a paid transaction | One soft credit on that gift, of the recipient person or organization, with BarnCRM's role (another role becomes Other with its name kept) and its amount, or the gift's. |
 
 Before you run it:
 
 - Assign yourself the **Salesforce Records Sync** permission set and the Fundraising Admin
   permission set.
-- Set the Gift Transaction mirror ([Gift Transaction Mirror](gift-transaction-mirror.md)) to
+- Set the Gift Transaction Sync ([Gift Transaction Sync](gift-transaction-mirror.md)) to
   **Off** while the kit runs.
-- Turn off acknowledgment rules, so copied gifts send no thank-you letters.
+- Turn off thank-you rules, so copied gifts send no thank-you letters.
 - Check your completed status: the kit copies the status `Paid` only. Gifts with another
   status (pledged, unpaid, written off, refunded) are not copied.
 
@@ -262,13 +263,13 @@ Limits: Nonprofit Cloud is read in your access, so a record you cannot see is no
 copied. Commitments are copied but gifts are not linked to them. A refund stays on the
 transaction and is not copied; record it in BarnCRM ([Refunds](refunds.md)). Households
 are converted by the NPC Households kit, below. The Nonprofit Cloud field names
-the kit reads come from Salesforce's documentation and are not yet checked against a live org;
+the kit reads come from Salesforce's documentation and have not been checked against a live org;
 if your org differs, a step reports the missing field by name and copies nothing.
 
 ### The Nonprofit Cloud Households Kit
 
-With BarnCRM Mirror installed in the same org, on **Integrations**, Nonprofit Cloud
-Fundraising, click **Start Migration: NPC Households**. Its one step, **Convert Nonprofit Cloud
+With BarnCRM Admin and Data Management installed in the same org (BarnCRM Nonprofit is not
+needed), on the **Migration Assistant** tab, find **NPC Households** and click **Start**. Its one step, **Convert Nonprofit Cloud
 Households**, is done under **Households** on the Migration Assistant tab, where you preview,
 confirm the count, run and, if you need to, undo the conversion. Each Nonprofit Cloud household becomes a BarnCRM
 household on the same account, with its members when household membership is set to

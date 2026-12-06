@@ -1,9 +1,10 @@
 /**
- * The configuration every save reads costs no SOQL query, because the platform already caches
- * it across transactions: the automation registry and the Setting Definition rows through
- * custom metadata `getAll()`, and Core's settings through `getOrgDefaults()`. That is why Core
- * ships no Platform Cache partition. These tests read with
- * no test override, so they see the shipped rows and measure the real cost.
+ * The configuration every save reads costs no SOQL query except one: the platform already caches
+ * the automation registry and the Setting Definition rows (custom metadata `getAll()`) and Core's
+ * settings (`getOrgDefaults()`) across transactions, which is why Core ships no Platform Cache
+ * partition. The one query is the automation on and off switches, a custom object read once per
+ * transaction by the first switchable handler; a test below pins it at exactly one. These
+ * tests read with no test override, so they see the shipped rows and measure the real cost.
  */
 @IsTest(testFor='ApexClass:AutomationRegistrySelector, ApexClass:SettingDefinitionSelector, ApexClass:SettingsService')
 private class ConfigReadBudgetTest {
@@ -30,6 +31,27 @@ private class ConfigReadBudgetTest {
 
 			Assert.areEqual(0, used, 'The trigger framework reads the registry without a query');
 			Assert.isFalse(forContact.isEmpty(), 'Core ships automations on Contact');
+		}
+	}
+
+	@IsTest
+	static void automationSwitchesCostOneQueryAndNoMoreInATransaction() {
+		System.runAs(TestUsers.withPermissionSets(new List<String>{ STAFF })) {
+			Test.startTest();
+			Integer beforeSelector = Limits.getQueries();
+			AutomationSettingSelector.selectAllForFramework();
+			Integer selectorCost = Limits.getQueries() - beforeSelector;
+
+			AutomationControl.clearCache();
+			AutomationControl.isEnabled('Contact_Trigger_Probe');
+			Integer afterFirst = Limits.getQueries();
+			AutomationControl.isEnabled('Another_Contact_Probe');
+			AutomationControl.isEnabled('Contact_Trigger_Probe');
+			Integer laterCost = Limits.getQueries() - afterFirst;
+			Test.stopTest();
+
+			Assert.areEqual(1, selectorCost, 'The switches are one query, so a second one is caught here');
+			Assert.areEqual(0, laterCost, 'Every later switch in the transaction reads the cache');
 		}
 	}
 

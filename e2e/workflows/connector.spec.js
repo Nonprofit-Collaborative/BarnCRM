@@ -1,11 +1,11 @@
-// BarnCRM Connector journey: a Bearer Token connection created on Super Connector, then
+// BarnCRM Integration Builder journey: a Bearer Token connection created on Integration Builder, then
 // deleted. Its base URL is on the reserved .invalid domain and its callouts stay off (they are
 // turned on only in Setup), and the test never presses Check: nothing leaves the org.
 
 const { test, expect, skipUnlessInOrg } = require('../fixtures');
 const { ADMIN_APP, choose, confirmDialog } = require('../lib/workflow');
 
-/** Super Connector's Connections tab (the page opens on Recipes, which has its own New). */
+/** Integration Builder's Connections tab (the page opens on Recipes, which has its own New). */
 async function openConnections(sf) {
   await sf.open(ADMIN_APP, '/n/Super_Connector');
   await sf.main().getByRole('tab', { name: 'Connections', exact: true }).click();
@@ -19,7 +19,7 @@ test('Connector: create a connection and delete it', async ({ sf, org, data }, t
   skipUnlessInOrg(org, ADMIN_APP, 'Super_Connector');
   const marker = data.marker;
   let deleted = false;
-  data.restore(`delete connection ${marker} on Super Connector`, async () => {
+  data.restore(`delete connection ${marker} on Integration Builder`, async () => {
     if (deleted) {
       return;
     }

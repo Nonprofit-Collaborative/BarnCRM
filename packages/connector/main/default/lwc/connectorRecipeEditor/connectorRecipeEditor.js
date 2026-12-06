@@ -72,7 +72,7 @@ const BRANCH_LABELS = {
 };
 
 /**
- * The recipe editor of Super Connector (design
+ * The recipe editor of Integration Builder (design
  * Sections 3.2, 3.3, 3.4, 3.7, 3.8 and 3.10). When (Run Now or a flow, a Schedule, or a Record
  * Change through a saved Find query, with sample data), Then (the steps, nested If steps shown in
  * one list by c/connectorRecipeRules), Settings (Run As, with System behind a confirmation and

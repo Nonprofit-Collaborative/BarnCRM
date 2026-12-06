@@ -1,22 +1,22 @@
 # Address Verification
 
-Scripts for the optional BarnCRM Address Verification module: settings and connecting through Named Credentials, Health Check, checks on save, corrections, the nightly check and its limit, and switching it off. Setup detail: [Address Verification](../admin-guide/address-verification.md).
+Scripts for Address Verification, in the optional BarnCRM Admin and Data Management package: settings and connecting through Named Credentials, Org Checkup, checks on save, corrections, the nightly check and its limit, and switching it off. Setup detail: [Address Verification](../admin-guide/address-verification.md).
 
-Before you start: an org from [Before you test](before-you-test.md), with Core and Address Verification deployed, the Addresses feature on, and a Smarty account (the free plan is enough) with a secret key pair. T-AV-04 also needs a Google Cloud API key with the Address Validation API enabled; skip it without one.
+Before you start: an org from [Before you test](before-you-test.md), with Core and Address Verification deployed, the Addresses feature on, and a Smarty account (the free plan is enough) with a secret key pair.
 
-## T-AV-01: Settings, Connecting and Health Check
+## T-AV-01: Settings, Connecting and Org Checkup
 
-**Purpose:** confirm the settings show their defaults, the key is entered only in Setup and never reaches BarnCRM, and Check Connection and Health Check work.
+**Purpose:** confirm the settings show their defaults, the key is entered only in Setup and never reaches BarnCRM, and Check Connection and Org Checkup work.
 **Prerequisites:** admin (BarnCRM Admin, which gives Address Verification Admin).
 **Smoke:** yes
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **BarnCRM Settings**, **Addresses**. | **Address verification provider** Smarty, **Verify addresses when saved** on, **Apply corrections** off, **Re-check verified addresses (months)** 12, **Most addresses checked a night** 200, and an **Address Verification Setup** link. |
-| 2 | Open **Health Check**. | `Address Provider Is Not Connected`. |
-| 3 | Open **Address Verification Setup**. | A Smarty and a Google card, each **Not connected**, naming its External Credential, principal and parameters (`AuthId, AuthToken`; `ApiKey`) with the Setup steps. No box for a key; **Verify Waiting Addresses** is greyed out. |
+| 1 | Open **BarnCRM Settings**, **Addresses**. | **Verify addresses when saved** on, **Apply corrections** off, **Re-check verified addresses (months)** 12, **Most addresses checked a night** 200, and an **Address Verification Setup** link. |
+| 2 | Open **Org Checkup**. | `Address Provider Is Not Connected`. |
+| 3 | Open **Address Verification Setup**. | A Smarty card, **Not connected**, naming its External Credential, principal and parameters (`AuthId, AuthToken`) with the Setup steps. No box for a key; **Verify Waiting Addresses** is greyed out. |
 | 4 | In **Setup > Named Credentials > External Credentials**, open **BarnCRM Smarty**, edit the principal `Barn_Smarty_Key`, add `AuthId` and `AuthToken` with your Smarty secret key pair and save. On Address Verification Setup select **Check Connection** on the Smarty card. | `Smarty is connected.` with a note that one test lookup was made; the card reads **Connected**. |
-| 5 | Reload the page and look at the network responses. | No key appears anywhere. Health Check no longer lists the provider as not connected. |
+| 5 | Reload the page and look at the network responses. | No key appears anywhere. Org Checkup no longer lists the provider as not connected. |
 | 6 | In Setup, change `AuthToken` to `wrong` and select **Check Connection**. | A message that Smarty could not be reached (answer 401); **Not connected**, and a row in the **Error Log**. Put the right token back and check again: connected. |
 | 7 | Select **Disconnect** on the Smarty card, then **Cancel** in the dialog "Disconnect Smarty?". Select **Disconnect** again and confirm, then **Check Connection**. | Cancel changes nothing. Confirming leaves **Not connected** with no **Disconnect** button; checking again connects it. |
 
@@ -50,17 +50,16 @@ Before you start: an org from [Before you test](before-you-test.md), with Core a
 
 **Cleanup:** Delete the test address.
 
-## T-AV-04: Google and Other Countries
+## T-AV-04: Other Countries
 
-**Purpose:** confirm Smarty skips addresses outside the United States and Google checks them.
-**Prerequisites:** admin, a Google key.
+**Purpose:** confirm addresses outside the United States are left Unverified and nothing is looked up.
+**Prerequisites:** admin, after T-AV-01.
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | With Smarty chosen, add the address `290 Bremner Blvd`, `Toronto`, `ON`, `M5V 3L9`, country `Canada`. Wait a minute. | Still Unverified: Smarty checks United States addresses only. |
-| 2 | In Setup, add `ApiKey` with your Google key to the **BarnCRM Google Address Validation** External Credential's principal `Barn_Google_Address_Key`. Choose **Google** as the provider, select **Check Connection** on the Google card (**Connected**), then edit the street to `290 Bremner Boulevard`. Wait a minute. | Verified, today. |
+| 1 | Add the address `290 Bremner Blvd`, `Toronto`, `ON`, `M5V 3L9`, country `Canada`. Wait a minute. | Still Unverified: Smarty checks United States addresses only. |
 
-**Cleanup:** Set the provider back to Smarty and delete the test address.
+**Cleanup:** Delete the test address.
 
 ## T-AV-05: The Nightly Check and Its Limit
 
@@ -71,7 +70,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core a
 |---|---|---|
 | 1 | Set **Most addresses checked a night** to 3. | Saved. |
 | 2 | On **Address Verification Setup** select **Verify Waiting Addresses**. | "Started." |
-| 3 | After a minute, run a Find query on Addresses where Verification Status is Unverified. | 3 fewer than before. |
+| 3 | After a minute, run a Record Finder query on Addresses where Verification Status is Unverified. | 3 fewer than before. |
 | 4 | Open **Nightly Jobs** in Settings. | An **Address Verification** step at 3:50 AM, switched on. |
 
 **Cleanup:** Set the limit back to 200.

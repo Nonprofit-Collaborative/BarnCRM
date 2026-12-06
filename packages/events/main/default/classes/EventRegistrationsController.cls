@@ -18,7 +18,7 @@ public with sharing class EventRegistrationsController {
 		public Boolean canRegister = false;
 		@AuraEnabled
 		public Boolean canChange = false;
-		/** BarnCRM Payments is installed and the person may change registrations. */
+		/** Payments is ready and the person may change registrations. */
 		@AuraEnabled
 		public Boolean canSendPaymentLink = false;
 		@AuraEnabled

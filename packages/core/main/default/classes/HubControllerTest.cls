@@ -1,7 +1,7 @@
 /**
  * Maria lands on the Hub home page and is told what to do next. David, without the
  * Manage BarnCRM Settings permission, sees the same page and cannot change anything.
- * Finishing a step belongs to the Setup Assistant's own controller.
+ * Finishing a step belongs to Getting Started's own controller.
  */
 @IsTest(testFor='ApexClass:HubController, ApexClass:HealthCheckResult')
 private class HubControllerTest {
@@ -83,7 +83,7 @@ private class HubControllerTest {
 			HubController.HomeModel model = HubController.getHomeModel();
 			Test.stopTest();
 
-			Assert.areEqual(8, model.stepsTotal, 'On Core alone the checklist has eight steps');
+			Assert.areEqual(5, model.stepsTotal, 'On Core alone the checklist has five steps');
 			Assert.isNotNull(model.stepsCompleted, 'The page says how many are done');
 			Assert.isFalse(model.automationPaused, 'Nothing is paused on a fresh org');
 			Assert.areEqual(0, model.newErrorCount, 'A fresh org has nothing to review');
@@ -195,21 +195,29 @@ private class HubControllerTest {
 		}
 	}
 
-	/** The words of a shipped quick link live in Core's BarnHelp catalog (N-08). */
+	/**
+	 * The words of a shipped quick link live in Core's BarnHelp catalog; the model carries the
+	 * key and the home page's tile reads it in the browser, so the call parses no catalog.
+	 */
 	@IsTest
-	static void aQuickLinkLineIsReadFromBarnHelp() {
+	static void aQuickLinkLineIsCarriedAsItsBarnHelpKey() {
 		System.runAs(TestUsers.admin()) {
 			HubController.visibleTabsOverride = new Set<String>{ 'Some_Tab' };
 			HubController.QuickLink link = HubController.quickLink(
 				'Some_Tab:Enter a Gift:Core_HubHome_QuickLinkEnterGiftLine'
 			);
 
+			Assert.areEqual('Core_HubHome_QuickLinkEnterGiftLine', link.line, 'The tile gets the key');
 			Assert.areEqual(
+				'Record a gift in a few keystrokes.',
 				BarnHelp.text('Core', 'Core_HubHome_QuickLinkEnterGiftLine'),
-				link.line,
-				'The catalog names the key; the tile shows its words'
+				'Which names these words'
 			);
-			Assert.areEqual('Record a gift in a few keystrokes.', link.line, 'The same words');
+			Assert.isTrue(
+				String.isNotBlank(BarnHelp.text('Core', 'Core_HubHome_QuickLinkLogHoursLine')) &&
+				String.isNotBlank(BarnHelp.text('Core', 'Core_HubHome_QuickLinkEnrollLine')),
+				'The other two keys have words too'
+			);
 
 			Integer shipped = 0;
 			for (BarnCRM_Module__mdt row : BarnCRM_Module__mdt.getAll().values()) {
@@ -224,8 +232,7 @@ private class HubControllerTest {
 							'Every shipped line is a BarnHelp key, never words: ' + entry
 						);
 						HubController.QuickLink shown = HubController.quickLink('Some_Tab:Title:' + key);
-						Assert.areNotEqual(key, shown.line, 'And the key resolves: ' + key);
-						Assert.isTrue(String.isNotBlank(shown.line), 'To words: ' + key);
+						Assert.areEqual(key, shown.line, 'And the model carries it as it is: ' + key);
 					}
 				}
 			}
@@ -289,6 +296,11 @@ private class HubControllerTest {
 				SeasonalAddressScheduler.isScheduled(),
 				model.seasonalAddressScheduled,
 				'Whether the nightly swap is scheduled'
+			);
+			Assert.areEqual(
+				SeasonalAddressScheduler.isEnabled(),
+				model.seasonalAddressEnabled,
+				'Whether seasonal addresses are on'
 			);
 			Assert.isFalse(model.seasonalAddressStale, 'A run two hours ago is not stale');
 			Assert.isTrue(model.rollupsInstalled, 'The Rollup Builder module answers');
@@ -356,43 +368,48 @@ private class HubControllerTest {
 			Test.stopTest();
 
 			Assert.isNotNull(model, 'The page still loads');
-			Assert.areEqual(8, model.stepsTotal, 'with its checklist');
+			Assert.areEqual(5, model.stepsTotal, 'with its checklist');
 			Assert.isNull(model.rollupsLastCalculated, 'The rollup tile has nothing to show');
 			Assert.isFalse(model.rollupsStale, 'and raises no false alarm');
 			Assert.isNull(model.seasonalAddressLastRun, 'Nor does the seasonal tile');
+			Assert.isFalse(model.seasonalAddressEnabled, 'It does not claim the swap is on');
 			Assert.isFalse(model.seasonalAddressScheduled, 'It does not claim a schedule');
 			Assert.isFalse(model.seasonalAddressStale, 'or a missed run');
 		}
 	}
 
-	/**
-	 * The Health Check tile: the stored last run and the Org Optimizer tab from
-	 * its catalog row, only while that module is installed.
-	 */
+	/** The Needs Attention card's report link: the packaged report, or null when it cannot be seen. */
 	@IsTest
-	static void showsTheLastHealthCheckOnlyWhileOrgOptimizerIsInstalled() {
+	static void findsTheErrorReportWithoutFailing() {
+		System.runAs(TestUsers.admin()) {
+			Test.startTest();
+			Id reportId = HubController.getErrorReportId();
+			Test.stopTest();
+
+			// A test sees reports only with all org data, so either answer is allowed here; what
+			// matters is that the link never fails the page.
+			Assert.isTrue(
+				reportId == null || reportId.getSObjectType() == Report.SObjectType,
+				'A report Id or nothing'
+			);
+		}
+	}
+
+	/** The Org Checkup tile: the stored last run and the Org Checkup tab. */
+	@IsTest
+	static void showsTheLastHealthCheckWithTheOrgCheckupTab() {
 		System.runAs(TestUsers.admin()) {
 			SetupAssistantTestExtension.useNone();
 			Datetime ranAt = Datetime.now().addHours(-2);
 			SettingsState.put(
 				new Map<String, Object>{ 'Health_Check_Last_Run__c' => ranAt, 'Health_Check_Last_Result__c' => '1,2,3' }
 			);
-			String moduleName = ModuleDetectionService.MODULE_ORG_OPTIMIZER;
 
 			Test.startTest();
-			ModuleDetectionService.installedOverride.put(moduleName, false);
-			HubController.HomeModel absent = HubController.getHomeModel();
-			ModuleDetectionService.installedOverride.put(moduleName, true);
 			HubController.HomeModel installed = HubController.getHomeModel();
 			Test.stopTest();
 
-			Assert.isNull(absent.healthCheckTab, 'No module, no tile');
-			Assert.isNull(absent.healthCheckRanAt, 'and no result read');
-			Assert.areEqual(
-				NamespaceUtil.qualify(ModuleDetectionService.firstAdminTab(moduleName)),
-				installed.healthCheckTab,
-				'The tab comes from the catalog row'
-			);
+			Assert.areEqual(NamespaceUtil.qualify('Org_Checkup'), installed.healthCheckTab, 'The Org Checkup tab');
 			Assert.areEqual(ranAt, installed.healthCheckRanAt, 'When it last ran');
 			Assert.areEqual(1, installed.healthCheckErrors, 'And its counts');
 			Assert.areEqual(2, installed.healthCheckWarnings);

@@ -42,6 +42,9 @@ private class ProjectCostTest {
 	@IsTest
 	static void withRateCardsOnTheCostIsTheTimeAmount() {
 		System.runAs(ProjectsTestData.admin()) {
+			// Rate cards price time only with service delivery and time tracking on.
+			ModuleSettings.setForTest('Projects_PSA_Enabled', true);
+			ModuleSettings.setForTest('Projects_Time_Tracking_Enabled', true);
 			ModuleSettings.setForTest('Projects_Rates_Enabled', true);
 			Project__c project = ProjectsTestData.project('Active', 10);
 			ProjectsTestData.time(project.Id, 2, true);

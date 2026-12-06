@@ -22,6 +22,24 @@ const SETTINGS_TAB = 'BarnCRM_Settings';
 const NEW_RECORD = 'new:';
 
 /**
+ * A module link's line: its catalog entry names a key in Core's help catalog (loaded here
+ * already), or holds words shown as written. Each key is written out so the help text check
+ * can find it.
+ */
+function lineText(value) {
+  switch (value) {
+    case 'Core_HubHome_QuickLinkEnterGiftLine':
+      return helpText('Core', 'Core_HubHome_QuickLinkEnterGiftLine');
+    case 'Core_HubHome_QuickLinkLogHoursLine':
+      return helpText('Core', 'Core_HubHome_QuickLinkLogHoursLine');
+    case 'Core_HubHome_QuickLinkEnrollLine':
+      return helpText('Core', 'Core_HubHome_QuickLinkEnrollLine');
+    default:
+      return value;
+  }
+}
+
+/**
  * The places people go most from the BarnCRM home page, as icon tiles (c-barn-tool-tile),
  * opened by page reference rather than by URL: People, Households, Organizations and Find for
  * everyone; Import a File for someone who may import; then each installed, turned-on module's
@@ -87,7 +105,7 @@ export default class HubQuickLinks extends NavigationMixin(LightningElement) {
       links.push({
         tab: link.objectApiName ? NEW_RECORD + link.objectApiName : link.tab,
         label: link.label,
-        line: link.line,
+        line: lineText(link.line),
         iconName: iconFor(link.objectApiName || link.tab)
       });
     });
@@ -120,9 +138,9 @@ export default class HubQuickLinks extends NavigationMixin(LightningElement) {
     }
     if (name === HOUSEHOLDS_TAB) {
       // The Households tab is the Households list view in a page, and a person may not have
-      // the tab yet: it arrives with the BarnCRM Households permission set, which the nightly
-      // Tab Access Check assigns. The list view itself needs only read access to accounts, so
-      // the link opens it directly and works for everyone from the first day.
+      // the tab: it comes with the BarnCRM role permission sets, and a profile can hide it.
+      // The list view itself needs only read access to accounts, so the link opens it
+      // directly and works for everyone.
       this[NavigationMixin.Navigate]({
         type: 'standard__objectPage',
         attributes: { objectApiName: 'Account', actionName: 'list' },

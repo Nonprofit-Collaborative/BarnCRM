@@ -3,8 +3,7 @@
   <deploymentStatus>Deployed</deploymentStatus>
   <description>
     One row of an uploaded file, staged so it can be previewed, explained and corrected. A row is
-    not one record: it can describe a household, two people and an organization. Canonical model
-    Section 17.
+    not one record: it can describe a household, two people and an organization.
   </description>
   <enableActivities>false</enableActivities>
   <enableBulkApi>true</enableBulkApi>

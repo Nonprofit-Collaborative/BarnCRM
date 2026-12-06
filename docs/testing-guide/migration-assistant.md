@@ -1,40 +1,40 @@
 # Migration Assistant
 
-Scripts for the Integrations page's detected apps and migration links and for the Migration
-Assistant. Setup detail: [Migration Assistant](../admin-guide/migration-assistant.md) and
-[Integrations](../admin-guide/integrations.md).
+Scripts for the Migration Assistant and its kits. Setup detail:
+[Migration Assistant](../admin-guide/migration-assistant.md).
 
 Before you start: an org from [Before you test](before-you-test.md) with Core, BarnCRM Rollup
-Builder and BarnCRM Migration deployed. T-MIG-02 to T-MIG-05 need DLRS installed (free, from the AppExchange listing
+Builder and BarnCRM Admin and Data Management deployed. T-MIG-02 to T-MIG-05 need DLRS installed (free, from the AppExchange listing
 "Declarative Lookup Rollup Summaries Tool") with the **Test child count** rollup of
 [T-RB-33](rollup-builder.md#t-rb-33-turning-on-a-rollup-that-dlrs-also-fills-asks-first-and-the-answer-is-recorded)
 active and its BarnCRM copy not yet made. T-MIG-06 needs an org with NPSP.
 
-## T-MIG-01: Integrations Lists Only Installed Alternatives, and No Migration Without a Kit
+## T-MIG-01: No Overlap Note and No Kit Without an Overlapping App
 
-**Purpose:** confirm detected apps, notes and migration links show only where they apply.
+**Purpose:** confirm the overlap note and the kits show only where an overlapping app is installed.
 **Prerequisites:** admin user; an org without DLRS, NPSP or Nonprofit Cloud; a staff user without Manage BarnCRM Settings.
 **Smoke:** yes
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **BarnCRM Settings**, **Integrations**. | Complementary Apps and In Development are listed. No DLRS, NPSP or Nonprofit Cloud Fundraising listing. No **Start Migration** button anywhere. |
-| 2 | Log in as the staff user and open the same page. | The same list. No **Start Migration** button. |
+| 1 | Open the **Org Checkup** tab and click **Run Again**. | No **Another App Does the Work of a BarnCRM Module** finding. |
+| 2 | Open the **Migration Assistant** tab. | **Migration Kits** says no product with a Migration Kit is in this org. No **Start** button. |
+| 3 | Log in as the staff user. | The app has no **Migration Assistant** tab. |
 
 **Cleanup:** None.
 
-## T-MIG-02: Start Migration Opens the DLRS Rollups Kit
+## T-MIG-02: Start Opens the DLRS Rollups Kit
 
-**Purpose:** confirm a detected app with a kit offers Start Migration, and the Assistant opens in place.
+**Purpose:** confirm a detected app with a kit is noted in Org Checkup and its kit starts from the Migration Assistant.
 **Prerequisites:** the org with DLRS; admin user with Manage BarnCRM Settings; a staff user without it.
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **BarnCRM Settings**, **Integrations**. | **DLRS (Declarative Lookup Rollup Summaries)** shows **Installed in this org** and **Start Migration**. |
-| 2 | Click **Start Migration**. | The **Migration Assistant** tab opens on **DLRS Rollups** with **Back to Migration Kits**, its description, one step **Copy DLRS Rollups** (**Not Started**) with **Open Rollup Builder** and **Mark Done**, and **Retire the Old App** with its items, not yet tickable. |
+| 1 | Open the **Org Checkup** tab and click **Run Again**. | An Info finding **Another App Does the Work of a BarnCRM Module** names DLRS (overlaps BarnCRM Core's Rollup Builder), with **Open Migration Assistant**. |
+| 2 | Click **Open Migration Assistant**, then **Start** on **DLRS Rollups**. | The kit opens on **DLRS Rollups** with **Back to Migration Kits**, its description, one step **Copy DLRS Rollups** (**Not Started**) with **Open Rollup Builder** and **Mark Done**, and **Retire the Old App** with its items, not yet tickable. |
 | 3 | Under the step, read **Verification**. | **In the other app now** is the number of active DLRS rollups (at least 1); **Done** is 0; **Check this step**. |
 | 4 | Click **Back to Migration Kits**, then reload the page. | The kit list stays, with **DLRS Rollups** and **Start**; the address no longer names the kit. |
-| 5 | Log in as the staff user and open **Integrations**. | DLRS is listed without **Start Migration**. The app has no **Migration Assistant** tab. |
+| 5 | Log in as the staff user. | The app has no **Migration Assistant** tab. |
 
 **Cleanup:** None.
 
@@ -69,25 +69,25 @@ active and its BarnCRM copy not yet made. T-MIG-06 needs an org with NPSP.
 ## T-MIG-05: Only Administrators Can Run a Kit
 
 **Purpose:** confirm the server refuses a migration action without Manage BarnCRM Settings.
-**Prerequisites:** the org with DLRS; a test user with the Staff role and no Manage BarnCRM Settings.
+**Prerequisites:** the org with DLRS; a test user with the Team Member role and no Manage BarnCRM Settings.
 
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | As the test user, in the Developer Console run `MigrationController.getKit('DLRS_Rollups');` | Fails: "You need Manage BarnCRM Settings to run a migration." |
-| 2 | As the test user, run `MigrationController.setToolStep('DLRS_Rollups', 'copy', true);` | Fails with the same message. No migration run is created (no `Merge_Journal__c` row of Kind **Migration**; runs are Run Log rows). |
+| 2 | As the test user, run `MigrationController.setToolStep('DLRS_Rollups', 'copy', true);` | Fails with the same message. No migration run is created (no `Merge_Journal__c` row of Kind **Migration**; runs are Job Run records). |
 | 3 | As an admin, open a kit, mark a tool step done, then query `SELECT Kind__c, Kit__c, Status__c FROM Merge_Journal__c WHERE Kind__c = 'Migration'` and, after an import step starts, `SELECT Migration_Journal__c FROM Import_Batch__c WHERE Migration_Step__c != null`. | One row of Kind **Migration** for the kit, Status **In Progress**; the import's data job points at that row. The kit page shows the same steps and status as before. |
 
 **Cleanup:** None.
 
 ## T-MIG-06: NPSP and Its Rollup Kit Appear Only With NPSP
 
-**Purpose:** confirm NPSP is detected, its compatibility note shown, and the NPSP rollup kit offered.
-**Prerequisites:** an org with NPSP and Customizable Rollups enabled (NPSP Settings, Customizable Rollups), Core and Rollup Builder deployed; admin user.
+**Purpose:** confirm NPSP is detected, noted in Org Checkup, and the NPSP rollup kit offered.
+**Prerequisites:** an org with NPSP and Customizable Rollups enabled (NPSP Settings, Customizable Rollups), Core deployed; admin user.
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **BarnCRM Settings**, **Integrations**. | Under Alternatives to BarnCRM Modules, **Nonprofit Success Pack (NPSP)** shows **Installed in this org**, its compatibility note and one button per NPSP kit installed, each named **Start Migration:** and the kit's name, in order (**NPSP People and Addresses** first, **NPSP Customizable Rollups** last). |
-| 2 | Click **Start Migration: NPSP Customizable Rollups**. | **NPSP Customizable Rollups** opens with one step **Copy NPSP Customizable Rollups** and **Open Rollup Builder**. **Verification** counts the active NPSP customizable rollups. |
+| 1 | Run Org Checkup, then open the **Migration Assistant** tab. | The **Another App Does the Work of a BarnCRM Module** finding names Nonprofit Success Pack. **Migration Kits** lists one row per NPSP kit installed, each with **Start**, including **NPSP People and Addresses** and **NPSP Customizable Rollups**. |
+| 2 | Click **Start** on **NPSP Customizable Rollups**. | **NPSP Customizable Rollups** opens with one step **Copy NPSP Customizable Rollups** and **Open Rollup Builder**. **Verification** counts the active NPSP customizable rollups. |
 | 3 | Run [T-RB-49](rollup-builder.md). Come back and click **Refresh**. | **Done** counts the copies turned on. |
 
 **Cleanup:** None.
@@ -99,7 +99,7 @@ active and its BarnCRM copy not yet made. T-MIG-06 needs an org with NPSP.
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | On **Integrations**, click **Start Migration: NPSP People and Addresses**. | Four steps: **Adopt NPSP Households** (Not Started, with **Mark Done** and its help saying to adopt under **Households** on this tab), then **Relationships**, **Affiliations** and **Household Addresses**, each Waiting. |
+| 1 | On the **Migration Assistant** tab, click **Start** on **NPSP People and Addresses**. | Four steps: **Adopt NPSP Households** (Not Started, with **Mark Done** and its help saying to adopt under **Households** on this tab), then **Relationships**, **Affiliations** and **Household Addresses**, each Waiting. |
 | 2 | Click **Start** on **Relationships**. | Refused: "Finish the steps above this one first." |
 | 3 | Click **Back to Migration Kits** and adopt the households under **Households** ([T-HH-21](people-and-households.md#t-hh-21-adopt-npsp-households)). Start the kit again and click **Mark Done** on the first step. | **Relationships** shows **Start**. |
 | 4 | Click **Start** on **Relationships**, then **Refresh** until **Ready to Review**. Click **Show Results**. | The preview creates 1 relationship (not 2): NPSP's own other side is not read. |
@@ -113,34 +113,34 @@ active and its BarnCRM copy not yet made. T-MIG-06 needs an org with NPSP.
 ## T-MIG-08: NPSP Gifts and Soft Credits Copies Won Opportunities Once
 
 **Purpose:** confirm the NPSP Gifts and Soft Credits kit (Fundraising) makes one gift per won Opportunity with its donor, method, funds, tribute and soft credits, and never duplicates.
-**Prerequisites:** the NPSP org of T-MIG-07 with Fundraising deployed and T-GIFT-22 done (fund **Building Fund** exists); admin user with **Salesforce Records Sync**; **Opportunity mirror direction** Off; **Send thank-yous** off. In NPSP: a Campaign **Spring Appeal**; a won Opportunity of 300 for Ana on that Campaign, paid by one Check payment with number 1201, allocated 200 to Building Fund and 100 to General Fund, tribute type Memorial for "Grace", with Ben as a contact role **Solicitor** and Ana's colleague Cara as **Soft Credit** with a partial soft credit of 50; a won Opportunity of 500 for **Test Org** with Ana as its primary contact; an open (not won) Opportunity.
+**Prerequisites:** the NPSP org of T-MIG-07 with Fundraising deployed and T-GIFT-22 done (fund **Building Fund** exists); admin user with **Salesforce Records Sync**; **Opportunity Sync direction** Off; **Send thank-yous** off. In NPSP: a Campaign **Spring Appeal**; a won Opportunity of 300 for Ana on that Campaign, paid by one Check payment with number 1201, allocated 200 to Building Fund and 100 to General Fund, tribute type Memorial for "Grace", with Ben as a contact role **Solicitor** and Ana's colleague Cara as **Soft Credit** with a partial soft credit of 50; a won Opportunity of 500 for **Test Org** with Ana as its primary contact; an open (not won) Opportunity.
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | On **Integrations**, NPSP, click **Start Migration: NPSP Gifts and Soft Credits**. | Five steps: **Appeals**, **Gifts**, **Soft Credits**, **Contacts of Organization Gifts**, **Account Soft Credits**. |
+| 1 | On the **Migration Assistant** tab, click **Start** on **NPSP Gifts and Soft Credits**. | Five steps: **Appeals**, **Gifts**, **Soft Credits**, **Contacts of Organization Gifts**, **Account Soft Credits**. |
 | 2 | Run and load **Appeals**. | An appeal Spring Appeal whose Campaign ID is the Campaign's. **Verified**. |
 | 3 | Run **Gifts** and open the preview. | 2 gifts would be created, none for the open Opportunity; Ana and Test Org are matched by record ID, nobody is created. |
 | 4 | Load it. | Ana's gift of 300 by Check, reference 1201, appeal Spring Appeal, split 200 Building Fund and 100 General Fund, tribute In memory of Grace; its **Opportunity ID** and external ID are the Opportunity's. Test Org's gift of 500. **Verified**. |
 | 5 | Run and load the three soft credit steps. | On Ana's gift: Ben **Solicitor** for 300, Cara **Other** (custom role Soft Credit) for 50. On Test Org's gift: Ana with her NPSP role. No credit for Ana on her own gift. Each step **Verified**. |
-| 6 | Set **Opportunity mirror direction** to Opportunities to Gifts with a start date before the Opportunities, and click **Run Now**. | No new gift: each Opportunity already has its gift. |
+| 6 | Set **Opportunity Sync direction** to Opportunities to Gifts with a start date before the Opportunities, and click **Run Now**. | No new gift: each Opportunity already has its gift. |
 
-**Cleanup:** set the direction back to Off; undo the steps in reverse order; switch acknowledgments back on if they were on.
+**Cleanup:** set the direction back to Off; undo the steps in reverse order; switch thank-yous back on if they were on.
 
 ## T-MIG-09: Nonprofit Cloud Gifts and Soft Credits Copies Paid Gift Transactions Once
 
-**Purpose:** confirm the Nonprofit Cloud Gifts and Soft Credits kit (Fundraising) copies designations, commitments, paid gift transactions and soft credits with the right donors, and that neither a rerun nor the Gift Transaction mirror duplicates a gift.
-**Prerequisites:** an org with Nonprofit Cloud Fundraising (person accounts on) and Core, Rollup Builder and Fundraising deployed; admin user with **Salesforce Records Sync** and the Fundraising admin permission set; Gift Transaction mirror **Off**; **Send gift acknowledgments** off; a fund **General Fund** in BarnCRM. In Nonprofit Cloud: a Campaign **Spring Appeal**; gift designations **General Fund** and **Building Fund**; person account Ana with a recurring gift commitment of 25 every month; a paid gift transaction of 300 from Ana on Spring Appeal, designated 200 Building Fund and 100 General Fund, with a memorial tribute for "Grace" and a soft credit to person account Ben (role Solicitor, no amount); a paid gift transaction of 500 from business account **Test Org**; an unpaid gift transaction.
+**Purpose:** confirm the Nonprofit Cloud Gifts and Soft Credits kit (Fundraising) copies designations, commitments, paid gift transactions and soft credits with the right donors, and that neither a rerun nor the Gift Transaction Sync duplicates a gift.
+**Prerequisites:** an org with Nonprofit Cloud Fundraising (person accounts on) and Core, Rollup Builder and Fundraising deployed; admin user with **Salesforce Records Sync** and the Fundraising admin permission set; Gift Transaction Sync **Off**; **Send gift thank-yous** off; a fund **General Fund** in BarnCRM. In Nonprofit Cloud: a Campaign **Spring Appeal**; gift designations **General Fund** and **Building Fund**; person account Ana with a recurring gift commitment of 25 every month; a paid gift transaction of 300 from Ana on Spring Appeal, designated 200 Building Fund and 100 General Fund, with a memorial tribute for "Grace" and a soft credit to person account Ben (role Solicitor, no amount); a paid gift transaction of 500 from business account **Test Org**; an unpaid gift transaction.
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | On **Integrations**, Nonprofit Cloud Fundraising, click **Start Migration: Nonprofit Cloud Gifts and Soft Credits**. | Five steps: **Appeals**, **Funds**, **Commitments**, **Gifts**, **Soft Credits**. |
+| 1 | On the **Migration Assistant** tab, click **Start** on **Nonprofit Cloud Gifts and Soft Credits**. | Five steps: **Appeals**, **Funds**, **Commitments**, **Gifts**, **Soft Credits**. |
 | 2 | Run and load **Appeals** and **Funds**. | An appeal Spring Appeal. One new fund, Building Fund, whose Gift Designation ID is the designation's; General Fund is not created again. **Funds** shows 2 of 2 and **Verified**. |
 | 3 | Run and load **Commitments**. | Ana's recurring commitment of 25, Monthly, on her contact. **Verified**. |
 | 4 | Run **Gifts**, preview and load it. | 2 gifts, none for the unpaid transaction. Ana's gift of 300 on her contact, appeal Spring Appeal, split 200 Building Fund and 100 General Fund, tribute In memory of Grace; Test Org's gift of 500 on the organization. Each gift's **Gift Transaction ID** and external ID are the transaction's. **Verified**. |
 | 5 | Run and load **Soft Credits**. | On Ana's gift: Ben **Solicitor** for 300. **Verified**. |
-| 6 | Set the Gift Transaction mirror to Gifts to Gift Transactions with a start date before the gifts, and click **Run Now**. | No new gift transaction: each copied gift already has its link. |
+| 6 | Set the Gift Transaction Sync to Gifts to Gift Transactions with a start date before the gifts, and click **Run Now**. | No new gift transaction: each copied gift already has its link. |
 
-**Cleanup:** set the mirror back to Off; undo the steps in reverse order; switch acknowledgments back on if they were on.
+**Cleanup:** set the sync back to Off; undo the steps in reverse order; switch thank-yous back on if they were on.
 ## T-MIG-10: Nonprofit Cloud Relationships and Affiliations Copies Each Pair Once and Skips Households
 
 **Purpose:** confirm the Nonprofit Cloud Relationships and Affiliations kit (Mirror) copies relationships once per pair of people and affiliations with organizations only.
@@ -148,7 +148,7 @@ active and its BarnCRM copy not yet made. T-MIG-06 needs an org with NPSP.
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | On **Integrations**, Nonprofit Cloud Fundraising, click **Start Migration: NPC Relationships and Affiliations**. | Two steps: **Relationships**, **Affiliations**. |
+| 1 | On the **Migration Assistant** tab, click **Start** on **NPC Relationships and Affiliations**. | Two steps: **Relationships**, **Affiliations**. |
 | 2 | Run **Relationships**, preview and load it. | One relationship staged for Ana and Ben, even if Nonprofit Cloud holds it both ways round. Ana's **Relationships** card shows Ben, Spouse; Ben's shows Ana, Spouse. **Verified** (1 of 1 pairs). |
 | 3 | Run **Affiliations**, preview and load it. | One affiliation: Ana at Test Org, role "Employee, Board Member", Current. None for the household. **Verified**. |
 | 4 | Click **Undo** on both steps, in reverse order. | **Undone**; Nonprofit Cloud's records are unchanged. |
@@ -157,19 +157,19 @@ active and its BarnCRM copy not yet made. T-MIG-06 needs an org with NPSP.
 
 ## T-MIG-11: Nonprofit Cloud Households Convert in Place, With Members, and Undo
 
-**Purpose:** confirm the NPC Households kit (Mirror) converts native households in place, joins their members in membership records mode, changes no Nonprofit Cloud record, undoes cleanly, and that the Household Model field and drift report behave. This is the live check of the native rows the Apex tests only stand in for.
-**Prerequisites:** an org with Nonprofit Cloud (person accounts on) and Core and Mirror deployed; admin user with **Manage BarnCRM Settings** and the **Group Membership** permission set; household membership set to membership records (Junction). In Nonprofit Cloud: household account **Lee Household** with a Party Relationship Group of type Household and account contact relations for person account Sam Lee (primary member, role Father, start date 2020-01-01), person account Kim Lee (role Daughter) and person account Bo Lee (inactive, no end date); household account **Park Household** with its group, set to Household Model **Nonprofit Cloud**; household account **Cho Household** with its group and one member.
+**Purpose:** confirm the NPC Households kit (Admin and Data Management) converts native households in place, joins their members in membership records mode, changes no Nonprofit Cloud record, undoes cleanly, and that the Household Model field and drift report behave. This is the live check of the native rows the Apex tests only stand in for.
+**Prerequisites:** an org with Nonprofit Cloud (person accounts on) and Core, Admin and Data Management and Nonprofit (for the drift report) deployed; admin user with **Manage BarnCRM Settings** and the **Group Membership** permission set; household membership set to membership records (Junction). In Nonprofit Cloud: household account **Lee Household** with a Party Relationship Group of type Household and account contact relations for person account Sam Lee (primary member, role Father, start date 2020-01-01), person account Kim Lee (role Daughter) and person account Bo Lee (inactive, no end date); household account **Park Household** with its group, set to Household Model **Nonprofit Cloud**; household account **Cho Household** with its group and one member.
 
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | Open the **Migration Assistant** tab. | Under **Households**, **Convert Nonprofit Cloud Households** is shown. "2 Nonprofit Cloud households can be converted"; the sample lists Lee Household and Cho Household with primary member and member count, and no greeting columns. Park Household is not listed. |
-| 2 | On **Integrations**, Nonprofit Cloud Fundraising, click **Start Migration: NPC Households**. | One tool step, **Convert Nonprofit Cloud Households**, with **Mark Done** and its help saying to convert under **Households** on this tab. Click **Back to Migration Kits**. |
+| 2 | Under **Migration Kits**, click **Start** on **NPC Households**. | One tool step, **Convert Nonprofit Cloud Households**, with **Mark Done** and its help saying to convert under **Households** on this tab. Click **Back to Migration Kits**. |
 | 3 | Leave **Keep Nonprofit Cloud's household names** checked, click **Convert Households**, type **2** and click **Convert**. | Started; the section updates by itself. **Last conversion**: 2 converted. |
 | 4 | Open Lee Household. | Record type Household, Household Model **Converted**, name unchanged, Custom Name checked, greetings filled. Household members: Sam (primary, Head, start 2020-01-01) and Kim (Child). Bo is not a member. |
 | 5 | Open Lee Household's Party Relationship Group and account contact relations. | Unchanged: same rows, same values, same last modified dates. |
 | 6 | Run step 1 again. | "Every Nonprofit Cloud household you can see is already a BarnCRM household or marked to stay in Nonprofit Cloud." |
-| 7 | Open the **Org Optimizer** tab, **Health Check**, and run it. | No **Household Model Disagrees With Nonprofit Cloud** warning. Then set Cho Household's Household Model to **Automatic** and refresh: the warning names Cho Household. Set it back to **Converted**. |
-| 8 | Add a household member to Cho Household by hand, then click **Undo This Conversion**, type **2** and confirm. | **Last conversion**: 1 undone, 1 not put back. Lee Household has its old record type, its earlier Household Model (blank or **Automatic**), and no BarnCRM members; Cho Household is still a Household and a Warning entry in the Error Log says `Not put back, 1 households:` with the reason that it has other members (its Run Log record, Kind **Household Adoption**, holds the same text in Notes). No Nonprofit Cloud record changed. |
+| 7 | Open the **Org Checkup** tab and run Org Checkup. | No **Household Model Disagrees With Nonprofit Cloud** warning. Then set Cho Household's Household Model to **Automatic** and refresh: the warning names Cho Household. Set it back to **Converted**. |
+| 8 | Add a household member to Cho Household by hand, then click **Undo This Conversion**, type **2** and confirm. | **Last conversion**: 1 undone, 1 not put back. Lee Household has its old record type, its earlier Household Model (blank or **Automatic**), and no BarnCRM members; Cho Household is still a Household and a Warning entry in the Error Log says `Not put back, 1 households:` with the reason that it has other members (its Job Run record, Kind **Household Adoption**, holds the same text in Notes). No Nonprofit Cloud record changed. |
 | 9 | Log in as a staff user without **Manage BarnCRM Settings**. | The app has no **Migration Assistant** tab, and **BarnCRM Settings**, **General** has no **Convert Nonprofit Cloud Households**. |
 
 **Cleanup:** remove Cho Household's hand-added member and undo again, then delete the test records.
@@ -177,7 +177,7 @@ active and its BarnCRM copy not yet made. T-MIG-06 needs an org with NPSP.
 ## T-MIG-12: The Migration Assistant Tab, and Uninstalling the Package
 
 **Purpose:** confirm the tab lists the offered kits and household tools, and that Core runs without the package.
-**Prerequisites:** the org with DLRS of T-MIG-02; admin user. Steps 4 to 6 in a sandbox you can uninstall a package from, or an org deployed with `--core-only` plus Rollup Builder.
+**Prerequisites:** the org with DLRS of T-MIG-02; admin user. Steps 4 to 6 in a sandbox you can uninstall a package from, or an org deployed with `--core-only`.
 **Smoke:** yes
 
 | Step | Action | Expected result |
@@ -185,8 +185,8 @@ active and its BarnCRM copy not yet made. T-MIG-06 needs an org with NPSP.
 | 1 | Open the app launcher, **BarnCRM Admin Console**, **Migration Assistant**. | The tab shows **Migration Assistant** with its purpose, **Migration Kits** listing **DLRS Rollups** with its description and **Start**, and a closing line about uninstalling BarnCRM Migration. No **Households** section in an org without NPSP or Nonprofit Cloud. |
 | 2 | In an org with no product that has a kit, open the tab. | **Migration Kits** says no product with a Migration Kit is in this org, and points to Import on the Data Manager tab. |
 | 3 | Open **BarnCRM Settings**, **Integrations**, then **Modules**. | Integrations has a **Migration Assistant** entry; **Modules** lists **BarnCRM Migration** (Beta) as installed. |
-| 4 | Without BarnCRM Migration, open **BarnCRM Settings**, **Integrations**. | DLRS shows **Installed in this org** with no **Start Migration**. No **Migration Assistant** tab or entry. |
+| 4 | Without BarnCRM Admin and Data Management, run Org Checkup. | The overlap finding still names DLRS, with no **Open Migration Assistant**. No **Migration Assistant** tab or entry. |
 | 5 | Open **BarnCRM Settings**, **General**, and **Rollup Builder**. | No household adoption section on General; Rollup Builder's **Import From DLRS** still works. |
-| 6 | Open **Org Optimizer**, **Health Check**, and **Run Again**. | No finding about the Migration package or a missing class. |
+| 6 | Open **Org Checkup** and click **Run Again**. | No finding about the Migration Assistant or a missing class. |
 
-**Cleanup:** install BarnCRM Migration again if you removed it.
+**Cleanup:** install BarnCRM Admin and Data Management again if you removed it.

@@ -2,7 +2,7 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
   <fullName>Location__c</fullName>
   <externalId>false</externalId>
-  <inlineHelpText>How to find the room, such as "Second floor, east wing". The attendee app shows it.</inlineHelpText>
+  <inlineHelpText>How to find the room, such as "Second floor, east wing".</inlineHelpText>
   <label>Where</label>
   <length>255</length>
   <required>false</required>

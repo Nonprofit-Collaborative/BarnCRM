@@ -1,15 +1,16 @@
-# Event Management
+# Events
 
 Scripts for events and the Events page and
-their sample data. The attendee app and sponsor lead scanning are tested in
-[Portal Builder](portal-builder.md), T-PB-13 and T-PB-14.
-Setup detail:
-[Event Management](../admin-guide/events.md).
+their sample data. Setup detail:
+[Events](../admin-guide/events.md).
 
-Before you start: an org from [Before you test](before-you-test.md), with Core and Event
-Management deployed. Event Management works on the platform-only shape. Give the testers their
+Before you start: an org from [Before you test](before-you-test.md), with Core and Events deployed. Events works on the platform-only shape. Give the testers their
 roles on the **Access** page: admin (Admin role), staff (Program Staff role) and read-only (Read
 Only role). Each gets its Events permission set from the role.
+
+A script that opens the **Agenda**, **Speakers**, **Applications**, **Seating**, **Badges** or
+**Sponsors** tab first ticks that event's matching **Event Features** box (Agenda, Speakers, Call
+for Speakers, Seating, Badges, Sponsors); see [T-EV-31](#t-ev-31-event-features).
 
 Messages on every Events page: a refusal shows BarnCRM's own sentence, or the org's validation
 rule wording when a save breaks one. Only an unexpected failure shows the general text,
@@ -24,10 +25,10 @@ Error Log.`, and the Error Log then has the detail.
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open the App Launcher, then **BarnCRM Events** and its tabs. | The App Launcher lists **BarnCRM Events** and no BarnCRM Forms or BarnCRM Portal Builder app; **BarnCRM Events** opens on **Events Home**, followed by **Event Calendar**, **Events** and **Event Speakers**, and **BarnCRM Admin Console** has **Portals** and **Portal Accesses** before **Error Log**, which is last. Open **Events Home**: the page says nothing is coming up and offers **New Event**. |
+| 1 | Open the App Launcher, then **BarnCRM Events** and its tabs. | The App Launcher lists **BarnCRM Events** and no BarnCRM Form Builder or BarnCRM Portal Builder app; **BarnCRM Events** opens on **Events Home**, followed by **Event Calendar**, **Events** and **Event Speakers**, and **BarnCRM Admin Console** has **Portals** and **Portal Accesses** before **Error Log**, which is last. Open **Events Home**: the page says nothing is coming up and offers **New Event**. |
 | 2 | Click **New Event**. Name `Spring Gala`, Start next Saturday 6:00 PM, End the same day 5:00 PM, save. | Refused: `End must be after Start.` |
 | 3 | Set End to 10:00 PM, Capacity `0`, save. | Refused: `Capacity must be at least 1. Leave it empty for no limit.` |
-| 4 | Set Capacity `200`, Venue Name `Town Hall`, save. | Saved as **Draft**, **In Person**. The page shows the highlights, a **Details** tab and the related lists in the sidebar. |
+| 4 | Set Capacity `200`, Venue Name `Town Hall`, save. | Saved as **Draft**, **In Person**. The page shows the highlights, the **Details**, **Tickets**, **Registrations** and **Check-In** tabs only, and the related lists in the sidebar. |
 | 5 | Back on **Events Home**. | `Spring Gala` is listed with next Saturday's date, `6:00 PM to 10:00 PM`, a grey **Draft** badge and `Town Hall`. |
 | 6 | Create `Admin Week` from next Monday 9:00 AM to next Wednesday 5:00 PM, Format **Virtual**, Online Link `https://example.org/join`. | On **Events Home** its dates read Monday to Wednesday and **Where** says `Online`. |
 | 7 | Change `Spring Gala` to **Cancelled**, then click **Past**. | `Spring Gala` is under **Past**, not **Upcoming**. |
@@ -69,7 +70,7 @@ Error Log.`, and the Error Log then has the detail.
 |---|---|---|
 | 1 | Open the event, click **Tickets**. | Two empty sections, **Tickets** and **Promo Codes**, with **New Ticket Type** and **New Promo Code**. |
 | 2 | **New Ticket Type**: `General`, Price `-5`, save. | Refused: `Price cannot be below 0. Use 0 for a free ticket.` |
-| 3 | Price `50`, Quantity `80`, save. Add `Student`, Price `20`, Quantity `40`. | Both listed, `$50.00` and `$20.00`, each **Active**. A warning says the quantities add up to 120, more than the capacity of 100. |
+| 3 | Price `50`, Fair Market Value `20`, Quantity `80`, save. Add `Student`, Price `20`, Quantity `40`. | Both listed, `$50.00` and `$20.00`, each **Active**. A warning says the quantities add up to 120, more than the capacity of 100. Editing General shows Fair Market Value `20`. |
 | 4 | **New Promo Code**: `early`, Percent, Discount Value `120`, save. | Refused: `A percent discount can be at most 100.` |
 | 5 | Discount Value `10`, Ticket Type `General`, save. | Listed as `early`, `10%`, `General`, **Active**. |
 | 6 | Add another code `EARLY`, Amount `5`. | Refused: the code `EARLY` is already used for this event. |
@@ -162,7 +163,7 @@ statuses, the totals and the one-per-organization rule.
 |---|---|---|
 | 1 | Open the event, click **Sponsors**. | Empty states for levels and sponsors; **Add Level**. |
 | 2 | **Add Level**: Level Name `Gold`, Amount `5000`, Deliverables `Logo for the program`, `Booth`, `Passes` on three lines. Save. | A `Gold` row with amount 5,000. |
-| 3 | Choose level `Gold`, pick `Acme Software` in **Add Sponsor**. | A sponsor row, **Prospect**, amount 5,000, `0/3` deliverables; the checklist lists a Logo, a Booth and a Passes item. |
+| 3 | Choose level `Gold`, pick `Acme Software` in **Add Sponsor**. | A sponsor row, Type **Sponsorship**, **Prospect**, Expected 5,000, Received blank, `0/3` deliverables; the checklist lists a Logo, a Booth and a Passes item. |
 | 4 | Pick `Acme Software` again. | Refused: Acme Software is already a sponsor of this event. |
 | 5 | Set the Logo item to **Done**. | The row shows `1/3`. |
 | 6 | Menu **Add Deliverable**: `Banner at the entrance`, Other, **Save**. | `1/4`; the new item is listed. |
@@ -203,7 +204,7 @@ and a promo code `HALF` (Percent, 50, Maximum Uses 1); a person `Jane Doe`, emai
 
 **Purpose:** confirm the morning run emails reminders and follow-ups once each and marks no-shows,
 and does nothing while the settings are off.
-**Prerequisites:** admin; Event Management on; the nightly run scheduled; an Open event starting
+**Prerequisites:** admin; Events on; the nightly run scheduled; an Open event starting
 tomorrow with Jane (a real inbox you can read) **Registered**; a second event that ended yesterday
 with Sam **Attended** (with an email) and Max **Registered**.
 **Smoke:** no
@@ -258,35 +259,11 @@ later, with no ticket types, tracks or sessions.
 
 **Cleanup:** delete the test events.
 
-## T-EV-13: Appointments
-
-**Purpose:** confirm adding slots for a host, booking, the no-double-booking rule and status
-changes.
-**Prerequisites:** staff, an event that starts tomorrow at 08:00 and ends at 18:00, and people
-`Priya Rao` (host), `Sam Lee` (a second host) and `Omar Hill`.
-**Smoke:** yes
-
-| Step | Action | Expected result |
-|---|---|---|
-| 1 | Open the event, click **Appointments**. | An empty state and the **Add Slots for a Host** form. **Add Slots** is disabled. |
-| 2 | Pick `Priya Rao` as **Host**, set **Day** to the event's day, **From** 09:00, **To** 10:00, **Minutes per Slot** 20, **Location** `Table 4`. | The line says it adds 3 slots of 20 minutes; **Add Slots** is enabled. |
-| 3 | Click **Add Slots**. | A group `Priya Rao` with 3 **Open** slots at 9:00, 9:20 and 9:40; the heading says 3 open, 0 booked. |
-| 4 | Add the same window for Priya again. | The line says 3 slots overlap and are left out; **Add Slots** stays disabled. |
-| 5 | Set **To** to 18:30 (past the event's end). | A warning that some slots fall outside the event's dates. Set it back to 10:00. |
-| 6 | Row menu of the 9:00 slot, **Book a Person**, pick `Omar Hill`. | The slot is **Booked** with Omar Hill; the heading says 2 open, 1 booked. |
-| 7 | Add a 9:00 to 9:20 slot for `Sam Lee`. Book `Omar Hill` into it. | Refused: that person is already booked at the same time with another host. |
-| 8 | Row menu of Omar's slot: **Mark No-Show**, then **Release the Slot**. | **No-Show**, then **Open** with no person. |
-| 9 | Row menu of an open slot: **Cancel Slot**, then **Reopen Slot**. | **Cancelled**, then **Open**. |
-| 10 | Row menu **Edit** on a slot: set End before Start. | Refused: End must be after Start. |
-| 11 | As read-only, open **Appointments**. | The slots show; no **Add Slots** form and no **Book a Person**. |
-
-**Cleanup:** delete the test event.
-
 ## T-EV-14: Event Volunteers
 
 **Purpose:** confirm event volunteer jobs and shifts are kept in Volunteers through Core, and that
 the section is absent without Volunteers.
-**Prerequisites:** Core, Event Management and Volunteers deployed; a coordinator who holds both
+**Prerequisites:** Core, Events and Volunteers deployed; a coordinator who holds both
 the Events Staff and Volunteers Coordinator permission sets; an event that starts in 30 days from
 08:00 to 18:00.
 **Smoke:** yes
@@ -302,7 +279,7 @@ the Events Staff and Volunteers Coordinator permission sets; an event that start
 | 7 | Click the job's name. | The Volunteer Job opens in Volunteers with **Event ID** set; its Shifts list shows the shift. |
 | 8 | In Volunteers, sign a volunteer up for that shift; reload the event. | The shift shows `1 of 3 signed up`. |
 | 9 | As someone with Events Staff only, open the event and add a job. | Refused with a message that the Volunteers permission may be needed; nothing is saved. |
-| 10 | In an org with Event Management but not Volunteers, open an event. | No **Volunteers** section anywhere on the page. |
+| 10 | In an org with Events but not Volunteers, open an event. | No **Volunteers** section anywhere on the page. |
 
 **Cleanup:** delete the test job in Volunteers.
 
@@ -332,7 +309,7 @@ attendee. A phone or laptop camera and Chrome or Edge for step 6.
 
 ## T-EV-16: Sample Data
 
-**Purpose:** confirm the Event Management sample data loads for the sample people and takes
+**Purpose:** confirm the Events sample data loads for the sample people and takes
 away only itself.
 **Prerequisites:** admin; Core's sample data not yet loaded; one event of your own with a
 registration.
@@ -345,7 +322,7 @@ registration.
 | 3 | Open the conference, **Check-In**. | Four attendees are **Attended**, three still **Registered**. |
 | 4 | **Agenda**, **Speakers**, **Applications**, **Sponsors**. | Eight sessions in three tracks, three speakers, one In Review application `Small Teams, Big Data` with two scores (average `4.5`), three sponsors at three levels with deliverables. |
 | 5 | **Tickets**. | General, Student and Volunteer, and the code `EARLYBIRD`. |
-| 5a | **Seating**, **Appointments**, then the **Budget** panel on **Details**; then open **Venues**. | Dinner Table 1 and 2 with five guests seated; one booked and one open appointment; four expenses and two funding lines; **Riverside Meeting Hall** with four rooms. On **Agenda**, the Opening Keynote is in Main Hall with two ratings. |
+| 5a | **Seating**, then the **Budget** panel on **Details**; then open **Venues**. | Dinner Table 1 and 2 with five guests seated; four expenses and four sponsors as funding, two with money received; **Riverside Meeting Hall** with four rooms. On **Agenda**, the Opening Keynote is in Main Hall. |
 | 6 | **Remove Sample Data**. | Both sample events and every registration under them are gone, and so is **Riverside Meeting Hall**; your own event and its registration stay. |
 
 **Cleanup:** None.
@@ -402,8 +379,8 @@ pop-ups allowed for Salesforce.
 ## T-EV-19: Post-Event Survey
 
 **Purpose:** confirm an event's survey form goes to attendees in the follow-up and the answers
-are summarized on the event; and that nothing shows without Forms.
-**Prerequisites:** admin; Event Management and Forms on; a Salesforce Site active with
+are summarized on the event; and that nothing shows without Form Builder.
+**Prerequisites:** admin; Events and Form Builder on; a Salesforce Site active with
 `Forms_Public_Guest` assigned to its guest user; a published public form `After the Event` with a
 number question `rating` and a text question `comment`; an event that ended yesterday with Sam
 (a real inbox you can read) **Attended**; follow-ups on.
@@ -418,7 +395,7 @@ number question `rating` and a text question `comment`; an event that ended yest
 | 5 | Reload the event's **Details** tab. | `1 responses`, the rate against links sent, an average of 4 for `rating`, Sam's comment under his name. |
 | 6 | Open the link again and answer `rating` 5. | After processing, still one response; the average is 5. |
 | 7 | Choose **No Survey**, **Save**; clear Sam's **Follow-Up Sent On** and run the step. | Sam gets the plain follow-up, no link. |
-| 8 | In an org without Forms, open an event. | No **Post-Event Survey** section. |
+| 8 | In an org without Form Builder, open an event. | No **Post-Event Survey** section. |
 
 **Cleanup:** Delete the response, clear the survey form and turn follow-ups off.
 
@@ -449,9 +426,9 @@ month.
 ## T-EV-21: Public Event Page and Registration
 
 **Purpose:** confirm an event's public page shows only what staff published, takes registrations
-through the public form intake, and that Events still works without Forms.
-**Prerequisites:** admin; BarnCRM Forms installed with an active Site set up for public forms
-(see the Forms testing guide); a published public form with questions `first`, `last`, `email`
+through the public form intake, and that Events still works without Form Builder.
+**Prerequisites:** admin; BarnCRM Form Builder installed with an active Site set up for public forms
+(see the Form Builder testing guide); a published public form with questions `first`, `last`, `email`
 and a `ticketType` choice listing `General` and `Student`, and public processing scheduled. An
 Open event with Capacity `2`, an Online Link, tickets `General` (price `25`) and `Student` (price
 `0`), one inactive ticket `Old`, a Confirmed session `Keynote` and a Draft session `Secret Talk`,
@@ -470,8 +447,8 @@ a Confirmed speaker and an Invited one, and the form's record ID in **Registrati
 | 7a | Set Student's **Sales End** to yesterday. Fill in the form as `Lee Zzpage`, ticket `Student`, send and process. | The submission is **Needs Review**, its message ending `The ticket type Student is not on sale now, so a form cannot register people for it.`; Lee is not registered. Clear Sales End. |
 | 8 | Open the event page in a second private window and leave it open. Set **Registration Closes** to yesterday; reload the first window. | `Registration for this event is closed.`; no form. |
 | 9 | In the second window, fill in the form as `Kim Zzpage` and send; process it. | The submission is **Needs Review**, its message ending `Registration for this event is closed.`; Kim is not registered. Set the event to **Draft**: the page is unavailable and the list no longer shows it. |
-| 10 | As the integration user (see Forms, Integrations and Portals), GET `/services/apexrest/barncrm/forms/v1/pages/<event ID>` (`/services/apexrest/barn/barncrm/...` in a namespaced org) with the event Open again. | The same page as JSON, with `formId`; no online link, codes or attendee data. |
-| 11 | In an org with Event Management and no Forms, tick **Public Page** on an Open event and run **Health Check**. | Warning **Public Event Pages Need BarnCRM Forms**. Events, tickets and registrations work as before. |
+| 10 | As the integration user (see Form Builder, Integrations and Portals), GET `/services/apexrest/barncrm/forms/v1/pages/<event ID>` (`/services/apexrest/barn/barncrm/...` in a namespaced org) with the event Open again. | The same page as JSON, with `formId`; no online link, codes or attendee data. |
+| 11 | In an org with Events and no Form Builder, tick **Public Page** on an Open event and run **Org Checkup**. | Warning **Public Event Pages Need BarnCRM Form Builder**. Events, tickets and registrations work as before. |
 
 **Cleanup:** delete Robin Zzpage's registration and contact and the Kim and Lee Zzpage contacts; untick
 **Public Page**.
@@ -481,8 +458,8 @@ a Confirmed speaker and an Invited one, and the form's record ID in **Registrati
 **Purpose:** confirm a paid public registration waits for payment with its seats held, is
 confirmed when the processor reports the payment, and is cancelled when the checkout is abandoned
 or refunded; and that nothing changes with the setting off.
-**Prerequisites:** the T-EV-21 setup (event, General ticket at `25`, public form, Site); BarnCRM
-Payments installed in **test mode** with Stripe test keys entered, its receiver address added in
+**Prerequisites:** the T-EV-21 setup (event, General ticket at `25`, public form, Site);
+Payments turned on, in **test mode** with Stripe test keys entered, its receiver address added in
 the Stripe dashboard and processing scheduled (see the Payments testing guide); a test email
 address you can read.
 **Smoke:** yes
@@ -498,7 +475,7 @@ address you can read.
 | 7 | On **Registrations**, open the menu of Pat's registration (made with the setting off) and choose **Send Payment Link**. | `The payment link was emailed to the registrant.`; Payment Status **Link Sent**; the registration stays **Registered**. |
 | 8 | Open the menu of a free registration, then of Sam's paid one. | Neither menu offers **Send Payment Link**. |
 | 9 | Register `Lee Zzpay` (General, your test email) and process it; keep the first link email (link A). On **Registrations**, choose **Send Payment Link** on Lee's registration (link B). Pay link A with `4242 4242 4242 4242`. Then set link B's payment created date back three days in a scratch org, or wait two days, and let processing run. | Within 15 minutes of paying, Lee's registration is **Registered**, Payment Status **Paid**, **Payment Link** empty, and the **Error Log** has a warning that an older link was paid. After link B is cancelled, the registration stays **Registered** and **Paid** and Lee keeps the seat. |
-| 10 | Uninstall or disable Payments in a scratch org with the setting on and run **Health Check**. | Warning **Event Payments Are Not Ready**; form registrations are confirmed at once as in step 1. |
+| 10 | With the setting on, untick **Turn on Payments** in BarnCRM Settings, Payments, and run **Org Checkup**. | Warning **Event Payments Are Not Ready**; form registrations are confirmed at once as in step 1. |
 
 **Cleanup:** delete the Zzpay registrations and contacts; turn **Take payment online** off.
 
@@ -542,27 +519,6 @@ scoring matrix and compare on the Applications tab.
 
 **Cleanup:** delete Jordan's registration.
 
-## T-EV-25: Session Ratings
-
-**Purpose:** confirm a session's QR code opens the rating form and ratings average on the session
-and speaker.
-**Prerequisites:** admin; BarnCRM Forms with an active Site; a published public form with a
-`rating` number question and a `comment` text question; an event with Confirmed sessions `Talk A`
-and `Talk B` and a speaker on Talk A.
-**Smoke:** no
-
-| Step | Action | Expected result |
-|---|---|---|
-| 1 | On the **Agenda** tab, **Session Ratings**, choose the form and save. | Saved. |
-| 2 | **Print Rating Codes**. | A print window with Talk A and Talk B, each with title, time, room and a QR code. |
-| 3 | Scan Talk A's code with a phone (or open its link in a private window), rate `5` with a comment, send; rate again `3`. Process the submissions. | Talk A's card shows `Rated 4.0 (2)`. Two Session Ratings on Talk A with no person. |
-| 4 | Open the **Speakers** tab. | Talk A's speaker shows `Average rating 4.0 from 2`. |
-| 5 | Send the form from Talk B's link with no rating; process it. | No rating is added to Talk B. |
-| 6 | In an org without Forms, open the Agenda tab. | No Session Ratings button and no rating codes. |
-| 7 | With more than 200 Confirmed sessions on one event, open **Session Ratings**. | A notice says only the first 200 confirmed sessions have codes. |
-
-**Cleanup:** delete the ratings and clear the event's rating form.
-
 ## T-EV-26: Venues and Rooms
 
 **Purpose:** confirm a venue and room fill the event and session.
@@ -605,30 +561,20 @@ room or capacity.
 |---|---|---|
 | 1 | Open the event's **Details** tab. | A Budget panel under the dashboard, with Add Expense and Add Funding. |
 | 2 | Add Expense `Hall` (Venue, Budgeted 1000, Actual 1200) and `Lunch` (Food and Beverage, Budgeted 500). | Venue 1,000 budgeted and 1,200 actual; Food and Beverage 500 and 0; totals 1,500 and 1,200. |
-| 3 | Add Funding `Acme MDF` (Partner Funds (MDF), Expected 800, Received 300). | Funding 800 expected, 300 received. |
+| 3 | Add Funding `Acme partnership` (Type Partner, Status Committed, Expected 800, Received 300). | Funding 800 expected, 300 received. With **Sponsors** ticked in Event Features, the **Sponsors** tab lists `Acme partnership` with Type Partner, Expected 800 and Received 300. |
 | 4 | Read the totals. | Net Cost 800 (1,200 less 300 less 100); Budgeted Net Cost 600 (1,500 less 800 less 100). The dashboard shows Net Cost 800. |
-| 5 | As read-only, open the event. | The panel shows; no Add buttons and no row menus. |
-| 6 | Read the line that shows the registrations' payments. | It reads `Paid online: 100`. |
+| 5 | On the Sponsors tab, add `Beta Org` and edit it: Status **Declined**, Expected 5000, Received 5000. Back on **Details**. | The Budget panel does not list `Beta Org`; the totals and Net Cost are unchanged. |
+| 6 | As read-only, open the event. | The panel shows; no Add buttons and no row menus. |
+| 7 | Read the line that shows the registrations' payments. | It reads `Paid online: 100`. |
+| 8 | With Fundraising installed, copy the ID of an appeal with gifts and paste it into the event's **Appeal ID**. Reload. | A line `Raised through the appeal {appeal name}: {its Total Raised}` that opens the appeal. |
+| 9 | Change **Appeal ID** to `abc`, then clear it. Without Fundraising, paste any ID. | No appeal line and no error in each case. |
 
 **Cleanup:** remove the lines.
-
-## T-EV-29: Sponsor Lead Export
-
-**Purpose:** confirm staff download a sponsor's leads.
-**Prerequisites:** T-PB-14 done, so the sponsor has a Shared and a Not Shared scan.
-**Smoke:** no
-
-| Step | Action | Expected result |
-|---|---|---|
-| 1 | On **Sponsors**, the sponsor's menu, **Download Leads**. | A CSV with one row: name, email, title, company, interest, notes and scan time of the Shared scan; no Not Shared row. |
-| 2 | Do the same for a sponsor with no leads. | A message that there are no leads to download; no file. |
-
-**Cleanup:** none.
 
 ## T-EV-30: Events Home Figures and First Run
 
 **Purpose:** confirm Events Home's figures row and its first-run panel (Module Home pattern).
-**Prerequisites:** an org with Event Management and no events (before sample data); Events Admin and Events Read Only users.
+**Prerequisites:** an org with Events and no events (before sample data); Events Admin and Events Read Only users.
 **Smoke:** no
 
 | Step | Action | Expected result |
@@ -643,3 +589,33 @@ room or capacity.
 | 8 | At phone width, open the page. | Figures two to a row. |
 
 **Cleanup:** delete the two events.
+
+## T-EV-31: Event Features
+
+**Purpose:** confirm each event shows only the tabs its Event Features name.
+**Prerequisites:** staff and read-only users; Events sample data loaded.
+**Smoke:** yes
+
+| Step | Action | Expected result |
+|---|---|---|
+| 1 | As staff, create `Board Workshop` (Start tomorrow 9:00 AM, End 11:00 AM) and open it. | Tabs **Details**, **Tickets**, **Registrations** and **Check-In** only. The details show an **Event Features** section with Agenda, Speakers, Call for Speakers, Seating, Badges and Sponsors, all off. |
+| 2 | Tick **Seating** and **Sponsors**, save. | **Seating** and **Sponsors** tabs appear; no Agenda, Speakers, Applications or Badges tab. |
+| 3 | Add a table on **Seating**, then clear **Seating** and save. | The Seating tab is gone. Tick it again: the table is still there. |
+| 4 | Open **Harvest Community Conference** (sample data). | All ten tabs: Details, Tickets, Registrations, Check-In, Seating, Badges, Agenda, Speakers, Applications, Sponsors. |
+| 5 | As read-only, open `Board Workshop`. | The same tabs as staff sees (Seating and Sponsors); the Event Features boxes are read only. |
+
+**Cleanup:** delete `Board Workshop`.
+
+## T-EV-32: Events at a Glance
+
+**Purpose:** confirm a person's and an organization's pages show their events in the BarnCRM Console app.
+**Prerequisites:** Events Staff user; a person whose **Primary Affiliation** is an organization, checked in (Attended) at an event this year and registered for an event next month; that organization a Committed sponsor of an event this year; a person with no registrations; a Read Only user without Events.
+
+| Step | Action | Expected result |
+|---|---|---|
+| 1 | In **BarnCRM Console**, open the person. | **Events at a Glance**: **Next Event** and **Next Event Date** (next month's event) and **Attended This Year** 1. |
+| 2 | Open the organization. | **Attended This Year by Its People** 1 and **Events Sponsored This Year** 1. |
+| 3 | Open the person with no registrations. | No card. |
+| 4 | As the user without Events, open the first person. | No card. |
+
+**Cleanup:** None.

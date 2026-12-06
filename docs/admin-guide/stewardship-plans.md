@@ -20,7 +20,7 @@ Three things to hold on to, because they are the questions people ask first:
   cancelled and leaves the tasks alone, because a task is a record of somebody's work.
   Closing the leftovers is theirs to do.
 - **You close a plan yourself.** BarnCRM does not mark a plan complete when its last
-  task closes. See "What this does not do yet" at the end. **Mark Plan Complete** at the
+  task closes. See "What This Does Not Do" at the end. **Mark Plan Complete** at the
   top of a Running plan's page does it in one click. When you set **Status** to
   Complete or Cancelled, **Completed Date** fills in as today unless you typed one, and it
   clears if you set the plan back to Running.
@@ -29,8 +29,9 @@ Three things to hold on to, because they are the questions people ask first:
 
 Everything is in the app. You never open Setup.
 
-Open **BarnCRM Settings**, choose the **Fundraising** section, and under **Stewardship Plan Templates** choose **Open
-Stewardship Plan Setup** (it is also a tab in **BarnCRM Admin Console**). The page lists every plan you have written down, how many steps each one lays out, how many
+Open **BarnCRM Settings**, choose the **Fundraising** section, choose **Open Fundraising
+Settings**, and open the **Stewardship Plans** tab (Fundraising Settings is also a tab in **BarnCRM
+Admin Console**). The section lists every plan you have written down, how many steps each one lays out, how many
 copies of it are running right now, and whether it is switched on.
 
 1. Choose **New Plan** and fill in:
@@ -82,7 +83,8 @@ offered no **Start Plan**.
 
 ## A Five-Minute Walkthrough
 
-1. Open **BarnCRM Settings**, **Fundraising**, **Open Stewardship Plan Setup**, and choose **New Plan**.
+1. Open **BarnCRM Settings**, **Fundraising**, **Open Fundraising Settings**, the **Stewardship
+   Plans** tab, and choose **New Plan**.
    Call it "First gift welcome", started by **First gift**, no
    smallest gift. Leave **On** unchecked and save.
 2. Choose the plan in the list, then add three steps:
@@ -124,9 +126,8 @@ Plans**. **Stewardship Plan Templates** has **All Plan Templates**, **Active Pla
   running, and the same plan does not run twice on one donor. Mark the first one complete
   or cancelled if you want the sequence laid out again.
 
-## What This Does Not Do Yet
+## What This Does Not Do
 
 - **BarnCRM does not close a plan for you.** When the last task on a plan closes, the
-  plan stays Running until somebody marks it Complete. Closing it automatically would need
-  BarnCRM to put automation on the Task object, which it does not ship. Use the
+  plan stays Running until somebody marks it Complete. Use the
   **Running Plans** list view to see what is still open.

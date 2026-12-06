@@ -6,6 +6,18 @@
     <values><field>Settings_Object__c</field><value xsi:nil="true" /></values>
     <values><field>Module__c</field><value xsi:type="xsd:string">Forms</value></values>
     <values><field>Section__c</field><value xsi:type="xsd:string">Forms</value></values>
+    <values>
+        <field>Group__c</field>
+        <value xsi:type="xsd:string">People</value>
+    </values>
+    <values>
+        <field>Section_Icon__c</field>
+        <value xsi:type="xsd:string">utility:form</value>
+    </values>
+    <values>
+        <field>Section_Order__c</field>
+        <value xsi:type="xsd:double">30</value>
+    </values>
     <values><field>Data_Type__c</field><value xsi:type="xsd:string">Component</value></values>
     <values><field>Component__c</field><value xsi:nil="true" /></values>
     <values><field>Navigation_Target__c</field><value xsi:type="xsd:string">Form__c</value></values>

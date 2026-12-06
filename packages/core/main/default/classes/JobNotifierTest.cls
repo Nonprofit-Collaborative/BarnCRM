@@ -204,16 +204,16 @@ private class JobNotifierTest {
 		}
 	}
 
-	/** The duplicate scan's notice opens Duplicate Matching, where its panel is (batch 10, P1). */
+	/** The duplicate scan's notice opens Duplicate Manager, where its panel is. */
 	@IsTest
 	static void theDuplicateScanNoticeOpensDuplicateMatching() {
 		System.runAs(TestUsers.admin()) {
 			Test.startTest();
-			String page = SettingSections.pageFor(JobNotifier.SECTION_DUPLICATE_MATCHING);
+			Boolean known = SettingSections.isKnown(JobNotifier.SECTION_DUPLICATE_MATCHING);
 			Test.stopTest();
 
-			Assert.areEqual(SettingSections.DUPLICATE_MATCHING, page, 'Its own page');
-			Assert.isTrue(SettingSections.all().contains(page), 'A page the console lists');
+			Assert.areEqual(SettingSections.DUPLICATE_MATCHING, JobNotifier.SECTION_DUPLICATE_MATCHING, 'Its own page');
+			Assert.isTrue(known, 'A page the console lists');
 		}
 	}
 }

@@ -1,5 +1,5 @@
 /**
- * Counts Error Log rows for Health Check. Counting, not listing: Health
+ * Counts Error Log rows for Org Checkup. Counting, not listing: Health
  * Check says how many entries nobody has read and sends the administrator to the tab.
  */
 @NamespaceAccessible
@@ -14,7 +14,6 @@ public with sharing class ErrorLogCountSelector {
 	 * access is told nothing rather than shown a failure, because what they cannot see is not
 	 * evidence of what is there. There is no uncapped count on purpose.
 	 */
-	@NamespaceAccessible
 	public static Integer countNewUpTo(Integer cap) {
 		if (!isReadable()) {
 			return 0;
@@ -34,7 +33,7 @@ public with sharing class ErrorLogCountSelector {
 	 *
 	 * The status is part of the question, not a detail of it: the count filters on it, and a
 	 * `WITH USER_MODE` query throws for a field the reader may not see. Asking about the object
-	 * alone turned a person's missing field access into a failed check on Maria's Health Check
+	 * alone turned a person's missing field access into a failed check on Maria's Org Checkup
 	 * page, which is the opposite of what this selector promises: what somebody cannot see is
 	 * told to them as nothing, never as a fault.
 	 */

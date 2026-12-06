@@ -16,7 +16,7 @@ private class DuplicateScanBatchTest {
 	}
 
 	/**
-	 * The administrator these tests run as: BarnCRM Admin and the Duplicate Review add-on, which
+	 * The administrator these tests run as: BarnCRM Admin and the Duplicate Manager add-on, which
 	 * gives the duplicate record sets. No role carries them, and a packaged set carries no
 	 * standard object access, so TestUsers gives the access the add-on declares.
 	 */
@@ -534,6 +534,47 @@ private class DuplicateScanBatchTest {
 				reasons,
 				'One household: the shared email pairs them, the shared address does not'
 			);
+		}
+	}
+
+	/** Stands in for a module's pair source: pairs the first two records it is given. */
+	private class FirstTwo implements DuplicatePairSource {
+		public List<DuplicateService.Pair> pairsFor(List<Id> recordIds) {
+			DuplicateService.Pair pair = new DuplicateService.Pair(recordIds[0], recordIds[1], null);
+			pair.reason = 'Similar names';
+			return new List<DuplicateService.Pair>{ pair };
+		}
+	}
+
+	private class Failing implements DuplicatePairSource {
+		public List<DuplicateService.Pair> pairsFor(List<Id> recordIds) {
+			throw new IllegalArgumentException('Source failed');
+		}
+	}
+
+	@IsTest
+	static void eachInstalledSourcesPairsAreAddedAndAFailingSourceIsCounted() {
+		System.runAs(reviewer()) {
+			List<Contact> people = twins('Sourced');
+			List<Id> ids = new List<Id>{ people[0].Id, people[1].Id };
+			ModuleExtensions.stubForTest(DuplicatePairSource.class, 'Example', new FirstTwo(), true);
+			ModuleExtensions.stubForTest(DuplicatePairSource.class, 'Broken', new Failing(), true);
+			DuplicateService.failureCount = 0;
+
+			List<DuplicateService.Pair> pairs = DuplicateScanBatch.sourcedPairs(ids);
+
+			Assert.areEqual(1, pairs.size(), 'The working source pairs them');
+			Assert.areEqual('Similar names', pairs[0].reason);
+			Assert.areEqual(1, DuplicateService.failureCount, 'The failing source is counted');
+		}
+	}
+
+	@IsTest
+	static void noSourceInstalledAddsNoPairs() {
+		System.runAs(reviewer()) {
+			List<Contact> people = twins('Unsourced');
+			ModuleExtensions.stubForTest(DuplicatePairSource.class, 'Example', null, true);
+			Assert.isTrue(DuplicateScanBatch.sourcedPairs(new List<Id>{ people[0].Id, people[1].Id }).isEmpty());
 		}
 	}
 }

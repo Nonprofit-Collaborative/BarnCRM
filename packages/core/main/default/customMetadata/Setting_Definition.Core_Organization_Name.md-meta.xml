@@ -15,6 +15,22 @@
     <value xsi:type="xsd:string">Organization</value>
   </values>
   <values>
+    <field>Group__c</field>
+    <value xsi:type="xsd:string">Organization</value>
+  </values>
+  <values>
+    <field>Box__c</field>
+    <value xsi:type="xsd:string">Organization Details</value>
+  </values>
+  <values>
+    <field>Section_Icon__c</field>
+    <value xsi:type="xsd:string">utility:company</value>
+  </values>
+  <values>
+    <field>Section_Order__c</field>
+    <value xsi:type="xsd:double">20</value>
+  </values>
+  <values>
     <field>Module__c</field>
     <value xsi:type="xsd:string">Core</value>
   </values>

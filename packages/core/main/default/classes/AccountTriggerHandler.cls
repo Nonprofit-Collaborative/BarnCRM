@@ -182,8 +182,8 @@ public with sharing class AccountTriggerHandler extends TriggerHandler {
 	 * merged person stored as an account also has the totals on the contact the platform
 	 * keeps behind it, which the merge changes too, so the survivors' person contacts are
 	 * recalculated as well. A failure is logged and never fails the merge: the nightly run
-	 * puts a total right, as for every rollup. Without the Rollup Builder module there are no
-	 * totals, and the merge has nothing to recalculate.
+	 * puts a total right, as for every rollup. While Rollup Builder is turned off the engine
+	 * recalculates nothing.
 	 */
 	private static void recalculateSurvivors(List<Account> gone, Map<Id, Id> survivorByMerged) {
 		if (survivorByMerged.isEmpty()) {

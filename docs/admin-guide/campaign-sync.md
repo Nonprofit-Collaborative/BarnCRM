@@ -68,8 +68,8 @@ it on, and use **Copy appeals to campaigns** to turn the feature on or off. **Sy
 appeals** follows **Copy appeals to campaigns** alone.
 
 **Very large saves.** When one save holds so many appeals that copying them would push it
-past Salesforce's limits, for example a data load of thousands of appeals from Apex or a
-tool that sends them in one transaction, the appeals save without their Campaigns and one
+past Salesforce's limits, for example a tool that sends thousands of appeals in one save, the
+appeals save without their Campaigns and one
 Warning says so. Click **Sync All Appeals** afterwards. A load that sends 200 rows at a
 time, as Data Loader does by default, is copied as usual.
 
@@ -78,7 +78,8 @@ time, as Data Loader does by default, is copied as usual.
 Do this as Maria, in an org that has Campaigns, with the sample data loaded and Campaign
 sync switched on as above.
 
-1. Open **BarnCRM Settings**, **Fundraising**, **Campaign Sync**. Note the numbers: for
+1. Open **BarnCRM Settings**, **Fundraising**, **Open Fundraising Settings**, **Connections**,
+   and find **Campaign Sync**. Note the numbers: for
    example `0 of 6 appeals have a Campaign.`
 2. Click **Sync All Appeals**. The page says the sync has started. Wait a minute and reload
    the page: every appeal now has a Campaign.

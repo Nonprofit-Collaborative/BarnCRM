@@ -5,9 +5,8 @@ ArchiveDestinations # admin only: Archive Rules panel, needs Manage BarnCRM Sett
 ArchiveRules # admin only: Archive Rules panel, needs Manage BarnCRM Settings and Bulk Delete Records
 ArchiveStore # admin only: Archived Record big object, granted only by BarnCRM Admin
 CampaignSyncController # not yet
-CertificationController # not yet
 CommitmentEntryController # not yet
-ConnectorIdentity # admin only: Recipe Access, needs Manage BarnCRM Connector and the Connector Admin set
+ConnectorIdentity # admin only: Recipe Access, needs Manage BarnCRM Integration Builder and the Integration Builder Admin set
 CustomMetadataManagerController # admin only: Custom Metadata Manager, needs Manage BarnCRM Metadata
 CustomMetadataManagerService # admin only: called only by CustomMetadataManagerController
 DonorLevelController # not yet
@@ -22,11 +21,9 @@ EventCalendarController # not yet
 EventCheckInController # not yet
 EventProposalReview # not yet
 EventSeatingController # not yet
-EventSessionRatings # not yet
 EventSpeakersController # not yet
 EventSponsorsController # not yet
 EventVolunteersController # not yet
-FieldAccessController # admin only: Field Access Manager, an admin console
 FindRelatedRecords # not yet
 FormBuilderController # not yet
 FormIntakeService # not yet
@@ -41,18 +38,15 @@ GiftTransactionMirrorReconciliation # not yet
 GivingEmailTemplates # not yet
 GrantOutcomeController # not yet
 GrantReportController # not yet
-HealthCheckLastRun # admin only: Health Check, an admin console
+HealthCheckLastRun # admin only: Org Checkup, an admin console
 HouseholdMergeController # not yet
 ImportRowCorrectionController # not yet
-IntegrationAppService # admin only: Integrations panel, an admin console
+IntegrationAppService # admin only: its kit references are read by the Migration Assistant, an admin tool
 MembershipController # not yet
 NpspHouseholdAdoptionController # admin only: NPSP household adoption, a one-time admin migration tool
 NpspHouseholdAdoptionService # admin only: called only by the NPSP household adoption tool
 OpportunityMirrorReconciliation # not yet
-OrgAutomationDeactivation # admin only: Automation page deactivation, an admin console
-OrgLimitReader # admin only: read by the admin digest and Org Optimizer storage, both admin only
-OrgOptimizerSetupController # admin only: Org Optimizer, needs Manage BarnCRM Settings
-OrgOptimizerStorageController # admin only: Org Optimizer storage, needs Manage BarnCRM Settings
+OrgLimitReader # admin only: read by the admin digest and Org Checkup storage, both admin only
 PersonErasureController # not yet
 PersonSameNameController # not yet
 PledgeReminderController # not yet
@@ -67,14 +61,12 @@ ProjectsController # not yet
 QueryFieldCatalog # not yet
 ReceiptController # not yet
 RecurringHealthController # not yet
-ReportSubscriptions # not yet
 SampleDataLoader # admin only: Sample Data page, an admin tool
+SampleDataModules # admin only: Sample Data page counts, an admin tool
 ScholarshipAwards # not yet
 ScholarshipReviews # not yet
 ScholarshipsController # not yet
-SetupAssistantController # admin only: Setup Assistant, needs Manage BarnCRM Settings
-SetupAssistantService # admin only: called only by the Setup Assistant
-SetupChangeController # admin only: Setup Changes log, needs Manage BarnCRM Settings
+SetupAssistantController # admin only: Getting Started, needs Manage BarnCRM Settings
+SetupAssistantService # admin only: called only by Getting Started
 ShiftScheduleController # not yet
 StewardshipPlanController # not yet
-TerritoryController # not yet

@@ -1,7 +1,6 @@
 /**
  * The org's own Metadata API (SOAP), called through the org connection `Barn_Org_Connection`
- * with the running job's session in the SOAP header, for the Duplicate Rules Starter
- * (ADR "Duplicate Rules Starter and report subscriptions through the org connection").
+ * with the running job's session in the SOAP header, for the Duplicate Rules Starter.
  * Only a queued job calls it: a Lightning session cannot call the API.
  */
 public with sharing class OrgMetadataApi {

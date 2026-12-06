@@ -66,7 +66,10 @@ private class ConnectorWhereUsedExtensionTest {
 				mapUsers[0].getParts()
 			);
 			Assert.isTrue(unused.isEmpty());
-			Assert.isInstanceOfType(WhereUsedExtensions.findAll().get('Connector'), ConnectorWhereUsedExtension.class);
+			Assert.isInstanceOfType(
+				ModuleExtensions.forModule(WhereUsedExtension.class, 'Connector'),
+				ConnectorWhereUsedExtension.class
+			);
 		}
 	}
 }

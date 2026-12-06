@@ -188,7 +188,7 @@ private class QueryFieldCatalogTest {
 			}
 			try {
 				BulkUpdateFields.writableObject('AccountShare');
-				System.Assert.fail('Bulk Update refuses a system object');
+				System.Assert.fail('Bulk Editor refuses a system object');
 			} catch (BulkUpdateFields.BulkUpdateException refused) {
 				System.Assert.isTrue(refused.getMessage().contains('AccountShare'), 'Named: ' + refused.getMessage());
 			}

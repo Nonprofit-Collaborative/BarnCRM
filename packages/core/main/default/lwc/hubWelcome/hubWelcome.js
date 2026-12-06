@@ -64,7 +64,7 @@ export default class HubWelcome extends NavigationMixin(LightningElement) {
   }
 
   /**
-   * "Start with the setup checklist" only to the person who can finish it, and only while
+   * "Start with Getting Started" only to the person who can finish it, and only while
    * there is something left to finish. Everyone else is told what the page is for.
    */
   /** The page header's purpose line: the welcome message, once the help text has loaded. */

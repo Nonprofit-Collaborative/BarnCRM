@@ -1,5 +1,5 @@
 /**
- * Dana installs BarnCRM Connector and can open Super Connector straight away: she holds BarnCRM
+ * Dana installs BarnCRM Integration Builder and can open Integration Builder straight away: she holds BarnCRM
  * Connector Admin, it is never given twice, and no connection or key is created for her.
  */
 @IsTest(testFor='ApexClass:ConnectorPostInstall')
@@ -25,7 +25,7 @@ private class ConnectorPostInstallTest {
 			new ConnectorPostInstall().runSetup(installer);
 			Test.stopTest();
 
-			Assert.areEqual(1, adminSetsHeldBy(installer), 'The installer holds BarnCRM Connector Admin');
+			Assert.areEqual(1, adminSetsHeldBy(installer), 'The installer holds BarnCRM Integration Builder Admin');
 			PermissionSet after = ConnectorConnections.accessSet();
 			Assert.areEqual(before?.Id, after?.Id, 'Setup creates no Connections set');
 			Assert.areEqual(

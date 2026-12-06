@@ -277,7 +277,7 @@ private class FindControllerTest {
 				System.Assert.areEqual(
 					NamespaceUtil.qualify('Bulk_Update'),
 					page.superTransformerTab,
-					'Change Records opens the Super Transformer tab'
+					'Change Records opens the Bulk Editor tab'
 				);
 				System.Assert.areEqual(
 					NamespaceUtil.stateKey('start'),
@@ -286,6 +286,33 @@ private class FindControllerTest {
 				);
 			}
 
+		}
+	}
+
+	@IsTest
+	static void anExportToFilesIsRefusedWhileDataManagerIsOffAndQueriesStillRun() {
+		System.runAs(TestUsers.admin()) {
+			makeLogs(2, 1);
+		}
+		System.runAs(maria()) {
+			TestDataFactory.putSetting('Data_Manager_Enabled__c', false);
+			String refused;
+			try {
+				FindController.startServerExport(ERRORS_ONLY, null);
+			} catch (AuraHandledException expected) {
+				refused = expected.getMessage();
+			}
+
+			Assert.areEqual(
+				BarnHelp.text(
+					'Core',
+					'Core_Feature_ToolOff',
+					new List<Object>{ FeatureController.nameOf(FeatureSwitchService.DATA_MANAGER) }
+				),
+				refused,
+				'Refused as the off panel says'
+			);
+			Assert.isNotNull(FindController.runQuery(ERRORS_ONLY), 'A query still reads');
 		}
 	}
 }

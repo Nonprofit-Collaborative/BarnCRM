@@ -36,7 +36,7 @@ Policies** permission (System Administrators have it).
    the policies below.
 
 The **Set Up Automatic Access** link on the Access page in BarnCRM Settings, and on the
-access step of the Setup Assistant, opens this page.
+Access step of Getting Started, opens this page.
 
 ## A Five-Minute Walkthrough
 
@@ -54,7 +54,7 @@ Maria's organization takes on new staff every few months. Every new hire gets th
    is on the Team Member card.
 
 If your org has Fundraising, Maria does not need Policy 2: BarnCRM gives Fundraising Admin to everyone
-who holds BarnCRM Admin within the hour. She can still create it to make that instant.
+who holds BarnCRM Admin with the nightly Role Access Check. She can still create it to make that instant.
 
 ## The Policy Definitions
 
@@ -87,7 +87,7 @@ These apply only when the Fundraising module is installed.
 
 | Policy | Filter 1 | Action | Order |
 |---|---|---|---|
-| 2. BarnCRM: admins also get Fundraising Admin (optional: BarnCRM gives it within the hour) | Permission Set Group equals **BarnCRM Admin** (`BarnCRM_Admin_Group`) | Grant, Permission Set, **Fundraising Admin** (`Giving_Admin`) | 20 |
+| 2. BarnCRM: admins also get Fundraising Admin (optional: BarnCRM gives it nightly) | Permission Set Group equals **BarnCRM Admin** (`BarnCRM_Admin_Group`) | Grant, Permission Set, **Fundraising Admin** (`Giving_Admin`) | 20 |
 | 3. BarnCRM: fundraising staff also get Fundraising Staff Access | Permission Set Group equals **Fundraising Staff** (`Fundraising_Staff`) | Grant, Permission Set, **Fundraising Staff Access** (`Giving_Staff`) | 30 |
 | 4. BarnCRM: read only also get Fundraising Read Only | Permission Set Group equals **Read Only** (`Read_Only`) | Grant, Permission Set, **Fundraising Read Only** (`Giving_Read_Only`) | 40 |
 

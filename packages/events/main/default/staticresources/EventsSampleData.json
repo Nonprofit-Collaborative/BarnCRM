@@ -72,6 +72,12 @@
           "key": "conference",
           "Name": "Harvest Community Conference",
           "Status__c": "Open",
+          "Feature_Agenda__c": true,
+          "Feature_Speakers__c": true,
+          "Feature_Call_For_Speakers__c": true,
+          "Feature_Seating__c": true,
+          "Feature_Badges__c": true,
+          "Feature_Sponsors__c": true,
           "Format__c": "In Person",
           "Start__c": {
             "days": -1,
@@ -567,7 +573,9 @@
           "Level__c": {
             "ref": "level-0"
           },
+          "Type__c": "Sponsorship",
           "Amount__c": 2500,
+          "Received__c": 2500,
           "Status__c": "Confirmed"
         },
         {
@@ -599,6 +607,20 @@
           },
           "Amount__c": 250,
           "Status__c": "Prospect"
+        },
+        {
+          "key": "sponsor-3",
+          "Event__c": {
+            "ref": "conference"
+          },
+          "Account__c": {
+            "sample": "O006"
+          },
+          "Name": "Summit Foundation event grant",
+          "Type__c": "Grant",
+          "Amount__c": 3000,
+          "Received__c": 1500,
+          "Status__c": "Committed"
         }
       ]
     },
@@ -1134,141 +1156,6 @@
           "Status__c": "Planned",
           "Due_Date__c": {
             "days": 10
-          }
-        }
-      ]
-    },
-    {
-      "object": "Event_Funding__c",
-      "records": [
-        {
-          "Event__c": {
-            "ref": "conference"
-          },
-          "Name": "Ashford Coffee Roasters sponsorship",
-          "Type__c": "Sponsorship",
-          "Event_Sponsor__c": {
-            "ref": "sponsor-0",
-            "optional": true
-          },
-          "Account__c": {
-            "sample": "O022",
-            "optional": true
-          },
-          "Expected__c": 2500,
-          "Received__c": 2500
-        },
-        {
-          "Event__c": {
-            "ref": "conference"
-          },
-          "Name": "Summit Foundation event grant",
-          "Type__c": "Grant",
-          "Account__c": {
-            "sample": "O006",
-            "optional": true
-          },
-          "Expected__c": 3000,
-          "Received__c": 1500
-        }
-      ]
-    },
-    {
-      "object": "Session_Rating__c",
-      "records": [
-        {
-          "Event_Session__c": {
-            "ref": "session-0"
-          },
-          "Rating__c": 5,
-          "Comment__c": "A great start to the day."
-        },
-        {
-          "Event_Session__c": {
-            "ref": "session-0"
-          },
-          "Rating__c": 4
-        },
-        {
-          "Event_Session__c": {
-            "ref": "session-1"
-          },
-          "Rating__c": 5,
-          "Comment__c": "Practical ideas we can use next week."
-        },
-        {
-          "Event_Session__c": {
-            "ref": "session-1"
-          },
-          "Rating__c": 3,
-          "Comment__c": "The room was too warm."
-        }
-      ]
-    },
-    {
-      "object": "Event_Appointment__c",
-      "records": [
-        {
-          "Event__c": {
-            "ref": "conference"
-          },
-          "Name": "Ask the speaker: storytelling",
-          "Host__c": {
-            "sample": "H001-1"
-          },
-          "Contact__c": {
-            "sample": "H002-1",
-            "optional": true
-          },
-          "Start__c": {
-            "days": 0,
-            "time": "14:00"
-          },
-          "End__c": {
-            "days": 0,
-            "time": "14:30"
-          },
-          "Location__c": "Room B",
-          "Status__c": "Booked"
-        },
-        {
-          "Event__c": {
-            "ref": "conference"
-          },
-          "Name": "Ask the speaker: storytelling",
-          "Host__c": {
-            "sample": "H001-1"
-          },
-          "Start__c": {
-            "days": 0,
-            "time": "14:30"
-          },
-          "End__c": {
-            "days": 0,
-            "time": "15:00"
-          },
-          "Location__c": "Room B",
-          "Status__c": "Open"
-        }
-      ]
-    },
-    {
-      "object": "Agenda_Item__c",
-      "records": [
-        {
-          "Event_Session__c": {
-            "ref": "session-4"
-          },
-          "Contact__c": {
-            "sample": "H002-1"
-          }
-        },
-        {
-          "Event_Session__c": {
-            "ref": "session-5"
-          },
-          "Contact__c": {
-            "sample": "H002-1"
           }
         }
       ]

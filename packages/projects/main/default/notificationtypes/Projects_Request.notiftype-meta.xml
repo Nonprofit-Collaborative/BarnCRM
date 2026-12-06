@@ -2,8 +2,7 @@
 <CustomNotificationType xmlns="http://soap.sforce.com/2006/04/metadata">
   <customNotifTypeName>Projects request</customNotifTypeName>
   <description>
-    Tells a person a request was assigned to them, a requester replied, or a request arrived from
-    the portal or another organization. Sent by Project Management requests and issues.
+    Tells a person a request was assigned to them. Sent by Projects requests and issues.
   </description>
   <desktop>true</desktop>
   <masterLabel>Projects request</masterLabel>

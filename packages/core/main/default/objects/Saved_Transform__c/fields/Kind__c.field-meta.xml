@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
   <fullName>Kind__c</fullName>
-  <description>Step List for a Super Transformer step list; Map for a saved map of the Mapper. A row with no value reads as Step List.</description>
+  <description>Step List for a Bulk Editor step list; Map for a saved map of the Field Mapper. A row with no value reads as Step List.</description>
   <externalId>false</externalId>
-  <inlineHelpText>What this row holds: a Super Transformer step list or a saved map. Set by the tool that saves it.</inlineHelpText>
+  <inlineHelpText>What this row holds: a Bulk Editor step list or a saved map. Set by the tool that saves it.</inlineHelpText>
   <label>Kind</label>
   <required>false</required>
   <trackTrending>false</trackTrending>

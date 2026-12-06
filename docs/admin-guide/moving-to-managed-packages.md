@@ -1,6 +1,6 @@
 # Moving a Pilot to the Managed Packages
 
-> **Not for production orgs:** BarnCRM is in pilot. We do not recommend installing pilot or testing versions in a production Salesforce org. Use a sandbox, a free Developer Edition org or a scratch org. This page is for a pilot that is already installed.
+> **Not for production orgs:** BarnCRM is in Beta. We do not recommend installing Beta versions in a production Salesforce org. Use a sandbox, a free Developer Edition org or a scratch org. This page is for a pilot that is already installed.
 
 ## 1. What It Does
 
@@ -51,19 +51,17 @@ had none).
 2. **Log the computer into the org.** Run `sf org login web --alias pilot` and sign in as the
    administrator. For the rehearsal, add `--instance-url https://test.salesforce.com`.
 3. **Build the mapping.** From the repository folder, run
-   `python3 scripts/migration/build_mapping.py --packages core,rollups,giving,mirror --output mapping.json`,
+   `python3 scripts/migration/build_mapping.py --packages core,nonprofit --output mapping.json`,
    listing the BarnCRM packages you have installed. It prints how many kinds of record it will
    copy and which it leaves out, and why.
 4. **Write down your settings.** Open **BarnCRM Settings** and go through every section. Step 7
    saves a list of them for you too, but Salesforce may not let the kit read every one, so a
    screenshot of each section is your backup.
 5. **Stop the scheduled jobs.** A package cannot be removed while one of its jobs is scheduled.
-   With Rollup Builder, on the **Rollup Builder** tab of **BarnCRM Admin Console**, click **Stop the nightly
+   On the **Rollup Builder** tab of **BarnCRM Admin Console**, click **Stop the nightly
    recalculation**. In BarnCRM Settings: on **Error Log**, click **Stop**; on **Addresses**, under **Seasonal Address Swap**, stop the nightly
    swap. With Fundraising, on **Commitments**, click **Stop the nightly jobs**, and on
-   **Opportunity Mirror**, click **Stop Nightly Run**. With Mirror, turn off **Send Cases to a
-   service provider** and wait past the next quarter past the hour, when the hourly Case check
-   removes itself. If automation is paused, click **Resume
+   **Opportunity Sync**, click **Stop Nightly Run**. If automation is paused, click **Resume
    automation**.
 6. **Check the kit can read everything.** Run
    `python3 scripts/migration/migrate.py check --org pilot --mapping mapping.json --namespace <old-ns>`.
@@ -74,14 +72,14 @@ had none).
    It writes one file per kind of record into the `pilot-export` folder and prints a count for
    each. The folder holds every person's details: keep it on an encrypted disk, never email it,
    and delete it at step 16.
-8. **Remove the pilot packages**, last installed first: Mirror and any
-   other module, then Fundraising, then Rollup Builder, then Core. In Setup, **Installed Packages**, click **Uninstall** beside each one, or
+8. **Remove the pilot packages**, last installed first: any other module, then BarnCRM
+   Nonprofit, then Core. In Setup, **Installed Packages**, click **Uninstall** beside each one, or
    run `sf package uninstall --package <04t of that package> --target-org pilot --wait 30`
    (`sf package installed list --target-org pilot` shows the identifiers). If Salesforce refuses
    because one of your own reports, flows or fields uses a BarnCRM component, it lists them:
    note each one, delete it (after saving a copy if you need it), and try again.
-9. **Install the managed packages**, Core first, then Rollup Builder, then Fundraising, then Mirror
-   and any other module:
+9. **Install the managed packages**, Core first, then BarnCRM Nonprofit, then any other
+   module:
    `sf package install --package <04t> --target-org pilot --security-type AdminsOnly --wait 30`.
    `AdminsOnly` is **Install for Admins Only** on Salesforce's install screen; always choose it.
    Installing for all users gives every profile every BarnCRM custom permission, which makes
@@ -109,7 +107,7 @@ had none).
     list is `pilot-export/settings.csv`), then schedule again each job you stopped in step 5.
 14. **Finish.** Remove the two override permissions from yourself. Resume automation. In the
     **Rollup Builder**, click **Recalculate All**; on the household naming settings, click **Recompute
-    all households**. Then run Health Check: it should find nothing new.
+    all households**. Then run Org Checkup: it should find nothing new.
 15. **Put back your own customizations** from step 8: reports, flows and fields that used
     BarnCRM. If the namespace changed, their references to BarnCRM fields need the new names.
 16. **Delete the export folder** from the computer and from any backup of it.

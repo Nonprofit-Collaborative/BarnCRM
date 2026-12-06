@@ -58,12 +58,6 @@ private class OrgMetadataApiTest {
 			} catch (OrgToolingApi.ToolingException refused) {
 				Assert.isTrue(refused.getMessage().contains('elsewhere.example.com'), 'Names the host it found.');
 			}
-			try {
-				OrgToolingApi.rest('GET', 'limits', null);
-				Assert.fail('The Tooling and REST calls refuse too.');
-			} catch (OrgToolingApi.ToolingException refused) {
-				Assert.isNotNull(refused.getMessage(), 'Refused with a reason.');
-			}
 			OrgToolingApi.connectionUrlForTest = 'not an address';
 			try {
 				OrgToolingApi.connectionSession();

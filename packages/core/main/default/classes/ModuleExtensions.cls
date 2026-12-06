@@ -192,11 +192,22 @@ public with sharing class ModuleExtensions {
 		return null;
 	}
 
-	/** The catalog rows, in system mode: they are Core's own shipped wiring, read for everyone. */
+	/**
+	 * The catalog rows, in system mode: they are Core's own shipped wiring, read for everyone.
+	 * The row of a Core feature that is off is left out (`FeatureSwitchService.catalogRowsOff`).
+	 */
 	private static List<BarnCRM_Module__mdt> catalog() {
-		if (catalogOverride != null) {
-			return catalogOverride;
+		Set<String> off = FeatureSwitchService.catalogRowsOff();
+		List<BarnCRM_Module__mdt> counted = new List<BarnCRM_Module__mdt>();
+		for (BarnCRM_Module__mdt row : catalogOverride != null ? catalogOverride : shipped()) {
+			if (!off.contains(row.DeveloperName.toLowerCase())) {
+				counted.add(row);
+			}
 		}
+		return counted;
+	}
+
+	private static List<BarnCRM_Module__mdt> shipped() {
 		if (rows == null) {
 			rows = new List<BarnCRM_Module__mdt>();
 			try {

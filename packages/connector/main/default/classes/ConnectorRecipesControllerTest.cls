@@ -1,6 +1,6 @@
 /**
- * Dana, the Connector admin, builds, tests, publishes and runs recipes on Super Connector, and
- * Sam, who holds only BarnCRM Connector Viewer, sees them and their runs. Publishing is Dana's alone, System needs her confirmation and
+ * Dana, the Connector admin, builds, tests, publishes and runs recipes on Integration Builder, and
+ * Sam, who holds only BarnCRM Integration Builder Viewer, sees them and their runs. Publishing is Dana's alone, System needs her confirmation and
  * records who chose it, and a BarnCRM Automation recipe is refused when its identity could not
  * write what its maps write.
  */
@@ -193,7 +193,7 @@ private class ConnectorRecipesControllerTest {
 			Assert.areEqual(UserInfo.getName(), chosen.runAsChosenBy, 'Who chose System is recorded.');
 			Assert.isNotNull(chosen.runAsChosenAt);
 			Assert.areEqual(ConnectorRunStore.ACTIVE, published.status);
-			Assert.areEqual(1, findings.size(), 'Health Check lists System recipes.');
+			Assert.areEqual(1, findings.size(), 'Org Checkup lists System recipes.');
 			Assert.areEqual('connector_system_recipes', findings[0].getKey());
 			Assert.isTrue(findings[0].getDetail().contains('Make Contacts'));
 		}
@@ -448,7 +448,7 @@ private class ConnectorRecipesControllerTest {
 				Assert.areEqual(
 					BarnHelp.text('Connector', 'Connector_Error_NoManage'),
 					refused.get(action),
-					action + ' needs Manage BarnCRM Connector.'
+					action + ' needs Manage BarnCRM Integration Builder.'
 				);
 			}
 			Assert.isNull(runsOfGone, 'A viewer reads Run History, here of a recipe with none.');
@@ -614,7 +614,6 @@ private class ConnectorRecipesControllerTest {
 				Assert.areEqual(
 					choice.name == 'BarnCRM_Admin' ||
 					(choice.name.endsWith('_Admin') &&
-					choice.name != 'BarnCRM_App_Admin_Console' &&
 					choice.name != 'BarnCRM_Metadata_Admin' &&
 					choice.name != ConnectorConnections.ADMIN_SET),
 					choice.picked,

@@ -1,5 +1,5 @@
 /**
- * Field History Keeper:
+ * Field History and Restore:
  * keeps every change to chosen fields of BarnCRM's own objects, beyond Salesforce's 20 tracked
  * fields, shows it with the record's own access and lets an admin restore an earlier value.
  *
@@ -8,7 +8,6 @@
  * `Field_History__c` row per changed record, written in system mode: the person saving need not
  * see the history. Nothing stops the save: a failure goes to the Error Log.
  */
-@NamespaceAccessible
 public with sharing class FieldHistoryService {
 	/** The longest text value kept whole; a longer one is cut, marked, and cannot be restored. */
 	public static final Integer MAX_VALUE = 1000;
@@ -184,7 +183,7 @@ public with sharing class FieldHistoryService {
 	// ------------------------------------------------------------------ what can be kept
 
 	/**
-	 * The object of that name when Field History Keeper offers it: a custom object whose
+	 * The object of that name when Field History and Restore offers it: a custom object whose
 	 * trigger runs through the dispatcher (named in the Automation Registry), not a log.
 	 */
 	public static Schema.SObjectType offeredType(String objectName) {
@@ -246,8 +245,7 @@ public with sharing class FieldHistoryService {
 		}
 	}
 
-	/** Health Check: on, but no field chosen, or a chosen field that can no longer be kept. */
-	@NamespaceAccessible
+	/** Org Checkup: on, but no field chosen, or a chosen field that can no longer be kept. */
 	public class HealthCheck implements HealthCheckService.Check {
 		public HealthCheckService.Finding run() {
 			if (!SettingsService.coreFlag('Field_History_Enabled__c')) {

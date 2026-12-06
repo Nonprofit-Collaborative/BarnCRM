@@ -1,5 +1,5 @@
 /**
- * The review list on the Duplicate Matching tab.
+ * The review list on the Duplicate Manager tab.
  *
  * It answers three questions: are duplicate rules switched on, what have they found, and what
  * do I do about each pair. Everything it shows was found by the org's own rules, and
@@ -12,9 +12,10 @@
  *
  * Suggestions also need access to the platform's duplicate record sets, which Salesforce
  * grants only to Sales Cloud and Service Cloud licenses, through the optional BarnCRM
- * Duplicate Review permission set. Without it the panel still shows the rules and says why
+ * Duplicate Manager permission set. Without it the panel still shows the rules and says why
  * there is nothing else, rather than failing.
  */
+@NamespaceAccessible
 public with sharing class DuplicateController {
 	private static final UserErrors.Screen ERRORS = new UserErrors.Screen(
 		null,
@@ -132,6 +133,25 @@ public with sharing class DuplicateController {
 	}
 
 	/**
+	 * The duplicate tools installed modules add to the Duplicate Manager tab for this person
+	 * (`ToolLinkProvider`), each opening the tab the tool lives on.
+	 */
+	@AuraEnabled
+	public static List<ToolLink> getToolLinks() {
+		try {
+			return ToolLink.forPage(ToolLink.DUPLICATE_MATCHING);
+		} catch (Exception caught) {
+			throw ERRORS.wrap(caught, 'Duplicate tools');
+		}
+	}
+
+	/** The page state key that opens a tool's panel on the tab it lives on (`c__panel`, with the namespace's prefix). */
+	@AuraEnabled(cacheable=true)
+	public static String panelStateKey() {
+		return NamespaceUtil.stateKey('panel');
+	}
+
+	/**
 	 * Starts a scan of the records already in the org. Refused when no duplicate rule is
 	 * active, because the scan would then report a clean org rather than an unchecked one, and
 	 * while another scan is waiting or running, because both would write the same pairs.
@@ -139,6 +159,7 @@ public with sharing class DuplicateController {
 	@AuraEnabled
 	public static DuplicateView startScan() {
 		try {
+			FeatureSwitchService.requireOn(FeatureSwitchService.DUPLICATE_REVIEW);
 			requirePermission();
 			requireSuggestionAccess();
 			if (DuplicateSelector.scanRunning(SCAN_CLASS)) {
@@ -161,6 +182,7 @@ public with sharing class DuplicateController {
 	@AuraEnabled
 	public static DuplicateView dismiss(Id duplicateRecordSetId, String reason) {
 		try {
+			FeatureSwitchService.requireOn(FeatureSwitchService.DUPLICATE_REVIEW);
 			requirePermission();
 			requireSuggestionAccess();
 			DuplicateService.dismiss(duplicateRecordSetId, reason);
@@ -193,6 +215,7 @@ public with sharing class DuplicateController {
 		Map<String, String> fieldChoices
 	) {
 		try {
+			FeatureSwitchService.requireOn(FeatureSwitchService.DUPLICATE_REVIEW);
 			requirePermission();
 			requireSuggestionAccess();
 			// Checked before the merge: afterwards one of the two records no longer exists.
@@ -436,6 +459,7 @@ public with sharing class DuplicateController {
 	// ------------------------------------------------------------------ helpers
 
 	/** Refuses anyone without Manage BarnCRM Settings; the Auto-Merge screen asks the same. */
+	@NamespaceAccessible
 	public static void requirePermission() {
 		if (!FeatureManagement.checkPermission(EDIT_PERMISSION)) {
 			throw new DuplicateService.DuplicateException(

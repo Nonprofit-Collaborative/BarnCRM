@@ -11,7 +11,9 @@ import finishSetup from '@salesforce/apex/ModuleManagerController.finishSetup';
 import { setHelpTextForTest } from 'c/barnHelpText';
 
 setHelpTextForTest({
-  Core_ModuleManager_NonprofitHidden: 'Installed nonprofit modules hidden: {0}'
+  Core_ModuleManager_NonprofitHidden: 'Installed nonprofit modules hidden: {0}',
+  Core_ModuleManager_StaffTabs: 'Add to the app: {0}',
+  Core_ModuleManager_AdminTabs: 'Add to BarnCRM Admin Console: {0}'
 });
 
 jest.mock('@salesforce/apex/ModuleManagerController.finishSetup', () => ({ default: jest.fn() }), {
@@ -183,6 +185,24 @@ describe('c-module-manager', () => {
     const element = await build();
 
     expect(row(element, 'Giving').querySelector('[data-id="beta"]')).toBeNull();
+  });
+
+  it('shows an installed module logo, and its tab icon or the apps icon without one', async () => {
+    const logos = {
+      Giving: 'BarnCRM_Patch_Fundraising_Logo',
+      Volunteers: 'BarnCRM_Patch_Volunteers_Logo'
+    };
+    const base = state('On');
+    getState.mockResolvedValue({
+      ...base,
+      modules: base.modules.map((module) => ({ ...module, logo: logos[module.name] }))
+    });
+    const element = await build();
+
+    const logoOf = (name) => row(element, name).querySelector('[data-id="module-logo"]');
+    expect(logoOf('Giving').src).toBe('/file-asset/BarnCRM_Patch_Fundraising_Logo');
+    expect(logoOf('Volunteers').src).toBeUndefined();
+    expect(logoOf('Core').fallbackIconName).toBe('standard:apps');
   });
 
   it('shows no app link for a module that is not installed', async () => {
@@ -500,5 +520,32 @@ describe('c-module-manager', () => {
         'The module could not be set up.'
       );
     });
+  });
+
+  it('lists the tabs an installed module adds, and how to add them', async () => {
+    const withTabs = state();
+    withTabs.modules = withTabs.modules.map((module) => {
+      const hasTabs = module.name === 'Giving' || module.name === 'Volunteers';
+      return hasTabs
+        ? { ...module, staffTabs: 'Gifts, Commitments', adminTabs: 'Donor Levels' }
+        : module;
+    });
+    getState.mockResolvedValue(withTabs);
+    const element = await build();
+
+    expect(row(element, 'Giving').querySelector('[data-id="staff-tabs"]').textContent).toContain(
+      'Add to the app: Gifts, Commitments'
+    );
+    expect(row(element, 'Giving').querySelector('[data-id="admin-tabs"]').textContent).toContain(
+      'Add to BarnCRM Admin Console: Donor Levels'
+    );
+    expect(row(element, 'Volunteers').querySelector('[data-id="staff-tabs"]')).toBeNull();
+    expect(element.shadowRoot.querySelector('[data-id="tabs-how"]')).not.toBeNull();
+  });
+
+  it('says nothing about tabs when no installed module names any', async () => {
+    const element = await build();
+
+    expect(element.shadowRoot.querySelector('[data-id="tabs-how"]')).toBeNull();
   });
 });

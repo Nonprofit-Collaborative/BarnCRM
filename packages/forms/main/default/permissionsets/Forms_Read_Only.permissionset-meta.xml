@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
   <hasActivationRequired>false</hasActivationRequired>
-  <label>Forms Read Only</label>
+  <label>Form Builder Read Only</label>
   <description>Reads forms and their submissions. Changes nothing.</description>
   <applicationVisibilities>
     <application>BarnCRM</application>

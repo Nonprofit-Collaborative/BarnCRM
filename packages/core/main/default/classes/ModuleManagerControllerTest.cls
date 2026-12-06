@@ -13,6 +13,7 @@ private class ModuleManagerControllerTest {
 	private static void volunteersInstalled() {
 		SettingDefinitionSelector.stubbedRows = new List<Setting_Definition__mdt>{
 			new Setting_Definition__mdt(
+				DeveloperName = 'Volunteers_Shift_Reminder_Days',
 				Setting_Key__c = 'Shift_Reminder_Days__c',
 				Settings_Object__c = 'Example_Settings__c',
 				Section__c = 'Volunteers',
@@ -25,7 +26,18 @@ private class ModuleManagerControllerTest {
 		ModuleManagerService.ownedObjects = new Map<String, List<String>>{
 			'Volunteers' => new List<String>{ 'Error_Log__c' }
 		};
-		ModuleManagerService.adminPermissionSets = new Map<String, String>();
+		ModuleManagerService.adminSetsOverride = new Map<String, List<String>>();
+	}
+
+	/** The module's row, wherever the modules this org has put it in the list. */
+	private static ModuleManagerService.ModuleStatus named(ModuleManagerController.ManagerState state, String name) {
+		for (ModuleManagerService.ModuleStatus module : state.modules) {
+			if (module.name == name) {
+				return module;
+			}
+		}
+		Assert.fail(name + ' should be listed');
+		return null;
 	}
 
 	@IsTest
@@ -42,9 +54,8 @@ private class ModuleManagerControllerTest {
 			Test.stopTest();
 
 			Assert.isTrue(opened.canEdit, 'Maria may switch modules');
-			// Core, then BarnCRM Rollup Builder (still shipped in Core), then Volunteers.
-			Assert.areEqual(ModuleManagerService.STATUS_OFF, off.modules[2].status, 'Off is shown');
-			Assert.areEqual(ModuleManagerService.STATUS_ON, backOn.modules[2].status, 'On again');
+			Assert.areEqual(ModuleManagerService.STATUS_OFF, named(off, 'Volunteers').status, 'Off is shown');
+			Assert.areEqual(ModuleManagerService.STATUS_ON, named(backOn, 'Volunteers').status, 'On again');
 			Assert.isFalse(granted, 'No admin set to give for this module');
 			Assert.areEqual(1, report.size(), 'The report has a line per object the module owns');
 		}
@@ -116,9 +127,9 @@ private class ModuleManagerControllerTest {
 					Sort_Order__c = 20
 				),
 				new BarnCRM_Module__mdt(
-					DeveloperName = 'Rollups',
+					DeveloperName = 'Events',
 					Editions__c = 'Standard;Nonprofit',
-					Package_Folder__c = 'rollups',
+					Package_Folder__c = 'events',
 					Sort_Order__c = 10
 				)
 			};
@@ -127,27 +138,27 @@ private class ModuleManagerControllerTest {
 			ModuleManagerController.ManagerState fresh = ModuleManagerController.getState();
 			ModuleManagerController.ManagerState cleared = ModuleManagerController.saveShowNonprofitModules(false);
 			SettingsService.clearCaches();
-			Boolean stored = (Boolean) SettingsService.coreValue('Hide_Nonprofit_Modules__c');
+			Boolean stored = SettingsService.coreFlag(ModuleDetectionService.KEY_SHOW_NONPROFIT_MODULES);
 			ModuleManagerController.ManagerState shown = ModuleManagerController.saveShowNonprofitModules(true);
 			Test.stopTest();
 
 			Assert.isTrue(fresh.showNonprofitModules, 'Shown until someone clears it');
 			Assert.isFalse(cleared.showNonprofitModules, 'Cleared is returned');
-			Assert.isTrue(stored, 'Cleared is stored for the whole org as Hide Nonprofit Modules');
+			Assert.isFalse(stored, 'Cleared is stored for the whole org as Show Nonprofit Modules');
 			Assert.isTrue(shown.showNonprofitModules, 'Ticked again is returned');
 			Map<String, Boolean> nonprofit = new Map<String, Boolean>();
 			for (ModuleManagerService.ModuleStatus module : cleared.modules) {
 				nonprofit.put(module.name, module.nonprofitOnly);
 			}
 			Assert.isTrue(nonprofit.get('Volunteers'), 'A module only the Nonprofit Edition offers');
-			Assert.isFalse(nonprofit.get('Rollups'), 'A module both editions offer');
+			Assert.isFalse(nonprofit.get('Events'), 'A module both editions offer');
 			Assert.isFalse(nonprofit.get('Core'), 'Core is never nonprofit only');
 			Assert.areEqual(
 				2,
 				[
 					SELECT COUNT()
 					FROM Setting_Change__c
-					WHERE Setting_Name__c LIKE '%Hide_Nonprofit_Modules__c'
+					WHERE Setting_Name__c LIKE '%Show_Nonprofit_Modules__c'
 				],
 				'Each change is audited like any other setting'
 			);
@@ -158,8 +169,8 @@ private class ModuleManagerControllerTest {
 	static void anExistingSettingsRowThatNeverSetTheFieldShowsTheNonprofitModules() {
 		System.runAs(TestUsers.admin()) {
 			volunteersInstalled();
-			// An org that saved other settings and nothing about hiding.
-			SettingsService.setForTest('Suite__c', ModuleDetectionService.SUITE_NONPROFIT);
+			// An org that saved other settings and nothing about the nonprofit modules.
+			SettingsService.setForTest('Household_Name_Pattern__c', 'The {LastName} Household');
 
 			Test.startTest();
 			ModuleManagerController.ManagerState state = ModuleManagerController.getState();
@@ -167,7 +178,10 @@ private class ModuleManagerControllerTest {
 
 			Assert.isTrue(state.showNonprofitModules, 'A saved row that never hid them shows them');
 			Assert.isTrue(ModuleManagerService.showNonprofitModules(), 'The service agrees');
-			Assert.isFalse(SettingsService.coreFlag('Hide_Nonprofit_Modules__c'), 'Nothing was hidden');
+			Assert.isTrue(
+				SettingsService.coreFlag(ModuleDetectionService.KEY_SHOW_NONPROFIT_MODULES),
+				'The shipped default shows them'
+			);
 		}
 	}
 
@@ -176,26 +190,27 @@ private class ModuleManagerControllerTest {
 		System.runAs(TestUsers.admin()) {
 			volunteersInstalled();
 			OtherRollupTools.overrideForTest(new Set<String>{ OtherRollupTools.DLRS_NAMESPACE });
+			TestDataFactory.putSetting('Rollup_Builder_Enabled__c', false);
+			ModuleDetectionService.givingPresentOverride = false;
 
 			ModuleManagerController.ManagerState volunteersOnly = ModuleManagerController.getState();
 			ModuleDetectionService.givingPresentOverride = true;
 			ModuleManagerController.ManagerState withGiving = ModuleManagerController.getState();
+			ModuleDetectionService.givingPresentOverride = false;
+			TestDataFactory.putSetting('Rollup_Builder_Enabled__c', true);
+			ModuleManagerController.ManagerState withRollupBuilder = ModuleManagerController.getState();
 
-			// Rollup Builder is found by its own object, so an org that has it is told too.
-			Boolean rollupsHere = false;
-			for (ModuleManagerService.ModuleStatus module : volunteersOnly.modules) {
-				rollupsHere |= module.name == 'Rollups' && module.status != ModuleManagerService.STATUS_NOT_INSTALLED;
-			}
-			Assert.areEqual(
-				rollupsHere ? 1 : 0,
-				volunteersOnly.otherRollupTools.size(),
-				'Volunteers calculates no totals, so DLRS is mentioned only beside Rollup Builder'
+			List<String> dlrs = new List<String>{ BarnHelp.text('Core', 'Core_OtherRollupTools_Dlrs') };
+			Assert.isTrue(
+				volunteersOnly.otherRollupTools.isEmpty(),
+				'Volunteers calculates no totals and Rollup Builder is off, so DLRS is not mentioned'
 			);
 			Assert.areEqual(
-				new List<String>{ BarnHelp.text('Core', 'Core_OtherRollupTools_Dlrs') },
+				dlrs,
 				withGiving.otherRollupTools,
 				'With Giving installed, the page says DLRS is a separate tool'
 			);
+			Assert.areEqual(dlrs, withRollupBuilder.otherRollupTools, 'And with Rollup Builder on');
 		}
 	}
 

@@ -1,6 +1,6 @@
 # User Guide
 
-Applies to: BarnCRM main at b956c7773. Pre-release: no package version exists yet; this tracks the newest code on main.
+Applies to: BarnCRM main at 815c00ddc. Pre-release: there is no package version; this tracks the newest code on main.
 
 ## Who This Is For
 
@@ -10,7 +10,7 @@ Each page is a set of short recipes ("To do X: 1. 2. 3.") using the names you se
 
 What you can do depends on the role your admin gave you on the Access page (for example Fundraising Staff, Team Member or Read Only) and on which modules your organization uses. If a tab, button or panel in this guide is missing for you, ask your admin.
 
-Every BarnCRM module is in Beta right now: a **Beta** badge beside a module's name on the Home page Modules card means it is still maturing and may change. Core is not marked.
+BarnCRM is in Beta, and every module shows a **Beta** badge in the Module Manager: it is still maturing and may change.
 
 ## Pages
 
@@ -18,18 +18,16 @@ Every BarnCRM module is in Beta right now: a **Beta** badge beside a module's na
 
 - [Getting around BarnCRM](getting-around.md): the apps, tabs, Home, What's new, in-app tips and notifications.
 - [Read only access](read-only-access.md): what a person with the Read Only role can and cannot do.
-- Moving from another app: when your organization moves records from another app in the same org (for example DLRS rollups, NPSP relationships, affiliations, addresses, funds, levels, recurring donations and engagement plans, gifts and soft credits, Nonprofit Cloud gifts, commitments, soft credits, relationships and affiliations, or Volunteers for Salesforce jobs, shifts and hours), your admin runs the [Migration Assistant](../admin-guide/migration-assistant.md). Nothing changes in your daily work until they finish; ask them when the old app's screens stop being updated.
-- Records from a file or another system: your admin decides which value fills which field with the [Mapper](../admin-guide/mapper.md) and saves it as a map. If a value lands in the wrong field after an import, tell your admin which record and which field; the map is theirs to change.
+- Moving from another app: when your organization moves records from another app in the same org (for example NPSP, Nonprofit Cloud or Volunteers for Salesforce), your admin runs the [Migration Assistant](../admin-guide/migration-assistant.md). Nothing changes in your daily work until they finish; ask them when the old app's screens stop being updated.
+- Records from a file or another system: your admin decides which value fills which field with the [Field Mapper](../admin-guide/mapper.md) and saves it as a map. If a value lands in the wrong field after an import, tell your admin which record and which field; the map is theirs to change.
 
 ### People and Households
 
-- [Finding people and records](find.md): search, list views and the Find tab.
-- [Editing many records in a grid](grid.md): a saved search and its related records in tables you change on screen, and saved grids.
-- [Changing many records at once](super-transform.md): Super Transformer, with a preview and an undo, saved lists and a phone format.
-- [Brands](brands.md): the Brand field on records, brand assignments, brand-printed receipts and brand filters, when your organization works under several names.
+- [Finding people and records](find.md): search, list views and the Record Finder tab.
+- [Changing many records at once](super-transform.md): Bulk Editor, with a preview and an undo, saved lists and a phone format.
 - [Field history](field-history.md): who changed a field on a record, when, and what it was before.
-- [People and households](people-and-households.md): adding people, household members, names and greetings, merge and split, interaction notes, the engagement score.
-- [Addresses, email and phone](addresses-email-phone.md): several addresses, seasonal addresses, the preferred email and phone, and their Contact Point copies where Contact Point Sync is installed.
+- [People and households](people-and-households.md): adding people, household members, names and greetings, merge and split, interaction notes.
+- [Addresses, email and phone](addresses-email-phone.md): several addresses, seasonal addresses, the preferred email and phone.
 - [Relationships and affiliations](relationships-affiliations.md): how people are connected to each other and to organizations.
 - [Reviewing duplicates](duplicates.md): checking likely duplicate pairs and merging them.
 
@@ -40,7 +38,7 @@ Every BarnCRM module is in Beta right now: a **Beta** badge beside a module's na
 - [Pledges and recurring gifts](commitments.md): commitments, installments and paying them.
 - [The Ask Pipeline](ask-pipeline.md): tracking asks by step on a board, and closing them as won, declined or withdrawn.
 - [Refunds and write-offs](refunds.md): recording money that went back, and cancelling a pending gift.
-- [Receipts and acknowledgments](receipts-and-acknowledgments.md): receipts, thank-yous and stewardship plans.
+- [Receipts and thank-yous](receipts-and-acknowledgments.md): receipts, thank-yous and stewardship plans.
 - [Ask reminders](ask-reminders.md): a next ask date on a donor, the task that reminds you, and the Who Is Due list.
 
 ### Volunteers (Nonprofit Edition)
@@ -52,7 +50,7 @@ Every BarnCRM module is in Beta right now: a **Beta** badge beside a module's na
 
 - [Programs, services and enrollments](programs.md): creating programs and services, enrolling people and moving them through the stages, taking attendance, counting drop-in visitors without names, recording referrals, screening for eligibility, keeping a participant's service plan, and putting people in cohorts with scheduled sessions and attendance.
 
-### Logic Models (Nonprofit Edition)
+### Logic Model Builder (Nonprofit Edition)
 
 - [Logic models](logic-models.md): building a logic model with arrows and assumptions, and measuring outputs and outcomes with indicators, targets and results, filled in by hand, from a spreadsheet or worked out from your records, and comparing periods in a report for funders.
 
@@ -60,49 +58,41 @@ Every BarnCRM module is in Beta right now: a **Beta** badge beside a module's na
 
 - [Grants](funders.md): adding grants, moving them through the stages on the Grant Pipeline, the deadlines coming up and the Grant Calendar, the program a grant pays for, an award's payments, a restricted grant's ledger and Fundraising fund, government award fields, the answer library, linking a requirement to the outcome it reports on, funder reports and the Board Dashboard.
 
-### Forms
+### Form Builder
 
-- [Forms](forms.md): Forms Home, filling in a form a step at a time, seeing a submission and the records it wrote, and finishing one held for review.
+- [Form Builder](forms.md): Form Builder Home, filling in a form a step at a time, seeing a submission and the records it wrote, and finishing one held for review.
 
-### Event Management
+### Events
 
-- [Events](events.md): finding, creating and repeating events, setting up tickets, building the agenda, reading the event dashboard, offering appointments, planning volunteers, adding speakers, managing sponsors, reviewing speaker applications, registering people and their reminder and follow-up emails, and checking people in.
+- [Events](events.md): finding, creating and repeating events, setting up tickets, building the agenda, reading the event dashboard, planning volunteers, adding speakers, managing sponsors, reviewing speaker applications, registering people and their reminder and follow-up emails, and checking people in.
 
 ### Portal Builder
 
 - [Portals](portal-builder.md): Portal Builder Home, who can sign in to a portal, ending someone's portal sessions, what a person sees when they sign in, and what the volunteer, speaker and donor portals show and let them do.
 
-### Corporate Hub
+### Governance Hub
 
-- [Corporate Hub](corporate-hub.md): acknowledging policies, what is due on Corporate Hub Home, Library Documents and their versions, completing a compliance obligation with its evidence, agreements, data subject requests and breaches, and reminders.
+- [Governance Hub](governance-hub.md): acknowledging policies, what is due on Governance Hub Home, Library Documents and their versions, completing a compliance obligation with its evidence, agreements, data subject requests and breaches, and reminders.
 
 ### Payments
 
 - [Payments](payments.md): finding a payment taken online, what its status means, and how refunds are made.
 
-### Component Builder
-
-- [Built Components](lwc-builder.md): what a component your admin built shows, its buttons, and why a block or a record can be missing.
-
 ### Advanced Reporting
 
-- [Advanced Reporting](advanced-reporting.md): dashboard templates and their filters, building a report across related records, totals and charts, saving, sharing and exporting, building a dashboard.
+- [Advanced Reporting](advanced-reporting.md): opening a dashboard, its filters, charts and exporting.
 
-### BarnCRM Connector
+### BarnCRM Integration Builder
 
-- [BarnCRM Connector](connector.md): what the module does, why there is nothing for staff to do yet, and keeping keys with your admin.
+- [BarnCRM Integration Builder](connector.md): what the module does, reading Run History, and keeping keys with your admin.
 
-### Project Management
+### Projects
 
 - [Projects](projects.md): Projects Home, new projects from templates, tasks and milestones, logging time, health and status updates.
 
-### Scholarships and Outbound Grants
+### Grantmaking (Scholarships and Awards)
 
-- [Scholarships and Grants](scholarships.md): reviewing applications with a rubric, recusing, the review board and decisions, award letters and acceptance, disbursements and conditions, recipient reports, renewals and the disbursement export.
-
-### Territory Management
-
-- [Territory Management](territory-management.md): your records' Territory, how assignment runs change territory and owner, and who can undo them.
+- [Scholarships and Awards](scholarships.md): reviewing applications with a rubric, recusing, the review board and decisions, award letters and acceptance, disbursements and conditions, recipient reports, renewals and the disbursement export.
 
 ### Memberships
 

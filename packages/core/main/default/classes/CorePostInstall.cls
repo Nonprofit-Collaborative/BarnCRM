@@ -23,18 +23,19 @@
  *    attempted, and if the group is not ready the job waits and tries again a few times.
  *    Either way the person is already working, thanks to step 1.
  *
- * The second is to put the coexistence mode detection recommends in force, and with it, in
- * a Person Accounts org, the flexible way of belonging to a household, because the simple
- * way cannot hold a person stored as an account and households would silently never form.
- * Only an org that has never chosen a mode is touched: an upgrade of an org whose
- * administrator has chosen is a no-op here, whatever they chose.
+ * The second is to put the way of belonging to a household that detection proposes in force:
+ * in a Person Accounts or Nonprofit Cloud org, the flexible way, because the simple way cannot
+ * hold a person stored as an account and households would silently never form. Only an org
+ * that has never chosen one is touched: an upgrade of an org whose administrator has chosen
+ * is a no-op here, whatever they chose.
  *
- * The shipped Rollup Definitions are not Core's: the BarnCRM Rollup Builder module creates
- * them from its own post-install script, `RollupsPostInstall`.
+ * Rollup Builder's setup (`RollupsPostInstall`) runs at every install and upgrade: its run-state
+ * rows, the shipped Rollup Definitions and its access sets. Payments' setup
+ * (`PaymentsPostInstall`) runs while its switch is shown and on, as Governance Hub's does while on.
  *
  * The third is to create the switch rows of the Automation page, one per automation the
  * shipped registry names, so the page lists every automation from the first install rather
- * than staying empty until somebody finds the Health Check fix. Core sees only its own
+ * than staying empty until somebody finds the Org Checkup fix. Core sees only its own
  * registry rows at this point, and each module that ships automations calls the same method
  * from its own script.
  *
@@ -46,14 +47,13 @@
  * Every run also makes the org's key for stored secrets if it has none (`SecretBox`).
  *
  * An install does not take BarnCRM's custom permissions off profiles: it runs as the
- * install user, whose queued job cannot remove them. Finish Setup does it as the administrator
- * (`ProfilePermissionCleanup.startQuietly`), and Health Check reports any left.
+ * install user, whose queued job cannot remove them. Getting Started's first step does it as
+ * the administrator (`ProfilePermissionCleanup.startQuietly`), and Org Checkup reports any left.
  *
- * Alongside these: every run fills a blank feature list (a new install with no
- * feature on, an org already in use with every feature on). Outside a package install it also
- * schedules the hourly tab access check unless it is already scheduled, and on a new org the
- * nightly run; a package install leaves both to first-run setup and Health Check, because a job
- * scheduled there runs as the install user, who holds no permission set. When Seasonal Addresses
+ * Alongside these: every run queues the account tab sync. Outside a package install it also
+ * schedules the nightly run on a new org; a package install leaves it to Getting Started and
+ * Org Checkup, because a job scheduled there runs as the install user, who holds no permission
+ * set. When Seasonal Addresses
  * is on and its nightly job is missing, the job is scheduled too.
  *
  * An org built by deploying the source runs no install handler, so `runAsSourceDeploy` runs the
@@ -69,20 +69,15 @@
  */
 public with sharing class CorePostInstall implements InstallHandler, ModuleSetup {
 	private static final String ACCESS_CONTEXT = 'CorePostInstall.grantInstallerAccess';
-	private static final String MODE_CONTEXT = 'CorePostInstall.applyRecommendedMode';
+	private static final String MODE_CONTEXT = 'CorePostInstall.applyDetectedMembership';
 	private static final String SWITCH_CONTEXT = 'CorePostInstall.ensureAutomationSwitches';
 	private static final String TEMPLATE_CONTEXT = 'CorePostInstall.ensureImportTemplates';
-	private static final String FEATURE_CONTEXT = 'CorePostInstall.markFeaturesOff';
-	private static final String TAB_CHECK_CONTEXT = 'CorePostInstall.scheduleTabAccessCheck';
+	private static final String SETUP_CHECK_CONTEXT = 'CorePostInstall.hasBeenSetUp';
 	private static final String NIGHTLY_CONTEXT = 'CorePostInstall.scheduleNightlyRun';
 	private static final String SEASONAL_CONTEXT = 'CorePostInstall.alignSeasonalAddresses';
 	private static final String ORGANIZATION_CONTEXT = 'CorePostInstall.storeOrganizationRecordType';
 	private static final String SETTINGS_CONTEXT = 'CorePostInstall.sendSettings';
 	private static final String KEY_CONTEXT = 'CorePostInstall.ensureSecretKey';
-
-	/** Test seam: true lets a test see the hourly tab access check scheduled. */
-	@TestVisible
-	private static Boolean scheduleTabCheckInTests = false;
 
 	/** Test seam: true lets a test see the nightly run scheduled by a new install. */
 	@TestVisible
@@ -120,10 +115,9 @@ public with sharing class CorePostInstall implements InstallHandler, ModuleSetup
 	 * for the installer.
 	 *
 	 * Safe on an org that already has BarnCRM: one that has saved its settings or holds a
-	 * household is treated as an upgrade, so its feature list, a saved edition, its coexistence
-	 * mode, switches and templates stay exactly as the administrator left them. Only an org with
-	 * neither is marked as a new install, so first-run setup comes up there as it does after a
-	 * package install. Running it again changes nothing. Never throws.
+	 * household is treated as an upgrade, so its settings, its way of belonging to a household,
+	 * switches and templates stay exactly as the administrator left them. Only an org with
+	 * neither is treated as a new install. Running it again changes nothing. Never throws.
 	 */
 	public static void runAsSourceDeploy() {
 		new CorePostInstall().runSetup(UserInfo.getUserId());
@@ -146,8 +140,8 @@ public with sharing class CorePostInstall implements InstallHandler, ModuleSetup
 		try {
 			alreadySetUp = hasBeenSetUp();
 		} catch (Exception e) {
-			// Unsure means existing: marking a working org as new would turn its features off.
-			ErrorLogger.log(e, FEATURE_CONTEXT);
+			// Unsure means existing: a working org is never given a new install's defaults.
+			ErrorLogger.log(e, SETUP_CHECK_CONTEXT);
 		}
 		run(!alreadySetUp, mayGrantOutsideInstall(installerId) ? installerId : null, true);
 	}
@@ -194,27 +188,38 @@ public with sharing class CorePostInstall implements InstallHandler, ModuleSetup
 	 * platform refuses (a Beta install before its Setup switch is on) leaves Core to Finish Setup.
 	 *
 	 * @param scheduleJobs false inside a package install: a job scheduled there runs as the install
-	 *        user, who holds no permission set, so the nightly run and the hourly check are left to
-	 *        first-run setup and Health Check's Schedule fix, which a real administrator runs
+	 *        user, who holds no permission set, so the nightly run is left to Getting Started and
+	 *        Org Checkup's Schedule fix, which a real administrator runs
 	 */
 	private void run(Boolean isNewInstall, Id installerId, Boolean scheduleJobs) {
 		SettingsService.collectSaves();
 		try {
-			fillFeatureList(isNewInstall);
-			applyRecommendedMode();
+			applyDetectedMembership();
 			storeOrganizationRecordType();
 			AutomationControl.ensureDefaultsDuringInstall(SWITCH_CONTEXT);
 			ensureSecretKey();
 			ImportTemplateService.materializeDefaultsDuringInstall(TEMPLATE_CONTEXT);
-			// Every install and upgrade gives the BarnCRM Tab sets of the features that are on to
-			// whoever had those tabs before; queued, since it writes setup objects. It
-			// never throws.
+			// Every install and upgrade gives the account tab set Account Tabs chooses to every
+			// BarnCRM role; queued, since it writes setup objects. It never throws.
 			TabAccessService.requestSync();
+			// A scheduled job no BarnCRM class schedules any more is stopped. It never throws.
+			NightlyJobs.stopRetired();
 			if (scheduleJobs) {
-				scheduleTabAccessCheck();
 				scheduleNightlyRunOnANewInstall(isNewInstall);
 			}
 			alignSeasonalAddresses();
+			// Governance Hub, once on, gets the templates a new version adds and its sets for
+			// BarnCRM's roles (queued). It never throws.
+			if (FeatureSwitchService.isOn(FeatureSwitchService.GOVERNANCE_HUB)) {
+				new CorporateHubPostInstall().runSetup(installerId);
+			}
+			// Rollup Builder's run-state rows, shipped definitions, automation switches and its
+			// sets for BarnCRM's roles (queued; the sync gives nothing while it is off). It never throws.
+			new RollupsPostInstall().runSetup(installerId);
+			// Payments, while shown and on, gives its sets to BarnCRM's roles (queued). It never throws.
+			if (FeatureSwitchService.isOn(FeatureSwitchService.PAYMENTS)) {
+				new PaymentsPostInstall().runSetup(installerId);
+			}
 			SettingsService.markRanWhenSaved(ModuleSetups.CORE);
 			if (installerId != null) {
 				grantInstallerAccess(installerId);
@@ -245,38 +250,9 @@ public with sharing class CorePostInstall implements InstallHandler, ModuleSetup
 	}
 
 	/**
-	 * Fills a blank feature list: a new install starts with every Core feature off
-	 * until first-run setup; an org already in use gets every feature on, as it has run with them.
-	 */
-	private void fillFeatureList(Boolean isNewInstall) {
-		try {
-			FeatureSwitchService.fillBlankList(isNewInstall);
-		} catch (Exception e) {
-			ErrorLogger.log(e, FEATURE_CONTEXT);
-		}
-	}
-
-	/**
-	 * Schedules the hourly tab access check, the safety net for roles given outside BarnCRM's
-	 * Access page. `start` finds a job already scheduled by name, so a reinstall or an
-	 * upgrade never doubles it. Skipped in tests unless a test asks, so that a test of something
-	 * else does not leave a scheduled job that runs at `Test.stopTest`.
-	 */
-	private void scheduleTabAccessCheck() {
-		if (Test.isRunningTest() && !scheduleTabCheckInTests) {
-			return;
-		}
-		try {
-			TabAccessScheduler.start();
-		} catch (Exception e) {
-			ErrorLogger.log(e, TAB_CHECK_CONTEXT);
-		}
-	}
-
-	/**
 	 * A new org built from source schedules the nightly run, so its steps run once an admin
 	 * switches them on without anyone scheduling it by hand (a package install leaves it to
-	 * first-run setup). Idempotent (an existing schedule is kept) and it
+	 * Getting Started). Idempotent (an existing schedule is kept) and it
 	 * leaves every step switch as it is. Never throws.
 	 */
 	private void scheduleNightlyRunOnANewInstall(Boolean isNewInstall) {
@@ -304,14 +280,14 @@ public with sharing class CorePostInstall implements InstallHandler, ModuleSetup
 	}
 
 	/**
-	 * Puts the recommended coexistence mode in force on an org that has never chosen one, and
-	 * leaves an org that has exactly as its administrator left it. Like every step here it
-	 * never throws: an org left in the shipped default is what Health Check exists to report,
-	 * and an install the platform rolled back is not.
+	 * Puts the way of belonging to a household that detection proposes in force on an org that
+	 * has never chosen one, and leaves an org that has exactly as its administrator left it.
+	 * Like every step here it never throws: an org left in the shipped default is what Org
+	 * Checkup exists to report, and an install the platform rolled back is not.
 	 */
-	private void applyRecommendedMode() {
+	private void applyDetectedMembership() {
 		try {
-			CoexistenceService.applyRecommendedIfUnset();
+			CoexistenceService.applyDetectedMembershipIfUnset();
 		} catch (Exception e) {
 			ErrorLogger.log(e, MODE_CONTEXT);
 		}
@@ -320,8 +296,9 @@ public with sharing class CorePostInstall implements InstallHandler, ModuleSetup
 	/**
 	 * Stores the record type for organizations when none is stored, or the stored one is no
 	 * longer an active candidate, so the setting is never blank or stale.
-	 * Detection picks one the org already has, or No record type; no record type is created,
-	 * activated or made visible, and No record type or a usable stored one is never replaced.
+	 * Detection picks one the org already has, or with none Core's own BarnCRM Organization
+	 * (No record type only where that is deactivated); no record type is created, activated or
+	 * made visible, and a usable stored one is never replaced.
 	 * Never throws.
 	 */
 	private void storeOrganizationRecordType() {

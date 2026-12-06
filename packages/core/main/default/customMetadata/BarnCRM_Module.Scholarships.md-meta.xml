@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <label>BarnCRM Scholarships and Outbound Grants</label>
+  <label>BarnCRM Grantmaking</label>
   <protected>true</protected>
   <values>
     <field>Editions__c</field>
@@ -8,7 +8,7 @@
   </values>
   <values>
     <field>Package_Folder__c</field>
-    <value xsi:type="xsd:string">scholarships</value>
+    <value xsi:type="xsd:string">nonprofit</value>
   </values>
   <values>
     <field>Install_Version_Id__c</field>
@@ -44,10 +44,18 @@
   </values>
   <values>
     <field>Extensions__c</field>
-    <value xsi:type="xsd:string">NightlyStepProvider: ScholarshipsNightlyJobProvider; FormAttachmentExtension: ScholarshipFormAttachment; PortalActionExtension: ScholarshipsPortalExtension</value>
+    <value xsi:type="xsd:string">NightlyStepProvider: ScholarshipsNightlyJobProvider; FormAttachmentExtension: ScholarshipFormAttachment; PortalActionExtension: ScholarshipsPortalExtension; RecordGlanceExtension: ScholarshipsRecordGlanceExtension</value>
   </values>
   <values>
     <field>Beta__c</field>
     <value xsi:type="xsd:boolean">true</value>
+  </values>
+  <values>
+    <field>Logo__c</field>
+    <value xsi:type="xsd:string">BarnCRM_Patch_Scholarships_Logo</value>
+  </values>
+  <values>
+    <field>Icon_Tab__c</field>
+    <value xsi:type="xsd:string">Scholarships</value>
   </values>
 </CustomMetadata>

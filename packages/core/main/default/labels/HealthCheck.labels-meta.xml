@@ -4,7 +4,7 @@
         <fullName>Core_HealthCheck_AccessFix</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Button that opens the Access page from a finding.</shortDescription>
         <value>Open the Access Page</value>
     </labels>
@@ -12,7 +12,7 @@
         <fullName>Core_HealthCheck_AccessNeedsAdminTitle</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Title of the finding shown when the viewer cannot run the access checks.</shortDescription>
         <value>Only a BarnCRM Admin Can See the Access Checks</value>
     </labels>
@@ -20,7 +20,7 @@
         <fullName>Core_HealthCheck_AutomationFix</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Button that opens the automation settings from a finding.</shortDescription>
         <value>Open Automation Settings</value>
     </labels>
@@ -28,7 +28,7 @@
         <fullName>Core_HealthCheck_AutomationPausedTitle</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Title of the paused automation finding.</shortDescription>
         <value>BarnCRM Automation Is Paused</value>
     </labels>
@@ -36,7 +36,7 @@
         <fullName>Core_HealthCheck_AutomationRunningTitle</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Title of the finding shown when automation is running.</shortDescription>
         <value>Automation Is Running Normally</value>
     </labels>
@@ -44,7 +44,7 @@
         <fullName>Core_HealthCheck_CategoryLicenses</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Heading for the license findings.</shortDescription>
         <value>Licenses</value>
     </labels>
@@ -52,7 +52,7 @@
         <fullName>Core_HealthCheck_CategoryOrgShape</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Heading for the org shape findings.</shortDescription>
         <value>Your Org</value>
     </labels>
@@ -60,7 +60,7 @@
         <fullName>Core_HealthCheck_CategorySettings</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Heading for the settings findings.</shortDescription>
         <value>Settings</value>
     </labels>
@@ -76,7 +76,7 @@
         <fullName>Core_HealthCheck_ConfirmButton</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Button that runs a fix after it has been shown.</shortDescription>
         <value>Confirm</value>
     </labels>
@@ -84,55 +84,47 @@
         <fullName>Core_HealthCheck_ConfirmHeading</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Heading of the box that asks before a fix runs.</shortDescription>
         <value>Before This Fix Runs</value>
     </labels>
     <labels>
-        <fullName>Core_HealthCheck_MirrorMissingTitle</fullName>
+        <fullName>Core_HealthCheck_GiftSyncMissingTitle</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
-        <shortDescription>Title of the Fundraising gift mirror finding.</shortDescription>
-        <value>The Gift Transaction Mirror Is in the Fundraising Module</value>
+        <protected>true</protected>
+        <shortDescription>Title of the gift sync finding.</shortDescription>
+        <value>Gift Transaction Sync Comes With BarnCRM Nonprofit</value>
     </labels>
     <labels>
         <fullName>Core_HealthCheck_CountOrMore</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Stands in for a count that reached its cap. {0} the cap.</shortDescription>
         <value>{0} or more</value>
-    </labels>
-    <labels>
-        <fullName>Core_HealthCheck_CurrentModeLabel</fullName>
-        <categories>Core</categories>
-        <language>en_US</language>
-        <protected>false</protected>
-        <shortDescription>Label of the current mode on the org shape card.</shortDescription>
-        <value>Coexistence mode</value>
     </labels>
     <labels>
         <fullName>Core_HealthCheck_EmptyHouseholdsTitle</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
-        <shortDescription>Health Check title: households with no members. {0} count or more than.</shortDescription>
+        <protected>true</protected>
+        <shortDescription>Org Checkup title: households with no members. {0} count or more than.</shortDescription>
         <value>{0} Households Have Nobody in Them</value>
     </labels>
     <labels>
         <fullName>Core_HealthCheck_ErrorLogTitle</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
-        <shortDescription>Health Check title: unread errors; {0} is the count</shortDescription>
+        <protected>true</protected>
+        <shortDescription>Org Checkup title: unread errors; {0} is the count</shortDescription>
         <value>{0} Errors Nobody Has Looked At</value>
     </labels>
     <labels>
         <fullName>Core_HealthCheck_CustomFiscalYearTitle</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Title of the custom fiscal year finding.</shortDescription>
         <value>Your Org Uses a Custom Fiscal Year</value>
     </labels>
@@ -140,7 +132,7 @@
         <fullName>Core_HealthCheck_FixCreated</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>After a restore fix: what it created. {0} names.</shortDescription>
         <value>Done. Created: {0}.</value>
     </labels>
@@ -148,7 +140,7 @@
         <fullName>Core_HealthCheck_FixScheduled</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>After the nightly jobs fix: what it did. {0} the job names.</shortDescription>
         <value>Done. Scheduled: {0}.</value>
     </labels>
@@ -156,7 +148,7 @@
         <fullName>Core_HealthCheck_InactiveOwnerJobsTitle</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Finding title: scheduled jobs owned by a deactivated user</shortDescription>
         <value>Scheduled Jobs Belong to a Deactivated Person</value>
     </labels>
@@ -164,7 +156,7 @@
         <fullName>Core_HealthCheck_OrganizationRecordTypeTitle</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Finding title: the running user cannot use the record type for organizations</shortDescription>
         <value>You Cannot Use the Record Type for Organizations</value>
     </labels>
@@ -172,7 +164,7 @@
         <fullName>Core_HealthCheck_InactiveOwnerJobsFix</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Fix button: reschedule deactivated owner jobs as me</shortDescription>
         <value>Schedule Them Again as Me</value>
     </labels>
@@ -180,7 +172,7 @@
         <fullName>Core_HealthCheck_IndustriesDetected</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Shown when Salesforce gift objects are detected in the org.</shortDescription>
         <value>Nonprofit Cloud objects detected</value>
     </labels>
@@ -191,14 +183,6 @@
         <protected>true</protected>
         <shortDescription>Name of the nightly job that emails the error digest.</shortDescription>
         <value>Error Digest Email</value>
-    </labels>
-    <labels>
-        <fullName>Core_HealthCheck_JobSetupChanges</fullName>
-        <categories>Core</categories>
-        <language>en_US</language>
-        <protected>true</protected>
-        <shortDescription>Name of the nightly job that copies the Setup Audit Trail.</shortDescription>
-        <value>Setup Changes Copy</value>
     </labels>
     <labels>
         <fullName>Core_HealthCheck_JobEmptyHouseholds</fullName>
@@ -213,8 +197,8 @@
         <categories>Core</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Name of the hourly job that keeps feature tabs with the right people.</shortDescription>
-        <value>Tab Access Check</value>
+        <shortDescription>Nightly step name: gives role holders the account tab and module sets</shortDescription>
+        <value>Role Access Check</value>
     </labels>
     <labels>
         <fullName>Core_HealthCheck_JobSeasonalAddresses</fullName>
@@ -228,7 +212,7 @@
         <fullName>Core_HealthCheck_Loading</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Shown while the report is being built.</shortDescription>
         <value>Reading your org</value>
     </labels>
@@ -236,7 +220,7 @@
         <fullName>Core_HealthCheck_MembershipFix</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Button that switches household membership to the flexible way of belonging.</shortDescription>
         <value>Switch to the Flexible Way of Belonging</value>
     </labels>
@@ -244,47 +228,47 @@
         <fullName>Core_HealthCheck_MembershipTitle</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Title of the household membership finding.</shortDescription>
         <value>Household Membership Does Not Fit Person Accounts</value>
-    </labels>
-    <labels>
-        <fullName>Core_HealthCheck_ModeMatchTitle</fullName>
-        <categories>Core</categories>
-        <language>en_US</language>
-        <protected>false</protected>
-        <shortDescription>Title of the finding shown when the mode matches.</shortDescription>
-        <value>Coexistence Mode Matches Your Org</value>
-    </labels>
-    <labels>
-        <fullName>Core_HealthCheck_ModeMismatchTitle</fullName>
-        <categories>Core</categories>
-        <language>en_US</language>
-        <protected>false</protected>
-        <shortDescription>Title of the mode mismatch finding.</shortDescription>
-        <value>Coexistence Mode Does Not Match Your Org</value>
-    </labels>
-    <labels>
-        <fullName>Core_HealthCheck_ModeUnsetTitle</fullName>
-        <categories>Core</categories>
-        <language>en_US</language>
-        <protected>false</protected>
-        <shortDescription>Title of the finding shown when no mode is confirmed.</shortDescription>
-        <value>Coexistence Mode Is Not Confirmed Yet</value>
     </labels>
     <labels>
         <fullName>Core_HealthCheck_MultiCurrencyTitle</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Title of the multi-currency finding.</shortDescription>
         <value>This Org Uses More Than One Currency</value>
+    </labels>
+    <labels>
+        <fullName>Core_HealthCheck_NativeHouseholdCollisionTitle</fullName>
+        <categories>HealthCheck</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Org Checkup title: households in both models; {0} is the count</shortDescription>
+        <value>{0} Households Carry Both Household Models</value>
+    </labels>
+    <labels>
+        <fullName>Core_HealthCheck_NativeHouseholdCollisionTitleOne</fullName>
+        <categories>HealthCheck</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Org Checkup title: one household in both models</shortDescription>
+        <value>1 Household Carries Both Household Models</value>
+    </labels>
+    <labels>
+        <fullName>Core_HealthCheck_NativeHouseholdsTitle</fullName>
+        <categories>HealthCheck</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Org Checkup: title for the informational native households finding</shortDescription>
+        <value>Nonprofit Cloud Households Detected</value>
     </labels>
     <labels>
         <fullName>Core_HealthCheck_NightlyJobsFix</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Fix button: schedule every nightly job that is not scheduled.</shortDescription>
         <value>Schedule All Nightly Jobs</value>
     </labels>
@@ -292,15 +276,15 @@
         <fullName>Core_HealthCheck_NightlyJobsTitle</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
-        <shortDescription>Health Check title: some nightly jobs are not scheduled.</shortDescription>
+        <protected>true</protected>
+        <shortDescription>Org Checkup title: some nightly jobs are not scheduled.</shortDescription>
         <value>Nightly Jobs Are Not Scheduled</value>
     </labels>
     <labels>
         <fullName>Core_HealthCheck_NoAdminTitle</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Title of the missing administrator finding.</shortDescription>
         <value>No One Is Assigned the BarnCRM Admin Role</value>
     </labels>
@@ -308,7 +292,7 @@
         <fullName>Core_HealthCheck_NoHouseholdCreationFix</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Button that turns automatic household creation on.</shortDescription>
         <value>Turn On Automatic Households</value>
     </labels>
@@ -316,7 +300,7 @@
         <fullName>Core_HealthCheck_NoHouseholdCreationTitle</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Title of the finding for junction membership with no creation path.</shortDescription>
         <value>No New Person Is Getting a Household</value>
     </labels>
@@ -324,7 +308,7 @@
         <fullName>Core_HealthCheck_NothingDetected</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Shown when nothing else is installed in the org.</shortDescription>
         <value>Nothing else is installed: this is a fresh org</value>
     </labels>
@@ -332,15 +316,23 @@
         <fullName>Core_HealthCheck_NpspDetected</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Shown when a detected household package is installed.</shortDescription>
         <value>NPSP detected</value>
+    </labels>
+    <labels>
+        <fullName>Core_HealthCheck_OrgCheckupTitle</fullName>
+        <categories>HealthCheck</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Title of the Org Checkup page, which shows Org Checkup.</shortDescription>
+        <value>Org Checkup</value>
     </labels>
     <labels>
         <fullName>Core_HealthCheck_OrgShapeCardTitle</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Heading of the org shape card.</shortDescription>
         <value>What We Found in Your Org</value>
     </labels>
@@ -348,7 +340,7 @@
         <fullName>Core_HealthCheck_OrgShapeTitle</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Title of the org shape finding, which sits under the card of the same subject.</shortDescription>
         <value>Your Org at a Glance</value>
     </labels>
@@ -372,39 +364,31 @@
         <fullName>Core_HealthCheck_PeopleWithoutHouseholdTitle</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
-        <shortDescription>Health Check title: people in no household. {0} count or more than.</shortDescription>
+        <protected>true</protected>
+        <shortDescription>Org Checkup title: people in no household. {0} count or more than.</shortDescription>
         <value>{0} People Are Not in a Household</value>
     </labels>
     <labels>
         <fullName>Core_HealthCheck_PersonAccountsDetected</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Shown when Person Accounts are enabled.</shortDescription>
         <value>Person Accounts enabled</value>
-    </labels>
-    <labels>
-        <fullName>Core_HealthCheck_RecommendedModeLabel</fullName>
-        <categories>Core</categories>
-        <language>en_US</language>
-        <protected>false</protected>
-        <shortDescription>Label of the recommended mode on the org shape card.</shortDescription>
-        <value>Recommended</value>
     </labels>
     <labels>
         <fullName>Core_HealthCheck_RerunButton</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
-        <shortDescription>Button that runs Health Check again.</shortDescription>
+        <protected>true</protected>
+        <shortDescription>Button that runs Org Checkup again.</shortDescription>
         <value>Run Again</value>
     </labels>
     <labels>
         <fullName>Core_HealthCheck_SalesObjectsDetected</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Shown when standard Sales and Service Cloud objects are available.</shortDescription>
         <value>Sales and Service Cloud objects available</value>
     </labels>
@@ -412,7 +396,7 @@
         <fullName>Core_HealthCheck_SeverityError</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Screen reader text for a finding that needs fixing.</shortDescription>
         <value>Needs Fixing</value>
     </labels>
@@ -420,7 +404,7 @@
         <fullName>Core_HealthCheck_SeverityInfo</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Screen reader text for an informational finding.</shortDescription>
         <value>Information</value>
     </labels>
@@ -428,7 +412,7 @@
         <fullName>Core_HealthCheck_SeverityWarning</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Screen reader text for a finding worth knowing about.</shortDescription>
         <value>Worth Knowing</value>
     </labels>
@@ -436,7 +420,7 @@
         <fullName>Core_HealthCheck_SwitchesMissingFix</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Fix button: create the missing automation switches.</shortDescription>
         <value>Restore Automation Switches</value>
     </labels>
@@ -444,15 +428,15 @@
         <fullName>Core_HealthCheck_SwitchesMissingTitle</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
-        <shortDescription>Health Check title: automation switches missing. {0} is the count.</shortDescription>
+        <protected>true</protected>
+        <shortDescription>Org Checkup title: automation switches missing. {0} is the count.</shortDescription>
         <value>{0} Automation Switches Are Missing</value>
     </labels>
     <labels>
         <fullName>Core_HealthCheck_TemplatesMissingFix</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Fix button: create the missing shipped import templates.</shortDescription>
         <value>Restore Import Templates</value>
     </labels>
@@ -460,8 +444,8 @@
         <fullName>Core_HealthCheck_TemplatesMissingTitle</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
-        <shortDescription>Health Check title: import templates missing. {0} is the count.</shortDescription>
+        <protected>true</protected>
+        <shortDescription>Org Checkup title: import templates missing. {0} is the count.</shortDescription>
         <value>{0} Shipped Import Templates Are Missing</value>
     </labels>
     <labels>
@@ -469,30 +453,22 @@
         <categories>Core</categories>
         <language>en_US</language>
         <protected>false</protected>
-        <shortDescription>Heading of the Health Check panel.</shortDescription>
-        <value>Health Check</value>
-    </labels>
-    <labels>
-        <fullName>Core_HealthCheck_UseRecommendedButton</fullName>
-        <categories>Core</categories>
-        <language>en_US</language>
-        <protected>false</protected>
-        <shortDescription>Button that applies the recommended coexistence mode.</shortDescription>
-        <value>Use Recommended Mode</value>
+        <shortDescription>Heading of the Org Checkup panel.</shortDescription>
+        <value>Org Checkup</value>
     </labels>
     <labels>
         <fullName>Core_HealthCheck_UsersWithoutAccessTitle</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
-        <shortDescription>Health Check title: users without access; {0} is the count</shortDescription>
+        <protected>true</protected>
+        <shortDescription>Org Checkup title: users without access; {0} is the count</shortDescription>
         <value>{0} Users Cannot See the App</value>
     </labels>
     <labels>
         <fullName>Core_HealthCheck_PausedNoResumeTitle</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Title of the finding for a pause nothing will end.</shortDescription>
         <value>Automation Is Paused with No Automatic Resume</value>
     </labels>
@@ -500,7 +476,7 @@
         <fullName>Core_HealthCheck_DigestStaleTitle</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Title of the finding for a scheduled error digest that stopped.</shortDescription>
         <value>The Error Digest Has Stopped Running</value>
     </labels>
@@ -508,7 +484,7 @@
         <fullName>Core_HealthCheck_DigestStaleFix</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Fix button for the stopped digest finding.</shortDescription>
         <value>Open Error Log Settings</value>
     </labels>
@@ -517,14 +493,14 @@
         <categories>Core</categories>
         <language>en_US</language>
         <protected>false</protected>
-        <shortDescription>Label before the time Health Check last ran in full.</shortDescription>
+        <shortDescription>Label before the time Org Checkup last ran in full.</shortDescription>
         <value>Last run</value>
     </labels>
     <labels>
         <fullName>Core_HealthCheck_RelationshipsNoPersonTitle</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Title: relationships with no person on a side. {0} count or more than.</shortDescription>
         <value>{0} Relationships Have No Person on One Side</value>
     </labels>
@@ -532,7 +508,7 @@
         <fullName>Core_HealthCheck_AffiliationsNoPersonTitle</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Title: affiliations with no person. {0} count or more than.</shortDescription>
         <value>{0} Affiliations Have No Person</value>
     </labels>
@@ -540,7 +516,7 @@
         <fullName>Core_HealthCheck_AffiliationsNoPersonTitleOne</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Title: one affiliation left with no person after a delete.</shortDescription>
         <value>1 Affiliation Has No Person</value>
     </labels>
@@ -548,7 +524,7 @@
         <fullName>Core_HealthCheck_RelationshipsNoPersonTitleOne</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Title: one relationship left with no person on one side.</shortDescription>
         <value>1 Relationship Has No Person on One Side</value>
     </labels>
@@ -556,16 +532,16 @@
         <fullName>Core_HealthCheck_EmptyHouseholdsTitleOne</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
-        <shortDescription>Health Check title: one household with no current member.</shortDescription>
+        <protected>true</protected>
+        <shortDescription>Org Checkup title: one household with no current member.</shortDescription>
         <value>1 Household Has Nobody in It</value>
     </labels>
     <labels>
         <fullName>Core_HealthCheck_PeopleWithoutHouseholdTitleOne</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
-        <shortDescription>Health Check title: one person in no household.</shortDescription>
+        <protected>true</protected>
+        <shortDescription>Org Checkup title: one person in no household.</shortDescription>
         <value>1 Person Is Not in a Household</value>
     </labels>
     <labels>
@@ -573,38 +549,38 @@
         <categories>Core</categories>
         <language>en_US</language>
         <protected>false</protected>
-        <shortDescription>Health Check: the one record a finding counts is linked below.</shortDescription>
+        <shortDescription>Org Checkup: the one record a finding counts is linked below.</shortDescription>
         <value>It is linked below.</value>
     </labels>
     <labels>
         <fullName>Core_HealthCheck_ErrorLogTitleOne</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
-        <shortDescription>Health Check title: one new Error Log entry.</shortDescription>
+        <protected>true</protected>
+        <shortDescription>Org Checkup title: one new Error Log entry.</shortDescription>
         <value>1 Error Nobody Has Looked At</value>
     </labels>
     <labels>
         <fullName>Core_HealthCheck_SwitchesMissingTitleOne</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
-        <shortDescription>Health Check title: one automation switch is missing.</shortDescription>
+        <protected>true</protected>
+        <shortDescription>Org Checkup title: one automation switch is missing.</shortDescription>
         <value>1 Automation Switch Is Missing</value>
     </labels>
     <labels>
         <fullName>Core_HealthCheck_TemplatesMissingTitleOne</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
-        <shortDescription>Health Check title: one shipped import template is missing.</shortDescription>
+        <protected>true</protected>
+        <shortDescription>Org Checkup title: one shipped import template is missing.</shortDescription>
         <value>1 Shipped Import Template Is Missing</value>
     </labels>
     <labels>
         <fullName>Core_HealthCheck_NpspUpkeepOverlapFix</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Button that opens the NPSP household adoption panel from a finding.</shortDescription>
         <value>Open NPSP Household Adoption</value>
     </labels>
@@ -612,16 +588,16 @@
         <fullName>Core_HealthCheck_NpspUpkeepOverlapTitle</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
-        <shortDescription>Health Check title: Household Upkeep is on while NPSP households are in use.</shortDescription>
+        <protected>true</protected>
+        <shortDescription>Org Checkup title: Household Upkeep is on while NPSP households are in use.</shortDescription>
         <value>NPSP and BarnCRM Both Make Households</value>
     </labels>
     <labels>
         <fullName>Core_HealthCheck_UsersWithoutAccessTitleOne</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
-        <shortDescription>Health Check title: one licensed user has no BarnCRM role.</shortDescription>
+        <protected>true</protected>
+        <shortDescription>Org Checkup title: one licensed user has no BarnCRM role.</shortDescription>
         <value>1 User Cannot See the App</value>
     </labels>
 </CustomLabels>

@@ -20,7 +20,6 @@
         "Payment__c.Checkout_Id__c": {"editable": "true", "readable": "true"},
         "Payment__c.Checkout_Url__c": {"editable": "true", "readable": "true"},
         "Payment__c.Listener__c": {"editable": "false", "readable": "true"},
-        "Payment__c.Plan_Key__c": {"editable": "false", "readable": "true"},
         "Payment__c.Reference__c": {"editable": "false", "readable": "true"}
       },
       "objectPermissions": {

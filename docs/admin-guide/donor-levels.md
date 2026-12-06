@@ -20,8 +20,8 @@ printed next to it can never disagree.
 
 Everything is in the app. You never open Setup.
 
-1. Open **BarnCRM Settings**, then **Fundraising**.
-2. Open **Donor Levels and Scores**. This is the page that shows your ladder.
+1. Open **BarnCRM Settings**, then **Fundraising**, then **Open Fundraising Settings**.
+2. Open the **Donor Levels and Scores** tab. This is the section that shows your ladder.
 3. Choose **New Level** and create your first rung. Each rung has:
    - a **name**, the one you use with donors and on your donor wall;
    - a **minimum amount**, the amount at which a donor reaches this rung. A donor whose
@@ -65,8 +65,8 @@ time of the last full pass.
 
 Start with the sample data loaded (the **Sample Data** tab).
 
-1. Open **BarnCRM Settings**, then **Fundraising**, then **Donor Levels and Scores**. The
-   ladder is empty.
+1. Open **BarnCRM Settings**, then **Fundraising**, then **Open Fundraising Settings**, then
+   the **Donor Levels and Scores** tab. The ladder is empty.
 2. Choose **New Level**. Name it `Friend`, minimum `100`, maximum `1000`. Save.
 3. Choose **New Level** again. Name it `Sustainer`, minimum `1000`, maximum `5000`. Save.
 4. Choose **New Level** once more. Name it `Leadership Circle`, minimum `5000`, leave

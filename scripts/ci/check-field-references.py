@@ -3,11 +3,11 @@
 
 Why this exists
 ---------------
-A field removed from the repo stays in every org it was ever deployed to. The dev gate orgs
-(oi-test, barn-sales) keep it, so a SELECT that still names it compiles there and the gates
-pass; only a clean org (barn-npc) or an offline check sees the compile error. #666 removed
+A field removed from the repo stays in every org it was ever deployed to. The long-lived
+gate orgs keep it, so a SELECT that still names it compiles there and the gates pass; only a
+clean org or an offline check sees the compile error. #666 removed
 `Integration_App__mdt.Install_Url__c` and #681 brought it back into a SOQL SELECT;
-the gates stayed green and the check-only deploy to barn-npc failed. This check is the
+the gates stayed green and a check-only deploy to a clean org failed. This check is the
 offline half of that guard.
 
 What counts as a reference

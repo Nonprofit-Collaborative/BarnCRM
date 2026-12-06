@@ -7,7 +7,7 @@ me today" in one look, so a fundraiser starts on one page rather than a menu of 
 
 - Five figures, each a link to the list behind it:
   - **Gifts** with **To acknowledge**: received gifts waiting for a thank you. Opens the
-    **Thank-Yous** page.
+    **Thank-Yous and Reminders** page.
   - **Scheduled Payments** with **Overdue**: scheduled payments past due. Opens the Scheduled
     Payments list view **Overdue**.
   - **My Asks Due This Month**: your own open asks whose Target Date falls this month. Opens the
@@ -17,9 +17,9 @@ me today" in one look, so a fundraiser starts on one page rather than a menu of 
   - **Stewardship Plans** with **Running**: plans still under way. Opens the list view
     **Running Plans**.
 - **Enter a Gift**, which opens Quick Gift Entry.
-- **Fundraising Setup**: a tile for each setup page, none of which is in the app's menu
-  (**Donor Levels and Scores**, **Stewardship Plan Setup**, **Pledge Reminders**, **Receipt
-  Letters**). All four are also tabs in **BarnCRM Admin Console**, before **Error Log**.
+- **Fundraising Setup**: a tile for each section of [Fundraising Settings](fundraising-settings.md)
+  you may open (**Donor Levels and Scores**, **Stewardship Plans**, **Receipts and Letters**).
+  Each tile opens Fundraising Settings at its own section.
 - **More**: a tile for each list not in the app's menu: **Asks**, **Scheduled Payments**,
   **Funds**, **Appeals**, **Tributes**, **Donor Segments**, **Recurring Donor Health** and
   **Dashboards**. Each opens its list or page, and each is in the App Launcher.
@@ -41,8 +41,8 @@ A figure counts at most 2,000 records and shows "2,000+" past that.
 
 Each figure, tile and button shows only to someone who can read the records behind it:
 **Enter a Gift** needs create access to gifts, the **Donor Levels and Scores** and **Stewardship
-Plan Setup** tiles need the **Manage BarnCRM Settings** permission, and the other two setup
-tiles need read access to pledge reminders or receipts. A **More** tile needs read access to
+Plans** tiles need the **Manage BarnCRM Settings** permission, and the **Receipts and Letters**
+tile needs read access to receipts. A **More** tile needs read access to
 its object (gifts, for Donor Segments and Recurring Donor Health). The first-run panel shows only
 to someone who can create gifts, and **Import a File** only to someone who can create import
 batches.
@@ -54,11 +54,11 @@ Nothing to turn on. The page and its tab come with the Fundraising module, and t
 
 ## The App's Menu
 
-The app opens on **Fundraising Home**, and its menu has thirteen tabs: **Fundraising
+The app opens on **Fundraising Home**, and its menu has fourteen tabs: **Fundraising
 Home**, **Quick Gift Entry**, **Contacts**, **Households**, **Organizations**, **Gifts**,
 **Commitments**, **Ask Pipeline**, **Gift Batches**, **Receipts**, **Stewardship Plans**,
-**Thank-Yous** and **Reports**. The setup pages are tiles under **Fundraising Setup** and the
-other lists are tiles under **More**; all of them are in the App Launcher. Anyone can add one to
+**Thank-Yous and Reminders**, **Reports** and **Fundraising Settings**. The setup sections are
+also tiles under **Fundraising Setup** and the other lists are tiles under **More**; all of them are in the App Launcher. Anyone can add one to
 their own menu with the pencil icon at the end of the navigation bar.
 
 ## The Charts
@@ -75,8 +75,9 @@ folder:
 A chart shows to anyone who may run reports and read the records. It refreshes about once a day,
 or at once with its refresh button. Every report reads BarnCRM's own objects only.
 
-The BarnCRM home page also carries an admin-only chart, **Errors Logged by Day**, from the **BarnCRM
-Admin** report folder: the Error Log entries of severity Error or Critical in the last 30 days.
+The **BarnCRM Admin** report folder holds **Errors Logged by Day**: the Error Log entries of
+severity Error or Critical in the last 30 days. The BarnCRM home page's **Needs Attention** card
+links to it while there are new errors.
 
 ## Changing the Page
 
@@ -89,13 +90,15 @@ region and pick a report). The figures and setup tiles are one component, **Fund
 1. Open **BarnCRM Fundraising**. It opens on **Fundraising Home**.
 2. Read the five figures. Click **Scheduled Payments** with **Overdue**: the Overdue list view opens.
 3. Go back and click **Enter a Gift**: Quick Gift Entry opens.
-4. As an administrator, open **Donor Levels and Scores** from **Fundraising Setup**.
+4. As an administrator, click **Donor Levels and Scores** under **Fundraising Setup**: Fundraising
+   Settings opens on that section.
 5. Under **More**, click **Funds**: the Funds list opens.
 6. Scroll to the charts and click one to open its report.
 
 ## Common Mistakes
 
-- **Expecting the setup pages in the menu.** They are tiles under **Fundraising Setup**.
+- **Expecting each setup tool in the menu.** They are sections of **Fundraising Settings**, which
+  is in the menu, and tiles under **Fundraising Setup**.
 - **Looking for Funds or Appeals in the menu.** They are tiles under **More**, and in the App
   Launcher.
 - **A chart says it has no data.** The person may lack the Run Reports permission or read access

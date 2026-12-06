@@ -1,5 +1,5 @@
 /**
- * Health Check's data skew questions: one user with a role owning so many
+ * Org Checkup's data skew questions: one user with a role owning so many
  * records that a role or sharing change locks them all (ownership skew). Lookup skew, many
  * child rows under one parent, is asked by the module that owns the parent (Giving asks it
  * of Funds and Appeals), because Core cannot name those objects.
@@ -26,7 +26,6 @@ public with sharing class HealthCheckSkew {
 	private static final Integer ROWS_KEPT_SPARE = 5000;
 
 	/** Households owned by one user with a role. */
-	@NamespaceAccessible
 	public class HouseholdOwnershipCheck implements HealthCheckService.Check {
 		public HealthCheckService.Finding run() {
 			Id householdType = HouseholdService.householdRecordTypeId();

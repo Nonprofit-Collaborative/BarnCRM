@@ -1,6 +1,6 @@
 /**
  * Print on an invoice: a PDF of the invoice
- * made from HTML with `Blob.toPdf`, as Giving's receipts are, saved to the invoice's Files. No
+ * made from HTML by Core's renderer (`DocumentTemplates.renderPdf`), saved to the invoice's Files. No
  * Visualforce page. User mode; needs Manage Projects and Create invoices on.
  */
 public with sharing class ProjectInvoiceDocument {
@@ -34,7 +34,7 @@ public with sharing class ProjectInvoiceDocument {
 		ContentVersion file = new ContentVersion(
 			Title = invoice.Name,
 			PathOnClient = invoice.Name + '.pdf',
-			VersionData = Blob.toPdf(html(invoice)),
+			VersionData = DocumentTemplates.renderPdf(html(invoice)),
 			FirstPublishLocationId = invoiceId
 		);
 		insert as user file;

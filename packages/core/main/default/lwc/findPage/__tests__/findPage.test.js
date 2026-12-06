@@ -1,35 +1,49 @@
 import { createElement } from 'lwc';
 import FindPage from 'c/findPage';
+import isOn from '@salesforce/apex/FeatureController.isOn';
 import { expectAccessible } from 'barn/a11y';
-import * as navigation from 'lightning/navigation';
 
-// Both views are stubs, so these tests see only which one the page shows.
+// Find is a stub, so this test sees only that the page shows it.
 jest.mock('c/findRecords', () => require('../../../../../test/jest-mocks/findPage/findRecords'));
-jest.mock('c/gridTool', () => require('../../../../../test/jest-mocks/findPage/gridTool'));
+jest.mock('@salesforce/apex/FeatureController.isOn', () => ({ default: jest.fn() }), {
+  virtual: true
+});
 
-const flush = () => Promise.resolve();
+// eslint-disable-next-line @lwc/lwc/no-async-operation
+const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
 
 describe('c-find-page', () => {
   afterEach(() => {
     while (document.body.firstChild) {
       document.body.removeChild(document.body.firstChild);
     }
+    jest.clearAllMocks();
   });
 
-  it('shows Find unless the view is grid, then the Grid with the view key', async () => {
+  it('shows Find', async () => {
+    isOn.mockResolvedValue(true);
     const element = createElement('c-find-page', { is: FindPage });
     document.body.appendChild(element);
-    navigation.CurrentPageReference.emit({ state: {} });
     await flush();
     expect(element.shadowRoot.querySelector('[data-id="find"]')).not.toBeNull();
-    expect(element.shadowRoot.querySelector('[data-id="grid"]')).toBeNull();
+    expect(isOn).toHaveBeenCalledWith({ key: 'DataManager' });
     await expectAccessible(element);
+  });
 
-    navigation.CurrentPageReference.emit({ state: { c__view: 'grid' } });
+  it('shows the tool off panel in place of Find while Data Manager is off', async () => {
+    isOn.mockResolvedValue(false);
+    const element = createElement('c-find-page', { is: FindPage });
+    document.body.appendChild(element);
     await flush();
-    const grid = element.shadowRoot.querySelector('[data-id="grid"]');
-    expect(grid).not.toBeNull();
-    expect(grid.stateKey).toBe('c__view');
     expect(element.shadowRoot.querySelector('[data-id="find"]')).toBeNull();
+    expect(element.shadowRoot.querySelector('[data-id="tool-off"]')).not.toBeNull();
+  });
+
+  it('shows Find when the check fails', async () => {
+    isOn.mockRejectedValue(new Error('offline'));
+    const element = createElement('c-find-page', { is: FindPage });
+    document.body.appendChild(element);
+    await flush();
+    expect(element.shadowRoot.querySelector('[data-id="find"]')).not.toBeNull();
   });
 });

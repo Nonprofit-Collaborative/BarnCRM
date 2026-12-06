@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
   <fullName>Payment_Status__c</fullName>
-  <description>Set only by BarnCRM from what the payment processor reports through BarnCRM Payments.</description>
+  <description>Set only by BarnCRM from what the payment processor reports through Payments.</description>
   <externalId>false</externalId>
   <inlineHelpText>The online payment for this registration, as Stripe or PayPal reported it. Empty when no online payment was asked for.</inlineHelpText>
   <label>Payment Status</label>

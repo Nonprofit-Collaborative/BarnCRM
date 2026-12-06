@@ -17,6 +17,23 @@ private class SettingsServiceTest {
 	}
 
 	@IsTest
+	static void aTurnedOnNoteNamesWhoTurnedTheSettingOnAndWhen() {
+		System.runAs(TestUsers.admin()) {
+			String settingsObject = SettingsService.CORE_SETTINGS_OBJECT;
+			Assert.areEqual(
+				BarnHelp.text('Core', 'Core_Settings_TurnedOnUnknown'),
+				SettingsService.turnedOnNote(settingsObject, CHECKBOX_KEY),
+				'No recorded change: it was turned on outside the console'
+			);
+
+			SettingsService.logChange(settingsObject + '.' + CHECKBOX_KEY, 'false', 'true');
+			String note = SettingsService.turnedOnNote(settingsObject, CHECKBOX_KEY);
+			String me = [SELECT Name FROM User WHERE Id = :UserInfo.getUserId() WITH SYSTEM_MODE].Name;
+			Assert.isTrue(note.contains(me), 'Names who turned it on: ' + note);
+		}
+	}
+
+	@IsTest
 	static void theCustomPermissionThisFeatureNeedsIsInstalled() {
 		System.runAs(TestUsers.admin()) {
 			Assert.isTrue(
@@ -183,9 +200,9 @@ private class SettingsServiceTest {
 		System.runAs(TestUsers.admin()) {
 			SettingDefinitionSelector.stubbedRows = new List<Setting_Definition__mdt>{
 				new Setting_Definition__mdt(
-					DeveloperName = 'Coexistence_Mode_Choice',
+					DeveloperName = 'Test_Fit_Choice',
 					MasterLabel = 'How BarnCRM fits your org',
-					Setting_Key__c = 'Coexistence_Mode__c',
+					Setting_Key__c = 'Test_Fit_Choice__c',
 					Section__c = SettingSections.GENERAL,
 					Module__c = 'Core',
 					Data_Type__c = 'Picklist',
@@ -197,7 +214,7 @@ private class SettingsServiceTest {
 
 			Test.startTest();
 			try {
-				SettingsService.saveValues(new Map<String, Object>{ 'Coexistence_Mode__c' => 'SomethingElse' });
+				SettingsService.saveValues(new Map<String, Object>{ 'Test_Fit_Choice__c' => 'SomethingElse' });
 			} catch (SettingsService.SettingsException e) {
 				refused = true;
 				Assert.isTrue(
@@ -482,7 +499,6 @@ private class SettingsServiceTest {
 					'The shipped default for ' + name + ' is exactly the literal we mean, with no padding.'
 				);
 			}
-			Assert.isNull(SettingStore.parse(SettingStore.defaultOf('Coexistence_Mode')), 'Not chosen yet');
 			Assert.isNull(SettingStore.parse(SettingStore.defaultOf('Household_Membership_Mode')), 'Not chosen yet');
 			Assert.areEqual(
 				SettingsService.MEMBERSHIP_MODE_DEFAULT,
@@ -490,10 +506,6 @@ private class SettingsServiceTest {
 				'A membership mode nobody chose reads as the code default'
 			);
 
-			Assert.isTrue(
-				SettingsService.COEXISTENCE_MODES.contains(SettingsService.COEXISTENCE_MODE_DEFAULT),
-				'And the code default is itself one of the offered values.'
-			);
 			Assert.isTrue(
 				SettingsService.MEMBERSHIP_MODES.contains(SettingsService.MEMBERSHIP_MODE_DEFAULT),
 				'For both keys.'
@@ -783,10 +795,12 @@ private class SettingsServiceTest {
 	}
 
 	@IsTest
-	static void theOrganizationRecordTypeTakesOnlyACandidateOrNoRecordType() {
+	static void theOrganizationRecordTypeTakesOnlyAnOfferedOneOrNoRecordTypeWhereItWorks() {
 		System.runAs(TestUsers.admin()) {
 			String key = AccountKinds.KEY_ORGANIZATION_RECORD_TYPE;
-			List<Schema.RecordTypeInfo> offered = AccountKinds.candidateRecordTypes();
+			// The candidates, or with none Core's own record type while it is active.
+			List<Schema.RecordTypeInfo> offered = AccountKinds.organizationChoices();
+			Boolean noneWorks = AccountKinds.noRecordTypeAllowed();
 			Set<Id> personTypes = OrgShapeDetector.personRecordTypeIds();
 
 			Test.startTest();
@@ -800,8 +814,10 @@ private class SettingsServiceTest {
 					person = refusalOf(key, info.getDeveloperName());
 				}
 			}
-			String none = refusalOf(key, AccountKinds.NO_RECORD_TYPE);
+			// The offered one first, so choosing No record type after it is a change, whatever
+			// the org held before.
 			String candidate = offered.isEmpty() ? null : refusalOf(key, offered[0].getDeveloperName());
+			String none = refusalOf(key, AccountKinds.NO_RECORD_TYPE);
 			Test.stopTest();
 
 			Assert.isTrue(
@@ -810,17 +826,41 @@ private class SettingsServiceTest {
 			);
 			Assert.isNotNull(household, 'The Household record type is refused');
 			Assert.isNotNull(person, 'A person account record type is refused');
-			if (offered.isEmpty()) {
-				Assert.isNull(none, 'No record type is accepted where the org has no candidate');
+			if (noneWorks) {
+				Assert.isNull(none, 'No record type is accepted where it works');
 			} else {
 				Assert.isTrue(
 					none != null && none.contains(BarnHelp.text('Core', 'Core_Settings_NoRecordTypeNotAllowed')),
-					'No record type is refused where a candidate exists, saying why'
+					'No record type is refused where a candidate or Core\'s own record type exists, saying why'
 				);
 			}
-			Assert.isNull(candidate, 'A candidate record type is accepted');
+			Assert.isNull(candidate, 'An offered record type is accepted');
 			Assert.areEqual(
-				offered.isEmpty() ? AccountKinds.NO_RECORD_TYPE : offered[0].getDeveloperName(),
+				noneWorks || offered.isEmpty() ? AccountKinds.NO_RECORD_TYPE : offered[0].getDeveloperName(),
+				SettingsService.coreText('Organization_Record_Type__c'),
+				'Saved org-wide'
+			);
+		}
+	}
+
+	/** In the one shape where No record type works, injected so it holds in any org, it saves. */
+	@IsTest
+	static void noRecordTypeIsAcceptedWithoutACandidateOrCoresOwn() {
+		System.runAs(TestUsers.admin()) {
+			String key = AccountKinds.KEY_ORGANIZATION_RECORD_TYPE;
+			List<Schema.RecordTypeInfo> offered = AccountKinds.organizationChoices();
+
+			Test.startTest();
+			String first = offered.isEmpty() ? null : refusalOf(key, offered[0].getDeveloperName());
+			AccountKinds.candidatesOverride = new List<AccountKinds.Candidate>();
+			AccountKinds.shippedActiveOverride = false;
+			String none = refusalOf(key, AccountKinds.NO_RECORD_TYPE);
+			Test.stopTest();
+
+			Assert.isNull(first, 'An offered record type is accepted');
+			Assert.isNull(none, 'No candidate and Core\'s own inactive: No record type is accepted');
+			Assert.areEqual(
+				AccountKinds.NO_RECORD_TYPE,
 				SettingsService.coreText('Organization_Record_Type__c'),
 				'Saved org-wide'
 			);
@@ -1159,28 +1199,6 @@ private class SettingsServiceTest {
 	}
 
 	@IsTest
-	static void coexistenceModeShowsTheRecommendedModeButStoresNothing() {
-		System.runAs(TestUsers.admin()) {
-			OrgShapeDetector.overrideShape = new OrgShapeDetector.OrgShape();
-
-			Assert.areEqual(
-				CoexistenceService.MODE_STANDALONE,
-				SettingsService.getEffectiveValue(
-					SettingsService.CORE_SETTINGS_OBJECT,
-					'Coexistence_Mode__c',
-					'Picklist'
-				),
-				'An org nobody has confirmed is shown the mode detection recommends'
-			);
-			Assert.isFalse(SettingStore.hasAnyValue(), 'Showing it stores nothing, so the mode stays unconfirmed');
-			Assert.isTrue(
-				String.isBlank(SettingsService.coreText('Coexistence_Mode__c')),
-				'The stored value stays blank'
-			);
-		}
-	}
-
-	@IsTest
 	static void theMembershipModeIsLeftAsStored() {
 		System.runAs(TestUsers.admin()) {
 			Assert.isTrue(
@@ -1215,14 +1233,14 @@ private class SettingsServiceTest {
 			TestDataFactory.putSettings(
 				new Map<String, Object>{
 					'Bulk_Chunk_Size__c' => 5,
-					'Fuzzy_Match_Threshold__c' => 85,
+					'Merge_Journal_Retention_Days__c' => 85,
 					TEXT_KEY => '  ',
 					CHECKBOX_KEY => false
 				}
 			);
 
 			Assert.areEqual(200, SettingsService.number(core, 'Bulk_Chunk_Size__c'), 'Below 10');
-			Assert.areEqual(85, SettingsService.number(core, 'Fuzzy_Match_Threshold__c'), 'Kept');
+			Assert.areEqual(85, SettingsService.number(core, 'Merge_Journal_Retention_Days__c'), 'Kept');
 			Assert.areEqual(
 				'The {LastName} Family',
 				SettingsService.text(core, TEXT_KEY),

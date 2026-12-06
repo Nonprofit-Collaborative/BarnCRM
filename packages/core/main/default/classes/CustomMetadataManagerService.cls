@@ -199,7 +199,7 @@ public with sharing class CustomMetadataManagerService {
 		mergeRules.choicesObject = Merge_Rule__mdt.SObjectType;
 		mergeRules.validator = new MergeRuleService.Validator();
 
-		// The fields Field History Keeper keeps: one active row per field.
+		// The fields Field History and Restore keeps: one active row per field.
 		EditableType historyFields = new EditableType();
 		historyFields.type = History_Field__mdt.SObjectType;
 		historyFields.label = BarnHelp.text('Core', 'Core_FieldHistory_TypeLabel');

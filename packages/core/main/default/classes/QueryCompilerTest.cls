@@ -262,7 +262,9 @@ private class QueryCompilerTest {
 				// The right part with the wrong shape is refused, not a type error.
 				'sort by a bare name' => query(null, '["Context__c"]', null),
 				'object as a list' => '{"version": 1, "object": ["Error_Log__c"], "fields": ["Name"]}',
-				'conditions as names' => query('{"version": 1, "conditions": ["Context__c"]}', null, null)
+				'conditions as names' => query('{"version": 1, "conditions": ["Context__c"]}', null, null),
+				// A condition the compiler does not know is refused, never dropped.
+				'unknown condition' => '{"version": 1, "object": "Error_Log__c", "fields": ["Name"], "radius": {"miles": 5}}'
 			};
 			for (String reason : refused.keySet()) {
 				try {

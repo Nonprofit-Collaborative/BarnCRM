@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
   <fullName>Started__c</fullName>
-  <description>Run kinds (Receipt Run, Acknowledgment Run, Territory Run): when the run began. Blank for the other kinds.</description>
+  <description>Run kinds (Receipt Run, Acknowledgment Run): when the run began. Blank for the other kinds.</description>
   <inlineHelpText>When the run began.</inlineHelpText>
   <label>Started</label>
   <required>false</required>

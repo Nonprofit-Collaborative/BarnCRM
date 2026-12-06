@@ -121,14 +121,14 @@ private class NightlyJobsControllerTest {
 			NightlyJobs.overrideStepsForTest(
 				new List<NightlyStep>{ new NightlyStep(STEP_KEY, 'Panel step', 2, 45, new NoWork()).withSwitch(false) }
 			);
-			Nightly_Job__c row = NightlyJobs.rowFor(STEP_KEY);
+			BarnCRM_State__c row = NightlyJobs.rowFor(STEP_KEY);
 			row.Last_Started__c = Datetime.now().addHours(-3);
 			row.Last_Outcome__c = NightlyJobs.DONE_WITH_ERRORS;
 			row.Last_Message__c = 'Two rows failed';
-			Nightly_Job__c run = NightlyJobs.rowFor(NightlyJobs.JOB_NAME);
+			BarnCRM_State__c run = NightlyJobs.rowFor(NightlyJobs.JOB_NAME);
 			run.Last_Started__c = Datetime.now().addHours(-4);
 			run.Last_Outcome__c = NightlyJobs.DONE;
-			NightlyJobs.save(new List<Nightly_Job__c>{ row, run });
+			NightlyJobs.save(new List<BarnCRM_State__c>{ row, run });
 			NightlyJobs.forget();
 
 			Test.startTest();

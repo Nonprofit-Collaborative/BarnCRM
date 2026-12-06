@@ -3,16 +3,21 @@
  * a record and its cascade-delete children written as one row, the people it names, and the
  * records a restore builds from it. Describe and JSON only: no query, no DML.
  */
+@NamespaceAccessible
 public with sharing class ArchiveRecordJson {
 	/** The most characters `Record_JSON__c` holds. */
+	@NamespaceAccessible
 	public static final Integer MAX_JSON = 131072;
 	/** The most characters `Person_Ids__c` holds. */
 	public static final Integer MAX_PEOPLE = 32768;
 	private static final Integer VERSION = 1;
 
 	/** One kind of child the platform deletes with a record: its object and its lookup field. */
+	@NamespaceAccessible
 	public class ChildKind {
+		@NamespaceAccessible
 		public String objectName;
+		@NamespaceAccessible
 		public String fieldName;
 
 		public ChildKind(String objectName, String fieldName) {
@@ -22,10 +27,15 @@ public with sharing class ArchiveRecordJson {
 	}
 
 	/** What a restore builds from one row: the record, its children, and what it left out. */
+	@NamespaceAccessible
 	public class Restored {
+		@NamespaceAccessible
 		public SObject record;
+		@NamespaceAccessible
 		public Map<String, List<SObject>> childrenByObject = new Map<String, List<SObject>>();
+		@NamespaceAccessible
 		public Map<String, String> parentFieldByObject = new Map<String, String>();
+		@NamespaceAccessible
 		public List<String> dropped = new List<String>();
 	}
 
@@ -69,14 +79,15 @@ public with sharing class ArchiveRecordJson {
 	 * The most follows (EntitySubscription) one query may read: Salesforce refuses the query for a
 	 * person without View All Data unless its LIMIT is at most 1,000.
 	 */
-	@TestVisible
-	private static final Integer FOLLOW_READ_LIMIT = 1000;
+	@NamespaceAccessible
+	public static final Integer FOLLOW_READ_LIMIT = 1000;
 
 	/**
 	 * The LIMIT a read of these related records may use when `room` rows are left. When it is less
 	 * than `room` and the read fills it, the caller treats the records as having more related records
 	 * than one step reads (`isCutOff`).
 	 */
+	@NamespaceAccessible
 	public static Integer readLimit(String objectName, Integer room) {
 		return objectName == 'EntitySubscription' ? Math.min(room, FOLLOW_READ_LIMIT) : room;
 	}
@@ -85,6 +96,7 @@ public with sharing class ArchiveRecordJson {
 	 * The related records a query finds, in user mode; none when the related object's feature is
 	 * off in this org (GroupSubscription without Chatter groups), which describe does not show.
 	 */
+	@NamespaceAccessible
 	public static List<SObject> readChildren(String soql, Map<String, Object> binds) {
 		try {
 			return Database.queryWithBinds(soql, binds, AccessLevel.USER_MODE);
@@ -94,6 +106,7 @@ public with sharing class ArchiveRecordJson {
 	}
 
 	/** True when a read limited by `readLimit` below `room` came back full, so more may remain. */
+	@NamespaceAccessible
 	public static Boolean isCutOff(Integer readLimit, Integer room, Integer found) {
 		return readLimit < room && found >= readLimit;
 	}
@@ -103,6 +116,7 @@ public with sharing class ArchiveRecordJson {
 	 * preview lists them (less sharing, history, feed and change event rows, and the children
 	 * that cannot be read by their parent, which `notKept` names).
 	 */
+	@NamespaceAccessible
 	public static List<ChildKind> childKinds(Schema.DescribeSObjectResult described) {
 		List<ChildKind> result = new List<ChildKind>();
 		Set<String> seen = new Set<String>();
@@ -136,6 +150,7 @@ public with sharing class ArchiveRecordJson {
 	 * The plural labels of the cascade-delete children an archive cannot keep, because the
 	 * platform refuses to read them by their parent; the run log names them.
 	 */
+	@NamespaceAccessible
 	public static List<String> notKept(Schema.DescribeSObjectResult described) {
 		Set<String> labels = new Set<String>();
 		Set<String> notReadByParent = new Set<String>(notReadByParent());
@@ -158,6 +173,7 @@ public with sharing class ArchiveRecordJson {
 	}
 
 	/** A run log line naming the children an archive cannot keep, starting on a new line; or ''. */
+	@NamespaceAccessible
 	public static String notKeptLine(Schema.DescribeSObjectResult described) {
 		List<String> labels = notKept(described);
 		return labels.isEmpty()
@@ -167,6 +183,7 @@ public with sharing class ArchiveRecordJson {
 	}
 
 	/** The JSON of a record and its children, by child object. */
+	@NamespaceAccessible
 	public static String toJson(
 		SObject record,
 		Map<String, List<SObject>> childrenByObject,
@@ -192,6 +209,7 @@ public with sharing class ArchiveRecordJson {
 	 * Contact and Account Ids the record and its children name in their lookups, and the record's
 	 * own Id when it is one, comma separated: what erasure looks for.
 	 */
+	@NamespaceAccessible
 	public static String peopleOf(SObject record, List<SObject> children) {
 		Set<String> people = new Set<String>();
 		List<SObject> all = new List<SObject>{ record };
@@ -210,17 +228,20 @@ public with sharing class ArchiveRecordJson {
 	}
 
 	/** Whether the people list names this person. */
+	@NamespaceAccessible
 	public static Boolean names(String people, String personId) {
 		return String.isNotBlank(people) && String.isNotBlank(personId) && people.split(',').contains(personId);
 	}
 
 	/** The record a row holds, as it was read. */
+	@NamespaceAccessible
 	public static SObject recordOf(String body) {
 		Map<String, Object> parsed = (Map<String, Object>) JSON.deserializeUntyped(body);
 		return (SObject) JSON.deserialize(JSON.serialize(parsed.get('record')), SObject.class);
 	}
 
 	/** Each child object's rows as they were read, by child object. */
+	@NamespaceAccessible
 	public static Map<String, List<SObject>> childrenOf(String body, Map<String, String> fieldByObject) {
 		Map<String, List<SObject>> result = new Map<String, List<SObject>>();
 		Map<String, Object> parsed = (Map<String, Object>) JSON.deserializeUntyped(body);
@@ -244,6 +265,7 @@ public with sharing class ArchiveRecordJson {
 	 * and a lookup only when `existing` holds its target. The children's parent lookup is left
 	 * for the caller to fill once the parent has its new Id.
 	 */
+	@NamespaceAccessible
 	public static Restored restore(String body, Set<Id> existing) {
 		Restored result = new Restored();
 		SObject original = recordOf(body);
@@ -264,6 +286,7 @@ public with sharing class ArchiveRecordJson {
 	}
 
 	/** Every lookup value a row holds, so the caller can ask which targets still exist. */
+	@NamespaceAccessible
 	public static Set<Id> lookupsOf(String body) {
 		Set<Id> result = new Set<Id>();
 		List<SObject> all = new List<SObject>{ recordOf(body) };

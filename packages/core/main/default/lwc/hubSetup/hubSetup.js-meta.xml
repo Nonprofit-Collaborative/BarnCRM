@@ -2,9 +2,9 @@
 <LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
   <apiVersion>67.0</apiVersion>
   <isExposed>true</isExposed>
-  <masterLabel>BarnCRM Home: Setup Checklist</masterLabel>
+  <masterLabel>BarnCRM Home: Getting Started</masterLabel>
   <description>
-    The setup checklist for the BarnCRM home page, collapsing to a Setup complete tile once
+    Getting Started on the BarnCRM home page, collapsing to a complete tile once
     every step is done. Shown to administrators. Placed twice: Side shows on a wide screen,
     and Top shows on a narrow screen while setup is unfinished.
   </description>

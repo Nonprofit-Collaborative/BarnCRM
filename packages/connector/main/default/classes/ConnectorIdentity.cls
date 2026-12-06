@@ -7,16 +7,13 @@
  * from the assignments. User and permission set Ids never come from the browser unchecked.
  */
 public with sharing class ConnectorIdentity {
-	/** Packaged sets never offered: Connector's own, and app or tab sets that grant no data. */
+	/** Packaged sets never offered: Connector's own. */
 	private static final Set<String> NEVER = new Set<String>{
 		ConnectorConnections.ADMIN_SET,
 		'Connector_Viewer',
 		ConnectorConnections.ACCESS_SET
 	};
-	private static final Set<String> NOT_DEFAULT = new Set<String>{
-		'BarnCRM_App_Admin_Console',
-		'BarnCRM_Metadata_Admin'
-	};
+	private static final Set<String> NOT_DEFAULT = new Set<String>{ 'BarnCRM_Metadata_Admin' };
 
 	/** Set by tests: the Automated Process user's Id (a test cannot assign to the real one). */
 	@TestVisible
@@ -108,7 +105,7 @@ public with sharing class ConnectorIdentity {
 	/**
 	 * Assigns the picked sets and BarnCRM Connections to the Automated Process user and removes
 	 * the offered sets no longer picked; assignments it does not offer are left alone. Only a
-	 * Connector admin holding BarnCRM Connector Admin and Manage Named Credentials or Customize
+	 * Connector admin holding BarnCRM Integration Builder Admin and Manage Named Credentials or Customize
 	 * Application, who is also a full administrator, may save it: it gives recipes the
 	 * reach of the sets picked (F3) without Setup's own Assign Permission Sets check.
 	 */

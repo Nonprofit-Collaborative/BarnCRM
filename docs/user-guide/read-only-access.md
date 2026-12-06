@@ -22,7 +22,7 @@ module, your admin gives **Fundraising Read Only** separately, if you should see
 | Home tab | **What's New in BarnCRM**, the welcome and **Quick Links** | Use **New Person** or **New Household** (they are hidden) |
 | BarnCRM Settings | Read every setting and its **Learn More** link | Change anything |
 | Error Log | Read entries (open it from the navigation menu if it is not shown) | Change entries |
-| Find, Data Manager, Org Optimizer | Nothing, unless your admin also gives the **BarnCRM Find and Export** add-on | Run Super Transformer or bulk delete |
+| Record Finder, Data Manager, Org Optimizer | Nothing, unless your admin also gives the **BarnCRM Record Finder and Export** add-on | Run Bulk Editor or bulk delete |
 
 Tabs you see in the **BarnCRM Console** app: **Home**, **Households** and **Organizations**, plus
 **Contacts** if your Salesforce profile shows it. **BarnCRM Console** adds **Addresses**,
@@ -30,7 +30,7 @@ Tabs you see in the **BarnCRM Console** app: **Home**, **Households** and **Orga
 **Error Log** are in BarnCRM Admin Console, which you do not see; open them by typing their name in
 the App Launcher.
 
-If your admin gives you **BarnCRM Find and Export**, you can build, run, save and export Find
+If your admin gives you **BarnCRM Record Finder and Export**, you can build, run, save and export Record Finder
 queries over everything you can read. You still cannot change records.
 
 ### Fundraising (with Fundraising Read Only)
@@ -39,7 +39,7 @@ queries over everything you can read. You still cannot change records.
 |---|---|---|
 | Gifts, commitments, installments, allocations, soft credits, tributes | Read them | Enter, change or delete |
 | Funds, appeals, gift batches | Read them | Create, change or post |
-| Receipts, acknowledgments and rules; statement and acknowledgment runs on the Run Log (number, kind, status, counts and dates) | Read them | Issue receipts or send acknowledgments |
+| Receipts, thank-yous and rules; statement and thank-you runs in Job History (number, kind, status, counts and dates) | Read them | Issue receipts or send thank-yous |
 | Stewardship plans and templates, donor levels | Read them | Change them |
 | Quick Gift Entry | Nothing: the tab is not given | Enter gifts |
 | Fundraising reports and dashboards | Run them and view dashboards | Create or change reports and dashboards |
@@ -56,7 +56,7 @@ that says you cannot record a refund or start a plan.
 | Volunteer Jobs, Volunteer Shifts, sign-ups, Skills | Read them; run reports and view dashboards | Create, change or delete |
 | Volunteer Hours | Open the tab, but you see no hours entries (each person sees only the entries they made) | Enter or approve hours |
 | A person's volunteer totals | Read them on the person | Change them |
-| Volunteer Requirements, Volunteer Letter Templates, Approve Hours | Nothing: these are not given | Anything |
+| Volunteer Requirements, Document Templates, Approve Hours | Nothing: these are not given | Anything |
 
 ## To Check What You Can See
 
@@ -77,13 +77,13 @@ not offered, or say you do not have access.
   try. **Add Address**, **Set as Primary**, **Add Relationship**, **Remove**, **Add
   affiliation**, **Make Primary**, **Add Member** and **Move to Another Household** are not
   shown to you.
-- On the **Find** tab without the add-on: "Find needs the Find and Export Records permission.
-  Ask your administrator to assign you the BarnCRM Find and Export permission set."
+- On the **Record Finder** tab without the add-on: "Record Finder needs the Record Finder and Export Records permission.
+  Ask your administrator to assign you the BarnCRM Record Finder and Export permission set."
 - On a gift batch (Fundraising): "You can see this batch but not change or post it. Ask your
   administrator for the Fundraising Staff Access permission set, or for edit access to this batch."
 - Issuing a receipt (Fundraising): "You do not have permission to issue receipts. Ask your
   administrator for the Fundraising Staff role."
-- Sending thank yous (Fundraising): "Sending thank yous needs the Send Acknowledgments permission.
+- Sending thank yous (Fundraising): "Sending thank yous needs the Send Thank-Yous permission.
   ..."
 - Approving hours (Volunteers): "You need the Manage Volunteers permission to approve, reject
   or reopen volunteer hours. Ask your BarnCRM administrator."
@@ -102,8 +102,7 @@ None of these change anything. Nothing is saved when an action is refused.
   Team Member.
 - Problem: a field you need is missing from a record, or shows but cannot be changed. Your
   permission sets do not give it. Tell your admin which field and on which kind of record:
-  they can give Read or Edit to a whole group at once with the Field Access Manager (see the
-  [Admin Guide](../admin-guide/field-access-manager.md)).
+  they can give Read or Edit in Salesforce Setup.
 
 ## Related
 

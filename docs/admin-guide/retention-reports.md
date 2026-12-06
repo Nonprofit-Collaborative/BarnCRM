@@ -12,7 +12,7 @@ says in writing exactly who it counts.
 - **First to Second Gift Conversion**: of the people whose first gift fell in a completed
   fiscal year, how many have given a second one.
 
-They arrive with the Fundraising package, in the same **BarnCRM Fundraising** folder as the
+They arrive with the BarnCRM Nonprofit package (Fundraising module), in the same **BarnCRM Fundraising** folder as the
 dashboard reports, and they need no building and no filters set. They are ordinary
 Salesforce reports: open one, change a filter, save a copy of your own.
 
@@ -88,7 +88,7 @@ because they have not had the same amount of time.
    fiscal year starts, change it in **Setup, Company Settings, Fiscal Year**. The reports and
    the donor fields they rest on both read this one fiscal year, so they always draw the year
    boundary in the same place. BarnCRM follows the standard fiscal year; with a custom fiscal
-   year, Health Check explains how the two can differ.
+   year, Org Checkup explains how the two can differ.
 2. **Run the rollups once.** On the same **Rollups** page, choose **Recalculate All**.
    These reports read First Gift Date, Last Gift Date, Gift Count and Gifts Last Year, and a
    donor whose rollups have never run is invisible to them. After the first run the rollups

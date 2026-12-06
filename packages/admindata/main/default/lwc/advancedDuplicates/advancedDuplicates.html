@@ -1,0 +1,30 @@
+<template>
+    <template lwc:if={helpReady}>
+  <c-barn-page-shell title={labels.title} purpose={labels.intro} data-id="shell">
+    <div>
+      <template lwc:if={hasAnyArea}>
+        <lightning-tabset active-tab-value={activeArea}>
+          <lightning-tab label={labels.autoMerge} value="autoMerge" onactive={handleActive} data-id="tab-autoMerge">
+            <template lwc:if={autoMergeOpened}>
+              <c-auto-merge-panel></c-auto-merge-panel>
+            </template>
+          </lightning-tab>
+          <lightning-tab
+            label={labels.mergeRecords}
+            value="mergeRecords"
+            onactive={handleActive}
+            data-id="tab-mergeRecords"
+          >
+            <template lwc:if={mergeRecordsOpened}>
+              <c-generic-merge></c-generic-merge>
+            </template>
+          </lightning-tab>
+        </lightning-tabset>
+      </template>
+      <template lwc:else>
+        <p class="slds-var-p-bottom_medium" data-id="no-access" role="status">{labels.noAccess}</p>
+      </template>
+    </div>
+  </c-barn-page-shell>
+    </template>
+</template>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
   <fullName>Message__c</fullName>
-  <description>Why the whole run failed, in words (scans, deactivations and territory runs).</description>
+  <description>A short text the writer keeps with the row; for a Connection row, the connection by label and name.</description>
   <label>Message</label>
   <length>32768</length>
   <trackTrending>false</trackTrending>

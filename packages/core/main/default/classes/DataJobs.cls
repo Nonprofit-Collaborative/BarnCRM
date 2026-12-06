@@ -9,6 +9,7 @@
 @NamespaceAccessible
 public with sharing class DataJobs {
 	/** Who may see and undo every person's jobs: whoever manages BarnCRM Settings. */
+	@NamespaceAccessible
 	public static final String EVERYONE_PERMISSION = 'Manage_BarnCRM_Settings';
 	/** How many refusals a job view lists. */
 	public static final Integer FAILURES_SHOWN = 20;
@@ -17,6 +18,28 @@ public with sharing class DataJobs {
 	/** The fewest records a chunk may hold. */
 	public static final Integer MIN_CHUNK = 10;
 	private static final String CHUNK_SETTING = 'Bulk_Chunk_Size__c';
+	/** The Operation of a backup run's job: a saved query's records written to Files, nothing changed. */
+	@NamespaceAccessible
+	public static final String OPERATION_BACKUP = 'Backup';
+
+	/** One job as a history list shows a run that has nothing to undo. */
+	public class Run {
+		@AuraEnabled
+		public String id;
+		@AuraEnabled
+		public String name;
+		/** What the run was of, from its definition's `name` (a Backup Set's name); null when unnamed. */
+		@AuraEnabled
+		public String detail;
+		@AuraEnabled
+		public String status;
+		@AuraEnabled
+		public Boolean running;
+		@AuraEnabled
+		public Datetime startedAt;
+		@AuraEnabled
+		public Integer rows;
+	}
 
 	/** A record the platform refused, and why. */
 	public class Failure {
@@ -69,6 +92,39 @@ public with sharing class DataJobs {
 			},
 			AccessLevel.USER_MODE
 		);
+	}
+
+	/**
+	 * The person's own jobs of one operation, newest first, as runs: for a history list that
+	 * shows every kind of data job without knowing the tool that started it.
+	 */
+	public static List<Run> runs(String operation, Integer howMany) {
+		List<Run> result = new List<Run>();
+		for (
+			Import_Batch__c job : read(
+				'Id, Name, Status__c, Started_At__c, Row_Count__c, Operation_JSON__c',
+				operation,
+				null,
+				howMany,
+				false
+			)
+		) {
+			Run view = new Run();
+			view.id = job.Id;
+			view.name = job.Name;
+			view.status = job.Status__c;
+			view.running = ImportBatchService.STATUS_COMMITTING.equals(job.Status__c);
+			view.startedAt = job.Started_At__c;
+			view.rows = intOf(job.Row_Count__c);
+			try {
+				Object named = ((Map<String, Object>) JSON.deserializeUntyped(job.Operation_JSON__c)).get('name');
+				view.detail = named instanceof String ? (String) named : null;
+			} catch (Exception notJson) {
+				view.detail = null;
+			}
+			result.add(view);
+		}
+		return result;
 	}
 
 	/** One job the person may see, or null: theirs, or anyone's for someone allowed. */
@@ -143,6 +199,7 @@ public with sharing class DataJobs {
 		return value == null ? fallback : Math.max(lowest, Math.min(value.intValue(), highest));
 	}
 
+	@NamespaceAccessible
 	public static Integer intOf(Decimal value) {
 		return value == null ? 0 : value.intValue();
 	}
@@ -173,6 +230,7 @@ public with sharing class DataJobs {
 	 * cannot read enough rows to tell. A count past the ceiling is returned, so the caller can
 	 * say which limit it passed.
 	 */
+	@NamespaceAccessible
 	public static Integer countWithin(String queryJson, Integer ceiling, Integer margin) {
 		Integer headroom = Limits.getLimitQueryRows() - Limits.getQueryRows() - margin;
 		Integer cap = Math.min(ceiling + 1, headroom);
@@ -225,6 +283,7 @@ public with sharing class DataJobs {
 	 * the job's own error count is the one record of it. `errorsForTest`, when set,
 	 * stands for that count, which a test cannot bring about for real.
 	 */
+	@NamespaceAccessible
 	public static Boolean chunkStopped(Database.BatchableContext context, Integer errorsForTest) {
 		errorsForTest = errorsForTest ?? jobErrorsForTest;
 		if (errorsForTest != null) {
@@ -248,7 +307,19 @@ public with sharing class DataJobs {
 	@TestVisible
 	private static Integer jobErrorsForTest;
 
+	/**
+	 * Sets `jobErrorsForTest` from another package's test, where `@TestVisible` does not reach.
+	 * Does nothing outside a test.
+	 */
+	@NamespaceAccessible
+	public static void useJobErrorsForTest(Integer errors) {
+		if (Test.isRunningTest()) {
+			jobErrorsForTest = errors;
+		}
+	}
+
 	/** The job as a finishing batch reads it: its run log so far and its count. */
+	@NamespaceAccessible
 	public static Import_Batch__c forFinish(Id jobId) {
 		return [
 			SELECT Id, Run_Log__c, Row_Count__c

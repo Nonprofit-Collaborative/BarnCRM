@@ -4,7 +4,7 @@
         <fullName>Core_BulkUpdate_Changes</fullName>
         <categories>BulkUpdate</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Heading over the list of changes.</shortDescription>
         <value>Changes</value>
     </labels>
@@ -20,7 +20,7 @@
         <fullName>Core_BulkUpdate_ActionClear</fullName>
         <categories>BulkUpdate</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Change action: empty the field.</shortDescription>
         <value>Clear</value>
     </labels>
@@ -52,7 +52,7 @@
         <fullName>Core_BulkUpdate_Record</fullName>
         <categories>BulkUpdate</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Sample column: the record.</shortDescription>
         <value>Record</value>
     </labels>
@@ -86,7 +86,7 @@
         <language>en_US</language>
         <protected>true</protected>
         <shortDescription>Button: confirm the undo.</shortDescription>
-        <value>Undo Super Transformer Run</value>
+        <value>Undo Bulk Editor Run</value>
     </labels>
     <labels>
         <fullName>Core_BulkUpdate_UndoUntil</fullName>
@@ -141,7 +141,7 @@
         <categories>BulkUpdate</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Bulk Update page button that opens Find, where a bulk update starts.</shortDescription>
-        <value>Open Find</value>
+        <shortDescription>Bulk Editor page button that opens Record Finder, where a bulk update starts.</shortDescription>
+        <value>Open Record Finder</value>
     </labels>
 </CustomLabels>

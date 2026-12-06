@@ -110,6 +110,11 @@ def unused(root="."):
     """[(path, annotation line, qualified name)] for each annotation no other package uses."""
     index = av.load(root)
     words, own = package_tokens(root)
+    # Classes another package builds by name through a channel no literal in the module shows:
+    # kits, payment listeners and export finish handlers (apex_visibility.by_name_channels).
+    channel = {
+        name.lower().split(".")[0]: resolver for _, resolver, name in av.by_name_channels(index, root)
+    }
     others = {}
     cands = []  # [class name, package, owner, entry, named elsewhere]
     for name, top in sorted(index.types.items()):
@@ -124,6 +129,8 @@ def unused(root="."):
                 continue
             key = entry.name.lower()
             named = key in others[pkg] or (isinstance(entry, av.Type) and key in by_name)
+            if entry is top and channel.get(key, pkg) != pkg:
+                named = True  # built by name by another package
             if pkg != "core" and entry is top and key.endswith(SETUP_SUFFIX):
                 named = True  # ModuleSetups builds '<module key>PostInstall' by name
             cands.append([name, pkg, owner, entry, named])

@@ -91,7 +91,7 @@ def write(root, rel, content=""):
 
 def repo():
     """Core's two role apps and a host app; Giving with its own app; Rollups and Logic Models with
-    none; Memberships and Corporate Hub hosted by Core's app; Scholarships hosted by Funders'."""
+    none; Memberships and Governance Hub hosted by Core's app; Scholarships hosted by Funders'."""
     root = tempfile.mkdtemp()
     write(root, "sfdx-project.json", json.dumps({"sourceApiVersion": "67.0"}))
     write(root, f"{CORE}/applications/BarnCRM.app-meta.xml", console("BarnCRM", ["BarnCRM_Home"]))
@@ -266,7 +266,7 @@ class ModuleAppTabsTest(unittest.TestCase):
 
 
 class RealCatalogTest(unittest.TestCase):
-    """The Setup Assistant shows each catalog tab by the label an entry carries, else by its
+    """The Module Manager shows each catalog tab by the label an entry carries, else by its
     name with spaces (an object tab is labelled from its object in Apex). For a page tab that
     must match the label App Manager shows, or the admin cannot find the page to add."""
 
@@ -294,12 +294,12 @@ class RealCatalogTest(unittest.TestCase):
                 self.assertIsNotNone(mat.app_folder(root, app), f"{row.get('Package_Folder__c')}: no app {app}")
 
     def test_universal_modules_never_join_a_nonprofit_app(self):
-        """Memberships, Corporate Hub, Forms, Events and Projects serve every organization, so
-        their tabs never join Fundraising, Grants, Programs or Volunteers."""
+        """Memberships, Governance Hub (Core), Forms, Events and Projects serve every organization,
+        so their tabs never join Fundraising, Grants, Programs or Volunteers."""
         root = os.path.join(HERE, "..", "..", "..")
         nonprofit_apps = {"BarnCRM_Fundraising", "BarnCRM_Funders", "BarnCRM_Programs", "BarnCRM_Volunteers"}
         for row in mat.catalog(root):
-            if row.get("Package_Folder__c") in ("memberships", "corporatehub", "forms", "events", "projects"):
+            if row.get("Package_Folder__c") in ("memberships", "core", "forms", "events", "projects"):
                 self.assertNotIn(row.get("App_Name__c"), nonprofit_apps, row.get("Package_Folder__c"))
 
     def test_every_quick_link_opens_a_shipped_tab_or_object(self):
@@ -322,17 +322,35 @@ class RealCatalogTest(unittest.TestCase):
 
 class CoreAppsTest(unittest.TestCase):
     """Core's apps between them hold every tab Core ships, and only tabs that exist, so a tab
-    added on one branch (Duplicate Matching) or removed on another is not missed in the apps.
-    A console app maps every one of its tabs to a workspace. Find, Import and Bulk Update are in
+    added on one branch (Duplicate Manager) or removed on another is not missed in the apps.
+    A console app maps every one of its tabs to a workspace. Find, Import and Bulk Editor are in
     no app: they open from their Data Manager cards."""
 
     # Import_Row__c opens from Super Importer's results, not from an app's nav.
     # Record_Inspector opens from the Inspect This Record button only.
-    # Brand__c and Legal_Entity__c open from BarnCRM Settings, Organization: brands ship
-    # off, so no app gains a tab an org that never uses brands would see.
+    # Merge_Journal__c (Job Runs) keeps its list views for the App Launcher; Job History lists
+    # its records in the nav.
     DATA_MANAGER_ONLY = {
-        "Find", "Import", "Bulk_Update", "Import_Row__c", "Record_Inspector", "Brand__c", "Legal_Entity__c"
+        "Find",
+        "Import",
+        "Bulk_Update",
+        "Import_Row__c",
+        "Merge_Journal__c",
+        "Record_Inspector",
     }
+    # Governance Hub's lists open from Governance Hub Home tiles, not the app's nav; the data
+    # protection ones only while its Data protection (GDPR) setting is on.
+    GOVERNANCE_HOME_TILES = {
+        "Hub_Document__c",
+        "Compliance_Obligation__c",
+        "Agreement__c",
+        "Processing_Activity__c",
+        "Data_Subject_Request__c",
+        "Data_Breach__c",
+    }
+    # Core holds the shared document template store, but each module that issues documents
+    # (Fundraising, Volunteers, Grants) lists the tab in its own app or opens it from its pages.
+    MODULE_APPS_ONLY = {"Document_Template__c"}
 
     def core_apps(self):
         root = os.path.join(HERE, "..", "..", "..")
@@ -356,9 +374,10 @@ class CoreAppsTest(unittest.TestCase):
             self.assertEqual(set(tabs), set(mapped_tabs), f"{app_name}: every tab has a workspace mapping")
             in_apps.update(tabs)
         self.assertEqual(
-            self.DATA_MANAGER_ONLY,
+            self.DATA_MANAGER_ONLY | self.GOVERNANCE_HOME_TILES | self.MODULE_APPS_ONLY,
             shipped - in_apps,
-            "every Core tab is in at least one Core app, except those Data Manager opens",
+            "every Core tab is in at least one Core app, except those Data Manager, Governance Hub Home"
+            " or a module's own app opens",
         )
         for app_name in CORE_ROLE_APPS:
             self.assertIn("Data_Manager", [tab.text for tab in apps[app_name].findall("m:tabs", NS)], app_name)

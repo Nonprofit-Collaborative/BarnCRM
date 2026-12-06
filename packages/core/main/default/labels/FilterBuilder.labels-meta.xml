@@ -12,7 +12,7 @@
         <fullName>Core_Filter_RemoveCondition</fullName>
         <categories>Filter</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Assistive text of the remove button on a condition. {0} is its number.</shortDescription>
         <value>Remove Condition {0}</value>
     </labels>
@@ -180,7 +180,7 @@
         <fullName>Core_Filter_OpLessOrEqual</fullName>
         <categories>Filter</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Operator: less or equal.</shortDescription>
         <value>is at most</value>
     </labels>
@@ -196,7 +196,7 @@
         <fullName>Core_Filter_OpGreaterOrEqual</fullName>
         <categories>Filter</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Operator: greater or equal.</shortDescription>
         <value>is at least</value>
     </labels>
@@ -212,7 +212,7 @@
         <fullName>Core_Filter_OpNotContains</fullName>
         <categories>Filter</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Operator: does not contain.</shortDescription>
         <value>does not contain</value>
     </labels>
@@ -220,7 +220,7 @@
         <fullName>Core_Filter_OpStartsWith</fullName>
         <categories>Filter</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Operator: starts with.</shortDescription>
         <value>starts with</value>
     </labels>
@@ -244,7 +244,7 @@
         <fullName>Core_Filter_OpIn</fullName>
         <categories>Filter</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Operator: in.</shortDescription>
         <value>is one of</value>
     </labels>

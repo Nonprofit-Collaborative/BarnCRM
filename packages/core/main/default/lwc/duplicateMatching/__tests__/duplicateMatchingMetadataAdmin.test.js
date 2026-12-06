@@ -1,7 +1,7 @@
 import { createElement } from 'lwc';
 import DuplicateMatching from 'c/duplicateMatching';
 
-// A BarnCRM Metadata Admin holder who is not an administrator and has no Duplicate Review.
+// A BarnCRM Metadata Admin holder who is not an administrator and has no Duplicate Manager.
 jest.mock('@salesforce/customPermission/Manage_BarnCRM_Settings', () => ({ default: false }), {
   virtual: true
 });

@@ -2,7 +2,7 @@
 
 Scripts for jobs, shifts, sign-ups, hours approval, skills and Volunteers access. Setup detail: [Volunteers](../admin-guide/volunteers.md).
 
-Before you start: an org from [Before you test](before-you-test.md), with Core, BarnCRM Rollup Builder and Volunteers deployed and sample data loaded unless a script says otherwise. Volunteers is offered in the **Nonprofit Edition** only: run every script here in that edition (see [Edition modes](before-you-test.md#edition-modes)). Leave **Require hours approval** and **Create hours from attendance** on (the defaults) unless a script says otherwise.
+Before you start: an org from [Before you test](before-you-test.md), with Core and Volunteers deployed and sample data loaded unless a script says otherwise. Volunteers is a nonprofit module: run every script here with **Show Nonprofit Modules** ticked (see [Showing the nonprofit modules](before-you-test.md#showing-the-nonprofit-modules)). Leave **Require hours approval** and **Create hours from attendance** on (the defaults) unless a script says otherwise.
 
 ## T-VOL-01: Open the Volunteers App
 
@@ -12,7 +12,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core, 
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | From the App Launcher, open **BarnCRM Volunteers**. | It opens on **Volunteers Home** with three figures: **Hours This Month** (badge **Approved**), **Volunteer Hours** (badge **Submitted**, 4) and **Shifts Needing Volunteers**, and the **Approved Hours This Year by Job** chart. Clicking **Volunteer Hours** opens **Approve Hours**; clicking **Shifts Needing Volunteers** opens that list view. The tabs **Volunteers Home**, **Volunteer Jobs**, **Volunteer Shifts**, **Volunteer Sign-Ups**, **Volunteer Hours**, **Approve Hours**, **Volunteer Letter Templates**, **Skills**, **Volunteer Requirements**, **Reports** and **Dashboards** show. There is no **Volunteer Settings** tab. |
+| 1 | From the App Launcher, open **BarnCRM Volunteers**. | It opens on **Volunteers Home** with three figures: **Hours This Month** (badge **Approved**), **Volunteer Hours** (badge **Submitted**, 4) and **Shifts Needing Volunteers**, and the **Approved Hours This Year by Job** chart. Clicking **Volunteer Hours** opens **Approve Hours**; clicking **Shifts Needing Volunteers** opens that list view. The tabs **Volunteers Home**, **Volunteer Jobs**, **Volunteer Shifts**, **Volunteer Sign-Ups**, **Volunteer Hours**, **Approve Hours**, **Document Templates**, **Skills**, **Volunteer Requirements**, **Reports** and **Dashboards** show. There is no **Volunteer Settings** tab. |
 | 1b | On an org where nothing is counted yet (all three figures 0), open **Volunteers Home**. | A note under the figures says the charts fill in once hours are approved, and what to do. The page header is the shared one, with the **Volunteers Home** icon and a one-line purpose. |
 | 1a | On an org with Volunteers and no volunteer job yet (before sample data), open **Volunteers Home** as admin. | **Set Up Your First Volunteer Job** shows instead of the figures, with **New Volunteer Job** and **Import a File**. **New Volunteer Job** opens the new job form; **Import a File** opens the **Import** tab. Save a job and reload: the panel is gone and the figures show. |
 | 2 | Open **Volunteer Jobs**, list view **All Jobs**. | **Food pantry sort**, **Front desk** and **Community garden** are listed. |
@@ -160,7 +160,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core, 
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | As staff, open **BarnCRM Volunteers**. | No **Approve Hours**, **Volunteer Requirements**, or **Volunteer Letter Templates** tab. |
+| 1 | As staff, open **BarnCRM Volunteers**. | No **Approve Hours**, **Volunteer Requirements**, or **Document Templates** tab. |
 | 2 | Open **Volunteer Hours**, list view **All Hours**. | Only entries the staff user entered show; the sample entries do not. |
 | 3 | As admin, open **BarnCRM Settings**, **Access**. Under **Extra Permissions**, give the staff user **Volunteers Coordinator**, then confirm. The **Role** list does not offer Coordinator. | The staff user shows beside **Volunteers Coordinator**, still also on the Team Member card. |
 | 4 | In Setup, open the staff user's **Permission Set Assignments**. | **Volunteers Coordinator** is assigned. |
@@ -176,7 +176,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core, 
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **BarnCRM Volunteers**. | Tabs **Volunteer Jobs**, **Volunteer Shifts**, **Volunteer Hours** and **Skills** show. No **Approve Hours**, **Volunteer Requirements**, or **Volunteer Letter Templates**. |
+| 1 | Open **BarnCRM Volunteers**. | Tabs **Volunteer Jobs**, **Volunteer Shifts**, **Volunteer Hours** and **Skills** show. No **Approve Hours**, **Volunteer Requirements**, or **Document Templates**. |
 | 2 | Open **Volunteer Jobs**. | Jobs list; no **New** button. Opening a job shows no **Edit**. |
 | 3 | Open an upcoming **Front desk** shift. | The **Sign-Ups** card shows the figures and the people with their status as plain text. No **Add Sign-Up**, no status boxes, no **Attendance** column. |
 | 4 | Open **Volunteer Hours**, list view **All Hours**. | No entries are listed (hours are private, and this user entered none). |
@@ -197,7 +197,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core, 
 
 **Cleanup:** None (step 3 restores the job).
 
-## T-VOL-13: Inactive List Views for Jobs, Skills and Letter Templates
+## T-VOL-13: Inactive List Views for Jobs, Skills and Document Templates
 
 **Purpose:** jobs, skills and letter templates open with All, Active and Inactive views.
 **Prerequisites:** volunteer coordinator or admin, sample data loaded.
@@ -207,14 +207,14 @@ Before you start: an org from [Before you test](before-you-test.md), with Core, 
 | 1 | Open the **Volunteer Jobs** tab and the list view menu. | **All Jobs**, **Active Jobs** and **Inactive Jobs** are listed. **Inactive Jobs** is empty. |
 | 2 | Untick **Active** on a sample job that has no shifts or hours and save. | The job shows in **Inactive Jobs** and has left **Active Jobs**. Tick **Active** again. |
 | 3 | Open the **Skills** tab and the list view menu. | **All Skills**, **Active Skills** and **Inactive Skills** are listed. |
-| 4 | Open **Volunteer Letter Templates** and the list view menu. | **All Volunteer Letter Templates**, **Active Volunteer Letter Templates** and **Inactive Volunteer Letter Templates** are listed. A shipped template that is switched off shows under the Inactive view. |
+| 4 | Open **Document Templates** and the list view menu. | **All Document Templates**, **Active Document Templates** and **Inactive Document Templates** are listed. A shipped template that is switched off shows under the Inactive view. |
 
 **Cleanup:** tick **Active** on anything you switched off.
 
 ## T-VOL-14: Shift Reminders Go Out Once
 
 **Purpose:** confirm a signed-up volunteer gets one reminder email before their shift, and nobody is emailed twice or against their wishes.
-**Prerequisites:** admin user; a contact with your own email address; a second contact with **Email Opt Out** checked; the nightly run scheduled (Volunteers' jobs are steps of [BarnCRM Nightly Jobs](../admin-guide/nightly-jobs.md); Health Check, **Schedule all nightly jobs**).
+**Prerequisites:** admin user; a contact with your own email address; a second contact with **Email Opt Out** checked; the nightly run scheduled (Volunteers' jobs are steps of [BarnCRM Nightly Jobs](../admin-guide/nightly-jobs.md); Org Checkup, **Schedule all nightly jobs**).
 
 | Step | Action | Expected result |
 |---|---|---|
@@ -353,7 +353,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core, 
 ## T-VOL-23: Unfilled Shift Nudges Go Out Once
 
 **Purpose:** confirm an unfilled shift writes once to the job's regular volunteers, and nobody is emailed twice or against their wishes.
-**Prerequisites:** admin user; three active contacts with approved hours on one job: one with your own email address, one with **Email Opt Out** checked, one already signed up to the shift below; the nightly run scheduled (Health Check, **Schedule all nightly jobs**).
+**Prerequisites:** admin user; three active contacts with approved hours on one job: one with your own email address, one with **Email Opt Out** checked, one already signed up to the shift below; the nightly run scheduled (Org Checkup, **Schedule all nightly jobs**).
 
 | Step | Action | Expected result |
 |---|---|---|
@@ -457,7 +457,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core, 
 ## T-VOL-30: Public Volunteer Sign-Up and Personal Page
 
 **Purpose:** confirm a guest can sign up on a public shift page, is matched to their record, and reaches only their own personal page.
-**Prerequisites:** admin; BarnCRM Forms on a Salesforce Site ([Forms testing](forms.md)); a published public sign-up form (first name, last name, email) and a published public profile form (`availabilityDays`, `emergencyContactName`); a job with two future Open shifts; an existing contact C with a known email; shift reminders on.
+**Prerequisites:** admin; BarnCRM Form Builder on a Salesforce Site ([Form Builder testing](forms.md)); a published public sign-up form (first name, last name, email) and a published public profile form (`availabilityDays`, `emergencyContactName`); a job with two future Open shifts; an existing contact C with a known email; shift reminders on.
 
 | Step | Action | Expected result |
 |---|---|---|
@@ -480,8 +480,8 @@ Before you start: an org from [Before you test](before-you-test.md), with Core, 
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **BarnCRM Settings**, **Integrations**. | Volunteers for Salesforce shows **Installed in this org** and a **Start Migration** button. |
-| 2 | Select **Start Migration**, then preview and load **Volunteer Jobs**. | One job named as J, Location "street, city", Active. **Check this step** matches. |
+| 1 | Run Org Checkup, then open the **Migration Assistant** tab. | The **Another App Does the Work of a BarnCRM Module** finding names Volunteers for Salesforce. The tab lists **V4S Jobs, Shifts and Hours** with **Start**. |
+| 2 | Select **Start**, then preview and load **Volunteer Jobs**. | One job named as J, Location "street, city", Active. **Check this step** matches. |
 | 3 | Load **Volunteer Shifts**. | Two shifts on the new job: the past one ends three hours after its start and is Completed; the future one ends one hour after its start and is Open. |
 | 4 | Load **Sign-Ups**. | Two sign-ups on the new future shift: Confirmed and No show, for the same contacts. No Attended sign-up and no hours are made. |
 | 5 | Load **Completed Hours**. | One hours entry of 2.5 for the contact on the new job and past shift, Submitted, listed in **Approve Hours**. |
@@ -494,14 +494,14 @@ Before you start: an org from [Before you test](before-you-test.md), with Core, 
 ## T-VOL-32: Volunteering at a Glance and the Log Hours Tab
 
 **Purpose:** confirm staff in the BarnCRM app see a person's volunteering and can log hours without switching apps.
-**Prerequisites:** Volunteers Staff user; a person with approved hours this year; an organization.
+**Prerequisites:** Volunteers Staff user; a person with approved hours this year whose **Primary Affiliation** is an organization; a second organization with no affiliated volunteers.
 
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | In the **BarnCRM Console** app, open the person. | The sidebar's glance area shows **Volunteering at a Glance**: **Volunteer Hours This Year** and **Last Volunteer Date** from the person, with **Log Hours**. |
 | 2 | Click **Log Hours**, fill in a job, a date and 2 hours, and click **Save**. | The **Log Hours** tab opens with the person filled in. "Hours logged." and you are back on the person's page. |
 | 3 | Open **Log Hours** from the App Launcher. | The form opens empty. Save an entry: the form clears for the next one. |
-| 4 | Open the organization. | No **Volunteering at a Glance** card. |
+| 4 | Open the person's organization. | **Volunteering at a Glance** shows **Approved Hours This Year by Its People** (the person's approved hours this year; submitted hours are not counted), **Volunteers This Year** 1 and **Last Volunteer Date**, with no **Log Hours**. The second organization has no card. |
 | 5 | As a Volunteers Read Only user, open the person. | The card shows its figures with no **Log Hours** button. |
 
 **Cleanup:** delete the hours entries from steps 2 and 3.

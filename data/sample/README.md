@@ -18,15 +18,14 @@ triggers a real import would (automatic household naming, greetings, member coun
 default allocations, installment schedules, automatic household soft credits), and so that
 "remove sample data" is a single in-app action rather than a manual delete:
 
-- `packages/sampledata/main/default/staticresources/SampleData.json`, read by `SampleDataLoader`
-  in the optional BarnCRM Sample Data package: households, people, organizations, connections,
-  affiliations.
-- `packages/giving/main/default/staticresources/GivingSampleData.json`, read by
-  `GivingSampleData` in the Fundraising package: funds, appeals, gifts with their allocations,
-  commitments, soft credits, tributes. It ships with Fundraising, so an org without Fundraising never
+- `packages/core/main/default/staticresources/SampleData.json`, read by `SampleDataLoader`
+  in Core: households, people, organizations, connections, affiliations.
+- `packages/nonprofit/main/default/staticresources/GivingSampleData.json`, read by
+  `GivingSampleData` in the BarnCRM Nonprofit package: funds, appeals, gifts with their allocations,
+  commitments, soft credits, tributes. It ships with BarnCRM Nonprofit, so an org without it never
   carries it.
-- `ProjectsSampleData.json` and `CorporateHubSampleData.json`, in the Project Management and
-  Corporate Hub packages' `staticresources`: four projects with their work, and a board with its
+- `ProjectsSampleData.json` and `CorporateHubSampleData.json`, in the Projects and
+  Core packages' `staticresources`: four projects with their work, and a Governance Hub board with its
   library, calendar and agreements. Same generic format and loader as the files below.
 - `MembershipsSampleData.json` (levels, benefits, memberships) and `ScholarshipsSampleData.json`
   (programs, cycles, applications, reviews, awards, disbursements, requirements), in the same
@@ -35,15 +34,15 @@ default allocations, installment schedules, automatic household soft credits), a
 - `FundersSampleData.json`, `ProgramsSampleData.json` and `EventsSampleData.json`, in each
   module's `staticresources`: the module sets in Core's generic format below, loaded
   by Core's `SampleDataFile` with no loader Apex in the module.
-- `LogicModelsSampleData.json` in `packages/logicmodels/main/default/staticresources`: logic
+- `LogicModelsSampleData.json` in `packages/nonprofit/main/default/staticresources`: logic
   models for the Programs sample programs After-school tutoring and Food pantry, with every
   column, arrows with assumptions and evidence, and indicators with targets and results. It
   names each program with `find`, so it loads after Programs and loads nothing without it.
 - `FormsSampleData.json`, `PortalSampleData.json` and `TerritorySampleData.json`:
   three example forms with versions and submissions; one Inactive, invite-only portal with its
   accesses; three state territories with rules and a member.
-- `packages/sampledata/main/default/staticresources/CoreSampleData.json`, in the same generic
-  format (module `Core`), loaded first after Core's own set: three saved Find queries (one a Backup
+- `packages/core/main/default/staticresources/CoreSampleData.json`, in the same generic
+  format (module `Core`), loaded first after Core's own set: three saved Record Finder queries (one a Backup
   Set), two seasonal addresses and three interaction notes on Core's sample records. Hand
   written, not generated.
 

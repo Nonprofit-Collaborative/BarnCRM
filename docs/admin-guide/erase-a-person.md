@@ -54,10 +54,10 @@ With the Programs module installed, enrollments and service deliveries are kept 
 the person's case notes are deleted, whoever wrote them; only someone with Programs Admin can
 erase a person who has case notes. See [Programs](programs.md#people-merging-deleting-and-erasing).
 
-With BarnCRM Connector installed, every recipe run that names the person's record Id or one of
+With BarnCRM Integration Builder installed, every recipe run that names the person's record Id or one of
 their email addresses is deleted, whoever erases; recipes are kept. When too many runs match to be
 sure of finding every one, the erasure is refused. See
-[BarnCRM Connector](connector.md#erasing-a-person).
+[BarnCRM Integration Builder](connector.md#erasing-a-person).
 
 When records were moved to the archive big object by an [archive rule](archive-rules.md),
 archived records that are the person, or that name them in a lookup, are deleted from the
@@ -108,7 +108,7 @@ request as ticket PR-2041.
   documents are kept, because a tax authority can ask for them, and the PDFs print the donor's
   name and address. The preview counts them. If your rules let you, delete the documents by hand
   once you no longer have to keep them. Tribute names typed for the person, the message on a
-  tribute of their own gift, and the email address in the acknowledgment ledger are emptied;
+  tribute of their own gift, and the email address in the thank-you ledger are emptied;
   active stewardship plans for them are ended.
 - **Tasks, events and files** about the person are **listed, never erased**. The preview counts
   them as **Kept**: every task and event that names the person (as its Name, its Related To, or
@@ -122,7 +122,7 @@ request as ticket PR-2041.
   records (Nonprofit Cloud's email, phone and address records); and records of your
   organization's own custom objects that hold personal details in their own fields. Review
   these yourself; the erasure's record page lists none of them.
-- **Health Check** and Org Optimizer's **Data Quality** checks do not count an erased person as a person with
+- **Org Checkup** and Org Optimizer's **Data Quality** checks do not count an erased person as a person with
   no household: erasing them took them out of it on purpose.
 
 ## 5. Common Mistakes

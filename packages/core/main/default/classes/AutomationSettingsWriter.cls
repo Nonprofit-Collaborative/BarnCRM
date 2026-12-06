@@ -18,14 +18,14 @@
  *    edit (an automation that enforces a rule must not be made switchable by editing
  *    its row), so a user mode insert of a complete row is refused for everyone. The rows are
  *    written by the post-install scripts, where no permission set is assigned yet, and by the
- *    Health Check fix. Every value is copied from the package's own shipped registry by
+ *    Org Checkup fix. Every value is copied from the package's own shipped registry by
  *    `AutomationControl`; nothing an administrator types reaches this class. The one row not
  *    from the registry, a generated rollup trigger's switch (`AutomationControl.ensureSwitch`), is built from describe and labels, with Always Runs false, after the same
  *    permission check.
  *
  * The permission is enforced before this class is reached: `AutomationControl` writes the pause
  * only after `FeatureManagement.checkPermission('Manage_BarnCRM_Settings')` passes, and the
- * Health Check fix checks the same permission in `HealthCheckController` before it asks for the
+ * Org Checkup fix checks the same permission in `HealthCheckController` before it asks for the
  * switch rows. The post-install scripts run as the platform's install user, which the platform
  * itself authorizes.
  */

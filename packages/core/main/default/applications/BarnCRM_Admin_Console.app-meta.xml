@@ -50,7 +50,7 @@
   </actionOverrides>
   <actionOverrides>
     <actionName>View</actionName>
-    <comment>Run Log</comment>
+    <comment>Job Run</comment>
     <content>Run_Log_Record_Page</content>
     <formFactor>Large</formFactor>
     <type>Flexipage</type>
@@ -58,7 +58,7 @@
   </actionOverrides>
   <actionOverrides>
     <actionName>View</actionName>
-    <comment>Run Log</comment>
+    <comment>Job Run</comment>
     <content>Run_Log_Record_Page</content>
     <formFactor>Small</formFactor>
     <type>Flexipage</type>
@@ -71,9 +71,10 @@
     <shouldOverrideOrgTheme>false</shouldOverrideOrgTheme>
   </brand>
   <description>
-    The administrators' app with console navigation: BarnCRM Settings, the data tools, Org
-    Optimizer, Duplicate Matching, Automation, Run Log and Error Log, plus each installed
-    module's admin tools, open side by side.
+    The administrators' app with console navigation: BarnCRM Settings, the data tools,
+    Duplicate Manager, Automation Control, Org Checkup, Job History, Sample Data and Error Log, plus
+    each
+    installed module's admin tools, open side by side.
   </description>
   <formFactors>Large</formFactors>
   <formFactors>Small</formFactors>
@@ -86,7 +87,13 @@
   <tabs>Data_Manager</tabs>
   <tabs>Duplicate_Matching</tabs>
   <tabs>Automation</tabs>
-  <tabs>Merge_Journal__c</tabs>
+  <tabs>Org_Checkup</tabs>
+  <tabs>Job_History</tabs>
+  <tabs>Message_Log__c</tabs>
+  <tabs>Sample_Data</tabs>
+  <tabs>Rollup_Builder</tabs>
+  <tabs>Payments_Setup</tabs>
+  <tabs>Payment_Event__c</tabs>
   <tabs>Error_Log__c</tabs>
   <uiType>Lightning</uiType>
   <workspaceConfig>
@@ -103,7 +110,25 @@
       <tab>Automation</tab>
     </mappings>
     <mappings>
-      <tab>Merge_Journal__c</tab>
+      <tab>Org_Checkup</tab>
+    </mappings>
+    <mappings>
+      <tab>Job_History</tab>
+    </mappings>
+    <mappings>
+      <tab>Message_Log__c</tab>
+    </mappings>
+    <mappings>
+      <tab>Sample_Data</tab>
+    </mappings>
+    <mappings>
+      <tab>Rollup_Builder</tab>
+    </mappings>
+    <mappings>
+      <tab>Payments_Setup</tab>
+    </mappings>
+    <mappings>
+      <tab>Payment_Event__c</tab>
     </mappings>
     <mappings>
       <tab>Error_Log__c</tab>

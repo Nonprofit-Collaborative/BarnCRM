@@ -5,14 +5,16 @@
  * the Core setting `Organization_Record_Type__c` (a developer name), or of no record type
  * when it holds `Master`. This class is the one place that reads it, so Core and every module
  * ask here rather than naming a record type. Core's own `BarnCRM_Organization` is never a
- * candidate: it is offered only where the org has none of its own.
+ * candidate: it is what an org with none of its own uses, and is offered there.
  *
  * When nothing usable is stored (a new install before its first save, or a record type since
  * deactivated or deleted) the record type is detected: the active Account record types that
  * are neither person types nor named Household; one already used by an account first; then
  * Organization, Business_Account, Business and Default by developer name; then the first by
- * label; with none, `Master`. Detection only reads: it never creates, activates or shows a
- * record type.
+ * label; with none, Core's own `BarnCRM_Organization` while it is active, otherwise `Master`.
+ * `Master` works only there: every BarnCRM role gives Core's own record type, and the platform
+ * refuses the master record type Id for a user who can use another one. Detection only reads:
+ * it never creates, activates or shows a record type.
  */
 @NamespaceAccessible
 public with sharing class AccountKinds {
@@ -23,7 +25,7 @@ public with sharing class AccountKinds {
 	/** The setting's Core key. */
 	public static final String KEY_ORGANIZATION_RECORD_TYPE = 'Organization_Record_Type__c';
 
-	/** Core's own record type for organizations, given to nobody. */
+	/** Core's own record type for organizations, given by every BarnCRM role. */
 	public static final String SHIPPED_RECORD_TYPE = 'BarnCRM_Organization';
 
 	/** Developer names preferred, in this order, among the candidates detection weighs. */
@@ -48,9 +50,15 @@ public with sharing class AccountKinds {
 	private static List<Candidate> candidatesOverride;
 
 	/** Injected by the tests, in place of whether the running user can use the record type. */
-	@NamespaceAccessible
 	@TestVisible
 	public static Boolean usableOverride;
+
+	/**
+	 * Injected by the tests: false reads Core's own record type as deactivated, so the shape
+	 * where `Master` works can be tested in any org.
+	 */
+	@TestVisible
+	private static Boolean shippedActiveOverride;
 
 	private static String cachedDetection;
 
@@ -78,7 +86,8 @@ public with sharing class AccountKinds {
 
 	/**
 	 * The developer name of the organization record type in force, or `Master`. The stored
-	 * value when it is `Master` or still a candidate, otherwise the detected one. Never blank.
+	 * value when it is still a candidate, Core's own record type still active, or `Master`
+	 * where it works (noRecordTypeAllowed); otherwise the detected one. Never blank.
 	 */
 	@NamespaceAccessible
 	public static String organizationRecordTypeName() {
@@ -88,7 +97,7 @@ public with sharing class AccountKinds {
 			return cachedResolution;
 		}
 		String resolved;
-		if (NO_RECORD_TYPE.equalsIgnoreCase(stored)) {
+		if (NO_RECORD_TYPE.equalsIgnoreCase(stored) && noRecordTypeAllowed()) {
 			resolved = NO_RECORD_TYPE;
 		} else if (String.isNotBlank(stored) && (isCandidate(stored) || isShippedInForce(stored))) {
 			resolved = stored;
@@ -115,8 +124,8 @@ public with sharing class AccountKinds {
 	}
 
 	/**
-	 * The record type a new organization is created with, or null for no record type (a
-	 * stored `Master`, or an org with no candidate).
+	 * The record type a new organization is created with, or null for no record type (`Master`
+	 * in force: an org with no candidate whose copy of Core's own record type is deactivated).
 	 */
 	@NamespaceAccessible
 	public static Id organizationRecordTypeId() {
@@ -130,13 +139,12 @@ public with sharing class AccountKinds {
 
 	/**
 	 * Whether the running user can create organizations: always with No record type, otherwise
-	 * when their profile or a permission set gives them the chosen record type. BarnCRM's
-	 * permission sets give no Account record type, so an org that upgraded from a
-	 * version that shipped Organization must give it to its users itself, or choose another one.
-	 * Import, sample data and Health Check ask here, so the user is told why rather than the
+	 * when their profile or a permission set gives them the chosen record type. BarnCRM's roles
+	 * give Core's own `BarnCRM_Organization`; an org's own record type has to be given by the
+	 * org, on a profile or a permission set of its own.
+	 * Import, sample data and Org Checkup ask here, so the user is told why rather than the
 	 * platform refusing the save.
 	 */
-	@NamespaceAccessible
 	public static Boolean organizationRecordTypeUsable() {
 		if (usableOverride != null) {
 			return usableOverride;
@@ -150,7 +158,6 @@ public with sharing class AccountKinds {
 	}
 
 	/** The organization record type's label as Setup shows it, or its developer name. */
-	@NamespaceAccessible
 	public static String organizationRecordTypeLabel() {
 		Id recordTypeId = organizationRecordTypeId();
 		Schema.RecordTypeInfo info = recordTypeId == null
@@ -176,12 +183,14 @@ public with sharing class AccountKinds {
 	}
 
 	/**
-	 * What detection picks in this org now, whatever is stored. Read once per
+	 * What detection picks in this org now, whatever is stored: the ranked candidate, or with
+	 * none Core's own record type while it is active, otherwise `Master`. Read once per
 	 * transaction: it asks each candidate whether an account uses it.
 	 */
 	public static String detectOrganizationRecordType() {
 		if (cachedDetection == null) {
-			cachedDetection = rank(candidates());
+			List<Candidate> found = candidates();
+			cachedDetection = found.isEmpty() && shippedRecordType() != null ? SHIPPED_RECORD_TYPE : rank(found);
 		}
 		return cachedDetection;
 	}
@@ -212,17 +221,19 @@ public with sharing class AccountKinds {
 	}
 
 	/**
-	 * Whether "No record type" (`Master`) can be chosen: only when the org has no candidate.
-	 * Where a candidate exists, an account saved without a record type takes the creating
-	 * user's default record type, and the platform refuses the master record type Id for a
-	 * user who can use another one, so organizations made under `Master` would not count as
-	 * organizations. The Settings picker offers it, and the Settings save accepts it, only here.
+	 * Whether "No record type" (`Master`) can be chosen: only when the org has no candidate and
+	 * Core's own record type is not active. Where either can be used, an account saved without
+	 * a record type takes the creating user's default record type, and the platform refuses the
+	 * master record type Id for a user who can use another one (every BarnCRM role gives Core's
+	 * own), so organizations made under `Master` would fail or not count as organizations. The
+	 * Settings picker offers it, the Settings save accepts it, and a stored `Master` stays in
+	 * force, only here.
 	 */
 	public static Boolean noRecordTypeAllowed() {
-		if (candidatesOverride != null) {
-			return candidatesOverride.isEmpty();
-		}
-		return candidateRecordTypes().isEmpty();
+		Boolean noCandidate = candidatesOverride != null
+			? candidatesOverride.isEmpty()
+			: candidateRecordTypes().isEmpty();
+		return noCandidate && shippedRecordType() == null;
 	}
 
 	/** Whether this developer name is one of the candidates (case as Setup has it). */
@@ -243,9 +254,10 @@ public with sharing class AccountKinds {
 	 * a record type since deactivated, deleted or otherwise no longer a candidate. What install
 	 * and source deploy run (CorePostInstall), so the setting is never blank. The flag
 	 * `Account.Is_Organization_Account__c` is set from `isOrganization`, which reads a stale
-	 * value as the detected one (OrganizationFlagBatch). A stored `Master` is stale too once the
-	 * org has a candidate (see noRecordTypeAllowed). A candidate, and `Master` in an org with
-	 * none, the values an administrator can save, are never overwritten.
+	 * value as the detected one (OrganizationFlagBatch). A stored `Master` is stale too wherever
+	 * it does not work: the org has a candidate, or Core's own record type is active (see
+	 * noRecordTypeAllowed). A candidate, Core's own record type while active, and `Master` where
+	 * it works, the values an administrator can save, are never overwritten.
 	 */
 	public static void storeDetectedIfBlank() {
 		String stored = storedValue();
@@ -275,12 +287,14 @@ public with sharing class AccountKinds {
 
 	/**
 	 * The record types the setting offers: the candidates, and Core's own `BarnCRM_Organization`
-	 * while it is active and the org has no candidate or has chosen it.
+	 * while it is active and the org has no candidate (where detection picks it) or has chosen it.
 	 */
 	public static List<Schema.RecordTypeInfo> organizationChoices() {
 		List<Schema.RecordTypeInfo> choices = candidateRecordTypes();
 		Schema.RecordTypeInfo shipped = shippedRecordType();
-		if (shipped != null && (choices.isEmpty() || isShippedInForce(storedValue()))) {
+		// A test's injected candidates stand for the org's, here as in detection.
+		Boolean noCandidate = candidatesOverride != null ? candidatesOverride.isEmpty() : choices.isEmpty();
+		if (shipped != null && (noCandidate || isShippedInForce(storedValue()))) {
 			choices.add(shipped);
 		}
 		return choices;
@@ -288,6 +302,9 @@ public with sharing class AccountKinds {
 
 	/** Core's own record type for organizations when it is active here, else null. */
 	private static Schema.RecordTypeInfo shippedRecordType() {
+		if (shippedActiveOverride == false) {
+			return null;
+		}
 		Schema.RecordTypeInfo info = accountDescribe().getRecordTypeInfosByDeveloperName().get(SHIPPED_RECORD_TYPE);
 		return info != null && info.isActive() ? info : null;
 	}
@@ -300,7 +317,8 @@ public with sharing class AccountKinds {
 	/**
 	 * The detection order over candidates that are already filtered: those in use when
 	 * any is, otherwise all; within them the preferred developer names in order; otherwise the
-	 * first by label; with no candidate, `Master`.
+	 * first by label; with no candidate, `Master` (detectOrganizationRecordType weighs Core's own
+	 * record type before it).
 	 */
 	@TestVisible
 	private static String rank(List<Candidate> candidates) {
@@ -384,6 +402,7 @@ public with sharing class AccountKinds {
 		cachedDetection = null;
 		candidatesOverride = null;
 		usableOverride = null;
+		shippedActiveOverride = null;
 		resolvedFor = null;
 		cachedResolution = null;
 	}

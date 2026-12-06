@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Time of the nightly run</label>
+    <protected>true</protected>
+    <values><field>Setting_Key__c</field><value xsi:type="xsd:string">Nightly_Run_Hour__c</value></values>
+    <values><field>Settings_Object__c</field><value xsi:type="xsd:string">Rollup_Settings__c</value></values>
+    <values><field>Module__c</field><value xsi:type="xsd:string">Rollups</value></values>
+    <values><field>Section__c</field><value xsi:type="xsd:string">Rollups</value></values>
+    <values>
+        <field>Group__c</field>
+        <value xsi:type="xsd:string">Data</value>
+    </values>
+    <values>
+        <field>Box__c</field>
+        <value xsi:type="xsd:string">Rollup Processing</value>
+    </values>
+    <values><field>Data_Type__c</field><value xsi:type="xsd:string">Picklist</value></values>
+    <values><field>Picklist_Values__c</field><value xsi:type="xsd:string">0:12 AM (midnight);1:1 AM;2:2 AM</value></values>
+    <values><field>Description__c</field><value xsi:type="xsd:string">When the nightly run recalculates every Every night and Both total, in the time zone of the person who scheduled it. Only the small hours are offered, because later nightly steps (donor levels, reminders, the error digest) depend on fresh totals. Changing it moves the scheduled run straight away.</value></values>
+    <values><field>Sort_Order__c</field><value xsi:type="xsd:double">20</value></values>
+    <values><field>Help_Path__c</field><value xsi:type="xsd:string">rollups.md</value></values>
+    <values><field>Default_Value__c</field><value xsi:type="xsd:string">2</value></values>
+</CustomMetadata>

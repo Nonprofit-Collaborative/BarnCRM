@@ -1,12 +1,12 @@
 /**
- * Maria works through the guided assistant: she confirms how BarnCRM fits her
- * Nonprofit Cloud org, records her organization's name, answers the step a module adds,
- * skips a step, and starts again when she wants to.
+ * Maria works through Getting Started: she starts BarnCRM with the switches she wants, records
+ * her organization's name, answers the step a module adds, skips a step, and starts again when
+ * she wants to.
  *
  * Each test says which modules it runs with (`SetupAssistantTestExtension`), because Core is
  * tested both on its own and with Giving beside it.
  *
- * The permission the assistant checks is granted in setup, so the saving tests assert the
+ * The permission Getting Started checks is granted in setup, so the saving tests assert the
  * saving path itself, and David's refusal is asserted once, under `System.runAs`.
  */
 @IsTest(testFor='ApexClass:SetupAssistantController')
@@ -24,19 +24,18 @@ private class SetupAssistantControllerTest {
 	}
 
 	@IsTest
-	static void theCoexistenceStepNamesAnotherRollupTool() {
+	static void theHouseholdsStepNamesAnotherRollupTool() {
 		System.runAs(TestUsers.admin()) {
 			SettingDefinitionSelector.stubbedRows = new List<Setting_Definition__mdt>();
 			SetupAssistantTestExtension.useNone();
-			ModuleDetectionService.givingPresentOverride = false;
 			OtherRollupTools.overrideForTest(new Set<String>{ OtherRollupTools.ROLLUP_HELPER_NAMESPACE });
 
 			SetupAssistantController.SetupState state = SetupAssistantController.getState();
 
 			Assert.areEqual(
 				new List<String>{ BarnHelp.text('Core', 'Core_OtherRollupTools_RollupHelper') },
-				state.coexistence.otherRollupTools,
-				'Step two says Rollup Helper is a separate tool'
+				state.households.otherRollupTools,
+				'The Households step says Rollup Helper is a separate tool'
 			);
 		}
 	}
@@ -46,39 +45,27 @@ private class SetupAssistantControllerTest {
 		System.runAs(TestUsers.admin()) {
 			SettingDefinitionSelector.stubbedRows = new List<Setting_Definition__mdt>();
 			SetupAssistantTestExtension.useNone();
-			ModuleDetectionService.givingPresentOverride = false;
 
 			Test.startTest();
 			SetupAssistantController.SetupState state = SetupAssistantController.getState();
 			Test.stopTest();
 
-			Assert.areEqual(8, state.stepsTotal, 'Core alone has eight setup steps');
-			Assert.areEqual(8, state.steps.size(), 'Every step is sent to the page at once');
-			Assert.isNotNull(state.suite, 'Step one needs the suite and where Giving is');
-			Assert.isNotNull(state.coexistence, 'Step two needs what detection found');
+			Assert.areEqual(5, state.stepsTotal, 'Core alone has five steps');
+			Assert.areEqual(
+				new List<String>{ 'start', 'households', 'access', 'identity', 'data' },
+				keysOf(state.steps),
+				'Start BarnCRM, Households, Access, Organization and Bring In Data, in that order'
+			);
+			Assert.areEqual(
+				FeatureSwitchService.all().size(),
+				state.start.features.size(),
+				'Start BarnCRM offers every switch'
+			);
+			Assert.isNotNull(state.households, 'The Households step needs what detection found');
 			Assert.areEqual(
 				7,
 				stepByKey(state.steps, 'identity').fields.size(),
 				'The organization step carries the legal name and the six address parts'
-			);
-			// Besides Core and Rollup Builder: every module both editions offer, installed or not,
-			// and any other module whose probe object is here (no settings rows are stubbed).
-			Integer extras = 0;
-			for (BarnCRM_Module__mdt row : BarnCRM_Module__mdt.getAll().values()) {
-				if (
-					row.DeveloperName != 'Rollups' &&
-					row.DeveloperName != 'Giving' &&
-					(ModuleDetectionService.offeredIn(row, ModuleDetectionService.SUITE_STANDARD) ||
-					(String.isNotBlank(row.Probe_Object__c) &&
-					ModuleDetectionService.resolveObject(row.Probe_Object__c.trim()) != null))
-				) {
-					extras++;
-				}
-			}
-			Assert.areEqual(
-				2 + extras,
-				state.modules.size(),
-				'Before an edition is chosen, Core, Rollup Builder and the every-edition modules are listed, plus any module installed here, no other nonprofit module'
 			);
 			Assert.isNotNull(state.roles, 'The access step needs the roles it can give out');
 			Assert.isFalse(state.isComplete, 'A fresh org has not finished setup');
@@ -86,17 +73,7 @@ private class SetupAssistantControllerTest {
 	}
 
 	@IsTest
-	static void saysWhetherTheSampleDataPackageIsInstalled() {
-		System.runAs(TestUsers.admin()) {
-			ModuleDetectionService.installedOverride.put(ModuleDetectionService.MODULE_SAMPLE_DATA, false);
-			Assert.isFalse(SetupAssistantController.getState().sampleDataAvailable, 'Not installed');
-			ModuleDetectionService.installedOverride.put(ModuleDetectionService.MODULE_SAMPLE_DATA, true);
-			Assert.isTrue(SetupAssistantController.getState().sampleDataAvailable, 'Installed');
-		}
-	}
-
-	@IsTest
-	static void personAccountsAloneAreOfferedStandaloneOnly() {
+	static void theHouseholdsStepSaysWhatWasDetected() {
 		System.runAs(TestUsers.admin()) {
 			OrgShapeDetector.OrgShape shape = new OrgShapeDetector.OrgShape();
 			shape.hasPersonAccounts = true;
@@ -108,182 +85,204 @@ private class SetupAssistantControllerTest {
 
 			Assert.areEqual(
 				SetupAssistantService.SHAPE_PERSON_ACCOUNTS,
-				state.coexistence.detectedShape,
+				state.households.detectedShape,
 				'An org with Person Accounts is recognised by its shape'
 			);
 			Assert.areEqual(
-				SetupAssistantService.MODE_STANDALONE,
-				state.coexistence.recommendedMode,
-				'With no other product detected the recommendation names none'
-			);
-			Assert.areEqual(
-				new List<String>{ SetupAssistantService.MODE_STANDALONE },
-				state.coexistence.modes,
-				'And no product mode is offered: neither NPSP nor Nonprofit Cloud is in this org'
+				CoexistenceService.getMembershipMode(),
+				state.households.membershipMode,
+				'And the way of belonging in force is shown with it'
 			);
 		}
 	}
 
 	@IsTest
-	static void nonprofitCloudIsOfferedWhereItsObjectsAreFound() {
+	static void startBarnCrmSavesTheChoiceAndTheTickedSwitchesAndFinishesStepOne() {
 		System.runAs(TestUsers.admin()) {
-			OrgShapeDetector.OrgShape shape = new OrgShapeDetector.OrgShape();
-			shape.hasPersonAccounts = true;
-			shape.hasIndustriesNonprofit = true;
-			SetupAssistantService.stubbedShape = shape;
+			TestSettings.newInstall();
+			SettingStore.dmlAtLastSend = null;
 
 			Test.startTest();
-			SetupAssistantController.SetupState state = SetupAssistantController.getState();
+			SetupAssistantController.SetupState state = SetupAssistantController.startBarnCRM(
+				false,
+				new List<String>{ FeatureSwitchService.DATA_MANAGER, FeatureSwitchService.RELATIONSHIPS }
+			);
+			Integer dmlAtEnd = Limits.getDmlStatements();
 			Test.stopTest();
 
-			Assert.areEqual(
-				SetupAssistantService.MODE_NONPROFIT_CLOUD,
-				state.coexistence.recommendedMode,
-				'Nonprofit Cloud objects mean Nonprofit Cloud coexistence'
-			);
-			Assert.areEqual(
-				new List<String>{ SetupAssistantService.MODE_STANDALONE, SetupAssistantService.MODE_NONPROFIT_CLOUD },
-				state.coexistence.modes,
-				'Standalone and the detected product, and not NPSP, which is not here'
-			);
-		}
-	}
-
-	@IsTest
-	static void recommendsNpspCoexistenceWhenNpspIsInstalled() {
-		System.runAs(TestUsers.admin()) {
-			OrgShapeDetector.OrgShape shape = new OrgShapeDetector.OrgShape();
-			shape.hasNpsp = true;
-			SetupAssistantService.stubbedShape = shape;
-
-			Test.startTest();
-			String recommended = SetupAssistantService.recommendedMode();
-			Test.stopTest();
-
-			Assert.areEqual(
-				SetupAssistantService.MODE_NPSP,
-				recommended,
-				'An org with NPSP keeps the households it already has'
-			);
-		}
-	}
-
-	@IsTest
-	static void confirmsTheCoexistenceModeAndMarksStepOneDone() {
-		System.runAs(TestUsers.admin()) {
-			// The shipped Setting Definition rows, not an empty stub: the coexistence mode is an
-			// ordinary setting, and a save of a key with no row is refused.
-			Test.startTest();
-			SetupAssistantController.SetupState state = SetupAssistantController.applyCoexistence(
-				SetupAssistantService.MODE_STANDALONE
-			);
-			Test.stopTest();
-
-			Assert.isTrue(
-				stepByKey(state.steps, 'coexistence').completed,
-				'Confirming the mode is what finishes step one'
+			// The settings are sent last, after the switch records and the step's progress.
+			Assert.isNotNull(SettingStore.dmlAtLastSend, 'The settings were sent');
+			Assert.areEqual(SettingStore.dmlAtLastSend, dmlAtEnd, 'No record is written after the settings are sent');
+			Assert.isTrue(stepByKey(state.steps, 'start').completed, 'Start BarnCRM is done');
+			Assert.isTrue(SetupAssistantService.isStarted(), 'BarnCRM is started');
+			Assert.isFalse(ModuleDetectionService.showNonprofitModules(), 'The nonprofit modules choice is saved');
+			Assert.isTrue(FeatureSwitchService.isOn(FeatureSwitchService.DATA_MANAGER), 'A ticked switch is on');
+			Assert.isTrue(FeatureSwitchService.isOn(FeatureSwitchService.RELATIONSHIPS), 'So is the other');
+			Assert.isFalse(
+				FeatureSwitchService.isOn(FeatureSwitchService.AFFILIATIONS),
+				'An unticked switch stays off'
 			);
 			Assert.isNotNull(state.elapsedMinutes, 'The clock starts at the first change Maria makes');
 		}
 	}
 
 	@IsTest
-	static void savesTheNonprofitEditionAndFinishesStepOne() {
+	static void startBarnCrmWithEverySwitchUntickedStillFinishes() {
 		System.runAs(TestUsers.admin()) {
-			// The shipped Setting Definition rows: the suite is an ordinary setting.
-			SetupAssistantTestExtension.useNone();
-			ModuleDetectionService.givingPresentOverride = false;
+			TestSettings.newInstall();
 
 			Test.startTest();
-			SetupAssistantService.ensureStarted();
-			SettingsService.saveValues(new Map<String, Object>{ 'Suite__c' => ModuleDetectionService.SUITE_NONPROFIT });
-			SetupAssistantController.SetupState state = SetupAssistantController.getState();
+			SetupAssistantController.SetupState state = SetupAssistantController.startBarnCRM(true, new List<String>());
 			Test.stopTest();
 
-			Assert.isTrue(stepByKey(state.steps, 'suite').completed, 'Saving the edition is what finishes step one');
-			Assert.areEqual(
-				ModuleDetectionService.SUITE_NONPROFIT,
-				state.suite.currentSuite,
-				'The page is told what was saved'
-			);
-			Assert.isFalse(state.suite.giving.present, 'Giving is not installed by choosing it');
-			Assert.isTrue(
-				state.suite.giving.docsUrl.endsWith('/giving/README.md'),
-				'The step can say where to read about Giving'
-			);
-			Integer offered = 1;
-			for (BarnCRM_Module__mdt row : BarnCRM_Module__mdt.getAll().values()) {
-				if (ModuleDetectionService.offeredIn(row, ModuleDetectionService.SUITE_NONPROFIT)) {
-					offered++;
-				}
-			}
-			Assert.areEqual(
-				offered,
-				state.modules.size(),
-				'The modules step now offers Core and every module in the catalog'
-			);
-			Assert.areEqual(8, state.stepsTotal, 'No Giving step appears until Giving is installed');
+			Assert.isTrue(stepByKey(state.steps, 'start').completed, 'Step one is done');
+			Assert.isTrue(FeatureSwitchService.featuresOn().isEmpty(), 'No switch is on');
+			Assert.isTrue(ModuleDetectionService.showNonprofitModules(), 'The nonprofit modules show');
 		}
 	}
 
 	@IsTest
-	static void preselectsTheNonprofitEditionOnlyWhereSomethingSaysSo() {
+	static void startBarnCrmQueuesTheAccountTabSyncAndSchedulesTheNightlyRunOnce() {
 		System.runAs(TestUsers.admin()) {
-			SetupAssistantTestExtension.useNone();
-			SetupAssistantService.stubbedShape = new OrgShapeDetector.OrgShape();
-			ModuleDetectionService.givingPresentOverride = false;
+			TestSettings.neverSetUp();
+			SetupAssistantController.startNightlyInTests = true;
+			TestDataFactory.clearScheduledJobs(new List<String>{ NightlyJobs.jobName() });
+			ScheduledJobSelector.forget();
 
-			Test.startTest();
-			String onAFreshOrg = SetupAssistantController.getState().suite.recommendedSuite;
-			ModuleDetectionService.givingPresentOverride = true;
-			String withGiving = SetupAssistantController.getState().suite.recommendedSuite;
-			ModuleDetectionService.givingPresentOverride = false;
-			OrgShapeDetector.OrgShape npsp = new OrgShapeDetector.OrgShape();
-			npsp.hasNpsp = true;
-			SetupAssistantService.stubbedShape = npsp;
-			String withNpsp = SetupAssistantController.getState().suite.recommendedSuite;
-			Test.stopTest();
+			SetupAssistantController.startBarnCRM(true, new List<String>{ FeatureSwitchService.DATA_MANAGER });
+			Integer queued = Limits.getQueueableJobs();
+			Assert.isTrue(NightlyJobs.isScheduled(), 'Starting BarnCRM schedules the nightly run');
+			Assert.isTrue(queued > 0, 'The account tab sync is queued');
+			SetupAssistantController.startBarnCRM(true, new List<String>{ FeatureSwitchService.DATA_MANAGER });
 
-			Assert.isNull(onAFreshOrg, 'A fresh org is left to choose for itself');
-			Assert.areEqual(ModuleDetectionService.SUITE_NONPROFIT, withGiving, 'Giving here suggests it');
-			Assert.areEqual(ModuleDetectionService.SUITE_NONPROFIT, withNpsp, 'So does NPSP');
+			Assert.areEqual(
+				1,
+				[
+					SELECT COUNT()
+					FROM CronTrigger
+					WHERE CronJobDetail.Name = :NightlyJobs.jobName()
+				],
+				'Starting twice leaves one schedule'
+			);
 		}
 	}
 
 	@IsTest
-	static void refusesAModeItDoesNotKnow() {
+	static void startBarnCrmTakesBarnCrmPermissionsOffOtherProfiles() {
+		Id standardProfileId = TestUsers.standardProfileId();
+		Id permissionId = SetupObjectSelector.customPermissionId(HealthCheckService.MANAGE_SETTINGS);
+		Id grantId;
 		System.runAs(TestUsers.admin()) {
-			Boolean refused = false;
+			ProfilePermissionCleanup.managedForTest = true;
+			TestSettings.newInstall();
+			Id parentId = [
+				SELECT Id
+				FROM PermissionSet
+				WHERE IsOwnedByProfile = TRUE AND ProfileId = :standardProfileId
+				WITH SYSTEM_MODE
+				LIMIT 1
+			]
+			.Id;
+			SetupEntityAccess access = new SetupEntityAccess(ParentId = parentId, SetupEntityId = permissionId);
+			insert as system access;
+			grantId = access.Id;
+		}
+		System.runAs(TestUsers.admin()) {
+			Test.startTest();
+			SetupAssistantController.startBarnCRM(true, new List<String>{ FeatureSwitchService.DATA_MANAGER });
+			Test.stopTest();
+
+			Assert.areEqual(
+				0,
+				[SELECT COUNT() FROM SetupEntityAccess WHERE Id = :grantId WITH SYSTEM_MODE],
+				'Start BarnCRM queued the removal, which took the grant off the Standard User profile'
+			);
+		}
+	}
+
+	@IsTest
+	static void anUnknownSwitchKeepsNothing() {
+		System.runAs(TestUsers.admin()) {
+			TestSettings.newInstall();
+			Exception refused;
 
 			Test.startTest();
 			try {
-				SetupAssistantController.applyCoexistence('SomethingElse');
+				SetupAssistantController.startBarnCRM(false, new List<String>{ 'Rollups' });
 			} catch (AuraHandledException e) {
-				refused = true;
+				refused = e;
 			}
 			Test.stopTest();
 
-			Assert.isTrue(refused, 'A mode outside the three the plan names is refused');
+			Assert.areEqual(
+				BarnHelp.text('Core', 'Core_Feature_UnknownKeyError'),
+				refused.getMessage(),
+				'Maria sees a message she can act on'
+			);
+			Assert.isFalse(SetupAssistantService.isStarted(), 'And step one stays open');
 		}
 	}
 
 	@IsTest
-	static void refusesAProductModeWhereThatProductIsNotFound() {
+	static void nextCannotFinishStartBarnCrm() {
 		System.runAs(TestUsers.admin()) {
-			SetupAssistantService.stubbedShape = new OrgShapeDetector.OrgShape();
-			Boolean refused = false;
+			TestSettings.newInstall();
+			String message;
 
 			Test.startTest();
 			try {
-				SetupAssistantController.applyCoexistence(SetupAssistantService.MODE_NONPROFIT_CLOUD);
+				SetupAssistantController.completeStep(SetupAssistantService.STEP_START);
 			} catch (AuraHandledException e) {
-				refused = true;
+				message = e.getMessage();
 			}
 			Test.stopTest();
 
-			Assert.isTrue(refused, 'Nonprofit Cloud coexistence is not offered, so it is not accepted');
-			Assert.isNull(CoexistenceService.getCurrentMode(), 'And nothing was saved');
+			Assert.areEqual(
+				BarnHelp.text('Core', 'Core_SetupAssistant_StartFirstError'),
+				message,
+				'Only the Start BarnCRM button finishes step one'
+			);
+			Assert.isFalse(SetupAssistantService.isStarted(), 'Nothing was recorded');
 		}
+	}
+
+	@IsTest
+	static void theSettingsSaveCheckTriesOneSave() {
+		System.runAs(TestUsers.admin()) {
+			Test.startTest();
+			SetupAssistantController.SaveCheck check = SetupAssistantController.checkSettingsSave();
+			Test.stopTest();
+
+			Assert.isFalse(check.refused, 'Salesforce accepted the test save');
+			Assert.isNotNull(
+				SettingsService.coreText(SetupAssistantController.SAVE_CHECK_KEY),
+				'The check wrote its one setting'
+			);
+		}
+	}
+
+	@IsTest
+	static void theSettingsSaveCheckReportsARefusal() {
+		System.runAs(TestUsers.admin()) {
+			SettingStore.deployer = new RefusingDeployer();
+
+			Test.startTest();
+			SetupAssistantController.SaveCheck check = SetupAssistantController.checkSettingsSave();
+			Test.stopTest();
+
+			Assert.isTrue(check.refused, 'The page shows the one Setup step to turn on');
+			Assert.isNull(check.deploymentId, 'There is no deployment to follow');
+		}
+	}
+
+	/** Refuses every deployment, as Salesforce does while the Apex setting is off. */
+	private class RefusingDeployer implements SettingStore.Deployer {
+		public Id deploy(Metadata.DeployContainer container, Metadata.DeployCallback callback) {
+			throw new RefusedException('Deploy Metadata from Non-Certified Package Versions');
+		}
+	}
+
+	private class RefusedException extends Exception {
 	}
 
 	@IsTest
@@ -498,7 +497,7 @@ private class SetupAssistantControllerTest {
 			);
 			Test.stopTest();
 
-			Assert.areEqual(9, state.stepsTotal, 'The module step is counted');
+			Assert.areEqual(6, state.stepsTotal, 'The module step is counted');
 			Assert.isTrue(
 				stepByKey(state.steps, SetupAssistantTestExtension.STEP_KEY).completed,
 				'Choosing the record is what finishes the module step'
@@ -555,13 +554,10 @@ private class SetupAssistantControllerTest {
 			SettingDefinitionSelector.stubbedRows = new List<Setting_Definition__mdt>();
 
 			Test.startTest();
-			SetupAssistantController.SetupState state = SetupAssistantController.completeStep('modules');
+			SetupAssistantController.SetupState state = SetupAssistantController.completeStep('data');
 			Test.stopTest();
 
-			Assert.isTrue(
-				stepByKey(state.steps, 'modules').completed,
-				'Reading the module list is what finishes step six'
-			);
+			Assert.isTrue(stepByKey(state.steps, 'data').completed, 'Moving on from Bring In Data is what finishes it');
 		}
 	}
 
@@ -615,9 +611,9 @@ private class SetupAssistantControllerTest {
 				'Giving someone a role is what finishes step four'
 			);
 			Assert.areEqual(
-				new Set<String>(ModuleExtensions.modulesWithAccess()),
+				new Set<String>(ModuleAccessSyncs.installedWithAccess()),
 				new Set<String>(ModuleAccessSyncs.requested),
-				'Every module sync is queued, as the Access page does, so the role brings its module sets at once'
+				'Every installed module sync is queued, as the Access page does, so the role brings its module sets at once'
 			);
 		}
 	}
@@ -643,7 +639,7 @@ private class SetupAssistantControllerTest {
 	static void startsAgainWhenTheOrganizationChanges() {
 		System.runAs(TestUsers.admin()) {
 			SettingDefinitionSelector.stubbedRows = new List<Setting_Definition__mdt>();
-			SetupAssistantController.completeStep('modules');
+			SetupAssistantController.completeStep('data');
 
 			Test.startTest();
 			SetupAssistantController.SetupState state = SetupAssistantController.reset();
@@ -667,10 +663,11 @@ private class SetupAssistantControllerTest {
 			Test.startTest();
 			System.runAs(david) {
 				SetupAssistantController.SetupState state = SetupAssistantController.getState();
-				Assert.areEqual(8, state.steps.size(), 'David sees the same eight steps');
-				Assert.isFalse(state.canEdit, 'David may read the assistant but not change it');
+				Assert.areEqual(5, state.steps.size(), 'David sees the same five steps');
+				Assert.isFalse(state.canEdit, 'David may read Getting Started but not change it');
+				Assert.isTrue(state.start.features.isEmpty(), 'And is offered no switches');
 				try {
-					SetupAssistantController.completeStep('modules');
+					SetupAssistantController.completeStep('data');
 				} catch (AuraHandledException e) {
 					refused = true;
 					Assert.areEqual(
@@ -687,78 +684,39 @@ private class SetupAssistantControllerTest {
 	}
 
 	@IsTest
-	static void changesTheEditionFromTheConsoleAndAuditsIt() {
-		System.runAs(TestUsers.admin()) {
-			SettingsService.saveValues(new Map<String, Object>{ 'Suite__c' => ModuleDetectionService.SUITE_NONPROFIT });
-
-			Test.startTest();
-			SetupAssistantController.EditionModel before = SetupAssistantController.getEdition();
-			SetupAssistantController.EditionModel after = SetupAssistantController.changeEdition(
-				ModuleDetectionService.SUITE_STANDARD
-			);
-			Test.stopTest();
-
-			Assert.areEqual(ModuleDetectionService.SUITE_NONPROFIT, before.currentSuite, 'Read');
-			Assert.isTrue(before.canEdit, 'The admin may change it');
-			Assert.areEqual(
-				ModuleDetectionService.SUITE_STANDARD,
-				after.currentSuite,
-				'The console is told what was saved'
-			);
-			Boolean audited = false;
-			for (Setting_Change__c change : SettingChangeSelector.getRecent(10)) {
-				if (
-					change.Setting_Name__c != null &&
-					change.Setting_Name__c.endsWithIgnoreCase('Suite__c') &&
-					change.New_Value__c == ModuleDetectionService.SUITE_STANDARD
-				) {
-					audited = true;
-				}
-			}
-			Assert.isTrue(audited, 'The change is listed under Recent changes');
-		}
-	}
-
-	@IsTest
-	static void refusesAnUnknownEditionAndDavidsChange() {
+	static void davidCannotStartBarnCrmOrCheckTheSettingsSave() {
 		System.runAs(TestUsers.admin()) {
 			User david = buildDavid();
 			System.runAs(TestUsers.setupRunner()) {
 				insert as system david;
 			}
-			String unknownMessage;
-			String davidMessage;
-			Boolean davidMayEdit;
+			Integer refusals = 0;
 
 			Test.startTest();
-			try {
-				SetupAssistantController.changeEdition('Premium');
-			} catch (AuraHandledException e) {
-				unknownMessage = e.getMessage();
-			}
 			System.runAs(david) {
-				davidMayEdit = SetupAssistantController.getEdition().canEdit;
 				try {
-					SetupAssistantController.changeEdition(ModuleDetectionService.SUITE_NONPROFIT);
+					SetupAssistantController.startBarnCRM(true, new List<String>());
 				} catch (AuraHandledException e) {
-					davidMessage = e.getMessage();
+					refusals++;
+				}
+				try {
+					SetupAssistantController.checkSettingsSave();
+				} catch (AuraHandledException e) {
+					refusals++;
 				}
 			}
 			Test.stopTest();
 
-			Assert.areEqual(
-				BarnHelp.text('Core', 'Core_SuiteChoice_UnknownSuiteError'),
-				unknownMessage,
-				'Only the two stored values are accepted'
-			);
-			Assert.isFalse(davidMayEdit, 'David is not offered the change');
-			Assert.areEqual(
-				BarnHelp.text('Core', 'Core_Settings_PermissionRequiredError'),
-				davidMessage,
-				'And it is refused if he tries'
-			);
-			Assert.isNull(ModuleDetectionService.chosenSuite(), 'Nothing was saved');
+			Assert.areEqual(2, refusals, 'Both need Manage BarnCRM Settings');
 		}
+	}
+
+	private static List<String> keysOf(List<SetupAssistantService.Step> steps) {
+		List<String> keys = new List<String>();
+		for (SetupAssistantService.Step step : steps) {
+			keys.add(step.key);
+		}
+		return keys;
 	}
 
 	private static List<Setting_Definition__mdt> identityRows() {

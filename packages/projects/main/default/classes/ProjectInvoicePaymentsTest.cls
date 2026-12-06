@@ -32,6 +32,7 @@ private class ProjectInvoicePaymentsTest {
 	}
 
 	private static FakePayments online(Boolean turnedOn) {
+		ModuleSettings.setForTest('Projects_PSA_Enabled', true);
 		ModuleSettings.setForTest('Projects_Billing_Enabled', true);
 		ModuleSettings.setForTest('Projects_Online_Payments_Enabled', turnedOn);
 		SettingsService.clearCaches();

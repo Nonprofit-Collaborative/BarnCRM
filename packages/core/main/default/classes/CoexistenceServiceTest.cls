@@ -1,26 +1,15 @@
 /**
  * Tests for CoexistenceService.
  *
- * Maria's org decides the mode; the package only proposes one. These tests cover the
- * proposal, the confirmation, the refusal to overwrite a choice already made, and who is
- * allowed to make one.
+ * Maria's org decides how people belong to households; detection only proposes the flexible
+ * way while nobody has chosen. These tests cover the proposal, the refusal to overwrite a
+ * choice already made, and the switches that would strand a person.
  */
 @IsTest(testFor='ApexClass:CoexistenceService')
 private class CoexistenceServiceTest {
 	@TestSetup
 	static void createTestUser() {
 		TestUsers.admin();
-	}
-
-	@IsTest
-	static void modeIsNullUntilSomebodyConfirmsOne() {
-		System.runAs(TestUsers.admin()) {
-			System.assertEquals(
-				null,
-				CoexistenceService.getCurrentMode(),
-				'A fresh org has no confirmed coexistence mode.'
-			);
-		}
 	}
 
 	@IsTest
@@ -35,239 +24,66 @@ private class CoexistenceServiceTest {
 	}
 
 	@IsTest
-	static void npspOrgGetsNpspCoexistence() {
+	static void npspOrgKeepsTheSimpleWayAndSavesNothing() {
 		System.runAs(TestUsers.admin()) {
 			OrgShapeDetector.OrgShape shape = new OrgShapeDetector.OrgShape();
 			shape.hasNpsp = true;
 			OrgShapeDetector.overrideShape = shape;
 
 			Test.startTest();
-			String applied = CoexistenceService.applyRecommendedIfUnset();
+			String applied = CoexistenceService.applyDetectedMembershipIfUnset();
 			Test.stopTest();
 
-			System.assertEquals(CoexistenceService.MODE_NPSP, applied, 'NPSP org, NPSP coexistence.');
-			System.assertEquals(
-				CoexistenceService.MODE_NPSP,
-				CoexistenceService.getCurrentMode(),
-				'The recommendation is saved, not only returned.'
-			);
-			System.assertEquals(
-				CoexistenceService.MEMBERSHIP_CONTACT,
-				CoexistenceService.getMembershipMode(),
-				'NPSP coexistence keeps contact membership.'
+			System.assertEquals(CoexistenceService.MEMBERSHIP_CONTACT, applied, 'NPSP keeps contact membership.');
+			System.assert(
+				!CoexistenceService.membershipModeChosen(),
+				'A blank already means the simple way, so nothing is written.'
 			);
 		}
 	}
 
 	@IsTest
-	static void personAccountsOrgGetsJunctionMembershipWithTheMode() {
+	static void personAccountsOrgGetsJunctionMembership() {
 		System.runAs(TestUsers.admin()) {
 			OrgShapeDetector.OrgShape shape = new OrgShapeDetector.OrgShape();
 			shape.hasPersonAccounts = true;
 			OrgShapeDetector.overrideShape = shape;
 
 			Test.startTest();
-			String applied = CoexistenceService.applyRecommendedIfUnset();
+			String applied = CoexistenceService.applyDetectedMembershipIfUnset();
 			Test.stopTest();
 
-			System.assertEquals(
-				CoexistenceService.MODE_STANDALONE,
-				applied,
-				'Person Accounts alone name no other product, so the org is Standalone.'
-			);
+			System.assertEquals(CoexistenceService.MEMBERSHIP_JUNCTION, applied, 'Person Accounts need the junction.');
 			System.assertEquals(
 				CoexistenceService.MEMBERSHIP_JUNCTION,
 				CoexistenceService.getMembershipMode(),
-				'Person Accounts require junction membership, applied in the same save.'
+				'The proposal is saved, not only returned.'
 			);
 		}
 	}
 
 	@IsTest
-	static void aConfirmedModeIsNeverOverwritten() {
+	static void nonprofitCloudOrgGetsJunctionMembership() {
 		System.runAs(TestUsers.admin()) {
-			CoexistenceService.setMode(CoexistenceService.MODE_STANDALONE);
-
 			OrgShapeDetector.OrgShape shape = new OrgShapeDetector.OrgShape();
-			shape.hasNpsp = true;
+			shape.hasIndustriesNonprofit = true;
 			OrgShapeDetector.overrideShape = shape;
 
 			Test.startTest();
-			String applied = CoexistenceService.applyRecommendedIfUnset();
+			String wouldChoose = CoexistenceService.membershipDetectionWouldChoose();
+			String applied = CoexistenceService.applyDetectedMembershipIfUnset();
 			Test.stopTest();
 
-			System.assertEquals(
-				CoexistenceService.MODE_STANDALONE,
-				applied,
-				'Maria chose standalone: detection does not argue with her.'
-			);
+			System.assertEquals(CoexistenceService.MEMBERSHIP_JUNCTION, wouldChoose, 'What detection would write.');
+			System.assertEquals(CoexistenceService.MEMBERSHIP_JUNCTION, applied, 'And what it writes.');
 		}
 	}
 
 	@IsTest
-	static void setModeAcceptsEveryValidMode() {
-		System.runAs(TestUsers.admin()) {
-			CoexistenceService.setMode(CoexistenceService.MODE_NPSP);
-			System.assertEquals(
-				CoexistenceService.MODE_NPSP,
-				CoexistenceService.getCurrentMode(),
-				'NPSP coexistence can be chosen by hand.'
-			);
-
-			CoexistenceService.setMode(CoexistenceService.MODE_NONPROFIT_CLOUD);
-			System.assertEquals(
-				CoexistenceService.MODE_NONPROFIT_CLOUD,
-				CoexistenceService.getCurrentMode(),
-				'Nonprofit Cloud coexistence can be chosen by hand.'
-			);
-			System.assertEquals(
-				CoexistenceService.MEMBERSHIP_JUNCTION,
-				CoexistenceService.getMembershipMode(),
-				'Choosing Nonprofit Cloud by hand still brings junction membership with it.'
-			);
-		}
-	}
-
-	@IsTest
-	static void setModeRejectsAnythingElse() {
-		System.runAs(TestUsers.admin()) {
-			Boolean refused = false;
-			try {
-				CoexistenceService.setMode('Whatever');
-			} catch (CoexistenceService.CoexistenceException e) {
-				refused = true;
-				System.assert(e.getMessage().contains('Whatever'), 'The message names the value that was refused.');
-			}
-			System.assert(refused, 'An unknown mode is refused rather than saved.');
-		}
-	}
-
-	@IsTest
-	static void setModeRejectsBlank() {
-		System.runAs(TestUsers.admin()) {
-			Boolean refused = false;
-			try {
-				CoexistenceService.setMode(null);
-			} catch (CoexistenceService.CoexistenceException e) {
-				refused = true;
-			}
-			System.assert(refused, 'An empty mode is refused.');
-		}
-	}
-
-	@IsTest
-	static void applyModeAcceptsEveryValidMode() {
-		System.runAs(TestUsers.admin()) {
-			User maria = HealthCheckTestHelper.mariaWithManageSettings();
-
-			System.runAs(maria) {
-				CoexistenceService.applyMode(CoexistenceService.MODE_STANDALONE);
-				System.assertEquals(
-					CoexistenceService.MODE_STANDALONE,
-					CoexistenceService.getCurrentMode(),
-					'Standalone can be applied by an administrator.'
-				);
-
-				CoexistenceService.applyMode(CoexistenceService.MODE_NPSP);
-				System.assertEquals(
-					CoexistenceService.MODE_NPSP,
-					CoexistenceService.getCurrentMode(),
-					'NPSP coexistence can be applied by an administrator.'
-				);
-
-				CoexistenceService.applyMode(CoexistenceService.MODE_NONPROFIT_CLOUD);
-				System.assertEquals(
-					CoexistenceService.MODE_NONPROFIT_CLOUD,
-					CoexistenceService.getCurrentMode(),
-					'Nonprofit Cloud coexistence can be applied by an administrator.'
-				);
-			}
-
-		}
-	}
-
-	@IsTest
-	static void applyModeBringsJunctionMembershipWithNonprofitCloud() {
-		System.runAs(TestUsers.admin()) {
-			User maria = HealthCheckTestHelper.mariaWithManageSettings();
-
-			System.runAs(maria) {
-				System.assertEquals(
-					CoexistenceService.MEMBERSHIP_CONTACT,
-					CoexistenceService.getMembershipMode(),
-					'Membership starts in contact mode.'
-				);
-
-				CoexistenceService.applyMode(CoexistenceService.MODE_NONPROFIT_CLOUD);
-
-				System.assertEquals(
-					CoexistenceService.MEMBERSHIP_JUNCTION,
-					CoexistenceService.getMembershipMode(),
-					'Person Accounts require junction membership, applied in the same save.'
-				);
-			}
-
-		}
-	}
-
-	@IsTest
-	static void applyModeRejectsAnythingElse() {
-		System.runAs(TestUsers.admin()) {
-			User maria = HealthCheckTestHelper.mariaWithManageSettings();
-
-			System.runAs(maria) {
-				Boolean refused = false;
-				try {
-					CoexistenceService.applyMode('Whatever');
-				} catch (CoexistenceService.CoexistenceException e) {
-					refused = true;
-					System.assert(e.getMessage().contains('Whatever'), 'The message names the value that was refused.');
-				}
-				System.assert(refused, 'An unknown mode is refused rather than saved.');
-				System.assertEquals(
-					null,
-					CoexistenceService.getCurrentMode(),
-					'A refused value leaves the org without a mode rather than with a wrong one.'
-				);
-			}
-
-		}
-	}
-
-	@IsTest
-	static void applyModeRefusesSomeoneWithoutThePermission() {
-		System.runAs(TestUsers.admin()) {
-			User priya = HealthCheckTestHelper.priyaWithoutManageSettings();
-
-			System.runAs(priya) {
-				Boolean refused = false;
-				try {
-					CoexistenceService.applyMode(CoexistenceService.MODE_NPSP);
-				} catch (CoexistenceService.CoexistenceException e) {
-					refused = true;
-					System.assertEquals(
-						BarnHelp.text('Core', 'Core_HealthCheck_PermissionRequired'),
-						e.getMessage(),
-						'Priya is told what permission she needs and who to ask for it.'
-					);
-				}
-				System.assert(refused, 'Changing how the whole package behaves needs the permission.');
-				System.assertEquals(
-					null,
-					CoexistenceService.getCurrentMode(),
-					'Nothing was written on the way to being refused.'
-				);
-			}
-
-		}
-	}
-
-	@IsTest
-	static void anExplicitContactChoiceSurvivesNonprofitCloudDetection() {
+	static void anExplicitContactChoiceSurvivesDetection() {
 		System.runAs(TestUsers.admin()) {
 			// Maria's org has Person Accounts switched on but stores everyone as a contact, and
-			// she chose the simple way of belonging on purpose. Neither detection nor choosing
-			// the Nonprofit Cloud mode by hand is allowed to override that choice.
+			// she chose the simple way of belonging on purpose. Detection never overrides that.
 			SettingsService.saveValues(
 				new Map<String, Object>{
 					CoexistenceService.KEY_MEMBERSHIP_MODE => CoexistenceService.MEMBERSHIP_CONTACT
@@ -278,20 +94,13 @@ private class CoexistenceServiceTest {
 			OrgShapeDetector.overrideShape = shape;
 
 			Test.startTest();
-			CoexistenceService.applyRecommendedIfUnset();
-			System.assertEquals(
-				CoexistenceService.MEMBERSHIP_CONTACT,
-				CoexistenceService.getMembershipMode(),
-				'Detection proposes the flexible way only where nobody has chosen.'
-			);
-
-			CoexistenceService.setMode(CoexistenceService.MODE_NONPROFIT_CLOUD);
+			String applied = CoexistenceService.applyDetectedMembershipIfUnset();
 			Test.stopTest();
 
 			System.assertEquals(
-				CoexistenceService.MODE_NONPROFIT_CLOUD,
-				CoexistenceService.getCurrentMode(),
-				'The coexistence mode itself is still set.'
+				CoexistenceService.MEMBERSHIP_CONTACT,
+				applied,
+				'Detection proposes the flexible way only where nobody has chosen.'
 			);
 			System.assertEquals(
 				CoexistenceService.MEMBERSHIP_CONTACT,
@@ -366,7 +175,7 @@ private class CoexistenceServiceTest {
 	@IsTest
 	static void theHealthCheckFixIsRefusedWithTheSameReason() {
 		System.runAs(TestUsers.admin()) {
-			// The Health Check button goes through applyJunctionMembership, which has to carry
+			// The Org Checkup button goes through applyJunctionMembership, which has to carry
 			// the reason back as this class's own exception for the panel to show it.
 			HouseholdTestDataFactory.settings(HouseholdTestDataFactory.MODE_CONTACT);
 			Account household = HouseholdTestDataFactory.newHousehold('The Garcia Family');

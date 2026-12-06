@@ -179,13 +179,13 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **BarnCRM Settings**, **General**, **Features**, turn **Relationships** off and save. | Saved. |
+| 1 | Open **BarnCRM Settings**, **People and Households**, untick **Turn on relationships** and save. | "Your settings are saved." |
 | 2 | Open Harper Garcia and click the **Connections** tab. | There is no **Relationships** card; the other cards are there. |
 | 3 | Open the **Data Manager** tab and look at the import mappings card. | No **Relationships** mapping is listed. |
 | 4 | Open **Import** and look at the templates offered. | No **Relationships** template is offered. |
-| 5 | Open **BarnCRM Settings**, **People and Households**, then **General**, **Custom Metadata**. | No **Relationships** box and no **Relationship types** list. |
+| 5 | Open **BarnCRM Settings**, **People and Households**, then **General**, **Custom Metadata**. | **Turn on relationships** shows unticked, with no other **Relationships** box, and there is no **Relationship types** list. |
 | 6 | Open **Sample Data** in **BarnCRM Settings**, **General**. | The counts show no **Relationships** tile. |
-| 7 | Turn **Relationships** back on and save. Repeat steps 2 to 4 and 6. | The card, the mapping, the template and the tile are back; Harper's Luis line is still **Spouse**. |
+| 7 | Tick **Turn on relationships** again and save. Repeat steps 2 to 4 and 6. | The card, the mapping, the template and the tile are back; Harper's Luis line is still **Spouse**. |
 
 **Cleanup:** leave **Relationships** on (step 7).
 
@@ -196,10 +196,10 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **BarnCRM Settings**, **General**, **Features**, turn **Affiliations** off and save. | Saved. |
+| 1 | Open **BarnCRM Settings**, **People and Households**, untick **Turn on affiliations** and save. | "Your settings are saved." |
 | 2 | Open Harper Garcia, then an organization, then the same records in the Fundraising, Programs and Volunteers apps. | The **Affiliations** card is gone on every page; the **Addresses** card is still there. |
-| 3 | Open **Automation**. | The Affiliations automation row is still listed (rows are never hidden), and under its description reads "Stopped: its feature is turned off in BarnCRM Settings, General, Features." |
-| 4 | Turn **Affiliations** back on and turn **Addresses** off. Repeat step 2. | The **Affiliations** card is back and the **Addresses** card is gone on every page. |
-| 5 | Turn **Addresses** back on. | The **Addresses** card is back. |
+| 3 | Open **Automation**. | The Affiliations automation row is still listed (rows are never hidden), switched off, and under its description reads "Stopped: its feature's switch is turned off in BarnCRM Settings. It runs again when the switch is turned on." |
+| 4 | Tick **Turn on affiliations** again, and on **Addresses** untick **Turn on addresses**; save. Open **Automation**, then repeat step 2. | The Affiliations automation row is switched on again. The **Affiliations** card is back and the **Addresses** card is gone on every page. |
+| 5 | Tick **Turn on addresses** again and save. | The **Addresses** card is back. |
 
 **Cleanup:** leave both features on (step 5).

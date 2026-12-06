@@ -1,7 +1,7 @@
 /**
  * An optional second seam for a module that also implements `PersonErasureExtension` and needs to
- * know an erasure is under way before Core changes anything. Contact Point Sync uses it to hold off its address copies while Core
- * deletes the person's addresses and ends their memberships, then copies once.
+ * know an erasure is under way before Core changes anything. A module uses it to hold off its own work while Core
+ * deletes the person's addresses and ends their memberships, then does it once.
  *
  * Asked only after every check has passed and only for the real run or the preview, never for a
  * refused erasure. `afterErase` is always asked once the run ends, whether it succeeded or not,

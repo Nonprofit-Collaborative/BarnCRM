@@ -1,8 +1,8 @@
 /**
  * The household catch-up (feature switches): when household upkeep is turned on, gives
  * a household to every person added while it was off, exactly as the triggers would have on
- * insert. `FeatureSwitchService.turnOn` queues it once, the moment the feature
- * goes on.
+ * insert. `SettingsService.afterSaved` queues it once, each time the switch goes on, once the
+ * save is in effect: the job reads the switch, so it must not start before the switch reads as on.
  *
  * It runs as two jobs over two objects, because one batch reads one object. The contact job
  * always runs. The person account job is queued only in an org that stores people as accounts,

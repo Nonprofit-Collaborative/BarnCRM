@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>Core_DuplicateManagement_ReasonSameHousehold</fullName>
+        <categories>DuplicateManagement</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Why a pair is proposed: the same name in one household</shortDescription>
+        <value>Same name in the same household</value>
+    </labels>
+    <labels>
+        <fullName>Core_DuplicateManagement_ReasonSimilarNames</fullName>
+        <categories>DuplicateManagement</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Why a pair is proposed; {0} is a percent, {1} what they share</shortDescription>
+        <value>Similar names ({0}%) and the same {1}</value>
+    </labels>
+    <labels>
+        <fullName>Core_DuplicateManagement_SharedPhone</fullName>
+        <categories>DuplicateManagement</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>What two similar names share, inside a sentence</shortDescription>
+        <value>phone number</value>
+    </labels>
+    <labels>
+        <fullName>Core_AutoMerge_RunNotice</fullName>
+        <categories>DuplicateManagement</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Bell notification title: an auto-merge finished</shortDescription>
+        <value>Auto-Merge Finished</value>
+    </labels>
+    <labels>
+        <fullName>Core_AutoMerge_UndoNotice</fullName>
+        <categories>DuplicateManagement</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Bell notification title: an undo finished</shortDescription>
+        <value>Auto-Merge Undo Finished</value>
+    </labels>
+    <labels>
+        <fullName>Core_AutoMerge_Tab</fullName>
+        <categories>DuplicateManagement</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Duplicate Manager: name of the auto-merge tab</shortDescription>
+        <value>Auto-Merge</value>
+    </labels>
+    <labels>
+        <fullName>Core_AutoMerge_Preview</fullName>
+        <categories>DuplicateManagement</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Auto-Merge button: list the pairs</shortDescription>
+        <value>Preview Exact Matches</value>
+    </labels>
+    <labels>
+        <fullName>Core_AutoMerge_PreviewHeading</fullName>
+        <categories>DuplicateManagement</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Auto-Merge heading; {0} is the number of pairs</shortDescription>
+        <value>Pairs To Merge ({0})</value>
+    </labels>
+    <labels>
+        <fullName>Core_AutoMerge_Keep</fullName>
+        <categories>DuplicateManagement</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Auto-Merge: before the kept person's name</shortDescription>
+        <value>Keep:</value>
+    </labels>
+    <labels>
+        <fullName>Core_AutoMerge_MergeAway</fullName>
+        <categories>DuplicateManagement</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Auto-Merge: before the merged-away person's name</shortDescription>
+        <value>Merge away:</value>
+    </labels>
+    <labels>
+        <fullName>Core_AutoMerge_Change</fullName>
+        <categories>DuplicateManagement</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>One value that changes; {0} field label, {1} before, {2} after</shortDescription>
+        <value>{0}: {1} becomes {2}</value>
+    </labels>
+    <labels>
+        <fullName>Core_AutoMerge_MergeButton</fullName>
+        <categories>DuplicateManagement</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Auto-Merge button; {0} is the number of pairs</shortDescription>
+        <value>Merge {0} Pairs</value>
+    </labels>
+    <labels>
+        <fullName>Core_AutoMerge_ConfirmHeading</fullName>
+        <categories>DuplicateManagement</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Auto-Merge confirm window heading</shortDescription>
+        <value>Merge Exact Matches</value>
+    </labels>
+    <labels>
+        <fullName>Core_AutoMerge_UndoHeading</fullName>
+        <categories>DuplicateManagement</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Undo confirm window heading</shortDescription>
+        <value>Undo This Run</value>
+    </labels>
+    <labels>
+        <fullName>OrgOptimizer_Access_AddOnArchiveAdmin</fullName>
+        <categories>Access</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Access page: what Archive Admin grants</shortDescription>
+        <value>See records archived to the big object, for someone who is not a BarnCRM Admin. Each archived record shows every field the person who archived it could read. Add BarnCRM Bulk Delete as well to run archive rules and restore records.</value>
+    </labels>
+</CustomLabels>

@@ -1,5 +1,5 @@
 /**
- * The Connections section of Super Connector. Thin: the rules live in `ConnectorConnections`. Granted only by BarnCRM Connector
+ * The Connections section of Integration Builder. Thin: the rules live in `ConnectorConnections`. Granted only by BarnCRM Integration Builder
  * Admin, never by a guest or user-level set, and exposed by no Visualforce page or REST
  * resource (F3).
  *

@@ -2,7 +2,8 @@
  * Finds the public page extensions modules installed:
  * event pages, volunteer shift pages and appeal donation pages, each
  * registered in its module's catalog row (`ModuleExtensions`). A failure is logged and answered
- * as "no page": a public address never shows an error's detail.
+ * as "no page": a public address never shows an error's detail. A module turned off in the
+ * Module Manager is passed over, so its pages answer as "no page" too.
  */
 @NamespaceAccessible
 public with sharing class PublicPageExtensions {
@@ -128,10 +129,18 @@ public with sharing class PublicPageExtensions {
 		return null;
 	}
 
+	/**
+	 * The extensions of installed modules that are on: a module turned off in the Module Manager
+	 * serves no public page, list or checkout until it is turned on again.
+	 */
 	private static List<PublicPageExtension> installed() {
+		Set<String> off = ModuleManagerService.turnedOff();
 		List<PublicPageExtension> found = new List<PublicPageExtension>();
-		for (Object extension : ModuleExtensions.all(PublicPageExtension.class)) {
-			found.add((PublicPageExtension) extension);
+		Map<String, Object> byModule = ModuleExtensions.byModule(PublicPageExtension.class);
+		for (String moduleKey : byModule.keySet()) {
+			if (!off.contains(moduleKey.toLowerCase())) {
+				found.add((PublicPageExtension) byModule.get(moduleKey));
+			}
 		}
 		return found;
 	}

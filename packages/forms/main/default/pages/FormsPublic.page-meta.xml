@@ -4,7 +4,8 @@
   <availableInTouch>false</availableInTouch>
   <confirmationTokenRequired>false</confirmationTokenRequired>
   <description>
-    Public form page for a Salesforce Site: add it to the Site and give the guest user Forms Public
+    Public form page for a Salesforce Site: add it to the Site and give the guest user Form Builder
+    Public
     Guest.
   </description>
   <label>FormsPublic</label>
