@@ -14,7 +14,7 @@ private class ArchiveViewerTest {
 	@TestSetup
 	// runs-as: deploying user (creates the test users themselves)
 	static void createUsers() {
-		TestUsers.admin();
+		TestUsers.adminWith('Archive_Admin');
 		archivist();
 	}
 
@@ -79,7 +79,7 @@ private class ArchiveViewerTest {
 	);
 
 	private static User archivist() {
-		return TestUsers.withPermissionSets(new List<String>{ TestUsers.CORE_ADMIN, 'BarnCRM_Bulk_Delete' });
+		return TestUsers.withPermissionSets(new List<String>{ TestUsers.CORE_ADMIN, 'BarnCRM_Bulk_Delete', 'Archive_Admin' });
 	}
 
 	private static Integer drain() {
@@ -105,7 +105,7 @@ private class ArchiveViewerTest {
 	/** Archives two volunteers who report to a staff person, then deletes the staff person. */
 	private static ArchiveStoreMemory archiveVolunteers() {
 		Contact staff;
-		System.runAs(TestUsers.admin()) {
+		System.runAs(TestUsers.adminWith('Archive_Admin')) {
 			DataProtectedFields.useTargetsForTest(new Map<String, Set<String>>());
 			BigObjectArchiveJob.childObjectsForTest = new Set<String>{ 'Contact' };
 			staff = TestDataFactory.person(new Contact(LastName = 'Staff Person', Title = 'Staff'));
@@ -124,7 +124,7 @@ private class ArchiveViewerTest {
 				.start(new ArchiveRun(null, 'Old Volunteers', VOLUNTEERS, 'Contact', 2));
 			drain();
 		}
-		System.runAs(TestUsers.admin()) {
+		System.runAs(TestUsers.adminWith('Archive_Admin')) {
 			delete as system staff;
 		}
 		System.Assert.areEqual(2, store.rowsByKey.size(), 'Two rows archived');
@@ -183,7 +183,7 @@ private class ArchiveViewerTest {
 				System.Assert.isTrue(refused.getMessage().contains('BarnCRM Admin'), refused.getMessage());
 			}
 		}
-		System.runAs(TestUsers.admin()) {
+		System.runAs(TestUsers.adminWith('Archive_Admin')) {
 			System.Assert.isFalse(ArchiveViewerService.canRestore(), 'Restoring also needs Bulk Delete Records');
 			try {
 				ArchiveViewerService.restore('Contact', new List<String>{ '1|003' });
@@ -367,7 +367,7 @@ private class ArchiveViewerTest {
 				row('Account', at, '001000000000002AAA', null)
 			}
 		);
-		System.runAs(TestUsers.admin()) {
+		System.runAs(TestUsers.adminWith('Archive_Admin')) {
 			BigObjectArchiveJob.addToCount(2);
 		}
 		Id jobId;

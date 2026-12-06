@@ -11,15 +11,15 @@
 private class FieldUtilizationControllerTest {
 	@TestSetup
 	static void createTestUser() {
-		TestUsers.admin();
+		TestUsers.adminWith('Org_Optimizer_Admin');
 		// Holds the Manage BarnCRM Settings permission and reads the counted object (Staff), but
 		// has no delete access on the snapshots. Without read access on the object she would be
 		// refused for that instead: a Standard User profile need not grant it.
-		System.runAs(TestUsers.admin()) {
+		System.runAs(TestUsers.adminWith('Org_Optimizer_Admin')) {
 			User dana = TestDataFactory.createUser('DanaNoDelete', new List<String>{ 'BarnCRM_Staff' });
 			SettingsTestPermissions.grantTo('Snapshot_No_Delete_Test', dana.Id);
 			// Built once for the class rather than in every test that runs as her.
-			TestDataFactory.createUser('Maria', new List<String>{ 'BarnCRM_Admin' });
+			TestDataFactory.createUser('Maria', new List<String>{ 'BarnCRM_Admin', 'Org_Optimizer_Admin' });
 		}
 	}
 
@@ -82,7 +82,7 @@ private class FieldUtilizationControllerTest {
 
 	@IsTest
 	static void everyFilledValueIsCountedAcross200Records() {
-		System.runAs(TestUsers.admin()) {
+		System.runAs(TestUsers.adminWith('Org_Optimizer_Admin')) {
 			FieldUtilizationController.Plan planned;
 			FieldUtilizationController.Chunk chunk;
 			System.runAs(maria()) {
@@ -125,7 +125,7 @@ private class FieldUtilizationControllerTest {
 
 	@IsTest
 	static void eachRecordTypeIsCountedOnItsOwn() {
-		System.runAs(TestUsers.admin()) {
+		System.runAs(TestUsers.adminWith('Org_Optimizer_Admin')) {
 			FieldUtilizationController.Chunk chunk;
 			System.runAs(maria()) {
 				List<Account> accounts = new List<Account>();
@@ -157,7 +157,7 @@ private class FieldUtilizationControllerTest {
 
 	@IsTest
 	static void theRecordTypeFieldItselfIsCountedWithoutAnError() {
-		System.runAs(TestUsers.admin()) {
+		System.runAs(TestUsers.adminWith('Org_Optimizer_Admin')) {
 			FieldUtilizationController.Chunk chunk;
 			System.runAs(maria()) {
 				List<Account> accounts = new List<Account>();
@@ -183,7 +183,7 @@ private class FieldUtilizationControllerTest {
 
 	@IsTest
 	static void aLongTextFieldIsSampledOnRecentRecords() {
-		System.runAs(TestUsers.admin()) {
+		System.runAs(TestUsers.adminWith('Org_Optimizer_Admin')) {
 			String description = Account.Description.getDescribe().getName();
 			FieldUtilizationController.Chunk chunk;
 			System.runAs(maria()) {
@@ -208,7 +208,7 @@ private class FieldUtilizationControllerTest {
 
 	@IsTest
 	static void anObjectOverTheSizeLimitIsNotCounted() {
-		System.runAs(TestUsers.admin()) {
+		System.runAs(TestUsers.adminWith('Org_Optimizer_Admin')) {
 			FieldUtilizationService.sizeLimit = 100;
 			FieldUtilizationController.Plan planned;
 			String refusal;
@@ -233,7 +233,7 @@ private class FieldUtilizationControllerTest {
 
 	@IsTest
 	static void savedCountsComeBackAsThePreviousCount() {
-		System.runAs(TestUsers.admin()) {
+		System.runAs(TestUsers.adminWith('Org_Optimizer_Admin')) {
 			Integer saved;
 			FieldUtilizationController.Plan planned;
 			System.runAs(maria()) {
@@ -267,7 +267,7 @@ private class FieldUtilizationControllerTest {
 
 	@IsTest
 	static void saveLeavesOutRowsDescribeDoesNotKnowAndCapsFilled() {
-		System.runAs(TestUsers.admin()) {
+		System.runAs(TestUsers.adminWith('Org_Optimizer_Admin')) {
 			Integer saved;
 			System.runAs(maria()) {
 				List<FieldUtilizationController.CountRow> rows = new List<FieldUtilizationController.CountRow>();
@@ -304,7 +304,7 @@ private class FieldUtilizationControllerTest {
 
 	@IsTest
 	static void unknownObjectsAndOversizedChunksAreRefused() {
-		System.runAs(TestUsers.admin()) {
+		System.runAs(TestUsers.adminWith('Org_Optimizer_Admin')) {
 			String unknown;
 			String oversized;
 			System.runAs(maria()) {
@@ -334,7 +334,7 @@ private class FieldUtilizationControllerTest {
 
 	@IsTest
 	static void someoneWithoutThePermissionCannotCount() {
-		System.runAs(TestUsers.admin()) {
+		System.runAs(TestUsers.adminWith('Org_Optimizer_Admin')) {
 			User david = TestDataFactory.createUser('David', new List<String>{ 'BarnCRM_Staff' });
 			String refusal;
 			System.runAs(david) {
@@ -347,7 +347,7 @@ private class FieldUtilizationControllerTest {
 
 	@IsTest
 	static void thePickerOffersWhatFindOffersButNotTheSnapshots() {
-		System.runAs(TestUsers.admin()) {
+		System.runAs(TestUsers.adminWith('Org_Optimizer_Admin')) {
 			List<FieldUtilizationController.Option> options;
 			System.runAs(maria()) {
 				options = FieldUtilizationController.listObjects();
@@ -380,7 +380,7 @@ private class FieldUtilizationControllerTest {
 
 	@IsTest
 	static void formulaAndAutomaticFieldsAreLeftOutButCheckboxesAreCounted() {
-		System.runAs(TestUsers.admin()) {
+		System.runAs(TestUsers.adminWith('Org_Optimizer_Admin')) {
 			Set<String> counted = FieldUtilizationService.countableFieldsByName(
 					Field_Utilization_Snapshot__c.SObjectType.getDescribe(SObjectDescribeOptions.DEFERRED)
 				)
@@ -516,7 +516,7 @@ private class FieldUtilizationControllerTest {
 		String status = Import_Batch__c.Status__c.getDescribe().getName();
 		String dryRun = Import_Batch__c.Is_Dry_Run__c.getDescribe().getName();
 		String fileName = Import_Batch__c.File_Name__c.getDescribe().getName();
-		System.runAs(TestUsers.admin()) {
+		System.runAs(TestUsers.adminWith('Org_Optimizer_Admin')) {
 			FieldUtilizationController.Chunk chunk;
 			System.runAs(maria()) {
 				List<Import_Batch__c> batches = new List<Import_Batch__c>();
@@ -583,7 +583,7 @@ private class FieldUtilizationControllerTest {
 
 	@IsTest
 	static void historyListsEachSaveNewestFirstEvenWhenTwoShareAnHour() {
-		System.runAs(TestUsers.admin()) {
+		System.runAs(TestUsers.adminWith('Org_Optimizer_Admin')) {
 			User person = maria();
 			FieldUtilizationController.History listed;
 			System.runAs(person) {
@@ -620,7 +620,7 @@ private class FieldUtilizationControllerTest {
 
 	@IsTest
 	static void historyListsAtMostTheNewest50() {
-		System.runAs(TestUsers.admin()) {
+		System.runAs(TestUsers.adminWith('Org_Optimizer_Admin')) {
 			FieldUtilizationController.History listed;
 			System.runAs(maria()) {
 				List<Field_Utilization_Snapshot__c> rows = new List<Field_Utilization_Snapshot__c>();
@@ -639,7 +639,7 @@ private class FieldUtilizationControllerTest {
 
 	@IsTest
 	static void historyIsEmptyWhenNothingWasSaved() {
-		System.runAs(TestUsers.admin()) {
+		System.runAs(TestUsers.adminWith('Org_Optimizer_Admin')) {
 			FieldUtilizationController.History listed;
 			System.runAs(maria()) {
 				listed = FieldUtilizationController.getHistory(DISMISSAL);
@@ -651,7 +651,7 @@ private class FieldUtilizationControllerTest {
 
 	@IsTest
 	static void aChosenSnapshotsRowsComeBackAsCountRows() {
-		System.runAs(TestUsers.admin()) {
+		System.runAs(TestUsers.adminWith('Org_Optimizer_Admin')) {
 			List<FieldUtilizationController.CountRow> rows;
 			List<FieldUtilizationController.CountRow> none;
 			System.runAs(maria()) {
@@ -672,7 +672,7 @@ private class FieldUtilizationControllerTest {
 
 	@IsTest
 	static void deletingASnapshotRemovesOnlyThatSave() {
-		System.runAs(TestUsers.admin()) {
+		System.runAs(TestUsers.adminWith('Org_Optimizer_Admin')) {
 			Integer deleted;
 			System.runAs(maria()) {
 				insert new List<Field_Utilization_Snapshot__c>{
@@ -697,7 +697,7 @@ private class FieldUtilizationControllerTest {
 
 	@IsTest
 	static void someoneWithoutDeleteAccessCannotDeleteASnapshot() {
-		System.runAs(TestUsers.admin()) {
+		System.runAs(TestUsers.adminWith('Org_Optimizer_Admin')) {
 			User dana = [SELECT Id FROM User WHERE LastName = 'DanaNoDelete' LIMIT 1];
 			System.runAs(maria()) {
 				insert savedRow(FIRST_OF_MONTH, REASON, 60, 100);
@@ -722,7 +722,7 @@ private class FieldUtilizationControllerTest {
 
 	@IsTest
 	static void historyCallsNeedThePermission() {
-		System.runAs(TestUsers.admin()) {
+		System.runAs(TestUsers.adminWith('Org_Optimizer_Admin')) {
 			User david = TestDataFactory.createUser('David', new List<String>{ 'BarnCRM_Staff' });
 			List<String> refusals = new List<String>();
 			System.runAs(david) {
@@ -756,7 +756,7 @@ private class FieldUtilizationControllerTest {
 
 	@IsTest
 	static void anOnDemandCountSendsNoJobNotice() {
-		System.runAs(TestUsers.admin()) {
+		System.runAs(TestUsers.adminWith('Org_Optimizer_Admin')) {
 			SettingsService.setForTest('Job_Notifications__c', true);
 
 			// Field Usage counts on demand on its own section: the count runs

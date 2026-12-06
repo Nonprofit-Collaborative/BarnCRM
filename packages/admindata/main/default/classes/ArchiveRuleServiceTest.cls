@@ -10,7 +10,7 @@ private class ArchiveRuleServiceTest {
 	@TestSetup
 	// runs-as: deploying user (creates the test users themselves)
 	static void createUsers() {
-		TestUsers.admin();
+		TestUsers.adminWith('Archive_Admin');
 		archivist();
 	}
 
@@ -34,7 +34,7 @@ private class ArchiveRuleServiceTest {
 	);
 
 	private static User archivist() {
-		return TestUsers.withPermissionSets(new List<String>{ TestUsers.CORE_ADMIN, 'BarnCRM_Bulk_Delete' });
+		return TestUsers.withPermissionSets(new List<String>{ TestUsers.CORE_ADMIN, 'BarnCRM_Bulk_Delete', 'Archive_Admin' });
 	}
 
 	/** Runs start without the backup before them: these tests drive the archive alone. */
@@ -68,7 +68,7 @@ private class ArchiveRuleServiceTest {
 
 	@IsTest
 	static void rulePanelSavesPreviewsAndRuns() {
-		System.runAs(TestUsers.admin()) {
+		System.runAs(TestUsers.adminWith('Archive_Admin')) {
 			makePeople(2);
 			skipBackups();
 		}
@@ -134,7 +134,7 @@ private class ArchiveRuleServiceTest {
 	 */
 	@IsTest
 	static void aRuleThatEmptiesTheRecycleBinNeedsTheCountAndSaysSo() {
-		System.runAs(TestUsers.admin()) {
+		System.runAs(TestUsers.adminWith('Archive_Admin')) {
 			makePeople(2);
 			skipBackups();
 		}
@@ -184,7 +184,7 @@ private class ArchiveRuleServiceTest {
 
 	@IsTest
 	static void aRuleStillRunningIsNotStartedAgain() {
-		System.runAs(TestUsers.admin()) {
+		System.runAs(TestUsers.adminWith('Archive_Admin')) {
 			makePeople(2);
 			skipBackups();
 		}
@@ -236,7 +236,7 @@ private class ArchiveRuleServiceTest {
 
 	@IsTest
 	static void nightlyStepStartsDueRules() {
-		System.runAs(TestUsers.admin()) {
+		System.runAs(TestUsers.adminWith('Archive_Admin')) {
 			makePeople(2);
 			skipBackups();
 		}
@@ -290,7 +290,7 @@ private class ArchiveRuleServiceTest {
 	static void aScheduledRuleWhoseOwnerLeftOrLostAccessIsSkipped() {
 		User leaver;
 		User staff;
-		System.runAs(TestUsers.admin()) {
+		System.runAs(TestUsers.adminWith('Archive_Admin')) {
 			leaver = TestUsers.onRunningProfileWith(
 				'Leaver',
 				new List<String>{ TestUsers.CORE_ADMIN, 'BarnCRM_Bulk_Delete' }
@@ -304,7 +304,7 @@ private class ArchiveRuleServiceTest {
 		}
 		Saved_Query__c leaverRule = dailyRule('Leaver Rule', leaver.Id);
 		Saved_Query__c staffRule = dailyRule('Staff Rule', staff.Id);
-		System.runAs(TestUsers.admin()) {
+		System.runAs(TestUsers.adminWith('Archive_Admin')) {
 			makePeople(2);
 			insert as system new List<Saved_Query__c>{ leaverRule, staffRule };
 		}

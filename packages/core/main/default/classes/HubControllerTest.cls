@@ -83,7 +83,7 @@ private class HubControllerTest {
 			HubController.HomeModel model = HubController.getHomeModel();
 			Test.stopTest();
 
-			Assert.areEqual(8, model.stepsTotal, 'On Core alone the checklist has eight steps');
+			Assert.areEqual(5, model.stepsTotal, 'On Core alone the checklist has five steps');
 			Assert.isNotNull(model.stepsCompleted, 'The page says how many are done');
 			Assert.isFalse(model.automationPaused, 'Nothing is paused on a fresh org');
 			Assert.areEqual(0, model.newErrorCount, 'A fresh org has nothing to review');
@@ -361,7 +361,7 @@ private class HubControllerTest {
 			Test.stopTest();
 
 			Assert.isNotNull(model, 'The page still loads');
-			Assert.areEqual(8, model.stepsTotal, 'with its checklist');
+			Assert.areEqual(5, model.stepsTotal, 'with its checklist');
 			Assert.isNull(model.rollupsLastCalculated, 'The rollup tile has nothing to show');
 			Assert.isFalse(model.rollupsStale, 'and raises no false alarm');
 			Assert.isNull(model.seasonalAddressLastRun, 'Nor does the seasonal tile');

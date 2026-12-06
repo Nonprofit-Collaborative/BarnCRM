@@ -255,6 +255,8 @@ private class ModuleDetectionServiceTest {
 			ModuleDetectionService.givingPresentOverride = true;
 			BarnCRM_Module__mdt row = catalogRow('Giving', 'Nonprofit', FakeIds.ofPrefix('04t', 1), 10);
 			row.App_Name__c = 'Fundraising';
+			// Fundraising ships in the Nonprofit package, whose README describes it.
+			row.Package_Folder__c = 'nonprofit';
 			ModuleDetectionService.catalogOverride = new List<BarnCRM_Module__mdt>{ row };
 			String appId = FakeIds.ofPrefix('06m', 1);
 			ModuleDetectionService.appIdsOverride = new Map<String, String>{ 'Fundraising' => appId };

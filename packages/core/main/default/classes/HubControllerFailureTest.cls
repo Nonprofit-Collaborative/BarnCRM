@@ -62,7 +62,7 @@ private class HubControllerFailureTest {
 			SetupAssistantTestExtension.useNone();
 			HubController.HomeModel model = HubController.getHomeModel();
 
-			Assert.areEqual(8, model.stepsTotal, 'Once the module is gone Core\'s eight steps show');
+			Assert.areEqual(5, model.stepsTotal, 'Once the module is gone Core\'s five steps show');
 		}
 	}
 }

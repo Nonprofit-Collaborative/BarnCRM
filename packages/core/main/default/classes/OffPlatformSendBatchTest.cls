@@ -117,7 +117,8 @@ private class OffPlatformSendBatchTest {
 
 			Assert.areEqual(new List<String>{ 'Contact-run-part-1.csv' }, fake.names, 'The part, named as in Files');
 			String log = [SELECT Run_Log__c FROM Import_Batch__c WHERE Id = :job.Id].Run_Log__c;
-			Assert.areEqual('sent 1, waiting 0: ', log);
+			// The platform trims a text field's trailing space on save.
+			Assert.areEqual('sent 1, waiting 0:', log.trim());
 		}
 	}
 

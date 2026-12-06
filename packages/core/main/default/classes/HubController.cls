@@ -194,6 +194,9 @@ public with sharing class HubController {
 	 */
 	@AuraEnabled
 	public static Id getErrorReportId() {
+		if (!Schema.SObjectType.Report.isAccessible()) {
+			return null;
+		}
 		try {
 			String own = NamespaceUtil.namespacePrefix();
 			for (Report row : [

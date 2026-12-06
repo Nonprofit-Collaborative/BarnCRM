@@ -11,7 +11,7 @@ private class ArchiveBackupGateTest {
 	@TestSetup
 	// runs-as: deploying user (creates the test users themselves)
 	static void createUsers() {
-		TestUsers.admin();
+		TestUsers.adminWith('Archive_Admin');
 		archivist();
 	}
 
@@ -35,7 +35,7 @@ private class ArchiveBackupGateTest {
 	);
 
 	private static User archivist() {
-		return TestUsers.withPermissionSets(new List<String>{ TestUsers.CORE_ADMIN, 'BarnCRM_Bulk_Delete' });
+		return TestUsers.withPermissionSets(new List<String>{ TestUsers.CORE_ADMIN, 'BarnCRM_Bulk_Delete', 'Archive_Admin' });
 	}
 
 	private static void makePeople() {
@@ -82,7 +82,7 @@ private class ArchiveBackupGateTest {
 
 	@IsTest
 	static void aBackupSavedInFullStartsTheArchive() {
-		System.runAs(TestUsers.admin()) {
+		System.runAs(TestUsers.adminWith('Archive_Admin')) {
 			makePeople();
 		}
 		ArchiveStoreMemory store = ArchiveStoreMemory.install();
@@ -139,7 +139,7 @@ private class ArchiveBackupGateTest {
 
 	@IsTest
 	static void aBackupNotSavedSkipsTheRunAndLogsIt() {
-		System.runAs(TestUsers.admin()) {
+		System.runAs(TestUsers.adminWith('Archive_Admin')) {
 			makePeople();
 		}
 		ArchiveStoreMemory store = ArchiveStoreMemory.install();
@@ -184,7 +184,7 @@ private class ArchiveBackupGateTest {
 
 	@IsTest
 	static void skippingTheBackupStartsAtOnceAndSaysWhoTurnedItOn() {
-		User admin = TestUsers.admin();
+		User admin = TestUsers.adminWith('Archive_Admin');
 		System.runAs(admin) {
 			makePeople();
 			SettingsController.save(new Map<String, Object>{ ArchiveBackupGate.SKIP_KEY => true });
