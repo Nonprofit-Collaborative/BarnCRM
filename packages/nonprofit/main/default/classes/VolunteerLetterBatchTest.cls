@@ -9,7 +9,7 @@ private class VolunteerLetterBatchTest {
 	private static final String COORDINATOR = 'BatchCoordinator';
 	private static final Date FROM_DATE = Date.newInstance(2026, 3, 1);
 	private static final Date TO_DATE = Date.newInstance(2026, 3, 31);
-	private static final String HOURS_LETTER = VolunteerLetterTemplates.TYPE_HOURS_LETTER;
+	private static final String HOURS_LETTER = VolunteersDocumentTemplates.KIND_HOURS_LETTER;
 
 	// A test's setting override does not outlive @TestSetup, so each test method's
 	// transaction sets it as the class loads.
@@ -29,7 +29,7 @@ private class VolunteerLetterBatchTest {
 				new List<String>{ VolunteersTestData.CORE_STAFF, 'Volunteers_Coordinator' }
 			);
 			VolunteersTestData.job('Food pantry');
-			VolunteerLetterTemplates.installDefaultsDuringInstall();
+			DocumentTemplates.installDefaultsDuringInstall(null);
 		}
 	}
 
@@ -63,7 +63,7 @@ private class VolunteerLetterBatchTest {
 	private static Id shippedTemplateId(String key) {
 		return [
 			SELECT Id
-			FROM Volunteer_Letter_Template__c
+			FROM Document_Template__c
 			WHERE Template_Key__c = :key
 			WITH SYSTEM_MODE
 		]
@@ -86,9 +86,9 @@ private class VolunteerLetterBatchTest {
 			people = ownedContacts(1);
 			insert VolunteersTestData.newHours(people[0].Id, jobId(), 2);
 			// Activating a new template of the type retires the shipped one.
-			insert new Volunteer_Letter_Template__c(
+			insert new Document_Template__c(
 				Name = 'Our own letter',
-				Type__c = HOURS_LETTER,
+				Kind__c = HOURS_LETTER,
 				Body__c = '<p>{PersonName}</p>',
 				Active__c = true
 			);
@@ -129,7 +129,7 @@ private class VolunteerLetterBatchTest {
 		List<Contact> people;
 		System.runAs(TestUsers.adminWith(VolunteersTestData.ADMIN)) {
 			people = ownedContacts(1);
-			update new Volunteer_Letter_Template__c(Id = shippedTemplateId('Hours_Letter'), Active__c = false);
+			update new Document_Template__c(Id = shippedTemplateId('Hours_Letter'), Active__c = false);
 		}
 		String noTemplate;
 		String blankType;
@@ -186,7 +186,7 @@ private class VolunteerLetterBatchTest {
 		List<Contact> people;
 		System.runAs(TestUsers.adminWith(VolunteersTestData.ADMIN)) {
 			people = ownedContacts(1);
-			update new Volunteer_Letter_Template__c(Id = shipped, Active__c = false);
+			update new Document_Template__c(Id = shipped, Active__c = false);
 		}
 		String preview;
 		String generated;

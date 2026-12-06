@@ -11,7 +11,7 @@ import { tabPageReference } from 'c/barnTabs';
 import GRANT from '@salesforce/schema/Grant__c';
 import REQUIREMENT from '@salesforce/schema/Grant_Requirement__c';
 import ANSWER from '@salesforce/schema/Grant_Answer__c';
-import TEMPLATE from '@salesforce/schema/Funder_Report_Template__c';
+import TEMPLATE from '@salesforce/schema/Document_Template__c';
 import CHECKLIST from '@salesforce/schema/Grant_Checklist_Item__c';
 
 import TITLE from '@salesforce/label/c.Funders_Board_Title';
@@ -56,7 +56,7 @@ const TOOL_TABS = [
     help: () => helpText('Funders', 'Funders_Home_AnswersTile')
   },
   {
-    name: 'Funder_Report_Template__c',
+    name: 'Document_Template__c',
     object: TEMPLATE,
     help: () => helpText('Funders', 'Funders_Home_TemplatesTile')
   },

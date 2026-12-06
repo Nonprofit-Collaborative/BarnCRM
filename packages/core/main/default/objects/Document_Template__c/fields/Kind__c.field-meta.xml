@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+  <fullName>Kind__c</fullName>
+  <externalId>false</externalId>
+  <inlineHelpText>Which document this template lays out. Each kind has its own merge tokens.</inlineHelpText>
+  <label>Kind</label>
+  <required>true</required>
+  <trackTrending>false</trackTrending>
+  <type>Picklist</type>
+  <valueSet>
+    <restricted>true</restricted>
+    <valueSetDefinition>
+      <sorted>false</sorted>
+      <value>
+        <fullName>Per gift</fullName>
+        <default>false</default>
+        <label>Per gift</label>
+      </value>
+      <value>
+        <fullName>Consolidated statement</fullName>
+        <default>false</default>
+        <label>Consolidated statement</label>
+      </value>
+      <value>
+        <fullName>Hours letter</fullName>
+        <default>false</default>
+        <label>Hours letter</label>
+      </value>
+      <value>
+        <fullName>Certificate</fullName>
+        <default>false</default>
+        <label>Certificate</label>
+      </value>
+      <value>
+        <fullName>Funder report</fullName>
+        <default>false</default>
+        <label>Funder report</label>
+      </value>
+    </valueSetDefinition>
+  </valueSet>
+</CustomField>

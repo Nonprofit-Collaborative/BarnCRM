@@ -38,7 +38,7 @@ the standard **Accounts** tab instead, you see **Accounts** in place of **Househ
 **Organizations**: open its list view menu for **Households** or **Organizations** (or both
 kinds of tab, if your admin chose Both). **BarnCRM Admin Console**
 has **BarnCRM Settings**, **Data Manager**, **Duplicate Manager**, **Automation Control**,
-**Org Checkup**, **Job History**, **Sample Data** and **Error Log**, plus **Org Optimizer** where
+**Org Checkup**, **Job History**, **Sample Data**, **Document Templates** and **Error Log**, plus **Org Optimizer** where
 your admin installed the optional Admin and Data Management package, and each installed
 module's admin pages. You see only the tabs your access allows, so your menu may be shorter. **Record Finder**,
 **Super Importer** and **Bulk Editor** are not in the navigation: open them from their

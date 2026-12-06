@@ -85,15 +85,6 @@ public without sharing class VolunteerErasureSelector {
 
 	/** The names of every letter template, which start the titles of the letters made from it. */
 	public static Set<String> letterTemplateNames() {
-		Set<String> names = new Set<String>();
-		for (Volunteer_Letter_Template__c template : [
-			SELECT Name
-			FROM Volunteer_Letter_Template__c
-			WITH SYSTEM_MODE
-			LIMIT :CAP
-		]) {
-			names.add(template.Name);
-		}
-		return names;
+		return DocumentTemplates.templateNames(VolunteersDocumentTemplates.KINDS);
 	}
 }

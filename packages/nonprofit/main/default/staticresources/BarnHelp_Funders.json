@@ -119,7 +119,7 @@
     "Funders_Reminder_TaskFailed": "{0} of {1} grant requirement reminder tasks could not be saved and will be tried again tomorrow: {2}",
     "Funders_Reminder_TaskSubject": "{0} due for {1}",
     "Funders_Report_ErrorLoad": "The report could not be prepared. Reload the page; if it happens again, tell your BarnCRM admin.",
-    "Funders_Report_NoTemplates": "No active report template. A Grants admin adds one in Funder Report Templates, a tile on Grants Home.",
+    "Funders_Report_NoTemplates": "No active report template. A Grants admin adds one of Kind Funder report in Document Templates, a tile on Grants Home.",
     "Funders_Schedule_CannotBuild": "To build a schedule, the grant must be Awarded, with an Amount Granted, a Grant Start Date and a Grant End Date, and have no expected or received payments.",
     "Funders_Schedule_ErrorRows": "Each payment needs a due date within the award period and an amount above zero, and together they must add up to the amount awarded.",
     "Funders_Schedule_PreviewTable": "Schedule Preview",

@@ -4,9 +4,9 @@
     "description": "Manages grants and their requirements, including deleting a grant.",
     "set": {
       "fieldPermissions": {
-        "Funder_Report_Template__c.Active__c": {"editable": "true"},
-        "Funder_Report_Template__c.Body__c": {"editable": "true"},
-        "Funder_Report_Template__c.Template_Key__c": {"editable": "true"},
+        "Document_Template__c.Active__c": {"editable": "true"},
+        "Document_Template__c.Body__c": {"editable": "true"},
+        "Document_Template__c.Template_Key__c": {"editable": "true"},
         "Grant_Checklist_Item__c.Active__c": {"editable": "true"},
         "Grant_Checklist_Item__c.Assigned_To__c": {"editable": "true"},
         "Grant_Checklist_Item__c.Days_Before_Deadline__c": {"editable": "true"},
@@ -17,14 +17,14 @@
         "Grant__c.Sample_Data__c": {"editable": "true"}
       },
       "objectPermissions": {
-        "Funder_Report_Template__c": {"allowCreate": "true", "allowDelete": "true", "allowEdit": "true"},
+        "Document_Template__c": {"allowCreate": "true", "allowDelete": "true", "allowEdit": "true"},
         "Grant_Checklist_Item__c": {"allowCreate": "true", "allowDelete": "true", "allowEdit": "true"},
         "Grant__c": {"allowDelete": "true"}
       }
     },
     "add": {
       "tabSettings": {
-        "Funder_Report_Template__c": {"visibility": "Visible"}
+        "Document_Template__c": {"visibility": "Visible"}
       }
     }
   },

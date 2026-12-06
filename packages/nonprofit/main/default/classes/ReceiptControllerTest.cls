@@ -171,19 +171,19 @@ private class ReceiptControllerTest {
 				ReceiptTestDataFactory.setUpReceipting();
 				Assert.isTrue(ReceiptController.getCanManageTemplates(), 'This person may manage the letters');
 				// The console lists the letters through GraphQL.
-				List<Receipt_Template__c> letters = ReceiptSelector.allTemplates();
+				List<Document_Template__c> letters = ReceiptTemplateService.allTemplates();
 				Assert.areEqual(2, letters.size(), 'A letter of each kind');
 				Id perGift;
-				for (Receipt_Template__c letter : letters) {
-					if (letter.Type__c == ReceiptNumberSequence.TYPE_PER_GIFT) {
+				for (Document_Template__c letter : letters) {
+					if (letter.Kind__c == ReceiptNumberSequence.TYPE_PER_GIFT) {
 						perGift = letter.Id;
 					}
 				}
 
 				ReceiptController.saveTemplate(perGift, '<p>Dear {{DonorName}}, thank you.</p>');
-				Receipt_Template__c second = new Receipt_Template__c(
+				Document_Template__c second = new Document_Template__c(
 					Name = 'Second letter',
-					Type__c = ReceiptNumberSequence.TYPE_PER_GIFT,
+					Kind__c = ReceiptNumberSequence.TYPE_PER_GIFT,
 					Active__c = false,
 					Body__c = ReceiptTestDataFactory.perGiftTemplateBody()
 				);
@@ -192,15 +192,15 @@ private class ReceiptControllerTest {
 
 				Assert.areEqual(
 					'<p>Dear {{DonorName}}, thank you.</p>',
-					[SELECT Body__c FROM Receipt_Template__c WHERE Id = :perGift].Body__c,
+					[SELECT Body__c FROM Document_Template__c WHERE Id = :perGift].Body__c,
 					'The edited body is saved'
 				);
 				Assert.isFalse(
-					[SELECT Active__c FROM Receipt_Template__c WHERE Id = :perGift].Active__c,
+					[SELECT Active__c FROM Document_Template__c WHERE Id = :perGift].Active__c,
 					'Activating another letter of the kind switches this one off'
 				);
 				Assert.isTrue(
-					[SELECT Active__c FROM Receipt_Template__c WHERE Id = :second.Id].Active__c,
+					[SELECT Active__c FROM Document_Template__c WHERE Id = :second.Id].Active__c,
 					'And the chosen one on'
 				);
 				Assert.isTrue(
@@ -226,8 +226,8 @@ private class ReceiptControllerTest {
 				ReceiptTestDataFactory.setUpReceipting();
 				Id perGift = [
 					SELECT Id
-					FROM Receipt_Template__c
-					WHERE Type__c = :ReceiptNumberSequence.TYPE_PER_GIFT
+					FROM Document_Template__c
+					WHERE Kind__c = :ReceiptNumberSequence.TYPE_PER_GIFT
 					LIMIT 1
 				]
 				.Id;
@@ -239,7 +239,7 @@ private class ReceiptControllerTest {
 					blank = refused.getMessage();
 				}
 				try {
-					ReceiptController.activateTemplate(FakeIds.of(Receipt_Template__c.SObjectType, 1));
+					ReceiptController.activateTemplate(FakeIds.of(Document_Template__c.SObjectType, 1));
 				} catch (AuraHandledException refused) {
 					missing = refused.getMessage();
 				}

@@ -57,7 +57,7 @@ finishes, BarnCRM does five things on its own:
 Open the **BarnCRM Volunteers** app from the App Launcher. It has the tabs **Volunteers Home**,
 **Volunteer Jobs**, **Volunteer Shifts**, **Volunteer Hours**, **Skills**, **Dashboards** and
 **Reports** for everyone with a Volunteers set, **Approve Hours** and **Volunteer Requirements**
-for coordinators and admins, and **Volunteer Letter Templates** for admins only. The module's
+for coordinators and admins, and **Document Templates** for admins only. The module's
 settings are in the **Volunteers** section of **BarnCRM Settings**.
 
 **Volunteers Home** is the app's first tab: three figures, each opening its list (approved
@@ -77,8 +77,8 @@ Each of Jobs, Shifts, Hours, Requirements and Skills opens with ready-made list 
 **All Jobs**, **Active Jobs** and **Inactive Jobs**; **All Shifts**, **Shifts Needing Volunteers** (open shifts
 from today with places left) and **Past Shifts Still Open** (shifts that ended more than 7 days ago and
 are still Open); **All Hours** and **Awaiting Approval**; **All Requirements** and
-**Not Current**; **All Skills**, **Active Skills** and **Inactive Skills**; **All Volunteer Letter
-Templates**, **Active Volunteer Letter Templates** and **Inactive Volunteer Letter Templates**; and
+**Not Current**; **All Skills**, **Active Skills** and **Inactive Skills**; **All Document
+Templates**, **Active Document Templates** and **Inactive Document Templates**; and
 **All Sign-Ups** (on the **Volunteer Sign-Ups** tab, after Shifts). Pick one from the list view
 menu at the top left.
 
@@ -528,9 +528,10 @@ only the hours the coordinator can see. It is saved as a file on the person's re
 **Who can.** Making a letter needs the **Manage Volunteers** permission, which the Volunteers
 Coordinator and Volunteers Admin sets give. Only Volunteers Admin edits templates.
 
-**Templates.** On the **Volunteer Letter Templates** tab, each template has a **Type** (Hours
-letter or Certificate), a **Body** of HTML and an **Active** box. One template per type is
-active: ticking **Active** on one clears it on the others of its type. Edit the shipped
+**Templates.** Volunteer letters are document templates, kept with every other BarnCRM letter
+template on the **Document Templates** tab. A volunteer template has a **Kind** (Hours letter or
+Certificate), a **Body** of HTML and an **Active** box. One template per kind is active: ticking
+**Active** on one clears it on the others of its kind. Edit the shipped
 templates or write your own. The body can use these tokens, each filled in when the letter is
 made:
 

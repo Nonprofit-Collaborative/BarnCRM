@@ -60,8 +60,6 @@ public with sharing class ReceiptContentBuilder {
 	);
 
 	private static final String IN_KIND = 'In-kind';
-	private static final String TOKEN_OPEN = '{{';
-	private static final String TOKEN_CLOSE = '}}';
 	private static final Set<String> RAW_TOKENS = new Set<String>{ 'GiftLines' };
 
 	/**
@@ -345,22 +343,27 @@ public with sharing class ReceiptContentBuilder {
 
 	/**
 	 * Replaces the tokens the package documents and leaves anything else exactly as typed.
-	 * A typo is then visible on the proof rather than invisible on the donor's copy.
+	 * A typo is then visible on the proof rather than invisible on the donor's copy. The merge
+	 * itself is Core's (`DocumentTemplates.mergeValues`, one pass); every value it puts in is computed
+	 * and escaped here.
 	 */
 	@TestVisible
 	private static String mergeTokens(String templateBody, Map<String, String> tokens) {
 		if (String.isBlank(templateBody)) {
 			throw new ReceiptContentException(BarnHelp.text('Giving', 'Giving_Receipt_NoActiveTemplate'));
 		}
-		String merged = templateBody.replace(GIFT_LINES_PARAGRAPH, '{{GiftLines}}');
+		Map<String, String> values = new Map<String, String>();
 		for (String name : tokens.keySet()) {
 			// Everything a person typed is escaped on the way in. The gift lines are the one
 			// exception, because the package built that markup itself, and it escaped every
 			// value it put in it.
-			String value = RAW_TOKENS.contains(name) ? tokens.get(name) : escape(tokens.get(name));
-			merged = merged.replace(TOKEN_OPEN + name + TOKEN_CLOSE, value);
+			values.put(name, RAW_TOKENS.contains(name) ? blankToEmpty(tokens.get(name)) : escape(tokens.get(name)));
 		}
-		return merged;
+		return DocumentTemplates.mergeValues(
+			templateBody.replace(GIFT_LINES_PARAGRAPH, '{{GiftLines}}'),
+			values,
+			DocumentTemplates.DOUBLE_BRACES
+		);
 	}
 
 	/** One row per gift, each stating its own status. */

@@ -21,7 +21,8 @@
  *    templates the org already has, through Core's `materializeDefaultsDuringInstall`, because
  *    Core installs first and cannot see a module's templates. Only the row for the org's
  *    people is added, and none unless Volunteer Hours is in the org.
- * 6. Copy the shipped letter templates the org does not have (`VolunteerLetterTemplates.installDefaultsDuringInstall`), never changing one it has.
+ * 6. Copy the shipped document templates the org does not have, the letter templates among
+ *    them (Core's `DocumentTemplates.installDefaultsDuringInstall`), never changing one it has.
  *
  * The steps are `runSetup`, which also adds the module to Core's setup marker and is what
  * Finish Setup runs for a module copied into an org by hand (FS1, `ModuleSetups`).
@@ -32,6 +33,7 @@ public with sharing class VolunteersPostInstall implements InstallHandler, Modul
 	public static final String MODULE_KEY = 'Volunteers';
 	private static final String SWITCH_CONTEXT = 'VolunteersPostInstall.ensureAutomationSwitches';
 	private static final String IMPORT_CONTEXT = 'VolunteersPostInstall.ensureImportTemplates';
+	private static final String LETTER_CONTEXT = 'VolunteersPostInstall.installDocumentTemplates';
 	@TestVisible
 	private static final String ROLLUP_CONTEXT = 'VolunteersPostInstall.ensureRollupDefaults';
 
@@ -64,7 +66,7 @@ public with sharing class VolunteersPostInstall implements InstallHandler, Modul
 		AutomationControl.ensureDefaultsDuringInstall(SWITCH_CONTEXT);
 		ImportTemplateService.materializeDefaultsDuringInstall(IMPORT_CONTEXT);
 		// Copies only, and records its own failures: it comes before anything is queued.
-		VolunteerLetterTemplates.installDefaultsDuringInstall();
+		DocumentTemplates.installDefaultsDuringInstall(LETTER_CONTEXT);
 		RollupService.ensureDefaultsDuringInstall(ROLLUP_CONTEXT);
 		ModuleSetups.markRan(MODULE_KEY);
 		ModuleAccessSyncs.setUp(MODULE_KEY, installerId);

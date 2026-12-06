@@ -152,7 +152,7 @@ You should see: `Report downloaded.`, and a file named like `Funder_Report-2026-
 your downloads. Open it in your browser to read it, print it, or save it as a PDF from the print
 dialog. It holds the grant's details, its requirements table and, with Logic Model Builder, the results
 of each linked outcome. Nothing is saved in BarnCRM. If the card says there is no active
-template, ask your admin to add one in **Funder Report Templates**, a tile on **Grants Home**.
+template, ask your admin to add one in **Document Templates**, a tile on **Grants Home**.
 
 ## To Add What an Award Requires
 

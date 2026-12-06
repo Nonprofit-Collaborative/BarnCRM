@@ -32,15 +32,8 @@ public with sharing class GrantReportController {
 		try {
 			ReportData data = new ReportData();
 			data.currencyCode = UserInfo.getDefaultCurrency();
-			for (Funder_Report_Template__c template : [
-				SELECT Id, Name, Body__c
-				FROM Funder_Report_Template__c
-				WHERE Active__c = TRUE
-				WITH USER_MODE
-				ORDER BY Name
-				LIMIT :TEMPLATE_LIMIT
-			]) {
-				if (String.isNotBlank(template.Body__c)) {
+			for (Document_Template__c template : DocumentTemplates.templates(FundersDocumentTemplates.KINDS, true)) {
+				if (String.isNotBlank(template.Body__c) && data.templates.size() < TEMPLATE_LIMIT) {
 					data.templates.add(
 						new Map<String, String>{
 							'id' => template.Id,

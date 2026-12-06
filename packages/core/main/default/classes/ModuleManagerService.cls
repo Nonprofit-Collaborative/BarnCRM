@@ -61,7 +61,6 @@ public with sharing class ModuleManagerService {
 			'Pledge_Reminder_Step__c',
 			'Receipt__c',
 			'Receipt_Number_Sequence__c',
-			'Receipt_Template__c',
 			'Recurring_Gift_Event__c',
 			'Soft_Credit__c',
 			'Stewardship_Plan__c',
@@ -76,7 +75,6 @@ public with sharing class ModuleManagerService {
 			'Skill__c',
 			'Volunteer_Hours__c',
 			'Volunteer_Job__c',
-			'Volunteer_Letter_Template__c',
 			'Volunteer_Requirement__c',
 			'Volunteer_Shift__c',
 			'Volunteer_Signup__c',
@@ -105,7 +103,6 @@ public with sharing class ModuleManagerService {
 			'Logic_Model_Link__c'
 		},
 		'Funders' => new List<String>{
-			'Funder_Report_Template__c',
 			'Grant__c',
 			'Grant_Answer__c',
 			'Grant_Budget_Line__c',

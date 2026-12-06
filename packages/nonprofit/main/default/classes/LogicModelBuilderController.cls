@@ -390,7 +390,7 @@ public with sharing class LogicModelBuilderController {
 	/**
 	 * The Logic Model Report as a PDF, base64: the printable page the panel built
 	 * (`reportHtml` in logicModelRules, every value escaped, its own styles, no scripts) rendered
-	 * by the Visualforce PDF service with `Blob.toPdf`, like Giving's receipts. Reads
+	 * by Core's renderer (`DocumentTemplates.renderPdf`), like Giving's receipts. Reads
 	 * and saves nothing. A page that would load anything from elsewhere is refused, so the service
 	 * never fetches a resource.
 	 *
@@ -403,7 +403,7 @@ public with sharing class LogicModelBuilderController {
 			if (String.isBlank(html) || html.length() > MAX_REPORT_CHARACTERS || loadsSomething(html)) {
 				throw new LogicModelService.BuilderException(actionFailed());
 			}
-			return EncodingUtil.base64Encode(Blob.toPdf(html));
+			return EncodingUtil.base64Encode(DocumentTemplates.renderPdf(html));
 		} catch (Exception e) {
 			throw handled(e);
 		}

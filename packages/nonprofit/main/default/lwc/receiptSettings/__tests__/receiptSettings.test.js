@@ -86,12 +86,12 @@ function emitLists(templates, runs, refresh) {
     {
       uiapi: {
         query: {
-          Receipt_Template__c: {
+          Document_Template__c: {
             edges: templates.map((letter) => ({
               node: {
                 Id: letter.id,
                 Name: field(letter.name),
-                Type__c: field(letter.type),
+                Kind__c: field(letter.type),
                 Body__c: field(letter.body),
                 Active__c: field(letter.active)
               }

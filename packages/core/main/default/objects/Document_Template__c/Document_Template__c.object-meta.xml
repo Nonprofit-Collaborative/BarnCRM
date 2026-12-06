@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+  <deploymentStatus>Deployed</deploymentStatus>
+  <description>
+    The wording of every letter and document BarnCRM merges: HTML with merge tokens, one record
+    per template, its Kind naming the document it lays out. The module that issues a kind
+    computes the values and decides who may edit its templates; Core stores, copies the shipped
+    defaults, merges and renders. Sharing is Read so everyone who issues a document can use every
+    template; the module admin sets that edit templates hold View All and Modify All where they
+    edit templates the install created.
+  </description>
+  <enableActivities>false</enableActivities>
+  <enableBulkApi>true</enableBulkApi>
+  <enableFeeds>false</enableFeeds>
+  <enableHistory>false</enableHistory>
+  <enableReports>false</enableReports>
+  <enableSearch>false</enableSearch>
+  <enableSharing>true</enableSharing>
+  <enableStreamingApi>true</enableStreamingApi>
+  <label>Document Template</label>
+  <nameField>
+    <label>Template Name</label>
+    <type>Text</type>
+  </nameField>
+  <pluralLabel>Document Templates</pluralLabel>
+  <sharingModel>Read</sharingModel>
+  <visibility>Public</visibility>
+</CustomObject>

@@ -4,38 +4,8 @@
  */
 public with sharing class VolunteerLetterSelector {
 	/** The active templates, one per type, for the record action to offer. */
-	public static List<Volunteer_Letter_Template__c> activeTemplates() {
-		return [
-			SELECT Id, Name, Type__c
-			FROM Volunteer_Letter_Template__c
-			WHERE Active__c = TRUE
-			WITH USER_MODE
-			ORDER BY Type__c, Name
-		];
-	}
-
-	/** The one active template of a type, or null when the type has none. */
-	public static Volunteer_Letter_Template__c activeTemplateOfType(String type) {
-		List<Volunteer_Letter_Template__c> found = [
-			SELECT Id, Name, Type__c, Body__c, Active__c
-			FROM Volunteer_Letter_Template__c
-			WHERE Active__c = TRUE AND Type__c = :type
-			WITH USER_MODE
-			ORDER BY LastModifiedDate DESC
-			LIMIT 1
-		];
-		return found.isEmpty() ? null : found[0];
-	}
-
-	public static Volunteer_Letter_Template__c template(Id templateId) {
-		List<Volunteer_Letter_Template__c> found = [
-			SELECT Id, Name, Type__c, Body__c, Active__c
-			FROM Volunteer_Letter_Template__c
-			WHERE Id = :templateId
-			WITH USER_MODE
-			LIMIT 1
-		];
-		return found.isEmpty() ? null : found[0];
+	public static List<Document_Template__c> activeTemplates() {
+		return DocumentTemplates.templates(VolunteersDocumentTemplates.KINDS, true);
 	}
 
 	public static List<Contact> contacts(Set<Id> contactIds) {

@@ -273,13 +273,14 @@ permission set from the role. Have one organization, `Lakeside Foundation`, with
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | As the admin, on **Grants Home** click the **Funder Report Templates** tile. | One active template, **Grant report**. |
+| 1 | As the admin, on **Grants Home** click the **Document Templates** tile. | One active template of Kind **Funder report**, **Grant report**. |
 | 2 | As staff, open `Youth Grant`. | A **Funder Report** card with **Grant report** chosen. |
 | 3 | Click **Download Printable**, then open the downloaded file. | `Report downloaded.`; the file shows the grant name, funder, amount awarded in currency, the award period, `S287C250001`, a requirements table with `Final report`, and the outcome with `2026: target 30, result 25`. |
-| 4 | As the admin, add a template `Short` with body `<p>{GrantName} for {FunderName} {Unknown}</p>`. As staff, reload the grant, choose `Short` and download. | The file shows `Youth Grant for` the funder's name, and `{Unknown}` as typed. |
+| 4 | As the admin, add a template `Short` of Kind **Funder report** with body `<p>{GrantName} for {FunderName} {Unknown}</p>`. As staff, reload the grant, choose `Short` and download. | The file shows `Youth Grant for` the funder's name, and `{Unknown}` as typed. |
 | 5 | As the admin, rename the grant `Youth <Grant>` and download again as staff. | The name shows as typed, not as markup. |
 | 6 | As the admin, clear **Active** on both templates; reload the grant as staff. | The card says no active template is available. |
-| 7 | Make **Grant report** active again. As read-only, open the **BarnCRM Grants** app, then `Youth Grant`. | No **Funder Report Templates** tile on Grants Home; the **Funder Report** card still downloads the report. |
+| 7 | Make **Grant report** active again. As read-only, open the **BarnCRM Grants** app, then `Youth Grant`. | No **Document Templates** tile on Grants Home; the **Funder Report** card still downloads the report. |
+| 8 | With Volunteers installed, as a Volunteers Admin who is not a Grants Admin, open **Grant report** from the **Document Templates** tab and change its body. | Refused: "You cannot change templates of this kind. Ask your BarnCRM admin for the permission the module that issues these documents needs." |
 
 **Cleanup:** delete `Short`, rename the grant `Youth Grant`.
 
@@ -290,7 +291,7 @@ permission set from the role. Have one organization, `Lakeside Foundation`, with
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | As staff with Fundraising access, open the **BarnCRM Grants** app. | It opens on **Grants Home**. Tiles: **Revenue This Fiscal Year** 100,000, **Awarded This Fiscal Year** 50,000, **Gifts to Funds** 50,000. A **Tools** group has a tile per Grants page and list staff can open: Grant Pipeline, Grant Calendar, Grants, Grant Requirements, Grant Answers and Grant Checklist Items (no Funder Report Templates); each opens its page or list. The app menu lists Grants Home, Grant Pipeline, Grant Calendar, Grant Finder and Grants, then the Grantmaking pages, Reports and Dashboards; no setup list. **Revenue Mix**: a bar per line, `Gifts to Funds` 50,000 (50%), `Federal` 30,000 (30%), `Not set` 20,000 (20%). `Old award` is not counted. |
+| 1 | As staff with Fundraising access, open the **BarnCRM Grants** app. | It opens on **Grants Home**. Tiles: **Revenue This Fiscal Year** 100,000, **Awarded This Fiscal Year** 50,000, **Gifts to Funds** 50,000. A **Tools** group has a tile per Grants page and list staff can open: Grant Pipeline, Grant Calendar, Grants, Grant Requirements, Grant Answers and Grant Checklist Items (no Document Templates); each opens its page or list. The app menu lists Grants Home, Grant Pipeline, Grant Calendar, Grant Finder and Grants, then the Grantmaking pages, Reports and Dashboards; no setup list. **Revenue Mix**: a bar per line, `Gifts to Funds` 50,000 (50%), `Federal` 30,000 (30%), `Not set` 20,000 (20%). `Old award` is not counted. |
 | 2 | Read **Concentration**. | `Lakeside Foundation` 35,000 (35%) first, then `State Agency`, each with a bar; one amber notice holding the two warnings: Lakeside gives 35% (above 25 percent), and the five largest give more than half. |
 | 3 | Read **Restricted Balances**. | Under **Restricted Funds: Raised This Fiscal Year**, `Scholarships` 12,000; the unrestricted fund is not listed. |
 | 4 | As staff without Fundraising access, open the tab. | Revenue Mix shows `Federal` and `Not set` only, total 50,000; Restricted Balances says `Nothing to show for this fiscal year yet.` |

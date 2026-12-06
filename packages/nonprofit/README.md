@@ -176,8 +176,10 @@ templates and Grants Home. A grant may name a program and a Fundraising fund by 
   `grantAnswerModel`), reading and stamping answers through Lightning Data Service.
 - The Logic Model Outcomes card on a requirement (`grantOutcomes`, `GrantOutcomeController`,
   `GrantOutcomeService`), resolved by describe.
-- `Funder_Report_Template__c` and its shipped defaults, merged in the browser by the
-  Funder Report card (`grantReport`, framework-free `grantReportModel`, `GrantReportController`).
+- Funder report templates: Core `Document_Template__c` rows of Kind Funder report, registered
+  through Core's `DocumentTemplateProvider` seam (`FundersDocumentTemplates`), with their shipped
+  `Document_Template_Default__mdt` row, merged in the browser by the Funder Report card
+  (`grantReport`, framework-free `grantReportModel`, `GrantReportController`).
 - The **Grants Home** tab (`Funders_Board`, `fundersBoard`, framework-free `fundersBoardModel`,
   `FundersBoardController`).
 - Permission sets Grants Admin, Staff and Read Only, given by role through `FundersAccessSync`.

@@ -40,7 +40,7 @@ private class VolunteerLetterServiceTest {
 			TestUsers.standardUserWith(STAFFER, new List<String>{ VolunteersTestData.CORE_STAFF, 'Volunteers_Staff' });
 			// Hours count as soon as they are saved, so every entry below is Approved.
 			VolunteersTestData.job('Food pantry');
-			VolunteerLetterTemplates.installDefaultsDuringInstall();
+			DocumentTemplates.installDefaultsDuringInstall(null);
 		}
 	}
 
@@ -55,7 +55,7 @@ private class VolunteerLetterServiceTest {
 	private static Id templateId(String key) {
 		return [
 			SELECT Id
-			FROM Volunteer_Letter_Template__c
+			FROM Document_Template__c
 			WHERE Template_Key__c = :key
 			WITH SYSTEM_MODE
 		]
@@ -156,9 +156,9 @@ private class VolunteerLetterServiceTest {
 	@IsTest
 	static void everyMergedValueIsEscapedAndUnknownTokensStayAsTyped() {
 		Contact person;
-		Volunteer_Letter_Template__c template = new Volunteer_Letter_Template__c(
+		Document_Template__c template = new Document_Template__c(
 			Name = 'Proof',
-			Type__c = VolunteerLetterTemplates.TYPE_HOURS_LETTER,
+			Kind__c = VolunteersDocumentTemplates.KIND_HOURS_LETTER,
 			Body__c = '{OrganizationName}|{PersonName}|{FirstName}|{Hours}|{HoursValue}|{HourValue}|{JobList}|{Typo}',
 			Active__c = true
 		);
@@ -349,7 +349,7 @@ private class VolunteerLetterServiceTest {
 		}
 		VolunteerLetterBatch.Request request = new VolunteerLetterBatch.Request();
 		request.personIds = idsOf(people);
-		request.letterType = VolunteerLetterTemplates.TYPE_HOURS_LETTER;
+		request.letterType = VolunteersDocumentTemplates.KIND_HOURS_LETTER;
 		request.fromDate = FROM_DATE;
 		request.toDate = TO_DATE;
 

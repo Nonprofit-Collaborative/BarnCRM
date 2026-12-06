@@ -51,7 +51,8 @@ PersonErasureExtension: GivingPersonErasureExtension
 HouseholdDependentsExtension: GivingHouseholdDependentsExtension
 FormAttachmentExtension: GivingDonationPage
 PublicPageExtension: GivingDonationPage
-PortalActionExtension: GivingPortalPayments</value>
+PortalActionExtension: GivingPortalPayments
+DocumentTemplateProvider: GivingDocumentTemplates</value>
   </values>
   <values>
     <field>Quick_Links__c</field>

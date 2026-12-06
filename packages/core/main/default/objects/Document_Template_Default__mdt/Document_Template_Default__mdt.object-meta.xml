@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+  <description>
+    The document templates the packages ship, copied into Document_Template__c at install and upgrade when the org has no template with that key. An upgrade never changes a copied template.
+  </description>
+  <label>Document Template Default</label>
+  <pluralLabel>Document Template Defaults</pluralLabel>
+  <visibility>Protected</visibility>
+</CustomObject>

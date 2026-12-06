@@ -171,12 +171,13 @@ private class GivingPostInstallTest {
 			Test.testInstall(handler, null);
 			Test.stopTest();
 
-			Map<String, Receipt_Template__c> byType = new Map<String, Receipt_Template__c>();
-			for (Receipt_Template__c letter : [
-				SELECT Id, Name, Type__c, Body__c, Active__c
-				FROM Receipt_Template__c
+			Map<String, Document_Template__c> byType = new Map<String, Document_Template__c>();
+			for (Document_Template__c letter : [
+				SELECT Id, Name, Kind__c, Body__c, Active__c
+				FROM Document_Template__c
+				WHERE Kind__c IN :GivingDocumentTemplates.KINDS
 			]) {
-				byType.put(letter.Type__c, letter);
+				byType.put(letter.Kind__c, letter);
 			}
 			Assert.areEqual(
 				2,
@@ -184,7 +185,7 @@ private class GivingPostInstallTest {
 				'A fresh install arrives with one letter of each kind, not with an empty page.'
 			);
 			for (String type : byType.keySet()) {
-				Receipt_Template__c letter = byType.get(type);
+				Document_Template__c letter = byType.get(type);
 				Assert.isTrue(letter.Active__c, 'It arrives switched on, so a receipt can be issued.');
 				Assert.isFalse(String.isBlank(letter.Body__c), 'It carries the shipped wording: ' + letter.Name);
 			}
@@ -206,7 +207,7 @@ private class GivingPostInstallTest {
 
 		Assert.areEqual(
 			2,
-			[SELECT COUNT() FROM Receipt_Template__c WITH SYSTEM_MODE],
+			[SELECT COUNT() FROM Document_Template__c WHERE Kind__c IN :GivingDocumentTemplates.KINDS WITH SYSTEM_MODE],
 			'Both shipped letters arrive even when the install user cannot read the letters.'
 		);
 		Assert.areEqual(
@@ -249,8 +250,14 @@ private class GivingPostInstallTest {
 		System.runAs(TestUsers.adminWith('Giving_Admin')) {
 			GivingPostInstall handler = new GivingPostInstall();
 			Test.testInstall(handler, null);
-			Receipt_Template__c letter = [SELECT Id, Body__c FROM Receipt_Template__c LIMIT 1];
-			update new Receipt_Template__c(Id = letter.Id, Body__c = '<p>Maria wrote this.</p>');
+			Document_Template__c letter = [
+				SELECT Id, Body__c
+				FROM Document_Template__c
+				WHERE Kind__c IN :GivingDocumentTemplates.KINDS
+				LIMIT 1
+			];
+			ReceiptTemplateService.managePermission = true;
+			update new Document_Template__c(Id = letter.Id, Body__c = '<p>Maria wrote this.</p>');
 
 			Test.startTest();
 			Test.testInstall(handler, new Version(1, 0), true);
@@ -258,12 +265,12 @@ private class GivingPostInstallTest {
 
 			Assert.areEqual(
 				2,
-				[SELECT COUNT() FROM Receipt_Template__c],
+				[SELECT COUNT() FROM Document_Template__c WHERE Kind__c IN :GivingDocumentTemplates.KINDS],
 				'An upgrade creates no second copy of a letter that is already here.'
 			);
 			Assert.areEqual(
 				'<p>Maria wrote this.</p>',
-				[SELECT Body__c FROM Receipt_Template__c WHERE Id = :letter.Id].Body__c,
+				[SELECT Body__c FROM Document_Template__c WHERE Id = :letter.Id].Body__c,
 				'And it does not put the shipped wording back over what she wrote.'
 			);
 		}

@@ -98,23 +98,25 @@ public with sharing class ScholarshipAwards {
 			template = BarnHelp.text('Scholarships', 'Scholarships_Letter_Default');
 		}
 		Map<String, String> values = new Map<String, String>{
-			'{Recipient}' => row.Organization__r?.Name ?? row.Contact__r?.Name ?? '',
-			'{Program}' => row.Cycle__r.Program__r.Name,
-			'{Cycle}' => row.Cycle__r.Name,
-			'{Amount}' => row.Amount__c.format(),
-			'{Conditions}' => row.Conditions__c ?? '',
-			'{Organization}' => UserInfo.getOrganizationName() ?? '',
-			'{Date}' => Date.today().format()
+			'Recipient' => row.Organization__r?.Name ?? row.Contact__r?.Name ?? '',
+			'Program' => row.Cycle__r.Program__r.Name,
+			'Cycle' => row.Cycle__r.Name,
+			'Amount' => row.Amount__c.format(),
+			'Conditions' => row.Conditions__c ?? '',
+			'Organization' => UserInfo.getOrganizationName() ?? '',
+			'Date' => Date.today().format()
 		};
-		String html = template.escapeHtml4();
 		for (String tag : values.keySet()) {
-			html = html.replace(tag, values.get(tag).escapeHtml4());
+			values.put(tag, values.get(tag).escapeHtml4());
 		}
+		// The letter is plain text a program officer typed, so it is escaped whole before the
+		// merge (Core's, one pass) and its line breaks kept.
+		String html = DocumentTemplates.mergeValues(template.escapeHtml4(), values, DocumentTemplates.SINGLE_BRACES);
 		html = '<html><body style="font-family: sans-serif;">' + html.replace('\n', '<br/>') + '</body></html>';
 		ContentVersion file = new ContentVersion(
 			Title = BarnHelp.text('Scholarships', 'Scholarships_Letter_Title', new List<Object>{ row.Name }),
 			PathOnClient = row.Name + '.pdf',
-			VersionData = Blob.toPdf(html),
+			VersionData = DocumentTemplates.renderPdf(html),
 			FirstPublishLocationId = awardId
 		);
 		insert as user file;

@@ -380,9 +380,9 @@ private class VolunteersErasureExtensionTest {
 		System.runAs(TestUsers.adminWith(VolunteersTestData.ADMIN)) {
 			VolunteersTestData.contactModeWithoutAutomaticHouseholds();
 			jordan = person('Lee');
-			Volunteer_Letter_Template__c template = new Volunteer_Letter_Template__c(
+			Document_Template__c template = new Document_Template__c(
 				Name = 'Thank you letter',
-				Type__c = VolunteerLetterTemplates.TYPE_HOURS_LETTER,
+				Kind__c = VolunteersDocumentTemplates.KIND_HOURS_LETTER,
 				Body__c = '{PersonName}',
 				Active__c = true
 			);
@@ -447,9 +447,9 @@ private class VolunteersErasureExtensionTest {
 			if (person == null) {
 				return; // An org without person accounts has no such person.
 			}
-			Volunteer_Letter_Template__c template = new Volunteer_Letter_Template__c(
+			Document_Template__c template = new Document_Template__c(
 				Name = 'Thank you letter',
-				Type__c = VolunteerLetterTemplates.TYPE_HOURS_LETTER,
+				Kind__c = VolunteersDocumentTemplates.KIND_HOURS_LETTER,
 				Body__c = '{PersonName}',
 				Active__c = true
 			);

@@ -13,10 +13,7 @@
  * The four conditions for this exception:
  *
  * 1. **Permission enforced before this class is reached.** `ReceiptService` and `ReceiptController`
- *    check `Issue_Receipts` before any call here. The one write that is not about issuing,
- *    `insertTemplates`, is reached only after `ReceiptTemplateService` has checked
- *    `Manage_BarnCRM_Settings` or `Issue_Receipts`, or from the post-install script, where there
- *    is no running user to check.
+ *    check `Issue_Receipts` before any call here.
  * 2. **Inputs validated by the caller.** Every field written is computed by package code from
  *    records the running user was already allowed to read: amounts from gifts, numbers from the
  *    sequence, dates from the clock. The only user typed text that reaches a record is a void
@@ -62,24 +59,6 @@ public without sharing class ReceiptWriter {
 
 	public static void updateSequence(Receipt_Number_Sequence__c sequence) {
 		update as system new List<Receipt_Number_Sequence__c>{ sequence };
-	}
-
-	/**
-	 * The shipped letters, materialized from custom metadata.
-	 *
-	 * System mode for the same reason as everything else here, and for one more: this insert runs
-	 * in the post-install script, whose platform user holds no permission set at all, so a user
-	 * mode insert could not create the two letters an org is supposed to arrive with. Every field written comes from `Receipt_Template_Default__mdt`, which is packaged
-	 * and cannot be edited in a subscriber org, so no user typed text reaches a record here.
-	 *
-	 * `ReceiptTemplateService` is the only caller, and it checks a permission before every path
-	 * that reaches this method except the post-install one, which has no user to check.
-	 */
-	public static void insertTemplates(List<Receipt_Template__c> templates) {
-		if (templates == null || templates.isEmpty()) {
-			return;
-		}
-		insert as system templates;
 	}
 
 	/**

@@ -20,6 +20,7 @@ Rules:
 | core | BarnCRM_Settings | Custom67: Gears |
 | core | Bulk_Update | Custom19: Wrench |
 | core | Data_Manager | Custom57: BuildingBlock |
+| core | Document_Template__c | Custom29: PDA |
 | core | Duplicate_Matching | Custom90: Scales |
 | core | Error_Log__c | Custom53: Bell |
 | core | Find | Custom39: Telescope |
@@ -39,7 +40,6 @@ Rules:
 | events | Event__c | Custom89: Saxophone |
 | events | Events_Calendar | Custom66: Dice |
 | events | Events_Home | Custom81: MusicalNote |
-| nonprofit | Funder_Report_Template__c | Custom99: TVCRT |
 | nonprofit | Funders_Board | Custom100: TVWidescreen |
 | nonprofit | Grant_Answer__c | Custom87: Safe |
 | nonprofit | Grant_Calendar | Custom82: Whistle |
@@ -125,7 +125,6 @@ Rules:
 | nonprofit | Volunteer_Approve_Hours | Custom59: Can |
 | nonprofit | Volunteer_Hours__c | Custom3: Sun |
 | nonprofit | Volunteer_Job__c | Custom44: Hammer |
-| nonprofit | Volunteer_Letter_Template__c | Custom29: PDA |
 | nonprofit | Volunteer_Requirement__c | Custom77: Locked |
 | nonprofit | Volunteer_Shift__c | Custom74: HotAirBalloon |
 | nonprofit | Volunteer_Signup__c | Custom2: Fan |
@@ -163,7 +162,7 @@ Every card with a `custom:*` icon is listed here. `scripts/ci/tests/test_core_na
 | nonprofit | grantRenewals | custom:custom8 | Grant__c |
 | nonprofit | grantOutcomes | custom:custom62 | Logic_Model__c |
 | nonprofit | grantPipeline | custom:custom92 | Grant_Pipeline |
-| nonprofit | grantReport | custom:custom99 | Funder_Report_Template__c |
+| nonprofit | grantReport | custom:custom29 | Document_Template__c |
 | nonprofit | acknowledgments | custom:custom71 | Acknowledgments |
 | nonprofit | askPipeline | custom:custom54 | Ask_Pipeline |
 | nonprofit | commitmentNew | custom:custom46 | Commitment__c |
