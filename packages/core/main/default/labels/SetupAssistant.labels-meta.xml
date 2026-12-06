@@ -122,7 +122,7 @@
     </labels>
     <labels>
         <fullName>Core_SetupAssistant_ProgressFormat</fullName>
-        <categories>Setup Assistant</categories>
+        <categories>Core</categories>
         <language>en_US</language>
         <protected>false</protected>
         <shortDescription>Setup progress: {0} finished steps out of {1} in all</shortDescription>
