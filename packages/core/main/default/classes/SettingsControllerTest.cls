@@ -332,11 +332,7 @@ private class SettingsControllerTest {
 
 			for (SettingsController.SectionModel section : model.sections) {
 				for (SettingsController.SettingModel setting : section.settings) {
-					Assert.areNotEqual(
-						'Default_Grant_Program__c',
-						setting.key,
-						'The page hides a Hidden row'
-					);
+					Assert.areNotEqual('Default_Grant_Program__c', setting.key, 'The page hides a Hidden row');
 				}
 			}
 			Assert.isTrue(hits.isEmpty(), 'So search does not offer it either: ' + hits);
