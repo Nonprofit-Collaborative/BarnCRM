@@ -26,7 +26,23 @@ Each person sees only the kinds of jobs they may see: imports and files imports 
 BarnCRM Admin role, Bulk Editor runs and bulk deletes their own permission sets, and job runs
 read access to **Job Runs**. Nothing to see shows **No Jobs Yet**.
 
-## 3. Using the List
+## 3. A Five-Minute Walkthrough (as Maria)
+
+Do this as Maria, in an org where at least one import, Bulk Editor run or merge has been run.
+
+1. Open **BarnCRM Admin Console** and select the **Job History** tab. The list shows the most
+   recent jobs first, each with its status, counts and dates.
+2. In **Show**, choose **Imports**. Only imports remain. Choose **All** to see everything again.
+3. Choose a kind of job run, such as **Merge**, if the list offers one. Only the kinds the
+   list holds are offered.
+4. Press **Refresh**. The list reloads with the latest jobs.
+5. Select the name of a job run. Its **Job Run** record opens, with its fields and related
+   lists.
+6. Go back and open the **Data Manager** tab. The **Job History** section at its foot shows
+   the same list.
+7. Open the **Super Importer** tab. Its job list shows only imports.
+
+## 4. Using the List
 
 1. Open the **Job History** tab.
 2. In **Show**, choose a kind: **Imports**, **Bulk Editor runs**, **Bulk deletes**, or a kind of
@@ -41,14 +57,14 @@ read access to **Job Runs**. Nothing to see shows **No Jobs Yet**.
 The list shows the ten most recent jobs of each kind. For older ones, report on **Data Jobs**
 or **Job Runs**, or open the **Job Runs** tab from the App Launcher for its list views.
 
-## 4. Job Runs
+## 5. Job Runs
 
 A **Job Run** record (API name `Merge_Journal__c`) is written by each merge, migration,
 household adoption, key replacement and long run. Its **Kind** says which. The **Job Runs** tab,
 in the App Launcher, has the list views **All Job Runs**, **My Job Runs**, **Merges** and
 **Runs That Had Errors**, and, with Fundraising, **Receipt Runs** and **Thank-You Runs**.
 
-## 5. Common Mistakes
+## 6. Common Mistakes
 
 - **A job is missing from the list.** The list shows the kinds you may see and the ten most
   recent of each kind. Report on **Data Jobs** or **Job Runs** for older ones.
