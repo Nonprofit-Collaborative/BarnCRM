@@ -90,7 +90,8 @@ public with sharing class ModuleSetups {
 		String value = SettingsState.text(MARKER_KEY);
 		for (String part : String.isBlank(value) ? new List<String>() : value.split(',')) {
 			if (String.isNotBlank(part)) {
-				keys.add(part.trim());
+				// A marker written with a revision ("Giving:2") still counts as that key.
+				keys.add(part.trim().substringBefore(':'));
 			}
 		}
 		return keys;
