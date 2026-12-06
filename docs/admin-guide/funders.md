@@ -56,9 +56,7 @@ module's home. Its tabs are **Grants Home**, **Grant Pipeline**, **Grant Calenda
 Grants also join the BarnCRM apps. The four setup lists, **Grant Requirements**, **Grant
 Answers**, **Document Templates** (admins only) and **Grant Checklist Items**, open from
 tiles on Grants Home. The morning reminder job is a step of
-[BarnCRM Nightly Jobs](nightly-jobs.md), which a new install schedules; if Org Checkup says
-the nightly run is not scheduled, run its **Schedule all nightly jobs** fix once (see
-[Reminders](#reminders)).
+[BarnCRM Nightly Jobs](nightly-jobs.md) (see [Reminders](#reminders)).
 
 ## Roles and Permission Sets
 
@@ -72,9 +70,8 @@ You never assign the Grants permission sets by hand. Give people their BarnCRM r
 | Team Member | Grants Staff | The same as Fundraising Staff |
 | Read Only | Grants Read Only | Look at grants, the pipeline and the calendar |
 
-The sets are given at install, when you give a role on the Access page (within a minute), when
-you turn the module back on, and every night with BarnCRM's Role Access Check, for roles given in
-Setup. The module only ever gives a set; if someone leaves a role, remove their Grants set in
+How and when module sets follow roles is explained once, on [Access](access.md). The module
+only ever gives a set; if someone leaves a role, remove their Grants set in
 Setup under **Users**, **Permission Set Assignments**.
 
 Grants are shared with everyone who has a Grants set (Public Read/Write), because a small team
@@ -113,9 +110,9 @@ A grant's page groups its panels into tabs, on a phone too:
 | Writing | The Answer Library card. |
 | Related | Every related list, including any your organization adds. |
 
-The three lists are Dynamic Related Lists: their columns and sort are set on the page, not taken
-from the Grant layout, and each column shows only to users who may read that field. To change the
-page, or a list's columns, filters or sort, edit **Grant Record Page** in Lightning App Builder.
+The three lists take their columns and sort from the page, not the Grant layout, and each column
+shows only to users who may read that field. To change the page, or a list's columns, filters or
+sort, edit **Grant Record Page** in Lightning App Builder.
 
 ### Government Awards
 
@@ -132,7 +129,7 @@ it) carries. Every field is optional:
 
 For federal money passed on by a state agency or another body, set **Funding Source** to
 **Federal Pass-Through**, make that body the **Funder**, and name the federal agency in **Federal
-Agency**. The period of performance is the award period (**Grant Start Date** and **Award End
+Agency**. The period of performance is the award period (**Grant Start Date** and **Grant End
 Date**). Drawdowns are recorded as money received in the fund ledger (restricted fund tracking).
 
 ### Stages
@@ -164,10 +161,9 @@ organizations moves the grants to the one you keep.
 
 With the Programs module installed, the grant's page has a **Program** card. Choose the program
 from the list and click **Save**; choose **No program** to clear it. Without Programs the card
-is not shown at all (staff cannot install a module, so the page does not ask them to). The
-Fund and Logic Model Outcomes cards do the same without their module. The grant stores the
-program's record ID, so Grants works without Programs; if the program is later deleted, the card
-says the program cannot be found and you can choose another.
+is not shown at all; the Fund and Logic Model Outcomes cards do the same without their module.
+If the program is later deleted, the card says the program cannot be found and you can choose
+another.
 
 ### Outcomes a Requirement Reports On
 
@@ -179,11 +175,10 @@ outcome the card shows its indicators with the target and result of each period 
 the grant's award period (every period when the grant has no award period yet), so you see at a
 glance what you will report.
 
-Any requirement type can name an outcome; Deliverable and Narrative Report are the usual ones. The
-requirement stores the outcome's record ID in **Logic Model Outcome**, so Grants and Logic Model Builder
-never need each other: without Logic Model Builder the card is not shown, and if the outcome
-is later deleted the card says it cannot be found. The automation **Requirement: outcome is an
-outcome** always runs and refuses anything in that field that is not one. Choosing an
+Any requirement type can name an outcome; Deliverable and Narrative Report are the usual ones.
+Without Logic Model Builder the card is not shown, and if the outcome is later deleted the card
+says it cannot be found. The automation **Requirement: outcome is an outcome** always runs and
+refuses anything in the requirement's **Logic Model Outcome** field that is not one. Choosing an
 outcome needs edit access to requirements (Grants Staff or Admin) and read access to Logic
 Models; the outcomes and results shown follow each person's own Logic Model Builder access.
 
@@ -251,9 +246,6 @@ gift designated to a fund appears in the grant lines and again in the gifts line
 share in **Concentration** includes both. Record each award in one place (the grant, or the gift),
 or read the two lines knowing they overlap.
 
-If grant money is recorded both on the grant and as a gift in Fundraising, it counts in both lines;
-record each payment in one place.
-
 ## Grant Requirements
 
 An award usually comes with things to send back: an interim and a final report, a financial
@@ -293,10 +285,9 @@ Each due date is reminded once. If the funder moves the date and you change **Du
 date is reminded again. When nobody active can be reminded, nothing is sent, and Org Checkup
 still lists the requirement once it is overdue.
 
-The job is a step of [BarnCRM Nightly Jobs](nightly-jobs.md), the one nightly run, and shows on
-the Nightly Jobs panel as **Grant Requirement Reminders** (6:00 AM). It has no switch of its own;
-Org Checkup's **Schedule all nightly jobs** fix schedules the run if it is not. It does nothing while Grants is turned off or both reminder
-settings are off.
+The job is the **Grant Requirement Reminders** step of [BarnCRM Nightly Jobs](nightly-jobs.md),
+with no switch of its own. It does nothing while Grants is turned off or both reminder settings
+are off.
 
 ## Answer Library
 
@@ -425,7 +416,7 @@ Grants Admin and Staff add and change lines; Read Only sees them.
 
 ## Renewals
 
-Tick **Renewable** on an award the funder may renew. Once the grant is **Awarded** and has an
+Tick **Renewable** on an award the funder may renew. Once the grant is **Awarded** and has a
 **Grant End Date**, BarnCRM adds one **Renewal** requirement due 90 days before the end date (the
 **Days before an award ends to renew** setting; never before today), so it is reminded
 like any requirement; moving the end date moves it. The automation is **Grant: add the renewal
@@ -440,16 +431,16 @@ grant in the chain, earlier and later, with its award period and amounts.
 
 ## Settings
 
-Open **BarnCRM Settings**, **Grants** (under Fundraising). A save shows **Saving**, then **Saved**. Each setting saves for the whole
-organization.
+Open **BarnCRM Settings**, **Grants**. Each setting's own description there explains it, and it
+saves as you change it (see [Saving Your Changes](barncrm-settings.md#saving-your-changes)).
 
-| Setting | Default | What it does |
+| Setting | Default | More |
 |---|---|---|
-| Create reminder tasks | On | Makes the reminder task. |
-| Email reminders | Off | Also sends the reminder email. |
-| Days before a deadline to remind | 14 | How many days before a requirement is due its reminder goes out, from 1 to 90. |
-| Turn on Grant Finder | On | Whether the Grant Finder tab searches Grants.gov. |
-| Days before an award ends to renew | 90 | When a renewable award's Renewal requirement is due, from 1 to 365 days before the award ends. |
+| Create reminder tasks | On | [Reminders](#reminders) |
+| Email reminders | Off | [Reminders](#reminders) |
+| Days before a deadline to remind | 14 | [Reminders](#reminders) |
+| Turn on Grant Finder | On | [The Grant Finder Tab](#the-grant-finder-tab) |
+| Days before an award ends to renew | 90 | [Renewals](#renewals) |
 
 Tasks ship on, because a missed funder report can cost the next award and a task goes only to the
 person doing the work. Emails ship off, like shift and pledge reminders: BarnCRM sends no email
@@ -471,8 +462,8 @@ An award paid over several years, or in parts, has **payments**: each with a **D
 **Amount**, a **Status** (Expected, Received or Cancelled) and a **Received Date**. The grant
 shows **Amount Scheduled** (every payment not Cancelled) and **Amount Received**.
 
-The grant's page has an **Payment Schedule** card. Once the grant is **Awarded** with an **Amount
-Awarded**, an **Grant Start Date** and an **Grant End Date**, and has no expected or received
+The grant's page has a **Payment Schedule** card. Once the grant is **Awarded** with an **Amount
+Awarded**, a **Grant Start Date** and a **Grant End Date**, and has no expected or received
 payment yet, the card offers **Build Schedule**. Until then it names only what is missing: the
 Awarded stage, one of those fields, or award dates in the wrong order. The card shows Amount
 Awarded, Amount Scheduled and Amount Received as tiles, with a bar for the share received.
@@ -520,9 +511,8 @@ import past payments and entries.
 ### The Fund a Grant Is Booked To
 
 With the Fundraising module installed, the grant's page has a **Fund** card. Choose the fund the
-organization books this money to in Fundraising and click **Save**. Like the program, the grant stores
-the fund's record ID, so Grants works without Fundraising; without Fundraising the card is not shown. Grants
-reads only the fund's name: Fundraising's own fund totals count the gifts you record in Fundraising, and the
+organization books this money to in Fundraising and click **Save**. Without Fundraising the card is
+not shown. Grants reads only the fund's name: Fundraising's own fund totals count the gifts you record in Fundraising, and the
 grant's restricted ledger counts its entries, so nothing is counted twice.
 
 ## The Grant Calendar Tab
@@ -538,7 +528,7 @@ without the app's header and navigation.
 ## Grants at a Glance
 
 In the **BarnCRM Console** app, an organization or person opens on Core's page. Grants adds a
-**Grants at a Glance** card to that page's glance area (the record glance seam) for an
+**Grants at a Glance** card to that page's glance area for an
 organization that is a grant's **Funder**, or a person who is a grant's **Funder Contact**:
 **Open Grants** (not yet Awarded or Declined), **Granted This Fiscal Year** (the Amount Granted of
 grants awarded this fiscal year) and **Next Deadline** (the earliest upcoming application deadline

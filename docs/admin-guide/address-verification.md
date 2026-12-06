@@ -60,7 +60,8 @@ shown.
 
 ## Settings
 
-All in **BarnCRM Settings**, **Addresses**, saved for the whole organization (a save shows **Saving**, then **Saved**). Whether Smarty
+All in **BarnCRM Settings**, **Addresses** (see [Saving Your
+Changes](barncrm-settings.md#saving-your-changes)). Whether Smarty
 is connected is not a setting: Check Connection and Disconnect record it at once.
 
 | Setting | Default | What it does |

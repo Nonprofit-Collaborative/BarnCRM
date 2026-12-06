@@ -81,10 +81,9 @@ Opportunity Sync page says so.
    Opportunities does not create, and thank donors for, a gift for every one of them.
 3. Still in **Fundraising**, open **Opportunity Sync** (the row shows only to someone with the
    permission set). Click **Run Now** once, to copy what you already have, and **Schedule
-   nightly run**, which switches the sync on in [BarnCRM Nightly Jobs](nightly-jobs.md), the
-   one nightly run, so the sync catches up every night at 1:30 AM (or when the step before
-   it has finished), in the time zone of the person who scheduled it. The page shows when the last run
-   completed and what it did, and Org Checkup warns if two days pass without one.
+   nightly run**, which switches the sync on in [BarnCRM Nightly Jobs](nightly-jobs.md), so the
+   sync catches up every night. The page shows when the last run completed and what it did, and
+   Org Checkup warns if two days pass without one.
 
 **Whose access the copy uses.** Opportunities are written with the access of the person saving
 the gift, and the nightly run with the access of the person who scheduled it. Saving a gift
@@ -93,9 +92,8 @@ seeing Opportunity ID and opening the page. Someone who cannot create and edit O
 still saves gifts; the next run copies them, including a change to a gift that already has an
 Opportunity. Give fundraising staff Opportunity create and edit access in Setup if you want the
 Opportunity at once. The Error Log has one Warning when such a person creates or changes gifts;
-imports add none, and the nightly run catches them up. That catch-up looks at every gift without
-an Opportunity and every linked gift changed since the last run; with hundreds of thousands of
-gifts the run takes longer to start, which does not matter at 1:30 AM.
+imports add none, and the nightly run catches them up: every gift without an Opportunity and
+every linked gift changed since the last run.
 
 **Two switches, one of them in charge.** **Opportunity Sync direction** decides what the
 mirror does. The **Opportunity Sync** row on the Automation page is the switch every BarnCRM automation has: switched off, it stops the copy made when a gift is saved and the runs.

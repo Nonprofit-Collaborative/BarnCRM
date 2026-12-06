@@ -17,106 +17,54 @@ to a spreadsheet.
 ## How to Turn It On
 
 Commitments come with the Fundraising module. When Fundraising is on, the Commitments and
-Scheduled Payments tabs are in the app and no further step is required. Scheduled Payments
-is the tab for the payment (Installment) records; only its label changed, and its API name
-is still `Installment__c`.
+Scheduled Payments tabs are in the app and no further step is required.
 
-**One set of words.** Staff see **Commitment** for the record of either kind,
-**Pledge** and **Recurring Gift** for its two kinds, and **Scheduled Payment** for each
-payment it expects (the Gift, Gift Batch Line and Message lookups to it carry that
-label too). The pledge reminders keep their name although they also remind recurring
-donors. Every one of these is a label, so an org that prefers other words renames the
-object or field in Setup (**Rename Tabs and Labels** or **Object Manager**); nothing in
-BarnCRM reads a label.
+**One set of words.** Staff see **Commitment** for the record of either kind, **Pledge** and
+**Recurring Gift** for its two kinds, and **Scheduled Payment** for each payment it expects.
+The pledge reminders also remind recurring donors. An org that prefers other words renames the
+object or field in Setup (**Rename Tabs and Labels** or **Object Manager**).
 
 **New** on Commitment opens the **New Commitment** screen, not the standard form. A pledge
 is entered as its **Pledge Total**, **How Often**, **First Payment Date** and **Number of
 Payments** (or **Last Payment Date**); a recurring gift as its **Amount Each Time**, **How
 Often** and **Start Date**. A one-line preview of the payments shows before anything is
-saved. The screen saves through the same code as the Ask Pipeline's **Record a Pledge**,
-so a pledge from either place is the same record: the total, the number of payments, and
-an amount each time that is the total divided evenly, rounded down, with the last payment
-taking up the cents (rule R-CM5). A pledge whose last payment would come to zero or less (the
-amount times the payments before it already reaches the total, which the New screen never makes
-but the standard Edit form or an import can) is refused at save with the reason. The override is set on the Commitment object for desktop
-and phone, through a small Aura wrapper (`commitmentNewOverride`), because Salesforce
-overrides a standard button only with an Aura component. **Edit** still opens the standard
-form, which is where **Day of Month** is set. To put the standard New form back, open
-**Setup**, **Object Manager**, **Commitment**, **Buttons, Links, and Actions**, edit **New**
-and choose **No override**.
+saved. A pledge made here and one made with the Ask Pipeline's **Record a Pledge** are the
+same: the total, the number of payments, and an amount each time that is the total divided
+evenly, rounded down, with the last payment taking up the cents. A pledge whose last payment
+would come to zero or less (which the standard Edit form or an import can make) is refused at
+save with the reason. **Edit** still opens the standard form, which is where **Day of Month**
+is set. To put the standard New form back, open **Setup**, **Object Manager**, **Commitment**,
+**Buttons, Links, and Actions**, edit **New** and choose **No override**.
 
-Three settings control how the schedules behave. Open **BarnCRM Settings** and choose
-**Fundraising**; they sit in that section alongside the default fund and appeal:
+Three settings in the **Fundraising** section of **BarnCRM Settings** control how the
+schedules behave; each setting's description there explains it. A new value applies to the next
+commitment you create or change; existing schedules are left alone until you edit them.
 
-| Setting | What it does | Default |
-|---|---|---|
-| Installment generation horizon (months) | How far ahead payments are created for a recurring gift, so an open-ended schedule does not fill the org with rows | 12 |
-| Overdue grace days | How many days an unpaid payment waits after its due date before it is marked Overdue | 5 |
-| Auto-apply gifts to installments | When a gift names a commitment but not a particular payment, whether BarnCRM links it to the oldest unpaid payment | On |
+| Setting | Default |
+|---|---|
+| Installment generation horizon (months) | 12 |
+| Overdue grace days | 5 |
+| Auto-apply gifts to installments | On |
 
-Change a value and choose **Save**. The new value applies to the next commitment you
-create or change; existing schedules are left alone until you edit them.
+## The Nightly Jobs Commitments Use
 
-## Switching the Nightly Jobs On
+Payments turn Overdue and recurring schedules stay filled only while these Fundraising steps of
+[BarnCRM Nightly Jobs](nightly-jobs.md) run (their times, the panel, **Run Now** and how to check
+them are on that page):
 
-Commitments need jobs to run overnight, and until you switch them on none of them
-runs. This is the step that makes a payment turn Overdue on its own.
-
-Open **BarnCRM Settings**, choose **General**, and find the **Nightly Jobs** panel
-([BarnCRM Nightly Jobs](nightly-jobs.md), the one nightly run). It lists every module's steps,
-Fundraising's five among them, each on its own row. Four of the five ship on and the pledge
-reminders ship off; the steps run only once the nightly run is scheduled, so choose
-**Schedule Nightly Jobs** on the panel if it says the run is not scheduled. **Turn On** or **Turn Off** on a
-row switches that one job and leaves the others as they were.
-
-| Job | Runs at | What it does |
-|---|---|---|
-| Payment schedule top up | 01:15 | Extends every active recurring commitment up to the generation horizon, so an open ended schedule always has the next year of payments in front of it |
-| Overdue pass | 01:45 | Marks every unpaid payment Overdue once it is further past its due date than the grace period |
-| Donor levels | 03:00 | Places every donor on the rung their giving now reaches |
-| Pledge reminders | 03:15 | Sends the [pledge reminder](pledge-reminders.md) steps that are due. Sends nothing while **Send pledge reminders** is off, which is how it ships |
-| Ask reminders | 03:30 | Creates a task when a donor's Next Ask Date arrives ([Ask Cadence](ask-cadence.md)); nothing while Ask Reminders is off |
-
-The Pledge Reminders section of the Thank-Yous and Reminders page keeps its own **Run every night** switch for that one step, the
-same switch as its row on the panel; stopping it there leaves the other four running.
-
-The times are fixed and are chosen to keep out of the way of the two other nightly jobs
-BarnCRM ships: the seasonal address swap at 00:30 and the rollups at 02:00. The top up
-runs before the overdue pass so that the overdue pass sees every payment, and the donor
-levels run an hour after the rollups start so that the totals the ladder reads have
-settled.
-
-Nothing else has to be done. If you have just switched a job on and do not want to wait
-for tonight, choose **Run Now** on its row: the top up, the overdue pass and both reminder
-passes (each reminder pass only while its setting is on) start immediately, and the row shows
-what it did once it finishes. (Donor levels have their own **Recalculate Now** button on the
-**Donor Levels and Scores** page.)
-
-### Checking They Are Running
-
-The same panel is where you check on them afterwards. Each job shows when it last started,
-how that went, and what it did, for example "Marked 4 payments overdue." A job that ran and
-had nothing to do says so ("No payments were overdue.") rather than staying blank.
-
-Three things the panel can tell you:
-
-- **Not scheduled.** Nobody has scheduled the nightly run in this org. Nothing is late,
-  because nothing was ever going to run. Choose **Schedule Nightly Jobs**.
-- **Scheduled, with a last result on each job.** This is the normal state.
-- **Missed Last Run** on a job that is on. The nightly run started more than two hours ago and
-  this job did not start with it. Open the **Error Log** in BarnCRM Settings: a job that fails
-  writes there and carries on with the rest of its work rather than stopping, so the log tells
-  you which commitment or which payment is the problem.
+| Job | What it does |
+|---|---|
+| Installment top up | Extends every active recurring commitment up to the generation horizon, so an open ended schedule always has the next year of payments in front of it |
+| Installments overdue | Marks every unpaid payment Overdue once it is further past its due date than the grace period |
+| Pledge reminders | Sends the [pledge reminder](pledge-reminders.md) steps that are due; nothing while **Send pledge reminders** is off, which is how it ships |
 
 **Turn Off** on a row stops that job. Nothing already generated or already marked Overdue is
-changed; the schedules simply stop being extended, or payments stop turning Overdue.
+changed; the schedules simply stop being extended, or payments stop turning Overdue. A job that
+fails on one commitment writes to the **Error Log** and carries on with the rest.
 
-Scheduling, switching and Run Now need the **Manage BarnCRM Settings** permission, which
-comes with the BarnCRM Admin permission set. The jobs run as the person who scheduled the
-nightly run and reach only the commitments that person can see and edit, so schedule it as a
-system administrator. Commitments are private, like gifts, and Fundraising Admin does not give View
-All on them (see [Access](access.md)). Somebody without that permission can open the panel and
-see whether the jobs are running; the buttons are not shown.
+The jobs run as the person who scheduled the nightly run and reach only the commitments that
+person can see and edit, so schedule it as a system administrator. Commitments are private, like
+gifts, and Fundraising Admin does not give View All on them (see [Access](access.md)).
 
 The **payment schedule** card lives on a commitment's record page, and BarnCRM ships a
 page called **Commitment Record Page** with the card already on it. The BarnCRM Fundraising app
@@ -194,9 +142,10 @@ Skipped and deletes nothing.
 14. Open the **Scheduled Payments** tab and choose the **Overdue** list view. Every payment
     already marked Overdue is here, with its commitment, its donor, and what was expected.
     A payment is marked Overdue by the overdue pass, so this list fills up the first night
-    after you schedule the nightly jobs (see "Switching the nightly jobs on"). If the list
-    is empty and you have just switched the jobs on, choose **Run Now** on the installments
-    overdue row of the **Nightly Jobs** panel (BarnCRM Settings, General) rather than waiting.
+    after the nightly run is scheduled (see
+    [The Nightly Jobs Commitments Use](#the-nightly-jobs-commitments-use)). If the list is
+    empty, choose **Run Now** on the installments overdue row of the **Nightly Jobs** panel
+    (BarnCRM Settings, General) rather than waiting.
 15. Switch to **Upcoming 30 Days** to see what should arrive next, which is the list Jen
     uses when she reconciles the bank statement.
 
@@ -265,13 +214,13 @@ only an edit or an import makes this.
 
 ## Field Reference for Report Builders
 
-Everything above is on two objects: Commitment and Installment. The list views named here
+Everything above is on two objects: Commitment and Scheduled Payment. The list views named here
 are shipped and can be copied.
 
 | What Maria calls it | Where it lives |
 |---|---|
 | Paid to date | Commitment, Paid To Date |
 | Balance | Commitment, Balance |
-| Expected payment | Installment, Expected Amount |
-| Paid so far on this payment | Installment, Paid Amount |
+| Expected payment | Scheduled Payment, Expected Amount |
+| Paid so far on this payment | Scheduled Payment, Paid Amount |
 | Pledge balance for a donor | Account or Contact, Pledge Balance |

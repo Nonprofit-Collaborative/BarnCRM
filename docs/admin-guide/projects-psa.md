@@ -27,13 +27,12 @@ PayPal account, and the payment marks the invoice Paid.
 
 ## Settings
 
-BarnCRM Settings, **Projects** (org-wide; a save shows **Saving...** for a few seconds, then
-**Your settings are saved.**, see [Saving Your Changes](barncrm-settings.md#saving-your-changes)):
+BarnCRM Settings, **Projects** (see [Saving Your Changes](barncrm-settings.md#saving-your-changes)):
 
 | Setting | Default | What it does |
 |---|---|---|
 | Enable PSA | Off | Shows the PSA parts below, each still turned on by its own setting, and their tiles on Projects Home. Off: every part is hidden and its records are kept. |
-| Use rate cards | Off | Rates by person and role. Off: one Hourly Rate per project, as before. |
+| Use rate cards | Off | Rates by person and role. Off: one Hourly Rate per project. |
 | Approve time and expenses | Off | Timesheets and approvals. Off: time and expenses count as soon as they are saved. |
 | Track expenses | Off | The Project Expenses tab, Add Expense and expenses on the timesheet. |
 | Manage resources | Off | The Staffing page, resource requests and the allocation view. |
@@ -48,8 +47,7 @@ What a setting set to Off hides is exactly what its row says: the tab, button, c
 The related lists on the project page (Expenses, Invoices, Revenue, Resource Requests, Change
 Requests) are part of the page layout and are not hidden by any setting; remove one from the
 Project Layout in Setup if you do not want your team to see it. Change requests already saved,
-and approved ones already counted, keep counting toward the budget whatever the setting says,
-because the roll-ups on the project read the records, not the setting.
+and approved ones already counted, keep counting toward the budget whatever the setting says.
 
 ## Who Approves
 
@@ -192,8 +190,8 @@ Revenue is earned by billing type: Time and Materials, approved billable time an
 Fixed Fee, the fee (Budget Amount plus approved changes) times Percent Complete; Retainer, the
 Retainer Amount for each month the project has run.
 
-Each month, the nightly run (6:42 AM, **Project revenue**, which can be switched off in BarnCRM
-Settings, Automation, Nightly Jobs) stores a **Project Revenue** row for the month just closed:
+Each month, the **Project revenue** step of [BarnCRM Nightly Jobs](nightly-jobs.md) (6:42 AM,
+switched off on the **Nightly Jobs** panel) stores a **Project Revenue** row for the month just closed:
 what was earned through that month less what earlier rows recognized. Stored months never move:
 time approved late for a closed month, or a lower percent complete, lands in the next month. Edit
 a row to adjust it, or delete it and use **Recognize Revenue** on the project to redo that month.

@@ -12,8 +12,8 @@ It copies in one direction only, from gifts to Gift Transactions. It is separate
 [Opportunity Sync](opportunity-mirror.md), which has its own setting. Each gift remembers its
 Gift Transaction in its **Gift Transaction ID**, so nothing is ever copied twice.
 
-The mirror works in runs: **Run Now**, and a step of [BarnCRM Nightly Jobs](nightly-jobs.md)
-at 1:35 AM in the time zone of the person who scheduled it, switched on while the sync is on. Saving a gift does not copy it at once. Nonprofit Cloud works out its donor summaries in
+The mirror works in runs: **Run Now**, and a step of [BarnCRM Nightly Jobs](nightly-jobs.md),
+switched on while the sync is on. Saving a gift does not copy it at once. Nonprofit Cloud works out its donor summaries in
 its own scheduled runs, so a gift copied at once would not show on a donor page any sooner.
 A run in which a gift could not be copied is not counted as completed, so the next run tries that
 gift again; the Error Log says why it failed.
@@ -51,7 +51,7 @@ Nothing is ever deleted. Deleting a gift leaves its Gift Transaction, and the Er
 Warning naming the gifts deleted and their Gift Transactions. Turning the sync off leaves every
 record where it is.
 
-Gift Transactions to Gifts, the other way round, is not available yet.
+Gift Transactions to Gifts, the other way round, is not available.
 
 ## How to Turn It On
 

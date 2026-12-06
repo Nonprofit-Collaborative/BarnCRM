@@ -23,13 +23,13 @@ own Stripe or PayPal checkout page and recorded on the registration (see Paid Re
 
 ### Installing
 
-Install the BarnCRM Events package after Core. The install:
+Install it from **Module Manager** (see [Module Manager](module-manager.md)). The install:
 
 - gives the installing administrator the **Events Admin** permission set, and
 - gives each BarnCRM role its Events set: **Events Admin** to BarnCRM Admin holders,
   **Events Staff** to the Team Member and Fundraising Staff roles, and **Events Read
-  Only** to the Read Only role. Someone given a role later gets the set with the nightly Role Access Check, or at
-  once when the role is given on the **Access** page.
+  Only** to the Read Only role. Someone given a role later gets the set too (see
+  [Access](access.md)).
 
 A copy of the module deployed by hand (not installed) is finished from **Org Checkup** or the
 **Module Manager** with **Finish Setup**, which runs the same steps.
@@ -127,7 +127,7 @@ and **New Promo Code** open a short form; each row's menu has **Edit** and **Del
 | Ticket type field | What it is |
 |---|---|
 | Ticket Type Name | What registrants see, such as General, Student or VIP. |
-| Price | What you charge; 0 for a free ticket. Never below 0. BarnCRM takes no payment. |
+| Price | What you charge; 0 for a free ticket. Never below 0. How it is paid: see [Paid Registration](#paid-registration). |
 | Quantity | How many may be sold; empty for no limit. At least 1 when set. |
 | Sales Start, Sales End | When it is on sale; End after Start. Empty means the registration window. A registration form takes the ticket only between them (a form that names no ticket takes the first one on sale); staff on the Registrations tab can use it any time. |
 | Active | Offered to registrants. Clear it to stop offering a ticket without deleting it. |
@@ -253,7 +253,7 @@ assignment that is not yet scored does not count in Reviews or the averages.
 for the event, each with a label and a weight from 1 to 10, for example Relevance (weight 3),
 Speaker Experience (weight 1). With criteria, **Score** asks for a score from 1 to 5 on each; the
 review's **Weighted Score** is the scores averaged by their weights, and its Score is that rounded.
-Without criteria a review is one score from 1 to 5, as before. Proposals are ranked by
+Without criteria a review is one score from 1 to 5. Proposals are ranked by
 **Weighted Average**. Changing the criteria later leaves earlier reviews as they were scored.
 
 **Scoring Matrix and Compare.** **Scoring Matrix** shows every proposal with its average on each
@@ -291,7 +291,7 @@ shows how many are done. The line above the table adds up the Expected amounts o
 | Confirmed | The commitment is in hand; counted. |
 | Declined | Said no; not counted. |
 
-BarnCRM takes no payments: Expected is what the sponsor has agreed to give. To tie a sponsorship
+Sponsorship takes no payments: Expected is what the sponsor has agreed to give. To tie a sponsorship
 to the money, paste the record identifier of the Fundraising gift or commitment, or the Grants award,
 into **Linked Record** on the sponsor (**Edit**). When Fundraising or Grants is installed and you can
 read that record, its name shows under the sponsor; otherwise nothing shows. Sponsorship needs
@@ -383,13 +383,13 @@ BarnCRM issues no refunds and stores no card details: refund in your Stripe or P
 and the refund is recorded here. Cancelling a paid registration does not refund it. Payment Status,
 Amount Paid, Payment Key and Payment Link are set only by BarnCRM. Org Checkup warns when **Take
 payment online** is on and Payments is not installed or its processor is not connected; until it is ready,
-form registrations are confirmed at once as before.
+form registrations are confirmed at once.
 
 ### Public Event Page
 
 An event can have a public page on your Salesforce Site, the same Site public forms use (see
 [Form Builder](forms.md), Public Forms). Public pages need **BarnCRM Form Builder**: without it there is no
-public page, the rest of Events works as before, and Org Checkup says so.
+public page, the rest of Events works without it, and Org Checkup says so.
 
 On the event's **Details** tab, in **Public Page**, choose what is published. Nothing is public
 until you turn it on.
@@ -422,11 +422,9 @@ setting (default "Pay at the door or by arrangement with us."); a free ticket sh
 registration records the amount owed. With **Take payment online** on and Payments ready, the
 note says instead that a secure payment link is emailed after registering (see Paid Registration).
 
-**Off-platform sites.** Portal Builder or any other site can show the same pages through the
-Form Builder API as its integration user: `GET /services/apexrest/barn/barncrm/forms/v1/pages/<event ID>`
-and `GET /services/apexrest/barn/barncrm/forms/v1/pages?kind=events` (without `barn/` in an org
-where BarnCRM was deployed from source), then post the answers to the
-form endpoint with the event's ID as `contextRecordId` (see Form Builder, Integrations and Portals). Give
+**Off-platform sites.** Portal Builder or any other site can show the same pages, and post
+registrations with the event's ID as `contextRecordId`, through the Form Builder API as its
+integration user (see [Form Builder](forms.md), Integrations and Portals, for the addresses). Give
 that user **Events Staff** too, so its registrations are written at once; otherwise they wait for
 the scheduled processing.
 
@@ -437,8 +435,7 @@ tracks, sessions and speakers (with how many speakers are confirmed), and the se
 do (ticket types, sessions, speakers). It reads this event only.
 
 An event with no ticket types, tracks or sessions also shows **Event Templates**, to anyone who
-may add those records. A template is a ready-made plan, shipped as JSON (the static resource
-`BarnEventTemplates`). The **Community Conference** template is the "Dreamin" style event: an Admins,
+may add those records. A template is a ready-made plan. The **Community Conference** template is the "Dreamin" style event: an Admins,
 a Developers and a Nonprofit track, a keynote, talks and workshops on two days, a lunch break each
 day, four ticket types (Attendee, Student, Speaker, Sponsor) and a **Planning Timeline** (open the
 call for speakers, sponsor outreach, recruiting volunteers, reminders, check-in), each step dated
@@ -460,9 +457,9 @@ hour) and **Save** adds the shift. A shift outside the event's dates only warns,
 day before and teardown the day after are ordinary.
 
 The jobs and shifts are ordinary Volunteers records, so sign-up, reminders, nudges, hours and
-totals work on them as on any other: open the job's name to manage it in Volunteers. Events only needs Core; it reaches Volunteers through a Core extension point, remembers the
-event on the job as its record ID in the **Event ID** field (text, not a link), and shows nothing
-when Volunteers is not installed. Who may add jobs and shifts is decided by the Volunteers
+totals work on them as on any other: open the job's name to manage it in Volunteers. The job
+keeps the event's record ID in its **Event ID** field (text, not a link), and the section shows
+nothing when Volunteers is not installed. Who may add jobs and shifts is decided by the Volunteers
 permission sets (Coordinator, Staff, Admin), not the Events ones. Deleting an event leaves its
 volunteer jobs in Volunteers, where their hours and history stay.
 
@@ -476,10 +473,7 @@ No-Show) with a count of who is in and who is still to come.
 - **Check In** moves a person to Attended; **Undo Check-In** puts them back to Registered. This is
   the same status the Registrations menu sets, so the Registrations tab and the reports agree.
 - **QR code.** The QR button beside a person draws their code in the browser, to show on a phone
-  or print. The code holds only the attendee's record ID, so no extra field is stored. The
-  drawing library (QR Code Generator for JavaScript, MIT license) ships inside the package as the
-  static resource `BarnQrCode` and is listed in the repository's `NOTICE` file; no outside
-  service is called.
+  or print. The code holds only the attendee's record ID, and no outside service is called.
 - **Scan with Camera** appears where the browser can read QR codes (Chrome and Edge on Android
   and desktop; not Safari or Firefox at the time of writing). It reads a code, checks that person
   in and stops. Everywhere else, type or paste the code into **Ticket code** and click **Check In
@@ -525,8 +519,7 @@ Salesforce if the browser blocks the window.
   **Search** and **Ticket Type** filters. Choose **Badge Size**: Large (4 x 3 in), Standard
   (4 x 2 in) or Compact (3.4 x 2.3 in). Switch **Show Organization** (the person's account),
   **Show Ticket Type** and **Show QR Code** on or off. The QR code is the same code the Check-In
-  tab reads, drawn in the browser by the `BarnQrCode` resource, so a scanned badge checks the
-  person in.
+  tab reads, so a scanned badge checks the person in.
 - **Print Sign-In Sheet** prints a table of name, organization and ticket with a signature
   column and ten blank lines for people who were not registered. Choose **Whole Event** or one
   session; sessions have no attendance of their own, so a session sheet lists everyone
@@ -551,8 +544,7 @@ Venues and My Venues list views.
 Pick a **Venue** on the event (its Details) and, when you save, a blank **Venue Name** and **Venue
 Address** are filled from it. Pick a **Room Record** on a session (**Agenda** tab, the session's
 **Edit**): saving copies the room's name into the session's **Room**, and its capacity into a
-blank **Capacity**, so room clash flags, the public page and badges read the room as before. A
-later change to a venue or room is not pushed to events already saved; edit those, or pick the
+blank **Capacity**, which room clash flags, the public page and badges read. A later change to a venue or room is not pushed to events already saved; edit those, or pick the
 room again. Typing a room without a room record still works.
 
 ### Session and Speaker Details
@@ -603,33 +595,32 @@ appeals, or when the ID is not an appeal's, the panel says nothing about an appe
 
 ## Settings
 
-As an admin, open the **Events** section of **BarnCRM Settings**. Each setting saves org-wide as
-you change it, like the rest of BarnCRM Settings: **Saving...** for a few seconds, then **Your
-settings are saved.** (see [Saving Your Changes](barncrm-settings.md#saving-your-changes)). A
-setting you never changed uses the default below.
+As an admin, open the **Events** section of **BarnCRM Settings**. Each setting's own description
+there explains it, and it saves as you change it (see
+[Saving Your Changes](barncrm-settings.md#saving-your-changes)). The defaults, and when a change
+takes effect:
 
-| Setting | Default | What it does | Takes effect |
+| Setting | Default | Takes effect | More |
 |---|---|---|---|
-| Send event reminders | Off | Each person Registered for an Open or Closed event gets one reminder email before it. | At the next 7:30 AM run |
-| Days before an event to remind | 2 | How many days before an event its reminders go out, from 1 to 30. | At the next 7:30 AM run |
-| Reminder email template | BarnCRM_Event_Reminder | The unique name of the email template reminders use. | At the next 7:30 AM run |
-| Send follow-ups | Off | Each person marked **Attended** gets one follow-up email after the event ends (within seven days). | At the next 7:30 AM run |
-| Follow-up email template | BarnCRM_Event_Follow_Up | The unique name of the email template follow-ups use. | At the next 7:30 AM run |
-| Survey email template | BarnCRM_Event_Survey | The unique name of the email template a follow-up uses for an event that has a survey (see Post-Event Survey). | At the next 7:30 AM run |
-| Mark no-shows | Off | Once an event has ended (within seven days), attendees still **Registered** become **No-Show**. | At the next 7:30 AM run |
-| Accepted speaker notice template | BarnCRM_Speaker_Accepted | The unique name of the email template sent when a speaker application is accepted (see Call for Speakers). A blank value reads as the shipped template. | At the next decision |
-| Declined speaker notice template | BarnCRM_Speaker_Declined | The unique name of the email template sent when a speaker application is declined. A blank value reads as the shipped template; to send no email, make the template inactive. | At the next decision |
-| Public page payment note | Pay at the door or by arrangement with us. | Shown beside each ticket with a price on a public event page while payment is not taken online. | At once |
-| Take payment online | Off | A form registration that owes money waits for an online payment through BarnCRM Payments, with its seats held (see Paid Registration). Needs Payments with its keys entered. | At the next registration |
-| Payment link email template | BarnCRM_Event_Payment_Link | The unique name of the email template that sends a registrant their payment link. | At the next link |
+| Send event reminders | Off | At the next 7:30 AM run | [Reminders, Follow-Ups and No-Shows](#reminders-follow-ups-and-no-shows) |
+| Days before an event to remind | 2 | At the next 7:30 AM run | [Reminders, Follow-Ups and No-Shows](#reminders-follow-ups-and-no-shows) |
+| Reminder email template | BarnCRM_Event_Reminder | At the next 7:30 AM run | [Reminders, Follow-Ups and No-Shows](#reminders-follow-ups-and-no-shows) |
+| Send follow-ups | Off | At the next 7:30 AM run | [Reminders, Follow-Ups and No-Shows](#reminders-follow-ups-and-no-shows) |
+| Follow-up email template | BarnCRM_Event_Follow_Up | At the next 7:30 AM run | [Reminders, Follow-Ups and No-Shows](#reminders-follow-ups-and-no-shows) |
+| Survey email template | BarnCRM_Event_Survey | At the next 7:30 AM run | [Post-Event Survey](#post-event-survey) |
+| Mark no-shows | Off | At the next 7:30 AM run | [Reminders, Follow-Ups and No-Shows](#reminders-follow-ups-and-no-shows) |
+| Accepted speaker notice template | BarnCRM_Speaker_Accepted (also when blank) | At the next decision | [Call for Speakers](#call-for-speakers) |
+| Declined speaker notice template | BarnCRM_Speaker_Declined (also when blank) | At the next decision | [Call for Speakers](#call-for-speakers) |
+| Public page payment note | Pay at the door or by arrangement with us. | At once; shown while payment is not taken online | [Public Event Page](#public-event-page) |
+| Take payment online | Off | At the next registration | [Paid Registration](#paid-registration) |
+| Payment link email template | BarnCRM_Event_Payment_Link | At the next link | [Paid Registration](#paid-registration) |
 
 ## Reminders, Follow-Ups and No-Shows
 
 A step of [BarnCRM Nightly Jobs](nightly-jobs.md) named **Event reminders, follow-ups and
 no-shows** runs each morning at 7:30 AM while Events and at least one of the three
-settings are on. It has no switch of its own; if Org Checkup shows the nightly run as not
-scheduled, use its **Schedule all nightly jobs** fix once. All three settings ship off, because
-turning them on emails real people. While **Take payment online** is on, the same morning run
+settings are on. It has no switch of its own. All three settings ship off, because turning them
+on emails real people. While **Take payment online** is on, the same morning run
 also starts checkouts for any registration still Pending Payment and Unpaid, so one whose
 checkout did not start at registration is picked up by the next morning.
 
@@ -705,7 +696,7 @@ is left alone.
 ## Events at a Glance
 
 In the **BarnCRM Console** app, a person or organization opens on Core's page. Events adds an
-**Events at a Glance** card to that page's glance area (the record glance seam). For a person:
+**Events at a Glance** card to that page's glance area. For a person:
 **Next Event** and **Next Event Date** (the next event they are registered for) and **Attended
 This Year**. For an organization: **Attended This Year by Its People** (attendees whose
 **Primary Affiliation** is the organization) and **Events Sponsored This Year** (sponsor records
@@ -713,6 +704,7 @@ not declined). It reads the attendee and sponsor records themselves, so a report
 the same. A record with nothing to show gets no card, and nor does anyone who cannot read
 attendees. There is nothing to set up.
 
-## Not Yet
+## Not Offered
 
-Ticket emails with the QR code for an event are not offered.
+Events sends no ticket email with the attendee's QR code: show it from the Check-In tab or print
+it on a badge.

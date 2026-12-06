@@ -17,7 +17,7 @@ Every night at 3:30 AM, BarnCRM finds donors whose Next Ask Date is today or ear
 Everything is in the app. You never open Setup.
 
 1. Open **BarnCRM Settings**, choose the **Fundraising** section, and find **Ask Reminders** under **Thank-Yous and Stewardship**. It is **on** by default and does nothing until somebody enters a Next Ask Date. Turn it off if you do not want tasks created. The dates and the list below keep working when it is off.
-2. Open the **Nightly Jobs** panel on the **General** page of BarnCRM Settings and choose **Schedule Nightly Jobs** if the nightly run is not scheduled yet. **Ask Reminders** is one of its rows (on unless turned off), with its last run, a one sentence summary (how many reminders it created, how many it could not), **Turn Off** and **Run Now**.
+2. Make sure the nightly run is scheduled (see [Nightly Jobs](nightly-jobs.md)). **Ask Reminders** is one of its rows (on unless turned off), with a one sentence summary of how many reminders it created and how many it could not.
 3. Add **Next Ask Date** and **Last Touch Date** to the record pages your fundraisers use. They are on the Contact and Account objects, and the Fundraising permission sets already grant them: **Fundraising Staff Access** and **Fundraising Admin** can edit the two dates, **Fundraising Read Only** can read them. Nobody edits **Ask Reminder For Date**.
 
 ## Who Is Due
@@ -30,9 +30,8 @@ Open the **Contacts** or **Accounts** tab and choose the list view **Who Is Due 
 - **A deleted task stays deleted.** BarnCRM remembers the reminder on the donor, not in the task list, so deleting or completing the task does not bring it back. BarnCRM never edits, closes or deletes a task it created.
 - **Old dates do not flood anyone.** A Next Ask Date more than 30 days in the past gets no task. This protects the first night you turn the job on, when an old import may have left many stale dates. A date inside the last 30 days that the job missed (for example, jobs were stopped for a week) is caught up. Donors with older dates still show in **Who Is Due for an Ask**.
 - **The owner gets the task.** If a donor's owner is an inactive user, no task can be made. The job counts the donor in its summary, writes the reason to the **Error Log**, and tries again the next night. Reassign the donor to an active owner to fix it.
-- **One run at a time.** **Run Now** (Nightly Jobs) and the nightly schedule start nothing while an ask reminder run is already queued or running. The **Ask Reminders** setting is read again as a queued run processes, so turning it off stops a run already queued: it makes no tasks and does not go on to the contacts pass.
+- **One run at a time.** **Run Now** and the nightly schedule start nothing while an ask reminder run is already going. Turning **Ask Reminders** off also stops a run already queued.
 - **No emails.** Reminders are tasks inside Salesforce. Nothing is sent to the donor or to the owner by email.
-- **Org Checkup.** **Schedule all nightly jobs** in Org Checkup schedules the nightly run. This job is a step of [BarnCRM Nightly Jobs](nightly-jobs.md) at 3:30 AM, switched on and off with the other Fundraising jobs on the **Nightly Jobs** page.
 
 ## Asks Set the Next Ask Date
 

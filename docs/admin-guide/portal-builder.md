@@ -30,8 +30,7 @@ org:
 
 - **Salesforce Integration user license (no extra cost where you have it).** Salesforce
   includes a small number of these API-only licenses in Enterprise, Unlimited, Performance and
-  Developer Editions ("one or more", Salesforce Spring '23 release notes; the BarnCRM test org,
-  an Enterprise Edition sandbox, shows 5). Check **Setup, Company Information, User Licenses**
+  Developer Editions ("one or more", Salesforce Spring '23 release notes). Check **Setup, Company Information, User Licenses**
   for **Salesforce Integration**. Professional Edition is not listed.
 - **A regular user with API access (the fallback).** If you have no Salesforce Integration
   license free, or the check in step 6 below fails, use a Salesforce Platform or Salesforce user
@@ -57,8 +56,8 @@ licenses (where your organization has them) may be simpler than a portal.
 
 1. **Install the module.** Install the BarnCRM Form Builder and Portals package, which holds
    Portal Builder, and turn Portal Builder on in the Module Manager.
-   You get the Portal Builder Admin permission set; every BarnCRM Admin holder gets it within the
-   hour.
+   You get the Portal Builder Admin permission set, and every BarnCRM Admin holder gets it too
+   (see [Access](access.md)).
 2. **Create the integration user.** In Setup, Users, create a user such as "Portal Integration",
    with the **Salesforce Integration** license and the **Minimum Access - API Only Integrations**
    profile (or, for the fallback, a Platform or Salesforce license with API Enabled). Give it an
@@ -248,7 +247,7 @@ membership needs a narrower template (add a where test, for example one level).
 **Volunteer.** Sign Up adds the person to an open shift that has room and has not started, once
 per shift (a cancelled sign-up is reopened). Cancel Sign-Up works until the shift starts. A new
 hours entry takes a date, hours and notes; it starts Submitted, or Approved when Volunteers'
-**Hours Require Approval** setting is off, as any entry does, and the person cannot edit it
+**Require hours approval** setting is off, as any entry does, and the person cannot edit it
 afterwards. Coordinators approve hours as usual.
 
 **Donor.** Read only, except phone and mailing address on My Contact Details. Email is shown but
@@ -302,10 +301,8 @@ edited in a portal").
 
 ## Settings
 
-BarnCRM Settings, Portals (every change saves for the whole org, showing **Saving...** for a
-few seconds, then **Your settings are saved.**; see
-[Saving Your Changes](barncrm-settings.md#saving-your-changes)). Every setting but Portal
-sign-in is in the section's **Limits and Retention** box:
+BarnCRM Settings, Portals (see [Saving Your Changes](barncrm-settings.md#saving-your-changes)).
+Every setting but Portal sign-in is in the section's **Limits and Retention** box:
 
 | Setting | Default | What it does |
 |---|---|---|
@@ -364,8 +361,7 @@ If someone tells you they keep getting codes they did not ask for, or keep being
 
 Sessions are not kept for ever. The nightly **Record Cleanup** job (see
 [Nightly Jobs](nightly-jobs.md)) deletes a session more than 30 days old once it is over: Ended,
-past its expiry, or a sign-in left at a code that has expired. An active session is kept, and
-the per-hour sign-in limits above are unchanged, since they count only the last hour.
+past its expiry, or a sign-in left at a code that has expired. An active session is kept.
 
 ## Sample Data
 

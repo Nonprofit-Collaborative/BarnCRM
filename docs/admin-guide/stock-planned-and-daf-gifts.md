@@ -14,7 +14,7 @@ the donor:
 | **Gift Source Name** | When **Gift Source** is filled in | The fund's sponsor or the foundation, for example the donor-advised fund's sponsor |
 
 The donor stays the person or organization you credit, so the gift counts in their giving totals,
-levels and scores as before. The fields describe the gift; nothing reads them for a total, the
+levels and scores as usual. The fields describe the gift; nothing reads them for a total, the
 accounting export or the posting lock.
 
 They are on the gift page (**Details** tab, **Gift** section), on the standard New and Edit
