@@ -27,7 +27,7 @@
     "Migration_Home_NoKits": "No product with a Migration Kit is in this org. To bring in records from a file, use Import on the Data Manager tab.",
     "Migration_Home_Purpose": "Move records from another product in this org into BarnCRM, one step at a time, with a check after each step and a list of what to switch off in the old product at the end.",
     "Migration_Home_Title": "Migration Assistant",
-    "Migration_Home_Uninstall": "When every migration is done and you no longer need to undo one, you can uninstall the BarnCRM Migration package. Your moved records stay; the kits, this tab and undo go.",
+    "Migration_Home_Uninstall": "When every migration is done and you no longer need to undo one, work through each kit's retire checklist. Your moved records are ordinary BarnCRM records. Uninstalling BarnCRM Admin and Data Management takes this tab, the kits' runs and every undo with it, along with its other tools.",
     "Migration_Load": "Load",
     "Migration_LoadConfirm": "Load the {0} rows read from the other app into BarnCRM? Rows the preview rejected are skipped, and you can undo the load afterwards.",
     "Migration_LoadErrorMessage": "The migration could not be read. Click Refresh to try again.",
