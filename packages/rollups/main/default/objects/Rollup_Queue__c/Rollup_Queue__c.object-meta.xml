@@ -4,7 +4,7 @@
   <description>
     Records waiting for their totals to be recalculated, and the ones that could not be. A bulk
     change writes the records it affected here and one background processor works through them.
-    Written only by the rollup engine. Canonical model Section 14A. Private: Rollup Builder Admin
+    Written only by the rollup engine. Private: Rollup Builder Admin
     holds View All, read only, to see every waiting and failed row whoever's change queued it.
   </description>
   <enableActivities>false</enableActivities>

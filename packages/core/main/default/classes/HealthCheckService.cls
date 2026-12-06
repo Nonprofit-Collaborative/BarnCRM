@@ -534,7 +534,7 @@ public with sharing class HealthCheckService {
 
 	/**
 	 * Write one failure to the Error Log without ever letting the writing of it become a
-	 * second failure. Canonical model A failure to log is swallowed rather than masking
+	 * second failure. A failure to log is swallowed rather than masking
 	 * the original error.
 	 */
 	private static void logQuietly(Exception e) {

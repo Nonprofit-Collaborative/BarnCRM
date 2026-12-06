@@ -812,7 +812,46 @@ deploy_objects_one_by_one() {
     deploy_stage "Core (data model, ${object})" "${OBJECTS_DIR}/${object}/" || return $?
   done <<< "$OBJECT_ORDER"
 }
+# RECORD PAGES AS ORG DEFAULTS. A Core object whose org default record page is a View override
+# naming a FlexiPage (the Governance Hub objects, which have no app to assign a page in) cannot
+# deploy before that page, and the page cannot deploy before the object, its Apex and its
+# components. An org that never had the pages failed the data model stage on it (barn-pa,
+# 2026-12-06). So the data model stage deploys those objects from the staged copy with the
+# overrides taken out, and the UI stage deploys them again, as written, beside their pages.
+# A validation rule naming a custom permission ($Permission) needs it first too, so Core's
+# custom permissions, which depend on nothing, go just before the data model.
+RECORD_PAGE_OBJECTS=()
+if [[ -n "$STAGE_ROOT" ]]; then
+  while IFS= read -r file; do
+    [[ -n "$file" ]] && RECORD_PAGE_OBJECTS+=("$(dirname "$file")")
+  done <<< "$(grep -l '<type>Flexipage</type>' "$OBJECTS_DIR"/*/*.object-meta.xml 2>/dev/null)"
+fi
+without_record_page_overrides() {
+  local dir
+  for dir in "${RECORD_PAGE_OBJECTS[@]}"; do
+    python3 - "${STAGE_ROOT}/${dir}/$(basename "$dir").object-meta.xml" <<'PYEOF' || return 1
+import re, sys
+path = sys.argv[1]
+text = open(path, encoding="utf-8").read()
+kept = re.sub(r"[ \t]*<actionOverrides>(?:(?!</actionOverrides>).)*?<type>Flexipage</type>.*?</actionOverrides>\n",
+              "", text, flags=re.S)
+open(path, "w", encoding="utf-8").write(kept)
+PYEOF
+  done
+}
+with_record_page_overrides() {
+  local dir
+  for dir in "${RECORD_PAGE_OBJECTS[@]}"; do
+    cp "${dir}/$(basename "$dir").object-meta.xml" "${STAGE_ROOT}/${dir}/" || return 1
+  done
+}
 deploy_data_model() {
+  deploy_stage "Core (custom permissions)" "${CORE_DIR}/customPermissions" || return $?
+  without_record_page_overrides || return 1
+  deploy_data_model_objects || return $?
+  with_record_page_overrides || return 1
+}
+deploy_data_model_objects() {
   if [[ "$DATA_MODEL_STAGES" == "combined" ]]; then
     # One request for every object. A failure that names components is a real error and stops
     # the run; one that names none is the opaque platform fault, so the objects go again one by one.
@@ -911,7 +950,8 @@ if ! package_skipped core; then
     "${CORE_DIR}/tabs" \
     "${CORE_DIR}/quickActions" \
     "${CORE_DIR}/lwc" \
-    "${CORE_DIR}/prompts" || exit $?
+    "${CORE_DIR}/prompts" \
+    ${RECORD_PAGE_OBJECTS[@]+"${RECORD_PAGE_OBJECTS[@]}"} || exit $?
 fi
 
 # A deployment is not an install, so CorePostInstall never runs and the org would start with

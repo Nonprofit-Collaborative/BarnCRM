@@ -36,7 +36,7 @@ The first week, one task a day:
 2. Import a small spreadsheet with Super Importer, then undo it from Job History.
 3. Find a group of people with Record Finder and export them.
 4. If you use Fundraising, enter a gift, a soft credit and a gift batch.
-5. Open Org Optimizer, Errors. If an entry is there, read its message and do what it says.
+5. Open the Error Log tab. If an entry is there, read its message and do what it says.
 
 Every week after that:
 

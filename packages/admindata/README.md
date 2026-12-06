@@ -21,4 +21,5 @@ package, Core runs and hides its links to these tools.
 - Feature catalog: [Admin and Data Management](../../docs/barncrm-features.md#admin-and-data-management)
 - Contributor guide: [CI](../../docs/contributor-guide/ci.md),
   [Dynamic Apex](../../docs/contributor-guide/dynamic-apex.md),
-  [Migration kit](../../docs/contributor-guide/migration-kit.md)
+  [Migration kit](../../docs/contributor-guide/migration-kit.md),
+  [Migration Assistant kits](../../docs/contributor-guide/migration-assistant-kits.md)
