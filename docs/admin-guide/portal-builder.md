@@ -46,6 +46,10 @@ any user interface", and describe it as for system-to-system integrations. A por
 your website. Whether that use is allowed under your contract is a question for your Salesforce
 account executive, not something BarnCRM can answer. Ask before you go live.
 
+**No website?** A signed Site page, a link emailed to one person about one thing, needs no
+website and no login. See [Public Site](public-site.md#site-page-or-portal-one-rule) for when
+to use it and when to use a portal.
+
 **A small board?** If only a handful of people need access, donated or spare internal Salesforce
 licenses (where your organization has them) may be simpler than a portal.
 

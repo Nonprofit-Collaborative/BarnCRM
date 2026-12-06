@@ -358,7 +358,9 @@ through the same rules as on the Sign-Ups panel: the waitlist, groups (a form qu
 key `groupSize` and `groupName`) and the guardian check all apply. A full shift with **Waitlist
 when full** off says sign-up is closed.
 
-**Personal page.** Build a second public form for profile updates with the questions
+**Personal page.** This is the simple, no-website way for a volunteer to see their own hours;
+volunteers who should sign in to see everything use the Portal instead (see
+[Public Site](public-site.md#site-page-or-portal-one-rule)). Build a second public form for profile updates with the questions
 `availabilityDays`, `availabilityTimes`, `emergencyContactName` and `emergencyContactPhone`, publish
 it, and put its record ID in **Self-service profile form**. Each shift reminder then ends with a
 private link to the volunteer's own page: their upcoming shifts, approved hours this year and in

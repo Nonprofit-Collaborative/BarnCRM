@@ -12,6 +12,25 @@ access to any record**: each module gives it only the page or address it serves,
 permission set, and anything sent in is stored and handled later by BarnCRM, never as the
 visitor.
 
+## Site Page or Portal: One Rule
+
+BarnCRM gives people two ways to help themselves. Pick by the job:
+
+- **A signed Site page is for a link you send to one person about one thing.** The person opens
+  the link from your email, with no website of your own and no login, and sees or does that one
+  thing: fill in a form, register for or change a booking, see their volunteer hours and
+  upcoming shifts and update their profile, or pay. The link is signed for that person and
+  expires (see [Form Builder](forms.md#personal-links-expire)). This is the simple option: if
+  you have no website to host a portal, use it.
+- **The Portal is for a person who signs in to see all of their own records.** It needs your
+  own website and one integration user, and the person signs in with an emailed code (see
+  [Portal Builder](portal-builder.md)). Use it when people should come back, look across their
+  records and update them.
+
+The two work side by side: a volunteer's signed page shows their hours from a reminder email,
+and the Portal's volunteer template shows the same hours to a signed-in volunteer. Start with
+signed pages; add a portal when you want sign-in.
+
 ## Where It Comes From
 
 The Site check is part of BarnCRM Core, in both editions. It does something only while a module

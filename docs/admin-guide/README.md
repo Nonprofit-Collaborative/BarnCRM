@@ -170,7 +170,7 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 | Rollups | [rollups.md](rollups.md) | BarnCRM Rollup Builder |
 | Error Log and error digest | [error-log.md](error-log.md) | Core |
 | Org Checkup | [health-check.md](health-check.md) | Core, with findings from Fundraising, Rollup Builder and Volunteers |
-| Public Site: the one Salesforce Site for public forms, payments and webhooks, its setup and its Org Checkup checks | [public-site.md](public-site.md) | Core, for Form Builder, Payments and Integration Builder |
+| Public Site: the one Salesforce Site for public forms, payments and webhooks, the rule for a signed Site page versus the Portal, its setup and its Org Checkup checks | [public-site.md](public-site.md) | Core, for Form Builder, Payments and Integration Builder |
 | Job notifications | [job-notifications.md](job-notifications.md) | Core |
 | Nightly jobs | [nightly-jobs.md](nightly-jobs.md) | Core, with jobs from every module |
 | Using BarnCRM actions with your own AI assistant | [using-barncrm-actions-with-ai.md](using-barncrm-actions-with-ai.md) | Core, Fundraising |

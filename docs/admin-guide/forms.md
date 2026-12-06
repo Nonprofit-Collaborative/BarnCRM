@@ -209,6 +209,9 @@ Closing the form (Status **Closed**) stops its public link at once.
 
 ### Personal Links Expire
 
+(For when to send a signed link and when to offer a portal, see
+[Public Site](public-site.md#site-page-or-portal-one-rule).)
+
 Some links open a person's own record: the post-event survey link in a follow-up email, a
 volunteer's personal page in their shift reminder, and an applicant's or award recipient's form
 link in Scholarships. Each such link carries a signed code with the time it was made, so the

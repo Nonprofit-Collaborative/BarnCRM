@@ -791,7 +791,7 @@ Part of Core, off until an admin turns on **Turn on Governance Hub** in BarnCRM 
 
 ## Portal Builder
 
-Portal Builder and Form Builder ship together in one package, BarnCRM Form Builder and Portals; each is turned on and off on its own.
+Portal Builder and Form Builder ship together in one package, BarnCRM Form Builder and Portals; each is turned on and off on its own. Self-service follows one rule: a signed Site page is the simple option for a link sent to one person about one thing (no website or login), and the Portal is for a person who signs in to see all their own records (see Public Site in the Admin Guide).
 
 ### Portals
 
