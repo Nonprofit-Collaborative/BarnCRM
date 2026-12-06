@@ -11,8 +11,9 @@ organization) to someone already in BarnCRM, adds them only when nobody matches,
 
 Staff fill forms in inside BarnCRM, for example while on the phone with someone or from a paper
 sign-up sheet. A form can also be made **public**: anyone with its link fills it in on a
-Salesforce Site, with no login (see [Public Forms](#public-forms)). File uploads and
-save-and-resume are not offered.
+Salesforce Site, with no login (see [Public Forms](#public-forms)). A form can take files, and
+a public form can let people save and finish later (see
+[Files and Save for Later](#files-and-save-for-later)).
 
 Other BarnCRM modules can attach a form to their own records (for example, an event's
 registration form in the Events module). The form is then filled in from that record
@@ -55,9 +56,7 @@ Everyone with a Form Builder permission set sees the tab; each person sees count
 forms and submissions they may read. It stores nothing and has no settings.
 
 Each form is set up on its own record. BarnCRM Settings has a **Forms** section with
-**Open Forms**, which opens the Forms tab (that row is also how BarnCRM knows Form Builder is
-installed), and two org-wide settings for public forms. Each shows its default until you change
-it, and a change applies to every user:
+**Open Forms**, which opens the Forms tab, and two org-wide settings for public forms:
 
 | Setting | Default | What it does |
 |---|---|---|
@@ -139,7 +138,7 @@ each answer before moving on, and checks every answer again when it is sent. See
 
 ## How Matching Works
 
-BarnCRM matches with the same rules as **Import**:
+BarnCRM matches with the same rules as **Super Importer**:
 
 1. A person with the email given. With a first name given, only someone with that first name,
    or no first name, is taken, so two people sharing a family email are never mixed up.
@@ -178,8 +177,7 @@ no Salesforce license. BarnCRM keeps the people on your Site away from your data
 
 Public forms use the one Site every BarnCRM public page shares. Set it up, with the
 **FormsPublic** page, as [Public Site](public-site.md) shows; Org Checkup then checks the Site
-and gives its guest user **Form Builder Public Guest** (the public form page and its Apex class,
-nothing else). Two more steps apply to public forms only:
+and gives its guest user **Form Builder Public Guest** (the public form page, nothing else). Two more steps apply to public forms only:
 
 1. Only if a public form asks for a file: **Setup > Salesforce Files > General Settings**, turn
    on **Allow site guest users to upload files**. Salesforce does not let an app change this.
@@ -241,14 +239,13 @@ On a public form, turn on **Let People Save and Finish Later** and set **Days a 
 Works** (1 to 30, default 7). The person sees **Save and Finish Later**, gives an email
 address, and gets a link that opens the form with their answers filled in, on the same version
 of the form, until it expires or they send it. Files are not saved: they choose them again.
-BarnCRM keeps the answers in a **Form Draft** but not the email address, and stores only a
-scrambled copy of the link's code, so nobody can open a draft without the email. Saved drafts
+BarnCRM keeps the answers in a **Form Draft** but not the email address or the link itself, so
+nobody can open a draft without the email. Saved drafts
 count toward **Sends Per Hour**, and public form processing deletes expired ones. So the form
 cannot be used to flood an inbox or use up your org's daily email allowance, it sends at most
 3 links an hour to one email address and at most 100 links an hour in all (or the form's
 **Sends Per Hour**, if lower); past either, the person is told to try again later and no
-email goes out. To tell addresses apart BarnCRM keeps only a scrambled key of each, never the
-address. Across all your forms together, at most **Visitor emails an hour** links go out
+email goes out. Across all your forms together, at most **Visitor emails an hour** links go out
 (default 200), and none once your org's daily email limit is used up, so receipts, reminders
 and portal sign-in codes keep their share. Past either, the person is told the form is busy and
 to try again later, and the Error Log notes it at most once an hour. If your forms are often
@@ -302,8 +299,8 @@ versions and saved drafts go with it, but **every submission is kept**: its **Fo
 Version** are cleared, and its **Form Name** and **Version Number** still say what was answered.
 The record page shows the deleted form's name and the answers by their question keys; **Process
 Again** is no longer offered, since the questions are gone. Deleting one form version that
-submissions answer works the same way. A form or version with no submissions deletes as it always
-has. On reports, group a deleted form's submissions by **Form Name**.
+submissions answer works the same way. A form or version with no submissions is simply deleted.
+On reports, group a deleted form's submissions by **Form Name**.
 
 ## Sample Data
 
