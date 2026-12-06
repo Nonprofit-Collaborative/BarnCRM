@@ -348,6 +348,9 @@ class CoreAppsTest(unittest.TestCase):
         "Data_Subject_Request__c",
         "Data_Breach__c",
     }
+    # Core holds the shared document template store, but each module that issues documents
+    # (Fundraising, Volunteers, Grants) lists the tab in its own app or opens it from its pages.
+    MODULE_APPS_ONLY = {"Document_Template__c"}
 
     def core_apps(self):
         root = os.path.join(HERE, "..", "..", "..")
@@ -371,9 +374,10 @@ class CoreAppsTest(unittest.TestCase):
             self.assertEqual(set(tabs), set(mapped_tabs), f"{app_name}: every tab has a workspace mapping")
             in_apps.update(tabs)
         self.assertEqual(
-            self.DATA_MANAGER_ONLY | self.GOVERNANCE_HOME_TILES,
+            self.DATA_MANAGER_ONLY | self.GOVERNANCE_HOME_TILES | self.MODULE_APPS_ONLY,
             shipped - in_apps,
-            "every Core tab is in at least one Core app, except those Data Manager or Governance Hub Home opens",
+            "every Core tab is in at least one Core app, except those Data Manager, Governance Hub Home"
+            " or a module's own app opens",
         )
         for app_name in CORE_ROLE_APPS:
             self.assertIn("Data_Manager", [tab.text for tab in apps[app_name].findall("m:tabs", NS)], app_name)

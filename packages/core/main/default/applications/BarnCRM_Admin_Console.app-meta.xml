@@ -71,8 +71,9 @@
     <shouldOverrideOrgTheme>false</shouldOverrideOrgTheme>
   </brand>
   <description>
-    The administrators' console: BarnCRM Settings, the data tools, Duplicate Manager, Automation
-    Control, Org Checkup, Job History, Sample Data, Document Templates and Error Log, plus each
+    The administrators' app with console navigation: BarnCRM Settings, the data tools,
+    Duplicate Manager, Automation Control, Org Checkup, Job History, Sample Data and Error Log, plus
+    each
     installed module's admin tools, open side by side.
   </description>
   <formFactors>Large</formFactors>
@@ -90,7 +91,6 @@
   <tabs>Job_History</tabs>
   <tabs>Message_Log__c</tabs>
   <tabs>Sample_Data</tabs>
-  <tabs>Document_Template__c</tabs>
   <tabs>Error_Log__c</tabs>
   <uiType>Lightning</uiType>
   <workspaceConfig>
@@ -117,9 +117,6 @@
     </mappings>
     <mappings>
       <tab>Sample_Data</tab>
-    </mappings>
-    <mappings>
-      <tab>Document_Template__c</tab>
     </mappings>
     <mappings>
       <tab>Error_Log__c</tab>
