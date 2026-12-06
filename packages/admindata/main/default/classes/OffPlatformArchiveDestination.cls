@@ -11,7 +11,9 @@ public with sharing class OffPlatformArchiveDestination implements ArchiveDestin
 
 	public String unavailableReason() {
 		OffPlatformSendBatch.Status status = OffPlatformSendBatch.status();
-		return status.isAvailable() ? status.noteText() : BarnHelp.text('AdminData', 'Core_ArchiveRules_OffPlatformMissing');
+		return status.isAvailable()
+			? status.noteText()
+			: BarnHelp.text('AdminData', 'Core_ArchiveRules_OffPlatformMissing');
 	}
 
 	public Import_Batch__c start(ArchiveRun run) {

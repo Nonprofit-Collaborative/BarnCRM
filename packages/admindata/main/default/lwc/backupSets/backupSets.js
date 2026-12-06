@@ -71,7 +71,10 @@ export default class BackupSets extends NavigationMixin(LightningElement) {
   get destinationOptions() {
     return [
       { label: helpText('AdminData', 'Core_BackupSets_DestinationFiles'), value: 'files' },
-      { label: helpText('AdminData', 'Core_BackupSets_DestinationOffPlatform'), value: 'offPlatform' }
+      {
+        label: helpText('AdminData', 'Core_BackupSets_DestinationOffPlatform'),
+        value: 'offPlatform'
+      }
     ];
   }
 
@@ -180,7 +183,9 @@ export default class BackupSets extends NavigationMixin(LightningElement) {
   }
 
   get limitText() {
-    return this.page ? format(helpText('AdminData', 'Core_BackupSets_Limit'), this.page.rowLimit) : '';
+    return this.page
+      ? format(helpText('AdminData', 'Core_BackupSets_Limit'), this.page.rowLimit)
+      : '';
   }
 
   get runs() {

@@ -359,7 +359,9 @@ export default class AiReadinessExport extends LightningElement {
       }
     }
     if (skipped.length) {
-      notes.push(format(helpText('AdminData', 'Core_DataDictionary_NotCounted'), skipped.join(', ')));
+      notes.push(
+        format(helpText('AdminData', 'Core_DataDictionary_NotCounted'), skipped.join(', '))
+      );
     }
     return fillRates;
   }

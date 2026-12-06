@@ -127,7 +127,9 @@ public with sharing class ArchiveRestoreJob implements Queueable {
 	private void settleRemoved(Outcome outcome) {
 		ArchiveCountSettle.Settled settled = ArchiveCountSettle.settle(jobId);
 		for (String originalId : settled.kept) {
-			outcome.lines.add(BarnHelp.text('AdminData', 'Core_ArchiveViewer_NoteCopyKept', new List<Object>{ originalId }));
+			outcome.lines.add(
+				BarnHelp.text('AdminData', 'Core_ArchiveViewer_NoteCopyKept', new List<Object>{ originalId })
+			);
 		}
 		if (removeError != null) {
 			outcome.lines.add(removeError);

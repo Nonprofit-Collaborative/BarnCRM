@@ -228,7 +228,9 @@ public with sharing class ArchiveViewerService {
 	/** Starts restoring rows of one object; returns the Archive data job. */
 	public static Import_Batch__c restore(String objectName, List<String> rowIds) {
 		if (!canRestore()) {
-			throw new ArchiveRules.ArchiveRuleException(BarnHelp.text('AdminData', 'Core_ArchiveViewer_ErrorNoRestore'));
+			throw new ArchiveRules.ArchiveRuleException(
+				BarnHelp.text('AdminData', 'Core_ArchiveViewer_ErrorNoRestore')
+			);
 		}
 		Set<String> distinct = rowIds == null ? new Set<String>() : new Set<String>(rowIds);
 		distinct.remove(null);
@@ -244,7 +246,9 @@ public with sharing class ArchiveViewerService {
 		Set<String> restoring = BigObjectArchiveJob.running('restore', 'rowIds');
 		restoring.retainAll(distinct);
 		if (!restoring.isEmpty()) {
-			throw new ArchiveRules.ArchiveRuleException(BarnHelp.text('AdminData', 'Core_ArchiveViewer_ErrorRestoring'));
+			throw new ArchiveRules.ArchiveRuleException(
+				BarnHelp.text('AdminData', 'Core_ArchiveViewer_ErrorRestoring')
+			);
 		}
 		String label = labelOf(objectName);
 		Datetime now = Datetime.now();

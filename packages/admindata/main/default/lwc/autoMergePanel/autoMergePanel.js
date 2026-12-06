@@ -97,7 +97,9 @@ export default class AutoMergePanel extends LightningElement {
   }
 
   get ruleText() {
-    return this.view ? format(helpText('AdminData', 'Core_AutoMerge_Rule'), this.view.exactRule) : '';
+    return this.view
+      ? format(helpText('AdminData', 'Core_AutoMerge_Rule'), this.view.exactRule)
+      : '';
   }
 
   get running() {

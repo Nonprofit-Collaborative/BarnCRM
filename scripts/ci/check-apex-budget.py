@@ -125,8 +125,9 @@ CAPS = {
     # Assistant (kits, runs, the staging job) and the NPSP and Nonprofit Cloud household
     # adoption and undo, with the Nonprofit Cloud household source beside them (so the
     # conversion needs no BarnCRM Nonprofit); each area's post-install; Org Optimizer's storage
-    # and unused setup findings in Org Checkup.
-    "admindata": 383_000,
+    # and unused setup findings in Org Checkup. Its help text now reads from its own catalog
+    # (BarnHelp_AdminData), so each of about 480 calls names 'AdminData' instead of 'Core'.
+    "admindata": 384_500,
 }
 # Full suite means Core and every module in one development org. The target is
 # informational; the ceiling fails the check.

@@ -191,7 +191,9 @@ public with sharing class BigObjectArchiveJob implements Queueable {
 					copiedNames.put(rows[i].Original_Id__c, rows[i].Record_Name__c);
 					finisher.copied.add(new ArchiveStore.Key(objectName, copiedAt, rows[i].Original_Id__c));
 				} else {
-					notes.add(note(BarnHelp.text('AdminData', 'Core_ArchiveRules_NoteNotSaved'), rows[i].Record_Name__c));
+					notes.add(
+						note(BarnHelp.text('AdminData', 'Core_ArchiveRules_NoteNotSaved'), rows[i].Record_Name__c)
+					);
 				}
 			}
 		} catch (Exception failed) {
@@ -424,7 +426,9 @@ public with sharing class BigObjectArchiveJob implements Queueable {
 				: ArchiveStore.get().present(objectName, copiedAt, copiedNames.keySet());
 			for (String copied : copiedNames.keySet()) {
 				if (!present.contains(copied)) {
-					notes.add(note(BarnHelp.text('AdminData', 'Core_ArchiveRules_NoteNotSaved'), copiedNames.get(copied)));
+					notes.add(
+						note(BarnHelp.text('AdminData', 'Core_ArchiveRules_NoteNotSaved'), copiedNames.get(copied))
+					);
 				}
 			}
 			if (!present.isEmpty()) {

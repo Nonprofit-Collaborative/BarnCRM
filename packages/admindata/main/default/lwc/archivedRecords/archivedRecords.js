@@ -56,7 +56,10 @@ export default class ArchivedRecords extends LightningElement {
   get columns() {
     return [
       { label: helpText('AdminData', 'Core_ArchiveViewer_ColumnName'), fieldName: 'name' },
-      { label: helpText('AdminData', 'Core_ArchiveViewer_ColumnOriginalId'), fieldName: 'originalId' },
+      {
+        label: helpText('AdminData', 'Core_ArchiveViewer_ColumnOriginalId'),
+        fieldName: 'originalId'
+      },
       {
         label: helpText('AdminData', 'Core_ArchiveViewer_ColumnArchivedAt'),
         fieldName: 'archivedAt',
@@ -70,7 +73,10 @@ export default class ArchivedRecords extends LightningElement {
         }
       },
       { label: helpText('AdminData', 'Core_ArchiveViewer_ColumnRule'), fieldName: 'ruleName' },
-      { label: helpText('AdminData', 'Core_ArchiveViewer_ColumnArchivedBy'), fieldName: 'archivedBy' },
+      {
+        label: helpText('AdminData', 'Core_ArchiveViewer_ColumnArchivedBy'),
+        fieldName: 'archivedBy'
+      },
       {
         type: 'button',
         initialWidth: 120,
@@ -285,7 +291,10 @@ export default class ArchivedRecords extends LightningElement {
     let started = false;
     try {
       await restoreArchivedRows({ objectName: this.objectName, rowIds: this.selectedIds });
-      this.noticeMessage = format(helpText('AdminData', 'Core_ArchiveViewer_RestoreStarted'), count);
+      this.noticeMessage = format(
+        helpText('AdminData', 'Core_ArchiveViewer_RestoreStarted'),
+        count
+      );
       this.selectedIds = [];
       const table = this.template.querySelector('[data-id="rows"]');
       if (table) {

@@ -482,7 +482,9 @@ public with sharing class ArchiveRuleService {
 
 	private static void requireAllowed() {
 		if (!allowed()) {
-			throw new ArchiveRules.ArchiveRuleException(BarnHelp.text('AdminData', 'Core_ArchiveRules_ErrorNoPermission'));
+			throw new ArchiveRules.ArchiveRuleException(
+				BarnHelp.text('AdminData', 'Core_ArchiveRules_ErrorNoPermission')
+			);
 		}
 	}
 }

@@ -107,7 +107,9 @@ public with sharing class GenericMergeController {
 				WITH USER_MODE
 			];
 			if (journals.isEmpty()) {
-				throw new DuplicateService.DuplicateException(BarnHelp.text('AdminData', 'Core_GenericMerge_ErrorNoUndo'));
+				throw new DuplicateService.DuplicateException(
+					BarnHelp.text('AdminData', 'Core_GenericMerge_ErrorNoUndo')
+				);
 			}
 			AutoMergeService.undo(journals);
 			return currentView();

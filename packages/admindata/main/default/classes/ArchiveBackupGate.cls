@@ -162,7 +162,11 @@ public with sharing class ArchiveBackupGate {
 	 * Recent Runs say why, and so does an Error in the Error Log. Never throws.
 	 */
 	private static void skip(Id backupJobId, ArchiveRun run, String reason) {
-		String line = BarnHelp.text('AdminData', 'Core_ArchiveBackup_Skipped', new List<Object>{ run.ruleName, reason });
+		String line = BarnHelp.text(
+			'AdminData',
+			'Core_ArchiveBackup_Skipped',
+			new List<Object>{ run.ruleName, reason }
+		);
 		try {
 			appendLog(backupJobId, line);
 			ArchiveRuleService.recordSkipped(run, run.scheduled == true, line);

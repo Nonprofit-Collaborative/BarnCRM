@@ -763,7 +763,12 @@ public with sharing class AutoMergeService {
 						// that automation keeps (a household's Primary Contact, recomputed when
 						// the memberships come back with the undelete) is back before this runs.
 						// Anything else was moved since.
-						addOnce(notesById, owner, BarnHelp.text('AdminData', 'Core_AutoMerge_NoteRecordMovedSince'), key);
+						addOnce(
+							notesById,
+							owner,
+							BarnHelp.text('AdminData', 'Core_AutoMerge_NoteRecordMovedSince'),
+							key
+						);
 					}
 				}
 				List<Database.SaveResult> saves = Database.update(moves, false, AccessLevel.USER_MODE);

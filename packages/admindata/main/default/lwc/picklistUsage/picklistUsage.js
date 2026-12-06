@@ -180,13 +180,19 @@ export default class PicklistUsage extends LightningElement {
 
   get notCheckedMessage() {
     return this.failed.length
-      ? helpText('AdminData', 'Core_PicklistUsage_NotChecked').replace('{0}', this.failed.join(', '))
+      ? helpText('AdminData', 'Core_PicklistUsage_NotChecked').replace(
+          '{0}',
+          this.failed.join(', ')
+        )
       : undefined;
   }
 
   get truncatedMessage() {
     return this.truncated.length
-      ? helpText('AdminData', 'Core_PicklistUsage_Truncated').replace('{0}', this.truncated.join(', '))
+      ? helpText('AdminData', 'Core_PicklistUsage_Truncated').replace(
+          '{0}',
+          this.truncated.join(', ')
+        )
       : undefined;
   }
 

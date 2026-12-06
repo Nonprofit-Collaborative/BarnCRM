@@ -7,7 +7,11 @@
  * FindController.saveFor, so it is compiled, checked and stored exactly as Find stores one.
  */
 public with sharing class DataHygieneController {
-	private static final UserErrors.Screen ERRORS = new UserErrors.Screen(null, 'AdminData', 'Core_DataHygiene_CheckFailed');
+	private static final UserErrors.Screen ERRORS = new UserErrors.Screen(
+		null,
+		'AdminData',
+		'Core_DataHygiene_CheckFailed'
+	);
 
 	private static final String FIND_TAB = 'Find';
 	private static final String SAVED_QUERY_STATE = 'savedQueryId';

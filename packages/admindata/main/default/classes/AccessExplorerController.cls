@@ -1142,7 +1142,10 @@ public with sharing class AccessExplorerController {
 		Schema.SObjectField token = NamespaceUtil.field(described.fields.getMap(), fieldName);
 		if (token == null) {
 			throw new AccessExplorerException(
-				String.format(BarnHelp.text('AdminData', 'Core_AccessExplorer_UnknownField'), new List<Object>{ fieldName })
+				String.format(
+					BarnHelp.text('AdminData', 'Core_AccessExplorer_UnknownField'),
+					new List<Object>{ fieldName }
+				)
 			);
 		}
 		return token.getDescribe();

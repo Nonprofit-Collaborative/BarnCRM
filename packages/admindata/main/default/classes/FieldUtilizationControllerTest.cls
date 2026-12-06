@@ -341,7 +341,11 @@ private class FieldUtilizationControllerTest {
 				refusal = refusalOf(DISMISSAL, new List<String>{ REASON });
 			}
 
-			Assert.areEqual(BarnHelp.text('AdminData', 'Core_FieldUtilization_PermissionRequired'), refusal, 'Refused.');
+			Assert.areEqual(
+				BarnHelp.text('AdminData', 'Core_FieldUtilization_PermissionRequired'),
+				refusal,
+				'Refused.'
+			);
 		}
 	}
 

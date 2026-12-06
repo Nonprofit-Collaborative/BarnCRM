@@ -220,7 +220,9 @@ private class BackupSetScheduleTest {
 			Import_Batch__c older = [SELECT File_Id__c, Run_Log__c FROM Import_Batch__c WHERE Id = :jobs[0].Id];
 			Assert.isNull(older.File_Id__c, 'No file to open');
 			Assert.isTrue(
-				older.Run_Log__c.contains(BarnHelp.text('AdminData', 'Core_BackupSets_LogRemoved', new List<Object>{ 1 }))
+				older.Run_Log__c.contains(
+					BarnHelp.text('AdminData', 'Core_BackupSets_LogRemoved', new List<Object>{ 1 })
+				)
 			);
 
 			BackupSetService.setSchedule(query.Id, 'off', null, null, null);

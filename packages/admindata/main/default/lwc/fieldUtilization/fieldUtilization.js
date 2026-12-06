@@ -247,7 +247,10 @@ export default class FieldUtilization extends LightningElement {
 
   get notCountedMessage() {
     return this.failed.length
-      ? helpText('AdminData', 'Core_FieldUtilization_NotCounted').replace('{0}', this.failed.join(', '))
+      ? helpText('AdminData', 'Core_FieldUtilization_NotCounted').replace(
+          '{0}',
+          this.failed.join(', ')
+        )
       : undefined;
   }
 
@@ -429,7 +432,10 @@ export default class FieldUtilization extends LightningElement {
         objectName: this.objectName,
         rowsJson: JSON.stringify(rows)
       });
-      this.noticeMessage = helpText('AdminData', 'Core_FieldUtilization_Saved').replace('{0}', saved);
+      this.noticeMessage = helpText('AdminData', 'Core_FieldUtilization_Saved').replace(
+        '{0}',
+        saved
+      );
       const plan = await getPlan({ objectName: this.objectName });
       if (run === this.run) {
         this.applyPlan(plan);

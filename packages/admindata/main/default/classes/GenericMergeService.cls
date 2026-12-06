@@ -261,7 +261,10 @@ public with sharing class GenericMergeService {
 		Schema.SObjectType type = offeredType(objectName);
 		if (type == null) {
 			throw new DuplicateService.DuplicateException(
-				String.format(BarnHelp.text('AdminData', 'Core_GenericMerge_ErrorObject'), new List<Object>{ objectName })
+				String.format(
+					BarnHelp.text('AdminData', 'Core_GenericMerge_ErrorObject'),
+					new List<Object>{ objectName }
+				)
 			);
 		}
 		if (
@@ -299,7 +302,9 @@ public with sharing class GenericMergeService {
 			)
 		);
 		if (records.size() < 2) {
-			throw new DuplicateService.DuplicateException(BarnHelp.text('AdminData', 'Core_GenericMerge_ErrorNotFound'));
+			throw new DuplicateService.DuplicateException(
+				BarnHelp.text('AdminData', 'Core_GenericMerge_ErrorNotFound')
+			);
 		}
 		return records;
 	}

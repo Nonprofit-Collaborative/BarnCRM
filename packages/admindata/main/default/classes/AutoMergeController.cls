@@ -98,7 +98,9 @@ public with sharing class AutoMergeController {
 				refs.add(pair.ref);
 			}
 			if (refs.isEmpty()) {
-				throw new DuplicateService.DuplicateException(BarnHelp.text('AdminData', 'Core_AutoMerge_ErrorNothing'));
+				throw new DuplicateService.DuplicateException(
+					BarnHelp.text('AdminData', 'Core_AutoMerge_ErrorNothing')
+				);
 			}
 			AutoMergeJob.startMerge(refs);
 			return currentView();
