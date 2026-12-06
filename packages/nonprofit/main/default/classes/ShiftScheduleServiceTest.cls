@@ -131,6 +131,70 @@ private class ShiftScheduleServiceTest {
 	}
 
 	@IsTest
+	static void aKnownScheduleCreatesExactlyTheseShifts() {
+		System.runAs(TestUsers.adminWith(VolunteersTestData.ADMIN)) {
+			useClock(MONDAY_NOON);
+			VolunteersTestData.shiftHorizonWeeks(4);
+			Shift_Schedule__c schedule = VolunteersTestData.newSchedule(
+				jobId(),
+				'Tuesday;Thursday',
+				Date.newInstance(2026, 3, 4)
+			);
+			schedule.Every_N_Weeks__c = 2;
+			AutomationControl.bypass(RULES);
+			insert schedule;
+			AutomationControl.clearBypass(RULES);
+
+			Test.startTest();
+			Integer created = run(schedule.Id);
+			Test.stopTest();
+
+			List<Volunteer_Shift__c> shifts = shiftsOf(schedule.Id);
+			List<Datetime> starts = new List<Datetime>();
+			List<Datetime> ends = new List<Datetime>();
+			List<String> names = new List<String>();
+			for (Volunteer_Shift__c shift : shifts) {
+				starts.add(shift.Start_Time__c);
+				ends.add(shift.End_Time__c);
+				names.add(shift.Name);
+			}
+			Assert.areEqual(3, created, 'Every other week on Tuesday and Thursday, to the four-week horizon.');
+			Assert.areEqual(
+				new List<Datetime>{
+					Datetime.newInstanceGmt(2026, 3, 5, 14, 0, 0),
+					Datetime.newInstanceGmt(2026, 3, 17, 13, 0, 0),
+					Datetime.newInstanceGmt(2026, 3, 19, 13, 0, 0)
+				},
+				starts,
+				'9:00 in the org time zone, before and after the spring change.'
+			);
+			Assert.areEqual(
+				new List<Datetime>{
+					Datetime.newInstanceGmt(2026, 3, 5, 17, 0, 0),
+					Datetime.newInstanceGmt(2026, 3, 17, 16, 0, 0),
+					Datetime.newInstanceGmt(2026, 3, 19, 16, 0, 0)
+				},
+				ends,
+				'12:00 in the org time zone.'
+			);
+			Assert.areEqual(
+				new List<String>{
+					'Food pantry sort: 5 Mar 2026, 9:00 AM',
+					'Food pantry sort: 17 Mar 2026, 9:00 AM',
+					'Food pantry sort: 19 Mar 2026, 9:00 AM'
+				},
+				names,
+				'Named in the org time zone.'
+			);
+			Assert.areEqual(
+				Date.newInstance(2026, 3, 30),
+				createdThrough(schedule.Id),
+				'Created Through is the horizon.'
+			);
+		}
+	}
+
+	@IsTest
 	static void aRunFillsTheHorizonAcrossADaylightSavingChange() {
 		System.runAs(TestUsers.adminWith(VolunteersTestData.ADMIN)) {
 			useClock(MONDAY_NOON);

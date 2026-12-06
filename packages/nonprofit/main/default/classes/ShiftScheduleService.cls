@@ -27,18 +27,6 @@ public with sharing class ShiftScheduleService {
 
 	private static final String NAME_FORMAT = 'd MMM yyyy, h:mm a';
 	private static final Integer NAME_LENGTH = 80;
-	/** Monday first. Not named WEEKDAYS: Apex names are case-insensitive. */
-	private static final List<String> DAY_NAMES = new List<String>{
-		'Monday',
-		'Tuesday',
-		'Wednesday',
-		'Thursday',
-		'Friday',
-		'Saturday',
-		'Sunday'
-	};
-	/** A Monday, from which the weekday of any later date is counted. */
-	private static final Date A_MONDAY = Date.newInstance(1900, 1, 1);
 
 	/** The clock and time zone, set by tests so a run does not depend on the real date. */
 	@TestVisible
@@ -79,12 +67,9 @@ public with sharing class ShiftScheduleService {
 			if (schedule.Active__c != true) {
 				continue;
 			}
-			Date fromDay = latest(runDay, schedule.Start_Date__c);
-			if (schedule.Created_Through__c != null) {
-				fromDay = latest(fromDay, schedule.Created_Through__c.addDays(1));
-			}
-			Date untilDay = schedule.End_Date__c == null ? horizon : earliest(horizon, schedule.End_Date__c);
-			if (fromDay == null || fromDay > untilDay) {
+			Date fromDay = Recurrence.firstDayToFill(runDay, schedule.Start_Date__c, schedule.Created_Through__c);
+			Date untilDay = Recurrence.lastDayToFill(horizon, schedule.End_Date__c);
+			if (fromDay > untilDay) {
 				continue;
 			}
 			Set<Date> taken = takenBySchedule.containsKey(schedule.Id)
@@ -158,29 +143,16 @@ public with sharing class ShiftScheduleService {
 	 * The days from `fromDay` to `untilDay`, both included, that are shift days of this schedule:
 	 * the weekday is chosen, the day is within Start Date and End Date, and the whole
 	 * weeks between the Monday of Start Date's week and the Monday of its own divide by Every N
-	 * Weeks.
+	 * Weeks (the Core `Recurrence` weekly pattern).
 	 */
 	public static List<Date> shiftDays(Shift_Schedule__c schedule, Date fromDay, Date untilDay) {
-		List<Date> days = new List<Date>();
-		Set<Integer> chosen = chosenWeekdays(schedule.Weekdays__c);
-		if (chosen.isEmpty() || schedule.Start_Date__c == null || fromDay == null) {
-			return days;
-		}
-		Integer everyN = schedule.Every_N_Weeks__c == null ||
-			schedule.Every_N_Weeks__c < 1
-			? 1
-			: schedule.Every_N_Weeks__c.intValue();
-		Date firstMonday = mondayOf(schedule.Start_Date__c);
-		Date day = latest(fromDay, schedule.Start_Date__c);
-		Date lastDay = schedule.End_Date__c == null ? untilDay : earliest(untilDay, schedule.End_Date__c);
-		while (day <= lastDay) {
-			Integer weeks = firstMonday.daysBetween(mondayOf(day)) / 7;
-			if (chosen.contains(weekdayIndex(day)) && Math.mod(weeks, everyN) == 0) {
-				days.add(day);
-			}
-			day = day.addDays(1);
-		}
-		return days;
+		return Recurrence.weekly(
+				schedule.Start_Date__c,
+				schedule.End_Date__c,
+				schedule.Every_N_Weeks__c?.intValue(),
+				Recurrence.weekdays(schedule.Weekdays__c)
+			)
+			.dates(fromDay, untilDay);
 	}
 
 	/**
@@ -295,24 +267,12 @@ public with sharing class ShiftScheduleService {
 
 	/** A Datetime for this local day and time in the org's time zone, across daylight saving. */
 	public static Datetime toOrgDatetime(Date day, Time localTime) {
-		TimeZone zone = TimeZone.getTimeZone(timeZone());
-		Datetime wallClock = Datetime.newInstanceGmt(day, localTime);
-		Integer firstOffset = zone.getOffset(wallClock);
-		Datetime guess = wallClock.addSeconds(-firstOffset / 1000);
-		Integer secondOffset = zone.getOffset(guess);
-		if (secondOffset != firstOffset) {
-			Datetime corrected = wallClock.addSeconds(-secondOffset / 1000);
-			// A time the clocks skip (2:30 on the spring change) keeps the first reading.
-			if (zone.getOffset(corrected) == secondOffset) {
-				guess = corrected;
-			}
-		}
-		return guess;
+		return Recurrence.localDatetime(day, localTime, timeZone());
 	}
 
 	/** The day this moment falls on in the org's time zone. */
 	public static Date orgDate(Datetime moment) {
-		return Date.valueOf(moment.format('yyyy-MM-dd', timeZone()));
+		return Recurrence.localDate(moment, timeZone());
 	}
 
 	public static Datetime now() {
@@ -365,42 +325,5 @@ public with sharing class ShiftScheduleService {
 			taken.get(shift.Shift_Schedule__c).add(orgDate(shift.Start_Time__c));
 		}
 		return taken;
-	}
-
-	private static Set<Integer> chosenWeekdays(String weekdays) {
-		Set<Integer> chosen = new Set<Integer>();
-		if (String.isBlank(weekdays)) {
-			return chosen;
-		}
-		for (String part : weekdays.split(';')) {
-			Integer index = DAY_NAMES.indexOf(part.trim());
-			if (index >= 0) {
-				chosen.add(index);
-			}
-		}
-		return chosen;
-	}
-
-	/** 0 for Monday to 6 for Sunday, whatever the user's locale calls the first day. */
-	private static Integer weekdayIndex(Date day) {
-		return Math.mod(A_MONDAY.daysBetween(day), 7);
-	}
-
-	private static Date mondayOf(Date day) {
-		return day.addDays(-weekdayIndex(day));
-	}
-
-	private static Date latest(Date first, Date second) {
-		if (first == null) {
-			return second;
-		}
-		return second == null || first > second ? first : second;
-	}
-
-	private static Date earliest(Date first, Date second) {
-		if (first == null) {
-			return second;
-		}
-		return second == null || first < second ? first : second;
 	}
 }

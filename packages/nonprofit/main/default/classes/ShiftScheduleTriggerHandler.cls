@@ -176,7 +176,7 @@ public with sharing class ShiftScheduleTriggerHandler extends TriggerHandler {
 	 * passed. A schedule that starts after the horizon has nothing to fill yet.
 	 */
 	private static Boolean isShortOfHorizon(Shift_Schedule__c schedule, Date horizon) {
-		Date untilDay = schedule.End_Date__c == null || schedule.End_Date__c > horizon ? horizon : schedule.End_Date__c;
+		Date untilDay = Recurrence.lastDayToFill(horizon, schedule.End_Date__c);
 		if (untilDay < ShiftScheduleService.today()) {
 			return false;
 		}

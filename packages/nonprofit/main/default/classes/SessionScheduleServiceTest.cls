@@ -105,6 +105,44 @@ private class SessionScheduleServiceTest {
 	}
 
 	@IsTest
+	static void aKnownScheduleCreatesExactlyTheseSessions() {
+		System.runAs(admin()) {
+			Service__c service = tutoring();
+			Session_Schedule__c schedule = scheduleOf(service, 'Monday;Wednesday', 2);
+			schedule.End_Date__c = Date.newInstance(2027, 4, 7);
+
+			Test.startTest();
+			insert schedule;
+			Test.stopTest();
+
+			List<Date> days = new List<Date>();
+			for (Session__c session : sessionsOf(schedule.Id)) {
+				days.add(session.Session_Date__c);
+				Assert.areEqual(Time.newInstance(16, 0, 0, 0), session.Start_Time__c, 'The local start time, no zone.');
+				Assert.areEqual(Time.newInstance(17, 30, 0, 0), session.End_Time__c, 'The local end time, no zone.');
+			}
+			Assert.areEqual(
+				new List<Date>{
+					Date.newInstance(2027, 3, 1),
+					Date.newInstance(2027, 3, 3),
+					Date.newInstance(2027, 3, 15),
+					Date.newInstance(2027, 3, 17),
+					Date.newInstance(2027, 3, 29),
+					Date.newInstance(2027, 3, 31)
+				},
+				days,
+				'Mondays and Wednesdays of every other week from today, through End Date.'
+			);
+			Assert.areEqual(
+				Date.newInstance(2027, 4, 7),
+				[SELECT Created_Through__c FROM Session_Schedule__c WHERE Id = :schedule.Id WITH SYSTEM_MODE]
+				.Created_Through__c,
+				'Created Through is End Date, sooner than the horizon.'
+			);
+		}
+	}
+
+	@IsTest
 	static void aDayWithASessionOfTheSameGroupIsSkippedAndEditingDeletesNothing() {
 		System.runAs(admin()) {
 			Service__c service = tutoring();
