@@ -2,14 +2,17 @@
  * Core's access sync for every module: gives each module's permission sets to the holders of the Core permission sets and of
  * the BarnCRM roles (permission set groups) its catalog row names (`ModuleExtensions`), a slice
  * at a time through `TabAccessService`, then runs the module's `ModuleAccessStep` when it
- * registers one. The Module Manager asks for the one module it turns on, and the Access page and
- * the nightly run's access step (`TabAccessService.step`) ask for every one. A module's install asks
- * through `setUp`, which first gives the installer the module's admin sets.
+ * registers one. A settings save that turns a module on in the Module Manager, or turns
+ * Governance Hub on, asks once the save is in effect (`SettingsService.afterSaved`); the Access
+ * page and the nightly run's access step (`TabAccessService.step`) ask for every installed one. A
+ * module's install asks through `setUp`, which first gives the installer the module's admin sets.
  *
  * It only gives, never takes away: a set may also be given by hand. It does nothing while the
  * module is turned off. A permission set assignment is a setup object write, so every pass is
  * queued and never shares a transaction with the record writes of an install or Turn on (mixed
- * DML). Nothing here throws: a failure is logged and the nightly run tries again.
+ * DML). A request for several modules queues one job that walks them in turn (`AllJob`), so it
+ * is safe inside another queued job, which may queue only one. Nothing here throws: a failure is
+ * logged and the nightly run tries again.
  */
 @NamespaceAccessible
 public with sharing class ModuleAccessSyncs {
@@ -22,9 +25,15 @@ public with sharing class ModuleAccessSyncs {
 	/** The most one pass gives for one set. */
 	private static final Integer MOST_PER_SET = 5000;
 
+	private static final String WALK_CONTEXT = 'ModuleAccessSyncs.walk';
+
 	/** The module keys asked for this transaction, for tests. */
 	@TestVisible
 	private static List<String> requested = new List<String>();
+
+	/** How many walks this transaction queued, for tests. */
+	@TestVisible
+	private static Integer walksQueued = 0;
 
 	/** Queues the named module's sync, when its catalog row names sets. Never throws. */
 	@NamespaceAccessible
@@ -34,16 +43,58 @@ public with sharing class ModuleAccessSyncs {
 		}
 		for (String key : ModuleExtensions.modulesWithAccess()) {
 			if (key.equalsIgnoreCase(moduleName)) {
-				enqueue(key, null);
+				requestWalk(false, new List<String>{ key }, null, null);
 			}
 		}
 	}
 
-	/** Queues every module's sync, where its catalog row names sets. Never throws. */
+	/**
+	 * Queues the sync of every installed module whose catalog row names sets, as one job that
+	 * walks them in turn. Never throws.
+	 */
 	public static void requestAll() {
-		for (String key : ModuleExtensions.modulesWithAccess()) {
-			enqueue(key, null);
+		requestAll(false);
+	}
+
+	/**
+	 * As `requestAll`, with the account tab sync first when `withTabs` is true: what the nightly
+	 * access step queues, as its one job. Never throws.
+	 */
+	public static void requestAll(Boolean withTabs) {
+		requestWalk(withTabs, installedWithAccess(), null, null);
+	}
+
+	/**
+	 * Queues one job that runs the account tab sync when `withTabs` is true, then each named
+	 * module's sync in turn, giving `installerId` the admin sets of the module `installerKey`
+	 * first. Queues nothing when there is nothing to do. Never throws.
+	 */
+	public static void requestWalk(Boolean withTabs, List<String> moduleKeys, String installerKey, Id installerId) {
+		if (!withTabs && moduleKeys.isEmpty()) {
+			return;
 		}
+		requested.addAll(moduleKeys);
+		walksQueued++;
+		try {
+			AsyncStarter.queue(new AllJob(withTabs, moduleKeys, 0, installerKey, installerId), WALK_CONTEXT);
+		} catch (Exception e) {
+			ErrorLogger.log(e, WALK_CONTEXT);
+		}
+	}
+
+	/**
+	 * The installed modules whose catalog row names sets, in catalog order: a module whose
+	 * package is not in this org has no sets to give.
+	 */
+	@TestVisible
+	private static List<String> installedWithAccess() {
+		List<String> keys = new List<String>();
+		for (String key : ModuleExtensions.modulesWithAccess()) {
+			if (ModuleDetectionService.isInstalled(key)) {
+				keys.add(key);
+			}
+		}
+		return keys;
 	}
 
 	/**
@@ -59,7 +110,7 @@ public with sharing class ModuleAccessSyncs {
 		if (installerId == null) {
 			requestFor(moduleKey);
 		} else if (String.isNotBlank(moduleKey)) {
-			enqueue(moduleKey, installerId);
+			requestWalk(false, new List<String>{ moduleKey }, moduleKey, installerId);
 		}
 	}
 
@@ -109,15 +160,6 @@ public with sharing class ModuleAccessSyncs {
 		return sets;
 	}
 
-	private static void enqueue(String moduleKey, Id installerId) {
-		requested.add(moduleKey);
-		try {
-			System.enqueueJob(new Job(moduleKey, installerId));
-		} catch (Exception e) {
-			ErrorLogger.log(e, moduleKey + 'AccessSync');
-		}
-	}
-
 	/** Gives the installer each admin set they do not hold yet, in system mode. Never throws. */
 	private static void giveInstaller(String moduleKey, Id installerId) {
 		String context = moduleKey + 'PostInstall.grantInstallerAccess';
@@ -153,8 +195,8 @@ public with sharing class ModuleAccessSyncs {
 	}
 
 	/**
-	 * One queued pass for a module, giving the installer first when there is one. It queues
-	 * itself again while more is left.
+	 * One queued pass for a module, giving the installer first when there is one: a walk of that
+	 * one module (`AllJob`), which queues itself again while more is left.
 	 */
 	@NamespaceAccessible
 	public with sharing class Job implements Queueable {
@@ -169,17 +211,72 @@ public with sharing class ModuleAccessSyncs {
 
 		@NamespaceAccessible
 		public void execute(QueueableContext jobContext) {
+			new AllJob(false, new List<String>{ moduleKey }, 0, moduleKey, installerId).execute(jobContext);
+		}
+	}
+
+	/**
+	 * One step of a walk (`requestWalk`): a slice of the account tab sets while they are asked
+	 * for and left, otherwise a slice of the next module's sets. One step a job keeps each job
+	 * inside the DML rows a slice is sized for. It queues the job for what is left, at most one,
+	 * so the walk is safe to start from inside another queued job, such as the nightly run's.
+	 */
+	public with sharing class AllJob implements Queueable {
+		private final Boolean withTabs;
+		private final List<String> moduleKeys;
+		private final Integer position;
+		private final String installerKey;
+		private final Id installerId;
+
+		/** The job for what was left after this one ran, for the tests: a test cannot chain jobs. */
+		@TestVisible
+		private AllJob following;
+
+		/** Starts at `position` in `moduleKeys` (never null), after the tabs when `withTabs`. */
+		public AllJob(
+			Boolean withTabs,
+			List<String> moduleKeys,
+			Integer position,
+			String installerKey,
+			Id installerId
+		) {
+			this.withTabs = withTabs;
+			this.moduleKeys = moduleKeys;
+			this.position = position;
+			this.installerKey = installerKey;
+			this.installerId = installerId;
+		}
+
+		public void execute(QueueableContext jobContext) {
 			try {
-				if (installerId != null) {
-					giveInstaller(moduleKey, installerId);
-				}
+				following = step();
 				// A test cannot chain one queued job from another.
-				if (syncOnce(moduleKey) && !Test.isRunningTest()) {
-					System.enqueueJob(new Job(moduleKey, null));
+				if (following != null && !Test.isRunningTest()) {
+					System.enqueueJob(following);
 				}
 			} catch (Exception e) {
-				ErrorLogger.log(e, moduleKey + 'AccessSync');
+				ErrorLogger.log(e, WALK_CONTEXT);
 			}
+		}
+
+		/** Runs one step and answers the job for what is left, or null when nothing is. */
+		private AllJob step() {
+			Boolean tabsLeft = withTabs && TabAccessService.syncNow();
+			Integer at = position;
+			Id installer = installerId;
+			if (!withTabs && at < moduleKeys.size()) {
+				String moduleKey = moduleKeys[at];
+				if (installer != null && moduleKey.equalsIgnoreCase(installerKey)) {
+					giveInstaller(moduleKey, installer);
+					installer = null;
+				}
+				if (!syncOnce(moduleKey)) {
+					at++;
+				}
+			}
+			return tabsLeft || at < moduleKeys.size()
+				? new AllJob(tabsLeft, moduleKeys, at, installerKey, installer)
+				: null;
 		}
 	}
 }

@@ -451,35 +451,57 @@ last_failure_opaque() {
 # restored with its class's no-argument constructor, so one that was scheduled with arguments
 # (the Rollup Builder's one-off full run, the automation pause's resume job) comes back as the
 # class's default run, or, with no such constructor, is named as not scheduled again.
+# A live job named in RETIRED_JOB_NAMES (the same names as NightlyJobs.RETIRED_JOB_NAMES: jobs no
+# BarnCRM class schedules, whose class is not in the packages) is aborted and never scheduled
+# again, since it would block the classes it calls and keep running outside the Nightly Jobs page.
+RETIRED_JOB_NAMES="BarnCRM Tab Access Check|BarnCRM Mirror: Case requests hourly"
 PAUSED_JOBS_FILE=""
 pause_scheduled_jobs() {
-  local classes capture apex
+  local classes capture apex retired
   classes="$(find "$@" -name '*.cls' 2> /dev/null | sed -e 's#.*/##' -e 's/\.cls$//' | sort -u)"
   [[ -n "$classes" ]] || return 0
   capture="$(mktemp)"
+  retired="$(mktemp)"
   run_capped "$REPORT_TIMEOUT_SECONDS" "$capture" sf data query --target-org "$ALIAS" --json \
     --query "SELECT CronTriggerId, CronTrigger.CronJobDetail.Name, CronTrigger.CronExpression, CronTrigger.State, ApexClass.Name FROM AsyncApexJob WHERE JobType = 'ScheduledApex' AND CronTriggerId != null AND ApexClass.NamespacePrefix = null LIMIT 2000"
   PAUSED_JOBS_FILE="$(mktemp)"
-  if ! python3 - "$capture" "$PAUSED_JOBS_FILE" "$classes" <<'PYEOF'; then
+  if ! python3 - "$capture" "$PAUSED_JOBS_FILE" "$classes" "$retired" "$RETIRED_JOB_NAMES" <<'PYEOF'; then
 import json, sys
-capture, out, classes = sys.argv[1], sys.argv[2], set(sys.argv[3].split())
+capture, out, classes, retired_out = sys.argv[1], sys.argv[2], set(sys.argv[3].split()), sys.argv[4]
+retired_names = {n.strip().lower() for n in sys.argv[5].split("|") if n.strip()}
 records = json.load(open(capture, encoding="utf-8"))["result"]["records"]
 live = {"WAITING", "ACQUIRED", "EXECUTING", "PAUSED", "BLOCKED", "PAUSED_BLOCKED"}
-seen, rows = set(), []
+seen, rows, retired = set(), [], []
 for r in records:
     trigger = r.get("CronTrigger") or {}
     cls = (r.get("ApexClass") or {}).get("Name")
     name = (trigger.get("CronJobDetail") or {}).get("Name")
-    if r["CronTriggerId"] in seen or cls not in classes or trigger.get("State") not in live or not name:
+    if r["CronTriggerId"] in seen or trigger.get("State") not in live or not name:
+        continue
+    if name.strip().lower() in retired_names:
+        seen.add(r["CronTriggerId"])
+        retired.append("\t".join([r["CronTriggerId"], name]))
+        continue
+    if cls not in classes:
         continue
     seen.add(r["CronTriggerId"])
     rows.append("\t".join([r["CronTriggerId"], name, trigger["CronExpression"], cls]))
 open(out, "w", encoding="utf-8").write("".join(row + "\n" for row in rows))
+open(retired_out, "w", encoding="utf-8").write("".join(row + "\n" for row in retired))
 PYEOF
     echo "== Could not read ${ALIAS}'s scheduled jobs; deploying without pausing them =="
     : > "$PAUSED_JOBS_FILE"
+    : > "$retired"
   fi
   rm -f "$capture"
+  if [[ -s "$retired" ]]; then
+    echo "== Stopping scheduled jobs no BarnCRM class schedules: $(cut -f2 "$retired" | paste -sd, -) =="
+    apex="$(cut -f1 "$retired" | sed "s/.*/System.abortJob('&');/")"
+    if ! printf '%s\n' "$apex" | sf apex run --target-org "$ALIAS" > /dev/null; then
+      echo "== They could not be stopped; abort them in Setup, Scheduled Jobs, or the stage may fail with \"jobs pending\" =="
+    fi
+  fi
+  rm -f "$retired"
   [[ -s "$PAUSED_JOBS_FILE" ]] || return 0
   echo "== Pausing scheduled jobs whose class this stage deploys: $(cut -f2 "$PAUSED_JOBS_FILE" | paste -sd, -) =="
   apex="$(cut -f1 "$PAUSED_JOBS_FILE" | sed "s/.*/System.abortJob('&');/")"

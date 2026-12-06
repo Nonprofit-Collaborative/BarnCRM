@@ -67,11 +67,25 @@ public with sharing class SampleDataModules {
 	private static Map<String, SampleDataModule> found = new Map<String, SampleDataModule>();
 
 	/**
-	 * Every module sample data set this org actually has, in load order. A Core feature's set
-	 * (`FEATURE_OF_SET`) counts only while its feature is on, so turning the feature on is what
-	 * lets its sample records load.
+	 * Every module sample data set this org actually has, in load order, that loads now. A Core
+	 * feature's set (`FEATURE_OF_SET`) loads only while its feature is on, so turning the feature
+	 * on is what lets its sample records load.
 	 */
 	public static List<SampleDataModule> installed() {
+		return sets(false);
+	}
+
+	/**
+	 * Every module sample data set this org actually has, in load order, a Core feature's set
+	 * included while its feature is off: what the removal and the counts walk, so sample records
+	 * loaded while a feature was on are still counted and removed after it is turned off.
+	 */
+	@TestVisible
+	private static List<SampleDataModule> present() {
+		return sets(true);
+	}
+
+	private static List<SampleDataModule> sets(Boolean includeFeaturesOff) {
 		if (moduleOverride != null) {
 			return moduleOverride;
 		}
@@ -81,7 +95,11 @@ public with sharing class SampleDataModules {
 			SampleDataFile.preload(MODULE_CLASS_NAMES);
 		}
 		for (String className : MODULE_CLASS_NAMES) {
-			if (FEATURE_OF_SET.containsKey(className) && !FeatureSwitchService.isOn(FEATURE_OF_SET.get(className))) {
+			if (
+				!includeFeaturesOff &&
+				FEATURE_OF_SET.containsKey(className) &&
+				!FeatureSwitchService.isOn(FEATURE_OF_SET.get(className))
+			) {
 				continue;
 			}
 			if (!found.containsKey(className)) {
@@ -118,11 +136,12 @@ public with sharing class SampleDataModules {
 	/**
 	 * Starts the removal with the last installed module, or with Core's own when there is none.
 	 * Modules go in the reverse of their load order, and Core's records last, because a
-	 * module's records point at the ones loaded before them.
+	 * module's records point at the ones loaded before them. A Core feature's set is removed
+	 * whether the feature is on or off.
 	 */
 	@NamespaceAccessible
 	public static void startRemoval() {
-		removeFrom(installed().size() - 1);
+		removeFrom(present().size() - 1);
 	}
 
 	/**
@@ -132,7 +151,7 @@ public with sharing class SampleDataModules {
 	 */
 	@NamespaceAccessible
 	public static void removeAfter(String moduleName) {
-		List<SampleDataModule> modules = installed();
+		List<SampleDataModule> modules = present();
 		for (Integer index = 0; index < modules.size(); index++) {
 			if (modules[index].moduleName() == moduleName) {
 				removeFrom(index - 1);
@@ -147,29 +166,39 @@ public with sharing class SampleDataModules {
 			SampleDataRemoveBatch.startRemoval(new SampleDataRemoveStages());
 			return;
 		}
-		installed()[index].enqueueRemove();
+		present()[index].enqueueRemove();
 	}
 
-	/** One count per installed module, for the status card. */
+	/**
+	 * One count per installed module, for the status card. A Core feature's set that is off is
+	 * counted only while it still has records.
+	 */
 	@NamespaceAccessible
 	public static List<ModuleCount> counts() {
-		List<ModuleCount> counts = new List<ModuleCount>();
+		Set<String> loading = new Set<String>();
 		for (SampleDataModule module : installed()) {
+			loading.add(module.moduleName());
+		}
+		List<ModuleCount> counts = new List<ModuleCount>();
+		for (SampleDataModule module : present()) {
 			ModuleCount count = new ModuleCount();
 			count.name = module.moduleName();
 			count.label = module.countLabel();
 			count.recordCount = module.countLoaded();
-			counts.add(count);
+			if (loading.contains(count.name) || (count.recordCount != null && count.recordCount > 0)) {
+				counts.add(count);
+			}
 		}
 		return counts;
 	}
 
 	/**
 	 * True while any installed module still has sample records, for example ones its removal
-	 * kept because the organization's own records point at them.
+	 * kept because the organization's own records point at them, or a Core feature's set loaded
+	 * before the feature was turned off.
 	 */
 	public static Boolean anyHasSampleRecords() {
-		for (SampleDataModule module : installed()) {
+		for (SampleDataModule module : present()) {
 			if (module.hasSampleRecords() == true) {
 				return true;
 			}

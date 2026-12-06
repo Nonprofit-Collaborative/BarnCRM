@@ -313,4 +313,28 @@ private class SampleDataModulesTest {
 			System.assert(whileOff.contains('Core'), 'Core\'s own set still loads: ' + whileOff);
 		}
 	}
+
+	@IsTest
+	static void governanceHubSampleDataIsRemovedWhileTheFeatureIsOff() {
+		System.runAs(TestUsers.adminWithInstalledModules()) {
+			TestSettings.onlySwitchOn(null);
+
+			Set<String> removed = new Set<String>();
+			for (SampleDataModule module : SampleDataModules.present()) {
+				removed.add(module.moduleName());
+			}
+			Set<String> counted = new Set<String>();
+			for (SampleDataModules.ModuleCount count : SampleDataModules.counts()) {
+				counted.add(count.name);
+			}
+
+			Assert.isFalse(FeatureSwitchService.isOn(FeatureSwitchService.GOVERNANCE_HUB), 'The switch is off');
+			Assert.isTrue(removed.contains('CorporateHub'), 'The removal still visits its set: ' + removed);
+			Assert.isTrue(removed.contains('Core'), 'And Core\'s own: ' + removed);
+			Assert.isFalse(
+				counted.contains('CorporateHub'),
+				'With no records of its own, the status card leaves the set out while it is off: ' + counted
+			);
+		}
+	}
 }

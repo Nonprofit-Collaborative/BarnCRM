@@ -297,9 +297,10 @@ public with sharing class FeatureSwitchService {
 
 	/**
 	 * What a switch change does, run inside the save once the new values read back: a group's
-	 * Automation Registry switches follow it on and off; turning household upkeep on gives a
-	 * household to everyone added while it was off; turning Governance Hub on runs its setup.
-	 * Writes records, so the caller sends the store save after it (mixed DML).
+	 * Automation Registry switches follow it on and off; turning Governance Hub on loads its
+	 * templates. Writes records, so the caller sends the store save after it (mixed DML). The jobs
+	 * that read the switch itself wait until the save is in effect (`SettingsService.afterSaved`):
+	 * the household catch-up, and Governance Hub's permission sets.
 	 */
 	public static void apply(Map<String, Boolean> changes) {
 		if (changes == null || changes.isEmpty()) {
@@ -320,15 +321,9 @@ public with sharing class FeatureSwitchService {
 				AutomationControl.setEnabled(automation, changes.get(key));
 			}
 		}
-		// People added while household upkeep was off have no household: one batch gives them
-		// one, as the trigger would have (it never throws).
-		if (changes.get(HOUSEHOLD_UPKEEP) == true) {
-			HouseholdCatchUpBatch.enqueue();
-		}
-		// Governance Hub's setup: its templates, and its sets for the person turning it on and
-		// for BarnCRM's roles (queued). It never throws.
+		// Governance Hub's templates, owned by the person turning it on. It never throws.
 		if (changes.get(GOVERNANCE_HUB) == true) {
-			new CorporateHubPostInstall().runSetup(UserInfo.getUserId());
+			new CorporateHubPostInstall().runRecordSetup(UserInfo.getUserId());
 		}
 	}
 

@@ -2,7 +2,8 @@
 
 Governance Hub keeps your organization's policies, filings and contracts in one place. Your admin
 turns it on; the setup is in the Admin Guide's [Governance Hub](../admin-guide/governance-hub.md)
-page.
+page. While it is turned off, **Governance Hub Home** shows a short panel saying so; ask your
+admin to turn it on.
 
 Every Governance Hub page is in the **BarnCRM Members and Partners** app (open it from the App
 Launcher).

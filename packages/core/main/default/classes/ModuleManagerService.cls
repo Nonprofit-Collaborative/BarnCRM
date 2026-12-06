@@ -337,15 +337,22 @@ public with sharing class ModuleManagerService {
 	 * any switch row that is missing, which is Core's part of a module's post-install work.
 	 * The rollup engine, when installed, then catches up on what it skipped while its module was
 	 * off, through its seam, and the module's access sync, when it has
-	 * one, gives its sets to people given a role meanwhile; Core names no module class.
+	 * one, gives its sets to people given a role meanwhile, once the save is in effect
+	 * (`SettingsService.afterSaved`); Core names no module class. The records are written first
+	 * and the settings save sent last (mixed DML).
 	 */
 	@NamespaceAccessible
 	public static void turnOn(String moduleName) {
 		ModuleStatus row = switchable(moduleName);
-		setTurnedOff(row.name, false);
-		AutomationControl.ensureDefaults();
-		afterTurnedOn(row.name);
-		ModuleAccessSyncs.requestFor(row.name);
+		SettingsService.collectSaves();
+		try {
+			setTurnedOff(row.name, false);
+			AutomationControl.ensureDefaults();
+			afterTurnedOn(row.name);
+			SettingsService.sendCollected();
+		} finally {
+			SettingsService.stopCollecting();
+		}
 	}
 
 	/** Tells the rollup engine a module is on again; a failure is logged, never in the way. */

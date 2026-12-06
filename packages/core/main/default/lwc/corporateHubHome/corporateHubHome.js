@@ -17,6 +17,7 @@ import { messageFrom } from 'c/findCsv';
 import { iconFor } from 'c/barnIcons';
 import { recordHref } from 'c/barnFormat';
 import { helpText, isHelpLoaded, loadHelp } from 'c/barnHelpText';
+import { toolIsOn } from 'c/toolOffPanel';
 import { DUE_NONE, DUE_OVERDUE, DUE_TODAY, dueState, todayIso } from 'c/corporateHubModel';
 
 const HELP_PACKAGES = ['CorporateHub'];
@@ -85,11 +86,13 @@ function dueText(dateIso, today) {
  * Templates. The lists come from `CorporateHubController.getHome`. Before the first board or
  * committee, a first-run panel offers New Board or Committee. Tiles open the library documents,
  * compliance obligations and agreements, and, with Data protection (GDPR) on, the data
- * protection lists.
+ * protection lists. While Governance Hub is turned off in BarnCRM Settings, the page shows the
+ * short "this tool is off" panel instead, as the other Core tools do.
  */
 export default class CorporateHubHome extends NavigationMixin(LightningElement) {
   helpReady = isHelpLoaded(HELP_PACKAGES);
   icon = iconFor('Corporate_Hub');
+  toolOff = false;
   home;
   isLoading = true;
   isWorking = false;
@@ -145,6 +148,9 @@ export default class CorporateHubHome extends NavigationMixin(LightningElement) 
         this.helpReady = true;
       });
     }
+    toolIsOn('GovernanceHub').then((on) => {
+      this.toolOff = !on;
+    });
     this.load();
   }
 
@@ -165,6 +171,11 @@ export default class CorporateHubHome extends NavigationMixin(LightningElement) 
       firstRunMessage: helpText('CorporateHub', 'CorporateHub_Home_FirstRunMessage'),
       firstRunNew: helpText('CorporateHub', 'CorporateHub_Home_FirstRunNew')
     };
+  }
+
+  /** True while Governance Hub is turned off: the page shows the "this tool is off" panel. */
+  get showToolOff() {
+    return this.toolOff && this.helpReady;
   }
 
   /** True before the org's first board or committee, for someone who may create one. */

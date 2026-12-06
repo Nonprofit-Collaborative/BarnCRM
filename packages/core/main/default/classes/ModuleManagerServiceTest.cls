@@ -100,13 +100,17 @@ private class ModuleManagerServiceTest {
 			volunteersInstalled();
 			volunteerAutomation(false);
 			ModuleManagerService.turnOff(MODULE);
+			SettingStore.dmlAtLastSend = null;
 			ModuleManagerService.turnOn(MODULE);
+			Integer dmlAfterTurnOn = Limits.getDmlStatements();
 			TestRegisteredHandler.reset();
 
 			Test.startTest();
 			insert people(200, 'On');
 			Test.stopTest();
 
+			// The switch row is written before the settings save is sent, never after it (mixed DML).
+			Assert.areEqual(SettingStore.dmlAtLastSend, dmlAfterTurnOn, 'No record is written after the save is sent');
 			Assert.areEqual(200, TestRegisteredHandler.handledIds.size(), 'All 200 were handled');
 			Assert.areEqual(
 				1,

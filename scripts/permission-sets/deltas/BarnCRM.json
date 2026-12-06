@@ -212,14 +212,14 @@
       },
       "objectPermissions": {
         "Account": {"allowDelete": "true", "modifyAllRecords": "true", "viewAllRecords": "true"},
-        "Automation_Setting__c": {"allowCreate": "true", "allowEdit": "true"},
+        "Automation_Setting__c": {"allowCreate": "true", "allowEdit": "true", "viewAllRecords": "true"},
         "Contact": {"allowDelete": "true", "modifyAllRecords": "true", "viewAllRecords": "true"},
         "Duplicate_Dismissal__c": {"allowCreate": "true", "allowDelete": "true", "allowEdit": "true", "modifyAllRecords": "true", "viewAllRecords": "true"},
-        "Error_Log__c": {"allowCreate": "true", "allowEdit": "true"},
+        "Error_Log__c": {"allowCreate": "true", "allowEdit": "true", "viewAllRecords": "true"},
         "Household_Member__c": {"allowDelete": "true", "modifyAllRecords": "true", "viewAllRecords": "true"},
         "Import_Batch__c": {"allowCreate": "true", "allowDelete": "true", "allowEdit": "true", "modifyAllRecords": "true", "viewAllRecords": "true"},
         "Import_Row__c": {"allowCreate": "true", "allowDelete": "true", "allowEdit": "true"},
-        "Setting_Change__c": {"allowCreate": "true"}
+        "Setting_Change__c": {"allowCreate": "true", "viewAllRecords": "true"}
       }
     }
   },

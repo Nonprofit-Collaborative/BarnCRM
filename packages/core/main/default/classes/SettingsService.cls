@@ -836,13 +836,19 @@ public with sharing class SettingsService {
 	 * What a Core save does once its deployment has succeeded (SettingValueDeployCallback): the
 	 * account tabs people see follow their setting, the seasonal job follows its switch, the rollup
 	 * engine hears of every change, and organization flags follow the organization
-	 * record type.
+	 * record type. A module turned on in the Module Manager, and Governance Hub turned on, give
+	 * their permission sets to BarnCRM's roles, Governance Hub's admin sets also to `savedBy`;
+	 * turning household upkeep on gives a household to everyone added while it was off. These wait
+	 * for the deployment because each job reads the switch it follows.
+	 *
+	 * @param savedBy the person who saved, or null
 	 */
-	public static void afterSaved(List<SettingStore.Change> changes) {
+	public static void afterSaved(List<SettingStore.Change> changes, Id savedBy) {
 		clearCaches();
 		// Each change's settings group and key: `Group.Key`, or a bare name (read as Core's).
 		Map<String, Set<String>> keysByObject = new Map<String, Set<String>>();
 		Map<String, String> jsonByKey = new Map<String, String>();
+		List<String> modulesOn = new List<String>();
 		for (SettingStore.Change change : changes) {
 			String settingName = change.settingName == null ? change.name : change.settingName;
 			String objectName = settingName.contains('.') ? settingName.substringBefore('.') : CORE_SETTINGS_OBJECT;
@@ -853,10 +859,25 @@ public with sharing class SettingsService {
 			keysByObject.get(objectName).add(key);
 			if (objectName.equalsIgnoreCase(CORE_SETTINGS_OBJECT)) {
 				jsonByKey.put(key.toLowerCase(), change.json);
+				if (key.equalsIgnoreCase('Modules_Turned_Off__c')) {
+					modulesOn.addAll(modulesTurnedOn(change.oldText, change.newText));
+				}
 			}
 		}
-		if (jsonByKey.containsKey('account_tabs__c')) {
+		String installerKey = null;
+		if (jsonByKey.get('governance_hub_enabled__c') == 'true') {
+			installerKey = CorporateHubPostInstall.MODULE_KEY;
+			modulesOn.add(installerKey);
+		}
+		// One queued job for the tabs and the modules: this transaction may not queue many.
+		Boolean tabs = jsonByKey.containsKey('account_tabs__c');
+		if (!modulesOn.isEmpty()) {
+			ModuleAccessSyncs.requestWalk(tabs, modulesOn, installerKey, savedBy);
+		} else if (tabs) {
 			TabAccessService.requestSync();
+		}
+		if (jsonByKey.get('households_enabled__c') == 'true') {
+			HouseholdCatchUpBatch.enqueue();
 		}
 		if (jsonByKey.containsKey('organization_record_type__c')) {
 			try {
@@ -872,6 +893,23 @@ public with sharing class SettingsService {
 		for (String objectName : keysByObject.keySet()) {
 			notifyRollupEngine(objectName, keysByObject.get(objectName));
 		}
+	}
+
+	/**
+	 * The catalog keys of the modules with access sets that a save of Modules Turned Off took off
+	 * the list: listed in the old value, not in the new one.
+	 */
+	private static List<String> modulesTurnedOn(String oldText, String newText) {
+		String wasOff = (',' + oldText + ',').toLowerCase().deleteWhitespace();
+		String isOff = (',' + newText + ',').toLowerCase().deleteWhitespace();
+		List<String> keys = new List<String>();
+		for (String key : ModuleExtensions.modulesWithAccess()) {
+			String listed = ',' + key.toLowerCase() + ',';
+			if (wasOff.contains(listed) && !isOff.contains(listed)) {
+				keys.add(key);
+			}
+		}
+		return keys;
 	}
 
 	private static final String TYPE_HIDDEN = 'Hidden';

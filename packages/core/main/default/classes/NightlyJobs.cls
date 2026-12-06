@@ -222,10 +222,37 @@ public with sharing class NightlyJobs {
 		return ScheduledJobSelector.isScheduled(jobName());
 	}
 
-	/** Schedules the nightly run, or does nothing when it is already scheduled. */
+	/**
+	 * Schedules the nightly run, or does nothing when it is already scheduled. Stops the jobs
+	 * no BarnCRM class schedules first (`stopRetired`).
+	 */
 	@NamespaceAccessible
 	public static Id start() {
+		stopRetired();
 		return ScheduledJobSelector.ensure(jobName(), NIGHTLY_CRON, new NightlyRun());
+	}
+
+	/**
+	 * Scheduled job names no BarnCRM class schedules, whose work the nightly run does. An org can
+	 * still have one: it would keep running outside the Nightly Jobs page, and its class would
+	 * block a deploy of the classes it calls. Stopped at every install and upgrade and whenever
+	 * the nightly run is scheduled. Matched as job names are, ignoring case.
+	 */
+	@TestVisible
+	private static final List<String> RETIRED_JOB_NAMES = new List<String>{
+		'BarnCRM Tab Access Check',
+		'BarnCRM Mirror: case requests hourly'
+	};
+
+	/** Stops each job named in `RETIRED_JOB_NAMES` that is still scheduled. Never throws. */
+	public static void stopRetired() {
+		for (String name : RETIRED_JOB_NAMES) {
+			try {
+				ScheduledJobSelector.stopNamed(name);
+			} catch (Exception e) {
+				ErrorLogger.log(e, ERROR_CONTEXT);
+			}
+		}
 	}
 
 	/**

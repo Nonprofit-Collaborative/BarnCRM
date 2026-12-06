@@ -611,9 +611,9 @@ private class SetupAssistantControllerTest {
 				'Giving someone a role is what finishes step four'
 			);
 			Assert.areEqual(
-				new Set<String>(ModuleExtensions.modulesWithAccess()),
+				new Set<String>(ModuleAccessSyncs.installedWithAccess()),
 				new Set<String>(ModuleAccessSyncs.requested),
-				'Every module sync is queued, as the Access page does, so the role brings its module sets at once'
+				'Every installed module sync is queued, as the Access page does, so the role brings its module sets at once'
 			);
 		}
 	}

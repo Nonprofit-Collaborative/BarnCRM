@@ -147,6 +147,29 @@ private class NightlyJobsTest {
 	}
 
 	@IsTest
+	static void schedulingTheRunStopsAJobNoBarnCrmClassSchedules() {
+		System.runAs(TestUsers.admin()) {
+			TestDataFactory.clearScheduledJobs(NightlyJobs.RETIRED_JOB_NAMES);
+			ScheduledJobSelector.forget();
+			NightlyRun.chain = false;
+			for (String name : NightlyJobs.RETIRED_JOB_NAMES) {
+				System.schedule(name, '0 0 * * * ?', new CountingWork());
+			}
+			ScheduledJobSelector.forget();
+
+			Test.startTest();
+			NightlyJobs.scheduleAll();
+			Test.stopTest();
+			ScheduledJobSelector.forget();
+
+			for (String name : NightlyJobs.RETIRED_JOB_NAMES) {
+				Assert.isFalse(ScheduledJobSelector.isScheduled(name), name + ' is stopped');
+			}
+			Assert.isTrue(NightlyJobs.isScheduled(), 'And the nightly run is scheduled');
+		}
+	}
+
+	@IsTest
 	static void aStepSaysWhenItRunsNextOnlyWhileTheRunIsScheduled() {
 		System.runAs(TestUsers.admin()) {
 			TestDataFactory.clearScheduledJobs(new List<String>{ NightlyJobs.jobName() });

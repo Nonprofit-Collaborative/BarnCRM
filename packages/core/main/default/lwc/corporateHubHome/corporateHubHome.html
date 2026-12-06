@@ -1,5 +1,8 @@
 <template>
-  <template lwc:if={helpReady}>
+  <template lwc:if={showToolOff}>
+    <c-tool-off-panel tool-name={labels.title} data-id="tool-off"></c-tool-off-panel>
+  </template>
+  <template lwc:elseif={helpReady}>
     <c-barn-page-shell title={labels.title} purpose={labels.intro} icon-name={icon} data-id="shell">
       <div slot="actions">
         <template lwc:if={canManage}>
