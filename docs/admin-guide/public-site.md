@@ -59,6 +59,21 @@ Salesforce requires these steps in **Setup**, and no app can do them for you:
 Two more steps apply to public forms only, and are on the [Form Builder](forms.md#setting-up-a-site-once)
 page: allowing guest file uploads and checking email deliverability.
 
+## A Five-Minute Walkthrough
+
+Do this as Maria, after a module that serves public pages is installed and turned on.
+
+1. Open **Settings > Organization > Public Site**. It lists each active Site with its address,
+   or says `No active Site.`
+2. If there is none, click **Open in Setup** and follow the steps in Setting Up the Site
+   (Once) above: register the domain, create the Site, add **FormsPublic** if you use public
+   forms, and **Activate** it.
+3. Return to **Public Site** and refresh. The Site is listed with its address.
+4. Open **Org Checkup** in Settings. If **A Site Guest User Is Missing Guest Access** is
+   listed, click **Give Guest Access**, then run the check again.
+5. Confirm **No Active Site for Public Pages** and **A Site Guest User Can Read People or
+   Organizations** are no longer listed.
+
 ## Seeing the Site in Settings
 
 **Settings > Organization > Public Site** shows each active Site with its address, read from

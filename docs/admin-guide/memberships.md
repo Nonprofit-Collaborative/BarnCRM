@@ -67,6 +67,26 @@ BarnCRM gives the Memberships permission sets from the roles on the **Access** p
 | Team Member, Fundraising Staff | Memberships Staff | Add, renew and update memberships; read levels |
 | Read Only | Memberships Read Only | Read memberships and levels |
 
+## A Five-Minute Walkthrough
+
+Do this as Maria, with the module turned on and the sample data loaded.
+
+1. Open the **BarnCRM Members and Partners** app and **Memberships Home**. The figures **Active
+   Members**, **Expiring in 30 Days**, **In Grace Period** and **Renewals, Last 30 Days** are
+   shown, with **Expiring Soon** and **Recent Renewals** below.
+2. Open the **Membership Levels** tab. The five sample levels are Individual, Family,
+   Supporter, Business and Lifetime. Click **New**, enter a **Level Name**, **Dues**, and leave
+   **Term Months** at 12 and **Grace Days** at 30, then save.
+3. Back on **Memberships Home**, open a membership in **Expiring Soon**. Its status is Current.
+4. In the membership panel click **Renew** and choose the level, then confirm. A next term is
+   added with **Origin** Renewal, starting the day after the old one ends, and the old one is
+   marked **Renewed**.
+5. Return to **Memberships Home**. The new term is listed in **Recent Renewals** and
+   **Renewals, Last 30 Days** has gone up by one.
+6. Click **New Membership**, choose a person and a level, and save. The **End Date** and
+   **Dues** are filled in from the level. Open that person's page: the **Membership at a
+   Glance** card shows the Level, Status and End Date.
+
 ## Setting Up Levels
 
 1. Open the **Membership Levels** tab and click **New**.
@@ -233,6 +253,20 @@ one cancelled, a lifetime membership with no end date, and three members listed 
 directory. The sample is not linked to Fundraising gifts. **Remove Sample Data** deletes only the
 levels and memberships the loader created (they carry a Sample Data checkbox); your own levels
 and memberships stay.
+
+## Common Mistakes
+
+**`Only a current, grace or lapsed membership can be renewed.`** or **`This membership has been renewed or cancelled, so there is nothing to renew here.`** The term you opened is already Renewed or Cancelled. Open the newest term for that member and renew that one.
+
+**`Choose a membership level.`** Renew needs a level. Pick one in the panel before you confirm.
+
+**`This membership's level has no dues, so there is nothing to pay.`** The level has no **Dues**, so no payment link can be made. Enter the dues on the level, then click **Email Payment Link** again.
+
+**`The member has no email address. Add one to the contact first.`** A payment link goes to the membership's contact. Add an email address to the contact and send again.
+
+**`Payments is not ready: install it, turn it on and enter the processor keys on Payments Setup.`** Online dues need Payments installed, turned on and connected. Finish Payments Setup first.
+
+**`Renewal reminders are on but the reminder email template was not found or is not active.`** Check **Reminder template** in BarnCRM Settings, **Memberships**, and make sure the template exists and is active.
 
 ## Erasing a Person
 

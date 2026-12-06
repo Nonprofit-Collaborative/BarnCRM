@@ -40,6 +40,25 @@ Migration Assistant (see [Moving From Outbound Funds](#moving-from-outbound-fund
 For applications with files, also install BarnCRM Form Builder and set up its public site (see
 [Form Builder](forms.md)). For the applicant portal, install Portal Builder.
 
+## A Five-Minute Walkthrough
+
+Do this as Maria, who holds Manage Scholarships, with the module on and the sample data loaded.
+
+1. Open the **BarnCRM Grants** app and **Scholarships Home**. The figures **Active Award
+   Programs**, **My Reviews to Do**, **Applications in Review** and **Awards This Year** are
+   shown.
+2. Open **Award Programs** and then **Neighborhood Small Awards**. Open its cycle, which is in
+   review. The **Review Board** ranks the applications by Average Score.
+3. On a row with no award yet, press **Award**, enter an amount and confirm. An Offered award is
+   created and the application is marked Awarded.
+4. Open the award and press **Make Letter**. A PDF is filed on the award, under Files.
+5. Record the answer with **Accepted**. Then press **Build Schedule**, choose a number of
+   payments and the months between them. Equal payments are listed.
+6. On the first payment press **Mark Paid** and enter the date, method and reference. A payment
+   marked this way is recorded only: BarnCRM moves no money.
+7. On **Scholarships Home** press **Export Disbursements**, choose a date range that includes the
+   payment and download the CSV. The payment's Exported Date is stamped.
+
 ## Access
 
 | Permission set | Who gets it | What it allows |
@@ -249,6 +268,18 @@ Funds' reviews, notes and files are not copied.
 The Outbound Funds names the kit reads come from its public repository, not from a current
 package version: if your version differs, the step stops before reading anything and names the
 field it could not find.
+
+## Common Mistakes
+
+**`You need the Manage Scholarships permission (in Grantmaking Admin) to do this.`** Assigning reviewers, deciding awards, waiving conditions and marking payments Paid need Manage Scholarships. Give the person Grantmaking Admin, or have a holder do it.
+
+**`This application is already decided, or is not ready to decide. Refresh the page to see where it stands.`** Another manager pressed **Award** or **Decline** first, or the application is still a Draft. Refresh the Review Board and check its status.
+
+**`A condition of this award is still open. Mark it Met or Waived before marking this disbursement Paid.`** A holding condition on the award is Open or Submitted. Mark it **Met** (or **Waive** it, with Manage Scholarships), then mark the payment Paid. A condition with a name in **Blocks Disbursement** holds only that payment.
+
+**`This award is Declined or Cancelled, so nothing can be scheduled or paid on it.`** **Build Schedule** and **Mark Paid** are refused on a Declined or Cancelled award. Check the award's status before scheduling.
+
+**Applications arrive as Submitted when you expected Eligible or Ineligible.** The cycle has no **Eligibility Rules**, or the rules could not be read and were ignored (the Error Log says so). Fix the list and check each rule names an answer by its field key.
 
 ## Scholarships at a Glance
 

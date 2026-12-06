@@ -49,6 +49,26 @@ Requests) are part of the page layout and are not hidden by any setting; remove 
 Project Layout in Setup if you do not want your team to see it. Change requests already saved,
 and approved ones already counted, keep counting toward the budget whatever the setting says.
 
+## A Five-Minute Walkthrough
+
+Do this as Maria, with the sample data loaded. It takes time from logged to invoiced.
+
+1. In BarnCRM Settings, **Projects**, turn on **Enable PSA**, **Use rate cards**, **Approve time
+   and expenses** and **Create invoices**, and save.
+2. Open the **Project Rates** tab (BarnCRM Admin Console app) and add a rate for yourself as
+   the **Person**, with a **Bill Rate** and a start date.
+3. Open **Projects Home** and click **Apply Rates**. Time logged before you turned rates on
+   now has its rates.
+4. Open the **Timesheet** page, fill in the week on one of the sample projects and click
+   **Submit Week**.
+5. Open **Approvals** as the project's owner and approve the entry. Only approved time counts
+   in Actual Hours.
+6. On the project page set **Billing Type** to Time and Materials, then click **New
+   Invoice** and choose the period. A **Draft** invoice is built with one line per person and
+   rate.
+7. Check the lines, click **Send**, then **Mark Paid** with a Paid Date. The invoice becomes
+   **Paid** and its Amount Paid is the invoice total.
+
 ## Who Approves
 
 The project manager is the project's **owner**. The owner approves or rejects time, expenses and

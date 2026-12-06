@@ -80,6 +80,26 @@ You never assign the Form Builder permission sets by hand. Give people their Bar
 Filling in a form writes the person, organization and related records **as the person filling
 it in**: they need access to those records and fields through their other BarnCRM sets.
 
+## A Five-Minute Walkthrough
+
+Do this as Maria, with the sample data loaded.
+
+1. Open the **Forms** tab in the **BarnCRM Console** app and open **Volunteer Sign-Up**. Select
+   its **Fill In** tab.
+2. Answer **First Name**, **Last Name** and **Email** with a person who is not in BarnCRM yet,
+   and enter **Your age** as 15. The **Parent or Guardian** step appears. Enter a name and
+   phone, then answer **Where would you like to help?** and tick **I agree to be contacted about
+   volunteer shifts**, and send the form. The page says `Thank you. The answers are saved and written to BarnCRM.`
+3. Open the **Form Submissions** tab. The newest submission is **Processed**, with **Source**
+   Staff, and its **Person** is the person you just added.
+4. Fill the form in again with the same email and an age of 30. The **Parent or Guardian** step
+   is skipped. The submission is Processed and its **Person** is the same person: BarnCRM
+   matched them, and filled in only the blank fields.
+5. Go back to **Forms** and select **New**. Name the form, add a question written to **Last
+   Name** and one written to **Email**, and select **Preview**. The form shows as people will
+   see it and nothing is sent.
+6. Select **Publish**. If it refuses, **Fix Before Publishing** lists what to change.
+
 ## Building a Form
 
 1. Open the **Forms** tab and select **New**. Give the form a **Name** and save. The form
@@ -301,6 +321,18 @@ The record page shows the deleted form's name and the answers by their question 
 Again** is no longer offered, since the questions are gone. Deleting one form version that
 submissions answer works the same way. A form or version with no submissions is simply deleted.
 On reports, group a deleted form's submissions by **Form Name**.
+
+## Common Mistakes
+
+**Publish refuses, for example `Person ... needs a question written to Last Name, or no new person can be added.`** Fix Before Publishing lists each problem in words. Add a question and choose its **Write To** and **Field** (Last Name for a person, the name for an organization), then publish again. A person matched by email only also needs a question written to Email.
+
+**A submission is Needs Review: `More than one person matches these answers, so nobody was changed.`** Two people match the answers, so BarnCRM changes neither. Choose the right one in the submission's **Person** field (or **Organization**) and select **Process Again**.
+
+**A submission is Failed: `Nothing was written:` and a reason.** Writing is all or nothing. The reason is often access to a field or a validation rule on the record. Fix the cause and select **Process Again**.
+
+**`This person is stored as a person account, which a form doesn't change.`** A form never changes a person account. Update the person by hand from the answers kept on the submission.
+
+**A form with submissions cannot be deleted.** Anyone but a Form Builder administrator is told the form has submissions and to set its **Status** to **Closed** instead. Closing keeps everything and stops people filling it in.
 
 ## Sample Data
 

@@ -44,6 +44,33 @@ A copy of the module deployed by hand (not installed) is finished from **Org Che
 
 Nothing is set up in Salesforce Setup.
 
+## A Five-Minute Walkthrough
+
+This walks one path: from an event to a registered, checked-in person. Do it as Maria, with the
+sample data loaded.
+
+1. Open the **BarnCRM Events** app. **Events Home** lists the upcoming events and the figures
+   **Upcoming Events**, **Open for Registration** and **Registrations This Month**.
+2. Click **New Event**. Enter a name, a **Start** and **End**, a **Capacity** of 2, and a
+   **Registration Opens** and **Registration Closes** around today, and save. Set **Status** to
+   Open.
+3. Open the **Tickets** tab and click **New Ticket Type**. Enter `General` as the **Ticket Type
+   Name**, a **Price** of 0 and save.
+4. Open the **Registrations** tab and click **New Registration**. Type a first and last name for
+   a person not in BarnCRM, and an email, then save. The page says `Registered 1, waitlisted 0.`
+   and the line above the list reads `1 holding a seat, 0 waitlisted, 0 attended, 1 seats left.`
+5. Register two more people the same way. With the capacity of 2 used up, the third is
+   **Waitlisted**: the page says `Registered 0, waitlisted 1.`
+6. Open the **Check-In** tab. The two people holding a seat are listed. Click **Check In** on
+   one. The page says they are checked in and the count reads `1 of 2 checked in, 1 still to
+   come.`
+7. Click **Add Walk-In** for a person who is not on the list. They are added and checked in at
+   once, and are not held to the capacity.
+8. Open **Event Calendar** and find the event in the **Month** view.
+
+For a fuller example, open **Harvest Community Conference** from the sample data and look at
+its **Agenda**, **Speakers**, **Sponsors** and **Seating** tabs.
+
 ## The Events Page
 
 Events has its own app, **BarnCRM Events** (**Events Home**, **Event Calendar**,
@@ -692,6 +719,22 @@ changes in Summit are not copied, so change the attendee in BarnCRM. Registratio
 imported (for example two people match) are counted in a Warning in the **Error Log** and tried
 again while they stay recently changed. Summit's own handling of people outside its contact field
 is left alone.
+
+## Common Mistakes
+
+**`More than one person in BarnCRM matches. Pick the right person from your people instead.`** Two people share the email or name and postal code you typed, so nothing is saved. Choose the person in **Existing Person**.
+
+**Someone you expected to seat is Waitlisted.** No seat is free on the event's **Capacity** or on the ticket's **Quantity**. Registered, Attended and No-Show attendees hold a seat. Free a seat, or raise the capacity, then use **Move Off Waitlist** on the attendee. Nothing moves off the waitlist on its own. `No seat is free on the event or on this ticket. Free a seat first, or leave them on the waitlist.` is the message when you try without a free seat.
+
+**`The code ... cannot be used for this event now.`** or **`That code is not for the chosen tickets.`** or **`The code ... has been used as many times as it allows.`** A promo code must be this event's, active, inside its dates, for one of the chosen tickets and under its **Maximum Uses**. Check the code on the **Tickets** tab, or register without it.
+
+**`Already registered, so left out:`** A person already registered for the event (not cancelled) is not added twice. Look for them on the Registrations tab.
+
+**A registration form refuses the person.** A form registers people only while the event is Open, after **Registration Opens**, before **Registration Closes** and before the event ends. A ticket named by `ticketType` must be an active ticket on sale (`The ticket type ... is not on sale now, so a form cannot register people for it.`). The submission is kept for review in Form Builder; register the person on the **Registrations** tab.
+
+**`No attendee on this event matches that code.`** The ticket code is from another event or is mistyped. Search by name instead.
+
+**Reminders or follow-ups never go out.** All three email settings ship off, and a template name that matches no template sends nothing and writes a Warning in the **Error Log**. Turn on **Send event reminders** or **Send follow-ups** in BarnCRM Settings, **Events**, and check the template name.
 
 ## Events at a Glance
 
