@@ -122,10 +122,10 @@ and organization), or one kind of donor is scored on a different window from the
 page for contacts, accounts or both. Scores already on records stay as they were until it is
 turned back on.
 
-## Common Problems
+**A donor has no score.** They have no gift, or the **Recent Gift Count** and **Recent
+Giving** rollups are switched off in the Rollup Builder. Run **Recalculate** there.
 
-- **A donor has no score.** They have no gift, or the **Recent Gift Count** and **Recent
-  Giving** rollups are switched off in the Rollup Builder. Run **Recalculate** there.
-- **Scores look old.** Open **Nightly Jobs** and check the Donor Levels job is scheduled.
-- **A segment seems wrong.** Look at the three scores on the record, then at the cutoffs.
-  A donor who gave once a long time ago and a lot is At Risk, not Lapsed, on purpose.
+**Scores look old.** Open **Nightly Jobs** and check the Donor Levels job is scheduled.
+
+**A segment seems wrong.** Look at the three scores on the record, then at the cutoffs. A
+donor who gave once a long time ago and a lot is At Risk, not Lapsed, on purpose.
