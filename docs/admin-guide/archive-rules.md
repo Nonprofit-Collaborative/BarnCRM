@@ -234,6 +234,36 @@ name an erased person", with how many it removed; it names no person. If that ba
 stops unexpectedly, an Error in the Error Log says so, naming no record, and the run is
 **Failed**: some archived records may still name the person.
 
+## 9. Common Mistakes
+
+**`To turn the schedule on, type the number of records the rule matches now: 3410. Nothing was
+saved.`** Turning a schedule on, like a bulk delete, asks you to type the current count
+(3410 here, yours will differ). Type that number into the confirm box and press **Save** again.
+The same applies to **Also Empty the Recycle Bin**: `To empty the Recycle Bin after each run,
+type the number of records the rule matches now`.
+
+**`Choose where the records go and how often the rule runs.`** **Where Records Go** and **How
+Often** must both be set. For **Weekly**, also choose the **Day** (`Choose the day of the week
+the rule runs.`); for monthly, a day from 1 to 28 (`Choose a day of the month from 1 to 28.`).
+
+**A rule does not run overnight.** The owner of its saved query is inactive, or no longer holds
+the permissions. The Error Log has a Warning naming the rule, and **Recent Runs** of the person
+who scheduled the nightly jobs has a **Failed** run saying `The scheduled run of archive rule
+... was skipped`. Change the saved query's owner to an active person who holds BarnCRM Admin (or
+Archive Admin) and BarnCRM Bulk Delete, and the rule runs on its next day.
+
+**`This rule is still running. Wait until its run under Recent Runs finishes, then run it
+again.`** A rule runs once at a time, so **Run Now** waits. Watch **Recent Runs** and run it
+again when the run ends.
+
+**`Archive rule ... did not run because its backup did not finish.`** The backup to Files that
+runs before every archive could not be saved, so `Nothing was archived or deleted.` Read the
+reason in the message, fix it, and run the rule again.
+
+**`Choose between 1 and 50 records of one kind to restore.`** A restore takes one kind of record
+at a time, up to 50 from one page. Pick fewer, or restore each kind separately. Restored
+records are new records with new Ids (section 7).
+
 ## Field Reference
 
 | Where | Field | What it holds |

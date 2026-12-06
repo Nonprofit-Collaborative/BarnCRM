@@ -80,6 +80,27 @@ Admin** role has both).
 If a kit you expect is not listed, either the app is not detected in your org, the module that
 ships the kit is not installed, or you do not have Manage BarnCRM Settings.
 
+## A Five-Minute Walkthrough
+
+Do this as Maria, in a sandbox or test org that has the other app installed with a few
+records. The sample data is not needed: the records come from the other app.
+
+1. Open **BarnCRM Admin Console**, then the **Migration Assistant** tab. Under **Migration
+   Kits**, find the kit for your installed app and click **Start**.
+2. The kit opens with **Back to Migration Kits** at the top and its steps in order. The first
+   step says **Not Started**; the steps below it say **Waiting**.
+3. On the first step, click **Start**. The page says it runs in the background. Click
+   **Refresh** until the step says **Ready to Review**.
+4. Click **Show Results**. Read what the load would create, update, match or reject. Nothing
+   has been written yet.
+5. Click **Load**, confirm the count, and click **Refresh** until the step says **Done**.
+6. Under **Verification**, compare **In the Other App Now**, **Read Into BarnCRM** and
+   **Loaded**. The step says **Verified** when they agree and **Rejected** is 0.
+7. Click **Undo** on that step and confirm. The step says **Undone**. Start it and load it
+   again if you want to keep the records.
+8. Once every step is **Done**, open **Retire the Old App**, and tick each automation after you
+   switch it off in the other app. The migration then says **Complete**.
+
 ## Running a Kit
 
 The kit opens on the tab, with **Back to Migration Kits** at the top. It shows the kit's name,
@@ -158,6 +179,32 @@ moved are ordinary BarnCRM records. Keep the package installed while you might s
 step or an adoption: uninstalling **BarnCRM Admin and Data Management** takes the Migration
 Assistant tab, the kits' runs and every undo with it, along
 with the package's other tools (Org Optimizer, Advanced Reporting and Address Verification).
+
+## Common Mistakes
+
+**`Finish the steps above this one first.`** A step cannot start until every step above it is
+done, because later steps point at records the earlier ones made. Finish them in order from the
+top. If you try to undo a step with later steps done, the page says `Undo or unmark the steps
+after this one first.`
+
+**`You need Manage BarnCRM Settings to run a migration.`** Ask a BarnCRM Admin to run it, or to
+assign you the BarnCRM Admin permission set.
+
+**The step says `Check This Step`.** **In the Other App Now**, **Read Into BarnCRM** and
+**Loaded** do not agree, or a row was rejected. Open **Show Results**, read the rejected rows
+and their reasons, correct them as for a file import, and retry. If the page says some pages of
+records `hit a platform limit`, start the step again: nothing is loaded from a partial read.
+
+**The counts are lower than the other app holds.** Records you cannot see are not read. Run the
+migration as a person who sees every record of the other app, such as a system administrator
+with the BarnCRM Admin role.
+
+**`Finish every step before ticking the checklist.`** **Retire the Old App** opens only once
+every step is done. Mark the steps done first.
+
+**A kit you expect is not listed.** The other app is not detected in the org, the module that
+ships the kit is not installed, or you lack Manage BarnCRM Settings. A kit whose app is no longer installed says it moves records from an app that is not
+installed in this org, so there is nothing to move.
 
 ## The Rollup Kits
 
