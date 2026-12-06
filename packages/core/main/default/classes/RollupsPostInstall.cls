@@ -1,8 +1,10 @@
 /**
  * What Rollup Builder sets up at every Core install and upgrade (`CorePostInstall`).
  *
- * Five things, each safe to run twice and none able to abort an install, since every failure
- * is written to the Error Log instead:
+ * Four things, each safe to run twice and none able to abort an install, since every failure
+ * is written to the Error Log instead. The switch rows of the Automation page for Rollup
+ * Builder's automations are Core's registry rows, which Core's own install step creates
+ * (`AutomationControl.ensureDefaultsDuringInstall`), so they are not made a second time here.
  *
  * 1. Create Rollup Builder's run-state rows, the run lock among them, when the org lacks them. A
  *    row that exists is never touched.
@@ -10,11 +12,10 @@
  *    totals without anybody pressing a button, and leave every definition already here exactly
  *    as the administrator left it. Only the shipped defaults whose source and target are in
  *    the org count; Giving makes the same call from its own script.
- * 3. Create the switch rows of the Automation page for Rollup Builder's own automations.
- * 4. Queue the job that gives the installer the Rollup Builder Admin permission set. Queued
+ * 3. Queue the job that gives the installer the Rollup Builder Admin permission set. Queued
  *    because a permission set assignment is a setup object write, and this transaction has
  *    already written ordinary records (mixed DML).
- * 5. Give the Rollup Builder sets to BarnCRM's roles (`ModuleAccessSyncs`, D2), queued for the
+ * 4. Give the Rollup Builder sets to BarnCRM's roles (`ModuleAccessSyncs`, D2), queued for the
  *    same reason. The installer's job runs it after its own grant, so the two never insert the
  *    installer's Rollup Builder Admin at the same moment; with no installer it is queued alone.
  *    The sync gives nothing while Rollup Builder is turned off in BarnCRM Settings.
@@ -27,7 +28,6 @@ public with sharing class RollupsPostInstall implements ModuleSetup {
 
 	@TestVisible
 	private static final String ROLLUP_CONTEXT = 'RollupsPostInstall.ensureRollupDefaults';
-	private static final String SWITCH_CONTEXT = 'RollupsPostInstall.ensureAutomationSwitches';
 	@TestVisible
 	private static final String SETTINGS_CONTEXT = 'RollupsPostInstall.ensureSettingsRow';
 
@@ -49,7 +49,6 @@ public with sharing class RollupsPostInstall implements ModuleSetup {
 		// The entry points record their own failures and return, so nothing here throws.
 		ensureSettingsRow();
 		RollupService.ensureDefaultsDuringInstall(ROLLUP_CONTEXT);
-		AutomationControl.ensureDefaultsDuringInstall(SWITCH_CONTEXT);
 		ModuleSetups.markRan(MODULE_KEY);
 		ModuleAccessSyncs.setUp(MODULE_KEY, installerId);
 	}
