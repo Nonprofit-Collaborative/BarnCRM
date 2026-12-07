@@ -66,7 +66,7 @@ public with sharing class AcknowledgmentService {
 			return;
 		}
 
-		List<Acknowledgment_Rule__c> rules = AcknowledgmentSelector.activeRules();
+		List<Thank_You_Rule__c> rules = AcknowledgmentSelector.activeRules();
 		Set<String> earlierDonors = needsFirstGiftAnswer(rules)
 			? AcknowledgmentRuleService.donorsWithEarlierGifts(
 					undecided,
@@ -146,7 +146,7 @@ public with sharing class AcknowledgmentService {
 		}
 		counts.processed = gifts.size();
 
-		List<Acknowledgment_Rule__c> rules = AcknowledgmentSelector.activeRules();
+		List<Thank_You_Rule__c> rules = AcknowledgmentSelector.activeRules();
 		if (rules.isEmpty()) {
 			return counts;
 		}
@@ -434,8 +434,8 @@ public with sharing class AcknowledgmentService {
 		return outcome == null || String.isBlank(outcome.error) ? unknown : outcome.error;
 	}
 
-	private static Boolean needsFirstGiftAnswer(List<Acknowledgment_Rule__c> rules) {
-		for (Acknowledgment_Rule__c rule : rules) {
+	private static Boolean needsFirstGiftAnswer(List<Thank_You_Rule__c> rules) {
+		for (Thank_You_Rule__c rule : rules) {
 			if (rule.First_Gift_Only__c == true) {
 				return true;
 			}

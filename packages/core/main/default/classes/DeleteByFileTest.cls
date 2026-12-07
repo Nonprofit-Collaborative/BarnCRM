@@ -58,7 +58,7 @@ private class DeleteByFileTest {
 	 * A file naming every volunteer, then a repeat, an ID that is not one and an account's ID,
 	 * dry run as an import.
 	 */
-	private static Import_Batch__c dryRun(Import_Template__c template, List<Contact> volunteers) {
+	private static Data_Job__c dryRun(Import_Template__c template, List<Contact> volunteers) {
 		List<Map<String, String>> values = new List<Map<String, String>>();
 		for (Contact person : volunteers) {
 			values.add(new Map<String, String>{ 'Id' => person.Id, 'Name' => 'ignored' });
@@ -66,7 +66,7 @@ private class DeleteByFileTest {
 		values.add(new Map<String, String>{ 'Id' => volunteers[0].Id });
 		values.add(new Map<String, String>{ 'Id' => 'not an id' });
 		values.add(new Map<String, String>{ 'Id' => volunteers[0].AccountId });
-		Import_Batch__c batch = ImportTestDataFactory.batch(template);
+		Data_Job__c batch = ImportTestDataFactory.batch(template);
 		ImportTestDataFactory.rows(batch, values);
 		ImportBatchService.beginPass(batch.Id);
 		ImportRowProcessor.Outcome outcome = ImportRowProcessor.process(
@@ -78,7 +78,7 @@ private class DeleteByFileTest {
 		);
 		Assert.areEqual(volunteers.size(), outcome.matched, 'Each named record would go.');
 		Assert.areEqual(3, outcome.rejected, 'The repeat, the bad ID and the account.');
-		update new Import_Batch__c(Id = batch.Id, Status__c = ImportBatchService.STATUS_DRY_RUN_COMPLETE);
+		update new Data_Job__c(Id = batch.Id, Status__c = ImportBatchService.STATUS_DRY_RUN_COMPLETE);
 		return batch;
 	}
 
@@ -87,7 +87,7 @@ private class DeleteByFileTest {
 		for (Import_Journal__c page : [
 			SELECT Entries_JSON__c
 			FROM Import_Journal__c
-			WHERE Import_Batch__c = :jobId AND Phase__c = :ImportJournalService.PHASE_COMMIT
+			WHERE Data_Job__c = :jobId AND Phase__c = :ImportJournalService.PHASE_COMMIT
 			WITH SYSTEM_MODE
 		]) {
 			for (Map<String, Object> entry : ImportJournalService.entries(page)) {
@@ -107,7 +107,7 @@ private class DeleteByFileTest {
 			for (Integer i = 0; i < MANY; i++) {
 				volunteers.add(people[i]);
 			}
-			Import_Batch__c batch;
+			Data_Job__c batch;
 			System.runAs(deleter()) {
 				Import_Template__c template = deleteTemplate();
 				Assert.isTrue(
@@ -144,9 +144,9 @@ private class DeleteByFileTest {
 			}
 			Test.stopTest();
 
-			Import_Batch__c job = [
+			Data_Job__c job = [
 				SELECT Status__c, Operation__c, Operation_JSON__c, Rows_Deleted__c, Run_Log__c
-				FROM Import_Batch__c
+				FROM Data_Job__c
 				WHERE Id = :batch.Id
 			];
 			Assert.areEqual(ImportBatchService.STATUS_COMPLETE, job.Status__c, job.Run_Log__c);
@@ -157,7 +157,7 @@ private class DeleteByFileTest {
 			Assert.areEqual(0, [SELECT COUNT() FROM Contact WHERE Title = 'Volunteer']);
 			Assert.areEqual(30, [SELECT COUNT() FROM Contact WHERE Title = 'Staff']);
 			Assert.isFalse(
-				new Map<Id, Import_Batch__c>(ImportBatchSelector.selectRecent(10)).containsKey(job.Id),
+				new Map<Id, Data_Job__c>(ImportBatchSelector.selectRecent(10)).containsKey(job.Id),
 				'It has left the import history.'
 			);
 		}
@@ -169,9 +169,9 @@ private class DeleteByFileTest {
 			List<Contact> volunteers = makePeople(MANY, 0);
 			Id jobId;
 			System.runAs(deleter()) {
-				Import_Batch__c batch = dryRun(deleteTemplate(), volunteers);
+				Data_Job__c batch = dryRun(deleteTemplate(), volunteers);
 				BulkDeleteService.Plan checked = BulkDeleteService.planForFile('Contact');
-				update as system new Import_Batch__c(
+				update as system new Data_Job__c(
 					Id = batch.Id,
 					Operation__c = BulkDeleteService.OPERATION_DELETE,
 					Operation_JSON__c = checked.definition(MANY),
@@ -215,7 +215,7 @@ private class DeleteByFileTest {
 				volunteers.add(people[i]);
 			}
 			System.runAs(deleter()) {
-				Import_Batch__c batch = dryRun(deleteTemplate(), volunteers);
+				Data_Job__c batch = dryRun(deleteTemplate(), volunteers);
 				BulkDeleteService.BackupPage first = BulkDeleteController.backupPage(null, batch.Id, null);
 				Assert.areEqual(MANY, first.rows.size(), 'One full page.');
 				Assert.isFalse(first.done);

@@ -50,7 +50,7 @@ private class CommitmentEntryTest {
 
 			Assert.isTrue(result.success, 'The pledge saves: ' + result.error);
 			Commitment__c saved = [
-				SELECT Type__c, Expected_Total__c, Amount__c, Installments_Planned__c
+				SELECT Type__c, Expected_Total__c, Amount__c, Payments_Planned__c
 				FROM Commitment__c
 				WHERE Id = :result.commitmentId
 				WITH SYSTEM_MODE
@@ -58,10 +58,10 @@ private class CommitmentEntryTest {
 			Assert.areEqual('Pledge', saved.Type__c, 'It is a pledge.');
 			Assert.areEqual(1000, saved.Expected_Total__c, 'The total is what was entered.');
 			Assert.areEqual(333.33, saved.Amount__c, 'Each payment is the total divided evenly.');
-			Assert.areEqual(3, saved.Installments_Planned__c, 'Three payments are planned.');
-			List<Installment__c> schedule = [
+			Assert.areEqual(3, saved.Payments_Planned__c, 'Three payments are planned.');
+			List<Scheduled_Payment__c> schedule = [
 				SELECT Expected_Amount__c
-				FROM Installment__c
+				FROM Scheduled_Payment__c
 				WHERE Commitment__c = :result.commitmentId
 				WITH SYSTEM_MODE
 				ORDER BY Sequence__c

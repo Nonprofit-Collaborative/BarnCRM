@@ -88,7 +88,7 @@ public with sharing class GenericMergeController {
 		try {
 			DuplicateController.requirePermission();
 			Datetime since = Datetime.now().addDays(-AutoMergeService.UNDO_DAYS);
-			List<Merge_Journal__c> journals = [
+			List<Job_Run__c> journals = [
 				SELECT
 					Id,
 					Survivor_Id__c,
@@ -98,7 +98,7 @@ public with sharing class GenericMergeController {
 					Changed_Values__c,
 					Moved_Records__c,
 					Notes__c
-				FROM Merge_Journal__c
+				FROM Job_Run__c
 				WHERE
 					Id = :journalId
 					AND Kind__c = :AutoMergeService.KIND_MERGE
@@ -139,9 +139,9 @@ public with sharing class GenericMergeController {
 		Datetime since = Datetime.now().addDays(-AutoMergeService.UNDO_DAYS);
 		// Merges of anything but people: auto-merge lists those.
 		String people = Contact.SObjectType.getDescribe(SObjectDescribeOptions.DEFERRED).getKeyPrefix() + '%';
-		for (Merge_Journal__c journal : [
+		for (Job_Run__c journal : [
 			SELECT Id, Survivor_Id__c, Merged_Name__c, Status__c, Notes__c, CreatedDate
-			FROM Merge_Journal__c
+			FROM Job_Run__c
 			WHERE Kind__c = :AutoMergeService.KIND_MERGE AND CreatedDate >= :since AND (NOT Survivor_Id__c LIKE :people)
 			WITH USER_MODE
 			ORDER BY CreatedDate DESC

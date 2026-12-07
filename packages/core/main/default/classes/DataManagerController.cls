@@ -161,7 +161,7 @@ public with sharing class DataManagerController {
 	@AuraEnabled
 	public static List<JobRun> getJobRuns() {
 		try {
-			if (!Merge_Journal__c.SObjectType.getDescribe(SObjectDescribeOptions.DEFERRED).isAccessible()) {
+			if (!Job_Run__c.SObjectType.getDescribe(SObjectDescribeOptions.DEFERRED).isAccessible()) {
 				return null;
 			}
 			Set<Schema.SObjectField> readable = new Set<Schema.SObjectField>();
@@ -173,19 +173,17 @@ public with sharing class DataManagerController {
 					selected.add(fieldDescribe.getName());
 				}
 			}
-			Map<String, String> kindLabels = picklistLabels(Merge_Journal__c.Kind__c);
-			Map<String, String> statusLabels = picklistLabels(Merge_Journal__c.Status__c);
+			Map<String, String> kindLabels = picklistLabels(Job_Run__c.Kind__c);
+			Map<String, String> statusLabels = picklistLabels(Job_Run__c.Status__c);
 			Map<String, Integer> perKind = new Map<String, Integer>();
 			List<JobRun> result = new List<JobRun>();
-			List<Merge_Journal__c> rows = Database.queryWithBinds(
-				'SELECT ' +
-					String.join(selected, ', ') +
-					' FROM Merge_Journal__c ORDER BY CreatedDate DESC LIMIT :howMany',
+			List<Job_Run__c> rows = Database.queryWithBinds(
+				'SELECT ' + String.join(selected, ', ') + ' FROM Job_Run__c ORDER BY CreatedDate DESC LIMIT :howMany',
 				new Map<String, Object>{ 'howMany' => JOB_RUNS_READ },
 				AccessLevel.USER_MODE
 			);
-			for (Merge_Journal__c row : rows) {
-				String kind = (String) valueOf(row, readable, Merge_Journal__c.Kind__c);
+			for (Job_Run__c row : rows) {
+				String kind = (String) valueOf(row, readable, Job_Run__c.Kind__c);
 				Integer seen = perKind.containsKey(kind) ? perKind.get(kind) : 0;
 				if (seen >= JOB_RUNS_SHOWN) {
 					continue;
@@ -206,33 +204,33 @@ public with sharing class DataManagerController {
 	private static final Integer JOB_RUNS_READ = 500;
 	/** The fields a job run row shows, each read only when the person may read it. */
 	private static final List<Schema.SObjectField> JOB_RUN_FIELDS = new List<Schema.SObjectField>{
-		Merge_Journal__c.Kind__c,
-		Merge_Journal__c.Status__c,
-		Merge_Journal__c.Started__c,
-		Merge_Journal__c.Processed__c,
-		Merge_Journal__c.Errors__c,
-		Merge_Journal__c.Merged_Name__c
+		Job_Run__c.Kind__c,
+		Job_Run__c.Status__c,
+		Job_Run__c.Started__c,
+		Job_Run__c.Processed__c,
+		Job_Run__c.Errors__c,
+		Job_Run__c.Merged_Name__c
 	};
 	/** The statuses of a run still going, which the list keeps reading until they end. */
 	private static final Set<String> RUNNING_STATUSES = new Set<String>{ 'Running', 'In Progress', 'Queued' };
 
 	private static JobRun jobRunOf(
-		Merge_Journal__c row,
+		Job_Run__c row,
 		Set<Schema.SObjectField> readable,
 		Map<String, String> kindLabels,
 		Map<String, String> statusLabels
 	) {
-		String kind = (String) valueOf(row, readable, Merge_Journal__c.Kind__c);
-		String status = (String) valueOf(row, readable, Merge_Journal__c.Status__c);
-		Datetime started = (Datetime) valueOf(row, readable, Merge_Journal__c.Started__c);
-		Decimal processed = (Decimal) valueOf(row, readable, Merge_Journal__c.Processed__c);
-		Decimal errors = (Decimal) valueOf(row, readable, Merge_Journal__c.Errors__c);
+		String kind = (String) valueOf(row, readable, Job_Run__c.Kind__c);
+		String status = (String) valueOf(row, readable, Job_Run__c.Status__c);
+		Datetime started = (Datetime) valueOf(row, readable, Job_Run__c.Started__c);
+		Decimal processed = (Decimal) valueOf(row, readable, Job_Run__c.Processed__c);
+		Decimal errors = (Decimal) valueOf(row, readable, Job_Run__c.Errors__c);
 		JobRun view = new JobRun();
 		view.id = row.Id;
 		view.name = row.Name;
 		view.kind = kind;
 		view.kindLabel = kindLabels.containsKey(kind) ? kindLabels.get(kind) : kind;
-		view.detail = (String) valueOf(row, readable, Merge_Journal__c.Merged_Name__c);
+		view.detail = (String) valueOf(row, readable, Job_Run__c.Merged_Name__c);
 		view.status = statusLabels.containsKey(status) ? statusLabels.get(status) : status;
 		view.running = RUNNING_STATUSES.contains(status);
 		view.startedAt = started == null ? row.CreatedDate : started;
@@ -242,7 +240,7 @@ public with sharing class DataManagerController {
 	}
 
 	/** A field's value when the person could read it, else null. */
-	private static Object valueOf(Merge_Journal__c row, Set<Schema.SObjectField> readable, Schema.SObjectField field) {
+	private static Object valueOf(Job_Run__c row, Set<Schema.SObjectField> readable, Schema.SObjectField field) {
 		return readable.contains(field) ? row.get(field) : null;
 	}
 

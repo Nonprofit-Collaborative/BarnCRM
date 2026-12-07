@@ -153,8 +153,8 @@ core/BulkDeleteService.cls | public class BulkDeleteService
 core/BulkDeleteService.cls | public class Plan
 core/BulkDeleteService.cls | public class Preview
 core/BulkDeleteService.cls | public static Boolean isSystemChild(String)
-core/BulkDeleteService.cls | public static Import_Batch__c startArchive(String,Integer,Integer)
-core/BulkDeleteService.cls | public static Import_Batch__c startArchive(String,Integer,Integer,String)
+core/BulkDeleteService.cls | public static Data_Job__c startArchive(String,Integer,Integer)
+core/BulkDeleteService.cls | public static Data_Job__c startArchive(String,Integer,Integer,String)
 core/BulkDeleteService.cls | public static Integer countWithin(Plan,Integer)
 core/BulkDeleteService.cls | public static Integer runLimit()
 core/BulkDeleteService.cls | public static List<String> backupFieldNames(Schema.SObjectType)
@@ -198,11 +198,11 @@ core/CustomPermissionSelector.cls | public class Holders
 core/CustomPermissionSelector.cls | public static Holders holders(String)
 core/DataJobs.cls | public class DataJobs
 core/DataJobs.cls | public static Boolean chunkStopped(Database.BatchableContext,Integer)
-core/DataJobs.cls | public static Import_Batch__c forFinish(Id)
+core/DataJobs.cls | public static Data_Job__c forFinish(Id)
 core/DataJobs.cls | public static Integer countWithin(String,Integer,Integer)
 core/DataJobs.cls | public static Integer intOf(Decimal)
 core/DataJobs.cls | public static Integer wholeNumberSetting(String,Integer,Integer,Integer)
-core/DataJobs.cls | public static List<Import_Batch__c> read(String,String,Id,Integer,Boolean)
+core/DataJobs.cls | public static List<Data_Job__c> read(String,String,Id,Integer,Boolean)
 core/DataJobs.cls | public static final String EVERYONE_PERMISSION
 core/DataJobs.cls | public static final String OPERATION_BACKUP
 core/DataJobs.cls | public static void useJobErrorsForTest(Integer)
@@ -534,19 +534,19 @@ core/HouseholdService.cls | public static void suspendAutomaticCreation()
 core/HouseholdWriter.cls | public class HouseholdWriter
 core/HouseholdWriter.cls | public static Map<Id,String> saveAdoptionChanges(List<Account>)
 core/ImportBatchSelector.cls | public class ImportBatchSelector
-core/ImportBatchSelector.cls | public static Import_Batch__c selectById(Id)
-core/ImportBatchSelector.cls | public static List<Import_Batch__c> selectByIds(Set<Id>)
-core/ImportBatchSelector.cls | public static List<Import_Batch__c> selectRecent(Integer)
+core/ImportBatchSelector.cls | public static Data_Job__c selectById(Id)
+core/ImportBatchSelector.cls | public static List<Data_Job__c> selectByIds(Set<Id>)
+core/ImportBatchSelector.cls | public static List<Data_Job__c> selectRecent(Integer)
 core/ImportBatchService.cls | public class ImportBatchService
-core/ImportBatchService.cls | public static Boolean isRunning(Import_Batch__c)
-core/ImportBatchService.cls | public static Boolean isRunning(Import_Batch__c,AsyncApexJob)
+core/ImportBatchService.cls | public static Boolean isRunning(Data_Job__c)
+core/ImportBatchService.cls | public static Boolean isRunning(Data_Job__c,AsyncApexJob)
 core/ImportBatchService.cls | public static Id startCommit(Id)
 core/ImportBatchService.cls | public static Id startDryRun(Id)
-core/ImportBatchService.cls | public static Import_Batch__c create(Id,String,String,Integer,Decimal,List<ImportMapping.Assignment>,Boolean)
-core/ImportBatchService.cls | public static Import_Batch__c finish(Id,Boolean,Boolean,List<String>,Decimal,String)
-core/ImportBatchService.cls | public static Import_Batch__c finish(Id,Boolean,Boolean,List<String>,Decimal,String,Boolean)
-core/ImportBatchService.cls | public static Import_Batch__c finish(Id,Boolean,Boolean,List<String>,Decimal,String,Boolean,Boolean)
-core/ImportBatchService.cls | public static Import_Template__c templateFor(Import_Batch__c)
+core/ImportBatchService.cls | public static Data_Job__c create(Id,String,String,Integer,Decimal,List<ImportMapping.Assignment>,Boolean)
+core/ImportBatchService.cls | public static Data_Job__c finish(Id,Boolean,Boolean,List<String>,Decimal,String)
+core/ImportBatchService.cls | public static Data_Job__c finish(Id,Boolean,Boolean,List<String>,Decimal,String,Boolean)
+core/ImportBatchService.cls | public static Data_Job__c finish(Id,Boolean,Boolean,List<String>,Decimal,String,Boolean,Boolean)
+core/ImportBatchService.cls | public static Import_Template__c templateFor(Data_Job__c)
 core/ImportBatchService.cls | public static Integer chunkSize()
 core/ImportBatchService.cls | public static Integer stageRows(Id,List<Map<String,Object>>,Integer)
 core/ImportBatchService.cls | public static final Set<String> RUNNING_JOB_STATUSES
@@ -677,7 +677,7 @@ core/ImportRowProcessor.cls | public Set<String> notes
 core/ImportRowProcessor.cls | public class ImportRowProcessor
 core/ImportRowProcessor.cls | public class Outcome
 core/ImportRowProcessor.cls | public static List<List<String>> changedValues(Import_Row__c,ImportMapping)
-core/ImportRowProcessor.cls | public static Outcome process(Import_Batch__c,Import_Template__c,ImportMapping,List<Import_Row__c>,Boolean)
+core/ImportRowProcessor.cls | public static Outcome process(Data_Job__c,Import_Template__c,ImportMapping,List<Import_Row__c>,Boolean)
 core/ImportRowProcessor.cls | public static String message(Database.SaveResult)
 core/ImportRowProcessor.cls | public static final String STATUS_CREATED
 core/ImportRowProcessor.cls | public static final String STATUS_MATCHED
@@ -685,7 +685,7 @@ core/ImportRowProcessor.cls | public static final String STATUS_PENDING
 core/ImportRowProcessor.cls | public static final String STATUS_REJECTED
 core/ImportRowProcessor.cls | public static void startPass(Import_Row__c,Decimal)
 core/ImportRowSelector.cls | public class ImportRowSelector
-core/ImportRowSelector.cls | public static Set<String> processorDigestsWrittenEarlier(Import_Batch__c,Set<String>)
+core/ImportRowSelector.cls | public static Set<String> processorDigestsWrittenEarlier(Data_Job__c,Set<String>)
 core/ImportRowSelector.cls | public static final Integer PAGE_SIZE
 core/ImportTemplateSelector.cls | public class ImportTemplateSelector
 core/ImportTemplateSelector.cls | public static Import_Template__c selectById(Id)
@@ -711,8 +711,8 @@ core/ImportUndoService.cls | public class ImportUndoService
 core/ImportUndoService.cls | public class Preview
 core/ImportUndoService.cls | public static Id start(Id,Integer)
 core/ImportUndoService.cls | public static Preview preview(Id)
-core/ImportUndoService.cls | public static String refusal(Import_Batch__c)
-core/ImportUndoService.cls | public static String refusal(Import_Batch__c,String)
+core/ImportUndoService.cls | public static String refusal(Data_Job__c)
+core/ImportUndoService.cls | public static String refusal(Data_Job__c,String)
 core/ImportUndoService.cls | public static void finish(Id,Integer,Integer,Boolean,Integer)
 core/IntegrationAppService.cls | public class IntegrationAppService
 core/IntegrationAppService.cls | public class KitRef

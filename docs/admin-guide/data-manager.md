@@ -155,5 +155,5 @@ only once. A job that can no longer be undone is still listed, with its counts.
 ## Field Reference
 
 Data Manager adds no object and no field. Every data job is a **Data Job** record
-(`Import_Batch__c`), with **Operation** Import, Update or Delete; see the field reference of
+(`Data_Job__c`), with **Operation** Import, Update or Delete; see the field reference of
 [Importing](importing.md), [Bulk Editor](bulk-update.md) and [Bulk delete](bulk-delete.md).

@@ -40,22 +40,22 @@ public without sharing class ConnectorRunStore {
 	public static final Integer BATCH_TEXT = 120000;
 
 	/** Each recipe a job's runs need, read once per job (definition, or draft for Test runs). */
-	private static Map<Id, Connector_Recipe__c> recipes = new Map<Id, Connector_Recipe__c>();
+	private static Map<Id, Integration_Builder_Recipe__c> recipes = new Map<Id, Integration_Builder_Recipe__c>();
 
 	/**
 	 * A lane's Queued runs, oldest first, with what the runner needs of them: Test runs, and runs
 	 * of Active recipes unless `testsOnly` (paused).
 	 */
-	public static List<Connector_Run__c> queued(Integer most, Set<String> runAs, Boolean testsOnly) {
+	public static List<Integration_Builder_Run__c> queued(Integer most, Set<String> runAs, Boolean testsOnly) {
 		return runsIn(READY, most, runAs, testsOnly);
 	}
 
 	/** The runs a runner job of the lane took before it started (`claim`), oldest first. */
-	public static List<Connector_Run__c> running(Integer most, Set<String> runAs, Boolean testsOnly) {
+	public static List<Integration_Builder_Run__c> running(Integer most, Set<String> runAs, Boolean testsOnly) {
 		return runsIn(new Set<String>{ RUNNING }, most, runAs, testsOnly);
 	}
 
-	private static List<Connector_Run__c> runsIn(
+	private static List<Integration_Builder_Run__c> runsIn(
 		Set<String> statuses,
 		Integer most,
 		Set<String> runAs,
@@ -84,7 +84,7 @@ public without sharing class ConnectorRunStore {
 				Started_At__c,
 				Records_Written__c,
 				Is_Test__c
-			FROM Connector_Run__c
+			FROM Integration_Builder_Run__c
 			WHERE
 				Status__c IN :statuses
 				AND Ran_As__c IN :runAs
@@ -102,7 +102,7 @@ public without sharing class ConnectorRunStore {
 		Set<String> open = new Set<String>{ QUEUED, RECEIVED, RUNNING };
 		return [
 				SELECT COUNT()
-				FROM Connector_Run__c
+				FROM Integration_Builder_Run__c
 				WHERE
 					Status__c IN :open
 					AND Ran_As__c IN :runAs
@@ -120,10 +120,10 @@ public without sharing class ConnectorRunStore {
 	 */
 	public static Boolean claim(Integer most, Set<String> runAs, Boolean testsOnly) {
 		Integer taken = running(most, runAs, testsOnly).size();
-		List<Connector_Run__c> next = taken >= most
-			? new List<Connector_Run__c>()
+		List<Integration_Builder_Run__c> next = taken >= most
+			? new List<Integration_Builder_Run__c>()
 			: queued(most - taken, runAs, testsOnly);
-		for (Connector_Run__c run : next) {
+		for (Integration_Builder_Run__c run : next) {
 			run.Status__c = RUNNING;
 		}
 		update as system next;
@@ -131,27 +131,27 @@ public without sharing class ConnectorRunStore {
 	}
 
 	/** Reads, once, the recipes a job's runs need: the published definition, or the draft for a Test. */
-	public static void loadRecipes(List<Connector_Run__c> runs) {
+	public static void loadRecipes(List<Integration_Builder_Run__c> runs) {
 		Set<Id> live = new Set<Id>();
 		Set<Id> tested = new Set<Id>();
-		for (Connector_Run__c run : runs) {
+		for (Integration_Builder_Run__c run : runs) {
 			if (run.Is_Test__c == true) {
 				tested.add(run.Recipe__c);
 			} else {
 				live.add(run.Recipe__c);
 			}
 		}
-		for (Connector_Recipe__c row : [
+		for (Integration_Builder_Recipe__c row : [
 			SELECT Id, Version__c, Definition_JSON__c
-			FROM Connector_Recipe__c
+			FROM Integration_Builder_Recipe__c
 			WHERE Id IN :live
 			WITH SYSTEM_MODE
 		]) {
 			recipes.put(row.Id, row);
 		}
-		for (Connector_Recipe__c row : [
+		for (Integration_Builder_Recipe__c row : [
 			SELECT Id, Version__c, Definition_JSON__c, Draft_JSON__c
-			FROM Connector_Recipe__c
+			FROM Integration_Builder_Recipe__c
 			WHERE Id IN :tested
 			WITH SYSTEM_MODE
 		]) {
@@ -160,21 +160,21 @@ public without sharing class ConnectorRunStore {
 	}
 
 	/** The recipe document a run runs: its draft for a Test, else the published definition. */
-	public static String definitionOf(Connector_Run__c run) {
-		Connector_Recipe__c recipe = recipeOf(run);
+	public static String definitionOf(Integration_Builder_Run__c run) {
+		Integration_Builder_Recipe__c recipe = recipeOf(run);
 		return recipe == null ? null : (run.Is_Test__c == true ? recipe.Draft_JSON__c : recipe.Definition_JSON__c);
 	}
 
 	/** The recipe's current version, the one a run now runs. */
-	public static Decimal versionOf(Connector_Run__c run) {
-		Connector_Recipe__c recipe = recipeOf(run);
+	public static Decimal versionOf(Integration_Builder_Run__c run) {
+		Integration_Builder_Recipe__c recipe = recipeOf(run);
 		return recipe == null ? null : recipe.Version__c;
 	}
 
-	private static Connector_Recipe__c recipeOf(Connector_Run__c run) {
-		Connector_Recipe__c recipe = recipes.get(run.Recipe__c);
+	private static Integration_Builder_Recipe__c recipeOf(Integration_Builder_Run__c run) {
+		Integration_Builder_Recipe__c recipe = recipes.get(run.Recipe__c);
 		if (recipe == null || (run.Is_Test__c == true && !recipe.isSet('Draft_JSON__c'))) {
-			loadRecipes(new List<Connector_Run__c>{ run });
+			loadRecipes(new List<Integration_Builder_Run__c>{ run });
 			recipe = recipes.get(run.Recipe__c);
 		}
 		return recipe;
@@ -203,10 +203,10 @@ public without sharing class ConnectorRunStore {
 	}
 
 	/** An Active recipe by name, for the Flow action, whoever runs the flow. */
-	public static Connector_Recipe__c activeByName(String name) {
-		for (Connector_Recipe__c recipe : [
+	public static Integration_Builder_Recipe__c activeByName(String name) {
+		for (Integration_Builder_Recipe__c recipe : [
 			SELECT Id, Name, Run_As__c, Version__c, Trigger_Kind__c
-			FROM Connector_Recipe__c
+			FROM Integration_Builder_Recipe__c
 			WHERE Name = :name AND Status__c = :ACTIVE
 			WITH SYSTEM_MODE
 			LIMIT 1
@@ -229,14 +229,14 @@ public without sharing class ConnectorRunStore {
 		Set<String> open = new Set<String>{ QUEUED, RECEIVED, RUNNING, WAITING };
 		return [
 				SELECT COUNT()
-				FROM Connector_Recipe__c
+				FROM Integration_Builder_Recipe__c
 				WHERE Status__c = :ACTIVE AND Trigger_Kind__c IN :CLOCK_KINDS AND Run_As__c IN :runAs
 				WITH SYSTEM_MODE
 				LIMIT 1
 			] > 0 ||
 			[
 				SELECT COUNT()
-				FROM Connector_Run__c
+				FROM Integration_Builder_Run__c
 				WHERE
 					Status__c IN :open
 					AND Ran_As__c IN :runAs
@@ -248,7 +248,7 @@ public without sharing class ConnectorRunStore {
 	}
 
 	/** A lane's Active Schedule and Record Change recipes that are due, most overdue first. */
-	public static List<Connector_Recipe__c> due(Set<String> runAs, Datetime now) {
+	public static List<Integration_Builder_Recipe__c> due(Set<String> runAs, Datetime now) {
 		return [
 			SELECT
 				Id,
@@ -263,7 +263,7 @@ public without sharing class ConnectorRunStore {
 				Ignore_Own_Changes__c,
 				Consecutive_Failures__c,
 				Pause_After_Failures__c
-			FROM Connector_Recipe__c
+			FROM Integration_Builder_Recipe__c
 			WHERE
 				Status__c = :ACTIVE
 				AND Trigger_Kind__c IN :CLOCK_KINDS
@@ -282,14 +282,14 @@ public without sharing class ConnectorRunStore {
 	 */
 	public static void releaseWaiting(Set<String> runAs) {
 		Datetime now = Datetime.now();
-		List<Connector_Run__c> due = [
+		List<Integration_Builder_Run__c> due = [
 			SELECT Id, Attempt__c, Failed_Step__c
-			FROM Connector_Run__c
+			FROM Integration_Builder_Run__c
 			WHERE Status__c = :WAITING AND Ran_As__c IN :runAs AND Next_Attempt_At__c <= :now
 			WITH SYSTEM_MODE
 			LIMIT 200
 		];
-		for (Connector_Run__c run : due) {
+		for (Integration_Builder_Run__c run : due) {
 			run.Status__c = QUEUED;
 			if (run.Failed_Step__c != null) {
 				run.Attempt__c = (run.Attempt__c == null ? 0 : run.Attempt__c) + 1;
@@ -302,7 +302,7 @@ public without sharing class ConnectorRunStore {
 	}
 
 	/** The clock's writes for one beat: the runs it started and the recipes it moved on. */
-	public static void clockSave(List<Connector_Run__c> runs, List<Connector_Recipe__c> recipes) {
+	public static void clockSave(List<Integration_Builder_Run__c> runs, List<Integration_Builder_Recipe__c> recipes) {
 		insert as system runs;
 		update as system recipes;
 	}
@@ -311,9 +311,9 @@ public without sharing class ConnectorRunStore {
 	 * Inserts Queued runs and publishes each lane's start event after commit; its trigger starts
 	 * the runner as that lane's identity, never as the person asking.
 	 */
-	public static List<Connector_Run__c> queue(List<Connector_Run__c> runs) {
+	public static List<Integration_Builder_Run__c> queue(List<Integration_Builder_Run__c> runs) {
 		Set<String> lanes = new Set<String>();
-		for (Connector_Run__c run : runs) {
+		for (Integration_Builder_Run__c run : runs) {
 			run.Status__c = QUEUED;
 			lanes.add(ConnectorClock.laneOf(run.Ran_As__c));
 			if (run.Input_JSON__c != null && run.Input_JSON__c.length() > MAX_TEXT) {
@@ -332,19 +332,19 @@ public without sharing class ConnectorRunStore {
 	 * row: a finished non-test run resets the count or adds one, and a recipe that reaches
 	 * its Pause After Failures is Paused by Failures. Returns an Error Log line per paused recipe.
 	 */
-	public static List<String> save(List<Connector_Run__c> runs, Map<Id, Datetime> lastRuns) {
+	public static List<String> save(List<Integration_Builder_Run__c> runs, Map<Id, Datetime> lastRuns) {
 		update as system runs;
-		Map<Id, Connector_Recipe__c> recipes = new Map<Id, Connector_Recipe__c>(
+		Map<Id, Integration_Builder_Recipe__c> recipes = new Map<Id, Integration_Builder_Recipe__c>(
 			[
 				SELECT Id, Name, Status__c, Consecutive_Failures__c, Pause_After_Failures__c
-				FROM Connector_Recipe__c
+				FROM Integration_Builder_Recipe__c
 				WHERE Id IN :lastRuns.keySet()
 				WITH SYSTEM_MODE
 			]
 		);
 		List<String> paused = new List<String>();
-		for (Connector_Run__c run : runs) {
-			Connector_Recipe__c recipe = recipes.get(run.Recipe__c);
+		for (Integration_Builder_Run__c run : runs) {
+			Integration_Builder_Recipe__c recipe = recipes.get(run.Recipe__c);
 			if (recipe != null && run.Is_Test__c != true) {
 				count(recipe, run.Status__c, paused);
 			}
@@ -358,7 +358,7 @@ public without sharing class ConnectorRunStore {
 		return paused;
 	}
 
-	private static void count(Connector_Recipe__c recipe, String status, List<String> paused) {
+	private static void count(Integration_Builder_Recipe__c recipe, String status, List<String> paused) {
 		if (status == SUCCEEDED || status == SKIPPED) {
 			recipe.Consecutive_Failures__c = 0;
 		} else if (status == FAILED) {
@@ -378,9 +378,9 @@ public without sharing class ConnectorRunStore {
 	}
 
 	/** Failed runs queued again from their failed steps; the start events follow. */
-	public static void retry(List<Connector_Run__c> runs) {
+	public static void retry(List<Integration_Builder_Run__c> runs) {
 		Set<String> lanes = new Set<String>();
-		for (Connector_Run__c run : runs) {
+		for (Integration_Builder_Run__c run : runs) {
 			run.Status__c = QUEUED;
 			run.Attempt__c = (run.Attempt__c == null ? 0 : run.Attempt__c) + 1;
 			run.Failed_Step__c = null;
@@ -393,8 +393,8 @@ public without sharing class ConnectorRunStore {
 		ConnectorClock.publish(lanes);
 	}
 
-	public static void retry(Connector_Run__c run) {
-		retry(new List<Connector_Run__c>{ run });
+	public static void retry(Integration_Builder_Run__c run) {
+		retry(new List<Integration_Builder_Run__c>{ run });
 	}
 
 	/**
@@ -402,21 +402,21 @@ public without sharing class ConnectorRunStore {
 	 * object, field and sharing checks, and Org Checkup lists it. `ConnectorStepRunner` runs every
 	 * query and write of such a run in system mode; calling it from here skips sharing too.
 	 */
-	public static Connector_Run__c runInSystemMode(ConnectorStepRunner steps) {
+	public static Integration_Builder_Run__c runInSystemMode(ConnectorStepRunner steps) {
 		return steps.execute();
 	}
 
 	/** A System recipe's Record Change poll, past sharing, for the same reason. */
-	public static List<Connector_Run__c> pollInSystemMode(ConnectorTriggers poller) {
+	public static List<Integration_Builder_Run__c> pollInSystemMode(ConnectorTriggers poller) {
 		return poller.poll();
 	}
 
 	/** Marks runs a crashed runner left mid-way as failed, with a plain message (the Finalizer). */
 	public static void failStopped(Set<Id> runIds, String message) {
-		List<Connector_Run__c> runs = new List<Connector_Run__c>();
+		List<Integration_Builder_Run__c> runs = new List<Integration_Builder_Run__c>();
 		for (Id runId : runIds) {
 			runs.add(
-				new Connector_Run__c(
+				new Integration_Builder_Run__c(
 					Id = runId,
 					Status__c = FAILED,
 					Error_Message__c = message.left(1000),
@@ -433,9 +433,9 @@ public without sharing class ConnectorRunStore {
 	 */
 	public static Integer deleteExpired() {
 		Map<Integer, Set<Id>> byDays = new Map<Integer, Set<Id>>();
-		for (Connector_Recipe__c recipe : [
+		for (Integration_Builder_Recipe__c recipe : [
 			SELECT Id, Keep_Runs_Days__c
-			FROM Connector_Recipe__c
+			FROM Integration_Builder_Recipe__c
 			WITH SYSTEM_MODE
 			LIMIT 2000
 		]) {
@@ -453,9 +453,9 @@ public without sharing class ConnectorRunStore {
 			}
 			Set<Id> recipeIds = byDays.get(days);
 			Datetime cutoff = Datetime.now().addDays(-days);
-			List<Connector_Run__c> old = [
+			List<Integration_Builder_Run__c> old = [
 				SELECT Id
-				FROM Connector_Run__c
+				FROM Integration_Builder_Run__c
 				WHERE Recipe__c IN :recipeIds AND CreatedDate < :cutoff AND Status__c IN :FINISHED
 				WITH SYSTEM_MODE
 				LIMIT :room
@@ -472,7 +472,7 @@ public without sharing class ConnectorRunStore {
 		Set<String> open = new Set<String>{ QUEUED, RECEIVED, RUNNING };
 		return [
 			SELECT COUNT()
-			FROM Connector_Run__c
+			FROM Integration_Builder_Run__c
 			WHERE
 				Status__c IN :open
 				AND LastModifiedDate < :before
@@ -487,10 +487,10 @@ public without sharing class ConnectorRunStore {
 	// ---------------------------------------------------------------------------------------
 
 	/** A published Webhook recipe by its token hash, or null. */
-	public static Connector_Recipe__c webhookRecipe(String tokenHash) {
-		for (Connector_Recipe__c recipe : [
+	public static Integration_Builder_Recipe__c webhookRecipe(String tokenHash) {
+		for (Integration_Builder_Recipe__c recipe : [
 			SELECT Id, Name, Run_As__c, Version__c, Definition_JSON__c, Webhook_Hourly_Cap__c
-			FROM Connector_Recipe__c
+			FROM Integration_Builder_Recipe__c
 			WHERE
 				Webhook_Token_Hash__c = :tokenHash
 				AND Trigger_Kind__c = :ConnectorWebhooks.WEBHOOK
@@ -507,7 +507,7 @@ public without sharing class ConnectorRunStore {
 	public static Integer webhookPostsSince(Id recipeId, Datetime since, Integer most) {
 		return [
 			SELECT COUNT()
-			FROM Connector_Run__c
+			FROM Integration_Builder_Run__c
 			WHERE Recipe__c = :recipeId AND Started_By__c = :ConnectorWebhooks.WEBHOOK AND CreatedDate > :since
 			WITH SYSTEM_MODE
 			LIMIT :most
@@ -530,7 +530,7 @@ public without sharing class ConnectorRunStore {
 	 * Stores a Received run. Returns its Reference, or, when its Event Key was stored before (a
 	 * resend), the first run's Reference and stores nothing.
 	 */
-	public static String storeReceived(Connector_Run__c run) {
+	public static String storeReceived(Integration_Builder_Run__c run) {
 		Database.SaveResult saved = Database.insert(run, false, AccessLevel.SYSTEM_MODE);
 		if (saved.isSuccess()) {
 			return run.Reference__c;
@@ -538,9 +538,9 @@ public without sharing class ConnectorRunStore {
 		if (run.Event_Key__c == null || saved.getErrors()[0].getStatusCode() != StatusCode.DUPLICATE_VALUE) {
 			throw new DmlException(BarnHelp.text('Connector', 'Connector_Log_WebhookStore'));
 		}
-		for (Connector_Run__c first : [
+		for (Integration_Builder_Run__c first : [
 			SELECT Reference__c
-			FROM Connector_Run__c
+			FROM Integration_Builder_Run__c
 			WHERE Event_Key__c = :run.Event_Key__c
 			WITH SYSTEM_MODE
 			LIMIT 1
@@ -560,7 +560,7 @@ public without sharing class ConnectorRunStore {
 		Set<String> pending = new Set<String>{ QUEUED, RUNNING, WAITING };
 		return [
 				SELECT COUNT()
-				FROM Connector_Run__c
+				FROM Integration_Builder_Run__c
 				WHERE Event_Key__c LIKE :key AND Status__c IN :pending
 				WITH SYSTEM_MODE
 			] > 0;
@@ -568,9 +568,9 @@ public without sharing class ConnectorRunStore {
 
 	/** A poll's item runs, the recipes' moved Watermarks, and the spent poll runs deleted. */
 	public static void pollSave(
-		List<Connector_Run__c> found,
-		List<Connector_Recipe__c> recipes,
-		List<Connector_Run__c> spent
+		List<Integration_Builder_Run__c> found,
+		List<Integration_Builder_Recipe__c> recipes,
+		List<Integration_Builder_Run__c> spent
 	) {
 		insert as system found;
 		update as system recipes;
@@ -616,7 +616,7 @@ public without sharing class ConnectorRunStore {
 			'FIND {' +
 				String.join(terms, ' OR ') +
 				'} IN ALL FIELDS RETURNING ' +
-				String.valueOf(Connector_Run__c.SObjectType) +
+				String.valueOf(Integration_Builder_Run__c.SObjectType) +
 				'(Id) LIMIT ' +
 				searchCap,
 			AccessLevel.SYSTEM_MODE
@@ -629,9 +629,9 @@ public without sharing class ConnectorRunStore {
 			candidates.add(hit.Id);
 		}
 		Datetime since = Datetime.now().addMinutes(-RECENT_MINUTES);
-		for (Connector_Run__c recent : [
+		for (Integration_Builder_Run__c recent : [
 			SELECT Id
-			FROM Connector_Run__c
+			FROM Integration_Builder_Run__c
 			WHERE SystemModstamp >= :since
 			WITH SYSTEM_MODE
 			ORDER BY SystemModstamp DESC
@@ -654,9 +654,9 @@ public without sharing class ConnectorRunStore {
 			for (Integer i = start; i < Math.min(start + READ_CHUNK, left.size()); i++) {
 				chunk.add(left[i]);
 			}
-			for (Connector_Run__c run : [
+			for (Integration_Builder_Run__c run : [
 				SELECT Id, Input_JSON__c, State_JSON__c, Step_Log_JSON__c
-				FROM Connector_Run__c
+				FROM Integration_Builder_Run__c
 				WHERE Id IN :chunk
 				WITH SYSTEM_MODE
 			]) {
@@ -674,9 +674,9 @@ public without sharing class ConnectorRunStore {
 
 	/** Deletes the runs an erasure found: module bookkeeping, past sharing. */
 	public static void deleteRuns(List<Id> runIds) {
-		List<Connector_Run__c> runs = new List<Connector_Run__c>();
+		List<Integration_Builder_Run__c> runs = new List<Integration_Builder_Run__c>();
 		for (Id runId : runIds) {
-			runs.add(new Connector_Run__c(Id = runId));
+			runs.add(new Integration_Builder_Run__c(Id = runId));
 		}
 		delete as system runs;
 	}

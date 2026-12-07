@@ -3,7 +3,7 @@
  *
  * A run record exists because a year end run over tens of thousands of donors takes long enough
  * that "did it finish" is a real question, and because a chunk that failed has to be visible
- * somewhere other than a log nobody opens. The record is a Run Log row (`Merge_Journal__c`) of
+ * somewhere other than a log nobody opens. The record is a Run Log row (`Job_Run__c`) of
  * Kind Receipt Run: Processed counts donors, Produced counts receipts issued, and Run Id holds the
  * platform job.
  */
@@ -25,13 +25,13 @@ public with sharing class ReceiptRunService {
 	 * The run record is written before the batch is queued, so a run that fails to queue at all
 	 * still leaves something behind saying it was asked for.
 	 */
-	public static Merge_Journal__c startStatementRun(Integer statementYear) {
+	public static Job_Run__c startStatementRun(Integer statementYear) {
 		if (!ReceiptService.canIssueReceipts()) {
 			throw new ReceiptRunException(BarnHelp.text('Giving', 'Giving_Receipt_NoPermission'));
 		}
 		Integer year = statementYear == null ? defaultStatementYear() : statementYear;
 
-		Merge_Journal__c run = new Merge_Journal__c(
+		Job_Run__c run = new Job_Run__c(
 			Kind__c = KIND,
 			Receipt_Type__c = ReceiptNumberSequence.TYPE_STATEMENT,
 			Statement_Year__c = year,
@@ -73,12 +73,7 @@ public with sharing class ReceiptRunService {
 	/** Counts written as the run goes, so a run that is still going shows real progress. */
 	public static void recordProgress(Id runId, Integer donorsProcessed, Integer receiptsIssued, Integer errors) {
 		ReceiptWriter.updateRun(
-			new Merge_Journal__c(
-				Id = runId,
-				Processed__c = donorsProcessed,
-				Produced__c = receiptsIssued,
-				Errors__c = errors
-			)
+			new Job_Run__c(Id = runId, Processed__c = donorsProcessed, Produced__c = receiptsIssued, Errors__c = errors)
 		);
 	}
 
@@ -88,7 +83,7 @@ public with sharing class ReceiptRunService {
 	 */
 	public static void finish(Id runId, Integer donorsProcessed, Integer receiptsIssued, Integer errors) {
 		ReceiptWriter.updateRun(
-			new Merge_Journal__c(
+			new Job_Run__c(
 				Id = runId,
 				Processed__c = donorsProcessed,
 				Produced__c = receiptsIssued,

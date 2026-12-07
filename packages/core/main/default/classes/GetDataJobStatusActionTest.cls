@@ -13,7 +13,7 @@ private class GetDataJobStatusActionTest {
 	@IsTest
 	static void aJobIsReportedByItsId() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c job = completedImport();
+			Data_Job__c job = completedImport();
 
 			Test.startTest();
 			List<GetDataJobStatusAction.Result> results = GetDataJobStatusAction.getStatus(
@@ -39,7 +39,7 @@ private class GetDataJobStatusActionTest {
 	@IsTest
 	static void noIdReportsTheMostRecentImport() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c job = completedImport();
+			Data_Job__c job = completedImport();
 
 			Test.startTest();
 			List<GetDataJobStatusAction.Result> results = GetDataJobStatusAction.getStatus(
@@ -77,7 +77,7 @@ private class GetDataJobStatusActionTest {
 	@IsTest
 	static void twoHundredRequestsAreAnsweredInOrderFromOneQuery() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c job = completedImport();
+			Data_Job__c job = completedImport();
 			List<GetDataJobStatusAction.Request> requests = new List<GetDataJobStatusAction.Request>();
 			for (Integer i = 0; i < 200; i++) {
 				requests.add(request(Math.mod(i, 2) == 0 ? (String) job.Id : 'unknown' + i));
@@ -109,7 +109,7 @@ private class GetDataJobStatusActionTest {
 
 	@IsTest
 	static void aUserWhoCannotReadDataJobsIsToldSo() {
-		Import_Batch__c job;
+		Data_Job__c job;
 		System.runAs(TestUsers.admin()) {
 			job = completedImport();
 		}
@@ -134,8 +134,8 @@ private class GetDataJobStatusActionTest {
 		return result;
 	}
 
-	private static Import_Batch__c completedImport() {
-		Import_Batch__c job = ImportTestDataFactory.batch(
+	private static Data_Job__c completedImport() {
+		Data_Job__c job = ImportTestDataFactory.batch(
 			ImportTestDataFactory.template(ImportTestDataFactory.donorMapping(), null)
 		);
 		job.Is_Dry_Run__c = false;

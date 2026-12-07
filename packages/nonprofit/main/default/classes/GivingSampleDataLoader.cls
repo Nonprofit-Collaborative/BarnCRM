@@ -160,7 +160,7 @@ public with sharing class GivingSampleDataLoader {
 					Frequency__c = GivingSampleDataSet.asString(row.get('frequency')),
 					Amount__c = GivingSampleDataSet.toDecimal(row.get('amount')),
 					Expected_Total__c = GivingSampleDataSet.toDecimal(row.get('expectedTotal')),
-					Installments_Planned__c = GivingSampleDataSet.toDecimal(row.get('installmentsPlanned')),
+					Payments_Planned__c = GivingSampleDataSet.toDecimal(row.get('installmentsPlanned')),
 					Start_Date__c = GivingSampleDataSet.dateFor(row.get('startDaysAgo')),
 					End_Date__c = GivingSampleDataSet.dateFor(row.get('endDaysAgo')),
 					Day_of_Month__c = GivingSampleDataSet.toDecimal(row.get('dayOfMonth')),

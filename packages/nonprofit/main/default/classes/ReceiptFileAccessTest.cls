@@ -230,7 +230,7 @@ private class ReceiptFileAccessTest {
 
 	/** One year end statement, issued the way the year end run issues them. */
 	private static Receipt__c issueOneStatement() {
-		Merge_Journal__c run = new Merge_Journal__c(
+		Job_Run__c run = new Job_Run__c(
 			Kind__c = ReceiptRunService.KIND,
 			Receipt_Type__c = ReceiptNumberSequence.TYPE_STATEMENT,
 			Statement_Year__c = YEAR,

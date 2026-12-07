@@ -81,12 +81,12 @@ private class GiftBatchControllerTest {
 					Frequency__c = 'Monthly',
 					Start_Date__c = Date.today(),
 					Expected_Total__c = 300,
-					Installments_Planned__c = 3
+					Payments_Planned__c = 3
 				);
 				insert pledge;
-				Installment__c first = [
+				Scheduled_Payment__c first = [
 					SELECT Id
-					FROM Installment__c
+					FROM Scheduled_Payment__c
 					WHERE Commitment__c = :pledge.Id
 					ORDER BY Sequence__c
 					LIMIT 1

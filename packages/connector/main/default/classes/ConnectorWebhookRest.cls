@@ -56,7 +56,7 @@ global with sharing class ConnectorWebhookRest {
 			return refused(404);
 		}
 		String hash = ConnectorWebhooks.hashOf(tokenOf(request));
-		Connector_Recipe__c recipe = hash == null ? null : ConnectorRunStore.webhookRecipe(hash);
+		Integration_Builder_Recipe__c recipe = hash == null ? null : ConnectorRunStore.webhookRecipe(hash);
 		Map<String, Object> starter = recipe == null ? null : starterOf(recipe);
 		if (starter == null) {
 			return refused(404);
@@ -99,7 +99,7 @@ global with sharing class ConnectorWebhookRest {
 			}
 			return refused(429);
 		}
-		Connector_Run__c run = ConnectorTriggers.newRun(recipe, ConnectorWebhooks.WEBHOOK, input);
+		Integration_Builder_Run__c run = ConnectorTriggers.newRun(recipe, ConnectorWebhooks.WEBHOOK, input);
 		run.Status__c = ConnectorRunStore.RECEIVED;
 		run.Reference__c = ConnectorWebhooks.newReference();
 		String eventPath = ConnectorRecipeDocument.textOf(starter.get('eventId'));
@@ -119,7 +119,7 @@ global with sharing class ConnectorWebhookRest {
 	}
 
 	/** The published `webhook` trigger of the recipe, or null when it has none. */
-	private static Map<String, Object> starterOf(Connector_Recipe__c recipe) {
+	private static Map<String, Object> starterOf(Integration_Builder_Recipe__c recipe) {
 		if (String.isBlank(recipe.Definition_JSON__c)) {
 			return null;
 		}

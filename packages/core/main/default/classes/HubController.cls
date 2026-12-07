@@ -158,7 +158,7 @@ public with sharing class HubController {
 		HomeModel model = new HomeModel();
 		model.canCreateHousehold = HouseholdWriter.canCreateHouseholds();
 		model.canCreatePerson = Schema.SObjectType.Contact.isCreateable();
-		model.canImport = ModuleDetectionService.isImportPresent() && Schema.SObjectType.Import_Batch__c.isCreateable();
+		model.canImport = ModuleDetectionService.isImportPresent() && Schema.SObjectType.Data_Job__c.isCreateable();
 		model.quickLinks = readQuickLinks();
 		model.canEdit = BarnCRMPermissions.canManageSettings();
 		model.automationPaused = readAutomationPaused();

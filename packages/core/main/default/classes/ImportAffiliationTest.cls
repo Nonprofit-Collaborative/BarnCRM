@@ -17,7 +17,7 @@ private class ImportAffiliationTest {
 	}
 
 	private static Import_Template__c template;
-	private static Import_Batch__c batch;
+	private static Data_Job__c batch;
 
 	private static void given(List<Map<String, String>> values) {
 		TestDataFactory.defaultSettings();

@@ -69,10 +69,10 @@ private class ArchiveJobTest {
 		return ran;
 	}
 
-	private static Import_Batch__c reread(Id jobId) {
+	private static Data_Job__c reread(Id jobId) {
 		return [
 			SELECT Status__c, Rows_Deleted__c, Rows_Rejected__c, Run_Log__c, Operation__c
-			FROM Import_Batch__c
+			FROM Data_Job__c
 			WHERE Id = :jobId
 			WITH SYSTEM_MODE
 		];
@@ -85,7 +85,7 @@ private class ArchiveJobTest {
 		}
 		ArchiveStoreMemory store = ArchiveStoreMemory.install();
 		BigObjectArchiveJob.queuedForTest = new List<Object>();
-		Import_Batch__c job;
+		Data_Job__c job;
 		System.runAs(archivist()) {
 			job = ArchiveDestinations.forKey(ArchiveRules.BIG_OBJECT)
 				.start(new ArchiveRun(null, 'Old Volunteers', VOLUNTEERS, 'Contact', 3));
@@ -113,7 +113,7 @@ private class ArchiveJobTest {
 		}
 		ArchiveStoreMemory store = ArchiveStoreMemory.install();
 		BigObjectArchiveJob.queuedForTest = new List<Object>();
-		Import_Batch__c job;
+		Data_Job__c job;
 		System.runAs(archivist()) {
 			job = ArchiveDestinations.forKey(ArchiveRules.BIG_OBJECT)
 				.start(new ArchiveRun(null, 'Old Volunteers', VOLUNTEERS, 'Contact', 2));
@@ -153,10 +153,10 @@ private class ArchiveJobTest {
 	 * Runs a three volunteer archive one record per Copy. After the first Copy, either the cursor
 	 * is lost (`cursorGone`) or the second volunteer is deleted.
 	 */
-	private static Import_Batch__c archiveOneByOne(ArchiveStoreMemory store, Boolean cursorGone) {
+	private static Data_Job__c archiveOneByOne(ArchiveStoreMemory store, Boolean cursorGone) {
 		BigObjectArchiveJob.queuedForTest = new List<Object>();
 		BigObjectArchiveJob.chunkSize = 1;
-		Import_Batch__c job;
+		Data_Job__c job;
 		System.runAs(archivist()) {
 			job = ArchiveDestinations.forKey(ArchiveRules.BIG_OBJECT)
 				.start(new ArchiveRun(null, 'Old Volunteers', VOLUNTEERS, 'Contact', 3));
@@ -193,7 +193,7 @@ private class ArchiveJobTest {
 			makePeople(3);
 		}
 		ArchiveStoreMemory store = ArchiveStoreMemory.install();
-		Import_Batch__c job = archiveOneByOne(store, false);
+		Data_Job__c job = archiveOneByOne(store, false);
 		System.Assert.areEqual(ImportBatchService.STATUS_COMPLETE, job.Status__c, 'Complete: ' + job.Run_Log__c);
 		System.Assert.areEqual(2, job.Rows_Deleted__c, 'The two still there archived');
 		System.Assert.areEqual(2, store.rowsByKey.size(), 'Two rows archived');
@@ -206,7 +206,7 @@ private class ArchiveJobTest {
 			makePeople(3);
 		}
 		ArchiveStoreMemory store = ArchiveStoreMemory.install();
-		Import_Batch__c job = archiveOneByOne(store, true);
+		Data_Job__c job = archiveOneByOne(store, true);
 		System.Assert.isFalse(BigObjectArchiveJob.cursorGoneForTest, 'The lost cursor was met');
 		System.Assert.areEqual(ImportBatchService.STATUS_COMPLETE, job.Status__c, 'Complete: ' + job.Run_Log__c);
 		System.Assert.areEqual(3, job.Rows_Deleted__c, 'Each record archived once');
@@ -222,7 +222,7 @@ private class ArchiveJobTest {
 		}
 		ArchiveStoreMemory.install();
 		BigObjectArchiveJob.queuedForTest = new List<Object>();
-		Import_Batch__c job;
+		Data_Job__c job;
 		System.runAs(archivist()) {
 			job = ArchiveDestinations.forKey(ArchiveRules.BIG_OBJECT)
 				.start(new ArchiveRun(null, 'Old Volunteers', VOLUNTEERS, 'Contact', 2));
@@ -253,9 +253,9 @@ private class ArchiveJobTest {
 
 	@IsTest
 	static void failureMarksTheJobFailed() {
-		Import_Batch__c job;
+		Data_Job__c job;
 		System.runAs(archivist()) {
-			job = new Import_Batch__c(
+			job = new Data_Job__c(
 				Operation__c = BigObjectArchiveJob.OPERATION_ARCHIVE,
 				Status__c = ImportBatchService.STATUS_COMMITTING,
 				Run_Log__c = 'Started',
@@ -290,7 +290,7 @@ private class ArchiveJobTest {
 		}
 		ArchiveStoreMemory store = ArchiveStoreMemory.install();
 		BigObjectArchiveJob.queuedForTest = new List<Object>();
-		Import_Batch__c job;
+		Data_Job__c job;
 		System.runAs(archivist()) {
 			job = ArchiveDestinations.forKey(ArchiveRules.BIG_OBJECT)
 				.start(new ArchiveRun(null, 'Old Volunteers', VOLUNTEERS, 'Contact', 2));
@@ -318,7 +318,7 @@ private class ArchiveJobTest {
 		}
 		ArchiveStoreMemory store = ArchiveStoreMemory.install();
 		BigObjectArchiveJob.queuedForTest = new List<Object>();
-		Import_Batch__c job;
+		Data_Job__c job;
 		System.runAs(archivist()) {
 			job = ArchiveDestinations.forKey(ArchiveRules.BIG_OBJECT)
 				.start(new ArchiveRun(null, 'Old Volunteers', VOLUNTEERS, 'Contact', 2));
@@ -354,7 +354,7 @@ private class ArchiveJobTest {
 			}
 		);
 		String left = BarnHelp.text('AdminData', 'Core_ArchiveRules_NoteCopiesLeft', new List<Object>{ '1' });
-		Import_Batch__c job;
+		Data_Job__c job;
 		System.runAs(archivist()) {
 			// One refusal: the retry deletes the copy there; the one already gone is counted.
 			job = ArchiveDestinations.forKey(ArchiveRules.BIG_OBJECT)
@@ -365,7 +365,7 @@ private class ArchiveJobTest {
 			store.deletesRefused = 1;
 			drain();
 		}
-		Import_Batch__c finished = reread(job.Id);
+		Data_Job__c finished = reread(job.Id);
 		System.Assert.areEqual(
 			ImportBatchService.STATUS_COMPLETE,
 			finished.Status__c,
@@ -414,7 +414,7 @@ private class ArchiveJobTest {
 			.replace('"Volunteer"', '"Kids Org Late"');
 		ArchiveStoreMemory store = ArchiveStoreMemory.install();
 		BigObjectArchiveJob.queuedForTest = new List<Object>();
-		Import_Batch__c job;
+		Data_Job__c job;
 		// An organization has many kinds of cascade-delete children, each a query per link.
 		Test.startTest();
 		System.runAs(archivist()) {

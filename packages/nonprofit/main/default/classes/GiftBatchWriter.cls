@@ -16,7 +16,7 @@
  *    write of every gift these fields point at.
  * 2. **Inputs validated by the caller.** The values are the identifiers of the gifts just
  *    inserted and the constant Posted. No typed text reaches this class.
- * 3. **Only package owned fields.** `Gift_Batch_Row__c.Gift__c` and `Gift_Batch__c.Status__c`,
+ * 3. **Only package owned fields.** `Gift_Batch_Line__c.Gift__c` and `Gift_Batch__c.Status__c`,
  *    on records built here with nothing else set.
  * 4. **Reads that reach a user stay in user mode.** There are no reads here.
  *
@@ -28,9 +28,9 @@ public with sharing class GiftBatchWriter {
 
 	/** Points each line at the gift it produced. */
 	public static void linkGifts(Map<Id, Id> giftIdByRowId) {
-		List<Gift_Batch_Row__c> rows = new List<Gift_Batch_Row__c>();
+		List<Gift_Batch_Line__c> rows = new List<Gift_Batch_Line__c>();
 		for (Id rowId : giftIdByRowId.keySet()) {
-			rows.add(new Gift_Batch_Row__c(Id = rowId, Gift__c = giftIdByRowId.get(rowId)));
+			rows.add(new Gift_Batch_Line__c(Id = rowId, Gift__c = giftIdByRowId.get(rowId)));
 		}
 		update as system rows;
 	}

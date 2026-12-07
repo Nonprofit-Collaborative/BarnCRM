@@ -31,7 +31,7 @@ private class GiftImportProcessorTest {
 	}
 
 	private static Import_Template__c template;
-	private static Import_Batch__c batch;
+	private static Data_Job__c batch;
 
 	/** Maria, built by the setup, found by the username TestUsers gives her last name. */
 	private static User maria() {
@@ -101,7 +101,7 @@ private class GiftImportProcessorTest {
 		return [
 			SELECT Row_Number__c, Status__c, Error_Message__c, Gift_Id__c, Contact_1__c
 			FROM Import_Row__c
-			WHERE Import_Batch__c = :batch.Id
+			WHERE Data_Job__c = :batch.Id
 			WITH SYSTEM_MODE
 			ORDER BY Row_Number__c
 		];
@@ -136,7 +136,7 @@ private class GiftImportProcessorTest {
 					Gift_Date__c,
 					Type__c,
 					Status__c,
-					Created_By_Import_Batch__c,
+					Created_By_Data_Job__c,
 					(SELECT Fund__c, Amount__c FROM Gift_Allocations__r)
 				FROM Gift__c
 			];
@@ -144,7 +144,7 @@ private class GiftImportProcessorTest {
 			Assert.areEqual(row.Contact_1__c, gift.Donor_Contact__c, 'Given by the row\'s person.');
 			Assert.areEqual('Check', gift.Type__c, 'Cheque is Check.');
 			Assert.areEqual('Received', gift.Status__c, 'Every imported gift is Received.');
-			Assert.areEqual(batch.Id, gift.Created_By_Import_Batch__c, 'Tagged for undo.');
+			Assert.areEqual(batch.Id, gift.Created_By_Data_Job__c, 'Tagged for undo.');
 			Assert.areEqual(1, gift.Gift_Allocations__r.size(), 'One allocation, not two.');
 			Assert.areEqual(scholarships.Id, gift.Gift_Allocations__r[0].Fund__c, 'By accounting code.');
 			Assert.isTrue(outcome.fileAmount == 250, 'The amount read is handed back.');

@@ -15,7 +15,7 @@
         "Application_Review__c": {"allowDelete": "true"},
         "Award_Application__c": {"allowDelete": "true"},
         "Award_Cycle__c": {"allowDelete": "true"},
-        "Award_Payment__c": {"allowDelete": "true"},
+        "Disbursement__c": {"allowDelete": "true"},
         "Award_Program__c": {"allowDelete": "true", "modifyAllRecords": "true", "viewAllRecords": "true"},
         "Award_Requirement__c": {"allowDelete": "true"},
         "Award__c": {"allowDelete": "true"}

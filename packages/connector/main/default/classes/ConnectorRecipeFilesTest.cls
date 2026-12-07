@@ -27,10 +27,10 @@ private class ConnectorRecipeFilesTest {
 		);
 	}
 
-	private static Connector_Recipe__c stored(Id recipeId) {
+	private static Integration_Builder_Recipe__c stored(Id recipeId) {
 		return [
 			SELECT Definition_JSON__c, Draft_JSON__c, Previous_JSON__c, Version__c
-			FROM Connector_Recipe__c
+			FROM Integration_Builder_Recipe__c
 			WHERE Id = :recipeId
 			WITH SYSTEM_MODE
 		];
@@ -107,7 +107,7 @@ private class ConnectorRecipeFilesTest {
 			ConnectorRecipes.Recipe second = ConnectorRecipesController.publish(first.id);
 			ConnectorRecipesController.saveDraft(first.id, 'Ping', null, pingDocument('/three'), null);
 			ConnectorRecipes.Recipe rolled = ConnectorRecipesController.rollBack(first.id);
-			Connector_Recipe__c afterRollBack = stored(first.id);
+			Integration_Builder_Recipe__c afterRollBack = stored(first.id);
 			ConnectorRecipes.Recipe discarded = ConnectorRecipesController.discardDraft(first.id);
 			Test.stopTest();
 
@@ -173,7 +173,7 @@ private class ConnectorRecipeFilesTest {
 				refusedOnSave = refused.getMessage();
 			}
 			// Stored directly, past Save's checks: Export still blanks the value.
-			Connector_Recipe__c saved = ConnectorRecipeTestData.recipe(
+			Integration_Builder_Recipe__c saved = ConnectorRecipeTestData.recipe(
 				'Send People',
 				document,
 				false,
@@ -217,7 +217,11 @@ private class ConnectorRecipeFilesTest {
 
 			Assert.isTrue(unmatched.recipes[0].draftJson.contains('"bodyMap":""'), 'No match is left blank.');
 			Assert.isTrue(unmatched.recipes[0].draftJson.contains('"bodyMap"]'), 'And listed to fill.');
-			Assert.areEqual(1, [SELECT COUNT() FROM Connector_Recipe__c WITH SYSTEM_MODE], 'Import saves nothing.');
+			Assert.areEqual(
+				1,
+				[SELECT COUNT() FROM Integration_Builder_Recipe__c WITH SYSTEM_MODE],
+				'Import saves nothing.'
+			);
 		}
 	}
 
@@ -231,7 +235,7 @@ private class ConnectorRecipeFilesTest {
 				'","path":"/members","items":"members","id":"id","stamp":"changed","mode":"each",' +
 				'"headers":[{"name":"X-Api-Key","value":"typed1234567890"}]},' +
 				'"steps":[{"id":"end","kind":"stop","outcome":"Succeeded"}]}';
-			Connector_Recipe__c saved = ConnectorRecipeTestData.recipe(
+			Integration_Builder_Recipe__c saved = ConnectorRecipeTestData.recipe(
 				'Poll People',
 				document,
 				false,
@@ -278,7 +282,11 @@ private class ConnectorRecipeFilesTest {
 			Assert.isFalse(step.containsKey('action'), 'The recipe no longer needs the template.');
 			Assert.areEqual(new List<Object>{ 'pathValues', 'connection' }, step.get('fill'));
 			Assert.areEqual('/ping', result.connection.checkPath, 'The check path goes to New Connection.');
-			Assert.areEqual(0, [SELECT COUNT() FROM Connector_Recipe__c WITH SYSTEM_MODE], 'Nothing is stored.');
+			Assert.areEqual(
+				0,
+				[SELECT COUNT() FROM Integration_Builder_Recipe__c WITH SYSTEM_MODE],
+				'Nothing is stored.'
+			);
 		}
 	}
 

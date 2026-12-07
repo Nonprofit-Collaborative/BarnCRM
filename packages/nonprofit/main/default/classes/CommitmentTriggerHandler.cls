@@ -100,7 +100,7 @@ public with sharing class CommitmentTriggerHandler extends TriggerHandler {
 				previous.End_Date__c != commitment.End_Date__c ||
 				previous.Start_Date__c != commitment.Start_Date__c ||
 				previous.Expected_Total__c != commitment.Expected_Total__c ||
-				previous.Installments_Planned__c != commitment.Installments_Planned__c;
+				previous.Payments_Planned__c != commitment.Payments_Planned__c;
 			if (scheduleChanged) {
 				rescheduled.add(commitment.Id);
 			}
@@ -113,14 +113,14 @@ public with sharing class CommitmentTriggerHandler extends TriggerHandler {
 	@TestVisible
 	private void onBeforeDelete(List<Commitment__c> commitments) {
 		Set<Id> commitmentIds = new Map<Id, Commitment__c>(commitments).keySet();
-		List<Installment__c> installments = new InstallmentSelector().selectByCommitmentIds(commitmentIds);
+		List<Scheduled_Payment__c> installments = new InstallmentSelector().selectByCommitmentIds(commitmentIds);
 		if (installments.isEmpty()) {
 			return;
 		}
 		Map<Id, Integer> giftCounts = new InstallmentSelector()
-			.countGifts(new Map<Id, Installment__c>(installments).keySet());
+			.countGifts(new Map<Id, Scheduled_Payment__c>(installments).keySet());
 		Set<Id> blocked = new Set<Id>();
-		for (Installment__c installment : installments) {
+		for (Scheduled_Payment__c installment : installments) {
 			Integer gifts = giftCounts.get(installment.Id);
 			Boolean paid =
 				(gifts != null && gifts > 0) || (installment.Paid_Amount__c != null && installment.Paid_Amount__c != 0);

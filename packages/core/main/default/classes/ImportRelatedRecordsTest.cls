@@ -16,7 +16,7 @@ private class ImportRelatedRecordsTest {
 	private static final Integer MANY = 200;
 
 	private static Import_Template__c template;
-	private static Import_Batch__c batch;
+	private static Data_Job__c batch;
 
 	// A store value lasts one transaction, so every test method's transaction sets the settings.
 	static {
@@ -79,7 +79,7 @@ private class ImportRelatedRecordsTest {
 		return [
 			SELECT Row_Number__c, Status__c, Error_Message__c, Gift_Id__c, Soft_Credit_Id__c, Related_Status__c
 			FROM Import_Row__c
-			WHERE Import_Batch__c = :batch.Id
+			WHERE Data_Job__c = :batch.Id
 			WITH SYSTEM_MODE
 			ORDER BY Row_Number__c
 		];
@@ -296,7 +296,7 @@ private class ImportRelatedRecordsTest {
 				);
 				Assert.areEqual(
 					0,
-					[SELECT COUNT() FROM Import_Journal__c WHERE Import_Batch__c = :batch.Id],
+					[SELECT COUNT() FROM Import_Journal__c WHERE Data_Job__c = :batch.Id],
 					'Nothing is journaled.'
 				);
 				Assert.areEqual(
@@ -322,7 +322,7 @@ private class ImportRelatedRecordsTest {
 					}
 				);
 				// A fresh record: the read one holds Operation__c, which BarnCRM Admin may not edit.
-				update new Import_Batch__c(
+				update new Data_Job__c(
 					Id = batch.Id,
 					Is_Dry_Run__c = false,
 					Status__c = ImportBatchService.STATUS_COMMITTING,
@@ -332,7 +332,7 @@ private class ImportRelatedRecordsTest {
 				);
 				batch = ImportBatchSelector.selectById(batch.Id);
 				chunk(2, 4, false);
-				update new Import_Batch__c(
+				update new Data_Job__c(
 					Id = batch.Id,
 					Status__c = ImportBatchService.STATUS_COMPLETE,
 					Completed_At__c = Datetime.now()

@@ -257,7 +257,7 @@ private class GivingSampleDataTest {
 			System.assertEquals(true, pledge.Sample_Data__c, 'the pledge is flagged for removal');
 			System.assertEquals(
 				4,
-				[SELECT COUNT() FROM Installment__c],
+				[SELECT COUNT() FROM Scheduled_Payment__c],
 				'the commitment trigger generated the four installments the pledge planned'
 			);
 		}
@@ -515,7 +515,7 @@ private class GivingSampleDataTest {
 			);
 			System.assertEquals(
 				0,
-				[SELECT COUNT() FROM Installment__c],
+				[SELECT COUNT() FROM Scheduled_Payment__c],
 				'installments go with the commitment they belong to'
 			);
 			System.assertEquals(0, [SELECT COUNT() FROM Commitment__c]);

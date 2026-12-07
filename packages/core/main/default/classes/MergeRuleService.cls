@@ -20,7 +20,7 @@
 @NamespaceAccessible
 public with sharing class MergeRuleService {
 	/**
-	 * A merge is a Run Log (`Merge_Journal__c`) row of this kind; the other kinds belong to
+	 * A merge is a Run Log (`Job_Run__c`) row of this kind; the other kinds belong to
 	 * other tools and jobs, so every merge query reads this kind only.
 	 */
 	@NamespaceAccessible

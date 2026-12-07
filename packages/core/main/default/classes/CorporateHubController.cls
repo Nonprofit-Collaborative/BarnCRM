@@ -204,13 +204,13 @@ public with sharing class CorporateHubController {
 	@AuraEnabled
 	public static DocumentStatus getDocumentStatus(Id documentId) {
 		try {
-			Hub_Document__c document = HubPolicy.document(documentId);
+			Library_Document__c document = HubPolicy.document(documentId);
 			DocumentStatus result = new DocumentStatus();
 			result.version = document.Version__c == null ? null : document.Version__c.intValue();
 			result.status = document.Status__c;
 			result.needsAcknowledgment = document.Requires_Acknowledgment__c == true;
 			result.canManage = HubPolicy.canManage();
-			result.canEdit = Schema.SObjectType.Hub_Document__c.isUpdateable();
+			result.canEdit = Schema.SObjectType.Library_Document__c.isUpdateable();
 			for (Policy_Acknowledgment__c request : HubPolicy.currentRequests(document)) {
 				Boolean done = request.Status__c == HubPolicy.ACKNOWLEDGED;
 				if (done) {

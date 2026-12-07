@@ -178,7 +178,7 @@ public with sharing class ImportJournalService {
 				paged += page.size();
 				pages.add(
 					new Import_Journal__c(
-						Import_Batch__c = batchId,
+						Data_Job__c = batchId,
 						Phase__c = written,
 						Entry_Count__c = page.size(),
 						Entries_JSON__c = document(page)
@@ -220,7 +220,7 @@ public with sharing class ImportJournalService {
 		}
 		List<AggregateResult> totals = Database.queryWithBinds(
 			'SELECT SUM(Entry_Count__c) total FROM Import_Journal__c ' +
-			'WHERE Import_Batch__c = :batchId AND Phase__c = :phase',
+			'WHERE Data_Job__c = :batchId AND Phase__c = :phase',
 			new Map<String, Object>{ 'batchId' => batchId, 'phase' => phase },
 			AccessLevel.SYSTEM_MODE
 		);
@@ -343,7 +343,7 @@ public with sharing class ImportJournalService {
 		Id afterId = after == null ? null : after.Id;
 		return Database.queryWithBinds(
 			'SELECT Id, Name, CreatedDate, Phase__c, Entry_Count__c, Entries_JSON__c FROM Import_Journal__c ' +
-				'WHERE Import_Batch__c = :batchId AND Phase__c = :phase ' +
+				'WHERE Data_Job__c = :batchId AND Phase__c = :phase ' +
 				(after == null
 					? ''
 					: 'AND (CreatedDate > :afterDate OR (CreatedDate = :afterDate AND Id > :afterId)) ') +

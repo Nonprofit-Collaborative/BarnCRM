@@ -14,20 +14,20 @@ private class AcknowledgmentControllerTest {
 	}
 
 	private static void twoRules() {
-		Acknowledgment_Rule__c major = AcknowledgmentTestData.buildRule(
+		Thank_You_Rule__c major = AcknowledgmentTestData.buildRule(
 			'Major gifts',
 			10,
 			AcknowledgmentRuleService.CHANNEL_LETTER,
 			null
 		);
 		major.Minimum_Amount__c = 1000;
-		Acknowledgment_Rule__c everything = AcknowledgmentTestData.buildRule(
+		Thank_You_Rule__c everything = AcknowledgmentTestData.buildRule(
 			'Everything else',
 			100,
 			AcknowledgmentRuleService.CHANNEL_EMAIL,
 			'BarnCRM_Thank_You'
 		);
-		insert new List<Acknowledgment_Rule__c>{ major, everything };
+		insert new List<Thank_You_Rule__c>{ major, everything };
 	}
 
 	@IsTest
@@ -72,7 +72,7 @@ private class AcknowledgmentControllerTest {
 	static void aGiftNoRuleCoversIsCountedAsUnmatchedRatherThanHidden() {
 		System.runAs(TestUsers.adminWith('Giving_Admin')) {
 			AcknowledgmentTestData.enable();
-			Acknowledgment_Rule__c narrow = AcknowledgmentTestData.buildRule(
+			Thank_You_Rule__c narrow = AcknowledgmentTestData.buildRule(
 				'Major gifts only',
 				10,
 				AcknowledgmentRuleService.CHANNEL_LETTER,
@@ -99,7 +99,7 @@ private class AcknowledgmentControllerTest {
 	static void aRuleNamingATemplateThisOrgDoesNotHaveIsFlagged() {
 		System.runAs(TestUsers.adminWith('Giving_Admin')) {
 			AcknowledgmentTestData.enable();
-			Acknowledgment_Rule__c wrong = AcknowledgmentTestData.buildRule(
+			Thank_You_Rule__c wrong = AcknowledgmentTestData.buildRule(
 				'Typo',
 				10,
 				AcknowledgmentRuleService.CHANNEL_EMAIL,
@@ -197,9 +197,9 @@ private class AcknowledgmentControllerTest {
 	static void theRulesAreRenumberedInTheOrderGiven() {
 		System.runAs(TestUsers.adminWith('Giving_Admin')) {
 			twoRules();
-			List<Acknowledgment_Rule__c> rules = [
+			List<Thank_You_Rule__c> rules = [
 				SELECT Id, Name
-				FROM Acknowledgment_Rule__c
+				FROM Thank_You_Rule__c
 				WITH SYSTEM_MODE
 				ORDER BY Order__c
 			];
@@ -221,7 +221,7 @@ private class AcknowledgmentControllerTest {
 		Id ruleId;
 		System.runAs(TestUsers.adminWith('Giving_Admin')) {
 			twoRules();
-			ruleId = [SELECT Id FROM Acknowledgment_Rule__c WITH SYSTEM_MODE LIMIT 1].Id;
+			ruleId = [SELECT Id FROM Thank_You_Rule__c WITH SYSTEM_MODE LIMIT 1].Id;
 		}
 		User staff = TestUsers.standardUserWith('AckOrder', new List<String>{ 'Giving_Staff' });
 		System.runAs(staff) {

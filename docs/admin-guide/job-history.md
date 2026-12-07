@@ -59,7 +59,7 @@ or **Job Runs**, or open the **Job Runs** tab from the App Launcher for its list
 
 ## 5. Job Runs
 
-A **Job Run** record (API name `Merge_Journal__c`) is written by each merge, migration,
+A **Job Run** record (API name `Job_Run__c`) is written by each merge, migration,
 household adoption, key replacement and long run. Its **Kind** says which. The **Job Runs** tab,
 in the App Launcher, has the list views **All Job Runs**, **My Job Runs**, **Merges** and
 **Runs That Had Errors**, and, with Fundraising, **Receipt Runs** and **Thank-You Runs**.

@@ -22,11 +22,11 @@ public with sharing class OrgOptimizerStorageChecks {
 	private static final Integer ERROR_PERCENT = 95;
 	/** BarnCRM's own objects that grow with use. */
 	private static final List<SObjectType> OWN_OBJECTS = new List<SObjectType>{
-		Import_Batch__c.SObjectType,
+		Data_Job__c.SObjectType,
 		Import_Row__c.SObjectType,
 		Import_Journal__c.SObjectType,
 		Error_Log__c.SObjectType,
-		Field_Utilization_Snapshot__c.SObjectType
+		Field_Usage_Snapshot__c.SObjectType
 	};
 
 	/** One of BarnCRM's own objects and what it adds to data storage. */

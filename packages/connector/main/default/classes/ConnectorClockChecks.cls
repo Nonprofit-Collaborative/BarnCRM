@@ -77,9 +77,9 @@ public with sharing class ConnectorClockChecks {
 	private static List<HealthCheckService.Finding> integrationUserFindings() {
 		List<HealthCheckService.Finding> found = new List<HealthCheckService.Finding>();
 		List<String> names = new List<String>();
-		for (Connector_Recipe__c recipe : [
+		for (Integration_Builder_Recipe__c recipe : [
 			SELECT Name
-			FROM Connector_Recipe__c
+			FROM Integration_Builder_Recipe__c
 			WHERE Run_As__c = :ConnectorRecipes.RUN_AS_USER AND Status__c = :ConnectorRunStore.ACTIVE
 			WITH SYSTEM_MODE
 			ORDER BY Name
@@ -132,9 +132,9 @@ public with sharing class ConnectorClockChecks {
 		List<HealthCheckService.Finding> found = new List<HealthCheckService.Finding>();
 		List<String> paused = new List<String>();
 		Map<Id, List<String>> byOwner = new Map<Id, List<String>>();
-		for (Connector_Recipe__c recipe : [
+		for (Integration_Builder_Recipe__c recipe : [
 			SELECT Name, Status__c, Record_Owner_Id__c
-			FROM Connector_Recipe__c
+			FROM Integration_Builder_Recipe__c
 			WHERE
 				Status__c = :ConnectorRunStore.PAUSED_BY_FAILURES
 				OR (Status__c = :ConnectorRunStore.ACTIVE

@@ -17,12 +17,12 @@ public with sharing class ImportBatchSelector {
 
 	/** One batch, or null. */
 	@NamespaceAccessible
-	public static Import_Batch__c selectById(Id batchId) {
+	public static Data_Job__c selectById(Id batchId) {
 		if (batchId == null) {
 			return null;
 		}
-		List<Import_Batch__c> found = Database.queryWithBinds(
-			'SELECT ' + FIELDS + ' FROM Import_Batch__c WHERE Id = :batchId LIMIT 1',
+		List<Data_Job__c> found = Database.queryWithBinds(
+			'SELECT ' + FIELDS + ' FROM Data_Job__c WHERE Id = :batchId LIMIT 1',
 			new Map<String, Object>{ 'batchId' => batchId },
 			AccessLevel.USER_MODE
 		);
@@ -31,12 +31,12 @@ public with sharing class ImportBatchSelector {
 
 	/** These batches, those the running user can see, in one query. */
 	@NamespaceAccessible
-	public static List<Import_Batch__c> selectByIds(Set<Id> batchIds) {
+	public static List<Data_Job__c> selectByIds(Set<Id> batchIds) {
 		if (batchIds == null || batchIds.isEmpty()) {
-			return new List<Import_Batch__c>();
+			return new List<Data_Job__c>();
 		}
 		return Database.queryWithBinds(
-			'SELECT ' + FIELDS + ' FROM Import_Batch__c WHERE Id IN :batchIds LIMIT 2000',
+			'SELECT ' + FIELDS + ' FROM Data_Job__c WHERE Id IN :batchIds LIMIT 2000',
 			new Map<String, Object>{ 'batchIds' => batchIds },
 			AccessLevel.USER_MODE
 		);
@@ -48,12 +48,12 @@ public with sharing class ImportBatchSelector {
 	 * batch from before Operation existed has none, and is kept by the explicit null test.
 	 */
 	@NamespaceAccessible
-	public static List<Import_Batch__c> selectRecent(Integer howMany) {
+	public static List<Data_Job__c> selectRecent(Integer howMany) {
 		Integer limitSize = howMany == null || howMany <= 0 ? 10 : Math.min(howMany, 200);
 		return Database.queryWithBinds(
 			'SELECT ' +
 				FIELDS +
-				' FROM Import_Batch__c WHERE (Operation__c = NULL OR Operation__c NOT IN :notImports)' +
+				' FROM Data_Job__c WHERE (Operation__c = NULL OR Operation__c NOT IN :notImports)' +
 				' ORDER BY CreatedDate DESC LIMIT :limitSize',
 			new Map<String, Object>{
 				'limitSize' => limitSize,
@@ -97,7 +97,7 @@ public with sharing class ImportBatchSelector {
 			'SELECT ' +
 				field +
 				' status, COUNT(Id) total FROM Import_Row__c ' +
-				'WHERE Import_Batch__c = :batchId' +
+				'WHERE Data_Job__c = :batchId' +
 				(pass == null ? '' : ' AND Pass_Number__c = :pass') +
 				' GROUP BY ' +
 				field,
@@ -124,7 +124,7 @@ public with sharing class ImportBatchSelector {
 			return null;
 		}
 		List<Import_Row__c> rows = Database.queryWithBinds(
-			'SELECT Row_Number__c FROM Import_Row__c WHERE Import_Batch__c = :batchId' +
+			'SELECT Row_Number__c FROM Import_Row__c WHERE Data_Job__c = :batchId' +
 			' AND Status__c != :skipped ORDER BY Row_Number__c ASC LIMIT 1 OFFSET :skip',
 			new Map<String, Object>{
 				'batchId' => batchId,
@@ -145,8 +145,8 @@ public with sharing class ImportBatchSelector {
 		if (batchId == null) {
 			return null;
 		}
-		List<Import_Batch__c> found = Database.queryWithBinds(
-			'SELECT Template_Snapshot_JSON__c FROM Import_Batch__c WHERE Id = :batchId LIMIT 1',
+		List<Data_Job__c> found = Database.queryWithBinds(
+			'SELECT Template_Snapshot_JSON__c FROM Data_Job__c WHERE Id = :batchId LIMIT 1',
 			new Map<String, Object>{ 'batchId' => batchId },
 			AccessLevel.SYSTEM_MODE
 		);
@@ -161,7 +161,7 @@ public with sharing class ImportBatchSelector {
 		Map<String, Integer> result = new Map<String, Integer>();
 		List<AggregateResult> grouped = Database.queryWithBinds(
 			'SELECT Status__c status, COUNT(Id) total FROM Import_Row__c ' +
-			'WHERE Import_Batch__c = :batchId AND Row_Number__c > :afterRow GROUP BY Status__c',
+			'WHERE Data_Job__c = :batchId AND Row_Number__c > :afterRow GROUP BY Status__c',
 			new Map<String, Object>{ 'batchId' => batchId, 'afterRow' => afterRow },
 			AccessLevel.SYSTEM_MODE
 		);
@@ -179,7 +179,7 @@ public with sharing class ImportBatchSelector {
 		List<Import_Row__c> found = [
 			SELECT Row_Number__c
 			FROM Import_Row__c
-			WHERE Import_Batch__c = :batchId AND Row_Number__c != NULL
+			WHERE Data_Job__c = :batchId AND Row_Number__c != NULL
 			WITH SYSTEM_MODE
 			ORDER BY Row_Number__c DESC
 			LIMIT 1

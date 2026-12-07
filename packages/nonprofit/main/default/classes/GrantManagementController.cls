@@ -150,7 +150,7 @@ public with sharing class GrantManagementController {
 			Map<Id, Decimal> spentByLine = new Map<Id, Decimal>();
 			for (AggregateResult row : [
 				SELECT Budget_Line__c line, SUM(Amount__c) total
-				FROM Grant_Fund_Entry__c
+				FROM Restricted_Fund_Entry__c
 				WHERE Grant__c = :grantId AND Type__c = 'Spent'
 				WITH USER_MODE
 				GROUP BY Budget_Line__c

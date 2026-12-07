@@ -9,7 +9,7 @@ private class ImportJournalServiceTest {
 		TestUsers.admin();
 	}
 
-	private static Import_Batch__c newBatch() {
+	private static Data_Job__c newBatch() {
 		TestDataFactory.defaultSettings();
 		return ImportTestDataFactory.batch(
 			ImportTestDataFactory.template(ImportTestDataFactory.donorMapping(), ImportTemplateService.RULE_EMAIL)
@@ -29,7 +29,7 @@ private class ImportJournalServiceTest {
 	@IsTest
 	static void writesOnePageAndReadsItBackAsWritten() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c batch = newBatch();
+			Data_Job__c batch = newBatch();
 			Test.startTest();
 			Boolean written = ImportJournalService.write(
 				batch.Id,
@@ -57,7 +57,7 @@ private class ImportJournalServiceTest {
 	@IsTest
 	static void aPageTooLargeIsSplitNotShortened() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c batch = newBatch();
+			Data_Job__c batch = newBatch();
 			List<Map<String, Object>> entries = new List<Map<String, Object>>();
 			for (Integer i = 0; i < 4; i++) {
 				entries.add(anUpdate(i + 2));
@@ -82,7 +82,7 @@ private class ImportJournalServiceTest {
 	@IsTest
 	static void anEntryTooLargeForAnyPageIsLoggedAndTheOthersAreWritten() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c batch = newBatch();
+			Data_Job__c batch = newBatch();
 			Map<String, Object> small = anUpdate(2);
 			Map<String, Object> large = anUpdate(3);
 			((Map<String, Object>) large.get('fields'))
@@ -115,7 +115,7 @@ private class ImportJournalServiceTest {
 	@IsTest
 	static void aPageHoldsAtMostTheEntryCap() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c batch = newBatch();
+			Data_Job__c batch = newBatch();
 			ImportJournalService.maxEntriesPerPage = 2;
 			ImportJournalService.write(
 				batch.Id,
@@ -124,7 +124,7 @@ private class ImportJournalServiceTest {
 			);
 			Assert.areEqual(
 				2,
-				[SELECT COUNT() FROM Import_Journal__c WHERE Import_Batch__c = :batch.Id],
+				[SELECT COUNT() FROM Import_Journal__c WHERE Data_Job__c = :batch.Id],
 				'Four entries at two a page are two pages.'
 			);
 		}
@@ -133,7 +133,7 @@ private class ImportJournalServiceTest {
 	@IsTest
 	static void nothingToWriteWritesNothing() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c batch = newBatch();
+			Data_Job__c batch = newBatch();
 			Assert.isTrue(
 				ImportJournalService.write(batch.Id, ImportJournalService.PHASE_UNDO, new List<Map<String, Object>>()),
 				'An empty chunk is not a failure.'
@@ -170,7 +170,7 @@ private class ImportJournalServiceTest {
 	@IsTest
 	static void theFirstRefusalsAreFoundPastTheFirstPagesAFewPagesAtATime() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c batch = newBatch();
+			Data_Job__c batch = newBatch();
 			ImportJournalService.maxEntriesPerPage = 10;
 			ImportJournalService.pagesPerRead = 4;
 			List<Map<String, Object>> entries = new List<Map<String, Object>>();
@@ -214,7 +214,7 @@ private class ImportJournalServiceTest {
 	@IsTest
 	static void pagingHoldsAcrossPagesWithTheSameCreatedDate() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c batch = newBatch();
+			Data_Job__c batch = newBatch();
 			ImportJournalService.maxEntriesPerPage = 10;
 			ImportJournalService.pagesPerRead = 3;
 			List<Map<String, Object>> entries = new List<Map<String, Object>>();

@@ -159,7 +159,7 @@ private class DataDictionaryControllerTest {
 			Assert.isTrue(byValue.get(DISMISSAL).isDefault, 'A BarnCRM object is chosen to start.');
 			Assert.isFalse(
 				byValue.containsKey(
-					Field_Utilization_Snapshot__c.SObjectType.getDescribe(SObjectDescribeOptions.DEFERRED).getName()
+					Field_Usage_Snapshot__c.SObjectType.getDescribe(SObjectDescribeOptions.DEFERRED).getName()
 				),
 				'The snapshot table is not documented.'
 			);

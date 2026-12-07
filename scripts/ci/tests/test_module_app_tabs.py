@@ -328,20 +328,20 @@ class CoreAppsTest(unittest.TestCase):
 
     # Import_Row__c opens from Super Importer's results, not from an app's nav.
     # Record_Inspector opens from the Inspect This Record button only.
-    # Merge_Journal__c (Job Runs) keeps its list views for the App Launcher; Job History lists
+    # Job_Run__c (Job Runs) keeps its list views for the App Launcher; Job History lists
     # its records in the nav.
     DATA_MANAGER_ONLY = {
         "Find",
         "Import",
         "Bulk_Update",
         "Import_Row__c",
-        "Merge_Journal__c",
+        "Job_Run__c",
         "Record_Inspector",
     }
     # Governance Hub's lists open from Governance Hub Home tiles, not the app's nav; the data
     # protection ones only while its Data protection (GDPR) setting is on.
     GOVERNANCE_HOME_TILES = {
-        "Hub_Document__c",
+        "Library_Document__c",
         "Compliance_Obligation__c",
         "Agreement__c",
         "Processing_Activity__c",

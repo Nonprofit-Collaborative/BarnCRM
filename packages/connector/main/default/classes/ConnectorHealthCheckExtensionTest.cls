@@ -76,7 +76,7 @@ private class ConnectorHealthCheckExtensionTest {
 			ConnectorConnections.org = fake;
 			// The org's own set when the Connector was already used there (setup rows are seen).
 			ConnectorConnections.ensureAccessSet();
-			insert as system new Merge_Journal__c(
+			insert as system new Job_Run__c(
 				Kind__c = 'Connection',
 				Status__c = 'Key Replaced',
 				Message__c = 'Mail (x)'

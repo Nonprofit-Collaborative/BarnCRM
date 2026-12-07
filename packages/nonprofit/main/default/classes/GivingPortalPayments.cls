@@ -221,7 +221,7 @@ public with sharing class GivingPortalPayments implements PortalActionExtension,
 	 */
 	@TestVisible
 	private static Decimal amountDue(Commitment__c commitment) {
-		Installment__c next = nextDue(commitment);
+		Scheduled_Payment__c next = nextDue(commitment);
 		if (next != null) {
 			return next.Expected_Amount__c - (next.Paid_Amount__c ?? 0);
 		}
@@ -230,8 +230,8 @@ public with sharing class GivingPortalPayments implements PortalActionExtension,
 	}
 
 	/** The earliest scheduled payment with an amount left to pay, or null. */
-	private static Installment__c nextDue(Commitment__c commitment) {
-		for (Installment__c next : commitment.Installments__r) {
+	private static Scheduled_Payment__c nextDue(Commitment__c commitment) {
+		for (Scheduled_Payment__c next : commitment.Scheduled_Payments__r) {
 			if ((next.Expected_Amount__c ?? 0) - (next.Paid_Amount__c ?? 0) > 0) {
 				return next;
 			}
@@ -261,7 +261,7 @@ public with sharing class GivingPortalPayments implements PortalActionExtension,
 				Donor_Contact__r.Email,
 				(
 					SELECT Id, Expected_Amount__c, Paid_Amount__c
-					FROM Installments__r
+					FROM Scheduled_Payments__r
 					WHERE Status__c IN :DUE
 					ORDER BY Due_Date__c ASC NULLS LAST
 					LIMIT 5

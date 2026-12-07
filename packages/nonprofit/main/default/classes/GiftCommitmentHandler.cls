@@ -37,7 +37,7 @@ public with sharing class GiftCommitmentHandler extends TriggerHandler {
 		List<Gift__c> relevant = new List<Gift__c>();
 		Map<Id, Decimal> removedByCommitment = new Map<Id, Decimal>();
 		for (Gift__c gift : gifts) {
-			if (gift.Commitment__c != null || gift.Installment__c != null) {
+			if (gift.Commitment__c != null || gift.Scheduled_Payment__c != null) {
 				relevant.add(gift);
 			}
 			if (
@@ -80,14 +80,14 @@ public with sharing class GiftCommitmentHandler extends TriggerHandler {
 				previous.Amount__c != gift.Amount__c ||
 				previous.Status__c != gift.Status__c ||
 				previous.Commitment__c != gift.Commitment__c ||
-				previous.Installment__c != gift.Installment__c;
+				previous.Scheduled_Payment__c != gift.Scheduled_Payment__c;
 			if (!changed) {
 				continue;
 			}
-			if (previous.Installment__c != null && previous.Installment__c != gift.Installment__c) {
-				releasedInstallments.add(previous.Installment__c);
+			if (previous.Scheduled_Payment__c != null && previous.Scheduled_Payment__c != gift.Scheduled_Payment__c) {
+				releasedInstallments.add(previous.Scheduled_Payment__c);
 			}
-			if (gift.Commitment__c != null || gift.Installment__c != null) {
+			if (gift.Commitment__c != null || gift.Scheduled_Payment__c != null) {
 				relevant.add(gift);
 			}
 		}
@@ -120,8 +120,8 @@ public with sharing class GiftCommitmentHandler extends TriggerHandler {
 		Set<Id> installmentIds = new Set<Id>();
 		Map<Id, Decimal> removedByCommitment = new Map<Id, Decimal>();
 		for (Gift__c gift : gifts) {
-			if (gift.Installment__c != null) {
-				installmentIds.add(gift.Installment__c);
+			if (gift.Scheduled_Payment__c != null) {
+				installmentIds.add(gift.Scheduled_Payment__c);
 			}
 			if (gift.Commitment__c != null && CommitmentService.countsAsPaid(gift)) {
 				Decimal removed = removedByCommitment.get(gift.Commitment__c);

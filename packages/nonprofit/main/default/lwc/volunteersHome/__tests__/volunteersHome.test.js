@@ -105,7 +105,7 @@ describe('c-volunteers-home', () => {
     getHome.mockResolvedValue(TILES);
     const element = build();
     emitInfo('Volunteer_Job__c', true);
-    emitInfo('Import_Batch__c', true);
+    emitInfo('Data_Job__c', true);
     emitJobs(0);
     await flush();
 
@@ -140,7 +140,7 @@ describe('c-volunteers-home', () => {
     getHome.mockResolvedValue(TILES);
     const element = build();
     emitInfo('Volunteer_Job__c', true);
-    emitInfo('Import_Batch__c', false);
+    emitInfo('Data_Job__c', false);
     emitJobs(1);
     await flush();
     expect(element.shadowRoot.querySelector('[data-id="first-run"]')).toBeNull();

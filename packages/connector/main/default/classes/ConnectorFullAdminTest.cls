@@ -47,7 +47,7 @@ private class ConnectorFullAdminTest {
 	@IsTest
 	static void caseyBuildsAutomationRecipesButIsRefusedEveryFullAdministratorStep() {
 		Id autopilot = made('Autopilot').Id;
-		Connector_Recipe__c danas;
+		Integration_Builder_Recipe__c danas;
 		System.runAs(dana()) {
 			danas = ConnectorRecipeTestData.recipe(
 				'Dana System',
@@ -102,7 +102,7 @@ private class ConnectorFullAdminTest {
 			}
 			String madeSystem = refusal(
 				Database.update(
-					new Connector_Recipe__c(Id = own.id, Run_As__c = ConnectorRecipes.RUN_AS_SYSTEM),
+					new Integration_Builder_Recipe__c(Id = own.id, Run_As__c = ConnectorRecipes.RUN_AS_SYSTEM),
 					false,
 					AccessLevel.USER_MODE
 				)
@@ -110,7 +110,7 @@ private class ConnectorFullAdminTest {
 			// A real change of steps: the platform trims trailing spaces before a trigger sees them.
 			String editedSystem = refusal(
 				Database.update(
-					new Connector_Recipe__c(
+					new Integration_Builder_Recipe__c(
 						Id = danas.Id,
 						Definition_JSON__c = ConnectorRecipeTestData.document(
 							'[{"id":"other","kind":"stop","outcome":"Succeeded"}]'

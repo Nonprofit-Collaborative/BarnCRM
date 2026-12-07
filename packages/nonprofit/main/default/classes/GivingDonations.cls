@@ -250,7 +250,7 @@ public with sharing class GivingDonations implements Callable {
 			if (source != null && source.getSObjectType() == Commitment__c.SObjectType) {
 				sources.add(source);
 			}
-			if (installment != null && installment.getSObjectType() == Installment__c.SObjectType) {
+			if (installment != null && installment.getSObjectType() == Scheduled_Payment__c.SObjectType) {
 				installments.add(installment);
 			}
 		}
@@ -265,10 +265,10 @@ public with sharing class GivingDonations implements Callable {
 				WITH USER_MODE
 			]
 		);
-		Map<Id, Installment__c> scheduled = new Map<Id, Installment__c>(
+		Map<Id, Scheduled_Payment__c> scheduled = new Map<Id, Scheduled_Payment__c>(
 			[
 				SELECT Id, Commitment__c
-				FROM Installment__c
+				FROM Scheduled_Payment__c
 				WHERE Id IN :installments AND Commitment__c IN :sources
 				WITH USER_MODE
 			]
@@ -290,11 +290,11 @@ public with sharing class GivingDonations implements Callable {
 				);
 				continue;
 			}
-			Installment__c charged = scheduled.get(idOf(payment.get('detail')));
+			Scheduled_Payment__c charged = scheduled.get(idOf(payment.get('detail')));
 			Gift__c gift = new Gift__c(
 				Donor_Contact__c = person,
 				Commitment__c = source,
-				Installment__c = charged?.Commitment__c == source ? charged.Id : null,
+				Scheduled_Payment__c = charged?.Commitment__c == source ? charged.Id : null,
 				Appeal__c = commitment.Appeal__c,
 				Amount__c = (Decimal) payment.get('amount'),
 				Gift_Date__c = OrgDate.today(),

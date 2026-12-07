@@ -336,9 +336,9 @@ private class ArchiveRuleServiceTest {
 		System.Assert.isTrue(store.rowsByKey.isEmpty(), 'Nothing archived');
 		System.Assert.areEqual(3, [SELECT COUNT() FROM Contact WITH SYSTEM_MODE], 'Nothing deleted');
 		Map<String, String> logByRule = new Map<String, String>();
-		for (Import_Batch__c job : [
+		for (Data_Job__c job : [
 			SELECT Status__c, Run_Log__c, Operation_JSON__c
-			FROM Import_Batch__c
+			FROM Data_Job__c
 			WHERE Operation__c = :BigObjectArchiveJob.OPERATION_ARCHIVE
 			WITH SYSTEM_MODE
 		]) {

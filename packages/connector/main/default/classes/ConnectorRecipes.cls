@@ -24,17 +24,17 @@ public with sharing class ConnectorRecipes {
 	};
 
 	/** Pause After Failures, 1 to 100; blank or out of range is 10. */
-	public static Integer pauseAfter(Connector_Recipe__c recipe) {
+	public static Integer pauseAfter(Integration_Builder_Recipe__c recipe) {
 		return bounded(recipe?.Pause_After_Failures__c, 1, 100, 10);
 	}
 
 	/** Retry Attempts, 0 to 4; blank or out of range is 3. */
-	public static Integer retryAttempts(Connector_Recipe__c recipe) {
+	public static Integer retryAttempts(Integration_Builder_Recipe__c recipe) {
 		return bounded(recipe?.Retry_Attempts__c, 0, 4, 3);
 	}
 
 	/** Keep Runs Days, 7 to 365; blank or out of range is 30. */
-	public static Integer keepDays(Connector_Recipe__c recipe) {
+	public static Integer keepDays(Integration_Builder_Recipe__c recipe) {
 		return bounded(recipe?.Keep_Runs_Days__c, 7, 365, 30);
 	}
 
@@ -186,7 +186,7 @@ public with sharing class ConnectorRecipes {
 	// ---------------------------------------------------------------------------------------
 
 	public static void requireViewer() {
-		if (!Schema.SObjectType.Connector_Recipe__c.isAccessible()) {
+		if (!Schema.SObjectType.Integration_Builder_Recipe__c.isAccessible()) {
 			throw new ConnectorConnections.ConnectorException(BarnHelp.text('Connector', 'Connector_Error_NoView'));
 		}
 	}
@@ -197,7 +197,7 @@ public with sharing class ConnectorRecipes {
 		result.canManage = ConnectorConnections.canManage();
 		result.fullAdmin = result.canManage && ConnectorConnections.isFullAdmin();
 		result.integrationUserReady = ConnectorIntegrationUser.ready();
-		for (Connector_Recipe__c row : [
+		for (Integration_Builder_Recipe__c row : [
 			SELECT
 				Id,
 				Name,
@@ -219,7 +219,7 @@ public with sharing class ConnectorRecipes {
 				Ignore_Own_Changes__c,
 				Consecutive_Failures__c,
 				Previous_JSON__c
-			FROM Connector_Recipe__c
+			FROM Integration_Builder_Recipe__c
 			WITH USER_MODE
 			ORDER BY Name
 			LIMIT 500
@@ -272,7 +272,7 @@ public with sharing class ConnectorRecipes {
 		return result;
 	}
 
-	private static Recipe shown(Connector_Recipe__c row) {
+	private static Recipe shown(Integration_Builder_Recipe__c row) {
 		Recipe result = new Recipe();
 		result.id = row.Id;
 		result.name = row.Name;
@@ -298,8 +298,8 @@ public with sharing class ConnectorRecipes {
 		return result;
 	}
 
-	private static Connector_Recipe__c recipe(Id recipeId) {
-		List<Connector_Recipe__c> rows = [
+	private static Integration_Builder_Recipe__c recipe(Id recipeId) {
+		List<Integration_Builder_Recipe__c> rows = [
 			SELECT
 				Id,
 				Name,
@@ -312,7 +312,7 @@ public with sharing class ConnectorRecipes {
 				Trigger_Kind__c,
 				Watermark__c,
 				Previous_JSON__c
-			FROM Connector_Recipe__c
+			FROM Integration_Builder_Recipe__c
 			WHERE Id = :recipeId
 			WITH USER_MODE
 			LIMIT 1
@@ -340,7 +340,12 @@ public with sharing class ConnectorRecipes {
 			);
 		}
 		if (
-			[SELECT COUNT() FROM Connector_Recipe__c WHERE Name = :checkedName AND Id != :recipeId WITH SYSTEM_MODE] > 0
+			[
+				SELECT COUNT()
+				FROM Integration_Builder_Recipe__c
+				WHERE Name = :checkedName AND Id != :recipeId
+				WITH SYSTEM_MODE
+			] > 0
 		) {
 			throw new ConnectorConnections.ConnectorException(
 				BarnHelp.text('Connector', 'Connector_Recipe_ErrorNameTaken')
@@ -356,10 +361,10 @@ public with sharing class ConnectorRecipes {
 				BarnHelp.text('Connector', 'Connector_Recipe_ErrorOwner')
 			);
 		}
-		Connector_Recipe__c stored = recipeId == null ? null : recipe(recipeId);
-		Connector_Recipe__c row = recipeId == null
-			? new Connector_Recipe__c(Status__c = DRAFT, Run_As__c = RUN_AS_AUTOMATION, Version__c = 0)
-			: new Connector_Recipe__c(Id = stored.Id);
+		Integration_Builder_Recipe__c stored = recipeId == null ? null : recipe(recipeId);
+		Integration_Builder_Recipe__c row = recipeId == null
+			? new Integration_Builder_Recipe__c(Status__c = DRAFT, Run_As__c = RUN_AS_AUTOMATION, Version__c = 0)
+			: new Integration_Builder_Recipe__c(Id = stored.Id);
 		row.Name = checkedName;
 		row.Description__c = description;
 		row.Draft_JSON__c = draftJson;
@@ -386,7 +391,7 @@ public with sharing class ConnectorRecipes {
 	 */
 	public static Recipe publish(Id recipeId) {
 		ConnectorConnections.requireManager();
-		Connector_Recipe__c row = recipe(recipeId);
+		Integration_Builder_Recipe__c row = recipe(recipeId);
 		return makeLive(row, row.Draft_JSON__c);
 	}
 
@@ -396,7 +401,7 @@ public with sharing class ConnectorRecipes {
 	 */
 	public static Recipe rollBack(Id recipeId) {
 		ConnectorConnections.requireManager();
-		Connector_Recipe__c row = recipe(recipeId);
+		Integration_Builder_Recipe__c row = recipe(recipeId);
 		if (String.isBlank(row.Previous_JSON__c)) {
 			throw new ConnectorConnections.ConnectorException(
 				BarnHelp.text('Connector', 'Connector_Recipe_ErrorNoPrevious')
@@ -408,14 +413,14 @@ public with sharing class ConnectorRecipes {
 	/** Discard Draft Changes: the draft starts again from the published definition. */
 	public static Recipe discardDraft(Id recipeId) {
 		ConnectorConnections.requireManager();
-		Connector_Recipe__c row = recipe(recipeId);
+		Integration_Builder_Recipe__c row = recipe(recipeId);
 		if (String.isBlank(row.Definition_JSON__c)) {
 			throw new ConnectorConnections.ConnectorException(
 				BarnHelp.text('Connector', 'Connector_Recipe_ErrorNotPublished')
 			);
 		}
 		Database.update(
-			new Connector_Recipe__c(Id = row.Id, Draft_JSON__c = row.Definition_JSON__c),
+			new Integration_Builder_Recipe__c(Id = row.Id, Draft_JSON__c = row.Definition_JSON__c),
 			AccessLevel.USER_MODE
 		);
 		return shown(reread(row.Id));
@@ -425,12 +430,12 @@ public with sharing class ConnectorRecipes {
 	 * Makes a definition the published one: checked, the one it replaces kept as Previous
 	 * Definition, the version up, the recipe Active and its clock started.
 	 */
-	private static Recipe makeLive(Connector_Recipe__c row, String source) {
+	private static Recipe makeLive(Integration_Builder_Recipe__c row, String source) {
 		requireSystemChooser(row);
 		Map<String, Object> document = ConnectorRecipeDocument.parse(source);
 		refuseProblems(publishProblems(document, row.Run_As__c));
 		Map<String, Object> starter = ConnectorRecipeDocument.mapOf(document.get('trigger'));
-		Connector_Recipe__c published = new Connector_Recipe__c(
+		Integration_Builder_Recipe__c published = new Integration_Builder_Recipe__c(
 			Id = row.Id,
 			Definition_JSON__c = source,
 			Previous_JSON__c = source == row.Definition_JSON__c ? row.Previous_JSON__c : row.Definition_JSON__c,
@@ -498,7 +503,12 @@ public with sharing class ConnectorRecipes {
 	 * the first poll looks only at changes from here on. The caller publishes the lane's start
 	 * event, so the heartbeat starts after commit.
 	 */
-	private static void started(Connector_Recipe__c row, String kind, Map<String, Object> starter, Boolean fresh) {
+	private static void started(
+		Integration_Builder_Recipe__c row,
+		String kind,
+		Map<String, Object> starter,
+		Boolean fresh
+	) {
 		Datetime now = Datetime.now();
 		if (kind == SCHEDULE) {
 			row.Next_Run_At__c = ConnectorTriggers.nextAt(starter, now);
@@ -604,7 +614,7 @@ public with sharing class ConnectorRecipes {
 			ConnectorIdentity.mapProblems(
 				identity,
 				'create',
-				Import_Batch__c.SObjectType.getDescribe(SObjectDescribeOptions.DEFERRED).getName(),
+				Data_Job__c.SObjectType.getDescribe(SObjectDescribeOptions.DEFERRED).getName(),
 				new List<String>()
 			)
 		);
@@ -615,7 +625,7 @@ public with sharing class ConnectorRecipes {
 	 * A System recipe's steps skip every permission and sharing check, so only a full
 	 * administrator may make one, publish or roll one back, or test its draft.
 	 */
-	private static void requireSystemChooser(Connector_Recipe__c row) {
+	private static void requireSystemChooser(Integration_Builder_Recipe__c row) {
 		if (row.Run_As__c == RUN_AS_SYSTEM) {
 			ConnectorConnections.requireFullAdmin();
 		}
@@ -645,9 +655,9 @@ public with sharing class ConnectorRecipes {
 				BarnHelp.text('Connector', 'Connector_RunAs_ErrorConfirm')
 			);
 		}
-		Connector_Recipe__c row = recipe(recipeId);
+		Integration_Builder_Recipe__c row = recipe(recipeId);
 		Database.update(
-			new Connector_Recipe__c(
+			new Integration_Builder_Recipe__c(
 				Id = row.Id,
 				Run_As__c = runAs,
 				Run_As_Chosen_By__c = UserInfo.getUserId(),
@@ -689,9 +699,9 @@ public with sharing class ConnectorRecipes {
 				BarnHelp.text('Connector', 'Connector_Settings_ErrorRange')
 			);
 		}
-		Connector_Recipe__c row = recipe(recipeId);
+		Integration_Builder_Recipe__c row = recipe(recipeId);
 		Database.update(
-			new Connector_Recipe__c(
+			new Integration_Builder_Recipe__c(
 				Id = row.Id,
 				Retry_Attempts__c = retries,
 				Pause_After_Failures__c = pauseAfterFailures,
@@ -706,14 +716,14 @@ public with sharing class ConnectorRecipes {
 	/** Pauses an Active recipe: it neither polls nor runs; its queued runs wait. */
 	public static Recipe pause(Id recipeId) {
 		ConnectorConnections.requireManager();
-		Connector_Recipe__c row = recipe(recipeId);
+		Integration_Builder_Recipe__c row = recipe(recipeId);
 		if (row.Status__c != ConnectorRunStore.ACTIVE) {
 			throw new ConnectorConnections.ConnectorException(
 				BarnHelp.text('Connector', 'Connector_Run_ErrorNotActive')
 			);
 		}
 		Database.update(
-			new Connector_Recipe__c(Id = row.Id, Status__c = ConnectorRunStore.PAUSED),
+			new Integration_Builder_Recipe__c(Id = row.Id, Status__c = ConnectorRunStore.PAUSED),
 			AccessLevel.USER_MODE
 		);
 		return shown(reread(row.Id));
@@ -726,13 +736,13 @@ public with sharing class ConnectorRecipes {
 	 */
 	public static Recipe resume(Id recipeId) {
 		ConnectorConnections.requireManager();
-		Connector_Recipe__c row = recipe(recipeId);
+		Integration_Builder_Recipe__c row = recipe(recipeId);
 		if (row.Status__c != ConnectorRunStore.PAUSED && row.Status__c != ConnectorRunStore.PAUSED_BY_FAILURES) {
 			throw new ConnectorConnections.ConnectorException(
 				BarnHelp.text('Connector', 'Connector_Recipe_ErrorNotPaused')
 			);
 		}
-		Connector_Recipe__c resumed = new Connector_Recipe__c(
+		Integration_Builder_Recipe__c resumed = new Integration_Builder_Recipe__c(
 			Id = row.Id,
 			Status__c = ConnectorRunStore.ACTIVE,
 			Consecutive_Failures__c = 0
@@ -760,9 +770,9 @@ public with sharing class ConnectorRecipes {
 	 */
 	public static Boolean connectionInUse(String name) {
 		String quoted = '"' + name + '"';
-		for (Connector_Recipe__c row : [
+		for (Integration_Builder_Recipe__c row : [
 			SELECT Definition_JSON__c, Draft_JSON__c
-			FROM Connector_Recipe__c
+			FROM Integration_Builder_Recipe__c
 			WITH SYSTEM_MODE
 			LIMIT 2000
 		]) {
@@ -783,7 +793,7 @@ public with sharing class ConnectorRecipes {
 	/** Queues a run of the published recipe with the pasted JSON (blank is `{}`). */
 	public static Run runNow(Id recipeId, String inputJson) {
 		ConnectorConnections.requireManager();
-		Connector_Recipe__c row = recipe(recipeId);
+		Integration_Builder_Recipe__c row = recipe(recipeId);
 		if (row.Status__c != ConnectorRunStore.ACTIVE || String.isBlank(row.Definition_JSON__c)) {
 			throw new ConnectorConnections.ConnectorException(
 				BarnHelp.text('Connector', 'Connector_Run_ErrorNotActive')
@@ -799,7 +809,7 @@ public with sharing class ConnectorRecipes {
 	 */
 	public static Run test(Id recipeId, String sampleJson, String recordId, Boolean sendForReal) {
 		ConnectorConnections.requireManager();
-		Connector_Recipe__c row = recipe(recipeId);
+		Integration_Builder_Recipe__c row = recipe(recipeId);
 		requireSystemChooser(row);
 		ConnectorRecipeDocument.parse(row.Draft_JSON__c);
 		Object chosen;
@@ -834,13 +844,13 @@ public with sharing class ConnectorRecipes {
 	}
 
 	/** A Run Now or Test run; an Integration User recipe needs its user ready, or it never runs. */
-	private static Run queued(Connector_Recipe__c row, String startedBy, String inputJson, Boolean isTest) {
+	private static Run queued(Integration_Builder_Recipe__c row, String startedBy, String inputJson, Boolean isTest) {
 		if (row.Run_As__c == RUN_AS_USER && !ConnectorIntegrationUser.ready()) {
 			throw new ConnectorConnections.ConnectorException(
 				BarnHelp.text('Connector', 'Connector_RunAs_ErrorNoUser')
 			);
 		}
-		Connector_Run__c run = new Connector_Run__c(
+		Integration_Builder_Run__c run = new Integration_Builder_Run__c(
 			Recipe__c = row.Id,
 			Started_By__c = startedBy,
 			Ran_As__c = row.Run_As__c,
@@ -848,7 +858,7 @@ public with sharing class ConnectorRecipes {
 			Input_JSON__c = inputJson,
 			Is_Test__c = isTest
 		);
-		ConnectorRunStore.queue(new List<Connector_Run__c>{ run });
+		ConnectorRunStore.queue(new List<Integration_Builder_Run__c>{ run });
 		return runs(row.Id, run.Id)[0];
 	}
 
@@ -860,7 +870,7 @@ public with sharing class ConnectorRecipes {
 			'Recipe_Version__c, CreatedDate, Finished_At__c, Records_Written__c, Failed_Step__c, ' +
 			'Error_Message__c, Is_Test__c, Attempt__c, Next_Attempt_At__c, Reference__c' +
 			(runId == null ? '' : ', Step_Log_JSON__c, State_JSON__c') +
-			' FROM Connector_Run__c' +
+			' FROM Integration_Builder_Run__c' +
 			(runId != null ? ' WHERE Id = :runId' : (recipeId != null ? ' WHERE Recipe__c = :recipeId' : '')) +
 			' ORDER BY CreatedDate DESC, Id DESC LIMIT :most';
 		Map<String, Object> binds = new Map<String, Object>{ 'most' => MAX_RUNS };
@@ -871,14 +881,18 @@ public with sharing class ConnectorRecipes {
 		}
 		List<Run> found = new List<Run>();
 		for (
-			Connector_Run__c row : (List<Connector_Run__c>) Database.queryWithBinds(query, binds, AccessLevel.USER_MODE)
+			Integration_Builder_Run__c row : (List<Integration_Builder_Run__c>) Database.queryWithBinds(
+				query,
+				binds,
+				AccessLevel.USER_MODE
+			)
 		) {
 			found.add(shown(row, runId != null));
 		}
 		return found;
 	}
 
-	private static Run shown(Connector_Run__c row, Boolean opened) {
+	private static Run shown(Integration_Builder_Run__c row, Boolean opened) {
 		Run result = new Run();
 		result.id = row.Id;
 		result.name = row.Name;
@@ -910,9 +924,9 @@ public with sharing class ConnectorRecipes {
 	/** Queues a failed run again from its failed step. */
 	public static Run retry(Id runId) {
 		ConnectorConnections.requireManager();
-		List<Connector_Run__c> rows = [
+		List<Integration_Builder_Run__c> rows = [
 			SELECT Id, Recipe__c, Status__c, Attempt__c, Is_Test__c, Ran_As__c
-			FROM Connector_Run__c
+			FROM Integration_Builder_Run__c
 			WHERE Id = :runId
 			WITH USER_MODE
 			LIMIT 1
@@ -929,10 +943,10 @@ public with sharing class ConnectorRecipes {
 	/** Queues every Failed run of a recipe again from its failed step, at most 200; returns how many. */
 	public static Integer retryAllFailed(Id recipeId) {
 		ConnectorConnections.requireManager();
-		Connector_Recipe__c row = recipe(recipeId);
-		List<Connector_Run__c> failed = [
+		Integration_Builder_Recipe__c row = recipe(recipeId);
+		List<Integration_Builder_Run__c> failed = [
 			SELECT Id, Recipe__c, Status__c, Attempt__c, Is_Test__c, Ran_As__c
-			FROM Connector_Run__c
+			FROM Integration_Builder_Run__c
 			WHERE Recipe__c = :row.Id AND Status__c = :ConnectorRunStore.FAILED AND Is_Test__c = FALSE
 			WITH USER_MODE
 			ORDER BY CreatedDate
@@ -948,7 +962,7 @@ public with sharing class ConnectorRecipes {
 	// Helpers
 	// ---------------------------------------------------------------------------------------
 
-	private static Connector_Recipe__c reread(Id recipeId) {
+	private static Integration_Builder_Recipe__c reread(Id recipeId) {
 		return [
 			SELECT
 				Id,
@@ -971,7 +985,7 @@ public with sharing class ConnectorRecipes {
 				Ignore_Own_Changes__c,
 				Consecutive_Failures__c,
 				Previous_JSON__c
-			FROM Connector_Recipe__c
+			FROM Integration_Builder_Recipe__c
 			WHERE Id = :recipeId
 			WITH USER_MODE
 		];

@@ -21,7 +21,7 @@ private class GiftStatusRulesTest {
 
 	private static Gift__c giftOf(Decimal amount) {
 		return [
-			SELECT Id, Name, Status__c, Installment__c, Household__c, Gift_Date__c
+			SELECT Id, Name, Status__c, Scheduled_Payment__c, Household__c, Gift_Date__c
 			FROM Gift__c
 			WHERE Amount__c = :amount
 			WITH SYSTEM_MODE
@@ -147,17 +147,17 @@ private class GiftStatusRulesTest {
 			Frequency__c = 'Monthly',
 			Start_Date__c = Date.today().addMonths(1).toStartOfMonth(),
 			Expected_Total__c = 120,
-			Installments_Planned__c = 3
+			Payments_Planned__c = 3
 		);
 		insert pledge;
 		CommitmentService.generateInstallments(new Set<Id>{ pledge.Id });
 		return pledge;
 	}
 
-	private static Installment__c firstInstallment(Id pledgeId) {
+	private static Scheduled_Payment__c firstInstallment(Id pledgeId) {
 		return [
 			SELECT Id
-			FROM Installment__c
+			FROM Scheduled_Payment__c
 			WHERE Commitment__c = :pledgeId
 			WITH SYSTEM_MODE
 			ORDER BY Sequence__c
@@ -169,20 +169,20 @@ private class GiftStatusRulesTest {
 	static void cancellingFreesTheInstallmentAsADeleteWould() {
 		System.runAs(TestUsers.adminWith('Giving_Admin')) {
 			Commitment__c pledge = pledge();
-			Installment__c first = firstInstallment(pledge.Id);
+			Scheduled_Payment__c first = firstInstallment(pledge.Id);
 			Gift__c pending = giftOf(40);
-			update new Gift__c(Id = pending.Id, Commitment__c = pledge.Id, Installment__c = first.Id);
+			update new Gift__c(Id = pending.Id, Commitment__c = pledge.Id, Scheduled_Payment__c = first.Id);
 
 			Test.startTest();
 			update new Gift__c(Id = pending.Id, Status__c = 'Cancelled');
 			Test.stopTest();
 
 			Gift__c cancelled = [
-				SELECT Installment__c, Commitment__c
+				SELECT Scheduled_Payment__c, Commitment__c
 				FROM Gift__c
 				WHERE Id = :pending.Id
 			];
-			Assert.isNull(cancelled.Installment__c, 'The installment is released');
+			Assert.isNull(cancelled.Scheduled_Payment__c, 'The installment is released');
 			Assert.areEqual(pledge.Id, cancelled.Commitment__c, 'The pledge link stays as history');
 			Assert.isNull(
 				new InstallmentSelector().countGifts(new Set<Id>{ first.Id }).get(first.Id),
@@ -190,7 +190,7 @@ private class GiftStatusRulesTest {
 			);
 			Assert.areEqual(
 				'Scheduled',
-				[SELECT Status__c FROM Installment__c WHERE Id = :first.Id].Status__c,
+				[SELECT Status__c FROM Scheduled_Payment__c WHERE Id = :first.Id].Status__c,
 				'Open for the next gift'
 			);
 		}
@@ -223,7 +223,7 @@ private class GiftStatusRulesTest {
 			update new Gift__c(
 				Id = pending.Id,
 				Commitment__c = pledge.Id,
-				Installment__c = firstInstallment(pledge.Id).Id
+				Scheduled_Payment__c = firstInstallment(pledge.Id).Id
 			);
 			update new Gift__c(Id = pending.Id, Status__c = 'Cancelled');
 
@@ -232,11 +232,11 @@ private class GiftStatusRulesTest {
 			Test.stopTest();
 
 			Gift__c back = [
-				SELECT Installment__c, Commitment__c
+				SELECT Scheduled_Payment__c, Commitment__c
 				FROM Gift__c
 				WHERE Id = :pending.Id
 			];
-			Assert.isNull(back.Installment__c, 'A person picks the installment, as for a new gift');
+			Assert.isNull(back.Scheduled_Payment__c, 'A person picks the installment, as for a new gift');
 			Assert.areEqual(pledge.Id, back.Commitment__c);
 		}
 	}
@@ -245,21 +245,21 @@ private class GiftStatusRulesTest {
 	static void aGiftCreatedCancelledHoldsNoInstallment() {
 		System.runAs(TestUsers.adminWith('Giving_Admin')) {
 			Commitment__c pledge = pledge();
-			Installment__c first = firstInstallment(pledge.Id);
+			Scheduled_Payment__c first = firstInstallment(pledge.Id);
 			Gift__c cancelled = GivingTestDataFactory.buildGift([SELECT Id FROM Contact LIMIT 1].Id, 55);
 			cancelled.Status__c = 'Cancelled';
 			cancelled.Commitment__c = pledge.Id;
-			cancelled.Installment__c = first.Id;
+			cancelled.Scheduled_Payment__c = first.Id;
 
 			Test.startTest();
 			insert cancelled;
 			Test.stopTest();
 
 			Assert.isNull(
-				[SELECT Installment__c FROM Gift__c WHERE Id = :cancelled.Id].Installment__c,
+				[SELECT Scheduled_Payment__c FROM Gift__c WHERE Id = :cancelled.Id].Scheduled_Payment__c,
 				'A cancelled gift pays no installment'
 			);
-			Assert.areEqual('Scheduled', [SELECT Status__c FROM Installment__c WHERE Id = :first.Id].Status__c);
+			Assert.areEqual('Scheduled', [SELECT Status__c FROM Scheduled_Payment__c WHERE Id = :first.Id].Status__c);
 		}
 	}
 }

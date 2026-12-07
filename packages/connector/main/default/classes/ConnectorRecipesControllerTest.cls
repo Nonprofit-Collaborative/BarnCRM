@@ -238,13 +238,13 @@ private class ConnectorRecipesControllerTest {
 	@IsTest
 	static void aTestRunsTheDraftAndAFailedRunIsRetried() {
 		System.runAs(admin()) {
-			Connector_Recipe__c recipe = ConnectorRecipeTestData.recipe(
+			Integration_Builder_Recipe__c recipe = ConnectorRecipeTestData.recipe(
 				'Retry Me',
 				ConnectorRecipeTestData.document('[{"id":"end","kind":"stop","outcome":"Failed","message":"No"}]'),
 				true,
 				ConnectorRecipes.RUN_AS_AUTOMATION
 			);
-			Connector_Run__c failed = ConnectorRecipeTestData.queuedRun(recipe, '{}', false);
+			Integration_Builder_Run__c failed = ConnectorRecipeTestData.queuedRun(recipe, '{}', false);
 			ConnectorRecipeTestData.runAll(failed.Id);
 
 			Test.startTest();
@@ -344,7 +344,8 @@ private class ConnectorRecipesControllerTest {
 	/** A well-formed Id no recipe or run holds. */
 	private static Id gone() {
 		return Id.valueOf(
-			Connector_Recipe__c.SObjectType.getDescribe(SObjectDescribeOptions.DEFERRED).getKeyPrefix() + '000000000001'
+			Integration_Builder_Recipe__c.SObjectType.getDescribe(SObjectDescribeOptions.DEFERRED).getKeyPrefix() +
+			'000000000001'
 		);
 	}
 
@@ -555,7 +556,7 @@ private class ConnectorRecipesControllerTest {
 			Assert.isTrue(exported.contains('Plain Stop'), 'The file carries the recipe.');
 			Assert.areEqual(
 				0,
-				[SELECT COUNT() FROM Connector_Recipe__c WHERE Id = :saved.id WITH SYSTEM_MODE],
+				[SELECT COUNT() FROM Integration_Builder_Recipe__c WHERE Id = :saved.id WITH SYSTEM_MODE],
 				'Delete removes it.'
 			);
 		}

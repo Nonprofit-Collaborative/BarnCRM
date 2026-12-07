@@ -88,9 +88,9 @@ public with sharing class ArchiveCountSettle {
 	 */
 	public static Settled settle(Id jobId) {
 		Settled result = new Settled();
-		List<Import_Batch__c> jobs = [
+		List<Data_Job__c> jobs = [
 			SELECT Id, Operation_JSON__c
-			FROM Import_Batch__c
+			FROM Data_Job__c
 			WHERE Id = :jobId
 			WITH SYSTEM_MODE
 			LIMIT 1
@@ -108,7 +108,7 @@ public with sharing class ArchiveCountSettle {
 		try {
 			BigObjectArchiveJob.addToCount(result.added - result.removed);
 			Database.update(
-				new Import_Batch__c(Id = jobId, Operation_JSON__c = withPending(jobs[0].Operation_JSON__c, null)),
+				new Data_Job__c(Id = jobId, Operation_JSON__c = withPending(jobs[0].Operation_JSON__c, null)),
 				AccessLevel.SYSTEM_MODE
 			);
 		} catch (Exception failed) {
@@ -159,9 +159,9 @@ public with sharing class ArchiveCountSettle {
 		Integer settled = 0;
 		Datetime stale = Datetime.now().addHours(-staleHours);
 		try {
-			for (Import_Batch__c job : [
+			for (Data_Job__c job : [
 				SELECT Id, Status__c, LastModifiedDate, Operation_JSON__c
-				FROM Import_Batch__c
+				FROM Data_Job__c
 				WHERE
 					Operation__c = :BigObjectArchiveJob.OPERATION_ARCHIVE
 					AND Status__c != :ImportBatchService.STATUS_COMPLETE

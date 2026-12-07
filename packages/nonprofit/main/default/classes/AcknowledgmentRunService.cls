@@ -6,7 +6,7 @@
  * produces a file and then waits for a person, because the package cannot know whether anything
  * was printed.
  *
- * The record is a Run Log row (`Merge_Journal__c`) of Kind Acknowledgment Run: Processed counts
+ * The record is a Run Log row (`Job_Run__c`) of Kind Acknowledgment Run: Processed counts
  * gifts examined, Produced counts thank yous sent or put in the file, and Run Id holds the
  * platform job of an email run.
  */
@@ -35,9 +35,9 @@ public with sharing class AcknowledgmentRunService {
 	 * The run record is written before the batch is queued, so a run that never got as far as
 	 * being queued still leaves something behind saying it was asked for.
 	 */
-	public static Merge_Journal__c startEmailRun() {
+	public static Job_Run__c startEmailRun() {
 		AcknowledgmentService.requireSendPermission();
-		Merge_Journal__c run = newRun(AcknowledgmentRuleService.CHANNEL_EMAIL);
+		Job_Run__c run = newRun(AcknowledgmentRuleService.CHANNEL_EMAIL);
 		AcknowledgmentWriter.insertRun(run);
 		try {
 			run.Run_Id__c = AsyncStarter.batch(
@@ -62,16 +62,16 @@ public with sharing class AcknowledgmentRunService {
 	 * It is synchronous and capped, because the administrator is waiting for a download. The rows
 	 * are left Queued: they become Sent when a person says the letters went.
 	 */
-	public static Merge_Journal__c runLetterMerge() {
+	public static Job_Run__c runLetterMerge() {
 		AcknowledgmentService.requireSendPermission();
-		Merge_Journal__c run = newRun(AcknowledgmentRuleService.CHANNEL_LETTER);
+		Job_Run__c run = newRun(AcknowledgmentRuleService.CHANNEL_LETTER);
 		run.Started__c = System.now();
 		run.Status__c = STATUS_RUNNING;
 		AcknowledgmentWriter.insertRun(run);
 
 		try {
 			List<Gift__c> queued = AcknowledgmentSelector.queuedGifts(LETTER_LIMIT);
-			List<Acknowledgment_Rule__c> rules = AcknowledgmentSelector.activeRules();
+			List<Thank_You_Rule__c> rules = AcknowledgmentSelector.activeRules();
 			Set<String> earlierDonors = AcknowledgmentRuleService.donorsWithEarlierGifts(queued, new Set<Id>());
 
 			// An email gift whose donor opted out of email is thanked by letter.
@@ -174,9 +174,9 @@ public with sharing class AcknowledgmentRunService {
 	 * The keys are kept. A letter that was printed and posted is a thank you that happened, and
 	 * the gift is not coming back into the queue unless a person puts it there.
 	 */
-	public static Merge_Journal__c markLetterRunSent(Id runId) {
+	public static Job_Run__c markLetterRunSent(Id runId) {
 		AcknowledgmentService.requireSendPermission();
-		Merge_Journal__c run = AcknowledgmentSelector.runById(runId);
+		Job_Run__c run = AcknowledgmentSelector.runById(runId);
 		if (run == null) {
 			throw new AcknowledgmentRunException(BarnHelp.text('Giving', 'Giving_Acknowledgment_RunNotFound'));
 		}
@@ -221,7 +221,7 @@ public with sharing class AcknowledgmentRunService {
 	/** Counts written as an email run goes, so a run that is still going shows real progress. */
 	public static void recordProgress(Id runId, Integer processed, Integer sent, Integer errorCount) {
 		AcknowledgmentWriter.updateRun(
-			new Merge_Journal__c(Id = runId, Processed__c = processed, Produced__c = sent, Errors__c = errorCount)
+			new Job_Run__c(Id = runId, Processed__c = processed, Produced__c = sent, Errors__c = errorCount)
 		);
 	}
 
@@ -231,7 +231,7 @@ public with sharing class AcknowledgmentRunService {
 	 */
 	public static void finish(Id runId, Integer processed, Integer sent, Integer errorCount) {
 		AcknowledgmentWriter.updateRun(
-			new Merge_Journal__c(
+			new Job_Run__c(
 				Id = runId,
 				Processed__c = processed,
 				Produced__c = sent,
@@ -248,8 +248,8 @@ public with sharing class AcknowledgmentRunService {
 		);
 	}
 
-	private static Merge_Journal__c newRun(String channel) {
-		return new Merge_Journal__c(
+	private static Job_Run__c newRun(String channel) {
+		return new Job_Run__c(
 			Kind__c = KIND,
 			Channel__c = channel,
 			Status__c = STATUS_QUEUED,

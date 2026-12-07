@@ -13,7 +13,7 @@ public with sharing class ArchiveToFiles implements ArchiveDestination {
 		return null;
 	}
 
-	public Import_Batch__c start(ArchiveRun run) {
+	public Data_Job__c start(ArchiveRun run) {
 		return BulkDeleteService.startArchive(run.queryJson, run.confirmedCount, run.emptyConfirmedCount());
 	}
 }

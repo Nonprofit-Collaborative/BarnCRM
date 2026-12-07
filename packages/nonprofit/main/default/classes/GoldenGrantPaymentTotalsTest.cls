@@ -72,10 +72,10 @@ private class GoldenGrantPaymentTotalsTest {
 			GrantPaymentService.markReceived(payments[0].Id);
 			GrantPaymentService.markReceived(payments[2].Id);
 			update new Grant_Payment__c(Id = payments[1].Id, Status__c = GrantPaymentService.STATUS_CANCELLED);
-			insert new List<Grant_Fund_Entry__c>{
-				new Grant_Fund_Entry__c(Grant__c = grant.Id, Type__c = 'Spent', Amount__c = 4000),
-				new Grant_Fund_Entry__c(Grant__c = grant.Id, Type__c = 'Spent', Amount__c = 2500),
-				new Grant_Fund_Entry__c(Grant__c = grant.Id, Type__c = 'Released', Amount__c = 1000)
+			insert new List<Restricted_Fund_Entry__c>{
+				new Restricted_Fund_Entry__c(Grant__c = grant.Id, Type__c = 'Spent', Amount__c = 4000),
+				new Restricted_Fund_Entry__c(Grant__c = grant.Id, Type__c = 'Spent', Amount__c = 2500),
+				new Restricted_Fund_Entry__c(Grant__c = grant.Id, Type__c = 'Released', Amount__c = 1000)
 			};
 			Test.stopTest();
 

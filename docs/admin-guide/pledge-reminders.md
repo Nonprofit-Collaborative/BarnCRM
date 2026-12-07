@@ -67,7 +67,7 @@ Each run looks at the installments still owed (Scheduled, Overdue or Partially p
 
 An email goes to the pledge's donor, or to the organization's primary contact when the donor is
 an organization. The template merges the person (`{!Contact.FirstName}`) and the installment
-(`{!Installment__c.Due_Date__c}`, `{!Installment__c.Expected_Amount__c}`).
+(`{!Scheduled_Payment__c.Due_Date__c}`, `{!Scheduled_Payment__c.Expected_Amount__c}`).
 
 - A donor whose **Email Opt Out** is ticked, who has no email address, or whose email address
   bounced (Salesforce's **Email Bounced** flag) is reminded by letter instead, the same as for

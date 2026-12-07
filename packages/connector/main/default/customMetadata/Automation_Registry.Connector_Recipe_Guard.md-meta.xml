@@ -4,7 +4,7 @@
     <protected>true</protected>
     <values>
         <field>Object_Name__c</field>
-        <value xsi:type="xsd:string">Connector_Recipe__c</value>
+        <value xsi:type="xsd:string">Integration_Builder_Recipe__c</value>
     </values>
     <values>
         <field>Handler_Class__c</field>

@@ -24,7 +24,7 @@ public with sharing class AutoMergeService {
 		NAME_AND_BIRTHDATE
 	};
 
-	/** A merge's Run Log (`Merge_Journal__c`) kind, as Core's Record Cleanup reads it (`MergeRuleService.KIND_MERGE`). */
+	/** A merge's Run Log (`Job_Run__c`) kind, as Core's Record Cleanup reads it (`MergeRuleService.KIND_MERGE`). */
 	public static final String KIND_MERGE = MergeRuleService.KIND_MERGE;
 	public static final String MERGED = 'Merged';
 	public static final String UNDONE = 'Undone';
@@ -387,7 +387,7 @@ public with sharing class AutoMergeService {
 					records.byLink.put(ADDED_MEMBERSHIPS, added);
 				}
 				Database.insert(
-					new Merge_Journal__c(
+					new Job_Run__c(
 						Kind__c = KIND_MERGE,
 						Run_Id__c = runId,
 						Survivor_Id__c = pair.survivorId,
@@ -545,14 +545,14 @@ public with sharing class AutoMergeService {
 	 * person back. Each row ends Undone, Partly Undone or Undo Failed, with what was not
 	 * restored in its notes.
 	 */
-	public static void undo(List<Merge_Journal__c> journals) {
+	public static void undo(List<Job_Run__c> journals) {
 		Map<Id, List<String>> notesById = new Map<Id, List<String>>();
-		List<Merge_Journal__c> restored = restorePeople(journals, notesById);
+		List<Job_Run__c> restored = restorePeople(journals, notesById);
 		restoreValues(restored, notesById);
 		moveBack(restored, notesById);
 		removeAddedMemberships(restored, notesById);
 		removeAddedFiles(restored, notesById);
-		for (Merge_Journal__c journal : journals) {
+		for (Job_Run__c journal : journals) {
 			List<String> lines = notesById.get(journal.Id);
 			if (journal.Status__c != UNDO_FAILED) {
 				journal.Status__c = lines.isEmpty() ? UNDONE : PARTLY_UNDONE;
@@ -567,17 +567,14 @@ public with sharing class AutoMergeService {
 		Database.update(journals, false, AccessLevel.USER_MODE);
 	}
 
-	private static List<Merge_Journal__c> restorePeople(
-		List<Merge_Journal__c> journals,
-		Map<Id, List<String>> notesById
-	) {
+	private static List<Job_Run__c> restorePeople(List<Job_Run__c> journals, Map<Id, List<String>> notesById) {
 		List<Id> mergedIds = new List<Id>();
-		for (Merge_Journal__c journal : journals) {
+		for (Job_Run__c journal : journals) {
 			notesById.put(journal.Id, new List<String>());
 			mergedIds.add(journal.Merged_Id__c);
 		}
 		List<Database.UndeleteResult> results = Database.undelete(mergedIds, false, AccessLevel.USER_MODE);
-		List<Merge_Journal__c> restored = new List<Merge_Journal__c>();
+		List<Job_Run__c> restored = new List<Job_Run__c>();
 		for (Integer i = 0; i < journals.size(); i++) {
 			if (results[i].isSuccess()) {
 				restored.add(journals[i]);
@@ -596,12 +593,12 @@ public with sharing class AutoMergeService {
 	}
 
 	/** Puts back the changed values, one object at a time (people, or a generic merge's object). */
-	private static void restoreValues(List<Merge_Journal__c> journals, Map<Id, List<String>> notesById) {
-		Map<Schema.SObjectType, List<Merge_Journal__c>> byType = new Map<Schema.SObjectType, List<Merge_Journal__c>>();
-		for (Merge_Journal__c journal : journals) {
+	private static void restoreValues(List<Job_Run__c> journals, Map<Id, List<String>> notesById) {
+		Map<Schema.SObjectType, List<Job_Run__c>> byType = new Map<Schema.SObjectType, List<Job_Run__c>>();
+		for (Job_Run__c journal : journals) {
 			Schema.SObjectType type = Id.valueOf(journal.Survivor_Id__c).getSObjectType();
 			if (!byType.containsKey(type)) {
-				byType.put(type, new List<Merge_Journal__c>());
+				byType.put(type, new List<Job_Run__c>());
 			}
 			byType.get(type).add(journal);
 		}
@@ -612,13 +609,13 @@ public with sharing class AutoMergeService {
 
 	private static void restoreValues(
 		Schema.SObjectType type,
-		List<Merge_Journal__c> journals,
+		List<Job_Run__c> journals,
 		Map<Id, List<String>> notesById
 	) {
 		Map<Id, Map<String, Object>> changesById = new Map<Id, Map<String, Object>>();
 		Set<String> fieldNames = new Set<String>();
 		Set<Id> survivorIds = new Set<Id>();
-		for (Merge_Journal__c journal : journals) {
+		for (Job_Run__c journal : journals) {
 			Map<String, Object> changes = String.isBlank(journal.Changed_Values__c)
 				? new Map<String, Object>()
 				: (Map<String, Object>) JSON.deserializeUntyped(journal.Changed_Values__c);
@@ -652,8 +649,8 @@ public with sharing class AutoMergeService {
 			)
 		);
 		List<SObject> updates = new List<SObject>();
-		List<Merge_Journal__c> updated = new List<Merge_Journal__c>();
-		for (Merge_Journal__c journal : journals) {
+		List<Job_Run__c> updated = new List<Job_Run__c>();
+		for (Job_Run__c journal : journals) {
 			Map<String, Object> changes = changesById.get(journal.Id);
 			SObject survivor = survivors.get(journal.Survivor_Id__c);
 			if (changes == null) {
@@ -703,10 +700,10 @@ public with sharing class AutoMergeService {
 		}
 	}
 
-	private static void moveBack(List<Merge_Journal__c> journals, Map<Id, List<String>> notesById) {
+	private static void moveBack(List<Job_Run__c> journals, Map<Id, List<String>> notesById) {
 		// Each recorded related record: which link, back to whom, and whose journal it is.
-		Map<String, Map<Id, Merge_Journal__c>> ownerByLink = new Map<String, Map<Id, Merge_Journal__c>>();
-		for (Merge_Journal__c journal : journals) {
+		Map<String, Map<Id, Job_Run__c>> ownerByLink = new Map<String, Map<Id, Job_Run__c>>();
+		for (Job_Run__c journal : journals) {
 			if (String.isBlank(journal.Moved_Records__c)) {
 				continue;
 			}
@@ -716,7 +713,7 @@ public with sharing class AutoMergeService {
 					continue;
 				}
 				if (!ownerByLink.containsKey(key)) {
-					ownerByLink.put(key, new Map<Id, Merge_Journal__c>());
+					ownerByLink.put(key, new Map<Id, Job_Run__c>());
 				}
 				for (Object recordId : (List<Object>) byLink.get(key)) {
 					ownerByLink.get(key).put((Id) String.valueOf(recordId), journal);
@@ -727,11 +724,11 @@ public with sharing class AutoMergeService {
 			? new Map<String, Schema.SObjectType>()
 			: NamespaceUtil.globalDescribe();
 		for (String key : ownerByLink.keySet()) {
-			Map<Id, Merge_Journal__c> owners = ownerByLink.get(key);
+			Map<Id, Job_Run__c> owners = ownerByLink.get(key);
 			String objectName = key.substringBefore('.');
 			String fieldName = key.substringAfter('.');
 			List<SObject> moves = new List<SObject>();
-			List<Merge_Journal__c> moveOwners = new List<Merge_Journal__c>();
+			List<Job_Run__c> moveOwners = new List<Job_Run__c>();
 			Set<Id> found = new Set<Id>();
 			try {
 				// Only a real object and field go into the query, whatever the row says.
@@ -748,7 +745,7 @@ public with sharing class AutoMergeService {
 					)
 				) {
 					found.add(row.Id);
-					Merge_Journal__c owner = owners.get(row.Id);
+					Job_Run__c owner = owners.get(row.Id);
 					String now = String.valueOf(row.get(fieldName));
 					// On the kept person, or emptied since by automation that keeps the link
 					// (household upkeep clears the Primary Contact of a household the merge
@@ -783,7 +780,7 @@ public with sharing class AutoMergeService {
 					}
 				}
 			} catch (Exception unreadable) {
-				for (Merge_Journal__c owner : new Set<Merge_Journal__c>(owners.values())) {
+				for (Job_Run__c owner : new Set<Job_Run__c>(owners.values())) {
 					addOnce(notesById, owner, BarnHelp.text('AdminData', 'Core_AutoMerge_NoteRecordRefused'), key);
 				}
 				continue;
@@ -808,9 +805,9 @@ public with sharing class AutoMergeService {
 	 * since is left and noted. Deleted with the user's access, so the membership trigger
 	 * recounts and renames the households.
 	 */
-	private static void removeAddedMemberships(List<Merge_Journal__c> journals, Map<Id, List<String>> notesById) {
-		Map<Id, Merge_Journal__c> ownerByRow = new Map<Id, Merge_Journal__c>();
-		for (Merge_Journal__c journal : journals) {
+	private static void removeAddedMemberships(List<Job_Run__c> journals, Map<Id, List<String>> notesById) {
+		Map<Id, Job_Run__c> ownerByRow = new Map<Id, Job_Run__c>();
+		for (Job_Run__c journal : journals) {
 			if (String.isBlank(journal.Moved_Records__c)) {
 				continue;
 			}
@@ -825,7 +822,7 @@ public with sharing class AutoMergeService {
 		}
 		String key = String.valueOf(Household_Member__c.SObjectType);
 		List<Household_Member__c> removing = new List<Household_Member__c>();
-		List<Merge_Journal__c> removingOwners = new List<Merge_Journal__c>();
+		List<Job_Run__c> removingOwners = new List<Job_Run__c>();
 		try {
 			Set<Id> rowIds = ownerByRow.keySet();
 			for (Household_Member__c row : [
@@ -834,7 +831,7 @@ public with sharing class AutoMergeService {
 				WHERE Id IN :rowIds
 				WITH USER_MODE
 			]) {
-				Merge_Journal__c owner = ownerByRow.get(row.Id);
+				Job_Run__c owner = ownerByRow.get(row.Id);
 				if (String.valueOf(row.Contact__c) == owner.Survivor_Id__c) {
 					removing.add(row);
 					removingOwners.add(owner);
@@ -854,7 +851,7 @@ public with sharing class AutoMergeService {
 				}
 			}
 		} catch (Exception unreadable) {
-			for (Merge_Journal__c owner : new Set<Merge_Journal__c>(ownerByRow.values())) {
+			for (Job_Run__c owner : new Set<Job_Run__c>(ownerByRow.values())) {
 				addOnce(notesById, owner, BarnHelp.text('AdminData', 'Core_AutoMerge_NoteRecordRefused'), key);
 			}
 		}
@@ -900,9 +897,9 @@ public with sharing class AutoMergeService {
 	}
 
 	/** Undo of `shareFiles`: removes the links the merge added; a link gone already needs nothing. */
-	private static void removeAddedFiles(List<Merge_Journal__c> journals, Map<Id, List<String>> notesById) {
-		Map<Id, Merge_Journal__c> ownerByLink = new Map<Id, Merge_Journal__c>();
-		for (Merge_Journal__c journal : journals) {
+	private static void removeAddedFiles(List<Job_Run__c> journals, Map<Id, List<String>> notesById) {
+		Map<Id, Job_Run__c> ownerByLink = new Map<Id, Job_Run__c>();
+		for (Job_Run__c journal : journals) {
 			if (String.isBlank(journal.Moved_Records__c)) {
 				continue;
 			}
@@ -935,14 +932,14 @@ public with sharing class AutoMergeService {
 				}
 			}
 		} catch (Exception unreadable) {
-			for (Merge_Journal__c owner : new Set<Merge_Journal__c>(ownerByLink.values())) {
+			for (Job_Run__c owner : new Set<Job_Run__c>(ownerByLink.values())) {
 				addOnce(notesById, owner, BarnHelp.text('AdminData', 'Core_AutoMerge_NoteRecordRefused'), key);
 			}
 		}
 	}
 
 	/** One note per journal, link and kind, however many records it is about. */
-	private static void addOnce(Map<Id, List<String>> notesById, Merge_Journal__c owner, String format, String key) {
+	private static void addOnce(Map<Id, List<String>> notesById, Job_Run__c owner, String format, String key) {
 		String line = String.format(format, new List<Object>{ key });
 		List<String> lines = notesById.get(owner.Id);
 		if (!lines.contains(line)) {

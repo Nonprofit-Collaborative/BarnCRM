@@ -38,8 +38,8 @@ private class BackupSetOffPlatformTest {
 	}
 
 	/** A complete Backup run with one part in Files, sent off platform. */
-	private static Import_Batch__c backupRun(Id documentId) {
-		Import_Batch__c job = new Import_Batch__c(
+	private static Data_Job__c backupRun(Id documentId) {
+		Data_Job__c job = new Data_Job__c(
 			Operation__c = 'Backup',
 			Status__c = ImportBatchService.STATUS_COMPLETE,
 			Started_At__c = Datetime.now(),
@@ -75,7 +75,7 @@ private class BackupSetOffPlatformTest {
 
 	private static Map<String, Object> stateOf(Id jobId) {
 		Map<String, Object> definition = (Map<String, Object>) JSON.deserializeUntyped(
-			[SELECT Operation_JSON__c FROM Import_Batch__c WHERE Id = :jobId].Operation_JSON__c
+			[SELECT Operation_JSON__c FROM Data_Job__c WHERE Id = :jobId].Operation_JSON__c
 		);
 		return (Map<String, Object>) definition.get('offPlatform');
 	}
@@ -109,14 +109,14 @@ private class BackupSetOffPlatformTest {
 		System.runAs(TestUsers.admin()) {
 			FakeDestination fake = install(null);
 			Id documentId = part();
-			Import_Batch__c job = backupRun(documentId);
+			Data_Job__c job = backupRun(documentId);
 			Test.startTest();
 			OffPlatformSendBatch.start(job.Id, new List<Id>{ documentId }, BackupSetExportFinish.class);
 			Test.stopTest();
 
 			Assert.areEqual(new List<String>{ 'Contact-run-part-1.csv' }, fake.names, 'The part, named as in Files');
 			Assert.areEqual('sent', stateOf(job.Id).get('state'));
-			Import_Batch__c after = [SELECT File_Id__c, Run_Log__c FROM Import_Batch__c WHERE Id = :job.Id];
+			Data_Job__c after = [SELECT File_Id__c, Run_Log__c FROM Data_Job__c WHERE Id = :job.Id];
 			Assert.areEqual(documentId, after.File_Id__c, 'Files copy kept');
 			Assert.isTrue(
 				after.Run_Log__c.contains(BarnHelp.text('Core', 'Core_OffPlatform_LogSent', new List<Object>{ 1 }))
@@ -131,7 +131,7 @@ private class BackupSetOffPlatformTest {
 			TestDataFactory.putSetting('Backup_Remove_Sent_Files__c', true);
 			install(null);
 			Id documentId = part();
-			Import_Batch__c job = backupRun(documentId);
+			Data_Job__c job = backupRun(documentId);
 			new BackupSetExportFinish()
 				.afterSent(job.Id, new List<Id>{ documentId }, new List<Id>(), new List<String>());
 			Assert.areEqual(
@@ -139,7 +139,7 @@ private class BackupSetOffPlatformTest {
 				[SELECT COUNT() FROM ContentDocument WHERE Id = :documentId WITH SYSTEM_MODE],
 				'Removed from Files'
 			);
-			Assert.isNull([SELECT File_Id__c FROM Import_Batch__c WHERE Id = :job.Id].File_Id__c);
+			Assert.isNull([SELECT File_Id__c FROM Data_Job__c WHERE Id = :job.Id].File_Id__c);
 		}
 	}
 
@@ -148,7 +148,7 @@ private class BackupSetOffPlatformTest {
 		System.runAs(TestUsers.admin()) {
 			install('The storage answered 403.');
 			Id documentId = part();
-			Import_Batch__c job = backupRun(documentId);
+			Data_Job__c job = backupRun(documentId);
 			Test.startTest();
 			OffPlatformSendBatch.start(job.Id, new List<Id>{ documentId }, BackupSetExportFinish.class);
 			Test.stopTest();
@@ -156,7 +156,7 @@ private class BackupSetOffPlatformTest {
 			Map<String, Object> state = stateOf(job.Id);
 			Assert.areEqual('waiting', state.get('state'));
 			Assert.areEqual(1, ((List<Object>) state.get('waiting')).size(), 'The part waits');
-			Import_Batch__c after = [SELECT Run_Log__c, File_Id__c FROM Import_Batch__c WHERE Id = :job.Id];
+			Data_Job__c after = [SELECT Run_Log__c, File_Id__c FROM Data_Job__c WHERE Id = :job.Id];
 			Assert.isTrue(after.Run_Log__c.contains('403'), 'The failure is on the run: ' + after.Run_Log__c);
 			Assert.areEqual(documentId, after.File_Id__c, 'Files copy kept while a part waits');
 			Assert.areEqual(1, BackupSetSchedule.resendWaiting(), 'Sent again by the nightly step');

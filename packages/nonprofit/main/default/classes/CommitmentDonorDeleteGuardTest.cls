@@ -36,7 +36,7 @@ private class CommitmentDonorDeleteGuardTest {
 			Frequency__c = 'Monthly',
 			Start_Date__c = Date.today(),
 			Expected_Total__c = 300,
-			Installments_Planned__c = 3
+			Payments_Planned__c = 3
 		);
 		insert pledge;
 		return pledge;

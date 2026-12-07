@@ -138,7 +138,7 @@ private class ConnectorWebhooksTest {
 	@IsTest
 	static void aNewTokenIsShownOnceAndKeptOnlyAsItsHash() {
 		System.runAs(admin()) {
-			Connector_Recipe__c recipe = ConnectorRecipeTestData.recipe(
+			Integration_Builder_Recipe__c recipe = ConnectorRecipeTestData.recipe(
 				'Gifts In',
 				webhookDocument('{}', STOP),
 				true,
@@ -161,9 +161,9 @@ private class ConnectorWebhooksTest {
 				'The receiver address, under the namespace once managed.'
 			);
 			Assert.areEqual('X-BarnCRM-Token', later.header);
-			Connector_Recipe__c stored = [
+			Integration_Builder_Recipe__c stored = [
 				SELECT Webhook_Token_Hash__c
-				FROM Connector_Recipe__c
+				FROM Integration_Builder_Recipe__c
 				WHERE Id = :recipe.Id
 				WITH SYSTEM_MODE
 			];
@@ -175,7 +175,7 @@ private class ConnectorWebhooksTest {
 	@IsTest
 	static void theHourlyCapIsSavedWithinItsRange() {
 		System.runAs(admin()) {
-			Connector_Recipe__c recipe = ConnectorRecipeTestData.recipe(
+			Integration_Builder_Recipe__c recipe = ConnectorRecipeTestData.recipe(
 				'Capped',
 				webhookDocument('{}', STOP),
 				true,
@@ -195,7 +195,7 @@ private class ConnectorWebhooksTest {
 
 	@IsTest
 	static void aViewerSeesTheCardButCannotMakeAToken() {
-		Connector_Recipe__c recipe;
+		Integration_Builder_Recipe__c recipe;
 		System.runAs(admin()) {
 			recipe = ConnectorRecipeTestData.recipe(
 				'Read Only',
@@ -275,7 +275,7 @@ private class ConnectorWebhooksTest {
 			Assert.isFalse(extension.servesPublicPages(), 'No webhook recipe, no Site needed.');
 			Assert.areEqual(ConnectorWebhooks.GUEST_SET, extension.guestPermissionSet());
 
-			Connector_Recipe__c recipe = ConnectorRecipeTestData.recipe(
+			Integration_Builder_Recipe__c recipe = ConnectorRecipeTestData.recipe(
 				'Hooked',
 				webhookDocument('{}', STOP),
 				true,
@@ -354,13 +354,13 @@ private class ConnectorWebhooksTest {
 				'[{"id":"fetch","kind":"callApp","connection":"' +
 				ConnectorRecipeTestData.CONNECTION +
 				'","method":"GET","path":"","urlFrom":"trigger.api_url"}]';
-			Connector_Recipe__c recipe = ConnectorRecipeTestData.recipe(
+			Integration_Builder_Recipe__c recipe = ConnectorRecipeTestData.recipe(
 				'Fetch Back',
 				ConnectorRecipeTestData.document(steps),
 				true,
 				ConnectorRecipes.RUN_AS_AUTOMATION
 			);
-			Connector_Run__c run = ConnectorRecipeTestData.queuedRun(
+			Integration_Builder_Run__c run = ConnectorRecipeTestData.queuedRun(
 				recipe,
 				'{"api_url":"https://api.example.com/v3/orders/7/?expand=attendees"}',
 				false
@@ -369,7 +369,7 @@ private class ConnectorWebhooksTest {
 			Test.setMock(HttpCalloutMock.class, app);
 
 			Test.startTest();
-			Connector_Run__c done = ConnectorRecipeTestData.runAll(run.Id);
+			Integration_Builder_Run__c done = ConnectorRecipeTestData.runAll(run.Id);
 			Test.stopTest();
 
 			Assert.areEqual(ConnectorRunStore.SUCCEEDED, done.Status__c, 'Message: ' + done.Error_Message__c);
@@ -391,7 +391,7 @@ private class ConnectorWebhooksTest {
 				'[{"id":"reply","kind":"sendWebhook","connection":"' +
 				ConnectorRecipeTestData.CONNECTION +
 				'","urlFrom":"trigger.response_url"}]';
-			Connector_Recipe__c recipe = ConnectorRecipeTestData.recipe(
+			Integration_Builder_Recipe__c recipe = ConnectorRecipeTestData.recipe(
 				'Callback',
 				ConnectorRecipeTestData.document(steps),
 				true,
@@ -416,9 +416,9 @@ private class ConnectorWebhooksTest {
 			);
 			Test.stopTest();
 
-			for (Connector_Run__c run : [
+			for (Integration_Builder_Run__c run : [
 				SELECT Status__c, Error_Message__c
-				FROM Connector_Run__c
+				FROM Integration_Builder_Run__c
 				WHERE Id IN :runIds
 				WITH SYSTEM_MODE
 			]) {
@@ -442,18 +442,18 @@ private class ConnectorWebhooksTest {
 				'","bodyInput":"trigger","success":[200]}]';
 			Map<String, Object> document = ConnectorRecipeDocument.parse(ConnectorRecipeTestData.document(steps));
 			Assert.areEqual(new List<String>(), ConnectorRecipeDocument.problems(document), 'A blank path is allowed.');
-			Connector_Recipe__c recipe = ConnectorRecipeTestData.recipe(
+			Integration_Builder_Recipe__c recipe = ConnectorRecipeTestData.recipe(
 				'Tell Slack',
 				JSON.serialize(document),
 				true,
 				ConnectorRecipes.RUN_AS_AUTOMATION
 			);
-			Connector_Run__c run = ConnectorRecipeTestData.queuedRun(recipe, '{"last":"Lovelace"}', false);
+			Integration_Builder_Run__c run = ConnectorRecipeTestData.queuedRun(recipe, '{"last":"Lovelace"}', false);
 			ConnectorRecipeTestData.App app = new ConnectorRecipeTestData.App(200, 'ok');
 			Test.setMock(HttpCalloutMock.class, app);
 
 			Test.startTest();
-			Connector_Run__c done = ConnectorRecipeTestData.runAll(run.Id);
+			Integration_Builder_Run__c done = ConnectorRecipeTestData.runAll(run.Id);
 			Test.stopTest();
 
 			Assert.areEqual(ConnectorRunStore.SUCCEEDED, done.Status__c, 'Message: ' + done.Error_Message__c);
@@ -574,15 +574,22 @@ private class ConnectorWebhooksTest {
 		Assert.isTrue(Pattern.matches('[0-9a-f]{20}', first));
 		Assert.areNotEqual(first, second);
 		Assert.areEqual(500, ConnectorWebhooks.hourlyCap(null));
-		Assert.areEqual(500, ConnectorWebhooks.hourlyCap(new Connector_Recipe__c(Webhook_Hourly_Cap__c = 0)));
-		Assert.areEqual(500, ConnectorWebhooks.hourlyCap(new Connector_Recipe__c(Webhook_Hourly_Cap__c = 5001)));
-		Assert.areEqual(5000, ConnectorWebhooks.hourlyCap(new Connector_Recipe__c(Webhook_Hourly_Cap__c = 5000)));
+		Assert.areEqual(500, ConnectorWebhooks.hourlyCap(new Integration_Builder_Recipe__c(Webhook_Hourly_Cap__c = 0)));
+		Assert.areEqual(
+			500,
+			ConnectorWebhooks.hourlyCap(new Integration_Builder_Recipe__c(Webhook_Hourly_Cap__c = 5001))
+		);
+		Assert.areEqual(
+			5000,
+			ConnectorWebhooks.hourlyCap(new Integration_Builder_Recipe__c(Webhook_Hourly_Cap__c = 5000))
+		);
 	}
 
 	@IsTest
 	static void aRecipeThatIsGoneHasNoWebhookCardTokenOrCap() {
 		Id gone = Id.valueOf(
-			Connector_Recipe__c.SObjectType.getDescribe(SObjectDescribeOptions.DEFERRED).getKeyPrefix() + '000000000001'
+			Integration_Builder_Recipe__c.SObjectType.getDescribe(SObjectDescribeOptions.DEFERRED).getKeyPrefix() +
+			'000000000001'
 		);
 		System.runAs(admin()) {
 			PublicSites.setSitesForTest(new List<PublicSites.SiteInfo>());

@@ -181,14 +181,14 @@ public with sharing class AcknowledgmentController {
 					BarnHelp.text('Giving', 'Giving_Acknowledgments_ErrorReorderNotPermitted')
 				);
 			}
-			List<Acknowledgment_Rule__c> rules = new List<Acknowledgment_Rule__c>();
+			List<Thank_You_Rule__c> rules = new List<Thank_You_Rule__c>();
 			Integer position = 0;
 			for (Id ruleId : ruleIds == null ? new List<Id>() : ruleIds) {
-				if (ruleId == null || ruleId.getSObjectType() != Acknowledgment_Rule__c.SObjectType) {
+				if (ruleId == null || ruleId.getSObjectType() != Thank_You_Rule__c.SObjectType) {
 					continue;
 				}
 				position++;
-				rules.add(new Acknowledgment_Rule__c(Id = ruleId, Order__c = position * ORDER_STEP));
+				rules.add(new Thank_You_Rule__c(Id = ruleId, Order__c = position * ORDER_STEP));
 				if (rules.size() == MAX_RULES) {
 					break;
 				}
@@ -233,7 +233,7 @@ public with sharing class AcknowledgmentController {
 	private static void countQueue(PageView view) {
 		List<Gift__c> queued = AcknowledgmentSelector.queuedGifts(AcknowledgmentSelector.QUEUE_LIMIT);
 		view.queueCapped = queued.size() == AcknowledgmentSelector.QUEUE_LIMIT;
-		List<Acknowledgment_Rule__c> rules = AcknowledgmentSelector.activeRules();
+		List<Thank_You_Rule__c> rules = AcknowledgmentSelector.activeRules();
 		Set<String> earlierDonors = AcknowledgmentRuleService.donorsWithEarlierGifts(queued, new Set<Id>());
 
 		Set<Id> optedOut = AcknowledgmentService.optedOutOfEmail(queued);
@@ -274,7 +274,7 @@ public with sharing class AcknowledgmentController {
 	 */
 	private static List<RuleView> ruleViews(Map<String, String> templateNames) {
 		List<RuleView> views = new List<RuleView>();
-		for (Acknowledgment_Rule__c rule : AcknowledgmentSelector.allRules()) {
+		for (Thank_You_Rule__c rule : AcknowledgmentSelector.allRules()) {
 			RuleView view = new RuleView();
 			view.id = rule.Id;
 			view.name = rule.Name;
@@ -298,7 +298,7 @@ public with sharing class AcknowledgmentController {
 	private static List<RunView> runViews() {
 		List<RunView> views = new List<RunView>();
 		Id me = UserInfo.getUserId();
-		for (Merge_Journal__c run : AcknowledgmentSelector.recentRuns(5)) {
+		for (Job_Run__c run : AcknowledgmentSelector.recentRuns(5)) {
 			RunView view = new RunView();
 			view.id = run.Id;
 			view.name = run.Name;

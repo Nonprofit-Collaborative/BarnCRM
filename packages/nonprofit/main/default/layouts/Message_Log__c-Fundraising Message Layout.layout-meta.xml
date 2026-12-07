@@ -73,7 +73,7 @@
       </layoutItems>
       <layoutItems>
         <behavior>Readonly</behavior>
-        <field>Installment__c</field>
+        <field>Scheduled_Payment__c</field>
       </layoutItems>
       <layoutItems>
         <behavior>Readonly</behavior>

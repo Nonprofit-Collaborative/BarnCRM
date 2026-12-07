@@ -130,7 +130,7 @@ public with sharing class ConnectorWebhooks {
 	}
 
 	/** Webhook Hourly Cap, 1 to 5,000; blank or out of range is 500. */
-	public static Integer hourlyCap(Connector_Recipe__c recipe) {
+	public static Integer hourlyCap(Integration_Builder_Recipe__c recipe) {
 		Decimal value = recipe?.Webhook_Hourly_Cap__c;
 		return value == null || value < 1 || value > 5000 ? 500 : value.intValue();
 	}
@@ -232,7 +232,7 @@ public with sharing class ConnectorWebhooks {
 	/** The recipe's Webhook card, for Connector viewers and admins. */
 	public static View view(Id recipeId) {
 		ConnectorRecipes.requireViewer();
-		Connector_Recipe__c row = recipe(recipeId);
+		Integration_Builder_Recipe__c row = recipe(recipeId);
 		View result = new View();
 		result.hasToken = String.isNotBlank(row.Webhook_Token_Hash__c);
 		result.hourlyCap = hourlyCap(row);
@@ -248,10 +248,10 @@ public with sharing class ConnectorWebhooks {
 	 */
 	public static View newToken(Id recipeId) {
 		ConnectorConnections.requireManager();
-		Connector_Recipe__c row = recipe(recipeId);
+		Integration_Builder_Recipe__c row = recipe(recipeId);
 		String token = EncodingUtil.convertToHex(Crypto.generateAesKey(256));
 		Database.update(
-			new Connector_Recipe__c(Id = row.Id, Webhook_Token_Hash__c = hashOf(token)),
+			new Integration_Builder_Recipe__c(Id = row.Id, Webhook_Token_Hash__c = hashOf(token)),
 			AccessLevel.USER_MODE
 		);
 		View result = view(row.Id);
@@ -265,15 +265,18 @@ public with sharing class ConnectorWebhooks {
 		if (cap == null || cap < 1 || cap > 5000) {
 			throw new ConnectorConnections.ConnectorException(BarnHelp.text('Connector', 'Connector_Webhook_ErrorCap'));
 		}
-		Connector_Recipe__c row = recipe(recipeId);
-		Database.update(new Connector_Recipe__c(Id = row.Id, Webhook_Hourly_Cap__c = cap), AccessLevel.USER_MODE);
+		Integration_Builder_Recipe__c row = recipe(recipeId);
+		Database.update(
+			new Integration_Builder_Recipe__c(Id = row.Id, Webhook_Hourly_Cap__c = cap),
+			AccessLevel.USER_MODE
+		);
 		return view(row.Id);
 	}
 
-	private static Connector_Recipe__c recipe(Id recipeId) {
-		List<Connector_Recipe__c> rows = [
+	private static Integration_Builder_Recipe__c recipe(Id recipeId) {
+		List<Integration_Builder_Recipe__c> rows = [
 			SELECT Id, Webhook_Token_Hash__c, Webhook_Hourly_Cap__c
-			FROM Connector_Recipe__c
+			FROM Integration_Builder_Recipe__c
 			WHERE Id = :recipeId
 			WITH USER_MODE
 			LIMIT 1
@@ -295,7 +298,7 @@ public with sharing class ConnectorWebhooks {
 	public static Boolean receivesWebhooks() {
 		return [
 				SELECT COUNT()
-				FROM Connector_Recipe__c
+				FROM Integration_Builder_Recipe__c
 				WHERE Trigger_Kind__c = :WEBHOOK AND Status__c != :ConnectorRecipes.DRAFT
 				WITH SYSTEM_MODE
 				LIMIT 1

@@ -209,7 +209,7 @@ retry it, only while it can still be undone, and a retry file may hold up to 10,
 You can retry again if some fixed rows are still rejected. Row numbers in a retry carry on
 after the original file's, so the first fixed row of an import of 200 rows is row 202.
 
-To check the tag, open one of the new households and look at **Created By Import Batch**.
+To check the tag, open one of the new households and look at **Created By Data Job**.
 It links back to the import.
 
 ## 4. Two People on One Row
@@ -1103,7 +1103,7 @@ For building a report on your imports.
 | Whether a file only matched existing records | Data Job | Match Only |
 | The records a row resolved to | Import Row | Household, Contact 1, Contact 2, Organization, Resulting Record, Second Resulting Record |
 | The control totals of a file | Data Job | Expected Count (and, with Fundraising, Expected Amount, File Amount) |
-| The import a record came from | Account, Contact (and Gift, with Fundraising) | Created By Import Batch |
+| The import a record came from | Account, Contact (and Gift, with Fundraising) | Created By Data Job |
 | Which templates are for a recurring file, and when each was last used | Import Template | Is Recurring, Source Name, Last Import Date |
 | When an import can be undone until | Data Job | Undo Deadline |
 | What an import changed on existing records, and what an undo kept | Import Journal | Phase, Entry Count, Entries |

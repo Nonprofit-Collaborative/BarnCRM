@@ -338,13 +338,14 @@ private class GivingDonationsTest {
 				Frequency__c = 'Monthly',
 				Start_Date__c = Date.today(),
 				Expected_Total__c = 100,
-				Installments_Planned__c = 1
+				Payments_Planned__c = 1
 			);
 			insert as user pledge;
 			CommitmentService.generateInstallments(new Set<Id>{ pledge.Id });
 			Gift__c paid = GivingTestDataFactory.buildGift(person.Id, 100);
 			paid.Commitment__c = pledge.Id;
-			paid.Installment__c = [SELECT Id FROM Installment__c WHERE Commitment__c = :pledge.Id LIMIT 1].Id;
+			paid.Scheduled_Payment__c = [SELECT Id FROM Scheduled_Payment__c WHERE Commitment__c = :pledge.Id LIMIT 1]
+			.Id;
 			paid.Payment_Reference__c = 'pay-full';
 			insert as user paid;
 			Assert.areEqual(

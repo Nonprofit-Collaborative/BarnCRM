@@ -170,9 +170,9 @@ public with sharing class ArchiveErasureJob implements Queueable {
 	private void savePending(List<ArchiveStore.Key> found) {
 		List<Object> pending = ArchiveCountSettle.removing(found);
 		if (jobId != null) {
-			Import_Batch__c job = [SELECT Operation_JSON__c FROM Import_Batch__c WHERE Id = :jobId WITH SYSTEM_MODE];
+			Data_Job__c job = [SELECT Operation_JSON__c FROM Data_Job__c WHERE Id = :jobId WITH SYSTEM_MODE];
 			Database.update(
-				new Import_Batch__c(
+				new Data_Job__c(
 					Id = jobId,
 					Operation_JSON__c = ArchiveCountSettle.withPending(job.Operation_JSON__c, pending)
 				),
@@ -180,7 +180,7 @@ public with sharing class ArchiveErasureJob implements Queueable {
 			);
 			return;
 		}
-		Import_Batch__c job = new Import_Batch__c(
+		Data_Job__c job = new Data_Job__c(
 			Operation__c = BigObjectArchiveJob.OPERATION_ARCHIVE,
 			Operation_JSON__c = JSON.serialize(
 				new Map<String, Object>{
@@ -211,10 +211,10 @@ public with sharing class ArchiveErasureJob implements Queueable {
 		if (jobId == null) {
 			return;
 		}
-		Import_Batch__c job = DataJobs.forFinish(jobId);
+		Data_Job__c job = DataJobs.forFinish(jobId);
 		String done = BarnHelp.text('AdminData', 'Core_ArchiveErasure_LogDone', new List<Object>{ deleted.format() });
 		Database.update(
-			new Import_Batch__c(
+			new Data_Job__c(
 				Id = jobId,
 				Rows_Deleted__c = deleted,
 				Status__c = failure == null ? ImportBatchService.STATUS_COMPLETE : ImportBatchService.STATUS_FAILED,

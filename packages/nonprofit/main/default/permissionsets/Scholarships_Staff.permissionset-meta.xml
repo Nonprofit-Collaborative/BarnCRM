@@ -265,32 +265,32 @@
   </fieldPermissions>
   <fieldPermissions>
     <editable>true</editable>
-    <field>Award_Payment__c.Scheduled_Date__c</field>
+    <field>Disbursement__c.Scheduled_Date__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>true</editable>
-    <field>Award_Payment__c.Paid_Date__c</field>
+    <field>Disbursement__c.Paid_Date__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>true</editable>
-    <field>Award_Payment__c.Payee_Name__c</field>
+    <field>Disbursement__c.Payee_Name__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>true</editable>
-    <field>Award_Payment__c.Payment_Method__c</field>
+    <field>Disbursement__c.Payment_Method__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>true</editable>
-    <field>Award_Payment__c.Reference__c</field>
+    <field>Disbursement__c.Reference__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>true</editable>
-    <field>Award_Payment__c.Exported_Date__c</field>
+    <field>Disbursement__c.Exported_Date__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
@@ -379,7 +379,7 @@
     <allowEdit>true</allowEdit>
     <allowRead>true</allowRead>
     <modifyAllRecords>false</modifyAllRecords>
-    <object>Award_Payment__c</object>
+    <object>Disbursement__c</object>
     <viewAllRecords>false</viewAllRecords>
   </objectPermissions>
   <objectPermissions>

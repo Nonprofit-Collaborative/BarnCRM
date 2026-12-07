@@ -434,9 +434,9 @@ public with sharing class ConnectorConnections {
 	 * was made from, or null for the base URL. Read in system mode: the row holds no key.
 	 */
 	public static String checkPathOf(String name) {
-		for (Connector_Connection__c row : [
+		for (Integration_Builder_Connection__c row : [
 			SELECT Check_Path__c
-			FROM Connector_Connection__c
+			FROM Integration_Builder_Connection__c
 			WHERE Name = :name
 			WITH SYSTEM_MODE
 			LIMIT 1
@@ -462,14 +462,16 @@ public with sharing class ConnectorConnections {
 		) {
 			throw new ConnectorException(BarnHelp.text('Connector', 'Connector_Error_CheckPath'));
 		}
-		List<Connector_Connection__c> rows = [
+		List<Integration_Builder_Connection__c> rows = [
 			SELECT Id
-			FROM Connector_Connection__c
+			FROM Integration_Builder_Connection__c
 			WHERE Name = :pair.name
 			WITH SYSTEM_MODE
 			LIMIT 1
 		];
-		Connector_Connection__c row = rows.isEmpty() ? new Connector_Connection__c(Name = pair.name) : rows[0];
+		Integration_Builder_Connection__c row = rows.isEmpty()
+			? new Integration_Builder_Connection__c(Name = pair.name)
+			: rows[0];
 		row.Check_Path__c = checked;
 		Database.upsert(row, AccessLevel.SYSTEM_MODE);
 	}
@@ -477,7 +479,7 @@ public with sharing class ConnectorConnections {
 	/** Removes what was kept beside a deleted connection. */
 	public static void forget(String name) {
 		Database.delete(
-			[SELECT Id FROM Connector_Connection__c WHERE Name = :name WITH SYSTEM_MODE LIMIT 10],
+			[SELECT Id FROM Integration_Builder_Connection__c WHERE Name = :name WITH SYSTEM_MODE LIMIT 10],
 			AccessLevel.SYSTEM_MODE
 		);
 	}
@@ -659,7 +661,7 @@ public with sharing class ConnectorConnections {
 	/** One Run Log row per replaced key: who and when, never the key. */
 	public static void journalKeyReplaced(ConnectorOrg.Pair pair) {
 		Database.insert(
-			new Merge_Journal__c(
+			new Job_Run__c(
 				Kind__c = JOURNAL_KIND,
 				Status__c = JOURNAL_STATUS,
 				Message__c = pair.label + ' (' + pair.name + ')'
@@ -698,9 +700,9 @@ public with sharing class ConnectorConnections {
 	public static List<String> keysReplacedSince(Integer days) {
 		DateTime since = DateTime.now().addDays(-days);
 		List<String> found = new List<String>();
-		for (Merge_Journal__c row : [
+		for (Job_Run__c row : [
 			SELECT Message__c
-			FROM Merge_Journal__c
+			FROM Job_Run__c
 			WHERE Kind__c = :JOURNAL_KIND AND Status__c = :JOURNAL_STATUS AND CreatedDate >= :since
 			WITH SYSTEM_MODE
 			ORDER BY CreatedDate DESC

@@ -175,14 +175,14 @@ private class AskPipelineControllerTest {
 
 			Assert.isTrue(result.success, 'Closed: ' + result.error);
 			Commitment__c pledge = [
-				SELECT Type__c, Expected_Total__c, Amount__c, Installments_Planned__c, Donor_Contact__c
+				SELECT Type__c, Expected_Total__c, Amount__c, Payments_Planned__c, Donor_Contact__c
 				FROM Commitment__c
 				WHERE Id = :result.commitmentId
 			];
 			Assert.areEqual('Pledge', pledge.Type__c, 'A pledge.');
 			Assert.areEqual(1000, pledge.Expected_Total__c, 'For the total.');
 			Assert.areEqual(333.33, pledge.Amount__c, 'In equal payments.');
-			Assert.areEqual(3, pledge.Installments_Planned__c, 'Three of them.');
+			Assert.areEqual(3, pledge.Payments_Planned__c, 'Three of them.');
 			Assert.areEqual(lee.Id, pledge.Donor_Contact__c, 'From the ask donor.');
 			Assert.areEqual(pledge.Id, [SELECT Commitment__c FROM Ask__c WHERE Id = :open.Id].Commitment__c, 'Linked.');
 		}

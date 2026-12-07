@@ -21,7 +21,7 @@ public with sharing class ArchiveToBigObject implements ArchiveDestination {
 		return null;
 	}
 
-	public Import_Batch__c start(ArchiveRun run) {
+	public Data_Job__c start(ArchiveRun run) {
 		String reason = unavailableReason();
 		if (reason != null) {
 			throw new ArchiveRules.ArchiveRuleException(reason);
@@ -30,7 +30,7 @@ public with sharing class ArchiveToBigObject implements ArchiveDestination {
 		Datetime now = Datetime.now();
 		// After a backup, records changed since it started are kept.
 		Datetime notChangedAfter = run.notChangedAfter ?? now;
-		Import_Batch__c job = new Import_Batch__c(
+		Data_Job__c job = new Data_Job__c(
 			Operation__c = BigObjectArchiveJob.OPERATION_ARCHIVE,
 			Operation_JSON__c = JSON.serialize(
 				new Map<String, Object>{

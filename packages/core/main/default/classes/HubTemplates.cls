@@ -52,7 +52,7 @@ public with sharing class HubTemplates {
 			if (!have.contains(text(t, 'key').toLowerCase())) {
 				rows.add(
 					owned(
-						new Hub_Document__c(
+						new Library_Document__c(
 							Name = text(t, 'name'),
 							Template_Key__c = text(t, 'key'),
 							Type__c = 'Policy',
@@ -112,7 +112,7 @@ public with sharing class HubTemplates {
 			rows.addAll(
 				[
 					SELECT Template_Key__c
-					FROM Hub_Document__c
+					FROM Library_Document__c
 					WHERE Template_Key__c != NULL
 					WITH SYSTEM_MODE
 				]
@@ -137,7 +137,7 @@ public with sharing class HubTemplates {
 			rows.addAll(
 				[
 					SELECT Template_Key__c
-					FROM Hub_Document__c
+					FROM Library_Document__c
 					WHERE Template_Key__c != NULL
 					WITH USER_MODE
 				]

@@ -36,7 +36,7 @@ private class OffPlatformSendBatchTest {
 			return;
 		}
 		public void afterSent(Id jobId, List<Id> sent, List<Id> waiting, List<String> failures) {
-			update as system new Import_Batch__c(
+			update as system new Data_Job__c(
 				Id = jobId,
 				Run_Log__c = 'sent ' + sent.size() + ', waiting ' + waiting.size() + ': ' + String.join(failures, ' | ')
 			);
@@ -54,8 +54,8 @@ private class OffPlatformSendBatchTest {
 		ModuleExtensions.stubForTest(OffPlatformDestination.class, 'Connector', null, true);
 	}
 
-	private static Import_Batch__c deleteJob() {
-		Import_Batch__c job = new Import_Batch__c(
+	private static Data_Job__c deleteJob() {
+		Data_Job__c job = new Data_Job__c(
 			Operation__c = 'Delete',
 			Status__c = ImportBatchService.STATUS_COMMITTING,
 			Run_Log__c = 'Started.',
@@ -110,13 +110,13 @@ private class OffPlatformSendBatchTest {
 		System.runAs(TestUsers.admin()) {
 			FakeDestination fake = install(null);
 			Id documentId = part();
-			Import_Batch__c job = deleteJob();
+			Data_Job__c job = deleteJob();
 			Test.startTest();
 			OffPlatformSendBatch.start(job.Id, new List<Id>{ documentId }, RecordingHandler.class);
 			Test.stopTest();
 
 			Assert.areEqual(new List<String>{ 'Contact-run-part-1.csv' }, fake.names, 'The part, named as in Files');
-			String log = [SELECT Run_Log__c FROM Import_Batch__c WHERE Id = :job.Id].Run_Log__c;
+			String log = [SELECT Run_Log__c FROM Data_Job__c WHERE Id = :job.Id].Run_Log__c;
 			// The platform trims a text field's trailing space on save.
 			Assert.areEqual('sent 1, waiting 0:', log.trim());
 		}
@@ -127,12 +127,12 @@ private class OffPlatformSendBatchTest {
 		System.runAs(TestUsers.admin()) {
 			install('The storage answered 403.');
 			Id documentId = part();
-			Import_Batch__c job = deleteJob();
+			Data_Job__c job = deleteJob();
 			Test.startTest();
 			OffPlatformSendBatch.start(job.Id, new List<Id>{ documentId }, RecordingHandler.class);
 			Test.stopTest();
 
-			String log = [SELECT Run_Log__c FROM Import_Batch__c WHERE Id = :job.Id].Run_Log__c;
+			String log = [SELECT Run_Log__c FROM Data_Job__c WHERE Id = :job.Id].Run_Log__c;
 			Assert.isTrue(log.startsWith('sent 0, waiting 1: '), log);
 			Assert.isTrue(log.contains('403'), 'The failure is handed on: ' + log);
 		}
@@ -141,7 +141,7 @@ private class OffPlatformSendBatchTest {
 	@IsTest
 	static void anArchiveDeletesNothingWhenAPartWasNotSent() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c job = deleteJob();
+			Data_Job__c job = deleteJob();
 			new BulkDeleteExportFinish()
 				.afterSent(
 					job.Id,
@@ -149,7 +149,7 @@ private class OffPlatformSendBatchTest {
 					new List<Id>{ part() },
 					new List<String>{ 'part-1: The storage answered 500.' }
 				);
-			Import_Batch__c after = [SELECT Status__c, Run_Log__c, Job_Id__c FROM Import_Batch__c WHERE Id = :job.Id];
+			Data_Job__c after = [SELECT Status__c, Run_Log__c, Job_Id__c FROM Data_Job__c WHERE Id = :job.Id];
 			Assert.areEqual(ImportBatchService.STATUS_FAILED, after.Status__c);
 			Assert.isNull(after.Job_Id__c, 'No delete started');
 			Assert.isTrue(after.Run_Log__c.contains('500'), after.Run_Log__c);

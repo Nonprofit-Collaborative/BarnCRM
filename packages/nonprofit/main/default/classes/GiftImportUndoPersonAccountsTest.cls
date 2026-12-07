@@ -43,7 +43,7 @@ private class GiftImportUndoPersonAccountsTest {
 				[
 					SELECT COUNT()
 					FROM Account
-					WHERE Created_By_Import_Batch__c = :batchId AND RecordTypeId IN :personTypes
+					WHERE Created_By_Data_Job__c = :batchId AND RecordTypeId IN :personTypes
 				],
 				'Three person accounts were imported.'
 			);

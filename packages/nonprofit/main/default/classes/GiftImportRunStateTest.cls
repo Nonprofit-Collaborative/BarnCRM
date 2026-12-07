@@ -15,7 +15,7 @@ private class GiftImportRunStateTest {
 	}
 
 	/** Runs each row as a chunk of its own, the state carried between them as the batch does. */
-	private static List<Import_Row__c> runInChunks(Import_Batch__c batch, Import_Template__c template, Boolean dryRun) {
+	private static List<Import_Row__c> runInChunks(Data_Job__c batch, Import_Template__c template, Boolean dryRun) {
 		ImportEntityProcessors.carriedState = null;
 		for (Import_Row__c row : ImportTestDataFactory.reload(batch.Id)) {
 			ImportRowProcessor.process(
@@ -29,7 +29,7 @@ private class GiftImportRunStateTest {
 		return [
 			SELECT Status__c, Error_Message__c
 			FROM Import_Row__c
-			WHERE Import_Batch__c = :batch.Id
+			WHERE Data_Job__c = :batch.Id
 			WITH SYSTEM_MODE
 			ORDER BY Row_Number__c
 		];
@@ -58,7 +58,7 @@ private class GiftImportRunStateTest {
 				mapping.serialize(),
 				ImportTemplateService.RULE_EMAIL
 			);
-			Import_Batch__c batch = ImportTestDataFactory.batch(template);
+			Data_Job__c batch = ImportTestDataFactory.batch(template);
 			List<Map<String, String>> rows = new List<Map<String, String>>();
 			// A repeat in chunks 2 and 4 finds the key chunk 1 stored, under the same check; chunks
 			// 3 and 5 are new gifts. A repeat asks less than a new gift, so like is compared with like.
@@ -108,8 +108,7 @@ private class GiftImportRunStateTest {
 				3,
 				// In no permission set, so read in system mode.
 				Database.countQueryWithBinds(
-					'SELECT COUNT() FROM Import_Row__c' +
-					' WHERE Import_Batch__c = :batchId AND Processor_Key__c != NULL',
+					'SELECT COUNT() FROM Import_Row__c' + ' WHERE Data_Job__c = :batchId AND Processor_Key__c != NULL',
 					new Map<String, Object>{ 'batchId' => batch.Id },
 					AccessLevel.SYSTEM_MODE
 				),
@@ -151,7 +150,7 @@ private class GiftImportRunStateTest {
 			);
 			template.Payment_Matching__c = DonationMatcher.NEVER_MATCH;
 			update template;
-			Import_Batch__c batch = ImportTestDataFactory.batch(template);
+			Data_Job__c batch = ImportTestDataFactory.batch(template);
 			List<Map<String, String>> rows = new List<Map<String, String>>();
 			for (String externalId : new List<String>{ 'order-1', 'ORDER-1' }) {
 				rows.add(
@@ -205,7 +204,8 @@ private class GiftImportRunStateTest {
 			Assert.isTrue(state.claimedInstallments.isEmpty(), 'No payments.');
 			Assert.isNull(state.settings, 'No matching values.');
 
-			String prefix = Installment__c.SObjectType.getDescribe(SObjectDescribeOptions.DEFERRED).getKeyPrefix();
+			String prefix = Scheduled_Payment__c.SObjectType.getDescribe(SObjectDescribeOptions.DEFERRED)
+				.getKeyPrefix();
 			state.claimedInstallments.add(Id.valueOf(prefix + '000000000001'));
 			state.carry();
 

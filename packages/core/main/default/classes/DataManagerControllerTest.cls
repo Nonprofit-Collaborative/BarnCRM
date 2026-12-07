@@ -237,7 +237,7 @@ private class DataManagerControllerTest {
 	@IsTest
 	static void backupRunsAreListedOnlyForSomeoneWhoMayRunBackups() {
 		System.runAs(TestUsers.admin()) {
-			insert as system new Import_Batch__c(
+			insert as system new Data_Job__c(
 				Operation__c = DataJobs.OPERATION_BACKUP,
 				Status__c = ImportBatchService.STATUS_COMPLETE,
 				Committed_By__c = UserInfo.getUserId(),
@@ -256,17 +256,17 @@ private class DataManagerControllerTest {
 	@IsTest
 	static void jobRunsAreListedNewestFirstWithTheirKindAndAtMostTenOfEachKind() {
 		System.runAs(TestUsers.admin()) {
-			List<Merge_Journal__c> rows = new List<Merge_Journal__c>();
+			List<Job_Run__c> rows = new List<Job_Run__c>();
 			for (Integer index = 0; index < DataManagerController.JOB_RUNS_SHOWN + 2; index++) {
 				rows.add(
-					new Merge_Journal__c(
+					new Job_Run__c(
 						Kind__c = MergeRuleService.KIND_MERGE,
 						Status__c = 'Merged',
 						Merged_Name__c = 'Merged ' + index
 					)
 				);
 			}
-			Merge_Journal__c migration = new Merge_Journal__c(
+			Job_Run__c migration = new Job_Run__c(
 				Kind__c = 'Migration',
 				Status__c = 'In Progress',
 				Processed__c = 40,
@@ -299,11 +299,11 @@ private class DataManagerControllerTest {
 	@IsTest
 	static void jobRunsAreNullForSomeoneWhoMayNotReadThem() {
 		System.runAs(TestUsers.admin()) {
-			insert as system new Merge_Journal__c(Kind__c = 'Migration', Status__c = 'Complete');
+			insert as system new Job_Run__c(Kind__c = 'Migration', Status__c = 'Complete');
 		}
 		System.runAs(TestUsers.standardUser('NoJobRuns')) {
 			List<DataManagerController.JobRun> runs = DataManagerController.getJobRuns();
-			if (Schema.SObjectType.Merge_Journal__c.isAccessible()) {
+			if (Schema.SObjectType.Job_Run__c.isAccessible()) {
 				Assert.isNotNull(runs, 'A reader gets a list');
 			} else {
 				Assert.isNull(runs, 'Someone who may not read job runs gets none, not an error');

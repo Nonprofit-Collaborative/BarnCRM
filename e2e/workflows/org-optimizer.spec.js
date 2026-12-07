@@ -16,7 +16,7 @@ test('Org Optimizer: count Field Usage for Contacts and save the counts', async 
   const since = sinceNow();
   data.sweep(
     'Contact counts saved by this test',
-    `SELECT Id FROM Field_Utilization_Snapshot__c WHERE Object_Name__c = 'Contact' AND CreatedDate >= ${since}`
+    `SELECT Id FROM Field_Usage_Snapshot__c WHERE Object_Name__c = 'Contact' AND CreatedDate >= ${since}`
   );
   // A new org may hold no people, and there is nothing to count then: the test adds one.
   data.sweepPeople(data.marker);
@@ -34,7 +34,7 @@ test('Org Optimizer: count Field Usage for Contacts and save the counts', async 
   await expect(notice).toContainText(/Saved [1-9]\d* counts\./, { timeout: 60_000 });
 
   const saved = api.query(
-    `SELECT Field_Name__c FROM Field_Utilization_Snapshot__c WHERE Object_Name__c = 'Contact' AND CreatedDate >= ${since}`
+    `SELECT Field_Name__c FROM Field_Usage_Snapshot__c WHERE Object_Name__c = 'Contact' AND CreatedDate >= ${since}`
   );
   expect(saved.length, 'the counts are saved as snapshots').toBeGreaterThan(0);
   await sf.expectHealthy(testInfo);

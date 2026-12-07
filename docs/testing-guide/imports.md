@@ -43,7 +43,7 @@ Cy,Dupe,cy.dupe@example.org,Active
 | 6 | Select **Preview**. | **Preview** is current on the path. Counts as big numbers: **Would create** 3, **Would update** 0, **Would match and change nothing** 1, **Would be rejected** 1. **Rows That Were Rejected** lists row 6 (Dee; the file's header line is row 1, so the fifth person is row 6) with a reason naming the missing last name ("Required value missing: last name..."). |
 | 7 | Search the org for "Testa Rivera". | No record found: the preview wrote nothing. |
 | 8 | Back on the Super Importer tab, select **Import All {n} Rows**. | "Working through the file. This page updates as it goes." shows, then **Results** is current on the path, with **Created** 3, **Updated** 0, **Matched, nothing changed** 1, **Rejected** 1, and the run log under **What Happened**. |
-| 9 | Open the new contact Testa Rivera from global search, then open their household. | The household exists and its **Created By Import Batch** field links to this import. |
+| 9 | Open the new contact Testa Rivera from global search, then open their household. | The household exists and its **Created By Data Job** field links to this import. |
 | 10 | Open Harper Garcia. | Unchanged: the matched row created nothing and cleared nothing (empty cells never clear a person's fields). |
 | 11 | Back on the Super Importer tab, open the **Download** menu (beside **Import Another File**, the main button) and select **Download Results**. | A CSV downloads with one line per file row and the columns **Row**, **Outcome**, **Reason**, **Person ID** (and the other ID columns) beside the file's own columns. Rows 2 to 4 read Created, row 5 Matched, row 6 Rejected with its reason (the header line is row 1). |
 

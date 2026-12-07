@@ -88,7 +88,7 @@ public with sharing class BulkDeleteController {
 			}
 			page.canSeeEveryone = DataJobs.canSeeEveryone();
 			for (
-				Import_Batch__c job : DataJobs.read(
+				Data_Job__c job : DataJobs.read(
 					JOB_FIELDS,
 					BulkDeleteService.OPERATION_DELETE,
 					null,
@@ -121,7 +121,7 @@ public with sharing class BulkDeleteController {
 		try {
 			FeatureSwitchService.requireOn(FeatureSwitchService.DATA_MANAGER);
 			requirePermission();
-			Import_Batch__c started = BulkDeleteService.start(queryJson, confirmedCount);
+			Data_Job__c started = BulkDeleteService.start(queryJson, confirmedCount);
 			return toView(requireJob(started.Id), true);
 		} catch (Exception caught) {
 			throw ERRORS.wrap(caught, 'Start a bulk delete');
@@ -143,7 +143,7 @@ public with sharing class BulkDeleteController {
 		try {
 			FeatureSwitchService.requireOn(FeatureSwitchService.DATA_MANAGER);
 			requirePermission();
-			Import_Batch__c started = BulkDeleteService.startArchive(
+			Data_Job__c started = BulkDeleteService.startArchive(
 				queryJson,
 				confirmedCount,
 				emptyConfirmedCount,
@@ -204,7 +204,7 @@ public with sharing class BulkDeleteController {
 		try {
 			FeatureSwitchService.requireOn(FeatureSwitchService.DATA_MANAGER);
 			requireDeletePermission();
-			Import_Batch__c started = BulkDeleteService.startFromFile(Id.valueOf(batchId), confirmedCount);
+			Data_Job__c started = BulkDeleteService.startFromFile(Id.valueOf(batchId), confirmedCount);
 			return toView(requireJob(started.Id), true);
 		} catch (Exception caught) {
 			throw ERRORS.wrap(caught, 'Start a delete by file');
@@ -228,7 +228,7 @@ public with sharing class BulkDeleteController {
 		try {
 			FeatureSwitchService.requireOn(FeatureSwitchService.DATA_MANAGER);
 			requireDeletePermission();
-			Import_Batch__c job = requireJob(jobId);
+			Data_Job__c job = requireJob(jobId);
 			BulkDeleteService.undo(job.Id, confirmedRecords);
 			return toView(requireJob(job.Id), false);
 		} catch (Exception caught) {
@@ -261,8 +261,8 @@ public with sharing class BulkDeleteController {
 		}
 	}
 
-	private static Import_Batch__c requireJob(String jobId) {
-		Import_Batch__c found = DataJobs.find(JOB_FIELDS, BulkDeleteService.OPERATION_DELETE, jobId);
+	private static Data_Job__c requireJob(String jobId) {
+		Data_Job__c found = DataJobs.find(JOB_FIELDS, BulkDeleteService.OPERATION_DELETE, jobId);
 		if (found == null) {
 			throw new BulkDeleteService.BulkDeleteException(
 				BarnHelp.text('Core', 'Core_BulkDelete_ErrorNotBulkDelete')
@@ -271,7 +271,7 @@ public with sharing class BulkDeleteController {
 		return found;
 	}
 
-	private static JobView toView(Import_Batch__c job, Boolean detail) {
+	private static JobView toView(Data_Job__c job, Boolean detail) {
 		DataJobs.State state = DataJobs.stateOf(job, detail);
 		JobView view = new JobView();
 		view.recordId = job.Id;

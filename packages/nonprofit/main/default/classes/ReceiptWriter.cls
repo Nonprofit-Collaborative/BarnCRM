@@ -6,7 +6,7 @@
  * Issued receipts and their files are read only to everyone, and the packaged
  * permission sets say so: no role, including BarnCRM Admin, holds Create, Edit or Delete on
  * `Receipt__c` or `Receipt_Number_Sequence__c`, and no Giving role holds them on the Run Log
- * (`Merge_Journal__c`), where a run is a row of Kind Receipt Run. A user mode write would
+ * (`Job_Run__c`), where a run is a row of Kind Receipt Run. A user mode write would
  * therefore fail for every user in every org, including the one issuing the receipt. The package
  * writes these records; a person never does, which is the point.
  *
@@ -44,13 +44,13 @@ public without sharing class ReceiptWriter {
 	}
 
 	/** A receipt run's Run Log row: always of Kind Receipt Run, set here so no caller can miss it. */
-	public static void insertRun(Merge_Journal__c run) {
+	public static void insertRun(Job_Run__c run) {
 		run.Kind__c = ReceiptRunService.KIND;
-		insert as system new List<Merge_Journal__c>{ run };
+		insert as system new List<Job_Run__c>{ run };
 	}
 
-	public static void updateRun(Merge_Journal__c run) {
-		update as system new List<Merge_Journal__c>{ run };
+	public static void updateRun(Job_Run__c run) {
+		update as system new List<Job_Run__c>{ run };
 	}
 
 	public static void insertSequence(Receipt_Number_Sequence__c sequence) {

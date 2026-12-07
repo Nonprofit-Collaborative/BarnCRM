@@ -20,47 +20,47 @@
   </classAccesses>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Hub_Document__c.Effective_Date__c</field>
+    <field>Library_Document__c.Effective_Date__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Hub_Document__c.Last_Reviewed_On__c</field>
+    <field>Library_Document__c.Last_Reviewed_On__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Hub_Document__c.Reminded_For__c</field>
+    <field>Library_Document__c.Reminded_For__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Hub_Document__c.Requires_Acknowledgment__c</field>
+    <field>Library_Document__c.Requires_Acknowledgment__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Hub_Document__c.Retired_On__c</field>
+    <field>Library_Document__c.Retired_On__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Hub_Document__c.Review_Date__c</field>
+    <field>Library_Document__c.Review_Date__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Hub_Document__c.Review_Months__c</field>
+    <field>Library_Document__c.Review_Months__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Hub_Document__c.Summary__c</field>
+    <field>Library_Document__c.Summary__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Hub_Document__c.Template_Key__c</field>
+    <field>Library_Document__c.Template_Key__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
@@ -455,7 +455,7 @@
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Hub_Document__c.Annual__c</field>
+    <field>Library_Document__c.Annual__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
@@ -640,7 +640,7 @@
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Hub_Document__c.Sample_Data__c</field>
+    <field>Library_Document__c.Sample_Data__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
@@ -669,7 +669,7 @@
     <allowEdit>false</allowEdit>
     <allowRead>true</allowRead>
     <modifyAllRecords>false</modifyAllRecords>
-    <object>Hub_Document__c</object>
+    <object>Library_Document__c</object>
     <viewAllRecords>false</viewAllRecords>
   </objectPermissions>
   <objectPermissions>
@@ -803,7 +803,7 @@
     <visibility>Visible</visibility>
   </tabSettings>
   <tabSettings>
-    <tab>Hub_Document__c</tab>
+    <tab>Library_Document__c</tab>
     <visibility>Visible</visibility>
   </tabSettings>
   <tabSettings>

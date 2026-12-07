@@ -13,7 +13,7 @@ public with sharing class ModuleDetectionService {
 	// detection-only: Giving package is optional
 	private static final String GIVING_APPEAL_OBJECT = 'Appeal__c';
 	// detection-only: the Import framework ships later in Core
-	private static final String IMPORT_BATCH_OBJECT = 'Import_Batch__c';
+	private static final String IMPORT_BATCH_OBJECT = 'Data_Job__c';
 
 	private static final String MODULE_CORE = 'Core';
 	private static final String MODULE_GIVING = 'Giving';

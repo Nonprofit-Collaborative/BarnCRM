@@ -90,7 +90,7 @@
 # WHAT THE STAGES COST, AND THE FAST DEFAULTS. About 36 stages, each followed by a 15 second
 # pause, cost about 9 minutes of sleep per run plus the submit and poll overhead of every
 # stage. The two faults that justified the split have since been explained by real defects
-# (the Account to Import_Batch__c order, which the order below fixes, and the unparseable
+# (the Account to Data_Job__c order, which the order below fixes, and the unparseable
 # custom metadata of 2026-09-22). So the defaults are now the fast settings: no pause
 # (STAGE_PAUSE_SECONDS=0) and every Core object in one request (DATA_MODEL_STAGES=combined),
 # falling back to one object per stage only when that request fails with no component error
@@ -795,9 +795,9 @@ fi
 #
 # ORDER. The stages run in dependency order, not alphabetical order. A lookup field can only
 # deploy once the object it points at exists, and one object per stage means nothing else in
-# the request can supply it. Alphabetical order put Account before Import_Batch__c, which
-# Account.Created_By_Import_Batch__c references, and a persistent org hid that for weeks
-# because Import_Batch__c was already there from an earlier run: the first fresh org failed on
+# the request can supply it. Alphabetical order put Account before Data_Job__c, which
+# Account.Created_By_Data_Job__c references, and a persistent org hid that for weeks
+# because Data_Job__c was already there from an earlier run: the first fresh org failed on
 # it (2026-09-23). The order is computed from each field's referenceTo, not written down, so an
 # object added later cannot reintroduce the same failure. Ties stay alphabetical, so the order
 # is stable run to run. Standard objects are always in the org already, so a reference to one

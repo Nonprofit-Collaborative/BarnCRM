@@ -32,7 +32,7 @@ private class PledgeReminderServiceTest {
 		Date today = Date.today();
 		PledgeReminderService.Counts counts = new PledgeReminderService.Counts();
 		List<PledgeReminderService.Planned> planned = PledgeReminderService.plan(
-			new List<Installment__c>{
+			new List<Scheduled_Payment__c>{
 				PledgeReminderTestData.inMemory(today.addDays(7), FAKE_DONOR),
 				PledgeReminderTestData.inMemory(today.addDays(8), FAKE_DONOR)
 			},
@@ -52,7 +52,7 @@ private class PledgeReminderServiceTest {
 		PledgeReminderService.Counts counts = new PledgeReminderService.Counts();
 		// 15 days overdue: the 7 day step is 8 days old, the 14 day step is 1 day old.
 		List<PledgeReminderService.Planned> planned = PledgeReminderService.plan(
-			new List<Installment__c>{ PledgeReminderTestData.inMemory(today.addDays(-15), FAKE_DONOR) },
+			new List<Scheduled_Payment__c>{ PledgeReminderTestData.inMemory(today.addDays(-15), FAKE_DONOR) },
 			ladder(),
 			today,
 			counts
@@ -69,7 +69,7 @@ private class PledgeReminderServiceTest {
 		PledgeReminderService.Counts counts = new PledgeReminderService.Counts();
 		// 200 days overdue: every step's day passed more than 14 days ago.
 		List<PledgeReminderService.Planned> planned = PledgeReminderService.plan(
-			new List<Installment__c>{ PledgeReminderTestData.inMemory(today.addDays(-200), FAKE_DONOR) },
+			new List<Scheduled_Payment__c>{ PledgeReminderTestData.inMemory(today.addDays(-200), FAKE_DONOR) },
 			ladder(),
 			today,
 			counts
@@ -86,7 +86,7 @@ private class PledgeReminderServiceTest {
 		PledgeReminderService.Counts counts = new PledgeReminderService.Counts();
 		Assert.isTrue(
 			PledgeReminderService.plan(
-					new List<Installment__c>{ PledgeReminderTestData.inMemory(today.addDays(7), FAKE_DONOR) },
+					new List<Scheduled_Payment__c>{ PledgeReminderTestData.inMemory(today.addDays(7), FAKE_DONOR) },
 					steps,
 					today,
 					counts
@@ -101,7 +101,7 @@ private class PledgeReminderServiceTest {
 		Date today = Date.today();
 		PledgeReminderService.Counts counts = new PledgeReminderService.Counts();
 		List<PledgeReminderService.Planned> planned = PledgeReminderService.plan(
-			new List<Installment__c>{ PledgeReminderTestData.inMemory(today.addDays(7), null) },
+			new List<Scheduled_Payment__c>{ PledgeReminderTestData.inMemory(today.addDays(7), null) },
 			ladder(),
 			today,
 			counts
@@ -146,7 +146,9 @@ private class PledgeReminderServiceTest {
 
 			Assert.isFalse(PledgeReminderService.isEnabled(), 'Off by default.');
 			PledgeReminderService.Counts counts = PledgeReminderService.process(
-				new List<Installment__c>{ PledgeReminderTestData.installmentDue(pledge.Id, Date.today().addDays(-7)) }
+				new List<Scheduled_Payment__c>{
+					PledgeReminderTestData.installmentDue(pledge.Id, Date.today().addDays(-7))
+				}
 			);
 
 			Assert.areEqual(0, counts.emails + counts.letters + counts.errors);
@@ -192,7 +194,7 @@ private class PledgeReminderServiceTest {
 			Commitment__c pledge = PledgeReminderTestData.insertPledge(donor.Id, 7);
 			RecordingEmailSender sender = new RecordingEmailSender();
 			PledgeReminderService.emailSender = sender;
-			List<Installment__c> due = new List<Installment__c>{
+			List<Scheduled_Payment__c> due = new List<Scheduled_Payment__c>{
 				PledgeReminderTestData.installmentDue(pledge.Id, Date.today().addDays(-7))
 			};
 
@@ -246,7 +248,7 @@ private class PledgeReminderServiceTest {
 			RecordingEmailSender sender = new RecordingEmailSender();
 			sender.failAt = new Set<Integer>{ 0 };
 			PledgeReminderService.emailSender = sender;
-			List<Installment__c> due = new List<Installment__c>{
+			List<Scheduled_Payment__c> due = new List<Scheduled_Payment__c>{
 				PledgeReminderTestData.installmentDue(pledge.Id, Date.today().addDays(-7))
 			};
 
@@ -282,7 +284,9 @@ private class PledgeReminderServiceTest {
 			PledgeReminderService.emailSender = sender;
 
 			PledgeReminderService.Counts counts = PledgeReminderService.process(
-				new List<Installment__c>{ PledgeReminderTestData.installmentDue(pledge.Id, Date.today().addDays(-7)) }
+				new List<Scheduled_Payment__c>{
+					PledgeReminderTestData.installmentDue(pledge.Id, Date.today().addDays(-7))
+				}
 			);
 
 			Assert.areEqual(1, counts.errors);
@@ -310,7 +314,9 @@ private class PledgeReminderServiceTest {
 			PledgeReminderService.emailSender = refusing();
 
 			PledgeReminderService.Counts counts = PledgeReminderService.process(
-				new List<Installment__c>{ PledgeReminderTestData.installmentDue(pledge.Id, Date.today().addDays(-7)) }
+				new List<Scheduled_Payment__c>{
+					PledgeReminderTestData.installmentDue(pledge.Id, Date.today().addDays(-7))
+				}
 			);
 
 			Assert.areEqual(1, counts.errors);
@@ -338,7 +344,9 @@ private class PledgeReminderServiceTest {
 			PledgeReminderService.emailSender = sender;
 
 			PledgeReminderService.process(
-				new List<Installment__c>{ PledgeReminderTestData.installmentDue(pledge.Id, Date.today().addDays(-7)) }
+				new List<Scheduled_Payment__c>{
+					PledgeReminderTestData.installmentDue(pledge.Id, Date.today().addDays(-7))
+				}
 			);
 
 			Message_Log__c row = [
@@ -360,7 +368,7 @@ private class PledgeReminderServiceTest {
 		};
 		PledgeReminderService.Counts counts = new PledgeReminderService.Counts();
 		List<PledgeReminderService.Planned> planned = PledgeReminderService.plan(
-			new List<Installment__c>{
+			new List<Scheduled_Payment__c>{
 				// Step day four days ago, still before the due date: fires.
 				PledgeReminderTestData.inMemory(today.addDays(3), FAKE_DONOR),
 				// Due today: a heads-up no longer applies.
@@ -387,7 +395,9 @@ private class PledgeReminderServiceTest {
 			PledgeReminderService.emailSender = sender;
 
 			PledgeReminderService.Counts counts = PledgeReminderService.process(
-				new List<Installment__c>{ PledgeReminderTestData.installmentDue(pledge.Id, Date.today().addDays(-7)) }
+				new List<Scheduled_Payment__c>{
+					PledgeReminderTestData.installmentDue(pledge.Id, Date.today().addDays(-7))
+				}
 			);
 
 			Assert.areEqual(0, counts.emails);
@@ -410,7 +420,9 @@ private class PledgeReminderServiceTest {
 			PledgeReminderService.emailSender = sender;
 
 			PledgeReminderService.Counts counts = PledgeReminderService.process(
-				new List<Installment__c>{ PledgeReminderTestData.installmentDue(pledge.Id, Date.today().addDays(-7)) }
+				new List<Scheduled_Payment__c>{
+					PledgeReminderTestData.installmentDue(pledge.Id, Date.today().addDays(-7))
+				}
 			);
 
 			Assert.areEqual(0, counts.emails);
@@ -435,7 +447,9 @@ private class PledgeReminderServiceTest {
 			update donor;
 			Commitment__c pledge = PledgeReminderTestData.insertPledge(donor.Id, 7);
 			PledgeReminderService.process(
-				new List<Installment__c>{ PledgeReminderTestData.installmentDue(pledge.Id, Date.today().addDays(-7)) }
+				new List<Scheduled_Payment__c>{
+					PledgeReminderTestData.installmentDue(pledge.Id, Date.today().addDays(-7))
+				}
 			);
 			Assert.areEqual(
 				'Queued',

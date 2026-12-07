@@ -17,7 +17,7 @@ private class OutboundFundsKitTest {
 		'cycles' => 'Award_Cycle__c',
 		'applications' => 'Award_Application__c',
 		'awards' => 'Award__c',
-		'disbursements' => 'Award_Payment__c',
+		'disbursements' => 'Disbursement__c',
 		'requirements' => 'Award_Requirement__c'
 	};
 

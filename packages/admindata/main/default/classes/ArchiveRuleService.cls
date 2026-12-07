@@ -148,7 +148,7 @@ public with sharing class ArchiveRuleService {
 	public static List<RunView> runs() {
 		List<RunView> result = new List<RunView>();
 		for (
-			Import_Batch__c job : DataJobs.read(
+			Data_Job__c job : DataJobs.read(
 				'Id, Name, Status__c, Started_At__c, Rows_Deleted__c, Rows_Created__c, Rows_Rejected__c, ' +
 				'Operation_JSON__c, Run_Log__c',
 				BigObjectArchiveJob.OPERATION_ARCHIVE,
@@ -235,7 +235,7 @@ public with sharing class ArchiveRuleService {
 	}
 
 	/** Runs a rule now, for at most the count the person typed from the preview. */
-	public static Import_Batch__c run(Id queryId, Integer confirmedCount) {
+	public static Data_Job__c run(Id queryId, Integer confirmedCount) {
 		requireAllowed();
 		Saved_Query__c query = readRule(queryId);
 		BulkDeleteService.Plan checked = BulkDeleteService.plan(query.Query_JSON__c);
@@ -416,7 +416,7 @@ public with sharing class ArchiveRuleService {
 	public static void recordSkipped(ArchiveRun run, Boolean scheduled, String line) {
 		Datetime now = Datetime.now();
 		Database.insert(
-			new Import_Batch__c(
+			new Data_Job__c(
 				Operation__c = BigObjectArchiveJob.OPERATION_ARCHIVE,
 				Operation_JSON__c = JSON.serialize(
 					new Map<String, Object>{
@@ -444,7 +444,7 @@ public with sharing class ArchiveRuleService {
 		);
 	}
 
-	private static Import_Batch__c start(
+	private static Data_Job__c start(
 		Saved_Query__c query,
 		BulkDeleteService.Plan checked,
 		Integer confirmedCount,

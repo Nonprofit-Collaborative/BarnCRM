@@ -97,11 +97,11 @@ private class ProgramRosterImportTest {
 		};
 	}
 
-	private static Import_Batch__c lastBatch;
+	private static Data_Job__c lastBatch;
 
 	/** Loads the rows with the shipped template as one chunk, committing. */
 	private static ImportRowProcessor.Outcome load(Import_Template__c shipped, List<Map<String, String>> values) {
-		Import_Batch__c batch = ImportTestDataFactory.batch(shipped);
+		Data_Job__c batch = ImportTestDataFactory.batch(shipped);
 		ImportTestDataFactory.rows(batch, values);
 		ImportBatchService.beginPass(batch.Id);
 		List<Import_Row__c> staged = ImportTestDataFactory.reload(batch.Id);
@@ -120,7 +120,7 @@ private class ProgramRosterImportTest {
 		for (Import_Row__c staged : [
 			SELECT Row_Number__c, Error_Message__c
 			FROM Import_Row__c
-			WHERE Import_Batch__c = :lastBatch.Id
+			WHERE Data_Job__c = :lastBatch.Id
 			WITH SYSTEM_MODE
 			ORDER BY Row_Number__c
 		]) {

@@ -49,7 +49,7 @@ public with sharing class GiftImportSelector {
 	 * The open installments of these donors or households due between these dates.
 	 * Read in the user's own mode: a pledge the user cannot see is not one they may pay.
 	 */
-	public static List<Installment__c> selectOpenInstallments(
+	public static List<Scheduled_Payment__c> selectOpenInstallments(
 		Set<Id> donorIds,
 		Set<Id> householdIds,
 		Date earliest,
@@ -65,7 +65,7 @@ public with sharing class GiftImportSelector {
 				Commitment__r.Donor_Contact__c,
 				Commitment__r.Donor_Account__c,
 				Commitment__r.Household__c
-			FROM Installment__c
+			FROM Scheduled_Payment__c
 			WHERE
 				Status__c IN ('Scheduled', 'Overdue', 'Partially paid')
 				AND Commitment__r.Status__c IN ('Active', 'Paused')

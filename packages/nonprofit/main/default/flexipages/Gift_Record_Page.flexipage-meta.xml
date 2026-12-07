@@ -59,7 +59,7 @@
     </itemInstances>
     <itemInstances>
       <fieldInstance>
-        <fieldItem>Record.Installment__c</fieldItem>
+        <fieldItem>Record.Scheduled_Payment__c</fieldItem>
         <identifier>RecordField_Installment</identifier>
       </fieldInstance>
     </itemInstances>

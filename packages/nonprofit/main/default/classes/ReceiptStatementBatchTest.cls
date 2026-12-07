@@ -27,7 +27,7 @@ private class ReceiptStatementBatchTest {
 					ReceiptTestDataFactory.plainCashGift(osei.Id, 400, Date.newInstance(YEAR, 5, 1))
 				};
 
-				Merge_Journal__c run = new Merge_Journal__c(
+				Job_Run__c run = new Job_Run__c(
 					Kind__c = ReceiptRunService.KIND,
 					Receipt_Type__c = ReceiptNumberSequence.TYPE_STATEMENT,
 					Statement_Year__c = YEAR,
@@ -65,9 +65,9 @@ private class ReceiptStatementBatchTest {
 				);
 				Assert.areEqual(400, totalByDonor.get(osei.AccountId), 'The other household totals its own year.');
 
-				Merge_Journal__c finished = [
+				Job_Run__c finished = [
 					SELECT Status__c, Processed__c, Produced__c, Errors__c, Finished__c
-					FROM Merge_Journal__c
+					FROM Job_Run__c
 					WHERE Id = :run.Id AND Kind__c = :ReceiptRunService.KIND
 				];
 				Assert.areEqual(
@@ -101,7 +101,7 @@ private class ReceiptStatementBatchTest {
 				Gift__c gift = ReceiptTestDataFactory.plainCashGift(reyes.Id, 100, Date.newInstance(YEAR, 2, 1));
 				insert gift;
 
-				Merge_Journal__c first = new Merge_Journal__c(
+				Job_Run__c first = new Job_Run__c(
 					Kind__c = ReceiptRunService.KIND,
 					Receipt_Type__c = ReceiptNumberSequence.TYPE_STATEMENT,
 					Statement_Year__c = YEAR,
@@ -110,8 +110,8 @@ private class ReceiptStatementBatchTest {
 					Produced__c = 0,
 					Errors__c = 0
 				);
-				Merge_Journal__c second = first.clone(false, true, false, false);
-				insert as system new List<Merge_Journal__c>{ first, second };
+				Job_Run__c second = first.clone(false, true, false, false);
+				insert as system new List<Job_Run__c>{ first, second };
 
 				Test.startTest();
 				Database.executeBatch(new ReceiptStatementBatch(YEAR, first.Id), ReceiptStatementBatch.SCOPE);
@@ -156,7 +156,7 @@ private class ReceiptStatementBatchTest {
 				fromTrust.Gift_Date__c = Date.newInstance(YEAR, 3, 1);
 				gifts.add(fromTrust);
 				insert gifts;
-				Merge_Journal__c run = new Merge_Journal__c(
+				Job_Run__c run = new Job_Run__c(
 					Kind__c = ReceiptRunService.KIND,
 					Receipt_Type__c = ReceiptNumberSequence.TYPE_STATEMENT,
 					Statement_Year__c = YEAR,
@@ -187,7 +187,7 @@ private class ReceiptStatementBatchTest {
 				);
 				Assert.areEqual(
 					ReceiptRunService.STATUS_COMPLETED,
-					[SELECT Status__c FROM Merge_Journal__c WHERE Id = :run.Id].Status__c,
+					[SELECT Status__c FROM Job_Run__c WHERE Id = :run.Id].Status__c,
 					'The second pass closes the run.'
 				);
 			}
@@ -210,12 +210,12 @@ private class ReceiptStatementBatchTest {
 			ReceiptTestDataFactory.setUpReceipting();
 
 			Test.startTest();
-			Merge_Journal__c run = ReceiptRunService.startStatementRun(YEAR);
+			Job_Run__c run = ReceiptRunService.startStatementRun(YEAR);
 			Test.stopTest();
 
-			Merge_Journal__c stored = [
+			Job_Run__c stored = [
 				SELECT Kind__c, Receipt_Type__c, Statement_Year__c, Status__c, Run_Id__c
-				FROM Merge_Journal__c
+				FROM Job_Run__c
 				WHERE Id = :run.Id
 			];
 			Assert.areEqual(ReceiptRunService.KIND, stored.Kind__c, 'A Run Log row of the receipt run kind.');

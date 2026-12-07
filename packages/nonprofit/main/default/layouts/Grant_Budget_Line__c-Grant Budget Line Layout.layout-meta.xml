@@ -50,7 +50,7 @@
     <fields>Type__c</fields>
     <fields>Amount__c</fields>
     <fields>Entry_Date__c</fields>
-    <relatedList>Grant_Fund_Entry__c.Budget_Line__c</relatedList>
+    <relatedList>Restricted_Fund_Entry__c.Budget_Line__c</relatedList>
   </relatedLists>
   <showEmailCheckbox>false</showEmailCheckbox>
   <showHighlightsPanel>false</showHighlightsPanel>

@@ -81,7 +81,7 @@ private class FundraisingHomeControllerTest {
 			Assert.areEqual(
 				new Set<String>{
 					'Ask__c',
-					'Installment__c',
+					'Scheduled_Payment__c',
 					'Fund__c',
 					'Appeal__c',
 					'Tribute__c',

@@ -56,7 +56,7 @@ private class BulkDeleteUndoTest {
 			);
 		}
 		insert people;
-		Import_Batch__c created = BulkDeleteService.createJob(BulkDeleteService.plan(VOLUNTEERS), count, count);
+		Data_Job__c created = BulkDeleteService.createJob(BulkDeleteService.plan(VOLUNTEERS), count, count);
 		BulkDeleteBatch job = new BulkDeleteBatch(created.Id);
 		List<SObject> scope = new List<SObject>();
 		Database.QueryLocatorIterator records = job.start(null).iterator();
@@ -68,10 +68,10 @@ private class BulkDeleteUndoTest {
 		return created.Id;
 	}
 
-	private static Import_Batch__c reread(Id jobId) {
+	private static Data_Job__c reread(Id jobId) {
 		return [
 			SELECT Status__c, Run_Log__c, Rows_Deleted__c
-			FROM Import_Batch__c
+			FROM Data_Job__c
 			WHERE Id = :jobId
 			WITH SYSTEM_MODE
 		];
@@ -110,14 +110,14 @@ private class BulkDeleteUndoTest {
 			Test.stopTest();
 
 			System.Assert.areEqual(199, [SELECT COUNT() FROM Contact], 'All but the purged one');
-			Import_Batch__c done = reread(jobId);
+			Data_Job__c done = reread(jobId);
 			System.Assert.areEqual(ImportBatchService.STATUS_UNDONE, done.Status__c, done.Run_Log__c);
 			System.Assert.isTrue(done.Run_Log__c.contains('198 brought back'), done.Run_Log__c);
 			List<Map<String, Object>> undone = new List<Map<String, Object>>();
 			for (Import_Journal__c page : [
 				SELECT Entries_JSON__c
 				FROM Import_Journal__c
-				WHERE Import_Batch__c = :jobId AND Phase__c = :ImportJournalService.PHASE_UNDO
+				WHERE Data_Job__c = :jobId AND Phase__c = :ImportJournalService.PHASE_UNDO
 			]) {
 				undone.addAll(ImportJournalService.entries(page));
 			}
@@ -154,7 +154,7 @@ private class BulkDeleteUndoTest {
 			insert people;
 			Id jobId;
 			System.runAs(deleter()) {
-				Import_Batch__c created = BulkDeleteService.createJob(BulkDeleteService.plan(VOLUNTEERS), 200, 200);
+				Data_Job__c created = BulkDeleteService.createJob(BulkDeleteService.plan(VOLUNTEERS), 200, 200);
 				jobId = created.Id;
 				BulkDeleteBatch job = new BulkDeleteBatch(created.Id);
 				List<SObject> scope = new List<SObject>();
@@ -203,9 +203,9 @@ private class BulkDeleteUndoTest {
 					System.Assert.isTrue(expected.getMessage().contains('20'), 'Names the count');
 				}
 			}
-			update new Import_Batch__c(Id = jobId, Status__c = ImportBatchService.STATUS_UNDONE);
+			update new Data_Job__c(Id = jobId, Status__c = ImportBatchService.STATUS_UNDONE);
 			System.Assert.isFalse(BulkDeleteService.undoPreview(jobId).allowed, 'Once only');
-			update new Import_Batch__c(
+			update new Data_Job__c(
 				Id = jobId,
 				Status__c = ImportBatchService.STATUS_COMPLETE,
 				Undo_Deadline__c = Datetime.now().addMinutes(-1)
@@ -220,7 +220,7 @@ private class BulkDeleteUndoTest {
 	@IsTest
 	static void aJobThatIsNotABulkDeleteIsNotFound() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c updateJob = new Import_Batch__c(
+			Data_Job__c updateJob = new Data_Job__c(
 				Operation__c = BulkUpdateService.OPERATION_UPDATE,
 				Status__c = ImportBatchService.STATUS_COMPLETE,
 				Is_Dry_Run__c = false,

@@ -559,9 +559,9 @@ public with sharing class BigObjectArchiveJob implements Queueable {
 	}
 
 	private void writeJob(Integer deleted) {
-		Import_Batch__c job = [
+		Data_Job__c job = [
 			SELECT Id, Run_Log__c, Rows_Deleted__c, Rows_Rejected__c, Operation_JSON__c
-			FROM Import_Batch__c
+			FROM Data_Job__c
 			WHERE Id = :jobId
 			WITH SYSTEM_MODE
 			LIMIT 1
@@ -616,7 +616,7 @@ public with sharing class BigObjectArchiveJob implements Queueable {
 			}
 		}
 		Database.update(
-			new Import_Batch__c(
+			new Data_Job__c(
 				Id = jobId,
 				Rows_Deleted__c = totalDeleted,
 				Rows_Rejected__c = rejected,
@@ -661,9 +661,9 @@ public with sharing class BigObjectArchiveJob implements Queueable {
 	 */
 	public static Set<String> running(String action, String key) {
 		Set<String> result = new Set<String>();
-		for (Import_Batch__c job : [
+		for (Data_Job__c job : [
 			SELECT Operation_JSON__c
-			FROM Import_Batch__c
+			FROM Data_Job__c
 			WHERE Operation__c = :OPERATION_ARCHIVE AND Status__c = :ImportBatchService.STATUS_COMMITTING
 			WITH SYSTEM_MODE
 			LIMIT 200
@@ -755,9 +755,9 @@ public with sharing class BigObjectArchiveJob implements Queueable {
 	/** Marks a job Failed with the run log line `line` and a reason, logging any failure to do so. Never throws. */
 	public static void fail(Id jobId, String line, String reason) {
 		try {
-			Import_Batch__c job = DataJobs.forFinish(jobId);
+			Data_Job__c job = DataJobs.forFinish(jobId);
 			Database.update(
-				new Import_Batch__c(
+				new Data_Job__c(
 					Id = jobId,
 					Status__c = ImportBatchService.STATUS_FAILED,
 					Completed_At__c = Datetime.now(),

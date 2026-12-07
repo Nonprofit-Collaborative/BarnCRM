@@ -23,7 +23,7 @@ public with sharing class AdminDigestSummary {
 		/** Limits at or above the threshold, one ready-made line each. */
 		public List<String> limits = new List<String>();
 		public Integer failedJobs = 0;
-		public List<Import_Batch__c> failedJobList = new List<Import_Batch__c>();
+		public List<Data_Job__c> failedJobList = new List<Data_Job__c>();
 		public Integer duplicatesWaiting = 0;
 		public Boolean duplicatesCapped = false;
 
@@ -86,7 +86,7 @@ public with sharing class AdminDigestSummary {
 					new List<Object>{ String.valueOf(summary.failedJobs) }
 				)
 			);
-			for (Import_Batch__c job : summary.failedJobList) {
+			for (Data_Job__c job : summary.failedJobList) {
 				lines.add('  ' + job.Name + ', ' + job.Operation__c + ': ' + base + '/' + job.Id);
 			}
 			Integer unlisted = summary.failedJobs - summary.failedJobList.size();
@@ -114,23 +114,23 @@ public with sharing class AdminDigestSummary {
 
 	private static Integer failedJobCount(Datetime after, Datetime upTo) {
 		// Zero, not an error, for an administrator who cannot read data jobs.
-		if (!Schema.SObjectType.Import_Batch__c.isAccessible()) {
+		if (!Schema.SObjectType.Data_Job__c.isAccessible()) {
 			return 0;
 		}
 		String failed = ImportBatchService.STATUS_FAILED;
 		return [
 			SELECT COUNT()
-			FROM Import_Batch__c
+			FROM Data_Job__c
 			WHERE Status__c = :failed AND LastModifiedDate > :after AND LastModifiedDate <= :upTo
 			WITH USER_MODE
 		];
 	}
 
-	private static List<Import_Batch__c> failedJobs(Datetime after, Datetime upTo) {
+	private static List<Data_Job__c> failedJobs(Datetime after, Datetime upTo) {
 		String failed = ImportBatchService.STATUS_FAILED;
 		return [
 			SELECT Id, Name, Operation__c
-			FROM Import_Batch__c
+			FROM Data_Job__c
 			WHERE Status__c = :failed AND LastModifiedDate > :after AND LastModifiedDate <= :upTo
 			WITH USER_MODE
 			ORDER BY LastModifiedDate DESC

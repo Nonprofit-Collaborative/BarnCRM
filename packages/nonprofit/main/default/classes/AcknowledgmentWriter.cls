@@ -45,13 +45,13 @@ public without sharing class AcknowledgmentWriter {
 	}
 
 	/** A run's Run Log row: always of Kind Acknowledgment Run, set here so no caller can miss it. */
-	public static void insertRun(Merge_Journal__c run) {
+	public static void insertRun(Job_Run__c run) {
 		run.Kind__c = AcknowledgmentRunService.KIND;
-		insert as system new List<Merge_Journal__c>{ run };
+		insert as system new List<Job_Run__c>{ run };
 	}
 
-	public static void updateRun(Merge_Journal__c run) {
-		update as system new List<Merge_Journal__c>{ run };
+	public static void updateRun(Job_Run__c run) {
+		update as system new List<Job_Run__c>{ run };
 	}
 
 	/**

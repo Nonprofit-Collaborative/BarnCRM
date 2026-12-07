@@ -138,9 +138,9 @@ private class NpcHouseholdConversionTest {
 			Assert.isTrue(lees[0].Is_Primary__c, 'as the primary member');
 			Assert.areEqual('Head', lees[0].Role__c, 'with the role the source holds');
 			Assert.areEqual(Date.newInstance(2020, 1, 1), lees[0].Start_Date__c, 'and its date');
-			for (Merge_Journal__c row : [
+			for (Job_Run__c row : [
 				SELECT Previous_Values__c
-				FROM Merge_Journal__c
+				FROM Job_Run__c
 				WITH SYSTEM_MODE
 			]) {
 				Assert.isTrue(row.Previous_Values__c.contains('Household_Model__c'), 'the model it had is journaled');
@@ -203,7 +203,7 @@ private class NpcHouseholdConversionTest {
 					'Not Restored',
 					[
 						SELECT Status__c
-						FROM Merge_Journal__c
+						FROM Job_Run__c
 						WHERE Account_Id__c = :String.valueOf(lee.Id)
 						WITH SYSTEM_MODE
 					]
@@ -212,9 +212,9 @@ private class NpcHouseholdConversionTest {
 				);
 			}
 			Assert.areEqual('Converted', after.get(kim.Id).Household_Model__c, 'Kim kept');
-			Merge_Journal__c kept = [
+			Job_Run__c kept = [
 				SELECT Status__c, Notes__c
-				FROM Merge_Journal__c
+				FROM Job_Run__c
 				WHERE Account_Id__c = :String.valueOf(kim.Id)
 				WITH SYSTEM_MODE
 			];

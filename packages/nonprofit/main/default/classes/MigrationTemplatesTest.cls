@@ -42,7 +42,7 @@ private without sharing class MigrationTemplatesTest {
 	};
 
 	private static Import_Template__c template;
-	private static Import_Batch__c batch;
+	private static Data_Job__c batch;
 	/** Who ran the import, so a test can ask what that user was allowed to write. */
 	private static User importer;
 	/** How the copied template stores people; a test in a person accounts org changes it. */
@@ -179,7 +179,7 @@ private without sharing class MigrationTemplatesTest {
 				Appeal__c,
 				Donor_Contact__c,
 				Donor_Account__c,
-				Created_By_Import_Batch__c,
+				Created_By_Data_Job__c,
 				(SELECT Fund__r.Name, Amount__c FROM Gift_Allocations__r ORDER BY Fund__r.Name)
 			FROM Gift__c
 			WITH SYSTEM_MODE
@@ -351,7 +351,7 @@ private without sharing class MigrationTemplatesTest {
 			Assert.areEqual('Card', card.Type__c, 'Credit Card is Card.');
 			Assert.areEqual('ch_3PqR1001', card.Payment_Reference__c, 'The payment identifier.');
 			Assert.areEqual(spring.Id, card.Appeal__c, 'The campaign is the appeal of that name.');
-			Assert.areEqual(batch.Id, card.Created_By_Import_Batch__c, 'Tagged for undo.');
+			Assert.areEqual(batch.Id, card.Created_By_Data_Job__c, 'Tagged for undo.');
 			Assert.areEqual(1, card.Gift_Allocations__r.size(), 'One designation, one allocation.');
 			Assert.areEqual('Scholarships', card.Gift_Allocations__r[0].Fund__r.Name, 'To the designated fund.');
 			Assert.areEqual(250, card.Gift_Allocations__r[0].Amount__c, 'For the whole gift.');

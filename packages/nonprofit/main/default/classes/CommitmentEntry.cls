@@ -47,7 +47,7 @@ public with sharing class CommitmentEntry {
 			Donor_Contact__c = donorContactId,
 			Donor_Account__c = donorAccountId,
 			Expected_Total__c = total.setScale(2),
-			Installments_Planned__c = payments,
+			Payments_Planned__c = payments,
 			Amount__c = (total / payments).setScale(2, System.RoundingMode.DOWN),
 			Frequency__c = frequency,
 			Start_Date__c = firstPaymentDate,

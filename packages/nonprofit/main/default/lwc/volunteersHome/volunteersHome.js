@@ -4,7 +4,7 @@ import { getObjectInfo } from 'lightning/uiObjectInfoApi';
 import { gql, graphql } from 'lightning/graphql';
 import getHome from '@salesforce/apex/VolunteersHomeController.getHome';
 import VOLUNTEER_JOB from '@salesforce/schema/Volunteer_Job__c';
-import IMPORT_BATCH from '@salesforce/schema/Import_Batch__c';
+import IMPORT_BATCH from '@salesforce/schema/Data_Job__c';
 import { iconFor } from 'c/barnIcons';
 import { tabPageReference } from 'c/barnTabs';
 import { helpText, isHelpLoaded, loadHelp } from 'c/barnHelpText';

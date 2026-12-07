@@ -8,7 +8,7 @@
 // Ask, New Commitment's preview and save, a gift's fund split, and a stewardship plan template
 // with a step.
 //
-// The Job History tests find each run's row (Core Merge_Journal__c, labeled Job Run, with
+// The Job History tests find each run's row (Core Job_Run__c, labeled Job Run, with
 // Kind__c) on the Job History tab in BarnCRM Fundraising and in the list view for its kind.
 // They skip when that tab is not in the org.
 
@@ -75,7 +75,7 @@ test('Giving: enter a gift batch with two gifts and create the gifts', async ({
     'gifts from the batch',
     `SELECT Id FROM Gift__c WHERE Donor_Contact__r.LastName = '${data.marker}'`
   );
-  data.sweep('batch lines', `SELECT Id FROM Gift_Batch_Row__c WHERE Gift_Batch__c = '${batch}'`);
+  data.sweep('batch lines', `SELECT Id FROM Gift_Batch_Line__c WHERE Gift_Batch__c = '${batch}'`);
 
   await openRecord(sf, APP, batch);
   const main = sf.main();
@@ -158,7 +158,7 @@ test('Giving: issue a receipt for a donor gift', async ({ sf, org, api, data }, 
 async function produceLetters(sf, api, data) {
   await useSetting(sf, data, 'Fundraising', 'Send thank-yous', true);
   const amount = 8000 + (Date.now() % 997) + 0.37;
-  data.create('Acknowledgment_Rule__c', {
+  data.create('Thank_You_Rule__c', {
     Name: data.marker,
     Order__c: 0,
     Active__c: true,
@@ -334,13 +334,13 @@ test('Giving: preview a pledge schedule on New Commitment and save it', async ({
   const commitment = await waitFor(
     () =>
       api.one(
-        `SELECT Id, Amount__c, Expected_Total__c, Installments_Planned__c FROM Commitment__c WHERE Donor_Contact__c = '${donor}'`
+        `SELECT Id, Amount__c, Expected_Total__c, Payments_Planned__c FROM Commitment__c WHERE Donor_Contact__c = '${donor}'`
       ),
     { timeout: 60_000, message: 'the saved commitment' }
   );
   expect(api.get(commitment, 'Expected_Total__c')).toBe(1200);
   expect(api.get(commitment, 'Amount__c')).toBe(300);
-  expect(api.get(commitment, 'Installments_Planned__c')).toBe(4);
+  expect(api.get(commitment, 'Payments_Planned__c')).toBe(4);
   // Saved, the screen opens the new commitment.
   await sf.page.waitForURL(new RegExp(commitment.Id.slice(0, 15)), { timeout: 60_000 });
   await sf.expectHealthy(testInfo);

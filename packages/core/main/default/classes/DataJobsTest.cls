@@ -34,7 +34,7 @@ private class DataJobsTest {
 	@IsTest
 	static void aJobsStateIsReadWithOneQuery() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c job = new Import_Batch__c(
+			Data_Job__c job = new Data_Job__c(
 				Operation__c = BulkUpdateService.OPERATION_UPDATE,
 				Status__c = ImportBatchService.STATUS_COMMITTING,
 				Is_Dry_Run__c = false,
@@ -58,7 +58,7 @@ private class DataJobsTest {
 	@IsTest
 	static void anUndoInProgressIsRunning() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c job = new Import_Batch__c(
+			Data_Job__c job = new Data_Job__c(
 				Operation__c = BulkUpdateService.OPERATION_UPDATE,
 				Status__c = ImportBatchService.STATUS_COMPLETE,
 				Is_Dry_Run__c = false,
@@ -87,7 +87,7 @@ private class DataJobsTest {
 			ImportUndoService.start(job.Id, ImportUndoService.preview(job.Id).total);
 			job = [
 				SELECT Id, Name, Operation__c, Status__c, Is_Dry_Run__c, Undo_Deadline__c, Job_Id__c
-				FROM Import_Batch__c
+				FROM Data_Job__c
 				WHERE Id = :job.Id
 			];
 			DataJobs.State state = DataJobs.stateOf(job, false);
@@ -100,7 +100,7 @@ private class DataJobsTest {
 	@IsTest
 	static void aJobWithNoRefusalsListsNone() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c job = new Import_Batch__c(
+			Data_Job__c job = new Data_Job__c(
 				Operation__c = BulkUpdateService.OPERATION_UPDATE,
 				Status__c = ImportBatchService.STATUS_COMPLETE
 			);
@@ -117,7 +117,7 @@ private class DataJobsTest {
 	@IsTest
 	static void theFinalRunLogKeepsItsLinesInOrder() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c job = new Import_Batch__c(Run_Log__c = 'Started.', Row_Count__c = 200);
+			Data_Job__c job = new Data_Job__c(Run_Log__c = 'Started.', Row_Count__c = 200);
 			String all = DataJobs.finalLog(job, 'Stopped.', 'Finished.', true, 150, true);
 			Assert.areEqual(
 				String.join(
@@ -136,7 +136,7 @@ private class DataJobsTest {
 				all
 			);
 
-			Import_Batch__c clean = new Import_Batch__c(Row_Count__c = 200);
+			Data_Job__c clean = new Data_Job__c(Row_Count__c = 200);
 			Assert.areEqual(
 				'Finished.',
 				DataJobs.finalLog(clean, null, 'Finished.', false, 150, false),
@@ -169,8 +169,8 @@ private class DataJobsTest {
 	@IsTest
 	static void runsListThePersonsOwnRunsNewestFirstWithWhatEachWasOf() {
 		System.runAs(TestUsers.admin()) {
-			insert as system new List<Import_Batch__c>{
-				new Import_Batch__c(
+			insert as system new List<Data_Job__c>{
+				new Data_Job__c(
 					Operation__c = DataJobs.OPERATION_BACKUP,
 					Status__c = ImportBatchService.STATUS_COMPLETE,
 					Started_At__c = Datetime.now().addHours(-1),
@@ -178,14 +178,14 @@ private class DataJobsTest {
 					Row_Count__c = 30,
 					Operation_JSON__c = '{"version":1,"name":"Volunteers"}'
 				),
-				new Import_Batch__c(
+				new Data_Job__c(
 					Operation__c = DataJobs.OPERATION_BACKUP,
 					Status__c = ImportBatchService.STATUS_COMMITTING,
 					Started_At__c = Datetime.now(),
 					Committed_By__c = UserInfo.getUserId(),
 					Operation_JSON__c = 'not json'
 				),
-				new Import_Batch__c(
+				new Data_Job__c(
 					Operation__c = BulkUpdateService.OPERATION_UPDATE,
 					Status__c = ImportBatchService.STATUS_COMPLETE,
 					Committed_By__c = UserInfo.getUserId()

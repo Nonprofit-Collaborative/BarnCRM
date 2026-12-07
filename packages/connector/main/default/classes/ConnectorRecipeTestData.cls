@@ -38,8 +38,8 @@ public class ConnectorRecipeTestData {
 	}
 
 	/** A recipe saved as it is; Active ones have the same definition and draft. */
-	public static Connector_Recipe__c recipe(String name, String document, Boolean active, String runAs) {
-		Connector_Recipe__c row = new Connector_Recipe__c(
+	public static Integration_Builder_Recipe__c recipe(String name, String document, Boolean active, String runAs) {
+		Integration_Builder_Recipe__c row = new Integration_Builder_Recipe__c(
 			Name = name,
 			Status__c = active ? ConnectorRunStore.ACTIVE : ConnectorRecipes.DRAFT,
 			Trigger_Kind__c = ConnectorRecipes.MANUAL,
@@ -58,8 +58,12 @@ public class ConnectorRecipeTestData {
 	}
 
 	/** A queued run of a recipe, as the runner reads it back. */
-	public static Connector_Run__c queuedRun(Connector_Recipe__c recipe, String inputJson, Boolean isTest) {
-		Connector_Run__c run = new Connector_Run__c(
+	public static Integration_Builder_Run__c queuedRun(
+		Integration_Builder_Recipe__c recipe,
+		String inputJson,
+		Boolean isTest
+	) {
+		Integration_Builder_Run__c run = new Integration_Builder_Run__c(
 			Recipe__c = recipe.Id,
 			Started_By__c = isTest ? 'Test' : 'Manual',
 			Ran_As__c = recipe.Run_As__c,
@@ -67,8 +71,8 @@ public class ConnectorRecipeTestData {
 			Input_JSON__c = inputJson,
 			Is_Test__c = isTest
 		);
-		ConnectorRunStore.queue(new List<Connector_Run__c>{ run });
-		for (Connector_Run__c queued : ConnectorRunStore.queued(50, ConnectorRunStore.ALL_RUN_AS, false)) {
+		ConnectorRunStore.queue(new List<Integration_Builder_Run__c>{ run });
+		for (Integration_Builder_Run__c queued : ConnectorRunStore.queued(50, ConnectorRunStore.ALL_RUN_AS, false)) {
 			if (queued.Id == run.Id) {
 				return queued;
 			}
@@ -77,7 +81,7 @@ public class ConnectorRecipeTestData {
 	}
 
 	/** Runs every queued run the way the runner's job does, in this transaction. */
-	public static Connector_Run__c runAll(Id runId) {
+	public static Integration_Builder_Run__c runAll(Id runId) {
 		ConnectorRunner.process(
 			ConnectorRunStore.queued(50, ConnectorRunStore.ALL_RUN_AS, false),
 			new ConnectorRunner.Guard()
@@ -92,7 +96,7 @@ public class ConnectorRecipeTestData {
 				State_JSON__c,
 				Step_Log_JSON__c,
 				Finished_At__c
-			FROM Connector_Run__c
+			FROM Integration_Builder_Run__c
 			WHERE Id = :runId
 			WITH SYSTEM_MODE
 		];

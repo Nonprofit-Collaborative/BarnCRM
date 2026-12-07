@@ -208,7 +208,7 @@ public with sharing class PledgeReminderController {
 			view.id = reminder.Id;
 			view.name = reminder.Name;
 			view.pledgeName = reminder.Commitment__r == null ? null : reminder.Commitment__r.Name;
-			view.installmentName = reminder.Installment__r == null ? null : reminder.Installment__r.Name;
+			view.installmentName = reminder.Scheduled_Payment__r == null ? null : reminder.Scheduled_Payment__r.Name;
 			view.stepName = reminder.Step_Name__c;
 			view.channel = reminder.Channel__c;
 			view.status = reminder.Status__c;

@@ -73,7 +73,7 @@ public with sharing class GiftImportProcessor implements ImportEntityProcessor {
 	 * Nothing is thrown: a failure belongs on the row it came from.
 	 */
 	public ImportEntityResult resolve(
-		Import_Batch__c batch,
+		Data_Job__c batch,
 		Import_Template__c template,
 		List<Import_Row__c> rows,
 		Map<Id, Map<String, Map<String, String>>> entitiesByRowId,
@@ -284,7 +284,7 @@ public with sharing class GiftImportProcessor implements ImportEntityProcessor {
 	 * A row whose external ID names a gift already in the org, or one an earlier row of this
 	 * chunk makes, is that gift: the row is Matched and the gift is not changed.
 	 */
-	private static void matchExternalIds(List<GiftImportRow> gifts, Import_Batch__c batch, Boolean dryRun) {
+	private static void matchExternalIds(List<GiftImportRow> gifts, Data_Job__c batch, Boolean dryRun) {
 		Id batchId = batch.Id;
 		Set<String> externalIds = new Set<String>();
 		for (GiftImportRow item : gifts) {
@@ -299,7 +299,7 @@ public with sharing class GiftImportProcessor implements ImportEntityProcessor {
 		Set<String> madeByThisRun = new Set<String>();
 		for (Gift__c gift : GiftImportIntegritySelector.selectByExternalIds(externalIds)) {
 			existing.put(gift.External_Id__c.toLowerCase(), gift.Id);
-			if (gift.Created_By_Import_Batch__c == batchId) {
+			if (gift.Created_By_Data_Job__c == batchId) {
 				madeByThisRun.add(gift.External_Id__c.toLowerCase());
 			}
 		}
@@ -346,7 +346,7 @@ public with sharing class GiftImportProcessor implements ImportEntityProcessor {
 	 * others with it, then the chosen fund or the split's parts. A row whose gift was saved but
 	 * whose allocations were not has its gift deleted, so it never leaves half a gift.
 	 */
-	private static void save(Import_Batch__c batch, List<GiftImportRow> gifts) {
+	private static void save(Data_Job__c batch, List<GiftImportRow> gifts) {
 		List<GiftImportRow> whole = new List<GiftImportRow>();
 		List<GiftImportRow> split = new List<GiftImportRow>();
 		for (GiftImportRow item : gifts) {
@@ -384,7 +384,7 @@ public with sharing class GiftImportProcessor implements ImportEntityProcessor {
 		return result;
 	}
 
-	private static void insertGifts(Import_Batch__c batch, List<GiftImportRow> gifts, Boolean split) {
+	private static void insertGifts(Data_Job__c batch, List<GiftImportRow> gifts, Boolean split) {
 		if (gifts.isEmpty()) {
 			return;
 		}
@@ -409,7 +409,7 @@ public with sharing class GiftImportProcessor implements ImportEntityProcessor {
 		}
 	}
 
-	private static Gift__c build(Import_Batch__c batch, GiftImportRow item) {
+	private static Gift__c build(Data_Job__c batch, GiftImportRow item) {
 		Gift__c gift = new Gift__c(
 			Donor_Contact__c = item.donorContactId,
 			Donor_Account__c = item.donorAccountId,
@@ -417,9 +417,9 @@ public with sharing class GiftImportProcessor implements ImportEntityProcessor {
 			Gift_Date__c = item.giftDate,
 			Status__c = STATUS_RECEIVED,
 			Appeal__c = item.appealId,
-			Installment__c = item.installmentId,
+			Scheduled_Payment__c = item.installmentId,
 			Commitment__c = item.commitmentId,
-			Created_By_Import_Batch__c = batch.Id
+			Created_By_Data_Job__c = batch.Id
 		);
 		for (Schema.SObjectField field : item.values.keySet()) {
 			gift.put(field, item.values.get(field));

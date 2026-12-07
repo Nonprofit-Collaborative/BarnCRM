@@ -277,9 +277,9 @@ public with sharing class MigrationKitService {
 			view.allDone = false;
 			return view;
 		}
-		Merge_Journal__c run = runFor(kitKey, false);
+		Job_Run__c run = runFor(kitKey, false);
 		State state = stateOf(run);
-		Map<String, Import_Batch__c> batches = latestBatches(run == null ? null : run.Id);
+		Map<String, Data_Job__c> batches = latestBatches(run == null ? null : run.Id);
 		MigrationKitExtension extension = extensionOf(kit);
 		List<Boolean> doneFlags = new List<Boolean>();
 		for (Step step : steps) {
@@ -312,7 +312,7 @@ public with sharing class MigrationKitService {
 		return view;
 	}
 
-	private static StepView stepView(Step step, Import_Batch__c batch, State state, Boolean priorDone) {
+	private static StepView stepView(Step step, Data_Job__c batch, State state, Boolean priorDone) {
 		StepView shown = new StepView();
 		shown.key = step.key;
 		shown.label = step.label;
@@ -361,7 +361,7 @@ public with sharing class MigrationKitService {
 	}
 
 	/** The verification numbers of a step. */
-	private static void verify(StepView shown, Step step, Import_Batch__c batch, MigrationKitExtension extension) {
+	private static void verify(StepView shown, Step step, Data_Job__c batch, MigrationKitExtension extension) {
 		MigrationCheck check = extension == null ? null : extension.verify(step.key);
 		Boolean checkAgrees = check == null || (check.source != null && check.source == check.done);
 		if (check != null) {
@@ -416,7 +416,7 @@ public with sharing class MigrationKitService {
 		Step step = stepNamed(kit, stepKey);
 		Source source = new Source(step);
 		Integer total = source.count();
-		Merge_Journal__c run = runFor(kitKey, true);
+		Job_Run__c run = runFor(kitKey, true);
 		if (total == 0) {
 			State state = stateOf(run);
 			state.done.put(step.key, true);
@@ -424,7 +424,7 @@ public with sharing class MigrationKitService {
 			return;
 		}
 		Import_Template__c template = templateFor(step.templateKey);
-		Import_Batch__c batch = ImportBatchService.create(
+		Data_Job__c batch = ImportBatchService.create(
 			template.Id,
 			null,
 			(kit.MasterLabel + ': ' + step.label).abbreviate(255),
@@ -434,7 +434,7 @@ public with sharing class MigrationKitService {
 			false
 		);
 		Database.update(
-			new Import_Batch__c(Id = batch.Id, Migration_Journal__c = run.Id, Migration_Step__c = step.key),
+			new Data_Job__c(Id = batch.Id, Migration_Run__c = run.Id, Migration_Step__c = step.key),
 			AccessLevel.USER_MODE
 		);
 		AsyncStarter.batch(
@@ -458,7 +458,7 @@ public with sharing class MigrationKitService {
 		if (done != true && !shown.canUnmark) {
 			throw refusal(BarnHelp.text('Migration', 'Migration_ErrorLaterStepDone'), null);
 		}
-		Merge_Journal__c run = runFor(kitKey, true);
+		Job_Run__c run = runFor(kitKey, true);
 		State state = stateOf(run);
 		if (done == true) {
 			state.done.put(stepKey, true);
@@ -482,7 +482,7 @@ public with sharing class MigrationKitService {
 		if (ticked == true && !current.allDone) {
 			throw refusal(BarnHelp.text('Migration', 'Migration_ErrorNotAllDone'), null);
 		}
-		Merge_Journal__c run = runFor(kitKey, true);
+		Job_Run__c run = runFor(kitKey, true);
 		State state = stateOf(run);
 		if (ticked == true) {
 			state.ticked.put(itemKey, true);
@@ -526,9 +526,9 @@ public with sharing class MigrationKitService {
 		if (step.links == null || rows.isEmpty()) {
 			return;
 		}
-		Map<String, Import_Batch__c> batches = latestBatches(runId);
+		Map<String, Data_Job__c> batches = latestBatches(runId);
 		for (Link link : step.links) {
-			Import_Batch__c earlier = batches.get(link.step);
+			Data_Job__c earlier = batches.get(link.step);
 			Map<String, String> valueByDigest = new Map<String, String>();
 			for (Map<String, Object> row : rows) {
 				String value = cell(row, link.column);
@@ -544,7 +544,7 @@ public with sharing class MigrationKitService {
 			for (Import_Row__c staged : [
 				SELECT Row_Key__c, Gift_Id__c
 				FROM Import_Row__c
-				WHERE Import_Batch__c = :earlier.Id AND Row_Key__c IN :valueByDigest.keySet() AND Gift_Id__c != NULL
+				WHERE Data_Job__c = :earlier.Id AND Row_Key__c IN :valueByDigest.keySet() AND Gift_Id__c != NULL
 				WITH SYSTEM_MODE
 			]) {
 				made.put(valueByDigest.get(staged.Row_Key__c), staged.Gift_Id__c);
@@ -593,10 +593,10 @@ public with sharing class MigrationKitService {
 
 	// ----------------------------------------------------------------------------------- run
 
-	private static Merge_Journal__c runFor(String kitKey, Boolean create) {
-		List<Merge_Journal__c> runs = [
+	private static Job_Run__c runFor(String kitKey, Boolean create) {
+		List<Job_Run__c> runs = [
 			SELECT Id, Status__c, State_JSON__c
-			FROM Merge_Journal__c
+			FROM Job_Run__c
 			WHERE Kind__c = :KIND_RUN AND Kit__c = :kitKey
 			WITH USER_MODE
 			ORDER BY CreatedDate DESC, Id DESC
@@ -605,12 +605,12 @@ public with sharing class MigrationKitService {
 		if (!runs.isEmpty() || create != true) {
 			return runs.isEmpty() ? null : runs[0];
 		}
-		Merge_Journal__c run = new Merge_Journal__c(Kind__c = KIND_RUN, Kit__c = kitKey, Status__c = IN_PROGRESS);
+		Job_Run__c run = new Job_Run__c(Kind__c = KIND_RUN, Kit__c = kitKey, Status__c = IN_PROGRESS);
 		Database.insert(run, AccessLevel.USER_MODE);
 		return run;
 	}
 
-	private static State stateOf(Merge_Journal__c run) {
+	private static State stateOf(Job_Run__c run) {
 		State state = new State();
 		if (run == null || String.isBlank(run.State_JSON__c)) {
 			return state;
@@ -625,27 +625,27 @@ public with sharing class MigrationKitService {
 		return state;
 	}
 
-	private static void save(Merge_Journal__c run, State state) {
+	private static void save(Job_Run__c run, State state) {
 		run.State_JSON__c = JSON.serialize(state);
-		Database.update(new Merge_Journal__c(Id = run.Id, State_JSON__c = run.State_JSON__c), AccessLevel.USER_MODE);
+		Database.update(new Job_Run__c(Id = run.Id, State_JSON__c = run.State_JSON__c), AccessLevel.USER_MODE);
 	}
 
 	/** Complete once every step is done and every item ticked; reopened otherwise. */
-	private static void syncStatus(Merge_Journal__c run, Boolean complete) {
+	private static void syncStatus(Job_Run__c run, Boolean complete) {
 		String status = complete ? RUN_COMPLETE : IN_PROGRESS;
 		if (run != null && run.Status__c != status) {
 			run.Status__c = status;
-			Database.update(new Merge_Journal__c(Id = run.Id, Status__c = status), AccessLevel.USER_MODE);
+			Database.update(new Job_Run__c(Id = run.Id, Status__c = status), AccessLevel.USER_MODE);
 		}
 	}
 
 	/** The latest Import Batch of each step of the run. */
-	private static Map<String, Import_Batch__c> latestBatches(Id runId) {
-		Map<String, Import_Batch__c> byStep = new Map<String, Import_Batch__c>();
+	private static Map<String, Data_Job__c> latestBatches(Id runId) {
+		Map<String, Data_Job__c> byStep = new Map<String, Data_Job__c>();
 		if (runId == null) {
 			return byStep;
 		}
-		for (Import_Batch__c batch : [
+		for (Data_Job__c batch : [
 			SELECT
 				Id,
 				Status__c,
@@ -655,8 +655,8 @@ public with sharing class MigrationKitService {
 				Rows_Updated__c,
 				Rows_Matched__c,
 				Rows_Rejected__c
-			FROM Import_Batch__c
-			WHERE Migration_Journal__c = :runId
+			FROM Data_Job__c
+			WHERE Migration_Run__c = :runId
 			WITH USER_MODE
 			ORDER BY CreatedDate DESC, Id DESC
 			LIMIT 500

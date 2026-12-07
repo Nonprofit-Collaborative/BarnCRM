@@ -100,13 +100,13 @@ private class ScholarshipsSampleDataTest {
 			);
 			Assert.areEqual(14, [SELECT COUNT() FROM Application_Review__c WITH SYSTEM_MODE], 'Fourteen reviews');
 			Assert.areEqual(3, [SELECT COUNT() FROM Award__c WITH SYSTEM_MODE], 'Three awards');
-			Assert.areEqual(5, [SELECT COUNT() FROM Award_Payment__c WITH SYSTEM_MODE], 'Five disbursements');
+			Assert.areEqual(5, [SELECT COUNT() FROM Disbursement__c WITH SYSTEM_MODE], 'Five disbursements');
 			Assert.areEqual(4, [SELECT COUNT() FROM Award_Requirement__c WITH SYSTEM_MODE], 'Four requirements');
 			Assert.areEqual(
 				2,
 				[
 					SELECT COUNT()
-					FROM Award_Payment__c
+					FROM Disbursement__c
 					WHERE Status__c = 'Paid'
 					WITH SYSTEM_MODE
 				],
@@ -164,7 +164,7 @@ private class ScholarshipsSampleDataTest {
 				'The sample applications went with their cycles'
 			);
 			Assert.areEqual(0, [SELECT COUNT() FROM Award__c WITH SYSTEM_MODE], 'The sample awards went too');
-			Assert.areEqual(0, [SELECT COUNT() FROM Award_Payment__c WITH SYSTEM_MODE], 'And their disbursements');
+			Assert.areEqual(0, [SELECT COUNT() FROM Disbursement__c WITH SYSTEM_MODE], 'And their disbursements');
 		}
 	}
 

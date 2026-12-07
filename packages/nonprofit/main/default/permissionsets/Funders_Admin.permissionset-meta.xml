@@ -49,12 +49,12 @@
   </classAccesses>
   <fieldPermissions>
     <editable>true</editable>
-    <field>Grant_Fund_Entry__c.Description__c</field>
+    <field>Restricted_Fund_Entry__c.Description__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>true</editable>
-    <field>Grant_Fund_Entry__c.Grant_Payment__c</field>
+    <field>Restricted_Fund_Entry__c.Grant_Payment__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
@@ -274,7 +274,7 @@
   </fieldPermissions>
   <fieldPermissions>
     <editable>true</editable>
-    <field>Grant_Fund_Entry__c.Budget_Line__c</field>
+    <field>Restricted_Fund_Entry__c.Budget_Line__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
@@ -313,7 +313,7 @@
     <allowEdit>true</allowEdit>
     <allowRead>true</allowRead>
     <modifyAllRecords>false</modifyAllRecords>
-    <object>Grant_Fund_Entry__c</object>
+    <object>Restricted_Fund_Entry__c</object>
     <viewAllRecords>false</viewAllRecords>
   </objectPermissions>
   <objectPermissions>

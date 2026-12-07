@@ -25,7 +25,7 @@ public with sharing class CommitmentSelector {
 				Start_Date__c,
 				End_Date__c,
 				Expected_Total__c,
-				Installments_Planned__c,
+				Payments_Planned__c,
 				Paid_To_Date__c,
 				Donor_Contact__c,
 				Donor_Account__c,
@@ -58,7 +58,7 @@ public with sharing class CommitmentSelector {
 					Start_Date__c,
 					End_Date__c,
 					Expected_Total__c,
-					Installments_Planned__c
+					Payments_Planned__c
 				FROM Commitment__c
 				WHERE
 					Type__c = :TYPE_RECURRING

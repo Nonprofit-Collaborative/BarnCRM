@@ -43,7 +43,7 @@ public with sharing class HubPolicy {
 	 */
 	public static Integer requestAcknowledgments(Id documentId, String groupName) {
 		requireManage();
-		Hub_Document__c document = document(documentId);
+		Library_Document__c document = document(documentId);
 		if (document.Status__c != 'Active' || document.Requires_Acknowledgment__c != true) {
 			throw new PolicyException(BarnHelp.text('CorporateHub', 'CorporateHub_Policy_NotAskable'));
 		}
@@ -57,7 +57,7 @@ public with sharing class HubPolicy {
 	 */
 	public static Integer requestFromBoard(Id documentId, Id boardId) {
 		requireManage();
-		Hub_Document__c document = document(documentId);
+		Library_Document__c document = document(documentId);
 		if (document.Status__c != 'Active' || document.Requires_Acknowledgment__c != true) {
 			throw new PolicyException(BarnHelp.text('CorporateHub', 'CorporateHub_Policy_NotAskable'));
 		}
@@ -71,7 +71,7 @@ public with sharing class HubPolicy {
 	/** The next version, Active from today; open requests superseded and asked again. */
 	public static void publishNewVersion(Id documentId) {
 		requireManage();
-		Hub_Document__c document = document(documentId);
+		Library_Document__c document = document(documentId);
 		Integer previous = document.Version__c == null ? 0 : document.Version__c.intValue();
 		Set<Id> userIds = new Set<Id>();
 		Set<Id> personIds = new Set<Id>();
@@ -99,7 +99,7 @@ public with sharing class HubPolicy {
 
 	/** Reviewed today, next review one interval on. Needs only edit access. */
 	public static void markReviewed(Id documentId) {
-		Hub_Document__c document = document(documentId);
+		Library_Document__c document = document(documentId);
 		Integer months = document.Review_Months__c == null ? 12 : document.Review_Months__c.intValue();
 		document.Last_Reviewed_On__c = Date.today();
 		document.Review_Date__c = Date.today().addMonths(Math.max(1, months));
@@ -109,7 +109,7 @@ public with sharing class HubPolicy {
 	/** Retired today; a retired document asks no one, so open requests are superseded. */
 	public static void retire(Id documentId) {
 		requireManage();
-		Hub_Document__c document = document(documentId);
+		Library_Document__c document = document(documentId);
 		document.Status__c = 'Retired';
 		document.Retired_On__c = Date.today();
 		update as user document;
@@ -155,7 +155,7 @@ public with sharing class HubPolicy {
 	}
 
 	/** Every request for the document's current version, outstanding first. */
-	public static List<Policy_Acknowledgment__c> currentRequests(Hub_Document__c document) {
+	public static List<Policy_Acknowledgment__c> currentRequests(Library_Document__c document) {
 		return [
 			SELECT Id, Status__c, Due_Date__c, Acknowledged_On__c, User__c, User__r.Name, Person__c, Person__r.Name
 			FROM Policy_Acknowledgment__c
@@ -166,7 +166,7 @@ public with sharing class HubPolicy {
 		];
 	}
 
-	public static Hub_Document__c document(Id documentId) {
+	public static Library_Document__c document(Id documentId) {
 		return [
 			SELECT
 				Id,
@@ -178,7 +178,7 @@ public with sharing class HubPolicy {
 				Review_Months__c,
 				Review_Date__c,
 				Effective_Date__c
-			FROM Hub_Document__c
+			FROM Library_Document__c
 			WHERE Id = :documentId
 			WITH USER_MODE
 		];
@@ -205,7 +205,7 @@ public with sharing class HubPolicy {
 	}
 
 	/** One request per person not yet asked for this version; users are notified. */
-	private static Integer ask(Hub_Document__c document, Set<Id> userIds, Set<Id> personIds) {
+	private static Integer ask(Library_Document__c document, Set<Id> userIds, Set<Id> personIds) {
 		Integer version = document.Version__c.intValue();
 		Set<String> asked = new Set<String>();
 		for (Policy_Acknowledgment__c row : [

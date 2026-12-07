@@ -117,7 +117,7 @@ private class FieldUtilizationControllerTest {
 			Assert.isTrue(chunk.failed.isEmpty(), 'Nothing failed.');
 			Assert.areEqual(
 				0,
-				[SELECT COUNT() FROM Field_Utilization_Snapshot__c],
+				[SELECT COUNT() FROM Field_Usage_Snapshot__c],
 				'Counting stores nothing until the counts are saved.'
 			);
 		}
@@ -246,9 +246,9 @@ private class FieldUtilizationControllerTest {
 			}
 
 			Assert.areEqual(1, saved, 'One row saved.');
-			List<Field_Utilization_Snapshot__c> rows = [
+			List<Field_Usage_Snapshot__c> rows = [
 				SELECT Field_Name__c, Field_Label__c, Filled_Count__c, Record_Count__c, Taken_At__c
-				FROM Field_Utilization_Snapshot__c
+				FROM Field_Usage_Snapshot__c
 			];
 			Assert.areEqual(REASON, rows[0].Field_Name__c, 'The field, by API name.');
 			Assert.areEqual(
@@ -279,9 +279,9 @@ private class FieldUtilizationControllerTest {
 			}
 
 			Assert.areEqual(1, saved, 'Only the row describe knows, with records, is saved.');
-			Field_Utilization_Snapshot__c only = [
+			Field_Usage_Snapshot__c only = [
 				SELECT Filled_Count__c, Record_Count__c
-				FROM Field_Utilization_Snapshot__c
+				FROM Field_Usage_Snapshot__c
 			];
 			Assert.areEqual(200, only.Filled_Count__c, 'Never above the record count.');
 		}
@@ -369,7 +369,7 @@ private class FieldUtilizationControllerTest {
 			Assert.isTrue(offered.contains(DISMISSAL), 'A custom object.');
 			Assert.isFalse(
 				offered.contains(
-					Field_Utilization_Snapshot__c.SObjectType.getDescribe(SObjectDescribeOptions.DEFERRED).getName()
+					Field_Usage_Snapshot__c.SObjectType.getDescribe(SObjectDescribeOptions.DEFERRED).getName()
 				),
 				'Never its own snapshots.'
 			);
@@ -386,19 +386,13 @@ private class FieldUtilizationControllerTest {
 	static void formulaAndAutomaticFieldsAreLeftOutButCheckboxesAreCounted() {
 		System.runAs(TestUsers.adminWith('Org_Optimizer_Admin')) {
 			Set<String> counted = FieldUtilizationService.countableFieldsByName(
-					Field_Utilization_Snapshot__c.SObjectType.getDescribe(SObjectDescribeOptions.DEFERRED)
+					Field_Usage_Snapshot__c.SObjectType.getDescribe(SObjectDescribeOptions.DEFERRED)
 				)
 				.keySet();
+			Assert.isTrue(counted.contains(Field_Usage_Snapshot__c.Field_Name__c.getDescribe().getName()), 'Text.');
+			Assert.isFalse(counted.contains(Field_Usage_Snapshot__c.Fill_Rate__c.getDescribe().getName()), 'Formula.');
 			Assert.isTrue(
-				counted.contains(Field_Utilization_Snapshot__c.Field_Name__c.getDescribe().getName()),
-				'Text.'
-			);
-			Assert.isFalse(
-				counted.contains(Field_Utilization_Snapshot__c.Fill_Rate__c.getDescribe().getName()),
-				'Formula.'
-			);
-			Assert.isTrue(
-				counted.contains(Field_Utilization_Snapshot__c.Sampled__c.getDescribe().getName()),
+				counted.contains(Field_Usage_Snapshot__c.Sampled__c.getDescribe().getName()),
 				'Checkbox, for its default.'
 			);
 			Assert.isFalse(counted.contains('Name'), 'Auto number.');
@@ -418,7 +412,7 @@ private class FieldUtilizationControllerTest {
 			'May be left empty.'
 		);
 		Assert.isFalse(
-			FieldUtilizationService.isRequired(Import_Batch__c.Is_Dry_Run__c.getDescribe()),
+			FieldUtilizationService.isRequired(Data_Job__c.Is_Dry_Run__c.getDescribe()),
 			'A checkbox is never empty but is never called required.'
 		);
 	}
@@ -516,16 +510,16 @@ private class FieldUtilizationControllerTest {
 
 	@IsTest
 	static void picklistAndCheckboxDefaultsAreCountedAtDefault() {
-		String batchObject = Import_Batch__c.SObjectType.getDescribe(SObjectDescribeOptions.DEFERRED).getName();
-		String status = Import_Batch__c.Status__c.getDescribe().getName();
-		String dryRun = Import_Batch__c.Is_Dry_Run__c.getDescribe().getName();
-		String fileName = Import_Batch__c.File_Name__c.getDescribe().getName();
+		String batchObject = Data_Job__c.SObjectType.getDescribe(SObjectDescribeOptions.DEFERRED).getName();
+		String status = Data_Job__c.Status__c.getDescribe().getName();
+		String dryRun = Data_Job__c.Is_Dry_Run__c.getDescribe().getName();
+		String fileName = Data_Job__c.File_Name__c.getDescribe().getName();
 		System.runAs(TestUsers.adminWith('Org_Optimizer_Admin')) {
 			FieldUtilizationController.Chunk chunk;
 			System.runAs(maria()) {
-				List<Import_Batch__c> batches = new List<Import_Batch__c>();
+				List<Data_Job__c> batches = new List<Data_Job__c>();
 				for (Integer i = 0; i < 10; i++) {
-					Import_Batch__c batch = new Import_Batch__c(File_Name__c = 'gifts' + i);
+					Data_Job__c batch = new Data_Job__c(File_Name__c = 'gifts' + i);
 					if (i >= 4) {
 						batch.Status__c = 'Complete';
 					}
@@ -569,13 +563,8 @@ private class FieldUtilizationControllerTest {
 	private static final Datetime FIRST_OF_MONTH = Datetime.newInstanceGmt(2026, 10, 1, 9, 0, 10);
 
 	/** One saved row for the dismissal object, taken at the given time. */
-	private static Field_Utilization_Snapshot__c savedRow(
-		Datetime takenAt,
-		String fieldName,
-		Integer filled,
-		Integer total
-	) {
-		return new Field_Utilization_Snapshot__c(
+	private static Field_Usage_Snapshot__c savedRow(Datetime takenAt, String fieldName, Integer filled, Integer total) {
+		return new Field_Usage_Snapshot__c(
 			Object_Name__c = DISMISSAL,
 			Field_Name__c = fieldName,
 			Field_Label__c = fieldName,
@@ -591,7 +580,7 @@ private class FieldUtilizationControllerTest {
 			User person = maria();
 			FieldUtilizationController.History listed;
 			System.runAs(person) {
-				insert new List<Field_Utilization_Snapshot__c>{
+				insert new List<Field_Usage_Snapshot__c>{
 					savedRow(FIRST_OF_MONTH, REASON, 60, 100),
 					savedRow(FIRST_OF_MONTH, 'Other_Field', 40, 100),
 					savedRow(FIRST_OF_MONTH.addSeconds(30), REASON, 80, 100),
@@ -627,7 +616,7 @@ private class FieldUtilizationControllerTest {
 		System.runAs(TestUsers.adminWith('Org_Optimizer_Admin')) {
 			FieldUtilizationController.History listed;
 			System.runAs(maria()) {
-				List<Field_Utilization_Snapshot__c> rows = new List<Field_Utilization_Snapshot__c>();
+				List<Field_Usage_Snapshot__c> rows = new List<Field_Usage_Snapshot__c>();
 				for (Integer hour = 0; hour < 52; hour++) {
 					rows.add(savedRow(FIRST_OF_MONTH.addHours(hour), REASON, 1, 2));
 				}
@@ -659,7 +648,7 @@ private class FieldUtilizationControllerTest {
 			List<FieldUtilizationController.CountRow> rows;
 			List<FieldUtilizationController.CountRow> none;
 			System.runAs(maria()) {
-				insert new List<Field_Utilization_Snapshot__c>{
+				insert new List<Field_Usage_Snapshot__c>{
 					savedRow(FIRST_OF_MONTH, REASON, 60, 100),
 					savedRow(FIRST_OF_MONTH.addDays(1), REASON, 90, 100)
 				};
@@ -679,7 +668,7 @@ private class FieldUtilizationControllerTest {
 		System.runAs(TestUsers.adminWith('Org_Optimizer_Admin')) {
 			Integer deleted;
 			System.runAs(maria()) {
-				insert new List<Field_Utilization_Snapshot__c>{
+				insert new List<Field_Usage_Snapshot__c>{
 					savedRow(FIRST_OF_MONTH, REASON, 60, 100),
 					savedRow(FIRST_OF_MONTH, 'Other_Field', 40, 100),
 					savedRow(FIRST_OF_MONTH.addDays(1), REASON, 90, 100)
@@ -690,9 +679,9 @@ private class FieldUtilizationControllerTest {
 			}
 
 			Assert.areEqual(2, deleted, 'Both rows of the save.');
-			List<Field_Utilization_Snapshot__c> left = [
+			List<Field_Usage_Snapshot__c> left = [
 				SELECT Taken_At__c
-				FROM Field_Utilization_Snapshot__c
+				FROM Field_Usage_Snapshot__c
 			];
 			Assert.areEqual(1, left.size(), 'The other save is untouched.');
 			Assert.areEqual(FIRST_OF_MONTH.addDays(1), left[0].Taken_At__c, 'The later save.');
@@ -720,7 +709,7 @@ private class FieldUtilizationControllerTest {
 				refusal,
 				'Refused without delete access.'
 			);
-			Assert.areEqual(1, [SELECT COUNT() FROM Field_Utilization_Snapshot__c], 'Nothing was deleted.');
+			Assert.areEqual(1, [SELECT COUNT() FROM Field_Usage_Snapshot__c], 'Nothing was deleted.');
 		}
 	}
 

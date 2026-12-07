@@ -16,37 +16,37 @@
   </classAccesses>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Acknowledgment_Rule__c.Active__c</field>
+    <field>Thank_You_Rule__c.Active__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Acknowledgment_Rule__c.Appeal__c</field>
+    <field>Thank_You_Rule__c.Appeal__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Acknowledgment_Rule__c.Email_Template__c</field>
+    <field>Thank_You_Rule__c.Email_Template__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Acknowledgment_Rule__c.First_Gift_Only__c</field>
+    <field>Thank_You_Rule__c.First_Gift_Only__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Acknowledgment_Rule__c.Gift_Type__c</field>
+    <field>Thank_You_Rule__c.Gift_Type__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Acknowledgment_Rule__c.Maximum_Amount__c</field>
+    <field>Thank_You_Rule__c.Maximum_Amount__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Acknowledgment_Rule__c.Minimum_Amount__c</field>
+    <field>Thank_You_Rule__c.Minimum_Amount__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
@@ -149,7 +149,7 @@
     <allowEdit>false</allowEdit>
     <allowRead>true</allowRead>
     <modifyAllRecords>false</modifyAllRecords>
-    <object>Acknowledgment_Rule__c</object>
+    <object>Thank_You_Rule__c</object>
     <viewAllRecords>false</viewAllRecords>
   </objectPermissions>
   <objectPermissions>

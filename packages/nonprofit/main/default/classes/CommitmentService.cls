@@ -75,10 +75,10 @@ public with sharing class CommitmentService {
 				TYPE_PLEDGE.equals(commitment.Type__c) &&
 				commitment.Expected_Total__c == null &&
 				commitment.Amount__c != null &&
-				commitment.Installments_Planned__c != null &&
-				commitment.Installments_Planned__c > 0
+				commitment.Payments_Planned__c != null &&
+				commitment.Payments_Planned__c > 0
 			) {
-				commitment.Expected_Total__c = (commitment.Amount__c * commitment.Installments_Planned__c).setScale(2);
+				commitment.Expected_Total__c = (commitment.Amount__c * commitment.Payments_Planned__c).setScale(2);
 			}
 		}
 	}
@@ -106,7 +106,7 @@ public with sharing class CommitmentService {
 				previous.Type__c == commitment.Type__c &&
 				previous.Amount__c == commitment.Amount__c &&
 				previous.Expected_Total__c == commitment.Expected_Total__c &&
-				previous.Installments_Planned__c == commitment.Installments_Planned__c
+				previous.Payments_Planned__c == commitment.Payments_Planned__c
 			) {
 				continue;
 			}
@@ -132,8 +132,8 @@ public with sharing class CommitmentService {
 	 * Nothing is queried and nothing is saved, so the same method serves the preview on
 	 * screen and the generation behind it.
 	 */
-	public static List<Installment__c> buildSchedule(Commitment__c commitment) {
-		List<Installment__c> plan = new List<Installment__c>();
+	public static List<Scheduled_Payment__c> buildSchedule(Commitment__c commitment) {
+		List<Scheduled_Payment__c> plan = new List<Scheduled_Payment__c>();
 		if (commitment == null || commitment.Amount__c == null || commitment.Start_Date__c == null) {
 			return plan;
 		}
@@ -150,7 +150,7 @@ public with sharing class CommitmentService {
 				break;
 			}
 			plan.add(
-				new Installment__c(
+				new Scheduled_Payment__c(
 					Commitment__c = commitment.Id,
 					Sequence__c = index + 1,
 					Due_Date__c = dueDate,
@@ -200,8 +200,8 @@ public with sharing class CommitmentService {
 	 */
 	public static Integer plannedCount(Commitment__c commitment) {
 		if (TYPE_PLEDGE.equals(commitment.Type__c)) {
-			if (commitment.Installments_Planned__c != null && commitment.Installments_Planned__c > 0) {
-				return Math.min(commitment.Installments_Planned__c.intValue(), MAX_SCHEDULE_LENGTH);
+			if (commitment.Payments_Planned__c != null && commitment.Payments_Planned__c > 0) {
+				return Math.min(commitment.Payments_Planned__c.intValue(), MAX_SCHEDULE_LENGTH);
 			}
 			if (commitment.Expected_Total__c != null && commitment.Expected_Total__c > 0) {
 				Decimal divided = commitment.Expected_Total__c / commitment.Amount__c;
@@ -291,28 +291,28 @@ public with sharing class CommitmentService {
 			return;
 		}
 		List<Commitment__c> commitments = new CommitmentSelector().selectByIds(commitmentIds);
-		Map<Id, List<Installment__c>> existingByCommitment = groupByCommitment(
+		Map<Id, List<Scheduled_Payment__c>> existingByCommitment = groupByCommitment(
 			new InstallmentSelector().selectByCommitmentIds(commitmentIds)
 		);
 
-		List<Installment__c> toInsert = new List<Installment__c>();
-		List<Installment__c> toUpdate = new List<Installment__c>();
-		List<Installment__c> toDelete = new List<Installment__c>();
+		List<Scheduled_Payment__c> toInsert = new List<Scheduled_Payment__c>();
+		List<Scheduled_Payment__c> toUpdate = new List<Scheduled_Payment__c>();
+		List<Scheduled_Payment__c> toDelete = new List<Scheduled_Payment__c>();
 
 		for (Commitment__c commitment : commitments) {
 			if (STATUS_CANCELLED.equals(commitment.Status__c) || STATUS_PAUSED.equals(commitment.Status__c)) {
 				continue;
 			}
-			List<Installment__c> plan = buildSchedule(commitment);
-			Map<Integer, Installment__c> existingBySequence = new Map<Integer, Installment__c>();
-			List<Installment__c> existing = existingByCommitment.get(commitment.Id);
+			List<Scheduled_Payment__c> plan = buildSchedule(commitment);
+			Map<Integer, Scheduled_Payment__c> existingBySequence = new Map<Integer, Scheduled_Payment__c>();
+			List<Scheduled_Payment__c> existing = existingByCommitment.get(commitment.Id);
 			if (existing != null) {
-				for (Installment__c installment : existing) {
+				for (Scheduled_Payment__c installment : existing) {
 					existingBySequence.put(sequenceOf(installment), installment);
 				}
 			}
-			for (Installment__c planned : plan) {
-				Installment__c current = existingBySequence.remove(sequenceOf(planned));
+			for (Scheduled_Payment__c planned : plan) {
+				Scheduled_Payment__c current = existingBySequence.remove(sequenceOf(planned));
 				if (current == null) {
 					toInsert.add(planned);
 					continue;
@@ -325,7 +325,7 @@ public with sharing class CommitmentService {
 					current.Expected_Amount__c != planned.Expected_Amount__c
 				) {
 					toUpdate.add(
-						new Installment__c(
+						new Scheduled_Payment__c(
 							Id = current.Id,
 							Due_Date__c = planned.Due_Date__c,
 							Expected_Amount__c = planned.Expected_Amount__c
@@ -334,7 +334,7 @@ public with sharing class CommitmentService {
 				}
 			}
 			// Anything left over sits beyond the schedule the commitment now implies.
-			for (Installment__c leftOver : existingBySequence.values()) {
+			for (Scheduled_Payment__c leftOver : existingBySequence.values()) {
 				if (rewriteUnpaid && isUnpaid(leftOver)) {
 					toDelete.add(leftOver);
 				}
@@ -397,8 +397,8 @@ public with sharing class CommitmentService {
 			if (gift.Commitment__c != null) {
 				commitmentIds.add(gift.Commitment__c);
 			}
-			if (gift.Installment__c != null) {
-				installmentIds.add(gift.Installment__c);
+			if (gift.Scheduled_Payment__c != null) {
+				installmentIds.add(gift.Scheduled_Payment__c);
 			} else if (
 				gift.Commitment__c != null &&
 				!giftsLinkedThisTransaction.contains(gift.Id) &&
@@ -431,7 +431,7 @@ public with sharing class CommitmentService {
 		for (Gift__c gift : gifts) {
 			commitmentIds.add(gift.Commitment__c);
 		}
-		Map<Id, List<Installment__c>> byCommitment = groupByCommitment(
+		Map<Id, List<Scheduled_Payment__c>> byCommitment = groupByCommitment(
 			new InstallmentSelector().selectByCommitmentIds(commitmentIds)
 		);
 
@@ -439,11 +439,11 @@ public with sharing class CommitmentService {
 		Set<Id> claimed = new Set<Id>();
 		List<Gift__c> updates = new List<Gift__c>();
 		for (Gift__c gift : gifts) {
-			List<Installment__c> candidates = byCommitment.get(gift.Commitment__c);
+			List<Scheduled_Payment__c> candidates = byCommitment.get(gift.Commitment__c);
 			if (candidates == null) {
 				continue;
 			}
-			for (Installment__c candidate : candidates) {
+			for (Scheduled_Payment__c candidate : candidates) {
 				Boolean open =
 					INSTALLMENT_SCHEDULED.equals(candidate.Status__c) ||
 					INSTALLMENT_OVERDUE.equals(candidate.Status__c) ||
@@ -453,7 +453,7 @@ public with sharing class CommitmentService {
 				}
 				claimed.add(candidate.Id);
 				touched.add(candidate.Id);
-				updates.add(new Gift__c(Id = gift.Id, Installment__c = candidate.Id));
+				updates.add(new Gift__c(Id = gift.Id, Scheduled_Payment__c = candidate.Id));
 				giftsLinkedThisTransaction.add(gift.Id);
 				break;
 			}
@@ -475,8 +475,8 @@ public with sharing class CommitmentService {
 		InstallmentSelector selector = new InstallmentSelector();
 		Map<Id, Decimal> paidByInstallment = selector.sumPaidGifts(installmentIds);
 		Date cutoff = Date.today().addDays(-graceDays());
-		List<Installment__c> changed = new List<Installment__c>();
-		for (Installment__c installment : selector.selectByIds(installmentIds)) {
+		List<Scheduled_Payment__c> changed = new List<Scheduled_Payment__c>();
+		for (Scheduled_Payment__c installment : selector.selectByIds(installmentIds)) {
 			if (INSTALLMENT_SKIPPED.equals(installment.Status__c)) {
 				continue;
 			}
@@ -492,7 +492,7 @@ public with sharing class CommitmentService {
 	}
 
 	@TestVisible
-	private static String statusFor(Installment__c installment, Decimal paid, Date cutoff) {
+	private static String statusFor(Scheduled_Payment__c installment, Decimal paid, Date cutoff) {
 		Decimal expected = installment.Expected_Amount__c == null ? 0 : installment.Expected_Amount__c;
 		if (expected > 0 && paid >= expected) {
 			return INSTALLMENT_PAID;
@@ -619,14 +619,15 @@ public with sharing class CommitmentService {
 	 */
 	public static Integer markOverdue() {
 		Date cutoff = Date.today().addDays(-graceDays());
-		List<Installment__c> candidates = new InstallmentSelector().selectUnpaidDueBefore(cutoff, MAX_OVERDUE_ROWS);
+		List<Scheduled_Payment__c> candidates = new InstallmentSelector()
+			.selectUnpaidDueBefore(cutoff, MAX_OVERDUE_ROWS);
 		if (candidates.isEmpty()) {
 			return 0;
 		}
-		Set<Id> installmentIds = new Map<Id, Installment__c>(candidates).keySet();
+		Set<Id> installmentIds = new Map<Id, Scheduled_Payment__c>(candidates).keySet();
 		Map<Id, Decimal> paidByInstallment = new InstallmentSelector().sumPaidGifts(installmentIds);
-		List<Installment__c> changed = new List<Installment__c>();
-		for (Installment__c installment : candidates) {
+		List<Scheduled_Payment__c> changed = new List<Scheduled_Payment__c>();
+		for (Scheduled_Payment__c installment : candidates) {
 			Decimal paid = paidByInstallment.get(installment.Id);
 			String status = statusFor(installment, paid == null ? 0 : paid, cutoff);
 			if (!status.equals(installment.Status__c)) {
@@ -683,8 +684,8 @@ public with sharing class CommitmentService {
 	}
 
 	private static void skipUnpaidInstallments(Set<Id> commitmentIds) {
-		List<Installment__c> changed = new List<Installment__c>();
-		for (Installment__c installment : new InstallmentSelector().selectByCommitmentIds(commitmentIds)) {
+		List<Scheduled_Payment__c> changed = new List<Scheduled_Payment__c>();
+		for (Scheduled_Payment__c installment : new InstallmentSelector().selectByCommitmentIds(commitmentIds)) {
 			if (isUnpaid(installment)) {
 				changed.add(statusChange(installment.Id, INSTALLMENT_SKIPPED));
 			}
@@ -729,11 +730,11 @@ public with sharing class CommitmentService {
 	 * field the record holds, so saving the row a selector returned would fail on the fields no
 	 * one may edit (the master detail to the commitment, the name, the rolled up paid amount).
 	 */
-	private static Installment__c statusChange(Id installmentId, String status) {
-		return new Installment__c(Id = installmentId, Status__c = status);
+	private static Scheduled_Payment__c statusChange(Id installmentId, String status) {
+		return new Scheduled_Payment__c(Id = installmentId, Status__c = status);
 	}
 
-	private static Integer sequenceOf(Installment__c installment) {
+	private static Integer sequenceOf(Scheduled_Payment__c installment) {
 		return installment.Sequence__c == null ? null : installment.Sequence__c.intValue();
 	}
 
@@ -742,14 +743,14 @@ public with sharing class CommitmentService {
 	 * counts only paid gifts, so a pending gift would otherwise have its installment
 	 * removed from under it and lose the link.
 	 */
-	private static List<Installment__c> withoutLinkedGifts(List<Installment__c> installments) {
+	private static List<Scheduled_Payment__c> withoutLinkedGifts(List<Scheduled_Payment__c> installments) {
 		if (installments.isEmpty()) {
 			return installments;
 		}
 		Map<Id, Integer> giftCounts = new InstallmentSelector()
-			.countGifts(new Map<Id, Installment__c>(installments).keySet());
-		List<Installment__c> safe = new List<Installment__c>();
-		for (Installment__c installment : installments) {
+			.countGifts(new Map<Id, Scheduled_Payment__c>(installments).keySet());
+		List<Scheduled_Payment__c> safe = new List<Scheduled_Payment__c>();
+		for (Scheduled_Payment__c installment : installments) {
 			Integer gifts = giftCounts.get(installment.Id);
 			if (gifts == null || gifts == 0) {
 				safe.add(installment);
@@ -760,7 +761,7 @@ public with sharing class CommitmentService {
 
 	/** True when nothing has been received against this installment. */
 	@TestVisible
-	private static Boolean isUnpaid(Installment__c installment) {
+	private static Boolean isUnpaid(Scheduled_Payment__c installment) {
 		if (
 			INSTALLMENT_PAID.equals(installment.Status__c) || INSTALLMENT_PARTIALLY_PAID.equals(installment.Status__c)
 		) {
@@ -769,11 +770,11 @@ public with sharing class CommitmentService {
 		return installment.Paid_Amount__c == null || installment.Paid_Amount__c == 0;
 	}
 
-	private static Map<Id, List<Installment__c>> groupByCommitment(List<Installment__c> installments) {
-		Map<Id, List<Installment__c>> grouped = new Map<Id, List<Installment__c>>();
-		for (Installment__c installment : installments) {
+	private static Map<Id, List<Scheduled_Payment__c>> groupByCommitment(List<Scheduled_Payment__c> installments) {
+		Map<Id, List<Scheduled_Payment__c>> grouped = new Map<Id, List<Scheduled_Payment__c>>();
+		for (Scheduled_Payment__c installment : installments) {
 			if (!grouped.containsKey(installment.Commitment__c)) {
-				grouped.put(installment.Commitment__c, new List<Installment__c>());
+				grouped.put(installment.Commitment__c, new List<Scheduled_Payment__c>());
 			}
 			grouped.get(installment.Commitment__c).add(installment);
 		}

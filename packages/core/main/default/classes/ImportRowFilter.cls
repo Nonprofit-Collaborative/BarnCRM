@@ -185,7 +185,7 @@ public with sharing class ImportRowFilter {
 		for (Import_Row__c row : [
 			SELECT Row_Key__c, Row_Number__c
 			FROM Import_Row__c
-			WHERE Import_Batch__c = :batchId AND Row_Key__c IN :digests
+			WHERE Data_Job__c = :batchId AND Row_Key__c IN :digests
 			WITH SYSTEM_MODE
 			ORDER BY Row_Number__c ASC
 		]) {

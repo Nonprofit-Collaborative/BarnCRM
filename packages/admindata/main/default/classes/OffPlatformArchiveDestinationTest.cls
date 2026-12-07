@@ -69,7 +69,7 @@ private class OffPlatformArchiveDestinationTest {
 			} catch (ArchiveRules.ArchiveRuleException expected) {
 				System.Assert.areEqual(reason, expected.getMessage(), 'With the same reason');
 			}
-			System.Assert.areEqual(0, [SELECT COUNT() FROM Import_Batch__c WITH SYSTEM_MODE], 'No job started');
+			System.Assert.areEqual(0, [SELECT COUNT() FROM Data_Job__c WITH SYSTEM_MODE], 'No job started');
 		}
 	}
 
@@ -83,9 +83,9 @@ private class OffPlatformArchiveDestinationTest {
 			ModuleExtensions.stubForTest(OffPlatformDestination.class, 'Connector', new ReadyDestination(), true);
 			OffPlatformArchiveDestination destination = new OffPlatformArchiveDestination();
 			System.Assert.isNull(destination.unavailableReason(), 'Offered while ready');
-			Import_Batch__c job = destination.start(new ArchiveRun(null, 'Old Volunteers', VOLUNTEERS, 'Contact', 1));
+			Data_Job__c job = destination.start(new ArchiveRun(null, 'Old Volunteers', VOLUNTEERS, 'Contact', 1));
 			System.Assert.isNotNull(job.Id, 'A job is saved');
-			Import_Batch__c saved = [SELECT Operation_JSON__c FROM Import_Batch__c WHERE Id = :job.Id WITH SYSTEM_MODE];
+			Data_Job__c saved = [SELECT Operation_JSON__c FROM Data_Job__c WHERE Id = :job.Id WITH SYSTEM_MODE];
 			System.Assert.isTrue(
 				saved.Operation_JSON__c.contains(OffPlatformSendBatch.OFF_PLATFORM),
 				'The file goes off platform: ' + saved.Operation_JSON__c

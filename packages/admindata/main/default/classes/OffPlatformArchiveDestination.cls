@@ -16,7 +16,7 @@ public with sharing class OffPlatformArchiveDestination implements ArchiveDestin
 			: BarnHelp.text('AdminData', 'Core_ArchiveRules_OffPlatformMissing');
 	}
 
-	public Import_Batch__c start(ArchiveRun run) {
+	public Data_Job__c start(ArchiveRun run) {
 		String reason = unavailableReason();
 		if (reason != null) {
 			throw new ArchiveRules.ArchiveRuleException(reason);

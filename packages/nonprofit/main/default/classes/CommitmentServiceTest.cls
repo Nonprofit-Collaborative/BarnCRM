@@ -31,14 +31,14 @@ private class CommitmentServiceTest {
 			Start_Date__c = start,
 			End_Date__c = start.addMonths(12).addDays(-1),
 			Expected_Total__c = 1200,
-			Installments_Planned__c = 12
+			Payments_Planned__c = 12
 		);
 	}
 
-	private static List<Installment__c> installmentsOf(Id commitmentId) {
+	private static List<Scheduled_Payment__c> installmentsOf(Id commitmentId) {
 		return [
 			SELECT Id, Sequence__c, Due_Date__c, Expected_Amount__c, Status__c
-			FROM Installment__c
+			FROM Scheduled_Payment__c
 			WHERE Commitment__c = :commitmentId
 			WITH SYSTEM_MODE
 			ORDER BY Sequence__c
@@ -57,7 +57,7 @@ private class CommitmentServiceTest {
 			CommitmentService.generateInstallments(new Set<Id>{ pledge.Id });
 			Test.stopTest();
 
-			List<Installment__c> schedule = installmentsOf(pledge.Id);
+			List<Scheduled_Payment__c> schedule = installmentsOf(pledge.Id);
 			Assert.areEqual(12, schedule.size(), 'A 1,200 pledge of 100 a month is twelve payments.');
 			Assert.areEqual(start, schedule[0].Due_Date__c, 'The first payment falls on the start date.');
 			Assert.areEqual(
@@ -84,14 +84,14 @@ private class CommitmentServiceTest {
 		pledge.End_Date__c = Date.newInstance(2027, 6, 30);
 
 		Test.startTest();
-		List<Installment__c> plan = CommitmentService.buildSchedule(pledge);
+		List<Scheduled_Payment__c> plan = CommitmentService.buildSchedule(pledge);
 		Decimal shortfall = CommitmentService.endDateShortfall(pledge);
-		List<Installment__c> full = CommitmentService.buildSchedule(fits);
+		List<Scheduled_Payment__c> full = CommitmentService.buildSchedule(fits);
 		Test.stopTest();
 
 		Assert.areEqual(6, plan.size(), 'Six payments fall on or before 30 June.');
 		Decimal total = 0;
-		for (Installment__c installment : plan) {
+		for (Scheduled_Payment__c installment : plan) {
 			total += installment.Expected_Amount__c;
 		}
 		Assert.areEqual(1200, total, 'The schedule still holds the pledge total.');
@@ -108,7 +108,7 @@ private class CommitmentServiceTest {
 		System.runAs(TestUsers.adminWith('Giving_Admin')) {
 			Contact person = donor();
 			Commitment__c pledge = newPledge(person.Id, Date.today());
-			pledge.Installments_Planned__c = null;
+			pledge.Payments_Planned__c = null;
 			pledge.Expected_Total__c = 250;
 			pledge.Amount__c = 100;
 			pledge.End_Date__c = null;
@@ -118,7 +118,7 @@ private class CommitmentServiceTest {
 			CommitmentService.generateInstallments(new Set<Id>{ pledge.Id });
 			Test.stopTest();
 
-			List<Installment__c> schedule = installmentsOf(pledge.Id);
+			List<Scheduled_Payment__c> schedule = installmentsOf(pledge.Id);
 			Assert.areEqual(3, schedule.size(), '250 divided by 100 rounds up to three payments.');
 			Assert.areEqual(100, schedule[0].Expected_Amount__c, 'The first payment is the amount.');
 			Assert.areEqual(
@@ -135,7 +135,7 @@ private class CommitmentServiceTest {
 			Contact person = donor();
 			Commitment__c pledge = newPledge(person.Id, Date.newInstance(2027, 1, 31));
 			pledge.Day_of_Month__c = 31;
-			pledge.Installments_Planned__c = 4;
+			pledge.Payments_Planned__c = 4;
 			pledge.Expected_Total__c = null;
 			pledge.End_Date__c = null;
 
@@ -144,7 +144,7 @@ private class CommitmentServiceTest {
 			CommitmentService.generateInstallments(new Set<Id>{ pledge.Id });
 			Test.stopTest();
 
-			List<Installment__c> schedule = installmentsOf(pledge.Id);
+			List<Scheduled_Payment__c> schedule = installmentsOf(pledge.Id);
 			Assert.areEqual(4, schedule.size(), 'Four payments were planned.');
 			Assert.areEqual(
 				Date.newInstance(2027, 2, 28),
@@ -165,10 +165,10 @@ private class CommitmentServiceTest {
 			Contact person = donor();
 			// A monthly schedule that starts on a leap day keeps landing on the last day it can.
 			Commitment__c monthly = newPledge(person.Id, Date.newInstance(2028, 2, 29));
-			monthly.Installments_Planned__c = 2;
+			monthly.Payments_Planned__c = 2;
 			monthly.Expected_Total__c = null;
 			monthly.End_Date__c = null;
-			List<Installment__c> monthlyPlan = CommitmentService.buildSchedule(monthly);
+			List<Scheduled_Payment__c> monthlyPlan = CommitmentService.buildSchedule(monthly);
 			Assert.areEqual(
 				Date.newInstance(2028, 2, 29),
 				monthlyPlan[0].Due_Date__c,
@@ -183,10 +183,10 @@ private class CommitmentServiceTest {
 			// A yearly schedule from a leap day falls on the twenty eighth in a common year.
 			Commitment__c yearly = newPledge(person.Id, Date.newInstance(2028, 2, 29));
 			yearly.Frequency__c = 'Yearly';
-			yearly.Installments_Planned__c = 2;
+			yearly.Payments_Planned__c = 2;
 			yearly.Expected_Total__c = null;
 			yearly.End_Date__c = null;
-			List<Installment__c> yearlyPlan = CommitmentService.buildSchedule(yearly);
+			List<Scheduled_Payment__c> yearlyPlan = CommitmentService.buildSchedule(yearly);
 			Assert.areEqual(
 				Date.newInstance(2029, 2, 28),
 				yearlyPlan[1].Due_Date__c,
@@ -217,9 +217,9 @@ private class CommitmentServiceTest {
 					Amount__c = 50,
 					Frequency__c = frequency,
 					Start_Date__c = start,
-					Installments_Planned__c = 2
+					Payments_Planned__c = 2
 				);
-				List<Installment__c> plan = CommitmentService.buildSchedule(pledge);
+				List<Scheduled_Payment__c> plan = CommitmentService.buildSchedule(pledge);
 				Assert.areEqual(2, plan.size(), 'Two payments were planned for ' + frequency + '.');
 				Assert.areEqual(
 					secondDueDate.get(frequency),
@@ -266,7 +266,7 @@ private class CommitmentServiceTest {
 			List<Commitment__c> pledges = new List<Commitment__c>();
 			for (Integer index = 0; index < 200; index++) {
 				Commitment__c pledge = newPledge(person.Id, Date.today());
-				pledge.Installments_Planned__c = 4;
+				pledge.Payments_Planned__c = 4;
 				pledge.Expected_Total__c = 400;
 				pledge.End_Date__c = null;
 				pledges.add(pledge);
@@ -279,7 +279,7 @@ private class CommitmentServiceTest {
 
 			Assert.areEqual(
 				800,
-				[SELECT COUNT() FROM Installment__c],
+				[SELECT COUNT() FROM Scheduled_Payment__c],
 				'Two hundred commitments of four payments generate eight hundred rows in one pass.'
 			);
 		}
@@ -292,7 +292,7 @@ private class CommitmentServiceTest {
 			Commitment__c pledge = newPledge(person.Id, Date.today());
 			insert pledge;
 			CommitmentService.generateInstallments(new Set<Id>{ pledge.Id });
-			List<Installment__c> schedule = installmentsOf(pledge.Id);
+			List<Scheduled_Payment__c> schedule = installmentsOf(pledge.Id);
 
 			Gift__c gift = new Gift__c(
 				Donor_Contact__c = person.Id,
@@ -301,7 +301,7 @@ private class CommitmentServiceTest {
 				Type__c = 'Check',
 				Status__c = 'Received',
 				Commitment__c = pledge.Id,
-				Installment__c = schedule[0].Id
+				Scheduled_Payment__c = schedule[0].Id
 			);
 
 			Test.startTest();
@@ -311,7 +311,7 @@ private class CommitmentServiceTest {
 
 			Assert.areEqual(
 				'Paid',
-				[SELECT Status__c FROM Installment__c WHERE Id = :schedule[0].Id].Status__c,
+				[SELECT Status__c FROM Scheduled_Payment__c WHERE Id = :schedule[0].Id].Status__c,
 				'A gift for the whole expected amount pays the payment off.'
 			);
 		}
@@ -324,7 +324,7 @@ private class CommitmentServiceTest {
 			Commitment__c pledge = newPledge(person.Id, Date.today());
 			insert pledge;
 			CommitmentService.generateInstallments(new Set<Id>{ pledge.Id });
-			List<Installment__c> schedule = installmentsOf(pledge.Id);
+			List<Scheduled_Payment__c> schedule = installmentsOf(pledge.Id);
 
 			Gift__c gift = new Gift__c(
 				Donor_Contact__c = person.Id,
@@ -333,7 +333,7 @@ private class CommitmentServiceTest {
 				Type__c = 'Check',
 				Status__c = 'Received',
 				Commitment__c = pledge.Id,
-				Installment__c = schedule[0].Id
+				Scheduled_Payment__c = schedule[0].Id
 			);
 
 			Test.startTest();
@@ -343,7 +343,7 @@ private class CommitmentServiceTest {
 
 			Assert.areEqual(
 				'Partially paid',
-				[SELECT Status__c FROM Installment__c WHERE Id = :schedule[0].Id].Status__c,
+				[SELECT Status__c FROM Scheduled_Payment__c WHERE Id = :schedule[0].Id].Status__c,
 				'Part of the expected amount leaves the payment partly paid.'
 			);
 		}
@@ -356,7 +356,7 @@ private class CommitmentServiceTest {
 			Commitment__c pledge = newPledge(person.Id, Date.today());
 			insert pledge;
 			CommitmentService.generateInstallments(new Set<Id>{ pledge.Id });
-			List<Installment__c> schedule = installmentsOf(pledge.Id);
+			List<Scheduled_Payment__c> schedule = installmentsOf(pledge.Id);
 
 			Gift__c gift = new Gift__c(
 				Donor_Contact__c = person.Id,
@@ -372,10 +372,10 @@ private class CommitmentServiceTest {
 			CommitmentService.applyGift(new List<Gift__c>{ gift });
 			Test.stopTest();
 
-			Gift__c saved = [SELECT Installment__c FROM Gift__c WHERE Id = :gift.Id];
+			Gift__c saved = [SELECT Scheduled_Payment__c FROM Gift__c WHERE Id = :gift.Id];
 			Assert.areEqual(
 				schedule[0].Id,
-				saved.Installment__c,
+				saved.Scheduled_Payment__c,
 				'A gift with no payment named goes to the earliest unpaid one.'
 			);
 		}
@@ -387,7 +387,7 @@ private class CommitmentServiceTest {
 			Contact person = donor();
 			Commitment__c pledge = newPledge(person.Id, Date.today());
 			pledge.Expected_Total__c = 100;
-			pledge.Installments_Planned__c = 1;
+			pledge.Payments_Planned__c = 1;
 			pledge.End_Date__c = null;
 			insert pledge;
 			CommitmentService.generateInstallments(new Set<Id>{ pledge.Id });
@@ -422,15 +422,15 @@ private class CommitmentServiceTest {
 			pledge.End_Date__c = null;
 			insert pledge;
 
-			List<Installment__c> installments = new List<Installment__c>{
-				new Installment__c(
+			List<Scheduled_Payment__c> installments = new List<Scheduled_Payment__c>{
+				new Scheduled_Payment__c(
 					Commitment__c = pledge.Id,
 					Sequence__c = 1,
 					Due_Date__c = Date.today().addDays(-30),
 					Expected_Amount__c = 100,
 					Status__c = 'Scheduled'
 				),
-				new Installment__c(
+				new Scheduled_Payment__c(
 					Commitment__c = pledge.Id,
 					Sequence__c = 2,
 					Due_Date__c = Date.today().addDays(-1),
@@ -446,12 +446,12 @@ private class CommitmentServiceTest {
 
 			Assert.areEqual(
 				'Overdue',
-				[SELECT Status__c FROM Installment__c WHERE Id = :installments[0].Id].Status__c,
+				[SELECT Status__c FROM Scheduled_Payment__c WHERE Id = :installments[0].Id].Status__c,
 				'A payment a month late is Overdue.'
 			);
 			Assert.areEqual(
 				'Scheduled',
-				[SELECT Status__c FROM Installment__c WHERE Id = :installments[1].Id].Status__c,
+				[SELECT Status__c FROM Scheduled_Payment__c WHERE Id = :installments[1].Id].Status__c,
 				'A payment one day late is still inside the grace period.'
 			);
 		}
@@ -462,7 +462,7 @@ private class CommitmentServiceTest {
 		System.runAs(TestUsers.adminWith('Giving_Admin')) {
 			Contact person = donor();
 			Commitment__c pledge = newPledge(person.Id, Date.today());
-			pledge.Installments_Planned__c = 4;
+			pledge.Payments_Planned__c = 4;
 			pledge.Expected_Total__c = 400;
 			pledge.End_Date__c = null;
 			insert pledge;
@@ -476,7 +476,7 @@ private class CommitmentServiceTest {
 			CommitmentService.regenerateFutureInstallments(new Set<Id>{ pledge.Id });
 			Test.stopTest();
 
-			List<Installment__c> schedule = installmentsOf(pledge.Id);
+			List<Scheduled_Payment__c> schedule = installmentsOf(pledge.Id);
 			Assert.areEqual(4, schedule.size(), 'The number of payments did not change.');
 			Assert.areEqual(50, schedule[0].Expected_Amount__c, 'The unpaid payments carry the new amount.');
 		}
@@ -487,12 +487,12 @@ private class CommitmentServiceTest {
 		System.runAs(TestUsers.adminWith('Giving_Admin')) {
 			Contact person = donor();
 			Commitment__c pledge = newPledge(person.Id, Date.today());
-			pledge.Installments_Planned__c = 3;
+			pledge.Payments_Planned__c = 3;
 			pledge.Expected_Total__c = 300;
 			pledge.End_Date__c = null;
 			insert pledge;
 			CommitmentService.generateInstallments(new Set<Id>{ pledge.Id });
-			List<Installment__c> schedule = installmentsOf(pledge.Id);
+			List<Scheduled_Payment__c> schedule = installmentsOf(pledge.Id);
 
 			Gift__c gift = new Gift__c(
 				Donor_Contact__c = person.Id,
@@ -501,7 +501,7 @@ private class CommitmentServiceTest {
 				Type__c = 'Check',
 				Status__c = 'Received',
 				Commitment__c = pledge.Id,
-				Installment__c = schedule[0].Id
+				Scheduled_Payment__c = schedule[0].Id
 			);
 			insert gift;
 			CommitmentService.applyGift(new List<Gift__c>{ gift });
@@ -510,9 +510,9 @@ private class CommitmentServiceTest {
 			CommitmentService.regenerateFutureInstallments(new Set<Id>{ pledge.Id });
 			Test.stopTest();
 
-			Installment__c paid = [
+			Scheduled_Payment__c paid = [
 				SELECT Status__c, Expected_Amount__c
-				FROM Installment__c
+				FROM Scheduled_Payment__c
 				WHERE Id = :schedule[0].Id
 			];
 			Assert.areEqual('Paid', paid.Status__c, 'A paid payment keeps its status.');
@@ -554,7 +554,7 @@ private class CommitmentServiceTest {
 				12,
 				[
 					SELECT COUNT()
-					FROM Installment__c
+					FROM Scheduled_Payment__c
 					WHERE Commitment__c = :pledge.Id AND Status__c = 'Skipped'
 				],
 				'Cancelling marks the unpaid payments Skipped and deletes nothing.'
@@ -588,13 +588,13 @@ private class CommitmentServiceTest {
 		System.runAs(TestUsers.adminWith('Giving_Admin')) {
 			Contact person = donor();
 			Commitment__c pledge = newPledge(person.Id, Date.today());
-			pledge.Installments_Planned__c = 4;
+			pledge.Payments_Planned__c = 4;
 			pledge.Expected_Total__c = 400;
 			pledge.End_Date__c = null;
 			insert pledge;
 			CommitmentService.generateInstallments(new Set<Id>{ pledge.Id });
-			List<Installment__c> schedule = installmentsOf(pledge.Id);
-			Installment__c last = schedule[3];
+			List<Scheduled_Payment__c> schedule = installmentsOf(pledge.Id);
+			Scheduled_Payment__c last = schedule[3];
 
 			// A pledged gift is not Received, so it adds nothing to Paid Amount, but it does
 			// point at the payment and must not have that payment removed from under it.
@@ -605,10 +605,10 @@ private class CommitmentServiceTest {
 				Type__c = 'Check',
 				Status__c = 'Pending',
 				Commitment__c = pledge.Id,
-				Installment__c = last.Id
+				Scheduled_Payment__c = last.Id
 			);
 
-			pledge.Installments_Planned__c = 2;
+			pledge.Payments_Planned__c = 2;
 			pledge.Expected_Total__c = 200;
 			update pledge;
 
@@ -618,14 +618,14 @@ private class CommitmentServiceTest {
 
 			Assert.areEqual(
 				1,
-				[SELECT COUNT() FROM Installment__c WHERE Id = :last.Id],
+				[SELECT COUNT() FROM Scheduled_Payment__c WHERE Id = :last.Id],
 				'A payment a gift points at survives the schedule shrinking.'
 			);
 			Assert.areEqual(
 				0,
 				[
 					SELECT COUNT()
-					FROM Installment__c
+					FROM Scheduled_Payment__c
 					WHERE Commitment__c = :pledge.Id AND Sequence__c = 3
 				],
 				'The payment beyond the shorter schedule that nothing points at is removed.'

@@ -173,7 +173,7 @@ public with sharing class GenericMergeService {
 			outcome.changed = changed.size();
 			String mergedName = nameOf(records.get(otherId));
 			Database.insert(
-				new Merge_Journal__c(
+				new Job_Run__c(
 					Kind__c = AutoMergeService.KIND_MERGE,
 					Run_Id__c = UUID.randomUUID().toString(),
 					Survivor_Id__c = keepId,

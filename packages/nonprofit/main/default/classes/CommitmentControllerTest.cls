@@ -23,7 +23,7 @@ private class CommitmentControllerTest {
 			Frequency__c = 'Monthly',
 			Start_Date__c = Date.today(),
 			Expected_Total__c = 300,
-			Installments_Planned__c = 3
+			Payments_Planned__c = 3
 		);
 		insert commitment;
 		return commitment;
@@ -49,7 +49,7 @@ private class CommitmentControllerTest {
 			Assert.areEqual(12, preview.count, 'The preview shows the twelve payments the pledge implies.');
 			Assert.areEqual(1200, preview.expectedTotal, 'The preview totals what is expected.');
 			Assert.isFalse(preview.saved, 'Nothing was saved to produce the preview.');
-			Assert.areEqual(0, [SELECT COUNT() FROM Installment__c], 'A preview writes nothing.');
+			Assert.areEqual(0, [SELECT COUNT() FROM Scheduled_Payment__c], 'A preview writes nothing.');
 		}
 	}
 
@@ -206,7 +206,7 @@ private class CommitmentControllerTest {
 				Start_Date__c = start,
 				End_Date__c = start.addMonths(1),
 				Expected_Total__c = 300,
-				Installments_Planned__c = 3
+				Payments_Planned__c = 3
 			);
 			insert commitment;
 

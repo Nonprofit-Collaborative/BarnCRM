@@ -29,7 +29,7 @@ private class GiftEntryPaymentsTest {
 	 * Maria: commitments are private and Giving Admin has no View All on them, so she sees the
 	 * pledges she owns.
 	 */
-	private static List<Installment__c> pledge(Id personId, Map<Integer, Decimal> dueDays) {
+	private static List<Scheduled_Payment__c> pledge(Id personId, Map<Integer, Decimal> dueDays) {
 		Commitment__c pledge = new Commitment__c(
 			OwnerId = maria().Id,
 			Type__c = 'Pledge',
@@ -39,14 +39,14 @@ private class GiftEntryPaymentsTest {
 			Frequency__c = 'Monthly',
 			Start_Date__c = Date.newInstance(2026, 1, 1),
 			Expected_Total__c = 1200,
-			Installments_Planned__c = 12
+			Payments_Planned__c = 12
 		);
 		insert pledge;
-		List<Installment__c> payments = new List<Installment__c>();
+		List<Scheduled_Payment__c> payments = new List<Scheduled_Payment__c>();
 		Integer sequence = 1;
 		for (Integer day : dueDays.keySet()) {
 			payments.add(
-				new Installment__c(
+				new Scheduled_Payment__c(
 					Commitment__c = pledge.Id,
 					Sequence__c = sequence++,
 					Due_Date__c = Date.newInstance(2026, 3, day),
@@ -57,14 +57,14 @@ private class GiftEntryPaymentsTest {
 		}
 		// As Maria, who owns the private pledge: the test admin cannot reach its payments, nor
 		// read them back.
-		List<Installment__c> saved;
+		List<Scheduled_Payment__c> saved;
 		System.runAs(maria()) {
 			// The schedule the pledge generates is replaced by the payments the test names.
-			delete [SELECT Id FROM Installment__c WHERE Commitment__c = :pledge.Id WITH SYSTEM_MODE];
+			delete [SELECT Id FROM Scheduled_Payment__c WHERE Commitment__c = :pledge.Id WITH SYSTEM_MODE];
 			insert payments;
 			saved = [
 				SELECT Id, Name, Due_Date__c, Commitment__c
-				FROM Installment__c
+				FROM Scheduled_Payment__c
 				WHERE Id IN :payments
 				WITH SYSTEM_MODE
 				ORDER BY Due_Date__c
@@ -90,7 +90,10 @@ private class GiftEntryPaymentsTest {
 	static void theOnlyMatchingPaymentIsSuggestedAndChosen() {
 		System.runAs(TestUsers.adminWith('Giving_Admin')) {
 			Contact ana = GivingTestDataFactory.insertHouseholdContact('Ramirez', 'Ana', 'Ramirez');
-			List<Installment__c> payments = pledge(ana.Id, new Map<Integer, Decimal>{ 1 => 100, 15 => 100, 16 => 50 });
+			List<Scheduled_Payment__c> payments = pledge(
+				ana.Id,
+				new Map<Integer, Decimal>{ 1 => 100, 15 => 100, 16 => 50 }
+			);
 
 			GiftEntryPayments.Choices choices = choicesFor(request('one', ana.Id, 100));
 
@@ -129,7 +132,7 @@ private class GiftEntryPaymentsTest {
 				new Contact(FirstName = 'Ben', LastName = 'Ramirez', AccountId = ana.AccountId)
 			);
 			insert ben;
-			List<Installment__c> payments = pledge(ana.Id, new Map<Integer, Decimal>{ 15 => 100 });
+			List<Scheduled_Payment__c> payments = pledge(ana.Id, new Map<Integer, Decimal>{ 15 => 100 });
 			Contact stranger = GivingTestDataFactory.insertHouseholdContact('Lee', 'Kim', 'Lee');
 
 			GiftEntryPayments.Choices forBen = choicesFor(request('ben', ben.Id, 100));
@@ -157,14 +160,14 @@ private class GiftEntryPaymentsTest {
 	static void aPaymentOnACancelledPledgeIsNeitherOfferedNorConfirmed() {
 		System.runAs(TestUsers.adminWith('Giving_Admin')) {
 			Contact ana = GivingTestDataFactory.insertHouseholdContact('Ramirez', 'Ana', 'Ramirez');
-			List<Installment__c> payments = pledge(ana.Id, new Map<Integer, Decimal>{ 15 => 100 });
+			List<Scheduled_Payment__c> payments = pledge(ana.Id, new Map<Integer, Decimal>{ 15 => 100 });
 			// Maria cancels it: the pledge is hers, out of the test admin's reach.
 			System.runAs(maria()) {
 				update new Commitment__c(Id = payments[0].Commitment__c, Status__c = 'Cancelled');
 			}
 
 			GiftEntryPayments.Choices choices = choicesFor(request('gone', ana.Id, 100));
-			Map<String, Installment__c> confirmed;
+			Map<String, Scheduled_Payment__c> confirmed;
 			System.runAs(maria()) {
 				confirmed = GiftEntryPayments.confirm(
 					new List<GiftEntryPayments.Request>{ request('gone', ana.Id, 100) },
@@ -182,9 +185,9 @@ private class GiftEntryPaymentsTest {
 		System.runAs(TestUsers.adminWith('Giving_Admin')) {
 			Contact ana = GivingTestDataFactory.insertHouseholdContact('Ramirez', 'Ana', 'Ramirez');
 			Contact kim = GivingTestDataFactory.insertHouseholdContact('Lee', 'Kim', 'Lee');
-			List<Installment__c> payments = pledge(ana.Id, new Map<Integer, Decimal>{ 15 => 100 });
+			List<Scheduled_Payment__c> payments = pledge(ana.Id, new Map<Integer, Decimal>{ 15 => 100 });
 
-			Map<String, Installment__c> confirmed;
+			Map<String, Scheduled_Payment__c> confirmed;
 			System.runAs(maria()) {
 				confirmed = GiftEntryPayments.confirm(
 					new List<GiftEntryPayments.Request>{ request('ana', ana.Id, 100), request('kim', kim.Id, 100) },
@@ -204,7 +207,7 @@ private class GiftEntryPaymentsTest {
 		System.runAs(TestUsers.adminWith('Giving_Admin')) {
 			Contact ana = GivingTestDataFactory.insertHouseholdContact('Ramirez', 'Ana', 'Ramirez');
 			Contact kim = GivingTestDataFactory.insertHouseholdContact('Lee', 'Kim', 'Lee');
-			List<Installment__c> payments = pledge(ana.Id, new Map<Integer, Decimal>{ 15 => 100 });
+			List<Scheduled_Payment__c> payments = pledge(ana.Id, new Map<Integer, Decimal>{ 15 => 100 });
 			List<GiftEntryPayments.Request> requests = new List<GiftEntryPayments.Request>();
 			for (Integer index = 0; index < 200; index++) {
 				Id donor = Math.mod(index, 2) == 0 ? ana.Id : kim.Id;

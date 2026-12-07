@@ -13,7 +13,7 @@
   <targetConfigs>
     <targetConfig targets="lightning__RecordPage">
       <objects>
-        <object>Hub_Document__c</object>
+        <object>Library_Document__c</object>
       </objects>
     </targetConfig>
   </targetConfigs>

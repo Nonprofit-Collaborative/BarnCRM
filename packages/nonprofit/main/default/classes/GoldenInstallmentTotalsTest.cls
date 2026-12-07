@@ -31,14 +31,14 @@ private class GoldenInstallmentTotalsTest {
 			Amount__c = 333.33,
 			Frequency__c = 'Monthly',
 			Start_Date__c = Date.newInstance(2027, 1, 15),
-			Installments_Planned__c = 3
+			Payments_Planned__c = 3
 		);
 	}
 
 	@IsTest
 	static void theScheduleHoldsThePledgeToTheCent() {
 		// runs-as: deploying user (pure logic: builds an unsaved schedule, no DML or SOQL)
-		List<Installment__c> plan = CommitmentService.buildSchedule(pledgeOf(null));
+		List<Scheduled_Payment__c> plan = CommitmentService.buildSchedule(pledgeOf(null));
 
 		Assert.areEqual(3, plan.size(), 'Three payments.');
 		// First payment: the even amount, 333.33.
@@ -100,9 +100,9 @@ private class GoldenInstallmentTotalsTest {
 			// Still owed: 1,000 - 533.33 = 466.67.
 			Assert.areEqual(466.67, saved.Balance__c, 'The pledge balance.');
 
-			List<Installment__c> payments = [
+			List<Scheduled_Payment__c> payments = [
 				SELECT Expected_Amount__c, Paid_Amount__c, Status__c
-				FROM Installment__c
+				FROM Scheduled_Payment__c
 				WHERE Commitment__c = :pledge.Id
 				WITH SYSTEM_MODE
 				ORDER BY Sequence__c

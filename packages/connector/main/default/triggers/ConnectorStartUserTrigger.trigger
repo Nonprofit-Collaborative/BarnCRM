@@ -7,6 +7,6 @@
  *
  * Not routed through `TriggerDispatcher`: there is no record to act on.
  */
-trigger ConnectorStartUserTrigger on Connector_Start_User__e(after insert) {
+trigger ConnectorStartUserTrigger on Integration_Builder_Start_User__e(after insert) {
 	ConnectorClock.onStart(ConnectorClock.LANE_USER);
 }

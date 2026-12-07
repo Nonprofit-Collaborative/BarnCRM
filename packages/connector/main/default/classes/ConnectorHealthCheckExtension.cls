@@ -126,9 +126,9 @@ public with sharing class ConnectorHealthCheckExtension implements HealthCheckEx
 		List<HealthCheckService.Finding> found = new List<HealthCheckService.Finding>();
 		List<String> systemRecipes = new List<String>();
 		Integer automationActive = 0;
-		for (Connector_Recipe__c recipe : [
+		for (Integration_Builder_Recipe__c recipe : [
 			SELECT Name, Status__c, Run_As__c, Run_As_Chosen_By__r.Name, Run_As_Chosen_At__c
-			FROM Connector_Recipe__c
+			FROM Integration_Builder_Recipe__c
 			WHERE Run_As__c = :ConnectorRecipes.RUN_AS_SYSTEM OR Status__c = :ConnectorRunStore.ACTIVE
 			WITH SYSTEM_MODE
 			ORDER BY Name

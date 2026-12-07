@@ -124,7 +124,7 @@ public with sharing class FieldUtilizationService {
 	 * A field that cannot be filtered, or whose count is refused, is sampled.
 	 * A checkbox is never empty, so it is filled on every record and needs no query.
 	 */
-	public static List<Field_Utilization_Snapshot__c> count(
+	public static List<Field_Usage_Snapshot__c> count(
 		Schema.DescribeSObjectResult described,
 		Schema.DescribeFieldResult field,
 		Map<String, Integer> totals
@@ -148,7 +148,7 @@ public with sharing class FieldUtilizationService {
 			filled = new Map<String, Integer>();
 			sample(described, fieldName, looked, filled);
 		}
-		List<Field_Utilization_Snapshot__c> rows = new List<Field_Utilization_Snapshot__c>();
+		List<Field_Usage_Snapshot__c> rows = new List<Field_Usage_Snapshot__c>();
 		for (String recordType : looked.keySet()) {
 			Integer recordCount = looked.get(recordType);
 			if (recordCount == null || recordCount == 0) {
@@ -161,7 +161,7 @@ public with sharing class FieldUtilizationService {
 	}
 
 	/** One unsaved snapshot; the filled count is kept within the record count. */
-	public static Field_Utilization_Snapshot__c snapshot(
+	public static Field_Usage_Snapshot__c snapshot(
 		String objectName,
 		Schema.DescribeFieldResult field,
 		String recordType,
@@ -171,7 +171,7 @@ public with sharing class FieldUtilizationService {
 	) {
 		Integer total = Math.max(recordCount == null ? 0 : recordCount, 0);
 		Integer filled = Math.max(filledCount == null ? 0 : filledCount, 0);
-		return new Field_Utilization_Snapshot__c(
+		return new Field_Usage_Snapshot__c(
 			Object_Name__c = objectName,
 			Field_Name__c = field.getName(),
 			Field_Label__c = field.getLabel().left(255),
@@ -184,11 +184,11 @@ public with sharing class FieldUtilizationService {
 	}
 
 	/** Saves snapshots with one Taken At, in user mode. */
-	public static void save(List<Field_Utilization_Snapshot__c> rows, Datetime takenAt) {
+	public static void save(List<Field_Usage_Snapshot__c> rows, Datetime takenAt) {
 		if (rows == null || rows.isEmpty()) {
 			return;
 		}
-		for (Field_Utilization_Snapshot__c row : rows) {
+		for (Field_Usage_Snapshot__c row : rows) {
 			row.Taken_At__c = takenAt;
 		}
 		Database.insert(rows, AccessLevel.USER_MODE);
@@ -210,8 +210,7 @@ public with sharing class FieldUtilizationService {
 	}
 
 	private static Boolean isCountable(Schema.DescribeSObjectResult described) {
-		return FindController.isOffered(described) &&
-			described.getSObjectType() != Field_Utilization_Snapshot__c.SObjectType;
+		return FindController.isOffered(described) && described.getSObjectType() != Field_Usage_Snapshot__c.SObjectType;
 	}
 
 	/**

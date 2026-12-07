@@ -7,11 +7,11 @@
   <trackTrending>false</trackTrending>
   <type>Summary</type>
   <summaryFilterItems>
-    <field>Grant_Fund_Entry__c.Type__c</field>
+    <field>Restricted_Fund_Entry__c.Type__c</field>
     <operation>equals</operation>
     <value>Spent</value>
   </summaryFilterItems>
-  <summarizedField>Grant_Fund_Entry__c.Amount__c</summarizedField>
-  <summaryForeignKey>Grant_Fund_Entry__c.Grant__c</summaryForeignKey>
+  <summarizedField>Restricted_Fund_Entry__c.Amount__c</summarizedField>
+  <summaryForeignKey>Restricted_Fund_Entry__c.Grant__c</summaryForeignKey>
   <summaryOperation>sum</summaryOperation>
 </CustomField>

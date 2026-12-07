@@ -14,8 +14,8 @@ private class AcknowledgmentSendTest {
 		}
 	}
 
-	private static Acknowledgment_Rule__c emailRule() {
-		Acknowledgment_Rule__c rule = AcknowledgmentTestData.buildRule(
+	private static Thank_You_Rule__c emailRule() {
+		Thank_You_Rule__c rule = AcknowledgmentTestData.buildRule(
 			'Everything else',
 			100,
 			AcknowledgmentRuleService.CHANNEL_EMAIL,
@@ -49,7 +49,7 @@ private class AcknowledgmentSendTest {
 	static void aSavedGiftJoinsTheQueueAndAnUnmatchedOneDoesNot() {
 		System.runAs(TestUsers.adminWith('Giving_Admin')) {
 			AcknowledgmentTestData.enable();
-			Acknowledgment_Rule__c rule = emailRule();
+			Thank_You_Rule__c rule = emailRule();
 			rule.Minimum_Amount__c = 100;
 			update rule;
 			Contact donor = AcknowledgmentTestData.insertDonor('Ada', 'Byron', 'ada@example.org');
@@ -93,7 +93,7 @@ private class AcknowledgmentSendTest {
 	static void aChannelNoneRuleTakesGiftsOutOfTheQueue() {
 		System.runAs(TestUsers.adminWith('Giving_Admin')) {
 			AcknowledgmentTestData.enable();
-			Acknowledgment_Rule__c silent = AcknowledgmentTestData.buildRule(
+			Thank_You_Rule__c silent = AcknowledgmentTestData.buildRule(
 				'Staff campaign',
 				10,
 				AcknowledgmentRuleService.CHANNEL_NONE,

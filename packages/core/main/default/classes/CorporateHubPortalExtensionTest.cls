@@ -53,7 +53,7 @@ private class CorporateHubPortalExtensionTest {
 			insert as user motion;
 			vote = new Board_Vote__c(Motion__c = motion.Id, Person__c = ade.Id, Key__c = motion.Id + ':' + ade.Id);
 			insert as user vote;
-			Hub_Document__c policy = new Hub_Document__c(
+			Library_Document__c policy = new Library_Document__c(
 				Name = 'Conflict of Interest',
 				Type__c = 'Policy',
 				Status__c = 'Active',

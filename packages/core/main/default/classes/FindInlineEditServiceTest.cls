@@ -66,7 +66,7 @@ private class FindInlineEditServiceTest {
 				[SELECT COUNT() FROM Contact WHERE Title = 'Coordinator'],
 				'The values are saved'
 			);
-			Import_Batch__c job = [
+			Data_Job__c job = [
 				SELECT
 					Id,
 					Operation__c,
@@ -77,7 +77,7 @@ private class FindInlineEditServiceTest {
 					Undo_Deadline__c,
 					Completed_At__c,
 					Run_Log__c
-				FROM Import_Batch__c
+				FROM Data_Job__c
 				WHERE Id = :summary.jobId
 			];
 			System.Assert.areEqual(BulkUpdateService.OPERATION_UPDATE, job.Operation__c, 'An Update job');

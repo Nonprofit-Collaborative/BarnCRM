@@ -23,12 +23,12 @@ private class ImportTrialRunTest {
 	}
 
 	/** A 200-row file of new people, previewed. */
-	private static Import_Batch__c previewed() {
+	private static Data_Job__c previewed() {
 		Import_Template__c template = ImportTestDataFactory.template(
 			ImportTestDataFactory.donorMapping(),
 			ImportTemplateService.RULE_EMAIL
 		);
-		Import_Batch__c batch = ImportTestDataFactory.batch(template);
+		Data_Job__c batch = ImportTestDataFactory.batch(template);
 		List<Map<String, String>> values = new List<Map<String, String>>();
 		for (Integer i = 0; i < FILE_ROWS; i++) {
 			values.add(ImportTestDataFactory.donorRow('Person' + i, 'Surname' + i, 'trial' + i + '@example.org', null));
@@ -41,7 +41,7 @@ private class ImportTrialRunTest {
 	/** One pass, run as the platform runs it, with what starting it stamps on the batch. */
 	private static void drive(Id batchId, Boolean dryRun, Integer trialRows, Decimal afterRow) {
 		ImportBatchService.beginPass(batchId);
-		Import_Batch__c stamp = new Import_Batch__c(
+		Data_Job__c stamp = new Data_Job__c(
 			Id = batchId,
 			Is_Dry_Run__c = dryRun,
 			Status__c = dryRun ? ImportBatchService.STATUS_DRY_RUN : ImportBatchService.STATUS_COMMITTING,
@@ -68,14 +68,14 @@ private class ImportTrialRunTest {
 	@IsTest
 	static void aTrialCommitsOnlyTheFirstRowsAndCountsOnlyThem() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c batch = previewed();
+			Data_Job__c batch = previewed();
 			Assert.areEqual(ImportBatchService.STATUS_DRY_RUN_COMPLETE, batch.Status__c, 'Previewed first.');
 
 			Test.startTest();
 			ImportBatchService.startTrial(batch.Id, TRIAL);
 			Test.stopTest();
 
-			Import_Batch__c after = ImportBatchSelector.selectById(batch.Id);
+			Data_Job__c after = ImportBatchSelector.selectById(batch.Id);
 			Assert.areEqual(
 				ImportBatchService.STATUS_TRIAL_COMPLETE,
 				after.Status__c,
@@ -102,9 +102,9 @@ private class ImportTrialRunTest {
 	@IsTest
 	static void theRestCommitsEveryOtherRowIntoTheSameImport() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c batch = previewed();
+			Data_Job__c batch = previewed();
 			drive(batch.Id, false, TRIAL, null);
-			Import_Batch__c tried = ImportBatchSelector.selectById(batch.Id);
+			Data_Job__c tried = ImportBatchSelector.selectById(batch.Id);
 			Assert.areEqual(ImportBatchService.STATUS_TRIAL_COMPLETE, tried.Status__c, 'Tried.');
 			Datetime trialStart = tried.Started_At__c;
 
@@ -112,13 +112,13 @@ private class ImportTrialRunTest {
 			ImportBatchService.startCommit(batch.Id);
 			Test.stopTest();
 
-			Import_Batch__c after = ImportBatchSelector.selectById(batch.Id);
+			Data_Job__c after = ImportBatchSelector.selectById(batch.Id);
 			Assert.areEqual(ImportBatchService.STATUS_COMPLETE, after.Status__c, 'Complete.');
 			Assert.areEqual(FILE_ROWS, after.Rows_Created__c, 'The counts now cover the whole file, trial and rest.');
 			Assert.areEqual(FILE_ROWS, [SELECT COUNT() FROM Contact], 'Nobody twice.');
 			Assert.areEqual(
 				FILE_ROWS,
-				[SELECT COUNT() FROM Contact WHERE Created_By_Import_Batch__c = :batch.Id],
+				[SELECT COUNT() FROM Contact WHERE Created_By_Data_Job__c = :batch.Id],
 				'Every person carries the one import, so one undo removes them all.'
 			);
 			Assert.areEqual(trialStart, after.Started_At__c, 'The import starts with its trial.');
@@ -137,7 +137,7 @@ private class ImportTrialRunTest {
 	@IsTest
 	static void aPreviewAfterATrialIsRefused() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c batch = previewed();
+			Data_Job__c batch = previewed();
 			drive(batch.Id, false, TRIAL, null);
 			ImportBatchService.jobRunningForTest = false;
 			try {
@@ -156,7 +156,7 @@ private class ImportTrialRunTest {
 				ImportTestDataFactory.donorMapping(),
 				ImportTemplateService.RULE_EMAIL
 			);
-			Import_Batch__c draft = ImportTestDataFactory.batch(template);
+			Data_Job__c draft = ImportTestDataFactory.batch(template);
 			try {
 				ImportBatchService.startTrial(draft.Id, TRIAL);
 				Assert.fail('No trial before a preview.');
@@ -164,10 +164,10 @@ private class ImportTrialRunTest {
 				Assert.areEqual(BarnHelp.text('Core', 'Core_Import_ErrorDryRunFirst'), e.getMessage(), 'Why.');
 			}
 
-			Import_Batch__c batch = previewed();
+			Data_Job__c batch = previewed();
 			drive(batch.Id, false, TRIAL, null);
 			User other = TestDataFactory.createUser('Other', new List<String>{ 'BarnCRM_Admin' });
-			update new Import_Batch__c(Id = batch.Id, Committed_By__c = other.Id);
+			update new Data_Job__c(Id = batch.Id, Committed_By__c = other.Id);
 			try {
 				ImportBatchService.startCommit(batch.Id);
 				Assert.fail('The rest is refused to anyone but the trial runner.');
@@ -193,13 +193,13 @@ private class ImportTrialRunTest {
 	@IsTest
 	static void aTrialAsLargeAsTheFileIsTheWholeImport() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c batch = previewed();
+			Data_Job__c batch = previewed();
 
 			Test.startTest();
 			ImportBatchService.startTrial(batch.Id, ImportBatchService.MAX_TRIAL_ROWS);
 			Test.stopTest();
 
-			Import_Batch__c after = ImportBatchSelector.selectById(batch.Id);
+			Data_Job__c after = ImportBatchSelector.selectById(batch.Id);
 			Assert.areEqual(ImportBatchService.STATUS_COMPLETE, after.Status__c, 'Complete.');
 			Assert.isNull(after.Trial_Rows__c, 'Not a trial.');
 			Assert.areEqual(FILE_ROWS, after.Rows_Created__c, 'Every row.');

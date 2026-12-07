@@ -323,7 +323,7 @@ private class ErrorDigestServiceTest {
 
 	private static void failedJob() {
 		// A job row is the service's to write, not an admin's.
-		insert as system new Import_Batch__c(
+		insert as system new Data_Job__c(
 			Operation__c = BulkUpdateService.OPERATION_UPDATE,
 			Status__c = ImportBatchService.STATUS_FAILED,
 			Is_Dry_Run__c = false

@@ -69,18 +69,12 @@ public with sharing class DataJobs {
 	 * asked for and allowed.
 	 */
 	@NamespaceAccessible
-	public static List<Import_Batch__c> read(
-		String fields,
-		String operation,
-		Id jobId,
-		Integer howMany,
-		Boolean everyone
-	) {
+	public static List<Data_Job__c> read(String fields, String operation, Id jobId, Integer howMany, Boolean everyone) {
 		Boolean all = everyone == true && canSeeEveryone();
 		return Database.queryWithBinds(
 			'SELECT ' +
 				fields +
-				' FROM Import_Batch__c WHERE Operation__c = :operation' +
+				' FROM Data_Job__c WHERE Operation__c = :operation' +
 				(all ? '' : ' AND Committed_By__c = :me') +
 				(jobId == null ? '' : ' AND Id = :jobId') +
 				' ORDER BY CreatedDate DESC LIMIT :howMany',
@@ -101,7 +95,7 @@ public with sharing class DataJobs {
 	public static List<Run> runs(String operation, Integer howMany) {
 		List<Run> result = new List<Run>();
 		for (
-			Import_Batch__c job : read(
+			Data_Job__c job : read(
 				'Id, Name, Status__c, Started_At__c, Row_Count__c, Operation_JSON__c',
 				operation,
 				null,
@@ -128,7 +122,7 @@ public with sharing class DataJobs {
 	}
 
 	/** One job the person may see, or null: theirs, or anyone's for someone allowed. */
-	public static Import_Batch__c find(String fields, String operation, String jobId) {
+	public static Data_Job__c find(String fields, String operation, String jobId) {
 		Id parsed;
 		try {
 			parsed = String.isBlank(jobId) ? null : Id.valueOf(jobId);
@@ -138,7 +132,7 @@ public with sharing class DataJobs {
 		if (parsed == null) {
 			return null;
 		}
-		List<Import_Batch__c> found = read(fields, operation, parsed, 1, true);
+		List<Data_Job__c> found = read(fields, operation, parsed, 1, true);
 		return found.isEmpty() ? null : found[0];
 	}
 
@@ -146,7 +140,7 @@ public with sharing class DataJobs {
 	 * The job's status, whether it runs, why it cannot be undone and, when `withProgress`, its
 	 * chunks: the AsyncApexJob is read at most once for all of them.
 	 */
-	public static State stateOf(Import_Batch__c job, Boolean withProgress) {
+	public static State stateOf(Data_Job__c job, Boolean withProgress) {
 		AsyncApexJob asyncJob = ImportBatchService.asyncJobOf(job);
 		State state = new State();
 		state.status = ImportUndoService.effectiveStatus(job, ImportBatchService.isRunning(job, asyncJob));
@@ -239,10 +233,10 @@ public with sharing class DataJobs {
 	}
 
 	/** Starts the job's batch at the chunk size stamped on it, and records the batch's job. */
-	public static Import_Batch__c launch(Database.Batchable<SObject> work, Import_Batch__c job) {
+	public static Data_Job__c launch(Database.Batchable<SObject> work, Data_Job__c job) {
 		Id asyncJobId = AsyncStarter.batch(work, job.Chunk_Size__c.intValue(), 'DataJobs.launch');
 		job.Job_Id__c = asyncJobId;
-		Database.update(new Import_Batch__c(Id = job.Id, Job_Id__c = asyncJobId), AccessLevel.SYSTEM_MODE);
+		Database.update(new Data_Job__c(Id = job.Id, Job_Id__c = asyncJobId), AccessLevel.SYSTEM_MODE);
 		return job;
 	}
 
@@ -250,7 +244,7 @@ public with sharing class DataJobs {
 	public static String definitionOf(Id jobId) {
 		return [
 			SELECT Operation_JSON__c
-			FROM Import_Batch__c
+			FROM Data_Job__c
 			WHERE Id = :jobId
 			WITH SYSTEM_MODE
 			LIMIT 1
@@ -272,7 +266,7 @@ public with sharing class DataJobs {
 	/** A locator that reads no record, so a job that could not start still finishes. */
 	public static Database.QueryLocator noRecords(Id jobId) {
 		return Database.getQueryLocatorWithBinds(
-			'SELECT Id FROM Import_Batch__c WHERE Id = :owner AND Id = NULL',
+			'SELECT Id FROM Data_Job__c WHERE Id = :owner AND Id = NULL',
 			new Map<String, Object>{ 'owner' => jobId },
 			AccessLevel.SYSTEM_MODE
 		);
@@ -320,10 +314,10 @@ public with sharing class DataJobs {
 
 	/** The job as a finishing batch reads it: its run log so far and its count. */
 	@NamespaceAccessible
-	public static Import_Batch__c forFinish(Id jobId) {
+	public static Data_Job__c forFinish(Id jobId) {
 		return [
 			SELECT Id, Run_Log__c, Row_Count__c
-			FROM Import_Batch__c
+			FROM Data_Job__c
 			WHERE Id = :jobId
 			WITH SYSTEM_MODE
 			LIMIT 1
@@ -336,7 +330,7 @@ public with sharing class DataJobs {
 	 * reaching, and whether the journal missed anything. Cut to the field's size from the start.
 	 */
 	public static String finalLog(
-		Import_Batch__c job,
+		Data_Job__c job,
 		String stoppedLine,
 		String finishedLine,
 		Boolean platformStopped,

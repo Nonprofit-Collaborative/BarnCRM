@@ -4,7 +4,7 @@
   <externalId>false</externalId>
   <inlineHelpText>For a condition: the disbursement it holds back. Blank holds back every disbursement of the award.</inlineHelpText>
   <label>Blocks Disbursement</label>
-  <referenceTo>Award_Payment__c</referenceTo>
+  <referenceTo>Disbursement__c</referenceTo>
   <relationshipLabel>Conditions</relationshipLabel>
   <relationshipName>Conditions</relationshipName>
   <deleteConstraint>SetNull</deleteConstraint>

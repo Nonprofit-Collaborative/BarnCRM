@@ -93,11 +93,7 @@ private class MigrationKitServiceTest {
 			MigrationKitService.KitView view = MigrationController.getKit(KIT);
 			Assert.areEqual(MigrationKitService.NOT_STARTED, view.steps[0].status, 'First is ready');
 			Assert.areEqual(MigrationKitService.WAITING, view.steps[1].status, 'Second waits');
-			Assert.areEqual(
-				0,
-				[SELECT COUNT() FROM Merge_Journal__c WHERE Kind__c = 'Migration'],
-				'Viewing writes nothing'
-			);
+			Assert.areEqual(0, [SELECT COUNT() FROM Job_Run__c WHERE Kind__c = 'Migration'], 'Viewing writes nothing');
 
 			String outOfOrder;
 			try {
@@ -127,17 +123,17 @@ private class MigrationKitServiceTest {
 			Assert.isTrue(view.complete, 'Every step done and every item ticked');
 			Assert.areEqual(
 				'Complete',
-				[SELECT Status__c FROM Merge_Journal__c WHERE Kind__c = 'Migration' LIMIT 1].Status__c,
+				[SELECT Status__c FROM Job_Run__c WHERE Kind__c = 'Migration' LIMIT 1].Status__c,
 				'The run is Complete'
 			);
 			view = MigrationController.setChecklistItem(KIT, 'off', false);
 			Assert.isFalse(view.complete, 'Unticking reopens it');
 			Assert.areEqual(
 				'In Progress',
-				[SELECT Status__c FROM Merge_Journal__c WHERE Kind__c = 'Migration' LIMIT 1].Status__c,
+				[SELECT Status__c FROM Job_Run__c WHERE Kind__c = 'Migration' LIMIT 1].Status__c,
 				'The run is open again'
 			);
-			Assert.areEqual(1, [SELECT COUNT() FROM Merge_Journal__c WHERE Kind__c = 'Migration'], 'One run per kit');
+			Assert.areEqual(1, [SELECT COUNT() FROM Job_Run__c WHERE Kind__c = 'Migration'], 'One run per kit');
 		}
 	}
 
@@ -164,10 +160,10 @@ private class MigrationKitServiceTest {
 			MigrationKitService.KitView view = MigrationController.startStep(KIT, 'people');
 			Test.stopTest();
 
-			Import_Batch__c batch = [
+			Data_Job__c batch = [
 				SELECT Row_Count__c, Expected_Count__c, Migration_Step__c, Status__c
-				FROM Import_Batch__c
-				WHERE Migration_Journal__c != NULL
+				FROM Data_Job__c
+				WHERE Migration_Run__c != NULL
 			];
 			Assert.areEqual(2, batch.Row_Count__c, 'Only the records the filter names are read');
 			Assert.areEqual(2, batch.Expected_Count__c, 'The source count is the control total');
@@ -199,7 +195,7 @@ private class MigrationKitServiceTest {
 			MigrationKitService.KitView view = MigrationController.startStep(KIT, 'people');
 			Assert.areEqual(MigrationKitService.DONE, view.steps[0].status, 'Nothing to move');
 			Assert.isTrue(view.steps[0].verified, 'Zero agrees with zero');
-			Assert.areEqual(0, [SELECT COUNT() FROM Import_Batch__c], 'No data job for nothing');
+			Assert.areEqual(0, [SELECT COUNT() FROM Data_Job__c], 'No data job for nothing');
 		}
 	}
 
@@ -214,7 +210,7 @@ private class MigrationKitServiceTest {
 				message = refused.getMessage();
 			}
 			Assert.isTrue(message.contains('Not_A_Field__c'), 'The missing name is said');
-			Assert.areEqual(0, [SELECT COUNT() FROM Import_Batch__c], 'Nothing started');
+			Assert.areEqual(0, [SELECT COUNT() FROM Data_Job__c], 'Nothing started');
 		}
 	}
 
@@ -287,25 +283,17 @@ private class MigrationKitServiceTest {
 				TestDataFactory.person(new Contact(LastName = 'Notmoved'))
 			};
 			insert people;
-			Merge_Journal__c run = new Merge_Journal__c(
+			Job_Run__c run = new Job_Run__c(
 				Kind__c = MigrationKitService.KIND_RUN,
 				Kit__c = KIT,
 				Status__c = 'In Progress'
 			);
 			insert run;
-			Import_Batch__c batch = ImportBatchService.create(
-				template.Id,
-				null,
-				'Earlier step',
-				null,
-				null,
-				null,
-				false
-			);
-			update new Import_Batch__c(Id = batch.Id, Migration_Journal__c = run.Id, Migration_Step__c = 'first');
+			Data_Job__c batch = ImportBatchService.create(template.Id, null, 'Earlier step', null, null, null, false);
+			update new Data_Job__c(Id = batch.Id, Migration_Run__c = run.Id, Migration_Step__c = 'first');
 			// Rows are written by the data job in system mode; admins only read them.
 			insert as system new Import_Row__c(
-				Import_Batch__c = batch.Id,
+				Data_Job__c = batch.Id,
 				Row_Number__c = 2,
 				Status__c = 'Created',
 				Row_Key__c = ImportRowFilter.digestOfValues(new List<String>{ String.valueOf(people[0].Id) }),
@@ -365,7 +353,7 @@ private class MigrationKitServiceTest {
 	static void aStagingJobThatCannotReadItsSourceMarksTheBatchFailedWithTheReason() {
 		System.runAs(TestUsers.adminWith(MIGRATION_ADMIN)) {
 			Import_Template__c template = ImportTemplateService.createObjectTemplate('Migration failure', 'Contact');
-			Import_Batch__c batch = ImportTestDataFactory.batch(template);
+			Data_Job__c batch = ImportTestDataFactory.batch(template);
 			useKit(importStep(template.Template_Key__c, LAST_NAME, '["Email"]'), null, null);
 
 			// A kit the catalog does not hold: the locator cannot be built.
@@ -375,9 +363,9 @@ private class MigrationKitServiceTest {
 			job.execute(null, new List<SObject>());
 			job.finish(null);
 
-			Import_Batch__c failed = [
+			Data_Job__c failed = [
 				SELECT Status__c, Run_Log__c
-				FROM Import_Batch__c
+				FROM Data_Job__c
 				WHERE Id = :batch.Id
 			];
 			Assert.areEqual(ImportBatchService.STATUS_FAILED, failed.Status__c, 'Failed');
@@ -395,7 +383,7 @@ private class MigrationKitServiceTest {
 				'Migration page failure',
 				'Contact'
 			);
-			Import_Batch__c batch = ImportTestDataFactory.batch(template);
+			Data_Job__c batch = ImportTestDataFactory.batch(template);
 			insert TestDataFactory.person(new Contact(LastName = LAST_NAME));
 			useKit(importStep(template.Template_Key__c, LAST_NAME, '["Email"]'), null, null);
 
@@ -407,9 +395,9 @@ private class MigrationKitServiceTest {
 			job.execute(null, [SELECT Id, Email FROM Contact WHERE LastName = :LAST_NAME]);
 			job.finish(null);
 
-			Import_Batch__c failed = [
+			Data_Job__c failed = [
 				SELECT Status__c, Run_Log__c, Row_Count__c
-				FROM Import_Batch__c
+				FROM Data_Job__c
 				WHERE Id = :batch.Id
 			];
 			Assert.areEqual(ImportBatchService.STATUS_FAILED, failed.Status__c, 'Failed');
@@ -417,11 +405,7 @@ private class MigrationKitServiceTest {
 				failed.Run_Log__c.startsWith('Reading the records stopped:'),
 				'The reason is in the run log: ' + failed.Run_Log__c
 			);
-			Assert.areEqual(
-				0,
-				[SELECT COUNT() FROM Import_Row__c WHERE Import_Batch__c = :batch.Id],
-				'Nothing was staged'
-			);
+			Assert.areEqual(0, [SELECT COUNT() FROM Import_Row__c WHERE Data_Job__c = :batch.Id], 'Nothing was staged');
 		}
 	}
 
@@ -430,7 +414,7 @@ private class MigrationKitServiceTest {
 	static void aPageStoppedOnAPlatformLimitFailsTheBatch() {
 		System.runAs(TestUsers.adminWith(MIGRATION_ADMIN)) {
 			Import_Template__c template = ImportTemplateService.createObjectTemplate('Migration limit', 'Contact');
-			Import_Batch__c batch = ImportTestDataFactory.batch(template);
+			Data_Job__c batch = ImportTestDataFactory.batch(template);
 			insert TestDataFactory.person(new Contact(LastName = LAST_NAME));
 			useKit(importStep(template.Template_Key__c, LAST_NAME, '["Email"]'), null, null);
 
@@ -440,9 +424,9 @@ private class MigrationKitServiceTest {
 			MigrationStageBatch.stoppedForTest = true;
 			job.finish(null);
 
-			Import_Batch__c failed = [
+			Data_Job__c failed = [
 				SELECT Status__c, Run_Log__c
-				FROM Import_Batch__c
+				FROM Data_Job__c
 				WHERE Id = :batch.Id
 			];
 			Assert.areEqual(ImportBatchService.STATUS_FAILED, failed.Status__c, 'Failed, no dry run');

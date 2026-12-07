@@ -18,7 +18,7 @@ private class ConnectorWebhookRestTest {
 	/** A published webhook recipe and its token. */
 	private static String hookedRecipe(String triggerExtras, String status) {
 		String document = '{"version":1,"trigger":{"kind":"webhook"' + triggerExtras + '},"steps":' + STOP + '}';
-		Connector_Recipe__c recipe = ConnectorRecipeTestData.recipe(
+		Integration_Builder_Recipe__c recipe = ConnectorRecipeTestData.recipe(
 			'Gifts In ' + status,
 			document,
 			true,
@@ -50,10 +50,10 @@ private class ConnectorWebhookRestTest {
 		return RestContext.response;
 	}
 
-	private static List<Connector_Run__c> runs() {
+	private static List<Integration_Builder_Run__c> runs() {
 		return [
 			SELECT Status__c, Started_By__c, Input_JSON__c, Reference__c, Event_Key__c, Ran_As__c
-			FROM Connector_Run__c
+			FROM Integration_Builder_Run__c
 			WITH SYSTEM_MODE
 			ORDER BY CreatedDate
 		];
@@ -68,7 +68,7 @@ private class ConnectorWebhookRestTest {
 
 			Test.startTest();
 			RestResponse response = receive(request);
-			List<Connector_Run__c> stored = runs();
+			List<Integration_Builder_Run__c> stored = runs();
 			Test.stopTest();
 
 			Assert.areEqual(202, response.statusCode);
@@ -218,7 +218,7 @@ private class ConnectorWebhookRestTest {
 
 			Assert.areEqual(200, one.statusCode);
 			Assert.areEqual(200, two.statusCode);
-			List<Connector_Run__c> stored = runs();
+			List<Integration_Builder_Run__c> stored = runs();
 			Assert.areEqual(1, stored.size(), 'A resend is dropped.');
 			Assert.isTrue(stored[0].Event_Key__c.endsWith(':evt_1'));
 			Assert.areEqual(one.responseBody.toString(), two.responseBody.toString(), 'Same reference.');
@@ -229,7 +229,12 @@ private class ConnectorWebhookRestTest {
 	static void pastTheHourlyCapIs429AndOneWarningIsWritten() {
 		System.runAs(admin()) {
 			String token = hookedRecipe('', ConnectorRunStore.ACTIVE);
-			Connector_Recipe__c recipe = [SELECT Id FROM Connector_Recipe__c WITH SYSTEM_MODE LIMIT 1];
+			Integration_Builder_Recipe__c recipe = [
+				SELECT Id
+				FROM Integration_Builder_Recipe__c
+				WITH SYSTEM_MODE
+				LIMIT 1
+			];
 			recipe.Webhook_Hourly_Cap__c = 1;
 			update as system recipe;
 			RestRequest first = post('{"a":1}', 'application/json');

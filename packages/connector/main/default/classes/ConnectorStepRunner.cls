@@ -70,7 +70,7 @@ public inherited sharing class ConnectorStepRunner {
 		}
 	}
 
-	private Connector_Run__c run;
+	private Integration_Builder_Run__c run;
 	private Budget budget;
 	private AccessLevel access;
 	private Boolean isTest;
@@ -83,7 +83,7 @@ public inherited sharing class ConnectorStepRunner {
 	/** Above 0 inside a For Each: steps there log only failures. */
 	private Integer looping = 0;
 
-	public ConnectorStepRunner(Connector_Run__c run, Budget budget) {
+	public ConnectorStepRunner(Integration_Builder_Run__c run, Budget budget) {
 		this.run = run;
 		this.budget = budget;
 		this.access = run.Ran_As__c == ConnectorRecipes.RUN_AS_SYSTEM ? AccessLevel.SYSTEM_MODE : AccessLevel.USER_MODE;
@@ -91,7 +91,7 @@ public inherited sharing class ConnectorStepRunner {
 	}
 
 	/** Runs what is left of the run and sets its status, state, log and times; never throws. */
-	public Connector_Run__c execute() {
+	public Integration_Builder_Run__c execute() {
 		if (run.Started_At__c == null) {
 			run.Started_At__c = Datetime.now();
 		}

@@ -43,10 +43,10 @@ private class ConnectorAppPollTest {
 	}
 
 	/** An Active App Poll recipe with the trigger and Watermark given. */
-	private static Connector_Recipe__c pollRecipe(Map<String, Object> polled, String watermark) {
+	private static Integration_Builder_Recipe__c pollRecipe(Map<String, Object> polled, String watermark) {
 		String document = '{"version":1,"trigger":' + JSON.serialize(polled) + ',"steps":' + STOP_STEPS + '}';
 		made++;
-		Connector_Recipe__c recipe = ConnectorRecipeTestData.recipe(
+		Integration_Builder_Recipe__c recipe = ConnectorRecipeTestData.recipe(
 			'Unsubscribes ' + made,
 			document,
 			true,
@@ -62,7 +62,7 @@ private class ConnectorAppPollTest {
 	 * Queues the recipe's poll run as the clock does. Called before `Test.startTest`: a callout
 	 * cannot follow a record write in the same transaction, as in the clock's own beat.
 	 */
-	private static void queuePoll(Connector_Recipe__c recipe) {
+	private static void queuePoll(Integration_Builder_Recipe__c recipe) {
 		insert as system ConnectorAppPoll.pollRun(recipe);
 	}
 
@@ -74,7 +74,7 @@ private class ConnectorAppPollTest {
 		);
 	}
 
-	private static List<Connector_Run__c> runsOf(Id recipeId) {
+	private static List<Integration_Builder_Run__c> runsOf(Id recipeId) {
 		return [
 			SELECT
 				Id,
@@ -86,7 +86,7 @@ private class ConnectorAppPollTest {
 				Error_Message__c,
 				Step_Log_JSON__c,
 				Next_Attempt_At__c
-			FROM Connector_Run__c
+			FROM Integration_Builder_Run__c
 			WHERE Recipe__c = :recipeId
 			WITH SYSTEM_MODE
 			ORDER BY CreatedDate, Id
@@ -94,7 +94,8 @@ private class ConnectorAppPollTest {
 	}
 
 	private static String watermarkOf(Id recipeId) {
-		return [SELECT Watermark__c FROM Connector_Recipe__c WHERE Id = :recipeId WITH SYSTEM_MODE].Watermark__c;
+		return [SELECT Watermark__c FROM Integration_Builder_Recipe__c WHERE Id = :recipeId WITH SYSTEM_MODE]
+		.Watermark__c;
 	}
 
 	private static String member(String id, String changed, String email) {
@@ -160,7 +161,7 @@ private class ConnectorAppPollTest {
 	@IsTest
 	static void theClockQueuesOnePollRunAtATime() {
 		System.runAs(admin()) {
-			Connector_Recipe__c recipe = pollRecipe(starter(new Map<String, Object>()), null);
+			Integration_Builder_Recipe__c recipe = pollRecipe(starter(new Map<String, Object>()), null);
 			ConnectorClock.laneForTest = ConnectorClock.LANE_AUTOMATION;
 
 			Test.startTest();
@@ -170,7 +171,7 @@ private class ConnectorAppPollTest {
 			ConnectorClock.beat(ConnectorClock.LANE_AUTOMATION);
 			Test.stopTest();
 
-			List<Connector_Run__c> runs = runsOf(recipe.Id);
+			List<Integration_Builder_Run__c> runs = runsOf(recipe.Id);
 			Assert.areEqual(1, runs.size(), 'A second look waits while the first is queued.');
 			Assert.areEqual(ConnectorAppPoll.APP_POLL, runs[0].Started_By__c);
 			Assert.isNull(runs[0].Input_JSON__c, 'A poll run carries no data.');
@@ -182,7 +183,7 @@ private class ConnectorAppPollTest {
 	@IsTest
 	static void theFirstLookOnlyNotesTheNewestStamp() {
 		System.runAs(admin()) {
-			Connector_Recipe__c recipe = pollRecipe(starter(new Map<String, Object>()), null);
+			Integration_Builder_Recipe__c recipe = pollRecipe(starter(new Map<String, Object>()), null);
 			ConnectorRecipeTestData.App app = new ConnectorRecipeTestData.App(
 				200,
 				'{"members":[' +
@@ -213,7 +214,7 @@ private class ConnectorAppPollTest {
 	@IsTest
 	static void laterLooksRunEachNewItemOldestFirstAndKeepAStampTogether() {
 		System.runAs(admin()) {
-			Connector_Recipe__c recipe = pollRecipe(
+			Integration_Builder_Recipe__c recipe = pollRecipe(
 				starter(new Map<String, Object>{ 'limit' => 2 }),
 				'2026-11-20T09:00:00Z'
 			);
@@ -240,9 +241,9 @@ private class ConnectorAppPollTest {
 			runOnce();
 			Test.stopTest();
 
-			List<Connector_Run__c> runs = runsOf(recipe.Id);
+			List<Integration_Builder_Run__c> runs = runsOf(recipe.Id);
 			List<String> ids = new List<String>();
-			for (Connector_Run__c run : runs) {
+			for (Integration_Builder_Run__c run : runs) {
 				Assert.areEqual(ConnectorRunStore.QUEUED, run.Status__c);
 				Assert.areEqual(ConnectorAppPoll.APP_POLL, run.Started_By__c);
 				Map<String, Object> input = (Map<String, Object>) JSON.deserializeUntyped(run.Input_JSON__c);
@@ -265,7 +266,7 @@ private class ConnectorAppPollTest {
 	@IsTest
 	static void aBatchLookStartsOneRunAndComparesNumbersAsNumbers() {
 		System.runAs(admin()) {
-			Connector_Recipe__c recipe = pollRecipe(
+			Integration_Builder_Recipe__c recipe = pollRecipe(
 				starter(new Map<String, Object>{ 'mode' => 'batch', 'items' => '', 'stamp' => 'seq' }),
 				'9'
 			);
@@ -279,7 +280,7 @@ private class ConnectorAppPollTest {
 			runOnce();
 			Test.stopTest();
 
-			List<Connector_Run__c> runs = runsOf(recipe.Id);
+			List<Integration_Builder_Run__c> runs = runsOf(recipe.Id);
 			Assert.areEqual(1, runs.size(), 'One run for all the new items.');
 			Map<String, Object> input = (Map<String, Object>) JSON.deserializeUntyped(runs[0].Input_JSON__c);
 			Assert.areEqual(new List<Object>{ '2', '3' }, input.get('itemIds'), '10 is after 9 as a number.');
@@ -293,7 +294,10 @@ private class ConnectorAppPollTest {
 	@IsTest
 	static void aLookThatMayPassWaitsAndTheWatermarkStays() {
 		System.runAs(admin()) {
-			Connector_Recipe__c recipe = pollRecipe(starter(new Map<String, Object>()), '2026-11-20T09:00:00Z');
+			Integration_Builder_Recipe__c recipe = pollRecipe(
+				starter(new Map<String, Object>()),
+				'2026-11-20T09:00:00Z'
+			);
 			Test.setMock(HttpCalloutMock.class, new ConnectorRecipeTestData.App(503, 'down ' + SECRET));
 
 			queuePoll(recipe);
@@ -301,7 +305,7 @@ private class ConnectorAppPollTest {
 			runOnce();
 			Test.stopTest();
 
-			List<Connector_Run__c> runs = runsOf(recipe.Id);
+			List<Integration_Builder_Run__c> runs = runsOf(recipe.Id);
 			Assert.areEqual(1, runs.size(), 'The failed look is kept.');
 			Assert.areEqual(ConnectorRunStore.WAITING, runs[0].Status__c, 'A 503 is retried later.');
 			Assert.isNotNull(runs[0].Next_Attempt_At__c);
@@ -313,7 +317,10 @@ private class ConnectorAppPollTest {
 	@IsTest
 	static void aRefusedLookFailsInPlainWordsAndLogsNoRequest() {
 		System.runAs(admin()) {
-			Connector_Recipe__c recipe = pollRecipe(starter(new Map<String, Object>()), '2026-11-20T09:00:00Z');
+			Integration_Builder_Recipe__c recipe = pollRecipe(
+				starter(new Map<String, Object>()),
+				'2026-11-20T09:00:00Z'
+			);
 			Test.setMock(HttpCalloutMock.class, new ConnectorRecipeTestData.App(401, SECRET.repeat(200)));
 
 			queuePoll(recipe);
@@ -321,7 +328,7 @@ private class ConnectorAppPollTest {
 			runOnce();
 			Test.stopTest();
 
-			Connector_Run__c run = runsOf(recipe.Id)[0];
+			Integration_Builder_Run__c run = runsOf(recipe.Id)[0];
 			Assert.areEqual(ConnectorRunStore.FAILED, run.Status__c);
 			Assert.isFalse(run.Error_Message__c.contains(SECRET), 'The message is plain words (F7).');
 			Map<String, Object> logged = (Map<String, Object>) ((List<Object>) JSON.deserializeUntyped(
@@ -343,8 +350,8 @@ private class ConnectorAppPollTest {
 	@IsTest
 	static void anAnswerWithoutTheListOrAPayloadMergeFieldFails() {
 		System.runAs(admin()) {
-			Connector_Recipe__c recipe = pollRecipe(starter(new Map<String, Object>()), '{!x}');
-			Connector_Recipe__c other = pollRecipe(
+			Integration_Builder_Recipe__c recipe = pollRecipe(starter(new Map<String, Object>()), '{!x}');
+			Integration_Builder_Recipe__c other = pollRecipe(
 				starter(new Map<String, Object>{ 'query' => new List<Object>() }),
 				'2026-11-20T09:00:00Z'
 			);
@@ -356,14 +363,14 @@ private class ConnectorAppPollTest {
 			runOnce();
 			Test.stopTest();
 
-			Connector_Run__c guarded = runsOf(recipe.Id)[0];
+			Integration_Builder_Run__c guarded = runsOf(recipe.Id)[0];
 			Assert.areEqual(ConnectorRunStore.FAILED, guarded.Status__c);
 			Assert.areEqual(
 				BarnHelp.text('Connector', 'Connector_Run_ErrorMergeField'),
 				guarded.Error_Message__c,
 				'A Watermark holding a merge field is never sent (F1).'
 			);
-			Connector_Run__c noList = runsOf(other.Id)[0];
+			Integration_Builder_Run__c noList = runsOf(other.Id)[0];
 			Assert.areEqual(ConnectorRunStore.FAILED, noList.Status__c);
 			Assert.areEqual(
 				BarnHelp.text('Connector', 'Connector_Poll_ErrorItems', new List<Object>{ 'members' }),
@@ -375,14 +382,14 @@ private class ConnectorAppPollTest {
 	@IsTest
 	static void aLookWaitsWhenARecordWasWrittenEarlierInTheJob() {
 		System.runAs(admin()) {
-			Connector_Recipe__c recipe = pollRecipe(starter(new Map<String, Object>()), null);
+			Integration_Builder_Recipe__c recipe = pollRecipe(starter(new Map<String, Object>()), null);
 			insert as system ConnectorAppPoll.pollRun(recipe);
-			Connector_Run__c run = ConnectorRunStore.queued(50, ConnectorRunStore.ALL_RUN_AS, false)[0];
+			Integration_Builder_Run__c run = ConnectorRunStore.queued(50, ConnectorRunStore.ALL_RUN_AS, false)[0];
 			ConnectorStepRunner.Budget budget = new ConnectorStepRunner.Budget();
 			budget.wrote = true;
 
 			Test.startTest();
-			Connector_Run__c left = new ConnectorAppPoll().poll(run, budget);
+			Integration_Builder_Run__c left = new ConnectorAppPoll().poll(run, budget);
 			Test.stopTest();
 
 			Assert.areEqual(run, left, 'Left Queued for the next transaction: no callout after a write.');
@@ -407,9 +414,9 @@ private class ConnectorAppPollTest {
 			ConnectorRecipesController.publish(saved.id);
 			Test.stopTest();
 
-			Connector_Recipe__c row = [
+			Integration_Builder_Recipe__c row = [
 				SELECT Trigger_Kind__c, Next_Run_At__c, Watermark__c, Status__c
-				FROM Connector_Recipe__c
+				FROM Integration_Builder_Recipe__c
 				WHERE Id = :saved.id
 				WITH SYSTEM_MODE
 			];

@@ -86,7 +86,7 @@
     <content>Giving_Run_Log_Record_Page</content>
     <formFactor>Large</formFactor>
     <type>Flexipage</type>
-    <pageOrSobjectType>Merge_Journal__c</pageOrSobjectType>
+    <pageOrSobjectType>Job_Run__c</pageOrSobjectType>
   </actionOverrides>
   <actionOverrides>
     <actionName>View</actionName>
@@ -94,7 +94,7 @@
     <content>Giving_Run_Log_Record_Page</content>
     <formFactor>Small</formFactor>
     <type>Flexipage</type>
-    <pageOrSobjectType>Merge_Journal__c</pageOrSobjectType>
+    <pageOrSobjectType>Job_Run__c</pageOrSobjectType>
   </actionOverrides>
   <brand>
     <headerColor>#1E2A3A</headerColor>

@@ -16,7 +16,7 @@
     </values>
     <values>
         <field>Object_Name__c</field>
-        <value xsi:type="xsd:string">Installment__c</value>
+        <value xsi:type="xsd:string">Scheduled_Payment__c</value>
     </values>
     <values>
         <field>Execution_Order__c</field>

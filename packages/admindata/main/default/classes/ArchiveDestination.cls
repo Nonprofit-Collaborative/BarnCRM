@@ -17,8 +17,8 @@ public interface ArchiveDestination {
 	String unavailableReason();
 
 	/**
-	 * Starts moving the run's records and returns its data job (`Import_Batch__c`), already saved.
+	 * Starts moving the run's records and returns its data job (`Data_Job__c`), already saved.
 	 * Throws an exception whose message is for the person when it refuses.
 	 */
-	Import_Batch__c start(ArchiveRun run);
+	Data_Job__c start(ArchiveRun run);
 }

@@ -58,7 +58,7 @@ private class GenericMergeServiceTest {
 			);
 			Assert.isTrue(offered.containsKey(String.valueOf(Import_Template__c.SObjectType)), 'The list offers it');
 			Assert.isNull(
-				GenericMergeService.offeredType('Merge_Journal__c'),
+				GenericMergeService.offeredType('Job_Run__c'),
 				'The merge journal is BarnCRM bookkeeping, never merged'
 			);
 			Assert.isNull(GenericMergeService.offeredType('Contact'), 'People keep their own merge');
@@ -123,7 +123,7 @@ private class GenericMergeServiceTest {
 			turnOn(true);
 			Import_Template__c keep = mapping('Gifts 2025', null);
 			Import_Template__c other = mapping('Gifts 2025 copy', 'Year-end gifts');
-			Import_Batch__c job = ImportTestDataFactory.batch(other);
+			Data_Job__c job = ImportTestDataFactory.batch(other);
 			String description = Import_Template__c.Description__c.getDescribe().getName();
 
 			Test.startTest();
@@ -138,7 +138,7 @@ private class GenericMergeServiceTest {
 			Assert.isTrue(isDeleted(other.Id), 'The other mapping is in the Recycle Bin');
 			Assert.areEqual(
 				keep.Id,
-				[SELECT Import_Template__c FROM Import_Batch__c WHERE Id = :job.Id WITH SYSTEM_MODE].Import_Template__c,
+				[SELECT Import_Template__c FROM Data_Job__c WHERE Id = :job.Id WITH SYSTEM_MODE].Import_Template__c,
 				'The job now points at the kept mapping'
 			);
 			Assert.areEqual(
@@ -146,7 +146,7 @@ private class GenericMergeServiceTest {
 				[SELECT Description__c FROM Import_Template__c WHERE Id = :keep.Id WITH SYSTEM_MODE].Description__c,
 				'The kept mapping took the chosen value'
 			);
-			Merge_Journal__c journal = [
+			Job_Run__c journal = [
 				SELECT
 					Id,
 					Survivor_Id__c,
@@ -156,20 +156,20 @@ private class GenericMergeServiceTest {
 					Changed_Values__c,
 					Moved_Records__c,
 					Notes__c
-				FROM Merge_Journal__c
+				FROM Job_Run__c
 				WHERE Merged_Id__c = :other.Id
 				WITH SYSTEM_MODE
 			];
 			Assert.areEqual(AutoMergeService.MERGED, journal.Status__c, 'Journaled as Merged');
 			Assert.areEqual('Gifts 2025 copy', journal.Merged_Name__c, 'Named while deleted');
 
-			AutoMergeService.undo(new List<Merge_Journal__c>{ journal });
+			AutoMergeService.undo(new List<Job_Run__c>{ journal });
 			Test.stopTest();
 
 			Assert.isFalse(isDeleted(other.Id), 'Undo brings the real record back');
 			Assert.areEqual(
 				other.Id,
-				[SELECT Import_Template__c FROM Import_Batch__c WHERE Id = :job.Id WITH SYSTEM_MODE].Import_Template__c,
+				[SELECT Import_Template__c FROM Data_Job__c WHERE Id = :job.Id WITH SYSTEM_MODE].Import_Template__c,
 				'The job is back on the restored mapping'
 			);
 			Assert.isNull(
@@ -178,7 +178,7 @@ private class GenericMergeServiceTest {
 			);
 			Assert.areEqual(
 				AutoMergeService.UNDONE,
-				[SELECT Status__c FROM Merge_Journal__c WHERE Id = :journal.Id WITH SYSTEM_MODE].Status__c,
+				[SELECT Status__c FROM Job_Run__c WHERE Id = :journal.Id WITH SYSTEM_MODE].Status__c,
 				'Undone in full'
 			);
 		}
@@ -242,7 +242,7 @@ private class GenericMergeServiceTest {
 			Assert.areEqual(1, outcome.moved, 'One file linked; the shared one was already there');
 			Assert.isTrue(filesOn(keep.Id).contains(onlyOther), 'The kept record has the file');
 			Assert.isTrue(filesOn(keep.Id).contains(shared), 'The shared file is still there');
-			Merge_Journal__c journal = [
+			Job_Run__c journal = [
 				SELECT
 					Id,
 					Survivor_Id__c,
@@ -252,7 +252,7 @@ private class GenericMergeServiceTest {
 					Changed_Values__c,
 					Moved_Records__c,
 					Notes__c
-				FROM Merge_Journal__c
+				FROM Job_Run__c
 				WHERE Merged_Id__c = :other.Id
 				WITH SYSTEM_MODE
 			];
@@ -260,7 +260,7 @@ private class GenericMergeServiceTest {
 				journal.Moved_Records__c.contains(AutoMergeService.ADDED_FILES),
 				'The journal keeps the new file links'
 			);
-			AutoMergeService.undo(new List<Merge_Journal__c>{ journal });
+			AutoMergeService.undo(new List<Job_Run__c>{ journal });
 			Test.stopTest();
 
 			Set<Id> after = filesOn(keep.Id);
@@ -268,7 +268,7 @@ private class GenericMergeServiceTest {
 			Assert.isTrue(after.contains(shared), 'A link the merge did not add stays');
 			Assert.areEqual(
 				AutoMergeService.UNDONE,
-				[SELECT Status__c FROM Merge_Journal__c WHERE Id = :journal.Id WITH SYSTEM_MODE].Status__c,
+				[SELECT Status__c FROM Job_Run__c WHERE Id = :journal.Id WITH SYSTEM_MODE].Status__c,
 				'Undone in full'
 			);
 		}
@@ -278,21 +278,21 @@ private class GenericMergeServiceTest {
 	static void relatedRecordsOfSeveralObjectsMoveOnePerObject() {
 		System.runAs(TestUsers.admin()) {
 			Import_Template__c template = mapping('Gifts 2025', null);
-			Import_Batch__c earlier = ImportTestDataFactory.batch(template);
-			Import_Batch__c to = ImportTestDataFactory.batch(template);
+			Data_Job__c earlier = ImportTestDataFactory.batch(template);
+			Data_Job__c to = ImportTestDataFactory.batch(template);
 			Account org = TestDataFactory.organization(
-				new Account(Name = 'Moves', Created_By_Import_Batch__c = earlier.Id)
+				new Account(Name = 'Moves', Created_By_Data_Job__c = earlier.Id)
 			);
 			insert org;
 			Contact person = TestDataFactory.person(
-				new Contact(LastName = 'Moves', Created_By_Import_Batch__c = earlier.Id)
+				new Contact(LastName = 'Moves', Created_By_Data_Job__c = earlier.Id)
 			);
 			insert person;
 			Test.startTest();
 			Integer count = GenericMergeService.moveRelated(
 				new Map<String, List<Id>>{
-					'Account.Created_By_Import_Batch__c' => new List<Id>{ org.Id },
-					'Contact.Created_By_Import_Batch__c' => new List<Id>{ person.Id, to.Id }
+					'Account.Created_By_Data_Job__c' => new List<Id>{ org.Id },
+					'Contact.Created_By_Data_Job__c' => new List<Id>{ person.Id, to.Id }
 				},
 				to.Id
 			);
@@ -301,19 +301,18 @@ private class GenericMergeServiceTest {
 			Assert.areEqual(2, count, 'The kept record linked to the other is left');
 			Assert.areEqual(
 				to.Id,
-				[SELECT Created_By_Import_Batch__c FROM Account WHERE Id = :org.Id WITH SYSTEM_MODE]
-				.Created_By_Import_Batch__c,
+				[SELECT Created_By_Data_Job__c FROM Account WHERE Id = :org.Id WITH SYSTEM_MODE].Created_By_Data_Job__c,
 				'The account moved'
 			);
 			Assert.areEqual(
 				to.Id,
 				[
-					SELECT Created_By_Import_Batch__c
+					SELECT Created_By_Data_Job__c
 					FROM Contact
 					WHERE Id = :person.Id
 					WITH SYSTEM_MODE
 				]
-				.Created_By_Import_Batch__c,
+				.Created_By_Data_Job__c,
 				'The contact moved'
 			);
 		}
@@ -340,11 +339,11 @@ private class GenericMergeServiceTest {
 	@IsTest
 	static void refusesWhenADetailRecordWouldBeDeleted() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c job = ImportTestDataFactory.batch(mapping('Gifts 2025', null));
-			insert new Import_Row__c(Import_Batch__c = job.Id, Row_Number__c = 2, Raw_Values_JSON__c = '{}');
+			Data_Job__c job = ImportTestDataFactory.batch(mapping('Gifts 2025', null));
+			insert new Import_Row__c(Data_Job__c = job.Id, Row_Number__c = 2, Raw_Values_JSON__c = '{}');
 			Test.startTest();
 			try {
-				GenericMergeService.refuseLostRecords(Import_Batch__c.SObjectType, job.Id);
+				GenericMergeService.refuseLostRecords(Data_Job__c.SObjectType, job.Id);
 				Assert.fail('An import row cannot move to another job, so it would be lost');
 			} catch (DuplicateService.DuplicateException expected) {
 				Assert.isTrue(

@@ -194,7 +194,7 @@ public with sharing class ReceiptController {
 	@AuraEnabled
 	public static RunView startStatementRun(Integer statementYear) {
 		try {
-			Merge_Journal__c run = ReceiptRunService.startStatementRun(statementYear);
+			Job_Run__c run = ReceiptRunService.startStatementRun(statementYear);
 			RunView view = new RunView();
 			view.id = run.Id;
 			view.type = run.Receipt_Type__c;

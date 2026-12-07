@@ -34,7 +34,7 @@ public with sharing class OrgOptimizerObjectChecks {
 		Affiliation__c.SObjectType,
 		Household_Member__c.SObjectType,
 		Relationship__c.SObjectType,
-		Import_Batch__c.SObjectType,
+		Data_Job__c.SObjectType,
 		Import_Row__c.SObjectType,
 		Import_Journal__c.SObjectType,
 		Import_Template__c.SObjectType,

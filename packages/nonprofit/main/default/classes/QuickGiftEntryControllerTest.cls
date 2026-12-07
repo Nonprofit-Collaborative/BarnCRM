@@ -329,7 +329,7 @@ private class QuickGiftEntryControllerTest {
 	}
 
 	/** An active pledge of this person with one payment of 50 due today. */
-	private static Installment__c pledgePaymentDueToday(Id personId) {
+	private static Scheduled_Payment__c pledgePaymentDueToday(Id personId) {
 		Commitment__c pledge = new Commitment__c(
 			Type__c = 'Pledge',
 			Status__c = 'Active',
@@ -338,11 +338,11 @@ private class QuickGiftEntryControllerTest {
 			Frequency__c = 'Monthly',
 			Start_Date__c = Date.today(),
 			Expected_Total__c = 50,
-			Installments_Planned__c = 1
+			Payments_Planned__c = 1
 		);
 		insert pledge;
-		delete [SELECT Id FROM Installment__c WHERE Commitment__c = :pledge.Id WITH SYSTEM_MODE];
-		Installment__c payment = new Installment__c(
+		delete [SELECT Id FROM Scheduled_Payment__c WHERE Commitment__c = :pledge.Id WITH SYSTEM_MODE];
+		Scheduled_Payment__c payment = new Scheduled_Payment__c(
 			Commitment__c = pledge.Id,
 			Sequence__c = 1,
 			Due_Date__c = Date.today(),
@@ -357,7 +357,7 @@ private class QuickGiftEntryControllerTest {
 	static void offersTheDonorsPaymentAndChoosesTheOnlyMatch() {
 		System.runAs(TestUsers.adminWith('Giving_Admin')) {
 			Contact donor = makeContact();
-			Installment__c payment = pledgePaymentDueToday(donor.Id);
+			Scheduled_Payment__c payment = pledgePaymentDueToday(donor.Id);
 
 			Test.startTest();
 			GiftEntryPayments.Choices choices = QuickGiftEntryController.getPaymentChoices(
@@ -378,7 +378,7 @@ private class QuickGiftEntryControllerTest {
 		System.runAs(TestUsers.adminWith('Giving_Admin')) {
 			makeFund();
 			Contact donor = makeContact();
-			Installment__c payment = pledgePaymentDueToday(donor.Id);
+			Scheduled_Payment__c payment = pledgePaymentDueToday(donor.Id);
 			QuickGiftEntryController.GiftInput input = baseInput();
 			input.donorContactId = donor.Id;
 			input.installmentId = payment.Id;
@@ -389,15 +389,15 @@ private class QuickGiftEntryControllerTest {
 
 			Assert.isTrue(result.success, 'The gift saved: ' + result.fieldErrors + result.formError);
 			Gift__c saved = [
-				SELECT Installment__c, Commitment__c
+				SELECT Scheduled_Payment__c, Commitment__c
 				FROM Gift__c
 				WHERE Id = :result.giftId
 			];
-			Assert.areEqual(payment.Id, saved.Installment__c, 'The gift pays the payment chosen.');
+			Assert.areEqual(payment.Id, saved.Scheduled_Payment__c, 'The gift pays the payment chosen.');
 			Assert.areEqual(payment.Commitment__c, saved.Commitment__c, 'And belongs to its pledge.');
 			Assert.areEqual(
 				'Paid',
-				[SELECT Status__c FROM Installment__c WHERE Id = :payment.Id].Status__c,
+				[SELECT Status__c FROM Scheduled_Payment__c WHERE Id = :payment.Id].Status__c,
 				'The payment is paid by the gift triggers.'
 			);
 		}
@@ -410,7 +410,7 @@ private class QuickGiftEntryControllerTest {
 			Contact donor = makeContact();
 			Contact someoneElse = TestDataFactory.person(new Contact(FirstName = 'Kim', LastName = 'Lee'));
 			insert someoneElse;
-			Installment__c payment = pledgePaymentDueToday(someoneElse.Id);
+			Scheduled_Payment__c payment = pledgePaymentDueToday(someoneElse.Id);
 			QuickGiftEntryController.GiftInput input = baseInput();
 			input.donorContactId = donor.Id;
 			input.installmentId = payment.Id;
@@ -433,7 +433,7 @@ private class QuickGiftEntryControllerTest {
 	static void refusesAPaymentForAGiftOfGoods() {
 		System.runAs(TestUsers.adminWith('Giving_Admin')) {
 			Contact donor = makeContact();
-			Installment__c payment = pledgePaymentDueToday(donor.Id);
+			Scheduled_Payment__c payment = pledgePaymentDueToday(donor.Id);
 			QuickGiftEntryController.GiftInput input = baseInput();
 			input.donorContactId = donor.Id;
 			input.giftType = 'In-kind';

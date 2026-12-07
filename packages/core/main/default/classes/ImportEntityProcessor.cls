@@ -43,7 +43,7 @@ public interface ImportEntityProcessor {
 	 *         settings it ran under; never null
 	 */
 	ImportEntityResult resolve(
-		Import_Batch__c batch,
+		Data_Job__c batch,
 		Import_Template__c template,
 		List<Import_Row__c> rows,
 		Map<Id, Map<String, Map<String, String>>> entitiesByRowId,
@@ -51,8 +51,8 @@ public interface ImportEntityProcessor {
 	);
 
 	/**
-	 * The objects this processor tags with Created By Import Batch, in the order an undo
-	 * deletes them. Each must carry a `Created_By_Import_Batch__c` reference and a Name.
+	 * The objects this processor tags with Created By Data Job, in the order an undo
+	 * deletes them. Each must carry a `Created_By_Data_Job__c` reference and a Name.
 	 */
 	List<Schema.SObjectType> taggedObjects();
 

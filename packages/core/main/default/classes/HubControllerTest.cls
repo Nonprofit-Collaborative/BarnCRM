@@ -167,8 +167,8 @@ private class HubControllerTest {
 				// Core's own object stands in for a module's probe object, so the row is here.
 				new BarnCRM_Module__mdt(
 					DeveloperName = 'Here',
-					Probe_Object__c = 'Import_Batch__c',
-					Quick_Links__c = 'Some_Tab:Do It:One line.;Import_Batch__c.new:Start One;' +
+					Probe_Object__c = 'Data_Job__c',
+					Quick_Links__c = 'Some_Tab:Do It:One line.;Data_Job__c.new:Start One;' +
 						'Hidden_Tab:Not Theirs:A tab this person cannot see.'
 				),
 				new BarnCRM_Module__mdt(
@@ -187,7 +187,7 @@ private class HubControllerTest {
 			Assert.areEqual('Do It', model.quickLinks[0].label, 'With its label');
 			Assert.areEqual('One line.', model.quickLinks[0].line, 'And its line');
 			Assert.areEqual(
-				Schema.SObjectType.Import_Batch__c.getName(),
+				Schema.SObjectType.Data_Job__c.getName(),
 				model.quickLinks[1].objectApiName,
 				'A .new link opens the qualified object'
 			);

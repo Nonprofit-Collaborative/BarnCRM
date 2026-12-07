@@ -389,7 +389,7 @@
     <type>Region</type>
   </flexiPageRegions>
   <masterLabel>Job Run Record Page</masterLabel>
-  <sobjectType>Merge_Journal__c</sobjectType>
+  <sobjectType>Job_Run__c</sobjectType>
   <template>
     <name>flexipage:recordHomeSingleColTemplateDesktop</name>
   </template>

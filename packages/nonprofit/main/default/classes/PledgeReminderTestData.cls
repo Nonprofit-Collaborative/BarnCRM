@@ -38,14 +38,14 @@ public class PledgeReminderTestData {
 			Start_Date__c = start,
 			End_Date__c = start.addMonths(12).addDays(-1),
 			Expected_Total__c = 1200,
-			Installments_Planned__c = 12
+			Payments_Planned__c = 12
 		);
 		insert pledge;
 		return pledge;
 	}
 
 	/** The installment of a pledge due on `due`, with what a reminder reads. */
-	public static Installment__c installmentDue(Id pledgeId, Date due) {
+	public static Scheduled_Payment__c installmentDue(Id pledgeId, Date due) {
 		return [
 			SELECT
 				Id,
@@ -60,7 +60,7 @@ public class PledgeReminderTestData {
 				Commitment__r.Donor_Contact__c,
 				Commitment__r.Donor_Account__c,
 				Commitment__r.Donor_Account__r.Primary_Contact__c
-			FROM Installment__c
+			FROM Scheduled_Payment__c
 			WHERE Commitment__c = :pledgeId AND Due_Date__c = :due
 			WITH SYSTEM_MODE
 			LIMIT 1
@@ -68,8 +68,8 @@ public class PledgeReminderTestData {
 	}
 
 	/** An in-memory installment, due on a date, for a donor, never saved. */
-	public static Installment__c inMemory(Date due, Id donorContactId) {
-		return new Installment__c(
+	public static Scheduled_Payment__c inMemory(Date due, Id donorContactId) {
+		return new Scheduled_Payment__c(
 			Due_Date__c = due,
 			Status__c = 'Scheduled',
 			Expected_Amount__c = 100,

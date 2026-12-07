@@ -58,7 +58,7 @@ private class BulkDeleteBatchTest {
 		return TestUsers.withPermissionSets(new List<String>{ TestUsers.CORE_ADMIN, 'BarnCRM_Bulk_Delete' });
 	}
 
-	private static Import_Batch__c reread(Id jobId) {
+	private static Data_Job__c reread(Id jobId) {
 		return [
 			SELECT
 				Status__c,
@@ -69,7 +69,7 @@ private class BulkDeleteBatchTest {
 				Run_Log__c,
 				Undo_Deadline__c,
 				Started_At__c
-			FROM Import_Batch__c
+			FROM Data_Job__c
 			WHERE Id = :jobId
 			WITH SYSTEM_MODE
 		];
@@ -80,7 +80,7 @@ private class BulkDeleteBatchTest {
 		for (Import_Journal__c page : [
 			SELECT Entries_JSON__c
 			FROM Import_Journal__c
-			WHERE Import_Batch__c = :jobId AND Phase__c = :ImportJournalService.PHASE_COMMIT
+			WHERE Data_Job__c = :jobId AND Phase__c = :ImportJournalService.PHASE_COMMIT
 			WITH SYSTEM_MODE
 		]) {
 			entries.addAll(ImportJournalService.entries(page));
@@ -101,7 +101,7 @@ private class BulkDeleteBatchTest {
 	static void deletesTwoHundredRecordsAsThePersonAndJournalsEachId() {
 		System.runAs(TestUsers.admin()) {
 			makePeople(200, 30);
-			Import_Batch__c job;
+			Data_Job__c job;
 			Test.startTest();
 			System.runAs(deleter()) {
 				job = BulkDeleteService.start(VOLUNTEERS, 200);
@@ -142,7 +142,7 @@ private class BulkDeleteBatchTest {
 		System.runAs(TestUsers.admin()) {
 			makePeople(200, 0);
 			System.runAs(deleter()) {
-				Import_Batch__c created = BulkDeleteService.createJob(BulkDeleteService.plan(VOLUNTEERS), 200, 200);
+				Data_Job__c created = BulkDeleteService.createJob(BulkDeleteService.plan(VOLUNTEERS), 200, 200);
 				BulkDeleteBatch job = new BulkDeleteBatch(created.Id);
 				List<SObject> scope = startQuery(job);
 				System.Assert.areEqual(200, scope.size(), 'The confirmed records');
@@ -151,7 +151,7 @@ private class BulkDeleteBatchTest {
 				job.execute(null, scope);
 				job.finish(null);
 
-				Import_Batch__c done = reread(created.Id);
+				Data_Job__c done = reread(created.Id);
 				System.Assert.areEqual(199, done.Rows_Deleted__c, done.Run_Log__c);
 				System.Assert.isTrue(done.Run_Log__c.contains('1'), 'Counted in the run log');
 				System.Assert.areEqual(1, [SELECT COUNT() FROM Contact], 'Left alone');
@@ -167,7 +167,7 @@ private class BulkDeleteBatchTest {
 	static void aRefusalPartWayStopsTheJobAndSaysWhy() {
 		System.runAs(TestUsers.admin()) {
 			makePeople(200, 0);
-			Import_Batch__c created = BulkDeleteService.createJob(BulkDeleteService.plan(VOLUNTEERS), 200, 200);
+			Data_Job__c created = BulkDeleteService.createJob(BulkDeleteService.plan(VOLUNTEERS), 200, 200);
 			BulkDeleteBatch job = new BulkDeleteBatch(created.Id);
 			List<SObject> scope = startQuery(job);
 			List<SObject> first = new List<SObject>();
@@ -193,7 +193,7 @@ private class BulkDeleteBatchTest {
 			job.execute(null, third);
 			job.finish(null);
 
-			Import_Batch__c done = reread(created.Id);
+			Data_Job__c done = reread(created.Id);
 			System.Assert.areEqual(ImportBatchService.STATUS_FAILED, done.Status__c);
 			System.Assert.areEqual(100, done.Rows_Deleted__c, done.Run_Log__c);
 			System.Assert.areEqual(100, [SELECT COUNT() FROM Contact], 'The rest stay');
@@ -213,7 +213,7 @@ private class BulkDeleteBatchTest {
 	static void aJobWhoseObjectIsNoLongerAllowedStopsBeforeDeleting() {
 		System.runAs(TestUsers.admin()) {
 			makePeople(10, 0);
-			Import_Batch__c created = BulkDeleteService.createJob(BulkDeleteService.plan(VOLUNTEERS), 10, 10);
+			Data_Job__c created = BulkDeleteService.createJob(BulkDeleteService.plan(VOLUNTEERS), 10, 10);
 			// A definition that names an object the protected list refuses.
 			created.Operation_JSON__c = JSON.serialize(
 				new Map<String, Object>{
@@ -233,7 +233,7 @@ private class BulkDeleteBatchTest {
 			job.execute(null, scope);
 			job.finish(null);
 
-			Import_Batch__c done = reread(created.Id);
+			Data_Job__c done = reread(created.Id);
 			System.Assert.areEqual(0, scope.size(), 'Nothing read');
 			System.Assert.areEqual(ImportBatchService.STATUS_FAILED, done.Status__c);
 			System.Assert.areEqual(0, done.Rows_Deleted__c, 'Nothing deleted');

@@ -32,7 +32,7 @@ private class GiftCommitmentHandlerTest {
 			Frequency__c = 'Monthly',
 			Start_Date__c = Date.today(),
 			Expected_Total__c = 300,
-			Installments_Planned__c = 3
+			Payments_Planned__c = 3
 		);
 		insert pledge;
 		CommitmentService.generateInstallments(new Set<Id>{ pledge.Id });
@@ -47,7 +47,7 @@ private class GiftCommitmentHandlerTest {
 			Type__c = 'Check',
 			Status__c = 'Received',
 			Commitment__c = commitmentId,
-			Installment__c = installmentId
+			Scheduled_Payment__c = installmentId
 		);
 	}
 
@@ -56,9 +56,9 @@ private class GiftCommitmentHandlerTest {
 		System.runAs(TestUsers.adminWith('Giving_Admin')) {
 			Contact person = donor();
 			Commitment__c pledge = pledgeWithSchedule(person.Id);
-			Installment__c first = [
+			Scheduled_Payment__c first = [
 				SELECT Id
-				FROM Installment__c
+				FROM Scheduled_Payment__c
 				WHERE Commitment__c = :pledge.Id
 				ORDER BY Sequence__c
 				LIMIT 1
@@ -72,7 +72,7 @@ private class GiftCommitmentHandlerTest {
 
 			Assert.areEqual(
 				'Paid',
-				[SELECT Status__c FROM Installment__c WHERE Id = :first.Id].Status__c,
+				[SELECT Status__c FROM Scheduled_Payment__c WHERE Id = :first.Id].Status__c,
 				'A received gift pays the payment it names.'
 			);
 		}
@@ -87,9 +87,9 @@ private class GiftCommitmentHandlerTest {
 		System.runAs(TestUsers.adminWith('Giving_Admin')) {
 			Contact person = donor();
 			Commitment__c pledge = pledgeWithSchedule(person.Id);
-			Installment__c first = [
+			Scheduled_Payment__c first = [
 				SELECT Id
-				FROM Installment__c
+				FROM Scheduled_Payment__c
 				WHERE Commitment__c = :pledge.Id
 				ORDER BY Sequence__c
 				LIMIT 1
@@ -99,17 +99,17 @@ private class GiftCommitmentHandlerTest {
 
 			Test.startTest();
 			Id partial = GiftService.refund(gift.Id, 40, 'Part of it back');
-			String afterPartial = [SELECT Status__c FROM Installment__c WHERE Id = :first.Id].Status__c;
+			String afterPartial = [SELECT Status__c FROM Scheduled_Payment__c WHERE Id = :first.Id].Status__c;
 			GiftService.refund(gift.Id, 60, 'The rest back');
 			Test.stopTest();
 
 			Gift__c reversal = [
-				SELECT Commitment__c, Installment__c
+				SELECT Commitment__c, Scheduled_Payment__c
 				FROM Gift__c
 				WHERE Id = :partial
 			];
 			Assert.areEqual(pledge.Id, reversal.Commitment__c, 'The refund names the pledge.');
-			Assert.areEqual(first.Id, reversal.Installment__c, 'And the payment it takes from.');
+			Assert.areEqual(first.Id, reversal.Scheduled_Payment__c, 'And the payment it takes from.');
 			Assert.areEqual(
 				'Partially paid',
 				afterPartial,
@@ -117,7 +117,7 @@ private class GiftCommitmentHandlerTest {
 			);
 			Assert.areEqual(
 				'Scheduled',
-				[SELECT Status__c FROM Installment__c WHERE Id = :first.Id].Status__c,
+				[SELECT Status__c FROM Scheduled_Payment__c WHERE Id = :first.Id].Status__c,
 				'All of it went back, so nothing pays the payment any more.'
 			);
 		}
@@ -143,11 +143,11 @@ private class GiftCommitmentHandlerTest {
 			Test.stopTest();
 
 			Assert.isNotNull(
-				[SELECT Installment__c FROM Gift__c WHERE Id = :gift.Id].Installment__c,
+				[SELECT Scheduled_Payment__c FROM Gift__c WHERE Id = :gift.Id].Scheduled_Payment__c,
 				'The payment itself was linked to the first open payment.'
 			);
 			Assert.isNull(
-				[SELECT Installment__c FROM Gift__c WHERE Id = :reversal.Id].Installment__c,
+				[SELECT Scheduled_Payment__c FROM Gift__c WHERE Id = :reversal.Id].Scheduled_Payment__c,
 				'The refund was not linked to another one.'
 			);
 		}
@@ -158,9 +158,9 @@ private class GiftCommitmentHandlerTest {
 		System.runAs(TestUsers.adminWith('Giving_Admin')) {
 			Contact person = donor();
 			Commitment__c pledge = pledgeWithSchedule(person.Id);
-			List<Installment__c> schedule = [
+			List<Scheduled_Payment__c> schedule = [
 				SELECT Id
-				FROM Installment__c
+				FROM Scheduled_Payment__c
 				WHERE Commitment__c = :pledge.Id
 				ORDER BY Sequence__c
 			];
@@ -169,15 +169,15 @@ private class GiftCommitmentHandlerTest {
 			CommitmentService.applyGift(new List<Gift__c>{ gift });
 
 			Map<Id, Gift__c> oldMap = new Map<Id, Gift__c>{ gift.Id => gift.clone(true, true) };
-			gift.Installment__c = schedule[1].Id;
+			gift.Scheduled_Payment__c = schedule[1].Id;
 			update gift;
 
 			Test.startTest();
 			new GiftCommitmentHandler().onAfterUpdate(new List<Gift__c>{ gift }, oldMap);
 			Test.stopTest();
 
-			Map<Id, Installment__c> byId = new Map<Id, Installment__c>(
-				[SELECT Id, Status__c FROM Installment__c WHERE Commitment__c = :pledge.Id]
+			Map<Id, Scheduled_Payment__c> byId = new Map<Id, Scheduled_Payment__c>(
+				[SELECT Id, Status__c FROM Scheduled_Payment__c WHERE Commitment__c = :pledge.Id]
 			);
 			Assert.areEqual(
 				'Scheduled',
@@ -191,7 +191,7 @@ private class GiftCommitmentHandlerTest {
 	private static String statusOf(Id recordId) {
 		return recordId.getSObjectType() == Commitment__c.SObjectType
 			? [SELECT Status__c FROM Commitment__c WHERE Id = :recordId WITH SYSTEM_MODE].Status__c
-			: [SELECT Status__c FROM Installment__c WHERE Id = :recordId WITH SYSTEM_MODE].Status__c;
+			: [SELECT Status__c FROM Scheduled_Payment__c WHERE Id = :recordId WITH SYSTEM_MODE].Status__c;
 	}
 
 	@IsTest
@@ -200,9 +200,9 @@ private class GiftCommitmentHandlerTest {
 			Contact person = donor();
 			Commitment__c pledge = pledgeWithSchedule(person.Id);
 			List<Gift__c> gifts = new List<Gift__c>();
-			for (Installment__c payment : [
+			for (Scheduled_Payment__c payment : [
 				SELECT Id
-				FROM Installment__c
+				FROM Scheduled_Payment__c
 				WHERE Commitment__c = :pledge.Id
 				ORDER BY Sequence__c
 			]) {
@@ -217,14 +217,14 @@ private class GiftCommitmentHandlerTest {
 
 			Assert.areEqual(
 				'Scheduled',
-				statusOf(gifts[2].Installment__c),
+				statusOf(gifts[2].Scheduled_Payment__c),
 				'The payment the deleted gift paid is open again.'
 			);
 			Assert.areEqual('Active', statusOf(pledge.Id), 'And so is the pledge it completed.');
 
 			undelete gifts[2];
 
-			Assert.areEqual('Paid', statusOf(gifts[2].Installment__c), 'Restored, it pays again.');
+			Assert.areEqual('Paid', statusOf(gifts[2].Scheduled_Payment__c), 'Restored, it pays again.');
 			Assert.areEqual('Completed', statusOf(pledge.Id), 'And completes the pledge again.');
 		}
 	}
@@ -238,9 +238,9 @@ private class GiftCommitmentHandlerTest {
 			for (Integer i = 0; i < 3; i++) {
 				Commitment__c pledge = pledgeWithSchedule(person.Id);
 				pledges.add(pledge);
-				for (Installment__c payment : [
+				for (Scheduled_Payment__c payment : [
 					SELECT Id
-					FROM Installment__c
+					FROM Scheduled_Payment__c
 					WHERE Commitment__c = :pledge.Id
 					ORDER BY Sequence__c
 				]) {
@@ -255,7 +255,7 @@ private class GiftCommitmentHandlerTest {
 
 			Gift__c lowered = new Gift__c(Id = gifts[2].Id, Amount__c = 60);
 			Gift__c unpaid = new Gift__c(Id = gifts[5].Id, Status__c = 'Pending');
-			Gift__c moved = new Gift__c(Id = gifts[8].Id, Commitment__c = other.Id, Installment__c = null);
+			Gift__c moved = new Gift__c(Id = gifts[8].Id, Commitment__c = other.Id, Scheduled_Payment__c = null);
 			Test.startTest();
 			update new List<Gift__c>{ lowered, unpaid, moved };
 			Test.stopTest();
@@ -271,9 +271,9 @@ private class GiftCommitmentHandlerTest {
 		System.runAs(TestUsers.adminWith('Giving_Admin')) {
 			Contact person = donor();
 			Commitment__c pledge = pledgeWithSchedule(person.Id);
-			Installment__c first = [
+			Scheduled_Payment__c first = [
 				SELECT Id
-				FROM Installment__c
+				FROM Scheduled_Payment__c
 				WHERE Commitment__c = :pledge.Id
 				ORDER BY Sequence__c
 				LIMIT 1
@@ -308,7 +308,7 @@ private class GiftCommitmentHandlerTest {
 
 			Assert.areEqual(
 				0,
-				[SELECT COUNT() FROM Installment__c],
+				[SELECT COUNT() FROM Scheduled_Payment__c],
 				'A one off gift creates and changes nothing here.'
 			);
 		}

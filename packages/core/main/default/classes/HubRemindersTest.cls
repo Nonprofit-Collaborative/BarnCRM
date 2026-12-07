@@ -85,7 +85,7 @@ private class HubRemindersTest {
 		System.runAs(TestUsers.adminWith(ADMIN_SET)) {
 			Compliance_Obligation__c report = obligation('Annual report', Date.today().addDays(10));
 			Compliance_Obligation__c later = obligation('Audit', Date.today().addDays(90));
-			Hub_Document__c policy = new Hub_Document__c(
+			Library_Document__c policy = new Library_Document__c(
 				Name = 'Whistleblower',
 				Status__c = 'Active',
 				Version__c = 1,
@@ -128,7 +128,7 @@ private class HubRemindersTest {
 			);
 			Assert.areEqual(
 				policy.Review_Date__c,
-				[SELECT Reminded_For__c FROM Hub_Document__c WHERE Id = :policy.Id WITH USER_MODE].Reminded_For__c,
+				[SELECT Reminded_For__c FROM Library_Document__c WHERE Id = :policy.Id WITH USER_MODE].Reminded_For__c,
 				'The review too'
 			);
 		}

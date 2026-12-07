@@ -63,7 +63,9 @@ private class PledgeReminderControllerTest {
 			Contact donor = AcknowledgmentTestData.insertDonor('Ada', 'Byron', 'ada@example.org');
 			Commitment__c pledge = PledgeReminderTestData.insertPledge(donor.Id, 7);
 			PledgeReminderService.process(
-				new List<Installment__c>{ PledgeReminderTestData.installmentDue(pledge.Id, Date.today().addDays(-7)) }
+				new List<Scheduled_Payment__c>{
+					PledgeReminderTestData.installmentDue(pledge.Id, Date.today().addDays(-7))
+				}
 			);
 
 			Assert.areEqual(1, PledgeReminderController.getPage().lettersWaiting);

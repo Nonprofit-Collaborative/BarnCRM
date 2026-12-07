@@ -84,8 +84,8 @@ public with sharing class GiftBatchController {
 			return;
 		}
 
-		public Line(Gift_Batch_Row__c row) {
-			this.installmentId = row.Installment__c;
+		public Line(Gift_Batch_Line__c row) {
+			this.installmentId = row.Scheduled_Payment__c;
 			this.id = row.Id;
 			this.donorContactId = row.Donor_Contact__c;
 			this.donorAccountId = row.Donor_Account__c;
@@ -153,7 +153,7 @@ public with sharing class GiftBatchController {
 			if (!GiftBatchSelector.canEdit(batchId)) {
 				throw new GiftBatchException(BarnHelp.text('Giving', 'Giving_GiftBatch_ErrorNoAccess'));
 			}
-			Set<Id> existing = new Map<Id, Gift_Batch_Row__c>(GiftBatchSelector.selectRows(batchId)).keySet();
+			Set<Id> existing = new Map<Id, Gift_Batch_Line__c>(GiftBatchSelector.selectRows(batchId)).keySet();
 			upsertLines(batchId, lines, existing);
 			deleteLines(removedLineIds, existing);
 			return view(batchId);
@@ -221,11 +221,11 @@ public with sharing class GiftBatchController {
 	}
 
 	private static void upsertLines(Id batchId, List<Line> lines, Set<Id> existing) {
-		List<Gift_Batch_Row__c> inserts = new List<Gift_Batch_Row__c>();
-		List<Gift_Batch_Row__c> updates = new List<Gift_Batch_Row__c>();
+		List<Gift_Batch_Line__c> inserts = new List<Gift_Batch_Line__c>();
+		List<Gift_Batch_Line__c> updates = new List<Gift_Batch_Line__c>();
 		Set<String> methods = paymentMethodValues();
 		for (Line line : lines == null ? new List<Line>() : lines) {
-			Gift_Batch_Row__c row = new Gift_Batch_Row__c(
+			Gift_Batch_Line__c row = new Gift_Batch_Line__c(
 				Donor_Contact__c = NamespaceUtil.idOf(line.donorContactId, Contact.SObjectType),
 				Donor_Account__c = NamespaceUtil.idOf(line.donorAccountId, Account.SObjectType),
 				Amount__c = line.amount,
@@ -234,9 +234,9 @@ public with sharing class GiftBatchController {
 				Payment_Reference__c = line.paymentReference,
 				Fund__c = NamespaceUtil.idOf(line.fundId, Fund__c.SObjectType),
 				Appeal__c = NamespaceUtil.idOf(line.appealId, Appeal__c.SObjectType),
-				Installment__c = NamespaceUtil.idOf(line.installmentId, Installment__c.SObjectType)
+				Scheduled_Payment__c = NamespaceUtil.idOf(line.installmentId, Scheduled_Payment__c.SObjectType)
 			);
-			Id rowId = NamespaceUtil.idOf(line.id, Gift_Batch_Row__c.SObjectType);
+			Id rowId = NamespaceUtil.idOf(line.id, Gift_Batch_Line__c.SObjectType);
 			if (rowId == null) {
 				row.Gift_Batch__c = batchId;
 				inserts.add(row);
@@ -257,11 +257,11 @@ public with sharing class GiftBatchController {
 
 	/** Only lines of this batch are deleted, so a browser cannot ask for anything else to go. */
 	private static void deleteLines(List<String> removedLineIds, Set<Id> existing) {
-		List<Gift_Batch_Row__c> doomed = new List<Gift_Batch_Row__c>();
+		List<Gift_Batch_Line__c> doomed = new List<Gift_Batch_Line__c>();
 		for (String value : removedLineIds == null ? new List<String>() : removedLineIds) {
-			Id rowId = NamespaceUtil.idOf(value, Gift_Batch_Row__c.SObjectType);
+			Id rowId = NamespaceUtil.idOf(value, Gift_Batch_Line__c.SObjectType);
 			if (rowId != null && existing.contains(rowId)) {
-				doomed.add(new Gift_Batch_Row__c(Id = rowId));
+				doomed.add(new Gift_Batch_Line__c(Id = rowId));
 			}
 		}
 		if (!doomed.isEmpty()) {
@@ -274,7 +274,7 @@ public with sharing class GiftBatchController {
 		if (batch == null) {
 			throw new GiftBatchException(BarnHelp.text('Giving', 'Giving_GiftBatch_ErrorBatchMissing'));
 		}
-		List<Gift_Batch_Row__c> rows = GiftBatchSelector.selectRows(batchId);
+		List<Gift_Batch_Line__c> rows = GiftBatchSelector.selectRows(batchId);
 		BatchView result = new BatchView();
 		result.id = batch.Id;
 		result.posted = GiftBatchService.STATUS_POSTED.equals(batch.Status__c);
@@ -283,7 +283,7 @@ public with sharing class GiftBatchController {
 		result.hasPersonAccounts = OrgShapeDetector.hasPersonAccounts();
 		result.canEdit = GiftBatchSelector.canEdit(batch.Id);
 		result.paymentMethods = paymentMethodOptions();
-		for (Gift_Batch_Row__c row : rows) {
+		for (Gift_Batch_Line__c row : rows) {
 			result.lines.add(new Line(row));
 		}
 		return result;
@@ -291,7 +291,7 @@ public with sharing class GiftBatchController {
 
 	private static List<Option> paymentMethodOptions() {
 		List<Option> options = new List<Option>();
-		for (Schema.PicklistEntry entry : Gift_Batch_Row__c.Payment_Method__c.getDescribe().getPicklistValues()) {
+		for (Schema.PicklistEntry entry : Gift_Batch_Line__c.Payment_Method__c.getDescribe().getPicklistValues()) {
 			if (entry.isActive()) {
 				options.add(new Option(entry.getLabel(), entry.getValue()));
 			}

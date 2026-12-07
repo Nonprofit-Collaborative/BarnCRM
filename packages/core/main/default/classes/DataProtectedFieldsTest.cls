@@ -23,7 +23,7 @@ private class DataProtectedFieldsTest {
 		System.runAs(TestUsers.admin()) {
 			ModuleExtensions.stubForTest(DataProtectionExtension.class, 'None', null, true);
 			Test.startTest();
-			String batches = refusal(Import_Batch__c.SObjectType);
+			String batches = refusal(Data_Job__c.SObjectType);
 			List<String> others = new List<String>{
 				refusal(Import_Template__c.SObjectType),
 				refusal(Import_Row__c.SObjectType),
@@ -39,7 +39,7 @@ private class DataProtectedFieldsTest {
 			Assert.areEqual(
 				String.format(
 					BarnHelp.text('Core', 'Core_Data_ObjectBookkeeping'),
-					new List<String>{ plural(Import_Batch__c.SObjectType) }
+					new List<String>{ plural(Data_Job__c.SObjectType) }
 				),
 				batches,
 				'Import batches are the package bookkeeping.'
@@ -157,7 +157,7 @@ private class DataProtectedFieldsTest {
 					Account.Household_Informal_Greeting__c,
 					Account.Member_Count__c,
 					Account.Primary_Contact__c,
-					Account.Created_By_Import_Batch__c,
+					Account.Created_By_Data_Job__c,
 					Account.Sample_Data__c,
 					Account.CreatedDate,
 					Account.LastModifiedById,
@@ -188,7 +188,7 @@ private class DataProtectedFieldsTest {
 	static void formulaAndAutoNumberFieldsAreProtected() {
 		System.runAs(TestUsers.admin()) {
 			Test.startTest();
-			Set<String> batchFields = DataProtectedFields.fieldNames(Import_Batch__c.SObjectType);
+			Set<String> batchFields = DataProtectedFields.fieldNames(Data_Job__c.SObjectType);
 			Test.stopTest();
 
 			Assert.isTrue(batchFields.contains('name'), 'An auto number name is never written.');

@@ -76,7 +76,7 @@ describe('c/aiReadinessPack', () => {
     expect(sensitivityOf('Contact', field('Preferred_Name__c'))).toBe(REASONS.NAME);
     expect(sensitivityOf('Account', field('Preferred_Name__c'))).toBe(REASONS.NAME);
     expect(sensitivityOf('Account', field('Emergency_Contact_Name__c'))).toBe(REASONS.NAME);
-    expect(sensitivityOf('Merge_Journal__c', field('Merged_Name__c'))).toBe(REASONS.NAME);
+    expect(sensitivityOf('Job_Run__c', field('Merged_Name__c'))).toBe(REASONS.NAME);
     expect(sensitivityOf('Import_Row__c', field('Person_1_Name_Key__c'))).toBe(REASONS.NAME);
     expect(sensitivityOf('Import_Row__c', field('Person_2_Name_Key__c'))).toBe(REASONS.NAME);
     expect(sensitivityOf('Tribute__c', field('Honoree_Name__c'))).toBe(REASONS.NAME);

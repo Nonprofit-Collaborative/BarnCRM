@@ -16,17 +16,17 @@
   </classAccesses>
   <fieldPermissions>
     <editable>true</editable>
-    <field>Import_Batch__c.Migration_Journal__c</field>
+    <field>Data_Job__c.Migration_Run__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>true</editable>
-    <field>Import_Batch__c.Migration_Step__c</field>
+    <field>Data_Job__c.Migration_Step__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>true</editable>
-    <field>Merge_Journal__c.Kit__c</field>
+    <field>Job_Run__c.Kit__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <tabSettings>

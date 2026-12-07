@@ -10,9 +10,9 @@ public with sharing class FieldUtilizationSelector {
 
 	/** When the latest save for the object was taken, or null. */
 	public static Datetime latestRun(String objectName) {
-		List<Field_Utilization_Snapshot__c> rows = [
+		List<Field_Usage_Snapshot__c> rows = [
 			SELECT Taken_At__c
-			FROM Field_Utilization_Snapshot__c
+			FROM Field_Usage_Snapshot__c
 			WHERE Object_Name__c = :objectName AND Taken_At__c != NULL
 			WITH USER_MODE
 			ORDER BY Taken_At__c DESC
@@ -22,10 +22,10 @@ public with sharing class FieldUtilizationSelector {
 	}
 
 	/** The object's rows from one save. */
-	public static List<Field_Utilization_Snapshot__c> rowsAt(String objectName, Datetime takenAt) {
+	public static List<Field_Usage_Snapshot__c> rowsAt(String objectName, Datetime takenAt) {
 		return [
 			SELECT Field_Name__c, Field_Label__c, Record_Type__c, Filled_Count__c, Record_Count__c, Sampled__c
-			FROM Field_Utilization_Snapshot__c
+			FROM Field_Usage_Snapshot__c
 			WHERE Object_Name__c = :objectName AND Taken_At__c = :takenAt
 			WITH USER_MODE
 			ORDER BY Field_Label__c, Record_Type__c
@@ -56,7 +56,7 @@ public with sharing class FieldUtilizationSelector {
 				COUNT_DISTINCT(Field_Name__c) fieldCount,
 				SUM(Filled_Count__c) filled,
 				SUM(Record_Count__c) total
-			FROM Field_Utilization_Snapshot__c
+			FROM Field_Usage_Snapshot__c
 			WHERE Object_Name__c = :objectName AND Taken_At__c != NULL
 			WITH USER_MODE
 			GROUP BY
@@ -71,7 +71,7 @@ public with sharing class FieldUtilizationSelector {
 	}
 
 	/** The counts one person saved between two times, thin, for splitting a group of saves. */
-	public static List<Field_Utilization_Snapshot__c> rowsBetween(
+	public static List<Field_Usage_Snapshot__c> rowsBetween(
 		String objectName,
 		Id savedBy,
 		Datetime firstAt,
@@ -79,7 +79,7 @@ public with sharing class FieldUtilizationSelector {
 	) {
 		return [
 			SELECT Taken_At__c, Field_Name__c, Filled_Count__c, Record_Count__c
-			FROM Field_Utilization_Snapshot__c
+			FROM Field_Usage_Snapshot__c
 			WHERE
 				Object_Name__c = :objectName
 				AND CreatedById = :savedBy
@@ -100,10 +100,10 @@ public with sharing class FieldUtilizationSelector {
 	}
 
 	/** The object's rows from one save, by Id only, for deleting it. */
-	public static List<Field_Utilization_Snapshot__c> idsAt(String objectName, Datetime takenAt) {
+	public static List<Field_Usage_Snapshot__c> idsAt(String objectName, Datetime takenAt) {
 		return [
 			SELECT Id
-			FROM Field_Utilization_Snapshot__c
+			FROM Field_Usage_Snapshot__c
 			WHERE Object_Name__c = :objectName AND Taken_At__c = :takenAt
 			WITH USER_MODE
 			LIMIT :MAX_ROWS

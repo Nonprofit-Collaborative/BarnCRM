@@ -186,7 +186,7 @@ public with sharing class FieldUtilizationController {
 			if (planned.previousTakenAt != null) {
 				RecordTypeLabels labels = new RecordTypeLabels(described);
 				for (
-					Field_Utilization_Snapshot__c row : FieldUtilizationSelector.rowsAt(
+					Field_Usage_Snapshot__c row : FieldUtilizationSelector.rowsAt(
 						planned.objectName,
 						planned.previousTakenAt
 					)
@@ -229,7 +229,7 @@ public with sharing class FieldUtilizationController {
 				}
 				try {
 					List<CountRow> counted = new List<CountRow>();
-					for (Field_Utilization_Snapshot__c row : FieldUtilizationService.count(described, field, totals)) {
+					for (Field_Usage_Snapshot__c row : FieldUtilizationService.count(described, field, totals)) {
 						counted.add(toRow(row, labels));
 					}
 					describeInto(counted, described, field);
@@ -275,7 +275,7 @@ public with sharing class FieldUtilizationController {
 			}
 			Map<String, Schema.DescribeFieldResult> fields = FieldUtilizationService.countableFieldsByName(described);
 			Map<String, Schema.RecordTypeInfo> recordTypes = described.getRecordTypeInfosByDeveloperName();
-			List<Field_Utilization_Snapshot__c> snapshots = new List<Field_Utilization_Snapshot__c>();
+			List<Field_Usage_Snapshot__c> snapshots = new List<Field_Usage_Snapshot__c>();
 			for (CountRow row : sent) {
 				Schema.DescribeFieldResult field = row == null ? null : fields.get(row.fieldName);
 				Boolean knownType =
@@ -340,7 +340,7 @@ public with sharing class FieldUtilizationController {
 				return rows;
 			}
 			RecordTypeLabels labels = new RecordTypeLabels(described);
-			for (Field_Utilization_Snapshot__c row : FieldUtilizationSelector.rowsAt(described.getName(), takenAt)) {
+			for (Field_Usage_Snapshot__c row : FieldUtilizationSelector.rowsAt(described.getName(), takenAt)) {
 				rows.add(toRow(row, labels));
 			}
 			return rows;
@@ -365,7 +365,7 @@ public with sharing class FieldUtilizationController {
 			if (takenAt == null) {
 				return 0;
 			}
-			List<Field_Utilization_Snapshot__c> rows = FieldUtilizationSelector.idsAt(described.getName(), takenAt);
+			List<Field_Usage_Snapshot__c> rows = FieldUtilizationSelector.idsAt(described.getName(), takenAt);
 			try {
 				Database.delete(rows, AccessLevel.USER_MODE);
 			} catch (DmlException notAllowed) {
@@ -641,7 +641,7 @@ public with sharing class FieldUtilizationController {
 		}
 	}
 
-	private static CountRow toRow(Field_Utilization_Snapshot__c snapshot, RecordTypeLabels labels) {
+	private static CountRow toRow(Field_Usage_Snapshot__c snapshot, RecordTypeLabels labels) {
 		CountRow row = new CountRow();
 		row.fieldName = snapshot.Field_Name__c;
 		row.fieldLabel = snapshot.Field_Label__c;
@@ -693,7 +693,7 @@ public with sharing class FieldUtilizationController {
 	}
 
 	private static Boolean canDeleteSnapshots() {
-		return Field_Utilization_Snapshot__c.SObjectType.getDescribe(SObjectDescribeOptions.DEFERRED).isDeletable();
+		return Field_Usage_Snapshot__c.SObjectType.getDescribe(SObjectDescribeOptions.DEFERRED).isDeletable();
 	}
 
 	private static Schema.DescribeSObjectResult requireObject(String objectName) {

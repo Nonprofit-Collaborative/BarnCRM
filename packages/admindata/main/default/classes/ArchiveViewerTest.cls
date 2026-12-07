@@ -95,10 +95,10 @@ private class ArchiveViewerTest {
 		return ran;
 	}
 
-	private static Import_Batch__c reread(Id jobId) {
+	private static Data_Job__c reread(Id jobId) {
 		return [
 			SELECT Status__c, Rows_Created__c, Rows_Deleted__c, Rows_Rejected__c, Run_Log__c, Operation_JSON__c
-			FROM Import_Batch__c
+			FROM Data_Job__c
 			WHERE Id = :jobId
 			WITH SYSTEM_MODE
 		];
@@ -253,7 +253,7 @@ private class ArchiveViewerTest {
 		}
 		System.Assert.areEqual(0, store.rowsByKey.size(), 'Their rows removed');
 		System.Assert.areEqual(0, BigObjectArchiveJob.archivedCount(), 'The count lowered');
-		Import_Batch__c job = reread(jobId);
+		Data_Job__c job = reread(jobId);
 		System.Assert.areEqual(ImportBatchService.STATUS_COMPLETE, job.Status__c, 'Complete: ' + job.Run_Log__c);
 		System.Assert.areEqual(2, job.Rows_Created__c, 'Two created');
 		System.Assert.areEqual(2, job.Rows_Deleted__c, 'Two removed from the archive');
@@ -301,7 +301,7 @@ private class ArchiveViewerTest {
 			new ArchiveRulesStep().execute((SchedulableContext) null);
 			System.Assert.areEqual(0, BigObjectArchiveJob.archivedCount(), 'The sweep counted the second');
 		}
-		Import_Batch__c swept = reread(jobIds[1]);
+		Data_Job__c swept = reread(jobIds[1]);
 		System.Assert.areEqual(ImportBatchService.STATUS_FAILED, swept.Status__c, 'Marked failed');
 		System.Assert.isTrue(
 			swept.Run_Log__c.contains(BarnHelp.text('AdminData', 'Core_ArchiveRules_LogSwept')),
@@ -320,7 +320,7 @@ private class ArchiveViewerTest {
 			for (ArchiveViewerService.Row row : ArchiveViewerService.rows('Contact', null, null, null).rows) {
 				rowIds.add(row.id);
 			}
-			Import_Batch__c job = ArchiveViewerService.restore('Contact', new List<String>{ rowIds[0] });
+			Data_Job__c job = ArchiveViewerService.restore('Contact', new List<String>{ rowIds[0] });
 			System.Assert.isTrue(job.Operation_JSON__c.contains(rowIds[0]), 'The job keeps its rows');
 			try {
 				ArchiveViewerService.restore('Contact', rowIds);
@@ -388,7 +388,7 @@ private class ArchiveViewerTest {
 		);
 		System.Assert.areEqual(2, store.rowsByKey.size(), 'Both rows stay archived');
 		System.Assert.areEqual(2, BigObjectArchiveJob.archivedCount(), 'The count unchanged');
-		Import_Batch__c job = reread(jobId);
+		Data_Job__c job = reread(jobId);
 		System.Assert.areEqual(2, job.Rows_Rejected__c, 'Both named: ' + job.Run_Log__c);
 		System.Assert.areEqual(0, job.Rows_Deleted__c, 'Nothing removed');
 	}
@@ -433,7 +433,7 @@ private class ArchiveViewerTest {
 			[SELECT COUNT() FROM Contact WHERE LastName = 'Archived Child' WITH SYSTEM_MODE],
 			'The child created again'
 		);
-		Import_Batch__c job = reread(jobId);
+		Data_Job__c job = reread(jobId);
 		System.Assert.isTrue(job.Run_Log__c.contains(String.valueOf(parent.Id)), 'The new parent Id logged');
 		System.Assert.areEqual(1, job.Rows_Created__c, 'Created');
 		System.Assert.areEqual(0, job.Rows_Deleted__c, 'The copy stayed, and the log says so: ' + job.Run_Log__c);
@@ -442,9 +442,9 @@ private class ArchiveViewerTest {
 
 	@IsTest
 	static void failedLinkMarksTheJobFailed() {
-		Import_Batch__c job;
+		Data_Job__c job;
 		System.runAs(archivist()) {
-			job = new Import_Batch__c(
+			job = new Data_Job__c(
 				Operation__c = BigObjectArchiveJob.OPERATION_ARCHIVE,
 				Status__c = ImportBatchService.STATUS_COMMITTING,
 				Run_Log__c = 'Started',
@@ -465,7 +465,7 @@ private class ArchiveViewerTest {
 			new BigObjectArchiveJob.Finisher(job.Id, BarnHelp.text('AdminData', 'Core_ArchiveViewer_LogStopped'))
 				.stopped('Because');
 		}
-		Import_Batch__c failed = reread(job.Id);
+		Data_Job__c failed = reread(job.Id);
 		System.Assert.areEqual(ImportBatchService.STATUS_FAILED, failed.Status__c, 'Failed');
 		System.Assert.isTrue(
 			failed.Run_Log__c.endsWith(BarnHelp.text('AdminData', 'Core_ArchiveViewer_LogStopped') + ' Because'),

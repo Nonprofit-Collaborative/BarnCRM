@@ -32,7 +32,7 @@ private class ConnectorErasureExtensionTest {
 		return person;
 	}
 
-	private static Connector_Recipe__c recipe() {
+	private static Integration_Builder_Recipe__c recipe() {
 		return ConnectorRecipeTestData.recipe(
 			'Sign Ups',
 			ConnectorRecipeTestData.document('[{"id":"end","kind":"stop","outcome":"Succeeded"}]'),
@@ -41,8 +41,8 @@ private class ConnectorErasureExtensionTest {
 		);
 	}
 
-	private static Connector_Run__c run(Id recipeId, String input, String state, String stepLog) {
-		return new Connector_Run__c(
+	private static Integration_Builder_Run__c run(Id recipeId, String input, String state, String stepLog) {
+		return new Integration_Builder_Run__c(
 			Recipe__c = recipeId,
 			Status__c = ConnectorRunStore.SUCCEEDED,
 			Started_By__c = 'Webhook',
@@ -57,11 +57,13 @@ private class ConnectorErasureExtensionTest {
 	}
 
 	private static Set<Id> remaining() {
-		return new Map<Id, Connector_Run__c>([SELECT Id FROM Connector_Run__c WITH SYSTEM_MODE]).keySet();
+		return new Map<Id, Integration_Builder_Run__c>([SELECT Id FROM Integration_Builder_Run__c WITH SYSTEM_MODE])
+			.keySet();
 	}
 
 	private static PersonErasure.Change runsChange(PersonErasure.Result result) {
-		String label = Connector_Run__c.SObjectType.getDescribe(SObjectDescribeOptions.DEFERRED).getLabelPlural();
+		String label = Integration_Builder_Run__c.SObjectType.getDescribe(SObjectDescribeOptions.DEFERRED)
+			.getLabelPlural();
 		for (PersonErasure.Change change : result.getChanges()) {
 			if (change.getAction() == PersonErasure.DELETED && change.getObjectLabel() == label) {
 				return change;
@@ -74,8 +76,8 @@ private class ConnectorErasureExtensionTest {
 	static void anErasureDeletesTheRunsThatNameThePersonAndKeepsTheRest() {
 		System.runAs(eraser()) {
 			Contact person = ana();
-			Connector_Recipe__c recipe = recipe();
-			List<Connector_Run__c> runs = new List<Connector_Run__c>{
+			Integration_Builder_Recipe__c recipe = recipe();
+			List<Integration_Builder_Run__c> runs = new List<Integration_Builder_Run__c>{
 				run(recipe.Id, '{"recordId":"' + person.Id + '"}', null, null),
 				run(recipe.Id, '{"amount":5}', null, '[{"step":"look","message":"Found ANA.Lee@Example.org"}]'),
 				run(
@@ -105,7 +107,7 @@ private class ConnectorErasureExtensionTest {
 			Assert.isFalse(details.contains(MAIL), 'And never an erased value.');
 			Assert.areEqual(
 				1,
-				[SELECT COUNT() FROM Connector_Recipe__c WITH SYSTEM_MODE],
+				[SELECT COUNT() FROM Integration_Builder_Recipe__c WITH SYSTEM_MODE],
 				'The recipe, the admin\'s setting, stays.'
 			);
 		}
@@ -115,7 +117,7 @@ private class ConnectorErasureExtensionTest {
 	static void thePreviewListsTheRunsWithoutDeletingThem() {
 		System.runAs(eraser()) {
 			Contact person = ana();
-			Connector_Recipe__c recipe = recipe();
+			Integration_Builder_Recipe__c recipe = recipe();
 			insert as system run(recipe.Id, '{"email":"' + MAIL + '"}', null, null);
 
 			Test.startTest();
@@ -131,15 +133,15 @@ private class ConnectorErasureExtensionTest {
 	static void aSearchTooFullToBeSureRefusesTheErasure() {
 		System.runAs(eraser()) {
 			Contact person = ana();
-			Connector_Recipe__c recipe = recipe();
+			Integration_Builder_Recipe__c recipe = recipe();
 			// A lower cap stands in for 2,000: that many results outlast search's time limit here.
 			ConnectorRunStore.searchCap = 5;
-			List<Connector_Run__c> runs = new List<Connector_Run__c>();
+			List<Integration_Builder_Run__c> runs = new List<Integration_Builder_Run__c>();
 			for (Integer i = 0; i < ConnectorRunStore.searchCap; i++) {
 				runs.add(run(recipe.Id, '{"n":' + i + '}', null, null));
 			}
 			insert as system runs;
-			Test.setFixedSearchResults(new List<Id>(new Map<Id, Connector_Run__c>(runs).keySet()));
+			Test.setFixedSearchResults(new List<Id>(new Map<Id, Integration_Builder_Run__c>(runs).keySet()));
 			ConnectorErasureExtension extension = new ConnectorErasureExtension();
 
 			Test.startTest();

@@ -108,11 +108,11 @@ global with sharing class GetDataJobStatusAction {
 		List<Request> asked = requests == null ? new List<Request>() : requests;
 		List<Result> results = new List<Result>();
 		try {
-			Map<Id, Import_Batch__c> jobs = jobsFor(asked);
+			Map<Id, Data_Job__c> jobs = jobsFor(asked);
 			for (Request request : asked) {
 				Boolean latest = namesNoJob(request);
 				Id jobId = idOf(request);
-				Import_Batch__c job = latest || jobId != null ? jobs.get(jobId) : null;
+				Data_Job__c job = latest || jobId != null ? jobs.get(jobId) : null;
 				results.add(job == null ? notFound(latest) : toResult(job));
 			}
 		} catch (QueryException denied) {
@@ -128,7 +128,7 @@ global with sharing class GetDataJobStatusAction {
 	 * Every job named, by id, read once; the most recent import under a null key when any
 	 * request names none.
 	 */
-	private static Map<Id, Import_Batch__c> jobsFor(List<Request> asked) {
+	private static Map<Id, Data_Job__c> jobsFor(List<Request> asked) {
 		Set<Id> jobIds = new Set<Id>();
 		Boolean wantsLatest = false;
 		for (Request request : asked) {
@@ -138,15 +138,15 @@ global with sharing class GetDataJobStatusAction {
 			}
 			wantsLatest = wantsLatest || namesNoJob(request);
 		}
-		Map<Id, Import_Batch__c> result = new Map<Id, Import_Batch__c>(ImportBatchSelector.selectByIds(jobIds));
+		Map<Id, Data_Job__c> result = new Map<Id, Data_Job__c>(ImportBatchSelector.selectByIds(jobIds));
 		if (wantsLatest) {
-			List<Import_Batch__c> latest = ImportBatchSelector.selectRecent(1);
+			List<Data_Job__c> latest = ImportBatchSelector.selectRecent(1);
 			result.put(null, latest.isEmpty() ? null : latest[0]);
 		}
 		return result;
 	}
 
-	private static Result toResult(Import_Batch__c job) {
+	private static Result toResult(Data_Job__c job) {
 		Result result = new Result();
 		result.jobId = job.Id;
 		result.name = job.Name;
@@ -198,7 +198,7 @@ global with sharing class GetDataJobStatusAction {
 		}
 		try {
 			Id candidate = Id.valueOf(request.jobId.trim());
-			return candidate.getSObjectType() == Import_Batch__c.SObjectType ? candidate : null;
+			return candidate.getSObjectType() == Data_Job__c.SObjectType ? candidate : null;
 		} catch (StringException notAnId) {
 			return null;
 		}

@@ -16,7 +16,7 @@
     <allowEdit>false</allowEdit>
     <allowRead>true</allowRead>
     <modifyAllRecords>false</modifyAllRecords>
-    <object>Connector_Start__e</object>
+    <object>Integration_Builder_Start__e</object>
     <viewAllRecords>false</viewAllRecords>
   </objectPermissions>
   <objectPermissions>
@@ -25,7 +25,7 @@
     <allowEdit>false</allowEdit>
     <allowRead>true</allowRead>
     <modifyAllRecords>false</modifyAllRecords>
-    <object>Connector_Start_User__e</object>
+    <object>Integration_Builder_Start_User__e</object>
     <viewAllRecords>false</viewAllRecords>
   </objectPermissions>
 </PermissionSet>

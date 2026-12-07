@@ -64,7 +64,7 @@ public with sharing class NpspHouseholdAdoptionBatch implements Database.Batchab
 		if (undoing) {
 			return Database.getQueryLocatorWithBinds(
 				'SELECT Id, Account_Id__c, Previous_Record_Type_Id__c, Previous_Values__c ' +
-					'FROM Merge_Journal__c WHERE Kind__c = :kind AND Run_Id__c = :runId ' +
+					'FROM Job_Run__c WHERE Kind__c = :kind AND Run_Id__c = :runId ' +
 					'AND Status__c = :adopted ORDER BY Id',
 				new Map<String, Object>{
 					'kind' => NpspHouseholdAdoptionService.KIND_ADOPTION,
@@ -94,7 +94,7 @@ public with sharing class NpspHouseholdAdoptionBatch implements Database.Batchab
 
 	public void execute(Database.BatchableContext context, List<SObject> scope) {
 		if (undoing) {
-			undoChunk((List<Merge_Journal__c>) scope);
+			undoChunk((List<Job_Run__c>) scope);
 		} else {
 			adoptChunk(new Map<Id, SObject>(scope).keySet());
 		}
@@ -133,7 +133,7 @@ public with sharing class NpspHouseholdAdoptionBatch implements Database.Batchab
 		);
 
 		List<Account> changes = new List<Account>();
-		Map<Id, Merge_Journal__c> journal = new Map<Id, Merge_Journal__c>();
+		Map<Id, Job_Run__c> journal = new Map<Id, Job_Run__c>();
 		for (NpspHouseholdSource.Household source : sources) {
 			Account previous = before.get(source.accountId);
 			if (previous == null || previous.RecordTypeId == household) {
@@ -157,7 +157,7 @@ public with sharing class NpspHouseholdAdoptionBatch implements Database.Batchab
 			changes.add(change);
 			journal.put(
 				source.accountId,
-				new Merge_Journal__c(
+				new Job_Run__c(
 					Kind__c = NpspHouseholdAdoptionService.KIND_ADOPTION,
 					Account_Id__c = source.accountId,
 					Run_Id__c = runId,
@@ -202,7 +202,7 @@ public with sharing class NpspHouseholdAdoptionBatch implements Database.Batchab
 	 * rows' ids so the undo removes exactly those. A person already a current member is left as
 	 * they are. In Contact mode nobody is moved.
 	 */
-	private static void joinMembers(List<NpspHouseholdSource.Household> sources, Map<Id, Merge_Journal__c> journal) {
+	private static void joinMembers(List<NpspHouseholdSource.Household> sources, Map<Id, Job_Run__c> journal) {
 		if (!HouseholdService.isJunctionMode()) {
 			return;
 		}
@@ -252,7 +252,7 @@ public with sharing class NpspHouseholdAdoptionBatch implements Database.Batchab
 		}
 		Database.update(created, AccessLevel.USER_MODE);
 		for (Id accountId : createdByHousehold.keySet()) {
-			Merge_Journal__c row = journal.get(accountId);
+			Job_Run__c row = journal.get(accountId);
 			Map<String, Object> saved = (Map<String, Object>) JSON.deserializeUntyped(row.Previous_Values__c);
 			saved.put(MEMBERS_KEY, createdByHousehold.get(accountId));
 			row.Previous_Values__c = JSON.serialize(saved);
@@ -276,10 +276,10 @@ public with sharing class NpspHouseholdAdoptionBatch implements Database.Batchab
 		return rows;
 	}
 
-	private void undoChunk(List<Merge_Journal__c> rows) {
+	private void undoChunk(List<Job_Run__c> rows) {
 		Id household = HouseholdService.householdRecordTypeId();
 		Set<Id> accountIds = new Set<Id>();
-		for (Merge_Journal__c row : rows) {
+		for (Job_Run__c row : rows) {
 			if (String.isNotBlank(row.Account_Id__c)) {
 				accountIds.add(Id.valueOf(row.Account_Id__c));
 			}
@@ -292,7 +292,7 @@ public with sharing class NpspHouseholdAdoptionBatch implements Database.Batchab
 		// The run's own membership rows are removed; a household with any other member
 		// cannot stop being one.
 		Set<Id> journaled = new Set<Id>();
-		for (Merge_Journal__c row : rows) {
+		for (Job_Run__c row : rows) {
 			journaled.addAll(journaledMembers(row));
 		}
 		Set<Id> withMembers = new Set<Id>();
@@ -311,8 +311,8 @@ public with sharing class NpspHouseholdAdoptionBatch implements Database.Batchab
 		}
 
 		List<Account> restores = new List<Account>();
-		Map<Id, Merge_Journal__c> rowByAccount = new Map<Id, Merge_Journal__c>();
-		for (Merge_Journal__c row : rows) {
+		Map<Id, Job_Run__c> rowByAccount = new Map<Id, Job_Run__c>();
+		for (Job_Run__c row : rows) {
 			Account account = String.isBlank(row.Account_Id__c) ? null : current.get(Id.valueOf(row.Account_Id__c));
 			String note;
 			if (account == null) {
@@ -341,7 +341,7 @@ public with sharing class NpspHouseholdAdoptionBatch implements Database.Batchab
 		}
 		Map<Id, String> kept = deleteFailures(removals, Database.delete(removals, false, AccessLevel.USER_MODE));
 		for (Id accountId : rowByAccount.keySet()) {
-			Merge_Journal__c row = rowByAccount.get(accountId);
+			Job_Run__c row = rowByAccount.get(accountId);
 			if (kept.containsKey(accountId)) {
 				notRestored(
 					row,
@@ -383,7 +383,7 @@ public with sharing class NpspHouseholdAdoptionBatch implements Database.Batchab
 	}
 
 	/** The membership rows an NPC conversion journaled on this row. */
-	private static Set<Id> journaledMembers(Merge_Journal__c row) {
+	private static Set<Id> journaledMembers(Job_Run__c row) {
 		Set<Id> ids = new Set<Id>();
 		if (String.isBlank(row.Previous_Values__c)) {
 			return ids;
@@ -397,7 +397,7 @@ public with sharing class NpspHouseholdAdoptionBatch implements Database.Batchab
 		return ids;
 	}
 
-	private void notRestored(Merge_Journal__c row, String note) {
+	private void notRestored(Job_Run__c row, String note) {
 		row.Status__c = NpspHouseholdAdoptionService.STATUS_NOT_RESTORED;
 		row.Notes__c = note == null ? null : note.left(255);
 		refused++;
@@ -409,7 +409,7 @@ public with sharing class NpspHouseholdAdoptionBatch implements Database.Batchab
 
 	/** The Account as it was before adoption: its record type and the four saved fields. */
 	@TestVisible
-	private static Account restoreOf(Merge_Journal__c row) {
+	private static Account restoreOf(Job_Run__c row) {
 		Account restore = new Account(Id = Id.valueOf(row.Account_Id__c));
 		restore.RecordTypeId = String.isBlank(row.Previous_Record_Type_Id__c)
 			? null

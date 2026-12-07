@@ -2,12 +2,12 @@
   "module": "CorporateHub",
   "countLabel": "Documents",
   "count": {
-    "object": "Hub_Document__c",
+    "object": "Library_Document__c",
     "where": "Sample_Data__c = TRUE"
   },
   "steps": [
     {
-      "object": "Hub_Document__c",
+      "object": "Library_Document__c",
       "records": [
         {
           "key": "coi",
@@ -570,7 +570,7 @@
       "where": "Document__r.Sample_Data__c = TRUE"
     },
     {
-      "object": "Hub_Document__c",
+      "object": "Library_Document__c",
       "where": "Sample_Data__c = TRUE"
     },
     {

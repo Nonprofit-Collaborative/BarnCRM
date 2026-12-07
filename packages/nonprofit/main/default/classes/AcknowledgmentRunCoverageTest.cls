@@ -46,8 +46,8 @@ private class AcknowledgmentRunCoverageTest {
 		return gifts;
 	}
 
-	private static Merge_Journal__c newRun() {
-		Merge_Journal__c run = new Merge_Journal__c(
+	private static Job_Run__c newRun() {
+		Job_Run__c run = new Job_Run__c(
 			Kind__c = AcknowledgmentRunService.KIND,
 			Channel__c = AcknowledgmentRuleService.CHANNEL_EMAIL,
 			Status__c = AcknowledgmentRunService.STATUS_RUNNING,
@@ -61,10 +61,10 @@ private class AcknowledgmentRunCoverageTest {
 		return run;
 	}
 
-	private static Merge_Journal__c reload(Id runId) {
+	private static Job_Run__c reload(Id runId) {
 		return [
 			SELECT Status__c, Processed__c, Produced__c, Errors__c, Finished__c, Merge_File_Document_Id__c
-			FROM Merge_Journal__c
+			FROM Job_Run__c
 			WHERE Id = :runId AND Kind__c = :AcknowledgmentRunService.KIND
 			WITH SYSTEM_MODE
 		];
@@ -81,7 +81,7 @@ private class AcknowledgmentRunCoverageTest {
 			giftsFor(donor, TWO_HUNDRED);
 			RecordingEmailSender sender = new RecordingEmailSender();
 			AcknowledgmentService.emailSender = sender;
-			Merge_Journal__c run = newRun();
+			Job_Run__c run = newRun();
 			AcknowledgmentBatch batch = new AcknowledgmentBatch(run.Id);
 			List<Gift__c> queued = AcknowledgmentSelector.queuedGifts(500);
 
@@ -95,13 +95,13 @@ private class AcknowledgmentRunCoverageTest {
 				}
 				batch.execute(null, chunk);
 			}
-			Merge_Journal__c midway = reload(run.Id);
+			Job_Run__c midway = reload(run.Id);
 			batch.finish(null);
 			Test.stopTest();
 
 			Assert.areEqual(TWO_HUNDRED, midway.Processed__c, 'Progress is saved after each chunk');
 			Assert.areEqual(TWO_HUNDRED, sender.received.size(), 'Every gift got its message');
-			Merge_Journal__c done = reload(run.Id);
+			Job_Run__c done = reload(run.Id);
 			Assert.areEqual(AcknowledgmentRunService.STATUS_COMPLETED, done.Status__c, 'The run completed');
 			Assert.areEqual(TWO_HUNDRED, done.Produced__c, 'All 200 were sent');
 			Assert.areEqual(0, done.Errors__c, 'With no errors');
@@ -126,7 +126,7 @@ private class AcknowledgmentRunCoverageTest {
 			Contact donor = AcknowledgmentTestData.insertDonor('Ada', 'Byron', 'ada@example.org');
 			giftsFor(donor, 3);
 			AcknowledgmentService.emailSender = refusing();
-			Merge_Journal__c run = newRun();
+			Job_Run__c run = newRun();
 			AcknowledgmentBatch batch = new AcknowledgmentBatch(run.Id);
 
 			Test.startTest();
@@ -134,7 +134,7 @@ private class AcknowledgmentRunCoverageTest {
 			batch.finish(null);
 			Test.stopTest();
 
-			Merge_Journal__c done = reload(run.Id);
+			Job_Run__c done = reload(run.Id);
 			Assert.areEqual(3, done.Processed__c, 'The lost chunk is counted as processed');
 			Assert.areEqual(3, done.Errors__c, 'And as errors');
 			Assert.areEqual(0, done.Produced__c, 'Nothing was sent');
@@ -161,7 +161,7 @@ private class AcknowledgmentRunCoverageTest {
 					} else if (attempt == 1) {
 						AcknowledgmentRunService.runLetterMerge();
 					} else {
-						AcknowledgmentRunService.markLetterRunSent(FakeIds.of(Merge_Journal__c.SObjectType, 1));
+						AcknowledgmentRunService.markLetterRunSent(FakeIds.of(Job_Run__c.SObjectType, 1));
 					}
 				} catch (AcknowledgmentService.AcknowledgmentException expected) {
 					Assert.areEqual(
@@ -174,7 +174,7 @@ private class AcknowledgmentRunCoverageTest {
 			Assert.areEqual(3, refused, 'Each of the three entry points names the permission');
 			Assert.areEqual(
 				0,
-				[SELECT COUNT() FROM Merge_Journal__c WHERE Kind__c = :AcknowledgmentRunService.KIND],
+				[SELECT COUNT() FROM Job_Run__c WHERE Kind__c = :AcknowledgmentRunService.KIND],
 				'And no run was recorded'
 			);
 		}
@@ -184,7 +184,7 @@ private class AcknowledgmentRunCoverageTest {
 	static void anEmailRunWithNothingWaitingStartsAndCompletes() {
 		System.runAs(TestUsers.adminWith('Giving_Admin')) {
 			AcknowledgmentTestData.enable();
-			Merge_Journal__c started;
+			Job_Run__c started;
 
 			Test.startTest();
 			started = AcknowledgmentRunService.startEmailRun();
@@ -192,7 +192,7 @@ private class AcknowledgmentRunCoverageTest {
 
 			Assert.areEqual(AcknowledgmentRunService.STATUS_RUNNING, started.Status__c, 'It starts running');
 			Assert.isNotNull(started.Run_Id__c, 'With the job that does the sending');
-			Merge_Journal__c done = reload(started.Id);
+			Job_Run__c done = reload(started.Id);
 			Assert.areEqual(
 				AcknowledgmentRunService.STATUS_COMPLETED,
 				done.Status__c,
@@ -208,7 +208,7 @@ private class AcknowledgmentRunCoverageTest {
 			emailRule();
 
 			Test.startTest();
-			Merge_Journal__c run = AcknowledgmentRunService.runLetterMerge();
+			Job_Run__c run = AcknowledgmentRunService.runLetterMerge();
 			Test.stopTest();
 
 			Assert.areEqual(AcknowledgmentRunService.STATUS_COMPLETED, run.Status__c, 'Nothing to merge');
@@ -225,7 +225,7 @@ private class AcknowledgmentRunCoverageTest {
 			giftsFor(donor, TWO_HUNDRED);
 
 			Test.startTest();
-			Merge_Journal__c run = AcknowledgmentRunService.runLetterMerge();
+			Job_Run__c run = AcknowledgmentRunService.runLetterMerge();
 			Test.stopTest();
 
 			Assert.areEqual(
@@ -236,7 +236,7 @@ private class AcknowledgmentRunCoverageTest {
 			Assert.areEqual(TWO_HUNDRED, run.Produced__c, 'All 200 are in the file');
 			Assert.isNotNull(run.Merge_File_Document_Id__c, 'The file is stored');
 
-			Merge_Journal__c settled = AcknowledgmentRunService.markLetterRunSent(run.Id);
+			Job_Run__c settled = AcknowledgmentRunService.markLetterRunSent(run.Id);
 
 			Assert.areEqual(AcknowledgmentRunService.STATUS_COMPLETED, settled.Status__c, 'Marked sent');
 			Assert.areEqual(
@@ -277,7 +277,7 @@ private class AcknowledgmentRunCoverageTest {
 			Assert.areEqual(1, before.letterQueue, 'And as a letter, which is how she is thanked.');
 
 			Test.startTest();
-			Merge_Journal__c run = AcknowledgmentRunService.runLetterMerge();
+			Job_Run__c run = AcknowledgmentRunService.runLetterMerge();
 			Test.stopTest();
 
 			Assert.areEqual(1, run.Produced__c, 'Only Grace is in the letter file.');
@@ -296,7 +296,7 @@ private class AcknowledgmentRunCoverageTest {
 	static void aLetterRunCanOnlyBeMarkedSentOnceAndOnlyIfItExists() {
 		System.runAs(TestUsers.adminWith('Giving_Admin')) {
 			AcknowledgmentTestData.enable();
-			Merge_Journal__c completed = newRun();
+			Job_Run__c completed = newRun();
 			completed.Status__c = AcknowledgmentRunService.STATUS_COMPLETED;
 			// In system mode, as AcknowledgmentWriter writes a run's Run Log row.
 			update as system completed;
@@ -304,7 +304,7 @@ private class AcknowledgmentRunCoverageTest {
 			String notWaiting;
 
 			try {
-				AcknowledgmentRunService.markLetterRunSent(FakeIds.of(Merge_Journal__c.SObjectType, 7));
+				AcknowledgmentRunService.markLetterRunSent(FakeIds.of(Job_Run__c.SObjectType, 7));
 			} catch (AcknowledgmentRunService.AcknowledgmentRunException refused) {
 				missing = refused.getMessage();
 			}
@@ -325,7 +325,7 @@ private class AcknowledgmentRunCoverageTest {
 
 	@IsTest
 	static void onlyThePersonWhoProducedTheLettersMarksThemSent() {
-		Merge_Journal__c waiting;
+		Job_Run__c waiting;
 		System.runAs(TestUsers.adminWith('Giving_Admin')) {
 			AcknowledgmentTestData.enable();
 			waiting = newRun();
@@ -359,10 +359,10 @@ private class AcknowledgmentRunCoverageTest {
 	@IsTest
 	static void progressAndFinishWriteTheCountsTheyAreGiven() {
 		System.runAs(TestUsers.adminWith('Giving_Admin')) {
-			Merge_Journal__c run = newRun();
+			Job_Run__c run = newRun();
 
 			AcknowledgmentRunService.recordProgress(run.Id, 10, 8, 2);
-			Merge_Journal__c progress = reload(run.Id);
+			Job_Run__c progress = reload(run.Id);
 			Assert.areEqual(10, progress.Processed__c, 'Processed so far');
 			Assert.areEqual(8, progress.Produced__c, 'Sent so far');
 			Assert.areEqual(2, progress.Errors__c, 'Errors so far');
@@ -454,7 +454,7 @@ private class AcknowledgmentRunCoverageTest {
 			Test.stopTest();
 			Assert.areEqual(
 				1,
-				[SELECT COUNT() FROM Merge_Journal__c WHERE Kind__c = :AcknowledgmentRunService.KIND],
+				[SELECT COUNT() FROM Job_Run__c WHERE Kind__c = :AcknowledgmentRunService.KIND],
 				'Switched on: a run starts'
 			);
 
@@ -462,7 +462,7 @@ private class AcknowledgmentRunCoverageTest {
 			new AcknowledgmentScheduler().execute(null);
 			Assert.areEqual(
 				1,
-				[SELECT COUNT() FROM Merge_Journal__c WHERE Kind__c = :AcknowledgmentRunService.KIND],
+				[SELECT COUNT() FROM Job_Run__c WHERE Kind__c = :AcknowledgmentRunService.KIND],
 				'Switched off: nothing new'
 			);
 		}
@@ -480,7 +480,7 @@ private class AcknowledgmentRunCoverageTest {
 
 			Assert.areEqual(
 				0,
-				[SELECT COUNT() FROM Merge_Journal__c WHERE Kind__c = :AcknowledgmentRunService.KIND],
+				[SELECT COUNT() FROM Job_Run__c WHERE Kind__c = :AcknowledgmentRunService.KIND],
 				'Nothing started and nothing thrown'
 			);
 		}
@@ -498,7 +498,7 @@ private class AcknowledgmentRunCoverageTest {
 				messages.add(refused.getMessage());
 			}
 			try {
-				AcknowledgmentController.markLettersSent(FakeIds.of(Merge_Journal__c.SObjectType, 1));
+				AcknowledgmentController.markLettersSent(FakeIds.of(Job_Run__c.SObjectType, 1));
 			} catch (AuraHandledException refused) {
 				messages.add(refused.getMessage());
 			}

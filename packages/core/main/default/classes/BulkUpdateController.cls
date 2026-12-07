@@ -94,7 +94,7 @@ public with sharing class BulkUpdateController {
 			page.maxChanges = BulkUpdateService.MAX_CHANGES;
 			page.canSeeEveryone = DataJobs.canSeeEveryone();
 			for (
-				Import_Batch__c job : DataJobs.read(
+				Data_Job__c job : DataJobs.read(
 					JOB_FIELDS,
 					BulkUpdateService.OPERATION_UPDATE,
 					null,
@@ -272,7 +272,7 @@ public with sharing class BulkUpdateController {
 		try {
 			FeatureSwitchService.requireOn(FeatureSwitchService.DATA_MANAGER);
 			requirePermission();
-			Import_Batch__c started = BulkUpdateService.start(queryJson, changesJson, confirmedCount);
+			Data_Job__c started = BulkUpdateService.start(queryJson, changesJson, confirmedCount);
 			return toView(requireJob(started.Id), true);
 		} catch (Exception caught) {
 			throw ERRORS.wrap(caught, 'Start a bulk update');
@@ -299,7 +299,7 @@ public with sharing class BulkUpdateController {
 		try {
 			FeatureSwitchService.requireOn(FeatureSwitchService.DATA_MANAGER);
 			requirePermission();
-			Import_Batch__c job = requireJob(jobId);
+			Data_Job__c job = requireJob(jobId);
 			ImportUndoService.Preview undoPreview = ImportUndoService.preview(job.Id);
 			if (!undoPreview.allowed) {
 				throw new BulkUpdateFields.BulkUpdateException(undoPreview.reason);
@@ -334,15 +334,15 @@ public with sharing class BulkUpdateController {
 		}
 	}
 
-	private static Import_Batch__c requireJob(String jobId) {
-		Import_Batch__c found = DataJobs.find(JOB_FIELDS, BulkUpdateService.OPERATION_UPDATE, jobId);
+	private static Data_Job__c requireJob(String jobId) {
+		Data_Job__c found = DataJobs.find(JOB_FIELDS, BulkUpdateService.OPERATION_UPDATE, jobId);
 		if (found == null) {
 			throw new BulkUpdateFields.BulkUpdateException(BarnHelp.text('Core', 'Core_BulkUpdate_ErrorNotBulkUpdate'));
 		}
 		return found;
 	}
 
-	private static JobView toView(Import_Batch__c job, Boolean detail) {
+	private static JobView toView(Data_Job__c job, Boolean detail) {
 		DataJobs.State state = DataJobs.stateOf(job, detail);
 		JobView view = new JobView();
 		view.recordId = job.Id;

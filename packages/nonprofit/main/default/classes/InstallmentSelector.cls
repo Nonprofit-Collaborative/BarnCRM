@@ -1,5 +1,5 @@
 /**
- * Queries for Installment__c and for the gifts paid against an installment.
+ * Queries for Scheduled_Payment__c and for the gifts paid against an installment.
  */
 public with sharing class InstallmentSelector {
 	private static final String STATUS_SCHEDULED = 'Scheduled';
@@ -7,10 +7,10 @@ public with sharing class InstallmentSelector {
 	/**
 	 * Every installment of the commitments named, in schedule order.
 	 */
-	public List<Installment__c> selectByCommitmentIds(Set<Id> commitmentIds) {
+	public List<Scheduled_Payment__c> selectByCommitmentIds(Set<Id> commitmentIds) {
 		return [
 			SELECT Id, Name, Commitment__c, Sequence__c, Due_Date__c, Expected_Amount__c, Status__c, Paid_Amount__c
-			FROM Installment__c
+			FROM Scheduled_Payment__c
 			WHERE Commitment__c IN :commitmentIds
 			WITH USER_MODE
 			ORDER BY Commitment__c, Sequence__c
@@ -20,10 +20,10 @@ public with sharing class InstallmentSelector {
 	/**
 	 * The installments named.
 	 */
-	public List<Installment__c> selectByIds(Set<Id> installmentIds) {
+	public List<Scheduled_Payment__c> selectByIds(Set<Id> installmentIds) {
 		return [
 			SELECT Id, Name, Commitment__c, Sequence__c, Due_Date__c, Expected_Amount__c, Status__c, Paid_Amount__c
-			FROM Installment__c
+			FROM Scheduled_Payment__c
 			WHERE Id IN :installmentIds
 			WITH USER_MODE
 		];
@@ -35,7 +35,7 @@ public with sharing class InstallmentSelector {
 	 * one of them. No date bound: a gift entry screen lists them all for a person to choose
 	 * from. Earliest due first.
 	 */
-	public List<Installment__c> selectOpenForDonors(Set<Id> donorIds, Set<Id> householdIds, Integer maximum) {
+	public List<Scheduled_Payment__c> selectOpenForDonors(Set<Id> donorIds, Set<Id> householdIds, Integer maximum) {
 		return [
 			SELECT
 				Id,
@@ -50,7 +50,7 @@ public with sharing class InstallmentSelector {
 				Commitment__r.Donor_Contact__c,
 				Commitment__r.Donor_Account__c,
 				Commitment__r.Household__c
-			FROM Installment__c
+			FROM Scheduled_Payment__c
 			WHERE
 				Status__c IN ('Scheduled', 'Overdue', 'Partially paid')
 				AND Commitment__r.Status__c IN ('Active', 'Paused')
@@ -67,7 +67,7 @@ public with sharing class InstallmentSelector {
 	 * The installments named that are still owed (the matching statuses, on an Active or Paused
 	 * commitment), with the commitment's donor and household, for checking a choice at save.
 	 */
-	public List<Installment__c> selectOpenByIds(Set<Id> installmentIds) {
+	public List<Scheduled_Payment__c> selectOpenByIds(Set<Id> installmentIds) {
 		return [
 			SELECT
 				Id,
@@ -75,7 +75,7 @@ public with sharing class InstallmentSelector {
 				Commitment__r.Donor_Contact__c,
 				Commitment__r.Donor_Account__c,
 				Commitment__r.Household__c
-			FROM Installment__c
+			FROM Scheduled_Payment__c
 			WHERE
 				Id IN :installmentIds
 				AND Status__c IN ('Scheduled', 'Overdue', 'Partially paid')
@@ -90,10 +90,10 @@ public with sharing class InstallmentSelector {
 	 * carry the right status, and including them would let a backlog of old overdue rows
 	 * fill the row cap every night so that a newly overdue payment was never reached.
 	 */
-	public List<Installment__c> selectUnpaidDueBefore(Date cutoff, Integer maximum) {
+	public List<Scheduled_Payment__c> selectUnpaidDueBefore(Date cutoff, Integer maximum) {
 		return [
 			SELECT Id, Commitment__c, Sequence__c, Due_Date__c, Expected_Amount__c, Status__c
-			FROM Installment__c
+			FROM Scheduled_Payment__c
 			WHERE Status__c = :STATUS_SCHEDULED AND Due_Date__c <= :cutoff
 			WITH USER_MODE
 			ORDER BY Due_Date__c
@@ -113,11 +113,11 @@ public with sharing class InstallmentSelector {
 		}
 		Set<String> paid = CommitmentService.PAID_GIFT_STATUSES;
 		for (AggregateResult row : [
-			SELECT Installment__c installmentId, SUM(Amount__c) total
+			SELECT Scheduled_Payment__c installmentId, SUM(Amount__c) total
 			FROM Gift__c
-			WHERE Installment__c IN :installmentIds AND Status__c IN :paid
+			WHERE Scheduled_Payment__c IN :installmentIds AND Status__c IN :paid
 			WITH USER_MODE
-			GROUP BY Installment__c
+			GROUP BY Scheduled_Payment__c
 		]) {
 			Decimal total = (Decimal) row.get('total');
 			totals.put((Id) row.get('installmentId'), total == null ? 0 : total);
@@ -134,11 +134,11 @@ public with sharing class InstallmentSelector {
 			return counts;
 		}
 		for (AggregateResult row : [
-			SELECT Installment__c installmentId, COUNT(Id) total
+			SELECT Scheduled_Payment__c installmentId, COUNT(Id) total
 			FROM Gift__c
-			WHERE Installment__c IN :installmentIds
+			WHERE Scheduled_Payment__c IN :installmentIds
 			WITH USER_MODE
-			GROUP BY Installment__c
+			GROUP BY Scheduled_Payment__c
 		]) {
 			counts.put((Id) row.get('installmentId'), (Integer) row.get('total'));
 		}

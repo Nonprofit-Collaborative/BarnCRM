@@ -62,7 +62,7 @@ private class GivingPortalPaymentsTest {
 			Start_Date__c = Date.today(),
 			End_Date__c = Date.today().addMonths(3).addDays(-1),
 			Expected_Total__c = 300,
-			Installments_Planned__c = 3
+			Payments_Planned__c = 3
 		);
 		insert as user record;
 		return record;
@@ -283,9 +283,9 @@ private class GivingPortalPaymentsTest {
 			GivingPortalPayments.emailSender = new RecordingEmailSender();
 			Contact person = donor('pat.zzpledge@example.org');
 			Commitment__c record = pledge(person.Id);
-			List<Installment__c> scheduled = [
+			List<Scheduled_Payment__c> scheduled = [
 				SELECT Id
-				FROM Installment__c
+				FROM Scheduled_Payment__c
 				WHERE Commitment__c = :record.Id
 				WITH USER_MODE
 				ORDER BY Due_Date__c
@@ -314,12 +314,12 @@ private class GivingPortalPaymentsTest {
 			Assert.areEqual(
 				scheduled[1].Id,
 				[
-					SELECT Installment__c
+					SELECT Scheduled_Payment__c
 					FROM Gift__c
 					WHERE Payment_Reference__c = 'pay-9'
 					WITH USER_MODE
 				]
-				.Installment__c,
+				.Scheduled_Payment__c,
 				'Linked to the payment the checkout charged'
 			);
 		}

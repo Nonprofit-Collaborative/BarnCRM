@@ -5,7 +5,7 @@
     <errorConditionFormula>AND(
         ISPICKVAL(Type__c, &quot;Pledge&quot;),
         ISBLANK(Expected_Total__c),
-        ISBLANK(Installments_Planned__c)
+        ISBLANK(Payments_Planned__c)
     )</errorConditionFormula>
     <errorMessage>A pledge needs an expected total or a number of installments, so the schedule can be worked out.</errorMessage>
 </ValidationRule>

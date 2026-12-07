@@ -80,7 +80,7 @@ private class BulkUpdateSuperTransformTest {
 			}
 			System.Assert.isTrue(offered.contains('Contact'), 'Contacts may be changed');
 			System.Assert.isFalse(
-				offered.contains(NamespaceUtil.qualify('Import_Batch__c')),
+				offered.contains(NamespaceUtil.qualify('Data_Job__c')),
 				'The package keeps its own data jobs'
 			);
 		}
@@ -176,7 +176,7 @@ private class BulkUpdateSuperTransformTest {
 	static void bookkeepingObjectsAndBadDocumentsAreRefused() {
 		System.runAs(named('Maria')) {
 			try {
-				BulkUpdateController.countMatches(query(NamespaceUtil.qualify('Import_Batch__c'), null));
+				BulkUpdateController.countMatches(query(NamespaceUtil.qualify('Data_Job__c'), null));
 				System.Assert.fail('Data jobs cannot be changed');
 			} catch (AuraHandledException refused) {
 				System.Assert.isFalse(

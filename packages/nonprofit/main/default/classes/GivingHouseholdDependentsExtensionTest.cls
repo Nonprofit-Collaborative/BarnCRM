@@ -70,7 +70,7 @@ private class GivingHouseholdDependentsExtensionTest {
 				Frequency__c = 'Monthly',
 				Start_Date__c = Date.newInstance(2026, 10, 1),
 				Expected_Total__c = 300,
-				Installments_Planned__c = 3
+				Payments_Planned__c = 3
 			);
 
 			Test.startTest();

@@ -11,8 +11,8 @@ private class AcknowledgmentLetterMergeTest {
 		}
 	}
 
-	private static Acknowledgment_Rule__c letterRule() {
-		Acknowledgment_Rule__c rule = AcknowledgmentTestData.buildRule(
+	private static Thank_You_Rule__c letterRule() {
+		Thank_You_Rule__c rule = AcknowledgmentTestData.buildRule(
 			'Everything by post',
 			10,
 			AcknowledgmentRuleService.CHANNEL_LETTER,
@@ -35,7 +35,7 @@ private class AcknowledgmentLetterMergeTest {
 				};
 
 				Test.startTest();
-				Merge_Journal__c run = AcknowledgmentRunService.runLetterMerge();
+				Job_Run__c run = AcknowledgmentRunService.runLetterMerge();
 				Test.stopTest();
 
 				Assert.areEqual(
@@ -150,7 +150,7 @@ private class AcknowledgmentLetterMergeTest {
 				insert gift;
 
 				Test.startTest();
-				Merge_Journal__c run = AcknowledgmentRunService.runLetterMerge();
+				Job_Run__c run = AcknowledgmentRunService.runLetterMerge();
 				Message_Log__c beforeMarking = [
 					SELECT Status__c, Sent_On__c
 					FROM Message_Log__c
@@ -179,7 +179,7 @@ private class AcknowledgmentLetterMergeTest {
 					AcknowledgmentRunService.STATUS_COMPLETED,
 					[
 						SELECT Status__c
-						FROM Merge_Journal__c
+						FROM Job_Run__c
 						WHERE Id = :run.Id AND Kind__c = :AcknowledgmentRunService.KIND
 					]
 					.Status__c,
@@ -220,7 +220,7 @@ private class AcknowledgmentLetterMergeTest {
 	static void aRunThatIsNotWaitingCannotBeMarkedSent() {
 		System.runAs(TestUsers.adminWith('Giving_Admin')) {
 			AcknowledgmentTestData.enable();
-			Merge_Journal__c run = new Merge_Journal__c(
+			Job_Run__c run = new Job_Run__c(
 				Kind__c = AcknowledgmentRunService.KIND,
 				Channel__c = AcknowledgmentRuleService.CHANNEL_EMAIL,
 				Status__c = AcknowledgmentRunService.STATUS_COMPLETED

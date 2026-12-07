@@ -116,7 +116,7 @@ Only point it at a scratch or test org: the tests create, change and delete reco
 
 ## Job History Tests
 
-Receipt and thank-you runs are Job Run records (Core's `Merge_Journal__c` object, with
+Receipt and thank-you runs are Job Run records (Core's `Job_Run__c` object, with
 a Kind field naming the run). Each of the two Job History tests starts a run, finds its row,
 opens the Job History tab in BarnCRM Fundraising and sees the run listed, then opens the list
 view for its kind (Receipt Runs, Thank-You Runs), sees the row listed, and opens it. They skip

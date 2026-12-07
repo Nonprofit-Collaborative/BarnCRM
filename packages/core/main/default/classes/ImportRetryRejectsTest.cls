@@ -31,8 +31,8 @@ private class ImportRetryRejectsTest {
 	}
 
 	/** The import setup committed. */
-	private static Import_Batch__c committed() {
-		return ImportBatchSelector.selectById([SELECT Id FROM Import_Batch__c LIMIT 1].Id);
+	private static Data_Job__c committed() {
+		return ImportBatchSelector.selectById([SELECT Id FROM Data_Job__c LIMIT 1].Id);
 	}
 
 	/** A 200-row file of new people, previewed and committed, with 20 rows rejected. */
@@ -41,7 +41,7 @@ private class ImportRetryRejectsTest {
 			ImportTestDataFactory.donorMapping(),
 			ImportTemplateService.RULE_EMAIL
 		);
-		Import_Batch__c batch = ImportTestDataFactory.batch(template);
+		Data_Job__c batch = ImportTestDataFactory.batch(template);
 		List<Map<String, String>> values = new List<Map<String, String>>();
 		for (Integer i = 0; i < FILE_ROWS; i++) {
 			values.add(
@@ -78,7 +78,7 @@ private class ImportRetryRejectsTest {
 	}
 
 	/** Opens a retry and stages the fixed rows the way the wizard does. */
-	private static Import_Batch__c retryStaged(Id batchId) {
+	private static Data_Job__c retryStaged(Id batchId) {
 		ImportBatchService.openRetry(batchId);
 		ImportBatchService.stageRows(batchId, fixedRows(), 2);
 		return ImportBatchSelector.selectById(batchId);
@@ -91,7 +91,7 @@ private class ImportRetryRejectsTest {
 	private static void drive(Id batchId, Boolean dryRun) {
 		Boolean retrying = ImportBatchService.isRetrying(ImportBatchSelector.selectById(batchId));
 		ImportBatchService.beginPass(batchId);
-		Import_Batch__c stamp = new Import_Batch__c(
+		Data_Job__c stamp = new Data_Job__c(
 			Id = batchId,
 			Status__c = dryRun ? ImportBatchService.STATUS_DRY_RUN : ImportBatchService.STATUS_COMMITTING
 		);
@@ -117,7 +117,7 @@ private class ImportRetryRejectsTest {
 		return [
 			SELECT COUNT()
 			FROM Import_Row__c
-			WHERE Import_Batch__c = :batchId AND Status__c = :status
+			WHERE Data_Job__c = :batchId AND Status__c = :status
 			WITH SYSTEM_MODE
 		];
 	}
@@ -125,11 +125,11 @@ private class ImportRetryRejectsTest {
 	@IsTest
 	static void aRetryPreviewCountsOnlyTheFixedRowsAndWritesNothing() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c batch = committed();
+			Data_Job__c batch = committed();
 			Assert.areEqual(REJECTS, batch.Rows_Rejected__c, 'Twenty rows were rejected.');
 			Assert.areEqual(FILE_ROWS - REJECTS, [SELECT COUNT() FROM Contact], 'The rest exist.');
 			Datetime completed = batch.Completed_At__c;
-			Import_Batch__c staged = retryStaged(batch.Id);
+			Data_Job__c staged = retryStaged(batch.Id);
 			Assert.areEqual(ImportBatchService.STATUS_RETRYING, staged.Status__c, 'Retrying.');
 			Assert.areEqual(FILE_ROWS + 1, staged.Retry_After_Row__c, 'After the last file row.');
 			Assert.areEqual(FILE_ROWS + REJECTS, staged.Row_Count__c, 'The fixed rows join.');
@@ -138,7 +138,7 @@ private class ImportRetryRejectsTest {
 				[
 					SELECT COUNT()
 					FROM Import_Row__c
-					WHERE Import_Batch__c = :batch.Id AND Row_Number__c > :FILE_ROWS + 1
+					WHERE Data_Job__c = :batch.Id AND Row_Number__c > :FILE_ROWS + 1
 				],
 				'Numbered after every row the import had.'
 			);
@@ -147,7 +147,7 @@ private class ImportRetryRejectsTest {
 			ImportBatchService.startDryRun(batch.Id);
 			Test.stopTest();
 
-			Import_Batch__c after = ImportBatchSelector.selectById(batch.Id);
+			Data_Job__c after = ImportBatchSelector.selectById(batch.Id);
 			Assert.areEqual(ImportBatchService.STATUS_DRY_RUN_COMPLETE, after.Status__c, 'Previewed.');
 			Assert.areEqual(REJECTS, after.Rows_Created__c, 'It counts only the fixed rows.');
 			Assert.areEqual(0, after.Rows_Rejected__c, 'None of them rejected.');
@@ -170,7 +170,7 @@ private class ImportRetryRejectsTest {
 	@IsTest
 	static void aRetryCommitReplacesTheRejectsInTheSameImport() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c batch = committed();
+			Data_Job__c batch = committed();
 			Datetime started = batch.Started_At__c;
 			retryStaged(batch.Id);
 			drive(batch.Id, true);
@@ -179,7 +179,7 @@ private class ImportRetryRejectsTest {
 			ImportBatchService.startCommit(batch.Id);
 			Test.stopTest();
 
-			Import_Batch__c after = ImportBatchSelector.selectById(batch.Id);
+			Data_Job__c after = ImportBatchSelector.selectById(batch.Id);
 			Assert.areEqual(ImportBatchService.STATUS_COMPLETE, after.Status__c, 'Complete.');
 			Assert.isNull(after.Retry_After_Row__c, 'The retry is closed.');
 			Assert.areEqual(FILE_ROWS, after.Rows_Created__c, 'Every person of the file now.');
@@ -192,7 +192,7 @@ private class ImportRetryRejectsTest {
 			Assert.areEqual(FILE_ROWS, [SELECT COUNT() FROM Contact], 'Nobody twice.');
 			Assert.areEqual(
 				FILE_ROWS,
-				[SELECT COUNT() FROM Contact WHERE Created_By_Import_Batch__c = :batch.Id],
+				[SELECT COUNT() FROM Contact WHERE Created_By_Data_Job__c = :batch.Id],
 				'Every person carries the one import, so one undo removes them all.'
 			);
 			Assert.areEqual(started, after.Started_At__c, 'The import keeps its start.');
@@ -211,10 +211,10 @@ private class ImportRetryRejectsTest {
 	@IsTest
 	static void aRetryIsRefusedWhereItCannotJoinTheImport() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c batch = committed();
+			Data_Job__c batch = committed();
 			Assert.isNull(ImportBatchService.retryRefusal(batch), 'This one may retry.');
 
-			Import_Batch__c otherUser = batch.clone(true, true, true, true);
+			Data_Job__c otherUser = batch.clone(true, true, true, true);
 			Id me = UserInfo.getUserId();
 			otherUser.Committed_By__c = [SELECT Id FROM User WHERE Id != :me LIMIT 1].Id;
 			Assert.areEqual(
@@ -223,7 +223,7 @@ private class ImportRetryRejectsTest {
 				'Only the person who committed it.'
 			);
 
-			Import_Batch__c nothingRejected = batch.clone(true, true, true, true);
+			Data_Job__c nothingRejected = batch.clone(true, true, true, true);
 			nothingRejected.Rows_Rejected__c = 0;
 			Assert.areEqual(
 				BarnHelp.text('Core', 'Core_Import_ErrorRetryNotOpen'),
@@ -231,7 +231,7 @@ private class ImportRetryRejectsTest {
 				'Nothing to retry.'
 			);
 
-			Import_Batch__c dataJob = batch.clone(true, true, true, true);
+			Data_Job__c dataJob = batch.clone(true, true, true, true);
 			dataJob.Operation__c = BulkUpdateService.OPERATION_UPDATE;
 			Assert.areEqual(
 				BarnHelp.text('Core', 'Core_Import_ErrorRetryNotOpen'),
@@ -239,7 +239,7 @@ private class ImportRetryRejectsTest {
 				'A bulk update is not a file import.'
 			);
 
-			Import_Batch__c previewOnly = batch.clone(true, true, true, true);
+			Data_Job__c previewOnly = batch.clone(true, true, true, true);
 			previewOnly.Status__c = ImportBatchService.STATUS_DRY_RUN_COMPLETE;
 			Assert.areEqual(
 				BarnHelp.text('Core', 'Core_Import_ErrorRetryNotOpen'),
@@ -259,18 +259,18 @@ private class ImportRetryRejectsTest {
 	@IsTest
 	static void aReopenedRetryDiscardsItsRowsAndAFileOverTheCapIsRefused() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c batch = committed();
+			Data_Job__c batch = committed();
 			retryStaged(batch.Id);
 
 			Test.startTest();
-			Import_Batch__c reopened = ImportBatchService.openRetry(batch.Id);
+			Data_Job__c reopened = ImportBatchService.openRetry(batch.Id);
 			Test.stopTest();
 
 			Assert.areEqual(FILE_ROWS + 1, reopened.Retry_After_Row__c, 'The same boundary.');
 			Assert.areEqual(FILE_ROWS, reopened.Row_Count__c, 'The unfinished rows are gone.');
 			Assert.areEqual(
 				FILE_ROWS,
-				[SELECT COUNT() FROM Import_Row__c WHERE Import_Batch__c = :batch.Id],
+				[SELECT COUNT() FROM Import_Row__c WHERE Data_Job__c = :batch.Id],
 				'Only the file rows remain.'
 			);
 			try {

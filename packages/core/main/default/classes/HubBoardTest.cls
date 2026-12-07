@@ -335,7 +335,7 @@ private class HubBoardTest {
 	static void theAnnualDisclosureAsksTheBoardOncePerYear() {
 		System.runAs(maria()) {
 			Board__c board = board();
-			Hub_Document__c policy = new Hub_Document__c(
+			Library_Document__c policy = new Library_Document__c(
 				Name = 'Conflict of Interest',
 				Type__c = 'Policy',
 				Status__c = 'Active',

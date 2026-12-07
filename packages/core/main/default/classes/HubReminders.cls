@@ -48,7 +48,7 @@ public with sharing class HubReminders implements Schedulable {
 			Boolean remindPrivacy = remind && CorporateHubSettings.dataProtectionEnabled();
 			List<Agreement__c> agreements = agreements(remind);
 			List<Compliance_Obligation__c> obligations = new List<Compliance_Obligation__c>();
-			List<Hub_Document__c> documents = new List<Hub_Document__c>();
+			List<Library_Document__c> documents = new List<Library_Document__c>();
 			List<Board_Member__c> seats = new List<Board_Member__c>();
 			List<SObject> privacy = new List<SObject>();
 			if (remind) {
@@ -230,11 +230,11 @@ public with sharing class HubReminders implements Schedulable {
 		return changed;
 	}
 
-	private List<Hub_Document__c> documents() {
-		List<Hub_Document__c> changed = new List<Hub_Document__c>();
-		for (Hub_Document__c row : [
+	private List<Library_Document__c> documents() {
+		List<Library_Document__c> changed = new List<Library_Document__c>();
+		for (Library_Document__c row : [
 			SELECT Id, Name, OwnerId, Review_Date__c, Reminded_For__c
-			FROM Hub_Document__c
+			FROM Library_Document__c
 			WHERE Status__c = :ACTIVE AND Review_Date__c != NULL
 			WITH SYSTEM_MODE
 			ORDER BY Review_Date__c

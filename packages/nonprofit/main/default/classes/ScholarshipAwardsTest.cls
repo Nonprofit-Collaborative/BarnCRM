@@ -52,9 +52,9 @@ private class ScholarshipAwardsTest {
 				'Budget left'
 			);
 
-			List<Award_Payment__c> payments = [
+			List<Disbursement__c> payments = [
 				SELECT Id, Amount__c
-				FROM Award_Payment__c
+				FROM Disbursement__c
 				WHERE Award__c = :awardId
 				ORDER BY Scheduled_Date__c
 			];
@@ -86,7 +86,7 @@ private class ScholarshipAwardsTest {
 			Assert.areEqual('Lee', exported[0].recipient, 'With its recipient');
 			Assert.areEqual(
 				Date.today(),
-				[SELECT Exported_Date__c FROM Award_Payment__c WHERE Id = :payments[0].Id].Exported_Date__c,
+				[SELECT Exported_Date__c FROM Disbursement__c WHERE Id = :payments[0].Id].Exported_Date__c,
 				'Stamped'
 			);
 		}
@@ -105,9 +105,9 @@ private class ScholarshipAwardsTest {
 			);
 			Award__c award = ScholarshipsTestData.award(cycle.Id, null, null, 500);
 			insert new Award_Requirement__c(Award__c = award.Id, Name = 'Signed agreement', Type__c = 'Condition');
-			List<Award_Payment__c> rows = new List<Award_Payment__c>();
+			List<Disbursement__c> rows = new List<Disbursement__c>();
 			for (Integer i = 0; i < 200; i++) {
-				rows.add(new Award_Payment__c(Award__c = award.Id, Amount__c = 1, Status__c = 'Paid'));
+				rows.add(new Disbursement__c(Award__c = award.Id, Amount__c = 1, Status__c = 'Paid'));
 			}
 			Test.startTest();
 			List<Database.SaveResult> results = Database.insert(rows, false);
@@ -180,7 +180,7 @@ private class ScholarshipAwardsTest {
 			}
 			Assert.areEqual(
 				0,
-				[SELECT COUNT() FROM Award_Payment__c WHERE Award__c = :award.Id AND Exported_Date__c != NULL],
+				[SELECT COUNT() FROM Disbursement__c WHERE Award__c = :award.Id AND Exported_Date__c != NULL],
 				'Nothing stamped'
 			);
 			ScholarshipAwards.maxRows = 5;
@@ -227,13 +227,13 @@ private class ScholarshipAwardsTest {
 					Assert.areEqual(closed, expected.getMessage(), 'The closed award refusal');
 				}
 			}
-			List<Award_Payment__c> payments = [
+			List<Disbursement__c> payments = [
 				SELECT Id, Award__c
-				FROM Award_Payment__c
+				FROM Disbursement__c
 				WHERE Award__c IN :new List<Id>{ declined.Id, cancelled.Id }
 			];
 			Assert.areEqual(2, payments.size(), 'One payment each, from before');
-			for (Award_Payment__c payment : payments) {
+			for (Disbursement__c payment : payments) {
 				try {
 					ScholarshipAwards.markPaid(payment.Id, null, 'Check', null);
 					Assert.fail('No payment on a closed award');
@@ -241,18 +241,18 @@ private class ScholarshipAwardsTest {
 					Assert.areEqual(closed, expected.getDmlMessage(0), 'The same refusal');
 				}
 			}
-			Id offeredPayment = [SELECT Id FROM Award_Payment__c WHERE Award__c = :offered.Id LIMIT 1].Id;
+			Id offeredPayment = [SELECT Id FROM Disbursement__c WHERE Award__c = :offered.Id LIMIT 1].Id;
 			ScholarshipAwards.markPaid(offeredPayment, null, 'Check', null);
 			Test.stopTest();
 
 			Assert.areEqual(
 				0,
-				[SELECT COUNT() FROM Award_Payment__c WHERE Award__c != :offered.Id AND Status__c = 'Paid'],
+				[SELECT COUNT() FROM Disbursement__c WHERE Award__c != :offered.Id AND Status__c = 'Paid'],
 				'Nothing paid on a closed award'
 			);
 			Assert.areEqual(
 				'Paid',
-				[SELECT Status__c FROM Award_Payment__c WHERE Id = :offeredPayment].Status__c,
+				[SELECT Status__c FROM Disbursement__c WHERE Id = :offeredPayment].Status__c,
 				'An Offered award pays'
 			);
 		}
@@ -262,12 +262,12 @@ private class ScholarshipAwardsTest {
 	static void staffCannotDecideOrMarkPaid() {
 		User staff = ScholarshipsTestData.staff('Staff');
 		Award_Application__c application;
-		Award_Payment__c payment;
+		Disbursement__c payment;
 		System.runAs(ScholarshipsTestData.admin()) {
 			Award_Cycle__c cycle = ScholarshipsTestData.cycle(null, null);
 			application = ScholarshipsTestData.application(cycle.Id, null, 'In Review');
 			Award__c award = ScholarshipsTestData.award(cycle.Id, null, null, 500);
-			payment = new Award_Payment__c(Award__c = award.Id, Amount__c = 500);
+			payment = new Disbursement__c(Award__c = award.Id, Amount__c = 500);
 			insert payment;
 		}
 		System.runAs(staff) {

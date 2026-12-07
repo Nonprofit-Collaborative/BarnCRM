@@ -47,7 +47,7 @@ public with sharing class PledgeReminderService {
 
 	/** One reminder a run would make. */
 	public class Planned {
-		public Installment__c installment;
+		public Scheduled_Payment__c installment;
 		public Pledge_Reminder_Step__c step;
 		/** The channel it will actually go by: an email step becomes a letter for an opt-out. */
 		public String channel;
@@ -126,7 +126,7 @@ public with sharing class PledgeReminderService {
 	 * @param counts filled in with the installments that have nobody to email
 	 */
 	public static List<Planned> plan(
-		List<Installment__c> installments,
+		List<Scheduled_Payment__c> installments,
 		List<Pledge_Reminder_Step__c> steps,
 		Date today,
 		Counts counts
@@ -135,7 +135,7 @@ public with sharing class PledgeReminderService {
 		if (installments == null || installments.isEmpty() || steps == null || steps.isEmpty()) {
 			return planned;
 		}
-		for (Installment__c installment : installments) {
+		for (Scheduled_Payment__c installment : installments) {
 			Pledge_Reminder_Step__c chosen = stepFor(installment, steps, today);
 			if (chosen == null) {
 				continue;
@@ -177,7 +177,7 @@ public with sharing class PledgeReminderService {
 	/** The one step an installment gets today, or null: the latest whose day is recent. */
 	@TestVisible
 	private static Pledge_Reminder_Step__c stepFor(
-		Installment__c installment,
+		Scheduled_Payment__c installment,
 		List<Pledge_Reminder_Step__c> steps,
 		Date today
 	) {
@@ -218,7 +218,7 @@ public with sharing class PledgeReminderService {
 			return counts;
 		}
 		Date today = Date.today();
-		List<Installment__c> installments = PledgeReminderSelector.openInstallments(
+		List<Scheduled_Payment__c> installments = PledgeReminderSelector.openInstallments(
 			windowFrom(steps, today),
 			windowTo(steps, today),
 			PledgeReminderSelector.QUEUE_LIMIT
@@ -258,7 +258,7 @@ public with sharing class PledgeReminderService {
 	 * are claimed, and only then is anything sent. A claim that failed on the unique key is an
 	 * installment this step has already reminded, and it is dropped silently.
 	 */
-	public static Counts process(List<Installment__c> installments) {
+	public static Counts process(List<Scheduled_Payment__c> installments) {
 		Counts counts = new Counts();
 		if (installments == null || installments.isEmpty() || !isEnabled()) {
 			return counts;
@@ -297,7 +297,7 @@ public with sharing class PledgeReminderService {
 			rows.add(
 				new Message_Log__c(
 					Kind__c = KIND,
-					Installment__c = item.installment.Id,
+					Scheduled_Payment__c = item.installment.Id,
 					Commitment__c = item.installment.Commitment__c,
 					Step__c = item.step.Id,
 					Step_Name__c = item.step.Name,
@@ -375,7 +375,7 @@ public with sharing class PledgeReminderService {
 				counts.errors++;
 				continue;
 			}
-			// The installment is the `WhatId`, so `{!Installment__c.Due_Date__c}` resolves.
+			// The installment is the `WhatId`, so `{!Scheduled_Payment__c.Due_Date__c}` resolves.
 			messages.add(
 				GivingEmailTemplates.message(
 					planned[index].installment.Id,
@@ -546,7 +546,7 @@ public with sharing class PledgeReminderService {
 	private static String csvFor(List<Message_Log__c> letters) {
 		List<String> lines = new List<String>{ String.join(HEADERS, ',') };
 		for (Message_Log__c letter : letters) {
-			Installment__c installment = letter.Installment__r;
+			Scheduled_Payment__c installment = letter.Scheduled_Payment__r;
 			Contact person = letter.Commitment__r == null ? null : letter.Commitment__r.Donor_Contact__r;
 			Account organization = letter.Commitment__r == null ? null : letter.Commitment__r.Donor_Account__r;
 			Decimal owed = installment == null
@@ -610,7 +610,7 @@ public with sharing class PledgeReminderService {
 	 * The contact a reminder is addressed to: the pledge's donor when a person, and the
 	 * organization's primary contact when it is not.
 	 */
-	public static Id recipientContactIdFor(Installment__c installment) {
+	public static Id recipientContactIdFor(Scheduled_Payment__c installment) {
 		if (installment.Commitment__r == null) {
 			return null;
 		}

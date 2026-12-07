@@ -181,7 +181,7 @@ public with sharing class ImportUndoBatch implements Database.Batchable<SObject>
 	public static Id run(Id batchId, Integer countedAtStart) {
 		String operation = [
 			SELECT Operation__c
-			FROM Import_Batch__c
+			FROM Data_Job__c
 			WHERE Id = :batchId
 			WITH SYSTEM_MODE
 			LIMIT 1
@@ -271,9 +271,9 @@ public with sharing class ImportUndoBatch implements Database.Batchable<SObject>
 
 	public Database.QueryLocator start(Database.BatchableContext context) {
 		Id owner = batchId;
-		Import_Batch__c batch = [
+		Data_Job__c batch = [
 			SELECT Completed_At__c, Started_At__c, Committed_By__c, Retried_By__c, Status__c, Job_Id__c, Operation__c
-			FROM Import_Batch__c
+			FROM Data_Job__c
 			WHERE Id = :owner
 			WITH SYSTEM_MODE
 			LIMIT 1
@@ -305,7 +305,7 @@ public with sharing class ImportUndoBatch implements Database.Batchable<SObject>
 				[
 					SELECT Id, Entries_JSON__c
 					FROM Import_Journal__c
-					WHERE Import_Batch__c = :owner AND Phase__c = :phase
+					WHERE Data_Job__c = :owner AND Phase__c = :phase
 					WITH SYSTEM_MODE
 					ORDER BY CreatedDate DESC, Id DESC
 				]
@@ -317,9 +317,9 @@ public with sharing class ImportUndoBatch implements Database.Batchable<SObject>
 		if (PASS_CONTACTS.equals(target())) {
 			return Database.getQueryLocator(
 				[
-					SELECT Id, Name, Created_By_Import_Batch__c
+					SELECT Id, Name, Created_By_Data_Job__c
 					FROM Contact
-					WHERE Created_By_Import_Batch__c = :owner
+					WHERE Created_By_Data_Job__c = :owner
 					WITH SYSTEM_MODE
 				]
 			);
@@ -328,18 +328,18 @@ public with sharing class ImportUndoBatch implements Database.Batchable<SObject>
 		if (PASS_PERSON_ACCOUNTS.equals(target())) {
 			return Database.getQueryLocator(
 				[
-					SELECT Id, Name, Created_By_Import_Batch__c
+					SELECT Id, Name, Created_By_Data_Job__c
 					FROM Account
-					WHERE Created_By_Import_Batch__c = :owner AND RecordTypeId IN :personTypes
+					WHERE Created_By_Data_Job__c = :owner AND RecordTypeId IN :personTypes
 					WITH SYSTEM_MODE
 				]
 			);
 		}
 		return Database.getQueryLocator(
 			[
-				SELECT Id, Name, Created_By_Import_Batch__c
+				SELECT Id, Name, Created_By_Data_Job__c
 				FROM Account
-				WHERE Created_By_Import_Batch__c = :owner AND (RecordTypeId = NULL OR RecordTypeId NOT IN :personTypes)
+				WHERE Created_By_Data_Job__c = :owner AND (RecordTypeId = NULL OR RecordTypeId NOT IN :personTypes)
 				WITH SYSTEM_MODE
 			]
 		);
@@ -715,7 +715,7 @@ public with sharing class ImportUndoBatch implements Database.Batchable<SObject>
 	private void judge(List<SObject> records) {
 		Set<Id> ids = new Set<Id>();
 		for (SObject record : records) {
-			if (record.get('Created_By_Import_Batch__c') == batchId) {
+			if (record.get('Created_By_Data_Job__c') == batchId) {
 				ids.add(record.Id);
 			}
 		}
@@ -740,7 +740,7 @@ public with sharing class ImportUndoBatch implements Database.Batchable<SObject>
 	private void deleteTagged(List<SObject> records, List<Map<String, Object>> journal) {
 		Map<Id, SObject> tagged = new Map<Id, SObject>();
 		for (SObject record : records) {
-			if (record.get('Created_By_Import_Batch__c') == batchId) {
+			if (record.get('Created_By_Data_Job__c') == batchId) {
 				tagged.put(record.Id, record);
 			}
 		}
@@ -1339,7 +1339,7 @@ public with sharing class ImportUndoBatch implements Database.Batchable<SObject>
 		}
 		Decimal chunkSize = [
 			SELECT Chunk_Size__c
-			FROM Import_Batch__c
+			FROM Data_Job__c
 			WHERE Id = :batchId
 			WITH SYSTEM_MODE
 			LIMIT 1

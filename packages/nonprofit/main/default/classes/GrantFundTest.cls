@@ -41,10 +41,10 @@ private class GrantFundTest {
 		];
 	}
 
-	private static List<Grant_Fund_Entry__c> entries(Id grantId) {
+	private static List<Restricted_Fund_Entry__c> entries(Id grantId) {
 		return [
 			SELECT Type__c, Amount__c, Entry_Date__c, Grant_Payment__c
-			FROM Grant_Fund_Entry__c
+			FROM Restricted_Fund_Entry__c
 			WHERE Grant__c = :grantId
 			WITH SYSTEM_MODE
 			ORDER BY Amount__c
@@ -57,14 +57,14 @@ private class GrantFundTest {
 			Grant__c grant = restrictedAward();
 
 			Test.startTest();
-			insert new List<Grant_Fund_Entry__c>{
-				new Grant_Fund_Entry__c(Grant__c = grant.Id, Type__c = 'Received', Amount__c = 1000),
-				new Grant_Fund_Entry__c(Grant__c = grant.Id, Type__c = 'Spent', Amount__c = 1500),
-				new Grant_Fund_Entry__c(Grant__c = grant.Id, Type__c = 'Released', Amount__c = 200)
+			insert new List<Restricted_Fund_Entry__c>{
+				new Restricted_Fund_Entry__c(Grant__c = grant.Id, Type__c = 'Received', Amount__c = 1000),
+				new Restricted_Fund_Entry__c(Grant__c = grant.Id, Type__c = 'Spent', Amount__c = 1500),
+				new Restricted_Fund_Entry__c(Grant__c = grant.Id, Type__c = 'Released', Amount__c = 200)
 			};
 			String refusal;
 			try {
-				insert new Grant_Fund_Entry__c(Grant__c = grant.Id, Amount__c = 0);
+				insert new Restricted_Fund_Entry__c(Grant__c = grant.Id, Amount__c = 0);
 			} catch (DmlException e) {
 				refusal = e.getDmlType(0).name();
 			}
@@ -84,7 +84,7 @@ private class GrantFundTest {
 	static void aReceivedPaymentWritesItsEntryAndTheEntryFollowsIt() {
 		System.runAs(TestUsers.adminWithInstalledModules()) {
 			Grant__c grant = restrictedAward();
-			Grant_Fund_Entry__c typed = new Grant_Fund_Entry__c(
+			Restricted_Fund_Entry__c typed = new Restricted_Fund_Entry__c(
 				Grant__c = grant.Id,
 				Type__c = 'Received',
 				Amount__c = 50
@@ -103,7 +103,7 @@ private class GrantFundTest {
 				Amount__c = 8000,
 				Received_Date__c = Date.newInstance(2027, 3, 1)
 			);
-			List<Grant_Fund_Entry__c> followed = entries(grant.Id);
+			List<Restricted_Fund_Entry__c> followed = entries(grant.Id);
 			update new Grant_Payment__c(Id = first.Id, Status__c = GrantPaymentService.STATUS_CANCELLED);
 			delete second;
 			Test.stopTest();
@@ -114,7 +114,7 @@ private class GrantFundTest {
 			Assert.areEqual(Date.today(), followed[1].Entry_Date__c, 'Dated when received');
 			Assert.areEqual(8000, followed[2].Amount__c, 'A changed amount is followed');
 			Assert.areEqual(Date.newInstance(2027, 3, 1), followed[2].Entry_Date__c, 'And date');
-			List<Grant_Fund_Entry__c> left = entries(grant.Id);
+			List<Restricted_Fund_Entry__c> left = entries(grant.Id);
 			Assert.areEqual(1, left.size(), 'Cancelled and deleted payments lose their entries');
 			Assert.areEqual(typed.Id, left[0].Id, 'The hand-typed entry is never touched');
 			Assert.areEqual(50, totals(grant.Id).Restricted_Received__c, 'Totals follow too');
@@ -149,13 +149,13 @@ private class GrantFundTest {
 
 		Test.startTest();
 		System.runAs(staff) {
-			canSetPayment = Schema.SObjectType.Grant_Fund_Entry__c.fields.Grant_Payment__c.isUpdateable();
+			canSetPayment = Schema.SObjectType.Restricted_Fund_Entry__c.fields.Grant_Payment__c.isUpdateable();
 			GrantPaymentService.markReceived(expected.Id);
 		}
 		Test.stopTest();
 
 		Assert.isFalse(canSetPayment, 'Staff cannot set the Payment themselves');
-		List<Grant_Fund_Entry__c> written = entries(grant.Id);
+		List<Restricted_Fund_Entry__c> written = entries(grant.Id);
 		Assert.areEqual(1, written.size(), 'BarnCRM writes the entry for them');
 		Assert.areEqual(expected.Id, written[0].Grant_Payment__c, 'Linked to the payment');
 	}

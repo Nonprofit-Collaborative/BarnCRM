@@ -125,7 +125,7 @@ private class ImportObjectSchemaTest {
 			Assert.isFalse(offered.contains('user'), 'Never a setup object.');
 			Assert.isFalse(
 				offered.contains(
-					Import_Batch__c.SObjectType.getDescribe(SObjectDescribeOptions.DEFERRED).getName().toLowerCase()
+					Data_Job__c.SObjectType.getDescribe(SObjectDescribeOptions.DEFERRED).getName().toLowerCase()
 				),
 				'Never the package bookkeeping.'
 			);
@@ -474,10 +474,7 @@ private class ImportObjectSchemaTest {
 
 			Test.startTest();
 			System.runAs(admin()) {
-				refusals.put(
-					'bookkeeping',
-					ImportObjectSchema.refusal(template('Import_Batch__c', null, null), withKey)
-				);
+				refusals.put('bookkeeping', ImportObjectSchema.refusal(template('Data_Job__c', null, null), withKey));
 				refusals.put('insertPeople', ImportObjectSchema.refusal(template('Contact', null, null), withKey));
 				refusals.put(
 					'nothing',

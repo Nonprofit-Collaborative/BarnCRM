@@ -15,7 +15,7 @@ public without sharing class GiftImportIntegritySelector {
 	/** The gifts already carrying these external identifiers. */
 	public static List<Gift__c> selectByExternalIds(Set<String> externalIds) {
 		return [
-			SELECT Id, External_Id__c, Created_By_Import_Batch__c
+			SELECT Id, External_Id__c, Created_By_Data_Job__c
 			FROM Gift__c
 			WHERE External_Id__c IN :externalIds
 			WITH SYSTEM_MODE
@@ -68,7 +68,7 @@ public without sharing class GiftImportIntegritySelector {
 			SELECT Donor_Contact__c, Donor_Account__c, Household__c
 			FROM Gift__c
 			WHERE
-				Created_By_Import_Batch__c = :batchId
+				Created_By_Data_Job__c = :batchId
 				AND (Donor_Contact__c IN :recordIds
 				OR Donor_Account__c IN :recordIds
 				OR Household__c IN :recordIds)
@@ -81,10 +81,7 @@ public without sharing class GiftImportIntegritySelector {
 		return [
 			SELECT Contact__c, Account__c
 			FROM Soft_Credit__c
-			WHERE
-				Gift__r.Created_By_Import_Batch__c = :batchId
-				AND (Contact__c IN :recordIds
-				OR Account__c IN :recordIds)
+			WHERE Gift__r.Created_By_Data_Job__c = :batchId AND (Contact__c IN :recordIds OR Account__c IN :recordIds)
 			WITH SYSTEM_MODE
 		];
 	}

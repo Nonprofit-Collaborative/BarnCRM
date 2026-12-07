@@ -1048,7 +1048,7 @@ public with sharing class GiftService {
 			// The pledge and the payment the original paid, so what came back is taken off
 			// the pledge's paid to date and that payment's paid amount.
 			Commitment__c = original.Commitment__c,
-			Installment__c = original.Installment__c
+			Scheduled_Payment__c = original.Scheduled_Payment__c
 		);
 	}
 

@@ -256,7 +256,7 @@ private class ModuleManagerServiceTest {
 			ModuleManagerService.ownedObjects = new Map<String, List<String>>{
 				'Giving' => new List<String>{ 'Setting_Change__c' },
 				MODULE => new List<String>{ 'Error_Log__c' },
-				'Events' => new List<String>{ 'Merge_Journal__c' }
+				'Events' => new List<String>{ 'Job_Run__c' }
 			};
 
 			Test.startTest();

@@ -16,11 +16,11 @@
     </values>
     <values>
         <field>Target_Object__c</field>
-        <value xsi:type="xsd:string">Installment__c</value>
+        <value xsi:type="xsd:string">Scheduled_Payment__c</value>
     </values>
     <values>
         <field>Relationship_Path__c</field>
-        <value xsi:type="xsd:string">Installment__c</value>
+        <value xsi:type="xsd:string">Scheduled_Payment__c</value>
     </values>
     <values>
         <field>Aggregate__c</field>

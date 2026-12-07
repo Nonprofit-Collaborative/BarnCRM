@@ -38,7 +38,7 @@ public with sharing class GiftStatusRules {
 					gift.Status__c.addError(BarnHelp.text('Giving', 'Giving_Gift_CancelOnlyPending'));
 					continue;
 				}
-				gift.Installment__c = null;
+				gift.Scheduled_Payment__c = null;
 			} else if (before == STATUS_CANCELLED && after != STATUS_PENDING) {
 				gift.Status__c.addError(BarnHelp.text('Giving', 'Giving_Gift_CancelledOnlyToPending'));
 			} else if (before == STATUS_PENDING && REVERSED.contains(after)) {
@@ -56,7 +56,7 @@ public with sharing class GiftStatusRules {
 	public static void unlinkCancelledOnInsert(List<Gift__c> gifts) {
 		for (Gift__c gift : gifts) {
 			if (statusOf(gift) == STATUS_CANCELLED) {
-				gift.Installment__c = null;
+				gift.Scheduled_Payment__c = null;
 			}
 		}
 	}

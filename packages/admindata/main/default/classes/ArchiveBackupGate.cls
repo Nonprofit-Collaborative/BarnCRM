@@ -31,10 +31,10 @@ public with sharing class ArchiveBackupGate {
 	 * Starts a rule's run: its backup, whose finish starts the archive, or, while Skip Backup
 	 * Before Archive is on, the archive at once with that said in its log. Returns the job started.
 	 */
-	public static Import_Batch__c start(ArchiveRun run, String destinationKey) {
+	public static Data_Job__c start(ArchiveRun run, String destinationKey) {
 		ArchiveDestination destination = ArchiveDestinations.forKey(destinationKey);
 		if (skipBackup()) {
-			Import_Batch__c started = destination.start(run);
+			Data_Job__c started = destination.start(run);
 			appendLog(
 				started.Id,
 				BarnHelp.text('AdminData', 'Core_ArchiveBackup_LogSkipped', new List<Object>{ turnedOnNote() })
@@ -48,7 +48,7 @@ public with sharing class ArchiveBackupGate {
 		requireIdle(run.savedQueryId);
 		Schema.SObjectType objectType = NamespaceUtil.objectType(run.objectName);
 		Datetime now = Datetime.now();
-		Import_Batch__c job = new Import_Batch__c(
+		Data_Job__c job = new Data_Job__c(
 			Operation__c = BackupSetService.OPERATION_BACKUP,
 			Operation_JSON__c = JSON.serialize(
 				new Map<String, Object>{
@@ -120,7 +120,7 @@ public with sharing class ArchiveBackupGate {
 
 	private static void startBackup(FindExportBatch backup, Id jobId) {
 		Id asyncId = AsyncStarter.batch(backup, SCOPE, CONTEXT);
-		Database.update(new Import_Batch__c(Id = jobId, Job_Id__c = asyncId), AccessLevel.SYSTEM_MODE);
+		Database.update(new Data_Job__c(Id = jobId, Job_Id__c = asyncId), AccessLevel.SYSTEM_MODE);
 	}
 
 	/**
@@ -143,7 +143,7 @@ public with sharing class ArchiveBackupGate {
 				reason = BarnHelp.text('AdminData', 'Core_ArchiveBackup_RuleChanged');
 			} else {
 				run.confirmedCount = Math.min(run.confirmedCount, rows);
-				Import_Batch__c started = ArchiveDestinations.forKey((String) pending.get('destination')).start(run);
+				Data_Job__c started = ArchiveDestinations.forKey((String) pending.get('destination')).start(run);
 				appendLog(jobId, BarnHelp.text('AdminData', 'Core_ArchiveBackup_LogArchiveStarted'));
 				appendLog(
 					started.Id,
@@ -206,9 +206,9 @@ public with sharing class ArchiveBackupGate {
 	/** The rules whose backup is still running. Read in system mode: data job bookkeeping. */
 	public static Set<String> waiting() {
 		Set<String> result = new Set<String>();
-		for (Import_Batch__c job : [
+		for (Data_Job__c job : [
 			SELECT Operation_JSON__c
-			FROM Import_Batch__c
+			FROM Data_Job__c
 			WHERE
 				Operation__c = :BackupSetService.OPERATION_BACKUP
 				AND Status__c = :ImportBatchService.STATUS_COMMITTING
@@ -241,9 +241,9 @@ public with sharing class ArchiveBackupGate {
 
 	/** Adds a line to a data job's run log. */
 	private static void appendLog(Id jobId, String line) {
-		Import_Batch__c job = [SELECT Run_Log__c FROM Import_Batch__c WHERE Id = :jobId WITH SYSTEM_MODE LIMIT 1];
+		Data_Job__c job = [SELECT Run_Log__c FROM Data_Job__c WHERE Id = :jobId WITH SYSTEM_MODE LIMIT 1];
 		Database.update(
-			new Import_Batch__c(Id = jobId, Run_Log__c = (job.Run_Log__c + '\n' + line).right(32768)),
+			new Data_Job__c(Id = jobId, Run_Log__c = (job.Run_Log__c + '\n' + line).right(32768)),
 			AccessLevel.SYSTEM_MODE
 		);
 	}

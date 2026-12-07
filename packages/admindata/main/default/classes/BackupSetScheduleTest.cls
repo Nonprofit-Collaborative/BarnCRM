@@ -142,9 +142,9 @@ private class BackupSetScheduleTest {
 			step.run();
 			Test.stopTest();
 
-			List<Import_Batch__c> jobs = [
+			List<Data_Job__c> jobs = [
 				SELECT Status__c, Operation_JSON__c, Run_Log__c, File_Id__c
-				FROM Import_Batch__c
+				FROM Data_Job__c
 				WHERE Operation__c = 'Backup'
 			];
 			Assert.areEqual(1, jobs.size(), 'Only the set due on the org date ran');
@@ -161,7 +161,7 @@ private class BackupSetScheduleTest {
 			Assert.areEqual(0, BackupSetSchedule.startDue(Date.today()), 'Nothing started');
 		}
 		System.runAs(TestUsers.admin()) {
-			Assert.areEqual(0, [SELECT COUNT() FROM Import_Batch__c WHERE Operation__c = 'Backup']);
+			Assert.areEqual(0, [SELECT COUNT() FROM Data_Job__c WHERE Operation__c = 'Backup']);
 		}
 	}
 
@@ -173,7 +173,7 @@ private class BackupSetScheduleTest {
 			Saved_Query__c query = backupSet('Volunteers');
 			BackupSetService.setSchedule(query.Id, 'daily', null, null, null);
 			List<Id> documents = new List<Id>();
-			List<Import_Batch__c> jobs = new List<Import_Batch__c>();
+			List<Data_Job__c> jobs = new List<Data_Job__c>();
 			for (Integer index = 0; index < 2; index++) {
 				ContentVersion version = new ContentVersion(
 					Title = 'Contact-run-' + index + '-part-1',
@@ -185,7 +185,7 @@ private class BackupSetScheduleTest {
 				.ContentDocumentId;
 				documents.add(documentId);
 				jobs.add(
-					new Import_Batch__c(
+					new Data_Job__c(
 						Operation__c = 'Backup',
 						Status__c = ImportBatchService.STATUS_COMPLETE,
 						Started_At__c = Datetime.now().addDays(index - 2),
@@ -217,7 +217,7 @@ private class BackupSetScheduleTest {
 				[SELECT COUNT() FROM ContentDocument WHERE Id = :documents[1] WITH SYSTEM_MODE],
 				'The newest stays'
 			);
-			Import_Batch__c older = [SELECT File_Id__c, Run_Log__c FROM Import_Batch__c WHERE Id = :jobs[0].Id];
+			Data_Job__c older = [SELECT File_Id__c, Run_Log__c FROM Data_Job__c WHERE Id = :jobs[0].Id];
 			Assert.isNull(older.File_Id__c, 'No file to open');
 			Assert.isTrue(
 				older.Run_Log__c.contains(

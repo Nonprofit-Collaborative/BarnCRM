@@ -11,7 +11,7 @@
         "Grant_Checklist_Item__c.Assigned_To__c": {"editable": "true"},
         "Grant_Checklist_Item__c.Days_Before_Deadline__c": {"editable": "true"},
         "Grant_Checklist_Item__c.Instructions__c": {"editable": "true"},
-        "Grant_Fund_Entry__c.Grant_Payment__c": {"editable": "true"},
+        "Restricted_Fund_Entry__c.Grant_Payment__c": {"editable": "true"},
         "Grant_Requirement__c.Checklist_Item__c": {"editable": "true"},
         "Grant_Requirement__c.Reminder_Sent_For__c": {"editable": "true"},
         "Grant__c.Sample_Data__c": {"editable": "true"}

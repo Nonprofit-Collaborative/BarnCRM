@@ -227,7 +227,7 @@ Hal,Badfund,hal.badfund@example.org,30,2026-10-05,Cash,,Genral Fund,TX-T-3
 | 2 | Map **Transaction ID** to **Gift: external ID**. **Next**. | The matching step shows **Email exact** and **Matching gifts to scheduled payments** on **Match or create**. |
 | 3 | Under **Control Totals (Optional)** enter **Rows in the file** `3`, **Total of the gift amounts** `145`. Select **Preview**. | 2 rows would create a gift, 1 would be rejected: "No fund is named Genral Fund, or has it as its accounting code." Run log: "Control total: the file has 3 rows, as expected." |
 | 4 | Select **Import These Rows**. | Results: 2 gifts created, 1 rejected. |
-| 5 | Open Harper Garcia's newest gift. | 75.00, **Payment Method** Check ("cheque" understood), General Fund, **Created By Import Batch** links to the import. Gia Testgift exists with a Card gift to Building Fund. |
+| 5 | Open Harper Garcia's newest gift. | 75.00, **Payment Method** Check ("cheque" understood), General Fund, **Created By Data Job** links to the import. Gia Testgift exists with a Card gift to Building Fund. |
 | 6 | Load the same file again and preview. | The two loaded rows match the gifts you already have; nothing would be created. Cancel. |
 | 7 | Undo the first import (**Undo This Import**, confirm). | The two gifts and the contact Gia Testgift are removed. Harper Garcia stays. |
 

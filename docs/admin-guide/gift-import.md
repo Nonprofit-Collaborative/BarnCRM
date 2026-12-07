@@ -57,7 +57,7 @@ Start with a small file: five gifts, each with a donor name, an email, an amount
 6. If a row is rejected (a fund name spelled differently, a date BarnCRM cannot read),
    fix the file and preview again.
 7. Select **Import These Rows**. Open one of the donors: the new gift is on their record, allocated to
-   the fund you named, and its **Created By Import Batch** links back to the import.
+   the fund you named, and its **Created By Data Job** links back to the import.
 8. Load the same file again and preview it. Every row now says it matches a gift you already
    have, because of the external ID column. Nothing would be created twice.
 

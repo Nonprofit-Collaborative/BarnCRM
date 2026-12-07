@@ -62,7 +62,7 @@ private class ImportTransformTest {
 		};
 	}
 
-	private static ImportRowProcessor.Outcome run(Import_Template__c template, Import_Batch__c batch, Boolean dryRun) {
+	private static ImportRowProcessor.Outcome run(Import_Template__c template, Data_Job__c batch, Boolean dryRun) {
 		ImportBatchService.beginPass(batch.Id);
 		return ImportRowProcessor.process(
 			ImportBatchSelector.selectById(batch.Id),
@@ -91,7 +91,7 @@ private class ImportTransformTest {
 					ImportTemplateService.RULE_EMAIL
 				);
 				template = ImportTemplateSelector.selectById(template.Id);
-				Import_Batch__c batch = ImportTestDataFactory.batch(template);
+				Data_Job__c batch = ImportTestDataFactory.batch(template);
 				List<Map<String, String>> values = new List<Map<String, String>>();
 				for (Integer i = 0; i < MANY; i++) {
 					values.add(row(i));
@@ -268,7 +268,7 @@ private class ImportTransformTest {
 				changingMapping().serialize(),
 				ImportTemplateService.RULE_EMAIL
 			);
-			Import_Batch__c batch = ImportTestDataFactory.batch(template);
+			Data_Job__c batch = ImportTestDataFactory.batch(template);
 			List<Map<String, String>> values = new List<Map<String, String>>();
 			for (Integer i = 0; i < 7; i++) {
 				Map<String, String> one = row(i);
@@ -297,7 +297,7 @@ private class ImportTransformTest {
 				ImportTestDataFactory.donorMapping(),
 				ImportTemplateService.RULE_EMAIL
 			);
-			Import_Batch__c batch = ImportTestDataFactory.batch(template);
+			Data_Job__c batch = ImportTestDataFactory.batch(template);
 			ImportTestDataFactory.rows(
 				batch,
 				new List<Map<String, String>>{

@@ -4,12 +4,12 @@
   <inlineHelpText>The disbursements marked Paid, added together.</inlineHelpText>
   <label>Paid Amount</label>
   <summaryFilterItems>
-    <field>Award_Payment__c.Status__c</field>
+    <field>Disbursement__c.Status__c</field>
     <operation>equals</operation>
     <value>Paid</value>
   </summaryFilterItems>
-  <summaryForeignKey>Award_Payment__c.Award__c</summaryForeignKey>
-  <summarizedField>Award_Payment__c.Amount__c</summarizedField>
+  <summaryForeignKey>Disbursement__c.Award__c</summaryForeignKey>
+  <summarizedField>Disbursement__c.Amount__c</summarizedField>
   <summaryOperation>sum</summaryOperation>
   <trackTrending>false</trackTrending>
   <type>Summary</type>

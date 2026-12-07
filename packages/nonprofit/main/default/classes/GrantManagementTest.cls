@@ -155,15 +155,15 @@ private class GrantManagementTest {
 				Amount_Awarded__c = 18000
 			);
 			insert staff;
-			insert new List<Grant_Fund_Entry__c>{
-				new Grant_Fund_Entry__c(
+			insert new List<Restricted_Fund_Entry__c>{
+				new Restricted_Fund_Entry__c(
 					Grant__c = grant.Id,
 					Type__c = 'Spent',
 					Amount__c = 4000,
 					Budget_Line__c = staff.Id
 				),
-				new Grant_Fund_Entry__c(Grant__c = grant.Id, Type__c = 'Spent', Amount__c = 1000),
-				new Grant_Fund_Entry__c(
+				new Restricted_Fund_Entry__c(Grant__c = grant.Id, Type__c = 'Spent', Amount__c = 1000),
+				new Restricted_Fund_Entry__c(
 					Grant__c = grant.Id,
 					Type__c = 'Received',
 					Amount__c = 9000,
@@ -175,7 +175,7 @@ private class GrantManagementTest {
 			Map<String, Object> budget = GrantManagementController.getBudget(grant.Id);
 			Boolean refused = false;
 			try {
-				insert new Grant_Fund_Entry__c(
+				insert new Restricted_Fund_Entry__c(
 					Grant__c = other.Id,
 					Type__c = 'Spent',
 					Amount__c = 5,

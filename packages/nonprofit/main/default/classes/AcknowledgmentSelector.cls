@@ -10,7 +10,7 @@ public with sharing class AcknowledgmentSelector {
 	public static final Integer QUEUE_LIMIT = 2000;
 
 	/** The active rules in the order they are considered: lowest Order first, then by name. */
-	public static List<Acknowledgment_Rule__c> activeRules() {
+	public static List<Thank_You_Rule__c> activeRules() {
 		return [
 			SELECT
 				Id,
@@ -24,7 +24,7 @@ public with sharing class AcknowledgmentSelector {
 				Gift_Type__c,
 				Appeal__c,
 				First_Gift_Only__c
-			FROM Acknowledgment_Rule__c
+			FROM Thank_You_Rule__c
 			WHERE Active__c = TRUE
 			WITH USER_MODE
 			ORDER BY Order__c ASC NULLS LAST, Name ASC
@@ -33,7 +33,7 @@ public with sharing class AcknowledgmentSelector {
 	}
 
 	/** Every rule, active or not, for the page that lists them. */
-	public static List<Acknowledgment_Rule__c> allRules() {
+	public static List<Thank_You_Rule__c> allRules() {
 		return [
 			SELECT
 				Id,
@@ -48,7 +48,7 @@ public with sharing class AcknowledgmentSelector {
 				Appeal__c,
 				Appeal__r.Name,
 				First_Gift_Only__c
-			FROM Acknowledgment_Rule__c
+			FROM Thank_You_Rule__c
 			WITH USER_MODE
 			ORDER BY Order__c ASC NULLS LAST, Name ASC
 			LIMIT 500
@@ -195,7 +195,7 @@ public with sharing class AcknowledgmentSelector {
 	 * permission set's grant on another package's object is not something to rely on. Only the
 	 * run fields opened to Giving roles are selected, never a merge or admin-only field.
 	 */
-	public static List<Merge_Journal__c> recentRuns(Integer howMany) {
+	public static List<Job_Run__c> recentRuns(Integer howMany) {
 		Integer cap = howMany == null || howMany < 1 ? 5 : howMany;
 		return [
 			SELECT
@@ -210,7 +210,7 @@ public with sharing class AcknowledgmentSelector {
 				Produced__c,
 				Errors__c,
 				Merge_File_Document_Id__c
-			FROM Merge_Journal__c
+			FROM Job_Run__c
 			WHERE Kind__c = :AcknowledgmentRunService.KIND
 			WITH SYSTEM_MODE
 			ORDER BY CreatedDate DESC
@@ -219,8 +219,8 @@ public with sharing class AcknowledgmentSelector {
 	}
 
 	/** One run, and only if it is an acknowledgment run. System mode, as `recentRuns` explains. */
-	public static Merge_Journal__c runById(Id runId) {
-		List<Merge_Journal__c> runs = [
+	public static Job_Run__c runById(Id runId) {
+		List<Job_Run__c> runs = [
 			SELECT
 				Id,
 				Name,
@@ -233,7 +233,7 @@ public with sharing class AcknowledgmentSelector {
 				Produced__c,
 				Errors__c,
 				Merge_File_Document_Id__c
-			FROM Merge_Journal__c
+			FROM Job_Run__c
 			WHERE Id = :runId AND Kind__c = :AcknowledgmentRunService.KIND
 			WITH SYSTEM_MODE
 			LIMIT 1

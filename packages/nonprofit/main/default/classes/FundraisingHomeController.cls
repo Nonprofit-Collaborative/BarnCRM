@@ -90,7 +90,7 @@ public with sharing class FundraisingHomeController {
 			view.setupTiles = setupTiles();
 			view.moreTiles = moreTiles();
 			view.firstRun = view.canEnterGift && [SELECT Id FROM Gift__c WITH USER_MODE LIMIT 1].isEmpty();
-			view.canImport = view.firstRun && Schema.SObjectType.Import_Batch__c.isCreateable();
+			view.canImport = view.firstRun && Schema.SObjectType.Data_Job__c.isCreateable();
 			return view;
 		} catch (Exception caught) {
 			throw UserErrors.wrap(caught, 'Fundraising Home', true);
@@ -109,15 +109,15 @@ public with sharing class FundraisingHomeController {
 			thank.tabName = NamespaceUtil.qualify('Acknowledgments');
 			addIfCounted(tiles, thank);
 		}
-		if (Schema.SObjectType.Installment__c.isAccessible()) {
+		if (Schema.SObjectType.Scheduled_Payment__c.isAccessible()) {
 			Tile overdue = tile(
 				'installmentsOverdue',
-				Schema.SObjectType.Installment__c.getLabelPlural(),
+				Schema.SObjectType.Scheduled_Payment__c.getLabelPlural(),
 				countOverdueInstallments()
 			);
-			overdue.badgeLabel = picklistLabel(Schema.SObjectType.Installment__c.fields.Status__c, 'Overdue');
+			overdue.badgeLabel = picklistLabel(Schema.SObjectType.Scheduled_Payment__c.fields.Status__c, 'Overdue');
 			overdue.badgeStatus = 'overdue';
-			overdue.objectApiName = Schema.SObjectType.Installment__c.getName();
+			overdue.objectApiName = Schema.SObjectType.Scheduled_Payment__c.getName();
 			overdue.filterName = 'Overdue';
 			addIfCounted(tiles, overdue);
 		}
@@ -202,7 +202,7 @@ public with sharing class FundraisingHomeController {
 		try {
 			return [
 				SELECT COUNT()
-				FROM Installment__c
+				FROM Scheduled_Payment__c
 				WHERE Status__c = 'Overdue'
 				WITH USER_MODE
 				LIMIT :cap
@@ -328,7 +328,7 @@ public with sharing class FundraisingHomeController {
 		for (
 			Schema.DescribeSObjectResult described : new List<Schema.DescribeSObjectResult>{
 				Schema.SObjectType.Ask__c,
-				Schema.SObjectType.Installment__c,
+				Schema.SObjectType.Scheduled_Payment__c,
 				Schema.SObjectType.Fund__c,
 				Schema.SObjectType.Appeal__c,
 				Schema.SObjectType.Tribute__c

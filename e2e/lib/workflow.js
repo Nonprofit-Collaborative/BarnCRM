@@ -6,10 +6,10 @@
 const { expect } = require('@playwright/test');
 
 const ADMIN_APP = 'BarnCRM_Admin_Console';
-// Job runs: Core's Merge_Journal__c (labeled Job Run), one row per receipt or
+// Job runs: Core's Job_Run__c (labeled Job Run), one row per receipt or
 // thank-you run with Kind__c saying which, listed on the Job History tab in BarnCRM Fundraising
 // and in its own list views (the Job Runs object tab, from the App Launcher).
-const RUN_LOG = 'Merge_Journal__c';
+const RUN_LOG = 'Job_Run__c';
 const RUN_LOG_APP = 'BarnCRM_Fundraising';
 const JOB_HISTORY_TAB = 'Job_History';
 

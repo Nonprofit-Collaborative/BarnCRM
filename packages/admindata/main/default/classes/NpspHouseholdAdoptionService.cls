@@ -18,7 +18,7 @@ public with sharing class NpspHouseholdAdoptionService {
 	public static final Integer SAMPLE_SIZE = 10;
 
 	/**
-	 * Each adopted Account is a Run Log (`Merge_Journal__c`) row of this kind; the other kinds
+	 * Each adopted Account is a Run Log (`Job_Run__c`) row of this kind; the other kinds
 	 * belong to other tools and jobs, so every query here reads this kind only.
 	 */
 	public static final String KIND_ADOPTION = 'Household Adoption';
@@ -108,7 +108,7 @@ public with sharing class NpspHouseholdAdoptionService {
 		}
 		return [
 				SELECT COUNT()
-				FROM Merge_Journal__c
+				FROM Job_Run__c
 				WHERE Kind__c = :KIND_ADOPTION AND (NOT Run_Id__c LIKE :NPC_RUNS)
 				WITH SYSTEM_MODE
 				LIMIT 1
@@ -129,7 +129,7 @@ public with sharing class NpspHouseholdAdoptionService {
 		}
 		return [
 				SELECT COUNT()
-				FROM Merge_Journal__c
+				FROM Job_Run__c
 				WHERE Kind__c = :KIND_ADOPTION AND Run_Id__c LIKE :NPC_RUNS
 				WITH SYSTEM_MODE
 				LIMIT 1
@@ -321,10 +321,10 @@ public with sharing class NpspHouseholdAdoptionService {
 
 	/** The same, for one source's runs only. */
 	private static Run lastRun(String key) {
-		List<Merge_Journal__c> newest = key == NpspHouseholdSource.NPC
+		List<Job_Run__c> newest = key == NpspHouseholdSource.NPC
 			? [
 					SELECT Run_Id__c, CreatedDate
-					FROM Merge_Journal__c
+					FROM Job_Run__c
 					WHERE Kind__c = :KIND_ADOPTION AND Run_Id__c LIKE :NPC_RUNS
 					WITH SYSTEM_MODE
 					ORDER BY CreatedDate DESC, Id DESC
@@ -332,7 +332,7 @@ public with sharing class NpspHouseholdAdoptionService {
 			  ]
 			: [
 					SELECT Run_Id__c, CreatedDate
-					FROM Merge_Journal__c
+					FROM Job_Run__c
 					WHERE Kind__c = :KIND_ADOPTION AND (NOT Run_Id__c LIKE :NPC_RUNS)
 					WITH SYSTEM_MODE
 					ORDER BY CreatedDate DESC, Id DESC
@@ -357,7 +357,7 @@ public with sharing class NpspHouseholdAdoptionService {
 	private static Integer countWithStatus(String runId, String status) {
 		return [
 			SELECT COUNT()
-			FROM Merge_Journal__c
+			FROM Job_Run__c
 			WHERE Kind__c = :KIND_ADOPTION AND Run_Id__c = :runId AND Status__c = :status
 			WITH SYSTEM_MODE
 		];

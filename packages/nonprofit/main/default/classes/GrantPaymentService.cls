@@ -144,20 +144,20 @@ public with sharing class GrantPaymentService {
 	 */
 	public static void syncLedger(List<Grant_Payment__c> payments, Boolean deleting) {
 		Set<Id> paymentIds = new Map<Id, Grant_Payment__c>(payments).keySet();
-		Map<Id, Grant_Fund_Entry__c> entryByPayment = new Map<Id, Grant_Fund_Entry__c>();
-		for (Grant_Fund_Entry__c entry : [
+		Map<Id, Restricted_Fund_Entry__c> entryByPayment = new Map<Id, Restricted_Fund_Entry__c>();
+		for (Restricted_Fund_Entry__c entry : [
 			SELECT Id, Grant_Payment__c, Amount__c, Entry_Date__c
-			FROM Grant_Fund_Entry__c
+			FROM Restricted_Fund_Entry__c
 			WHERE Grant_Payment__c IN :paymentIds
 			WITH SYSTEM_MODE
 		]) {
 			entryByPayment.put(entry.Grant_Payment__c, entry);
 		}
 		Set<Id> restricted = deleting ? new Set<Id>() : restrictedGrants(payments);
-		List<Grant_Fund_Entry__c> toUpsert = new List<Grant_Fund_Entry__c>();
-		List<Grant_Fund_Entry__c> toDelete = new List<Grant_Fund_Entry__c>();
+		List<Restricted_Fund_Entry__c> toUpsert = new List<Restricted_Fund_Entry__c>();
+		List<Restricted_Fund_Entry__c> toDelete = new List<Restricted_Fund_Entry__c>();
 		for (Grant_Payment__c payment : payments) {
-			Grant_Fund_Entry__c entry = entryByPayment.get(payment.Id);
+			Restricted_Fund_Entry__c entry = entryByPayment.get(payment.Id);
 			if (deleting || payment.Status__c != STATUS_RECEIVED) {
 				if (entry != null) {
 					toDelete.add(entry);
@@ -167,7 +167,7 @@ public with sharing class GrantPaymentService {
 			Date entryDate = payment.Received_Date__c == null ? Date.today() : payment.Received_Date__c;
 			if (entry == null && restricted.contains(payment.Grant__c)) {
 				toUpsert.add(
-					new Grant_Fund_Entry__c(
+					new Restricted_Fund_Entry__c(
 						Grant__c = payment.Grant__c,
 						Grant_Payment__c = payment.Id,
 						Type__c = STATUS_RECEIVED,
@@ -259,9 +259,9 @@ public with sharing class GrantPaymentService {
 		}
 		update as user new Grant_Payment__c(Id = paymentId, Status__c = status, Received_Date__c = receivedDate);
 		// System mode as in syncLedger: the entry's Payment field is set by BarnCRM only.
-		List<Grant_Fund_Entry__c> entries = [
+		List<Restricted_Fund_Entry__c> entries = [
 			SELECT Id
-			FROM Grant_Fund_Entry__c
+			FROM Restricted_Fund_Entry__c
 			WHERE Grant_Payment__c = :paymentId AND Type__c = :STATUS_RECEIVED
 			WITH SYSTEM_MODE
 		];

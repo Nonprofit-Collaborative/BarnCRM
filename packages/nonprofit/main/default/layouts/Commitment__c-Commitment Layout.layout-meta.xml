@@ -65,7 +65,7 @@
       </layoutItems>
       <layoutItems>
         <behavior>Edit</behavior>
-        <field>Installments_Planned__c</field>
+        <field>Payments_Planned__c</field>
       </layoutItems>
     </layoutColumns>
     <style>TwoColumnsTopToBottom</style>

@@ -197,14 +197,14 @@ private class NpspHouseholdAdoptionTest {
 			Assert.areEqual(household, jones.RecordTypeId, 'Joneses adopted too');
 			Assert.areNotEqual(f.ann.Id, jones.Primary_Contact__c, 'Ann is not a Jones');
 
-			List<Merge_Journal__c> journal = [
+			List<Job_Run__c> journal = [
 				SELECT Account_Id__c, Run_Id__c, Status__c, Previous_Record_Type_Id__c
-				FROM Merge_Journal__c
+				FROM Job_Run__c
 				WHERE Kind__c = 'Household Adoption'
 				WITH SYSTEM_MODE
 			];
 			Assert.areEqual(2, journal.size(), 'one row per adopted account');
-			for (Merge_Journal__c row : journal) {
+			for (Job_Run__c row : journal) {
 				Assert.areEqual(runId, row.Run_Id__c, 'the run started');
 				Assert.areEqual('Adopted', row.Status__c, 'adopted');
 				if (row.Account_Id__c == String.valueOf(f.smith.Id)) {
@@ -287,17 +287,17 @@ private class NpspHouseholdAdoptionTest {
 				Assert.isNull(smith.Primary_Contact__c, 'primary put back to blank');
 			}
 
-			Map<String, Merge_Journal__c> rows = new Map<String, Merge_Journal__c>();
-			for (Merge_Journal__c row : [
+			Map<String, Job_Run__c> rows = new Map<String, Job_Run__c>();
+			for (Job_Run__c row : [
 				SELECT Account_Id__c, Status__c, Notes__c
-				FROM Merge_Journal__c
+				FROM Job_Run__c
 				WHERE Kind__c = 'Household Adoption'
 				WITH SYSTEM_MODE
 			]) {
 				rows.put(row.Account_Id__c, row);
 			}
 			Assert.areEqual('Undone', rows.get(String.valueOf(f.smith.Id)).Status__c, 'undone');
-			Merge_Journal__c gone = rows.get(String.valueOf(f.jones.Id));
+			Job_Run__c gone = rows.get(String.valueOf(f.jones.Id));
 			Assert.areEqual('Not Restored', gone.Status__c, 'deleted account not restored');
 			Assert.areEqual(BarnHelp.text('Migration', 'Migration_NpspAdoption_NoteGone'), gone.Notes__c, 'says why');
 		}
@@ -377,7 +377,7 @@ private class NpspHouseholdAdoptionTest {
 			0,
 			[
 				SELECT COUNT()
-				FROM Merge_Journal__c
+				FROM Job_Run__c
 				WHERE Kind__c = 'Household Adoption'
 				WITH SYSTEM_MODE
 			],
@@ -410,7 +410,7 @@ private class NpspHouseholdAdoptionTest {
 					0,
 					[
 						SELECT COUNT()
-						FROM Merge_Journal__c
+						FROM Job_Run__c
 						WHERE Kind__c = 'Household Adoption'
 						WITH SYSTEM_MODE
 					],

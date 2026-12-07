@@ -152,9 +152,9 @@ public with sharing class RecurringHealthController {
 				LIMIT :MAX_ROWS
 			]
 		);
-		for (Installment__c late : [
+		for (Scheduled_Payment__c late : [
 			SELECT Commitment__c
-			FROM Installment__c
+			FROM Scheduled_Payment__c
 			WHERE Status__c = 'Overdue' AND Commitment__r.Type__c = 'Recurring' AND Commitment__r.Status__c = 'Active'
 			WITH USER_MODE
 			ORDER BY Due_Date__c
@@ -179,7 +179,7 @@ public with sharing class RecurringHealthController {
 				Processor_Cancelled__c,
 				(
 					SELECT Due_Date__c
-					FROM Installments__r
+					FROM Scheduled_Payments__r
 					WHERE Status__c = 'Overdue'
 					ORDER BY Due_Date__c
 					LIMIT 1
@@ -204,7 +204,7 @@ public with sharing class RecurringHealthController {
 				? gift.Card_Expires__c
 				: null;
 			row.cancelledAtProcessor = gift.Processor_Cancelled__c;
-			row.overdueSince = gift.Installments__r.isEmpty() ? null : gift.Installments__r[0].Due_Date__c;
+			row.overdueSince = gift.Scheduled_Payments__r.isEmpty() ? null : gift.Scheduled_Payments__r[0].Due_Date__c;
 			rows.add(row);
 		}
 		return rows;

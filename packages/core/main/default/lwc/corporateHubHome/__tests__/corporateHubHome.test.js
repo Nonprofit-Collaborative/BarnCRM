@@ -39,7 +39,7 @@ const HOME = {
 };
 
 const LIST_INFOS = [
-  ['Hub_Document__c', 'Library Documents'],
+  ['Library_Document__c', 'Library Documents'],
   ['Compliance_Obligation__c', 'Compliance Obligations'],
   ['Agreement__c', 'Agreements'],
   ['Processing_Activity__c', 'Processing Activities'],
@@ -120,12 +120,12 @@ describe('c-corporate-hub-home', () => {
     const grid = find(element, 'lists');
     expect(grid.groups.map((group) => group.name)).toEqual(['records']);
     expect(grid.groups[0].tiles.map((tile) => tile.name)).toEqual([
-      'Hub_Document__c',
+      'Library_Document__c',
       'Compliance_Obligation__c',
       'Agreement__c'
     ]);
     expect(grid.groups[0].tiles[0].label).toBe('Library Documents');
-    expect(grid.groups[0].tiles[0].href).toBe('/lightning/o/Hub_Document__c/list');
+    expect(grid.groups[0].tiles[0].href).toBe('/lightning/o/Library_Document__c/list');
 
     getHome.mockResolvedValue({ ...HOME, dataProtection: true });
     const withPrivacy = mount();

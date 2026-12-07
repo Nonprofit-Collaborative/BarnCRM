@@ -18,12 +18,12 @@ private class ImportProcessorBatchTest {
 		}
 	}
 
-	private static Import_Batch__c staged(Integer howManyRows) {
+	private static Data_Job__c staged(Integer howManyRows) {
 		Import_Template__c template = ImportTestDataFactory.template(
 			ImportTestDataFactory.donorMapping(),
 			ImportTemplateService.RULE_EMAIL
 		);
-		Import_Batch__c batch = ImportTestDataFactory.batch(template);
+		Data_Job__c batch = ImportTestDataFactory.batch(template);
 		List<Map<String, String>> values = new List<Map<String, String>>();
 		for (Integer i = 0; i < howManyRows; i++) {
 			values.add(
@@ -37,13 +37,13 @@ private class ImportProcessorBatchTest {
 	@IsTest
 	static void aDryRunFinishesWithCountsAndWritesNothing() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c batch = staged(3);
+			Data_Job__c batch = staged(3);
 
 			Test.startTest();
 			Database.executeBatch(new ImportProcessorBatch(batch.Id, true), 200);
 			Test.stopTest();
 
-			Import_Batch__c after = ImportBatchSelector.selectById(batch.Id);
+			Data_Job__c after = ImportBatchSelector.selectById(batch.Id);
 			Assert.areEqual(
 				ImportBatchService.STATUS_DRY_RUN_COMPLETE,
 				after.Status__c,
@@ -61,7 +61,7 @@ private class ImportProcessorBatchTest {
 	@IsTest
 	static void aCommitLoadsTheRowsAndReportsWhatItDid() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c batch = staged(3);
+			Data_Job__c batch = staged(3);
 			batch.Status__c = ImportBatchService.STATUS_DRY_RUN_COMPLETE;
 			update batch;
 
@@ -69,7 +69,7 @@ private class ImportProcessorBatchTest {
 			Database.executeBatch(new ImportProcessorBatch(batch.Id, false), 200);
 			Test.stopTest();
 
-			Import_Batch__c after = ImportBatchSelector.selectById(batch.Id);
+			Data_Job__c after = ImportBatchSelector.selectById(batch.Id);
 			Assert.areEqual(ImportBatchService.STATUS_COMPLETE, after.Status__c, 'It completed.');
 			Assert.areEqual(3, after.Rows_Created__c, 'Three rows created somebody.');
 			Assert.areEqual(3, [SELECT COUNT() FROM Contact], 'And three people exist.');
@@ -80,7 +80,7 @@ private class ImportProcessorBatchTest {
 	@IsTest
 	static void honorsTheChunkSizeAsTheBatchScope() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c batch = staged(5);
+			Data_Job__c batch = staged(5);
 			batch.Chunk_Size__c = 2;
 			batch.Status__c = ImportBatchService.STATUS_DRY_RUN_COMPLETE;
 			update batch;
@@ -116,7 +116,7 @@ private class ImportProcessorBatchTest {
 	}
 
 	/** Runs one pass the way the platform drives the batch, in chunks of this size. */
-	private static Import_Batch__c runInChunks(Id batchId, Boolean dryRun, Integer chunkSize) {
+	private static Data_Job__c runInChunks(Id batchId, Boolean dryRun, Integer chunkSize) {
 		ImportBatchService.beginPass(batchId);
 		ImportProcessorBatch job = new ImportProcessorBatch(batchId, dryRun);
 		List<Import_Row__c> chunk = new List<Import_Row__c>();
@@ -139,7 +139,7 @@ private class ImportProcessorBatchTest {
 				ImportTestDataFactory.donorMapping(),
 				ImportTemplateService.RULE_EMAIL
 			);
-			Import_Batch__c batch = ImportTestDataFactory.batch(template);
+			Data_Job__c batch = ImportTestDataFactory.batch(template);
 			// Ana, and her organization, are new, and appear again in the second chunk. Her email
 			// is written as before: other capitals would correct hers, an update.
 			ImportTestDataFactory.rows(
@@ -152,8 +152,8 @@ private class ImportProcessorBatchTest {
 			);
 
 			Test.startTest();
-			Import_Batch__c dryRun = runInChunks(batch.Id, true, 2);
-			Import_Batch__c committed = runInChunks(batch.Id, false, 2);
+			Data_Job__c dryRun = runInChunks(batch.Id, true, 2);
+			Data_Job__c committed = runInChunks(batch.Id, false, 2);
 			Test.stopTest();
 
 			Assert.areEqual(2, dryRun.Rows_Created__c, 'Ana is created once, not once a chunk.');
@@ -173,7 +173,7 @@ private class ImportProcessorBatchTest {
 				ImportTestDataFactory.donorMapping(),
 				ImportTemplateService.RULE_EMAIL
 			);
-			Import_Batch__c batch = ImportTestDataFactory.batch(template);
+			Data_Job__c batch = ImportTestDataFactory.batch(template);
 			// Every row is a new person with a new organization, except that each later chunk opens
 			// with a person and organization the first chunk would create, so every chunk after the
 			// first finds one stored key under the same check.
@@ -216,7 +216,7 @@ private class ImportProcessorBatchTest {
 			job.finish(null);
 			Test.stopTest();
 
-			Import_Batch__c finished = ImportBatchSelector.selectById(batch.Id);
+			Data_Job__c finished = ImportBatchSelector.selectById(batch.Id);
 			Assert.areEqual(17, finished.Rows_Created__c, 'Seventeen people would be new.');
 			Assert.areEqual(3, finished.Rows_Matched__c, 'The three repeats find them.');
 			Assert.areEqual(4, queries.size(), 'Twenty rows at five a chunk is four chunks.');
@@ -231,7 +231,7 @@ private class ImportProcessorBatchTest {
 			Assert.areEqual(
 				17,
 				Database.countQueryWithBinds(
-					'SELECT COUNT() FROM Import_Row__c WHERE Import_Batch__c = :batchId' +
+					'SELECT COUNT() FROM Import_Row__c WHERE Data_Job__c = :batchId' +
 					' AND Person_1_Key__c != NULL AND Organization_Key__c != NULL',
 					new Map<String, Object>{ 'batchId' => batch.Id },
 					AccessLevel.SYSTEM_MODE
@@ -251,15 +251,15 @@ private class ImportProcessorBatchTest {
 			ImportMapping mapping = new ImportMapping();
 			mapping.columns.add(new ImportMapping.Column('Last Name', 'Contact1.LastName'));
 			mapping.columns.add(new ImportMapping.Column('Zip', 'Household.BillingPostalCode'));
-			Import_Batch__c batch = ImportTestDataFactory.batch(
+			Data_Job__c batch = ImportTestDataFactory.batch(
 				ImportTestDataFactory.template(mapping.serialize(), ImportTemplateService.RULE_NAME_POSTAL)
 			);
 			Map<String, String> ramirez = new Map<String, String>{ 'Last Name' => 'Ramirez', 'Zip' => '97201' };
 			ImportTestDataFactory.rows(batch, new List<Map<String, String>>{ ramirez, ramirez });
 
 			Test.startTest();
-			Import_Batch__c dryRun = runInChunks(batch.Id, true, 1);
-			Import_Batch__c committed = runInChunks(batch.Id, false, 1);
+			Data_Job__c dryRun = runInChunks(batch.Id, true, 1);
+			Data_Job__c committed = runInChunks(batch.Id, false, 1);
 			Test.stopTest();
 
 			Assert.areEqual(
@@ -279,7 +279,7 @@ private class ImportProcessorBatchTest {
 	@IsTest
 	static void twelveRowsOfOneNewDonorInOneChunkCreateOnePerson() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c batch = ImportTestDataFactory.batch(
+			Data_Job__c batch = ImportTestDataFactory.batch(
 				ImportTestDataFactory.template(ImportTestDataFactory.donorMapping(), ImportTemplateService.RULE_EMAIL)
 			);
 			List<Map<String, String>> rows = new List<Map<String, String>>();
@@ -290,8 +290,8 @@ private class ImportProcessorBatchTest {
 			ImportTestDataFactory.rows(batch, rows);
 
 			Test.startTest();
-			Import_Batch__c dryRun = runInChunks(batch.Id, true, 200);
-			Import_Batch__c committed = runInChunks(batch.Id, false, 200);
+			Data_Job__c dryRun = runInChunks(batch.Id, true, 200);
+			Data_Job__c committed = runInChunks(batch.Id, false, 200);
 			Test.stopTest();
 
 			Assert.areEqual(2, [SELECT COUNT() FROM Contact], 'Ana once and Ben, not twelve Anas.');
@@ -326,7 +326,7 @@ private class ImportProcessorBatchTest {
 			) {
 				mapping.columns.add(new ImportMapping.Column(target, target));
 			}
-			Import_Batch__c batch = ImportTestDataFactory.batch(
+			Data_Job__c batch = ImportTestDataFactory.batch(
 				ImportTestDataFactory.template(mapping.serialize(), ImportTemplateService.RULE_EMAIL)
 			);
 			// Ana is the second person on the first row and the first person on the second. The
@@ -391,7 +391,7 @@ private class ImportProcessorBatchTest {
 		for (String target : couple.keySet()) {
 			mapping.columns.add(new ImportMapping.Column(target, target));
 		}
-		Import_Batch__c batch = ImportTestDataFactory.batch(ImportTestDataFactory.template(mapping.serialize(), rule));
+		Data_Job__c batch = ImportTestDataFactory.batch(ImportTestDataFactory.template(mapping.serialize(), rule));
 		ImportTestDataFactory.rows(
 			batch,
 			johnRowFirst ? new List<Map<String, String>>{ john, couple } : new List<Map<String, String>>{ couple }
@@ -408,8 +408,8 @@ private class ImportProcessorBatchTest {
 		}
 
 		Test.startTest();
-		Import_Batch__c dryRun = runInChunks(batch.Id, true, chunkSize);
-		Import_Batch__c committed = runInChunks(batch.Id, false, chunkSize);
+		Data_Job__c dryRun = runInChunks(batch.Id, true, chunkSize);
+		Data_Job__c committed = runInChunks(batch.Id, false, chunkSize);
 		Test.stopTest();
 
 		List<Import_Row__c> rows = ImportTestDataFactory.reload(batch.Id);
@@ -473,7 +473,7 @@ private class ImportProcessorBatchTest {
 	}
 
 	/** Imports John and Jane Smith's row, sharing one key under the rule, as a new file. */
-	private static Import_Batch__c coupleFile(String rule, String janeFirstName) {
+	private static Data_Job__c coupleFile(String rule, String janeFirstName) {
 		Map<String, String> couple = new Map<String, String>{
 			'Contact1.FirstName' => 'John',
 			'Contact1.LastName' => 'Smith',
@@ -488,19 +488,19 @@ private class ImportProcessorBatchTest {
 		for (String target : couple.keySet()) {
 			mapping.columns.add(new ImportMapping.Column(target, target));
 		}
-		Import_Batch__c batch = ImportTestDataFactory.batch(ImportTestDataFactory.template(mapping.serialize(), rule));
+		Data_Job__c batch = ImportTestDataFactory.batch(ImportTestDataFactory.template(mapping.serialize(), rule));
 		ImportTestDataFactory.rows(batch, new List<Map<String, String>>{ couple });
 		return batch;
 	}
 
 	private static void aCoupleLoadedAgainIsMatchedNotMadeAgain(String rule) {
-		Import_Batch__c first = coupleFile(rule, 'Jane');
-		Import_Batch__c again = coupleFile(rule, 'Jane');
+		Data_Job__c first = coupleFile(rule, 'Jane');
+		Data_Job__c again = coupleFile(rule, 'Jane');
 
 		Test.startTest();
 		runInChunks(first.Id, false, 200);
-		Import_Batch__c dryRun = runInChunks(again.Id, true, 200);
-		Import_Batch__c committed = runInChunks(again.Id, false, 200);
+		Data_Job__c dryRun = runInChunks(again.Id, true, 200);
+		Data_Job__c committed = runInChunks(again.Id, false, 200);
 		Test.stopTest();
 
 		Import_Row__c before = ImportTestDataFactory.reload(first.Id)[0];
@@ -539,10 +539,10 @@ private class ImportProcessorBatchTest {
 	@IsTest
 	static void twoPeopleOnARowWithOneKeyAndOneFirstNameAreRefused() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c batch = coupleFile(ImportTemplateService.RULE_EMAIL, 'john');
+			Data_Job__c batch = coupleFile(ImportTemplateService.RULE_EMAIL, 'john');
 
 			Test.startTest();
-			Import_Batch__c dryRun = runInChunks(batch.Id, true, 200);
+			Data_Job__c dryRun = runInChunks(batch.Id, true, 200);
 			runInChunks(batch.Id, false, 200);
 			Test.stopTest();
 
@@ -561,7 +561,7 @@ private class ImportProcessorBatchTest {
 			for (String target : new List<String>{ 'Contact1.Email', 'Contact1.LastName', 'Contact1.ReportsToId' }) {
 				mapping.columns.add(new ImportMapping.Column(target, target));
 			}
-			Import_Batch__c batch = ImportTestDataFactory.batch(
+			Data_Job__c batch = ImportTestDataFactory.batch(
 				ImportTestDataFactory.template(mapping.serialize(), ImportTemplateService.RULE_EMAIL)
 			);
 			// Only the first row reports to an account, which a contact cannot, so only the row
@@ -610,7 +610,7 @@ private class ImportProcessorBatchTest {
 		}
 
 		public ImportEntityResult resolve(
-			Import_Batch__c batch,
+			Data_Job__c batch,
 			Import_Template__c template,
 			List<Import_Row__c> rows,
 			Map<Id, Map<String, Map<String, String>>> entitiesByRowId,
@@ -641,7 +641,7 @@ private class ImportProcessorBatchTest {
 				mapping.serialize(),
 				ImportTemplateService.RULE_EMAIL
 			);
-			Import_Batch__c batch = ImportTestDataFactory.batch(template);
+			Data_Job__c batch = ImportTestDataFactory.batch(template);
 			List<Map<String, String>> values = new List<Map<String, String>>();
 			for (Integer i = 0; i < 2; i++) {
 				values.add(
@@ -685,7 +685,7 @@ private class ImportProcessorBatchTest {
 		}
 
 		public ImportEntityResult resolve(
-			Import_Batch__c batch,
+			Data_Job__c batch,
 			Import_Template__c template,
 			List<Import_Row__c> rows,
 			Map<Id, Map<String, Map<String, String>>> entitiesByRowId,
@@ -719,7 +719,7 @@ private class ImportProcessorBatchTest {
 			for (String target : new List<String>{ 'Contact1.Email', 'Contact1.LastName', 'Gift.Amount__c' }) {
 				mapping.columns.add(new ImportMapping.Column(target, target));
 			}
-			Import_Batch__c batch = ImportTestDataFactory.batch(
+			Data_Job__c batch = ImportTestDataFactory.batch(
 				ImportTestDataFactory.template(mapping.serialize(), ImportTemplateService.RULE_EMAIL)
 			);
 			ImportTestDataFactory.rows(
@@ -738,7 +738,7 @@ private class ImportProcessorBatchTest {
 			ImportProcessorBatch previewing = new ImportProcessorBatch(batch.Id, true);
 			previewing.execute(null, ImportTestDataFactory.reload(batch.Id));
 			previewing.finish(null);
-			Import_Batch__c afterDryRun = ImportBatchSelector.selectById(batch.Id);
+			Data_Job__c afterDryRun = ImportBatchSelector.selectById(batch.Id);
 			ImportBatchService.beginPass(batch.Id);
 			ImportProcessorBatch committing = new ImportProcessorBatch(batch.Id, false);
 			committing.execute(null, ImportTestDataFactory.reload(batch.Id));
@@ -762,7 +762,7 @@ private class ImportProcessorBatchTest {
 	@IsTest
 	static void aChunkThatDiesRejectsItsOwnRowsAndSaysWhy() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c batch = staged(2);
+			Data_Job__c batch = staged(2);
 			// Deleting the template is the simplest way to make the chunk fail for a reason the
 			// administrator would recognize, and it exercises the same path a limit error takes.
 			delete [SELECT Id FROM Import_Template__c LIMIT 1];
@@ -771,7 +771,7 @@ private class ImportProcessorBatchTest {
 			Database.executeBatch(new ImportProcessorBatch(batch.Id, false), 200);
 			Test.stopTest();
 
-			Import_Batch__c after = ImportBatchSelector.selectById(batch.Id);
+			Data_Job__c after = ImportBatchSelector.selectById(batch.Id);
 			Assert.areEqual(
 				ImportBatchService.STATUS_FAILED,
 				after.Status__c,
@@ -791,7 +791,7 @@ private class ImportProcessorBatchTest {
 	@IsTest
 	static void aChunkThatDiesAfterWritingLeavesNothingBehind() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c batch = staged(2);
+			Data_Job__c batch = staged(2);
 			batch.Status__c = ImportBatchService.STATUS_DRY_RUN_COMPLETE;
 			update batch;
 			// The chunk creates both people, then dies.
@@ -823,7 +823,7 @@ private class ImportProcessorBatchTest {
 	@IsTest
 	static void aChunkThePlatformStopsIsRejectedNotCountedAsCreated() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c batch = staged(4);
+			Data_Job__c batch = staged(4);
 			Assert.areEqual(4, runInChunks(batch.Id, true, 2).Rows_Created__c, 'The preview would create all four');
 
 			Test.startTest();
@@ -840,7 +840,7 @@ private class ImportProcessorBatchTest {
 			job.finish(null);
 			Test.stopTest();
 
-			Import_Batch__c after = ImportBatchSelector.selectById(batch.Id);
+			Data_Job__c after = ImportBatchSelector.selectById(batch.Id);
 			Assert.areEqual(ImportBatchService.STATUS_FAILED, after.Status__c, after.Run_Log__c);
 			Assert.areEqual(2, after.Rows_Created__c, after.Run_Log__c);
 			Assert.areEqual(2, after.Rows_Rejected__c, after.Run_Log__c);
@@ -866,13 +866,13 @@ private class ImportProcessorBatchTest {
 				ImportTestDataFactory.donorMapping(),
 				ImportTemplateService.RULE_EMAIL
 			);
-			Import_Batch__c batch = ImportTestDataFactory.batch(template);
+			Data_Job__c batch = ImportTestDataFactory.batch(template);
 
 			Test.startTest();
 			Database.executeBatch(new ImportProcessorBatch(batch.Id, true), 200);
 			Test.stopTest();
 
-			Import_Batch__c after = ImportBatchSelector.selectById(batch.Id);
+			Data_Job__c after = ImportBatchSelector.selectById(batch.Id);
 			Assert.areEqual(
 				ImportBatchService.STATUS_DRY_RUN_COMPLETE,
 				after.Status__c,
@@ -885,7 +885,7 @@ private class ImportProcessorBatchTest {
 	@IsTest
 	static void theRunReadsEveryStagedRowWhoeverStartsIt() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c batch = staged(200);
+			Data_Job__c batch = staged(200);
 			// No packaged permission set, so no access to the staged rows at all: API 67.0 reads in
 			// user mode unless told otherwise, and the rows are bookkeeping read in system mode.
 			User limited = TestDataFactory.createUser('Nolimport', new List<String>());
@@ -912,7 +912,7 @@ private class ImportProcessorBatchTest {
 	@IsTest
 	static void chunkFailuresComeFirstAndNotesAreCapped() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c batch = staged(1);
+			Data_Job__c batch = staged(1);
 			ImportProcessorBatch run = new ImportProcessorBatch(batch.Id, true);
 			ImportRowProcessor.Outcome outcome = new ImportRowProcessor.Outcome();
 			for (Integer i = 0; i < ImportProcessorBatch.MAX_NOTES + 50; i++) {

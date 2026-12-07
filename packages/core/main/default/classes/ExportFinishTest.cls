@@ -20,7 +20,7 @@ private class ExportFinishTest {
 	}
 
 	private static Id job() {
-		Import_Batch__c job = new Import_Batch__c(
+		Data_Job__c job = new Data_Job__c(
 			Operation__c = 'Delete',
 			Status__c = ImportBatchService.STATUS_COMMITTING,
 			Run_Log__c = 'Started.'

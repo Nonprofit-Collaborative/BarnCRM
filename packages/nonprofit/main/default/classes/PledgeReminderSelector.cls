@@ -55,7 +55,7 @@ public with sharing class PledgeReminderSelector {
 					Commitment__r.Donor_Contact__c,
 					Commitment__r.Donor_Account__c,
 					Commitment__r.Donor_Account__r.Primary_Contact__c
-				FROM Installment__c
+				FROM Scheduled_Payment__c
 				WHERE
 					Status__c IN :OPEN_STATUSES
 					AND Commitment__r.Status__c = 'Active'
@@ -68,9 +68,9 @@ public with sharing class PledgeReminderSelector {
 	}
 
 	/** The same installments as a list, capped, for the page's "due next run" counts. */
-	public static List<Installment__c> openInstallments(Date fromDate, Date toDate, Integer maximum) {
-		List<Installment__c> found = new List<Installment__c>();
-		for (Installment__c installment : [
+	public static List<Scheduled_Payment__c> openInstallments(Date fromDate, Date toDate, Integer maximum) {
+		List<Scheduled_Payment__c> found = new List<Scheduled_Payment__c>();
+		for (Scheduled_Payment__c installment : [
 			SELECT
 				Id,
 				Name,
@@ -84,7 +84,7 @@ public with sharing class PledgeReminderSelector {
 				Commitment__r.Donor_Contact__c,
 				Commitment__r.Donor_Account__c,
 				Commitment__r.Donor_Account__r.Primary_Contact__c
-			FROM Installment__c
+			FROM Scheduled_Payment__c
 			WHERE
 				Status__c IN :OPEN_STATUSES
 				AND Commitment__r.Status__c = 'Active'
@@ -111,10 +111,10 @@ public with sharing class PledgeReminderSelector {
 				Id,
 				Step_Name__c,
 				Days_Overdue__c,
-				Installment__r.Due_Date__c,
-				Installment__r.Expected_Amount__c,
-				Installment__r.Paid_Amount__c,
-				Installment__r.Sequence__c,
+				Scheduled_Payment__r.Due_Date__c,
+				Scheduled_Payment__r.Expected_Amount__c,
+				Scheduled_Payment__r.Paid_Amount__c,
+				Scheduled_Payment__r.Sequence__c,
 				Commitment__r.Name,
 				Commitment__r.Donor_Contact__r.Name,
 				Commitment__r.Donor_Contact__r.FirstName,
@@ -170,8 +170,8 @@ public with sharing class PledgeReminderSelector {
 				Sent_On__c,
 				Failure_Reason__c,
 				Letter_File_Document_Id__c,
-				Installment__c,
-				Installment__r.Name,
+				Scheduled_Payment__c,
+				Scheduled_Payment__r.Name,
 				Commitment__c,
 				Commitment__r.Name
 			FROM Message_Log__c

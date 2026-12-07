@@ -30,7 +30,7 @@ public with sharing class PledgeReminderBatch implements Database.Batchable<SObj
 		);
 	}
 
-	public void execute(Database.BatchableContext context, List<Installment__c> scope) {
+	public void execute(Database.BatchableContext context, List<Scheduled_Payment__c> scope) {
 		try {
 			totals.add(PledgeReminderService.process(scope));
 		} catch (Exception chunkFailure) {

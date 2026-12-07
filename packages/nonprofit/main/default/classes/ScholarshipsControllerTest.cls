@@ -150,7 +150,7 @@ private class ScholarshipsControllerTest {
 			Assert.isNotNull(letter, 'The letter is filed on the award');
 			Assert.areEqual(
 				'Paid',
-				[SELECT Status__c FROM Award_Payment__c WHERE Id = :paymentId].Status__c,
+				[SELECT Status__c FROM Disbursement__c WHERE Id = :paymentId].Status__c,
 				'Marked paid'
 			);
 			Assert.areEqual(1, exported.size(), 'The payment is exported');

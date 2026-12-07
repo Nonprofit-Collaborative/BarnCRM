@@ -12,8 +12,8 @@ private class AcknowledgmentRuleMatchTest {
 		TestUsers.adminWith('Giving_Admin');
 	}
 
-	private static List<Acknowledgment_Rule__c> ladder() {
-		Acknowledgment_Rule__c major = AcknowledgmentTestData.buildRule(
+	private static List<Thank_You_Rule__c> ladder() {
+		Thank_You_Rule__c major = AcknowledgmentTestData.buildRule(
 			'Major gifts',
 			10,
 			AcknowledgmentRuleService.CHANNEL_LETTER,
@@ -21,13 +21,13 @@ private class AcknowledgmentRuleMatchTest {
 		);
 		major.Minimum_Amount__c = 1000;
 
-		Acknowledgment_Rule__c everything = AcknowledgmentTestData.buildRule(
+		Thank_You_Rule__c everything = AcknowledgmentTestData.buildRule(
 			'Everything else',
 			100,
 			AcknowledgmentRuleService.CHANNEL_EMAIL,
 			'BarnCRM_Thank_You'
 		);
-		return new List<Acknowledgment_Rule__c>{ major, everything };
+		return new List<Thank_You_Rule__c>{ major, everything };
 	}
 
 	private static Gift__c giftOf(Decimal amount) {
@@ -68,7 +68,7 @@ private class AcknowledgmentRuleMatchTest {
 	@IsTest
 	static void bothEndsOfAnAmountRangeAreIncluded() {
 		System.runAs(TestUsers.adminWith('Giving_Admin')) {
-			Acknowledgment_Rule__c banded = AcknowledgmentTestData.buildRule(
+			Thank_You_Rule__c banded = AcknowledgmentTestData.buildRule(
 				'Mid range',
 				10,
 				AcknowledgmentRuleService.CHANNEL_EMAIL,
@@ -76,7 +76,7 @@ private class AcknowledgmentRuleMatchTest {
 			);
 			banded.Minimum_Amount__c = 100;
 			banded.Maximum_Amount__c = 1000;
-			List<Acknowledgment_Rule__c> rules = new List<Acknowledgment_Rule__c>{ banded };
+			List<Thank_You_Rule__c> rules = new List<Thank_You_Rule__c>{ banded };
 
 			Assert.isNotNull(
 				AcknowledgmentRuleService.matchFor(giftOf(100), rules, new Set<String>()),
@@ -96,20 +96,20 @@ private class AcknowledgmentRuleMatchTest {
 	@IsTest
 	static void anEmptyCriterionMatchesEverythingRatherThanNothing() {
 		System.runAs(TestUsers.adminWith('Giving_Admin')) {
-			Acknowledgment_Rule__c typed = AcknowledgmentTestData.buildRule(
+			Thank_You_Rule__c typed = AcknowledgmentTestData.buildRule(
 				'Stock gifts',
 				10,
 				AcknowledgmentRuleService.CHANNEL_LETTER,
 				null
 			);
 			typed.Gift_Type__c = 'Stock';
-			Acknowledgment_Rule__c anyType = AcknowledgmentTestData.buildRule(
+			Thank_You_Rule__c anyType = AcknowledgmentTestData.buildRule(
 				'Anything',
 				20,
 				AcknowledgmentRuleService.CHANNEL_EMAIL,
 				'BarnCRM_Thank_You'
 			);
-			List<Acknowledgment_Rule__c> rules = new List<Acknowledgment_Rule__c>{ typed, anyType };
+			List<Thank_You_Rule__c> rules = new List<Thank_You_Rule__c>{ typed, anyType };
 
 			Gift__c check = giftOf(500);
 			Gift__c stock = giftOf(500);
@@ -131,7 +131,7 @@ private class AcknowledgmentRuleMatchTest {
 	@IsTest
 	static void anInactiveRuleMatchesNothing() {
 		System.runAs(TestUsers.adminWith('Giving_Admin')) {
-			List<Acknowledgment_Rule__c> rules = ladder();
+			List<Thank_You_Rule__c> rules = ladder();
 			rules[0].Active__c = false;
 
 			Assert.areEqual(
@@ -146,14 +146,14 @@ private class AcknowledgmentRuleMatchTest {
 	@IsTest
 	static void aFirstGiftRuleMatchesOnlyTheFirstGift() {
 		System.runAs(TestUsers.adminWith('Giving_Admin')) {
-			Acknowledgment_Rule__c welcome = AcknowledgmentTestData.buildRule(
+			Thank_You_Rule__c welcome = AcknowledgmentTestData.buildRule(
 				'Welcome',
 				10,
 				AcknowledgmentRuleService.CHANNEL_LETTER,
 				null
 			);
 			welcome.First_Gift_Only__c = true;
-			List<Acknowledgment_Rule__c> rules = new List<Acknowledgment_Rule__c>{ welcome };
+			List<Thank_You_Rule__c> rules = new List<Thank_You_Rule__c>{ welcome };
 
 			Id newDonor = FakeIds.of(Contact.SObjectType, 1);
 			Id knownDonor = FakeIds.of(Contact.SObjectType, 2);

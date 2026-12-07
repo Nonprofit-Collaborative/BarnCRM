@@ -152,7 +152,7 @@ private class GiftRealTimeRollupTest {
 				Frequency__c = 'Monthly',
 				Start_Date__c = Date.today(),
 				Expected_Total__c = 300,
-				Installments_Planned__c = 3
+				Payments_Planned__c = 3
 			);
 			Test.stopTest();
 
@@ -252,7 +252,7 @@ private class GiftRealTimeRollupTest {
 				Frequency__c = 'Monthly',
 				Start_Date__c = Date.today(),
 				Expected_Total__c = 300,
-				Installments_Planned__c = 3
+				Payments_Planned__c = 3
 			);
 			insert pledge;
 			CommitmentService.generateInstallments(new Set<Id>{ pledge.Id });
@@ -266,7 +266,7 @@ private class GiftRealTimeRollupTest {
 			Test.stopTest();
 
 			Assert.isNotNull(
-				[SELECT Installment__c FROM Gift__c WHERE Id = :gift.Id].Installment__c,
+				[SELECT Scheduled_Payment__c FROM Gift__c WHERE Id = :gift.Id].Scheduled_Payment__c,
 				'The save linked the gift to an installment, the nested update under test'
 			);
 			Contact person = GivingRollupTestData.person(ana.Id);

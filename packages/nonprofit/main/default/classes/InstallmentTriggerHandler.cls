@@ -1,5 +1,5 @@
 /**
- * Record-level rules for Installment__c, run by the Core trigger dispatcher through the
+ * Record-level rules for Scheduled_Payment__c, run by the Core trigger dispatcher through the
  * Automation Registry row `Installment_Protection`.
  *
  * An installment a gift has been received against is part of the giving history, so it is
@@ -13,14 +13,14 @@ public with sharing class InstallmentTriggerHandler extends TriggerHandler {
 	}
 
 	public override void beforeDelete() {
-		onBeforeDelete((List<Installment__c>) oldRecords());
+		onBeforeDelete((List<Scheduled_Payment__c>) oldRecords());
 	}
 
 	@TestVisible
-	private void onBeforeDelete(List<Installment__c> installments) {
+	private void onBeforeDelete(List<Scheduled_Payment__c> installments) {
 		Map<Id, Integer> giftCounts = new InstallmentSelector()
-			.countGifts(new Map<Id, Installment__c>(installments).keySet());
-		for (Installment__c installment : installments) {
+			.countGifts(new Map<Id, Scheduled_Payment__c>(installments).keySet());
+		for (Scheduled_Payment__c installment : installments) {
 			Integer gifts = giftCounts.get(installment.Id);
 			Boolean paid =
 				(gifts != null && gifts > 0) || (installment.Paid_Amount__c != null && installment.Paid_Amount__c != 0);

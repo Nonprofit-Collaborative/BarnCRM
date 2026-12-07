@@ -81,11 +81,11 @@ public without sharing class BackupSetSchedule implements Schedulable {
 			}
 			Integer kept = BackupSetService.runsKept();
 			Integer seen = 0;
-			List<Import_Batch__c> trimmed = new List<Import_Batch__c>();
+			List<Data_Job__c> trimmed = new List<Data_Job__c>();
 			Set<Id> documents = new Set<Id>();
-			for (Import_Batch__c job : [
+			for (Data_Job__c job : [
 				SELECT Id, File_Id__c, File_Name__c, Operation_JSON__c, Committed_By__c, Run_Log__c
-				FROM Import_Batch__c
+				FROM Data_Job__c
 				WHERE
 					Operation__c = :BackupSetService.OPERATION_BACKUP
 					AND Status__c = :ImportBatchService.STATUS_COMPLETE
@@ -104,7 +104,7 @@ public without sharing class BackupSetSchedule implements Schedulable {
 				}
 				documents.addAll(documentsOf(job, definition));
 				trimmed.add(
-					new Import_Batch__c(
+					new Data_Job__c(
 						Id = job.Id,
 						File_Id__c = null,
 						File_Name__c = null,
@@ -148,9 +148,9 @@ public without sharing class BackupSetSchedule implements Schedulable {
 	 */
 	public static Integer resendWaiting() {
 		Integer started = 0;
-		for (Import_Batch__c job : [
+		for (Data_Job__c job : [
 			SELECT Id, Operation_JSON__c
-			FROM Import_Batch__c
+			FROM Data_Job__c
 			WHERE
 				Operation__c = :BackupSetService.OPERATION_BACKUP
 				AND Status__c = :ImportBatchService.STATUS_COMPLETE
@@ -197,7 +197,7 @@ public without sharing class BackupSetSchedule implements Schedulable {
 	 * A run's parts: the documents its finish kept, or, for a run saved before they were kept,
 	 * its first file and every file its runner owns titled as its other parts.
 	 */
-	private static Set<Id> documentsOf(Import_Batch__c job, Map<String, Object> definition) {
+	private static Set<Id> documentsOf(Data_Job__c job, Map<String, Object> definition) {
 		Set<Id> result = new Set<Id>();
 		Object kept = definition.get('documents');
 		if (kept instanceof List<Object> && !((List<Object>) kept).isEmpty()) {
@@ -222,7 +222,7 @@ public without sharing class BackupSetSchedule implements Schedulable {
 		return result;
 	}
 
-	private static Map<String, Object> definitionOf(Import_Batch__c job) {
+	private static Map<String, Object> definitionOf(Data_Job__c job) {
 		try {
 			return (Map<String, Object>) JSON.deserializeUntyped(job.Operation_JSON__c);
 		} catch (Exception notJson) {

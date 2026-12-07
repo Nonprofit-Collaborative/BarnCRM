@@ -24,7 +24,7 @@ public without sharing class FieldUtilizationCleanup implements RecordCleanupExt
 
 	public Database.QueryLocator expiredRecords() {
 		return Database.getQueryLocatorWithBinds(
-			'SELECT Id FROM Field_Utilization_Snapshot__c WHERE Taken_At__c < :cutoff ORDER BY Taken_At__c',
+			'SELECT Id FROM Field_Usage_Snapshot__c WHERE Taken_At__c < :cutoff ORDER BY Taken_At__c',
 			new Map<String, Object>{ 'cutoff' => Datetime.now().addDays(-keepDays()) },
 			AccessLevel.SYSTEM_MODE
 		);

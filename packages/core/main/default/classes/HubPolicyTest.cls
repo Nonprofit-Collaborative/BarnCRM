@@ -11,8 +11,8 @@ private class HubPolicyTest {
 		TestUsers.adminWith(ADMIN_SET);
 	}
 
-	private static Hub_Document__c policy(String status, Boolean needsAcknowledgment) {
-		Hub_Document__c document = new Hub_Document__c(
+	private static Library_Document__c policy(String status, Boolean needsAcknowledgment) {
+		Library_Document__c document = new Library_Document__c(
 			Name = 'Conflict of Interest',
 			Type__c = 'Policy',
 			Status__c = status,
@@ -41,7 +41,7 @@ private class HubPolicyTest {
 	@IsTest
 	static void everyoneWithARoleIsAskedOnceAndCanSayTheyHaveReadIt() {
 		User sam = staffer();
-		Hub_Document__c document;
+		Library_Document__c document;
 		Integer asked;
 		Integer askedAgain;
 		System.runAs(TestUsers.adminWith(ADMIN_SET)) {
@@ -80,7 +80,7 @@ private class HubPolicyTest {
 	@IsTest
 	static void staffCannotAskAndADraftCannotBeAskedFor() {
 		User sam = staffer();
-		Hub_Document__c draft;
+		Library_Document__c draft;
 		System.runAs(TestUsers.adminWith(ADMIN_SET)) {
 			draft = policy('Draft', true);
 			try {
@@ -104,7 +104,7 @@ private class HubPolicyTest {
 	@IsTest
 	static void aNewVersionSupersedesTheOldRequestsAndAsksTheSamePeopleAgain() {
 		User sam = staffer();
-		Hub_Document__c document;
+		Library_Document__c document;
 		System.runAs(TestUsers.adminWith(ADMIN_SET)) {
 			document = policy('Active', true);
 			HubPolicy.requestAcknowledgments(document.Id, null);
@@ -112,7 +112,7 @@ private class HubPolicyTest {
 
 			HubPolicy.publishNewVersion(document.Id);
 
-			Hub_Document__c after = HubPolicy.document(document.Id);
+			Library_Document__c after = HubPolicy.document(document.Id);
 			Assert.areEqual(2, after.Version__c, 'Version 2');
 			Assert.areEqual(Date.today(), after.Effective_Date__c, 'Effective today');
 			Integer superseded = 0;
@@ -135,11 +135,11 @@ private class HubPolicyTest {
 	static void reviewingMovesTheNextReviewAndRetiringClosesOpenRequests() {
 		staffer();
 		System.runAs(TestUsers.adminWith(ADMIN_SET)) {
-			Hub_Document__c document = policy('Active', true);
+			Library_Document__c document = policy('Active', true);
 			HubPolicy.requestAcknowledgments(document.Id, null);
 
 			HubPolicy.markReviewed(document.Id);
-			Hub_Document__c reviewed = HubPolicy.document(document.Id);
+			Library_Document__c reviewed = HubPolicy.document(document.Id);
 			Assert.areEqual(Date.today().addMonths(24), reviewed.Review_Date__c, 'Next review in 24 months');
 
 			HubPolicy.retire(document.Id);
@@ -161,7 +161,7 @@ private class HubPolicyTest {
 			insert as system new GroupMember(GroupId = board.Id, UserOrGroupId = sam.Id);
 		}
 		System.runAs(TestUsers.adminWith(ADMIN_SET)) {
-			Hub_Document__c document = policy('Active', true);
+			Library_Document__c document = policy('Active', true);
 			Integer asked = HubPolicy.requestAcknowledgments(document.Id, 'Hub_Test_Board');
 
 			Assert.areEqual(1, asked, 'Only the group member');

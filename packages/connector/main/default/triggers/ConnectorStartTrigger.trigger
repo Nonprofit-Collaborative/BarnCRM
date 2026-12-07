@@ -7,6 +7,6 @@
  * Not routed through `TriggerDispatcher`: there is no record to act on, and starting the runner
  * and the clock is safe to ask for twice, so one call covers however many events arrive together.
  */
-trigger ConnectorStartTrigger on Connector_Start__e(after insert) {
+trigger ConnectorStartTrigger on Integration_Builder_Start__e(after insert) {
 	ConnectorClock.onStart(ConnectorClock.LANE_AUTOMATION);
 }

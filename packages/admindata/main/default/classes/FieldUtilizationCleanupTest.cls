@@ -12,17 +12,17 @@ private class FieldUtilizationCleanupTest {
 	@IsTest
 	static void fieldUseCountsPastTheirDaysAreNamed() {
 		System.runAs(TestUsers.admin()) {
-			Field_Utilization_Snapshot__c old = new Field_Utilization_Snapshot__c(
+			Field_Usage_Snapshot__c old = new Field_Usage_Snapshot__c(
 				Object_Name__c = 'Account',
 				Field_Name__c = 'Name',
 				Taken_At__c = Datetime.now().addDays(-800)
 			);
-			Field_Utilization_Snapshot__c recent = new Field_Utilization_Snapshot__c(
+			Field_Usage_Snapshot__c recent = new Field_Usage_Snapshot__c(
 				Object_Name__c = 'Account',
 				Field_Name__c = 'Name',
 				Taken_At__c = Datetime.now().addDays(-1)
 			);
-			insert as system new List<Field_Utilization_Snapshot__c>{ old, recent };
+			insert as system new List<Field_Usage_Snapshot__c>{ old, recent };
 
 			Set<Id> named = new Set<Id>();
 			Database.QueryLocatorIterator found = new FieldUtilizationCleanup().expiredRecords().iterator();

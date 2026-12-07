@@ -45,7 +45,7 @@ private class ImportControllerLoadTest {
 				ImportController.TemplateView people = ImportController.createObjectTemplate('Corrections', 'Contact');
 				String refused;
 				try {
-					ImportController.createObjectTemplate('Batches', 'Import_Batch__c');
+					ImportController.createObjectTemplate('Batches', 'Data_Job__c');
 				} catch (Exception e) {
 					refused = e.getMessage();
 				}

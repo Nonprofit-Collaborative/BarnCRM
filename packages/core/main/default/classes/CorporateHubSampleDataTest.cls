@@ -145,7 +145,7 @@ private class CorporateHubSampleDataTest {
 	static void theRemovalTakesTheSampleSetAndLeavesRealRecords() {
 		System.runAs(admin()) {
 			samplePeopleAndOrganizations();
-			Hub_Document__c real = new Hub_Document__c(
+			Library_Document__c real = new Library_Document__c(
 				Name = 'Real Policy',
 				Type__c = 'Policy',
 				Status__c = 'Active',
@@ -161,8 +161,8 @@ private class CorporateHubSampleDataTest {
 			removeEverything();
 			Test.stopTest();
 
-			Assert.areEqual(0, [SELECT COUNT() FROM Hub_Document__c WHERE Sample_Data__c = TRUE]);
-			Assert.areEqual(1, [SELECT COUNT() FROM Hub_Document__c], 'The real document stays');
+			Assert.areEqual(0, [SELECT COUNT() FROM Library_Document__c WHERE Sample_Data__c = TRUE]);
+			Assert.areEqual(1, [SELECT COUNT() FROM Library_Document__c], 'The real document stays');
 			Assert.areEqual(1, [SELECT COUNT() FROM Board__c], 'The real board stays');
 			Assert.areEqual(
 				0,
@@ -198,7 +198,7 @@ private class CorporateHubSampleDataTest {
 			Assert.areEqual(0, [SELECT COUNT() FROM Board_Vote__c WITH SYSTEM_MODE], 'No sample people, no votes');
 			Assert.areEqual(
 				5,
-				[SELECT COUNT() FROM Hub_Document__c WHERE Sample_Data__c = TRUE],
+				[SELECT COUNT() FROM Library_Document__c WHERE Sample_Data__c = TRUE],
 				'The library loads without people'
 			);
 		}

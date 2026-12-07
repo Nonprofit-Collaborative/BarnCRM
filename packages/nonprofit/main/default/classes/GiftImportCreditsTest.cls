@@ -14,7 +14,7 @@ private class GiftImportCreditsTest {
 	}
 
 	private static Import_Template__c template;
-	private static Import_Batch__c batch;
+	private static Data_Job__c batch;
 
 	private static User maria() {
 		return TestUsers.fromSetup('Maria');
@@ -61,7 +61,7 @@ private class GiftImportCreditsTest {
 		return [
 			SELECT Status__c, Error_Message__c, Gift_Id__c, Soft_Credit_Id__c, Contact_1__c, Contact_2__c
 			FROM Import_Row__c
-			WHERE Import_Batch__c = :batch.Id
+			WHERE Data_Job__c = :batch.Id
 			WITH SYSTEM_MODE
 		];
 	}

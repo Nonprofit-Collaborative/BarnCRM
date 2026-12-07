@@ -29,7 +29,7 @@ public with sharing class MigrationStageBatch implements Database.Batchable<SObj
 			// Nothing to read; finish marks the batch Failed with the reason.
 			failure = unreadable.getMessage();
 			ErrorLogger.log(unreadable, CONTEXT);
-			return Database.getQueryLocator([SELECT Id FROM Merge_Journal__c WHERE Id = NULL WITH USER_MODE]);
+			return Database.getQueryLocator([SELECT Id FROM Job_Run__c WHERE Id = NULL WITH USER_MODE]);
 		}
 	}
 
@@ -46,12 +46,12 @@ public with sharing class MigrationStageBatch implements Database.Batchable<SObj
 			MigrationKitService.link(
 				MigrationKitService.stepNamed(kit, stepKey),
 				[
-					SELECT Migration_Journal__c
-					FROM Import_Batch__c
+					SELECT Migration_Run__c
+					FROM Data_Job__c
 					WHERE Id = :batchId
 					WITH USER_MODE
 				]
-				.Migration_Journal__c,
+				.Migration_Run__c,
 				rows
 			);
 			ImportBatchService.stageRows(batchId, rows, nextRow);

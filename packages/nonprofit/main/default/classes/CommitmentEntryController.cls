@@ -126,7 +126,7 @@ public with sharing class CommitmentEntryController {
 		scheduleInput.frequency = draft.Frequency__c;
 		scheduleInput.startDate = draft.Start_Date__c;
 		scheduleInput.expectedTotal = draft.Expected_Total__c;
-		scheduleInput.installmentsPlanned = draft.Installments_Planned__c;
+		scheduleInput.installmentsPlanned = draft.Payments_Planned__c;
 		return CommitmentController.scheduleFor(scheduleInput);
 	}
 

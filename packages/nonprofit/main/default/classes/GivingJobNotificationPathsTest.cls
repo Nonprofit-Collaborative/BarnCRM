@@ -30,7 +30,7 @@ private class GivingJobNotificationPathsTest {
 	@IsTest
 	static void aStatementRunOpensItsRunRecord() {
 		System.runAs(admin()) {
-			Merge_Journal__c run = new Merge_Journal__c(
+			Job_Run__c run = new Job_Run__c(
 				Kind__c = ReceiptRunService.KIND,
 				Receipt_Type__c = ReceiptNumberSequence.TYPE_STATEMENT,
 				Statement_Year__c = YEAR,
@@ -51,7 +51,7 @@ private class GivingJobNotificationPathsTest {
 	@IsTest
 	static void anAcknowledgmentSendOpensItsRunRecord() {
 		System.runAs(admin()) {
-			Merge_Journal__c run = new Merge_Journal__c(
+			Job_Run__c run = new Job_Run__c(
 				Kind__c = AcknowledgmentRunService.KIND,
 				Channel__c = AcknowledgmentRuleService.CHANNEL_EMAIL,
 				Status__c = AcknowledgmentRunService.STATUS_RUNNING
@@ -90,7 +90,7 @@ private class GivingJobNotificationPathsTest {
 				SettingsService.CORE_SETTINGS_OBJECT,
 				new Map<String, Object>{ 'Job_Notifications__c' => false }
 			);
-			Merge_Journal__c run = new Merge_Journal__c(
+			Job_Run__c run = new Job_Run__c(
 				Kind__c = AcknowledgmentRunService.KIND,
 				Channel__c = AcknowledgmentRuleService.CHANNEL_EMAIL,
 				Status__c = AcknowledgmentRunService.STATUS_RUNNING
@@ -103,7 +103,7 @@ private class GivingJobNotificationPathsTest {
 			Assert.areEqual(0, JobNotifier.sentNotices().size(), 'Turned off, nothing is sent');
 			Assert.areEqual(
 				AcknowledgmentRunService.STATUS_COMPLETED,
-				[SELECT Status__c FROM Merge_Journal__c WHERE Id = :run.Id].Status__c,
+				[SELECT Status__c FROM Job_Run__c WHERE Id = :run.Id].Status__c,
 				'And the send still closes its run'
 			);
 		}

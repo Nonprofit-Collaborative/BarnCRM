@@ -287,6 +287,6 @@ For every script on this page:
 | 2 | As the staff user and as the read-only user, open the same list view and record. | Both see the run admin A started, with the same fields; neither has **Edit** or **New**. The receipt settings page lists it under recent runs. |
 | 3 | As admin A, on the Thank-Yous and Reminders page press **Download Letters to Merge**. | The CSV downloads. The run is listed under **Thank-You Runs** with Channel **Letter** and Status **Ready to merge**; its **Thank-Yous** related list has the letter row. The run record has no file in **Notes and Attachments** or **Files**. |
 | 4 | As admin B, open the Thank-Yous and Reminders page. | Admin A's letter run is listed, without a **Download** link. **Mark as Sent** works on it. |
-| 5 | As that user, open the **All Job Runs** list view of **Job Runs**, if the user can open it, or query `SELECT Name, Kind__c, Merge_File_Document_Id__c FROM Merge_Journal__c`. | The receipt and thank-you runs show their number, kind and dates only: Giving's fields are not readable, and querying `SELECT Id FROM ContentDocument` returns no merge file. |
+| 5 | As that user, open the **All Job Runs** list view of **Job Runs**, if the user can open it, or query `SELECT Name, Kind__c, Merge_File_Document_Id__c FROM Job_Run__c`. | The receipt and thank-you runs show their number, kind and dates only: Giving's fields are not readable, and querying `SELECT Id FROM ContentDocument` returns no merge file. |
 
 **Cleanup:** delete the two Job Run records as BarnCRM Admin, and the merge file as admin A.

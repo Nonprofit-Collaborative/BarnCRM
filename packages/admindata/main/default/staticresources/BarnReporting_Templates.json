@@ -491,7 +491,7 @@
             "program": { "field": "Award__r.Cycle__r.Program__c" }
           },
           "report": {
-            "object": "Award_Payment__c",
+            "object": "Disbursement__c",
             "columns": [
               { "path": "Award__r.Name", "label": "Award", "type": "string" },
               { "path": "Payee_Name__c", "label": "Payee", "type": "string" },

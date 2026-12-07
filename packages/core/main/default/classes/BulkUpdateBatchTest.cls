@@ -86,8 +86,8 @@ private class BulkUpdateBatchTest {
 	}
 
 	/** Starts a bulk update as Maria and lets its job run. */
-	private static Import_Batch__c run(User person, String changesJson, Integer confirmed) {
-		Import_Batch__c job;
+	private static Data_Job__c run(User person, String changesJson, Integer confirmed) {
+		Data_Job__c job;
 		Test.startTest();
 		System.runAs(person) {
 			job = BulkUpdateService.start(VOLUNTEERS, changesJson, confirmed);
@@ -97,7 +97,7 @@ private class BulkUpdateBatchTest {
 	}
 
 	/** The job record without a queued job: the bulk update is driven by `runNow`. */
-	private static Import_Batch__c createJob(String changesJson, Integer count) {
+	private static Data_Job__c createJob(String changesJson, Integer count) {
 		return BulkUpdateService.createJob(BulkUpdateService.plan(VOLUNTEERS, changesJson), count, count);
 	}
 
@@ -116,7 +116,7 @@ private class BulkUpdateBatchTest {
 		return scope;
 	}
 
-	private static Import_Batch__c reread(Id jobId) {
+	private static Data_Job__c reread(Id jobId) {
 		return [
 			SELECT
 				Status__c,
@@ -127,7 +127,7 @@ private class BulkUpdateBatchTest {
 				Rows_Rejected__c,
 				Run_Log__c,
 				Undo_Deadline__c
-			FROM Import_Batch__c
+			FROM Data_Job__c
 			WHERE Id = :jobId
 			WITH SYSTEM_MODE
 		];
@@ -138,7 +138,7 @@ private class BulkUpdateBatchTest {
 		for (Import_Journal__c page : [
 			SELECT Entries_JSON__c
 			FROM Import_Journal__c
-			WHERE Import_Batch__c = :jobId AND Phase__c = :phase
+			WHERE Data_Job__c = :jobId AND Phase__c = :phase
 			WITH SYSTEM_MODE
 		]) {
 			entries.addAll(ImportJournalService.entries(page));
@@ -152,7 +152,7 @@ private class BulkUpdateBatchTest {
 			noRollupTargets();
 			Id organizationId = [SELECT Id FROM Account WHERE Name = :ORGANIZATION LIMIT 1].Id;
 			insert people(organizationId, VOLUNTEER_COUNT, 30, 'Staff');
-			Import_Batch__c job = run(maria(), SET_COORDINATOR, 200);
+			Data_Job__c job = run(maria(), SET_COORDINATOR, 200);
 
 			System.Assert.areEqual(200, [SELECT COUNT() FROM Contact WHERE Title = 'Coordinator']);
 			System.Assert.areEqual(30, [SELECT COUNT() FROM Contact WHERE Title = 'Staff']);
@@ -174,7 +174,7 @@ private class BulkUpdateBatchTest {
 	static void clearEmptiesTheFieldOnTwoHundredRecords() {
 		System.runAs(TestUsers.admin()) {
 			noRollupTargets();
-			Import_Batch__c job = run(
+			Data_Job__c job = run(
 				maria(),
 				changes(new Map<String, Object>{ 'field' => 'Title', 'action' => 'clear' }),
 				200
@@ -189,7 +189,7 @@ private class BulkUpdateBatchTest {
 	static void copyTakesEachRecordsOwnValueOverTwoHundredRecords() {
 		System.runAs(TestUsers.admin()) {
 			noRollupTargets();
-			Import_Batch__c job = run(
+			Data_Job__c job = run(
 				maria(),
 				changes(
 					new Map<String, Object>{
@@ -220,7 +220,7 @@ private class BulkUpdateBatchTest {
 					System.Assert.isTrue(refused.getMessage().contains('199'), refused.getMessage());
 				}
 			}
-			System.Assert.areEqual(0, [SELECT COUNT() FROM Import_Batch__c], 'No job is created');
+			System.Assert.areEqual(0, [SELECT COUNT() FROM Data_Job__c], 'No job is created');
 			System.Assert.areEqual(200, [SELECT COUNT() FROM Contact WHERE Title = 'Volunteer']);
 		}
 	}
@@ -239,9 +239,9 @@ private class BulkUpdateBatchTest {
 
 			System.Assert.areEqual(199, [SELECT COUNT() FROM Contact WHERE Title = 'Coordinator']);
 			System.Assert.areEqual(1, [SELECT COUNT() FROM Contact WHERE Title = 'Staff']);
-			Import_Batch__c job = [
+			Data_Job__c job = [
 				SELECT Rows_Updated__c, Run_Log__c
-				FROM Import_Batch__c
+				FROM Data_Job__c
 				LIMIT 1
 			];
 			System.Assert.areEqual(199, job.Rows_Updated__c, job.Run_Log__c);
@@ -253,7 +253,7 @@ private class BulkUpdateBatchTest {
 		System.runAs(TestUsers.admin()) {
 			noRollupTargets();
 			// An email field takes any text in the check; the save itself refuses it.
-			Import_Batch__c job = run(
+			Data_Job__c job = run(
 				maria(),
 				changes(
 					new Map<String, Object>{
@@ -309,7 +309,7 @@ private class BulkUpdateBatchTest {
 			);
 			String rename = changes(new Map<String, Object>{ 'field' => 'Name', 'action' => 'set', 'value' => 'Same' });
 			User person = maria();
-			Import_Batch__c started;
+			Data_Job__c started;
 
 			Test.startTest();
 			System.runAs(person) {
@@ -319,7 +319,7 @@ private class BulkUpdateBatchTest {
 			}
 			Test.stopTest();
 
-			Import_Batch__c job = reread(started.Id);
+			Data_Job__c job = reread(started.Id);
 			System.Assert.areEqual(100, job.Rows_Updated__c, job.Run_Log__c);
 			System.Assert.areEqual(100, job.Rows_Rejected__c, 'Each household is refused');
 			System.Assert.areEqual(100, [SELECT COUNT() FROM Account WHERE Name = 'Same']);
@@ -347,7 +347,7 @@ private class BulkUpdateBatchTest {
 	static void aStoppedChunkSaysHowManyRecordsWereNotReached() {
 		System.runAs(TestUsers.admin()) {
 			noRollupTargets();
-			Import_Batch__c created;
+			Data_Job__c created;
 			System.runAs(maria()) {
 				created = createJob(SET_COORDINATOR, 200);
 				BulkUpdateBatch job = new BulkUpdateBatch(created.Id);
@@ -361,7 +361,7 @@ private class BulkUpdateBatchTest {
 				runNow(job, firstHalf);
 			}
 
-			Import_Batch__c done = reread(created.Id);
+			Data_Job__c done = reread(created.Id);
 			System.Assert.areEqual(ImportBatchService.STATUS_FAILED, done.Status__c);
 			System.Assert.areEqual(100, done.Rows_Updated__c, done.Run_Log__c);
 			System.Assert.isTrue(
@@ -388,7 +388,7 @@ private class BulkUpdateBatchTest {
 			String longText = changes(
 				new Map<String, Object>{ 'field' => 'Description', 'action' => 'set', 'value' => 'x'.repeat(2000) }
 			);
-			Import_Batch__c job = run(maria(), longText, 200);
+			Data_Job__c job = run(maria(), longText, 200);
 
 			System.Assert.areEqual(0, job.Rows_Updated__c, job.Run_Log__c);
 			System.Assert.areEqual(200, job.Rows_Rejected__c, 'Each record is refused');
@@ -415,7 +415,7 @@ private class BulkUpdateBatchTest {
 			ImportEntityProcessors.noneForTest = true;
 			noRollupTargets();
 			User maria = maria();
-			Import_Batch__c created;
+			Data_Job__c created;
 			System.runAs(maria) {
 				created = createJob(SET_COORDINATOR, 200);
 				BulkUpdateBatch job = new BulkUpdateBatch(created.Id);
@@ -424,7 +424,7 @@ private class BulkUpdateBatchTest {
 			Contact corrected = [SELECT Id FROM Contact LIMIT 1];
 			update new Contact(Id = corrected.Id, Title = 'Treasurer');
 			System.Assert.isFalse(
-				new Map<Id, Import_Batch__c>(ImportBatchSelector.selectRecent(10)).containsKey(created.Id),
+				new Map<Id, Data_Job__c>(ImportBatchSelector.selectRecent(10)).containsKey(created.Id),
 				'The import history lists imports only'
 			);
 

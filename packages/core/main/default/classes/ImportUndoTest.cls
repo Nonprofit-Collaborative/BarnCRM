@@ -12,11 +12,11 @@ private class ImportUndoTest {
 		TestUsers.admin();
 	}
 
-	private static Import_Batch__c committedBatch() {
+	private static Data_Job__c committedBatch() {
 		// Core's undo is tested on its own: a module installed in the test org is not asked.
 		ImportEntityProcessors.noneForTest = true;
 		TestDataFactory.defaultSettings();
-		Import_Batch__c batch = ImportTestDataFactory.batch(
+		Data_Job__c batch = ImportTestDataFactory.batch(
 			ImportTestDataFactory.template(ImportTestDataFactory.donorMapping(), ImportTemplateService.RULE_EMAIL)
 		);
 		batch.Is_Dry_Run__c = false;
@@ -32,7 +32,7 @@ private class ImportUndoTest {
 	@IsTest
 	static void aCommitThePlatformAbortedIsUndone() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c batch = committedBatch();
+			Data_Job__c batch = committedBatch();
 			// Left Committing, never finished, with no job running for it.
 			batch.Status__c = ImportBatchService.STATUS_COMMITTING;
 			batch.Completed_At__c = null;
@@ -45,7 +45,7 @@ private class ImportUndoTest {
 			Assert.areEqual(0, [SELECT COUNT() FROM Contact WHERE Id = :ana.Id], 'Ana is removed.');
 			Assert.areNotEqual(
 				ImportBatchService.STATUS_COMMITTING,
-				[SELECT Status__c FROM Import_Batch__c WHERE Id = :batch.Id].Status__c,
+				[SELECT Status__c FROM Data_Job__c WHERE Id = :batch.Id].Status__c,
 				'The batch is no longer stuck.'
 			);
 		}
@@ -54,7 +54,7 @@ private class ImportUndoTest {
 	@IsTest
 	static void anAbortedCommitKeepsWhatChangedAfterItsJobEnded() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c batch = committedBatch();
+			Data_Job__c batch = committedBatch();
 			batch.Status__c = ImportBatchService.STATUS_COMMITTING;
 			batch.Completed_At__c = null;
 			update batch;
@@ -72,22 +72,22 @@ private class ImportUndoTest {
 	}
 
 	/** A person the import created, and the household it created for them, both tagged. */
-	private static Contact importedPerson(Import_Batch__c batch, String lastName) {
+	private static Contact importedPerson(Data_Job__c batch, String lastName) {
 		Contact person = TestDataFactory.person(
-			new Contact(FirstName = 'Ana', LastName = lastName, Created_By_Import_Batch__c = batch.Id)
+			new Contact(FirstName = 'Ana', LastName = lastName, Created_By_Data_Job__c = batch.Id)
 		);
 		insert person;
 		person = [SELECT Id, AccountId FROM Contact WHERE Id = :person.Id];
-		update new Account(Id = person.AccountId, Created_By_Import_Batch__c = batch.Id);
+		update new Account(Id = person.AccountId, Created_By_Data_Job__c = batch.Id);
 		return person;
 	}
 
-	private static Account importedOrganization(Import_Batch__c batch) {
+	private static Account importedOrganization(Data_Job__c batch) {
 		Account organization = TestDataFactory.organization(
 			new Account(
 				Name = 'Rose City Rotary',
 				RecordTypeId = AccountKindsTestData.organizationRecordTypeId(),
-				Created_By_Import_Batch__c = batch.Id
+				Created_By_Data_Job__c = batch.Id
 			)
 		);
 		insert organization;
@@ -95,7 +95,7 @@ private class ImportUndoTest {
 	}
 
 	/** Starts the undo and runs its job, then the delete passes once more over what is left. */
-	private static void undo(Import_Batch__c batch) {
+	private static void undo(Data_Job__c batch) {
 		Integer total = ImportUndoService.preview(batch.Id).total;
 		Test.startTest();
 		ImportUndoService.start(batch.Id, total);
@@ -107,7 +107,7 @@ private class ImportUndoTest {
 	 * The same, with the moment the undo started given, so a test can tell what the undo did
 	 * apart from what the test itself did a moment before.
 	 */
-	private static void undo(Import_Batch__c batch, Datetime undoStartedAt) {
+	private static void undo(Data_Job__c batch, Datetime undoStartedAt) {
 		undo(batch, undoStartedAt, ImportUndoBatch.PASS_ACCOUNTS);
 	}
 
@@ -117,7 +117,7 @@ private class ImportUndoTest {
 	 * pass's chunk has its own limits, here it would share what the setup and the passes before
 	 * it spent, and an org with more automation on a new person spends more of it.
 	 */
-	private static void undo(Import_Batch__c batch, Datetime undoStartedAt, String freshFrom) {
+	private static void undo(Data_Job__c batch, Datetime undoStartedAt, String freshFrom) {
 		Integer total = ImportUndoService.preview(batch.Id).total;
 		// Latched only: a job still queued when the test method ends runs then, and would
 		// repeat these passes with its own start, so it is aborted. The passes below are the
@@ -129,7 +129,7 @@ private class ImportUndoTest {
 	/** More records than any test here imports, so a pass given this is one chunk. */
 	private static final Integer MAX_ONE_CHUNK = 10000;
 
-	private static void runDeletePasses(Import_Batch__c batch, Integer total, Datetime undoStartedAt) {
+	private static void runDeletePasses(Data_Job__c batch, Integer total, Datetime undoStartedAt) {
 		runDeletePasses(batch, total, undoStartedAt, null);
 	}
 
@@ -151,12 +151,7 @@ private class ImportUndoTest {
 	 * would not do; one with many on Account (Nonprofit Cloud: about 200 subqueries a chunk)
 	 * otherwise passes the aggregate query limit of 300 in the second household chunk.
 	 */
-	private static void runDeletePasses(
-		Import_Batch__c batch,
-		Integer total,
-		Datetime undoStartedAt,
-		String freshFrom
-	) {
+	private static void runDeletePasses(Data_Job__c batch, Integer total, Datetime undoStartedAt, String freshFrom) {
 		// Every pass, the restore included: the job's first pass is a judging one.
 		List<String> passes = ImportUndoBatch.passes();
 		Assert.isTrue(freshFrom == null || passes.contains(freshFrom), 'No pass ' + freshFrom);
@@ -221,12 +216,12 @@ private class ImportUndoTest {
 		}
 	}
 
-	private static String undoJournal(Import_Batch__c batch) {
+	private static String undoJournal(Data_Job__c batch) {
 		String text = '';
 		for (Import_Journal__c page : [
 			SELECT Entries_JSON__c
 			FROM Import_Journal__c
-			WHERE Import_Batch__c = :batch.Id AND Phase__c = :ImportJournalService.PHASE_UNDO
+			WHERE Data_Job__c = :batch.Id AND Phase__c = :ImportJournalService.PHASE_UNDO
 			WITH SYSTEM_MODE
 		]) {
 			text += page.Entries_JSON__c;
@@ -235,7 +230,7 @@ private class ImportUndoTest {
 	}
 
 	/** What a failed expectation needs to say: the undo journal, the limits spent, and the logged errors. */
-	private static String whyKept(Import_Batch__c batch) {
+	private static String whyKept(Data_Job__c batch) {
 		String text =
 			undoJournal(batch) +
 			' Queries ' +
@@ -262,7 +257,7 @@ private class ImportUndoTest {
 	@IsTest
 	static void thePreviewCountsWhatCarriesTheTagByKind() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c batch = committedBatch();
+			Data_Job__c batch = committedBatch();
 			importedPerson(batch, 'Ramirez');
 			importedPerson(batch, 'Lee');
 			importedOrganization(batch);
@@ -281,7 +276,7 @@ private class ImportUndoTest {
 	@IsTest
 	static void undoDeletesWhatTheImportCreatedAndNothingElse() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c batch = committedBatch();
+			Data_Job__c batch = committedBatch();
 			Contact imported = importedPerson(batch, 'Ramirez');
 			Account organization = importedOrganization(batch);
 			Contact existing = TestDataFactory.person(new Contact(FirstName = 'Sam', LastName = 'Okafor'));
@@ -299,9 +294,9 @@ private class ImportUndoTest {
 				[SELECT COUNT() FROM Contact WHERE Id = :imported.Id AND IsDeleted = TRUE ALL ROWS],
 				'Deleted to the recycle bin, not destroyed.'
 			);
-			Import_Batch__c after = [
+			Data_Job__c after = [
 				SELECT Status__c, Run_Log__c
-				FROM Import_Batch__c
+				FROM Data_Job__c
 				WHERE Id = :batch.Id
 			];
 			Assert.areEqual(ImportBatchService.STATUS_UNDONE, after.Status__c, 'The batch is Undone.');
@@ -312,7 +307,7 @@ private class ImportUndoTest {
 	@IsTest
 	static void aRecordThatGainedSomethingSinceIsKept() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c batch = committedBatch();
+			Data_Job__c batch = committedBatch();
 			Contact imported = importedPerson(batch, 'Ramirez');
 			Account organization = importedOrganization(batch);
 			Affiliation__c later = new Affiliation__c(
@@ -338,7 +333,7 @@ private class ImportUndoTest {
 	@IsTest
 	static void anOrganizationAnotherAccountNamedSinceIsKept() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c batch = committedBatch();
+			Data_Job__c batch = committedBatch();
 			Account organization = importedOrganization(batch);
 			Account later = TestDataFactory.organization(
 				new Account(Name = 'Okafor', Primary_Affiliation__c = organization.Id)
@@ -360,7 +355,7 @@ private class ImportUndoTest {
 	@IsTest
 	static void aRecordSomebodyEditedSinceIsKept() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c batch = committedBatch();
+			Data_Job__c batch = committedBatch();
 			batch.Started_At__c = Datetime.now().addHours(-3);
 			batch.Completed_At__c = Datetime.now().addHours(-2);
 			update batch;
@@ -384,7 +379,7 @@ private class ImportUndoTest {
 		// count never depends on what the person undoing could create, so the call still keeps
 		// the person.
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c batch = committedBatch();
+			Data_Job__c batch = committedBatch();
 			Contact imported = importedPerson(batch, 'Ramirez');
 			// An activity is a standard object Core never names: it is found through the
 			// person's child relationships, the same way a gift is. Logged in system mode,
@@ -435,7 +430,7 @@ private class ImportUndoTest {
 	@IsTest
 	static void anEditBeforeTheUndoIsNotHiddenByASaveTheUndoMakes() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c batch = committedBatch();
+			Data_Job__c batch = committedBatch();
 			Contact edited = importedPerson(batch, 'Ramirez');
 			Contact untouched = importedPerson(batch, 'Okafor');
 			User jo = TestUsers.standardUserWith('Jo', new List<String>{ TestUsers.CORE_ADMIN });
@@ -486,7 +481,7 @@ private class ImportUndoTest {
 			return;
 		}
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c batch = committedBatch();
+			Data_Job__c batch = committedBatch();
 			Contact imported = importedPerson(batch, 'Ramirez');
 			savedByARollup(imported.Id);
 
@@ -514,7 +509,7 @@ private class ImportUndoTest {
 			return;
 		}
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c batch = settledHoursAgo(committedBatch());
+			Data_Job__c batch = settledHoursAgo(committedBatch());
 			Contact imported = importedPerson(batch, 'Ramirez');
 			savedByARollup(imported.Id);
 
@@ -534,7 +529,7 @@ private class ImportUndoTest {
 			return;
 		}
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c batch = settledHoursAgo(committedBatch());
+			Data_Job__c batch = settledHoursAgo(committedBatch());
 			Contact imported = importedPerson(batch, 'Ramirez');
 			// Undo pressed a minute ago: the rollup's save below is made during the undo.
 			Datetime undoStartedAt = Datetime.now().addMinutes(-1);
@@ -554,7 +549,7 @@ private class ImportUndoTest {
 	}
 
 	/** A batch committed three hours ago, its follow-on work long settled. */
-	private static Import_Batch__c settledHoursAgo(Import_Batch__c batch) {
+	private static Data_Job__c settledHoursAgo(Data_Job__c batch) {
 		batch.Started_At__c = Datetime.now().addHours(-3);
 		batch.Completed_At__c = Datetime.now().addHours(-2);
 		update batch;
@@ -594,7 +589,7 @@ private class ImportUndoTest {
 	@IsTest
 	static void anUndoThePlatformStoppedEndsUndoFailedAndCanRunAgain() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c batch = committedBatch();
+			Data_Job__c batch = committedBatch();
 			Contact imported = importedPerson(batch, 'Ramirez');
 			Integer total = ImportUndoService.preview(batch.Id).total;
 			// Latched and queued, never run: where a chunk the platform stopped leaves things,
@@ -607,7 +602,7 @@ private class ImportUndoTest {
 
 			Assert.areEqual(
 				ImportBatchService.STATUS_UNDO_FAILED,
-				[SELECT Status__c FROM Import_Batch__c WHERE Id = :batch.Id].Status__c,
+				[SELECT Status__c FROM Data_Job__c WHERE Id = :batch.Id].Status__c,
 				'A chunk the platform stopped is a failure, not a success.'
 			);
 			ImportUndoService.Preview again = ImportUndoService.preview(batch.Id);
@@ -622,7 +617,7 @@ private class ImportUndoTest {
 			Assert.isFalse(exists(imported.Id), 'The second run finishes the work.');
 			Assert.areEqual(
 				ImportBatchService.STATUS_UNDONE,
-				[SELECT Status__c FROM Import_Batch__c WHERE Id = :batch.Id].Status__c,
+				[SELECT Status__c FROM Data_Job__c WHERE Id = :batch.Id].Status__c,
 				'And ends Undone.'
 			);
 			Assert.isTrue(total > 0, 'There was something to undo.');
@@ -632,7 +627,7 @@ private class ImportUndoTest {
 	@IsTest
 	static void anUndoWhoseJobWasAbortedCanRunAgain() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c batch = committedBatch();
+			Data_Job__c batch = committedBatch();
 			importedPerson(batch, 'Ramirez');
 			batch.Status__c = ImportBatchService.STATUS_UNDOING;
 			update batch;
@@ -645,7 +640,7 @@ private class ImportUndoTest {
 			);
 			Assert.areEqual(
 				ImportBatchService.STATUS_UNDO_FAILED,
-				ImportUndoService.effectiveStatus([SELECT Status__c FROM Import_Batch__c WHERE Id = :batch.Id]),
+				ImportUndoService.effectiveStatus([SELECT Status__c FROM Data_Job__c WHERE Id = :batch.Id]),
 				'And it is shown as Undo failed.'
 			);
 		}
@@ -654,7 +649,7 @@ private class ImportUndoTest {
 	@IsTest
 	static void aHouseholdSomebodyElseHasJoinedIsKept() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c batch = committedBatch();
+			Data_Job__c batch = committedBatch();
 			Contact imported = importedPerson(batch, 'Ramirez');
 			Contact joined = TestDataFactory.person(
 				new Contact(FirstName = 'Luis', LastName = 'Ramirez', AccountId = imported.AccountId)
@@ -697,12 +692,12 @@ private class ImportUndoTest {
 	}
 
 	/** People the import created, one household each, both tagged, in two bulk writes. */
-	private static List<Contact> importedPeople(Import_Batch__c batch, Integer howMany) {
+	private static List<Contact> importedPeople(Data_Job__c batch, Integer howMany) {
 		List<Contact> people = new List<Contact>();
 		for (Integer i = 0; i < howMany; i++) {
 			people.add(
 				TestDataFactory.person(
-					new Contact(FirstName = 'Ana', LastName = 'Bulk' + i, Created_By_Import_Batch__c = batch.Id)
+					new Contact(FirstName = 'Ana', LastName = 'Bulk' + i, Created_By_Data_Job__c = batch.Id)
 				)
 			);
 		}
@@ -710,7 +705,7 @@ private class ImportUndoTest {
 		people = [SELECT Id, AccountId FROM Contact WHERE Id IN :people];
 		List<Account> households = new List<Account>();
 		for (Contact person : people) {
-			households.add(new Account(Id = person.AccountId, Created_By_Import_Batch__c = batch.Id));
+			households.add(new Account(Id = person.AccountId, Created_By_Data_Job__c = batch.Id));
 		}
 		update households;
 		return people;
@@ -719,7 +714,7 @@ private class ImportUndoTest {
 	@IsTest
 	static void aHouseholdAModuleStillCreditsRecordsToIsKept() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c batch = committedBatch();
+			Data_Job__c batch = committedBatch();
 			Contact credited = importedPerson(batch, 'Ramirez');
 			Contact other = importedPerson(batch, 'Lee');
 			// A gift made before the commit and edited onto this household since: nothing was
@@ -742,7 +737,7 @@ private class ImportUndoTest {
 	@IsTest
 	static void aModuleThatCannotSayWhatIsCreditedKeepsEveryHousehold() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c batch = committedBatch();
+			Data_Job__c batch = committedBatch();
 			Contact imported = importedPerson(batch, 'Ramirez');
 			installDependents(new Set<Id>(), true);
 
@@ -755,7 +750,7 @@ private class ImportUndoTest {
 	@IsTest
 	static void twoHundredHouseholdsKeepOnlyTheOnesModuleRecordsAreCreditedTo() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c batch = committedBatch();
+			Data_Job__c batch = committedBatch();
 			List<Contact> people = importedPeople(batch, 200);
 			Set<Id> credited = new Set<Id>();
 			for (Integer i = 0; i < 150; i++) {
@@ -775,7 +770,7 @@ private class ImportUndoTest {
 			);
 			Assert.areEqual(
 				0,
-				[SELECT COUNT() FROM Contact WHERE Created_By_Import_Batch__c = :batch.Id],
+				[SELECT COUNT() FROM Contact WHERE Created_By_Data_Job__c = :batch.Id],
 				'Every imported person goes: ' + whyKept(batch)
 			);
 			Assert.areEqual(
@@ -783,7 +778,7 @@ private class ImportUndoTest {
 				[
 					SELECT COUNT()
 					FROM Account
-					WHERE Created_By_Import_Batch__c = :batch.Id AND Id NOT IN :credited
+					WHERE Created_By_Data_Job__c = :batch.Id AND Id NOT IN :credited
 				],
 				'The other fifty households go.'
 			);
@@ -793,7 +788,7 @@ private class ImportUndoTest {
 	@IsTest
 	static void undoIsRefusedForADryRunAClosedWindowOrAChangedCount() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c batch = committedBatch();
+			Data_Job__c batch = committedBatch();
 			importedPerson(batch, 'Ramirez');
 
 			batch.Is_Dry_Run__c = true;
@@ -819,7 +814,7 @@ private class ImportUndoTest {
 			}
 			Assert.areEqual(
 				ImportBatchService.STATUS_COMPLETE,
-				[SELECT Status__c FROM Import_Batch__c WHERE Id = :batch.Id].Status__c,
+				[SELECT Status__c FROM Data_Job__c WHERE Id = :batch.Id].Status__c,
 				'And nothing was started.'
 			);
 		}
@@ -828,7 +823,7 @@ private class ImportUndoTest {
 	@IsTest
 	static void undoRunsOnce() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c batch = committedBatch();
+			Data_Job__c batch = committedBatch();
 			importedPerson(batch, 'Ramirez');
 			Test.startTest();
 			ImportUndoService.start(batch.Id, 2);
@@ -849,7 +844,7 @@ private class ImportUndoTest {
 	@IsTest
 	static void anImportThatCreatedNothingHasNothingToUndo() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c batch = committedBatch();
+			Data_Job__c batch = committedBatch();
 			ImportUndoService.Preview view = ImportUndoService.preview(batch.Id);
 			Assert.isFalse(view.allowed, 'There is nothing to undo.');
 			Assert.areEqual(
@@ -878,7 +873,7 @@ private class ImportUndoTest {
 	@IsTest
 	static void undoPutsBackOnlyTheValuesNobodyHasChangedSince() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c batch = committedBatch();
+			Data_Job__c batch = committedBatch();
 			Contact untouched = TestDataFactory.person(new Contact(LastName = 'Ramirez', MailingCity = 'Portland'));
 			Contact corrected = TestDataFactory.person(new Contact(LastName = 'Lee', MailingCity = 'Eugene'));
 			Contact alreadyBack = TestDataFactory.person(new Contact(LastName = 'Okafor', MailingCity = 'Salem'));
@@ -954,7 +949,7 @@ private class ImportUndoTest {
 		}
 
 		public ImportEntityResult resolve(
-			Import_Batch__c batch,
+			Data_Job__c batch,
 			Import_Template__c template,
 			List<Import_Row__c> rows,
 			Map<Id, Map<String, Map<String, String>>> entitiesByRowId,
@@ -986,7 +981,7 @@ private class ImportUndoTest {
 	@IsTest
 	static void aModulesOwnRecordsAreCountedAndGoFirst() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c batch = committedBatch();
+			Data_Job__c batch = committedBatch();
 			importedPerson(batch, 'Ramirez');
 			installStub(new List<Schema.SObjectType>{ Contact.SObjectType });
 
@@ -1025,7 +1020,7 @@ private class ImportUndoTest {
 	@IsTest
 	static void createdRecordsAreCountedPerObject() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c batch = committedBatch();
+			Data_Job__c batch = committedBatch();
 			Contact ana = importedPerson(batch, 'Ramirez');
 			Account home = TestDataFactory.household(new Account(Name = 'Ramirez Home'));
 			insert home;
@@ -1052,7 +1047,7 @@ private class ImportUndoTest {
 	@IsTest
 	static void aModuleObjectWithoutTheTagIsNeverQueried() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c batch = committedBatch();
+			Data_Job__c batch = committedBatch();
 			installStub(new List<Schema.SObjectType>{ Import_Template__c.SObjectType });
 
 			Assert.isTrue(
@@ -1066,7 +1061,7 @@ private class ImportUndoTest {
 	@IsTest
 	static void theModulePassDeletesWhatTheModuleTagged() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c batch = committedBatch();
+			Data_Job__c batch = committedBatch();
 			Contact imported = importedPerson(batch, 'Ramirez');
 			StubProcessor stub = installStub(new List<Schema.SObjectType>{ Contact.SObjectType });
 
@@ -1085,7 +1080,7 @@ private class ImportUndoTest {
 	@IsTest
 	static void aRecordTheModuleKeepsIsKeptWithItsReason() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c batch = committedBatch();
+			Data_Job__c batch = committedBatch();
 			// In one write, not two: the setup's saves share this transaction with the passes,
 			// whose checks keep what the queries left cannot pay for, and every module's
 			// automation on a new person adds to each save.
@@ -1111,7 +1106,7 @@ private class ImportUndoTest {
 	@IsTest
 	static void aModuleThatCannotAnswerKeepsEverything() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c batch = committedBatch();
+			Data_Job__c batch = committedBatch();
 			Contact imported = importedPerson(batch, 'Ramirez');
 			StubProcessor stub = installStub(new List<Schema.SObjectType>());
 			stub.throwOnKeep = true;

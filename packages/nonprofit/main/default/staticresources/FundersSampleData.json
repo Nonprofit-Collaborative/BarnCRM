@@ -226,7 +226,7 @@
       ]
     },
     {
-      "object": "Grant_Fund_Entry__c",
+      "object": "Restricted_Fund_Entry__c",
       "records": [
         {
           "Grant__c": { "ref": "award" },

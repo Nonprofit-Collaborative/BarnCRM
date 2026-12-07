@@ -29,7 +29,7 @@ private class DonationMatcherTest {
 	 * Maria: commitments are private and Giving Admin has no View All on them, so she sees the
 	 * pledges she owns.
 	 */
-	private static List<Installment__c> pledge(Id personId, Map<Integer, Decimal> dueDays) {
+	private static List<Scheduled_Payment__c> pledge(Id personId, Map<Integer, Decimal> dueDays) {
 		Commitment__c pledge = new Commitment__c(
 			OwnerId = maria().Id,
 			Type__c = 'Pledge',
@@ -39,14 +39,14 @@ private class DonationMatcherTest {
 			Frequency__c = 'Monthly',
 			Start_Date__c = Date.newInstance(2026, 1, 1),
 			Expected_Total__c = 1200,
-			Installments_Planned__c = 12
+			Payments_Planned__c = 12
 		);
 		insert pledge;
-		List<Installment__c> payments = new List<Installment__c>();
+		List<Scheduled_Payment__c> payments = new List<Scheduled_Payment__c>();
 		Integer sequence = 1;
 		for (Integer day : dueDays.keySet()) {
 			payments.add(
-				new Installment__c(
+				new Scheduled_Payment__c(
 					Commitment__c = pledge.Id,
 					Sequence__c = sequence++,
 					Due_Date__c = Date.newInstance(2026, 3, day),
@@ -57,14 +57,14 @@ private class DonationMatcherTest {
 		}
 		// As Maria, who owns the private pledge: the test admin cannot reach its payments, nor
 		// read them back.
-		List<Installment__c> saved;
+		List<Scheduled_Payment__c> saved;
 		System.runAs(maria()) {
 			// The schedule the pledge generates is replaced by the payments the test names.
-			delete [SELECT Id FROM Installment__c WHERE Commitment__c = :pledge.Id WITH SYSTEM_MODE];
+			delete [SELECT Id FROM Scheduled_Payment__c WHERE Commitment__c = :pledge.Id WITH SYSTEM_MODE];
 			insert payments;
 			saved = [
 				SELECT Id, Name, Due_Date__c, Commitment__c
-				FROM Installment__c
+				FROM Scheduled_Payment__c
 				WHERE Id IN :payments
 				WITH SYSTEM_MODE
 				ORDER BY Due_Date__c
@@ -125,7 +125,10 @@ private class DonationMatcherTest {
 	static void theClosestPaymentForTheAmountWinsAndIsClaimedOnce() {
 		System.runAs(TestUsers.adminWith('Giving_Admin')) {
 			Contact ana = GivingTestDataFactory.insertHouseholdContact('Ramirez', 'Ana', 'Ramirez');
-			List<Installment__c> payments = pledge(ana.Id, new Map<Integer, Decimal>{ 11 => 100, 17 => 100, 15 => 95 });
+			List<Scheduled_Payment__c> payments = pledge(
+				ana.Id,
+				new Map<Integer, Decimal>{ 11 => 100, 17 => 100, 15 => 95 }
+			);
 			List<GiftImportRow> gifts = new List<GiftImportRow>{
 				gift(ana.Id, ana.AccountId, 100),
 				gift(ana.Id, ana.AccountId, 100),
@@ -147,7 +150,7 @@ private class DonationMatcherTest {
 	static void aPaymentAnEarlierChunkClaimedIsNotOfferedAgain() {
 		System.runAs(TestUsers.adminWith('Giving_Admin')) {
 			Contact ana = GivingTestDataFactory.insertHouseholdContact('Ramirez', 'Ana', 'Ramirez');
-			List<Installment__c> payments = pledge(ana.Id, new Map<Integer, Decimal>{ 15 => 100 });
+			List<Scheduled_Payment__c> payments = pledge(ana.Id, new Map<Integer, Decimal>{ 15 => 100 });
 			List<GiftImportRow> firstChunk = new List<GiftImportRow>{ gift(ana.Id, ana.AccountId, 100) };
 			List<GiftImportRow> secondChunk = new List<GiftImportRow>{ gift(ana.Id, ana.AccountId, 100) };
 
@@ -168,7 +171,7 @@ private class DonationMatcherTest {
 		System.runAs(TestUsers.adminWith('Giving_Admin')) {
 			ModuleSettings.setForTest('Donation_Match_Date_Window_Days', 1);
 			Contact ana = GivingTestDataFactory.insertHouseholdContact('Ramirez', 'Ana', 'Ramirez');
-			List<Installment__c> payments = pledge(ana.Id, new Map<Integer, Decimal>{ 18 => 95 });
+			List<Scheduled_Payment__c> payments = pledge(ana.Id, new Map<Integer, Decimal>{ 18 => 95 });
 			List<GiftImportRow> bySettings = new List<GiftImportRow>{ gift(ana.Id, ana.AccountId, 95) };
 			List<GiftImportRow> byTemplate = new List<GiftImportRow>{ gift(ana.Id, ana.AccountId, 100) };
 
@@ -188,7 +191,7 @@ private class DonationMatcherTest {
 				new Contact(FirstName = 'Ben', LastName = 'Ramirez', AccountId = ana.AccountId)
 			);
 			insert ben;
-			List<Installment__c> payments = pledge(ana.Id, new Map<Integer, Decimal>{ 15 => 100 });
+			List<Scheduled_Payment__c> payments = pledge(ana.Id, new Map<Integer, Decimal>{ 15 => 100 });
 			Contact stranger = GivingTestDataFactory.insertHouseholdContact('Lee', 'Kim', 'Lee');
 			List<GiftImportRow> gifts = new List<GiftImportRow>{
 				gift(stranger.Id, stranger.AccountId, 100),
@@ -206,7 +209,7 @@ private class DonationMatcherTest {
 	static void twoPaymentsEquallyCloseAreATieNamingBoth() {
 		System.runAs(TestUsers.adminWith('Giving_Admin')) {
 			Contact ana = GivingTestDataFactory.insertHouseholdContact('Ramirez', 'Ana', 'Ramirez');
-			List<Installment__c> payments = pledge(ana.Id, new Map<Integer, Decimal>{ 13 => 100, 17 => 100 });
+			List<Scheduled_Payment__c> payments = pledge(ana.Id, new Map<Integer, Decimal>{ 13 => 100, 17 => 100 });
 			List<GiftImportRow> gifts = new List<GiftImportRow>{ gift(ana.Id, ana.AccountId, 100) };
 
 			match(null, gifts);
@@ -223,7 +226,7 @@ private class DonationMatcherTest {
 	static void eachBehaviourDoesWhatItSays() {
 		System.runAs(TestUsers.adminWith('Giving_Admin')) {
 			Contact ana = GivingTestDataFactory.insertHouseholdContact('Ramirez', 'Ana', 'Ramirez');
-			List<Installment__c> payments = pledge(ana.Id, new Map<Integer, Decimal>{ 15 => 100 });
+			List<Scheduled_Payment__c> payments = pledge(ana.Id, new Map<Integer, Decimal>{ 15 => 100 });
 			List<GiftImportRow> always = new List<GiftImportRow>{ gift(ana.Id, ana.AccountId, 100) };
 			List<GiftImportRow> never = new List<GiftImportRow>{ gift(ana.Id, ana.AccountId, 100) };
 			List<GiftImportRow> only = new List<GiftImportRow>{ gift(ana.Id, ana.AccountId, 50) };
@@ -254,7 +257,7 @@ private class DonationMatcherTest {
 				new Contact(FirstName = 'Ana', LastName = 'Ramirez', Email = 'ana@example.org')
 			);
 			insert ana;
-			List<Installment__c> payments = pledge(ana.Id, new Map<Integer, Decimal>{ 14 => 100 });
+			List<Scheduled_Payment__c> payments = pledge(ana.Id, new Map<Integer, Decimal>{ 14 => 100 });
 			// Paying a payment updates it in the importer's own mode, so Maria, who imports, is
 			// the one who can edit this pledge: she owns it, from `pledge`.
 			User importer = maria();
@@ -273,7 +276,7 @@ private class DonationMatcherTest {
 				mapping.serialize(),
 				ImportTemplateService.RULE_EMAIL
 			);
-			Import_Batch__c batch = ImportTestDataFactory.batch(template);
+			Data_Job__c batch = ImportTestDataFactory.batch(template);
 			ImportTestDataFactory.rows(batch, new List<Map<String, String>>{ row });
 
 			System.runAs(importer) {
@@ -291,18 +294,19 @@ private class DonationMatcherTest {
 			Import_Row__c after = [
 				SELECT Status__c, Error_Message__c, Gift_Id__c
 				FROM Import_Row__c
-				WHERE Import_Batch__c = :batch.Id
+				WHERE Data_Job__c = :batch.Id
 			];
 			Assert.areEqual(ImportRowProcessor.STATUS_CREATED, after.Status__c, 'Created: ' + after.Error_Message__c);
 			Gift__c made = (Gift__c) asMaria(
-				'SELECT Installment__c, Commitment__c FROM Gift__c WHERE Id = :recordId',
+				'SELECT Scheduled_Payment__c, Commitment__c FROM Gift__c WHERE Id = :recordId',
 				after.Gift_Id__c
 			);
-			Assert.areEqual(payments[0].Id, made.Installment__c, 'The gift pays the 14 March payment.');
+			Assert.areEqual(payments[0].Id, made.Scheduled_Payment__c, 'The gift pays the 14 March payment.');
 			Assert.areEqual(payments[0].Commitment__c, made.Commitment__c, 'Of the pledge.');
 			Assert.areEqual(
 				'Paid',
-				asMaria('SELECT Status__c FROM Installment__c WHERE Id = :recordId', payments[0].Id).get('Status__c'),
+				asMaria('SELECT Status__c FROM Scheduled_Payment__c WHERE Id = :recordId', payments[0].Id)
+					.get('Status__c'),
 				'And the payment is paid, through the ordinary gift path.'
 			);
 		}
@@ -318,7 +322,7 @@ private class DonationMatcherTest {
 			);
 			insert ana;
 			// One payment of the whole 1200, so the imported gift completes the pledge.
-			List<Installment__c> payments = pledge(ana.Id, new Map<Integer, Decimal>{ 14 => 1200 });
+			List<Scheduled_Payment__c> payments = pledge(ana.Id, new Map<Integer, Decimal>{ 14 => 1200 });
 			// Maria imports and owns the pledge, from `pledge`.
 			User importer = maria();
 			ImportMapping mapping = new ImportMapping();
@@ -336,7 +340,7 @@ private class DonationMatcherTest {
 				mapping.serialize(),
 				ImportTemplateService.RULE_EMAIL
 			);
-			Import_Batch__c batch = ImportTestDataFactory.batch(template);
+			Data_Job__c batch = ImportTestDataFactory.batch(template);
 			ImportTestDataFactory.rows(batch, new List<Map<String, String>>{ row });
 			Map<Id, String> kept;
 
@@ -349,7 +353,7 @@ private class DonationMatcherTest {
 					ImportTestDataFactory.reload(batch.Id),
 					false
 				);
-				Gift__c made = [SELECT Id FROM Gift__c WHERE Installment__c = :payments[0].Id];
+				Gift__c made = [SELECT Id FROM Gift__c WHERE Scheduled_Payment__c = :payments[0].Id];
 				Assert.areEqual(
 					'Completed',
 					[SELECT Status__c FROM Commitment__c WHERE Id = :payments[0].Commitment__c].Status__c,
@@ -366,7 +370,8 @@ private class DonationMatcherTest {
 			Assert.isTrue(kept.isEmpty(), 'Nothing keeps the matched gift: ' + kept);
 			Assert.areNotEqual(
 				'Paid',
-				asMaria('SELECT Status__c FROM Installment__c WHERE Id = :recordId', payments[0].Id).get('Status__c'),
+				asMaria('SELECT Status__c FROM Scheduled_Payment__c WHERE Id = :recordId', payments[0].Id)
+					.get('Status__c'),
 				'The payment is owed again.'
 			);
 			Assert.areEqual(
@@ -383,7 +388,7 @@ private class DonationMatcherTest {
 		System.runAs(TestUsers.adminWith('Giving_Admin')) {
 			Contact ana = GivingTestDataFactory.insertHouseholdContact('Ramirez', 'Ana', 'Ramirez');
 			pledge(ana.Id, new Map<Integer, Decimal>{ 15 => 100 });
-			Import_Batch__c recorded = new Import_Batch__c(
+			Data_Job__c recorded = new Data_Job__c(
 				Processor_Settings_JSON__c = new DonationMatcher(template(DonationMatcher.MATCH_OR_CREATE, 3, 0))
 					.record()
 			);
@@ -395,8 +400,8 @@ private class DonationMatcherTest {
 
 			System.runAs(maria()) {
 				DonationMatcher.forRun(recorded, now, false).match(heldToTheRecord);
-				DonationMatcher.forRun(new Import_Batch__c(), now, false).match(noRecord);
-				DonationMatcher.forRun(new Import_Batch__c(Processor_Settings_JSON__c = 'not a record'), now, false)
+				DonationMatcher.forRun(new Data_Job__c(), now, false).match(noRecord);
+				DonationMatcher.forRun(new Data_Job__c(Processor_Settings_JSON__c = 'not a record'), now, false)
 					.match(unreadable);
 			}
 
@@ -430,7 +435,7 @@ private class DonationMatcherTest {
 				new Contact(FirstName = 'Ana', LastName = 'Ramirez', Email = 'ana@example.org')
 			);
 			insert ana;
-			List<Installment__c> payments = pledge(ana.Id, new Map<Integer, Decimal>{ 14 => 100 });
+			List<Scheduled_Payment__c> payments = pledge(ana.Id, new Map<Integer, Decimal>{ 14 => 100 });
 			// Maria imports and owns the pledge, from `pledge`.
 			User importer = maria();
 			ImportMapping mapping = new ImportMapping();
@@ -448,9 +453,9 @@ private class DonationMatcherTest {
 				mapping.serialize(),
 				ImportTemplateService.RULE_EMAIL
 			);
-			Import_Batch__c batch = ImportTestDataFactory.batch(template);
+			Data_Job__c batch = ImportTestDataFactory.batch(template);
 			ImportTestDataFactory.rows(batch, new List<Map<String, String>>{ row });
-			Import_Batch__c afterDryRun;
+			Data_Job__c afterDryRun;
 
 			System.runAs(importer) {
 				Test.startTest();
@@ -467,7 +472,7 @@ private class DonationMatcherTest {
 			Import_Row__c after = [
 				SELECT Status__c, Error_Message__c, Gift_Id__c
 				FROM Import_Row__c
-				WHERE Import_Batch__c = :batch.Id
+				WHERE Data_Job__c = :batch.Id
 			];
 			Assert.areEqual(
 				ImportRowProcessor.STATUS_CREATED,
@@ -476,8 +481,8 @@ private class DonationMatcherTest {
 			);
 			Assert.areEqual(
 				payments[0].Id,
-				asMaria('SELECT Installment__c FROM Gift__c WHERE Id = :recordId', after.Gift_Id__c)
-					.get('Installment__c'),
+				asMaria('SELECT Scheduled_Payment__c FROM Gift__c WHERE Id = :recordId', after.Gift_Id__c)
+					.get('Scheduled_Payment__c'),
 				'The commit matched as the dry run showed.'
 			);
 		}
@@ -506,7 +511,7 @@ private class DonationMatcherTest {
 				mapping.serialize(),
 				ImportTemplateService.RULE_EMAIL
 			);
-			Import_Batch__c batch = ImportTestDataFactory.batch(template);
+			Data_Job__c batch = ImportTestDataFactory.batch(template);
 			ImportTestDataFactory.rows(batch, new List<Map<String, String>>{ row });
 			String first;
 			String second;
@@ -530,7 +535,7 @@ private class DonationMatcherTest {
 			Assert.isTrue(second.contains('"matchDateWindowDays":3'), 'Window and all: ' + second);
 			Assert.areEqual(
 				ImportRowProcessor.STATUS_REJECTED,
-				[SELECT Status__c FROM Import_Row__c WHERE Import_Batch__c = :batch.Id].Status__c,
+				[SELECT Status__c FROM Import_Row__c WHERE Data_Job__c = :batch.Id].Status__c,
 				'And the second dry run showed Match only refusing the gift with no payment.'
 			);
 		}

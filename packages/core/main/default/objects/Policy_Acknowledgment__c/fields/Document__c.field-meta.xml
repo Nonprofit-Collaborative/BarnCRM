@@ -5,7 +5,7 @@
   <externalId>false</externalId>
   <inlineHelpText>The document to acknowledge.</inlineHelpText>
   <label>Document</label>
-  <referenceTo>Hub_Document__c</referenceTo>
+  <referenceTo>Library_Document__c</referenceTo>
   <relationshipLabel>Policy Acknowledgments</relationshipLabel>
   <relationshipName>Policy_Acknowledgments</relationshipName>
   <required>true</required>

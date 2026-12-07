@@ -156,10 +156,10 @@ public with sharing class ScholarshipAwards {
 			throw Scholarships.refuse(BarnHelp.text('Scholarships', 'Scholarships_Schedule_Invalid'));
 		}
 		String payee = row.Organization__r?.Name ?? row.Contact__r?.Name;
-		List<Award_Payment__c> payments = new List<Award_Payment__c>();
+		List<Disbursement__c> payments = new List<Disbursement__c>();
 		for (Integer i = 0; i < count; i++) {
 			payments.add(
-				new Award_Payment__c(
+				new Disbursement__c(
 					Award__c = awardId,
 					Amount__c = i == count - 1 ? left - each * (count - 1) : each,
 					Scheduled_Date__c = firstDate.addMonths(i * Math.max(0, monthsApart ?? 1)),
@@ -177,7 +177,7 @@ public with sharing class ScholarshipAwards {
 
 	/** Mark Paid; the trigger handler refuses it without Manage Scholarships or with a condition open. */
 	public static void markPaid(Id paymentId, Date paidOn, String method, String reference) {
-		update as user new Award_Payment__c(
+		update as user new Disbursement__c(
 			Id = paymentId,
 			Status__c = PAID,
 			Paid_Date__c = paidOn ?? Date.today(),
@@ -236,11 +236,11 @@ public with sharing class ScholarshipAwards {
 	}
 
 	/** The disbursements the panel, the export and the home page show, in user mode. */
-	private static List<Award_Payment__c> paymentRows(String condition, Map<String, Object> binds) {
-		return (List<Award_Payment__c>) Database.queryWithBinds(
+	private static List<Disbursement__c> paymentRows(String condition, Map<String, Object> binds) {
+		return (List<Disbursement__c>) Database.queryWithBinds(
 			'SELECT Id, Name, Award__c, Award__r.Name, Award__r.Contact__r.Name, Award__r.Organization__r.Name, ' +
 				'Award__r.Cycle__r.Name, Award__r.Cycle__r.Program__r.Name, Payee_Name__c, Amount__c, Status__c, ' +
-				'Scheduled_Date__c, Paid_Date__c, Payment_Method__c, Reference__c FROM Award_Payment__c WHERE ' +
+				'Scheduled_Date__c, Paid_Date__c, Payment_Method__c, Reference__c FROM Disbursement__c WHERE ' +
 				condition,
 			binds,
 			AccessLevel.USER_MODE
@@ -257,7 +257,7 @@ public with sharing class ScholarshipAwards {
 			throw Scholarships.refuse(BarnHelp.text('Scholarships', 'Scholarships_Export_Range'));
 		}
 		// One row past the cap (readUpTo) tells a complete file from a cut one.
-		List<Award_Payment__c> rows = paymentRows(
+		List<Disbursement__c> rows = paymentRows(
 			'Status__c != \'Cancelled\' AND ((Paid_Date__c >= :fromDate AND Paid_Date__c <= :toDate) OR ' +
 				'(Status__c = :scheduled AND Scheduled_Date__c >= :fromDate AND Scheduled_Date__c <= :toDate)) ' +
 				'ORDER BY Scheduled_Date__c, Name LIMIT :readUpTo',
@@ -273,9 +273,9 @@ public with sharing class ScholarshipAwards {
 				BarnHelp.text('Scholarships', 'Scholarships_Export_TooMany', new List<Object>{ maxRows.format() })
 			);
 		}
-		List<Award_Payment__c> stamped = new List<Award_Payment__c>();
-		for (Award_Payment__c row : rows) {
-			stamped.add(new Award_Payment__c(Id = row.Id, Exported_Date__c = Date.today()));
+		List<Disbursement__c> stamped = new List<Disbursement__c>();
+		for (Disbursement__c row : rows) {
+			stamped.add(new Disbursement__c(Id = row.Id, Exported_Date__c = Date.today()));
 		}
 		List<Payment> out = toPayments(rows);
 		update as user stamped;
@@ -318,14 +318,14 @@ public with sharing class ScholarshipAwards {
 		return holding != null && (holding.contains(awardId) || holding.contains(paymentId));
 	}
 
-	private static List<Payment> toPayments(List<Award_Payment__c> rows) {
+	private static List<Payment> toPayments(List<Disbursement__c> rows) {
 		Set<Id> awardIds = new Set<Id>();
-		for (Award_Payment__c row : rows) {
+		for (Disbursement__c row : rows) {
 			awardIds.add(row.Award__c);
 		}
 		Map<Id, Set<Id>> heldBack = held(awardIds);
 		List<Payment> out = new List<Payment>();
-		for (Award_Payment__c row : rows) {
+		for (Disbursement__c row : rows) {
 			Payment one = new Payment();
 			one.id = row.Id;
 			one.name = row.Name;

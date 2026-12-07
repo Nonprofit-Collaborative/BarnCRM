@@ -194,9 +194,9 @@ private class ImportControllerTest {
 			Test.stopTest();
 
 			Assert.isNotNull(view.id, 'The batch was created.');
-			Import_Batch__c saved = [
+			Data_Job__c saved = [
 				SELECT Expected_Count__c, Expected_Amount__c
-				FROM Import_Batch__c
+				FROM Data_Job__c
 				WHERE Id = :view.id
 			];
 			Assert.areEqual(12, saved.Expected_Count__c, 'With the control totals typed in.');
@@ -264,8 +264,8 @@ private class ImportControllerTest {
 	static void aRunningCommitIsAskedAboutOnce() {
 		System.runAs(TestUsers.admin()) {
 			Import_Template__c template = permittedTemplate();
-			Import_Batch__c batch = ImportTestDataFactory.batch(template);
-			update as system new Import_Batch__c(
+			Data_Job__c batch = ImportTestDataFactory.batch(template);
+			update as system new Data_Job__c(
 				Id = batch.Id,
 				Status__c = ImportBatchService.STATUS_COMMITTING,
 				Is_Dry_Run__c = false,
@@ -295,7 +295,7 @@ private class ImportControllerTest {
 	static void stagesRowsFromTheBrowserPage() {
 		System.runAs(TestUsers.admin()) {
 			Import_Template__c template = permittedTemplate();
-			Import_Batch__c batch = ImportTestDataFactory.batch(template);
+			Data_Job__c batch = ImportTestDataFactory.batch(template);
 			String rowsJson = JSON.serialize(
 				new List<Map<String, String>>{
 					ImportTestDataFactory.donorRow('Ana', 'Ramirez', 'ana@example.org', null)
@@ -315,7 +315,7 @@ private class ImportControllerTest {
 	static void runsADryRunAndReportsTheBatchBack() {
 		System.runAs(TestUsers.admin()) {
 			Import_Template__c template = permittedTemplate();
-			Import_Batch__c batch = ImportTestDataFactory.batch(template);
+			Data_Job__c batch = ImportTestDataFactory.batch(template);
 			ImportTestDataFactory.rows(
 				batch,
 				new List<Map<String, String>>{
@@ -341,7 +341,7 @@ private class ImportControllerTest {
 	static void returnsRejectedRowsForTheExceptionsFile() {
 		System.runAs(TestUsers.admin()) {
 			Import_Template__c template = permittedTemplate();
-			Import_Batch__c batch = ImportTestDataFactory.batch(template);
+			Data_Job__c batch = ImportTestDataFactory.batch(template);
 			List<Import_Row__c> rows = ImportTestDataFactory.rows(
 				batch,
 				new List<Map<String, String>>{
@@ -387,7 +387,7 @@ private class ImportControllerTest {
 	static void readsEveryRejectedRowThroughTheCursor() {
 		System.runAs(TestUsers.admin()) {
 			Import_Template__c template = permittedTemplate();
-			Import_Batch__c batch = ImportTestDataFactory.batch(template);
+			Data_Job__c batch = ImportTestDataFactory.batch(template);
 			List<Import_Row__c> staged = new List<Import_Row__c>();
 			Integer expectedRejected = 0;
 			for (Integer i = 0; i < 2400; i++) {
@@ -395,7 +395,7 @@ private class ImportControllerTest {
 				expectedRejected += rejected ? 1 : 0;
 				staged.add(
 					new Import_Row__c(
-						Import_Batch__c = batch.Id,
+						Data_Job__c = batch.Id,
 						Row_Number__c = i + 2,
 						Raw_Values_JSON__c = '{"Last Name":"Row ' + i + '"}',
 						Status__c = rejected ? ImportRowProcessor.STATUS_REJECTED : ImportRowProcessor.STATUS_PENDING,
@@ -462,7 +462,7 @@ private class ImportControllerTest {
 	static void givesEveryRowItsOutcomeAndRecordIdsForTheResultsFile() {
 		System.runAs(TestUsers.admin()) {
 			Import_Template__c template = permittedTemplate();
-			Import_Batch__c batch = ImportTestDataFactory.batch(template);
+			Data_Job__c batch = ImportTestDataFactory.batch(template);
 			List<Map<String, String>> values = new List<Map<String, String>>();
 			for (Integer i = 0; i < 199; i++) {
 				values.add(
@@ -510,10 +510,10 @@ private class ImportControllerTest {
 	@IsTest
 	static void givesARowTheRecordALoadOfOneObjectResultedIn() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c batch = ImportTestDataFactory.batch(permittedTemplate());
+			Data_Job__c batch = ImportTestDataFactory.batch(permittedTemplate());
 			String recordId = String.valueOf(batch.Id);
 			insert new Import_Row__c(
-				Import_Batch__c = batch.Id,
+				Data_Job__c = batch.Id,
 				Row_Number__c = 2,
 				Raw_Values_JSON__c = '{"Name":"Session 1"}',
 				Status__c = ImportRowProcessor.STATUS_UPDATED,
@@ -532,12 +532,12 @@ private class ImportControllerTest {
 	static void holdsAPageBetweenOneRowAndTheCursorPageLimit() {
 		System.runAs(TestUsers.admin()) {
 			Import_Template__c template = permittedTemplate();
-			Import_Batch__c batch = ImportTestDataFactory.batch(template);
+			Data_Job__c batch = ImportTestDataFactory.batch(template);
 			List<Import_Row__c> staged = new List<Import_Row__c>();
 			for (Integer i = 0; i < 2100; i++) {
 				staged.add(
 					new Import_Row__c(
-						Import_Batch__c = batch.Id,
+						Data_Job__c = batch.Id,
 						Row_Number__c = i + 2,
 						Status__c = ImportRowProcessor.STATUS_REJECTED
 					)
@@ -626,7 +626,7 @@ private class ImportControllerTest {
 				ImportTestDataFactory.donorMapping(),
 				ImportTemplateService.RULE_EMAIL
 			);
-			Import_Batch__c batch = ImportTestDataFactory.batch(template);
+			Data_Job__c batch = ImportTestDataFactory.batch(template);
 			Datetime started = Datetime.now().addMinutes(-10);
 			batch.Started_At__c = started;
 			update batch;
@@ -683,21 +683,21 @@ private class ImportControllerTest {
 		}
 	}
 
-	private static Import_Batch__c committedBatch() {
-		Import_Batch__c batch = ImportTestDataFactory.batch(permittedTemplate());
+	private static Data_Job__c committedBatch() {
+		Data_Job__c batch = ImportTestDataFactory.batch(permittedTemplate());
 		batch.Is_Dry_Run__c = false;
 		batch.Status__c = ImportBatchService.STATUS_COMPLETE;
 		batch.Completed_At__c = Datetime.now().addMinutes(1);
 		batch.Undo_Deadline__c = Datetime.now().addDays(30);
 		update batch;
-		insert TestDataFactory.person(new Contact(LastName = 'Ramirez', Created_By_Import_Batch__c = batch.Id));
+		insert TestDataFactory.person(new Contact(LastName = 'Ramirez', Created_By_Data_Job__c = batch.Id));
 		return batch;
 	}
 
 	@IsTest
 	static void previewsAnUndoThenStartsIt() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c batch = committedBatch();
+			Data_Job__c batch = committedBatch();
 			Assert.isTrue(ImportController.getBatch(batch.Id).canUndo, 'The list offers Undo.');
 
 			ImportUndoService.Preview view = ImportController.previewUndo(batch.Id);
@@ -718,7 +718,7 @@ private class ImportControllerTest {
 	@IsTest
 	static void undoNeedsThePermission() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c batch = committedBatch();
+			Data_Job__c batch = committedBatch();
 			ImportController.permissionOverride = false;
 			try {
 				ImportController.previewUndo(batch.Id);

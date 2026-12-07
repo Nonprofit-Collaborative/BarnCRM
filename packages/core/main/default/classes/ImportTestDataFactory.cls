@@ -99,9 +99,9 @@ public class ImportTestDataFactory {
 	 * give a record type the test user's does not.
 	 */
 	@NamespaceAccessible
-	public static Import_Batch__c batch(Import_Template__c template) {
+	public static Data_Job__c batch(Import_Template__c template) {
 		AccountKindsTestData.useRecordTypeTheUserCanUse();
-		Import_Batch__c batch = new Import_Batch__c(
+		Data_Job__c batch = new Data_Job__c(
 			Import_Template__c = template.Id,
 			File_Name__c = 'donors.csv',
 			Status__c = ImportBatchService.STATUS_DRAFT,
@@ -126,12 +126,12 @@ public class ImportTestDataFactory {
 	 * a row's status and saved the inserted record was refused for a field it never touched.
 	 */
 	@NamespaceAccessible
-	public static List<Import_Row__c> rows(Import_Batch__c batch, List<Map<String, String>> values) {
+	public static List<Import_Row__c> rows(Data_Job__c batch, List<Map<String, String>> values) {
 		List<Import_Row__c> staged = new List<Import_Row__c>();
 		for (Integer i = 0; i < values.size(); i++) {
 			staged.add(
 				new Import_Row__c(
-					Import_Batch__c = batch.Id,
+					Data_Job__c = batch.Id,
 					Row_Number__c = i + 2,
 					Raw_Values_JSON__c = JSON.serialize(values[i]),
 					Status__c = ImportRowProcessor.STATUS_PENDING
@@ -175,7 +175,7 @@ public class ImportTestDataFactory {
 				Gift_Id__c,
 				Soft_Credit_Id__c
 			FROM Import_Row__c
-			WHERE Import_Batch__c = :batchId
+			WHERE Data_Job__c = :batchId
 			WITH SYSTEM_MODE
 			ORDER BY Row_Number__c ASC
 		];

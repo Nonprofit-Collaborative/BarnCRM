@@ -237,7 +237,7 @@
     <fields>Amount__c</fields>
     <fields>Entry_Date__c</fields>
     <fields>Description__c</fields>
-    <relatedList>Grant_Fund_Entry__c.Grant__c</relatedList>
+    <relatedList>Restricted_Fund_Entry__c.Grant__c</relatedList>
     <sortField>Entry_Date__c</sortField>
     <sortOrder>Asc</sortOrder>
   </relatedLists>

@@ -71,7 +71,7 @@ private class ConnectorFlowActionsTest {
 			'Said in plain words'
 		);
 		Assert.isTrue(queued[0].queued, 'Queued for a holder of the permission');
-		Assert.areEqual(1, [SELECT COUNT() FROM Connector_Run__c WITH SYSTEM_MODE], 'One run only');
+		Assert.areEqual(1, [SELECT COUNT() FROM Integration_Builder_Run__c WITH SYSTEM_MODE], 'One run only');
 	}
 
 	@IsTest
@@ -103,9 +103,9 @@ private class ConnectorFlowActionsTest {
 			results[0].message,
 			'Says how many were left out'
 		);
-		Connector_Run__c run = [
+		Integration_Builder_Run__c run = [
 			SELECT Input_JSON__c
-			FROM Connector_Run__c
+			FROM Integration_Builder_Run__c
 			WHERE Id = :results[0].runId
 			WITH SYSTEM_MODE
 		];
@@ -149,9 +149,9 @@ private class ConnectorFlowActionsTest {
 			Test.stopTest();
 
 			Assert.isTrue(results[0].queued);
-			Connector_Run__c run = [
+			Integration_Builder_Run__c run = [
 				SELECT Started_By__c, Ran_As__c, Input_JSON__c
-				FROM Connector_Run__c
+				FROM Integration_Builder_Run__c
 				WHERE Id = :results[0].runId
 				WITH SYSTEM_MODE
 			];

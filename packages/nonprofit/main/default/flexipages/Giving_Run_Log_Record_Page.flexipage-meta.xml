@@ -252,7 +252,7 @@
         </componentInstanceProperties>
         <componentInstanceProperties>
           <name>parentFieldApiName</name>
-          <value>Merge_Journal__c.Id</value>
+          <value>Job_Run__c.Id</value>
         </componentInstanceProperties>
         <componentInstanceProperties>
           <name>relatedListApiName</name>
@@ -314,7 +314,7 @@
         </componentInstanceProperties>
         <componentInstanceProperties>
           <name>parentFieldApiName</name>
-          <value>Merge_Journal__c.Id</value>
+          <value>Job_Run__c.Id</value>
         </componentInstanceProperties>
         <componentInstanceProperties>
           <name>relatedListApiName</name>
@@ -372,7 +372,7 @@
     <type>Region</type>
   </flexiPageRegions>
   <masterLabel>Giving Job Run Record Page</masterLabel>
-  <sobjectType>Merge_Journal__c</sobjectType>
+  <sobjectType>Job_Run__c</sobjectType>
   <template>
     <name>flexipage:recordHomeSingleColTemplateDesktop</name>
   </template>

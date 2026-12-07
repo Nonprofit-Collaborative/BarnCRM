@@ -1,5 +1,5 @@
 /**
- * All SOQL against `Gift_Batch__c` and `Gift_Batch_Row__c`. Every query runs in user
+ * All SOQL against `Gift_Batch__c` and `Gift_Batch_Line__c`. Every query runs in user
  * mode, so a person only reads the batches and lines they may read.
  *
  * The entered total is summed from the lines rather than stored, because a stored copy of the one sum this feature checks is a second place for it
@@ -50,8 +50,8 @@ public with sharing class GiftBatchSelector {
 	public static Boolean canEdit(Id batchId) {
 		if (
 			batchId == null ||
-			!Schema.SObjectType.Gift_Batch_Row__c.isCreateable() ||
-			!Schema.SObjectType.Gift_Batch_Row__c.isUpdateable()
+			!Schema.SObjectType.Gift_Batch_Line__c.isCreateable() ||
+			!Schema.SObjectType.Gift_Batch_Line__c.isUpdateable()
 		) {
 			return false;
 		}
@@ -66,7 +66,7 @@ public with sharing class GiftBatchSelector {
 	}
 
 	/** The lines of one batch, in the order they were entered, with the gift each produced. */
-	public static List<Gift_Batch_Row__c> selectRows(Id batchId) {
+	public static List<Gift_Batch_Line__c> selectRows(Id batchId) {
 		return [
 			SELECT
 				Id,
@@ -79,10 +79,10 @@ public with sharing class GiftBatchSelector {
 				Payment_Reference__c,
 				Fund__c,
 				Appeal__c,
-				Installment__c,
+				Scheduled_Payment__c,
 				Gift__c,
 				Gift__r.Name
-			FROM Gift_Batch_Row__c
+			FROM Gift_Batch_Line__c
 			WHERE Gift_Batch__c = :batchId
 			WITH USER_MODE
 			ORDER BY Name ASC

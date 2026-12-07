@@ -97,7 +97,7 @@ public with sharing class CommitmentController {
 		try {
 			List<InstallmentRow> rows = new List<InstallmentRow>();
 			for (
-				Installment__c installment : new InstallmentSelector()
+				Scheduled_Payment__c installment : new InstallmentSelector()
 					.selectByCommitmentIds(new Set<Id>{ commitmentId })
 			) {
 				rows.add(toRow(installment));
@@ -117,7 +117,7 @@ public with sharing class CommitmentController {
 				);
 			}
 			schedule.canChange = canChange(commitmentId);
-			schedule.canGenerate = schedule.canChange && Schema.SObjectType.Installment__c.isCreateable();
+			schedule.canGenerate = schedule.canChange && Schema.SObjectType.Scheduled_Payment__c.isCreateable();
 			return schedule;
 		} catch (AuraHandledException alreadyHandled) {
 			throw alreadyHandled;
@@ -155,12 +155,12 @@ public with sharing class CommitmentController {
 				Start_Date__c = input.startDate,
 				End_Date__c = input.endDate,
 				Expected_Total__c = input.expectedTotal,
-				Installments_Planned__c = input.installmentsPlanned
+				Payments_Planned__c = input.installmentsPlanned
 			);
 			// The preview shows the schedule the save will make, total filled in the same way.
 			CommitmentService.fillExpectedTotals(new List<Commitment__c>{ draft });
 			List<InstallmentRow> rows = new List<InstallmentRow>();
-			for (Installment__c installment : CommitmentService.buildSchedule(draft)) {
+			for (Scheduled_Payment__c installment : CommitmentService.buildSchedule(draft)) {
 				rows.add(toRow(installment));
 			}
 			return new SchedulePreview(rows, false);
@@ -179,7 +179,7 @@ public with sharing class CommitmentController {
 		if (commitmentId == null) {
 			throw UserErrors.message(BarnHelp.text('Giving', 'Giving_Commitment_NotFound'));
 		}
-		if (!canChange(commitmentId) || !Schema.SObjectType.Installment__c.isCreateable()) {
+		if (!canChange(commitmentId) || !Schema.SObjectType.Scheduled_Payment__c.isCreateable()) {
 			throw UserErrors.message(BarnHelp.text('Giving', 'Giving_Commitment_NoPermission'));
 		}
 		try {
@@ -274,7 +274,7 @@ public with sharing class CommitmentController {
 			.isEmpty();
 	}
 
-	private static InstallmentRow toRow(Installment__c installment) {
+	private static InstallmentRow toRow(Scheduled_Payment__c installment) {
 		InstallmentRow row = new InstallmentRow();
 		row.recordId = installment.Id;
 		row.sequence = installment.Sequence__c == null ? null : installment.Sequence__c.intValue();

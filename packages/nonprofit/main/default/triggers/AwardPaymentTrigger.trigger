@@ -1,9 +1,9 @@
 /**
- * One trigger for Award_Payment__c. It does nothing itself: the Core dispatcher reads the
+ * One trigger for Disbursement__c. It does nothing itself: the Core dispatcher reads the
  * automation registry and runs the handlers registered for this object, in order, each of them
  * bypassable from the settings console unless its row always runs.
  */
-trigger AwardPaymentTrigger on Award_Payment__c(
+trigger AwardPaymentTrigger on Disbursement__c(
 	before insert,
 	before update,
 	before delete,
@@ -12,5 +12,5 @@ trigger AwardPaymentTrigger on Award_Payment__c(
 	after delete,
 	after undelete
 ) {
-	TriggerDispatcher.run('Award_Payment__c');
+	TriggerDispatcher.run('Disbursement__c');
 }

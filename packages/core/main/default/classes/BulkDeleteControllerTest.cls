@@ -122,7 +122,7 @@ private class BulkDeleteControllerTest {
 		System.runAs(TestUsers.admin()) {
 			makeVolunteers(200);
 			System.runAs(deleter()) {
-				Import_Batch__c created = BulkDeleteService.createJob(BulkDeleteService.plan(VOLUNTEERS), 200, 200);
+				Data_Job__c created = BulkDeleteService.createJob(BulkDeleteService.plan(VOLUNTEERS), 200, 200);
 				BulkDeleteBatch job = new BulkDeleteBatch(created.Id);
 				List<SObject> scope = new List<SObject>();
 				Database.QueryLocatorIterator records = job.start(null).iterator();

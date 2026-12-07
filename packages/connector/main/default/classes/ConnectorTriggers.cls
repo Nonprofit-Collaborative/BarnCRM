@@ -18,11 +18,11 @@ public inherited sharing class ConnectorTriggers {
 	private static final Date A_MONDAY = Date.newInstance(1900, 1, 1);
 	private static TimeZone zone;
 
-	private Connector_Recipe__c recipe;
+	private Integration_Builder_Recipe__c recipe;
 	private Map<String, Object> starter;
 	private Set<Id> identities;
 
-	public ConnectorTriggers(Connector_Recipe__c recipe, Map<String, Object> starter, Set<Id> identities) {
+	public ConnectorTriggers(Integration_Builder_Recipe__c recipe, Map<String, Object> starter, Set<Id> identities) {
 		this.recipe = recipe;
 		this.starter = starter;
 		this.identities = identities;
@@ -111,8 +111,12 @@ public inherited sharing class ConnectorTriggers {
 	}
 
 	/** A Queued run of the recipe's published version, as the clock starts it. */
-	public static Connector_Run__c newRun(Connector_Recipe__c recipe, String startedBy, String inputJson) {
-		return new Connector_Run__c(
+	public static Integration_Builder_Run__c newRun(
+		Integration_Builder_Recipe__c recipe,
+		String startedBy,
+		String inputJson
+	) {
+		return new Integration_Builder_Run__c(
 			Recipe__c = recipe.Id,
 			Status__c = ConnectorRunStore.QUEUED,
 			Started_By__c = startedBy,
@@ -140,7 +144,7 @@ public inherited sharing class ConnectorTriggers {
 	 * record read. Records last changed by a recipe identity are skipped when Ignore Own Changes
 	 * is on (the loop guard).
 	 */
-	public List<Connector_Run__c> poll() {
+	public List<Integration_Builder_Run__c> poll() {
 		AccessLevel access = recipe.Run_As__c == ConnectorRecipes.RUN_AS_SYSTEM
 			? AccessLevel.SYSTEM_MODE
 			: AccessLevel.USER_MODE;
@@ -179,15 +183,15 @@ public inherited sharing class ConnectorTriggers {
 			', Id LIMIT :cnMost';
 		List<SObject> rows = Database.queryWithBinds(soql, binds, access);
 		if (rows.isEmpty()) {
-			return new List<Connector_Run__c>();
+			return new List<Integration_Builder_Run__c>();
 		}
 		SObject last = rows[rows.size() - 1];
 		recipe.Watermark__c = watermark((Datetime) last.get(stamp), last.Id);
 		return runsFor(rows);
 	}
 
-	private List<Connector_Run__c> runsFor(List<SObject> rows) {
-		List<Connector_Run__c> runs = new List<Connector_Run__c>();
+	private List<Integration_Builder_Run__c> runsFor(List<SObject> rows) {
+		List<Integration_Builder_Run__c> runs = new List<Integration_Builder_Run__c>();
 		List<Object> records = (List<Object>) JSON.deserializeUntyped(JSON.serialize(rows));
 		if (text(starter.get('mode')) != 'batch') {
 			for (Object raw : records) {
@@ -217,7 +221,7 @@ public inherited sharing class ConnectorTriggers {
 		return runs;
 	}
 
-	private Connector_Run__c batchRun(List<Object> chunk) {
+	private Integration_Builder_Run__c batchRun(List<Object> chunk) {
 		List<Object> ids = new List<Object>();
 		for (Object record : chunk) {
 			ids.add(ConnectorRecipeDocument.mapOf(record).get('Id'));

@@ -104,7 +104,7 @@ public with sharing class ConnectorBackupDestination implements OffPlatformDesti
 	/** Smaller parts when the destination sends metadata (a multipart body); else Core's own size. */
 	public Integer partChars() {
 		try {
-			Connector_Connection__c row = currentRow();
+			Integration_Builder_Connection__c row = currentRow();
 			return row == null || String.isBlank(parse(row.Backup_JSON__c).metadata) ? null : MULTIPART_PART_CHARS;
 		} catch (Exception unreadable) {
 			return null;
@@ -116,7 +116,7 @@ public with sharing class ConnectorBackupDestination implements OffPlatformDesti
 	 * outside the page cannot send a merge field, a query or a sign-in header.
 	 */
 	public String send(String fileName, Blob body) {
-		Connector_Connection__c row = currentRow();
+		Integration_Builder_Connection__c row = currentRow();
 		if (row == null) {
 			return notReady();
 		}
@@ -237,7 +237,7 @@ public with sharing class ConnectorBackupDestination implements OffPlatformDesti
 		ConnectorConnections.requireManager();
 		Setup result = new Setup();
 		result.canWrite = ConnectorConnections.canWrite();
-		Connector_Connection__c row = currentRow();
+		Integration_Builder_Connection__c row = currentRow();
 		if (row != null) {
 			result.name = row.Name;
 			result.settings = parse(row.Backup_JSON__c);
@@ -251,9 +251,9 @@ public with sharing class ConnectorBackupDestination implements OffPlatformDesti
 		ConnectorConnections.requireWriter();
 		ConnectorOrg.Pair pair = ConnectorConnections.owned(name);
 		Settings settings = checked(method, path, headersOf(headerLines), metadata);
-		List<Connector_Connection__c> changed = new List<Connector_Connection__c>();
-		Connector_Connection__c target;
-		for (Connector_Connection__c row : rowsWithSettingsOr(pair.name)) {
+		List<Integration_Builder_Connection__c> changed = new List<Integration_Builder_Connection__c>();
+		Integration_Builder_Connection__c target;
+		for (Integration_Builder_Connection__c row : rowsWithSettingsOr(pair.name)) {
 			if (row.Name == pair.name) {
 				target = row;
 			} else {
@@ -261,7 +261,7 @@ public with sharing class ConnectorBackupDestination implements OffPlatformDesti
 				changed.add(row);
 			}
 		}
-		target = target == null ? new Connector_Connection__c(Name = pair.name) : target;
+		target = target == null ? new Integration_Builder_Connection__c(Name = pair.name) : target;
 		target.Backup_JSON__c = JSON.serialize(settings);
 		Database.update(changed, AccessLevel.SYSTEM_MODE);
 		Database.upsert(target, AccessLevel.SYSTEM_MODE);
@@ -270,8 +270,8 @@ public with sharing class ConnectorBackupDestination implements OffPlatformDesti
 	/** No connection is the backup destination any more. */
 	public static void stop() {
 		ConnectorConnections.requireWriter();
-		List<Connector_Connection__c> rows = rowsWithSettingsOr(null);
-		for (Connector_Connection__c row : rows) {
+		List<Integration_Builder_Connection__c> rows = rowsWithSettingsOr(null);
+		for (Integration_Builder_Connection__c row : rows) {
 			row.Backup_JSON__c = null;
 		}
 		Database.update(rows, AccessLevel.SYSTEM_MODE);
@@ -415,16 +415,16 @@ public with sharing class ConnectorBackupDestination implements OffPlatformDesti
 	}
 
 	/** The destination's row, or null when no connection is the backup destination. */
-	private static Connector_Connection__c currentRow() {
-		List<Connector_Connection__c> rows = rowsWithSettingsOr(null);
+	private static Integration_Builder_Connection__c currentRow() {
+		List<Integration_Builder_Connection__c> rows = rowsWithSettingsOr(null);
 		return rows.isEmpty() ? null : rows[0];
 	}
 
-	private static List<Connector_Connection__c> rowsWithSettingsOr(String name) {
-		List<Connector_Connection__c> result = new List<Connector_Connection__c>();
-		for (Connector_Connection__c row : [
+	private static List<Integration_Builder_Connection__c> rowsWithSettingsOr(String name) {
+		List<Integration_Builder_Connection__c> result = new List<Integration_Builder_Connection__c>();
+		for (Integration_Builder_Connection__c row : [
 			SELECT Id, Name, Backup_JSON__c
-			FROM Connector_Connection__c
+			FROM Integration_Builder_Connection__c
 			WITH SYSTEM_MODE
 			ORDER BY LastModifiedDate DESC
 			LIMIT 200

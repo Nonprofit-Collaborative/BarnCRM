@@ -1,5 +1,5 @@
 /**
- * Tests for the record-level rules on Commitment__c and Installment__c: the household is
+ * Tests for the record-level rules on Commitment__c and Scheduled_Payment__c: the household is
  * derived from the donor, a schedule change rebuilds the unpaid payments, and a commitment
  * or a payment that has been paid cannot be deleted.
  */
@@ -30,7 +30,7 @@ private class CommitmentTriggerHandlerTest {
 			Frequency__c = 'Monthly',
 			Start_Date__c = Date.today(),
 			Expected_Total__c = 300,
-			Installments_Planned__c = 3
+			Payments_Planned__c = 3
 		);
 	}
 
@@ -74,7 +74,7 @@ private class CommitmentTriggerHandlerTest {
 
 			Assert.areEqual(
 				3,
-				[SELECT COUNT() FROM Installment__c WHERE Commitment__c = :pledge.Id],
+				[SELECT COUNT() FROM Scheduled_Payment__c WHERE Commitment__c = :pledge.Id],
 				'Saving a commitment generates its payments without anyone asking.'
 			);
 		}
@@ -96,9 +96,9 @@ private class CommitmentTriggerHandlerTest {
 			new CommitmentTriggerHandler().onAfterUpdate(new List<Commitment__c>{ pledge }, oldMap);
 			Test.stopTest();
 
-			List<Installment__c> schedule = [
+			List<Scheduled_Payment__c> schedule = [
 				SELECT Due_Date__c
-				FROM Installment__c
+				FROM Scheduled_Payment__c
 				WHERE Commitment__c = :pledge.Id
 				ORDER BY Sequence__c
 			];
@@ -117,9 +117,9 @@ private class CommitmentTriggerHandlerTest {
 			Commitment__c pledge = pledgeFor(person.Id);
 			insert pledge;
 			CommitmentService.generateInstallments(new Set<Id>{ pledge.Id });
-			Installment__c first = [
+			Scheduled_Payment__c first = [
 				SELECT Id, Commitment__c, Paid_Amount__c
-				FROM Installment__c
+				FROM Scheduled_Payment__c
 				WHERE Commitment__c = :pledge.Id
 				ORDER BY Sequence__c
 				LIMIT 1
@@ -131,7 +131,7 @@ private class CommitmentTriggerHandlerTest {
 				Type__c = 'Check',
 				Status__c = 'Received',
 				Commitment__c = pledge.Id,
-				Installment__c = first.Id
+				Scheduled_Payment__c = first.Id
 			);
 
 			Boolean blocked = false;
@@ -154,9 +154,9 @@ private class CommitmentTriggerHandlerTest {
 			Commitment__c pledge = pledgeFor(person.Id);
 			insert pledge;
 			CommitmentService.generateInstallments(new Set<Id>{ pledge.Id });
-			Installment__c first = [
+			Scheduled_Payment__c first = [
 				SELECT Id, Paid_Amount__c
-				FROM Installment__c
+				FROM Scheduled_Payment__c
 				WHERE Commitment__c = :pledge.Id
 				ORDER BY Sequence__c
 				LIMIT 1
@@ -168,7 +168,7 @@ private class CommitmentTriggerHandlerTest {
 				Type__c = 'Check',
 				Status__c = 'Received',
 				Commitment__c = pledge.Id,
-				Installment__c = first.Id
+				Scheduled_Payment__c = first.Id
 			);
 
 			Boolean blocked = false;
@@ -224,7 +224,7 @@ private class CommitmentTriggerHandlerTest {
 			Commitment__c recurring = pledgeFor(person.Id);
 			recurring.Type__c = 'Recurring';
 			recurring.Expected_Total__c = null;
-			recurring.Installments_Planned__c = null;
+			recurring.Payments_Planned__c = null;
 
 			Test.startTest();
 			Database.insert(pledges, AccessLevel.USER_MODE);
@@ -308,7 +308,7 @@ private class CommitmentTriggerHandlerTest {
 				'The negative amount is named.'
 			);
 			Assert.isTrue(results[2].isSuccess(), 'A last payment of 0.01 saves.');
-			List<Installment__c> plan = CommitmentService.buildSchedule(boundary);
+			List<Scheduled_Payment__c> plan = CommitmentService.buildSchedule(boundary);
 			Assert.areEqual(0.01, plan[2].Expected_Amount__c, 'The last payment absorbs the remainder.');
 			Assert.isFalse(raised.isSuccess(), 'Raising the amount past the total is refused on update too.');
 		}

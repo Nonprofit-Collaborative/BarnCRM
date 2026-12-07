@@ -142,7 +142,7 @@ private class BulkUpdateControllerTest {
 				'Bea',
 				new List<String>{ 'BarnCRM_Find_And_Export', 'BarnCRM_Bulk_Update' }
 			);
-			Import_Batch__c job;
+			Data_Job__c job;
 			System.runAs(bea) {
 				job = BulkUpdateService.createJob(BulkUpdateService.plan(VOLUNTEERS, SET_COORDINATOR), 1, 1);
 			}
@@ -154,7 +154,7 @@ private class BulkUpdateControllerTest {
 					ImportJournalService.failed('Contact', person.Id, 'A validation rule said no.')
 				}
 			);
-			update new Import_Batch__c(
+			update new Data_Job__c(
 				Id = job.Id,
 				Status__c = ImportBatchService.STATUS_COMPLETE,
 				Completed_At__c = Datetime.now(),

@@ -21,9 +21,9 @@ public with sharing class ConnectorWhereUsedExtension implements WhereUsedExtens
 	public List<WhereUsedService.Reference> references(WhereUsedService.Target target) {
 		List<WhereUsedService.Reference> found = new List<WhereUsedService.Reference>();
 		String kindLabel = BarnHelp.text('Connector', 'Connector_WhereUsed_Kind');
-		for (Connector_Recipe__c recipe : [
+		for (Integration_Builder_Recipe__c recipe : [
 			SELECT Id, Name, Definition_JSON__c, Draft_JSON__c
-			FROM Connector_Recipe__c
+			FROM Integration_Builder_Recipe__c
 			WITH SYSTEM_MODE
 			ORDER BY Name
 			LIMIT 2000

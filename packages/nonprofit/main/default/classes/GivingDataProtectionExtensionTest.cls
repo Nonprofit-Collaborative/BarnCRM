@@ -11,7 +11,7 @@ private class GivingDataProtectionExtensionTest {
 		Assert.isTrue(objects.contains(Receipt__c.SObjectType), 'Receipts.');
 		Assert.isTrue(objects.contains(Receipt_Number_Sequence__c.SObjectType), 'Receipt number sequences.');
 		Assert.isNotNull(
-			DataProtectedFields.objectRefusal(Merge_Journal__c.SObjectType),
+			DataProtectedFields.objectRefusal(Job_Run__c.SObjectType),
 			'Their runs are Run Log rows, which Core protects.'
 		);
 		Assert.isNotNull(

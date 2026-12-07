@@ -1093,7 +1093,7 @@ public with sharing class ImportController {
 	public static List<BatchView> getRecentBatches(Integer howMany) {
 		try {
 			List<BatchView> result = new List<BatchView>();
-			for (Import_Batch__c batch : ImportBatchSelector.selectRecent(howMany)) {
+			for (Data_Job__c batch : ImportBatchSelector.selectRecent(howMany)) {
 				result.add(toView(batch));
 			}
 			return result;
@@ -1218,7 +1218,7 @@ public with sharing class ImportController {
 	public static List<ChangedValue> getChangedValues(String batchId) {
 		try {
 			List<ChangedValue> result = new List<ChangedValue>();
-			Import_Batch__c batch = ImportBatchSelector.selectById(batchId);
+			Data_Job__c batch = ImportBatchSelector.selectById(batchId);
 			// The template the dry run ran under, so the changes shown are the ones it made.
 			Import_Template__c template = ImportBatchService.templateFor(batch);
 			if (template == null) {
@@ -1248,7 +1248,7 @@ public with sharing class ImportController {
 		}
 	}
 
-	private static BatchView toView(Import_Batch__c batch) {
+	private static BatchView toView(Data_Job__c batch) {
 		if (batch == null) {
 			return null;
 		}

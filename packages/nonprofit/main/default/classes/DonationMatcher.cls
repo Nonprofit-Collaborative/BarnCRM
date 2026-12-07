@@ -60,7 +60,7 @@ public with sharing class DonationMatcher {
 	 * as they stand now. A batch whose dry run recorded none, which is every batch dry run
 	 * before the values were recorded, falls back to the template.
 	 */
-	public static DonationMatcher forRun(Import_Batch__c batch, Import_Template__c template, Boolean dryRun) {
+	public static DonationMatcher forRun(Data_Job__c batch, Import_Template__c template, Boolean dryRun) {
 		if (dryRun == true) {
 			DonationMatcher taken = fromRecord(GiftImportRunState.carriedSettings());
 			if (taken == null) {
@@ -154,8 +154,8 @@ public with sharing class DonationMatcher {
 		}
 		donorIds.remove(null);
 		householdIds.remove(null);
-		List<Installment__c> candidates = donorIds.isEmpty() && householdIds.isEmpty()
-			? new List<Installment__c>()
+		List<Scheduled_Payment__c> candidates = donorIds.isEmpty() && householdIds.isEmpty()
+			? new List<Scheduled_Payment__c>()
 			: GiftImportSelector.selectOpenInstallments(donorIds, householdIds, earliest, latest);
 
 		Set<Id> claimed = claimedEarlier();
@@ -164,7 +164,7 @@ public with sharing class DonationMatcher {
 			if (item.error != null || item.matchedExisting) {
 				continue;
 			}
-			List<Installment__c> closest = closest(item, candidates, claimed);
+			List<Scheduled_Payment__c> closest = closest(item, candidates, claimed);
 			if (closest.size() > 1) {
 				item.error = String.format(
 					BarnHelp.text('Giving', 'Giving_Import_ErrorMatchTie'),
@@ -228,11 +228,15 @@ public with sharing class DonationMatcher {
 	}
 
 	/** The unclaimed candidates of this donor at the smallest distance in days, in a list. */
-	private List<Installment__c> closest(GiftImportRow item, List<Installment__c> candidates, Set<Id> claimed) {
+	private List<Scheduled_Payment__c> closest(
+		GiftImportRow item,
+		List<Scheduled_Payment__c> candidates,
+		Set<Id> claimed
+	) {
 		Id household = householdOf(item);
-		List<Installment__c> best = new List<Installment__c>();
+		List<Scheduled_Payment__c> best = new List<Scheduled_Payment__c>();
 		Integer bestDistance;
-		for (Installment__c candidate : candidates) {
+		for (Scheduled_Payment__c candidate : candidates) {
 			Commitment__c commitment = candidate.Commitment__r;
 			Boolean sameDonor =
 				(item.donorContactId != null &&
@@ -249,7 +253,7 @@ public with sharing class DonationMatcher {
 				continue;
 			}
 			if (bestDistance == null || distance < bestDistance) {
-				best = new List<Installment__c>{ candidate };
+				best = new List<Scheduled_Payment__c>{ candidate };
 				bestDistance = distance;
 			} else if (distance == bestDistance) {
 				best.add(candidate);
@@ -263,9 +267,9 @@ public with sharing class DonationMatcher {
 	 * without the choice between them: a gift entry screen shows them to a person, who
 	 * decides. The candidates are the caller's, already narrowed to the donor.
 	 */
-	public List<Installment__c> matching(Date giftDate, Decimal amount, List<Installment__c> candidates) {
-		List<Installment__c> matched = new List<Installment__c>();
-		for (Installment__c candidate : candidates) {
+	public List<Scheduled_Payment__c> matching(Date giftDate, Decimal amount, List<Scheduled_Payment__c> candidates) {
+		List<Scheduled_Payment__c> matched = new List<Scheduled_Payment__c>();
+		for (Scheduled_Payment__c candidate : candidates) {
 			if (distanceIfMatching(giftDate, amount, candidate) != null) {
 				matched.add(candidate);
 			}
@@ -274,7 +278,7 @@ public with sharing class DonationMatcher {
 	}
 
 	/** How many days the candidate's due date is from the gift's, or null when it does not match. */
-	private Integer distanceIfMatching(Date giftDate, Decimal amount, Installment__c candidate) {
+	private Integer distanceIfMatching(Date giftDate, Decimal amount, Scheduled_Payment__c candidate) {
 		if (
 			giftDate == null ||
 			amount == null ||
@@ -290,7 +294,7 @@ public with sharing class DonationMatcher {
 		return distance;
 	}
 
-	private static String describe(Installment__c installment) {
+	private static String describe(Scheduled_Payment__c installment) {
 		return installment.Name + ' (' + installment.Due_Date__c.format() + ')';
 	}
 }

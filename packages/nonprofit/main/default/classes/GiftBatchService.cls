@@ -41,7 +41,7 @@ public with sharing class GiftBatchService {
 		public Id fundId;
 		public Id appealId;
 
-		public Resolved(Gift_Batch__c batch, Gift_Batch_Row__c row) {
+		public Resolved(Gift_Batch__c batch, Gift_Batch_Line__c row) {
 			this.giftDate = row.Gift_Date__c != null ? row.Gift_Date__c : batch.Default_Gift_Date__c;
 			this.paymentMethod = String.isNotBlank(row.Payment_Method__c)
 				? row.Payment_Method__c
@@ -52,9 +52,9 @@ public with sharing class GiftBatchService {
 	}
 
 	/** The sum of the line amounts, an empty amount counting as zero. */
-	public static Decimal enteredTotal(List<Gift_Batch_Row__c> rows) {
+	public static Decimal enteredTotal(List<Gift_Batch_Line__c> rows) {
 		Decimal total = 0;
-		for (Gift_Batch_Row__c row : rows) {
+		for (Gift_Batch_Line__c row : rows) {
 			total += row.Amount__c == null ? 0 : row.Amount__c;
 		}
 		return total;
@@ -65,10 +65,10 @@ public with sharing class GiftBatchService {
 	 * person fixing a batch wants the list. Line numbers are positions in the
 	 * order the lines were entered, which is the order the grid shows.
 	 */
-	public static List<LineProblem> validateRows(Gift_Batch__c batch, List<Gift_Batch_Row__c> rows) {
+	public static List<LineProblem> validateRows(Gift_Batch__c batch, List<Gift_Batch_Line__c> rows) {
 		List<LineProblem> problems = new List<LineProblem>();
 		for (Integer index = 0; index < rows.size(); index++) {
-			Gift_Batch_Row__c row = rows[index];
+			Gift_Batch_Line__c row = rows[index];
 			Integer line = index + 1;
 			Boolean hasContact = row.Donor_Contact__c != null;
 			Boolean hasAccount = row.Donor_Account__c != null;
@@ -92,10 +92,10 @@ public with sharing class GiftBatchService {
 				);
 			}
 		}
-		Map<Id, Installment__c> payments = confirmedPayments(batch, rows);
+		Map<Id, Scheduled_Payment__c> payments = confirmedPayments(batch, rows);
 		for (Integer index = 0; index < rows.size(); index++) {
-			Gift_Batch_Row__c row = rows[index];
-			if (row.Installment__c != null && !payments.containsKey(row.Id)) {
+			Gift_Batch_Line__c row = rows[index];
+			if (row.Scheduled_Payment__c != null && !payments.containsKey(row.Id)) {
 				problems.add(
 					new LineProblem(
 						row.Id,
@@ -112,11 +112,11 @@ public with sharing class GiftBatchService {
 	 * For each line that names a scheduled payment its donor may still pay, that payment
 	 * with its commitment, by line. A line missing from the result named one it may not pay.
 	 */
-	public static Map<Id, Installment__c> confirmedPayments(Gift_Batch__c batch, List<Gift_Batch_Row__c> rows) {
+	public static Map<Id, Scheduled_Payment__c> confirmedPayments(Gift_Batch__c batch, List<Gift_Batch_Line__c> rows) {
 		List<GiftEntryPayments.Request> requests = new List<GiftEntryPayments.Request>();
 		Map<String, Id> chosen = new Map<String, Id>();
-		for (Gift_Batch_Row__c row : rows) {
-			if (row.Installment__c == null) {
+		for (Gift_Batch_Line__c row : rows) {
+			if (row.Scheduled_Payment__c == null) {
 				continue;
 			}
 			Resolved values = new Resolved(batch, row);
@@ -129,13 +129,13 @@ public with sharing class GiftBatchService {
 					row.Amount__c
 				)
 			);
-			chosen.put(row.Id, row.Installment__c);
+			chosen.put(row.Id, row.Scheduled_Payment__c);
 		}
-		Map<Id, Installment__c> byRow = new Map<Id, Installment__c>();
+		Map<Id, Scheduled_Payment__c> byRow = new Map<Id, Scheduled_Payment__c>();
 		if (requests.isEmpty()) {
 			return byRow;
 		}
-		Map<String, Installment__c> confirmed = GiftEntryPayments.confirm(requests, chosen);
+		Map<String, Scheduled_Payment__c> confirmed = GiftEntryPayments.confirm(requests, chosen);
 		for (String rowId : confirmed.keySet()) {
 			byRow.put(Id.valueOf(rowId), confirmed.get(rowId));
 		}
@@ -155,8 +155,8 @@ public with sharing class GiftBatchService {
 		Savepoint before = Database.setSavepoint();
 		try {
 			Gift_Batch__c batch = batchId == null ? null : GiftBatchSelector.selectForUpdate(batchId);
-			List<Gift_Batch_Row__c> rows = batch == null
-				? new List<Gift_Batch_Row__c>()
+			List<Gift_Batch_Line__c> rows = batch == null
+				? new List<Gift_Batch_Line__c>()
 				: GiftBatchSelector.selectRows(batchId);
 			outcome.formError = refusal(batch, rows);
 			if (outcome.formError == null) {
@@ -187,7 +187,7 @@ public with sharing class GiftBatchService {
 	}
 
 	/** Why a batch cannot be posted at all, before its lines are looked at, or null. */
-	private static String refusal(Gift_Batch__c batch, List<Gift_Batch_Row__c> rows) {
+	private static String refusal(Gift_Batch__c batch, List<Gift_Batch_Line__c> rows) {
 		if (batch == null) {
 			return BarnHelp.text('Giving', 'Giving_GiftBatch_ErrorBatchMissing');
 		}
@@ -222,16 +222,16 @@ public with sharing class GiftBatchService {
 	 * One ordinary gift per line, inserted in user mode. Every line the platform refuses is
 	 * reported with its own message rather than only the first, and the caller rolls back.
 	 */
-	private static List<LineProblem> createGifts(Gift_Batch__c batch, List<Gift_Batch_Row__c> rows) {
+	private static List<LineProblem> createGifts(Gift_Batch__c batch, List<Gift_Batch_Line__c> rows) {
 		List<Gift__c> gifts = new List<Gift__c>();
 		List<Resolved> resolved = new List<Resolved>();
 		// validateRows refused any line naming a payment it may not pay; read again here so each
 		// gift carries its payment's commitment as it stands.
-		Map<Id, Installment__c> payments = confirmedPayments(batch, rows);
-		for (Gift_Batch_Row__c row : rows) {
+		Map<Id, Scheduled_Payment__c> payments = confirmedPayments(batch, rows);
+		for (Gift_Batch_Line__c row : rows) {
 			Resolved values = new Resolved(batch, row);
 			resolved.add(values);
-			Installment__c payment = payments.get(row.Id);
+			Scheduled_Payment__c payment = payments.get(row.Id);
 			gifts.add(
 				new Gift__c(
 					Donor_Contact__c = row.Donor_Contact__c,
@@ -242,7 +242,7 @@ public with sharing class GiftBatchService {
 					Status__c = GIFT_STATUS_RECEIVED,
 					Appeal__c = values.appealId,
 					Payment_Reference__c = row.Payment_Reference__c,
-					Installment__c = payment == null ? null : payment.Id,
+					Scheduled_Payment__c = payment == null ? null : payment.Id,
 					Commitment__c = payment == null ? null : payment.Commitment__c
 				)
 			);

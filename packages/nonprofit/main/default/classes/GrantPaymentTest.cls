@@ -221,7 +221,7 @@ private class GrantPaymentTest {
 			FundersUndoState previous = GrantScheduleController.markReceived(payment.Id);
 			Integer entriesAfterMark = [
 				SELECT COUNT()
-				FROM Grant_Fund_Entry__c
+				FROM Restricted_Fund_Entry__c
 				WHERE Grant_Payment__c = :payment.Id
 				WITH SYSTEM_MODE
 			];
@@ -249,7 +249,7 @@ private class GrantPaymentTest {
 				0,
 				[
 					SELECT COUNT()
-					FROM Grant_Fund_Entry__c
+					FROM Restricted_Fund_Entry__c
 					WHERE Grant_Payment__c = :payment.Id
 					WITH SYSTEM_MODE
 				],
@@ -289,7 +289,7 @@ private class GrantPaymentTest {
 
 			AggregateResult ledger = [
 				SELECT COUNT(Id) entries, SUM(Amount__c) total
-				FROM Grant_Fund_Entry__c
+				FROM Restricted_Fund_Entry__c
 				WHERE Grant_Payment__c IN :payments
 				WITH SYSTEM_MODE
 			];

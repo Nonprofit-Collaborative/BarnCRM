@@ -44,9 +44,9 @@ public with sharing class BulkDeleteUndoBatch implements Database.Batchable<SObj
 	public Database.QueryLocator start(Database.BatchableContext context) {
 		Id owner = jobId;
 		String phase = ImportJournalService.PHASE_COMMIT;
-		for (Import_Batch__c job : [
+		for (Data_Job__c job : [
 			SELECT Started_At__c
-			FROM Import_Batch__c
+			FROM Data_Job__c
 			WHERE Id = :owner
 			WITH SYSTEM_MODE
 			LIMIT 1
@@ -57,7 +57,7 @@ public with sharing class BulkDeleteUndoBatch implements Database.Batchable<SObj
 			[
 				SELECT Id, Entries_JSON__c
 				FROM Import_Journal__c
-				WHERE Import_Batch__c = :owner AND Phase__c = :phase
+				WHERE Data_Job__c = :owner AND Phase__c = :phase
 				WITH SYSTEM_MODE
 				ORDER BY CreatedDate, Id
 			]
@@ -235,9 +235,9 @@ public with sharing class BulkDeleteUndoBatch implements Database.Batchable<SObj
 			failed = true;
 		}
 		try {
-			Import_Batch__c job = [
+			Data_Job__c job = [
 				SELECT Id, Run_Log__c
-				FROM Import_Batch__c
+				FROM Data_Job__c
 				WHERE Id = :jobId
 				WITH SYSTEM_MODE
 				LIMIT 1

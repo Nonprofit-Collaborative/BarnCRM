@@ -45,7 +45,7 @@ public with sharing class ModuleManagerService {
 	@TestVisible
 	private static Map<String, List<String>> ownedObjects = new Map<String, List<String>>{
 		'Giving' => new List<String>{
-			'Acknowledgment_Rule__c',
+			'Thank_You_Rule__c',
 			'Appeal__c',
 			'Ask__c',
 			'Commitment__c',
@@ -54,8 +54,8 @@ public with sharing class ModuleManagerService {
 			'Gift__c',
 			'Gift_Allocation__c',
 			'Gift_Batch__c',
-			'Gift_Batch_Row__c',
-			'Installment__c',
+			'Gift_Batch_Line__c',
+			'Scheduled_Payment__c',
 			'Pledge_Reminder_Step__c',
 			'Receipt__c',
 			'Receipt_Number_Sequence__c',
@@ -104,7 +104,7 @@ public with sharing class ModuleManagerService {
 			'Grant_Answer__c',
 			'Grant_Budget_Line__c',
 			'Grant_Checklist_Item__c',
-			'Grant_Fund_Entry__c',
+			'Restricted_Fund_Entry__c',
 			'Grant_Payment__c',
 			'Grant_Requirement__c'
 		},
@@ -132,13 +132,17 @@ public with sharing class ModuleManagerService {
 			'Event_Expense__c'
 		},
 		'Portal' => new List<String>{ 'Portal__c', 'Portal_Access__c', 'Portal_Session__c' },
-		'Connector' => new List<String>{ 'Connector_Recipe__c', 'Connector_Run__c', 'Connector_Connection__c' },
+		'Connector' => new List<String>{
+			'Integration_Builder_Recipe__c',
+			'Integration_Builder_Run__c',
+			'Integration_Builder_Connection__c'
+		},
 		'Scholarships' => new List<String>{
 			'Application_Review__c',
 			'Award__c',
 			'Award_Application__c',
 			'Award_Cycle__c',
-			'Award_Payment__c',
+			'Disbursement__c',
 			'Award_Program__c',
 			'Award_Requirement__c'
 		},

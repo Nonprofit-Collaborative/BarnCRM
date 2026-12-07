@@ -30,9 +30,9 @@ public with sharing class ConnectorAppPoll {
 
 	/** Set after `poll` when the poll failed for a reason that may pass, for the runner's retry. */
 	public ConnectorStepRunner.StepFailureException passingFailure;
-	private List<Connector_Run__c> found = new List<Connector_Run__c>();
-	private Map<Id, Connector_Recipe__c> moved = new Map<Id, Connector_Recipe__c>();
-	private List<Connector_Run__c> spent = new List<Connector_Run__c>();
+	private List<Integration_Builder_Run__c> found = new List<Integration_Builder_Run__c>();
+	private Map<Id, Integration_Builder_Recipe__c> moved = new Map<Id, Integration_Builder_Recipe__c>();
+	private List<Integration_Builder_Run__c> spent = new List<Integration_Builder_Run__c>();
 
 	/** One item of the app's list, with its id and stamp as text. */
 	@TestVisible
@@ -47,7 +47,7 @@ public with sharing class ConnectorAppPoll {
 	}
 
 	/** True for a poll run the clock queued, as opposed to an item run or a test. */
-	public static Boolean isPoll(Connector_Run__c run) {
+	public static Boolean isPoll(Integration_Builder_Run__c run) {
 		return run.Started_By__c == APP_POLL &&
 			run.Is_Test__c != true &&
 			run.Event_Key__c != null &&
@@ -106,13 +106,13 @@ public with sharing class ConnectorAppPoll {
 	}
 
 	/** The clock's due App Poll recipe: one poll run, unless one is still waiting its turn. */
-	public static List<Connector_Run__c> pollRun(Connector_Recipe__c recipe) {
+	public static List<Integration_Builder_Run__c> pollRun(Integration_Builder_Recipe__c recipe) {
 		if (ConnectorRunStore.pollPending(recipe.Id)) {
-			return new List<Connector_Run__c>();
+			return new List<Integration_Builder_Run__c>();
 		}
-		Connector_Run__c run = ConnectorTriggers.newRun(recipe, APP_POLL, null);
+		Integration_Builder_Run__c run = ConnectorTriggers.newRun(recipe, APP_POLL, null);
 		run.Event_Key__c = recipe.Id + POLL_KEY + Datetime.now().getTime();
-		return new List<Connector_Run__c>{ run };
+		return new List<Integration_Builder_Run__c>{ run };
 	}
 
 	/**
@@ -120,7 +120,7 @@ public with sharing class ConnectorAppPoll {
 	 * run is spent; otherwise the run itself, left Queued when a record was written earlier in this
 	 * transaction (a callout cannot follow it), or Failed with the reason in plain words.
 	 */
-	public Connector_Run__c poll(Connector_Run__c run, ConnectorStepRunner.Budget budget) {
+	public Integration_Builder_Run__c poll(Integration_Builder_Run__c run, ConnectorStepRunner.Budget budget) {
 		passingFailure = null;
 		if (budget.wrote || budget.low()) {
 			return run;
@@ -153,7 +153,7 @@ public with sharing class ConnectorAppPoll {
 				if (String.isNotBlank(mark)) {
 					found.addAll(runsFor(run, starter, fresh));
 				}
-				moved.put(run.Recipe__c, new Connector_Recipe__c(Id = run.Recipe__c, Watermark__c = last));
+				moved.put(run.Recipe__c, new Integration_Builder_Recipe__c(Id = run.Recipe__c, Watermark__c = last));
 			}
 			spent.add(run);
 			return null;
@@ -255,17 +255,17 @@ public with sharing class ConnectorAppPoll {
 	}
 
 	/** One run per item, or one per chunk of a batch, as the recipe's identity runs them. */
-	private static List<Connector_Run__c> runsFor(
-		Connector_Run__c poll,
+	private static List<Integration_Builder_Run__c> runsFor(
+		Integration_Builder_Run__c poll,
 		Map<String, Object> starter,
 		List<Item> items
 	) {
-		Connector_Recipe__c recipe = new Connector_Recipe__c(
+		Integration_Builder_Recipe__c recipe = new Integration_Builder_Recipe__c(
 			Id = poll.Recipe__c,
 			Run_As__c = poll.Ran_As__c,
 			Version__c = poll.Recipe_Version__c
 		);
-		List<Connector_Run__c> runs = new List<Connector_Run__c>();
+		List<Integration_Builder_Run__c> runs = new List<Integration_Builder_Run__c>();
 		if (text(starter.get('mode')) != 'batch') {
 			for (Item item : items) {
 				runs.add(itemRun(recipe, new Map<String, Object>{ 'itemId' => item.id, 'item' => item.data }));
@@ -287,7 +287,7 @@ public with sharing class ConnectorAppPoll {
 		return runs;
 	}
 
-	private static Connector_Run__c itemRun(Connector_Recipe__c recipe, Map<String, Object> input) {
+	private static Integration_Builder_Run__c itemRun(Integration_Builder_Recipe__c recipe, Map<String, Object> input) {
 		String inputJson = JSON.serialize(input);
 		if (inputJson.length() > ConnectorRunStore.MAX_TEXT) {
 			throw new ConnectorStepRunner.StepFailureException(

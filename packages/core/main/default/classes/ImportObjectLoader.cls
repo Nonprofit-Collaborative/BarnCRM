@@ -101,7 +101,7 @@ public with sharing class ImportObjectLoader {
 	 * updated with its status, its error and the record it resulted in, and saved.
 	 */
 	public static ImportRowProcessor.Outcome process(
-		Import_Batch__c batch,
+		Data_Job__c batch,
 		Import_Template__c template,
 		ImportMapping mapping,
 		List<Import_Row__c> rows,
@@ -198,7 +198,7 @@ public with sharing class ImportObjectLoader {
 	 * its own, not one for every row, so a sheet of one object creates none of another.
 	 */
 	private static List<Line> read(
-		Import_Batch__c batch,
+		Data_Job__c batch,
 		ImportMapping mapping,
 		List<Import_Row__c> rows,
 		List<ImportObjectSchema.Step> steps
@@ -292,7 +292,7 @@ public with sharing class ImportObjectLoader {
 	 * row's other records link to it, so a retry never makes a second copy. A record that is
 	 * gone is created again.
 	 */
-	private static void reuseLoaded(Import_Batch__c batch, List<Line> lines, List<ImportObjectSchema.Step> steps) {
+	private static void reuseLoaded(Data_Job__c batch, List<Line> lines, List<ImportObjectSchema.Step> steps) {
 		readLoaded(batch, lines);
 		for (Integer index = 0; index < steps.size(); index++) {
 			ImportObjectSchema.Step step = steps[index];
@@ -324,12 +324,10 @@ public with sharing class ImportObjectLoader {
 	 * those of the rejected row a retry's fixed row names in its Row column. Read in
 	 * system mode, as the bookkeeping is written.
 	 */
-	private static void readLoaded(Import_Batch__c batch, List<Line> lines) {
+	private static void readLoaded(Data_Job__c batch, List<Line> lines) {
 		Set<Id> rowIds = new Set<Id>();
 		Map<Integer, Decimal> originalByLine = new Map<Integer, Decimal>();
-		Decimal after = batch != null && batch.isSet(Import_Batch__c.Retry_After_Row__c)
-			? batch.Retry_After_Row__c
-			: null;
+		Decimal after = batch != null && batch.isSet(Data_Job__c.Retry_After_Row__c) ? batch.Retry_After_Row__c : null;
 		for (Integer i = 0; i < lines.size(); i++) {
 			Import_Row__c row = lines[i].row;
 			if (row.Id != null) {
@@ -349,7 +347,7 @@ public with sharing class ImportObjectLoader {
 		for (Import_Row__c found : [
 			SELECT Id, Row_Number__c, Loaded_Records_JSON__c
 			FROM Import_Row__c
-			WHERE Id IN :rowIds OR (Import_Batch__c = :batchId AND Row_Number__c IN :numbers)
+			WHERE Id IN :rowIds OR (Data_Job__c = :batchId AND Row_Number__c IN :numbers)
 			WITH SYSTEM_MODE
 		]) {
 			Map<String, Id> loaded = loadedOf(found.Loaded_Records_JSON__c);
@@ -436,7 +434,7 @@ public with sharing class ImportObjectLoader {
 	 * its row's parents. A step that later steps link to groups repeated keys.
 	 */
 	private static void load(
-		Import_Batch__c batch,
+		Data_Job__c batch,
 		Step step,
 		List<Item> items,
 		Boolean dryRun,
@@ -908,7 +906,7 @@ public with sharing class ImportObjectLoader {
 	 * Finds the record each row names under Update by record Id, Update by a matching field and
 	 * Upsert by external ID, and rejects a row whose key an earlier row of the file used.
 	 */
-	private static void findRecords(Import_Batch__c batch, Step step, List<Item> items) {
+	private static void findRecords(Data_Job__c batch, Step step, List<Item> items) {
 		Import_Template__c template = step.template;
 		Schema.SObjectType type = step.type;
 		String operation = step.operation;
@@ -980,7 +978,7 @@ public with sharing class ImportObjectLoader {
 	 * rejected rather than risk a duplicate.
 	 */
 	private static void matchByDuplicateRules(
-		Import_Batch__c batch,
+		Data_Job__c batch,
 		Schema.SObjectType type,
 		List<Item> items,
 		Map<String, Plan> plans,
@@ -1124,7 +1122,7 @@ public with sharing class ImportObjectLoader {
 	 * earlier row, of a record the user can see now. A row that passes is Matched, with the
 	 * record as its Resulting Record, which the bulk delete job reads.
 	 */
-	private static void checkDeletes(Import_Batch__c batch, Schema.SObjectType type, List<Item> items) {
+	private static void checkDeletes(Data_Job__c batch, Schema.SObjectType type, List<Item> items) {
 		for (Item item : items) {
 			if (item.error == null) {
 				keyOf(item, type, ImportObjectSchema.OPERATION_DELETE, null);
@@ -1218,7 +1216,7 @@ public with sharing class ImportObjectLoader {
 	 * digest, so with several objects only the first keyed object's repeats are found across
 	 * chunks; the others' only within the chunk.
 	 */
-	private static void rejectRepeats(Import_Batch__c batch, List<Item> items, Boolean keepsDigest) {
+	private static void rejectRepeats(Data_Job__c batch, List<Item> items, Boolean keepsDigest) {
 		Set<String> digests = new Set<String>();
 		for (Item item : items) {
 			if (item.error == null && item.key != null) {
@@ -1428,7 +1426,7 @@ public with sharing class ImportObjectLoader {
 	 * rejects the row. A row without a key is rejected by `keyOf`. Only the step that keeps the
 	 * row's digest sees earlier chunks.
 	 */
-	private static List<Item> groupByKey(Import_Batch__c batch, Step step, List<Item> items) {
+	private static List<Item> groupByKey(Data_Job__c batch, Step step, List<Item> items) {
 		String keyField = ImportObjectSchema.keyFieldOf(step.template);
 		Set<String> digests = new Set<String>();
 		for (Item item : items) {

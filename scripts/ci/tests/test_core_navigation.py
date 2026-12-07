@@ -40,9 +40,9 @@ def tabs(app):
 
 
 # Tab pairs that show the same records and so share one icon: Job History lists the job runs
-# whose object tab (Merge_Journal__c, Job Runs) is in no app's navigation and opens from the
+# whose object tab (Job_Run__c, Job Runs) is in no app's navigation and opens from the
 # App Launcher for its list views.
-SAME_RECORDS = [{"Job_History", "Merge_Journal__c"}]
+SAME_RECORDS = [{"Job_History", "Job_Run__c"}]
 
 
 class CoreTabMotifs(unittest.TestCase):
@@ -234,7 +234,7 @@ class CoreAppOrder(unittest.TestCase):
         # The Org Optimizer module adds its tab when installed (its catalog row's Admin_Tabs__c).
         # Job History and Messages sit after Org Checkup; the Job Runs object tab, for its list
         # views, opens from the App Launcher, not the nav.
-        self.assertNotIn("Merge_Journal__c", admin)
+        self.assertNotIn("Job_Run__c", admin)
         self.assertEqual(
             admin,
             [

@@ -36,7 +36,7 @@ public with sharing class DataDictionaryController {
 		'Duplicate_Dismissal__c',
 		'Erasure__c',
 		'Household_Member__c',
-		'Import_Batch__c',
+		'Data_Job__c',
 		'Import_Row__c',
 		'Import_Template__c',
 		'Relationship__c',
@@ -311,7 +311,7 @@ public with sharing class DataDictionaryController {
 		if (
 			described == null ||
 			!FindController.isOffered(described) ||
-			described.getSObjectType() == Field_Utilization_Snapshot__c.SObjectType
+			described.getSObjectType() == Field_Usage_Snapshot__c.SObjectType
 		) {
 			throw new DataDictionaryException(
 				String.format(

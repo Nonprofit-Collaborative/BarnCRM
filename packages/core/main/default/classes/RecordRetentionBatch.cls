@@ -146,15 +146,15 @@ public without sharing class RecordRetentionBatch implements Database.Batchable<
 		String importDone =
 			'((Status__c IN :finished AND (Undo_Deadline__c = null OR Undo_Deadline__c < :now))' +
 			' OR Status__c IN :abandoned) AND CreatedDate < :cutoff';
-		String batchDone = importDone.replace('Status__c', 'Import_Batch__r.Status__c')
-			.replace('CreatedDate', 'Import_Batch__r.CreatedDate')
-			.replace('Undo_Deadline__c', 'Import_Batch__r.Undo_Deadline__c');
+		String batchDone = importDone.replace('Status__c', 'Data_Job__r.Status__c')
+			.replace('CreatedDate', 'Data_Job__r.CreatedDate')
+			.replace('Undo_Deadline__c', 'Data_Job__r.Undo_Deadline__c');
 		if (pass == SETTING_CHANGES) {
 			return 'SELECT Id FROM Setting_Change__c WHERE Changed_At__c < :cutoff ORDER BY Changed_At__c';
 		} else if (pass == MERGE_JOURNAL) {
 			// Merge rows only: the Run Log's other kinds (receipt and acknowledgment runs
 			// included) are kept until deleted.
-			return 'SELECT Id FROM Merge_Journal__c WHERE Kind__c = \'' +
+			return 'SELECT Id FROM Job_Run__c WHERE Kind__c = \'' +
 				MergeRuleService.KIND_MERGE +
 				'\' AND CreatedDate < :cutoff ORDER BY CreatedDate';
 		} else if (pass == IMPORT_JOURNAL) {
@@ -162,7 +162,7 @@ public without sharing class RecordRetentionBatch implements Database.Batchable<
 		} else if (pass == IMPORT_ROWS) {
 			return 'SELECT Id FROM Import_Row__c WHERE ' + batchDone;
 		} else if (pass == IMPORT_BATCHES) {
-			return 'SELECT Id FROM Import_Batch__c WHERE ' + importDone + ' ORDER BY CreatedDate';
+			return 'SELECT Id FROM Data_Job__c WHERE ' + importDone + ' ORDER BY CreatedDate';
 		} else if (pass == FIELD_HISTORY) {
 			return 'SELECT Id FROM Field_History__c WHERE CreatedDate < :cutoff ORDER BY CreatedDate';
 		}
@@ -173,8 +173,8 @@ public without sharing class RecordRetentionBatch implements Database.Batchable<
 		}
 		return 'SELECT Id FROM Import_Row__c WHERE ' +
 			keepAll +
-			'((Import_Batch__r.Status__c IN :complete AND Import_Batch__r.Completed_At__c <= :cutoff)' +
-			' OR (Import_Batch__r.Status__c = :preview AND Import_Batch__r.Completed_At__c < :previewCutoff))';
+			'((Data_Job__r.Status__c IN :complete AND Data_Job__r.Completed_At__c <= :cutoff)' +
+			' OR (Data_Job__r.Status__c = :preview AND Data_Job__r.Completed_At__c < :previewCutoff))';
 	}
 
 	/** The days a pass keeps its rows; null keeps them all. */

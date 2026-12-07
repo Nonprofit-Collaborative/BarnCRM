@@ -53,7 +53,7 @@ public with sharing class GiftSelector {
 				Original_Gift__c,
 				Refund_Reason__c,
 				Commitment__c,
-				Installment__c,
+				Scheduled_Payment__c,
 				(
 					SELECT Id, Fund__c, Amount__c, Percent__c
 					FROM Gift_Allocations__r

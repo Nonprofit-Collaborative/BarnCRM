@@ -297,7 +297,7 @@ private class ReceiptControllerTest {
 				Assert.areEqual(BarnHelp.text('Giving', 'Giving_Receipt_NoPermission'), message, 'Refused in words');
 				Assert.areEqual(
 					0,
-					[SELECT COUNT() FROM Merge_Journal__c WHERE Kind__c = :ReceiptRunService.KIND WITH SYSTEM_MODE],
+					[SELECT COUNT() FROM Job_Run__c WHERE Kind__c = :ReceiptRunService.KIND WITH SYSTEM_MODE],
 					'No run was recorded'
 				);
 			}

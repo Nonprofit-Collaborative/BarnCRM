@@ -6,9 +6,9 @@ const { openRecord, waitFor } = require('../lib/workflow');
 const APP = 'BarnCRM_Members_Partners';
 
 test('Governance Hub: publish a policy document', async ({ sf, org, api, data }, testInfo) => {
-  skipUnlessInOrg(org, APP, 'Hub_Document__c');
+  skipUnlessInOrg(org, APP, 'Library_Document__c');
   const marker = data.marker;
-  const document = data.create('Hub_Document__c', {
+  const document = data.create('Library_Document__c', {
     Name: marker,
     Type__c: 'Policy',
     Status__c: 'Draft',
@@ -26,7 +26,7 @@ test('Governance Hub: publish a policy document', async ({ sf, org, api, data },
   const published = await waitFor(
     () => {
       const row = api.one(
-        `SELECT Status__c, Version__c, Effective_Date__c FROM Hub_Document__c WHERE Id = '${document}'`
+        `SELECT Status__c, Version__c, Effective_Date__c FROM Library_Document__c WHERE Id = '${document}'`
       );
       return api.get(row, 'Status__c') === 'Active' ? row : null;
     },

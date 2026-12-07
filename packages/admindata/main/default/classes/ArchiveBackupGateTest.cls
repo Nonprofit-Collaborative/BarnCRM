@@ -71,10 +71,10 @@ private class ArchiveBackupGateTest {
 		}
 	}
 
-	private static Import_Batch__c job(String operation) {
+	private static Data_Job__c job(String operation) {
 		return [
 			SELECT Id, Status__c, Run_Log__c, Operation_JSON__c
-			FROM Import_Batch__c
+			FROM Data_Job__c
 			WHERE Operation__c = :operation
 			WITH SYSTEM_MODE
 			ORDER BY CreatedDate DESC
@@ -105,7 +105,7 @@ private class ArchiveBackupGateTest {
 			Test.stopTest();
 			drain();
 		}
-		Import_Batch__c backup = job(BackupSetService.OPERATION_BACKUP);
+		Data_Job__c backup = job(BackupSetService.OPERATION_BACKUP);
 		// A failed export says why only in the Error Log, so a failure here shows it.
 		Test.getEventBus().deliver();
 		List<String> logged = new List<String>();
@@ -127,7 +127,7 @@ private class ArchiveBackupGateTest {
 			backup.Run_Log__c
 		);
 		System.Assert.isTrue(backup.Operation_JSON__c.contains('"documents"'), 'The backup files are kept');
-		Import_Batch__c archive = job(BigObjectArchiveJob.OPERATION_ARCHIVE);
+		Data_Job__c archive = job(BigObjectArchiveJob.OPERATION_ARCHIVE);
 		System.Assert.areEqual(ImportBatchService.STATUS_COMPLETE, archive.Status__c, archive.Run_Log__c);
 		System.Assert.isTrue(
 			archive.Run_Log__c.contains(
@@ -148,12 +148,12 @@ private class ArchiveBackupGateTest {
 		BigObjectArchiveJob.queuedForTest = new List<Object>();
 		System.runAs(archivist()) {
 			Saved_Query__c query = rule();
-			Import_Batch__c backup = ArchiveRuleService.run(query.Id, 2);
+			Data_Job__c backup = ArchiveRuleService.run(query.Id, 2);
 			System.Assert.areEqual(
 				BackupSetService.OPERATION_BACKUP,
 				[
 					SELECT Operation__c
-					FROM Import_Batch__c
+					FROM Data_Job__c
 					WHERE Id = :backup.Id
 					WITH SYSTEM_MODE
 				]
@@ -206,7 +206,7 @@ private class ArchiveBackupGateTest {
 		}
 		System.Assert.areEqual(
 			0,
-			[SELECT COUNT() FROM Import_Batch__c WHERE Operation__c = 'Backup' WITH SYSTEM_MODE],
+			[SELECT COUNT() FROM Data_Job__c WHERE Operation__c = 'Backup' WITH SYSTEM_MODE],
 			'No backup'
 		);
 		String log = job(BigObjectArchiveJob.OPERATION_ARCHIVE).Run_Log__c;

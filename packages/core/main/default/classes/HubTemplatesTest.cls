@@ -22,9 +22,9 @@ private class HubTemplatesTest {
 				FROM Compliance_Obligation__c
 				WITH USER_MODE
 			];
-			List<Hub_Document__c> policies = [
+			List<Library_Document__c> policies = [
 				SELECT Status__c, Template_Key__c, Summary__c, Requires_Acknowledgment__c
-				FROM Hub_Document__c
+				FROM Library_Document__c
 				WITH USER_MODE
 			];
 			List<Processing_Activity__c> activities = [
@@ -46,7 +46,7 @@ private class HubTemplatesTest {
 				Assert.areEqual(UserInfo.getUserId(), row.OwnerId, 'Owned by whoever added it');
 			}
 			Integer needsAcknowledgment = 0;
-			for (Hub_Document__c row : policies) {
+			for (Library_Document__c row : policies) {
 				Assert.areEqual('Draft', row.Status__c, row.Template_Key__c + ' arrives Draft');
 				Assert.isTrue(row.Summary__c.containsIgnoreCase('not legal advice'), row.Template_Key__c);
 				needsAcknowledgment += row.Requires_Acknowledgment__c ? 1 : 0;
@@ -70,9 +70,9 @@ private class HubTemplatesTest {
 			delete [SELECT Id FROM Compliance_Obligation__c WITH USER_MODE];
 
 			Assert.areEqual(1, HubTemplates.loadMissing(null, false), 'Only the deleted one');
-			Hub_Document__c policy = [
+			Library_Document__c policy = [
 				SELECT Review_Months__c, Requires_Acknowledgment__c, OwnerId, Type__c
-				FROM Hub_Document__c
+				FROM Library_Document__c
 				WHERE Template_Key__c = 'test_policy'
 				WITH USER_MODE
 			];

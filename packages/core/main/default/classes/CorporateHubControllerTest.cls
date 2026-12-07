@@ -12,8 +12,8 @@ private class CorporateHubControllerTest {
 		TestUsers.adminWith(ADMIN_SET);
 	}
 
-	private static Hub_Document__c policy() {
-		Hub_Document__c document = new Hub_Document__c(
+	private static Library_Document__c policy() {
+		Library_Document__c document = new Library_Document__c(
 			Name = 'Conflict of Interest',
 			Status__c = 'Active',
 			Version__c = 1,
@@ -26,7 +26,7 @@ private class CorporateHubControllerTest {
 	@IsTest
 	static void theHomePageListsRequestsDueObligationsAndAgreements() {
 		System.runAs(TestUsers.adminWith(ADMIN_SET)) {
-			Hub_Document__c document = policy();
+			Library_Document__c document = policy();
 			CorporateHubController.requestAcknowledgments(document.Id, null);
 			insert new Compliance_Obligation__c(
 				Name = 'Annual report',
@@ -108,7 +108,7 @@ private class CorporateHubControllerTest {
 	@IsTest
 	static void theDocumentPanelCountsWhoHasReadIt() {
 		System.runAs(TestUsers.adminWith(ADMIN_SET)) {
-			Hub_Document__c document = policy();
+			Library_Document__c document = policy();
 			Integer asked = CorporateHubController.requestAcknowledgments(document.Id, null);
 			CorporateHubController.DocumentStatus before = CorporateHubController.getDocumentStatus(document.Id);
 			CorporateHubController.acknowledge(CorporateHubController.getHome().requests[0].id);
@@ -165,7 +165,7 @@ private class CorporateHubControllerTest {
 			}
 		}
 		System.runAs(TestUsers.adminWith(ADMIN_SET)) {
-			Hub_Document__c gone = policy();
+			Library_Document__c gone = policy();
 			delete gone;
 			Id missing = gone.Id;
 			try {

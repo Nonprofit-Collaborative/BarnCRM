@@ -83,9 +83,9 @@ public with sharing class HubBoardController {
 				view.actionItems.add(line(item.Id, item.Name, item.Assigned_To__r?.Name, item.Due_Date__c));
 			}
 			if (view.canManage) {
-				for (Hub_Document__c document : [
+				for (Library_Document__c document : [
 					SELECT Id, Name
-					FROM Hub_Document__c
+					FROM Library_Document__c
 					WHERE Status__c = 'Active' AND Requires_Acknowledgment__c = TRUE
 					WITH USER_MODE
 					ORDER BY Name

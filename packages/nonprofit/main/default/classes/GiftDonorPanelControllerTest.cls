@@ -36,7 +36,7 @@ private class GiftDonorPanelControllerTest {
 					Frequency__c = 'Monthly',
 					Start_Date__c = Date.today().addDays(5),
 					Expected_Total__c = 1200,
-					Installments_Planned__c = 12
+					Payments_Planned__c = 12
 				),
 				new Commitment__c(
 					Type__c = 'Recurring',

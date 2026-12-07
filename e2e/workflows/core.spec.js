@@ -67,10 +67,10 @@ test('Core: import a small contact list with the Super Importer', async ({
     'stored import files',
     `SELECT Id FROM ContentDocument WHERE Title LIKE '${lastName}%'`
   );
-  data.sweep('import batch', `SELECT Id FROM Import_Batch__c WHERE File_Name__c = '${fileName}'`);
+  data.sweep('import batch', `SELECT Id FROM Data_Job__c WHERE File_Name__c = '${fileName}'`);
   data.sweep(
     'import rows',
-    `SELECT Id FROM Import_Row__c WHERE Import_Batch__r.File_Name__c = '${fileName}'`
+    `SELECT Id FROM Import_Row__c WHERE Data_Job__r.File_Name__c = '${fileName}'`
   );
 
   const csv = [
@@ -453,7 +453,7 @@ test('Core: load a document from a zip with Import Files, then undo the load', a
       .query(`SELECT ContentDocumentId FROM ContentDocumentLink WHERE LinkedEntityId = '${person}'`)
       .map((row) => row.ContentDocumentId);
   data.step('files loaded onto the person', () => api.remove(filesOnPerson()));
-  data.sweep('the load', `SELECT Id FROM Import_Batch__c WHERE File_Name__c = '${zipName}'`);
+  data.sweep('the load', `SELECT Id FROM Data_Job__c WHERE File_Name__c = '${zipName}'`);
 
   // A manifest naming one small text file and the person it goes on, made in the test.
   const zip = storedZip([
@@ -492,7 +492,7 @@ test('Core: load a document from a zip with Import Files, then undo the load', a
   );
 
   // Undo the load from Recent loads: type the number of files to confirm.
-  const job = api.one(`SELECT Id FROM Import_Batch__c WHERE File_Name__c = '${zipName}'`);
+  const job = api.one(`SELECT Id FROM Data_Job__c WHERE File_Name__c = '${zipName}'`);
   await panel.locator(`[data-id="${job.Id}"]`).getByRole('button').click();
   const confirm = panel.locator('[data-id="undo-confirm"]');
   await confirm.locator('[data-id="undo-text"] input').fill('1');

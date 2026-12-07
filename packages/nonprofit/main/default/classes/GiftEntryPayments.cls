@@ -64,16 +64,18 @@ public with sharing class GiftEntryPayments {
 	public static Map<String, Choices> forRequests(List<Request> requests) {
 		Map<String, Choices> result = new Map<String, Choices>();
 		Map<String, Id> households = householdsOf(requests);
-		List<Installment__c> candidates = openFor(requests, households);
+		List<Scheduled_Payment__c> candidates = openFor(requests, households);
 		DonationMatcher matcher = new DonationMatcher((Import_Template__c) null);
 		Map<String, String> typeLabels = commitmentTypeLabels();
 		Map<Id, Set<Integer>> positionsByOwner = positionsByOwner(candidates);
 		for (Request request : requests) {
-			List<Installment__c> own = new List<Installment__c>();
+			List<Scheduled_Payment__c> own = new List<Scheduled_Payment__c>();
 			for (Integer position : positionsOf(request, households, positionsByOwner)) {
 				own.add(candidates[position]);
 			}
-			Set<Id> suggested = new Map<Id, Installment__c>(matcher.matching(request.giftDate, request.amount, own))
+			Set<Id> suggested = new Map<Id, Scheduled_Payment__c>(
+					matcher.matching(request.giftDate, request.amount, own)
+				)
 				.keySet();
 			Choices choices = new Choices();
 			choices.key = request.key;
@@ -81,7 +83,7 @@ public with sharing class GiftEntryPayments {
 			if (suggested.size() == 1) {
 				choices.suggestedId = new List<Id>(suggested)[0];
 			}
-			for (Installment__c candidate : own) {
+			for (Scheduled_Payment__c candidate : own) {
 				Boolean isSuggested = suggested.contains(candidate.Id);
 				if (choices.choices.size() < MAXIMUM_CHOICES || isSuggested) {
 					choices.choices.add(choiceFor(candidate, isSuggested, typeLabels));
@@ -97,19 +99,19 @@ public with sharing class GiftEntryPayments {
 	 * is its donor's (read in the saving user's mode), that payment with its commitment.
 	 * A key missing from the result chose a payment it may not pay.
 	 */
-	public static Map<String, Installment__c> confirm(List<Request> requests, Map<String, Id> chosenByKey) {
-		Map<String, Installment__c> confirmed = new Map<String, Installment__c>();
+	public static Map<String, Scheduled_Payment__c> confirm(List<Request> requests, Map<String, Id> chosenByKey) {
+		Map<String, Scheduled_Payment__c> confirmed = new Map<String, Scheduled_Payment__c>();
 		Set<Id> chosenIds = new Set<Id>(chosenByKey.values());
 		chosenIds.remove(null);
 		if (chosenIds.isEmpty()) {
 			return confirmed;
 		}
-		Map<Id, Installment__c> open = new Map<Id, Installment__c>(
+		Map<Id, Scheduled_Payment__c> open = new Map<Id, Scheduled_Payment__c>(
 			new InstallmentSelector().selectOpenByIds(chosenIds)
 		);
 		Map<String, Id> households = householdsOf(requests);
 		for (Request request : requests) {
-			Installment__c chosen = open.get(chosenByKey.get(request.key));
+			Scheduled_Payment__c chosen = open.get(chosenByKey.get(request.key));
 			if (chosen != null && belongsTo(chosen, request, households.get(request.key))) {
 				confirmed.put(request.key, chosen);
 			}
@@ -139,7 +141,7 @@ public with sharing class GiftEntryPayments {
 		return households;
 	}
 
-	private static List<Installment__c> openFor(List<Request> requests, Map<String, Id> households) {
+	private static List<Scheduled_Payment__c> openFor(List<Request> requests, Map<String, Id> households) {
 		Set<Id> donorIds = new Set<Id>();
 		for (Request request : requests) {
 			if (request.hasDonor()) {
@@ -151,7 +153,7 @@ public with sharing class GiftEntryPayments {
 		Set<Id> householdIds = new Set<Id>(households.values());
 		householdIds.remove(null);
 		if (donorIds.isEmpty() && householdIds.isEmpty()) {
-			return new List<Installment__c>();
+			return new List<Scheduled_Payment__c>();
 		}
 		return new InstallmentSelector().selectOpenForDonors(donorIds, householdIds, MAXIMUM_CANDIDATES);
 	}
@@ -160,7 +162,7 @@ public with sharing class GiftEntryPayments {
 	 * Where each candidate sits in the query's order, by each donor and household it is owed
 	 * by, so a batch of many gifts finds its own candidates without reading every one.
 	 */
-	private static Map<Id, Set<Integer>> positionsByOwner(List<Installment__c> candidates) {
+	private static Map<Id, Set<Integer>> positionsByOwner(List<Scheduled_Payment__c> candidates) {
 		Map<Id, Set<Integer>> positions = new Map<Id, Set<Integer>>();
 		for (Integer index = 0; index < candidates.size(); index++) {
 			Commitment__c commitment = candidates[index].Commitment__r;
@@ -204,7 +206,7 @@ public with sharing class GiftEntryPayments {
 	}
 
 	/** The commitment's donor is the gift's donor, or its household is the donor's. */
-	private static Boolean belongsTo(Installment__c candidate, Request request, Id household) {
+	private static Boolean belongsTo(Scheduled_Payment__c candidate, Request request, Id household) {
 		Commitment__c commitment = candidate.Commitment__r;
 		if (commitment == null || !request.hasDonor()) {
 			return false;
@@ -217,7 +219,7 @@ public with sharing class GiftEntryPayments {
 			commitment.Household__c == household);
 	}
 
-	private static Choice choiceFor(Installment__c candidate, Boolean suggested, Map<String, String> typeLabels) {
+	private static Choice choiceFor(Scheduled_Payment__c candidate, Boolean suggested, Map<String, String> typeLabels) {
 		Commitment__c commitment = candidate.Commitment__r;
 		String type = typeLabels.get(commitment.Type__c);
 		String commitmentName = String.isBlank(type) ? commitment.Name : type + ' ' + commitment.Name;

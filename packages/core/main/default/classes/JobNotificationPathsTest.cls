@@ -53,11 +53,8 @@ private class JobNotificationPathsTest {
 		SettingsService.setForTest('Job_Notifications__c', turnedOn);
 	}
 
-	private static Import_Batch__c job(String operation) {
-		Import_Batch__c job = new Import_Batch__c(
-			Status__c = ImportBatchService.STATUS_COMMITTING,
-			Operation__c = operation
-		);
+	private static Data_Job__c job(String operation) {
+		Data_Job__c job = new Data_Job__c(Status__c = ImportBatchService.STATUS_COMMITTING, Operation__c = operation);
 		// A job row is the service's to write, not an admin's.
 		insert as system job;
 		return job;
@@ -112,7 +109,7 @@ private class JobNotificationPathsTest {
 	static void importAndPreviewOpenTheImport() {
 		System.runAs(TestUsers.admin()) {
 			notifications(true);
-			Import_Batch__c committed = job(null);
+			Data_Job__c committed = job(null);
 
 			ImportBatchService.finish(committed.Id, false, false, new List<String>(), null, null);
 
@@ -123,7 +120,7 @@ private class JobNotificationPathsTest {
 			Assert.isTrue(notice.body.contains('0'), 'With the counts');
 
 			JobNotifier.sent.clear();
-			Import_Batch__c previewed = job(null);
+			Data_Job__c previewed = job(null);
 			ImportBatchService.finish(previewed.Id, true, true, new List<String>(), null, null);
 			assertOneAboutRecord(
 				previewed.Id,
@@ -136,7 +133,7 @@ private class JobNotificationPathsTest {
 	static void importUndoAndBulkUpdateUndoOpenTheJob() {
 		System.runAs(TestUsers.admin()) {
 			notifications(true);
-			Import_Batch__c imported = job(null);
+			Data_Job__c imported = job(null);
 
 			ImportUndoService.finish(imported.Id, 0, 0, false, 0);
 
@@ -146,7 +143,7 @@ private class JobNotificationPathsTest {
 			);
 
 			JobNotifier.sent.clear();
-			Import_Batch__c updated = job(BulkUpdateService.OPERATION_UPDATE);
+			Data_Job__c updated = job(BulkUpdateService.OPERATION_UPDATE);
 			ImportUndoService.finish(updated.Id, 0, 3, true, 0);
 			assertOneAboutRecord(
 				updated.Id,
@@ -158,13 +155,13 @@ private class JobNotificationPathsTest {
 	@IsTest
 	static void aBulkUpdateUndoLogSaysOnlyWhatAUpdateCanDo() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c updated = job(BulkUpdateService.OPERATION_UPDATE);
-			Import_Batch__c imported = job(null);
+			Data_Job__c updated = job(BulkUpdateService.OPERATION_UPDATE);
+			Data_Job__c imported = job(null);
 
 			ImportUndoService.finish(updated.Id, 0, 2, false, 0);
 			ImportUndoService.finish(imported.Id, 0, 2, false, 0);
 
-			Map<Id, Import_Batch__c> logs = new Map<Id, Import_Batch__c>([SELECT Run_Log__c FROM Import_Batch__c]);
+			Map<Id, Data_Job__c> logs = new Map<Id, Data_Job__c>([SELECT Run_Log__c FROM Data_Job__c]);
 			String updateLog = logs.get(updated.Id).Run_Log__c;
 			String importLog = logs.get(imported.Id).Run_Log__c;
 			Assert.isTrue(updateLog.contains('2 values put back'), 'Says what was put back');
@@ -177,7 +174,7 @@ private class JobNotificationPathsTest {
 	static void bulkUpdateOpensTheJob() {
 		System.runAs(TestUsers.admin()) {
 			notifications(true);
-			Import_Batch__c updated = job(BulkUpdateService.OPERATION_UPDATE);
+			Data_Job__c updated = job(BulkUpdateService.OPERATION_UPDATE);
 
 			new BulkUpdateBatch(updated.Id).finish(null);
 
@@ -192,7 +189,7 @@ private class JobNotificationPathsTest {
 	static void bulkDeleteAndItsUndoOpenTheJob() {
 		System.runAs(TestUsers.admin()) {
 			notifications(true);
-			Import_Batch__c deleted = job(BulkDeleteService.OPERATION_DELETE);
+			Data_Job__c deleted = job(BulkDeleteService.OPERATION_DELETE);
 
 			new BulkDeleteBatch(deleted.Id).finish(null);
 
@@ -315,7 +312,7 @@ private class JobNotificationPathsTest {
 	static void withTheSettingOffNoJobSendsAnything() {
 		System.runAs(TestUsers.admin()) {
 			notifications(false);
-			Import_Batch__c updated = job(BulkUpdateService.OPERATION_UPDATE);
+			Data_Job__c updated = job(BulkUpdateService.OPERATION_UPDATE);
 
 			new BulkUpdateBatch(updated.Id).finish(null);
 			ImportUndoService.finish(updated.Id, 0, 0, false, 0);
@@ -326,7 +323,7 @@ private class JobNotificationPathsTest {
 			Assert.areEqual(0, JobNotifier.sent.size(), 'Turned off, no job sends');
 			Assert.areEqual(
 				ImportBatchService.STATUS_UNDONE,
-				[SELECT Status__c FROM Import_Batch__c WHERE Id = :updated.Id].Status__c,
+				[SELECT Status__c FROM Data_Job__c WHERE Id = :updated.Id].Status__c,
 				'And the jobs still finish as before'
 			);
 		}

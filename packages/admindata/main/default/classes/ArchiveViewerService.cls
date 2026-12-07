@@ -226,7 +226,7 @@ public with sharing class ArchiveViewerService {
 	}
 
 	/** Starts restoring rows of one object; returns the Archive data job. */
-	public static Import_Batch__c restore(String objectName, List<String> rowIds) {
+	public static Data_Job__c restore(String objectName, List<String> rowIds) {
 		if (!canRestore()) {
 			throw new ArchiveRules.ArchiveRuleException(
 				BarnHelp.text('AdminData', 'Core_ArchiveViewer_ErrorNoRestore')
@@ -252,7 +252,7 @@ public with sharing class ArchiveViewerService {
 		}
 		String label = labelOf(objectName);
 		Datetime now = Datetime.now();
-		Import_Batch__c job = new Import_Batch__c(
+		Data_Job__c job = new Data_Job__c(
 			Operation__c = BigObjectArchiveJob.OPERATION_ARCHIVE,
 			Operation_JSON__c = JSON.serialize(
 				new Map<String, Object>{

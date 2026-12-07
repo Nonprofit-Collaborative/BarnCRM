@@ -24,11 +24,11 @@ private class GivingSchedulerTest {
 				Frequency__c = 'Monthly',
 				Start_Date__c = Date.today().addMonths(-2),
 				Expected_Total__c = 200,
-				Installments_Planned__c = 2
+				Payments_Planned__c = 2
 			);
 			insert pledge;
-			delete [SELECT Id FROM Installment__c WHERE Commitment__c = :pledge.Id];
-			insert new Installment__c(
+			delete [SELECT Id FROM Scheduled_Payment__c WHERE Commitment__c = :pledge.Id];
+			insert new Scheduled_Payment__c(
 				Commitment__c = pledge.Id,
 				Sequence__c = 1,
 				Due_Date__c = Date.today().addDays(-40),
@@ -44,7 +44,7 @@ private class GivingSchedulerTest {
 				1,
 				[
 					SELECT COUNT()
-					FROM Installment__c
+					FROM Scheduled_Payment__c
 					WHERE Status__c = 'Overdue' AND Commitment__c = :pledge.Id
 				],
 				'The daily pass marks a payment forty days late Overdue.'
@@ -78,11 +78,11 @@ private class GivingSchedulerTest {
 				Frequency__c = 'Monthly',
 				Start_Date__c = Date.today(),
 				Expected_Total__c = 100,
-				Installments_Planned__c = 1
+				Payments_Planned__c = 1
 			);
 			insert pledge;
-			delete [SELECT Id FROM Installment__c WHERE Commitment__c = :pledge.Id];
-			insert new Installment__c(
+			delete [SELECT Id FROM Scheduled_Payment__c WHERE Commitment__c = :pledge.Id];
+			insert new Scheduled_Payment__c(
 				Commitment__c = pledge.Id,
 				Sequence__c = 1,
 				Due_Date__c = Date.today().addDays(-1),
@@ -98,7 +98,7 @@ private class GivingSchedulerTest {
 				0,
 				[
 					SELECT COUNT()
-					FROM Installment__c
+					FROM Scheduled_Payment__c
 					WHERE Status__c = 'Overdue' AND Commitment__c = :pledge.Id
 				],
 				'A payment one day late is inside the five day grace period, so it stays Scheduled.'
@@ -149,7 +149,7 @@ private class GivingSchedulerTest {
 				'The job says it extended one schedule and failed nowhere, which a timestamp alone cannot.'
 			);
 			Assert.isTrue(
-				[SELECT COUNT() FROM Installment__c] > 0,
+				[SELECT COUNT() FROM Scheduled_Payment__c] > 0,
 				'The top up puts a year of payments in front of a recurring gift.'
 			);
 		}

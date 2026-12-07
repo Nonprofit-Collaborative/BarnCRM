@@ -97,7 +97,7 @@ function emitLists(templates, runs, refresh) {
               }
             }))
           },
-          Merge_Journal__c: {
+          Job_Run__c: {
             edges: runs.map((run) => ({
               node: {
                 Id: run.id,

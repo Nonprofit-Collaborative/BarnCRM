@@ -63,9 +63,9 @@ private class BackupSetServiceTest {
 			Assert.isTrue(page.runs[0].running, 'Running until the export finishes.');
 			Test.stopTest();
 
-			Import_Batch__c job = [
+			Data_Job__c job = [
 				SELECT Status__c, Operation__c, Row_Count__c, File_Id__c, File_Name__c, Run_Log__c
-				FROM Import_Batch__c
+				FROM Data_Job__c
 				WHERE Operation__c = 'Backup'
 			];
 			Assert.areEqual(ImportBatchService.STATUS_COMPLETE, job.Status__c, job.Run_Log__c);
@@ -97,9 +97,9 @@ private class BackupSetServiceTest {
 			BackupSetController.runNow(query.Id);
 			Test.stopTest();
 
-			Import_Batch__c job = [
+			Data_Job__c job = [
 				SELECT Status__c, File_Id__c, Run_Log__c
-				FROM Import_Batch__c
+				FROM Data_Job__c
 				WHERE Operation__c = 'Backup'
 			];
 			Assert.areEqual(ImportBatchService.STATUS_FAILED, job.Status__c, job.Run_Log__c);
@@ -139,7 +139,7 @@ private class BackupSetServiceTest {
 			} catch (AuraHandledException refused) {
 				Assert.areEqual(BarnHelp.text('AdminData', 'Core_BackupSets_ErrorNotSet'), refused.getMessage());
 			}
-			Import_Batch__c job = new Import_Batch__c(
+			Data_Job__c job = new Data_Job__c(
 				Operation__c = 'Backup',
 				Status__c = ImportBatchService.STATUS_COMMITTING,
 				Run_Log__c = 'Started.'
@@ -149,7 +149,7 @@ private class BackupSetServiceTest {
 			BackupSetService.afterExport(job.Id, true, 0, 1, null, 'Contact-x-part-1', false, null);
 			job = [
 				SELECT Status__c, File_Id__c, Run_Log__c
-				FROM Import_Batch__c
+				FROM Data_Job__c
 				WHERE Id = :job.Id
 			];
 			Assert.areEqual(ImportBatchService.STATUS_FAILED, job.Status__c);

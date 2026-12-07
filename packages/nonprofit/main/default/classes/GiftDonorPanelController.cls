@@ -190,7 +190,7 @@ public with sharing class GiftDonorPanelController {
 				Balance__c,
 				(
 					SELECT Due_Date__c, Expected_Amount__c, Paid_Amount__c
-					FROM Installments__r
+					FROM Scheduled_Payments__r
 					WHERE Status__c IN :OWED
 					ORDER BY Due_Date__c ASC
 					LIMIT 1
@@ -214,7 +214,7 @@ public with sharing class GiftDonorPanelController {
 			row.amount = commitment.Amount__c;
 			row.frequency = commitment.Frequency__c;
 			row.balance = commitment.Balance__c;
-			for (Installment__c next : commitment.Installments__r) {
+			for (Scheduled_Payment__c next : commitment.Scheduled_Payments__r) {
 				row.nextDueDate = next.Due_Date__c;
 				row.nextDueAmount =
 					(next.Expected_Amount__c == null ? 0 : next.Expected_Amount__c) -

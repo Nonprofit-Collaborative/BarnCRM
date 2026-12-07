@@ -4,7 +4,7 @@
   <inlineHelpText>The rule that produced a thank-you. Empty when a person sent it outside the rules.</inlineHelpText>
   <deleteConstraint>SetNull</deleteConstraint>
   <label>Rule</label>
-  <referenceTo>Acknowledgment_Rule__c</referenceTo>
+  <referenceTo>Thank_You_Rule__c</referenceTo>
   <relationshipLabel>Thank-Yous</relationshipLabel>
   <relationshipName>Message_Logs</relationshipName>
   <required>false</required>

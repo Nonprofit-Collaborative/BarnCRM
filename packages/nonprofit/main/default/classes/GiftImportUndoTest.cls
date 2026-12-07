@@ -72,7 +72,7 @@ public class GiftImportUndoTest {
 			template.Person_Mode__c = personMode;
 			update template;
 		}
-		Import_Batch__c batch = ImportTestDataFactory.batch(template);
+		Data_Job__c batch = ImportTestDataFactory.batch(template);
 		List<Map<String, String>> rows = new List<Map<String, String>>();
 		for (Integer index = 0; index < DONORS; index++) {
 			rows.add(
@@ -105,10 +105,10 @@ public class GiftImportUndoTest {
 	}
 
 	/** The batch the setup imported. */
-	public static Import_Batch__c batch() {
+	public static Data_Job__c batch() {
 		return [
 			SELECT Id
-			FROM Import_Batch__c
+			FROM Data_Job__c
 			WHERE Committed_By__c != NULL
 			WITH SYSTEM_MODE
 			LIMIT 1
@@ -120,13 +120,13 @@ public class GiftImportUndoTest {
 		return [
 				SELECT COUNT()
 				FROM Contact
-				WHERE Created_By_Import_Batch__c = :batchId
+				WHERE Created_By_Data_Job__c = :batchId
 				WITH SYSTEM_MODE
 			] +
 			[
 				SELECT COUNT()
 				FROM Account
-				WHERE Created_By_Import_Batch__c = :batchId
+				WHERE Created_By_Data_Job__c = :batchId
 				WITH SYSTEM_MODE
 			];
 	}
@@ -136,7 +136,7 @@ public class GiftImportUndoTest {
 		for (Import_Journal__c page : [
 			SELECT Entries_JSON__c
 			FROM Import_Journal__c
-			WHERE Import_Batch__c = :batchId AND Phase__c = :ImportJournalService.PHASE_UNDO
+			WHERE Data_Job__c = :batchId AND Phase__c = :ImportJournalService.PHASE_UNDO
 			WITH SYSTEM_MODE
 		]) {
 			text += page.Entries_JSON__c;
@@ -156,7 +156,7 @@ public class GiftImportUndoTest {
 			[
 				SELECT COUNT()
 				FROM Gift__c
-				WHERE Created_By_Import_Batch__c = :batchId
+				WHERE Created_By_Data_Job__c = :batchId
 				WITH SYSTEM_MODE
 			],
 			'One gift a donor was imported.'
@@ -183,7 +183,7 @@ public class GiftImportUndoTest {
 			[
 				SELECT COUNT()
 				FROM Gift__c
-				WHERE Created_By_Import_Batch__c = :batchId
+				WHERE Created_By_Data_Job__c = :batchId
 				WITH SYSTEM_MODE
 			],
 			'The gifts are gone first. ' + undoJournal(batchId)
@@ -220,7 +220,7 @@ public class GiftImportUndoTest {
 			Contact donor = [
 				SELECT Id
 				FROM Contact
-				WHERE Created_By_Import_Batch__c = :batchId
+				WHERE Created_By_Data_Job__c = :batchId
 				ORDER BY Id
 				LIMIT 1
 			];
@@ -265,7 +265,7 @@ public class GiftImportUndoTest {
 			Contact edited = [
 				SELECT Id
 				FROM Contact
-				WHERE Created_By_Import_Batch__c = :batchId
+				WHERE Created_By_Data_Job__c = :batchId
 				ORDER BY Id
 				LIMIT 1
 			];
@@ -286,13 +286,13 @@ public class GiftImportUndoTest {
 
 			Assert.areEqual(
 				1,
-				[SELECT COUNT() FROM Contact WHERE Created_By_Import_Batch__c = :batchId],
+				[SELECT COUNT() FROM Contact WHERE Created_By_Data_Job__c = :batchId],
 				'Only the edited person stays. ' + undoJournal(batchId)
 			);
 			Assert.areEqual(1, [SELECT COUNT() FROM Contact WHERE Id = :edited.Id], 'And it is the one edited.');
 			Assert.areEqual(
 				1,
-				[SELECT COUNT() FROM Account WHERE Created_By_Import_Batch__c = :batchId],
+				[SELECT COUNT() FROM Account WHERE Created_By_Data_Job__c = :batchId],
 				'With the household they are still on.'
 			);
 		}

@@ -144,7 +144,7 @@ public with sharing class BackupSetService {
 	public static List<RunView> runs() {
 		List<RunView> result = new List<RunView>();
 		for (
-			Import_Batch__c job : DataJobs.read(
+			Data_Job__c job : DataJobs.read(
 				'Id, Name, Status__c, Started_At__c, Row_Count__c, File_Id__c, File_Name__c, ' +
 				'Operation_JSON__c, Run_Log__c',
 				OPERATION_BACKUP,
@@ -228,7 +228,7 @@ public with sharing class BackupSetService {
 	}
 
 	/** Starts a run of a Backup Set the person may read; returns the job. */
-	public static Import_Batch__c run(Id queryId) {
+	public static Data_Job__c run(Id queryId) {
 		requireAllowed();
 		return start(readQuery(queryId), null);
 	}
@@ -237,7 +237,7 @@ public with sharing class BackupSetService {
 	 * Starts a run of this Backup Set as the running user, who must be allowed. `scheduled` names
 	 * the schedule that started it, for the log; null for Run Now.
 	 */
-	public static Import_Batch__c start(Saved_Query__c query, String scheduled) {
+	public static Data_Job__c start(Saved_Query__c query, String scheduled) {
 		if (!isBackupSet(query.Query_JSON__c)) {
 			throw new BackupSetException(BarnHelp.text('AdminData', 'Core_BackupSets_ErrorNotSet'));
 		}
@@ -261,7 +261,7 @@ public with sharing class BackupSetService {
 		if (scheduled != null) {
 			started += ' ' + BarnHelp.text('AdminData', 'Core_BackupSets_LogScheduled', new List<Object>{ scheduled });
 		}
-		Import_Batch__c job = new Import_Batch__c(
+		Data_Job__c job = new Data_Job__c(
 			Operation__c = OPERATION_BACKUP,
 			Operation_JSON__c = JSON.serialize(
 				new Map<String, Object>{
@@ -293,7 +293,7 @@ public with sharing class BackupSetService {
 			BulkDeleteService.BACKUP_PAGE_SIZE,
 			'BackupSetService'
 		);
-		Database.update(new Import_Batch__c(Id = job.Id, Job_Id__c = job.Job_Id__c), AccessLevel.SYSTEM_MODE);
+		Database.update(new Data_Job__c(Id = job.Id, Job_Id__c = job.Job_Id__c), AccessLevel.SYSTEM_MODE);
 		return job;
 	}
 
@@ -314,7 +314,7 @@ public with sharing class BackupSetService {
 		List<Id> documentIds
 	) {
 		try {
-			Import_Batch__c job = DataJobs.forFinish(jobId);
+			Data_Job__c job = DataJobs.forFinish(jobId);
 			Map<String, Object> definition = definitionOf(jobId);
 			// A backup before an archive run stops at the run's count on purpose.
 			Boolean beforeArchive = definition.get(ArchiveBackupGate.RUN_KEY) instanceof Map<String, Object>;
@@ -345,7 +345,7 @@ public with sharing class BackupSetService {
 				lines.add(BarnHelp.text('Core', 'Core_OffPlatform_LogSending'));
 			}
 			Database.update(
-				new Import_Batch__c(
+				new Data_Job__c(
 					Id = jobId,
 					Status__c = failed ? ImportBatchService.STATUS_FAILED : ImportBatchService.STATUS_COMPLETE,
 					Completed_At__c = Datetime.now(),
@@ -396,9 +396,9 @@ public with sharing class BackupSetService {
 	 */
 	public static void afterSent(Id jobId, List<Id> sent, List<Id> waiting, List<String> failures) {
 		try {
-			Import_Batch__c job = [
+			Data_Job__c job = [
 				SELECT Id, Operation_JSON__c, Run_Log__c
-				FROM Import_Batch__c
+				FROM Data_Job__c
 				WHERE Id = :jobId
 				WITH SYSTEM_MODE
 				LIMIT 1
@@ -422,7 +422,7 @@ public with sharing class BackupSetService {
 						'Core_OffPlatform_LogWaiting',
 						new List<Object>{ waiting.size(), failures.isEmpty() ? '' : failures[0] }
 				  );
-			Import_Batch__c changed = new Import_Batch__c(Id = jobId, Operation_JSON__c = JSON.serialize(definition));
+			Data_Job__c changed = new Data_Job__c(Id = jobId, Operation_JSON__c = JSON.serialize(definition));
 			if (done && removeSentFiles()) {
 				Set<Id> documents = new Set<Id>();
 				for (Object documentId : allSent) {
@@ -498,9 +498,9 @@ public with sharing class BackupSetService {
 
 	/** A job's definition, or an empty map when it cannot be read. */
 	private static Map<String, Object> definitionOf(Id jobId) {
-		for (Import_Batch__c job : [
+		for (Data_Job__c job : [
 			SELECT Operation_JSON__c
-			FROM Import_Batch__c
+			FROM Data_Job__c
 			WHERE Id = :jobId
 			WITH SYSTEM_MODE
 			LIMIT 1
@@ -518,7 +518,7 @@ public with sharing class BackupSetService {
 		return SavedQueryMarks.backupOf(document);
 	}
 
-	private static RunView runView(Import_Batch__c job) {
+	private static RunView runView(Data_Job__c job) {
 		RunView view = new RunView();
 		view.id = job.Id;
 		view.name = job.Name;

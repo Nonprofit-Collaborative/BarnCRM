@@ -30,13 +30,13 @@ private class CalendarEdgesTest {
 			Amount__c = 100,
 			Frequency__c = frequency,
 			Start_Date__c = start,
-			Installments_Planned__c = payments
+			Payments_Planned__c = payments
 		);
 	}
 
 	private static List<Date> dueDates(Commitment__c commitment) {
 		List<Date> dates = new List<Date>();
-		for (Installment__c installment : CommitmentService.buildSchedule(commitment)) {
+		for (Scheduled_Payment__c installment : CommitmentService.buildSchedule(commitment)) {
 			dates.add(installment.Due_Date__c);
 		}
 		return dates;

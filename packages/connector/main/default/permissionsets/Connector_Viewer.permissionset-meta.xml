@@ -20,147 +20,147 @@
   </classAccesses>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Connector_Recipe__c.Description__c</field>
+    <field>Integration_Builder_Recipe__c.Description__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Connector_Recipe__c.Definition_JSON__c</field>
+    <field>Integration_Builder_Recipe__c.Definition_JSON__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Connector_Recipe__c.Draft_JSON__c</field>
+    <field>Integration_Builder_Recipe__c.Draft_JSON__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Connector_Recipe__c.Previous_JSON__c</field>
+    <field>Integration_Builder_Recipe__c.Previous_JSON__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Connector_Recipe__c.Last_Run_At__c</field>
+    <field>Integration_Builder_Recipe__c.Last_Run_At__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Connector_Recipe__c.Run_As_Chosen_By__c</field>
+    <field>Integration_Builder_Recipe__c.Run_As_Chosen_By__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Connector_Recipe__c.Run_As_Chosen_At__c</field>
+    <field>Integration_Builder_Recipe__c.Run_As_Chosen_At__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Connector_Recipe__c.Record_Owner_Id__c</field>
+    <field>Integration_Builder_Recipe__c.Record_Owner_Id__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Connector_Recipe__c.Watermark__c</field>
+    <field>Integration_Builder_Recipe__c.Watermark__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Connector_Recipe__c.Next_Run_At__c</field>
+    <field>Integration_Builder_Recipe__c.Next_Run_At__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Connector_Recipe__c.Consecutive_Failures__c</field>
+    <field>Integration_Builder_Recipe__c.Consecutive_Failures__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Connector_Recipe__c.Retry_Attempts__c</field>
+    <field>Integration_Builder_Recipe__c.Retry_Attempts__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Connector_Recipe__c.Pause_After_Failures__c</field>
+    <field>Integration_Builder_Recipe__c.Pause_After_Failures__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Connector_Recipe__c.Keep_Runs_Days__c</field>
+    <field>Integration_Builder_Recipe__c.Keep_Runs_Days__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Connector_Recipe__c.Ignore_Own_Changes__c</field>
+    <field>Integration_Builder_Recipe__c.Ignore_Own_Changes__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Connector_Recipe__c.Webhook_Token_Hash__c</field>
+    <field>Integration_Builder_Recipe__c.Webhook_Token_Hash__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Connector_Recipe__c.Webhook_Hourly_Cap__c</field>
+    <field>Integration_Builder_Recipe__c.Webhook_Hourly_Cap__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Connector_Run__c.Input_JSON__c</field>
+    <field>Integration_Builder_Run__c.Input_JSON__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Connector_Run__c.State_JSON__c</field>
+    <field>Integration_Builder_Run__c.State_JSON__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Connector_Run__c.Step_Log_JSON__c</field>
+    <field>Integration_Builder_Run__c.Step_Log_JSON__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Connector_Run__c.Started_At__c</field>
+    <field>Integration_Builder_Run__c.Started_At__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Connector_Run__c.Finished_At__c</field>
+    <field>Integration_Builder_Run__c.Finished_At__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Connector_Run__c.Failed_Step__c</field>
+    <field>Integration_Builder_Run__c.Failed_Step__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Connector_Run__c.Error_Message__c</field>
+    <field>Integration_Builder_Run__c.Error_Message__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Connector_Run__c.Records_Written__c</field>
+    <field>Integration_Builder_Run__c.Records_Written__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Connector_Run__c.Is_Test__c</field>
+    <field>Integration_Builder_Run__c.Is_Test__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Connector_Run__c.Next_Attempt_At__c</field>
+    <field>Integration_Builder_Run__c.Next_Attempt_At__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Connector_Run__c.Event_Key__c</field>
+    <field>Integration_Builder_Run__c.Event_Key__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Connector_Run__c.Reference__c</field>
+    <field>Integration_Builder_Run__c.Reference__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <objectPermissions>
@@ -169,7 +169,7 @@
     <allowEdit>false</allowEdit>
     <allowRead>true</allowRead>
     <modifyAllRecords>false</modifyAllRecords>
-    <object>Connector_Recipe__c</object>
+    <object>Integration_Builder_Recipe__c</object>
     <viewAllRecords>true</viewAllRecords>
   </objectPermissions>
   <objectPermissions>
@@ -178,7 +178,7 @@
     <allowEdit>false</allowEdit>
     <allowRead>true</allowRead>
     <modifyAllRecords>false</modifyAllRecords>
-    <object>Connector_Run__c</object>
+    <object>Integration_Builder_Run__c</object>
     <viewAllRecords>false</viewAllRecords>
   </objectPermissions>
   <tabSettings>

@@ -56,7 +56,7 @@ private class IndicatorResultsImportTest {
 		System.runAs(TestUsers.adminWith(ADMIN)) {
 			Import_Template__c shipped = template();
 			Id periodId = period();
-			Import_Batch__c batch = ImportTestDataFactory.batch(shipped);
+			Data_Job__c batch = ImportTestDataFactory.batch(shipped);
 			ImportTestDataFactory.rows(
 				batch,
 				new List<Map<String, String>>{

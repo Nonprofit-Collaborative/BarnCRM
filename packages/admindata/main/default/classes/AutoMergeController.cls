@@ -117,10 +117,10 @@ public with sharing class AutoMergeController {
 			requireNothingRunning();
 			Datetime since = Datetime.now().addDays(-AutoMergeService.UNDO_DAYS);
 			List<Id> journalIds = new List<Id>(
-				new Map<Id, Merge_Journal__c>(
+				new Map<Id, Job_Run__c>(
 						[
 							SELECT Id
-							FROM Merge_Journal__c
+							FROM Job_Run__c
 							WHERE
 								Kind__c = :AutoMergeService.KIND_MERGE
 								AND Run_Id__c = :runId
@@ -152,9 +152,9 @@ public with sharing class AutoMergeController {
 		Map<String, RunView> byRun = new Map<String, RunView>();
 		// People merges only: Merge Records lists its own.
 		String people = Contact.SObjectType.getDescribe(SObjectDescribeOptions.DEFERRED).getKeyPrefix() + '%';
-		for (Merge_Journal__c journal : [
+		for (Job_Run__c journal : [
 			SELECT Run_Id__c, Status__c, Merged_Name__c, Notes__c, CreatedDate
-			FROM Merge_Journal__c
+			FROM Job_Run__c
 			WHERE Kind__c = :AutoMergeService.KIND_MERGE AND CreatedDate >= :since AND Survivor_Id__c LIKE :people
 			WITH USER_MODE
 			ORDER BY CreatedDate DESC

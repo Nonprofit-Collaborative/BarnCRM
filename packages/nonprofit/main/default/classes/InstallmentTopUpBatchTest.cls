@@ -28,7 +28,7 @@ private class InstallmentTopUpBatchTest {
 				);
 			}
 			insert recurring;
-			delete [SELECT Id FROM Installment__c];
+			delete [SELECT Id FROM Scheduled_Payment__c];
 
 			// A test may run only one chunk of an asynchronous batch, so the chunks the platform
 			// would hand the batch are handed to it here, the same size and in the same order.
@@ -56,7 +56,7 @@ private class InstallmentTopUpBatchTest {
 			Map<Id, Integer> installmentsByCommitment = new Map<Id, Integer>();
 			for (AggregateResult row : [
 				SELECT Commitment__c commitment, COUNT(Id) installments
-				FROM Installment__c
+				FROM Scheduled_Payment__c
 				GROUP BY Commitment__c
 			]) {
 				installmentsByCommitment.put((Id) row.get('commitment'), (Integer) row.get('installments'));
@@ -91,7 +91,7 @@ private class InstallmentTopUpBatchTest {
 				Start_Date__c = Date.today()
 			);
 			insert paused;
-			delete [SELECT Id FROM Installment__c];
+			delete [SELECT Id FROM Scheduled_Payment__c];
 
 			Test.startTest();
 			Database.executeBatch(new InstallmentTopUpBatch(), InstallmentTopUpBatch.CHUNK_SIZE);
@@ -99,7 +99,7 @@ private class InstallmentTopUpBatchTest {
 
 			Assert.areEqual(
 				0,
-				[SELECT COUNT() FROM Installment__c WHERE Commitment__c = :paused.Id],
+				[SELECT COUNT() FROM Scheduled_Payment__c WHERE Commitment__c = :paused.Id],
 				'A paused commitment generates nothing.'
 			);
 		}

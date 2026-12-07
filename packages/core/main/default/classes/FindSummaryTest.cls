@@ -15,7 +15,7 @@ private class FindSummaryTest {
 		return JSON.serialize(
 			new Map<String, Object>{
 				'version' => 1,
-				'object' => 'Import_Batch__c',
+				'object' => 'Data_Job__c',
 				'fields' => new List<Object>{ 'Name' },
 				'aggregate' => aggregate
 			}
@@ -24,10 +24,10 @@ private class FindSummaryTest {
 
 	/** 200 jobs: 150 Complete with 1 to 150 rows updated, 50 Failed with 10 rows updated. */
 	private static void makeJobs() {
-		List<Import_Batch__c> jobs = new List<Import_Batch__c>();
+		List<Data_Job__c> jobs = new List<Data_Job__c>();
 		for (Integer index = 0; index < 200; index++) {
 			jobs.add(
-				new Import_Batch__c(
+				new Data_Job__c(
 					Status__c = index < 150 ? ImportBatchService.STATUS_COMPLETE : ImportBatchService.STATUS_FAILED,
 					Rows_Updated__c = index < 150 ? index + 1 : 10
 				)
@@ -114,7 +114,7 @@ private class FindSummaryTest {
 			System.Assert.areEqual(50, byGroup.get(ImportBatchService.STATUS_FAILED), 'Failed');
 			System.Assert.isTrue(
 				result.soql.startsWith(
-					'SELECT Status__c grp, COUNT(Id) val FROM ' + NamespaceUtil.qualify('Import_Batch__c')
+					'SELECT Status__c grp, COUNT(Id) val FROM ' + NamespaceUtil.qualify('Data_Job__c')
 				),
 				'The SOQL shown: ' + result.soql
 			);
@@ -169,7 +169,7 @@ private class FindSummaryTest {
 				new Map<String, Object>{ 'function' => 'average' },
 				BarnHelp.text('Core', 'Core_Find_ErrorSummary')
 			);
-			String runLogLabel = Schema.SObjectType.Import_Batch__c.fields.Run_Log__c.getLabel();
+			String runLogLabel = Schema.SObjectType.Data_Job__c.fields.Run_Log__c.getLabel();
 			expectRefusal(
 				new Map<String, Object>{ 'function' => 'sum', 'field' => 'Run_Log__c' },
 				String.format(BarnHelp.text('Core', 'Core_Find_ErrorSummaryField'), new List<Object>{ runLogLabel })

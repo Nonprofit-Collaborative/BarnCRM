@@ -94,7 +94,7 @@ private class ArchiveErasureTest {
 			link.execute(null);
 			System.Assert.areEqual(3, link.doomed.size(), 'The Find saved the three rows before the Remove');
 			System.Assert.isTrue(
-				[SELECT Operation_JSON__c FROM Import_Batch__c WHERE Id = :link.jobId WITH SYSTEM_MODE]
+				[SELECT Operation_JSON__c FROM Data_Job__c WHERE Id = :link.jobId WITH SYSTEM_MODE]
 					.Operation_JSON__c.contains('"pending"'),
 				'On the erasure job'
 			);
@@ -111,7 +111,7 @@ private class ArchiveErasureTest {
 			System.Assert.areEqual(before - 3, BigObjectArchiveJob.archivedCount(), 'The finisher counted them');
 			System.Assert.areEqual(
 				ImportBatchService.STATUS_FAILED,
-				[SELECT Status__c FROM Import_Batch__c WHERE Id = :link.jobId WITH SYSTEM_MODE].Status__c,
+				[SELECT Status__c FROM Data_Job__c WHERE Id = :link.jobId WITH SYSTEM_MODE].Status__c,
 				'The erasure job failed'
 			);
 		}

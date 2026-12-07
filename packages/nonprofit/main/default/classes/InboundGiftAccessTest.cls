@@ -139,7 +139,7 @@ private class InboundGiftAccessTest {
 	static void aGiftIsRecordedWhileAcknowledgmentRulesAreOn() {
 		System.runAs(TestUsers.adminWith('Giving_Admin')) {
 			ModuleSettings.setForTest('Giving_Acknowledgments_Enabled', true);
-			insert new Acknowledgment_Rule__c(
+			insert new Thank_You_Rule__c(
 				Name = 'First gifts by letter',
 				Order__c = 1,
 				Channel__c = 'Letter',

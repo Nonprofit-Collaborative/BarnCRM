@@ -65,10 +65,10 @@ global with sharing class ConnectorRunRecipeAction {
 	global static List<Result> run(List<Request> requests) {
 		List<Result> results = new List<Result>();
 		List<Request> accepted = new List<Request>();
-		List<Connector_Recipe__c> acceptedRecipes = new List<Connector_Recipe__c>();
+		List<Integration_Builder_Recipe__c> acceptedRecipes = new List<Integration_Builder_Recipe__c>();
 		List<Map<String, Object>> acceptedData = new List<Map<String, Object>>();
 		List<Result> acceptedResults = new List<Result>();
-		Map<String, Connector_Recipe__c> recipes = new Map<String, Connector_Recipe__c>();
+		Map<String, Integration_Builder_Recipe__c> recipes = new Map<String, Integration_Builder_Recipe__c>();
 		Boolean canManage = FeatureManagement.checkPermission(ConnectorConnections.MANAGE_PERMISSION);
 		Set<Id> toCheck = new Set<Id>();
 		for (Request request : requests == null ? new List<Request>() : requests) {
@@ -79,7 +79,7 @@ global with sharing class ConnectorRunRecipeAction {
 			if (!recipes.containsKey(name.toLowerCase())) {
 				recipes.put(name.toLowerCase(), String.isBlank(name) ? null : ConnectorRunStore.activeByName(name));
 			}
-			Connector_Recipe__c recipe = recipes.get(name.toLowerCase());
+			Integration_Builder_Recipe__c recipe = recipes.get(name.toLowerCase());
 			if (recipe == null || recipe.Trigger_Kind__c != ConnectorRecipes.MANUAL) {
 				result.message = BarnHelp.text('Connector', 'Connector_Flow_NoRecipe', new List<Object>{ name });
 				continue;
@@ -111,10 +111,10 @@ global with sharing class ConnectorRunRecipeAction {
 			acceptedResults.add(result);
 		}
 		Set<Id> readable = readableOf(toCheck);
-		List<Connector_Run__c> runs = new List<Connector_Run__c>();
+		List<Integration_Builder_Run__c> runs = new List<Integration_Builder_Run__c>();
 		List<Result> queuedResults = new List<Result>();
 		for (Integer i = 0; i < accepted.size(); i++) {
-			Connector_Recipe__c recipe = acceptedRecipes[i];
+			Integration_Builder_Recipe__c recipe = acceptedRecipes[i];
 			Result result = acceptedResults[i];
 			Boolean asSystem = recipe.Run_As__c == ConnectorRecipes.RUN_AS_SYSTEM;
 			Id recordId = accepted[i].recordId;
@@ -150,7 +150,7 @@ global with sharing class ConnectorRunRecipeAction {
 				result.message = BarnHelp.text('Connector', 'Connector_Flow_RecordsLeftOut', new List<Object>{ left });
 			}
 			runs.add(
-				new Connector_Run__c(
+				new Integration_Builder_Run__c(
 					Recipe__c = recipe.Id,
 					Started_By__c = 'Flow',
 					Ran_As__c = recipe.Run_As__c,

@@ -277,11 +277,11 @@ private class EmptyHouseholdTidyTest {
 				City__c = 'Springfield'
 			);
 			insert home;
-			Import_Batch__c batch = ImportTestDataFactory.batch(
+			Data_Job__c batch = ImportTestDataFactory.batch(
 				ImportTestDataFactory.template(ImportTestDataFactory.donorMapping(), ImportTemplateService.RULE_EMAIL)
 			);
 			insert new Import_Row__c(
-				Import_Batch__c = batch.Id,
+				Data_Job__c = batch.Id,
 				Row_Number__c = 2,
 				Raw_Values_JSON__c = '{}',
 				Household__c = household

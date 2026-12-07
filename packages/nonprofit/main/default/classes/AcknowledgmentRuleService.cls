@@ -30,7 +30,7 @@ public with sharing class AcknowledgmentRuleService {
 		public String channel;
 		public String template;
 
-		public RuleMatch(Acknowledgment_Rule__c rule) {
+		public RuleMatch(Thank_You_Rule__c rule) {
 			this.ruleId = rule.Id;
 			this.ruleName = rule.Name;
 			this.channel = rule.Channel__c;
@@ -62,13 +62,13 @@ public with sharing class AcknowledgmentRuleService {
 	 */
 	public static RuleMatch matchFor(
 		Gift__c gift,
-		List<Acknowledgment_Rule__c> orderedRules,
+		List<Thank_You_Rule__c> orderedRules,
 		Set<String> donorsWithEarlierGifts
 	) {
 		if (!isAcknowledgeable(gift) || orderedRules == null) {
 			return null;
 		}
-		for (Acknowledgment_Rule__c rule : orderedRules) {
+		for (Thank_You_Rule__c rule : orderedRules) {
 			if (matches(rule, gift, donorsWithEarlierGifts)) {
 				return new RuleMatch(rule);
 			}
@@ -82,7 +82,7 @@ public with sharing class AcknowledgmentRuleService {
 	 *
 	 */
 	@TestVisible
-	private static Boolean matches(Acknowledgment_Rule__c rule, Gift__c gift, Set<String> donorsWithEarlierGifts) {
+	private static Boolean matches(Thank_You_Rule__c rule, Gift__c gift, Set<String> donorsWithEarlierGifts) {
 		if (rule.Active__c != true) {
 			return false;
 		}

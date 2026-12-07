@@ -22,9 +22,11 @@ describe('fundraisingHomeModel', () => {
       type: 'standard__navItemPage',
       attributes: { apiName: 'Acknowledgments' }
     });
-    expect(pageReferenceFor({ objectApiName: 'Installment__c', filterName: 'Overdue' })).toEqual({
+    expect(
+      pageReferenceFor({ objectApiName: 'Scheduled_Payment__c', filterName: 'Overdue' })
+    ).toEqual({
       type: 'standard__objectPage',
-      attributes: { objectApiName: 'Installment__c', actionName: 'list' },
+      attributes: { objectApiName: 'Scheduled_Payment__c', actionName: 'list' },
       state: { filterName: 'Overdue' }
     });
     expect(pageReferenceFor(undefined)).toBeNull();

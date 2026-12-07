@@ -84,7 +84,7 @@ public with sharing class ConnectorErasureExtension implements PersonErasureExte
 		changes.add(
 			new PersonErasure.Change(
 				PersonErasure.DELETED,
-				Connector_Run__c.SObjectType.getDescribe(SObjectDescribeOptions.DEFERRED).getLabelPlural(),
+				Integration_Builder_Run__c.SObjectType.getDescribe(SObjectDescribeOptions.DEFERRED).getLabelPlural(),
 				runs,
 				null
 			)

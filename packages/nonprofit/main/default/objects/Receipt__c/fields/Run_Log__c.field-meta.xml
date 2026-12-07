@@ -5,7 +5,7 @@
   <description>The Run Log row (Kind Receipt Run) of the generation run that issued this receipt.</description>
   <inlineHelpText>The generation run that issued this receipt, empty when a person issued it.</inlineHelpText>
   <label>Receipt Run</label>
-  <referenceTo>Merge_Journal__c</referenceTo>
+  <referenceTo>Job_Run__c</referenceTo>
   <relationshipLabel>Receipts</relationshipLabel>
   <relationshipName>Receipts</relationshipName>
   <required>false</required>

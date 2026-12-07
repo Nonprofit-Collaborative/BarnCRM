@@ -203,11 +203,11 @@ public with sharing class QuickGiftEntryController {
 	 * and the gift triggers apply it. Returns false when the choice no longer stands.
 	 */
 	private static Boolean applyChosenPayment(Gift__c gift, GiftInput input) {
-		Id chosen = NamespaceUtil.idOf(input.installmentId, Installment__c.SObjectType);
+		Id chosen = NamespaceUtil.idOf(input.installmentId, Scheduled_Payment__c.SObjectType);
 		if (chosen == null) {
 			return true;
 		}
-		Installment__c installment = GiftEntryPayments.confirm(
+		Scheduled_Payment__c installment = GiftEntryPayments.confirm(
 				new List<GiftEntryPayments.Request>{
 					new GiftEntryPayments.Request(
 						'gift',
@@ -223,7 +223,7 @@ public with sharing class QuickGiftEntryController {
 		if (installment == null) {
 			return false;
 		}
-		gift.Installment__c = installment.Id;
+		gift.Scheduled_Payment__c = installment.Id;
 		gift.Commitment__c = installment.Commitment__c;
 		return true;
 	}
@@ -560,7 +560,7 @@ public with sharing class QuickGiftEntryController {
 				errors.add(
 					new FieldError('installmentId', BarnHelp.text('Giving', 'Giving_GiftEntryPays_ErrorInKind'))
 				);
-			} else if (NamespaceUtil.idOf(this.installmentId, Installment__c.SObjectType) == null) {
+			} else if (NamespaceUtil.idOf(this.installmentId, Scheduled_Payment__c.SObjectType) == null) {
 				errors.add(
 					new FieldError('installmentId', BarnHelp.text('Giving', 'Giving_GiftEntryPays_ErrorNotOpen'))
 				);

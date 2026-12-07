@@ -68,7 +68,7 @@ public with sharing class AutoMergeJob implements Database.Batchable<String>, Da
 	}
 
 	private void undoChunk(List<String> scope) {
-		List<Merge_Journal__c> journals = [
+		List<Job_Run__c> journals = [
 			SELECT
 				Id,
 				Survivor_Id__c,
@@ -78,12 +78,12 @@ public with sharing class AutoMergeJob implements Database.Batchable<String>, Da
 				Changed_Values__c,
 				Moved_Records__c,
 				Notes__c
-			FROM Merge_Journal__c
+			FROM Job_Run__c
 			WHERE Id IN :scope AND Kind__c = :AutoMergeService.KIND_MERGE AND Status__c = :AutoMergeService.MERGED
 			WITH USER_MODE
 		];
 		AutoMergeService.undo(journals);
-		for (Merge_Journal__c journal : journals) {
+		for (Job_Run__c journal : journals) {
 			if (journal.Status__c == AutoMergeService.UNDO_FAILED) {
 				failed++;
 			} else {

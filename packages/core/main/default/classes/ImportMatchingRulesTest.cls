@@ -61,7 +61,7 @@ private class ImportMatchingRulesTest {
 	}
 
 	/** Runs one pass the way the platform drives the batch, in one chunk of up to 200 rows. */
-	private static Import_Batch__c run(Id batchId, Boolean dryRun) {
+	private static Data_Job__c run(Id batchId, Boolean dryRun) {
 		ImportBatchService.beginPass(batchId);
 		ImportProcessorBatch job = new ImportProcessorBatch(batchId, dryRun);
 		List<Import_Row__c> chunk = new List<Import_Row__c>();
@@ -78,9 +78,9 @@ private class ImportMatchingRulesTest {
 	}
 
 	/** Dry runs then commits, checking the dry run counted what the commit did. */
-	private static Import_Batch__c load(Import_Batch__c batch) {
-		Import_Batch__c dryRun = run(batch.Id, true);
-		Import_Batch__c committed = run(batch.Id, false);
+	private static Data_Job__c load(Data_Job__c batch) {
+		Data_Job__c dryRun = run(batch.Id, true);
+		Data_Job__c committed = run(batch.Id, false);
 		Assert.areEqual(dryRun.Rows_Created__c, committed.Rows_Created__c, 'Created as previewed.');
 		Assert.areEqual(dryRun.Rows_Matched__c, committed.Rows_Matched__c, 'Matched as previewed.');
 		Assert.areEqual(dryRun.Rows_Rejected__c, committed.Rows_Rejected__c, 'Rejected as previewed.');
@@ -91,7 +91,7 @@ private class ImportMatchingRulesTest {
 		return [
 			SELECT Id, Status__c, Error_Message__c, Several_Matches__c, Contact_1__c, Organization__c
 			FROM Import_Row__c
-			WHERE Import_Batch__c = :batchId
+			WHERE Data_Job__c = :batchId
 			WITH SYSTEM_MODE
 			ORDER BY Row_Number__c ASC
 		];
@@ -101,7 +101,7 @@ private class ImportMatchingRulesTest {
 	static void aRowWithNoFirstNameAtACoupleIsRejectedByDefault() {
 		System.runAs(TestUsers.admin()) {
 			insert new List<Contact>{ smith('John'), smith('Jane') };
-			Import_Batch__c batch = ImportTestDataFactory.batch(template(null));
+			Data_Job__c batch = ImportTestDataFactory.batch(template(null));
 			ImportTestDataFactory.rows(batch, new List<Map<String, String>>{ smithRow('') });
 
 			Test.startTest();
@@ -124,7 +124,7 @@ private class ImportMatchingRulesTest {
 	static void twoRecordsWithOneFirstNameAreSeveralMatchesToo() {
 		System.runAs(TestUsers.admin()) {
 			insert new List<Contact>{ smith('Jane'), smith('Jane') };
-			Import_Batch__c batch = ImportTestDataFactory.batch(template(null));
+			Data_Job__c batch = ImportTestDataFactory.batch(template(null));
 			ImportTestDataFactory.rows(batch, new List<Map<String, String>>{ smithRow('Jane') });
 
 			Test.startTest();
@@ -144,11 +144,11 @@ private class ImportMatchingRulesTest {
 			insert john;
 			Contact jane = smith('Jane');
 			insert jane;
-			Import_Batch__c batch = ImportTestDataFactory.batch(template(ImportTemplateService.SEVERAL_MOST_RECENT));
+			Data_Job__c batch = ImportTestDataFactory.batch(template(ImportTemplateService.SEVERAL_MOST_RECENT));
 			ImportTestDataFactory.rows(batch, new List<Map<String, String>>{ smithRow('') });
 
 			Test.startTest();
-			Import_Batch__c committed = load(batch);
+			Data_Job__c committed = load(batch);
 			Test.stopTest();
 
 			Import_Row__c row = rowsOf(batch.Id)[0];
@@ -172,7 +172,7 @@ private class ImportMatchingRulesTest {
 				TestDataFactory.organization(new Account(Name = 'First Baptist', RecordTypeId = organizationType)),
 				TestDataFactory.organization(new Account(Name = 'First Baptist', RecordTypeId = organizationType))
 			};
-			Import_Batch__c batch = ImportTestDataFactory.batch(template(null));
+			Data_Job__c batch = ImportTestDataFactory.batch(template(null));
 			Map<String, String> values = smithRow('Ana');
 			values.put('Organization.Name', 'first baptist');
 			ImportTestDataFactory.rows(batch, new List<Map<String, String>>{ values });
@@ -200,7 +200,7 @@ private class ImportMatchingRulesTest {
 				new Account(Name = 'Harbor Trust', RecordTypeId = organizationType)
 			);
 			insert organization;
-			Import_Batch__c batch = ImportTestDataFactory.batch(template(null));
+			Data_Job__c batch = ImportTestDataFactory.batch(template(null));
 			Map<String, String> values = smithRow('Ana');
 			values.put('Organization.Name', 'Harbor Trust');
 			ImportTestDataFactory.rows(batch, new List<Map<String, String>>{ values });
@@ -321,11 +321,11 @@ private class ImportMatchingRulesTest {
 				);
 			}
 			insert couples;
-			Import_Batch__c batch = ImportTestDataFactory.batch(template(null));
+			Data_Job__c batch = ImportTestDataFactory.batch(template(null));
 			ImportTestDataFactory.rows(batch, values);
 
 			Test.startTest();
-			Import_Batch__c committed = load(batch);
+			Data_Job__c committed = load(batch);
 			Test.stopTest();
 
 			Assert.areEqual(200, committed.Rows_Rejected__c, 'Every row matches a couple.');
@@ -334,7 +334,7 @@ private class ImportMatchingRulesTest {
 				[
 					SELECT COUNT()
 					FROM Import_Row__c
-					WHERE Import_Batch__c = :batch.Id AND Several_Matches__c = TRUE
+					WHERE Data_Job__c = :batch.Id AND Several_Matches__c = TRUE
 				],
 				'Every row is ticked.'
 			);
@@ -366,11 +366,11 @@ private class ImportMatchingRulesTest {
 				);
 			}
 			insert couples;
-			Import_Batch__c batch = ImportTestDataFactory.batch(template(ImportTemplateService.SEVERAL_MOST_RECENT));
+			Data_Job__c batch = ImportTestDataFactory.batch(template(ImportTemplateService.SEVERAL_MOST_RECENT));
 			ImportTestDataFactory.rows(batch, values);
 
 			Test.startTest();
-			Import_Batch__c committed = load(batch);
+			Data_Job__c committed = load(batch);
 			Test.stopTest();
 
 			Assert.areEqual(0, committed.Rows_Rejected__c, 'Every row is loaded.');

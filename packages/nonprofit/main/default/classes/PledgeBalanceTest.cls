@@ -36,7 +36,7 @@ private class PledgeBalanceTest {
 			Amount__c = amount,
 			Frequency__c = 'Monthly',
 			Start_Date__c = Date.today(),
-			Installments_Planned__c = installments
+			Payments_Planned__c = installments
 		);
 	}
 
@@ -49,10 +49,10 @@ private class PledgeBalanceTest {
 		];
 	}
 
-	private static Installment__c firstPaymentOf(Id pledgeId) {
+	private static Scheduled_Payment__c firstPaymentOf(Id pledgeId) {
 		return [
 			SELECT Id, Status__c, Paid_Amount__c
-			FROM Installment__c
+			FROM Scheduled_Payment__c
 			WHERE Commitment__c = :pledgeId
 			WITH SYSTEM_MODE
 			ORDER BY Sequence__c
@@ -129,7 +129,7 @@ private class PledgeBalanceTest {
 			Assert.areEqual(60, refunded.Paid_To_Date__c, 'Paid to date, net of the refund.');
 			Assert.areEqual(240, refunded.Balance__c, 'Still owed.');
 			Assert.areEqual('Active', refunded.Status__c, 'The pledge is still running.');
-			Installment__c first = firstPaymentOf(pledge.Id);
+			Scheduled_Payment__c first = firstPaymentOf(pledge.Id);
 			Assert.areEqual('Partially paid', first.Status__c, 'Sixty of the hundred is paid.');
 			Assert.areEqual(60, first.Paid_Amount__c, 'The payment\'s paid amount.');
 			Assert.areEqual(240, GivingRollupTestData.person(person.Id).Pledge_Balance__c, 'Ana\'s pledge balance.');
@@ -163,7 +163,7 @@ private class PledgeBalanceTest {
 			Assert.areEqual('Active', refunded.Status__c, 'Short of its total again, so open.');
 			Assert.areEqual(0, refunded.Paid_To_Date__c, 'Nothing is held against it.');
 			Assert.areEqual(100, refunded.Balance__c, 'The whole pledge is owed.');
-			Installment__c first = firstPaymentOf(pledge.Id);
+			Scheduled_Payment__c first = firstPaymentOf(pledge.Id);
 			Assert.areEqual('Scheduled', first.Status__c, 'The payment is unpaid again.');
 			Assert.areEqual(0, first.Paid_Amount__c, 'The payment\'s paid amount.');
 			Assert.areEqual(100, GivingRollupTestData.person(person.Id).Pledge_Balance__c, 'Ana\'s pledge balance.');

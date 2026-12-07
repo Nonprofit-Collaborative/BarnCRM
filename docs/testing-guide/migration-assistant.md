@@ -74,8 +74,8 @@ active and its BarnCRM copy not yet made. T-MIG-06 needs an org with NPSP.
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | As the test user, in the Developer Console run `MigrationController.getKit('DLRS_Rollups');` | Fails: "You need Manage BarnCRM Settings to run a migration." |
-| 2 | As the test user, run `MigrationController.setToolStep('DLRS_Rollups', 'copy', true);` | Fails with the same message. No migration run is created (no `Merge_Journal__c` row of Kind **Migration**; runs are Job Run records). |
-| 3 | As an admin, open a kit, mark a tool step done, then query `SELECT Kind__c, Kit__c, Status__c FROM Merge_Journal__c WHERE Kind__c = 'Migration'` and, after an import step starts, `SELECT Migration_Journal__c FROM Import_Batch__c WHERE Migration_Step__c != null`. | One row of Kind **Migration** for the kit, Status **In Progress**; the import's data job points at that row. The kit page shows the same steps and status as before. |
+| 2 | As the test user, run `MigrationController.setToolStep('DLRS_Rollups', 'copy', true);` | Fails with the same message. No migration run is created (no `Job_Run__c` row of Kind **Migration**; runs are Job Run records). |
+| 3 | As an admin, open a kit, mark a tool step done, then query `SELECT Kind__c, Kit__c, Status__c FROM Job_Run__c WHERE Kind__c = 'Migration'` and, after an import step starts, `SELECT Migration_Run__c FROM Data_Job__c WHERE Migration_Step__c != null`. | One row of Kind **Migration** for the kit, Status **In Progress**; the import's data job points at that row. The kit page shows the same steps and status as before. |
 
 **Cleanup:** None.
 

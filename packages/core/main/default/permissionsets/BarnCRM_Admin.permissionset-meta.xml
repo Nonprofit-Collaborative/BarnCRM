@@ -227,7 +227,7 @@
   </fieldPermissions>
   <fieldPermissions>
     <editable>true</editable>
-    <field>Account.Created_By_Import_Batch__c</field>
+    <field>Account.Created_By_Data_Job__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
@@ -567,7 +567,7 @@
   </fieldPermissions>
   <fieldPermissions>
     <editable>true</editable>
-    <field>Contact.Created_By_Import_Batch__c</field>
+    <field>Contact.Created_By_Data_Job__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
@@ -822,157 +822,157 @@
   </fieldPermissions>
   <fieldPermissions>
     <editable>true</editable>
-    <field>Import_Batch__c.Chunk_Size__c</field>
+    <field>Data_Job__c.Chunk_Size__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>true</editable>
-    <field>Import_Batch__c.Committed_By__c</field>
+    <field>Data_Job__c.Committed_By__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>true</editable>
-    <field>Import_Batch__c.Completed_At__c</field>
+    <field>Data_Job__c.Completed_At__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>true</editable>
-    <field>Import_Batch__c.Expected_Amount__c</field>
+    <field>Data_Job__c.Expected_Amount__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>true</editable>
-    <field>Import_Batch__c.Expected_Count__c</field>
+    <field>Data_Job__c.Expected_Count__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Import_Batch__c.File_Amount__c</field>
+    <field>Data_Job__c.File_Amount__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>true</editable>
-    <field>Import_Batch__c.File_Id__c</field>
+    <field>Data_Job__c.File_Id__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>true</editable>
-    <field>Import_Batch__c.File_Name__c</field>
+    <field>Data_Job__c.File_Name__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>true</editable>
-    <field>Import_Batch__c.Import_Template__c</field>
+    <field>Data_Job__c.Import_Template__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>true</editable>
-    <field>Import_Batch__c.Is_Dry_Run__c</field>
+    <field>Data_Job__c.Is_Dry_Run__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Import_Batch__c.Processor_Settings_JSON__c</field>
+    <field>Data_Job__c.Processor_Settings_JSON__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Import_Batch__c.Pass_Number__c</field>
+    <field>Data_Job__c.Pass_Number__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Import_Batch__c.Job_Id__c</field>
+    <field>Data_Job__c.Job_Id__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Import_Batch__c.Operation__c</field>
+    <field>Data_Job__c.Operation__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Import_Batch__c.Operation_JSON__c</field>
+    <field>Data_Job__c.Operation_JSON__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>true</editable>
-    <field>Import_Batch__c.File_Values_JSON__c</field>
+    <field>Data_Job__c.File_Values_JSON__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>true</editable>
-    <field>Import_Batch__c.Match_Only__c</field>
+    <field>Data_Job__c.Match_Only__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Import_Batch__c.Retried_By__c</field>
+    <field>Data_Job__c.Retried_By__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Import_Batch__c.Retry_After_Row__c</field>
+    <field>Data_Job__c.Retry_After_Row__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>true</editable>
-    <field>Import_Batch__c.Row_Count__c</field>
+    <field>Data_Job__c.Row_Count__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>true</editable>
-    <field>Import_Batch__c.Rows_Created__c</field>
+    <field>Data_Job__c.Rows_Created__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>true</editable>
-    <field>Import_Batch__c.Rows_Deleted__c</field>
+    <field>Data_Job__c.Rows_Deleted__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>true</editable>
-    <field>Import_Batch__c.Rows_Matched__c</field>
+    <field>Data_Job__c.Rows_Matched__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>true</editable>
-    <field>Import_Batch__c.Rows_Rejected__c</field>
+    <field>Data_Job__c.Rows_Rejected__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>true</editable>
-    <field>Import_Batch__c.Rows_Updated__c</field>
+    <field>Data_Job__c.Rows_Updated__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>true</editable>
-    <field>Import_Batch__c.Run_Log__c</field>
+    <field>Data_Job__c.Run_Log__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>true</editable>
-    <field>Import_Batch__c.Started_At__c</field>
+    <field>Data_Job__c.Started_At__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>true</editable>
-    <field>Import_Batch__c.Status__c</field>
+    <field>Data_Job__c.Status__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Import_Batch__c.Template_Snapshot_JSON__c</field>
+    <field>Data_Job__c.Template_Snapshot_JSON__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Import_Batch__c.Trial_Rows__c</field>
+    <field>Data_Job__c.Trial_Rows__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>true</editable>
-    <field>Import_Batch__c.Undo_Deadline__c</field>
+    <field>Data_Job__c.Undo_Deadline__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
@@ -1202,97 +1202,97 @@
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Merge_Journal__c.Account_Id__c</field>
+    <field>Job_Run__c.Account_Id__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>true</editable>
-    <field>Merge_Journal__c.Changed_Values__c</field>
+    <field>Job_Run__c.Changed_Values__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Merge_Journal__c.Errors__c</field>
+    <field>Job_Run__c.Errors__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Merge_Journal__c.Finished__c</field>
+    <field>Job_Run__c.Finished__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>true</editable>
-    <field>Merge_Journal__c.Kind__c</field>
+    <field>Job_Run__c.Kind__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>true</editable>
-    <field>Merge_Journal__c.Merged_Id__c</field>
+    <field>Job_Run__c.Merged_Id__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>true</editable>
-    <field>Merge_Journal__c.Merged_Name__c</field>
+    <field>Job_Run__c.Merged_Name__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>true</editable>
-    <field>Merge_Journal__c.Message__c</field>
+    <field>Job_Run__c.Message__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>true</editable>
-    <field>Merge_Journal__c.Moved_Records__c</field>
+    <field>Job_Run__c.Moved_Records__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>true</editable>
-    <field>Merge_Journal__c.Notes__c</field>
+    <field>Job_Run__c.Notes__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Merge_Journal__c.Previous_Record_Type_Id__c</field>
+    <field>Job_Run__c.Previous_Record_Type_Id__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Merge_Journal__c.Previous_Values__c</field>
+    <field>Job_Run__c.Previous_Values__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Merge_Journal__c.Processed__c</field>
+    <field>Job_Run__c.Processed__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Merge_Journal__c.Produced__c</field>
+    <field>Job_Run__c.Produced__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>true</editable>
-    <field>Merge_Journal__c.Run_Id__c</field>
+    <field>Job_Run__c.Run_Id__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Merge_Journal__c.Started__c</field>
+    <field>Job_Run__c.Started__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>true</editable>
-    <field>Merge_Journal__c.State_JSON__c</field>
+    <field>Job_Run__c.State_JSON__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>true</editable>
-    <field>Merge_Journal__c.Status__c</field>
+    <field>Job_Run__c.Status__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>true</editable>
-    <field>Merge_Journal__c.Survivor_Id__c</field>
+    <field>Job_Run__c.Survivor_Id__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
@@ -1529,7 +1529,7 @@
     <allowEdit>true</allowEdit>
     <allowRead>true</allowRead>
     <modifyAllRecords>true</modifyAllRecords>
-    <object>Merge_Journal__c</object>
+    <object>Job_Run__c</object>
     <viewAllRecords>true</viewAllRecords>
   </objectPermissions>
   <objectPermissions>
@@ -1565,7 +1565,7 @@
     <allowEdit>true</allowEdit>
     <allowRead>true</allowRead>
     <modifyAllRecords>true</modifyAllRecords>
-    <object>Import_Batch__c</object>
+    <object>Data_Job__c</object>
     <viewAllRecords>true</viewAllRecords>
   </objectPermissions>
   <objectPermissions>
@@ -1678,7 +1678,7 @@
     <visibility>Visible</visibility>
   </tabSettings>
   <tabSettings>
-    <tab>Merge_Journal__c</tab>
+    <tab>Job_Run__c</tab>
     <visibility>Visible</visibility>
   </tabSettings>
   <tabSettings>

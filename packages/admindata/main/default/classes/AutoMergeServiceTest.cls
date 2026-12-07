@@ -41,7 +41,7 @@ private class AutoMergeServiceTest {
 			.keySet();
 	}
 
-	private static Merge_Journal__c journalFor(Id mergedId) {
+	private static Job_Run__c journalFor(Id mergedId) {
 		return [
 			SELECT
 				Id,
@@ -53,7 +53,7 @@ private class AutoMergeServiceTest {
 				Changed_Values__c,
 				Moved_Records__c,
 				Notes__c
-			FROM Merge_Journal__c
+			FROM Job_Run__c
 			WHERE Merged_Id__c = :mergedId
 			WITH SYSTEM_MODE
 		];
@@ -162,14 +162,14 @@ private class AutoMergeServiceTest {
 				kept.Id,
 				[SELECT Contact__c FROM Address__c WHERE Id = :work.Id WITH SYSTEM_MODE].Contact__c
 			);
-			Merge_Journal__c journal = journalFor(other.Id);
+			Job_Run__c journal = journalFor(other.Id);
 			Assert.areEqual(AutoMergeService.MERGED, journal.Status__c);
 			Assert.areEqual('run-1', journal.Run_Id__c);
 			Assert.isTrue(journal.Changed_Values__c.contains('Title'), journal.Changed_Values__c);
 			Assert.isTrue(journal.Moved_Records__c.contains(String.valueOf(work.Id)), journal.Moved_Records__c);
 
 			Test.startTest();
-			AutoMergeService.undo(new List<Merge_Journal__c>{ journal });
+			AutoMergeService.undo(new List<Job_Run__c>{ journal });
 			Test.stopTest();
 
 			Assert.isFalse(isDeleted(other.Id), 'Undo restores the same record from the Recycle Bin.');
@@ -192,7 +192,7 @@ private class AutoMergeServiceTest {
 				membershipIds(other.Id),
 				'The restored person has their own memberships back.'
 			);
-			Merge_Journal__c undone = journalFor(other.Id);
+			Job_Run__c undone = journalFor(other.Id);
 			Assert.areEqual(AutoMergeService.UNDONE, undone.Status__c, 'Notes: ' + undone.Notes__c);
 		}
 	}
@@ -213,7 +213,7 @@ private class AutoMergeServiceTest {
 
 			AutoMergeService.mergeAll(AutoMergeService.candidates(), 'run-dri');
 
-			Merge_Journal__c journal = journalFor(other.Id);
+			Job_Run__c journal = journalFor(other.Id);
 			Assert.isFalse(
 				String.valueOf(journal.Moved_Records__c).contains('DuplicateRecordItem'),
 				journal.Moved_Records__c
@@ -235,9 +235,9 @@ private class AutoMergeServiceTest {
 			update as system new Contact(Id = kept.Id, Title = 'President');
 			delete as system work;
 
-			AutoMergeService.undo(new List<Merge_Journal__c>{ journalFor(other.Id) });
+			AutoMergeService.undo(new List<Job_Run__c>{ journalFor(other.Id) });
 
-			Merge_Journal__c journal = journalFor(other.Id);
+			Job_Run__c journal = journalFor(other.Id);
 			Assert.areEqual(AutoMergeService.PARTLY_UNDONE, journal.Status__c);
 			Assert.isTrue(journal.Notes__c.contains('Title'), journal.Notes__c);
 			Assert.isTrue(journal.Notes__c.contains('Address__c'), journal.Notes__c);
@@ -259,9 +259,9 @@ private class AutoMergeServiceTest {
 			AutoMergeService.mergeAll(AutoMergeService.candidates(), 'run-3');
 			Database.emptyRecycleBin(new List<Id>{ other.Id });
 
-			AutoMergeService.undo(new List<Merge_Journal__c>{ journalFor(other.Id) });
+			AutoMergeService.undo(new List<Job_Run__c>{ journalFor(other.Id) });
 
-			Merge_Journal__c journal = journalFor(other.Id);
+			Job_Run__c journal = journalFor(other.Id);
 			Assert.areEqual(AutoMergeService.UNDO_FAILED, journal.Status__c);
 			Assert.isTrue(journal.Notes__c.contains('Kim Automerge'), journal.Notes__c);
 		}

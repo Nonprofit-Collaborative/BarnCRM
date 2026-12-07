@@ -44,7 +44,7 @@ const HOME = {
       count: 0,
       badgeLabel: 'Overdue',
       badgeStatus: 'overdue',
-      objectApiName: 'Installment__c',
+      objectApiName: 'Scheduled_Payment__c',
       filterName: 'Overdue'
     },
     {
@@ -106,7 +106,7 @@ describe('c-fundraising-home', () => {
       .dispatchEvent(new CustomEvent('select', { detail: { name: 'installmentsOverdue' } }));
     expect(getNavigateCalledWith().pageReference).toEqual({
       type: 'standard__objectPage',
-      attributes: { objectApiName: 'Installment__c', actionName: 'list' },
+      attributes: { objectApiName: 'Scheduled_Payment__c', actionName: 'list' },
       state: { filterName: 'Overdue' }
     });
   });

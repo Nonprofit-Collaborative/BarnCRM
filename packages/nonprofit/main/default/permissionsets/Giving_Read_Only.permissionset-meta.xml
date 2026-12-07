@@ -305,42 +305,42 @@
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Acknowledgment_Rule__c.Active__c</field>
+    <field>Thank_You_Rule__c.Active__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Acknowledgment_Rule__c.Appeal__c</field>
+    <field>Thank_You_Rule__c.Appeal__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Acknowledgment_Rule__c.Description__c</field>
+    <field>Thank_You_Rule__c.Description__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Acknowledgment_Rule__c.Email_Template__c</field>
+    <field>Thank_You_Rule__c.Email_Template__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Acknowledgment_Rule__c.First_Gift_Only__c</field>
+    <field>Thank_You_Rule__c.First_Gift_Only__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Acknowledgment_Rule__c.Gift_Type__c</field>
+    <field>Thank_You_Rule__c.Gift_Type__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Acknowledgment_Rule__c.Maximum_Amount__c</field>
+    <field>Thank_You_Rule__c.Maximum_Amount__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Acknowledgment_Rule__c.Minimum_Amount__c</field>
+    <field>Thank_You_Rule__c.Minimum_Amount__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
@@ -525,7 +525,7 @@
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Commitment__c.Installments_Planned__c</field>
+    <field>Commitment__c.Payments_Planned__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
@@ -745,52 +745,52 @@
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Gift_Batch_Row__c.Amount__c</field>
+    <field>Gift_Batch_Line__c.Amount__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Gift_Batch_Row__c.Appeal__c</field>
+    <field>Gift_Batch_Line__c.Appeal__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Gift_Batch_Row__c.Donor_Account__c</field>
+    <field>Gift_Batch_Line__c.Donor_Account__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Gift_Batch_Row__c.Donor_Contact__c</field>
+    <field>Gift_Batch_Line__c.Donor_Contact__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Gift_Batch_Row__c.Fund__c</field>
+    <field>Gift_Batch_Line__c.Fund__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Gift_Batch_Row__c.Gift_Date__c</field>
+    <field>Gift_Batch_Line__c.Gift_Date__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Gift_Batch_Row__c.Gift__c</field>
+    <field>Gift_Batch_Line__c.Gift__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Gift_Batch_Row__c.Installment__c</field>
+    <field>Gift_Batch_Line__c.Scheduled_Payment__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Gift_Batch_Row__c.Payment_Method__c</field>
+    <field>Gift_Batch_Line__c.Payment_Method__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Gift_Batch_Row__c.Payment_Reference__c</field>
+    <field>Gift_Batch_Line__c.Payment_Reference__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
@@ -865,7 +865,7 @@
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Gift__c.Created_By_Import_Batch__c</field>
+    <field>Gift__c.Created_By_Data_Job__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
@@ -900,7 +900,7 @@
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Gift__c.Installment__c</field>
+    <field>Gift__c.Scheduled_Payment__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
@@ -965,72 +965,72 @@
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Installment__c.Paid_Amount__c</field>
+    <field>Scheduled_Payment__c.Paid_Amount__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Installment__c.Rollups_Last_Calculated__c</field>
+    <field>Scheduled_Payment__c.Rollups_Last_Calculated__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Merge_Journal__c.Channel__c</field>
+    <field>Job_Run__c.Channel__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Merge_Journal__c.Errors__c</field>
+    <field>Job_Run__c.Errors__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Merge_Journal__c.Finished__c</field>
+    <field>Job_Run__c.Finished__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Merge_Journal__c.Kind__c</field>
+    <field>Job_Run__c.Kind__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Merge_Journal__c.Merge_File_Document_Id__c</field>
+    <field>Job_Run__c.Merge_File_Document_Id__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Merge_Journal__c.Processed__c</field>
+    <field>Job_Run__c.Processed__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Merge_Journal__c.Produced__c</field>
+    <field>Job_Run__c.Produced__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Merge_Journal__c.Receipt_Type__c</field>
+    <field>Job_Run__c.Receipt_Type__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Merge_Journal__c.Run_Id__c</field>
+    <field>Job_Run__c.Run_Id__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Merge_Journal__c.Started__c</field>
+    <field>Job_Run__c.Started__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Merge_Journal__c.Statement_Year__c</field>
+    <field>Job_Run__c.Statement_Year__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Merge_Journal__c.Status__c</field>
+    <field>Job_Run__c.Status__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
@@ -1055,7 +1055,7 @@
   </fieldPermissions>
   <fieldPermissions>
     <editable>false</editable>
-    <field>Message_Log__c.Installment__c</field>
+    <field>Message_Log__c.Scheduled_Payment__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
@@ -1394,7 +1394,7 @@
     <allowEdit>false</allowEdit>
     <allowRead>true</allowRead>
     <modifyAllRecords>false</modifyAllRecords>
-    <object>Acknowledgment_Rule__c</object>
+    <object>Thank_You_Rule__c</object>
     <viewAllRecords>false</viewAllRecords>
   </objectPermissions>
   <objectPermissions>
@@ -1466,7 +1466,7 @@
     <allowEdit>false</allowEdit>
     <allowRead>true</allowRead>
     <modifyAllRecords>false</modifyAllRecords>
-    <object>Gift_Batch_Row__c</object>
+    <object>Gift_Batch_Line__c</object>
     <viewAllRecords>false</viewAllRecords>
   </objectPermissions>
   <objectPermissions>
@@ -1493,7 +1493,7 @@
     <allowEdit>false</allowEdit>
     <allowRead>true</allowRead>
     <modifyAllRecords>false</modifyAllRecords>
-    <object>Installment__c</object>
+    <object>Scheduled_Payment__c</object>
     <viewAllRecords>false</viewAllRecords>
   </objectPermissions>
   <objectPermissions>
@@ -1502,7 +1502,7 @@
     <allowEdit>false</allowEdit>
     <allowRead>true</allowRead>
     <modifyAllRecords>false</modifyAllRecords>
-    <object>Merge_Journal__c</object>
+    <object>Job_Run__c</object>
     <viewAllRecords>false</viewAllRecords>
   </objectPermissions>
   <objectPermissions>
@@ -1648,7 +1648,7 @@
     <visibility>Visible</visibility>
   </tabSettings>
   <tabSettings>
-    <tab>Installment__c</tab>
+    <tab>Scheduled_Payment__c</tab>
     <visibility>Visible</visibility>
   </tabSettings>
   <tabSettings>
@@ -1656,7 +1656,7 @@
     <visibility>Visible</visibility>
   </tabSettings>
   <tabSettings>
-    <tab>Merge_Journal__c</tab>
+    <tab>Job_Run__c</tab>
     <visibility>Visible</visibility>
   </tabSettings>
   <tabSettings>

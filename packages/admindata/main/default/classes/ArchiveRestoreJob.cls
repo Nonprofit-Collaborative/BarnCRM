@@ -298,9 +298,9 @@ public with sharing class ArchiveRestoreJob implements Queueable {
 	}
 
 	private void writeJob(Outcome outcome) {
-		Import_Batch__c job = [
+		Data_Job__c job = [
 			SELECT Id, Run_Log__c, Rows_Created__c, Rows_Deleted__c, Rows_Rejected__c, Operation_JSON__c
-			FROM Import_Batch__c
+			FROM Data_Job__c
 			WHERE Id = :jobId
 			WITH SYSTEM_MODE
 			LIMIT 1
@@ -324,7 +324,7 @@ public with sharing class ArchiveRestoreJob implements Queueable {
 			}
 		}
 		Database.update(
-			new Import_Batch__c(
+			new Data_Job__c(
 				Id = jobId,
 				Rows_Created__c = created,
 				Rows_Deleted__c = removed,

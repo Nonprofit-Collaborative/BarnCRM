@@ -7,7 +7,7 @@ import BOARD from '@salesforce/schema/Board__c';
 import ACKNOWLEDGMENT from '@salesforce/schema/Policy_Acknowledgment__c';
 import OBLIGATION from '@salesforce/schema/Compliance_Obligation__c';
 import AGREEMENT from '@salesforce/schema/Agreement__c';
-import DOCUMENT from '@salesforce/schema/Hub_Document__c';
+import DOCUMENT from '@salesforce/schema/Library_Document__c';
 import PROCESSING from '@salesforce/schema/Processing_Activity__c';
 import SUBJECT_REQUEST from '@salesforce/schema/Data_Subject_Request__c';
 import BREACH from '@salesforce/schema/Data_Breach__c';
@@ -30,7 +30,7 @@ const HELP_PACKAGES = ['CorporateHub'];
  */
 const RECORD_LISTS = [
   {
-    name: 'Hub_Document__c',
+    name: 'Library_Document__c',
     object: DOCUMENT,
     help: () => helpText('CorporateHub', 'CorporateHub_Home_DocumentsTile')
   },

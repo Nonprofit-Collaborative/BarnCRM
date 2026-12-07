@@ -25,10 +25,12 @@ public with sharing class ConnectorRecipeGuard extends TriggerHandler {
 	}
 
 	private static void refuse(List<SObject> rows, Map<Id, SObject> before) {
-		List<Connector_Recipe__c> changed = new List<Connector_Recipe__c>();
+		List<Integration_Builder_Recipe__c> changed = new List<Integration_Builder_Recipe__c>();
 		for (SObject raw : rows) {
-			Connector_Recipe__c row = (Connector_Recipe__c) raw;
-			Connector_Recipe__c old = before == null ? null : (Connector_Recipe__c) before.get(row.Id);
+			Integration_Builder_Recipe__c row = (Integration_Builder_Recipe__c) raw;
+			Integration_Builder_Recipe__c old = before == null
+				? null
+				: (Integration_Builder_Recipe__c) before.get(row.Id);
 			if (
 				row.Run_As__c == ConnectorRecipes.RUN_AS_SYSTEM &&
 				(old == null ||
@@ -43,7 +45,7 @@ public with sharing class ConnectorRecipeGuard extends TriggerHandler {
 			return;
 		}
 		String message = BarnHelp.text('Connector', 'Connector_Error_NeedsFullAdmin');
-		for (Connector_Recipe__c row : changed) {
+		for (Integration_Builder_Recipe__c row : changed) {
 			row.addError(message);
 		}
 	}

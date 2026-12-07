@@ -146,7 +146,7 @@
     </itemInstances>
     <itemInstances>
       <fieldInstance>
-        <fieldItem>Record.Installments_Planned__c</fieldItem>
+        <fieldItem>Record.Payments_Planned__c</fieldItem>
         <identifier>RecordField_InstallmentsPlanned</identifier>
       </fieldInstance>
     </itemInstances>

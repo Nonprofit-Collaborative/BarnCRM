@@ -520,9 +520,9 @@ private class ConnectorConnectionsControllerTest {
 			);
 
 			Assert.areEqual('replaced', result.outcome, 'Replaced');
-			List<Merge_Journal__c> journal = [
+			List<Job_Run__c> journal = [
 				SELECT Message__c
-				FROM Merge_Journal__c
+				FROM Job_Run__c
 				WHERE Kind__c = 'Connection'
 				WITH SYSTEM_MODE
 			];

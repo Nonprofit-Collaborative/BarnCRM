@@ -5,7 +5,7 @@
   <description>The Run Log row of the run that produced this message.</description>
   <inlineHelpText>The run that produced it. Empty when a person produced it one at a time.</inlineHelpText>
   <label>Run</label>
-  <referenceTo>Merge_Journal__c</referenceTo>
+  <referenceTo>Job_Run__c</referenceTo>
   <relationshipLabel>Messages</relationshipLabel>
   <relationshipName>Message_Logs</relationshipName>
   <required>false</required>

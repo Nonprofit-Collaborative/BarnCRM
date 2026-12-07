@@ -73,8 +73,8 @@ private class GiftBatchServiceTest {
 		return batch;
 	}
 
-	private static Gift_Batch_Row__c line(Id batchId, Id contactId, Id accountId, Decimal amount) {
-		return new Gift_Batch_Row__c(
+	private static Gift_Batch_Line__c line(Id batchId, Id contactId, Id accountId, Decimal amount) {
+		return new Gift_Batch_Line__c(
 			Gift_Batch__c = batchId,
 			Donor_Contact__c = contactId,
 			Donor_Account__c = accountId,
@@ -94,12 +94,12 @@ private class GiftBatchServiceTest {
 				Contact ana = person();
 				Account riverside = organization();
 				Gift_Batch__c tuesday = batch(350, null, spring.Id);
-				Gift_Batch_Row__c first = line(tuesday.Id, ana.Id, null, 100);
+				Gift_Batch_Line__c first = line(tuesday.Id, ana.Id, null, 100);
 				first.Payment_Reference__c = '1042';
-				Gift_Batch_Row__c second = line(tuesday.Id, null, riverside.Id, 250);
+				Gift_Batch_Line__c second = line(tuesday.Id, null, riverside.Id, 250);
 				second.Fund__c = building.Id;
 				second.Payment_Method__c = 'ACH';
-				insert new List<Gift_Batch_Row__c>{ first, second };
+				insert new List<Gift_Batch_Line__c>{ first, second };
 
 				Test.startTest();
 				GiftBatchService.PostOutcome outcome = GiftBatchService.post(tuesday.Id);
@@ -108,8 +108,8 @@ private class GiftBatchServiceTest {
 				Assert.isTrue(outcome.success, 'A balanced batch posts: ' + outcome.formError);
 				Assert.areEqual(2, outcome.giftCount, 'One gift per line.');
 
-				Map<Id, Gift_Batch_Row__c> lines = new Map<Id, Gift_Batch_Row__c>(
-					[SELECT Id, Gift__c FROM Gift_Batch_Row__c WHERE Gift_Batch__c = :tuesday.Id]
+				Map<Id, Gift_Batch_Line__c> lines = new Map<Id, Gift_Batch_Line__c>(
+					[SELECT Id, Gift__c FROM Gift_Batch_Line__c WHERE Gift_Batch__c = :tuesday.Id]
 				);
 				Gift__c anaGift = [
 					SELECT
@@ -178,7 +178,7 @@ private class GiftBatchServiceTest {
 			System.runAs(fundraiser) {
 				Account riverside = organization();
 				Gift_Batch__c tuesday = batch(250, null, null);
-				Gift_Batch_Row__c only = line(tuesday.Id, null, riverside.Id, 250);
+				Gift_Batch_Line__c only = line(tuesday.Id, null, riverside.Id, 250);
 				only.Fund__c = building.Id;
 				insert only;
 
@@ -317,7 +317,7 @@ private class GiftBatchServiceTest {
 				Gift_Batch__c tuesday = batch(100, null, null);
 				tuesday.Default_Payment_Method__c = null;
 				update tuesday;
-				insert new List<Gift_Batch_Row__c>{
+				insert new List<Gift_Batch_Line__c>{
 					line(tuesday.Id, null, null, 60),
 					line(tuesday.Id, ana.Id, riverside.Id, 40),
 					line(tuesday.Id, ana.Id, null, 0)
@@ -363,7 +363,7 @@ private class GiftBatchServiceTest {
 			System.runAs(fundraiser) {
 				Contact ana = person();
 				Gift_Batch__c tuesday = batch(150, null, null);
-				insert new List<Gift_Batch_Row__c>{
+				insert new List<Gift_Batch_Line__c>{
 					line(tuesday.Id, ana.Id, null, 100),
 					line(tuesday.Id, ana.Id, null, 50)
 				};
@@ -403,9 +403,9 @@ private class GiftBatchServiceTest {
 				Gift_Batch__c tuesday = batch(150, null, null);
 				tuesday.Default_Gift_Date__c = Date.today();
 				update tuesday;
-				Gift_Batch_Row__c late = line(tuesday.Id, ana.Id, null, 100);
+				Gift_Batch_Line__c late = line(tuesday.Id, ana.Id, null, 100);
 				late.Gift_Date__c = closed.addDays(-2);
-				insert new List<Gift_Batch_Row__c>{ late, line(tuesday.Id, ana.Id, null, 50) };
+				insert new List<Gift_Batch_Line__c>{ late, line(tuesday.Id, ana.Id, null, 50) };
 
 				Test.startTest();
 				GiftBatchService.PostOutcome outcome = GiftBatchService.post(tuesday.Id);
@@ -433,7 +433,7 @@ private class GiftBatchServiceTest {
 			System.runAs(fundraiser) {
 				Contact ana = person();
 				Gift_Batch__c yearEnd = batch(200 * 25, null, null);
-				List<Gift_Batch_Row__c> rows = new List<Gift_Batch_Row__c>();
+				List<Gift_Batch_Line__c> rows = new List<Gift_Batch_Line__c>();
 				for (Integer index = 0; index < 200; index++) {
 					rows.add(line(yearEnd.Id, ana.Id, null, 25));
 				}
@@ -448,7 +448,7 @@ private class GiftBatchServiceTest {
 				Assert.areEqual(200, [SELECT COUNT() FROM Gift__c], 'Every gift exists.');
 				Assert.areEqual(
 					200,
-					[SELECT COUNT() FROM Gift_Batch_Row__c WHERE Gift__c != NULL],
+					[SELECT COUNT() FROM Gift_Batch_Line__c WHERE Gift__c != NULL],
 					'Every line links to its gift.'
 				);
 			}
@@ -484,7 +484,7 @@ private class GiftBatchServiceTest {
 				ana = person();
 				yearEnd = batch(200 * 25, null, null);
 			}
-			List<Gift_Batch_Row__c> rows = new List<Gift_Batch_Row__c>();
+			List<Gift_Batch_Line__c> rows = new List<Gift_Batch_Line__c>();
 			for (Integer index = 0; index < 200; index++) {
 				rows.add(line(yearEnd.Id, ana.Id, null, 25));
 			}
@@ -529,7 +529,7 @@ private class GiftBatchServiceTest {
 			System.runAs(fundraiser) {
 				Contact ana = person();
 				Gift_Batch__c tuesday = batch(100, null, null);
-				Gift_Batch_Row__c only = line(tuesday.Id, ana.Id, null, 100);
+				Gift_Batch_Line__c only = line(tuesday.Id, ana.Id, null, 100);
 				insert only;
 				Assert.isTrue(GiftBatchService.post(tuesday.Id).success, 'The first post succeeds.');
 
@@ -660,7 +660,7 @@ private class GiftBatchServiceTest {
 			fund('General', true);
 			Contact ana = person();
 			Gift_Batch__c tuesday = batch(100, null, null);
-			Gift_Batch_Row__c only = line(tuesday.Id, ana.Id, null, 100);
+			Gift_Batch_Line__c only = line(tuesday.Id, ana.Id, null, 100);
 			insert only;
 			Assert.isTrue(GiftBatchService.post(tuesday.Id).success, 'The batch posts.');
 			Gift__c gift = [SELECT Id FROM Gift__c LIMIT 1];
@@ -670,9 +670,9 @@ private class GiftBatchServiceTest {
 			Test.stopTest();
 
 			Assert.isTrue(result.isSuccess(), 'A posted batch does not stop a gift being deleted.');
-			Gift_Batch_Row__c after = [
+			Gift_Batch_Line__c after = [
 				SELECT Gift__c, Amount__c
-				FROM Gift_Batch_Row__c
+				FROM Gift_Batch_Line__c
 				WHERE Id = :only.Id
 			];
 			Assert.isNull(after.Gift__c, 'The line no longer points at the deleted gift.');
@@ -681,7 +681,7 @@ private class GiftBatchServiceTest {
 	}
 
 	/** Ana's pledge of 1,200 in twelve monthly payments of 100 from the batch date. */
-	private static List<Installment__c> pledgeOf(Id contactId) {
+	private static List<Scheduled_Payment__c> pledgeOf(Id contactId) {
 		Commitment__c pledge = new Commitment__c(
 			Type__c = 'Pledge',
 			Status__c = 'Active',
@@ -690,12 +690,12 @@ private class GiftBatchServiceTest {
 			Frequency__c = 'Monthly',
 			Start_Date__c = Date.newInstance(2026, 3, 14),
 			Expected_Total__c = 1200,
-			Installments_Planned__c = 12
+			Payments_Planned__c = 12
 		);
 		insert pledge;
 		return [
 			SELECT Id, Commitment__c, Expected_Amount__c
-			FROM Installment__c
+			FROM Scheduled_Payment__c
 			WHERE Commitment__c = :pledge.Id
 			WITH SYSTEM_MODE
 			ORDER BY Sequence__c
@@ -710,10 +710,10 @@ private class GiftBatchServiceTest {
 
 			System.runAs(fundraiser) {
 				Contact ana = person();
-				List<Installment__c> payments = pledgeOf(ana.Id);
+				List<Scheduled_Payment__c> payments = pledgeOf(ana.Id);
 				Gift_Batch__c tuesday = batch(100, null, null);
-				Gift_Batch_Row__c paying = line(tuesday.Id, ana.Id, null, 100);
-				paying.Installment__c = payments[0].Id;
+				Gift_Batch_Line__c paying = line(tuesday.Id, ana.Id, null, 100);
+				paying.Scheduled_Payment__c = payments[0].Id;
 				insert paying;
 
 				Test.startTest();
@@ -721,12 +721,12 @@ private class GiftBatchServiceTest {
 				Test.stopTest();
 
 				Assert.isTrue(outcome.success, 'The batch posts: ' + outcome.formError);
-				Gift__c gift = [SELECT Installment__c, Commitment__c FROM Gift__c];
-				Assert.areEqual(payments[0].Id, gift.Installment__c, 'The gift pays the payment.');
+				Gift__c gift = [SELECT Scheduled_Payment__c, Commitment__c FROM Gift__c];
+				Assert.areEqual(payments[0].Id, gift.Scheduled_Payment__c, 'The gift pays the payment.');
 				Assert.areEqual(payments[0].Commitment__c, gift.Commitment__c, 'Of Ana\'s pledge.');
 				Assert.areEqual(
 					'Paid',
-					[SELECT Status__c FROM Installment__c WHERE Id = :payments[0].Id].Status__c,
+					[SELECT Status__c FROM Scheduled_Payment__c WHERE Id = :payments[0].Id].Status__c,
 					'The payment is paid.'
 				);
 			}
@@ -743,12 +743,12 @@ private class GiftBatchServiceTest {
 			System.runAs(fundraiser) {
 				Contact ana = person();
 				Account riverside = organization();
-				List<Installment__c> payments = pledgeOf(ana.Id);
+				List<Scheduled_Payment__c> payments = pledgeOf(ana.Id);
 				Gift_Batch__c tuesday = batch(200, null, null);
-				Gift_Batch_Row__c honest = line(tuesday.Id, ana.Id, null, 100);
-				Gift_Batch_Row__c wrong = line(tuesday.Id, null, riverside.Id, 100);
-				wrong.Installment__c = payments[0].Id;
-				insert new List<Gift_Batch_Row__c>{ honest, wrong };
+				Gift_Batch_Line__c honest = line(tuesday.Id, ana.Id, null, 100);
+				Gift_Batch_Line__c wrong = line(tuesday.Id, null, riverside.Id, 100);
+				wrong.Scheduled_Payment__c = payments[0].Id;
+				insert new List<Gift_Batch_Line__c>{ honest, wrong };
 
 				Test.startTest();
 				GiftBatchService.PostOutcome outcome = GiftBatchService.post(tuesday.Id);
@@ -776,12 +776,12 @@ private class GiftBatchServiceTest {
 
 			System.runAs(fundraiser) {
 				Contact ana = person();
-				List<Installment__c> payments = pledgeOf(ana.Id);
+				List<Scheduled_Payment__c> payments = pledgeOf(ana.Id);
 				Gift_Batch__c yearEnd = batch(200 * 6, null, null);
-				List<Gift_Batch_Row__c> rows = new List<Gift_Batch_Row__c>();
+				List<Gift_Batch_Line__c> rows = new List<Gift_Batch_Line__c>();
 				for (Integer index = 0; index < 200; index++) {
-					Gift_Batch_Row__c row = line(yearEnd.Id, ana.Id, null, 6);
-					row.Installment__c = payments[Math.mod(index, payments.size())].Id;
+					Gift_Batch_Line__c row = line(yearEnd.Id, ana.Id, null, 6);
+					row.Scheduled_Payment__c = payments[Math.mod(index, payments.size())].Id;
 					rows.add(row);
 				}
 				insert rows;
@@ -796,7 +796,7 @@ private class GiftBatchServiceTest {
 					[
 						SELECT COUNT()
 						FROM Gift__c
-						WHERE Installment__c != NULL AND Commitment__c != NULL
+						WHERE Scheduled_Payment__c != NULL AND Commitment__c != NULL
 					],
 					'Every gift pays the payment its line named.'
 				);
@@ -804,7 +804,7 @@ private class GiftBatchServiceTest {
 					payments.size(),
 					[
 						SELECT COUNT()
-						FROM Installment__c
+						FROM Scheduled_Payment__c
 						WHERE Commitment__c = :payments[0].Commitment__c AND Status__c != 'Scheduled'
 					],
 					'Every payment received something.'

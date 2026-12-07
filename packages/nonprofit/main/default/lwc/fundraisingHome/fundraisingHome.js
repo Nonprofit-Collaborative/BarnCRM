@@ -20,7 +20,7 @@ function moreDescription(name) {
   switch (name) {
     case 'Ask__c':
       return helpText('Giving', 'Giving_FundraisingHome_AsksHelp');
-    case 'Installment__c':
+    case 'Scheduled_Payment__c':
       return helpText('Giving', 'Giving_FundraisingHome_InstallmentsHelp');
     case 'Fund__c':
       return helpText('Giving', 'Giving_FundraisingHome_FundsHelp');
