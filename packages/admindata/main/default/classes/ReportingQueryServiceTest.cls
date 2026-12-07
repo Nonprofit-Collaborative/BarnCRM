@@ -6,16 +6,16 @@
 @IsTest(testFor='ApexClass:ReportingQueryService')
 private class ReportingQueryServiceTest {
 	private static final List<String> FIND_AND_REPORT = new List<String>{
-		'BarnCRM_Find_And_Export',
-		'Reporting_Staff'
+		'BarnCRM_Record_Finder_And_Export',
+		'Advanced_Reporting_Staff'
 	};
 
 	@TestSetup
 	static void createTestUsers() {
-		TestUsers.adminWith('Reporting_Admin');
+		TestUsers.adminWith('Advanced_Reporting_Admin');
 		TestUsers.standardUserWith('Ana', FIND_AND_REPORT);
 		TestUsers.standardUserWith('Ben', FIND_AND_REPORT);
-		TestUsers.standardUserWith('Cal', new List<String>{ 'Reporting_Staff' });
+		TestUsers.standardUserWith('Cal', new List<String>{ 'Advanced_Reporting_Staff' });
 	}
 
 	private static User cal() {
@@ -45,7 +45,7 @@ private class ReportingQueryServiceTest {
 
 	@IsTest
 	static void theObjectListHoldsCustomObjectsAndThreeStandardOnesButNoSettings() {
-		System.runAs(TestUsers.adminWith('Reporting_Admin')) {
+		System.runAs(TestUsers.adminWith('Advanced_Reporting_Admin')) {
 			Set<String> names = new Set<String>();
 			for (Map<String, String> option : ReportingQueryService.listObjects()) {
 				names.add(option.get('value'));
@@ -105,7 +105,7 @@ private class ReportingQueryServiceTest {
 
 	@IsTest
 	static void groupsTotalByLookupNameAndDateBucket() {
-		System.runAs(TestUsers.adminWith('Reporting_Admin')) {
+		System.runAs(TestUsers.adminWith('Advanced_Reporting_Admin')) {
 			organizations(2);
 			Map<String, Object> result = ReportingQueryService.run(
 				request(
@@ -182,7 +182,7 @@ private class ReportingQueryServiceTest {
 
 	@IsTest
 	static void aGroupedReportPastTheLimitIsScannedInIdOrder() {
-		System.runAs(TestUsers.adminWith('Reporting_Admin')) {
+		System.runAs(TestUsers.adminWith('Advanced_Reporting_Admin')) {
 			organizations(3);
 			ReportingQueryService.aggregateRecordLimit = 2;
 			Map<String, Object> accounts = query('Account', new List<String>{ 'Name' });
@@ -245,7 +245,7 @@ private class ReportingQueryServiceTest {
 
 	@IsTest
 	static void exportNeedsExportReportsAndReadsEachColumnOnce() {
-		for (User person : new List<User>{ TestUsers.adminWith('Reporting_Admin'), cal() }) {
+		for (User person : new List<User>{ TestUsers.adminWith('Advanced_Reporting_Admin'), cal() }) {
 			System.runAs(person) {
 				String exportRequest = request(
 					query('Account', new List<String>{ 'Name' }),
@@ -286,7 +286,7 @@ private class ReportingQueryServiceTest {
 
 	@IsTest
 	static void relatedTotalsCountTheChildRecordsOfEachRow() {
-		System.runAs(TestUsers.adminWith('Reporting_Admin')) {
+		System.runAs(TestUsers.adminWith('Advanced_Reporting_Admin')) {
 			organizations(2);
 			Map<String, Object> people = query('User', new List<String>{ 'Name' });
 			people.put(
@@ -343,7 +343,7 @@ private class ReportingQueryServiceTest {
 
 	@IsTest
 	static void nothingTheBrowserSendsChangesTheQueryShape() {
-		System.runAs(TestUsers.adminWith('Reporting_Admin')) {
+		System.runAs(TestUsers.adminWith('Advanced_Reporting_Admin')) {
 			organizations(1);
 			List<String> attempts = new List<String>{
 				'not json',

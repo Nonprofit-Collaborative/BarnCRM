@@ -1,5 +1,5 @@
 import { LightningElement, wire } from 'lwc';
-import canFind from '@salesforce/customPermission/Find_And_Export_Records';
+import canFind from '@salesforce/customPermission/Record_Finder_And_Export';
 import listObjects from '@salesforce/apex/DataDictionaryController.listObjects';
 import describeObject from '@salesforce/apex/DataDictionaryController.describeObject';
 import getFindPage from '@salesforce/apex/DataDictionaryController.getFindPage';

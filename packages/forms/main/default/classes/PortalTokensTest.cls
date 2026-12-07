@@ -8,12 +8,12 @@ private class PortalTokensTest {
 
 	@TestSetup
 	static void createTestUser() {
-		TestUsers.adminWith('Portal_Admin');
+		TestUsers.adminWith('Portal_Builder_Admin');
 	}
 
 	@IsTest
 	static void authenticatorCodesMatchTheRfcVectors() {
-		System.runAs(TestUsers.adminWith('Portal_Admin')) {
+		System.runAs(TestUsers.adminWith('Portal_Builder_Admin')) {
 			Test.startTest();
 			String at59 = PortalTokens.authenticatorCode(RFC_SECRET, 59L / 30);
 			String at1111111109 = PortalTokens.authenticatorCode(RFC_SECRET, 1111111109L / 30);
@@ -28,7 +28,7 @@ private class PortalTokensTest {
 
 	@IsTest
 	static void aCodeFromTheNextStepStillMatchesButNotOneFarOff() {
-		System.runAs(TestUsers.adminWith('Portal_Admin')) {
+		System.runAs(TestUsers.adminWith('Portal_Builder_Admin')) {
 			Datetime at = Datetime.newInstanceGmt(2026, 11, 7, 12, 0, 0);
 			Long step = at.getTime() / 1000 / 30;
 
@@ -48,7 +48,7 @@ private class PortalTokensTest {
 
 	@IsTest
 	static void hashesTokensCodesAndSecretsHaveTheirShape() {
-		System.runAs(TestUsers.adminWith('Portal_Admin')) {
+		System.runAs(TestUsers.adminWith('Portal_Builder_Admin')) {
 			Test.startTest();
 			String hash = PortalTokens.hash('abc');
 			String token = PortalTokens.newToken();

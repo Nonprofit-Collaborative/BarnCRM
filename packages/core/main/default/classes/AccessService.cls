@@ -22,7 +22,7 @@ public with sharing class AccessService {
 	public static final List<String> ROLE_DEVELOPER_NAMES = new List<String>{
 		ADMIN_ROLE,
 		'Fundraising_Staff',
-		'Program_Staff',
+		'Team_Member',
 		'Read_Only'
 	};
 
@@ -39,22 +39,25 @@ public with sharing class AccessService {
 	 */
 	@NamespaceAccessible
 	public static final List<String> ADD_ON_PERMISSION_SETS = new List<String>{
-		'BarnCRM_Find_And_Export',
-		'BarnCRM_Bulk_Update',
+		'BarnCRM_Record_Finder_And_Export',
+		'BarnCRM_Bulk_Editor',
 		'BarnCRM_Bulk_Delete',
 		'BarnCRM_Erase_People',
-		'BarnCRM_Duplicate_Review',
+		'BarnCRM_Duplicate_Manager',
 		'BarnCRM_Metadata_Admin',
 		'Sample_Data'
 	};
 
 	/** One plain sentence per add-on, and a warning flag on the two that remove data. */
 	private static final Map<String, AddOnText> ADD_ON_TEXT = new Map<String, AddOnText>{
-		'BarnCRM_Find_And_Export' => new AddOnText(BarnHelp.text('Core', 'Core_Access_AddOnFindAndExport'), false),
-		'BarnCRM_Bulk_Update' => new AddOnText(BarnHelp.text('Core', 'Core_Access_AddOnBulkUpdate'), false),
+		'BarnCRM_Record_Finder_And_Export' => new AddOnText(
+			BarnHelp.text('Core', 'Core_Access_AddOnFindAndExport'),
+			false
+		),
+		'BarnCRM_Bulk_Editor' => new AddOnText(BarnHelp.text('Core', 'Core_Access_AddOnBulkUpdate'), false),
 		'BarnCRM_Bulk_Delete' => new AddOnText(BarnHelp.text('Core', 'Core_Access_AddOnBulkDelete'), true),
 		'BarnCRM_Erase_People' => new AddOnText(BarnHelp.text('Core', 'Core_Access_AddOnErasePeople'), true),
-		'BarnCRM_Duplicate_Review' => new AddOnText(BarnHelp.text('Core', 'Core_Access_AddOnDuplicateReview'), false),
+		'BarnCRM_Duplicate_Manager' => new AddOnText(BarnHelp.text('Core', 'Core_Access_AddOnDuplicateReview'), false),
 		'BarnCRM_Metadata_Admin' => new AddOnText(BarnHelp.text('Core', 'Core_Access_AddOnMetadataAdmin'), false),
 		'Sample_Data' => new AddOnText(System.Label.Core_Access_AddOnSampleData, false)
 	};

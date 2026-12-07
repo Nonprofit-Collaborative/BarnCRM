@@ -269,6 +269,11 @@
   </fieldPermissions>
   <fieldPermissions>
     <editable>true</editable>
+    <field>Award_Program__c.Sample_Data__c</field>
+    <readable>true</readable>
+  </fieldPermissions>
+  <fieldPermissions>
+    <editable>true</editable>
     <field>Disbursement__c.Scheduled_Date__c</field>
     <readable>true</readable>
   </fieldPermissions>
@@ -295,11 +300,6 @@
   <fieldPermissions>
     <editable>true</editable>
     <field>Disbursement__c.Exported_Date__c</field>
-    <readable>true</readable>
-  </fieldPermissions>
-  <fieldPermissions>
-    <editable>true</editable>
-    <field>Award_Program__c.Sample_Data__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>

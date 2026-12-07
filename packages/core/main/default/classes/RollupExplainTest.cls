@@ -131,7 +131,7 @@ private class RollupExplainTest {
 		System.runAs(TestUsers.adminWith('Rollup_Builder_Admin')) {
 			User reader = TestDataFactory.createUser(
 				'Rhea',
-				new List<String>{ 'BarnCRM_Staff', 'Rollup_Builder_User' }
+				new List<String>{ 'BarnCRM_Staff', 'Rollup_Builder_Read_Only' }
 			);
 			Account org;
 			System.runAs(maria()) {

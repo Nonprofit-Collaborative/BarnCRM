@@ -50,19 +50,19 @@ public class TestUsers {
 		'Giving_Admin',
 		'Volunteers_Admin',
 		'Programs_Admin',
-		'Logic_Models_Admin',
-		'Funders_Admin',
-		'Forms_Admin',
+		'Logic_Model_Builder_Admin',
+		'Grants_Admin',
+		'Form_Builder_Admin',
 		'Events_Admin',
-		'Portal_Admin',
-		'Corporate_Hub_Admin',
+		'Portal_Builder_Admin',
+		'Governance_Hub_Admin',
 		'Payments_Admin',
-		'Scholarships_Admin',
+		'Grantmaking_Admin',
 		'Memberships_Admin',
 		'Projects_Admin',
 		'Address_Verification_Admin',
-		'Connector_Admin',
-		'Reporting_Admin'
+		'Integration_Builder_Admin',
+		'Advanced_Reporting_Admin'
 	};
 
 	/**

@@ -8,9 +8,15 @@ private class SavedTransformServiceTest {
 	@TestSetup
 	static void setUp() {
 		System.runAs(TestUsers.admin()) {
-			TestDataFactory.createUser('Maria', new List<String>{ 'BarnCRM_Find_And_Export', 'BarnCRM_Bulk_Update' });
-			TestDataFactory.createUser('Joel', new List<String>{ 'BarnCRM_Find_And_Export', 'BarnCRM_Bulk_Update' });
-			TestDataFactory.createUser('David', new List<String>{ 'BarnCRM_Find_And_Export' });
+			TestDataFactory.createUser(
+				'Maria',
+				new List<String>{ 'BarnCRM_Record_Finder_And_Export', 'BarnCRM_Bulk_Editor' }
+			);
+			TestDataFactory.createUser(
+				'Joel',
+				new List<String>{ 'BarnCRM_Record_Finder_And_Export', 'BarnCRM_Bulk_Editor' }
+			);
+			TestDataFactory.createUser('David', new List<String>{ 'BarnCRM_Record_Finder_And_Export' });
 		}
 	}
 

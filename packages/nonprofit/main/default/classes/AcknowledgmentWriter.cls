@@ -6,7 +6,7 @@
  * The four conditions for this exception:
  *
  * 1. **Permission enforced before this class is reached.** `AcknowledgmentController` checks
- *    `Send_Acknowledgments` before anything here runs on a person's request, and the gift
+ *    `Send_Thank_Yous` before anything here runs on a person's request, and the gift
  *    handler reaches only `claimKey` and `releaseKeys`, which write nothing a person could not
  *    have caused by saving the gift they were already allowed to save.
  * 2. **Inputs validated by the caller.** Every field written is computed by package code from

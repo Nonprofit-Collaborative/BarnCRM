@@ -429,7 +429,7 @@ private class DataHygieneServiceTest {
 	static void aCheckOnAnObjectThePersonCannotSeeSaysSoInsteadOfANumber() {
 		System.runAs(TestUsers.admin()) {
 			mode(HouseholdTestDataFactory.MODE_CONTACT);
-			User david = TestDataFactory.createUser('David', new List<String>{ 'BarnCRM_Find_And_Export' });
+			User david = TestDataFactory.createUser('David', new List<String>{ 'BarnCRM_Record_Finder_And_Export' });
 
 			DataHygieneService.CheckResult result;
 			Boolean canSeeAddresses;

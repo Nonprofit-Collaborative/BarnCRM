@@ -24,7 +24,7 @@ private class FindControllerTest {
 	}
 
 	private static User david() {
-		return TestDataFactory.createUser('David', new List<String>{ 'BarnCRM_Find_And_Export' });
+		return TestDataFactory.createUser('David', new List<String>{ 'BarnCRM_Record_Finder_And_Export' });
 	}
 
 	private static void makeLogs(Integer errors, Integer warnings) {

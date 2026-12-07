@@ -7,7 +7,7 @@
 # whose set grants an object or a user permission that license cannot have, so a refusal is
 # the signal that something only a Salesforce license can hold has leaked into a role.
 #
-# The optional sets (BarnCRM_Duplicate_Review, BarnCRM_Access_Manager) are expected to be
+# The optional sets (BarnCRM_Duplicate_Manager, BarnCRM_Access_Manager) are expected to be
 # refused and are skipped. Their list lives in scripts/ci/check-permission-sets.py, which
 # also keeps the license-limited grants out of every other set.
 #

@@ -24,7 +24,7 @@ private class ScholarshipsPostInstallTest {
 			User member = TestUsers.standardUser('Member');
 			insert as system new PermissionSetAssignment(
 				AssigneeId = member.Id,
-				PermissionSetGroupId = TestDataFactory.prepareRoleGroup('Program_Staff').Id
+				PermissionSetGroupId = TestDataFactory.prepareRoleGroup('Team_Member').Id
 			);
 
 			Test.startTest();
@@ -33,12 +33,12 @@ private class ScholarshipsPostInstallTest {
 
 			Assert.areEqual(
 				1,
-				held(TestUsers.admin().Id, 'Scholarships_Admin'),
+				held(TestUsers.admin().Id, 'Grantmaking_Admin'),
 				'BarnCRM Admin holds Scholarships Admin'
 			);
-			Assert.areEqual(1, held(member.Id, 'Scholarships_Staff'), 'Team Member holds Staff');
+			Assert.areEqual(1, held(member.Id, 'Grantmaking_Staff'), 'Team Member holds Staff');
 			Assert.areEqual(
-				new List<String>{ 'Scholarships_Admin' },
+				new List<String>{ 'Grantmaking_Admin' },
 				ModuleAccessSyncs.adminSets('Scholarships'),
 				'The catalog row names the admin set'
 			);

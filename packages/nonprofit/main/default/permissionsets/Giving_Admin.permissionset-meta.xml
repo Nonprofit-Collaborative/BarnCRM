@@ -112,7 +112,7 @@
   </customPermissions>
   <customPermissions>
     <enabled>true</enabled>
-    <name>Send_Acknowledgments</name>
+    <name>Send_Thank_Yous</name>
   </customPermissions>
   <fieldPermissions>
     <editable>false</editable>
@@ -352,6 +352,16 @@
   <fieldPermissions>
     <editable>false</editable>
     <field>Account.Total_Soft_Credits__c</field>
+    <readable>true</readable>
+  </fieldPermissions>
+  <fieldPermissions>
+    <editable>true</editable>
+    <field>Fund__c.Sample_Data__c</field>
+    <readable>true</readable>
+  </fieldPermissions>
+  <fieldPermissions>
+    <editable>true</editable>
+    <field>Gift__c.Sample_Data__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
@@ -800,11 +810,6 @@
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>
-    <editable>true</editable>
-    <field>Fund__c.Sample_Data__c</field>
-    <readable>true</readable>
-  </fieldPermissions>
-  <fieldPermissions>
     <editable>false</editable>
     <field>Fund__c.Total_Raised_This_Year__c</field>
     <readable>true</readable>
@@ -812,11 +817,6 @@
   <fieldPermissions>
     <editable>false</editable>
     <field>Fund__c.Total_Raised__c</field>
-    <readable>true</readable>
-  </fieldPermissions>
-  <fieldPermissions>
-    <editable>true</editable>
-    <field>Gift__c.Sample_Data__c</field>
     <readable>true</readable>
   </fieldPermissions>
   <fieldPermissions>

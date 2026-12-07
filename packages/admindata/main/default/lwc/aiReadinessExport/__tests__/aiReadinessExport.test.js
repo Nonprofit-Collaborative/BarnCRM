@@ -47,7 +47,7 @@ jest.mock(
   () => ({ default: jest.fn() }),
   { virtual: true }
 );
-jest.mock('@salesforce/customPermission/Find_And_Export_Records', () => ({ default: true }), {
+jest.mock('@salesforce/customPermission/Record_Finder_And_Export', () => ({ default: true }), {
   virtual: true
 });
 jest.mock('c/xlsxWriter', () => ({ writeZip: jest.fn(async () => new Uint8Array([1])) }));

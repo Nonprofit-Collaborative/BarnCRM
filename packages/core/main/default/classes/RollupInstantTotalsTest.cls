@@ -217,7 +217,7 @@ private class RollupInstantTotalsTest {
 			orgHas('Active');
 			User david = TestDataFactory.createUser(
 				'David',
-				new List<String>{ 'BarnCRM_Staff', 'Rollup_Builder_User' }
+				new List<String>{ 'BarnCRM_Staff', 'Rollup_Builder_Read_Only' }
 			);
 			System.runAs(david) {
 				try {

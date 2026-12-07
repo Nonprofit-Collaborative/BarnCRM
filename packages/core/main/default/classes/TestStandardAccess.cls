@@ -37,7 +37,7 @@ public class TestStandardAccess {
 			'user:ViewRoles',
 			'user:ViewSetup'
 		},
-		'BarnCRM_Duplicate_Review' => new List<String>{
+		'BarnCRM_Duplicate_Manager' => new List<String>{
 			'object:DuplicateRecordItem:RCED',
 			'object:DuplicateRecordSet:RCED'
 		},
@@ -51,7 +51,7 @@ public class TestStandardAccess {
 		},
 		'Giving_Staff' => new List<String>{ 'user:RunReports', 'user:ViewPublicDashboards', 'user:ViewPublicReports' },
 		'Inbound_Gifts' => new List<String>{ 'object:Account:R', 'object:Contact:R', 'field:Contact.Email:R' },
-		'Portal_Integration' => new List<String>{ 'user:ApexRestServices', 'user:ApiEnabled' },
+		'Portal_Builder_Integration' => new List<String>{ 'user:ApexRestServices', 'user:ApiEnabled' },
 		'Volunteers_Admin' => new List<String>{
 			'user:RunReports',
 			'user:ViewPublicDashboards',

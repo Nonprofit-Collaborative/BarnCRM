@@ -7,7 +7,7 @@
  */
 @IsTest(testFor='ApexClass:FundersBoardController')
 private class FundersBoardControllerTest {
-	private static final String STAFF = 'Funders_Staff';
+	private static final String STAFF = 'Grants_Staff';
 	private static final List<String> STAFF_WITH_GIVING = new List<String>{
 		TestUsers.CORE_ADMIN,
 		STAFF,

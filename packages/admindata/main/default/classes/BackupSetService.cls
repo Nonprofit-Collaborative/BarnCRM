@@ -100,7 +100,7 @@ public with sharing class BackupSetService {
 	/** Whether the running user may use Backup Sets. */
 	public static Boolean allowed() {
 		return FeatureManagement.checkPermission(DataJobs.EVERYONE_PERMISSION) &&
-			FeatureManagement.checkPermission('Find_And_Export_Records');
+			FeatureManagement.checkPermission('Record_Finder_And_Export');
 	}
 
 	public static Panel page() {

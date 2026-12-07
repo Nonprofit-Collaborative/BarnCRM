@@ -6,12 +6,12 @@
  */
 @IsTest(testFor='ApexClass:LogicModelBuilderController, ApexClass:LogicModelService')
 private class LogicModelBuilderControllerTest {
-	private static final String ADMIN = 'Logic_Models_Admin';
+	private static final String ADMIN = 'Logic_Model_Builder_Admin';
 
 	@TestSetup
 	static void createTestUsers() {
 		TestUsers.adminWith(ADMIN);
-		TestUsers.standardUserWith('Reader', new List<String>{ 'BarnCRM_Read_Only', 'Logic_Models_Read_Only' });
+		TestUsers.standardUserWith('Reader', new List<String>{ 'BarnCRM_Read_Only', 'Logic_Model_Builder_Read_Only' });
 	}
 
 	private static Id newModel() {
@@ -314,7 +314,7 @@ private class LogicModelBuilderControllerTest {
 		String refused;
 		System.runAs(TestUsers.standardUserWith(
 			'Reader',
-			new List<String>{ 'BarnCRM_Read_Only', 'Logic_Models_Read_Only' }
+			new List<String>{ 'BarnCRM_Read_Only', 'Logic_Model_Builder_Read_Only' }
 		)) {
 			model = LogicModelBuilderController.getModel(modelId);
 			refused = refusal(

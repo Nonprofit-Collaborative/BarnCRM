@@ -46,7 +46,7 @@ public with sharing class AdminDataToolLinks implements ToolLinkProvider {
 	 */
 	private static List<ToolLink> dataManagerLinks() {
 		List<ToolLink> links = new List<ToolLink>();
-		Boolean canFind = has('Find_And_Export_Records');
+		Boolean canFind = has('Record_Finder_And_Export');
 		Boolean canManageSettings = has(SETTINGS);
 		if (canFind && canManageSettings) {
 			links.add(

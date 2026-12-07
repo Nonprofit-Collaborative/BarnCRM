@@ -337,7 +337,7 @@ private class VolunteerTotalsTest {
 	static void staffSavesMoveTotalsTheyCannotEdit() {
 		User staffer = TestUsers.standardUserWith(
 			'Staffer',
-			new List<String>{ 'BarnCRM_Staff', 'Rollup_Builder_User', 'Volunteers_Staff' }
+			new List<String>{ 'BarnCRM_Staff', 'Rollup_Builder_Read_Only', 'Volunteers_Staff' }
 		);
 		Contact person = rivera();
 		Id jobId = job().Id;
@@ -370,7 +370,7 @@ private class VolunteerTotalsTest {
 	static void coordinatorApprovalsMoveTotalsTheyCannotEdit() {
 		User coordinator = TestUsers.standardUserWith(
 			'Coordinator',
-			new List<String>{ 'BarnCRM_Staff', 'Rollup_Builder_User', 'Volunteers_Coordinator' }
+			new List<String>{ 'BarnCRM_Staff', 'Rollup_Builder_Read_Only', 'Volunteers_Coordinator' }
 		);
 		Contact person = rivera();
 		// One day for the entry and the check: the admin user's time zone can be a day ahead.
@@ -410,9 +410,9 @@ private class VolunteerTotalsTest {
 	@IsTest
 	static void everyRoleReadsTheTotalsAndNoneTypesThem() {
 		Map<String, List<String>> setsByRole = new Map<String, List<String>>{
-			'Coordinator' => new List<String>{ 'BarnCRM_Staff', 'Rollup_Builder_User', 'Volunteers_Coordinator' },
-			'Staffer' => new List<String>{ 'BarnCRM_Staff', 'Rollup_Builder_User', 'Volunteers_Staff' },
-			'Reader' => new List<String>{ 'BarnCRM_Read_Only', 'Rollup_Builder_User', 'Volunteers_Read_Only' }
+			'Coordinator' => new List<String>{ 'BarnCRM_Staff', 'Rollup_Builder_Read_Only', 'Volunteers_Coordinator' },
+			'Staffer' => new List<String>{ 'BarnCRM_Staff', 'Rollup_Builder_Read_Only', 'Volunteers_Staff' },
+			'Reader' => new List<String>{ 'BarnCRM_Read_Only', 'Rollup_Builder_Read_Only', 'Volunteers_Read_Only' }
 		};
 		Integer checked = 0;
 		Test.startTest();

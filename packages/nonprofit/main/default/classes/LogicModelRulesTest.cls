@@ -8,21 +8,24 @@
 	testFor='ApexClass:LogicModelScope, ApexClass:LogicModelScopeHandler, ApexClass:LogicModelIntegritySelector, ApexTrigger:LogicModelTrigger'
 )
 private class LogicModelRulesTest {
-	private static final String ADMIN = 'Logic_Models_Admin';
+	private static final String ADMIN = 'Logic_Model_Builder_Admin';
 
 	@TestSetup
 	static void createTestUsers() {
 		TestUsers.adminWith(ADMIN);
-		TestUsers.standardUserWith('Staffer', new List<String>{ 'BarnCRM_Staff', 'Logic_Models_Staff' });
-		TestUsers.standardUserWith('Reader', new List<String>{ 'BarnCRM_Read_Only', 'Logic_Models_Read_Only' });
+		TestUsers.standardUserWith('Staffer', new List<String>{ 'BarnCRM_Staff', 'Logic_Model_Builder_Staff' });
+		TestUsers.standardUserWith('Reader', new List<String>{ 'BarnCRM_Read_Only', 'Logic_Model_Builder_Read_Only' });
 	}
 
 	private static User staffer() {
-		return TestUsers.standardUserWith('Staffer', new List<String>{ 'BarnCRM_Staff', 'Logic_Models_Staff' });
+		return TestUsers.standardUserWith('Staffer', new List<String>{ 'BarnCRM_Staff', 'Logic_Model_Builder_Staff' });
 	}
 
 	private static User reader() {
-		return TestUsers.standardUserWith('Reader', new List<String>{ 'BarnCRM_Read_Only', 'Logic_Models_Read_Only' });
+		return TestUsers.standardUserWith(
+			'Reader',
+			new List<String>{ 'BarnCRM_Read_Only', 'Logic_Model_Builder_Read_Only' }
+		);
 	}
 
 	private static Logic_Model__c newModel(String name, String programId) {

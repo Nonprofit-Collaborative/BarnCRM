@@ -5,7 +5,7 @@
  */
 @IsTest(testFor='ApexClass:CorporateHubController')
 private class CorporateHubControllerTest {
-	private static final String ADMIN_SET = 'Corporate_Hub_Admin';
+	private static final String ADMIN_SET = 'Governance_Hub_Admin';
 
 	@TestSetup
 	static void createTestUser() {
@@ -151,7 +151,7 @@ private class CorporateHubControllerTest {
 
 	@IsTest
 	static void aRefusalIsShownInItsOwnWordsAndAnythingElseIsLogged() {
-		User sam = TestUsers.standardUserWith('Sam', new List<String>{ 'BarnCRM_Staff', 'Corporate_Hub_Staff' });
+		User sam = TestUsers.standardUserWith('Sam', new List<String>{ 'BarnCRM_Staff', 'Governance_Hub_Staff' });
 		System.runAs(sam) {
 			try {
 				CorporateHubController.addMissingTemplates();

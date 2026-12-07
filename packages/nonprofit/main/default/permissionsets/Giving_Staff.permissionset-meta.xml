@@ -105,7 +105,7 @@
   </customPermissions>
   <customPermissions>
     <enabled>true</enabled>
-    <name>Send_Acknowledgments</name>
+    <name>Send_Thank_Yous</name>
   </customPermissions>
   <fieldPermissions>
     <editable>false</editable>

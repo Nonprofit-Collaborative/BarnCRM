@@ -6,7 +6,7 @@
  * - processing not scheduled (fix: schedule it as the viewer);
  * - received submissions waiting over an hour.
  *
- * The Site itself (an active Site, its guest user's `Forms_Public_Guest`, and a guest user that
+ * The Site itself (an active Site, its guest user's `Form_Builder_Public_Guest`, and a guest user that
  * can read people) is Core's one check for every public feature: this class tells Core, through
  * `PublicSiteExtension`, that a published public form needs it.
  *
@@ -17,7 +17,7 @@
 public with sharing class FormsHealthCheckExtension implements HealthCheckExtension, HealthCheckFixExtension, PublicSiteExtension {
 	@TestVisible
 	private static final String FIX_SCHEDULE = 'forms_public_processing';
-	public static final String GUEST_PERMISSION_SET = 'Forms_Public_Guest';
+	public static final String GUEST_PERMISSION_SET = 'Form_Builder_Public_Guest';
 	private static final Integer WAIT_MINUTES = 60;
 
 	@NamespaceAccessible

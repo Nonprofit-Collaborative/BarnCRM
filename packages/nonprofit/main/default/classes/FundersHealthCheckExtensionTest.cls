@@ -8,7 +8,7 @@ private class FundersHealthCheckExtensionTest {
 	@TestSetup
 	static void createTestUsers() {
 		TestUsers.adminWith(GrantTestData.ADMIN);
-		TestUsers.standardUserWith('Hcfunders', new List<String>{ 'BarnCRM_Read_Only', 'Funders_Read_Only' });
+		TestUsers.standardUserWith('Hcfunders', new List<String>{ 'BarnCRM_Read_Only', 'Grants_Read_Only' });
 	}
 
 	/** `Finding.key` is `@AuraEnabled` only, so it is read through JSON. */

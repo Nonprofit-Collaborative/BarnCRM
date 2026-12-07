@@ -4,7 +4,7 @@
  */
 @IsTest(testFor='ApexClass:HubPolicy')
 private class HubPolicyTest {
-	private static final String ADMIN_SET = 'Corporate_Hub_Admin';
+	private static final String ADMIN_SET = 'Governance_Hub_Admin';
 
 	@TestSetup
 	static void createTestUser() {
@@ -25,7 +25,7 @@ private class HubPolicyTest {
 	}
 
 	private static User staffer() {
-		return TestUsers.standardUserWith('Sam', new List<String>{ 'BarnCRM_Staff', 'Corporate_Hub_Staff' });
+		return TestUsers.standardUserWith('Sam', new List<String>{ 'BarnCRM_Staff', 'Governance_Hub_Staff' });
 	}
 
 	private static List<Policy_Acknowledgment__c> requests(Id documentId) {
@@ -153,7 +153,7 @@ private class HubPolicyTest {
 	@IsTest
 	static void aPublicGroupNarrowsWhoIsAsked() {
 		User sam = staffer();
-		User outsider = TestUsers.standardUserWith('Riley', new List<String>{ 'Corporate_Hub_Staff' });
+		User outsider = TestUsers.standardUserWith('Riley', new List<String>{ 'Governance_Hub_Staff' });
 		// A public group is setup data, made by an administrator.
 		System.runAs(TestUsers.setupRunner()) {
 			Group board = new Group(Name = 'Hub Test Board', DeveloperName = 'Hub_Test_Board', Type = 'Regular');

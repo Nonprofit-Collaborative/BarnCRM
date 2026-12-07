@@ -1,7 +1,7 @@
 import { LightningElement, wire } from 'lwc';
 import { CurrentPageReference, NavigationMixin } from 'lightning/navigation';
 import canManageSettings from '@salesforce/customPermission/Manage_BarnCRM_Settings';
-import canFind from '@salesforce/customPermission/Find_And_Export_Records';
+import canFind from '@salesforce/customPermission/Record_Finder_And_Export';
 import canBulkUpdate from '@salesforce/customPermission/Bulk_Update_Records';
 import canBulkDelete from '@salesforce/customPermission/Bulk_Delete_Records';
 import canReviewDuplicates from '@salesforce/customPermission/Review_Duplicate_Suggestions';

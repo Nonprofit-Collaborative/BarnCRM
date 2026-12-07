@@ -475,7 +475,7 @@ private class ErrorDigestServiceTest {
 			AdminDigestSummary.Summary summary;
 			User reviewer = TestDataFactory.createUser(
 				'Dana',
-				new List<String>{ 'BarnCRM_Admin', 'BarnCRM_Duplicate_Review' }
+				new List<String>{ 'BarnCRM_Admin', 'BarnCRM_Duplicate_Manager' }
 			);
 			System.runAs(reviewer) {
 				limitAt(10, 100);

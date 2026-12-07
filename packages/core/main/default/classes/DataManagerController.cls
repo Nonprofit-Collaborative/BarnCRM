@@ -115,7 +115,7 @@ public with sharing class DataManagerController {
 		try {
 			if (
 				!FeatureManagement.checkPermission(PERMISSION) ||
-				!FeatureManagement.checkPermission('Find_And_Export_Records')
+				!FeatureManagement.checkPermission('Record_Finder_And_Export')
 			) {
 				return null;
 			}

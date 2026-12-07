@@ -11,7 +11,7 @@
 	testFor='ApexClass:IndicatorResultsBatch, ApexClass:IndicatorResultsScheduler, ApexClass:LogicModelsNightlyJobProvider'
 )
 private class IndicatorResultsBatchTest {
-	private static final String ADMIN = 'Logic_Models_Admin';
+	private static final String ADMIN = 'Logic_Model_Builder_Admin';
 	private static final String SESSIONS =
 		'{"version": 1, "object": "Indicator_Period__c", "fields": ["Name"], ' +
 		'"filter": {"version": 1, "conditions": [{"id": 1, "field": "Name", "operator": "equals", "value": "Session"}]}}';
@@ -191,7 +191,7 @@ private class IndicatorResultsBatchTest {
 	static void recordsTheRunnerCannotSeeAreCounted() {
 		User runner = TestUsers.standardUserWith(
 			'Runner',
-			new List<String>{ 'BarnCRM_Find_And_Export', 'Logic_Models_Staff' }
+			new List<String>{ 'BarnCRM_Record_Finder_And_Export', 'Logic_Model_Builder_Staff' }
 		);
 		Id indicatorId;
 		System.runAs(TestUsers.adminWith(ADMIN)) {

@@ -10,7 +10,7 @@ private class GrantRequirementTest {
 	@TestSetup
 	static void createTestUsers() {
 		TestUsers.adminWith(GrantTestData.ADMIN);
-		TestUsers.standardUserWith('Grqreader', new List<String>{ 'BarnCRM_Read_Only', 'Funders_Read_Only' });
+		TestUsers.standardUserWith('Grqreader', new List<String>{ 'BarnCRM_Read_Only', 'Grants_Read_Only' });
 	}
 
 	private static Grant_Requirement__c reread(Id requirementId) {

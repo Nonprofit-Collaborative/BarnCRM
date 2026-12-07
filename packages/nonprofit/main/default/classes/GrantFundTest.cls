@@ -9,8 +9,8 @@ private class GrantFundTest {
 	@TestSetup
 	static void createTestUsers() {
 		TestUsers.adminWithInstalledModules();
-		TestUsers.standardUserWith('Gfundstaff', new List<String>{ 'BarnCRM_Read_Only', 'Funders_Staff' });
-		TestUsers.standardUserWith('Gfundreader', new List<String>{ 'BarnCRM_Read_Only', 'Funders_Read_Only' });
+		TestUsers.standardUserWith('Gfundstaff', new List<String>{ 'BarnCRM_Read_Only', 'Grants_Staff' });
+		TestUsers.standardUserWith('Gfundreader', new List<String>{ 'BarnCRM_Read_Only', 'Grants_Read_Only' });
 		TestUsers.standardUser('Gfundnoaccess');
 	}
 

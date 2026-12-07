@@ -37,7 +37,7 @@
   </customPermissions>
   <customPermissions>
     <enabled>true</enabled>
-    <name>Find_And_Export_Records</name>
+    <name>Record_Finder_And_Export</name>
   </customPermissions>
   <fieldPermissions>
     <editable>false</editable>

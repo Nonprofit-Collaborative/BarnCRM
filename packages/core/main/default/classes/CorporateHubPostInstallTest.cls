@@ -22,11 +22,11 @@ private class CorporateHubPostInstallTest {
 	static void theInstallerGetsTheAdminSetOnceAndTheRolesTheirSets() {
 		System.runAs(TestUsers.admin()) {
 			Id fresh = TestDataFactory.createUser('Installer', new List<String>()).Id;
-			Id alreadyHolding = TestDataFactory.createUser('Holder', new List<String>{ 'Corporate_Hub_Admin' }).Id;
+			Id alreadyHolding = TestDataFactory.createUser('Holder', new List<String>{ 'Governance_Hub_Admin' }).Id;
 			User member = TestUsers.standardUser('Member');
 			insert as system new PermissionSetAssignment(
 				AssigneeId = member.Id,
-				PermissionSetGroupId = TestDataFactory.prepareRoleGroup('Program_Staff').Id
+				PermissionSetGroupId = TestDataFactory.prepareRoleGroup('Team_Member').Id
 			);
 
 			Test.startTest();
@@ -35,9 +35,9 @@ private class CorporateHubPostInstallTest {
 			System.enqueueJob(new ModuleAccessSyncs.Job('CorporateHub', alreadyHolding));
 			Test.stopTest();
 
-			Assert.areEqual(1, setsHeldBy(fresh, 'Corporate_Hub_Admin'), 'The installer holds it');
-			Assert.areEqual(1, setsHeldBy(alreadyHolding, 'Corporate_Hub_Admin'), 'Never twice');
-			Assert.areEqual(1, setsHeldBy(member.Id, 'Corporate_Hub_Staff'), 'Team Member holds Staff');
+			Assert.areEqual(1, setsHeldBy(fresh, 'Governance_Hub_Admin'), 'The installer holds it');
+			Assert.areEqual(1, setsHeldBy(alreadyHolding, 'Governance_Hub_Admin'), 'Never twice');
+			Assert.areEqual(1, setsHeldBy(member.Id, 'Governance_Hub_Staff'), 'Team Member holds Staff');
 			Assert.areEqual(
 				0,
 				[
@@ -88,7 +88,7 @@ private class CorporateHubPostInstallTest {
 			new CorporateHubPostInstall().runSetup(null);
 			Test.stopTest();
 
-			Assert.areEqual(1, setsHeldBy(reader.Id, 'Corporate_Hub_Read_Only'), 'Read Only holds it');
+			Assert.areEqual(1, setsHeldBy(reader.Id, 'Governance_Hub_Read_Only'), 'Read Only holds it');
 		}
 	}
 }

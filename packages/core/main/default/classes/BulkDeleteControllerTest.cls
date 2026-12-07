@@ -156,7 +156,7 @@ private class BulkDeleteControllerTest {
 			makeVolunteers(1);
 			User bea = TestDataFactory.createUser(
 				'Bea',
-				new List<String>{ 'BarnCRM_Find_And_Export', 'BarnCRM_Bulk_Delete' }
+				new List<String>{ 'BarnCRM_Record_Finder_And_Export', 'BarnCRM_Bulk_Delete' }
 			);
 			User admin = deleter();
 			Id beasJob;

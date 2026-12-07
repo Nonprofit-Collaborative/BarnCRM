@@ -4,7 +4,7 @@
  * dispatcher through the registry rows `Form_Delete_Guard` and `Form_Version_Delete_Guard`, which
  * always run.
  *
- * A person without the Manage Forms custom permission (`Forms_Manage`, in Forms Admin) gets the
+ * A person without the Manage Forms custom permission (`Manage_Form_Builder`, in Forms Admin) gets the
  * message on each form or version that has submissions, which tells them to close the form
  * instead. A Forms administrator's delete goes ahead: the platform clears the submissions' Form
  * and Form Version lookups (set null on delete) and keeps them, and any submission saved before
@@ -16,7 +16,7 @@
  */
 @NamespaceAccessible
 public with sharing class FormDeleteGuard extends TriggerHandler {
-	public static final String MANAGE_PERMISSION = 'Forms_Manage';
+	public static final String MANAGE_PERMISSION = 'Manage_Form_Builder';
 	/** Submissions without a form name named in one delete; later ones keep their answers. */
 	@TestVisible
 	private static final Integer NAME_LIMIT = 2000;

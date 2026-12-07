@@ -96,7 +96,10 @@ private class OffPlatformSendBatchTest {
 
 	@IsTest
 	static void staffWhoBackUpSeeWhetherTheDestinationIsOffered() {
-		User staff = TestUsers.standardUserWith('OffPlatformStaff', new List<String>{ 'BarnCRM_Find_And_Export' });
+		User staff = TestUsers.standardUserWith(
+			'OffPlatformStaff',
+			new List<String>{ 'BarnCRM_Record_Finder_And_Export' }
+		);
 		System.runAs(staff) {
 			noneInstalled();
 			Assert.isFalse(OffPlatformSendBatch.status().available, 'Nothing installed');

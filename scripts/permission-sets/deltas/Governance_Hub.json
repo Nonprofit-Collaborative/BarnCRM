@@ -4,7 +4,7 @@
     "description": ["Everything in Governance Hub: every document, acknowledgment, obligation, cycle, agreement", "and board record, delete, and Manage Governance Hub. Given to BarnCRM Admin holders."],
     "add": {
       "customPermissions": {
-        "Corporate_Hub_Manage": {"enabled": "true"}
+        "Manage_Governance_Hub": {"enabled": "true"}
       }
     },
     "set": {

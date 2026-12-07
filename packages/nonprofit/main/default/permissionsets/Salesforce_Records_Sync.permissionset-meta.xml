@@ -24,11 +24,11 @@
   </classAccesses>
   <customPermissions>
     <enabled>true</enabled>
-    <name>Use_Gift_Transaction_Mirror</name>
+    <name>Use_Gift_Transaction_Sync</name>
   </customPermissions>
   <customPermissions>
     <enabled>true</enabled>
-    <name>Use_Opportunity_Mirror</name>
+    <name>Use_Opportunity_Sync</name>
   </customPermissions>
   <fieldPermissions>
     <editable>true</editable>

@@ -162,7 +162,7 @@ private class ModuleManagerServiceTest {
 			TurnOnEngine engine = new TurnOnEngine();
 			RollupEngineExtensions.extensionOverride = engine;
 			ModuleExtensions.catalogOverride = new List<BarnCRM_Module__mdt>{
-				new BarnCRM_Module__mdt(DeveloperName = MODULE, Access_By_Role__c = 'Volunteers_Staff=Program_Staff')
+				new BarnCRM_Module__mdt(DeveloperName = MODULE, Access_By_Role__c = 'Volunteers_Staff=Team_Member')
 			};
 			ModuleManagerService.turnOff(MODULE);
 

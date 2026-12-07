@@ -160,7 +160,7 @@ private class BackupSetServiceTest {
 
 	@IsTest
 	static void someoneWithoutManageSettingsIsRefused() {
-		User staff = TestUsers.standardUserWith('BackupStaff', new List<String>{ 'BarnCRM_Find_And_Export' });
+		User staff = TestUsers.standardUserWith('BackupStaff', new List<String>{ 'BarnCRM_Record_Finder_And_Export' });
 		System.runAs(staff) {
 			Assert.isFalse(BackupSetService.allowed());
 			try {
@@ -174,7 +174,10 @@ private class BackupSetServiceTest {
 
 	@IsTest
 	static void theRunListIsForSomeoneWhoMayUseBackupSetsAndNullForAnyoneElse() {
-		User staff = TestUsers.standardUserWith('BackupRunsStaff', new List<String>{ 'BarnCRM_Find_And_Export' });
+		User staff = TestUsers.standardUserWith(
+			'BackupRunsStaff',
+			new List<String>{ 'BarnCRM_Record_Finder_And_Export' }
+		);
 		System.runAs(TestUsers.admin()) {
 			Saved_Query__c query = savedQuery();
 			BackupSetController.setBackup(query.Id, true);
@@ -214,7 +217,10 @@ private class BackupSetServiceTest {
 
 	@IsTest
 	static void someoneWithoutManageSettingsCannotMarkOrRunAQuery() {
-		User staff = TestUsers.standardUserWith('BackupNoManage', new List<String>{ 'BarnCRM_Find_And_Export' });
+		User staff = TestUsers.standardUserWith(
+			'BackupNoManage',
+			new List<String>{ 'BarnCRM_Record_Finder_And_Export' }
+		);
 		System.runAs(staff) {
 			try {
 				BackupSetController.setBackup(null, true);

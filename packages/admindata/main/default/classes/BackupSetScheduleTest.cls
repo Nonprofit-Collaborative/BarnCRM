@@ -156,7 +156,10 @@ private class BackupSetScheduleTest {
 
 	@IsTest
 	static void someoneWhoMayNotUseBackupSetsStartsNothingAndItIsLogged() {
-		User staff = TestUsers.standardUserWith('BackupScheduleStaff', new List<String>{ 'BarnCRM_Find_And_Export' });
+		User staff = TestUsers.standardUserWith(
+			'BackupScheduleStaff',
+			new List<String>{ 'BarnCRM_Record_Finder_And_Export' }
+		);
 		System.runAs(staff) {
 			Assert.areEqual(0, BackupSetSchedule.startDue(Date.today()), 'Nothing started');
 		}

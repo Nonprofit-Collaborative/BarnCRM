@@ -364,7 +364,7 @@ describe('c-access-explorer', () => {
         {
           id: '0PS2',
           label: 'BarnCRM Bulk Editor',
-          name: 'BarnCRM_Bulk_Update',
+          name: 'BarnCRM_Bulk_Editor',
           kind: 'permissionSet',
           barnKind: 'extraPermission'
         },

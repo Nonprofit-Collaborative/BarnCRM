@@ -213,7 +213,7 @@ private class ConnectorBackupDestinationTest {
 			useFake();
 			ConnectorConnectionsController.saveBackupDestination(FIRST, 'PUT', '/{file}', null, null);
 		}
-		User staff = TestUsers.standardUserWith('BackupStaff', new List<String>{ 'BarnCRM_Find_And_Export' });
+		User staff = TestUsers.standardUserWith('BackupStaff', new List<String>{ 'BarnCRM_Record_Finder_And_Export' });
 		System.runAs(staff) {
 			Assert.areEqual(
 				BarnHelp.text('Connector', 'Connector_Backup_NoAccess'),

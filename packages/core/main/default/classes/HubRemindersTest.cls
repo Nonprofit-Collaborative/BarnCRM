@@ -5,7 +5,7 @@
  */
 @IsTest(testFor='ApexClass:HubReminders, ApexClass:CorporateHubNightlyJobProvider, ApexClass:CorporateHubSettings')
 private class HubRemindersTest {
-	private static final String ADMIN_SET = 'Corporate_Hub_Admin';
+	private static final String ADMIN_SET = 'Governance_Hub_Admin';
 
 	@TestSetup
 	static void createTestUser() {

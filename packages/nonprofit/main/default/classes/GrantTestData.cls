@@ -5,7 +5,7 @@
 @IsTest
 public class GrantTestData {
 	/** The admin set a Funders test runs with. */
-	public static final String ADMIN = 'Funders_Admin';
+	public static final String ADMIN = 'Grants_Admin';
 
 	/** An inserted funder organization. */
 	public static Account funder(String name) {

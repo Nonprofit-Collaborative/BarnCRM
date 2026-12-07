@@ -12,7 +12,7 @@ private class GrantReminderTest {
 	@TestSetup
 	static void createTestUsers() {
 		TestUsers.adminWith(GrantTestData.ADMIN);
-		TestUsers.standardUserWith('Grstaff', new List<String>{ 'BarnCRM_Read_Only', 'Funders_Staff' });
+		TestUsers.standardUserWith('Grstaff', new List<String>{ 'BarnCRM_Read_Only', 'Grants_Staff' });
 	}
 
 	private static User staff() {

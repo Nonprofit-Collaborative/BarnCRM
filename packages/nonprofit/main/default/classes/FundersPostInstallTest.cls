@@ -14,7 +14,7 @@ private class FundersPostInstallTest {
 		return [
 			SELECT COUNT()
 			FROM PermissionSetAssignment
-			WHERE AssigneeId = :userId AND PermissionSet.Name = 'Funders_Admin'
+			WHERE AssigneeId = :userId AND PermissionSet.Name = 'Grants_Admin'
 			WITH SYSTEM_MODE
 		];
 	}
@@ -23,11 +23,11 @@ private class FundersPostInstallTest {
 	static void theInstallerGetsFundersAdminOnceAndTheRolesTheirSets() {
 		System.runAs(TestUsers.admin()) {
 			Id fresh = TestDataFactory.createUser('Installer', new List<String>()).Id;
-			Id alreadyHolding = TestDataFactory.createUser('Holder', new List<String>{ 'Funders_Admin' }).Id;
+			Id alreadyHolding = TestDataFactory.createUser('Holder', new List<String>{ 'Grants_Admin' }).Id;
 			User member = TestUsers.standardUser('Member');
 			insert as system new PermissionSetAssignment(
 				AssigneeId = member.Id,
-				PermissionSetGroupId = TestDataFactory.prepareRoleGroup('Program_Staff').Id
+				PermissionSetGroupId = TestDataFactory.prepareRoleGroup('Team_Member').Id
 			);
 
 			Test.startTest();
@@ -43,7 +43,7 @@ private class FundersPostInstallTest {
 				[
 					SELECT COUNT()
 					FROM PermissionSetAssignment
-					WHERE AssigneeId = :member.Id AND PermissionSet.Name = 'Funders_Staff'
+					WHERE AssigneeId = :member.Id AND PermissionSet.Name = 'Grants_Staff'
 					WITH SYSTEM_MODE
 				],
 				'The Team Member role holds Funders Staff after the install'
@@ -114,7 +114,7 @@ private class FundersPostInstallTest {
 				[
 					SELECT COUNT()
 					FROM PermissionSetAssignment
-					WHERE AssigneeId = :reader.Id AND PermissionSet.Name = 'Funders_Read_Only'
+					WHERE AssigneeId = :reader.Id AND PermissionSet.Name = 'Grants_Read_Only'
 					WITH SYSTEM_MODE
 				],
 				'The Read Only role holds Funders Read Only'

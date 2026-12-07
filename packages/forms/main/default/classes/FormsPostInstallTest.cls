@@ -13,7 +13,7 @@ private class FormsPostInstallTest {
 		return [
 			SELECT COUNT()
 			FROM PermissionSetAssignment
-			WHERE AssigneeId = :userId AND PermissionSet.Name = 'Forms_Admin'
+			WHERE AssigneeId = :userId AND PermissionSet.Name = 'Form_Builder_Admin'
 			WITH SYSTEM_MODE
 		];
 	}
@@ -22,11 +22,11 @@ private class FormsPostInstallTest {
 	static void theInstallerGetsFormsAdminOnceAndTheRolesTheirSets() {
 		System.runAs(TestUsers.admin()) {
 			Id fresh = TestDataFactory.createUser('Installer', new List<String>()).Id;
-			Id alreadyHolding = TestDataFactory.createUser('Holder', new List<String>{ 'Forms_Admin' }).Id;
+			Id alreadyHolding = TestDataFactory.createUser('Holder', new List<String>{ 'Form_Builder_Admin' }).Id;
 			User member = TestUsers.standardUser('Member');
 			insert as system new PermissionSetAssignment(
 				AssigneeId = member.Id,
-				PermissionSetGroupId = TestDataFactory.prepareRoleGroup('Program_Staff').Id
+				PermissionSetGroupId = TestDataFactory.prepareRoleGroup('Team_Member').Id
 			);
 
 			Test.startTest();
@@ -42,7 +42,7 @@ private class FormsPostInstallTest {
 				[
 					SELECT COUNT()
 					FROM PermissionSetAssignment
-					WHERE AssigneeId = :member.Id AND PermissionSet.Name = 'Forms_Staff'
+					WHERE AssigneeId = :member.Id AND PermissionSet.Name = 'Form_Builder_Staff'
 					WITH SYSTEM_MODE
 				],
 				'The Team Member role holds Forms Staff after the install'
@@ -117,7 +117,7 @@ private class FormsPostInstallTest {
 				[
 					SELECT COUNT()
 					FROM PermissionSetAssignment
-					WHERE AssigneeId = :reader.Id AND PermissionSet.Name = 'Forms_Read_Only'
+					WHERE AssigneeId = :reader.Id AND PermissionSet.Name = 'Form_Builder_Read_Only'
 					WITH SYSTEM_MODE
 				],
 				'The Read Only role holds Forms Read Only'

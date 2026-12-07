@@ -8,7 +8,7 @@ private class PortalDataTest {
 
 	@TestSetup
 	static void createTestUser() {
-		TestUsers.adminWith('Portal_Admin');
+		TestUsers.adminWith('Portal_Builder_Admin');
 	}
 
 	private class Fixture {
@@ -68,7 +68,7 @@ private class PortalDataTest {
 
 	@IsTest
 	static void showsThePersonTheirPagesAndOwnRecords() {
-		System.runAs(TestUsers.adminWith('Portal_Admin')) {
+		System.runAs(TestUsers.adminWith('Portal_Builder_Admin')) {
 			Fixture f = fixture();
 
 			Test.startTest();
@@ -91,7 +91,7 @@ private class PortalDataTest {
 
 	@IsTest
 	static void savesOnlyEditableFieldsOnTheirOwnRecords() {
-		System.runAs(TestUsers.adminWith('Portal_Admin')) {
+		System.runAs(TestUsers.adminWith('Portal_Builder_Admin')) {
 			Fixture f = fixture();
 
 			Test.startTest();
@@ -131,7 +131,7 @@ private class PortalDataTest {
 
 	@IsTest
 	static void runsAModuleActionThroughCoresSeam() {
-		System.runAs(TestUsers.adminWith('Portal_Admin')) {
+		System.runAs(TestUsers.adminWith('Portal_Builder_Admin')) {
 			Fixture f = fixture();
 			PortalTestModule.register();
 
@@ -162,7 +162,7 @@ private class PortalDataTest {
 
 	@IsTest
 	static void aBrokenTemplateClosesThePortal() {
-		System.runAs(TestUsers.adminWith('Portal_Admin')) {
+		System.runAs(TestUsers.adminWith('Portal_Builder_Admin')) {
 			Fixture f = fixture();
 			f.session.portal.Template__c = '{"schemaVersion": 1, "pages": [{"key": "x", "kind": "related", "object": "Account"}]}';
 
@@ -192,7 +192,7 @@ private class PortalDataTest {
 
 	@IsTest
 	static void aScopeThatReachesTheRowCapIsLoggedAsAWarning() {
-		System.runAs(TestUsers.adminWith('Portal_Admin')) {
+		System.runAs(TestUsers.adminWith('Portal_Builder_Admin')) {
 			Fixture f = fixture();
 			PortalTestModule.register();
 			addScopedPage(f, PortalTestData.scope('Organization__c', 'Organization__c'));
@@ -216,7 +216,7 @@ private class PortalDataTest {
 
 	@IsTest
 	static void aScopedCatalogShowsOnlyRecordsTiedToThePerson() {
-		System.runAs(TestUsers.adminWith('Portal_Admin')) {
+		System.runAs(TestUsers.adminWith('Portal_Builder_Admin')) {
 			Fixture f = fixture();
 			Account elsewhere = TestDataFactory.organization(new Account(Name = 'Zzdata Elsewhere'));
 			insert elsewhere;
@@ -275,7 +275,7 @@ private class PortalDataTest {
 
 	@IsTest
 	static void coercesValuesToTheFieldType() {
-		System.runAs(TestUsers.adminWith('Portal_Admin')) {
+		System.runAs(TestUsers.adminWith('Portal_Builder_Admin')) {
 			Test.startTest();
 			Object day = PortalData.coerce(Schema.SObjectType.Contact.fields.Birthdate, '2001-02-03');
 			Object off = PortalData.coerce(Schema.SObjectType.Affiliation__c.fields.Is_Primary__c, null);

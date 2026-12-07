@@ -54,7 +54,7 @@ NS = "http://soap.sforce.com/2006/04/metadata"
 # permissions).
 LICENSE_LIMITED_OBJECTS = {"DuplicateRecordSet", "DuplicateRecordItem"}
 LICENSE_LIMITED_USER_PERMISSIONS = {"AssignPermissionSets", "ViewAllUsers"}
-OPTIONAL_LICENSE_SETS = {"BarnCRM_Duplicate_Review", "BarnCRM_Access_Manager"}
+OPTIONAL_LICENSE_SETS = {"BarnCRM_Duplicate_Manager", "BarnCRM_Access_Manager"}
 
 # The platform's own limits on a permission set's label and description (Metadata API).
 LABEL_MAX = 80

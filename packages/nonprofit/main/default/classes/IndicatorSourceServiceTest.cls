@@ -6,7 +6,7 @@
  */
 @IsTest(testFor='ApexClass:IndicatorSourceService, ApexClass:LogicModelBuilderController, ApexClass:LogicModelService')
 private class IndicatorSourceServiceTest {
-	private static final String ADMIN = 'Logic_Models_Admin';
+	private static final String ADMIN = 'Logic_Model_Builder_Admin';
 	private static final String SESSIONS =
 		'{"version": 1, "object": "Indicator_Period__c", "fields": ["Name"], ' +
 		'"filter": {"version": 1, "conditions": [{"id": 1, "field": "Name", "operator": "equals", "value": "Session"}]}}';
@@ -14,8 +14,8 @@ private class IndicatorSourceServiceTest {
 	@TestSetup
 	static void createTestUsers() {
 		TestUsers.adminWith(ADMIN);
-		TestUsers.standardUserWith('Staff', new List<String>{ 'BarnCRM_Staff', 'Logic_Models_Staff' });
-		TestUsers.standardUserWith('Reader', new List<String>{ 'BarnCRM_Read_Only', 'Logic_Models_Read_Only' });
+		TestUsers.standardUserWith('Staff', new List<String>{ 'BarnCRM_Staff', 'Logic_Model_Builder_Staff' });
+		TestUsers.standardUserWith('Reader', new List<String>{ 'BarnCRM_Read_Only', 'Logic_Model_Builder_Read_Only' });
 	}
 
 	private static User person(String lastName) {

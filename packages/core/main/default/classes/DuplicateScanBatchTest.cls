@@ -12,7 +12,7 @@
 private class DuplicateScanBatchTest {
 	@TestSetup
 	static void createTestUser() {
-		TestUsers.withPermissionSets(new List<String>{ TestUsers.CORE_ADMIN, 'BarnCRM_Duplicate_Review' });
+		TestUsers.withPermissionSets(new List<String>{ TestUsers.CORE_ADMIN, 'BarnCRM_Duplicate_Manager' });
 	}
 
 	/**
@@ -21,7 +21,7 @@ private class DuplicateScanBatchTest {
 	 * standard object access, so TestUsers gives the access the add-on declares.
 	 */
 	private static User reviewer() {
-		return TestUsers.withPermissionSets(new List<String>{ TestUsers.CORE_ADMIN, 'BarnCRM_Duplicate_Review' });
+		return TestUsers.withPermissionSets(new List<String>{ TestUsers.CORE_ADMIN, 'BarnCRM_Duplicate_Manager' });
 	}
 
 	private static List<SObject> insertAllowingDuplicates(List<SObject> records) {

@@ -21,7 +21,7 @@ public with sharing class AcknowledgmentService {
 	public static final String STATUS_FAILED = 'Failed';
 
 	/** The permission to run a send. Bare, correctly: a custom permission in the same package. */
-	public static final String SEND_PERMISSION = 'Send_Acknowledgments';
+	public static final String SEND_PERMISSION = 'Send_Thank_Yous';
 
 	private static final String CONTEXT_SEND = 'AcknowledgmentService.sendEmails';
 	/** The length of `Message_Log__c.Failure_Reason__c`. */

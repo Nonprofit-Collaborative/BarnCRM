@@ -162,7 +162,7 @@ private class FindInlineEditServiceTest {
 	static void findAloneCannotSaveEdits() {
 		System.runAs(TestUsers.admin()) {
 			List<Contact> people = makePeople(1);
-			User david = TestDataFactory.createUser('David', new List<String>{ 'BarnCRM_Find_And_Export' });
+			User david = TestDataFactory.createUser('David', new List<String>{ 'BarnCRM_Record_Finder_And_Export' });
 
 			System.runAs(david) {
 				try {

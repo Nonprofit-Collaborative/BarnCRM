@@ -20,7 +20,7 @@
   </classAccesses>
   <customPermissions>
     <enabled>true</enabled>
-    <name>Corporate_Hub_Manage</name>
+    <name>Manage_Governance_Hub</name>
   </customPermissions>
   <fieldPermissions>
     <editable>true</editable>

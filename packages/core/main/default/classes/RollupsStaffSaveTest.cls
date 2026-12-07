@@ -147,7 +147,7 @@ private class RollupsStaffSaveTest {
 	/** Staff who also hold Rollup Builder User, as the Fundraising Staff group gives them. */
 	@IsTest
 	static void aSaveInsideAQueueableWithRollupBuilderUserPublishesTheReadyEvent() {
-		saveInAQueueableAs('Staffreader', new List<String>{ 'BarnCRM_Staff', 'Rollup_Builder_User' });
+		saveInAQueueableAs('Staffreader', new List<String>{ 'BarnCRM_Staff', 'Rollup_Builder_Read_Only' });
 
 		System.runAs(TestUsers.adminWith('Rollup_Builder_Admin')) {
 			Assert.areEqual(

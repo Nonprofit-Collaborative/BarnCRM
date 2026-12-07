@@ -26,7 +26,7 @@ private class AccessExplorerControllerTest {
 	/** Pat, with the test set (read Relationship and its Description) and Team Member. */
 	private static User pat(PermissionSet testSet) {
 		User person = TestDataFactory.createUser('PatAccessExplorer', new List<String>());
-		PermissionSetGroup role = TestDataFactory.prepareRoleGroup('Program_Staff');
+		PermissionSetGroup role = TestDataFactory.prepareRoleGroup('Team_Member');
 		insert as system new List<PermissionSetAssignment>{
 			new PermissionSetAssignment(AssigneeId = person.Id, PermissionSetId = testSet.Id),
 			new PermissionSetAssignment(AssigneeId = person.Id, PermissionSetGroupId = role.Id)
@@ -298,7 +298,7 @@ private class AccessExplorerControllerTest {
 				}
 				if (row.name == 'BarnCRM_Admin') {
 					admin = row;
-				} else if (row.name == 'BarnCRM_Bulk_Update') {
+				} else if (row.name == 'BarnCRM_Bulk_Editor') {
 					bulkUpdate = row;
 				}
 			}

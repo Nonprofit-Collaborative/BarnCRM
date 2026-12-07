@@ -14,7 +14,7 @@ private class PortalPostInstallTest {
 		return [
 			SELECT COUNT()
 			FROM PermissionSetAssignment
-			WHERE AssigneeId = :userId AND PermissionSet.Name = 'Portal_Admin'
+			WHERE AssigneeId = :userId AND PermissionSet.Name = 'Portal_Builder_Admin'
 			WITH SYSTEM_MODE
 		];
 	}
@@ -23,7 +23,7 @@ private class PortalPostInstallTest {
 	static void theInstallerGetsTheAdminSetOnce() {
 		System.runAs(TestUsers.admin()) {
 			Id fresh = TestDataFactory.createUser('Installer', new List<String>()).Id;
-			Id alreadyHolding = TestDataFactory.createUser('Holder', new List<String>{ 'Portal_Admin' }).Id;
+			Id alreadyHolding = TestDataFactory.createUser('Holder', new List<String>{ 'Portal_Builder_Admin' }).Id;
 
 			Test.startTest();
 			new PortalPostInstall().runSetup(fresh);

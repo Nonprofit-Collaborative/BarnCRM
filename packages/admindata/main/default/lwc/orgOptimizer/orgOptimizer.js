@@ -1,7 +1,7 @@
 import { LightningElement, wire } from 'lwc';
 import { CurrentPageReference, NavigationMixin } from 'lightning/navigation';
 import canManageSettings from '@salesforce/customPermission/Manage_BarnCRM_Settings';
-import canFind from '@salesforce/customPermission/Find_And_Export_Records';
+import canFind from '@salesforce/customPermission/Record_Finder_And_Export';
 import getErrorTile from '@salesforce/apex/OrgOptimizerPageController.getErrorLogTile';
 import getLastRun from '@salesforce/apex/OrgOptimizerPageController.getLastRun';
 import { healthCheckBadge } from 'c/healthCheckBadge';

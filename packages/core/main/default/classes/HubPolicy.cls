@@ -7,7 +7,7 @@
  * address requests.
  */
 public with sharing class HubPolicy {
-	public static final String MANAGE = 'Corporate_Hub_Manage';
+	public static final String MANAGE = 'Manage_Governance_Hub';
 	public static final String REQUESTED = 'Requested';
 	public static final String ACKNOWLEDGED = 'Acknowledged';
 	public static final String SUPERSEDED = 'Superseded';
@@ -20,7 +20,7 @@ public with sharing class HubPolicy {
 	};
 	private static final Set<String> BARNCRM_ROLES = new Set<String>{
 		'BarnCRM_Admin_Group',
-		'Program_Staff',
+		'Team_Member',
 		'Fundraising_Staff',
 		'Read_Only'
 	};

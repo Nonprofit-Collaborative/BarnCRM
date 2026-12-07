@@ -15,7 +15,7 @@ public with sharing class GiftTransactionMirrorController {
 	 * Held through the Gift Transaction Mirror permission set. Reading the page's status and the
 	 * reconciliation needs it, as the page's entry in the settings console does.
 	 */
-	private static final String USE_PERMISSION = 'Use_Gift_Transaction_Mirror';
+	private static final String USE_PERMISSION = 'Use_Gift_Transaction_Sync';
 
 	/** What the page shows. */
 	public class Status {

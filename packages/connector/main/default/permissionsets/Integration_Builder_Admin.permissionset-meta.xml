@@ -25,7 +25,7 @@
   </classAccesses>
   <customPermissions>
     <enabled>true</enabled>
-    <name>Manage_BarnCRM_Connector</name>
+    <name>Manage_Integration_Builder</name>
   </customPermissions>
   <fieldPermissions>
     <editable>true</editable>

@@ -11,7 +11,7 @@ private class GrantManagementTest {
 	@TestSetup
 	static void createTestUsers() {
 		TestUsers.adminWith(GrantTestData.ADMIN);
-		TestUsers.standardUserWith('Gmreader', new List<String>{ 'BarnCRM_Read_Only', 'Funders_Read_Only' });
+		TestUsers.standardUserWith('Gmreader', new List<String>{ 'BarnCRM_Read_Only', 'Grants_Read_Only' });
 		TestUsers.setupRunner();
 	}
 
@@ -303,7 +303,7 @@ private class GrantManagementTest {
 		}
 		User narrow = TestUsers.standardUserWith(
 			'Gmnarrow',
-			new List<String>{ 'BarnCRM_Read_Only', 'Funders_Read_Only' }
+			new List<String>{ 'BarnCRM_Read_Only', 'Grants_Read_Only' }
 		);
 		System.runAs(TestUsers.setupRunner()) {
 			PermissionSet entry = new PermissionSet(Name = 'Gm_Requirement_Entry', Label = 'Gm Requirement Entry');
@@ -349,7 +349,7 @@ private class GrantManagementTest {
 	static void aRenewalBySomeoneWhoCannotEditTheGrantLeavesItsRequirementOpen() {
 		User renewer = TestUsers.standardUserWith(
 			'Gmrenewer',
-			new List<String>{ 'BarnCRM_Read_Only', 'Funders_Read_Only' }
+			new List<String>{ 'BarnCRM_Read_Only', 'Grants_Read_Only' }
 		);
 		Grant__c grant;
 		System.runAs(TestUsers.adminWith(GrantTestData.ADMIN)) {

@@ -10,7 +10,7 @@ public with sharing class ConnectorIdentity {
 	/** Packaged sets never offered: Connector's own. */
 	private static final Set<String> NEVER = new Set<String>{
 		ConnectorConnections.ADMIN_SET,
-		'Connector_Viewer',
+		'Integration_Builder_Viewer',
 		ConnectorConnections.ACCESS_SET
 	};
 	private static final Set<String> NOT_DEFAULT = new Set<String>{ 'BarnCRM_Metadata_Admin' };

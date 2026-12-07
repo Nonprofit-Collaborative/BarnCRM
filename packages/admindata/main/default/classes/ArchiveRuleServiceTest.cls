@@ -301,7 +301,7 @@ private class ArchiveRuleServiceTest {
 			// an owner who cannot read the record); it still lacks Bulk Delete and archive admin.
 			staff = TestUsers.standardUserWith(
 				'Staffer',
-				new List<String>{ 'BarnCRM_Staff', 'BarnCRM_Find_And_Export' }
+				new List<String>{ 'BarnCRM_Staff', 'BarnCRM_Record_Finder_And_Export' }
 			);
 		}
 		Saved_Query__c leaverRule = dailyRule('Leaver Rule', leaver.Id);

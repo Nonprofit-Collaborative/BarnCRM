@@ -5,7 +5,7 @@ import getLastRun from '@salesforce/apex/OrgOptimizerPageController.getLastRun';
 jest.mock('@salesforce/customPermission/Manage_BarnCRM_Settings', () => ({ default: false }), {
   virtual: true
 });
-jest.mock('@salesforce/customPermission/Find_And_Export_Records', () => ({ default: true }), {
+jest.mock('@salesforce/customPermission/Record_Finder_And_Export', () => ({ default: true }), {
   virtual: true
 });
 jest.mock('@salesforce/customPermission/Review_Duplicate_Suggestions', () => ({ default: false }), {

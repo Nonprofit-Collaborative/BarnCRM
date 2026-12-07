@@ -12,7 +12,7 @@ private class TabAccessServiceTest {
 	@TestSetup
 	static void createTestUsers() {
 		System.runAs(TestUsers.admin()) {
-			TestUsers.standardUserWith(PRIYA, new List<String>{ 'BarnCRM_Find_And_Export' });
+			TestUsers.standardUserWith(PRIYA, new List<String>{ 'BarnCRM_Record_Finder_And_Export' });
 			TestUsers.standardUserWith(SAM, new List<String>{ TabAccessService.ACCOUNTS_TAB });
 			TestUsers.standardUserWith(TEAM_MEMBER, new List<String>{ 'BarnCRM_Staff' });
 		}
@@ -122,7 +122,7 @@ private class TabAccessServiceTest {
 				),
 				new PermissionSetAssignment(
 					AssigneeId = member.Id,
-					PermissionSetGroupId = TestDataFactory.prepareRoleGroup('Program_Staff').Id
+					PermissionSetGroupId = TestDataFactory.prepareRoleGroup('Team_Member').Id
 				)
 			};
 			List<String> roles = new List<String>{ 'Read_Only' };

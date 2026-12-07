@@ -19,7 +19,7 @@ public with sharing class FindController {
 	}
 
 	@NamespaceAccessible
-	public static final String PERMISSION = 'Find_And_Export_Records';
+	public static final String PERMISSION = 'Record_Finder_And_Export';
 	public static final Integer DEFAULT_EXPORT_LIMIT = 50000;
 	public static final Integer MAX_EXPORT_LIMIT = 500000;
 	@TestVisible

@@ -16,11 +16,11 @@ private class ScholarshipsSampleDataTest {
 
 	@TestSetup
 	static void makeAdmin() {
-		TestUsers.adminWith('Scholarships_Admin');
+		TestUsers.adminWith('Grantmaking_Admin');
 	}
 
 	private static User admin() {
-		return TestUsers.adminWith('Scholarships_Admin');
+		return TestUsers.adminWith('Grantmaking_Admin');
 	}
 
 	/** The sample people and organizations the set points at. */

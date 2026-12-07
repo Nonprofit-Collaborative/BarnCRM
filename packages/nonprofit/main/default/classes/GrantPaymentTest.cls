@@ -11,7 +11,7 @@ private class GrantPaymentTest {
 	@TestSetup
 	static void createTestUsers() {
 		TestUsers.adminWith(GrantTestData.ADMIN);
-		TestUsers.standardUserWith('Gpayreader', new List<String>{ 'BarnCRM_Read_Only', 'Funders_Read_Only' });
+		TestUsers.standardUserWith('Gpayreader', new List<String>{ 'BarnCRM_Read_Only', 'Grants_Read_Only' });
 	}
 
 	private static final Date START = Date.newInstance(2027, 1, 1);

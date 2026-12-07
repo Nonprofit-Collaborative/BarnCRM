@@ -24,7 +24,7 @@
       },
       "customPermissions": {
         "Bulk_Update_Records": {"enabled": "true"},
-        "Find_And_Export_Records": {"enabled": "true"},
+        "Record_Finder_And_Export": {"enabled": "true"},
         "Manage_BarnCRM_Metadata": {"enabled": "true"},
         "Manage_BarnCRM_Settings": {"enabled": "true"}
       },

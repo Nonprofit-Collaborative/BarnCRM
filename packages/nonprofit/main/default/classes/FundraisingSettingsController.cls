@@ -15,8 +15,8 @@ public with sharing class FundraisingSettingsController {
 	public static final String GIFT_TRANSACTION_SYNC = 'giftTransactionSync';
 	public static final String ACCOUNTING_EXPORT = 'accountingExport';
 
-	private static final String USE_OPPORTUNITY_SYNC = 'Use_Opportunity_Mirror';
-	private static final String USE_GIFT_TRANSACTION_SYNC = 'Use_Gift_Transaction_Mirror';
+	private static final String USE_OPPORTUNITY_SYNC = 'Use_Opportunity_Sync';
+	private static final String USE_GIFT_TRANSACTION_SYNC = 'Use_Gift_Transaction_Sync';
 	private static final String EXPORT_ACCOUNTING = 'Export_Accounting';
 
 	/** The sections this person may open here, in the order the page shows them. */

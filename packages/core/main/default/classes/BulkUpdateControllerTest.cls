@@ -68,7 +68,7 @@ private class BulkUpdateControllerTest {
 	@IsTest
 	static void bothPermissionsAreNeededAndFindSaysWhetherToOffer() {
 		System.runAs(TestUsers.admin()) {
-			User david = TestDataFactory.createUser('David', new List<String>{ 'BarnCRM_Find_And_Export' });
+			User david = TestDataFactory.createUser('David', new List<String>{ 'BarnCRM_Record_Finder_And_Export' });
 			System.runAs(david) {
 				System.Assert.isFalse(FindController.getPage().canBulkUpdate, 'Not offered');
 				BulkUpdateController.BulkUpdatePage page = BulkUpdateController.getPage(false);
@@ -97,7 +97,7 @@ private class BulkUpdateControllerTest {
 	@IsTest
 	static void bulkUpdateOrBulkDeleteAloneIncludesFindAndExport() {
 		System.runAs(TestUsers.admin()) {
-			User ola = TestDataFactory.createUser('Ola', new List<String>{ 'BarnCRM_Bulk_Update' });
+			User ola = TestDataFactory.createUser('Ola', new List<String>{ 'BarnCRM_Bulk_Editor' });
 			User dee = TestDataFactory.createUser('Dee', new List<String>{ 'BarnCRM_Bulk_Delete' });
 			System.runAs(ola) {
 				System.Assert.isTrue(FindController.getPage().canBulkUpdate, 'Offered from Find');
@@ -140,7 +140,7 @@ private class BulkUpdateControllerTest {
 			noRollupTargets();
 			User bea = TestDataFactory.createUser(
 				'Bea',
-				new List<String>{ 'BarnCRM_Find_And_Export', 'BarnCRM_Bulk_Update' }
+				new List<String>{ 'BarnCRM_Record_Finder_And_Export', 'BarnCRM_Bulk_Editor' }
 			);
 			Data_Job__c job;
 			System.runAs(bea) {

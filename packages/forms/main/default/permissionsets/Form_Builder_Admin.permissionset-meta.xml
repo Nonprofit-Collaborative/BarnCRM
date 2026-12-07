@@ -32,7 +32,7 @@
   </classAccesses>
   <customPermissions>
     <enabled>true</enabled>
-    <name>Forms_Manage</name>
+    <name>Manage_Form_Builder</name>
   </customPermissions>
   <fieldPermissions>
     <editable>true</editable>

@@ -175,7 +175,7 @@ public with sharing class HealthCheckService {
 	public static final Set<String> BARNCRM_GROUPS = new Set<String>{
 		GROUP_ADMIN,
 		'Fundraising_Staff',
-		'Program_Staff',
+		'Team_Member',
 		'Read_Only'
 	};
 

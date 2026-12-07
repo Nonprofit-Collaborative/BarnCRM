@@ -14,7 +14,7 @@ public with sharing class OpportunityMirrorController {
 	 * Held through the Opportunity Mirror permission set. Reading the page's status and the
 	 * reconciliation needs it, as the page's entry in the settings console does.
 	 */
-	private static final String USE_PERMISSION = 'Use_Opportunity_Mirror';
+	private static final String USE_PERMISSION = 'Use_Opportunity_Sync';
 
 	/** What the page shows. */
 	public class Status {

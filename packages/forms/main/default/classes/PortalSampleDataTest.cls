@@ -15,11 +15,11 @@ private class PortalSampleDataTest {
 
 	@TestSetup
 	static void makeAdmin() {
-		TestUsers.adminWith('Portal_Admin');
+		TestUsers.adminWith('Portal_Builder_Admin');
 	}
 
 	private static User admin() {
-		return TestUsers.adminWith('Portal_Admin');
+		return TestUsers.adminWith('Portal_Builder_Admin');
 	}
 
 	/** Three of Core's sample people. */

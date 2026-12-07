@@ -11,7 +11,7 @@
  * - Active BarnCRM Automation recipes while Recipe Access was never saved (warning);
  * - the clock checks (`ConnectorClockChecks`).
  *
- * The Site webhooks arrive on (an active Site, and its guest user's `Connector_Webhook_Guest`) is
+ * The Site webhooks arrive on (an active Site, and its guest user's `Integration_Builder_Webhook_Guest`) is
  * Core's one check for every public feature: this class tells Core, through
  * `PublicSiteExtension`, while a recipe receives webhooks (`ConnectorWebhooks.receivesWebhooks`).
  *

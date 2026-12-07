@@ -8,8 +8,8 @@
 private class LogicModelEvidenceTest {
 	@TestSetup
 	static void createTestUsers() {
-		TestUsers.adminWith('Logic_Models_Admin');
-		TestUsers.standardUserWith('Reader', new List<String>{ 'BarnCRM_Read_Only', 'Logic_Models_Read_Only' });
+		TestUsers.adminWith('Logic_Model_Builder_Admin');
+		TestUsers.standardUserWith('Reader', new List<String>{ 'BarnCRM_Read_Only', 'Logic_Model_Builder_Read_Only' });
 	}
 
 	private static Id newLink() {
@@ -42,7 +42,7 @@ private class LogicModelEvidenceTest {
 
 	@IsTest
 	static void evidenceIsAddedChangedAndRemovedWithItsArrow() {
-		System.runAs(TestUsers.adminWith('Logic_Models_Admin')) {
+		System.runAs(TestUsers.adminWith('Logic_Model_Builder_Admin')) {
 			Id linkId = newLink();
 
 			Test.startTest();
@@ -103,7 +103,7 @@ private class LogicModelEvidenceTest {
 	@IsTest
 	static void aReaderSeesEvidenceButCannotAddIt() {
 		Id linkId;
-		System.runAs(TestUsers.adminWith('Logic_Models_Admin')) {
+		System.runAs(TestUsers.adminWith('Logic_Model_Builder_Admin')) {
 			linkId = newLink();
 			insert as user new Assumption_Evidence__c(Link__c = linkId, Summary__c = 'Seen.');
 		}

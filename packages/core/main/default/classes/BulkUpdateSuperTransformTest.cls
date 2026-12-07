@@ -32,7 +32,7 @@ private class BulkUpdateSuperTransformTest {
 			}
 			insert people;
 			TestDataFactory.createUser('Maria', new List<String>{ 'BarnCRM_Admin' });
-			TestDataFactory.createUser('David', new List<String>{ 'BarnCRM_Find_And_Export' });
+			TestDataFactory.createUser('David', new List<String>{ 'BarnCRM_Record_Finder_And_Export' });
 		}
 	}
 

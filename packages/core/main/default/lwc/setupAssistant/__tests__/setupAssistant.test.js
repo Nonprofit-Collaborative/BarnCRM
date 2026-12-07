@@ -170,7 +170,7 @@ function state(overrides = {}) {
     },
     roles: [
       { developerName: 'BarnCRM_Admin', label: 'BarnCRM Admin' },
-      { developerName: 'Program_Staff', label: 'Team Member' }
+      { developerName: 'Team_Member', label: 'Team Member' }
     ],
     importAvailable: false,
     ...overrides
@@ -480,13 +480,13 @@ describe('c-setup-assistant', () => {
       .dispatchEvent(new CustomEvent('change', { detail: { recordId: '005000000000001' } }));
     element.shadowRoot
       .querySelector('lightning-combobox')
-      .dispatchEvent(new CustomEvent('change', { detail: { value: 'Program_Staff' } }));
+      .dispatchEvent(new CustomEvent('change', { detail: { value: 'Team_Member' } }));
     click(element, 'give-access');
     await settle();
 
     expect(assignAccess).toHaveBeenCalledWith({
       userId: '005000000000001',
-      roleDeveloperName: 'Program_Staff'
+      roleDeveloperName: 'Team_Member'
     });
     expect(completeStep).toHaveBeenCalledWith({ stepKey: 'access' });
   });
@@ -511,7 +511,7 @@ describe('c-setup-assistant', () => {
     const options = element.shadowRoot.querySelector('lightning-combobox').options;
     expect(options).toEqual([
       { label: 'BarnCRM Admin', value: 'BarnCRM_Admin' },
-      { label: 'Team Member', value: 'Program_Staff' }
+      { label: 'Team Member', value: 'Team_Member' }
     ]);
   });
 
@@ -635,7 +635,7 @@ describe('c-setup-assistant', () => {
       .dispatchEvent(new CustomEvent('change', { detail: { recordId: '005000000000001' } }));
     element.shadowRoot
       .querySelector('lightning-combobox')
-      .dispatchEvent(new CustomEvent('change', { detail: { value: 'Program_Staff' } }));
+      .dispatchEvent(new CustomEvent('change', { detail: { value: 'Team_Member' } }));
     const picker = element.shadowRoot.querySelector('[data-id="user-picker"]');
     picker.clearSelection = jest.fn();
     click(element, 'give-access');

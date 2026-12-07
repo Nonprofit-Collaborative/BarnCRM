@@ -5,14 +5,14 @@
  */
 @IsTest(testFor='ApexClass:LogicModelPeriodService, ApexClass:LogicModelBuilderController, ApexClass:LogicModelService')
 private class LogicModelPeriodServiceTest {
-	private static final String ADMIN = 'Logic_Models_Admin';
+	private static final String ADMIN = 'Logic_Model_Builder_Admin';
 	private static final String Q1 = '{"name": "2026 Q1", "startDate": "2026-01-01", "endDate": "2026-03-31"}';
 	private static final String Q2 = '{"name": "2026 Q2", "startDate": "2026-04-01", "endDate": "2026-06-30"}';
 
 	@TestSetup
 	static void createTestUsers() {
 		TestUsers.adminWith(ADMIN);
-		TestUsers.standardUserWith('Reader', new List<String>{ 'BarnCRM_Read_Only', 'Logic_Models_Read_Only' });
+		TestUsers.standardUserWith('Reader', new List<String>{ 'BarnCRM_Read_Only', 'Logic_Model_Builder_Read_Only' });
 	}
 
 	/** A model with an output and two indicators; the first already has its own 2026 Q1. */

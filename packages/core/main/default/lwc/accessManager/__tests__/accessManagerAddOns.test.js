@@ -60,7 +60,7 @@ const OVERVIEW = {
   ],
   addOns: [
     {
-      developerName: 'BarnCRM_Find_And_Export',
+      developerName: 'BarnCRM_Record_Finder_And_Export',
       label: 'BarnCRM Find and Export',
       description: 'Build, run, save and\n export Find queries.',
       isDestructive: false,
@@ -75,7 +75,7 @@ const OVERVIEW = {
     }
   ],
   addOnAssignments: [
-    { permissionSetName: 'BarnCRM_Find_And_Export', users: [] },
+    { permissionSetName: 'BarnCRM_Record_Finder_And_Export', users: [] },
     {
       permissionSetName: 'BarnCRM_Erase_People',
       users: [{ userId: PRIYA_ID, name: 'Priya Nair', email: 'priya@example.invalid' }]
@@ -196,7 +196,7 @@ describe('c-access-manager extra permissions', () => {
 
     const picker = element.shadowRoot.querySelector('[data-id="add-on-picker"]');
     picker.dispatchEvent(
-      new CustomEvent('change', { detail: { value: 'BarnCRM_Find_And_Export' } })
+      new CustomEvent('change', { detail: { value: 'BarnCRM_Record_Finder_And_Export' } })
     );
     await flush();
     expect(element.shadowRoot.querySelector('[data-id="add-on-warning"]')).toBeNull();

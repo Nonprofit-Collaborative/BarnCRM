@@ -3,7 +3,7 @@
   <fullName>Own_Acknowledgment</fullName>
   <active>true</active>
   <description>Only the user asked, a holder of Manage Governance Hub, or the board portal for a Person row marks a request Acknowledged.</description>
-  <errorConditionFormula>AND(ISPICKVAL(Status__c, 'Acknowledged'), OR(ISNEW(), ISCHANGED(Status__c)), User__c &lt;&gt; $User.Id, NOT($Permission.Corporate_Hub_Manage), NOT(AND(NOT(ISBLANK(Person__c)), Answered_In_Portal__c)))</errorConditionFormula>
+  <errorConditionFormula>AND(ISPICKVAL(Status__c, 'Acknowledged'), OR(ISNEW(), ISCHANGED(Status__c)), User__c &lt;&gt; $User.Id, NOT($Permission.Manage_Governance_Hub), NOT(AND(NOT(ISBLANK(Person__c)), Answered_In_Portal__c)))</errorConditionFormula>
   <errorDisplayField>Status__c</errorDisplayField>
   <errorMessage>Only the person asked can acknowledge this. An admin can record it for them.</errorMessage>
 </ValidationRule>

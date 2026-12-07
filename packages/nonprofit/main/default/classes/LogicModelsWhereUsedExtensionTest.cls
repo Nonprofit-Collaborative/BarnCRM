@@ -5,7 +5,7 @@
  */
 @IsTest(testFor='ApexClass:LogicModelsWhereUsedExtension')
 private class LogicModelsWhereUsedExtensionTest {
-	private static final String ADMIN = 'Logic_Models_Admin';
+	private static final String ADMIN = 'Logic_Model_Builder_Admin';
 	private static final String PERIODS =
 		'{"version": 1, "object": "Indicator_Period__c", "fields": ["Name"], ' +
 		'"filter": {"version": 1, "conditions": [{"id": 1, "field": "Name", "operator": "equals", "value": "Session"}]}}';

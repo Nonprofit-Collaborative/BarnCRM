@@ -6,7 +6,7 @@
  */
 @IsTest(testFor='ApexClass:LogicModelsPostInstall')
 private class IndicatorResultsImportTest {
-	private static final String ADMIN = 'Logic_Models_Admin';
+	private static final String ADMIN = 'Logic_Model_Builder_Admin';
 	private static final String TEMPLATE_KEY = 'indicator_results';
 
 	@TestSetup

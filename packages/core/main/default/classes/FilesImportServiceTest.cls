@@ -189,7 +189,7 @@ private class FilesImportServiceTest {
 
 	@IsTest
 	static void someoneWithoutManageSettingsIsRefused() {
-		User staff = TestUsers.standardUserWith('FilesStaff', new List<String>{ 'BarnCRM_Find_And_Export' });
+		User staff = TestUsers.standardUserWith('FilesStaff', new List<String>{ 'BarnCRM_Record_Finder_And_Export' });
 		System.runAs(staff) {
 			Assert.isNull(FilesImportController.getJobs());
 			try {

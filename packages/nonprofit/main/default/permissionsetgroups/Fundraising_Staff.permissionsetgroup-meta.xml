@@ -10,5 +10,5 @@
   <label>Fundraising Staff</label>
   <permissionSets>BarnCRM_Staff</permissionSets>
   <permissionSets>Giving_Staff</permissionSets>
-  <permissionSets>Rollup_Builder_User</permissionSets>
+  <permissionSets>Rollup_Builder_Read_Only</permissionSets>
 </PermissionSetGroup>

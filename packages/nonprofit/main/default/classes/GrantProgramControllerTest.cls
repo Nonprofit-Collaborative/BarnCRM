@@ -7,7 +7,7 @@ private class GrantProgramControllerTest {
 	@TestSetup
 	static void createTestUsers() {
 		TestUsers.adminWithInstalledModules();
-		TestUsers.standardUserWith('Gpcreader', new List<String>{ 'BarnCRM_Read_Only', 'Funders_Read_Only' });
+		TestUsers.standardUserWith('Gpcreader', new List<String>{ 'BarnCRM_Read_Only', 'Grants_Read_Only' });
 		TestUsers.standardUser('Gpcnoaccess');
 	}
 

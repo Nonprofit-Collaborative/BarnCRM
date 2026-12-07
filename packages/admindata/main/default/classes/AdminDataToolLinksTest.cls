@@ -71,7 +71,10 @@ private class AdminDataToolLinksTest {
 
 	@IsTest
 	static void staffGetNoAdministratorTools() {
-		User staff = TestUsers.standardUserWith('AdminToolsStaff', new List<String>{ 'BarnCRM_Find_And_Export' });
+		User staff = TestUsers.standardUserWith(
+			'AdminToolsStaff',
+			new List<String>{ 'BarnCRM_Record_Finder_And_Export' }
+		);
 		System.runAs(staff) {
 			Map<String, Map<String, Object>> links = byName(new AdminDataToolLinks().toolLinks(ToolLink.DATA_MANAGER));
 			Assert.isFalse(links.containsKey(AdminDataToolLinks.BACKUP), 'Backup Sets is an administrator tool');

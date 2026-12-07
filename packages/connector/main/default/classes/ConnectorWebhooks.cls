@@ -15,7 +15,7 @@ public with sharing class ConnectorWebhooks {
 	/** `ConnectorWebhookRest`'s path under a Site's address, with the namespace once managed. */
 	public static final String RECEIVER_PATH = NamespaceUtil.restPath('barncrm/connector/v1/hook');
 	public static final String WEBHOOK = 'Webhook';
-	public static final String GUEST_SET = 'Connector_Webhook_Guest';
+	public static final String GUEST_SET = 'Integration_Builder_Webhook_Guest';
 	public static final Integer MAX_REPLY = 4000;
 	public static final Integer MAX_ECHO = 1000;
 	public static final String DEFAULT_REPLY = '{"received": true, "reference": "{reference}"}';

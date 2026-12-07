@@ -13,7 +13,7 @@
 @IsTest(testFor='ApexClass:SampleDataFile')
 private class CorporateHubSampleDataTest {
 	private static final String FILE = 'CorporateHubSampleData';
-	private static final String ADMIN_SET = 'Corporate_Hub_Admin';
+	private static final String ADMIN_SET = 'Governance_Hub_Admin';
 
 	@TestSetup
 	static void makeAdmin() {

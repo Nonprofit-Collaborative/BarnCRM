@@ -70,7 +70,7 @@ are in brackets.
 | Description | Gives every new active user with our staff profile the BarnCRM Team Member role. |
 | Filter 1 | Profile, equals, **your own staff profile** (it differs in every org) |
 | User field filter | Active (`IsActive`) equals `true` |
-| Action | Grant, Permission Set Group, **Team Member** (`Program_Staff`) |
+| Action | Grant, Permission Set Group, **Team Member** (`Team_Member`) |
 | Trigger | When a user is created |
 | Order | 10 |
 

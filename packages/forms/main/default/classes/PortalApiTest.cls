@@ -8,7 +8,7 @@ private class PortalApiTest {
 
 	@TestSetup
 	static void createTestUser() {
-		TestUsers.adminWith('Portal_Admin');
+		TestUsers.adminWith('Portal_Builder_Admin');
 	}
 
 	private static Map<String, Object> call(String method, String route, Map<String, Object> body, String token) {
@@ -40,7 +40,7 @@ private class PortalApiTest {
 
 	@IsTest
 	static void signsInReadsSavesAndSignsOut() {
-		System.runAs(TestUsers.adminWith('Portal_Admin')) {
+		System.runAs(TestUsers.adminWith('Portal_Builder_Admin')) {
 			PortalTestData.enable();
 			Portal__c portal = PortalTestData.portal('Invited', 'Off');
 			Contact pat = PortalTestData.person('Zzapi', EMAIL);
@@ -97,7 +97,7 @@ private class PortalApiTest {
 
 	@IsTest
 	static void answersErrorsWithShortCodes() {
-		System.runAs(TestUsers.adminWith('Portal_Admin')) {
+		System.runAs(TestUsers.adminWith('Portal_Builder_Admin')) {
 			PortalTestData.enable();
 
 			Test.startTest();

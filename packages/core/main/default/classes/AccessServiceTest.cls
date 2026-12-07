@@ -16,7 +16,7 @@ private class AccessServiceTest {
 		TestUsers.setupRunner();
 	}
 
-	private static final String PROGRAM_ROLE = 'Program_Staff';
+	private static final String PROGRAM_ROLE = 'Team_Member';
 
 	/**
 	 * Builds an unassigned active user without inserting it.
@@ -457,7 +457,7 @@ private class AccessServiceTest {
 		}
 	}
 
-	private static final String BULK_UPDATE = 'BarnCRM_Bulk_Update';
+	private static final String BULK_UPDATE = 'BarnCRM_Bulk_Editor';
 
 	/**
 	 * Counts how many direct rows link a person to a permission set.

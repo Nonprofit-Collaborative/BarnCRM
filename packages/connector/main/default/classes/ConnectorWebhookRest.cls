@@ -1,7 +1,7 @@
 /**
  * The BarnCRM Integration Builder webhook receiver (design Sections 3.3 and
  * 3.3a), on the org's Salesforce Site for its guest user
- * (`Connector_Webhook_Guest`):
+ * (`Integration_Builder_Webhook_Guest`):
  *
  *   POST <site URL>/services/apexrest/<ns>/barncrm/connector/v1/hook (`<ns>/` the package
  *   namespace, absent in an unmanaged org; `ConnectorWebhooks.RECEIVER_PATH`)

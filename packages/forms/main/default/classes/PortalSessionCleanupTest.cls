@@ -7,7 +7,7 @@
 private class PortalSessionCleanupTest {
 	@TestSetup
 	static void createTestUser() {
-		TestUsers.adminWith('Portal_Admin');
+		TestUsers.adminWith('Portal_Builder_Admin');
 	}
 
 	/** The ids the cleanup names now. */
@@ -33,7 +33,7 @@ private class PortalSessionCleanupTest {
 
 	@IsTest
 	static void sessionsThatAreOverGoOnlyAfterThirtyDays() {
-		System.runAs(TestUsers.adminWith('Portal_Admin')) {
+		System.runAs(TestUsers.adminWith('Portal_Builder_Admin')) {
 			Portal__c portal = PortalTestData.portal(PortalAuth.MODE_ANY, PortalAuth.FACTOR_OFF);
 			Portal_Access__c access = PortalTestData.access(
 				portal,

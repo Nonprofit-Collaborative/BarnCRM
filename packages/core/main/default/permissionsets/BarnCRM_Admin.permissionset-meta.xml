@@ -196,15 +196,15 @@
   </customPermissions>
   <customPermissions>
     <enabled>true</enabled>
-    <name>Find_And_Export_Records</name>
-  </customPermissions>
-  <customPermissions>
-    <enabled>true</enabled>
     <name>Manage_BarnCRM_Metadata</name>
   </customPermissions>
   <customPermissions>
     <enabled>true</enabled>
     <name>Manage_BarnCRM_Settings</name>
+  </customPermissions>
+  <customPermissions>
+    <enabled>true</enabled>
+    <name>Record_Finder_And_Export</name>
   </customPermissions>
   <externalCredentialPrincipalAccesses>
     <enabled>true</enabled>

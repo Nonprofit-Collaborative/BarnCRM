@@ -5,7 +5,7 @@
  */
 @IsTest(testFor='ApexClass:HubBoard, ApexClass:HubBoardController')
 private class HubBoardTest {
-	private static final String ADMIN_SET = 'Corporate_Hub_Admin';
+	private static final String ADMIN_SET = 'Governance_Hub_Admin';
 
 	@TestSetup
 	static void createTestUser() {
@@ -293,7 +293,7 @@ private class HubBoardTest {
 			board = board();
 			meeting = meeting(board.Id, 3);
 		}
-		User sam = TestUsers.standardUserWith('Sam', new List<String>{ 'BarnCRM_Staff', 'Corporate_Hub_Staff' });
+		User sam = TestUsers.standardUserWith('Sam', new List<String>{ 'BarnCRM_Staff', 'Governance_Hub_Staff' });
 		System.runAs(sam) {
 			HubBoardController.BoardView view = HubBoardController.getBoard(board.Id);
 			String refusal;

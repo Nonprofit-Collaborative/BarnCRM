@@ -1,7 +1,7 @@
 /** Records the Scholarships tests share: a program, an open cycle, applicants and awards. */
 @IsTest
 public class ScholarshipsTestData {
-	public static final String ADMIN_SET = 'Scholarships_Admin';
+	public static final String ADMIN_SET = 'Grantmaking_Admin';
 
 	public static User admin() {
 		return TestUsers.adminWith(ADMIN_SET);
@@ -9,7 +9,7 @@ public class ScholarshipsTestData {
 
 	/** A Team Member-like user: Scholarships Staff only, no Manage Scholarships. */
 	public static User staff(String lastName) {
-		return TestUsers.standardUserWith(lastName, new List<String>{ 'Scholarships_Staff' });
+		return TestUsers.standardUserWith(lastName, new List<String>{ 'Grantmaking_Staff' });
 	}
 
 	public static Award_Cycle__c cycle(String rubric, String rules) {

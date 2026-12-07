@@ -33,7 +33,7 @@ private class GrantFinderTest {
 	@TestSetup
 	static void createTestUsers() {
 		TestUsers.adminWith(GrantTestData.ADMIN);
-		TestUsers.standardUserWith('Gfreader', new List<String>{ 'BarnCRM_Read_Only', 'Funders_Read_Only' });
+		TestUsers.standardUserWith('Gfreader', new List<String>{ 'BarnCRM_Read_Only', 'Grants_Read_Only' });
 	}
 
 	private static final List<String> BOTH = new List<String>{ 'Posted', 'forecasted', 'archived' };

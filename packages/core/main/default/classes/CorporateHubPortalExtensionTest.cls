@@ -4,7 +4,7 @@
  */
 @IsTest(testFor='ApexClass:CorporateHubPortalExtension')
 private class CorporateHubPortalExtensionTest {
-	private static final String ADMIN_SET = 'Corporate_Hub_Admin';
+	private static final String ADMIN_SET = 'Governance_Hub_Admin';
 
 	@TestSetup
 	static void createTestUser() {

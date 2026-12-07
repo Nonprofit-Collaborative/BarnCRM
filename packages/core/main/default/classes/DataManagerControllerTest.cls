@@ -247,7 +247,10 @@ private class DataManagerControllerTest {
 			Assert.areEqual(1, runs.size());
 			Assert.areEqual('Volunteers', runs[0].detail);
 		}
-		User staff = TestUsers.standardUserWith('BackupRunsStaff', new List<String>{ 'BarnCRM_Find_And_Export' });
+		User staff = TestUsers.standardUserWith(
+			'BackupRunsStaff',
+			new List<String>{ 'BarnCRM_Record_Finder_And_Export' }
+		);
 		System.runAs(staff) {
 			Assert.isNull(DataManagerController.getBackupRuns(), 'Not an administrator');
 		}

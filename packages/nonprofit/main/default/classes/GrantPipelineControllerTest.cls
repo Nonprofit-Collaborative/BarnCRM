@@ -8,7 +8,7 @@ private class GrantPipelineControllerTest {
 	@TestSetup
 	static void createTestUsers() {
 		TestUsers.adminWith(GrantTestData.ADMIN);
-		TestUsers.standardUserWith('Gpreader', new List<String>{ 'BarnCRM_Read_Only', 'Funders_Read_Only' });
+		TestUsers.standardUserWith('Gpreader', new List<String>{ 'BarnCRM_Read_Only', 'Grants_Read_Only' });
 	}
 
 	private static Grant__c reread(Id grantId) {

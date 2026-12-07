@@ -22,11 +22,11 @@ private class ReportingPostInstallTest {
 	static void theInstallerGetsTheAdminSetOnceAndTheRolesTheirSets() {
 		System.runAs(TestUsers.admin()) {
 			Id fresh = TestDataFactory.createUser('Installer', new List<String>()).Id;
-			Id alreadyHolding = TestDataFactory.createUser('Holder', new List<String>{ 'Reporting_Admin' }).Id;
+			Id alreadyHolding = TestDataFactory.createUser('Holder', new List<String>{ 'Advanced_Reporting_Admin' }).Id;
 			User member = TestUsers.standardUser('Member');
 			insert as system new PermissionSetAssignment(
 				AssigneeId = member.Id,
-				PermissionSetGroupId = TestDataFactory.prepareRoleGroup('Program_Staff').Id
+				PermissionSetGroupId = TestDataFactory.prepareRoleGroup('Team_Member').Id
 			);
 
 			Test.startTest();
@@ -35,9 +35,9 @@ private class ReportingPostInstallTest {
 			System.enqueueJob(new ModuleAccessSyncs.Job('Reporting', alreadyHolding));
 			Test.stopTest();
 
-			Assert.areEqual(1, setsHeldBy(fresh, 'Reporting_Admin'), 'The installer holds it');
-			Assert.areEqual(1, setsHeldBy(alreadyHolding, 'Reporting_Admin'), 'Never twice');
-			Assert.areEqual(1, setsHeldBy(member.Id, 'Reporting_Staff'), 'Team Member holds Staff');
+			Assert.areEqual(1, setsHeldBy(fresh, 'Advanced_Reporting_Admin'), 'The installer holds it');
+			Assert.areEqual(1, setsHeldBy(alreadyHolding, 'Advanced_Reporting_Admin'), 'Never twice');
+			Assert.areEqual(1, setsHeldBy(member.Id, 'Advanced_Reporting_Staff'), 'Team Member holds Staff');
 		}
 	}
 
@@ -54,7 +54,7 @@ private class ReportingPostInstallTest {
 			new ReportingPostInstall().runSetup(null);
 			Test.stopTest();
 
-			Assert.areEqual(1, setsHeldBy(reader.Id, 'Reporting_Read_Only'), 'Read Only holds it');
+			Assert.areEqual(1, setsHeldBy(reader.Id, 'Advanced_Reporting_Read_Only'), 'Read Only holds it');
 		}
 	}
 }

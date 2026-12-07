@@ -18,7 +18,7 @@ public with sharing class ArchiveRuleService {
 	 */
 	private static final List<String> RUN_PERMISSIONS = new List<String>{
 		DataJobs.EVERYONE_PERMISSION,
-		'Find_And_Export_Records',
+		'Record_Finder_And_Export',
 		BulkDeleteController.PERMISSION
 	};
 
@@ -102,7 +102,7 @@ public with sharing class ArchiveRuleService {
 	/** Whether the running user may use archive rules: an archive administrator who may bulk delete. */
 	public static Boolean allowed() {
 		return archiveAdmin() &&
-			FeatureManagement.checkPermission('Find_And_Export_Records') &&
+			FeatureManagement.checkPermission('Record_Finder_And_Export') &&
 			FeatureManagement.checkPermission(BulkDeleteController.PERMISSION);
 	}
 

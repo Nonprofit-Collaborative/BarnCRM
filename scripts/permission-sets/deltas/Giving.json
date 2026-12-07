@@ -73,7 +73,7 @@
     "readOnly": true,
     "remove": {
       "classAccesses": ["CommitmentEntryController", "GiftDonorPanelController", "QuickGiftEntryController", "SoftCreditController", "TributeController"],
-      "customPermissions": ["Issue_Receipts", "Send_Acknowledgments"],
+      "customPermissions": ["Issue_Receipts", "Send_Thank_Yous"],
       "fieldPermissions": ["Contact.Affinity_Rating__c", "Contact.Capacity_Rating__c", "Contact.Screening_Date__c", "Contact.Screening_Score__c", "Contact.Screening_Source__c"],
       "tabSettings": ["Quick_Gift_Entry"]
     },

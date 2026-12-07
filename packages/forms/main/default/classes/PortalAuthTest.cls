@@ -9,7 +9,7 @@ private class PortalAuthTest {
 
 	@TestSetup
 	static void createTestUser() {
-		TestUsers.adminWith('Portal_Admin');
+		TestUsers.adminWith('Portal_Builder_Admin');
 	}
 
 	private static String refusal(Callable call) {
@@ -67,7 +67,7 @@ private class PortalAuthTest {
 
 	@IsTest
 	static void signsInWithTheEmailedCodeAndKeepsOnlyHashes() {
-		System.runAs(TestUsers.adminWith('Portal_Admin')) {
+		System.runAs(TestUsers.adminWith('Portal_Builder_Admin')) {
 			PortalTestData.enable();
 			Portal__c portal = PortalTestData.portal('Invited', 'Off');
 			PortalTestData.access(portal, PortalTestData.person('Zzportal', EMAIL));
@@ -105,7 +105,7 @@ private class PortalAuthTest {
 
 	@IsTest
 	static void anUnknownEmailGetsTheSameAnswerAndNoEmail() {
-		System.runAs(TestUsers.adminWith('Portal_Admin')) {
+		System.runAs(TestUsers.adminWith('Portal_Builder_Admin')) {
 			PortalTestData.enable();
 			PortalTestData.portal('Invited', 'Off');
 			PortalTestData.person('Zzportal', EMAIL);
@@ -124,7 +124,7 @@ private class PortalAuthTest {
 
 	@IsTest
 	static void anyMatchingPersonPortalsLetAPersonOnFileIn() {
-		System.runAs(TestUsers.adminWith('Portal_Admin')) {
+		System.runAs(TestUsers.adminWith('Portal_Builder_Admin')) {
 			PortalTestData.enable();
 			PortalTestData.portal('Any Matching Person', 'Off');
 			PortalTestData.person('Zzportal', EMAIL);
@@ -144,7 +144,7 @@ private class PortalAuthTest {
 
 	@IsTest
 	static void wrongCodesEndTheChallengeAndLockThePerson() {
-		System.runAs(TestUsers.adminWith('Portal_Admin')) {
+		System.runAs(TestUsers.adminWith('Portal_Builder_Admin')) {
 			PortalTestData.enable();
 			ModuleSettings.setForTest('Portal_Failures_Before_Lockout', 3);
 			Portal__c portal = PortalTestData.portal('Invited', 'Off');
@@ -176,7 +176,7 @@ private class PortalAuthTest {
 	 */
 	@IsTest
 	static void aWrongCodeNeverSaysWhoIsOnFile() {
-		System.runAs(TestUsers.adminWith('Portal_Admin')) {
+		System.runAs(TestUsers.adminWith('Portal_Builder_Admin')) {
 			PortalTestData.enable();
 			ModuleSettings.setForTest('Portal_Failures_Before_Lockout', 3);
 			Portal__c portal = PortalTestData.portal('Invited', 'Off');
@@ -213,7 +213,7 @@ private class PortalAuthTest {
 
 	@IsTest
 	static void limitsSendNothingAndLookTheSame() {
-		System.runAs(TestUsers.adminWith('Portal_Admin')) {
+		System.runAs(TestUsers.adminWith('Portal_Builder_Admin')) {
 			PortalTestData.enable();
 			ModuleSettings.setForTest('Portal_Code_Requests', 1);
 			Portal__c portal = PortalTestData.portal('Invited', 'Off');
@@ -231,7 +231,7 @@ private class PortalAuthTest {
 
 	@IsTest
 	static void aRequiredSecondFactorIsEnrolledThenAsked() {
-		System.runAs(TestUsers.adminWith('Portal_Admin')) {
+		System.runAs(TestUsers.adminWith('Portal_Builder_Admin')) {
 			PortalTestData.enable();
 			Portal__c portal = PortalTestData.portal('Invited', 'Required');
 			PortalTestData.access(portal, PortalTestData.person('Zzportal', EMAIL));
@@ -280,7 +280,7 @@ private class PortalAuthTest {
 
 	@IsTest
 	static void aSecretStoredClearStillWorksAndIsSealed() {
-		System.runAs(TestUsers.adminWith('Portal_Admin')) {
+		System.runAs(TestUsers.adminWith('Portal_Builder_Admin')) {
 			PortalTestData.enable();
 			Portal__c portal = PortalTestData.portal('Invited', 'Required');
 			Portal_Access__c access = PortalTestData.access(portal, PortalTestData.person('Zzportal', EMAIL));
@@ -310,7 +310,7 @@ private class PortalAuthTest {
 
 	@IsTest
 	static void staffEndSessionsFromSalesforce() {
-		System.runAs(TestUsers.adminWith('Portal_Admin')) {
+		System.runAs(TestUsers.adminWith('Portal_Builder_Admin')) {
 			PortalTestData.enable();
 			Portal__c portal = PortalTestData.portal('Invited', 'Off');
 			Portal_Access__c access = PortalTestData.access(portal, PortalTestData.person('Zzportal', EMAIL));
@@ -341,7 +341,7 @@ private class PortalAuthTest {
 
 	@IsTest
 	static void nothingWorksWhilePortalSignInIsOff() {
-		System.runAs(TestUsers.adminWith('Portal_Admin')) {
+		System.runAs(TestUsers.adminWith('Portal_Builder_Admin')) {
 			PortalTestData.portal('Invited', 'Off');
 
 			Test.startTest();

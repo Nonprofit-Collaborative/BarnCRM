@@ -9,7 +9,7 @@ private class AccessControllerTest {
 		TestUsers.admin();
 	}
 
-	private static final String PROGRAM_ROLE = 'Program_Staff';
+	private static final String PROGRAM_ROLE = 'Team_Member';
 
 	/**
 	 * Inserts one active user.

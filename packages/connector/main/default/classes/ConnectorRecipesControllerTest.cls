@@ -6,7 +6,7 @@
  */
 @IsTest(testFor='ApexClass:ConnectorRecipesController, ApexClass:ConnectorRecipes, ApexClass:ConnectorIdentity')
 private class ConnectorRecipesControllerTest {
-	private static final String VIEWER_SET = 'Connector_Viewer';
+	private static final String VIEWER_SET = 'Integration_Builder_Viewer';
 	private static final String STOP_STEPS = '[{"id":"end","kind":"stop","outcome":"Succeeded"}]';
 
 	@TestSetup
@@ -610,7 +610,7 @@ private class ConnectorRecipesControllerTest {
 			ConnectorIdentity.Choice core = choiceNamed(access, 'BarnCRM_Admin');
 			Assert.isNotNull(core, 'BarnCRM Admin is offered.');
 			Assert.isTrue(core.picked, 'And ticked to start.');
-			Assert.isNull(choiceNamed(access, 'Connector_Viewer'), 'Connector sets are never offered.');
+			Assert.isNull(choiceNamed(access, 'Integration_Builder_Viewer'), 'Connector sets are never offered.');
 			for (ConnectorIdentity.Choice choice : access.choices) {
 				Assert.areEqual(
 					choice.name == 'BarnCRM_Admin' ||

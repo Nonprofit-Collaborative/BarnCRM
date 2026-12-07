@@ -1,7 +1,7 @@
 import { LightningElement, wire } from 'lwc';
 import { CurrentPageReference } from 'lightning/navigation';
 import canManageSettings from '@salesforce/customPermission/Manage_BarnCRM_Settings';
-import canFind from '@salesforce/customPermission/Find_And_Export_Records';
+import canFind from '@salesforce/customPermission/Record_Finder_And_Export';
 import canBulkDelete from '@salesforce/customPermission/Bulk_Delete_Records';
 import canManageArchive from '@salesforce/customPermission/Manage_Archive';
 import canViewArchive from '@salesforce/apex/ArchiveController.canViewArchive';

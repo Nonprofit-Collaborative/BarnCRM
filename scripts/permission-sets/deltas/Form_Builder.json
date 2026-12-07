@@ -13,7 +13,7 @@
         "FormBuilderController": {"enabled": "true"}
       },
       "customPermissions": {
-        "Forms_Manage": {"enabled": "true"}
+        "Manage_Form_Builder": {"enabled": "true"}
       },
       "fieldPermissions": {
         "Form__c.Sample_Data__c": {"editable": "true", "readable": "true"},

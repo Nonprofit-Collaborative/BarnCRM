@@ -4,7 +4,7 @@ import getConnections from '@salesforce/apex/ConnectorConnectionsController.getC
 import checkConnection from '@salesforce/apex/ConnectorConnectionsController.checkConnection';
 import disconnect from '@salesforce/apex/ConnectorConnectionsController.disconnect';
 import deleteConnection from '@salesforce/apex/ConnectorConnectionsController.deleteConnection';
-import manageConnector from '@salesforce/customPermission/Manage_BarnCRM_Connector';
+import manageConnector from '@salesforce/customPermission/Manage_Integration_Builder';
 import BarnConfirmModal from 'c/barnConfirmModal';
 import { isHelpLoaded, loadHelp } from 'c/barnHelpText';
 import { iconFor } from 'c/barnIcons';

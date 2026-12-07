@@ -14,7 +14,7 @@ private class LogicModelsPostInstallTest {
 		return [
 			SELECT COUNT()
 			FROM PermissionSetAssignment
-			WHERE AssigneeId = :userId AND PermissionSet.Name = 'Logic_Models_Admin'
+			WHERE AssigneeId = :userId AND PermissionSet.Name = 'Logic_Model_Builder_Admin'
 			WITH SYSTEM_MODE
 		];
 	}
@@ -23,11 +23,12 @@ private class LogicModelsPostInstallTest {
 	static void theInstallerGetsLogicModelsAdminOnceAndTheRolesTheirSets() {
 		System.runAs(TestUsers.admin()) {
 			Id fresh = TestDataFactory.createUser('Installer', new List<String>()).Id;
-			Id alreadyHolding = TestDataFactory.createUser('Holder', new List<String>{ 'Logic_Models_Admin' }).Id;
+			Id alreadyHolding = TestDataFactory.createUser('Holder', new List<String>{ 'Logic_Model_Builder_Admin' })
+				.Id;
 			User member = TestUsers.standardUser('Member');
 			insert as system new PermissionSetAssignment(
 				AssigneeId = member.Id,
-				PermissionSetGroupId = TestDataFactory.prepareRoleGroup('Program_Staff').Id
+				PermissionSetGroupId = TestDataFactory.prepareRoleGroup('Team_Member').Id
 			);
 
 			Test.startTest();
@@ -43,7 +44,7 @@ private class LogicModelsPostInstallTest {
 				[
 					SELECT COUNT()
 					FROM PermissionSetAssignment
-					WHERE AssigneeId = :member.Id AND PermissionSet.Name = 'Logic_Models_Staff'
+					WHERE AssigneeId = :member.Id AND PermissionSet.Name = 'Logic_Model_Builder_Staff'
 					WITH SYSTEM_MODE
 				],
 				'The Team Member role holds Logic Models Staff after the install'
@@ -114,7 +115,7 @@ private class LogicModelsPostInstallTest {
 				[
 					SELECT COUNT()
 					FROM PermissionSetAssignment
-					WHERE AssigneeId = :reader.Id AND PermissionSet.Name = 'Logic_Models_Read_Only'
+					WHERE AssigneeId = :reader.Id AND PermissionSet.Name = 'Logic_Model_Builder_Read_Only'
 					WITH SYSTEM_MODE
 				],
 				'The Read Only role holds Logic Models Read Only'

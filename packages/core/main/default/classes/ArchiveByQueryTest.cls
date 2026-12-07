@@ -314,7 +314,7 @@ private class ArchiveByQueryTest {
 	static void savesTheRelatedRecordsTheDeleteTakesInAFileOfTheirOwn() {
 		DataProtectedFields.targetsOverride = new Map<String, Set<String>>();
 		User archiver = TestUsers.withPermissionSets(
-			new List<String>{ TestUsers.CORE_ADMIN, 'BarnCRM_Bulk_Delete', 'Corporate_Hub_Admin' }
+			new List<String>{ TestUsers.CORE_ADMIN, 'BarnCRM_Bulk_Delete', 'Governance_Hub_Admin' }
 		);
 		System.runAs(archiver) {
 			Board__c board = new Board__c(Name = 'Archive Test Board', Type__c = 'Board', Status__c = 'Active');

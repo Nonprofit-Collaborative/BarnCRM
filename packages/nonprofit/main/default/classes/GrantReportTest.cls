@@ -5,7 +5,7 @@
  */
 @IsTest(testFor='ApexClass:FundersDocumentTemplates, ApexClass:GrantReportController, ApexClass:FundersPostInstall')
 private class GrantReportTest {
-	private static final String STAFF = 'Funders_Staff';
+	private static final String STAFF = 'Grants_Staff';
 
 	@TestSetup
 	static void createTestUsers() {

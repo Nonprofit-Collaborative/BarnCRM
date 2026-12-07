@@ -24,7 +24,7 @@ private class RollupAttentionControllerTest {
 			insert as system entry(RollupQueue.STATUS_FAILED, new List<Id>{ household.Id }, 5);
 			User david = TestDataFactory.createUser(
 				'David',
-				new List<String>{ 'BarnCRM_Staff', 'Rollup_Builder_User' }
+				new List<String>{ 'BarnCRM_Staff', 'Rollup_Builder_Read_Only' }
 			);
 			RollupAttentionController.Attention attention;
 			Integer queries;

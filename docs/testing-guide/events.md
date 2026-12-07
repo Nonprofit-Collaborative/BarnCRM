@@ -381,7 +381,7 @@ pop-ups allowed for Salesforce.
 **Purpose:** confirm an event's survey form goes to attendees in the follow-up and the answers
 are summarized on the event; and that nothing shows without Form Builder.
 **Prerequisites:** admin; Events and Form Builder on; a Salesforce Site active with
-`Forms_Public_Guest` assigned to its guest user; a published public form `After the Event` with a
+`Form_Builder_Public_Guest` assigned to its guest user; a published public form `After the Event` with a
 number question `rating` and a text question `comment`; an event that ended yesterday with Sam
 (a real inbox you can read) **Attended**; follow-ups on.
 **Smoke:** no

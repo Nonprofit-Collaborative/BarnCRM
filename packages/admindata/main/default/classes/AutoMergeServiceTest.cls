@@ -10,7 +10,7 @@
 private class AutoMergeServiceTest {
 	@TestSetup
 	static void createTestUser() {
-		TestUsers.withPermissionSets(new List<String>{ TestUsers.CORE_ADMIN, 'BarnCRM_Duplicate_Review' });
+		TestUsers.withPermissionSets(new List<String>{ TestUsers.CORE_ADMIN, 'BarnCRM_Duplicate_Manager' });
 	}
 
 	/**
@@ -19,7 +19,7 @@ private class AutoMergeServiceTest {
 	 * standard object access, so TestUsers gives the access the add-on declares.
 	 */
 	private static User reviewer() {
-		return TestUsers.withPermissionSets(new List<String>{ TestUsers.CORE_ADMIN, 'BarnCRM_Duplicate_Review' });
+		return TestUsers.withPermissionSets(new List<String>{ TestUsers.CORE_ADMIN, 'BarnCRM_Duplicate_Manager' });
 	}
 
 	private static Contact insertPerson(Contact person) {

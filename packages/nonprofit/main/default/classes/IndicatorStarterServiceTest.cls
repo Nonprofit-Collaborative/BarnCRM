@@ -9,7 +9,7 @@
 	testFor='ApexClass:IndicatorStarterService, ApexClass:LogicModelBuilderController, ApexClass:IndicatorSourceService'
 )
 private class IndicatorStarterServiceTest {
-	private static final String ADMIN = 'Logic_Models_Admin';
+	private static final String ADMIN = 'Logic_Model_Builder_Admin';
 
 	@TestSetup
 	static void createTestUsers() {

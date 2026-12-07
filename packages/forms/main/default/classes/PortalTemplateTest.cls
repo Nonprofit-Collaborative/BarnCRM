@@ -6,7 +6,7 @@
 private class PortalTemplateTest {
 	@TestSetup
 	static void createTestUser() {
-		TestUsers.adminWith('Portal_Admin');
+		TestUsers.adminWith('Portal_Builder_Admin');
 	}
 
 	private static Map<String, Object> sample() {
@@ -28,7 +28,7 @@ private class PortalTemplateTest {
 
 	@IsTest
 	static void readsTheSampleTemplate() {
-		System.runAs(TestUsers.adminWith('Portal_Admin')) {
+		System.runAs(TestUsers.adminWith('Portal_Builder_Admin')) {
 			Test.startTest();
 			PortalTemplate template = PortalTemplate.parse(PortalTestData.template());
 			Test.stopTest();
@@ -55,7 +55,7 @@ private class PortalTemplateTest {
 
 	@IsTest
 	static void refusesWhatAPortalMustNeverDo() {
-		System.runAs(TestUsers.adminWith('Portal_Admin')) {
+		System.runAs(TestUsers.adminWith('Portal_Builder_Admin')) {
 			Map<String, Object> editsTheLink = sample();
 			((List<Object>) rolesPage(editsTheLink).get('fields'))
 				.add(new Map<String, Object>{ 'field' => 'Contact__c', 'edit' => true });
@@ -118,7 +118,7 @@ private class PortalTemplateTest {
 	/** Where values are typed for their field when read, and one that cannot be is refused. */
 	@IsTest
 	static void typesWhereValuesForTheirFieldOrRefusesThem() {
-		System.runAs(TestUsers.adminWith('Portal_Admin')) {
+		System.runAs(TestUsers.adminWith('Portal_Builder_Admin')) {
 			Test.startTest();
 			Object day = onlyTest(withTest('Start_Date__c', 'greaterOrEqual', '2026-01-31')).value;
 			Object today = onlyTest(withTest('Start_Date__c', 'lessOrEqual', 'TODAY')).value;
@@ -166,7 +166,7 @@ private class PortalTemplateTest {
 
 	@IsTest
 	static void reachesThePersonThroughOneParentForReadingOnly() {
-		System.runAs(TestUsers.adminWith('Portal_Admin')) {
+		System.runAs(TestUsers.adminWith('Portal_Builder_Admin')) {
 			Map<String, Object> editPage = viaParentPage(VIA_PARENT);
 			editPage.put('fields', new List<Object>{ new Map<String, Object>{ 'field' => 'Name', 'edit' => true } });
 			Map<String, Object> writePage = viaParentPage(VIA_PARENT);
@@ -192,7 +192,7 @@ private class PortalTemplateTest {
 
 	@IsTest
 	static void refusesABlankOrBrokenTemplate() {
-		System.runAs(TestUsers.adminWith('Portal_Admin')) {
+		System.runAs(TestUsers.adminWith('Portal_Builder_Admin')) {
 			Test.startTest();
 			String blank = refusalOf('');
 			String notJson = refusalOf('{ pages');
@@ -213,7 +213,7 @@ private class PortalTemplateTest {
 
 	@IsTest
 	static void readsPersonScopeCalendarDownloadAndScan() {
-		System.runAs(TestUsers.adminWith('Portal_Admin')) {
+		System.runAs(TestUsers.adminWith('Portal_Builder_Admin')) {
 			Map<String, Object> template = sample();
 			((List<Object>) template.get('pages'))
 				.add(PortalTestData.scopedPage(PortalTestData.scope('Organization__c', 'Organization__c')));

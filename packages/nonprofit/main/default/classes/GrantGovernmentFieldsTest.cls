@@ -4,7 +4,7 @@
  */
 @IsTest
 private class GrantGovernmentFieldsTest {
-	private static final String STAFF = 'Funders_Staff';
+	private static final String STAFF = 'Grants_Staff';
 
 	@TestSetup
 	static void createTestUsers() {

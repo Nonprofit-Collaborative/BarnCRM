@@ -40,7 +40,7 @@
   </values>
   <values>
     <field>Access_By_Role__c</field>
-    <value xsi:type="xsd:string">Programs_Staff=Program_Staff;Programs_Read_Only=Read_Only</value>
+    <value xsi:type="xsd:string">Programs_Staff=Team_Member;Programs_Read_Only=Read_Only</value>
   </values>
   <values>
     <field>Extensions__c</field>
