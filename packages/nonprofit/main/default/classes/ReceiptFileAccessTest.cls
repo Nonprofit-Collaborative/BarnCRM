@@ -21,7 +21,7 @@
 private class ReceiptFileAccessTest {
 	@TestSetup
 	static void createTestUser() {
-		TestUsers.adminWith('Giving_Admin');
+		TestUsers.adminWith('Fundraising_Admin');
 	}
 
 	private static final Integer YEAR = 2026;
@@ -32,7 +32,7 @@ private class ReceiptFileAccessTest {
 	 */
 	@IsTest
 	static void aYearEndStatementIsLinkedOnlyToItsReceipt() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			System.runAs(ReceiptTestDataFactory.issuer()) {
 				ReceiptTestDataFactory.setUpReceipting();
 				Contact reyes = GivingTestDataFactory.insertHouseholdContact('The Reyes Family', 'Ana', 'Reyes');
@@ -62,7 +62,7 @@ private class ReceiptFileAccessTest {
 	 */
 	@IsTest
 	static void aPerGiftReceiptIsLinkedToItsReceiptAndItsGiftAndNothingElse() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			System.runAs(ReceiptTestDataFactory.issuer()) {
 				ReceiptTestDataFactory.setUpReceipting();
 				Contact haddad = GivingTestDataFactory.insertHouseholdContact('The Haddad Family', 'Nour', 'Haddad');
@@ -105,7 +105,7 @@ private class ReceiptFileAccessTest {
 	 */
 	@IsTest
 	static void programStaffWithNoGivingPermissionSetCannotReachAStatementThroughTheDonor() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			System.runAs(ReceiptTestDataFactory.issuer()) {
 				User coordinator = TestDataFactory.createUser('Priya', new List<String>{ 'BarnCRM_Staff' });
 				ReceiptTestDataFactory.setUpReceipting();
@@ -157,7 +157,7 @@ private class ReceiptFileAccessTest {
 	 */
 	@IsTest
 	static void everyReceiptDocumentLinkIsViewerOnlyAndInternal() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			System.runAs(ReceiptTestDataFactory.issuer()) {
 				ReceiptTestDataFactory.setUpReceipting();
 				Contact diallo = GivingTestDataFactory.insertHouseholdContact('The Diallo Family', 'Awa', 'Diallo');
@@ -204,7 +204,7 @@ private class ReceiptFileAccessTest {
 	 */
 	@IsTest
 	static void linkingAReceiptDocumentToADonorRecordIsRefused() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			ReceiptTestDataFactory.setUpReceipting();
 			Contact ferreira = GivingTestDataFactory.insertHouseholdContact('The Ferreira Family', 'Luis', 'Ferreira');
 

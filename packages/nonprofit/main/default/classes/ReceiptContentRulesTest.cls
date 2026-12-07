@@ -18,7 +18,7 @@ private class ReceiptContentRulesTest {
 
 	@TestSetup
 	static void setUp() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			ReceiptTestDataFactory.setUpReceipting();
 		}
 	}
@@ -29,7 +29,7 @@ private class ReceiptContentRulesTest {
 	 */
 	@IsTest
 	static void aPlainCashGiftRendersTheNoGoodsOrServicesSentence() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Gift__c gift = ReceiptTestDataFactory.plainCashGift(null, 250, GIFT_DATE);
 
 			Test.startTest();
@@ -60,7 +60,7 @@ private class ReceiptContentRulesTest {
 	 */
 	@IsTest
 	static void aQuidProQuoGiftOverSeventyFiveRendersAllThreeParts() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Gift__c gift = ReceiptTestDataFactory.quidProQuoGift(
 				null,
 				200,
@@ -99,7 +99,7 @@ private class ReceiptContentRulesTest {
 	 */
 	@IsTest
 	static void anIntangibleReligiousBenefitGiftRendersItsOwnSentence() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Gift__c gift = ReceiptTestDataFactory.plainCashGift(null, 500, GIFT_DATE);
 			gift.Intangible_Religious_Benefits__c = true;
 
@@ -131,7 +131,7 @@ private class ReceiptContentRulesTest {
 	 */
 	@IsTest
 	static void anInKindGiftRendersTheDescriptionAndNoOrganizationAssertedValue() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Gift__c gift = ReceiptTestDataFactory.inKindGift(
 				null,
 				'a used upright piano, delivered to the community hall',
@@ -171,7 +171,7 @@ private class ReceiptContentRulesTest {
 	 */
 	@IsTest
 	static void anInKindReceiptPrintsNoAmountWhereTheTemplateAskedForOne() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Gift__c gift = ReceiptTestDataFactory.inKindGift(
 				null,
 				'a used upright piano, delivered to the community hall',
@@ -216,7 +216,7 @@ private class ReceiptContentRulesTest {
 	 */
 	@IsTest
 	static void anInKindReceiptStatesNoValueWhereACashReceiptPrintsTheAmount() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Gift__c gift = ReceiptTestDataFactory.inKindGift(null, 'Sixteen folding tables, used', GIFT_DATE);
 
 			Test.startTest();
@@ -253,7 +253,7 @@ private class ReceiptContentRulesTest {
 	 */
 	@IsTest
 	static void aStatementListsInKindGiftsWithoutAValueAndOutsideTheTotal() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Gift__c cash = ReceiptTestDataFactory.plainCashGift(null, 100, Date.newInstance(2026, 2, 1));
 			Gift__c goods = ReceiptTestDataFactory.inKindGift(
 				null,
@@ -301,7 +301,7 @@ private class ReceiptContentRulesTest {
 	 */
 	@IsTest
 	static void aStatementLeavesAnInKindLineOutOfTheTotalItStates() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Gift__c cash = ReceiptTestDataFactory.plainCashGift(null, 100, Date.newInstance(2026, 2, 1));
 			Gift__c goods = ReceiptTestDataFactory.inKindGift(
 				null,
@@ -345,7 +345,7 @@ private class ReceiptContentRulesTest {
 	 */
 	@IsTest
 	static void aConsolidatedStatementCarriesTheStatusOnEveryLine() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Gift__c received = ReceiptTestDataFactory.plainCashGift(null, 100, Date.newInstance(2026, 2, 1));
 			Gift__c refunded = ReceiptTestDataFactory.plainCashGift(null, 300, Date.newInstance(2026, 6, 1));
 			refunded.Status__c = 'Refunded';

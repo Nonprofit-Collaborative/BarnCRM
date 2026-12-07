@@ -6,11 +6,11 @@
 private class AskPipelineControllerTest {
 	@TestSetup
 	static void createTestUsers() {
-		TestUsers.adminWith('Giving_Staff');
+		TestUsers.adminWith('Fundraising_Staff');
 	}
 
 	private static User staff() {
-		return TestUsers.adminWith('Giving_Staff');
+		return TestUsers.adminWith('Fundraising_Staff');
 	}
 
 	private static Contact donor(String lastName) {
@@ -280,7 +280,7 @@ private class AskPipelineControllerTest {
 			insert open;
 		}
 		// A read-only profile, so the profile grants no edit the permission set does not.
-		User reader = TestUsers.peopleReaderWith('AskReader', new List<String>{ 'Giving_Read_Only' });
+		User reader = TestUsers.peopleReaderWith('AskReader', new List<String>{ 'Fundraising_Read_Only' });
 		System.runAs(reader) {
 			Test.startTest();
 			AskPipelineController.Board board = AskPipelineController.getBoard(false);
@@ -342,7 +342,7 @@ private class AskPipelineControllerTest {
 			}
 			Assert.areEqual(BarnHelp.text('Giving', 'Giving_Ask_ErrorNotFound'), missing, 'Nothing to reopen.');
 		}
-		User reader = TestUsers.peopleReaderWith('AskReopenReader', new List<String>{ 'Giving_Read_Only' });
+		User reader = TestUsers.peopleReaderWith('AskReopenReader', new List<String>{ 'Fundraising_Read_Only' });
 		System.runAs(reader) {
 			String refusal;
 			try {

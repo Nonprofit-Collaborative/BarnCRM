@@ -9,7 +9,7 @@
 private class GiftMirrorNightlyStepsTest {
 	@TestSetup
 	static void createTestUser() {
-		TestUsers.adminWith('Giving_Admin');
+		TestUsers.adminWith('Fundraising_Admin');
 	}
 
 	private static void choose(String direction) {
@@ -31,7 +31,7 @@ private class GiftMirrorNightlyStepsTest {
 
 	@IsTest
 	static void bothMirrorsAreStepsAtTheirTimes() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			NightlyStep opportunity = opportunityStep();
 			NightlyStep giftTransaction = stepNamed(GiftTransactionMirrorSchedulable.JOB_NAME);
 
@@ -46,7 +46,7 @@ private class GiftMirrorNightlyStepsTest {
 
 	@IsTest
 	static void theMirrorRunIsLeftOutWhileTheMirrorIsOff() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			choose(OpportunityMirrorService.OFF);
 
 			Assert.isFalse(NightlyJobs.isOn(opportunityStep()), 'A mirror that is Off has no run worth doing.');
@@ -55,7 +55,7 @@ private class GiftMirrorNightlyStepsTest {
 
 	@IsTest
 	static void theMirrorRunIsInTonightsRunOnceADirectionIsChosen() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			choose(OpportunityMirrorService.GIFTS_TO_OPPORTUNITIES);
 
 			Assert.areEqual(
@@ -68,7 +68,7 @@ private class GiftMirrorNightlyStepsTest {
 
 	@IsTest
 	static void thePageSwitchesTheRunOnAndOff() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			TestDataFactory.clearScheduledJobs(new List<String>{ NightlyJobs.jobName() });
 			ScheduledJobSelector.forget();
 			Boolean before = OpportunityMirrorSchedulable.isScheduled();

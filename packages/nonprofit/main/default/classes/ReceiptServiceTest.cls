@@ -6,12 +6,12 @@
 private class ReceiptServiceTest {
 	@TestSetup
 	static void createTestUser() {
-		TestUsers.adminWith('Giving_Admin');
+		TestUsers.adminWith('Fundraising_Admin');
 	}
 
 	@IsTest
 	static void issuingWithoutPermissionIsRefusedWithAMessageThatSaysWhatToAskFor() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			ReceiptTestDataFactory.setUpReceipting();
 			ReceiptService.issuePermission = false;
 			Contact donor = GivingTestDataFactory.insertHouseholdContact('The Lin Family', 'Wei', 'Lin');
@@ -35,7 +35,7 @@ private class ReceiptServiceTest {
 
 	@IsTest
 	static void aGiftIsNotReceiptedTwice() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			System.runAs(ReceiptTestDataFactory.issuer()) {
 				ReceiptTestDataFactory.setUpReceipting();
 				Contact donor = GivingTestDataFactory.insertHouseholdContact('The Diallo Family', 'Awa', 'Diallo');
@@ -62,7 +62,7 @@ private class ReceiptServiceTest {
 
 	@IsTest
 	static void aVoidWithoutAReasonIsRefused() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			System.runAs(ReceiptTestDataFactory.issuer()) {
 				ReceiptTestDataFactory.setUpReceipting();
 				Contact donor = GivingTestDataFactory.insertHouseholdContact('The Ferreira Family', 'Luis', 'Ferreira');
@@ -89,7 +89,7 @@ private class ReceiptServiceTest {
 
 	@IsTest
 	static void theShippedLettersAreInstalledOnceAndOnlyOneOfEachKindIsActive() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			ReceiptTemplateService.managePermission = true;
 			Integer before = [SELECT COUNT() FROM Document_Template__c];
 
@@ -120,7 +120,7 @@ private class ReceiptServiceTest {
 
 	@IsTest
 	static void activatingALetterSwitchesOffTheOtherOfItsKind() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			ReceiptTestDataFactory.setUpReceipting();
 			Document_Template__c second = new Document_Template__c(
 				Name = 'Per gift receipt, shorter',
@@ -147,7 +147,7 @@ private class ReceiptServiceTest {
 
 	@IsTest
 	static void theGiftPageKnowsWhetherItCanOfferToIssue() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			System.runAs(ReceiptTestDataFactory.issuer()) {
 				ReceiptTestDataFactory.setUpReceipting();
 				Contact donor = GivingTestDataFactory.insertHouseholdContact('The Haddad Family', 'Nour', 'Haddad');

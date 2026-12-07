@@ -47,7 +47,7 @@ public class TestUsers {
 	 */
 	private static final List<String> MODULE_ADMINS = new List<String>{
 		'Rollup_Builder_Admin',
-		'Giving_Admin',
+		'Fundraising_Admin',
 		'Volunteers_Admin',
 		'Programs_Admin',
 		'Logic_Model_Builder_Admin',
@@ -71,7 +71,7 @@ public class TestUsers {
 	 * Admin, as an installing administrator does.
 	 */
 	private static final Map<String, List<String>> REQUIRED_ADMINS = new Map<String, List<String>>{
-		'Giving_Admin' => new List<String>{ 'Rollup_Builder_Admin' }
+		'Fundraising_Admin' => new List<String>{ 'Rollup_Builder_Admin' }
 	};
 
 	private static final String DOMAIN = '@barncrm.example.invalid';
@@ -93,7 +93,7 @@ public class TestUsers {
 
 	/**
 	 * A user holding BarnCRM Admin and one module permission set, for a module package's tests,
-	 * for example `TestUsers.adminWith('Giving_Admin')`, with the admin sets of the modules that
+	 * for example `TestUsers.adminWith('Fundraising_Admin')`, with the admin sets of the modules that
 	 * module depends on (`REQUIRED_ADMINS`).
 	 *
 	 * @param modulePermissionSet the bare API name of the module's permission set

@@ -113,7 +113,7 @@ bash scripts/org/scale-test-tier1.sh cleanup barn-pa    # hard delete, children 
 - The running user needs field access to the Giving objects. The org test gate does not
   assign permission sets, so on a fresh `barn-pa` the CLI user cannot see
   `Gift__c.External_Id__c` and the load stops before it starts ("count -1"). Assign
-  `Giving_Admin` to the CLI user for the run and remove it afterwards.
+  `Fundraising_Admin` to the CLI user for the run and remove it afterwards.
 - Without a browser, drive the import through the same `ImportController` calls the wizard
   makes, one anonymous Apex transaction per call: `getTemplates`, `suggestMapping`,
   `createBatch`, `stageRows` per 500-row page in file order, `startDryRun`, `startCommit`,

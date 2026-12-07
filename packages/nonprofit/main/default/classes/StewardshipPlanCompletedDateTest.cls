@@ -6,7 +6,7 @@
 private class StewardshipPlanCompletedDateTest {
 	@TestSetup
 	static void createTestUser() {
-		TestUsers.adminWith('Giving_Admin');
+		TestUsers.adminWith('Fundraising_Admin');
 	}
 
 	private static Stewardship_Plan__c runningPlan() {
@@ -50,7 +50,7 @@ private class StewardshipPlanCompletedDateTest {
 
 	@IsTest
 	static void settingAPlanCompleteByHandFillsTheDateAndReopeningClearsIt() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Stewardship_Plan__c plan = runningPlan();
 
 			Test.startTest();
@@ -72,7 +72,7 @@ private class StewardshipPlanCompletedDateTest {
 
 	@IsTest
 	static void aDateTheUserTypedIsKeptAndACancelledPlanGetsOneToo() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Stewardship_Plan__c plan = runningPlan();
 			Date typed = Date.today().addDays(-3);
 
@@ -97,7 +97,7 @@ private class StewardshipPlanCompletedDateTest {
 
 	@IsTest
 	static void itAlwaysRunsEvenForABypassedUser() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Stewardship_Plan__c plan = runningPlan();
 			insert as system new BarnCRM_Automation_Control__c(
 				SetupOwnerId = UserInfo.getUserId(),

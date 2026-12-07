@@ -19,7 +19,7 @@ private without sharing class InboundGiftServiceTest {
 
 	@TestSetup
 	static void setup() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			insert new Fund__c(Name = 'General Fund', Active__c = true, Is_Default__c = true);
 			insert new List<Fund__c>{
 				new Fund__c(Name = 'Building Fund', Active__c = true, Accounting_Code__c = BUILDING_CODE),
@@ -86,7 +86,7 @@ private without sharing class InboundGiftServiceTest {
 
 	@IsTest
 	static void recordsAGiftFoundByEmailAndDesignatesItToTheNamedFund() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			InboundGift request = gift('stripe:ch_1', 50);
 			request.fundCode = BUILDING_CODE;
 			request.paymentReference = ' ch_1 ';
@@ -141,7 +141,7 @@ private without sharing class InboundGiftServiceTest {
 
 	@IsTest
 	static void aGiftNamingNoFundGoesToTheDefaultFundAndIsDatedToday() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			InboundGiftResult result = recordOne(gift('stripe:ch_2', 25));
 
 			Gift__c recorded = [
@@ -156,7 +156,7 @@ private without sharing class InboundGiftServiceTest {
 
 	@IsTest
 	static void sendingTheSameGiftAgainRecordsItOnceAndChangesNothing() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			InboundGiftResult first = recordOne(gift('stripe:ch_3', 40));
 			InboundGift again = gift('STRIPE:CH_3', 40);
 			again.paymentReference = 'changed';
@@ -172,7 +172,7 @@ private without sharing class InboundGiftServiceTest {
 
 	@IsTest
 	static void theSameExternalIdWithAnotherAmountIsAConflict() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			InboundGiftResult first = recordOne(gift('stripe:ch_4', 40));
 			InboundGiftResult second = recordOne(gift('stripe:ch_4', 45));
 
@@ -186,7 +186,7 @@ private without sharing class InboundGiftServiceTest {
 
 	@IsTest
 	static void aRepeatInsideOneCallIsAnsweredFromTheFirst() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			List<InboundGiftResult> results = InboundGiftService.record(
 				new List<InboundGift>{ gift('flow:1', 10), gift('flow:1', 10), gift('flow:1', 11) }
 			);
@@ -201,7 +201,7 @@ private without sharing class InboundGiftServiceTest {
 
 	@IsTest
 	static void aMalformedGiftIsRefusedWithoutStoppingTheOthers() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			InboundGift noAmount = gift('v:1', null);
 			List<InboundGiftResult> results = InboundGiftService.record(
 				new List<InboundGift>{ noAmount, gift('v:2', 10), null }
@@ -217,7 +217,7 @@ private without sharing class InboundGiftServiceTest {
 
 	@IsTest
 	static void aDonorNobodyMatchesIsRefusedAndLogged() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			InboundGift stranger = gift('stripe:ch_5', 10);
 			stranger.donorEmail = 'nobody@example.org';
 			InboundGift madeUpId = gift('stripe:ch_6', 10);
@@ -260,7 +260,7 @@ private without sharing class InboundGiftServiceTest {
 
 	@IsTest
 	static void aBodyTheParserRefusesIsLoggedWithoutWhatItSaid() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Test.startTest();
 			InboundGiftResult refused = InboundGiftService.recordBody(
 				Blob.valueOf('{"externalId":"b:9","amount":"' + LUIS_EMAIL + '"}')
@@ -282,7 +282,7 @@ private without sharing class InboundGiftServiceTest {
 
 	@IsTest
 	static void aUserWithoutAccessIsToldTheGiftWasNotSavedNotToRetry() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			User noAccess = TestDataFactory.createUser('NoAccess', new List<String>());
 			InboundGiftResult result;
 			System.runAs(noAccess) {
@@ -297,7 +297,7 @@ private without sharing class InboundGiftServiceTest {
 
 	@IsTest
 	static void aGiftWhoseFundCannotBeAppliedIsRefusedAndTheOthersAreSavedAgain() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			InboundGift refused = gift('retry:1', 10);
 			refused.fundCode = BUILDING_CODE;
 			InboundGift kept = gift('retry:2', 20);
@@ -321,7 +321,7 @@ private without sharing class InboundGiftServiceTest {
 
 	@IsTest
 	static void anOrganizationIsNamedByItsRecordId() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			InboundGift grant = gift('daf:GR-1', 2500);
 			grant.donorEmail = null;
 			grant.donorId = [SELECT Id FROM Account WHERE Name = 'Riverside Foundation'].Id;
@@ -346,7 +346,7 @@ private without sharing class InboundGiftServiceTest {
 
 	@IsTest
 	static void unknownOrInactiveFundsAndUnknownAppealsAreRefused() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			InboundGift unknownCode = gift('f:1', 10);
 			unknownCode.fundCode = '9999';
 			InboundGift inactiveCode = gift('f:2', 10);
@@ -370,7 +370,7 @@ private without sharing class InboundGiftServiceTest {
 
 	@IsTest
 	static void withNoDefaultFundTheGiftIsNotSavedInThePlatformsWords() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			update new Fund__c(Id = fundNamed('General Fund'), Is_Default__c = false);
 
 			InboundGiftResult result = recordOne(gift('p:1', 10));
@@ -383,7 +383,7 @@ private without sharing class InboundGiftServiceTest {
 
 	@IsTest
 	static void aGiftDatedInAClosedPeriodIsNotSavedAndSaysWhy() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.closeBooksThrough(Date.today().addDays(-1));
 			InboundGift late = gift('p:closed', 10);
 			late.giftDate = Date.today().addDays(-5);
@@ -404,7 +404,7 @@ private without sharing class InboundGiftServiceTest {
 
 	@IsTest
 	static void anExternalIdHeldByAGiftTheUserCannotSeeIsAConflict() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact luis = [SELECT Id FROM Contact WHERE Email = :LUIS_EMAIL];
 			insert new Gift__c(
 				Donor_Contact__c = luis.Id,
@@ -430,7 +430,7 @@ private without sharing class InboundGiftServiceTest {
 
 	@IsTest
 	static void twoHundredGiftsInOneCallStayInsideTheLimits() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			List<InboundGift> requests = new List<InboundGift>();
 			for (Integer index = 0; index < 200; index++) {
 				InboundGift request = gift('bulk:' + index, 5);
@@ -466,7 +466,7 @@ private without sharing class InboundGiftServiceTest {
 
 	@IsTest
 	static void aRequestBodyIsReadStrictly() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			InboundGiftResult misspelled = InboundGiftService.recordBody(
 				Blob.valueOf(
 					'{"externalId":"b:1","amount":10,"paymentMethod":"Card","donorEmail":"' +
@@ -499,7 +499,7 @@ private without sharing class InboundGiftServiceTest {
 
 	@IsTest
 	static void aPersonStoredAsAnAccountIsCreditedOnTheAccount() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			// Active and given to the running user: any other person type is refused on insert.
 			Id personType = OrgShapeDetector.creatablePersonRecordTypeId();
 			if (personType == null) {

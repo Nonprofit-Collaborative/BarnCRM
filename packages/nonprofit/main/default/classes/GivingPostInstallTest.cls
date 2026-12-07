@@ -15,12 +15,12 @@
 private class GivingPostInstallTest {
 	@TestSetup
 	static void createTestUser() {
-		TestUsers.adminWith('Giving_Admin');
+		TestUsers.adminWith('Fundraising_Admin');
 	}
 
 	@IsTest
 	static void installingGivingCreatesTheGivingTotals() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			// The defect this covers: nothing called ensureDefaults, so a fresh install had no
 			// Rollup Definition records and every giving total on every donor was blank.
 			GivingPostInstall handler = new GivingPostInstall();
@@ -62,7 +62,7 @@ private class GivingPostInstallTest {
 
 	@IsTest
 	static void upgradingCreatesNothingAndKeepsWhatTheAdminChanged() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingPostInstall handler = new GivingPostInstall();
 			Test.testInstall(handler, null);
 			Integer afterInstall = [SELECT COUNT() FROM Rollup_Definition__c];
@@ -92,7 +92,7 @@ private class GivingPostInstallTest {
 	 */
 	@IsTest
 	static void installingGivingAddsItsImportTemplatesOnce() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingPostInstall handler = new GivingPostInstall();
 			Test.testInstall(handler, null);
 			Import_Template__c npsp = [
@@ -124,7 +124,7 @@ private class GivingPostInstallTest {
 
 	@IsTest
 	static void everyDefinitionCreatedNamesObjectsThisOrgHas() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			// The guard that keeps a Core-only org clean is the same one that would let a broken
 			// row through here: a definition naming an object nobody has can never calculate.
 			Test.startTest();
@@ -164,7 +164,7 @@ private class GivingPostInstallTest {
 	 */
 	@IsTest
 	static void installingGivingCreatesTheTwoShippedReceiptLetters() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingPostInstall handler = new GivingPostInstall();
 
 			Test.startTest();
@@ -233,7 +233,7 @@ private class GivingPostInstallTest {
 	 */
 	@IsTest
 	static void theInstallFlagIsOffAfterTheInstallStep() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			FundDefaultsService.installDefaultFundDuringInstall(null);
 			Assert.isFalse(
 				FundTriggerHandler.installing,
@@ -247,7 +247,7 @@ private class GivingPostInstallTest {
 	 */
 	@IsTest
 	static void upgradingKeepsTheLetterTheAdministratorRewrote() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingPostInstall handler = new GivingPostInstall();
 			Test.testInstall(handler, null);
 			Document_Template__c letter = [
@@ -283,7 +283,7 @@ private class GivingPostInstallTest {
 	 */
 	@IsTest
 	static void installingGivingCreatesTheSwitchesForItsAutomations() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			// Core's script runs before Giving's registry rows exist, so it cannot create their
 			// switches; without this the receipt lock and every giving automation had none.
 			GivingPostInstall handler = new GivingPostInstall();
@@ -326,7 +326,7 @@ private class GivingPostInstallTest {
 
 	@IsTest
 	static void upgradingGivingKeepsASwitchTheAdminTurnedOff() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingPostInstall handler = new GivingPostInstall();
 			Test.testInstall(handler, null);
 			Integer afterInstall = [SELECT COUNT() FROM Automation_Setting__c];

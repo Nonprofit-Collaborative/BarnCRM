@@ -15,12 +15,12 @@ private class GoldenSoftCreditTotalsTest {
 
 	@TestSetup
 	static void createTestUser() {
-		TestUsers.adminWith('Giving_Admin');
+		TestUsers.adminWith('Fundraising_Admin');
 	}
 
 	@IsTest
 	static void hardAndSoftCreditsAddUpAndPlaceEachDonorOnTheLadder() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			RecognitionTestData.setAutomaticHouseholdCredits(true);
 			GivingTestDataFactory.insertDefaultFund();
 			insert new List<Donor_Level__c>{

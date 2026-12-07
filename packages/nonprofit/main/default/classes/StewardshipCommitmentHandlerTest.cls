@@ -8,7 +8,7 @@
 private class StewardshipCommitmentHandlerTest {
 	@TestSetup
 	static void createTestUser() {
-		TestUsers.adminWith('Giving_Admin');
+		TestUsers.adminWith('Fundraising_Admin');
 	}
 
 	private static final String PLAN = 'Pledge welcome';
@@ -63,7 +63,7 @@ private class StewardshipCommitmentHandlerTest {
 
 	@IsTest
 	static void aPledgeEnteredActiveStartsThePlanAndLaysOutItsTasks() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			activeTemplate();
 			Contact person = donor();
 
@@ -93,7 +93,7 @@ private class StewardshipCommitmentHandlerTest {
 
 	@IsTest
 	static void aPledgeEnteredPausedStartsNothingUntilItIsTurnedOn() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			activeTemplate();
 			Contact person = donor();
 			Commitment__c pledge = pledgeFor(person.Id, 'Paused');
@@ -119,7 +119,7 @@ private class StewardshipCommitmentHandlerTest {
 
 	@IsTest
 	static void anEditThatLeavesTheStatusAloneStartsNothingFurther() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			activeTemplate();
 			Contact person = donor();
 			Commitment__c pledge = pledgeFor(person.Id, StewardshipService.COMMITMENT_ACTIVE);
@@ -141,7 +141,7 @@ private class StewardshipCommitmentHandlerTest {
 
 	@IsTest
 	static void theSamePledgePausedAndResumedDoesNotLayTheTasksOutTwice() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			activeTemplate();
 			Contact person = donor();
 			Commitment__c pledge = pledgeFor(person.Id, StewardshipService.COMMITMENT_ACTIVE);
@@ -164,7 +164,7 @@ private class StewardshipCommitmentHandlerTest {
 
 	@IsTest
 	static void aGiftTemplateIsNotStartedByACommitment() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Stewardship_Plan_Template__c gifts = new Stewardship_Plan_Template__c(
 				Name = 'Every gift thanks',
 				Plan_Key__c = 'every_gift_thanks',
@@ -196,7 +196,7 @@ private class StewardshipCommitmentHandlerTest {
 
 	@IsTest
 	static void anInactiveTemplateStartsNothing() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Stewardship_Plan_Template__c template = activeTemplate();
 			template.Active__c = false;
 			update template;
@@ -212,7 +212,7 @@ private class StewardshipCommitmentHandlerTest {
 
 	@IsTest
 	static void switchingTheAutomationOffStopsPlansStarting() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			activeTemplate();
 			Contact person = donor();
 			// The switch is a row the post-install script writes from the registry; a test
@@ -235,7 +235,7 @@ private class StewardshipCommitmentHandlerTest {
 
 	@IsTest
 	static void aFileOfPledgesCostsAFixedNumberOfQueries() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			activeTemplate();
 			List<Contact> donors = new List<Contact>();
 			for (Integer i = 0; i < 50; i++) {
@@ -262,7 +262,7 @@ private class StewardshipCommitmentHandlerTest {
 
 	@IsTest
 	static void aPledgeWithNoDonorStartsNothingAndStillSaves() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			activeTemplate();
 
 			Test.startTest();

@@ -6,12 +6,12 @@
 private class MatchingGiftServiceTest {
 	@TestSetup
 	static void createTestUser() {
-		TestUsers.adminWith('Giving_Admin');
+		TestUsers.adminWith('Fundraising_Admin');
 	}
 
 	@IsTest
 	static void linksBothSidesAndCreditsTheEmployee() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Setup data = setUp(true);
 
 			Test.startTest();
@@ -46,7 +46,7 @@ private class MatchingGiftServiceTest {
 
 	@IsTest
 	static void linksFromTheGiftRecordItself() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Setup data = setUp(true);
 
 			Test.startTest();
@@ -74,7 +74,7 @@ private class MatchingGiftServiceTest {
 
 	@IsTest
 	static void refusesAMatchThatIsNotFromAnOrganization() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Setup data = setUp(true);
 			Contact other = RecognitionTestData.person('Tom', 'Alvarez', null);
 			Gift__c otherPersonGift = RecognitionTestData.gift(other.Id, null, 100);
@@ -93,7 +93,7 @@ private class MatchingGiftServiceTest {
 
 	@IsTest
 	static void refusesAnEmployeeGiftFromAnotherOrganization() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Setup data = setUp(true);
 			Account other = RecognitionTestData.organization('Another Company');
 			Gift__c otherOrgGift = RecognitionTestData.gift(null, other.Id, 100);
@@ -112,7 +112,7 @@ private class MatchingGiftServiceTest {
 
 	@IsTest
 	static void refusesAMismatchedEmployer() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Setup data = setUp(true);
 			Account elsewhere = RecognitionTestData.organization('Somewhere Else');
 			Gift__c elsewhereGift = RecognitionTestData.gift(null, elsewhere.Id, 500);
@@ -131,7 +131,7 @@ private class MatchingGiftServiceTest {
 
 	@IsTest
 	static void linksWhenNoEmployerIsRecorded() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Setup data = setUp(false);
 
 			Test.startTest();
@@ -145,7 +145,7 @@ private class MatchingGiftServiceTest {
 
 	@IsTest
 	static void refusesAGiftMatchingItself() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Setup data = setUp(true);
 
 			Test.startTest();
@@ -160,7 +160,7 @@ private class MatchingGiftServiceTest {
 
 	@IsTest
 	static void refusesAGiftAlreadyLinkedElsewhere() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Setup data = setUp(true);
 			match(data.employeeGift.Id, data.employerGift.Id);
 			Gift__c secondEmployerGift = RecognitionTestData.gift(null, data.riverbend.Id, 500);
@@ -181,7 +181,7 @@ private class MatchingGiftServiceTest {
 
 	@IsTest
 	static void unlinkClearsBothSidesAndTheCredit() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Setup data = setUp(true);
 			match(data.employeeGift.Id, data.employerGift.Id);
 
@@ -206,7 +206,7 @@ private class MatchingGiftServiceTest {
 
 	@IsTest
 	static void linkingTwiceCreditsOnce() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Setup data = setUp(true);
 
 			Test.startTest();
@@ -224,7 +224,7 @@ private class MatchingGiftServiceTest {
 
 	@IsTest
 	static void refusesAMatchOnARefundedGift() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Setup data = setUp(true);
 			data.employeeGift.Status__c = SoftCreditService.STATUS_REFUNDED;
 			update data.employeeGift;
@@ -249,7 +249,7 @@ private class MatchingGiftServiceTest {
 
 	@IsTest
 	static void refusesAMatchOnAWrittenOffEmployerGift() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Setup data = setUp(true);
 			data.employerGift.Status__c = SoftCreditService.STATUS_WRITTEN_OFF;
 			update data.employerGift;
@@ -270,7 +270,7 @@ private class MatchingGiftServiceTest {
 
 	@IsTest
 	static void createsOneCreditWhenBothSidesOfThePairAreSavedTogether() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Setup data = setUp(true);
 
 			Test.startTest();
@@ -289,7 +289,7 @@ private class MatchingGiftServiceTest {
 
 	@IsTest
 	static void linksTwoHundredPairsInOneUpdate() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			RecognitionTestData.setAutomaticHouseholdCredits(false);
 			GivingTestDataFactory.ensureDefaultFund();
 			Account garcias = RecognitionTestData.household('The Garcia Family');

@@ -10,8 +10,8 @@ private class GiftBatchServiceTest {
 	@TestSetup
 	static void createTestUser() {
 		// Built once for the class rather than in every test that runs as him.
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
-			TestDataFactory.createUser('David', new List<String>{ 'BarnCRM_Staff', 'Giving_Staff' });
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
+			TestDataFactory.createUser('David', new List<String>{ 'BarnCRM_Staff', 'Fundraising_Staff' });
 		}
 		TestUsers.setupRunner();
 	}
@@ -84,7 +84,7 @@ private class GiftBatchServiceTest {
 
 	@IsTest
 	static void aBalancedBatchPostsOrdinaryGiftsFromItsLinesAndDefaults() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Fund__c general = fund('General', true);
 			Fund__c building = fund('Building Fund', false);
 			Appeal__c spring = appeal('Spring Appeal');
@@ -167,7 +167,7 @@ private class GiftBatchServiceTest {
 
 	@IsTest
 	static void aLineFundIsKeptWhenGiftAutomationIsPaused() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			// Paused automation creates no default allocation, so the line's designation has to be
 			// written as a new allocation rather than repointed, or it is lost without a word.
 			fund('General', true);
@@ -202,7 +202,7 @@ private class GiftBatchServiceTest {
 
 	@IsTest
 	static void aLineLeftEmptyFollowsADefaultCorrectedBeforePosting() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			fund('General', true);
 			Appeal__c fall = appeal('Fall Appeal');
 			Appeal__c spring = appeal('Spring Appeal');
@@ -232,7 +232,7 @@ private class GiftBatchServiceTest {
 
 	@IsTest
 	static void aBatchOutOfBalanceIsRefusedWithTheDifferenceAndCreatesNothing() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			fund('General', true);
 			User fundraiser = david();
 
@@ -268,7 +268,7 @@ private class GiftBatchServiceTest {
 
 	@IsTest
 	static void aBatchWithNoLinesOrNoControlTotalIsRefused() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			fund('General', true);
 			User fundraiser = david();
 
@@ -307,7 +307,7 @@ private class GiftBatchServiceTest {
 
 	@IsTest
 	static void unfinishedLinesAreAllNamedAndNothingIsPosted() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			fund('General', true);
 			User fundraiser = david();
 
@@ -355,7 +355,7 @@ private class GiftBatchServiceTest {
 
 	@IsTest
 	static void aLineThePlatformRefusesRollsTheWholeBatchBack() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			// No fund exists at all, so the gift triggers refuse every gift: the org has nowhere to
 			// allocate them. That is a real first-week mistake, and it must leave nothing behind.
 			User fundraiser = david();
@@ -392,7 +392,7 @@ private class GiftBatchServiceTest {
 
 	@IsTest
 	static void aLineDatedInAClosedPeriodRollsTheWholeBatchBack() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			fund('General', true);
 			Date closed = Date.today().toStartOfMonth().addDays(-1);
 			GivingTestDataFactory.closeBooksThrough(closed);
@@ -426,7 +426,7 @@ private class GiftBatchServiceTest {
 
 	@IsTest
 	static void twoHundredLinesPostInOneGo() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			fund('General', true);
 			User fundraiser = david();
 
@@ -458,7 +458,7 @@ private class GiftBatchServiceTest {
 
 	@IsTest
 	static void twoHundredLinesWithOneRefusedLineNameItAndPostNothing() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			// A donor David cannot see: a colleague's contact he has no access to. The platform
 			// refuses the one gift that names it, and the partial-success insert retries the other
 			// 199, which has to fit in the limits before everything is rolled back.
@@ -522,7 +522,7 @@ private class GiftBatchServiceTest {
 
 	@IsTest
 	static void aPostedBatchPostsOnceAndStaysAsItWas() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			fund('General', true);
 			User fundraiser = david();
 
@@ -560,7 +560,7 @@ private class GiftBatchServiceTest {
 
 	@IsTest
 	static void anAdministratorCanReassignAPostedBatchButNotChangeIt() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			fund('General', true);
 			User fundraiser = david();
 			Gift_Batch__c tuesday;
@@ -600,12 +600,12 @@ private class GiftBatchServiceTest {
 
 	@IsTest
 	static void staffWhoMayOnlyReadAColleaguesBatchCannotPostIt() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			// GiftBatchWriter writes in system mode but with sharing, so without this refusal a
 			// reader would create the gifts and then fail on the batch: refuse first, in words.
 			fund('General', true);
 			User fundraiser = david();
-			User colleague = TestDataFactory.createUser('Priya', new List<String>{ 'BarnCRM_Staff', 'Giving_Staff' });
+			User colleague = TestDataFactory.createUser('Priya', new List<String>{ 'BarnCRM_Staff', 'Fundraising_Staff' });
 			Gift_Batch__c tuesday;
 			System.runAs(fundraiser) {
 				Contact ana = person();
@@ -637,7 +637,7 @@ private class GiftBatchServiceTest {
 
 	@IsTest
 	static void nobodyClosesABatchByHand() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			User fundraiser = david();
 
 			System.runAs(fundraiser) {
@@ -656,7 +656,7 @@ private class GiftBatchServiceTest {
 
 	@IsTest
 	static void deletingAPostedGiftClearsItsLineAndNothingElse() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			fund('General', true);
 			Contact ana = person();
 			Gift_Batch__c tuesday = batch(100, null, null);
@@ -704,7 +704,7 @@ private class GiftBatchServiceTest {
 
 	@IsTest
 	static void aLineThatPaysAPaymentPostsAGiftThatPaysIt() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			fund('General', true);
 			User fundraiser = david();
 
@@ -736,7 +736,7 @@ private class GiftBatchServiceTest {
 
 	@IsTest
 	static void aLinePayingSomeoneElsesPaymentIsNamedAndNothingPosts() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			fund('General', true);
 			User fundraiser = david();
 
@@ -770,7 +770,7 @@ private class GiftBatchServiceTest {
 
 	@IsTest
 	static void twoHundredLinesPayingPaymentsPostInOneGo() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			fund('General', true);
 			User fundraiser = david();
 

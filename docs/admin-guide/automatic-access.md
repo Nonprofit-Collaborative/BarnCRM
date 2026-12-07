@@ -77,9 +77,9 @@ are in brackets.
 The API names in brackets are the roles' original names and never change, so a policy keeps
 working across upgrades. Change the role to suit: **Read Only**
 (`Read_Only`), **BarnCRM Admin** (`BarnCRM_Admin_Group`) or, with Fundraising, **Fundraising
-Staff** (`Fundraising_Staff`). With Fundraising, add a second action to the same policy so the new
+Staff** (`Fundraising_Staff_Group`). With Fundraising, add a second action to the same policy so the new
 user gets the module's permission set at the same time, for example Grant, Permission Set,
-**Fundraising Staff Access** (`Giving_Staff`) alongside Fundraising Staff. One policy per staff profile.
+**Fundraising Staff Access** (`Fundraising_Staff`) alongside Fundraising Staff. One policy per staff profile.
 
 ### Policies 2 to 4: Module Access Follows the Role (with Fundraising)
 
@@ -87,9 +87,9 @@ These apply only when the Fundraising module is installed.
 
 | Policy | Filter 1 | Action | Order |
 |---|---|---|---|
-| 2. BarnCRM: admins also get Fundraising Admin (optional: BarnCRM gives it nightly) | Permission Set Group equals **BarnCRM Admin** (`BarnCRM_Admin_Group`) | Grant, Permission Set, **Fundraising Admin** (`Giving_Admin`) | 20 |
-| 3. BarnCRM: fundraising staff also get Fundraising Staff Access | Permission Set Group equals **Fundraising Staff** (`Fundraising_Staff`) | Grant, Permission Set, **Fundraising Staff Access** (`Giving_Staff`) | 30 |
-| 4. BarnCRM: read only also get Fundraising Read Only | Permission Set Group equals **Read Only** (`Read_Only`) | Grant, Permission Set, **Fundraising Read Only** (`Giving_Read_Only`) | 40 |
+| 2. BarnCRM: admins also get Fundraising Admin (optional: BarnCRM gives it nightly) | Permission Set Group equals **BarnCRM Admin** (`BarnCRM_Admin_Group`) | Grant, Permission Set, **Fundraising Admin** (`Fundraising_Admin`) | 20 |
+| 3. BarnCRM: fundraising staff also get Fundraising Staff Access | Permission Set Group equals **Fundraising Staff** (`Fundraising_Staff_Group`) | Grant, Permission Set, **Fundraising Staff Access** (`Fundraising_Staff`) | 30 |
+| 4. BarnCRM: read only also get Fundraising Read Only | Permission Set Group equals **Read Only** (`Read_Only`) | Grant, Permission Set, **Fundraising Read Only** (`Fundraising_Read_Only`) | 40 |
 
 For each one, also add the user field filter Active (`IsActive`) equals `true`, and set the
 trigger to **when a user is created or updated**.

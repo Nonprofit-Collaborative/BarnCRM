@@ -5,7 +5,7 @@
 private class ReceiptStatementBatchTest {
 	@TestSetup
 	static void createTestUser() {
-		TestUsers.adminWith('Giving_Admin');
+		TestUsers.adminWith('Fundraising_Admin');
 	}
 
 	private static final Integer YEAR = 2026;
@@ -16,7 +16,7 @@ private class ReceiptStatementBatchTest {
 	 */
 	@IsTest
 	static void aRunIssuesOneStatementPerDonorAndRecordsWhatItDid() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			System.runAs(ReceiptTestDataFactory.issuer()) {
 				ReceiptTestDataFactory.setUpReceipting();
 				Contact reyes = GivingTestDataFactory.insertHouseholdContact('The Reyes Family', 'Ana', 'Reyes');
@@ -94,7 +94,7 @@ private class ReceiptStatementBatchTest {
 	 */
 	@IsTest
 	static void runningAgainDoesNotIssueASecondStatementToTheSameDonor() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			System.runAs(ReceiptTestDataFactory.issuer()) {
 				ReceiptTestDataFactory.setUpReceipting();
 				Contact reyes = GivingTestDataFactory.insertHouseholdContact('The Reyes Family', 'Ana', 'Reyes');
@@ -142,7 +142,7 @@ private class ReceiptStatementBatchTest {
 	 */
 	@IsTest
 	static void theRunFindsItsDonorsWithoutReadingTheYearsGifts() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			System.runAs(ReceiptTestDataFactory.issuer()) {
 				ReceiptTestDataFactory.setUpReceipting();
 				Contact reyes = GivingTestDataFactory.insertHouseholdContact('The Reyes Family', 'Ana', 'Reyes');
@@ -206,7 +206,7 @@ private class ReceiptStatementBatchTest {
 	/** Starting a run from the console writes a record even before the batch has done anything. */
 	@IsTest
 	static void startingARunLeavesARecordBehindImmediately() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			ReceiptTestDataFactory.setUpReceipting();
 
 			Test.startTest();

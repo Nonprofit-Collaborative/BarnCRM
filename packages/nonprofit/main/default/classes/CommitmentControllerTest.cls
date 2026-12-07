@@ -5,7 +5,7 @@
 private class CommitmentControllerTest {
 	@TestSetup
 	static void createTestUser() {
-		TestUsers.adminWith('Giving_Admin');
+		TestUsers.adminWith('Fundraising_Admin');
 	}
 
 	private static Contact donor() {
@@ -31,7 +31,7 @@ private class CommitmentControllerTest {
 
 	@IsTest
 	static void previewsAScheduleBeforeAnythingIsSaved() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			CommitmentController.ScheduleInput input = new CommitmentController.ScheduleInput();
 			input.commitmentType = 'Pledge';
 			input.amount = 100;
@@ -55,7 +55,7 @@ private class CommitmentControllerTest {
 
 	@IsTest
 	static void refusesAPreviewWithoutEnoughToWorkWith() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			CommitmentController.ScheduleInput input = new CommitmentController.ScheduleInput();
 			input.amount = null;
 
@@ -74,7 +74,7 @@ private class CommitmentControllerTest {
 
 	@IsTest
 	static void generatesTheScheduleOnDemand() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = donor();
 			Commitment__c commitment = pledge(person.Id);
 
@@ -90,7 +90,7 @@ private class CommitmentControllerTest {
 
 	@IsTest
 	static void readsAScheduleThatAlreadyExists() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = donor();
 			Commitment__c commitment = pledge(person.Id);
 			CommitmentService.generateInstallments(new Set<Id>{ commitment.Id });
@@ -111,7 +111,7 @@ private class CommitmentControllerTest {
 
 	@IsTest
 	static void pausesAndResumesFromTheComponent() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = donor();
 			Commitment__c commitment = pledge(person.Id);
 			CommitmentService.generateInstallments(new Set<Id>{ commitment.Id });
@@ -140,9 +140,9 @@ private class CommitmentControllerTest {
 	 */
 	@IsTest
 	static void aReaderIsOfferedNoChangeAndIsToldWhy() {
-		User reader = TestDataFactory.createUser('Jen', new List<String>{ 'BarnCRM_Read_Only', 'Giving_Read_Only' });
+		User reader = TestDataFactory.createUser('Jen', new List<String>{ 'BarnCRM_Read_Only', 'Fundraising_Read_Only' });
 		Commitment__c commitment;
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			commitment = pledge(donor().Id);
 			CommitmentService.generateInstallments(new Set<Id>{ commitment.Id });
 			CommitmentController.SchedulePreview own = CommitmentController.getSchedule(commitment.Id);
@@ -179,7 +179,7 @@ private class CommitmentControllerTest {
 		Assert.isFalse(seen.canChange, 'A reader is offered no status change.');
 		Assert.isFalse(seen.canGenerate, 'A reader is offered no schedule to generate.');
 		Assert.areEqual(BarnHelp.text('Giving', 'Giving_Commitment_NoPermission'), message, 'Told why.');
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Assert.areEqual(
 				'Active',
 				[SELECT Status__c FROM Commitment__c WHERE Id = :commitment.Id].Status__c,
@@ -195,7 +195,7 @@ private class CommitmentControllerTest {
 	 */
 	@IsTest
 	static void anEndDateShortOfThePlanIsReportedAndMovedToFit() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Date start = Date.newInstance(2027, 1, 15);
 			Commitment__c commitment = new Commitment__c(
 				Type__c = 'Pledge',
@@ -233,7 +233,7 @@ private class CommitmentControllerTest {
 
 	@IsTest
 	static void refusesAnActionItDoesNotKnow() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = donor();
 			Commitment__c commitment = pledge(person.Id);
 
@@ -252,7 +252,7 @@ private class CommitmentControllerTest {
 
 	@IsTest
 	static void refusesAMissingRecord() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Boolean refused = false;
 			Test.startTest();
 			try {

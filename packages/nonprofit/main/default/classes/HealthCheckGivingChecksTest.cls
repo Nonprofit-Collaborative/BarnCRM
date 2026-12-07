@@ -10,14 +10,14 @@ private class HealthCheckGivingChecksTest {
 	}
 
 	private static User david() {
-		return TestDataFactory.createUser('David', new List<String>{ 'BarnCRM_Staff', 'Giving_Staff' });
+		return TestDataFactory.createUser('David', new List<String>{ 'BarnCRM_Staff', 'Fundraising_Staff' });
 	}
 
 	@TestSetup
 	static void makeData() {
 		// For the donation form tests, whose Forms records need the Forms permission sets too.
 		TestUsers.adminWithInstalledModules();
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.insertDefaultFund();
 			Contact ana = GivingTestDataFactory.insertHouseholdContact('The Nolan Family', 'Ana', 'Nolan');
 			List<Gift__c> gifts = GivingTestDataFactory.buildGifts(ana.Id, 3, 100);
@@ -27,7 +27,7 @@ private class HealthCheckGivingChecksTest {
 			insert gifts;
 		}
 		// Built once for the class rather than in every test that runs as her.
-		TestDataFactory.createUser('Jen', new List<String>{ 'BarnCRM_Admin', 'Giving_Admin' });
+		TestDataFactory.createUser('Jen', new List<String>{ 'BarnCRM_Admin', 'Fundraising_Admin' });
 	}
 
 	private static Date lastClosedDay() {
@@ -46,7 +46,7 @@ private class HealthCheckGivingChecksTest {
 
 	@IsTest
 	static void noClosedPeriodFindsNothing() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			quietReceiptChecks();
 			User jen = jen();
 			System.runAs(jen) {
@@ -64,7 +64,7 @@ private class HealthCheckGivingChecksTest {
 
 	@IsTest
 	static void viewerWithoutManageSettingsSeesNoFinding() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			quietReceiptChecks();
 			GivingTestDataFactory.closeBooksThrough(lastClosedDay());
 			User david = david();
@@ -84,7 +84,7 @@ private class HealthCheckGivingChecksTest {
 
 	@IsTest
 	static void noUnpostedGiftsInClosedPeriodFindsNothing() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			quietReceiptChecks();
 			User jen = jen();
 			// Jen must own a gift to mark it posted (`GiftPostingService.markPosted`
@@ -119,7 +119,7 @@ private class HealthCheckGivingChecksTest {
 
 	@IsTest
 	static void someUnpostedGiftsAreReportedWithLinksAndAFix() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			quietReceiptChecks();
 			GivingTestDataFactory.closeBooksThrough(lastClosedDay());
 			User jen = jen();
@@ -151,7 +151,7 @@ private class HealthCheckGivingChecksTest {
 
 	@IsTest
 	static void capExceededReportsMoreThan() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			quietReceiptChecks();
 			Contact ben = GivingTestDataFactory.insertHouseholdContact('The Okafor Family', 'Ben', 'Okafor');
 			List<Gift__c> more = GivingTestDataFactory.buildGifts(ben.Id, 4, 50);
@@ -221,7 +221,7 @@ private class HealthCheckGivingChecksTest {
 	/** A fund past the skew threshold is linked, with advice to load serially. */
 	@IsTest
 	static void aFundWithVeryManyGiftsIsLinked() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			quietReceiptChecks();
 			Fund__c busy = new Fund__c(
 				Name = 'General Operating',
@@ -244,7 +244,7 @@ private class HealthCheckGivingChecksTest {
 
 	@IsTest
 	static void someoneHoldingTheReceiptLockOverrideIsNamed() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			HealthCheckGivingChecks.holdersOverride = holders(true, 1, new List<String>{ 'Dana Ellery' });
 			User jen = jen();
 			System.runAs(jen) {
@@ -269,7 +269,7 @@ private class HealthCheckGivingChecksTest {
 
 	@IsTest
 	static void severalHoldersAreNamedAndTheRestAreCounted() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			HealthCheckGivingChecks.holdersOverride = holders(
 				true,
 				5,
@@ -289,7 +289,7 @@ private class HealthCheckGivingChecksTest {
 
 	@IsTest
 	static void anOverrideNobodyHoldsOrNobodyCanSeeIsNotReported() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			User jen = jen();
 			System.runAs(jen) {
 				HealthCheckGivingChecks.holdersOverride = holders(true, 0, new List<String>());
@@ -311,7 +311,7 @@ private class HealthCheckGivingChecksTest {
 
 	@IsTest
 	static void theOverrideIsNotAskedOfSomeoneWhoCannotSeeOtherPeople() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			HealthCheckGivingChecks.holdersOverride = holders(true, 1, new List<String>{ 'Dana Ellery' });
 			User david = david();
 			System.runAs(david) {
@@ -327,7 +327,7 @@ private class HealthCheckGivingChecksTest {
 
 	@IsTest
 	static void oneReceiptNumberConsumedByAFailedRunIsInformation() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			ReceiptGenerationFailureSelector.resultOverride = receipts(true, 1);
 			User jen = jen();
 			System.runAs(jen) {
@@ -347,7 +347,7 @@ private class HealthCheckGivingChecksTest {
 
 	@IsTest
 	static void repeatedReceiptFailuresAreAWarningThatSaysHowManyToEveryone() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			ReceiptGenerationFailureSelector.resultOverride = receipts(true, 9);
 			User david = david();
 			System.runAs(david) {
@@ -373,7 +373,7 @@ private class HealthCheckGivingChecksTest {
 
 	@IsTest
 	static void pastTheCapTheReceiptFindingSaysMoreThan() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			ReceiptGenerationFailureSelector.Result failures = receipts(true, 1000);
 			failures.capped = true;
 			ReceiptGenerationFailureSelector.resultOverride = failures;
@@ -398,7 +398,7 @@ private class HealthCheckGivingChecksTest {
 
 	@IsTest
 	static void oneGivingCheckThatThrowsDoesNotHideTheOthers() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			quietReceiptChecks();
 			// Names left null make the holder sentence throw, a real failure inside one check.
 			HealthCheckGivingChecks.holdersOverride = holders(true, 2, null);
@@ -429,7 +429,7 @@ private class HealthCheckGivingChecksTest {
 
 	@IsTest
 	static void noFailedOrUnreadableReceiptsMeansNoFinding() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			User jen = jen();
 			System.runAs(jen) {
 				ReceiptGenerationFailureSelector.resultOverride = receipts(true, 0);
@@ -587,7 +587,7 @@ private class HealthCheckGivingChecksTest {
 
 	@IsTest
 	static void theReceiptLockOverrideShipsGrantedToNobody() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			CustomPermissionSelector.Holders holders = CustomPermissionSelector.holders(
 				GiftService.OVERRIDE_RECEIPT_LOCK_PERMISSION
 			);

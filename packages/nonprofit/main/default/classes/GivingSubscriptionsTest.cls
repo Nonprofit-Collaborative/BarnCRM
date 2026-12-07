@@ -8,11 +8,11 @@
 private class GivingSubscriptionsTest {
 	@TestSetup
 	static void makeData() {
-		TestUsers.adminWith('Giving_Admin');
+		TestUsers.adminWith('Fundraising_Admin');
 	}
 
 	private static User admin() {
-		return TestUsers.adminWith('Giving_Admin');
+		return TestUsers.adminWith('Fundraising_Admin');
 	}
 
 	private static List<Commitment__c> recurring(Integer count) {

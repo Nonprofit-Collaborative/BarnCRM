@@ -17,7 +17,7 @@ private class GiftRollupRefundTest {
 
 	@TestSetup
 	static void makeData() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.insertDefaultFund();
 			GivingTestDataFactory.insertHouseholdContact('The Nolan Family', 'Ana', 'Nolan');
 		}
@@ -29,7 +29,7 @@ private class GiftRollupRefundTest {
 	 */
 	@IsTest
 	static void aFullyRefundedGiftLeavesZeroGivenAndOneGift() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact ana = [SELECT Id FROM Contact LIMIT 1];
 			Gift__c gift = GivingTestDataFactory.buildGift(ana.Id, 250);
 			insert gift;
@@ -73,7 +73,7 @@ private class GiftRollupRefundTest {
 	 */
 	@IsTest
 	static void aPartiallyRefundedGiftLeavesWhatIsStillHeld() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact ana = [SELECT Id FROM Contact LIMIT 1];
 			Gift__c gift = GivingTestDataFactory.buildGift(ana.Id, 250);
 			insert gift;
@@ -106,7 +106,7 @@ private class GiftRollupRefundTest {
 	 */
 	@IsTest
 	static void aCancelledGiftCountsNowhere() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact ana = [SELECT Id FROM Contact LIMIT 1];
 			Gift__c received = GivingTestDataFactory.buildGift(ana.Id, 250);
 			Gift__c pledged = GivingTestDataFactory.buildGift(ana.Id, 40);

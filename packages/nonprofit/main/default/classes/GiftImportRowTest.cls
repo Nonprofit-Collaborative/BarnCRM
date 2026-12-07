@@ -6,7 +6,7 @@
 private class GiftImportRowTest {
 	@TestSetup
 	static void createTestUser() {
-		TestUsers.adminWith('Giving_Admin');
+		TestUsers.adminWith('Fundraising_Admin');
 	}
 
 	private static GiftImportRow read(Map<String, Map<String, String>> entities) {
@@ -26,7 +26,7 @@ private class GiftImportRowTest {
 
 	@IsTest
 	static void aRowWithNoGiftColumnsCarriesNoGift() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GiftImportRow row = read(
 				new Map<String, Map<String, String>>{ 'Contact1' => new Map<String, String>{ 'LastName' => 'Ramirez' } }
 			);
@@ -37,7 +37,7 @@ private class GiftImportRowTest {
 
 	@IsTest
 	static void readsTheGiftValues() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Map<String, Map<String, String>> entities = gift('$1,250.50', '2026-03-15');
 			entities.get('Gift').remove('Type__c');
 			entities.get('Gift').put('type__c', 'credit card');
@@ -62,7 +62,7 @@ private class GiftImportRowTest {
 
 	@IsTest
 	static void aWorkbookDateWithATimeReads() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Assert.areEqual(
 				Date.newInstance(2026, 1, 2),
 				GiftImportRowTest.read(gift('10', '2026-01-02 00:00')).giftDate,
@@ -73,7 +73,7 @@ private class GiftImportRowTest {
 
 	@IsTest
 	static void refusesWhatItCannotRead() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Map<String, String> refusals = new Map<String, String>{
 				'no amount' => read(gift(null, '2026-03-15')).error,
 				'bad amount' => read(gift('ten', '2026-03-15')).error,
@@ -123,7 +123,7 @@ private class GiftImportRowTest {
 
 	@IsTest
 	static void aFundOrACreditWithoutAGiftIsRefused() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GiftImportRow row = read(
 				new Map<String, Map<String, String>>{ 'Allocation' => new Map<String, String>{ 'Fund' => 'General' } }
 			);
@@ -137,7 +137,7 @@ private class GiftImportRowTest {
 
 	@IsTest
 	static void theFieldsThePackageWritesAreNotTakenFromAFile() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Map<String, Map<String, String>> entities = gift('10', '2026-03-15');
 			entities.get('Gift').put('Status__c', 'Refunded');
 			entities.get('Gift').put('Receipt_Number__c', 'R-1');
@@ -154,7 +154,7 @@ private class GiftImportRowTest {
 
 	@IsTest
 	static void oneFundIsTheWholeGift() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Map<String, Map<String, String>> entities = gift('10', '2026-03-15');
 			entities.put('Allocation', new Map<String, String>{ 'Fund' => 'General' });
 
@@ -167,7 +167,7 @@ private class GiftImportRowTest {
 
 	@IsTest
 	static void aSplitIsReadInOrderAndMustAddUp() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Map<String, Map<String, String>> entities = gift('100', '2026-03-15');
 			entities.put(
 				'Allocation',
@@ -215,7 +215,7 @@ private class GiftImportRowTest {
 
 	@IsTest
 	static void valuesReadAsTheirFieldsTypes() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Map<String, Map<String, String>> entities = gift('10', '2026-03-15');
 			entities.get('Gift').put('Fair_Market_Value__c', '8.00');
 			GiftImportRow row = read(entities);

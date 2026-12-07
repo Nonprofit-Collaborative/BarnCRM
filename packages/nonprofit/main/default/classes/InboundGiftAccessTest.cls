@@ -18,7 +18,7 @@ private class InboundGiftAccessTest {
 
 	@TestSetup
 	static void setup() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			User integration = TestDataFactory.createUser('InboundOnly', new List<String>{ 'Inbound_Gifts' });
 			TestDataFactory.pausedSettings(1);
 			insert new List<Fund__c>{
@@ -84,7 +84,7 @@ private class InboundGiftAccessTest {
 
 	@IsTest
 	static void theRestEndpointRecordsADesignatedGiftAndAnswersAResend() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			String body =
 				'{"externalId":"stripe:ch_access","amount":50,"paymentMethod":"Card",' +
 				'"donorEmail":"' +
@@ -137,7 +137,7 @@ private class InboundGiftAccessTest {
 
 	@IsTest
 	static void aGiftIsRecordedWhileAcknowledgmentRulesAreOn() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			ModuleSettings.setForTest('Giving_Acknowledgments_Enabled', true);
 			insert new Thank_You_Rule__c(
 				Name = 'First gifts by letter',
@@ -164,7 +164,7 @@ private class InboundGiftAccessTest {
 
 	@IsTest
 	static void theFlowActionRecordsAnOrganizationsGiftToTheDefaultFund() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			InboundGift grant = new InboundGift();
 			grant.externalId = 'daf:access';
 			grant.amount = 2500;

@@ -17,7 +17,7 @@ private class AccountingExportServiceTest {
 
 	@TestSetup
 	static void setup() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			TestDataFactory.pausedSettings(1);
 			Fund__c general = new Fund__c(
 				Name = 'General Fund',
@@ -105,7 +105,7 @@ private class AccountingExportServiceTest {
 
 	@IsTest
 	static void theMonthIsOneRowPerFundWithRefundsNegativeAndNothingLeftOut() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			AccountingExportService.ExportFile file = AccountingExportService.build(
 				AUGUST_FIRST,
 				AUGUST_LAST,
@@ -143,7 +143,7 @@ private class AccountingExportServiceTest {
 
 	@IsTest
 	static void oneFundAndOneMethodNarrowTheFile() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Id building = [SELECT Id FROM Fund__c WHERE Name = 'Building Fund'].Id;
 			AccountingExportService.ExportFile byFund = AccountingExportService.build(
 				AUGUST_FIRST,
@@ -169,7 +169,7 @@ private class AccountingExportServiceTest {
 
 	@IsTest
 	static void aRangeOverTheRowLimitIsRefusedInWords() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			AccountingExportService.maxRows = 4;
 			String refusal;
 			try {
@@ -193,7 +193,7 @@ private class AccountingExportServiceTest {
 
 	@IsTest
 	static void anEmptyRangeHasNoFile() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			AccountingExportService.ExportFile file = AccountingExportService.build(
 				Date.newInstance(2030, 1, 1),
 				Date.newInstance(2030, 1, 7),
@@ -209,7 +209,7 @@ private class AccountingExportServiceTest {
 
 	@IsTest
 	static void aBadRequestIsRefusedInWords() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Id notAFund = [SELECT Id FROM Contact LIMIT 1].Id;
 			Map<String, List<Object>> cases = new Map<String, List<Object>>{
 				BarnHelp.text('Giving', 'Mirror_AccountingExport_ErrorDatesRequired') => new List<Object>{
@@ -257,8 +257,8 @@ private class AccountingExportServiceTest {
 
 	@IsTest
 	static void theFileHoldsOnlyTheGiftsThePersonCanSee() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
-			User jen = TestDataFactory.createUser('Jen', new List<String>{ 'BarnCRM_Read_Only', 'Giving_Read_Only' });
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
+			User jen = TestDataFactory.createUser('Jen', new List<String>{ 'BarnCRM_Read_Only', 'Fundraising_Read_Only' });
 			AccountingExportService.ExportFile file;
 			System.runAs(jen) {
 				file = AccountingExportService.build(AUGUST_FIRST, AUGUST_LAST, null, null, false);
@@ -270,7 +270,7 @@ private class AccountingExportServiceTest {
 
 	@IsTest
 	static void aCellIsQuotedOnlyWhenItMustBe() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Assert.areEqual('', AccountingExportService.text(null));
 			Assert.areEqual('Plain', AccountingExportService.text('Plain'));
 			Assert.areEqual('"a,b"', AccountingExportService.text('a,b'));
@@ -282,7 +282,7 @@ private class AccountingExportServiceTest {
 
 	@IsTest
 	static void thePageNeedsTheAccountingExportPermissionSet() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			String exportRefusal;
 			String markRefusal;
 			try {
@@ -307,7 +307,7 @@ private class AccountingExportServiceTest {
 
 	@IsTest
 	static void thePageGetsItsFileAndItsWords() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			User jen = bookkeeperOwningAugust();
 			System.runAs(jen) {
 				assertPageGetsItsFileAndItsWords();
@@ -365,7 +365,7 @@ private class AccountingExportServiceTest {
 		return owningAugust(
 			TestDataFactory.createUser(
 				'Jen',
-				new List<String>{ 'BarnCRM_Read_Only', 'Giving_Read_Only', 'Accounting_Export' }
+				new List<String>{ 'BarnCRM_Read_Only', 'Fundraising_Read_Only', 'Accounting_Export' }
 			)
 		);
 	}
@@ -381,7 +381,7 @@ private class AccountingExportServiceTest {
 
 	@IsTest
 	static void accountingExportAloneBuildsTheFile() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			User jen = owningAugust(TestDataFactory.createUser('Jen', new List<String>{ 'Accounting_Export' }));
 			System.runAs(jen) {
 				AccountingExportService.ExportFile file = AccountingExportService.build(
@@ -398,7 +398,7 @@ private class AccountingExportServiceTest {
 
 	@IsTest
 	static void theDownloadedGiftsAreMarkedAndLeftOutOfTheNextFile() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			User jen = bookkeeperOwningAugust();
 			System.runAs(jen) {
 				AccountingExportService.ExportFile file = AccountingExportService.build(
@@ -453,7 +453,7 @@ private class AccountingExportServiceTest {
 
 	@IsTest
 	static void aLateGiftTurnsUpNextTimeAndStopsAStaleMark() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			User jen = bookkeeperOwningAugust();
 			AccountingExportService.ExportFile file;
 			System.runAs(jen) {
@@ -495,7 +495,7 @@ private class AccountingExportServiceTest {
 
 	@IsTest
 	static void aOneFundFileIsNotMarked() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Fund__c building = [SELECT Id FROM Fund__c WHERE Name = 'Building Fund'];
 			try {
 				AccountingExportService.markPosted(AUGUST_FIRST, AUGUST_LAST, building.Id, null, false, null);
@@ -511,9 +511,9 @@ private class AccountingExportServiceTest {
 
 	@IsTest
 	static void markingNeedsPostGifts() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			User reader = owningAugust(
-				TestDataFactory.createUser('Reader', new List<String>{ 'BarnCRM_Read_Only', 'Giving_Read_Only' })
+				TestDataFactory.createUser('Reader', new List<String>{ 'BarnCRM_Read_Only', 'Fundraising_Read_Only' })
 			);
 			System.runAs(reader) {
 				String digest = AccountingExportService.build(AUGUST_FIRST, AUGUST_LAST, null, null, false).digest;
@@ -563,7 +563,7 @@ private class AccountingExportServiceTest {
 
 	@IsTest
 	static void aSwapWithTheSameCountAndTotalStopsTheMark() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			User jen = bookkeeperOwningAugust();
 			String digest = downloadedDigest(jen);
 			System.runAs(everyRecord()) {
@@ -593,7 +593,7 @@ private class AccountingExportServiceTest {
 
 	@IsTest
 	static void anAllocationMovedToAnotherFundStopsTheMark() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			User jen = bookkeeperOwningAugust();
 			String digest = downloadedDigest(jen);
 			System.runAs(everyRecord()) {

@@ -5,12 +5,12 @@
 private class TributeServiceTest {
 	@TestSetup
 	static void createTestUser() {
-		TestUsers.adminWith('Giving_Admin');
+		TestUsers.adminWith('Fundraising_Admin');
 	}
 
 	@IsTest
 	static void savesAMemorialWithATypedHonoreeName() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Gift__c gift = giftFromAna(100);
 
 			Test.startTest();
@@ -29,7 +29,7 @@ private class TributeServiceTest {
 
 	@IsTest
 	static void refusesATributeWithNobodyHonored() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Gift__c gift = giftFromAna(100);
 
 			Test.startTest();
@@ -45,7 +45,7 @@ private class TributeServiceTest {
 
 	@IsTest
 	static void refusesASecondTributeOnOneGift() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Gift__c gift = giftFromAna(100);
 			insert RecognitionTestData.tribute(gift.Id, TributeService.TYPE_IN_HONOR_OF, 'Rosa Garcia');
 
@@ -62,7 +62,7 @@ private class TributeServiceTest {
 
 	@IsTest
 	static void refusesAMemorialThatWouldNotifyTheHonoree() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Gift__c gift = giftFromAna(100);
 			Contact rosa = RecognitionTestData.person('Rosa', 'Garcia', null);
 			rosa.Deceased__c = true;
@@ -86,7 +86,7 @@ private class TributeServiceTest {
 
 	@IsTest
 	static void allowsAMemorialNotifiedToTheFamily() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Gift__c gift = giftFromAna(100);
 			Contact rosa = RecognitionTestData.person('Rosa', 'Garcia', null);
 			rosa.Deceased__c = true;
@@ -107,7 +107,7 @@ private class TributeServiceTest {
 
 	@IsTest
 	static void marksTheNotificationSentAndStampsTheDate() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Gift__c gift = giftFromAna(100);
 			Tribute__c tribute = RecognitionTestData.tribute(gift.Id, TributeService.TYPE_IN_MEMORY_OF, 'Rosa Garcia');
 			tribute.Notification_Recipient_Name__c = 'The Garcia family, 14 Mill Lane';
@@ -129,7 +129,7 @@ private class TributeServiceTest {
 
 	@IsTest
 	static void keepsTheFirstSentDateWhenMarkedAgain() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Gift__c gift = giftFromAna(100);
 			Tribute__c tribute = RecognitionTestData.tribute(gift.Id, TributeService.TYPE_IN_HONOR_OF, 'Rosa Garcia');
 			tribute.Notification_Sent__c = true;
@@ -155,7 +155,7 @@ private class TributeServiceTest {
 
 	@IsTest
 	static void stampsTheDateWhenTheBoxIsTickedOnTheRecord() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Gift__c gift = giftFromAna(100);
 			Tribute__c tribute = RecognitionTestData.tribute(gift.Id, TributeService.TYPE_IN_HONOR_OF, 'Rosa Garcia');
 			insert tribute;
@@ -178,7 +178,7 @@ private class TributeServiceTest {
 
 	@IsTest
 	static void clearsTheGiftMirrorWhenTheTributeIsDeleted() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Gift__c gift = giftFromAna(100);
 			Tribute__c tribute = RecognitionTestData.tribute(gift.Id, TributeService.TYPE_IN_HONOR_OF, 'Rosa Garcia');
 			insert tribute;

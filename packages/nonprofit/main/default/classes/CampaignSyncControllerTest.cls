@@ -6,7 +6,7 @@
 private class CampaignSyncControllerTest {
 	@TestSetup
 	static void createTestUser() {
-		TestUsers.adminWith('Giving_Admin');
+		TestUsers.adminWith('Fundraising_Admin');
 	}
 
 	private static void switchOn(Boolean enabled) {
@@ -23,7 +23,7 @@ private class CampaignSyncControllerTest {
 		System.runAs(TestUsers.setupRunner()) {
 			maria = TestDataFactory.createUserOnTheRunningUsersProfile(
 				'Maria',
-				new List<String>{ 'BarnCRM_Admin', 'Giving_Admin', 'Salesforce_Records_Sync' }
+				new List<String>{ 'BarnCRM_Admin', 'Fundraising_Admin', 'Salesforce_Records_Sync' }
 			);
 			update as system new User(Id = maria.Id, UserPermissionsMarketingUser = true);
 		}
@@ -42,7 +42,7 @@ private class CampaignSyncControllerTest {
 
 	@IsTest
 	static void theStatusCountsTheAppealsWithACampaign() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			switchOn(false);
 			insert new List<Appeal__c>{
 				new Appeal__c(Name = 'Spring appeal', Active__c = true),
@@ -65,7 +65,7 @@ private class CampaignSyncControllerTest {
 
 	@IsTest
 	static void pastTheCapTheCountStopsAndSaysSo() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			switchOn(false);
 			insert new List<Appeal__c>{
 				new Appeal__c(Name = 'Spring appeal', Active__c = true),
@@ -87,7 +87,7 @@ private class CampaignSyncControllerTest {
 
 	@IsTest
 	static void syncAllStartsTheRunForMaria() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			if (!CampaignSyncService.isAvailable()) {
 				return;
 			}
@@ -112,7 +112,7 @@ private class CampaignSyncControllerTest {
 
 	@IsTest
 	static void syncAllIsRefusedInWordsWhileTheSyncIsOff() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			switchOn(false);
 			String message;
 			Test.startTest();
@@ -136,7 +136,7 @@ private class CampaignSyncControllerTest {
 
 	@IsTest
 	static void eachRefusalNamesItsOwnReason() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			CampaignSyncController.Status status = ready();
 			Assert.isNull(CampaignSyncController.refusal(status), 'Everything allows it.');
 			status.running = true;

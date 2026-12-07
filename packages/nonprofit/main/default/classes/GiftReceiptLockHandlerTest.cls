@@ -21,7 +21,7 @@ private without sharing class GiftReceiptLockHandlerTest {
 
 	@TestSetup
 	static void makeData() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.insertDefaultFund();
 			Contact donor = GivingTestDataFactory.insertHouseholdContact('The Nolan Family', 'Ana', 'Nolan');
 			GivingTestDataFactory.insertHouseholdContact('The Okafor Family', 'Ben', 'Okafor');
@@ -79,7 +79,7 @@ private without sharing class GiftReceiptLockHandlerTest {
 	 * administrator grant in the same set.
 	 */
 	private static User userHoldingTheOverride() {
-		User maria = TestDataFactory.createUser('Maria', new List<String>{ 'BarnCRM_Admin', 'Giving_Admin' });
+		User maria = TestDataFactory.createUser('Maria', new List<String>{ 'BarnCRM_Admin', 'Fundraising_Admin' });
 		grantInSetup(maria, true);
 		return maria;
 	}
@@ -160,7 +160,7 @@ private without sharing class GiftReceiptLockHandlerTest {
 
 	@IsTest
 	static void theLockRefusesEachOfTheFourChangesThatWouldContradictTheReceipt() {
-		User admin = TestUsers.adminWith('Giving_Admin');
+		User admin = TestUsers.adminWith('Fundraising_Admin');
 		// Field level security refuses a typed number before any trigger runs, so to reach the
 		// lock behind it the admin is granted the field, without the override.
 		grantInSetup(admin, false);
@@ -213,7 +213,7 @@ private without sharing class GiftReceiptLockHandlerTest {
 
 	@IsTest
 	static void theLockRefusesToDeleteAReceiptedGift() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Gift__c gift = receiptedGift();
 
 			Test.startTest();
@@ -239,7 +239,7 @@ private without sharing class GiftReceiptLockHandlerTest {
 
 	@IsTest
 	static void theLockStillRefusesWhileAllAutomationIsPaused() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			TestDataFactory.pausedSettings(2);
 			AutomationControl.clearCache();
 			Gift__c gift = receiptedGift();
@@ -262,7 +262,7 @@ private without sharing class GiftReceiptLockHandlerTest {
 
 	@IsTest
 	static void theOverridePermissionLetsTheCorrectionThroughAndRecordsIt() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Gift__c gift = receiptedGift();
 			Id otherPerson = otherDonor().Id;
 			User maria = userHoldingTheOverride();
@@ -313,7 +313,7 @@ private without sharing class GiftReceiptLockHandlerTest {
 
 	@IsTest
 	static void theOverridePermissionLetsAReceiptedGiftBeDeletedAndRecordsThat() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Gift__c gift = receiptedGift();
 			User maria = userHoldingTheOverride();
 			handTo(maria, new List<Id>{ gift.Id });
@@ -349,7 +349,7 @@ private without sharing class GiftReceiptLockHandlerTest {
 
 	@IsTest
 	static void theOverrideDoesNotReachTheReversalRefusal() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = otherDonor();
 			Gift__c original = GivingTestDataFactory.buildGift(person.Id, 250);
 			insert original;
@@ -394,12 +394,12 @@ private without sharing class GiftReceiptLockHandlerTest {
 	 * David, who enters the gifts and has no business inventing receipt numbers.
 	 */
 	private static User fundraiser() {
-		return TestDataFactory.createUser('David', new List<String>{ 'BarnCRM_Staff', 'Giving_Staff' });
+		return TestDataFactory.createUser('David', new List<String>{ 'BarnCRM_Staff', 'Fundraising_Staff' });
 	}
 
 	@IsTest
 	static void staffCannotTypeAReceiptNumberOntoAGift() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = otherDonor();
 			Gift__c plain = GivingTestDataFactory.buildGift(person.Id, 120);
 			insert plain;
@@ -449,7 +449,7 @@ private without sharing class GiftReceiptLockHandlerTest {
 
 	@IsTest
 	static void staffCannotCreateAGiftThatAlreadyCarriesAReceiptNumber() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = otherDonor();
 			User david = fundraiser();
 			handTo(david, new List<Id>{ person.Id });
@@ -487,7 +487,7 @@ private without sharing class GiftReceiptLockHandlerTest {
 
 	@IsTest
 	static void theReceiptingFeatureStillWritesTheNumber() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = otherDonor();
 			Gift__c plain = GivingTestDataFactory.buildGift(person.Id, 300);
 			insert plain;
@@ -518,7 +518,7 @@ private without sharing class GiftReceiptLockHandlerTest {
 
 	@IsTest
 	static void theRenumberAllowanceReachesOnlyTheGiftBeingRenumbered() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Gift__c receipted = receiptedGift();
 			Contact person = otherDonor();
 			Gift__c bystander = GivingTestDataFactory.buildGift(person.Id, 75);
@@ -567,7 +567,7 @@ private without sharing class GiftReceiptLockHandlerTest {
 
 	@IsTest
 	static void theOverrideStillRecoversAGiftNumberedByMistake() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			// The administrator grants Edit on Gift Receipt Number in the same temporary permission
 			// set that carries the override permission (the Gifts admin guide says so
 			// step by step), which is what userHoldingTheOverride builds.
@@ -602,7 +602,7 @@ private without sharing class GiftReceiptLockHandlerTest {
 
 	@IsTest
 	static void aGiftWithNoReceiptIsStillAnOrdinaryEditableGift() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = otherDonor();
 			Gift__c plain = GivingTestDataFactory.buildGift(person.Id, 60);
 			insert plain;

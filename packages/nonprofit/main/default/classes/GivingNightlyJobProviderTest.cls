@@ -8,7 +8,7 @@
 private class GivingNightlyJobProviderTest {
 	@TestSetup
 	static void createTestUser() {
-		TestUsers.adminWith('Giving_Admin');
+		TestUsers.adminWith('Fundraising_Admin');
 	}
 
 	private static void noRun() {
@@ -19,7 +19,7 @@ private class GivingNightlyJobProviderTest {
 
 	@IsTest
 	static void listsEightStepsWithTheEmailingOnesShippedOff() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			List<NightlyStep> steps = new GivingNightlyJobProvider().nightlySteps();
 
 			Assert.areEqual(8, steps.size(), 'Five jobs, the acknowledgments and the two gift mirrors.');
@@ -46,7 +46,7 @@ private class GivingNightlyJobProviderTest {
 	/** The shared Nightly Jobs card offers Run Now and shows summaries as the old page did. */
 	@IsTest
 	static void theCardOffersRunNowWhereTheOldPageDidAndShowsEachSummary() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingState.put(new Map<String, Object>{ GivingState.INSTALLMENT_TOP_UP_SUMMARY => '3 payments added' });
 
 			Map<String, NightlyStep> byKey = new Map<String, NightlyStep>();
@@ -82,7 +82,7 @@ private class GivingNightlyJobProviderTest {
 
 	@IsTest
 	static void switchingOneJobLeavesTheOthersAsTheyWere() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			noRun();
 			NightlyJobs.turnOff(GivingScheduler.TOP_UP_JOB_NAME);
 			NightlyJobs.turnOn(GivingScheduler.OVERDUE_JOB_NAME);
@@ -100,7 +100,7 @@ private class GivingNightlyJobProviderTest {
 
 	@IsTest
 	static void theAcknowledgmentAndReminderSwitchesFollowTheirPages() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			noRun();
 			Boolean before = AcknowledgmentScheduler.isScheduled();
 			AcknowledgmentScheduler.start();

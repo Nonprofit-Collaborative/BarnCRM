@@ -14,7 +14,7 @@ private class StewardshipServiceTest {
 	 */
 	@TestSetup
 	static void makeData() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.ensureDefaultFund();
 		}
 	}
@@ -48,7 +48,7 @@ private class StewardshipServiceTest {
 
 	@IsTest
 	static void aFirstGiftStartsThePlanAndLaysOutItsTasks() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Stewardship_Plan_Template__c welcome = template(WELCOME, StewardshipService.EVENT_FIRST_GIFT, null);
 			insert welcome;
 			insert new List<Stewardship_Plan_Step__c>{ step(welcome.Id, 1, 0), step(welcome.Id, 2, 7) };
@@ -87,7 +87,7 @@ private class StewardshipServiceTest {
 
 	@IsTest
 	static void aSecondGiftDoesNotStartTheFirstGiftPlanAgain() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Stewardship_Plan_Template__c welcome = template(WELCOME, StewardshipService.EVENT_FIRST_GIFT, null);
 			insert welcome;
 			insert step(welcome.Id, 1, 0);
@@ -104,7 +104,7 @@ private class StewardshipServiceTest {
 
 	@IsTest
 	static void aGiftUnderTheThresholdStartsNothing() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Stewardship_Plan_Template__c major = template(MAJOR, StewardshipService.EVENT_GIFT_RECEIVED, 1000);
 			insert major;
 			insert step(major.Id, 1, 1);
@@ -124,7 +124,7 @@ private class StewardshipServiceTest {
 
 	@IsTest
 	static void anInactiveTemplateStartsNothing() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Stewardship_Plan_Template__c welcome = template(WELCOME, StewardshipService.EVENT_GIFT_RECEIVED, null);
 			welcome.Active__c = false;
 			insert welcome;
@@ -141,7 +141,7 @@ private class StewardshipServiceTest {
 
 	@IsTest
 	static void theSamePlanWillNotRunTwiceOnOneDonor() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Stewardship_Plan_Template__c major = template(MAJOR, StewardshipService.EVENT_GIFT_RECEIVED, null);
 			insert major;
 			insert step(major.Id, 1, 0);
@@ -158,7 +158,7 @@ private class StewardshipServiceTest {
 
 	@IsTest
 	static void startingByHandRefusesASecondRunAndSaysWhy() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Stewardship_Plan_Template__c major = template(MAJOR, StewardshipService.EVENT_MANUAL, null);
 			insert major;
 			insert step(major.Id, 1, 0);
@@ -184,7 +184,7 @@ private class StewardshipServiceTest {
 
 	@IsTest
 	static void startingByHandNeedsExactlyOneDonor() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Stewardship_Plan_Template__c major = template(MAJOR, StewardshipService.EVENT_MANUAL, null);
 			insert major;
 
@@ -207,7 +207,7 @@ private class StewardshipServiceTest {
 
 	@IsTest
 	static void cancellingAPlanLeavesItsTasksAlone() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Stewardship_Plan_Template__c major = template(MAJOR, StewardshipService.EVENT_MANUAL, null);
 			insert major;
 			insert step(major.Id, 1, 0);
@@ -237,7 +237,7 @@ private class StewardshipServiceTest {
 
 	@IsTest
 	static void twoHundredGiftsStayInsideTheLimits() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Stewardship_Plan_Template__c major = template(MAJOR, StewardshipService.EVENT_GIFT_RECEIVED, null);
 			insert major;
 			insert step(major.Id, 1, 0);

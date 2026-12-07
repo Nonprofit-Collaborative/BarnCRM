@@ -6,12 +6,12 @@
 private class GivingSettingsSavedTest {
 	@TestSetup
 	static void createTestUser() {
-		TestUsers.adminWith('Giving_Admin');
+		TestUsers.adminWith('Fundraising_Admin');
 	}
 
 	@IsTest
 	static void aNewDefaultFundMovesTheFlagAtOnce() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Fund__c general = GivingTestDataFactory.buildFund('General', true);
 			insert general;
 			Fund__c building = GivingTestDataFactory.buildFund('Building', false);
@@ -35,7 +35,7 @@ private class GivingSettingsSavedTest {
 
 	@IsTest
 	static void otherSavesLeaveTheFundsAlone() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Fund__c general = GivingTestDataFactory.buildFund('General', true);
 			insert general;
 			Fund__c building = GivingTestDataFactory.buildFund('Building', false);
@@ -57,7 +57,7 @@ private class GivingSettingsSavedTest {
 
 	@IsTest
 	static void aBlankSettingChangesNothing() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Fund__c general = GivingTestDataFactory.buildFund('General', true);
 			insert general;
 			ModuleSettings.setForTest('Giving_Default_Fund', null);

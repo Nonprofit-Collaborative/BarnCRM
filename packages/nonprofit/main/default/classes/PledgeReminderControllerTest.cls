@@ -5,14 +5,14 @@
 private class PledgeReminderControllerTest {
 	@TestSetup
 	static void setUp() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.insertDefaultFund();
 		}
 	}
 
 	@IsTest
 	static void theDefaultPageSaysOffAndListsStepsWithTheirTemplates() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			insert new List<Pledge_Reminder_Step__c>{
 				PledgeReminderTestData.buildStep('Week late', 7, 'Email', PledgeReminderTestData.TEMPLATE),
 				PledgeReminderTestData.buildStep('Lost', 14, 'Email', 'No_Such_Template'),
@@ -34,7 +34,7 @@ private class PledgeReminderControllerTest {
 
 	@IsTest
 	static void sendingWhileOffIsRefusedInWordsAPersonCanRead() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			AcknowledgmentService.sendPermission = true;
 			try {
 				PledgeReminderController.sendNow();
@@ -47,7 +47,7 @@ private class PledgeReminderControllerTest {
 
 	@IsTest
 	static void theScheduleToggleStartsAndStopsTheNightlyRun() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Test.startTest();
 			Assert.isTrue(PledgeReminderController.setSchedule(true).scheduled);
 			Assert.isFalse(PledgeReminderController.setSchedule(false).scheduled);
@@ -57,7 +57,7 @@ private class PledgeReminderControllerTest {
 
 	@IsTest
 	static void theLetterButtonsReportTheQueueAndTheFile() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			PledgeReminderTestData.enable();
 			insert PledgeReminderTestData.buildStep('Final letter', 7, 'Letter', null);
 			Contact donor = AcknowledgmentTestData.insertDonor('Ada', 'Byron', 'ada@example.org');

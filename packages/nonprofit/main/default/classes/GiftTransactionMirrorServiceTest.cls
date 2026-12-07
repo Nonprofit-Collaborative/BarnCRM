@@ -26,7 +26,7 @@ private class GiftTransactionMirrorServiceTest {
 
 	@TestSetup
 	static void setup() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.ensureDefaultFund();
 			GivingTestDataFactory.insertHouseholdContact('The Garcia Household', 'Luis', 'Garcia');
 		}
@@ -36,7 +36,7 @@ private class GiftTransactionMirrorServiceTest {
 	private static User maria() {
 		return TestDataFactory.createUserOnTheRunningUsersProfile(
 			'Maria',
-			new List<String>{ 'BarnCRM_Admin', 'Giving_Admin', 'Salesforce_Records_Sync' }
+			new List<String>{ 'BarnCRM_Admin', 'Fundraising_Admin', 'Salesforce_Records_Sync' }
 		);
 	}
 

@@ -17,7 +17,7 @@ private class PledgeBalanceTest {
 
 	@TestSetup
 	static void makeData() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.insertDefaultFund();
 			GivingTestDataFactory.insertHouseholdContact('The Nolan Family', 'Ana', 'Nolan');
 			GivingRollupTestData.installShippedRollups();
@@ -77,7 +77,7 @@ private class PledgeBalanceTest {
 	 */
 	@IsTest
 	static void aPledgeEnteredWithoutATotalHasTheFullBalance() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = ana();
 			Commitment__c pledge = pledgeOf(person.Id, 300, 3);
 			Database.insert(pledge, AccessLevel.USER_MODE);
@@ -114,7 +114,7 @@ private class PledgeBalanceTest {
 	 */
 	@IsTest
 	static void aPartialRefundRaisesThePledgeBalance() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = ana();
 			Commitment__c pledge = pledgeOf(person.Id, 100, 3);
 			insert pledge;
@@ -147,7 +147,7 @@ private class PledgeBalanceTest {
 	 */
 	@IsTest
 	static void aFullRefundReopensTheCompletedPledge() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = ana();
 			Commitment__c pledge = pledgeOf(person.Id, 100, 1);
 			insert pledge;

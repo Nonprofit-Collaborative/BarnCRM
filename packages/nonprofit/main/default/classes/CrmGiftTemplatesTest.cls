@@ -24,7 +24,7 @@ private class CrmGiftTemplatesTest {
 
 	@IsTest
 	static void eachTemplateIsCopiedAndMapsWhatAGiftNeeds() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			ImportTemplateService.materializeDefaults();
 			Map<String, Import_Template__c> byKey = new Map<String, Import_Template__c>();
 			for (Import_Template__c copied : [

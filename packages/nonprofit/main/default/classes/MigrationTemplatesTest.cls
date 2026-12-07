@@ -25,7 +25,7 @@ private without sharing class MigrationTemplatesTest {
 
 	@TestSetup
 	static void createTestUser() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			AccountKindsTestData.useRecordTypeTheUserCanUse();
 		}
 	}
@@ -49,7 +49,7 @@ private without sharing class MigrationTemplatesTest {
 	private static String personMode = ImportTemplateService.PERSON_MODE_CONTACTS;
 
 	private static User maria() {
-		return TestDataFactory.createUser('Maria', new List<String>{ 'BarnCRM_Admin', 'Giving_Admin' });
+		return TestDataFactory.createUser('Maria', new List<String>{ 'BarnCRM_Admin', 'Fundraising_Admin' });
 	}
 
 	private static Fund__c fund(String name, Boolean isDefault) {
@@ -200,7 +200,7 @@ private without sharing class MigrationTemplatesTest {
 	 */
 	@IsTest
 	static void theMigrationTemplatesAreCopiedIntoAnOrgThatHasTheGenericOnes() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			TestDataFactory.defaultSettings();
 			Import_Template__c generic = ImportTestDataFactory.template(
 				ImportTestDataFactory.donorMapping(),
@@ -296,7 +296,7 @@ private without sharing class MigrationTemplatesTest {
 	 */
 	@IsTest
 	static void giftTransactionsLoadWithTheirDesignations() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			TestDataFactory.defaultSettings();
 			Contact ana = TestDataFactory.person(
 				new Contact(FirstName = 'Ana', LastName = 'Okafor', Email = 'ana.okafor@example.org')
@@ -369,7 +369,7 @@ private without sharing class MigrationTemplatesTest {
 	/** Sample file npc-undesignated-gifts.csv: gifts with no designation. */
 	@IsTest
 	static void undesignatedGiftsGoToTheDefaultFund() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			TestDataFactory.defaultSettings();
 			fund('General Fund', true);
 			given(
@@ -420,7 +420,7 @@ private without sharing class MigrationTemplatesTest {
 	/** Sample file npc-organization-gifts.csv: a foundation's gift, split in one line. */
 	@IsTest
 	static void organizationGiftsAreGivenByTheOrganization() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			TestDataFactory.defaultSettings();
 			fund('General Fund', true);
 			fund('Scholarships', false);
@@ -462,7 +462,7 @@ private without sharing class MigrationTemplatesTest {
 	/** Sample file npc-person-accounts.csv: two people, each with a household. */
 	@IsTest
 	static void personAccountsBecomePeopleWithTheirDetails() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			TestDataFactory.defaultSettings();
 			given(
 				'npc_person_accounts',
@@ -548,7 +548,7 @@ private without sharing class MigrationTemplatesTest {
 	 */
 	@IsTest
 	static void giftTransactionsFindDonorsAlreadyHeldAsPersonAccounts() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Id personType = OrgShapeDetector.creatablePersonRecordTypeId();
 			if (OrgShapeDetector.hasPersonAccounts() != true || personType == null) {
 				// Not a person accounts org, or none of its person types is given to the
@@ -596,7 +596,7 @@ private without sharing class MigrationTemplatesTest {
 	/** Sample file npsp-contacts.csv: the email addresses, the preferred one, and deceased. */
 	@IsTest
 	static void npspContactsBecomePeopleWithTheirEmailAddresses() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			TestDataFactory.defaultSettings();
 			given(
 				'npsp_contacts',
@@ -692,7 +692,7 @@ private without sharing class MigrationTemplatesTest {
 	 */
 	@IsTest
 	static void npspPaymentsBecomeGiftsWithTheirTributes() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			TestDataFactory.defaultSettings();
 			insert TestDataFactory.person(
 				new Contact(FirstName = 'Ana', LastName = 'Okafor', Email = 'ana.okafor@example.org')
@@ -763,7 +763,7 @@ private without sharing class MigrationTemplatesTest {
 	/** Sample file npsp-organization-payments.csv: a club's payment. */
 	@IsTest
 	static void npspOrganizationPaymentsAreGivenByTheOrganization() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			TestDataFactory.defaultSettings();
 			fund('General Fund', true);
 			Map<String, String> club = payment('a0B-0101', '500.00', '2025-03-03', 'Check');

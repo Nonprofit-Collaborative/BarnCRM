@@ -8,7 +8,7 @@
 private class GiftAllocationSaveTest {
 	@TestSetup
 	static void makeData() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.insertDefaultFund();
 			GivingTestDataFactory.insertHouseholdContact('The Nolan Family', 'Ana', 'Nolan');
 		}
@@ -36,7 +36,7 @@ private class GiftAllocationSaveTest {
 
 	@IsTest
 	static void twoHundredNewGiftsEachGetOneAllocationForTheWholeAmount() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			List<Gift__c> saved = gifts(200, 40);
 			Id fundId = [SELECT Id FROM Fund__c LIMIT 1].Id;
 
@@ -57,7 +57,7 @@ private class GiftAllocationSaveTest {
 
 	@IsTest
 	static void twoHundredAmountChangesEachMoveTheirSingleAllocation() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			List<Gift__c> saved = gifts(200, 40);
 			insert saved;
 			for (Gift__c gift : saved) {
@@ -79,7 +79,7 @@ private class GiftAllocationSaveTest {
 
 	@IsTest
 	static void anAmountChangeOnASplitGiftIsRefused() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Gift__c gift = gifts(1, 100)[0];
 			try {
 				GiftService.suppressDefaultAllocations = true;
@@ -110,7 +110,7 @@ private class GiftAllocationSaveTest {
 
 	@IsTest
 	static void aGiftAndAllocationChangedTogetherStillAddUp() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Gift__c gift = gifts(1, 100)[0];
 			insert gift;
 			Gift_Allocation__c allocation = allocationsOf(new List<Gift__c>{ gift }).get(gift.Id)[0];

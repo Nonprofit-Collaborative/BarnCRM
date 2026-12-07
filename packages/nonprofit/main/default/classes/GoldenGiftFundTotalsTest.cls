@@ -14,7 +14,7 @@
 private class GoldenGiftFundTotalsTest {
 	@TestSetup
 	static void makeData() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.insertDefaultFund();
 			Fund__c building = GivingTestDataFactory.buildFund('Building', false);
 			insert building;
@@ -24,7 +24,7 @@ private class GoldenGiftFundTotalsTest {
 
 	@IsTest
 	static void giftsSplitsAndARefundAddUpOnThePersonTheHouseholdAndEachFund() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact ana = [SELECT Id, AccountId FROM Contact WHERE LastName = 'Nolan' LIMIT 1];
 			Id generalId = [SELECT Id FROM Fund__c WHERE Name = 'General' WITH SYSTEM_MODE LIMIT 1].Id;
 			Id buildingId = [SELECT Id FROM Fund__c WHERE Name = 'Building' WITH SYSTEM_MODE LIMIT 1].Id;

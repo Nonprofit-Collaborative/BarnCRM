@@ -17,7 +17,7 @@ private class DonorLevelControllerTest {
 
 	@TestSetup
 	static void makeData() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			insert new List<Donor_Level__c>{
 				new Donor_Level__c(Name = 'Friend', Minimum_Amount__c = 100, Maximum_Amount__c = 1000),
 				new Donor_Level__c(Name = 'Sustainer', Minimum_Amount__c = 1000, Maximum_Amount__c = 5000),
@@ -34,7 +34,7 @@ private class DonorLevelControllerTest {
 
 	@IsTest
 	static void theLadderComesBackLowestFirstWithItsDonorCounts() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			// The totals are written in system mode, as the rollup engine writes them.
 			insert as system new List<Account>{
 				TestDataFactory.organization(new Account(Name = 'The Nolan Family', Total_Giving__c = 2500)),
@@ -76,7 +76,7 @@ private class DonorLevelControllerTest {
 
 	@IsTest
 	static void aRetiredRungIsStillListedSoNobodyWondersWhereItWent() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Test.startTest();
 			DonorLevelController.LadderModel model = DonorLevelController.getLadder();
 			Test.stopTest();
@@ -92,7 +92,7 @@ private class DonorLevelControllerTest {
 
 	@IsTest
 	static void recalculationStartsAJobAndCanBeSeenToHaveRun() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			insert as system TestDataFactory.organization(
 				new Account(Name = 'The Okafor Family', Total_Giving__c = 4000)
 			);
@@ -118,7 +118,7 @@ private class DonorLevelControllerTest {
 
 	@IsTest
 	static void recalculationIsRefusedWhileLevelsAreOff() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			ModuleSettings.setForTest('Donor_Levels_Enabled', false);
 
 			String message;
@@ -139,7 +139,7 @@ private class DonorLevelControllerTest {
 
 	@IsTest
 	static void aUserWithoutTheSettingsPermissionCannotRecalculate() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			User standard;
 			// A user is setup data, made by an administrator: the test admin cannot see profiles.
 			System.runAs(TestUsers.setupRunner()) {

@@ -21,7 +21,7 @@ private without sharing class OpportunityMirrorUnavailableTest {
 
 	@TestSetup
 	static void setup() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.ensureDefaultFund();
 			GivingTestDataFactory.insertHouseholdContact('The Garcia Household', 'Luis', 'Garcia');
 		}
@@ -37,7 +37,7 @@ private without sharing class OpportunityMirrorUnavailableTest {
 	private static User maria() {
 		return TestDataFactory.createUserOnTheRunningUsersProfile(
 			'Maria',
-			new List<String>{ 'BarnCRM_Admin', 'Giving_Admin', 'Salesforce_Records_Sync' }
+			new List<String>{ 'BarnCRM_Admin', 'Fundraising_Admin', 'Salesforce_Records_Sync' }
 		);
 	}
 
@@ -94,7 +94,7 @@ private without sharing class OpportunityMirrorUnavailableTest {
 
 	@IsTest
 	static void theSeamHidesOpportunity() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			OpportunityMirrorService.unavailableForTest = true;
 
 			Assert.isNull(OpportunityMirrorService.opportunityType(), 'No Opportunity object.');
@@ -113,7 +113,7 @@ private without sharing class OpportunityMirrorUnavailableTest {
 
 	@IsTest
 	static void savingTwoHundredGiftsLinksNothingAndLogsNothing() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			OpportunityMirrorService.unavailableForTest = true;
 			List<Gift__c> gifts = GivingTestDataFactory.buildGifts(luisId(), 200, 25);
 
@@ -133,7 +133,7 @@ private without sharing class OpportunityMirrorUnavailableTest {
 
 	@IsTest
 	static void deletingAGiftThatNamesAnOpportunityWarnsNothing() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			OpportunityMirrorService.unavailableForTest = true;
 			Gift__c given = GivingTestDataFactory.buildGift(luisId(), 40);
 			// Brought in from another system: the value is kept as it was typed.
@@ -152,7 +152,7 @@ private without sharing class OpportunityMirrorUnavailableTest {
 
 	@IsTest
 	static void aRunOfSavedGiftsDoesNothing() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			choose(OpportunityMirrorService.OFF);
 			insert GivingTestDataFactory.buildGifts(luisId(), 3, 20);
 			choose(OpportunityMirrorService.GIFTS_TO_OPPORTUNITIES);
@@ -180,7 +180,7 @@ private without sharing class OpportunityMirrorUnavailableTest {
 
 	@IsTest
 	static void noRunStartsInEitherDirection() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			OpportunityMirrorService.unavailableForTest = true;
 			Id copying;
 			Id making;
@@ -201,7 +201,7 @@ private without sharing class OpportunityMirrorUnavailableTest {
 
 	@IsTest
 	static void thePageSaysUnavailableAndRefusesEveryAction() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			OpportunityMirrorService.unavailableForTest = true;
 			OpportunityMirrorController.Status status;
 			Map<String, String> refusals = new Map<String, String>();
@@ -231,7 +231,7 @@ private without sharing class OpportunityMirrorUnavailableTest {
 
 	@IsTest
 	static void healthCheckReportsNoStaleRun() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			User admin = maria();
 			System.runAs(admin) {
 				OpportunityMirrorSchedulable.schedule();

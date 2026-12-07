@@ -40,7 +40,7 @@
   </values>
   <values>
     <field>Access_By_Role__c</field>
-    <value xsi:type="xsd:string">Advanced_Reporting_Staff=Team_Member,Fundraising_Staff;Advanced_Reporting_Read_Only=Read_Only</value>
+    <value xsi:type="xsd:string">Advanced_Reporting_Staff=Team_Member,Fundraising_Staff_Group;Advanced_Reporting_Read_Only=Read_Only</value>
   </values>
   <values>
     <field>Beta__c</field>

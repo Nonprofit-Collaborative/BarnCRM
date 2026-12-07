@@ -29,7 +29,7 @@ private class RollupPartialSaveTest {
 
 	@TestSetup
 	static void makeData() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.insertDefaultFund();
 			Contact ana = GivingTestDataFactory.insertHouseholdContact('The Nolan Family', 'Ana', 'Nolan');
 			GivingRollupTestData.installShippedRollups();
@@ -101,7 +101,7 @@ private class RollupPartialSaveTest {
 	 */
 	@IsTest
 	static void aDeleteWithRefusedGiftsStillProcessesTheTotals() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.closeBooksThrough(lastClosedDay());
 			List<Gift__c> all = gifts();
 
@@ -117,7 +117,7 @@ private class RollupPartialSaveTest {
 
 	@IsTest
 	static void anInsertWithARefusedGiftStillProcessesTheTotals() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.closeBooksThrough(lastClosedDay());
 			Gift__c intoClosedMonth = GivingTestDataFactory.buildGift(ana().Id, 30);
 			intoClosedMonth.Gift_Date__c = lastClosedDay();
@@ -139,7 +139,7 @@ private class RollupPartialSaveTest {
 
 	@IsTest
 	static void anUpdateWithARefusedGiftStillProcessesTheTotals() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.closeBooksThrough(lastClosedDay());
 			List<Gift__c> all = gifts();
 

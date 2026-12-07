@@ -6,11 +6,11 @@
 private class CommitmentEntryTest {
 	@TestSetup
 	static void createTestUser() {
-		TestUsers.adminWith('Giving_Staff');
+		TestUsers.adminWith('Fundraising_Staff');
 	}
 
 	private static User staff() {
-		return TestUsers.adminWith('Giving_Staff');
+		return TestUsers.adminWith('Fundraising_Staff');
 	}
 
 	private static Contact donor() {

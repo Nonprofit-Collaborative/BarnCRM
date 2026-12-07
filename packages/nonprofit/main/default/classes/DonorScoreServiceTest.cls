@@ -9,7 +9,7 @@
 private class DonorScoreServiceTest {
 	@TestSetup
 	static void makeData() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.insertDefaultFund();
 			GivingTestDataFactory.insertHouseholdContact('The Nolan Family', 'Ana', 'Nolan');
 		}
@@ -31,7 +31,7 @@ private class DonorScoreServiceTest {
 
 	@IsTest
 	static void aSaveThatChangesTheRollupsScoresTheDonorInTheSameSave() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact ana = [SELECT Id FROM Contact LIMIT 1];
 
 			Test.startTest();
@@ -53,7 +53,7 @@ private class DonorScoreServiceTest {
 
 	@IsTest
 	static void aDonorWithNoGiftHasNoScoresAndLosesOnesHeld() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact ana = [SELECT Id FROM Contact LIMIT 1];
 			ana.Last_Gift_Date__c = OrgDate.today();
 			ana.Recent_Gift_Count__c = 1;
@@ -73,7 +73,7 @@ private class DonorScoreServiceTest {
 
 	@IsTest
 	static void theOrganizationsOwnCutoffsReplaceTheDefaults() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			ModuleSettings.setForTest('Donor_Score_Recency_Days', '10,20,30,40');
 			ModuleSettings.setForTest('Donor_Score_Frequency_Gifts', '3,2,1,0.5');
 			ModuleSettings.setForTest('Donor_Score_Monetary_Amount', 'not numbers');
@@ -93,7 +93,7 @@ private class DonorScoreServiceTest {
 
 	@IsTest
 	static void theAutomationSwitchTurnsScoringOff() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			AutomationControl.bypass('Donor_Score_Assignment_Contact');
 			Contact ana = [SELECT Id FROM Contact LIMIT 1];
 			ana.Last_Gift_Date__c = OrgDate.today();
@@ -108,7 +108,7 @@ private class DonorScoreServiceTest {
 
 	@IsTest
 	static void theNightlyPassScoresADonorWhoseDaysMovedWithNoSave() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact ana = [SELECT Id FROM Contact LIMIT 1];
 			ana.Last_Gift_Date__c = OrgDate.today().addDays(-100);
 			ana.Recent_Gift_Count__c = 7;
@@ -129,7 +129,7 @@ private class DonorScoreServiceTest {
 
 	@IsTest
 	static void theShippedRollupsFeedTheScores() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact ana = [SELECT Id FROM Contact LIMIT 1];
 			List<Gift__c> gifts = GivingTestDataFactory.buildGifts(ana.Id, 3, 100);
 			Gift__c old = GivingTestDataFactory.buildGift(ana.Id, 800);

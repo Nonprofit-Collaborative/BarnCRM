@@ -8,16 +8,16 @@
 )
 private class GiftAllocationControllerTest {
 	private static User david() {
-		return TestDataFactory.createUser('David', new List<String>{ 'BarnCRM_Staff', 'Giving_Staff' });
+		return TestDataFactory.createUser('David', new List<String>{ 'BarnCRM_Staff', 'Fundraising_Staff' });
 	}
 
 	private static User jen() {
-		return TestDataFactory.createUser('Jen', new List<String>{ 'BarnCRM_Admin', 'Giving_Admin' });
+		return TestDataFactory.createUser('Jen', new List<String>{ 'BarnCRM_Admin', 'Fundraising_Admin' });
 	}
 
 	@TestSetup
 	static void makeData() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.insertDefaultFund();
 			insert new List<Fund__c>{
 				GivingTestDataFactory.buildFund('Building Fund', false),
@@ -71,7 +71,7 @@ private class GiftAllocationControllerTest {
 
 	@IsTest
 	static void showsTheFundsAndOffersEditFunds() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			System.runAs(david()) {
 				Gift__c saved = gift(200);
 
@@ -90,7 +90,7 @@ private class GiftAllocationControllerTest {
 
 	@IsTest
 	static void davidSplitsAGiftAcrossTwoFundsWithoutDeleting() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			System.runAs(david()) {
 				Gift__c saved = gift(200);
 				Id building = fundNamed('Building Fund');
@@ -113,7 +113,7 @@ private class GiftAllocationControllerTest {
 
 	@IsTest
 	static void aNewFundTakesOverTheRowOfAFundThatLeft() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			System.runAs(david()) {
 				Gift__c saved = gift(90);
 				Id building = fundNamed('Building Fund');
@@ -136,7 +136,7 @@ private class GiftAllocationControllerTest {
 
 	@IsTest
 	static void jenMergesASplitBackIntoOneFund() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			System.runAs(jen()) {
 				Gift__c saved = gift(300);
 				Id building = fundNamed('Building Fund');
@@ -162,7 +162,7 @@ private class GiftAllocationControllerTest {
 	@IsTest
 	static void davidRemovesAFundAsGivingStaff() {
 		// Plan Giving Staff may delete Gift Allocations, so staff correct a split alone.
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			System.runAs(david()) {
 				Gift__c saved = gift(100);
 				saveSplit(
@@ -184,7 +184,7 @@ private class GiftAllocationControllerTest {
 
 	@IsTest
 	static void aSplitThatDoesNotAddUpChangesNothing() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			System.runAs(david()) {
 				Gift__c saved = gift(100);
 				try {
@@ -209,7 +209,7 @@ private class GiftAllocationControllerTest {
 
 	@IsTest
 	static void refusesARowWithNoFundOrTheSameFundTwice() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			System.runAs(david()) {
 				Gift__c saved = gift(100);
 				Id general = defaultFund();
@@ -239,7 +239,7 @@ private class GiftAllocationControllerTest {
 
 	@IsTest
 	static void aPostedGiftKeepsItsFunds() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			System.runAs(jen()) {
 				Gift__c saved = gift(250);
 				GiftPostingService.markPosted(new Set<Id>{ saved.Id });
@@ -264,7 +264,7 @@ private class GiftAllocationControllerTest {
 
 	@IsTest
 	static void aGiftNobodyCanSeeIsNotFound() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			try {
 				GiftAllocationController.getState(null);
 				Assert.fail('No gift');

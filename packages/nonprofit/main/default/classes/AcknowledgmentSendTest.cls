@@ -9,7 +9,7 @@
 private class AcknowledgmentSendTest {
 	@TestSetup
 	static void setUp() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.insertDefaultFund();
 		}
 	}
@@ -47,7 +47,7 @@ private class AcknowledgmentSendTest {
 
 	@IsTest
 	static void aSavedGiftJoinsTheQueueAndAnUnmatchedOneDoesNot() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			AcknowledgmentTestData.enable();
 			Thank_You_Rule__c rule = emailRule();
 			rule.Minimum_Amount__c = 100;
@@ -91,7 +91,7 @@ private class AcknowledgmentSendTest {
 
 	@IsTest
 	static void aChannelNoneRuleTakesGiftsOutOfTheQueue() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			AcknowledgmentTestData.enable();
 			Thank_You_Rule__c silent = AcknowledgmentTestData.buildRule(
 				'Staff campaign',
@@ -116,7 +116,7 @@ private class AcknowledgmentSendTest {
 
 	@IsTest
 	static void aPersonsDoNotAcknowledgeIsNeverOverwritten() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			AcknowledgmentTestData.enable();
 			emailRule();
 			Contact donor = AcknowledgmentTestData.insertDonor('Alan', 'Turing', 'alan@example.org');
@@ -138,7 +138,7 @@ private class AcknowledgmentSendTest {
 
 	@IsTest
 	static void aRuleWhoseTemplateIsGoneSaysWhichRuleToFix() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			AcknowledgmentTestData.enable();
 			insert AcknowledgmentTestData.buildRule(
 				'Spring thanks',
@@ -181,7 +181,7 @@ private class AcknowledgmentSendTest {
 
 	@IsTest
 	static void aSendRecordsWhatWentAndStampsTheGift() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			AcknowledgmentTestData.enable();
 			emailRule();
 			Contact donor = AcknowledgmentTestData.insertDonor('Ada', 'Lovelace', 'ada@example.org');
@@ -234,7 +234,7 @@ private class AcknowledgmentSendTest {
 
 	@IsTest
 	static void aSecondSendOverTheSameQueueSendsNothing() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			AcknowledgmentTestData.enable();
 			emailRule();
 			Contact donor = AcknowledgmentTestData.insertDonor('Ada', 'Lovelace', 'ada@example.org');
@@ -262,7 +262,7 @@ private class AcknowledgmentSendTest {
 
 	@IsTest
 	static void oneFailedSendDoesNotStopTheOthers() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			AcknowledgmentTestData.enable();
 			emailRule();
 			Contact first = AcknowledgmentTestData.insertDonor('Ada', 'Byron', 'ada@example.org');
@@ -317,7 +317,7 @@ private class AcknowledgmentSendTest {
 
 	@IsTest
 	static void aPersonPuttingAGiftBackInTheQueueGetsASecondThankYou() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			AcknowledgmentTestData.enable();
 			emailRule();
 			Contact donor = AcknowledgmentTestData.insertDonor('Ada', 'Lovelace', 'ada@example.org');
@@ -352,7 +352,7 @@ private class AcknowledgmentSendTest {
 
 	@IsTest
 	static void anOrganizationGiftWithNobodyToEmailIsCountedAndLeftAlone() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			AcknowledgmentTestData.enable();
 			emailRule();
 			Account organization = GivingTestDataFactory.insertOrganization('Riverside Trust');
@@ -386,7 +386,7 @@ private class AcknowledgmentSendTest {
 
 	@IsTest
 	static void aDonorWhoOptedOutOfEmailIsNotEmailedAndStaysQueued() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			AcknowledgmentTestData.enable();
 			emailRule();
 			Contact ada = AcknowledgmentTestData.insertDonor('Ada', 'Lovelace', 'ada@example.org');
@@ -438,7 +438,7 @@ private class AcknowledgmentSendTest {
 
 	@IsTest
 	static void nothingIsQueuedWhileTheFeatureIsOff() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			emailRule();
 			Contact donor = AcknowledgmentTestData.insertDonor('Ada', 'Byron', 'ada@example.org');
 

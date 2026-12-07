@@ -6,12 +6,12 @@
 private class SoftCreditServiceTest {
 	@TestSetup
 	static void createTestUser() {
-		TestUsers.adminWith('Giving_Admin');
+		TestUsers.adminWith('Fundraising_Admin');
 	}
 
 	@IsTest
 	static void creditsTheOtherHouseholdMemberInContactMode() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			RecognitionTestData.setAutomaticHouseholdCredits(true);
 			Account garcias = RecognitionTestData.household('The Garcia Family');
 			Contact ana = RecognitionTestData.person('Ana', 'Garcia', garcias.Id);
@@ -36,7 +36,7 @@ private class SoftCreditServiceTest {
 
 	@IsTest
 	static void creditsTheOtherHouseholdMemberInJunctionMode() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			RecognitionTestData.setAutomaticHouseholdCredits(true);
 			RecognitionTestData.useJunctionMembership();
 			Account garcias = RecognitionTestData.household('The Garcia Family');
@@ -58,7 +58,7 @@ private class SoftCreditServiceTest {
 
 	@IsTest
 	static void creditsNobodyWhenTheSettingIsOff() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			RecognitionTestData.setAutomaticHouseholdCredits(false);
 			Account garcias = RecognitionTestData.household('The Garcia Family');
 			Contact ana = RecognitionTestData.person('Ana', 'Garcia', garcias.Id);
@@ -78,7 +78,7 @@ private class SoftCreditServiceTest {
 
 	@IsTest
 	static void removesAutomaticCreditsWhenTheSettingIsTurnedOff() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			RecognitionTestData.setAutomaticHouseholdCredits(true);
 			Account garcias = RecognitionTestData.household('The Garcia Family');
 			Contact ana = RecognitionTestData.person('Ana', 'Garcia', garcias.Id);
@@ -104,7 +104,7 @@ private class SoftCreditServiceTest {
 
 	@IsTest
 	static void peopleJoiningHouseholdsWithNoGiftsQueueNoRecompute() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			RecognitionTestData.setAutomaticHouseholdCredits(true);
 			Id householdType = Schema.SObjectType.Account.getRecordTypeInfosByDeveloperName()
 				.get(RecognitionTestData.HOUSEHOLD_RECORD_TYPE)
@@ -155,7 +155,7 @@ private class SoftCreditServiceTest {
 
 	@IsTest
 	static void creditsTheNewMemberWhenSomebodyJoinsTheHousehold() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			RecognitionTestData.setAutomaticHouseholdCredits(true);
 			Account garcias = RecognitionTestData.household('The Garcia Family');
 			Contact ana = RecognitionTestData.person('Ana', 'Garcia', garcias.Id);
@@ -174,7 +174,7 @@ private class SoftCreditServiceTest {
 
 	@IsTest
 	static void removesTheCreditWhenSomebodyLeavesTheHousehold() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			RecognitionTestData.setAutomaticHouseholdCredits(true);
 			Account garcias = RecognitionTestData.household('The Garcia Family');
 			Account alvarez = RecognitionTestData.household('The Alvarez Family');
@@ -198,7 +198,7 @@ private class SoftCreditServiceTest {
 
 	@IsTest
 	static void recomputesWhenTheAmountChanges() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			RecognitionTestData.setAutomaticHouseholdCredits(true);
 			Account garcias = RecognitionTestData.household('The Garcia Family');
 			Contact ana = RecognitionTestData.person('Ana', 'Garcia', garcias.Id);
@@ -218,7 +218,7 @@ private class SoftCreditServiceTest {
 
 	@IsTest
 	static void movesTheCreditWhenTheDonorChanges() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			RecognitionTestData.setAutomaticHouseholdCredits(true);
 			Account garcias = RecognitionTestData.household('The Garcia Family');
 			Contact ana = RecognitionTestData.person('Ana', 'Garcia', garcias.Id);
@@ -243,7 +243,7 @@ private class SoftCreditServiceTest {
 	 */
 	@IsTest
 	static void keepsCreditsWhenTheGiftIsMarkedRefunded() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			RecognitionTestData.setAutomaticHouseholdCredits(true);
 			Account garcias = RecognitionTestData.household('The Garcia Family');
 			Contact ana = RecognitionTestData.person('Ana', 'Garcia', garcias.Id);
@@ -268,7 +268,7 @@ private class SoftCreditServiceTest {
 	 */
 	@IsTest
 	static void keepsCreditsWhenTheGiftIsWrittenOff() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			RecognitionTestData.setAutomaticHouseholdCredits(true);
 			Account garcias = RecognitionTestData.household('The Garcia Family');
 			Contact ana = RecognitionTestData.person('Ana', 'Garcia', garcias.Id);
@@ -290,7 +290,7 @@ private class SoftCreditServiceTest {
 
 	@IsTest
 	static void aRefundProducesNegativeCredits() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			RecognitionTestData.setAutomaticHouseholdCredits(true);
 			Account garcias = RecognitionTestData.household('The Garcia Family');
 			Contact ana = RecognitionTestData.person('Ana', 'Garcia', garcias.Id);
@@ -317,7 +317,7 @@ private class SoftCreditServiceTest {
 
 	@IsTest
 	static void leavesCreditsEnteredByStaffAlone() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			RecognitionTestData.setAutomaticHouseholdCredits(true);
 			Account garcias = RecognitionTestData.household('The Garcia Family');
 			Contact ana = RecognitionTestData.person('Ana', 'Garcia', garcias.Id);
@@ -339,7 +339,7 @@ private class SoftCreditServiceTest {
 
 	@IsTest
 	static void recomputationIsIdempotent() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			RecognitionTestData.setAutomaticHouseholdCredits(true);
 			Account garcias = RecognitionTestData.household('The Garcia Family');
 			Contact ana = RecognitionTestData.person('Ana', 'Garcia', garcias.Id);
@@ -371,7 +371,7 @@ private class SoftCreditServiceTest {
 	 */
 	@IsTest
 	static void removesTheAutomaticCreditsAndLeavesTheOnesStaffEnteredAlone() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			RecognitionTestData.setAutomaticHouseholdCredits(true);
 			// Putting Ana and Luis in the household queues a recompute of its credits. The
 			// setup runs inside its own start and stop so that recompute has finished before the
@@ -421,7 +421,7 @@ private class SoftCreditServiceTest {
 
 	@IsTest
 	static void creditsTwoHundredGiftsInOneInsert() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			RecognitionTestData.setAutomaticHouseholdCredits(true);
 			GivingTestDataFactory.ensureDefaultFund();
 			Account garcias = RecognitionTestData.household('The Garcia Family');
@@ -447,7 +447,7 @@ private class SoftCreditServiceTest {
 
 	@IsTest
 	static void creditsNobodyForAnOrganizationGift() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			RecognitionTestData.setAutomaticHouseholdCredits(true);
 			Account riverbend = RecognitionTestData.organization('Riverbend Manufacturing');
 
@@ -465,7 +465,7 @@ private class SoftCreditServiceTest {
 
 	@IsTest
 	static void percentAndAmountConvertBothWays() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			System.assertEquals(50, SoftCreditService.percentOf(250, 500), 'Half a gift is fifty percent of it');
 			System.assertEquals(250, SoftCreditService.amountOf(50, 500), 'Fifty percent of a gift is half of it');
 			System.assertEquals(null, SoftCreditService.percentOf(250, 0), 'A gift of nothing has no share');

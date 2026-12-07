@@ -7,7 +7,7 @@
 private class QuickGiftEntryControllerTest {
 	@TestSetup
 	static void createTestUser() {
-		TestUsers.adminWith('Giving_Admin');
+		TestUsers.adminWith('Fundraising_Admin');
 	}
 
 	/** The form sends the gift as JSON text, so the tests do too. */
@@ -62,7 +62,7 @@ private class QuickGiftEntryControllerTest {
 
 	@IsTest
 	static void getDefaultsReturnsTodayTheTypesAndTheOrgDefaults() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Fund__c fund = makeFund();
 			Appeal__c appeal = makeAppeal();
 			setDefaults(fund.Id, appeal.Id);
@@ -86,7 +86,7 @@ private class QuickGiftEntryControllerTest {
 
 	@IsTest
 	static void getDefaultsIgnoresASettingThatNamesARecordThatIsGone() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact notAFund = makeContact();
 			setDefaults(notAFund.Id, null);
 
@@ -101,7 +101,7 @@ private class QuickGiftEntryControllerTest {
 
 	@IsTest
 	static void getDefaultsFallsBackToTheFundCarryingTheDefaultFlag() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Fund__c flagged = makeFund();
 			setDefaults(null, null);
 
@@ -119,7 +119,7 @@ private class QuickGiftEntryControllerTest {
 
 	@IsTest
 	static void savesAGiftFromAPersonWithTheFundThePersonChose() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Fund__c fund = makeFund();
 			Appeal__c appeal = makeAppeal();
 			Contact donor = makeContact();
@@ -161,7 +161,7 @@ private class QuickGiftEntryControllerTest {
 
 	@IsTest
 	static void savesAGiftWhoseDonorIsAnAccount() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Fund__c fund = makeFund();
 			Account donor = makeAccount();
 
@@ -186,7 +186,7 @@ private class QuickGiftEntryControllerTest {
 
 	@IsTest
 	static void leavesTheDefaultAllocationAloneWhenNobodyChoseAFund() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Fund__c fund = makeFund();
 			Contact donor = makeContact();
 
@@ -219,7 +219,7 @@ private class QuickGiftEntryControllerTest {
 
 	@IsTest
 	static void asksForADonorWhenNoneWasChosen() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Test.startTest();
 			QuickGiftEntryController.SaveResult result = saveGift(baseInput());
 			Test.stopTest();
@@ -237,7 +237,7 @@ private class QuickGiftEntryControllerTest {
 
 	@IsTest
 	static void refusesTwoDonorsOnOneGift() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = makeContact();
 			Account organization = makeAccount();
 			QuickGiftEntryController.GiftInput input = baseInput();
@@ -259,7 +259,7 @@ private class QuickGiftEntryControllerTest {
 
 	@IsTest
 	static void refusesAnAmountThatIsNotPositiveAndAMissingDateAndType() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact donor = makeContact();
 			QuickGiftEntryController.GiftInput input = new QuickGiftEntryController.GiftInput();
 			input.donorContactId = donor.Id;
@@ -283,7 +283,7 @@ private class QuickGiftEntryControllerTest {
 
 	@IsTest
 	static void refusesATypeThatIsNotOnTheList() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact donor = makeContact();
 			QuickGiftEntryController.GiftInput input = baseInput();
 			input.donorContactId = donor.Id;
@@ -303,7 +303,7 @@ private class QuickGiftEntryControllerTest {
 
 	@IsTest
 	static void refusesAFundOrAppealThatIsNotOne() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact donor = makeContact();
 			QuickGiftEntryController.GiftInput input = baseInput();
 			input.donorContactId = donor.Id;
@@ -355,7 +355,7 @@ private class QuickGiftEntryControllerTest {
 
 	@IsTest
 	static void offersTheDonorsPaymentAndChoosesTheOnlyMatch() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact donor = makeContact();
 			Scheduled_Payment__c payment = pledgePaymentDueToday(donor.Id);
 
@@ -375,7 +375,7 @@ private class QuickGiftEntryControllerTest {
 
 	@IsTest
 	static void savesAGiftThatPaysTheChosenPayment() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			makeFund();
 			Contact donor = makeContact();
 			Scheduled_Payment__c payment = pledgePaymentDueToday(donor.Id);
@@ -405,7 +405,7 @@ private class QuickGiftEntryControllerTest {
 
 	@IsTest
 	static void refusesAPaymentOfAnotherDonorAndSavesNothing() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			makeFund();
 			Contact donor = makeContact();
 			Contact someoneElse = TestDataFactory.person(new Contact(FirstName = 'Kim', LastName = 'Lee'));
@@ -431,7 +431,7 @@ private class QuickGiftEntryControllerTest {
 
 	@IsTest
 	static void refusesAPaymentForAGiftOfGoods() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact donor = makeContact();
 			Scheduled_Payment__c payment = pledgePaymentDueToday(donor.Id);
 			QuickGiftEntryController.GiftInput input = baseInput();
@@ -454,7 +454,7 @@ private class QuickGiftEntryControllerTest {
 
 	@IsTest
 	static void savesTheTributeWithTheGiftInOneSave() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			makeFund();
 			Contact donor = makeContact();
 			Contact widow = TestDataFactory.person(new Contact(FirstName = 'Elena', LastName = 'Ruiz'));
@@ -485,7 +485,7 @@ private class QuickGiftEntryControllerTest {
 
 	@IsTest
 	static void refusesATributeWithNoTypeOrHonoreeAndSavesNothing() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact donor = makeContact();
 			QuickGiftEntryController.GiftInput input = baseInput();
 			input.donorContactId = donor.Id;
@@ -505,7 +505,7 @@ private class QuickGiftEntryControllerTest {
 
 	@IsTest
 	static void saysWhetherADonorIsAPersonOrAnOrganization() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = makeContact();
 			Account organization = makeAccount();
 
@@ -523,7 +523,7 @@ private class QuickGiftEntryControllerTest {
 
 	@IsTest
 	static void savesTheMatchOfAnEmployeesGift() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			makeFund();
 			RecognitionTestData.setAutomaticHouseholdCredits(false);
 			Account garcias = RecognitionTestData.household('The Garcia Family');
@@ -555,7 +555,7 @@ private class QuickGiftEntryControllerTest {
 
 	@IsTest
 	static void refusesAMatchOnAPersonsGift() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact donor = makeContact();
 			QuickGiftEntryController.GiftInput input = baseInput();
 			input.donorContactId = donor.Id;
@@ -582,7 +582,7 @@ private class QuickGiftEntryControllerTest {
 
 	@IsTest
 	static void savesASplitAcrossFundsWithTheGiftInOneSave() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Fund__c annual = makeFund();
 			Fund__c roof = new Fund__c(Name = 'Roof Repair', Active__c = true);
 			insert roof;
@@ -616,7 +616,7 @@ private class QuickGiftEntryControllerTest {
 
 	@IsTest
 	static void refusesASplitThatDoesNotAddUpAndSavesNothing() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Fund__c annual = makeFund();
 			Fund__c roof = new Fund__c(Name = 'Roof Repair', Active__c = true);
 			insert roof;
@@ -644,7 +644,7 @@ private class QuickGiftEntryControllerTest {
 
 	@IsTest
 	static void saysSoWhenNothingArrivedToSave() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Test.startTest();
 			QuickGiftEntryController.SaveResult result = saveGift(null);
 			Test.stopTest();

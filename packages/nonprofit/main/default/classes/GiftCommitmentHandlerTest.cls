@@ -8,7 +8,7 @@ private class GiftCommitmentHandlerTest {
 	 */
 	@TestSetup
 	static void makeData() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.ensureDefaultFund();
 		}
 	}
@@ -53,7 +53,7 @@ private class GiftCommitmentHandlerTest {
 
 	@IsTest
 	static void appliesGiftsOnInsert() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = donor();
 			Commitment__c pledge = pledgeWithSchedule(person.Id);
 			Scheduled_Payment__c first = [
@@ -84,7 +84,7 @@ private class GiftCommitmentHandlerTest {
 	 */
 	@IsTest
 	static void recalculatesWhenAGiftIsRefunded() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = donor();
 			Commitment__c pledge = pledgeWithSchedule(person.Id);
 			Scheduled_Payment__c first = [
@@ -129,7 +129,7 @@ private class GiftCommitmentHandlerTest {
 	 */
 	@IsTest
 	static void aRefundIsNotLinkedToTheNextOpenPayment() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = donor();
 			Commitment__c pledge = pledgeWithSchedule(person.Id);
 			Gift__c gift = giftFor(person.Id, pledge.Id, null, 100);
@@ -155,7 +155,7 @@ private class GiftCommitmentHandlerTest {
 
 	@IsTest
 	static void recalculatesTheInstallmentAGiftLeaves() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = donor();
 			Commitment__c pledge = pledgeWithSchedule(person.Id);
 			List<Scheduled_Payment__c> schedule = [
@@ -196,7 +196,7 @@ private class GiftCommitmentHandlerTest {
 
 	@IsTest
 	static void aDeletedGiftReopensItsPaymentAndThePledgeItCompleted() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = donor();
 			Commitment__c pledge = pledgeWithSchedule(person.Id);
 			List<Gift__c> gifts = new List<Gift__c>();
@@ -231,7 +231,7 @@ private class GiftCommitmentHandlerTest {
 
 	@IsTest
 	static void aGiftLoweredUnpaidOrMovedReopensThePledgeItCompleted() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = donor();
 			List<Commitment__c> pledges = new List<Commitment__c>();
 			List<Gift__c> gifts = new List<Gift__c>();
@@ -268,7 +268,7 @@ private class GiftCommitmentHandlerTest {
 
 	@IsTest
 	static void aPledgeStaffCompletedShortOfItsTotalStaysCompleted() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = donor();
 			Commitment__c pledge = pledgeWithSchedule(person.Id);
 			Scheduled_Payment__c first = [
@@ -297,7 +297,7 @@ private class GiftCommitmentHandlerTest {
 
 	@IsTest
 	static void ignoresAGiftThatHasNothingToDoWithACommitment() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = donor();
 			Gift__c gift = giftFor(person.Id, null, null, 100);
 			insert gift;

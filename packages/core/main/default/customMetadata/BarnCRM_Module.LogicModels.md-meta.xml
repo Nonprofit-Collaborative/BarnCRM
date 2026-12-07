@@ -40,7 +40,7 @@
   </values>
   <values>
     <field>Access_By_Role__c</field>
-    <value xsi:type="xsd:string">Logic_Model_Builder_Staff=Team_Member,Fundraising_Staff;Logic_Model_Builder_Read_Only=Read_Only</value>
+    <value xsi:type="xsd:string">Logic_Model_Builder_Staff=Team_Member,Fundraising_Staff_Group;Logic_Model_Builder_Read_Only=Read_Only</value>
   </values>
   <values>
     <field>Extensions__c</field>

@@ -14,7 +14,7 @@ private class CampaignSyncUnavailableTest {
 
 	@TestSetup
 	static void createTestUser() {
-		TestUsers.adminWith('Giving_Admin');
+		TestUsers.adminWith('Fundraising_Admin');
 	}
 
 	/**
@@ -26,7 +26,7 @@ private class CampaignSyncUnavailableTest {
 		System.runAs(TestUsers.setupRunner()) {
 			maria = TestDataFactory.createUserOnTheRunningUsersProfile(
 				'Maria',
-				new List<String>{ 'BarnCRM_Admin', 'Giving_Admin', 'Salesforce_Records_Sync' }
+				new List<String>{ 'BarnCRM_Admin', 'Fundraising_Admin', 'Salesforce_Records_Sync' }
 			);
 			update as system new User(Id = maria.Id, UserPermissionsMarketingUser = true);
 		}
@@ -49,7 +49,7 @@ private class CampaignSyncUnavailableTest {
 
 	@IsTest
 	static void theSeamHidesCampaign() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			CampaignSyncService.unavailableForTest = true;
 
 			Assert.isNull(CampaignSyncService.campaignType(), 'No Campaign object.');
@@ -60,7 +60,7 @@ private class CampaignSyncUnavailableTest {
 
 	@IsTest
 	static void savingAppealsLinksNothingAndLogsNothing() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			CampaignSyncService.unavailableForTest = true;
 			List<Appeal__c> appeals = new List<Appeal__c>();
 			for (Integer i = 0; i < 200; i++) {
@@ -82,7 +82,7 @@ private class CampaignSyncUnavailableTest {
 
 	@IsTest
 	static void syncAllAppealsDoesNothing() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			insert new List<Appeal__c>{
 				new Appeal__c(Name = 'Spring appeal', Active__c = true),
 				new Appeal__c(Name = 'Gala', Active__c = true)
@@ -103,7 +103,7 @@ private class CampaignSyncUnavailableTest {
 
 	@IsTest
 	static void thePageSaysUnavailableAndRefusesSyncAll() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			CampaignSyncService.unavailableForTest = true;
 			CampaignSyncController.Status status;
 			String refusal;

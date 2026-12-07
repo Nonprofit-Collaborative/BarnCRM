@@ -7,11 +7,11 @@
 private class GiftImportRunStateTest {
 	@TestSetup
 	static void createTestUser() {
-		TestUsers.adminWith('Giving_Admin');
+		TestUsers.adminWith('Fundraising_Admin');
 	}
 
 	private static User maria() {
-		return TestDataFactory.createUser('Maria', new List<String>{ 'BarnCRM_Admin', 'Giving_Admin' });
+		return TestDataFactory.createUser('Maria', new List<String>{ 'BarnCRM_Admin', 'Fundraising_Admin' });
 	}
 
 	/** Runs each row as a chunk of its own, the state carried between them as the batch does. */
@@ -37,7 +37,7 @@ private class GiftImportRunStateTest {
 
 	@IsTest
 	static void aDryRunChunkCarriesAndAsksTheSameHoweverManyExternalIdsCameBefore() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			TestDataFactory.defaultSettings();
 			insert new Fund__c(Name = 'General', Active__c = true, Is_Default__c = true);
 			insert TestDataFactory.person(new Contact(LastName = 'Ramirez', Email = 'ana@example.org'));
@@ -126,7 +126,7 @@ private class GiftImportRunStateTest {
 
 	@IsTest
 	static void aRepeatInALaterChunkIsMatchedInTheDryRunAsInTheCommit() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			TestDataFactory.defaultSettings();
 			insert new Fund__c(Name = 'General', Active__c = true, Is_Default__c = true);
 			// Ana is already here, so each row's status is its gift's alone.
@@ -198,7 +198,7 @@ private class GiftImportRunStateTest {
 
 	@IsTest
 	static void aStateItDidNotWriteCarriesNothing() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			ImportEntityProcessors.carriedState = 'not a state';
 			GiftImportRunState state = GiftImportRunState.carried();
 			Assert.isTrue(state.claimedInstallments.isEmpty(), 'No payments.');
@@ -220,7 +220,7 @@ private class GiftImportRunStateTest {
 
 	@IsTest
 	static void theMatchingValuesAreReadWithoutTheRestOfTheState() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			ImportEntityProcessors.carriedState = null;
 			Assert.isNull(GiftImportRunState.carriedSettings(), 'Nothing carried yet.');
 			GiftImportRunState state = GiftImportRunState.carried();

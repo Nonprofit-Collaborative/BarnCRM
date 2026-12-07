@@ -19,8 +19,8 @@ private class GiftImportProcessorTest {
 
 	@TestSetup
 	static void createTestUser() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
-			User maria = TestDataFactory.createUser('Maria', new List<String>{ 'BarnCRM_Admin', 'Giving_Admin' });
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
+			User maria = TestDataFactory.createUser('Maria', new List<String>{ 'BarnCRM_Admin', 'Fundraising_Admin' });
 			fund('General', null, true);
 			// As Maria, who runs the imports: her profile, not the admin's, decides which
 			// record type for organizations she can use.
@@ -411,12 +411,12 @@ private class GiftImportProcessorTest {
 
 	@IsTest
 	static void anImporterWhoCannotDeleteGiftsIsRefusedBeforeAnythingIsWritten() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			given(
 				new List<String>{ 'Gift.Amount__c', 'Gift.Gift_Date__c' },
 				new List<List<String>>{ new List<String>{ '10', '2026-03-15' } }
 			);
-			User staff = TestDataFactory.createUser('Staff', new List<String>{ 'BarnCRM_Admin', 'Giving_Staff' });
+			User staff = TestDataFactory.createUser('Staff', new List<String>{ 'BarnCRM_Admin', 'Fundraising_Staff' });
 			ImportRowProcessor.Outcome outcome;
 
 			System.runAs(staff) {
@@ -600,7 +600,7 @@ private class GiftImportProcessorTest {
 
 	@IsTest
 	static void giftsThatCannotBeUndoneAreLoggedInOneStatement() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			// Gift ids that name no gift: deleting them fails, row by row.
 			String prefix = Gift__c.SObjectType.getDescribe(SObjectDescribeOptions.DEFERRED).getKeyPrefix();
 			List<GiftImportRow> gifts = new List<GiftImportRow>();

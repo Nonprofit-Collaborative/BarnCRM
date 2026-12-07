@@ -10,7 +10,7 @@ private class CommitmentTriggerHandlerTest {
 	 */
 	@TestSetup
 	static void makeData() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.ensureDefaultFund();
 		}
 	}
@@ -36,7 +36,7 @@ private class CommitmentTriggerHandlerTest {
 
 	@IsTest
 	static void derivesTheHouseholdFromTheDonor() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = donor();
 			Commitment__c pledge = pledgeFor(person.Id);
 
@@ -63,7 +63,7 @@ private class CommitmentTriggerHandlerTest {
 
 	@IsTest
 	static void generatesTheScheduleAfterInsert() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = donor();
 			Commitment__c pledge = pledgeFor(person.Id);
 			insert pledge;
@@ -82,7 +82,7 @@ private class CommitmentTriggerHandlerTest {
 
 	@IsTest
 	static void rebuildsTheScheduleWhenTheFrequencyChanges() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = donor();
 			Commitment__c pledge = pledgeFor(person.Id);
 			insert pledge;
@@ -112,7 +112,7 @@ private class CommitmentTriggerHandlerTest {
 
 	@IsTest
 	static void blocksDeletingACommitmentThatHasBeenPaid() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = donor();
 			Commitment__c pledge = pledgeFor(person.Id);
 			insert pledge;
@@ -149,7 +149,7 @@ private class CommitmentTriggerHandlerTest {
 
 	@IsTest
 	static void blocksDeletingAnInstallmentThatHasBeenPaid() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = donor();
 			Commitment__c pledge = pledgeFor(person.Id);
 			insert pledge;
@@ -186,7 +186,7 @@ private class CommitmentTriggerHandlerTest {
 
 	@IsTest
 	static void deletesACommitmentNothingHasBeenPaidAgainst() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = donor();
 			Commitment__c pledge = pledgeFor(person.Id);
 			insert pledge;
@@ -211,7 +211,7 @@ private class CommitmentTriggerHandlerTest {
 	 */
 	@IsTest
 	static void fillsTheExpectedTotalOfPledgesSavedWithoutOne() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = donor();
 			List<Commitment__c> pledges = new List<Commitment__c>();
 			for (Integer i = 0; i < 200; i++) {
@@ -264,7 +264,7 @@ private class CommitmentTriggerHandlerTest {
 	 */
 	@IsTest
 	static void refusesAPledgeWhoseLastPaymentWouldBeZeroOrLess() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = donor();
 			Commitment__c zero = pledgeFor(person.Id);
 			zero.Expected_Total__c = 200;

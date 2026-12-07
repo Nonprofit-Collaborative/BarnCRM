@@ -16,7 +16,7 @@ private class GiftInKindTest {
 
 	@TestSetup
 	static void makeData() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.insertDefaultFund();
 			Contact donor = GivingTestDataFactory.insertHouseholdContact('The Ferreira Family', 'Ines', 'Ferreira');
 			Gift__c gift = GivingTestDataFactory.buildGift(donor.Id, 0);
@@ -56,7 +56,7 @@ private class GiftInKindTest {
 	 */
 	@IsTest
 	static void anInKindGiftIsSavedWithNoAmountAndItsWorthOnFairMarketValue() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Gift__c gift = receiptedGift();
 
 			Assert.areEqual(
@@ -95,7 +95,7 @@ private class GiftInKindTest {
 	 */
 	@IsTest
 	static void theReceiptLockRefusesAChangeToTheDescriptionOfWhatWasGiven() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Gift__c gift = receiptedGift();
 
 			Test.startTest();
@@ -121,7 +121,7 @@ private class GiftInKindTest {
 	 */
 	@IsTest
 	static void theReceiptLockLeavesTheFairMarketValueEditable() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Gift__c gift = receiptedGift();
 
 			Test.startTest();
@@ -143,7 +143,7 @@ private class GiftInKindTest {
 	 */
 	@IsTest
 	static void quickEntryRefusesAnInKindGiftWithNoDescriptionAndAsksForNoAmount() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			QuickGiftEntryController.GiftInput input = new QuickGiftEntryController.GiftInput();
 			input.donorContactId = [SELECT Id FROM Contact LIMIT 1].Id;
 			input.giftDate = Date.today();
@@ -176,7 +176,7 @@ private class GiftInKindTest {
 	/** A negative worth is not a worth. */
 	@IsTest
 	static void quickEntryRefusesANegativeFairMarketValue() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			QuickGiftEntryController.GiftInput input = new QuickGiftEntryController.GiftInput();
 			input.donorContactId = [SELECT Id FROM Contact LIMIT 1].Id;
 			input.giftDate = Date.today();
@@ -205,7 +205,7 @@ private class GiftInKindTest {
 	 */
 	@IsTest
 	static void quickEntryBuildsAnInKindGiftWithNoAmountAndClearsTheFieldsOnACashGift() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Id donorId = [SELECT Id FROM Contact LIMIT 1].Id;
 
 			QuickGiftEntryController.GiftInput goods = new QuickGiftEntryController.GiftInput();

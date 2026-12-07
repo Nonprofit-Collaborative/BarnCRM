@@ -7,7 +7,7 @@
 private class GivingPersonErasureExtensionTest {
 	private static User eraser() {
 		return TestUsers.withPermissionSets(
-			new List<String>{ TestUsers.CORE_ADMIN, 'Giving_Admin', 'BarnCRM_Erase_People' }
+			new List<String>{ TestUsers.CORE_ADMIN, 'Fundraising_Admin', 'BarnCRM_Erase_People' }
 		);
 	}
 

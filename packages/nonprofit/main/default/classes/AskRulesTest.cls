@@ -6,12 +6,12 @@
 private class AskRulesTest {
 	@TestSetup
 	static void createTestUsers() {
-		TestUsers.adminWith('Giving_Staff');
-		TestUsers.adminWith('Giving_Admin');
+		TestUsers.adminWith('Fundraising_Staff');
+		TestUsers.adminWith('Fundraising_Admin');
 	}
 
 	private static User staff() {
-		return TestUsers.adminWith('Giving_Staff');
+		return TestUsers.adminWith('Fundraising_Staff');
 	}
 
 	/** The administrator's setting, as if a settings save had deployed it. */
@@ -118,7 +118,7 @@ private class AskRulesTest {
 			Contact donor = person();
 			Ask__c ask = new Ask__c(Donor_Contact__c = donor.Id, Stage_Changed_Date__c = System.today().addDays(-30));
 			// Imported history: a Giving admin's import sets the stage date, which staff only read.
-			System.runAs(TestUsers.adminWith('Giving_Admin')) {
+			System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 				insert ask;
 			}
 			Assert.areEqual(
@@ -193,7 +193,7 @@ private class AskRulesTest {
 			Ask__c ask = new Ask__c(Donor_Account__c = organization.Id);
 			insert ask;
 			// The donor goes; the lookup clears and the ask stays.
-			System.runAs(TestUsers.adminWith('Giving_Admin')) {
+			System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 				Database.delete(organization.Id, true, AccessLevel.SYSTEM_MODE);
 			}
 

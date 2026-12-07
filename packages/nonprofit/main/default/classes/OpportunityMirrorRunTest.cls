@@ -14,14 +14,14 @@ private without sharing class OpportunityMirrorRunTest {
 
 	@TestSetup
 	static void setup() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.ensureDefaultFund();
 			GivingTestDataFactory.insertHouseholdContact('The Garcia Household', 'Luis', 'Garcia');
 		}
 		// Built once for the class rather than in every test that runs as her.
 		TestDataFactory.createUserOnTheRunningUsersProfile(
 			'Maria',
-			new List<String>{ 'BarnCRM_Admin', 'Giving_Admin', 'Salesforce_Records_Sync' }
+			new List<String>{ 'BarnCRM_Admin', 'Fundraising_Admin', 'Salesforce_Records_Sync' }
 		);
 	}
 
@@ -106,7 +106,7 @@ private without sharing class OpportunityMirrorRunTest {
 
 	@IsTest
 	static void aRunWhileAutomationIsPausedDoesNothingAndSaysSoOnce() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			giftsBeforeTheMirror(3);
 			User admin = maria();
 			Test.startTest();
@@ -129,7 +129,7 @@ private without sharing class OpportunityMirrorRunTest {
 
 	@IsTest
 	static void aRunSwitchedOffOnTheAutomationPageDoesNothing() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			giftsBeforeTheMirror(3);
 			TestDataFactory.insertAutomationSettings(
 				new Map<String, Boolean>{ OpportunityMirrorService.AUTOMATION_NAME => false }
@@ -152,7 +152,7 @@ private without sharing class OpportunityMirrorRunTest {
 
 	@IsTest
 	static void chunksAfterAPauseOrADirectionChangeAreLeftForTheNextRun() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			List<Gift__c> gifts = giftsBeforeTheMirror(4);
 			if (!OpportunityMirrorService.isAvailable()) {
 				assertNothingMirrored();
@@ -187,7 +187,7 @@ private without sharing class OpportunityMirrorRunTest {
 
 	@IsTest
 	static void aRunIsRecordedAndRechecksLinkedGiftsChangedSinceTheLastOne() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			choose(OpportunityMirrorService.GIFTS_TO_OPPORTUNITIES);
 			User admin = maria();
 			Gift__c given = GivingTestDataFactory.buildGift(luisId(), 100);
@@ -240,7 +240,7 @@ private without sharing class OpportunityMirrorRunTest {
 
 	@IsTest
 	static void aChunkOfTwoHundredIsCopiedAndLinked() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			List<Gift__c> gifts = giftsBeforeTheMirror(200);
 			if (!OpportunityMirrorService.isAvailable()) {
 				assertNothingMirrored();
@@ -263,7 +263,7 @@ private without sharing class OpportunityMirrorRunTest {
 
 	@IsTest
 	static void aRecordTypeTheOrgDoesNotHaveMakesNoGifts() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			opportunitiesToGifts('No_Such_Record_Type');
 			if (!OpportunityMirrorService.isAvailable()) {
 				assertNothingMirrored();
@@ -295,7 +295,7 @@ private without sharing class OpportunityMirrorRunTest {
 
 	@IsTest
 	static void masterInTheRecordTypeListIsLeftOutAndNamedOnce() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			opportunitiesToGifts('Master');
 			if (!OpportunityMirrorService.isAvailable()) {
 				assertNothingMirrored();
@@ -340,7 +340,7 @@ private without sharing class OpportunityMirrorRunTest {
 
 	@IsTest
 	static void onlyADuplicateOnTheLinkItselfIsAnotherRunsGift() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			String link = Gift__c.Opportunity_Id__c.getDescribe().getName();
 			String lookalike = link.removeEndIgnoreCase('__c') + '_Legacy__c';
 			String other = Gift__c.External_Id__c.getDescribe().getName();
@@ -406,7 +406,7 @@ private without sharing class OpportunityMirrorRunTest {
 
 	@IsTest
 	static void anOpportunityMadeIntoAGiftTwiceAtOnceIsCountedUnchanged() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			choose(OpportunityMirrorService.OPPORTUNITIES_TO_GIFTS);
 			if (!OpportunityMirrorService.isAvailable()) {
 				assertNothingMirrored();
@@ -444,7 +444,7 @@ private without sharing class OpportunityMirrorRunTest {
 
 	@IsTest
 	static void theStartDateIsReadInTheOrgTimeZone() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Datetime start = Datetime.newInstanceGmt(2026, 1, 1, 3, 0, 0);
 			ModuleSettings.setForTest('Mirror_Opportunity_Mirror_Start', start);
 			String zone = [SELECT TimeZoneSidKey FROM Organization LIMIT 1].TimeZoneSidKey;

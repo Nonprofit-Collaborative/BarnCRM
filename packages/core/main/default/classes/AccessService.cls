@@ -21,7 +21,7 @@ public with sharing class AccessService {
 	@NamespaceAccessible
 	public static final List<String> ROLE_DEVELOPER_NAMES = new List<String>{
 		ADMIN_ROLE,
-		'Fundraising_Staff',
+		'Fundraising_Staff_Group',
 		'Team_Member',
 		'Read_Only'
 	};

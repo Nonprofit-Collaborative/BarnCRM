@@ -8,7 +8,7 @@
 private class HouseholdSoftCreditRecomputeTest {
 	@TestSetup
 	static void createTestUser() {
-		TestUsers.adminWith('Giving_Admin');
+		TestUsers.adminWith('Fundraising_Admin');
 	}
 
 	/**
@@ -45,7 +45,7 @@ private class HouseholdSoftCreditRecomputeTest {
 
 	@IsTest
 	static void aContactsAccountIsAHouseholdOnlyInContactMode() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Id contactId = Id.valueOf('003000000000001');
 			List<SObject> moved = new List<SObject>{
 				new Contact(Id = contactId, AccountId = Id.valueOf('001000000000001'))
@@ -70,7 +70,7 @@ private class HouseholdSoftCreditRecomputeTest {
 
 	@IsTest
 	static void noHouseholdsQueuesNothing() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Test.startTest();
 			HouseholdSoftCreditRecompute.enqueue(null);
 			HouseholdSoftCreditRecompute.enqueue(new Set<Id>());
@@ -82,7 +82,7 @@ private class HouseholdSoftCreditRecomputeTest {
 
 	@IsTest
 	static void aFewHouseholdsAreRecomputedByOneJob() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Set<Id> households = new Set<Id>(householdsWithGifts(3));
 
 			Test.startTest();
@@ -106,7 +106,7 @@ private class HouseholdSoftCreditRecomputeTest {
 
 	@IsTest
 	static void aBulkLoadOfPeopleIsCappedAtFiftyHouseholdsAndTheRestIsLogged() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Set<Id> households = new Set<Id>(
 				householdsWithGifts(HouseholdSoftCreditRecompute.HOUSEHOLDS_PER_TRANSACTION_CAP + 10)
 			);
@@ -121,7 +121,7 @@ private class HouseholdSoftCreditRecomputeTest {
 
 	@IsTest
 	static void whenNoJobSlotIsLeftTheRecomputeIsDeferredNotThrown() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			List<Id> households = householdsWithGifts(Limits.getLimitQueueableJobs() + 1);
 
 			Test.startTest();
@@ -144,7 +144,7 @@ private class HouseholdSoftCreditRecomputeTest {
 
 	@IsTest
 	static void aJobThatCannotReadTheGiftsLogsAndStillCompletes() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Set<Id> households = new Set<Id>(householdsWithGifts(2));
 			User outsider = TestDataFactory.createUser('NoAccess', new List<String>());
 

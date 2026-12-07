@@ -8,7 +8,7 @@
     <triggerType>CreateAndUpdate</triggerType>
     <userAccessPolicyActions>
         <action>Grant</action>
-        <target>Giving_Read_Only</target>
+        <target>Fundraising_Read_Only</target>
         <type>PermissionSet</type>
     </userAccessPolicyActions>
     <userAccessPolicyFilters>

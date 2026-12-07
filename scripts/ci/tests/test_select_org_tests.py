@@ -110,7 +110,7 @@ class SelectOrgTestsTest(unittest.TestCase):
     def add_metadata_users(self):
         self.write("GiftFieldTest.cls", self.apex_class("GiftFieldTest", "insert new Gift__c(Amount__c = 1);", test_for="ApexClass:Other"))
         self.write("RoleFieldTest.cls", self.apex_class("RoleFieldTest", "c.Household_Role__c = 'Head';", test_for="ApexClass:Other"))
-        self.write("StaffTest.cls", self.apex_class("StaffTest", "TestUsers.standardUserWith('S', new List<String>{ 'Giving_Staff' });", test_for="ApexClass:Other"))
+        self.write("StaffTest.cls", self.apex_class("StaffTest", "TestUsers.standardUserWith('S', new List<String>{ 'Fundraising_Staff' });", test_for="ApexClass:Other"))
         self.write("TestUsers.cls", "@IsTest public class TestUsers { public static final String CORE_ADMIN = 'BarnCRM_Admin'; public static void admin() {} }")
         self.write("AdminTest.cls", self.apex_class("AdminTest", "TestUsers.admin();", test_for="ApexClass:Other"))
         self.write("FlowTest.cls", self.apex_class("FlowTest", "insert new Tribute__c();", test_for="ApexClass:Other"))
@@ -131,7 +131,7 @@ class SelectOrgTestsTest(unittest.TestCase):
 
     def test_a_permission_set_selects_its_tests_and_the_users_of_a_utility_naming_it(self):
         self.add_metadata_users()
-        self.write("Giving_Staff.permissionset-meta.xml", "<PermissionSet/>", folder="packages/giving/main/default/permissionsets")
+        self.write("Fundraising_Staff.permissionset-meta.xml", "<PermissionSet/>", folder="packages/giving/main/default/permissionsets")
         self.write("BarnCRM_Admin.permissionset-meta.xml", "<PermissionSet/>", folder="packages/core/main/default/permissionsets")
         self.commit("change two permission sets")
         self.assertEqual(self.select(), {"SmokeTest", "StaffTest", "AdminTest"})

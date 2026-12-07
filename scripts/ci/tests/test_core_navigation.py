@@ -262,7 +262,7 @@ SETS_THAT_SHOWED_AN_APP = (
     "BarnCRM_Admin BarnCRM_Read_Only BarnCRM_Staff Integration_Builder_Admin Integration_Builder_Viewer "
     "Governance_Hub_Admin Governance_Hub_Read_Only Governance_Hub_Staff Events_Admin Events_Read_Only "
     "Events_Staff Form_Builder_Admin Form_Builder_Read_Only Form_Builder_Staff Grants_Admin Grants_Read_Only "
-    "Grants_Staff Giving_Admin Giving_Read_Only Giving_Staff Memberships_Admin "
+    "Grants_Staff Fundraising_Admin Fundraising_Read_Only Fundraising_Staff Memberships_Admin "
     "Memberships_Read_Only Memberships_Staff Portal_Builder_Admin Programs_Admin Programs_Read_Only "
     "Programs_Staff Projects_Admin Projects_Read_Only Projects_Staff Grantmaking_Admin "
     "Grantmaking_Read_Only Grantmaking_Staff Volunteers_Admin Volunteers_Coordinator "

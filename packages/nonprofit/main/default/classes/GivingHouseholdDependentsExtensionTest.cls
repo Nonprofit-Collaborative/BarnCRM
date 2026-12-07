@@ -12,7 +12,7 @@ private class GivingHouseholdDependentsExtensionTest {
 
 	@TestSetup
 	static void makeData() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			TestDataFactory.defaultSettings();
 			GivingTestDataFactory.insertDefaultFund();
 			insert new List<Contact>{
@@ -29,7 +29,7 @@ private class GivingHouseholdDependentsExtensionTest {
 
 	@IsTest
 	static void aDonorWhoMovesOutLeavesTheirHouseholdAndEveryGiftInPlace() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact ana = person('Ana');
 			Id leftHousehold = ana.AccountId;
 			Id newHousehold = person('Wei').AccountId;
@@ -59,7 +59,7 @@ private class GivingHouseholdDependentsExtensionTest {
 
 	@IsTest
 	static void aHouseholdWithAPledgeAndNoGiftsIsKept() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact sarah = person('Sarah');
 			Id leftHousehold = sarah.AccountId;
 			insert new Commitment__c(
@@ -92,7 +92,7 @@ private class GivingHouseholdDependentsExtensionTest {
 
 	@IsTest
 	static void aHouseholdWithNoGiftsIsStillDeleted() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact sarah = person('Sarah');
 			Id leftHousehold = sarah.AccountId;
 			insert GivingTestDataFactory.buildGifts(person('Ana').Id, 2, 25);
@@ -111,7 +111,7 @@ private class GivingHouseholdDependentsExtensionTest {
 
 	@IsTest
 	static void answersOnlyForTheHouseholdsAskedAbout() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact ana = person('Ana');
 			insert GivingTestDataFactory.buildGift(ana.Id, 25);
 			Id emptyOfGifts = person('Wei').AccountId;

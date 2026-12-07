@@ -12,7 +12,7 @@ private class DonorLevelServiceTest {
 
 	@TestSetup
 	static void makeData() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			insert new List<Donor_Level__c>{
 				new Donor_Level__c(Name = FRIEND, Minimum_Amount__c = 100, Maximum_Amount__c = 1000),
 				new Donor_Level__c(Name = SUSTAINER, Minimum_Amount__c = 1000, Maximum_Amount__c = 5000),
@@ -37,7 +37,7 @@ private class DonorLevelServiceTest {
 
 	@IsTest
 	static void aDonorLandsOnTheHighestRungTheirGivingReaches() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Map<String, Donor_Level__c> rungs = ladderByName();
 			List<Donor_Level__c> ladder = DonorLevelSelector.selectActiveLevels();
 
@@ -61,7 +61,7 @@ private class DonorLevelServiceTest {
 
 	@IsTest
 	static void theMinimumIsInclusiveAndTheMaximumIsExclusive() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Map<String, Donor_Level__c> rungs = ladderByName();
 			List<Donor_Level__c> ladder = DonorLevelSelector.selectActiveLevels();
 
@@ -80,7 +80,7 @@ private class DonorLevelServiceTest {
 
 	@IsTest
 	static void aDonorBelowTheLadderOrWithNoTotalIsOnNoLevel() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			List<Donor_Level__c> ladder = DonorLevelSelector.selectActiveLevels();
 
 			Assert.areEqual(
@@ -98,7 +98,7 @@ private class DonorLevelServiceTest {
 
 	@IsTest
 	static void anInactiveRungHoldsNobodyNew() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Donor_Level__c sustainer = [SELECT Id FROM Donor_Level__c WHERE Name = :SUSTAINER];
 			sustainer.Active__c = false;
 			update sustainer;
@@ -122,7 +122,7 @@ private class DonorLevelServiceTest {
 
 	@IsTest
 	static void overlappingRungsResolveUpwardRatherThanAtRandom() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			insert new Donor_Level__c(Name = 'Overlapping', Minimum_Amount__c = 500, Maximum_Amount__c = 2000);
 			DonorLevelService.clearCache();
 
@@ -137,7 +137,7 @@ private class DonorLevelServiceTest {
 
 	@IsTest
 	static void movingUpKeepsTheLevelLeftBehindAndDatesTheMove() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			turnLevelsOn(DonorLevelService.DEFAULT_SOURCE_FIELD);
 			Map<String, Donor_Level__c> rungs = ladderByName();
 			Account household = TestDataFactory.household(
@@ -171,7 +171,7 @@ private class DonorLevelServiceTest {
 
 	@IsTest
 	static void aRefundThatLowersTheTotalMovesTheDonorDownAndKeepsTheRungTheyLeft() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			turnLevelsOn(DonorLevelService.DEFAULT_SOURCE_FIELD);
 			Map<String, Donor_Level__c> rungs = ladderByName();
 			Contact person = TestDataFactory.person(
@@ -200,7 +200,7 @@ private class DonorLevelServiceTest {
 
 	@IsTest
 	static void placingADonorTwiceChangesNothingTheSecondTime() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			turnLevelsOn(DonorLevelService.DEFAULT_SOURCE_FIELD);
 			Account household = TestDataFactory.household(
 				new Account(Name = 'The Garcia Family', Total_Giving__c = 2500)
@@ -223,7 +223,7 @@ private class DonorLevelServiceTest {
 
 	@IsTest
 	static void nothingIsAssignedOrClearedWhileLevelsAreOff() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			ModuleSettings.setForTest('Donor_Levels_Enabled', false);
 			Donor_Level__c held = [SELECT Id FROM Donor_Level__c WHERE Name = :FRIEND];
 			Account household = TestDataFactory.household(
@@ -243,7 +243,7 @@ private class DonorLevelServiceTest {
 
 	@IsTest
 	static void theSourceDefaultsToLifetimeGivingAndRefusesAFieldWeDoNotShip() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Assert.areEqual(
 				'Total_Giving__c',
 				DonorLevelService.sourceField(),
@@ -268,7 +268,7 @@ private class DonorLevelServiceTest {
 
 	@IsTest
 	static void theFiscalYearSourceMeasuresThisYearRatherThanTheLifetimeTotal() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			turnLevelsOn('Giving_This_Year__c');
 			Map<String, Donor_Level__c> rungs = ladderByName();
 			Account household = TestDataFactory.household(
@@ -287,7 +287,7 @@ private class DonorLevelServiceTest {
 
 	@IsTest
 	static void inASingleCurrencyOrgAmountsAreComparedAsEntered() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			if (UserInfo.isMultiCurrencyOrganization()) {
 				return;
 			}
@@ -314,7 +314,7 @@ private class DonorLevelServiceTest {
 
 	@IsTest
 	static void inAMultiCurrencyOrgTotalsAndRungsAreComparedInTheCorporateCurrency() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Map<String, Donor_Level__c> byName = ladderByName();
 			DonorLevelService.testRates = new Map<String, Decimal>{ 'USD' => 1, 'EUR' => 0.5 };
 			List<Donor_Level__c> rungs = DonorLevelService.inCorporate(

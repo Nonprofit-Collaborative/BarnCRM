@@ -7,7 +7,7 @@
 private class GivingSampleDataCoverageTest {
 	@TestSetup
 	static void createTestUser() {
-		TestUsers.adminWith('Giving_Admin');
+		TestUsers.adminWith('Fundraising_Admin');
 	}
 
 	private static final String PERSON_KEY = 'H001-1';
@@ -86,7 +86,7 @@ private class GivingSampleDataCoverageTest {
 
 	@IsTest
 	static void theModuleIntroducesItselfToTheStatusCard() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingSampleData module = new GivingSampleData();
 
 			Assert.areEqual(GivingSampleData.MODULE_NAME, module.moduleName(), 'Core finds it by name');
@@ -103,7 +103,7 @@ private class GivingSampleDataCoverageTest {
 
 	@IsTest
 	static void thePayloadComesFromTheOverrideOrTheStaticResource() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingSampleData.jsonOverride = payload(1);
 			Assert.areEqual(payload(1), GivingSampleData.getSampleDataJson(), 'The override wins');
 
@@ -125,7 +125,7 @@ private class GivingSampleDataCoverageTest {
 
 	@IsTest
 	static void startingTheLoadRunsTheReferenceDataStageFirst() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			insertSamplePerson();
 			// No gifts, so the first job has no second stage to queue: a platform test refuses a job
 			// that queues another.
@@ -148,7 +148,7 @@ private class GivingSampleDataCoverageTest {
 
 	@IsTest
 	static void everyStageLoadsTheReferenceDataThenTheGifts() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			insertSamplePerson();
 			GivingSampleData.jsonOverride = payload(5);
 			GivingSampleData.LoadStages stages = new GivingSampleData.LoadStages();
@@ -176,7 +176,7 @@ private class GivingSampleDataCoverageTest {
 
 	@IsTest
 	static void twoHundredGiftsLoadInTwoChunks() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			insertSamplePerson();
 			GivingSampleData.jsonOverride = payload(200);
 			GivingSampleData.LoadStages stages = new GivingSampleData.LoadStages();
@@ -198,7 +198,7 @@ private class GivingSampleDataCoverageTest {
 
 	@IsTest
 	static void aPayloadThatCannotBeReadFailsTheStage() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingSampleData.jsonOverride = 'this is not json';
 			Boolean failed = false;
 

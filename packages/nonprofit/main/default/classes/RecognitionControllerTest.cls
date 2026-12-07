@@ -5,12 +5,12 @@
 private class RecognitionControllerTest {
 	@TestSetup
 	static void createTestUser() {
-		TestUsers.adminWith('Giving_Admin');
+		TestUsers.adminWith('Fundraising_Admin');
 	}
 
 	@IsTest
 	static void listsTheCreditsOnAGift() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			RecognitionTestData.setAutomaticHouseholdCredits(true);
 			Account garcias = RecognitionTestData.household('The Garcia Family');
 			Contact ana = RecognitionTestData.person('Ana', 'Garcia', garcias.Id);
@@ -29,7 +29,7 @@ private class RecognitionControllerTest {
 
 	@IsTest
 	static void addsAndRemovesACreditAPersonEntered() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			RecognitionTestData.setAutomaticHouseholdCredits(false);
 			Account garcias = RecognitionTestData.household('The Garcia Family');
 			Contact ana = RecognitionTestData.person('Ana', 'Garcia', garcias.Id);
@@ -56,7 +56,7 @@ private class RecognitionControllerTest {
 
 	@IsTest
 	static void refusesToRemoveAnAutomaticCredit() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			RecognitionTestData.setAutomaticHouseholdCredits(true);
 			Account garcias = RecognitionTestData.household('The Garcia Family');
 			Contact ana = RecognitionTestData.person('Ana', 'Garcia', garcias.Id);
@@ -79,7 +79,7 @@ private class RecognitionControllerTest {
 
 	@IsTest
 	static void refusesACreditWithNoGift() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Test.startTest();
 			Boolean refused = false;
 			try {
@@ -95,7 +95,7 @@ private class RecognitionControllerTest {
 
 	@IsTest
 	static void summarizesATributeAndMarksItSent() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			RecognitionTestData.setAutomaticHouseholdCredits(false);
 			Account garcias = RecognitionTestData.household('The Garcia Family');
 			Contact ana = RecognitionTestData.person('Ana', 'Garcia', garcias.Id);
@@ -119,7 +119,7 @@ private class RecognitionControllerTest {
 
 	@IsTest
 	static void saysWhyThereIsNothingToSendWhenNobodyIsNamedToNotify() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			RecognitionTestData.setAutomaticHouseholdCredits(false);
 			Account garcias = RecognitionTestData.household('The Garcia Family');
 			Contact ana = RecognitionTestData.person('Ana', 'Garcia', garcias.Id);
@@ -144,7 +144,7 @@ private class RecognitionControllerTest {
 
 	@IsTest
 	static void allowsAMemorialToNotifyAnHonoreeWhoIsNotMarkedDeceased() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			RecognitionTestData.setAutomaticHouseholdCredits(false);
 			Account garcias = RecognitionTestData.household('The Garcia Family');
 			Account foundation = RecognitionTestData.organization('The Rosa Garcia Foundation');
@@ -168,7 +168,7 @@ private class RecognitionControllerTest {
 
 	@IsTest
 	static void answersWithNothingWhenAGiftHasNoTribute() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			RecognitionTestData.setAutomaticHouseholdCredits(false);
 			Account garcias = RecognitionTestData.household('The Garcia Family');
 			Contact ana = RecognitionTestData.person('Ana', 'Garcia', garcias.Id);
@@ -184,7 +184,7 @@ private class RecognitionControllerTest {
 
 	@IsTest
 	static void refusesToMarkATributeThatIsNotThere() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Test.startTest();
 			Boolean refused = false;
 			try {

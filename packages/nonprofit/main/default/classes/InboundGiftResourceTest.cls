@@ -8,7 +8,7 @@ private class InboundGiftResourceTest {
 
 	@TestSetup
 	static void setup() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			insert new Fund__c(Name = 'General Fund', Active__c = true, Is_Default__c = true);
 			insert TestDataFactory.person(new Contact(FirstName = 'Luis', LastName = 'Garcia', Email = EMAIL));
 		}
@@ -41,7 +41,7 @@ private class InboundGiftResourceTest {
 
 	@IsTest
 	static void aNewGiftIsCreatedAndASecondSendFindsIt() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Test.startTest();
 			Map<String, Object> first = post(body('stripe:ch_9', 50));
 			Map<String, Object> second = post(body('stripe:ch_9', 50));
@@ -62,7 +62,7 @@ private class InboundGiftResourceTest {
 
 	@IsTest
 	static void badBodiesAndUnknownDonorsGetTheirDocumentedStatus() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Map<String, Object> unknownField = post('{"externalId":"x:1","amount":5,"colour":"red"}');
 			Map<String, Object> missingAmount = post(
 				'{"externalId":"x:2","paymentMethod":"Card","donorEmail":"' + EMAIL + '"}'

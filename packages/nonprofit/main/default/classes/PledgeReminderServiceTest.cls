@@ -11,7 +11,7 @@ private class PledgeReminderServiceTest {
 
 	@TestSetup
 	static void setUp() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.insertDefaultFund();
 		}
 	}
@@ -136,7 +136,7 @@ private class PledgeReminderServiceTest {
 
 	@IsTest
 	static void nothingSendsWhileTheSettingIsOff() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			AcknowledgmentService.sendPermission = true;
 			insert PledgeReminderTestData.buildStep('Overdue', 7, 'Email', PledgeReminderTestData.TEMPLATE);
 			Contact donor = AcknowledgmentTestData.insertDonor('Ada', 'Byron', 'ada@example.org');
@@ -165,7 +165,7 @@ private class PledgeReminderServiceTest {
 
 	@IsTest
 	static void aRunNeedsThePermissionToSend() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			PledgeReminderTestData.enable();
 			AcknowledgmentService.sendPermission = false;
 			try {
@@ -181,7 +181,7 @@ private class PledgeReminderServiceTest {
 
 	@IsTest
 	static void anOverdueInstallmentIsRemindedOnceAndLogged() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			PledgeReminderTestData.enable();
 			Pledge_Reminder_Step__c step = PledgeReminderTestData.buildStep(
 				'Week late',
@@ -240,7 +240,7 @@ private class PledgeReminderServiceTest {
 
 	@IsTest
 	static void aFailedSendIsLoggedAndRetriedByTheNextRun() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			PledgeReminderTestData.enable();
 			insert PledgeReminderTestData.buildStep('Week late', 7, 'Email', PledgeReminderTestData.TEMPLATE);
 			Contact donor = AcknowledgmentTestData.insertDonor('Ada', 'Byron', 'ada@example.org');
@@ -275,7 +275,7 @@ private class PledgeReminderServiceTest {
 
 	@IsTest
 	static void aStepWhoseTemplateIsGoneFailsItsRowAndSaysSo() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			PledgeReminderTestData.enable();
 			insert PledgeReminderTestData.buildStep('Week late', 7, 'Email', 'No_Such_Template');
 			Contact donor = AcknowledgmentTestData.insertDonor('Ada', 'Byron', 'ada@example.org');
@@ -306,7 +306,7 @@ private class PledgeReminderServiceTest {
 
 	@IsTest
 	static void aSendTheWholeCallRefusesFailsEveryRowAndReleasesItsKey() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			PledgeReminderTestData.enable();
 			insert PledgeReminderTestData.buildStep('Week late', 7, 'Email', PledgeReminderTestData.TEMPLATE);
 			Contact donor = AcknowledgmentTestData.insertDonor('Ada', 'Byron', 'ada@example.org');
@@ -332,7 +332,7 @@ private class PledgeReminderServiceTest {
 
 	@IsTest
 	static void aSettleThatFailsStillLeavesNoRowQueued() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			PledgeReminderTestData.enable();
 			insert PledgeReminderTestData.buildStep('Week late', 7, 'Email', PledgeReminderTestData.TEMPLATE);
 			Contact donor = AcknowledgmentTestData.insertDonor('Ada', 'Byron', 'ada@example.org');
@@ -386,7 +386,7 @@ private class PledgeReminderServiceTest {
 
 	@IsTest
 	static void aDonorWithNoEmailAddressGetsALetterInstead() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			PledgeReminderTestData.enable();
 			insert PledgeReminderTestData.buildStep('Week late', 7, 'Email', PledgeReminderTestData.TEMPLATE);
 			Contact donor = AcknowledgmentTestData.insertDonor('Ada', 'Byron', null);
@@ -409,7 +409,7 @@ private class PledgeReminderServiceTest {
 
 	@IsTest
 	static void aDonorWhoOptedOutOfEmailGetsALetterInstead() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			PledgeReminderTestData.enable();
 			insert PledgeReminderTestData.buildStep('Week late', 7, 'Email', PledgeReminderTestData.TEMPLATE);
 			Contact donor = AcknowledgmentTestData.insertDonor('Ada', 'Byron', 'ada@example.org');
@@ -438,7 +438,7 @@ private class PledgeReminderServiceTest {
 
 	@IsTest
 	static void lettersAreFiledThenMarkedSentByAPerson() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			PledgeReminderTestData.enable();
 			insert PledgeReminderTestData.buildStep('Final letter', 7, 'Letter', null);
 			Contact donor = AcknowledgmentTestData.insertDonor('Ada', 'Byron', 'ada@example.org');
@@ -502,7 +502,7 @@ private class PledgeReminderServiceTest {
 
 	@IsTest
 	static void thePreviewCountsWhatTheRunWouldDo() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			PledgeReminderTestData.enable();
 			insert new List<Pledge_Reminder_Step__c>{
 				PledgeReminderTestData.buildStep('Week late', 7, 'Email', PledgeReminderTestData.TEMPLATE)
@@ -520,7 +520,7 @@ private class PledgeReminderServiceTest {
 
 	@IsTest
 	static void theBatchRunsTheWholeWindowAndRecordsTheLastRun() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			PledgeReminderTestData.enable();
 			insert PledgeReminderTestData.buildStep('Week late', 7, 'Email', PledgeReminderTestData.TEMPLATE);
 			Contact donor = AcknowledgmentTestData.insertDonor('Ada', 'Byron', 'ada@example.org');
@@ -541,7 +541,7 @@ private class PledgeReminderServiceTest {
 
 	@IsTest
 	static void theNightlyScheduleStartsStopsAndDoesNothingWhileOff() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Assert.isFalse(PledgeReminderScheduler.isScheduled());
 			Test.startTest();
 			PledgeReminderScheduler.start();

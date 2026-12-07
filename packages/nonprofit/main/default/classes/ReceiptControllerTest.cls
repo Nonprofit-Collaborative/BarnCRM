@@ -9,7 +9,7 @@
 private class ReceiptControllerTest {
 	@TestSetup
 	static void createTestUser() {
-		TestUsers.adminWith('Giving_Admin');
+		TestUsers.adminWith('Fundraising_Admin');
 	}
 
 	private static Gift__c insertGift(String familyName, Decimal amount) {
@@ -66,7 +66,7 @@ private class ReceiptControllerTest {
 
 	@IsTest
 	static void aReceiptIsIssuedVoidedAndReissuedFromTheGiftPage() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			System.runAs(ReceiptTestDataFactory.issuer()) {
 				ReceiptTestDataFactory.setUpReceipting();
 				Gift__c gift = insertGift('Okoye', 120);
@@ -101,7 +101,7 @@ private class ReceiptControllerTest {
 
 	@IsTest
 	static void aReceiptCanBeVoidedWithAReasonOnlyOnce() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			System.runAs(ReceiptTestDataFactory.issuer()) {
 				ReceiptTestDataFactory.setUpReceipting();
 				ReceiptController.ReceiptView issued = ReceiptController.issue(insertGift('Okoye', 80).Id);
@@ -127,7 +127,7 @@ private class ReceiptControllerTest {
 
 	@IsTest
 	static void refusalsReachTheScreenAsTheMessagesTheyAre() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			System.runAs(ReceiptTestDataFactory.issuer()) {
 				ReceiptTestDataFactory.setUpReceipting();
 				Gift__c gift = insertGift('Okoye', 60);
@@ -166,7 +166,7 @@ private class ReceiptControllerTest {
 
 	@IsTest
 	static void theLettersCanBeListedEditedActivatedAndPreviewed() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			System.runAs(ReceiptTestDataFactory.issuer()) {
 				ReceiptTestDataFactory.setUpReceipting();
 				Assert.isTrue(ReceiptController.getCanManageTemplates(), 'This person may manage the letters');
@@ -221,7 +221,7 @@ private class ReceiptControllerTest {
 
 	@IsTest
 	static void letterEditsThatCannotBeSavedAreRefusedInWords() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			System.runAs(ReceiptTestDataFactory.issuer()) {
 				ReceiptTestDataFactory.setUpReceipting();
 				Id perGift = [
@@ -260,7 +260,7 @@ private class ReceiptControllerTest {
 
 	@IsTest
 	static void aStatementRunCanBeStarted() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			System.runAs(ReceiptTestDataFactory.issuer()) {
 				ReceiptTestDataFactory.setUpReceipting();
 
@@ -284,7 +284,7 @@ private class ReceiptControllerTest {
 
 	@IsTest
 	static void aStatementRunNeedsThePermissionToIssue() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			System.runAs(ReceiptTestDataFactory.issuer()) {
 				ReceiptTestDataFactory.setUpReceipting();
 				ReceiptService.issuePermission = false;

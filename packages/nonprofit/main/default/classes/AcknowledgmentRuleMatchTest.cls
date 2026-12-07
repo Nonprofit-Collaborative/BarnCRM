@@ -9,7 +9,7 @@
 private class AcknowledgmentRuleMatchTest {
 	@TestSetup
 	static void createTestUser() {
-		TestUsers.adminWith('Giving_Admin');
+		TestUsers.adminWith('Fundraising_Admin');
 	}
 
 	private static List<Thank_You_Rule__c> ladder() {
@@ -36,7 +36,7 @@ private class AcknowledgmentRuleMatchTest {
 
 	@IsTest
 	static void lowestOrderedMatchingRuleWins() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Gift__c large = giftOf(2500);
 			Gift__c small = giftOf(50);
 
@@ -67,7 +67,7 @@ private class AcknowledgmentRuleMatchTest {
 
 	@IsTest
 	static void bothEndsOfAnAmountRangeAreIncluded() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Thank_You_Rule__c banded = AcknowledgmentTestData.buildRule(
 				'Mid range',
 				10,
@@ -95,7 +95,7 @@ private class AcknowledgmentRuleMatchTest {
 
 	@IsTest
 	static void anEmptyCriterionMatchesEverythingRatherThanNothing() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Thank_You_Rule__c typed = AcknowledgmentTestData.buildRule(
 				'Stock gifts',
 				10,
@@ -130,7 +130,7 @@ private class AcknowledgmentRuleMatchTest {
 
 	@IsTest
 	static void anInactiveRuleMatchesNothing() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			List<Thank_You_Rule__c> rules = ladder();
 			rules[0].Active__c = false;
 
@@ -145,7 +145,7 @@ private class AcknowledgmentRuleMatchTest {
 
 	@IsTest
 	static void aFirstGiftRuleMatchesOnlyTheFirstGift() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Thank_You_Rule__c welcome = AcknowledgmentTestData.buildRule(
 				'Welcome',
 				10,
@@ -177,7 +177,7 @@ private class AcknowledgmentRuleMatchTest {
 
 	@IsTest
 	static void refundsWriteOffsAndPendingGiftsAreOutsideTheFeature() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Gift__c refunded = giftOf(100);
 			refunded.Status__c = 'Refunded';
 			Gift__c pending = giftOf(100);
@@ -205,7 +205,7 @@ private class AcknowledgmentRuleMatchTest {
 
 	@IsTest
 	static void anEarlierGiftIsFoundForEitherKindOfDonor() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = AcknowledgmentTestData.insertDonor('Ada', 'Fitzgerald', 'ada@example.org');
 			Account organization = GivingTestDataFactory.insertOrganization('Riverside Trust');
 			GivingTestDataFactory.insertDefaultFund();

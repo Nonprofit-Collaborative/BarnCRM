@@ -31,7 +31,7 @@ private class NpspGiftsKitTest {
 
 	@IsTest
 	static void eachStepHasItsTemplateAndNamesOnlyWhatItReads() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			String kit = NpspGiftsKit.KIT;
 			ImportTemplateService.materializeDefaults();
 			Map<String, String> targetByStep = new Map<String, String>{
@@ -213,7 +213,7 @@ private class NpspGiftsKitTest {
 	@IsTest
 	static void stepsReadingNpspObjectsAreRefusedWithoutThemAndContactCreditsStage() {
 		System.runAs(TestUsers.withPermissionSets(
-			new List<String>{ TestUsers.CORE_ADMIN, 'Rollup_Builder_Admin', 'Giving_Admin', 'Salesforce_Records_Sync' }
+			new List<String>{ TestUsers.CORE_ADMIN, 'Rollup_Builder_Admin', 'Fundraising_Admin', 'Salesforce_Records_Sync' }
 		)) {
 			NpspGiftsKit extension = new NpspGiftsKit();
 			List<Map<String, Object>> credits = extension.rows('contactCredits', new List<Map<String, Object>>());

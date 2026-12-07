@@ -6,7 +6,7 @@
 private class GiftDonorPanelControllerTest {
 	@TestSetup
 	static void makeData() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.insertDefaultFund();
 			GivingTestDataFactory.insertHouseholdContact('The Nolan Family', 'Ana', 'Nolan');
 		}
@@ -18,7 +18,7 @@ private class GiftDonorPanelControllerTest {
 
 	@IsTest
 	static void aPersonShowsHouseholdRecentGiftsAndOpenPledges() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = ana();
 			List<Gift__c> gifts = new List<Gift__c>();
 			for (Integer daysAgo : new List<Integer>{ 40, 30, 20, 10 }) {
@@ -67,7 +67,7 @@ private class GiftDonorPanelControllerTest {
 
 	@IsTest
 	static void anOrganizationHasNoHouseholdAndAnUnknownIdHasNoPanel() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Account organization = GivingTestDataFactory.insertOrganization('Riverside Foundation');
 			insert GivingTestDataFactory.buildAccountGift(organization.Id, 500);
 
@@ -91,8 +91,8 @@ private class GiftDonorPanelControllerTest {
 	@IsTest
 	static void aGiftOfficerSeesTheirDonorsGift() {
 		User officer;
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
-			officer = TestDataFactory.createUser('Officer', new List<String>{ 'BarnCRM_Staff', 'Giving_Staff' });
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
+			officer = TestDataFactory.createUser('Officer', new List<String>{ 'BarnCRM_Staff', 'Fundraising_Staff' });
 		}
 		GiftDonorPanelController.Panel panel;
 		Test.startTest();

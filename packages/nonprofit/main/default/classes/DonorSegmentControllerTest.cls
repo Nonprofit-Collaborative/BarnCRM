@@ -6,7 +6,7 @@
 private class DonorSegmentControllerTest {
 	@TestSetup
 	static void createTestUser() {
-		TestUsers.adminWith('Giving_Admin');
+		TestUsers.adminWith('Fundraising_Admin');
 	}
 
 	/** A person with giving rollups set as the engine would leave them. */
@@ -33,7 +33,7 @@ private class DonorSegmentControllerTest {
 
 	@IsTest
 	static void everyTemplateBuildsAQueryFindCanRunForPeopleAndOrganizations() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			List<DonorSegmentTemplates.Template> templates = DonorSegmentTemplates.all();
 			Assert.areEqual(7, templates.size(), 'Seven starter templates ship.');
 			for (DonorSegmentTemplates.Template template : templates) {
@@ -67,7 +67,7 @@ private class DonorSegmentControllerTest {
 
 	@IsTest
 	static void aTemplateSavedAsASegmentIsCountedListedAndReplacedByName() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact lapsed = donor('Lapsed', 100, 0);
 			Contact blankThisYear = donor('Blank', 40, null);
 			Contact stillGiving = donor('Giving', 100, 50);
@@ -132,7 +132,7 @@ private class DonorSegmentControllerTest {
 
 	@IsTest
 	static void aFindQueryOfTheSameNameOnAnotherObjectIsNotReplaced() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Saved_Query__c giftSearch = new Saved_Query__c(
 				Name = 'Lapsed',
 				Object_Name__c = 'Gift__c',
@@ -158,7 +158,7 @@ private class DonorSegmentControllerTest {
 
 	@IsTest
 	static void emailExportsLeaveOutWhoCannotBeEmailedAndAllColumnsKeepsTheSegment() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact reachable = donor('Reachable', 100, 0);
 			Contact optedOut = donor('OptedOut', 100, 0);
 			optedOut.HasOptedOutOfEmail = true;
@@ -192,7 +192,7 @@ private class DonorSegmentControllerTest {
 
 	@IsTest
 	static void organizationSegmentsExportAllColumnsOnly() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Account organization = AccountKindsTestData.organization('Acme Foundation');
 			organization.Giving_Last_Year__c = 500;
 			insertDonors(new List<SObject>{ organization });
@@ -230,7 +230,7 @@ private class DonorSegmentControllerTest {
 
 	@IsTest
 	static void whatThePageRefusesItSaysWhy() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Saved_Query__c gifts = new Saved_Query__c(
 				Name = 'Big gifts',
 				Object_Name__c = 'Gift__c',
@@ -269,7 +269,7 @@ private class DonorSegmentControllerTest {
 
 	@IsTest
 	static void withoutFindThePageIsClosed() {
-		User staffOnly = TestUsers.withPermissionSets(new List<String>{ 'BarnCRM_Staff', 'Giving_Staff' });
+		User staffOnly = TestUsers.withPermissionSets(new List<String>{ 'BarnCRM_Staff', 'Fundraising_Staff' });
 		System.runAs(staffOnly) {
 			try {
 				DonorSegmentController.getPage();

@@ -8,7 +8,7 @@
 private class AcknowledgmentControllerTest {
 	@TestSetup
 	static void setUp() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.insertDefaultFund();
 		}
 	}
@@ -32,7 +32,7 @@ private class AcknowledgmentControllerTest {
 
 	@IsTest
 	static void theQueueIsCountedByWhatEachGiftWouldActuallyGet() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			AcknowledgmentTestData.enable();
 			twoRules();
 			Contact donor = AcknowledgmentTestData.insertDonor('Ada', 'Byron', 'ada@example.org');
@@ -70,7 +70,7 @@ private class AcknowledgmentControllerTest {
 
 	@IsTest
 	static void aGiftNoRuleCoversIsCountedAsUnmatchedRatherThanHidden() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			AcknowledgmentTestData.enable();
 			Thank_You_Rule__c narrow = AcknowledgmentTestData.buildRule(
 				'Major gifts only',
@@ -97,7 +97,7 @@ private class AcknowledgmentControllerTest {
 
 	@IsTest
 	static void aRuleNamingATemplateThisOrgDoesNotHaveIsFlagged() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			AcknowledgmentTestData.enable();
 			Thank_You_Rule__c wrong = AcknowledgmentTestData.buildRule(
 				'Typo',
@@ -121,7 +121,7 @@ private class AcknowledgmentControllerTest {
 	/** The page shows the template the way the picker offers it: by its name. */
 	@IsTest
 	static void aRuleShowsItsTemplateByName() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			AcknowledgmentTestData.enable();
 			EmailTemplate shipped = [
 				SELECT Name, DeveloperName
@@ -150,7 +150,7 @@ private class AcknowledgmentControllerTest {
 
 	@IsTest
 	static void aUserWithoutThePermissionIsToldRatherThanRefusedSilently() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			AcknowledgmentTestData.enable();
 			twoRules();
 			AcknowledgmentService.sendPermission = false;
@@ -176,7 +176,7 @@ private class AcknowledgmentControllerTest {
 
 	@IsTest
 	static void thePageSaysWhenTheLastSendFinishedAndWhatItDid() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			AcknowledgmentTestData.enable();
 
 			Test.startTest();
@@ -195,7 +195,7 @@ private class AcknowledgmentControllerTest {
 
 	@IsTest
 	static void theRulesAreRenumberedInTheOrderGiven() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			twoRules();
 			List<Thank_You_Rule__c> rules = [
 				SELECT Id, Name
@@ -219,11 +219,11 @@ private class AcknowledgmentControllerTest {
 	@IsTest
 	static void someoneWhoCannotManageSettingsCannotReorder() {
 		Id ruleId;
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			twoRules();
 			ruleId = [SELECT Id FROM Thank_You_Rule__c WITH SYSTEM_MODE LIMIT 1].Id;
 		}
-		User staff = TestUsers.standardUserWith('AckOrder', new List<String>{ 'Giving_Staff' });
+		User staff = TestUsers.standardUserWith('AckOrder', new List<String>{ 'Fundraising_Staff' });
 		System.runAs(staff) {
 			String message;
 			try {

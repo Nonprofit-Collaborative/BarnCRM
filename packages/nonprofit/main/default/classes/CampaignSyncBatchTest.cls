@@ -14,7 +14,7 @@ private class CampaignSyncBatchTest {
 	static void setup() {
 		// Off while the appeals are made, so none of them has a Campaign yet.
 		ModuleSettings.setForTest('Mirror_Campaign_Sync_Enabled', false);
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Appeal__c parent = new Appeal__c(Name = 'Capital campaign', Active__c = true);
 			insert parent;
 			insert new List<Appeal__c>{
@@ -33,7 +33,7 @@ private class CampaignSyncBatchTest {
 		System.runAs(TestUsers.setupRunner()) {
 			maria = TestDataFactory.createUserOnTheRunningUsersProfile(
 				'Maria',
-				new List<String>{ 'Giving_Admin', 'Salesforce_Records_Sync' }
+				new List<String>{ 'Fundraising_Admin', 'Salesforce_Records_Sync' }
 			);
 			update as system new User(Id = maria.Id, UserPermissionsMarketingUser = true);
 		}
@@ -51,7 +51,7 @@ private class CampaignSyncBatchTest {
 
 	@IsTest
 	static void oneRunGivesEveryAppealItsCampaign() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			CampaignSyncBatch.chainSecondPass = false;
 			Test.startTest();
 			System.runAs(maria()) {
@@ -72,7 +72,7 @@ private class CampaignSyncBatchTest {
 
 	@IsTest
 	static void theSecondPassPutsAChildUnderItsParent() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			if (!CampaignSyncService.isAvailable()) {
 				assertNoAppealLinked();
 				return;
@@ -125,7 +125,7 @@ private class CampaignSyncBatchTest {
 
 	@IsTest
 	static void anAppealThatCannotBeSavedDoesNotCostTheChunkItsLinks() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			if (!CampaignSyncService.isAvailable()) {
 				assertNoAppealLinked();
 				return;
@@ -183,7 +183,7 @@ private class CampaignSyncBatchTest {
 
 	@IsTest
 	static void onlyOneRunAtATimeIsVisibleToThePage() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Assert.isFalse(
 				CampaignSyncSelector.hasRunningJob(CampaignSyncBatch.CLASS_NAME),
 				'Nothing is running before a start.'

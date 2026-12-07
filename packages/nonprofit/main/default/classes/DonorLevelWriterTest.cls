@@ -6,12 +6,12 @@
 private class DonorLevelWriterTest {
 	@TestSetup
 	static void createTestUser() {
-		TestUsers.adminWith('Giving_Admin');
+		TestUsers.adminWith('Fundraising_Admin');
 	}
 
 	@IsTest
 	static void onlyChangedValuesOfChangedRecordsAreWritten() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact still = TestDataFactory.person(new Contact(LastName = 'Nguyen', RFM_Score__c = 3));
 			Contact moved = TestDataFactory.person(new Contact(LastName = 'Okafor', RFM_Score__c = 3));
 			// The score is the nightly pass's to write, in system mode, as here.

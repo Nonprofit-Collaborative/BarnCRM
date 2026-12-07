@@ -5,12 +5,12 @@
 private class SoftCreditTriggerHandlerTest {
 	@TestSetup
 	static void createTestUser() {
-		TestUsers.adminWith('Giving_Admin');
+		TestUsers.adminWith('Fundraising_Admin');
 	}
 
 	@IsTest
 	static void refusesACreditWithNobodyCredited() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Account garcias = RecognitionTestData.household('The Garcia Family');
 			Contact ana = RecognitionTestData.person('Ana', 'Garcia', garcias.Id);
 			Gift__c gift = RecognitionTestData.gift(ana.Id, null, 500);
@@ -28,7 +28,7 @@ private class SoftCreditTriggerHandlerTest {
 
 	@IsTest
 	static void refusesACreditWithTwoPartiesCredited() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Account garcias = RecognitionTestData.household('The Garcia Family');
 			Contact ana = RecognitionTestData.person('Ana', 'Garcia', garcias.Id);
 			Account riverbend = RecognitionTestData.organization('Riverbend Manufacturing');
@@ -53,7 +53,7 @@ private class SoftCreditTriggerHandlerTest {
 
 	@IsTest
 	static void fillsInThePercentFromTheAmount() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Account garcias = RecognitionTestData.household('The Garcia Family');
 			Contact ana = RecognitionTestData.person('Ana', 'Garcia', garcias.Id);
 			Contact solicitor = RecognitionTestData.person('Tom', 'Alvarez', null);
@@ -74,7 +74,7 @@ private class SoftCreditTriggerHandlerTest {
 
 	@IsTest
 	static void fillsInTheAmountFromThePercent() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Account garcias = RecognitionTestData.household('The Garcia Family');
 			Contact ana = RecognitionTestData.person('Ana', 'Garcia', garcias.Id);
 			Contact solicitor = RecognitionTestData.person('Tom', 'Alvarez', null);
@@ -97,7 +97,7 @@ private class SoftCreditTriggerHandlerTest {
 
 	@IsTest
 	static void refusesAnAmountAndAPercentThatDisagree() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Account garcias = RecognitionTestData.household('The Garcia Family');
 			Contact ana = RecognitionTestData.person('Ana', 'Garcia', garcias.Id);
 			Contact solicitor = RecognitionTestData.person('Tom', 'Alvarez', null);
@@ -122,7 +122,7 @@ private class SoftCreditTriggerHandlerTest {
 
 	@IsTest
 	static void refusesRoleOtherWithoutWording() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Account garcias = RecognitionTestData.household('The Garcia Family');
 			Contact ana = RecognitionTestData.person('Ana', 'Garcia', garcias.Id);
 			Contact helper = RecognitionTestData.person('Tom', 'Alvarez', null);

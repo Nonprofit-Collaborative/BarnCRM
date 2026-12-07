@@ -11,7 +11,7 @@
 private class GivingSetupAssistantExtensionTest {
 	@TestSetup
 	static void createTestUser() {
-		TestUsers.adminWith('Giving_Admin');
+		TestUsers.adminWith('Fundraising_Admin');
 	}
 
 	private static List<Object> asList(List<SetupAssistantService.Step> steps) {
@@ -38,7 +38,7 @@ private class GivingSetupAssistantExtensionTest {
 
 	@IsTest
 	static void addsTheFundAndAppealStepAfterHouseholds() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Test.startTest();
 			List<Object> steps = asList(SetupAssistantService.getSteps());
 			Test.stopTest();
@@ -61,7 +61,7 @@ private class GivingSetupAssistantExtensionTest {
 
 	@IsTest
 	static void asksForTheReceiptFieldsOnTheOrganizationStep() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Test.startTest();
 			Map<String, Object> identity = stepByKey(asList(SetupAssistantService.getSteps()), 'identity');
 			Test.stopTest();
@@ -94,7 +94,7 @@ private class GivingSetupAssistantExtensionTest {
 
 	@IsTest
 	static void bringInDataOffersTheFirstGiftButton() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Test.startTest();
 			Map<String, Object> data = stepByKey(asList(SetupAssistantService.getSteps()), 'data');
 			Test.stopTest();
@@ -116,7 +116,7 @@ private class GivingSetupAssistantExtensionTest {
 	 */
 	@IsTest
 	static void declaresOnlyKeysTheSettingsConsoleKnows() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Integer checked = 0;
 			Test.startTest();
 			for (SetupAssistantService.Step step : new GivingSetupAssistantExtension().contributions()) {

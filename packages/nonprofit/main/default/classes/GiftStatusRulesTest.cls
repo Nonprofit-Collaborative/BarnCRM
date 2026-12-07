@@ -9,7 +9,7 @@
 private class GiftStatusRulesTest {
 	@TestSetup
 	static void makeData() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.insertDefaultFund();
 			Contact ana = GivingTestDataFactory.insertHouseholdContact('The Nolan Family', 'Ana', 'Nolan');
 			Gift__c received = GivingTestDataFactory.buildGift(ana.Id, 100);
@@ -54,7 +54,7 @@ private class GiftStatusRulesTest {
 
 	@IsTest
 	static void aPendingGiftIsCancelledAndSetBackAndBothAreLogged() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Gift__c pending = giftOf(40);
 			Integer before = [SELECT COUNT() FROM Gift__c];
 
@@ -83,7 +83,7 @@ private class GiftStatusRulesTest {
 
 	@IsTest
 	static void onlyPendingIsCancelledAndCancelledGoesOnlyBackToPending() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Gift__c received = giftOf(100);
 			Gift__c pending = giftOf(40);
 			update new Gift__c(Id = pending.Id, Status__c = 'Cancelled');
@@ -104,7 +104,7 @@ private class GiftStatusRulesTest {
 
 	@IsTest
 	static void aPendingGiftIsNeitherWrittenOffNorRefunded() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Gift__c pending = giftOf(40);
 			String expected = String.format(
 				BarnHelp.text('Giving', 'Giving_Gift_ReverseNeedsReceived'),
@@ -167,7 +167,7 @@ private class GiftStatusRulesTest {
 
 	@IsTest
 	static void cancellingFreesTheInstallmentAsADeleteWould() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Commitment__c pledge = pledge();
 			Scheduled_Payment__c first = firstInstallment(pledge.Id);
 			Gift__c pending = giftOf(40);
@@ -198,7 +198,7 @@ private class GiftStatusRulesTest {
 
 	@IsTest
 	static void aCancelledGiftIsOnNoStatement() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Gift__c pending = giftOf(40);
 			update new Gift__c(Id = pending.Id, Status__c = 'Cancelled');
 			Gift__c kept = giftOf(100);
@@ -217,7 +217,7 @@ private class GiftStatusRulesTest {
 
 	@IsTest
 	static void goingBackToPendingDoesNotLinkAnInstallmentAgain() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Commitment__c pledge = pledge();
 			Gift__c pending = giftOf(40);
 			update new Gift__c(
@@ -243,7 +243,7 @@ private class GiftStatusRulesTest {
 
 	@IsTest
 	static void aGiftCreatedCancelledHoldsNoInstallment() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Commitment__c pledge = pledge();
 			Scheduled_Payment__c first = firstInstallment(pledge.Id);
 			Gift__c cancelled = GivingTestDataFactory.buildGift([SELECT Id FROM Contact LIMIT 1].Id, 55);

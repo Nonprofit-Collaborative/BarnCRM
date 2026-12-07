@@ -12,7 +12,7 @@ private class OpportunityMirrorSelectorTest {
 
 	@TestSetup
 	static void setup() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.ensureDefaultFund();
 			GivingTestDataFactory.insertHouseholdContact('The Garcia Household', 'Luis', 'Garcia');
 		}
@@ -22,13 +22,13 @@ private class OpportunityMirrorSelectorTest {
 	private static User userWith(String mirrorPermissionSet) {
 		return TestDataFactory.createUserOnTheRunningUsersProfile(
 			'Maria',
-			new List<String>{ 'Giving_Admin', mirrorPermissionSet }
+			new List<String>{ 'Fundraising_Admin', mirrorPermissionSet }
 		);
 	}
 
 	@IsTest
 	static void noInputReturnsNothingAndRunsNoQuery() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Set<Id> someId = new Set<Id>{ UserInfo.getUserId() };
 			List<String> idField = new List<String>{ 'Id' };
 			Test.startTest();
@@ -73,7 +73,7 @@ private class OpportunityMirrorSelectorTest {
 
 	@IsTest
 	static void theGiftQueryChangesWithTheRunAndTheLastRunFilter() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			assertGiftQueries();
 		}
 	}
@@ -101,7 +101,7 @@ private class OpportunityMirrorSelectorTest {
 
 	@IsTest
 	static void theWonQueryFiltersByRecordTypeOnlyWhenAsked() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			List<String> fields = new List<String>{ 'Id', 'Name' };
 			String object1 = 'Pledge__x'; // only named in text: the query is never run
 			String all = OpportunityMirrorSelector.wonOpportunitiesQuery(object1, fields, false);
@@ -115,7 +115,7 @@ private class OpportunityMirrorSelectorTest {
 
 	@IsTest
 	static void linkedOpportunityIdsAreThoseNamedByAGift() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact luis = [SELECT Id FROM Contact WHERE LastName = 'Garcia' LIMIT 1];
 			Gift__c linked = GivingTestDataFactory.buildGift(luis.Id, 25);
 			linked.Opportunity_Id__c = LINKED_ID;
@@ -136,7 +136,7 @@ private class OpportunityMirrorSelectorTest {
 
 	@IsTest
 	static void anAppealIsFoundByItsCampaign() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Appeal__c appeal = GivingTestDataFactory.buildAppeal('Year-End Appeal');
 			appeal.Campaign_Id__c = CAMPAIGN_ID;
 			Database.insert(appeal, AccessLevel.SYSTEM_MODE);
@@ -155,7 +155,7 @@ private class OpportunityMirrorSelectorTest {
 
 	@IsTest
 	static void aPlainContactAndAPlainAccountHoldNoPerson() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact luis = [SELECT Id, AccountId FROM Contact WHERE LastName = 'Garcia' LIMIT 1];
 			Test.startTest();
 			Map<Id, Id> contactsByAccount = OpportunityMirrorSelector.personContactIds(new Set<Id>{ luis.AccountId });
@@ -168,7 +168,7 @@ private class OpportunityMirrorSelectorTest {
 
 	@IsTest
 	static void namesComeFromContactsAndAccountsTheUserCanSee() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact luis = [
 				SELECT Id, Name, AccountId, Account.Name
 				FROM Contact

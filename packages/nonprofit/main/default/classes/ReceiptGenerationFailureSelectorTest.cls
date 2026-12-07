@@ -6,12 +6,12 @@
 private class ReceiptGenerationFailureSelectorTest {
 	@TestSetup
 	static void createTestUser() {
-		TestUsers.adminWith('Giving_Admin');
+		TestUsers.adminWith('Fundraising_Admin');
 	}
 
 	@IsTest
 	static void anOrgWithNoFailedRunsCountsZero() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Test.startTest();
 			ReceiptGenerationFailureSelector.Result result = ReceiptGenerationFailureSelector.generationFailures();
 			Test.stopTest();
@@ -23,7 +23,7 @@ private class ReceiptGenerationFailureSelectorTest {
 
 	@IsTest
 	static void aLongFailureHistoryIsCountedOnlyUpToTheCap() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			ReceiptTestDataFactory.setUpReceipting();
 			List<String> consumed = ReceiptNumberSequence.allocate(ReceiptNumberSequence.TYPE_STATEMENT, 2026, 3);
 			ReceiptNumberSequence.reconcile(ReceiptNumberSequence.TYPE_STATEMENT, 2026, null);
@@ -51,7 +51,7 @@ private class ReceiptGenerationFailureSelectorTest {
 
 	@IsTest
 	static void aPersonWhoCannotReadReceiptsIsNotToldZero() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			User nobody = TestDataFactory.createUser('Nobody', new List<String>());
 
 			ReceiptGenerationFailureSelector.Result result;

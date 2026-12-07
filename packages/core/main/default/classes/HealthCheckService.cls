@@ -174,7 +174,7 @@ public with sharing class HealthCheckService {
 	public static final String PERMISSION_SET_ADMIN = 'BarnCRM_Admin';
 	public static final Set<String> BARNCRM_GROUPS = new Set<String>{
 		GROUP_ADMIN,
-		'Fundraising_Staff',
+		'Fundraising_Staff_Group',
 		'Team_Member',
 		'Read_Only'
 	};

@@ -14,7 +14,7 @@ private class ReceiptNumberSequenceTest {
 
 	@TestSetup
 	static void setUp() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			ReceiptTestDataFactory.setUpReceipting();
 		}
 	}
@@ -25,7 +25,7 @@ private class ReceiptNumberSequenceTest {
 	 */
 	@IsTest
 	static void consecutiveAllocationsStrictlyIncrease() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Test.startTest();
 			List<String> allocated = new List<String>();
 			for (Integer index = 0; index < 5; index++) {
@@ -55,7 +55,7 @@ private class ReceiptNumberSequenceTest {
 	 */
 	@IsTest
 	static void blockAllocationDoesNotOverlapALaterSingleAllocation() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Test.startTest();
 			List<String> block = ReceiptNumberSequence.allocate(ReceiptNumberSequence.TYPE_STATEMENT, YEAR, 25);
 			String afterwards = ReceiptNumberSequence.allocateOne(ReceiptNumberSequence.TYPE_STATEMENT, YEAR);
@@ -82,7 +82,7 @@ private class ReceiptNumberSequenceTest {
 	 */
 	@IsTest
 	static void aNumberConsumedByAFailedGenerationIsReconciledIntoAVoidReceipt() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			List<String> consumed = ReceiptNumberSequence.allocate(ReceiptNumberSequence.TYPE_STATEMENT, YEAR, 3);
 			// The middle document is the one that made it to a record. The other two are numbers that
 			// were handed out to a chunk that then failed.
@@ -152,7 +152,7 @@ private class ReceiptNumberSequenceTest {
 	 */
 	@IsTest
 	static void aFailedPerGiftIssueRollsItsNumberBackRatherThanLeavingItUnaccountedFor() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			ReceiptService.issuePermission = true;
 			ReceiptRendererFactory.overrideRenderer = new ReceiptTestDataFactory.FailingRenderer();
 			Contact donor = GivingTestDataFactory.insertHouseholdContact('The Okafor Family', 'Ada', 'Okafor');

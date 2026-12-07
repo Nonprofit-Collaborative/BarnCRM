@@ -11,7 +11,7 @@
 private class CommitmentDonorDeleteGuardTest {
 	@TestSetup
 	static void makeData() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.insertDefaultFund();
 			GivingTestDataFactory.insertHouseholdContact('The Nolan Family', 'Ana', 'Nolan');
 			GivingTestDataFactory.insertHouseholdContact('The Okafor Family', 'Ben', 'Okafor');
@@ -44,7 +44,7 @@ private class CommitmentDonorDeleteGuardTest {
 
 	private static User eraser() {
 		return TestUsers.withPermissionSets(
-			new List<String>{ TestUsers.CORE_ADMIN, 'Giving_Admin', 'BarnCRM_Erase_People' }
+			new List<String>{ TestUsers.CORE_ADMIN, 'Fundraising_Admin', 'BarnCRM_Erase_People' }
 		);
 	}
 
@@ -59,7 +59,7 @@ private class CommitmentDonorDeleteGuardTest {
 
 	@IsTest
 	static void theDonorOfAnActivePledgeIsNotDeleted() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Commitment__c pledge = pledgeFrom(ana().Id, null, 'Active');
 
 			Test.startTest();
@@ -78,7 +78,7 @@ private class CommitmentDonorDeleteGuardTest {
 	/** The guard reads the pledge as it is now, not as it was at an earlier delete. */
 	@IsTest
 	static void theDonorIsDeletedOnceTheirPledgeIsCancelled() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Commitment__c pledge = pledgeFrom(ana().Id, null, 'Active');
 
 			Test.startTest();
@@ -94,7 +94,7 @@ private class CommitmentDonorDeleteGuardTest {
 
 	@IsTest
 	static void theHouseholdOfAPausedPledgesDonorIsNotDeleted() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			// Deleting the household would delete Ana with it, and no Contact trigger runs.
 			pledgeFrom(ana().Id, null, 'Paused');
 
@@ -108,7 +108,7 @@ private class CommitmentDonorDeleteGuardTest {
 
 	@IsTest
 	static void theOrganizationDonorOfAnActivePledgeIsNotDeleted() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Account riverside = GivingTestDataFactory.insertOrganization('Riverside Foundation');
 			pledgeFrom(null, riverside.Id, 'Active');
 
@@ -123,7 +123,7 @@ private class CommitmentDonorDeleteGuardTest {
 	/** Only the donor with an open pledge is refused, in a delete of two hundred people. */
 	@IsTest
 	static void aDonorWhosePledgeIsOverIsDeletedWithTheRest() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			List<Contact> people = new List<Contact>();
 			for (Integer i = 0; i < 199; i++) {
 				people.add(TestDataFactory.person(new Contact(FirstName = 'Donor' + i, LastName = 'Nobody')));
@@ -152,7 +152,7 @@ private class CommitmentDonorDeleteGuardTest {
 
 	@IsTest
 	static void mergingTheDonorOfAnActivePledgeStillWorks() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Commitment__c pledge = pledgeFrom(ana().Id, null, 'Active');
 			Contact ben = ben();
 

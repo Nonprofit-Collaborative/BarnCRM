@@ -26,7 +26,7 @@ private class RollupRegressionTargetsTest {
 
 	@TestSetup
 	static void makeData() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.insertDefaultFund();
 			GivingTestDataFactory.insertHouseholdContact('The Nolan Family', 'Ana', 'Nolan');
 		}
@@ -46,7 +46,7 @@ private class RollupRegressionTargetsTest {
 	 */
 	@IsTest
 	static void aHouseholdsTotalIsTheHouseholdRollupsAnswer() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact ana = ana();
 			insert new List<Gift__c>{
 				GivingTestDataFactory.buildAccountGift(ana.AccountId, 500),
@@ -69,7 +69,7 @@ private class RollupRegressionTargetsTest {
 	 */
 	@IsTest
 	static void aHouseholdsOwnGiftSavedNowKeepsTheHouseholdAnswer() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact ana = ana();
 			GivingRollupTestData.installShippedRollups();
 
@@ -92,7 +92,7 @@ private class RollupRegressionTargetsTest {
 	 */
 	@IsTest
 	static void anOrganizationsTotalIsTheAccountRollupsAnswer() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Account riverbend = GivingTestDataFactory.insertOrganization('Riverbend Manufacturing');
 			insert GivingTestDataFactory.buildAccountGift(riverbend.Id, 1000);
 			GivingRollupTestData.installShippedRollups();
@@ -117,7 +117,7 @@ private class RollupRegressionTargetsTest {
 	 */
 	@IsTest
 	static void aSavedGiftStampsTheRecordsItChanged() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact ana = ana();
 			GivingRollupTestData.installShippedRollups();
 
@@ -139,7 +139,7 @@ private class RollupRegressionTargetsTest {
 	/** Once a recalculation has finished, the Rollups page says when it ran. */
 	@IsTest
 	static void aFinishedRecalculationMarksTheRollupCalculated() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact ana = ana();
 			insert GivingTestDataFactory.buildGift(ana.Id, 100);
 			GivingRollupTestData.installShippedRollups();
@@ -163,7 +163,7 @@ private class RollupRegressionTargetsTest {
 	 */
 	@IsTest
 	static void aRecalculationStampsTheRecordsItWrote() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact ana = ana();
 			insert GivingTestDataFactory.buildGift(ana.Id, 100);
 			GivingRollupTestData.installShippedRollups();
@@ -198,7 +198,7 @@ private class RollupRegressionTargetsTest {
 	 */
 	@IsTest
 	static void aRollupIsNeverMarkedCalculatedBeforeItsTotalsAre() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact ana = ana();
 			insert GivingTestDataFactory.buildGift(ana.Id, 100);
 			GivingRollupTestData.installShippedRollups();

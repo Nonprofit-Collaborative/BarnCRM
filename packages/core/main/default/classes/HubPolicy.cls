@@ -21,7 +21,7 @@ public with sharing class HubPolicy {
 	private static final Set<String> BARNCRM_ROLES = new Set<String>{
 		'BarnCRM_Admin_Group',
 		'Team_Member',
-		'Fundraising_Staff',
+		'Fundraising_Staff_Group',
 		'Read_Only'
 	};
 

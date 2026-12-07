@@ -37,7 +37,7 @@ private class RollupRegressionHouseholdsTest {
 
 	@TestSetup
 	static void makeData() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.insertDefaultFund();
 		}
 	}
@@ -62,7 +62,7 @@ private class RollupRegressionHouseholdsTest {
 	 */
 	@IsTest
 	static void aGiftLandsOnTheHouseholdInJunctionMode() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			RecognitionTestData.useJunctionMembership();
 			Account garcia = RecognitionTestData.household('The Garcia Family');
 			Contact ana = RecognitionTestData.person('Ana', 'Garcia', null);
@@ -84,7 +84,7 @@ private class RollupRegressionHouseholdsTest {
 	/** The same gift recalculated, as the nightly run would, in junction mode. */
 	@IsTest
 	static void aRecalculatedGiftLandsOnTheHouseholdInJunctionMode() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			RecognitionTestData.useJunctionMembership();
 			Account garcia = RecognitionTestData.household('The Garcia Family');
 			Contact ana = RecognitionTestData.person('Ana', 'Garcia', null);
@@ -113,7 +113,7 @@ private class RollupRegressionHouseholdsTest {
 	 */
 	@IsTest
 	static void aSoftCreditLandsOnTheHouseholdInContactMode() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact ana = GivingTestDataFactory.insertHouseholdContact('The Nolan Family', 'Ana', 'Nolan');
 			Gift__c gift = giftFromWei(500);
 			insert solicitorCredit(gift.Id, ana.Id, 500);
@@ -136,7 +136,7 @@ private class RollupRegressionHouseholdsTest {
 	 */
 	@IsTest
 	static void aSoftCreditLandsOnTheHouseholdInJunctionMode() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			RecognitionTestData.useJunctionMembership();
 			Account garcia = RecognitionTestData.household('The Garcia Family');
 			Contact ana = RecognitionTestData.person('Ana', 'Garcia', null);
@@ -164,7 +164,7 @@ private class RollupRegressionHouseholdsTest {
 	 */
 	@IsTest
 	static void aRefundedCreditNetsOutOfTheHouseholdTotal() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			RecognitionTestData.setAutomaticHouseholdCredits(true);
 			Contact ana = GivingTestDataFactory.insertHouseholdContact('The Nolan Family', 'Ana', 'Nolan');
 			insert TestDataFactory.person(
@@ -191,7 +191,7 @@ private class RollupRegressionHouseholdsTest {
 	 */
 	@IsTest
 	static void aSavedSoftCreditUpdatesTheHousehold() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact ana = GivingTestDataFactory.insertHouseholdContact('The Nolan Family', 'Ana', 'Nolan');
 			GivingRollupTestData.installShippedRollups();
 
@@ -215,7 +215,7 @@ private class RollupRegressionHouseholdsTest {
 	 */
 	@IsTest
 	static void aPersonWhoMovesTakesTheirSoftCreditsWithThem() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact ana = GivingTestDataFactory.insertHouseholdContact('The Nolan Family', 'Ana', 'Nolan');
 			Contact bea = GivingTestDataFactory.insertHouseholdContact('The Lindqvist Family', 'Bea', 'Lindqvist');
 			GivingRollupTestData.installShippedRollups();
@@ -249,7 +249,7 @@ private class RollupRegressionHouseholdsTest {
 	 */
 	@IsTest
 	static void aMemberWhoMovesTakesCreditsButNotGivingInJunctionMode() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			RecognitionTestData.useJunctionMembership();
 			Account garcia = RecognitionTestData.household('The Garcia Family');
 			Account lee = RecognitionTestData.household('The Lee Family');
@@ -285,7 +285,7 @@ private class RollupRegressionHouseholdsTest {
 	 */
 	@IsTest
 	static void twoHundredSoftCreditsReachTwentyHouseholds() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			List<String> names = new List<String>();
 			for (Integer i = 0; i < 20; i++) {
 				names.add('Solicitor' + i);

@@ -16,11 +16,11 @@ private class CampaignSyncServiceTest {
 
 	@TestSetup
 	static void setup() {
-		TestUsers.adminWith('Giving_Admin');
+		TestUsers.adminWith('Fundraising_Admin');
 		// Built once for the class rather than in every test that runs as her.
 		User maria = TestDataFactory.createUserOnTheRunningUsersProfile(
 			'Maria',
-			new List<String>{ 'Giving_Admin', 'Salesforce_Records_Sync' }
+			new List<String>{ 'Fundraising_Admin', 'Salesforce_Records_Sync' }
 		);
 		System.runAs(new User(Id = UserInfo.getUserId())) {
 			update new User(Id = maria.Id, UserPermissionsMarketingUser = true);
@@ -105,7 +105,7 @@ private class CampaignSyncServiceTest {
 
 	@IsTest
 	static void savingAnAppealGivesItACampaignWithTheSameValues() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Appeal__c spring = springAppeal();
 			Test.startTest();
 			System.runAs(maria()) {
@@ -133,7 +133,7 @@ private class CampaignSyncServiceTest {
 
 	@IsTest
 	static void aChangeToTheAppealFollowsItToTheCampaignAndNothingComesBack() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			User admin = maria();
 			Appeal__c spring = springAppeal();
 			System.runAs(admin) {
@@ -169,7 +169,7 @@ private class CampaignSyncServiceTest {
 
 	@IsTest
 	static void anAppealThatAlreadyMatchesIsNotWrittenAgain() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			User admin = maria();
 			Appeal__c spring = springAppeal();
 			System.runAs(admin) {
@@ -192,7 +192,7 @@ private class CampaignSyncServiceTest {
 
 	@IsTest
 	static void aChildAppealsCampaignSitsUnderItsParentsCampaign() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			User admin = maria();
 			Appeal__c gala = new Appeal__c(Name = 'Capital campaign', Active__c = true);
 			System.runAs(admin) {
@@ -222,7 +222,7 @@ private class CampaignSyncServiceTest {
 
 	@IsTest
 	static void aParentLinkedInTheSameCallIsPutAboveItsChild() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			User admin = maria();
 			switchOn(false);
 			Appeal__c parent = new Appeal__c(Name = 'Year-end', Active__c = true);
@@ -256,7 +256,7 @@ private class CampaignSyncServiceTest {
 
 	@IsTest
 	static void switchedOffNothingIsCopied() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			switchOn(false);
 			Appeal__c spring = springAppeal();
 			Test.startTest();
@@ -270,8 +270,8 @@ private class CampaignSyncServiceTest {
 
 	@IsTest
 	static void davidWithoutCampaignAccessStillSavesHisAppeal() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
-			User david = TestDataFactory.createUser('David', new List<String>{ 'Giving_Staff' });
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
+			User david = TestDataFactory.createUser('David', new List<String>{ 'Fundraising_Staff' });
 			Appeal__c spring = springAppeal();
 			CampaignSyncService.Result result;
 			Test.startTest();
@@ -289,8 +289,8 @@ private class CampaignSyncServiceTest {
 
 	@IsTest
 	static void davidIsLoggedOnceWhenHeCreatesAppealsAndNotWhenHeEditsThem() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
-			User david = TestDataFactory.createUser('David', new List<String>{ 'Giving_Staff' });
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
+			User david = TestDataFactory.createUser('David', new List<String>{ 'Fundraising_Staff' });
 			switchOn(false);
 			Appeal__c existing = springAppeal();
 			insert existing;
@@ -313,7 +313,7 @@ private class CampaignSyncServiceTest {
 
 	@IsTest
 	static void twoHundredRefusedCampaignsCostOneLogWrite() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			User admin = maria();
 			if (!CampaignSyncService.isAvailable()) {
 				assertNoAppealLinked();
@@ -371,7 +371,7 @@ private class CampaignSyncServiceTest {
 
 	@IsTest
 	static void aSaveTooLargeToCopyIsSavedUncopiedAndLoggedOnce() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			User admin = maria();
 			Assert.isTrue(CampaignSyncService.hasHeadroom(200), 'A fresh transaction has room.');
 			MirrorSync.simulatedQueriesUsed = Limits.getLimitQueries() - 5;
@@ -399,7 +399,7 @@ private class CampaignSyncServiceTest {
 
 	@IsTest
 	static void aCampaignWrittenForAnAppealThatFailsIsRolledBackWithIt() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			User admin = maria();
 			Appeal__c spring = springAppeal();
 			System.runAs(admin) {
@@ -439,7 +439,7 @@ private class CampaignSyncServiceTest {
 
 	@IsTest
 	static void aTypedValueThatIsNotACampaignIsRefused() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			if (!CampaignSyncService.isAvailable()) {
 				return;
 			}
@@ -464,7 +464,7 @@ private class CampaignSyncServiceTest {
 
 	@IsTest
 	static void pastingAnExistingCampaignLinksToItAndWritesTheAppealOntoIt() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			User admin = maria();
 			if (!CampaignSyncService.isAvailable()) {
 				assertNoAppealLinked();
@@ -498,7 +498,7 @@ private class CampaignSyncServiceTest {
 
 	@IsTest
 	static void aDeletedCampaignIsReportedAndTheAppealStillSaves() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			User admin = maria();
 			Appeal__c spring = springAppeal();
 			System.runAs(admin) {
@@ -532,7 +532,7 @@ private class CampaignSyncServiceTest {
 
 	@IsTest
 	static void twoHundredAppealsInOneSaveEachGetACampaign() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			List<Appeal__c> appeals = new List<Appeal__c>();
 			for (Integer i = 0; i < 200; i++) {
 				appeals.add(new Appeal__c(Name = 'Giving day ' + i, Goal__c = i, Active__c = true));
@@ -558,7 +558,7 @@ private class CampaignSyncServiceTest {
 
 	@IsTest
 	static void comparisonsReadAsAPersonWould() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Assert.isTrue(MirrorSync.same(100, 100.00), 'Amounts compare by value.');
 			Assert.isFalse(MirrorSync.same('Gala', 'gala'), 'Text compares with case.');
 			Assert.isTrue(MirrorSync.same(null, null), 'Two empties are the same.');

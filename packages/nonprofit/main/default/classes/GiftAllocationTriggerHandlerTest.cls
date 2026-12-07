@@ -6,7 +6,7 @@
 private class GiftAllocationTriggerHandlerTest {
 	@TestSetup
 	static void makeData() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.insertDefaultFund();
 			GivingTestDataFactory.insertHouseholdContact('The Nolan Family', 'Ana', 'Nolan');
 		}
@@ -26,7 +26,7 @@ private class GiftAllocationTriggerHandlerTest {
 
 	@IsTest
 	static void aGiftWithNoAllocationGetsTheDefaultFund() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Test.startTest();
 			Gift__c gift = giftOf(250, true);
 			Test.stopTest();
@@ -44,7 +44,7 @@ private class GiftAllocationTriggerHandlerTest {
 
 	@IsTest
 	static void aPercentBecomesAnAmount() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Gift__c gift = giftOf(200, false);
 			Fund__c fund = [SELECT Id FROM Fund__c LIMIT 1];
 
@@ -67,7 +67,7 @@ private class GiftAllocationTriggerHandlerTest {
 
 	@IsTest
 	static void percentagesThatRoundStillTotalTheGift() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			// 100.01 in thirds is the case that actually rounds: each share works out to a
 			// fraction of a cent, and the leftover cent has to land somewhere.
 			Gift__c gift = giftOf(100.01, false);
@@ -114,7 +114,7 @@ private class GiftAllocationTriggerHandlerTest {
 
 	@IsTest
 	static void percentagesChangedInOneSaveStillTotalTheGift() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			// 10.01 at 60 and 40 percent is 6.01 and 4.00; at 50 and 50 each rounds to 5.01.
 			Gift__c gift = giftOf(10.01, false);
 			Fund__c general = [SELECT Id FROM Fund__c LIMIT 1];
@@ -149,7 +149,7 @@ private class GiftAllocationTriggerHandlerTest {
 
 	@IsTest
 	static void anUnderAllocatedSaveIsRefusedAndNamesTheDifference() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Gift__c gift = giftOf(250, true);
 			Gift_Allocation__c allocation = [
 				SELECT Id, Amount__c
@@ -176,7 +176,7 @@ private class GiftAllocationTriggerHandlerTest {
 
 	@IsTest
 	static void deletingTheOnlyAllocationIsRefused() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Gift__c gift = giftOf(250, true);
 			Gift_Allocation__c allocation = [
 				SELECT Id
@@ -202,7 +202,7 @@ private class GiftAllocationTriggerHandlerTest {
 
 	@IsTest
 	static void deletingAGiftTakesItsAllocationsWithIt() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Gift__c gift = giftOf(250, true);
 
 			Test.startTest();
@@ -219,7 +219,7 @@ private class GiftAllocationTriggerHandlerTest {
 
 	@IsTest
 	static void aGiftWithNoDefaultFundSaysWhatToDo() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			delete [SELECT Id FROM Fund__c];
 			Contact person = [SELECT Id FROM Contact LIMIT 1];
 
@@ -241,7 +241,7 @@ private class GiftAllocationTriggerHandlerTest {
 
 	@IsTest
 	static void twoHundredAllocationsSaveInOneGo() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = [SELECT Id FROM Contact LIMIT 1];
 			Fund__c fund = [SELECT Id FROM Fund__c LIMIT 1];
 			List<Gift__c> gifts = GivingTestDataFactory.buildGifts(person.Id, 200, 10);
@@ -271,7 +271,7 @@ private class GiftAllocationTriggerHandlerTest {
 
 	@IsTest
 	static void undeletingAGiftBringsItsAllocationsBackAndTheyStillAddUp() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Gift__c gift = giftOf(250, true);
 			delete gift;
 

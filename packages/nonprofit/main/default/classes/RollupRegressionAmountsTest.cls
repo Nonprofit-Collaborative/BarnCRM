@@ -22,7 +22,7 @@ private class RollupRegressionAmountsTest {
 
 	@TestSetup
 	static void makeData() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.insertDefaultFund();
 			GivingTestDataFactory.insertHouseholdContact('The Nolan Family', 'Ana', 'Nolan');
 		}
@@ -45,7 +45,7 @@ private class RollupRegressionAmountsTest {
 	 */
 	@IsTest
 	static void aPartialRefundSavedNowLeavesWhatIsHeld() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingRollupTestData.installShippedRollups();
 			Contact ana = ana();
 			Gift__c gift = GivingTestDataFactory.buildGift(ana.Id, 250);
@@ -74,7 +74,7 @@ private class RollupRegressionAmountsTest {
 	 */
 	@IsTest
 	static void aFullRefundRecalculatedLeavesZeroAndOneGift() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact ana = ana();
 			Gift__c gift = GivingTestDataFactory.buildGift(ana.Id, 250);
 			insert gift;
@@ -117,7 +117,7 @@ private class RollupRegressionAmountsTest {
 	 */
 	@IsTest
 	static void twoHundredRefundsInOneSaveAreAllCounted() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingRollupTestData.installShippedRollups();
 			List<String> names = new List<String>();
 			for (Integer i = 0; i < 20; i++) {
@@ -231,7 +231,7 @@ private class RollupRegressionAmountsTest {
 	/** A fiscal year that starts in July, as most of the sector's does. */
 	@IsTest
 	static void fiscalTotalsFollowAJulyStart() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			FiscalYearSelector.setTestStartMonth(7);
 			Contact ana = ana();
 			Date thisYearStart = currentFiscalYearStart(7);
@@ -249,7 +249,7 @@ private class RollupRegressionAmountsTest {
 	/** An org whose fiscal year starts in January totals by the calendar year. */
 	@IsTest
 	static void fiscalTotalsFollowACalendarYear() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			FiscalYearSelector.setTestStartMonth(1);
 			Contact ana = ana();
 			Date thisYearStart = currentFiscalYearStart(1);
@@ -270,7 +270,7 @@ private class RollupRegressionAmountsTest {
 	 */
 	@IsTest
 	static void aRefundCountsInTheYearItIsDated() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			FiscalYearSelector.setTestStartMonth(7);
 			Contact ana = ana();
 			Date thisYearStart = currentFiscalYearStart(7);

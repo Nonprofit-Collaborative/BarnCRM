@@ -25,7 +25,7 @@ private class ReceiptBrandingTest {
 
 	@TestSetup
 	static void setUp() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			ReceiptTestDataFactory.setUpReceipting();
 		}
 	}
@@ -62,7 +62,7 @@ private class ReceiptBrandingTest {
 
 	@IsTest
 	static void aTemplateThatNamesNoOrganizationStillProducesADocumentThatDoes() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Test.startTest();
 			String html = receiptFrom(BARE_TEMPLATE);
 			Test.stopTest();
@@ -88,7 +88,7 @@ private class ReceiptBrandingTest {
 	 */
 	@IsTest
 	static void aLetterThatMentionsTheOrganizationInASentenceStillGetsTheLetterhead() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Test.startTest();
 			String html = receiptFrom('<p>Thank you for supporting {{OrganizationName}}, {{DonorName}}.</p>');
 			Test.stopTest();
@@ -106,7 +106,7 @@ private class ReceiptBrandingTest {
 
 	@IsTest
 	static void theAddressTokenMergesTheWholeAddressOnOneLine() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Test.startTest();
 			String html = receiptFrom('<p>Send to {{OrganizationAddress}}.</p>');
 			Test.stopTest();
@@ -120,7 +120,7 @@ private class ReceiptBrandingTest {
 
 	@IsTest
 	static void anOrganizationWithNoAddressPrintsNoAddressBlock() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			for (
 				String key : new List<String>{
 					'Organization_Street__c',
@@ -148,7 +148,7 @@ private class ReceiptBrandingTest {
 
 	@IsTest
 	static void anOrganizationWithNoLogoGetsADocumentWithNoImage() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Test.startTest();
 			String html = receiptFrom(BARE_TEMPLATE);
 			Test.stopTest();
@@ -159,7 +159,7 @@ private class ReceiptBrandingTest {
 
 	@IsTest
 	static void theShippedRouteAddressesTheFileByItsDownloadUrl() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			System.runAs(ReceiptTestDataFactory.issuer()) {
 				insertLogoFile();
 				setLogoDelivery(null, true);
@@ -180,7 +180,7 @@ private class ReceiptBrandingTest {
 
 	@IsTest
 	static void theEmbeddedRouteInlinesTheBytes() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			System.runAs(ReceiptTestDataFactory.issuer()) {
 				insertLogoFile();
 				setLogoDelivery(ReceiptLogoSource.ROUTE_EMBEDDED_IMAGE, true);
@@ -197,7 +197,7 @@ private class ReceiptBrandingTest {
 
 	@IsTest
 	static void theDocumentServerRouteAddressesTheImageServer() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			System.runAs(ReceiptTestDataFactory.issuer()) {
 				insertLogoFile();
 				setLogoDelivery(ReceiptLogoSource.ROUTE_DOCUMENT_SERVER, true);
@@ -214,7 +214,7 @@ private class ReceiptBrandingTest {
 
 	@IsTest
 	static void turningTheLogoOffProducesADocumentWithoutIt() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			System.runAs(ReceiptTestDataFactory.issuer()) {
 				insertLogoFile();
 				setLogoDelivery(null, false);
@@ -236,7 +236,7 @@ private class ReceiptBrandingTest {
 	 */
 	@IsTest
 	static void aLogoThatCannotBeFoundStillProducesADocument() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			ModuleSettings.setForTest(
 				'Giving_Receipt_Logo',
 				String.valueOf(FakeIds.of(ContentDocument.SObjectType, 0))

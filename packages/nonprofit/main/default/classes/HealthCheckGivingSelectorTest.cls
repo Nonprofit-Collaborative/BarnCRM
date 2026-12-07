@@ -4,11 +4,11 @@
 @IsTest(testFor='ApexClass:HealthCheckGivingSelector')
 private class HealthCheckGivingSelectorTest {
 	private static User jen() {
-		return TestDataFactory.createUser('Jen', new List<String>{ 'BarnCRM_Admin', 'Giving_Admin' });
+		return TestDataFactory.createUser('Jen', new List<String>{ 'BarnCRM_Admin', 'Fundraising_Admin' });
 	}
 
 	private static User david() {
-		return TestDataFactory.createUser('David', new List<String>{ 'BarnCRM_Staff', 'Giving_Staff' });
+		return TestDataFactory.createUser('David', new List<String>{ 'BarnCRM_Staff', 'Fundraising_Staff' });
 	}
 
 	private static Date lastClosedDay() {
@@ -32,7 +32,7 @@ private class HealthCheckGivingSelectorTest {
 	 */
 	@TestSetup
 	static void makeData() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.insertDefaultFund();
 			Contact ana = GivingTestDataFactory.insertHouseholdContact('The Nolan Family', 'Ana', 'Nolan');
 
@@ -84,7 +84,7 @@ private class HealthCheckGivingSelectorTest {
 
 	@IsTest
 	static void countsExactlyTheCountingStatusesNotTheRest() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			User jen = jen();
 			addAnAlreadyPostedGift(jen);
 			GivingTestDataFactory.closeBooksThrough(lastClosedDay());
@@ -105,7 +105,7 @@ private class HealthCheckGivingSelectorTest {
 
 	@IsTest
 	static void linksNameOnlyTheQualifyingGifts() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			User jen = jen();
 			addAnAlreadyPostedGift(jen);
 			GivingTestDataFactory.closeBooksThrough(lastClosedDay());
@@ -139,7 +139,7 @@ private class HealthCheckGivingSelectorTest {
 	 */
 	@IsTest
 	static void aViewerWithoutManageSettingsGetsNothingEvenCalledDirectly() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.closeBooksThrough(lastClosedDay());
 
 			System.runAs(david()) {

@@ -7,7 +7,7 @@
 @IsTest(testFor='ApexClass:GivingHealthCheckExtension')
 private class GivingHealthCheckExtensionTest {
 	private static User jen() {
-		return TestDataFactory.createUser('Jen', new List<String>{ 'BarnCRM_Admin', 'Giving_Admin' });
+		return TestDataFactory.createUser('Jen', new List<String>{ 'BarnCRM_Admin', 'Fundraising_Admin' });
 	}
 
 	/**
@@ -21,7 +21,7 @@ private class GivingHealthCheckExtensionTest {
 
 	@TestSetup
 	static void makeData() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.insertDefaultFund();
 			Contact ana = GivingTestDataFactory.insertHouseholdContact('The Nolan Family', 'Ana', 'Nolan');
 			Gift__c gift = GivingTestDataFactory.buildGift(ana.Id, 250);
@@ -32,7 +32,7 @@ private class GivingHealthCheckExtensionTest {
 
 	@IsTest
 	static void delegatesStraightToTheGivingChecks() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			// Nobody holds the receipt lock override and no receipt run failed, whatever the test
 			// org holds, so the one finding counted is the closed period one.
 			HealthCheckGivingChecks.holdersOverride = new CustomPermissionSelector.Holders();
@@ -55,7 +55,7 @@ private class GivingHealthCheckExtensionTest {
 
 	@IsTest
 	static void coresOneReportCarriesTheGivingFindingWhenBothPackagesAreInstalled() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.closeBooksThrough(Date.today().toStartOfMonth().addDays(-1));
 			User jen = jen();
 			System.runAs(jen) {

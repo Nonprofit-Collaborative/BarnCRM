@@ -7,7 +7,7 @@
 private class MirrorSyncTest {
 	@TestSetup
 	static void createTestUser() {
-		TestUsers.adminWith('Giving_Admin');
+		TestUsers.adminWith('Fundraising_Admin');
 	}
 
 	private static final String CONTEXT = 'Mirror sync test';
@@ -25,7 +25,7 @@ private class MirrorSyncTest {
 
 	@IsTest
 	static void aTypedIdentifierMustBeTheExpectedObjects() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Id userId = UserInfo.getUserId();
 			Assert.isNull(MirrorSync.idOf(null, User.SObjectType), 'Nothing typed, nothing read.');
 			Assert.isNull(MirrorSync.idOf('  ', User.SObjectType), 'Blank is nothing.');
@@ -45,7 +45,7 @@ private class MirrorSyncTest {
 
 	@IsTest
 	static void aSpentTransactionHasNoHeadroom() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Assert.isTrue(MirrorSync.hasHeadroom(5, 4, 600, 0.4), 'A fresh transaction has room.');
 			MirrorSync.simulatedCpuTimeUsed = Limits.getLimitCpuTime() - 100;
 			Assert.isFalse(
@@ -66,7 +66,7 @@ private class MirrorSyncTest {
 
 	@IsTest
 	static void refusalsAreWrittenOncePerMessage() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Id userId = UserInfo.getUserId();
 			MirrorSync.Warnings refused = new MirrorSync.Warnings();
 			for (Integer i = 1; i <= 12; i++) {
@@ -103,7 +103,7 @@ private class MirrorSyncTest {
 
 	@IsTest
 	static void nothingRefusedWritesNothing() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			MirrorSync.Warnings refused = new MirrorSync.Warnings();
 			refused.write(CONTEXT, ONE, MANY);
 			Assert.areEqual(0, warnings().size(), 'No refusals, no Warning.');
@@ -113,7 +113,7 @@ private class MirrorSyncTest {
 
 	@IsTest
 	static void aShareOfTheQueryAndDmlLimitsMustBeLeft() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Assert.isTrue(MirrorSync.hasHeadroom(7, 4, 600, 0.4, 0.5), 'A fresh transaction has room.');
 			// Far more than a fixed margin leaves, and still not half the limit.
 			MirrorSync.simulatedQueriesUsed = Limits.getLimitQueries() / 2;
@@ -130,7 +130,7 @@ private class MirrorSyncTest {
 
 	@IsTest
 	static void distinctMessagesPastTheCapAreCountedTogether() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Id userId = UserInfo.getUserId();
 			MirrorSync.Warnings refused = new MirrorSync.Warnings();
 			// A message carrying a record identifier is distinct for every record.

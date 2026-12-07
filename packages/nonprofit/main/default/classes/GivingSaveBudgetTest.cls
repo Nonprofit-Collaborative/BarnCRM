@@ -17,7 +17,7 @@ private class GivingSaveBudgetTest {
 
 	@TestSetup
 	static void makeData() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.insertDefaultFund();
 			GivingTestDataFactory.insertHouseholdContact('The Budget Family', 'Ana', 'Budget');
 		}
@@ -50,21 +50,21 @@ private class GivingSaveBudgetTest {
 
 	@IsTest
 	static void savingOneGiftStaysWithinBudget() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			assertSave(gifts(donor(), 1), SOQL_CEILING, 'One gift');
 		}
 	}
 
 	@IsTest
 	static void savingTwoHundredGiftsCostsAboutWhatOneDoes() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			assertSave(gifts(donor(), 200), SOQL_CEILING + BULK_SLACK, 'Two hundred gifts');
 		}
 	}
 
 	@IsTest
 	static void savingTwoHundredSoftCreditsStaysWithinBudget() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Id donorId = donor();
 			List<Gift__c> saved = gifts(donorId, 200);
 			insert saved;

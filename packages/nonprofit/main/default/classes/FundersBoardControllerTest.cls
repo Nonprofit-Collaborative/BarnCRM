@@ -11,7 +11,7 @@ private class FundersBoardControllerTest {
 	private static final List<String> STAFF_WITH_GIVING = new List<String>{
 		TestUsers.CORE_ADMIN,
 		STAFF,
-		'Giving_Read_Only'
+		'Fundraising_Read_Only'
 	};
 
 	private static Schema.SObjectType fundType() {

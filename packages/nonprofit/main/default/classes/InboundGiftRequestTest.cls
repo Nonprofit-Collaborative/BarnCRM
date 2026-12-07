@@ -6,7 +6,7 @@
 private class InboundGiftRequestTest {
 	@TestSetup
 	static void createTestUser() {
-		TestUsers.adminWith('Giving_Admin');
+		TestUsers.adminWith('Fundraising_Admin');
 	}
 
 	private static InboundGift gift(String externalId, Decimal amount) {
@@ -30,7 +30,7 @@ private class InboundGiftRequestTest {
 
 	@IsTest
 	static void aWellFormedGiftPassesAndBecomesAReceivedGift() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			InboundGift request = gift(' Stripe:CH_1 ', 50);
 			request.paymentMethod = ' card ';
 			request.paymentReference = ' ch_1 ';
@@ -54,7 +54,7 @@ private class InboundGiftRequestTest {
 
 	@IsTest
 	static void everyMalformedFieldIsRefusedAsInvalid() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			InboundGift noId = gift(' ', 10);
 			InboundGift longId = gift('x'.repeat(InboundGiftRequest.MAX_EXTERNAL_ID + 1), 10);
 			InboundGift noAmount = gift('v:1', null);
@@ -108,7 +108,7 @@ private class InboundGiftRequestTest {
 
 	@IsTest
 	static void eachAnswerHasItsHttpStatus() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Map<String, Integer> expected = new Map<String, Integer>{
 				InboundGiftResult.ERROR_INVALID_REQUEST => 400,
 				InboundGiftResult.ERROR_CONFLICT => 409,

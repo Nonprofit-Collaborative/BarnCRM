@@ -7,7 +7,7 @@
 private class GiftTriggerHandlerTest {
 	@TestSetup
 	static void makeData() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.insertDefaultFund();
 			GivingTestDataFactory.insertHouseholdContact('The Nolan Family', 'Ana', 'Nolan');
 		}
@@ -19,7 +19,7 @@ private class GiftTriggerHandlerTest {
 
 	@IsTest
 	static void householdIsDerivedFromTheDonorContact() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = donor();
 
 			Test.startTest();
@@ -47,7 +47,7 @@ private class GiftTriggerHandlerTest {
 
 	@IsTest
 	static void householdIsClearedWhenTheDonorChangesToAnOrganization() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = donor();
 			Gift__c gift = GivingTestDataFactory.buildGift(person.Id, 100);
 			insert gift;
@@ -70,7 +70,7 @@ private class GiftTriggerHandlerTest {
 
 	@IsTest
 	static void householdIsTheDonorAccountWhenThatAccountIsAHousehold() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			List<RecordType> householdTypes = [
 				SELECT Id
 				FROM RecordType
@@ -101,7 +101,7 @@ private class GiftTriggerHandlerTest {
 
 	@IsTest
 	static void personHeldAsAnAccountGetsItsHouseholdFromCore() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			if (!OrgShapeDetector.hasPersonAccounts()) {
 				return;
 			}
@@ -136,7 +136,7 @@ private class GiftTriggerHandlerTest {
 
 	@IsTest
 	static void aReceiptedGiftStopsChanging() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = donor();
 			Gift__c gift = GivingTestDataFactory.buildGift(person.Id, 250);
 			insert gift;
@@ -162,7 +162,7 @@ private class GiftTriggerHandlerTest {
 
 	@IsTest
 	static void changingTheAmountMovesTheOnlyAllocationWithIt() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = donor();
 			Gift__c gift = GivingTestDataFactory.buildGift(person.Id, 250);
 			insert gift;
@@ -187,7 +187,7 @@ private class GiftTriggerHandlerTest {
 
 	@IsTest
 	static void changingTheAmountOfASplitGiftIsRefused() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = donor();
 			Fund__c second = GivingTestDataFactory.buildFund('Scholarship', false);
 			insert second;
@@ -223,7 +223,7 @@ private class GiftTriggerHandlerTest {
 
 	@IsTest
 	static void twoHundredGiftsSaveInOneGo() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = donor();
 
 			Test.startTest();
@@ -246,7 +246,7 @@ private class GiftTriggerHandlerTest {
 
 	@IsTest
 	static void aReceiptNumberCannotBeClearedToLiftTheLock() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = donor();
 			Gift__c gift = GivingTestDataFactory.buildGift(person.Id, 250);
 			insert gift;
@@ -281,7 +281,7 @@ private class GiftTriggerHandlerTest {
 
 	@IsTest
 	static void typingAReceiptNumberOntoAGiftIsRefused() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = donor();
 			Gift__c gift = GivingTestDataFactory.buildGift(person.Id, 250);
 			insert gift;
@@ -313,7 +313,7 @@ private class GiftTriggerHandlerTest {
 
 	@IsTest
 	static void theReceiptingFeatureCanVoidAndReissue() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = donor();
 			Gift__c gift = GivingTestDataFactory.buildGift(person.Id, 250);
 			insert gift;
@@ -333,7 +333,7 @@ private class GiftTriggerHandlerTest {
 
 	@IsTest
 	static void aReceiptedGiftCannotBeDeleted() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = donor();
 			Gift__c gift = GivingTestDataFactory.buildGift(person.Id, 250);
 			insert gift;
@@ -357,7 +357,7 @@ private class GiftTriggerHandlerTest {
 
 	@IsTest
 	static void aGiftWithARefundCannotBeDeleted() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = donor();
 			Gift__c gift = GivingTestDataFactory.buildGift(person.Id, 200);
 			insert gift;
@@ -381,7 +381,7 @@ private class GiftTriggerHandlerTest {
 
 	@IsTest
 	static void aPlainMistakeIsStillDeletable() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = donor();
 			Gift__c gift = GivingTestDataFactory.buildGift(person.Id, 25);
 			insert gift;
@@ -400,7 +400,7 @@ private class GiftTriggerHandlerTest {
 
 	@IsTest
 	static void davidEntersAGiftAsHimself() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = donor();
 			User david = new User(Id = UserInfo.getUserId());
 

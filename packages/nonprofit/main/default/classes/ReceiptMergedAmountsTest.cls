@@ -14,7 +14,7 @@ private class ReceiptMergedAmountsTest {
 
 	@TestSetup
 	static void createTestUser() {
-		TestUsers.adminWith('Giving_Admin');
+		TestUsers.adminWith('Fundraising_Admin');
 	}
 
 	/** Receipting with the shipped letters, not a test letter, so the merge under test is the real one. */
@@ -54,7 +54,7 @@ private class ReceiptMergedAmountsTest {
 
 	@IsTest
 	static void aSingleGiftReceiptStatesTheGiftsAmount() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			System.runAs(ReceiptTestDataFactory.issuer()) {
 				ReceiptTestDataFactory.RecordingRenderer renderer = useShippedLetters();
 				Contact donor = GivingTestDataFactory.insertHouseholdContact('The Okafor Family', 'Ada', 'Okafor');
@@ -86,7 +86,7 @@ private class ReceiptMergedAmountsTest {
 
 	@IsTest
 	static void aGiftWithABenefitStatesTheBenefitAndTheDeductibleAmount() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			System.runAs(ReceiptTestDataFactory.issuer()) {
 				ReceiptTestDataFactory.RecordingRenderer renderer = useShippedLetters();
 				Contact donor = GivingTestDataFactory.insertHouseholdContact('The Novak Family', 'Eva', 'Novak');
@@ -127,7 +127,7 @@ private class ReceiptMergedAmountsTest {
 
 	@IsTest
 	static void aYearEndStatementTotalsTheGiftsOfTheYear() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			System.runAs(ReceiptTestDataFactory.issuer()) {
 				ReceiptTestDataFactory.RecordingRenderer renderer = useShippedLetters();
 				Contact donor = GivingTestDataFactory.insertHouseholdContact('The Haddad Family', 'Omar', 'Haddad');

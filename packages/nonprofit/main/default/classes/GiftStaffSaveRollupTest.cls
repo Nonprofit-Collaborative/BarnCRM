@@ -15,14 +15,14 @@ private class GiftStaffSaveRollupTest {
 		RollupTestSupport.recalculateInTheSave();
 	}
 
-	private static final List<String> STAFF_SETS = new List<String>{ 'BarnCRM_Staff', 'Giving_Staff' };
+	private static final List<String> STAFF_SETS = new List<String>{ 'BarnCRM_Staff', 'Fundraising_Staff' };
 
 	/** The bulk case: one more than the platform's trigger chunk of 200 and a batch of 250. */
 	private static final Integer BULK_GIFTS = 251;
 
 	@TestSetup
 	static void makeData() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.insertDefaultFund();
 			GivingRollupTestData.installShippedRollups();
 		}
@@ -52,7 +52,7 @@ private class GiftStaffSaveRollupTest {
 	@IsTest
 	static void aStaffSaveWritesTheTotalsJustAfterTheSave() {
 		User staff = staffMember('Staffqueued');
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			RollupTestSupport.recalculateJustAfterTheSave();
 		}
 
@@ -86,7 +86,7 @@ private class GiftStaffSaveRollupTest {
 	@IsTest
 	static void twoHundredFiftyOneStaffGiftsJustAfterTheSave() {
 		User staff = staffMember('Staffbulkqueued');
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			RollupTestSupport.recalculateJustAfterTheSave();
 		}
 
@@ -119,7 +119,7 @@ private class GiftStaffSaveRollupTest {
 	/** A staff member who may read the giving totals and not edit them. */
 	private static User staffMember(String lastName) {
 		User staff;
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			staff = TestDataFactory.createUser(lastName, STAFF_SETS);
 		}
 		System.runAs(staff) {
@@ -153,7 +153,7 @@ private class GiftStaffSaveRollupTest {
 	/** No definition was refused for want of a permission on any path. */
 	private static void assertNothingRefused() {
 		Test.getEventBus().deliver();
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Assert.areEqual(
 				0,
 				[SELECT COUNT() FROM Error_Log__c WHERE Context__c LIKE 'RollupPlanner%'],

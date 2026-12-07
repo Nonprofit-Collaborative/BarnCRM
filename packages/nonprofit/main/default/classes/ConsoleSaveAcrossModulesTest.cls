@@ -11,7 +11,7 @@ private class ConsoleSaveAcrossModulesTest {
 
 	@IsTest
 	static void oneSaveChangesACoreAndAGivingSettingWithTheShippedAdminSets() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Assert.isTrue(
 				FeatureManagement.checkPermission('Manage_BarnCRM_Settings'),
 				'The shipped BarnCRM Admin set carries Manage BarnCRM Settings'

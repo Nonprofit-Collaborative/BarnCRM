@@ -8,7 +8,7 @@
 private class StewardshipPlanControllerTest {
 	@TestSetup
 	static void createTestUser() {
-		TestUsers.adminWith('Giving_Admin');
+		TestUsers.adminWith('Fundraising_Admin');
 	}
 
 	private static Stewardship_Plan_Template__c template(String name, String key, Boolean active) {
@@ -63,7 +63,7 @@ private class StewardshipPlanControllerTest {
 
 	@IsTest
 	static void thePageShowsEveryPlanItsStepsInOrderAndWhatIsRunning() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Stewardship_Plan_Template__c welcome = template('First gift welcome', 'welcome', true);
 			insert new List<Stewardship_Plan_Step__c>{
 				step(welcome.Id, 2, 'Send the packet'),
@@ -102,7 +102,7 @@ private class StewardshipPlanControllerTest {
 
 	@IsTest
 	static void aPlanIsCreatedFromThePageWithoutOpeningAnObjectTab() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Test.startTest();
 			Id created = StewardshipPlanController.saveTemplate(modelJson(null, 'Pledge welcome', 'pledge_welcome'));
 			Test.stopTest();
@@ -130,7 +130,7 @@ private class StewardshipPlanControllerTest {
 
 	@IsTest
 	static void aNewPlanGetsAKeyMadeFromItsName() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Test.startTest();
 			Id created = StewardshipPlanController.saveTemplate(modelJson(null, '  First gift: welcome!  ', null));
 			Test.stopTest();
@@ -146,7 +146,7 @@ private class StewardshipPlanControllerTest {
 	/** The bulk case: two hundred plans already share the name, and the next one still saves. */
 	@IsTest
 	static void aPlanNamedLikeTwoHundredOthersGetsTheNextFreeKey() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			List<Stewardship_Plan_Template__c> existing = new List<Stewardship_Plan_Template__c>();
 			for (Integer i = 1; i <= 200; i++) {
 				existing.add(
@@ -174,7 +174,7 @@ private class StewardshipPlanControllerTest {
 
 	@IsTest
 	static void editingAPlanNeverChangesItsKey() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Stewardship_Plan_Template__c plan = template('Old name', 'old_key', false);
 
 			Test.startTest();
@@ -191,7 +191,7 @@ private class StewardshipPlanControllerTest {
 
 	@IsTest
 	static void aNameWithNoLettersOrDigitsStillGetsAKey() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Assert.areEqual(
 				'plan',
 				StewardshipPlanController.uniquePlanKeyFor('???'),
@@ -202,7 +202,7 @@ private class StewardshipPlanControllerTest {
 
 	@IsTest
 	static void aPlanWithNoNameIsRefusedWithSomethingToActOn() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			String message;
 
 			Test.startTest();
@@ -223,7 +223,7 @@ private class StewardshipPlanControllerTest {
 
 	@IsTest
 	static void turningAPlanOnAndOffIsOneAction() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Stewardship_Plan_Template__c welcome = template('First gift welcome', 'welcome', false);
 
 			Test.startTest();
@@ -239,7 +239,7 @@ private class StewardshipPlanControllerTest {
 
 	@IsTest
 	static void aNewStepGoesToTheEndOfThePlan() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Stewardship_Plan_Template__c welcome = template('First gift welcome', 'welcome', true);
 			insert step(welcome.Id, 1, 'Call to say thank you');
 
@@ -259,7 +259,7 @@ private class StewardshipPlanControllerTest {
 
 	@IsTest
 	static void reorderingWritesTheOrderTheAdministratorPutTheStepsIn() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Stewardship_Plan_Template__c welcome = template('First gift welcome', 'welcome', true);
 			List<Stewardship_Plan_Step__c> steps = new List<Stewardship_Plan_Step__c>{
 				step(welcome.Id, 1, 'Call to say thank you'),
@@ -283,7 +283,7 @@ private class StewardshipPlanControllerTest {
 
 	@IsTest
 	static void aStepFromAnotherPlanIsIgnoredRatherThanReordered() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Stewardship_Plan_Template__c welcome = template('First gift welcome', 'welcome', true);
 			Stewardship_Plan_Template__c thanks = template('Major gift thanks', 'thanks', true);
 			Stewardship_Plan_Step__c mine = step(welcome.Id, 5, 'Call to say thank you');
@@ -309,7 +309,7 @@ private class StewardshipPlanControllerTest {
 
 	@IsTest
 	static void removingAStepChangesTheRecipeOnly() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Stewardship_Plan_Template__c welcome = template('First gift welcome', 'welcome', true);
 			Stewardship_Plan_Step__c only = step(welcome.Id, 1, 'Call to say thank you');
 			insert only;
@@ -328,7 +328,7 @@ private class StewardshipPlanControllerTest {
 
 	@IsTest
 	static void aUserWithoutTheSettingsPermissionCannotChangeAPlan() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			User standard;
 			// A user is setup data, made by an administrator: the test admin cannot see profiles.
 			System.runAs(TestUsers.setupRunner()) {

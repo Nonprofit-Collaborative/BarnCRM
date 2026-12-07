@@ -6,7 +6,7 @@
 private class AcknowledgmentLetterMergeTest {
 	@TestSetup
 	static void setUp() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.insertDefaultFund();
 		}
 	}
@@ -24,7 +24,7 @@ private class AcknowledgmentLetterMergeTest {
 
 	@IsTest
 	static void theFileCarriesOneHeaderAndOneRowPerLetter() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			System.runAs(ReceiptTestDataFactory.issuer()) {
 				AcknowledgmentTestData.enable();
 				letterRule();
@@ -92,7 +92,7 @@ private class AcknowledgmentLetterMergeTest {
 	/** A value a spreadsheet would run as a formula is written as text (G-L1). */
 	@IsTest
 	static void aFormulaInADonorNameIsWrittenAsText() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Assert.areEqual(
 				'"\'=HYPERLINK(""x"")"',
 				AcknowledgmentLetterMerge.escape('=HYPERLINK("x")'),
@@ -116,7 +116,7 @@ private class AcknowledgmentLetterMergeTest {
 
 	@IsTest
 	static void aDonorNameWithACommaStillParses() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			String quoted = AcknowledgmentLetterMerge.escape('Smith, Jr.');
 			String withQuote = AcknowledgmentLetterMerge.escape('The "Big" Trust');
 			String plain = AcknowledgmentLetterMerge.escape('Riverside Trust');
@@ -141,7 +141,7 @@ private class AcknowledgmentLetterMergeTest {
 
 	@IsTest
 	static void lettersStayQueuedUntilAPersonSaysTheyWentOut() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			System.runAs(ReceiptTestDataFactory.issuer()) {
 				AcknowledgmentTestData.enable();
 				letterRule();
@@ -192,7 +192,7 @@ private class AcknowledgmentLetterMergeTest {
 
 	@IsTest
 	static void aLetterRunClaimsItsGiftsSoAnEmailRunCannotTakeThem() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			System.runAs(ReceiptTestDataFactory.issuer()) {
 				AcknowledgmentTestData.enable();
 				letterRule();
@@ -218,7 +218,7 @@ private class AcknowledgmentLetterMergeTest {
 
 	@IsTest
 	static void aRunThatIsNotWaitingCannotBeMarkedSent() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			AcknowledgmentTestData.enable();
 			Job_Run__c run = new Job_Run__c(
 				Kind__c = AcknowledgmentRunService.KIND,

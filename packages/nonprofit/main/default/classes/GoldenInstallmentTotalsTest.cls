@@ -15,7 +15,7 @@ private class GoldenInstallmentTotalsTest {
 
 	@TestSetup
 	static void makeData() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.insertDefaultFund();
 			GivingTestDataFactory.insertHouseholdContact('The Nolan Family', 'Ana', 'Nolan');
 			GivingRollupTestData.installShippedRollups();
@@ -67,7 +67,7 @@ private class GoldenInstallmentTotalsTest {
 
 	@IsTest
 	static void paymentsReduceThePledgeBalanceOnThePledgeThePersonAndTheHousehold() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact ana = [SELECT Id, AccountId FROM Contact WHERE LastName = 'Nolan' LIMIT 1];
 			Commitment__c pledge = pledgeOf(ana.Id);
 			insert pledge;

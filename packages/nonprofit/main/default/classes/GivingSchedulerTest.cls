@@ -6,14 +6,14 @@
 private class GivingSchedulerTest {
 	@TestSetup
 	static void createTestUser() {
-		TestUsers.adminWith('Giving_Admin');
+		TestUsers.adminWith('Fundraising_Admin');
 	}
 
 	// Switching the four jobs on and off: GivingNightlyJobProviderTest.
 
 	@IsTest
 	static void theOverdueJobRuns() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = TestDataFactory.person(new Contact(FirstName = 'Sarah', LastName = 'Nguyen'));
 			insert person;
 			Commitment__c pledge = new Commitment__c(
@@ -67,7 +67,7 @@ private class GivingSchedulerTest {
 
 	@IsTest
 	static void theOverdueJobLeavesAPaymentInsideTheGracePeriodAlone() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = TestDataFactory.person(new Contact(FirstName = 'Sarah', LastName = 'Nguyen'));
 			insert person;
 			Commitment__c pledge = new Commitment__c(
@@ -118,7 +118,7 @@ private class GivingSchedulerTest {
 
 	@IsTest
 	static void theTopUpJobRunsAndRecordsWhatItDid() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = TestDataFactory.person(new Contact(FirstName = 'Sarah', LastName = 'Nguyen'));
 			insert person;
 			insert new Commitment__c(

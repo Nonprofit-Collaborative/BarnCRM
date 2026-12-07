@@ -16,7 +16,7 @@ private class CalendarEdgesTest {
 
 	@TestSetup
 	static void makeData() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			ReceiptTestDataFactory.setUpReceipting();
 		}
 	}
@@ -98,7 +98,7 @@ private class CalendarEdgesTest {
 
 	@IsTest
 	static void aReceiptBelongsToTheYearOfItsGiftNotTheDayItIsIssued() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			String template = '<p>Tax year {{StatementYear}}</p>';
 			Gift__c lastDay = ReceiptTestDataFactory.plainCashGift(null, 100, Date.newInstance(2026, 12, 31));
 			Gift__c firstDay = ReceiptTestDataFactory.plainCashGift(null, 100, Date.newInstance(2027, 1, 1));
@@ -128,7 +128,7 @@ private class CalendarEdgesTest {
 
 	@IsTest
 	static void aYearEndStatementHoldsTheFirstAndLastDayOfItsYearOnly() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact ana = GivingTestDataFactory.insertHouseholdContact('The Reyes Family', 'Ana', 'Reyes');
 			insert new List<Gift__c>{
 				ReceiptTestDataFactory.plainCashGift(ana.Id, 10, Date.newInstance(2024, 12, 31)),

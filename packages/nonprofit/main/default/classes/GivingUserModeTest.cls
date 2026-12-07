@@ -4,7 +4,7 @@
  * Every query and every write in the Giving controllers runs in user mode on purpose, so that a
  * missing object or field permission shows up as a refused save with a sentence beside it rather
  * than as data quietly going nowhere. Nothing proved that until this class: the permission sets
- * it needs (`Giving_Admin`, `Giving_Staff`, `Giving_Read_Only`) did not exist when the
+ * it needs (`Fundraising_Admin`, `Fundraising_Staff`, `Fundraising_Read_Only`) did not exist when the
  * controllers were written.
  *
  * The three people are the ones the admin guide is written for: Maria configures BarnCRM,
@@ -34,13 +34,13 @@ private without sharing class GivingUserModeTest {
 	 */
 	@TestSetup
 	static void createTestUser() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			// Maria, who configures BarnCRM.
-			TestDataFactory.createUser('Maria', new List<String>{ 'BarnCRM_Admin', 'Giving_Admin' });
+			TestDataFactory.createUser('Maria', new List<String>{ 'BarnCRM_Admin', 'Fundraising_Admin' });
 			// David, who enters the gifts.
-			TestDataFactory.createUser('David', new List<String>{ 'BarnCRM_Staff', 'Giving_Staff' });
+			TestDataFactory.createUser('David', new List<String>{ 'BarnCRM_Staff', 'Fundraising_Staff' });
 			// Tom, on the board, who may look but not touch.
-			TestDataFactory.createUser('Tom', new List<String>{ 'BarnCRM_Read_Only', 'Giving_Read_Only' });
+			TestDataFactory.createUser('Tom', new List<String>{ 'BarnCRM_Read_Only', 'Fundraising_Read_Only' });
 			insert new Fund__c(Name = 'General', Active__c = true, Is_Default__c = true);
 			// A donor who is the only person in her household, so that the gift she gives implies
 			// no automatic household soft credits. This class is about the controllers, not about
@@ -163,7 +163,7 @@ private without sharing class GivingUserModeTest {
 
 	@IsTest
 	static void anAdministratorSavesAGiftThroughQuickEntry() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			User maria = administrator();
 			Fund__c fund = defaultFund();
 			Contact ana = donor();
@@ -192,7 +192,7 @@ private without sharing class GivingUserModeTest {
 
 	@IsTest
 	static void aFundraiserSavesAGiftThroughQuickEntry() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			User david = fundraiser();
 			Fund__c fund = defaultFund();
 			Contact ana = donor();
@@ -231,7 +231,7 @@ private without sharing class GivingUserModeTest {
 
 	@IsTest
 	static void aBoardMemberIsRefusedAGiftAndToldWhy() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			User tom = boardMember();
 			Fund__c fund = defaultFund();
 			Contact ana = donor();
@@ -263,7 +263,7 @@ private without sharing class GivingUserModeTest {
 
 	@IsTest
 	static void aFundraiserRefundsAGift() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			User david = fundraiser();
 			defaultFund();
 			Contact ana = donor();
@@ -291,7 +291,7 @@ private without sharing class GivingUserModeTest {
 
 	@IsTest
 	static void aBoardMemberCannotRefundAGift() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			User tom = boardMember();
 			defaultFund();
 			Contact ana = donor();
@@ -323,7 +323,7 @@ private without sharing class GivingUserModeTest {
 
 	@IsTest
 	static void aBoardMemberCanReadTheSoftCreditPanelButNotAddToIt() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			User tom = boardMember();
 			defaultFund();
 			Contact ana = donor();
@@ -368,8 +368,8 @@ private without sharing class GivingUserModeTest {
 
 	/*
 	 * There is deliberately no test here of David adding a soft credit. `addCredit` sets
-	 * `Is_Automatic__c` on the record it inserts in user mode, and neither `Giving_Staff` nor
-	 * `Giving_Admin` makes that field editable, so the save would be refused for a reason that
+	 * `Is_Automatic__c` on the record it inserts in user mode, and neither `Fundraising_Staff` nor
+	 * `Fundraising_Admin` makes that field editable, so the save would be refused for a reason that
 	 * is a permission set omission rather than anything the controller does wrong. Once the
 	 * entry is added, the positive case belongs here beside its refusal.
 	 */
@@ -378,7 +378,7 @@ private without sharing class GivingUserModeTest {
 
 	@IsTest
 	static void aFundraiserMarksATributeNotified() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			User david = fundraiser();
 			defaultFund();
 			Contact ana = donor();
@@ -411,7 +411,7 @@ private without sharing class GivingUserModeTest {
 
 	@IsTest
 	static void aBoardMemberCannotMarkATributeNotified() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			User tom = boardMember();
 			defaultFund();
 			Contact ana = donor();
@@ -447,7 +447,7 @@ private without sharing class GivingUserModeTest {
 
 	@IsTest
 	static void aFundraiserPausesACommitment() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			User david = fundraiser();
 			defaultFund();
 			Contact ana = donor();
@@ -474,7 +474,7 @@ private without sharing class GivingUserModeTest {
 
 	@IsTest
 	static void aBoardMemberCannotPauseACommitment() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			User tom = boardMember();
 			defaultFund();
 			Contact ana = donor();

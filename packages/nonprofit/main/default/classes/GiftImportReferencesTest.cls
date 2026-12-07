@@ -5,7 +5,7 @@
 private class GiftImportReferencesTest {
 	@TestSetup
 	static void createTestUser() {
-		TestUsers.adminWith('Giving_Admin');
+		TestUsers.adminWith('Fundraising_Admin');
 	}
 
 	private static GiftImportRow row(Map<String, String> gift, Map<String, String> allocation) {
@@ -27,7 +27,7 @@ private class GiftImportReferencesTest {
 
 	@IsTest
 	static void aFundIsFoundByNameCodeOrIdAndMayBeClosed() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Fund__c general = GivingTestDataFactory.insertDefaultFund();
 			Fund__c closed = new Fund__c(Name = 'Old Roof', Accounting_Code__c = 'R-99', Active__c = false);
 			insert closed;
@@ -49,7 +49,7 @@ private class GiftImportReferencesTest {
 
 	@IsTest
 	static void twoFundsWithOneNameAreNotGuessedBetween() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.insertDefaultFund();
 			insert new List<Fund__c>{
 				new Fund__c(Name = 'Scholarships', Active__c = true, Accounting_Code__c = 'S-1'),
@@ -72,7 +72,7 @@ private class GiftImportReferencesTest {
 
 	@IsTest
 	static void anAppealIsFoundByName() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.insertDefaultFund();
 			Appeal__c spring = GivingTestDataFactory.buildAppeal('Spring Appeal');
 			insert spring;
@@ -90,7 +90,7 @@ private class GiftImportReferencesTest {
 
 	@IsTest
 	static void anAppealIsFoundByIdAndTwoOfOneNameAreNotGuessed() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.insertDefaultFund();
 			Appeal__c gala = GivingTestDataFactory.buildAppeal('Gala');
 			insert new List<Appeal__c>{
@@ -112,7 +112,7 @@ private class GiftImportReferencesTest {
 
 	@IsTest
 	static void aGiftWithNoFundNeedsADefaultFund() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			List<GiftImportRow> rows = new List<GiftImportRow>{
 				row(new Map<String, String>(), new Map<String, String>())
 			};

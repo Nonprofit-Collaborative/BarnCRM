@@ -6,7 +6,7 @@
 private class StewardshipStartControllerTest {
 	@TestSetup
 	static void createTestUser() {
-		TestUsers.adminWith('Giving_Admin');
+		TestUsers.adminWith('Fundraising_Admin');
 	}
 
 	private static Stewardship_Plan_Template__c planWithOneStep(String name, Boolean active) {
@@ -31,7 +31,7 @@ private class StewardshipStartControllerTest {
 
 	@IsTest
 	static void listsThePlansThatAreOn() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Stewardship_Plan_Template__c activePlan = planWithOneStep('Major gift thanks', true);
 			planWithOneStep('Retired plan', false);
 
@@ -48,7 +48,7 @@ private class StewardshipStartControllerTest {
 
 	@IsTest
 	static void startsAPlanOnAPersonAndOnAnOrganization() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Stewardship_Plan_Template__c major = planWithOneStep('Major gift thanks', true);
 			Contact person = TestDataFactory.person(new Contact(FirstName = 'Ana', LastName = 'Ramirez'));
 			insert person;
@@ -78,7 +78,7 @@ private class StewardshipStartControllerTest {
 	/** The start runs in system mode, so a donor the person cannot see is refused first (G-L3). */
 	@IsTest
 	static void aDonorThePersonCannotSeeStartsNothing() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Stewardship_Plan_Template__c major = planWithOneStep('Major gift thanks', true);
 			Contact gone = TestDataFactory.person(new Contact(FirstName = 'Ana', LastName = 'Ramirez'));
 			insert gone;
@@ -108,7 +108,7 @@ private class StewardshipStartControllerTest {
 
 	@IsTest
 	static void aSecondStartOnTheSameDonorSaysWhy() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Stewardship_Plan_Template__c major = planWithOneStep('Major gift thanks', true);
 			Contact person = TestDataFactory.person(new Contact(FirstName = 'Ana', LastName = 'Ramirez'));
 			insert person;
@@ -129,10 +129,10 @@ private class StewardshipStartControllerTest {
 
 	@IsTest
 	static void aReaderIsToldTheyCannotStartAPlan() {
-		User reader = TestDataFactory.createUser('Jen', new List<String>{ 'BarnCRM_Read_Only', 'Giving_Read_Only' });
+		User reader = TestDataFactory.createUser('Jen', new List<String>{ 'BarnCRM_Read_Only', 'Fundraising_Read_Only' });
 		Stewardship_Plan_Template__c major;
 		Contact person;
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			major = planWithOneStep('Major gift thanks', true);
 			person = TestDataFactory.person(new Contact(FirstName = 'Ana', LastName = 'Ramirez'));
 			insert person;
@@ -153,7 +153,7 @@ private class StewardshipStartControllerTest {
 
 		Assert.isFalse(model.canStart, 'A reader is offered no Start.');
 		Assert.areEqual(BarnHelp.text('Giving', 'Giving_Stewardship_StartNoPermission'), message, 'Told why.');
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Assert.areEqual(0, [SELECT COUNT() FROM Stewardship_Plan__c], 'Nothing started.');
 		}
 	}

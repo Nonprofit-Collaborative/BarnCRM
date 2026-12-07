@@ -21,14 +21,14 @@ private without sharing class OpportunityMirrorServiceTest {
 
 	@TestSetup
 	static void setup() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.ensureDefaultFund();
 			GivingTestDataFactory.insertHouseholdContact('The Garcia Household', 'Luis', 'Garcia');
 		}
 		// Built once for the class rather than in every test that runs as her.
 		TestDataFactory.createUserOnTheRunningUsersProfile(
 			'Maria',
-			new List<String>{ 'Giving_Admin', 'Salesforce_Records_Sync' }
+			new List<String>{ 'Fundraising_Admin', 'Salesforce_Records_Sync' }
 		);
 		TestUsers.setupRunner();
 	}
@@ -124,7 +124,7 @@ private without sharing class OpportunityMirrorServiceTest {
 
 	@IsTest
 	static void savingAGiftGivesItAWonOpportunityWithTheDonorAsPrimaryContact() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Gift__c given = gift(100);
 			Test.startTest();
 			System.runAs(maria()) {
@@ -156,7 +156,7 @@ private without sharing class OpportunityMirrorServiceTest {
 
 	@IsTest
 	static void aChangeToTheGiftFollowsItAndACancelledGiftLosesTheOpportunity() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			User admin = maria();
 			Gift__c given = gift(100);
 			System.runAs(admin) {
@@ -186,7 +186,7 @@ private without sharing class OpportunityMirrorServiceTest {
 
 	@IsTest
 	static void aPendingGiftGetsNoOpportunityUntilItIsReceived() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			User admin = maria();
 			Gift__c pledged = gift(80);
 			pledged.Status__c = 'Pending';
@@ -207,7 +207,7 @@ private without sharing class OpportunityMirrorServiceTest {
 
 	@IsTest
 	static void aRefundIsItsOwnNegativeOpportunity() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			User admin = maria();
 			Gift__c original = gift(200);
 			System.runAs(admin) {
@@ -238,7 +238,7 @@ private without sharing class OpportunityMirrorServiceTest {
 
 	@IsTest
 	static void aDeletedOpportunityIsReportedAndNotReplaced() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			User admin = maria();
 			Gift__c given = gift(100);
 			System.runAs(admin) {
@@ -271,7 +271,7 @@ private without sharing class OpportunityMirrorServiceTest {
 
 	@IsTest
 	static void aTypedValueThatIsNotAnOpportunityIsRefused() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Gift__c given = gift(100);
 			given.Opportunity_Id__c = UserInfo.getUserId();
 			Database.SaveResult saved;
@@ -291,10 +291,10 @@ private without sharing class OpportunityMirrorServiceTest {
 
 	@IsTest
 	static void someoneWithoutThePermissionSetStillHasTheirGiftsCopied() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			// David enters gifts and may create Opportunities, but was not given the Opportunity
 			// Mirror permission set, so he cannot see the Opportunity ID field.
-			User david = TestDataFactory.createUser('David', new List<String>{ 'Giving_Admin' });
+			User david = TestDataFactory.createUser('David', new List<String>{ 'Fundraising_Admin' });
 			// David's profile sees only what he owns, so he is given a donor of his own.
 			Account household = TestDataFactory.household(new Account(Name = 'The Chen Household', OwnerId = david.Id));
 			insert household;
@@ -322,7 +322,7 @@ private without sharing class OpportunityMirrorServiceTest {
 
 	@IsTest
 	static void aSaveTooLargeToCopyIsSavedUncopiedAndLoggedOnce() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			User admin = maria();
 			Assert.isTrue(OpportunityMirrorService.hasHeadroom(200), 'A fresh transaction has room.');
 			MirrorSync.simulatedCpuTimeUsed = Limits.getLimitCpuTime();
@@ -347,7 +347,7 @@ private without sharing class OpportunityMirrorServiceTest {
 
 	@IsTest
 	static void twoHundredGiftsAreCopiedInOneSave() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			List<Gift__c> gifts = GivingTestDataFactory.buildGifts(luis().Id, 200, 25);
 			Test.startTest();
 			System.runAs(maria()) {
@@ -365,7 +365,7 @@ private without sharing class OpportunityMirrorServiceTest {
 
 	@IsTest
 	static void nothingIsCopiedUntilTheDirectionIsChosen() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			choose(OpportunityMirrorService.OFF);
 			Gift__c given = gift(100);
 			Test.startTest();

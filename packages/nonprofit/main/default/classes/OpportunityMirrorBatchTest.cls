@@ -16,7 +16,7 @@ private without sharing class OpportunityMirrorBatchTest {
 
 	@TestSetup
 	static void setup() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.ensureDefaultFund();
 			GivingTestDataFactory.insertHouseholdContact('The Garcia Household', 'Luis', 'Garcia');
 		}
@@ -24,7 +24,7 @@ private without sharing class OpportunityMirrorBatchTest {
 		// with Opportunities and see the gifts the test administrator saved.
 		TestDataFactory.createUserOnTheRunningUsersProfile(
 			'Maria',
-			new List<String>{ 'Giving_Admin', 'Salesforce_Records_Sync' }
+			new List<String>{ 'Fundraising_Admin', 'Salesforce_Records_Sync' }
 		);
 		TestUsers.setupRunner();
 	}
@@ -139,7 +139,7 @@ private without sharing class OpportunityMirrorBatchTest {
 
 	@IsTest
 	static void aRunGivesTheGiftsThatWereThereBeforeTheirOpportunities() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			List<Gift__c> gifts = GivingTestDataFactory.buildGifts(luisId(), 3, 40);
 			gifts.add(GivingTestDataFactory.buildGift(luisId(), 15));
 			gifts[3].Status__c = 'Pending';
@@ -166,7 +166,7 @@ private without sharing class OpportunityMirrorBatchTest {
 
 	@IsTest
 	static void copyingARangeAgainPutsAHandEditRight() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			choose(OpportunityMirrorService.GIFTS_TO_OPPORTUNITIES, null);
 			User admin = maria();
 			Gift__c given = GivingTestDataFactory.buildGift(luisId(), 100);
@@ -204,7 +204,7 @@ private without sharing class OpportunityMirrorBatchTest {
 
 	@IsTest
 	static void wonOpportunitiesBecomeGiftsOnceAndRefusalsAreGroupedByReason() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			if (!OpportunityMirrorService.isAvailable()) {
 				choose(OpportunityMirrorService.OPPORTUNITIES_TO_GIFTS, Date.newInstance(2026, 1, 1));
 				Assert.isNull(OpportunityMirrorBatch.run(), 'No Opportunity, no run.');
@@ -253,7 +253,7 @@ private without sharing class OpportunityMirrorBatchTest {
 
 	@IsTest
 	static void withoutAStartDateNoOpportunityBecomesAGift() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			choose(OpportunityMirrorService.OPPORTUNITIES_TO_GIFTS, null);
 			if (!OpportunityMirrorService.isAvailable()) {
 				assertNothingMirrored();
@@ -273,7 +273,7 @@ private without sharing class OpportunityMirrorBatchTest {
 
 	@IsTest
 	static void theNightlyRunIsScheduledOnceAndStopped() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			choose(OpportunityMirrorService.GIFTS_TO_OPPORTUNITIES, null);
 			User admin = maria();
 			Test.startTest();

@@ -9,7 +9,7 @@
 private class RollupEngineGivingTest {
 	@TestSetup
 	static void makeData() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.insertDefaultFund();
 			GivingTestDataFactory.insertHouseholdContact('The Nolan Family', 'Ana', 'Nolan');
 		}
@@ -24,7 +24,7 @@ private class RollupEngineGivingTest {
 
 	@IsTest
 	static void fundTotalsReadThroughTheParentGift() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact ana = [SELECT Id FROM Contact WHERE LastName = 'Nolan' LIMIT 1];
 			Fund__c general = [SELECT Id FROM Fund__c WHERE Is_Default__c = TRUE LIMIT 1];
 			insert new List<Gift__c>{

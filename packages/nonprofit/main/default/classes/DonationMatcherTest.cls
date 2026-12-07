@@ -8,8 +8,8 @@
 private class DonationMatcherTest {
 	@TestSetup
 	static void createTestUser() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
-			TestDataFactory.createUser('Maria', new List<String>{ 'BarnCRM_Admin', 'Giving_Admin' });
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
+			TestDataFactory.createUser('Maria', new List<String>{ 'BarnCRM_Admin', 'Fundraising_Admin' });
 		}
 	}
 
@@ -123,7 +123,7 @@ private class DonationMatcherTest {
 
 	@IsTest
 	static void theClosestPaymentForTheAmountWinsAndIsClaimedOnce() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact ana = GivingTestDataFactory.insertHouseholdContact('Ramirez', 'Ana', 'Ramirez');
 			List<Scheduled_Payment__c> payments = pledge(
 				ana.Id,
@@ -148,7 +148,7 @@ private class DonationMatcherTest {
 
 	@IsTest
 	static void aPaymentAnEarlierChunkClaimedIsNotOfferedAgain() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact ana = GivingTestDataFactory.insertHouseholdContact('Ramirez', 'Ana', 'Ramirez');
 			List<Scheduled_Payment__c> payments = pledge(ana.Id, new Map<Integer, Decimal>{ 15 => 100 });
 			List<GiftImportRow> firstChunk = new List<GiftImportRow>{ gift(ana.Id, ana.AccountId, 100) };
@@ -168,7 +168,7 @@ private class DonationMatcherTest {
 
 	@IsTest
 	static void theTemplateWindowAndToleranceComeBeforeTheSettings() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			ModuleSettings.setForTest('Donation_Match_Date_Window_Days', 1);
 			Contact ana = GivingTestDataFactory.insertHouseholdContact('Ramirez', 'Ana', 'Ramirez');
 			List<Scheduled_Payment__c> payments = pledge(ana.Id, new Map<Integer, Decimal>{ 18 => 95 });
@@ -185,7 +185,7 @@ private class DonationMatcherTest {
 
 	@IsTest
 	static void aPaymentOfSomeoneInTheHouseholdIsFound() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact ana = GivingTestDataFactory.insertHouseholdContact('Ramirez', 'Ana', 'Ramirez');
 			Contact ben = TestDataFactory.person(
 				new Contact(FirstName = 'Ben', LastName = 'Ramirez', AccountId = ana.AccountId)
@@ -207,7 +207,7 @@ private class DonationMatcherTest {
 
 	@IsTest
 	static void twoPaymentsEquallyCloseAreATieNamingBoth() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact ana = GivingTestDataFactory.insertHouseholdContact('Ramirez', 'Ana', 'Ramirez');
 			List<Scheduled_Payment__c> payments = pledge(ana.Id, new Map<Integer, Decimal>{ 13 => 100, 17 => 100 });
 			List<GiftImportRow> gifts = new List<GiftImportRow>{ gift(ana.Id, ana.AccountId, 100) };
@@ -224,7 +224,7 @@ private class DonationMatcherTest {
 
 	@IsTest
 	static void eachBehaviourDoesWhatItSays() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact ana = GivingTestDataFactory.insertHouseholdContact('Ramirez', 'Ana', 'Ramirez');
 			List<Scheduled_Payment__c> payments = pledge(ana.Id, new Map<Integer, Decimal>{ 15 => 100 });
 			List<GiftImportRow> always = new List<GiftImportRow>{ gift(ana.Id, ana.AccountId, 100) };
@@ -250,7 +250,7 @@ private class DonationMatcherTest {
 
 	@IsTest
 	static void anImportedGiftPaysTheScheduledPayment() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			TestDataFactory.defaultSettings();
 			GivingTestDataFactory.insertDefaultFund();
 			Contact ana = TestDataFactory.person(
@@ -314,7 +314,7 @@ private class DonationMatcherTest {
 
 	@IsTest
 	static void undoingAnImportedPaymentReopensThePaymentAndThePledge() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			TestDataFactory.defaultSettings();
 			GivingTestDataFactory.insertDefaultFund();
 			Contact ana = TestDataFactory.person(
@@ -385,7 +385,7 @@ private class DonationMatcherTest {
 
 	@IsTest
 	static void aCommitMatchesUnderTheValuesItsDryRunRecorded() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact ana = GivingTestDataFactory.insertHouseholdContact('Ramirez', 'Ana', 'Ramirez');
 			pledge(ana.Id, new Map<Integer, Decimal>{ 15 => 100 });
 			Data_Job__c recorded = new Data_Job__c(
@@ -428,7 +428,7 @@ private class DonationMatcherTest {
 
 	@IsTest
 	static void aTemplateEditedAfterTheDryRunDoesNotChangeTheCommit() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			TestDataFactory.defaultSettings();
 			GivingTestDataFactory.insertDefaultFund();
 			Contact ana = TestDataFactory.person(
@@ -490,7 +490,7 @@ private class DonationMatcherTest {
 
 	@IsTest
 	static void aSecondDryRunAfterATemplateEditReplacesTheRecordedValues() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			TestDataFactory.defaultSettings();
 			GivingTestDataFactory.insertDefaultFund();
 			insert TestDataFactory.person(

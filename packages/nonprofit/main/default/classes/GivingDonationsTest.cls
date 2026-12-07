@@ -10,13 +10,13 @@ private class GivingDonationsTest {
 
 	@TestSetup
 	static void makeData() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.ensureDefaultFund();
 		}
 	}
 
 	private static User admin() {
-		return TestUsers.adminWith('Giving_Admin');
+		return TestUsers.adminWith('Fundraising_Admin');
 	}
 
 	/** Stands in for BarnCRM Payments: one payment whose status the test sets. */

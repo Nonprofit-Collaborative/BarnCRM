@@ -22,7 +22,7 @@ private class DonorLevelAssignmentTest {
 
 	@TestSetup
 	static void makeData() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			insert new List<Donor_Level__c>{
 				new Donor_Level__c(Name = FRIEND, Minimum_Amount__c = 100, Maximum_Amount__c = 1000),
 				new Donor_Level__c(Name = SUSTAINER, Minimum_Amount__c = 1000, Maximum_Amount__c = 5000),
@@ -37,7 +37,7 @@ private class DonorLevelAssignmentTest {
 
 	@IsTest
 	static void aHouseholdIsPlacedInTheSaveThatGivesItAGivingTotal() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Account household = TestDataFactory.household(
 				new Account(Name = 'The Nolan Family', Total_Giving__c = 2500)
 			);
@@ -71,7 +71,7 @@ private class DonorLevelAssignmentTest {
 
 	@IsTest
 	static void aPersonMovesUpAndDownWithTheirOwnTotalAndKeepsTheRungTheyLeft() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = TestDataFactory.person(
 				new Contact(FirstName = 'Ana', LastName = 'Garcia', Total_Giving__c = 600)
 			);
@@ -121,7 +121,7 @@ private class DonorLevelAssignmentTest {
 
 	@IsTest
 	static void aDonorWhoseTotalFallsBelowTheLadderIsLeftOnNoLevel() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Account household = TestDataFactory.household(
 				new Account(Name = 'The Okafor Family', Total_Giving__c = 1200)
 			);
@@ -152,7 +152,7 @@ private class DonorLevelAssignmentTest {
 
 	@IsTest
 	static void recalculationPlacesDonorsAfterTheLadderIsEdited() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			List<Account> households = new List<Account>();
 			for (Integer index = 0; index < 25; index++) {
 				households.add(
@@ -198,7 +198,7 @@ private class DonorLevelAssignmentTest {
 
 	@IsTest
 	static void recalculationStampsWhenItFinished() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			insert as system TestDataFactory.person(new Contact(LastName = 'Reyes', Total_Giving__c = 2000));
 
 			Test.startTest();
@@ -214,7 +214,7 @@ private class DonorLevelAssignmentTest {
 
 	@IsTest
 	static void nobodyIsPlacedWhileLevelsAreOff() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			ModuleSettings.setForTest('Donor_Levels_Enabled', false);
 
 			Test.startTest();
@@ -234,7 +234,7 @@ private class DonorLevelAssignmentTest {
 
 	@IsTest
 	static void twoHundredDonorsAreAllPlacedInOneSave() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			List<Contact> people = new List<Contact>();
 			for (Integer index = 0; index < 200; index++) {
 				people.add(TestDataFactory.person(new Contact(LastName = 'Donor ' + index, Total_Giving__c = 5500)));
@@ -255,7 +255,7 @@ private class DonorLevelAssignmentTest {
 
 	@IsTest
 	static void theNightlyScheduleRunsTheDonorLevelBatch() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Test.startTest();
 			// A real schedule hands execute a context; stopTest fires it and its batch.
 			System.schedule('DonorLevelAssignmentTest nightly', '0 0 3 * * ?', new DonorLevelSchedulable());

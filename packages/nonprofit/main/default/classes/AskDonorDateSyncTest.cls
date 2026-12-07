@@ -7,17 +7,17 @@
 private class AskDonorDateSyncTest {
 	@TestSetup
 	static void createTestUsers() {
-		TestUsers.adminWith('Giving_Staff');
-		TestUsers.adminWith('Giving_Admin');
+		TestUsers.adminWith('Fundraising_Staff');
+		TestUsers.adminWith('Fundraising_Admin');
 	}
 
 	private static User staff() {
-		return TestUsers.adminWith('Giving_Staff');
+		return TestUsers.adminWith('Fundraising_Staff');
 	}
 
-	/** Fundraising staff may not delete an ask (Giving_Staff); a Giving admin may. */
+	/** Fundraising staff may not delete an ask (Fundraising_Staff); a Giving admin may. */
 	private static User givingAdmin() {
-		return TestUsers.adminWith('Giving_Admin');
+		return TestUsers.adminWith('Fundraising_Admin');
 	}
 
 	private static Contact person(Date nextAsk) {

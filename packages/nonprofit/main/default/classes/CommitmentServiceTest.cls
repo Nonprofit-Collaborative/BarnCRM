@@ -10,7 +10,7 @@ private class CommitmentServiceTest {
 	 */
 	@TestSetup
 	static void makeData() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.ensureDefaultFund();
 		}
 	}
@@ -47,7 +47,7 @@ private class CommitmentServiceTest {
 
 	@IsTest
 	static void generatesTwelveMonthlyInstallmentsForAPledge() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = donor();
 			Date start = Date.today();
 			Commitment__c pledge = newPledge(person.Id, start);
@@ -105,7 +105,7 @@ private class CommitmentServiceTest {
 
 	@IsTest
 	static void countsInstallmentsFromTheTotalWhenNoneArePlanned() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = donor();
 			Commitment__c pledge = newPledge(person.Id, Date.today());
 			pledge.Payments_Planned__c = null;
@@ -131,7 +131,7 @@ private class CommitmentServiceTest {
 
 	@IsTest
 	static void putsTheThirtyFirstOnTheLastDayOfAShortMonth() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = donor();
 			Commitment__c pledge = newPledge(person.Id, Date.newInstance(2027, 1, 31));
 			pledge.Day_of_Month__c = 31;
@@ -161,7 +161,7 @@ private class CommitmentServiceTest {
 
 	@IsTest
 	static void handlesTheLeapDay() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = donor();
 			// A monthly schedule that starts on a leap day keeps landing on the last day it can.
 			Commitment__c monthly = newPledge(person.Id, Date.newInstance(2028, 2, 29));
@@ -197,7 +197,7 @@ private class CommitmentServiceTest {
 
 	@IsTest
 	static void spacesEveryFrequencyCorrectly() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = donor();
 			Date start = Date.newInstance(2026, 10, 5);
 			Map<String, Date> secondDueDate = new Map<String, Date>{
@@ -232,7 +232,7 @@ private class CommitmentServiceTest {
 
 	@IsTest
 	static void generatesARecurringScheduleToTheHorizonAndTopsItUp() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = donor();
 			Commitment__c recurring = new Commitment__c(
 				Type__c = 'Recurring',
@@ -261,7 +261,7 @@ private class CommitmentServiceTest {
 
 	@IsTest
 	static void generatesForTwoHundredCommitmentsInOneInsert() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = donor();
 			List<Commitment__c> pledges = new List<Commitment__c>();
 			for (Integer index = 0; index < 200; index++) {
@@ -287,7 +287,7 @@ private class CommitmentServiceTest {
 
 	@IsTest
 	static void marksTheFirstInstallmentPaidWhenAGiftArrives() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = donor();
 			Commitment__c pledge = newPledge(person.Id, Date.today());
 			insert pledge;
@@ -319,7 +319,7 @@ private class CommitmentServiceTest {
 
 	@IsTest
 	static void marksAnInstallmentPartiallyPaid() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = donor();
 			Commitment__c pledge = newPledge(person.Id, Date.today());
 			insert pledge;
@@ -351,7 +351,7 @@ private class CommitmentServiceTest {
 
 	@IsTest
 	static void appliesAGiftThatNamesOnlyTheCommitment() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = donor();
 			Commitment__c pledge = newPledge(person.Id, Date.today());
 			insert pledge;
@@ -383,7 +383,7 @@ private class CommitmentServiceTest {
 
 	@IsTest
 	static void completesAPledgeThatHasBeenPaidInFull() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = donor();
 			Commitment__c pledge = newPledge(person.Id, Date.today());
 			pledge.Expected_Total__c = 100;
@@ -416,7 +416,7 @@ private class CommitmentServiceTest {
 
 	@IsTest
 	static void marksOverdueOnlyAfterTheGracePeriod() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = donor();
 			Commitment__c pledge = newPledge(person.Id, Date.today().addMonths(-2));
 			pledge.End_Date__c = null;
@@ -459,7 +459,7 @@ private class CommitmentServiceTest {
 
 	@IsTest
 	static void rebuildsUnpaidInstallmentsWhenTheAmountChanges() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = donor();
 			Commitment__c pledge = newPledge(person.Id, Date.today());
 			pledge.Payments_Planned__c = 4;
@@ -484,7 +484,7 @@ private class CommitmentServiceTest {
 
 	@IsTest
 	static void leavesAPaidInstallmentAloneWhenTheScheduleChanges() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = donor();
 			Commitment__c pledge = newPledge(person.Id, Date.today());
 			pledge.Payments_Planned__c = 3;
@@ -522,7 +522,7 @@ private class CommitmentServiceTest {
 
 	@IsTest
 	static void pausesResumesCancelsAndCompletes() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = donor();
 			Commitment__c pledge = newPledge(person.Id, Date.today());
 			insert pledge;
@@ -564,7 +564,7 @@ private class CommitmentServiceTest {
 
 	@IsTest
 	static void refusesAStatusChangeThatIsNotAllowed() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = donor();
 			Commitment__c pledge = newPledge(person.Id, Date.today());
 			pledge.Status__c = 'Cancelled';
@@ -585,7 +585,7 @@ private class CommitmentServiceTest {
 
 	@IsTest
 	static void keepsAnInstallmentAPendingGiftPointsAtWhenTheScheduleShrinks() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = donor();
 			Commitment__c pledge = newPledge(person.Id, Date.today());
 			pledge.Payments_Planned__c = 4;
@@ -635,7 +635,7 @@ private class CommitmentServiceTest {
 
 	@IsTest
 	static void recordsWhenTheTopUpJobLastRanAndWhatItDid() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Datetime finishedAt = System.now();
 
 			Test.startTest();
@@ -657,7 +657,7 @@ private class CommitmentServiceTest {
 
 	@IsTest
 	static void recordsWhenTheOverduePassLastRanAndWhatItMarked() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Datetime finishedAt = System.now();
 
 			Test.startTest();

@@ -12,7 +12,7 @@ private class FundraisingStaffGroupTest {
 			for (PermissionSetGroupComponent component : [
 				SELECT PermissionSet.Name
 				FROM PermissionSetGroupComponent
-				WHERE PermissionSetGroup.DeveloperName = 'Fundraising_Staff'
+				WHERE PermissionSetGroup.DeveloperName = 'Fundraising_Staff_Group'
 				WITH SYSTEM_MODE
 			]) {
 				included.add(component.PermissionSet.Name);
@@ -20,7 +20,7 @@ private class FundraisingStaffGroupTest {
 			Test.stopTest();
 
 			Assert.isTrue(included.contains('BarnCRM_Staff'), 'Core staff access, as before');
-			Assert.isTrue(included.contains('Giving_Staff'), 'and the Giving records');
+			Assert.isTrue(included.contains('Fundraising_Staff'), 'and the Giving records');
 		}
 	}
 }

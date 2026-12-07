@@ -15,14 +15,14 @@ private class ReceiptLetterEditorTest {
 
 	@TestSetup
 	static void setUp() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			ReceiptTestDataFactory.setUpReceipting();
 		}
 	}
 
 	@IsTest
 	static void thePreviewFillsInASampleGiftAndWritesNothing() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			ReceiptTemplateService.managePermission = true;
 			Integer dmlBefore = Limits.getDmlStatements();
 			Integer receiptsBefore = [SELECT COUNT() FROM Receipt__c];
@@ -52,7 +52,7 @@ private class ReceiptLetterEditorTest {
 
 	@IsTest
 	static void aStatementPreviewPutsTheGiftLinesWhereTheParagraphTokenIs() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			ReceiptTemplateService.managePermission = true;
 			Test.startTest();
 			String html = ReceiptController.previewTemplate(
@@ -77,7 +77,7 @@ private class ReceiptLetterEditorTest {
 
 	@IsTest
 	static void aLetterCannotBePreviewedWithoutPermissionToManageLetters() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			ReceiptTemplateService.managePermission = false;
 			Test.startTest();
 			try {
@@ -96,7 +96,7 @@ private class ReceiptLetterEditorTest {
 
 	@IsTest
 	static void anEmptyLetterCannotBePreviewed() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			ReceiptTemplateService.managePermission = true;
 			Test.startTest();
 			try {

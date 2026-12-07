@@ -123,7 +123,7 @@ private class RollupTemplatesTest {
 			RollupTemplates.Outcome second;
 			User maria = TestDataFactory.createUser(
 				'Maria',
-				new List<String>{ 'BarnCRM_Admin', 'Rollup_Builder_Admin', 'Giving_Admin' }
+				new List<String>{ 'BarnCRM_Admin', 'Rollup_Builder_Admin', 'Fundraising_Admin' }
 			);
 			grantEdit(maria, 'Contact', 'Total_Giving__c');
 			System.runAs(maria) {

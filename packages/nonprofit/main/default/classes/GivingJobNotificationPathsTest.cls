@@ -12,7 +12,7 @@ private class GivingJobNotificationPathsTest {
 	private static final Integer YEAR = 2025;
 
 	private static User admin() {
-		return TestUsers.adminWith('Giving_Admin');
+		return TestUsers.adminWith('Fundraising_Admin');
 	}
 
 	private static String title(String jobName) {

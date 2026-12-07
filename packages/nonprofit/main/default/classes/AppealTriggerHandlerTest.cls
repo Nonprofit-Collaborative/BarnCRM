@@ -5,12 +5,12 @@
 private class AppealTriggerHandlerTest {
 	@TestSetup
 	static void createTestUser() {
-		TestUsers.adminWith('Giving_Admin');
+		TestUsers.adminWith('Fundraising_Admin');
 	}
 
 	@IsTest
 	static void anAppealCannotBeItsOwnParent() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Appeal__c appeal = GivingTestDataFactory.buildAppeal('Spring appeal');
 			insert appeal;
 
@@ -42,7 +42,7 @@ private class AppealTriggerHandlerTest {
 
 	@IsTest
 	static void aLongerLoopIsRefused() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Appeal__c campaign = GivingTestDataFactory.buildAppeal('Capital campaign');
 			insert campaign;
 			Appeal__c gala = GivingTestDataFactory.buildAppeal('Gala');
@@ -68,7 +68,7 @@ private class AppealTriggerHandlerTest {
 
 	@IsTest
 	static void aRealHierarchySaves() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Appeal__c campaign = GivingTestDataFactory.buildAppeal('Capital campaign');
 			campaign.Goal__c = 250000;
 			campaign.Cost__c = 12000;
@@ -90,7 +90,7 @@ private class AppealTriggerHandlerTest {
 
 	@IsTest
 	static void twoHundredAppealsSaveInOneGo() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			List<Appeal__c> appeals = new List<Appeal__c>();
 			for (Integer i = 0; i < 200; i++) {
 				appeals.add(GivingTestDataFactory.buildAppeal('Appeal ' + i));

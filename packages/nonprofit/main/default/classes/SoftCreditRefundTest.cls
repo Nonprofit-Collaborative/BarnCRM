@@ -14,7 +14,7 @@
 private class SoftCreditRefundTest {
 	@TestSetup
 	static void createTestUser() {
-		TestUsers.adminWith('Giving_Admin');
+		TestUsers.adminWith('Fundraising_Admin');
 	}
 
 	private static final String KEY_TOTAL = 'Contact_Total_Soft_Credits';
@@ -27,7 +27,7 @@ private class SoftCreditRefundTest {
 	 */
 	@IsTest
 	static void aFullyRefundedGiftLeavesTheHouseholdMemberRecognizedForNothing() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			RecognitionTestData.setAutomaticHouseholdCredits(true);
 			GivingTestDataFactory.insertDefaultFund();
 			Account garcias = RecognitionTestData.household('The Garcia Family');
@@ -92,7 +92,7 @@ private class SoftCreditRefundTest {
 	 */
 	@IsTest
 	static void aPartiallyRefundedGiftLeavesRecognitionForWhatIsStillHeld() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			RecognitionTestData.setAutomaticHouseholdCredits(true);
 			GivingTestDataFactory.insertDefaultFund();
 			Account garcias = RecognitionTestData.household('The Garcia Family');

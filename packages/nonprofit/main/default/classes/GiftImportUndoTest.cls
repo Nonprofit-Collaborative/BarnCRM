@@ -25,17 +25,17 @@ public class GiftImportUndoTest {
 	static void importDonors() {
 		createUsers();
 		TestUsers.admin();
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			imported(null);
 		}
 	}
 
 	/** The users these tests run as, made once. */
 	public static void createUsers() {
-		TestUsers.adminWith('Giving_Admin');
+		TestUsers.adminWith('Fundraising_Admin');
 		TestUsers.onRunningProfileWith(
 			ROLLUP_QUEUE,
-			new List<String>{ TestUsers.CORE_ADMIN, 'Giving_Admin', 'Giving_Staff' }
+			new List<String>{ TestUsers.CORE_ADMIN, 'Fundraising_Admin', 'Fundraising_Staff' }
 		);
 		TestUsers.admin();
 	}
@@ -194,7 +194,7 @@ public class GiftImportUndoTest {
 
 	@IsTest
 	static void undoingRemovesThePeopleWhoseTotalsTheUndoRecalculated() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Id batchId = batch().Id;
 
 			undo(batchId);
@@ -215,7 +215,7 @@ public class GiftImportUndoTest {
 	 */
 	@IsTest
 	static void theQueueStartedByItsEventStampsTheTotals() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Id batchId = batch().Id;
 			Contact donor = [
 				SELECT Id
@@ -260,7 +260,7 @@ public class GiftImportUndoTest {
 
 	@IsTest
 	static void aPersonEditedAfterTheImportIsKept() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Id batchId = batch().Id;
 			Contact edited = [
 				SELECT Id

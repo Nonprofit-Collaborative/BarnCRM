@@ -9,7 +9,7 @@ private class FundraisingHomeControllerTest {
 	/** Manage BarnCRM Settings for the admin, committed before the test methods run. */
 	@TestSetup
 	static void grantPermission() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			SettingsTestPermissions.grantTo(PERMISSION_SET, UserInfo.getUserId());
 		}
 	}
@@ -33,7 +33,7 @@ private class FundraisingHomeControllerTest {
 
 	@IsTest
 	static void anAdministratorSeesAllFiveFiguresEnterAGiftAndEverySetupTile() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			insert new Gift_Batch__c(Description__c = 'Tuesday mail');
 
 			Test.startTest();
@@ -121,7 +121,7 @@ private class FundraisingHomeControllerTest {
 
 	@IsTest
 	static void theFirstRunPanelGoesOnceAGiftExists() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact donor = TestDataFactory.person(new Contact(FirstName = 'Ada', LastName = 'First'));
 			insert donor;
 			// A gift saves only with a default fund to allocate it to.
@@ -145,7 +145,7 @@ private class FundraisingHomeControllerTest {
 
 	@IsTest
 	static void aReaderCannotEnterAGiftAndSeesNoOrgWideSetup() {
-		User reader = TestDataFactory.createUser('Jen', new List<String>{ 'BarnCRM_Read_Only', 'Giving_Read_Only' });
+		User reader = TestDataFactory.createUser('Jen', new List<String>{ 'BarnCRM_Read_Only', 'Fundraising_Read_Only' });
 		System.runAs(reader) {
 			Test.startTest();
 			FundraisingHomeController.HomeView view = FundraisingHomeController.getHome();
@@ -166,7 +166,7 @@ private class FundraisingHomeControllerTest {
 
 	@IsTest
 	static void aLargeCountIsCappedAndAnUnknownPicklistValueShowsAsItself() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			FundraisingHomeController.Tile tile = FundraisingHomeController.tile(
 				'x',
 				'X',

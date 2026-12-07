@@ -12,7 +12,7 @@
 private class GivingContactMergeTest {
 	@IsTest
 	static void theSurvivorGetsTheOtherPersonsGiftsCreditsAndTotal() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.insertDefaultFund();
 			RollupService.ensureDefaults();
 			Contact ana = GivingTestDataFactory.insertHouseholdContact('The Okafor Family', 'Ana', 'Okafor');

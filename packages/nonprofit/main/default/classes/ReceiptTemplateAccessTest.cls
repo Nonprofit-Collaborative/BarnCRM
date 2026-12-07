@@ -14,12 +14,12 @@
 private class ReceiptTemplateAccessTest {
 	@TestSetup
 	static void createTestUser() {
-		TestUsers.adminWith('Giving_Admin');
+		TestUsers.adminWith('Fundraising_Admin');
 	}
 
 	@IsTest
 	static void restoringTheShippedLettersFillsAnEmptyOrgAndIsSafeTwice() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			ReceiptTemplateService.managePermission = true;
 
 			Test.startTest();
@@ -55,7 +55,7 @@ private class ReceiptTemplateAccessTest {
 
 	@IsTest
 	static void restoringTheShippedLettersWithoutPermissionIsRefusedAndWritesNothing() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			ReceiptTemplateService.managePermission = false;
 
 			Test.startTest();
@@ -77,7 +77,7 @@ private class ReceiptTemplateAccessTest {
 
 	@IsTest
 	static void editingALetterWithoutPermissionIsRefusedAndTheLetterIsUnchanged() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			ReceiptTestDataFactory.setUpReceipting();
 			Document_Template__c letter = ReceiptTemplateService.allTemplates()[0];
 			String wording = letter.Body__c;
@@ -106,7 +106,7 @@ private class ReceiptTemplateAccessTest {
 
 	@IsTest
 	static void switchingALetterOnWithoutPermissionIsRefusedAndNothingChanges() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			ReceiptTestDataFactory.setUpReceipting();
 			Document_Template__c second = new Document_Template__c(
 				Name = 'Per gift receipt, shorter',
@@ -145,7 +145,7 @@ private class ReceiptTemplateAccessTest {
 	 */
 	@IsTest
 	static void issuingAReceiptOnAnOrgWithNoLettersStillProducesADocument() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			System.runAs(ReceiptTestDataFactory.issuer()) {
 				ReceiptTestDataFactory.setUpReceipting();
 				delete [SELECT Id FROM Document_Template__c WHERE Kind__c IN :GivingDocumentTemplates.KINDS];

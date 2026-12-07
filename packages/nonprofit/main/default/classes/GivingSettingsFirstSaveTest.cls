@@ -15,7 +15,7 @@ private class GivingSettingsFirstSaveTest {
 	/** The settings save needs Manage BarnCRM Settings, committed before a test runs. */
 	@TestSetup
 	static void grantPermission() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			SettingsTestPermissions.grantTo(PERMISSION_SET, UserInfo.getUserId());
 		}
 	}
@@ -37,7 +37,7 @@ private class GivingSettingsFirstSaveTest {
 
 	@IsTest
 	static void anAcknowledgmentRunKeepsTheShippedDefaults() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Test.startTest();
 			AcknowledgmentService.recordLastRun('Sent 3 thank yous.');
 			Test.stopTest();
@@ -54,7 +54,7 @@ private class GivingSettingsFirstSaveTest {
 
 	@IsTest
 	static void aDonorLevelStampKeepsTheShippedDefaults() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Datetime completedAt = Datetime.newInstance(2026, 6, 1, 9, 0, 0);
 
 			Test.startTest();
@@ -72,7 +72,7 @@ private class GivingSettingsFirstSaveTest {
 
 	@IsTest
 	static void closingAPeriodKeepsTheShippedDefaults() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Date closeDate = Date.today().addDays(-30);
 			Assert.isNull(AccountingPeriodWriter.lockedClosedThrough(), 'No period is closed yet');
 
@@ -92,7 +92,7 @@ private class GivingSettingsFirstSaveTest {
 
 	@IsTest
 	static void aTopUpRunKeepsTheShippedDefaults() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Datetime completedAt = Datetime.newInstance(2026, 6, 1, 9, 0, 0);
 
 			Test.startTest();
@@ -110,7 +110,7 @@ private class GivingSettingsFirstSaveTest {
 
 	@IsTest
 	static void anOverdueRunKeepsTheShippedDefaults() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Datetime completedAt = Datetime.newInstance(2026, 6, 1, 9, 0, 0);
 
 			Test.startTest();
@@ -128,7 +128,7 @@ private class GivingSettingsFirstSaveTest {
 
 	@IsTest
 	static void aSettingsSaveKeepsTheShippedDefaults() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Test.startTest();
 			Id deployment = ModuleSettings.save(new Map<String, Object>{ 'Giving_Receipt_Number_Prefix' => 'R-' });
 			Test.stopTest();
@@ -142,7 +142,7 @@ private class GivingSettingsFirstSaveTest {
 	/** Before anything is saved, the shipped values are read, so a feature in effect never shows as off. */
 	@IsTest
 	static void theShippedDefaultsAreReadBeforeAnySave() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Test.startTest();
 			Boolean autoApply = SettingsService.flag('Giving_Settings__c', 'Auto_Apply_Gifts_To_Installments__c');
 			Boolean softCredits = SettingsService.flag('Giving_Settings__c', 'Automatic_Household_Soft_Credits__c');
@@ -158,7 +158,7 @@ private class GivingSettingsFirstSaveTest {
 	/** The stored value governs, including a deliberate off, and a run writes only its own keys. */
 	@IsTest
 	static void runsLeaveADeliberateOffAlone() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			ModuleSettings.setForTest('Auto_Apply_Gifts_To_Installments', false);
 			ModuleSettings.setForTest('Giving_Automatic_Household_Soft_Credits', false);
 			ModuleSettings.setForTest('Giving_Receipt_Print_Logo', false);

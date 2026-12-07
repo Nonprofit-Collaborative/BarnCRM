@@ -29,7 +29,7 @@ private class OpportunityMirrorMapTest {
 
 	@TestSetup
 	static void setup() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.ensureDefaultFund();
 			GivingTestDataFactory.insertHouseholdContact('The Garcia Household', 'Luis', 'Garcia');
 			Saved_Transform__c chosen = new Saved_Transform__c(
@@ -62,7 +62,7 @@ private class OpportunityMirrorMapTest {
 		// an administrator on the running user's profile.
 		TestDataFactory.createUserOnTheRunningUsersProfile(
 			'Maria',
-			new List<String>{ 'BarnCRM_Admin', 'Giving_Admin', 'Salesforce_Records_Sync' }
+			new List<String>{ 'BarnCRM_Admin', 'Fundraising_Admin', 'Salesforce_Records_Sync' }
 		);
 	}
 
@@ -133,7 +133,7 @@ private class OpportunityMirrorMapTest {
 
 	@IsTest
 	static void whereUsedListsTheSettingBeforeTheMapIsChanged() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Saved_Transform__c row = [SELECT Id, Name FROM Saved_Transform__c LIMIT 1];
 			System.Assert.isFalse(WhereUsedService.mapUsers(row.Id, row.Name).isEmpty(), 'The mirror links it');
 			System.Assert.isFalse(

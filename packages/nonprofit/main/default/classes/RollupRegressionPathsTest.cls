@@ -23,7 +23,7 @@ private class RollupRegressionPathsTest {
 
 	@TestSetup
 	static void makeData() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.insertDefaultFund();
 			GivingTestDataFactory.insertHouseholdContact('The Nolan Family', 'Ana', 'Nolan');
 			GivingTestDataFactory.insertHouseholdContact('The Lindqvist Family', 'Bea', 'Lindqvist');
@@ -42,7 +42,7 @@ private class RollupRegressionPathsTest {
 	/** An organization's gift lands on the organization and on no household. */
 	@IsTest
 	static void anOrganizationsGiftLandsOnTheOrganization() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Account riverbend = GivingTestDataFactory.insertOrganization('Riverbend Manufacturing');
 
 			Test.startTest();
@@ -64,7 +64,7 @@ private class RollupRegressionPathsTest {
 	/** Ana's 100 was mistyped and corrected to 175. Every total follows the correction. */
 	@IsTest
 	static void changingTheAmountMovesEveryTotal() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact ana = ana();
 			Gift__c gift = GivingTestDataFactory.buildGift(ana.Id, 100);
 
@@ -88,7 +88,7 @@ private class RollupRegressionPathsTest {
 	/** A pending gift counts nowhere until it is received. */
 	@IsTest
 	static void aPendingGiftCountsOnceItIsReceived() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact ana = ana();
 			Gift__c gift = GivingTestDataFactory.buildGift(ana.Id, 80);
 			gift.Status__c = 'Pending';
@@ -109,7 +109,7 @@ private class RollupRegressionPathsTest {
 	/** A gift received and then put back to Pending leaves every total it was in. */
 	@IsTest
 	static void aGiftThatStopsMatchingTheFilterLeavesTheTotals() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact ana = ana();
 			Gift__c kept = GivingTestDataFactory.buildGift(ana.Id, 40);
 			Gift__c reopened = GivingTestDataFactory.buildGift(ana.Id, 60);
@@ -131,7 +131,7 @@ private class RollupRegressionPathsTest {
 	/** A gift entered by mistake and deleted leaves no trace in any total. */
 	@IsTest
 	static void deletingAGiftTakesItOutOfEveryTotal() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact ana = ana();
 			Gift__c kept = GivingTestDataFactory.buildGift(ana.Id, 100);
 			Gift__c mistake = GivingTestDataFactory.buildGift(ana.Id, 50);
@@ -156,7 +156,7 @@ private class RollupRegressionPathsTest {
 	/** Deleting the only gift leaves zero, not the old total. */
 	@IsTest
 	static void deletingTheOnlyGiftLeavesNothing() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact ana = ana();
 			Gift__c mistake = GivingTestDataFactory.buildGift(ana.Id, 50);
 
@@ -175,7 +175,7 @@ private class RollupRegressionPathsTest {
 	/** A deleted gift restored from the recycle bin counts again. */
 	@IsTest
 	static void restoringADeletedGiftPutsItBack() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact ana = ana();
 			Gift__c kept = GivingTestDataFactory.buildGift(ana.Id, 100);
 			Gift__c restored = GivingTestDataFactory.buildGift(ana.Id, 50);
@@ -202,7 +202,7 @@ private class RollupRegressionPathsTest {
 	 */
 	@IsTest
 	static void movingAGiftToAnotherDonorMovesItsTotals() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact ana = ana();
 			Contact bea = bea();
 			Gift__c gift = GivingTestDataFactory.buildGift(ana.Id, 100);
@@ -240,7 +240,7 @@ private class RollupRegressionPathsTest {
 	 */
 	@IsTest
 	static void movingAnAllocationMovesItBetweenFunds() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact ana = ana();
 			Fund__c general = [SELECT Id FROM Fund__c WHERE Is_Default__c = TRUE LIMIT 1];
 			Fund__c building = GivingTestDataFactory.buildFund('Building', false);
@@ -275,7 +275,7 @@ private class RollupRegressionPathsTest {
 	 */
 	@IsTest
 	static void aStatusChangeMovesTheFundTotal() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact ana = ana();
 			Fund__c general = [SELECT Id FROM Fund__c WHERE Is_Default__c = TRUE LIMIT 1];
 			Gift__c kept = GivingTestDataFactory.buildGift(ana.Id, 40);
@@ -301,7 +301,7 @@ private class RollupRegressionPathsTest {
 	 */
 	@IsTest
 	static void aDeletedGiftLeavesTheFundAndTheCreditAndComesBack() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact ana = ana();
 			Contact bea = bea();
 			Fund__c general = [SELECT Id FROM Fund__c WHERE Is_Default__c = TRUE LIMIT 1];
@@ -361,7 +361,7 @@ private class RollupRegressionPathsTest {
 	 */
 	@IsTest
 	static void aMergeMovesEveryTotalOntoTheSurvivor() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact ana = ana();
 			Contact bea = bea();
 			Gift__c hers = GivingTestDataFactory.buildGift(ana.Id, 100);
@@ -397,7 +397,7 @@ private class RollupRegressionPathsTest {
 	 */
 	@IsTest
 	static void twoHundredCorrectionsInOneSaveAreAllCounted() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			List<String> names = new List<String>();
 			for (Integer i = 0; i < 20; i++) {
 				names.add('Donor' + i);
@@ -449,7 +449,7 @@ private class RollupRegressionPathsTest {
 	 */
 	@IsTest
 	static void threeHundredCorrectionsThroughTheQueueAreAllCounted() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			List<String> names = new List<String>();
 			for (Integer i = 0; i < 30; i++) {
 				names.add('Donor' + i);

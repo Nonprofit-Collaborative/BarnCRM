@@ -9,7 +9,7 @@
 private class ReceiptVoidReissueTest {
 	@TestSetup
 	static void createTestUser() {
-		TestUsers.adminWith('Giving_Admin');
+		TestUsers.adminWith('Fundraising_Admin');
 	}
 
 	/**
@@ -21,7 +21,7 @@ private class ReceiptVoidReissueTest {
 	 */
 	@IsTest
 	static void voidingChangesNothingButTheStatusTheReasonAndTheDate() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			System.runAs(ReceiptTestDataFactory.issuer()) {
 				ReceiptTestDataFactory.setUpReceipting();
 				Contact donor = GivingTestDataFactory.insertHouseholdContact('The Reyes Family', 'Ana', 'Reyes');
@@ -65,7 +65,7 @@ private class ReceiptVoidReissueTest {
 	 */
 	@IsTest
 	static void aReissueTakesTheNextNumberAndTheTwoRecordsPointAtEachOther() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			System.runAs(ReceiptTestDataFactory.issuer()) {
 				ReceiptTestDataFactory.setUpReceipting();
 				Contact donor = GivingTestDataFactory.insertHouseholdContact('The Osei Family', 'Kofi', 'Osei');
@@ -111,7 +111,7 @@ private class ReceiptVoidReissueTest {
 	 */
 	@IsTest
 	static void changingAReceiptedGiftsAmountFailsWithAReadableMessage() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			System.runAs(ReceiptTestDataFactory.issuer()) {
 				ReceiptTestDataFactory.setUpReceipting();
 				Contact donor = GivingTestDataFactory.insertHouseholdContact('The Novak Family', 'Petra', 'Novak');

@@ -7,12 +7,12 @@
 private class FundDefaultsServiceTest {
 	@TestSetup
 	static void createTestUser() {
-		TestUsers.adminWith('Giving_Admin');
+		TestUsers.adminWith('Fundraising_Admin');
 	}
 
 	@IsTest
 	static void anEmptyOrgGetsAnUncategorizedFundThatIsTheDefault() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Test.startTest();
 			Test.testInstall(new GivingPostInstall(), null);
 			Test.stopTest();
@@ -40,7 +40,7 @@ private class FundDefaultsServiceTest {
 
 	@IsTest
 	static void anOrgWithAFundOfItsOwnGetsNothingAdded() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			// An inactive, non-default fund still counts: the org has made its own choices.
 			Fund__c mine = GivingTestDataFactory.buildFund('Scholarship', false);
 			mine.Active__c = false;
@@ -61,7 +61,7 @@ private class FundDefaultsServiceTest {
 
 	@IsTest
 	static void aDefaultFundAlreadySetIsLeftAlone() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			String chosen = '001000000000000AAA';
 			ModuleSettings.setForTest('Giving_Default_Fund', chosen);
 
@@ -77,7 +77,7 @@ private class FundDefaultsServiceTest {
 
 	@IsTest
 	static void runningItAgainDoesNotAddASecondFund() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingPostInstall handler = new GivingPostInstall();
 			Test.testInstall(handler, null);
 			Id first = allFunds()[0].Id;
@@ -96,7 +96,7 @@ private class FundDefaultsServiceTest {
 
 	@IsTest
 	static void aFundTheAdminRenamedOrUntickedAsDefaultIsNotRecreated() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Test.testInstall(new GivingPostInstall(), null);
 			Fund__c fund = allFunds()[0];
 			fund.Name = 'Annual Fund';

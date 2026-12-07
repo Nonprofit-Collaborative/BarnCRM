@@ -6,12 +6,12 @@
 private class GivingWhereUsedExtensionTest {
 	@TestSetup
 	static void createTestUser() {
-		TestUsers.adminWith('Giving_Admin');
+		TestUsers.adminWith('Fundraising_Admin');
 	}
 
 	@IsTest
 	static void aGiftColumnIsFoundByItsField() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			insert as system new Import_Template__c(
 				Name = 'Gift File',
 				Template_Key__c = 'where_used_gift_file',
@@ -52,7 +52,7 @@ private class GivingWhereUsedExtensionTest {
 
 	@IsTest
 	static void theDonorLevelSourceIsFoundOnPeopleAndOrganizations() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			String source = DonorLevelService.sourceField();
 			String other = source == 'Largest_Gift__c' ? 'Total_Giving__c' : 'Largest_Gift__c';
 

@@ -5,17 +5,17 @@
 @IsTest(testFor='ApexClass:GiftPostingController')
 private class GiftPostingControllerTest {
 	private static User jen() {
-		return TestDataFactory.createUser('Jen', new List<String>{ 'BarnCRM_Admin', 'Giving_Admin' });
+		return TestDataFactory.createUser('Jen', new List<String>{ 'BarnCRM_Admin', 'Fundraising_Admin' });
 	}
 
 	private static User david() {
-		return TestDataFactory.createUser('David', new List<String>{ 'BarnCRM_Staff', 'Giving_Staff' });
+		return TestDataFactory.createUser('David', new List<String>{ 'BarnCRM_Staff', 'Fundraising_Staff' });
 	}
 
 	/** The default fund and the close date are an administrator's, set outside Jen's work. */
 	@TestSetup
 	static void makeData() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.insertDefaultFund();
 		}
 	}
@@ -31,7 +31,7 @@ private class GiftPostingControllerTest {
 
 	@IsTest
 	static void showsWhoPostedAndLetsJenUnpost() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			User jen = jen();
 			System.runAs(jen) {
 				Gift__c gift = gift(250, 'Received', Date.today());
@@ -59,7 +59,7 @@ private class GiftPostingControllerTest {
 
 	@IsTest
 	static void saysWhenAGiftIsInAClosedPeriod() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			User jen = jen();
 			// Taken once: Date.today() differs between the test user and Jen near midnight when
 			// their time zones differ.
@@ -82,7 +82,7 @@ private class GiftPostingControllerTest {
 
 	@IsTest
 	static void aPendingGiftIsNotInTheBooks() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			User jen = jen();
 			Gift__c gift;
 			System.runAs(jen) {
@@ -101,7 +101,7 @@ private class GiftPostingControllerTest {
 
 	@IsTest
 	static void staffSeeTheCardWithoutUnpost() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			System.runAs(david()) {
 				Gift__c gift = gift(250, 'Received', Date.today());
 				GiftPostingService.postPermission = true;

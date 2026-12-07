@@ -6,7 +6,7 @@
 private class InboundGiftActionTest {
 	@IsTest
 	static void eachGiftIsAnsweredInTheOrderSent() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			insert new Fund__c(Name = 'General Fund', Active__c = true, Is_Default__c = true);
 			insert TestDataFactory.person(
 				new Contact(FirstName = 'Luis', LastName = 'Garcia', Email = 'luis.flow@example.org')

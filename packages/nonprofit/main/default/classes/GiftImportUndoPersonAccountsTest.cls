@@ -22,7 +22,7 @@ private class GiftImportUndoPersonAccountsTest {
 	@TestSetup
 	static void importDonors() {
 		GiftImportUndoTest.createUsers();
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			if (personAccountsOrg()) {
 				HouseholdTestDataFactory.settings(HouseholdTestDataFactory.MODE_JUNCTION);
 				GiftImportUndoTest.imported(ImportTemplateService.PERSON_MODE_PERSON_ACCOUNTS);
@@ -32,7 +32,7 @@ private class GiftImportUndoPersonAccountsTest {
 
 	@IsTest
 	static void undoingRemovesPersonAccountsWhoseTotalsTheUndoRecalculated() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			if (!personAccountsOrg()) {
 				return;
 			}

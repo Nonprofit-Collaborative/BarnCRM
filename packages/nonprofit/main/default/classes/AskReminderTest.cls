@@ -11,10 +11,10 @@ private class AskReminderTest {
 
 	@TestSetup
 	static void createUsers() {
-		TestUsers.adminWith('Giving_Admin');
+		TestUsers.adminWith('Fundraising_Admin');
 		// Created here, in its own transaction, because a user is setup data and each test then
 		// inserts donors owned by it without a mixed DML error.
-		TestUsers.onRunningProfileWith(OWNER_LAST_NAME, new List<String>{ TestUsers.CORE_ADMIN, 'Giving_Staff' });
+		TestUsers.onRunningProfileWith(OWNER_LAST_NAME, new List<String>{ TestUsers.CORE_ADMIN, 'Fundraising_Staff' });
 	}
 
 	private static User owner() {
@@ -104,7 +104,7 @@ private class AskReminderTest {
 		Date today = System.today();
 		Contact person;
 		Account organization;
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			person = donorContact(owner.Id, today);
 			organization = donorAccount(owner.Id, today.addDays(-3));
 			runBothPasses();
@@ -140,7 +140,7 @@ private class AskReminderTest {
 	@IsTest
 	static void runningTwiceCreatesNoSecondReminderForTheSameDate() {
 		User owner = owner();
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = donorContact(owner.Id, System.today());
 			runBothPasses();
 			runAgain();
@@ -153,7 +153,7 @@ private class AskReminderTest {
 	@IsTest
 	static void aTaskTheOwnerDeletedIsNotMadeAgain() {
 		User owner = owner();
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = donorContact(owner.Id, System.today());
 			runBothPasses();
 			// The owner deletes the task: task access is theirs, from their profile, and so is the
@@ -174,7 +174,7 @@ private class AskReminderTest {
 	@IsTest
 	static void aNewNextAskDateIsANewAskAndGetsANewReminder() {
 		User owner = owner();
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = donorContact(owner.Id, System.today().addDays(-2));
 			runBothPasses();
 			person.Next_Ask_Date__c = System.today().addDays(-1);
@@ -188,7 +188,7 @@ private class AskReminderTest {
 	@IsTest
 	static void futureAndStaleDatesAreLeftAlone() {
 		User owner = owner();
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact future = donorContact(owner.Id, System.today().addDays(1));
 			Contact stale = donorContact(owner.Id, System.today().addDays(-AskReminderService.CATCH_UP_DAYS - 1));
 			Contact edge = donorContact(owner.Id, System.today().addDays(-AskReminderService.CATCH_UP_DAYS));
@@ -209,7 +209,7 @@ private class AskReminderTest {
 	@IsTest
 	static void switchingTheSettingOffStopsTheTasks() {
 		User owner = owner();
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Assert.isTrue(
 				AskReminderService.isEnabled(),
 				'The shipped default is on, so an org that never opens the console is reminded.'
@@ -229,7 +229,7 @@ private class AskReminderTest {
 	@IsTest
 	static void aSecondStartWhileAPassIsWaitingStartsNothing() {
 		User owner = owner();
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Account organization = donorAccount(owner.Id, System.today());
 			Test.startTest();
 			new AskReminderSchedulable().execute(null);
@@ -254,7 +254,7 @@ private class AskReminderTest {
 	@IsTest
 	static void aRunQueuedBeforeTheSettingWentOffMakesNothing() {
 		User owner = owner();
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Account organization = donorAccount(owner.Id, System.today());
 			Test.startTest();
 			Database.executeBatch(new AskReminderBatch(), AskReminderBatch.CHUNK_SIZE);
@@ -271,7 +271,7 @@ private class AskReminderTest {
 
 	@IsTest
 	static void aFailedStartIsLoggedNotThrown() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			AskReminderSchedulable.failStartForTest = true;
 			Test.startTest();
 			new AskReminderSchedulable().execute(null);
@@ -284,7 +284,7 @@ private class AskReminderTest {
 	@IsTest
 	static void theSchedulableStartsTheBatchWhenOn() {
 		User owner = owner();
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Account organization = donorAccount(owner.Id, System.today());
 			Test.startTest();
 			new AskReminderSchedulable().execute(null);
@@ -302,14 +302,14 @@ private class AskReminderTest {
 	static void anOwnerWhoCannotTakeATaskIsCountedAndTriedAgain() {
 		User owner = owner();
 		Contact person;
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			person = donorContact(owner.Id, System.today());
 		}
 		System.runAs(TestUsers.setupRunner()) {
 			owner.IsActive = false;
 			update as system owner;
 		}
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact queried = [
 				SELECT Id, Name, AccountId, OwnerId, Next_Ask_Date__c, Ask_Reminder_For_Date__c
 				FROM Contact
@@ -338,7 +338,7 @@ private class AskReminderTest {
 
 	@IsTest
 	static void theDecisionAppliesTheWindowAndTheStamp() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Date today = System.today();
 			Contact arrived = TestDataFactory.person(new Contact(Next_Ask_Date__c = today));
 			Contact stamped = TestDataFactory.person(
@@ -357,7 +357,7 @@ private class AskReminderTest {
 
 	@IsTest
 	static void aWriteWithMismatchedListsDoesNothing() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Assert.areEqual(0, AskReminderWriter.save(new List<Task>(), new List<SObject>()));
 			Assert.areEqual(0, AskReminderWriter.save(new List<Task>{ new Task() }, new List<SObject>()));
 		}
@@ -365,7 +365,7 @@ private class AskReminderTest {
 
 	@IsTest
 	static void staffEditTheDatesButNotTheReminderStamp() {
-		User staff = TestUsers.standardUserWith('AskStaff', new List<String>{ 'Giving_Staff' });
+		User staff = TestUsers.standardUserWith('AskStaff', new List<String>{ 'Fundraising_Staff' });
 		System.runAs(staff) {
 			Assert.isTrue(Contact.Next_Ask_Date__c.getDescribe().isUpdateable(), 'Staff set the next ask.');
 			Assert.isTrue(Account.Last_Touch_Date__c.getDescribe().isUpdateable());
@@ -379,7 +379,7 @@ private class AskReminderTest {
 
 	@IsTest
 	static void theJobIsOneOfTheModulesNightlyJobs() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.clearOrgGivingJobs();
 			Assert.isFalse(NightlyJobs.isStepScheduled(GivingScheduler.ASK_JOB_NAME, true));
 			NightlyJobs.turnOn(GivingScheduler.ASK_JOB_NAME);

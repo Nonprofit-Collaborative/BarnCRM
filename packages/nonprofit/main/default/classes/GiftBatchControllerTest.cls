@@ -7,11 +7,11 @@
 private class GiftBatchControllerTest {
 	@TestSetup
 	static void createTestUser() {
-		TestUsers.adminWith('Giving_Admin');
+		TestUsers.adminWith('Fundraising_Admin');
 	}
 
 	private static User david() {
-		return TestDataFactory.createUser('David', new List<String>{ 'BarnCRM_Staff', 'Giving_Staff' });
+		return TestDataFactory.createUser('David', new List<String>{ 'BarnCRM_Staff', 'Fundraising_Staff' });
 	}
 
 	private static Gift_Batch__c batch(Decimal controlTotal) {
@@ -38,7 +38,7 @@ private class GiftBatchControllerTest {
 
 	@IsTest
 	static void linesTypedInTheGridArriveWithTheirDonorAndAmount() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			User fundraiser = david();
 			System.runAs(fundraiser) {
 				Contact ana = TestDataFactory.person(new Contact(FirstName = 'Ana', LastName = 'Garcia'));
@@ -68,7 +68,7 @@ private class GiftBatchControllerTest {
 
 	@IsTest
 	static void eachLineIsOfferedItsDonorsPaymentsAndTheChoiceIsSaved() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			User fundraiser = david();
 			System.runAs(fundraiser) {
 				Contact ana = TestDataFactory.person(new Contact(FirstName = 'Ana', LastName = 'Garcia'));
@@ -127,7 +127,7 @@ private class GiftBatchControllerTest {
 
 	@IsTest
 	static void aNewBatchOpensEmptyWithItsDefaultsAndNoInKindMethod() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			User fundraiser = david();
 			System.runAs(fundraiser) {
 				Gift_Batch__c tuesday = batch(100);
@@ -151,7 +151,7 @@ private class GiftBatchControllerTest {
 
 	@IsTest
 	static void savingTheGridAddsChangesAndRemovesLinesInOneGo() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			User fundraiser = david();
 			System.runAs(fundraiser) {
 				Contact ana = TestDataFactory.person(new Contact(FirstName = 'Ana', LastName = 'Garcia'));
@@ -187,7 +187,7 @@ private class GiftBatchControllerTest {
 
 	@IsTest
 	static void aLineFromAnotherBatchIsRefused() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			User fundraiser = david();
 			System.runAs(fundraiser) {
 				Gift_Batch__c tuesday = batch(100);
@@ -217,7 +217,7 @@ private class GiftBatchControllerTest {
 
 	@IsTest
 	static void postingReportsTheResultAndThePostedBatchCannotBeTypedInto() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Fund__c general = new Fund__c(Name = 'General', Active__c = true, Is_Default__c = true);
 			insert general;
 			User fundraiser = david();
@@ -266,13 +266,13 @@ private class GiftBatchControllerTest {
 
 	@IsTest
 	static void someoneWhoMayOnlyReadIsToldSoAndChangesNothing() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Fund__c general = new Fund__c(Name = 'General', Active__c = true, Is_Default__c = true);
 			insert general;
 			User fundraiser = david();
 			User treasurer = TestDataFactory.createUser(
 				'Jen',
-				new List<String>{ 'BarnCRM_Read_Only', 'Giving_Read_Only' }
+				new List<String>{ 'BarnCRM_Read_Only', 'Fundraising_Read_Only' }
 			);
 			Gift_Batch__c tuesday;
 			System.runAs(fundraiser) {
@@ -310,7 +310,7 @@ private class GiftBatchControllerTest {
 
 	@IsTest
 	static void aBatchThatIsNotThereSaysSo() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Gift_Batch__c gone = batch(1);
 			delete gone;
 

@@ -8,7 +8,7 @@
 private class GivingSelectorTest {
 	@TestSetup
 	static void makeData() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.insertDefaultFund();
 			GivingTestDataFactory.insertHouseholdContact('The Nolan Family', 'Ana', 'Nolan');
 		}
@@ -16,7 +16,7 @@ private class GivingSelectorTest {
 
 	@IsTest
 	static void giftsAreReadWithTheirAllocations() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = [SELECT Id FROM Contact LIMIT 1];
 			Gift__c gift = GivingTestDataFactory.buildGift(person.Id, 120);
 			insert gift;
@@ -40,7 +40,7 @@ private class GivingSelectorTest {
 
 	@IsTest
 	static void fundsAndAppealsAreReadByIdentifier() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Fund__c fund = [SELECT Id FROM Fund__c LIMIT 1];
 			Appeal__c appeal = GivingTestDataFactory.buildAppeal('Spring appeal');
 			insert appeal;
@@ -59,7 +59,7 @@ private class GivingSelectorTest {
 
 	@IsTest
 	static void allocationsAreCountedByFund() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = [SELECT Id FROM Contact LIMIT 1];
 			Fund__c fund = [SELECT Id FROM Fund__c LIMIT 1];
 			insert GivingTestDataFactory.buildGifts(person.Id, 3, 10);
@@ -78,7 +78,7 @@ private class GivingSelectorTest {
 
 	@IsTest
 	static void recordTypeNamesAreReadWithoutAskingWhetherAPersonIsAnAccount() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Account organization = GivingTestDataFactory.insertOrganization('Riverside Foundation');
 
 			Test.startTest();

@@ -14,7 +14,7 @@
 private class MatchingGiftRefundTest {
 	@TestSetup
 	static void createTestUser() {
-		TestUsers.adminWith('Giving_Admin');
+		TestUsers.adminWith('Fundraising_Admin');
 	}
 
 	private static final String KEY_TOTAL = 'Contact_Total_Soft_Credits';
@@ -27,7 +27,7 @@ private class MatchingGiftRefundTest {
 	 */
 	@IsTest
 	static void aFullyRefundedMatchLeavesTheEmployeeRecognizedForNothing() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Setup data = setUp();
 			match(data.employeeGift.Id, data.employerGift.Id);
 
@@ -86,7 +86,7 @@ private class MatchingGiftRefundTest {
 	 */
 	@IsTest
 	static void aPartlyRefundedMatchLeavesRecognitionForWhatTheEmployerStillHolds() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Setup data = setUp();
 			match(data.employeeGift.Id, data.employerGift.Id);
 			Id refundId = GiftService.refund(data.employerGift.Id, 200, 'Overpaid the match');
@@ -135,7 +135,7 @@ private class MatchingGiftRefundTest {
 	 */
 	@IsTest
 	static void aWrittenOffMatchReversesTheCreditTheSameWay() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Setup data = setUp();
 			match(data.employeeGift.Id, data.employerGift.Id);
 
@@ -163,7 +163,7 @@ private class MatchingGiftRefundTest {
 	 */
 	@IsTest
 	static void refundingAnUnmatchedEmployerGiftCreatesNoCredit() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Setup data = setUp();
 
 			Test.startTest();
@@ -190,7 +190,7 @@ private class MatchingGiftRefundTest {
 	 */
 	@IsTest
 	static void refundingTheEmployeeGiftLeavesTheMatchedCreditStanding() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Setup data = setUp();
 			match(data.employeeGift.Id, data.employerGift.Id);
 
@@ -219,7 +219,7 @@ private class MatchingGiftRefundTest {
 	 */
 	@IsTest
 	static void unlinkingAfterARefundRemovesBothHalvesOfThePair() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Setup data = setUp();
 			match(data.employeeGift.Id, data.employerGift.Id);
 			Id refundId = GiftService.refund(data.employerGift.Id, 200, 'Overpaid the match');
@@ -250,7 +250,7 @@ private class MatchingGiftRefundTest {
 	 */
 	@IsTest
 	static void linkingAGiftAlreadyPartlyRefundedReversesTheReturnedPart() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Setup data = setUp();
 			Id refundId = GiftService.refund(data.employerGift.Id, 200, 'Overpaid the match');
 

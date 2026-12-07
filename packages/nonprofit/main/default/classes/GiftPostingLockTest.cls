@@ -20,7 +20,7 @@ private class GiftPostingLockTest {
 
 	@TestSetup
 	static void makeData() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.insertDefaultFund();
 			Contact ana = GivingTestDataFactory.insertHouseholdContact('The Nolan Family', 'Ana', 'Nolan');
 			GivingTestDataFactory.insertHouseholdContact('The Okafor Family', 'Ben', 'Okafor');
@@ -123,7 +123,7 @@ private class GiftPostingLockTest {
 
 	@IsTest
 	static void nothingIsAddedToAClosedPeriodButTodayAndThingsOutsideTheBooksAre() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.closeBooksThrough(lastClosedDay());
 			Contact ana = [SELECT Id FROM Contact WHERE LastName = 'Nolan' LIMIT 1];
 			Gift__c late = GivingTestDataFactory.buildGift(ana.Id, 60);
@@ -157,7 +157,7 @@ private class GiftPostingLockTest {
 
 	@IsTest
 	static void everyValueTheBooksHoldIsLockedAndTheRestIsNot() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.closeBooksThrough(lastClosedDay());
 			Gift__c gift = giftOf(250);
 			List<Gift__c> attempts = new List<Gift__c>{
@@ -191,7 +191,7 @@ private class GiftPostingLockTest {
 
 	@IsTest
 	static void aLockedGiftCannotBeDeletedButAPendingOneInTheSameMonthCan() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.closeBooksThrough(lastClosedDay());
 
 			Test.startTest();
@@ -209,7 +209,7 @@ private class GiftPostingLockTest {
 
 	@IsTest
 	static void aGiftCannotBeMovedIntoAClosedPeriodOrBroughtIntoTheBooksThere() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.closeBooksThrough(lastClosedDay());
 
 			Test.startTest();
@@ -228,7 +228,7 @@ private class GiftPostingLockTest {
 
 	@IsTest
 	static void aGiftDeletedBeforeTheCloseIsNotRestoredIntoIt() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Gift__c gift = giftOf(250);
 			delete gift;
 			GivingTestDataFactory.closeBooksThrough(lastClosedDay());
@@ -243,7 +243,7 @@ private class GiftPostingLockTest {
 
 	@IsTest
 	static void theFundsOfALockedGiftAreLocked() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.closeBooksThrough(lastClosedDay());
 			Gift__c gift = giftOf(250);
 			Gift_Allocation__c existing = gift.Gift_Allocations__r[0];
@@ -279,7 +279,7 @@ private class GiftPostingLockTest {
 
 	@IsTest
 	static void anAllocationIsNotRestoredOntoALockedGift() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			TestDataFactory.pausedSettings(2);
 			AutomationControl.clearCache();
 			Gift_Allocation__c existing = giftOf(250).Gift_Allocations__r[0];
@@ -308,7 +308,7 @@ private class GiftPostingLockTest {
 
 	@IsTest
 	static void theDonorOfALockedGiftIsNotDeleted() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.closeBooksThrough(lastClosedDay());
 
 			Test.startTest();
@@ -323,7 +323,7 @@ private class GiftPostingLockTest {
 	/** The guard reads the books as they are now, not as they were at an earlier delete. */
 	@IsTest
 	static void theDonorIsDeletedOnceTheBooksAreReopened() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.closeBooksThrough(lastClosedDay());
 
 			Test.startTest();
@@ -339,7 +339,7 @@ private class GiftPostingLockTest {
 
 	@IsTest
 	static void aDonorWhoseGiftsAreAllOpenIsDeleted() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact ben = ben();
 			update new Gift__c(Id = giftOf(40).Id, Donor_Contact__c = ben.Id);
 			GivingTestDataFactory.closeBooksThrough(lastClosedDay());
@@ -354,7 +354,7 @@ private class GiftPostingLockTest {
 
 	@IsTest
 	static void theDonorOfALockedGiftCanStillBeMerged() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.closeBooksThrough(lastClosedDay());
 			Contact ben = ben();
 
@@ -369,7 +369,7 @@ private class GiftPostingLockTest {
 
 	@IsTest
 	static void theOrganizationDonorOfALockedGiftIsNotDeleted() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Account riverside = TestDataFactory.organization(new Account(Name = 'Riverside Foundation'));
 			insert riverside;
 			Gift__c grant = GivingTestDataFactory.buildGift(null, 500);
@@ -388,7 +388,7 @@ private class GiftPostingLockTest {
 
 	@IsTest
 	static void theHouseholdOfALockedGiftsDonorIsNotDeleted() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			// Ana's gift names only her, not her household; deleting the household would delete her
 			// with no Contact trigger and blank the gift's donor.
 			Id household = [SELECT AccountId FROM Contact WHERE LastName = 'Nolan' LIMIT 1].AccountId;
@@ -405,7 +405,7 @@ private class GiftPostingLockTest {
 
 	@IsTest
 	static void theOriginalOfAPostedRefundIsNotDeleted() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Gift__c original = giftOf(40);
 			Id refundId = GiftService.refund(original.Id, 10, 'Returned');
 			markPosted(refundId);
@@ -424,7 +424,7 @@ private class GiftPostingLockTest {
 
 	@IsTest
 	static void theLockStillHoldsWhileAllAutomationIsPaused() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.closeBooksThrough(lastClosedDay());
 			TestDataFactory.pausedSettings(2);
 			AutomationControl.clearCache();
@@ -447,7 +447,7 @@ private class GiftPostingLockTest {
 
 	@IsTest
 	static void aPostedGiftInAnOpenMonthIsLockedTheSameWay() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Gift__c gift = giftOf(40);
 			markPosted(gift.Id);
 
@@ -469,7 +469,7 @@ private class GiftPostingLockTest {
 
 	@IsTest
 	static void thePostingFieldsAreWrittenOnlyThroughThePostingDoor() {
-		User admin = TestUsers.adminWith('Giving_Admin');
+		User admin = TestUsers.adminWith('Fundraising_Admin');
 		// The posting fields are read only in every set, and field level security refuses a typed
 		// value before any trigger runs. To reach the rule behind it, the admin is granted the
 		// field, the way a well meaning administrator might.
@@ -504,7 +504,7 @@ private class GiftPostingLockTest {
 
 	@IsTest
 	static void aPostedGiftInAClosedMonthCanStillBeRefundedAsANewGiftToday() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.closeBooksThrough(lastClosedDay());
 			Gift__c gift = giftOf(250);
 			markPosted(gift.Id);
@@ -528,7 +528,7 @@ private class GiftPostingLockTest {
 
 	@IsTest
 	static void aPendingGiftInAClosedMonthIsCancelledNotWrittenOff() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.closeBooksThrough(lastClosedDay());
 			Gift__c pending = giftOf(75);
 			Integer before = [SELECT COUNT() FROM Gift__c];
@@ -562,7 +562,7 @@ private class GiftPostingLockTest {
 
 	@IsTest
 	static void aLockedReceivedGiftIsNotCancelledEvenWithAutomationPaused() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.closeBooksThrough(lastClosedDay());
 			// Paused, so the switchable status rule that refuses Received to Cancelled is out of
 			// the way: the refusal left is the lock's.
@@ -580,7 +580,7 @@ private class GiftPostingLockTest {
 
 	@IsTest
 	static void aReceivedGiftInAClosedMonthCanBeWrittenOff() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.closeBooksThrough(lastClosedDay());
 
 			Test.startTest();
@@ -597,7 +597,7 @@ private class GiftPostingLockTest {
 	// -------------------------------------------------------------------------------------
 
 	private static User maria() {
-		User maria = TestDataFactory.createUser('Maria', new List<String>{ 'BarnCRM_Admin', 'Giving_Admin' });
+		User maria = TestDataFactory.createUser('Maria', new List<String>{ 'BarnCRM_Admin', 'Fundraising_Admin' });
 		// Setup objects, made by an administrator: the test admin cannot create permission sets.
 		System.runAs(TestUsers.setupRunner()) {
 			PermissionSet granted = new PermissionSet(
@@ -633,7 +633,7 @@ private class GiftPostingLockTest {
 
 	@IsTest
 	static void theOverrideLetsAnAuditorsCorrectionThroughAndRecordsIt() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.closeBooksThrough(lastClosedDay());
 			Gift__c gift = giftOf(250);
 			User maria = maria();
@@ -668,7 +668,7 @@ private class GiftPostingLockTest {
 	 */
 	@IsTest
 	static void theOverrideLetsAnAmountCorrectionThroughWithItsAllocation() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.closeBooksThrough(lastClosedDay());
 			Gift__c gift = giftOf(250);
 			User maria = maria();
@@ -700,7 +700,7 @@ private class GiftPostingLockTest {
 
 	@IsTest
 	static void anAmountChangeOnALockedGiftIsRefusedAndItsAllocationKept() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.closeBooksThrough(lastClosedDay());
 			Gift__c gift = giftOf(250);
 
@@ -715,7 +715,7 @@ private class GiftPostingLockTest {
 
 	@IsTest
 	static void theOverrideLetsALockedGiftBeDeletedAndRecordsThat() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.closeBooksThrough(lastClosedDay());
 			Gift__c gift = giftOf(250);
 			User maria = maria();
@@ -749,7 +749,7 @@ private class GiftPostingLockTest {
 
 	@IsTest
 	static void twoHundredGiftsAreRefusedAndCheckedInOneSave() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.closeBooksThrough(lastClosedDay());
 			Contact ana = [SELECT Id FROM Contact WHERE LastName = 'Nolan' LIMIT 1];
 			List<Gift__c> late = GivingTestDataFactory.buildGifts(ana.Id, 200, 5);

@@ -9,7 +9,7 @@ private class StewardshipWriterTest {
 
 	@TestSetup
 	static void makeData() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Stewardship_Plan_Template__c template = new Stewardship_Plan_Template__c(
 				Name = 'Every gift thanks',
 				Plan_Key__c = 'every_gift_thanks_writer',
@@ -71,7 +71,7 @@ private class StewardshipWriterTest {
 
 	@IsTest
 	static void nothingToStartIsNotAnError() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Stewardship_Plan_Template__c template = templateWithSteps();
 			Contact person = TestDataFactory.person(new Contact(LastName = 'Ramirez'));
 			insert person;
@@ -92,7 +92,7 @@ private class StewardshipWriterTest {
 
 	@IsTest
 	static void plansAndTemplatesThatDoNotLineUpStartNothing() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Stewardship_Plan_Template__c template = templateWithSteps();
 			Contact person = TestDataFactory.person(new Contact(LastName = 'Ramirez'));
 			insert person;
@@ -114,7 +114,7 @@ private class StewardshipWriterTest {
 
 	@IsTest
 	static void aPlanForAPersonGetsEachStepAsATaskOwnedByThatPersonsOwner() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Stewardship_Plan_Template__c template = templateWithSteps();
 			Contact person = TestDataFactory.person(new Contact(LastName = 'Ramirez'));
 			insert person;
@@ -151,7 +151,7 @@ private class StewardshipWriterTest {
 
 	@IsTest
 	static void aPlanForAnOrganizationUsesTheOrganizationsOwner() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Stewardship_Plan_Template__c template = templateWithSteps();
 			Account riverside = TestDataFactory.organization(new Account(Name = 'Riverside Foundation'));
 			insert riverside;
@@ -185,7 +185,7 @@ private class StewardshipWriterTest {
 
 	@IsTest
 	static void twoHundredPlansStartWithTheirFourHundredTasks() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Stewardship_Plan_Template__c template = templateWithSteps();
 			List<Contact> people = new List<Contact>();
 			for (Integer i = 0; i < TWO_HUNDRED; i++) {
@@ -218,7 +218,7 @@ private class StewardshipWriterTest {
 
 	@IsTest
 	static void aPlanThatIsRefusedDoesNotStopTheOthersAndGetsNoTasks() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Stewardship_Plan_Template__c template = templateWithSteps();
 			Contact person = TestDataFactory.person(new Contact(LastName = 'Ramirez'));
 			insert person;
@@ -240,7 +240,7 @@ private class StewardshipWriterTest {
 
 	@IsTest
 	static void aListThatCannotBeInsertedIsLoggedAndNothingElseHappens() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Stewardship_Plan_Template__c template = templateWithSteps();
 			Contact person = TestDataFactory.person(new Contact(LastName = 'Ramirez'));
 			insert person;
@@ -261,7 +261,7 @@ private class StewardshipWriterTest {
 
 	@IsTest
 	static void aTemplateReadWithoutItsStepsStartsThePlanWithoutTasks() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Stewardship_Plan_Template__c bare = [
 				SELECT Id, Name
 				FROM Stewardship_Plan_Template__c

@@ -12,17 +12,17 @@ private class GiftPostingServiceTest {
 	}
 
 	private static User david() {
-		return TestDataFactory.createUser('David', new List<String>{ 'BarnCRM_Staff', 'Giving_Staff' });
+		return TestDataFactory.createUser('David', new List<String>{ 'BarnCRM_Staff', 'Fundraising_Staff' });
 	}
 
 	/** The default fund is set by an administrator, not by the people in these tests. */
 	@TestSetup
 	static void makeData() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.insertDefaultFund();
 		}
 		// Built once for the class rather than in every test that runs as her.
-		TestDataFactory.createUser('Jen', new List<String>{ 'BarnCRM_Admin', 'Giving_Admin' });
+		TestDataFactory.createUser('Jen', new List<String>{ 'BarnCRM_Admin', 'Fundraising_Admin' });
 	}
 
 	/**
@@ -58,7 +58,7 @@ private class GiftPostingServiceTest {
 
 	@IsTest
 	static void marksGiftsInTheBooksPostedByTheBookkeeper() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			User jen = jen();
 			System.runAs(jen) {
 				Map<Integer, Gift__c> gifts = threeGifts();
@@ -79,7 +79,7 @@ private class GiftPostingServiceTest {
 
 	@IsTest
 	static void markingTwiceChangesNothing() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			System.runAs(jen()) {
 				Map<Integer, Gift__c> gifts = threeGifts();
 				Set<Id> ids = new Set<Id>{ gifts.get(250).Id };
@@ -101,7 +101,7 @@ private class GiftPostingServiceTest {
 
 	@IsTest
 	static void aPostedGiftIsLocked() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			System.runAs(jen()) {
 				Map<Integer, Gift__c> gifts = threeGifts();
 				GiftPostingService.markPosted(new Set<Id>{ gifts.get(250).Id });
@@ -124,7 +124,7 @@ private class GiftPostingServiceTest {
 
 	@IsTest
 	static void staffCannotMarkOrUnpost() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			System.runAs(david()) {
 				Map<Integer, Gift__c> gifts = threeGifts();
 				Set<Id> ids = new Set<Id>{ gifts.get(250).Id };
@@ -148,7 +148,7 @@ private class GiftPostingServiceTest {
 
 	@IsTest
 	static void staffCannotWriteThePostingFieldsDirectly() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Map<Integer, Gift__c> gifts;
 			User david = david();
 			System.runAs(david) {
@@ -183,7 +183,7 @@ private class GiftPostingServiceTest {
 
 	@IsTest
 	static void refusesMoreThanOneClickCanMark() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GiftPostingService.postPermission = true;
 			String prefix = Gift__c.SObjectType.getDescribe(SObjectDescribeOptions.DEFERRED).getKeyPrefix();
 			Set<Id> tooMany = new Set<Id>();
@@ -204,7 +204,7 @@ private class GiftPostingServiceTest {
 
 	@IsTest
 	static void unpostingClearsTheMarkAndLogsTheReason() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			User jen = jen();
 			Id giftId;
 			String postedAt;
@@ -245,7 +245,7 @@ private class GiftPostingServiceTest {
 
 	@IsTest
 	static void unpostingNeedsAReasonAndAPostedGift() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			System.runAs(jen()) {
 				Map<Integer, Gift__c> gifts = threeGifts();
 				Id giftId = gifts.get(250).Id;
@@ -270,7 +270,7 @@ private class GiftPostingServiceTest {
 
 	@IsTest
 	static void unpostingAClosedPeriodGiftLeavesItLocked() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			// Closing the books is the administrator's step, done before Jen's work.
 			GivingTestDataFactory.closeBooksThrough(Date.today().addDays(-1));
 			System.runAs(jen()) {
@@ -301,7 +301,7 @@ private class GiftPostingServiceTest {
 
 	@IsTest
 	static void theSwitchableAutomationsAreBypassedOnlyForThePostingSave() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			System.runAs(jen()) {
 				Map<Integer, Gift__c> gifts = threeGifts();
 				AutomationControl.bypass('Gift_Acknowledgment');
@@ -320,7 +320,7 @@ private class GiftPostingServiceTest {
 
 	@IsTest
 	static void inKindGiftsAreNotInTheBooks() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Assert.isFalse(
 				GiftPostingLock.isInBooks(new Gift__c(Status__c = 'Received', Type__c = 'In-kind')),
 				'An in-kind gift is in no export file, so it is never marked posted'

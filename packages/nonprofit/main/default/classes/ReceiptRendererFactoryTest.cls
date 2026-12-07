@@ -9,7 +9,7 @@
 private class ReceiptRendererFactoryTest {
 	@TestSetup
 	static void createTestUser() {
-		TestUsers.adminWith('Giving_Admin');
+		TestUsers.adminWith('Fundraising_Admin');
 	}
 
 	private static final String PROBE_CLASS = 'ReceiptTestDataFactory.ConstructionProbe';
@@ -31,7 +31,7 @@ private class ReceiptRendererFactoryTest {
 	 */
 	@IsTest
 	static void anEmptySettingGivesTheShippedRenderer() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			chooseRenderer(null);
 			Assert.isNull(storedRenderer(), 'The shipped state is an empty setting.');
 
@@ -50,7 +50,7 @@ private class ReceiptRendererFactoryTest {
 	/** The same renderer, chosen by name rather than by leaving the setting alone. */
 	@IsTest
 	static void theShippedKeyGivesTheShippedRenderer() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			chooseRenderer(ReceiptRendererFactory.KEY_BLOB_PDF);
 			Assert.areEqual(
 				'Blob PDF',
@@ -79,7 +79,7 @@ private class ReceiptRendererFactoryTest {
 	 */
 	@IsTest
 	static void aKeyIsTrimmedBeforeItIsMatched() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Assert.areEqual(
 				ReceiptRendererFactory.KEY_BLOB_PDF,
 				ReceiptRendererFactory.keyFrom('  Blob PDF  '),
@@ -117,7 +117,7 @@ private class ReceiptRendererFactoryTest {
 	 */
 	@IsTest
 	static void aRendererOutsideTheAllowListIsRefusedWithoutBeingConstructed() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Type probeType = Type.forName(PROBE_CLASS);
 			Assert.isNotNull(
 				probeType,
@@ -171,7 +171,7 @@ private class ReceiptRendererFactoryTest {
 	/** A value that is nobody's class and nobody's key is the same refusal. */
 	@IsTest
 	static void aValueThatIsNeitherAKeyNorAClassIsRefused() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			chooseRenderer('Whatever Maria typed');
 
 			Test.startTest();
@@ -200,7 +200,7 @@ private class ReceiptRendererFactoryTest {
 	 */
 	@IsTest
 	static void theFallbackKeyIsPermittedAndSaysSoWhenItsClassIsNotInstalled() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Assert.isTrue(
 				ReceiptRendererFactory.permittedKeys().contains(ReceiptRendererFactory.KEY_VISUALFORCE),
 				'The Visualforce fallback is permitted, so its key is on the allow-list.'
@@ -235,7 +235,7 @@ private class ReceiptRendererFactoryTest {
 	/** Only the two permitted keys, and no third. */
 	@IsTest
 	static void theAllowListIsTheTwoImplementationsTheAdrNames() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Set<String> keys = ReceiptRendererFactory.permittedKeys();
 
 			Assert.areEqual(

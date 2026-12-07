@@ -33,7 +33,7 @@ private class ModuleAccessSyncsTest {
 			new BarnCRM_Module__mdt(
 				DeveloperName = 'Example_A',
 				Access_By_Permission_Set__c = 'Example_A_Admin=BarnCRM_Admin',
-				Access_By_Role__c = 'Example_A_Staff=Team_Member,Fundraising_Staff'
+				Access_By_Role__c = 'Example_A_Staff=Team_Member,Fundraising_Staff_Group'
 			),
 			new BarnCRM_Module__mdt(DeveloperName = 'Example_B', Access_By_Role__c = 'Example_B_Staff=Team_Member'),
 			new BarnCRM_Module__mdt(DeveloperName = 'Example_None')
@@ -265,11 +265,11 @@ private class ModuleAccessSyncsTest {
 	static void theWrittenMapsAreRead() {
 		// runs-as: deploying user (pure parsing of a text value, no data access)
 		Map<String, List<String>> bySet = ModuleExtensions.parseMap(
-			' A_Admin = BarnCRM_Admin ; A_Staff=Team_Member, Fundraising_Staff;;=Lost'
+			' A_Admin = BarnCRM_Admin ; A_Staff=Team_Member, Fundraising_Staff_Group;;=Lost'
 		);
 		Assert.areEqual(new List<String>{ 'A_Admin', 'A_Staff' }, new List<String>(bySet.keySet()));
 		Assert.areEqual(
-			new List<String>{ 'Team_Member', 'Fundraising_Staff' },
+			new List<String>{ 'Team_Member', 'Fundraising_Staff_Group' },
 			bySet.get('A_Staff'),
 			'Holders trimmed, in written order'
 		);

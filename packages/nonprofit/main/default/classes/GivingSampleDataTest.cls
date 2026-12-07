@@ -17,7 +17,7 @@ private class GivingSampleDataTest {
 
 	@TestSetup
 	static void createTestUser() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			AccountKindsTestData.useRecordTypeTheUserCanUse();
 		}
 	}
@@ -166,7 +166,7 @@ private class GivingSampleDataTest {
 
 	@IsTest
 	static void testStagesRunInOrderThroughTheStageBatch() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			insertSamplePeople();
 			GivingSampleData.jsonOverride = buildJson();
 			GivingSampleData.LoadStages stages = new GivingSampleData.LoadStages();
@@ -190,7 +190,7 @@ private class GivingSampleDataTest {
 
 	@IsTest
 	static void testEnqueueLoadStartsTheStageBatch() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			insertSamplePeople();
 			GivingSampleData.jsonOverride = buildJson();
 
@@ -219,7 +219,7 @@ private class GivingSampleDataTest {
 
 	@IsTest
 	static void testReferenceStageInsertsFundsAppealsAndCommitments() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			insertSamplePeople();
 
 			Test.startTest();
@@ -265,7 +265,7 @@ private class GivingSampleDataTest {
 
 	@IsTest
 	static void testGiftStageInsertsGiftsAllocationsTributesAndSoftCredits() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			insertSamplePeople();
 
 			Test.startTest();
@@ -312,7 +312,7 @@ private class GivingSampleDataTest {
 
 	@IsTest
 	static void testRefundIsANegativeGiftLinkedToTheGiftItReverses() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			insertSamplePeople();
 
 			Test.startTest();
@@ -374,7 +374,7 @@ private class GivingSampleDataTest {
 
 	@IsTest
 	static void testAMatchingGiftIsLinkedBothWaysAndStockDetailsLoad() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			insertSamplePeople();
 
 			Test.startTest();
@@ -416,7 +416,7 @@ private class GivingSampleDataTest {
 
 	@IsTest
 	static void testRemovalTakesTheMatchBeforeTheGiftItMatches() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			insertSamplePeople();
 			loadWithMatchAndDetails();
 
@@ -434,7 +434,7 @@ private class GivingSampleDataTest {
 
 	@IsTest
 	static void testNoSampleGiftCarriesAReceiptNumber() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			insertSamplePeople();
 
 			Test.startTest();
@@ -451,7 +451,7 @@ private class GivingSampleDataTest {
 
 	@IsTest
 	static void testGiftDatesAreCountedBackFromTheDayTheSetIsLoaded() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			insertSamplePeople();
 
 			Test.startTest();
@@ -483,7 +483,7 @@ private class GivingSampleDataTest {
 
 	@IsTest
 	static void testRemoveDeletesEverySampleRecordAndItsDetails() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			insertSamplePeople();
 			loadEverything();
 
@@ -544,7 +544,7 @@ private class GivingSampleDataTest {
 
 	@IsTest
 	static void testSampleAsksLoadWithTheReferenceDataAndAreRemoved() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			insertSamplePeople();
 			Map<String, Object> root = (Map<String, Object>) JSON.deserializeUntyped(buildJson());
 			root.put(
@@ -624,7 +624,7 @@ private class GivingSampleDataTest {
 
 	@IsTest
 	static void testWithNoDefaultFundTheSampleGeneralFundIsCreatedAndUsed() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			insertSamplePeople();
 
 			Test.startTest();
@@ -648,7 +648,7 @@ private class GivingSampleDataTest {
 
 	@IsTest
 	static void testAnOrgsDefaultFundStandsInForTheSampleGeneralFundAndSurvivesRemoval() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			insertSamplePeople();
 			Fund__c ownFund = GivingTestDataFactory.buildFund('General Fund', true);
 			insert ownFund;
@@ -707,7 +707,7 @@ private class GivingSampleDataTest {
 
 	@IsTest
 	static void testTheUncategorizedStartingFundIsNotAStandInForTheSampleGeneralFund() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			insertSamplePeople();
 			Fund__c uncategorized = GivingTestDataFactory.buildFund(Label.Giving_Fund_DefaultName, true);
 			insert uncategorized;
@@ -733,7 +733,7 @@ private class GivingSampleDataTest {
 
 	@IsTest
 	static void testADefaultFundSetOnlyInGivingSettingsIsAlsoReused() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			insertSamplePeople();
 			Fund__c ownFund = GivingTestDataFactory.buildFund('Our general fund', false);
 			insert ownFund;
@@ -758,7 +758,7 @@ private class GivingSampleDataTest {
 
 	@IsTest
 	static void testRemoveLeavesRecordsTheLoaderDidNotCreate() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			insertSamplePeople();
 			loadEverything();
 			// The organization's own default fund: sample funds never take the flag, and a gift
@@ -797,7 +797,7 @@ private class GivingSampleDataTest {
 
 	@IsTest
 	static void testRemovalChunksRemoveGiftsBeforePeopleAndLeaveThePeople() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			insertSamplePeople();
 			loadEverything();
 			GivingSampleDataLoader.removeChunkSize = 2;
@@ -848,7 +848,7 @@ private class GivingSampleDataTest {
 
 	@IsTest
 	static void testFinishHandsOverToCoresRemoval() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			insertSamplePeople();
 			loadEverything();
 
@@ -866,7 +866,7 @@ private class GivingSampleDataTest {
 
 	@IsTest
 	static void testEnqueueRemoveStartsTheRemovalBatchForGiving() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			insertSamplePeople();
 			loadEverything();
 
@@ -889,7 +889,7 @@ private class GivingSampleDataTest {
 
 	@IsTest
 	static void testCountLoadedAndLabelAnswerTheStatusCard() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			insertSamplePeople();
 			loadEverything();
 
@@ -907,7 +907,7 @@ private class GivingSampleDataTest {
 
 	@IsTest
 	static void testChunksAtOneHundredGifts() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingSampleDataSet data = GivingSampleDataSet.parse(buildJson());
 			System.assertEquals(5, data.gifts.size(), 'the payload holds five gifts, which is one chunk');
 			System.assertEquals(1, data.chunkCount(), 'five gifts need one chunk of a hundred');
@@ -918,7 +918,7 @@ private class GivingSampleDataTest {
 
 	@IsTest
 	static void testAPayloadMissingItsGiftAmountIsRejected() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Map<String, Object> root = new Map<String, Object>{
 				'funds' => new List<Object>{ fund('General Fund', '4000') },
 				'appeals' => new List<Object>(),
@@ -947,7 +947,7 @@ private class GivingSampleDataTest {
 
 	@IsTest
 	static void testGiftsForPeopleWhoAreNotInTheOrgAreSkippedRatherThanFailing() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			// No sample people at all: the Giving set is loaded into an org whose Core sample
 			// data has already been removed, which must not throw.
 			Test.startTest();

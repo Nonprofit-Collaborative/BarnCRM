@@ -13,7 +13,7 @@
 private class GivingSmallClassesCoverageTest {
 	@TestSetup
 	static void setUp() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.insertDefaultFund();
 		}
 	}
@@ -22,7 +22,7 @@ private class GivingSmallClassesCoverageTest {
 
 	@IsTest
 	static void theShippedRendererRefusesAnEmptyDocumentAndDescribesItself() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			BlobToPdfReceiptRenderer renderer = new BlobToPdfReceiptRenderer();
 			String blank;
 			String empty;
@@ -53,7 +53,7 @@ private class GivingSmallClassesCoverageTest {
 
 	@IsTest
 	static void theShippedRendererMakesAPdfFromHtml() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Blob pdf = new BlobToPdfReceiptRenderer().render('<p>Thank you for your gift.</p>');
 
 			Assert.isNotNull(pdf, 'A document comes back');
@@ -65,7 +65,7 @@ private class GivingSmallClassesCoverageTest {
 
 	@IsTest
 	static void theOverdueJobSaysSoWhenNothingWasOverdue() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Test.startTest();
 			new InstallmentSchedulable().execute(null);
 			Test.stopTest();
@@ -81,7 +81,7 @@ private class GivingSmallClassesCoverageTest {
 
 	@IsTest
 	static void theOverdueJobSavesTheNightSummaryEvenWhenItsOwnWorkFails() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			User outsider = TestDataFactory.createUser('NoAccess', new List<String>());
 
 			System.runAs(outsider) {
@@ -102,7 +102,7 @@ private class GivingSmallClassesCoverageTest {
 
 	@IsTest
 	static void theTopUpJobStartsItsBatch() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Test.startTest();
 			new InstallmentTopUpSchedulable().execute(null);
 			Test.stopTest();
@@ -123,7 +123,7 @@ private class GivingSmallClassesCoverageTest {
 
 	@IsTest
 	static void aStewardshipStarterThatCannotReadItsTemplatesLeavesTheGiftsAlone() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact donor = TestDataFactory.person(new Contact(LastName = 'Ramirez'));
 			insert donor;
 			List<Gift__c> gifts = new List<Gift__c>();
@@ -151,7 +151,7 @@ private class GivingSmallClassesCoverageTest {
 
 	@IsTest
 	static void aStewardshipStarterGivenNothingDoesNothing() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			TriggerHandler.setTestRecords(null, null);
 			new StewardshipTriggerHandler().afterInsert();
 			TriggerHandler.setTestRecords(new List<SObject>(), null);
@@ -166,7 +166,7 @@ private class GivingSmallClassesCoverageTest {
 
 	@IsTest
 	static void theDonorDeleteGuardIsNamedForTheAutomationRegistry() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Assert.areEqual(
 				'GiftDonorDeleteGuardHandler',
 				new GiftDonorDeleteGuardHandler().getName(),
@@ -177,7 +177,7 @@ private class GivingSmallClassesCoverageTest {
 
 	@IsTest
 	static void aDonorWithNoGiftsIsDeletedWithTheGuardOn() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			List<Contact> people = new List<Contact>();
 			for (Integer i = 0; i < 200; i++) {
 				people.add(TestDataFactory.person(new Contact(FirstName = 'Donor' + i, LastName = 'Nobody')));
@@ -200,7 +200,7 @@ private class GivingSmallClassesCoverageTest {
 
 	@IsTest
 	static void aFailedSendWithNoReasonSaysSo() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			String unknown = BarnHelp.text('Giving', 'Giving_Acknowledgment_SendFailedUnknown');
 			Assert.areEqual(
 				unknown,

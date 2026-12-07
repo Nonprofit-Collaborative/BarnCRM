@@ -21,14 +21,14 @@ private without sharing class OpportunityMirrorCopyTest {
 
 	@TestSetup
 	static void setup() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.ensureDefaultFund();
 			GivingTestDataFactory.insertHouseholdContact('The Garcia Household', 'Luis', 'Garcia');
 		}
 		// Built once for the class rather than in every test that runs as her.
 		TestDataFactory.createUserOnTheRunningUsersProfile(
 			'Maria',
-			new List<String>{ 'Giving_Admin', 'Salesforce_Records_Sync' }
+			new List<String>{ 'Fundraising_Admin', 'Salesforce_Records_Sync' }
 		);
 		TestUsers.setupRunner();
 	}
@@ -121,7 +121,7 @@ private without sharing class OpportunityMirrorCopyTest {
 
 	@IsTest
 	static void anOrganizationGivesItsOwnAccountAndNoContactRole() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Account acme = GivingTestDataFactory.insertOrganization('Acme Foundation');
 			Gift__c grant = GivingTestDataFactory.buildAccountGift(acme.Id, 5000);
 			Test.startTest();
@@ -141,7 +141,7 @@ private without sharing class OpportunityMirrorCopyTest {
 
 	@IsTest
 	static void aPersonHeldAsAnAccountIsThePrimaryContact() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			// Active and given to the running user: any other person type is refused on insert.
 			Id personType = OrgShapeDetector.creatablePersonRecordTypeId();
 			if (!OpportunityMirrorService.isAvailable()) {
@@ -172,7 +172,7 @@ private without sharing class OpportunityMirrorCopyTest {
 
 	@IsTest
 	static void anInKindGiftIsAWonOpportunityOfZero() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Gift__c goods = gift(0);
 			goods.Type__c = 'In-kind';
 			goods.In_Kind_Description__c = 'Twenty winter coats';
@@ -193,14 +193,14 @@ private without sharing class OpportunityMirrorCopyTest {
 
 	@IsTest
 	static void theAppealsCampaignIsTheOpportunitysCampaign() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			// Maria here also links appeals to Campaigns, which the Campaign Sync set grants. Users
 			// are setup data, made by an administrator, on an administrator's profile.
 			User admin;
 			System.runAs(TestUsers.setupRunner()) {
 				admin = TestDataFactory.createUserOnTheRunningUsersProfile(
 					'Maria',
-					new List<String>{ 'Giving_Admin', 'Salesforce_Records_Sync' }
+					new List<String>{ 'Fundraising_Admin', 'Salesforce_Records_Sync' }
 				);
 			}
 			if (!OpportunityMirrorService.isAvailable()) {
@@ -240,7 +240,7 @@ private without sharing class OpportunityMirrorCopyTest {
 
 	@IsTest
 	static void typingAnExistingOpportunityLinksAndUpdatesIt() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			User admin = maria();
 			if (!OpportunityMirrorService.isAvailable()) {
 				assertNothingMirrored();
@@ -269,7 +269,7 @@ private without sharing class OpportunityMirrorCopyTest {
 
 	@IsTest
 	static void aNewDonorReplacesThePrimaryContact() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			User admin = maria();
 			Contact ana = TestDataFactory.person(
 				new Contact(FirstName = 'Ana', LastName = 'Garcia', AccountId = luis().AccountId)
@@ -296,7 +296,7 @@ private without sharing class OpportunityMirrorCopyTest {
 
 	@IsTest
 	static void aPendingGiftLeavesTheStageAndACancelledOneLosesIt() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			User admin = maria();
 			Gift__c given = gift(100);
 			System.runAs(admin) {
@@ -324,7 +324,7 @@ private without sharing class OpportunityMirrorCopyTest {
 
 	@IsTest
 	static void refusalsForOneReasonAreOneWarning() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			User admin = maria();
 			if (!OpportunityMirrorService.isAvailable()) {
 				assertNothingMirrored();
@@ -361,7 +361,7 @@ private without sharing class OpportunityMirrorCopyTest {
 
 	@IsTest
 	static void someoneWhoCannotCreateOpportunitiesStillSavesAndIsLoggedOnce() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			// Profiles and users are setup data, read and changed by an administrator.
 			List<Profile> readOnly;
 			System.runAs(TestUsers.setupRunner()) {
@@ -373,7 +373,7 @@ private without sharing class OpportunityMirrorCopyTest {
 			// The link field comes with the permission set; Opportunity create does not.
 			User rosa = TestDataFactory.createUser(
 				'Rosa',
-				new List<String>{ 'Giving_Admin', 'Salesforce_Records_Sync' }
+				new List<String>{ 'Fundraising_Admin', 'Salesforce_Records_Sync' }
 			);
 			System.runAs(TestUsers.setupRunner()) {
 				update as system new User(Id = rosa.Id, ProfileId = readOnly[0].Id);
@@ -401,7 +401,7 @@ private without sharing class OpportunityMirrorCopyTest {
 
 	@IsTest
 	static void aRetriedPartialSaveKeepsNoRolledBackOpportunity() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			List<Gift__c> gifts = new List<Gift__c>{ gift(10), gift(0), gift(30) };
 			List<Database.SaveResult> saved;
 			Test.startTest();
@@ -426,7 +426,7 @@ private without sharing class OpportunityMirrorCopyTest {
 
 	@IsTest
 	static void twoHundredGiftsCostTheMirrorAFixedNumberOfQueriesAndStatements() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			User admin = maria();
 			choose(OpportunityMirrorService.OFF);
 			Integer queries = Limits.getQueries();
@@ -459,7 +459,7 @@ private without sharing class OpportunityMirrorCopyTest {
 
 	@IsTest
 	static void deletingALinkedGiftLeavesItsOpportunityAndSaysSo() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			User admin = maria();
 			Gift__c kept = gift(100);
 			Gift__c remade = gift(50);
@@ -488,7 +488,7 @@ private without sharing class OpportunityMirrorCopyTest {
 
 	@IsTest
 	static void aSaverWhoCannotReadTheAppealsCampaignLeavesTheOpportunitysCampaign() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			// Ana links appeals to Campaigns; Mia sees Campaigns but not the appeal's Campaign ID.
 			// Salesforce Records Sync grants that field, so Mia holds Giving Admin and only the
 			// gift's Opportunity ID (Maria holds the whole set).
@@ -499,9 +499,9 @@ private without sharing class OpportunityMirrorCopyTest {
 			System.runAs(TestUsers.setupRunner()) {
 				ana = TestDataFactory.createUserOnTheRunningUsersProfile(
 					'Ana',
-					new List<String>{ 'Giving_Admin', 'Salesforce_Records_Sync' }
+					new List<String>{ 'Fundraising_Admin', 'Salesforce_Records_Sync' }
 				);
-				admin = TestDataFactory.createUserOnTheRunningUsersProfile('Mia', new List<String>{ 'Giving_Admin' });
+				admin = TestDataFactory.createUserOnTheRunningUsersProfile('Mia', new List<String>{ 'Fundraising_Admin' });
 			}
 			if (!OpportunityMirrorService.isAvailable()) {
 				assertNothingMirrored();
@@ -570,7 +570,7 @@ private without sharing class OpportunityMirrorCopyTest {
 
 	@IsTest
 	static void aRetriedUpdateThatClearsALinkKeepsNoRolledBackOpportunity() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			User admin = maria();
 			Gift__c cleared = gift(10);
 			Gift__c refused = gift(30);

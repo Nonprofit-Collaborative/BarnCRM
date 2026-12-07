@@ -9,7 +9,7 @@ private class GiftImportCreditsTest {
 	@TestSetup
 	static void createTestUser() {
 		System.runAs(TestUsers.admin()) {
-			TestDataFactory.createUser('Maria', new List<String>{ 'BarnCRM_Admin', 'Giving_Admin' });
+			TestDataFactory.createUser('Maria', new List<String>{ 'BarnCRM_Admin', 'Fundraising_Admin' });
 		}
 	}
 

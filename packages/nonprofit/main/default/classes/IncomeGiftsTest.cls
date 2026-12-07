@@ -7,13 +7,13 @@
 private class IncomeGiftsTest {
 	@TestSetup
 	static void makeData() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.ensureDefaultFund();
 		}
 	}
 
 	private static User admin() {
-		return TestUsers.adminWith('Giving_Admin');
+		return TestUsers.adminWith('Fundraising_Admin');
 	}
 
 	private static Contact donor() {

@@ -8,7 +8,7 @@
 private class DonorLevelSchedulableTest {
 	@TestSetup
 	static void createTestUser() {
-		TestUsers.adminWith('Giving_Admin');
+		TestUsers.adminWith('Fundraising_Admin');
 	}
 
 	/** A time after every record the test made, so only what the test changes later counts. */
@@ -18,7 +18,7 @@ private class DonorLevelSchedulableTest {
 
 	@IsTest
 	static void noRecordedRecalculationOrAWeekGoneByMeansEveryDonor() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Assert.isTrue(DonorLevelSchedulable.needsFullPass(null), 'Never recalculated');
 			Assert.isTrue(DonorLevelSchedulable.needsFullPass(Datetime.now().addDays(-8)), 'Older than a week');
 		}
@@ -26,7 +26,7 @@ private class DonorLevelSchedulableTest {
 
 	@IsTest
 	static void aQuietNightNeedsNoFullPassAndALadderChangeDoes() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			insert new Donor_Level__c(Name = 'Friend', Minimum_Amount__c = 100);
 			// Recalculated after every save the test made, today: nothing has moved since.
 			Datetime last = afterSetup();
@@ -44,7 +44,7 @@ private class DonorLevelSchedulableTest {
 
 	@IsTest
 	static void aDonorSettingChangeMeansEveryDonor() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Datetime last = Datetime.now().addSeconds(-5);
 			Database.insert(
 				new Setting_Change__c(
@@ -60,7 +60,7 @@ private class DonorLevelSchedulableTest {
 
 	@IsTest
 	static void aNewFiscalYearMeansEveryDonor() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Integer month = FiscalYearSelector.fiscalYearStartMonth();
 			Date today = OrgDate.today();
 			Date fiscalStart = Date.newInstance(today.month() >= month ? today.year() : today.year() - 1, month, 1);
@@ -75,7 +75,7 @@ private class DonorLevelSchedulableTest {
 	/** Bulk: of 400 donors, only the 200 whose last gift crossed the 90 day cutoff are read. */
 	@IsTest
 	static void aQuietNightReadsOnlyTheDonorsCrossingARecencyCutoff() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			List<Account> crossing = new List<Account>();
 			List<Account> steady = new List<Account>();
 			for (Integer i = 0; i < 200; i++) {

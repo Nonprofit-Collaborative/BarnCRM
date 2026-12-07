@@ -20,7 +20,7 @@ private class InKindGiftRulesTest {
 
 	@TestSetup
 	static void makeData() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.insertDefaultFund();
 			GivingTestDataFactory.insertHouseholdContact('The Whitfield Family', 'Sam', 'Whitfield');
 		}
@@ -51,7 +51,7 @@ private class InKindGiftRulesTest {
 	/** What a correctly recorded gift of goods looks like, so the rest of the class has a control. */
 	@IsTest
 	static void anInKindGiftWithADescriptionAndNoAmountSaves() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Test.startTest();
 			insert inKindGift(900, 'a used upright piano, delivered to the community hall');
 			Test.stopTest();
@@ -77,7 +77,7 @@ private class InKindGiftRulesTest {
 
 	@IsTest
 	static void anInKindGiftWithoutADescriptionIsRefused() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Gift__c gift = inKindGift(900, null);
 
 			Test.startTest();
@@ -99,7 +99,7 @@ private class InKindGiftRulesTest {
 	 */
 	@IsTest
 	static void anInKindGiftCarryingAnAmountIsRefused() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Gift__c gift = inKindGift(900, 'Two laptops for the homework club');
 			gift.Amount__c = 900;
 
@@ -117,7 +117,7 @@ private class InKindGiftRulesTest {
 
 	@IsTest
 	static void anInKindGiftWithANegativeFairMarketValueIsRefused() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Gift__c gift = inKindGift(-50, 'Twelve cases of tinned food for the pantry');
 
 			Test.startTest();
@@ -139,7 +139,7 @@ private class InKindGiftRulesTest {
 	 */
 	@IsTest
 	static void anInKindGiftWithNoFairMarketValueYetSaves() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Gift__c gift = inKindGift(null, 'A pallet of school exercise books');
 
 			Test.startTest();
@@ -156,7 +156,7 @@ private class InKindGiftRulesTest {
 
 	@IsTest
 	static void aGiftOfMoneyCarryingInKindFieldsIsRefused() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Gift__c gift = GivingTestDataFactory.buildGift(donor().Id, 500);
 			gift.Type__c = 'Cash';
 			gift.In_Kind_Description__c = 'A used minibus in working order';

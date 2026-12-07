@@ -6,7 +6,7 @@
 private class ReceiptGiftStatusTest {
 	@TestSetup
 	static void createTestUser() {
-		TestUsers.adminWith('Giving_Admin');
+		TestUsers.adminWith('Fundraising_Admin');
 	}
 
 	private static void assertRefused(Id giftId, String why) {
@@ -20,7 +20,7 @@ private class ReceiptGiftStatusTest {
 
 	@IsTest
 	static void aPendingOrCancelledGiftIsNotReceipted() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			System.runAs(ReceiptTestDataFactory.issuer()) {
 				ReceiptTestDataFactory.setUpReceipting();
 				Contact donor = GivingTestDataFactory.insertHouseholdContact('The Mbeki Family', 'Thandi', 'Mbeki');

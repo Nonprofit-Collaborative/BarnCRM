@@ -11,7 +11,7 @@
 private without sharing class RecurringDonorHealthTest {
 	@TestSetup
 	static void makeData() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.ensureDefaultFund();
 		}
 	}
@@ -47,7 +47,7 @@ private without sharing class RecurringDonorHealthTest {
 
 	@IsTest
 	static void eventsFindTheirGiftAndChangeItsHealth() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = donor('rae@example.org');
 			Commitment__c gift = recurring(person.Id, 'sub_123');
 			Date failedOn = Date.today().addDays(-3);
@@ -95,7 +95,7 @@ private without sharing class RecurringDonorHealthTest {
 
 	@IsTest
 	static void aSuccessfulChargeClearsFailuresAndCancellation() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Commitment__c gift = recurring(donor('rae@example.org').Id, 'sub_9');
 			insert new Recurring_Gift_Event__c(Event_Type__c = 'Cancelled', Subscription_Id__c = 'sub_9');
 			insert new Recurring_Gift_Event__c(Event_Type__c = 'Charge Failed', Subscription_Id__c = 'sub_9');
@@ -115,7 +115,7 @@ private without sharing class RecurringDonorHealthTest {
 
 	@IsTest
 	static void anAmbiguousEmailStaysUnmatchedUntilLinked() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = donor('two@example.org');
 			Commitment__c first = recurring(person.Id, null);
 			recurring(person.Id, null);
@@ -147,7 +147,7 @@ private without sharing class RecurringDonorHealthTest {
 
 	@IsTest
 	static void manyEventsInOneSaveApplyTogether() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Commitment__c gift = recurring(donor('bulk@example.org').Id, 'sub_bulk');
 			List<Recurring_Gift_Event__c> events = new List<Recurring_Gift_Event__c>();
 			for (Integer i = 0; i < 200; i++) {
@@ -170,7 +170,7 @@ private without sharing class RecurringDonorHealthTest {
 
 	@IsTest
 	static void thePageListsGiftsAtRiskAndRevenue() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Commitment__c failing = recurring(donor('page@example.org').Id, 'sub_page');
 			recurring(donor('fine@example.org').Id, 'sub_fine');
 			insert new Recurring_Gift_Event__c(Event_Type__c = 'Charge Failed', Subscription_Id__c = 'sub_page');
@@ -182,7 +182,7 @@ private without sharing class RecurringDonorHealthTest {
 			System.runAs(TestUsers.setupRunner()) {
 				fundraiser = TestDataFactory.createUserOnTheRunningUsersProfile(
 					'Rivera',
-					new List<String>{ 'Giving_Admin' }
+					new List<String>{ 'Fundraising_Admin' }
 				);
 			}
 

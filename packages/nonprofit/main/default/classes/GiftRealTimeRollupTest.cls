@@ -29,7 +29,7 @@ private class GiftRealTimeRollupTest {
 
 	@TestSetup
 	static void makeData() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.insertDefaultFund();
 			GivingTestDataFactory.insertHouseholdContact('The Nolan Family', 'Ana', 'Nolan');
 			GivingRollupTestData.installShippedRollups();
@@ -38,7 +38,7 @@ private class GiftRealTimeRollupTest {
 
 	@IsTest
 	static void everyGivingSourceIsRegisteredForRealTimeRollups() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Set<String> registered = new Set<String>();
 			// The registry in system mode, as the trigger framework reads it: the test admin has no
 			// access to the custom metadata type.
@@ -68,7 +68,7 @@ private class GiftRealTimeRollupTest {
 	 */
 	@IsTest
 	static void aSavedGiftUpdatesThePersonAndTheHousehold() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact ana = [SELECT Id, AccountId FROM Contact LIMIT 1];
 
 			Test.startTest();
@@ -96,7 +96,7 @@ private class GiftRealTimeRollupTest {
 	 */
 	@IsTest
 	static void aSavedGiftUpdatesTheFundItIsAllocatedTo() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact ana = [SELECT Id FROM Contact LIMIT 1];
 			Fund__c general = [SELECT Id FROM Fund__c WHERE Is_Default__c = TRUE LIMIT 1];
 
@@ -119,7 +119,7 @@ private class GiftRealTimeRollupTest {
 	 */
 	@IsTest
 	static void aSavedSoftCreditUpdatesThePersonCredited() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact ana = [SELECT Id FROM Contact LIMIT 1];
 			Contact bea = GivingTestDataFactory.insertHouseholdContact('The Lindqvist Family', 'Bea', 'Lindqvist');
 			Gift__c gift = GivingTestDataFactory.buildGift(ana.Id, 500);
@@ -140,7 +140,7 @@ private class GiftRealTimeRollupTest {
 	/** Ana pledges 300. Her pledge balance shows it as soon as the pledge is saved. */
 	@IsTest
 	static void aSavedCommitmentUpdatesThePledgeBalance() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact ana = [SELECT Id FROM Contact LIMIT 1];
 
 			Test.startTest();
@@ -169,7 +169,7 @@ private class GiftRealTimeRollupTest {
 	 */
 	@IsTest
 	static void twoHundredGiftsInOneSaveUpdateEveryDonor() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			List<String> names = new List<String>();
 			for (Integer i = 0; i < 20; i++) {
 				names.add('Donor' + i);
@@ -218,7 +218,7 @@ private class GiftRealTimeRollupTest {
 	 */
 	@IsTest
 	static void theTotalsAreRightInTheSameTransaction() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact ana = [SELECT Id, AccountId FROM Contact LIMIT 1];
 
 			Test.startTest();
@@ -242,7 +242,7 @@ private class GiftRealTimeRollupTest {
 	 */
 	@IsTest
 	static void aGiftPayingAPledgeUpdatesTheDonorAndThePledge() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact ana = [SELECT Id, AccountId FROM Contact LIMIT 1];
 			Commitment__c pledge = new Commitment__c(
 				Type__c = 'Pledge',

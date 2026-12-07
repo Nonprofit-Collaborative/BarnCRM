@@ -7,7 +7,7 @@
 private class GiftMirrorHealthChecksTest {
 	@TestSetup
 	static void createTestUser() {
-		TestUsers.adminWith('Giving_Admin');
+		TestUsers.adminWith('Fundraising_Admin');
 	}
 
 	private static void choose(String direction) {
@@ -17,7 +17,7 @@ private class GiftMirrorHealthChecksTest {
 	private static User maria() {
 		return TestDataFactory.createUserOnTheRunningUsersProfile(
 			'Maria',
-			new List<String>{ 'BarnCRM_Admin', 'Giving_Admin', 'Salesforce_Records_Sync' }
+			new List<String>{ 'BarnCRM_Admin', 'Fundraising_Admin', 'Salesforce_Records_Sync' }
 		);
 	}
 
@@ -49,7 +49,7 @@ private class GiftMirrorHealthChecksTest {
 
 	@IsTest
 	static void aScheduledRunThatHasNotRunForTwoDaysIsReportedInCoresReport() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			if (!OpportunityMirrorService.isAvailable()) {
 				assertNothingReported();
 				return;
@@ -71,14 +71,14 @@ private class GiftMirrorHealthChecksTest {
 
 	@IsTest
 	static void nothingIsReportedWhenTheRunIsNotExpected() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			if (!OpportunityMirrorService.isAvailable()) {
 				assertNothingReported();
 				return;
 			}
 			GiftMirrorHealthChecks.nowForTest = System.now().addDays(3);
 			User admin = maria();
-			User viewer = TestDataFactory.createUserOnTheRunningUsersProfile('Ana', new List<String>{ 'Giving_Admin' });
+			User viewer = TestDataFactory.createUserOnTheRunningUsersProfile('Ana', new List<String>{ 'Fundraising_Admin' });
 			choose(OpportunityMirrorService.GIFTS_TO_OPPORTUNITIES);
 			Test.startTest();
 			System.runAs(admin) {

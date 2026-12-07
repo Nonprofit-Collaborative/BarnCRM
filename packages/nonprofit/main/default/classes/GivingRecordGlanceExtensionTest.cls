@@ -7,7 +7,7 @@
 private class GivingRecordGlanceExtensionTest {
 	@TestSetup
 	static void createTestUser() {
-		TestUsers.adminWith('Giving_Admin');
+		TestUsers.adminWith('Fundraising_Admin');
 	}
 
 	private static Map<String, Object> view(RecordGlance.Card card) {
@@ -24,7 +24,7 @@ private class GivingRecordGlanceExtensionTest {
 
 	@IsTest
 	static void aPersonGetsTheCardWithTotalsAndEnterAGift() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = GivingTestDataFactory.insertHouseholdContact('Glance Household', 'Gale', 'Glance');
 			Test.startTest();
 			Map<String, Object> card = view(new GivingRecordGlanceExtension().glance(person.Id));
@@ -60,7 +60,7 @@ private class GivingRecordGlanceExtensionTest {
 
 	@IsTest
 	static void anOrganizationGetsTheCardToo() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Account organization = GivingTestDataFactory.insertOrganization('Glance Hardware');
 			Map<String, Object> card = view(new GivingRecordGlanceExtension().glance(organization.Id));
 			Assert.isNotNull(card, 'An organization has a card');
@@ -81,7 +81,7 @@ private class GivingRecordGlanceExtensionTest {
 			Last_Gift_Date__c = Date.newInstance(2026, 10, 1),
 			Donor_Level__r = new Donor_Level__c(Name = 'Friend')
 		);
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Map<String, Object> card = view(GivingRecordGlanceExtension.card(donor, Contact.SObjectType));
 			Assert.areEqual(450, (Decimal) tile(card, 0).get('numberValue'), 'Total giving');
 			Assert.areEqual('2026-10-01', tile(card, 1).get('dateValue'), 'Last gift date');
@@ -93,7 +93,7 @@ private class GivingRecordGlanceExtensionTest {
 	static void someoneWithoutGivingAccessGetsNoCard() {
 		User reader = TestUsers.peopleReaderWith('GlanceReader', new List<String>{ 'BarnCRM_Read_Only' });
 		Contact person;
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			person = GivingTestDataFactory.insertHouseholdContact('Hidden Household', 'Hal', 'Hidden');
 		}
 		System.runAs(reader) {
@@ -106,10 +106,10 @@ private class GivingRecordGlanceExtensionTest {
 	static void aReaderSeesTheCardWithoutEnterAGift() {
 		User reader = TestUsers.peopleReaderWith(
 			'GlanceGivingReader',
-			new List<String>{ 'BarnCRM_Read_Only', 'Giving_Read_Only' }
+			new List<String>{ 'BarnCRM_Read_Only', 'Fundraising_Read_Only' }
 		);
 		Contact person;
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			person = GivingTestDataFactory.insertHouseholdContact('Read Household', 'Rae', 'Reader');
 		}
 		System.runAs(reader) {

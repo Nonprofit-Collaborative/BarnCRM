@@ -18,14 +18,14 @@ private class GiftTransactionMirrorControllerTest {
 
 	@TestSetup
 	static void setup() {
-		TestUsers.adminWith('Giving_Admin');
+		TestUsers.adminWith('Fundraising_Admin');
 	}
 
 	/** Maria: an administrator who runs the mirror. */
 	private static User maria() {
 		return TestDataFactory.createUserOnTheRunningUsersProfile(
 			'Maria',
-			new List<String>{ 'BarnCRM_Admin', 'Giving_Admin', 'Salesforce_Records_Sync' }
+			new List<String>{ 'BarnCRM_Admin', 'Fundraising_Admin', 'Salesforce_Records_Sync' }
 		);
 	}
 
@@ -161,7 +161,7 @@ private class GiftTransactionMirrorControllerTest {
 	@IsTest
 	static void thePageNeedsItsPermissionSet() {
 		// Minimum Access: an installer's grant may put the permission on the running user's profile.
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			for (String action : new List<String>{ 'status', 'stop', 'compare' }) {
 				Assert.areEqual(
 					BarnHelp.text('Giving', 'Mirror_GiftTransactionMirror_NoUsePermission'),

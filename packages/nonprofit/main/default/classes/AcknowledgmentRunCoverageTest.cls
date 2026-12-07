@@ -22,7 +22,7 @@ private class AcknowledgmentRunCoverageTest {
 
 	@TestSetup
 	static void setUp() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.insertDefaultFund();
 		}
 	}
@@ -74,7 +74,7 @@ private class AcknowledgmentRunCoverageTest {
 
 	@IsTest
 	static void theBatchReadsTheQueueAndSendsEachChunkAndFinishesTheRun() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			AcknowledgmentTestData.enable();
 			emailRule();
 			Contact donor = AcknowledgmentTestData.insertDonor('Ada', 'Byron', 'ada@example.org');
@@ -120,7 +120,7 @@ private class AcknowledgmentRunCoverageTest {
 
 	@IsTest
 	static void aChunkThatFailsCostsTheRunThatChunkAndEndsItWithErrors() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			AcknowledgmentTestData.enable();
 			emailRule();
 			Contact donor = AcknowledgmentTestData.insertDonor('Ada', 'Byron', 'ada@example.org');
@@ -150,7 +150,7 @@ private class AcknowledgmentRunCoverageTest {
 
 	@IsTest
 	static void aPersonWithoutThePermissionCannotStartAnyRun() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			AcknowledgmentTestData.enable();
 			AcknowledgmentService.sendPermission = false;
 			Integer refused = 0;
@@ -182,7 +182,7 @@ private class AcknowledgmentRunCoverageTest {
 
 	@IsTest
 	static void anEmailRunWithNothingWaitingStartsAndCompletes() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			AcknowledgmentTestData.enable();
 			Job_Run__c started;
 
@@ -203,7 +203,7 @@ private class AcknowledgmentRunCoverageTest {
 
 	@IsTest
 	static void aLetterRunWithNoLettersWaitingCompletesAtOnce() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			AcknowledgmentTestData.enable();
 			emailRule();
 
@@ -218,7 +218,7 @@ private class AcknowledgmentRunCoverageTest {
 
 	@IsTest
 	static void aLetterRunMakesOneFileAndMarkingItSentThanksEveryGift() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			AcknowledgmentTestData.enable();
 			letterRule();
 			Contact donor = AcknowledgmentTestData.insertDonor('Ada', 'Byron', 'ada@example.org');
@@ -262,7 +262,7 @@ private class AcknowledgmentRunCoverageTest {
 
 	@IsTest
 	static void anEmailGiftWhoseDonorOptedOutIsCountedAndSentAsALetter() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			AcknowledgmentTestData.enable();
 			emailRule();
 			Contact ada = AcknowledgmentTestData.insertDonor('Ada', 'Byron', 'ada@example.org');
@@ -294,7 +294,7 @@ private class AcknowledgmentRunCoverageTest {
 
 	@IsTest
 	static void aLetterRunCanOnlyBeMarkedSentOnceAndOnlyIfItExists() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			AcknowledgmentTestData.enable();
 			Job_Run__c completed = newRun();
 			completed.Status__c = AcknowledgmentRunService.STATUS_COMPLETED;
@@ -326,7 +326,7 @@ private class AcknowledgmentRunCoverageTest {
 	@IsTest
 	static void onlyThePersonWhoProducedTheLettersMarksThemSent() {
 		Job_Run__c waiting;
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			AcknowledgmentTestData.enable();
 			waiting = newRun();
 			waiting.Channel__c = AcknowledgmentRuleService.CHANNEL_LETTER;
@@ -334,7 +334,7 @@ private class AcknowledgmentRunCoverageTest {
 			// In system mode, as AcknowledgmentWriter writes a run's Run Log row.
 			update as system waiting;
 		}
-		User colleague = TestUsers.standardUserWith('Colleague', new List<String>{ 'BarnCRM_Staff', 'Giving_Staff' });
+		User colleague = TestUsers.standardUserWith('Colleague', new List<String>{ 'BarnCRM_Staff', 'Fundraising_Staff' });
 		String message;
 		System.runAs(colleague) {
 			try {
@@ -358,7 +358,7 @@ private class AcknowledgmentRunCoverageTest {
 
 	@IsTest
 	static void progressAndFinishWriteTheCountsTheyAreGiven() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Job_Run__c run = newRun();
 
 			AcknowledgmentRunService.recordProgress(run.Id, 10, 8, 2);
@@ -387,7 +387,7 @@ private class AcknowledgmentRunCoverageTest {
 
 	@IsTest
 	static void theButtonsRunTheirJobsAndReturnThePageAsItNowStands() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			AcknowledgmentTestData.enable();
 			letterRule();
 			Contact donor = AcknowledgmentTestData.insertDonor('Ada', 'Byron', 'ada@example.org');
@@ -415,7 +415,7 @@ private class AcknowledgmentRunCoverageTest {
 
 	@IsTest
 	static void theScheduleIsSwitchedOnAndOffFromThePage() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.clearOrgGivingJobs();
 			AcknowledgmentTestData.enable();
 
@@ -446,7 +446,7 @@ private class AcknowledgmentRunCoverageTest {
 
 	@IsTest
 	static void theNightlyJobStartsAnEmailRunOnlyWhileTheFeatureIsOn() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			AcknowledgmentTestData.enable();
 
 			Test.startTest();
@@ -470,7 +470,7 @@ private class AcknowledgmentRunCoverageTest {
 
 	@IsTest
 	static void aNightlyJobThatCannotStartIsLoggedNotThrown() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			AcknowledgmentTestData.enable();
 			AcknowledgmentService.sendPermission = false;
 
@@ -488,7 +488,7 @@ private class AcknowledgmentRunCoverageTest {
 
 	@IsTest
 	static void aPersonWithoutThePermissionIsTold() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			AcknowledgmentTestData.enable();
 			AcknowledgmentService.sendPermission = false;
 			List<String> messages = new List<String>();
@@ -516,7 +516,7 @@ private class AcknowledgmentRunCoverageTest {
 
 	@IsTest
 	static void anUnexpectedFailureShowsTheGeneralMessageNotThePlatformsOwn() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			User outsider = TestDataFactory.createUser('NoAccess', new List<String>());
 			String message;
 

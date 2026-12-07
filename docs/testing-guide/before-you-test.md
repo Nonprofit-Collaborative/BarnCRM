@@ -134,7 +134,7 @@ exactly as written, run it with `STRIP_APEX_INDENT=0`.
 Then give your login user the module admin permission sets:
 
 ```bash
-sf org assign permset --target-org <alias> --name Rollup_Builder_Admin --name Giving_Admin --name Volunteers_Admin --name Salesforce_Records_Sync --name Accounting_Export --name Inbound_Gifts
+sf org assign permset --target-org <alias> --name Rollup_Builder_Admin --name Fundraising_Admin --name Volunteers_Admin --name Salesforce_Records_Sync --name Accounting_Export --name Inbound_Gifts
 ```
 
 To test Core alone (the Standard Edition with nothing else installed), skip this step and use a
@@ -204,8 +204,8 @@ Steps:
    role, so name the Volunteers set too:
 
    ```bash
-   sf org assign permset --target-org <alias> --on-behalf-of staff@<alias>.barncrm.test --name BarnCRM_Staff --name Giving_Staff --name Volunteers_Staff
-   sf org assign permset --target-org <alias> --on-behalf-of readonly@<alias>.barncrm.test --name BarnCRM_Read_Only --name Giving_Read_Only --name Volunteers_Read_Only
+   sf org assign permset --target-org <alias> --on-behalf-of staff@<alias>.barncrm.test --name BarnCRM_Staff --name Fundraising_Staff --name Volunteers_Staff
+   sf org assign permset --target-org <alias> --on-behalf-of readonly@<alias>.barncrm.test --name BarnCRM_Read_Only --name Fundraising_Read_Only --name Volunteers_Read_Only
    ```
 
 3. Log in as a test user: `sf org open --target-org <alias>-staff` (or `<alias>-ro`). Use a

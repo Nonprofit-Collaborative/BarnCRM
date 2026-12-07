@@ -6,7 +6,7 @@
 private class GiftControllerTest {
 	@TestSetup
 	static void makeData() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.insertDefaultFund();
 			GivingTestDataFactory.insertHouseholdContact('The Nolan Family', 'Ana', 'Nolan');
 		}
@@ -21,7 +21,7 @@ private class GiftControllerTest {
 
 	@IsTest
 	static void theSummaryAddsUpWhatAScreenWouldOtherwiseWorkOut() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Gift__c gift = insertGift(250);
 			GiftService.refund(gift.Id, 100, 'Part back');
 
@@ -44,9 +44,9 @@ private class GiftControllerTest {
 	 */
 	@IsTest
 	static void aReaderIsToldTheyCannotRecordARefund() {
-		User reader = TestDataFactory.createUser('Jen', new List<String>{ 'BarnCRM_Read_Only', 'Giving_Read_Only' });
+		User reader = TestDataFactory.createUser('Jen', new List<String>{ 'BarnCRM_Read_Only', 'Fundraising_Read_Only' });
 		Gift__c gift;
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			gift = insertGift(250);
 		}
 
@@ -77,7 +77,7 @@ private class GiftControllerTest {
 			writeOffMessage,
 			'Write-off refused.'
 		);
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			System.assertEquals(
 				0,
 				[SELECT COUNT() FROM Gift__c WHERE Original_Gift__c = :gift.Id],
@@ -88,7 +88,7 @@ private class GiftControllerTest {
 
 	@IsTest
 	static void theSummaryOfAFullyRefundedGiftSaysSo() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Gift__c gift = insertGift(90);
 			GiftController.refund(gift.Id, 90, 'All back');
 
@@ -102,7 +102,7 @@ private class GiftControllerTest {
 
 	@IsTest
 	static void theWriteOffActionRecordsTheReversal() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Gift__c gift = insertGift(400);
 
 			Test.startTest();
@@ -119,7 +119,7 @@ private class GiftControllerTest {
 
 	@IsTest
 	static void aBadRequestComesBackAsAMessageAScreenCanShow() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			String message = '';
 
 			Test.startTest();
@@ -136,7 +136,7 @@ private class GiftControllerTest {
 
 	@IsTest
 	static void askingForAGiftThatIsNotThereIsHandled() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			String message = '';
 
 			Test.startTest();
@@ -153,7 +153,7 @@ private class GiftControllerTest {
 
 	@IsTest
 	static void writeOffFailuresAreReportedToTheScreen() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Gift__c gift = insertGift(60);
 			GiftController.writeOff(gift.Id, 'Never paid');
 			String message = '';
@@ -172,7 +172,7 @@ private class GiftControllerTest {
 
 	@IsTest
 	static void aRefundOfAnUnknownGiftNeverShowsRawText() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Id notAGift = FakeIds.of(Account.SObjectType, 1);
 			String message;
 			try {

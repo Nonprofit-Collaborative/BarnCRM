@@ -27,12 +27,12 @@ private class NpspGivingKitTest {
 
 	@TestSetup
 	static void createTestUser() {
-		TestUsers.adminWith('Giving_Admin');
+		TestUsers.adminWith('Fundraising_Admin');
 	}
 
 	@IsTest
 	static void eachStepHasItsTemplateAndLoadsItsGivingObject() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			String kit = KIT;
 			ImportTemplateService.materializeDefaults();
 			for (String key : TARGET_BY_STEP.keySet()) {
@@ -125,7 +125,7 @@ private class NpspGivingKitTest {
 
 	@IsTest
 	static void namesReadOneFieldOfEveryRecordAndNothingWithoutTheObject() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			insert new List<Account>{
 				TestDataFactory.organization(new Account(Name = 'Kit One')),
 				TestDataFactory.organization(new Account(Name = 'Kit Two'))
@@ -138,7 +138,7 @@ private class NpspGivingKitTest {
 
 	@IsTest
 	static void stepsReadingNpspObjectsAreRefusedWithoutThem() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			NpspGivingKit extension = new NpspGivingKit();
 			for (String key : new List<String>{ 'recurringPeople', 'recurringOrganizations', 'planSteps' }) {
 				try {
@@ -171,7 +171,7 @@ private class NpspGivingKitTest {
 
 	@IsTest
 	static void theParityStepCountsNothingWithoutNpsp() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			MigrationKitSteps.Step step = MigrationKitSteps.step(KIT, 'parity');
 			Assert.areEqual('tool', step.kind, 'a tool step');
 			MigrationCheck check = new NpspGivingKit().verify('parity');

@@ -8,8 +8,8 @@
 private class GiftEntryPaymentsTest {
 	@TestSetup
 	static void createTestUser() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
-			TestDataFactory.createUser('Maria', new List<String>{ 'BarnCRM_Admin', 'Giving_Admin' });
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
+			TestDataFactory.createUser('Maria', new List<String>{ 'BarnCRM_Admin', 'Fundraising_Admin' });
 		}
 	}
 
@@ -88,7 +88,7 @@ private class GiftEntryPaymentsTest {
 
 	@IsTest
 	static void theOnlyMatchingPaymentIsSuggestedAndChosen() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact ana = GivingTestDataFactory.insertHouseholdContact('Ramirez', 'Ana', 'Ramirez');
 			List<Scheduled_Payment__c> payments = pledge(
 				ana.Id,
@@ -113,7 +113,7 @@ private class GiftEntryPaymentsTest {
 
 	@IsTest
 	static void twoMatchingPaymentsAreSuggestedButNeitherIsChosen() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact ana = GivingTestDataFactory.insertHouseholdContact('Ramirez', 'Ana', 'Ramirez');
 			pledge(ana.Id, new Map<Integer, Decimal>{ 13 => 100, 17 => 100 });
 
@@ -126,7 +126,7 @@ private class GiftEntryPaymentsTest {
 
 	@IsTest
 	static void aPaymentOfSomeoneInTheHouseholdIsOfferedAndAStrangersIsNot() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact ana = GivingTestDataFactory.insertHouseholdContact('Ramirez', 'Ana', 'Ramirez');
 			Contact ben = TestDataFactory.person(
 				new Contact(FirstName = 'Ben', LastName = 'Ramirez', AccountId = ana.AccountId)
@@ -145,7 +145,7 @@ private class GiftEntryPaymentsTest {
 
 	@IsTest
 	static void noDonorMeansNoPayments() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact ana = GivingTestDataFactory.insertHouseholdContact('Ramirez', 'Ana', 'Ramirez');
 			pledge(ana.Id, new Map<Integer, Decimal>{ 15 => 100 });
 
@@ -158,7 +158,7 @@ private class GiftEntryPaymentsTest {
 
 	@IsTest
 	static void aPaymentOnACancelledPledgeIsNeitherOfferedNorConfirmed() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact ana = GivingTestDataFactory.insertHouseholdContact('Ramirez', 'Ana', 'Ramirez');
 			List<Scheduled_Payment__c> payments = pledge(ana.Id, new Map<Integer, Decimal>{ 15 => 100 });
 			// Maria cancels it: the pledge is hers, out of the test admin's reach.
@@ -182,7 +182,7 @@ private class GiftEntryPaymentsTest {
 
 	@IsTest
 	static void confirmKeepsTheDonorsOwnPaymentAndRefusesSomeoneElses() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact ana = GivingTestDataFactory.insertHouseholdContact('Ramirez', 'Ana', 'Ramirez');
 			Contact kim = GivingTestDataFactory.insertHouseholdContact('Lee', 'Kim', 'Lee');
 			List<Scheduled_Payment__c> payments = pledge(ana.Id, new Map<Integer, Decimal>{ 15 => 100 });
@@ -204,7 +204,7 @@ private class GiftEntryPaymentsTest {
 	/** A batch asks for two hundred gifts at once: one query, each gift its own answer. */
 	@IsTest
 	static void twoHundredRequestsAreAnsweredTogether() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact ana = GivingTestDataFactory.insertHouseholdContact('Ramirez', 'Ana', 'Ramirez');
 			Contact kim = GivingTestDataFactory.insertHouseholdContact('Lee', 'Kim', 'Lee');
 			List<Scheduled_Payment__c> payments = pledge(ana.Id, new Map<Integer, Decimal>{ 15 => 100 });

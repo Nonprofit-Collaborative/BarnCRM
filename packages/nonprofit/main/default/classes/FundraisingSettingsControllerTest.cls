@@ -6,7 +6,7 @@
 private class FundraisingSettingsControllerTest {
 	@IsTest
 	static void anAdministratorOpensEverySetupSection() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Test.startTest();
 			List<String> sections = FundraisingSettingsController.sections();
 			Test.stopTest();
@@ -27,7 +27,7 @@ private class FundraisingSettingsControllerTest {
 
 	@IsTest
 	static void staffSeeOnlyTheReceiptLetters() {
-		System.runAs(TestDataFactory.createUser('Staff', new List<String>{ 'BarnCRM_Staff', 'Giving_Staff' })) {
+		System.runAs(TestDataFactory.createUser('Staff', new List<String>{ 'BarnCRM_Staff', 'Fundraising_Staff' })) {
 			List<String> sections = FundraisingSettingsController.available();
 
 			Assert.areEqual(
@@ -42,7 +42,7 @@ private class FundraisingSettingsControllerTest {
 	static void eachConnectionShowsOnlyWhereItApplies() {
 		User syncer = TestDataFactory.createUser(
 			'Syncer',
-			new List<String>{ 'BarnCRM_Read_Only', 'Giving_Read_Only', 'Salesforce_Records_Sync', 'Accounting_Export' }
+			new List<String>{ 'BarnCRM_Read_Only', 'Fundraising_Read_Only', 'Salesforce_Records_Sync', 'Accounting_Export' }
 		);
 		System.runAs(syncer) {
 			Set<String> sections = new Set<String>(FundraisingSettingsController.available());

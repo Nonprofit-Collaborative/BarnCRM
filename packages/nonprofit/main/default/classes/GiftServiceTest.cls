@@ -6,7 +6,7 @@
 private class GiftServiceTest {
 	@TestSetup
 	static void makeData() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.insertDefaultFund();
 			GivingTestDataFactory.insertHouseholdContact('The Nolan Family', 'Ana', 'Nolan');
 		}
@@ -25,7 +25,7 @@ private class GiftServiceTest {
 	 */
 	@IsTest
 	static void aNewGiftStartsDatedToday() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Gift__c fresh = (Gift__c) Gift__c.SObjectType.newSObject(null, true);
 
 			System.assertEquals(Date.today(), fresh.Gift_Date__c, 'A new gift defaults its Gift Date to today.');
@@ -34,7 +34,7 @@ private class GiftServiceTest {
 
 	@IsTest
 	static void aPartialRefundLeavesTheOriginalReceived() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Gift__c original = insertGift(250);
 
 			Test.startTest();
@@ -79,7 +79,7 @@ private class GiftServiceTest {
 
 	@IsTest
 	static void refundingTheRestClosesTheOriginal() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Gift__c original = insertGift(250);
 			GiftService.refund(original.Id, 100, 'First part back');
 
@@ -98,7 +98,7 @@ private class GiftServiceTest {
 
 	@IsTest
 	static void refundingMoreThanIsLeftIsRefused() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Gift__c original = insertGift(250);
 			GiftService.refund(original.Id, 200, 'Most of it back');
 
@@ -120,7 +120,7 @@ private class GiftServiceTest {
 
 	@IsTest
 	static void refundNeedsAnAmountAndAGift() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Gift__c original = insertGift(50);
 			String zeroMessage = '';
 			String missingMessage = '';
@@ -145,7 +145,7 @@ private class GiftServiceTest {
 
 	@IsTest
 	static void aWriteOffClosesTheGiftAndReversesTheRest() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Gift__c original = insertGift(500);
 
 			Test.startTest();
@@ -167,7 +167,7 @@ private class GiftServiceTest {
 
 	@IsTest
 	static void aGiftThatIsAlreadyBackCannotBeWrittenOffAgain() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Gift__c original = insertGift(120);
 			GiftService.writeOff(original.Id, 'Never paid');
 
@@ -186,7 +186,7 @@ private class GiftServiceTest {
 
 	@IsTest
 	static void aNegativeGiftCannotItselfBeRefunded() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Gift__c original = insertGift(80);
 			Id refundId = GiftService.refund(original.Id, 80, 'All back');
 
@@ -205,7 +205,7 @@ private class GiftServiceTest {
 
 	@IsTest
 	static void theSettingsFundWinsOverTheFlaggedFund() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Fund__c chosen = GivingTestDataFactory.buildFund('Building', false);
 			insert chosen;
 			ModuleSettings.setForTest('Giving_Default_Fund', String.valueOf(chosen.Id));
@@ -236,7 +236,7 @@ private class GiftServiceTest {
 		User owner = TestUsers.setupRunner();
 		Id flaggedId;
 		Id giftId;
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			flaggedId = [SELECT Id FROM Fund__c WHERE Is_Default__c = TRUE LIMIT 1].Id;
 			Contact person = [SELECT Id FROM Contact LIMIT 1];
 			Gift__c gift = GivingTestDataFactory.buildGift(person.Id, 75);
@@ -264,7 +264,7 @@ private class GiftServiceTest {
 
 	@IsTest
 	static void anUnusableSettingsFundFallsBackToTheFlaggedFund() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			ModuleSettings.setForTest('Giving_Default_Fund', 'not an identifier');
 			Fund__c flagged = [SELECT Id FROM Fund__c WHERE Is_Default__c = TRUE LIMIT 1];
 
@@ -283,7 +283,7 @@ private class GiftServiceTest {
 
 	@IsTest
 	static void mirroredAllocationsStillTotalTheRefundWhenTheySplitUnevenly() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = [SELECT Id FROM Contact LIMIT 1];
 			Fund__c general = [SELECT Id FROM Fund__c WHERE Is_Default__c = TRUE LIMIT 1];
 			Fund__c scholarship = GivingTestDataFactory.buildFund('Scholarship', false);
@@ -324,7 +324,7 @@ private class GiftServiceTest {
 
 	@IsTest
 	static void aCallerThatWasSuppressingAllocationsStillIsAfterARefund() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Gift__c original = insertGift(90);
 
 			Test.startTest();
@@ -346,7 +346,7 @@ private class GiftServiceTest {
 
 	@IsTest
 	static void chosenFundsGiftByGiftFailOnlyTheGiftTheyBelongTo() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Fund__c building = GivingTestDataFactory.buildFund('Building Fund', false);
 			insert building;
 			Gift__c kept = insertGift(80);

@@ -6,12 +6,12 @@
 private class FundTriggerHandlerTest {
 	@TestSetup
 	static void createTestUser() {
-		TestUsers.adminWith('Giving_Admin');
+		TestUsers.adminWith('Fundraising_Admin');
 	}
 
 	@IsTest
 	static void markingANewDefaultClearsTheOldOne() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Fund__c general = GivingTestDataFactory.buildFund('General', true);
 			insert general;
 			Fund__c annual = GivingTestDataFactory.buildFund('Annual Fund', false);
@@ -37,7 +37,7 @@ private class FundTriggerHandlerTest {
 
 	@IsTest
 	static void twoDefaultsInOneSaveAreRefused() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			String message = '';
 
 			Test.startTest();
@@ -60,7 +60,7 @@ private class FundTriggerHandlerTest {
 
 	@IsTest
 	static void theDefaultFundIsResolvedForGiftEntry() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Fund__c general = GivingTestDataFactory.buildFund('General', true);
 			insert general;
 
@@ -74,7 +74,7 @@ private class FundTriggerHandlerTest {
 
 	@IsTest
 	static void withNoFundAtAllThereIsNoDefault() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Test.startTest();
 			Id resolved = GiftService.resolveDefaultFundId();
 			Test.stopTest();
@@ -89,7 +89,7 @@ private class FundTriggerHandlerTest {
 
 	@IsTest
 	static void twoHundredFundsSaveInOneGo() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			List<Fund__c> funds = new List<Fund__c>();
 			for (Integer i = 0; i < 200; i++) {
 				funds.add(GivingTestDataFactory.buildFund('Fund ' + i, false));
@@ -105,7 +105,7 @@ private class FundTriggerHandlerTest {
 
 	@IsTest
 	static void tickingADefaultNeverSavesTheSetting() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Fund__c general = GivingTestDataFactory.buildFund('General', false);
 			insert general;
 
@@ -128,7 +128,7 @@ private class FundTriggerHandlerTest {
 
 	@IsTest
 	static void theSettingDecidesEachFundsFlag() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Fund__c general = GivingTestDataFactory.buildFund('General', true);
 			insert general;
 			Fund__c building = GivingTestDataFactory.buildFund('Building', false);
@@ -153,7 +153,7 @@ private class FundTriggerHandlerTest {
 
 	@IsTest
 	static void aTickThatDisagreesWithTheSettingIsRefused() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Fund__c general = GivingTestDataFactory.buildFund('General', true);
 			insert general;
 			Fund__c building = GivingTestDataFactory.buildFund('Building', false);
@@ -181,7 +181,7 @@ private class FundTriggerHandlerTest {
 
 	@IsTest
 	static void aFundThatHasGiftsCannotBeDeleted() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Fund__c general = GivingTestDataFactory.buildFund('General', true);
 			insert general;
 			Contact person = GivingTestDataFactory.insertHouseholdContact('The Nolan Family', 'Ana', 'Nolan');
@@ -205,7 +205,7 @@ private class FundTriggerHandlerTest {
 
 	@IsTest
 	static void anUnusedFundIsStillDeletable() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Fund__c mistake = GivingTestDataFactory.buildFund('Typo Fund', false);
 			insert mistake;
 

@@ -670,7 +670,7 @@ where that person holds the BarnCRM permission sets. So every test is self-conta
 
 - Every `@IsTest` and `@TestSetup` method runs its body inside `System.runAs(TestUsers.admin())`
   in Core, or `System.runAs(TestUsers.adminWith('<Module>_Admin'))` in a module (for example
-  `Giving_Admin`). `TestUsers` (Core, `@IsTest`, namespace accessible) creates a user on the test
+  `Fundraising_Admin`). `TestUsers` (Core, `@IsTest`, namespace accessible) creates a user on the test
   profile and assigns the packaged permission sets by bare name; `withPermissionSets(names)` takes
   any other list. It keeps one user per list of sets per transaction and finds a `@TestSetup`
   user again in each test method.

@@ -14,7 +14,7 @@ private class StewardshipTriggerHandlerTest {
 	 */
 	@TestSetup
 	static void makeData() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.ensureDefaultFund();
 		}
 	}
@@ -46,7 +46,7 @@ private class StewardshipTriggerHandlerTest {
 
 	@IsTest
 	static void switchingTheAutomationOffStopsPlansStarting() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			activeTemplate();
 			Contact person = donor();
 			// The switch is a row the post-install script writes from the registry; a test
@@ -69,7 +69,7 @@ private class StewardshipTriggerHandlerTest {
 
 	@IsTest
 	static void switchingItBackOnDoesNotStartPlansForTheGiftsItMissed() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			activeTemplate();
 			Contact person = donor();
 			// The switch is a row the post-install script writes from the registry; a test
@@ -96,7 +96,7 @@ private class StewardshipTriggerHandlerTest {
 
 	@IsTest
 	static void aGiftWithNoDonorStartsNothingAndStillSaves() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			activeTemplate();
 
 			Test.startTest();
@@ -115,7 +115,7 @@ private class StewardshipTriggerHandlerTest {
 
 	@IsTest
 	static void aGiftSavesEvenWhenThereAreNoTemplatesAtAll() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = donor();
 
 			Test.startTest();

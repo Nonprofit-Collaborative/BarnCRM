@@ -10,14 +10,14 @@ private without sharing class OpportunityMirrorControllerTest {
 
 	@TestSetup
 	static void setup() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.ensureDefaultFund();
 			GivingTestDataFactory.insertHouseholdContact('The Garcia Household', 'Luis', 'Garcia');
 		}
 		// Built once for the class rather than in every test that runs as her.
 		TestDataFactory.createUserOnTheRunningUsersProfile(
 			'Maria',
-			new List<String>{ 'BarnCRM_Admin', 'Giving_Admin', 'Salesforce_Records_Sync' }
+			new List<String>{ 'BarnCRM_Admin', 'Fundraising_Admin', 'Salesforce_Records_Sync' }
 		);
 	}
 
@@ -122,7 +122,7 @@ private without sharing class OpportunityMirrorControllerTest {
 
 	@IsTest
 	static void theReconciliationListsEachKindOfDifference() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			if (!OpportunityMirrorService.isAvailable()) {
 				assertRefusedAsUnavailable('compare');
 				return;
@@ -198,7 +198,7 @@ private without sharing class OpportunityMirrorControllerTest {
 
 	@IsTest
 	static void aRangeTooLargeOrMalformedIsRefusedInWords() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			insert gift(40, 5);
 			OpportunityMirrorReconciliation.maxRecords = 0;
 			Test.startTest();
@@ -225,8 +225,8 @@ private without sharing class OpportunityMirrorControllerTest {
 
 	@IsTest
 	static void thePageNeedsTheOpportunityMirrorPermissionSet() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
-			User david = TestDataFactory.createUser('David', new List<String>{ 'Giving_Admin' });
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
+			User david = TestDataFactory.createUser('David', new List<String>{ 'Fundraising_Admin' });
 			Test.startTest();
 			System.runAs(david) {
 				Assert.areEqual(
@@ -254,7 +254,7 @@ private without sharing class OpportunityMirrorControllerTest {
 
 	@IsTest
 	static void comparingNeedsReadAccessToOpportunities() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			List<Profile> minimum = [
 				SELECT Id
 				FROM Profile
@@ -270,7 +270,7 @@ private without sharing class OpportunityMirrorControllerTest {
 			}
 			User rosa = TestDataFactory.createUser(
 				'Rosa',
-				new List<String>{ 'Giving_Admin', 'Salesforce_Records_Sync' }
+				new List<String>{ 'Fundraising_Admin', 'Salesforce_Records_Sync' }
 			);
 			// A user's profile is setup data, changed by an administrator.
 			System.runAs(TestUsers.setupRunner()) {
@@ -290,7 +290,7 @@ private without sharing class OpportunityMirrorControllerTest {
 
 	@IsTest
 	static void someoneWhoCannotManageSettingsCannotRunScheduleOrStop() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			if (!OpportunityMirrorService.isAvailable()) {
 				assertRefusedAsUnavailable('runNow');
 				return;
@@ -298,7 +298,7 @@ private without sharing class OpportunityMirrorControllerTest {
 			choose(OpportunityMirrorService.GIFTS_TO_OPPORTUNITIES);
 			User fundraiser = TestDataFactory.createUserOnTheRunningUsersProfile(
 				'Ana',
-				new List<String>{ 'Giving_Admin', 'Salesforce_Records_Sync' }
+				new List<String>{ 'Fundraising_Admin', 'Salesforce_Records_Sync' }
 			);
 			Test.startTest();
 			System.runAs(fundraiser) {
@@ -318,7 +318,7 @@ private without sharing class OpportunityMirrorControllerTest {
 
 	@IsTest
 	static void theStatusCarriesTheLastCompletedRun() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Datetime ranAt = Datetime.newInstanceGmt(2026, 9, 24, 8, 30, 0);
 			MirrorSettingsWriter.recordOpportunityMirrorRun(ranAt, '3 Opportunities created.');
 			OpportunityMirrorController.Status status;
@@ -334,7 +334,7 @@ private without sharing class OpportunityMirrorControllerTest {
 
 	@IsTest
 	static void runNowStartsARunForMariaAndIsRefusedWhileOff() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			User admin = maria();
 			choose(OpportunityMirrorService.OFF);
 			Test.startTest();
@@ -357,7 +357,7 @@ private without sharing class OpportunityMirrorControllerTest {
 
 	@IsTest
 	static void copyingAgainNeedsGiftsToOpportunitiesAndARange() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			if (!OpportunityMirrorService.isAvailable()) {
 				assertRefusedAsUnavailable('copyAgain');
 				return;
@@ -384,7 +384,7 @@ private without sharing class OpportunityMirrorControllerTest {
 
 	@IsTest
 	static void mariaSchedulesAndStopsTheNightlyRun() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			if (!OpportunityMirrorService.isAvailable()) {
 				assertRefusedAsUnavailable('schedule');
 				Assert.isNull(OpportunityMirrorSchedulable.nextRunAt(), 'Nothing was scheduled.');
@@ -403,7 +403,7 @@ private without sharing class OpportunityMirrorControllerTest {
 
 	@IsTest
 	static void eachRefusalNamesItsOwnReason() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			OpportunityMirrorController.Status status = ready();
 			Assert.isNull(OpportunityMirrorController.refusal(status, false), 'Everything allows it.');
 			status.running = true;

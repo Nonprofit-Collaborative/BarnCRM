@@ -35,7 +35,7 @@ private class GiftSaveRollupCostTest {
 
 	@TestSetup
 	static void makeData() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			GivingTestDataFactory.insertDefaultFund();
 			GivingTestDataFactory.insertHouseholdContact('The Nolan Family', 'Ana', 'Nolan');
 			GivingTestDataFactory.insertHouseholdContact('The Lindqvist Family', 'Bea', 'Lindqvist');
@@ -77,7 +77,7 @@ private class GiftSaveRollupCostTest {
 
 	@IsTest
 	static void aGiftSaveQueuesItsTotalsWithinTheBudget() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact ana = ana();
 			Test.startTest();
 			bypassRollups(true);
@@ -132,7 +132,7 @@ private class GiftSaveRollupCostTest {
 
 	@IsTest
 	static void aSoftCreditSaveQueuesItsTotalsWithinTheBudget() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact ana = ana();
 			Contact bea = bea();
 			bypassRollups(true);
@@ -178,7 +178,7 @@ private class GiftSaveRollupCostTest {
 	 */
 	@IsTest
 	static void aSoftCreditSaveInTheSaveRunsOnlyTheSoftCreditTotals() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact ana = ana();
 			Contact bea = bea();
 			RollupTestSupport.recalculateInTheSave();
@@ -237,7 +237,7 @@ private class GiftSaveRollupCostTest {
 	 */
 	@IsTest
 	static void inTheSaveCostsMoreThanTheBudget() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact ana = ana();
 			RollupTestSupport.recalculateInTheSave();
 			Test.startTest();

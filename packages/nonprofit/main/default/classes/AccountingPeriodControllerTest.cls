@@ -9,15 +9,15 @@
 private class AccountingPeriodControllerTest {
 	@TestSetup
 	static void createTestUser() {
-		TestUsers.adminWith('Giving_Admin');
+		TestUsers.adminWith('Fundraising_Admin');
 	}
 
 	private static User maria() {
-		return TestDataFactory.createUser('Maria', new List<String>{ 'BarnCRM_Admin', 'Giving_Admin' });
+		return TestDataFactory.createUser('Maria', new List<String>{ 'BarnCRM_Admin', 'Fundraising_Admin' });
 	}
 
 	private static User david() {
-		return TestDataFactory.createUser('David', new List<String>{ 'BarnCRM_Staff', 'Giving_Staff' });
+		return TestDataFactory.createUser('David', new List<String>{ 'BarnCRM_Staff', 'Fundraising_Staff' });
 	}
 
 	/** The end of the month before the day before yesterday: always closable, even on the 1st. */
@@ -36,7 +36,7 @@ private class AccountingPeriodControllerTest {
 
 	@IsTest
 	static void closesTheBooksAndRecordsTheChange() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			System.runAs(maria()) {
 				AccountingPeriodController.PeriodView before = AccountingPeriodController.getPeriod();
 				Assert.isNull(before.closedThrough, 'Nothing is closed on install');
@@ -61,7 +61,7 @@ private class AccountingPeriodControllerTest {
 
 	@IsTest
 	static void movesForwardButNeverThroughYesterday() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			System.runAs(maria()) {
 				AccountingPeriodController.closeThrough(lastMonthEnd().addDays(-10));
 				AccountingPeriodController.closeThrough(lastMonthEnd());
@@ -87,7 +87,7 @@ private class AccountingPeriodControllerTest {
 
 	@IsTest
 	static void reopeningNeedsTheOverride() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			System.runAs(maria()) {
 				AccountingPeriodController.closeThrough(lastMonthEnd());
 
@@ -113,7 +113,7 @@ private class AccountingPeriodControllerTest {
 
 	@IsTest
 	static void theOverrideReopensAndIsLogged() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			User maria = maria();
 			System.runAs(maria) {
 				AccountingPeriodController.closeThrough(lastMonthEnd());
@@ -143,7 +143,7 @@ private class AccountingPeriodControllerTest {
 
 	@IsTest
 	static void staffCanReadButNotClose() {
-		System.runAs(TestUsers.adminWith('Giving_Admin')) {
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			System.runAs(david()) {
 				AccountingPeriodController.PeriodView view = AccountingPeriodController.getPeriod();
 				Assert.isFalse(view.canManage);
