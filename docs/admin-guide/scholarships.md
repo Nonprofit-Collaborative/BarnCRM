@@ -29,12 +29,12 @@ Migration Assistant (see [Moving From Outbound Funds](#moving-from-outbound-fund
 
 ## Install and Turn On
 
-1. Deploy or install the `BarnCRM Grantmaking (Scholarships and Awards)` package after Core.
+1. Deploy or install the `BarnCRM Nonprofit` package after Core. Grantmaking is part of it.
 2. In BarnCRM Settings, **Modules**, turn on **BarnCRM Grantmaking**. It ships off.
 3. The Scholarships Home, Award Programs, Award Applications and Awards tabs are added to
    **BarnCRM Grants**, after the grant pages and before Reports and Dashboards, and to
    the end of the BarnCRM Console app (in a package install the admin adds them in App
-   Manager; the Module Manager lists the tab names). The Scholarships permission sets show
+   Manager; the Module Manager lists the tab names). The Grantmaking permission sets show
    BarnCRM Console; BarnCRM Grants is shown by the Grants permission sets.
 
 For applications with files, also install BarnCRM Form Builder and set up its public site (see
