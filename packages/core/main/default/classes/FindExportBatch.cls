@@ -43,7 +43,13 @@ public with sharing class FindExportBatch implements Database.Batchable<SObject>
 	private Integer bufferChars = 0;
 	private Integer rowsInPart = 0;
 	private Integer rowsWritten = 0;
+	/** Every file written, the records' and their related records'. */
 	private Integer parts = 0;
+	/**
+	 * The records' own files, numbered apart from their related records' files, so the first is
+	 * always part 1, the title the run log and a Backup Set name.
+	 */
+	private Integer recordParts = 0;
 	private Id firstDocumentId;
 	private Boolean failed = false;
 	/** An archive: every field it saves, headed by API name, and its bulk delete job. */
@@ -331,7 +337,7 @@ public with sharing class FindExportBatch implements Database.Batchable<SObject>
 					writeChildPart(part);
 				}
 			}
-			if (!buffer.isEmpty() || parts == 0) {
+			if (!buffer.isEmpty() || recordParts == 0) {
 				writePart();
 			}
 		} catch (Exception e) {
@@ -365,7 +371,8 @@ public with sharing class FindExportBatch implements Database.Batchable<SObject>
 	/** Writes the buffer as the next part, with the header row, as a file the person owns. */
 	private void writePart() {
 		parts++;
-		String title = titleOf(objectName, tag, parts);
+		recordParts++;
+		String title = titleOf(objectName, tag, recordParts);
 		String body =
 			BYTE_ORDER_MARK +
 			(header == null ? '' : header) +

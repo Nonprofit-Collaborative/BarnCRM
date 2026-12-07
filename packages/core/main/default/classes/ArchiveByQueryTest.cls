@@ -367,6 +367,22 @@ private class ArchiveByQueryTest {
 				WITH SYSTEM_MODE
 			];
 			System.Assert.areEqual(1, seatFiles.size(), 'The seats have a file of their own');
+			String boardFilePattern = String.valueOf(Board__c.SObjectType) + '-%';
+			List<ContentVersion> boardFiles = [
+				SELECT Title
+				FROM ContentVersion
+				WHERE Title LIKE :boardFilePattern
+				WITH SYSTEM_MODE
+			];
+			System.Assert.areEqual(1, boardFiles.size(), 'The board has its own file');
+			System.Assert.isTrue(
+				boardFiles[0].Title.endsWith('-part-1'),
+				'The records are part 1 though their related records were written first: ' + boardFiles[0].Title
+			);
+			System.Assert.isTrue(
+				reread(job.Id).Run_Log__c.contains(boardFiles[0].Title),
+				'The run log names the file the records are in: ' + reread(job.Id).Run_Log__c
+			);
 			System.Assert.areEqual(
 				3,
 				seatFiles[0].VersionData.toString().split('\r\n').size(),

@@ -90,6 +90,11 @@ private class OffPlatformArchiveDestinationTest {
 				saved.Operation_JSON__c.contains(OffPlatformSendBatch.OFF_PLATFORM),
 				'The file goes off platform: ' + saved.Operation_JSON__c
 			);
+			// Only the start is tested here; OffPlatformSendBatchTest sends. Left queued, the export
+			// would run at the test's end and, in an org whose contacts have related records the
+			// delete takes (Account Contact Relation), send two files: more than one batch run a
+			// test allows.
+			TestUsers.abortJob(job.Job_Id__c);
 		}
 	}
 }
