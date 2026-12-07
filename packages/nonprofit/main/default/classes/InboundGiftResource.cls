@@ -1,12 +1,12 @@
 /**
- * The inbound gift REST endpoint: `POST /services/apexrest/<namespace>/v1/gifts`,
+ * The inbound gift REST endpoint: `POST /services/apexrest/<namespace>/barncrm/gifts/v1`,
  * one gift per request. The contract is `docs/api/inbound-gift-api.md`.
  *
  * `global` because the platform requires it of a REST resource, and permanent for the same
  * reason as `InboundGift`. All the work is in `InboundGiftService`; this class only
  * turns a request body into a gift and a result into a status code and a body.
  */
-@RestResource(urlMapping='/v1/gifts')
+@RestResource(urlMapping='/barncrm/gifts/v1')
 global with sharing class InboundGiftResource {
 	@HttpPost
 	global static void create() {

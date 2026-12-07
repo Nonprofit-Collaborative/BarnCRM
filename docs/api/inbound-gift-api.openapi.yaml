@@ -25,8 +25,8 @@ info:
 
 
     The path carries the package namespace once one is registered
-    (/services/apexrest/<namespace>/v1/gifts). In an org where the source is deployed without
-    a namespace, as in development and test orgs, it is /services/apexrest/v1/gifts, which is
+    (/services/apexrest/<namespace>/barncrm/gifts/v1). In an org where the source is deployed without
+    a namespace, as in development and test orgs, it is /services/apexrest/barncrm/gifts/v1, which is
     what this document shows.
   license:
     name: Apache-2.0
@@ -41,7 +41,7 @@ servers:
 security:
   - salesforceOAuth: []
 paths:
-  /v1/gifts:
+  /barncrm/gifts/v1:
     post:
       operationId: recordInboundGift
       summary: Record one gift

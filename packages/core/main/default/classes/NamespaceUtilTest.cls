@@ -58,13 +58,13 @@ private class NamespaceUtilTest {
 			'An unmanaged resource is served straight under apexrest.'
 		);
 		Assert.areEqual(
-			'/services/apexrest/other/v1/gifts',
-			NamespaceUtil.restPath('v1/gifts', 'other'),
+			'/services/apexrest/other/barncrm/gifts/v1',
+			NamespaceUtil.restPath('barncrm/gifts/v1', 'other'),
 			'A namespace can be given for another org.'
 		);
 		Assert.areEqual(
-			'/services/apexrest/v1/gifts',
-			NamespaceUtil.restPath('v1/gifts', ' '),
+			'/services/apexrest/barncrm/gifts/v1',
+			NamespaceUtil.restPath('barncrm/gifts/v1', ' '),
 			'A blank namespace means none.'
 		);
 	}

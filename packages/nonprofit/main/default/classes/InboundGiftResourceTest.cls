@@ -16,7 +16,7 @@ private class InboundGiftResourceTest {
 
 	private static Map<String, Object> post(String body) {
 		RestRequest request = new RestRequest();
-		request.requestURI = '/services/apexrest/v1/gifts';
+		request.requestURI = '/services/apexrest/barncrm/gifts/v1';
 		request.httpMethod = 'POST';
 		request.requestBody = Blob.valueOf(body);
 		RestContext.request = request;

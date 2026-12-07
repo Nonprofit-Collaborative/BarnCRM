@@ -9,14 +9,14 @@ code generators and API tools.
 ## Endpoint
 
 ```
-POST /services/apexrest/<namespace>/v1/gifts
+POST /services/apexrest/<namespace>/barncrm/gifts/v1
 Content-Type: application/json
 Authorization: Bearer <access token>
 ```
 
 `<namespace>` is the package namespace. It is not registered yet, and in an org where the
 package source is deployed without one (a development or test org) the path is
-`/services/apexrest/v1/gifts`.
+`/services/apexrest/barncrm/gifts/v1`.
 
 Authenticate with OAuth 2.0 as the integration user the administrator created, for example
 with the client credentials flow of an External Client App. The user needs the Inbound Gift
@@ -92,7 +92,7 @@ A gift found by email, designated to the fund with accounting code 4100
 ([`gift-by-email.json`](samples/gift-by-email.json)):
 
 ```bash
-curl -X POST "$INSTANCE_URL/services/apexrest/v1/gifts" \
+curl -X POST "$INSTANCE_URL/services/apexrest/barncrm/gifts/v1" \
   -H "Authorization: Bearer $ACCESS_TOKEN" \
   -H "Content-Type: application/json" \
   --data @docs/api/samples/gift-by-email.json

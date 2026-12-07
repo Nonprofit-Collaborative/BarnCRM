@@ -171,12 +171,12 @@ Before you start: an org from [Before you test](before-you-test.md), with Core a
 ## T-MIR-11: Inbound Gift API, Record and Resend
 
 **Purpose:** confirm the REST endpoint records a gift once and refuses a changed resend.
-**Prerequisites:** an API user: `sf org create user --target-org <alias> --set-alias <alias>-api profileName="Standard User" LastName="API Tester" Username="api@<alias>.barncrm.test" Email="api@<alias>.barncrm.test"`, then `sf org assign permset --target-org <alias> --on-behalf-of api@<alias>.barncrm.test --name Inbound_Gifts`. Sample data. Endpoint in a test org: `/services/apexrest/v1/gifts`.
+**Prerequisites:** an API user: `sf org create user --target-org <alias> --set-alias <alias>-api profileName="Standard User" LastName="API Tester" Username="api@<alias>.barncrm.test" Email="api@<alias>.barncrm.test"`, then `sf org assign permset --target-org <alias> --on-behalf-of api@<alias>.barncrm.test --name Inbound_Gifts`. Sample data. Endpoint in a test org: `/services/apexrest/barncrm/gifts/v1`.
 **Smoke:** yes
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Run `sf api request rest /services/apexrest/v1/gifts --method POST --include --target-org <alias>-api --body '{"externalId":"test:api-1","amount":25,"paymentMethod":"Card","donorEmail":"luis.garcia2@example.org","fundCode":"4100"}'` | HTTP 201. Body `"outcome":"created"`, a `giftId`, `"message":"Gift recorded."` |
+| 1 | Run `sf api request rest /services/apexrest/barncrm/gifts/v1 --method POST --include --target-org <alias>-api --body '{"externalId":"test:api-1","amount":25,"paymentMethod":"Card","donorEmail":"luis.garcia2@example.org","fundCode":"4100"}'` | HTTP 201. Body `"outcome":"created"`, a `giftId`, `"message":"Gift recorded."` |
 | 2 | Run the same command again. | HTTP 200. `"outcome":"existing"`, the same `giftId`, `"message":"This gift was already recorded. Nothing was changed."` |
 | 3 | Run it again with `"amount":30`. | HTTP 409. `"errorCode":"external_id_conflict"`, `"message":"A gift with this externalId is already recorded with a different amount. Nothing was changed."` |
 | 4 | As admin, open the gift by its `giftId`. | Luis Garcia, 25.00, type Card, today, one allocation to Building Fund. |
