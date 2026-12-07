@@ -11,7 +11,12 @@ private class NpcGiftsKitTest {
 	@TestSetup
 	static void createTestUser() {
 		TestUsers.withPermissionSets(
-			new List<String>{ TestUsers.CORE_ADMIN, 'Rollup_Builder_Admin', 'Fundraising_Admin', 'Salesforce_Records_Sync' }
+			new List<String>{
+				TestUsers.CORE_ADMIN,
+				'Rollup_Builder_Admin',
+				'Fundraising_Admin',
+				'Salesforce_Records_Sync'
+			}
 		);
 	}
 
@@ -49,7 +54,12 @@ private class NpcGiftsKitTest {
 	static void eachStepHasItsTemplateAndNamesOnlyWhatItReads() {
 		// The kit reads Mirror's Gift Designation ID on Fund, which Salesforce Records Sync grants.
 		System.runAs(TestUsers.withPermissionSets(
-			new List<String>{ TestUsers.CORE_ADMIN, 'Rollup_Builder_Admin', 'Fundraising_Admin', 'Salesforce_Records_Sync' }
+			new List<String>{
+				TestUsers.CORE_ADMIN,
+				'Rollup_Builder_Admin',
+				'Fundraising_Admin',
+				'Salesforce_Records_Sync'
+			}
 		)) {
 			String kit = NpcGiftsKit.KIT;
 			ImportTemplateService.materializeDefaults();
@@ -165,7 +175,12 @@ private class NpcGiftsKitTest {
 	@IsTest
 	static void everyStepIsRefusedWithoutNonprofitCloudAndTheFundsCheckCountsNothing() {
 		System.runAs(TestUsers.withPermissionSets(
-			new List<String>{ TestUsers.CORE_ADMIN, 'Rollup_Builder_Admin', 'Fundraising_Admin', 'Salesforce_Records_Sync' }
+			new List<String>{
+				TestUsers.CORE_ADMIN,
+				'Rollup_Builder_Admin',
+				'Fundraising_Admin',
+				'Salesforce_Records_Sync'
+			}
 		)) {
 			NpcGiftsKit extension = new NpcGiftsKit();
 			for (String key : new List<String>{ 'funds', 'gifts', 'commitments', 'credits' }) {
@@ -186,7 +201,12 @@ private class NpcGiftsKitTest {
 	@IsTest
 	static void everyStepsRowsAreShapedWhenNonprofitCloudHoldsNoSplitsOrTributes() {
 		System.runAs(TestUsers.withPermissionSets(
-			new List<String>{ TestUsers.CORE_ADMIN, 'Rollup_Builder_Admin', 'Fundraising_Admin', 'Salesforce_Records_Sync' }
+			new List<String>{
+				TestUsers.CORE_ADMIN,
+				'Rollup_Builder_Admin',
+				'Fundraising_Admin',
+				'Salesforce_Records_Sync'
+			}
 		)) {
 			List<Map<String, Object>> gifts = NpcGiftsKit.shape(
 				'gifts',
@@ -247,7 +267,12 @@ private class NpcGiftsKitTest {
 	@IsTest
 	static void aReadReturnsWhatTheObjectHoldsAndNothingForAnUnknownFieldOrObject() {
 		System.runAs(TestUsers.withPermissionSets(
-			new List<String>{ TestUsers.CORE_ADMIN, 'Rollup_Builder_Admin', 'Fundraising_Admin', 'Salesforce_Records_Sync' }
+			new List<String>{
+				TestUsers.CORE_ADMIN,
+				'Rollup_Builder_Admin',
+				'Fundraising_Admin',
+				'Salesforce_Records_Sync'
+			}
 		)) {
 			Contact ana = TestDataFactory.person(new Contact(LastName = 'Giftskit'));
 			insert ana;

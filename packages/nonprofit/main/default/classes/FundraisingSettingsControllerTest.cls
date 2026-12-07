@@ -42,7 +42,12 @@ private class FundraisingSettingsControllerTest {
 	static void eachConnectionShowsOnlyWhereItApplies() {
 		User syncer = TestDataFactory.createUser(
 			'Syncer',
-			new List<String>{ 'BarnCRM_Read_Only', 'Fundraising_Read_Only', 'Salesforce_Records_Sync', 'Accounting_Export' }
+			new List<String>{
+				'BarnCRM_Read_Only',
+				'Fundraising_Read_Only',
+				'Salesforce_Records_Sync',
+				'Accounting_Export'
+			}
 		);
 		System.runAs(syncer) {
 			Set<String> sections = new Set<String>(FundraisingSettingsController.available());

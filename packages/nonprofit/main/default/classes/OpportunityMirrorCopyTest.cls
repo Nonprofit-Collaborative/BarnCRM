@@ -501,7 +501,10 @@ private without sharing class OpportunityMirrorCopyTest {
 					'Ana',
 					new List<String>{ 'Fundraising_Admin', 'Salesforce_Records_Sync' }
 				);
-				admin = TestDataFactory.createUserOnTheRunningUsersProfile('Mia', new List<String>{ 'Fundraising_Admin' });
+				admin = TestDataFactory.createUserOnTheRunningUsersProfile(
+					'Mia',
+					new List<String>{ 'Fundraising_Admin' }
+				);
 			}
 			if (!OpportunityMirrorService.isAvailable()) {
 				assertNothingMirrored();

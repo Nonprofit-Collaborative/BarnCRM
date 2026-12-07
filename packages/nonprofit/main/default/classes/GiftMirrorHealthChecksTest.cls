@@ -78,7 +78,10 @@ private class GiftMirrorHealthChecksTest {
 			}
 			GiftMirrorHealthChecks.nowForTest = System.now().addDays(3);
 			User admin = maria();
-			User viewer = TestDataFactory.createUserOnTheRunningUsersProfile('Ana', new List<String>{ 'Fundraising_Admin' });
+			User viewer = TestDataFactory.createUserOnTheRunningUsersProfile(
+				'Ana',
+				new List<String>{ 'Fundraising_Admin' }
+			);
 			choose(OpportunityMirrorService.GIFTS_TO_OPPORTUNITIES);
 			Test.startTest();
 			System.runAs(admin) {

@@ -43,13 +43,21 @@ public class TestStandardAccess {
 		},
 		'BarnCRM_Read_Only' => new List<String>{ 'object:Account:R', 'object:Contact:R' },
 		'BarnCRM_Staff' => new List<String>{ 'object:Account:RCE', 'object:Contact:RCE', 'field:Contact.AccountId:RE' },
-		'Fundraising_Admin' => new List<String>{ 'user:RunReports', 'user:ViewPublicDashboards', 'user:ViewPublicReports' },
+		'Fundraising_Admin' => new List<String>{
+			'user:RunReports',
+			'user:ViewPublicDashboards',
+			'user:ViewPublicReports'
+		},
 		'Fundraising_Read_Only' => new List<String>{
 			'user:RunReports',
 			'user:ViewPublicDashboards',
 			'user:ViewPublicReports'
 		},
-		'Fundraising_Staff' => new List<String>{ 'user:RunReports', 'user:ViewPublicDashboards', 'user:ViewPublicReports' },
+		'Fundraising_Staff' => new List<String>{
+			'user:RunReports',
+			'user:ViewPublicDashboards',
+			'user:ViewPublicReports'
+		},
 		'Inbound_Gifts' => new List<String>{ 'object:Account:R', 'object:Contact:R', 'field:Contact.Email:R' },
 		'Portal_Builder_Integration' => new List<String>{ 'user:ApexRestServices', 'user:ApiEnabled' },
 		'Volunteers_Admin' => new List<String>{

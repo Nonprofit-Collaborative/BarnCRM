@@ -334,7 +334,10 @@ private class AcknowledgmentRunCoverageTest {
 			// In system mode, as AcknowledgmentWriter writes a run's Run Log row.
 			update as system waiting;
 		}
-		User colleague = TestUsers.standardUserWith('Colleague', new List<String>{ 'BarnCRM_Staff', 'Fundraising_Staff' });
+		User colleague = TestUsers.standardUserWith(
+			'Colleague',
+			new List<String>{ 'BarnCRM_Staff', 'Fundraising_Staff' }
+		);
 		String message;
 		System.runAs(colleague) {
 			try {

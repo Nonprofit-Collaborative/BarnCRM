@@ -145,7 +145,10 @@ private class FundraisingHomeControllerTest {
 
 	@IsTest
 	static void aReaderCannotEnterAGiftAndSeesNoOrgWideSetup() {
-		User reader = TestDataFactory.createUser('Jen', new List<String>{ 'BarnCRM_Read_Only', 'Fundraising_Read_Only' });
+		User reader = TestDataFactory.createUser(
+			'Jen',
+			new List<String>{ 'BarnCRM_Read_Only', 'Fundraising_Read_Only' }
+		);
 		System.runAs(reader) {
 			Test.startTest();
 			FundraisingHomeController.HomeView view = FundraisingHomeController.getHome();

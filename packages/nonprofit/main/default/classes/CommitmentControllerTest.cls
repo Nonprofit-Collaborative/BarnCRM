@@ -140,7 +140,10 @@ private class CommitmentControllerTest {
 	 */
 	@IsTest
 	static void aReaderIsOfferedNoChangeAndIsToldWhy() {
-		User reader = TestDataFactory.createUser('Jen', new List<String>{ 'BarnCRM_Read_Only', 'Fundraising_Read_Only' });
+		User reader = TestDataFactory.createUser(
+			'Jen',
+			new List<String>{ 'BarnCRM_Read_Only', 'Fundraising_Read_Only' }
+		);
 		Commitment__c commitment;
 		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			commitment = pledge(donor().Id);

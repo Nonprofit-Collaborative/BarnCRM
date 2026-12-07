@@ -605,7 +605,10 @@ private class GiftBatchServiceTest {
 			// reader would create the gifts and then fail on the batch: refuse first, in words.
 			fund('General', true);
 			User fundraiser = david();
-			User colleague = TestDataFactory.createUser('Priya', new List<String>{ 'BarnCRM_Staff', 'Fundraising_Staff' });
+			User colleague = TestDataFactory.createUser(
+				'Priya',
+				new List<String>{ 'BarnCRM_Staff', 'Fundraising_Staff' }
+			);
 			Gift_Batch__c tuesday;
 			System.runAs(fundraiser) {
 				Contact ana = person();

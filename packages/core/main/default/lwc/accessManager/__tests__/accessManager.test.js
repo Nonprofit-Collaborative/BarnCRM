@@ -189,7 +189,9 @@ describe('c-access-manager', () => {
     await flush();
 
     const picker = element.shadowRoot.querySelector('[data-id="role-picker"]');
-    picker.dispatchEvent(new CustomEvent('change', { detail: { value: 'Fundraising_Staff_Group' } }));
+    picker.dispatchEvent(
+      new CustomEvent('change', { detail: { value: 'Fundraising_Staff_Group' } })
+    );
     await flush();
 
     element.shadowRoot.querySelector('[data-id="add-button"]').click();

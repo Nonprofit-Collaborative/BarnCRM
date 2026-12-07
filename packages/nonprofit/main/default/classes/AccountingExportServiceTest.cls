@@ -258,7 +258,10 @@ private class AccountingExportServiceTest {
 	@IsTest
 	static void theFileHoldsOnlyTheGiftsThePersonCanSee() {
 		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
-			User jen = TestDataFactory.createUser('Jen', new List<String>{ 'BarnCRM_Read_Only', 'Fundraising_Read_Only' });
+			User jen = TestDataFactory.createUser(
+				'Jen',
+				new List<String>{ 'BarnCRM_Read_Only', 'Fundraising_Read_Only' }
+			);
 			AccountingExportService.ExportFile file;
 			System.runAs(jen) {
 				file = AccountingExportService.build(AUGUST_FIRST, AUGUST_LAST, null, null, false);

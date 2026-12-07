@@ -44,7 +44,10 @@ private class GiftControllerTest {
 	 */
 	@IsTest
 	static void aReaderIsToldTheyCannotRecordARefund() {
-		User reader = TestDataFactory.createUser('Jen', new List<String>{ 'BarnCRM_Read_Only', 'Fundraising_Read_Only' });
+		User reader = TestDataFactory.createUser(
+			'Jen',
+			new List<String>{ 'BarnCRM_Read_Only', 'Fundraising_Read_Only' }
+		);
 		Gift__c gift;
 		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			gift = insertGift(250);
