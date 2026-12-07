@@ -48,13 +48,13 @@ import { tabPageReference } from 'c/barnTabs';
 
 /** The tabs the tiles open, by API name. */
 const TABS = {
-  import: 'Import',
-  find: 'Find',
+  import: 'Super_Importer',
+  find: 'Record_Finder',
   // Bulk Editor on the tab that kept the Bulk Editor API name.
-  update: 'Bulk_Update',
-  optimizer: 'Data_Hygiene',
-  duplicates: 'Duplicate_Matching',
-  delete: 'Find'
+  update: 'Bulk_Editor',
+  optimizer: 'Org_Optimizer',
+  duplicates: 'Duplicate_Manager',
+  delete: 'Record_Finder'
 };
 /** The tiles whose tool opens on this page, in place of the hub, with a way back. */
 const PANELS = ['files', 'maps'];
@@ -295,7 +295,7 @@ export default class DataManager extends NavigationMixin(LightningElement) {
           'import',
           IMPORT_TITLE,
           helpText('Core', 'Core_DataManager_ImportText'),
-          iconFor('Import')
+          iconFor('Super_Importer')
         )
       );
       // Import Files: documents from a zip into Files, as every import, for admins.
@@ -320,7 +320,12 @@ export default class DataManager extends NavigationMixin(LightningElement) {
     const findChange = [];
     if (canFind) {
       findChange.push(
-        tile('find', FIND_TITLE, helpText('Core', 'Core_DataManager_FindText'), iconFor('Find'))
+        tile(
+          'find',
+          FIND_TITLE,
+          helpText('Core', 'Core_DataManager_FindText'),
+          iconFor('Record_Finder')
+        )
       );
     }
     // Modules' tools (Backup Sets, Archive Rules, Archived Records), each shown only to
@@ -332,7 +337,7 @@ export default class DataManager extends NavigationMixin(LightningElement) {
           'update',
           UPDATE_TITLE,
           helpText('Core', 'Core_DataManager_UpdateText'),
-          iconFor('Bulk_Update')
+          iconFor('Bulk_Editor')
         )
       );
     }
@@ -343,7 +348,7 @@ export default class DataManager extends NavigationMixin(LightningElement) {
           'optimizer',
           OPTIMIZER_TITLE,
           helpText('Core', 'Core_DataManager_OptimizerText'),
-          iconFor('Data_Hygiene')
+          iconFor('Org_Optimizer')
         )
       );
     }
@@ -354,7 +359,7 @@ export default class DataManager extends NavigationMixin(LightningElement) {
           'duplicates',
           DUPLICATES_TITLE,
           helpText('Core', 'Core_DataManager_DuplicatesText'),
-          iconFor('Duplicate_Matching')
+          iconFor('Duplicate_Manager')
         )
       );
     }

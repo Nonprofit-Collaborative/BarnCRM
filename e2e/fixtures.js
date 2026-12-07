@@ -65,11 +65,11 @@ const test = base.test.extend({
 
 /** The switch each tool tab's tool turns on with; its page shows an off panel while it is off. */
 const TOOL_SWITCH_OF_TAB = {
-  Find: 'Data_Manager_Enabled',
-  Import: 'Data_Manager_Enabled',
-  Bulk_Update: 'Data_Manager_Enabled',
+  Record_Finder: 'Data_Manager_Enabled',
+  Super_Importer: 'Data_Manager_Enabled',
+  Bulk_Editor: 'Data_Manager_Enabled',
   Data_Manager: 'Data_Manager_Enabled',
-  Duplicate_Matching: 'Duplicate_Manager_Enabled'
+  Duplicate_Manager: 'Duplicate_Manager_Enabled'
 };
 
 /**

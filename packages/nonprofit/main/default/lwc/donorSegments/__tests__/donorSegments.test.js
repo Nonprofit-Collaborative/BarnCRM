@@ -101,7 +101,7 @@ function page(overrides) {
     templates: TEMPLATES,
     segments: [PEOPLE_SEGMENT, ORG_SEGMENT],
     exportLimit: 50000,
-    findTabApiName: 'Find',
+    findTabApiName: 'Record_Finder',
     stateKey: 'c__savedQueryId',
     ...overrides
   };
@@ -296,7 +296,7 @@ describe('c-donor-segments', () => {
     byId(element, 'edit-in-find').click();
     expect(mockNavigate).toHaveBeenCalledWith({
       type: 'standard__navItemPage',
-      attributes: { apiName: 'Find' },
+      attributes: { apiName: 'Record_Finder' },
       state: { c__savedQueryId: PEOPLE_SEGMENT.recordId }
     });
   });

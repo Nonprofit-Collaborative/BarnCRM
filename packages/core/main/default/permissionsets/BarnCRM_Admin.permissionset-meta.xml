@@ -1626,11 +1626,11 @@
     <visibility>Visible</visibility>
   </tabSettings>
   <tabSettings>
-    <tab>Automation</tab>
+    <tab>Automation_Control</tab>
     <visibility>Visible</visibility>
   </tabSettings>
   <tabSettings>
-    <tab>Bulk_Update</tab>
+    <tab>Bulk_Editor</tab>
     <visibility>Visible</visibility>
   </tabSettings>
   <tabSettings>
@@ -1642,15 +1642,11 @@
     <visibility>Visible</visibility>
   </tabSettings>
   <tabSettings>
-    <tab>Duplicate_Matching</tab>
+    <tab>Duplicate_Manager</tab>
     <visibility>Visible</visibility>
   </tabSettings>
   <tabSettings>
     <tab>Error_Log__c</tab>
-    <visibility>Visible</visibility>
-  </tabSettings>
-  <tabSettings>
-    <tab>Find</tab>
     <visibility>Visible</visibility>
   </tabSettings>
   <tabSettings>
@@ -1670,10 +1666,6 @@
     <visibility>Visible</visibility>
   </tabSettings>
   <tabSettings>
-    <tab>Import</tab>
-    <visibility>Visible</visibility>
-  </tabSettings>
-  <tabSettings>
     <tab>Job_History</tab>
     <visibility>Visible</visibility>
   </tabSettings>
@@ -1686,6 +1678,10 @@
     <visibility>Visible</visibility>
   </tabSettings>
   <tabSettings>
+    <tab>Record_Finder</tab>
+    <visibility>Visible</visibility>
+  </tabSettings>
+  <tabSettings>
     <tab>Record_Inspector</tab>
     <visibility>Visible</visibility>
   </tabSettings>
@@ -1695,6 +1691,10 @@
   </tabSettings>
   <tabSettings>
     <tab>Sample_Data</tab>
+    <visibility>Visible</visibility>
+  </tabSettings>
+  <tabSettings>
+    <tab>Super_Importer</tab>
     <visibility>Visible</visibility>
   </tabSettings>
   <userPermissions>

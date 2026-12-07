@@ -36,7 +36,7 @@ const HOME = {
       badgeLabel: 'To acknowledge',
       badgeStatus: 'due',
       objectApiName: 'Gift__c',
-      tabName: 'Acknowledgments'
+      tabName: 'Thank_Yous'
     },
     {
       name: 'installmentsOverdue',
@@ -207,7 +207,7 @@ describe('c-fundraising-home', () => {
     await flush();
     expect(getNavigateCalledWith().pageReference).toEqual({
       type: 'standard__navItemPage',
-      attributes: { apiName: 'Import' }
+      attributes: { apiName: 'Super_Importer' }
     });
     element.shadowRoot.querySelector('[data-id="first-run-gift"]').click();
     await flush();

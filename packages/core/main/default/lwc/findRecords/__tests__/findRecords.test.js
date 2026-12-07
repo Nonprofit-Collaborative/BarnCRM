@@ -191,7 +191,7 @@ async function render() {
 
 /** What getPage says about Bulk Editor's tab and the state key that carries conditions. */
 const SUPER_TRANSFORMER = {
-  superTransformerTab: 'Bulk_Update',
+  superTransformerTab: 'Bulk_Editor',
   superTransformerStateKey: 'c__start'
 };
 
@@ -610,7 +610,7 @@ describe('c-find-records', () => {
     expect(navigate).toHaveBeenCalledTimes(1);
     const reference = navigate.mock.calls[0][0];
     expect(reference.type).toBe('standard__navItemPage');
-    expect(reference.attributes.apiName).toBe('Bulk_Update');
+    expect(reference.attributes.apiName).toBe('Bulk_Editor');
     expect(JSON.parse(reference.state.c__start)).toEqual({
       object: 'Gift__c',
       at: expect.any(Number)

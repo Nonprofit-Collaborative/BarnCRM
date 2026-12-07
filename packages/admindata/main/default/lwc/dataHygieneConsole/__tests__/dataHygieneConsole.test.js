@@ -166,7 +166,7 @@ describe('c-data-hygiene-console', () => {
     openInFind.mockResolvedValue({
       savedQueryId: 'a0X000000000001AAA',
       savedQueryName: 'Data Quality: People with no household',
-      findTabApiName: 'Find',
+      findTabApiName: 'Record_Finder',
       stateKey: 'c__savedQueryId'
     });
     setHelpTextForTest({ Core_DataHygiene_OpenedInFind: 'Opened {0} in Find.' });
@@ -179,7 +179,7 @@ describe('c-data-hygiene-console', () => {
     expect(openInFind).toHaveBeenCalledWith({ checkKey: 'people_without_household' });
     expect(mockNavigate).toHaveBeenCalledWith({
       type: 'standard__navItemPage',
-      attributes: { apiName: 'Find' },
+      attributes: { apiName: 'Record_Finder' },
       state: { c__savedQueryId: 'a0X000000000001AAA' }
     });
     expect(toasts).toHaveBeenCalledTimes(1);

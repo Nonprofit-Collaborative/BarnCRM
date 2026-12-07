@@ -45,14 +45,14 @@ describe('c-barn-tool-tile', () => {
   });
 
   it('story: a link tile', () => {
-    const element = render({ ...IMPORT, href: '/lightning/n/Import' });
+    const element = render({ ...IMPORT, href: '/lightning/n/Super_Importer' });
     const tile = one(element, 'tile');
     expect(tile.tagName).toBe('A');
-    expect(tile.getAttribute('href')).toBe('/lightning/n/Import');
+    expect(tile.getAttribute('href')).toBe('/lightning/n/Super_Importer');
   });
 
   it('story: a link tile stays in this tab by default', () => {
-    const element = render({ ...IMPORT, href: '/lightning/n/Import' });
+    const element = render({ ...IMPORT, href: '/lightning/n/Super_Importer' });
     const tile = one(element, 'tile');
     expect(tile.hasAttribute('target')).toBe(false);
     expect(one(element, 'new-window')).toBeNull();
@@ -85,7 +85,7 @@ describe('c-barn-tool-tile', () => {
   it('story: disabled shows its reason, stays focusable and fires nothing', () => {
     const element = render({
       ...IMPORT,
-      href: '/lightning/n/Import',
+      href: '/lightning/n/Super_Importer',
       disabled: true,
       disabledReason: 'Needs the Import permission set.'
     });

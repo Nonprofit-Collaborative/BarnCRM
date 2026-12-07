@@ -37,7 +37,7 @@ function row(key, label, box, section = PAGE, dataType = 'Checkbox') {
     section,
     box,
     component: null,
-    navigationTarget: dataType === 'Component' ? 'Data_Hygiene' : null,
+    navigationTarget: dataType === 'Component' ? 'Org_Optimizer' : null,
     helpUrl: null,
     value: 'false',
     checked: false,

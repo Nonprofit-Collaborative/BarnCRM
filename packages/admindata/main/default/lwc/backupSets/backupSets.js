@@ -304,7 +304,7 @@ export default class BackupSets extends NavigationMixin(LightningElement) {
   }
 
   async handleOpenImport() {
-    this[NavigationMixin.Navigate](await tabPageReference('Import'));
+    this[NavigationMixin.Navigate](await tabPageReference('Super_Importer'));
   }
 }
 

@@ -197,7 +197,7 @@ export default class OrgOptimizer extends NavigationMixin(LightningElement) {
       {
         name: 'start',
         label: TITLE,
-        items: [{ name: OVERVIEW_TAB, label: OVERVIEW, iconName: iconFor('Data_Hygiene') }]
+        items: [{ name: OVERVIEW_TAB, label: OVERVIEW, iconName: iconFor('Org_Optimizer') }]
       },
       ...groups
     ];

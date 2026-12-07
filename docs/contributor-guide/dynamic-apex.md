@@ -199,7 +199,7 @@ fails the build. Never assume there is none either:
   records with typed fields (`new Contact(Total_Giving__c = 450)`) and read populated maps by
   `Contact.RFM_Score__c.getDescribe().getName()`.
 - Lightning components never build these names; Apex returns them. A component opens a
-  packaged tab through `c/barnTabs` (`tabPageReference('Find')`), which asks
+  packaged tab through `c/barnTabs` (`tabPageReference('Record_Finder')`), which asks
   `NamespaceUtil.tabApiNames` once per page; objects and fields come from `@salesforce/schema`
   imports (`ERROR_LOG.objectApiName`, `FUND_NAME.fieldApiName`); Apex returns DTOs with
   unprefixed property names, never SObjects, to Lightning. `check-namespace-readiness.py`

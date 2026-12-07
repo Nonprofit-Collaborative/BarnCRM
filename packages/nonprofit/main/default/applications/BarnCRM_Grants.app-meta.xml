@@ -33,7 +33,7 @@
   <isNavTabPersistenceDisabled>false</isNavTabPersistenceDisabled>
   <label>BarnCRM Grants</label>
   <navType>Console</navType>
-  <tabs>Funders_Board</tabs>
+  <tabs>Grants_Home</tabs>
   <tabs>Grant_Pipeline</tabs>
   <tabs>Grant_Calendar</tabs>
   <tabs>Grant_Finder</tabs>
@@ -53,7 +53,7 @@
       <tab>Grant_Finder</tab>
     </mappings>
     <mappings>
-      <tab>Funders_Board</tab>
+      <tab>Grants_Home</tab>
     </mappings>
     <mappings>
       <tab>Grant_Pipeline</tab>

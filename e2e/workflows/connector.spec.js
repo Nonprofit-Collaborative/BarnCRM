@@ -7,7 +7,7 @@ const { ADMIN_APP, choose, confirmDialog } = require('../lib/workflow');
 
 /** Integration Builder's Connections tab (the page opens on Recipes, which has its own New). */
 async function openConnections(sf) {
-  await sf.open(ADMIN_APP, '/n/Super_Connector');
+  await sf.open(ADMIN_APP, '/n/Integration_Builder');
   await sf.main().getByRole('tab', { name: 'Connections', exact: true }).click();
   const panel = sf.main().getByRole('tabpanel', { name: 'Connections', exact: true });
   await expect(panel).toBeVisible();
@@ -16,7 +16,7 @@ async function openConnections(sf) {
 
 test('Connector: create a connection and delete it', async ({ sf, org, data }, testInfo) => {
   test.slow();
-  skipUnlessInOrg(org, ADMIN_APP, 'Super_Connector');
+  skipUnlessInOrg(org, ADMIN_APP, 'Integration_Builder');
   const marker = data.marker;
   let deleted = false;
   data.restore(`delete connection ${marker} on Integration Builder`, async () => {

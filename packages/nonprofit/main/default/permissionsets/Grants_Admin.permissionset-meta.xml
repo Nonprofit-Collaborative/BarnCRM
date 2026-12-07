@@ -4,7 +4,7 @@
   <label>Grants Admin</label>
   <description>Manages grants and their requirements, including deleting a grant.</description>
   <applicationVisibilities>
-    <application>BarnCRM_Funders</application>
+    <application>BarnCRM_Grants</application>
     <visible>true</visible>
   </applicationVisibilities>
   <classAccesses>
@@ -408,7 +408,7 @@
     <visibility>Visible</visibility>
   </tabSettings>
   <tabSettings>
-    <tab>Funders_Board</tab>
+    <tab>Grants_Home</tab>
     <visibility>Visible</visibility>
   </tabSettings>
   <tabSettings>

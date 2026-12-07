@@ -107,18 +107,18 @@ def repo():
     )
     write(
         root,
-        "packages/funders/main/default/applications/BarnCRM_Funders.app-meta.xml",
-        console("BarnCRM_Funders", ["Funders_Board", "Grant__c", "standard-report", "Error_Log__c"]),
+        "packages/funders/main/default/applications/BarnCRM_Grants.app-meta.xml",
+        console("BarnCRM_Grants", ["Grants_Home", "Grant__c", "standard-report", "Error_Log__c"]),
     )
     write(root, "packages/giving/main/default/applications/BarnCRM_Fundraising.app-meta.xml", MODULE_APP)
     rows = {
         "Giving": record("giving", 10, "Gift__c;Not_Shipped", "Giving_Nightly_Jobs", "BarnCRM_Fundraising"),
         "Rollups": record("rollups", 5, admin="Rollup_Builder"),
         "LogicModels": record("logicmodels", 35, staff="Logic_Model__c"),
-        "Funders": record("funders", 40, staff="Grant__c", app="BarnCRM_Funders"),
-        "Scholarships": record("scholarships", 42, staff="Scholarships;Award__c", app="BarnCRM_Funders"),
+        "Funders": record("funders", 40, staff="Grant__c", app="BarnCRM_Grants"),
+        "Scholarships": record("scholarships", 42, staff="Scholarships;Award__c", app="BarnCRM_Grants"),
         "Memberships": record("memberships", 48, "Memberships_Home", "Membership_Level__c", "BarnCRM_Members_Partners"),
-        "CorporateHub": record("corporatehub", 49, staff="Corporate_Hub", app="BarnCRM_Members_Partners"),
+        "CorporateHub": record("corporatehub", 49, staff="Governance_Hub", app="BarnCRM_Members_Partners"),
     }
     for name, body in rows.items():
         write(root, f"{CORE}/customMetadata/BarnCRM_Module.{name}.md-meta.xml", body)
@@ -132,7 +132,7 @@ def repo():
         "scholarships/main/default/tabs/Award__c",
         "memberships/main/default/tabs/Memberships_Home",
         "memberships/main/default/tabs/Membership_Level__c",
-        "corporatehub/main/default/tabs/Corporate_Hub",
+        "corporatehub/main/default/tabs/Governance_Hub",
     ):
         write(root, f"packages/{rel}.tab-meta.xml")
     write(root, "packages/giving/main/default/objects/Gift__c/Gift__c.object-meta.xml")
@@ -191,7 +191,7 @@ class ModuleAppTabsTest(unittest.TestCase):
         host = parsed(out, "BarnCRM_Members_Partners")
         self.assertEqual(
             tabs(host),
-            ["Memberships_Home", "Membership_Level__c", "Corporate_Hub", "standard-report", "Error_Log__c"],
+            ["Memberships_Home", "Membership_Level__c", "Governance_Hub", "standard-report", "Error_Log__c"],
             "Memberships first, its admin tabs too, before Reports and Error Log",
         )
         self.assertEqual(set(mapped(host)), set(tabs(host)))
@@ -207,17 +207,17 @@ class ModuleAppTabsTest(unittest.TestCase):
         mat.write_package(root, out, {"corporatehub"})
 
         self.assertEqual(
-            tabs(parsed(out, "BarnCRM_Members_Partners")), ["Corporate_Hub", "standard-report", "Error_Log__c"]
+            tabs(parsed(out, "BarnCRM_Members_Partners")), ["Governance_Hub", "standard-report", "Error_Log__c"]
         )
 
     def test_a_host_app_in_another_module_takes_the_tabs_after_its_own(self):
         root, out = repo(), tempfile.mkdtemp()
         written = mat.write_package(root, out, {"funders", "scholarships"})
 
-        self.assertIn("BarnCRM_Funders", written)
+        self.assertIn("BarnCRM_Grants", written)
         self.assertEqual(
-            tabs(parsed(out, "BarnCRM_Funders")),
-            ["Funders_Board", "Grant__c", "Scholarships", "Award__c", "standard-report", "Error_Log__c"],
+            tabs(parsed(out, "BarnCRM_Grants")),
+            ["Grants_Home", "Grant__c", "Scholarships", "Award__c", "standard-report", "Error_Log__c"],
             "Grants Home first, Scholarships after Grants' own tabs",
         )
         self.assertEqual(
@@ -237,7 +237,7 @@ class ModuleAppTabsTest(unittest.TestCase):
         root, out = repo(), tempfile.mkdtemp()
         written = mat.write_package(root, out, {"scholarships"})
 
-        self.assertNotIn("BarnCRM_Funders", written, "Funders was not deployed, so its app is not written")
+        self.assertNotIn("BarnCRM_Grants", written, "Funders was not deployed, so its app is not written")
         self.assertEqual(tabs(parsed(out, "BarnCRM")), ["BarnCRM_Home", "Scholarships", "Award__c"])
 
     def test_nothing_is_written_when_no_module_was_deployed_and_the_repo_is_untouched(self):
@@ -254,12 +254,12 @@ class ModuleAppTabsTest(unittest.TestCase):
         root, out = repo(), tempfile.mkdtemp()
         written = mat.write_package(root, out, {"funders"}, write_all=True)
 
-        self.assertEqual(written, ["BarnCRM", "BarnCRM_Admin_Console", "BarnCRM_Funders", "BarnCRM_Members_Partners"])
-        self.assertEqual(tabs(parsed(out, "BarnCRM_Funders")), ["Funders_Board", "Grant__c", "standard-report", "Error_Log__c"])
+        self.assertEqual(written, ["BarnCRM", "BarnCRM_Admin_Console", "BarnCRM_Grants", "BarnCRM_Members_Partners"])
+        self.assertEqual(tabs(parsed(out, "BarnCRM_Grants")), ["Grants_Home", "Grant__c", "standard-report", "Error_Log__c"])
         manifest = ET.parse(os.path.join(out, "package.xml")).getroot()
         self.assertEqual(len(list(manifest.iter(f"{{{mat.NS}}}members"))), 4)
         self.assertEqual(manifest.findtext("m:version", namespaces=NS), "67.0")
-        self.assertNotIn("BarnCRM_Funders", mat.write_package(root, tempfile.mkdtemp(), set(), write_all=True))
+        self.assertNotIn("BarnCRM_Grants", mat.write_package(root, tempfile.mkdtemp(), set(), write_all=True))
 
     def test_an_entry_label_after_a_colon_is_not_part_of_the_tab_name(self):
         self.assertEqual(mat.names("Donor_Levels:Donor Level Ladder; Gift__c"), ["Donor_Levels", "Gift__c"])
@@ -297,7 +297,7 @@ class RealCatalogTest(unittest.TestCase):
         """Memberships, Governance Hub (Core), Forms, Events and Projects serve every organization,
         so their tabs never join Fundraising, Grants, Programs or Volunteers."""
         root = os.path.join(HERE, "..", "..", "..")
-        nonprofit_apps = {"BarnCRM_Fundraising", "BarnCRM_Funders", "BarnCRM_Programs", "BarnCRM_Volunteers"}
+        nonprofit_apps = {"BarnCRM_Fundraising", "BarnCRM_Grants", "BarnCRM_Programs", "BarnCRM_Volunteers"}
         for row in mat.catalog(root):
             if row.get("Package_Folder__c") in ("memberships", "core", "forms", "events", "projects"):
                 self.assertNotIn(row.get("App_Name__c"), nonprofit_apps, row.get("Package_Folder__c"))
@@ -331,9 +331,9 @@ class CoreAppsTest(unittest.TestCase):
     # Job_Run__c (Job Runs) keeps its list views for the App Launcher; Job History lists
     # its records in the nav.
     DATA_MANAGER_ONLY = {
-        "Find",
-        "Import",
-        "Bulk_Update",
+        "Record_Finder",
+        "Super_Importer",
+        "Bulk_Editor",
         "Import_Row__c",
         "Job_Run__c",
         "Record_Inspector",
@@ -402,8 +402,8 @@ class CoreAppsTest(unittest.TestCase):
 
     def test_duplicate_matching_is_in_the_admin_console(self):
         tabs = [tab.text for tab in self.core_apps()[mat.ADMIN_APP].findall("m:tabs", NS)]
-        self.assertIn("Duplicate_Matching", tabs)
-        self.assertLess(tabs.index("Data_Manager"), tabs.index("Duplicate_Matching"))
+        self.assertIn("Duplicate_Manager", tabs)
+        self.assertLess(tabs.index("Data_Manager"), tabs.index("Duplicate_Manager"))
 
 
 def read(path):

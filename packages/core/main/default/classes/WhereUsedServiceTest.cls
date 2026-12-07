@@ -138,12 +138,12 @@ private class WhereUsedServiceTest {
 			Assert.isNull(named(result, 'Unrelated'));
 			Assert.isNull(named(result, 'Broken'), 'An unreadable document matches nothing.');
 			WhereUsedService.Reference columns = named(result, 'Columns');
-			Assert.areEqual(NamespaceUtil.qualify('Find'), columns.editTab);
+			Assert.areEqual(NamespaceUtil.qualify('Record_Finder'), columns.editTab);
 			Assert.areEqual(columns.recordId, columns.editState.get(NamespaceUtil.stateKey('savedQueryId')));
 			Assert.areEqual(BarnHelp.text('Core', 'Core_WhereUsed_BreaksSavedQuery'), columns.breaks);
 			Assert.areEqual(
 				'/lightning/n/' +
-					NamespaceUtil.qualify('Find') +
+					NamespaceUtil.qualify('Record_Finder') +
 					'?' +
 					NamespaceUtil.stateKey('savedQueryId') +
 					'=' +
@@ -151,7 +151,11 @@ private class WhereUsedServiceTest {
 				columns.editUrl
 			);
 			Assert.areEqual(
-				'/lightning/n/' + NamespaceUtil.qualify('Find') + '?' + NamespaceUtil.stateKey('object') + '=Contact',
+				'/lightning/n/' +
+					NamespaceUtil.qualify('Record_Finder') +
+					'?' +
+					NamespaceUtil.stateKey('object') +
+					'=Contact',
 				result.findUrl
 			);
 		}
@@ -249,7 +253,7 @@ private class WhereUsedServiceTest {
 			Assert.isNull(named(result, 'Gifts Only'), 'Core does not read a module entity.');
 			Assert.areEqual(1, ofKind(result, WhereUsedService.KIND_MERGE_RULE).size());
 			Assert.areEqual(1, ofKind(result, WhereUsedService.KIND_MATCH_SOURCE).size());
-			Assert.areEqual(NamespaceUtil.qualify('Duplicate_Matching'), named(result, 'By Department').editTab);
+			Assert.areEqual(NamespaceUtil.qualify('Duplicate_Manager'), named(result, 'By Department').editTab);
 		}
 	}
 

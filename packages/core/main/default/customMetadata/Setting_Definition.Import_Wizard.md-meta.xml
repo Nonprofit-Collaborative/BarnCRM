@@ -40,7 +40,7 @@
   </values>
   <values>
     <field>Navigation_Target__c</field>
-    <value xsi:type="xsd:string">Import</value>
+    <value xsi:type="xsd:string">Super_Importer</value>
   </values>
   <values>
     <field>Navigation_Label__c</field>

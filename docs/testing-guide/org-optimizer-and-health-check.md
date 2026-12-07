@@ -22,7 +22,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 | 6 | Click **Run Org Checkup** (or **Run Again**). | **Reading your org**, then the Org Checkup report with **What We Found in Your Org** and grouped findings. The button now reads **Run Again**. |
 | 7 | Go back to **Org Optimizer** and reload it. | On **Overview** the **Org Checkup** tile shows the run's result in the report's own words (**Needs Fixing: {n}**, **Worth Knowing: {n}** or **All Clear**). |
 | 7a | Run Org Checkup from the Org Checkup component added to BarnCRM Home (T-HC-07, step 5), then reload **Org Optimizer**, **Org Checkup** and Home. | The Org Optimizer **Org Checkup** tile shows that run's result, **Org Checkup** shows the same run under **Last run**, never **Org Checkup Runs When You Ask** beside a tile with a result, and Home's **Org Checkup** tile shows the same badge and counts. |
-| 7b | Open `/lightning/n/Data_Hygiene?c__section=errors`. | The page opens straight at **Errors**. `c__section=nothing` opens on **Overview**. |
+| 7b | Open `/lightning/n/Org_Optimizer?c__section=errors`. | The page opens straight at **Errors**. `c__section=nothing` opens on **Overview**. |
 | 8 | Choose **Data Quality**, then **Overview**. | **Data Quality** has **{n} Need Attention** or **All Clear**. Reload the page: **About This Tool** is now closed. |
 
 **Cleanup:** None.

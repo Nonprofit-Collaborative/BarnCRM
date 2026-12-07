@@ -16,7 +16,7 @@
     <enabled>true</enabled>
   </classAccesses>
   <tabSettings>
-    <tab>Data_Hygiene</tab>
+    <tab>Org_Optimizer</tab>
     <visibility>Visible</visibility>
   </tabSettings>
 </PermissionSet>

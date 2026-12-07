@@ -28,7 +28,7 @@
   </values>
   <values>
     <field>Admin_Tabs__c</field>
-    <value xsi:type="xsd:string">Super_Connector:Integration Builder</value>
+    <value xsi:type="xsd:string">Integration_Builder:Integration Builder</value>
   </values>
   <values>
     <field>Probe_Object__c</field>
@@ -52,6 +52,6 @@
   </values>
   <values>
     <field>Icon_Tab__c</field>
-    <value xsi:type="xsd:string">Super_Connector</value>
+    <value xsi:type="xsd:string">Integration_Builder</value>
   </values>
 </CustomMetadata>

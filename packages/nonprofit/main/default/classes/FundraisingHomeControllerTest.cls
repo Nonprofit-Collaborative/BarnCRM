@@ -57,7 +57,7 @@ private class FundraisingHomeControllerTest {
 			Assert.areEqual('Open', batches.badgeLabel, 'The badge is the Open picklist label.');
 			Assert.areEqual('Open_Batches', batches.filterName, 'It opens the Open Batches list view.');
 			Assert.areEqual(
-				NamespaceUtil.qualify('Acknowledgments'),
+				NamespaceUtil.qualify('Thank_Yous'),
 				tiles.get('giftsToThank').tabName,
 				'Gifts to thank open the Acknowledgment Queue page.'
 			);

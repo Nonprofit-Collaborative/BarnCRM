@@ -132,13 +132,13 @@
         "Saved_Transform__c": {"allowCreate": "true", "allowDelete": "true", "allowEdit": "true", "allowRead": "true", "modifyAllRecords": "true", "viewAllRecords": "true"}
       },
       "tabSettings": {
-        "Automation": {"visibility": "Visible"},
-        "Bulk_Update": {"visibility": "Visible"},
+        "Automation_Control": {"visibility": "Visible"},
+        "Bulk_Editor": {"visibility": "Visible"},
         "Data_Manager": {"visibility": "Visible"},
         "Document_Template__c": {"visibility": "Visible"},
-        "Duplicate_Matching": {"visibility": "Visible"},
-        "Find": {"visibility": "Visible"},
-        "Import": {"visibility": "Visible"},
+        "Duplicate_Manager": {"visibility": "Visible"},
+        "Record_Finder": {"visibility": "Visible"},
+        "Super_Importer": {"visibility": "Visible"},
         "Job_History": {"visibility": "Visible"},
         "Job_Run__c": {"visibility": "Visible"},
         "Record_Inspector": {"visibility": "Visible"},

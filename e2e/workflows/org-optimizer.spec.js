@@ -12,7 +12,7 @@ test('Org Optimizer: count Field Usage for Contacts and save the counts', async 
   data
 }, testInfo) => {
   test.slow();
-  skipUnlessInOrg(org, ADMIN_APP, 'Data_Hygiene');
+  skipUnlessInOrg(org, ADMIN_APP, 'Org_Optimizer');
   const since = sinceNow();
   data.sweep(
     'Contact counts saved by this test',
@@ -22,7 +22,7 @@ test('Org Optimizer: count Field Usage for Contacts and save the counts', async 
   data.sweepPeople(data.marker);
   api.create('Contact', { FirstName: 'Fay', LastName: data.marker });
 
-  await sf.open(ADMIN_APP, '/n/Data_Hygiene?c__section=fieldUtilization');
+  await sf.open(ADMIN_APP, '/n/Org_Optimizer?c__section=fieldUtilization');
   const panel = sf.main().locator(sf.names.tag('c-field-utilization'));
   await choose(panel.locator('[data-id="object"]'), /^Contact$/);
   // Choosing the object counts its fields; Save is ready once counting is done.
@@ -42,8 +42,8 @@ test('Org Optimizer: count Field Usage for Contacts and save the counts', async 
 
 test('Org Optimizer: run Org Checkup and read its findings', async ({ sf, org }, testInfo) => {
   test.slow();
-  skipUnlessInOrg(org, ADMIN_APP, 'Data_Hygiene');
-  await sf.open(ADMIN_APP, '/n/Data_Hygiene?c__section=healthCheck');
+  skipUnlessInOrg(org, ADMIN_APP, 'Org_Optimizer');
+  await sf.open(ADMIN_APP, '/n/Org_Optimizer?c__section=healthCheck');
   const main = sf.main();
   const panel = main.locator(sf.names.tag('c-health-check-panel'));
   const runFirst = main.locator('[data-id="run-health-check"]');
@@ -66,7 +66,7 @@ test('Org Optimizer: run Org Checkup and read its findings', async ({ sf, org },
   // The report replaces the last-run summary while it is on screen; opened again, the page
   // shows the summary with a run time. (A run in the same minute as the one before shows the
   // same time, so the time is not compared.)
-  await sf.open(ADMIN_APP, '/n/Data_Hygiene?c__section=healthCheck');
+  await sf.open(ADMIN_APP, '/n/Org_Optimizer?c__section=healthCheck');
   const reopened = sf.main().locator(sf.names.tag('c-health-check-panel'));
   await expect(reopened.locator('[data-id="last-run-at"]')).toBeVisible({ timeout: 60_000 });
   await sf.expectHealthy(testInfo);

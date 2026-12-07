@@ -756,7 +756,7 @@ describe('c-setup-assistant', () => {
 
     expect(mockNavigate).toHaveBeenCalledWith({
       type: 'standard__navItemPage',
-      attributes: { apiName: 'Import' }
+      attributes: { apiName: 'Super_Importer' }
     });
   });
 });

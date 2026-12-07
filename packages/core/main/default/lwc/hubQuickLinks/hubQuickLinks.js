@@ -16,7 +16,7 @@ const PEOPLE_LINK = 'People';
 const HOUSEHOLDS_TAB = 'Households';
 /** The Account list view the Households tab shows (objects/Account/listViews). */
 const HOUSEHOLDS_LIST_VIEW = 'Households';
-const IMPORT_TAB = 'Import';
+const IMPORT_TAB = 'Super_Importer';
 const SETTINGS_TAB = 'BarnCRM_Settings';
 /** A module link that opens an object's new record form is named by this prefix and the object. */
 const NEW_RECORD = 'new:';
@@ -87,10 +87,10 @@ export default class HubQuickLinks extends NavigationMixin(LightningElement) {
         iconName: iconFor('Organizations')
       },
       {
-        tab: 'Find',
+        tab: 'Record_Finder',
         label: FIND,
         line: helpText('Core', 'Core_HubHome_QuickLinkFindLine'),
-        iconName: iconFor('Find')
+        iconName: iconFor('Record_Finder')
       }
     ];
     if (model.canImport) {

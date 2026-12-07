@@ -122,7 +122,7 @@ describe('c-volunteers-home', () => {
     await flush();
     expect(mockNavigate).toHaveBeenLastCalledWith({
       type: 'standard__navItemPage',
-      attributes: { apiName: 'Import' }
+      attributes: { apiName: 'Super_Importer' }
     });
   });
 

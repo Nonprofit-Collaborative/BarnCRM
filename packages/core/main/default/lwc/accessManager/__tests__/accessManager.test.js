@@ -299,7 +299,7 @@ describe('c-access-manager', () => {
     await flush();
     expect(element.shadowRoot.querySelector('[data-id="open-access-explorer"]')).toBeNull();
 
-    const url = '/lightning/n/Data_Hygiene?c__section=accessExplorer';
+    const url = '/lightning/n/Org_Optimizer?c__section=accessExplorer';
     getOpenLink.emit(url);
     await flush();
 

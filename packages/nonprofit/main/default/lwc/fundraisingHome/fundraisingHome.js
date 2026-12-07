@@ -11,7 +11,7 @@ import LOADING from '@salesforce/label/c.Core_AccessExplorer_Loading';
 
 const QUICK_GIFT_ENTRY = 'Quick_Gift_Entry';
 /** Core's Import tab, opened by name: the first-run panel's second action. */
-const IMPORT_TAB = 'Import';
+const IMPORT_TAB = 'Super_Importer';
 /** The page the Fundraising Setup tiles open, each at its own section. */
 const FUNDRAISING_SETTINGS = 'Fundraising_Settings';
 

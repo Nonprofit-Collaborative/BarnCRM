@@ -85,8 +85,8 @@
   <navType>Console</navType>
   <tabs>BarnCRM_Settings</tabs>
   <tabs>Data_Manager</tabs>
-  <tabs>Duplicate_Matching</tabs>
-  <tabs>Automation</tabs>
+  <tabs>Duplicate_Manager</tabs>
+  <tabs>Automation_Control</tabs>
   <tabs>Org_Checkup</tabs>
   <tabs>Job_History</tabs>
   <tabs>Message_Log__c</tabs>
@@ -104,10 +104,10 @@
       <tab>Data_Manager</tab>
     </mappings>
     <mappings>
-      <tab>Duplicate_Matching</tab>
+      <tab>Duplicate_Manager</tab>
     </mappings>
     <mappings>
-      <tab>Automation</tab>
+      <tab>Automation_Control</tab>
     </mappings>
     <mappings>
       <tab>Org_Checkup</tab>

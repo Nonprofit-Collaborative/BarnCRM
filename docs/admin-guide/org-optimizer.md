@@ -51,7 +51,7 @@ already known:
 
 **Opening a section from a link.** A link can open the page straight at a section by adding
 `c__section=` and the section's name to the page address, for example
-`/lightning/n/Data_Hygiene?c__section=errors` (once BarnCRM has a namespace, the key and
+`/lightning/n/Org_Optimizer?c__section=errors` (once BarnCRM has a namespace, the key and
 the tab carry its prefix instead of `c__`). The names are `overview`, `quality`,
 `fieldUtilization`, `dataDictionary`, `errors` and `accessExplorer`. A name you cannot use,
 or one the page does not know, leaves the page on **Overview**.

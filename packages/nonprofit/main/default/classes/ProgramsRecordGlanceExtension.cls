@@ -11,7 +11,7 @@
 @NamespaceAccessible
 public with sharing class ProgramsRecordGlanceExtension implements RecordGlanceExtension {
 	@TestVisible
-	private static final String RECORD_SERVICE_TAB = 'Record_Service';
+	private static final String RECORD_SERVICE_TAB = 'Log_A_Service';
 
 	@NamespaceAccessible
 	public ProgramsRecordGlanceExtension() {

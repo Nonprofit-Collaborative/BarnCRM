@@ -215,7 +215,7 @@ class CoreAppOrder(unittest.TestCase):
         self.assertEqual(
             tabs("BarnCRM_Members_Partners"),
             [
-                "Corporate_Hub",
+                "Governance_Hub",
                 "Board__c",
                 "Board_Meeting__c",
                 "standard-report",
@@ -226,7 +226,7 @@ class CoreAppOrder(unittest.TestCase):
     def test_admin_console_ends_with_error_log(self):
         admin = tabs("BarnCRM_Admin_Console")
         self.assertEqual(admin[-1], "Error_Log__c")
-        for tool in ("Find", "Import", "Bulk_Update"):
+        for tool in ("Record_Finder", "Super_Importer", "Bulk_Editor"):
             self.assertNotIn(tool, admin, f"{tool} opens from its Data Manager card")
         # The raw Import Rows tab opens from Super Importer's results, not the nav.
         self.assertNotIn("Import_Row__c", admin)
@@ -240,8 +240,8 @@ class CoreAppOrder(unittest.TestCase):
             [
                 "BarnCRM_Settings",
                 "Data_Manager",
-                "Duplicate_Matching",
-                "Automation",
+                "Duplicate_Manager",
+                "Automation_Control",
                 "Org_Checkup",
                 "Job_History",
                 "Message_Log__c",

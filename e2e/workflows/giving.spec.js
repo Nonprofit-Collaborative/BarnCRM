@@ -172,7 +172,7 @@ async function produceLetters(sf, api, data) {
     optional: true
   });
 
-  await sf.open(APP, '/n/Acknowledgments');
+  await sf.open(APP, '/n/Thank_Yous');
   const main = sf.main();
   await expect(main.locator('[data-id="off-notice"]')).toHaveCount(0);
   await main.locator('[data-id="produce-letters"]').getByRole('button').click();
@@ -187,7 +187,7 @@ test('Giving: produce letter thank-yous and mark them sent', async ({
   data
 }, testInfo) => {
   test.slow();
-  skipUnlessInOrg(org, APP, 'Acknowledgments');
+  skipUnlessInOrg(org, APP, 'Thank_Yous');
   data.sweep(
     'thank-you runs made by this test',
     `SELECT Id FROM Acknowledgment_Run__c WHERE CreatedDate >= ${sinceNow()} AND Channel__c = 'Letter'`,
@@ -508,7 +508,7 @@ test.describe('Job History', () => {
   }, testInfo) => {
     test.slow();
     skipUnlessInOrg(org, APP, JOB_HISTORY_TAB);
-    skipUnlessInOrg(org, APP, 'Acknowledgments');
+    skipUnlessInOrg(org, APP, 'Thank_Yous');
     const since = sinceNow();
     data.sweep(
       'Acknowledgment Run rows made by this test',

@@ -91,7 +91,7 @@ function dueText(dateIso, today) {
  */
 export default class CorporateHubHome extends NavigationMixin(LightningElement) {
   helpReady = isHelpLoaded(HELP_PACKAGES);
-  icon = iconFor('Corporate_Hub');
+  icon = iconFor('Governance_Hub');
   toolOff = false;
   home;
   isLoading = true;

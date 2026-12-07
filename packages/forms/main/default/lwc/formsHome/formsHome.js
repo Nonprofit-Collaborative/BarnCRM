@@ -120,7 +120,7 @@ function infosOf(results) {
  */
 export default class FormsHome extends NavigationMixin(LightningElement) {
   helpReady = isHelpLoaded(HELP_PACKAGES);
-  icon = iconFor('Forms_Home');
+  icon = iconFor('Form_Builder_Home');
   isLoading = true;
   errorMessage;
   result;

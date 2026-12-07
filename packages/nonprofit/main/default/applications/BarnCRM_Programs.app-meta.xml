@@ -128,7 +128,7 @@
   <isNavTabPersistenceDisabled>false</isNavTabPersistenceDisabled>
   <label>BarnCRM Programs</label>
   <navType>Console</navType>
-  <tabs>Programs_Dashboard</tabs>
+  <tabs>Programs_Home</tabs>
   <tabs>Program__c</tabs>
   <tabs>Cohort__c</tabs>
   <tabs>Session__c</tabs>
@@ -157,7 +157,7 @@
       <tab>Program__c</tab>
     </mappings>
     <mappings>
-      <tab>Programs_Dashboard</tab>
+      <tab>Programs_Home</tab>
     </mappings>
     <mappings>
       <tab>Referral__c</tab>

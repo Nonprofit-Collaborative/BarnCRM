@@ -182,7 +182,7 @@
     <viewAllRecords>false</viewAllRecords>
   </objectPermissions>
   <tabSettings>
-    <tab>Super_Connector</tab>
+    <tab>Integration_Builder</tab>
     <visibility>Visible</visibility>
   </tabSettings>
 </PermissionSet>

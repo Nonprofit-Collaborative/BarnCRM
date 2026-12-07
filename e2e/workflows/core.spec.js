@@ -59,7 +59,7 @@ test('Core: import a small contact list with the Super Importer', async ({
   data
 }, testInfo) => {
   test.slow();
-  skipUnlessInOrg(org, STAFF_APP, 'Import');
+  skipUnlessInOrg(org, STAFF_APP, 'Super_Importer');
   const lastName = data.marker;
   const fileName = `${lastName}.csv`;
   data.sweepPeople(lastName);
@@ -80,7 +80,7 @@ test('Core: import a small contact list with the Super Importer', async ({
     `Cy,${lastName},${lastName.toLowerCase()}.cy@example.org,Springfield,IL,62703`
   ].join('\n');
 
-  await sf.open(STAFF_APP, '/n/Import');
+  await sf.open(STAFF_APP, '/n/Super_Importer');
   const main = sf.main();
 
   // What You Are Importing: People and Organizations, the shipped contact list template.
@@ -140,7 +140,7 @@ test('Core: find a duplicate pair of households and merge them', async ({
   data
 }, testInfo) => {
   test.slow();
-  skipUnlessInOrg(org, ADMIN_APP, 'Duplicate_Matching');
+  skipUnlessInOrg(org, ADMIN_APP, 'Duplicate_Manager');
   const lastName = data.marker;
   data.sweepPeople(lastName);
   const household = api.recordTypeId('Account', 'Household');
@@ -174,7 +174,7 @@ test('Core: find a duplicate pair of households and merge them', async ({
   );
   data.track(twin);
 
-  await sf.open(ADMIN_APP, '/n/Duplicate_Matching');
+  await sf.open(ADMIN_APP, '/n/Duplicate_Manager');
   const main = sf.main();
   await main.locator('[data-id="scan-button"]').getByRole('button').click();
 
@@ -327,7 +327,7 @@ const MATCH_SOURCE = 'Match_Source__mdt';
 
 /** Duplicate Manager, Matching Logic: the match source manager. */
 async function openMatchingLogic(sf) {
-  await sf.open(ADMIN_APP, '/n/Duplicate_Matching');
+  await sf.open(ADMIN_APP, '/n/Duplicate_Manager');
   const main = sf.main();
   await main.getByRole('tab', { name: 'Matching Logic', exact: true }).click();
   const manager = main.locator(sf.names.tag('c-match-source-manager'));
@@ -349,7 +349,7 @@ test('Core: add a match source in Duplicate Manager, then turn it off', async ({
   data
 }, testInfo) => {
   test.slow();
-  skipUnlessInOrg(org, ADMIN_APP, 'Duplicate_Matching');
+  skipUnlessInOrg(org, ADMIN_APP, 'Duplicate_Manager');
   // A source on a field no record of the test fills (Contact's assistant phone), so it finds
   // nothing while it is on.
   const label = data.marker;

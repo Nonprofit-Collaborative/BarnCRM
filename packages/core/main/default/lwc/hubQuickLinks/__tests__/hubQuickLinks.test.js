@@ -66,7 +66,7 @@ describe('c-hub-quick-links', () => {
       'People',
       'Households',
       'Organizations',
-      'Find'
+      'Record_Finder'
     ]);
     expect(tiles(element).every((tile) => tile.iconName && tile.description && !tile.href)).toBe(
       true
@@ -91,8 +91,8 @@ describe('c-hub-quick-links', () => {
       'People',
       'Households',
       'Organizations',
-      'Find',
-      'Import',
+      'Record_Finder',
+      'Super_Importer',
       'Quick_Gift_Entry',
       'new:Enrollment__c',
       'BarnCRM_Settings'

@@ -38,7 +38,7 @@ public with sharing class ConnectorClockChecks {
 						)
 						.withFix(
 							BarnHelp.text('Connector', 'Connector_Health_OpenConnector'),
-							'/lightning/n/' + NamespaceUtil.qualify('Super_Connector')
+							'/lightning/n/' + NamespaceUtil.qualify('Integration_Builder')
 						)
 				);
 			}

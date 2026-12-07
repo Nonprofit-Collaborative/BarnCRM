@@ -50,8 +50,8 @@ test('Org Checkup shows Run Remaining Checks exactly when checks were left', asy
   sf,
   org
 }, testInfo) => {
-  skipUnlessInOrg(org, ADMIN_APP, 'Data_Hygiene');
-  await sf.open(ADMIN_APP, '/n/Data_Hygiene?c__section=healthCheck');
+  skipUnlessInOrg(org, ADMIN_APP, 'Org_Optimizer');
+  await sf.open(ADMIN_APP, '/n/Org_Optimizer?c__section=healthCheck');
   const main = sf.main();
   const panel = main.locator(sf.names.tag('c-health-check-panel'));
   const notRun = main.locator('[data-id="health-check-empty"]');

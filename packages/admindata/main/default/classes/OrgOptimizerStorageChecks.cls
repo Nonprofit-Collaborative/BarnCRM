@@ -78,7 +78,11 @@ public with sharing class OrgOptimizerStorageChecks {
 		if (BulkDeleteController.hasPermission()) {
 			finding.withFix(
 				Label.Core_Archive_Title,
-				'/lightning/n/' + NamespaceUtil.qualify('Find') + '?' + NamespaceUtil.stateKey('tool') + '=archive'
+				'/lightning/n/' +
+					NamespaceUtil.qualify('Record_Finder') +
+					'?' +
+					NamespaceUtil.stateKey('tool') +
+					'=archive'
 			);
 		}
 		return finding;

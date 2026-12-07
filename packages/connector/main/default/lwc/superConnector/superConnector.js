@@ -118,7 +118,7 @@ export default class SuperConnector extends LightningElement {
     }
   }
 
-  icons = { page: iconFor('Super_Connector') };
+  icons = { page: iconFor('Integration_Builder') };
 
   connectedCallback() {
     if (!this.helpReady) {

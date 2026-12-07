@@ -6,7 +6,7 @@ import HEADING from '@salesforce/label/c.Core_HubHome_RecurringHeading';
 import NEVER from '@salesforce/label/c.Core_HubHome_RecurringNever';
 import LINK from '@salesforce/label/c.Core_HubHome_RecurringLink';
 
-const IMPORT_TAB = 'Import';
+const IMPORT_TAB = 'Super_Importer';
 
 /**
  * The files that arrive regularly and when each was last imported, oldest first.

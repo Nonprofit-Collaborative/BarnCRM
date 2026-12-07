@@ -72,7 +72,7 @@ describe('c-hub-recurring-files', () => {
     await settle();
     expect(mockNavigate).toHaveBeenCalledWith({
       type: 'standard__navItemPage',
-      attributes: { apiName: 'Import' }
+      attributes: { apiName: 'Super_Importer' }
     });
   });
 

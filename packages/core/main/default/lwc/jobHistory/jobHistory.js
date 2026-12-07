@@ -51,7 +51,7 @@ import { format } from 'c/findCsv';
 import { tabPageReference } from 'c/barnTabs';
 import { helpText, isHelpLoaded, loadHelp } from 'c/barnHelpText';
 
-const FIND_TAB = 'Find';
+const FIND_TAB = 'Record_Finder';
 
 const IMPORT = 'Import';
 const UPDATE = 'Update';

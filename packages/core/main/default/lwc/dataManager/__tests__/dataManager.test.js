@@ -305,7 +305,7 @@ describe('c-data-manager', () => {
     await flush();
     expect(mockNavigate).toHaveBeenLastCalledWith({
       type: 'standard__navItemPage',
-      attributes: { apiName: 'Duplicate_Matching' }
+      attributes: { apiName: 'Duplicate_Manager' }
     });
   });
 
@@ -326,7 +326,7 @@ describe('c-data-manager', () => {
     await flush();
     expect(mockNavigate).toHaveBeenLastCalledWith({
       type: 'standard__navItemPage',
-      attributes: { apiName: 'Duplicate_Matching' }
+      attributes: { apiName: 'Duplicate_Manager' }
     });
   });
 
@@ -391,7 +391,7 @@ describe('c-data-manager', () => {
     });
     expect(mockNavigate).toHaveBeenCalledWith({
       type: 'standard__navItemPage',
-      attributes: { apiName: 'Find' },
+      attributes: { apiName: 'Record_Finder' },
       state: { ns__tool: 'delete' }
     });
   });
@@ -419,7 +419,7 @@ describe('c-data-manager', () => {
     expect(BarnConfirmModal.open).not.toHaveBeenCalled();
     expect(mockNavigate).toHaveBeenLastCalledWith({
       type: 'standard__navItemPage',
-      attributes: { apiName: 'Find' }
+      attributes: { apiName: 'Record_Finder' }
     });
   });
 
@@ -433,7 +433,7 @@ describe('c-data-manager', () => {
     expect(BarnConfirmModal.open).not.toHaveBeenCalled();
     expect(mockNavigate).toHaveBeenLastCalledWith({
       type: 'standard__navItemPage',
-      attributes: { apiName: 'Bulk_Update' }
+      attributes: { apiName: 'Bulk_Editor' }
     });
   });
 
@@ -444,12 +444,12 @@ describe('c-data-manager', () => {
     await flush();
     expect(mockNavigate).toHaveBeenLastCalledWith({
       type: 'standard__navItemPage',
-      attributes: { apiName: 'Import' }
+      attributes: { apiName: 'Super_Importer' }
     });
 
     select(element, 'optimizer');
     await flush();
-    expect(mockNavigate.mock.calls[1][0].attributes.apiName).toBe('Data_Hygiene');
+    expect(mockNavigate.mock.calls[1][0].attributes.apiName).toBe('Org_Optimizer');
 
     select(element, 'nothing');
     await flush();
@@ -579,7 +579,7 @@ describe('c-data-manager', () => {
     await flush();
     expect(mockNavigate).toHaveBeenLastCalledWith({
       type: 'standard__navItemPage',
-      attributes: { apiName: 'Import' }
+      attributes: { apiName: 'Super_Importer' }
     });
 
     getMappings.error({ message: 'No access' });

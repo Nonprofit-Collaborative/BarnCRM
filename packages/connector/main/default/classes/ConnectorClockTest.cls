@@ -566,7 +566,7 @@ private class ConnectorClockTest {
 			Map<String, Object> stopped = findingOf(none, 'connector_clock_stopped_automation');
 			Assert.isNotNull(stopped, 'A lane with work and no heartbeat is named.');
 			Assert.isTrue(
-				String.valueOf(stopped.get('fixTarget')).endsWith('Super_Connector'),
+				String.valueOf(stopped.get('fixTarget')).endsWith('Integration_Builder'),
 				'Its fix opens Integration Builder.'
 			);
 			Assert.areEqual(

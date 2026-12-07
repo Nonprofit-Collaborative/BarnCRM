@@ -386,7 +386,7 @@ describe('c-job-history', () => {
     await flush();
     expect(mockNavigate).toHaveBeenCalledWith({
       type: 'standard__navItemPage',
-      attributes: { apiName: 'Find' },
+      attributes: { apiName: 'Record_Finder' },
       state: { ns__tool: 'update' }
     });
   });

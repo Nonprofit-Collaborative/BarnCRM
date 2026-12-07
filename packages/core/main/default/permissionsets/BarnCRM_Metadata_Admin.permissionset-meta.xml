@@ -28,7 +28,7 @@
     <externalCredentialPrincipal>Barn_Org_Connection-Principal</externalCredentialPrincipal>
   </externalCredentialPrincipalAccesses>
   <tabSettings>
-    <tab>Duplicate_Matching</tab>
+    <tab>Duplicate_Manager</tab>
     <visibility>Visible</visibility>
   </tabSettings>
 </PermissionSet>

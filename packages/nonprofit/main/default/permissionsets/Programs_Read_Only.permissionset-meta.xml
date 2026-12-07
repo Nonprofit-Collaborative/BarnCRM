@@ -395,11 +395,11 @@
     <visibility>Visible</visibility>
   </tabSettings>
   <tabSettings>
-    <tab>Programs_Dashboard</tab>
+    <tab>Programs_Home</tab>
     <visibility>Visible</visibility>
   </tabSettings>
   <tabSettings>
-    <tab>Record_Service</tab>
+    <tab>Log_A_Service</tab>
     <visibility>Visible</visibility>
   </tabSettings>
   <tabSettings>

@@ -108,10 +108,14 @@ private class NamespaceUtilTest {
 	static void tabNamesComeBackQualifiedByTheNameAsWritten() {
 		NamespaceUtil.cachedPrefix = 'example__';
 
-		Map<String, String> names = NamespaceUtil.tabApiNames(new List<String>{ 'Find', 'Import' });
+		Map<String, String> names = NamespaceUtil.tabApiNames(new List<String>{ 'Record_Finder', 'Super_Importer' });
 
-		Assert.areEqual('example__Find', names.get('Find'), 'Lightning opens the tab by its qualified name.');
-		Assert.areEqual('example__Import', names.get('Import'), 'Every tab asked for is answered.');
+		Assert.areEqual(
+			'example__Record_Finder',
+			names.get('Record_Finder'),
+			'Lightning opens the tab by its qualified name.'
+		);
+		Assert.areEqual('example__Super_Importer', names.get('Super_Importer'), 'Every tab asked for is answered.');
 		Assert.isTrue(NamespaceUtil.tabApiNames(null).isEmpty(), 'Nothing asked for, nothing answered.');
 	}
 

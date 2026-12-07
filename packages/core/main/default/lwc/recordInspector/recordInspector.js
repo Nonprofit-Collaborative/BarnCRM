@@ -50,7 +50,7 @@ import { helpText, isHelpLoaded, loadHelp } from 'c/barnHelpText';
  * Settings.
  */
 /** The Find tab, and the suffix of the page state key that chooses its object. */
-const FIND_TAB = 'Find';
+const FIND_TAB = 'Record_Finder';
 const TOOL_STATE_SUFFIX = 'tool';
 /** The suffix of the page state key that names the record, e.g. `c__recordId`. */
 const RECORD_ID_STATE = '__recordId';

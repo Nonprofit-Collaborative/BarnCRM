@@ -70,7 +70,7 @@ public with sharing class NamespaceUtil {
 	}
 
 	/**
-	 * Packaged tab names as this org needs them, keyed by the name as written (`Find`), for the
+	 * Packaged tab names as this org needs them, keyed by the name as written (`Record_Finder`), for the
 	 * `c/barnTabs` module every package's Lightning components open tabs through. Every package
 	 * shares one namespace, so one prefix serves Core's tabs and modules' alike.
 	 */

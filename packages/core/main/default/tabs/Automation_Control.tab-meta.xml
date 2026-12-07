@@ -4,7 +4,7 @@
     The Automation page: pause or switch off BarnCRM's automation, the Automation Control
     setting, and every automation in the org with whether Pause All covers it.
   </description>
-  <flexiPage>Automation</flexiPage>
+  <flexiPage>Automation_Control</flexiPage>
   <label>Automation Control</label>
   <motif>Custom32: Factory</motif>
 </CustomTab>

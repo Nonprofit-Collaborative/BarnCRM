@@ -4,7 +4,7 @@
     Bulk Editor: change many records without a file, then recent bulk updates and their
     undo. A bulk update can also start from Record Finder.
   </description>
-  <flexiPage>Bulk_Update</flexiPage>
+  <flexiPage>Bulk_Editor</flexiPage>
   <label>Bulk Editor</label>
   <motif>Custom19: Wrench</motif>
 </CustomTab>

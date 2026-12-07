@@ -10,7 +10,7 @@
     <visible>true</visible>
   </applicationVisibilities>
   <applicationVisibilities>
-    <application>BarnCRM_Funders</application>
+    <application>BarnCRM_Grants</application>
     <visible>true</visible>
   </applicationVisibilities>
   <classAccesses>

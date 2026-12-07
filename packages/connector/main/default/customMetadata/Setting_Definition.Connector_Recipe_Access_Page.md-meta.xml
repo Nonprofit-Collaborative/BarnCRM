@@ -40,7 +40,7 @@
     </values>
     <values>
         <field>Navigation_Target__c</field>
-        <value xsi:type="xsd:string">Super_Connector</value>
+        <value xsi:type="xsd:string">Integration_Builder</value>
     </values>
     <values>
         <field>Navigation_Label__c</field>

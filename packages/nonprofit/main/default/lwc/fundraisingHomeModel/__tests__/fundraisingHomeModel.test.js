@@ -18,9 +18,9 @@ describe('fundraisingHomeModel', () => {
   });
 
   it('opens a tab page or a list view', () => {
-    expect(pageReferenceFor({ tabName: 'Acknowledgments' })).toEqual({
+    expect(pageReferenceFor({ tabName: 'Thank_Yous' })).toEqual({
       type: 'standard__navItemPage',
-      attributes: { apiName: 'Acknowledgments' }
+      attributes: { apiName: 'Thank_Yous' }
     });
     expect(
       pageReferenceFor({ objectApiName: 'Scheduled_Payment__c', filterName: 'Overdue' })

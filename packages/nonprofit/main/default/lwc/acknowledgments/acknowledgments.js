@@ -271,7 +271,7 @@ export default class Acknowledgments extends NavigationMixin(LightningElement) {
     downloadFile: DOWNLOAD_FILE
   };
 
-  icons = { page: iconFor('Acknowledgments') };
+  icons = { page: iconFor('Thank_Yous') };
 
   page;
   wiredPage;

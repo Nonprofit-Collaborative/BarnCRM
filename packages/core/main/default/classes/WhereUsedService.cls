@@ -449,7 +449,7 @@ public with sharing class WhereUsedService {
 		result.fieldName = target.fieldName;
 		result.fieldLabel = target.fieldLabel;
 		result.deletable = target.isDeletable();
-		result.findUrl = tabUrl('Find', new Map<String, String>{ 'object' => target.objectName });
+		result.findUrl = tabUrl('Record_Finder', new Map<String, String>{ 'object' => target.objectName });
 
 		List<Reference> found = new List<Reference>();
 		found.addAll(savedQueryReferences(target));
@@ -549,7 +549,7 @@ public with sharing class WhereUsedService {
 				);
 				reference.recordId = null;
 			} else {
-				reference.withEdit('Find', new Map<String, String>{ 'savedQueryId' => query.Id });
+				reference.withEdit('Record_Finder', new Map<String, String>{ 'savedQueryId' => query.Id });
 			}
 			found.add(reference);
 		}
@@ -660,7 +660,7 @@ public with sharing class WhereUsedService {
 			if (!reference.parts.isEmpty()) {
 				found.add(
 					reference.withBreaks(BarnHelp.text('Core', 'Core_WhereUsed_BreaksSavedTransform'))
-						.withEdit('Bulk_Update', null)
+						.withEdit('Bulk_Editor', null)
 				);
 			}
 		}
@@ -872,7 +872,7 @@ public with sharing class WhereUsedService {
 						)
 						.addPart(System.Label.Core_AccessExplorer_Field)
 						.withBreaks(BarnHelp.text('Core', 'Core_WhereUsed_BreaksMergeRule'))
-						.withEdit('Duplicate_Matching', null)
+						.withEdit('Duplicate_Manager', null)
 				);
 			}
 		}
@@ -906,7 +906,7 @@ public with sharing class WhereUsedService {
 			if (!reference.parts.isEmpty()) {
 				found.add(
 					reference.withBreaks(BarnHelp.text('Core', 'Core_WhereUsed_BreaksMatchSource'))
-						.withEdit('Duplicate_Matching', null)
+						.withEdit('Duplicate_Manager', null)
 				);
 			}
 		}

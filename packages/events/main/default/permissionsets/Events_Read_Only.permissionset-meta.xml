@@ -964,7 +964,7 @@
     <visibility>Visible</visibility>
   </tabSettings>
   <tabSettings>
-    <tab>Events_Calendar</tab>
+    <tab>Event_Calendar</tab>
     <visibility>Visible</visibility>
   </tabSettings>
 </PermissionSet>

@@ -14,7 +14,7 @@ public with sharing class DonorSegmentController {
 		'Giving',
 		'Giving_Segments_Unexpected'
 	);
-	private static final String FIND_TAB = 'Find';
+	private static final String FIND_TAB = 'Record_Finder';
 	private static final String SAVED_QUERY_STATE = 'savedQueryId';
 
 	/** The page: the templates, the segments, and what the export and Find links need. */

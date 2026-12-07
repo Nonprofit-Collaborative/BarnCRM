@@ -135,7 +135,7 @@ export default class ProgramDashboard extends NavigationMixin(LightningElement) 
     { label: LAST_12_MONTHS, value: 'last12Months' }
   ];
 
-  icons = { dashboard: iconFor('Programs_Dashboard') };
+  icons = { dashboard: iconFor('Programs_Home') };
 
   period = DEFAULT_PERIOD;
   dashboard;

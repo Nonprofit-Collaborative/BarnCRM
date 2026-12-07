@@ -13,7 +13,7 @@ public with sharing class DataHygieneController {
 		'Core_DataHygiene_CheckFailed'
 	);
 
-	private static final String FIND_TAB = 'Find';
+	private static final String FIND_TAB = 'Record_Finder';
 	private static final String SAVED_QUERY_STATE = 'savedQueryId';
 
 	/**

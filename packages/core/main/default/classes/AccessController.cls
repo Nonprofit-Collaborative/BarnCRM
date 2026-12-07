@@ -338,7 +338,7 @@ public with sharing class AccessController {
 			return null;
 		}
 		return '/lightning/n/' +
-			NamespaceUtil.qualify('Data_Hygiene') +
+			NamespaceUtil.qualify('Org_Optimizer') +
 			'?' +
 			NamespaceUtil.stateKey('section') +
 			'=accessExplorer';

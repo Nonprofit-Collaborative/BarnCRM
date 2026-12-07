@@ -110,7 +110,7 @@ export default class FundersBoard extends NavigationMixin(LightningElement) {
     name: NAME
   };
 
-  icon = iconFor('Funders_Board');
+  icon = iconFor('Grants_Home');
 
   board;
   errorMessage;

@@ -28,7 +28,7 @@
   </values>
   <values>
     <field>Admin_Tabs__c</field>
-    <value xsi:type="xsd:string">Data_Hygiene:Org Optimizer</value>
+    <value xsi:type="xsd:string">Org_Optimizer:Org Optimizer</value>
   </values>
   <values>
     <field>Probe_Object__c</field>

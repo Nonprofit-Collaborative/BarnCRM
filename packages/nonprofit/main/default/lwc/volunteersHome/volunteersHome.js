@@ -12,7 +12,7 @@ import { pageReferenceFor, toTiles } from './volunteersHomeModel';
 import LOADING from '@salesforce/label/c.Core_AccessExplorer_Loading';
 
 /** Core's Import tab, opened by name: the first-run panel's second action. */
-const IMPORT_TAB = 'Import';
+const IMPORT_TAB = 'Super_Importer';
 
 // The name comes from a schema import, so the query works with any namespace.
 const JOB_OBJECT = VOLUNTEER_JOB.objectApiName;

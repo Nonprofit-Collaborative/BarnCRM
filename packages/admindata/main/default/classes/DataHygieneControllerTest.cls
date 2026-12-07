@@ -95,7 +95,11 @@ private class DataHygieneControllerTest {
 			Assert.isNotNull(first.savedQueryId, 'The saved query is returned for the Find tab.');
 			Assert.areEqual(first.savedQueryId, second.savedQueryId, 'Opening again reuses it.');
 			Assert.areEqual(saved.Name, second.savedQueryName, 'Its name, for the page to show.');
-			Assert.areEqual(NamespaceUtil.qualify('Find'), second.findTabApiName, 'The Find tab, with any namespace.');
+			Assert.areEqual(
+				NamespaceUtil.qualify('Record_Finder'),
+				second.findTabApiName,
+				'The Find tab, with any namespace.'
+			);
 			Assert.areEqual(
 				NamespaceUtil.stateKey('savedQueryId'),
 				second.stateKey,

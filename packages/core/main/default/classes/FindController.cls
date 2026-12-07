@@ -433,7 +433,7 @@ public with sharing class FindController {
 		page.exportPageSize = QueryCompiler.EXPORT_PAGE_SIZE;
 		page.canBulkUpdate = BulkUpdateController.hasPermission();
 		page.canBulkDelete = BulkDeleteController.hasPermission();
-		page.superTransformerTab = NamespaceUtil.qualify('Bulk_Update');
+		page.superTransformerTab = NamespaceUtil.qualify('Bulk_Editor');
 		page.superTransformerStateKey = NamespaceUtil.stateKey('start');
 		// The person's own first, read on their own, so other people's shared queries never
 		// push one of theirs past the cap; others fill what is left of it.

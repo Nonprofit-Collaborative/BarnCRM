@@ -58,7 +58,7 @@ const AUTOMATIC_ACCESS_GUIDE =
   'https://github.com/Nonprofit-Collaborative/BarnCRM/blob/main/docs/admin-guide/automatic-access.md';
 // The tabs Getting Started opens, by page reference rather than by URL, so the links keep
 // working on the mobile app and once a namespace is assigned.
-const IMPORT_TAB = 'Import';
+const IMPORT_TAB = 'Super_Importer';
 const SAMPLE_DATA_TAB = 'Sample_Data';
 
 /** Step one, finished only by its own Start BarnCRM button. */

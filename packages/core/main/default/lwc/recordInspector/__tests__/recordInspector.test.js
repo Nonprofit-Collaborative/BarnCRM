@@ -218,7 +218,7 @@ describe('c-record-inspector', () => {
 
     expect(mockNavigate).toHaveBeenCalledWith({
       type: 'standard__navItemPage',
-      attributes: { apiName: 'Find' },
+      attributes: { apiName: 'Record_Finder' },
       state: { c__object: 'Error_Log__c' }
     });
   });

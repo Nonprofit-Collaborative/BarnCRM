@@ -43,7 +43,7 @@ public with sharing class ConnectorWhereUsedExtension implements WhereUsedExtens
 			if (!reference.getParts().isEmpty()) {
 				found.add(
 					reference.withBreaks(BarnHelp.text('Connector', 'Connector_WhereUsed_Breaks'))
-						.withEdit('Super_Connector', new Map<String, String>{ 'recipe' => recipe.Id })
+						.withEdit('Integration_Builder', new Map<String, String>{ 'recipe' => recipe.Id })
 				);
 			}
 		}

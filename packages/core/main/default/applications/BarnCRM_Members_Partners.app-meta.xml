@@ -17,7 +17,7 @@
   <isNavTabPersistenceDisabled>false</isNavTabPersistenceDisabled>
   <label>BarnCRM Members and Partners</label>
   <navType>Console</navType>
-  <tabs>Corporate_Hub</tabs>
+  <tabs>Governance_Hub</tabs>
   <tabs>Board__c</tabs>
   <tabs>Board_Meeting__c</tabs>
   <tabs>standard-report</tabs>
@@ -25,7 +25,7 @@
   <uiType>Lightning</uiType>
   <workspaceConfig>
     <mappings>
-      <tab>Corporate_Hub</tab>
+      <tab>Governance_Hub</tab>
     </mappings>
     <mappings>
       <tab>Board__c</tab>

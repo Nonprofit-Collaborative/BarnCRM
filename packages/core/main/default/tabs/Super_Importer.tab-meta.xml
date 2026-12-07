@@ -4,7 +4,7 @@
     Load a spreadsheet of people, households and organizations, preview exactly what it would do,
     and then commit it.
   </description>
-  <flexiPage>Import</flexiPage>
+  <flexiPage>Super_Importer</flexiPage>
   <label>Super Importer</label>
   <motif>Custom18: Form</motif>
 </CustomTab>

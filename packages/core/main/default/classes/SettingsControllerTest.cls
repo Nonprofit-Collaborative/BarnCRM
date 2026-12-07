@@ -249,7 +249,7 @@ private class SettingsControllerTest {
 					Section__c = SettingSections.HOUSEHOLDS,
 					Module__c = 'Core',
 					Data_Type__c = 'Component',
-					Navigation_Target__c = 'Data_Hygiene',
+					Navigation_Target__c = 'Org_Optimizer',
 					Navigation_Label__c = 'Org Optimizer',
 					Sort_Order__c = 1
 				)
@@ -265,7 +265,7 @@ private class SettingsControllerTest {
 			}
 			Assert.isNotNull(row, 'The row arrives');
 			Assert.areEqual(
-				NamespaceUtil.qualify('Data_Hygiene'),
+				NamespaceUtil.qualify('Org_Optimizer'),
 				row.navigationTarget,
 				'It names the tab it opens, qualified'
 			);

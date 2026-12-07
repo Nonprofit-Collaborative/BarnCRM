@@ -3,7 +3,7 @@
 const { test, expect, skipUnlessInOrg } = require('../fixtures');
 const { today, waitFor } = require('../lib/workflow');
 
-const APP = 'BarnCRM_Funders';
+const APP = 'BarnCRM_Grants';
 
 test('Funders: move a grant to Applied on the Grant Pipeline', async ({
   sf,

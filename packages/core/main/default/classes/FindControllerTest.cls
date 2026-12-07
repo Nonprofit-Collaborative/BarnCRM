@@ -275,7 +275,7 @@ private class FindControllerTest {
 				);
 				FindController.FindPage page = FindController.getPage();
 				System.Assert.areEqual(
-					NamespaceUtil.qualify('Bulk_Update'),
+					NamespaceUtil.qualify('Bulk_Editor'),
 					page.superTransformerTab,
 					'Change Records opens the Bulk Editor tab'
 				);

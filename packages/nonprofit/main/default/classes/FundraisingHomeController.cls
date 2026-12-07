@@ -106,7 +106,7 @@ public with sharing class FundraisingHomeController {
 			);
 			thank.badgeStatus = 'due';
 			thank.objectApiName = Schema.SObjectType.Gift__c.getName();
-			thank.tabName = NamespaceUtil.qualify('Acknowledgments');
+			thank.tabName = NamespaceUtil.qualify('Thank_Yous');
 			addIfCounted(tiles, thank);
 		}
 		if (Schema.SObjectType.Scheduled_Payment__c.isAccessible()) {
