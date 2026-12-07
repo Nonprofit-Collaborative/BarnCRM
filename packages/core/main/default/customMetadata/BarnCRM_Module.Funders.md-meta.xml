@@ -7,6 +7,10 @@
     <value xsi:type="xsd:string">Nonprofit</value>
   </values>
   <values>
+    <field>Requires__c</field>
+    <value xsi:nil="true" />
+  </values>
+  <values>
     <field>Package_Folder__c</field>
     <value xsi:type="xsd:string">nonprofit</value>
   </values>
