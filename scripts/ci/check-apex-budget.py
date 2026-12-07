@@ -112,8 +112,9 @@ CAPS = {
     # actions, the recipe clock (lane heartbeat, Schedule and Record Change triggers, retries
     # with backoff and auto-pause), Load Rows with an Import Template, webhooks in and out, the
     # App Poll trigger, the erasure path, the backup destination and storage services, and the
-    # full administrator check.
-    "connector": 271_000,
+    # full administrator check. Its object names (Integration_Builder_Recipe__c and the rest)
+    # match the product's labels.
+    "connector": 272_000,
     # Admin and Data Management: Org Optimizer (the page's badge controller, every section's
     # controllers and services, the archive and backup chains, the archive viewer and restore,
     # similar-name pairing, Auto-Merge and Merge Records); Advanced Reporting (one query service

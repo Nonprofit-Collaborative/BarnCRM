@@ -20,10 +20,10 @@ public with sharing class DataProtectedFields {
 	 */
 	private static final Set<String> BOOKKEEPING = new Set<String>{
 		'import_template__c',
-		'import_batch__c',
+		'data_job__c',
 		'import_row__c',
 		'import_journal__c',
-		'merge_journal__c',
+		'job_run__c',
 		'message_log__c',
 		'error_log__c',
 		'barncrm_settings__c',
@@ -85,7 +85,7 @@ public with sharing class DataProtectedFields {
 	 * the sample data marks, and what the household automation writes.
 	 */
 	private static final Set<String> KEPT_BY_THE_PACKAGE = new Set<String>{
-		'created_by_import_batch__c',
+		'created_by_data_job__c',
 		'sample_data__c',
 		'sample_data_key__c',
 		'custom_name__c',

@@ -49,7 +49,7 @@ public with sharing class RollupDefinitionGuard {
 		'automation_setting__c',
 		'duplicate_dismissal__c',
 		'error_log__c',
-		'import_batch__c',
+		'data_job__c',
 		'import_journal__c',
 		'import_row__c',
 		'import_template__c',

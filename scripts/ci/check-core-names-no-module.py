@@ -145,7 +145,9 @@ def string_literals(source):
 def check_apex(names, problems):
     field_names = {name for _, name in names["field"]}
     static = word_pattern(names["class"] | names["object"] | field_names | names["label"])
-    in_literals = word_pattern(names["object"] | names["app"] | names["permission set"])
+    # A module tab may share its name with a module permission set (Org_Optimizer); Core names
+    # tabs in literals on purpose (NamespaceUtil.qualify), so such a name reads as the tab.
+    in_literals = word_pattern(names["object"] | names["app"] | (names["permission set"] - names["tab"]))
     for path in sorted(files(CORE, "*.cls") + files(CORE, "*.trigger")):
         source = open(path, encoding="utf-8").read()
         if static:

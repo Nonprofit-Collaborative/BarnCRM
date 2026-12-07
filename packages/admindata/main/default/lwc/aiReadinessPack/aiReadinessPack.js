@@ -57,7 +57,7 @@ const PERSON_OBJECTS = new Set(['contact', 'lead']);
 const NAMED_FIELDS = Object.freeze({
   contact: new Set(['preferred_name__c', 'emergency_contact_name__c']),
   account: new Set(['preferred_name__c', 'emergency_contact_name__c']),
-  merge_journal__c: new Set(['merged_name__c']),
+  job_run__c: new Set(['merged_name__c']),
   import_row__c: new Set(['person_1_name_key__c', 'person_2_name_key__c']),
   tribute__c: new Set(['honoree_name__c', 'notification_recipient_name__c'])
 });

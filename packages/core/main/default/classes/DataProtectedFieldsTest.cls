@@ -176,7 +176,7 @@ private class DataProtectedFieldsTest {
 			Assert.isFalse(accountFields.contains('name'), 'An account name is not kept as such.');
 			Assert.isFalse(contactFields.contains('email'), 'Nor an email.');
 			Assert.isTrue(
-				DataProtectedFields.isProtected(Contact.SObjectType, ' CREATED_BY_IMPORT_BATCH__C '),
+				DataProtectedFields.isProtected(Contact.SObjectType, ' CREATED_BY_DATA_JOB__C '),
 				'Asked ignoring case and spaces.'
 			);
 			Assert.isFalse(DataProtectedFields.isProtected(Contact.SObjectType, ''), 'Nothing named.');
