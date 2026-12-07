@@ -254,7 +254,7 @@ private class ConnectorWebhooksTest {
 				WHERE ParentId = :guest.Id
 				WITH SYSTEM_MODE
 			]) {
-				objects.add(row.SobjectType.substringAfter('Connector_'));
+				objects.add(row.SobjectType.substringAfter('Integration_Builder_'));
 				Assert.isTrue(row.PermissionsCreate, 'Create on the start event (Read comes with it).');
 				Assert.isFalse(row.PermissionsEdit || row.PermissionsDelete, 'Nothing else.');
 				Assert.isTrue(row.SobjectType.endsWith('__e'), 'Platform events only: ' + row.SobjectType);

@@ -47,7 +47,12 @@ private class DonorScoreServiceTest {
 			Assert.areEqual(5, saved.RFM_Monetary_Score__c, '6000 reaches 5000.');
 			Assert.areEqual(15, saved.RFM_Score__c, 'The three scores added.');
 			Assert.areEqual('Champion', saved.RFM_Segment__c, 'Recent, often, generous.');
-			Assert.areEqual(30, saved.Days_Since_Last_Gift__c, 'The formula counts the days.');
+			// The formula's TODAY() and the organization's date (OrgDate) are a day apart for a few
+			// hours each night, when the formula's day has already turned and the organization's has not.
+			Assert.isTrue(
+				new Set<Decimal>{ 30, 31 }.contains(saved.Days_Since_Last_Gift__c),
+				'The formula counts the days: ' + saved.Days_Since_Last_Gift__c
+			);
 		}
 	}
 
