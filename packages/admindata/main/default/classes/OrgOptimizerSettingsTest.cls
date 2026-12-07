@@ -1,6 +1,6 @@
 /**
  * The Org Optimizer module's Settings rows: its thresholds sit in their own Org Optimizer
- * section, not under General, and the Health and Error Log sections each open their own tab.
+ * section, not under General, and the Org Checkup and Error Log sections each open their own tab.
  */
 @IsTest(testFor='ApexClass:SettingsController')
 private class OrgOptimizerSettingsTest {
@@ -55,7 +55,7 @@ private class OrgOptimizerSettingsTest {
 			for (Set<String> inSection : shown.values()) {
 				all.addAll(inSection);
 			}
-			Assert.isTrue(all.contains('Health_Check_Optimizer_Link'), 'Health opens Org Checkup');
+			Assert.isTrue(all.contains('Health_Check_Optimizer_Link'), 'Org Checkup opens its page');
 			Assert.isTrue(all.contains('Error_Log_Page'), 'Error Log opens its tab');
 		}
 	}
