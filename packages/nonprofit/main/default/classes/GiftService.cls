@@ -115,10 +115,12 @@ public with sharing class GiftService {
 
 	/**
 	 * A gift saved with no date is a gift that arrived today, which is what staff mean when
-	 * they leave the field empty during a fast entry session.
+	 * they leave the field empty during a fast entry session. "Today" is the organization's
+	 * date, not the saving person's, so a gift entered late in the evening lands on the same
+	 * day for everyone.
 	 */
 	public static void defaultGiftDates(List<Gift__c> gifts) {
-		Date today = Date.today();
+		Date today = OrgDate.today();
 		for (Gift__c gift : gifts) {
 			if (gift.Gift_Date__c == null) {
 				gift.Gift_Date__c = today;
