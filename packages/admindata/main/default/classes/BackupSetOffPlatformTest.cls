@@ -99,7 +99,7 @@ private class BackupSetOffPlatformTest {
 
 			install(null);
 			BackupSetService.Panel page = BackupSetController.setSchedule(query.Id, 'daily', null, null, 'offPlatform');
-			Assert.isTrue(page.destination.available, 'Offered once installed');
+			Assert.isTrue(page.destination.isAvailable(), 'Offered once installed');
 			Assert.areEqual('offPlatform', page.sets[0].destination, 'Saved on the set');
 		}
 	}

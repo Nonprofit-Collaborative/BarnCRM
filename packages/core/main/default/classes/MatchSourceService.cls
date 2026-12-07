@@ -653,6 +653,7 @@ public with sharing class MatchSourceService {
 	}
 
 	/** Trimmed and lower case; null unless it looks like an email. */
+	@NamespaceAccessible
 	public static String email(String value) {
 		String trimmed = value == null ? '' : value.trim().toLowerCase();
 		return trimmed.contains('@') ? trimmed : null;
@@ -662,6 +663,7 @@ public with sharing class MatchSourceService {
 	 * Digits only. An 11 digit number starting 1 loses the 1, so a North American number
 	 * written with its country code compares equal to the same number without it.
 	 */
+	@NamespaceAccessible
 	public static String phone(String value) {
 		String digits = value == null ? '' : value.replaceAll('[^0-9]', '');
 		if (digits.length() == 11 && digits.startsWith('1')) {

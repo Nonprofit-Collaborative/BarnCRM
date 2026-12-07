@@ -62,7 +62,7 @@ private class ArchiveErasureTest {
 			BigObjectArchiveJob.queuedForTest = new List<Object>();
 			List<PersonErasure.Change> changes = new ArchiveErasureExtension().erase(Id.valueOf(PERSON));
 			System.Assert.areEqual(1, changes.size(), 'Reported as counted');
-			System.Assert.areEqual(PersonErasure.DELETED, changes[0].action, 'Deleted');
+			System.Assert.areEqual(PersonErasure.DELETED, changes[0].getAction(), 'Deleted');
 			System.Assert.isTrue(
 				new ArchiveErasureExtension().fieldsToKeep(Contact.SObjectType).isEmpty(),
 				'Keeps nothing'
