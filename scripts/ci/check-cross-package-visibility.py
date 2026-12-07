@@ -55,6 +55,11 @@ def _member_targets(index, owner, name, called=True):
     if out and not called:
         return out
     members = [m for m in owner.members.get(name.lower(), []) if isinstance(m, av.Member)]
+    # A call reaches a method and a bare name a field, even when both share a name in another
+    # case (`MatchSourceService.email(...)` against the constant `EMAIL`).
+    kinded = [m for m in members if (m.kind == "method") == called]
+    if kinded:
+        members = kinded
     if members:
         ok = any(av.member_visible(owner, m) for m in members)
         out.append((f"{owner.qualified}.{members[0].name}", ok, None))
@@ -124,7 +129,8 @@ def references(index, name):
             if t is None or var.lower() in av.NOT_TYPES:
                 continue
             for use in re.finditer(r"(?<![\w.])" + re.escape(var) + r"\s*\.\s*(\w+)", text):
-                for qualified, ok, _ in _member_targets(index, t, use.group(1)):
+                called = text[use.end(1) :].lstrip().startswith("(")
+                for qualified, ok, _ in _member_targets(index, t, use.group(1), called):
                     found.append((_line(text, use.start()), qualified, ok))
     return found
 
