@@ -12,14 +12,12 @@
  * a trigger), and a refused delete carries the platform's reason back to the caller.
  *
  * Callers: `SampleDataFile.RemoveStages` (every JSON module set), Core's people removal
- * (`SampleDataRemoveStages`), and the Giving and Volunteers removals.
+ * (`SampleDataRemoveStages`).
  */
-@NamespaceAccessible
 public without sharing class SampleDataRemover {
 	private static final String TRACKING_FIELD = 'SAMPLE_DATA__C';
 
 	/** How many rows match a module's sample condition; 0 when the object is not installed. */
-	@NamespaceAccessible
 	public static Integer count(String objectName, String condition) {
 		if (!allowed(objectName, condition)) {
 			return 0;
@@ -37,7 +35,6 @@ public without sharing class SampleDataRemover {
 	 * semi-join is already a plain AND list (SOQL allows it only at the top level); any other is
 	 * wrapped so an OR in it stays apart from the kept rows.
 	 */
-	@NamespaceAccessible
 	public static List<Id> ids(String objectName, String condition, Set<Id> leaveOut, Integer chunk) {
 		List<Id> found = new List<Id>();
 		if (!allowed(objectName, condition)) {
@@ -61,7 +58,6 @@ public without sharing class SampleDataRemover {
 	 * refused row stays and its result says why; with true the first refusal throws, as the
 	 * Giving removal expects.
 	 */
-	@NamespaceAccessible
 	public static List<Database.DeleteResult> remove(List<Id> recordIds, Boolean allOrNone) {
 		requirePermission();
 		if (recordIds == null || recordIds.isEmpty()) {
@@ -71,7 +67,6 @@ public without sharing class SampleDataRemover {
 	}
 
 	/** The Name of each record, for the Warning that lists what removal kept. */
-	@NamespaceAccessible
 	public static Map<Id, String> names(String objectName, Set<Id> recordIds) {
 		requirePermission();
 		Map<Id, String> byId = new Map<Id, String>();

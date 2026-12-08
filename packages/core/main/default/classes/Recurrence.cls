@@ -53,7 +53,6 @@ public with sharing class Recurrence {
 	 * On day `dayOfMonth` (1 to 31) of every `everyN`th month from Start Date's month; a month
 	 * shorter than that day uses its last day (the 31st becomes 30 April and 28 or 29 February).
 	 */
-	@NamespaceAccessible
 	public static Rule monthlyOnDay(Date startDate, Date endDate, Integer everyN, Integer dayOfMonth) {
 		return new Rule(MONTHLY_ON_DAY, startDate, endDate, everyN, null, dayOfMonth, null);
 	}
@@ -62,7 +61,6 @@ public with sharing class Recurrence {
 	 * On the `nth` (1 to 5, or `LAST`) `weekday` of every `everyN`th month from Start Date's
 	 * month. A month with no fifth such weekday has no day.
 	 */
-	@NamespaceAccessible
 	public static Rule monthlyOnWeekday(Date startDate, Date endDate, Integer everyN, Integer nth, Integer weekday) {
 		return new Rule(MONTHLY_ON_WEEKDAY, startDate, endDate, everyN, new Set<Integer>{ weekday }, null, nth);
 	}
@@ -177,7 +175,6 @@ public with sharing class Recurrence {
 		 * Ends the pattern after `count` days counted from Start Date (End Date still applies
 		 * when it comes first); a count below 1 leaves no day. Returns this rule.
 		 */
-		@NamespaceAccessible
 		public Rule endAfter(Integer count) {
 			occurrences = count;
 			return this;

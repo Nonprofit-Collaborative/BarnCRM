@@ -255,7 +255,6 @@ public with sharing class NamespaceUtil {
 	 * the prefix goes in without its `__` (dynamic-apex.md section 3). Every "find the module's
 	 * class by name" seam resolves through this one place.
 	 */
-	@NamespaceAccessible
 	public static Type resolveType(String className) {
 		if (String.isBlank(className)) {
 			return null;

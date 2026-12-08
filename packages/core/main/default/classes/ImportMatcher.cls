@@ -523,7 +523,6 @@ public with sharing class ImportMatcher {
 	 * value. Empty when the object has no external identifier, which is what makes the
 	 * External ID rule refuse rather than match everything to nothing.
 	 */
-	@NamespaceAccessible
 	public static Map<String, Id> byExternalId(Schema.SObjectType type, Set<String> values) {
 		return byMatchField(type, externalIdField(type), values, null);
 	}

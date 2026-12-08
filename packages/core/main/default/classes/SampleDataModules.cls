@@ -139,7 +139,6 @@ public with sharing class SampleDataModules {
 	 * module's records point at the ones loaded before them. A Core feature's set is removed
 	 * whether the feature is on or off.
 	 */
-	@NamespaceAccessible
 	public static void startRemoval() {
 		removeFrom(present().size() - 1);
 	}
@@ -149,7 +148,6 @@ public with sharing class SampleDataModules {
 	 * Called by a module removal's own last stage, so Core does not need to know which modules
 	 * exist.
 	 */
-	@NamespaceAccessible
 	public static void removeAfter(String moduleName) {
 		List<SampleDataModule> modules = present();
 		for (Integer index = 0; index < modules.size(); index++) {

@@ -7,7 +7,6 @@
  * component. A fix itself runs in Core's `HealthCheckFixes`, which a module's tests call to press
  * a fix the module owns.
  */
-@NamespaceAccessible
 public with sharing class HealthCheckController {
 	/**
 	 * The whole report: findings, org shape, current and recommended mode.

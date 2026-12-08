@@ -8,9 +8,7 @@
  * viewer's own access, so it is what a report on them shows. A viewer who cannot read board
  * members, and a record with no current seat, gets no card.
  */
-@NamespaceAccessible
 public with sharing class CorporateHubRecordGlanceExtension implements RecordGlanceExtension {
-	@NamespaceAccessible
 	public CorporateHubRecordGlanceExtension() {
 		// Built by name from Core (RecordGlanceExtensions), so it needs a public constructor.
 	}
