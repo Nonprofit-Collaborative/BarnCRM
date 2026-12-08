@@ -378,6 +378,8 @@ private class VolunteerSampleDataTest {
 			SampleDataModules.moduleOverride = new List<SampleDataModule>{ new StubModule(), module() };
 
 			removeEverything().finish();
+			// The Warning is published as an event; deliver it before reading the log.
+			Test.getEventBus().deliver();
 
 			Assert.areEqual(
 				0,

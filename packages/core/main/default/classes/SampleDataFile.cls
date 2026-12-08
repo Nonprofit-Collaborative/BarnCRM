@@ -148,10 +148,10 @@ public with sharing class SampleDataFile implements SampleDataModule {
 	}
 
 	private List<Object> listOf(String name) {
-		return listOf(root().get(name));
+		return listIn(root().get(name));
 	}
 
-	private static List<Object> listOf(Object value) {
+	private static List<Object> listIn(Object value) {
 		return value == null ? new List<Object>() : (List<Object>) value;
 	}
 
@@ -256,7 +256,7 @@ public with sharing class SampleDataFile implements SampleDataModule {
 	/** How many stages a step takes: one, or one per `chunk` of its records. */
 	private static Integer chunks(Map<String, Object> step) {
 		Integer size = toInteger(step.get('chunk'));
-		return size == 0 ? 1 : Math.max(1, (listOf(step.get('records')).size() + size - 1) / size);
+		return size == 0 ? 1 : Math.max(1, (listIn(step.get('records')).size() + size - 1) / size);
 	}
 
 	/**
@@ -285,7 +285,7 @@ public with sharing class SampleDataFile implements SampleDataModule {
 		if (type == null || !type.getDescribe().isCreateable() || !settingAllows(step)) {
 			return inserted;
 		}
-		List<Object> records = listOf(step.get('records'));
+		List<Object> records = listIn(step.get('records'));
 		Integer size = toInteger(step.get('chunk'));
 		Integer last = size == 0 ? records.size() : Math.min(records.size(), size * chunk + size);
 		List<SObject> rows = new List<SObject>();
@@ -503,7 +503,7 @@ public with sharing class SampleDataFile implements SampleDataModule {
 				Map<String, Object> entry = (Map<String, Object>) entries[index];
 				String objectName = (String) entry.get('object');
 				String condition = (String) entry.get('where');
-				for (Object raw : keepRead.add(index) ? listOf(entry.get('keep')) : new List<Object>()) {
+				for (Object raw : keepRead.add(index) ? listIn(entry.get('keep')) : new List<Object>()) {
 					Map<String, Object> keep = (Map<String, Object>) raw;
 					String clause = '(' + condition + ') AND ' + keep.get('where');
 					for (Id recordId : SampleDataRemover.ids(objectName, clause, null, 10000)) {

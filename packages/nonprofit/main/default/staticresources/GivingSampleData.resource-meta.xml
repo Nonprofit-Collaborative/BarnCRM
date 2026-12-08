@@ -3,9 +3,7 @@
   <cacheControl>Private</cacheControl>
   <contentType>application/json</contentType>
   <description>
-    Sample data, Giving half: funds, appeals, three years of gifts, pledges, recurring
-    commitments, soft credits and tributes, loaded by Core's SampleDataFile with
-    GivingSampleDataHooks. Regenerate with
-    scripts/data/generate-sample-data.py.
+    Fundraising sample data: funds, appeals, three years of gifts, pledges, soft credits and
+    tributes, loaded by SampleDataFile. Regenerate with scripts/data/generate-sample-data.py.
   </description>
 </StaticResource>
