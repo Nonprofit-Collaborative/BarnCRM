@@ -1,11 +1,12 @@
 /**
- * What a module package implements so its own sample records load and remove with Core's.
+ * One module's sample set as Core's load and removal see it, so its records load and remove
+ * with Core's.
  *
- *
- * Core cannot compile against Giving, Volunteers or any other module, so it
- * cannot insert a gift or count one. It does not need to: a module that ships sample data
- * implements this interface, Core finds the class by name at runtime the way the trigger
- * dispatcher finds a handler, and asks it these five questions.
+ * Core cannot compile against Giving, Volunteers or any other module. It does not need to: a
+ * module ships its set as a JSON static resource, and SampleDataFile, which implements this
+ * interface, loads, counts and removes it; a module's own verbs are reached through its
+ * SampleDataHook. Core's tests stand their own implementations in (SampleDataModules
+ * moduleOverride).
  *
  * The contract each implementation has to keep:
  *

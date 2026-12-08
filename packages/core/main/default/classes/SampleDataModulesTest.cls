@@ -1,8 +1,8 @@
 /**
  * Tests the module extension point of the sample data loader.
  *
- * Core cannot compile against a module package, so the real implementation (Giving) cannot
- * be referenced here. The tests inject stub modules through the @TestVisible override and
+ * Core cannot compile against a module package, so a module's real set (a JSON file Core loads)
+ * is not assumed here. The tests inject stub modules through the @TestVisible override and
  * assert what Core does with them: it starts the first one, it starts the one after a named
  * module, and it asks each of them for its own count and its own removal.
  */
@@ -244,37 +244,6 @@ private class SampleDataModulesTest {
 				'the module supplies the wording, so Core never names a gift'
 			);
 			System.assertEquals(709, counts[0].recordCount);
-		}
-	}
-
-	@IsTest
-	static void aClassOfTheWrongShapeIsLeftOutAndLogged() {
-		System.runAs(TestUsers.adminWithInstalledModules()) {
-			// A real class with a no-argument constructor that is not a SampleDataModule.
-			SampleDataModule module = SampleDataModules.resolve('SampleDataModules');
-			Test.getEventBus().deliver();
-
-			System.assertEquals(null, module, 'only a class that implements the interface is used');
-			System.assertEquals(
-				1,
-				[SELECT COUNT() FROM Error_Log__c WHERE Context__c = 'SampleDataModules.resolve'],
-				'a module shipped in the wrong shape is written to the Error Log'
-			);
-		}
-	}
-
-	@IsTest
-	static void aModuleThatIsNotInstalledIsNotAnError() {
-		System.runAs(TestUsers.adminWithInstalledModules()) {
-			SampleDataModule module = SampleDataModules.resolve('NoSuchSampleDataModuleFu3');
-			Test.getEventBus().deliver();
-
-			System.assertEquals(null, module, 'a module that is not installed contributes nothing');
-			System.assertEquals(
-				0,
-				[SELECT COUNT() FROM Error_Log__c WHERE Context__c = 'SampleDataModules.resolve'],
-				'an org without the module is the ordinary case, not an error'
-			);
 		}
 	}
 

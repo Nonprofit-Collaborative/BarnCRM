@@ -52,7 +52,8 @@ HouseholdDependentsExtension: GivingHouseholdDependentsExtension
 FormAttachmentExtension: GivingDonationPage
 PublicPageExtension: GivingDonationPage
 PortalActionExtension: GivingPortalPayments
-DocumentTemplateProvider: GivingDocumentTemplates</value>
+DocumentTemplateProvider: GivingDocumentTemplates
+SampleDataHook: GivingSampleDataHooks</value>
   </values>
   <values>
     <field>Quick_Links__c</field>

@@ -1,10 +1,11 @@
 /**
  * The module sample data sets installed in this org, in load order.
  *
- * Core names each module's implementation as a string and resolves it with `Type.forName`,
- * which is the package's cross-package mechanism for calling into a package Core cannot compile
- * against. A module that is not installed simply does not resolve, and every caller here
- * copes with the empty list.
+ * Each module ships its set as a JSON static resource that Core loads itself (SampleDataFile),
+ * named in MODULE_CLASS_NAMES below, so Core never compiles against a module. A module that is
+ * not installed has no such resource and simply does not resolve, and every caller here copes
+ * with the empty list. What a set needs its module's own Apex for (a verb, a value only the
+ * module can work out) goes through that module's registered SampleDataHook.
  *
  * Loading is one module at a time on purpose. Core's stage batch finishes by starting the
  * first module, and each module's own load finishes by calling `startAfter` with its name,
@@ -17,9 +18,8 @@
 @NamespaceAccessible
 public with sharing class SampleDataModules {
 	/**
-	 * Module sample data sets in load order: a JSON static resource of this name that Core
-	 * loads (SampleDataFile), or a class of this name that is public, `@NamespaceAccessible`,
-	 * has a no-argument constructor, and implements SampleDataModule.
+	 * Module sample data sets in load order, each the name of the JSON static resource Core loads
+	 * (SampleDataFile). Tests stand their own SampleDataModule in through moduleOverride.
 	 */
 	private static final List<String> MODULE_CLASS_NAMES = new List<String>{
 		'CoreSampleData',
@@ -103,7 +103,7 @@ public with sharing class SampleDataModules {
 				continue;
 			}
 			if (!found.containsKey(className)) {
-				found.put(className, resolve(className));
+				found.put(className, SampleDataFile.find(className));
 			}
 			SampleDataModule module = found.get(className);
 			if (module != null) {
@@ -224,23 +224,5 @@ public with sharing class SampleDataModules {
 			return;
 		}
 		modules[index].enqueueLoad();
-	}
-
-	/**
-	 * One module class as an instance, or null when the package is not installed, the class
-	 * is not reachable, or it does not implement the interface. A module that is not installed
-	 * is not an error: an org without Giving is the ordinary case. One that cannot be built,
-	 * or is the wrong shape, is logged, because it means a package shipped a broken module.
-	 */
-	@TestVisible
-	private static SampleDataModule resolve(String className) {
-		SampleDataModule module = (SampleDataModule) NamespaceUtil.build(
-			className,
-			SampleDataModule.class,
-			'SampleDataModules.resolve'
-		);
-		// A module that ships its set as JSON has a static resource of that name instead,
-		// which Core loads itself.
-		return module != null ? module : SampleDataFile.find(className);
 	}
 }

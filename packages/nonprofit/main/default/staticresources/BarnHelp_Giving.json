@@ -285,8 +285,6 @@
     "Giving_NightlyJobs_OverdueSummaryFormat": "Marked {0} payments Overdue.",
     "Giving_NightlyJobs_RunFailed": "The run failed. The reason is in the Error Log.",
     "Giving_NightlyJobs_TopUpSummaryFormat": "Extended {0} recurring schedules. {1} chunks could not be extended and are in the Error Log.",
-    "Giving_SampleData_ErrorInvalidData": "The Fundraising sample data file could not be read. Regenerate it with scripts/data/generate-sample-data.py and deploy it again.",
-    "Giving_SampleData_ResourceMissing": "The Fundraising sample data file is not in this org, so the gifts, appeals and funds cannot be loaded. Deploy the GivingSampleData static resource and try again.",
     "Giving_Appeal_ParentCycle": "That parent appeal would create a loop, because this appeal is already above it. Choose a different parent appeal, or leave Parent Appeal empty.",
     "Giving_Fund_DefaultFromSettings": "The default fund is chosen in BarnCRM Settings: choose Fundraising and change Default fund there. Is Default on each fund follows that setting.",
     "Giving_Fund_DefaultNotSaved": "The default fund could not be saved. Nothing was changed. Open BarnCRM Settings, choose Fundraising, and set the default fund there, or ask your BarnCRM admin to check the Error Log.",

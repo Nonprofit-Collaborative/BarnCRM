@@ -15,7 +15,7 @@ at runtime.
 | --- | --- | --- |
 | Fundraising's gift mirror classes, string literals only | Campaign, Opportunity, Gift Transaction and its designations | `CampaignSyncService`, `OpportunityMirrorContext`, `GiftTransactionMirrorSchema` (which also checks the field types it relies on, and which tests point at stand-in objects of the same shape) |
 | Core | Person Account fields (`PersonEmail`, `PersonMailingPostalCode`, `...__pc`) | `ImportMatcher`, `ImportRowProcessor.storedName` |
-| Core | Fundraising behaviour (classes) | `ImportEntityProcessors`, `SampleDataModules`, `ModuleExtensions` |
+| Core | Fundraising behaviour (classes) | `ImportEntityProcessors`, `ModuleExtensions` |
 | Core | Industries, NPSP, Sales Cloud detection | `OrgShapeDetector` |
 
 The shape, from `CampaignSyncService`:
@@ -69,9 +69,9 @@ check has no exemption marker.
 
 Core defines an interface; a dependent package implements it under a known class name; Core
 looks the class up at runtime. `ModuleExtensions` finds every seam a module registers in its
-catalog row (Org Checkup, Setup Assistant, Where Used, the record glance card and the rest),
-and the callers cast what it returns; `ImportEntityProcessors` and `SampleDataModules` share
-the same shape, and `TriggerDispatcher` uses it for registry handlers.
+catalog row (Org Checkup, Setup Assistant, Where Used, the record glance card, a sample data
+file's hook and the rest), and the callers cast what it returns; `ImportEntityProcessors`
+shares the same shape, and `TriggerDispatcher` uses it for registry handlers.
 
 ```apex
 private static HealthCheckExtension resolve() {
@@ -106,7 +106,7 @@ Rules:
 - **Only names the package owns reach `Type.forName`**: a constant, a registry row, or an
   allowlisted map (`ReceiptRendererFactory.PERMITTED_RENDERERS`). Never user input.
 - **Test seams:** `ModuleExtensions.stubForTest` and `catalogOverride` for the catalog seams,
-  and `@TestVisible` overrides (`processorOverride`, `moduleOverride`) for the others, let Core
+  and `@TestVisible` overrides (`processorOverride`) for the others, let Core
   test installed, absent and throwing without the
   other package.
 
@@ -114,7 +114,7 @@ Rules:
 
 - `public` (not `global`), `@NamespaceAccessible`, a public no-argument
   constructor, and the interface. See `GivingHealthCheckExtension`, `GiftImportProcessor`,
-  `GivingSampleData`.
+  `GivingSampleDataHooks`.
 - Every Core member a dependent package calls is `@NamespaceAccessible`: the class, the
   method, the inner class and its constructor. Annotate what is reached, not ahead of need
   (`HealthCheckService` header lists exactly which members). This holds for a module's tests

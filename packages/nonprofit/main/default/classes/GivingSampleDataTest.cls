@@ -1,15 +1,37 @@
 /**
- * Tests the Giving sample data set against a small inline payload injected through
- * the @TestVisible jsonOverride hook, so no test depends on the generated static resource
- * or on its size.
+ * The Fundraising sample set, GivingSampleData.json, loaded and removed by Core's SampleDataFile
+ * with GivingSampleDataHooks. Each test loads the shipped file cut down to the records of a few
+ * sample people (every record whose donor or parent is not among them is left out, as the
+ * loader itself leaves it out), so the records are the real ones and a test inserts a few dozen
+ * gifts rather than seven hundred.
  *
- * The stages are called directly rather than through the queueable chain, because an Apex
- * test context runs only the first job it is given. The sample people the stages look for
- * are created here the way Core's loader creates them: flagged as sample data and carrying
- * the generator key the payload names them by.
+ * The stages are called directly, because an Apex test runs only the first stage of a batch.
+ * The sample people are made the way Core's loader makes them: flagged and keyed, the
+ * organization of the record type the org chose for organizations.
  */
-@IsTest(testFor='ApexClass:GivingSampleData')
+@IsTest(testFor='ApexClass:SampleDataFile, ApexClass:GivingSampleDataHooks')
 private class GivingSampleDataTest {
+	private static final String FILE = 'GivingSampleData';
+
+	/** The sample people whose records the cut-down file keeps; O005 is an organization. */
+	private static final List<String> PERSON_KEYS = new List<String>{
+		'H112-1',
+		'H132-2',
+		'H067-1',
+		'H006-1',
+		'H001-2',
+		'H004-1',
+		'H004-2'
+	};
+	private static final String ORGANIZATION_KEY = 'O005';
+
+	/** What the cut-down file holds for these people. */
+	private static final Integer GIFTS = 33;
+	private static final Integer ALLOCATIONS = 35;
+
+	/** The removal's entries: asks, refunds and matches, gifts, commitments, appeals, funds. */
+	private static final Integer REMOVE_ENTRIES = 6;
+
 	// A store value lasts one transaction, so every test method's transaction sets the record type.
 	static {
 		AccountKindsTestData.useRecordTypeTheUserCanUse();
@@ -17,947 +39,626 @@ private class GivingSampleDataTest {
 
 	@TestSetup
 	static void createTestUser() {
-		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
+		System.runAs(admin()) {
 			AccountKindsTestData.useRecordTypeTheUserCanUse();
 		}
 	}
 
-	private static final String PERSON_KEY = 'H001-1';
-	private static final String SECOND_PERSON_KEY = 'H002-1';
-	private static final String ORGANIZATION_KEY = 'O001';
+	private static User admin() {
+		return TestUsers.adminWith('Fundraising_Admin');
+	}
 
-	/** A household, two people and an organization, flagged and keyed as Core's loader leaves them. */
+	/** The people, each in a household of their own key, and the organization. */
 	private static void insertSamplePeople() {
-		Account household = TestDataFactory.household(
-			new Account(Name = 'The Sample Family', Sample_Data__c = true, Sample_Data_Key__c = 'H001')
-		);
-		// Of the record type the org chose for organizations, as Core's loader makes it: an org
-		// with several Account record types (Person Accounts) otherwise gives the user's default.
-		Account organization = TestDataFactory.organization(
-			AccountKindsTestData.organization('Cedar Valley Foundation')
-		);
+		Map<String, Account> households = new Map<String, Account>();
+		for (String key : PERSON_KEYS) {
+			String householdKey = key.substringBefore('-');
+			households.put(
+				householdKey,
+				TestDataFactory.household(
+					new Account(
+						Name = 'Sample ' + householdKey,
+						Sample_Data__c = true,
+						Sample_Data_Key__c = householdKey
+					)
+				)
+			);
+		}
+		Account organization = TestDataFactory.organization(AccountKindsTestData.organization('Sample Company'));
 		organization.Sample_Data__c = true;
 		organization.Sample_Data_Key__c = ORGANIZATION_KEY;
-		insert new List<Account>{ household, organization };
-		insert new List<Contact>{
-			TestDataFactory.person(
-				new Contact(
-					FirstName = 'Maria',
-					LastName = 'Sample',
-					AccountId = household.Id,
-					Sample_Data__c = true,
-					Sample_Data_Key__c = PERSON_KEY
+		List<Account> accounts = new List<Account>(households.values());
+		accounts.add(organization);
+		insert accounts;
+		List<Contact> people = new List<Contact>();
+		for (String key : PERSON_KEYS) {
+			people.add(
+				TestDataFactory.person(
+					new Contact(
+						FirstName = 'Person',
+						LastName = 'Sample ' + key,
+						AccountId = households.get(key.substringBefore('-')).Id,
+						Sample_Data__c = true,
+						Sample_Data_Key__c = key
+					)
 				)
-			),
-			TestDataFactory.person(
-				new Contact(
-					FirstName = 'David',
-					LastName = 'Sample',
-					AccountId = household.Id,
-					Sample_Data__c = true,
-					Sample_Data_Key__c = SECOND_PERSON_KEY
-				)
-			)
-		};
+			);
+		}
+		insert people;
 	}
 
-	private static Map<String, Object> fund(String name, String code) {
-		return new Map<String, Object>{
-			'key' => name,
-			'name' => name,
-			'accountingCode' => code,
-			'restricted' => name != 'General Fund',
-			'active' => true,
-			'description' => name
-		};
+	/** The shipped file, parsed. */
+	private static Map<String, Object> shipped() {
+		StaticResource resource = [SELECT Body FROM StaticResource WHERE Name = :FILE WITH SYSTEM_MODE LIMIT 1];
+		return (Map<String, Object>) JSON.deserializeUntyped(resource.Body.toString());
 	}
 
-	private static Map<String, Object> appeal(String name, String parent) {
-		return new Map<String, Object>{
-			'key' => name,
-			'name' => name,
-			'parent' => parent,
-			'goal' => 25000,
-			'cost' => 500,
-			'startDaysAgo' => 300,
-			'endDaysAgo' => null,
-			'active' => true,
-			'description' => name
-		};
+	/** The shipped file cut down to the people's records, ready to change before it is used. */
+	private static Map<String, Object> trimmed() {
+		Set<String> people = new Set<String>(PERSON_KEYS);
+		people.add(ORGANIZATION_KEY);
+		Set<String> keys = new Set<String>();
+		Map<String, Object> root = shipped();
+		for (Object rawStep : (List<Object>) root.get('steps')) {
+			Map<String, Object> step = (Map<String, Object>) rawStep;
+			if (step.get('records') == null) {
+				continue;
+			}
+			List<Object> kept = new List<Object>();
+			for (Object rawRecord : (List<Object>) step.get('records')) {
+				Map<String, Object> record = (Map<String, Object>) rawRecord;
+				if (linksResolve(record, people, keys)) {
+					kept.add(record);
+					keys.add((String) record.get('key'));
+				}
+			}
+			step.put('records', kept);
+		}
+		return root;
 	}
 
-	private static Map<String, Object> gift(String key, String donor, Integer daysAgo, Decimal amount, String status) {
-		return new Map<String, Object>{
-			'key' => key,
-			'donor' => donor,
-			'daysAgo' => daysAgo,
-			'amount' => amount,
-			'type' => 'Check',
-			'status' => status,
-			'appeal' => 'Spring Appeal',
-			'acknowledgmentStatus' => 'Acknowledged',
-			'paymentReference' => 'Check 1001',
-			'commitment' => null,
-			'allocations' => new List<Object>{ new Map<String, Object>{ 'fund' => 'General Fund', 'amount' => amount } }
-		};
+	private static Boolean linksResolve(Map<String, Object> record, Set<String> people, Set<String> keys) {
+		for (Object value : record.values()) {
+			if (!(value instanceof Map<String, Object>)) {
+				continue;
+			}
+			Map<String, Object> spec = (Map<String, Object>) value;
+			Boolean missing =
+				(spec.containsKey('sample') && !people.contains((String) spec.get('sample'))) ||
+				(spec.containsKey('ref') && !keys.contains((String) spec.get('ref')));
+			if (missing && spec.get('optional') != true) {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	/** The record of this key in the file, to change before it is used. */
+	private static Map<String, Object> record(Map<String, Object> root, String key) {
+		for (Object rawStep : (List<Object>) root.get('steps')) {
+			for (
+				Object rawRecord : (List<Object>) ((Map<String, Object>) rawStep).get('records') ?? new List<Object>()
+			) {
+				Map<String, Object> record = (Map<String, Object>) rawRecord;
+				if (record.get('key') == key) {
+					return record;
+				}
+			}
+		}
+		return null;
+	}
+
+	private static void use(Map<String, Object> root) {
+		SampleDataFile.useForTest(FILE, JSON.serialize(root));
+	}
+
+	private static void loadEverything() {
+		SampleDataFile.LoadStages stages = new SampleDataFile.LoadStages(FILE);
+		Integer stageCount = stages.stageCount();
+		for (Integer stage = 0; stage < stageCount; stage++) {
+			stages.runStage(stage);
+		}
 	}
 
 	/**
-	 * A payload holding two funds, a parent and child appeal, a pledge, three ordinary
-	 * gifts, a refunded gift with the negative gift that reverses it, one tribute and one
-	 * hand-entered soft credit.
+	 * Every removal stage but the spare one per entry: with nothing kept, the others delete the
+	 * whole set, and one transaction holds the queries of only so many stages.
 	 */
-	private static String buildJson() {
-		Map<String, Object> pledge = new Map<String, Object>{
-			'key' => 'C001',
-			'donor' => PERSON_KEY,
-			'type' => 'Pledge',
-			'frequency' => 'Quarterly',
-			'amount' => 250,
-			'expectedTotal' => 1000,
-			'installmentsPlanned' => 4,
-			'startDaysAgo' => 200,
-			'endDaysAgo' => null,
-			'dayOfMonth' => 1,
-			'status' => 'Active',
-			'fund' => 'General Fund',
-			'appeal' => 'Annual Fund'
-		};
-
-		Map<String, Object> refunded = gift('G0004', PERSON_KEY, 90, 500, 'Refunded');
-		Map<String, Object> reversal = gift('G0005', PERSON_KEY, 60, -500, 'Received');
-		reversal.put('originalGift', 'G0004');
-		reversal.put('refundReason', 'Card charged twice at the gala.');
-		reversal.put(
-			'allocations',
-			new List<Object>{ new Map<String, Object>{ 'fund' => 'General Fund', 'amount' => -500 } }
-		);
-
-		Map<String, Object> tribute = new Map<String, Object>{
-			'gift' => 'G0001',
-			'type' => 'In honor of',
-			'honoreePerson' => SECOND_PERSON_KEY,
-			'recipientPerson' => null,
-			'message' => 'In honour of David Sample, with thanks.'
-		};
-		Map<String, Object> credit = new Map<String, Object>{
-			'gift' => 'G0001',
-			'person' => SECOND_PERSON_KEY,
-			'role' => 'Solicitor',
-			'amount' => 1000
-		};
-
-		Map<String, Object> root = new Map<String, Object>{
-			'funds' => new List<Object>{ fund('General Fund', '4000'), fund('Building Fund', '4100') },
-			'appeals' => new List<Object>{ appeal('Annual Fund', null), appeal('Spring Appeal', 'Annual Fund') },
-			'commitments' => new List<Object>{ pledge },
-			'gifts' => new List<Object>{
-				gift('G0001', PERSON_KEY, 30, 1000, 'Received'),
-				gift('G0002', ORGANIZATION_KEY, 400, 5000, 'Received'),
-				gift('G0003', PERSON_KEY, 800, 75, 'Received'),
-				refunded,
-				reversal
-			},
-			'tributes' => new List<Object>{ tribute },
-			'softCredits' => new List<Object>{ credit }
-		};
-		return JSON.serialize(root);
+	private static void removeEverything() {
+		SampleDataFile.RemoveStages stages = new SampleDataFile.RemoveStages(FILE);
+		Integer stageCount = stages.stageCount() - REMOVE_ENTRIES;
+		for (Integer stage = 0; stage < stageCount; stage++) {
+			stages.runStage(stage);
+		}
 	}
 
+	private static Gift__c gift(String key) {
+		return [
+			SELECT
+				Id,
+				Amount__c,
+				Status__c,
+				Gift_Date__c,
+				Donor_Account__c,
+				Donor_Contact__c,
+				Original_Gift__c,
+				Matched_Gift__c,
+				Refund_Reason__c,
+				Stock_Symbol__c,
+				Stock_Shares__c
+			FROM Gift__c
+			WHERE External_Id__c = :('SAMPLE-' + key)
+			WITH SYSTEM_MODE
+		];
+	}
+
+	private static Integer sampleGifts() {
+		return [SELECT COUNT() FROM Gift__c WHERE Sample_Data__c = TRUE WITH SYSTEM_MODE];
+	}
+
+	private static Integer keptWarnings() {
+		return [SELECT COUNT() FROM Error_Log__c WHERE Context__c = 'SampleDataFile' WITH SYSTEM_MODE];
+	}
+
+	// ------------------------------------------------------------------------- the shipped file
+
 	@IsTest
-	static void testStagesRunInOrderThroughTheStageBatch() {
-		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
-			insertSamplePeople();
-			GivingSampleData.jsonOverride = buildJson();
-			GivingSampleData.LoadStages stages = new GivingSampleData.LoadStages();
+	static void theShippedFileIsTheGivingSetInChunks() {
+		System.runAs(admin()) {
+			SampleDataFile module = SampleDataFile.find(FILE);
 
-			Test.startTest();
-			Integer stageCount = stages.stageCount();
-			for (Integer stage = 0; stage < stageCount; stage++) {
-				stages.runStage(stage);
-			}
-			stages.finish();
-			Test.stopTest();
-
-			System.assertEquals(2, stageCount, 'one reference data stage and one gift chunk');
-			System.assertEquals(
-				5,
-				[SELECT COUNT() FROM Gift__c WHERE Sample_Data__c = TRUE],
-				'the gift stage reads the funds and appeals the reference stage kept for it'
+			Assert.areEqual('Giving', module.moduleName(), 'The name Core knows the module by');
+			Assert.areEqual('Gifts', module.countLabel(), 'What the card counts');
+			Assert.areEqual(0, module.countLoaded(), 'Nothing is loaded yet');
+			Assert.isFalse(module.hasSampleRecords(), 'And nothing is there to remove');
+			Assert.areEqual(
+				21,
+				new SampleDataFile.LoadStages(FILE).stageCount(),
+				'Funds, two appeal levels, commitments and asks; 706 gifts in chunks of 100; the linked gifts; ' +
+				'749 allocations in chunks of 200; soft credits, tributes and the overdue step'
 			);
 		}
 	}
 
-	@IsTest
-	static void testEnqueueLoadStartsTheStageBatch() {
-		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
-			insertSamplePeople();
-			GivingSampleData.jsonOverride = buildJson();
-
-			Test.startTest();
-			new GivingSampleData().enqueueLoad();
-			Test.stopTest();
-
-			// A test context runs one execute of a batch, which is the reference data stage.
-			System.assertEquals(
-				2,
-				[SELECT COUNT() FROM Fund__c WHERE Sample_Data__c = TRUE],
-				'the stage batch runs the reference data stage first'
-			);
-		}
-	}
-
-	/** Runs both load stages in order, the way the stage batch does in an org. */
-	private static GivingSampleDataSet loadEverything() {
-		GivingSampleDataSet data = GivingSampleDataSet.parse(buildJson());
-		Map<String, Id> idsByKey = GivingSampleDataLoader.loadReferenceData(data);
-		for (Integer chunk = 0; chunk < data.chunkCount(); chunk++) {
-			GivingSampleDataLoader.loadGiftChunk(data, chunk, idsByKey);
-		}
-		return data;
-	}
+	// ------------------------------------------------------------------------- the load
 
 	@IsTest
-	static void testReferenceStageInsertsFundsAppealsAndCommitments() {
-		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
+	static void theLoadBuildsGiftsAllocationsCreditsAndTributes() {
+		System.runAs(admin()) {
 			insertSamplePeople();
-
-			Test.startTest();
-			GivingSampleDataSet data = GivingSampleDataSet.parse(buildJson());
-			GivingSampleDataLoader.loadReferenceData(data);
-			Test.stopTest();
-
-			System.assertEquals(
-				2,
-				[SELECT COUNT() FROM Fund__c WHERE Sample_Data__c = TRUE],
-				'both funds in the payload are created'
-			);
-			System.assertEquals(
-				0,
-				[SELECT COUNT() FROM Fund__c WHERE Sample_Data__c = TRUE AND Is_Default__c = TRUE],
-				'no sample fund claims the default: the org keeps the default fund it had'
-			);
-			Appeal__c child = [
-				SELECT Parent_Appeal__r.Name, Goal__c
-				FROM Appeal__c
-				WHERE Name = 'Spring Appeal'
-				LIMIT 1
-			];
-			System.assertEquals(
-				'Annual Fund',
-				child.Parent_Appeal__r.Name,
-				'a child appeal is loaded under the parent it names'
-			);
-			Commitment__c pledge = [
-				SELECT Amount__c, Expected_Total__c, Sample_Data__c
-				FROM Commitment__c
-				LIMIT 1
-			];
-			System.assertEquals(250, pledge.Amount__c, 'the pledge keeps its installment amount');
-			System.assertEquals(true, pledge.Sample_Data__c, 'the pledge is flagged for removal');
-			System.assertEquals(
-				4,
-				[SELECT COUNT() FROM Scheduled_Payment__c],
-				'the commitment trigger generated the four installments the pledge planned'
-			);
-		}
-	}
-
-	@IsTest
-	static void testGiftStageInsertsGiftsAllocationsTributesAndSoftCredits() {
-		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
-			insertSamplePeople();
+			use(trimmed());
 
 			Test.startTest();
 			loadEverything();
 			Test.stopTest();
 
-			System.assertEquals(
-				5,
-				[SELECT COUNT() FROM Gift__c WHERE Sample_Data__c = TRUE],
-				'every gift in the payload is loaded, the reversal included'
+			SampleDataFile module = SampleDataFile.find(FILE);
+			Assert.areEqual(GIFTS, module.countLoaded(), 'The card counts the sample gifts');
+			Assert.areEqual(8, [SELECT COUNT() FROM Fund__c WHERE Sample_Data__c = TRUE WITH SYSTEM_MODE]);
+			Assert.areEqual(
+				0,
+				[SELECT COUNT() FROM Fund__c WHERE Sample_Data__c = TRUE AND Is_Default__c = TRUE WITH SYSTEM_MODE],
+				'No sample fund claims the default'
 			);
-			Gift__c organizationGift = [
-				SELECT Donor_Account__c, Donor_Contact__c, Amount__c, External_Id__c
-				FROM Gift__c
-				WHERE External_Id__c = 'SAMPLE-G0002'
-			];
-			System.assertNotEquals(
-				null,
-				organizationGift.Donor_Account__c,
-				'a gift whose donor key is an organization is credited to the account'
+			Assert.areEqual(7, [SELECT COUNT() FROM Appeal__c WHERE Sample_Data__c = TRUE WITH SYSTEM_MODE]);
+			Assert.areEqual(
+				'Annual Fund',
+				[SELECT Parent_Appeal__r.Name FROM Appeal__c WHERE Name = 'Spring Appeal' WITH SYSTEM_MODE]
+				.Parent_Appeal__r.Name,
+				'A child appeal is loaded under its parent'
 			);
-			System.assertEquals(
-				null,
-				organizationGift.Donor_Contact__c,
-				'an organization gift names no person as the donor'
+			Assert.areEqual(
+				ALLOCATIONS,
+				[SELECT COUNT() FROM Gift_Allocation__c WHERE Gift__r.Sample_Data__c = TRUE WITH SYSTEM_MODE],
+				'Every gift has exactly the allocations the file gives it, and no default one besides'
 			);
-			System.assertEquals(
+			Assert.areEqual(
+				7,
+				[
+						SELECT COUNT_DISTINCT(Fund__c) funds
+						FROM Gift_Allocation__c
+						WHERE Gift__r.Sample_Data__c = TRUE
+						WITH SYSTEM_MODE
+					][0]
+					.get('funds'),
+				'The allocations spread across the set\'s funds'
+			);
+			Assert.areEqual(
 				1,
+				[SELECT COUNT() FROM Soft_Credit__c WHERE Is_Automatic__c = FALSE WITH SYSTEM_MODE],
+				'The credit entered by hand loads as one staff entered'
+			);
+			Tribute__c tribute = [SELECT Honoree_Contact__r.Sample_Data_Key__c FROM Tribute__c WITH SYSTEM_MODE];
+			Assert.areEqual('H004-2', tribute.Honoree_Contact__r.Sample_Data_Key__c, 'The tribute names its honoree');
+			Assert.areEqual(
+				0,
+				[SELECT COUNT() FROM Gift__c WHERE Receipt_Number__c != NULL WITH SYSTEM_MODE],
+				'A receipted gift cannot be deleted, so the set never receipts one'
+			);
+			Assert.isNotNull(gift('G0498').Donor_Account__c, 'An organization\'s gift is credited to the account');
+			Assert.isNull(gift('G0498').Donor_Contact__c, 'And names no person');
+		}
+	}
+
+	@IsTest
+	static void refundsMatchesStockAndDatesLoadAsTheFileSays() {
+		System.runAs(admin()) {
+			insertSamplePeople();
+			use(trimmed());
+
+			Test.startTest();
+			loadEverything();
+			Test.stopTest();
+
+			Gift__c original = gift('G0704');
+			Gift__c reversal = gift('G0705');
+			Assert.areEqual('Refunded', original.Status__c, 'The original keeps its amount and takes the status');
+			Assert.areEqual(original.Id, reversal.Original_Gift__c, 'The negative gift names the gift it reverses');
+			Assert.areEqual(-1450, reversal.Amount__c, 'It carries the money back out');
+			Assert.isFalse(String.isBlank(reversal.Refund_Reason__c), 'The reason is on the negative gift');
+			Assert.areEqual(
+				OrgDate.today().addDays(-33),
+				reversal.Gift_Date__c,
+				'Dates are counted back from the day the set is loaded'
+			);
+
+			Gift__c employee = gift('G0158');
+			Gift__c employer = gift('G0712');
+			Assert.areEqual(employee.Id, employer.Matched_Gift__c, 'The match names the gift');
+			Assert.areEqual(employer.Id, employee.Matched_Gift__c, 'The matching rules wrote the other side');
+			Assert.isTrue(
+				[SELECT COUNT() FROM Soft_Credit__c WHERE Gift__c = :employer.Id WITH SYSTEM_MODE] > 0,
+				'The employee is credited on the match'
+			);
+
+			Gift__c stock = gift('G0024');
+			Assert.areEqual('EXMP', stock.Stock_Symbol__c);
+			Assert.areEqual(29.6736, stock.Stock_Shares__c);
+		}
+	}
+
+	@IsTest
+	static void commitmentsGetTheirInstallmentsAndThePastDueOnesAreOverdue() {
+		System.runAs(admin()) {
+			insertSamplePeople();
+			use(trimmed());
+
+			Test.startTest();
+			loadEverything();
+			Test.stopTest();
+
+			Commitment__c pledge = [
+				SELECT Id, Amount__c, Sample_Data__c
+				FROM Commitment__c
+				WHERE Donor_Contact__r.Sample_Data_Key__c = 'H112-1'
+				WITH SYSTEM_MODE
+			];
+			Assert.areEqual(2100, pledge.Amount__c);
+			Assert.isTrue(pledge.Sample_Data__c, 'The pledge is flagged for removal');
+			Assert.areEqual(
+				12,
+				[SELECT COUNT() FROM Scheduled_Payment__c WHERE Commitment__c = :pledge.Id WITH SYSTEM_MODE],
+				'The commitment trigger generated the twelve installments the pledge planned'
+			);
+			Assert.areEqual(
+				8,
+				[SELECT COUNT() FROM Gift__c WHERE Commitment__c = :pledge.Id WITH SYSTEM_MODE],
+				'The gifts naming the pledge pay it'
+			);
+			Assert.isTrue(
 				[
 					SELECT COUNT()
-					FROM Gift_Allocation__c
-					WHERE Gift__c = :organizationGift.Id AND Amount__c = 5000
-				],
-				'the allocation in the file is the one the gift gets, not a default fund one'
+					FROM Scheduled_Payment__c
+					WHERE Commitment__r.Donor_Contact__r.Sample_Data_Key__c = 'H067-1' AND Status__c = 'Overdue'
+					WITH SYSTEM_MODE
+				] > 0,
+				'The lapsed monthly donor\'s missed installments are Overdue'
 			);
-			System.assertEquals(1, [SELECT COUNT() FROM Tribute__c], 'the tribute named against its gift is loaded');
-			System.assertEquals(
-				1,
-				[SELECT COUNT() FROM Soft_Credit__c WHERE Is_Automatic__c = FALSE],
-				'the hand-entered soft credit is loaded as a credit staff entered'
-			);
+			Assert.areEqual(0, CommitmentService.markOverdue(), 'The load already marked every past-due one');
 		}
 	}
 
 	@IsTest
-	static void testRefundIsANegativeGiftLinkedToTheGiftItReverses() {
-		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
+	static void asksLoadWithTheirStagesAndAStageTheOrgRemovedFallsBack() {
+		System.runAs(admin()) {
 			insertSamplePeople();
+			Map<String, Object> root = trimmed();
+			Map<String, Object> removed = (Map<String, Object>) record(root, 'A001').get('Stage__c');
+			removed.put('input', 'A Stage The Org Removed');
+			// An ask for a person who is not in the org is left out, not a failed load.
+			Map<String, Object> stranger = record(root, 'A011').clone();
+			stranger.put('key', 'A999');
+			stranger.put('Donor_Contact__c', new Map<String, Object>{ 'sample' => 'H999-9' });
+			((List<Object>) ((Map<String, Object>) ((List<Object>) root.get('steps'))[4]).get('records')).add(stranger);
+			use(root);
 
 			Test.startTest();
 			loadEverything();
 			Test.stopTest();
 
-			Gift__c original = [
-				SELECT Id, Status__c
-				FROM Gift__c
-				WHERE External_Id__c = 'SAMPLE-G0004'
-			];
-			Gift__c reversal = [
-				SELECT Amount__c, Original_Gift__c, Refund_Reason__c, Status__c
-				FROM Gift__c
-				WHERE External_Id__c = 'SAMPLE-G0005'
-			];
-			System.assertEquals(
-				'Refunded',
-				original.Status__c,
-				'the gift that went back keeps its own amount and takes the reversed status'
-			);
-			System.assertEquals(
-				original.Id,
-				reversal.Original_Gift__c,
-				'the negative gift names the gift it reverses, in a later insert than the original'
-			);
-			System.assertEquals(-500, reversal.Amount__c, 'the reversal carries the money back out');
-			System.assertEquals(
-				'Card charged twice at the gala.',
-				reversal.Refund_Reason__c,
-				'the reason is held on the negative gift rather than by editing the original'
-			);
-		}
-	}
-
-	/**
-	 * The test payload with a business matching the person's G0003, and stock details
-	 * and a donor-advised fund on the organization's G0002.
-	 */
-	private static GivingSampleDataSet loadWithMatchAndDetails() {
-		Map<String, Object> root = (Map<String, Object>) JSON.deserializeUntyped(buildJson());
-		List<Object> gifts = (List<Object>) root.get('gifts');
-		Map<String, Object> stock = (Map<String, Object>) gifts[1];
-		stock.put('type', 'Stock');
-		stock.put('stockSymbol', 'EXMP');
-		stock.put('stockShares', 59.3472);
-		stock.put('giftSource', 'Donor-Advised Fund');
-		stock.put('giftSourceName', 'Example Charitable Giving Account');
-		Map<String, Object> match = gift('G0006', ORGANIZATION_KEY, 20, 75, 'Received');
-		match.put('matchedGift', 'G0003');
-		gifts.add(match);
-		GivingSampleDataSet data = GivingSampleDataSet.parse(JSON.serialize(root));
-		Map<String, Id> idsByKey = GivingSampleDataLoader.loadReferenceData(data);
-		for (Integer chunk = 0; chunk < data.chunkCount(); chunk++) {
-			GivingSampleDataLoader.loadGiftChunk(data, chunk, idsByKey);
-		}
-		return data;
-	}
-
-	@IsTest
-	static void testAMatchingGiftIsLinkedBothWaysAndStockDetailsLoad() {
-		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
-			insertSamplePeople();
-
-			Test.startTest();
-			loadWithMatchAndDetails();
-			Test.stopTest();
-
-			Gift__c employee = [
-				SELECT Id, Matched_Gift__c
-				FROM Gift__c
-				WHERE External_Id__c = 'SAMPLE-G0003'
-			];
-			Gift__c employer = [
-				SELECT Id, Matched_Gift__c
-				FROM Gift__c
-				WHERE External_Id__c = 'SAMPLE-G0006'
-			];
-			System.assertEquals(employee.Id, employer.Matched_Gift__c, 'the match names the gift');
-			System.assertEquals(
-				employer.Id,
-				employee.Matched_Gift__c,
-				'the matching rules wrote the other side of the link'
-			);
-			System.assertEquals(
-				1,
-				[SELECT COUNT() FROM Soft_Credit__c WHERE Gift__c = :employer.Id],
-				'the employee is credited on the match'
-			);
-			Gift__c stock = [
-				SELECT Stock_Symbol__c, Stock_Shares__c, Gift_Source__c, Gift_Source_Name__c
-				FROM Gift__c
-				WHERE External_Id__c = 'SAMPLE-G0002'
-			];
-			System.assertEquals('EXMP', stock.Stock_Symbol__c);
-			System.assertEquals(59.3472, stock.Stock_Shares__c);
-			System.assertEquals('Donor-Advised Fund', stock.Gift_Source__c);
-			System.assertEquals('Example Charitable Giving Account', stock.Gift_Source_Name__c);
-		}
-	}
-
-	@IsTest
-	static void testRemovalTakesTheMatchBeforeTheGiftItMatches() {
-		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
-			insertSamplePeople();
-			loadWithMatchAndDetails();
-
-			Test.startTest();
-			Integer removed;
-			do {
-				removed = GivingSampleDataLoader.removeNext();
-			} while (removed > 0);
-			Test.stopTest();
-
-			System.assertEquals(0, [SELECT COUNT() FROM Gift__c], 'both halves of the pair went');
-			System.assertEquals(0, [SELECT COUNT() FROM Soft_Credit__c], 'and the credit with them');
-		}
-	}
-
-	@IsTest
-	static void testNoSampleGiftCarriesAReceiptNumber() {
-		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
-			insertSamplePeople();
-
-			Test.startTest();
-			loadEverything();
-			Test.stopTest();
-
-			System.assertEquals(
-				0,
-				[SELECT COUNT() FROM Gift__c WHERE Receipt_Number__c != NULL],
-				'a receipted gift cannot be deleted, so the sample set never receipts one'
-			);
-		}
-	}
-
-	@IsTest
-	static void testGiftDatesAreCountedBackFromTheDayTheSetIsLoaded() {
-		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
-			insertSamplePeople();
-
-			Test.startTest();
-			loadEverything();
-			Test.stopTest();
-
-			Gift__c recent = [
-				SELECT Gift_Date__c
-				FROM Gift__c
-				WHERE External_Id__c = 'SAMPLE-G0001'
-			];
-			Gift__c oldest = [
-				SELECT Gift_Date__c
-				FROM Gift__c
-				WHERE External_Id__c = 'SAMPLE-G0003'
-			];
-			System.assertEquals(
-				Date.today().addDays(-30),
-				recent.Gift_Date__c,
-				'a thirty day offset is thirty days before the load, so this year is never empty'
-			);
-			System.assertEquals(
-				Date.today().addDays(-800),
-				oldest.Gift_Date__c,
-				'the oldest gift stays two years back whenever the set is loaded'
-			);
-		}
-	}
-
-	@IsTest
-	static void testRemoveDeletesEverySampleRecordAndItsDetails() {
-		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
-			insertSamplePeople();
-			loadEverything();
-
-			Test.startTest();
-			GivingSampleData.RemoveStages stages = new GivingSampleData.RemoveStages();
-			Integer stageCount = stages.stageCount();
-			for (Integer stage = 0; stage < stageCount; stage++) {
-				stages.runStage(stage);
-			}
-			Test.stopTest();
-
-			System.assertEquals(
-				5,
-				stageCount,
-				'the reversal, the four other gifts, the commitment, the appeals and the funds: one chunk each'
-			);
-			System.assertEquals(0, GivingSampleDataLoader.removeNext(), 'nothing is left for another stage to delete');
-			System.assertEquals(0, [SELECT COUNT() FROM Gift__c], 'no sample gift is left');
-			System.assertEquals(
-				0,
-				[SELECT COUNT() FROM Gift_Allocation__c],
-				'allocations go with the gift they belong to'
-			);
-			System.assertEquals(0, [SELECT COUNT() FROM Tribute__c], 'tributes go with the gift they belong to');
-			System.assertEquals(
-				0,
-				[SELECT COUNT() FROM Soft_Credit__c],
-				'soft credits go with the gift they belong to'
-			);
-			System.assertEquals(
-				0,
-				[SELECT COUNT() FROM Scheduled_Payment__c],
-				'installments go with the commitment they belong to'
-			);
-			System.assertEquals(0, [SELECT COUNT() FROM Commitment__c]);
-			System.assertEquals(0, [SELECT COUNT() FROM Appeal__c]);
-			System.assertEquals(0, [SELECT COUNT() FROM Fund__c]);
-		}
-	}
-
-	private static Map<String, Object> ask(String key, String donor, String stage, String outcome, String commitment) {
-		return new Map<String, Object>{
-			'key' => key,
-			'donor' => donor,
-			'stage' => stage,
-			'outcome' => outcome,
-			'amount' => 5000,
-			'targetDaysAgo' => -30,
-			'stageDaysAgo' => 12,
-			'closedDaysAgo' => outcome == 'Open' ? null : 20,
-			'nextAskDaysAgo' => outcome == 'Declined' ? -120 : null,
-			'nextStep' => outcome == 'Open' ? 'Call next week.' : null,
-			'fund' => 'Building Fund',
-			'appeal' => null,
-			'commitment' => commitment
-		};
-	}
-
-	@IsTest
-	static void testSampleAsksLoadWithTheReferenceDataAndAreRemoved() {
-		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
-			insertSamplePeople();
-			Map<String, Object> root = (Map<String, Object>) JSON.deserializeUntyped(buildJson());
-			root.put(
-				'asks',
-				new List<Object>{
-					ask('A001', PERSON_KEY, 'Cultivating', 'Open', null),
-					ask('A002', PERSON_KEY, 'Asked', 'Won', 'C001'),
-					ask('A003', ORGANIZATION_KEY, 'Asked', 'Declined', null),
-					ask('A004', SECOND_PERSON_KEY, 'A Stage The Org Removed', 'Open', null),
-					ask('A005', 'H999-9', 'Asked', 'Open', null)
-				}
-			);
-
-			Test.startTest();
-			GivingSampleDataLoader.loadReferenceData(GivingSampleDataSet.parse(JSON.serialize(root)));
-			Test.stopTest();
-
-			System.assertEquals(
-				4,
-				[SELECT COUNT() FROM Ask__c WHERE Sample_Data__c = TRUE],
-				'every ask whose donor is in the set is loaded and flagged; the unknown donor is skipped'
-			);
+			Assert.areEqual(2, [SELECT COUNT() FROM Ask__c WHERE Sample_Data__c = TRUE WITH SYSTEM_MODE]);
 			Ask__c open = [
-				SELECT Stage__c, Outcome__c, Target_Date__c, Stage_Changed_Date__c, Fund__c
+				SELECT Stage__c, Outcome__c, Target_Date__c, Stage_Changed_Date__c
 				FROM Ask__c
-				WHERE Stage__c = 'Cultivating'
+				WHERE Outcome__c = 'Open'
+				WITH SYSTEM_MODE
 			];
-			System.assertEquals('Open', open.Outcome__c, 'an open ask stays open');
-			System.assertEquals(
-				Date.today().addDays(30),
-				open.Target_Date__c,
-				'a negative offset is a target date still to come'
-			);
-			System.assertEquals(
-				Date.today().addDays(-12),
-				open.Stage_Changed_Date__c,
-				'the ask has been in its stage as long as the file says'
-			);
-			System.assertNotEquals(null, open.Fund__c, 'the ask names the sample fund');
+			Assert.areEqual(AskRules.stages()[0], open.Stage__c, 'A stage the org no longer has gives its first');
+			Assert.areEqual(OrgDate.today().addDays(90), open.Target_Date__c, 'A target still to come');
+			Assert.areEqual(OrgDate.today().addDays(-12), open.Stage_Changed_Date__c);
 			Ask__c won = [
-				SELECT Commitment__c, Closed_Date__c
+				SELECT Stage__c, Commitment__r.Donor_Contact__r.Sample_Data_Key__c, Closed_Date__c, Fund__r.Name
 				FROM Ask__c
 				WHERE Outcome__c = 'Won'
+				WITH SYSTEM_MODE
 			];
-			System.assertEquals(
-				[SELECT Id FROM Commitment__c WHERE Sample_Data__c = TRUE LIMIT 1].Id,
-				won.Commitment__c,
-				'a won ask links the sample pledge that closed it'
+			Assert.areEqual(
+				AskRules.matchStage('Asked', AskRules.stages()),
+				won.Stage__c,
+				'A stage the org has is kept'
 			);
-			System.assertEquals(Date.today().addDays(-20), won.Closed_Date__c);
-			Ask__c declined = [
-				SELECT Donor_Account__c, Next_Ask_Date__c
-				FROM Ask__c
-				WHERE Outcome__c = 'Declined'
-			];
-			System.assertNotEquals(null, declined.Donor_Account__c, 'an organization can be asked');
-			System.assertEquals(Date.today().addDays(120), declined.Next_Ask_Date__c);
-			Ask__c fallback = [
-				SELECT Stage__c
-				FROM Ask__c
-				WHERE Donor_Contact__r.Sample_Data_Key__c = :SECOND_PERSON_KEY
-			];
-			System.assertEquals(
-				AskRules.stages()[0],
-				fallback.Stage__c,
-				'a stage the org no longer has falls back to its first stage instead of failing the load'
+			Assert.areEqual(
+				'H112-1',
+				won.Commitment__r.Donor_Contact__r.Sample_Data_Key__c,
+				'A won ask links the pledge that closed it'
 			);
-
-			Integer calls = 0;
-			while (calls < 10 && GivingSampleDataLoader.removeNext() > 0) {
-				calls++;
-			}
-			System.assertEquals(0, [SELECT COUNT() FROM Ask__c], 'removal deletes every sample ask');
-			System.assertEquals(0, [SELECT COUNT() FROM Commitment__c]);
+			Assert.areEqual(OrgDate.today().addDays(-254), won.Closed_Date__c);
+			Assert.areEqual('Building Fund', won.Fund__r.Name);
 		}
 	}
 
+	// ------------------------------------------------------------------------- the default fund
+
 	@IsTest
-	static void testWithNoDefaultFundTheSampleGeneralFundIsCreatedAndUsed() {
-		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
+	static void withNoDefaultFundTheSampleGeneralFundIsCreatedAndUsed() {
+		System.runAs(admin()) {
 			insertSamplePeople();
+			use(trimmed());
 
 			Test.startTest();
 			loadEverything();
 			Test.stopTest();
 
-			Fund__c sampleGeneral = [
+			Fund__c general = [
 				SELECT Id, Sample_Data__c, Is_Default__c
 				FROM Fund__c
 				WHERE Name = 'General Fund'
+				WITH SYSTEM_MODE
 			];
-			System.assertEquals(true, sampleGeneral.Sample_Data__c, 'it is flagged for removal');
-			System.assertEquals(false, sampleGeneral.Is_Default__c, 'it never claims the default');
-			System.assertNotEquals(
-				0,
-				[SELECT COUNT() FROM Gift_Allocation__c WHERE Fund__c = :sampleGeneral.Id],
-				'the sample gifts are allocated to it, as they always were'
+			Assert.isTrue(general.Sample_Data__c, 'It is flagged for removal');
+			Assert.isFalse(general.Is_Default__c, 'It never claims the default');
+			Assert.isTrue(
+				[SELECT COUNT() FROM Gift_Allocation__c WHERE Fund__c = :general.Id WITH SYSTEM_MODE] > 0,
+				'The sample gifts meant for it go to it'
 			);
 		}
 	}
 
 	@IsTest
-	static void testAnOrgsDefaultFundStandsInForTheSampleGeneralFundAndSurvivesRemoval() {
-		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
+	static void anOrgsDefaultFundStandsInForTheSampleGeneralFundAndSurvivesRemoval() {
+		System.runAs(admin()) {
 			insertSamplePeople();
 			Fund__c ownFund = GivingTestDataFactory.buildFund('General Fund', true);
 			insert ownFund;
+			use(trimmed());
+			loadEverything();
+
+			Assert.areEqual(
+				1,
+				[SELECT COUNT() FROM Fund__c WHERE Name = 'General Fund' WITH SYSTEM_MODE],
+				'The org never has two funds named General Fund'
+			);
+			Assert.areEqual(7, [SELECT COUNT() FROM Fund__c WHERE Sample_Data__c = TRUE WITH SYSTEM_MODE]);
+			Assert.isTrue(
+				[SELECT COUNT() FROM Gift_Allocation__c WHERE Fund__c = :ownFund.Id WITH SYSTEM_MODE] > 0,
+				'The gifts meant for the sample General Fund go to the org\'s default fund'
+			);
 
 			Test.startTest();
-			loadEverything();
+			removeEverything();
 			Test.stopTest();
 
-			System.assertEquals(
-				1,
-				[SELECT COUNT() FROM Fund__c WHERE Name = 'General Fund'],
-				'the org never has two funds named General Fund'
-			);
-			System.assertEquals(
-				1,
-				[SELECT COUNT() FROM Fund__c WHERE Sample_Data__c = TRUE],
-				'only the set\'s other fund is created'
-			);
-			System.assertNotEquals(
+			Fund__c kept = [SELECT Sample_Data__c, Is_Default__c FROM Fund__c WHERE Id = :ownFund.Id WITH SYSTEM_MODE];
+			Assert.isFalse(kept.Sample_Data__c, 'The org\'s fund is not flagged sample');
+			Assert.isTrue(kept.Is_Default__c, 'And it is still the default');
+			Assert.areEqual(0, [SELECT COUNT() FROM Fund__c WHERE Sample_Data__c = TRUE WITH SYSTEM_MODE]);
+			Assert.areEqual(0, sampleGifts());
+			Assert.areEqual(
 				0,
-				[SELECT COUNT() FROM Gift_Allocation__c WHERE Fund__c = :ownFund.Id],
-				'the gifts meant for the sample General Fund go to the org\'s default fund'
-			);
-
-			// Counted once, as SampleDataStageBatch counts it: each stage deletes what it counted.
-			GivingSampleData.RemoveStages stages = new GivingSampleData.RemoveStages();
-			Integer stageCount = stages.stageCount();
-			for (Integer stage = 0; stage < stageCount; stage++) {
-				stages.runStage(stage);
-			}
-
-			Fund__c kept = [
-				SELECT Id, Sample_Data__c, Is_Default__c
-				FROM Fund__c
-				WHERE Id = :ownFund.Id
-			];
-			System.assertEquals(false, kept.Sample_Data__c, 'the org\'s fund is not flagged sample');
-			System.assertEquals(true, kept.Is_Default__c, 'and it is still the default');
-			System.assertEquals(
-				0,
-				[SELECT COUNT() FROM Fund__c WHERE Sample_Data__c = TRUE],
-				'every sample fund is gone'
-			);
-			System.assertEquals(
-				0,
-				[SELECT COUNT() FROM Gift__c WHERE Sample_Data__c = TRUE],
-				'every sample gift is gone'
-			);
-			System.assertEquals(
-				0,
-				[SELECT COUNT() FROM Gift_Allocation__c WHERE Fund__c = :ownFund.Id],
-				'the sample allocations went with their gifts'
+				[SELECT COUNT() FROM Gift_Allocation__c WHERE Fund__c = :ownFund.Id WITH SYSTEM_MODE],
+				'The sample allocations went with their gifts'
 			);
 		}
 	}
 
 	@IsTest
-	static void testTheUncategorizedStartingFundIsNotAStandInForTheSampleGeneralFund() {
-		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
+	static void theUncategorizedStartingFundIsNotAStandIn() {
+		System.runAs(admin()) {
 			insertSamplePeople();
 			Fund__c uncategorized = GivingTestDataFactory.buildFund(Label.Giving_Fund_DefaultName, true);
 			insert uncategorized;
+			use(trimmed());
 
 			Test.startTest();
 			loadEverything();
 			Test.stopTest();
 
-			Fund__c sampleGeneral = [SELECT Id, Sample_Data__c FROM Fund__c WHERE Name = 'General Fund'];
-			System.assertEquals(true, sampleGeneral.Sample_Data__c, 'the sample General Fund is created');
-			System.assertNotEquals(
-				0,
-				[SELECT COUNT() FROM Gift_Allocation__c WHERE Fund__c = :sampleGeneral.Id],
-				'the sample gifts meant for it go to it, not to Uncategorized'
+			Fund__c general = [SELECT Id, Sample_Data__c FROM Fund__c WHERE Name = 'General Fund' WITH SYSTEM_MODE];
+			Assert.isTrue(general.Sample_Data__c, 'The sample General Fund is created beside it');
+			Assert.isTrue(
+				[SELECT COUNT() FROM Gift_Allocation__c WHERE Fund__c = :general.Id WITH SYSTEM_MODE] > 0,
+				'The gifts meant for it go to it, not to Uncategorized'
 			);
-			System.assertEquals(
-				true,
-				[SELECT Is_Default__c FROM Fund__c WHERE Id = :uncategorized.Id].Is_Default__c,
+			Assert.isTrue(
+				[SELECT Is_Default__c FROM Fund__c WHERE Id = :uncategorized.Id WITH SYSTEM_MODE].Is_Default__c,
 				'Uncategorized stays the default'
 			);
 		}
 	}
 
 	@IsTest
-	static void testADefaultFundSetOnlyInGivingSettingsIsAlsoReused() {
-		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
+	static void aDefaultFundSetOnlyInGivingSettingsIsAlsoReused() {
+		System.runAs(admin()) {
 			insertSamplePeople();
 			Fund__c ownFund = GivingTestDataFactory.buildFund('Our general fund', false);
 			insert ownFund;
 			ModuleSettings.setForTest('Giving_Default_Fund', String.valueOf(ownFund.Id));
+			use(trimmed());
 
 			Test.startTest();
 			loadEverything();
 			Test.stopTest();
 
-			System.assertEquals(
+			Assert.areEqual(
 				0,
-				[SELECT COUNT() FROM Fund__c WHERE Name = 'General Fund'],
-				'no sample General Fund is created beside the fund the setting names'
+				[SELECT COUNT() FROM Fund__c WHERE Name = 'General Fund' WITH SYSTEM_MODE],
+				'No sample General Fund beside the fund the setting names'
 			);
-			System.assertNotEquals(
-				0,
-				[SELECT COUNT() FROM Gift_Allocation__c WHERE Fund__c = :ownFund.Id],
-				'the sample gifts go to the fund the setting names'
+			Assert.isTrue(
+				[SELECT COUNT() FROM Gift_Allocation__c WHERE Fund__c = :ownFund.Id WITH SYSTEM_MODE] > 0,
+				'The sample gifts go to the fund the setting names'
 			);
 		}
 	}
 
+	// ------------------------------------------------------------------------- removal
+
 	@IsTest
-	static void testRemoveLeavesRecordsTheLoaderDidNotCreate() {
-		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
+	static void removalTakesTheWholeSetInOrderAndLeavesThePeopleAndYourRecords() {
+		System.runAs(admin()) {
 			insertSamplePeople();
+			use(trimmed());
 			loadEverything();
-			// The organization's own default fund: sample funds never take the flag, and a gift
-			// the fundraiser enters saves only when there is a default fund to allocate it to.
 			Fund__c ownFund = GivingTestDataFactory.buildFund('Our own fund', true);
 			insert ownFund;
 			Contact ownDonor = GivingTestDataFactory.insertHouseholdContact('The Real Family', 'Ada', 'Real');
 			Gift__c ownGift = GivingTestDataFactory.buildGift(ownDonor.Id, 40);
 			insert ownGift;
+			Id original = gift('G0704').Id;
+			Id reversal = gift('G0705').Id;
 
 			Test.startTest();
-			GivingSampleData.RemoveStages stages = new GivingSampleData.RemoveStages();
-			Integer stageCount = stages.stageCount();
-			for (Integer stage = 0; stage < stageCount; stage++) {
-				stages.runStage(stage);
-			}
-			Test.stopTest();
-
-			System.assertEquals(
-				1,
-				[SELECT COUNT() FROM Gift__c WHERE Id = :ownGift.Id],
-				'a gift the fundraiser entered is not touched by removing sample data'
-			);
-			System.assertEquals(
-				1,
-				[SELECT COUNT() FROM Fund__c WHERE Id = :ownFund.Id],
-				'a fund the administrator created is not touched'
-			);
-			System.assertEquals(
-				0,
-				[SELECT COUNT() FROM Gift__c WHERE Sample_Data__c = TRUE],
-				'every sample gift is gone'
-			);
-		}
-	}
-
-	@IsTest
-	static void testRemovalChunksRemoveGiftsBeforePeopleAndLeaveThePeople() {
-		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
-			insertSamplePeople();
-			loadEverything();
-			GivingSampleDataLoader.removeChunkSize = 2;
-
-			GivingSampleData.RemoveStages stages = new GivingSampleData.RemoveStages();
-			Integer total = stages.stageCount();
-			System.assertEquals(
-				6,
-				total,
-				'one reversal, four other gifts in two chunks, a commitment, the appeals and the funds'
-			);
-
+			SampleDataFile.RemoveStages stages = new SampleDataFile.RemoveStages(FILE);
+			Assert.areEqual(12, stages.stageCount(), 'One chunk of 100 for each of the six entries, and a spare each');
 			stages.runStage(0);
-			System.assertEquals(
-				4,
-				[SELECT COUNT() FROM Gift__c WHERE Sample_Data__c = TRUE],
-				'stage 0: the refund goes before any gift it points back at'
-			);
+			Assert.areEqual(0, [SELECT COUNT() FROM Ask__c WHERE Sample_Data__c = TRUE WITH SYSTEM_MODE], 'Asks first');
+			Assert.areEqual(GIFTS, sampleGifts(), 'Before any gift');
 			stages.runStage(1);
-			System.assertEquals(
-				2,
-				[SELECT COUNT() FROM Gift__c WHERE Sample_Data__c = TRUE],
-				'stage 1: the first two gifts only'
-			);
-			System.assertEquals(
+			Assert.areEqual(0, [SELECT COUNT() FROM Gift__c WHERE Id = :reversal WITH SYSTEM_MODE], 'Then the refund');
+			Assert.areEqual(
 				1,
-				[SELECT COUNT() FROM Commitment__c WHERE Sample_Data__c = TRUE],
-				'the commitment waits for every gift to go'
+				[SELECT COUNT() FROM Gift__c WHERE Id = :original WITH SYSTEM_MODE],
+				'Before the gift it points back at'
 			);
-			for (Integer stage = 2; stage < total; stage++) {
+			stages.runStage(2);
+			Assert.areEqual(0, sampleGifts(), 'Then every other gift');
+			Assert.areEqual(
+				2,
+				[SELECT COUNT() FROM Commitment__c WHERE Sample_Data__c = TRUE WITH SYSTEM_MODE],
+				'The commitments wait for every gift to go'
+			);
+			for (Integer stage = 3; stage < REMOVE_ENTRIES; stage++) {
 				stages.runStage(stage);
 			}
+			stages.finish();
+			Test.stopTest();
 
-			System.assertEquals(0, [SELECT COUNT() FROM Gift__c WHERE Sample_Data__c = TRUE]);
-			System.assertEquals(0, [SELECT COUNT() FROM Commitment__c WHERE Sample_Data__c = TRUE]);
-			System.assertEquals(
-				2,
-				[SELECT COUNT() FROM Contact WHERE Sample_Data__c = TRUE],
-				'the people are Core\'s, removed after the gifts'
+			Assert.areEqual(0, keptWarnings(), 'Nothing was refused, so nothing is logged as kept');
+			Assert.areEqual(0, sampleGifts());
+			Assert.areEqual(
+				0,
+				[SELECT COUNT() FROM Gift_Allocation__c WHERE Gift__r.Sample_Data__c = TRUE WITH SYSTEM_MODE]
 			);
-			System.assertEquals(
-				2,
-				[SELECT COUNT() FROM Account WHERE Sample_Data__c = TRUE],
-				'and so are the household and the organization'
+			Assert.areEqual(0, [SELECT COUNT() FROM Tribute__c WITH SYSTEM_MODE], 'Tributes go with their gift');
+			Assert.areEqual(0, [SELECT COUNT() FROM Scheduled_Payment__c WITH SYSTEM_MODE], 'Installments go too');
+			Assert.areEqual(0, [SELECT COUNT() FROM Commitment__c WITH SYSTEM_MODE]);
+			Assert.areEqual(0, [SELECT COUNT() FROM Appeal__c WITH SYSTEM_MODE]);
+			Assert.areEqual(0, [SELECT COUNT() FROM Fund__c WHERE Sample_Data__c = TRUE WITH SYSTEM_MODE]);
+			Assert.areEqual(1, [SELECT COUNT() FROM Gift__c WHERE Id = :ownGift.Id WITH SYSTEM_MODE], 'Yours stays');
+			Assert.areEqual(
+				1,
+				[SELECT COUNT() FROM Fund__c WHERE Id = :ownFund.Id WITH SYSTEM_MODE],
+				'So does your fund'
+			);
+			Assert.areEqual(
+				PERSON_KEYS.size(),
+				[SELECT COUNT() FROM Contact WHERE Sample_Data__c = TRUE WITH SYSTEM_MODE],
+				'The people are Core\'s, removed after the gifts'
+			);
+			Assert.isFalse(SampleDataFile.find(FILE).hasSampleRecords(), 'The card sees nothing left');
+			Assert.isTrue(
+				[SELECT COUNT() FROM AsyncApexJob WHERE ApexClass.Name = 'SampleDataRemoveBatch'] >= 1,
+				'The removal hands on to the module before Giving, or to Core\'s own'
 			);
 		}
 	}
 
 	@IsTest
-	static void testFinishHandsOverToCoresRemoval() {
-		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
+	static void enqueueLoadStartsTheStageBatch() {
+		System.runAs(admin()) {
 			insertSamplePeople();
+			use(trimmed());
+
+			Test.startTest();
+			SampleDataFile.find(FILE).enqueueLoad();
+			Test.stopTest();
+
+			Assert.areEqual(
+				8,
+				[SELECT COUNT() FROM Fund__c WHERE Sample_Data__c = TRUE WITH SYSTEM_MODE],
+				'The stage batch runs the funds first'
+			);
+		}
+	}
+
+	@IsTest
+	static void enqueueRemoveStartsTheRemovalBatch() {
+		System.runAs(admin()) {
+			insertSamplePeople();
+			use(trimmed());
 			loadEverything();
 
 			Test.startTest();
-			new GivingSampleData.RemoveStages().finish();
+			SampleDataFile.find(FILE).enqueueRemove();
 			Test.stopTest();
 
-			System.assertEquals(
-				1,
-				[SELECT COUNT() FROM AsyncApexJob WHERE ApexClass.Name = 'SampleDataRemoveBatch'],
-				'with no module before Giving, the batch that follows is Core\'s own removal'
+			Assert.isTrue(
+				[SELECT COUNT() FROM AsyncApexJob WHERE ApexClass.Name = 'SampleDataRemoveBatch'] >= 1,
+				'The removal runs in Core\'s removal batch'
 			);
+			Assert.areEqual(
+				0,
+				[SELECT COUNT() FROM Ask__c WHERE Sample_Data__c = TRUE WITH SYSTEM_MODE],
+				'The test ran its first stage, which takes the asks'
+			);
+			Assert.areEqual(GIFTS, sampleGifts(), 'And no gift yet');
 		}
 	}
 
-	@IsTest
-	static void testEnqueueRemoveStartsTheRemovalBatchForGiving() {
-		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
-			insertSamplePeople();
-			loadEverything();
-
-			Test.startTest();
-			new GivingSampleData().enqueueRemove();
-			Test.stopTest();
-
-			System.assertEquals(
-				1,
-				[SELECT COUNT() FROM AsyncApexJob WHERE ApexClass.Name = 'SampleDataRemoveBatch'],
-				'the module removal runs in the removal batch'
-			);
-			System.assertEquals(
-				4,
-				[SELECT COUNT() FROM Gift__c WHERE Sample_Data__c = TRUE],
-				'the test context ran the first stage, which removes the refund'
-			);
-		}
-	}
+	// ------------------------------------------------------------------------- the hook
 
 	@IsTest
-	static void testCountLoadedAndLabelAnswerTheStatusCard() {
-		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
-			insertSamplePeople();
-			loadEverything();
+	static void theHookRestoresTheCallersAllocationRuleAndRefusesAnUnknownAction() {
+		System.runAs(admin()) {
+			GivingSampleDataHooks hooks = new GivingSampleDataHooks();
+			GiftService.suppressDefaultAllocations = true;
+			hooks.run('noDefaultAllocations', new List<SObject>());
+			Assert.isTrue(GiftService.suppressDefaultAllocations, 'Stood down for the insert');
+			hooks.run('noDefaultAllocations', null);
+			Assert.isTrue(GiftService.suppressDefaultAllocations, 'The caller had it stood down already');
 
-			GivingSampleData module = new GivingSampleData();
+			GiftService.suppressDefaultAllocations = false;
+			hooks.run('noDefaultAllocations', new List<SObject>());
+			hooks.run('noDefaultAllocations', null);
+			Assert.isFalse(GiftService.suppressDefaultAllocations, 'Back on after the insert');
 
-			System.assertEquals('Giving', module.moduleName(), 'the module names itself the way Core knows it');
-			System.assertEquals(
-				System.Label.Core_Import_KindGiftsTitle,
-				module.countLabel(),
-				'the card is given the packaged label rather than a hard-coded word'
-			);
-			System.assertEquals(5, module.countLoaded(), 'the number the card shows is the sample gifts in the org');
-		}
-	}
-
-	@IsTest
-	static void testChunksAtOneHundredGifts() {
-		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
-			GivingSampleDataSet data = GivingSampleDataSet.parse(buildJson());
-			System.assertEquals(5, data.gifts.size(), 'the payload holds five gifts, which is one chunk');
-			System.assertEquals(1, data.chunkCount(), 'five gifts need one chunk of a hundred');
-			System.assertEquals(5, data.giftsInChunk(0).size(), 'the only chunk holds every gift in the payload');
-			System.assertEquals(0, data.giftsInChunk(1).size(), 'a chunk past the end of the payload holds nothing');
-		}
-	}
-
-	@IsTest
-	static void testAPayloadMissingItsGiftAmountIsRejected() {
-		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
-			Map<String, Object> root = new Map<String, Object>{
-				'funds' => new List<Object>{ fund('General Fund', '4000') },
-				'appeals' => new List<Object>(),
-				'commitments' => new List<Object>(),
-				'gifts' => new List<Object>{
-					new Map<String, Object>{ 'key' => 'G0001', 'donor' => PERSON_KEY, 'daysAgo' => 10 }
-				},
-				'tributes' => new List<Object>(),
-				'softCredits' => new List<Object>()
-			};
-
-			Boolean threw = false;
+			Assert.isNull(hooks.run('ownDefaultFund', null), 'No default fund, nothing to reuse');
 			try {
-				GivingSampleDataSet.parse(JSON.serialize(root));
-			} catch (GivingSampleData.SampleDataException failed) {
-				threw = true;
-				System.assertEquals(
-					BarnHelp.text('Giving', 'Giving_SampleData_ErrorInvalidData'),
-					failed.getMessage(),
-					'a payload that cannot be loaded says so with the packaged label'
-				);
+				hooks.run('noSuchAction', null);
+				Assert.fail('An action the hook does not know is an error');
+			} catch (IllegalArgumentException expected) {
+				Assert.areEqual('noSuchAction', expected.getMessage());
 			}
-			System.assertEquals(true, threw, 'a gift with no amount is invalid data');
-		}
-	}
-
-	@IsTest
-	static void testGiftsForPeopleWhoAreNotInTheOrgAreSkippedRatherThanFailing() {
-		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
-			// No sample people at all: the Giving set is loaded into an org whose Core sample
-			// data has already been removed, which must not throw.
-			Test.startTest();
-			GivingSampleDataSet data = GivingSampleDataSet.parse(buildJson());
-			Map<String, Id> idsByKey = GivingSampleDataLoader.loadReferenceData(data);
-			Integer loaded = GivingSampleDataLoader.loadGiftChunk(data, 0, idsByKey);
-			Test.stopTest();
-
-			System.assertEquals(0, loaded, 'a gift with no donor in the org is skipped');
-			System.assertEquals(0, [SELECT COUNT() FROM Gift__c], 'nothing is inserted for a donor that is not there');
 		}
 	}
 }

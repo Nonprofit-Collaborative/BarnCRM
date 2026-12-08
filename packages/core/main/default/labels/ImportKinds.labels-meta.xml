@@ -20,7 +20,7 @@
         <fullName>Core_Import_KindGiftsTitle</fullName>
         <categories>Import</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Import wizard: title of the gifts card</shortDescription>
         <value>Gifts</value>
     </labels>

@@ -1,19 +1,57 @@
 /**
- * The Volunteers sample data set: the load builds
- * jobs, a schedule, shifts, sign-ups, hours in each status, skills and requirements for Core's
- * sample people, whichever way approval and attendance are set; the removal takes every one of
- * them, reopening Approved hours first, and leaves real records alone; and Core finds the module
- * by name. Run as a BarnCRM admin holding Volunteers Admin, the person who loads sample data.
+ * The Volunteers sample set, VolunteersSampleData.json, loaded and removed by Core's
+ * SampleDataFile with VolunteersSampleDataHooks: the load builds jobs, a schedule, shifts,
+ * sign-ups, hours in each status, skills, requirements and profiles for Core's sample people,
+ * whichever way approval and attendance are set; the removal takes every one of them, reopening
+ * Approved hours first, keeps what real people's records still need and names it in one Warning;
+ * and Core finds the module by its file. Run as a BarnCRM admin holding Volunteers Admin, the
+ * person who loads sample data.
  *
- * The stages are called directly, as Giving's tests do, because a test runs only the first
- * stage of a batch. The sample people are made the way Core's loader makes them: contacts,
- * flagged and keyed, in either membership mode.
+ * The stages are called directly, because a test runs only the first stage of a batch. The
+ * sample people are made the way Core's loader makes them: contacts, flagged and keyed with the
+ * keys the file names, in either membership mode.
  */
-@IsTest(
-	testFor='ApexClass:VolunteersSampleData, ApexClass:VolunteerSampleDataLoader, ApexClass:VolunteerSampleDataSelector'
-)
+@IsTest(testFor='ApexClass:SampleDataFile, ApexClass:VolunteersSampleDataHooks')
 private class VolunteerSampleDataTest {
-	/** The admin, created once and found again by every method. */
+	private static final String FILE = 'VolunteersSampleData';
+
+	/** The removal's entries: hours, sign-ups, shifts, schedules, jobs, volunteer skills, requirements, skills. */
+	private static final Integer REMOVE_ENTRIES = 8;
+
+	/** The 24 of Core's sample people the file names, in key order. */
+	private static final List<String> KEYS = new List<String>{
+		'H001-1',
+		'H001-2',
+		'H001-3',
+		'H002-1',
+		'H002-2',
+		'H002-3',
+		'H002-4',
+		'H002-5',
+		'H002-6',
+		'H003-1',
+		'H003-2',
+		'H004-1',
+		'H004-2',
+		'H005-1',
+		'H005-2',
+		'H006-1',
+		'H006-2',
+		'H006-3',
+		'H007-1',
+		'H007-2',
+		'H007-3',
+		'H007-4',
+		'H008-1',
+		'H008-2'
+	};
+
+	/** The reasons the file gives for what removal keeps. */
+	private static final String KEPT_SIGNED_UP = 'A person outside the sample set is signed up for it.';
+	private static final String KEPT_HOURS = 'A person outside the sample set has hours on it.';
+	private static final String KEPT_HAS_IT = 'A person outside the sample set has it.';
+	private static final String KEPT_ASKED = 'A job outside the sample set asks for it.';
+
 	// A store value lasts one transaction, so every test method's transaction sets the record type.
 	static {
 		AccountKindsTestData.useRecordTypeTheUserCanUse();
@@ -35,26 +73,35 @@ private class VolunteerSampleDataTest {
 		for (Integer i = 0; i < howMany; i++) {
 			Contact person = HouseholdTestDataFactory.newContact('Sample', 'Person' + i);
 			person.Sample_Data__c = true;
-			person.Sample_Data_Key__c = 'H' + String.valueOf(100 + i) + '-1';
+			person.Sample_Data_Key__c = KEYS[i];
 			people.add(person);
 		}
 		insert people;
 		return people;
 	}
 
+	private static SampleDataFile module() {
+		return SampleDataFile.find(FILE);
+	}
+
 	private static void loadEverything() {
-		VolunteersSampleData.LoadStages stages = new VolunteersSampleData.LoadStages();
+		SampleDataFile.LoadStages stages = new SampleDataFile.LoadStages(FILE);
 		for (Integer stage = 0; stage < stages.stageCount(); stage++) {
 			stages.runStage(stage);
 		}
 	}
 
-	private static void removeEverything() {
-		VolunteersSampleData.RemoveStages stages = new VolunteersSampleData.RemoveStages();
-		Integer stageCount = stages.stageCount();
+	/**
+	 * Every removal stage but the spare one per entry, which removes only what an earlier entry
+	 * left in use (nothing here), since one transaction holds the queries of only so many stages.
+	 */
+	private static SampleDataFile.RemoveStages removeEverything() {
+		SampleDataFile.RemoveStages stages = new SampleDataFile.RemoveStages(FILE);
+		Integer stageCount = stages.stageCount() - REMOVE_ENTRIES;
 		for (Integer stage = 0; stage < stageCount; stage++) {
 			stages.runStage(stage);
 		}
+		return stages;
 	}
 
 	private static Map<String, Integer> hoursByStatus() {
@@ -148,9 +195,9 @@ private class VolunteerSampleDataTest {
 			],
 			'A rejected entry says why'
 		);
-		Assert.areEqual(60, new VolunteersSampleData().countLoaded(), 'The card counts entries');
-		Assert.areEqual(24, [SELECT COUNT() FROM Volunteer_Skill__c]);
-		Assert.areEqual(8, [SELECT COUNT() FROM Volunteer_Requirement__c]);
+		Assert.areEqual(60, module().countLoaded(), 'The card counts entries: one per attendance and 24 garden ones');
+		Assert.areEqual(24, [SELECT COUNT() FROM Volunteer_Skill__c WITH SYSTEM_MODE]);
+		Assert.areEqual(8, [SELECT COUNT() FROM Volunteer_Requirement__c WITH SYSTEM_MODE]);
 		Assert.areEqual(
 			22,
 			[
@@ -170,7 +217,22 @@ private class VolunteerSampleDataTest {
 			[SELECT COUNT() FROM Contact WHERE Volunteer_Status__c = 'Inactive' WITH SYSTEM_MODE],
 			'Two have stopped'
 		);
+		Volunteer_Shift__c first = [
+			SELECT Start_Time__c
+			FROM Volunteer_Shift__c
+			WHERE Volunteer_Job__r.Sample_Data__c = TRUE AND Shift_Schedule__c = NULL
+			WITH SYSTEM_MODE
+			ORDER BY Start_Time__c
+			LIMIT 1
+		];
+		Assert.areEqual(
+			ShiftScheduleService.toOrgDatetime(OrgDate.today().addDays(-28), Time.newInstance(9, 0, 0, 0)),
+			first.Start_Time__c,
+			'A shift starts at its hour in the org\'s time zone, whoever loads the set'
+		);
 	}
+
+	// ------------------------------------------------------------------------- the load
 
 	@IsTest
 	static void theLoadBuildsTheWholeSetWithHoursInEveryStatus() {
@@ -183,7 +245,7 @@ private class VolunteerSampleDataTest {
 
 			assertTheWholeSet();
 			Assert.isTrue(
-				[SELECT COUNT() FROM Volunteer_Shift__c WHERE Shift_Schedule__c != NULL] > 0,
+				[SELECT COUNT() FROM Volunteer_Shift__c WHERE Shift_Schedule__c != NULL WITH SYSTEM_MODE] > 0,
 				'The schedule created its own shifts ahead, as any schedule does'
 			);
 		}
@@ -204,6 +266,27 @@ private class VolunteerSampleDataTest {
 	}
 
 	@IsTest
+	static void withNoSamplePeopleTheJobsStillLoadAndNothingIsBooked() {
+		System.runAs(admin()) {
+			Assert.areEqual('Volunteers', module().moduleName(), 'The name startAfter looks for');
+			Assert.areEqual('Volunteer hours entries', module().countLabel(), 'The card has its wording');
+			Assert.areEqual(0, module().countLoaded(), 'Nothing loaded yet');
+			Assert.isFalse(module().hasSampleRecords(), 'No sample job or skill yet');
+
+			Test.startTest();
+			loadEverything();
+			new SampleDataFile.LoadStages(FILE).finish();
+			Test.stopTest();
+
+			Assert.areEqual(3, [SELECT COUNT() FROM Volunteer_Job__c WITH SYSTEM_MODE], 'The jobs load');
+			Assert.areEqual(0, [SELECT COUNT() FROM Volunteer_Signup__c WITH SYSTEM_MODE], 'Nobody to book');
+			Assert.areEqual(0, [SELECT COUNT() FROM Volunteer_Hours__c WITH SYSTEM_MODE], 'Nobody to credit');
+		}
+	}
+
+	// ------------------------------------------------------------------------- removal
+
+	@IsTest
 	static void removalTakesEverySampleRecordAndLeavesRealOnesAlone() {
 		System.runAs(admin()) {
 			VolunteersTestData.volunteerSettings(false, true);
@@ -215,34 +298,34 @@ private class VolunteerSampleDataTest {
 			Skill__c realSkill = new Skill__c(Name = 'Real skill', Active__c = true);
 			insert realSkill;
 			insert new Volunteer_Skill__c(Contact__c = realPerson.Id, Skill__c = realSkill.Id, Type__c = 'Skill');
-			VolunteerSampleDataLoader.removeChunkSize = 25;
 
 			Test.startTest();
 			removeEverything();
 			Test.stopTest();
 
 			Assert.areEqual(0, sampleRecordsLeft(), 'Every Volunteers sample record is gone');
-			Assert.areEqual(0, VolunteerSampleDataLoader.removeNext(), 'Nothing is left to take');
+			Assert.isFalse(module().hasSampleRecords(), 'Nothing is left to take');
+			Assert.areEqual(0, removalLog().size(), 'Nothing was kept');
 			Assert.areEqual(
 				1,
-				[SELECT COUNT() FROM Volunteer_Hours__c WHERE Volunteer_Job__c = :realJob.Id],
+				[SELECT COUNT() FROM Volunteer_Hours__c WHERE Volunteer_Job__c = :realJob.Id WITH SYSTEM_MODE],
 				'A real entry, Approved, is untouched'
 			);
-			Assert.areEqual(1, [SELECT COUNT() FROM Volunteer_Skill__c], 'The real skill stays');
+			Assert.areEqual(1, [SELECT COUNT() FROM Volunteer_Skill__c WITH SYSTEM_MODE], 'The real skill stays');
 			Assert.areEqual(
 				people.size(),
-				[SELECT COUNT() FROM Contact WHERE Sample_Data__c = TRUE],
+				[SELECT COUNT() FROM Contact WHERE Sample_Data__c = TRUE WITH SYSTEM_MODE],
 				'The people are Core\'s to remove, after Volunteers'
 			);
 		}
 	}
 
-	/** The removal's Error Log entries, oldest first. */
+	/** The removal's Error Log entries. */
 	private static List<Error_Log__c> removalLog() {
 		return [
 			SELECT Message__c, Severity__c
 			FROM Error_Log__c
-			WHERE Context__c = 'VolunteerSampleDataRemoveStages'
+			WHERE Context__c = 'SampleDataFile'
 			WITH SYSTEM_MODE
 			ORDER BY CreatedDate, Id
 		];
@@ -251,10 +334,6 @@ private class VolunteerSampleDataTest {
 	private static String nameOf(Id recordId) {
 		return (String) Database.query('SELECT Name FROM ' + recordId.getSObjectType() + ' WHERE Id = :recordId')[0]
 			.get('Name');
-	}
-
-	private static Volunteer_Job__c sampleJob() {
-		return sampleJob('Sample job');
 	}
 
 	private static Volunteer_Job__c sampleJob(String name) {
@@ -268,7 +347,7 @@ private class VolunteerSampleDataTest {
 		System.runAs(admin()) {
 			Contact sampler = samplePeople(1)[0];
 			Contact realPerson = VolunteersTestData.contact('Real', null);
-			Volunteer_Job__c job = sampleJob();
+			Volunteer_Job__c job = sampleJob('Sample job');
 			Volunteer_Shift__c booked = VolunteersTestData.newShift(job.Id, VolunteersTestData.SHIFT_START, 3);
 			Volunteer_Shift__c worked = VolunteersTestData.newShift(
 				job.Id,
@@ -295,91 +374,74 @@ private class VolunteerSampleDataTest {
 			Volunteer_Shift__c spareShift = VolunteersTestData.newShift(spare.Id, VolunteersTestData.SHIFT_START, 3);
 			insert spareShift;
 			insert VolunteersTestData.newSignup(spareShift.Id, sampler.Id);
-			String person = nameOf(realPerson.Id);
+			// A module before Volunteers that starts no batch, so the hand-on stays out of this test.
+			SampleDataModules.moduleOverride = new List<SampleDataModule>{ new StubModule(), module() };
 
-			Test.startTest();
-			removeEverything();
-			String warning = VolunteerSampleDataLoader.logWhatWasKept();
-			Test.stopTest();
+			removeEverything().finish();
 
-			Assert.areEqual(0, VolunteerSampleDataLoader.removeNext(), 'Nothing is left to take');
 			Assert.areEqual(
 				0,
-				[SELECT COUNT() FROM Volunteer_Job__c WHERE Id = :spare.Id],
+				[SELECT COUNT() FROM Volunteer_Job__c WHERE Id = :spare.Id WITH SYSTEM_MODE],
 				'The rest is removed: a sample job nothing real points at goes'
 			);
 			List<Error_Log__c> log = removalLog();
 			Assert.areEqual(1, log.size(), 'One entry, and no refused delete: ' + log);
 			Assert.areEqual(ErrorLogger.SEVERITY_WARNING, log[0].Severity__c);
-			Assert.areEqual(warning, log[0].Message__c, 'The warning is what was logged');
+			String warning = log[0].Message__c;
 			Assert.isTrue(
-				warning.contains(
-					String.format(
-						BarnHelp.text('Volunteers', 'Volunteers_SampleData_KeptShift'),
-						new List<Object>{ nameOf(booked.Id), person, Label.Volunteers_SampleData_KeptSignup }
-					)
-				),
-				'It names the booked shift and who is on it: ' + warning
+				warning.contains(nameOf(booked.Id) + ': ' + KEPT_SIGNED_UP),
+				'It names the booked shift and why: ' + warning
 			);
 			Assert.isTrue(
-				warning.contains(
-					String.format(
-						BarnHelp.text('Volunteers', 'Volunteers_SampleData_KeptShift'),
-						new List<Object>{ nameOf(worked.Id), person, Label.Volunteers_SampleData_KeptHours }
-					)
-				),
-				'It names the worked shift and who has hours there: ' + warning
+				warning.contains(nameOf(worked.Id) + ': ' + KEPT_HOURS),
+				'It names the worked shift and why: ' + warning
 			);
+			// The job matches both of its keep clauses; the reason named is the last one's.
 			Assert.isTrue(
-				warning.contains(
-					String.format(
-						BarnHelp.text('Volunteers', 'Volunteers_SampleData_KeptJobShifts'),
-						new List<Object>{ job.Name }
-					)
-				),
-				'It names the job kept with them: ' + warning
-			);
-			Assert.isTrue(
-				warning.endsWith(BarnHelp.text('Volunteers', 'Volunteers_SampleData_KeptNext')),
-				'It says what to do'
+				warning.contains(job.Name + ': ' + KEPT_HOURS),
+				'It names the job kept with them and why: ' + warning
 			);
 			Assert.areEqual(
 				1,
-				[SELECT COUNT() FROM Volunteer_Signup__c WHERE Id = :realSignup.Id],
+				[SELECT COUNT() FROM Volunteer_Signup__c WHERE Id = :realSignup.Id WITH SYSTEM_MODE],
 				'The real sign-up stays'
 			);
 			Assert.areEqual(
 				2,
-				[SELECT COUNT() FROM Volunteer_Shift__c WHERE Id IN (:booked.Id, :worked.Id)],
+				[SELECT COUNT() FROM Volunteer_Shift__c WHERE Id IN (:booked.Id, :worked.Id) WITH SYSTEM_MODE],
 				'The shifts a real person is on stay'
 			);
 			Assert.areEqual(
 				worked.Id,
-				[SELECT Volunteer_Shift__c FROM Volunteer_Hours__c WHERE Id = :realHours.Id].Volunteer_Shift__c,
+				[SELECT Volunteer_Shift__c FROM Volunteer_Hours__c WHERE Id = :realHours.Id WITH SYSTEM_MODE]
+				.Volunteer_Shift__c,
 				'The real entry still names its shift'
 			);
 			Assert.areEqual(
 				0,
-				[SELECT COUNT() FROM Volunteer_Signup__c WHERE Contact__c = :sampler.Id],
+				[SELECT COUNT() FROM Volunteer_Signup__c WHERE Contact__c = :sampler.Id WITH SYSTEM_MODE],
 				'The sample person\'s sign-ups go, on a kept shift too'
 			);
 			Assert.areEqual(
 				0,
-				[SELECT COUNT() FROM Volunteer_Shift__c WHERE Id = :sampleOnly.Id],
+				[SELECT COUNT() FROM Volunteer_Shift__c WHERE Id = :sampleOnly.Id WITH SYSTEM_MODE],
 				'A shift only sample people were on goes'
 			);
-			Assert.areEqual(1, [SELECT COUNT() FROM Volunteer_Job__c WHERE Id = :job.Id]);
+			Assert.areEqual(1, [SELECT COUNT() FROM Volunteer_Job__c WHERE Id = :job.Id WITH SYSTEM_MODE]);
 			Assert.isTrue(
-				new VolunteersSampleData().hasSampleRecords(),
+				module().hasSampleRecords(),
 				'The kept job still counts, so Core keeps Remove sample data offered'
 			);
 
 			// Once the real records are moved, selecting Remove sample data again finishes it.
-			delete [SELECT Id FROM Volunteer_Signup__c WHERE Id = :realSignup.Id];
-			delete [SELECT Id FROM Volunteer_Hours__c WHERE Id = :realHours.Id];
+			Test.startTest();
+			delete [SELECT Id FROM Volunteer_Signup__c WHERE Id = :realSignup.Id WITH SYSTEM_MODE];
+			delete [SELECT Id FROM Volunteer_Hours__c WHERE Id = :realHours.Id WITH SYSTEM_MODE];
 			removeEverything();
-			Assert.areEqual(0, [SELECT COUNT() FROM Volunteer_Job__c WHERE Id = :job.Id]);
-			Assert.isFalse(new VolunteersSampleData().hasSampleRecords(), 'Nothing is left once the retry has run');
+			Test.stopTest();
+
+			Assert.areEqual(0, [SELECT COUNT() FROM Volunteer_Job__c WHERE Id = :job.Id WITH SYSTEM_MODE]);
+			Assert.isFalse(module().hasSampleRecords(), 'Nothing is left once the retry has run');
 		}
 	}
 
@@ -388,8 +450,7 @@ private class VolunteerSampleDataTest {
 		System.runAs(admin()) {
 			Contact sampler = samplePeople(1)[0];
 			Contact realPerson = VolunteersTestData.contact('Real', null);
-			Skill__c skill = new Skill__c(Name = 'Sample skill', Active__c = true);
-			skill.Sample_Data__c = true;
+			Skill__c skill = new Skill__c(Name = 'Sample skill', Active__c = true, Sample_Data__c = true);
 			insert skill;
 			Volunteer_Skill__c realRow = new Volunteer_Skill__c(
 				Contact__c = realPerson.Id,
@@ -402,21 +463,17 @@ private class VolunteerSampleDataTest {
 			};
 
 			// A real job asking for a second sample skill keeps it too; a third goes.
-			Skill__c asked = new Skill__c(Name = 'Asked skill', Active__c = true);
-			asked.Sample_Data__c = true;
-			Skill__c unused = new Skill__c(Name = 'Unused skill', Active__c = true);
-			unused.Sample_Data__c = true;
+			Skill__c asked = new Skill__c(Name = 'Asked skill', Active__c = true, Sample_Data__c = true);
+			Skill__c unused = new Skill__c(Name = 'Unused skill', Active__c = true, Sample_Data__c = true);
 			insert new List<Skill__c>{ asked, unused };
 			Volunteer_Job__c realJob = VolunteersTestData.job('Real job');
 			insert new Job_Skill__c(Job__c = realJob.Id, Skill__c = asked.Id);
-			String person = nameOf(realPerson.Id);
 
 			// Volunteers as the only module, so what follows is Core's removal whichever modules this org has.
-			SampleDataModules.moduleOverride = new List<SampleDataModule>{ new VolunteersSampleData() };
+			SampleDataModules.moduleOverride = new List<SampleDataModule>{ module() };
 
 			Test.startTest();
-			removeEverything();
-			new VolunteersSampleData.RemoveStages().finish();
+			removeEverything().finish();
 			Test.stopTest();
 
 			Assert.areEqual(
@@ -428,42 +485,30 @@ private class VolunteerSampleDataTest {
 			Assert.areEqual(1, log.size(), 'One entry, and no refused delete: ' + log);
 			Assert.areEqual(ErrorLogger.SEVERITY_WARNING, log[0].Severity__c);
 			Assert.isTrue(
-				log[0]
-					.Message__c.contains(
-						String.format(
-							BarnHelp.text('Volunteers', 'Volunteers_SampleData_KeptSkillPerson'),
-							new List<Object>{ skill.Name, person }
-						)
-					),
-				'It names the skill and who has it: ' + log[0].Message__c
+				log[0].Message__c.contains(skill.Name + ': ' + KEPT_HAS_IT),
+				'It names the skill and why: ' + log[0].Message__c
 			);
 			Assert.isTrue(
-				log[0]
-					.Message__c.contains(
-						String.format(
-							BarnHelp.text('Volunteers', 'Volunteers_SampleData_KeptSkillJob'),
-							new List<Object>{ asked.Name, realJob.Name }
-						)
-					),
-				'It names the skill and the job that asks for it: ' + log[0].Message__c
+				log[0].Message__c.contains(asked.Name + ': ' + KEPT_ASKED),
+				'It names the skill a job asks for and why: ' + log[0].Message__c
 			);
 			Assert.areEqual(
 				0,
-				[SELECT COUNT() FROM Skill__c WHERE Id = :unused.Id],
+				[SELECT COUNT() FROM Skill__c WHERE Id = :unused.Id WITH SYSTEM_MODE],
 				'The rest is removed: a sample skill nothing real holds goes'
 			);
-			Assert.areEqual(1, [SELECT COUNT() FROM Skill__c WHERE Id = :asked.Id], 'Kept');
+			Assert.areEqual(1, [SELECT COUNT() FROM Skill__c WHERE Id = :asked.Id WITH SYSTEM_MODE], 'Kept');
 			Assert.areEqual(
 				1,
-				[SELECT COUNT() FROM Volunteer_Skill__c WHERE Id = :realRow.Id],
+				[SELECT COUNT() FROM Volunteer_Skill__c WHERE Id = :realRow.Id WITH SYSTEM_MODE],
 				'The real person\'s skill stays'
 			);
 			Assert.areEqual(
 				0,
-				[SELECT COUNT() FROM Volunteer_Skill__c WHERE Contact__c = :sampler.Id],
+				[SELECT COUNT() FROM Volunteer_Skill__c WHERE Contact__c = :sampler.Id WITH SYSTEM_MODE],
 				'The sample person\'s skill goes'
 			);
-			Assert.areEqual(1, [SELECT COUNT() FROM Skill__c WHERE Id = :skill.Id], 'Kept');
+			Assert.areEqual(1, [SELECT COUNT() FROM Skill__c WHERE Id = :skill.Id WITH SYSTEM_MODE], 'Kept');
 		}
 	}
 
@@ -472,8 +517,7 @@ private class VolunteerSampleDataTest {
 		System.runAs(admin()) {
 			VolunteersTestData.volunteerSettings(false, true);
 			Contact person = samplePeople(1)[0];
-			Volunteer_Job__c job = new Volunteer_Job__c(Name = 'Sample job', Active__c = true, Sample_Data__c = true);
-			insert job;
+			Volunteer_Job__c job = sampleJob('Sample job');
 			List<Volunteer_Hours__c> entries = new List<Volunteer_Hours__c>();
 			for (Integer i = 0; i < 251; i++) {
 				entries.add(VolunteersTestData.newHours(person.Id, job.Id, 1));
@@ -482,12 +526,17 @@ private class VolunteerSampleDataTest {
 			Assert.areEqual(251, hoursByStatus().get(VolunteerHoursService.STATUS_APPROVED));
 
 			Test.startTest();
-			Integer stageCount = new VolunteersSampleData.RemoveStages().stageCount();
+			Integer stageCount = new SampleDataFile.RemoveStages(FILE).stageCount();
 			removeEverything();
 			Test.stopTest();
 
-			Assert.areEqual(3, stageCount, 'Two chunks of hours, then the job');
+			Assert.areEqual(
+				REMOVE_ENTRIES + 3,
+				stageCount,
+				'Two chunks of hours and one of jobs, and a spare stage for each entry'
+			);
 			Assert.areEqual(0, sampleRecordsLeft(), 'Every entry and the job are gone');
+			Assert.areEqual(0, removalLog().size(), 'None was refused');
 		}
 	}
 
@@ -503,61 +552,33 @@ private class VolunteerSampleDataTest {
 				insert entry;
 			}
 			samplePeople(24);
+			loadEverything();
+			Assert.areEqual(60, module().countLoaded(), 'Loaded on contacts');
 
 			Test.startTest();
-			loadEverything();
-			Assert.areEqual(60, new VolunteersSampleData().countLoaded(), 'Loaded on contacts');
 			removeEverything();
 			Test.stopTest();
 
 			Assert.areEqual(0, sampleRecordsLeft(), 'Removed in junction mode too');
 			Assert.areEqual(
 				realPerson == null ? 0 : 1,
-				[SELECT COUNT() FROM Volunteer_Hours__c WHERE Volunteer_Job__c = :realJob.Id],
+				[SELECT COUNT() FROM Volunteer_Hours__c WHERE Volunteer_Job__c = :realJob.Id WITH SYSTEM_MODE],
 				'A person account\'s own entry is never sample data'
 			);
 		}
 	}
 
-	@IsTest
-	static void coreFindsTheModuleAndItsBatchesStart() {
-		System.runAs(admin()) {
-			Object built = Type.forName('VolunteersSampleData').newInstance();
-			Assert.isTrue(
-				built instanceof SampleDataModule,
-				'Core can build the class by its name and use it as a module'
-			);
-			VolunteersSampleData module = (VolunteersSampleData) built;
-			Assert.areEqual('Volunteers', module.moduleName(), 'The name startAfter looks for');
-			Assert.areEqual(
-				'VolunteerSampleDataRemoveStages',
-				new VolunteersSampleData.RemoveStages().name(),
-				'The removal names itself in the Error Log'
-			);
-			Assert.areEqual('VolunteerSampleDataStages', new VolunteersSampleData.LoadStages().name());
-			Assert.isFalse(String.isBlank(module.countLabel()), 'The card has its wording');
-			Assert.areEqual(0, module.countLoaded(), 'Nothing loaded yet');
-			Assert.isFalse(module.hasSampleRecords(), 'No sample job or skill yet');
-
-			// With no sample people the jobs still load, and nothing is booked.
-			Test.startTest();
-			loadEverything();
-			new VolunteersSampleData.LoadStages().finish();
-			Test.stopTest();
-
-			Assert.areEqual(0, [SELECT COUNT() FROM Volunteer_Signup__c], 'Nobody to book');
-			Assert.areEqual(0, [SELECT COUNT() FROM Volunteer_Hours__c], 'Nobody to credit');
-		}
-	}
+	// ------------------------------------------------------------------------- batches and hand-on
 
 	@IsTest
 	static void enqueueLoadStartsTheStageBatch() {
 		System.runAs(admin()) {
 			Test.startTest();
-			new VolunteersSampleData().enqueueLoad();
+			module().enqueueLoad();
 			Test.stopTest();
 
 			Assert.areEqual(1, [SELECT COUNT() FROM AsyncApexJob WHERE ApexClass.Name = 'SampleDataStageBatch']);
+			Assert.areEqual(4, [SELECT COUNT() FROM Skill__c WITH SYSTEM_MODE], 'Its first stage loads the skills');
 		}
 	}
 
@@ -565,7 +586,7 @@ private class VolunteerSampleDataTest {
 	static void enqueueRemoveStartsTheRemovalBatch() {
 		System.runAs(admin()) {
 			Test.startTest();
-			new VolunteersSampleData().enqueueRemove();
+			module().enqueueRemove();
 			Test.stopTest();
 
 			// With nothing to remove it finishes at once and hands on, so two batches may run.
@@ -577,16 +598,13 @@ private class VolunteerSampleDataTest {
 	}
 
 	@IsTest
-	static void theRemovalHandsOnToTheModuleBeforeOrToCore() {
+	static void theRemovalHandsOnToTheModuleBefore() {
 		System.runAs(admin()) {
 			// The module before Volunteers, its removal's next step whatever this org installs.
-			SampleDataModules.moduleOverride = new List<SampleDataModule>{
-				new StubModule(),
-				new VolunteersSampleData()
-			};
+			SampleDataModules.moduleOverride = new List<SampleDataModule>{ new StubModule(), module() };
 
 			Test.startTest();
-			new VolunteersSampleData.RemoveStages().finish();
+			new SampleDataFile.RemoveStages(FILE).finish();
 			Test.stopTest();
 
 			Assert.isTrue(removeEnqueued, 'The module before Volunteers removes its records next');
@@ -594,19 +612,16 @@ private class VolunteerSampleDataTest {
 	}
 
 	@IsTest
-	static void withNoModuleBeforeItTheRemovalHandsOnToCore() {
+	static void theHookRefusesAnUnknownActionAndReopensNothingForNoIds() {
 		System.runAs(admin()) {
-			SampleDataModules.moduleOverride = new List<SampleDataModule>{ new VolunteersSampleData() };
-
-			Test.startTest();
-			new VolunteersSampleData.RemoveStages().finish();
-			Test.stopTest();
-
-			Assert.areEqual(
-				1,
-				[SELECT COUNT() FROM AsyncApexJob WHERE ApexClass.Name = 'SampleDataRemoveBatch'],
-				'Core\'s own removal follows'
-			);
+			VolunteersSampleDataHooks hooks = new VolunteersSampleDataHooks();
+			Assert.isNull(hooks.run('reopenApprovedHours', null), 'After a chunk there is nothing to reopen');
+			try {
+				hooks.run('noSuchAction', null);
+				Assert.fail('An action the hook does not know is an error');
+			} catch (IllegalArgumentException expected) {
+				Assert.areEqual('noSuchAction', expected.getMessage());
+			}
 		}
 	}
 

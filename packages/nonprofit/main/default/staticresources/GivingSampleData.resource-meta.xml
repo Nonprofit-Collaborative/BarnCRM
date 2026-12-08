@@ -4,7 +4,8 @@
   <contentType>application/json</contentType>
   <description>
     Sample data, Giving half: funds, appeals, three years of gifts, pledges, recurring
-    commitments, soft credits and tributes, loaded by GivingSampleData. Regenerate with
+    commitments, soft credits and tributes, loaded by Core's SampleDataFile with
+    GivingSampleDataHooks. Regenerate with
     scripts/data/generate-sample-data.py.
   </description>
 </StaticResource>

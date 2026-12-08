@@ -108,12 +108,12 @@ Removal takes the sample people's service deliveries and enrollments in the samp
 cohorts, then the sample programs and their services. A sample program one of your own people is enrolled
 in, or has a service delivery in, stays with those records, and so does a sample program with
 a sample enrollment that has a case note (whoever wrote it, even a note you cannot see). One
-Warning in the [Error Log](error-log.md) names each kept record by kind, with the reason
-Salesforce gave for refusing its delete: "Sample data removal kept some Programs sample
-records, each with the reason Salesforce gave for refusing the delete: Programs (Food pantry:
-...). Fix what the reason names (most often a record of your own that points at the sample
-record), then remove sample data again." The same Warning covers any module whose sample set
-ships as a data file (Programs, Logic Model Builder, Grants and Events).
+Warning in the [Error Log](error-log.md) names each kept record by kind, with the reason it
+was kept: "Sample data removal kept some Programs sample records, each with the reason it was
+kept: Programs (Food pantry: ...). Fix what the reason names (most often a record of your own
+that points at the sample record), then remove sample data again." The same Warning covers
+every module's sample set (Programs, Logic Model Builder, Grants, Events, Fundraising,
+Volunteers and the rest), and names up to 50 kept records of each kind.
 
 ### With Logic Model Builder Installed
 
@@ -321,14 +321,14 @@ household records, names, greetings, member counts, and Members panel.
   keeps it, and so does a job of your own that asks for one, so that skill stays too. Removal
   keeps only those sample records and removes everything else, Core's and Fundraising's sample data
   included. The Error Log then holds one Warning naming each one kept and why, for example
-  "Sample data removal kept the sample shift Front desk: 13 Oct 2026 because Rita Real has
-  hours and a sign-up on it." Move those hours, sign-ups and skills to a job, shift or skill
-  of your own (or delete them), then select **Remove Sample Data** again: the card still shows
-  **Loaded** while a kept sample record is left, and the second removal takes what is no longer
-  in use. When more than 200 of your own records of one kind (sign-ups, hours, volunteer skills
-  or job skills) point at sample data, the Warning may not name every kept record; nothing of
-  yours is deleted either way, and running the removal again after you move them logs a new
-  Warning naming whatever is still kept.
+  "Sample data removal kept some Volunteers sample records, each with the reason it was kept:
+  Volunteer Shifts (Front desk: 13 Oct 2026: A person outside the sample set has hours on
+  it.), Volunteer Jobs (Front desk: A person outside the sample set has hours on it.)." Move
+  those hours, sign-ups and skills to a job, shift or skill of your own (or delete them), then
+  select **Remove Sample Data** again: the card still shows **Loaded** while a kept sample
+  record is left, and the second removal takes what is no longer in use. The Warning names up
+  to 50 kept records of each kind; nothing of yours is deleted either way, and running the
+  removal again after you move them logs a new Warning naming whatever is still kept.
 - **Removing sample data loaded by someone else.** The three sample Record Finder queries belong to the
   person who loaded the set and are private to them, as any saved query is. When another admin
   removes the set, those three stay; the person who loaded it can delete them in **Record Finder**, or

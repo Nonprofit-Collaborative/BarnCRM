@@ -57,7 +57,8 @@ EventVolunteerExtension: VolunteersEventExtension
 FormAttachmentExtension: VolunteerFormAttachment
 PublicPageExtension: VolunteerPublicPage
 PortalActionExtension: VolunteersPortalExtension
-DocumentTemplateProvider: VolunteersDocumentTemplates</value>
+DocumentTemplateProvider: VolunteersDocumentTemplates
+SampleDataHook: VolunteersSampleDataHooks</value>
   </values>
   <values>
     <field>Quick_Links__c</field>

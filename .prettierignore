@@ -18,6 +18,7 @@ packages/**/lwc/**/*.html
 # size (see data/sample/README.md); not hand-authored source.
 packages/core/main/default/staticresources/SampleData.json
 packages/nonprofit/main/default/staticresources/GivingSampleData.json
+packages/nonprofit/main/default/staticresources/VolunteersSampleData.json
 
 # Permission set deltas keep one line per entry, the shape generate.py --bootstrap writes;
 # Prettier would fold or split them by width.
