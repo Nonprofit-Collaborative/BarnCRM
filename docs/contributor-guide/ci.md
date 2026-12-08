@@ -331,10 +331,11 @@ exemption: a migration template test reads the headings from the shipped mapping
   which writes one Error Log event per failed row. Collect the failures and log once after the
   loop (`ErrorLogger.logFailures`, `logMessages` or one `logMessage`). A call that must stay goes
   in `log-in-loop-allowlist.txt` as `ClassName.methodName # reason`.
-- `check-apex-budget.py`: a package's non-test Apex over its cap (`CAPS` in the script), a package
-  with no cap, or the full suite over its ceiling. Size is measured as an org counts it: every
-  character but comments, after the indentation strip below. Raise a cap only in the pull request
-  that needs it, and say why. `--report` prints each package's size and largest classes.
+- `check-apex-budget.py`: the full suite's non-test Apex (Core and every module together) over
+  the org limit of 6,000,000 characters, or one class or trigger over the platform's limit of
+  1,000,000 characters. Above 5,000,000 it passes with a warning. The full-suite size is measured
+  as an org counts it: every character but comments, after the indentation strip below. There
+  are no per-package caps. `--report` prints each package's size and largest classes.
   - **Apex is indented with tabs** (`"useTabs": true` for `*.{cls,trigger}` in `.prettierrc`).
     Format with Prettier and the repository configuration.
   - **Deploys and package builds strip leading indentation.**
