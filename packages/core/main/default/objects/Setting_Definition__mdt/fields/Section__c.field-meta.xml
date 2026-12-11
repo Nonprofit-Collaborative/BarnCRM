@@ -2,9 +2,9 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
   <fullName>Section__c</fullName>
   <description>
-    The left navigation group this row belongs to in the BarnCRM Settings console, for example
-    People and Households, Automation, Access, Health. The console boxes each page's rows by
-    sub-section.
+    The page (section) this row shows on in the BarnCRM Settings console, in title case, for
+    example People and Households, Automation, Access, Org Checkup. A module names its own sections;
+    Group, Box, Section Icon and Section Order say where the section and the row sit.
   </description>
   <externalId>false</externalId>
   <fieldManageability>DeveloperControlled</fieldManageability>

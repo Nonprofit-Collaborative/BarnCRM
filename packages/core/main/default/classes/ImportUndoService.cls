@@ -4,7 +4,7 @@
  * This deletes records, so it is written to be boring. The rules it keeps are not style:
  *
  * 1. **One batch, named by its identifier.** Every count and every delete is filtered by the
- *    Created By Import Batch reference equal to one bound identifier. Nothing is filtered by a
+ *    Created By Data Job reference equal to one bound identifier. Nothing is filtered by a
  *    flag, a date, a status, a name or a user, and a blank identifier is refused rather than
  *    read as "everything".
  * 2. **Counted, shown, then confirmed.** `preview` counts what carries the tag. `start`
@@ -54,7 +54,6 @@ public with sharing class ImportUndoService {
 			return total;
 		}
 
-		@NamespaceAccessible
 		public String getReason() {
 			return reason;
 		}
@@ -80,7 +79,7 @@ public with sharing class ImportUndoService {
 	@NamespaceAccessible
 	public static Preview preview(Id batchId) {
 		Preview view = new Preview();
-		Import_Batch__c batch = ImportBatchSelector.selectById(batchId);
+		Data_Job__c batch = ImportBatchSelector.selectById(batchId);
 		view.reason = refusal(batch);
 		if (batch == null) {
 			return view;
@@ -89,11 +88,6 @@ public with sharing class ImportUndoService {
 		// mark it Undone and bring nothing back.
 		if (BulkDeleteService.OPERATION_DELETE.equals(batch.Operation__c)) {
 			view.reason = BarnHelp.text('Core', 'Core_Import_UndoErrorBulkDelete');
-			return view;
-		}
-		// A field access change puts permission rows back, on the Field Access Manager.
-		if (ImportBatchService.OPERATION_ACCESS.equals(batch.Operation__c)) {
-			view.reason = BarnHelp.text('Core', 'Core_Import_UndoErrorAccessChange');
 			return view;
 		}
 		countTagged(batch.Id, view);
@@ -153,9 +147,9 @@ public with sharing class ImportUndoService {
 	 * written in system mode.
 	 */
 	public static void latch(Id batchId) {
-		Import_Batch__c batch = [
+		Data_Job__c batch = [
 			SELECT Id, Status__c, Is_Dry_Run__c, Undo_Deadline__c, Completed_At__c, Job_Id__c
-			FROM Import_Batch__c
+			FROM Data_Job__c
 			WHERE Id = :batchId
 			WITH SYSTEM_MODE
 			LIMIT 1
@@ -189,9 +183,9 @@ public with sharing class ImportUndoService {
 			countTagged(batchId, left);
 			left.total = Math.max(left.total - (createdGone == null ? 0 : createdGone), 0);
 			Integer counted = countedAtStart == null ? 0 : countedAtStart;
-			Import_Batch__c batch = [
+			Data_Job__c batch = [
 				SELECT Id, Run_Log__c, Operation__c
-				FROM Import_Batch__c
+				FROM Data_Job__c
 				WHERE Id = :batchId
 				WITH SYSTEM_MODE
 				LIMIT 1
@@ -239,7 +233,7 @@ public with sharing class ImportUndoService {
 	 *
 	 */
 	@NamespaceAccessible
-	public static String refusal(Import_Batch__c batch) {
+	public static String refusal(Data_Job__c batch) {
 		return refusal(batch, null);
 	}
 
@@ -248,7 +242,7 @@ public with sharing class ImportUndoService {
 	 * job is not asked about twice; a null status is worked out here.
 	 */
 	@NamespaceAccessible
-	public static String refusal(Import_Batch__c batch, String knownStatus) {
+	public static String refusal(Data_Job__c batch, String knownStatus) {
 		if (batch == null) {
 			return BarnHelp.text('Core', 'Core_Import_ErrorBatchGone');
 		}
@@ -287,7 +281,7 @@ public with sharing class ImportUndoService {
 	 * means the job was aborted, which is Undo failed, so it can be run again rather than
 	 * staying Undoing for ever.
 	 */
-	public static String effectiveStatus(Import_Batch__c batch) {
+	public static String effectiveStatus(Data_Job__c batch) {
 		return effectiveStatus(batch, null);
 	}
 
@@ -295,7 +289,7 @@ public with sharing class ImportUndoService {
 	 * As `effectiveStatus`, with whether the batch's own job is running when the caller has
 	 * already read it (`ImportBatchService.isRunning(batch, job)`); null to read it here.
 	 */
-	public static String effectiveStatus(Import_Batch__c batch, Boolean jobRunning) {
+	public static String effectiveStatus(Data_Job__c batch, Boolean jobRunning) {
 		if (batch == null) {
 			return null;
 		}
@@ -349,7 +343,7 @@ public with sharing class ImportUndoService {
 		view.people = [
 			SELECT COUNT()
 			FROM Contact
-			WHERE Created_By_Import_Batch__c = :batchId
+			WHERE Created_By_Data_Job__c = :batchId
 			WITH SYSTEM_MODE
 		];
 		Set<Id> personTypes = OrgShapeDetector.detect().personAccountRecordTypeIds;
@@ -357,7 +351,7 @@ public with sharing class ImportUndoService {
 		for (AggregateResult counted : [
 			SELECT RecordTypeId recordType, COUNT(Id) total
 			FROM Account
-			WHERE Created_By_Import_Batch__c = :batchId
+			WHERE Created_By_Data_Job__c = :batchId
 			WITH SYSTEM_MODE
 			GROUP BY RecordTypeId
 		]) {

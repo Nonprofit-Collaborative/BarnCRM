@@ -51,11 +51,11 @@ private class PermissionSetGroupSelectorTest {
 			PermissionSetGroupSelector selector = new PermissionSetGroupSelector();
 
 			Test.startTest();
-			PermissionSetGroup groupRecord = selector.selectByDeveloperName('Program_Staff');
+			PermissionSetGroup groupRecord = selector.selectByDeveloperName('Team_Member');
 			Test.stopTest();
 
 			Assert.isNotNull(groupRecord, 'The Team Member group ships with BarnCRM Core.');
-			Assert.areEqual('Program_Staff', groupRecord.DeveloperName, 'The wrong group came back.');
+			Assert.areEqual('Team_Member', groupRecord.DeveloperName, 'The wrong group came back.');
 		}
 	}
 

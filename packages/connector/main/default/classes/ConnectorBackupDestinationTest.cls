@@ -114,7 +114,11 @@ private class ConnectorBackupDestinationTest {
 			Assert.areEqual(badPath, refusalOf('PUT', '/a/../{file}', null), 'A parent segment');
 			Assert.areEqual(badHeader, refusalOf('PUT', '/{file}', 'A: 1\nB: 2\nC: 3\nD: 4\nE: 5\nF: 6'), 'Six');
 			// Connection rows are the package's bookkeeping, read in system mode.
-			Assert.areEqual(0, [SELECT COUNT() FROM Connector_Connection__c WITH SYSTEM_MODE], 'Nothing kept');
+			Assert.areEqual(
+				0,
+				[SELECT COUNT() FROM Integration_Builder_Connection__c WITH SYSTEM_MODE],
+				'Nothing kept'
+			);
 		}
 	}
 
@@ -137,7 +141,7 @@ private class ConnectorBackupDestinationTest {
 			Assert.isNull(setup.note, 'Dana holds BarnCRM Connections');
 			Assert.areEqual(
 				1,
-				[SELECT COUNT() FROM Connector_Connection__c WHERE Name = :FIRST WITH SYSTEM_MODE],
+				[SELECT COUNT() FROM Integration_Builder_Connection__c WHERE Name = :FIRST WITH SYSTEM_MODE],
 				'The first row is kept, without settings'
 			);
 
@@ -209,7 +213,7 @@ private class ConnectorBackupDestinationTest {
 			useFake();
 			ConnectorConnectionsController.saveBackupDestination(FIRST, 'PUT', '/{file}', null, null);
 		}
-		User staff = TestUsers.standardUserWith('BackupStaff', new List<String>{ 'BarnCRM_Find_And_Export' });
+		User staff = TestUsers.standardUserWith('BackupStaff', new List<String>{ 'BarnCRM_Record_Finder_And_Export' });
 		System.runAs(staff) {
 			Assert.areEqual(
 				BarnHelp.text('Connector', 'Connector_Backup_NoAccess'),

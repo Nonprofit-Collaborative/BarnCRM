@@ -34,7 +34,6 @@ public virtual with sharing class SampleDataStageBatch implements Database.Batch
 	public static List<SampleDataStages> started = new List<SampleDataStages>();
 
 	/** Set by a test that calls start() directly to read the whole stage order. */
-	@NamespaceAccessible
 	@TestVisible
 	public static Boolean everyStageInTest = false;
 

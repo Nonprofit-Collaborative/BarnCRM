@@ -2,7 +2,7 @@
 <CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
   <actionOverrides>
     <actionName>View</actionName>
-    <comment>Form, with its builder: the org default, since Forms has no app</comment>
+    <comment>Form, with its builder: the org default, since Form Builder has no app</comment>
     <content>Form_Record_Page</content>
     <formFactor>Large</formFactor>
     <skipRecordTypeSelect>false</skipRecordTypeSelect>
@@ -10,7 +10,7 @@
   </actionOverrides>
   <actionOverrides>
     <actionName>View</actionName>
-    <comment>Form, with its builder: the org default, since Forms has no app</comment>
+    <comment>Form, with its builder: the org default, since Form Builder has no app</comment>
     <content>Form_Record_Page</content>
     <formFactor>Small</formFactor>
     <skipRecordTypeSelect>false</skipRecordTypeSelect>

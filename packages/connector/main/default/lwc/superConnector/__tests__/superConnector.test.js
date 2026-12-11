@@ -58,7 +58,7 @@ jest.mock(
   () => ({ default: jest.fn(() => Promise.resolve([])) }),
   { virtual: true }
 );
-jest.mock('@salesforce/customPermission/Manage_BarnCRM_Connector', () => ({ default: true }), {
+jest.mock('@salesforce/customPermission/Manage_Integration_Builder', () => ({ default: true }), {
   virtual: true
 });
 

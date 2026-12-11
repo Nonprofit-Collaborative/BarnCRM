@@ -34,7 +34,7 @@ private class DataJobsTest {
 	@IsTest
 	static void aJobsStateIsReadWithOneQuery() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c job = new Import_Batch__c(
+			Data_Job__c job = new Data_Job__c(
 				Operation__c = BulkUpdateService.OPERATION_UPDATE,
 				Status__c = ImportBatchService.STATUS_COMMITTING,
 				Is_Dry_Run__c = false,
@@ -58,7 +58,7 @@ private class DataJobsTest {
 	@IsTest
 	static void anUndoInProgressIsRunning() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c job = new Import_Batch__c(
+			Data_Job__c job = new Data_Job__c(
 				Operation__c = BulkUpdateService.OPERATION_UPDATE,
 				Status__c = ImportBatchService.STATUS_COMPLETE,
 				Is_Dry_Run__c = false,
@@ -87,7 +87,7 @@ private class DataJobsTest {
 			ImportUndoService.start(job.Id, ImportUndoService.preview(job.Id).total);
 			job = [
 				SELECT Id, Name, Operation__c, Status__c, Is_Dry_Run__c, Undo_Deadline__c, Job_Id__c
-				FROM Import_Batch__c
+				FROM Data_Job__c
 				WHERE Id = :job.Id
 			];
 			DataJobs.State state = DataJobs.stateOf(job, false);
@@ -100,7 +100,7 @@ private class DataJobsTest {
 	@IsTest
 	static void aJobWithNoRefusalsListsNone() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c job = new Import_Batch__c(
+			Data_Job__c job = new Data_Job__c(
 				Operation__c = BulkUpdateService.OPERATION_UPDATE,
 				Status__c = ImportBatchService.STATUS_COMPLETE
 			);
@@ -117,7 +117,7 @@ private class DataJobsTest {
 	@IsTest
 	static void theFinalRunLogKeepsItsLinesInOrder() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c job = new Import_Batch__c(Run_Log__c = 'Started.', Row_Count__c = 200);
+			Data_Job__c job = new Data_Job__c(Run_Log__c = 'Started.', Row_Count__c = 200);
 			String all = DataJobs.finalLog(job, 'Stopped.', 'Finished.', true, 150, true);
 			Assert.areEqual(
 				String.join(
@@ -136,7 +136,7 @@ private class DataJobsTest {
 				all
 			);
 
-			Import_Batch__c clean = new Import_Batch__c(Row_Count__c = 200);
+			Data_Job__c clean = new Data_Job__c(Row_Count__c = 200);
 			Assert.areEqual(
 				'Finished.',
 				DataJobs.finalLog(clean, null, 'Finished.', false, 150, false),
@@ -162,6 +162,49 @@ private class DataJobsTest {
 			Assert.areEqual(1, BulkDeleteService.runLimit());
 			TestDataFactory.putSetting('Bulk_Update_Run_Limit__c', null);
 			Assert.areEqual(BulkUpdateService.MAX_RUN_LIMIT, BulkUpdateService.runLimit());
+		}
+	}
+
+	/** A history list reads any tool's runs by operation, with what each run was of. */
+	@IsTest
+	static void runsListThePersonsOwnRunsNewestFirstWithWhatEachWasOf() {
+		System.runAs(TestUsers.admin()) {
+			insert as system new List<Data_Job__c>{
+				new Data_Job__c(
+					Operation__c = DataJobs.OPERATION_BACKUP,
+					Status__c = ImportBatchService.STATUS_COMPLETE,
+					Started_At__c = Datetime.now().addHours(-1),
+					Committed_By__c = UserInfo.getUserId(),
+					Row_Count__c = 30,
+					Operation_JSON__c = '{"version":1,"name":"Volunteers"}'
+				),
+				new Data_Job__c(
+					Operation__c = DataJobs.OPERATION_BACKUP,
+					Status__c = ImportBatchService.STATUS_COMMITTING,
+					Started_At__c = Datetime.now(),
+					Committed_By__c = UserInfo.getUserId(),
+					Operation_JSON__c = 'not json'
+				),
+				new Data_Job__c(
+					Operation__c = BulkUpdateService.OPERATION_UPDATE,
+					Status__c = ImportBatchService.STATUS_COMPLETE,
+					Committed_By__c = UserInfo.getUserId()
+				)
+			};
+
+			List<DataJobs.Run> runs = DataJobs.runs(DataJobs.OPERATION_BACKUP, 20);
+
+			Assert.areEqual(2, runs.size(), 'Only backup runs: ' + runs);
+			Set<String> details = new Set<String>();
+			Integer running = 0;
+			for (DataJobs.Run run : runs) {
+				details.add(run.detail);
+				running += run.running ? 1 : 0;
+			}
+			Assert.isTrue(details.contains('Volunteers'), 'Named from its definition');
+			Assert.isTrue(details.contains(null), 'A definition that is not JSON names nothing');
+			Assert.areEqual(1, running, 'A run still committing is running');
+			Assert.areEqual(1, DataJobs.runs(DataJobs.OPERATION_BACKUP, 1).size(), 'Held to the number asked for');
 		}
 	}
 }

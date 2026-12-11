@@ -15,7 +15,7 @@ private class ConnectorControlStepsTest {
 		return TestUsers.adminWith(ConnectorConnections.ADMIN_SET);
 	}
 
-	private static Connector_Recipe__c active(String name, String steps) {
+	private static Integration_Builder_Recipe__c active(String name, String steps) {
 		return ConnectorRecipeTestData.recipe(
 			name,
 			ConnectorRecipeTestData.document(steps),
@@ -24,15 +24,15 @@ private class ConnectorControlStepsTest {
 		);
 	}
 
-	private static Map<String, Object> state(Connector_Run__c run) {
+	private static Map<String, Object> state(Integration_Builder_Run__c run) {
 		return (Map<String, Object>) JSON.deserializeUntyped(run.State_JSON__c);
 	}
 
-	private static Map<String, Object> output(Connector_Run__c run, String stepId) {
+	private static Map<String, Object> output(Integration_Builder_Run__c run, String stepId) {
 		return (Map<String, Object>) ((Map<String, Object>) state(run).get('steps')).get(stepId);
 	}
 
-	private static List<Object> log(Connector_Run__c run) {
+	private static List<Object> log(Integration_Builder_Run__c run) {
 		return (List<Object>) JSON.deserializeUntyped(run.Step_Log_JSON__c);
 	}
 
@@ -49,17 +49,17 @@ private class ConnectorControlStepsTest {
 	static void forEachSavesARecordForEachItemAndLogsOneLine() {
 		System.runAs(admin()) {
 			Id mapId = ConnectorRecipeTestData.contactMap('Person To Contact');
-			Connector_Recipe__c recipe = active(
+			Integration_Builder_Recipe__c recipe = active(
 				'Each Person',
 				'[{"id":"each","kind":"forEach","items":"trigger.people","do":[' +
 					'{"id":"save","kind":"upsert","map":"' +
 					mapId +
 					'","input":"loop.item"}]}]'
 			);
-			Connector_Run__c run = ConnectorRecipeTestData.queuedRun(recipe, people(3), false);
+			Integration_Builder_Run__c run = ConnectorRecipeTestData.queuedRun(recipe, people(3), false);
 
 			Test.startTest();
-			Connector_Run__c done = ConnectorRecipeTestData.runAll(run.Id);
+			Integration_Builder_Run__c done = ConnectorRecipeTestData.runAll(run.Id);
 			Test.stopTest();
 
 			Assert.areEqual(ConnectorRunStore.SUCCEEDED, done.Status__c, 'Message: ' + done.Error_Message__c);
@@ -74,17 +74,17 @@ private class ConnectorControlStepsTest {
 	@IsTest
 	static void forEachContinuesAfter200ItemsWithoutRepeatingOne() {
 		System.runAs(admin()) {
-			Connector_Recipe__c recipe = active(
+			Integration_Builder_Recipe__c recipe = active(
 				'Many Items',
 				'[{"id":"each","kind":"forEach","items":"trigger.people","do":[' +
 					'{"id":"check","kind":"if","conditions":[{"path":"loop.item.last","operator":"is not null"}],' +
 					'"then":[],"otherwise":[{"id":"odd","kind":"stop","outcome":"Failed","message":"No name"}]}]}]'
 			);
-			Connector_Run__c run = ConnectorRecipeTestData.queuedRun(recipe, people(250), false);
+			Integration_Builder_Run__c run = ConnectorRecipeTestData.queuedRun(recipe, people(250), false);
 
 			Test.startTest();
-			Connector_Run__c paused = ConnectorRecipeTestData.runAll(run.Id);
-			Connector_Run__c done = ConnectorRecipeTestData.runAll(run.Id);
+			Integration_Builder_Run__c paused = ConnectorRecipeTestData.runAll(run.Id);
+			Integration_Builder_Run__c done = ConnectorRecipeTestData.runAll(run.Id);
 			Test.stopTest();
 
 			Assert.areEqual(ConnectorRunStore.QUEUED, paused.Status__c, 'Continues in a new transaction.');
@@ -102,17 +102,17 @@ private class ConnectorControlStepsTest {
 				'{"id":"save","kind":"upsert","map":"' +
 				mapId +
 				'","input":"loop.item"}]}]';
-			Connector_Recipe__c recipe = active('Too Many', steps);
-			Connector_Run__c run = ConnectorRecipeTestData.queuedRun(recipe, people(1001), false);
-			Connector_Run__c tested = ConnectorRecipeTestData.queuedRun(
+			Integration_Builder_Recipe__c recipe = active('Too Many', steps);
+			Integration_Builder_Run__c run = ConnectorRecipeTestData.queuedRun(recipe, people(1001), false);
+			Integration_Builder_Run__c tested = ConnectorRecipeTestData.queuedRun(
 				recipe,
 				JSON.serialize(new Map<String, Object>{ 'sample' => JSON.deserializeUntyped(people(3)) }),
 				true
 			);
 
 			Test.startTest();
-			Connector_Run__c refused = ConnectorRecipeTestData.runAll(run.Id);
-			Connector_Run__c tried = ConnectorRecipeTestData.runAll(tested.Id);
+			Integration_Builder_Run__c refused = ConnectorRecipeTestData.runAll(run.Id);
+			Integration_Builder_Run__c tried = ConnectorRecipeTestData.runAll(tested.Id);
 			Test.stopTest();
 
 			Assert.areEqual(ConnectorRunStore.FAILED, refused.Status__c);
@@ -131,30 +131,30 @@ private class ConnectorControlStepsTest {
 	@IsTest
 	static void waitMakesTheRunWaitWithoutARetryAndCarriesOnWhenWoken() {
 		System.runAs(admin()) {
-			Connector_Recipe__c recipe = active(
+			Integration_Builder_Recipe__c recipe = active(
 				'Wait An Hour',
 				'[{"id":"pause","kind":"wait","amount":1,"unit":"hours"},' +
 				'{"id":"end","kind":"stop","outcome":"Succeeded","message":"Done"}]'
 			);
-			Connector_Run__c run = ConnectorRecipeTestData.queuedRun(recipe, '{}', false);
+			Integration_Builder_Run__c run = ConnectorRecipeTestData.queuedRun(recipe, '{}', false);
 
 			Test.startTest();
-			Connector_Run__c waiting = ConnectorRecipeTestData.runAll(run.Id);
-			Connector_Run__c stored = [
+			Integration_Builder_Run__c waiting = ConnectorRecipeTestData.runAll(run.Id);
+			Integration_Builder_Run__c stored = [
 				SELECT Id, Attempt__c, Next_Attempt_At__c, State_JSON__c
-				FROM Connector_Run__c
+				FROM Integration_Builder_Run__c
 				WHERE Id = :run.Id
 				WITH SYSTEM_MODE
 			];
 			Map<String, Object> saved = (Map<String, Object>) JSON.deserializeUntyped(stored.State_JSON__c);
 			((Map<String, Object>) ((Map<String, Object>) saved.get('steps')).get('pause'))
 				.put('at', Datetime.now().addMinutes(-1).getTime());
-			update as system new Connector_Run__c(
+			update as system new Integration_Builder_Run__c(
 				Id = run.Id,
 				Status__c = ConnectorRunStore.QUEUED,
 				State_JSON__c = JSON.serialize(saved)
 			);
-			Connector_Run__c done = ConnectorRecipeTestData.runAll(run.Id);
+			Integration_Builder_Run__c done = ConnectorRecipeTestData.runAll(run.Id);
 			Test.stopTest();
 
 			Assert.areEqual(ConnectorRunStore.WAITING, waiting.Status__c);
@@ -169,7 +169,7 @@ private class ConnectorControlStepsTest {
 	static void changeDataBuildsDataLaterStepsReadAndATestDoesNotWait() {
 		System.runAs(admin()) {
 			Id bodyId = ConnectorRecipeTestData.bodyMap('Name Only');
-			Connector_Recipe__c recipe = active(
+			Integration_Builder_Recipe__c recipe = active(
 				'Reshape',
 				'[{"id":"reshape","kind":"transform","map":"' +
 					bodyId +
@@ -178,14 +178,14 @@ private class ConnectorControlStepsTest {
 					'{"id":"check","kind":"if","conditions":[{"path":"steps.reshape.name","operator":"equals","value":"Lovelace"}],' +
 					'"then":[],"otherwise":[{"id":"bad","kind":"stop","outcome":"Failed","message":"Not built"}]}]'
 			);
-			Connector_Run__c run = ConnectorRecipeTestData.queuedRun(
+			Integration_Builder_Run__c run = ConnectorRecipeTestData.queuedRun(
 				recipe,
 				JSON.serialize(new Map<String, Object>{ 'sample' => new Map<String, Object>{ 'last' => 'Lovelace' } }),
 				true
 			);
 
 			Test.startTest();
-			Connector_Run__c done = ConnectorRecipeTestData.runAll(run.Id);
+			Integration_Builder_Run__c done = ConnectorRecipeTestData.runAll(run.Id);
 			Test.stopTest();
 
 			Assert.areEqual(ConnectorRunStore.SUCCEEDED, done.Status__c, 'Message: ' + done.Error_Message__c);

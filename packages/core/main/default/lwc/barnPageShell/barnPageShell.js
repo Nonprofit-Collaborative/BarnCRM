@@ -1,5 +1,7 @@
 import { LightningElement, api } from 'lwc';
 import ABOUT_THIS_TOOL from '@salesforce/label/c.Core_Kit_AboutThisTool';
+import pageTemplate from './barnPageShell.html';
+import embeddedTemplate from './barnPageShellEmbedded.html';
 
 const STORAGE_PREFIX = 'barnPageShell.help.';
 
@@ -22,12 +24,17 @@ const STORAGE_PREFIX = 'barnPageShell.help.';
  * a convenience, not a setting, so it uses browser storage and fails quietly without it.
  *
  * `status-message` is read out by screen readers (one polite live region per page).
+ *
+ * With `embedded`, a tool placed inside another tool's page draws as a section of that page (an
+ * h2 title, the purpose, the actions, help, body and footer) with no card and no icon, so the
+ * page keeps one card level.
  */
 export default class BarnPageShell extends LightningElement {
   @api iconName;
   @api title;
   @api purpose;
   @api titleHidden = false;
+  @api embedded = false;
   /** Defaults to "About This Tool". */
   @api helpLabel;
   /** Names this tool's remembered help state, for example "dataManager". */
@@ -48,6 +55,10 @@ export default class BarnPageShell extends LightningElement {
       this.helpOpen = true;
       this.writeStored('closed');
     }
+  }
+
+  render() {
+    return this.embedded ? embeddedTemplate : pageTemplate;
   }
 
   get showIcon() {

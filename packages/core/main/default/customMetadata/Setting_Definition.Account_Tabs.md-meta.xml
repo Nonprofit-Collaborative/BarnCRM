@@ -10,7 +10,7 @@
     <field>Description__c</field>
     <value
       xsi:type="xsd:string"
-    >Which tabs people with a BarnCRM role see for households and organizations. Organization and Household Tabs shows the Households and Organizations tabs. Accounts Tab (Standard) shows Salesforce's own Accounts tab instead, whose list view menu already holds Households, My Households, Organizations and My Organizations. Both shows all three. The Households tab also needs the Households feature on. A person whose profile already shows the Accounts tab keeps it whatever you choose: only the profile can hide it.</value>
+    >Which tab people with a BarnCRM role see for organizations. Organizations Tab shows the Organizations tab. Accounts Tab (Standard) shows Salesforce's own Accounts tab instead, whose list view menu already holds Households, My Households, Organizations and My Organizations. Both shows the two. The Households tab comes with every BarnCRM role whatever you choose. A person whose profile already shows the Accounts tab keeps it whatever you choose: only the profile can hide it.</value>
   </values>
   <values>
     <field>Help_Path__c</field>
@@ -22,11 +22,19 @@
   </values>
   <values>
     <field>Picklist_Values__c</field>
-    <value xsi:type="xsd:string">Organizations and Households:Organization and Household Tabs;Accounts:Accounts Tab (Standard);Both:Both: Organization, Household and Accounts Tabs</value>
+    <value xsi:type="xsd:string">Organizations and Households:Organizations Tab;Accounts:Accounts Tab (Standard);Both:Both: Organizations and Accounts Tabs</value>
   </values>
   <values>
     <field>Section__c</field>
     <value xsi:type="xsd:string">General</value>
+  </values>
+  <values>
+    <field>Group__c</field>
+    <value xsi:type="xsd:string">Organization</value>
+  </values>
+  <values>
+    <field>Box__c</field>
+    <value xsi:type="xsd:string">Preferences</value>
   </values>
   <values>
     <field>Setting_Key__c</field>

@@ -1,8 +1,8 @@
-# Project Management
+# Projects
 
 ## What It Does
 
-BarnCRM Project Management is an optional module, in both editions, for running projects of any
+BarnCRM Projects is an optional module, in both editions, for running projects of any
 kind: a Salesforce implementation (your own BarnCRM rollout, or one you run for a client), a
 program launch, internal work or client work.
 
@@ -21,24 +21,47 @@ program launch, internal work or client work.
   by a rule you tune, with its reasons; a status update drafted from the project for you to edit;
   a Projects at Risk card for any home page; and four reports.
 - **PSA**: rate cards, timesheets and approvals, expenses,
-  resource management, invoices (with Pay Online through BarnCRM Payments when installed),
-  financials and recognized revenue, and change requests, each behind its own setting and off
-  until you turn it on. See [Project Management PSA](projects-psa.md).
+  resource management, invoices (with Pay Online through Payments when it is on),
+  financials and recognized revenue, and change requests, shown only while **Enable PSA** is on
+  (off by default), each behind its own setting and off until you turn it on. Requests stay
+  available either way. See [Projects PSA](projects-psa.md).
 
 ## Install and Turn On
 
-1. Install BarnCRM Project Management from BarnCRM Settings, **Modules** (both editions).
+1. Install BarnCRM Projects from BarnCRM Settings, **Modules** (both editions).
 2. Turn it on in the same list. Install leaves it off.
-3. Within the hour (or at once with **Finish Setup**) BarnCRM Admin holders get Projects Admin,
-   the Team Member and Fundraising Staff roles get Projects Staff, and Read Only gets Projects
-   Read Only.
-4. The Project Rates, Project Invoices and Request Connections tabs appear in BarnCRM Admin
+3. BarnCRM Admin holders get Projects Admin, the Team Member and Fundraising Staff roles get
+   Projects Staff, and Read Only gets Projects Read Only (see [Access](access.md) for when; **Finish
+   Setup** gives them at once).
+4. The Project Rates and Project Invoices tabs appear in BarnCRM Admin
    Console, before Error Log.
 5. The **BarnCRM Projects** app appears in the App Launcher for everyone with a Projects
    permission set: Projects Home, Timesheet, Approvals, Requests, Projects, Time Entries,
-   Project Expenses, Project Resources, Staffing, Project Rates, Project Invoices, Request
-   Connections, Reports and Error Log. Every org gets it (see
+   Project Expenses, Project Resources, Staffing, Project Rates, Project Invoices,
+   Reports and Error Log. Every org gets it (see
    [The Module Apps](barncrm-app.md#the-module-apps)).
+
+## A Five-Minute Walkthrough
+
+Do this as Maria, with the module on and the sample data loaded (**Load Sample Data** in
+BarnCRM Settings).
+
+1. Open the App Launcher, search for `BarnCRM Projects` and open it. **Projects Home** shows
+   the figures row: **Active Projects**, **My Open Tasks**, **Hours This Month** and, with
+   Requests on, **Open Requests**.
+2. Click **Active Projects** and open Volunteer Program Launch. The health badge reads At Risk
+   and lists its reasons. Click **Refresh Health** to recalculate it.
+3. In one of its phases, click **Add Task**, name the task and save it. Use the status menu on
+   a task to set it to Done. The task's Completed Date is stamped and the percent complete
+   goes up.
+4. Click **Log Time**, enter 2 hours for today, leave it billable and save. The Actual Hours
+   on the project page go up by 2.
+5. Click **Draft Status Update**. A dated Project Status Update is written with the health,
+   percent complete and hours, what was done, what is due in the next 14 days and the risks.
+   Edit it.
+6. Go back to Projects Home and open **New Project From Template**. Choose **Program Launch**
+   and enter a start date. The new project has the phases Plan, Prepare, Launch and Review, with
+   every task Not Started and no person on any of them.
 
 ## Access
 
@@ -63,8 +86,8 @@ BarnCRM Settings, **Projects**:
 | Budget warning percent | 90 | The share of Budget Hours that, once used, makes a project At Risk (1 to 100). |
 | Weekly capacity hours | 40 | One person's working hours in a week, for utilization (1 to 168). |
 
-The health check runs each morning at 6:40 AM as part of BarnCRM's nightly run (BarnCRM
-Settings, **Automation**, Nightly Jobs, where it can be switched off).
+Each setting's description in BarnCRM Settings explains it. The health check is a step of
+[BarnCRM Nightly Jobs](nightly-jobs.md) (6:40 AM), switched off on the **Nightly Jobs** panel.
 
 ## Projects, Phases and Tasks
 

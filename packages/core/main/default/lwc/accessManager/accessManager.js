@@ -35,11 +35,20 @@ import TOAST_ERROR_TITLE from '@salesforce/label/c.Core_Access_ToastErrorTitle';
 import TOAST_SUCCESS_TITLE from '@salesforce/label/c.Core_SetupAssistant_DoneBadge';
 import USERS_IN_ROLE from '@salesforce/label/c.Core_Access_UsersInRole';
 import NEW_TAB from '@salesforce/label/c.Core_Kit_NewTab';
+import ORGANIZATIONS_HEADING from '@salesforce/label/c.Core_Access_OrganizationsHeading';
+import OPEN_IN_SETUP from '@salesforce/label/c.Core_SetupNote_OpenInSetup';
 import { setupPath } from 'c/setupLinks';
 import { helpText, isHelpLoaded, loadHelp } from 'c/barnHelpText';
 
 const ADMIN_ROLE = 'BarnCRM_Admin_Group';
 const SETUP_USERS_PAGE = setupPath('users');
+const SETUP_PERMISSION_SETS_PAGE = setupPath('permissionSets');
+// Which record type new organizations use (AccessController.ORGANIZATION_TYPE_*), by its sentence.
+const ORGANIZATION_TYPE_TEXT = {
+  Shipped: () => helpText('Core', 'Core_Access_OrganizationsShipped'),
+  None: () => helpText('Core', 'Core_Access_OrganizationsNone'),
+  Own: () => helpText('Core', 'Core_Access_OrganizationsOwn')
+};
 // User access policies cannot be created from a package, so this opens the guide with the exact definitions.
 const AUTOMATIC_ACCESS_GUIDE =
   'https://github.com/Nonprofit-Collaborative/BarnCRM/blob/main/docs/admin-guide/automatic-access.md';
@@ -85,6 +94,8 @@ export default class AccessManager extends LightningElement {
 
   labels = {
     newTab: NEW_TAB,
+    organizationsHeading: ORGANIZATIONS_HEADING,
+    openInSetup: OPEN_IN_SETUP,
     addButton: ADD_BUTTON,
     addOnAddButton: ADD_ON_ADD_BUTTON,
     addOnLabel: ADD_ON_LABEL,
@@ -185,11 +196,31 @@ export default class AccessManager extends LightningElement {
       this.canChangeAccess = Boolean(data.canChangeAccess);
       this.addOns = data.addOns || [];
       this.addOnAssignments = data.addOnAssignments || [];
+      this.organizationTypeKind = data.organizationTypeKind;
+      this.organizationTypeLabel = data.organizationTypeLabel;
       this.loadError = data.success ? undefined : data.message;
     } else if (error) {
       this.isLoading = false;
       this.loadError = helpText('Core', 'Core_Access_ErrorUnexpected');
     }
+  }
+
+  organizationTypeKind;
+  organizationTypeLabel;
+  permissionSetsUrl = SETUP_PERMISSION_SETS_PAGE;
+
+  /** Who can create organizations, by the record type they use, or null while unknown. */
+  get organizationTypeText() {
+    const sentence = ORGANIZATION_TYPE_TEXT[this.organizationTypeKind];
+    if (!sentence) {
+      return null;
+    }
+    return sentence().replace('{0}', this.organizationTypeLabel || '');
+  }
+
+  /** The org's own record type is given in Setup, so the page links there. */
+  get showOrganizationSetupLink() {
+    return this.organizationTypeKind === 'Own';
   }
 
   /** @returns {boolean} true while the page has nothing to show yet */

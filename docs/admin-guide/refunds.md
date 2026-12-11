@@ -12,7 +12,7 @@ That keeps three things true at once: the bank reconciles, fund and donor totals
 themselves automatically, and anyone looking at the original gift can see what became of it.
 
 A gift paid online (a donation page or a portal payment) is refunded in the processor's
-dashboard, not here: when BarnCRM Payments reports the refund, Fundraising records the same
+dashboard, not here: when Payments reports the refund, Fundraising records the same
 negative gift for the amount refunded, once, with **Refund Reason** "Refunded through the
 payment processor" ([Appeals](appeals.md), online donation pages).
 
@@ -96,7 +96,7 @@ was meant for another organization, and the donor has asked for it back.
 
 A Pending gift is money you expect. If it will never arrive, edit the gift and set **Status**
 to **Cancelled**. Nothing else changes: no negative gift is created, and a Cancelled gift is in
-no total, no export, no receipt and no acknowledgment, exactly as it was while Pending. It works
+no total, no export, no receipt and no thank-you, exactly as it was while Pending. It works
 even when the gift is dated in a month whose books are closed, because a Pending gift was never
 in the books. If the gift was expected to pay a pledge installment, cancelling it frees the
 installment for the next gift. If the money turns up after all, set the gift back to

@@ -20,7 +20,7 @@
         <fullName>Core_NightlyJobs_ColumnTime</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Nightly Jobs panel column: the job's usual time of day.</shortDescription>
         <value>Time</value>
     </labels>
@@ -36,8 +36,8 @@
         <fullName>Core_NightlyJobs_Title</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
-        <shortDescription>Name of BarnCRM's nightly run, as a panel title and in Health Check.</shortDescription>
+        <protected>true</protected>
+        <shortDescription>Name of BarnCRM's nightly run, as a panel title and in Org Checkup.</shortDescription>
         <value>Nightly Jobs</value>
     </labels>
     <labels>

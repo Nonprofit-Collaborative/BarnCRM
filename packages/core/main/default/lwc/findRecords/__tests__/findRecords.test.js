@@ -32,7 +32,7 @@ setHelpTextForTest({
   Core_Find_ResultCount: '{0} rows shown.'
 });
 
-// Find opens Super Transformer through the navigation mixin; the page reference stays a test
+// Find opens Bulk Editor through the navigation mixin; the page reference stays a test
 // wire adapter so a test can emit state.
 const mockNavigate = jest.fn();
 jest.mock('lightning/navigation', () => {
@@ -189,9 +189,9 @@ async function render() {
   return element;
 }
 
-/** What getPage says about Super Transformer's tab and the state key that carries conditions. */
+/** What getPage says about Bulk Editor's tab and the state key that carries conditions. */
 const SUPER_TRANSFORMER = {
-  superTransformerTab: 'Bulk_Update',
+  superTransformerTab: 'Bulk_Editor',
   superTransformerStateKey: 'c__start'
 };
 
@@ -606,18 +606,18 @@ describe('c-find-records', () => {
     press(allowed, 'bulk-update');
     await flush();
 
-    // Super Transformer is the one place a bulk change is built: Find opens it, pre-filled.
+    // Bulk Editor is the one place a bulk change is built: Find opens it, pre-filled.
     expect(navigate).toHaveBeenCalledTimes(1);
     const reference = navigate.mock.calls[0][0];
     expect(reference.type).toBe('standard__navItemPage');
-    expect(reference.attributes.apiName).toBe('Bulk_Update');
+    expect(reference.attributes.apiName).toBe('Bulk_Editor');
     expect(JSON.parse(reference.state.c__start)).toEqual({
       object: 'Gift__c',
       at: expect.any(Number)
     });
   });
 
-  it('hands Super Transformer the conditions, including those on related records', async () => {
+  it('hands Bulk Editor the conditions, including those on related records', async () => {
     getPage.mockResolvedValue({ ...PAGE, canBulkUpdate: true, ...SUPER_TRANSFORMER });
     const navigate = spyOnNavigate();
     const element = await render();
@@ -988,7 +988,7 @@ describe('c-find-records', () => {
       expect(one(element, 'no-results').heading).toBe('c.Core_Find_NoResultsHeading');
     });
 
-    it('says where Bulk Update is when a Data Manager card opened Find', async () => {
+    it('says where Bulk Editor is when a Data Manager card opened Find', async () => {
       const element = await render();
       expect(one(element, 'start-note')).toBeNull();
       navigation.CurrentPageReference.emit({ state: { c__tool: 'update' } });

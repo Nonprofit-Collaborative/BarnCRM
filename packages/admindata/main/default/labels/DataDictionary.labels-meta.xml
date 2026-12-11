@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>Core_DataDictionary_PageTitle</fullName>
+        <categories>DataDictionary</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Data dictionary: section title</shortDescription>
+        <value>Data Dictionary</value>
+    </labels>
+    <labels>
+        <fullName>Core_DataDictionary_IncludeFillRates</fullName>
+        <categories>DataDictionary</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Data dictionary: fill rates checkbox</shortDescription>
+        <value>Include Fill Rates</value>
+    </labels>
+    <labels>
+        <fullName>Core_DataDictionary_Build</fullName>
+        <categories>DataDictionary</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Data dictionary: build button</shortDescription>
+        <value>Build Dictionary</value>
+    </labels>
+    <labels>
+        <fullName>Core_DataDictionary_No</fullName>
+        <categories>DataDictionary</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Data dictionary: no</shortDescription>
+        <value>No</value>
+    </labels>
+    <labels>
+        <fullName>Core_DataDictionary_ColObjectApiName</fullName>
+        <categories>DataDictionary</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Data dictionary: CSV column, object API name</shortDescription>
+        <value>Object API Name</value>
+    </labels>
+    <labels>
+        <fullName>Core_DataDictionary_ColPrecision</fullName>
+        <categories>DataDictionary</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Data dictionary: column, precision and scale</shortDescription>
+        <value>Precision</value>
+    </labels>
+    <labels>
+        <fullName>Core_DataDictionary_ColUnique</fullName>
+        <categories>DataDictionary</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Data dictionary: column, unique</shortDescription>
+        <value>Unique</value>
+    </labels>
+    <labels>
+        <fullName>Core_DataDictionary_ColPicklistValues</fullName>
+        <categories>DataDictionary</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Data dictionary: column, picklist values</shortDescription>
+        <value>Picklist Values</value>
+    </labels>
+    <labels>
+        <fullName>Core_DataDictionary_ColFormula</fullName>
+        <categories>DataDictionary</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Data dictionary: column, formula</shortDescription>
+        <value>Formula</value>
+    </labels>
+    <labels>
+        <fullName>Core_DataDictionary_ColRelatedTo</fullName>
+        <categories>DataDictionary</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Data dictionary: column, lookup target</shortDescription>
+        <value>Related To</value>
+    </labels>
+    <labels>
+        <fullName>Core_DataDictionary_ColFillRate</fullName>
+        <categories>DataDictionary</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Data dictionary: column, fill rate</shortDescription>
+        <value>Fill Rate</value>
+    </labels>
+</CustomLabels>

@@ -7,7 +7,7 @@
  * development org. Source copied into an org by hand runs none of them. So each post-install
  * class implements `ModuleSetup` and, at the end of its steps, adds its package's key to
  * `Modules_Setup_Run__c` (`markRan`). A package that is here, ships such a class and is not
- * listed is reported by Health Check and flagged on the Modules page, and Finish Setup runs that
+ * listed is reported by Org Checkup and flagged on the Modules page, and Finish Setup runs that
  * class's steps, which are the install's own and safe to run twice.
  *
  * Found by convention, as `ModuleAccessSyncs` finds a module's sync, so Core names no module
@@ -16,25 +16,10 @@
  * `ModuleSetup`, so it is never flagged; its next upgrade runs its steps and adds its key. That
  * is the backfill: an org that ran setup before this change keeps a clean report.
  *
- * The marker is per package key and setup revision (N4): `Giving` means revision 1,
- * `Giving:2` revision 2. A post-install class that gains steps implements `Revisioned` and
- * raises its revision, so an org whose marker holds an older revision (an upgrade whose
- * post-install failed, or source copied in) is flagged again until those steps run. A class
- * that does not implement it is revision 1.
+ * The marker holds one entry per package key.
  */
 @NamespaceAccessible
 public with sharing class ModuleSetups {
-	/**
-	 * A post-install class whose setup steps have changed since its first version. Raise the
-	 * number whenever the steps gain something an existing org needs; never lower it.
-	 */
-	public interface Revisioned {
-		/** The current revision of the setup steps, 2 or more (1 is a class without this). */
-		Integer setupRevision();
-	}
-
-	private static final String REVISION_SEPARATOR = ':';
-
 	/** The suffix after the package key that names its post-install class. */
 	public static final String CLASS_SUFFIX = 'PostInstall';
 
@@ -42,7 +27,7 @@ public with sharing class ModuleSetups {
 	@NamespaceAccessible
 	public static final String CORE = 'Core';
 
-	/** The Health Check fix key of Finish Setup. */
+	/** The Org Checkup fix key of Finish Setup. */
 	public static final String FIX_KEY = 'finishModuleSetup';
 
 	private static final String MARKER_KEY = 'Modules_Setup_Run__c';
@@ -58,7 +43,7 @@ public with sharing class ModuleSetups {
 	private static Boolean noneForTest = false;
 
 	/**
-	 * Health Check asks only when a test does: Core's own post-install class is always here and
+	 * Org Checkup asks only when a test does: Core's own post-install class is always here and
 	 * a test org has run no setup, so every other test's report would carry the finding.
 	 */
 	@TestVisible
@@ -75,16 +60,13 @@ public with sharing class ModuleSetups {
 				return;
 			}
 			String key = moduleKey.trim();
-			Integer revision = revisionOf(key);
-			List<String> entries = new List<String>();
-			for (String entry : stored()) {
-				if (!entry.substringBefore(REVISION_SEPARATOR).equalsIgnoreCase(key)) {
-					entries.add(entry);
-				} else if (revisionIn(entry) >= revision) {
+			List<String> entries = stored();
+			for (String entry : entries) {
+				if (entry.equalsIgnoreCase(key)) {
 					return;
 				}
 			}
-			entries.add(revision > 1 ? key + REVISION_SEPARATOR + revision : key);
+			entries.add(key);
 			SettingsService.saveBookkeeping(new Map<String, Object>{ MARKER_KEY => String.join(entries, ',') });
 		} catch (Exception e) {
 			ErrorLogger.log(e, CONTEXT);
@@ -92,32 +74,15 @@ public with sharing class ModuleSetups {
 	}
 
 	/**
-	 * The keys of the packages whose setup has run at their current revision, lower case. A key
-	 * marked at an older revision than its post-install class now declares is left out.
+	 * The keys of the packages whose setup has run, lower case.
 	 */
 	@NamespaceAccessible
 	public static Set<String> ran() {
 		Set<String> keys = new Set<String>();
 		for (String entry : stored()) {
-			String key = entry.substringBefore(REVISION_SEPARATOR);
-			if (revisionIn(entry) >= revisionOf(key)) {
-				keys.add(key.toLowerCase());
-			}
+			keys.add(entry.toLowerCase());
 		}
 		return keys;
-	}
-
-	/** The revision a marker entry records: the number after the separator, else 1. */
-	private static Integer revisionIn(String entry) {
-		String digits = entry.substringAfter(REVISION_SEPARATOR).trim();
-		return digits.isNumeric() ? Integer.valueOf(digits) : 1;
-	}
-
-	/** The revision the package's setup class declares now, 1 when it declares none. */
-	private static Integer revisionOf(String moduleKey) {
-		ModuleSetup setup = setupFor(moduleKey);
-		Integer revision = setup instanceof Revisioned ? ((Revisioned) setup).setupRevision() : null;
-		return revision == null || revision < 1 ? 1 : revision;
 	}
 
 	private static List<String> stored() {
@@ -125,7 +90,8 @@ public with sharing class ModuleSetups {
 		String value = SettingsState.text(MARKER_KEY);
 		for (String part : String.isBlank(value) ? new List<String>() : value.split(',')) {
 			if (String.isNotBlank(part)) {
-				keys.add(part.trim());
+				// A marker written with a revision ("Giving:2") still counts as that key.
+				keys.add(part.trim().substringBefore(':'));
 			}
 		}
 		return keys;
@@ -153,7 +119,7 @@ public with sharing class ModuleSetups {
 		return found;
 	}
 
-	/** The names shown of those packages: what the Health Check finding and its fix name. */
+	/** The names shown of those packages: what the Org Checkup finding and its fix name. */
 	public static List<String> pendingLabels() {
 		List<String> labels = new List<String>();
 		for (ModuleDetectionService.ModuleInfo info : pending()) {
@@ -213,7 +179,7 @@ public with sharing class ModuleSetups {
 		return done;
 	}
 
-	/** Finish Setup from Health Check: the packages named as the finding shows them. */
+	/** Finish Setup from Org Checkup: the packages named as the finding shows them. */
 	public static List<String> finishByLabel(List<String> labels) {
 		List<String> keys = new List<String>();
 		for (ModuleDetectionService.ModuleInfo info : pending()) {
@@ -246,10 +212,9 @@ public with sharing class ModuleSetups {
 	}
 
 	/**
-	 * The Health Check finding: packages here whose setup never ran, with Finish Setup as its
+	 * The Org Checkup finding: packages here whose setup never ran, with Finish Setup as its
 	 * fix. Asked only for a viewer who may manage settings, who alone can press it.
 	 */
-	@NamespaceAccessible
 	public class SetupCheck implements HealthCheckService.Check {
 		public HealthCheckService.Finding run() {
 			if (Test.isRunningTest() && checkInTests != true) {

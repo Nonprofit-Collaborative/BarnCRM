@@ -21,14 +21,14 @@ public with sharing class ModuleManagerController {
 		public Boolean showNonprofitModules;
 		/**
 		 * A plain notice for each other rollup tool in the org (DLRS, Rollup Helper), said only
-		 * when a module that calculates totals, Rollup Builder or Giving, is installed.
+		 * when something calculates totals: Rollup Builder turned on, or Giving installed.
 		 */
 		@AuraEnabled
 		public List<String> otherRollupTools;
 	}
 
-	/** The modules that calculate totals, so another rollup tool matters to them. */
-	private static final Set<String> TOTALLING_MODULES = new Set<String>{ 'Rollups', 'Giving' };
+	/** The module that calculates totals of its own, so another rollup tool matters to it. */
+	private static final String TOTALLING_MODULE = 'Giving';
 
 	@AuraEnabled
 	public static ManagerState getState() {
@@ -119,11 +119,12 @@ public with sharing class ModuleManagerController {
 		state.modules = ModuleManagerService.getModules();
 		state.showNonprofitModules = ModuleManagerService.showNonprofitModules();
 		state.otherRollupTools = new List<String>();
+		Boolean totals = FeatureSwitchService.isOn(FeatureSwitchService.ROLLUP_BUILDER);
 		for (ModuleManagerService.ModuleStatus module : state.modules) {
-			if (TOTALLING_MODULES.contains(module.name) && module.status != ModuleManagerService.STATUS_NOT_INSTALLED) {
-				state.otherRollupTools = OtherRollupTools.notices();
-				break;
-			}
+			totals |= module.name == TOTALLING_MODULE && module.status != ModuleManagerService.STATUS_NOT_INSTALLED;
+		}
+		if (totals) {
+			state.otherRollupTools = OtherRollupTools.notices();
 		}
 		return state;
 	}

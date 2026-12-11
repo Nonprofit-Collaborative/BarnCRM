@@ -42,25 +42,6 @@ private class JobNotificationPathsTest {
 		}
 	}
 
-	/**
-	 * Stands in for the Sample Data package's host, which Core cannot compile against and an
-	 * org with Core alone does not have: it sends the finished notice the way the package's
-	 * SampleDataLoader.notifyLoadFinished does, whose own test covers that notice.
-	 */
-	private class NotifyingHost implements SampleDataHost {
-		public void load() {
-			// Nothing to load: these tests check only the notice at the end of the chain.
-		}
-
-		public SampleDataStages coreRemoveStages() {
-			return null;
-		}
-
-		public void notifyLoadFinished() {
-			JobNotifier.aboutSampleData(UserInfo.getUserId(), Label.Core_JobNotice_SampleData, false, 'Loaded');
-		}
-	}
-
 	/** Runs the one stage the way the stage batch does. */
 	private static void runOneStage(Boolean fails) {
 		SampleDataStageBatch batch = new SampleDataStageBatch(new OneStage(fails));
@@ -72,11 +53,8 @@ private class JobNotificationPathsTest {
 		SettingsService.setForTest('Job_Notifications__c', turnedOn);
 	}
 
-	private static Import_Batch__c job(String operation) {
-		Import_Batch__c job = new Import_Batch__c(
-			Status__c = ImportBatchService.STATUS_COMMITTING,
-			Operation__c = operation
-		);
+	private static Data_Job__c job(String operation) {
+		Data_Job__c job = new Data_Job__c(Status__c = ImportBatchService.STATUS_COMMITTING, Operation__c = operation);
 		// A job row is the service's to write, not an admin's.
 		insert as system job;
 		return job;
@@ -113,8 +91,7 @@ private class JobNotificationPathsTest {
 		Assert.areEqual(UserInfo.getUserId(), notice.recipientId, 'To the person who started it');
 		Assert.isNull(notice.targetId, 'No record');
 		Assert.isNull(notice.section, 'No settings section');
-		String sampleDataTab = ModuleDetectionService.firstAdminTab(ModuleDetectionService.MODULE_SAMPLE_DATA);
-		Assert.isNotNull(sampleDataTab, 'The module catalog names the Sample Data tab');
+		String sampleDataTab = JobNotifier.SAMPLE_DATA_TAB;
 		Assert.areEqual(sampleDataTab, notice.tab, 'Opening the Sample Data tab');
 		Assert.areEqual(title, notice.title, 'Saying what happened');
 		Map<String, Object> page = (Map<String, Object>) JSON.deserializeUntyped(
@@ -132,7 +109,7 @@ private class JobNotificationPathsTest {
 	static void importAndPreviewOpenTheImport() {
 		System.runAs(TestUsers.admin()) {
 			notifications(true);
-			Import_Batch__c committed = job(null);
+			Data_Job__c committed = job(null);
 
 			ImportBatchService.finish(committed.Id, false, false, new List<String>(), null, null);
 
@@ -143,7 +120,7 @@ private class JobNotificationPathsTest {
 			Assert.isTrue(notice.body.contains('0'), 'With the counts');
 
 			JobNotifier.sent.clear();
-			Import_Batch__c previewed = job(null);
+			Data_Job__c previewed = job(null);
 			ImportBatchService.finish(previewed.Id, true, true, new List<String>(), null, null);
 			assertOneAboutRecord(
 				previewed.Id,
@@ -156,7 +133,7 @@ private class JobNotificationPathsTest {
 	static void importUndoAndBulkUpdateUndoOpenTheJob() {
 		System.runAs(TestUsers.admin()) {
 			notifications(true);
-			Import_Batch__c imported = job(null);
+			Data_Job__c imported = job(null);
 
 			ImportUndoService.finish(imported.Id, 0, 0, false, 0);
 
@@ -166,7 +143,7 @@ private class JobNotificationPathsTest {
 			);
 
 			JobNotifier.sent.clear();
-			Import_Batch__c updated = job(BulkUpdateService.OPERATION_UPDATE);
+			Data_Job__c updated = job(BulkUpdateService.OPERATION_UPDATE);
 			ImportUndoService.finish(updated.Id, 0, 3, true, 0);
 			assertOneAboutRecord(
 				updated.Id,
@@ -178,13 +155,13 @@ private class JobNotificationPathsTest {
 	@IsTest
 	static void aBulkUpdateUndoLogSaysOnlyWhatAUpdateCanDo() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c updated = job(BulkUpdateService.OPERATION_UPDATE);
-			Import_Batch__c imported = job(null);
+			Data_Job__c updated = job(BulkUpdateService.OPERATION_UPDATE);
+			Data_Job__c imported = job(null);
 
 			ImportUndoService.finish(updated.Id, 0, 2, false, 0);
 			ImportUndoService.finish(imported.Id, 0, 2, false, 0);
 
-			Map<Id, Import_Batch__c> logs = new Map<Id, Import_Batch__c>([SELECT Run_Log__c FROM Import_Batch__c]);
+			Map<Id, Data_Job__c> logs = new Map<Id, Data_Job__c>([SELECT Run_Log__c FROM Data_Job__c]);
 			String updateLog = logs.get(updated.Id).Run_Log__c;
 			String importLog = logs.get(imported.Id).Run_Log__c;
 			Assert.isTrue(updateLog.contains('2 values put back'), 'Says what was put back');
@@ -197,7 +174,7 @@ private class JobNotificationPathsTest {
 	static void bulkUpdateOpensTheJob() {
 		System.runAs(TestUsers.admin()) {
 			notifications(true);
-			Import_Batch__c updated = job(BulkUpdateService.OPERATION_UPDATE);
+			Data_Job__c updated = job(BulkUpdateService.OPERATION_UPDATE);
 
 			new BulkUpdateBatch(updated.Id).finish(null);
 
@@ -212,7 +189,7 @@ private class JobNotificationPathsTest {
 	static void bulkDeleteAndItsUndoOpenTheJob() {
 		System.runAs(TestUsers.admin()) {
 			notifications(true);
-			Import_Batch__c deleted = job(BulkDeleteService.OPERATION_DELETE);
+			Data_Job__c deleted = job(BulkDeleteService.OPERATION_DELETE);
 
 			new BulkDeleteBatch(deleted.Id).finish(null);
 
@@ -236,8 +213,6 @@ private class JobNotificationPathsTest {
 		System.runAs(TestUsers.admin()) {
 			notifications(true);
 			SampleDataModules.moduleOverride = new List<SampleDataModule>();
-			SampleDataModules.hostOverride = new NotifyingHost();
-			ModuleDetectionService.installedOverride.put(ModuleDetectionService.MODULE_SAMPLE_DATA, true);
 
 			SampleDataModules.startFirst();
 
@@ -250,14 +225,6 @@ private class JobNotificationPathsTest {
 			Assert.areEqual(0, JobNotifier.sent.size(), 'A stage that worked says nothing');
 			runOneStage(true);
 			assertOneAboutSampleDataTab(
-				title(System.Label.Core_JobNotice_Stopped, System.Label.Core_JobNotice_SampleData)
-			);
-
-			JobNotifier.sent.clear();
-			ModuleDetectionService.installedOverride.put(ModuleDetectionService.MODULE_SAMPLE_DATA, false);
-			runOneStage(true);
-			assertOneAboutSection(
-				JobNotifier.SECTION_GENERAL,
 				title(System.Label.Core_JobNotice_Stopped, System.Label.Core_JobNotice_SampleData)
 			);
 		}
@@ -315,15 +282,13 @@ private class JobNotificationPathsTest {
 			notifications(true);
 			DataJobs.jobErrorsForTest = 1;
 
-			new AutoMergeJob(false, new List<String>(), 'run').finish(null);
 			new SeasonalAddressBatch().finish(null);
 			new HouseholdNamingBatch().finish(null);
 			new DuplicateScanBatch('Contact', new List<String>()).finish(null);
 
-			Assert.areEqual(4, JobNotifier.sent.size(), 'One notification each');
+			Assert.areEqual(3, JobNotifier.sent.size(), 'One notification each');
 			String partStopped = BarnHelp.text('Core', 'Core_DataJobs_PartStopped');
 			List<String> jobNames = new List<String>{
-				System.Label.Core_AutoMerge_RunNotice,
 				System.Label.Core_HealthCheck_JobSeasonalAddresses,
 				System.Label.Core_JobNotice_HouseholdNaming
 			};
@@ -337,7 +302,7 @@ private class JobNotificationPathsTest {
 					BarnHelp.text('Core', 'Core_Duplicates_ScanFinishedWithFailures'),
 					new List<String>{ 'Contact', '0', '1' }
 				),
-				JobNotifier.sent[3].body,
+				JobNotifier.sent[2].body,
 				'The stopped chunk is counted as one not checked'
 			);
 		}
@@ -347,7 +312,7 @@ private class JobNotificationPathsTest {
 	static void withTheSettingOffNoJobSendsAnything() {
 		System.runAs(TestUsers.admin()) {
 			notifications(false);
-			Import_Batch__c updated = job(BulkUpdateService.OPERATION_UPDATE);
+			Data_Job__c updated = job(BulkUpdateService.OPERATION_UPDATE);
 
 			new BulkUpdateBatch(updated.Id).finish(null);
 			ImportUndoService.finish(updated.Id, 0, 0, false, 0);
@@ -358,7 +323,7 @@ private class JobNotificationPathsTest {
 			Assert.areEqual(0, JobNotifier.sent.size(), 'Turned off, no job sends');
 			Assert.areEqual(
 				ImportBatchService.STATUS_UNDONE,
-				[SELECT Status__c FROM Import_Batch__c WHERE Id = :updated.Id].Status__c,
+				[SELECT Status__c FROM Data_Job__c WHERE Id = :updated.Id].Status__c,
 				'And the jobs still finish as before'
 			);
 		}

@@ -63,9 +63,19 @@ const test = base.test.extend({
   }
 });
 
+/** The switch each tool tab's tool turns on with; its page shows an off panel while it is off. */
+const TOOL_SWITCH_OF_TAB = {
+  Record_Finder: 'Data_Manager_Enabled',
+  Super_Importer: 'Data_Manager_Enabled',
+  Bulk_Editor: 'Data_Manager_Enabled',
+  Data_Manager: 'Data_Manager_Enabled',
+  Duplicate_Manager: 'Duplicate_Manager_Enabled'
+};
+
 /**
- * Skips the test when the org lacks the app or the tab, saying which and why. Takes the
- * repository's names and compares them as the org spells them (namespace included).
+ * Skips the test when the org lacks the app or the tab, or the tab's tool is turned off,
+ * saying which and why. Takes the repository's names and compares them as the org spells them
+ * (namespace included).
  */
 function skipUnlessInOrg(org, app, tab) {
   const names = namer(org.namespace);
@@ -79,7 +89,12 @@ function skipUnlessInOrg(org, app, tab) {
   );
   test.skip(
     !org.visibleTabs.includes(names.tab(tab)),
-    `tab ${tab} is hidden for this user (its feature is off, or no permission set grants it)`
+    `tab ${tab} is hidden for this user (no permission set grants it)`
+  );
+  const toolSwitch = TOOL_SWITCH_OF_TAB[tab];
+  test.skip(
+    Boolean(toolSwitch) && !(org.switchesOn || []).includes(toolSwitch),
+    `tab ${tab} opens a tool that is turned off in BarnCRM Settings (${toolSwitch})`
   );
 }
 

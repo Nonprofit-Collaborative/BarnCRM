@@ -34,7 +34,7 @@ Limits:
 
    - **File** (required): the document's path inside the zip, with forward slashes.
    - **Record Id** (required): the Salesforce record Id of the person, organization, gift or any
-     other record. Get Ids from a [Find](find.md) export or an import's results file.
+     other record. Get Ids from a [Record Finder](find.md) export or an import's results file.
    - **Title** (optional): the name shown in Files. Blank uses the file name.
    - **Description** (optional): shown in the file's details.
    - Other columns are ignored.
@@ -57,8 +57,8 @@ Maria's old database kept a scanned pledge letter for each major donor.
 
 ## 5. Undo
 
-Within the import undo window (BarnCRM Settings, Import, **Days an import can be undone**), open
-**Data Manager**, **Data Jobs**, or the Import Files panel's **Recent Loads**, and select
+Within the import undo window (BarnCRM Settings, General, Limits and Retention, **Days an import can be undone**), open
+**Data Manager**, **Job History**, or the Import Files panel's **Recent Loads**, and select
 **Undo** beside the job. Every file the job saved is deleted, except a file someone has uploaded a
 new version of since: that file is kept, and the job's run log counts it.
 
@@ -71,7 +71,7 @@ new version of since: that file is kept, and the job's run log counts it.
 - **"No record with this Id that you can see."** The Id is from another org, the record was
   deleted, or sharing hides it from you.
 - **You closed the page during the load.** The files sent so far are saved and the job shows
-  **Failed** in Data Jobs. Undo it, or load the zip again with only the rows that were not saved.
+  **Failed** in Job History. Undo it, or load the zip again with only the rows that were not saved.
 
 ## Field Reference
 

@@ -5,7 +5,7 @@ Every BarnCRM tab, Core and module, carries a motif whose number matches the ico
 Rules:
 
 - Write the motif as `CustomN: Name`, with the name the documented list gives for N.
-- No two Core tabs share a number, and no two tabs in one package share a number, so each tab is recognizable in the navigation, the page header and a console tab. Salesforce documents only 100 motifs and BarnCRM uses all of them, so a module tab may reuse a number another module uses, never a Core tab's.
+- No two Core tabs share a number, and no two tabs in one package share a number, so each tab is recognizable in the navigation, the page header and a console tab. Salesforce documents only 100 motifs and BarnCRM uses all of them, so a module tab may reuse a number another module uses, never a Core tab's. One exception: Job History and the Job Runs object tab (`Job_Run__c`) show the same records and share Custom36; the object tab is in no app's navigation and opens from the App Launcher for its list views.
 - A new tab takes a number no Core tab and no tab in its own package uses; prefer one no tab uses. Add it to the table below; `scripts/ci/tests/test_core_navigation.py` fails if it is invalid or reused against these rules.
 - Add the tab to the icon registry, `packages/core/main/default/lwc/barnIcons/barnIcons.js`, keyed by the tab's API name, in the same pull request. The same test fails when a tab is missing from the registry or listed with another number.
 - Navigation icon equals tab icon: a link or tile that opens a tab takes its icon from `iconFor('<tab API name>')` (c/barnIcons). See the [Visual Standard](ux-kit.md#visual-standard).
@@ -15,132 +15,120 @@ Rules:
 |---|---|---|
 | core | Address__c | Custom78: Map |
 | core | Affiliation__c | Custom33: Desk |
-| core | Automation | Custom32: Factory |
+| core | Automation_Control | Custom32: Factory |
 | core | BarnCRM_Home | Custom1: Heart |
 | core | BarnCRM_Settings | Custom67: Gears |
-| core | Brand__c | Custom56: Bottle |
-| core | Bulk_Update | Custom19: Wrench |
+| core | Bulk_Editor | Custom19: Wrench |
 | core | Data_Manager | Custom57: BuildingBlock |
-| core | Duplicate_Matching | Custom90: Scales |
+| core | Document_Template__c | Custom29: PDA |
+| core | Duplicate_Manager | Custom90: Scales |
 | core | Error_Log__c | Custom53: Bell |
-| core | Find | Custom39: Telescope |
+| core | Record_Finder | Custom39: Telescope |
 | core | Household_Member__c | Custom14: Hands |
 | core | Households | Custom15: People |
-| core | Import | Custom18: Form |
+| core | Super_Importer | Custom18: Form |
 | core | Import_Row__c | Custom83: Pencil |
-| core | Legal_Entity__c | Custom58: Caduceus |
-| core | Merge_Journal__c | Custom36: Train |
+| core | Job_History | Custom36: Train |
+| core | Job_Run__c | Custom36: Train |
+| core | Message_Log__c | Custom22: Telephone |
+| core | Org_Checkup | Custom58: Caduceus |
 | core | Organizations | Custom24: Building |
 | core | Record_Inspector | Custom38: Camera |
 | core | Relationship__c | Custom37: Bridge |
+| core | Sample_Data | Custom6: Triangle |
 | events | Event_Speaker__c | Custom75: IPPhone |
 | events | Event__c | Custom89: Saxophone |
-| events | Events_Calendar | Custom66: Dice |
+| events | Event_Calendar | Custom66: Dice |
 | events | Events_Home | Custom81: MusicalNote |
-| funders | Funder_Report_Template__c | Custom99: TVCRT |
-| funders | Funders_Board | Custom100: TVWidescreen |
-| funders | Grant_Answer__c | Custom87: Safe |
-| funders | Grant_Calendar | Custom82: Whistle |
-| funders | Grant_Checklist_Item__c | Custom70: Handsaw |
-| funders | Grant_Finder | Custom80: Motorcycle |
-| funders | Grant_Pipeline | Custom92: Ship |
-| funders | Grant_Requirement__c | Custom84: Presenter |
-| funders | Grant__c | Custom8: Diamond |
-| giving | Acknowledgment_Rule__c | Custom76: Keys |
-| giving | Acknowledgment__c | Custom22: Telephone |
-| giving | Acknowledgments | Custom71: Headset |
-| giving | Appeal__c | Custom11: Star |
-| giving | Ask_Pipeline | Custom54: Boat |
-| giving | Ask__c | Custom64: Compass |
-| giving | Commitment__c | Custom46: Stamp |
-| giving | Donor_Level__c | Custom48: Trophy |
-| giving | Donor_Levels | Custom65: Cup |
-| giving | Donor_Segments | Custom68: Globe |
-| giving | Fund__c | Custom42: Treasurechest |
-| giving | Fundraising_Home | Custom61: Castle |
-| giving | Gift_Allocation__c | Custom17: Sack |
-| giving | Gift_Batch__c | Custom13: Box |
-| giving | Gift__c | Custom41: Cash |
-| giving | Giving_Accounting_Periods | Custom55: Books |
-| giving | Installment__c | Custom45: Ticket |
-| giving | Pledge_Reminder_Step__c | Custom79: MeasuringTape |
-| giving | Pledge_Reminder__c | Custom25: Alarmclock |
-| giving | Pledge_Reminders | Custom95: Stopwatch |
-| giving | Quick_Gift_Entry | Custom40: Creditcard |
-| giving | Receipt__c | Custom23: Envelope |
-| giving | Receipts | Custom27: Laptop |
-| giving | Recurring_Donor_Health | Custom86: RedCross |
-| giving | Recurring_Gift_Event__c | Custom21: Computer |
-| giving | Soft_Credit__c | Custom26: Flag |
-| giving | Stewardship_Plan_Template__c | Custom7: Square |
-| giving | Stewardship_Plan__c | Custom43: Jewel |
-| giving | Stewardship_Plans | Custom4: Hexagon |
-| giving | Tribute__c | Custom5: Leaf |
-| contactpoints | Contact_Point_Sync | Custom59: Can |
+| nonprofit | Grants_Home | Custom100: TVWidescreen |
+| nonprofit | Grant_Answer__c | Custom87: Safe |
+| nonprofit | Grant_Calendar | Custom82: Whistle |
+| nonprofit | Grant_Checklist_Item__c | Custom70: Handsaw |
+| nonprofit | Grant_Finder | Custom80: Motorcycle |
+| nonprofit | Grant_Pipeline | Custom92: Ship |
+| nonprofit | Grant_Requirement__c | Custom84: Presenter |
+| nonprofit | Grant__c | Custom8: Diamond |
+| nonprofit | Thank_Yous | Custom71: Headset |
+| nonprofit | Appeal__c | Custom11: Star |
+| nonprofit | Ask_Pipeline | Custom54: Boat |
+| nonprofit | Ask__c | Custom64: Compass |
+| nonprofit | Commitment__c | Custom46: Stamp |
+| nonprofit | Donor_Level__c | Custom48: Trophy |
+| nonprofit | Donor_Segments | Custom68: Globe |
+| nonprofit | Fund__c | Custom42: Treasurechest |
+| nonprofit | Fundraising_Home | Custom61: Castle |
+| nonprofit | Fundraising_Settings | Custom63: Chip |
+| nonprofit | Gift_Allocation__c | Custom17: Sack |
+| nonprofit | Gift_Batch__c | Custom13: Box |
+| nonprofit | Gift__c | Custom41: Cash |
+| nonprofit | Scheduled_Payment__c | Custom45: Ticket |
+| nonprofit | Quick_Gift_Entry | Custom40: Creditcard |
+| nonprofit | Receipt__c | Custom23: Envelope |
+| nonprofit | Recurring_Donor_Health | Custom94: Stethoscope |
+| nonprofit | Recurring_Gift_Event__c | Custom21: Computer |
+| nonprofit | Soft_Credit__c | Custom26: Flag |
+| nonprofit | Stewardship_Plan_Template__c | Custom7: Square |
+| nonprofit | Stewardship_Plan__c | Custom43: Jewel |
+| nonprofit | Tribute__c | Custom5: Leaf |
 | forms | Form_Submission__c | Custom51: Apple |
 | forms | Form__c | Custom28: Cellphone |
-| forms | Forms_Home | Custom27: Laptop |
-| logicmodels | Logic_Model__c | Custom62: Chalkboard |
+| forms | Form_Builder_Home | Custom27: Laptop |
+| nonprofit | Logic_Model__c | Custom62: Chalkboard |
 | portal | Portal_Access__c | Custom77: Locked |
 | portal | Portal__c | Custom47: Knight |
 | portal | Portal_Builder_Home | Custom68: Globe |
-| corporatehub | Agreement__c | Custom93: ShoppingCart |
-| corporatehub | Board__c | Custom47: Knight |
-| corporatehub | Board_Meeting__c | Custom84: Presenter |
-| corporatehub | Compliance_Obligation__c | Custom97: Thermometer |
-| corporatehub | Corporate_Hub | Custom72: Helicopter |
-| corporatehub | Data_Breach__c | Custom86: RedCross |
-| corporatehub | Data_Subject_Request__c | Custom91: Shield |
-| corporatehub | Hub_Document__c | Custom49: CD/DVD |
-| corporatehub | Processing_Activity__c | Custom55: Books |
-| payments | Payment__c | Custom40: Creditcard |
-| payments | Payment_Event__c | Custom95: Stopwatch |
+| core | Agreement__c | Custom93: ShoppingCart |
+| core | Board__c | Custom12: Circle |
+| core | Board_Meeting__c | Custom10: Moon |
+| core | Compliance_Obligation__c | Custom97: Thermometer |
+| core | Governance_Hub | Custom72: Helicopter |
+| core | Data_Breach__c | Custom86: RedCross |
+| core | Data_Subject_Request__c | Custom91: Shield |
+| core | Library_Document__c | Custom49: CD/DVD |
+| core | Processing_Activity__c | Custom55: Books |
+| core | Payment__c | Custom16: Bank |
+| core | Payment_Event__c | Custom30: Radardish |
 | memberships | Membership_Level__c | Custom48: Trophy |
 | memberships | Membership_Term__c | Custom45: Ticket |
-| memberships | Certification__c | Custom8: Diamond |
-| memberships | Member_Certification__c | Custom46: Stamp |
 | memberships | Memberships_Home | Custom11: Star |
-| addressverification | Address_Verification_Setup | Custom73: HighwaySign |
-| connector | Super_Connector | Custom76: Keys |
-| payments | Payments_Setup | Custom70: Handsaw |
-| lwcbuilder | LWC_Builder | Custom34: Insect |
-| scholarships | Award__c | Custom80: Motorcycle |
-| scholarships | Award_Application__c | Custom70: Handsaw |
-| scholarships | Award_Program__c | Custom48: Trophy |
-| scholarships | Scholarships | Custom34: Insect |
-| territory | Territory_Management | Custom34: Insect |
+| admindata | Address_Verification_Setup | Custom73: HighwaySign |
+| connector | Integration_Builder | Custom76: Keys |
+| core | Payments_Setup | Custom4: Hexagon |
+| nonprofit | Award__c | Custom51: Apple |
+| nonprofit | Award_Application__c | Custom28: Cellphone |
+| nonprofit | Award_Program__c | Custom47: Knight |
+| nonprofit | Scholarships | Custom34: Insect |
 | projects | Project__c | Custom62: Chalkboard |
 | projects | Projects_Home | Custom64: Compass |
 | projects | Time_Entry__c | Custom95: Stopwatch |
-| reporting | Advanced_Reporting | Custom84: Presenter |
-| migration | Migration_Assistant | Custom98: Truck |
-| orgoptimizer | Data_Hygiene | Custom94: Stethoscope |
-| sampledata | Sample_Data | Custom13: Box |
-| giving | Accounting_Export | Custom16: Bank |
-| giving | Campaign_Sync | Custom35: Microphone |
-| giving | Gift_Transaction_Mirror | Custom31: Car |
-| giving | Opportunity_Mirror | Custom30: Radardish |
-| programs | Case_Note__c | Custom55: Books |
-| programs | Cohort__c | Custom50: Bigtop |
-| programs | Enrollment__c | Custom60: Umbrella |
-| programs | Goal__c | Custom96: StreetSign |
-| programs | Program__c | Custom88: Sailboat |
-| programs | Programs_Dashboard | Custom9: Lightning |
-| programs | Programs_Settings | Custom73: HighwaySign |
-| programs | Referral__c | Custom85: RealEstateSign |
-| programs | Service_Count__c | Custom79: MeasuringTape |
-| programs | Service_Delivery__c | Custom16: Bank |
-| programs | Session__c | Custom20: Airplane |
-| rollups | Rollup_Builder | Custom63: Chip |
-| volunteers | Skill__c | Custom69: Guitar |
-| volunteers | Volunteer_Approve_Hours | Custom91: Shield |
-| volunteers | Volunteer_Hours__c | Custom3: Sun |
-| volunteers | Volunteer_Job__c | Custom44: Hammer |
-| volunteers | Volunteer_Letter_Template__c | Custom29: PDA |
-| volunteers | Volunteer_Requirement__c | Custom86: RedCross |
-| volunteers | Volunteer_Shift__c | Custom74: HotAirBalloon |
-| volunteers | Volunteer_Signup__c | Custom2: Fan |
-| volunteers | Volunteers_Home | Custom52: Balls |
+| projects | Project_Expense__c | Custom40: Creditcard |
+| admindata | Advanced_Duplicates | Custom26: Flag |
+| admindata | Archive_And_Backup | Custom13: Box |
+| admindata | Advanced_Reporting | Custom84: Presenter |
+| admindata | Migration_Assistant | Custom98: Truck |
+| admindata | Org_Optimizer | Custom94: Stethoscope |
+| nonprofit | Case_Note__c | Custom56: Bottle |
+| nonprofit | Cohort__c | Custom50: Bigtop |
+| nonprofit | Enrollment__c | Custom60: Umbrella |
+| nonprofit | Goal__c | Custom96: StreetSign |
+| nonprofit | Program__c | Custom88: Sailboat |
+| nonprofit | Programs_Home | Custom9: Lightning |
+| nonprofit | Programs_Settings | Custom73: HighwaySign |
+| nonprofit | Referral__c | Custom85: RealEstateSign |
+| nonprofit | Log_A_Service | Custom81: MusicalNote |
+| nonprofit | Service_Count__c | Custom75: IPPhone |
+| nonprofit | Service_Delivery__c | Custom89: Saxophone |
+| nonprofit | Session__c | Custom20: Airplane |
+| core | Rollup_Builder | Custom79: MeasuringTape |
+| nonprofit | Log_Hours | Custom66: Dice |
+| nonprofit | Skill__c | Custom69: Guitar |
+| nonprofit | Volunteer_Approve_Hours | Custom59: Can |
+| nonprofit | Volunteer_Hours__c | Custom3: Sun |
+| nonprofit | Volunteer_Job__c | Custom44: Hammer |
+| nonprofit | Volunteer_Requirement__c | Custom77: Locked |
+| nonprofit | Volunteer_Shift__c | Custom74: HotAirBalloon |
+| nonprofit | Volunteer_Signup__c | Custom2: Fan |
+| nonprofit | Volunteers_Home | Custom52: Balls |
 
 ## Card Icons
 
@@ -157,69 +145,66 @@ Every card with a `custom:*` icon is listed here. `scripts/ci/tests/test_core_na
 |---|---|---|---|
 | core | addressPanel | custom:custom78 | Address__c |
 | core | affiliationPanel | custom:custom33 | Affiliation__c |
-| core | automationControl | custom:custom32 | Automation |
-| core | automationInventory | custom:custom32 | Automation |
+| core | automationControl | custom:custom32 | Automation_Control |
 | core | errorLogTile | custom:custom53 | Error_Log__c |
 | core | householdMembersPanel | custom:custom15 | Households |
 | core | householdOfPerson | custom:custom15 | Households |
-| core | hubErrors | custom:custom53 | Error_Log__c |
 | core | relationshipPanel | custom:custom37 | Relationship__c |
-| funders | fundersBoard | custom:custom100 | Funders_Board |
-| funders | grantAnswerLibrary | custom:custom87 | Grant_Answer__c |
-| funders | grantBudget | custom:custom8 | Grant__c |
-| funders | grantCalendar | custom:custom82 | Grant_Calendar |
-| funders | grantChecklist | custom:custom70 | Grant_Checklist_Item__c |
-| funders | grantDocuments | custom:custom84 | Grant_Requirement__c |
-| funders | grantFinder | custom:custom80 | Grant_Finder |
-| funders | grantLinkedRecord | custom:custom88 | Program__c |
-| funders | grantLinkedRecord | custom:custom42 | Fund__c |
-| funders | grantRenewals | custom:custom8 | Grant__c |
-| funders | grantOutcomes | custom:custom62 | Logic_Model__c |
-| funders | grantPipeline | custom:custom92 | Grant_Pipeline |
-| funders | grantReport | custom:custom99 | Funder_Report_Template__c |
-| giving | acknowledgments | custom:custom71 | Acknowledgments |
-| giving | askPipeline | custom:custom54 | Ask_Pipeline |
-| giving | commitmentNew | custom:custom46 | Commitment__c |
-| giving | donorLevels | custom:custom65 | Donor_Levels |
-| giving | donorSegments | custom:custom68 | Donor_Segments |
-| giving | giftAllocations | custom:custom17 | Gift_Allocation__c |
-| giving | giftBatchEntry | custom:custom13 | Gift_Batch__c |
-| giving | giftSoftCredits | custom:custom26 | Soft_Credit__c |
-| giving | pledgeReminders | custom:custom95 | Pledge_Reminders |
-| giving | quickGiftEntry | custom:custom40 | Quick_Gift_Entry |
-| giving | receiptActions | custom:custom23 | Receipt__c |
-| giving | recurringDonorHealth | custom:custom86 | Recurring_Donor_Health |
-| giving | stewardshipPlans | custom:custom4 | Stewardship_Plans |
-| giving | tributeNotification | custom:custom5 | Tribute__c |
-| corporatehub | hubBoardPanel | custom:custom47 | Board__c |
-| corporatehub | hubMeetingPanel | custom:custom84 | Board_Meeting__c |
-| reporting | reportingHome | custom:custom84 | Advanced_Reporting |
-| migration | migrationHome | custom:custom98 | Migration_Assistant |
+| nonprofit | fundersBoard | custom:custom100 | Grants_Home |
+| nonprofit | grantAnswerLibrary | custom:custom87 | Grant_Answer__c |
+| nonprofit | grantBudget | custom:custom8 | Grant__c |
+| nonprofit | grantCalendar | custom:custom82 | Grant_Calendar |
+| nonprofit | grantChecklist | custom:custom70 | Grant_Checklist_Item__c |
+| nonprofit | grantDocuments | custom:custom84 | Grant_Requirement__c |
+| nonprofit | grantFinder | custom:custom80 | Grant_Finder |
+| nonprofit | grantLinkedRecord | custom:custom88 | Program__c |
+| nonprofit | grantLinkedRecord | custom:custom42 | Fund__c |
+| nonprofit | grantRenewals | custom:custom8 | Grant__c |
+| nonprofit | grantOutcomes | custom:custom62 | Logic_Model__c |
+| nonprofit | grantPipeline | custom:custom92 | Grant_Pipeline |
+| nonprofit | grantReport | custom:custom29 | Document_Template__c |
+| nonprofit | acknowledgments | custom:custom71 | Thank_Yous |
+| nonprofit | askPipeline | custom:custom54 | Ask_Pipeline |
+| nonprofit | commitmentNew | custom:custom46 | Commitment__c |
+| nonprofit | donorLevels | custom:custom63 | Fundraising_Settings |
+| nonprofit | donorSegments | custom:custom68 | Donor_Segments |
+| nonprofit | giftAllocations | custom:custom17 | Gift_Allocation__c |
+| nonprofit | giftBatchEntry | custom:custom13 | Gift_Batch__c |
+| nonprofit | giftSoftCredits | custom:custom26 | Soft_Credit__c |
+| nonprofit | pledgeReminders | custom:custom71 | Thank_Yous |
+| nonprofit | quickGiftEntry | custom:custom40 | Quick_Gift_Entry |
+| nonprofit | receiptActions | custom:custom23 | Receipt__c |
+| nonprofit | recurringDonorHealth | custom:custom94 | Recurring_Donor_Health |
+| nonprofit | stewardshipPlans | custom:custom63 | Fundraising_Settings |
+| nonprofit | tributeNotification | custom:custom5 | Tribute__c |
+| core | hubBoardPanel | custom:custom12 | Board__c |
+| core | hubMeetingPanel | custom:custom10 | Board_Meeting__c |
+| admindata | reportingHome | custom:custom84 | Advanced_Reporting |
+| admindata | migrationHome | custom:custom98 | Migration_Assistant |
 | forms | formBuilder | custom:custom28 | Form__c |
 | forms | formRunner | custom:custom28 | Form__c |
 | forms | formSubmission | custom:custom51 | Form_Submission__c |
-| logicmodels | logicModelBuilder | custom:custom62 | Logic_Model__c |
-| memberships | certificationActions | custom:custom46 | Member_Certification__c |
-| scholarships | applicationReview | custom:custom70 | Award_Application__c |
-| scholarships | awardCycleBoard | custom:custom48 | Award_Program__c |
-| scholarships | awardPanel | custom:custom80 | Award__c |
+| nonprofit | logicModelBuilder | custom:custom62 | Logic_Model__c |
+| nonprofit | applicationReview | custom:custom28 | Award_Application__c |
+| nonprofit | awardCycleBoard | custom:custom47 | Award_Program__c |
+| nonprofit | awardPanel | custom:custom51 | Award__c |
 | projects | projectBoard | custom:custom62 | Project__c |
 | projects | projectsAtRisk | custom:custom62 | Project__c |
-| giving | accountingExport | custom:custom16 | Accounting_Export |
-| giving | campaignSync | custom:custom35 | Campaign_Sync |
-| programs | cohortMembers | custom:custom50 | Cohort__c |
-| programs | personEnrollments | custom:custom60 | Enrollment__c |
-| programs | programDashboard | custom:custom9 | Programs_Dashboard |
-| programs | programRoster | custom:custom60 | Enrollment__c |
-| programs | programsSettings | custom:custom73 | Programs_Settings |
-| programs | serviceDeliveryLog | custom:custom16 | Service_Delivery__c |
-| programs | servicePlan | custom:custom96 | Goal__c |
-| programs | sessionScheduler | custom:custom20 | Session__c |
-| programs | sessionScheduleSessions | custom:custom20 | Session__c |
-| rollups | rollupDefinitions | custom:custom63 | Rollup_Builder |
-| volunteers | shiftScheduleShifts | custom:custom74 | Volunteer_Shift__c |
-| volunteers | shiftSignups | custom:custom2 | Volunteer_Signup__c |
-| volunteers | volunteerHoursApproval | custom:custom91 | Volunteer_Approve_Hours |
+| nonprofit | accountingExport | custom:custom63 | Fundraising_Settings |
+| nonprofit | campaignSync | custom:custom63 | Fundraising_Settings |
+| nonprofit | cohortMembers | custom:custom50 | Cohort__c |
+| nonprofit | personEnrollments | custom:custom60 | Enrollment__c |
+| nonprofit | programDashboard | custom:custom9 | Programs_Home |
+| nonprofit | programRoster | custom:custom60 | Enrollment__c |
+| nonprofit | programsSettings | custom:custom73 | Programs_Settings |
+| nonprofit | serviceDeliveryLog | custom:custom89 | Service_Delivery__c |
+| nonprofit | servicePlan | custom:custom96 | Goal__c |
+| nonprofit | sessionScheduler | custom:custom20 | Session__c |
+| nonprofit | sessionScheduleSessions | custom:custom20 | Session__c |
+| core | rollupDefinitions | custom:custom79 | Rollup_Builder |
+| nonprofit | shiftScheduleShifts | custom:custom74 | Volunteer_Shift__c |
+| nonprofit | shiftSignups | custom:custom2 | Volunteer_Signup__c |
+| nonprofit | volunteerHoursApproval | custom:custom59 | Volunteer_Approve_Hours |
 
 ## App Tabs
 
@@ -235,8 +220,26 @@ are nine console apps:
 - A module's catalog row (`BarnCRM_Module__mdt`) never names `Error_Log__c` in `Staff_Tabs__c`,
   since `scripts/org/module-app-tabs.py` would carry it into a staff app at deploy. Module tabs
   go before an app's Reports, Dashboards and Error Log tabs.
-- Find, Import, Bulk Update, Import Rows and Record Inspector are in no app: they open from Data
+- Record Finder, Import, Bulk Editor, Import Rows and Record Inspector are in no app: they open from Data
   Manager cards or buttons.
+- Salesforce does not let an app name a tab its own package does not ship, so a module's tabs
+  reach the Core apps from its catalog row, not from the app file. Deployed from source,
+  `scripts/org/deploy-packages.sh` adds the tabs of every module it deployed as its last step,
+  setting each app to exactly its own tabs plus those modules' tabs (before Reports, Dashboards
+  and Error Log, or at the end of BarnCRM Console). Before deleting a module's components from
+  a source install, set the apps back without its tabs, naming only the module folders you keep:
+
+  ```
+  python3 scripts/org/module-app-tabs.py --all apps-out nonprofit events
+  sf project deploy start --metadata-dir apps-out --target-org myorg
+  ```
+
+  With no module left, leave the folder names out. In a package install the admin adds the
+  tabs by hand in App Manager (the Admin Guide's BarnCRM Apps page gives the steps).
+- Scratch and Developer Edition orgs allow only about 10 custom apps; the nine apps fit, so
+  `scripts/org/capped-org-apps.py` leaves none out.
+- Home's module quick links come from the module's catalog row (`Quick_Links__c` on
+  `BarnCRM_Module__mdt`), never from module code; each one's description is Core BarnHelp text.
 
 `test_error_log_is_in_admin_apps_only_and_always_last` in
 `scripts/ci/tests/test_module_app_tabs.py` enforces the Error Log rules; the same file and

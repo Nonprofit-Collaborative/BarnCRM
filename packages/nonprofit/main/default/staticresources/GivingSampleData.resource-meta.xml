@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<StaticResource xmlns="http://soap.sforce.com/2006/04/metadata">
+  <cacheControl>Private</cacheControl>
+  <contentType>application/json</contentType>
+  <description>
+    Fundraising sample data: funds, appeals, three years of gifts, pledges, soft credits and
+    tributes, loaded by SampleDataFile. Regenerate with scripts/data/generate-sample-data.py.
+  </description>
+</StaticResource>

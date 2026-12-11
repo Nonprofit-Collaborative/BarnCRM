@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+  <apiVersion>67.0</apiVersion>
+  <isExposed>true</isExposed>
+  <masterLabel>BarnCRM Home: Needs Attention</masterLabel>
+  <description>
+    What needs an administrator's action: new errors, Org Checkup results, overdue rollups and the
+    seasonal address swap, each with its link. Hidden when all is clear.
+  </description>
+  <targets>
+    <target>lightning__AppPage</target>
+  </targets>
+</LightningComponentBundle>

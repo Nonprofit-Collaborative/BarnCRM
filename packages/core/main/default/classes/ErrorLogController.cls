@@ -18,7 +18,6 @@ public with sharing class ErrorLogController {
 	/**
 	 * One entry as the tile shows it.
 	 */
-	@NamespaceAccessible
 	public class ErrorLogView {
 		@AuraEnabled
 		public String recordId { get; set; }

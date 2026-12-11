@@ -113,7 +113,7 @@ private class BulkDeleteServiceTest {
 			DataProtectedFields.targetsOverride = new Map<String, Set<String>>();
 			for (
 				String objectName : new List<String>{
-					'Import_Batch__c',
+					'Data_Job__c',
 					'Import_Journal__c',
 					'Household_Member__c',
 					'User',
@@ -185,7 +185,7 @@ private class BulkDeleteServiceTest {
 				0,
 				[
 					SELECT COUNT()
-					FROM Import_Batch__c
+					FROM Data_Job__c
 					WHERE Operation__c = :BulkDeleteService.OPERATION_DELETE
 				],
 				'No job'
@@ -204,9 +204,9 @@ private class BulkDeleteServiceTest {
 			System.Assert.areEqual('Contact', again.objectName, 'The object');
 			System.Assert.areEqual('Name', again.nameField, 'Read for the journal');
 
-			Import_Batch__c job = BulkDeleteService.createJob(checked, 37, 37);
+			Data_Job__c job = BulkDeleteService.createJob(checked, 37, 37);
 			System.Assert.isFalse(
-				new Map<Id, Import_Batch__c>(ImportBatchSelector.selectRecent(10)).containsKey(job.Id),
+				new Map<Id, Data_Job__c>(ImportBatchSelector.selectRecent(10)).containsKey(job.Id),
 				'The import history lists imports only'
 			);
 		}

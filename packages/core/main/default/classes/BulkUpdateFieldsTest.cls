@@ -41,8 +41,8 @@ private class BulkUpdateFieldsTest {
 					'CreatedDate',
 					'Sample_Data_Key__c',
 					NamespaceUtil.qualify('Sample_Data_Key__c'),
-					'Created_By_Import_Batch__c',
-					NamespaceUtil.qualify('Created_By_Import_Batch__c')
+					'Created_By_Data_Job__c',
+					NamespaceUtil.qualify('Created_By_Data_Job__c')
 				}
 			) {
 				System.Assert.isFalse(offered.contains(kept), kept + ' is never offered');
@@ -79,7 +79,7 @@ private class BulkUpdateFieldsTest {
 	static void bookkeepingAndSetupObjectsAreRefused() {
 		System.runAs(TestUsers.admin()) {
 			System.runAs(maria()) {
-				for (String objectName : new List<String>{ 'Error_Log__c', 'Import_Batch__c' }) {
+				for (String objectName : new List<String>{ 'Error_Log__c', 'Data_Job__c' }) {
 					try {
 						BulkUpdateFields.writableObject(objectName);
 						System.Assert.fail(objectName + ' is the package\'s own');

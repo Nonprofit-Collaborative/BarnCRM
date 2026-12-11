@@ -2,7 +2,7 @@
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
   <fullName>Booth__c</fullName>
   <externalId>false</externalId>
-  <inlineHelpText>Where the sponsor's booth or table is, such as "Booth 12". The attendee app shows it.</inlineHelpText>
+  <inlineHelpText>Where the sponsor's booth or table is, such as "Booth 12".</inlineHelpText>
   <label>Booth</label>
   <length>80</length>
   <required>false</required>

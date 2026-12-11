@@ -23,11 +23,10 @@ households are in use.
 When NPSP is installed in the same org as BarnCRM, you do not need files at all. The
 [Migration Assistant](migration-assistant.md) reads NPSP's records directly, step by step, with
 the same preview, results and undo as a file import, and checks that the numbers match. Install
-the optional BarnCRM Migration package, open the **Migration Assistant** tab and click **Start**
-on a kit (or, on **BarnCRM Settings**, **Integrations**, **Nonprofit Success Pack (NPSP)**, the
-kit's **Start Migration** button). Run the kits in the order listed.
+the optional BarnCRM Admin and Data Management package, open the **Migration Assistant** tab and click **Start**
+on a kit. Run the kits in the order listed.
 
-**NPSP People and Addresses** (BarnCRM Migration):
+**NPSP People and Addresses** (BarnCRM Admin and Data Management):
 
 | Step | What it does |
 |---|---|
@@ -49,7 +48,7 @@ affiliations, household addresses and household names, so the two apps never bot
 | Recurring Donations of Organizations | The same for recurring donations of an organization, as a commitment of that account. |
 | Engagement Plans | Copies each NPSP engagement plan template as an active stewardship plan template with its name and description, started by hand (**Manual**). Loading again updates the same template. |
 | Engagement Plan Tasks | Copies each task of those templates as a step of its stewardship plan: the subject, days after the start (also the step order), priority (Medium becomes Normal), comments, and the assigned user (**Specific user**) or else the record owner. |
-| Levels, Engagement Plans and Rollups Parity | The parity report, done on the **Stewardship Plan Setup** tab. Its check counts your active NPSP levels and engagement plan templates, and how many have a BarnCRM counterpart (a donor level of the same name, a stewardship plan template copied from it). Read the table below, set up what you still need, and click **Mark Done**. |
+| Levels, Engagement Plans and Rollups Parity | The parity report, done on the **Stewardship Plans** tab of **Fundraising Settings**. Its check counts your active NPSP levels and engagement plan templates, and how many have a BarnCRM counterpart (a donor level of the same name, a stewardship plan template copied from it). Read the table below, set up what you still need, and click **Mark Done**. |
 
 The kit does not copy NPSP's open installment Opportunities: BarnCRM schedules the payments of
 each commitment itself. Gifts already received come across with the next kit. The retire
@@ -79,7 +78,7 @@ Run it after the two kits above, so the people, households and funds are already
 | Step | What it does |
 |---|---|
 | Appeals | Copies each Campaign as an appeal with its name, description, dates and active flag. An appeal that already holds the Campaign's ID (from Campaign sync) is updated, not made twice. |
-| Gifts | Copies each won Opportunity as one gift: the amount and close date, the donor by record ID (the primary contact of an individual's gift, else the organization), the payment method and check number of its first paid payment (Other when it has none), its appeal, its General Accounting Unit allocations as the gift's funds (by fund name, so run the Funds step first), and its tribute (Honor becomes In honor of, Memorial becomes In memory of). The Opportunity's record ID becomes the gift's external ID and **Opportunity ID**, so loading again matches instead of duplicating, and the [Opportunity Mirror](opportunity-mirror.md) never copies it again in either direction. |
+| Gifts | Copies each won Opportunity as one gift: the amount and close date, the donor by record ID (the primary contact of an individual's gift, else the organization), the payment method and check number of its first paid payment (Other when it has none), its appeal, its General Accounting Unit allocations as the gift's funds (by fund name, so run the Funds step first), and its tribute (Honor becomes In honor of, Memorial becomes In memory of). The Opportunity's record ID becomes the gift's external ID and **Opportunity ID**, so loading again matches instead of duplicating, and the [Opportunity Sync](opportunity-mirror.md) never copies it again in either direction. |
 | Soft Credits | Copies each contact role of a won Opportunity as a soft credit on its gift, except the donor's own role, household members (BarnCRM credits those itself) and the Honoree and Notification Recipient roles (the gift's tribute carries those; a role renamed in NPSP Settings is copied as Other). Soft Credit and other NPSP roles BarnCRM does not have become Other, keeping their name; a partial soft credit keeps its amount, any other credit is for the whole gift. |
 | Contacts of Organization Gifts | Gives the primary contact of each organization's won Opportunity a soft credit on its gift, as NPSP does. |
 | Account Soft Credits | Copies each NPSP account soft credit as a soft credit of that organization on the gift. |
@@ -88,9 +87,9 @@ Before you run it:
 
 - Install BarnCRM Fundraising and give yourself the **Salesforce Records Sync** permission set on the
   Access page (it lets you write each gift's Opportunity ID and each appeal's Campaign ID).
-- Leave **Opportunity mirror direction** at **Off** while the gifts load, so no Opportunity is
+- Leave **Opportunity Sync direction** at **Off** while the gifts load, so no Opportunity is
   written to. Switch it on afterwards if you want.
-- Switch **Send thank-yous** off (BarnCRM Settings, Fundraising, Acknowledgments) so donors
+- Switch **Send thank-yous** off (BarnCRM Settings, Fundraising, Thank-Yous) so donors
   are not thanked again for old gifts, and switch it back on after the Gifts step is done.
 
 What the gifts step leaves to you, each shown in the preview so you can correct the row on
@@ -109,9 +108,9 @@ version ships, so the **Import** tab normally lists them already. An upgrade nev
 template you have edited. A shipped template you deleted comes back on the next upgrade: switch
 it off instead if you do not want it in the list.
 
-If one is missing (an install that logged a problem, for example), add it from Health Check:
+If one is missing (an install that logged a problem, for example), add it from Org Checkup:
 
-1. Open the **BarnCRM Admin Console** app, click the **Org Optimizer** tab and choose **Health Check**.
+1. Open the **BarnCRM Admin Console** app and click the **Org Checkup** tab.
 2. The last run opens (click **Run Again** if it is from earlier). A finding reads "3 shipped
    import templates are missing" (a higher number if other shipped templates are missing too)
    and names them.
@@ -156,7 +155,8 @@ has. With the people already loaded, every gift row finds its donor by email. An
 to 500,000 rows can be previewed as one file; split anything larger.
 
 1. **Appeals and funds.** Create them in BarnCRM by hand, with the names your NPSP
-   campaigns and general accounting units have. There is no import for them yet.
+   campaigns and general accounting units have, or load a file of each with **One Kind of
+   Record** ([Importing](importing.md), section 9). No shipped template loads them.
 2. **Contacts.** Export them with this query and load the file with **NPSP: Contacts**.
 
    ```sql
@@ -249,15 +249,15 @@ file shape. The shapes differ in ways that matter:
 - **Payments from organizations have their own file** because a column that makes the donor an
   organization would make every person in the same file an organization too.
 
-## 6. What Does Not Come Across Yet
+## 6. What the Templates Do Not Load
 
-These are not loaded by the three templates. Each has what to do in the meantime.
+These are not loaded by the three templates. Each has what to do instead.
 
-| Not loaded | What to do meanwhile |
+| Not loaded | What to do instead |
 |---|---|
 | Households and who is in them | When BarnCRM is installed in the NPSP org itself, do not load contacts at all: adopt NPSP's households in place ([Adopting Your NPSP Households](npsp-households.md)), which keeps every family and its people as they are. When you load files into another org, each contact gets a household of their own. Merge the households of people who live together ([Household merge and split](household-merge-split.md)), or load couples in one row with the second person's columns mapped to **Contact 2** ([Importing](importing.md), section 4). Household names are made by BarnCRM's naming. |
 | Relationships and affiliations | In the NPSP org itself, the **NPSP People and Addresses** kit copies them ([In-Org Migration Kits](#in-org-migration-kits)). From files, no ready-made template ships for them. After the people and organizations are loaded, load each as a file of its own with **One Kind of Record** ([Importing](importing.md), section 9), naming each person and organization by Salesforce record ID or by name. Or enter the ones you need by hand ([Relationships](relationships.md), [Affiliations](affiliations.md)). |
-| Recurring donations and their schedules | No import yet. Create each active recurring gift by hand as a commitment ([Commitments](commitments.md)) before loading payments. With **Match or create**, a payment dated near one of its scheduled payments pays it; older payments load as gifts on their own. |
+| Recurring donations and their schedules | In the NPSP org itself, the **Recurring Donations of People** kit copies them ([In-Org Migration Kits](#in-org-migration-kits)). From files, create each active recurring gift by hand as a commitment ([Commitments](commitments.md)) before loading payments. With **Match or create**, a payment dated near one of its scheduled payments pays it; older payments load as gifts on their own. |
 | General accounting unit allocations | In the NPSP org itself, the **NPSP Gifts and Soft Credits** kit copies them ([In-Org Migration Kits](#in-org-migration-kits)). From files, every gift goes to the default fund. For opportunities with one allocation, export `SELECT npsp__Opportunity__c, npsp__General_Accounting_Unit__r.Name FROM npsp__Allocation__c`, add `npe01__Opportunity__c` to the payment query, and fill a new column headed `Fund` from the allocation file with a lookup on the opportunity. Delete the opportunity column before loading, and check on the column step that `Fund` reads **Gift: fund**. |
 | Soft credits (contact roles, partial and account soft credits) | In the NPSP org itself, the **NPSP Gifts and Soft Credits** kit copies them. From files, a soft credit loads only on the same row as a new gift, and NPSP exports them separately. Credits between household members are made automatically; add others by hand ([Soft credits](soft-credits.md)). |
 | More than one tribute on a gift | Only the tribute on the opportunity loads. Add others by hand ([Tributes](tributes.md)). |

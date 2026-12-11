@@ -27,7 +27,7 @@ private class ImportBatchServiceTest {
 			Import_Template__c template = newTemplate();
 
 			Test.startTest();
-			Import_Batch__c batch = ImportBatchService.create(template.Id, null, 'donors.csv', null, null, null, false);
+			Data_Job__c batch = ImportBatchService.create(template.Id, null, 'donors.csv', null, null, null, false);
 			Test.stopTest();
 
 			Assert.areEqual(50, batch.Chunk_Size__c, 'The batch takes the chunk size the org set.');
@@ -54,7 +54,7 @@ private class ImportBatchServiceTest {
 	@IsTest
 	static void stagesRowsInPagesAndKeepsFileOrder() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c batch = ImportTestDataFactory.batch(newTemplate());
+			Data_Job__c batch = ImportTestDataFactory.batch(newTemplate());
 
 			Test.startTest();
 			Integer afterFirst = ImportBatchService.stageRows(
@@ -85,7 +85,7 @@ private class ImportBatchServiceTest {
 	@IsTest
 	static void refusesToStageIntoABatchThatHasRun() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c batch = ImportTestDataFactory.batch(newTemplate());
+			Data_Job__c batch = ImportTestDataFactory.batch(newTemplate());
 			batch.Status__c = ImportBatchService.STATUS_COMPLETE;
 			update batch;
 
@@ -103,7 +103,7 @@ private class ImportBatchServiceTest {
 			Test.stopTest();
 
 			Assert.areEqual(BarnHelp.text('Core', 'Core_Import_ErrorStagingClosed'), refused, 'Refused, and why.');
-			Import_Batch__c after = ImportBatchSelector.selectById(batch.Id);
+			Data_Job__c after = ImportBatchSelector.selectById(batch.Id);
 			Assert.areEqual(ImportBatchService.STATUS_COMPLETE, after.Status__c, 'Unchanged.');
 			Assert.areEqual(0, ImportTestDataFactory.reload(batch.Id).size(), 'Nothing staged.');
 		}
@@ -113,7 +113,7 @@ private class ImportBatchServiceTest {
 	@IsTest
 	static void refusesARowTooLongToHold() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c batch = ImportTestDataFactory.batch(newTemplate());
+			Data_Job__c batch = ImportTestDataFactory.batch(newTemplate());
 			List<Map<String, Object>> page = new List<Map<String, Object>>{
 				new Map<String, Object>{ 'Email' => 'a@b.org' },
 				new Map<String, Object>{ 'Notes' => 'x'.repeat(ImportBatchService.MAX_ROW_LENGTH) }
@@ -140,7 +140,7 @@ private class ImportBatchServiceTest {
 	@IsTest
 	static void stagingNothingChangesNothing() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c batch = ImportTestDataFactory.batch(newTemplate());
+			Data_Job__c batch = ImportTestDataFactory.batch(newTemplate());
 			Test.startTest();
 			Integer total = ImportBatchService.stageRows(batch.Id, null, 2);
 			Test.stopTest();
@@ -151,7 +151,7 @@ private class ImportBatchServiceTest {
 	@IsTest
 	static void refusesToStartWithNoRows() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c batch = ImportTestDataFactory.batch(newTemplate());
+			Data_Job__c batch = ImportTestDataFactory.batch(newTemplate());
 			Test.startTest();
 			try {
 				ImportBatchService.startDryRun(batch.Id);
@@ -174,9 +174,9 @@ private class ImportBatchServiceTest {
 				ImportBatchService.STATUS_UNDONE,
 				ImportBatchService.STATUS_UNDO_FAILED
 			};
-			List<Import_Batch__c> batches = new List<Import_Batch__c>();
+			List<Data_Job__c> batches = new List<Data_Job__c>();
 			for (String status : statuses) {
-				Import_Batch__c batch = ImportTestDataFactory.batch(template);
+				Data_Job__c batch = ImportTestDataFactory.batch(template);
 				ImportTestDataFactory.rows(
 					batch,
 					new List<Map<String, String>>{
@@ -193,7 +193,7 @@ private class ImportBatchServiceTest {
 			update batches;
 
 			Test.startTest();
-			for (Import_Batch__c batch : batches) {
+			for (Data_Job__c batch : batches) {
 				try {
 					ImportBatchService.startDryRun(batch.Id);
 					Assert.fail('No dry run over a batch in status ' + batch.Status__c + '.');
@@ -206,9 +206,9 @@ private class ImportBatchServiceTest {
 				}
 			}
 			Test.stopTest();
-			Import_Batch__c after = [
+			Data_Job__c after = [
 				SELECT Is_Dry_Run__c, Completed_At__c, Undo_Deadline__c
-				FROM Import_Batch__c
+				FROM Data_Job__c
 				WHERE Id = :batches[0].Id
 			];
 			Assert.isFalse(after.Is_Dry_Run__c, 'The committed batch is still undoable.');
@@ -220,7 +220,7 @@ private class ImportBatchServiceTest {
 	static void refusesToCommitBeforeADryRun() {
 		System.runAs(TestUsers.admin()) {
 			Import_Template__c template = newTemplate();
-			Import_Batch__c batch = ImportTestDataFactory.batch(template);
+			Data_Job__c batch = ImportTestDataFactory.batch(template);
 			ImportTestDataFactory.rows(
 				batch,
 				new List<Map<String, String>>{
@@ -252,7 +252,7 @@ private class ImportBatchServiceTest {
 	static void aCommitRunsUnderTheTemplateItsDryRunRecorded() {
 		System.runAs(TestUsers.admin()) {
 			Import_Template__c template = newTemplate();
-			Import_Batch__c batch = ImportTestDataFactory.batch(template);
+			Data_Job__c batch = ImportTestDataFactory.batch(template);
 			List<Map<String, String>> values = new List<Map<String, String>>();
 			for (Integer i = 0; i < 200; i++) {
 				values.add(ImportTestDataFactory.donorRow('Ana' + i, 'Ramirez', 'ana' + i + '@example.org', null));
@@ -300,7 +300,7 @@ private class ImportBatchServiceTest {
 	static void aBatchWithNoRecordedTemplateRunsUnderTheTemplate() {
 		System.runAs(TestUsers.admin()) {
 			Import_Template__c template = newTemplate();
-			Import_Batch__c batch = ImportTestDataFactory.batch(template);
+			Data_Job__c batch = ImportTestDataFactory.batch(template);
 			Test.startTest();
 			Import_Template__c ran = ImportBatchService.templateFor(batch);
 			Test.stopTest();
@@ -318,7 +318,7 @@ private class ImportBatchServiceTest {
 				useless.serialize(),
 				ImportTemplateService.RULE_EMAIL
 			);
-			Import_Batch__c batch = ImportTestDataFactory.batch(template);
+			Data_Job__c batch = ImportTestDataFactory.batch(template);
 			ImportTestDataFactory.rows(
 				batch,
 				new List<Map<String, String>>{ new Map<String, String>{ 'City' => 'Portland' } }
@@ -342,7 +342,7 @@ private class ImportBatchServiceTest {
 	@IsTest
 	static void startingAPassWritesNoRowsAndThePassClearsWhatTheLastOneLeft() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c batch = ImportTestDataFactory.batch(newTemplate());
+			Data_Job__c batch = ImportTestDataFactory.batch(newTemplate());
 			List<Map<String, String>> values = new List<Map<String, String>>();
 			for (Integer i = 0; i < 50; i++) {
 				values.add(ImportTestDataFactory.donorRow('Ana' + i, 'Ramirez', 'ana' + i + '@example.org', null));
@@ -371,7 +371,7 @@ private class ImportBatchServiceTest {
 			for (
 				Import_Row__c after : (List<Import_Row__c>) Database.queryWithBinds(
 					'SELECT Status__c, Error_Message__c, Contact_1__c, Gift_Id__c, Person_1_Key__c' +
-					' FROM Import_Row__c WHERE Import_Batch__c = :batchId',
+					' FROM Import_Row__c WHERE Data_Job__c = :batchId',
 					new Map<String, Object>{ 'batchId' => batch.Id },
 					AccessLevel.SYSTEM_MODE
 				)
@@ -389,7 +389,7 @@ private class ImportBatchServiceTest {
 	@IsTest
 	static void aSecondStartWhileARunIsInProgressIsRefused() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c batch = ImportTestDataFactory.batch(newTemplate());
+			Data_Job__c batch = ImportTestDataFactory.batch(newTemplate());
 			ImportTestDataFactory.rows(
 				batch,
 				new List<Map<String, String>>{
@@ -423,7 +423,7 @@ private class ImportBatchServiceTest {
 	@IsTest
 	static void aRunWhoseJobWasAbortedCanStartAgain() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c batch = ImportTestDataFactory.batch(newTemplate());
+			Data_Job__c batch = ImportTestDataFactory.batch(newTemplate());
 			ImportTestDataFactory.rows(
 				batch,
 				new List<Map<String, String>>{
@@ -431,9 +431,9 @@ private class ImportBatchServiceTest {
 				}
 			);
 			// Left in Dry run by a job the platform aborted: no job is running for it.
-			update new Import_Batch__c(Id = batch.Id, Status__c = ImportBatchService.STATUS_DRY_RUN);
+			update new Data_Job__c(Id = batch.Id, Status__c = ImportBatchService.STATUS_DRY_RUN);
 			ImportBatchService.jobRunningForTest = false;
-			Import_Batch__c stuck = ImportBatchSelector.selectById(batch.Id);
+			Data_Job__c stuck = ImportBatchSelector.selectById(batch.Id);
 			Assert.areEqual(
 				ImportBatchService.STATUS_FAILED,
 				ImportUndoService.effectiveStatus(stuck),
@@ -455,20 +455,20 @@ private class ImportBatchServiceTest {
 	@IsTest
 	static void anAbortedCommitReadsFailedAndCanBeUndone() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c batch = ImportTestDataFactory.batch(newTemplate());
+			Data_Job__c batch = ImportTestDataFactory.batch(newTemplate());
 			ImportTestDataFactory.rows(
 				batch,
 				new List<Map<String, String>>{
 					ImportTestDataFactory.donorRow('Ana', 'Ramirez', 'ana@example.org', null)
 				}
 			);
-			update new Import_Batch__c(Id = batch.Id, Status__c = ImportBatchService.STATUS_DRY_RUN_COMPLETE);
+			update new Data_Job__c(Id = batch.Id, Status__c = ImportBatchService.STATUS_DRY_RUN_COMPLETE);
 
 			Test.startTest();
 			ImportBatchService.startCommit(batch.Id);
 			// The platform aborts the job before its finish: the batch is still Committing.
 			ImportBatchService.jobRunningForTest = false;
-			Import_Batch__c stuck = ImportBatchSelector.selectById(batch.Id);
+			Data_Job__c stuck = ImportBatchSelector.selectById(batch.Id);
 			Assert.areEqual(ImportBatchService.STATUS_COMMITTING, stuck.Status__c, 'As left.');
 			Assert.areEqual(
 				ImportBatchService.STATUS_FAILED,
@@ -487,7 +487,7 @@ private class ImportBatchServiceTest {
 			Import_Template__c template = newTemplate();
 
 			Test.startTest();
-			Import_Batch__c batch = ImportBatchService.create(template.Id, null, 'gifts.csv', 3, 250.5, null, false);
+			Data_Job__c batch = ImportBatchService.create(template.Id, null, 'gifts.csv', 3, 250.5, null, false);
 			try {
 				ImportBatchService.create(template.Id, null, 'gifts.csv', -1, null, null, false);
 				Assert.fail('A negative number of rows makes no sense.');
@@ -500,7 +500,7 @@ private class ImportBatchServiceTest {
 			}
 			Test.stopTest();
 
-			Import_Batch__c saved = ImportBatchSelector.selectById(batch.Id);
+			Data_Job__c saved = ImportBatchSelector.selectById(batch.Id);
 			Assert.areEqual(3, saved.Expected_Count__c, 'The expected count is kept.');
 			Assert.isTrue(saved.Expected_Amount__c == 250.50, 'And the expected amount.');
 		}
@@ -509,7 +509,7 @@ private class ImportBatchServiceTest {
 	@IsTest
 	static void aDryRunThatMatchesTheControlTotalsSaysSoAndMayBeCommitted() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c batch = ImportTestDataFactory.batch(newTemplate());
+			Data_Job__c batch = ImportTestDataFactory.batch(newTemplate());
 			ImportTestDataFactory.rows(
 				batch,
 				new List<Map<String, String>>{
@@ -522,7 +522,7 @@ private class ImportBatchServiceTest {
 			update batch;
 
 			Test.startTest();
-			Import_Batch__c after = ImportBatchService.finish(batch.Id, true, false, null, 75.00, null);
+			Data_Job__c after = ImportBatchService.finish(batch.Id, true, false, null, 75.00, null);
 			Test.stopTest();
 
 			Assert.isTrue(after.File_Amount__c == 75, 'The amount the run read is kept.');
@@ -539,7 +539,7 @@ private class ImportBatchServiceTest {
 	@IsTest
 	static void aDryRunThatDisagreesWithTheControlTotalsCannotBeCommitted() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c batch = ImportTestDataFactory.batch(newTemplate());
+			Data_Job__c batch = ImportTestDataFactory.batch(newTemplate());
 			ImportTestDataFactory.rows(
 				batch,
 				new List<Map<String, String>>{
@@ -549,7 +549,7 @@ private class ImportBatchServiceTest {
 			batch.Expected_Count__c = 2;
 			batch.Expected_Amount__c = 100;
 			update batch;
-			Import_Batch__c after = ImportBatchService.finish(batch.Id, true, false, null, 80, null);
+			Data_Job__c after = ImportBatchService.finish(batch.Id, true, false, null, 80, null);
 
 			Test.startTest();
 			try {
@@ -580,12 +580,12 @@ private class ImportBatchServiceTest {
 	@IsTest
 	static void anExpectedAmountNothingReadCannotAgree() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c batch = ImportTestDataFactory.batch(newTemplate());
+			Data_Job__c batch = ImportTestDataFactory.batch(newTemplate());
 			batch.Expected_Amount__c = 100;
 			update batch;
 
 			Test.startTest();
-			Import_Batch__c after = ImportBatchService.finish(batch.Id, true, false, null, null, null);
+			Data_Job__c after = ImportBatchService.finish(batch.Id, true, false, null, null, null);
 			Test.stopTest();
 
 			Assert.isFalse(
@@ -602,7 +602,7 @@ private class ImportBatchServiceTest {
 	@IsTest
 	static void finishingADryRunCountsFromTheRowsAndCommitsNothing() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c batch = ImportTestDataFactory.batch(newTemplate());
+			Data_Job__c batch = ImportTestDataFactory.batch(newTemplate());
 			List<Import_Row__c> rows = ImportTestDataFactory.rows(
 				batch,
 				new List<Map<String, String>>{
@@ -615,7 +615,7 @@ private class ImportBatchServiceTest {
 			update rows;
 
 			Test.startTest();
-			Import_Batch__c after = ImportBatchService.finish(
+			Data_Job__c after = ImportBatchService.finish(
 				batch.Id,
 				true,
 				false,
@@ -641,7 +641,7 @@ private class ImportBatchServiceTest {
 	static void finishingACommitRecordsWhoAndOpensTheUndoWindow() {
 		System.runAs(TestUsers.admin()) {
 			Import_Template__c template = newTemplate();
-			Import_Batch__c batch = ImportTestDataFactory.batch(template);
+			Data_Job__c batch = ImportTestDataFactory.batch(template);
 			ImportTestDataFactory.rows(
 				batch,
 				new List<Map<String, String>>{
@@ -650,7 +650,7 @@ private class ImportBatchServiceTest {
 			);
 
 			Test.startTest();
-			Import_Batch__c after = ImportBatchService.finish(batch.Id, false, false, null, null, null);
+			Data_Job__c after = ImportBatchService.finish(batch.Id, false, false, null, null, null);
 			Test.stopTest();
 
 			Assert.areEqual(ImportBatchService.STATUS_COMPLETE, after.Status__c, 'It completed.');
@@ -672,10 +672,10 @@ private class ImportBatchServiceTest {
 	static void theUndoWindowIsStampedFromTheSettingAtCommit() {
 		System.runAs(TestUsers.admin()) {
 			TestDataFactory.putSetting('Import_Undo_Retention_Days__c', 7);
-			Import_Batch__c batch = ImportTestDataFactory.batch(newTemplate());
+			Data_Job__c batch = ImportTestDataFactory.batch(newTemplate());
 
 			Test.startTest();
-			Import_Batch__c after = ImportBatchService.finish(batch.Id, false, false, null, null, null);
+			Data_Job__c after = ImportBatchService.finish(batch.Id, false, false, null, null, null);
 			Test.stopTest();
 
 			Assert.isTrue(
@@ -703,7 +703,7 @@ private class ImportBatchServiceTest {
 	@IsTest
 	static void aFailedRunSaysSoRatherThanReportingSuccess() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c batch = ImportTestDataFactory.batch(newTemplate());
+			Data_Job__c batch = ImportTestDataFactory.batch(newTemplate());
 			ImportTestDataFactory.rows(
 				batch,
 				new List<Map<String, String>>{
@@ -711,7 +711,7 @@ private class ImportBatchServiceTest {
 				}
 			);
 			Test.startTest();
-			Import_Batch__c after = ImportBatchService.finish(
+			Data_Job__c after = ImportBatchService.finish(
 				batch.Id,
 				false,
 				true,
@@ -732,7 +732,7 @@ private class ImportBatchServiceTest {
 	@IsTest
 	static void refusesToActOnABatchThatIsGone() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c batch = ImportTestDataFactory.batch(newTemplate());
+			Data_Job__c batch = ImportTestDataFactory.batch(newTemplate());
 			Id batchId = batch.Id;
 			delete batch;
 			Test.startTest();

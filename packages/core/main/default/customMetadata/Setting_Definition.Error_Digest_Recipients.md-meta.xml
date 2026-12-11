@@ -23,6 +23,14 @@
     <value xsi:type="xsd:string">Error Log</value>
   </values>
   <values>
+    <field>Group__c</field>
+    <value xsi:type="xsd:string">System</value>
+  </values>
+  <values>
+    <field>Box__c</field>
+    <value xsi:type="xsd:string">Error Digest</value>
+  </values>
+  <values>
     <field>Setting_Key__c</field>
     <value xsi:type="xsd:string">Error_Digest_Recipients__c</value>
   </values>

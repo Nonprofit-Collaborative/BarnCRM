@@ -7,6 +7,7 @@
  * the person's own describe. The job record is the package's own bookkeeping, written in system
  * mode; every record is deleted in the person's own mode, by `BulkDeleteBatch`.
  */
+@NamespaceAccessible
 public with sharing class BulkDeleteService {
 	public static final String OPERATION_DELETE = 'Delete';
 	/** How many records the preview names. */
@@ -26,15 +27,19 @@ public with sharing class BulkDeleteService {
 	public static final String SOURCE_FILE = 'file';
 
 	/** Raised for anything the person can fix; the message is for them. */
+	@NamespaceAccessible
 	public class BulkDeleteException extends Exception {
 	}
 
 	/** A checked bulk delete: the query document, or a file's rows, and its object. */
+	@NamespaceAccessible
 	public class Plan {
 		public String queryJson;
 		/** True when the records are the Matched rows of a delete by file. */
 		public Boolean fromFile = false;
+		@NamespaceAccessible
 		public String objectName;
+		@NamespaceAccessible
 		public Schema.SObjectType objectType;
 		/** The object's name field, when the person may read it; null otherwise. */
 		public String nameField;
@@ -104,6 +109,7 @@ public with sharing class BulkDeleteService {
 		}
 
 		/** A record's name for the preview and the journal, or its Id. */
+		@NamespaceAccessible
 		public String nameOf(SObject record) {
 			Object name = nameField == null ? null : record.get(nameField);
 			return name == null ? String.valueOf(record.Id) : String.valueOf(name);
@@ -119,6 +125,7 @@ public with sharing class BulkDeleteService {
 	}
 
 	/** What a bulk delete would do. */
+	@NamespaceAccessible
 	public class Preview {
 		/** How many records match now: the number the person confirms. */
 		@AuraEnabled
@@ -146,6 +153,7 @@ public with sharing class BulkDeleteService {
 	// -------------------------------------------------------------------------------------
 
 	/** Checks a query document as the running user. */
+	@NamespaceAccessible
 	public static Plan plan(String queryJson) {
 		Schema.DescribeSObjectResult described;
 		try {
@@ -235,6 +243,7 @@ public with sharing class BulkDeleteService {
 	 * platform deletes with them. The count is the number the person confirms; nothing is
 	 * deleted.
 	 */
+	@NamespaceAccessible
 	public static Preview preview(String queryJson) {
 		Plan checked = plan(queryJson);
 		Integer ceiling = runLimit();
@@ -287,6 +296,7 @@ public with sharing class BulkDeleteService {
 	 * True for a sharing, history, feed or change event child, which no one asks about. Archive
 	 * rules leave the same kinds out of an archived record.
 	 */
+	@NamespaceAccessible
 	public static Boolean isSystemChild(String apiName) {
 		for (String suffix : SYSTEM_CHILD_SUFFIXES) {
 			// A custom object's own are Name__Share, Name__History and the like.
@@ -335,6 +345,7 @@ public with sharing class BulkDeleteService {
 	 * when the request cannot read enough rows to tell; a count past the ceiling is returned,
 	 * so the caller can say which limit it passed.
 	 */
+	@NamespaceAccessible
 	public static Integer countWithin(Plan checked, Integer ceiling) {
 		Integer count = DataJobs.countWithin(checked.queryJson, ceiling, COUNT_MARGIN);
 		if (count == null) {
@@ -354,10 +365,10 @@ public with sharing class BulkDeleteService {
 	 * Starts a bulk delete of at most `confirmedCount` records after counting again: refused
 	 * when more records match now than were confirmed, or than the run limit allows.
 	 */
-	public static Import_Batch__c start(String queryJson, Integer confirmedCount) {
+	public static Data_Job__c start(String queryJson, Integer confirmedCount) {
 		Plan checked = plan(queryJson);
 		Integer count = confirmedMatches(checked, confirmedCount);
-		Import_Batch__c job = createJob(checked, count, confirmedCount);
+		Data_Job__c job = createJob(checked, count, confirmedCount);
 		return DataJobs.launch(new BulkDeleteBatch(job.Id), job);
 	}
 
@@ -383,11 +394,12 @@ public with sharing class BulkDeleteService {
 	}
 
 	/**
-	 * Starts an archive: the job now, and the export of every readable field to Files,
-	 * whose finish starts the delete. `emptyConfirmedCount`, the count typed a second time, asks
+	 * Starts an archive: the job now, and the export of every readable field to Files, with
+	 * the related records the delete takes with each record, whose finish starts the delete. `emptyConfirmedCount`, the count typed a second time, asks
 	 * for the Recycle Bin to be emptied too; null leaves it.
 	 */
-	public static Import_Batch__c startArchive(String queryJson, Integer confirmedCount, Integer emptyConfirmedCount) {
+	@NamespaceAccessible
+	public static Data_Job__c startArchive(String queryJson, Integer confirmedCount, Integer emptyConfirmedCount) {
 		return startArchive(queryJson, confirmedCount, emptyConfirmedCount, null);
 	}
 
@@ -395,7 +407,8 @@ public with sharing class BulkDeleteService {
 	 * The same, with where the file goes: `offPlatform` sends it to the backup
 	 * destination and deletes only once every part was sent; anything else is Files only.
 	 */
-	public static Import_Batch__c startArchive(
+	@NamespaceAccessible
+	public static Data_Job__c startArchive(
 		String queryJson,
 		Integer confirmedCount,
 		Integer emptyConfirmedCount,
@@ -413,16 +426,29 @@ public with sharing class BulkDeleteService {
 		Integer count = confirmedMatches(checked, confirmedCount);
 		checked.notChangedAfter = Datetime.now();
 		checked.emptyRecycleBin = emptyConfirmedCount != null;
-		Import_Batch__c job = jobFields(checked, count, confirmedCount);
-		job.Run_Log__c += '\n' + BarnHelp.text('Core', 'Core_Archive_LogSaving');
+		// The related records the delete takes with each record are saved with it.
+		Schema.DescribeSObjectResult described = checked.objectType.getDescribe(SObjectDescribeOptions.DEFERRED);
+		List<ArchiveRecordJson.ChildKind> childKinds = ArchiveRecordJson.childKinds(described);
+		Data_Job__c job = jobFields(checked, count, confirmedCount);
+		job.Run_Log__c +=
+			'\n' +
+			BarnHelp.text('Core', 'Core_Archive_LogSaving') +
+			ArchiveRecordJson.notKeptLine(described);
 		Database.insert(job, AccessLevel.SYSTEM_MODE);
 		String tag = EncodingUtil.convertToHex(Crypto.generateAesKey(128)).left(6);
 		job.Job_Id__c = AsyncStarter.batch(
-			FindExportBatch.forArchive(queryJson, backupFieldNames(checked.objectType), tag, confirmedCount, job.Id),
-			BACKUP_PAGE_SIZE,
+			FindExportBatch.forArchive(
+				queryJson,
+				backupFieldNames(checked.objectType),
+				tag,
+				confirmedCount,
+				job.Id,
+				childKinds
+			),
+			childKinds.isEmpty() ? BACKUP_PAGE_SIZE : ARCHIVE_WITH_CHILDREN_PAGE_SIZE,
 			'BulkDeleteService'
 		);
-		Database.update(new Import_Batch__c(Id = job.Id, Job_Id__c = job.Job_Id__c), AccessLevel.SYSTEM_MODE);
+		Database.update(new Data_Job__c(Id = job.Id, Job_Id__c = job.Job_Id__c), AccessLevel.SYSTEM_MODE);
 		return job;
 	}
 
@@ -446,9 +472,9 @@ public with sharing class BulkDeleteService {
 		String file,
 		List<Id> documentIds
 	) {
-		List<Import_Batch__c> found = [
+		List<Data_Job__c> found = [
 			SELECT Id, Operation_JSON__c, Run_Log__c, Chunk_Size__c
-			FROM Import_Batch__c
+			FROM Data_Job__c
 			WHERE Id = :jobId
 			WITH SYSTEM_MODE
 			LIMIT 1
@@ -456,7 +482,7 @@ public with sharing class BulkDeleteService {
 		if (found.isEmpty()) {
 			return;
 		}
-		Import_Batch__c job = found[0];
+		Data_Job__c job = found[0];
 		String failure;
 		try {
 			if (exportFailed || rows == null || rows < 1) {
@@ -480,7 +506,7 @@ public with sharing class BulkDeleteService {
 					job.Operation_JSON__c = JSON.serialize(definition);
 					job.Run_Log__c += '\n' + BarnHelp.text('Core', 'Core_OffPlatform_LogSending');
 					Database.update(job, AccessLevel.SYSTEM_MODE);
-					OffPlatformSendBatch.start(job.Id, documentIds, true);
+					OffPlatformSendBatch.start(job.Id, documentIds, BulkDeleteExportFinish.class);
 					return;
 				}
 				Database.update(job, AccessLevel.SYSTEM_MODE);
@@ -494,7 +520,7 @@ public with sharing class BulkDeleteService {
 			failure = BarnHelp.text('Core', 'Core_Archive_LogNoFile');
 		}
 		Database.update(
-			new Import_Batch__c(
+			new Data_Job__c(
 				Id = jobId,
 				Status__c = ImportBatchService.STATUS_FAILED,
 				Completed_At__c = Datetime.now(),
@@ -508,7 +534,7 @@ public with sharing class BulkDeleteService {
 	 * An archive's delete reads one journal page of its file's Ids per chunk, each page
 	 * at most the bulk delete chunk size; the job record keeps its own chunk size.
 	 */
-	private static void launchArchiveDelete(Import_Batch__c job) {
+	private static void launchArchiveDelete(Data_Job__c job) {
 		job.Chunk_Size__c = 1;
 		DataJobs.launch(new BulkDeleteBatch(job.Id), job);
 	}
@@ -519,11 +545,11 @@ public with sharing class BulkDeleteService {
 	 * Files. Never throws.
 	 */
 	public static void afterArchiveSent(Id jobId, List<Id> sent, List<Id> waiting, List<String> failures) {
-		Import_Batch__c job;
+		Data_Job__c job;
 		try {
 			job = [
 				SELECT Id, Operation_JSON__c, Run_Log__c, Chunk_Size__c
-				FROM Import_Batch__c
+				FROM Data_Job__c
 				WHERE Id = :jobId
 				WITH SYSTEM_MODE
 				LIMIT 1
@@ -542,7 +568,7 @@ public with sharing class BulkDeleteService {
 			}
 		}
 		Database.update(
-			new Import_Batch__c(
+			new Data_Job__c(
 				Id = jobId,
 				Status__c = ImportBatchService.STATUS_FAILED,
 				Completed_At__c = Datetime.now(),
@@ -564,16 +590,16 @@ public with sharing class BulkDeleteService {
 	 * earlier of the import undo window and the Recycle Bin's 15 days.
 	 */
 	@TestVisible
-	private static Import_Batch__c createJob(Plan checked, Integer count, Integer confirmedCount) {
-		Import_Batch__c job = jobFields(checked, count, confirmedCount);
+	private static Data_Job__c createJob(Plan checked, Integer count, Integer confirmedCount) {
+		Data_Job__c job = jobFields(checked, count, confirmedCount);
 		Database.insert(job, AccessLevel.SYSTEM_MODE);
 		return job;
 	}
 
 	/** A bulk delete job's fields as it starts, not yet saved. */
-	private static Import_Batch__c jobFields(Plan checked, Integer count, Integer confirmedCount) {
+	private static Data_Job__c jobFields(Plan checked, Integer count, Integer confirmedCount) {
 		Datetime now = Datetime.now();
-		Import_Batch__c job = new Import_Batch__c(
+		Data_Job__c job = new Data_Job__c(
 			Operation__c = OPERATION_DELETE,
 			Operation_JSON__c = checked.definition(confirmedCount),
 			Status__c = ImportBatchService.STATUS_COMMITTING,
@@ -612,7 +638,7 @@ public with sharing class BulkDeleteService {
 	 * deadline. Nothing is deleted; the run limit is checked when it starts.
 	 */
 	public static Preview filePreview(Id batchId) {
-		Import_Batch__c batch = dryRunOfFile(batchId);
+		Data_Job__c batch = dryRunOfFile(batchId);
 		Plan checked = planForFile(objectOfFile(batch));
 		Preview result = new Preview();
 		result.count = matchedRows(batch.Id);
@@ -623,7 +649,7 @@ public with sharing class BulkDeleteService {
 		for (Import_Row__c row : [
 			SELECT Gift_Id__c
 			FROM Import_Row__c
-			WHERE Import_Batch__c = :batch.Id AND Status__c = :ImportRowProcessor.STATUS_MATCHED AND Gift_Id__c != NULL
+			WHERE Data_Job__c = :batch.Id AND Status__c = :ImportRowProcessor.STATUS_MATCHED AND Gift_Id__c != NULL
 			WITH SYSTEM_MODE
 			ORDER BY Row_Number__c
 			LIMIT :SAMPLE_SIZE
@@ -644,8 +670,8 @@ public with sharing class BulkDeleteService {
 	 * count typed is the number of Matched rows and within the run limit. The import batch
 	 * becomes the bulk delete job, so it leaves the import history.
 	 */
-	public static Import_Batch__c startFromFile(Id batchId, Integer confirmedCount) {
-		Import_Batch__c batch = dryRunOfFile(batchId);
+	public static Data_Job__c startFromFile(Id batchId, Integer confirmedCount) {
+		Data_Job__c batch = dryRunOfFile(batchId);
 		Plan checked = planForFile(objectOfFile(batch));
 		Integer count = matchedRows(batch.Id);
 		if (count == 0) {
@@ -664,9 +690,9 @@ public with sharing class BulkDeleteService {
 			);
 		}
 		// Locked, so two starts at once cannot both find the dry run complete.
-		Import_Batch__c locked = [
+		Data_Job__c locked = [
 			SELECT Id, Status__c, Run_Log__c
-			FROM Import_Batch__c
+			FROM Data_Job__c
 			WHERE Id = :batch.Id
 			WITH SYSTEM_MODE
 			LIMIT 1
@@ -675,7 +701,7 @@ public with sharing class BulkDeleteService {
 		if (!ImportBatchService.STATUS_DRY_RUN_COMPLETE.equals(locked.Status__c)) {
 			throw new BulkDeleteException(BarnHelp.text('Core', 'Core_Import_ErrorDryRunFirst'));
 		}
-		Import_Batch__c job = jobFields(checked, count, count);
+		Data_Job__c job = jobFields(checked, count, count);
 		job.Id = batch.Id;
 		if (String.isNotBlank(locked.Run_Log__c)) {
 			job.Run_Log__c = (locked.Run_Log__c + '\n' + job.Run_Log__c).right(32768);
@@ -704,8 +730,8 @@ public with sharing class BulkDeleteService {
 	}
 
 	/** A completed dry run of a delete by file, read as the person, or refused. */
-	private static Import_Batch__c dryRunOfFile(Id batchId) {
-		Import_Batch__c batch = ImportBatchSelector.selectById(batchId);
+	private static Data_Job__c dryRunOfFile(Id batchId) {
+		Data_Job__c batch = ImportBatchSelector.selectById(batchId);
 		if (batch == null) {
 			throw new BulkDeleteException(BarnHelp.text('Core', 'Core_Import_ErrorBatchGone'));
 		}
@@ -716,7 +742,7 @@ public with sharing class BulkDeleteService {
 	}
 
 	/** The object a delete by file's template names, or refused when it does not delete. */
-	private static String objectOfFile(Import_Batch__c batch) {
+	private static String objectOfFile(Data_Job__c batch) {
 		Import_Template__c template = ImportTemplateSelector.selectById(batch.Import_Template__c);
 		Schema.SObjectType type = ImportObjectSchema.typeOf(template);
 		if (type == null || ImportObjectSchema.operationOf(template) != ImportObjectSchema.OPERATION_DELETE) {
@@ -736,7 +762,10 @@ public with sharing class BulkDeleteService {
 	// -------------------------------------------------------------------------------------
 
 	/** Records read per page of a download: every readable field, so fewer than Find's. */
+	@NamespaceAccessible
 	public static final Integer BACKUP_PAGE_SIZE = 200;
+	/** Records per chunk of an archive that also saves related records, which each chunk reads. */
+	private static final Integer ARCHIVE_WITH_CHILDREN_PAGE_SIZE = 100;
 
 	/** One column of a download: a field the person may read. */
 	public class BackupColumn {
@@ -775,7 +804,7 @@ public with sharing class BulkDeleteService {
 			// as the person.
 			for (
 				SObject row : Database.queryWithBinds(
-					'SELECT Gift_Id__c FROM Import_Row__c WHERE Import_Batch__c = :batchId' +
+					'SELECT Gift_Id__c FROM Import_Row__c WHERE Data_Job__c = :batchId' +
 						' AND Status__c = :matched AND Gift_Id__c != NULL' +
 						(String.isBlank(afterId) ? '' : ' AND Gift_Id__c > :after') +
 						' ORDER BY Gift_Id__c LIMIT :pageSize',
@@ -824,6 +853,7 @@ public with sharing class BulkDeleteService {
 	}
 
 	/** The API names of `backupFields`, in the same order: what an archive or a Backup Set saves. */
+	@NamespaceAccessible
 	public static List<String> backupFieldNames(Schema.SObjectType type) {
 		List<String> names = new List<String>();
 		for (Schema.DescribeFieldResult field : backupFields(type)) {
@@ -882,7 +912,7 @@ public with sharing class BulkDeleteService {
 	 */
 	public static UndoPreview undoPreview(Id jobId) {
 		UndoPreview view = new UndoPreview();
-		Import_Batch__c job = jobById(jobId);
+		Data_Job__c job = jobById(jobId);
 		if (job != null && !OPERATION_DELETE.equals(job.Operation__c)) {
 			job = null;
 		}
@@ -932,13 +962,13 @@ public with sharing class BulkDeleteService {
 	}
 
 	/** An archive that emptied the Recycle Bin, so has nothing to undelete. */
-	public static Boolean binEmptied(Import_Batch__c job) {
+	public static Boolean binEmptied(Data_Job__c job) {
 		return String.isNotBlank(job.Operation_JSON__c) && job.Operation_JSON__c.contains('"emptyRecycleBin":true');
 	}
 
 	/** A data job by Id, with the fields the undo guards read, in system mode. */
-	private static Import_Batch__c jobById(Id jobId) {
-		List<Import_Batch__c> found = [
+	private static Data_Job__c jobById(Id jobId) {
+		List<Data_Job__c> found = [
 			SELECT
 				Id,
 				Status__c,
@@ -949,7 +979,7 @@ public with sharing class BulkDeleteService {
 				Operation__c,
 				Operation_JSON__c,
 				Rows_Deleted__c
-			FROM Import_Batch__c
+			FROM Data_Job__c
 			WHERE Id = :jobId
 			WITH SYSTEM_MODE
 			LIMIT 1
@@ -972,6 +1002,7 @@ public with sharing class BulkDeleteService {
 	}
 
 	/** The run limit from BarnCRM Settings, held between 1 and MAX_RUN_LIMIT. */
+	@NamespaceAccessible
 	public static Integer runLimit() {
 		return DataJobs.wholeNumberSetting('Bulk_Delete_Run_Limit__c', DEFAULT_RUN_LIMIT, 1, MAX_RUN_LIMIT);
 	}

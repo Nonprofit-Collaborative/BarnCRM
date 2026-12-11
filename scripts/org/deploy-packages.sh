@@ -9,13 +9,13 @@
 # about which of 982 things caused it. Deploying Core before Giving means the next such
 # failure names a stage.
 #
-# It also matches how the packages actually depend on each other: the Rollup Builder module
-# depends on Core, and Giving depends on both.
+# It also matches how the packages actually depend on each other: every module depends on
+# Core.
 #
 # WHY CORE IS SEVERAL STAGES. An undivided Core stage of about 900 to 1,000 components failed
 # repeatedly with UNKNOWN_EXCEPTION, zero components deployed and zero component errors: a
 # deterministic fault rather than a flake, so a re-run proves nothing (docs/contributor-guide/
-# ci.md, "Why Core is several stages, and why objects can deploy one at a time").
+# ci.md, "Deploys").
 #
 # Splitting Core into three (data model, Apex, UI and permissions) followed Salesforce's own
 # deploy dependency order and named a stage instead of nothing: the very next run, still on
@@ -90,7 +90,7 @@
 # WHAT THE STAGES COST, AND THE FAST DEFAULTS. About 36 stages, each followed by a 15 second
 # pause, cost about 9 minutes of sleep per run plus the submit and poll overhead of every
 # stage. The two faults that justified the split have since been explained by real defects
-# (the Account to Import_Batch__c order, which the order below fixes, and the unparseable
+# (the Account to Data_Job__c order, which the order below fixes, and the unparseable
 # custom metadata of 2026-09-22). So the defaults are now the fast settings: no pause
 # (STAGE_PAUSE_SECONDS=0) and every Core object in one request (DATA_MODEL_STAGES=combined),
 # falling back to one object per stage only when that request fails with no component error
@@ -344,10 +344,6 @@ submit_and_follow() {
 # went wrong. A deploy can report only "Status: Failed" with no detail, which is why the
 # report is asked for by job id and then again as JSON: the JSON carries errorMessage and
 # every component error.
-# True when packages/volunteers holds any file besides .gitkeep, so an empty module folder is a no-op.
-volunteers_has_metadata() {
-  [[ -n "$(find packages/volunteers/main -type f ! -name .gitkeep 2> /dev/null | head -1)" ]]
-}
 
 deploy_stage() {
   local label="$1"
@@ -410,8 +406,8 @@ deploy_stage() {
     echo "The stage that failed is ${label}. If the report above lists component failures,"
     echo "fix those components: that is an ordinary deploy error. If it shows UNKNOWN_EXCEPTION"
     echo "with zero component errors, suspect a file the metadata API could not parse at all"
-    echo "(on 2026-09-22 that was an undeclared xsd prefix in custom metadata records) before"
-    echo "suspecting the platform. See docs/contributor-guide/ci.md, \"Resolved 2026-09-22\"."
+    echo "(for example an undeclared xsd prefix in custom metadata records) before"
+    echo "suspecting the platform. See docs/contributor-guide/ci.md, \"When a Run Fails\"."
     return "$status"
   fi
 
@@ -443,49 +439,69 @@ last_failure_opaque() {
 
 # SCHEDULED JOBS. Salesforce refuses to deploy a schedulable class that has a scheduled job
 # ("This schedulable class has jobs pending or in progress") unless the org's DeploymentSettings
-# doesSkipAsyncApexValidation is on. Post-install schedules the hourly "BarnCRM Tab Access Check"
-# (TabAccessScheduler) in every org, and an administrator may schedule others (Error Digest,
-# Import Row Cleanup, Seasonal Addresses, Rollups), so without this every upgrade deploy over a
-# set-up org without that setting failed at the first Apex stage. The refusal is not only for the
-# scheduled class itself: a validation on barn-platform (2026-10-29) that sent TabAccessService
-# but not TabAccessScheduler was refused on TabAccessService, a class the job uses. So a job of
-# any BarnCRM class can block any Apex stage (a module's job uses Core classes). Before each Apex
-# stage, every live scheduled job whose class is in any of the packages is recorded and aborted,
-# and straight after the stage (deployed or not) each is scheduled again under its own name and
-# cron expression, so an administrator's schedule is kept. Post-install would schedule the Tab Access Check again even if
-# that restore failed; it finds the restored one by name and does not double it. A job is
+# doesSkipAsyncApexValidation is on. Getting Started schedules the "BarnCRM Nightly Jobs" run,
+# and an administrator may schedule others (Error Digest, Import Row Cleanup, Seasonal Addresses,
+# Rollups), so without this every upgrade deploy over a set-up org without that setting failed at
+# the first Apex stage. The refusal is not only for the scheduled class itself: a validation that
+# sent a class a scheduled job uses, but not the scheduled class, was refused on the class sent.
+# So a job of any BarnCRM class can block any Apex stage (a module's job uses Core classes).
+# Before each Apex stage, every live scheduled job whose class is in any of the packages is
+# recorded and aborted, and straight after the stage (deployed or not) each is scheduled again
+# under its own name and cron expression, so an administrator's schedule is kept. A job is
 # restored with its class's no-argument constructor, so one that was scheduled with arguments
 # (the Rollup Builder's one-off full run, the automation pause's resume job) comes back as the
 # class's default run, or, with no such constructor, is named as not scheduled again.
+# A live job named in RETIRED_JOB_NAMES (the same names as NightlyJobs.RETIRED_JOB_NAMES: jobs no
+# BarnCRM class schedules, whose class is not in the packages) is aborted and never scheduled
+# again, since it would block the classes it calls and keep running outside the Nightly Jobs page.
+RETIRED_JOB_NAMES="BarnCRM Tab Access Check|BarnCRM Mirror: Case requests hourly"
 PAUSED_JOBS_FILE=""
 pause_scheduled_jobs() {
-  local classes capture apex
+  local classes capture apex retired
   classes="$(find "$@" -name '*.cls' 2> /dev/null | sed -e 's#.*/##' -e 's/\.cls$//' | sort -u)"
   [[ -n "$classes" ]] || return 0
   capture="$(mktemp)"
+  retired="$(mktemp)"
   run_capped "$REPORT_TIMEOUT_SECONDS" "$capture" sf data query --target-org "$ALIAS" --json \
     --query "SELECT CronTriggerId, CronTrigger.CronJobDetail.Name, CronTrigger.CronExpression, CronTrigger.State, ApexClass.Name FROM AsyncApexJob WHERE JobType = 'ScheduledApex' AND CronTriggerId != null AND ApexClass.NamespacePrefix = null LIMIT 2000"
   PAUSED_JOBS_FILE="$(mktemp)"
-  if ! python3 - "$capture" "$PAUSED_JOBS_FILE" "$classes" <<'PYEOF'; then
+  if ! python3 - "$capture" "$PAUSED_JOBS_FILE" "$classes" "$retired" "$RETIRED_JOB_NAMES" <<'PYEOF'; then
 import json, sys
-capture, out, classes = sys.argv[1], sys.argv[2], set(sys.argv[3].split())
+capture, out, classes, retired_out = sys.argv[1], sys.argv[2], set(sys.argv[3].split()), sys.argv[4]
+retired_names = {n.strip().lower() for n in sys.argv[5].split("|") if n.strip()}
 records = json.load(open(capture, encoding="utf-8"))["result"]["records"]
 live = {"WAITING", "ACQUIRED", "EXECUTING", "PAUSED", "BLOCKED", "PAUSED_BLOCKED"}
-seen, rows = set(), []
+seen, rows, retired = set(), [], []
 for r in records:
     trigger = r.get("CronTrigger") or {}
     cls = (r.get("ApexClass") or {}).get("Name")
     name = (trigger.get("CronJobDetail") or {}).get("Name")
-    if r["CronTriggerId"] in seen or cls not in classes or trigger.get("State") not in live or not name:
+    if r["CronTriggerId"] in seen or trigger.get("State") not in live or not name:
+        continue
+    if name.strip().lower() in retired_names:
+        seen.add(r["CronTriggerId"])
+        retired.append("\t".join([r["CronTriggerId"], name]))
+        continue
+    if cls not in classes:
         continue
     seen.add(r["CronTriggerId"])
     rows.append("\t".join([r["CronTriggerId"], name, trigger["CronExpression"], cls]))
 open(out, "w", encoding="utf-8").write("".join(row + "\n" for row in rows))
+open(retired_out, "w", encoding="utf-8").write("".join(row + "\n" for row in retired))
 PYEOF
     echo "== Could not read ${ALIAS}'s scheduled jobs; deploying without pausing them =="
     : > "$PAUSED_JOBS_FILE"
+    : > "$retired"
   fi
   rm -f "$capture"
+  if [[ -s "$retired" ]]; then
+    echo "== Stopping scheduled jobs no BarnCRM class schedules: $(cut -f2 "$retired" | paste -sd, -) =="
+    apex="$(cut -f1 "$retired" | sed "s/.*/System.abortJob('&');/")"
+    if ! printf '%s\n' "$apex" | sf apex run --target-org "$ALIAS" > /dev/null; then
+      echo "== They could not be stopped; abort them in Setup, Scheduled Jobs, or the stage may fail with \"jobs pending\" =="
+    fi
+  fi
+  rm -f "$retired"
   [[ -s "$PAUSED_JOBS_FILE" ]] || return 0
   echo "== Pausing scheduled jobs whose class this stage deploys: $(cut -f2 "$PAUSED_JOBS_FILE" | paste -sd, -) =="
   apex="$(cut -f1 "$PAUSED_JOBS_FILE" | sed "s/.*/System.abortJob('&');/")"
@@ -753,7 +769,7 @@ fi
 # undeployed this way until 2026-10-13.
 CORE_DIR="packages/core/main/default"
 CORE_STAGED=(objects customMetadata labels staticresources customPermissions notificationtypes
-  messageChannels externalCredentials classes triggers contentassets permissionsets permissionsetgroups layouts reportTypes reports flexipages applications
+  messageChannels externalCredentials namedCredentials classes triggers contentassets permissionsets permissionsetgroups layouts reportTypes reports dashboards flexipages applications
   tabs quickActions lwc prompts flows PlatformEventSubscriberConfigs)
 unstaged=()
 for dir in "$CORE_DIR"/*/; do
@@ -779,9 +795,9 @@ fi
 #
 # ORDER. The stages run in dependency order, not alphabetical order. A lookup field can only
 # deploy once the object it points at exists, and one object per stage means nothing else in
-# the request can supply it. Alphabetical order put Account before Import_Batch__c, which
-# Account.Created_By_Import_Batch__c references, and a persistent org hid that for weeks
-# because Import_Batch__c was already there from an earlier run: the first fresh org failed on
+# the request can supply it. Alphabetical order put Account before Data_Job__c, which
+# Account.Created_By_Data_Job__c references, and a persistent org hid that for weeks
+# because Data_Job__c was already there from an earlier run: the first fresh org failed on
 # it (2026-09-23). The order is computed from each field's referenceTo, not written down, so an
 # object added later cannot reintroduce the same failure. Ties stay alphabetical, so the order
 # is stable run to run. Standard objects are always in the org already, so a reference to one
@@ -818,7 +834,46 @@ deploy_objects_one_by_one() {
     deploy_stage "Core (data model, ${object})" "${OBJECTS_DIR}/${object}/" || return $?
   done <<< "$OBJECT_ORDER"
 }
+# RECORD PAGES AS ORG DEFAULTS. A Core object whose org default record page is a View override
+# naming a FlexiPage (the Governance Hub objects, which have no app to assign a page in) cannot
+# deploy before that page, and the page cannot deploy before the object, its Apex and its
+# components. An org that never had the pages failed the data model stage on it (barn-pa,
+# 2026-12-06). So the data model stage deploys those objects from the staged copy with the
+# overrides taken out, and the UI stage deploys them again, as written, beside their pages.
+# A validation rule naming a custom permission ($Permission) needs it first too, so Core's
+# custom permissions, which depend on nothing, go just before the data model.
+RECORD_PAGE_OBJECTS=()
+if [[ -n "$STAGE_ROOT" ]]; then
+  while IFS= read -r file; do
+    [[ -n "$file" ]] && RECORD_PAGE_OBJECTS+=("$(dirname "$file")")
+  done <<< "$(grep -l '<type>Flexipage</type>' "$OBJECTS_DIR"/*/*.object-meta.xml 2>/dev/null)"
+fi
+without_record_page_overrides() {
+  local dir
+  for dir in "${RECORD_PAGE_OBJECTS[@]}"; do
+    python3 - "${STAGE_ROOT}/${dir}/$(basename "$dir").object-meta.xml" <<'PYEOF' || return 1
+import re, sys
+path = sys.argv[1]
+text = open(path, encoding="utf-8").read()
+kept = re.sub(r"[ \t]*<actionOverrides>(?:(?!</actionOverrides>).)*?<type>Flexipage</type>.*?</actionOverrides>\n",
+              "", text, flags=re.S)
+open(path, "w", encoding="utf-8").write(kept)
+PYEOF
+  done
+}
+with_record_page_overrides() {
+  local dir
+  for dir in "${RECORD_PAGE_OBJECTS[@]}"; do
+    cp "${dir}/$(basename "$dir").object-meta.xml" "${STAGE_ROOT}/${dir}/" || return 1
+  done
+}
 deploy_data_model() {
+  deploy_stage "Core (custom permissions)" "${CORE_DIR}/customPermissions" || return $?
+  without_record_page_overrides || return 1
+  deploy_data_model_objects || return $?
+  with_record_page_overrides || return 1
+}
+deploy_data_model_objects() {
   if [[ "$DATA_MODEL_STAGES" == "combined" ]]; then
     # One request for every object. A failure that names components is a real error and stops
     # the run; one that names none is the opaque platform fault, so the objects go again one by one.
@@ -856,14 +911,16 @@ deploy_config_separately() {
     "${CORE_DIR}/customPermissions" \
     "${CORE_DIR}/notificationtypes" \
     "${CORE_DIR}/messageChannels" \
-    "${CORE_DIR}/externalCredentials" || return $?
+    "${CORE_DIR}/externalCredentials" \
+    "${CORE_DIR}/namedCredentials" || return $?
 }
 deploy_config() {
   if [[ "$CONFIG_STAGES" == "combined" ]]; then
-    if ! deploy_stage "Core (config: custom metadata, labels, static resources, custom permissions, notification types, message channels)" \
+    if ! deploy_stage "Core (config: custom metadata, labels, static resources, custom permissions, notification types, message channels, credentials)" \
       "${CORE_DIR}/customMetadata" "${CORE_DIR}/labels" "${CORE_DIR}/staticresources" \
       "${CORE_DIR}/customPermissions" "${CORE_DIR}/notificationtypes" \
-      "${CORE_DIR}/messageChannels" "${CORE_DIR}/externalCredentials"; then
+      "${CORE_DIR}/messageChannels" "${CORE_DIR}/externalCredentials" \
+      "${CORE_DIR}/namedCredentials"; then
       last_failure_opaque || return 1
       echo "== The one-request config deploy failed with no component error. Falling back to three stages =="
       deploy_config_separately || return $?
@@ -911,16 +968,17 @@ if ! package_skipped core; then
     "${CORE_DIR}/layouts" \
     "${CORE_DIR}/reportTypes" \
     "${CORE_DIR}/reports" \
+    "${CORE_DIR}/dashboards" \
     "${CORE_DIR}/flexipages" \
     "${CORE_DIR}/applications" \
     "${CORE_DIR}/tabs" \
     "${CORE_DIR}/quickActions" \
     "${CORE_DIR}/lwc" \
-    "${CORE_DIR}/prompts" || exit $?
+    "${CORE_DIR}/prompts" \
+    ${RECORD_PAGE_OBJECTS[@]+"${RECORD_PAGE_OBJECTS[@]}"} || exit $?
 fi
 
 # A deployment is not an install, so CorePostInstall never runs and the org would start with
-# every feature on before first-run setup, automatic households on, no hourly tab access check,
 # no Automation switches or import templates, and nobody able to open BarnCRM Settings. This runs
 # the same steps, as the person deploying. After the UI and permissions stage, because that is
 # where the BarnCRM Admin permission set this person is given first arrives. Safe on an org that already has BarnCRM: one with
@@ -929,7 +987,7 @@ fi
 if [[ "$SOURCE_POST_INSTALL" == "1" ]]; then
   # The person deploying needs Manage BarnCRM Settings before the steps run, not after. The
   # steps can only queue the BarnCRM Admin grant (a setup object write cannot share their
-  # transaction), so on a first deploy every settings save in them (coexistence mode, the
+  # transaction), so on a first deploy every settings save in them (membership mode, the
   # organization record type, the new-install feature list, each module's setup) was refused
   # with "You need the Manage BarnCRM Settings permission" and left in the Error Log. Assigned
   # here, in its own transaction; an assignment already held is reported as a duplicate.
@@ -951,9 +1009,8 @@ if [[ "$SOURCE_POST_INSTALL" == "1" ]]; then
 fi
 
 if [[ "$CORE_ONLY" -eq 0 ]]; then
-  # The Rollup Builder module depends on Core only, and Giving depends on it,
-  # so it goes between them. --core-only leaves it out, which is
-  # how a Core-only org (no rollup engine at all) is built.
+  # Every module depends on Core, which is already in. --core-only leaves the modules out,
+  # which is how a Core-only org is built.
   #
   # FEWER MODULE STAGES. By default (MODULE_STAGES=combined) every
   # module goes in one request: the Metadata API orders the components of one request itself. On
@@ -961,58 +1018,11 @@ if [[ "$CORE_ONLY" -eq 0 ]]; then
   # order; a failure that names components stops the run. MODULE_STAGES=separate deploys one per
   # stage from the start. A module unchanged since the last deploy to this org sends only its
   # Apex (or nothing, with DEPLOY_APEX_ALWAYS=0).
-  # Volunteers depends on Core and the Rollup Builder module. While packages/volunteers holds
-  # no metadata it is left out (volunteers_has_metadata).
-  MODULES=(rollups giving)
-  if volunteers_has_metadata; then
-    MODULES+=(volunteers)
-  else
-    echo "== Skipping Volunteers: packages/volunteers holds no metadata yet =="
-  fi
-  # Programs depends on Core only (programs module).
-  MODULES+=(programs)
-  # Logic Models depends on Core only (logic models module).
-  MODULES+=(logicmodels)
-  # Funders depends on Core only: its totals are
-  # platform roll-up summaries, not Rollup Builder definitions.
-  MODULES+=(funders)
-  # Forms depends on Core only (forms module).
-  MODULES+=(forms)
-  # Contact Point Sync depends on Core only.
-  MODULES+=(contactpoints)
-  # Event Management depends on Core only (events module).
-  MODULES+=(events)
-  # Portal Builder depends on Core only (portal builder).
-  MODULES+=(portal)
-  # Corporate Hub depends on Core only (corporate hub module).
-  MODULES+=(corporatehub)
-  # Payments depends on Core only.
-  MODULES+=(payments)
-  # LWC Builder depends on Core only (lwc builder module).
-  MODULES+=(lwcbuilder)
-  # Scholarships and Outbound Grants depends on Core only (scholarships module).
-  MODULES+=(scholarships)
-  # Territory Management depends on Core only (territory management module).
-  MODULES+=(territory)
-  # Memberships depends on Core only; Giving and Payments are read by name.
-  MODULES+=(memberships)
-  # Project Management depends on Core only (project management module).
-  MODULES+=(projects)
-  # Address Verification depends on Core only.
-  MODULES+=(addressverification)
-  # Advanced Reporting depends on Core only; module objects are read by name.
-  MODULES+=(reporting)
-  # BarnCRM Connector depends on Core only.
-  MODULES+=(connector)
-  # Mirror depends on Core only; the gift mirrors are
-  # Fundraising's (the giving package, deployed above).
-  MODULES+=(mirror)
-  # Migration depends on Core only; kits ship in the packages that own their records and are
-  # found by name.
-  MODULES+=(migration)
-  # Org Optimizer (with Health Check) and Sample Data depend on Core only; Core finds each by
-  # the class its catalog row names.
-  MODULES+=(orgoptimizer sampledata)
+  # The modules are every package directory in sfdx-project.json after Core, in dependency
+  # order (the one list of packages; each entry's dependencies say what it needs).
+  read -r -a MODULES <<<"$(python3 scripts/org/package-upgrade-helper.py packages \
+    --project sfdx-project.json --root . --select all | cut -f1 | grep -vx core | paste -sd' ' -)"
+  [[ ${#MODULES[@]} -gt 0 ]] || { echo "No module packages found in sfdx-project.json"; exit 1; }
   RECORD_PACKAGES+=("${MODULES[@]}")
   # MODULE APPS ON A CAPPED ORG (module apps). A scratch or Developer Edition org refuses
   # a custom app past about 10 (barn-sales and oi-test, 2026-11-07). On such an org the modules
@@ -1069,9 +1079,9 @@ if [[ "$CORE_ONLY" -eq 0 ]]; then
       deploy_modules_separately || return $?
     fi
   }
-  # A scheduled job (the Rollup Builder's "BarnCRM Rollups", Giving's acknowledgments) blocks a
+  # A scheduled job (Giving's acknowledgments, or one that uses a module's classes) blocks a
   # module's deploy as Core's does, so the jobs are paused around the module stages the same way
-  # (see SCHEDULED JOBS). Post-install has rescheduled the Tab Access Check by now.
+  # (see SCHEDULED JOBS).
   pause_scheduled_jobs packages/*/main/default/classes
   deploy_modules && status=0 || status=$?
   restore_scheduled_jobs
@@ -1092,26 +1102,25 @@ if [[ "$CORE_ONLY" -eq 0 ]]; then
 
   # An app may not name a tab its package does not ship (a Core-only deploy would fail on the
   # missing tab), so each deployed module's tabs join their host app here, from its
-  # BarnCRM_Module__mdt record: BarnCRM Members and Partners (Memberships, Corporate
-  # Hub), BarnCRM Grants (Scholarships), BarnCRM Console (a module with no app) and BarnCRM Admin
+  # BarnCRM_Module__mdt record: BarnCRM Members and Partners (Memberships), BarnCRM Console (a module with no app) and BarnCRM Admin
   # Console (every module's admin tabs). The app copies are written to a temporary
   # metadata-format package; the repository's app files are never changed. --all writes every
   # host app deployed here, so each holds exactly its own tabs plus the modules deployed here,
   # and a module left out has its tabs taken out.
-  deployed_modules=(rollups giving mirror programs logicmodels funders forms contactpoints events portal corporatehub payments lwcbuilder scholarships territory memberships projects addressverification reporting connector migration orgoptimizer sampledata)
-  volunteers_has_metadata && deployed_modules+=(volunteers)
+  deployed_modules=("${MODULES[@]}")
   APP_TABS_DIR="$(mktemp -d)"
   python3 scripts/org/module-app-tabs.py --all "$APP_TABS_DIR" "${deployed_modules[@]}" || exit 1
   deploy_stage "Module tabs in the BarnCRM apps" --metadata-dir "$APP_TABS_DIR" || exit $?
   rm -rf "$APP_TABS_DIR"
 
-  # A deployment is not an install, so no post-install script runs here and the shipped rollup
-  # definitions would not exist in a development org. This is the same call
-  # RollupsPostInstall and GivingPostInstall make, run once the last stage is in, so a
-  # development org holds the rollups a real install would have. It creates only what is
-  # missing. A Core-only org has no engine, so there is nothing to call. The same step gives an
-  # org with no Rollup Settings row one holding the shipped defaults (Default Rollup Mode Both,
-  # processing Background), as RollupsPostInstall does at install.
+  # A deployment is not an install, so no post-install script runs here, and Core's own steps
+  # (CorePostInstall.runAsSourceDeploy, which runs Rollup Builder's) ran before the modules were
+  # in, so the shipped rollup definitions on module objects would not exist in a development
+  # org. This is the same call RollupsPostInstall and GivingPostInstall make, run once the last
+  # stage is in, so a development org holds the rollups a real install would have. It creates
+  # only what is missing. The same step gives an org with no Rollup Settings row one holding the
+  # shipped defaults (Default Rollup Mode Both, processing Background), as RollupsPostInstall
+  # does at install.
   echo ""
   echo "== Creating the shipped rollup definitions =="
   if ! printf '%s\n' 'RollupsPostInstall.ensureSettingsRow();' 'RollupService.ensureDefaults();' |
@@ -1124,48 +1133,54 @@ if [[ "$CORE_ONLY" -eq 0 ]]; then
   # letters and import templates, each module's automation switches, its admin permission set
   # for the person deploying): a deployment runs no post-install. Each module's runSetup is
   # exactly what its install runs, safe on an org that already has them, and it records the
-  # module in the setup marker so Health Check does not offer Finish Setup here (FS1). Skipped
+  # module in the setup marker so Org Checkup does not offer Finish Setup here (FS1). Skipped
   # with SOURCE_POST_INSTALL=0, because the Apex tests assume an org with no funds and no saved
-  # BarnCRM Settings.
+  # BarnCRM Settings. Rollup Builder's steps ran with Core's. Payments' steps run last, as
+  # Core's install runs them, only while its switch is shown (a module that charges is now
+  # here) and on, which Core's steps could not see before the modules were in.
   if [[ "$SOURCE_POST_INSTALL" == "1" ]]; then
-    SETUP_MODULES=(Rollups Giving)
-    if volunteers_has_metadata; then
-      SETUP_MODULES+=(Volunteers)
-    fi
-    SETUP_MODULES+=(Programs LogicModels Funders Forms ContactPoints Events Portal CorporateHub Payments LwcBuilder Scholarships Territory Memberships Projects AddressVerification Reporting Connector Mirror Migration OrgOptimizer SampleData)
+    SETUP_MODULES=(Giving Volunteers Programs LogicModels Funders Scholarships)
+    SETUP_MODULES+=(Forms Events Portal Memberships Projects AddressVerification Reporting Connector Migration OrgOptimizer)
     for module in "${SETUP_MODULES[@]}"; do
       echo ""
       echo "== Running the ${module} module's setup steps =="
       if ! printf '%s\n' "new ${module}PostInstall().runSetup(UserInfo.getUserId());" |
         sf apex run --target-org "$ALIAS"; then
-        echo "The ${module} module's setup steps did not run. Run them from Health Check or the"
+        echo "The ${module} module's setup steps did not run. Run them from Org Checkup or the"
         echo "Modules page with Finish Setup, which runs exactly the same steps."
       fi
     done
+    echo ""
+    echo "== Running Payments' setup steps =="
+    if ! printf '%s\n' 'if (FeatureSwitchService.isOn(FeatureSwitchService.PAYMENTS)) { new PaymentsPostInstall().runSetup(UserInfo.getUserId()); }' |
+      sf apex run --target-org "$ALIAS"; then
+      echo "Payments' setup steps did not run. Turning Payments off and on in BarnCRM Settings"
+      echo "gives its permission sets to BarnCRM's roles."
+    fi
   fi
 fi
 
-# The same gap for tabs: the five tool tabs live only in the BarnCRM_Tab_* permission sets, and
-# a deployment runs no post-install, so users would not see them until TabAccessService next
-# syncs. requestSync() queues that sync and never throws. It runs in Core, so --core-only
-# keeps it.
+# The same gap for the account tab: the Organizations and Accounts tabs the Account Tabs setting
+# chooses live only in their own permission sets, and a deployment runs no post-install, so
+# users would not see them until TabAccessService next syncs. requestSync() queues that sync and
+# never throws. It runs in Core, so --core-only keeps it.
 echo ""
-echo "== Queueing the tab access sync =="
+echo "== Queueing the account tab sync =="
 if ! printf '%s\n' 'TabAccessService.requestSync();' | sf apex run --target-org "$ALIAS"; then
-  echo "The tab access sync was not queued. Nothing else is affected: the nightly run syncs"
+  echo "The account tab sync was not queued. Nothing else is affected: the nightly run syncs"
   echo "the tabs."
 fi
 
 if [[ "$CORE_ONLY" -eq 0 ]]; then
   # The same gap for every module's permission sets: each module's install
   # gives its sets to the BarnCRM roles its catalog row names, and a deployment runs no
-  # post-install, so people could not open a module until the hourly access check. One call
+  # post-install, so people could not open a module until the nightly access check. One call
   # queues every module's sync (ModuleAccessSyncs, a module turned off is skipped) and never
   # throws. --core-only leaves the modules out, so it leaves this out too.
   echo ""
   echo "== Queueing the module access syncs =="
   if ! printf '%s\n' 'ModuleAccessSyncs.requestAll();' | sf apex run --target-org "$ALIAS"; then
-    echo "The module access syncs were not queued. Nothing else is affected: the hourly access"
+    echo "The module access syncs were not queued. Nothing else is affected: the nightly access"
     echo "check syncs the access."
   fi
 fi

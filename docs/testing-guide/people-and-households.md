@@ -264,50 +264,49 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 
 **Cleanup:** delete both contacts and their households, then deactivate the duplicate rule.
 
-## T-HH-18: Households Tab Only While Households Is On, Household Record Type Never Offered
+## T-HH-18: Households Tab With the Role, Household Record Type Never Offered
 
-**Purpose:** no install adds a record type anyone can pick; turning Households on shows the Households tab to BarnCRM role holders, and households are still made only by BarnCRM.
-**Prerequisites:** a fresh scratch org of the Platform-only shape (no Account record types) with Core deployed and first-run setup not finished; a staff user with the Staff role.
+**Purpose:** the Household record type is never offered; the only record type a role gives is **BarnCRM Organization**; the Households tab comes with the BarnCRM roles, and households are still made only by BarnCRM.
+**Prerequisites:** a fresh scratch org of the Platform-only shape (no Account record types of its own) with Core deployed and Start BarnCRM not clicked; a staff user with the Team Member role.
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | As the staff user, open the **BarnCRM Console** app. | No **Households** tab. |
-| 2 | As the staff user, open Accounts and click **New**. | No record type choice; the new account form opens straight away. |
-| 3 | As admin, in Setup, open Object Manager, Account, Record Types. | **Household** is listed and active. No **Organization** record type. |
-| 4 | As admin, finish first-run setup with **Households** ticked (or choose **Turn On** in its row on **General**). | The confirmation says Households adds the Households tab and that households are created with **New Household** on BarnCRM Home, not the standard **New** button. |
-| 5 | Wait a few minutes. As the staff user, reload the **BarnCRM Console** app. | The **Households** tab is there. |
-| 6 | As the staff user, open Accounts and click **New**. | Still no record type choice and no **Household**; the account saves with no record type and appears on **Organizations**, not **Households**. |
+| 1 | As the staff user, open the **BarnCRM Console** app. | The **Households** tab is there, from the Team Member role. |
+| 2 | As the staff user, open Accounts and click **New**. | **Household** is not offered. If a record type choice shows, it offers **BarnCRM Organization**, which the Team Member role gives. |
+| 3 | As admin, in Setup, open Object Manager, Account, Record Types. | **Household** and **BarnCRM Organization** are listed and active. |
+| 4 | As admin, click **Start BarnCRM** in Getting Started with **Households** ticked (or tick **Turn on households** on **People and Households** and save). | **Turn on households** is ticked; its description says households are created with **New Household** on BarnCRM Home, not the standard **New** button. |
+| 5 | As the staff user, reload the **BarnCRM Console** app. | The **Households** tab is still there. |
+| 6 | As the staff user, open Accounts and click **New**. | Still no **Household**; the account saves and appears on **Organizations**, not **Households**. |
 | 7 | As the staff user, click **New Household** on BarnCRM Home, save, then edit the household's phone and save. | The household is created and appears on the **Households** tab; the edit saves. |
 | 8 | As the staff user, edit the account from step 6 and try to change its record type. | **Household** is not offered (Change Record Type shows no choice, or is not offered). |
 | 9 | As the staff user, open the household from step 7. On **Members** select **Add Member**, add `Zztest` `Rt`, then open the household's **Addresses** card. | Before the add the panel shows **No Members Yet**; the **Add Member** dialog opens and the new person shows as a tile. **Addresses** shows **No Addresses Yet** with **Add Address**. Nothing asks for a record type. |
-| 10 | As admin, in Setup, open the staff user's permission set assignments, then the **BarnCRM Auto: Households Tab** permission set's record type settings. | **BarnCRM Auto: Households Tab** is assigned; it grants no record type. |
-| 11 | As admin, open the **BarnCRM Staff** permission set and its record type settings. | **Household** is not listed; staff can still open and edit households. |
+| 10 | As admin, open the **BarnCRM Staff** permission set: its tab settings, then its record type settings. | The **Households** tab is **Visible**. **Household** is not listed under record types; staff can still open and edit households. |
 
-**Cleanup:** none (Households cannot be turned off).
+**Cleanup:** none.
 
 ## T-HH-19: Record Type for Organizations Is Detected and Can Be Changed
 
-**Purpose:** BarnCRM picks the org's own record type for organizations, and offers its own BarnCRM Organization only where the org has none.
+**Purpose:** BarnCRM picks the org's own record type for organizations, and uses its own BarnCRM Organization where the org has none.
 **Prerequisites:** admin. Run once in a Person Accounts org (it has **Business Account**) and once in a Platform-only org.
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **BarnCRM Settings**, **General**. | **Record type for organizations** shows **Business Account** in the Person Accounts org and **No record type** in the Platform-only org; never blank. |
-| 2 | Open the dropdown. | In the Person Accounts org it lists the org's active Account record types and no **No record type** or **BarnCRM Organization**; in the Platform-only org it lists **No record type** and **BarnCRM Organization**. Never **Household** or a person account record type. In Setup, Object Manager, Account, Record Types, **BarnCRM Organization** is active, and no profile has it. |
+| 1 | Open **BarnCRM Settings**, **General**. | **Record type for organizations** shows **Business Account** in the Person Accounts org and **BarnCRM Organization** in the Platform-only org; never blank. |
+| 2 | Open the dropdown. | In the Person Accounts org it lists the org's active Account record types and no **No record type** or **BarnCRM Organization**; in the Platform-only org it lists **BarnCRM Organization** and no **No record type**. Never **Household** or a person account record type. In Setup, Object Manager, Account, Record Types, **BarnCRM Organization** is active, and no profile has it. |
 | 3 | Open the **Organizations** tab. | Accounts of the chosen record type are listed; households and person accounts are not. |
 | 4 | Open one of those organizations. | The **Affiliations** panel and the website show; no **Name and Greetings**, no **Members**, no **Erase Person**. |
-| 5 | Import a file with one person and the organization `Zztest Rt Org`. | `Zztest Rt Org` is created with the chosen record type (or none, for **No record type**) and appears on the **Organizations** tab. |
+| 5 | Import a file with one person and the organization `Zztest Rt Org`. | `Zztest Rt Org` is created with the chosen record type and appears on the **Organizations** tab. |
 | 6 | In an org with a second business record type, choose it in the setting and save. | Saved, and listed in **Recent Changes**. The **Organizations** tab now lists accounts of that record type instead. Open one: **Is Organization** is checked, and the **Affiliations** panel and website show, with Fundraising and Volunteers the organization sections too; an account of the first record type now shows **Is Organization** unchecked. |
 | 7 | With that record type still chosen, import a file with one person and the organization `Zztest Rt Org 2`, give an organization an address in its billing fields, and load sample data in a sandbox without it. | `Zztest Rt Org 2` is created with that record type; the organization with the billing address gets a first address of type **Work**; sample data's organizations get that record type and the sample data count lists them. |
 | 8 | As a user whose profile and permission sets do not give that record type, import a file with two people: one at `Zztest Rt Org 2` (now in Salesforce) and one at the new organization `Zztest Rt Org 3`. | The first row loads, linked to `Zztest Rt Org 2`. The second is rejected with **This row's organization is not in Salesforce yet, and you cannot use the ... record type**, naming it by its label; the run log says no new organization was created for the same reason. `Zztest Rt Org 3` is not created. |
-| 9 | In the Platform-only org, choose **BarnCRM Organization** and save. Give it to your profile in Setup (Record Type Settings), then import a file with one person and the organization `Zztest Rt Org 4`. | Saved. `Zztest Rt Org 4` is created as **BarnCRM Organization** and is on the **Organizations** tab. Run **Health Check**: no **You Cannot Use the Record Type for Organizations**. |
+| 9 | In the Platform-only org, with **BarnCRM Organization** still in the setting, as the staff user (the Team Member role, no record type from their profile) import a file with one person and the organization `Zztest Rt Org 4`. | `Zztest Rt Org 4` is created as **BarnCRM Organization** and is on the **Organizations** tab. As admin, run **Org Checkup**: no **You Cannot Use the Record Type for Organizations**. |
 
-**Cleanup:** set the setting back to its first value (and take **BarnCRM Organization** off your profile); delete `Zztest Rt Org`, `Zztest Rt Org 4` and the imported people.
+**Cleanup:** set the setting back to its first value; delete `Zztest Rt Org`, `Zztest Rt Org 4` and the imported people.
 
 ## T-HH-21: Adopt NPSP Households
 
 **Purpose:** NPSP's household accounts become BarnCRM households in place, keep their wording, and can be put back ([Adopting Your NPSP Households](../admin-guide/npsp-households.md)).
-**Prerequisites:** admin; **BarnCRM Migration installed**; **an org with NPSP installed** and at least two NPSP households (one couple with greetings typed by hand, one single person); NPSP's **Automatic Household Naming** off; BarnCRM **Household membership** set to **Contact**. Steps 1 and 9 also run in an org without NPSP. Only an NPSP org proves steps 2 to 8: BarnCRM's own tests use a stand-in for NPSP's fields.
+**Prerequisites:** admin; **BarnCRM Admin and Data Management installed**; **an org with NPSP installed** and at least two NPSP households (one couple with greetings typed by hand, one single person); NPSP's **Automatic Household Naming** off; BarnCRM **Household membership** set to **Contact**. Steps 1 and 9 also run in an org without NPSP. Only an NPSP org proves steps 2 to 8: BarnCRM's own tests use a stand-in for NPSP's fields.
 
 | Step | Action | Expected result |
 |---|---|---|
@@ -319,8 +318,8 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 | 6 | Open the couple's household. | Same record and Opportunities as before; the BarnCRM household page with **Name and Greetings** and **Members**; record type **Household**; name and greetings exactly as NPSP had them; **Custom Name** ticked; Primary Contact is NPSP's primary contact; Member Count **2**. |
 | 7 | Edit one member's first name and save. Refresh the household. | BarnCRM does not rename it (Custom Name). NPSP does not rename it either; if NPSP does, record it as a defect with the NPSP version. |
 | 8 | Select **Undo This Adoption**, type N and select **Undo**. | **Last adoption** shows N undone. The couple's household has its NPSP record type again, Custom Name unticked, BarnCRM greetings and Primary Contact blank as before. |
-| 9 | Log in as a user without **Manage BarnCRM Settings** (for example the BarnCRM Staff role). | The **Migration Assistant** tab is not in the app; **BarnCRM Settings**, **General** has no **Adopt NPSP Households** section either. |
-| 10 | After step 8, query `SELECT Kind__c, Status__c, Account_Id__c FROM Merge_Journal__c WHERE Kind__c = 'Household Adoption'` (adoption records are Run Log rows). | N rows, each Status **Undone** (or **Not Restored** with the reason in Notes). In an org that also has an auto-merge run, **Last adoption** still counts only adoption rows. |
+| 9 | Log in as a user without **Manage BarnCRM Settings** (for example the BarnCRM Team Member role). | The **Migration Assistant** tab is not in the app; **BarnCRM Settings**, **General** has no **Adopt NPSP Households** section either. |
+| 10 | After step 8, query `SELECT Kind__c, Status__c, Account_Id__c FROM Job_Run__c WHERE Kind__c = 'Household Adoption'` (adoption records are Job Run records). | N rows, each Status **Undone** (or **Not Restored** with the reason in Notes). In an org that also has an auto-merge run, **Last adoption** still counts only adoption rows. |
 
 **Cleanup:** none after step 8.
 
@@ -331,31 +330,13 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | In an org without NPSP, open **BarnCRM Settings**, **General**, **Features**. | The **Households** row has **Turn On** and no NPSP explanation. |
-| 2 | In the NPSP org, open the same row. | The row says NPSP households are still in use, with the steps, and offers no **Turn On**. In first-run setup the **Households** box is unticked and cannot be ticked, and finishing turns the other ticked features on. |
-| 3 | Adopt every NPSP household (T-HH-21 steps 4 and 5) and return. | The row still shows the explanation: NPSP's Account Model is still Household Account. |
-| 4 | In NPSP Settings, set **Account Model** to **One-to-One** and save. Return to **Features**. | The explanation is gone and **Turn On** is offered. |
-| 5 | Choose **Turn On** and confirm. | Households is on. Add a contact: it gets one BarnCRM household, and NPSP makes no household account for it. |
+| 1 | In an org without NPSP, open **BarnCRM Settings**, **People and Households**, tick **Turn on households** and save. | "Your settings are saved." Untick it and save again. |
+| 2 | In the NPSP org, tick **Turn on households** and save. | The save is refused with the reason: NPSP households are still in use, with the steps; after a reload the box is unticked. In Start BarnCRM the **Households** box is unticked and cannot be ticked, and starting turns the other ticked features on. |
+| 3 | Adopt every NPSP household (T-HH-21 steps 4 and 5) and try the save again. | Still refused: NPSP's Account Model is still Household Account. |
+| 4 | In NPSP Settings, set **Account Model** to **One-to-One** and save. Return to **People and Households**. | Nothing has changed: **Turn on households** is unticked. |
+| 5 | Tick **Turn on households** and save. | "Your settings are saved." Add a contact: it gets one BarnCRM household, and NPSP makes no household account for it. |
 
-**Cleanup:** none (Households cannot be turned off).
-
-## T-HH-23: Engagement Score
-
-**Purpose:** Confirm the engagement score is off until turned on, scores people nightly from the weights and targets, leaves out parts whose module is missing, and shows the meter ([Engagement Score](../admin-guide/engagement-score.md)).
-**Prerequisites:** admin; the nightly run scheduled; a person Ana with a task logged today. For step 4: Fundraising installed and a Received gift of 500 from Ana dated this month. A staff user (see [Test users](before-you-test.md#test-users)).
-**Smoke:** no
-
-| Step | Action | Expected result |
-|---|---|---|
-| 1 | Open Ana. In **BarnCRM Settings**, **People and Households**, **People**, look at the three engagement settings. | No **Engagement Score** meter on Ana. **Turn on engagement score** is off; the weights read `Gifts 40, Hours 25, Events 20, Activity 15` and the targets `Gifts 1000, Hours 40, Events 4, Activity 90, Months 12`. On **General**, the **Nightly Jobs** panel lists **Engagement Score** at 2:30 as Off. |
-| 2 | Turn on **Turn on engagement score** and save. | The **Nightly Jobs** panel shows **Engagement Score** On. Open Ana: the Engagement Score card says **Not scored yet** (no meter). |
-| 3 | In an org with no Fundraising, Volunteers or Event Management, wait for the nightly run (or run the step from the Developer Console: `Database.executeBatch(new EngagementScoreJob(), 200);`). Open Ana. | Ana's meter reads 100 (only Activity can be measured, and her activity is today) with today's date under **Scored On**. A person with no activity reads 0. |
-| 4 | With Fundraising installed, rescore. Open Ana. | Ana reads 64: Gifts 0.5 x 40 plus Activity 1 x 15, over 40 + 15. |
-| 5 | Set the weights to `Gifts 0, Activity 10` and rescore. | Ana reads 100: Gifts weighs nothing, so the score is Activity alone. |
-| 6 | Log in as the staff user and open Ana. Try to edit **Engagement Score**. | The meter shows the same score; the field cannot be edited. |
-| 7 | As admin, turn the setting off and save. Open Ana. | No meter. The panel shows the step Off; tonight's run records it Skipped. |
-
-**Cleanup:** put the weights back to the default line; leave the setting off.
+**Cleanup:** none.
 
 ## T-HH-24: Date Rules Use the Organization's Date
 

@@ -1,6 +1,6 @@
 /**
  * The Memberships step of the nightly run, in order: renewals from Giving gifts, renewals from active recurring
- * gifts and lapse handling, reminders, then certification expiry. Each phase takes up to `ROWS`
+ * gifts and lapse handling, then reminders. Each phase takes up to `ROWS`
  * terms a night; the rest wait for the next. It acts for the organization, in system mode.
  *
  * Giving is read by name (dynamic SOQL, names qualified by the namespace), so this package never
@@ -41,13 +41,7 @@ public with sharing class MembershipRenewals implements Schedulable {
 	private static EmailSender emailSender = new MessagingEmailSender();
 
 	public static NightlyStep step() {
-		return new NightlyStep(
-				JOB_NAME,
-				BarnHelp.text('Memberships', 'Memberships_Nightly_Step'),
-				6,
-				55,
-				new MembershipRenewals()
-			)
+		return new NightlyStep(JOB_NAME, 'Memberships', 'Memberships_Nightly_Step', 6, 55, new MembershipRenewals())
 			.activeWhen(MembershipService.moduleOn());
 	}
 
@@ -75,11 +69,6 @@ public with sharing class MembershipRenewals implements Schedulable {
 			}
 		} catch (Exception e) {
 			ErrorLogger.log(e, CONTEXT + '.remind');
-		}
-		try {
-			CertificationService.expire();
-		} catch (Exception e) {
-			ErrorLogger.log(e, CONTEXT + '.certifications');
 		}
 	}
 

@@ -1,7 +1,7 @@
 /**
- * BarnCRM Connector's recipe clock checks in Health Check (design
+ * BarnCRM Integration Builder's recipe clock checks in Org Checkup (design
  * Section 3.9), asked by `ConnectorHealthCheckExtension`:
- * - a lane with recipe work and no heartbeat (warning, with Open Super Connector to restart it);
+ * - a lane with recipe work and no heartbeat (warning, with Open Integration Builder to restart it);
  * - Integration User recipes while no integration user is chosen or it is inactive (error), or
  *   it lacks BarnCRM Connections (warning);
  * - runs Queued for more than 30 minutes (warning): a lane that never started, for example a
@@ -38,7 +38,7 @@ public with sharing class ConnectorClockChecks {
 						)
 						.withFix(
 							BarnHelp.text('Connector', 'Connector_Health_OpenConnector'),
-							'/lightning/n/' + NamespaceUtil.qualify('Super_Connector')
+							'/lightning/n/' + NamespaceUtil.qualify('Integration_Builder')
 						)
 				);
 			}
@@ -77,9 +77,9 @@ public with sharing class ConnectorClockChecks {
 	private static List<HealthCheckService.Finding> integrationUserFindings() {
 		List<HealthCheckService.Finding> found = new List<HealthCheckService.Finding>();
 		List<String> names = new List<String>();
-		for (Connector_Recipe__c recipe : [
+		for (Integration_Builder_Recipe__c recipe : [
 			SELECT Name
-			FROM Connector_Recipe__c
+			FROM Integration_Builder_Recipe__c
 			WHERE Run_As__c = :ConnectorRecipes.RUN_AS_USER AND Status__c = :ConnectorRunStore.ACTIVE
 			WITH SYSTEM_MODE
 			ORDER BY Name
@@ -132,9 +132,9 @@ public with sharing class ConnectorClockChecks {
 		List<HealthCheckService.Finding> found = new List<HealthCheckService.Finding>();
 		List<String> paused = new List<String>();
 		Map<Id, List<String>> byOwner = new Map<Id, List<String>>();
-		for (Connector_Recipe__c recipe : [
+		for (Integration_Builder_Recipe__c recipe : [
 			SELECT Name, Status__c, Record_Owner_Id__c
-			FROM Connector_Recipe__c
+			FROM Integration_Builder_Recipe__c
 			WHERE
 				Status__c = :ConnectorRunStore.PAUSED_BY_FAILURES
 				OR (Status__c = :ConnectorRunStore.ACTIVE

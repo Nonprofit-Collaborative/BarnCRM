@@ -11,6 +11,22 @@
     <value xsi:type="xsd:string">Import</value>
   </values>
   <values>
+    <field>Group__c</field>
+    <value xsi:type="xsd:string">Data</value>
+  </values>
+  <values>
+    <field>Box__c</field>
+    <value xsi:type="xsd:string">Importing</value>
+  </values>
+  <values>
+    <field>Section_Icon__c</field>
+    <value xsi:type="xsd:string">utility:upload</value>
+  </values>
+  <values>
+    <field>Section_Order__c</field>
+    <value xsi:type="xsd:double">10</value>
+  </values>
+  <values>
     <field>Module__c</field>
     <value xsi:type="xsd:string">Core</value>
   </values>
@@ -24,7 +40,7 @@
   </values>
   <values>
     <field>Navigation_Target__c</field>
-    <value xsi:type="xsd:string">Import</value>
+    <value xsi:type="xsd:string">Super_Importer</value>
   </values>
   <values>
     <field>Navigation_Label__c</field>

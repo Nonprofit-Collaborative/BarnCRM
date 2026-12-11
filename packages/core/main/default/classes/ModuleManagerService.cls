@@ -15,15 +15,12 @@
 @NamespaceAccessible
 public with sharing class ModuleManagerService {
 	public static final String STATUS_NOT_INSTALLED = 'NotInstalled';
-	@NamespaceAccessible
 	public static final String STATUS_OFF = 'Off';
-	@NamespaceAccessible
 	public static final String STATUS_ON = 'On';
 
 	private static final String CORE = 'Core';
 	private static final String TURNED_OFF_KEY = 'Modules_Turned_Off__c';
 	private static final Integer TURNED_OFF_LENGTH = 255;
-	private static final String HIDE_NONPROFIT_KEY = 'Hide_Nonprofit_Modules__c';
 
 	/** A count stops here, so no object is ever too big to count inside the query limits. */
 	@TestVisible
@@ -48,8 +45,7 @@ public with sharing class ModuleManagerService {
 	@TestVisible
 	private static Map<String, List<String>> ownedObjects = new Map<String, List<String>>{
 		'Giving' => new List<String>{
-			'Acknowledgment__c',
-			'Acknowledgment_Rule__c',
+			'Thank_You_Rule__c',
 			'Appeal__c',
 			'Ask__c',
 			'Commitment__c',
@@ -58,13 +54,11 @@ public with sharing class ModuleManagerService {
 			'Gift__c',
 			'Gift_Allocation__c',
 			'Gift_Batch__c',
-			'Gift_Batch_Row__c',
-			'Installment__c',
-			'Pledge_Reminder__c',
+			'Gift_Batch_Line__c',
+			'Scheduled_Payment__c',
 			'Pledge_Reminder_Step__c',
 			'Receipt__c',
 			'Receipt_Number_Sequence__c',
-			'Receipt_Template__c',
 			'Recurring_Gift_Event__c',
 			'Soft_Credit__c',
 			'Stewardship_Plan__c',
@@ -72,15 +66,12 @@ public with sharing class ModuleManagerService {
 			'Stewardship_Plan_Template__c',
 			'Tribute__c'
 		},
-		'Rollups' => new List<String>{ 'Rollup_Definition__c', 'Rollup_Queue__c' },
-		'Mirror' => new List<String>{ 'Provider_Request__c' },
 		'Volunteers' => new List<String>{
 			'Job_Skill__c',
 			'Shift_Schedule__c',
 			'Skill__c',
 			'Volunteer_Hours__c',
 			'Volunteer_Job__c',
-			'Volunteer_Letter_Template__c',
 			'Volunteer_Requirement__c',
 			'Volunteer_Shift__c',
 			'Volunteer_Signup__c',
@@ -109,22 +100,19 @@ public with sharing class ModuleManagerService {
 			'Logic_Model_Link__c'
 		},
 		'Funders' => new List<String>{
-			'Funder_Report_Template__c',
 			'Grant__c',
 			'Grant_Answer__c',
 			'Grant_Budget_Line__c',
 			'Grant_Checklist_Item__c',
-			'Grant_Fund_Entry__c',
+			'Restricted_Fund_Entry__c',
 			'Grant_Payment__c',
 			'Grant_Requirement__c'
 		},
 		'Forms' => new List<String>{ 'Form__c', 'Form_Draft__c', 'Form_Submission__c', 'Form_Version__c' },
-		'ContactPoints' => new List<String>{ 'Contact_Point_Link__c' },
 		'Events' => new List<String>{
 			'Event__c',
 			'Event_Attendee__c',
 			'Event_Registration__c',
-			'Event_Appointment__c',
 			'Event_Session__c',
 			'Event_Speaker__c',
 			'Event_Sponsor__c',
@@ -141,56 +129,24 @@ public with sharing class ModuleManagerService {
 			'Proposal_Presenter__c',
 			'Event_Venue__c',
 			'Event_Room__c',
-			'Event_Expense__c',
-			'Event_Funding__c',
-			'Sponsor_Lead__c',
-			'Event_Announcement__c',
-			'Agenda_Item__c',
-			'Attendee_Connection__c',
-			'Attendee_Message__c',
-			'Session_Rating__c'
+			'Event_Expense__c'
 		},
 		'Portal' => new List<String>{ 'Portal__c', 'Portal_Access__c', 'Portal_Session__c' },
-		'Connector' => new List<String>{ 'Connector_Recipe__c', 'Connector_Run__c', 'Connector_Connection__c' },
-		'CorporateHub' => new List<String>{
-			'Agreement__c',
-			'Assessment_Answer__c',
-			'Board__c',
-			'Board_Assessment__c',
-			'Board_Meeting__c',
-			'Board_Member__c',
-			'Board_Motion__c',
-			'Board_Vote__c',
-			'Compliance_Cycle__c',
-			'Compliance_Obligation__c',
-			'Data_Breach__c',
-			'Data_Subject_Request__c',
-			'Hub_Document__c',
-			'Meeting_Action_Item__c',
-			'Meeting_Attendee__c',
-			'Policy_Acknowledgment__c',
-			'Processing_Activity__c'
+		'Connector' => new List<String>{
+			'Integration_Builder_Recipe__c',
+			'Integration_Builder_Run__c',
+			'Integration_Builder_Connection__c'
 		},
-		'Payments' => new List<String>{ 'Payment__c', 'Payment_Event__c' },
-		'LwcBuilder' => new List<String>{ 'Built_Component__c' },
 		'Scholarships' => new List<String>{
 			'Application_Review__c',
 			'Award__c',
 			'Award_Application__c',
 			'Award_Cycle__c',
-			'Award_Payment__c',
+			'Disbursement__c',
 			'Award_Program__c',
 			'Award_Requirement__c'
 		},
-		'Territory' => new List<String>{ 'Territory__c', 'Territory_Member__c', 'Territory_Rule__c' },
-		'Memberships' => new List<String>{
-			'Certification__c',
-			'Continuing_Credit__c',
-			'Member_Certification__c',
-			'Membership_Benefit__c',
-			'Membership_Level__c',
-			'Membership_Term__c'
-		},
+		'Memberships' => new List<String>{ 'Membership_Level__c', 'Membership_Term__c' },
 		'Projects' => new List<String>{
 			'Project__c',
 			'Project_Assignment__c',
@@ -206,37 +162,25 @@ public with sharing class ModuleManagerService {
 			'Project_Revenue__c',
 			'Project_Status_Update__c',
 			'Project_Task__c',
-			'Request_Connection__c',
 			'Resource_Request__c',
 			'Time_Entry__c'
 		}
 	};
 
-	/** The permission set Turn on gives the person who turned the module on. */
+	/**
+	 * Stands in, in tests, for the admin permission sets a module's catalog row names
+	 * (`ModuleAccessSyncs.adminSets`), by module name.
+	 */
 	@TestVisible
-	private static Map<String, String> adminPermissionSets = new Map<String, String>{
-		'Giving' => 'Giving_Admin',
-		'Rollups' => 'Rollup_Builder_Admin',
-		'Volunteers' => 'Volunteers_Admin',
-		'Programs' => 'Programs_Admin',
-		'LogicModels' => 'Logic_Models_Admin',
-		'Funders' => 'Funders_Admin',
-		'Forms' => 'Forms_Admin',
-		'ContactPoints' => 'Contact_Point_Sync_Admin',
-		'Events' => 'Events_Admin',
-		'Portal' => 'Portal_Admin',
-		'CorporateHub' => 'Corporate_Hub_Admin',
-		'Payments' => 'Payments_Admin',
-		'LwcBuilder' => 'LWC_Builder_Admin',
-		'Scholarships' => 'Scholarships_Admin',
-		'Territory' => 'Territory_Admin',
-		'Memberships' => 'Memberships_Admin',
-		'Projects' => 'Projects_Admin',
-		'AddressVerification' => 'Address_Verification_Admin',
-		'Connector' => 'Connector_Admin',
-		'Reporting' => 'Reporting_Admin',
-		'Migration' => 'Migration_Admin'
-	};
+	private static Map<String, List<String>> adminSetsOverride;
+
+	/** The permission sets Turn on gives: those the module's catalog row gives BarnCRM Admin holders. */
+	private static List<String> adminSetsOf(String moduleName) {
+		if (adminSetsOverride != null) {
+			return adminSetsOverride.containsKey(moduleName) ? adminSetsOverride.get(moduleName) : new List<String>();
+		}
+		return ModuleAccessSyncs.adminSets(moduleName);
+	}
 
 	/** Raised for a module the org does not have, or one that cannot be switched. */
 	public class ModuleManagerException extends Exception {
@@ -248,7 +192,6 @@ public with sharing class ModuleManagerService {
 	 * `@AuraEnabled` field (see HealthCheckService), so the module tests read them through the
 	 * `@NamespaceAccessible` getters below, on a row they get from `getModules()`.
 	 */
-	@NamespaceAccessible
 	public class ModuleStatus {
 		@AuraEnabled
 		public String name;
@@ -275,21 +218,30 @@ public with sharing class ModuleManagerService {
 		/** True when the catalog marks it as in beta, so the page shows a Beta badge. */
 		@AuraEnabled
 		public Boolean beta;
+		/** The content asset that is its logo in the Module Manager, or null. */
+		@AuraEnabled
+		public String logo;
+		/** The tab whose icon the Module Manager shows when there is no logo, or null. */
+		@AuraEnabled
+		public String iconTab;
 		/** True when it is here but its setup steps never ran, so the page offers Finish Setup (FS1). */
 		@AuraEnabled
 		public Boolean setupPending;
+		/** An installed module's everyday tabs to add to its app, by label, or null. */
+		@AuraEnabled
+		public String staffTabs;
+		/** An installed module's admin tabs to add to BarnCRM Admin Console, by label, or null. */
+		@AuraEnabled
+		public String adminTabs;
 
-		@NamespaceAccessible
 		public String getName() {
 			return name;
 		}
 
-		@NamespaceAccessible
 		public String getStatus() {
 			return status;
 		}
 
-		@NamespaceAccessible
 		public Boolean getCanSwitch() {
 			return canSwitch;
 		}
@@ -306,8 +258,7 @@ public with sharing class ModuleManagerService {
 		public Boolean capped;
 	}
 
-	/** The modules this org is offered, in the order the Setup Assistant lists them. */
-	@NamespaceAccessible
+	/** The modules this org is offered, in catalog order. */
 	public static List<ModuleStatus> getModules() {
 		Set<String> off = turnedOff();
 		Set<String> setupRan = ModuleSetups.ran();
@@ -322,7 +273,11 @@ public with sharing class ModuleManagerService {
 			row.installFirst = info.installFirst;
 			row.nonprofitOnly = info.nonprofitOnly == true;
 			row.beta = info.beta == true;
+			row.logo = info.logo;
+			row.iconTab = info.iconTab;
 			row.setupPending = info.present == true && ModuleSetups.isPending(info.name, setupRan);
+			row.staffTabs = info.staffTabs;
+			row.adminTabs = info.adminTabs;
 			row.canSwitch = info.present == true && info.name != CORE;
 			row.status = info.present != true
 				? STATUS_NOT_INSTALLED
@@ -332,23 +287,18 @@ public with sharing class ModuleManagerService {
 		return rows;
 	}
 
-	/**
-	 * Whether the Module Manager lists the nonprofit modules. The stored field is the opposite
-	 * sense, `Hide_Nonprofit_Modules__c`, so a settings row saved before the field existed, or a
-	 * blank value, shows them: only a deliberate tick hides.
-	 */
+	/** Whether the Module Manager lists the nonprofit modules (`ModuleDetectionService`). */
 	public static Boolean showNonprofitModules() {
-		return !SettingsService.coreFlag('Hide_Nonprofit_Modules__c');
+		return ModuleDetectionService.showNonprofitModules();
 	}
 
 	/**
-	 * Saves the Show Nonprofit Modules checkbox, org wide, as its opposite `Hide_Nonprofit_Modules__c`
-	 * through the settings save path, which audits the change. It hides rows only: nothing is
-	 * installed, removed or turned off. The caller checks Manage BarnCRM Settings
-	 * (`ModuleManagerController`).
+	 * Saves the Show Nonprofit Modules checkbox, org wide, through the settings save path, which
+	 * audits the change. It hides rows only: nothing is installed, removed or turned off. The
+	 * caller checks Manage BarnCRM Settings (`ModuleManagerController`, Getting Started).
 	 */
 	public static void setShowNonprofitModules(Boolean show) {
-		SettingsService.saveSystemValue(HIDE_NONPROFIT_KEY, show == false);
+		SettingsService.saveSystemValue(ModuleDetectionService.KEY_SHOW_NONPROFIT_MODULES, show != false);
 	}
 
 	/**
@@ -382,15 +332,22 @@ public with sharing class ModuleManagerService {
 	 * any switch row that is missing, which is Core's part of a module's post-install work.
 	 * The rollup engine, when installed, then catches up on what it skipped while its module was
 	 * off, through its seam, and the module's access sync, when it has
-	 * one, gives its sets to people given a role meanwhile; Core names no module class.
+	 * one, gives its sets to people given a role meanwhile, once the save is in effect
+	 * (`SettingsService.afterSaved`); Core names no module class. The records are written first
+	 * and the settings save sent last (mixed DML).
 	 */
 	@NamespaceAccessible
 	public static void turnOn(String moduleName) {
 		ModuleStatus row = switchable(moduleName);
-		setTurnedOff(row.name, false);
-		AutomationControl.ensureDefaults();
-		afterTurnedOn(row.name);
-		ModuleAccessSyncs.requestFor(row.name);
+		SettingsService.collectSaves();
+		try {
+			setTurnedOff(row.name, false);
+			AutomationControl.ensureDefaults();
+			afterTurnedOn(row.name);
+			SettingsService.sendCollected();
+		} finally {
+			SettingsService.stopCollecting();
+		}
 	}
 
 	/** Tells the rollup engine a module is on again; a failure is logged, never in the way. */
@@ -406,50 +363,61 @@ public with sharing class ModuleManagerService {
 	}
 
 	/**
-	 * Gives the current person the module's admin permission set, in a call of its own: a
+	 * Gives the current person the module's admin permission sets, in a call of its own: a
 	 * permission set assignment cannot share a transaction with the settings write (mixed DML).
 	 * Written in user mode, so it takes the same Salesforce permission as the Access page.
-	 * Returns false when the module ships no admin set or the org does not have it.
+	 * Returns false when the module's catalog row names no admin set or the org has none of them.
 	 */
 	public static Boolean grantAdminAccess(String moduleName) {
 		ModuleStatus row = switchable(moduleName);
-		String setName = adminPermissionSets.get(row.name);
-		if (String.isBlank(setName)) {
-			return false;
+		Set<Id> setIds = new Set<Id>();
+		for (
+			PermissionSet adminSet : SetupObjectSelector.permissionSets(new Set<String>(adminSetsOf(row.name))).values()
+		) {
+			setIds.add(adminSet.Id);
 		}
-		PermissionSet adminSet = SetupObjectSelector.permissionSet(setName);
-		if (adminSet == null) {
+		if (setIds.isEmpty()) {
 			return false;
 		}
 		Id userId = UserInfo.getUserId();
-		Integer held = [
-			SELECT COUNT()
+		for (PermissionSetAssignment held : [
+			SELECT PermissionSetId
 			FROM PermissionSetAssignment
-			WHERE AssigneeId = :userId AND PermissionSetId = :adminSet.Id
+			WHERE AssigneeId = :userId AND PermissionSetId IN :setIds
 			WITH USER_MODE
-		];
-		if (held == 0) {
-			Database.insert(
-				new PermissionSetAssignment(AssigneeId = userId, PermissionSetId = adminSet.Id),
-				AccessLevel.USER_MODE
-			);
+		]) {
+			setIds.remove(held.PermissionSetId);
+		}
+		List<PermissionSetAssignment> missing = new List<PermissionSetAssignment>();
+		for (Id setId : setIds) {
+			missing.add(new PermissionSetAssignment(AssigneeId = userId, PermissionSetId = setId));
+		}
+		if (!missing.isEmpty()) {
+			Database.insert(missing, AccessLevel.USER_MODE);
 		}
 		return true;
 	}
 
 	/**
-	 * How many records of each kind the module owns, which uninstalling it would delete.
-	 * Counted in system mode: an administrator who cannot see a record still loses it, so a
-	 * user mode count would under-state the loss. Only counts are returned, never a record, and
-	 * the controller allows it only to someone who may manage settings.
+	 * How many records of each kind the module's package owns, which uninstalling it would
+	 * delete: the module's own kinds first, then those of every other area in the same package,
+	 * because a package uninstalls whole. Counted in system mode: an administrator who cannot
+	 * see a record still loses it, so a user mode count would under-state the loss. Only counts
+	 * are returned, never a record, and the controller allows it only to someone who may manage
+	 * settings.
 	 */
 	public static List<RecordCount> uninstallReport(String moduleName) {
 		ModuleStatus row = switchable(moduleName);
 		List<RecordCount> lines = new List<RecordCount>();
-		List<String> objects = ownedObjects.get(row.name);
+		List<String> objects = new List<String>();
+		for (String area : ModuleDetectionService.samePackage(row.name)) {
+			if (ownedObjects.containsKey(area)) {
+				objects.addAll(ownedObjects.get(area));
+			}
+		}
 		Map<String, Schema.SObjectType> describes = NamespaceUtil.globalDescribe();
 		List<String> apiNames = new List<String>();
-		for (String unqualified : objects == null ? new List<String>() : objects) {
+		for (String unqualified : objects) {
 			String apiName = ModuleDetectionService.resolveObject(unqualified);
 			if (apiName != null) {
 				apiNames.add(apiName);

@@ -52,7 +52,7 @@ public with sharing class BulkDeleteBatch implements Database.Batchable<SObject>
 				// A delete by file: the dry run's Matched rows, the package's own
 				// bookkeeping, read in system mode; each chunk reads their records as the person.
 				return Database.getQueryLocatorWithBinds(
-					'SELECT Gift_Id__c FROM Import_Row__c WHERE Import_Batch__c = :owner' +
+					'SELECT Gift_Id__c FROM Import_Row__c WHERE Data_Job__c = :owner' +
 						' AND Status__c = :matched AND Gift_Id__c != NULL' +
 						' ORDER BY Row_Number__c LIMIT :confirmed',
 					new Map<String, Object>{
@@ -67,7 +67,7 @@ public with sharing class BulkDeleteBatch implements Database.Batchable<SObject>
 				// An archive: the Ids its file holds, never the query again, so a record
 				// that started to match after the export is not deleted. One page per chunk.
 				return Database.getQueryLocatorWithBinds(
-					'SELECT Entries_JSON__c FROM Import_Journal__c WHERE Import_Batch__c = :owner' +
+					'SELECT Entries_JSON__c FROM Import_Journal__c WHERE Data_Job__c = :owner' +
 					' AND Phase__c = :phase ORDER BY CreatedDate, Id',
 					new Map<String, Object>{ 'owner' => jobId, 'phase' => ImportJournalService.PHASE_ARCHIVED },
 					AccessLevel.SYSTEM_MODE
@@ -165,7 +165,7 @@ public with sharing class BulkDeleteBatch implements Database.Batchable<SObject>
 			failed = true;
 		}
 		try {
-			Import_Batch__c job = DataJobs.forFinish(jobId);
+			Data_Job__c job = DataJobs.forFinish(jobId);
 			job.Run_Log__c = DataJobs.finalLog(
 				job,
 				String.isBlank(stoppedBecause)

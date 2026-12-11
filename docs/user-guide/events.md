@@ -32,7 +32,13 @@ Before your organization's first event, the page opens with **Plan Your First Ev
    its last day.
 3. Choose its **Format** (In Person, Virtual or Hybrid) and fill in the venue or the online link.
 4. Leave **Status** at **Draft** while you plan it, and change it to **Open** when you announce it.
-5. Save.
+5. Under **Event Features**, tick what this event uses: **Agenda**, **Speakers**, **Call for
+   Speakers**, **Seating**, **Badges** or **Sponsors**. Each shows its tab on the event's page.
+   Leave them off for a simple event; you can tick one later.
+6. Save.
+
+You should see: the event's page with the **Details**, **Tickets**, **Registrations** and
+**Check-In** tabs, and a tab for each feature you ticked.
 
 ## Repeat an Event
 
@@ -78,19 +84,6 @@ set up yet also offers **Event Templates**: choose **Community Conference** to p
 tickets, sessions and planning dates, then click **Apply Template** to add them as drafts you can
 change. Nothing is added until you click it.
 
-## Offer Appointments with Hosts
-
-1. Open the event and click the **Appointments** tab.
-2. Under **Add Slots for a Host**, pick the **Host**, the **Day**, the time window (**From** and
-   **To**) and the **Minutes per Slot**. The line below says how many slots it will add.
-3. Click **Add Slots**. The slots appear under the host, each **Open**.
-4. To book someone, open the slot's menu, choose **Book a Person** and pick them. A person cannot
-   be booked into two slots that overlap.
-5. Afterwards use the menu to mark the slot **Completed** or **No-Show**, **Release the Slot** to
-   free it, or **Cancel Slot**.
-
-A red note means two of one host's slots overlap. Change one, or leave it if that is intended.
-
 ## Plan Volunteers
 
 If your organization uses Volunteers, the **Details** tab of an event has a **Volunteers**
@@ -120,8 +113,11 @@ hours in Volunteers. You need the Volunteers permission to add jobs and shifts.
 3. In the checklist under a sponsor, change each item's status (Pending, Requested, Received,
    Done) as the logo, booth and passes come together. **Add Deliverable** in the sponsor's menu
    adds another item.
-4. From the sponsor's menu, **Edit** sets the status to **Committed** or **Confirmed**, the amount
-   and the contact. The total above the table adds up Committed and Confirmed amounts.
+4. From the sponsor's menu, **Edit** sets the status to **Committed** or **Confirmed**, the
+   **Expected** amount, the **Received** amount as money comes in, and the contact. The total above
+   the table adds up Committed and Confirmed Expected amounts.
+5. A partner, a grant for the event or an in-kind gift is the same kind of record: add the
+   organization, then **Edit** its **Type** (Partner, Grant, In-Kind or Other).
 
 ## Review Speaker Applications
 
@@ -180,7 +176,7 @@ on their badge, when they differ from their record.
 
 ## Send a Survey After an Event
 
-If your organization uses BarnCRM Forms, the event's **Details** tab has a **Post-Event Survey**
+If your organization uses BarnCRM Form Builder, the event's **Details** tab has a **Post-Event Survey**
 section.
 
 1. Choose the form in **Survey Form** and click **Save**. Ask an admin if no form is listed:
@@ -192,7 +188,7 @@ section.
 
 ## Publish an Event Page
 
-When your organization uses BarnCRM Forms and a Salesforce Site, an event can have a public page
+When your organization uses BarnCRM Form Builder and a Salesforce Site, an event can have a public page
 where people read about it and register.
 
 1. Open the event and, on **Details**, edit the **Public Page** section.
@@ -207,18 +203,6 @@ The page shows only confirmed sessions and speakers and active tickets; tickets 
 the price and a note on how to pay (or, when your admin takes payment online, that a payment link
 is emailed). People who register through the page appear on **Registrations** with source
 **Form**, usually within 15 minutes.
-
-## Collect Session Ratings
-
-If your organization uses BarnCRM Forms, people can rate each session from 1 to 5 by scanning a
-QR code.
-
-1. Open the event and click the **Agenda** tab, then **Session Ratings**. Choose the rating form
-   your admin set up and click **Save**.
-2. Click **Print Rating Codes** and put each session's code by its door (one code per half
-   page).
-3. Each session card shows its average rating and how many rated it. The **Speakers** tab shows
-   each speaker's average.
 
 ## Check People In
 
@@ -280,17 +264,18 @@ QR code.
 1. Open the event. On the **Details** tab, the **Budget** panel is under the dashboard.
 2. **Add Expense** for each line: item, category, budgeted amount, vendor, status and due date.
    Fill in **Actual** as bills come in.
-3. **Add Funding** for money from sponsors and partners: source, type, expected and received.
-   Record a sponsor's payment here (type Sponsorship) when it arrives.
+3. **Funding** lists the event's sponsors and partners (the ones on the Sponsors tab that have not
+   declined). **Add Funding** adds a partner or a grant for the event: type, organization,
+   expected and received. When a sponsor's money arrives, enter it as **Received** on that sponsor,
+   here or on the Sponsors tab.
 4. The panel compares budgeted and actual by category and shows **Net Cost**: actual spend less
    funding received and registration payments. The dashboard shows it too.
+5. When the event raises money for a Fundraising appeal, ask your admin to put the appeal's ID in
+   **Appeal ID** on the event. The panel then shows what the appeal has raised.
 
-## Post Announcements
+## On a Person or Organization Page
 
-On the event, in the **Announcements** list, click **New**: a title, the message and when to
-publish it. The attendee app shows it from then on.
-
-## Download Sponsor Leads
-
-On the **Sponsors** tab, a sponsor's menu has **Download Leads**: a CSV of the attendees the
-sponsor's staff scanned who chose to share their details.
+In the **BarnCRM Console** app, a person's page has an **Events at a Glance** card: the next
+event they are registered for and its date, and how many events they attended this year. An
+organization's page shows how many events its people attended this year and how many of this
+year's events it sponsors.

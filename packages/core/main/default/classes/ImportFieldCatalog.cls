@@ -42,7 +42,7 @@ public with sharing class ImportFieldCatalog {
 	 * sample data, or the household automation, never by a column.
 	 */
 	private static final Set<String> PACKAGE_FIELDS = new Set<String>{
-		'created_by_import_batch__c',
+		'created_by_data_job__c',
 		'sample_data__c',
 		'sample_data_key__c',
 		'custom_name__c',

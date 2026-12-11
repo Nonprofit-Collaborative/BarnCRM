@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
+  <compactLayoutAssignment>Run_Log_Compact</compactLayoutAssignment>
+  <deploymentStatus>Deployed</deploymentStatus>
+  <description>
+    Job Runs: what a BarnCRM tool or job keeps so it can show progress or be undone, one row
+    per item, by Kind: Merge (one merge), Migration (one Migration Kit run), Household Adoption (one
+    adopted Account), Connection (one replaced connector key), Receipt Run
+    and Acknowledgment Run. Every tool's query reads its own kind; Job History lists the newest
+    of every kind beside the data jobs. Public Read
+    Only: each audience's permission set grants the object and only its own kinds' fields, so
+    someone outside an audience sees that a row exists (number, kind, status, dates) and nothing
+    it holds. BarnCRM processes write the rows; BarnCRM Admin changes all of them.
+  </description>
+  <enableActivities>false</enableActivities>
+  <enableBulkApi>true</enableBulkApi>
+  <enableFeeds>false</enableFeeds>
+  <enableHistory>false</enableHistory>
+  <enableReports>true</enableReports>
+  <enableSearch>false</enableSearch>
+  <enableSharing>true</enableSharing>
+  <enableStreamingApi>true</enableStreamingApi>
+  <externalSharingModel>Private</externalSharingModel>
+  <label>Job Run</label>
+  <nameField>
+    <displayFormat>JR-{000000}</displayFormat>
+    <label>Job Run Number</label>
+    <type>AutoNumber</type>
+  </nameField>
+  <pluralLabel>Job Runs</pluralLabel>
+  <sharingModel>Read</sharingModel>
+  <visibility>Public</visibility>
+</CustomObject>

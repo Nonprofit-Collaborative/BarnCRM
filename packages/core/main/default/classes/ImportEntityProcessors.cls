@@ -14,7 +14,7 @@ public with sharing class ImportEntityProcessors {
 	public static final String CLASS_NAME = 'GiftImportProcessor';
 
 	/** The field every record an import creates carries, naming the import. */
-	public static final String TAG_FIELD = 'Created_By_Import_Batch__c';
+	public static final String TAG_FIELD = 'Created_By_Data_Job__c';
 
 	/**
 	 * What the installed processor carries from one chunk of a run to the next, such
@@ -53,8 +53,8 @@ public with sharing class ImportEntityProcessors {
 	}
 
 	/**
-	 * The objects the installed processor tags with Created By Import Batch, in the order an
-	 * undo deletes them. An object that does not carry a Created By Import Batch
+	 * The objects the installed processor tags with Created By Data Job, in the order an
+	 * undo deletes them. An object that does not carry a Created By Data Job
 	 * reference to the import, or a Name, is left out rather than queried, because the undo
 	 * would otherwise fail on a module's mistake.
 	 */
@@ -85,7 +85,7 @@ public with sharing class ImportEntityProcessors {
 		Schema.SObjectField tag = fields.get(NamespaceUtil.qualify(TAG_FIELD));
 		return tag != null &&
 			fields.containsKey('name') &&
-			tag.getDescribe().getReferenceTo().contains(Import_Batch__c.SObjectType);
+			tag.getDescribe().getReferenceTo().contains(Data_Job__c.SObjectType);
 	}
 
 	/** The class by name, namespace first; tests pass names of their own. */

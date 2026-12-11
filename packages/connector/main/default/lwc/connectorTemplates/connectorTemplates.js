@@ -6,7 +6,7 @@ import { say as text } from 'c/connectorRecipeText';
 import { say as connectionText } from 'c/connectorText';
 
 /**
- * The Templates tab of Super Connector: imports
+ * The Templates tab of Integration Builder: imports
  * a template or an exported recipe from a file or pasted text. The file is checked here
  * (c/connectorFileRules) and again in Apex, which matches it to this org and checks it as Save
  * and Publish would. Nothing is stored: the page offers a New Connection form filled in

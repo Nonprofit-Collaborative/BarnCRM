@@ -66,7 +66,7 @@ private class DataManagerControllerTest {
 			rows[1].Target_Object__c = 'Relationship__c';
 			insert rows;
 			DataManagerController.permissionOverride = true;
-			SettingsService.saveSystemValue('Features_Turned_On__c', FeatureSwitchService.ADDRESSES);
+			TestSettings.onlySwitchOn(FeatureSwitchService.ADDRESSES);
 
 			Test.startTest();
 			List<DataManagerController.Mapping> whileOff = DataManagerController.getMappings();
@@ -199,6 +199,118 @@ private class DataManagerControllerTest {
 			Assert.isFalse(DataManagerController.orgOptimizerInstalled(), 'No module, no card.');
 			ModuleDetectionService.installedOverride.put(ModuleDetectionService.MODULE_ORG_OPTIMIZER, true);
 			Assert.isTrue(DataManagerController.orgOptimizerInstalled(), 'Installed, the card shows.');
+		}
+	}
+
+	/** Stands in for a module's tools on Data Manager. */
+	private class OneTool implements ToolLinkProvider {
+		public List<ToolLink> toolLinks(String page) {
+			List<ToolLink> links = new List<ToolLink>();
+			if (page == ToolLink.DATA_MANAGER) {
+				links.add(
+					new ToolLink('backup', 'Backup Sets', 'Saves.', 'standard:database', 'Archive_And_Backup', 'backup')
+				);
+			}
+			return links;
+		}
+	}
+
+	@IsTest
+	static void listsTheToolsModulesAddToDataManager() {
+		System.runAs(TestUsers.admin()) {
+			ModuleExtensions.stubForTest(ToolLinkProvider.class, 'Example', new OneTool(), true);
+
+			List<ToolLink> links = DataManagerController.getToolLinks();
+
+			Assert.areEqual(1, links.size());
+			Assert.areEqual('Archive_And_Backup', links[0].tabName);
+			Assert.areEqual('backup', links[0].panel);
+			Assert.areEqual(ToolLink.GROUP_FIND_CHANGE, links[0].groupName, 'Find and Change unless it says otherwise');
+			Assert.areEqual(
+				NamespaceUtil.stateKey('panel'),
+				DataManagerController.panelStateKey(),
+				'The page state key'
+			);
+		}
+	}
+
+	@IsTest
+	static void backupRunsAreListedOnlyForSomeoneWhoMayRunBackups() {
+		System.runAs(TestUsers.admin()) {
+			insert as system new Data_Job__c(
+				Operation__c = DataJobs.OPERATION_BACKUP,
+				Status__c = ImportBatchService.STATUS_COMPLETE,
+				Committed_By__c = UserInfo.getUserId(),
+				Operation_JSON__c = '{"version":1,"name":"Volunteers"}'
+			);
+			List<DataJobs.Run> runs = DataManagerController.getBackupRuns();
+			Assert.areEqual(1, runs.size());
+			Assert.areEqual('Volunteers', runs[0].detail);
+		}
+		User staff = TestUsers.standardUserWith(
+			'BackupRunsStaff',
+			new List<String>{ 'BarnCRM_Record_Finder_And_Export' }
+		);
+		System.runAs(staff) {
+			Assert.isNull(DataManagerController.getBackupRuns(), 'Not an administrator');
+		}
+	}
+
+	@IsTest
+	static void jobRunsAreListedNewestFirstWithTheirKindAndAtMostTenOfEachKind() {
+		System.runAs(TestUsers.admin()) {
+			List<Job_Run__c> rows = new List<Job_Run__c>();
+			for (Integer index = 0; index < DataManagerController.JOB_RUNS_SHOWN + 2; index++) {
+				rows.add(
+					new Job_Run__c(
+						Kind__c = MergeRuleService.KIND_MERGE,
+						Status__c = 'Merged',
+						Merged_Name__c = 'Merged ' + index
+					)
+				);
+			}
+			Job_Run__c migration = new Job_Run__c(
+				Kind__c = 'Migration',
+				Status__c = 'In Progress',
+				Processed__c = 40,
+				Errors__c = 2
+			);
+			rows.add(migration);
+			insert as system rows;
+			Test.setCreatedDate(migration.Id, Datetime.now().addDays(1));
+
+			Test.startTest();
+			List<DataManagerController.JobRun> runs = DataManagerController.getJobRuns();
+			Test.stopTest();
+
+			Assert.areEqual(DataManagerController.JOB_RUNS_SHOWN + 1, runs.size(), 'Ten merges and the migration');
+			DataManagerController.JobRun first = runs[0];
+			Assert.areEqual(migration.Id, first.id, 'Newest first');
+			Assert.areEqual('Migration', first.kind);
+			Assert.isNotNull(first.kindLabel, 'The kind as the person reads it');
+			Assert.isTrue(first.running, 'In Progress is still running');
+			Assert.areEqual(40, first.processed);
+			Assert.areEqual(2, first.errors);
+			Assert.isNotNull(first.startedAt, 'Created date stands in for a run with no start');
+			DataManagerController.JobRun merged = runs[1];
+			Assert.areEqual(MergeRuleService.KIND_MERGE, merged.kind);
+			Assert.isFalse(merged.running, 'A merge is done');
+			Assert.isTrue(merged.detail.startsWith('Merged '), 'A merge names its record');
+		}
+	}
+
+	@IsTest
+	static void jobRunsAreNullForSomeoneWhoMayNotReadThem() {
+		System.runAs(TestUsers.admin()) {
+			insert as system new Job_Run__c(Kind__c = 'Migration', Status__c = 'Complete');
+		}
+		System.runAs(TestUsers.standardUser('NoJobRuns')) {
+			List<DataManagerController.JobRun> runs = DataManagerController.getJobRuns();
+			if (Schema.SObjectType.Job_Run__c.isAccessible()) {
+				Assert.isNotNull(runs, 'A reader gets a list');
+			} else {
+				Assert.isNull(runs, 'Someone who may not read job runs gets none, not an error');
+			}
 		}
 	}
 }

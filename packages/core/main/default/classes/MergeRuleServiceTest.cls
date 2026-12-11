@@ -243,4 +243,19 @@ private class MergeRuleServiceTest {
 			Assert.isTrue(Limits.getQueries() - queriesBefore < 5, 'Rules cost no query per pair.');
 		}
 	}
+
+	@IsTest
+	static void offersBarnObjectsButNotLogsPeopleOrUnknownNames() {
+		System.runAs(TestUsers.admin()) {
+			Assert.areEqual(
+				Import_Template__c.SObjectType,
+				MergeRuleService.offeredType('Import_Template__c'),
+				'A BarnCRM object the person may change is offered'
+			);
+			Assert.isNull(MergeRuleService.offeredType('Job_Run__c'), 'BarnCRM\'s own log is not');
+			Assert.isNull(MergeRuleService.offeredType('Contact'), 'People keep their own merge');
+			Assert.isNull(MergeRuleService.offeredType('No_Such_Object__c'), 'Nor is a name the org lacks');
+			Assert.areEqual('Merge', MergeRuleService.KIND_MERGE);
+		}
+	}
 }

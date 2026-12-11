@@ -1,7 +1,7 @@
-// Address Verification journey, with no lookup: Address Verification Setup shows each
-// provider and that it is not connected, Verify Waiting Addresses is unavailable, and an address
-// saved on a household waits as Unverified. With no provider connected nothing calls Smarty or
-// Google; if one is connected the test skips rather than make a live lookup.
+// Address Verification journey, with no lookup: Address Verification Setup shows Smarty and
+// that it is not connected, Verify Waiting Addresses is unavailable, and an address saved on a
+// household waits as Unverified. With Smarty not connected nothing calls it; if it is connected
+// the test skips rather than make a live lookup.
 
 const { test, expect, skipUnlessInOrg } = require('../fixtures');
 const { ADMIN_APP, openRecord } = require('../lib/workflow');
@@ -20,7 +20,7 @@ test('Address Verification: an address saved with no provider connected waits as
     (await main.getByRole('button', { name: 'Disconnect' }).count()) > 0,
     'a provider is connected: saving an address would make a live lookup'
   );
-  await expect(main.getByText('Not connected', { exact: true })).toHaveCount(2);
+  await expect(main.getByText('Not connected', { exact: true })).toHaveCount(1);
   await expect(main.locator('[data-id="verify"]').getByRole('button')).toBeDisabled();
 
   const marker = data.marker;

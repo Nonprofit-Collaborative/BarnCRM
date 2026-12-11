@@ -15,12 +15,12 @@ private class DuplicateControllerTest {
 	}
 
 	/**
-	 * The administrator these tests run as: BarnCRM Admin and the Duplicate Review add-on, which
+	 * The administrator these tests run as: BarnCRM Admin and the Duplicate Manager add-on, which
 	 * gives the duplicate record sets. No role carries them, and a packaged set carries no
 	 * standard object access, so TestUsers gives the access the add-on declares.
 	 */
 	private static User reviewer() {
-		return TestUsers.withPermissionSets(new List<String>{ TestUsers.CORE_ADMIN, 'BarnCRM_Duplicate_Review' });
+		return TestUsers.withPermissionSets(new List<String>{ TestUsers.CORE_ADMIN, 'BarnCRM_Duplicate_Manager' });
 	}
 
 	private static List<SObject> insertAllowingDuplicates(List<SObject> records) {
@@ -549,6 +549,65 @@ private class DuplicateControllerTest {
 
 			Assert.areEqual(said, view.lastScanSummary, 'The latest summary is shown as written.');
 			Assert.isTrue(view.lastScanHadFailures, 'A Warning summary is shown as one.');
+		}
+	}
+
+	/** Stands in for a module's duplicate tools. */
+	private class OneTool implements ToolLinkProvider {
+		public List<ToolLink> toolLinks(String page) {
+			List<ToolLink> links = new List<ToolLink>();
+			if (page == ToolLink.DUPLICATE_MATCHING) {
+				links.add(
+					new ToolLink('autoMerge', 'Auto-Merge', 'Merges.', 'standard:merge', 'Advanced_Duplicates', null)
+				);
+			}
+			return links;
+		}
+	}
+
+	@IsTest
+	static void listsTheDuplicateToolsModulesAddAndTheKeyThatOpensTheirPanel() {
+		System.runAs(reviewer()) {
+			ModuleExtensions.stubForTest(ToolLinkProvider.class, 'Example', new OneTool(), true);
+
+			List<ToolLink> links = DuplicateController.getToolLinks();
+
+			Assert.areEqual(1, links.size());
+			Assert.areEqual('Advanced_Duplicates', links[0].tabName);
+			Assert.areEqual(NamespaceUtil.stateKey('panel'), DuplicateController.panelStateKey());
+			Assert.isTrue(DuplicateController.panelStateKey().endsWith('__panel'));
+		}
+	}
+
+	@IsTest
+	static void scanDismissAndMergeAreRefusedWhileDuplicateManagerIsOff() {
+		System.runAs(reviewer()) {
+			TestDataFactory.putSetting('Duplicate_Manager_Enabled__c', false);
+			String off = BarnHelp.text(
+				'Core',
+				'Core_Feature_ToolOff',
+				new List<Object>{ FeatureController.nameOf(FeatureSwitchService.DUPLICATE_REVIEW) }
+			);
+			List<String> refused = new List<String>();
+
+			try {
+				DuplicateController.startScan();
+			} catch (AuraHandledException expected) {
+				refused.add(expected.getMessage());
+			}
+			try {
+				DuplicateController.dismiss(null, 'Different people');
+			} catch (AuraHandledException expected) {
+				refused.add(expected.getMessage());
+			}
+			try {
+				DuplicateController.mergeHouseholds(null, null, null, new Map<String, String>());
+			} catch (AuraHandledException expected) {
+				refused.add(expected.getMessage());
+			}
+
+			Assert.areEqual(new List<String>{ off, off, off }, refused, 'Each refused as the off panel says');
+			Assert.isNotNull(DuplicateController.getView(), 'The suggestions still read');
 		}
 	}
 }

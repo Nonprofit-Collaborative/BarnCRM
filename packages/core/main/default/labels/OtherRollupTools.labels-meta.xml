@@ -4,7 +4,7 @@
         <fullName>Core_OtherRollupTools_Title</fullName>
         <categories>Rollups</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Heading over the notices about other rollup tools in the org</shortDescription>
         <value>Other Rollup Tools</value>
     </labels>

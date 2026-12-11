@@ -1,8 +1,6 @@
 # Proposing and building an integration
 
-This page is for people who build or maintain a product and want it to work with BarnCRM. The
-Settings, Integrations page (see the [admin guide](../admin-guide/integrations.md)) lists the
-products BarnCRM can work with and the state of each listing.
+This page is for people who build or maintain a product and want it to work with BarnCRM.
 
 BarnCRM is open source and self-service. A proposal is a public suggestion. It does not promise
 a reply, support or a date.
@@ -21,8 +19,9 @@ An organization that uses a product and wants it supported uses the
 
 - **Core depends on nothing.** Core never references another product's objects, classes or
   namespace in a way that needs the product to be installed. Core only detects a product, by
-  describe, with names held as data in the `Integration_App__mdt` catalog. A listing needs only
-  a record there.
+  describe, with names held as data in the `Integration_App__mdt` catalog (its objects, and the
+  BarnCRM module it overlaps, which Org Checkup names while it is installed). Recognizing a
+  product needs only a record there.
 - **An integration is a separate package.** Any behavior that touches a product lives in its own
   package that depends on Core, installed only by an org that wants it, like a module. It must
   also run on an org with the product absent.

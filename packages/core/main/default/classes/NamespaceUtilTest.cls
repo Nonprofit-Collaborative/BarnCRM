@@ -58,13 +58,13 @@ private class NamespaceUtilTest {
 			'An unmanaged resource is served straight under apexrest.'
 		);
 		Assert.areEqual(
-			'/services/apexrest/other/v1/gifts',
-			NamespaceUtil.restPath('v1/gifts', 'other'),
+			'/services/apexrest/other/barncrm/gifts/v1',
+			NamespaceUtil.restPath('barncrm/gifts/v1', 'other'),
 			'A namespace can be given for another org.'
 		);
 		Assert.areEqual(
-			'/services/apexrest/v1/gifts',
-			NamespaceUtil.restPath('v1/gifts', ' '),
+			'/services/apexrest/barncrm/gifts/v1',
+			NamespaceUtil.restPath('barncrm/gifts/v1', ' '),
 			'A blank namespace means none.'
 		);
 	}
@@ -108,10 +108,14 @@ private class NamespaceUtilTest {
 	static void tabNamesComeBackQualifiedByTheNameAsWritten() {
 		NamespaceUtil.cachedPrefix = 'example__';
 
-		Map<String, String> names = NamespaceUtil.tabApiNames(new List<String>{ 'Find', 'Import' });
+		Map<String, String> names = NamespaceUtil.tabApiNames(new List<String>{ 'Record_Finder', 'Super_Importer' });
 
-		Assert.areEqual('example__Find', names.get('Find'), 'Lightning opens the tab by its qualified name.');
-		Assert.areEqual('example__Import', names.get('Import'), 'Every tab asked for is answered.');
+		Assert.areEqual(
+			'example__Record_Finder',
+			names.get('Record_Finder'),
+			'Lightning opens the tab by its qualified name.'
+		);
+		Assert.areEqual('example__Super_Importer', names.get('Super_Importer'), 'Every tab asked for is answered.');
 		Assert.isTrue(NamespaceUtil.tabApiNames(null).isEmpty(), 'Nothing asked for, nothing answered.');
 	}
 

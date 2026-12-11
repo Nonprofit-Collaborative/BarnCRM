@@ -153,14 +153,14 @@ public with sharing class FilesImportService {
 	}
 
 	/** Starts a load of `rowCount` files from the zip `fileName`; returns the job. */
-	public static Import_Batch__c start(String fileName, Integer rowCount) {
+	public static Data_Job__c start(String fileName, Integer rowCount) {
 		requireAllowed();
 		if (rowCount == null || rowCount < 1 || rowCount > MAX_FILES) {
 			throw new FilesImportException(tooMany());
 		}
 		Datetime now = Datetime.now();
 		String zipName = String.isBlank(fileName) ? '' : fileName.abbreviate(255);
-		Import_Batch__c job = new Import_Batch__c(
+		Data_Job__c job = new Data_Job__c(
 			Operation__c = OPERATION_FILES,
 			Status__c = ImportBatchService.STATUS_COMMITTING,
 			Is_Dry_Run__c = false,
@@ -186,7 +186,7 @@ public with sharing class FilesImportService {
 	 */
 	public static GroupResult addFiles(Id jobId, List<IncomingFile> files) {
 		requireAllowed();
-		Import_Batch__c job = loading(jobId);
+		Data_Job__c job = loading(jobId);
 		if (files == null || files.isEmpty()) {
 			return new GroupResult();
 		}
@@ -263,7 +263,7 @@ public with sharing class FilesImportService {
 		}
 		ImportJournalService.write(job.Id, ImportJournalService.PHASE_COMMIT, entries);
 		Database.update(
-			new Import_Batch__c(
+			new Data_Job__c(
 				Id = job.Id,
 				Rows_Created__c = DataJobs.intOf(job.Rows_Created__c) + result.saved,
 				Rows_Rejected__c = DataJobs.intOf(job.Rows_Rejected__c) + result.refusals.size()
@@ -276,7 +276,7 @@ public with sharing class FilesImportService {
 	/** Ends a load: Complete, with a Run Log summary. */
 	public static JobView finish(Id jobId) {
 		requireAllowed();
-		Import_Batch__c job = loading(jobId);
+		Data_Job__c job = loading(jobId);
 		job.Status__c = ImportBatchService.STATUS_COMPLETE;
 		job.Completed_At__c = Datetime.now();
 		job.Run_Log__c = appended(
@@ -300,7 +300,7 @@ public with sharing class FilesImportService {
 	 */
 	public static JobView undo(Id jobId, Integer confirmed) {
 		requireAllowed();
-		Import_Batch__c job = locked(jobId);
+		Data_Job__c job = locked(jobId);
 		String reason = ImportUndoService.refusal(job);
 		if (reason != null) {
 			throw new FilesImportException(reason);
@@ -354,7 +354,7 @@ public with sharing class FilesImportService {
 	public static List<JobView> jobs() {
 		requireAllowed();
 		List<JobView> result = new List<JobView>();
-		for (Import_Batch__c job : DataJobs.read(JOB_FIELDS, OPERATION_FILES, null, JOBS_SHOWN, true)) {
+		for (Data_Job__c job : DataJobs.read(JOB_FIELDS, OPERATION_FILES, null, JOBS_SHOWN, true)) {
 			result.add(view(job));
 		}
 		return result;
@@ -362,7 +362,7 @@ public with sharing class FilesImportService {
 
 	// -------------------------------------------------------------------------------------
 
-	private static JobView view(Import_Batch__c job) {
+	private static JobView view(Data_Job__c job) {
 		JobView result = new JobView();
 		result.id = job.Id;
 		result.name = job.Name;
@@ -437,10 +437,10 @@ public with sharing class FilesImportService {
 	}
 
 	/** The person's own load that is still running, locked; anything else is refused. */
-	private static Import_Batch__c loading(Id jobId) {
+	private static Data_Job__c loading(Id jobId) {
 		Id me = UserInfo.getUserId();
 		// Every field view() reads, since finish() answers the job it locked here (JOB_FIELDS).
-		for (Import_Batch__c job : [
+		for (Data_Job__c job : [
 			SELECT
 				Id,
 				Name,
@@ -457,7 +457,7 @@ public with sharing class FilesImportService {
 				Is_Dry_Run__c,
 				Job_Id__c,
 				Committed_By__c
-			FROM Import_Batch__c
+			FROM Data_Job__c
 			WHERE
 				Id = :jobId
 				AND Operation__c = :OPERATION_FILES
@@ -473,12 +473,12 @@ public with sharing class FilesImportService {
 	}
 
 	/** A files job the person may see, locked so two undos make one undo and one refusal. */
-	private static Import_Batch__c locked(Id jobId) {
+	private static Data_Job__c locked(Id jobId) {
 		if (DataJobs.find('Id', OPERATION_FILES, jobId) == null) {
 			throw new FilesImportException(BarnHelp.text('Core', 'Core_Import_ErrorBatchGone'));
 		}
-		return (Import_Batch__c) Database.queryWithBinds(
-			'SELECT ' + JOB_FIELDS + ' FROM Import_Batch__c WHERE Id = :jobId LIMIT 1 FOR UPDATE',
+		return (Data_Job__c) Database.queryWithBinds(
+			'SELECT ' + JOB_FIELDS + ' FROM Data_Job__c WHERE Id = :jobId LIMIT 1 FOR UPDATE',
 			new Map<String, Object>{ 'jobId' => jobId },
 			AccessLevel.SYSTEM_MODE
 		)[0];

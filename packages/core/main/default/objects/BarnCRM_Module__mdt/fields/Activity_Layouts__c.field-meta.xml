@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+  <fullName>Activity_Layouts__c</fullName>
+  <description>Optional. The module's page layouts that get the standard Log a Call, New Task and New Event actions once it is installed, by full name without a prefix (Object__c-Name Layout), separated by semicolons. No packaged layout lists those actions; Core adds them through the Apex Metadata API when an administrator asks (LayoutActivityActions).</description>
+  <externalId>false</externalId>
+  <fieldManageability>DeveloperControlled</fieldManageability>
+  <label>Activity Layouts</label>
+  <length>255</length>
+  <required>false</required>
+  <type>Text</type>
+  <unique>false</unique>
+</CustomField>

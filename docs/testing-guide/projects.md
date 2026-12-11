@@ -1,10 +1,9 @@
-# Project Management
+# Projects
 
-Scripts for the optional BarnCRM Project Management module. Setup detail:
-[Project Management](../admin-guide/projects.md).
+Scripts for the optional BarnCRM Projects module. Setup detail:
+[Projects](../admin-guide/projects.md).
 
-Before you start: an org from [Before you test](before-you-test.md), with Core and Project
-Management deployed and the module turned on in BarnCRM Settings, **Modules**. You need an admin
+Before you start: an org from [Before you test](before-you-test.md), with Core and Projects deployed and the module turned on in BarnCRM Settings, **Modules**. You need an admin
 (BarnCRM Admin), a user with the Team Member role (staff A) and a user with the Read Only role.
 
 ## T-PM-01: Install and Access
@@ -17,7 +16,7 @@ Management deployed and the module turned on in BarnCRM Settings, **Modules**. Y
 |---|---|---|
 | 1 | Open the BarnCRM app. | Projects Home, Projects and Time Entries tabs, at the end of the app (in a package install, add them in App Manager first). |
 | 1a | Before any project exists (templates do not count), open **Projects Home** as admin. | **Start Your First Project** shows. **Start a Project** moves to **New Project From Template** and puts the cursor in **Template**. After the first project is created and the page reloaded, the panel is gone. |
-| 2 | Open Setup, staff A's permission set assignments. | Projects Staff is assigned (within the hour, or after Finish Setup). |
+| 2 | Open Setup, staff A's permission set assignments. | Projects Staff is assigned (after the nightly Role Access Check, or after Finish Setup). |
 | 3 | Open BarnCRM Settings, Projects. | Track time and budgets on, Days late before at risk 7, Budget warning percent 90, Weekly capacity hours 40. |
 | 4 | As the Read Only user, open the Projects tab and a project. | The records show; New and Edit are not offered. |
 
@@ -153,7 +152,7 @@ Developer; the project's Hourly Rate 100.
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Log 2 hours as staff A. Turn on **Use rate cards** in BarnCRM Settings, Projects, after step 1 only. | The entry from step 1 has no Bill Rate. |
+| 1 | Log 2 hours as staff A. Turn on **Use rate cards** in BarnCRM Settings, Projects, after step 1 only, with **Enable PSA** still off. Reload Projects Home. | The entry from step 1 has no Bill Rate. No Apply Rates button and no PSA tiles on Projects Home. Turn on **Enable PSA** and save. |
 | 2 | Project Rates tab: add a Role rate Developer, Bill Rate 150, Cost Rate 80, Effective From 60 days ago. Add a Person rate for staff A, Bill Rate 175, no Cost Rate, Effective From 30 days ago. | Both saved. A rate with both a Person and a Role is refused. |
 | 3 | Projects Home, **Apply Rates**. | "Time entries given rates: 1." The step 1 entry now has Bill Rate 175 and Amount 350; Cost Rate is visible to admin only (80). |
 | 4 | As staff A, log 1 hour today. As the admin, log 1 hour. | Staff A: Bill Rate 175, Cost Rate 80. Admin: Bill Rate 100 (the project rate), no Cost Rate. |
@@ -251,17 +250,17 @@ and Track change requests are off.
 
 **Cleanup:** None.
 
-## T-PM-23: Pay Online Through BarnCRM Payments
+## T-PM-23: Pay Online Through Payments
 
-**Purpose:** confirm paying an invoice online (needs the Payments module set up with test keys).
-**Prerequisites:** T-PM-22; Payments installed and set up; turn on Take invoice payments online.
+**Purpose:** confirm paying an invoice online (needs Payments turned on and set up with test keys).
+**Prerequisites:** T-PM-22; Payments turned on and set up; turn on Take invoice payments online.
 
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | Give a Sent invoice a Bill To Contact with your email; Send Payment Link. | A message that the link was emailed; Payment Link and Payment Key are filled. |
 | 2 | Open the email and pay with a Stripe or PayPal test card. | After Payments processes the event: Amount Paid equals Total, Status Paid, Paid Date the payment's date. |
 | 3 | Refund part of the payment in the processor. | After processing: Amount Paid drops by the refund and the invoice is Sent again. |
-| 4 | Turn Take invoice payments online off (or test without Payments installed). | Send Payment Link does not show. |
+| 4 | Turn Take invoice payments online off (or untick **Turn on Payments** in BarnCRM Settings). | Send Payment Link does not show. |
 
 **Cleanup:** None.
 
@@ -305,7 +304,7 @@ and Track change requests are off.
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | Open the Requests tab. Try to save a new Request from the Request object. | The tab says requests are off; the save is refused ("Requests are turned off..."). |
-| 2 | Turn on Track requests and issues. As staff A, **New Request**: subject, priority High, the requester. Save. | Saved with Channel Staff, a due date two weekdays from today, Requesting Organization the requester's account. |
+| 2 | Turn on Track requests and issues. As staff A, **New Request**: subject, priority High, the requester. Save. | Saved with a due date two weekdays from today, Requesting Organization the requester's account. |
 | 3 | On the Requests tab, **My Open**. | The request is listed with its number, status New and due date. |
 | 4 | Open it. Set Status Resolved with no resolution. Save. | Refused: "Enter a resolution before marking the request Resolved." |
 | 5 | Add an internal comment, then a comment with Share with requester checked. | Both in the thread, marked Internal and Shared; the requester gets one email, for the shared comment. |
@@ -331,47 +330,9 @@ Change Request.
 
 **Cleanup:** Delete the requests, task and change request.
 
-## T-PM-32: Requests From the Portal
-
-**Purpose:** confirm the Requests portal template and the reply inbox.
-**Prerequisites:** T-PM-30; BarnCRM Portal Builder set up with a test portal page; the requester
-Contact from T-PM-30.
-
-| Step | Action | Expected result |
-|---|---|---|
-| 1 | With Take requests from outside off, paste `requests.json` into a portal and sign in as the requester. Send a new request. | Refused; nothing is saved. |
-| 2 | Turn on Take requests from outside. Send a request: subject, type, priority Medium, details. | Listed under My Requests with its number and status New; in Salesforce it has Channel Portal, Owner the Requests queue, and the queue members get a bell notice. |
-| 3 | In the portal, change the priority to Urgent and save. | The priority stays Medium. |
-| 4 | As staff, add a shared comment and an internal comment, and set Status Waiting on Requester. | The requester is emailed the shared comment; **Updates** in the portal shows only the shared one. |
-| 5 | In the portal, enter Add a Reply and save. | The reply appears in the request's thread as Shared from the requester; Add a Reply is blank again; the status is In Progress. |
-| 6 | Resolve the request with a resolution. In the portal, set Satisfied? to Satisfied. | The portal shows the resolution; Satisfaction is Satisfied on the request. |
-| 7 | Sign in as another person. | Neither the request nor its updates are listed. |
-
-**Cleanup:** Delete the request and the test portal.
-
-## T-PM-33: Requests From Another Organization
-
-**Purpose:** confirm the request API.
-**Prerequisites:** T-PM-30; Take requests from outside on; an integration user with Projects
-Request Intake and an External Client App with client credentials run as that user; a REST
-client (Postman, or Workbench REST Explorer signed in as that user). The paths below are for an
-org deployed from source; in a namespaced org put the namespace after `apexrest/`
-(`/services/apexrest/barn/barncrm/...`).
-
-| Step | Action | Expected result |
-|---|---|---|
-| 1 | Without a Request Connection, `POST /services/apexrest/barncrm/requests/v1/requests` with `orgId` your org id, `reference` T-1, `subject`. | `403 not_allowed`; nothing saved. |
-| 2 | On the Request Connections tab, add one: a name, an Account, your org id, the integration user, Hourly Limit 2. Send the same call. | `201` with a number and status New. The request has Channel Partner Organization, the connection's Account, Owner the Requests queue. |
-| 3 | Send it again. | `200` with the same number; still one request. |
-| 4 | Send references T-2 and T-3. | T-2 is `201`; T-3 is `429 too_many`. |
-| 5 | Resolve T-1 with a resolution. `GET ...requests?orgId=<org id>&refs=T-1,T-2`. | Both listed; T-1 Resolved with the resolution. |
-| 6 | Untick Active on the connection and send T-4. Send a body that is not JSON. | `403 not_allowed`; then `400 bad_request`. |
-
-**Cleanup:** Delete the requests and the connection.
-
 ## T-PM-34: Sample Data
 
-**Purpose:** confirm the Project Management sample data loads and takes away only itself.
+**Purpose:** confirm the Projects sample data loads and takes away only itself.
 **Prerequisites:** admin; Core's sample data not yet loaded; a project of your own; Track requests
 and issues on.
 **Smoke:** no

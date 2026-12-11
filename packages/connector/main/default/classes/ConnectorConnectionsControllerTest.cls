@@ -520,15 +520,15 @@ private class ConnectorConnectionsControllerTest {
 			);
 
 			Assert.areEqual('replaced', result.outcome, 'Replaced');
-			List<Merge_Journal__c> journal = [
+			List<Job_Run__c> journal = [
 				SELECT Message__c
-				FROM Merge_Journal__c
+				FROM Job_Run__c
 				WHERE Kind__c = 'Connection'
 				WITH SYSTEM_MODE
 			];
 			Assert.areEqual(1, journal.size(), 'One Run Log row (F11)');
 			Assert.isFalse(journal[0].Message__c.contains(KEY), 'Never the key');
-			Assert.areEqual(1, ConnectorConnections.keysReplacedSince(7).size(), 'Listed for Health Check');
+			Assert.areEqual(1, ConnectorConnections.keysReplacedSince(7).size(), 'Listed for Org Checkup');
 			Assert.isTrue(fake.credentials[0].credentials.get('Token').encrypted, 'Encrypted');
 		}
 	}

@@ -23,17 +23,18 @@ the automation always runs. See "Automations that always run" below.
 Automation control is on as soon as BarnCRM is installed. There is nothing to enable
 and nothing to install: installing or upgrading each package creates the switch for every
 automation it ships, and leaves every switch you already have as you set it. If a switch is
-ever missing, the automation still runs, and Health Check names it and offers to restore it.
+ever missing, the automation still runs, and Org Checkup names it and offers to restore it.
 
 You will find it in these places:
 
-- **The Automation tab** in **BarnCRM Admin Console** (BarnCRM Admin
+- **The Automation Control tab** in **BarnCRM Admin Console** (BarnCRM Admin
   only). This is the full page. It opens with the page header every BarnCRM page shares,
   saying what the page is for. Its first card, **Pause and Catch Up**, holds the pause
   button and **Catch Up Now**. Its second card, **Automations**, holds the list of every
   automation with its on and off switch, the people and profiles that pause or bypass
   automation, and your own flows.
-- **BarnCRM Settings, then Automation.** The same panel, kept where admins already look for it.
+- **BarnCRM Settings, then Automation.** An **Open Automation** button that opens the
+  Automation Control tab, the one home of every switch.
 - **The BarnCRM home page.** While automation is paused, a banner appears at the top
   of the home page telling you what is paused and when it will come back on.
 
@@ -58,7 +59,7 @@ the records in first and the automatic housekeeping to happen afterwards, so not
    automation is paused, and **Resume Automation** shows only in that bar, so only the button
    that does something is ever offered. Every switch in the list is still where you left it:
    pausing does not change anything you have chosen.
-4. Click **Home**. The same banner appears at the top of the Hub, so anyone else working
+4. Click **Home**. The same banner appears at the top of the home page, so anyone else working
    today can see why records are not updating themselves.
 5. Load your spreadsheet. Nothing runs automatically while you do.
 6. Come back to **BarnCRM Settings**, then **Automation**, and click **Resume
@@ -92,18 +93,18 @@ with its start and its end.
 Clicking **Resume Automation** early, or pausing again to get more time, replaces the
 scheduled end: the new length counts from the moment you click.
 
-If Health Check says **Automation Is Paused with No Automatic Resume**, a pause is in effect
-that nothing is set to end: usually one started before this version of BarnCRM, or one
-set somewhere other than this page. Open this page, click **Resume Automation**, and pause
+If Org Checkup says **Automation Is Paused with No Automatic Resume**, a pause is in effect
+that nothing is set to end, usually one set somewhere other than this page. Open this page, click **Resume Automation**, and pause
 again for a set time if you still need to.
 
 ## Automations Whose Feature Is Off
 
 An automation that belongs to a Core feature (Addresses, Relationships, Affiliations,
-Households, Preferred Email) does not run while that feature is off in BarnCRM Settings,
-General, Features. Its row stays in the list, with its own switch as you left it, and underneath
-the description reads "Stopped: its feature is turned off in BarnCRM Settings, General, Features.
-It runs again when the feature is turned on."
+Households, Preferred Email) does not run while that feature's **Turn on ...** switch is off in
+BarnCRM Settings (see [Turn On Switches](barncrm-settings.md#turn-on-switches)). Turning the
+switch on turns its automations on, and turning it off turns the same automations off. Its row
+stays in the list, and underneath the description reads "Stopped: its feature's switch is turned
+off in BarnCRM Settings. It runs again when the switch is turned on."
 
 An automation on an object your org does not have, such as one a module you removed left
 behind, is not listed: it has nothing to run on.
@@ -246,79 +247,8 @@ Selecting it again while a catch-up is still waiting or running does nothing but
 catch-up is already running", so two runs never overlap.
 Anything else that was skipped (a preferred email or phone copied to the
 standard field, an address copied to its household, the other side of a relationship) is caught
-up by saving those records again, for example with **Bulk Update** changing nothing but a
+up by saving those records again, for example with **Bulk Editor** changing nothing but a
 harmless field.
-
-## Every Automation in This Org
-
-Below the Automation panel, the **Automation** tab has an **Automation Inventory** card: one
-table of every automation in the org.
-
-- **What is listed:** BarnCRM's automations with their switch (On, Off or Always Runs), every
-  record-triggered, scheduled and platform event flow and every Process Builder process, active
-  or inactive, and every Apex trigger, active or inactive.
-- **Owner:** BarnCRM, **This Org** (your own), or a managed package's namespace.
-- **Covered by Pause All:** **Yes** when the BarnCRM Automation Control setting (Pause All and
-  Bypass) stops it: BarnCRM's automations and flow templates, and your own triggers whose code
-  checks the setting. **No** for automations that always run, BarnCRM's error recording, a
-  managed package's flows and your triggers that do not check it. **Not Checked** for your own
-  flows until a scan (below) has read whether they call Check BarnCRM Automation.
-- **How to Make This Respect Pause All:** the row menu of your own automation that is not
-  covered shows what to add, ready to copy: the Check BarnCRM Automation action and Decision for
-  a flow, the Apex lines for a trigger, the wrapped formula for a validation or workflow rule.
-- **Object** and **Owner** filter the table; **Download CSV** saves what is shown;
-  **Refresh** reads it again.
-
-It is read as you, with the same queries the Data Dictionary uses, and needs the Manage BarnCRM
-Settings permission. A very large org is capped at 2,000 flows and 500 triggers, and the card
-says so.
-
-### Scan Org Automation
-
-Validation rules, workflow rules and whether your own flows call Check BarnCRM Automation can
-only be read through Salesforce's Tooling API. **Scan Org Automation** reads them through the
-org connection, the same one-time connection Super Importer uses to create a field (see
-[Creating a New Field From an Import](import-new-fields.md): Set Up Connection, then
-Enabled for Callouts in Setup). Until it is set
-up, the card shows the connection's status and **Set Up Connection** to anyone who may use it.
-
-Using the connection needs the **BarnCRM Metadata Admin** permission set, Customize Application
-and Modify Metadata. The scan runs in the background; the card says it is scanning and updates
-when it finishes, then shows when it last scanned. After a scan:
-
-- Your validation rules and workflow rules join the table (a workflow rule's active state is
-  not read). A rule whose formula reads the BarnCRM Automation Control setting is **Yes**.
-- Each of your own flows is **Yes** when it uses Check BarnCRM Automation or reads the setting,
-  otherwise **No**.
-
-Only the newest scan is kept. Scan again after you change your automation.
-
-### Deactivate Org Flows and Validation Rules
-
-Pause All stops only what checks the setting. To switch off your own flows and validation rules
-that do not, for a data load or a migration, use **Deactivate Org Flows and Validation Rules**
-under the table. It appears to anyone who may use the org connection, once it is ready,
-and lists your own active flows, Process Builder processes and validation rules that match the
-filters (run **Scan Org Automation** first to list the rules). BarnCRM's flows and anything from
-a managed package are never listed. Apex triggers and workflow rules cannot be deactivated here.
-
-1. Tick the items and click **Deactivate Selected**.
-2. Confirm. In a sandbox this is a plain confirm. In production the dialog warns that these
-   items stop running for everyone until restored, and you type **DEACTIVATE** to go ahead.
-3. A snapshot of each item's state (a flow's active version, a rule's Active box) is saved
-   first, then the items are turned off in the background, up to 200 per run.
-
-Each run is listed under **Deactivation Snapshots** with its number, status, start time and who
-started it, and every item's result: **Deactivated**, **Left As It Is** (with the reason, such
-as already inactive or not your own), or **Failed** with the reason Salesforce gave. A run with
-some failures is **Partly Done**. Only one run or restore at a time.
-
-**Restore** puts back exactly what the snapshot recorded for each item that was deactivated:
-the same flow version is activated again and each rule is turned back on. Items left as they
-were are not touched. A run can be restored once, and its result is kept on each item.
-
-If you save a newer version of a flow in between, Restore still activates the version the
-snapshot names.
 
 ## Automations That Are Flows
 
@@ -329,8 +259,8 @@ every other automation, and they follow the same controls:
 
 | On the Automation page | Flow (API name) | Follows |
 |---|---|---|
-| Requirement: fill in the submitted date | `Grant_Requirement_Dates` (Funders) | Its switch, the Funders module switch, the timed pause, Pause All and Bypass |
-| Data Subject Request: set the due date | `Data_Subject_Request_Due` (Corporate Hub) | Its switch, the Corporate Hub module switch, the timed pause, Pause All and Bypass |
+| Requirement: fill in the submitted date | `Grant_Requirement_Dates` (Grants) | Its switch, the Grants module switch, the timed pause, Pause All and Bypass |
+| Data Subject Request: set the due date | `Data_Subject_Request_Due` (Governance Hub) | Its switch, Governance Hub being turned on, the timed pause, Pause All and Bypass |
 | Stewardship Plan: set the completed date | `Stewardship_Plan_Completed_Date` (Fundraising) | Nothing: it always runs, because without it a status changed by hand is refused |
 
 - **Switch them off here, never by deactivating the flow.** An upgrade can activate the flow

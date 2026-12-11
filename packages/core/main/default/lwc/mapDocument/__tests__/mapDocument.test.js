@@ -22,8 +22,6 @@ import {
   sourcesFromRecord,
   sourcesFromRows,
   summarize,
-  fromImportColumns,
-  toImportColumns,
   toChanges,
   MAX_COLUMNS,
   VERSION
@@ -451,53 +449,7 @@ describe('Super Importer: Save as Map and Use a Saved Map', () => {
   });
 });
 
-describe("Super Importer's Check Columns drawn by the Mapper", () => {
-  const file = [
-    { key: 'Email', source: 'Email', target: 'Record.Email', guessed: true, examples: [] },
-    { key: 'Notes', source: 'Notes', target: 'Ignore', transforms: [{ op: 'trim' }] },
-    { key: 'Org', source: 'Org', target: 'Record.AccountId', lookupField: 'Name' },
-    { key: 'Id', source: 'Id', target: 'Record.Id', lookupField: 'Id', blankClears: true }
-  ];
-
-  it('reads the columns as a map, guesses kept and Do Not Load left out', () => {
-    const map = fromImportColumns(file, 'Contact', ['Ignore']);
-    expect(map.to).toEqual({ kind: 'record', object: 'Contact' });
-    expect(map.columns).toEqual([
-      { source: 'Email', target: 'Record.Email', guessed: true },
-      { source: 'Org', target: 'Record.AccountId', lookupField: 'Name' },
-      { source: 'Id', target: 'Record.Id', blankClears: true }
-    ]);
-    // The Mapper reads it back with the guess still to check; what is stored leaves it out.
-    expect(parseMap(map).document.columns[0].guessed).toBe(true);
-    expect(JSON.parse(serialize(map)).columns[0].guessed).toBeUndefined();
-  });
-
-  it('writes the map back: a column it does not name is Do Not Load', () => {
-    const columns = toImportColumns(
-      file,
-      { columns: [{ source: 'notes', target: 'Record.Description', blankClears: true }] },
-      'Ignore'
-    );
-    expect(columns.map((column) => column.target)).toEqual([
-      'Ignore',
-      'Record.Description',
-      'Ignore',
-      'Ignore'
-    ]);
-    expect(columns[1]).toEqual({
-      key: 'Notes',
-      source: 'Notes',
-      target: 'Record.Description',
-      transforms: [],
-      lookupField: undefined,
-      blankClears: true,
-      guessed: false
-    });
-    expect(columns[0].guessed).toBe(false);
-  });
-});
-
-describe("Super Transformer's Apply a Map", () => {
+describe("Bulk Editor's Apply a Map", () => {
   const map = (columns, defaults = []) => ({
     version: 4,
     from: { kind: 'record', object: 'Contact' },
@@ -507,7 +459,7 @@ describe("Super Transformer's Apply a Map", () => {
   });
   const FIELDS = ['Title', 'Department', 'Description', 'AccountId'];
 
-  it('turns each column into the change Super Transformer makes', () => {
+  it('turns each column into the change Bulk Editor makes', () => {
     const result = toChanges(
       map(
         [

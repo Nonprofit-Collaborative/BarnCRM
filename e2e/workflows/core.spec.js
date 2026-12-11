@@ -59,7 +59,7 @@ test('Core: import a small contact list with the Super Importer', async ({
   data
 }, testInfo) => {
   test.slow();
-  skipUnlessInOrg(org, STAFF_APP, 'Import');
+  skipUnlessInOrg(org, STAFF_APP, 'Super_Importer');
   const lastName = data.marker;
   const fileName = `${lastName}.csv`;
   data.sweepPeople(lastName);
@@ -67,10 +67,10 @@ test('Core: import a small contact list with the Super Importer', async ({
     'stored import files',
     `SELECT Id FROM ContentDocument WHERE Title LIKE '${lastName}%'`
   );
-  data.sweep('import batch', `SELECT Id FROM Import_Batch__c WHERE File_Name__c = '${fileName}'`);
+  data.sweep('import batch', `SELECT Id FROM Data_Job__c WHERE File_Name__c = '${fileName}'`);
   data.sweep(
     'import rows',
-    `SELECT Id FROM Import_Row__c WHERE Import_Batch__r.File_Name__c = '${fileName}'`
+    `SELECT Id FROM Import_Row__c WHERE Data_Job__r.File_Name__c = '${fileName}'`
   );
 
   const csv = [
@@ -80,7 +80,7 @@ test('Core: import a small contact list with the Super Importer', async ({
     `Cy,${lastName},${lastName.toLowerCase()}.cy@example.org,Springfield,IL,62703`
   ].join('\n');
 
-  await sf.open(STAFF_APP, '/n/Import');
+  await sf.open(STAFF_APP, '/n/Super_Importer');
   const main = sf.main();
 
   // What You Are Importing: People and Organizations, the shipped contact list template.
@@ -140,7 +140,7 @@ test('Core: find a duplicate pair of households and merge them', async ({
   data
 }, testInfo) => {
   test.slow();
-  skipUnlessInOrg(org, ADMIN_APP, 'Duplicate_Matching');
+  skipUnlessInOrg(org, ADMIN_APP, 'Duplicate_Manager');
   const lastName = data.marker;
   data.sweepPeople(lastName);
   const household = api.recordTypeId('Account', 'Household');
@@ -174,7 +174,7 @@ test('Core: find a duplicate pair of households and merge them', async ({
   );
   data.track(twin);
 
-  await sf.open(ADMIN_APP, '/n/Duplicate_Matching');
+  await sf.open(ADMIN_APP, '/n/Duplicate_Manager');
   const main = sf.main();
   await main.locator('[data-id="scan-button"]').getByRole('button').click();
 
@@ -292,7 +292,7 @@ test('Core: add a History Fields row in the Custom Metadata manager, then archiv
 }, testInfo) => {
   test.slow();
   skipUnlessInOrg(org, ADMIN_APP, 'BarnCRM_Settings');
-  // History Fields: a row names one field Field History Keeper keeps. A seldom used field of a
+  // History Fields: a row names one field Field History and Restore keeps. A seldom used field of a
   // Core object, kept only while the row is active.
   const label = data.marker;
   const archive = () =>
@@ -325,9 +325,9 @@ test('Core: add a History Fields row in the Custom Metadata manager, then archiv
 
 const MATCH_SOURCE = 'Match_Source__mdt';
 
-/** Duplicate Matching, Matching Logic: the match source manager. */
+/** Duplicate Manager, Matching Logic: the match source manager. */
 async function openMatchingLogic(sf) {
-  await sf.open(ADMIN_APP, '/n/Duplicate_Matching');
+  await sf.open(ADMIN_APP, '/n/Duplicate_Manager');
   const main = sf.main();
   await main.getByRole('tab', { name: 'Matching Logic', exact: true }).click();
   const manager = main.locator(sf.names.tag('c-match-source-manager'));
@@ -342,14 +342,14 @@ async function turnOffMatchSource(sf, label) {
   await source.locator('[data-id="toggle"] label').first().click();
 }
 
-test('Core: add a match source in Duplicate Matching, then turn it off', async ({
+test('Core: add a match source in Duplicate Manager, then turn it off', async ({
   sf,
   org,
   api,
   data
 }, testInfo) => {
   test.slow();
-  skipUnlessInOrg(org, ADMIN_APP, 'Duplicate_Matching');
+  skipUnlessInOrg(org, ADMIN_APP, 'Duplicate_Manager');
   // A source on a field no record of the test fills (Contact's assistant phone), so it finds
   // nothing while it is on.
   const label = data.marker;
@@ -453,7 +453,7 @@ test('Core: load a document from a zip with Import Files, then undo the load', a
       .query(`SELECT ContentDocumentId FROM ContentDocumentLink WHERE LinkedEntityId = '${person}'`)
       .map((row) => row.ContentDocumentId);
   data.step('files loaded onto the person', () => api.remove(filesOnPerson()));
-  data.sweep('the load', `SELECT Id FROM Import_Batch__c WHERE File_Name__c = '${zipName}'`);
+  data.sweep('the load', `SELECT Id FROM Data_Job__c WHERE File_Name__c = '${zipName}'`);
 
   // A manifest naming one small text file and the person it goes on, made in the test.
   const zip = storedZip([
@@ -492,7 +492,7 @@ test('Core: load a document from a zip with Import Files, then undo the load', a
   );
 
   // Undo the load from Recent loads: type the number of files to confirm.
-  const job = api.one(`SELECT Id FROM Import_Batch__c WHERE File_Name__c = '${zipName}'`);
+  const job = api.one(`SELECT Id FROM Data_Job__c WHERE File_Name__c = '${zipName}'`);
   await panel.locator(`[data-id="${job.Id}"]`).getByRole('button').click();
   const confirm = panel.locator('[data-id="undo-confirm"]');
   await confirm.locator('[data-id="undo-text"] input').fill('1');

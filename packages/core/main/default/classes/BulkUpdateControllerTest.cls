@@ -68,7 +68,7 @@ private class BulkUpdateControllerTest {
 	@IsTest
 	static void bothPermissionsAreNeededAndFindSaysWhetherToOffer() {
 		System.runAs(TestUsers.admin()) {
-			User david = TestDataFactory.createUser('David', new List<String>{ 'BarnCRM_Find_And_Export' });
+			User david = TestDataFactory.createUser('David', new List<String>{ 'BarnCRM_Record_Finder_And_Export' });
 			System.runAs(david) {
 				System.Assert.isFalse(FindController.getPage().canBulkUpdate, 'Not offered');
 				BulkUpdateController.BulkUpdatePage page = BulkUpdateController.getPage(false);
@@ -93,17 +93,17 @@ private class BulkUpdateControllerTest {
 		}
 	}
 
-	/** Bulk Update and Bulk Delete each include Find and Export, no pair needed. */
+	/** Bulk Editor and Bulk Delete each include Find and Export, no pair needed. */
 	@IsTest
 	static void bulkUpdateOrBulkDeleteAloneIncludesFindAndExport() {
 		System.runAs(TestUsers.admin()) {
-			User ola = TestDataFactory.createUser('Ola', new List<String>{ 'BarnCRM_Bulk_Update' });
+			User ola = TestDataFactory.createUser('Ola', new List<String>{ 'BarnCRM_Bulk_Editor' });
 			User dee = TestDataFactory.createUser('Dee', new List<String>{ 'BarnCRM_Bulk_Delete' });
 			System.runAs(ola) {
 				System.Assert.isTrue(FindController.getPage().canBulkUpdate, 'Offered from Find');
 				System.Assert.isTrue(
 					BulkUpdateController.getPage(false).allowed,
-					'Bulk Update alone opens bulk update'
+					'Bulk Editor alone opens bulk update'
 				);
 			}
 			System.runAs(dee) {
@@ -115,7 +115,7 @@ private class BulkUpdateControllerTest {
 		}
 	}
 
-	/** The gap fix: BarnCRM Admin shows the Bulk Update tab, so it grants its controller. */
+	/** The gap fix: BarnCRM Admin shows the Bulk Editor tab, so it grants its controller. */
 	@IsTest
 	static void barnCrmAdminGrantsTheBulkUpdateController() {
 		System.runAs(TestUsers.admin()) {
@@ -140,9 +140,9 @@ private class BulkUpdateControllerTest {
 			noRollupTargets();
 			User bea = TestDataFactory.createUser(
 				'Bea',
-				new List<String>{ 'BarnCRM_Find_And_Export', 'BarnCRM_Bulk_Update' }
+				new List<String>{ 'BarnCRM_Record_Finder_And_Export', 'BarnCRM_Bulk_Editor' }
 			);
-			Import_Batch__c job;
+			Data_Job__c job;
 			System.runAs(bea) {
 				job = BulkUpdateService.createJob(BulkUpdateService.plan(VOLUNTEERS, SET_COORDINATOR), 1, 1);
 			}
@@ -154,7 +154,7 @@ private class BulkUpdateControllerTest {
 					ImportJournalService.failed('Contact', person.Id, 'A validation rule said no.')
 				}
 			);
-			update new Import_Batch__c(
+			update new Data_Job__c(
 				Id = job.Id,
 				Status__c = ImportBatchService.STATUS_COMPLETE,
 				Completed_At__c = Datetime.now(),
@@ -267,6 +267,34 @@ private class BulkUpdateControllerTest {
 			Test.stopTest();
 
 			System.Assert.areEqual(200, [SELECT COUNT() FROM Contact WHERE Title = 'Volunteer']);
+		}
+	}
+
+	@IsTest
+	static void startAndUndoAreRefusedWhileDataManagerIsOff() {
+		System.runAs(maria()) {
+			TestDataFactory.putSetting('Data_Manager_Enabled__c', false);
+			String off = BarnHelp.text(
+				'Core',
+				'Core_Feature_ToolOff',
+				new List<Object>{ FeatureController.nameOf(FeatureSwitchService.DATA_MANAGER) }
+			);
+			List<String> refused = new List<String>();
+
+			try {
+				BulkUpdateController.start(VOLUNTEERS, SET_COORDINATOR, 200);
+			} catch (AuraHandledException expected) {
+				refused.add(expected.getMessage());
+			}
+			try {
+				BulkUpdateController.undo(UserInfo.getUserId(), 200);
+			} catch (AuraHandledException expected) {
+				refused.add(expected.getMessage());
+			}
+
+			System.Assert.areEqual(new List<String>{ off, off }, refused, 'Both refused as the off panel says');
+			System.Assert.areEqual(200, [SELECT COUNT() FROM Contact WHERE Title = 'Volunteer'], 'Nothing changed');
+			System.Assert.isNotNull(BulkUpdateController.preview(VOLUNTEERS, SET_COORDINATOR), 'A preview still reads');
 		}
 	}
 }

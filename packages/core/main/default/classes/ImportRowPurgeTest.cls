@@ -20,14 +20,14 @@ private class ImportRowPurgeTest {
 	}
 
 	/** A batch with `ROWS` rows in the given status, its last pass completed the days ago given. */
-	private static Import_Batch__c batchOf(Import_Template__c template, String status, Integer daysAgo) {
-		Import_Batch__c batch = ImportTestDataFactory.batch(template);
+	private static Data_Job__c batchOf(Import_Template__c template, String status, Integer daysAgo) {
+		Data_Job__c batch = ImportTestDataFactory.batch(template);
 		List<Map<String, String>> values = new List<Map<String, String>>();
 		for (Integer i = 0; i < ROWS; i++) {
 			values.add(ImportTestDataFactory.donorRow('Ana', 'Row' + i, 'row' + i + '@example.org', null));
 		}
 		ImportTestDataFactory.rows(batch, values);
-		update new Import_Batch__c(
+		update new Data_Job__c(
 			Id = batch.Id,
 			Status__c = status,
 			Is_Dry_Run__c = ImportBatchService.STATUS_DRY_RUN_COMPLETE.equals(status),
@@ -41,7 +41,7 @@ private class ImportRowPurgeTest {
 		return [
 			SELECT COUNT()
 			FROM Import_Row__c
-			WHERE Import_Batch__c = :batchId
+			WHERE Data_Job__c = :batchId
 			WITH SYSTEM_MODE
 		];
 	}
@@ -69,10 +69,10 @@ private class ImportRowPurgeTest {
 	static void byDefaultCompleteImportsLoseTheirRowsAfterThirtyDays() {
 		System.runAs(TestUsers.admin()) {
 			Import_Template__c template = template();
-			Import_Batch__c old = batchOf(template, ImportBatchService.STATUS_COMPLETE, 40);
-			Import_Batch__c failed = batchOf(template, ImportBatchService.STATUS_FAILED, 40);
-			Import_Batch__c recent = batchOf(template, ImportBatchService.STATUS_COMPLETE, 10);
-			Import_Batch__c draft = batchOf(template, ImportBatchService.STATUS_DRAFT, null);
+			Data_Job__c old = batchOf(template, ImportBatchService.STATUS_COMPLETE, 40);
+			Data_Job__c failed = batchOf(template, ImportBatchService.STATUS_FAILED, 40);
+			Data_Job__c recent = batchOf(template, ImportBatchService.STATUS_COMPLETE, 10);
+			Data_Job__c draft = batchOf(template, ImportBatchService.STATUS_DRAFT, null);
 
 			Test.startTest();
 			RecordRetentionBatch.chain = false;
@@ -86,9 +86,9 @@ private class ImportRowPurgeTest {
 			Assert.areEqual(0, rowsOf(failed.Id), 'So are a failed commit\'s.');
 			Assert.areEqual(ROWS, rowsOf(recent.Id), 'Rows of a recent import are kept.');
 			Assert.areEqual(ROWS, rowsOf(draft.Id), 'Rows of an import never run are kept.');
-			Import_Batch__c kept = [
+			Data_Job__c kept = [
 				SELECT Rows_Created__c, Status__c
-				FROM Import_Batch__c
+				FROM Data_Job__c
 				WHERE Id = :old.Id
 			];
 			Assert.areEqual(ROWS, kept.Rows_Created__c, 'The import keeps its counts.');
@@ -100,12 +100,12 @@ private class ImportRowPurgeTest {
 	static void onceCompleteRemovesAtOnceButAPreviewAndAnOpenBatchKeepTheirRows() {
 		System.runAs(TestUsers.admin()) {
 			Import_Template__c template = template();
-			Import_Batch__c done = batchOf(template, ImportBatchService.STATUS_COMPLETE, 0);
-			Import_Batch__c undone = batchOf(template, ImportBatchService.STATUS_UNDONE, 0);
-			Import_Batch__c preview = batchOf(template, ImportBatchService.STATUS_DRY_RUN_COMPLETE, 10);
-			Import_Batch__c oldPreview = batchOf(template, ImportBatchService.STATUS_DRY_RUN_COMPLETE, 31);
-			Import_Batch__c trial = batchOf(template, ImportBatchService.STATUS_TRIAL_COMPLETE, 50);
-			Import_Batch__c retrying = batchOf(template, ImportBatchService.STATUS_RETRYING, 50);
+			Data_Job__c done = batchOf(template, ImportBatchService.STATUS_COMPLETE, 0);
+			Data_Job__c undone = batchOf(template, ImportBatchService.STATUS_UNDONE, 0);
+			Data_Job__c preview = batchOf(template, ImportBatchService.STATUS_DRY_RUN_COMPLETE, 10);
+			Data_Job__c oldPreview = batchOf(template, ImportBatchService.STATUS_DRY_RUN_COMPLETE, 31);
+			Data_Job__c trial = batchOf(template, ImportBatchService.STATUS_TRIAL_COMPLETE, 50);
+			Data_Job__c retrying = batchOf(template, ImportBatchService.STATUS_RETRYING, 50);
 			deleteRows(ImportBatchService.ROWS_ONCE_COMPLETE);
 
 			Test.startTest();
@@ -125,8 +125,8 @@ private class ImportRowPurgeTest {
 	static void ninetyDaysAndNeverAreHonoured() {
 		System.runAs(TestUsers.admin()) {
 			Import_Template__c template = template();
-			Import_Batch__c sixtyDays = batchOf(template, ImportBatchService.STATUS_COMPLETE, 60);
-			Import_Batch__c yearsAgo = batchOf(template, ImportBatchService.STATUS_COMPLETE, 4000);
+			Data_Job__c sixtyDays = batchOf(template, ImportBatchService.STATUS_COMPLETE, 60);
+			Data_Job__c yearsAgo = batchOf(template, ImportBatchService.STATUS_COMPLETE, 4000);
 			deleteRows(ImportBatchService.ROWS_NEVER);
 			runNow();
 			Assert.areEqual(ROWS, rowsOf(yearsAgo.Id), 'Never keeps every row, however old.');
@@ -169,8 +169,8 @@ private class ImportRowPurgeTest {
 		System.runAs(TestUsers.admin()) {
 			ImportEntityProcessors.noneForTest = true;
 			TestDataFactory.defaultSettings();
-			Import_Batch__c batch = batchOf(template(), ImportBatchService.STATUS_COMPLETE, 0);
-			update new Import_Batch__c(
+			Data_Job__c batch = batchOf(template(), ImportBatchService.STATUS_COMPLETE, 0);
+			update new Data_Job__c(
 				Id = batch.Id,
 				Is_Dry_Run__c = false,
 				Started_At__c = Datetime.now().addMinutes(-5),
@@ -179,12 +179,12 @@ private class ImportRowPurgeTest {
 				Undo_Deadline__c = Datetime.now().addDays(30)
 			);
 			Contact created = TestDataFactory.person(
-				new Contact(FirstName = 'Ana', LastName = 'Ramirez', Created_By_Import_Batch__c = batch.Id)
+				new Contact(FirstName = 'Ana', LastName = 'Ramirez', Created_By_Data_Job__c = batch.Id)
 			);
 			Contact updated = TestDataFactory.person(new Contact(LastName = 'Okafor', MailingCity = 'Portland'));
 			insert new List<Contact>{ created, updated };
 			created = [SELECT Id, AccountId FROM Contact WHERE Id = :created.Id];
-			update new Account(Id = created.AccountId, Created_By_Import_Batch__c = batch.Id);
+			update new Account(Id = created.AccountId, Created_By_Data_Job__c = batch.Id);
 			ImportJournalService.write(
 				batch.Id,
 				ImportJournalService.PHASE_COMMIT,
@@ -213,7 +213,7 @@ private class ImportRowPurgeTest {
 			Assert.areEqual('Salem', [SELECT MailingCity FROM Contact WHERE Id = :updated.Id].MailingCity, 'Put back.');
 			Assert.areEqual(
 				ImportBatchService.STATUS_UNDONE,
-				[SELECT Status__c FROM Import_Batch__c WHERE Id = :batch.Id].Status__c,
+				[SELECT Status__c FROM Data_Job__c WHERE Id = :batch.Id].Status__c,
 				'The undo finished without the rows.'
 			);
 		}
@@ -222,8 +222,8 @@ private class ImportRowPurgeTest {
 	@IsTest
 	static void aBatchWhoseRowsWereRemovedCannotRunAgain() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c batch = batchOf(template(), ImportBatchService.STATUS_DRY_RUN_COMPLETE, 100);
-			delete [SELECT Id FROM Import_Row__c WHERE Import_Batch__c = :batch.Id];
+			Data_Job__c batch = batchOf(template(), ImportBatchService.STATUS_DRY_RUN_COMPLETE, 100);
+			delete [SELECT Id FROM Import_Row__c WHERE Data_Job__c = :batch.Id];
 
 			String refused;
 			Test.startTest();
@@ -241,11 +241,11 @@ private class ImportRowPurgeTest {
 	@IsTest
 	static void rowsThatCannotBeDeletedAreLoggedOncePerChunkAndTheJobFinishes() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c old = batchOf(template(), ImportBatchService.STATUS_COMPLETE, 100);
+			Data_Job__c old = batchOf(template(), ImportBatchService.STATUS_COMPLETE, 100);
 			List<Import_Row__c> rows = [
 				SELECT Id
 				FROM Import_Row__c
-				WHERE Import_Batch__c = :old.Id
+				WHERE Data_Job__c = :old.Id
 			];
 			// Gone before the chunk runs, so every delete in it is refused.
 			delete rows;

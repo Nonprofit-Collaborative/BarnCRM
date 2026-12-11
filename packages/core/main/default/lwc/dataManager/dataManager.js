@@ -1,17 +1,16 @@
 import { LightningElement, wire } from 'lwc';
 import { CurrentPageReference, NavigationMixin } from 'lightning/navigation';
 import canManageSettings from '@salesforce/customPermission/Manage_BarnCRM_Settings';
-import canFind from '@salesforce/customPermission/Find_And_Export_Records';
+import canFind from '@salesforce/customPermission/Record_Finder_And_Export';
 import canBulkUpdate from '@salesforce/customPermission/Bulk_Update_Records';
 import canBulkDelete from '@salesforce/customPermission/Bulk_Delete_Records';
 import canReviewDuplicates from '@salesforce/customPermission/Review_Duplicate_Suggestions';
 import canManageMetadata from '@salesforce/customPermission/Manage_BarnCRM_Metadata';
-import canManageArchive from '@salesforce/customPermission/Manage_Archive';
 import getMappings from '@salesforce/apex/DataManagerController.getMappings';
 import findToolStateKey from '@salesforce/apex/DataManagerController.findToolStateKey';
 import orgOptimizerInstalled from '@salesforce/apex/DataManagerController.orgOptimizerInstalled';
 import panelStateKey from '@salesforce/apex/DataManagerController.panelStateKey';
-import canViewArchive from '@salesforce/apex/ArchiveController.canViewArchive';
+import getToolLinks from '@salesforce/apex/DataManagerController.getToolLinks';
 import BarnConfirmModal from 'c/barnConfirmModal';
 
 import UNEXPECTED_ERROR from '@salesforce/label/c.Core_UnexpectedError';
@@ -43,23 +42,24 @@ import RECYCLE_BIN from '@salesforce/label/c.Core_DataManager_RecycleBin';
 import DATA_IMPORT_WIZARD from '@salesforce/label/c.Core_DataManager_DataImportWizard';
 import { helpText, isHelpLoaded, loadHelp } from 'c/barnHelpText';
 import { iconFor } from 'c/barnIcons';
+import { toolIsOn } from 'c/toolOffPanel';
 import { matchTasks } from 'c/dataManagerTasks';
 import { tabPageReference } from 'c/barnTabs';
 
 /** The tabs the tiles open, by API name. */
 const TABS = {
-  import: 'Import',
-  find: 'Find',
-  // The Grid shows in the Find tab, chosen by the page's view state.
-  grid: 'Find',
-  // Super Transformer on the tab that kept the Bulk Update API name.
-  update: 'Bulk_Update',
-  optimizer: 'Data_Hygiene',
-  duplicates: 'Duplicate_Matching',
-  delete: 'Find'
+  import: 'Super_Importer',
+  find: 'Record_Finder',
+  // Bulk Editor on the tab that kept the Bulk Editor API name.
+  update: 'Bulk_Editor',
+  optimizer: 'Org_Optimizer',
+  duplicates: 'Duplicate_Manager',
+  delete: 'Record_Finder'
 };
 /** The tiles whose tool opens on this page, in place of the hub, with a way back. */
-const PANELS = ['backup', 'archive', 'archived', 'files', 'maps'];
+const PANELS = ['files', 'maps'];
+/** Where a module's tool tile shows when it names no group. */
+const LINK_GROUP = 'findChange';
 /** The tiles that open Find for a bulk tool, and the tool Find's note names. */
 const BULK_TOOLS = { delete: 'delete' };
 
@@ -102,7 +102,7 @@ const SALESFORCE_TILES = [
 
 /**
  * The Data Manager tab (admin guide data-manager.md), built on the UX kit: a hub of tool tiles
- * in groups, the import templates, every data job with its undo (c-data-job-history), and tiles
+ * in groups, the import templates, Job History with each data job's undo (c-job-history), and tiles
  * for Salesforce's own export, Recycle Bin and Data Import Wizard. Each tool keeps its own
  * permission check; the tiles only hide what the tool would refuse. Delete Many Records is last,
  * alone in the Careful group, and first shows in a confirmation box that the records go to the
@@ -110,9 +110,18 @@ const SALESFORCE_TILES = [
  * Update are in no app's navigation, so these tiles are how they are reached. Above the tiles,
  * What Do You Want to Do? matches a typed task to the tile that does it (the task
  * table is the framework-free c/dataManagerTasks).
+ *
+ * Tools an installed module adds (Backup Sets, Archive Rules, Archived Records) come from the
+ * server as links (`ToolLinkProvider`): each tile opens the tab the tool lives on, with its
+ * panel as page state, so this page embeds no module component.
  */
 export default class DataManager extends NavigationMixin(LightningElement) {
   helpReady = isHelpLoaded('Core');
+  /** True while Data Manager is turned off in BarnCRM Settings: the page shows the off panel. */
+  toolOff = false;
+
+  /** The tools installed modules add, each opening the tab it lives on. */
+  toolLinks = [];
 
   connectedCallback() {
     if (!this.helpReady) {
@@ -120,6 +129,17 @@ export default class DataManager extends NavigationMixin(LightningElement) {
         this.helpReady = true;
       });
     }
+    toolIsOn('DataManager').then((on) => {
+      this.toolOff = !on;
+    });
+    getToolLinks()
+      .then((links) => {
+        this.toolLinks = Array.isArray(links) ? links : [];
+      })
+      .catch(() => {
+        // A module tool that cannot be listed leaves its tile out; Core's tools still show.
+        this.toolLinks = [];
+      });
   }
 
   labels = {
@@ -159,18 +179,6 @@ export default class DataManager extends NavigationMixin(LightningElement) {
 
   /** The tool open on this page in place of the hub (PANELS), or undefined. */
   panel;
-
-  get showBackup() {
-    return this.panel === 'backup';
-  }
-
-  get showArchive() {
-    return this.panel === 'archive';
-  }
-
-  get showArchived() {
-    return this.panel === 'archived';
-  }
 
   get showFiles() {
     return this.panel === 'files';
@@ -250,7 +258,7 @@ export default class DataManager extends NavigationMixin(LightningElement) {
     this.openPanelFromState();
   }
 
-  /** A link such as Org Optimizer's View Archived Records opens its panel in place of the hub. */
+  /** A link that names one of this page's panels (Import Files, Saved Maps) opens it in place of the hub. */
   openPanelFromState() {
     const wanted = this.panelKey && this.pageState ? this.pageState[this.panelKey] : undefined;
     if (wanted && PANELS.includes(wanted)) {
@@ -258,12 +266,16 @@ export default class DataManager extends NavigationMixin(LightningElement) {
     }
   }
 
-  /** Archived Records shows to BarnCRM Admin and BarnCRM Archive Admin holders. */
-  archiveViewable = false;
+  /** The module tool tiles for one group of the hub. */
+  linkTiles(groupName) {
+    return this.toolLinks
+      .filter((link) => (link.groupName || LINK_GROUP) === groupName)
+      .map((link) => tile(link.name, link.label, link.description, link.iconName));
+  }
 
-  @wire(canViewArchive)
-  wiredCanViewArchive({ data }) {
-    this.archiveViewable = data === true;
+  /** The module tool a tile name opens, or undefined for one of Core's own tiles. */
+  linkFor(name) {
+    return this.toolLinks.find((link) => link.name === name);
   }
 
   /** The Org Optimizer card shows only once the Org Optimizer module is installed. */
@@ -283,7 +295,7 @@ export default class DataManager extends NavigationMixin(LightningElement) {
           'import',
           IMPORT_TITLE,
           helpText('Core', 'Core_DataManager_ImportText'),
-          iconFor('Import')
+          iconFor('Super_Importer')
         )
       );
       // Import Files: documents from a zip into Files, as every import, for admins.
@@ -308,58 +320,24 @@ export default class DataManager extends NavigationMixin(LightningElement) {
     const findChange = [];
     if (canFind) {
       findChange.push(
-        tile('find', FIND_TITLE, helpText('Core', 'Core_DataManager_FindText'), iconFor('Find'))
-      );
-      findChange.push(
         tile(
-          'grid',
-          helpText('Core', 'Core_DataManager_GridTitle'),
-          helpText('Core', 'Core_DataManager_GridText'),
-          iconFor('Find')
-        )
-      );
-      // Backup Sets: an administrator's tool, as restoring is an import.
-      if (canManageSettings) {
-        findChange.push(
-          tile(
-            'backup',
-            helpText('Core', 'Core_DataManager_BackupTitle'),
-            helpText('Core', 'Core_DataManager_BackupText'),
-            'standard:database'
-          )
-        );
-      }
-      // Archive Rules: BarnCRM Admin or BarnCRM Archive Admin. They delete, so
-      // they need Bulk Delete Records too.
-      if ((canManageSettings || canManageArchive) && canBulkDelete) {
-        findChange.push(
-          tile(
-            'archive',
-            helpText('Core', 'Core_ArchiveRules_Title'),
-            helpText('Core', 'Core_DataManager_ArchiveText'),
-            'standard:shipment'
-          )
-        );
-      }
-    }
-    // Archived Records: the big object's rows, for holders of its grant.
-    if (this.archiveViewable) {
-      findChange.push(
-        tile(
-          'archived',
-          helpText('Core', 'Core_ArchiveViewer_Title'),
-          helpText('Core', 'Core_DataManager_ArchivedText'),
-          'standard:record_lookup'
+          'find',
+          FIND_TITLE,
+          helpText('Core', 'Core_DataManager_FindText'),
+          iconFor('Record_Finder')
         )
       );
     }
+    // Modules' tools (Backup Sets, Archive Rules, Archived Records), each shown only to
+    // someone the tool lets in, as the server decides.
+    findChange.push(...this.linkTiles('findChange'));
     if (canBulkUpdate) {
       findChange.push(
         tile(
           'update',
           UPDATE_TITLE,
           helpText('Core', 'Core_DataManager_UpdateText'),
-          iconFor('Bulk_Update')
+          iconFor('Bulk_Editor')
         )
       );
     }
@@ -370,18 +348,18 @@ export default class DataManager extends NavigationMixin(LightningElement) {
           'optimizer',
           OPTIMIZER_TITLE,
           helpText('Core', 'Core_DataManager_OptimizerText'),
-          iconFor('Data_Hygiene')
+          iconFor('Org_Optimizer')
         )
       );
     }
-    // The permissions the Duplicate Matching tab itself shows to.
+    // The permissions the Duplicate Manager tab itself shows to.
     if (canManageSettings || canReviewDuplicates || canManageMetadata) {
       check.push(
         tile(
           'duplicates',
           DUPLICATES_TITLE,
           helpText('Core', 'Core_DataManager_DuplicatesText'),
-          iconFor('Duplicate_Matching')
+          iconFor('Duplicate_Manager')
         )
       );
     }
@@ -397,6 +375,8 @@ export default class DataManager extends NavigationMixin(LightningElement) {
         )
       );
     }
+    bringIn.push(...this.linkTiles('bringIn'));
+    check.push(...this.linkTiles('check'));
     return [
       { name: 'bringIn', label: GROUP_BRING_IN, tiles: bringIn },
       { name: 'findChange', label: GROUP_FIND_CHANGE, tiles: findChange },
@@ -450,6 +430,12 @@ export default class DataManager extends NavigationMixin(LightningElement) {
       this.panel = name;
       return;
     }
+    const link = this.linkFor(name);
+    if (link) {
+      const state = link.panel && this.panelKey ? { [this.panelKey]: link.panel } : undefined;
+      this[NavigationMixin.Navigate](await tabPageReference(link.tabName, state));
+      return;
+    }
     if (!TABS[name]) {
       return;
     }
@@ -470,10 +456,6 @@ export default class DataManager extends NavigationMixin(LightningElement) {
     // The bulk tiles open Find with a note saying where the bulk tool is.
     if (BULK_TOOLS[name] && this.toolStateKey) {
       state = { [this.toolStateKey]: BULK_TOOLS[name] };
-    }
-    // The Grid tile opens Find's tab on the Grid view: the view key is the tool key's sibling.
-    if (name === 'grid' && this.toolStateKey) {
-      state = { [this.toolStateKey.replace(/tool$/, 'view')]: 'grid' };
     }
     this[NavigationMixin.Navigate](await tabPageReference(TABS[name], state));
   }

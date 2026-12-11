@@ -1,0 +1,176 @@
+<template>
+    <template lwc:if={helpReady}>
+  <lightning-card title={labels.title} icon-name="custom:custom89">
+    <div class="slds-var-p-horizontal_medium slds-is-relative">
+      <template lwc:if={showSpinner}>
+        <lightning-spinner alternative-text={labels.loading} size="small" data-id="loading"></lightning-spinner>
+      </template>
+
+      <template lwc:if={errorMessage}>
+        <c-barn-notice variant="error" message={errorMessage} data-id="error-message" class="slds-show slds-var-m-bottom_small"></c-barn-notice>
+      </template>
+
+      <template lwc:if={noServices}>
+        <c-barn-empty-state illustration="setup" heading={labels.noServices} data-id="no-services"></c-barn-empty-state>
+      </template>
+
+      <template lwc:if={session}>
+        <div data-id="session" class="slds-var-m-bottom_small">
+          <p class="slds-text-heading_small" data-id="session-heading">{session.heading}</p>
+          <p class="slds-text-body_small slds-text-color_weak" data-id="session-roster">{session.roster}</p>
+          <template lwc:if={session.cancelled}>
+            <c-barn-notice
+              variant="warning"
+              message={labels.sessionCancelled}
+              class="slds-show slds-var-m-top_x-small"
+              data-id="session-cancelled"
+            ></c-barn-notice>
+          </template>
+        </div>
+      </template>
+
+      <template lwc:if={hasServices}>
+        <div lwc:if={showPickers} class="slds-grid slds-wrap slds-gutters_x-small slds-var-m-bottom_small">
+          <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+            <lightning-combobox
+              data-id="service"
+              label={labels.service}
+              value={log.serviceId}
+              options={serviceOptions}
+              disabled={controlsDisabled}
+              onchange={handleServiceChange}
+            ></lightning-combobox>
+          </div>
+          <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+            <lightning-input
+              data-id="date"
+              type="date"
+              label={labels.date}
+              value={log.deliveryDate}
+              disabled={controlsDisabled}
+              onchange={handleDateChange}
+            ></lightning-input>
+          </div>
+        </div>
+
+        <template lwc:if={isEmpty}>
+          <c-barn-empty-state illustration="no-data" heading={labels.empty} data-id="empty"></c-barn-empty-state>
+        </template>
+
+        <template lwc:if={showHeader}>
+          <div class="slds-grid slds-gutters_x-small slds-show_medium slds-text-title_bold" data-id="header">
+            <div class="slds-col slds-size_1-of-2"></div>
+            <div class="slds-col slds-size_1-of-4">{labels.attendance}</div>
+            <div class="slds-col slds-size_1-of-4">{quantityLabel}</div>
+          </div>
+        </template>
+
+        <ul class="slds-has-dividers_bottom-space">
+          <template for:each={rows} for:item="row">
+            <li key={row.key} class="slds-item" data-id="row" data-key={row.key}>
+              <div class="slds-grid slds-wrap slds-gutters_x-small slds-grid_vertical-align-end">
+                <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                  <p class="slds-text-heading_small" data-id="person">{row.personName}</p>
+                </div>
+                <template lwc:if={canEdit}>
+                  <div class="slds-col slds-size_2-of-3 slds-medium-size_1-of-4">
+                    <lightning-combobox
+                      data-id="attendance"
+                      data-key={row.key}
+                      label={row.attendanceFor}
+                      variant="label-hidden"
+                      value={row.attendance}
+                      options={row.options}
+                      disabled={controlsDisabled}
+                      onchange={handleAttendanceChange}
+                    ></lightning-combobox>
+                  </div>
+                  <div class="slds-col slds-size_1-of-3 slds-medium-size_1-of-4">
+                    <lightning-input
+                      data-id="quantity"
+                      data-key={row.key}
+                      type="number"
+                      label={row.quantityFor}
+                      variant="label-hidden"
+                      min="0"
+                      step="0.01"
+                      value={row.quantity}
+                      disabled={row.quantityDisabled}
+                      onchange={handleQuantityChange}
+                    ></lightning-input>
+                  </div>
+                </template>
+                <template lwc:else>
+                  <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-2">
+                    <p data-id="recorded" class="slds-text-body_regular">{row.attendance} {row.quantity}</p>
+                  </div>
+                </template>
+              </div>
+            </li>
+          </template>
+        </ul>
+
+        <template lwc:if={moreThanShown}>
+          <p data-id="more" class="slds-text-body_small slds-text-color_weak">{labels.moreThanShown}</p>
+        </template>
+
+        <div role="status" data-id="result" class="slds-var-m-vertical_small">{resultMessage}</div>
+
+        <template lwc:if={canEdit}>
+          <div class="slds-grid slds-wrap slds-grid_align-end slds-grid_vertical-align-center slds-var-m-bottom_small">
+            <template lwc:if={unsavedText}>
+              <p data-id="unsaved" class="slds-text-body_small slds-text-color_weak slds-var-m-right_small">
+                {unsavedText}
+              </p>
+            </template>
+            <lightning-button
+              data-id="mark-all-present"
+              label={labels.markAllPresent}
+              disabled={controlsDisabled}
+              onclick={handleMarkAllPresent}
+              class="slds-var-m-right_x-small"
+            ></lightning-button>
+            <lightning-button
+              data-id="save"
+              variant="brand"
+              label={labels.save}
+              disabled={controlsDisabled}
+              onclick={handleSave}
+            ></lightning-button>
+          </div>
+        </template>
+
+        <template lwc:if={showCounts}>
+          <div class="slds-box slds-var-m-bottom_small" data-id="counts">
+            <p class="slds-text-body_regular" data-id="counted">{countedText}</p>
+            <template lwc:if={canCount}>
+              <div class="slds-grid slds-grid_vertical-align-end slds-gutters_x-small">
+                <div class="slds-col slds-size_2-of-3">
+                  <lightning-input
+                    data-id="count-input"
+                    type="number"
+                    min="0"
+                    step="1"
+                    label={labels.countInput}
+                    value={countDraft}
+                    disabled={controlsDisabled}
+                    onchange={handleCountChange}
+                  ></lightning-input>
+                </div>
+                <div class="slds-col slds-size_1-of-3">
+                  <lightning-button
+                    data-id="add-count"
+                    label={labels.addCount}
+                    disabled={addCountDisabled}
+                    onclick={handleAddCount}
+                  ></lightning-button>
+                </div>
+              </div>
+            </template>
+          </div>
+        </template>
+      </template>
+    </div>
+  </lightning-card>
+    </template>
+</template>

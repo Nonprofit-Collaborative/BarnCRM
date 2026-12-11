@@ -10,14 +10,17 @@ usually means a note somewhere nobody reads.
 
 BarnCRM gives each person three email boxes, personal, work and alternate, and one
 choice: which of them you write to. Whatever you choose is copied into the ordinary email
-box on the person, so every mailing, every acknowledgment and every list view sends to the
+box on the person, so every mailing, every thank-you and every list view sends to the
 right address without anybody having to remember which one it was.
 
 ## How to Turn It On
 
-There is nothing to switch on and nothing to set up in Salesforce Setup. The three email
-boxes and the choice arrive with Core and are on the person's page as soon as it is
-installed.
+There is nothing to set up in Salesforce Setup. The three email boxes and the choice arrive
+with Core and are on the person's page as soon as it is installed. The copying belongs to the
+**Preferred Email** feature, which on a new install is off until you turn it on: tick
+**Turn on preferred email** in **BarnCRM Settings**, **People and Households**, and save (or
+leave it ticked in Start BarnCRM); untick it to turn it off again. See
+[BarnCRM Settings](barncrm-settings.md#turn-on-switches).
 
 If you never fill any of them in, nothing changes: the ordinary email box keeps whatever
 you type in it, exactly as it did before. The copying only starts on a person once you have
@@ -30,11 +33,11 @@ copy row off only if you want the ordinary email box left exactly as typed.
 
 Who can do what comes from the permission set somebody already holds:
 
-| Permission set | What they can do with the three addresses |
+| Role | What they can do with the three addresses |
 |---|---|
 | BarnCRM Admin | Read and change all three addresses and the choice |
-| BarnCRM Staff | Read and change all three addresses and the choice |
-| BarnCRM Read Only | Read them, change nothing |
+| Team Member | Read and change all three addresses and the choice |
+| Read Only | Read them, change nothing |
 
 ## A Five-Minute Walkthrough
 

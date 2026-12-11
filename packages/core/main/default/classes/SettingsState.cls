@@ -1,14 +1,14 @@
 /**
  * The org's run state: last runs, summaries, watermarks and setup markers. Not settings: nobody chooses them and they describe only this
- * org, so they are rows of `Nightly_Job__c` with `Kind__c` State, Name the key, and the value in
+ * org, so they are rows of `BarnCRM_State__c` with `Kind__c` State, Name the key, and the value in
  * `Value__c` as a JSON literal, written synchronously in system mode by BarnCRM code.
  *
  * A key's row is read the first time the key is asked for, once per transaction, and a key with
  * no row is remembered as such: only the keys a transaction uses are read, never every row with
  * its long value (P-06). A key that has no row reads as null.
  *
- * A module's keys are `Prefix.Name` (`moduleKey`), the prefix from its `Setting_Module__mdt`
- * record. `lockOrCreate` gives a module a run lock on one row.
+ * A module's keys are `Prefix.Name` (`moduleKey`), the prefix being its
+ * catalog name (`BarnCRM_Module__mdt`). `lockOrCreate` gives a module a run lock on one row.
  */
 @NamespaceAccessible
 public without sharing class SettingsState {
@@ -48,12 +48,12 @@ public without sharing class SettingsState {
 	private static final String CORE_FLAG = 'match_keys_filled__c';
 
 	/** The rows read so far, by normalized key. */
-	private static Map<String, Nightly_Job__c> rowsByKey = new Map<String, Nightly_Job__c>();
+	private static Map<String, BarnCRM_State__c> rowsByKey = new Map<String, BarnCRM_State__c>();
 	/** Every normalized key already looked for, found or not, so a miss is not read again. */
 	private static Set<String> looked = new Set<String>();
 
 	/**
-	 * A module's state key: its registry record's `Key_Prefix__c`, a dot, and the name (such as
+	 * A module's state key: its catalog name, a dot, and the name (such as
 	 * `Rollups.Last_Run_Started__c`), so no two modules share a row.
 	 */
 	@NamespaceAccessible
@@ -101,7 +101,7 @@ public without sharing class SettingsState {
 	/** The value stored under the key (Boolean, Decimal, String...), or null. */
 	@NamespaceAccessible
 	public static Object get(String key) {
-		Nightly_Job__c row = row(key);
+		BarnCRM_State__c row = row(key);
 		return row == null ? null : SettingStore.parse(row.Value__c);
 	}
 
@@ -141,11 +141,11 @@ public without sharing class SettingsState {
 			return;
 		}
 		read(values.keySet());
-		List<Nightly_Job__c> changed = new List<Nightly_Job__c>();
+		List<BarnCRM_State__c> changed = new List<BarnCRM_State__c>();
 		for (String key : values.keySet()) {
-			Nightly_Job__c row = rowsByKey.get(normalized(key));
+			BarnCRM_State__c row = rowsByKey.get(normalized(key));
 			if (row == null) {
-				row = new Nightly_Job__c(Name = key.trim().left(NAME_LIMIT), Kind__c = KIND_STATE);
+				row = new BarnCRM_State__c(Name = key.trim().left(NAME_LIMIT), Kind__c = KIND_STATE);
 			}
 			row.Value__c = SettingStore.toJson(values.get(key));
 			rowsByKey.put(normalized(key), row);
@@ -165,15 +165,15 @@ public without sharing class SettingsState {
 			names.add(key.trim());
 		}
 		// A locking query cannot be ordered, so of two rows for one key the newer is kept here.
-		Map<String, Nightly_Job__c> locked = new Map<String, Nightly_Job__c>();
-		for (Nightly_Job__c row : [
+		Map<String, BarnCRM_State__c> locked = new Map<String, BarnCRM_State__c>();
+		for (BarnCRM_State__c row : [
 			SELECT Id, Name, Value__c, LastModifiedDate
-			FROM Nightly_Job__c
+			FROM BarnCRM_State__c
 			WHERE Kind__c = :KIND_STATE AND Name IN :names
 			WITH SYSTEM_MODE
 			FOR UPDATE
 		]) {
-			Nightly_Job__c kept = locked.get(normalized(row.Name));
+			BarnCRM_State__c kept = locked.get(normalized(row.Name));
 			Boolean newer =
 				kept == null ||
 				row.LastModifiedDate > kept.LastModifiedDate ||
@@ -210,12 +210,12 @@ public without sharing class SettingsState {
 	/** Forgets the rows read, so the next read comes from the database. */
 	@NamespaceAccessible
 	public static void clearCache() {
-		rowsByKey = new Map<String, Nightly_Job__c>();
+		rowsByKey = new Map<String, BarnCRM_State__c>();
 		looked = new Set<String>();
 	}
 
 	/** The key's row, read on the first ask in this transaction, or null when it has none. */
-	private static Nightly_Job__c row(String key) {
+	private static BarnCRM_State__c row(String key) {
 		read(new Set<String>{ key });
 		return rowsByKey.get(normalized(key));
 	}
@@ -234,9 +234,9 @@ public without sharing class SettingsState {
 		if (names.isEmpty()) {
 			return;
 		}
-		for (Nightly_Job__c found : [
+		for (BarnCRM_State__c found : [
 			SELECT Id, Name, Value__c
-			FROM Nightly_Job__c
+			FROM BarnCRM_State__c
 			WHERE Kind__c = :KIND_STATE AND Name IN :names
 			WITH SYSTEM_MODE
 			ORDER BY LastModifiedDate DESC, Id DESC

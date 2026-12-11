@@ -25,7 +25,7 @@ private class ImportSeveralObjectsTest {
 	private static final Integer REPEATS = 60;
 
 	private static Import_Template__c template;
-	private static Import_Batch__c batch;
+	private static Data_Job__c batch;
 
 	// A store value lasts one transaction, so every test method's transaction sets the settings.
 	static {
@@ -92,7 +92,7 @@ private class ImportSeveralObjectsTest {
 		return [
 			SELECT Row_Number__c, Status__c, Error_Message__c, Gift_Id__c
 			FROM Import_Row__c
-			WHERE Import_Batch__c = :batch.Id
+			WHERE Data_Job__c = :batch.Id
 			WITH SYSTEM_MODE
 			ORDER BY Row_Number__c
 		];
@@ -336,7 +336,7 @@ private class ImportSeveralObjectsTest {
 				);
 				Assert.areEqual(
 					0,
-					[SELECT COUNT() FROM Import_Journal__c WHERE Import_Batch__c = :batch.Id],
+					[SELECT COUNT() FROM Import_Journal__c WHERE Data_Job__c = :batch.Id],
 					'Nothing is journaled.'
 				);
 			}
@@ -390,7 +390,7 @@ private class ImportSeveralObjectsTest {
 						row('Org 1', null, ana.Id, 'Volunteer')
 					}
 				);
-				update new Import_Batch__c(
+				update new Data_Job__c(
 					Id = batch.Id,
 					Is_Dry_Run__c = false,
 					Status__c = ImportBatchService.STATUS_COMMITTING,
@@ -400,7 +400,7 @@ private class ImportSeveralObjectsTest {
 				);
 				batch = ImportBatchSelector.selectById(batch.Id);
 				chunk(2, 4, false);
-				update new Import_Batch__c(
+				update new Data_Job__c(
 					Id = batch.Id,
 					Status__c = ImportBatchService.STATUS_COMPLETE,
 					Completed_At__c = Datetime.now()
@@ -462,7 +462,7 @@ private class ImportSeveralObjectsTest {
 
 	/** The batch as a commit sees it, so its undo can run. */
 	private static void committing() {
-		update new Import_Batch__c(
+		update new Data_Job__c(
 			Id = batch.Id,
 			Is_Dry_Run__c = false,
 			Status__c = ImportBatchService.STATUS_COMMITTING,
@@ -474,7 +474,7 @@ private class ImportSeveralObjectsTest {
 	}
 
 	private static void undo() {
-		update new Import_Batch__c(
+		update new Data_Job__c(
 			Id = batch.Id,
 			Status__c = ImportBatchService.STATUS_COMPLETE,
 			Completed_At__c = Datetime.now()
@@ -510,7 +510,7 @@ private class ImportSeveralObjectsTest {
 				Import_Row__c failed = [
 					SELECT Id, Status__c, Loaded_Records_JSON__c
 					FROM Import_Row__c
-					WHERE Import_Batch__c = :batch.Id
+					WHERE Data_Job__c = :batch.Id
 					WITH SYSTEM_MODE
 				];
 				Assert.areEqual('Rejected', failed.Status__c, 'The affiliation failed.');
@@ -566,7 +566,7 @@ private class ImportSeveralObjectsTest {
 				// A retry's fixed rows, numbered after the import's own, each naming its
 				// rejected row in the exceptions file's Row column.
 				Decimal after = count + 1;
-				update as system new Import_Batch__c(Id = batch.Id, Retry_After_Row__c = after);
+				update as system new Data_Job__c(Id = batch.Id, Retry_After_Row__c = after);
 				List<Import_Row__c> fixedRows = new List<Import_Row__c>();
 				for (Integer i = 0; i < count; i++) {
 					// A role each: the affiliation guard refuses two that overlap for the same
@@ -575,7 +575,7 @@ private class ImportSeveralObjectsTest {
 					fixedRow.put(Label.Core_Import_ResultsRow, String.valueOf(i + 2));
 					fixedRows.add(
 						new Import_Row__c(
-							Import_Batch__c = batch.Id,
+							Data_Job__c = batch.Id,
 							Row_Number__c = after + i + 1,
 							Raw_Values_JSON__c = JSON.serialize(fixedRow),
 							Status__c = ImportRowProcessor.STATUS_PENDING
@@ -601,7 +601,7 @@ private class ImportSeveralObjectsTest {
 				for (Import_Row__c r : [
 					SELECT Row_Number__c, Status__c, Error_Message__c
 					FROM Import_Row__c
-					WHERE Import_Batch__c = :batch.Id AND Row_Number__c > :after
+					WHERE Data_Job__c = :batch.Id AND Row_Number__c > :after
 					WITH SYSTEM_MODE
 					ORDER BY Row_Number__c
 					LIMIT 4
@@ -637,7 +637,7 @@ private class ImportSeveralObjectsTest {
 
 				Test.startTest();
 				update as system new Import_Row__c(
-					Id = [SELECT Id FROM Import_Row__c WHERE Import_Batch__c = :batch.Id]
+					Id = [SELECT Id FROM Import_Row__c WHERE Data_Job__c = :batch.Id]
 					.Id,
 					Raw_Values_JSON__c = JSON.serialize(queryRow(0, ana.Id, 'Member'))
 				);

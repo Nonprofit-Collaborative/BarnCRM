@@ -29,7 +29,7 @@ const RESULT = {
   fieldLabel: 'Department',
   deletable: false,
   incomplete: false,
-  findUrl: '/lightning/n/Find?c__object=Contact',
+  findUrl: '/lightning/n/Record_Finder?c__object=Contact',
   references: [
     {
       kind: 'importMapping',
@@ -56,7 +56,7 @@ const RESULT = {
       recordId: 'a02000000000001',
       parts: ['Columns'],
       breaks: 'Find refuses.',
-      editUrl: '/lightning/n/Find?c__savedQueryId=a02000000000001'
+      editUrl: '/lightning/n/Record_Finder?c__savedQueryId=a02000000000001'
     }
   ]
 };
@@ -120,7 +120,7 @@ describe('c-where-used-modal', () => {
     expect(all(element, '[data-id="reference"]')).toHaveLength(3);
     expect(all(element, '[data-id="edit-link"]').map((link) => link.getAttribute('href'))).toEqual([
       '/lightning/n/Data_Manager',
-      '/lightning/n/Find?c__savedQueryId=a02000000000001'
+      '/lightning/n/Record_Finder?c__savedQueryId=a02000000000001'
     ]);
     expect(one(element, '[data-id="setup-link"]').getAttribute('href')).toBe(
       '/lightning/setup/ObjectManager/Contact/FieldsAndRelationships/Department/view'
@@ -134,7 +134,7 @@ describe('c-where-used-modal', () => {
     ]);
     expect(
       all(element, '[data-id="step-link"]').map((link) => link.getAttribute('href'))
-    ).toContain('/lightning/n/Find?c__object=Contact');
+    ).toContain('/lightning/n/Record_Finder?c__object=Contact');
 
     const hide = one(element, 'lightning-input[data-step="hide"]');
     hide.checked = true;

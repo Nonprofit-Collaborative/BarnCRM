@@ -2,7 +2,7 @@
 
 Scripts for recording money that went back as a linked negative gift, and for what that does to totals. Setup detail: [Refunds and write-offs](../admin-guide/refunds.md).
 
-Before you start: an org from [Before you test](before-you-test.md), with Core, BarnCRM Rollup Builder and Fundraising deployed and sample data loaded unless a script says otherwise.
+Before you start: an org from [Before you test](before-you-test.md), with Core and Fundraising deployed and sample data loaded unless a script says otherwise.
 
 For every script on this page:
 
@@ -91,7 +91,7 @@ For every script on this page:
 ## T-REF-06: Refund a Receipted Gift
 
 **Purpose:** Confirm a refund is the way to correct a receipted gift and leaves the receipt untouched.
-**Prerequisites:** staff. Receipt numbering set up ([Receipts and acknowledgments](giving-receipts-and-acknowledgments.md), T-RCPT-01).
+**Prerequisites:** staff. Receipt numbering set up ([Receipts and thank-yous](giving-receipts-and-acknowledgments.md), T-RCPT-01).
 
 | Step | Action | Expected result |
 |---|---|---|

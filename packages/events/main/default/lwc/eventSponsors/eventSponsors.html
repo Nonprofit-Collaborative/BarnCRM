@@ -98,9 +98,11 @@
           <thead>
             <tr class="slds-line-height_reset">
               <th scope="col">{fieldLabels.Name}</th>
+              <th scope="col">{fieldLabels.Type__c}</th>
               <th scope="col">{fieldLabels.Level__c}</th>
               <th scope="col">{fieldLabels.Status__c}</th>
               <th scope="col">{fieldLabels.Amount__c}</th>
+              <th scope="col">{fieldLabels.Received__c}</th>
               <th scope="col">{fieldLabels.Deliverables_Total__c}</th>
               <th scope="col"><span class="slds-assistive-text">{labels.actions}</span></th>
             </tr>
@@ -119,6 +121,7 @@
                     </div>
                   </template>
                 </th>
+                <td data-label={fieldLabels.Type__c} data-id="type">{sponsor.type}</td>
                 <td data-label={fieldLabels.Level__c}>{sponsor.levelName}</td>
                 <td data-label={fieldLabels.Status__c}>
                   <c-barn-status-badge
@@ -127,6 +130,7 @@
                   ></c-barn-status-badge>
                 </td>
                 <td data-label={fieldLabels.Amount__c}>{sponsor.amountText}</td>
+                <td data-label={fieldLabels.Received__c} data-id="received">{sponsor.receivedText}</td>
                 <td data-label={fieldLabels.Deliverables_Total__c} data-id="progress">
                   {sponsor.progress}
                 </td>
@@ -151,7 +155,7 @@
               </tr>
               <template lwc:if={sponsor.hasDeliverables}>
                 <tr data-id="checklist-row">
-                  <td colspan="6">
+                  <td colspan="8">
                     <ul>
                       <template for:each={sponsor.deliverables} for:item="item">
                         <li key={item.id} data-id="deliverable" class="slds-grid slds-grid_vertical-align-end">
@@ -186,7 +190,7 @@
               </template>
               <template lwc:if={sponsor.isAdding}>
                 <tr data-id="deliverable-form-row">
-                  <td colspan="6">
+                  <td colspan="8">
                     <lightning-input
                       data-id="deliverable-name"
                       label={fieldLabels.Deliverable_Name}

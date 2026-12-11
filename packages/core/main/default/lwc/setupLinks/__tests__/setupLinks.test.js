@@ -13,6 +13,7 @@ const EXPECTED = [
   ['objectManager', '/lightning/setup/ObjectManager/home'],
   ['orgWideAddresses', '/lightning/setup/OrgWideEmailAddresses/home'],
   ['permissionSets', '/lightning/setup/PermSets/home'],
+  ['sites', '/lightning/setup/CustomDomain/home'],
   ['users', '/lightning/setup/ManageUsers/home']
 ];
 
@@ -36,6 +37,7 @@ describe('c/setupLinks', () => {
   it('links each read-only value from Setup to its Setup page, whatever the case', () => {
     expect(setupValuePath('Name')).toBe('/lightning/setup/CompanyProfileInfo/home');
     expect(setupValuePath('FiscalYearStartMonth')).toBe('/lightning/setup/ForecastFiscalYear/home');
+    expect(setupValuePath('Sites')).toBe('/lightning/setup/CustomDomain/home');
     expect(setupValuePath('BillingCity')).toBeUndefined();
     expect(setupValuePath(null)).toBeUndefined();
   });

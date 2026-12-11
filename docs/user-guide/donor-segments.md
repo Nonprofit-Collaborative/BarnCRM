@@ -5,8 +5,8 @@ last year but not yet this year. You keep it, and each time you open it, it find
 matches today. You can count it, see who is in it, and export a file to import into Mailchimp
 or Constant Contact.
 
-**Before you start:** you need the **BarnCRM Find and Export** permission set and a Fundraising
-permission set. If the page says you need Find, ask your admin (see
+**Before you start:** you need the **BarnCRM Record Finder and Export** permission set and a Fundraising
+permission set. If the page says you need Record Finder, ask your admin (see
 [Donor segments](../admin-guide/donor-segments.md)).
 
 BarnCRM never sends email. You download a file and import it into your email tool yourself.
@@ -49,8 +49,8 @@ field.
 
 ## To Change Who a Segment Finds
 
-Choose **Edit in Find**. Find opens the segment's query: change the conditions or columns and
-save it under the same name. To share a segment with your team, tick **Shared** in Find.
+Choose **Edit in Record Finder**. Record Finder opens the segment's query: change the conditions or columns and
+save it under the same name. To share a segment with your team, tick **Shared** in Record Finder.
 
 ## Common Problems
 

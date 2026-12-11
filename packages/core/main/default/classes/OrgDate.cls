@@ -63,6 +63,17 @@ public with sharing class OrgDate {
 		return Date.valueOf(moment.format('yyyy-MM-dd', zone.getID()));
 	}
 
+	/**
+	 * Makes today() answer this date, from another package's test, where `@TestVisible` does
+	 * not reach. Does nothing outside a test.
+	 */
+	@NamespaceAccessible
+	public static void useTodayForTest(Date day) {
+		if (Test.isRunningTest()) {
+			todayOverride = day;
+		}
+	}
+
 	/** Forgets the cached zone and date, for tests that change the overrides. */
 	@TestVisible
 	private static void reset() {

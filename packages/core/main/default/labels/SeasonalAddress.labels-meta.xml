@@ -5,7 +5,7 @@
         <categories>Addresses</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Hub tile: link to the Addresses page of the settings console</shortDescription>
+        <shortDescription>Needs Attention: link to the Addresses page of the settings console</shortDescription>
         <value>Open the Addresses Settings</value>
     </labels>
     <labels>
@@ -13,7 +13,7 @@
         <categories>Addresses</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Hub tile: heading over the seasonal swap last run</shortDescription>
+        <shortDescription>Heading over the seasonal swap last run on the Addresses settings</shortDescription>
         <value>Seasonal Addresses Last Swapped</value>
     </labels>
     <labels>

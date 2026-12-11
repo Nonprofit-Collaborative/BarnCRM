@@ -173,6 +173,33 @@ private class FormIntakeServiceTest {
 		}
 	}
 
+	@IsTest
+	static void nothingIsServedOrStoredWhileFormsIsTurnedOff() {
+		System.runAs(admin()) {
+			Form__c form = FormsTestData.publicVolunteerInterest(50);
+			FormIntakeService.actAsGuest = true;
+			String ticket = ticketAfterWaiting(form.Id);
+			TestDataFactory.putSetting('Modules_Turned_Off__c', 'Forms');
+
+			Assert.isNull(FormIntakeService.load(form.Id), 'No form is served while Forms is off');
+			Assert.isNull(FormIntakeService.load(form.Id, null), 'Nor from a record link');
+			Assert.isNull(FormIntakeService.publicPage(UserInfo.getUserId()), 'No module page');
+			Assert.isNull(FormIntakeService.publicList('events'), 'No module list');
+			Assert.isNull(FormIntakeService.resume(form.Id, 'abc'), 'No saved answers');
+			Assert.areEqual(FormIntakeService.CLOSED, submit(ticket, sam(), null, null).status, 'Answers are refused');
+			Assert.areEqual(
+				FormIntakeService.CLOSED,
+				FormIntakeService.saveDraft(ticket, sam(), null, 'sam.zzpublic@example.org', 0).status,
+				'Saving for later is refused'
+			);
+			Assert.isTrue(submissions().isEmpty(), 'Nothing stored');
+
+			TestDataFactory.putSetting('Modules_Turned_Off__c', null);
+			Assert.isNotNull(FormIntakeService.load(form.Id), 'Turned on, the form is served again');
+			Assert.areEqual(FormIntakeService.RECEIVED, submit(ticket, sam(), null, null).status, 'And takes answers');
+		}
+	}
+
 	private static String storedKey(Id formId) {
 		return [SELECT Signing_Key__c FROM Form_Version__c WHERE Form__c = :formId WITH SYSTEM_MODE].Signing_Key__c;
 	}

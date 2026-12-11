@@ -3,7 +3,7 @@
   <apiVersion>67.0</apiVersion>
   <description>
     The Maps panel of Data Manager: every saved map with Open, Rename and Delete, and New Map,
-    which opens the Mapper.
+    which opens the Field Mapper.
   </description>
   <isExposed>false</isExposed>
 </LightningComponentBundle>

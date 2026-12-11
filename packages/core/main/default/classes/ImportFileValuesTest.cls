@@ -34,7 +34,7 @@ private class ImportFileValuesTest {
 	}
 
 	/** Runs one pass the way the platform drives the batch, in chunks of 200. */
-	private static Import_Batch__c run(Id batchId, Boolean dryRun) {
+	private static Data_Job__c run(Id batchId, Boolean dryRun) {
 		ImportBatchService.beginPass(batchId);
 		ImportProcessorBatch job = new ImportProcessorBatch(batchId, dryRun);
 		List<Import_Row__c> chunk = new List<Import_Row__c>();
@@ -76,7 +76,7 @@ private class ImportFileValuesTest {
 			Import_Template__c template = template();
 			template.Default_Values_JSON__c = '{"version":1,"defaults":[{"target":"Contact1.MailingCity","value":"Eugene"}]}';
 			update template;
-			Import_Batch__c batch = ImportBatchService.create(
+			Data_Job__c batch = ImportBatchService.create(
 				template.Id,
 				null,
 				'cities.csv',
@@ -95,8 +95,8 @@ private class ImportFileValuesTest {
 			ImportTestDataFactory.rows(batch, values);
 
 			Test.startTest();
-			Import_Batch__c dryRun = run(batch.Id, true);
-			Import_Batch__c committed = run(batch.Id, false);
+			Data_Job__c dryRun = run(batch.Id, true);
+			Data_Job__c committed = run(batch.Id, false);
 			Test.stopTest();
 
 			Assert.areEqual(200, dryRun.Rows_Created__c, 'The dry run counts every row.');
@@ -113,7 +113,7 @@ private class ImportFileValuesTest {
 				[SELECT COUNT() FROM Contact WHERE MailingCity = 'Portland'],
 				'Every blank row, and only those.'
 			);
-			Import_Batch__c stored = ImportBatchSelector.selectById(batch.Id);
+			Data_Job__c stored = ImportBatchSelector.selectById(batch.Id);
 			Assert.isFalse(stored.File_Values_JSON__c.contains('Phone'), 'A blank value is not kept.');
 		}
 	}
@@ -139,7 +139,7 @@ private class ImportFileValuesTest {
 				}
 				Assert.isTrue(refused, 'Every row would be one person, so it is refused: ' + target);
 			}
-			Assert.areEqual(0, [SELECT COUNT() FROM Import_Batch__c], 'No batch is made.');
+			Assert.areEqual(0, [SELECT COUNT() FROM Data_Job__c], 'No batch is made.');
 			Assert.isFalse(
 				ImportMapping.namesAPerson('Organization.Name', null),
 				'An organization may be given to every row.'
@@ -184,7 +184,7 @@ private class ImportFileValuesTest {
 				saved.Several_Matches__c,
 				'The several-matches choice.'
 			);
-			Import_Batch__c batch = ImportBatchSelector.selectById(view.id);
+			Data_Job__c batch = ImportBatchSelector.selectById(view.id);
 			Assert.isTrue(batch.File_Values_JSON__c.contains('Bend'), 'The file values, on the batch.');
 			Assert.isFalse(String.valueOf(saved.Default_Values_JSON__c).contains('Bend'), 'And not on the template.');
 		}

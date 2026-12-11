@@ -13,15 +13,15 @@ at runtime.
 
 | Reached from | Target | Example |
 | --- | --- | --- |
-| Fundraising's gift mirror classes, string literals only (Mirror: Case, through `CaseProviderRequests`) | Campaign, Opportunity, Gift Transaction and its designations | `CampaignSyncService`, `OpportunityMirrorContext`, `GiftTransactionMirrorSchema` (which also checks the field types it relies on, and which tests point at stand-in objects of the same shape) |
+| Fundraising's gift mirror classes, string literals only | Campaign, Opportunity, Gift Transaction and its designations | `CampaignSyncService`, `OpportunityMirrorContext`, `GiftTransactionMirrorSchema` (which also checks the field types it relies on, and which tests point at stand-in objects of the same shape) |
 | Core | Person Account fields (`PersonEmail`, `PersonMailingPostalCode`, `...__pc`) | `ImportMatcher`, `ImportRowProcessor.storedName` |
-| Core | Giving behaviour (classes) | `ImportEntityProcessors`, `SampleDataModules`, `HealthCheckExtensions`, `SetupAssistantExtensions` |
+| Core | Fundraising behaviour (classes) | `ImportEntityProcessors`, `ModuleExtensions` |
 | Core | Industries, NPSP, Sales Cloud detection | `OrgShapeDetector` |
 
 The shape, from `CampaignSyncService`:
 
 ```apex
-// detection-only: Campaign is resolved through describe so Mirror installs without it
+// detection-only: Campaign is resolved through describe so BarnCRM Nonprofit installs without it
 private static final String CAMPAIGN_OBJECT = 'Campaign';
 
 public static Schema.SObjectType campaignType() {
@@ -49,7 +49,7 @@ Rules:
 
 | Gate | Catches | Misses |
 | --- | --- | --- |
-| `check-standard-objects.sh` (denylist) | Opportunity, Campaign, Lead, Case, `PersonAccount`, `IsPersonAccount`, `GiftTransaction`, `__dlm`, and the Nonprofit Cloud objects, in Core, Giving, Volunteers, Programs and Funders; the same names in Mirror's object and field declarations (`packages/mirror/**/objects/`), outside their prose | Anything not on its list; Mirror's Apex, which may name them as strings |
+| `check-standard-objects.sh` (denylist) | Opportunity, Campaign, Lead, Case, `PersonAccount`, `IsPersonAccount`, `GiftTransaction`, `__dlm`, and the Nonprofit Cloud objects, in Core and every module; the same names in BarnCRM Nonprofit's object and field declarations (`packages/nonprofit/**/objects/`), outside their prose | Anything not on its list; the gift mirror and Nonprofit Cloud Apex of BarnCRM Nonprofit, which may name them as strings |
 | `check-object-allowlist.py` (allowlist, every package including Mirror and the vendor tree) | Any standard object not listed, in `new X(`, `List<X>`, `X.SObjectType`, `FROM X` | Plain declarations (`Campaign c;`), field tokens (`Account.PersonEmail`) |
 | `check-person-account-fields.py` (every package except the vendor tree) | A Person Account field (`IsPersonAccount`, `PersonEmail`, `Person...`, `__pc`, `__pr`) outside Apex strings and comments, in an `@salesforce/schema` import, a `field-name` attribute, or metadata outside its prose | Custom metadata records (data); a name held as text, which is the allowed seam |
 | Offline Apex compile (`check:apex`) | Nothing about org shape: it compiles against a schema that has everything | |
@@ -68,9 +68,10 @@ check has no exemption marker.
 ## 3. Discovering a class in another package (`Type.forName`)
 
 Core defines an interface; a dependent package implements it under a known class name; Core
-looks the class up at runtime. Four resolvers share one shape (`ImportEntityProcessors`,
-`HealthCheckExtensions`, `SampleDataModules`, `SetupAssistantExtensions`), and
-`TriggerDispatcher` uses it for registry handlers.
+looks the class up at runtime. `ModuleExtensions` finds every seam a module registers in its
+catalog row (Org Checkup, Setup Assistant, Where Used, the record glance card, a sample data
+file's hook and the rest), and the callers cast what it returns; `ImportEntityProcessors`
+shares the same shape, and `TriggerDispatcher` uses it for registry handlers.
 
 ```apex
 private static HealthCheckExtension resolve() {
@@ -86,7 +87,7 @@ private static HealthCheckExtension resolve() {
     try {
         candidate = found.newInstance();
     } catch (Exception cannotBuild) {
-        ErrorLogger.log(cannotBuild, 'HealthCheckExtensions.resolve');
+        ErrorLogger.log(cannotBuild, 'ModuleExtensions');
         return null;
     }
     return candidate instanceof HealthCheckExtension ? (HealthCheckExtension) candidate : null;
@@ -105,7 +106,7 @@ Rules:
 - **Only names the package owns reach `Type.forName`**: a constant, a registry row, or an
   allowlisted map (`ReceiptRendererFactory.PERMITTED_RENDERERS`). Never user input.
 - **Test seams:** `ModuleExtensions.stubForTest` and `catalogOverride` for the catalog seams,
-  and `@TestVisible` overrides (`processorOverride`, `moduleOverride`) for the others, let Core
+  and `@TestVisible` overrides (`processorOverride`) for the others, let Core
   test installed, absent and throwing without the
   other package.
 
@@ -113,7 +114,7 @@ Rules:
 
 - `public` (not `global`), `@NamespaceAccessible`, a public no-argument
   constructor, and the interface. See `GivingHealthCheckExtension`, `GiftImportProcessor`,
-  `GivingSampleData`.
+  `GivingSampleDataHooks`.
 - Every Core member a dependent package calls is `@NamespaceAccessible`: the class, the
   method, the inner class and its constructor. Annotate what is reached, not ahead of need
   (`HealthCheckService` header lists exactly which members). This holds for a module's tests
@@ -198,7 +199,7 @@ fails the build. Never assume there is none either:
   records with typed fields (`new Contact(Total_Giving__c = 450)`) and read populated maps by
   `Contact.RFM_Score__c.getDescribe().getName()`.
 - Lightning components never build these names; Apex returns them. A component opens a
-  packaged tab through `c/barnTabs` (`tabPageReference('Find')`), which asks
+  packaged tab through `c/barnTabs` (`tabPageReference('Record_Finder')`), which asks
   `NamespaceUtil.tabApiNames` once per page; objects and fields come from `@salesforce/schema`
   imports (`ERROR_LOG.objectApiName`, `FUND_NAME.fieldApiName`); Apex returns DTOs with
   unprefixed property names, never SObjects, to Lightning. `check-namespace-readiness.py`
@@ -209,26 +210,30 @@ fails the build. Never assume there is none either:
 - Visualforce and Site links: `FormsPublic.page` loads its Lightning Out app from the namespace
   `FormPublicController.lightningNamespace` gives (`c` with none), and Apex builds a public
   link from `FormsSites.pagePath()` (`Page.FormsPublic`), never a literal `/FormsPublic`.
+  Every module reads the Site addresses from Core's `PublicSites` (`active`, `activeSiteUrls`;
+  a test sets them with `PublicSites.setSitesForTest`), never from Site itself, and tells Core's
+  one Site check its guest permission set and whether it serves public pages now through a
+  `PublicSiteExtension` named in its catalog row.
 - Apex REST addresses: a managed package's `@RestResource` is served at
   `/services/apexrest/<namespace>/<urlMapping>`. An address Apex shows (a webhook receiver) or
   calls is built with `NamespaceUtil.restPath('barncrm/...')`, never a literal
   `/services/apexrest/...`. A call to another org whose install may differ tries the other form
-  on a 404 (`CaseProviderRequests`). Receivers read `requestURI` by its tail
+  on a 404. Receivers read `requestURI` by its tail
   (`endsWith`, `substringAfter('/barncrm/...')`), which holds with or without the namespace.
 - Keys Salesforce builds carry the full name: an aggregate query aliases every grouped custom
   field (`SELECT Contact__c contactId ... GROUP BY Contact__c`, read as `row.get('contactId')`),
   and `getPopulatedFieldsAsMap()` keys a packaged field as `ns__Field__c`, so a map handed to
-  logic that reads unprefixed names is re-keyed first (`ContactPointSyncService.localValues`).
-- A setup object BarnCRM makes at run time (the Connector's Connections permission set) has no
+  logic that reads unprefixed names is re-keyed first.
+- A setup object BarnCRM makes at run time (the Integration Builder's Connections permission set) has no
   `NamespacePrefix` in a subscriber org but the namespace in the namespace's own org, where
   Salesforce prefixes everything made; a lookup of the org's own accepts both. Checks that list
   only what the organization made keep `NamespacePrefix = null` and take a `@TestVisible`
-  override a test sets from a record it made (`FieldAccessService.orgMadeNamespace`,
+  override a test sets from a record it made (`OrgOptimizerSetupChecks.orgMadeNamespace`,
   `ImportNewFieldController.orgMadeNamespace`).
 - A cursor's query (`Database.getCursorWithBinds`, `getPaginationCursor`) and a SOSL
   `RETURNING` clause name packaged objects and fields in full: `String.valueOf(X__c.SObjectType)`,
   `String.valueOf(X__c.Field__c)`, `NamespaceUtil.qualify('Rel__r')` (`ImportRowSelector`,
-  `BrandShareJob`, `ConnectorRunStore.runsNaming`). Namespaced test runs failed with a Salesforce
+  `ConnectorRunStore.runsNaming`). Namespaced test runs failed with a Salesforce
   System Error on `getNumRecords` and with fixed search results matching nothing.
 - A name a caller passes to a check of protected or known fields may be unprefixed (a setting, a
   saved choice): `DataProtectedFields.isProtected` resolves it with `NamespaceUtil.field` after the
@@ -281,7 +286,7 @@ A user-mode query naming a field the user cannot read throws, and fails the whol
 check. So check the object **and every field the query names** first:
 
 ```apex
-// The Receipt__c count, read dynamically because Receipt__c belongs to Giving
+// The Receipt__c count, read dynamically because Receipt__c belongs to Fundraising
 DescribeSObjectResult receipt = receiptType.getDescribe(SObjectDescribeOptions.DEFERRED);
 if (!receipt.isAccessible()) {
     return result;
@@ -292,7 +297,7 @@ if (!isReadable(fields, statusField) || !isReadable(fields, reasonField)) {
 ```
 
 `ErrorLogCountSelector.isReadable` records why the field check matters: checking the object
-alone turned missing field access into a failed Health Check.
+alone turned missing field access into a failed Org Checkup.
 
 - For writes, check `isCreateable()` on insert and `isUpdateable()` on update, per field
   (`ImportRowProcessor`).
@@ -351,7 +356,7 @@ Pick the reader by what the job does with the rows:
 - **A queueable chain that walks one fixed set** (each link takes the next slice of what matched
   when the run started): an Apex cursor, `Database.getCursorWithBinds(soql, binds, accessLevel)`,
   opened by the first link and carried in the job's state with the next position
-  (`BigObjectArchiveJob`, `BrandShareJob`). The query runs once, not once per link.
+  (`BigObjectArchiveJob`). The query runs once, not once per link.
   - Order the query by `Id` and keep the last Id fetched. If a fetch fails (the platform no
     longer holds the cursor), open it once more with `Id > :lastId` and go on; a second failure
     ends the run with its reason.
@@ -418,16 +423,57 @@ insert runs it once per 200 records.
 - **Force the other shape with seams**, not with the org: `OrgShapeDetector.overrideShape`,
   `CustomPermissionSelector.holdersOverride`, the resolver overrides in section 3,
   `CampaignSyncService.unavailableForTest` (Campaign absent: `CampaignSyncUnavailableTest`),
-  `HealthCheckOrgShapeChecks.mirrorInstalledOverride`.
-- **Test orgs:** `barn-pa` (Person Accounts) and the other test orgs (see [ci.md](ci.md)) have the
-  Sales Cloud objects. Every feature-present branch runs on them; no feature-absent branch
-  does.
-- **Known gap:** no org runs the Platform-only shape. A scratch org cannot remove the
-  standard objects, and the four-shape test matrix does not run (ci.md, opening section).
-  Absent-object paths are covered only by the seams above and by the static gates in
+  `HealthCheckOrgShapeChecks.giftSyncInstalledOverride`.
+- **Test orgs:** every test org (see [Environment](environment.md#test-org-shapes-and-snapshots))
+  has the Sales Cloud objects. Every feature-present branch runs on them; no feature-absent
+  branch does.
+- **Known gap:** no org run proves the Platform-only shape, because even a Platform-only
+  scratch org keeps the standard objects ([CI](ci.md#the-test-org)). Absent-object paths are covered only by the seams above and by the static gates in
   section 2. A manual check on a real Platform-license org is still to do.
 - **Opportunity absent:** `OpportunityMirrorService.unavailableForTest` hides Opportunity and
   its contact roles; `OpportunityMirrorUnavailableTest` runs that path. Each Mirror test that
   stops where Opportunity is absent first asserts the absent case through its class's
-  `assertNothingMirrored()` (for the page `assertRefusedAsUnavailable`, for Health Check
+  `assertNothingMirrored()` (for the page `assertRefusedAsUnavailable`, for Org Checkup
   `assertNothingReported`).
+
+## 10. Trigger Framework
+
+Every package's automation runs through Core's dispatcher, so a module adds automation to any
+object without editing another feature's trigger, and every automation can be switched off in
+the app.
+
+- **One trigger per object, one line in it:** `TriggerDispatcher.run('Contact');`, declared for
+  every context the object needs. The dispatcher reads `Automation_Registry__mdt` for that
+  object in `Execution_Order__c` order and builds each `Handler_Class__c` by name (section 3). A
+  module ships its handler class and its registry record. A handler that cannot be built is
+  skipped with an Error Log warning. `TriggerDispatcher.run(handler, context)` runs one handler
+  with no registry row, for tests and a module's own trigger entry point.
+- **A handler extends `TriggerHandler`** and overrides only the contexts it needs:
+  `beforeInsert()`, `afterInsert()`, `beforeUpdate()`, `afterUpdate()`, `beforeDelete()`,
+  `afterDelete()`, `afterUndelete()`. The methods take no arguments. `getName()` returns the
+  automation's stable name (the class name without a namespace by default).
+- **Records come only from the accessors** `newRecords()`, `newRecordsById()`, `oldRecords()` and
+  `oldRecordsById()`, never `Trigger.new` and its companions (`check-trigger-handler-records.py`).
+  When a handler fails on several records, the dispatcher rolls back to a savepoint and runs the
+  handlers again over halves of the records until the failure is pinned on single records, which
+  are refused with a message while the rest save; only the accessors see the half being run. So
+  a handler must be safe to run again over records it already worked on, as a partial save's
+  retry also requires.
+- **Before running a handler** the dispatcher checks the transaction bypass
+  (`AutomationControl.bypass(name)`), the org pause and the BarnCRM Automation Control setting,
+  and the automation's own switch (`Automation_Setting__c`). A registry row with
+  `Always_Runs__c` skips all three: it enforces a rule, and its failure refuses every record in
+  front of it.
+- **Failures** go to the Error Log first, through the `Error_Log_Event__e` platform event
+  published immediately (`ErrorLogWriter`), so the entry survives the rollback it describes.
+- **Recursion:** `claimRunFor(phase, recordIds)` returns the records this handler has not yet
+  processed in the transaction. The guard is per record, so a 400-record load (two trigger
+  chunks) still processes all 400.
+- **Static state** carried from a before event to an after event is added to by record Id,
+  never replaced (`check-trigger-static-state.py`).
+- **Tests driving a handler outside a trigger** set the stand-ins `testNew`, `testNewMap`,
+  `testOld` and `testOldMap` (`@TestVisible`), or `TriggerHandler.setTestRecords(newRecords,
+  oldRecordsById)` from a module's test.
+- **New automations run at once:** an automation with no `Automation_Setting__c` row runs, and
+  `AutomationControl.ensureDefaults()` creates missing rows from the registry without touching
+  existing ones. Each package's install handler calls `ensureDefaultsDuringInstall`.

@@ -32,12 +32,31 @@ A field is refused when it cannot be kept: a formula, roll-up summary, auto numb
 area or rich text field, a field of an object without a BarnCRM trigger, or a name that is not
 a field. To stop keeping a field, archive its entry.
 
+## A Five-Minute Walkthrough
+
+Do this as Maria, with the sample data loaded.
+
+1. In **BarnCRM Settings**, open **Field History**, turn on **Turn on field history**, and
+   save.
+2. In **BarnCRM Settings**, **Custom Metadata**, open **History Fields** and add an entry named
+   `Address__c.City__c`. Save it.
+3. Open an address record and find its **Field History** card (or click **Inspect This
+   Record** and look below the fields). The card says that no change has been kept for this
+   record yet.
+4. Change the address's **City** and save the record.
+5. Click **Refresh** on the card. One row appears at the top with the time, who saved it, the
+   field, the value before and the value after.
+6. Click **Restore** on that row. The window **Restore This Value** asks you to confirm.
+   Confirm it. The card says the value is restored and the address shows the earlier city
+   again. The restore is itself kept as a second row.
+
 ## Settings
 
-Both are in **BarnCRM Settings**, **Field History**, and apply to the whole organization:
+Both apply to the whole organization:
 
-- **Turn on field history** (default off): keeps the changes to the chosen fields.
-- **Days to keep field history** (default 730, accepted 30 to 3650): the nightly
+- **Turn on field history** (default off, **BarnCRM Settings**, **Field History**): keeps
+  the changes to the chosen fields.
+- **Days to keep field history** (default 730, accepted 30 to 3650, **BarnCRM Settings**, **General**, **Limits and Retention**): the nightly
   **Record Cleanup** job deletes kept changes older than this. See
   [Nightly Jobs](nightly-jobs.md#how-long-history-is-kept).
 
@@ -62,9 +81,9 @@ directly.
 confirm, then saves the earlier value on the record as you, so your field access and the
 object's validation rules apply. The restore is itself kept as a change.
 
-## Health Check
+## Org Checkup
 
-While Field History is on, Health Check warns when no field is chosen, or when a chosen field
+While Field History is on, Org Checkup warns when no field is chosen, or when a chosen field
 can no longer be kept (deleted, or changed into a formula, for example), and names it.
 
 ## Common Mistakes

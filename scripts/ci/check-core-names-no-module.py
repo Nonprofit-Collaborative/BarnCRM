@@ -3,7 +3,7 @@
 another package ships.
 
 Core installs alone and depends on no module. It reaches a module only by name at run time
-(`HealthCheckExtensions`, `NightlyJobs`, `RollupEngineExtensions` and the other resolvers),
+(`ModuleExtensions`, `NightlyJobs`, `RollupEngineExtensions` and the other resolvers),
 and those names are string literals. A static reference compiles or deploys only where the
 module is installed, so a Core-only deploy would fail, and nothing else would notice until it
 did. So:
@@ -14,7 +14,7 @@ did. So:
 - Core's metadata XML names no module class, object, field, label, tab, app or permission set.
 - Core's Apex string literals name no module object, app or permission set, except in the
   files listed in ALLOWED_LITERALS, each of which holds such names as data on purpose.
-- The module catalog records and the Integrations page rows (ALLOWED_METADATA_PREFIXES) may
+- The module catalog records and the Integration App detection rows (ALLOWED_METADATA_PREFIXES) may
   name a module object as a value: detection reads by describe, never a static reference.
 """
 
@@ -31,21 +31,24 @@ CORE = "packages/core"
 # Core files whose string literals name module objects, apps or permission sets on purpose:
 # names resolved by describe or by name at run time, never statically.
 ALLOWED_LITERALS = {
-    "ModuleManagerService.cls": "each module's owned objects and admin permission set",
+    "ModuleManagerService.cls": "each module's owned objects",
     "TestUsers.cls": "the module admin sets a test admin holds when the module is installed",
     "ModuleDetectionService.cls": "the detection-only probe objects for Giving",
     "ModuleDetectionServiceTest.cls": "asserts the detection probes",
-    "ModuleManagerServiceTest.cls": "asserts the admin permission set each module names",
+    "ModuleManagerServiceTest.cls": "asserts the admin permission set a module's access sync names",
     "NamespaceUtilTest.cls": "resolves a module object name without the module",
     "LinkedRecords.cls": "the optional-module objects a link may name, found by describe",
-    "BarnCRMShippedPermissionSets.cls": "every shipped set, never offered by the permission set picker (generated)",
     "TestStandardAccess.cls": "the standard access each shipped set declares, for test users (generated)",
-    "SettingSections.cls": "the Fundraising settings section's name, which is the word, not the app",
+    "RollupTemplates.cls": "the Fundraising starter rollups, offered only when describe finds their objects",
+    "RollupTemplatesTest.cls": "asserts the Fundraising starter rollups and who may add them",
+    "RollupDefinitionGuardTest.cls": "a rollup definition that names a module object as text",
+    "RollupPathTest.cls": "relationship paths through module objects, parsed as text",
+    "RollupPlannerTest.cls": "a rollup plan that names a module object as text",
 }
 
 # Module catalog records (BarnCRM_Module__mdt): their Probe_Object__c values name a module
 # object as data, which ModuleDetectionService resolves by describe at run time.
-# Integrations page rows (Integration_App__mdt): their Detection_Objects__c values name another
+# Recognized product rows (Integration_App__mdt): their Detection_Objects__c values name another
 # vendor's namespaced object (pmdm.Program__c), which can share a bare name with a module's.
 ALLOWED_METADATA_PREFIXES = ("BarnCRM_Module.", "Integration_App.")
 
@@ -142,7 +145,9 @@ def string_literals(source):
 def check_apex(names, problems):
     field_names = {name for _, name in names["field"]}
     static = word_pattern(names["class"] | names["object"] | field_names | names["label"])
-    in_literals = word_pattern(names["object"] | names["app"] | names["permission set"])
+    # A module tab may share its name with a module permission set (Org_Optimizer); Core names
+    # tabs in literals on purpose (NamespaceUtil.qualify), so such a name reads as the tab.
+    in_literals = word_pattern(names["object"] | names["app"] | (names["permission set"] - names["tab"]))
     for path in sorted(files(CORE, "*.cls") + files(CORE, "*.trigger")):
         source = open(path, encoding="utf-8").read()
         if static:

@@ -47,7 +47,7 @@ private class MembershipRenewalsTest {
 
 	private static MembershipRenewals.GiftRow gift(Integer n, Id contactId, Decimal amount) {
 		MembershipRenewals.GiftRow row = new MembershipRenewals.GiftRow();
-		row.giftId = FakeIds.of(Membership_Benefit__c.SObjectType, n);
+		row.giftId = FakeIds.of(Membership_Level__c.SObjectType, n);
 		row.contactId = contactId;
 		row.amount = amount;
 		row.fundId = FUND + 'AAA';
@@ -118,7 +118,7 @@ private class MembershipRenewalsTest {
 			MembershipService.todayOverride = TODAY;
 			levels();
 			Contact monthly = person('Zzmem Monthly');
-			Id commitmentId = FakeIds.of(Membership_Benefit__c.SObjectType, 900);
+			Id commitmentId = FakeIds.of(Membership_Level__c.SObjectType, 900);
 			MembershipRenewals.GiftRow first = gift(1, monthly.Id, 60);
 			first.commitmentId = commitmentId;
 			MembershipRenewals.giftsOverride = new List<MembershipRenewals.GiftRow>{ first };
@@ -146,7 +146,7 @@ private class MembershipRenewalsTest {
 			Contact inGrace = person('Zzmem Grace');
 			Contact gone = person('Zzmem Gone');
 			Contact monthly = person('Zzmem Monthly');
-			String commitment = String.valueOf(FakeIds.of(Membership_Benefit__c.SObjectType, 9));
+			String commitment = String.valueOf(FakeIds.of(Membership_Level__c.SObjectType, 9));
 			insert as user new List<Membership_Term__c>{
 				new Membership_Term__c(
 					Level__c = level,
@@ -342,7 +342,7 @@ private class MembershipRenewalsTest {
 			levels();
 			// A gift row with no fund makes the gift phase fail; the others still run.
 			MembershipRenewals.GiftRow broken = new MembershipRenewals.GiftRow();
-			broken.giftId = FakeIds.of(Membership_Benefit__c.SObjectType, 77);
+			broken.giftId = FakeIds.of(Membership_Level__c.SObjectType, 77);
 			broken.amount = 500;
 			MembershipRenewals.giftsOverride = new List<MembershipRenewals.GiftRow>{ broken };
 

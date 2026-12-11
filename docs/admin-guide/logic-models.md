@@ -1,8 +1,8 @@
-# Logic Models
+# Logic Model Builder
 
 ## What It Does
 
-The BarnCRM Logic Models module lets your organization build its **logic model** in BarnCRM: what
+The BarnCRM Logic Model Builder module lets your organization build its **logic model** in BarnCRM: what
 you put in (**inputs**), what you do (**activities**), what that produces (**outputs**), what
 changes for the people you serve (**outcomes**, short, intermediate and long term) and the
 **impact** you work toward. Arrows link each part to the next, each with the **assumption** that
@@ -10,19 +10,19 @@ explains why one leads to the other. On every output and outcome you add **indic
 know it happened, with a unit, a baseline, and a target and a result for each period.
 
 You can build one logic model for the whole organization and, if you like, one for each program.
-Logic Models works on its own: you do not need the Programs module, and nothing here is about
+Logic Model Builder works on its own: you do not need the Programs module, and nothing here is about
 program records until you choose a program for a model.
 
-Each indicator's results are typed in by hand, loaded from a spreadsheet with BarnCRM Import, or
+Each indicator's results are typed in by hand, loaded from a spreadsheet with Super Importer, or
 worked out every night from other records (for example service deliveries, volunteer hours or
-gifts) through a query you save in Find. The **Logic Model Report** compares periods side by side
+gifts) through a query you save in Record Finder. The **Logic Model Report** compares periods side by side
 and downloads as a spreadsheet or a page to print for a funder.
 
 ## How to Turn It On
 
 ### Before You Install
 
-- Logic Models is offered in the **Nonprofit Edition** only (see [Editions](editions.md)).
+- Logic Model Builder is offered in the **Nonprofit Edition** only (see [Module Manager](module-manager.md)).
 - It needs BarnCRM Core and nothing else. With the Programs module installed, a model can be
   chosen for one program; without it, every model is the organization's.
 
@@ -32,38 +32,35 @@ Install it from **Module Manager** (see [Module Manager](module-manager.md)). Wh
 finishes, BarnCRM does four things on its own:
 
 1. Creates the switch row for the module's automation on the **Automation** page.
-2. Adds the **Indicator Results** template to **Import** (see [Where Results Come
+2. Adds the **Indicator Results** template to **Super Importer** (see [Where Results Come
    From](#where-results-come-from)).
-3. Gives you, the person who installed it, the **Logic Models Admin** permission set.
-4. Gives everyone who already has a BarnCRM role their Logic Models permission set (see below).
+3. Gives you, the person who installed it, the **Logic Model Builder Admin** permission set.
+4. Gives everyone who already has a BarnCRM role their Logic Model Builder permission set (see below).
 
-Logic Models also has one nightly job, **Indicator Results** (3:40 AM), which works out computed
-indicators. It is a step of [BarnCRM Nightly Jobs](nightly-jobs.md), the one nightly run, and has
-no switch of its own. If **Health Check** says the nightly run is not scheduled, its **Schedule
-all nightly jobs** fix schedules it.
+Logic Model Builder also has one nightly job, **Indicator Results**, which works out computed
+indicators. It is a step of [BarnCRM Nightly Jobs](nightly-jobs.md) with no switch of its own.
 
 Then open the **Logic Models** tab, which joins the BarnCRM apps (and is in the App Launcher).
-Logic Models has no app of its own. A logic model opens on its builder page in every app, as the object's default
+Logic Model Builder has no app of its own. A logic model opens on its builder page in every app, as the object's default
 record page.
 
-Logic Models has no org-wide settings yet: each logic model is set up on its own record.
-BarnCRM Settings has a **Logic Models** section with one row, **Open Logic Models**, which opens
-the Logic Models tab. That row is also how BarnCRM knows Logic Models is installed.
+Logic Model Builder has no org-wide settings: each logic model is set up on its own record.
+BarnCRM Settings has a **Logic Model Builder** section with one row, **Open Logic Model Builder**, which opens
+the Logic Models tab.
 
 ### Roles and Permission Sets
 
-You never assign the Logic Models permission sets by hand. Give people their BarnCRM role on the
+You never assign the Logic Model Builder permission sets by hand. Give people their BarnCRM role on the
 [Access](access.md) page as usual, and the module gives each role its set:
 
-| BarnCRM role | Logic Models set they get | What they can do |
+| BarnCRM role | Logic Model Builder set they get | What they can do |
 |---|---|---|
-| Admin (anyone holding BarnCRM Admin) | Logic Models Admin | Everything, including deleting a whole logic model and choosing where an indicator's results come from |
-| Team Member, Fundraising Staff (Fundraising) | Logic Models Staff | Create logic models and build them: add, change and remove parts, arrows, evidence, indicators and periods; never deletes a whole model |
-| Read Only | Logic Models Read Only | Look at logic models, evidence, indicators and results |
+| Admin (anyone holding BarnCRM Admin) | Logic Model Builder Admin | Everything, including deleting a whole logic model and choosing where an indicator's results come from |
+| Team Member, Fundraising Staff (Fundraising) | Logic Model Builder Staff | Create logic models and build them: add, change and remove parts, arrows, evidence, indicators and periods; never deletes a whole model |
+| Read Only | Logic Model Builder Read Only | Look at logic models, evidence, indicators and results |
 
-The sets are given at install, when you give a role on the Access page (within a minute), when
-you turn the module back on, and every hour with BarnCRM's access check, for roles given in
-Setup. The module only ever gives a set; if someone leaves a role, remove their Logic Models set
+How and when module sets follow roles is explained once, on [Access](access.md). The module
+only ever gives a set; if someone leaves a role, remove their Logic Model Builder set
 in Setup under **Users**, **Permission Set Assignments**.
 
 ## Building a Logic Model
@@ -102,11 +99,10 @@ desktop panel the diagram scrolls sideways.
   **Delete** button. Changing a part's column is refused when any arrow attached
   to it would then point backward (to the same or an earlier column). The message names each
   such arrow as "From to To" and says to delete those arrows first or pick a column that keeps
-  every arrow forward. The builder checks before saving, and the server refuses the same move.
+  every arrow forward.
 - Parts keep the order you add them in. Use **Move Up** and **Move Down** in a part's details to
   change it.
-- Drag and drop is an addition for editors (DnD-2, DnD-3), built on the UX kit's `c/barnDrag`:
-  a part's handle (or the part itself, by mouse or pen) moves it within its column or to
+- Editors can also drag and drop: a part's handle (or the part itself, by mouse or pen) moves it within its column or to
   another column, saving the same column change and order as **Edit** and **Move Up** or
   **Move Down**; a part with indicators can only be dropped in an output or outcome column, and
   a move that would turn an arrow backward snaps back with the **Edit** message. A part's arrow
@@ -144,8 +140,7 @@ supports its assumption and where that comes from. Click **Add** and fill in:
 
 The log lists the newest first, with undated evidence last. **Edit** changes a piece and
 **Remove** deletes it (the builder asks first). Removing an arrow removes its evidence. Staff and
-admins add and change evidence; Read Only sees it. Evidence is stored as Assumption Evidence
-records, one per piece, under the arrow; there is no tab for them.
+admins add and change evidence; Read Only sees it. Evidence has no tab of its own.
 
 ### Things to Look At
 
@@ -221,13 +216,13 @@ Models Admin or Staff user changes the list; Read Only users see it.
 
 ## Where Results Come From
 
-Each indicator shows its **Source** under its name. There are three, and only a Logic Models
+Each indicator shows its **Source** under its name. There are three, and only a Logic Model Builder
 Admin can change one: click **Source** under the indicator.
 
 | Source | Where its results come from | Who fills in the result |
 |---|---|---|
 | **Typed In** (the default) | Typed into each period in the builder | Anyone who builds the model |
-| **Imported** | A spreadsheet loaded with BarnCRM Import | Whoever loads the file (results can also be typed) |
+| **Imported** | A spreadsheet loaded with Super Importer | Whoever loads the file (results can also be typed) |
 | **Computed** | Worked out from other records, every night and on **Refresh Results** | Nobody: the builder shows the results read only |
 
 ### Imported Results
@@ -238,15 +233,15 @@ Admin can change one: click **Source** under the indicator.
    unit, period and dates, then **Target**, **Result** and **Notes**.
 3. Fill in **Result** (and **Notes** if you like). Leave **Period Id** alone: it is how BarnCRM
    finds the row's period. Delete rows you are not updating.
-4. Open **Import**, choose the **Indicator Results** template and load the file. The dry run shows
-   what will change; nothing is created, only the periods named are updated, and Import's
+4. Open **Super Importer**, choose the **Indicator Results** template and load the file. The dry run shows
+   what will change; nothing is created, only the periods named are updated, and the import's
    results, journal and undo work as for any import. A row whose Period Id is not a period you can
    see is reported, not loaded.
 
 ### Computed Results
 
 A computed indicator counts records you already keep. The quickest way is a starter; for anything
-else you describe the records in **Find** and tell the indicator how to count them.
+else you describe the records in **Record Finder** and tell the indicator how to count them.
 
 **Starters.** Click **Source** under the indicator and choose **Computed**. The **Template** box
 offers the starters your org can use, then **Saved Query**:
@@ -259,16 +254,16 @@ offers the starters your org can use, then **Saved Query**:
 | **Grants Awarded** | Grants at the Awarded stage, by Decision Date | A program, or **All** (where Programs is installed) | Grants is installed |
 
 Pick the template and the record it is about, then **Save**. BarnCRM writes the saved query in
-**Find** for you, named after the template and the record (for example "Services Delivered:
+**Record Finder** for you, named after the template and the record (for example "Services Delivered:
 Tutoring"), as your own private query, then makes the indicator computed from it and works out its
-results as below. The query is an ordinary saved query: open it in Find to read, share or change
-it. A starter needs you to be able to save queries in Find and read its object and fields; if you
+results as below. The query is an ordinary saved query: open it in Record Finder to read, share or change
+it. A starter needs you to be able to save queries in Record Finder and read its object and fields; if you
 cannot, the builder says so and **Saved Query** still works.
 
 **Your own query.** Choose **Saved Query** under **Template** (it is the only choice where no
 starter's module is installed, and the one shown for an indicator already built from a query):
 
-1. In **Find**, build and save a query of the records to count, for example service deliveries of
+1. In **Record Finder**, build and save a query of the records to count, for example service deliveries of
    the Reading service, or volunteer hours that were approved. Leave dates out of the filter: the
    indicator adds each period's dates itself. Share the query if other admins should be able to
    change it.
@@ -281,11 +276,10 @@ starter's module is installed, and the one shown for an indicator already built 
    - **Sum**: the total of a number field, for example Hours.
    - **Count Unique**: how many different values of a field, for example the person on a service
      delivery, so a person served ten times counts once (an unduplicated count).
-5. Save. The results are worked out within a few minutes, then every night at 3:40 AM. Click
-   **Refresh Results** to work them out again now. While they are worked out the indicator says
-   "Working out results"; the panel looks every ten seconds and shows the new results, with a
-   note, as soon as they are in. If they take longer than three minutes it says so and offers
-   **Check Again**. No page reload is needed.
+5. Save. The results are worked out within a few minutes, then every night. Click **Refresh
+   Results** to work them out again now. While they are worked out the indicator says "Working
+   out results" and shows the new results, with a note, as soon as they are in. If they take
+   longer than three minutes it says so and offers **Check Again**. No page reload is needed.
 
 Every period that has started gets a result, zero when no record falls in it; a period that has
 not started yet is left blank. A record counts in every period that holds its date, so a year and
@@ -299,10 +293,10 @@ to open the saved query and read its object and fields. The count itself include
 record in the organization, including records the person who presses **Refresh Results** cannot
 see (for example participants hidden by the participant privacy preset), so the result is the
 organization's figure rather than one person's share. Only numbers are written, never names or
-details, and only a Logic Models Admin can choose what is counted.
+details, and only a Logic Model Builder Admin can choose what is counted.
 
 **Changing the query.** The indicator uses the saved query as it is when the results are worked
-out, so editing the query in Find changes the next results, and deleting it stops them (the
+out, so editing the query in Record Finder changes the next results, and deleting it stops them (the
 builder says so). Choose another query under **Source**.
 
 ## The Logic Model Report
@@ -323,9 +317,8 @@ you choose, the target, the result and the progress (**Met** or a percent).
   Baseline and Baseline Date, then a Target, Result and Progress column for each period.
 - **Download Printable Report** saves one web page with the table and the model's name. Open it
   in your browser and print it.
-- **Download PDF** saves the same page as a PDF, landscape, ready to send to a funder. Salesforce's
-  own PDF service makes it (the one that makes Fundraising's receipts); nothing is stored and nothing
-  is sent anywhere else.
+- **Download PDF** saves the same page as a PDF, landscape, ready to send to a funder. Salesforce
+  makes it; nothing is stored and nothing is sent anywhere else.
 
 Everyone who can open the model can see and download its report, including Read Only users. The
 report shows only what the person can read and stores nothing. Nothing needs setting up.
@@ -335,9 +328,8 @@ report shows only what the person can read and stores nothing. Nothing needs set
 When the Grants module is installed too, each grant requirement (a report or deliverable a
 funder expects) can name the outcome or output it reports on, from a **Logic Model Outcomes** card
 on the grant's page; the card shows that outcome's indicators with their targets and results for
-the award period. Nothing changes in your logic models: the link is kept on the requirement, by
-record ID, so neither module needs the other. See
-[Funders](funders.md#outcomes-a-requirement-reports-on).
+the award period. Nothing changes in your logic models: the link is kept on the requirement, and
+neither module needs the other. See [Grants](funders.md#outcomes-a-requirement-reports-on).
 
 ## A Five-Minute Walkthrough
 
@@ -362,9 +354,9 @@ Do this as Maria, who holds the Admin role.
    is refused: the organization already has a model.
 9. Select "Two tutors" and click **Delete**, then confirm. The part and its arrow are gone.
 10. Click **Download Results Sheet**. Type 25 in the 2026 Q1 row's **Result**, save the file,
-    and load it in **Import** with the **Indicator Results** template. Back in the builder the
+    and load it in **Super Importer** with the **Indicator Results** template. Back in the builder the
     period shows 25.
-11. In **Find**, save a query of Contacts named "All people". Select "Sessions held", add an
+11. In **Record Finder**, save a query of Contacts named "All people". Select "Sessions held", add an
     indicator "People in our records", click **Source**, choose **Computed**, pick "All
     people", Date Field **Created Date**, **Count**, and save. Add a period covering this year:
     within a few minutes its result shows how many contacts were created this year, and the
@@ -385,7 +377,7 @@ Look At** shows the all-clear; the pantry model has one long term outcome withou
 so it lists that reminder. Without the Programs sample programs nothing is loaded, so the sample
 never takes the organization's own model. **Remove Sample Data** deletes the two sample models
 with all their parts; your own models are never touched. See
-[Sample data](sample-data.md#with-logic-models-installed).
+[Sample data](sample-data.md#with-logic-model-builder-installed).
 
 ## Common Mistakes
 
@@ -397,12 +389,12 @@ with all their parts; your own models are never touched. See
   that is there, or delete it first if it was a test.
 - **Deleting a part to rename it.** Deleting removes its indicators and their results. Select the
   part and change its name instead.
-- **Putting dates in a computed indicator's Find query.** The indicator adds each period's dates
+- **Putting dates in a computed indicator's Record Finder query.** The indicator adds each period's dates
   itself; a date filter in the query leaves later periods at zero.
 - **Typing a result into a computed indicator.** Its results are worked out every night, so the
   builder does not offer the box. Change the **Source** to **Typed In** first if you mean to
   type them.
-- **Editing Period Id in the results sheet.** It is how Import finds the period; a changed or
+- **Editing Period Id in the results sheet.** It is how Super Importer finds the period; a changed or
   missing one is reported, not loaded.
 - **Looking for the program in the model's fields.** The program is chosen with **Change** in the
   builder. The model's Program field holds an identifier BarnCRM fills in for you.

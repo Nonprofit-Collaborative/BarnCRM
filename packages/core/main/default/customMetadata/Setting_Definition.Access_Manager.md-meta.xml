@@ -11,6 +11,18 @@
     <value xsi:type="xsd:string">Access</value>
   </values>
   <values>
+    <field>Group__c</field>
+    <value xsi:type="xsd:string">System</value>
+  </values>
+  <values>
+    <field>Section_Icon__c</field>
+    <value xsi:type="xsd:string">utility:lock</value>
+  </values>
+  <values>
+    <field>Section_Order__c</field>
+    <value xsi:type="xsd:double">20</value>
+  </values>
+  <values>
     <field>Module__c</field>
     <value xsi:type="xsd:string">Core</value>
   </values>

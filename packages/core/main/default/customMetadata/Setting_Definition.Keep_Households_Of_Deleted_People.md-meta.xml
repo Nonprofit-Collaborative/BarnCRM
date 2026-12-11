@@ -23,12 +23,20 @@
     <value xsi:type="xsd:string">People and Households</value>
   </values>
   <values>
+    <field>Group__c</field>
+    <value xsi:type="xsd:string">People</value>
+  </values>
+  <values>
+    <field>Box__c</field>
+    <value xsi:type="xsd:string">Households</value>
+  </values>
+  <values>
     <field>Setting_Key__c</field>
     <value xsi:type="xsd:string">Keep_Households_Of_Deleted_People__c</value>
   </values>
   <values>
     <field>Sort_Order__c</field>
-    <value xsi:type="xsd:double">35</value>
+    <value xsi:type="xsd:double">45</value>
   </values>
   <values>
     <field>Settings_Object__c</field>

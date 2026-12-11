@@ -13,7 +13,7 @@ stands on its own, under its own heading.
 2. Read **Why it happens** to confirm the entry fits your org.
 3. Follow **How to fix it**. Every fix is something an admin can do in a few minutes.
 
-If nothing here matches, open the Error Log tile on the Hub home page and include what it says
+If nothing here matches, open the Error Log tab and include what it says
 in a bug report on GitHub (see [SUPPORT.md](../../SUPPORT.md); remove names, emails and amounts
 first).
 
@@ -26,7 +26,7 @@ Fundraising Staff) cannot work with people or households. For example:
 
 - An error that says "Access to entity 'Contact' denied" or "Access to entity 'Account' denied".
 - Empty lists of people, households or organizations, although the records exist.
-- A Find that returns nothing for a query that returns records for you.
+- A Record Finder query that returns nothing for a query that returns records for you.
 - Access Manager refusing to give a role or an extra permission, or the Access page showing the
   cards with no buttons, for someone who holds BarnCRM Access Manager.
 - Reports or dashboards missing for someone who holds a Fundraising or Volunteers permission set.
@@ -56,12 +56,12 @@ Your own permission sets are never changed by a BarnCRM upgrade, so this is done
 
 **What you see.** A household, gift, grant, program or other BarnCRM record page has no **Log a
 Call**, **New Task** or **New Event** button in its action bar, while other buttons such as
-**Edit** are there. Health Check may also report **BarnCRM Layouts Are Missing Activity
+**Edit** are there. Org Checkup may also report **BarnCRM Layouts Are Missing Activity
 Actions**.
 
 **Why it happens.** Salesforce cannot install a packaged page layout that lists these standard
 actions, so BarnCRM's layouts arrive without them and BarnCRM adds them in your org after the
-install. That happens when first-run setup finishes, for the modules installed then. A module
+install. That happens when Start BarnCRM finishes, for the modules installed then. A module
 installed later, or a layout where someone removed the actions, does not get them on its own,
 and a BarnCRM upgrade never puts back an action you removed. Adding them also needs **Deploy
 Metadata from Non-Certified Package Versions via Apex** turned on in Setup, Apex Settings, until
@@ -71,19 +71,19 @@ BarnCRM has passed Salesforce's security review.
 
 1. In Setup, Apex Settings, check that **Deploy Metadata from Non-Certified Package Versions via
    Apex** is on.
-2. Open [Health Check](health-check.md), find **BarnCRM Layouts Are Missing Activity Actions**,
+2. Open [Org Checkup](health-check.md), find **BarnCRM Layouts Are Missing Activity Actions**,
    and choose **Add Activity Actions**. It adds only the actions each named layout lacks.
-3. Wait two minutes and reload the record page. If the buttons are still missing, open the Error
-   Log tile on the Hub home page and look for an **Activity actions** entry.
+3. Wait two minutes and reload the record page. If the buttons are still missing, open the
+   **Error Log** tab and look for an **Activity actions** entry.
 
-If you removed an action on purpose, leave the finding as it is; it is information only. Without
-BarnCRM Org Optimizer (which holds Health Check), add the actions in Setup, Object Manager, the
-object, Page Layouts, under **Mobile and Lightning Actions**.
+If you removed an action on purpose, leave the finding as it is; it is information only. To add
+the actions by hand instead, use Setup, Object Manager, the object, Page Layouts, under
+**Mobile and Lightning Actions**.
 
 ### Every User Can Change BarnCRM Settings or Erase People
 
 **What you see.** People who hold no BarnCRM Admin role can open BarnCRM Settings, erase people,
-bulk delete records or use other admin tools. Health Check reports **BarnCRM Permissions on
+bulk delete records or use other admin tools. Org Checkup reports **BarnCRM Permissions on
 Profiles**, naming profiles such as Standard User.
 
 **Why it happens.** BarnCRM was installed with **Install for All Users**. That choice gives every
@@ -94,17 +94,17 @@ finishes it, for every profile except System Administrator. System Administrator
 few permissions BarnCRM gives nobody by default, such as Override Receipt Lock: give those person
 by person. A module installed for all users
 after that, or a BarnCRM permission added to a profile by hand, leaves the permissions on the
-profile, and Health Check reports them.
+profile, and Org Checkup reports them.
 
 **How to fix it.**
 
-1. Open [Health Check](health-check.md), find **BarnCRM Permissions on Profiles**, and choose
+1. Open [Org Checkup](health-check.md), find **BarnCRM Permissions on Profiles**, and choose
    **Remove From Profiles**. It removes only the BarnCRM permissions on the profiles it names, and
    leaves System Administrator alone.
-2. Wait a minute and run Health Check again; the finding is gone.
+2. Wait a minute and run Org Checkup again; the finding is gone.
 3. Make sure the people who need BarnCRM hold the right role (see [Access](access.md)).
 
-Without BarnCRM Org Optimizer (which holds Health Check), remove them by hand: in Setup, open
+To remove them by hand instead: in Setup, open
 **Profiles**, the profile, **Custom Permissions**, **Edit**, and remove the BarnCRM ones (the
 ones named Manage BarnCRM Settings, Erase People, Bulk Delete Records and so on), then save.
 

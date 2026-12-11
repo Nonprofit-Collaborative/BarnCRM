@@ -1,14 +1,11 @@
 /**
- * The seam the BarnCRM Rollup Builder module uses to keep totals current when Core saves,
- * merges or loads records, under the package's cross-package
- * extension mechanism and in the shape of `HealthCheckExtension`.
+ * The seam Rollup Builder uses to keep totals current when Core saves, merges or loads
+ * records, in the shape of `HealthCheckExtension`.
  *
- * Core does not contain the rollup engine and may not name it. It looks up an implementation by
- * name (`RollupEngineExtensions`) and, where none is installed, skips the step: an org without
- * the module has no totals to keep current. One interface since the namespaced cut-over:
- * the second and third seams (Turn on, settings saved) are methods here.
+ * Core's saves, merges and loads look the engine up by name (`RollupEngineExtensions`) and,
+ * where none can be built, skip the step: totals are never worth failing a save. The second and
+ * third seams (Turn on, settings saved) are methods here.
  */
-@NamespaceAccessible
 public interface RollupEngineExtension {
 	/**
 	 * Recalculates the totals on the survivors of a merge, read off the deleted records the

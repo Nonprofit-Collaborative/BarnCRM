@@ -1,5 +1,6 @@
 /**
- * What the BarnCRM Forms module does at install and at every upgrade.
+ * What the BarnCRM Forms and Portals package does at install and at every upgrade: the Forms
+ * module's steps, then Portal Builder's (`PortalPostInstall`), the package's other module.
  *
  * Each step is safe to run twice and none can abort an install, since every failure is written
  * to the Error Log instead:
@@ -10,9 +11,10 @@
  *    installer's job runs it after its own grant; with no installer it is queued alone.
  * 3. Seal any signing key stored before keys were sealed. Runs first, before the
  *    setup marker's save.
+ * 4. Portal Builder's own steps, which mark its module as set up too.
  *
  * The steps are `runSetup`, which also adds the module to Core's setup marker and is what Finish
- * Setup runs for a module copied into an org by hand (FS1, `ModuleSetups`).
+ * Setup runs for a module copied into an org by hand (`ModuleSetups`).
  */
 @NamespaceAccessible
 public with sharing class FormsPostInstall implements InstallHandler, ModuleSetup {
@@ -47,5 +49,10 @@ public with sharing class FormsPostInstall implements InstallHandler, ModuleSetu
 		}
 		ModuleSetups.markRan(MODULE_KEY);
 		ModuleAccessSyncs.setUp(MODULE_KEY, installerId);
+		try {
+			new PortalPostInstall().runSetup(installerId);
+		} catch (Exception e) {
+			ErrorLogger.log(e, 'FormsPostInstall.portalSetup');
+		}
 	}
 }

@@ -27,7 +27,7 @@ private class FormDeleteGuardTest {
 		String forms = Form__c.SObjectType.getDescribe(SObjectDescribeOptions.DEFERRED).getName();
 		String versions = Form_Version__c.SObjectType.getDescribe(SObjectDescribeOptions.DEFERRED).getName();
 		return TestUsers.grantAccess(
-			TestUsers.standardUserWith('Zzformdel', new List<String>{ TestUsers.CORE_ADMIN, 'Forms_Staff' }),
+			TestUsers.standardUserWith('Zzformdel', new List<String>{ TestUsers.CORE_ADMIN, 'Form_Builder_Staff' }),
 			new List<String>{ 'object:' + forms + ':REDVM', 'object:' + versions + ':RED' }
 		);
 	}

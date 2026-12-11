@@ -7,16 +7,16 @@
 private class DuplicateServiceTest {
 	@TestSetup
 	static void createTestUser() {
-		TestUsers.withPermissionSets(new List<String>{ TestUsers.CORE_ADMIN, 'BarnCRM_Duplicate_Review' });
+		TestUsers.withPermissionSets(new List<String>{ TestUsers.CORE_ADMIN, 'BarnCRM_Duplicate_Manager' });
 	}
 
 	/**
-	 * The administrator these tests run as: BarnCRM Admin and the Duplicate Review add-on, which
+	 * The administrator these tests run as: BarnCRM Admin and the Duplicate Manager add-on, which
 	 * gives the duplicate record sets. No role carries them, and a packaged set carries no
 	 * standard object access, so TestUsers gives the access the add-on declares.
 	 */
 	private static User reviewer() {
-		return TestUsers.withPermissionSets(new List<String>{ TestUsers.CORE_ADMIN, 'BarnCRM_Duplicate_Review' });
+		return TestUsers.withPermissionSets(new List<String>{ TestUsers.CORE_ADMIN, 'BarnCRM_Duplicate_Manager' });
 	}
 
 	/** Saved past any duplicate rule that only alerts, as an import that saved anyway would. */

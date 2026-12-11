@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+  <fullName>Section_Order__c</fullName>
+  <description>The place of the row's section inside its group in the BarnCRM Settings navigation, lowest first (10, 20, 30). Set on the same row as Section Icon; rows that set it agree. A section none of whose rows sets it comes last in its group.</description>
+  <externalId>false</externalId>
+  <fieldManageability>DeveloperControlled</fieldManageability>
+  <label>Section Order</label>
+  <precision>4</precision>
+  <required>false</required>
+  <scale>0</scale>
+  <type>Number</type>
+  <unique>false</unique>
+</CustomField>

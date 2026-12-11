@@ -218,12 +218,7 @@ public with sharing class EventDashboardController {
 			WHERE Event__c = :eventId
 			WITH USER_MODE
 		];
-		AggregateResult money = [
-			SELECT COUNT(Id) lines, SUM(Received__c) received
-			FROM Event_Funding__c
-			WHERE Event__c = :eventId
-			WITH USER_MODE
-		];
+		AggregateResult money = EventBudgetController.sponsorMoney(eventId);
 		if ((Integer) spend.get('lines') == 0 && (Integer) money.get('lines') == 0) {
 			return null;
 		}

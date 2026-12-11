@@ -26,7 +26,7 @@ jest.mock(
 jest.mock('@salesforce/customPermission/Manage_BarnCRM_Settings', () => ({ default: true }), {
   virtual: true
 });
-jest.mock('@salesforce/customPermission/Find_And_Export_Records', () => ({ default: true }), {
+jest.mock('@salesforce/customPermission/Record_Finder_And_Export', () => ({ default: true }), {
   virtual: true
 });
 jest.mock('@salesforce/customPermission/Bulk_Update_Records', () => ({ default: false }), {
@@ -67,19 +67,33 @@ jest.mock(
   },
   { virtual: true }
 );
-jest.mock(
-  '@salesforce/apex/ArchiveController.canViewArchive',
-  () => {
-    const { createApexTestWireAdapter } = require('@salesforce/sfdx-lwc-jest');
-    return { default: createApexTestWireAdapter(jest.fn()) };
-  },
-  { virtual: true }
-);
+jest.mock('@salesforce/apex/DataManagerController.getToolLinks', () => ({ default: jest.fn() }), {
+  virtual: true
+});
 import findToolStateKey from '@salesforce/apex/DataManagerController.findToolStateKey';
 import orgOptimizerInstalled from '@salesforce/apex/DataManagerController.orgOptimizerInstalled';
 import panelStateKey from '@salesforce/apex/DataManagerController.panelStateKey';
-import canViewArchive from '@salesforce/apex/ArchiveController.canViewArchive';
+import getToolLinks from '@salesforce/apex/DataManagerController.getToolLinks';
 import { CurrentPageReference } from 'lightning/navigation';
+
+/** The tools the server lists for an administrator, as ToolLinkProvider rows. */
+function link(name, iconName) {
+  return {
+    name,
+    label: `c.Core_DataManager_${name}Title`,
+    description: `The ${name} tool.`,
+    iconName,
+    groupName: 'findChange',
+    tabName: 'Archive_And_Backup',
+    panel: name
+  };
+}
+const BACKUP_LINK = {
+  ...link('backup', 'standard:database'),
+  label: 'c.Core_DataManager_BackupTitle'
+};
+const ARCHIVE_LINK = link('archive', 'standard:shipment');
+const ARCHIVED_LINK = link('archived', 'standard:record_lookup');
 
 // eslint-disable-next-line @lwc/lwc/no-async-operation
 const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
@@ -96,7 +110,8 @@ function select(element, name) {
   one(element, 'tools').dispatchEvent(new CustomEvent('select', { detail: { name } }));
 }
 
-async function render(optimizerInstalled = true) {
+async function render(optimizerInstalled = true, links = [BACKUP_LINK, ARCHIVE_LINK]) {
+  getToolLinks.mockResolvedValue(links);
   const element = createElement('c-data-manager', { is: DataManager });
   document.body.appendChild(element);
   orgOptimizerInstalled.emit(optimizerInstalled);
@@ -170,7 +185,6 @@ describe('c-data-manager', () => {
       'files',
       'maps',
       'find',
-      'grid',
       'backup',
       'archive',
       'optimizer',
@@ -183,26 +197,55 @@ describe('c-data-manager', () => {
     expect(titles.backup).toBe('c.Core_DataManager_BackupTitle');
   });
 
-  it('shows Archived Records to holders of the big object grant and opens it on this page', async () => {
-    const element = await render();
-    expect(tiles(element).map((tile) => tile.name)).not.toContain('archived');
-    canViewArchive.emit(true);
-    await flush();
+  it('shows the tools the server lists, and opens the tab each lives on, on its panel', async () => {
+    const element = await render(true, [BACKUP_LINK, ARCHIVE_LINK, ARCHIVED_LINK]);
     expect(tiles(element).map((tile) => tile.name)).toContain('archived');
+    panelStateKey.emit('c__panel');
     select(element, 'archived');
     await flush();
-    expect(mockNavigate).not.toHaveBeenCalled();
-    expect(one(element, 'panel').querySelector('c-archived-records')).not.toBeNull();
+    expect(mockNavigate).toHaveBeenLastCalledWith({
+      type: 'standard__navItemPage',
+      attributes: { apiName: 'Archive_And_Backup' },
+      state: { c__panel: 'archived' }
+    });
+    expect(one(element, 'panel')).toBeNull();
+    expect(element.shadowRoot.querySelector('c-archived-records')).toBeNull();
+  });
+
+  it('shows only Core tools when the server lists none, or cannot list them', async () => {
+    let element = await render(true, []);
+    let names = tiles(element).map((tile) => tile.name);
+    expect(names).not.toContain('backup');
+    expect(names).toContain('find');
+    document.body.removeChild(element);
+
+    getToolLinks.mockRejectedValue(new Error('No access'));
+    element = createElement('c-data-manager', { is: DataManager });
+    document.body.appendChild(element);
+    orgOptimizerInstalled.emit(true);
+    await flush();
+    names = tiles(element).map((tile) => tile.name);
+    expect(names).not.toContain('backup');
+    expect(names).toContain('find');
   });
 
   it('opens the panel a link names in the page state, by the namespaced key', async () => {
     const element = await render();
-    CurrentPageReference.emit({ state: { c__panel: 'archived' } });
+    CurrentPageReference.emit({ state: { c__panel: 'files' } });
     await flush();
     expect(one(element, 'panel')).toBeNull();
     panelStateKey.emit('c__panel');
     await flush();
-    expect(one(element, 'panel').querySelector('c-archived-records')).not.toBeNull();
+    expect(one(element, 'panel').querySelector('c-files-import')).not.toBeNull();
+  });
+
+  it('leaves a panel that lives on another tab to that tab', async () => {
+    const element = await render();
+    panelStateKey.emit('c__panel');
+    CurrentPageReference.emit({ state: { c__panel: 'archived' } });
+    await flush();
+    expect(one(element, 'panel')).toBeNull();
+    expect(one(element, 'tools')).not.toBeNull();
   });
 
   it('ignores a page state naming no panel', async () => {
@@ -220,14 +263,27 @@ describe('c-data-manager', () => {
     expect(tiles(element).map((tile) => tile.name)).toContain('duplicates');
   });
 
-  it('opens Backup Sets on this page, with a way back to the hub', async () => {
+  it('opens Backup Sets on the Archive and Backup tab', async () => {
     const element = await render();
+    panelStateKey.emit('c__panel');
     select(element, 'backup');
+    await flush();
+    expect(mockNavigate).toHaveBeenLastCalledWith({
+      type: 'standard__navItemPage',
+      attributes: { apiName: 'Archive_And_Backup' },
+      state: { c__panel: 'backup' }
+    });
+    expect(one(element, 'tools')).not.toBeNull();
+  });
+
+  it('opens Import Files on this page, with a way back to the hub', async () => {
+    const element = await render();
+    select(element, 'files');
     await flush();
     expect(mockNavigate).not.toHaveBeenCalled();
     expect(one(element, 'tools')).toBeNull();
-    expect(one(element, 'panel').querySelector('c-backup-sets')).not.toBeNull();
-    expect(one(element, 'panel').querySelector('c-files-import')).toBeNull();
+    expect(one(element, 'panel').querySelector('c-files-import')).not.toBeNull();
+    expect(one(element, 'panel').querySelector('c-saved-maps')).toBeNull();
 
     one(element, 'back').click();
     await flush();
@@ -243,13 +299,13 @@ describe('c-data-manager', () => {
     expect(one(element, 'panel').querySelector('c-saved-maps')).not.toBeNull();
   });
 
-  it('opens Duplicate Matching from its tile', async () => {
+  it('opens Duplicate Manager from its tile', async () => {
     const element = await render();
     select(element, 'duplicates');
     await flush();
     expect(mockNavigate).toHaveBeenLastCalledWith({
       type: 'standard__navItemPage',
-      attributes: { apiName: 'Duplicate_Matching' }
+      attributes: { apiName: 'Duplicate_Manager' }
     });
   });
 
@@ -270,7 +326,7 @@ describe('c-data-manager', () => {
     await flush();
     expect(mockNavigate).toHaveBeenLastCalledWith({
       type: 'standard__navItemPage',
-      attributes: { apiName: 'Duplicate_Matching' }
+      attributes: { apiName: 'Duplicate_Manager' }
     });
   });
 
@@ -278,7 +334,7 @@ describe('c-data-manager', () => {
     const element = await render();
     const input = one(element, 'task-input');
 
-    // Bulk Update Records is off in this test, so Super Transformer's tasks are not offered.
+    // Bulk Update Records is off in this test, so Bulk Editor's tasks are not offered.
     input.value = 'fix capital letters in names';
     input.dispatchEvent(new CustomEvent('change'));
     await flush();
@@ -335,7 +391,7 @@ describe('c-data-manager', () => {
     });
     expect(mockNavigate).toHaveBeenCalledWith({
       type: 'standard__navItemPage',
-      attributes: { apiName: 'Find' },
+      attributes: { apiName: 'Record_Finder' },
       state: { ns__tool: 'delete' }
     });
   });
@@ -363,25 +419,11 @@ describe('c-data-manager', () => {
     expect(BarnConfirmModal.open).not.toHaveBeenCalled();
     expect(mockNavigate).toHaveBeenLastCalledWith({
       type: 'standard__navItemPage',
-      attributes: { apiName: 'Find' }
+      attributes: { apiName: 'Record_Finder' }
     });
   });
 
-  it('opens the Grid view of the Find tab from its tile', async () => {
-    const element = await render();
-    findToolStateKey.emit('ns__tool');
-
-    select(element, 'grid');
-    await flush();
-
-    expect(mockNavigate).toHaveBeenLastCalledWith({
-      type: 'standard__navItemPage',
-      attributes: { apiName: 'Find' },
-      state: { ns__view: 'grid' }
-    });
-  });
-
-  it('opens Super Transformer, with no Find note, from the Update Many Records tile', async () => {
+  it('opens Bulk Editor, with no Find note, from the Update Many Records tile', async () => {
     const element = await render();
     findToolStateKey.emit('ns__tool');
 
@@ -391,7 +433,7 @@ describe('c-data-manager', () => {
     expect(BarnConfirmModal.open).not.toHaveBeenCalled();
     expect(mockNavigate).toHaveBeenLastCalledWith({
       type: 'standard__navItemPage',
-      attributes: { apiName: 'Bulk_Update' }
+      attributes: { apiName: 'Bulk_Editor' }
     });
   });
 
@@ -402,12 +444,12 @@ describe('c-data-manager', () => {
     await flush();
     expect(mockNavigate).toHaveBeenLastCalledWith({
       type: 'standard__navItemPage',
-      attributes: { apiName: 'Import' }
+      attributes: { apiName: 'Super_Importer' }
     });
 
     select(element, 'optimizer');
     await flush();
-    expect(mockNavigate.mock.calls[1][0].attributes.apiName).toBe('Data_Hygiene');
+    expect(mockNavigate.mock.calls[1][0].attributes.apiName).toBe('Org_Optimizer');
 
     select(element, 'nothing');
     await flush();
@@ -537,7 +579,7 @@ describe('c-data-manager', () => {
     await flush();
     expect(mockNavigate).toHaveBeenLastCalledWith({
       type: 'standard__navItemPage',
-      attributes: { apiName: 'Import' }
+      attributes: { apiName: 'Super_Importer' }
     });
 
     getMappings.error({ message: 'No access' });
@@ -548,7 +590,7 @@ describe('c-data-manager', () => {
   it("includes the job history and Salesforce's own tools as new-tab tiles", async () => {
     const element = await render();
 
-    expect(element.shadowRoot.querySelector('c-data-job-history')).not.toBeNull();
+    expect(element.shadowRoot.querySelector('c-job-history')).not.toBeNull();
     const salesforce = one(element, 'salesforce-tools');
     expect(salesforce.groups[0].label).toBe('c.Core_DataManager_SalesforceHeading');
     const links = tiles(element, 'salesforce-tools');

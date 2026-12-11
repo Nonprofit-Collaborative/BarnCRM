@@ -7,14 +7,13 @@
  * has shipped Setting Definition rows naming itself, which is how a module that
  * Core knows nothing else about announces itself to the settings console.
  */
-@NamespaceAccessible
 public with sharing class ModuleDetectionService {
 	// detection-only: Giving package is optional
 	private static final String GIVING_FUND_OBJECT = 'Fund__c';
 	// detection-only: Giving package is optional
 	private static final String GIVING_APPEAL_OBJECT = 'Appeal__c';
 	// detection-only: the Import framework ships later in Core
-	private static final String IMPORT_BATCH_OBJECT = 'Import_Batch__c';
+	private static final String IMPORT_BATCH_OBJECT = 'Data_Job__c';
 
 	private static final String MODULE_CORE = 'Core';
 	private static final String MODULE_GIVING = 'Giving';
@@ -22,22 +21,16 @@ public with sharing class ModuleDetectionService {
 	/** Each module's own README, which says what the module is without assuming a suite. */
 	private static final String DOCS_BASE = 'https://github.com/Nonprofit-Collaborative/BarnCRM/blob/main/packages/';
 
-	/** The two editions the Setup Assistant's first step offers, as `Suite__c` stores them. */
-	@NamespaceAccessible
-	public static final String SUITE_STANDARD = 'Standard';
-	@NamespaceAccessible
-	public static final String SUITE_NONPROFIT = 'Nonprofit';
-
 	/**
-	 * The legacy values `Suite__c` can hold, lower
-	 * case, by the value that replaced each. `CorePostInstall` rewrites a stored one; until it
-	 * has run (an org gate deploys without it), `chosenSuite` and Recent Changes read them as the
-	 * new values. Only BarnCRM's own test orgs ever stored them.
+	 * The two editions a catalog row's `Editions__c` names: what an organization installs. The
+	 * Standard Edition's modules are always offered; the Nonprofit Edition's while Show
+	 * Nonprofit Modules is ticked.
 	 */
-	public static final Map<String, String> SUITE_BY_OLD_VALUE = new Map<String, String>{
-		'community' => SUITE_STANDARD,
-		'impact' => SUITE_NONPROFIT
-	};
+	public static final String EDITION_STANDARD = 'Standard';
+	public static final String EDITION_NONPROFIT = 'Nonprofit';
+
+	/** Whether modules only the Nonprofit Edition offers are listed: one reversible yes or no. */
+	public static final String KEY_SHOW_NONPROFIT_MODULES = 'Show_Nonprofit_Modules__c';
 
 	/** Salesforce's installer for one package version, relative to the org's own domain. */
 	private static final String INSTALL_PATH = '/packaging/installPackage.apexp?p0=';
@@ -45,9 +38,8 @@ public with sharing class ModuleDetectionService {
 	/** A Lightning app by its developer name, relative to the org's own domain. */
 	private static final String APP_PATH = '/lightning/app/';
 
-	/** The catalog names of the optional tools Core points to when they are installed. */
+	/** The catalog name of the optional tools Core points to when they are installed. */
 	public static final String MODULE_ORG_OPTIMIZER = 'OrgOptimizer';
-	public static final String MODULE_SAMPLE_DATA = 'SampleData';
 
 	/** Stands in for whether a module is installed, by catalog name, in Core's tests. */
 	@TestVisible
@@ -55,14 +47,43 @@ public with sharing class ModuleDetectionService {
 
 	/**
 	 * True when the module with this catalog name is installed here: a module announces itself
-	 * with the Setting Definition rows it ships (`Module__c`).
+	 * with the Setting Definition rows it ships (`Module__c`). A Core feature's catalog name
+	 * counts only while the feature is on.
 	 */
-	@NamespaceAccessible
 	public static Boolean isInstalled(String moduleName) {
 		if (installedOverride.containsKey(moduleName)) {
 			return installedOverride.get(moduleName);
 		}
-		return announcedModules().contains(moduleName.toLowerCase());
+		String key = moduleName.toLowerCase();
+		return announcedModules().contains(key) && !FeatureSwitchService.catalogRowsOff().contains(key);
+	}
+
+	/**
+	 * True when any of these modules (catalog names) is installed here, for a Core switch that
+	 * serves only them (`FeatureSwitchService.isShown`). Only module rows count: a Core feature's
+	 * row is never one of them, so the answer never asks a switch and cannot loop back to one.
+	 */
+	public static Boolean anyModulePresent(List<String> moduleNames) {
+		Set<String> announced = null;
+		for (String name : moduleNames == null ? new List<String>() : moduleNames) {
+			if (installedOverride.containsKey(name)) {
+				if (installedOverride.get(name)) {
+					return true;
+				}
+				continue;
+			}
+			if (announced == null) {
+				announced = announcedModules();
+			}
+			BarnCRM_Module__mdt row = catalogRow(name);
+			Boolean here = row == null
+				? announced.contains(name.toLowerCase())
+				: !isCoreFeature(row) && isPresent(row, announced);
+			if (here) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 	/**
@@ -77,7 +98,7 @@ public with sharing class ModuleDetectionService {
 	@TestVisible
 	private static Boolean givingPresentOverride;
 
-	/** One row of the module list the Setup Assistant shows in step six. */
+	/** One row of the module list Module Manager and the home page show. */
 	public class ModuleInfo {
 		@AuraEnabled
 		public String name;
@@ -110,6 +131,12 @@ public with sharing class ModuleDetectionService {
 		/** True when the catalog marks the module as in beta (`Beta__c`); false for Core. */
 		@AuraEnabled
 		public Boolean beta;
+		/** The content asset that is the module's logo (`Logo__c`), or null. */
+		@AuraEnabled
+		public String logo;
+		/** The tab whose icon stands in for the logo (`Icon_Tab__c`), or null. */
+		@AuraEnabled
+		public String iconTab;
 		/**
 		 * For a module that is here, its everyday tabs (`Staff_Tabs__c`, for its app or BarnCRM
 		 * Console) and its admin tabs (`Admin_Tabs__c`, for BarnCRM Admin Console), by label and comma
@@ -150,31 +177,18 @@ public with sharing class ModuleDetectionService {
 	}
 
 	/**
-	 * The edition the administrator chose, `Standard` or `Nonprofit`, or null before anyone
-	 * chose. A legacy value reads as the value that replaced it; any other value
-	 * typed in Setup counts as no choice.
+	 * Whether the modules only the Nonprofit Edition offers are listed where they are not
+	 * installed (Home, Module Manager). Saved org-wide, asked in Getting Started's first step and
+	 * changed in Module Manager; shown unless an administrator unticked it. It installs, removes
+	 * and turns off nothing.
 	 */
-	public static String chosenSuite() {
-		String suite = SettingsService.coreText('Suite__c');
-		if (String.isBlank(suite)) {
-			return null;
-		}
-		for (String known : new List<String>{ SUITE_STANDARD, SUITE_NONPROFIT }) {
-			if (known.equalsIgnoreCase(suite.trim())) {
-				return known;
-			}
-		}
-		return SUITE_BY_OLD_VALUE.get(suite.trim().toLowerCase());
+	public static Boolean showNonprofitModules() {
+		return SettingsService.coreFlag(KEY_SHOW_NONPROFIT_MODULES);
 	}
 
-	/** The Giving module alone, for the suite step: whether it is here, and where to read and install it. */
-	public static ModuleInfo givingModule() {
-		BarnCRM_Module__mdt row = catalogRow(MODULE_GIVING);
-		if (row == null) {
-			row = new BarnCRM_Module__mdt(DeveloperName = MODULE_GIVING, Package_Folder__c = 'giving');
-		}
-		Boolean present = isGivingPresent();
-		return module(row, present, present ? appIds(new List<BarnCRM_Module__mdt>{ row }) : null);
+	/** The edition whose modules are offered: the Nonprofit Edition's while they are shown. */
+	private static String offeredEdition() {
+		return showNonprofitModules() ? EDITION_NONPROFIT : EDITION_STANDARD;
 	}
 
 	/** Salesforce's installer for a published version, or null when none is published. */
@@ -187,16 +201,22 @@ public with sharing class ModuleDetectionService {
 
 	/**
 	 * The BarnCRM packages this org is offered, each saying whether it is here: Core, then
-	 * every module the catalog says the chosen edition offers (the Standard Edition's, before
-	 * one is chosen), and any module that is already installed whatever the edition.
+	 * every module the catalog says the Standard Edition offers, the Nonprofit Edition's too
+	 * while Show Nonprofit Modules is ticked, and any module that is already installed whatever
+	 * the edition. A Core feature's row (folder `core`) is not a package, so it is left out.
 	 */
 	public static List<ModuleInfo> getModules() {
 		Set<String> announced = announcedModules();
-		String edition = chosenSuite() == null ? SUITE_STANDARD : chosenSuite();
+		String edition = offeredEdition();
 		List<ModuleInfo> offered = new List<ModuleInfo>{
 			module(new BarnCRM_Module__mdt(DeveloperName = MODULE_CORE, Package_Folder__c = 'core'), true, null)
 		};
-		List<BarnCRM_Module__mdt> rows = catalog();
+		List<BarnCRM_Module__mdt> rows = new List<BarnCRM_Module__mdt>();
+		for (BarnCRM_Module__mdt row : catalog()) {
+			if (!isCoreFeature(row)) {
+				rows.add(row);
+			}
+		}
 		Map<String, Boolean> presentByName = new Map<String, Boolean>();
 		Map<String, String> labelByName = new Map<String, String>();
 		for (BarnCRM_Module__mdt row : rows) {
@@ -256,6 +276,9 @@ public with sharing class ModuleDetectionService {
 	 */
 	private static Boolean isPresent(BarnCRM_Module__mdt row, Set<String> announced) {
 		String name = row.DeveloperName;
+		if (isCoreFeature(row)) {
+			return !FeatureSwitchService.catalogRowsOff().contains(name.toLowerCase());
+		}
 		if (announced.contains(name.toLowerCase())) {
 			return true;
 		}
@@ -265,7 +288,12 @@ public with sharing class ModuleDetectionService {
 		return String.isNotBlank(row.Probe_Object__c) && objectExists(row.Probe_Object__c.trim());
 	}
 
-	/** The catalog rows of the modules installed here, in catalog order. */
+	/** True for the row of a Core feature (folder `core`), which is here while the feature is on. */
+	private static Boolean isCoreFeature(BarnCRM_Module__mdt row) {
+		return 'core'.equalsIgnoreCase(row.Package_Folder__c);
+	}
+
+	/** The catalog rows of the modules installed here, and of the Core features on, in catalog order. */
 	public static List<BarnCRM_Module__mdt> installedCatalog() {
 		Set<String> announced = announcedModules();
 		List<BarnCRM_Module__mdt> here = new List<BarnCRM_Module__mdt>();
@@ -277,17 +305,37 @@ public with sharing class ModuleDetectionService {
 		return here;
 	}
 
-	/** True when the catalog says the chosen edition (Standard before one is chosen) offers it. */
-	@NamespaceAccessible
-	public static Boolean isOffered(String moduleName) {
-		String edition = chosenSuite() == null ? SUITE_STANDARD : chosenSuite();
-		return offeredIn(catalogRow(moduleName), edition);
+	/**
+	 * The catalog names of every area shipped in the same package as this one, itself first:
+	 * uninstalling the package removes all of them together. Just itself for a Core feature,
+	 * which no uninstall removes on its own.
+	 */
+	public static List<String> samePackage(String moduleName) {
+		List<String> names = new List<String>{ moduleName };
+		BarnCRM_Module__mdt own = catalogRow(moduleName);
+		if (own == null || isCoreFeature(own) || String.isBlank(own.Package_Folder__c)) {
+			return names;
+		}
+		for (BarnCRM_Module__mdt row : catalog()) {
+			if (row.DeveloperName != moduleName && own.Package_Folder__c.equalsIgnoreCase(row.Package_Folder__c)) {
+				names.add(row.DeveloperName);
+			}
+		}
+		return names;
 	}
 
-	/** True when the catalog row lists the given edition among those that offer it. */
+	/** True when the catalog says an edition whose modules are offered here offers it. */
+	public static Boolean isOffered(String moduleName) {
+		return offeredIn(catalogRow(moduleName), offeredEdition());
+	}
+
+	/**
+	 * True when the catalog row lists the given edition among those that offer it. A Core
+	 * feature's row is never offered as a module: it comes with Core and is turned on in Settings.
+	 */
 	@TestVisible
 	private static Boolean offeredIn(BarnCRM_Module__mdt row, String edition) {
-		if (row == null || String.isBlank(row.Editions__c) || String.isBlank(edition)) {
+		if (row == null || isCoreFeature(row) || String.isBlank(row.Editions__c) || String.isBlank(edition)) {
 			return false;
 		}
 		for (String part : row.Editions__c.split(';')) {
@@ -304,7 +352,7 @@ public with sharing class ModuleDetectionService {
 	 */
 	@TestVisible
 	private static Boolean isNonprofitOnly(BarnCRM_Module__mdt row) {
-		return row != null && String.isNotBlank(row.Editions__c) && !offeredIn(row, SUITE_STANDARD);
+		return row != null && String.isNotBlank(row.Editions__c) && !offeredIn(row, EDITION_STANDARD);
 	}
 
 	/** The shipped module catalog, lowest Sort Order first. */
@@ -372,6 +420,8 @@ public with sharing class ModuleDetectionService {
 		info.present = present;
 		info.nonprofitOnly = isNonprofitOnly(row);
 		info.beta = row.Beta__c == true;
+		info.logo = String.isBlank(row.Logo__c) ? null : row.Logo__c.trim();
+		info.iconTab = String.isBlank(row.Icon_Tab__c) ? null : row.Icon_Tab__c.trim();
 		info.docsUrl = DOCS_BASE + row.Package_Folder__c + '/README.md';
 		info.installUrl = present ? null : installUrl(row.Install_Version_Id__c);
 		info.appUrl = present && String.isNotBlank(row.App_Name__c) ? appUrl(row.App_Name__c.trim(), appIds) : null;

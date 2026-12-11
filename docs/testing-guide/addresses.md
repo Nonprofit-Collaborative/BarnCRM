@@ -90,12 +90,12 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 |---|---|---|
 | 1 | Open **BarnCRM Settings**, **Addresses**. | **Turn on seasonal addresses** is not ticked. The **Seasonal Address Swap** section reads **Seasonal Addresses is off, so seasonal addresses will not move on their own. Turn it on above and choose Save to schedule the nightly swap.** It has **Run the Swap Now** and no **Schedule Nightly Run** or **Stop Nightly Run** button. |
 | 2 | Tick **Turn on seasonal addresses** and choose **Save**. Do not refresh the page. | **Your settings are saved.** The section now reads **The swap runs every night at 12:30 AM, in your organization's time zone.** with the next run date below. |
-| 2a | Untick **Turn on seasonal addresses** and choose **Save**, then tick it and **Save** again. | After the untick the section reads **Seasonal Addresses is off...** with no next run date. After the second save it reads **The swap runs every night...** again, and **Health Check** does not list the swap as unscheduled. |
+| 2a | Untick **Turn on seasonal addresses** and choose **Save**, then tick it and **Save** again. | After the untick the section reads **Seasonal Addresses is off...** with no next run date. After the second save it reads **The swap runs every night...** again, and **Org Checkup** does not list the swap as unscheduled. |
 | 3 | Edit the Phoenix address so its season runs from yesterday to a date next month. | Saved. |
 | 4 | Select **Run the Swap Now**. | **The swap has started. Refresh this page in a minute to see what it did.** |
 | 5 | Wait a minute and refresh. | **Seasonal Addresses Last Swapped** shows a time a minute ago and **1 moved to a seasonal address, 0 moved back, 0 could not be changed.** |
 | 6 | Open The Garcia Family. | **Primary** is on Phoenix; Billing Address reads Phoenix; the Home address record has **Replaced By Seasonal** ticked. |
-| 7 | Open **Home**. | The **Seasonal Addresses Last Swapped** tile shows the same time and sentence. |
+| 7 | Open **Home**. | **Needs Attention** has no seasonal address row (the swap has run and is scheduled). |
 
 **Cleanup:** keep **Turn on seasonal addresses** on for T-ADDR-07.
 
@@ -255,7 +255,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 
 ## T-ADDR-17: Undeliverable and the Status Menu
 
-**Purpose:** staff mark an address Former, Undeliverable or Current from the card; an undeliverable primary is flagged and counted by the Data Quality check, which opens in Find.
+**Purpose:** staff mark an address Former, Undeliverable or Current from the card; an undeliverable primary is flagged and counted by the Data Quality check, which opens in Record Finder.
 **Prerequisites:** staff user and an admin, T-ADDR-01 done (the Phoenix seasonal address exists), the Garcia household on Sunset Ln.
 
 | Step | Action | Expected result |
@@ -263,7 +263,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 | 1 | On The Garcia Family, open the **More** menu (the arrow) on the Sunset Ln line. | **Edit** and **Mark as Undeliverable** only (plus **Give This Address to Members**): the primary cannot be marked Former. |
 | 2 | Choose **Mark as Undeliverable**. | Toast **The address status is saved.** The line has a red **Undeliverable** badge and a warning notice: **Mail sent to this primary address comes back. Add the new address with Primary ticked, or choose Set as Primary on another address.** |
 | 3 | As the admin, open **Org Optimizer**, **Data Quality**. | **Primary Addresses Marked Undeliverable** shows **1** or more. |
-| 4 | Select **Open in Find** on that check. | Find opens the saved query **Data Quality: Primary Addresses Marked Undeliverable**, already run, and the Garcia Sunset Ln address is listed. |
+| 4 | Select **Open in Record Finder** on that check. | Record Finder opens the saved query **Data Quality: Primary Addresses Marked Undeliverable**, already run, and the Garcia Sunset Ln address is listed. |
 | 5 | Back on the household, open the **More** menu on the Phoenix line and choose **Mark as Former**. | Phoenix moves into **Former Addresses** on a shaded line, reading **Until** today's date. |
 | 6 | Open **Former Addresses** and choose **Mark as Current** on Phoenix. | Phoenix is back with the addresses in use, with no dates shown. |
 | 7 | On Sunset Ln choose **Mark as Current**. | The badge and the warning go. |

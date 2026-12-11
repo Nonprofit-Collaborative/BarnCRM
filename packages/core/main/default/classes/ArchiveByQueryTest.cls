@@ -51,17 +51,17 @@ private class ArchiveByQueryTest {
 		return TestUsers.withPermissionSets(new List<String>{ TestUsers.CORE_ADMIN, 'BarnCRM_Bulk_Delete' });
 	}
 
-	private static Import_Batch__c reread(Id jobId) {
+	private static Data_Job__c reread(Id jobId) {
 		return [
 			SELECT Status__c, Operation_JSON__c, Rows_Deleted__c, Run_Log__c, Job_Id__c
-			FROM Import_Batch__c
+			FROM Data_Job__c
 			WHERE Id = :jobId
 			WITH SYSTEM_MODE
 		];
 	}
 
 	/** A bulk delete job with an archive's definition, as the export's finish leaves it. */
-	private static Import_Batch__c archiveJob(Datetime notChangedAfter, Boolean emptyBin) {
+	private static Data_Job__c archiveJob(Datetime notChangedAfter, Boolean emptyBin) {
 		BulkDeleteService.Plan checked = BulkDeleteService.plan(VOLUNTEERS);
 		checked.notChangedAfter = notChangedAfter;
 		checked.emptyRecycleBin = emptyBin;
@@ -91,7 +91,7 @@ private class ArchiveByQueryTest {
 	static void savesEveryReadableFieldToFilesBeforeDeleting() {
 		System.runAs(TestUsers.admin()) {
 			makePeople(3);
-			Import_Batch__c job;
+			Data_Job__c job;
 			Test.startTest();
 			System.runAs(deleter()) {
 				job = BulkDeleteService.startArchive(VOLUNTEERS, 3, null);
@@ -143,7 +143,7 @@ private class ArchiveByQueryTest {
 			makePeople(3);
 			List<Contact> matching = volunteers();
 			Contact edited = [SELECT Id FROM Contact WHERE Title = 'Staff'];
-			Import_Batch__c job;
+			Data_Job__c job;
 			System.runAs(deleter()) {
 				job = archiveJob(Datetime.now().addMinutes(5), false);
 				// The file held two of today's matches and one record edited out of the match since.
@@ -169,7 +169,7 @@ private class ArchiveByQueryTest {
 	static void aBulkDeleteThatIsNotAnArchiveStillReadsTheQuery() {
 		System.runAs(TestUsers.admin()) {
 			makePeople(3);
-			Import_Batch__c job;
+			Data_Job__c job;
 			Test.startTest();
 			System.runAs(deleter()) {
 				job = BulkDeleteService.start(VOLUNTEERS, 3);
@@ -191,7 +191,7 @@ private class ArchiveByQueryTest {
 	static void deletesOnlyRecordsNotChangedSinceTheFileStarted() {
 		System.runAs(TestUsers.admin()) {
 			makePeople(3);
-			Import_Batch__c kept;
+			Data_Job__c kept;
 			System.runAs(deleter()) {
 				kept = archiveJob(Datetime.now().addDays(-1), false);
 				inFile(kept.Id, volunteers());
@@ -216,7 +216,7 @@ private class ArchiveByQueryTest {
 	static void emptiesTheRecycleBinOnlyWhenAskedAndThenRefusesUndo() {
 		System.runAs(TestUsers.admin()) {
 			makePeople(3);
-			Import_Batch__c job;
+			Data_Job__c job;
 			System.runAs(deleter()) {
 				job = archiveJob(Datetime.now().addMinutes(5), true);
 				inFile(job.Id, volunteers());
@@ -256,7 +256,7 @@ private class ArchiveByQueryTest {
 	static void deletesNothingWhenTheFileWasNotSaved() {
 		System.runAs(TestUsers.admin()) {
 			makePeople(3);
-			Import_Batch__c job;
+			Data_Job__c job;
 			System.runAs(deleter()) {
 				job = archiveJob(Datetime.now().addMinutes(5), false);
 			}
@@ -301,8 +301,98 @@ private class ArchiveByQueryTest {
 				}
 			}
 			Test.stopTest();
-			System.Assert.areEqual(0, [SELECT COUNT() FROM Import_Batch__c], 'No job started');
+			System.Assert.areEqual(0, [SELECT COUNT() FROM Data_Job__c], 'No job started');
 			System.Assert.areEqual(4, [SELECT COUNT() FROM Contact]);
+		}
+	}
+
+	/**
+	 * The related records the delete takes with each record (a board's seats, under it by a
+	 * master-detail link) are saved too, in a file of their own, before anything is deleted.
+	 */
+	@IsTest
+	static void savesTheRelatedRecordsTheDeleteTakesInAFileOfTheirOwn() {
+		DataProtectedFields.targetsOverride = new Map<String, Set<String>>();
+		User archiver = TestUsers.withPermissionSets(
+			new List<String>{ TestUsers.CORE_ADMIN, 'BarnCRM_Bulk_Delete', 'Governance_Hub_Admin' }
+		);
+		System.runAs(archiver) {
+			Board__c board = new Board__c(Name = 'Archive Test Board', Type__c = 'Board', Status__c = 'Active');
+			insert as user board;
+			List<Contact> people = new List<Contact>{
+				TestDataFactory.person(new Contact(FirstName = 'Ada', LastName = 'Seat')),
+				TestDataFactory.person(new Contact(FirstName = 'Bo', LastName = 'Seat'))
+			};
+			insert as user people;
+			List<Board_Member__c> seats = new List<Board_Member__c>();
+			for (Contact person : people) {
+				seats.add(
+					new Board_Member__c(
+						Board__c = board.Id,
+						Person__c = person.Id,
+						Role__c = 'Member',
+						Term_Start__c = Date.today().addYears(-1),
+						Term_End__c = Date.today().addYears(2)
+					)
+				);
+			}
+			insert as user seats;
+			String boards = JSON.serialize(
+				new Map<String, Object>{
+					'version' => 1,
+					'object' => String.valueOf(Board__c.SObjectType),
+					'fields' => new List<Object>{ 'Name' },
+					'filter' => new Map<String, Object>{
+						'version' => 1,
+						'conditions' => new List<Object>{
+							new Map<String, Object>{
+								'id' => 1,
+								'field' => 'Name',
+								'operator' => 'equals',
+								'value' => 'Archive Test Board'
+							}
+						}
+					}
+				}
+			);
+
+			Test.startTest();
+			Data_Job__c job = BulkDeleteService.startArchive(boards, 1, null);
+			Test.stopTest();
+
+			List<ContentVersion> seatFiles = [
+				SELECT Title, VersionData
+				FROM ContentVersion
+				WHERE Title LIKE '%Board_Member__c.%'
+				WITH SYSTEM_MODE
+			];
+			System.Assert.areEqual(1, seatFiles.size(), 'The seats have a file of their own');
+			String boardFilePattern = String.valueOf(Board__c.SObjectType) + '-%';
+			List<ContentVersion> boardFiles = [
+				SELECT Title
+				FROM ContentVersion
+				WHERE Title LIKE :boardFilePattern
+				WITH SYSTEM_MODE
+			];
+			System.Assert.areEqual(1, boardFiles.size(), 'The board has its own file');
+			System.Assert.isTrue(
+				boardFiles[0].Title.endsWith('-part-1'),
+				'The records are part 1 though their related records were written first: ' + boardFiles[0].Title
+			);
+			System.Assert.isTrue(
+				reread(job.Id).Run_Log__c.contains(boardFiles[0].Title),
+				'The run log names the file the records are in: ' + reread(job.Id).Run_Log__c
+			);
+			System.Assert.areEqual(
+				3,
+				seatFiles[0].VersionData.toString().split('\r\n').size(),
+				'A heading row and both seats'
+			);
+			System.Assert.areEqual(
+				1,
+				ImportJournalService.entryCount(job.Id, ImportJournalService.PHASE_ARCHIVED),
+				'Only the board is journaled for the delete; its seats go with it'
+			);
 		}
 	}
 }

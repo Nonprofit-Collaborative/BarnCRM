@@ -1,7 +1,7 @@
 /**
  * Who holds a custom permission, asked for by name.
  *
- * A module's Health Check asks it who holds a permission the module ships, and has to name
+ * A module's Org Checkup asks it who holds a permission the module ships, and has to name
  * the people holding it, because "somebody has it" is not something an administrator can act
  * on. Giving asks it about `Override_Receipt_Lock`, through
  * `HealthCheckGivingChecks`; Core's Error Log digest asks it too.
@@ -14,7 +14,7 @@
  * `NamespacePrefix`, so qualifying it would find nothing once the namespace is registered.
  *
  * All SOQL for the question lives here and runs in user mode, like every
- * other Health Check query.
+ * other Org Checkup query.
  */
 @NamespaceAccessible
 public with sharing class CustomPermissionSelector {

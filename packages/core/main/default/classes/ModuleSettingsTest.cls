@@ -3,7 +3,7 @@
  * by name answer the saved value, else the default; saves through SettingsService are
  * validated, audited and deployed once; run state uses prefixed keys and a run lock.
  *
- * The module here is a stand-in (registry and definitions set in memory): Core ships none, and
+ * The module here is a stand-in (its definitions set in memory): Core ships none, and
  * its settings group names no object, as after the legacy objects are removed.
  */
 @IsTest(testFor='ApexClass:ModuleSettings')
@@ -41,13 +41,6 @@ private class ModuleSettingsTest {
 			row('Test_Start', 'Start__c', 'Text', '"2026-01-15"'),
 			row('Test_Moment', 'Moment__c', 'DateTime', null),
 			row('Test_Hidden', 'Hidden__c', 'Hidden', null)
-		};
-		ModuleSettings.stubbedModules = new List<Setting_Module__mdt>{
-			new Setting_Module__mdt(
-				DeveloperName = 'TestMod',
-				Settings_Object__c = GROUP_NAME,
-				Key_Prefix__c = 'TestMod'
-			)
 		};
 		SettingsService.clearCaches();
 	}
@@ -185,7 +178,7 @@ private class ModuleSettingsTest {
 			Assert.isNull(SettingsState.lockOrCreate(key), 'Created empty the first time.');
 			Assert.areEqual(
 				1,
-				[SELECT COUNT() FROM Nightly_Job__c WHERE Name = :key AND Kind__c = 'State' WITH SYSTEM_MODE]
+				[SELECT COUNT() FROM BarnCRM_State__c WHERE Name = :key AND Kind__c = 'State' WITH SYSTEM_MODE]
 			);
 			SettingsState.put(new Map<String, Object>{ key => 42 });
 			SettingsState.clearCache();
@@ -193,7 +186,7 @@ private class ModuleSettingsTest {
 			Assert.areEqual(42, SettingsState.number(key).intValue());
 			Assert.areEqual(
 				1,
-				[SELECT COUNT() FROM Nightly_Job__c WHERE Name = :key AND Kind__c = 'State' WITH SYSTEM_MODE]
+				[SELECT COUNT() FROM BarnCRM_State__c WHERE Name = :key AND Kind__c = 'State' WITH SYSTEM_MODE]
 			);
 		}
 	}

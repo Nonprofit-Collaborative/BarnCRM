@@ -58,7 +58,7 @@ private class ImportRelationshipTemplatesTest {
 	}
 
 	private static ImportRowProcessor.Outcome load(Import_Template__c template, List<Map<String, String>> values) {
-		Import_Batch__c batch = ImportTestDataFactory.batch(template);
+		Data_Job__c batch = ImportTestDataFactory.batch(template);
 		ImportTestDataFactory.rows(batch, values);
 		ImportBatchService.beginPass(batch.Id);
 		return ImportRowProcessor.process(

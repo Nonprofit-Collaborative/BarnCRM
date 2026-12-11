@@ -38,8 +38,8 @@ import sys
 # holds no unused label and no help prose, and a module's labels reach an org only when that
 # module is installed. Module messages are help catalog text, not labels. Labels that hold the
 # same text for the same word are merged into one. Tab titles stay labels because a flexipage
-# tab title cannot read the help catalog, and an Access Add-On row names its sentence as a
-# label, which AccessService reads by name.
+# tab title cannot read the help catalog, and a catalog row's Access Add-Ons entry names its
+# sentence as a label, which AccessService reads by name.
 BUDGET = 2347
 TARGET = 2400
 LABEL_FILES = "packages/*/main/default/labels/*.labels-meta.xml"
@@ -56,8 +56,8 @@ PROSE_EXCEPTIONS = {
     "Core_AiExport_ReadmeIntro": "written into the AI readiness pack's readme file",
     "Giving_AskReminder_Description": "written into the reminder task's description",
     "Core_RollupEase_FieldDescription": "written into a generated field's description",
-    "Core_HealthCheck_OrphansNativeNote": "part of a Health Check finding",
-    "Core_HealthCheck_NightlyOffFixHint": "part of a Health Check finding",
+    "Core_HealthCheck_OrphansNativeNote": "part of an Org Checkup finding",
+    "Core_HealthCheck_NightlyOffFixHint": "part of an Org Checkup finding",
 }
 
 

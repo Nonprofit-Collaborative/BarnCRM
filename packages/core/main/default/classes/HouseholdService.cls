@@ -93,7 +93,6 @@ public with sharing class HouseholdService {
 		public String salutation;
 		@NamespaceAccessible
 		public String role;
-		@NamespaceAccessible
 		public String sourceObject;
 		public Boolean isDeceased = false;
 		@NamespaceAccessible
@@ -457,7 +456,6 @@ public with sharing class HouseholdService {
 	 * Junction mode only. In contact mode a person's household is the account their
 	 * contact record points at, and the contact trigger reads it from the record itself.
 	 */
-	@NamespaceAccessible
 	public static Set<Id> householdIdsForPeople(Set<Id> personIds) {
 		Set<Id> result = new Set<Id>();
 		if (personIds == null || personIds.isEmpty() || !isJunctionMode()) {
@@ -506,13 +504,10 @@ public with sharing class HouseholdService {
 	}
 
 	/** Who joined or left which households in one save, for `membershipChangeOf`. */
-	@NamespaceAccessible
 	public class MembershipChange {
 		/** The households on both sides of the change. */
-		@NamespaceAccessible
 		public Set<Id> householdIds = new Set<Id>();
 		/** The people who joined or left. */
-		@NamespaceAccessible
 		public Set<Id> personIds = new Set<Id>();
 	}
 
@@ -529,7 +524,6 @@ public with sharing class HouseholdService {
 	 * @param records the saved records, or the deleted ones as they were
 	 * @param oldRecords the same records before an update, or null for any other save
 	 */
-	@NamespaceAccessible
 	public static MembershipChange membershipChangeOf(List<SObject> records, Map<Id, SObject> oldRecords) {
 		MembershipChange change = new MembershipChange();
 		if (records == null || records.isEmpty()) {
@@ -1046,7 +1040,6 @@ public with sharing class HouseholdService {
 	 * greetings to merge from with Household Upkeep on or off. The name and a greeting that is
 	 * already there are kept.
 	 */
-	@NamespaceAccessible
 	public static void greetCustomNamedHouseholds(Set<Id> householdIds) {
 		if (upkeepRunning || householdIds == null || householdIds.isEmpty()) {
 			return;
@@ -1353,11 +1346,10 @@ public with sharing class HouseholdService {
 	}
 
 	/**
-	 * Turns automatic household creation on, which is what the Health Check fix for
+	 * Turns automatic household creation on, which is what the Org Checkup fix for
 	 * "no new person is getting a household" does. The setting is saved the way every
 	 * setting is saved, so the change is cached, invalidated and audited like any other.
 	 */
-	@NamespaceAccessible
 	public static void enableAutomaticHouseholds() {
 		SettingsService.saveValues(new Map<String, Object>{ 'Auto_Create_Households__c' => true });
 	}
@@ -2570,7 +2562,6 @@ public with sharing class HouseholdService {
 	 *
 	 * @param personByHousehold the person each household should start with, by household id
 	 */
-	@NamespaceAccessible
 	public static void seedMissingPrimaryContacts(Map<Id, Id> personByHousehold) {
 		if (personByHousehold == null || personByHousehold.isEmpty() || isJunctionMode()) {
 			return;

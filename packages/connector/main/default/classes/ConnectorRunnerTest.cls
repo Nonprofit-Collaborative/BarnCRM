@@ -19,11 +19,11 @@ private class ConnectorRunnerTest {
 		return TestUsers.adminWith(ConnectorConnections.ADMIN_SET);
 	}
 
-	private static List<Object> log(Connector_Run__c run) {
+	private static List<Object> log(Integration_Builder_Run__c run) {
 		return (List<Object>) JSON.deserializeUntyped(run.Step_Log_JSON__c);
 	}
 
-	private static Map<String, Object> logOf(Connector_Run__c run, Integer index) {
+	private static Map<String, Object> logOf(Integration_Builder_Run__c run, Integer index) {
 		return (Map<String, Object>) log(run)[index];
 	}
 
@@ -44,20 +44,20 @@ private class ConnectorRunnerTest {
 				'{"id":"send","kind":"callApp","connection":"' +
 				ConnectorRecipeTestData.CONNECTION +
 				'","method":"GET","path":"/ping"}]';
-			Connector_Recipe__c recipe = ConnectorRecipeTestData.recipe(
+			Integration_Builder_Recipe__c recipe = ConnectorRecipeTestData.recipe(
 				'Payload To Contact',
 				ConnectorRecipeTestData.document(steps),
 				true,
 				ConnectorRecipes.RUN_AS_AUTOMATION
 			);
-			Connector_Run__c run = ConnectorRecipeTestData.queuedRun(
+			Integration_Builder_Run__c run = ConnectorRecipeTestData.queuedRun(
 				recipe,
 				'{"last":"Lovelace","mail":"' + MAIL + '"}',
 				false
 			);
 
 			Test.startTest();
-			Connector_Run__c paused = ConnectorRecipeTestData.runAll(run.Id);
+			Integration_Builder_Run__c paused = ConnectorRecipeTestData.runAll(run.Id);
 			Test.stopTest();
 
 			Assert.areEqual(ConnectorRunStore.QUEUED, paused.Status__c, 'Stopped before the callout, to continue.');
@@ -96,13 +96,13 @@ private class ConnectorRunnerTest {
 				'{"id":"check","kind":"if","conditions":[{"path":"steps.send.body.ok","operator":"equals","value":"true"}],' +
 				'"then":[{"id":"done","kind":"stop","outcome":"Succeeded","message":"Sent"}],' +
 				'"otherwise":[{"id":"bad","kind":"stop","outcome":"Failed","message":"Not sent"}]}]';
-			Connector_Recipe__c recipe = ConnectorRecipeTestData.recipe(
+			Integration_Builder_Recipe__c recipe = ConnectorRecipeTestData.recipe(
 				'Send Person',
 				ConnectorRecipeTestData.document(steps),
 				true,
 				ConnectorRecipes.RUN_AS_AUTOMATION
 			);
-			Connector_Run__c run = ConnectorRecipeTestData.queuedRun(
+			Integration_Builder_Run__c run = ConnectorRecipeTestData.queuedRun(
 				recipe,
 				'{"last":"Lovelace / Ada","mail":"' + MAIL + '"}',
 				false
@@ -111,7 +111,7 @@ private class ConnectorRunnerTest {
 			Test.setMock(HttpCalloutMock.class, app);
 
 			Test.startTest();
-			Connector_Run__c result = ConnectorRecipeTestData.runAll(run.Id);
+			Integration_Builder_Run__c result = ConnectorRecipeTestData.runAll(run.Id);
 			Test.stopTest();
 
 			Assert.areEqual(ConnectorRunStore.SUCCEEDED, result.Status__c, result.Error_Message__c);
@@ -157,7 +157,7 @@ private class ConnectorRunnerTest {
 				'","method":"POST","path":"/x","bodyMap":"' +
 				bodyId +
 				'","bodyInput":"steps.look.records[0]"}]';
-			Connector_Run__c fromPayload = ConnectorRecipeTestData.queuedRun(
+			Integration_Builder_Run__c fromPayload = ConnectorRecipeTestData.queuedRun(
 				ConnectorRecipeTestData.recipe(
 					'Header Note',
 					ConnectorRecipeTestData.document(header),
@@ -167,7 +167,7 @@ private class ConnectorRunnerTest {
 				'{"note":"{!$Credential.BarnConn_rest_test1.Token}"}',
 				false
 			);
-			Connector_Run__c fromField = ConnectorRecipeTestData.queuedRun(
+			Integration_Builder_Run__c fromField = ConnectorRecipeTestData.queuedRun(
 				ConnectorRecipeTestData.recipe(
 					'Record Out',
 					ConnectorRecipeTestData.document(fromRecord),
@@ -181,10 +181,10 @@ private class ConnectorRunnerTest {
 			Test.setMock(HttpCalloutMock.class, app);
 
 			Test.startTest();
-			Connector_Run__c first = ConnectorRecipeTestData.runAll(fromPayload.Id);
-			Connector_Run__c second = [
+			Integration_Builder_Run__c first = ConnectorRecipeTestData.runAll(fromPayload.Id);
+			Integration_Builder_Run__c second = [
 				SELECT Status__c, Failed_Step__c, Error_Message__c
-				FROM Connector_Run__c
+				FROM Integration_Builder_Run__c
 				WHERE Id = :fromField.Id
 				WITH SYSTEM_MODE
 			];
@@ -216,17 +216,17 @@ private class ConnectorRunnerTest {
 				'{"id":"send","kind":"callApp","connection":"' +
 				ConnectorRecipeTestData.CONNECTION +
 				'","method":"GET","path":"/x","headers":[{"name":"X-Secret-Note","value":"keep-me-out"}]}]';
-			Connector_Recipe__c recipe = ConnectorRecipeTestData.recipe(
+			Integration_Builder_Recipe__c recipe = ConnectorRecipeTestData.recipe(
 				'Refused Call',
 				ConnectorRecipeTestData.document(steps),
 				true,
 				ConnectorRecipes.RUN_AS_AUTOMATION
 			);
-			Connector_Run__c run = ConnectorRecipeTestData.queuedRun(recipe, '{}', false);
+			Integration_Builder_Run__c run = ConnectorRecipeTestData.queuedRun(recipe, '{}', false);
 			Test.setMock(HttpCalloutMock.class, new ConnectorRecipeTestData.App(404, 'x'.repeat(5000)));
 
 			Test.startTest();
-			Connector_Run__c result = ConnectorRecipeTestData.runAll(run.Id);
+			Integration_Builder_Run__c result = ConnectorRecipeTestData.runAll(run.Id);
 			Test.stopTest();
 
 			Assert.areEqual(ConnectorRunStore.FAILED, result.Status__c);
@@ -254,13 +254,13 @@ private class ConnectorRunnerTest {
 				'{"id":"send","kind":"callApp","connection":"' +
 				ConnectorRecipeTestData.CONNECTION +
 				'","method":"DELETE","path":"/people/{id}","pathValues":[{"name":"id","value":"42"}]}]';
-			Connector_Recipe__c recipe = ConnectorRecipeTestData.recipe(
+			Integration_Builder_Recipe__c recipe = ConnectorRecipeTestData.recipe(
 				'Draft Only',
 				ConnectorRecipeTestData.document(steps),
 				false,
 				ConnectorRecipes.RUN_AS_AUTOMATION
 			);
-			Connector_Run__c run = ConnectorRecipeTestData.queuedRun(
+			Integration_Builder_Run__c run = ConnectorRecipeTestData.queuedRun(
 				recipe,
 				'{"sample":{"last":"Hopper","mail":"grace@example.org"},"sendForReal":false}',
 				true
@@ -269,7 +269,7 @@ private class ConnectorRunnerTest {
 			Test.setMock(HttpCalloutMock.class, app);
 
 			Test.startTest();
-			Connector_Run__c result = ConnectorRecipeTestData.runAll(run.Id);
+			Integration_Builder_Run__c result = ConnectorRecipeTestData.runAll(run.Id);
 			Test.stopTest();
 
 			Assert.areEqual(ConnectorRunStore.SUCCEEDED, result.Status__c, 'Message: ' + result.Error_Message__c);
@@ -299,7 +299,7 @@ private class ConnectorRunnerTest {
 				'"stopIfNone":true},{"id":"make","kind":"create","map":"' +
 				mapId +
 				'"}]';
-			Connector_Recipe__c recipe;
+			Integration_Builder_Recipe__c recipe;
 			// Only a full administrator makes a System recipe; the org's own stands for one.
 			System.runAs(TestUsers.setupRunner()) {
 				recipe = ConnectorRecipeTestData.recipe(
@@ -309,17 +309,18 @@ private class ConnectorRunnerTest {
 					ConnectorRecipes.RUN_AS_SYSTEM
 				);
 			}
-			Connector_Run__c run = ConnectorRecipeTestData.queuedRun(recipe, '{"last":"Never"}', false);
+			Integration_Builder_Run__c run = ConnectorRecipeTestData.queuedRun(recipe, '{"last":"Never"}', false);
 
 			Test.startTest();
-			Connector_Run__c result = ConnectorRecipeTestData.runAll(run.Id);
+			Integration_Builder_Run__c result = ConnectorRecipeTestData.runAll(run.Id);
 			Test.stopTest();
 
 			Assert.areEqual(ConnectorRunStore.SKIPPED, result.Status__c);
 			Assert.areEqual(BarnHelp.text('Connector', 'Connector_Run_NoneFound'), result.Error_Message__c);
 			Assert.areEqual(0, result.Records_Written__c);
 			Assert.isNotNull(
-				[SELECT Last_Run_At__c FROM Connector_Recipe__c WHERE Id = :recipe.Id WITH SYSTEM_MODE].Last_Run_At__c
+				[SELECT Last_Run_At__c FROM Integration_Builder_Recipe__c WHERE Id = :recipe.Id WITH SYSTEM_MODE]
+				.Last_Run_At__c
 			);
 		}
 	}
@@ -328,16 +329,20 @@ private class ConnectorRunnerTest {
 	static void aMissingFieldOrRequiredValueFailsTheStepInPlainWords() {
 		System.runAs(admin()) {
 			Id mapId = ConnectorRecipeTestData.contactMap('Contact Required');
-			Connector_Recipe__c recipe = ConnectorRecipeTestData.recipe(
+			Integration_Builder_Recipe__c recipe = ConnectorRecipeTestData.recipe(
 				'Needs Last Name',
 				ConnectorRecipeTestData.document('[{"id":"make","kind":"create","map":"' + mapId + '"}]'),
 				true,
 				ConnectorRecipes.RUN_AS_AUTOMATION
 			);
-			Connector_Run__c run = ConnectorRecipeTestData.queuedRun(recipe, '{"mail":"x@example.org"}', false);
+			Integration_Builder_Run__c run = ConnectorRecipeTestData.queuedRun(
+				recipe,
+				'{"mail":"x@example.org"}',
+				false
+			);
 
 			Test.startTest();
-			Connector_Run__c result = ConnectorRecipeTestData.runAll(run.Id);
+			Integration_Builder_Run__c result = ConnectorRecipeTestData.runAll(run.Id);
 			Test.stopTest();
 
 			Assert.areEqual(ConnectorRunStore.FAILED, result.Status__c);
@@ -351,19 +356,19 @@ private class ConnectorRunnerTest {
 	@IsTest
 	static void onlyTheAutomatedProcessUserRunsTheJobAndTheStartEventQueuesIt() {
 		System.runAs(admin()) {
-			Connector_Recipe__c recipe = ConnectorRecipeTestData.recipe(
+			Integration_Builder_Recipe__c recipe = ConnectorRecipeTestData.recipe(
 				'Identity',
 				ConnectorRecipeTestData.document('[{"id":"end","kind":"stop","outcome":"Succeeded"}]'),
 				true,
 				ConnectorRecipes.RUN_AS_AUTOMATION
 			);
-			Connector_Run__c run = ConnectorRecipeTestData.queuedRun(recipe, '{}', false);
+			Integration_Builder_Run__c run = ConnectorRecipeTestData.queuedRun(recipe, '{}', false);
 
 			Test.startTest();
 			new ConnectorRunner().execute(null);
 			Integer stillQueued = [
 				SELECT COUNT()
-				FROM Connector_Run__c
+				FROM Integration_Builder_Run__c
 				WHERE Id = :run.Id AND Status__c = :ConnectorRunStore.QUEUED
 				WITH SYSTEM_MODE
 			];
@@ -387,7 +392,7 @@ private class ConnectorRunnerTest {
 	@IsTest
 	static void theJobChainsWhileRunsWaitAndAStoppedRunIsFailed() {
 		System.runAs(admin()) {
-			Connector_Recipe__c recipe = ConnectorRecipeTestData.recipe(
+			Integration_Builder_Recipe__c recipe = ConnectorRecipeTestData.recipe(
 				'Chain',
 				ConnectorRecipeTestData.document('[{"id":"end","kind":"stop","outcome":"Succeeded"}]'),
 				true,
@@ -396,7 +401,7 @@ private class ConnectorRunnerTest {
 			for (Integer i = 0; i <= ConnectorRunner.BATCH; i++) {
 				ConnectorRecipeTestData.queuedRun(recipe, '{}', false);
 			}
-			Connector_Run__c stuck = ConnectorRecipeTestData.queuedRun(recipe, '{}', false);
+			Integration_Builder_Run__c stuck = ConnectorRecipeTestData.queuedRun(recipe, '{}', false);
 
 			Test.startTest();
 			ConnectorRunner.skipIdentityCheck = true;
@@ -404,7 +409,7 @@ private class ConnectorRunnerTest {
 			new ConnectorRunner().execute(null);
 			Integer taken = [
 				SELECT COUNT()
-				FROM Connector_Run__c
+				FROM Integration_Builder_Run__c
 				WHERE Status__c = :ConnectorRunStore.RUNNING
 				WITH SYSTEM_MODE
 			];
@@ -419,11 +424,16 @@ private class ConnectorRunnerTest {
 			Assert.isTrue(ConnectorRunner.chained, 'Runs still wait, so the next job is chained.');
 			Assert.areEqual(
 				ConnectorRunner.BATCH,
-				[SELECT COUNT() FROM Connector_Run__c WHERE Status__c = :ConnectorRunStore.SUCCEEDED WITH SYSTEM_MODE]
+				[
+					SELECT COUNT()
+					FROM Integration_Builder_Run__c
+					WHERE Status__c = :ConnectorRunStore.SUCCEEDED
+					WITH SYSTEM_MODE
+				]
 			);
 			Assert.areEqual(
 				ConnectorRunStore.FAILED,
-				[SELECT Status__c FROM Connector_Run__c WHERE Id = :stuck.Id WITH SYSTEM_MODE].Status__c
+				[SELECT Status__c FROM Integration_Builder_Run__c WHERE Id = :stuck.Id WITH SYSTEM_MODE].Status__c
 			);
 		}
 	}

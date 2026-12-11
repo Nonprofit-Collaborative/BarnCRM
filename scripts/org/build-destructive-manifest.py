@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Writes the destructive manifest for a release: every component one ref has and the next lacks.
 
-    build-destructive-manifest.py <from-ref> <to-ref> [--out DIR] [--packages core,rollups,...]
+    build-destructive-manifest.py <from-ref> <to-ref> [--out DIR] [--packages core,nonprofit,...]
     build-destructive-manifest.py v0.16 v0.17 --out release-0.17/destructive
 
 A source deploy adds and updates components but never deletes one, so a component a release

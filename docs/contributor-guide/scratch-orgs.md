@@ -10,16 +10,17 @@ Nonprofit Cloud, which needs an entitlement, described below.
 | Shape           | Definition file                            | What it verifies                                                                                                                             |
 | --------------- | ------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------- |
 | Platform only   | `config/scratch-defs/platform-only.json`   | The floor: Core, Giving, Volunteers, Programs, and Funders all work with no Opportunity, Lead, Campaign, Case, or Product objects available. |
-| Sales Cloud     | `config/scratch-defs/sales-cloud.json`     | Standard Sales/Service objects present; the Opportunity mirror and Campaign sync have real targets.                                         |
-| NPSP installed  | `config/scratch-defs/npsp.json`            | Sales Cloud plus NPSP installed; NPSP coexistence mode.                                                                                      |
+| Sales Cloud     | `config/scratch-defs/sales-cloud.json`     | Standard Sales/Service objects present; the Opportunity Sync and Campaign sync have real targets.                                         |
+| NPSP installed  | `config/scratch-defs/npsp.json`            | Sales Cloud plus NPSP installed; NPSP detected.                                                                                              |
 | Person Accounts | `config/scratch-defs/person-accounts.json` | Person Accounts enabled, simulating the Agentforce Nonprofit shape; junction household mode is required here.                                |
 | Nonprofit Cloud | `config/scratch-defs/nonprofit-cloud.json` | The real Agentforce Nonprofit shape, with the Nonprofit Cloud objects present. Needs an entitled Dev Hub: see below.                          |
 | Multi-currency  | `config/scratch-defs/multi-currency.json`  | Multiple currencies on: amounts, rollups and donor levels in an org whose records carry different currencies. Run once per version (release gate). |
 
-The release gate (`scripts/org/release-gate.sh`, see the [CI guide](ci.md), "The release gate")
-runs every test on one long-lived org per shape: `barn-sales` (Sales Cloud), `barn-pa` (Person
-Accounts), `barn-platform` (Platform only) and `barn-npsp` (NPSP installed), plus a
-multi-currency org once per version. `scripts/org/install-npsp.sh` still has no verified NPSP package
+The release gate (`scripts/org/release-gate.sh`, see the [CI guide](ci.md#the-release-gate))
+runs every test on one long-lived org per shape (Sales Cloud, Person Accounts, Platform only and
+NPSP installed; the default aliases are in
+[Environment](environment.md#test-org-shapes-and-snapshots)), plus a multi-currency org once per
+version. `scripts/org/install-npsp.sh` still has no verified NPSP package
 version IDs (`NPSP_PACKAGE_IDS` is a placeholder); pass them in that variable, or use the
 manual installer it describes.
 
@@ -53,16 +54,14 @@ If creation fails naming an unknown feature or setting, the error lists what you
 grant: take the right name from that list, correct `config/scratch-defs/nonprofit-cloud.json`,
 and mark the row verified here.
 
-**Continuous integration does not run this shape at all.** The workflow has no shape matrix:
-it deploys into one long lived org named by `SF_TEST_ORG_AUTH_URL`. Running this shape in continuous
-integration means creating an org from it by hand against an entitled Dev Hub and putting
-that org's auth URL in the secret, in place of the current one.
+**The release gate does not run this shape.** Running it means creating an org from it against
+an entitled Dev Hub and adding that org's alias to `RELEASE_ORGS` for `scripts/org/release-gate.sh`.
 
 **Most of what this shape would prove is already covered by Person Accounts**, which any Dev
 Hub grants: junction membership, the person account paths through households, naming and
-greetings, relationships, the sample data loader in junction mode. Coexistence mode is a
-setting rather than something inferred at run time, so it can be set explicitly in the Person
-Accounts shape. What genuinely needs this shape is `OrgShapeDetector` answering "is Nonprofit
+greetings, relationships, the sample data loader in junction mode. How people belong to a
+household is a setting, so junction membership can be set explicitly in the Person Accounts
+shape. What genuinely needs this shape is `OrgShapeDetector` answering "is Nonprofit
 Cloud installed" against a real org rather than a stub.
 
 ## A development org that lasts
@@ -76,27 +75,25 @@ So "persistent" means one of two things here, and they are different tools.
 ### A 30 day development org, refreshed monthly
 
 The closest thing to what most people mean, and the one to use unless you have a reason not
-to. It is a real shape, created from the same definition CI uses, so what you see is what CI
-sees.
+to. It is a real shape, created from the same definition the org gates use, so what you see is
+what the gates see.
 
 ```bash
 scripts/org/create-scratch-org.sh person-accounts dev --days 30 --replace
 ```
 
 `person-accounts` is the shape to use until a Nonprofit Cloud entitlement exists: it is the
-closest an ordinary Dev Hub can get to the Agentforce Nonprofit shape the first customers
-run.
+closest an ordinary Dev Hub can get to the Agentforce Nonprofit shape.
 
 That deploys Core only (modules come from `scripts/org/deploy-packages.sh`), assigns the
 permission sets, and seeds Core's sample data, so the org is
 usable rather than empty.
 
-**Two settings make it behave like an Agentforce Nonprofit org**, and both are set in the app
-rather than by the script, because walking through them is itself worth testing. Open the
-BarnCRM app; the Setup Assistant offers the coexistence mode it detected. Set it to
-Agentforce Nonprofit coexistence, which moves household membership to the junction records
-that person accounts need in the same save. Health Check will then report an org shape that
-matches the mode. What still differs from a real Nonprofit Cloud org is that its objects are
+**It behaves like an Agentforce Nonprofit org on its own.** Core's install steps detect Person
+Accounts and set household membership to the junction records that person accounts need,
+unless a membership was already chosen. Open the BarnCRM app and walk through Getting Started,
+which is itself worth testing: its Households step says what was detected, and Org Checkup
+reports the org shape. What still differs from a real Nonprofit Cloud org is that its objects are
 absent, so `OrgShapeDetector` reports them missing; that difference is the reason the
 `nonprofit-cloud` shape exists. When it prints the expiry date, put a reminder in your calendar for
 a day or two before. Re-running the same command refreshes it.
@@ -167,8 +164,8 @@ used to prove Platform-only compatibility.
 Instead, `create-scratch-org.sh` verifies Platform-only compatibility two ways:
 
 1. **A CI static check** (`scripts/ci/check-standard-objects.sh`) fails the build if any file
-   under `packages/core`, `packages/giving`, `packages/volunteers`, `packages/programs`, or
-   `packages/funders` references a Sales/Service or Industries object at all. Source code, not
+   under `packages/core` or a module package references a Sales/Service or Industries object,
+   outside the few dynamic classes it lists. Source code, not
    the org, is the thing being checked.
 2. **A runtime license check**, for the platform-only shape only, in
    `scripts/org/check-platform-license.sh <alias>`: it creates a user with
@@ -182,7 +179,7 @@ Instead, `create-scratch-org.sh` verifies Platform-only compatibility two ways:
    counts as assignable, so it can be rerun on an existing org. A passing run is direct
    evidence that Core's permission sets are Platform-license-safe, not just that its source
    code looks clean. The optional sets that only a Salesforce license can hold
-   (`BarnCRM_Duplicate_Review`, `BarnCRM_Access_Manager`) are skipped:
+   (`BarnCRM_Duplicate_Manager`, `BarnCRM_Access_Manager`) are skipped:
    their list is in `scripts/ci/check-permission-sets.py`, which also fails CI if any other
    set grants what they hold.
 

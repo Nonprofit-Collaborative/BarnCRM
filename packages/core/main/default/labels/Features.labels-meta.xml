@@ -12,7 +12,7 @@
         <fullName>Core_Feature_Relationships_Name</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Name of the Relationships feature in Settings, General.</shortDescription>
         <value>Relationships</value>
     </labels>
@@ -20,7 +20,7 @@
         <fullName>Core_Feature_Affiliations_Name</fullName>
         <categories>Core</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Name of the Affiliations feature in Settings, General.</shortDescription>
         <value>Affiliations</value>
     </labels>
@@ -31,6 +31,30 @@
         <protected>true</protected>
         <shortDescription>Name of the Preferred email and phone feature in Settings, General.</shortDescription>
         <value>Preferred Email and Phone</value>
+    </labels>
+    <labels>
+        <fullName>Core_Feature_GovernanceHub_Name</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Name of the Governance Hub feature in Settings, General.</shortDescription>
+        <value>Governance Hub</value>
+    </labels>
+    <labels>
+        <fullName>Core_Feature_RollupBuilder_Name</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Name of the Rollup Builder feature in Settings, General.</shortDescription>
+        <value>Rollup Builder</value>
+    </labels>
+    <labels>
+        <fullName>Core_Feature_Payments_Name</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Name of the Payments feature in Settings, General.</shortDescription>
+        <value>Payments</value>
     </labels>
     <labels>
         <fullName>Core_Feature_TurnOn</fullName>
@@ -55,13 +79,5 @@
         <protected>false</protected>
         <shortDescription>State of a feature that is off.</shortDescription>
         <value>Off</value>
-    </labels>
-    <labels>
-        <fullName>Core_Feature_ConfirmTitle</fullName>
-        <categories>Core</categories>
-        <language>en_US</language>
-        <protected>true</protected>
-        <shortDescription>Title of the confirmation before a feature is turned on. {0} is its name.</shortDescription>
-        <value>Turn on {0}?</value>
     </labels>
 </CustomLabels>

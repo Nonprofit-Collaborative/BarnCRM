@@ -38,7 +38,7 @@ NON_ADMIN = re.compile(
     r"|\bTestDataFactory\s*\.\s*createUser\s*\(",
     re.I,
 )
-VENDORED = os.path.join("packages", "rollups", "main", "default", "classes", "vendor")
+VENDORED = os.path.join("packages", "core", "main", "default", "classes", "vendor")
 
 
 def read(path):

@@ -15,7 +15,6 @@ public with sharing class SampleDataRemoveBatch extends SampleDataStageBatch {
 	}
 
 	/** Starts a batch that runs the given removal's stages, and returns its job Id. */
-	@NamespaceAccessible
 	public static Id startRemoval(SampleDataStages stages) {
 		SampleDataStageBatch.noteStarted(stages);
 		return Database.executeBatch(new SampleDataRemoveBatch(stages), SampleDataStageBatch.SCOPE_SIZE);

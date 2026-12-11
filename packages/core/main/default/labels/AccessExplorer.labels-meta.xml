@@ -1,62 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
     <labels>
-        <fullName>Core_AccessExplorer_Through</fullName>
-        <categories>AccessExplorer</categories>
-        <language>en_US</language>
-        <protected>false</protected>
-        <shortDescription>Access explorer: {0} is a group, {1} the permission sets inside it</shortDescription>
-        <value>{0} (through {1})</value>
-    </labels>
-    <labels>
-        <fullName>Core_AccessExplorer_Title</fullName>
-        <categories>AccessExplorer</categories>
-        <language>en_US</language>
-        <protected>false</protected>
-        <shortDescription>Access explorer: section title</shortDescription>
-        <value>Access Explorer</value>
-    </labels>
-    <labels>
-        <fullName>Core_AccessExplorer_ViewSubject</fullName>
-        <categories>AccessExplorer</categories>
-        <language>en_US</language>
-        <protected>false</protected>
-        <shortDescription>Access explorer: view name</shortDescription>
-        <value>By Person or Permission Set</value>
-    </labels>
-    <labels>
-        <fullName>Core_AccessExplorer_ViewObject</fullName>
-        <categories>AccessExplorer</categories>
-        <language>en_US</language>
-        <protected>false</protected>
-        <shortDescription>Access explorer: view name</shortDescription>
-        <value>By Kind of Record</value>
-    </labels>
-    <labels>
-        <fullName>Core_AccessExplorer_ViewBarnCrm</fullName>
-        <categories>AccessExplorer</categories>
-        <language>en_US</language>
-        <protected>false</protected>
-        <shortDescription>Access explorer: view name</shortDescription>
-        <value>BarnCRM Roles and Extra Permissions</value>
-    </labels>
-    <labels>
-        <fullName>Core_AccessExplorer_LookUp</fullName>
-        <categories>AccessExplorer</categories>
-        <language>en_US</language>
-        <protected>false</protected>
-        <shortDescription>Access explorer: person or permission set choice label</shortDescription>
-        <value>Look Up</value>
-    </labels>
-    <labels>
-        <fullName>Core_AccessExplorer_SearchPlaceholder</fullName>
-        <categories>AccessExplorer</categories>
-        <language>en_US</language>
-        <protected>false</protected>
-        <shortDescription>Access explorer: search placeholder</shortDescription>
-        <value>Type at least two letters of a name</value>
-    </labels>
-    <labels>
         <fullName>Core_AccessExplorer_KindProfile</fullName>
         <categories>AccessExplorer</categories>
         <language>en_US</language>
@@ -65,76 +9,12 @@
         <value>Profile</value>
     </labels>
     <labels>
-        <fullName>Core_AccessExplorer_KindGroup</fullName>
-        <categories>AccessExplorer</categories>
-        <language>en_US</language>
-        <protected>false</protected>
-        <shortDescription>Access explorer: kind of source</shortDescription>
-        <value>Permission Set Group</value>
-    </labels>
-    <labels>
-        <fullName>Core_AccessExplorer_KindSet</fullName>
-        <categories>AccessExplorer</categories>
-        <language>en_US</language>
-        <protected>false</protected>
-        <shortDescription>Access explorer: kind of source</shortDescription>
-        <value>Permission Set</value>
-    </labels>
-    <labels>
-        <fullName>Core_AccessExplorer_SourcesHeading</fullName>
-        <categories>AccessExplorer</categories>
-        <language>en_US</language>
-        <protected>false</protected>
-        <shortDescription>Access explorer: heading of the sources table</shortDescription>
-        <value>Access Comes From</value>
-    </labels>
-    <labels>
-        <fullName>Core_AccessExplorer_FieldAccessFor</fullName>
-        <categories>AccessExplorer</categories>
-        <language>en_US</language>
-        <protected>false</protected>
-        <shortDescription>Access explorer: object picker for field access</shortDescription>
-        <value>Field Access For</value>
-    </labels>
-    <labels>
-        <fullName>Core_AccessExplorer_KindOfRecord</fullName>
-        <categories>AccessExplorer</categories>
-        <language>en_US</language>
-        <protected>false</protected>
-        <shortDescription>Shared: object picker and column label</shortDescription>
-        <value>Kind of Record</value>
-    </labels>
-    <labels>
         <fullName>Core_AccessExplorer_Field</fullName>
         <categories>AccessExplorer</categories>
         <language>en_US</language>
         <protected>false</protected>
         <shortDescription>Shared: field picker or column label</shortDescription>
         <value>Field</value>
-    </labels>
-    <labels>
-        <fullName>Core_AccessExplorer_FieldNone</fullName>
-        <categories>AccessExplorer</categories>
-        <language>en_US</language>
-        <protected>false</protected>
-        <shortDescription>Access explorer: field picker option for no field</shortDescription>
-        <value>None: the kind of record itself</value>
-    </labels>
-    <labels>
-        <fullName>Core_AccessExplorer_GrantsHeading</fullName>
-        <categories>AccessExplorer</categories>
-        <language>en_US</language>
-        <protected>false</protected>
-        <shortDescription>Access explorer: heading of the grants table</shortDescription>
-        <value>Who Gives Access</value>
-    </labels>
-    <labels>
-        <fullName>Core_AccessExplorer_PeopleHeading</fullName>
-        <categories>AccessExplorer</categories>
-        <language>en_US</language>
-        <protected>false</protected>
-        <shortDescription>Access explorer: heading of the people table</shortDescription>
-        <value>People With Access</value>
     </labels>
     <labels>
         <fullName>Core_AccessExplorer_ShowMore</fullName>
@@ -153,14 +33,6 @@
         <value>Download CSV</value>
     </labels>
     <labels>
-        <fullName>Core_AccessExplorer_Yes</fullName>
-        <categories>AccessExplorer</categories>
-        <language>en_US</language>
-        <protected>false</protected>
-        <shortDescription>Access explorer: a permission is given</shortDescription>
-        <value>Yes</value>
-    </labels>
-    <labels>
         <fullName>Core_AccessExplorer_Always</fullName>
         <categories>AccessExplorer</categories>
         <language>en_US</language>
@@ -177,67 +49,11 @@
         <value>Loading</value>
     </labels>
     <labels>
-        <fullName>Core_AccessExplorer_ColKind</fullName>
-        <categories>AccessExplorer</categories>
-        <language>en_US</language>
-        <protected>false</protected>
-        <shortDescription>Access explorer: column</shortDescription>
-        <value>Kind</value>
-    </labels>
-    <labels>
-        <fullName>Core_AccessExplorer_ColIncludes</fullName>
-        <categories>AccessExplorer</categories>
-        <language>en_US</language>
-        <protected>false</protected>
-        <shortDescription>Access explorer: column, a group's permission sets</shortDescription>
-        <value>Includes</value>
-    </labels>
-    <labels>
         <fullName>Core_AccessExplorer_ColApiName</fullName>
         <categories>AccessExplorer</categories>
         <language>en_US</language>
         <protected>false</protected>
         <shortDescription>Shared: column for an API name</shortDescription>
         <value>API Name</value>
-    </labels>
-    <labels>
-        <fullName>Core_AccessExplorer_ColRead</fullName>
-        <categories>AccessExplorer</categories>
-        <language>en_US</language>
-        <protected>false</protected>
-        <shortDescription>Access explorer: column</shortDescription>
-        <value>Read</value>
-    </labels>
-    <labels>
-        <fullName>Core_AccessExplorer_ColViewAll</fullName>
-        <categories>AccessExplorer</categories>
-        <language>en_US</language>
-        <protected>false</protected>
-        <shortDescription>Access explorer: column</shortDescription>
-        <value>View All</value>
-    </labels>
-    <labels>
-        <fullName>Core_AccessExplorer_ColModifyAll</fullName>
-        <categories>AccessExplorer</categories>
-        <language>en_US</language>
-        <protected>false</protected>
-        <shortDescription>Access explorer: column</shortDescription>
-        <value>Modify All</value>
-    </labels>
-    <labels>
-        <fullName>Core_AccessExplorer_ColGrantedBy</fullName>
-        <categories>AccessExplorer</categories>
-        <language>en_US</language>
-        <protected>false</protected>
-        <shortDescription>Access explorer: column</shortDescription>
-        <value>Granted By</value>
-    </labels>
-    <labels>
-        <fullName>Core_AccessExplorer_ColActivePeople</fullName>
-        <categories>AccessExplorer</categories>
-        <language>en_US</language>
-        <protected>false</protected>
-        <shortDescription>Access explorer: column</shortDescription>
-        <value>Active People</value>
     </labels>
 </CustomLabels>

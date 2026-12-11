@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+  <apiVersion>67.0</apiVersion>
+  <description>
+    The Advanced Duplicates tab: Auto-Merge, which merges the obvious duplicates in one go, and
+    Merge Records, which merges two records of any BarnCRM object, both with undo.
+  </description>
+  <isExposed>true</isExposed>
+  <masterLabel>Advanced Duplicates</masterLabel>
+  <targets>
+    <target>lightning__Tab</target>
+  </targets>
+</LightningComponentBundle>

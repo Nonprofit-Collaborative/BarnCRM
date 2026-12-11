@@ -1,5 +1,5 @@
 /**
- * Finish Setup (FS1): every package's setup records that it ran, Health Check and the Modules
+ * Finish Setup (FS1): every package's setup records that it ran, Org Checkup and the Modules
  * page flag a package here whose setup never ran, and Finish Setup runs its steps, once or
  * twice, only for someone who may manage settings. Maria holds that permission; Priya does not.
  *
@@ -25,45 +25,21 @@ private class ModuleSetupsTest {
 		}
 	}
 
-	/** A package whose post-install gained steps: setup revision 2. */
-	private class RevisedSetup implements ModuleSetup, ModuleSetups.Revisioned {
-		public Integer timesRun = 0;
-
-		public void runSetup(Id installerId) {
-			timesRun++;
-		}
-
-		public Integer setupRevision() {
-			return 2;
-		}
-	}
-
 	@IsTest
-	static void anUpgradeThatAddsStepsFlagsFinishSetupAgain() {
+	static void markingAPackageTwiceKeepsOneEntryAndTheOthers() {
 		System.runAs(TestUsers.admin()) {
 			noSetupRunYet();
-			stubbedPackages();
-			RevisedSetup giving = new RevisedSetup();
-			ModuleSetups.overrides.put('Giving', giving);
-			SettingsService.saveBookkeeping(new Map<String, Object>{ 'Modules_Setup_Run__c' => 'Core,Giving' });
+			SettingsService.saveBookkeeping(new Map<String, Object>{ 'Modules_Setup_Run__c' => 'Core' });
 
-			Boolean pendingBefore = ModuleSetups.isPending('Giving', ModuleSetups.ran());
-			ModuleSetups.finish(new List<String>{ 'Giving' });
-
-			Assert.isTrue(pendingBefore, 'Marked at revision 1, the class is at 2');
-			Assert.areEqual(1, giving.timesRun, 'Finish Setup ran the new steps');
-			Assert.areEqual(
-				'Core,Giving:2',
-				SettingsState.text('Modules_Setup_Run__c'),
-				'The marker records the revision and keeps the others'
-			);
-			Assert.isFalse(ModuleSetups.isPending('Giving', ModuleSetups.ran()), 'Current now');
 			ModuleSetups.markRan('Giving');
+			ModuleSetups.markRan('giving');
+
 			Assert.areEqual(
-				'Core,Giving:2',
+				'Core,Giving',
 				SettingsState.text('Modules_Setup_Run__c'),
-				'Marking again changes nothing'
+				'One entry per package, the others kept'
 			);
+			Assert.isTrue(ModuleSetups.ran().contains('giving'), 'Giving has run');
 		}
 	}
 
@@ -105,7 +81,7 @@ private class ModuleSetupsTest {
 		return stubs;
 	}
 
-	/** The check Health Check runs for this (the Org Optimizer module's runner asks it). */
+	/** The check Org Checkup runs for this (the Org Optimizer module's runner asks it). */
 	private static HealthCheckService.Finding setupFinding() {
 		HealthCheckService.Finding finding = new ModuleSetups.SetupCheck().run();
 		return finding != null && finding.key == 'module_setup_not_run' ? finding : null;
@@ -268,7 +244,7 @@ private class ModuleSetupsTest {
 				Assert.areEqual(
 					new List<String>{ ModuleSetups.CORE },
 					setupFinding().fixScope,
-					'Health Check now lists Core alone'
+					'Org Checkup now lists Core alone'
 				);
 			}
 		}
@@ -284,7 +260,7 @@ private class ModuleSetupsTest {
 			System.runAs(priya) {
 				try {
 					HealthCheckFixes.apply(ModuleSetups.FIX_KEY, new List<String>{ 'Core' });
-					Assert.fail('Health Check refuses Priya');
+					Assert.fail('Org Checkup refuses Priya');
 				} catch (AuraHandledException expected) {
 					Assert.isNotNull(expected.getMessage(), 'With a sentence');
 				}

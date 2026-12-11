@@ -41,6 +41,10 @@
         <behavior>Readonly</behavior>
         <field>Series__c</field>
       </layoutItems>
+      <layoutItems>
+        <behavior>Edit</behavior>
+        <field>Appeal_Id__c</field>
+      </layoutItems>
     </layoutColumns>
   </layoutSections>
   <layoutSections>
@@ -120,6 +124,41 @@
     <customLabel>true</customLabel>
     <detailHeading>true</detailHeading>
     <editHeading>true</editHeading>
+    <label>Event Features</label>
+    <style>TwoColumnsTopToBottom</style>
+    <layoutColumns>
+      <layoutItems>
+        <behavior>Edit</behavior>
+        <field>Feature_Agenda__c</field>
+      </layoutItems>
+      <layoutItems>
+        <behavior>Edit</behavior>
+        <field>Feature_Speakers__c</field>
+      </layoutItems>
+      <layoutItems>
+        <behavior>Edit</behavior>
+        <field>Feature_Call_For_Speakers__c</field>
+      </layoutItems>
+    </layoutColumns>
+    <layoutColumns>
+      <layoutItems>
+        <behavior>Edit</behavior>
+        <field>Feature_Seating__c</field>
+      </layoutItems>
+      <layoutItems>
+        <behavior>Edit</behavior>
+        <field>Feature_Badges__c</field>
+      </layoutItems>
+      <layoutItems>
+        <behavior>Edit</behavior>
+        <field>Feature_Sponsors__c</field>
+      </layoutItems>
+    </layoutColumns>
+  </layoutSections>
+  <layoutSections>
+    <customLabel>true</customLabel>
+    <detailHeading>true</detailHeading>
+    <editHeading>true</editHeading>
     <label>Call for Speakers</label>
     <style>TwoColumnsTopToBottom</style>
     <layoutColumns>
@@ -171,13 +210,6 @@
     <fields>Start__c</fields>
     <fields>Status__c</fields>
     <relatedList>Event__c.Series__c</relatedList>
-  </relatedLists>
-  <relatedLists>
-    <fields>NAME</fields>
-    <fields>Publish_At__c</fields>
-    <relatedList>Event_Announcement__c.Event__c</relatedList>
-    <sortField>Publish_At__c</sortField>
-    <sortOrder>Desc</sortOrder>
   </relatedLists>
   <showEmailCheckbox>false</showEmailCheckbox>
   <showHighlightsPanel>false</showHighlightsPanel>

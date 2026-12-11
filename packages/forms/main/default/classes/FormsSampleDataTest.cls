@@ -15,11 +15,11 @@ private class FormsSampleDataTest {
 
 	@TestSetup
 	static void makeAdmin() {
-		TestUsers.adminWith('Forms_Admin');
+		TestUsers.adminWith('Form_Builder_Admin');
 	}
 
 	private static User admin() {
-		return TestUsers.adminWith('Forms_Admin');
+		return TestUsers.adminWith('Form_Builder_Admin');
 	}
 
 	/** Two of Core's sample people and one of its sample organizations. */

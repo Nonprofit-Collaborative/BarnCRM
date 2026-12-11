@@ -69,7 +69,7 @@ when you click **Inspect This Record**, and works as the page does below.
    report filter.
 5. Click **Open in Setup** beside a field to open that field's page in Object Manager in a new
    tab, where you can see its definition, help text and field-level security.
-6. Click **Open in Find** above the table to open Find with this kind of record already chosen,
+6. Click **Open in Record Finder** above the table to open Record Finder with this kind of record already chosen,
    ready to build a query on it.
    Click the **Where Used** button (a magnifying glass) beside a field to see which BarnCRM
    setup uses it ([Where Used and Retire a Field](where-used.md)).
@@ -103,3 +103,23 @@ page.
   looks after profiles and permission sets whether you should be able to read it.
 - **The table says it shows only part of the fields.** A kind of record with a very large number
   of readable fields (over 2,000) is cut there. Search for the field you want in Setup instead.
+
+## Common Mistakes
+
+**`That is not a record ID or a link to a record.`** The box wants the 15 or 18 character ID, or
+the address of the record's page. Copy the whole address from the browser while the record is
+open, then press Enter or click **Inspect**.
+
+**`This record could not be found, or you cannot read it.`** The ID is wrong, the record was
+deleted, or your access does not let you open it. Open the record yourself first; if you cannot,
+the Record Inspector cannot either.
+
+**`The Record Inspector needs the Manage BarnCRM Settings permission.`** Only BarnCRM Admins can
+use it. Ask one to assign you the BarnCRM Admin permission set.
+
+**`No field matches your search.`** **Search Fields** matches the label, API name, type and
+value, so a stray space or a half-remembered word finds nothing. Clear the box and try a shorter
+word. A field hidden from you by field security never appears, whatever you type.
+
+**`Your browser did not allow copying.`** The **Copy** button was blocked. Select the API name
+and copy it by hand.

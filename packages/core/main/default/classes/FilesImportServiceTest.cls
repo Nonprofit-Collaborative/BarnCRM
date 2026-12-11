@@ -24,7 +24,7 @@ private class FilesImportServiceTest {
 		return incoming;
 	}
 
-	private static Import_Batch__c job(Id jobId) {
+	private static Data_Job__c job(Id jobId) {
 		return [
 			SELECT
 				Status__c,
@@ -35,7 +35,7 @@ private class FilesImportServiceTest {
 				Rows_Deleted__c,
 				Undo_Deadline__c,
 				Run_Log__c
-			FROM Import_Batch__c
+			FROM Data_Job__c
 			WHERE Id = :jobId
 		];
 	}
@@ -61,7 +61,7 @@ private class FilesImportServiceTest {
 			Contact person = TestDataFactory.person(new Contact(LastName = 'Smith'));
 			insert person;
 			Id jobId = FilesImportController.start('letters.zip', 3);
-			Import_Batch__c started = job(jobId);
+			Data_Job__c started = job(jobId);
 			Assert.areEqual(FilesImportService.OPERATION_FILES, started.Operation__c);
 			Assert.areEqual(ImportBatchService.STATUS_COMMITTING, started.Status__c);
 			Assert.isNotNull(started.Undo_Deadline__c);
@@ -189,7 +189,7 @@ private class FilesImportServiceTest {
 
 	@IsTest
 	static void someoneWithoutManageSettingsIsRefused() {
-		User staff = TestUsers.standardUserWith('FilesStaff', new List<String>{ 'BarnCRM_Find_And_Export' });
+		User staff = TestUsers.standardUserWith('FilesStaff', new List<String>{ 'BarnCRM_Record_Finder_And_Export' });
 		System.runAs(staff) {
 			Assert.isNull(FilesImportController.getJobs());
 			try {

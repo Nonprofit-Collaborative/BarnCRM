@@ -20,7 +20,7 @@ private class ImportObjectLoaderTest {
 	private static final Integer MANY = 200;
 
 	private static Import_Template__c template;
-	private static Import_Batch__c batch;
+	private static Data_Job__c batch;
 
 	// A store value lasts one transaction, so every test method's transaction sets the settings.
 	static {
@@ -93,7 +93,7 @@ private class ImportObjectLoaderTest {
 		return [
 			SELECT Row_Number__c, Status__c, Error_Message__c, Gift_Id__c, Several_Matches__c
 			FROM Import_Row__c
-			WHERE Import_Batch__c = :batch.Id
+			WHERE Data_Job__c = :batch.Id
 			WITH SYSTEM_MODE
 			ORDER BY Row_Number__c
 		];
@@ -113,7 +113,7 @@ private class ImportObjectLoaderTest {
 		return [
 			SELECT COUNT()
 			FROM Import_Journal__c
-			WHERE Import_Batch__c = :batch.Id AND Phase__c = :phase
+			WHERE Data_Job__c = :batch.Id AND Phase__c = :phase
 			WITH SYSTEM_MODE
 		];
 	}
@@ -223,7 +223,7 @@ private class ImportObjectLoaderTest {
 				Import_Journal__c page = [
 					SELECT Entries_JSON__c
 					FROM Import_Journal__c
-					WHERE Import_Batch__c = :batch.Id AND Phase__c = :ImportJournalService.PHASE_COMMIT
+					WHERE Data_Job__c = :batch.Id AND Phase__c = :ImportJournalService.PHASE_COMMIT
 					LIMIT 1
 				];
 				Map<String, Object> entry = ImportJournalService.entries(page)[0];
@@ -525,7 +525,7 @@ private class ImportObjectLoaderTest {
 					dismissalColumns(),
 					dismissalRows(2, 'New')
 				);
-				update new Import_Batch__c(Id = batch.Id, Match_Only__c = true);
+				update new Data_Job__c(Id = batch.Id, Match_Only__c = true);
 
 				Test.startTest();
 				ImportRowProcessor.Outcome committed = run(false);
@@ -637,7 +637,7 @@ private class ImportObjectLoaderTest {
 				ImportBatchService.startDryRun(batch.Id);
 				Test.stopTest();
 
-				Import_Batch__c finished = ImportBatchSelector.selectById(batch.Id);
+				Data_Job__c finished = ImportBatchSelector.selectById(batch.Id);
 				Assert.areEqual(
 					BarnHelp.text('Core', 'Core_Import_ErrorIdColumnMissing'),
 					refused,

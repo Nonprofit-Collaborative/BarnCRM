@@ -53,8 +53,8 @@ body:
   - type: input
     id: version
     attributes:
-      label: BarnCRM version or commit
-      description: The package version(s) installed, or the short commit of main you deployed (git rev-parse --short HEAD).
+      label: BarnCRM package version
+      description: The package version(s) you installed (Setup, Installed Packages). Only if you installed from source, give the short commit of main you deployed (git rev-parse --short HEAD).
     validations:
       required: true
 
@@ -78,8 +78,7 @@ body:
         - Volunteers
         - Programs
         - Grants
-        - Event Management
-        - Mirror
+        - Events
         - Not sure
     validations:
       required: true

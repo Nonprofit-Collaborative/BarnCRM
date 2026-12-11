@@ -111,7 +111,7 @@ public with sharing class ErrorDigestService {
 		List<User> recipients = ErrorDigestRecipients.resolve(SettingsService.coreText('Error_Digest_Recipients__c'));
 		if (recipients.isEmpty()) {
 			// Not written to the Error Log: the next run would find that entry, fail to send it,
-			// and log again. Health Check already names an org where nobody administers.
+			// and log again. Org Checkup already names an org where nobody administers.
 			outcome.summary = BarnHelp.text('Core', 'Core_ErrorDigest_SummaryNoRecipients');
 			return finish(outcome, runAt, coveredUntil);
 		}

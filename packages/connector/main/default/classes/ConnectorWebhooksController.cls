@@ -1,8 +1,8 @@
 /**
- * The Webhook card of a recipe on Super Connector: the
+ * The Webhook card of a recipe on Integration Builder: the
  * receiver addresses, New Webhook Token and Webhook Hourly Cap. Thin: the rules live in
- * `ConnectorWebhooks`. Granted by BarnCRM Connector Admin and Viewer; a new token and the cap
- * need Manage BarnCRM Connector. The token is returned only by `newWebhookToken`, once.
+ * `ConnectorWebhooks`. Granted by BarnCRM Integration Builder Admin and Viewer; a new token and the cap
+ * need Manage BarnCRM Integration Builder. The token is returned only by `newWebhookToken`, once.
  */
 public with sharing class ConnectorWebhooksController {
 	private static final String CONTEXT = 'ConnectorWebhooksController.';

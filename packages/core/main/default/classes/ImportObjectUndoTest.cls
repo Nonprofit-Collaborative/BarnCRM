@@ -18,7 +18,7 @@ private class ImportObjectUndoTest {
 
 	private static final Integer MANY = 200;
 
-	private static Import_Batch__c batch;
+	private static Data_Job__c batch;
 
 	// A store value lasts one transaction, so every test method's transaction sets the settings.
 	static {
@@ -65,7 +65,7 @@ private class ImportObjectUndoTest {
 			ImportTestDataFactory.reload(batch.Id),
 			false
 		);
-		update new Import_Batch__c(
+		update new Data_Job__c(
 			Id = batch.Id,
 			Status__c = ImportBatchService.STATUS_COMPLETE,
 			Completed_At__c = Datetime.now()
@@ -106,7 +106,7 @@ private class ImportObjectUndoTest {
 		for (Import_Journal__c page : [
 			SELECT Entries_JSON__c
 			FROM Import_Journal__c
-			WHERE Import_Batch__c = :batch.Id AND Phase__c = :ImportJournalService.PHASE_UNDO
+			WHERE Data_Job__c = :batch.Id AND Phase__c = :ImportJournalService.PHASE_UNDO
 			WITH SYSTEM_MODE
 		]) {
 			text += page.Entries_JSON__c;
@@ -241,7 +241,7 @@ private class ImportObjectUndoTest {
 				ImportUndoService.finish(batch.Id, total, 0, false, total);
 				Test.stopTest();
 
-				Import_Batch__c finished = ImportBatchSelector.selectById(batch.Id);
+				Data_Job__c finished = ImportBatchSelector.selectById(batch.Id);
 				Assert.areEqual(0, [SELECT COUNT() FROM Duplicate_Dismissal__c], 'All gone.');
 				Assert.areEqual(
 					ImportBatchService.STATUS_UNDONE,

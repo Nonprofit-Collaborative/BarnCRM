@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+  <hasActivationRequired>false</hasActivationRequired>
+  <label>Org Optimizer</label>
+  <description>
+    Opens the Org Optimizer tab, with its link to Org Checkup, and Data Quality for Record Finder and
+    Export Records holders. Given to BarnCRM Staff, Read Only, Record Finder and Export, Bulk Editor and
+    Bulk Delete holders.
+  </description>
+  <classAccesses>
+    <apexClass>DataHygieneController</apexClass>
+    <enabled>true</enabled>
+  </classAccesses>
+  <classAccesses>
+    <apexClass>OrgOptimizerPageController</apexClass>
+    <enabled>true</enabled>
+  </classAccesses>
+  <tabSettings>
+    <tab>Org_Optimizer</tab>
+    <visibility>Visible</visibility>
+  </tabSettings>
+</PermissionSet>

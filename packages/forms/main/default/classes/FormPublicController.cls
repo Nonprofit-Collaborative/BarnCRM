@@ -1,5 +1,5 @@
 /**
- * The public form page on a Salesforce Site (10 and 11): the only class the Site guest user may run (`Forms_Public_Guest`).
+ * The public form page on a Salesforce Site (10 and 11): the only class the Site guest user may run (`Form_Builder_Public_Guest`).
  * Thin by design: `FormIntakeService` decides, and nothing here reads or writes a record itself.
  */
 public with sharing class FormPublicController {

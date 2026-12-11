@@ -54,7 +54,7 @@ private class ImportFieldCatalogTest {
 			Assert.isFalse(offered.contains('mailingaddress'), 'No compound address.');
 			Assert.isFalse(offered.contains('jigsaw'), 'No system field.');
 			Assert.isFalse(
-				offered.contains(Contact.Created_By_Import_Batch__c.getDescribe().getName().toLowerCase()),
+				offered.contains(Contact.Created_By_Data_Job__c.getDescribe().getName().toLowerCase()),
 				'Not the package bookkeeping.'
 			);
 			for (Integer i = 1; i < found.size(); i++) {
@@ -123,7 +123,7 @@ private class ImportFieldCatalogTest {
 				mapping.serialize(),
 				ImportTemplateService.RULE_NAME_POSTAL
 			);
-			Import_Batch__c batch = ImportTestDataFactory.batch(template);
+			Data_Job__c batch = ImportTestDataFactory.batch(template);
 			List<Map<String, String>> values = new List<Map<String, String>>();
 			for (Integer i = 0; i < 200; i++) {
 				values.add(

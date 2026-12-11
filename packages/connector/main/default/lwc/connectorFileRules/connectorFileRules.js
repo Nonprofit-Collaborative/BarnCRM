@@ -1,5 +1,5 @@
 /**
- * BarnCRM Connector's file rules for the browser (F4). Framework free, so it runs in Jest. It returns help keys, never text. Apex (ConnectorRecipeFiles) checks every rule
+ * BarnCRM Integration Builder's file rules for the browser (F4). Framework free, so it runs in Jest. It returns help keys, never text. Apex (ConnectorRecipeFiles) checks every rule
  * again; these spare a round trip and keep a file holding a secret from leaving the browser.
  */
 

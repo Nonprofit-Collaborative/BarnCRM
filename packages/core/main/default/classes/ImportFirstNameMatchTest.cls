@@ -28,12 +28,12 @@ private class ImportFirstNameMatchTest {
 	};
 
 	/** A Smith at 12345 on each row: one first name, or two for a couple. */
-	private static Import_Batch__c file(List<List<String>> firstNames) {
+	private static Data_Job__c file(List<List<String>> firstNames) {
 		ImportMapping mapping = new ImportMapping();
 		for (String target : COLUMNS) {
 			mapping.columns.add(new ImportMapping.Column(target, target));
 		}
-		Import_Batch__c batch = ImportTestDataFactory.batch(
+		Data_Job__c batch = ImportTestDataFactory.batch(
 			ImportTestDataFactory.template(mapping.serialize(), ImportTemplateService.RULE_NAME_POSTAL)
 		);
 		List<Map<String, String>> rows = new List<Map<String, String>>();
@@ -65,7 +65,7 @@ private class ImportFirstNameMatchTest {
 	}
 
 	/** Runs one pass the way the platform drives the batch, in chunks of this size. */
-	private static Import_Batch__c runInChunks(Id batchId, Boolean dryRun, Integer chunkSize) {
+	private static Data_Job__c runInChunks(Id batchId, Boolean dryRun, Integer chunkSize) {
 		ImportBatchService.beginPass(batchId);
 		ImportProcessorBatch job = new ImportProcessorBatch(batchId, dryRun);
 		List<Import_Row__c> chunk = new List<Import_Row__c>();
@@ -82,14 +82,14 @@ private class ImportFirstNameMatchTest {
 	}
 
 	/** Dry runs then commits the file, checking the dry run counted what the commit did. */
-	private static List<Import_Row__c> load(Import_Batch__c batch, Integer chunkSize) {
-		Import_Batch__c dryRun = runInChunks(batch.Id, true, chunkSize);
-		Import_Batch__c committed = runInChunks(batch.Id, false, chunkSize);
+	private static List<Import_Row__c> load(Data_Job__c batch, Integer chunkSize) {
+		Data_Job__c dryRun = runInChunks(batch.Id, true, chunkSize);
+		Data_Job__c committed = runInChunks(batch.Id, false, chunkSize);
 		assertCommitCountedAsPreviewed(dryRun, committed);
 		return ImportTestDataFactory.reload(batch.Id);
 	}
 
-	private static void assertCommitCountedAsPreviewed(Import_Batch__c dryRun, Import_Batch__c committed) {
+	private static void assertCommitCountedAsPreviewed(Data_Job__c dryRun, Data_Job__c committed) {
 		Assert.areEqual(committed.Rows_Created__c, dryRun.Rows_Created__c, 'Created, as previewed.');
 		Assert.areEqual(committed.Rows_Matched__c, dryRun.Rows_Matched__c, 'Matched, as previewed.');
 		Assert.areEqual(committed.Rows_Updated__c, dryRun.Rows_Updated__c, 'Updated, as previewed.');
@@ -280,7 +280,7 @@ private class ImportFirstNameMatchTest {
 			// group (unknown counts as native), which elsewhere never run. The guard is
 			// tested in HouseholdSelectorTest, so here no household has native dependents.
 			HouseholdSelector.accountsWithNativeDependentsOverride = new Set<Id>();
-			Import_Batch__c batch = file(
+			Data_Job__c batch = file(
 				new List<List<String>>{
 					new List<String>{ 'John' },
 					new List<String>{ 'John', 'Jane' },
@@ -288,9 +288,9 @@ private class ImportFirstNameMatchTest {
 					new List<String>{ 'Mary' }
 				}
 			);
-			Import_Batch__c dryRun = runInChunks(batch.Id, true, 1);
+			Data_Job__c dryRun = runInChunks(batch.Id, true, 1);
 			Test.startTest();
-			Import_Batch__c committed = runInChunks(batch.Id, false, 1);
+			Data_Job__c committed = runInChunks(batch.Id, false, 1);
 			Test.stopTest();
 			assertCommitCountedAsPreviewed(dryRun, committed);
 			List<Import_Row__c> rows = ImportTestDataFactory.reload(batch.Id);
@@ -328,7 +328,7 @@ private class ImportFirstNameMatchTest {
 	}
 
 	/** One person per row under the given rule, each row's values as given. */
-	private static Import_Batch__c fileOf(String rule, List<Map<String, String>> rows) {
+	private static Data_Job__c fileOf(String rule, List<Map<String, String>> rows) {
 		ImportMapping mapping = new ImportMapping();
 		for (
 			String target : new List<String>{
@@ -340,7 +340,7 @@ private class ImportFirstNameMatchTest {
 		) {
 			mapping.columns.add(new ImportMapping.Column(target, target));
 		}
-		Import_Batch__c batch = ImportTestDataFactory.batch(ImportTestDataFactory.template(mapping.serialize(), rule));
+		Data_Job__c batch = ImportTestDataFactory.batch(ImportTestDataFactory.template(mapping.serialize(), rule));
 		ImportTestDataFactory.rows(batch, rows);
 		return batch;
 	}
@@ -358,7 +358,7 @@ private class ImportFirstNameMatchTest {
 		System.runAs(TestUsers.admin()) {
 			Contact john = smith('John');
 			insert john;
-			Import_Batch__c batch = file(new List<List<String>>{ new List<String>{ 'Jane' } });
+			Data_Job__c batch = file(new List<List<String>>{ new List<String>{ 'Jane' } });
 
 			Test.startTest();
 			List<Import_Row__c> rows = load(batch, 200);
@@ -368,18 +368,18 @@ private class ImportFirstNameMatchTest {
 			Assert.areNotEqual(john.Id, rows[0].Contact_1__c, 'Not John.');
 			Assert.areEqual(new List<String>{ 'John', 'Jane' }, smiths(), 'John is not renamed.');
 			Contact jane = [
-				SELECT Created_By_Import_Batch__c
+				SELECT Created_By_Data_Job__c
 				FROM Contact
 				WHERE Id = :rows[0].Contact_1__c
 			];
-			Assert.areEqual(batch.Id, jane.Created_By_Import_Batch__c, 'Undo would remove Jane.');
+			Assert.areEqual(batch.Id, jane.Created_By_Data_Job__c, 'Undo would remove Jane.');
 			Assert.isNull(
-				[SELECT Created_By_Import_Batch__c FROM Contact WHERE Id = :john.Id].Created_By_Import_Batch__c,
+				[SELECT Created_By_Data_Job__c FROM Contact WHERE Id = :john.Id].Created_By_Data_Job__c,
 				'And leave John, whom the import never touched.'
 			);
 			Assert.areEqual(
 				0,
-				[SELECT COUNT() FROM Import_Journal__c WHERE Import_Batch__c = :batch.Id],
+				[SELECT COUNT() FROM Import_Journal__c WHERE Data_Job__c = :batch.Id],
 				'Nothing of John was changed, so there is nothing for undo to put back.'
 			);
 		}
@@ -539,7 +539,7 @@ private class ImportFirstNameMatchTest {
 				values.add(row(Math.mod(i, 2) == 0 ? 'John' : 'Jane', 'Smith' + i));
 			}
 			insert holders;
-			Import_Batch__c batch = fileOf(ImportTemplateService.RULE_NAME_POSTAL, values);
+			Data_Job__c batch = fileOf(ImportTemplateService.RULE_NAME_POSTAL, values);
 
 			Test.startTest();
 			List<Import_Row__c> rows = load(batch, 200);
@@ -554,7 +554,7 @@ private class ImportFirstNameMatchTest {
 					'Row ' + i + ': John finds John, Jane is created.'
 				);
 			}
-			Import_Batch__c committed = ImportBatchSelector.selectById(batch.Id);
+			Data_Job__c committed = ImportBatchSelector.selectById(batch.Id);
 			Assert.areEqual(100, committed.Rows_Created__c, 'One Jane per address.');
 			Assert.areEqual(100, committed.Rows_Matched__c, 'Each John found and unchanged.');
 			Assert.areEqual(200, [SELECT COUNT() FROM Contact WHERE FirstName = 'John'], 'No John renamed.');

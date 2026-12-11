@@ -32,11 +32,10 @@ const DETAIL = {
   ownerId: 'u1',
   dueDate: '2026-11-20',
   projectId: 'p1',
-  channel: 'Portal',
   changeRequestsEnabled: true,
   comments: [
-    { id: 'c1', body: 'Hi', shared: true, fromRequester: true, author: 'API' },
-    { id: 'c2', body: 'Note', shared: false, fromRequester: false, author: 'Ann' }
+    { id: 'c1', body: 'Hi', shared: true, author: 'Sam' },
+    { id: 'c2', body: 'Note', shared: false, author: 'Ann' }
   ]
 };
 

@@ -105,7 +105,7 @@ public with sharing class ImportRowCorrectionController {
 	public static String retryRow(Id rowId) {
 		try {
 			Import_Row__c row = writableRow(rowId);
-			return ImportBatchService.startRowRetry(row.Import_Batch__c, new Set<Id>{ row.Id });
+			return ImportBatchService.startRowRetry(row.Data_Job__c, new Set<Id>{ row.Id });
 		} catch (Exception e) {
 			throw UserErrors.wrap(e, 'ImportRowCorrectionController.retryRow', true);
 		}
@@ -117,10 +117,10 @@ public with sharing class ImportRowCorrectionController {
 		try {
 			enforcePermission();
 			Import_Row__c row = readRow(rowId);
-			if (!canEdit(row.Import_Batch__c)) {
+			if (!canEdit(row.Data_Job__c)) {
 				throw new ImportException(BarnHelp.text('Core', 'Core_Import_ErrorNoRowEditAccess'));
 			}
-			return ImportBatchService.startRowRetry(row.Import_Batch__c, null);
+			return ImportBatchService.startRowRetry(row.Data_Job__c, null);
 		} catch (Exception e) {
 			throw UserErrors.wrap(e, 'ImportRowCorrectionController.retryAllFixed', true);
 		}
@@ -138,8 +138,8 @@ public with sharing class ImportRowCorrectionController {
 		result.rowNumber = row.Row_Number__c == null ? null : row.Row_Number__c.intValue();
 		result.status = row.Status__c;
 		result.errorMessage = row.Error_Message__c;
-		result.batchId = row.Import_Batch__c;
-		result.batchName = row.Import_Batch__r.Name;
+		result.batchId = row.Data_Job__c;
+		result.batchName = row.Data_Job__r.Name;
 		Map<String, Object> raw = parse(row.Raw_Values_JSON__c);
 		Map<String, Object> corrections = parse(row.Corrected_Values_JSON__c);
 		for (String column : raw.keySet()) {
@@ -154,7 +154,7 @@ public with sharing class ImportRowCorrectionController {
 			result.refusal = refusal(row);
 			result.canCorrect = result.refusal == null;
 			if (result.canCorrect) {
-				result.fixedCount = ImportBatchService.fixedRowIds(row.Import_Batch__c, null).size();
+				result.fixedCount = ImportBatchService.fixedRowIds(row.Data_Job__c, null).size();
 			}
 		}
 		return result;
@@ -168,7 +168,7 @@ public with sharing class ImportRowCorrectionController {
 		if (!canEdit(row.Id)) {
 			return BarnHelp.text('Core', 'Core_Import_ErrorNoRowEditAccess');
 		}
-		return ImportBatchService.rowRetryRefusal(ImportBatchSelector.selectById(row.Import_Batch__c));
+		return ImportBatchService.rowRetryRefusal(ImportBatchSelector.selectById(row.Data_Job__c));
 	}
 
 	/** The row, after every check a change must pass: permission, rejected, retry allowed. */
@@ -195,8 +195,8 @@ public with sharing class ImportRowCorrectionController {
 				Error_Message__c,
 				Raw_Values_JSON__c,
 				Corrected_Values_JSON__c,
-				Import_Batch__c,
-				Import_Batch__r.Name
+				Data_Job__c,
+				Data_Job__r.Name
 			FROM Import_Row__c
 			WHERE Id = :rowId
 			WITH USER_MODE

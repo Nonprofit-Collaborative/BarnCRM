@@ -2,7 +2,7 @@ import { createElement } from 'lwc';
 import SettingsConsole from 'c/settingsConsole';
 import { expectAccessible } from 'barn/a11y';
 import { openPageReference } from '../settingsNavigation';
-import FeatureSettings from 'c/featureSettings';
+import OrganizationAddressSettings from 'c/organizationAddressSettings';
 import BarnConfirmModal from 'c/barnConfirmModal';
 import getConsoleModel from '@salesforce/apex/SettingsController.getConsoleModel';
 import saveSettings from '@salesforce/apex/SettingsController.saveSettings';
@@ -74,9 +74,6 @@ jest.mock(
 // The naming panel is replaced by a stub so these tests see only the console's own work.
 jest.mock('c/householdNamingSettings', () =>
   require('../../../../../test/jest-mocks/settingsConsole/householdNamingSettings')
-);
-jest.mock('c/featureSettings', () =>
-  require('../../../../../test/jest-mocks/settingsConsole/featureSettings')
 );
 jest.mock('c/organizationAddressSettings', () =>
   require('../../../../../test/jest-mocks/settingsConsole/organizationAddressSettings')
@@ -321,14 +318,14 @@ function model(canEdit) {
         ]
       },
       {
-        name: 'Health',
+        name: 'Org Checkup',
         settings: [
           {
             key: 'Health_Check_Panel',
-            label: 'Health check',
+            label: 'Org Checkup',
             description: 'What BarnCRM found in your org.',
             dataType: 'Component',
-            section: 'Health',
+            section: 'Org Checkup',
             settingsObject: 'BarnCRM_Settings__c',
             component: 'notAComponentInThisBuild',
             navigationTarget: null,
@@ -393,6 +390,22 @@ describe('c-settings-console', () => {
     const help = element.shadowRoot.querySelector('c-barn-help');
     expect(help.learnMoreUrl).toContain('household-naming.md');
     await expectAccessible(element);
+  });
+
+  it('asks for the settings and the recent changes together, not one after the other', async () => {
+    let finishModel;
+    getConsoleModel.mockReturnValue(
+      new Promise((resolve) => {
+        finishModel = () => resolve(model(true));
+      })
+    );
+    build();
+    await settle();
+
+    expect(getConsoleModel).toHaveBeenCalledTimes(1);
+    expect(getRecentChanges).toHaveBeenCalledTimes(1);
+    finishModel();
+    await settle();
   });
 
   describe('Recent Changes', () => {
@@ -856,7 +869,7 @@ describe('c-settings-console', () => {
 
   it('says so plainly when the module that brings a panel is not installed', async () => {
     const element = build();
-    openSection('Health');
+    openSection('Org Checkup');
     await settle();
 
     const notice = element.shadowRoot.querySelector('p[role="status"]');
@@ -1184,87 +1197,6 @@ describe('c-settings-console', () => {
       expect(focus.mock.instances[0].dataset.key).toBe('Include_Deceased_In_Name__c');
     });
 
-    it('reloads when a feature is turned on, so its settings rows appear', async () => {
-      const general = {
-        canEdit: true,
-        sections: [
-          {
-            name: 'General',
-            settings: [
-              {
-                key: 'Feature_List',
-                label: 'Features',
-                description: null,
-                dataType: 'Component',
-                section: 'General',
-                settingsObject: 'BarnCRM_Settings__c',
-                component: 'featureSettings',
-                navigationTarget: null,
-                helpUrl: null,
-                value: null,
-                checked: false,
-                options: []
-              }
-            ]
-          }
-        ]
-      };
-      getConsoleModel.mockResolvedValue(general);
-      const element = build();
-      await settle();
-      await settle();
-      expect(getConsoleModel).toHaveBeenCalledTimes(1);
-
-      const panel = element.shadowRoot.querySelector('h3[data-key="Feature_List"]').parentElement
-        .nextElementSibling;
-      panel.dispatchEvent(new CustomEvent('featureturnedon', { detail: { key: 'Addresses' } }));
-      await settle();
-
-      expect(getConsoleModel).toHaveBeenCalledTimes(2);
-    });
-
-    it('asks a mounted panel to refresh after first-run setup finishes', async () => {
-      const general = {
-        canEdit: true,
-        sections: [
-          {
-            name: 'General',
-            settings: [
-              {
-                key: 'Feature_List',
-                label: 'Features',
-                description: null,
-                dataType: 'Component',
-                section: 'General',
-                settingsObject: 'BarnCRM_Settings__c',
-                component: 'featureSettings',
-                navigationTarget: null,
-                helpUrl: null,
-                value: null,
-                checked: false,
-                options: []
-              }
-            ]
-          }
-        ]
-      };
-      getConsoleModel.mockResolvedValue(general);
-      FeatureSettings.refreshCount = 0;
-      const element = build();
-      await settle();
-      await settle();
-      expect(FeatureSettings.refreshCount).toBe(0);
-
-      element.shadowRoot
-        .querySelector('c-first-run-setup')
-        .dispatchEvent(new CustomEvent('setupfinished'));
-      await settle();
-      await settle();
-
-      expect(getConsoleModel).toHaveBeenCalledTimes(2);
-      expect(FeatureSettings.refreshCount).toBe(1);
-    });
-
     // A saved switch can change what a panel shows (Seasonal Addresses schedules the swap the
     // panel below it reports on), so a successful save asks each mounted panel to re-read.
     it('asks a mounted panel to refresh after a save', async () => {
@@ -1289,13 +1221,13 @@ describe('c-settings-console', () => {
                 options: []
               },
               {
-                key: 'Feature_List',
-                label: 'Features',
+                key: 'Organization_Address_Panel',
+                label: 'Organization Address',
                 description: null,
                 dataType: 'Component',
                 section: 'General',
                 settingsObject: 'BarnCRM_Settings__c',
-                component: 'featureSettings',
+                component: 'organizationAddressSettings',
                 navigationTarget: null,
                 helpUrl: null,
                 value: null,
@@ -1308,7 +1240,7 @@ describe('c-settings-console', () => {
       };
       getConsoleModel.mockResolvedValue(general);
       saveSettings.mockResolvedValue(general);
-      FeatureSettings.refreshCount = 0;
+      OrganizationAddressSettings.refreshCount = 0;
       const element = build();
       await settle();
       await settle();
@@ -1317,14 +1249,14 @@ describe('c-settings-console', () => {
       input.value = '7';
       input.dispatchEvent(new CustomEvent('change'));
       await settle();
-      expect(FeatureSettings.refreshCount).toBe(0);
+      expect(OrganizationAddressSettings.refreshCount).toBe(0);
 
       clickSave(element);
       await settle();
       await settle();
 
       expect(saveSettings).toHaveBeenCalledWith({ values: { Fiscal_Year_Start_Month__c: '7' } });
-      expect(FeatureSettings.refreshCount).toBe(1);
+      expect(OrganizationAddressSettings.refreshCount).toBe(1);
     });
 
     it('does not refresh the panels when a save fails', async () => {
@@ -1349,13 +1281,13 @@ describe('c-settings-console', () => {
                 options: []
               },
               {
-                key: 'Feature_List',
-                label: 'Features',
+                key: 'Organization_Address_Panel',
+                label: 'Organization Address',
                 description: null,
                 dataType: 'Component',
                 section: 'General',
                 settingsObject: 'BarnCRM_Settings__c',
-                component: 'featureSettings',
+                component: 'organizationAddressSettings',
                 navigationTarget: null,
                 helpUrl: null,
                 value: null,
@@ -1368,7 +1300,7 @@ describe('c-settings-console', () => {
       };
       getConsoleModel.mockResolvedValue(general);
       saveSettings.mockRejectedValue({ body: { message: 'No access' } });
-      FeatureSettings.refreshCount = 0;
+      OrganizationAddressSettings.refreshCount = 0;
       const element = build();
       await settle();
       await settle();
@@ -1382,7 +1314,7 @@ describe('c-settings-console', () => {
       await settle();
       await settle();
 
-      expect(FeatureSettings.refreshCount).toBe(0);
+      expect(OrganizationAddressSettings.refreshCount).toBe(0);
     });
 
     it('keeps the plain pattern rows when the section has no naming panel', async () => {
@@ -1760,19 +1692,33 @@ describe('c-settings-console', () => {
     });
   });
 
-  describe('Section list groups (UX PR 6)', () => {
-    it('groups sections with icons, puts unknown ones in More and Error Log last', async () => {
-      const names = ['General', 'Error Log', 'Fundraising', 'Kennels', 'Access', 'Import'];
+  describe('Section list groups', () => {
+    // The server sends each section with the group and icon its rows name, already in order.
+    const section = (name, navigationGroup, iconName) => ({
+      name,
+      navigationGroup,
+      iconName,
+      settings: []
+    });
+
+    it('groups sections by the group their rows name, puts the rest in More before System', async () => {
       getConsoleModel.mockResolvedValue({
         canEdit: true,
-        sections: names.map((name) => ({ name, settings: [] }))
+        sections: [
+          section('General', 'Organization', 'utility:settings'),
+          section('Import', 'Data', 'utility:upload'),
+          section('Fundraising', 'Fundraising', 'utility:moneybag'),
+          section('Kennels', null, null),
+          section('Access', 'System', 'utility:lock'),
+          section('Error Log', 'System', 'utility:warning')
+        ]
       });
       const element = build();
       await settle();
 
       const groups = Array.from(
         element.shadowRoot.querySelectorAll('lightning-vertical-navigation-section')
-      ).map((section) => section.label);
+      ).map((one) => one.label);
       expect(groups).toEqual([
         'c.Core_Settings_NavGroup_Organization',
         'c.Core_Settings_NavGroup_Data',
@@ -1791,14 +1737,18 @@ describe('c-settings-console', () => {
         'Access',
         'Error Log'
       ]);
-      expect(items.every((item) => item.iconName)).toBe(true);
+      expect(items[3].iconName).toBe('utility:settings');
+      expect(items[1].iconName).toBe('utility:upload');
     });
 
-    // Owner QA 2026-10-31: Standard Edition uses the Rollup Builder without Giving.
-    it('lists Rollups under Data, not Fundraising, with or without Giving', async () => {
+    it('leaves out a group no section in this org names', async () => {
       getConsoleModel.mockResolvedValue({
         canEdit: true,
-        sections: ['Rollups', 'Import', 'Error Log'].map((name) => ({ name, settings: [] }))
+        sections: [
+          section('Import', 'Data', 'utility:upload'),
+          section('Rollups', 'Data', 'utility:summary'),
+          section('Error Log', 'System', 'utility:warning')
+        ]
       });
       const element = build();
       await settle();
@@ -1806,7 +1756,7 @@ describe('c-settings-console', () => {
       const groups = Array.from(
         element.shadowRoot.querySelectorAll('lightning-vertical-navigation-section')
       );
-      expect(groups.map((section) => section.label)).toEqual([
+      expect(groups.map((one) => one.label)).toEqual([
         'c.Core_Settings_NavGroup_Data',
         'c.Core_Settings_NavGroup_System'
       ]);
@@ -1853,22 +1803,22 @@ describe('c-settings-console', () => {
       expect(saveBar(element).message).toBe('c.Core_Settings_UnsavedInSections');
     });
 
-    it('marks a panel that saves on its own, and opens Org Optimizer at a tool section', async () => {
+    it('marks a panel that saves on its own, and opens a tool on its own tab', async () => {
       getConsoleModel.mockResolvedValue({
         canEdit: true,
         sections: [
           {
-            name: 'Health',
+            name: 'Error Log',
             settings: [
               {
-                key: 'Health_Check_Optimizer_Link',
-                label: 'Health Check',
+                key: 'Error_Log_Page',
+                label: 'Error Log',
                 description: null,
                 dataType: 'Component',
-                section: 'Health',
+                section: 'Error Log',
                 component: null,
-                navigationTarget: 'Data_Hygiene',
-                navigationLabel: 'Health Check',
+                navigationTarget: 'Error_Log__c',
+                navigationLabel: 'Error Log',
                 helpUrl: null,
                 value: null,
                 checked: false,
@@ -1883,9 +1833,8 @@ describe('c-settings-console', () => {
       await settle();
 
       const button = element.shadowRoot.querySelector('lightning-button[data-target]');
-      expect(button.dataset.target).toBe('Data_Hygiene');
-      expect(button.dataset.section).toBe('healthCheck');
-      expect(button.label).toBe('Open Health Check');
+      expect(button.dataset.target).toBe('Error_Log__c');
+      expect(button.label).toBe('Open Error Log');
       expect(element.shadowRoot.querySelector('[data-saves-alone]')).toBeNull();
 
       openSection('Households');
@@ -1956,64 +1905,82 @@ describe('c-settings-console', () => {
     });
   });
 
-  // Skip Backup Before Archive: turning it on is confirmed first, and while it is on the
-  // row says who turned it on and when, as the server recorded it.
-  describe('Skip Backup Before Archive', () => {
-    function skipModel(checked, turnedOnNote) {
+  // A riskier checkbox (its Setting Definition has a Turn On Confirmation): turning it on is
+  // confirmed first with the words the server sends, and while it is on the row says who
+  // turned it on and when, as the server recorded it. Every other checkbox turns on at once.
+  describe('A checkbox that confirms turning on', () => {
+    const RISKY = 'Risky_Setting__c';
+    const PLAIN = 'Plain_Setting__c';
+
+    function checkbox(key, checked, extra) {
+      return {
+        key,
+        label: key,
+        description: 'A checkbox.',
+        dataType: 'Checkbox',
+        section: 'Import',
+        component: null,
+        helpUrl: null,
+        value: String(checked),
+        checked,
+        options: [],
+        ...extra
+      };
+    }
+
+    function riskyModel(checked, turnedOnNote) {
       return {
         canEdit: true,
         sections: [
           {
             name: 'Import',
             settings: [
-              {
-                key: 'Skip_Backup_Before_Archive__c',
-                label: 'Skip Backup Before Archive',
-                description: 'Riskier.',
-                dataType: 'Checkbox',
-                section: 'Import',
-                component: null,
-                helpUrl: null,
-                value: String(checked),
-                checked,
+              checkbox(RISKY, checked, {
                 turnedOnNote,
-                options: []
-              }
+                turnOnConfirmation: {
+                  title: 'Turn It On?',
+                  message: 'This is riskier.',
+                  button: 'Turn On'
+                }
+              }),
+              checkbox(PLAIN, false)
             ]
           }
         ]
       };
     }
 
-    function skipBox(element) {
-      return element.shadowRoot.querySelector(
-        'lightning-input[data-key="Skip_Backup_Before_Archive__c"]'
-      );
+    function box(element, key) {
+      return element.shadowRoot.querySelector(`lightning-input[data-key="${key}"]`);
     }
 
-    async function turnOn(element) {
-      const box = skipBox(element);
-      box.checked = true;
-      box.dispatchEvent(new CustomEvent('change'));
+    async function turnOn(element, key) {
+      const found = box(element, key);
+      found.checked = true;
+      found.dispatchEvent(new CustomEvent('change'));
       await settle();
-      return box;
+      return found;
     }
 
     beforeEach(() => {
-      getConsoleModel.mockResolvedValue(skipModel(false));
+      getConsoleModel.mockResolvedValue(riskyModel(false));
     });
 
-    it('asks before turning it on and leaves it off when cancelled', async () => {
+    it('asks with the server words before turning it on and leaves it off when cancelled', async () => {
       BarnConfirmModal.open.mockResolvedValue(false);
       const element = build();
       await settle();
 
-      const box = await turnOn(element);
+      const found = await turnOn(element, RISKY);
 
       expect(BarnConfirmModal.open).toHaveBeenCalledWith(
-        expect.objectContaining({ message: 'c.Core_ArchiveBackup_ConfirmMessage' })
+        expect.objectContaining({
+          label: 'Turn It On?',
+          message: 'This is riskier.',
+          confirmLabel: 'Turn On'
+        })
       );
-      expect(box.checked).toBe(false);
+      expect(found.checked).toBe(false);
       expect(saveBar(element).dirtyCount).toBe(0);
       expect(saveSettings).not.toHaveBeenCalled();
     });
@@ -2023,25 +1990,35 @@ describe('c-settings-console', () => {
       const element = build();
       await settle();
 
-      await turnOn(element);
+      await turnOn(element, RISKY);
       clickSave(element);
       await settle();
 
       expect(saveSettings).toHaveBeenCalledWith({
-        values: { Skip_Backup_Before_Archive__c: true }
+        values: { [RISKY]: true }
       });
+    });
+
+    it('turns another checkbox on without asking', async () => {
+      const element = build();
+      await settle();
+
+      await turnOn(element, PLAIN);
+
+      expect(BarnConfirmModal.open).not.toHaveBeenCalled();
+      expect(saveBar(element).dirtyCount).toBe(1);
     });
 
     it('turns it off without asking', async () => {
       getConsoleModel.mockResolvedValue(
-        skipModel(true, 'Turned on by Maria on 11/23/2026, 9:00 AM.')
+        riskyModel(true, 'Turned on by Maria on 11/23/2026, 9:00 AM.')
       );
       const element = build();
       await settle();
 
-      const box = skipBox(element);
-      box.checked = false;
-      box.dispatchEvent(new CustomEvent('change'));
+      const found = box(element, RISKY);
+      found.checked = false;
+      found.dispatchEvent(new CustomEvent('change'));
       await settle();
 
       expect(BarnConfirmModal.open).not.toHaveBeenCalled();
@@ -2050,14 +2027,12 @@ describe('c-settings-console', () => {
 
     it('says who turned it on and when while it is on', async () => {
       getConsoleModel.mockResolvedValue(
-        skipModel(true, 'Turned on by Maria on 11/23/2026, 9:00 AM.')
+        riskyModel(true, 'Turned on by Maria on 11/23/2026, 9:00 AM.')
       );
       const element = build();
       await settle();
 
-      const note = element.shadowRoot.querySelector(
-        '[data-turned-on="Skip_Backup_Before_Archive__c"]'
-      );
+      const note = element.shadowRoot.querySelector(`[data-turned-on="${RISKY}"]`);
       expect(note.textContent).toContain('Turned on by Maria');
     });
   });

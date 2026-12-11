@@ -17,7 +17,7 @@ private class FindRelatedRecordsTest {
 	private static String query(List<Object> related, List<Object> children) {
 		Map<String, Object> document = new Map<String, Object>{
 			'version' => 1,
-			'object' => 'Import_Batch__c',
+			'object' => 'Data_Job__c',
 			'fields' => new List<Object>{ 'Name' },
 			'limit' => 2000
 		};
@@ -33,7 +33,7 @@ private class FindRelatedRecordsTest {
 	private static Map<String, Object> journals(Boolean has, String filter) {
 		Map<String, Object> entry = new Map<String, Object>{
 			'object' => 'Import_Journal__c',
-			'field' => 'Import_Batch__c',
+			'field' => 'Data_Job__c',
 			'has' => has
 		};
 		if (filter != null) {
@@ -43,17 +43,17 @@ private class FindRelatedRecordsTest {
 	}
 
 	/** 200 jobs: the first 100 have a commit page, and the first 50 of those an undo page too. */
-	private static List<Import_Batch__c> makeJobs() {
-		List<Import_Batch__c> jobs = new List<Import_Batch__c>();
+	private static List<Data_Job__c> makeJobs() {
+		List<Data_Job__c> jobs = new List<Data_Job__c>();
 		for (Integer index = 0; index < 200; index++) {
-			jobs.add(new Import_Batch__c());
+			jobs.add(new Data_Job__c());
 		}
 		insert jobs;
 		List<Import_Journal__c> pages = new List<Import_Journal__c>();
 		for (Integer index = 0; index < 100; index++) {
-			pages.add(new Import_Journal__c(Import_Batch__c = jobs[index].Id, Phase__c = 'Commit'));
+			pages.add(new Import_Journal__c(Data_Job__c = jobs[index].Id, Phase__c = 'Commit'));
 			if (index < 50) {
-				pages.add(new Import_Journal__c(Import_Batch__c = jobs[index].Id, Phase__c = 'Undo'));
+				pages.add(new Import_Journal__c(Data_Job__c = jobs[index].Id, Phase__c = 'Undo'));
 			}
 		}
 		// Journal pages are the job's to write, never a person's.
@@ -85,7 +85,7 @@ private class FindRelatedRecordsTest {
 			System.Assert.isTrue(
 				compiled.soql.contains(
 					'Id IN (SELECT ' +
-						NamespaceUtil.qualify('Import_Batch__c') +
+						NamespaceUtil.qualify('Data_Job__c') +
 						' FROM ' +
 						NamespaceUtil.qualify('Import_Journal__c') +
 						' WHERE (Phase__c = :rj0_0))'
@@ -226,7 +226,7 @@ private class FindRelatedRecordsTest {
 			User maria = TestDataFactory.createUser('Maria', new List<String>{ 'BarnCRM_Admin' });
 
 			System.runAs(maria) {
-				List<FindRelatedRecords.ChildOption> options = FindController.listChildRelationships('Import_Batch__c');
+				List<FindRelatedRecords.ChildOption> options = FindController.listChildRelationships('Data_Job__c');
 				FindRelatedRecords.ChildOption journalsOption = null;
 				for (FindRelatedRecords.ChildOption option : options) {
 					if (option.relationshipName == NamespaceUtil.qualify('Import_Journals__r')) {
@@ -239,7 +239,7 @@ private class FindRelatedRecordsTest {
 					journalsOption.objectName,
 					'Its object'
 				);
-				System.Assert.areEqual(NamespaceUtil.qualify('Import_Batch__c'), journalsOption.field, 'Its lookup');
+				System.Assert.areEqual(NamespaceUtil.qualify('Data_Job__c'), journalsOption.field, 'Its lookup');
 				System.Assert.isTrue(journalsOption.filterable, 'It can be a condition');
 			}
 

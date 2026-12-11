@@ -336,7 +336,18 @@ public with sharing class FormSubmitService {
 		receipt.organizationId = submission.Organization__c;
 		receipt.answers = counted;
 		receipt.recordIds = ids;
+		receipt.anonymous = isAnonymous(submission, contextId);
 		return receipt;
+	}
+
+	/**
+	 * A public submission whose record asks for no signed claim: the intake refuses a record that
+	 * asks for one without a right, unexpired claim, so a stored public submission naming such a
+	 * record was signed. Any other public answer names its person only by what was typed.
+	 */
+	@TestVisible
+	private static Boolean isAnonymous(Form_Submission__c submission, Id contextId) {
+		return isPublic(submission) && (contextId == null || !FormAttachmentExtensions.signedClaimRequired(contextId));
 	}
 
 	/**

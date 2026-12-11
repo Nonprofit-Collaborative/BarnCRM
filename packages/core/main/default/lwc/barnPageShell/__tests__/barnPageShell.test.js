@@ -46,7 +46,7 @@ describe('c-barn-page-shell', () => {
         title: 'Org Optimizer',
         purpose: 'What in your org needs attention.'
       },
-      { default: 'Body', actions: 'Run Health Check' }
+      { default: 'Body', actions: 'Run Org Checkup' }
     );
 
     expect(one(element, 'icon').iconName).toBe('standard:dashboard');
@@ -60,6 +60,29 @@ describe('c-barn-page-shell', () => {
     expect(one(element, 'help-section').className).toContain('slds-hide');
     expect(one(element, 'footer').className).toBe('slds-hide');
     expect(one(element, 'figure').className).toBe('slds-hide');
+  });
+
+  it('story: embedded in another page, a tool is a section with no card or icon', () => {
+    const element = render(
+      {
+        iconName: 'custom:custom95',
+        title: 'Pledge Reminders',
+        purpose: 'Reminders for scheduled payments.',
+        embedded: true
+      },
+      { default: 'Body', actions: 'Send Now' }
+    );
+
+    const shell = one(element, 'shell');
+    expect(shell.tagName).toBe('SECTION');
+    const title = one(element, 'title');
+    expect(title.tagName).toBe('H2');
+    expect(title.textContent).toBe('Pledge Reminders');
+    expect(one(element, 'purpose').textContent).toBe('Reminders for scheduled payments.');
+    expect(one(element, 'icon')).toBeNull();
+    expect(element.shadowRoot.querySelector('.slds-card')).toBeNull();
+    expect(element.shadowRoot.querySelector('slot[name="actions"]')).not.toBeNull();
+    expect(one(element, 'footer').className).toBe('slds-hide');
   });
 
   it('story: an image beside the title shows once the figure slot has content', async () => {
@@ -129,7 +152,7 @@ describe('c-barn-page-shell', () => {
 
   it('story: footer actions and a status message', async () => {
     const element = render(
-      { title: 'Bulk Update', statusMessage: 'Preview ready.' },
+      { title: 'Bulk Editor', statusMessage: 'Preview ready.' },
       { footer: 'Back' }
     );
     await fillSlot(element, 'footer');

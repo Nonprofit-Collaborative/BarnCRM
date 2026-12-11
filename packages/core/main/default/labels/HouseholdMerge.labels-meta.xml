@@ -100,7 +100,7 @@
         <fullName>Core_HouseholdMerge_MergeButton</fullName>
         <categories>Households</categories>
         <language>en_US</language>
-        <protected>true</protected>
+        <protected>false</protected>
         <shortDescription>Button that opens the merge confirmation</shortDescription>
         <value>Merge</value>
     </labels>

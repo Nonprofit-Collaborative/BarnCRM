@@ -196,7 +196,7 @@ public with sharing class FormBuilderController {
 		result.canEdit = Schema.SObjectType.Form__c.isUpdateable() && Schema.SObjectType.Form_Version__c.isCreateable();
 		result.isPublic = form.Public__c == true && form.Status__c == 'Published';
 		if (result.isPublic) {
-			for (String base : FormsSites.activeSiteUrls()) {
+			for (String base : PublicSites.activeSiteUrls()) {
 				result.publicLinks.add(base + FormsSites.pagePath() + '?form=' + form.Id);
 			}
 		}

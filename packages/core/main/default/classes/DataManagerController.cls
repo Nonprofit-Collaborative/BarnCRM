@@ -1,13 +1,16 @@
 /**
- * The Data Manager tab's import mappings card (admin guide data-manager.md).
+ * The Data Manager tab's import mappings card (admin guide data-manager.md), the tools modules
+ * add to it (`ToolLinkProvider`), and the backup runs and job runs Job History lists.
  *
- * The rest of the page needs no Apex of its own: its tool cards are gated by custom permission
- * imports in the browser, and its job history reads the import, bulk update and bulk delete
- * controllers directly. The mappings are read in user mode, and only for a holder of Manage
- * BarnCRM Settings, the permission the Import tab itself requires.
+ * Core's own tool cards are gated by custom permission imports in the browser, and Job History
+ * reads the import, bulk update and bulk delete controllers directly. The mappings are
+ * read in user mode, and only for a holder of Manage BarnCRM Settings, the permission the Import
+ * tab itself requires.
  */
 public with sharing class DataManagerController {
 	private static final String PERMISSION = 'Manage_BarnCRM_Settings';
+	/** Backup runs the job history lists, as many as Backup Sets shows. */
+	private static final Integer BACKUP_RUNS_SHOWN = 20;
 
 	@TestVisible
 	private static Boolean permissionOverride;
@@ -72,7 +75,7 @@ public with sharing class DataManagerController {
 	}
 
 	/**
-	 * The page state key that tells Find which bulk tool a card or the Bulk Update page opened
+	 * The page state key that tells Find which bulk tool a card or the Bulk Editor page opened
 	 * it for: `c__tool` here, the namespace's own prefix inside a managed package.
 	 */
 	@AuraEnabled(cacheable=true)
@@ -88,6 +91,166 @@ public with sharing class DataManagerController {
 	@AuraEnabled(cacheable=true)
 	public static String panelStateKey() {
 		return NamespaceUtil.stateKey('panel');
+	}
+
+	/**
+	 * The tools installed modules add to Data Manager for this person (`ToolLinkProvider`), each a
+	 * tile that opens the tab the tool lives on.
+	 */
+	@AuraEnabled
+	public static List<ToolLink> getToolLinks() {
+		try {
+			return ToolLink.forPage(ToolLink.DATA_MANAGER);
+		} catch (Exception caught) {
+			throw UserErrors.wrap(caught, 'DataManagerController.getToolLinks', true);
+		}
+	}
+
+	/**
+	 * The person's own backup runs, newest first, for the job history; null for someone who may
+	 * not run backups (Manage BarnCRM Settings with Find and Export Records).
+	 */
+	@AuraEnabled
+	public static List<DataJobs.Run> getBackupRuns() {
+		try {
+			if (
+				!FeatureManagement.checkPermission(PERMISSION) ||
+				!FeatureManagement.checkPermission('Record_Finder_And_Export')
+			) {
+				return null;
+			}
+			return DataJobs.runs(DataJobs.OPERATION_BACKUP, BACKUP_RUNS_SHOWN);
+		} catch (Exception caught) {
+			throw UserErrors.wrap(caught, 'DataManagerController.getBackupRuns', true);
+		}
+	}
+
+	/** One job run (merge, migration, household adoption, key replacement, long run) as Job History lists it. */
+	public class JobRun {
+		@AuraEnabled
+		public String id;
+		@AuraEnabled
+		public String name;
+		/** The Kind's API value, which the list filters by. */
+		@AuraEnabled
+		public String kind;
+		@AuraEnabled
+		public String kindLabel;
+		/** What the run was of: a merge's record name; null when there is none to show. */
+		@AuraEnabled
+		public String detail;
+		@AuraEnabled
+		public String status;
+		@AuraEnabled
+		public Boolean running;
+		@AuraEnabled
+		public Datetime startedAt;
+		@AuraEnabled
+		public Integer processed;
+		@AuraEnabled
+		public Integer errors;
+	}
+
+	/**
+	 * The newest job runs the person may read, at most `JOB_RUNS_SHOWN` of each kind, newest
+	 * first, for Job History; null for someone who may not read job runs. Read in user mode, with
+	 * only the fields the person may read, so each audience sees its own kinds as the record page
+	 * shows them. The fields are named by token, so the query and the reads carry whatever prefix
+	 * the org's copy of the package has.
+	 */
+	@AuraEnabled
+	public static List<JobRun> getJobRuns() {
+		try {
+			if (!Job_Run__c.SObjectType.getDescribe(SObjectDescribeOptions.DEFERRED).isAccessible()) {
+				return null;
+			}
+			Set<Schema.SObjectField> readable = new Set<Schema.SObjectField>();
+			List<String> selected = new List<String>{ 'Id', 'Name', 'CreatedDate' };
+			for (Schema.SObjectField field : JOB_RUN_FIELDS) {
+				Schema.DescribeFieldResult fieldDescribe = field.getDescribe();
+				if (fieldDescribe.isAccessible()) {
+					readable.add(field);
+					selected.add(fieldDescribe.getName());
+				}
+			}
+			Map<String, String> kindLabels = picklistLabels(Job_Run__c.Kind__c);
+			Map<String, String> statusLabels = picklistLabels(Job_Run__c.Status__c);
+			Map<String, Integer> perKind = new Map<String, Integer>();
+			List<JobRun> result = new List<JobRun>();
+			List<Job_Run__c> rows = Database.queryWithBinds(
+				'SELECT ' + String.join(selected, ', ') + ' FROM Job_Run__c ORDER BY CreatedDate DESC LIMIT :howMany',
+				new Map<String, Object>{ 'howMany' => JOB_RUNS_READ },
+				AccessLevel.USER_MODE
+			);
+			for (Job_Run__c row : rows) {
+				String kind = (String) valueOf(row, readable, Job_Run__c.Kind__c);
+				Integer seen = perKind.containsKey(kind) ? perKind.get(kind) : 0;
+				if (seen >= JOB_RUNS_SHOWN) {
+					continue;
+				}
+				perKind.put(kind, seen + 1);
+				result.add(jobRunOf(row, readable, kindLabels, statusLabels));
+			}
+			return result;
+		} catch (Exception caught) {
+			throw UserErrors.wrap(caught, 'DataManagerController.getJobRuns', true);
+		}
+	}
+
+	/** Job runs Job History lists of each kind, as many as it lists of each data job kind. */
+	@TestVisible
+	private static final Integer JOB_RUNS_SHOWN = 10;
+	/** The newest job runs read to find them. */
+	private static final Integer JOB_RUNS_READ = 500;
+	/** The fields a job run row shows, each read only when the person may read it. */
+	private static final List<Schema.SObjectField> JOB_RUN_FIELDS = new List<Schema.SObjectField>{
+		Job_Run__c.Kind__c,
+		Job_Run__c.Status__c,
+		Job_Run__c.Started__c,
+		Job_Run__c.Processed__c,
+		Job_Run__c.Errors__c,
+		Job_Run__c.Merged_Name__c
+	};
+	/** The statuses of a run still going, which the list keeps reading until they end. */
+	private static final Set<String> RUNNING_STATUSES = new Set<String>{ 'Running', 'In Progress', 'Queued' };
+
+	private static JobRun jobRunOf(
+		Job_Run__c row,
+		Set<Schema.SObjectField> readable,
+		Map<String, String> kindLabels,
+		Map<String, String> statusLabels
+	) {
+		String kind = (String) valueOf(row, readable, Job_Run__c.Kind__c);
+		String status = (String) valueOf(row, readable, Job_Run__c.Status__c);
+		Datetime started = (Datetime) valueOf(row, readable, Job_Run__c.Started__c);
+		Decimal processed = (Decimal) valueOf(row, readable, Job_Run__c.Processed__c);
+		Decimal errors = (Decimal) valueOf(row, readable, Job_Run__c.Errors__c);
+		JobRun view = new JobRun();
+		view.id = row.Id;
+		view.name = row.Name;
+		view.kind = kind;
+		view.kindLabel = kindLabels.containsKey(kind) ? kindLabels.get(kind) : kind;
+		view.detail = (String) valueOf(row, readable, Job_Run__c.Merged_Name__c);
+		view.status = statusLabels.containsKey(status) ? statusLabels.get(status) : status;
+		view.running = RUNNING_STATUSES.contains(status);
+		view.startedAt = started == null ? row.CreatedDate : started;
+		view.processed = processed == null ? null : processed.intValue();
+		view.errors = errors == null ? null : errors.intValue();
+		return view;
+	}
+
+	/** A field's value when the person could read it, else null. */
+	private static Object valueOf(Job_Run__c row, Set<Schema.SObjectField> readable, Schema.SObjectField field) {
+		return readable.contains(field) ? row.get(field) : null;
+	}
+
+	/** A picklist's labels by API value, in the person's language. */
+	private static Map<String, String> picklistLabels(Schema.SObjectField field) {
+		Map<String, String> labels = new Map<String, String>();
+		for (Schema.PicklistEntry entry : field.getDescribe().getPicklistValues()) {
+			labels.put(entry.getValue(), entry.getLabel());
+		}
+		return labels;
 	}
 
 	/** Whether the Org Optimizer module is installed, so its card shows only when it opens. */

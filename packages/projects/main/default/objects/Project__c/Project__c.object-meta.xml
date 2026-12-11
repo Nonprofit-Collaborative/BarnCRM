@@ -2,7 +2,7 @@
 <CustomObject xmlns="http://soap.sforce.com/2006/04/metadata">
   <actionOverrides>
     <actionName>View</actionName>
-    <comment>The project with its board: the org default, since Project Management has no app</comment>
+    <comment>The project with its board: the org default, since Projects has no app</comment>
     <content>Project_Record_Page</content>
     <formFactor>Large</formFactor>
     <skipRecordTypeSelect>false</skipRecordTypeSelect>
@@ -10,7 +10,7 @@
   </actionOverrides>
   <actionOverrides>
     <actionName>View</actionName>
-    <comment>The project with its board: the org default, since Project Management has no app</comment>
+    <comment>The project with its board: the org default, since Projects has no app</comment>
     <content>Project_Record_Page</content>
     <formFactor>Small</formFactor>
     <skipRecordTypeSelect>false</skipRecordTypeSelect>

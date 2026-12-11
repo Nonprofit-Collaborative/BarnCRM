@@ -122,7 +122,7 @@ private class BulkDeleteControllerTest {
 		System.runAs(TestUsers.admin()) {
 			makeVolunteers(200);
 			System.runAs(deleter()) {
-				Import_Batch__c created = BulkDeleteService.createJob(BulkDeleteService.plan(VOLUNTEERS), 200, 200);
+				Data_Job__c created = BulkDeleteService.createJob(BulkDeleteService.plan(VOLUNTEERS), 200, 200);
 				BulkDeleteBatch job = new BulkDeleteBatch(created.Id);
 				List<SObject> scope = new List<SObject>();
 				Database.QueryLocatorIterator records = job.start(null).iterator();
@@ -156,7 +156,7 @@ private class BulkDeleteControllerTest {
 			makeVolunteers(1);
 			User bea = TestDataFactory.createUser(
 				'Bea',
-				new List<String>{ 'BarnCRM_Find_And_Export', 'BarnCRM_Bulk_Delete' }
+				new List<String>{ 'BarnCRM_Record_Finder_And_Export', 'BarnCRM_Bulk_Delete' }
 			);
 			User admin = deleter();
 			Id beasJob;
@@ -312,6 +312,47 @@ private class BulkDeleteControllerTest {
 					);
 				}
 			}
+		}
+	}
+
+	@IsTest
+	static void everyStartAndUndoIsRefusedWhileDataManagerIsOff() {
+		System.runAs(TestUsers.admin()) {
+			makeVolunteers(3);
+		}
+		System.runAs(deleter()) {
+			TestDataFactory.putSetting('Data_Manager_Enabled__c', false);
+			String off = BarnHelp.text(
+				'Core',
+				'Core_Feature_ToolOff',
+				new List<Object>{ FeatureController.nameOf(FeatureSwitchService.DATA_MANAGER) }
+			);
+			List<String> refused = new List<String>();
+
+			try {
+				BulkDeleteController.start(VOLUNTEERS, 3);
+			} catch (AuraHandledException expected) {
+				refused.add(expected.getMessage());
+			}
+			try {
+				BulkDeleteController.startArchive(VOLUNTEERS, 3, null, null);
+			} catch (AuraHandledException expected) {
+				refused.add(expected.getMessage());
+			}
+			try {
+				BulkDeleteController.startFile(UserInfo.getUserId(), 3);
+			} catch (AuraHandledException expected) {
+				refused.add(expected.getMessage());
+			}
+			try {
+				BulkDeleteController.undo(UserInfo.getUserId(), 3);
+			} catch (AuraHandledException expected) {
+				refused.add(expected.getMessage());
+			}
+
+			Assert.areEqual(new List<String>{ off, off, off, off }, refused, 'Each refused as the off panel says');
+			Assert.areEqual(3, [SELECT COUNT() FROM Contact WHERE Title = 'Volunteer'], 'Nothing deleted');
+			Assert.isNotNull(BulkDeleteController.preview(VOLUNTEERS), 'A preview still reads');
 		}
 	}
 }

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+  <fullName>Logo__c</fullName>
+  <description>Optional. The developer name of the content asset, shipped by the module, that is its logo in the Module Manager (BarnCRM_Patch_Fundraising_Logo). Empty means the Module Manager shows the icon of the Icon Tab instead.</description>
+  <externalId>false</externalId>
+  <fieldManageability>DeveloperControlled</fieldManageability>
+  <label>Logo</label>
+  <length>80</length>
+  <required>false</required>
+  <type>Text</type>
+  <unique>false</unique>
+</CustomField>

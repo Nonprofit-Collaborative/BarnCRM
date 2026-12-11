@@ -15,15 +15,16 @@
 public with sharing class DataProtectedFields {
 	/**
 	 * The package's own bookkeeping objects, by local name: imports and the journal, the Run Log,
-	 * the error log, settings and setting changes, automation settings, rollup definitions,
-	 * duplicate dismissals and saved queries.
+	 * the message log, the error log, settings and setting changes, automation settings, rollup
+	 * definitions, duplicate dismissals and saved queries.
 	 */
 	private static final Set<String> BOOKKEEPING = new Set<String>{
 		'import_template__c',
-		'import_batch__c',
+		'data_job__c',
 		'import_row__c',
 		'import_journal__c',
-		'merge_journal__c',
+		'job_run__c',
+		'message_log__c',
 		'error_log__c',
 		'barncrm_settings__c',
 		'setting_change__c',
@@ -84,7 +85,7 @@ public with sharing class DataProtectedFields {
 	 * the sample data marks, and what the household automation writes.
 	 */
 	private static final Set<String> KEPT_BY_THE_PACKAGE = new Set<String>{
-		'created_by_import_batch__c',
+		'created_by_data_job__c',
 		'sample_data__c',
 		'sample_data_key__c',
 		'custom_name__c',
@@ -115,10 +116,21 @@ public with sharing class DataProtectedFields {
 
 	/**
 	 * Set only by tests: the rollup target fields by object to read in place of the ones the
-	 * Rollup Builder module reports (`RollupEngineExtension.targetFieldsByObject`).
+	 * rollup engine reports (`RollupEngineExtension.targetFieldsByObject`).
 	 */
 	@TestVisible
 	private static Map<String, Set<String>> targetsOverride;
+
+	/**
+	 * Sets `targetsOverride` from another package's test, where `@TestVisible` does not reach.
+	 * Does nothing outside a test.
+	 */
+	@NamespaceAccessible
+	public static void useTargetsForTest(Map<String, Set<String>> targets) {
+		if (Test.isRunningTest()) {
+			targetsOverride = targets;
+		}
+	}
 
 	/**
 	 * Set only by tests: bookkeeping objects (lower-case local names) to treat as the org's own
@@ -319,8 +331,8 @@ public with sharing class DataProtectedFields {
 	}
 
 	/**
-	 * What the Rollup Builder module reports, or nothing when it is absent or fails. A failing
-	 * module is logged and costs only its targets, as at every other engine seam caller.
+	 * What the rollup engine reports, or nothing when it cannot be built or fails. A failure is
+	 * logged and costs only its targets, as at every other engine seam caller.
 	 */
 	private static Map<String, Set<String>> reportedRollupTargets() {
 		try {

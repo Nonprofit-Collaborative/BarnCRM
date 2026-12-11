@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+  <apiVersion>67.0</apiVersion>
+  <description>
+    The Payment Schedule card's arithmetic in plain JavaScript: the amount granted split evenly over
+    payments a period apart within the grant period. Imported by
+    grantSchedule.
+  </description>
+  <isExposed>false</isExposed>
+</LightningComponentBundle>

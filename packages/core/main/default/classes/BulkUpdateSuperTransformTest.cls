@@ -1,5 +1,5 @@
 /**
- * Super Transformer's entry points on the bulk update controller: the object picker, the
+ * Bulk Editor's entry points on the bulk update controller: the object picker, the
  * live count against the run limit, and the 25-record preview that marks values the run would
  * leave alone. Start, progress and undo are bulk update's own and tested in
  * BulkUpdateControllerTest.
@@ -32,7 +32,7 @@ private class BulkUpdateSuperTransformTest {
 			}
 			insert people;
 			TestDataFactory.createUser('Maria', new List<String>{ 'BarnCRM_Admin' });
-			TestDataFactory.createUser('David', new List<String>{ 'BarnCRM_Find_And_Export' });
+			TestDataFactory.createUser('David', new List<String>{ 'BarnCRM_Record_Finder_And_Export' });
 		}
 	}
 
@@ -80,7 +80,7 @@ private class BulkUpdateSuperTransformTest {
 			}
 			System.Assert.isTrue(offered.contains('Contact'), 'Contacts may be changed');
 			System.Assert.isFalse(
-				offered.contains(NamespaceUtil.qualify('Import_Batch__c')),
+				offered.contains(NamespaceUtil.qualify('Data_Job__c')),
 				'The package keeps its own data jobs'
 			);
 		}
@@ -176,7 +176,7 @@ private class BulkUpdateSuperTransformTest {
 	static void bookkeepingObjectsAndBadDocumentsAreRefused() {
 		System.runAs(named('Maria')) {
 			try {
-				BulkUpdateController.countMatches(query(NamespaceUtil.qualify('Import_Batch__c'), null));
+				BulkUpdateController.countMatches(query(NamespaceUtil.qualify('Data_Job__c'), null));
 				System.Assert.fail('Data jobs cannot be changed');
 			} catch (AuraHandledException refused) {
 				System.Assert.isFalse(

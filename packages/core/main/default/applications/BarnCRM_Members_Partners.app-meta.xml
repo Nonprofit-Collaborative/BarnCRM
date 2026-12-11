@@ -7,8 +7,8 @@
     <shouldOverrideOrgTheme>false</shouldOverrideOrgTheme>
   </brand>
   <description>
-    Members and partners: memberships, levels and certifications from Memberships, and companies,
-    boards, agreements and compliance from Corporate Hub. Each installed module adds its pages.
+    Members and partners: boards, agreements, policies and compliance from Governance Hub (shown
+    once it is turned on), and memberships and levels from Memberships when it is installed.
   </description>
   <formFactors>Large</formFactors>
   <formFactors>Small</formFactors>
@@ -17,10 +17,22 @@
   <isNavTabPersistenceDisabled>false</isNavTabPersistenceDisabled>
   <label>BarnCRM Members and Partners</label>
   <navType>Console</navType>
+  <tabs>Governance_Hub</tabs>
+  <tabs>Board__c</tabs>
+  <tabs>Board_Meeting__c</tabs>
   <tabs>standard-report</tabs>
   <tabs>standard-Dashboard</tabs>
   <uiType>Lightning</uiType>
   <workspaceConfig>
+    <mappings>
+      <tab>Governance_Hub</tab>
+    </mappings>
+    <mappings>
+      <tab>Board__c</tab>
+    </mappings>
+    <mappings>
+      <tab>Board_Meeting__c</tab>
+    </mappings>
     <mappings>
       <tab>standard-report</tab>
     </mappings>

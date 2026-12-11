@@ -5,7 +5,8 @@ import getState from '@salesforce/apex/SetupAssistantController.getState';
 import completeStep from '@salesforce/apex/SetupAssistantController.completeStep';
 import skipStep from '@salesforce/apex/SetupAssistantController.skipStep';
 import { registerRefreshHandler } from 'lightning/refresh';
-import applyCoexistence from '@salesforce/apex/SetupAssistantController.applyCoexistence';
+import startBarnCRM from '@salesforce/apex/SetupAssistantController.startBarnCRM';
+import checkSettingsSave from '@salesforce/apex/SetupAssistantController.checkSettingsSave';
 import saveStepValues from '@salesforce/apex/SetupAssistantController.saveStepValues';
 import assignAccess from '@salesforce/apex/SetupAssistantController.assignAccess';
 import resetSetup from '@salesforce/apex/SetupAssistantController.reset';
@@ -25,10 +26,18 @@ jest.mock('@salesforce/apex/SetupAssistantController.reset', () => ({ default: j
   virtual: true
 });
 jest.mock(
-  '@salesforce/apex/SetupAssistantController.applyCoexistence',
+  '@salesforce/apex/SetupAssistantController.startBarnCRM',
   () => ({ default: jest.fn() }),
   { virtual: true }
 );
+jest.mock(
+  '@salesforce/apex/SetupAssistantController.checkSettingsSave',
+  () => ({ default: jest.fn() }),
+  { virtual: true }
+);
+jest.mock('@salesforce/apex/SettingsController.getSaveOutcome', () => ({ default: jest.fn() }), {
+  virtual: true
+});
 jest.mock(
   '@salesforce/apex/SetupAssistantController.saveStepValues',
   () => ({ default: jest.fn() }),
@@ -77,15 +86,15 @@ jest.mock(
 const OPEN_STEP = '[data-id="step-toggle"][aria-expanded="true"]';
 
 const STEP_DEFINITIONS = [
-  ['coexistence', 'Confirm how BarnCRM fits your existing org', 'Setting'],
-  ['naming', 'Confirm how households are named', 'Setting'],
+  ['start', 'Start BarnCRM', 'Action'],
+  ['households', 'Households', 'Setting'],
   ['moduledefaults', 'Choose a default contact', 'Setting'],
-  ['access', 'Give your colleagues access', 'Action'],
-  ['identity', "Set your organization's identity", 'Setting'],
-  ['modules', 'Choose which modules to turn on', 'Action'],
-  ['data', 'Bring in your data', 'Action'],
-  ['verify', 'Check that everything works', 'Action']
+  ['access', 'Access', 'Action'],
+  ['identity', 'Organization', 'Setting'],
+  ['data', 'Bring In Data', 'Action']
 ];
+
+const EVERY_STEP = STEP_DEFINITIONS.map(([key]) => key);
 
 // The fields each step declares, as Apex sends them: Core's own and those a module adds.
 const STEP_FIELDS = {
@@ -106,7 +115,7 @@ const STEP_FIELDS = {
   identity: [
     { fieldType: 'Text', key: 'Organization_Legal_Name__c', label: 'Legal name', value: null }
   ],
-  verify: [{ fieldType: 'Navigate', label: 'Open the module', navigationTarget: 'Module_Tab' }]
+  data: [{ fieldType: 'Navigate', label: 'Open the module', navigationTarget: 'Module_Tab' }]
 };
 
 function steps(completedKeys = [], skippedKeys = []) {
@@ -133,41 +142,38 @@ function state(overrides = {}) {
     canEdit: true,
     steps: steps(completed, overrides.skippedKeys || []),
     stepsCompleted: completed.length,
-    stepsTotal: 8,
-    isComplete: completed.length === 8,
+    stepsTotal: 6,
+    isComplete: completed.length === 6,
     elapsedMinutes: 21,
-    coexistence: {
-      detectedShape: 'PersonAccounts',
-      recommendedMode: 'NonprofitCloud',
-      currentMode: null,
-      modes: ['Standalone', 'NPSP', 'NonprofitCloud']
+    start: {
+      showNonprofitModules: true,
+      features: [
+        {
+          key: 'relationships',
+          name: 'Relationships',
+          description: 'Who knows whom.',
+          isOn: false
+        },
+        {
+          key: 'householdupkeep',
+          name: 'Household Upkeep',
+          description: 'Keeps households tidy.',
+          isOn: false,
+          blockedReason: 'NPSP households are in use.'
+        }
+      ]
     },
-    modules: [{ name: 'Core', present: true, docsUrl: 'https://example.invalid/core' }],
+    households: {
+      detectedShape: 'PersonAccounts',
+      membershipMode: 'Contact',
+      otherRollupTools: []
+    },
     roles: [
       { developerName: 'BarnCRM_Admin', label: 'BarnCRM Admin' },
-      { developerName: 'Program_Staff', label: 'Team Member' }
+      { developerName: 'Team_Member', label: 'Team Member' }
     ],
     importAvailable: false,
     ...overrides
-  };
-}
-
-// Core's first step: the edition, ahead of the steps above.
-function withSuiteStep(suite, completed = false) {
-  const base = state();
-  const suiteStep = {
-    ...base.steps[0],
-    key: 'suite',
-    position: 1,
-    label: 'Choose your edition',
-    completed
-  };
-  return {
-    ...base,
-    steps: [suiteStep, ...base.steps.map((step) => ({ ...step, position: step.position + 1 }))],
-    stepsTotal: 9,
-    stepsCompleted: completed ? 1 : 0,
-    suite
   };
 }
 
@@ -187,16 +193,21 @@ function click(element, id) {
   element.shadowRoot.querySelector(`[data-id="${id}"]`).click();
 }
 
+function byId(element, id) {
+  return element.shadowRoot.querySelector(`[data-id="${id}"]`);
+}
+
 describe('c-setup-assistant', () => {
   beforeEach(() => {
     getState.mockResolvedValue(state());
-    completeStep.mockResolvedValue(state({ completedKeys: ['modules'] }));
-    skipStep.mockResolvedValue(state({ skippedKeys: ['moduledefaults'] }));
-    applyCoexistence.mockResolvedValue(state({ completedKeys: ['coexistence'] }));
+    checkSettingsSave.mockResolvedValue({ refused: false, deploymentId: null });
+    completeStep.mockResolvedValue(state({ completedKeys: ['start', 'access'] }));
+    skipStep.mockResolvedValue(state({ skippedKeys: ['start'] }));
+    startBarnCRM.mockResolvedValue(state({ completedKeys: ['start'] }));
     saveStepValues.mockResolvedValue(
-      state({ completedKeys: ['coexistence', 'naming', 'moduledefaults'] })
+      state({ completedKeys: ['start', 'households', 'moduledefaults'] })
     );
-    assignAccess.mockResolvedValue(state({ completedKeys: ['access'] }));
+    assignAccess.mockResolvedValue(state({ completedKeys: ['start', 'access'] }));
     resetSetup.mockResolvedValue(state());
   });
 
@@ -208,7 +219,7 @@ describe('c-setup-assistant', () => {
   });
 
   it('opens one step at a time, on the first step Maria has not finished', async () => {
-    getState.mockResolvedValue(state({ completedKeys: ['coexistence', 'naming'] }));
+    getState.mockResolvedValue(state({ completedKeys: ['start', 'households'] }));
     const element = build();
     await settle();
 
@@ -230,13 +241,13 @@ describe('c-setup-assistant', () => {
 
   it('lists every step with a ring and a badge, and opens only one', async () => {
     getState.mockResolvedValue(
-      state({ completedKeys: ['coexistence'], skippedKeys: ['moduledefaults'] })
+      state({ completedKeys: ['start'], skippedKeys: ['moduledefaults'] })
     );
     const element = build();
     await settle();
 
     const root = element.shadowRoot;
-    expect(root.querySelectorAll('[data-id="step"]')).toHaveLength(8);
+    expect(root.querySelectorAll('[data-id="step"]')).toHaveLength(6);
     const rings = Array.from(root.querySelectorAll('[data-id="ring"]'));
     expect(rings.slice(0, 3).map((ring) => [ring.value, ring.variant])).toEqual([
       [100, 'base-autocomplete'],
@@ -257,32 +268,140 @@ describe('c-setup-assistant', () => {
   });
 
   it('walks forward through the steps, and opens any step by its name', async () => {
+    getState.mockResolvedValue(state({ completedKeys: ['start'] }));
     const element = build();
     await settle();
 
     click(element, 'forward');
     await settle();
     expect(element.shadowRoot.querySelector(OPEN_STEP).textContent).toContain(
-      'Confirm how households are named'
+      'Choose a default contact'
     );
 
     element.shadowRoot.querySelectorAll('[data-id="step-toggle"]')[0].click();
     await settle();
-    expect(element.shadowRoot.querySelector(OPEN_STEP).textContent).toContain(
-      'Confirm how BarnCRM fits your existing org'
-    );
+    expect(element.shadowRoot.querySelector(OPEN_STEP).textContent).toContain('Start BarnCRM');
   });
 
-  it('confirms the coexistence mode through Apex and moves on', async () => {
+  describe('Start BarnCRM', () => {
+    it('asks the nonprofit question and lists every switch, ticked unless it waits', async () => {
+      const element = build();
+      await settle();
+
+      expect(byId(element, 'show-nonprofit').checked).toBe(true);
+      const switches = Array.from(element.shadowRoot.querySelectorAll('[data-id="feature"]'));
+      expect(switches.map((input) => [input.label, input.checked, input.disabled])).toEqual([
+        ['Relationships', true, false],
+        ['Household Upkeep', false, true]
+      ]);
+      expect(byId(element, 'blocked').textContent).toBe('NPSP households are in use.');
+    });
+
+    it('saves the choice and the ticked switches, then moves on', async () => {
+      const element = build();
+      await settle();
+
+      const showNonprofit = byId(element, 'show-nonprofit');
+      showNonprofit.checked = false;
+      showNonprofit.dispatchEvent(new CustomEvent('change'));
+      await settle();
+      click(element, 'start');
+      await settle();
+
+      expect(startBarnCRM).toHaveBeenCalledWith({
+        showNonprofitModules: false,
+        featureKeys: ['relationships']
+      });
+      expect(element.shadowRoot.querySelector(OPEN_STEP).textContent).toContain('Households');
+    });
+
+    it('leaves out a switch Maria unticked', async () => {
+      const element = build();
+      await settle();
+
+      const relationships = element.shadowRoot.querySelector('[data-key="relationships"]');
+      relationships.checked = false;
+      relationships.dispatchEvent(new CustomEvent('change'));
+      await settle();
+      click(element, 'start');
+      await settle();
+
+      expect(startBarnCRM).toHaveBeenCalledWith({ showNonprofitModules: true, featureKeys: [] });
+    });
+
+    it('offers no Next until it is finished, so automation waits for it', async () => {
+      const element = build();
+      await settle();
+
+      expect(byId(element, 'forward')).toBeNull();
+      expect(byId(element, 'start')).not.toBeNull();
+    });
+
+    it('tries one settings save as soon as it opens', async () => {
+      const element = build();
+      await settle();
+
+      expect(checkSettingsSave).toHaveBeenCalledTimes(1);
+      expect(byId(element, 'save-check-refused')).toBeNull();
+      expect(byId(element, 'start').disabled).toBe(false);
+    });
+
+    it('shows the one Setup step when Salesforce refuses the save, and checks again', async () => {
+      checkSettingsSave.mockResolvedValue({ refused: true });
+      const element = build();
+      await settle();
+
+      expect(byId(element, 'save-check-refused')).not.toBeNull();
+      expect(byId(element, 'open-apex-settings').getAttribute('href')).toBe(
+        '/lightning/setup/ApexSettings/home'
+      );
+      expect(byId(element, 'start').disabled).toBe(true);
+
+      checkSettingsSave.mockResolvedValue({ refused: false, deploymentId: null });
+      click(element, 'check-save-again');
+      await settle();
+
+      expect(checkSettingsSave).toHaveBeenCalledTimes(2);
+      expect(byId(element, 'save-check-refused')).toBeNull();
+      expect(byId(element, 'start').disabled).toBe(false);
+    });
+
+    it('counts a save check that fails to run as refused', async () => {
+      checkSettingsSave.mockRejectedValue({ body: { message: 'No.' } });
+      const element = build();
+      await settle();
+
+      expect(byId(element, 'save-check-refused')).not.toBeNull();
+    });
+
+    it('shows David the step without the form', async () => {
+      getState.mockResolvedValue(state({ canEdit: false }));
+      const element = build();
+      await settle();
+
+      expect(byId(element, 'start')).toBeNull();
+      expect(checkSettingsSave).not.toHaveBeenCalled();
+    });
+  });
+
+  it('says in one sentence what detection found on the Households step', async () => {
+    getState.mockResolvedValue(
+      state({
+        completedKeys: ['start'],
+        households: {
+          detectedShape: 'Npsp',
+          membershipMode: 'Contact',
+          otherRollupTools: ['DLRS is installed.']
+        }
+      })
+    );
     const element = build();
     await settle();
 
-    element.shadowRoot
-      .querySelector('c-setup-step-coexistence')
-      .dispatchEvent(new CustomEvent('confirm', { detail: { mode: 'NonprofitCloud' } }));
-    await settle();
-
-    expect(applyCoexistence).toHaveBeenCalledWith({ mode: 'NonprofitCloud' });
+    expect(byId(element, 'detected').textContent).toBe('c.Core_SetupAssistant_ShapeNpsp');
+    expect(byId(element, 'other-rollup-tool').message).toBe('DLRS is installed.');
+    // c/householdNamingSettings is a static import, so the step renders it with no load wait.
+    expect(byId(element, 'naming-panel')).not.toBeNull();
   });
 
   it('skips a step without marking it done', async () => {
@@ -292,14 +411,12 @@ describe('c-setup-assistant', () => {
     click(element, 'skip');
     await settle();
 
-    expect(skipStep).toHaveBeenCalledWith({ stepKey: 'coexistence' });
+    expect(skipStep).toHaveBeenCalledWith({ stepKey: 'start' });
     expect(completeStep).not.toHaveBeenCalled();
   });
 
   it('marks a step with no setting behind it done when Maria moves on', async () => {
-    getState.mockResolvedValue(
-      state({ completedKeys: ['coexistence', 'naming', 'moduledefaults'] })
-    );
+    getState.mockResolvedValue(state({ completedKeys: ['start', 'households', 'moduledefaults'] }));
     const element = build();
     await settle();
 
@@ -309,8 +426,19 @@ describe('c-setup-assistant', () => {
     expect(completeStep).toHaveBeenCalledWith({ stepKey: 'access' });
   });
 
+  it('never marks Start BarnCRM done by moving past it', async () => {
+    getState.mockResolvedValue(state({ completedKeys: EVERY_STEP }));
+    const element = build(true);
+    await settle();
+
+    click(element, 'forward');
+    await settle();
+
+    expect(completeStep).not.toHaveBeenCalled();
+  });
+
   it('shows the fields a step declares and saves them through one method', async () => {
-    getState.mockResolvedValue(state({ completedKeys: ['coexistence', 'naming'] }));
+    getState.mockResolvedValue(state({ completedKeys: ['start', 'households'] }));
     const element = build();
     await settle();
 
@@ -331,23 +459,19 @@ describe('c-setup-assistant', () => {
       values: { Default_Contact__c: '003000000000001', Default_Account__c: null }
     });
     // The module step asks one question, so answering it moves on.
-    expect(element.shadowRoot.querySelector(OPEN_STEP).textContent).toContain(
-      'Give your colleagues access'
-    );
+    expect(element.shadowRoot.querySelector(OPEN_STEP).textContent).toContain('Access');
   });
 
   it('shows no field panel on a step that declares no fields', async () => {
-    getState.mockResolvedValue(state({ completedKeys: ['coexistence'] }));
+    getState.mockResolvedValue(state({ completedKeys: ['start'] }));
     const element = build();
     await settle();
 
     expect(element.shadowRoot.querySelector('c-setup-step-fields')).toBeNull();
   });
 
-  it('gives a colleague a role from inside the assistant', async () => {
-    getState.mockResolvedValue(
-      state({ completedKeys: ['coexistence', 'naming', 'moduledefaults'] })
-    );
+  it('gives a colleague a role from inside Getting Started', async () => {
+    getState.mockResolvedValue(state({ completedKeys: ['start', 'households', 'moduledefaults'] }));
     const element = build();
     await settle();
 
@@ -356,21 +480,19 @@ describe('c-setup-assistant', () => {
       .dispatchEvent(new CustomEvent('change', { detail: { recordId: '005000000000001' } }));
     element.shadowRoot
       .querySelector('lightning-combobox')
-      .dispatchEvent(new CustomEvent('change', { detail: { value: 'Program_Staff' } }));
+      .dispatchEvent(new CustomEvent('change', { detail: { value: 'Team_Member' } }));
     click(element, 'give-access');
     await settle();
 
     expect(assignAccess).toHaveBeenCalledWith({
       userId: '005000000000001',
-      roleDeveloperName: 'Program_Staff'
+      roleDeveloperName: 'Team_Member'
     });
     expect(completeStep).toHaveBeenCalledWith({ stepKey: 'access' });
   });
 
   it('links the access step to the automatic access guide, in a new tab', async () => {
-    getState.mockResolvedValue(
-      state({ completedKeys: ['coexistence', 'naming', 'moduledefaults'] })
-    );
+    getState.mockResolvedValue(state({ completedKeys: ['start', 'households', 'moduledefaults'] }));
     const element = build();
     await settle();
 
@@ -382,31 +504,26 @@ describe('c-setup-assistant', () => {
   });
 
   it('offers each role by its label, not its developer name', async () => {
-    getState.mockResolvedValue(
-      state({ completedKeys: ['coexistence', 'naming', 'moduledefaults'] })
-    );
+    getState.mockResolvedValue(state({ completedKeys: ['start', 'households', 'moduledefaults'] }));
     const element = build();
     await settle();
 
     const options = element.shadowRoot.querySelector('lightning-combobox').options;
     expect(options).toEqual([
       { label: 'BarnCRM Admin', value: 'BarnCRM_Admin' },
-      { label: 'Team Member', value: 'Program_Staff' }
+      { label: 'Team Member', value: 'Team_Member' }
     ]);
   });
 
   it('collapses back to the completion screen when a reopened setup is finished again', async () => {
-    const everyStep = STEP_DEFINITIONS.map(([key]) => key);
-    getState.mockResolvedValue(state({ completedKeys: everyStep }));
-    completeStep.mockResolvedValue(state({ completedKeys: everyStep }));
+    getState.mockResolvedValue(state({ completedKeys: EVERY_STEP }));
+    completeStep.mockResolvedValue(state({ completedKeys: EVERY_STEP }));
     const element = build(true);
     await settle();
 
-    // The Hub asked for the assistant, so it opens on step one rather than the summary.
-    expect(element.shadowRoot.querySelector('[data-id="complete"]')).toBeNull();
-    expect(element.shadowRoot.querySelector(OPEN_STEP).textContent).toContain(
-      'Confirm how BarnCRM fits your existing org'
-    );
+    // The Hub asked for Getting Started, so it opens on step one rather than the summary.
+    expect(byId(element, 'complete')).toBeNull();
+    expect(element.shadowRoot.querySelector(OPEN_STEP).textContent).toContain('Start BarnCRM');
     await STEP_DEFINITIONS.reduce(
       (chain) =>
         chain.then(() => {
@@ -416,15 +533,15 @@ describe('c-setup-assistant', () => {
       Promise.resolve()
     );
 
-    expect(element.shadowRoot.querySelector('[data-id="complete"]')).not.toBeNull();
+    expect(byId(element, 'complete')).not.toBeNull();
   });
 
   it('saves the organization step and stays on it for the remaining answers', async () => {
     getState.mockResolvedValue(
-      state({ completedKeys: ['coexistence', 'naming', 'moduledefaults', 'access'] })
+      state({ completedKeys: ['start', 'households', 'moduledefaults', 'access'] })
     );
     saveStepValues.mockResolvedValue(
-      state({ completedKeys: ['coexistence', 'naming', 'moduledefaults', 'access', 'identity'] })
+      state({ completedKeys: ['start', 'households', 'moduledefaults', 'access', 'identity'] })
     );
     const element = build();
     await settle();
@@ -440,13 +557,11 @@ describe('c-setup-assistant', () => {
       stepKey: 'identity',
       values: { Organization_Legal_Name__c: 'Riverside Community Aid' }
     });
-    expect(element.shadowRoot.querySelector(OPEN_STEP).textContent).toContain(
-      "Set your organization's identity"
-    );
+    expect(element.shadowRoot.querySelector(OPEN_STEP).textContent).toContain('Organization');
   });
 
   it('shows a save error on the step and stays there', async () => {
-    getState.mockResolvedValue(state({ completedKeys: ['coexistence', 'naming'] }));
+    getState.mockResolvedValue(state({ completedKeys: ['start', 'households'] }));
     saveStepValues.mockRejectedValue({ body: { message: 'That record is not a contact.' } });
     const element = build();
     await settle();
@@ -456,29 +571,15 @@ describe('c-setup-assistant', () => {
       .dispatchEvent(new CustomEvent('save', { detail: { values: { Default_Contact__c: 'x' } } }));
     await settle();
 
-    expect(element.shadowRoot.querySelector('[data-id="error"]').message).toContain(
-      'That record is not a contact.'
-    );
+    expect(byId(element, 'error').message).toContain('That record is not a contact.');
     expect(element.shadowRoot.querySelector(OPEN_STEP).textContent).toContain(
       'Choose a default contact'
     );
   });
 
-  it('hosts the household naming panel on the naming step', async () => {
-    getState.mockResolvedValue(state({ completedKeys: ['coexistence'] }));
-    const element = build();
-    await settle();
-
-    // c/householdNamingSettings is a static import, so the step renders it with no load wait.
-    expect(element.shadowRoot.querySelector('[data-id="naming-panel"]')).not.toBeNull();
-  });
-
-  it('opens the Sample Data tab when the Sample Data package is installed', async () => {
+  it('opens the Sample Data tab from Bring In Data', async () => {
     getState.mockResolvedValue(
-      state({
-        sampleDataAvailable: true,
-        completedKeys: ['coexistence', 'naming', 'moduledefaults', 'access', 'identity', 'modules']
-      })
+      state({ completedKeys: ['start', 'households', 'moduledefaults', 'access', 'identity'] })
     );
     const element = build();
     await settle();
@@ -486,43 +587,15 @@ describe('c-setup-assistant', () => {
     click(element, 'load-sample');
     await settle();
 
-    expect(element.shadowRoot.querySelector('[data-id="sample-missing"]')).toBeNull();
     expect(mockNavigate).toHaveBeenCalledWith({
       type: 'standard__navItemPage',
       attributes: { apiName: 'Sample_Data' }
     });
   });
 
-  it('says how to get sample data when the Sample Data package is not installed', async () => {
+  it('shows the button a module adds to Bring In Data', async () => {
     getState.mockResolvedValue(
-      state({
-        sampleDataAvailable: false,
-        completedKeys: ['coexistence', 'naming', 'moduledefaults', 'access', 'identity', 'modules']
-      })
-    );
-    const element = build();
-    await settle();
-
-    click(element, 'load-sample');
-    await settle();
-
-    expect(element.shadowRoot.querySelector('[data-id="sample-missing"]')).not.toBeNull();
-    expect(mockNavigate).not.toHaveBeenCalled();
-  });
-
-  it('shows the button a module adds to the last step', async () => {
-    getState.mockResolvedValue(
-      state({
-        completedKeys: [
-          'coexistence',
-          'naming',
-          'moduledefaults',
-          'access',
-          'identity',
-          'modules',
-          'data'
-        ]
-      })
+      state({ completedKeys: ['start', 'households', 'moduledefaults', 'access', 'identity'] })
     );
     const element = build();
     await settle();
@@ -533,7 +606,7 @@ describe('c-setup-assistant', () => {
 
   it('opens on a step Maria skipped the next time she comes back', async () => {
     getState.mockResolvedValue(
-      state({ completedKeys: ['coexistence', 'naming'], skippedKeys: ['moduledefaults'] })
+      state({ completedKeys: ['start', 'households'], skippedKeys: ['moduledefaults'] })
     );
     const element = build();
     await settle();
@@ -544,20 +617,16 @@ describe('c-setup-assistant', () => {
   });
 
   it('opens on the first step when the Hub asked to reopen a finished setup', async () => {
-    getState.mockResolvedValue(state({ completedKeys: STEP_DEFINITIONS.map(([key]) => key) }));
+    getState.mockResolvedValue(state({ completedKeys: EVERY_STEP }));
     const element = build(true);
     await settle();
 
-    expect(element.shadowRoot.querySelector('[data-id="complete"]')).toBeNull();
-    expect(element.shadowRoot.querySelector(OPEN_STEP).textContent).toContain(
-      'Confirm how BarnCRM fits your existing org'
-    );
+    expect(byId(element, 'complete')).toBeNull();
+    expect(element.shadowRoot.querySelector(OPEN_STEP).textContent).toContain('Start BarnCRM');
   });
 
   it('confirms that a colleague was given a role', async () => {
-    getState.mockResolvedValue(
-      state({ completedKeys: ['coexistence', 'naming', 'moduledefaults'] })
-    );
+    getState.mockResolvedValue(state({ completedKeys: ['start', 'households', 'moduledefaults'] }));
     const element = build();
     await settle();
 
@@ -566,43 +635,43 @@ describe('c-setup-assistant', () => {
       .dispatchEvent(new CustomEvent('change', { detail: { recordId: '005000000000001' } }));
     element.shadowRoot
       .querySelector('lightning-combobox')
-      .dispatchEvent(new CustomEvent('change', { detail: { value: 'Program_Staff' } }));
+      .dispatchEvent(new CustomEvent('change', { detail: { value: 'Team_Member' } }));
     const picker = element.shadowRoot.querySelector('[data-id="user-picker"]');
     picker.clearSelection = jest.fn();
     click(element, 'give-access');
     await settle();
 
-    expect(element.shadowRoot.querySelector('[data-id="access-granted"]')).not.toBeNull();
+    expect(byId(element, 'access-granted')).not.toBeNull();
     expect(picker.clearSelection).toHaveBeenCalled();
   });
 
   it('shows the summary and how long setup took once every step is done', async () => {
-    getState.mockResolvedValue(state({ completedKeys: STEP_DEFINITIONS.map(([key]) => key) }));
+    getState.mockResolvedValue(state({ completedKeys: EVERY_STEP }));
     const element = build();
     await settle();
 
-    const complete = element.shadowRoot.querySelector('[data-id="complete"]');
+    const complete = byId(element, 'complete');
     expect(complete.heading).toBe('c.Core_SetupAssistant_CompleteHeading');
     expect(complete.illustration).toBe('all-clear');
     expect(complete.message).toBe('Time taken: 21 minutes');
-    expect(element.shadowRoot.querySelectorAll('li')).toHaveLength(8);
+    expect(element.shadowRoot.querySelectorAll('li')).toHaveLength(6);
 
     click(element, 'reopen');
     await settle();
     expect(element.shadowRoot.querySelector(OPEN_STEP)).not.toBeNull();
   });
 
-  it('starts setup again when Maria asks, and forgets the progress it recorded', async () => {
+  it('starts over when Maria asks, and forgets the progress it recorded', async () => {
     BarnConfirmModal.open.mockResolvedValue(true);
-    getState.mockResolvedValue(state({ completedKeys: STEP_DEFINITIONS.map(([key]) => key) }));
+    getState.mockResolvedValue(state({ completedKeys: EVERY_STEP }));
     const element = build();
     await settle();
 
-    // Reopen Setup is the completion screen's only button.
-    expect(element.shadowRoot.querySelector('[data-id="start-again"]')).toBeNull();
+    // Reopen Getting Started is the completion screen's only button.
+    expect(byId(element, 'start-again')).toBeNull();
     click(element, 'reopen');
     await settle();
-    expect(element.shadowRoot.querySelector('[data-id="start-again"]').variant).toBe('base');
+    expect(byId(element, 'start-again').variant).toBe('base');
 
     click(element, 'start-again');
     await settle();
@@ -611,9 +680,7 @@ describe('c-setup-assistant', () => {
       expect.objectContaining({ message: 'c.Core_SetupAssistant_StartAgainConfirm' })
     );
     expect(resetSetup).toHaveBeenCalled();
-    expect(element.shadowRoot.querySelector(OPEN_STEP).textContent).toContain(
-      'Confirm how BarnCRM fits your existing org'
-    );
+    expect(element.shadowRoot.querySelector(OPEN_STEP).textContent).toContain('Start BarnCRM');
   });
 
   it('tells the page how far setup has got', async () => {
@@ -623,7 +690,7 @@ describe('c-setup-assistant', () => {
     await settle();
 
     expect(changed).toHaveBeenCalled();
-    expect(changed.mock.calls[0][0].detail.stepsTotal).toBe(8);
+    expect(changed.mock.calls[0][0].detail.stepsTotal).toBe(6);
   });
 
   it('tells David he may read the steps but not change them', async () => {
@@ -634,56 +701,30 @@ describe('c-setup-assistant', () => {
     expect(element.shadowRoot.textContent).toContain('Core_SetupAssistant_ReadOnlyNotice');
   });
 
-  it('shows a message Maria can act on when the assistant cannot be loaded', async () => {
+  it('shows a message Maria can act on when Getting Started cannot be loaded', async () => {
     getState.mockRejectedValue({ body: { message: 'No luck today.' } });
     const element = build();
     await settle();
 
-    expect(element.shadowRoot.querySelector('[data-id="error"]').message).toContain(
-      'No luck today.'
-    );
+    expect(byId(element, 'error').message).toContain('No luck today.');
   });
 
-  it('reloads when the page refreshes, so the first-run edition shows as done', async () => {
-    getState.mockResolvedValue(withSuiteStep({ currentSuite: null, giving: {} }));
+  it('reloads when the page refreshes, so a step finished elsewhere shows as done', async () => {
     const element = build();
     await settle();
-    expect(element.shadowRoot.querySelector('c-setup-step-suite')).not.toBeNull();
-
-    getState.mockResolvedValue(
-      withSuiteStep({ currentSuite: 'Standard', giving: { present: false } }, true)
+    expect(element.shadowRoot.querySelector('[data-id="badge"]').label).toBe(
+      'c.Core_SetupAssistant_ToDoBadge'
     );
+
+    getState.mockResolvedValue(state({ completedKeys: ['start'] }));
     const [context, handler] = registerRefreshHandler.mock.calls.at(-1);
     await expect(handler.call(context)).resolves.toBe(true);
     await settle();
 
     expect(getState).toHaveBeenCalledTimes(2);
-    expect(element.shadowRoot.querySelector(OPEN_STEP).textContent).toContain(
-      'Confirm how BarnCRM fits your existing org'
-    );
     expect(element.shadowRoot.querySelector('[data-id="badge"]').label).toBe(
       'c.Core_SetupAssistant_DoneBadge'
     );
-  });
-
-  it('checks again for Giving without leaving the step', async () => {
-    getState.mockResolvedValue(withSuiteStep({ currentSuite: 'Nonprofit', giving: {} }));
-    const element = build();
-    await settle();
-    getState.mockResolvedValue(
-      withSuiteStep({ currentSuite: 'Nonprofit', giving: { present: true } }, true)
-    );
-
-    element.shadowRoot
-      .querySelector('c-setup-step-suite')
-      .dispatchEvent(new CustomEvent('checkagain'));
-    await settle();
-
-    expect(getState).toHaveBeenCalledTimes(2);
-    expect(element.shadowRoot.querySelector(OPEN_STEP).textContent).toContain(
-      'Choose your edition'
-    );
-    expect(element.shadowRoot.querySelector('c-setup-step-suite').suite.giving.present).toBe(true);
   });
 
   it('opens the settings section a step belongs to by page reference, not by URL', async () => {
@@ -700,11 +741,11 @@ describe('c-setup-assistant', () => {
     });
   });
 
-  it('opens the Import tab by page reference from the data step', async () => {
+  it('opens the Import tab by page reference from Bring In Data', async () => {
     getState.mockResolvedValue(
       state({
         importAvailable: true,
-        completedKeys: ['coexistence', 'naming', 'moduledefaults', 'access', 'identity', 'modules']
+        completedKeys: ['start', 'households', 'moduledefaults', 'access', 'identity']
       })
     );
     const element = build();
@@ -715,7 +756,7 @@ describe('c-setup-assistant', () => {
 
     expect(mockNavigate).toHaveBeenCalledWith({
       type: 'standard__navItemPage',
-      attributes: { apiName: 'Import' }
+      attributes: { apiName: 'Super_Importer' }
     });
   });
 });

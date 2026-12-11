@@ -11,13 +11,6 @@
 public with sharing class ImportBatchService {
 	@NamespaceAccessible
 	public static final String STATUS_DRAFT = 'Draft';
-	/**
-	 * The operation of a Field Access Manager change, recorded as a data job by the Org
-	 * Optimizer module's `FieldAccessService`: Data Jobs lists it, and Import's retry and undo
-	 * leave it to that page.
-	 */
-	@NamespaceAccessible
-	public static final String OPERATION_ACCESS = 'Access';
 	public static final String STATUS_PARSING = 'Parsing';
 	@NamespaceAccessible
 	public static final String STATUS_DRY_RUN = 'Dry run';
@@ -29,7 +22,6 @@ public with sharing class ImportBatchService {
 	public static final String STATUS_COMPLETE = 'Complete';
 	@NamespaceAccessible
 	public static final String STATUS_FAILED = 'Failed';
-	@NamespaceAccessible
 	public static final String STATUS_UNDOING = 'Undoing';
 	@NamespaceAccessible
 	public static final String STATUS_UNDONE = 'Undone';
@@ -78,7 +70,7 @@ public with sharing class ImportBatchService {
 	 * that updates records the org already has and creates none.
 	 */
 	@NamespaceAccessible
-	public static Import_Batch__c create(
+	public static Data_Job__c create(
 		Id templateId,
 		String fileId,
 		String fileName,
@@ -95,7 +87,7 @@ public with sharing class ImportBatchService {
 			throw new ImportException(BarnHelp.text('Core', 'Core_Import_ErrorTemplateGone'));
 		}
 		String fileValuesDocument = fileValuesDocument(template, fileValues);
-		Import_Batch__c batch = new Import_Batch__c(
+		Data_Job__c batch = new Data_Job__c(
 			Import_Template__c = template.Id,
 			File_Id__c = String.isBlank(fileId) ? null : fileId.left(18),
 			File_Name__c = String.isBlank(fileName) ? null : fileName.abbreviate(255),
@@ -162,7 +154,7 @@ public with sharing class ImportBatchService {
 	 */
 	@NamespaceAccessible
 	public static Integer stageRows(Id batchId, List<Map<String, Object>> rows, Integer firstRowNumber) {
-		Import_Batch__c batch = ImportBatchSelector.selectById(batchId);
+		Data_Job__c batch = ImportBatchSelector.selectById(batchId);
 		if (batch == null) {
 			throw new ImportException(BarnHelp.text('Core', 'Core_Import_ErrorBatchGone'));
 		}
@@ -208,7 +200,7 @@ public with sharing class ImportBatchService {
 			}
 			staged.add(
 				new Import_Row__c(
-					Import_Batch__c = batch.Id,
+					Data_Job__c = batch.Id,
 					Row_Number__c = start + i,
 					Raw_Values_JSON__c = raw,
 					Status__c = ImportRowProcessor.STATUS_PENDING
@@ -240,7 +232,7 @@ public with sharing class ImportBatchService {
 		// Only the two fields this writes: the read batch also holds fields no permission set
 		// may edit (Operation__c defaults to Import), which a user-mode save of it refuses.
 		Database.update(
-			new Import_Batch__c(
+			new Data_Job__c(
 				Id = batch.Id,
 				Row_Count__c = total,
 				Status__c = retrying ? STATUS_RETRYING : STATUS_PARSING
@@ -256,8 +248,8 @@ public with sharing class ImportBatchService {
 	 * the one undo still covers everything the import created. Opened again, it discards the
 	 * rows an unfinished retry staged.
 	 */
-	public static Import_Batch__c openRetry(Id batchId) {
-		Import_Batch__c batch = ImportBatchSelector.selectById(batchId);
+	public static Data_Job__c openRetry(Id batchId) {
+		Data_Job__c batch = ImportBatchSelector.selectById(batchId);
 		String refused = retryRefusal(batch);
 		if (refused != null) {
 			throw new ImportException(refused);
@@ -270,7 +262,7 @@ public with sharing class ImportBatchService {
 			discarded = discardRetryRows(batch.Id, after);
 		}
 		// The boundary and the status are the package's bookkeeping.
-		Import_Batch__c opened = new Import_Batch__c(
+		Data_Job__c opened = new Data_Job__c(
 			Id = batch.Id,
 			Status__c = STATUS_RETRYING,
 			Retry_After_Row__c = after,
@@ -285,7 +277,7 @@ public with sharing class ImportBatchService {
 	 * user, complete with rejected rows or already retrying, still undoable, with its rows kept
 	 * and no pass running.
 	 */
-	public static String retryRefusal(Import_Batch__c batch) {
+	public static String retryRefusal(Data_Job__c batch) {
 		return retryRefusal(batch, false);
 	}
 
@@ -293,7 +285,7 @@ public with sharing class ImportBatchService {
 	 * The same, where anyImporter lets any user with the import permission retry rather than
 	 * only the committer: corrected rows retried on screen.
 	 */
-	private static String retryRefusal(Import_Batch__c batch, Boolean anyImporter) {
+	private static String retryRefusal(Data_Job__c batch, Boolean anyImporter) {
 		if (batch == null) {
 			return BarnHelp.text('Core', 'Core_Import_ErrorBatchGone');
 		}
@@ -304,8 +296,7 @@ public with sharing class ImportBatchService {
 			batch.Rows_Rejected__c > 0;
 		Boolean dataJob =
 			BulkUpdateService.OPERATION_UPDATE.equals(batch.Operation__c) ||
-			BulkDeleteService.OPERATION_DELETE.equals(batch.Operation__c) ||
-			OPERATION_ACCESS.equals(batch.Operation__c);
+			BulkDeleteService.OPERATION_DELETE.equals(batch.Operation__c);
 		if (dataJob || !(complete || open) || isRunning(batch)) {
 			return BarnHelp.text('Core', 'Core_Import_ErrorRetryNotOpen');
 		}
@@ -324,7 +315,7 @@ public with sharing class ImportBatchService {
 		List<Import_Row__c> staged = [
 			SELECT Id
 			FROM Import_Row__c
-			WHERE Import_Batch__c = :batchId AND Row_Number__c > :after
+			WHERE Data_Job__c = :batchId AND Row_Number__c > :after
 			WITH SYSTEM_MODE
 			LIMIT :MAX_RETRY_ROWS
 		];
@@ -335,7 +326,7 @@ public with sharing class ImportBatchService {
 	}
 
 	/** Whether a retry of the batch's rejected rows is open. */
-	public static Boolean isRetrying(Import_Batch__c batch) {
+	public static Boolean isRetrying(Data_Job__c batch) {
 		return batch != null && batch.Retry_After_Row__c != null;
 	}
 
@@ -354,7 +345,7 @@ public with sharing class ImportBatchService {
 	 */
 	@NamespaceAccessible
 	public static Id startCommit(Id batchId) {
-		Import_Batch__c batch = ImportBatchSelector.selectById(batchId);
+		Data_Job__c batch = ImportBatchSelector.selectById(batchId);
 		if (batch == null) {
 			throw new ImportException(BarnHelp.text('Core', 'Core_Import_ErrorBatchGone'));
 		}
@@ -374,7 +365,7 @@ public with sharing class ImportBatchService {
 	}
 
 	/** A delete by file starts as a bulk delete, with the count confirmed, never here. */
-	private static void refuseDeleteByFile(Import_Batch__c batch) {
+	private static void refuseDeleteByFile(Data_Job__c batch) {
 		if (
 			ImportObjectSchema.operationOf(ImportTemplateSelector.selectById(batch.Import_Template__c)) ==
 			ImportObjectSchema.OPERATION_DELETE
@@ -390,7 +381,7 @@ public with sharing class ImportBatchService {
 	 * @param rowCount how many of the first rows; held between 1 and MAX_TRIAL_ROWS
 	 */
 	public static Id startTrial(Id batchId, Integer rowCount) {
-		Import_Batch__c batch = ImportBatchSelector.selectById(batchId);
+		Data_Job__c batch = ImportBatchSelector.selectById(batchId);
 		if (batch == null) {
 			throw new ImportException(BarnHelp.text('Core', 'Core_Import_ErrorBatchGone'));
 		}
@@ -415,7 +406,7 @@ public with sharing class ImportBatchService {
 	}
 
 	/** The remaining rows of a tried file: those after the trial's last, by the same person. */
-	private static Id startRemaining(Import_Batch__c batch) {
+	private static Id startRemaining(Data_Job__c batch) {
 		if (batch.Committed_By__c != null && batch.Committed_By__c != UserInfo.getUserId()) {
 			// One person's commit, so undo can tell the import's records from anyone else's.
 			throw new ImportException(BarnHelp.text('Core', 'Core_Import_ErrorRemainingOtherUser'));
@@ -444,24 +435,24 @@ public with sharing class ImportBatchService {
 	 * not given agrees. An expected amount that nothing read, because no module that loads
 	 * gifts is installed, cannot be checked and does not agree.
 	 */
-	public static Boolean controlTotalsAgree(Import_Batch__c batch) {
+	public static Boolean controlTotalsAgree(Data_Job__c batch) {
 		return countAgrees(batch) && amountAgrees(batch);
 	}
 
-	private static Boolean countAgrees(Import_Batch__c batch) {
+	private static Boolean countAgrees(Data_Job__c batch) {
 		return batch.Expected_Count__c == null ||
 			(batch.Row_Count__c != null &&
 			batch.Expected_Count__c.intValue() == batch.Row_Count__c.intValue());
 	}
 
-	private static Boolean amountAgrees(Import_Batch__c batch) {
+	private static Boolean amountAgrees(Data_Job__c batch) {
 		return batch.Expected_Amount__c == null ||
 			(batch.File_Amount__c != null &&
 			batch.Expected_Amount__c.setScale(2) == batch.File_Amount__c.setScale(2));
 	}
 
 	/** The run log lines saying how the file compared with its control totals. */
-	private static List<String> controlTotalLines(Import_Batch__c batch) {
+	private static List<String> controlTotalLines(Data_Job__c batch) {
 		List<String> lines = new List<String>();
 		if (batch.Expected_Count__c != null) {
 			String found = String.valueOf(batch.Row_Count__c == null ? 0 : batch.Row_Count__c.intValue());
@@ -525,7 +516,7 @@ public with sharing class ImportBatchService {
 	}
 
 	/** Why rows of this batch cannot be corrected or retried on screen now, or null. */
-	public static String rowRetryRefusal(Import_Batch__c batch) {
+	public static String rowRetryRefusal(Data_Job__c batch) {
 		String refused = retryRefusal(batch, true);
 		if (refused == null && isRetrying(batch)) {
 			refused = BarnHelp.text('Core', 'Core_Import_ErrorRetryByFileOpen');
@@ -545,14 +536,14 @@ public with sharing class ImportBatchService {
 			? [
 					SELECT Id, Corrected_Values_JSON__c
 					FROM Import_Row__c
-					WHERE Import_Batch__c = :batchId AND Status__c = :rejected
+					WHERE Data_Job__c = :batchId AND Status__c = :rejected
 					WITH SYSTEM_MODE
 					LIMIT :MAX_RETRY_ROWS
 			  ]
 			: [
 					SELECT Id, Corrected_Values_JSON__c
 					FROM Import_Row__c
-					WHERE Import_Batch__c = :batchId AND Status__c = :rejected AND Id IN :named
+					WHERE Data_Job__c = :batchId AND Status__c = :rejected AND Id IN :named
 					WITH SYSTEM_MODE
 					LIMIT :MAX_RETRY_ROWS
 			  ];
@@ -572,14 +563,14 @@ public with sharing class ImportBatchService {
 	 */
 	private static Id start(Id batchId, Boolean dryRun, Integer trialRows, Decimal afterRow, Set<Id> rowIds) {
 		// Locked, so two starts at once cannot both find no job running.
-		List<Import_Batch__c> locked = [
+		List<Data_Job__c> locked = [
 			SELECT Id
-			FROM Import_Batch__c
+			FROM Data_Job__c
 			WHERE Id = :batchId
 			WITH USER_MODE
 			FOR UPDATE
 		];
-		Import_Batch__c batch = locked.isEmpty() ? null : ImportBatchSelector.selectById(batchId);
+		Data_Job__c batch = locked.isEmpty() ? null : ImportBatchSelector.selectById(batchId);
 		if (batch == null) {
 			throw new ImportException(BarnHelp.text('Core', 'Core_Import_ErrorBatchGone'));
 		}
@@ -674,7 +665,7 @@ public with sharing class ImportBatchService {
 		Database.update(passStamp(batch), AccessLevel.USER_MODE);
 		// The pass number, job and template snapshot are the package's bookkeeping, read only
 		// in every permission set, so they are written in system mode.
-		Import_Batch__c bookkeeping = new Import_Batch__c(
+		Data_Job__c bookkeeping = new Data_Job__c(
 			Id = batch.Id,
 			Pass_Number__c = batch.Pass_Number__c,
 			Job_Id__c = batch.Job_Id__c
@@ -699,9 +690,9 @@ public with sharing class ImportBatchService {
 	 * package's bookkeeping, read in system mode.
 	 */
 	public static Set<Id> retriedBy(Id batchId) {
-		List<Import_Batch__c> found = [
+		List<Data_Job__c> found = [
 			SELECT Retried_By__c
-			FROM Import_Batch__c
+			FROM Data_Job__c
 			WHERE Id = :batchId
 			WITH SYSTEM_MODE
 			LIMIT 1
@@ -732,7 +723,7 @@ public with sharing class ImportBatchService {
 	 * Null when the template itself is gone, so a deleted template still stops the run.
 	 */
 	@NamespaceAccessible
-	public static Import_Template__c templateFor(Import_Batch__c batch) {
+	public static Import_Template__c templateFor(Data_Job__c batch) {
 		Import_Template__c current = batch == null ? null : ImportTemplateSelector.selectById(batch.Import_Template__c);
 		if (current == null) {
 			return null;
@@ -744,8 +735,8 @@ public with sharing class ImportBatchService {
 	}
 
 	/** Only what starting a pass changes and the person starting it may edit, saved as them. */
-	private static Import_Batch__c passStamp(Import_Batch__c batch) {
-		Import_Batch__c stamp = new Import_Batch__c(
+	private static Data_Job__c passStamp(Data_Job__c batch) {
+		Data_Job__c stamp = new Data_Job__c(
 			Id = batch.Id,
 			Status__c = batch.Status__c,
 			Is_Dry_Run__c = batch.Is_Dry_Run__c,
@@ -778,7 +769,7 @@ public with sharing class ImportBatchService {
 	 * may be another user's.
 	 */
 	@NamespaceAccessible
-	public static Boolean isRunning(Import_Batch__c batch) {
+	public static Boolean isRunning(Data_Job__c batch) {
 		if (!mayBeRunning(batch)) {
 			return false;
 		}
@@ -790,7 +781,7 @@ public with sharing class ImportBatchService {
 	 * also shows the job's progress reads it once.
 	 */
 	@NamespaceAccessible
-	public static Boolean isRunning(Import_Batch__c batch, AsyncApexJob job) {
+	public static Boolean isRunning(Data_Job__c batch, AsyncApexJob job) {
 		if (!mayBeRunning(batch)) {
 			return false;
 		}
@@ -805,7 +796,7 @@ public with sharing class ImportBatchService {
 	 * says it is not running or it has no job on record. Read in system mode: the job may be
 	 * another user's.
 	 */
-	public static AsyncApexJob asyncJobOf(Import_Batch__c batch) {
+	public static AsyncApexJob asyncJobOf(Data_Job__c batch) {
 		if (!mayBeRunning(batch) || String.isBlank(batch.Job_Id__c)) {
 			return null;
 		}
@@ -822,7 +813,7 @@ public with sharing class ImportBatchService {
 		return null;
 	}
 
-	private static Boolean mayBeRunning(Import_Batch__c batch) {
+	private static Boolean mayBeRunning(Data_Job__c batch) {
 		return batch != null && (STATUS_DRY_RUN.equals(batch.Status__c) || STATUS_COMMITTING.equals(batch.Status__c));
 	}
 
@@ -830,7 +821,7 @@ public with sharing class ImportBatchService {
 	@TestVisible
 	private static Datetime jobEndedForTest;
 
-	public static Datetime jobEndedAt(Import_Batch__c batch) {
+	public static Datetime jobEndedAt(Data_Job__c batch) {
 		if (jobEndedForTest != null) {
 			return jobEndedForTest;
 		}
@@ -863,7 +854,7 @@ public with sharing class ImportBatchService {
 	 * mark it a dry run, so it could never be undone, clear its completion time, and a second
 	 * commit would move its undo window.
 	 */
-	private static Boolean hasCommitted(Import_Batch__c batch) {
+	private static Boolean hasCommitted(Data_Job__c batch) {
 		return batch.Is_Dry_Run__c == false ||
 			batch.Committed_By__c != null ||
 			STATUS_COMMITTING.equals(batch.Status__c) ||
@@ -880,15 +871,15 @@ public with sharing class ImportBatchService {
 	 */
 	@NamespaceAccessible
 	public static void beginPass(Id batchId) {
-		Import_Batch__c batch = ImportBatchSelector.selectById(batchId);
+		Data_Job__c batch = ImportBatchSelector.selectById(batchId);
 		if (batch == null) {
 			throw new ImportException(BarnHelp.text('Core', 'Core_Import_ErrorBatchGone'));
 		}
 		// Package bookkeeping.
-		Database.update(new Import_Batch__c(Id = batch.Id, Pass_Number__c = nextPass(batch)), AccessLevel.SYSTEM_MODE);
+		Database.update(new Data_Job__c(Id = batch.Id, Pass_Number__c = nextPass(batch)), AccessLevel.SYSTEM_MODE);
 	}
 
-	private static Decimal nextPass(Import_Batch__c batch) {
+	private static Decimal nextPass(Data_Job__c batch) {
 		return batch.Pass_Number__c == null ? 1 : batch.Pass_Number__c + 1;
 	}
 
@@ -902,7 +893,7 @@ public with sharing class ImportBatchService {
 	 * recorded them.
 	 */
 	@NamespaceAccessible
-	public static Import_Batch__c finish(
+	public static Data_Job__c finish(
 		Id batchId,
 		Boolean dryRun,
 		Boolean failed,
@@ -919,7 +910,7 @@ public with sharing class ImportBatchService {
 	 * each reads only part of the file; the rest also keeps the trial's log above its own.
 	 */
 	@NamespaceAccessible
-	public static Import_Batch__c finish(
+	public static Data_Job__c finish(
 		Id batchId,
 		Boolean dryRun,
 		Boolean failed,
@@ -936,7 +927,7 @@ public with sharing class ImportBatchService {
 	 * does: the log follows the import's, the file total is kept and every row is counted.
 	 */
 	@NamespaceAccessible
-	public static Import_Batch__c finish(
+	public static Data_Job__c finish(
 		Id batchId,
 		Boolean dryRun,
 		Boolean failed,
@@ -946,7 +937,7 @@ public with sharing class ImportBatchService {
 		Boolean trial,
 		Boolean correctedRetry
 	) {
-		Import_Batch__c batch = ImportBatchSelector.selectById(batchId);
+		Data_Job__c batch = ImportBatchSelector.selectById(batchId);
 		if (batch == null) {
 			return null;
 		}
@@ -1047,7 +1038,6 @@ public with sharing class ImportBatchService {
 	 * shipped thirty days, because an import that can never be undone is not a setting anybody
 	 * means to choose; anything over a year is held at a year.
 	 */
-	@NamespaceAccessible
 	public static Integer undoWindowDays() {
 		Decimal days = SettingsService.storedNumber('Import_Undo_Retention_Days__c');
 		return days == null || days < 1 ? UNDO_WINDOW_DAYS : Math.min(days.intValue(), MAX_UNDO_WINDOW_DAYS);
@@ -1089,7 +1079,7 @@ public with sharing class ImportBatchService {
 		return ![
 				SELECT Id
 				FROM Import_Row__c
-				WHERE Import_Batch__c = :batchId
+				WHERE Data_Job__c = :batchId
 				WITH SYSTEM_MODE
 				LIMIT 1
 			]

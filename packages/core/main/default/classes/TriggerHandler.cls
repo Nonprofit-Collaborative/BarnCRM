@@ -112,7 +112,6 @@ public virtual with sharing class TriggerHandler {
 		return useTestOverrides() && testNew != null ? testNew : Trigger.new;
 	}
 
-	@NamespaceAccessible
 	public Map<Id, SObject> newRecordsById() {
 		Scope narrowed = currentScope();
 		if (narrowed != null) {
@@ -275,7 +274,6 @@ public virtual with sharing class TriggerHandler {
 	 * every claim of the transaction, not only the rolled-back attempt's. Do not rely on a claim
 	 * to stop a workflow or flow re-fire across a partial save.
 	 */
-	@NamespaceAccessible
 	public Set<Id> claimRunFor(String phase, Set<Id> recordIds) {
 		Set<Id> unclaimed = new Set<Id>();
 		if (recordIds == null || recordIds.isEmpty()) {
@@ -316,7 +314,6 @@ public virtual with sharing class TriggerHandler {
 	 * Namespace accessible for a module's own trigger entry point, which dispatches one handler
 	 * without a registry row and marks progress the same way (`RollupInstantTrigger`).
 	 */
-	@NamespaceAccessible
 	public static void noteTriggerProgress() {
 		Integer work = Limits.getQueries() + Limits.getDmlStatements();
 		if (work < workAtLastTrigger) {

@@ -31,7 +31,7 @@ private class ConnectorImportStepTest {
 		return ImportTestDataFactory.template(ImportTestDataFactory.donorMapping(), ImportTemplateService.RULE_EMAIL);
 	}
 
-	private static Connector_Recipe__c recipe(Id templateId, String limits) {
+	private static Integration_Builder_Recipe__c recipe(Id templateId, String limits) {
 		String steps =
 			'[{"id":"load","kind":"importRows","template":"' +
 			templateId +
@@ -47,14 +47,14 @@ private class ConnectorImportStepTest {
 	}
 
 	/** A queued run of the recipe already part way: waiting on this data job's pass. */
-	private static Connector_Run__c partWay(Connector_Recipe__c recipe, Id batchId, String phase) {
-		Connector_Run__c run = ConnectorRecipeTestData.queuedRun(recipe, ROWS, false);
+	private static Integration_Builder_Run__c partWay(Integration_Builder_Recipe__c recipe, Id batchId, String phase) {
+		Integration_Builder_Run__c run = ConnectorRecipeTestData.queuedRun(recipe, ROWS, false);
 		Map<String, Object> progress = new Map<String, Object>{
 			'batchId' => batchId,
 			'phase' => phase,
 			'since' => Datetime.now().getTime()
 		};
-		update as system new Connector_Run__c(
+		update as system new Integration_Builder_Run__c(
 			Id = run.Id,
 			State_JSON__c = JSON.serialize(
 				new Map<String, Object>{
@@ -67,9 +67,9 @@ private class ConnectorImportStepTest {
 	}
 
 	/** A data job as a finished pass left it. */
-	private static Import_Batch__c finished(Id templateId, String status, Integer created, Integer rejected) {
-		Import_Batch__c batch = ImportBatchService.create(templateId, null, 'rows', null, null, null, false);
-		update as system new Import_Batch__c(
+	private static Data_Job__c finished(Id templateId, String status, Integer created, Integer rejected) {
+		Data_Job__c batch = ImportBatchService.create(templateId, null, 'rows', null, null, null, false);
+		update as system new Data_Job__c(
 			Id = batch.Id,
 			Status__c = status,
 			Row_Count__c = created + rejected,
@@ -78,16 +78,16 @@ private class ConnectorImportStepTest {
 			Rows_Matched__c = 0,
 			Rows_Rejected__c = rejected
 		);
-		return [SELECT Id, Name, Status__c, Committed_By__c FROM Import_Batch__c WHERE Id = :batch.Id WITH SYSTEM_MODE];
+		return [SELECT Id, Name, Status__c, Committed_By__c FROM Data_Job__c WHERE Id = :batch.Id WITH SYSTEM_MODE];
 	}
 
-	private static Map<String, Object> stateOf(Connector_Run__c run) {
+	private static Map<String, Object> stateOf(Integration_Builder_Run__c run) {
 		Map<String, Object> state = (Map<String, Object>) JSON.deserializeUntyped(run.State_JSON__c);
 		return (Map<String, Object>) state.get('steps');
 	}
 
 	private static void wake(Id runId) {
-		update as system new Connector_Run__c(
+		update as system new Integration_Builder_Run__c(
 			Id = runId,
 			Status__c = ConnectorRunStore.QUEUED,
 			Next_Attempt_At__c = null
@@ -98,19 +98,19 @@ private class ConnectorImportStepTest {
 	static void theRowsAreStagedAndDryRunThenCommittedInsideTheLimits() {
 		System.runAs(admin()) {
 			Import_Template__c template = template();
-			Connector_Run__c run = ConnectorRecipeTestData.queuedRun(recipe(template.Id, null), ROWS, false);
+			Integration_Builder_Run__c run = ConnectorRecipeTestData.queuedRun(recipe(template.Id, null), ROWS, false);
 
 			Test.startTest();
-			Connector_Run__c staged = ConnectorRecipeTestData.runAll(run.Id);
+			Integration_Builder_Run__c staged = ConnectorRecipeTestData.runAll(run.Id);
 			Test.stopTest();
 
 			Assert.areEqual(ConnectorRunStore.WAITING, staged.Status__c, 'The run waits for the dry run.');
 			Assert.isNull(staged.Finished_At__c, 'A waiting run has not finished.');
 			Map<String, Object> progress = (Map<String, Object>) stateOf(staged).get('load');
 			Assert.areEqual('dryRun', progress.get('phase'));
-			Import_Batch__c batch = [
+			Data_Job__c batch = [
 				SELECT Id, Status__c, Row_Count__c, Rows_Rejected__c, File_Name__c
-				FROM Import_Batch__c
+				FROM Data_Job__c
 				WITH SYSTEM_MODE
 			];
 			Assert.areEqual(String.valueOf(batch.Id), progress.get('batchId'));
@@ -121,13 +121,13 @@ private class ConnectorImportStepTest {
 			Assert.areEqual(0, [SELECT COUNT() FROM Contact WHERE Email = 'ada@example.org' WITH SYSTEM_MODE]);
 
 			wake(run.Id);
-			Connector_Run__c committing = ConnectorRecipeTestData.runAll(run.Id);
+			Integration_Builder_Run__c committing = ConnectorRecipeTestData.runAll(run.Id);
 
 			Assert.areEqual(ConnectorRunStore.WAITING, committing.Status__c, 'The run waits for the commit.');
 			Assert.areEqual('commit', ((Map<String, Object>) stateOf(committing).get('load')).get('phase'));
 			Assert.areEqual(
 				ImportBatchService.STATUS_COMMITTING,
-				[SELECT Status__c FROM Import_Batch__c WHERE Id = :batch.Id WITH SYSTEM_MODE].Status__c,
+				[SELECT Status__c FROM Data_Job__c WHERE Id = :batch.Id WITH SYSTEM_MODE].Status__c,
 				'Inside every limit, the commit started.'
 			);
 		}
@@ -137,11 +137,11 @@ private class ConnectorImportStepTest {
 	static void aFinishedCommitEndsTheStepWithItsCounts() {
 		System.runAs(admin()) {
 			Import_Template__c template = template();
-			Import_Batch__c batch = finished(template.Id, ImportBatchService.STATUS_COMPLETE, 2, 0);
-			Connector_Run__c run = partWay(recipe(template.Id, null), batch.Id, 'commit');
+			Data_Job__c batch = finished(template.Id, ImportBatchService.STATUS_COMPLETE, 2, 0);
+			Integration_Builder_Run__c run = partWay(recipe(template.Id, null), batch.Id, 'commit');
 
 			Test.startTest();
-			Connector_Run__c done = ConnectorRecipeTestData.runAll(run.Id);
+			Integration_Builder_Run__c done = ConnectorRecipeTestData.runAll(run.Id);
 			Test.stopTest();
 
 			Assert.areEqual(ConnectorRunStore.SUCCEEDED, done.Status__c, 'Message: ' + done.Error_Message__c);
@@ -160,11 +160,11 @@ private class ConnectorImportStepTest {
 	static void aDryRunOutsideALimitCommitsNothingAndNamesTheJob() {
 		System.runAs(admin()) {
 			Import_Template__c template = template();
-			Import_Batch__c batch = finished(template.Id, ImportBatchService.STATUS_DRY_RUN_COMPLETE, 2, 3);
-			Connector_Run__c run = partWay(recipe(template.Id, '{"rejected":2}'), batch.Id, 'dryRun');
+			Data_Job__c batch = finished(template.Id, ImportBatchService.STATUS_DRY_RUN_COMPLETE, 2, 3);
+			Integration_Builder_Run__c run = partWay(recipe(template.Id, '{"rejected":2}'), batch.Id, 'dryRun');
 
 			Test.startTest();
-			Connector_Run__c failed = ConnectorRecipeTestData.runAll(run.Id);
+			Integration_Builder_Run__c failed = ConnectorRecipeTestData.runAll(run.Id);
 			Test.stopTest();
 
 			Assert.areEqual(ConnectorRunStore.FAILED, failed.Status__c);
@@ -172,9 +172,9 @@ private class ConnectorImportStepTest {
 			Assert.isTrue(failed.Error_Message__c.contains(batch.Name), failed.Error_Message__c);
 			Assert.isTrue(failed.Error_Message__c.contains('3'), 'It says how many rows would be rejected.');
 			Assert.isFalse(stateOf(failed).containsKey('load'), 'A retry starts the step again from nothing.');
-			Import_Batch__c kept = [
+			Data_Job__c kept = [
 				SELECT Status__c, Committed_By__c
-				FROM Import_Batch__c
+				FROM Data_Job__c
 				WHERE Id = :batch.Id
 				WITH SYSTEM_MODE
 			];
@@ -188,9 +188,9 @@ private class ConnectorImportStepTest {
 		System.runAs(admin()) {
 			Import_Template__c template = template();
 			// A dry run the platform stopped: its status says Dry run, but no job runs it.
-			Import_Batch__c stopped = finished(template.Id, ImportBatchService.STATUS_DRY_RUN, 0, 0);
-			Connector_Run__c run = partWay(recipe(template.Id, null), stopped.Id, 'dryRun');
-			Connector_Recipe__c small = ConnectorRecipeTestData.recipe(
+			Data_Job__c stopped = finished(template.Id, ImportBatchService.STATUS_DRY_RUN, 0, 0);
+			Integration_Builder_Run__c run = partWay(recipe(template.Id, null), stopped.Id, 'dryRun');
+			Integration_Builder_Recipe__c small = ConnectorRecipeTestData.recipe(
 				'Small Loads',
 				ConnectorRecipeTestData.document(
 					'[{"id":"load","kind":"importRows","template":"' +
@@ -200,18 +200,18 @@ private class ConnectorImportStepTest {
 				true,
 				ConnectorRecipes.RUN_AS_AUTOMATION
 			);
-			Connector_Run__c tooMany = ConnectorRecipeTestData.queuedRun(small, ROWS, false);
+			Integration_Builder_Run__c tooMany = ConnectorRecipeTestData.queuedRun(small, ROWS, false);
 
 			Test.startTest();
-			Connector_Run__c failed = ConnectorRecipeTestData.runAll(run.Id);
-			Connector_Run__c refused = ConnectorRecipeTestData.runAll(tooMany.Id);
+			Integration_Builder_Run__c failed = ConnectorRecipeTestData.runAll(run.Id);
+			Integration_Builder_Run__c refused = ConnectorRecipeTestData.runAll(tooMany.Id);
 			Test.stopTest();
 
 			Assert.areEqual(ConnectorRunStore.FAILED, failed.Status__c);
 			Assert.isTrue(failed.Error_Message__c.contains(stopped.Name), failed.Error_Message__c);
 			Assert.areEqual(ConnectorRunStore.FAILED, refused.Status__c);
 			Assert.isTrue(refused.Error_Message__c.startsWith('2 '), refused.Error_Message__c);
-			Assert.areEqual(1, [SELECT COUNT() FROM Import_Batch__c WITH SYSTEM_MODE], 'No data job was started.');
+			Assert.areEqual(1, [SELECT COUNT() FROM Data_Job__c WITH SYSTEM_MODE], 'No data job was started.');
 		}
 	}
 
@@ -219,14 +219,14 @@ private class ConnectorImportStepTest {
 	static void aTestRunSaysWhatItWouldLoadAndStagesNothing() {
 		System.runAs(admin()) {
 			Import_Template__c template = template();
-			Connector_Run__c run = ConnectorRecipeTestData.queuedRun(
+			Integration_Builder_Run__c run = ConnectorRecipeTestData.queuedRun(
 				recipe(template.Id, null),
 				'{"sample":' + ROWS + '}',
 				true
 			);
 
 			Test.startTest();
-			Connector_Run__c tested = ConnectorRecipeTestData.runAll(run.Id);
+			Integration_Builder_Run__c tested = ConnectorRecipeTestData.runAll(run.Id);
 			Test.stopTest();
 
 			Assert.areEqual(ConnectorRunStore.SUCCEEDED, tested.Status__c, 'Message: ' + tested.Error_Message__c);
@@ -234,7 +234,7 @@ private class ConnectorImportStepTest {
 				.get('wouldWrite');
 			Assert.areEqual(template.Name, would.get('template'));
 			Assert.areEqual(2, would.get('rows'));
-			Assert.areEqual(0, [SELECT COUNT() FROM Import_Batch__c WITH SYSTEM_MODE]);
+			Assert.areEqual(0, [SELECT COUNT() FROM Data_Job__c WITH SYSTEM_MODE]);
 		}
 	}
 
@@ -246,10 +246,10 @@ private class ConnectorImportStepTest {
 			template = template();
 		}
 		System.runAs(connectorOnly) {
-			Connector_Run__c run = ConnectorRecipeTestData.queuedRun(recipe(template.Id, null), ROWS, false);
+			Integration_Builder_Run__c run = ConnectorRecipeTestData.queuedRun(recipe(template.Id, null), ROWS, false);
 
 			Test.startTest();
-			Connector_Run__c refused = ConnectorRecipeTestData.runAll(run.Id);
+			Integration_Builder_Run__c refused = ConnectorRecipeTestData.runAll(run.Id);
 			Test.stopTest();
 
 			Assert.areEqual(ConnectorRunStore.FAILED, refused.Status__c);
@@ -260,8 +260,8 @@ private class ConnectorImportStepTest {
 	@IsTest
 	static void waitingOnAPassUsesNoRetry() {
 		System.runAs(admin()) {
-			Connector_Recipe__c recipe = recipe(template().Id, null);
-			Connector_Run__c run = new Connector_Run__c(
+			Integration_Builder_Recipe__c recipe = recipe(template().Id, null);
+			Integration_Builder_Run__c run = new Integration_Builder_Run__c(
 				Recipe__c = recipe.Id,
 				Status__c = ConnectorRunStore.WAITING,
 				Started_By__c = 'Schedule',
@@ -276,9 +276,9 @@ private class ConnectorImportStepTest {
 			ConnectorRunStore.releaseWaiting(ConnectorClock.runAsOf(ConnectorClock.LANE_AUTOMATION));
 			Test.stopTest();
 
-			Connector_Run__c released = [
+			Integration_Builder_Run__c released = [
 				SELECT Status__c, Attempt__c
-				FROM Connector_Run__c
+				FROM Integration_Builder_Run__c
 				WHERE Id = :run.Id
 				WITH SYSTEM_MODE
 			];

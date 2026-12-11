@@ -58,13 +58,13 @@ private class BarnHelpTest {
 			new Map<String, String>{
 				'BarnHelp_Core' => '{"languages":["en"],"texts":{"A":"Hello."}}',
 				'BarnHelp_Core_de' => '{"texts":{"A":"Hallo."}}',
-				'BarnHelp_Mirror' => 'not json'
+				'BarnHelp_Programs' => 'not json'
 			},
 			'de'
 		);
 		System.runAs(TestUsers.admin()) {
 			Assert.areEqual('Hello.', BarnHelp.text('Core', 'A'), 'A translation not listed is not read.');
-			Assert.areEqual('', BarnHelp.text('Mirror', 'A'), 'A file that is not JSON reads as empty.');
+			Assert.areEqual('', BarnHelp.text('Programs', 'A'), 'A file that is not JSON reads as empty.');
 		}
 	}
 

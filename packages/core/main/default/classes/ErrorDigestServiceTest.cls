@@ -323,7 +323,7 @@ private class ErrorDigestServiceTest {
 
 	private static void failedJob() {
 		// A job row is the service's to write, not an admin's.
-		insert as system new Import_Batch__c(
+		insert as system new Data_Job__c(
 			Operation__c = BulkUpdateService.OPERATION_UPDATE,
 			Status__c = ImportBatchService.STATUS_FAILED,
 			Is_Dry_Run__c = false
@@ -475,7 +475,7 @@ private class ErrorDigestServiceTest {
 			AdminDigestSummary.Summary summary;
 			User reviewer = TestDataFactory.createUser(
 				'Dana',
-				new List<String>{ 'BarnCRM_Admin', 'BarnCRM_Duplicate_Review' }
+				new List<String>{ 'BarnCRM_Admin', 'BarnCRM_Duplicate_Manager' }
 			);
 			System.runAs(reviewer) {
 				limitAt(10, 100);
@@ -487,66 +487,6 @@ private class ErrorDigestServiceTest {
 			summary.duplicatesCapped = true;
 			String joined = String.join(AdminDigestSummary.lines(summary, 'https://x'), '\n');
 			Assert.isTrue(joined.contains('2+'), 'A capped count says "2+".');
-		}
-	}
-
-	private static Setup_Change__c setupChange(String auditId, Datetime changedAt) {
-		return new Setup_Change__c(
-			Audit_Trail_Id__c = auditId,
-			Changed_At__c = changedAt,
-			Section__c = 'Customize Contacts',
-			Action__c = 'changedFieldLabel',
-			Display__c = 'Changed Phone field label'
-		);
-	}
-
-	@IsTest
-	static void setupChangesSinceTheLastSendAreCounted() {
-		System.runAs(TestUsers.admin()) {
-			TestDataFactory.defaultSettings();
-			Datetime now = System.now();
-			Setup_Change__c keptEarlier = setupChange('0Ym000000000003AAA', now.addDays(-9));
-			// Setup changes are copied by the nightly job, never written by a person.
-			insert as system new List<Setup_Change__c>{
-				setupChange('0Ym000000000001AAA', now.addDays(-1)),
-				// Changed a month ago but kept only now (a late copy): counted once, now.
-				setupChange('0Ym000000000002AAA', now.addDays(-30)),
-				// Kept before the window: sent in an earlier digest.
-				keptEarlier
-			};
-			Test.setCreatedDate(keptEarlier.Id, now.addDays(-9));
-			User admin = maria();
-			AdminDigestSummary.Summary summary;
-			System.runAs(admin) {
-				limitAt(10, 100);
-				// The window ends after the inserts: CreatedDate is whole seconds, so a row kept
-				// in the second after `now` was taken would fall outside a window ending at `now`.
-				summary = AdminDigestSummary.build(now.addDays(-7), System.now());
-			}
-			Assert.areEqual(2, summary.setupChanges, 'Changes kept inside the window count.');
-			Assert.isTrue(summary.hasContent(), 'Setup changes alone are worth an email.');
-			String joined = String.join(AdminDigestSummary.lines(summary, 'https://x'), '\n');
-			Assert.isTrue(
-				joined.contains(
-					String.format(BarnHelp.text('Core', 'Core_AdminDigest_SetupChanges'), new List<Object>{ '2' })
-				),
-				'The count is in the summary.'
-			);
-		}
-	}
-
-	@IsTest
-	static void setupChangesAreNotCountedForSomeoneWhoCannotReadThem() {
-		System.runAs(TestUsers.admin()) {
-			TestDataFactory.defaultSettings();
-			Datetime now = System.now();
-			insert as system setupChange('0Ym000000000004AAA', now.addDays(-1));
-			User staff = TestDataFactory.createUser('Sam', new List<String>{ 'BarnCRM_Staff' });
-			Integer counted;
-			System.runAs(staff) {
-				counted = AdminDigestSummary.setupChangeCount(now.addDays(-7), now);
-			}
-			Assert.areEqual(0, counted, 'No access, no count, and no error.');
 		}
 	}
 
@@ -567,7 +507,6 @@ private class ErrorDigestServiceTest {
 				SettingsService.coreFlag('Auto_Create_Households__c'),
 				'Households are still created by default.'
 			);
-			Assert.isNull(SettingsService.coreText('Coexistence_Mode__c'), 'Nobody confirmed a coexistence mode.');
 			Assert.isNull(SettingsService.coreText('Household_Membership_Mode__c'), 'Nobody chose a membership mode.');
 		}
 	}

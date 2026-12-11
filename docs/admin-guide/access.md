@@ -10,9 +10,8 @@ change our settings?" in a few seconds.
 
 To see why someone can (or cannot) open a kind of record or field, including access that
 comes from outside BarnCRM, use [Access Explorer](access-explorer.md) in Org Optimizer: the
-**Open Access Explorer** button on this page opens it. To give a permission set Read or Edit on
-fields and kinds of record, use its **Change Field Access** view, the
-[Field Access Manager](field-access-manager.md); everything else is changed here or in Setup.
+**Open Access Explorer** button on this page opens it. Access to fields and kinds of record is
+changed in Setup.
 
 Roles ship with BarnCRM and are kept up to date for you.
 
@@ -21,12 +20,13 @@ people in one of two ways:
 
 - **Every module's sets follow the roles for you.** Each module gives its Admin set to every
   BarnCRM Admin (Fundraising Admin included), its Staff set to every Team Member, and its Read Only
-  set to every Read Only holder, at the latest within an hour. Fundraising Staff gets every
+  set to every Read Only holder: within a few minutes of the module being turned on or a role
+  being given on this page, and again in every nightly run. Fundraising Staff gets every
   staff set Team Member gets except **Programs Staff**, which carries case notes: give a
   fundraiser who works a program the Team Member role as well.
 - **A few sets are chosen per person, on this page.** Fundraising Staff Access and Fundraising Read Only for
   anyone outside Fundraising Staff (donor amounts and receipts are given deliberately),
-  **Volunteers Coordinator** for whoever approves volunteer hours, and the Mirror sets are under
+  **Volunteers Coordinator** for whoever approves volunteer hours, and the gift sync sets are under
   "Extra Permissions" below, beside the person's role.
 
 You never need Setup for either. If you would rather have a module set given automatically to
@@ -46,11 +46,10 @@ so it is listed only where Fundraising is installed, which makes four:
 Someone who approves volunteer hours gets that through the **Volunteers Coordinator** extra
 permission, given on top of their role.
 
-The role names fit any organization, nonprofit or not. In Setup, Team Member keeps its original
-API name, `Program_Staff`, and BarnCRM Admin its `BarnCRM_Admin_Group`, so that upgrades keep
-working; you only need those names for an [automatic access](automatic-access.md) policy. In
-Setup the permission sets inside the roles read **BarnCRM Admin Access**, **BarnCRM Staff
-Access** and **BarnCRM Read Only Access**: give the role, not those sets.
+The role names fit any organization, nonprofit or not. In Setup the permission sets inside the
+roles read **BarnCRM Admin Access**, **BarnCRM Staff Access** and **BarnCRM Read Only Access**:
+give the role, not those sets. (The names Setup uses for the roles themselves matter only for an
+[automatic access](automatic-access.md) policy, which lists them.)
 
 Of the roles, only BarnCRM Admin gives Delete on accounts and contacts (a person's Salesforce
 profile may give it too). The other roles leave it out on purpose, and they do not need it for
@@ -65,7 +64,7 @@ own **Compare and merge**, which Salesforce allows only to people who can delete
 staff ask an admin for that.
 
 BarnCRM Admin also gives **View All** and **Modify All** on accounts and contacts, so the data
-tools an admin runs (Find and export, Super Transformer, Bulk Delete, Duplicate Matching, Erase a
+tools an admin runs (Record Finder and export, Bulk Editor, Bulk Delete, Duplicate Manager, Erase a
 Person, merges) see and change every person and household, not only the ones your sharing
 settings show them. That reaches every account and contact in the org, so give the role only to
 people you trust with all of them. To hold it back from someone, add a muting permission set to
@@ -98,12 +97,11 @@ or empty lists: see [Troubleshooting](troubleshooting.md#a-person-with-a-barncrm
 | Fundraising Staff role (with Fundraising) | What Team Member needs, plus the user permissions Run Reports, View Reports in Public Folders and View Dashboards in Public Folders. |
 | Read Only role (BarnCRM Read Only Access) | Accounts and Contacts: Read. |
 | BarnCRM Access Manager | User permissions: Assign Permission Sets, View All Users. |
-| BarnCRM Duplicate Review | Duplicate Record Sets and Duplicate Record Items: Read, Create, Edit and Delete. |
+| BarnCRM Duplicate Manager | Duplicate Record Sets and Duplicate Record Items: Read, Create, Edit and Delete. |
 | Fundraising Admin, Fundraising Staff Access, Fundraising Read Only | User permissions: Run Reports, View Reports in Public Folders, View Dashboards in Public Folders. |
 | Volunteers Admin, Volunteers Coordinator, Volunteers Staff, Volunteers Read Only | User permissions: Run Reports, View Reports in Public Folders, View Dashboards in Public Folders. |
 | Accounting Export (with Fundraising) | Accounts and Contacts: Read. |
 | Inbound Gifts (with Fundraising) | Accounts and Contacts: Read. Read on the contact field Email. |
-| Contact Point Sync Admin (with Contact Point Sync) | Contacts: Read. |
 | Portal Builder Integration (with Portal Builder) | User permissions: API Enabled, Apex REST Services. |
 
 Every other BarnCRM permission set needs no standard access. Tasks, files, Opportunities,
@@ -113,6 +111,21 @@ org uses it, someone who erases people (BarnCRM Erase People) needs Read and Edi
 and its Forget this Individual field, or the erasure stops with "You can't change 1
 Individuals". The standard fields your own page layouts show beyond the ones
 above need Read, and Edit where people change them, from the profile as well.
+
+## Who Can Create Organizations
+
+Every BarnCRM role gives BarnCRM's own **BarnCRM Organization** record type. Under the role
+cards, a **Who Can Create Organizations** box on the Access page says who can create
+organizations with the record type chosen in
+**Record type for organizations** ([BarnCRM Settings](barncrm-settings.md#record-type-for-organizations)):
+
+- **BarnCRM Organization** or **No record type**: everyone with the Admin or Team Member role
+  and Create on Accounts (see the table above). Nothing else to do.
+- **A record type of your org's own**: BarnCRM's roles do not give it. People need it from their
+  profile's Record Type Settings or from a permission set of your own. The page names the record
+  type and has an **Open in Setup** link to the permission sets page.
+
+The **Household** record type is not in any role (see [Households](households.md#how-to-turn-it-on)).
 
 ## Who Can Read a Donor's Receipts and Tax Statements (with Fundraising)
 
@@ -175,7 +188,7 @@ Three things control who can use the page:
    Creating users is one of the few things Salesforce does not let an app do for you, so
    that step happens in Setup. See "What still needs Setup" below.
 
-Fundraising the extra permissions (see "Extra Permissions" below) needs the same two
+Giving the extra permissions (see "Extra Permissions" below) needs the same two
 permissions as giving a role.
 
 ## A Five-Minute Walkthrough
@@ -218,13 +231,13 @@ Core's seven are always listed:
 
 | Extra permission | What it lets the person do |
 |---|---|
-| BarnCRM Find and Export | Build, run, save and export Find queries and use Org Optimizer's Data Quality checks, seeing only the records the person can already see. BarnCRM Admin already includes it. |
-| BarnCRM Bulk Update | Set, clear or copy fields on many records at once from a Find query, with undo. Includes Find and Export, so nothing else is needed. |
-| BarnCRM Bulk Delete | Delete many records at once from a Find query, with undo from the Recycle Bin. Includes Find and Export, so nothing else is needed. Marked with a warning. |
+| BarnCRM Record Finder and Export | Build, run, save and export Record Finder queries and use Org Optimizer's Data Quality checks, seeing only the records the person can already see. BarnCRM Admin already includes it. |
+| BarnCRM Bulk Editor | Set, clear or copy fields on many records at once from a Record Finder query, with undo. Includes Record Finder and Export, so nothing else is needed. |
+| BarnCRM Bulk Delete | Delete many records at once from a Record Finder query, with undo from the Recycle Bin. Includes Record Finder and Export, so nothing else is needed. Marked with a warning. |
 | BarnCRM Erase People | Erase a person on their request (the right to be forgotten), which cannot be undone. Marked with a warning. |
-| BarnCRM Duplicate Review | Review suggested duplicate people and households, including reading the **Review** list on the Duplicate Matching tab (scanning, dismissing and merging there stay with BarnCRM Admin). Works only for people with a Sales Cloud or Service Cloud license. |
+| BarnCRM Duplicate Manager | Review suggested duplicate people and households, including reading the **Review** list on the Duplicate Manager tab (scanning, dismissing and merging there stay with BarnCRM Admin). Works only for people with a Sales Cloud or Service Cloud license. |
 | BarnCRM Metadata Admin | Save changes on the Custom metadata page of BarnCRM Settings and in matching logic, which change the org's configuration. BarnCRM Admin already includes this, so it is only for someone who is not a BarnCRM Admin. |
-| BarnCRM Archive Admin | See records archived to the big object ([Archive Rules](archive-rules.md#who-can-see-archived-records)), for someone who is not a BarnCRM Admin. Each archived record shows every field the person who archived it could read. With BarnCRM Bulk Delete too, run archive rules and restore records. Nothing else of BarnCRM Admin. |
+| Sample Data | Open the **Sample Data** tab and see what sample data is loaded. Loading and removing it also need **Manage BarnCRM Settings**. BarnCRM Admin already includes it, so it is only for someone who is not a BarnCRM Admin. |
 
 A module's sets are listed after them, only where that module is installed:
 
@@ -234,16 +247,16 @@ A module's sets are listed after them, only where that module is installed:
 | Fundraising Admin | Fundraising | Configure giving and fix mistakes: funds, appeals, gifts, refunds and write-offs, including deleting a record entered by accident. Every BarnCRM Admin gets it automatically. |
 | Fundraising Staff Access | Fundraising | Enter gifts, record refunds, and set up funds and appeals, without deleting anything. Run reports and view dashboards. The Fundraising Staff role already includes it. |
 | Fundraising Read Only | Fundraising | See gifts, funds, appeals and receipts without changing them. Run reports and view dashboards. |
-| Provider Requests | Mirror | See the Provider Requests tab: the Cases sent to a service provider, with the provider's request number, status and resolution (read only). See [Cases Sent to a Service Provider](mirror-case-requests.md). |
-| Salesforce Records Sync | Fundraising | Open the Campaign Sync, Opportunity Mirror and Gift Transaction Mirror pages and edit the IDs they keep. Creating Campaigns, Opportunities or Gift Transactions also needs that object's access in Setup (and, for Campaigns, the Marketing User box on the person's user). It does not include the Provider Requests tab: give Provider Requests for that. |
+| Salesforce Records Sync | Fundraising | Open Campaign Sync, Opportunity Sync and Gift Transaction Sync (the Connections section of Fundraising Settings) and edit the IDs they keep. Creating Campaigns, Opportunities or Gift Transactions also needs that object's access in Setup (and, for Campaigns, the Marketing User box on the person's user). |
 | Accounting Export | Fundraising | Download gifts as a CSV file for your accounting system and mark them posted. Reads the gift fields the file shows, so it needs no other Fundraising set beside it. Which gifts appear still follows your org's sharing. |
 | Inbound Gifts | Fundraising | For an integration, flow or AI assistant user only: record gifts another system sends, through the Inbound Gift API or the Record Inbound Gift action. It needs nothing else from BarnCRM. |
+| Archive Admin | Admin and Data Management | See records archived to the big object ([Archive Rules](archive-rules.md#who-can-see-archived-records)) on the Archive and Backup tab, for someone who is not a BarnCRM Admin; the Data Manager tab comes with it, for its Archived Records tile. Each archived record shows every field the person who archived it could read. With BarnCRM Bulk Delete too, run archive rules and restore records. Nothing else of BarnCRM Admin. |
 
-The other module sets (Volunteers Admin, Staff and Read Only, Rollup Builder, Org Optimizer
-Admin and Org Optimizer, and every other module's) are not listed, because they follow the roles
+The other module and tool sets (Volunteers Admin, Staff and Read Only, Rollup Builder, Payments,
+Org Optimizer Admin and Org Optimizer, and every other module's) are not listed, because they follow the roles
 automatically (see the top of this page; Org Optimizer Admin goes to BarnCRM Admin holders, Org
-Optimizer to BarnCRM Staff, Read Only, Find and Export, Bulk Update and Bulk Delete holders):
-removing one here would only be undone within the hour. The same holds for Fundraising Admin given to
+Optimizer to Team Member, Read Only, Record Finder and Export, Bulk Editor and Bulk Delete holders):
+removing one here would only be undone by the nightly Role Access Check. The same holds for Fundraising Admin given to
 a BarnCRM Admin.
 
 These are the only permissions this section gives. It never lists or assigns any other
@@ -263,45 +276,36 @@ Each extra permission has its own card below the roles, listing who has it, with
 button beside each name. Removing it leaves the person's roles in place.
 
 A card lists only people given the permission directly. Someone who has it through a role (every
-BarnCRM Admin has Find and Export) is not listed, and removing it here could not take it away.
-
-Who can give extra permissions: you need Manage BarnCRM Settings, as for roles, and also what
-Salesforce itself asks for to assign a permission set in Setup: **Assign Permission Sets** (or
-**Manage Users**). A system administrator has it; anyone else gets it from BarnCRM Access
-Manager (see "How to turn it on"). Without it, the cards are shown with no buttons, under the
-notice described there.
+BarnCRM Admin has Record Finder and Export) is not listed, and removing it here could not take it away.
 
 If Salesforce refuses one person, usually because their license does not allow what the
-permission grants (Duplicate Review on a Salesforce Platform license, for example), the page says
-so by name: "Priya Nair could not be given BarnCRM Duplicate Review. Their Salesforce license
+permission grants (Duplicate Manager on a Salesforce Platform license, for example), the page says
+so by name: "Priya Nair could not be given BarnCRM Duplicate Manager. Their Salesforce license
 may not allow what it grants. Salesforce said: ..." followed by Salesforce's own reason. The same
 message is written to the Error Log. Removing works the same way: a person Salesforce will not
-let you remove it from is named with the reason ("BarnCRM Bulk Update could not be removed from
+let you remove it from is named with the reason ("BarnCRM Bulk Editor could not be removed from
 Priya Nair. Salesforce said: ..."), and the others are still removed. Nothing is written to the
 Error Log when it works.
 
-## Tabs That Follow a Feature
+## Tool Tabs
 
-Four tabs stay hidden for everyone until their feature is turned on in BarnCRM Settings,
-General, Features: Data Manager, Import, Find and Super Transformer. So no role or
-extra permission grants them. Each comes from its own permission set, **BarnCRM Auto:
-(tab name) Tab**, which BarnCRM gives automatically to the people who should see it once its
-feature is on:
+The tool tabs come with the role or extra permission that opens the tool:
 
-| Tab | Given to holders of |
+| Tab | Shown to holders of |
 |---|---|
-| Data Manager | BarnCRM Admin, Find and Export, Bulk Update, Bulk Delete, Archive Admin |
-| Import | BarnCRM Admin |
-| Find | BarnCRM Admin, Find and Export, Bulk Update, Bulk Delete |
-| Super Transformer | BarnCRM Admin, Bulk Update, Bulk Delete |
-| Duplicate Matching | BarnCRM Admin, Duplicate Review, Metadata Admin |
+| Data Manager | BarnCRM Admin, Record Finder and Export, Bulk Editor, Bulk Delete |
+| Super Importer | BarnCRM Admin |
+| Record Finder | BarnCRM Admin, Record Finder and Export, Bulk Editor, Bulk Delete |
+| Bulk Editor | BarnCRM Admin, Bulk Editor, Bulk Delete |
+| Duplicate Manager | BarnCRM Admin, Duplicate Manager, Metadata Admin |
 
-This page keeps them in step when you give a role or extra permission. A role given in Setup or
-by a user access policy is caught up within the hour, and every upgrade catches everyone up, so an
-upgraded org keeps exactly the tabs it had. The BarnCRM Auto sets (these tab sets, the
-Households tab set and the four app sets) are never listed on this page and should not be
-assigned by hand. Nobody needs Assign Permission Sets for this: BarnCRM
-does it itself, and the tab sets grant nothing but the tab.
+Every BarnCRM role shows the BarnCRM app and the Households tab, and BarnCRM Admin also shows
+BarnCRM Admin Console. A tool's tab shows even while the tool is turned off in BarnCRM Settings:
+its page then says the tool is off and that an administrator can turn it on there.
+
+The one tab BarnCRM gives itself is the account tab the **Account tabs** setting chooses (see
+[BarnCRM Settings](barncrm-settings.md#account-tabs)). Its two sets are never listed on this
+page, grant nothing but the tab, and need nobody to hold Assign Permission Sets.
 
 ## What Still Needs Setup
 
@@ -347,7 +351,7 @@ and the [standard access each role needs](#standard-salesforce-access-each-role-
 again."** Salesforce rebuilds a role in the background whenever it changes, for example
 just after the package is installed or upgraded, and it cannot hand the role out while that
 rebuild is running. It usually finishes in under a minute. If you still see the message
-after ten minutes, open the Error Log tile on the Hub home page and include what it says in a
+after ten minutes, open the Error Log tab and include what it says in a
 bug report on GitHub (see [SUPPORT.md](../../SUPPORT.md); remove names, emails and amounts
 first).
 

@@ -20,7 +20,7 @@ private class ImportRowProcessorTest {
 	}
 
 	private static Import_Template__c template;
-	private static Import_Batch__c batch;
+	private static Data_Job__c batch;
 
 	private static void given(List<Map<String, String>> values) {
 		TestDataFactory.defaultSettings();
@@ -81,29 +81,29 @@ private class ImportRowProcessorTest {
 
 			Assert.areEqual(
 				batch.Id,
-				[SELECT Created_By_Import_Batch__c FROM Contact LIMIT 1].Created_By_Import_Batch__c,
+				[SELECT Created_By_Data_Job__c FROM Contact LIMIT 1].Created_By_Data_Job__c,
 				'The person carries the batch tag.'
 			);
 			Assert.areEqual(
 				batch.Id,
 				[
-					SELECT Created_By_Import_Batch__c
+					SELECT Created_By_Data_Job__c
 					FROM Account
 					WHERE Name = 'Rose City'
 					LIMIT 1
 				]
-				.Created_By_Import_Batch__c,
+				.Created_By_Data_Job__c,
 				'So does the organization.'
 			);
 			Assert.areEqual(
 				batch.Id,
 				[
-					SELECT Created_By_Import_Batch__c
+					SELECT Created_By_Data_Job__c
 					FROM Account
 					WHERE Id IN (SELECT AccountId FROM Contact)
 					LIMIT 1
 				]
-				.Created_By_Import_Batch__c,
+				.Created_By_Data_Job__c,
 				'And the household made for the new person, so an undo can remove it too.'
 			);
 			Assert.areEqual(
@@ -371,10 +371,9 @@ private class ImportRowProcessorTest {
 			Test.stopTest();
 
 			Assert.areEqual(50, [SELECT COUNT() FROM Contact], 'Every row was loaded.');
-			// Under 25 for the import itself, plus a module's automation on the saves it makes:
-			// Contact Point Sync, where installed, costs about 6 a chunk (the new people's
-			// addresses, then their emails), the same for one row as for two hundred. An org with
-			// every module installed (barn-npc) measured 32; one query a row would be over 50.
+			// Under 25 for the import itself, plus a module's automation on the saves it makes,
+			// the same for one row as for two hundred. An org with
+			// every module installed measured 32; one query a row would be over 50.
 			Assert.isTrue(
 				queriesUsed < 40,
 				'Fifty rows cost a handful of queries, not one per row: got ' + queriesUsed
@@ -883,8 +882,7 @@ private class ImportRowProcessorTest {
 			Assert.areEqual(1, households().size(), 'And given a household of their own.');
 			Assert.areEqual(
 				batch.Id,
-				[SELECT Created_By_Import_Batch__c FROM Account WHERE Id = :households()[0].Id]
-				.Created_By_Import_Batch__c,
+				[SELECT Created_By_Data_Job__c FROM Account WHERE Id = :households()[0].Id].Created_By_Data_Job__c,
 				'Which carries the import tag, because the import made it.'
 			);
 			Assert.areEqual(1, [SELECT COUNT() FROM Household_Member__c], 'Joined to it by one membership row.');
@@ -923,12 +921,12 @@ private class ImportRowProcessorTest {
 			Assert.areEqual(2, entries[0].get('row'), 'And the file row that wrote it.');
 			Assert.isNull(
 				[
-					SELECT Created_By_Import_Batch__c
+					SELECT Created_By_Data_Job__c
 					FROM Account
 					WHERE Id IN (SELECT AccountId FROM Contact)
 					LIMIT 1
 				]
-				.Created_By_Import_Batch__c,
+				.Created_By_Data_Job__c,
 				'The household an existing person already had is never tagged, so an undo keeps it.'
 			);
 		}
@@ -972,12 +970,12 @@ private class ImportRowProcessorTest {
 			Test.stopTest();
 
 			Account renamed = [
-				SELECT Name, Created_By_Import_Batch__c
+				SELECT Name, Created_By_Data_Job__c
 				FROM Account
 				WHERE Id = :household.Id
 			];
 			Assert.areEqual('Ana and Luis Ramirez', renamed.Name, 'The household was renamed.');
-			Assert.isNull(renamed.Created_By_Import_Batch__c, 'But not claimed by the import.');
+			Assert.isNull(renamed.Created_By_Data_Job__c, 'But not claimed by the import.');
 			Map<String, Object> entry = ImportJournalService.entries(
 				ImportJournalService.pages(batch.Id, ImportJournalService.PHASE_COMMIT, 10)[0]
 			)[0];
@@ -1082,9 +1080,6 @@ private class ImportRowProcessorTest {
 				);
 			}
 			ImportTestDataFactory.rows(batch, values);
-			// Contact Point Sync, where installed, is on: a save of this size queues its copies.
-			// Its cost inside a background chunk is budgeted in
-			// ContactPointBulkSyncTest.
 
 			Test.startTest();
 			ImportRowProcessor.Outcome outcome = run(false);
@@ -1127,7 +1122,7 @@ private class ImportRowProcessorTest {
 		}
 
 		public ImportEntityResult resolve(
-			Import_Batch__c batch,
+			Data_Job__c batch,
 			Import_Template__c template,
 			List<Import_Row__c> rows,
 			Map<Id, Map<String, Map<String, String>>> entitiesByRowId,

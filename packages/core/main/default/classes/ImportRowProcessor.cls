@@ -187,7 +187,7 @@ public with sharing class ImportRowProcessor {
 	 */
 	@NamespaceAccessible
 	public static Outcome process(
-		Import_Batch__c batch,
+		Data_Job__c batch,
 		Import_Template__c template,
 		ImportMapping mapping,
 		List<Import_Row__c> rows,
@@ -288,7 +288,7 @@ public with sharing class ImportRowProcessor {
 
 	/** Parses every row's raw values into the entities they describe, and validates them. */
 	private static List<Working> read(
-		Import_Batch__c batch,
+		Data_Job__c batch,
 		List<Import_Row__c> rows,
 		ImportMapping mapping,
 		Outcome outcome
@@ -628,12 +628,7 @@ public with sharing class ImportRowProcessor {
 	 * file names and Salesforce does not have is created by `createOrganizations`, once the
 	 * people on its rows have been matched and checked, so a rejected row creates nothing.
 	 */
-	private static void matchOrganizations(
-		List<Working> working,
-		Import_Batch__c batch,
-		Boolean dryRun,
-		Outcome outcome
-	) {
+	private static void matchOrganizations(List<Working> working, Data_Job__c batch, Boolean dryRun, Outcome outcome) {
 		Set<String> keys = new Set<String>();
 		Boolean namesOne = false;
 		for (Working item : working) {
@@ -708,12 +703,7 @@ public with sharing class ImportRowProcessor {
 	 * organization, in the preview as in the commit. Rows naming one new organization by the
 	 * same key share the first clean row's record.
 	 */
-	private static void createOrganizations(
-		List<Working> working,
-		Import_Batch__c batch,
-		Boolean dryRun,
-		Outcome outcome
-	) {
+	private static void createOrganizations(List<Working> working, Data_Job__c batch, Boolean dryRun, Outcome outcome) {
 		Map<String, Working> firstRowByKey = new Map<String, Working>();
 		List<Account> toCreate = new List<Account>();
 		List<String> createdKeys = new List<String>();
@@ -734,7 +724,7 @@ public with sharing class ImportRowProcessor {
 			Account organization = new Account(
 				Name = item.organizationName,
 				RecordTypeId = recordTypeId,
-				Created_By_Import_Batch__c = batch.Id
+				Created_By_Data_Job__c = batch.Id
 			);
 			applyValues(
 				organization,
@@ -803,7 +793,7 @@ public with sharing class ImportRowProcessor {
 	private static void previewOrganizations(
 		List<Working> working,
 		Map<String, Working> firstRowByKey,
-		Import_Batch__c batch
+		Data_Job__c batch
 	) {
 		Set<String> digests = new Set<String>();
 		for (Working item : firstRowByKey.values()) {
@@ -843,7 +833,7 @@ public with sharing class ImportRowProcessor {
 	private static void resolvePeople(
 		List<Working> working,
 		String rule,
-		Import_Batch__c batch,
+		Data_Job__c batch,
 		Boolean personAccounts,
 		Boolean dryRun,
 		Outcome outcome
@@ -1432,12 +1422,7 @@ public with sharing class ImportRowProcessor {
 	 * Everybody else (a row whose first person is missing, or failed) is saved normally and
 	 * gets a household of their own, which is what a row describing one person means.
 	 */
-	private static void savePeople(
-		List<Working> working,
-		Import_Batch__c batch,
-		Boolean personAccounts,
-		Outcome outcome
-	) {
+	private static void savePeople(List<Working> working, Data_Job__c batch, Boolean personAccounts, Outcome outcome) {
 		keysBeingCreated = chunkPeople(working);
 		createdByKey = new Map<String, Id>();
 		failedByKey = new Map<String, String>();
@@ -1518,7 +1503,7 @@ public with sharing class ImportRowProcessor {
 	 */
 	private static void insertPeople(
 		List<Working> working,
-		Import_Batch__c batch,
+		Data_Job__c batch,
 		Boolean personAccounts,
 		String entity,
 		Boolean isFirst,
@@ -1568,7 +1553,7 @@ public with sharing class ImportRowProcessor {
 				notWrittenToPeople(type),
 				outcome
 			);
-			person.put('Created_By_Import_Batch__c', batch.Id);
+			person.put('Created_By_Data_Job__c', batch.Id);
 			// Nobody is saved into a household here. A person saved straight into a household
 			// account is saying "contact mode", which is one of two ways an org can hold
 			// membership, and the importer does not get to pick. The household itself is made
@@ -1951,7 +1936,7 @@ public with sharing class ImportRowProcessor {
 	 */
 	private static void tagAndNameHouseholds(
 		List<Working> working,
-		Import_Batch__c batch,
+		Data_Job__c batch,
 		Boolean dryRun,
 		Outcome outcome
 	) {
@@ -1986,7 +1971,7 @@ public with sharing class ImportRowProcessor {
 
 		Map<Id, Account> byHousehold = new Map<Id, Account>();
 		for (Id householdId : created) {
-			byHousehold.put(householdId, new Account(Id = householdId, Created_By_Import_Batch__c = batch.Id));
+			byHousehold.put(householdId, new Account(Id = householdId, Created_By_Data_Job__c = batch.Id));
 		}
 		for (Id householdId : names.keySet()) {
 			Account household = byHousehold.containsKey(householdId)
@@ -2099,7 +2084,7 @@ public with sharing class ImportRowProcessor {
 	 */
 	private static void resolveAffiliations(
 		List<Working> working,
-		Import_Batch__c batch,
+		Data_Job__c batch,
 		Boolean personAccounts,
 		Boolean dryRun,
 		Outcome outcome
@@ -2205,7 +2190,7 @@ public with sharing class ImportRowProcessor {
 	}
 
 	/** In a dry run, the pairs rows of earlier chunks of this pass would have linked. */
-	private static Set<String> pairsLinkedEarlier(List<Working> linking, Import_Batch__c batch) {
+	private static Set<String> pairsLinkedEarlier(List<Working> linking, Data_Job__c batch) {
 		Set<String> people = new Set<String>();
 		Set<String> organizations = new Set<String>();
 		for (Working item : linking) {
@@ -2261,7 +2246,7 @@ public with sharing class ImportRowProcessor {
 	 * throws is logged and reported in the run log, not raised.
 	 */
 	private static void offerToEntityProcessor(
-		Import_Batch__c batch,
+		Data_Job__c batch,
 		Import_Template__c template,
 		ImportMapping mapping,
 		List<Working> working,
@@ -2448,7 +2433,7 @@ public with sharing class ImportRowProcessor {
 		List<Working> working,
 		Map<String, Id> existing,
 		Id recordTypeId,
-		Import_Batch__c batch,
+		Data_Job__c batch,
 		Boolean dryRun,
 		Outcome outcome
 	) {

@@ -43,7 +43,7 @@ Cy,Dupe,cy.dupe@example.org,Active
 | 6 | Select **Preview**. | **Preview** is current on the path. Counts as big numbers: **Would create** 3, **Would update** 0, **Would match and change nothing** 1, **Would be rejected** 1. **Rows That Were Rejected** lists row 6 (Dee; the file's header line is row 1, so the fifth person is row 6) with a reason naming the missing last name ("Required value missing: last name..."). |
 | 7 | Search the org for "Testa Rivera". | No record found: the preview wrote nothing. |
 | 8 | Back on the Super Importer tab, select **Import All {n} Rows**. | "Working through the file. This page updates as it goes." shows, then **Results** is current on the path, with **Created** 3, **Updated** 0, **Matched, nothing changed** 1, **Rejected** 1, and the run log under **What Happened**. |
-| 9 | Open the new contact Testa Rivera from global search, then open their household. | The household exists and its **Created By Import Batch** field links to this import. |
+| 9 | Open the new contact Testa Rivera from global search, then open their household. | The household exists and its **Created By Data Job** field links to this import. |
 | 10 | Open Harper Garcia. | Unchanged: the matched row created nothing and cleared nothing (empty cells never clear a person's fields). |
 | 11 | Back on the Super Importer tab, open the **Download** menu (beside **Import Another File**, the main button) and select **Download Results**. | A CSV downloads with one line per file row and the columns **Row**, **Outcome**, **Reason**, **Person ID** (and the other ID columns) beside the file's own columns. Rows 2 to 4 read Created, row 5 Matched, row 6 Rejected with its reason (the header line is row 1). |
 
@@ -166,7 +166,7 @@ Cy,Dupe,cy.dupe@example.org,Active
 ## T-IMP-09: Matching Through Match Sources
 
 **Purpose:** confirm a person known only by a related address record is matched when first and last names agree, and not matched when either differs (a relative at the same address is never loaded into the person).
-**Prerequisites:** admin; the shipped match source **Address (person)** active (**Duplicate Matching** tab, **Matching Logic**, see [Matching Logic](../admin-guide/duplicates.md#matching-logic)). Setup data: create a contact **Mara Stone** with no email and no mailing address, then on the **Addresses** tab create an address with **Person** Mara Stone, **Street** `77 Match Lane`, **City** Springfield, **Postal Code** `62702`.
+**Prerequisites:** admin; the shipped match source **Address (person)** active (**Duplicate Manager** tab, **Matching Logic**, see [Matching Logic](../admin-guide/duplicates.md#matching-logic)). Setup data: create a contact **Mara Stone** with no email and no mailing address, then on the **Addresses** tab create an address with **Person** Mara Stone, **Street** `77 Match Lane`, **City** Springfield, **Postal Code** `62702`.
 
 Save `import-match.csv`:
 
@@ -204,8 +204,8 @@ Jana,Stone,jana.stone@example.org,77 Match Lane,Springfield,IL,62702
 | 5 | Select **Next**. | **What each row does** offers update choices only, for example **Update by record ID** and **Update by a field you choose**; **Create new records** is not offered for accounts. |
 | 6 | Choose **Update by record ID** and select **Preview**. | **Would update** 1, **Would be rejected** 0. |
 | 7 | Select **Import All {n} Rows**. Open Bayview Hardware. | **Phone** reads `555-0199`. |
-| 8 | Open the **Data Manager** tab. | **Import Templates** lists **Test org phone update**. **Data Jobs** lists the import first. |
-| 9 | In **Data Jobs**, select **Undo** beside the import. | The box shows **Changed values to put back** 1 and 0 people, households and organizations to remove. |
+| 8 | Open the **Data Manager** tab. | **Import Templates** lists **Test org phone update**. **Job History** lists the import first. |
+| 9 | In **Job History**, select **Undo** beside the import. | The box shows **Changed values to put back** 1 and 0 people, households and organizations to remove. |
 | 10 | Select **Undo This Import**, then **Refresh** until the job reads **Undone**. Open Bayview Hardware. | **Phone** is back to the value you noted. |
 
 **Cleanup:** none (the test template may stay; it changes nothing on its own).
@@ -219,15 +219,15 @@ Jana,Stone,jana.stone@example.org,77 Match Lane,Springfield,IL,62702
 |---|---|---|
 | 1 | Log in as staff. Open the App Launcher and search for "Import" and "Data Manager". | Neither BarnCRM tab is found. |
 | 2 | Log in as read-only and repeat. | Neither tab is found. |
-| 3 | As admin, on **BarnCRM Settings**, **Access**, give staff the **BarnCRM Find and Export** extra permission. Log in as staff and open **Data Manager**. | The tab opens. There is no **Import a File** card and no **Import Templates** list. |
+| 3 | As admin, on **BarnCRM Settings**, **Access**, give staff the **BarnCRM Record Finder and Export** extra permission. Log in as staff and open **Data Manager**. | The tab opens. There is no **Import a File** card and no **Import Templates** list. |
 | 4 | Still as staff, search the App Launcher for "Import". | No **Super Importer** tab. |
 
-**Cleanup:** as admin, remove **BarnCRM Find and Export** from staff on the **Access** page.
+**Cleanup:** as admin, remove **BarnCRM Record Finder and Export** from staff on the **Access** page.
 
 ## T-IMP-12: What Are You Importing?
 
 **Purpose:** confirm each card on the first step opens what it should, the Gifts and Delete cards show only where they apply, and the line under a template says what it creates.
-**Prerequisites:** admin (see [Test users](before-you-test.md#test-users)); a Core-only org for step 2 and an org with Fundraising installed for step 3; for step 5, a second admin without **Bulk Delete Records** and one with it (see [Super Transformer and Bulk Delete](bulk-update-and-delete.md)).
+**Prerequisites:** admin (see [Test users](before-you-test.md#test-users)); a Core-only org for step 2 and an org with Fundraising installed for step 3; for step 5, a second admin without **Bulk Delete Records** and one with it (see [Bulk Editor and Bulk Delete](bulk-update-and-delete.md)).
 
 | Step | Action | Expected result |
 |---|---|---|
@@ -400,11 +400,11 @@ Dot,Zzshirt,dot.zzshirt@example.org,M,2026-10-04
 ## T-IMP-19: Delete Import Rows, and Undo After the Rows Are Deleted
 
 **Purpose:** confirm the Delete Import Rows choice decides when the nightly cleanup deletes an import's rows, and that undo still works once they are gone.
-**Prerequisites:** admin; `import-test-1.csv`; Health Check shows the nightly run scheduled (or run its **Schedule All Nightly Jobs** fix). Step 4 is checked the morning after, once Record Cleanup has run (twenty past one).
+**Prerequisites:** admin; `import-test-1.csv`; Org Checkup shows the nightly run scheduled (or run its **Schedule All Nightly Jobs** fix). Step 4 is checked the morning after, once Record Cleanup has run (twenty past one).
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **BarnCRM Settings**, **Import**. | **Delete import rows** shows **After 30 Days**, never a blank box, with the choices **Once Complete**, **After 30 Days**, **After 90 Days** and **Never**. |
+| 1 | Open **BarnCRM Settings**, **General**, and open **Limits and Retention**. | **Delete import rows** shows **After 30 Days**, never a blank box, with the choices **Once Complete**, **After 30 Days**, **After 90 Days** and **Never**. |
 | 2 | Choose **Once Complete** and save. | Saved for the whole org. |
 | 3 | Import `import-test-1.csv` with **Generic contact list** as in T-IMP-01, steps 1 to 8. Open the import's **Data Job** record (from the **Data Jobs** list view). | **Created** 3, **Rejected** 1. Its **Import Rows** related list shows 4 rows. |
 | 4 | The next morning, open the same Data Job record. | **Import Rows** is empty; the counts and **Run Log** are unchanged. |
@@ -505,7 +505,7 @@ ana.rowe@example.org,Rivergate Library,Volunteer,true,2026-03-01
 | 3 | Drag the handle at the left of **Find and replace** below **Capitalize each word** with the mouse, then press Escape halfway through a second drag. | The first drag swaps them back; a blue line shows where the change lands. The cancelled drag changes nothing. |
 | 4 | Tab to a change's handle, press Space, press the down arrow, press Space. | A screen reader hears "Picked up", the new position, then "Moved". The change moves down one place. |
 | 5 | On a phone (or the browser's device view), press and hold a change's handle, then drag it. A quick swipe on the handle instead scrolls the page. | The change moves after the hold; the swipe only scrolls. |
-| 6 | Open **Super Transformer**, choose a text field and **Change With Steps**, add two steps and repeat step 2. | The steps move the same way. |
+| 6 | Open **Bulk Editor**, choose a text field and **Change With Steps**, add two steps and repeat step 2. | The steps move the same way. |
 
 **Cleanup:** leave the page without importing.
 
@@ -551,14 +551,14 @@ ana.rowe@example.org,Rivergate Library,Volunteer,true,2026-03-01
 | 3 | Press **Load Files**. | A progress line counts the files, then the panel says 2 files were saved. **Recent Loads** lists the job. |
 | 4 | Open contact A and contact B. | A's **Files** list shows **Pledge**; B's shows **b**. You own both. |
 | 5 | On B's file, upload a new version. Then in **Recent Loads** select **Undo Load**, type 2 and press **Delete the Files**. | The load is undone: **Pledge** is deleted; B's file is kept, and the job's run log counts it as kept. |
-| 6 | Open **Data Jobs** on Data Manager and filter by **Files imports**. | The job shows **Undone** with no Undo. |
+| 6 | Open **Job History** on Data Manager and filter by **Files imports**. | The job shows **Undone** with no Undo. |
 | 7 | Choose a zip whose manifest is inside a folder. | The panel says the zip has no manifest.csv at its top. |
 
 **Cleanup:** delete B's kept file.
 
 ## T-IMP-27: Use a Saved Map and Save as Map on Check Columns
 
-**Purpose:** Confirm Super Importer fills columns from a saved map and saves its columns as a map, keeping the rest of the step as it is. Setup detail: [Importing](../admin-guide/importing.md), [The Mapper and Saved Maps](../admin-guide/mapper.md).
+**Purpose:** Confirm Super Importer fills columns from a saved map and saves its columns as a map, keeping the rest of the step as it is. Setup detail: [Importing](../admin-guide/importing.md), [The Field Mapper and Saved Maps](../admin-guide/mapper.md).
 **Prerequisites:** admin; `import-test-1.csv`; a one-object template that loads **Contact**.
 
 | Step | Action | Expected result |
@@ -572,20 +572,3 @@ ana.rowe@example.org,Rivergate Library,Volunteer,true,2026-03-01
 | 7 | Open **Data Manager**, **Saved Maps**, open **Contact list**, change it and save. Re-open the template's import. | The template is unchanged: it kept its own copy. |
 
 **Cleanup:** Delete the **Contact list** map.
-
-## T-IMP-28: Check Columns Drawn by the Mapper
-
-**Purpose:** Confirm a one-object template's **Check Columns** step is drawn by the Mapper, that every choice made there is the one the table shows, and that the table stays the only view where the Mapper cannot do everything. Setup detail: [Importing](../admin-guide/importing.md), section 3, [The Mapper and Saved Maps](../admin-guide/mapper.md), section 5.
-**Prerequisites:** admin; `import-test-1.csv`; a one-object template that loads **Contact**; the People template.
-
-| Step | Action | Expected result |
-|---|---|---|
-| 1 | Start an import with the one-object Contact template and upload `import-test-1.csv`. | **Check Columns** shows the Mapper: the file's columns with their first values in **From**, the template's fields in **To**, and a **Preview**. **Show as Table** is above it. There is no **Matching** card and no **Always Use** or **When Blank, Use**. |
-| 2 | Note a field marked **Best Guess, Check It**, then select **Next**. | **Next** asks you to check the guesses first, as in the table. Press **Accept** on each and continue back to **Check Columns**. |
-| 3 | Drag the **Email** column onto **Description**. | **Description** now gets **Email**, and the field **Email** had is no longer filled: a column fills one field. |
-| 4 | On **Email**, select **Changes** and add **All lower case**. Tick **Empty cells clear the field (updates)**. | The sentence and the preview show the lower-case value. |
-| 5 | Select **Show as Table**. | The table shows the same choices: Email into Description with **All lower case** and empty cells clearing the field. **Show in the Mapper** switches back. |
-| 6 | In the Mapper, on a column no field uses, select **Create Field**. | Super Importer's **Create New Field** dialog opens for that column. Cancel it. |
-| 7 | Start an import with the People template and upload the file. | **Check Columns** shows the table only, with no **Show in the Mapper**. |
-
-**Cleanup:** none.

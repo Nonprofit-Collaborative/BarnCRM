@@ -7,10 +7,8 @@
 # source cannot merge until this has passed on its head commit. See docs/contributor-guide/ci.md,
 # "The org test gate".
 #
-# TWO MODES (Brandon, 2026-10-28): "I'd mostly like these initial tests to
-# be as fast as possible with an end-to-end test of the entire new version once a significant new
-# version's initial development is done and integrated. I don't want as much testing for all the
-# incremental changes."
+# TWO MODES: increments are tested as fast as possible, and a significant version gets one
+# end-to-end run once its development is done and integrated.
 #   (default) INCREMENTAL, for every landing batch, on one org (barn-sales). The staged deploy
 #             skips packages unchanged since the last deploy to that org, then the changed and
 #             affected test classes and the @IsTest(critical=true) classes run with
@@ -180,7 +178,7 @@ fi
 # WHY NO PERMISSION SET IS ASSIGNED. Every test runs inside System.runAs as a user that
 # TestUsers creates with the permission sets it needs (check-tests-run-as.py enforces it), so
 # the user running this script needs none of the BarnCRM, Giving or Mirror permission sets.
-# The gate used to assign BarnCRM_Admin and Giving_Admin first, which hid any test that still
+# The gate used to assign BarnCRM_Admin and Fundraising_Admin first, which hid any test that still
 # leaned on the running user's access; a subscriber or another administrator holds none of
 # them. Running without them makes the gate prove the suite is self-contained.
 

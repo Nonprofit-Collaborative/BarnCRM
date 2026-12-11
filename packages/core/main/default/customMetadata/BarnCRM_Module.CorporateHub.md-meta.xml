@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <label>BarnCRM Corporate Hub</label>
+  <label>Governance Hub</label>
   <protected>true</protected>
   <values>
     <field>Editions__c</field>
@@ -8,7 +8,7 @@
   </values>
   <values>
     <field>Package_Folder__c</field>
-    <value xsi:type="xsd:string">corporatehub</value>
+    <value xsi:type="xsd:string">core</value>
   </values>
   <values>
     <field>Install_Version_Id__c</field>
@@ -24,7 +24,7 @@
   </values>
   <values>
     <field>Staff_Tabs__c</field>
-    <value xsi:type="xsd:string">Corporate_Hub:Corporate Hub Home;Hub_Document__c;Compliance_Obligation__c;Agreement__c;Board__c;Board_Meeting__c;Processing_Activity__c;Data_Subject_Request__c;Data_Breach__c</value>
+    <value xsi:type="xsd:string">Governance_Hub:Governance Hub Home;Board__c;Board_Meeting__c</value>
   </values>
   <values>
     <field>Admin_Tabs__c</field>
@@ -36,18 +36,22 @@
   </values>
   <values>
     <field>Access_By_Permission_Set__c</field>
-    <value xsi:type="xsd:string">Corporate_Hub_Admin=BarnCRM_Admin</value>
+    <value xsi:type="xsd:string">Governance_Hub_Admin=BarnCRM_Admin</value>
   </values>
   <values>
     <field>Access_By_Role__c</field>
-    <value xsi:type="xsd:string">Corporate_Hub_Staff=Program_Staff,Fundraising_Staff;Corporate_Hub_Read_Only=Read_Only</value>
+    <value xsi:type="xsd:string">Governance_Hub_Staff=Team_Member,Fundraising_Staff_Group;Governance_Hub_Read_Only=Read_Only</value>
   </values>
   <values>
     <field>Extensions__c</field>
-    <value xsi:type="xsd:string">NightlyStepProvider: CorporateHubNightlyJobProvider; PortalActionExtension: CorporateHubPortalExtension</value>
+    <value xsi:type="xsd:string">NightlyStepProvider: CorporateHubNightlyJobProvider; PortalActionExtension: CorporateHubPortalExtension; RecordGlanceExtension: CorporateHubRecordGlanceExtension</value>
   </values>
   <values>
     <field>Beta__c</field>
     <value xsi:type="xsd:boolean">true</value>
+  </values>
+  <values>
+    <field>Activity_Layouts__c</field>
+    <value xsi:type="xsd:string">Data_Breach__c-Data Breach Layout;Data_Subject_Request__c-Data Subject Request Layout</value>
   </values>
 </CustomMetadata>

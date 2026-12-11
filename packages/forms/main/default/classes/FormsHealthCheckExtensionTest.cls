@@ -1,9 +1,9 @@
 /**
- * Public forms' Health Check: quiet
- * with no public form; with one, it reports a missing Site, a guest user without Forms Public
- * Guest (and gives it), and processing not scheduled (and schedules it).
+ * Public forms' Org Checkup: quiet with no public form; with one, it reports processing not
+ * scheduled (and schedules it), and tells Core's Site check it serves public pages with Forms
+ * Public Guest.
  */
-@IsTest(testFor='ApexClass:FormsHealthCheckExtension, ApexClass:FormsSites')
+@IsTest(testFor='ApexClass:FormsHealthCheckExtension')
 private class FormsHealthCheckExtensionTest {
 	@TestSetup
 	static void createTestUser() {
@@ -26,22 +26,28 @@ private class FormsHealthCheckExtensionTest {
 	@IsTest
 	static void quietWithNoPublicForm() {
 		System.runAs(admin()) {
-			FormsSites.testSites = new List<FormsSites.SiteInfo>();
+			PublicSites.setSitesForTest(new List<PublicSites.SiteInfo>());
 			FormsTestData.volunteerInterest();
-			Assert.isTrue(new FormsHealthCheckExtension().findings().isEmpty(), 'Nothing to say');
+			FormsHealthCheckExtension extension = new FormsHealthCheckExtension();
+			Assert.isTrue(extension.findings().isEmpty(), 'Nothing to say');
+			Assert.isFalse(extension.servesPublicPages(), 'No public page to serve');
 		}
 	}
 
 	@IsTest
-	static void aPublicFormWithNoSiteOrProcessingIsReportedAndFixed() {
+	static void aPublicFormWithNoProcessingIsReportedAndFixed() {
 		System.runAs(admin()) {
-			FormsSites.testSites = new List<FormsSites.SiteInfo>();
+			PublicSites.setSitesForTest(new List<PublicSites.SiteInfo>());
 			FormsTestData.publicVolunteerInterest(50);
 			FormsHealthCheckExtension extension = new FormsHealthCheckExtension();
 
 			Set<String> found = keys(extension.findings());
-			Assert.isTrue(found.contains('forms_public_no_site'), 'No Site: ' + found);
 			Assert.isTrue(found.contains(FormsHealthCheckExtension.FIX_SCHEDULE), 'Not scheduled: ' + found);
+			Assert.isTrue(extension.servesPublicPages(), 'A published public form needs a Site');
+			Assert.areEqual(FormsHealthCheckExtension.GUEST_PERMISSION_SET, extension.guestPermissionSet());
+			Assert.isNotNull(extension.fixLabel(FormsHealthCheckExtension.FIX_SCHEDULE), 'Labelled');
+			Assert.isNull(extension.fixLabel('other'), 'Not its key');
+			Assert.isNull(extension.runFix('other', new List<String>()), 'Not its key');
 
 			Test.startTest();
 			String done = extension.runFix(
@@ -55,40 +61,17 @@ private class FormsHealthCheckExtensionTest {
 	}
 
 	@IsTest
-	static void aGuestWithoutAccessIsGivenIt() {
+	static void theBuilderLinksAPublicFormOnEachSite() {
 		System.runAs(admin()) {
-			FormsSites.SiteInfo site = new FormsSites.SiteInfo();
+			PublicSites.SiteInfo site = new PublicSites.SiteInfo();
 			site.name = 'Zzforms Site';
-			site.guestUserId = UserInfo.getUserId();
 			site.url = 'https://zzforms.example.org';
-			FormsSites.testSites = new List<FormsSites.SiteInfo>{ site };
+			PublicSites.setSitesForTest(new List<PublicSites.SiteInfo>{ site });
 			Form__c form = FormsTestData.publicVolunteerInterest(50);
-			FormsHealthCheckExtension extension = new FormsHealthCheckExtension();
 
-			Assert.isTrue(keys(extension.findings()).contains(FormsHealthCheckExtension.FIX_GUEST), 'Reported');
 			Assert.areEqual(
-				new List<String>{ 'Zzforms Site' },
-				extension.fixScope(FormsHealthCheckExtension.FIX_GUEST),
-				'Names the Site'
-			);
-			// The fix assigns in user mode, which takes Assign Permission Sets: BarnCRM Access
-			// Manager declares it, the BarnCRM Admin role does not.
-			User assigner = TestUsers.withPermissionSets(
-				new List<String>{ 'BarnCRM_Admin', FormsTestData.ADMIN, 'BarnCRM_Access_Manager' }
-			);
-			System.runAs(assigner) {
-				extension.runFix(FormsHealthCheckExtension.FIX_GUEST, new List<String>{ 'Zzforms Site' });
-			}
-			Assert.isFalse(keys(extension.findings()).contains(FormsHealthCheckExtension.FIX_GUEST), 'Given');
-			Assert.isNotNull(extension.fixLabel(FormsHealthCheckExtension.FIX_GUEST), 'Labelled');
-			Assert.isNull(extension.fixLabel('other'), 'Not its key');
-			Assert.areEqual(
-				new List<String>{ 'https://zzforms.example.org' },
-				FormsSites.activeSiteUrls(),
-				'The Site address'
-			);
-			Assert.isTrue(
-				FormBuilderController.getBuilder(form.Id).publicLinks[0].endsWith(form.Id),
+				'https://zzforms.example.org' + FormsSites.pagePath() + '?form=' + form.Id,
+				FormBuilderController.getBuilder(form.Id).publicLinks[0],
 				'The builder links the form'
 			);
 		}

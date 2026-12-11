@@ -1,9 +1,10 @@
 /**
  * Webhooks in and data sent back (design Sections
  * 3.3 and 3.3a, F7, F13). The rules of the `webhook` trigger and its reply,
- * the token (made here, kept only as its hash), the receiver addresses on the org's Sites, the
- * Health Check of guest access, and the one check every address read from data passes before a
- * callout: fetch back and callback addresses (F4).
+ * the token (made here, kept only as its hash), the receiver addresses on the org's Sites (read
+ * by Core's `PublicSites`), whether any recipe receives webhooks (for Core's one Site check in
+ * Org Checkup), and the one check every address read from data passes before a callout: fetch
+ * back and callback addresses (F4).
  *
  * The receiver itself is `ConnectorWebhookRest`; its reads and its one write are in
  * `ConnectorRunStore`. Nothing here takes or returns a token except `newToken`, which shows it
@@ -14,8 +15,7 @@ public with sharing class ConnectorWebhooks {
 	/** `ConnectorWebhookRest`'s path under a Site's address, with the namespace once managed. */
 	public static final String RECEIVER_PATH = NamespaceUtil.restPath('barncrm/connector/v1/hook');
 	public static final String WEBHOOK = 'Webhook';
-	public static final String GUEST_SET = 'Connector_Webhook_Guest';
-	public static final String FIX_GUEST = 'connector_webhook_guest';
+	public static final String GUEST_SET = 'Integration_Builder_Webhook_Guest';
 	public static final Integer MAX_REPLY = 4000;
 	public static final Integer MAX_ECHO = 1000;
 	public static final String DEFAULT_REPLY = '{"received": true, "reference": "{reference}"}';
@@ -23,9 +23,6 @@ public with sharing class ConnectorWebhooks {
 	private static final Pattern FIELD_NAME = Pattern.compile('[A-Za-z0-9_.-]{1,100}');
 	private static final Pattern UNSAFE_QUERY = Pattern.compile('.*[\\s\\\\@#].*');
 
-	/** Sites a test reports, since a test cannot create one. */
-	@TestVisible
-	private static List<SiteInfo> testSites;
 	/** Named Credential addresses a test reports, by name. */
 	@TestVisible
 	private static Map<String, String> testEndpoints;
@@ -41,13 +38,6 @@ public with sharing class ConnectorWebhooks {
 			this.body = body;
 			this.contentType = contentType;
 		}
-	}
-
-	/** One active Salesforce Site: its guest user and secure address. */
-	public class SiteInfo {
-		public String name;
-		public Id guestUserId;
-		public String url;
 	}
 
 	/** The Webhook card of a recipe: never the token, which only `newToken` shows, once. */
@@ -140,7 +130,7 @@ public with sharing class ConnectorWebhooks {
 	}
 
 	/** Webhook Hourly Cap, 1 to 5,000; blank or out of range is 500. */
-	public static Integer hourlyCap(Connector_Recipe__c recipe) {
+	public static Integer hourlyCap(Integration_Builder_Recipe__c recipe) {
 		Decimal value = recipe?.Webhook_Hourly_Cap__c;
 		return value == null || value < 1 || value > 5000 ? 500 : value.intValue();
 	}
@@ -242,14 +232,12 @@ public with sharing class ConnectorWebhooks {
 	/** The recipe's Webhook card, for Connector viewers and admins. */
 	public static View view(Id recipeId) {
 		ConnectorRecipes.requireViewer();
-		Connector_Recipe__c row = recipe(recipeId);
+		Integration_Builder_Recipe__c row = recipe(recipeId);
 		View result = new View();
 		result.hasToken = String.isNotBlank(row.Webhook_Token_Hash__c);
 		result.hourlyCap = hourlyCap(row);
-		for (SiteInfo site : sites()) {
-			if (site.url != null) {
-				result.addresses.add(site.url + RECEIVER_PATH);
-			}
+		for (String url : PublicSites.activeSiteUrls()) {
+			result.addresses.add(url + RECEIVER_PATH);
 		}
 		return result;
 	}
@@ -260,10 +248,10 @@ public with sharing class ConnectorWebhooks {
 	 */
 	public static View newToken(Id recipeId) {
 		ConnectorConnections.requireManager();
-		Connector_Recipe__c row = recipe(recipeId);
+		Integration_Builder_Recipe__c row = recipe(recipeId);
 		String token = EncodingUtil.convertToHex(Crypto.generateAesKey(256));
 		Database.update(
-			new Connector_Recipe__c(Id = row.Id, Webhook_Token_Hash__c = hashOf(token)),
+			new Integration_Builder_Recipe__c(Id = row.Id, Webhook_Token_Hash__c = hashOf(token)),
 			AccessLevel.USER_MODE
 		);
 		View result = view(row.Id);
@@ -277,15 +265,18 @@ public with sharing class ConnectorWebhooks {
 		if (cap == null || cap < 1 || cap > 5000) {
 			throw new ConnectorConnections.ConnectorException(BarnHelp.text('Connector', 'Connector_Webhook_ErrorCap'));
 		}
-		Connector_Recipe__c row = recipe(recipeId);
-		Database.update(new Connector_Recipe__c(Id = row.Id, Webhook_Hourly_Cap__c = cap), AccessLevel.USER_MODE);
+		Integration_Builder_Recipe__c row = recipe(recipeId);
+		Database.update(
+			new Integration_Builder_Recipe__c(Id = row.Id, Webhook_Hourly_Cap__c = cap),
+			AccessLevel.USER_MODE
+		);
 		return view(row.Id);
 	}
 
-	private static Connector_Recipe__c recipe(Id recipeId) {
-		List<Connector_Recipe__c> rows = [
+	private static Integration_Builder_Recipe__c recipe(Id recipeId) {
+		List<Integration_Builder_Recipe__c> rows = [
 			SELECT Id, Webhook_Token_Hash__c, Webhook_Hourly_Cap__c
-			FROM Connector_Recipe__c
+			FROM Integration_Builder_Recipe__c
 			WHERE Id = :recipeId
 			WITH USER_MODE
 			LIMIT 1
@@ -297,147 +288,21 @@ public with sharing class ConnectorWebhooks {
 	}
 
 	// ---------------------------------------------------------------------------------------
-	// Sites and guest access (Health Check)
+	// The Site (Org Checkup)
 	// ---------------------------------------------------------------------------------------
 
 	/**
-	 * The active Salesforce Sites with their secure addresses. Experience Cloud sites are left
-	 * out. Setup records, read in system mode so a viewer without View Setup sees the
-	 * addresses.
+	 * Whether any published recipe receives webhooks, so a Site must serve the receiver: Core's
+	 * one Site check (`PublicSiteChecks`) asks through `ConnectorHealthCheckExtension`.
 	 */
-	public static List<SiteInfo> sites() {
-		if (testSites != null) {
-			return testSites;
-		}
-		List<Site> rows = [
-			SELECT Id, MasterLabel, GuestUserId
-			FROM Site
-			WHERE Status = 'Active' AND SiteType = 'Visualforce'
-			WITH SYSTEM_MODE
-			ORDER BY MasterLabel
-			LIMIT 50
-		];
-		Map<String, String> urls = new Map<String, String>();
-		Set<String> ids = new Set<String>();
-		for (Site row : rows) {
-			ids.add(String.valueOf(row.Id).left(15));
-			ids.add(String.valueOf(row.Id));
-		}
-		if (!rows.isEmpty()) {
-			for (SiteDetail detail : [
-				SELECT DurableId, SecureUrl
-				FROM SiteDetail
-				WHERE DurableId IN :ids
-				WITH SYSTEM_MODE
-			]) {
-				urls.put(detail.DurableId.left(15), detail.SecureUrl);
-			}
-		}
-		List<SiteInfo> found = new List<SiteInfo>();
-		for (Site row : rows) {
-			SiteInfo info = new SiteInfo();
-			info.name = row.MasterLabel;
-			info.guestUserId = row.GuestUserId;
-			String url = urls.get(String.valueOf(row.Id).left(15));
-			info.url = url == null ? null : url.removeEnd('/');
-			found.add(info);
-		}
-		return found;
-	}
-
-	/**
-	 * Health Check, while any published recipe receives webhooks: no active Site (warning), and
-	 * Sites whose guest user lacks the receiver's permission set (warning, with a fix).
-	 */
-	public static List<HealthCheckService.Finding> findings() {
-		List<HealthCheckService.Finding> found = new List<HealthCheckService.Finding>();
-		if (
-			[
+	public static Boolean receivesWebhooks() {
+		return [
 				SELECT COUNT()
-				FROM Connector_Recipe__c
+				FROM Integration_Builder_Recipe__c
 				WHERE Trigger_Kind__c = :WEBHOOK AND Status__c != :ConnectorRecipes.DRAFT
 				WITH SYSTEM_MODE
 				LIMIT 1
-			] == 0
-		) {
-			return found;
-		}
-		if (sites().isEmpty()) {
-			found.add(
-				new HealthCheckService.Finding(
-					'connector_webhook_no_site',
-					BarnHelp.text('Connector', 'Connector_Health_WebhookNoSite_Title'),
-					BarnHelp.text('Connector', 'Connector_Health_WebhookNoSite_Detail'),
-					HealthCheckService.SEVERITY_WARNING,
-					HealthCheckService.CATEGORY_SETTINGS
-				)
-			);
-		}
-		List<String> missing = sitesWithoutGuestAccess();
-		if (!missing.isEmpty()) {
-			found.add(
-				new HealthCheckService.Finding(
-						FIX_GUEST,
-						BarnHelp.text('Connector', 'Connector_Health_WebhookGuest_Title'),
-						BarnHelp.text(
-							'Connector',
-							'Connector_Health_WebhookGuest_Detail',
-							new List<Object>{ String.join(missing, ', ') }
-						),
-						HealthCheckService.SEVERITY_WARNING,
-						HealthCheckService.CATEGORY_SETTINGS
-					)
-					.withFix(
-						BarnHelp.text('Connector', 'Connector_Health_WebhookGuest_Fix'),
-						HealthCheckService.FIX_ACTION_PREFIX + FIX_GUEST
-					)
-			);
-		}
-		return found;
-	}
-
-	/** The names of active Sites whose guest user lacks the receiver's permission set. */
-	public static List<String> sitesWithoutGuestAccess() {
-		Set<Id> guests = new Set<Id>();
-		for (SiteInfo site : sites()) {
-			if (site.guestUserId != null) {
-				guests.add(site.guestUserId);
-			}
-		}
-		Set<Id> granted = new Set<Id>();
-		for (PermissionSetAssignment row : [
-			SELECT AssigneeId
-			FROM PermissionSetAssignment
-			WHERE PermissionSet.Name = :GUEST_SET AND AssigneeId IN :guests
-			WITH SYSTEM_MODE
-		]) {
-			granted.add(row.AssigneeId);
-		}
-		List<String> names = new List<String>();
-		for (SiteInfo site : sites()) {
-			if (site.guestUserId != null && !granted.contains(site.guestUserId)) {
-				names.add(site.name);
-			}
-		}
-		return names;
-	}
-
-	/** The fix: assigns the receiver's permission set to the named Sites' guest users, as the viewer. */
-	public static String grantGuestAccess(List<String> scope) {
-		Set<String> names = new Set<String>(scope == null ? new List<String>() : scope);
-		PermissionSet guestSet = SetupObjectSelector.permissionSet(GUEST_SET);
-		List<PermissionSetAssignment> added = new List<PermissionSetAssignment>();
-		for (SiteInfo site : sites()) {
-			if (guestSet != null && names.contains(site.name) && site.guestUserId != null) {
-				added.add(new PermissionSetAssignment(AssigneeId = site.guestUserId, PermissionSetId = guestSet.Id));
-			}
-		}
-		insert as user added;
-		return BarnHelp.text(
-			'Connector',
-			'Connector_Health_WebhookGuest_Done',
-			new List<Object>{ String.join(new List<String>(names), ', ') }
-		);
+			] > 0;
 	}
 
 	private static String text(Object value) {

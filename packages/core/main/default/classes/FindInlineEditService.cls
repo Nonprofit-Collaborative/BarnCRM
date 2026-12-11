@@ -102,7 +102,7 @@ public with sharing class FindInlineEditService {
 			}
 		}
 		if (!journal.isEmpty()) {
-			Import_Batch__c job = createJob(type, objectName, ids, summary);
+			Data_Job__c job = createJob(type, objectName, ids, summary);
 			ImportJournalService.write(job.Id, ImportJournalService.PHASE_COMMIT, journal);
 			summary.jobId = job.Id;
 		}
@@ -184,12 +184,7 @@ public with sharing class FindInlineEditService {
 	}
 
 	/** The data job that records one save, complete when it is written. */
-	private static Import_Batch__c createJob(
-		Schema.SObjectType type,
-		String objectName,
-		Set<Id> ids,
-		SaveSummary summary
-	) {
+	private static Data_Job__c createJob(Schema.SObjectType type, String objectName, Set<Id> ids, SaveSummary summary) {
 		Datetime now = Datetime.now();
 		List<Object> idList = new List<Object>();
 		for (Id recordId : ids) {
@@ -206,7 +201,7 @@ public with sharing class FindInlineEditService {
 				}
 			}
 		};
-		Import_Batch__c job = new Import_Batch__c(
+		Data_Job__c job = new Data_Job__c(
 			Operation__c = BulkUpdateService.OPERATION_UPDATE,
 			Operation_JSON__c = JSON.serialize(
 				new Map<String, Object>{

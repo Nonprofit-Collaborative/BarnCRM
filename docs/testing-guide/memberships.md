@@ -4,12 +4,12 @@ Scripts for the optional BarnCRM Memberships module: levels and access, dates fi
 
 Before you start: an org from [Before you test](before-you-test.md), with Core and Memberships deployed and the module turned on in Module Manager. Fundraising (T-MEM-04), Payments in test mode (T-MEM-06) and Portal Builder (T-MEM-07) are needed only for their scripts. To run the morning step at once: **Nightly Jobs**, **Memberships**, **Run Now**.
 
-## T-MEM-01: Levels, Benefits and Access
+## T-MEM-01: Levels and Access
 
-**Purpose:** confirm levels and benefits are set up by admins and read by staff.
+**Purpose:** confirm levels are set up by admins and read by staff.
 **Prerequisites:** an admin, a Team Member and a Read Only user.
-**Steps:** 1. As admin, add a level Family Gold, Dues 120, Term Months 12, Grace Days 30, with two benefits. 2. As Team Member, open it. 3. As Read Only, open the Memberships tab.
-**Expected:** 1. Saved; benefits listed on the level in sort order. 2. Read only; no New on levels. 3. Memberships readable, no New.
+**Steps:** 1. As admin, add a level Family Gold, Dues 120, Term Months 12, Grace Days 30, Benefits "Newsletter" and "Free admission" on two lines. 2. As Team Member, open it. 3. As Read Only, open the Memberships tab.
+**Expected:** 1. Saved, with both benefits on their own lines. 2. Read only, Benefits shown; no New on levels. 3. Memberships readable, no New.
 
 ## T-MEM-02: Dates Filled on Save
 
@@ -65,31 +65,17 @@ Before you start: an org from [Before you test](before-you-test.md), with Core a
 **Purpose:** confirm erasing a person clears their listing.
 **Prerequisites:** a member listed in the directory with notes on the membership.
 **Steps:** 1. Erase the person.
-**Expected:** 1. The membership stays; Listed in Directory off, Directory Location, Directory Bio and Notes blank. A member certification of the person stays, with Notes blank and each continuing credit's Activity blank.
+**Expected:** 1. The membership stays; Listed in Directory off, Directory Location, Directory Bio and Notes blank.
 
-## T-MEM-10: Certifications and Continuing Credits
-
-**Purpose:** confirm granting, credits and renewing a certification.
-**Prerequisites:** a Memberships Admin and a Memberships Staff user; a contact.
-**Steps:** 1. As the admin, create a Certification with Credits Required 10 and Valid Months 24. 2. As staff, create a Member Certification for the contact. 3. Press Grant. 4. Add a Continuing Credit of 6. 5. Add another of 4, then press Renew. 6. Press Revoke, then Grant.
-**Expected:** 2. Status Pending; the panel shows Grant only. 3. Active, Earned On today, Expires On 24 months on. 4. Credits toward renewal 6 of 10; no Renew, the panel says 6 earned, 10 needed. 5. Expires On moves 24 months past the old date; both credits Used; credits toward renewal 0 of 10. 6. Revoked, then Active again. A Memberships Read Only user sees the panel with no buttons.
-
-## T-MEM-12: Sample Data
+## T-MEM-10: Sample Data
 
 **Purpose:** confirm the Memberships sample data loads for the sample people and takes away only itself.
 **Prerequisites:** an admin; Core's sample data not yet loaded; one level and one membership of your own.
 **Steps:** 1. **BarnCRM Settings**, **Load Sample Data**, wait for it to finish. 2. Open **Memberships**, list the memberships and the levels. 3. Open Harper Garcia's membership. 4. **Remove Sample Data**.
-**Expected:** 1. The Sample Data card shows a **Memberships** count of `14`. 2. Five sample levels with benefits; memberships Current, Grace (one), Lapsed (two), Pending, Cancelled and Renewed, three of them due within a month, and one Lifetime with no end date. 3. A Current Family Member term that points to a Renewed earlier term. 4. Every sample level and membership is gone; your own level and membership stay.
+**Expected:** 1. The Sample Data card shows a **Memberships** count of `14`. 2. Five sample levels; memberships Current, Grace (one), Lapsed (two), Pending, Cancelled and Renewed, three of them due within a month, and one Lifetime with no end date. 3. A Current Family Member term that points to a Renewed earlier term. 4. Every sample level and membership is gone; your own level and membership stay.
 **Cleanup:** None.
 
-## T-MEM-11: Certification Expiry
-
-**Purpose:** confirm the nightly run expires certifications.
-**Prerequisites:** an Active member certification with Expires On set to yesterday (as an admin).
-**Steps:** 1. Wait for the next nightly run. 2. Open the member certification.
-**Expected:** 2. Status Expired. Renew is offered again once the credits are in.
-
-## T-MEM-13: Memberships Home
+## T-MEM-11: Memberships Home
 
 **Purpose:** confirm Memberships Home shows the figures and lists, the first-run steps and New Membership only for creators (Module Home pattern).
 **Prerequisites:** a Memberships Admin and a Memberships Read Only user; an org with no levels or memberships for step 1.
@@ -97,10 +83,18 @@ Before you start: an org from [Before you test](before-you-test.md), with Core a
 **Expected:** 1. **Memberships Home** is the first tab and shows **Set Up a Membership Level** with **New Membership Level**; no figures. 2. **Add Your First Member** with **New Membership**. 3. **Active Members** 3, **Expiring in 30 Days** 1 (listed under **Expiring Soon** with its End Date and a green **Current** badge), **In Grace Period** 1, **Renewals, Last 30 Days** 0 with **No Renewals in the Last 30 Days** and its next step. 4. **Renewals, Last 30 Days** 1, and the new term is listed under **Recent Renewals** with its Start Date; the renewed membership has left **Expiring Soon**. 5. The Memberships list opens. 6. Two figures per row; table rows stack with their column names. 7. The same figures and lists, no **New Membership**.
 **Cleanup:** delete the `Home Test` memberships and level.
 
-## T-MEM-14: The Org's Date for Every User
+## T-MEM-12: The Org's Date for Every User
 
 **Purpose:** confirm renewal and expiry use the organization's date, not the running user's.
 **Prerequisites:** a Team Member whose time zone (Settings, Personal Information) is at least 11 hours from the org's (**Setup**, **Company Information**), for example Pacific/Kiritimati when the org is in America; run it when that user's date differs from the org's (the org's late evening for a zone ahead). Two Current memberships: one ending on the org's today, one ending the org's yesterday; one Lapsed membership.
 **Steps:** 1. Run the Memberships step as that user (**Nightly Jobs**, **Memberships**, **Run Now**). 2. As that user, renew the Lapsed membership. 3. As that user, add a membership with only the level and a contact.
 **Expected:** 1. The one ending the org's today stays Current; the one ending the org's yesterday moves to Grace. 2. The new term starts on the org's today. 3. Start Date is the org's today and End Date is a year later less a day.
 **Cleanup:** Put the user's time zone back.
+
+## T-MEM-13: Membership at a Glance
+
+**Purpose:** confirm a member's page shows their membership in the BarnCRM Console app.
+**Prerequisites:** Memberships sample data loaded; a Memberships Staff user; a person with a Current membership and a later Pending one; a Read Only user without Memberships.
+**Steps:** 1. As staff, open the person in **BarnCRM Console**. 2. Open a sample organization with a Lapsed membership. 3. Open a person with no membership. 4. As the user without Memberships, open the first person.
+**Expected:** 1. **Membership at a Glance** shows **Level**, **Status** Current and **End Date** of the current term (not the Pending one). 2. The card shows its level, **Status** Lapsed and end date. 3. No card. 4. No card.
+**Cleanup:** None.

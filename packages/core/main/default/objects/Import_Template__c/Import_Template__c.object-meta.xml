@@ -4,7 +4,7 @@
   <description>
     A reusable mapping from the columns of a spreadsheet to the people, households and
     organizations they describe, with the rule that decides whether a row creates a record or
-    updates one. Canonical model Section 15.
+    updates one.
   </description>
   <enableActivities>false</enableActivities>
   <enableBulkApi>true</enableBulkApi>

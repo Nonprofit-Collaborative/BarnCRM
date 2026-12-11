@@ -5,7 +5,7 @@
         <categories>SuperTransform</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Super Transformer: saved lists card heading</shortDescription>
+        <shortDescription>Bulk Editor: saved lists card heading</shortDescription>
         <value>Saved Step Lists</value>
     </labels>
     <labels>
@@ -13,7 +13,7 @@
         <categories>SuperTransform</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Super Transformer: saved list picker label</shortDescription>
+        <shortDescription>Bulk Editor: saved list picker label</shortDescription>
         <value>Saved List</value>
     </labels>
     <labels>
@@ -21,7 +21,7 @@
         <categories>SuperTransform</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Super Transformer: saved list picker placeholder</shortDescription>
+        <shortDescription>Bulk Editor: saved list picker placeholder</shortDescription>
         <value>Choose a saved list</value>
     </labels>
     <labels>
@@ -29,7 +29,7 @@
         <categories>SuperTransform</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Super Transformer: load button</shortDescription>
+        <shortDescription>Bulk Editor: load button</shortDescription>
         <value>Load List</value>
     </labels>
     <labels>
@@ -37,7 +37,7 @@
         <categories>SuperTransform</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Super Transformer: list name input label</shortDescription>
+        <shortDescription>Bulk Editor: list name input label</shortDescription>
         <value>List Name</value>
     </labels>
     <labels>
@@ -45,7 +45,7 @@
         <categories>SuperTransform</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Super Transformer: save button</shortDescription>
+        <shortDescription>Bulk Editor: save button</shortDescription>
         <value>Save as New List</value>
     </labels>
     <labels>
@@ -53,7 +53,7 @@
         <categories>SuperTransform</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Super Transformer: rename button</shortDescription>
+        <shortDescription>Bulk Editor: rename button</shortDescription>
         <value>Rename List</value>
     </labels>
     <labels>
@@ -61,7 +61,7 @@
         <categories>SuperTransform</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Super Transformer: delete button</shortDescription>
+        <shortDescription>Bulk Editor: delete button</shortDescription>
         <value>Delete List</value>
     </labels>
     <labels>
@@ -69,7 +69,7 @@
         <categories>SuperTransform</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Super Transformer: action option, shipped steps for phone format</shortDescription>
+        <shortDescription>Bulk Editor: action option, shipped steps for phone format</shortDescription>
         <value>Format Phone Number</value>
     </labels>
     <labels>

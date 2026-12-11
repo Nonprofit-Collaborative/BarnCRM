@@ -7,8 +7,12 @@
     <value xsi:type="xsd:string">Nonprofit</value>
   </values>
   <values>
+    <field>Requires__c</field>
+    <value xsi:nil="true" />
+  </values>
+  <values>
     <field>Package_Folder__c</field>
-    <value xsi:type="xsd:string">funders</value>
+    <value xsi:type="xsd:string">nonprofit</value>
   </values>
   <values>
     <field>Install_Version_Id__c</field>
@@ -20,7 +24,7 @@
   </values>
   <values>
     <field>App_Name__c</field>
-    <value xsi:type="xsd:string">BarnCRM_Funders</value>
+    <value xsi:type="xsd:string">BarnCRM_Grants</value>
   </values>
   <values>
     <field>Staff_Tabs__c</field>
@@ -36,18 +40,26 @@
   </values>
   <values>
     <field>Access_By_Permission_Set__c</field>
-    <value xsi:type="xsd:string">Funders_Admin=BarnCRM_Admin</value>
+    <value xsi:type="xsd:string">Grants_Admin=BarnCRM_Admin</value>
   </values>
   <values>
     <field>Access_By_Role__c</field>
-    <value xsi:type="xsd:string">Funders_Staff=Program_Staff,Fundraising_Staff;Funders_Read_Only=Read_Only</value>
+    <value xsi:type="xsd:string">Grants_Staff=Team_Member,Fundraising_Staff_Group;Grants_Read_Only=Read_Only</value>
   </values>
   <values>
     <field>Extensions__c</field>
-    <value xsi:type="xsd:string">NightlyStepProvider: FundersNightlyJobProvider; HealthCheckExtension: FundersHealthCheckExtension</value>
+    <value xsi:type="xsd:string">NightlyStepProvider: FundersNightlyJobProvider; HealthCheckExtension: FundersHealthCheckExtension; RecordGlanceExtension: FundersRecordGlanceExtension; DocumentTemplateProvider: FundersDocumentTemplates</value>
   </values>
   <values>
     <field>Beta__c</field>
     <value xsi:type="xsd:boolean">true</value>
+  </values>
+  <values>
+    <field>Activity_Layouts__c</field>
+    <value xsi:type="xsd:string">Grant__c-Grant Layout;Grant_Requirement__c-Grant Requirement Layout</value>
+  </values>
+  <values>
+    <field>Logo__c</field>
+    <value xsi:type="xsd:string">BarnCRM_Patch_Funders_Logo</value>
   </values>
 </CustomMetadata>

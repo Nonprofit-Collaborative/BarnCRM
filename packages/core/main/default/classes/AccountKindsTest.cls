@@ -4,7 +4,9 @@
  *
  * The detection order is tested on injected candidates, so it does not depend on which
  * record types the test org has. The rest reads the org's own record types and holds in any
- * shape: with none to offer, the answer is No record type (Master).
+ * shape: with none of its own, the answer is Core's own BarnCRM Organization. No record type
+ * (Master) works only where that is deactivated too, a shape the tests inject
+ * (AccountKindsTestData.useNoRecordType).
  */
 @IsTest(testFor='ApexClass:AccountKinds')
 private class AccountKindsTest {
@@ -26,12 +28,26 @@ private class AccountKindsTest {
 	}
 
 	@IsTest
-	static void noCandidateMeansNoRecordType() {
+	static void noCandidateMeansCoresOwnRecordTypeElseNoRecordType() {
 		System.runAs(TestUsers.admin()) {
 			Assert.areEqual(
 				AccountKinds.NO_RECORD_TYPE,
 				AccountKinds.rank(new List<AccountKinds.Candidate>()),
-				'An org with no Account record type to offer uses No record type.'
+				'Ranking no candidate gives No record type.'
+			);
+			AccountKinds.candidatesOverride = new List<AccountKinds.Candidate>();
+			Assert.areEqual(
+				AccountKinds.SHIPPED_RECORD_TYPE,
+				AccountKinds.detectOrganizationRecordType(),
+				'An org with no Account record type of its own uses Core\'s own.'
+			);
+			AccountKinds.reset();
+			AccountKinds.candidatesOverride = new List<AccountKinds.Candidate>();
+			AccountKinds.shippedActiveOverride = false;
+			Assert.areEqual(
+				AccountKinds.NO_RECORD_TYPE,
+				AccountKinds.detectOrganizationRecordType(),
+				'With Core\'s own deactivated too, No record type.'
 			);
 		}
 	}
@@ -101,8 +117,8 @@ private class AccountKindsTest {
 	}
 
 	/**
-	 * Core's own BarnCRM Organization is never a candidate, so detection never
-	 * picks it; it is offered only without a candidate, and stays in force once chosen.
+	 * Core's own BarnCRM Organization is never a candidate: detection picks it, and the setting
+	 * offers it, only without a candidate, and it stays in force once chosen.
 	 */
 	@IsTest
 	static void theShippedRecordTypeIsOfferedOnlyWhereTheOrgHasNoneAndStaysOnceChosen() {
@@ -116,6 +132,11 @@ private class AccountKindsTest {
 			}
 			Boolean hasOwn = !AccountKinds.candidateRecordTypes().isEmpty();
 			Assert.areEqual(!hasOwn, offered.contains(shipped), 'Offered only without one');
+			Assert.areEqual(
+				!hasOwn,
+				AccountKinds.detectOrganizationRecordType() == shipped,
+				'Detected only without one'
+			);
 			Schema.RecordTypeInfo own = Schema.SObjectType.Account.getRecordTypeInfosByDeveloperName().get(shipped);
 			Assert.isNotNull(own, 'Core ships the record type');
 			Assert.isTrue(own.isActive(), 'Shipped active');
@@ -145,7 +166,7 @@ private class AccountKindsTest {
 	@IsTest
 	static void storedNoRecordTypeMakesAccountsWithoutOneOrganizations() {
 		System.runAs(TestUsers.admin()) {
-			store(AccountKinds.NO_RECORD_TYPE);
+			AccountKindsTestData.useNoRecordType();
 
 			Assert.areEqual(AccountKinds.NO_RECORD_TYPE, AccountKinds.organizationRecordTypeName(), 'Stored wins.');
 			Assert.isNull(AccountKinds.organizationRecordTypeId(), 'A new organization gets no record type.');
@@ -169,7 +190,11 @@ private class AccountKindsTest {
 		System.runAs(TestUsers.admin()) {
 			List<Schema.RecordTypeInfo> offered = AccountKinds.candidateRecordTypes();
 			if (offered.isEmpty()) {
-				Assert.areEqual(AccountKinds.NO_RECORD_TYPE, AccountKinds.organizationRecordTypeName(), 'None.');
+				Assert.areEqual(
+					AccountKinds.SHIPPED_RECORD_TYPE,
+					AccountKinds.organizationRecordTypeName(),
+					'None of its own: Core\'s own.'
+				);
 				return;
 			}
 			Schema.RecordTypeInfo chosen = offered[offered.size() - 1];
@@ -189,14 +214,26 @@ private class AccountKindsTest {
 
 	/**
 	 * Whatever this org's record types and the test user's profile, the test data leaves a
-	 * record type for organizations the user can save, so tests pass on any org shape.
+	 * record type for organizations the user can save, so tests pass on any org shape. It
+	 * starts from a stored No record type, which the platform refuses for a user who can use
+	 * another record type, such as Core's own that every BarnCRM role gives.
 	 */
 	@IsTest
 	static void testDataLeavesARecordTypeTheUserCanUse() {
 		System.runAs(TestUsers.admin()) {
+			store(AccountKinds.NO_RECORD_TYPE);
 			AccountKindsTestData.useRecordTypeTheUserCanUse();
 
 			Assert.isTrue(AccountKinds.organizationRecordTypeUsable(), 'Usable now.');
+			Schema.RecordTypeInfo shipped = Schema.SObjectType.Account.getRecordTypeInfosByDeveloperName()
+				.get(AccountKinds.SHIPPED_RECORD_TYPE);
+			if (shipped != null && shipped.isAvailable()) {
+				Assert.areNotEqual(
+					AccountKinds.NO_RECORD_TYPE,
+					AccountKinds.organizationRecordTypeName(),
+					'Never No record type for a user who can use another record type.'
+				);
+			}
 			Account organization = AccountKindsTestData.organization('Zztest Usable Org');
 			insert organization;
 			Account read = [
@@ -206,6 +243,42 @@ private class AccountKindsTest {
 				WITH SYSTEM_MODE
 			];
 			Assert.isTrue(AccountKinds.isOrganization(read.RecordTypeId), 'And what it creates is an organization.');
+		}
+	}
+
+	/**
+	 * No record type the test data put in force for one user (a class's static block runs as the
+	 * deploying user) is decided again for the next: a test user who can use Core's own record
+	 * type gets it, since the platform refuses No record type for them.
+	 */
+	@IsTest
+	static void testDataDecidesAgainAfterPuttingNoRecordTypeInForce() {
+		System.runAs(TestUsers.admin()) {
+			// A user who can use none of the record types in force: Core's own read as deactivated,
+			// and the org's own one unusable.
+			AccountKinds.shippedActiveOverride = false;
+			AccountKinds.candidatesOverride = new List<AccountKinds.Candidate>{
+				candidate('Zztest_Business_Rt3', 'Zztest Business', false)
+			};
+			AccountKinds.usableOverride = false;
+			AccountKindsTestData.useRecordTypeTheUserCanUse();
+			if (!AccountKinds.NO_RECORD_TYPE.equalsIgnoreCase(AccountKinds.organizationRecordTypeName())) {
+				// This org gives the test user a record type of its own, so No record type never applies.
+				return;
+			}
+
+			AccountKindsTestData.useRecordTypeTheUserCanUse();
+
+			Schema.RecordTypeInfo shipped = Schema.SObjectType.Account.getRecordTypeInfosByDeveloperName()
+				.get(AccountKinds.SHIPPED_RECORD_TYPE);
+			if (shipped != null && shipped.isActive() && shipped.isAvailable()) {
+				Assert.areEqual(
+					AccountKinds.SHIPPED_RECORD_TYPE,
+					AccountKinds.organizationRecordTypeName(),
+					'Core\'s own record type replaces No record type for a user who can use it.'
+				);
+			}
+			Assert.isTrue(AccountKinds.organizationRecordTypeUsable(), 'Usable by this user.');
 		}
 	}
 
@@ -247,14 +320,14 @@ private class AccountKindsTest {
 	}
 
 	/**
-	 * With No record type stored, an account saved without one and an account saved with the
+	 * With No record type in force, an account saved without one and an account saved with the
 	 * master record type Id are read the same way by the formula field and by AccountKinds.
-	 * The org's own stored value is never read: this test stores its own.
+	 * The org's own stored value is never read: this test puts in its own.
 	 */
 	@IsTest
 	static void noRecordTypeAgreesBetweenTheFieldAndTheResolver() {
 		System.runAs(TestUsers.admin()) {
-			store(AccountKinds.NO_RECORD_TYPE);
+			AccountKindsTestData.useNoRecordType();
 			Id masterId;
 			for (Schema.RecordTypeInfo info : Schema.SObjectType.Account.getRecordTypeInfos()) {
 				if (info.isMaster()) {
@@ -284,12 +357,18 @@ private class AccountKindsTest {
 				WHERE Id IN :accounts
 				WITH SYSTEM_MODE
 			]) {
+				Schema.RecordTypeInfo info = read.RecordTypeId == null ? null : byId.get(read.RecordTypeId);
+				if (read.Id == blank.Id && info != null && !info.isMaster()) {
+					// Saved under the user's default record type instead (a profile that gives
+					// one, as in a person account org): not the No record type shape, and the
+					// field reads the org's stored choice, not this test's.
+					continue;
+				}
 				Assert.areEqual(
 					AccountKinds.isOrganization(read.RecordTypeId),
 					read.Is_Organization_Account__c,
 					'The field and the resolver agree for ' + read.Name + '.'
 				);
-				Schema.RecordTypeInfo info = read.RecordTypeId == null ? null : byId.get(read.RecordTypeId);
 				if (read.Id == household.Id) {
 					Assert.isFalse(read.Is_Organization_Account__c, 'A household never is.');
 				} else if (info == null || info.isMaster()) {
@@ -319,23 +398,25 @@ private class AccountKindsTest {
 				'The stale value is replaced by the detected one.'
 			);
 			Assert.isTrue(
-				AccountKinds.NO_RECORD_TYPE.equals(stored) || AccountKinds.isCandidate(stored),
+				AccountKinds.SHIPPED_RECORD_TYPE.equals(stored) || AccountKinds.isCandidate(stored),
 				'What is stored now is usable, so the field and the resolver agree.'
 			);
 		}
 	}
 
+	/** Without a candidate, install stores Core's own record type, and never replaces it. */
 	@IsTest
 	static void installStoresTheDetectedValueOnceAndNeverOverwrites() {
 		System.runAs(TestUsers.admin()) {
+			store('No_Such_Record_Type_Rt6');
 			AccountKinds.candidatesOverride = new List<AccountKinds.Candidate>();
 
 			Test.startTest();
 			AccountKinds.storeDetectedIfBlank();
 			Assert.areEqual(
-				AccountKinds.NO_RECORD_TYPE,
+				AccountKinds.SHIPPED_RECORD_TYPE,
 				SettingsService.coreText('Organization_Record_Type__c'),
-				'Blank is filled with the detected value.'
+				'A value that is not usable is filled with the detected one.'
 			);
 			AccountKinds.reset();
 			AccountKinds.candidatesOverride = new List<AccountKinds.Candidate>();
@@ -343,7 +424,7 @@ private class AccountKindsTest {
 			Test.stopTest();
 
 			Assert.areEqual(
-				AccountKinds.NO_RECORD_TYPE,
+				AccountKinds.SHIPPED_RECORD_TYPE,
 				SettingsService.coreText('Organization_Record_Type__c'),
 				'A usable stored value is never overwritten.'
 			);
@@ -351,44 +432,67 @@ private class AccountKindsTest {
 	}
 
 	@IsTest
-	static void noRecordTypeIsAllowedOnlyWithoutACandidate() {
+	static void noRecordTypeIsAllowedOnlyWithoutACandidateOrCoresOwn() {
 		System.runAs(TestUsers.admin()) {
 			AccountKinds.candidatesOverride = new List<AccountKinds.Candidate>();
-			Assert.isTrue(AccountKinds.noRecordTypeAllowed(), 'No candidate: it works.');
+			Assert.isFalse(AccountKinds.noRecordTypeAllowed(), 'Core\'s own active: it never does.');
+			AccountKinds.shippedActiveOverride = false;
+			Assert.isTrue(AccountKinds.noRecordTypeAllowed(), 'No candidate and Core\'s own inactive: it works.');
 			AccountKinds.candidatesOverride = new List<AccountKinds.Candidate>{
 				candidate('Business', 'Business', false)
 			};
 			Assert.isFalse(AccountKinds.noRecordTypeAllowed(), 'A candidate: it never does.');
 			AccountKinds.reset();
-			Assert.areEqual(
-				AccountKinds.candidateRecordTypes().isEmpty(),
+			Assert.isFalse(
 				AccountKinds.noRecordTypeAllowed(),
-				'In this org, it follows its own record types.'
+				'In this org Core\'s own record type is active, so it never does.'
 			);
 		}
 	}
 
 	/**
-	 * A stored No record type in an org with a candidate is stale: the next install stores the
-	 * detected candidate. In an org with none it stays. The org's own stored value is not read.
+	 * A stored No record type where it cannot work is stale: it reads as the detected record
+	 * type, and the next install stores that, a candidate or with none Core's own. The org's own
+	 * stored value is not read.
 	 */
 	@IsTest
-	static void installReplacesNoRecordTypeWhereACandidateExists() {
+	static void installReplacesNoRecordTypeWhereItCannotWork() {
 		System.runAs(TestUsers.admin()) {
 			store(AccountKinds.NO_RECORD_TYPE);
 			Boolean hasCandidate = !AccountKinds.candidateRecordTypes().isEmpty();
+			String inForce = AccountKinds.organizationRecordTypeName();
 
 			Test.startTest();
 			AccountKinds.storeDetectedIfBlank();
 			Test.stopTest();
 
 			String stored = SettingsService.coreText('Organization_Record_Type__c');
+			Assert.areEqual(AccountKinds.detectOrganizationRecordType(), inForce, 'Read as the detected one.');
+			Assert.areEqual(AccountKinds.detectOrganizationRecordType(), stored, 'Replaced by the detected one.');
 			if (hasCandidate) {
 				Assert.isTrue(AccountKinds.isCandidate(stored), 'A candidate replaced it.');
-				Assert.areEqual(AccountKinds.detectOrganizationRecordType(), stored, 'The detected one.');
 			} else {
-				Assert.areEqual(AccountKinds.NO_RECORD_TYPE, stored, 'Kept where it works.');
+				Assert.areEqual(AccountKinds.SHIPPED_RECORD_TYPE, stored, 'Core\'s own replaced it.');
 			}
+		}
+	}
+
+	/** Where No record type works, a stored one is in force and install keeps it. */
+	@IsTest
+	static void installKeepsNoRecordTypeWhereItWorks() {
+		System.runAs(TestUsers.admin()) {
+			AccountKindsTestData.useNoRecordType();
+
+			Test.startTest();
+			AccountKinds.storeDetectedIfBlank();
+			Test.stopTest();
+
+			Assert.areEqual(
+				AccountKinds.NO_RECORD_TYPE,
+				SettingsService.coreText('Organization_Record_Type__c'),
+				'Kept where it works.'
+			);
+			Assert.areEqual(AccountKinds.NO_RECORD_TYPE, AccountKinds.organizationRecordTypeName(), 'In force.');
 		}
 	}
 }

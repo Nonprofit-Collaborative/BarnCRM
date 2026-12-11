@@ -106,7 +106,8 @@ public with sharing class DuplicateScanBatch implements Database.Batchable<SObje
 	}
 
 	/**
-	 * One chunk: ask the rules, then the match sources, then similar names (people only), keep what is new and
+	 * One chunk: ask the rules, then the match sources, then each installed module's pair source
+	 * (`DuplicatePairSource`, such as similar names for people), keep what is new and
 	 * actionable, write it down. The rules' pairs come first, so a pair both found is written
 	 * once, as the rule's.
 	 */
@@ -121,7 +122,7 @@ public with sharing class DuplicateScanBatch implements Database.Batchable<SObje
 			DuplicateService.matchesFor(recordIds)
 		);
 		found.addAll(MatchSourceService.pairsFor(recordIds));
-		found.addAll(FuzzyPairing.pairsFor(recordIds));
+		found.addAll(sourcedPairs(recordIds));
 		List<DuplicateService.Pair> candidates = DuplicateService.pairsToRecord(
 			found,
 			DuplicateService.pairsAlreadySuggested(new Set<Id>(recordIds))
@@ -130,6 +131,27 @@ public with sharing class DuplicateScanBatch implements Database.Batchable<SObje
 			DuplicateService.withoutDismissed(DuplicateService.actionablePairs(candidates)),
 			ruleIdsByName
 		);
+	}
+
+	/**
+	 * The pairs every installed `DuplicatePairSource` finds among these records, in catalog
+	 * order. A source that fails is logged and counted as a failed source, and the chunk goes on.
+	 */
+	@TestVisible
+	private static List<DuplicateService.Pair> sourcedPairs(List<Id> recordIds) {
+		List<DuplicateService.Pair> found = new List<DuplicateService.Pair>();
+		for (Object source : ModuleExtensions.all(DuplicatePairSource.class)) {
+			try {
+				List<DuplicateService.Pair> pairs = ((DuplicatePairSource) source).pairsFor(recordIds);
+				if (pairs != null) {
+					found.addAll(pairs);
+				}
+			} catch (Exception failed) {
+				ErrorLogger.log(failed, 'DuplicateScanBatch.sourcedPairs');
+				DuplicateService.failureCount++;
+			}
+		}
+		return found;
 	}
 
 	/**

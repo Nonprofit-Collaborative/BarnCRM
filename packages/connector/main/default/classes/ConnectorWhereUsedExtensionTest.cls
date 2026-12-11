@@ -51,7 +51,7 @@ private class ConnectorWhereUsedExtensionTest {
 				new List<String>{ BarnHelp.text('Connector', 'Connector_WhereUsed_Step', new List<Object>{ 'look' }) },
 				email[0].getParts()
 			);
-			Assert.isTrue(email[0].getEditTab().endsWith('Super_Connector'));
+			Assert.isTrue(email[0].getEditTab().endsWith('Integration_Builder'));
 			Assert.isTrue(phone.isEmpty());
 			Assert.areEqual(1, title.size(), 'A Record Change trigger that filters on the field is listed.');
 			Assert.areEqual('Watches Titles', title[0].getName());
@@ -66,7 +66,10 @@ private class ConnectorWhereUsedExtensionTest {
 				mapUsers[0].getParts()
 			);
 			Assert.isTrue(unused.isEmpty());
-			Assert.isInstanceOfType(WhereUsedExtensions.findAll().get('Connector'), ConnectorWhereUsedExtension.class);
+			Assert.isInstanceOfType(
+				ModuleExtensions.forModule(WhereUsedExtension.class, 'Connector'),
+				ConnectorWhereUsedExtension.class
+			);
 		}
 	}
 }

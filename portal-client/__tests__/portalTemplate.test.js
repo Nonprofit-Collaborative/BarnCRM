@@ -61,7 +61,7 @@ describe('checkTemplate', () => {
       kind: 'catalog',
       object: 'Event_Attendee__c',
       fields: [{ field: 'Badge_Name__c' }, { field: 'Starts__c' }],
-      where: [{ field: 'Networking_Opt_In__c', op: 'equals', value: true }],
+      where: [{ field: 'Listed__c', op: 'equals', value: true }],
       personScope: scope,
       calendar: { title: 'Badge_Name__c', start: 'Starts__c' },
       download: true

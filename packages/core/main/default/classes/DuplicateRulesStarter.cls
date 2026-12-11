@@ -1,6 +1,5 @@
 /**
- * Duplicate Rules Starter (ADR "Duplicate Rules Starter and report subscriptions
- * through the org connection"): creates or repairs BarnCRM's recommended matching and duplicate
+ * Duplicate Rules Starter: creates or repairs BarnCRM's recommended matching and duplicate
  * rules for people and households through the org connection. Only rules named
  * `BarnCRM_...` are ever written; the org's own rules are listed and left as they are.
  */

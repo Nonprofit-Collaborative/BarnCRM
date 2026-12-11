@@ -27,6 +27,14 @@
     <value xsi:type="xsd:string">General</value>
   </values>
   <values>
+    <field>Group__c</field>
+    <value xsi:type="xsd:string">Organization</value>
+  </values>
+  <values>
+    <field>Box__c</field>
+    <value xsi:type="xsd:string">Nightly Jobs</value>
+  </values>
+  <values>
     <field>Settings_Object__c</field>
     <value xsi:type="xsd:string">BarnCRM_Settings__c</value>
   </values>

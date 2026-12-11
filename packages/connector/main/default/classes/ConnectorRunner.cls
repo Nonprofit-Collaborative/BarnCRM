@@ -1,5 +1,5 @@
 /**
- * The runner chains of BarnCRM Connector, one per lane (design Sections 3.2, 3.7 and 4). A lane's start event trigger calls `start`, so the job runs as
+ * The runner chains of BarnCRM Integration Builder, one per lane (design Sections 3.2, 3.7 and 4). A lane's start event trigger calls `start`, so the job runs as
  * that lane's identity (the Automated Process user, or the integration user), never as the person
  * who pressed Run Now; asynchronous Apex keeps that identity in every job it chains. Each
  * job runs the runs taken for it (Running, `ConnectorRunStore.claim`) until the transaction nears
@@ -90,21 +90,21 @@ public with sharing class ConnectorRunner implements Queueable, Database.AllowsC
 
 	/** Runs each run in turn and saves them all once the transaction is done with callouts. */
 	@TestVisible
-	private static void process(List<Connector_Run__c> runs, Guard guard) {
+	private static void process(List<Integration_Builder_Run__c> runs, Guard guard) {
 		ConnectorStepRunner.Budget budget = new ConnectorStepRunner.Budget();
-		List<Connector_Run__c> touched = new List<Connector_Run__c>();
+		List<Integration_Builder_Run__c> touched = new List<Integration_Builder_Run__c>();
 		Map<Id, Datetime> lastRuns = new Map<Id, Datetime>();
 		List<String> failures = new List<String>();
 		List<Id> failedRuns = new List<Id>();
 		ConnectorAppPoll polls = new ConnectorAppPoll();
 		ConnectorRunStore.loadRecipes(runs);
-		for (Connector_Run__c run : runs) {
+		for (Integration_Builder_Run__c run : runs) {
 			if (budget.low()) {
 				break;
 			}
 			guard.current = run.Id;
 			guard.begun.add(run.Id);
-			Connector_Run__c result;
+			Integration_Builder_Run__c result;
 			if (ConnectorAppPoll.isPoll(run)) {
 				// An App Poll's poll run: spent once its items are found.
 				result = polls.poll(run, budget);
@@ -135,9 +135,12 @@ public with sharing class ConnectorRunner implements Queueable, Database.AllowsC
 		ErrorLogger.logMessages(paused, 'ConnectorRunner', ErrorLogger.SEVERITY_ERROR);
 	}
 
-	private static Connector_Run__c runOne(Connector_Run__c run, ConnectorStepRunner.Budget budget) {
+	private static Integration_Builder_Run__c runOne(
+		Integration_Builder_Run__c run,
+		ConnectorStepRunner.Budget budget
+	) {
 		ConnectorStepRunner steps = new ConnectorStepRunner(run, budget);
-		Connector_Run__c result;
+		Integration_Builder_Run__c result;
 		try {
 			result = run.Ran_As__c == ConnectorRecipes.RUN_AS_SYSTEM
 				? ConnectorRunStore.runInSystemMode(steps)
@@ -160,8 +163,8 @@ public with sharing class ConnectorRunner implements Queueable, Database.AllowsC
 	 * later when the app's `Retry-After` says so, at most a day; Test runs never wait.
 	 */
 	@TestVisible
-	private static Connector_Run__c waitIfPassing(
-		Connector_Run__c run,
+	private static Integration_Builder_Run__c waitIfPassing(
+		Integration_Builder_Run__c run,
 		ConnectorStepRunner.StepFailureException passing
 	) {
 		Integer made = run.Attempt__c == null ? 0 : run.Attempt__c.intValue();
@@ -187,7 +190,7 @@ public with sharing class ConnectorRunner implements Queueable, Database.AllowsC
 	 * One Error Log entry per failed run: the recipe, the step and the plain message,
 	 * never a request, header or response (F7).
 	 */
-	private static String failureText(Connector_Run__c run) {
+	private static String failureText(Integration_Builder_Run__c run) {
 		return BarnHelp.text(
 			'Connector',
 			'Connector_Log_RunFailed',

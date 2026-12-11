@@ -5,7 +5,7 @@
  * Every read answers an empty question with an empty answer and no query. The native Nonprofit
  * Cloud probes are shown on an org that is said to have the object but cannot query it, which
  * is the shape a licence or permission gap produces: a probe that cannot run must read as "the
- * accounts are dependent" for the delete guard and as "unknown" for Health Check, never as
+ * accounts are dependent" for the delete guard and as "unknown" for Org Checkup, never as
  * "nothing there". Stating the describe also makes those probes fail, so the
  * answers hold in an org that really has the objects (Nonprofit Cloud, Contacts to Multiple
  * Accounts on), and the stated-rows check states an empty describe so no real probe runs.
@@ -246,7 +246,7 @@ private class HouseholdSelectorTest {
 
 			Assert.isNull(
 				collisions,
-				'Health Check decides what to say about unknown, so the selector does not say zero'
+				'Org Checkup decides what to say about unknown, so the selector does not say zero'
 			);
 		}
 	}

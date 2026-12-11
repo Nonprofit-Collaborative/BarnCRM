@@ -4,7 +4,7 @@ import tabApiNames from '@salesforce/apex/NamespaceUtil.tabApiNames';
  * Packaged tab names as the org needs them. Once the namespace is set every packaged tab
  * carries its prefix, and Lightning components never build that name themselves
  * (dynamic-apex.md section 4): Apex qualifies it and this module remembers the answer for the
- * page. Components name a tab as written (`Find`) and open it with `tabPageReference`.
+ * page. Components name a tab as written (`Record_Finder`) and open it with `tabPageReference`.
  */
 const known = new Map();
 

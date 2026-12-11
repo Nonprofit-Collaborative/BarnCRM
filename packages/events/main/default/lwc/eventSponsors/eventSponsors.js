@@ -3,8 +3,7 @@ import { createRecord, deleteRecord, updateRecord } from 'lightning/uiRecordApi'
 import { ShowToastEvent } from 'lightning/platformShowToastEvent';
 import getSponsors from '@salesforce/apex/EventSponsorsController.getSponsors';
 import addSponsor from '@salesforce/apex/EventSponsorsController.addSponsor';
-import getLeads from '@salesforce/apex/EventSponsorsController.getLeads';
-import { downloadCsv, format, messageFrom } from 'c/findCsv';
+import { format, messageFrom } from 'c/findCsv';
 import { helpText, isHelpLoaded, loadHelp } from 'c/barnHelpText';
 import EventRecordModal from 'c/eventRecordModal';
 import LEVEL from '@salesforce/schema/Sponsorship_Level__c';
@@ -22,6 +21,8 @@ import LEVEL_DELIVERABLES from '@salesforce/schema/Sponsorship_Level__c.Delivera
 import SPONSOR_STATUS from '@salesforce/schema/Event_Sponsor__c.Status__c';
 import SPONSOR_LEVEL from '@salesforce/schema/Event_Sponsor__c.Level__c';
 import SPONSOR_AMOUNT from '@salesforce/schema/Event_Sponsor__c.Amount__c';
+import SPONSOR_TYPE from '@salesforce/schema/Event_Sponsor__c.Type__c';
+import SPONSOR_RECEIVED from '@salesforce/schema/Event_Sponsor__c.Received__c';
 import SPONSOR_CONTACT from '@salesforce/schema/Event_Sponsor__c.Contact__c';
 import SPONSOR_BOOTH from '@salesforce/schema/Event_Sponsor__c.Booth__c';
 import SPONSOR_LINKED_RECORD from '@salesforce/schema/Event_Sponsor__c.Linked_Record_Id__c';
@@ -54,9 +55,11 @@ const LEVEL_FIELDS = [
 const SPONSOR_FIELDS = [
   'Name',
   ...[
+    SPONSOR_TYPE,
     SPONSOR_STATUS,
     SPONSOR_LEVEL,
     SPONSOR_AMOUNT,
+    SPONSOR_RECEIVED,
     SPONSOR_CONTACT,
     SPONSOR_BOOTH,
     SPONSOR_LINKED_RECORD,
@@ -215,13 +218,13 @@ export default class EventSponsors extends LightningElement {
           label: helpText('Events', 'Events_Sponsors_AddDeliverable')
         });
       }
-      items.push({ value: 'leads', label: helpText('Events', 'Events_Sponsors_DownloadLeads') });
       items.push({ value: 'remove', label: REMOVE });
       return {
         ...sponsor,
         href: sponsor.accountId ? `/lightning/r/${sponsor.accountId}/view` : null,
         statusWord: sponsorWord(sponsor.status),
         amountText: money(sponsor.amount),
+        receivedText: money(sponsor.received),
         progress: progressText(sponsor.deliverables),
         linkedText: linkedText(sponsor),
         menuLabel: format(ACTIONS_FOR, sponsor.name),
@@ -309,8 +312,6 @@ export default class EventSponsors extends LightningElement {
       };
     } else if (value === 'remove') {
       this.confirmRemoveSponsor(sponsor);
-    } else if (value === 'leads') {
-      this.downloadLeads(sponsor);
     } else {
       this.editRecord('sponsor', sponsor);
     }
@@ -379,30 +380,6 @@ export default class EventSponsors extends LightningElement {
     });
     if (saved) {
       await this.load();
-    }
-  }
-
-  /** The sponsor's leads as a CSV file, only attendees who shared their details. */
-  async downloadLeads(sponsor) {
-    try {
-      const leads = await getLeads({ sponsorId: sponsor.id });
-      if (!leads.rows.length) {
-        this.dispatchEvent(
-          new ShowToastEvent({
-            title: helpText('Events', 'Events_Sponsors_NoLeads', sponsor.name),
-            variant: 'info'
-          })
-        );
-        return;
-      }
-      downloadCsv(`${sponsor.name} leads`, leads.columns, leads.rows);
-    } catch (error) {
-      this.dispatchEvent(
-        new ShowToastEvent({
-          title: messageFrom(error, helpText('Events', 'Events_Sponsors_LoadFailed')),
-          variant: 'error'
-        })
-      );
     }
   }
 

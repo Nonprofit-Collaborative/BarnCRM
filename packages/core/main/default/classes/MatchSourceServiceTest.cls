@@ -535,7 +535,7 @@ private class MatchSourceServiceTest {
 				MatchSourceSelector.cappedLookups >= 2,
 				'Each capped lookup is counted: ' + MatchSourceSelector.cappedLookups
 			);
-			// Only this source's warnings: where a module (Contact Point Sync) gives the people
+			// Only this source's warnings: where an org gives the people
 			// Individuals, the lookup of who holds them reaches the lowered cap and warns too.
 			List<Error_Log__c> logged = new List<Error_Log__c>();
 			for (Error_Log__c entry : [

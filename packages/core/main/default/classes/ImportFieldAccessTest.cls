@@ -14,7 +14,7 @@ private class ImportFieldAccessTest {
 	}
 
 	private static Import_Template__c template;
-	private static Import_Batch__c batch;
+	private static Data_Job__c batch;
 
 	/** A field BarnCRM Admin does not grant, standing for any the importer cannot write. */
 	private static final String UNGRANTED_ATTRIBUTE = 'AssistantName';

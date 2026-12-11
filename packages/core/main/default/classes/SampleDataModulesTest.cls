@@ -1,8 +1,8 @@
 /**
  * Tests the module extension point of the sample data loader.
  *
- * Core cannot compile against a module package, so the real implementation (Giving) cannot
- * be referenced here. The tests inject stub modules through the @TestVisible override and
+ * Core cannot compile against a module package, so a module's real set (a JSON file Core loads)
+ * is not assumed here. The tests inject stub modules through the @TestVisible override and
  * assert what Core does with them: it starts the first one, it starts the one after a named
  * module, and it asks each of them for its own count and its own removal.
  */
@@ -11,42 +11,6 @@ private class SampleDataModulesTest {
 	@TestSetup
 	static void createTestUser() {
 		TestUsers.adminWithInstalledModules();
-	}
-
-	/** Stands in for the Sample Data package, which Core cannot compile against. */
-	private class StubHost implements SampleDataHost {
-		private final StubStages removeStages = new StubStages();
-		private Integer finishedCalls = 0;
-
-		public void load() {
-			// Nothing to load: the tests check only what Core hands to the host.
-		}
-
-		public SampleDataStages coreRemoveStages() {
-			return removeStages;
-		}
-
-		public void notifyLoadFinished() {
-			finishedCalls++;
-		}
-	}
-
-	private class StubStages implements SampleDataStages {
-		public String name() {
-			return 'Stub stages';
-		}
-
-		public Integer stageCount() {
-			return 1;
-		}
-
-		public void runStage(Integer stage) {
-			// One empty stage.
-		}
-
-		public void finish() {
-			// Nothing follows.
-		}
 	}
 
 	private class StubModule implements SampleDataModule {
@@ -182,14 +146,13 @@ private class SampleDataModulesTest {
 			RollupEngineExtensions.noneForTest = true;
 			StubModule only = new StubModule('Only', 3);
 			SampleDataModules.moduleOverride = new List<SampleDataModule>{ only };
-			StubHost host = new StubHost();
-			SampleDataModules.hostOverride = host;
+			SettingsService.setForTest('Job_Notifications__c', true);
 
 			Test.startTest();
 			SampleDataModules.startAfter('Only');
 			Test.stopTest();
 
-			System.assertEquals(1, host.finishedCalls, 'the host says the whole load is in');
+			System.assertEquals(1, JobNotifier.sentNotices().size(), 'the loader says the whole load is in');
 			System.assertEquals(
 				0,
 				[SELECT COUNT() FROM Error_Log__c],
@@ -236,8 +199,6 @@ private class SampleDataModulesTest {
 			StubModule first = new StubModule('First', 3);
 			StubModule second = new StubModule('Second', 5);
 			SampleDataModules.moduleOverride = new List<SampleDataModule>{ first, second };
-			StubHost host = new StubHost();
-			SampleDataModules.hostOverride = host;
 
 			SampleDataModules.removeAfter('Second');
 			System.assertEquals(1, first.removeCalls, 'the module before the named one goes next');
@@ -249,19 +210,9 @@ private class SampleDataModulesTest {
 
 			System.assertEquals(1, SampleDataStageBatch.started.size(), 'Core\'s removal starts');
 			System.assert(
-				SampleDataStageBatch.started[0] === host.removeStages,
-				'after the first module, the batch is Core\'s own removal stages, from the host'
+				SampleDataStageBatch.started[0] instanceof SampleDataRemoveStages,
+				'after the first module, the batch is Core\'s own removal stages'
 			);
-		}
-	}
-
-	@IsTest
-	static void theHostIsTheSampleDataPackagesWhenThereIsOne() {
-		System.runAs(TestUsers.adminWithInstalledModules()) {
-			StubHost host = new StubHost();
-			SampleDataModules.hostOverride = host;
-
-			System.assert(SampleDataModules.requireHost() === host, 'the package host loads the set');
 		}
 	}
 
@@ -297,37 +248,6 @@ private class SampleDataModulesTest {
 	}
 
 	@IsTest
-	static void aClassOfTheWrongShapeIsLeftOutAndLogged() {
-		System.runAs(TestUsers.adminWithInstalledModules()) {
-			// A real class with a no-argument constructor that is not a SampleDataModule.
-			SampleDataModule module = SampleDataModules.resolve('SampleDataModules');
-			Test.getEventBus().deliver();
-
-			System.assertEquals(null, module, 'only a class that implements the interface is used');
-			System.assertEquals(
-				1,
-				[SELECT COUNT() FROM Error_Log__c WHERE Context__c = 'SampleDataModules.resolve'],
-				'a module shipped in the wrong shape is written to the Error Log'
-			);
-		}
-	}
-
-	@IsTest
-	static void aModuleThatIsNotInstalledIsNotAnError() {
-		System.runAs(TestUsers.adminWithInstalledModules()) {
-			SampleDataModule module = SampleDataModules.resolve('NoSuchSampleDataModuleFu3');
-			Test.getEventBus().deliver();
-
-			System.assertEquals(null, module, 'a module that is not installed contributes nothing');
-			System.assertEquals(
-				0,
-				[SELECT COUNT() FROM Error_Log__c WHERE Context__c = 'SampleDataModules.resolve'],
-				'an org without the module is the ordinary case, not an error'
-			);
-		}
-	}
-
-	@IsTest
 	static void installedModulesAreLookedUpOncePerTransaction() {
 		System.runAs(TestUsers.adminWithInstalledModules()) {
 			List<SampleDataModule> first = SampleDataModules.installed();
@@ -337,6 +257,53 @@ private class SampleDataModulesTest {
 			for (Integer index = 0; index < first.size(); index++) {
 				System.assert(first[index] === second[index], 'the cached instance is reused');
 			}
+		}
+	}
+
+	private static Set<String> installedNames() {
+		Set<String> names = new Set<String>();
+		for (SampleDataModule module : SampleDataModules.installed()) {
+			names.add(module.moduleName());
+		}
+		return names;
+	}
+
+	@IsTest
+	static void governanceHubSampleDataLoadsOnlyWhileTheFeatureIsOn() {
+		System.runAs(TestUsers.adminWithInstalledModules()) {
+			TestSettings.onlySwitchOn(FeatureSwitchService.GOVERNANCE_HUB);
+			Set<String> whileOn = installedNames();
+			TestSettings.onlySwitchOn(null);
+			Set<String> whileOff = installedNames();
+
+			System.assert(FeatureSwitchService.isOn(FeatureSwitchService.GOVERNANCE_HUB) == false, 'the switch is off');
+			System.assert(whileOn.contains('CorporateHub'), 'with Governance Hub on, its set loads: ' + whileOn);
+			System.assert(!whileOff.contains('CorporateHub'), 'with it off, its set is left out: ' + whileOff);
+			System.assert(whileOff.contains('Core'), 'Core\'s own set still loads: ' + whileOff);
+		}
+	}
+
+	@IsTest
+	static void governanceHubSampleDataIsRemovedWhileTheFeatureIsOff() {
+		System.runAs(TestUsers.adminWithInstalledModules()) {
+			TestSettings.onlySwitchOn(null);
+
+			Set<String> removed = new Set<String>();
+			for (SampleDataModule module : SampleDataModules.present()) {
+				removed.add(module.moduleName());
+			}
+			Set<String> counted = new Set<String>();
+			for (SampleDataModules.ModuleCount count : SampleDataModules.counts()) {
+				counted.add(count.name);
+			}
+
+			Assert.isFalse(FeatureSwitchService.isOn(FeatureSwitchService.GOVERNANCE_HUB), 'The switch is off');
+			Assert.isTrue(removed.contains('CorporateHub'), 'The removal still visits its set: ' + removed);
+			Assert.isTrue(removed.contains('Core'), 'And Core\'s own: ' + removed);
+			Assert.isFalse(
+				counted.contains('CorporateHub'),
+				'With no records of its own, the status card leaves the set out while it is off: ' + counted
+			);
 		}
 	}
 }

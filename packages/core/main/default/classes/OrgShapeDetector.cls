@@ -1,6 +1,6 @@
 /**
  * Reports what is installed in this org, so that BarnCRM can recommend a coexistence
- * mode and Health Check can tell an administrator what it found.
+ * mode and Org Checkup can tell an administrator what it found.
  *
  *
  * Detection is not dependency. Every package, Person Account, and Industries name used here
@@ -28,7 +28,7 @@ public with sharing class OrgShapeDetector {
 	/**
 	 * What one org looks like. Every flag is answerable from a describe call except
 	 * platformEncryptionPossible, which is deliberately null: Shield Platform Encryption
-	 * cannot be detected reliably from inside a managed package, so Health Check says so
+	 * cannot be detected reliably from inside a managed package, so Org Checkup says so
 	 * rather than guessing.
 	 */
 	@NamespaceAccessible
@@ -58,7 +58,7 @@ public with sharing class OrgShapeDetector {
 
 		/**
 		 * How many native households were counted, or null when the count could not be made.
-		 * Null is the honest answer to an unanswerable question, and Health Check says so
+		 * Null is the honest answer to an unanswerable question, and Org Checkup says so
 		 * rather than showing a zero it does not have.
 		 */
 		@AuraEnabled
@@ -87,23 +87,18 @@ public with sharing class OrgShapeDetector {
 		}
 
 		// For other packages: an `@AuraEnabled` field cannot also be `@NamespaceAccessible`.
-		@NamespaceAccessible
 		public Boolean getHasNpsp() {
 			return hasNpsp;
 		}
-		@NamespaceAccessible
 		public Boolean getHasPersonAccounts() {
 			return hasPersonAccounts;
 		}
-		@NamespaceAccessible
 		public Boolean getHasIndustriesNonprofit() {
 			return hasIndustriesNonprofit;
 		}
-		@NamespaceAccessible
 		public Boolean getHasSalesCloudObjects() {
 			return hasSalesCloudObjects;
 		}
-		@NamespaceAccessible
 		public Boolean getIsMultiCurrency() {
 			return isMultiCurrency;
 		}
@@ -111,7 +106,6 @@ public with sharing class OrgShapeDetector {
 		public Boolean getHasNativeHouseholdGroups() {
 			return hasNativeHouseholdGroups;
 		}
-		@NamespaceAccessible
 		public Integer getNativeHouseholdGroupCount() {
 			return nativeHouseholdGroupCount;
 		}
@@ -314,20 +308,17 @@ public with sharing class OrgShapeDetector {
 	}
 
 	/**
-	 * The coexistence mode this org shape calls for. Nonprofit Cloud
-	 * wins over NPSP: an org with both is a Nonprofit Cloud org that also has the older
-	 * package in it. A mode named after a product is recommended only where that product is
-	 * detected, so an org with Person
-	 * Accounts and neither product is Standalone; its people still get junction membership
-	 * (CoexistenceService.withMembership).
+	 * Which other product this org shape is run next to. Nonprofit Cloud wins over NPSP: an
+	 * org with both is a Nonprofit Cloud org that also has the older package in it. A product
+	 * is named only where it is detected, so an org with Person Accounts and neither product is
+	 * Standalone; its people still get junction membership
+	 * (CoexistenceService.membershipDetectionWouldChoose).
 	 */
-	@NamespaceAccessible
 	public static String recommendedCoexistenceMode() {
 		return recommendedCoexistenceMode(detect());
 	}
 
-	/** The same rule for a given shape, so the Setup Assistant can ask it of its own. */
-	@NamespaceAccessible
+	/** The same rule for a given shape, so Getting Started can ask it of its own. */
 	public static String recommendedCoexistenceMode(OrgShape shape) {
 		if (shape != null && shape.hasIndustriesNonprofit == true) {
 			return CoexistenceService.MODE_NONPROFIT_CLOUD;

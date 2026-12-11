@@ -1,12 +1,12 @@
 /**
- * Dana, the Connector admin, builds, tests, publishes and runs recipes on Super Connector, and
- * Sam, who holds only BarnCRM Connector Viewer, sees them and their runs. Publishing is Dana's alone, System needs her confirmation and
+ * Dana, the Connector admin, builds, tests, publishes and runs recipes on Integration Builder, and
+ * Sam, who holds only BarnCRM Integration Builder Viewer, sees them and their runs. Publishing is Dana's alone, System needs her confirmation and
  * records who chose it, and a BarnCRM Automation recipe is refused when its identity could not
  * write what its maps write.
  */
 @IsTest(testFor='ApexClass:ConnectorRecipesController, ApexClass:ConnectorRecipes, ApexClass:ConnectorIdentity')
 private class ConnectorRecipesControllerTest {
-	private static final String VIEWER_SET = 'Connector_Viewer';
+	private static final String VIEWER_SET = 'Integration_Builder_Viewer';
 	private static final String STOP_STEPS = '[{"id":"end","kind":"stop","outcome":"Succeeded"}]';
 
 	@TestSetup
@@ -193,7 +193,7 @@ private class ConnectorRecipesControllerTest {
 			Assert.areEqual(UserInfo.getName(), chosen.runAsChosenBy, 'Who chose System is recorded.');
 			Assert.isNotNull(chosen.runAsChosenAt);
 			Assert.areEqual(ConnectorRunStore.ACTIVE, published.status);
-			Assert.areEqual(1, findings.size(), 'Health Check lists System recipes.');
+			Assert.areEqual(1, findings.size(), 'Org Checkup lists System recipes.');
 			Assert.areEqual('connector_system_recipes', findings[0].getKey());
 			Assert.isTrue(findings[0].getDetail().contains('Make Contacts'));
 		}
@@ -238,13 +238,13 @@ private class ConnectorRecipesControllerTest {
 	@IsTest
 	static void aTestRunsTheDraftAndAFailedRunIsRetried() {
 		System.runAs(admin()) {
-			Connector_Recipe__c recipe = ConnectorRecipeTestData.recipe(
+			Integration_Builder_Recipe__c recipe = ConnectorRecipeTestData.recipe(
 				'Retry Me',
 				ConnectorRecipeTestData.document('[{"id":"end","kind":"stop","outcome":"Failed","message":"No"}]'),
 				true,
 				ConnectorRecipes.RUN_AS_AUTOMATION
 			);
-			Connector_Run__c failed = ConnectorRecipeTestData.queuedRun(recipe, '{}', false);
+			Integration_Builder_Run__c failed = ConnectorRecipeTestData.queuedRun(recipe, '{}', false);
 			ConnectorRecipeTestData.runAll(failed.Id);
 
 			Test.startTest();
@@ -344,7 +344,8 @@ private class ConnectorRecipesControllerTest {
 	/** A well-formed Id no recipe or run holds. */
 	private static Id gone() {
 		return Id.valueOf(
-			Connector_Recipe__c.SObjectType.getDescribe(SObjectDescribeOptions.DEFERRED).getKeyPrefix() + '000000000001'
+			Integration_Builder_Recipe__c.SObjectType.getDescribe(SObjectDescribeOptions.DEFERRED).getKeyPrefix() +
+			'000000000001'
 		);
 	}
 
@@ -448,7 +449,7 @@ private class ConnectorRecipesControllerTest {
 				Assert.areEqual(
 					BarnHelp.text('Connector', 'Connector_Error_NoManage'),
 					refused.get(action),
-					action + ' needs Manage BarnCRM Connector.'
+					action + ' needs Manage BarnCRM Integration Builder.'
 				);
 			}
 			Assert.isNull(runsOfGone, 'A viewer reads Run History, here of a recipe with none.');
@@ -555,7 +556,7 @@ private class ConnectorRecipesControllerTest {
 			Assert.isTrue(exported.contains('Plain Stop'), 'The file carries the recipe.');
 			Assert.areEqual(
 				0,
-				[SELECT COUNT() FROM Connector_Recipe__c WHERE Id = :saved.id WITH SYSTEM_MODE],
+				[SELECT COUNT() FROM Integration_Builder_Recipe__c WHERE Id = :saved.id WITH SYSTEM_MODE],
 				'Delete removes it.'
 			);
 		}
@@ -609,12 +610,11 @@ private class ConnectorRecipesControllerTest {
 			ConnectorIdentity.Choice core = choiceNamed(access, 'BarnCRM_Admin');
 			Assert.isNotNull(core, 'BarnCRM Admin is offered.');
 			Assert.isTrue(core.picked, 'And ticked to start.');
-			Assert.isNull(choiceNamed(access, 'Connector_Viewer'), 'Connector sets are never offered.');
+			Assert.isNull(choiceNamed(access, 'Integration_Builder_Viewer'), 'Connector sets are never offered.');
 			for (ConnectorIdentity.Choice choice : access.choices) {
 				Assert.areEqual(
 					choice.name == 'BarnCRM_Admin' ||
 					(choice.name.endsWith('_Admin') &&
-					choice.name != 'BarnCRM_App_Admin_Console' &&
 					choice.name != 'BarnCRM_Metadata_Admin' &&
 					choice.name != ConnectorConnections.ADMIN_SET),
 					choice.picked,

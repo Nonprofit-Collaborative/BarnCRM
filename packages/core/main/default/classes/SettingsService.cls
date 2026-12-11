@@ -7,7 +7,7 @@
  * `coreText`, `coreFlag` or `coreNumber`, and a module with `text`, `flag`, `number` or
  * `getValue`. Core run state is not a setting: its keys are rows of `SettingsState`.
  *
- * Every module registered in `Setting_Module__mdt` keeps its settings in the same store
+ * Every module keeps its settings in the same store, in the group its Setting Definition rows name
  * (`ModuleSettings`). Every write is validated against the shipped rows and is audited as a
  * Setting Change record, once the save is deployed.
  */
@@ -34,15 +34,14 @@ public with sharing class SettingsService {
 	/**
 	 * The Core text settings that hold less than the store's 255 characters, by key in lower
 	 * case: what each one's printed and matched uses take (the organization address on receipts
-	 * and letters, a record type or edition name). Every other text setting holds 255.
+	 * and letters, a record type name). Every other text setting holds 255.
 	 */
 	private static final Map<String, Integer> TEXT_LIMITS = new Map<String, Integer>{
 		'organization_city__c' => 40,
 		'organization_country__c' => 80,
 		'organization_postal_code__c' => 20,
 		'organization_state__c' => 80,
-		'organization_record_type__c' => 80,
-		'suite__c' => 20
+		'organization_record_type__c' => 80
 	};
 
 	private static Map<String, Setting_Definition__mdt> cachedCoreDefinitions;
@@ -287,7 +286,7 @@ public with sharing class SettingsService {
 	/**
 	 * Marks a package's setup as run (`ModuleSetups.markRan`) once the settings it saved are in
 	 * effect: at once when nothing is waiting to be sent, else when the collected deployment
-	 * succeeds. So a refused save (a Beta install before its Setup switch is on) leaves the setup to Health Check's Finish Setup.
+	 * succeeds. So a refused save (a Beta install before its Setup switch is on) leaves the setup to Org Checkup's Finish Setup.
 	 */
 	public static void markRanWhenSaved(String moduleKey) {
 		if (collected == null || collected.isEmpty()) {
@@ -441,13 +440,10 @@ public with sharing class SettingsService {
 
 	/**
 	 * The Core settings whose blank means "nobody has chosen yet", so they ship no default
-	 * (CoexistenceService reads a blank coexistence mode as unconfirmed and a blank membership
-	 * mode as the only one detection may change). Coexistence mode is still shown with the
-	 * recommended mode selected (see `getEffectiveValue`), nothing stored. The membership mode
-	 * is shown as stored here: `SettingsController.toSetting` shows `householdMembershipMode()`
-	 * for a blank one, display only. Lower-case keys.
+	 * (CoexistenceService reads a blank membership mode as the only one detection may change).
+	 * The membership mode is shown as stored here: `SettingsController.toSetting` shows
+	 * `householdMembershipMode()` for a blank one, display only. Lower-case keys.
 	 */
-	private static final String COEXISTENCE_FIELD = 'coexistence_mode__c';
 	private static final Set<String> SHOWN_AS_STORED = new Set<String>{ 'household_membership_mode__c' };
 	/**
 	 * Text settings that show the org's My Domain address while blank, as `object.field` in
@@ -466,9 +462,7 @@ public with sharing class SettingsService {
 	 *
 	 * Picklist, Number and Text rows are filled in (a setting shows its default until changed,
 	 * never an empty box; every reader treats a blank in these as the default). A checkbox is
-	 * never blank (it shows its default). Coexistence mode,
-	 * whose stored blank means "not confirmed", is shown as the mode detection recommends;
-	 * the stored value stays blank until somebody saves it. A row in `SHOWN_AS_STORED` is shown
+	 * never blank (it shows its default). A row in `SHOWN_AS_STORED` is shown
 	 * as stored. A SetupValue row never comes here: Setup holds its value and it has no default
 	 * of BarnCRM's, so `SettingsController.toSetting` reads it first and returns.
 	 */
@@ -494,9 +488,6 @@ public with sharing class SettingsService {
 		if (!fillable) {
 			// A Core checkbox nothing saved shows its shipped default.
 			return coreDefault(name);
-		}
-		if (COEXISTENCE_FIELD.equals(name)) {
-			return OrgShapeDetector.recommendedCoexistenceMode();
 		}
 		if (SHOWN_AS_STORED.contains(name)) {
 			return stored;
@@ -537,8 +528,8 @@ public with sharing class SettingsService {
 	}
 
 	/**
-	 * Saves the given values in the named settings group: Core's, or a module's registered in
-	 * `Setting_Module__mdt`. One deployment.
+	 * Saves the given values in the named settings group: Core's, or the one a module's Setting
+	 * Definition rows name. One deployment.
 	 */
 	@NamespaceAccessible
 	public static void saveValues(String settingsObject, Map<String, Object> values) {
@@ -563,7 +554,7 @@ public with sharing class SettingsService {
 	}
 
 	/**
-	 * Saves the package's own bookkeeping, such as how far the setup checklist has got, in one
+	 * Saves the package's own bookkeeping, such as how far Getting Started has got, in one
 	 * write and with no audit row. A checklist click is not a settings change, and
 	 * auditing it pushed real changes out of the Recent changes list.
 	 */
@@ -652,8 +643,31 @@ public with sharing class SettingsService {
 		if (!changed.isEmpty()) {
 			refuseIfAddressWouldBeIncomplete(changed);
 		}
-		SettingsState.put(state);
-		sendStoreChanges(changes, audit, null);
+		// A Core switch saved from the console or Getting Started brings its automations and
+		// setup with it (`FeatureSwitchService.apply`), as the person saving. Those are record
+		// writes, so the store save is held, read back, and sent after them (mixed DML).
+		Map<String, Boolean> switches = requireDefinition
+			? FeatureSwitchService.changing(changed)
+			: new Map<String, Boolean>();
+		if (switches.isEmpty()) {
+			SettingsState.put(state);
+			sendStoreChanges(changes, audit, null);
+			return;
+		}
+		try {
+			FeatureSwitchService.refuseIfBlocked(switches);
+		} catch (FeatureSwitchService.FeatureBlockedException blocked) {
+			throw new SettingsException(blocked.getMessage());
+		}
+		collectSaves();
+		try {
+			SettingsState.put(state);
+			sendStoreChanges(changes, audit, null);
+			FeatureSwitchService.apply(switches);
+			sendCollected();
+		} finally {
+			stopCollecting();
+		}
 	}
 
 	/**
@@ -820,16 +834,22 @@ public with sharing class SettingsService {
 
 	/**
 	 * What a Core save does once its deployment has succeeded (SettingValueDeployCallback): the
-	 * apps and account tabs people see follow their settings, brand sharing
-	 * follows either brand switch, the seasonal job follows its switch, the rollup
+	 * account tabs people see follow their setting, the seasonal job follows its switch, the rollup
 	 * engine hears of every change, and organization flags follow the organization
-	 * record type.
+	 * record type. A module turned on in the Module Manager, and Governance Hub, Rollup Builder or
+	 * Payments turned on, give their permission sets to BarnCRM's roles, Governance Hub's admin
+	 * sets also to `savedBy`; turning household upkeep on gives a household to everyone added
+	 * while it was off, and turning Rollup Builder on drains its waiting queue and recalculates
+	 * every rollup. These wait for the deployment because each job reads the switch it follows.
+	 *
+	 * @param savedBy the person who saved, or null
 	 */
-	public static void afterSaved(List<SettingStore.Change> changes) {
+	public static void afterSaved(List<SettingStore.Change> changes, Id savedBy) {
 		clearCaches();
 		// Each change's settings group and key: `Group.Key`, or a bare name (read as Core's).
 		Map<String, Set<String>> keysByObject = new Map<String, Set<String>>();
 		Map<String, String> jsonByKey = new Map<String, String>();
+		List<String> modulesOn = new List<String>();
 		for (SettingStore.Change change : changes) {
 			String settingName = change.settingName == null ? change.name : change.settingName;
 			String objectName = settingName.contains('.') ? settingName.substringBefore('.') : CORE_SETTINGS_OBJECT;
@@ -840,13 +860,42 @@ public with sharing class SettingsService {
 			keysByObject.get(objectName).add(key);
 			if (objectName.equalsIgnoreCase(CORE_SETTINGS_OBJECT)) {
 				jsonByKey.put(key.toLowerCase(), change.json);
+				if (key.equalsIgnoreCase('Modules_Turned_Off__c')) {
+					modulesOn.addAll(modulesTurnedOn(change.oldText, change.newText));
+				}
 			}
 		}
-		if (jsonByKey.containsKey('account_tabs__c')) {
+		String installerKey = null;
+		if (jsonByKey.get('governance_hub_enabled__c') == 'true') {
+			installerKey = CorporateHubPostInstall.MODULE_KEY;
+			modulesOn.add(installerKey);
+		}
+		Boolean rollupsOn = jsonByKey.get('rollup_builder_enabled__c') == 'true';
+		if (rollupsOn) {
+			modulesOn.add(RollupService.MODULE_NAME);
+		}
+		if (
+			jsonByKey.get('payments_enabled__c') == 'true' && FeatureSwitchService.isOn(FeatureSwitchService.PAYMENTS)
+		) {
+			modulesOn.add(PaymentsPostInstall.MODULE_KEY);
+		}
+		// One queued job for the tabs and the modules: this transaction may not queue many.
+		Boolean tabs = jsonByKey.containsKey('account_tabs__c');
+		if (!modulesOn.isEmpty()) {
+			ModuleAccessSyncs.requestWalk(tabs, modulesOn, installerKey, savedBy);
+		} else if (tabs) {
 			TabAccessService.requestSync();
 		}
-		if (jsonByKey.containsKey('brand_visibility__c') || jsonByKey.containsKey('brand_management__c')) {
-			BrandShareJob.requestFull();
+		if (jsonByKey.get('households_enabled__c') == 'true') {
+			HouseholdCatchUpBatch.enqueue();
+		}
+		if (rollupsOn) {
+			try {
+				RollupService.catchUpAfterTurnedOn();
+			} catch (Exception busy) {
+				// Logged; the nightly run and Recalculate all catch up later.
+				ErrorLogger.log(busy, 'RollupService.catchUpAfterTurnedOn');
+			}
 		}
 		if (jsonByKey.containsKey('organization_record_type__c')) {
 			try {
@@ -862,6 +911,23 @@ public with sharing class SettingsService {
 		for (String objectName : keysByObject.keySet()) {
 			notifyRollupEngine(objectName, keysByObject.get(objectName));
 		}
+	}
+
+	/**
+	 * The catalog keys of the modules with access sets that a save of Modules Turned Off took off
+	 * the list: listed in the old value, not in the new one.
+	 */
+	private static List<String> modulesTurnedOn(String oldText, String newText) {
+		String wasOff = (',' + oldText + ',').toLowerCase().deleteWhitespace();
+		String isOff = (',' + newText + ',').toLowerCase().deleteWhitespace();
+		List<String> keys = new List<String>();
+		for (String key : ModuleExtensions.modulesWithAccess()) {
+			String listed = ',' + key.toLowerCase() + ',';
+			if (wasOff.contains(listed) && !isOff.contains(listed)) {
+				keys.add(key);
+			}
+		}
+		return keys;
 	}
 
 	private static final String TYPE_HIDDEN = 'Hidden';
@@ -898,7 +964,7 @@ public with sharing class SettingsService {
 	 * How people belong to a household is the one setting whose change can destroy data:
 	 * there is no migration between the two ways of belonging, so the records one way keeps
 	 * are invisible to the other. The guard lives here because this is the only place the
-	 * value is written, whether from the console, the Setup Assistant, or Health Check, and
+	 * value is written, whether from the console, Getting Started, or Org Checkup, and
 	 * it runs before anything is saved, so a refused change leaves the org exactly as it was.
 	 * CoexistenceService owns the reasoning and the wording.
 	 */
@@ -917,7 +983,7 @@ public with sharing class SettingsService {
 	 * postal code all present. The check is made on the address as it would be stored after this
 	 * save, the new values over the stored ones, so a save that touches one part cannot leave the
 	 * rest incomplete. It lives here because this is the one place the parts are written, whether
-	 * from the console, the Setup Assistant or a direct call. Nothing is saved when it refuses.
+	 * from the console, Getting Started or a direct call. Nothing is saved when it refuses.
 	 */
 	private static void refuseIfAddressWouldBeIncomplete(Map<String, Object> changed) {
 		Boolean touched = false;
@@ -949,8 +1015,9 @@ public with sharing class SettingsService {
 	}
 
 	/**
-	 * "No record type" for organizations works only in an org with no Account record type to
-	 * offer (AccountKinds.noRecordTypeAllowed), so choosing it anywhere else is refused. Checked
+	 * "No record type" for organizations works only in an org with no Account record type of its
+	 * own whose copy of Core's own is deactivated (AccountKinds.noRecordTypeAllowed), so choosing
+	 * it anywhere else is refused. Checked
 	 * only when the value changes, so a section saved with an older stored `Master` still saves.
 	 */
 	private static void refuseIfNoRecordTypeCannotWork(String key, String newText) {
@@ -1296,16 +1363,41 @@ public with sharing class SettingsService {
 		return String.valueOf(value);
 	}
 
-	public static final String COEXISTENCE_MODE_DEFAULT = 'Standalone';
 	public static final String MEMBERSHIP_MODE_DEFAULT = 'Contact';
 
-	@TestVisible
-	private static final Set<String> COEXISTENCE_MODES = new Set<String>{ 'Standalone', 'NPSP', 'NonprofitCloud' };
 	@TestVisible
 	private static final Set<String> MEMBERSHIP_MODES = new Set<String>{ 'Contact', 'Junction' };
 
 	private static String storedOrDefault(String stored, Set<String> allowed, String fallback) {
 		return String.isNotBlank(stored) && allowed.contains(stored) ? stored : fallback;
+	}
+
+	/**
+	 * Who turned a checkbox setting on and when, as a sentence from its newest Setting Change:
+	 * the note a riskier checkbox (one with a Turn On Confirmation) shows while it is on, and a
+	 * run log quotes. When the newest change is not a turn on with a time, the note says it was
+	 * turned on outside BarnCRM Settings. Read in system mode: the note names the administrator
+	 * to whoever reads it, including a run log written for someone else.
+	 */
+	@NamespaceAccessible
+	public static String turnedOnNote(String settingsObject, String key) {
+		String settingName = settingsObject + '.' + key;
+		List<Setting_Change__c> changes = [
+			SELECT New_Value__c, Changed_By__r.Name, Changed_At__c
+			FROM Setting_Change__c
+			WHERE Setting_Name__c = :settingName
+			WITH SYSTEM_MODE
+			ORDER BY Changed_At__c DESC, CreatedDate DESC
+			LIMIT 1
+		];
+		if (changes.isEmpty() || changes[0].New_Value__c != 'true' || changes[0].Changed_At__c == null) {
+			return BarnHelp.text('Core', 'Core_Settings_TurnedOnUnknown');
+		}
+		return BarnHelp.text(
+			'Core',
+			'Core_Settings_TurnedOnBy',
+			new List<Object>{ changes[0].Changed_By__r?.Name, changes[0].Changed_At__c.format() }
+		);
 	}
 
 	/**

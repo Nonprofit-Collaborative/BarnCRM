@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
   <fullName>Form_Submission_Key__c</fullName>
-  <description>The Forms submission's record identifier, as text, so Events never depends on Forms.</description>
+  <description>The form submission's record identifier, as text, so Events never depends on Form Builder.</description>
   <externalId>false</externalId>
   <inlineHelpText>The form submission these answers came from, by its record ID.</inlineHelpText>
   <label>Form Submission Key</label>

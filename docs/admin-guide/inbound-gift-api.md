@@ -37,7 +37,7 @@ the processor's support team.
    usual choice where you have one. The user needs **API Enabled**.
 2. **Give it the Inbound Gifts permission set, and nothing else from BarnCRM.** It
    holds exactly what recording a gift needs: reading people, organizations, funds, appeals
-   and acknowledgment rules; creating gifts, their fund allocations and the household soft
+   and thank-you rules; creating gifts, their fund allocations and the household soft
    credits Fundraising adds; and the web address. It cannot edit or delete a donor, edit or
    delete a gift, change a fund, or read the Error Log, so a leaked key can do little more
    than send gifts. Give it on the Access page, under Extra Permissions: no BarnCRM role includes a module's permission sets.

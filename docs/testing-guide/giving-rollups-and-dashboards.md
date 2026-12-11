@@ -2,7 +2,7 @@
 
 Scripts for the giving totals on donors, funds and appeals, the Giving Overview dashboard and the retention reports. Setup detail: [Rollups](../admin-guide/rollups.md), [Fundraising dashboard](../admin-guide/giving-dashboard.md), [Retention reports](../admin-guide/retention-reports.md).
 
-Before you start: an org from [Before you test](before-you-test.md), with Core, BarnCRM Rollup Builder and Fundraising deployed and sample data loaded unless a script says otherwise. Building, editing and switching off your own rollups is covered in [Rollup Builder](rollup-builder.md); this page tests the giving totals Fundraising ships.
+Before you start: an org from [Before you test](before-you-test.md), with Core and Fundraising deployed and sample data loaded unless a script says otherwise. Building, editing and switching off your own rollups is covered in [Rollup Builder](rollup-builder.md); this page tests the giving totals Fundraising ships.
 
 For every script on this page:
 
@@ -126,7 +126,7 @@ For every script on this page:
 ## T-GRD-08: Donor Segments
 
 **Purpose:** Confirm a starter template saves a segment that counts, lists and exports for Mailchimp, Constant Contact and All Columns, leaving out who cannot be emailed. Setup detail: [Donor segments](../admin-guide/donor-segments.md).
-**Prerequisites:** admin (holds BarnCRM Find and Export through BarnCRM Admin). T-GRD-01 done. Sample data loaded. A spreadsheet app to open CSV files.
+**Prerequisites:** admin (holds BarnCRM Record Finder and Export through BarnCRM Admin). T-GRD-01 done. Sample data loaded. A spreadsheet app to open CSV files.
 
 | Step | Action | Expected result |
 |---|---|---|
@@ -138,10 +138,10 @@ For every script on this page:
 | 6 | Choose **Constant Contact** and export. | Header row starts Email address, First name, Last name, Street address line 1, City. |
 | 7 | Choose **All Columns** and export. | The segment's own columns; the opted-out person is in it. |
 | 8 | Save **Major Gift Prospects** for **Organizations**. Open the **Export Layout** choice. | Only **All Columns** is offered, with a note that the email layouts are for people. |
-| 9 | Choose **Lapsed Donors (People)** and select **Edit in Find**. | Find opens with the segment's query loaded. |
-| 10 | As staff without **BarnCRM Find and Export**, open **Donor Segments**. | The page says the BarnCRM Find and Export permission set is needed and shows no segments. |
+| 9 | Choose **Lapsed Donors (People)** and select **Edit in Record Finder**. | Record Finder opens with the segment's query loaded. |
+| 10 | As staff without **BarnCRM Record Finder and Export**, open **Donor Segments**. | The page says the BarnCRM Record Finder and Export permission set is needed and shows no segments. |
 
-**Cleanup:** Untick **Email Opt Out** on the person from step 4. In Find, delete the two saved queries.
+**Cleanup:** Untick **Email Opt Out** on the person from step 4. In Record Finder, delete the two saved queries.
 
 ## T-GRD-09: Fundraising Home and Report Charts
 
@@ -151,16 +151,16 @@ For every script on this page:
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | As admin, open **BarnCRM Fundraising**. | It opens on **Fundraising Home**, the first tab. The menu has thirteen tabs: **Fundraising Home**, **Quick Gift Entry**, **Contacts**, **Households**, **Organizations**, **Gifts**, **Commitments**, **Ask Pipeline**, **Gift Batches**, **Receipts**, **Stewardship Plans**, **Thank-Yous**, **Reports**. **Donor Levels and Scores**, **Stewardship Plan Setup**, **Pledge Reminders**, **Receipt Letters**, **Asks**, **Scheduled Payments**, **Funds**, **Appeals**, **Tributes**, **Donor Segments**, **Recurring Donor Health** and **Dashboards** are not in the menu. |
+| 1 | As admin, open **BarnCRM Fundraising**. | It opens on **Fundraising Home**, the first tab. The menu has fifteen tabs: **Fundraising Home**, **Quick Gift Entry**, **Contacts**, **Households**, **Organizations**, **Gifts**, **Commitments**, **Ask Pipeline**, **Gift Batches**, **Receipts**, **Stewardship Plans**, **Thank-Yous and Reminders**, **Job History**, **Reports**, **Fundraising Settings**. **Asks**, **Scheduled Payments**, **Funds**, **Appeals**, **Tributes**, **Donor Segments**, **Recurring Donor Health** and **Dashboards** are not in the menu. |
 | 2 | Read the figures. | Five bordered figures with their tab icons: **Gifts** (badge **To acknowledge**), **Scheduled Payments** (badge **Overdue**), **My Asks Due This Month**, **Gift Batches** (badge **Open**), **Stewardship Plans** (badge **Running**). A badge on a zero count is grey. |
 | 3 | Click **Scheduled Payments**. | The Scheduled Payments list view **Overdue** opens; its count matches the figure. Go back. |
-| 4 | Click **Gifts**. | The **Thank-Yous** page opens. Go back and click **My Asks Due This Month**: the Asks list view of that name opens. |
+| 4 | Click **Gifts**. | The **Thank-Yous and Reminders** page opens. Go back and click **My Asks Due This Month**: the Asks list view of that name opens. |
 | 5 | Click **Enter a Gift**. | Quick Gift Entry opens. |
-| 6 | On Fundraising Home, read **Fundraising Setup**. | Four tiles, each with its tab's icon and one line: **Donor Levels and Scores**, **Stewardship Plan Setup**, **Pledge Reminders**, **Receipt Letters**. Click each: its page opens. In the App Launcher, **Stewardship Plan Setup** (this page) and **Stewardship Plan Templates** (the template records) are two items with different names. |
+| 6 | On Fundraising Home, read **Fundraising Setup**. | Three tiles, each with the Fundraising Settings icon and one line: **Donor Levels and Scores**, **Stewardship Plans**, **Receipts and Letters**. Click each: **Fundraising Settings** opens on that tab. The app's menu also lists **Fundraising Settings**, which opens the same page. |
 | 7 | Read the charts. | **Giving by Month** (a column per month) and **Open Asks by Stage** (a bar per stage) show sample data, in Salesforce's own colors, and follow dark mode when it is on. Click one: its report opens from the **BarnCRM Fundraising** folder. |
-| 8 | As staff, open Fundraising Home. | The figures and **Enter a Gift** show. **Fundraising Setup** has **Pledge Reminders** and **Receipt Letters** only. |
-| 9 | As read-only, open Fundraising Home. | The figures show; **Enter a Gift** does not; **Fundraising Setup** has **Pledge Reminders** and **Receipt Letters**. |
-| 10 | As admin, open the **BarnCRM Console** app's **Home**. | Beside **Errors**, the **Errors Logged by Day** chart shows the last 30 days of Error and Critical Error Log entries. As staff, the chart does not show. |
+| 8 | As staff, open Fundraising Home. | The figures and **Enter a Gift** show. **Fundraising Setup** has **Receipts and Letters** only. |
+| 9 | As read-only, open Fundraising Home. | The figures show; **Enter a Gift** does not; **Fundraising Setup** has **Receipts and Letters**. |
+| 10 | As admin, open **Reports**, the **BarnCRM Admin** folder, **Errors Logged by Day**. | The report shows the last 30 days of Error and Critical Error Log entries. While there are new errors, the **Needs Attention** card on the **BarnCRM Console** app's **Home** links to it. |
 | 11 | On a phone, open BarnCRM Fundraising. | Fundraising Home shows the figures two across, then Enter a Gift, then the setup tiles and charts stacked. |
 | 12 | As admin, on Fundraising Home read **More**. | Eight tiles, each with an icon and one line: **Asks**, **Scheduled Payments**, **Funds**, **Appeals**, **Tributes**, **Donor Segments**, **Recurring Donor Health**, **Dashboards**. Click **Funds**: the Funds list opens. Go back and click **Donor Segments**: its page opens. Go back and click **Dashboards**: the Dashboards home opens. |
 | 13 | Open the App Launcher and search `Appeals`. | **Appeals** is listed and opens its list. |

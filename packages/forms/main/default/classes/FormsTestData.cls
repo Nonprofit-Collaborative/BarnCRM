@@ -3,7 +3,7 @@
  */
 @IsTest
 public class FormsTestData {
-	public static final String ADMIN = 'Forms_Admin';
+	public static final String ADMIN = 'Form_Builder_Admin';
 
 	/**
 	 * A volunteer interest form: a person (first and last name, email, postal code), the

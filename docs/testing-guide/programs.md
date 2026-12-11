@@ -2,7 +2,7 @@
 
 Scripts for programs, services, enrollments, the Program Roster panel, the Service Delivery Log and Programs access. Setup detail: [Programs](../admin-guide/programs.md).
 
-Before you start: an org from [Before you test](before-you-test.md), with Core and Programs deployed and sample data loaded unless a script says otherwise. T-PRG-02 creates the program T-PRG-03 to T-PRG-07 use; T-PRG-09 and T-PRG-10 use the Programs sample data, so run them before T-PRG-08, which removes it. Programs is offered in the **Nonprofit Edition** only: run every script here in that edition (see [Edition modes](before-you-test.md#edition-modes)). Leave the automation **Enrollment: fill in the stage dates** on (the default) unless a script says otherwise.
+Before you start: an org from [Before you test](before-you-test.md), with Core and Programs deployed and sample data loaded unless a script says otherwise. T-PRG-02 creates the program T-PRG-03 to T-PRG-07 use; T-PRG-09 and T-PRG-10 use the Programs sample data, so run them before T-PRG-08, which removes it. Programs is a nonprofit module: run every script here with **Show Nonprofit Modules** ticked (see [Showing the nonprofit modules](before-you-test.md#showing-the-nonprofit-modules)). Leave the automation **Enrollment: fill in the stage dates** on (the default) unless a script says otherwise.
 
 ## T-PRG-01: Open the Programs App and Check Access
 
@@ -94,15 +94,15 @@ Before you start: an org from [Before you test](before-you-test.md), with Core a
 
 **Cleanup:** none.
 
-## T-PRG-07: Health Check Finds Enrollments Open After a Program Ended
+## T-PRG-07: Org Checkup Finds Enrollments Open After a Program Ended
 
-**Purpose:** confirm Health Check reports open enrollments in a Completed program, and stops once they are ended.
+**Purpose:** confirm Org Checkup reports open enrollments in a Completed program, and stops once they are ended.
 **Prerequisites:** T-PRG-05 done ("Test tutoring" is Completed with open enrollments); the admin user.
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | As the admin, run **Health Check**. | An Information finding says enrollments are still open in programs that have ended, with each open "Test tutoring" enrollment linked. |
-| 2 | Open each linked enrollment and set its **Stage** to **Completed**. Run Health Check again. | The finding is gone. |
+| 1 | As the admin, run **Org Checkup**. | An Information finding says enrollments are still open in programs that have ended, with each open "Test tutoring" enrollment linked. |
+| 2 | Open each linked enrollment and set its **Stage** to **Completed**. Run Org Checkup again. | The finding is gone. |
 
 **Cleanup:** as the admin, delete the enrollments of "Test tutoring" on the **Enrollments** tab, then delete the program (its service goes with it). Remove the roles given in T-PRG-01, and the Programs sets in Setup.
 
@@ -119,7 +119,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core a
 | 4 | Create a contact "Rita Real" and enroll her in **Food pantry**. | Accepted. |
 | 5 | Select **Remove Sample Data** and wait. | **Summer reading** and **After-school tutoring** are gone, with both cohorts, the session schedule, its sessions and the goals. **Food pantry** stays, with only Rita's enrollment, and the [Error Log](../admin-guide/error-log.md) holds one Warning naming it. The card still offers **Remove Sample Data**. |
 | 6 | Delete Rita's enrollment, then select **Remove Sample Data** again. | **Food pantry** is gone. |
-| 7 | Load the sample data again, add a case note to one sample enrollment in **Summer reading**, then select **Remove Sample Data**. | **Summer reading** stays with that enrollment, and the Error Log Warning names it with the reason Salesforce gave: "Sample data removal kept some Programs sample records, each with the reason Salesforce gave for refusing the delete: Enrollments (...: ...), Programs (Summer reading: ...)." |
+| 7 | Load the sample data again, add a case note to one sample enrollment in **Summer reading**, then select **Remove Sample Data**. | **Summer reading** stays with that enrollment, and the Error Log Warning names it with the reason it was kept: "Sample data removal kept some Programs sample records, each with the reason it was kept: Enrollments (...: ...), Programs (Summer reading: ...)." |
 | 8 | Delete that case note, then select **Remove Sample Data** again. | **Summer reading** is gone. |
 | 9 | Load the sample data again. Then log in as a second admin who is not a System Administrator (Standard User profile, the **BarnCRM Admin** role and **Programs Admin**) and did not load it, and select **Remove Sample Data**. | Every sample program, cohort, session and enrollment is gone, though another admin loaded them; Rita's own records and anything not marked as sample data stay. No Warning blames records of your own. |
 
@@ -162,12 +162,12 @@ Note: Core's sample set has more than 12 people, so every count above holds; wit
 | 5 | Click **New** for a contact who is not enrolled in Food pantry, with **Hot meal**. | Saved with no enrollment. |
 | 6 | In **BarnCRM Settings**, open **Automation** and find **Service Delivery: absences, enrollment**. | Listed as always on, with no switch. |
 | 7 | Open **Hot meal** and try to delete it. | Refused: the service has deliveries. |
-| 8 | In the **BarnCRM Programs** app, open an Enrolled Food pantry person and click **Record Service**. (The **Record Service** tab, by contrast, opens with the shared page header and its purpose line.) | A form with **Person** filled in, **Service** listing every active service as "Program: Service", **Delivery Date** today, **Attendance** Present and **Quantity** 1. There is no Contact or Account field. |
+| 8 | In the **BarnCRM Programs** app, open an Enrolled Food pantry person and click **Log a Service**. (The **Log a Service** tab, by contrast, opens with the shared page header and its purpose line.) | A form with **Person** filled in, **Service** listing every active service as "Program: Service", **Delivery Date** today, **Attendance** Present and **Quantity** 1. There is no Contact or Account field. |
 | 9 | Pick **Grocery bag** and click **Save**. | "Service recorded." The form closes; the new delivery has the person as **Contact** and their Food pantry enrollment filled in. |
-| 10 | Open that person's Food pantry enrollment and click **Record Service**. Set **Attendance** to **Excused Absence**. | **Person** and the enrollment's services are filled in (one service is chosen for you); **Quantity** is greyed out. Save: the delivery has quantity 0 and is linked to the enrollment. |
-| 11 | On the same enrollment, click **Record Service**, change **Person** to someone else and save. | Saved for the other person, not linked to this enrollment. |
-| 12 | On a household or organization account in the Programs app, open the actions. | No **Record Service**. On a person account org, a person account shows it. |
-| 13 | As the Read Only user, click **Record Service** on a person. | The form says you can see services but not record them; there is no **Save**. |
+| 10 | Open that person's Food pantry enrollment and click **Log a Service**. Set **Attendance** to **Excused Absence**. | **Person** and the enrollment's services are filled in (one service is chosen for you); **Quantity** is greyed out. Save: the delivery has quantity 0 and is linked to the enrollment. |
+| 11 | On the same enrollment, click **Log a Service**, change **Person** to someone else and save. | Saved for the other person, not linked to this enrollment. |
+| 12 | On a household or organization account in the Programs app, open the actions. | No **Log a Service**. On a person account org, a person account shows it. |
+| 13 | As the Read Only user, click **Log a Service** on a person. | The form says you can see services but not record them; there is no **Save**. |
 
 **Cleanup:** delete the deliveries made in steps 1, 5 and 9 to 11. Run T-PRG-08 to remove the sample data.
 
@@ -262,7 +262,7 @@ Note: Core's sample set has more than 12 people, so every count above holds; wit
 
 ## T-PRG-16: Only a Person Is Enrolled or Served
 
-**Purpose:** confirm an organization or household account is refused on every path, and that Health Check reports Nonprofit Cloud Program Management when the org has it.
+**Purpose:** confirm an organization or household account is refused on every path, and that Org Checkup reports Nonprofit Cloud Program Management when the org has it.
 **Prerequisites:** the admin user; an Active program with a service; an organization account and a household account; for step 4, a person account org; for step 5, an org with Nonprofit Cloud Program Management (optional).
 
 | Step | Action | Expected result |
@@ -271,7 +271,7 @@ Note: Core's sample set has more than 12 people, so every count above holds; wit
 | 2 | Open the **Service Deliveries** tab, click **New**, choose the service, the household account, a Delivery Date and Attendance, and save. | The same message. |
 | 3 | Enroll a contact, then edit the enrollment: clear **Contact** and choose the organization account. | The same message. |
 | 4 | In a person account org, enroll a person account. | It saves. |
-| 5 | In an org with Nonprofit Cloud Program Management, run **Health Check**. | An information finding says the org also has Nonprofit Cloud Program Management, with no fix. BarnCRM Settings, **Integrations** lists it under **Alternatives to BarnCRM Modules**. In an org without either, neither appears. |
+| 5 | In an org with Nonprofit Cloud Program Management, run **Org Checkup**. | An information finding says the org also has Nonprofit Cloud Program Management, with no fix. In an org without it, the finding does not appear. |
 
 **Cleanup:** delete the test enrollments.
 
@@ -338,7 +338,7 @@ Note: Core's sample set has more than 12 people, so every count above holds; wit
 ## T-PRG-20: Keep a Service Plan With Goals, Steps, Reviews and Notes
 
 **Purpose:** confirm staff keep a participant's goals and steps on the enrollment, that the dates fill in, that reviews and notes attach to a goal, that a plan is seen as its enrollment is, and that erasing the person deletes it.
-**Prerequisites:** the admin user; a staff user with a BarnCRM role of Team Member (Programs Staff); the Read Only user; a program with a test person enrolled ("Test Person"). For step 9, Logic Models installed with a logic model for that program holding an outcome.
+**Prerequisites:** the admin user; a staff user with a BarnCRM role of Team Member (Programs Staff); the Read Only user; a program with a test person enrolled ("Test Person"). For step 9, Logic Model Builder installed with a logic model for that program holding an outcome.
 
 | Step | Action | Expected result |
 |---|---|---|
@@ -350,7 +350,7 @@ Note: Core's sample set has more than 12 people, so every count above holds; wit
 | 6 | Create a case note on another of Test Person's enrollments and pick this goal. | Refused: choose a goal of this enrollment. |
 | 7 | **Edit Goal**, set Status to Achieved. Save. | The goal moves below open goals with "Closed (today)"; **Mark Reviewed** is no longer offered. |
 | 8 | As the staff user, try to delete the goal from its record page. | No Delete action. As the Read Only user, open the enrollment: the plan is shown with no Add Goal, Edit Goal, step boxes or New Note. |
-| 9 | With Logic Models: as the staff user, **Edit Goal** and open **Outcome**. | "No outcome", then the program's model's outcomes, then the organization model's. Pick one and save: "Works toward (the outcome)". Without Logic Models there is no Outcome field. |
+| 9 | With Logic Model Builder: as the staff user, **Edit Goal** and open **Outcome**. | "No outcome", then the program's model's outcomes, then the organization model's. Pick one and save: "Works toward (the outcome)". Without Logic Model Builder there is no Outcome field. |
 | 10 | Set Participant Privacy to **Private** and open the enrollment as a second staff user it is not shared with. | Neither the enrollment nor its goals are visible; the **Goals** tab does not list the goal. Set it back to Shared. |
 | 11 | As the admin, erase Test Person. | The summary lists Goals as deleted; the goal and its steps are gone, the enrollment stays. |
 
@@ -479,19 +479,19 @@ Note: Core's sample set has more than 12 people, so every count above holds; wit
 
 **Cleanup:** undo the steps from the last to the first, then delete the PMM test records.
 
-## T-PRG-28: Programs at a Glance, Enroll and the Record Service Tab
+## T-PRG-28: Programs at a Glance, Enroll and the Log a Service Tab
 
 **Purpose:** confirm staff in the BarnCRM app see a person's programs and can enroll them or record a service without switching apps.
 **Prerequisites:** Programs Staff user; a person enrolled in one open program (stage Enrolled) and one completed program, with one Present service delivery; a household.
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | In the **BarnCRM Console** app, open the person. | The sidebar's glance area shows **Programs at a Glance**: **Open Enrollments** 1 and **Last Service** (the delivery's date), with **Enroll** and **Record Service**. |
-| 2 | Click **Record Service**, pick a service and click **Save**. | The **Record Service** tab opens with the person filled in. "Service recorded." and you are back on the person's page. |
+| 1 | In the **BarnCRM Console** app, open the person. | The sidebar's glance area shows **Programs at a Glance**: **Open Enrollments** 1 and **Last Service** (the delivery's date), with **Enroll** and **Log a Service**. |
+| 2 | Click **Log a Service**, pick a service and click **Save**. | The **Log a Service** tab opens with the person filled in. "Service recorded." and you are back on the person's page. |
 | 3 | Click **Enroll**. | A new enrollment opens with the person filled in. Pick a program and save; back on the person, **Open Enrollments** is 2. |
 | 4 | In the **BarnCRM Programs** app, open the person. | The **Programs** card has an **Enroll** button beside refresh; it opens the same new enrollment. |
 | 5 | Open the household. | No **Programs at a Glance** card. |
-| 6 | As a Programs Read Only user, open the person in the **BarnCRM Console** app. | The card shows its figures with no **Enroll** and no **Record Service**; the **Programs** card in the Programs app has no **Enroll**. |
+| 6 | As a Programs Read Only user, open the person in the **BarnCRM Console** app. | The card shows its figures with no **Enroll** and no **Log a Service**; the **Programs** card in the Programs app has no **Enroll**. |
 
 **Cleanup:** delete the service delivery and enrollment from steps 2 and 3.
 

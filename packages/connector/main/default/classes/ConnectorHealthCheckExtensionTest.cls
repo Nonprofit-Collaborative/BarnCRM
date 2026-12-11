@@ -1,5 +1,5 @@
 /**
- * Dana opens Health Check and sees which connections still need their Setup step or their
+ * Dana opens Org Checkup and sees which connections still need their Setup step or their
  * principal access, which keys were replaced this week, and whether someone added more than
  * connection access to the "BarnCRM Connections" permission set (review F11, F12).
  */
@@ -76,7 +76,7 @@ private class ConnectorHealthCheckExtensionTest {
 			ConnectorConnections.org = fake;
 			// The org's own set when the Connector was already used there (setup rows are seen).
 			ConnectorConnections.ensureAccessSet();
-			insert as system new Merge_Journal__c(
+			insert as system new Job_Run__c(
 				Kind__c = 'Connection',
 				Status__c = 'Key Replaced',
 				Message__c = 'Mail (x)'

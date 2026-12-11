@@ -43,7 +43,7 @@ const VIEW_LIST = 'list';
  */
 export default class EventCalendar extends NavigationMixin(LightningElement) {
   helpReady = isHelpLoaded(HELP_PACKAGES);
-  icon = iconFor('Events_Calendar');
+  icon = iconFor('Event_Calendar');
   view = VIEW_MONTH;
   anchor;
   today;

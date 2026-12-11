@@ -42,7 +42,7 @@ private class ImportRowRulesTest {
 	}
 
 	/** A dismissal mapping with these row rules, and a batch for it with no rows yet. */
-	private static Import_Batch__c batchWith(ImportMapping mapping, String operation) {
+	private static Data_Job__c batchWith(ImportMapping mapping, String operation) {
 		mapping.columns.add(new ImportMapping.Column('Pair Key', 'Record.Pair_Key__c'));
 		Import_Template__c template = ImportTestDataFactory.template(mapping.serialize(), null);
 		template.Target_Object__c = 'Duplicate_Dismissal__c';
@@ -76,7 +76,7 @@ private class ImportRowRulesTest {
 				ImportMapping mapping = new ImportMapping();
 				mapping.skipRows = new List<ImportMapping.SkipRule>{ rule('Status', 'equals', 'cancelled') };
 				mapping.uniqueBy = new List<String>{ 'Email' };
-				Import_Batch__c batch = batchWith(mapping, ImportObjectSchema.OPERATION_UPSERT);
+				Data_Job__c batch = batchWith(mapping, ImportObjectSchema.OPERATION_UPSERT);
 
 				Test.startTest();
 				// Two pages, so a key an earlier page kept is found by its digest.
@@ -94,7 +94,7 @@ private class ImportRowRulesTest {
 				Import_Row__c cancelled = [
 					SELECT Status__c, Error_Message__c, Row_Key__c
 					FROM Import_Row__c
-					WHERE Import_Batch__c = :batch.Id AND Row_Number__c = 2
+					WHERE Data_Job__c = :batch.Id AND Row_Number__c = 2
 					WITH SYSTEM_MODE
 				];
 				Assert.isTrue(cancelled.Error_Message__c.contains('Status'), 'Says which rule.');
@@ -102,7 +102,7 @@ private class ImportRowRulesTest {
 				Import_Row__c repeat = [
 					SELECT Error_Message__c
 					FROM Import_Row__c
-					WHERE Import_Batch__c = :batch.Id AND Row_Number__c = 153
+					WHERE Data_Job__c = :batch.Id AND Row_Number__c = 153
 				];
 				Assert.isTrue(repeat.Error_Message__c.contains('Email'), repeat.Error_Message__c);
 
@@ -114,14 +114,7 @@ private class ImportRowRulesTest {
 					read++;
 				}
 				Assert.areEqual(45, read, 'No pass reads a skipped row.');
-				Import_Batch__c finished = ImportBatchService.finish(
-					batch.Id,
-					true,
-					false,
-					new List<String>(),
-					null,
-					null
-				);
+				Data_Job__c finished = ImportBatchService.finish(batch.Id, true, false, new List<String>(), null, null);
 				Assert.areEqual(0, finished.Rows_Rejected__c, 'Skipped is not rejected.');
 				Assert.isTrue(finished.Run_Log__c.contains(String.valueOf(MANY - 45)), finished.Run_Log__c);
 			}
@@ -213,7 +206,7 @@ private class ImportRowRulesTest {
 		return ImportTemplateSelector.selectById(template.Id);
 	}
 
-	private static ImportRowProcessor.Outcome load(Import_Template__c template, Import_Batch__c batch, Boolean dryRun) {
+	private static ImportRowProcessor.Outcome load(Import_Template__c template, Data_Job__c batch, Boolean dryRun) {
 		ImportBatchService.beginPass(batch.Id);
 		return ImportRowProcessor.process(
 			ImportBatchSelector.selectById(batch.Id),
@@ -224,7 +217,7 @@ private class ImportRowRulesTest {
 		);
 	}
 
-	private static Import_Batch__c clearingBatch(Import_Template__c template) {
+	private static Data_Job__c clearingBatch(Import_Template__c template) {
 		List<Duplicate_Dismissal__c> stored = new List<Duplicate_Dismissal__c>();
 		for (Integer i = 0; i < MANY; i++) {
 			stored.add(new Duplicate_Dismissal__c(Pair_Key__c = 'K' + i, Reason__c = 'Old'));
@@ -234,7 +227,7 @@ private class ImportRowRulesTest {
 		for (Duplicate_Dismissal__c record : stored) {
 			values.add(new Map<String, String>{ 'Id' => record.Id, 'Reason' => '' });
 		}
-		Import_Batch__c batch = ImportTestDataFactory.batch(template);
+		Data_Job__c batch = ImportTestDataFactory.batch(template);
 		ImportTestDataFactory.rows(batch, values);
 		return batch;
 	}
@@ -253,7 +246,7 @@ private class ImportRowRulesTest {
 		System.runAs(TestUsers.admin()) {
 			System.runAs(admin()) {
 				Import_Template__c template = clearingTemplate(false);
-				Import_Batch__c batch = clearingBatch(template);
+				Data_Job__c batch = clearingBatch(template);
 				Test.startTest();
 				ImportRowProcessor.Outcome outcome = load(template, batch, false);
 				Test.stopTest();
@@ -268,7 +261,7 @@ private class ImportRowRulesTest {
 		System.runAs(TestUsers.admin()) {
 			System.runAs(admin()) {
 				Import_Template__c template = clearingTemplate(true);
-				Import_Batch__c batch = clearingBatch(template);
+				Data_Job__c batch = clearingBatch(template);
 
 				ImportRowProcessor.Outcome dry = load(template, batch, true);
 				Assert.areEqual(MANY, dry.cleared, 'The dry run counts what it would clear.');
@@ -283,7 +276,7 @@ private class ImportRowRulesTest {
 				ImportRowProcessor.Outcome committed = load(template, batch, false);
 				Assert.areEqual(MANY, committed.updated, 'Each record is updated.');
 				Assert.areEqual(0, withReason(), 'Every value is cleared.');
-				update new Import_Batch__c(
+				update new Data_Job__c(
 					Id = batch.Id,
 					Status__c = ImportBatchService.STATUS_COMPLETE,
 					Completed_At__c = Datetime.now()

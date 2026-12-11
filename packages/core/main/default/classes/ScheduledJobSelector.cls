@@ -5,7 +5,7 @@
  * Every job BarnCRM schedules carries a fixed name starting "BarnCRM", so pressing a button
  * twice finds the job that is already there instead of relying on the duplicate name exception.
  * All of them are read in one query the first time any is asked about in a
- * transaction: one Health Check run asks about ten to twenty of them, and each
+ * transaction: one Org Checkup run asks about ten to twenty of them, and each
  * scheduler used to make two or three queries of its own. Scheduling or aborting through this
  * class forgets what was read, so a later question in the same transaction sees the change.
  *
@@ -28,14 +28,12 @@ public with sharing class ScheduledJobSelector {
 	}
 
 	/** The Id of the trigger behind the named scheduled Apex job, or null when there is none. */
-	@NamespaceAccessible
 	public static Id triggerIdByName(String jobName) {
 		CronTrigger found = triggerByName(jobName);
 		return found == null ? null : found.Id;
 	}
 
 	/** The cron expression the named job was scheduled with, or null when it is not scheduled. */
-	@NamespaceAccessible
 	public static String cronExpressionByName(String jobName) {
 		CronTrigger found = triggerByName(jobName);
 		return found == null ? null : found.CronExpression;
@@ -108,7 +106,6 @@ public with sharing class ScheduledJobSelector {
 	}
 
 	/** Aborts the named job when it is scheduled; does nothing when it is not. */
-	@NamespaceAccessible
 	public static void stopNamed(String jobName) {
 		Id existing = triggerIdByName(jobName);
 		if (existing != null) {
@@ -146,7 +143,6 @@ public with sharing class ScheduledJobSelector {
 	 * Sets that owner from a module's test, where `@TestVisible` does not reach once the
 	 * packages are separate; null reads each job's own owner again. Does nothing outside a test.
 	 */
-	@NamespaceAccessible
 	public static void overrideOwnerForTest(Id ownerId) {
 		if (Test.isRunningTest()) {
 			ownerOverride = ownerId;

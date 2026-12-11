@@ -292,7 +292,7 @@
         <fullName>Core_Import_ResultCreated</fullName>
         <categories>Import</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Import results: count of rows that created something</shortDescription>
         <value>Created</value>
     </labels>
@@ -300,7 +300,7 @@
         <fullName>Core_Import_ResultUpdated</fullName>
         <categories>Import</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Import results: count of rows that updated something</shortDescription>
         <value>Updated</value>
     </labels>

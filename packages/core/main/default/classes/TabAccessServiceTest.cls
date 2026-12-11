@@ -1,6 +1,7 @@
 /**
- * The feature tabs follow their feature: once it is on, the BarnCRM Tab sets go to
- * the people who held those tabs before; while it is off, nobody holds them.
+ * The account tab sets follow the Account Tabs setting: the chosen set goes to everyone holding a
+ * BarnCRM role, nobody holds one that is not chosen, and the nightly step queues the sync. A
+ * module's own sets go to the role holders through the same audience logic.
  */
 @IsTest(testFor='ApexClass:TabAccessService')
 private class TabAccessServiceTest {
@@ -11,8 +12,8 @@ private class TabAccessServiceTest {
 	@TestSetup
 	static void createTestUsers() {
 		System.runAs(TestUsers.admin()) {
-			TestUsers.standardUserWith(PRIYA, new List<String>{ 'BarnCRM_Find_And_Export' });
-			TestUsers.standardUserWith(SAM, new List<String>{ 'BarnCRM_Tab_Import' });
+			TestUsers.standardUserWith(PRIYA, new List<String>{ 'BarnCRM_Record_Finder_And_Export' });
+			TestUsers.standardUserWith(SAM, new List<String>{ TabAccessService.ACCOUNTS_TAB });
 			TestUsers.standardUserWith(TEAM_MEMBER, new List<String>{ 'BarnCRM_Staff' });
 		}
 	}
@@ -23,7 +24,7 @@ private class TabAccessServiceTest {
 			PermissionSet tabSet = [
 				SELECT Id, Name
 				FROM PermissionSet
-				WHERE Name = 'BarnCRM_Tab_Import'
+				WHERE Name = :TabAccessService.ACCOUNTS_TAB
 				LIMIT 1
 			];
 			Id userId = UserInfo.getUserId();
@@ -49,135 +50,16 @@ private class TabAccessServiceTest {
 	}
 
 	@IsTest
-	static void givesPriyaTheTabsHerExtraPermissionUsedToShow() {
-		System.runAs(TestUsers.admin()) {
-			Test.startTest();
-			Boolean more = TabAccessService.syncNow();
-			Test.stopTest();
-
-			Set<String> held = tabSetsOf(userId(PRIYA));
-			Assert.isFalse(more, 'A small org is done in one pass');
-			Assert.isTrue(held.contains(TabAccessService.FIND_TAB), 'Find and Export sees Find');
-			Assert.isTrue(held.contains(TabAccessService.DATA_MANAGER_TAB), 'And the Data Manager hub');
-			Assert.isFalse(held.contains(TabAccessService.IMPORT_TAB), 'But not Import');
-			Assert.isFalse(held.contains(TabAccessService.BULK_UPDATE_TAB), 'Nor Bulk Update');
-			Assert.isFalse(held.contains(TabAccessService.DUPLICATE_MATCHING_TAB), 'Nor Duplicate Matching');
-			Assert.areEqual(
-				5,
-				tabSetsOf(UserInfo.getUserId()).size(),
-				'An upgraded org has every feature on, so the admin keeps all five tabs'
-			);
-		}
-	}
-
-	@IsTest
-	static void bulkUpdateAloneSeesFindsTabsToo() {
-		System.runAs(TestUsers.admin()) {
-			List<String> sets = new List<String>{ 'BarnCRM_Bulk_Update' };
-			Id ola = TestUsers.standardUserWith('Ola', sets).Id;
-
-			Test.startTest();
-			TabAccessService.syncNow();
-			Test.stopTest();
-
-			Set<String> held = tabSetsOf(ola);
-			Assert.isTrue(held.contains(TabAccessService.FIND_TAB), 'It includes Find and Export');
-			Assert.isTrue(held.contains(TabAccessService.BULK_UPDATE_TAB), 'And its own tab');
-			Assert.isFalse(held.contains(TabAccessService.IMPORT_TAB), 'But not Import');
-		}
-	}
-
-	@IsTest
-	static void givesTheHouseholdsTabToTheRolesWhileHouseholdUpkeepIsOn() {
+	static void takesATabSetGivenByHandFromSomeoneOutsideItsChoice() {
 		System.runAs(TestUsers.admin()) {
 			Test.startTest();
 			TabAccessService.syncNow();
-			Test.stopTest();
-
-			Assert.isTrue(holdsHouseholds(userId(TEAM_MEMBER)), 'A Staff holder gets the Households tab set');
-			Assert.isTrue(holdsHouseholds(UserInfo.getUserId()), 'So does the admin');
-			Assert.isFalse(holdsHouseholds(userId(PRIYA)), 'Find and Export alone is not a BarnCRM role');
-		}
-	}
-
-	@IsTest
-	static void aNewInstallHasNoHouseholdsTabUntilHouseholdUpkeepIsOn() {
-		System.runAs(TestUsers.admin()) {
-			TestSettings.newInstall();
-		}
-		System.runAs(TestUsers.admin()) {
-			TabAccessService.syncNow();
-			Assert.isFalse(holdsHouseholds(userId(TEAM_MEMBER)), 'Household Upkeep is off');
-		}
-		System.runAs(TestUsers.admin()) {
-			Test.startTest();
-			FeatureSwitchService.turnOn(FeatureSwitchService.HOUSEHOLD_UPKEEP);
 			Test.stopTest();
 
 			Assert.isTrue(
-				holdsHouseholds(userId(TEAM_MEMBER)),
-				'Turning Household Upkeep on queues the sync that gives the tab'
+				accountSetsOf(userId(SAM)).isEmpty(),
+				'The Accounts tab is not chosen, so Sam no longer holds its set'
 			);
-			Assert.isTrue(tabSetsOf(userId(TEAM_MEMBER)).isEmpty(), 'And no tool tab comes with it');
-		}
-	}
-
-	@IsTest
-	static void givesADuplicateReviewerAndAMetadataAdminDuplicateMatchingOnly() {
-		System.runAs(TestUsers.admin()) {
-			User reviewer = TestUsers.standardUserWith('Reviewer', new List<String>{ 'BarnCRM_Duplicate_Review' });
-			User editor = TestUsers.standardUserWith('Editor', new List<String>{ 'BarnCRM_Metadata_Admin' });
-
-			Test.startTest();
-			TabAccessService.syncNow();
-			Test.stopTest();
-
-			Set<String> expected = new Set<String>{ TabAccessService.DUPLICATE_MATCHING_TAB };
-			Assert.areEqual(
-				expected,
-				tabSetsOf(reviewer.Id),
-				'Duplicate Review shows Duplicate Matching, where the review list is, and nothing else'
-			);
-			Assert.areEqual(
-				expected,
-				tabSetsOf(editor.Id),
-				'Metadata Admin shows Duplicate Matching, where the matching logic is changed'
-			);
-		}
-	}
-
-	@IsTest
-	static void aNewInstallShowsNoFeatureTabUntilTheFeatureIsOn() {
-		System.runAs(TestUsers.admin()) {
-			TestSettings.newInstall();
-		}
-		System.runAs(TestUsers.admin()) {
-			TabAccessService.syncNow();
-			Assert.isTrue(tabSetsOf(userId(PRIYA)).isEmpty(), 'No feature is on, so no tab');
-		}
-		System.runAs(TestUsers.admin()) {
-			Test.startTest();
-			FeatureSwitchService.turnOn(FeatureSwitchService.DUPLICATE_REVIEW);
-			Assert.isTrue(tabSetsOf(userId(PRIYA)).isEmpty(), 'Duplicate Matching is not a tab Priya sees');
-			FeatureSwitchService.turnOn(FeatureSwitchService.DATA_MANAGER);
-			Test.stopTest();
-
-			Assert.areEqual(
-				new Set<String>{ TabAccessService.DATA_MANAGER_TAB, TabAccessService.FIND_TAB },
-				tabSetsOf(userId(PRIYA)),
-				'Turning Data Manager on gives the Data Manager tabs her permission set shows'
-			);
-		}
-	}
-
-	@IsTest
-	static void takesATabSetGivenByHandFromSomeoneOutsideItsAudience() {
-		System.runAs(TestUsers.admin()) {
-			Test.startTest();
-			TabAccessService.syncNow();
-			Test.stopTest();
-
-			Assert.isTrue(tabSetsOf(userId(SAM)).isEmpty(), 'Sam has no set that shows Import');
 		}
 	}
 
@@ -191,7 +73,6 @@ private class TabAccessServiceTest {
 			Test.stopTest();
 
 			Assert.isTrue(more, 'More than two assignments do not fit in a slice of two');
-			Assert.isTrue(tabSetsOf(UserInfo.getUserId()).size() <= 2, 'No more than the slice is given now');
 		}
 	}
 
@@ -206,10 +87,11 @@ private class TabAccessServiceTest {
 			List<String> audience = new List<String>{ 'BarnCRM_Read_Only' };
 			// Core's tests can name no module set, so a tab set stands in for one.
 			TabAccessService.coreSetPrefix = 'Not_Core_';
+			String moduleSet = TabAccessService.ACCOUNTS_TAB;
 
 			Test.startTest();
-			Boolean noRoom = TabAccessService.giveToHolders(TabAccessService.IMPORT_TAB, audience, 0, 'Test');
-			Boolean more = TabAccessService.giveToHolders(TabAccessService.IMPORT_TAB, audience, 100, 'Test');
+			Boolean noRoom = TabAccessService.giveToHolders(moduleSet, audience, 0, 'Test');
+			Boolean more = TabAccessService.giveToHolders(moduleSet, audience, 100, 'Test');
 			Boolean missing = TabAccessService.giveToHolders('No_Such_Set', audience, 100, 'Test');
 			Test.stopTest();
 
@@ -217,15 +99,12 @@ private class TabAccessServiceTest {
 			Assert.isFalse(more, 'Then everyone is done in one pass');
 			Assert.isFalse(missing, 'A set this org lacks is skipped');
 			Assert.isTrue(
-				tabSetsOf(reader.Id).contains(TabAccessService.IMPORT_TAB),
+				accountSetsOf(reader.Id).contains(moduleSet),
 				'The Read Only role holder, through the group, gets the set'
 			);
-			Assert.isFalse(
-				tabSetsOf(userId(PRIYA)).contains(TabAccessService.IMPORT_TAB),
-				'Someone outside the audience does not'
-			);
+			Assert.isFalse(accountSetsOf(userId(PRIYA)).contains(moduleSet), 'Someone outside the audience does not');
 			Assert.isTrue(
-				tabSetsOf(userId(SAM)).contains(TabAccessService.IMPORT_TAB),
+				accountSetsOf(userId(SAM)).contains(moduleSet),
 				'And a set given by hand is never taken away'
 			);
 		}
@@ -243,17 +122,18 @@ private class TabAccessServiceTest {
 				),
 				new PermissionSetAssignment(
 					AssigneeId = member.Id,
-					PermissionSetGroupId = TestDataFactory.prepareRoleGroup('Program_Staff').Id
+					PermissionSetGroupId = TestDataFactory.prepareRoleGroup('Team_Member').Id
 				)
 			};
 			List<String> roles = new List<String>{ 'Read_Only' };
 			// Core's tests can name no module set, so a tab set stands in for one.
 			TabAccessService.coreSetPrefix = 'Not_Core_';
+			String moduleSet = TabAccessService.ACCOUNTS_TAB;
 
 			Test.startTest();
-			Boolean noRoom = TabAccessService.giveToGroupHolders(TabAccessService.IMPORT_TAB, roles, 0, 'Test');
-			Boolean more = TabAccessService.giveToGroupHolders(TabAccessService.IMPORT_TAB, roles, 100, 'Test');
-			Boolean again = TabAccessService.giveToGroupHolders(TabAccessService.IMPORT_TAB, roles, 100, 'Test');
+			Boolean noRoom = TabAccessService.giveToGroupHolders(moduleSet, roles, 0, 'Test');
+			Boolean more = TabAccessService.giveToGroupHolders(moduleSet, roles, 100, 'Test');
+			Boolean again = TabAccessService.giveToGroupHolders(moduleSet, roles, 100, 'Test');
 			Boolean missing = TabAccessService.giveToGroupHolders('No_Such_Set', roles, 100, 'T');
 			Boolean noRoles = TabAccessService.giveToGroupHolders('Module_Set', null, 100, 'T');
 			Test.stopTest();
@@ -263,12 +143,9 @@ private class TabAccessServiceTest {
 			Assert.isFalse(again, 'And a second pass finds nobody left');
 			Assert.isFalse(missing, 'A set this org lacks is skipped');
 			Assert.isFalse(noRoles, 'No roles gives nothing');
-			Assert.isTrue(
-				tabSetsOf(reader.Id).contains(TabAccessService.IMPORT_TAB),
-				'The Read Only role holder gets the set'
-			);
+			Assert.isTrue(accountSetsOf(reader.Id).contains(moduleSet), 'The Read Only role holder gets the set');
 			Assert.isFalse(
-				tabSetsOf(member.Id).contains(TabAccessService.IMPORT_TAB),
+				accountSetsOf(member.Id).contains(moduleSet),
 				'The Team Member, holding another role, does not'
 			);
 		}
@@ -291,7 +168,7 @@ private class TabAccessServiceTest {
 				PermissionSetId = [
 					SELECT Id
 					FROM PermissionSet
-					WHERE Name = :TabAccessService.IMPORT_TAB
+					WHERE Name = :TabAccessService.ACCOUNTS_TAB
 					LIMIT 1
 				]
 				.Id
@@ -311,7 +188,7 @@ private class TabAccessServiceTest {
 
 			Test.startTest();
 			Boolean more = TabAccessService.giveToGroupHolders(
-				TabAccessService.IMPORT_TAB,
+				TabAccessService.ACCOUNTS_TAB,
 				new List<String>{ 'Read_Only' },
 				100,
 				'Test'
@@ -319,9 +196,9 @@ private class TabAccessServiceTest {
 			Test.stopTest();
 
 			Assert.isFalse(more, 'Nothing is left');
-			Assert.isTrue(tabSetsOf(gone.Id).isEmpty(), 'An inactive role holder is given nothing');
+			Assert.isTrue(accountSetsOf(gone.Id).isEmpty(), 'An inactive role holder is given nothing');
 			Assert.isTrue(
-				tabSetsOf(grouped.Id).isEmpty(),
+				accountSetsOf(grouped.Id).isEmpty(),
 				'Someone holding it through a group is not given it again directly'
 			);
 		}
@@ -338,7 +215,7 @@ private class TabAccessServiceTest {
 					'BarnCRM_Staff',
 					'BarnCRM_Admin',
 					'BarnCRM_Metadata_Admin',
-					TabAccessService.IMPORT_TAB
+					TabAccessService.ACCOUNTS_TAB
 				}
 			) {
 				try {
@@ -361,73 +238,26 @@ private class TabAccessServiceTest {
 	}
 
 	@IsTest
-	static void theCheckRunsHourlyAsOneJob() {
-		System.runAs(TestUsers.admin()) {
-			// Tests see the org's real scheduled jobs, so an org already running the check
-			// (an earlier deploy) would refuse a second job of this name before the test begins.
-			TestDataFactory.clearScheduledJobs(new List<String>{ TabAccessScheduler.JOB_NAME });
-
-			Id first = TabAccessScheduler.start();
-			Id again = TabAccessScheduler.start();
-
-			Assert.areEqual(first, again, 'Starting it again finds the hourly job');
-			List<CronTrigger> jobs = [
-				SELECT Id, CronExpression
-				FROM CronTrigger
-				WHERE CronJobDetail.Name = :TabAccessScheduler.JOB_NAME
-			];
-			Assert.areEqual(1, jobs.size(), 'There is one job, not two');
-			Assert.areEqual('0 0 * * * ?', jobs[0].CronExpression, 'It runs every hour');
-		}
-	}
-
-	@IsTest
-	static void theHourlyCheckIsScheduledOnceAndQueuesASync() {
-		System.runAs(TestUsers.admin()) {
-			Test.startTest();
-			Id first = TabAccessScheduler.start();
-			Id second = TabAccessScheduler.start();
-			new TabAccessScheduler().execute(null);
-			Test.stopTest();
-
-			Assert.areEqual(first, second, 'Starting it again finds the same job');
-			Assert.isTrue(TabAccessScheduler.isScheduled(), 'It is scheduled');
-			Assert.areEqual(
-				5,
-				tabSetsOf(UserInfo.getUserId()).size(),
-				'The queued sync ran and gave the admin the tabs'
-			);
-		}
-	}
-
-	@IsTest
-	static void everyRoleSeesTheConsoleAndOnlyAdminsSeeTheAdminConsole() {
+	static void theNightlyStepQueuesTheSync() {
 		System.runAs(TestUsers.admin()) {
 			Id staff = userId(TEAM_MEMBER);
 
 			Test.startTest();
-			TabAccessService.syncNow();
+			NightlyStep step = TabAccessService.step();
+			new TabAccessService.NightlyCheck().execute(null);
 			Test.stopTest();
 
+			Assert.areEqual(TabAccessService.STEP_KEY, step.key, 'The step keeps its result on its own row');
 			Assert.areEqual(
-				new Set<String>{ TabAccessService.CONSOLE_APP },
-				appSetsOf(staff),
-				'Staff see BarnCRM Console and no admin app'
-			);
-			Assert.areEqual(
-				new Set<String>{ TabAccessService.CONSOLE_APP, TabAccessService.ADMIN_CONSOLE_APP },
-				appSetsOf(UserInfo.getUserId()),
-				'An admin sees both Core apps'
-			);
-			Assert.isTrue(
-				appSetsOf(userId(PRIYA)).isEmpty(),
-				'An extra permission alone is not a BarnCRM role, so it shows no app'
+				new Set<String>{ TabAccessService.ORGANIZATIONS_TAB },
+				accountSetsOf(staff),
+				'The queued sync ran and gave the Staff holder the Organizations tab'
 			);
 		}
 	}
 
 	@IsTest
-	static void theDefaultAccountTabsAreOrganizationsAndHouseholds() {
+	static void theDefaultAccountTabIsOrganizations() {
 		System.runAs(TestUsers.admin()) {
 			Id staff = userId(TEAM_MEMBER);
 
@@ -438,15 +268,14 @@ private class TabAccessServiceTest {
 			Assert.areEqual(
 				new Set<String>{ TabAccessService.ORGANIZATIONS_TAB },
 				accountSetsOf(staff),
-				'Today\'s tabs: Organizations, and no Accounts tab set'
+				'Organizations, and no Accounts tab set'
 			);
-			Assert.isTrue(holdsHouseholds(staff), 'And Households, with its feature on');
 			Assert.isTrue(accountSetsOf(userId(PRIYA)).isEmpty(), 'An extra permission alone is not a BarnCRM role');
 		}
 	}
 
 	@IsTest
-	static void accountsTabHidesHouseholdsAndOrganizationsAndBothShowsAllThree() {
+	static void accountsShowsTheAccountsTabAndBothShowsBoth() {
 		Id staff = userId(TEAM_MEMBER);
 		System.runAs(TestUsers.admin()) {
 			TabAccessService.syncNow();
@@ -464,7 +293,6 @@ private class TabAccessServiceTest {
 				accountSetsOf(staff),
 				'The save queued the sync: the Accounts tab instead of Organizations'
 			);
-			Assert.isFalse(holdsHouseholds(staff), 'Households is hidden too');
 			Assert.isTrue(
 				accountSetsOf(UserInfo.getUserId()).contains(TabAccessService.ACCOUNTS_TAB),
 				'The admin gets the Accounts tab as well'
@@ -480,15 +308,23 @@ private class TabAccessServiceTest {
 			Assert.areEqual(
 				new Set<String>{ TabAccessService.ACCOUNTS_TAB, TabAccessService.ORGANIZATIONS_TAB },
 				accountSetsOf(staff),
-				'Both: all three tabs'
+				'Both: both tabs'
 			);
-			Assert.isTrue(holdsHouseholds(staff), 'Households is back');
 		}
 	}
 
 	private static Set<String> accountSetsOf(Id userId) {
-		Set<String> names = setsOf(userId, 'BarnCRM_%_Tab');
-		names.retainAll(new Set<String>{ TabAccessService.ACCOUNTS_TAB, TabAccessService.ORGANIZATIONS_TAB });
+		Set<String> names = new Set<String>();
+		for (PermissionSetAssignment row : [
+			SELECT PermissionSet.Name
+			FROM PermissionSetAssignment
+			WHERE
+				AssigneeId = :userId
+				AND PermissionSet.Name IN (:TabAccessService.ACCOUNTS_TAB, :TabAccessService.ORGANIZATIONS_TAB)
+			WITH SYSTEM_MODE
+		]) {
+			names.add(row.PermissionSet.Name);
+		}
 		return names;
 	}
 
@@ -502,30 +338,5 @@ private class TabAccessServiceTest {
 			LIMIT 1
 		]
 		.Id;
-	}
-
-	private static Set<String> tabSetsOf(Id userId) {
-		return setsOf(userId, 'BarnCRM_Tab_%');
-	}
-
-	private static Boolean holdsHouseholds(Id userId) {
-		return setsOf(userId, TabAccessService.HOUSEHOLDS_SET).contains(TabAccessService.HOUSEHOLDS_SET);
-	}
-
-	private static Set<String> appSetsOf(Id userId) {
-		return setsOf(userId, 'BarnCRM_App_%');
-	}
-
-	private static Set<String> setsOf(Id userId, String pattern) {
-		Set<String> names = new Set<String>();
-		for (PermissionSetAssignment row : [
-			SELECT PermissionSet.Name
-			FROM PermissionSetAssignment
-			WHERE AssigneeId = :userId AND PermissionSet.Name LIKE :pattern
-			WITH SYSTEM_MODE
-		]) {
-			names.add(row.PermissionSet.Name);
-		}
-		return names;
 	}
 }

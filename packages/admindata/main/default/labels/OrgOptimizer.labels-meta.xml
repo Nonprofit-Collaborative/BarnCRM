@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>Core_OrgOptimizer_GroupData</fullName>
+        <categories>OrgOptimizer</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Org Optimizer: Overview group heading for record checks</shortDescription>
+        <value>Check Your Data</value>
+    </labels>
+    <labels>
+        <fullName>Core_OrgOptimizer_GroupSetup</fullName>
+        <categories>OrgOptimizer</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Org Optimizer: Overview group heading for setup checks</shortDescription>
+        <value>Check Your Setup</value>
+    </labels>
+    <labels>
+        <fullName>Core_OrgOptimizer_BadgeNew</fullName>
+        <categories>OrgOptimizer</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Org Optimizer: Errors tile badge; {0} unread entries</shortDescription>
+        <value>{0} New</value>
+    </labels>
+    <labels>
+        <fullName>Core_OrgOptimizer_BadgeNeedAttention</fullName>
+        <categories>OrgOptimizer</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Org Optimizer: Data Quality tile badge; {0} checks that found records</shortDescription>
+        <value>{0} Need Attention</value>
+    </labels>
+    <labels>
+        <fullName>Core_OrgOptimizer_AiExport</fullName>
+        <categories>OrgOptimizer</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Org Optimizer: AI-Readiness Export section name</shortDescription>
+        <value>AI-Readiness Export</value>
+    </labels>
+    <labels>
+        <fullName>Core_OrgOptimizer_Storage</fullName>
+        <categories>OrgOptimizer</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Org Checkup: Storage and limits finding title</shortDescription>
+        <value>Storage and Limits</value>
+    </labels>
+    <labels>
+        <fullName>Core_OrgOptimizer_LimitUsage</fullName>
+        <categories>OrgOptimizer</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Org Optimizer: one limit's use; {0} used, {1} allowed, {2} percent</shortDescription>
+        <value>{0} of {1} ({2}%)</value>
+    </labels>
+    <labels>
+        <fullName>Core_OrgOptimizer_LimitDataStorage</fullName>
+        <categories>OrgOptimizer</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Org Optimizer: name of the data storage limit, in MB</shortDescription>
+        <value>Data Storage (MB)</value>
+    </labels>
+    <labels>
+        <fullName>Core_OrgOptimizer_LimitFileStorage</fullName>
+        <categories>OrgOptimizer</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Org Optimizer: name of the file storage limit, in MB</shortDescription>
+        <value>File Storage (MB)</value>
+    </labels>
+    <labels>
+        <fullName>Core_OrgOptimizer_LimitApiRequests</fullName>
+        <categories>OrgOptimizer</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Org Optimizer: name of the daily API request limit</shortDescription>
+        <value>API Requests in the Last 24 Hours</value>
+    </labels>
+    <labels>
+        <fullName>Core_OrgOptimizer_LimitAsyncApex</fullName>
+        <categories>OrgOptimizer</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Org Optimizer: name of the daily background job limit</shortDescription>
+        <value>Background Jobs (Asynchronous Apex) in the Last 24 Hours</value>
+    </labels>
+    <labels>
+        <fullName>Core_OrgOptimizer_LimitSingleEmail</fullName>
+        <categories>OrgOptimizer</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Org Optimizer: name of the daily single email limit</shortDescription>
+        <value>Single Emails Sent Today</value>
+    </labels>
+    <labels>
+        <fullName>Core_OrgOptimizer_OwnHeading</fullName>
+        <categories>OrgOptimizer</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Org Optimizer: heading of BarnCRM's own storage list</shortDescription>
+        <value>What BarnCRM Stores</value>
+    </labels>
+    <labels>
+        <fullName>Core_OrgOptimizer_CheckInactiveUsers</fullName>
+        <categories>OrgOptimizer</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Org Optimizer: check title; {0} is the number of days</shortDescription>
+        <value>Active Users Who Have Not Logged In for {0} Days</value>
+    </labels>
+    <labels>
+        <fullName>Core_OrgOptimizer_CheckUnassignedPermissionSets</fullName>
+        <categories>OrgOptimizer</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Org Optimizer: check title, permission sets with nobody assigned</shortDescription>
+        <value>Permission Sets Nobody Is Assigned</value>
+    </labels>
+    <labels>
+        <fullName>Core_OrgOptimizer_CheckStaleReports</fullName>
+        <categories>OrgOptimizer</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Org Optimizer: check title; {0} is the number of days</shortDescription>
+        <value>Reports Not Run for {0} Days</value>
+    </labels>
+    <labels>
+        <fullName>Core_OrgOptimizer_CheckUnusedEmailTemplates</fullName>
+        <categories>OrgOptimizer</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Org Optimizer: check title, email templates never used</shortDescription>
+        <value>Email Templates Never Used</value>
+    </labels>
+    <labels>
+        <fullName>Core_OrgOptimizer_CheckInactiveFlows</fullName>
+        <categories>OrgOptimizer</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Org Optimizer: check title, flows left inactive</shortDescription>
+        <value>Inactive Flows</value>
+    </labels>
+    <labels>
+        <fullName>Core_OrgOptimizer_CheckJobsOfInactiveUsers</fullName>
+        <categories>OrgOptimizer</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Org Optimizer: check title, scheduled jobs owned by inactive users</shortDescription>
+        <value>Scheduled Jobs Owned by Inactive Users</value>
+    </labels>
+    <labels>
+        <fullName>Core_OrgOptimizer_CheckFieldLimit</fullName>
+        <categories>OrgOptimizer</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Org Optimizer: check title, objects near their custom field limit</shortDescription>
+        <value>Objects Near Their Custom Field Limit</value>
+    </labels>
+    <labels>
+        <fullName>Core_OrgOptimizer_CheckRecordTypes</fullName>
+        <categories>OrgOptimizer</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Org Optimizer: check title, record types unused or inactive</shortDescription>
+        <value>Record Types No Record Uses, or Inactive</value>
+    </labels>
+    <labels>
+        <fullName>Core_OrgOptimizer_FieldLimitExample</fullName>
+        <categories>OrgOptimizer</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Org Optimizer: {0} object, {1} custom fields, {2} the limit</shortDescription>
+        <value>{0}: {1} of {2} custom fields</value>
+    </labels>
+    <labels>
+        <fullName>Core_OrgOptimizer_RecordTypeInactive</fullName>
+        <categories>OrgOptimizer</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Org Optimizer: {0} object, {1} an inactive record type</shortDescription>
+        <value>{0}: {1} (inactive)</value>
+    </labels>
+    <labels>
+        <fullName>Core_OrgOptimizer_RecordTypeUnused</fullName>
+        <categories>OrgOptimizer</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Org Optimizer: {0} object, {1} a record type no record uses</shortDescription>
+        <value>{0}: {1} (no records)</value>
+    </labels>
+</CustomLabels>

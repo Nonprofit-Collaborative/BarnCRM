@@ -12,7 +12,7 @@ private class ImportCheckboxValuesTest {
 	}
 
 	private static Import_Template__c template;
-	private static Import_Batch__c batch;
+	private static Data_Job__c batch;
 
 	/** The generic contact list plus the two opt-out checkboxes. */
 	private static void given(List<Map<String, String>> values) {

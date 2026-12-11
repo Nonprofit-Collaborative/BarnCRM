@@ -5,7 +5,7 @@ scripts in `scripts/org/`; for how they work, read the comments at the top of ea
 
 ## Create a Test Org
 
-> **Not for production orgs:** BarnCRM is in pilot. We do not recommend installing pilot or testing versions in a production Salesforce org. Use a scratch org, a sandbox or a free Developer Edition org.
+> **Not for production orgs:** BarnCRM is in Beta. We do not recommend installing Beta or testing versions in a production Salesforce org. Use a scratch org, a sandbox or a free Developer Edition org.
 
 You need the Salesforce CLI (`sf`), a Dev Hub connected to it, and a clean checkout of `main`
 (see the repository README). Run every command from the
@@ -46,7 +46,7 @@ Do these in order.
 
 1. **Deploy Core only.** `scripts/org/deploy-packages.sh <alias> --core-only`. Never run it
    without `--core-only`, and never run `create-scratch-org.sh`, `seed-sample-data.sh` or script
-   T-SA-08. Skip the "Deploy the modules", "Load Sample Data" and "Test users" steps below.
+   T-GS-09. Skip the "Deploy the modules", "Load Sample Data" and "Test users" steps below.
    Core alone runs on Contacts and Accounts.
 2. **Work in the BarnCRM apps.** The BarnCRM Contact and Account record pages apply only in the
    BarnCRM apps (App Launcher, **BarnCRM Console** or **BarnCRM Admin Console**, or a module
@@ -60,24 +60,24 @@ Do these in order.
 3. **Hold these permission sets.** A System Administrator is not a BarnCRM Admin. Open
    **BarnCRM Settings**, **Access**, find yourself in **Find a person**, choose **BarnCRM
    Admin** and select **Give Access** (see [Access](../admin-guide/access.md)). That role
-   already carries Find and Export and Bulk Update. Add these under **Extra Permissions** only
+   already carries Record Finder and Export and Bulk Editor. Add these under **Extra Permissions** only
    while a script needs them, and remove them afterwards:
 
    | Extra permission | Give it for | Remove it |
    |---|---|---|
-   | BarnCRM Duplicate Review | T-DUP scripts, smoke item 13 | When the duplicate scripts are done |
+   | BarnCRM Duplicate Manager | T-DUP scripts, smoke item 13 | When the duplicate scripts are done |
    | BarnCRM Erase People | T-ERASE-01 and T-ERASE-02, smoke item 15, on fixture records only | Straight after that script |
    | BarnCRM Metadata Admin | Only for a test user who is not a BarnCRM Admin and must save custom metadata (BarnCRM Admin already includes it) | When those are done |
-   | BarnCRM Bulk Delete | The delete scripts in [Super Transformer and bulk delete](bulk-update-and-delete.md), on `Bulkdeltest` contacts only | Straight after |
+   | BarnCRM Bulk Delete | The delete scripts in [Bulk Editor and bulk delete](bulk-update-and-delete.md), on `Bulkdeltest` contacts only | Straight after |
 
-4. **First-run setup and the household catch-up.** The setup window (T-SA-01) shows to every
-   user until someone with **Manage BarnCRM Settings** finishes it, and only that person gets
-   **Finish Setup**; everyone else sees "An administrator needs to finish setting up
-   BarnCRM." If Core was deployed to this sandbox before, open **BarnCRM Settings**,
-   **General** first: if no window shows, setup is finished and T-SA-01 is Skipped.
-   **Warning:** turning **Households** on (in first-run setup or in **General**) queues a
+4. **Start BarnCRM and the household catch-up.** BarnCRM's automation is held until someone
+   with **Manage BarnCRM Settings** clicks **Start BarnCRM**, step 1 of Getting Started on the
+   home page (T-GS-01). If Core was deployed to this sandbox before, open **Home** first: if
+   step 1 shows **Done**, it was started and T-GS-01 is Skipped.
+   **Warning:** turning **Households** on (in Start BarnCRM or with **Turn on households** on
+   **People and Households**) queues a
    background catch-up that gives a household to existing contacts that have none, on real
-   records. That is a bulk change to real data. Decide before you finish setup or switch it on;
+   records. That is a bulk change to real data. Decide before you start BarnCRM or switch it on;
    the household scripts need it on, so run them only in a sandbox you can refresh.
 5. **Create the fixture records first.** Scripts that say Garcia use records that exist only
    in sample data. Create these instead, all with the test prefix **Zztest**, so nothing
@@ -92,22 +92,22 @@ Do these in order.
 
    The household then reads **3** members. **Wherever a
    script says Garcia, read Zztest**: The Garcia Family is The Zztest Family,
-   `harper.garcia1@example.org` is `harper.zztest1@example.org`, and a Find or Super Transformer
+   `harper.garcia1@example.org` is `harper.zztest1@example.org`, and a Record Finder or Bulk Editor
    condition **Last Name equals Garcia** is **Last Name equals Zztest**. With the fixture in
    place, T-IMP-01 gives the counts it states (3 created, 0 updated, 1 matched, 1 rejected);
    without Harper they would be 4, 0, 0, 1. Test emails use `example.org`, so none matches a
    real person.
-6. **Check the count before anything bulk.** Before a Super Transformer run, a bulk delete, an import
-   or an erase, the preview must name only fixture records: a Super Transformer run on `Zztest` shows 3
+6. **Check the count before anything bulk.** Before a Bulk Editor run, a bulk delete, an import
+   or an erase, the preview must name only fixture records: a Bulk Editor run on `Zztest` shows 3
    records, a bulk delete on `Bulkdeltest` shows 3, an import shows only the rows in the
    test file. If it shows more, cancel and fix the condition. Never use a condition that can
    match a real person, and never choose a real record in a merge, move, erase or relationship
    step.
 7. **Scripts to skip** (record Skipped, "Core-only real-org sandbox"): every script on the
-   Fundraising (gift mirrors included), Mirror, Volunteers, Rollup Builder and Migration Assistant pages (except T-MIG-12 steps 4 to 6, which check Core without BarnCRM Migration); T-SA-02 (needs a fresh org) and T-SA-07
-   to T-SA-09 (sample data); T-HH-14 (needs a person account); every script on the Org
-   Optimizer and Health Check page, smoke item 14 included, unless BarnCRM Org Optimizer was
-   deployed too (`--core-only` leaves it out); and the whole smoke list from
+   Fundraising (gift syncs included), Gift Syncs, Volunteers, Rollup Builder and Migration Assistant pages (except T-MIG-12 steps 4 to 6, which check Core without BarnCRM Admin and Data Management); T-GS-02 and T-GS-03 (need a fresh org) and T-GS-08
+   to T-GS-10 (sample data); T-HH-14 (needs a person account); the Org Optimizer
+   scripts (T-HC-01, T-HC-02, T-HC-08 to T-HC-14, T-HC-17, T-HC-18 and T-HC-20), unless BarnCRM
+   Admin and Data Management was deployed too (`--core-only` leaves it out); and the whole smoke list from
    item 16 on. Run smoke items 1 to 15 ([Smoke list](README.md#smoke-list-every-build-about-one-hour)).
    On the full list, skip any other step that names sample data or a module; do not change real
    records to make it work.
@@ -119,8 +119,8 @@ Do these in order.
 
 ## Deploy the Modules
 
-`create-scratch-org.sh` deploys Core only. To deploy every module (Rollup Builder, Fundraising,
-Volunteers, Mirror and the rest) on top:
+`create-scratch-org.sh` deploys Core only, Rollup Builder and Payments included. To deploy every
+module (Fundraising, Volunteers, Mirror and the rest) on top:
 
 ```bash
 scripts/org/deploy-packages.sh <alias>
@@ -134,7 +134,7 @@ exactly as written, run it with `STRIP_APEX_INDENT=0`.
 Then give your login user the module admin permission sets:
 
 ```bash
-sf org assign permset --target-org <alias> --name Rollup_Builder_Admin --name Giving_Admin --name Volunteers_Admin --name Salesforce_Records_Sync --name Accounting_Export --name Inbound_Gifts --name Provider_Requests
+sf org assign permset --target-org <alias> --name Rollup_Builder_Admin --name Fundraising_Admin --name Volunteers_Admin --name Salesforce_Records_Sync --name Accounting_Export --name Inbound_Gifts
 ```
 
 To test Core alone (the Standard Edition with nothing else installed), skip this step and use a
@@ -150,12 +150,11 @@ Scratch orgs only. Never in a real-org sandbox: use the fixture in
 scripts/org/seed-sample-data.sh <alias>
 ```
 
-It deploys BarnCRM Sample Data first when the org does not have it (an org without a
-namespace), then loads 200 households, their contacts, 25 organizations, connections and affiliations, and,
+It loads 200 households, their contacts, 25 organizations, connections and affiliations, and,
 with the modules deployed, gifts, funds, appeals, commitments and volunteer records. It waits
 until every background job has finished, which takes a few minutes with Fundraising installed.
-Loading twice is refused; remove the set first (script T-SA-07 in
-[Setup Assistant](setup-assistant.md) covers removal through the app).
+Loading twice is refused; remove the set first (script T-GS-08 in
+[Getting Started](getting-started.md) covers removal through the app).
 
 Then, with Fundraising installed, open **BarnCRM Settings**, **Rollups**, and select
 **Recalculate**, so giving totals are filled in before you test them.
@@ -198,23 +197,23 @@ Steps:
    **Access**, find each user in **Find a person**, choose the role, and select **Give Access**.
    Add the Fundraising set under the extra permissions on the same page. The Volunteers and Rollup
    Builder sets are not listed there: they follow the role, given automatically when the role
-   is given on this page (and by the hourly access check). See
+   is given on this page (and by the nightly Role Access Check). See
    [Access](../admin-guide/access.md).
 
    Or assign the permission sets from the CLI. This assigns the sets directly rather than the
    role, so name the Volunteers set too:
 
    ```bash
-   sf org assign permset --target-org <alias> --on-behalf-of staff@<alias>.barncrm.test --name BarnCRM_Staff --name Giving_Staff --name Volunteers_Staff
-   sf org assign permset --target-org <alias> --on-behalf-of readonly@<alias>.barncrm.test --name BarnCRM_Read_Only --name Giving_Read_Only --name Volunteers_Read_Only
+   sf org assign permset --target-org <alias> --on-behalf-of staff@<alias>.barncrm.test --name BarnCRM_Staff --name Fundraising_Staff --name Volunteers_Staff
+   sf org assign permset --target-org <alias> --on-behalf-of readonly@<alias>.barncrm.test --name BarnCRM_Read_Only --name Fundraising_Read_Only --name Volunteers_Read_Only
    ```
 
 3. Log in as a test user: `sf org open --target-org <alias>-staff` (or `<alias>-ro`). Use a
    private browser window for each user so sessions do not mix. To get a password instead,
    run `sf org generate password --target-org <alias> --on-behalf-of <username>`.
 
-Feature permission sets (**BarnCRM Bulk Update**, **BarnCRM Bulk Delete**, **BarnCRM Erase
-People**, **BarnCRM Duplicate Review** and the rest) are given to the staff and read-only users
+Feature permission sets (**BarnCRM Bulk Editor**, **BarnCRM Bulk Delete**, **BarnCRM Erase
+People**, **BarnCRM Duplicate Manager** and the rest) are given to the staff and read-only users
 only when a script says so. Many negative scripts depend on those users not having them. The
 admin already holds every Core set, these included, because the create script assigns them all:
 that is more than a real BarnCRM Admin holds, so test a permission's absence with the staff
@@ -250,17 +249,17 @@ The Apex tests follow the same model: each test user is on a profile that holds 
 permission and gets the standard access its sets declare from a permission set the test builds
 (see "Tests run as a user they create" in the contributor guide's CI page).
 
-## Edition Modes
+## Showing the Nonprofit Modules
 
-BarnCRM has two editions: the **Standard Edition** (Core, no nonprofit modules offered) and the
-**Nonprofit Edition** (Core plus Fundraising and the other nonprofit modules). The edition is chosen
-once, in the first-run setup window, and decides what BarnCRM shows and offers; it never
-installs or removes anything. See [Editions](../admin-guide/editions.md).
+BarnCRM comes as two installs: the **Standard Edition** (Core) and the **Nonprofit Edition** (Core
+plus Fundraising and the other nonprofit modules). Which modules BarnCRM offers is decided by
+one choice, **Show Nonprofit Modules**, asked in Start BarnCRM and changed in the Module Manager;
+it never installs or removes anything. See [Module Manager](../admin-guide/module-manager.md).
 
-- Most scripts assume the **Nonprofit Edition**. Choose it the first time you open the app
-  (script T-SA-01 in [Setup Assistant](setup-assistant.md)).
-- Scripts that check what the Standard Edition hides say so in their prerequisites. Switch with
-  **BarnCRM Settings**, **General**, **Edition**, **Change Edition**, and switch back afterwards.
+- Most scripts assume **Show Nonprofit Modules** is ticked, as it is by default (script T-GS-01
+  in [Getting Started](getting-started.md)).
+- Scripts that check what clearing it hides say so in their prerequisites. Clear it with
+  **BarnCRM Settings**, **Modules**, **Show Nonprofit Modules**, and tick it again afterwards.
 
 ## Record Results
 
@@ -298,8 +297,8 @@ says what to include. Fill the bug report in like this:
 - **Org shape**: Person Accounts is "Agentforce Nonprofit or Person Accounts"; platform-only is
   "Platform only".
 - **BarnCRM version**: no package version exists yet, so write `main at <short sha>`.
-- **Module**: the package the script tests. Rollup Builder is not in the list: choose "Not
-  sure" and name it in the description.
+- **Module**: the package the script tests. For a Rollup Builder script choose Rollup Builder;
+  for a Payments script choose Core.
 - **Error Log message**: if the app showed an error, open **BarnCRM Settings**, **Error Log**,
   and copy the newest entry. See [Error log](../admin-guide/error-log.md).
 

@@ -15,7 +15,7 @@
     <shouldDisplayActionButton>false</shouldDisplayActionButton>
     <shouldIgnoreGlobalDelay>false</shouldIgnoreGlobalDelay>
     <startDate>2026-10-13</startDate>
-    <targetPageKey1>Import</targetPageKey1>
+    <targetPageKey1>Super_Importer</targetPageKey1>
     <targetPageType>standard__navItemPage</targetPageType>
     <timesToDisplay>1</timesToDisplay>
     <title>Check the Preview Before You Import</title>

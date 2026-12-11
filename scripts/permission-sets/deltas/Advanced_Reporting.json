@@ -1,0 +1,11 @@
+{
+  "Admin": {
+    "label": "Advanced Reporting Admin",
+    "description": ["Everything Advanced Reporting Staff holds: runs the dashboards with the person's own", "access. Given to BarnCRM Admin holders."]
+  },
+  "Read_Only": {
+    "label": "Advanced Reporting Read Only",
+    "description": ["Opens Advanced Reporting to run its dashboards with the person's own access. Given to", "Read Only holders."],
+    "readOnly": true
+  }
+}

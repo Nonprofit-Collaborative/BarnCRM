@@ -23,15 +23,17 @@ person account never moves a household: the address is theirs alone.
 A winter address does not have to be moved by hand. A **seasonal** address carries the dates
 it is used, and a nightly job makes it the address in use on the day its season starts and
 puts the previous address back on the day the season ends. The job records when it last ran
-and what it did, in two places you can see without leaving the app: the BarnCRM home
-page and the Addresses page of BarnCRM Settings. A nightly job you cannot see is a nightly
-job you cannot trust, which is why the last run is shown rather than assumed.
+and what it did, and the Addresses page of BarnCRM Settings shows both. If the job stops
+running, or seasonal addresses are on but the job is not scheduled, the **Needs Attention**
+card on the BarnCRM home page says so. A nightly job you cannot see is a nightly job you
+cannot trust, which is why the last run is shown rather than assumed.
 
 ## How to Turn It On
 
 Addresses is part of Core, but on a new install it is off until you turn it on. In
-**BarnCRM Settings**, **General**, choose **Turn On** in the **Addresses** row (or leave it
-ticked in first-run setup); see [BarnCRM Settings](barncrm-settings.md). There is nothing to
+**BarnCRM Settings**, **Addresses**, tick **Turn on addresses** and save (or leave it ticked in
+Start BarnCRM); untick it to turn it off again. See
+[BarnCRM Settings](barncrm-settings.md#turn-on-switches). There is nothing to
 install and no Setup step. Once it is on, two things are worth setting once.
 
 1. Open the **BarnCRM Admin Console** app and choose **BarnCRM Settings**.
@@ -56,17 +58,11 @@ install and no Setup step. Once it is on, two things are worth setting once.
      move before a mailing goes out.
 4. Choose **Save**. The change applies to the next address you edit.
 
-**Addresses of deleted records** (on the same page) says what happens to a household's,
-organization's or person's addresses when it is deleted. It always shows one of these
-two; a new install shows the first.
-
-- **Delete their addresses** (the default): the addresses go to the Recycle Bin with the
-  record, and come back, linked to it again, when you restore it. Each address belongs to one
-  household, organization or person, so no one else's address is touched. Deleting a
-  household whose people are its contacts deletes those people too, and their addresses go
-  with them. A merge is not a delete: the addresses move to the record you keep.
-- **Keep their addresses**: the addresses stay on file, belonging to nobody, as they did
-  before this setting. Restoring the record does not link them again.
+**Addresses of deleted records** (on the same page, default **Delete their addresses**) says
+what happens to a household's, organization's or person's addresses when it is deleted; its
+info icon explains both choices. Deleting a household whose people are its contacts deletes
+those people too, and their addresses go with them. With **Keep their addresses**, restoring
+the record does not link them again.
 
 BarnCRM's own clean-ups (the nightly tidy-up of empty households, and erasing a person) delete
 the addresses whichever you choose. The work is done by two automations on the
@@ -79,8 +75,6 @@ Then turn on the seasonal address swap, which is off until you turn it on.
    BarnCRM schedules the nightly job for you: there is no separate button to press.
 6. Under **Seasonal Address Swap** the message now reads "The swap runs every night at
    12:30 AM, in your organization's time zone" and the date of the next run appears under it.
-   Before you turned the switch on, it read "Seasonal Addresses is off, so seasonal
-   addresses will not move on their own."
 7. Choose **Run the Swap Now** once, so you do not have to wait until tomorrow to see that it
    works. Refresh the page after a minute: **Seasonal Addresses Last Swapped** shows the time
    it finished and a sentence saying how many addresses moved.
@@ -93,10 +87,8 @@ You need the **Manage BarnCRM Settings** permission, which the BarnCRM Admin acc
 gives you, to save the switch or to use **Run the Swap Now**. Everyone else sees the same
 last run and cannot change either.
 
-There is nothing to do in Setup. Scheduling Apex is normally a Setup task, and BarnCRM
-does not ask you to do that: the **Turn on seasonal addresses** switch is the supported way to
-schedule the swap. The Module Manager switches whole modules on and off; the seasonal swap
-belongs to Core, which is always on, so it is scheduled here.
+There is nothing to do in Setup: the **Turn on seasonal addresses** switch is the supported way
+to schedule the swap.
 
 Two things to know about the schedule.
 
@@ -118,10 +110,10 @@ Addresses appear in two places once you are set up: an **Addresses** card on eve
 household, organization, and person record, and an **Addresses** tab in the BarnCRM
 app for reporting and list views.
 
-The card reads and saves addresses as the person using it, through Salesforce's own record
-service, so it shows exactly what their object and field access allows and nothing more. An
-address edited elsewhere on the page shows on the card without a reload, and after **Set as
-Primary** the record's own address boxes refresh too.
+The card reads and saves addresses as the person using it, so it shows exactly what their
+object and field access allows and nothing more. An address edited elsewhere on the page shows
+on the card without a reload, and after **Set as Primary** the record's own address boxes
+refresh too.
 
 ## A Five-Minute Walkthrough
 
@@ -238,7 +230,7 @@ left is the one that becomes **Former**, and it still goes to the winter address
 status menu) when mail comes back; BarnCRM never sets or clears it. An undeliverable primary
 address is flagged in red on the card, and the **Primary Addresses Marked Undeliverable** check
 in **Org Optimizer**, **Data Quality** lists every household, organization and person whose
-primary is marked that way, with **Open in Find** (see [Data Quality](data-hygiene.md)).
+primary is marked that way, with **Open in Record Finder** (see [Data Quality](data-hygiene.md)).
 
 **A Former address stays out of use.** The seasonal swap skips a **Former** seasonal address
 (the household no longer winters there) and never puts a **Former** address back when a season
@@ -256,11 +248,9 @@ started when that is known. Below them, **Former Addresses** is a closed group, 
 **Former** address and any address whose end date has passed, each with its dates (for
 example "January 5, 2020 to October 1, 2026"). Select the group's heading to open it.
 
-**Address card fields** (BarnCRM Settings, **Addresses**) adds fields of your choice to every
-address on the card: tick them in the list, which holds every custom Address field, yours
-included, and the address number. Nothing is ticked on a new install, so the card shows only
-its usual fields. A field someone cannot see is left out for them, and a field the card
-already shows is not repeated.
+**Address card fields** (BarnCRM Settings, **Addresses**, nothing ticked by default) adds
+fields of your choice to every address on the card; a field the card already shows is not
+repeated.
 
 **How the card looks.** The addresses are a list divided by lines. Each line has the address
 icon, its type (a link to the address record) and its badges (**Primary** with a star,
@@ -293,9 +283,9 @@ that the nightly job really works, before the winter mailing goes out.
 7. Now set the Arizona address's end date to yesterday, save, and choose **Run the Swap Now**
    again. The summary reads "0 moved to a seasonal address, 1 moved back", the badge is back
    on the home address, and the household's address boxes read Springfield again.
-8. Open the **BarnCRM Console** home page. The **Seasonal Addresses Last Swapped** tile shows
-   the same time and the same sentence. That tile is where you will notice, on an ordinary
-   morning, if the job has stopped running.
+8. Open the **BarnCRM Console** home page. **Needs Attention** has no seasonal address row,
+   because the swap ran. That card is where you will notice, on an ordinary morning, if the
+   job has stopped running.
 
 A range that crosses New Year works the same way and is entered as one range. November 1 to
 March 31 means the household is in Arizona on November 1, on Christmas Day, and on March 31,
@@ -392,9 +382,9 @@ where a mailing actually went.
 **Expecting the swap to happen without turning it on.** Entering seasonal dates is not enough:
 **Turn on seasonal addresses** has to be ticked and saved once, on the Addresses page of BarnCRM
 Settings, which schedules the nightly job. Until you do that, the page says so in as many
-words and the home page tile says the swap has not run. If
-the tile ever says the swap is scheduled but has not run in more than 36 hours, choose
-**Run the Swap Now** and check the Error Log.
+words and the swap has not run. If **Needs Attention** on the home page ever says the swap
+is scheduled but has not run in more than 36 hours, choose **Run the Swap Now** and check the
+Error Log.
 
 **Two seasonal addresses covering the same day.** If a household has a November to March
 address and a December to February address, both cover Christmas. BarnCRM uses the one

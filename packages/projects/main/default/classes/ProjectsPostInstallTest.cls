@@ -35,7 +35,7 @@ private class ProjectsPostInstallTest {
 			User member = TestUsers.standardUser('Member');
 			insert as system new PermissionSetAssignment(
 				AssigneeId = member.Id,
-				PermissionSetGroupId = TestDataFactory.prepareRoleGroup('Program_Staff').Id
+				PermissionSetGroupId = TestDataFactory.prepareRoleGroup('Team_Member').Id
 			);
 
 			Test.startTest();

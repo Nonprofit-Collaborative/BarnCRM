@@ -1,5 +1,5 @@
 /**
- * The recipe clock of BarnCRM Connector (design Sections
+ * The recipe clock of BarnCRM Integration Builder (design Sections
  * 3.2, 3.7 and 3.10). No Scheduled Apex and no person: Scheduled Apex runs as whoever
  * scheduled it and stops once that person is deactivated. Instead each lane has a heartbeat, a
  * Queueable its start event's trigger starts, so it runs as that lane's identity (the Automated
@@ -137,10 +137,10 @@ public with sharing class ConnectorClock implements Queueable {
 	public static void publish(Set<String> lanes) {
 		List<SObject> events = new List<SObject>();
 		if (lanes.contains(LANE_AUTOMATION)) {
-			events.add(new Connector_Start__e());
+			events.add(new Integration_Builder_Start__e());
 		}
 		if (lanes.contains(LANE_USER)) {
-			events.add(new Connector_Start_User__e());
+			events.add(new Integration_Builder_Start_User__e());
 		}
 		if (!events.isEmpty()) {
 			EventBus.publish(events);
@@ -224,17 +224,17 @@ public with sharing class ConnectorClock implements Queueable {
 		if (!paused) {
 			ConnectorRunStore.releaseWaiting(runAs);
 			Datetime now = Datetime.now();
-			List<Connector_Run__c> runs = new List<Connector_Run__c>();
-			List<Connector_Recipe__c> moved = new List<Connector_Recipe__c>();
+			List<Integration_Builder_Run__c> runs = new List<Integration_Builder_Run__c>();
+			List<Integration_Builder_Recipe__c> moved = new List<Integration_Builder_Recipe__c>();
 			List<String> problems = new List<String>();
 			Set<Id> identities = ConnectorIntegrationUser.identityIds();
-			for (Connector_Recipe__c recipe : ConnectorRunStore.due(runAs, now)) {
+			for (Integration_Builder_Recipe__c recipe : ConnectorRunStore.due(runAs, now)) {
 				if (low()) {
 					break;
 				}
 				// Only what the beat moved is written back: the runner, an App Poll and an admin
 				// change the rest of the recipe meanwhile, and a stale copy would undo it.
-				Connector_Recipe__c slim = new Connector_Recipe__c(Id = recipe.Id);
+				Integration_Builder_Recipe__c slim = new Integration_Builder_Recipe__c(Id = recipe.Id);
 				String mark = recipe.Watermark__c;
 				try {
 					runs.addAll(dueRuns(recipe, identities, now));
@@ -260,14 +260,18 @@ public with sharing class ConnectorClock implements Queueable {
 	}
 
 	/** A due recipe's runs: one for a schedule, the changed records' for a Record Change. */
-	private static List<Connector_Run__c> dueRuns(Connector_Recipe__c recipe, Set<Id> identities, Datetime now) {
+	private static List<Integration_Builder_Run__c> dueRuns(
+		Integration_Builder_Recipe__c recipe,
+		Set<Id> identities,
+		Datetime now
+	) {
 		Map<String, Object> starter = ConnectorRecipeDocument.mapOf(
 			ConnectorRecipeDocument.parse(recipe.Definition_JSON__c).get('trigger')
 		);
 		if (recipe.Trigger_Kind__c == ConnectorRecipes.SCHEDULE) {
 			Datetime due = recipe.Next_Run_At__c == null ? now : recipe.Next_Run_At__c;
 			recipe.Next_Run_At__c = ConnectorTriggers.nextAt(starter, now);
-			return new List<Connector_Run__c>{
+			return new List<Integration_Builder_Run__c>{
 				ConnectorTriggers.newRun(
 					recipe,
 					'Schedule',
@@ -290,7 +294,7 @@ public with sharing class ConnectorClock implements Queueable {
 	 * A recipe that could not run or poll (its object or a field gone, no access) tries again in
 	 * 15 minutes, counts as a failure and pauses itself at its limit.
 	 */
-	private static String failedPoll(Connector_Recipe__c recipe, Exception refused, Datetime now) {
+	private static String failedPoll(Integration_Builder_Recipe__c recipe, Exception refused, Datetime now) {
 		recipe.Next_Run_At__c = now.addMinutes(POLL_MINUTES);
 		recipe.Consecutive_Failures__c =
 			(recipe.Consecutive_Failures__c == null ? 0 : recipe.Consecutive_Failures__c) + 1;

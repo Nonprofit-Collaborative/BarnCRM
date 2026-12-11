@@ -1,5 +1,5 @@
 /**
- * Saved Super Transformer step lists (C-50f1): a named, org-wide
+ * Saved Bulk Editor step lists (C-50f1): a named, org-wide
  * definition of an object, a filter and the changes, kept as one version 1 JSON document in
  * `Saved_Transform__c.Definition_JSON__c`.
  *
@@ -9,7 +9,7 @@
  * A save checks the document's shape and its steps, never the records: loading a list only fills
  * the page in, and a run still compiles the query, checks every field and saves every record as
  * the person who runs it. Every read and write is in user mode, so the object permissions of
- * BarnCRM Bulk Update (read, create, edit, delete) are what grant access; the sharing model is
+ * BarnCRM Bulk Editor (read, create, edit, delete) are what grant access; the sharing model is
  * public read and write, so every user of the tool sees every list.
  *
  * A row of Kind Map is a saved map of the Mapper instead: the step list methods never read or change one, and the map methods never read or
@@ -207,7 +207,7 @@ public with sharing class SavedTransformService {
 		Saved_Transform__c saved = find(recordId, kind);
 		String cleaned = cleanName(name, kind);
 		requireFreeName(cleaned, saved.Id, kind);
-		// Only the name is written: the row read back carries Kind__c, which a Bulk Update user
+		// Only the name is written: the row read back carries Kind__c, which a Bulk Editor user
 		// may read but not edit, and a user-mode update refuses any read-only field it is handed.
 		update as user new Saved_Transform__c(Id = saved.Id, Name = cleaned);
 		saved.Name = cleaned;

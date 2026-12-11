@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+  <fullName>Message_Key__c</fullName>
+  <description>
+    Unique while the message stands: the module that sends it sets the key (a thank-you holds its
+    gift's identifier, a pledge reminder its scheduled payment and step), so the same message
+    cannot be made twice by accident. Cleared when the message may be made again.
+  </description>
+  <inlineHelpText>Held while this message stands, so the same message cannot be sent twice by accident.</inlineHelpText>
+  <label>Message Key</label>
+  <length>40</length>
+  <required>false</required>
+  <type>Text</type>
+  <unique>true</unique>
+  <externalId>true</externalId>
+  <trackTrending>false</trackTrending>
+</CustomField>

@@ -13,7 +13,6 @@
  * audit is not written for these: they are the job's run record, like the seasonal swap's, not
  * a setting anybody changed.
  */
-@NamespaceAccessible
 public without sharing class ErrorDigestWriter {
 	public static void recordRun(Datetime ranAt, String summary, Datetime coveredUntil) {
 		// Run state, not settings: kept on state rows.
@@ -26,8 +25,7 @@ public without sharing class ErrorDigestWriter {
 		);
 	}
 
-	/** The state key of the last run, which Org Optimizer's Health Check reads. */
-	@NamespaceAccessible
+	/** The state key of the last run, which Org Optimizer's Org Checkup reads. */
 	public static final String LAST_RUN = 'Error_Digest_Last_Run__c';
 	public static final String LAST_SUMMARY = 'Error_Digest_Last_Run_Summary__c';
 	public static final String COVERED_UNTIL = 'Error_Digest_Covered_Until__c';

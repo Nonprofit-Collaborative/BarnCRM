@@ -3,16 +3,13 @@
 import { createElement } from 'lwc';
 import DataManager from 'c/dataManager';
 import orgOptimizerInstalled from '@salesforce/apex/DataManagerController.orgOptimizerInstalled';
-import canViewArchive from '@salesforce/apex/ArchiveController.canViewArchive';
+import getToolLinks from '@salesforce/apex/DataManagerController.getToolLinks';
 
-// Someone who is not a BarnCRM Admin, given BarnCRM Archive Admin and BarnCRM Bulk Delete.
+// Someone who is not a BarnCRM Admin, given a module's archive permission set and BarnCRM Bulk Delete.
 jest.mock('@salesforce/customPermission/Manage_BarnCRM_Settings', () => ({ default: false }), {
   virtual: true
 });
-jest.mock('@salesforce/customPermission/Manage_Archive', () => ({ default: true }), {
-  virtual: true
-});
-jest.mock('@salesforce/customPermission/Find_And_Export_Records', () => ({ default: true }), {
+jest.mock('@salesforce/customPermission/Record_Finder_And_Export', () => ({ default: true }), {
   virtual: true
 });
 jest.mock('@salesforce/customPermission/Bulk_Update_Records', () => ({ default: false }), {
@@ -29,14 +26,9 @@ jest.mock(
   },
   { virtual: true }
 );
-jest.mock(
-  '@salesforce/apex/ArchiveController.canViewArchive',
-  () => {
-    const { createApexTestWireAdapter } = require('@salesforce/sfdx-lwc-jest');
-    return { default: createApexTestWireAdapter(jest.fn()) };
-  },
-  { virtual: true }
-);
+jest.mock('@salesforce/apex/DataManagerController.getToolLinks', () => ({ default: jest.fn() }), {
+  virtual: true
+});
 
 // eslint-disable-next-line @lwc/lwc/no-async-operation
 const flush = () => new Promise((resolve) => setTimeout(resolve, 0));
@@ -48,7 +40,7 @@ function tileNames(element) {
     .map((tile) => tile.name);
 }
 
-describe('c-data-manager for a BarnCRM Archive Admin', () => {
+describe('c-data-manager for an Archive Admin', () => {
   afterEach(() => {
     while (document.body.firstChild) {
       document.body.removeChild(document.body.firstChild);
@@ -56,11 +48,22 @@ describe('c-data-manager for a BarnCRM Archive Admin', () => {
     jest.clearAllMocks();
   });
 
-  it('shows Archive Rules and Archived Records but no administrator tools', async () => {
+  it('shows the archive tools the server lists for them, but no administrator tools', async () => {
+    // The server lists only the tools this person may use: Archive Rules and Archived Records.
+    getToolLinks.mockResolvedValue(
+      ['archive', 'archived'].map((name) => ({
+        name,
+        label: name,
+        description: name,
+        iconName: 'standard:shipment',
+        groupName: 'findChange',
+        tabName: 'Archive_And_Backup',
+        panel: name
+      }))
+    );
     const element = createElement('c-data-manager', { is: DataManager });
     document.body.appendChild(element);
     orgOptimizerInstalled.emit(false);
-    canViewArchive.emit(true);
     await flush();
 
     const names = tileNames(element);

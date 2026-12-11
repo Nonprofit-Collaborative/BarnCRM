@@ -263,6 +263,78 @@ def module_extension_classes(root="."):
     return out
 
 
+# Channels where a module hands another package a class name that package builds later.
+KIT_RESOLVER = "admindata"  # MigrationKitService builds Migration_Kit__mdt.Extension_Class__c
+LISTENER_RESOLVER = "core"  # PaymentEventProcessor builds the payment's listener name
+EXPORT_RESOLVER = "core"  # ExportFinish.nameOf: Core builds the finish handler from its name
+LISTENER_VALUE = re.compile(r"'listener'\s*=>\s*(?:'(\w+)'|(\w+)(?:\s*\.\s*(\w+))?)")
+EXPORT_CALL = re.compile(
+    r"\b(?:FindExportBatch\s*\.\s*for\w+|OffPlatformSendBatch\s*\.\s*start|ExportFinish\s*\.\s*nameOf)\s*\("
+)
+CLASS_ARG = re.compile(r"\b(\w+)\s*\.\s*class\b")
+
+
+def migration_kit_classes(root="."):
+    """[(path, class name)] for every Migration_Kit__mdt record's Extension_Class__c."""
+    out = []
+    pattern = os.path.join(root, "packages/*/main/default/customMetadata/Migration_Kit.*.md-meta.xml")
+    ns = {"m": "http://soap.sforce.com/2006/04/metadata"}
+    for f in sorted(glob.glob(pattern)):
+        for values in ElementTree.parse(f).getroot().findall("m:values", ns):
+            if values.findtext("m:field", namespaces=ns) == "Extension_Class__c":
+                value = (values.findtext("m:value", namespaces=ns) or "").strip()
+                if value:
+                    out.append((os.path.relpath(f, root), value))
+    return out
+
+
+def _constant_value(index, owner, name):
+    """The string a `static final String NAME = 'value';` in class `owner` holds, or None."""
+    top = index.find(owner)
+    if top is None or top.name not in index.raw:
+        return None
+    m = re.search(r"\b" + re.escape(name) + r"\s*=\s*'(\w+)'", index.raw[top.name], re.I)
+    return m.group(1) if m else None
+
+
+def _call_args(text, start):
+    """The text between the parenthesis that opens at `start - 1` and its match."""
+    depth, i = 1, start
+    while i < len(text) and depth:
+        depth += {"(": 1, ")": -1}.get(text[i], 0)
+        i += 1
+    return text[start : i - 1]
+
+
+def by_name_channels(index, root="."):
+    """[(where, resolver package, class name)] for the by-name channels beyond the registry.
+
+    - Migration_Kit__mdt.Extension_Class__c (built by the Migration Assistant);
+    - every `'listener' => X` in production Apex, X a literal or a constant (own class or
+      `Class.CONST`) resolved to its value (built by Payments);
+    - every `X.class` inside FindExportBatch.for*, OffPlatformSendBatch.start and
+      ExportFinish.nameOf arguments (Core builds the finish handler from `X.getName()`).
+    """
+    out = [(path, KIT_RESOLVER, name) for path, name in migration_kit_classes(root)]
+    for cls, me in sorted(index.types.items()):
+        if me.is_test:
+            continue
+        raw, text = index.raw[cls], index.text[cls]
+        for m in LISTENER_VALUE.finditer(raw):
+            if text[m.start() : m.start() + 2] != "''":
+                continue  # inside a comment
+            value = m.group(1)
+            if value is None:
+                owner, const = (m.group(2), m.group(3)) if m.group(3) else (cls, m.group(2))
+                value = _constant_value(index, owner, const)
+            if value:
+                out.append((f"{me.path}:{raw.count(chr(10), 0, m.start()) + 1}", LISTENER_RESOLVER, value))
+        for m in EXPORT_CALL.finditer(text):
+            for c in CLASS_ARG.finditer(_call_args(text, m.end())):
+                out.append((f"{me.path}:{raw.count(chr(10), 0, m.start()) + 1}", EXPORT_RESOLVER, c.group(1)))
+    return out
+
+
 def read_allowlist(path):
     """{(referencing class, target)} from 'Class Target: reason' lines; a missing reason is an error."""
     entries, errors = {}, []

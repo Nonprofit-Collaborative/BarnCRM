@@ -14,6 +14,7 @@
  * the one call into the matching engine, and `recordPairs` writes the platform's own duplicate
  * record sets.
  */
+@NamespaceAccessible
 public with sharing class DuplicateService {
 	/** How many records one call to the platform's matcher accepts. */
 	public static final Integer MAX_RECORDS_PER_CALL = 50;
@@ -42,21 +43,30 @@ public with sharing class DuplicateService {
 	 * is logged and answered with nothing so the scan carries on; the scan reads this to say
 	 * how many chunks it could not check, so a failed chunk never reads as a clean one.
 	 */
+	@NamespaceAccessible
 	public static Integer failureCount = 0;
 
 	/** Raised with a message the page shows as it is. */
+	@NamespaceAccessible
 	public class DuplicateException extends Exception {
 	}
 
-	/** Two records the platform says are the same thing. */
+	/** Two records the platform, a match source or a `DuplicatePairSource` says are the same thing. */
+	@NamespaceAccessible
 	public class Pair {
+		@NamespaceAccessible
 		public Id left;
+		@NamespaceAccessible
 		public Id right;
+		@NamespaceAccessible
 		public String key;
+		@NamespaceAccessible
 		public String ruleName;
 		/** Set when a match source found the pair rather than a rule. */
+		@NamespaceAccessible
 		public String reason;
 
+		@NamespaceAccessible
 		public Pair(Id first, Id second, String ruleName) {
 			Boolean firstLower = String.valueOf(first).compareTo(String.valueOf(second)) <= 0;
 			this.left = firstLower ? first : second;
@@ -70,6 +80,7 @@ public with sharing class DuplicateService {
 	 * The identifier a pair is remembered by: both record identifiers in ascending order, so A
 	 * with B and B with A are the same pair and are dismissed once.
 	 */
+	@NamespaceAccessible
 	public static String pairKey(Id first, Id second) {
 		if (first == null || second == null) {
 			return null;
@@ -185,6 +196,7 @@ public with sharing class DuplicateService {
 	 * people only when neither is the contact half of a person account, which the platform
 	 * cannot merge with a contact.
 	 */
+	@NamespaceAccessible
 	public static List<Pair> actionablePairs(List<Pair> pairs) {
 		List<Pair> result = new List<Pair>();
 		if (pairs == null || pairs.isEmpty()) {
@@ -451,6 +463,7 @@ public with sharing class DuplicateService {
 	}
 
 	/** The pairs left once the ones a person already dismissed are taken out. */
+	@NamespaceAccessible
 	public static List<Pair> withoutDismissed(List<Pair> pairs) {
 		List<Pair> result = new List<Pair>();
 		if (pairs == null || pairs.isEmpty()) {
@@ -538,6 +551,7 @@ public with sharing class DuplicateService {
 	 * Takes a suggestion away without remembering anything, which is what a merge leaves
 	 * behind: the two records are one record now, so the pair cannot come back.
 	 */
+	@NamespaceAccessible
 	public static void closeSet(Id duplicateRecordSetId) {
 		if (duplicateRecordSetId == null) {
 			return;

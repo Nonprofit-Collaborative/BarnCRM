@@ -21,12 +21,28 @@ public with sharing class SettingsController {
 	@TestVisible
 	private static final String CHECK_METADATA = 'metadata';
 	private static final String METADATA_PERMISSION = 'Manage_BarnCRM_Metadata';
+	/**
+	 * The navigation groups in the order the console lists them (`Group__c` values). A section
+	 * whose rows name no group goes in More (blank), which sits before System so Error Log,
+	 * System's last section, is always the last item.
+	 */
+	private static final List<String> GROUP_ORDER = new List<String>{
+		'Organization',
+		'People',
+		'Data',
+		'Fundraising',
+		'Programs',
+		'',
+		'System'
+	};
+	/** A section none of whose rows gives its place comes last in its group. */
+	private static final Decimal LAST_IN_GROUP = 10000;
 
 	/**
 	 * Core picklist settings whose blank means a choice, by key in lower case, with the value
 	 * a blank is shown as. Every reader already treats the blank as that choice, so the console
 	 * shows it rather than an empty box (Address Updates). A blank that means
-	 * "nobody has chosen yet", such as the coexistence mode, is not listed here.
+	 * "nobody has chosen yet", such as the household membership mode, is not listed here.
 	 */
 	private static final Map<String, String> BLANK_SHOWS_AS = new Map<String, String>{
 		'contact_address_change_behavior__c' => 'Update household'
@@ -60,6 +76,12 @@ public with sharing class SettingsController {
 	public class SectionModel {
 		@AuraEnabled
 		public String name;
+		/** The navigation group it is listed under (`Group__c`), blank for More. */
+		@AuraEnabled
+		public String navigationGroup;
+		/** Its icon in the navigation (`Section_Icon__c`), or null for the settings icon. */
+		@AuraEnabled
+		public String iconName;
 		@AuraEnabled
 		public List<SettingModel> settings;
 	}
@@ -75,6 +97,9 @@ public with sharing class SettingsController {
 		public String dataType;
 		@AuraEnabled
 		public String section;
+		/** The box it shows in on its page (`Box__c`), or null for the box titled with the page. */
+		@AuraEnabled
+		public String box;
 		@AuraEnabled
 		public String settingsObject;
 		/** The module the row belongs to (Core when the row names none), for a module's page. */
@@ -131,11 +156,27 @@ public with sharing class SettingsController {
 		@AuraEnabled
 		public String suggestedValue;
 		/**
-		 * Who turned a checkbox on and when, shown under it while it is on: Skip Backup Before
-		 * Archive, from its newest Setting Change, written on the server by the save.
+		 * Who turned a riskier checkbox on and when (one with a Turn On Confirmation), shown under
+		 * it while it is on, from its newest Setting Change, written on the server by the save.
 		 */
 		@AuraEnabled
 		public String turnedOnNote;
+		/**
+		 * The dialog that confirms turning a riskier checkbox on, from its module's help catalog;
+		 * null for every other setting, which turns on without asking.
+		 */
+		@AuraEnabled
+		public Confirmation turnOnConfirmation;
+	}
+
+	/** A confirmation dialog's words. */
+	public class Confirmation {
+		@AuraEnabled
+		public String title;
+		@AuraEnabled
+		public String message;
+		@AuraEnabled
+		public String button;
 	}
 
 	public class Option {
@@ -354,18 +395,13 @@ public with sharing class SettingsController {
 				change.settingName = labels.containsKey(stored) ? labels.get(stored) : record.Setting_Name__c;
 				change.oldValue = shownValue(record.Old_Value__c, choices.get(stored));
 				change.newValue = shownValue(record.New_Value__c, choices.get(stored));
-				if (stored == featuresStoredName()) {
-					change.settingName = System.Label.Core_Settings_FeaturesTurnedOn;
-					change.oldValue = shownFeatures(record.Old_Value__c);
-					change.newValue = shownFeatures(record.New_Value__c);
-				}
 				if (recordSettings.contains(stored)) {
 					change.oldValue = shownRecordName(record.Old_Value__c, recordNames);
 					change.newValue = shownRecordName(record.New_Value__c, recordNames);
 				}
 				if (String.isNotBlank(change.oldValue) && change.oldValue == change.newValue) {
-					// Both sides read the same on screen (for example two raw values that both
-					// show as "No features"), so the row would look like a change that did not happen.
+					// Both sides read the same on screen (for example two record Ids that both
+					// show as an unavailable record), so the row would look like a change that did not happen.
 					continue;
 				}
 				change.changedBy = record.Changed_By__r == null ? null : record.Changed_By__r.Name;
@@ -382,7 +418,7 @@ public with sharing class SettingsController {
 	/**
 	 * Each setting's label by the name an audit row stores ("BarnCRM_Settings__c.Key__c",
 	 * lower case), so Recent changes reads "Household naming pattern", not an API name.
-	 * A row that names something else, such as a Health Check fix, is shown as stored.
+	 * A row that names something else, such as an Org Checkup fix, is shown as stored.
 	 */
 	private static Map<String, String> labelsByStoredName() {
 		Map<String, String> labels = new Map<String, String>();
@@ -396,9 +432,9 @@ public with sharing class SettingsController {
 
 	/**
 	 * Each choice setting's labels by stored value (lower case), keyed like
-	 * `labelsByStoredName`, so Recent Changes shows what the setting's own picker shows: the
-	 * Edition row reads "Nonprofit Edition", not the stored code "Nonprofit". Translated when read,
-	 * so rows logged before a label changed read the current label too.
+	 * `labelsByStoredName`, so Recent Changes shows what the setting's own picker shows, not the
+	 * stored code. Translated when read, so rows logged before a label changed read the current
+	 * label too.
 	 */
 	private static Map<String, Map<String, String>> choiceLabelsByStoredName() {
 		Map<String, Map<String, String>> choices = new Map<String, Map<String, String>>();
@@ -411,18 +447,6 @@ public with sharing class SettingsController {
 				choices.put(storedNameOf(definition), byValue);
 			}
 		}
-		// The Edition row is a component with its own picker, which names the stored codes with
-		// these labels (editionSetting). Rows logged with legacy codes read as the editions that
-		// replaced them.
-		Map<String, String> editionLabels = new Map<String, String>{
-			ModuleDetectionService.SUITE_STANDARD.toLowerCase() => System.Label.Core_SuiteChoice_StandardName,
-			ModuleDetectionService.SUITE_NONPROFIT.toLowerCase() => System.Label.Core_SuiteChoice_NonprofitName
-		};
-		for (String oldValue : ModuleDetectionService.SUITE_BY_OLD_VALUE.keySet()) {
-			String renamed = ModuleDetectionService.SUITE_BY_OLD_VALUE.get(oldValue);
-			editionLabels.put(oldValue, editionLabels.get(renamed.toLowerCase()));
-		}
-		choices.put((SettingsService.CORE_SETTINGS_OBJECT + '.Suite__c').toLowerCase(), editionLabels);
 		// A Record Type row logs the record type's API name; it reads as the record type's label.
 		for (Setting_Definition__mdt definition : SettingDefinitionSelector.getAll()) {
 			if (
@@ -528,31 +552,6 @@ public with sharing class SettingsController {
 		return (settingsObject + '.' + definition.Setting_Key__c.trim()).toLowerCase();
 	}
 
-	/** The name an audit row stores for the features-turned-on list, in lower case. */
-	private static String featuresStoredName() {
-		String field = '.Features_Turned_On__c';
-		return (SettingsService.CORE_SETTINGS_OBJECT + field).toLowerCase();
-	}
-
-	/**
-	 * The Features row logs the stored key list ("DataManager,Addresses", or "None" before
-	 * first-run setup). It reads as the features' names, or "No features" for none.
-	 */
-	private static String shownFeatures(String stored) {
-		if (String.isBlank(stored)) {
-			return stored;
-		}
-		List<String> names = new List<String>();
-		for (String part : stored.split(',')) {
-			String key = part.trim();
-			if (String.isBlank(key) || key == FeatureSwitchService.NONE_ON || key == FeatureSwitchService.NONE_CHOSEN) {
-				continue;
-			}
-			names.add(FeatureController.nameOf(key));
-		}
-		return names.isEmpty() ? System.Label.Core_Settings_NoFeaturesOn : String.join(names, ', ');
-	}
-
 	/** A logged value as its choice's label when it is one, otherwise as stored. */
 	private static String shownValue(String stored, Map<String, String> byValue) {
 		if (stored == null || byValue == null) {
@@ -600,8 +599,7 @@ public with sharing class SettingsController {
 				definition.MasterLabel,
 				definition.Description__c,
 				definition.Section__c,
-				// The page the row shows on, when its section names a sub-section (P1).
-				SettingSections.pageFor(definition.Section__c),
+				definition.Box__c,
 				definition.Setting_Key__c
 			}
 		) {
@@ -617,7 +615,9 @@ public with sharing class SettingsController {
 		model.canEdit = FeatureManagement.checkPermission(EDIT_PERMISSION);
 		model.sections = new List<SectionModel>();
 		Map<String, SectionModel> sectionsByName = new Map<String, SectionModel>();
-		for (Setting_Definition__mdt definition : SettingDefinitionSelector.getAll()) {
+		List<Setting_Definition__mdt> definitions = SettingDefinitionSelector.getAll();
+		SectionPlaces places = new SectionPlaces(definitions);
+		for (Setting_Definition__mdt definition : definitions) {
 			SettingModel setting;
 			try {
 				setting = toSetting(definition);
@@ -634,38 +634,89 @@ public with sharing class SettingsController {
 			if (section == null) {
 				section = new SectionModel();
 				section.name = setting.section;
+				section.navigationGroup = places.groupOf(setting.section);
+				section.iconName = places.iconOf(setting.section);
 				section.settings = new List<SettingModel>();
 				sectionsByName.put(section.name, section);
 				model.sections.add(section);
 			}
 			section.settings.add(setting);
 		}
-		model.sections = inShippedOrder(model.sections);
+		model.sections = inListedOrder(model.sections, places);
 		return model;
 	}
 
 	/**
-	 * Sections in the order SettingSections.all() gives, so the console opens on General.
-	 * A section no package declared there keeps its place after the known ones.
+	 * Where each section sits, read from every shipped row (shown or not), so a section keeps
+	 * its group, icon and place whichever of its rows this person sees: the first row of the
+	 * section that gives each one wins.
 	 */
-	private static List<SectionModel> inShippedOrder(List<SectionModel> sections) {
-		Map<String, Integer> rank = new Map<String, Integer>();
-		List<String> shipped = SettingSections.all();
-		for (Integer i = 0; i < shipped.size(); i++) {
-			rank.put(shipped[i].deleteWhitespace().toLowerCase(), i);
+	private class SectionPlaces {
+		private final Map<String, String> groupBySection = new Map<String, String>();
+		private final Map<String, String> iconBySection = new Map<String, String>();
+		private final Map<String, Decimal> orderBySection = new Map<String, Decimal>();
+
+		private SectionPlaces(List<Setting_Definition__mdt> definitions) {
+			for (Setting_Definition__mdt definition : definitions) {
+				String key = keyOf(definition.Section__c);
+				if (!groupBySection.containsKey(key) && String.isNotBlank(definition.Group__c)) {
+					groupBySection.put(key, definition.Group__c.trim());
+				}
+				if (!iconBySection.containsKey(key) && String.isNotBlank(definition.Section_Icon__c)) {
+					iconBySection.put(key, definition.Section_Icon__c.trim());
+				}
+				if (!orderBySection.containsKey(key) && definition.Section_Order__c != null) {
+					orderBySection.put(key, definition.Section_Order__c);
+				}
+			}
 		}
-		List<List<SectionModel>> slots = new List<List<SectionModel>>();
-		for (Integer i = 0; i <= shipped.size(); i++) {
-			slots.add(new List<SectionModel>());
+
+		private String groupOf(String section) {
+			String found = groupBySection.get(keyOf(section));
+			return found == null ? '' : found;
 		}
+
+		private String iconOf(String section) {
+			return iconBySection.get(keyOf(section));
+		}
+
+		private Decimal orderOf(String section) {
+			Decimal found = orderBySection.get(keyOf(section));
+			return found == null ? LAST_IN_GROUP : found;
+		}
+
+		private String keyOf(String section) {
+			return section == null ? '' : section.trim().toLowerCase();
+		}
+	}
+
+	/**
+	 * Sections in the order the navigation lists them: by group (GROUP_ORDER), then by their
+	 * place in the group, then by name. So the console opens on General, Organization's first.
+	 */
+	private static List<SectionModel> inListedOrder(List<SectionModel> sections, SectionPlaces places) {
+		Integer moreRank = GROUP_ORDER.indexOf('');
+		Map<String, List<SectionModel>> byKey = new Map<String, List<SectionModel>>();
 		for (SectionModel section : sections) {
-			String name = section.name == null ? '' : section.name.deleteWhitespace().toLowerCase();
-			Integer slot = rank.containsKey(name) ? rank.get(name) : shipped.size();
-			slots[slot].add(section);
+			Integer rank = GROUP_ORDER.indexOf(section.navigationGroup);
+			rank = rank < 0 ? moreRank : rank;
+			String place = String.valueOf(places.orderOf(section.name).setScale(0).intValue());
+			String key =
+				String.valueOf(rank).leftPad(2, '0') +
+				'|' +
+				place.leftPad(6, '0') +
+				'|' +
+				(section.name == null ? '' : section.name.toLowerCase());
+			if (!byKey.containsKey(key)) {
+				byKey.put(key, new List<SectionModel>());
+			}
+			byKey.get(key).add(section);
 		}
+		List<String> keys = new List<String>(byKey.keySet());
+		keys.sort();
 		List<SectionModel> ordered = new List<SectionModel>();
-		for (List<SectionModel> slot : slots) {
-			ordered.addAll(slot);
+		for (String key : keys) {
+			ordered.addAll(byKey.get(key));
 		}
 		return ordered;
 	}
@@ -697,32 +748,21 @@ public with sharing class SettingsController {
 		return hiddenByFeature.contains(definition.DeveloperName);
 	}
 
-	/**
-	 * Rows that open an Org Optimizer section only some people may open. Health Check
-	 * reads for everyone the Org Optimizer module gives its tab, so its link is not here.
-	 */
+	/** The row that opens the Error Log tab: shown only to someone who may read the log. */
 	@TestVisible
-	private static final Set<String> OPTIMIZER_LINK_ROWS = new Set<String>{ 'Error_Log_Optimizer_Link' };
+	private static final String ERROR_LOG_ROW = 'Error_Log_Page';
 
 	@TestVisible
-	private static Boolean canOpenOptimizerOverride;
-	private static Boolean canOpenOptimizer;
-
-	/** Org Optimizer opens for Find and Export or Manage BarnCRM Settings. */
-	private static Boolean canOpenOptimizer() {
-		if (canOpenOptimizerOverride != null) {
-			return canOpenOptimizerOverride;
-		}
-		if (canOpenOptimizer == null) {
-			canOpenOptimizer =
-				FeatureManagement.checkPermission(EDIT_PERMISSION) ||
-				FeatureManagement.checkPermission(FindController.PERMISSION);
-		}
-		return canOpenOptimizer;
-	}
+	private static Boolean canReadErrorLogOverride;
 
 	private static Boolean isHiddenByAccess(Setting_Definition__mdt definition) {
-		return OPTIMIZER_LINK_ROWS.contains(definition.DeveloperName) && !canOpenOptimizer();
+		if (!ERROR_LOG_ROW.equals(definition.DeveloperName)) {
+			return false;
+		}
+		Boolean canRead = canReadErrorLogOverride != null
+			? canReadErrorLogOverride
+			: Schema.SObjectType.Error_Log__c.isAccessible();
+		return !canRead;
 	}
 
 	private static SettingModel toSetting(Setting_Definition__mdt definition) {
@@ -753,9 +793,8 @@ public with sharing class SettingsController {
 		setting.dataType = definition.Data_Type__c;
 		setting.minValue = definition.Min_Value__c;
 		setting.maxValue = definition.Max_Value__c;
-		// A row that still names the old Households or Relationships page shows on People and
-		// Households (P1), so a module or a row not yet moved never makes a page of its own.
-		setting.section = String.isBlank(definition.Section__c) ? '' : SettingSections.pageFor(definition.Section__c);
+		setting.section = String.isBlank(definition.Section__c) ? '' : definition.Section__c.trim();
+		setting.box = String.isBlank(definition.Box__c) ? null : definition.Box__c.trim();
 		setting.component = definition.Component__c;
 		// Rows name a packaged tab or object as written; Lightning needs it qualified.
 		setting.navigationTarget = NamespaceUtil.qualify(definition.Navigation_Target__c);
@@ -764,9 +803,6 @@ public with sharing class SettingsController {
 		setting.options = toOptions(definition);
 		if (!addRecordChoices(definition, setting)) {
 			return null;
-		}
-		if (isCoexistenceMode(settingsObject, definition.Setting_Key__c)) {
-			setting.options = offeredModesOnly(setting.options);
 		}
 		if (isComponent) {
 			setting.checked = false;
@@ -803,8 +839,11 @@ public with sharing class SettingsController {
 		}
 		Boolean isCheckbox = TYPE_CHECKBOX.equalsIgnoreCase(definition.Data_Type__c);
 		setting.checked = isCheckbox && value == true;
-		if (setting.checked && ArchiveBackupGate.SKIP_KEY.equalsIgnoreCase(definition.Setting_Key__c)) {
-			setting.turnedOnNote = ArchiveBackupGate.turnedOnNote();
+		if (isCheckbox && String.isNotBlank(definition.Turn_On_Confirmation__c)) {
+			setting.turnOnConfirmation = confirmationOf(definition);
+			if (setting.checked) {
+				setting.turnedOnNote = SettingsService.turnedOnNote(settingsObject, definition.Setting_Key__c);
+			}
 		}
 		// A checkbox is never blank (its shipped value is on the record).
 		setting.unsavedDefault =
@@ -815,6 +854,18 @@ public with sharing class SettingsController {
 		setting.detectionMayChange = detected != null && !detected.equals(setting.value);
 		describeBlankText(definition, settingsObject, setting);
 		return setting;
+	}
+
+	/**
+	 * The turn-on dialog of a riskier checkbox: what its Turn On Confirmation says, under one
+	 * title and button for every such setting.
+	 */
+	private static Confirmation confirmationOf(Setting_Definition__mdt definition) {
+		Confirmation dialog = new Confirmation();
+		dialog.title = BarnHelp.text('Core', 'Core_Settings_ConfirmTurnOnTitle');
+		dialog.message = definition.Turn_On_Confirmation__c.trim();
+		dialog.button = BarnHelp.text('Core', 'Core_Settings_ConfirmTurnOnButton');
+		return dialog;
 	}
 
 	private static final String TYPE_TEXT = 'Text';
@@ -875,14 +926,10 @@ public with sharing class SettingsController {
 
 	/**
 	 * What BarnCRM's own detection would write for an unsaved row, or null for a row detection
-	 * never writes. The coexistence mode is shown as the recommended mode, which is what
-	 * detection writes; the membership mode is shown as the simple way, which detection
-	 * replaces on an org with Person Accounts or Nonprofit Cloud.
+	 * never writes. The membership mode is shown as the simple way, which detection replaces on
+	 * an org with Person Accounts or Nonprofit Cloud.
 	 */
 	private static String detectedValue(String settingsObject, String key) {
-		if (isCoexistenceMode(settingsObject, key)) {
-			return OrgShapeDetector.recommendedCoexistenceMode();
-		}
 		if (isMembershipMode(settingsObject, key)) {
 			return CoexistenceService.membershipDetectionWouldChoose();
 		}
@@ -995,23 +1042,17 @@ public with sharing class SettingsController {
 		return options;
 	}
 
-	private static Boolean isCoexistenceMode(String settingsObject, String key) {
-		return SettingsService.CORE_SETTINGS_OBJECT.equalsIgnoreCase(settingsObject) &&
-			CoexistenceService.KEY_COEXISTENCE_MODE.equalsIgnoreCase(key);
-	}
-
 	/**
-	 * For organizations, "No record type" is offered only where it works: in an org with no
-	 * Account record type to offer (AccountKinds.noRecordTypeAllowed). It is also listed while
-	 * it is the value in force, so the row shows what is stored until the next upgrade replaces
-	 * it; saving it again changes nothing, and choosing it anew is refused (SettingsService).
+	 * For organizations, "No record type" is offered only where it works
+	 * (AccountKinds.noRecordTypeAllowed): an org with no Account record type of its own whose
+	 * copy of Core's own is deactivated. Only there is it ever the value in force, so the row
+	 * never shows a value it does not offer; choosing it anywhere else is refused (SettingsService).
 	 */
 	private static Boolean offersNoRecordType(Schema.SObjectType type) {
 		if (type != Account.SObjectType) {
 			return true;
 		}
-		return AccountKinds.noRecordTypeAllowed() ||
-			AccountKinds.NO_RECORD_TYPE.equalsIgnoreCase(AccountKinds.organizationRecordTypeName());
+		return AccountKinds.noRecordTypeAllowed();
 	}
 
 	private static Boolean isOrganizationRecordType(String settingsObject, String key) {
@@ -1022,22 +1063,6 @@ public with sharing class SettingsController {
 	private static Boolean isMembershipMode(String settingsObject, String key) {
 		return SettingsService.CORE_SETTINGS_OBJECT.equalsIgnoreCase(settingsObject) &&
 			CoexistenceService.KEY_MEMBERSHIP_MODE.equalsIgnoreCase(key);
-	}
-
-	/**
-	 * The coexistence options this org is offered: a mode named after another Salesforce
-	 * product appears only where that product is detected, or where it is already saved
-	 * (CoexistenceService.availableModes), in the order the definition lists them.
-	 */
-	private static List<Option> offeredModesOnly(List<Option> options) {
-		Set<String> offered = new Set<String>(CoexistenceService.availableModes());
-		List<Option> kept = new List<Option>();
-		for (Option option : options) {
-			if (offered.contains(option.value)) {
-				kept.add(option);
-			}
-		}
-		return kept;
 	}
 
 	/**

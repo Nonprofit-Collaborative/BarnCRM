@@ -40,10 +40,12 @@ import sys
 import xml.etree.ElementTree as ET
 
 NS = "http://soap.sforce.com/2006/04/metadata"
-# Core and the modules whose registry rows this check reads, including the Rollup Builder.
-PACKAGES = (
-    "core", "rollups", "volunteers", "programs", "logicmodels", "funders", "contactpoints", "events"
-)
+# Core (Rollup Builder included) and the packages whose registry rows this check reads.
+PACKAGES = ("core", "nonprofit", "events")
+# Areas of those packages whose templates are not built yet: their rows are left out (the
+# Fundraising rollup rows name no module and start Giving_).
+UNCHECKED_MODULES = {"Giving", "Scholarships"}
+UNCHECKED_PREFIX = "Giving_"
 REGISTRY_GLOBS = [
     f"packages/{package}/main/default/customMetadata/Automation_Registry.*.md-meta.xml"
     for package in PACKAGES
@@ -77,9 +79,15 @@ def registry_rows():
         root = ET.parse(path).getroot()
         label = (root.findtext(q("label")) or "").strip()
         always = False
+        module = ""
         for values in root.findall(q("values")):
-            if (values.findtext(q("field")) or "").strip() == "Always_Runs__c":
+            field = (values.findtext(q("field")) or "").strip()
+            if field == "Always_Runs__c":
                 always = (values.findtext(q("value")) or "").strip().lower() == "true"
+            elif field == "Module__c":
+                module = (values.findtext(q("value")) or "").strip()
+        if module in UNCHECKED_MODULES or (not module and name.startswith(UNCHECKED_PREFIX)):
+            continue
         rows.append((name, label, always))
     return rows
 

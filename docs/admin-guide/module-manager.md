@@ -7,16 +7,20 @@ is doing and the one thing you can do next with it: install it, turn it on, turn
 see what removing it would delete. It lives in BarnCRM Settings, so you never have to look for
 a module's state in Salesforce Setup.
 
+Each installed module shows its logo beside its name (the logo its package ships, named on its
+catalog record), or its main tab's icon when it has none.
+
 Every module is in Beta right now. A **Beta** badge shows beside each module's name,
-here, in the Setup Assistant and on the Home page Modules card; Core has none. The badge comes
+here; Core has none. The badge comes
 from the **Beta** checkbox on the module's record in the module catalog (BarnCRM Module custom
 metadata): clear it on a record and that module's badge goes away.
 
-Every module is a separate package. A module that is not installed leaves nothing behind in
+Modules come in packages: some packages hold one module, BarnCRM Nonprofit holds six,
+BarnCRM Forms and Portals two and BarnCRM Admin and Data Management four. A module that is not installed leaves nothing behind in
 your org. BarnCRM never installs or removes a package for you: Salesforce does not let one
 app do that, and you should see and approve what goes into your org.
 
-When Rollup Builder or Fundraising is installed and the org also runs DLRS or Rollup Helper, the
+When Rollup Builder is on or Fundraising is installed and the org also runs DLRS or Rollup Helper, the
 list starts with **Other Rollup Tools**: one line per tool, saying it is a separate rollup tool
 whose rollups BarnCRM does not manage. See
 [DLRS and Rollup Helper in the Same Org](rollups.md#dlrs-and-rollup-helper-in-the-same-org).
@@ -31,44 +35,52 @@ There is nothing to turn on.
 Everyone who can open BarnCRM Settings sees the list. You need the **Manage BarnCRM
 Settings** permission to install, turn on, turn off, or check what an uninstall would delete.
 
-Which modules are listed depends on the edition chosen in first-run setup (see
-[BarnCRM Settings, First-run setup](barncrm-settings.md#first-run-setup)). The Standard Edition (or no edition chosen yet) lists
-Core and the 17 modules both editions offer: BarnCRM Rollup Builder, BarnCRM Contact Point Sync,
-BarnCRM Event Management, BarnCRM Forms, BarnCRM Portal Builder, BarnCRM Address Verification,
-BarnCRM Payments, BarnCRM Corporate Hub, BarnCRM Memberships, BarnCRM Territory Management,
-BarnCRM Mirror, BarnCRM Component Builder, BarnCRM Project Management, BarnCRM Advanced Reporting,
-BarnCRM Migration (the Migration Assistant, to install while migrating and uninstall after),
-BarnCRM Org Optimizer (Org Optimizer and Health Check) and BarnCRM Sample Data (for sandboxes and
-demo orgs). The Nonprofit Edition lists all 24: those 18 plus BarnCRM Fundraising, BarnCRM Volunteers,
-BarnCRM Programs, BarnCRM Logic Models, BarnCRM Grants and BarnCRM Scholarships and Outbound
-Grants. A module that is installed is always listed, whatever the edition. See
-[Editions](editions.md).
+BarnCRM comes as two installs built from the same parts. The **Standard Edition** is BarnCRM
+Core, for any organization. The **Nonprofit Edition** is Core with the nonprofit modules. Which
+modules this list offers is decided by one choice, **Show Nonprofit Modules**, asked in the first
+step of [Getting Started](getting-started.md) and changed here at any time.
 
-The modules that only the Nonprofit Edition offers (Fundraising, Volunteers, Programs, Logic Models,
-Grants and Scholarships and Outbound Grants; the module catalog decides, not a fixed list) are grouped in their own section at the
-bottom of the list, titled **Nonprofit Modules**. Core and the modules both editions offer come
-first. The section has a **Show Nonprofit Modules** checkbox, ticked by default. Clear it and
-the nonprofit modules are hidden from the list; the checkbox stays so you can tick it again.
-The choice is saved for the whole org, needs the **Manage BarnCRM Settings** permission to
-change (others see the checkbox greyed out), and hides rows only: it installs, removes and
-turns off nothing. If any of the hidden modules is installed, a line under the checkbox says
-"Installed nonprofit modules hidden: " and how many, so an installed module never disappears
-without a sign. A Standard Edition org that has no nonprofit module installed lists none, so it
-shows no section.
+The list starts with Core and the 10 modules every organization can use: BarnCRM Events,
+BarnCRM Form Builder, BarnCRM Portal Builder, BarnCRM Integration Builder, BarnCRM Address
+Verification, BarnCRM Memberships, BarnCRM Projects, BarnCRM Advanced Reporting, BarnCRM
+Migration Assistant and BarnCRM Org Optimizer. BarnCRM Form Builder and BarnCRM Portal Builder
+are the two areas of one package, **BarnCRM Forms and Portals**.
 
-No module is installed with Core or by first-run setup: a module is installed only when you
+Rollup Builder, Payments and Governance Hub come with Core, so they are not listed here: each
+is turned on and off with its switch in BarnCRM Settings (see
+[Turn On Switches](barncrm-settings.md#turn-on-switches)).
+
+The nonprofit modules (Fundraising, Volunteers, Programs, Logic Model Builder, Grants and
+Grantmaking (Scholarships and Awards); the module catalog decides, not a fixed list) are grouped
+in their own section at the bottom of the list, titled **Nonprofit Modules**. Those six are the
+areas of one package, **BarnCRM Nonprofit**: installing it installs all six, and each area is
+still turned on and off on its own row. The section has the **Show Nonprofit Modules**
+checkbox, ticked by default. Clear it and the nonprofit modules are hidden from this list; the section and its checkbox stay
+so you can tick it again. The choice is saved for the whole org, needs the **Manage BarnCRM
+Settings** permission to change (others see the checkbox greyed out), and hides rows only: it
+installs, removes and turns off nothing. If any hidden nonprofit module is installed, a line
+under the checkbox says "Installed nonprofit modules hidden: " and how many, so an installed
+module never disappears without a sign. Cleared, it also leaves out Org Checkup's **Gift
+Transaction Sync Comes With BarnCRM Nonprofit** finding.
+
+An installed module whose package adds pages lists them on its row: **Add to the module's app if
+they are not there, or to BarnCRM Console for a module with no app:** and **Add to BarnCRM Admin
+Console:**, each followed by the pages' names. Under the list, a line says how: in App Manager,
+edit an app, add the pages to its Navigation Items and save. A package cannot add pages to an
+app it does not own, so this is the one step a module install leaves to you.
+
+No module is installed with Core or by Getting Started: a module is installed only when you
 install it from this section. An installed module's row links to its own app, where it has
 one. Rollup Builder has no app of its own: its **Rollup Builder** tab is in **BarnCRM
-Admin Console**, and so is Contact Point Sync's **Contact Point Sync** tab. Event Management
-and Project Management have their own apps (**BarnCRM Events**, **BarnCRM Projects**);
-Memberships and Corporate Hub share **BarnCRM Members and Partners**; Scholarships and Outbound
-Grants joins **BarnCRM Grants**. Forms, Portal Builder and BarnCRM Connector have no app: their
+Admin Console**, Events
+and Projects have their own apps (**BarnCRM Events**, **BarnCRM Projects**);
+Memberships shares **BarnCRM Members and Partners** with Core's Governance Hub; Grantmaking (Scholarships and Awards) joins **BarnCRM Grants**. Form Builder, Portal Builder and BarnCRM Integration Builder have no app: their
 pages are in **BarnCRM Console** and **BarnCRM Admin Console** (see
-[The BarnCRM Apps](barncrm-app.md)). No module app has a Settings tab: Volunteers' settings are the **Volunteers** section of
-BarnCRM Settings, the BarnCRM Fundraising app has no Settings tab, and Mirror has no app of its own. (Some module settings
-still show in BarnCRM Settings.) Core's own
-features are turned on in General instead (see
-[BarnCRM Settings, Features](barncrm-settings.md#features-general)).
+[The BarnCRM Apps](barncrm-app.md)). Module settings are sections of BarnCRM Settings (Volunteers' settings are the **Volunteers**
+section). Two modules also have a settings page for setup tools: **Programs Settings** and
+**Fundraising Settings**, which is also a tab in the BarnCRM Fundraising app. Core's own
+features are turned on and off with their own **Turn on** settings instead (see
+[BarnCRM Settings, Turn On Switches](barncrm-settings.md#turn-on-switches)).
 
 ## A Five-Minute Walkthrough
 
@@ -89,19 +101,23 @@ cleans up her data, and check what removing a module would cost.
    BarnCRM permissions; see [Installing BarnCRM](installing.md#installing-a-barncrm-package)), click
    **Install**, and wait for Salesforce's email. Come back and click **Check again**: the row
    says **Installed**. If a row says "No install link is published for this module yet.", there is
-   no version to install yet; read about it with **What this module does**. Until BarnCRM
+   no version to install; read about it with **What this module does**. Until BarnCRM
    publishes package versions, every **Not installed** row says this and none has an **Install**
    link; the link appears once a version exists. If it says "Install these
-   first: BarnCRM Rollup Builder. This module needs them.", install the modules it names
-   first: Salesforce refuses Fundraising and Volunteers until BarnCRM Rollup Builder is
-   installed. Mirror needs only Core.
+   first: ... This module needs them.", install the modules it names first.
 3. On the **Fundraising** row, click **Turn Off**. A window asks first: "Turn off BarnCRM Fundraising?
-   Its automation stops (for example totals stop updating) and its records stay. Its tabs stay
-   visible; to hide them from someone, change their role on the Access page." Click **Turn
-   Off** to go ahead, or **Cancel** to leave it on. The row says **Installed and off**. Fundraising's
-   automation stops: new gifts are not added to totals and no acknowledgment is queued, until
-   you turn it back on. Automation that protects your records, such as the lock on a posted
-   gift, keeps running. Your records stay exactly as they are.
+   Its automation stops (for example totals stop updating), its public pages and webhooks stop
+   answering, and its records stay. Its tabs stay visible; to hide them from someone, change
+   their role on the Access page." Click **Turn Off** to go ahead, or **Cancel** to leave it on.
+   The row says **Installed and off**. Fundraising's automation stops: new gifts are not added
+   to totals and no thank-you is queued, until you turn it back on. Its public pages and
+   webhooks stop answering too: Fundraising's donation pages show nothing and start no
+   checkout. The same holds for every module: event and volunteer pages show nothing, BarnCRM
+   Form Builder serves no public form and stores no answers, BarnCRM Portal Builder's portal
+   answers that it is unavailable, the BarnCRM Integration Builder webhook answers as an unknown
+   address (404). Automation that
+   protects your records, such as the lock on a posted gift, keeps running. Your records stay
+   exactly as they are.
 4. Click **Turn On**. The row says **Installed** again, Fundraising's automation runs again with every switch on
    the Automation page as you left it, and you are given the module's administrator access
    (for Fundraising, the Fundraising Admin permission set) if you did not have it. Giving it takes
@@ -110,6 +126,9 @@ cleans up her data, and check what removing a module would cost.
    the module still turns on and an administrator assigns the set in Setup.
 5. On the **Fundraising** row, click **What an Uninstall Deletes**. A short report lists each kind
    of record the module owns and how many of each your org has, for example `Gift: 1,204`.
+   A package uninstalls whole, so the report also lists the records of every other area in the
+   same package: for Fundraising, those of Volunteers, Programs, Logic Model Builder, Grants and
+   Grantmaking, which come in BarnCRM Nonprofit with it.
    A count with a `+`, for example `2,300+`, means at least that many: Salesforce lets one
    page read only 50,000 records in total, so the report shares that between the kinds of
    record and stops counting a large one early. Read it, then click **Open Installed
@@ -136,8 +155,8 @@ notice goes away. For Core, the install gives the BarnCRM Admin role to the inst
 Setup gives it to you only when you also hold Salesforce's **Assign Permission Sets** (or
 **Manage Users**) permission, as giving a role on the Access page does, and otherwise runs the
 other steps without it. The steps only add what is missing, so pressing it twice does no harm. It is
-recorded under **Recent Changes** in BarnCRM Settings. Health Check reports the same thing (see
-[Health Check](health-check.md#how-a-fix-button-works)).
+recorded under **Recent Changes** in BarnCRM Settings. Org Checkup reports the same thing (see
+[Org Checkup](health-check.md#how-a-fix-button-works)).
 
 Setup is what gives anyone the **Manage BarnCRM Settings** permission, so an org where it never
 ran can have nobody who holds it. While no active user in the org holds that permission, a user
@@ -156,17 +175,17 @@ BarnCRM: install the packages.
   every record. Use Salesforce's uninstall, after reading the report, to remove it.
 - **Expecting Turn off to hide the tabs.** It does not. Change the person's role on the
   Access page.
-- **Uninstalling without reading the report.** An uninstall deletes every record the module
-  owns, and the fields it added to people, households and organizations. Export what you
-  need first.
+- **Uninstalling without reading the report.** An uninstall deletes every record the package
+  owns, in every area it holds, and the fields it added to people, households and
+  organizations. Export what you need first.
 - **Looking for a version number.** Salesforce does not tell an app which version of another
   package is installed. Click **Open Installed Packages** to see versions in Setup.
-- **Turning off BarnCRM Rollup Builder and expecting Fundraising's totals to keep up.** Turning it
-  off stops every rollup at once, Fundraising's gift totals included: no save, Flow, queue run,
-  nightly run or Recalculate updates a total while it is **Installed and off**, a
-  recalculation already running stops, and nothing is processed while it is off. The values
-  already on your records stay. **Turn On** puts every total right: it starts the totals that
-  waited and a recalculation of every active rollup in the background. The check on a
-  rollup's save (**Rollup Definition: check before saving**) pauses with the module; a rollup saved while
-  it is off that cannot be calculated is skipped by that recalculation and logged in the Error
-  Log. See [Rollups](rollups.md).
+- **Turning off Rollup Builder and expecting Fundraising's totals to keep up.** Unticking
+  **Turn on Rollup Builder** in BarnCRM Settings stops every rollup at once, Fundraising's gift
+  totals included: no save, Flow, queue run, nightly run or Recalculate updates a total while it
+  is off, a recalculation already running stops, and nothing is processed while it is off. The
+  values already on your records stay. Ticking it again puts every total right: it starts the
+  totals that waited and a recalculation of every active rollup in the background. The check on
+  a rollup's save (**Rollup Definition: check before saving**) pauses with it; a rollup saved
+  while it is off that cannot be calculated is skipped by that recalculation and logged in the
+  Error Log. See [Rollups](rollups.md).

@@ -158,7 +158,7 @@ private class AutomationControlControllerTest {
 				new Map<String, Boolean>{ 'Relationship_Reciprocal' => true, 'Account_Address_Capture' => true }
 			);
 			TestDataFactory.defaultSettings();
-			SettingsService.saveSystemValue('Features_Turned_On__c', FeatureSwitchService.ADDRESSES);
+			TestSettings.onlySwitchOn(FeatureSwitchService.ADDRESSES);
 
 			Test.startTest();
 			AutomationControlController.AutomationPageView page = AutomationControlController.getPage();

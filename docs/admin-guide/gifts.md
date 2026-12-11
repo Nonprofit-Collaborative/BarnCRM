@@ -75,7 +75,7 @@ while the gift's **Status** is `Received`, because only a received gift can be r
 main column has three tabs: **Details** (the gift's field sections), **Credits and Tributes**
 (the **Soft Credits** and **Tribute** cards) and **Related**. On **Related**, the
 **Gift Allocations** list (largest first), the **Refunds and Write-Offs** list (newest
-first), the **Tributes** list (with **New**) and the **Acknowledgments** list are part of the
+first), the **Tributes** list (with **New**) and the **Thank-Yous** list are part of the
 page itself, so they look the same whichever page layout your profiles use. The sidebar keeps
 **Posting** and **Receipt Actions**. A gift that pays
 a pledge or recurring gift shows it in **Commitment** and **Scheduled Payment**, both of which you

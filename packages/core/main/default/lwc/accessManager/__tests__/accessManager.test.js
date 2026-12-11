@@ -54,7 +54,7 @@ const OVERVIEW = {
       isReady: true
     },
     {
-      developerName: 'Fundraising_Staff',
+      developerName: 'Fundraising_Staff_Group',
       label: 'Fundraising Staff',
       description: 'For development\n      and fundraising staff.',
       isReady: true
@@ -65,7 +65,7 @@ const OVERVIEW = {
       roleDeveloperName: 'BarnCRM_Admin_Group',
       users: [{ userId: MARIA_ID, name: 'Maria Alvarez', email: 'maria@example.invalid' }]
     },
-    { roleDeveloperName: 'Fundraising_Staff', users: [] }
+    { roleDeveloperName: 'Fundraising_Staff_Group', users: [] }
   ]
 };
 
@@ -189,7 +189,9 @@ describe('c-access-manager', () => {
     await flush();
 
     const picker = element.shadowRoot.querySelector('[data-id="role-picker"]');
-    picker.dispatchEvent(new CustomEvent('change', { detail: { value: 'Fundraising_Staff' } }));
+    picker.dispatchEvent(
+      new CustomEvent('change', { detail: { value: 'Fundraising_Staff_Group' } })
+    );
     await flush();
 
     element.shadowRoot.querySelector('[data-id="add-button"]').click();
@@ -203,7 +205,7 @@ describe('c-access-manager', () => {
     expect(dialog.details).toEqual([]);
     expect(assignRole).toHaveBeenCalledWith({
       userId: DAVID_ID,
-      roleDeveloperName: 'Fundraising_Staff'
+      roleDeveloperName: 'Fundraising_Staff_Group'
     });
     await flush();
     expect(Toast.show).toHaveBeenCalledWith(
@@ -299,7 +301,7 @@ describe('c-access-manager', () => {
     await flush();
     expect(element.shadowRoot.querySelector('[data-id="open-access-explorer"]')).toBeNull();
 
-    const url = '/lightning/n/Data_Hygiene?c__section=accessExplorer';
+    const url = '/lightning/n/Org_Optimizer?c__section=accessExplorer';
     getOpenLink.emit(url);
     await flush();
 
@@ -315,5 +317,39 @@ describe('c-access-manager', () => {
     await flush();
 
     expect(element.shadowRoot.querySelector('[data-id="open-access-explorer"]')).toBeNull();
+  });
+
+  it('says who can create organizations, with no Setup link for the BarnCRM record type', async () => {
+    const element = createComponent();
+    getAccessOverview.emit({
+      ...OVERVIEW,
+      organizationTypeKind: 'Shipped',
+      organizationTypeLabel: 'BarnCRM Organization'
+    });
+    await flush();
+
+    expect(element.shadowRoot.querySelector('[data-id="organizations-section"]')).not.toBeNull();
+    expect(element.shadowRoot.querySelector('[data-id="organizations-setup-link"]')).toBeNull();
+  });
+
+  it('links to Setup when organizations use a record type of the org own', async () => {
+    const element = createComponent();
+    getAccessOverview.emit({
+      ...OVERVIEW,
+      organizationTypeKind: 'Own',
+      organizationTypeLabel: 'Partner Organization'
+    });
+    await flush();
+
+    const link = element.shadowRoot.querySelector('[data-id="organizations-setup-link"]');
+    expect(link.getAttribute('href')).toBe('/lightning/setup/PermSets/home');
+  });
+
+  it('says nothing about organizations when the record type could not be read', async () => {
+    const element = createComponent();
+    getAccessOverview.emit(OVERVIEW);
+    await flush();
+
+    expect(element.shadowRoot.querySelector('[data-id="organizations-section"]')).toBeNull();
   });
 });

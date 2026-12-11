@@ -1,12 +1,12 @@
 /**
- * BarnCRM Connector's part of Where Used (design Section 2.3 and 7). Lists the
+ * BarnCRM Integration Builder's part of Where Used (design Section 2.3 and 7). Lists the
  * recipes that name the target:
  * - a saved map, when a Create, Update, Create or Update or Call an App step links it, so
  *   the Mapper warns before the map is changed;
  * - an object or field, when a Find step's query or a Record Change trigger's query names it as
  *   its object, a field it returns or a condition.
  * Both the published definition and the unpublished draft count. Core finds this class by name
- * (`WhereUsedExtensions`) and asks only someone who may manage settings, so it reads in system
+ * (`ModuleExtensions`) and asks only someone who may manage settings, so it reads in system
  * mode.
  */
 @NamespaceAccessible
@@ -15,15 +15,15 @@ public with sharing class ConnectorWhereUsedExtension implements WhereUsedExtens
 
 	@NamespaceAccessible
 	public ConnectorWhereUsedExtension() {
-		// Built by name from Core (WhereUsedExtensions), so it needs a public constructor.
+		// Built by name from Core (ModuleExtensions), so it needs a public constructor.
 	}
 
 	public List<WhereUsedService.Reference> references(WhereUsedService.Target target) {
 		List<WhereUsedService.Reference> found = new List<WhereUsedService.Reference>();
 		String kindLabel = BarnHelp.text('Connector', 'Connector_WhereUsed_Kind');
-		for (Connector_Recipe__c recipe : [
+		for (Integration_Builder_Recipe__c recipe : [
 			SELECT Id, Name, Definition_JSON__c, Draft_JSON__c
-			FROM Connector_Recipe__c
+			FROM Integration_Builder_Recipe__c
 			WITH SYSTEM_MODE
 			ORDER BY Name
 			LIMIT 2000
@@ -43,7 +43,7 @@ public with sharing class ConnectorWhereUsedExtension implements WhereUsedExtens
 			if (!reference.getParts().isEmpty()) {
 				found.add(
 					reference.withBreaks(BarnHelp.text('Connector', 'Connector_WhereUsed_Breaks'))
-						.withEdit('Super_Connector', new Map<String, String>{ 'recipe' => recipe.Id })
+						.withEdit('Integration_Builder', new Map<String, String>{ 'recipe' => recipe.Id })
 				);
 			}
 		}

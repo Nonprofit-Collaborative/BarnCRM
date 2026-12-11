@@ -70,9 +70,9 @@ public with sharing class ImportProcessorBatch implements Database.Batchable<SOb
 		Id owner = batchId;
 		Decimal after = afterRow == null ? -1 : afterRow;
 		Integer most = trialRows == null ? 50000000 : trialRows;
-		List<Import_Batch__c> batches = [
+		List<Data_Job__c> batches = [
 			SELECT Retry_After_Row__c
-			FROM Import_Batch__c
+			FROM Data_Job__c
 			WHERE Id = :owner
 			WITH SYSTEM_MODE
 			LIMIT 1
@@ -94,7 +94,7 @@ public with sharing class ImportProcessorBatch implements Database.Batchable<SOb
 			[
 				SELECT
 					Id,
-					Import_Batch__c,
+					Data_Job__c,
 					Row_Number__c,
 					Raw_Values_JSON__c,
 					Status__c,
@@ -109,7 +109,7 @@ public with sharing class ImportProcessorBatch implements Database.Batchable<SOb
 					Soft_Credit_Id__c
 				FROM Import_Row__c
 				WHERE
-					Import_Batch__c = :owner
+					Data_Job__c = :owner
 					AND Status__c != :skipped
 					AND (Row_Number__c > :after
 					OR Row_Number__c = NULL)
@@ -138,7 +138,7 @@ public with sharing class ImportProcessorBatch implements Database.Batchable<SOb
 			[
 				SELECT
 					Id,
-					Import_Batch__c,
+					Data_Job__c,
 					Row_Number__c,
 					Raw_Values_JSON__c,
 					Status__c,
@@ -153,7 +153,7 @@ public with sharing class ImportProcessorBatch implements Database.Batchable<SOb
 					Soft_Credit_Id__c
 				FROM Import_Row__c
 				WHERE
-					Import_Batch__c = :owner
+					Data_Job__c = :owner
 					AND Status__c != :skipped
 					AND (Row_Number__c > :after
 					OR Status__c IN :replaced)
@@ -175,7 +175,7 @@ public with sharing class ImportProcessorBatch implements Database.Batchable<SOb
 			[
 				SELECT
 					Id,
-					Import_Batch__c,
+					Data_Job__c,
 					Row_Number__c,
 					Raw_Values_JSON__c,
 					Corrected_Values_JSON__c,
@@ -190,7 +190,7 @@ public with sharing class ImportProcessorBatch implements Database.Batchable<SOb
 					Gift_Id__c,
 					Soft_Credit_Id__c
 				FROM Import_Row__c
-				WHERE Import_Batch__c = :owner AND Id IN :named AND Status__c = :rejected
+				WHERE Data_Job__c = :owner AND Id IN :named AND Status__c = :rejected
 				WITH SYSTEM_MODE
 				ORDER BY Row_Number__c ASC
 			]
@@ -233,7 +233,7 @@ public with sharing class ImportProcessorBatch implements Database.Batchable<SOb
 		// rejected, and a second load would make them again.
 		Savepoint beforeChunk = Database.setSavepoint();
 		try {
-			Import_Batch__c batch = ImportBatchSelector.selectById(batchId);
+			Data_Job__c batch = ImportBatchSelector.selectById(batchId);
 			// The template as the dry run started with it, not as edited since.
 			Import_Template__c template = ImportBatchService.templateFor(batch);
 			pass = batch == null ? null : batch.Pass_Number__c;
@@ -360,7 +360,7 @@ public with sharing class ImportProcessorBatch implements Database.Batchable<SOb
 				SELECT Id
 				FROM Import_Row__c
 				WHERE
-					Import_Batch__c = :batchId
+					Data_Job__c = :batchId
 					AND Status__c != :ImportRowProcessor.STATUS_SKIPPED
 					AND Row_Number__c > :after
 					AND (Pass_Number__c != :pass

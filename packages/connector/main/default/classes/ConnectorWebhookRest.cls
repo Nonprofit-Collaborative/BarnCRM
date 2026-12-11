@@ -1,7 +1,7 @@
 /**
- * The BarnCRM Connector webhook receiver (design Sections 3.3 and
+ * The BarnCRM Integration Builder webhook receiver (design Sections 3.3 and
  * 3.3a), on the org's Salesforce Site for its guest user
- * (`Connector_Webhook_Guest`):
+ * (`Integration_Builder_Webhook_Guest`):
  *
  *   POST <site URL>/services/apexrest/<ns>/barncrm/connector/v1/hook (`<ns>/` the package
  *   namespace, absent in an unmanaged org; `ConnectorWebhooks.RECEIVER_PATH`)
@@ -13,7 +13,8 @@
  * a recipe never published: 404 with an empty body, nothing stored. Too large: 413. Neither
  * JSON nor form fields: 415, or 400 when unreadable. Past the hourly cap: 429, the first each
  * hour writing one Error Log warning. A resend with the same event id: answered as the first,
- * not stored again. The token is never logged or stored.
+ * not stored again. The token is never logged or stored. While the Integration Builder is turned
+ * off in the Module Manager every post is answered 404 and nothing is read or stored.
  *
  * `global` because the platform requires it of a REST resource.
  */
@@ -50,8 +51,12 @@ global with sharing class ConnectorWebhookRest {
 	/** What to answer a post, storing it when it is accepted. */
 	@TestVisible
 	private static ConnectorWebhooks.Reply answer(RestRequest request) {
+		if (ModuleManagerService.turnedOff().contains(ConnectorConnections.MODULE.toLowerCase())) {
+			// Turned off in the Module Manager: answered as an unknown address, nothing read or stored.
+			return refused(404);
+		}
 		String hash = ConnectorWebhooks.hashOf(tokenOf(request));
-		Connector_Recipe__c recipe = hash == null ? null : ConnectorRunStore.webhookRecipe(hash);
+		Integration_Builder_Recipe__c recipe = hash == null ? null : ConnectorRunStore.webhookRecipe(hash);
 		Map<String, Object> starter = recipe == null ? null : starterOf(recipe);
 		if (starter == null) {
 			return refused(404);
@@ -94,7 +99,7 @@ global with sharing class ConnectorWebhookRest {
 			}
 			return refused(429);
 		}
-		Connector_Run__c run = ConnectorTriggers.newRun(recipe, ConnectorWebhooks.WEBHOOK, input);
+		Integration_Builder_Run__c run = ConnectorTriggers.newRun(recipe, ConnectorWebhooks.WEBHOOK, input);
 		run.Status__c = ConnectorRunStore.RECEIVED;
 		run.Reference__c = ConnectorWebhooks.newReference();
 		String eventPath = ConnectorRecipeDocument.textOf(starter.get('eventId'));
@@ -114,7 +119,7 @@ global with sharing class ConnectorWebhookRest {
 	}
 
 	/** The published `webhook` trigger of the recipe, or null when it has none. */
-	private static Map<String, Object> starterOf(Connector_Recipe__c recipe) {
+	private static Map<String, Object> starterOf(Integration_Builder_Recipe__c recipe) {
 		if (String.isBlank(recipe.Definition_JSON__c)) {
 			return null;
 		}

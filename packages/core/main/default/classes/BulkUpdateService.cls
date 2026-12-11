@@ -18,7 +18,7 @@ public with sharing class BulkUpdateService {
 	public static final Integer MAX_CHANGES = 5;
 	/** How many records the preview shows before and after. */
 	public static final Integer SAMPLE_SIZE = 5;
-	/** The largest sample a preview shows: Super Transformer's. */
+	/** The largest sample a preview shows: Bulk Editor's. */
 	public static final Integer MAX_SAMPLE_SIZE = 25;
 	/** The run limit's default and highest value. */
 	public static final Integer MAX_RUN_LIMIT = 48000;
@@ -413,7 +413,7 @@ public with sharing class BulkUpdateService {
 	 * The job record is the package's own bookkeeping, written in system mode; every
 	 * record the job changes is saved in the person's own mode.
 	 */
-	public static Import_Batch__c start(String queryJson, String changesJson, Integer confirmedCount) {
+	public static Data_Job__c start(String queryJson, String changesJson, Integer confirmedCount) {
 		Plan checked = plan(queryJson, changesJson);
 		if (confirmedCount == null || confirmedCount < 1) {
 			throw new BulkUpdateFields.BulkUpdateException(BarnHelp.text('Core', 'Core_BulkUpdate_ErrorConfirm'));
@@ -431,7 +431,7 @@ public with sharing class BulkUpdateService {
 				)
 			);
 		}
-		Import_Batch__c job = createJob(checked, count, confirmedCount);
+		Data_Job__c job = createJob(checked, count, confirmedCount);
 		return DataJobs.launch(new BulkUpdateBatch(job.Id), job);
 	}
 
@@ -440,9 +440,9 @@ public with sharing class BulkUpdateService {
 	 * import's is, so a later change to the setting never moves it.
 	 */
 	@TestVisible
-	private static Import_Batch__c createJob(Plan checked, Integer count, Integer confirmedCount) {
+	private static Data_Job__c createJob(Plan checked, Integer count, Integer confirmedCount) {
 		Datetime now = Datetime.now();
-		Import_Batch__c job = new Import_Batch__c(
+		Data_Job__c job = new Data_Job__c(
 			Operation__c = OPERATION_UPDATE,
 			Operation_JSON__c = checked.definition(confirmedCount),
 			Status__c = ImportBatchService.STATUS_COMMITTING,

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+  <fullName>Feature_Call_For_Speakers__c</fullName>
+  <defaultValue>false</defaultValue>
+  <externalId>false</externalId>
+  <inlineHelpText>Shows the Applications tab on this event's page, for a call for speakers with proposals and reviews.</inlineHelpText>
+  <label>Call for Speakers</label>
+  <trackTrending>false</trackTrending>
+  <type>Checkbox</type>
+</CustomField>

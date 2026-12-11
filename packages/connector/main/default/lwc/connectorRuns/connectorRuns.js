@@ -6,7 +6,7 @@ import { stepRows, statusVariant, runAsKey } from 'c/connectorRecipeRules';
 import { say as text } from 'c/connectorRecipeText';
 
 /**
- * Run History of Super Connector (design Section 3.7):
+ * Run History of Integration Builder (design Section 3.7):
  * the latest runs of every recipe, newest first; one opened shows each step's outcome, time,
  * records, the app's status and trimmed answer, and for a Test what each step would have done.
  * A failed run can be retried from its failed step by a Connector admin.

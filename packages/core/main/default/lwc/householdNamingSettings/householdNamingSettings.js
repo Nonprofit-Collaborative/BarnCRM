@@ -324,7 +324,7 @@ export default class HouseholdNamingSettings extends LightningElement {
       .then(() => {
         this.errorMessage = undefined;
         this.toast(helpText('Core', 'Core_HouseholdNamingSettings_Saved'), 'success');
-        // The Setup Assistant embeds this panel and listens for "save" to tick its naming
+        // Getting Started embeds this panel and listens for "save" to tick its Households
         // step, the same event name setupStepFields dispatches for the same purpose.
         this.dispatchEvent(new CustomEvent('save', { detail: { values } }));
       })

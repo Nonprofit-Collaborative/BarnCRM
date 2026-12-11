@@ -987,10 +987,21 @@ public with sharing class ImportController {
 		}
 	}
 
-	/** Commits the import. Refused unless the dry run of this batch has completed. */
+	/**
+	 * Commits the import. Refused unless the dry run of this batch has completed, and while
+	 * Data Manager is turned off.
+	 */
 	@AuraEnabled
 	public static BatchView startCommit(String batchId) {
+		return commitImport(batchId, true);
+	}
+
+	/** Commits the import; from the Data Manager screens only while Data Manager is on. */
+	private static BatchView commitImport(String batchId, Boolean fromDataManager) {
 		try {
+			if (fromDataManager) {
+				FeatureSwitchService.requireOn(FeatureSwitchService.DATA_MANAGER);
+			}
 			enforcePermission();
 			ImportBatchService.startCommit(batchId);
 			return getBatch(batchId);
@@ -1001,11 +1012,13 @@ public with sharing class ImportController {
 
 	/**
 	 * Commits only the file's first rows after its dry run; startCommit then commits
-	 * the rest into the same import. Refused unless the dry run of this batch has completed.
+	 * the rest into the same import. Refused unless the dry run of this batch has completed, and
+	 * while Data Manager is turned off.
 	 */
 	@AuraEnabled
 	public static BatchView startTrial(String batchId, Integer rowCount) {
 		try {
+			FeatureSwitchService.requireOn(FeatureSwitchService.DATA_MANAGER);
 			enforcePermission();
 			ImportBatchService.startTrial(batchId, rowCount);
 			return getBatch(batchId);
@@ -1048,7 +1061,15 @@ public with sharing class ImportController {
 	 */
 	@AuraEnabled
 	public static BatchView startUndo(String batchId, Integer confirmedTotal) {
+		return undoImport(batchId, confirmedTotal, true);
+	}
+
+	/** Starts the undo; from the Data Manager screens only while Data Manager is on. */
+	private static BatchView undoImport(String batchId, Integer confirmedTotal, Boolean fromDataManager) {
 		try {
+			if (fromDataManager) {
+				FeatureSwitchService.requireOn(FeatureSwitchService.DATA_MANAGER);
+			}
 			enforcePermission();
 			ImportUndoService.start(batchId, confirmedTotal);
 			return getBatch(batchId);
@@ -1072,7 +1093,7 @@ public with sharing class ImportController {
 	public static List<BatchView> getRecentBatches(Integer howMany) {
 		try {
 			List<BatchView> result = new List<BatchView>();
-			for (Import_Batch__c batch : ImportBatchSelector.selectRecent(howMany)) {
+			for (Data_Job__c batch : ImportBatchSelector.selectRecent(howMany)) {
 				result.add(toView(batch));
 			}
 			return result;
@@ -1197,7 +1218,7 @@ public with sharing class ImportController {
 	public static List<ChangedValue> getChangedValues(String batchId) {
 		try {
 			List<ChangedValue> result = new List<ChangedValue>();
-			Import_Batch__c batch = ImportBatchSelector.selectById(batchId);
+			Data_Job__c batch = ImportBatchSelector.selectById(batchId);
 			// The template the dry run ran under, so the changes shown are the ones it made.
 			Import_Template__c template = ImportBatchService.templateFor(batch);
 			if (template == null) {
@@ -1227,7 +1248,7 @@ public with sharing class ImportController {
 		}
 	}
 
-	private static BatchView toView(Import_Batch__c batch) {
+	private static BatchView toView(Data_Job__c batch) {
 		if (batch == null) {
 			return null;
 		}
@@ -1329,15 +1350,18 @@ public with sharing class ImportController {
 		return previewUndo(batchId);
 	}
 
-	/** startCommit for the Migration assistant's own controller. */
+	/**
+	 * startCommit for the Migration assistant's own controller. The assistant is its own module,
+	 * so it does not wait on the Data Manager switch.
+	 */
 	@NamespaceAccessible
 	public static BatchView commitBatch(String batchId) {
-		return startCommit(batchId);
+		return commitImport(batchId, false);
 	}
 
-	/** startUndo for the Migration assistant's own controller. */
+	/** startUndo for the Migration assistant's own controller, as commitBatch. */
 	@NamespaceAccessible
 	public static BatchView undoBatch(String batchId, Integer confirmedTotal) {
-		return startUndo(batchId, confirmedTotal);
+		return undoImport(batchId, confirmedTotal, false);
 	}
 }

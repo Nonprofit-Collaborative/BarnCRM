@@ -1,6 +1,6 @@
 /**
  * Household Upkeep waits while NPSP households are in use: the
- * detection, the refused turn-on, first-run setup leaving it out, and the Features row. No test
+ * detection, the refused turn-on, Start BarnCRM leaving it out, and the Features row. No test
  * org has NPSP, so the tests replace `NpspHouseholdSource.instance` with stand-ins.
  */
 @IsTest(testFor='ApexClass:NpspHouseholdSource, ApexClass:FeatureSwitchService, ApexClass:FeatureController')
@@ -130,7 +130,7 @@ private class NpspHouseholdUseTest {
 			Test.startTest();
 			try {
 				FeatureSwitchService.turnOn(FeatureSwitchService.HOUSEHOLD_UPKEEP);
-			} catch (FeatureSwitchService.FeatureSwitchException e) {
+			} catch (SettingsService.SettingsException e) {
 				refused = e;
 			}
 			Test.stopTest();
@@ -146,28 +146,29 @@ private class NpspHouseholdUseTest {
 	}
 
 	@IsTest
-	static void firstRunSetupLeavesHouseholdUpkeepOut() {
+	static void startBarnCrmLeavesHouseholdUpkeepOut() {
 		System.runAs(TestUsers.admin()) {
 			TestSettings.newInstall();
 			useSource(new FakeSource(true, true));
 
 			Test.startTest();
-			FeatureSwitchService.finishFirstRun(
-				new Set<String>{ FeatureSwitchService.RELATIONSHIPS, FeatureSwitchService.HOUSEHOLD_UPKEEP }
+			SetupAssistantController.startBarnCRM(
+				false,
+				new List<String>{ FeatureSwitchService.RELATIONSHIPS, FeatureSwitchService.HOUSEHOLD_UPKEEP }
 			);
 			Test.stopTest();
 
 			Assert.areEqual(
 				new Set<String>{ 'relationships' },
 				FeatureSwitchService.featuresOn(),
-				'The other ticked feature is on, Household Upkeep is not'
+				'The other ticked switch is on, Household Upkeep is not'
 			);
-			Assert.isFalse(FeatureSwitchService.awaitingFirstRun(), 'Setup is finished');
+			Assert.isTrue(SetupAssistantService.isStarted(), 'Start BarnCRM is finished');
 		}
 	}
 
 	@IsTest
-	static void theFeaturesRowSaysWhyAndTheControllerPassesTheReasonOn() {
+	static void theSetupRowSaysWhyAndASettingsSavePassesTheReasonOn() {
 		System.runAs(TestUsers.admin()) {
 			TestSettings.newInstall();
 			useSource(new FakeSource(true, true));
@@ -176,7 +177,7 @@ private class NpspHouseholdUseTest {
 			Test.startTest();
 			List<FeatureController.FeatureRow> rows = FeatureController.rows();
 			try {
-				FeatureController.turnOn(FeatureSwitchService.HOUSEHOLD_UPKEEP);
+				SettingsController.saveSettings(new Map<String, Object>{ 'Households_Enabled__c' => true });
 			} catch (AuraHandledException e) {
 				message = e.getMessage();
 			}

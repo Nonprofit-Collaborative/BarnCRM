@@ -27,4 +27,8 @@
     <enabled>true</enabled>
     <externalCredentialPrincipal>Barn_Org_Connection-Principal</externalCredentialPrincipal>
   </externalCredentialPrincipalAccesses>
+  <tabSettings>
+    <tab>Duplicate_Manager</tab>
+    <visibility>Visible</visibility>
+  </tabSettings>
 </PermissionSet>

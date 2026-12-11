@@ -36,7 +36,7 @@ private class ImportRowCorrectionTest {
 				ImportTestDataFactory.donorMapping(),
 				ImportTemplateService.RULE_EMAIL
 			);
-			Import_Batch__c batch = ImportTestDataFactory.batch(template);
+			Data_Job__c batch = ImportTestDataFactory.batch(template);
 			List<Map<String, String>> values = new List<Map<String, String>>();
 			for (Integer i = 0; i < FILE_ROWS; i++) {
 				values.add(
@@ -50,7 +50,7 @@ private class ImportRowCorrectionTest {
 			}
 			ImportTestDataFactory.rows(batch, values);
 			ImportBatchService.beginPass(batch.Id);
-			update new Import_Batch__c(
+			update new Data_Job__c(
 				Id = batch.Id,
 				Status__c = ImportBatchService.STATUS_COMMITTING,
 				Is_Dry_Run__c = false,
@@ -82,8 +82,8 @@ private class ImportRowCorrectionTest {
 		job.finish(null);
 	}
 
-	private static Import_Batch__c committed() {
-		return ImportBatchSelector.selectById([SELECT Id FROM Import_Batch__c LIMIT 1].Id);
+	private static Data_Job__c committed() {
+		return ImportBatchSelector.selectById([SELECT Id FROM Data_Job__c LIMIT 1].Id);
 	}
 
 	private static List<Import_Row__c> rejectedRows() {
@@ -155,7 +155,7 @@ private class ImportRowCorrectionTest {
 	static void aCorrectedRowIsRetriedInPlaceThroughTheImportAndTagged() {
 		System.runAs(TestUsers.admin()) {
 			ImportRowCorrectionController.permissionOverride = true;
-			Import_Batch__c before = committed();
+			Data_Job__c before = committed();
 			Import_Row__c row = rejectedRows()[0];
 			ImportRowCorrectionController.saveCorrections(row.Id, lastNameFix('Fixed'));
 
@@ -172,13 +172,13 @@ private class ImportRowCorrectionTest {
 			Assert.areEqual(ImportRowProcessor.STATUS_CREATED, after.Status__c, 'Loaded now.');
 			Assert.areEqual(row.Raw_Values_JSON__c, after.Raw_Values_JSON__c, 'Raw unchanged.');
 			Contact person = [
-				SELECT LastName, Created_By_Import_Batch__c
+				SELECT LastName, Created_By_Data_Job__c
 				FROM Contact
 				WHERE Id = :after.Contact_1__c
 			];
 			Assert.areEqual('Fixed', person.LastName, 'The correction was read.');
-			Assert.areEqual(before.Id, person.Created_By_Import_Batch__c, 'Tagged for the undo.');
-			Import_Batch__c batch = committed();
+			Assert.areEqual(before.Id, person.Created_By_Data_Job__c, 'Tagged for the undo.');
+			Data_Job__c batch = committed();
 			Assert.areEqual(ImportBatchService.STATUS_COMPLETE, batch.Status__c);
 			Assert.areEqual(REJECTS - 1, batch.Rows_Rejected__c, 'Every row is counted again.');
 			Assert.areEqual(before.Started_At__c, batch.Started_At__c, 'The import keeps its start.');
@@ -211,12 +211,12 @@ private class ImportRowCorrectionTest {
 			drive(new ImportProcessorBatch(committed().Id, fixed));
 			Test.stopTest();
 
-			Import_Batch__c batch = committed();
+			Data_Job__c batch = committed();
 			Assert.areEqual(0, batch.Rows_Rejected__c, 'None is rejected now.');
 			Assert.areEqual(FILE_ROWS, batch.Rows_Created__c, 'Every row created someone.');
 			Assert.areEqual(
 				FILE_ROWS,
-				[SELECT COUNT() FROM Contact WHERE Created_By_Import_Batch__c = :batch.Id],
+				[SELECT COUNT() FROM Contact WHERE Created_By_Data_Job__c = :batch.Id],
 				'All tagged with the one import.'
 			);
 			Assert.areEqual(0, rejectedRows().size());
@@ -226,7 +226,7 @@ private class ImportRowCorrectionTest {
 	@IsTest
 	static void eachRefusalSaysWhy() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c batch = committed();
+			Data_Job__c batch = committed();
 			Import_Row__c rejected = rejectedRows()[0];
 			Import_Row__c created = [
 				SELECT Id
@@ -306,20 +306,20 @@ private class ImportRowCorrectionTest {
 			Assert.isNotNull(contactId, 'The row loaded.');
 		}
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c batch = committed();
+			Data_Job__c batch = committed();
 			Assert.areEqual(committer, batch.Committed_By__c, 'The committer is kept.');
 			Assert.isTrue(
 				ImportBatchService.retriedBy(batch.Id).contains(importer.Id),
 				'The other user is recorded for the undo.'
 			);
 			Contact person = [
-				SELECT CreatedById, Created_By_Import_Batch__c
+				SELECT CreatedById, Created_By_Data_Job__c
 				FROM Contact
 				WHERE Id = :contactId
 				WITH SYSTEM_MODE
 			];
 			Assert.areEqual(importer.Id, person.CreatedById);
-			Assert.areEqual(batch.Id, person.Created_By_Import_Batch__c, 'Tagged for the undo.');
+			Assert.areEqual(batch.Id, person.Created_By_Data_Job__c, 'Tagged for the undo.');
 		}
 	}
 
@@ -331,7 +331,7 @@ private class ImportRowCorrectionTest {
 	@IsTest
 	static void theUndoRemovesWhatAnotherRetrierCreated() {
 		User importer = TestUsers.withPermissionSets(new List<String>{ TestUsers.CORE_ADMIN, 'BarnCRM_Staff' });
-		Import_Batch__c batch;
+		Data_Job__c batch;
 		System.runAs(TestUsers.admin()) {
 			// Core's undo on its own: a module installed in the test org is not asked.
 			ImportEntityProcessors.noneForTest = true;
@@ -349,7 +349,7 @@ private class ImportRowCorrectionTest {
 			Database.update(batch, AccessLevel.SYSTEM_MODE);
 		}
 		Contact person = TestDataFactory.person(
-			new Contact(FirstName = 'Ana', LastName = 'Byretrier', Created_By_Import_Batch__c = batch.Id)
+			new Contact(FirstName = 'Ana', LastName = 'Byretrier', Created_By_Data_Job__c = batch.Id)
 		);
 		System.runAs(importer) {
 			Database.insert(person, AccessLevel.SYSTEM_MODE);

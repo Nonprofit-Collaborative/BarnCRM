@@ -1,13 +1,13 @@
 #!/usr/bin/env bash
 # package-upgrade-test.sh --from <ref|04t file> --to <ref|04t file> [options]
 #
-# The real package install-and-upgrade test (Brandon, 2026-11-12: "Please script a real package
-# install-and-upgrade test before the first pilot."). For each org shape it creates a scratch
+# The real package install-and-upgrade test, run before a version goes to a pilot org. For each
+# org shape it creates a scratch
 # org, installs version N-1 of every chosen BarnCRM package in dependency order, checks it,
 # loads the sample data, upgrades every package to version N, and checks again: installed
-# versions, Health Check, Error Log, record counts and smoke assertions. With
+# versions, Org Checkup, Error Log, record counts and smoke assertions. With
 # --uninstall-check it then removes one module and checks that Core still works and that the
-# module left nothing behind (plan Principle 3). See docs/contributor-guide/ci.md, "Package
+# module left nothing behind. See docs/contributor-guide/ci.md, "Package
 # install and upgrade test".
 #
 # WHY IT REFUSES TO RUN TODAY. It installs real package versions, which need the namespace,
@@ -54,7 +54,7 @@
 #   --packages <list>       package keys (folder names); default all; dependencies are added
 #   --type managed|unlocked default managed
 #   --promote-from          managed only: promote the N-1 versions built from --from
-#   --uninstall-check[=<key>]  after the upgrade, uninstall a module (default volunteers)
+#   --uninstall-check[=<key>]  after the upgrade, uninstall a module (default nonprofit)
 #   --keep-orgs             leave the scratch orgs for a look
 #   --report <dir>          default test-results/package-upgrade/<run id>
 #   --yes-create-orgs       the owner approved creating the scratch orgs
@@ -109,7 +109,7 @@ while [[ $# -gt 0 ]]; do
     --packages) PACKAGES="${2:?--packages needs a list}"; shift ;;
     --type) TYPE="${2:?--type needs managed or unlocked}"; shift ;;
     --promote-from) PROMOTE=1 ;;
-    --uninstall-check) UNINSTALL="volunteers" ;;
+    --uninstall-check) UNINSTALL="nonprofit" ;;
     --uninstall-check=*) UNINSTALL="${1#*=}" ;;
     --keep-orgs) KEEP_ORGS=1 ;;
     --report) REPORT="${2:?--report needs a directory}"; shift ;;
@@ -156,23 +156,19 @@ DEVHUB_SHOWN="${DEVHUB:-<devhub>}"
 KEYS=()
 NAMES=()
 HANDLERS=()
+SETUP_KEYS=()
 PACKAGE_LINES="$(helper packages --project "$PROJECT" --root "$REPO_ROOT" --select "$PACKAGES")" || exit 2
-while IFS=$'\t' read -r key name _path handler; do
+while IFS=$'\t' read -r key name _path handler setup_keys; do
   KEYS+=("$key")
   NAMES+=("$name")
   HANDLERS+=("$handler")
+  SETUP_KEYS+=("$setup_keys")
 done <<<"$PACKAGE_LINES"
 
 has_key() {
   local key
   for key in "${KEYS[@]}"; do [[ "$key" == "$1" ]] && return 0; done
   return 1
-}
-
-# Whether Health Check can run: its runner is in the Org Optimizer module. health-check.apex
-# fails when it should run and did not, and logs Skipped when the module is not installed.
-health_expected() { # [uninstalled key]
-  if has_key orgoptimizer && [[ "${1:-}" != orgoptimizer ]]; then echo true; else echo false; fi
 }
 
 if [[ -n "$UNINSTALL" ]]; then
@@ -405,7 +401,7 @@ apex() { # alias file: runs anonymous Apex as the org's admin; fails on compile 
 
 step_setup() { # alias index: unlocked only, the package's post-install as the admin
   local out="${WORK:-<work>}/apex/setup-${KEYS[$2]}.apex"
-  render post-install.apex "$out" --set "KEY=${HANDLERS[$2]%PostInstall}" || return 1
+  render post-install.apex "$out" --set "KEY=${SETUP_KEYS[$2]}" || return 1
   apex "$1" "$out"
 }
 
@@ -581,14 +577,14 @@ for s in "${!SHAPE_LIST[@]}"; do
   for i in "${!KEYS[@]}"; do run_step "$shape" "install-n1:${KEYS[$i]}" step_install "$alias" n1 "$i"; done
   setup_all "$shape" "$alias" n1
   run_step "$shape" installed-n1 step_installed "$alias" n1
-  run_step "$shape" health-n1 step_template "$alias" health-check.apex --set "EXPECT_HEALTH=$(health_expected)"
+  run_step "$shape" health-n1 step_template "$alias" health-check.apex
   run_step "$shape" error-log-n1 step_error_log "$alias"
   run_step "$shape" seed step_seed "$alias"
   run_step "$shape" counts-before step_counts "$alias" "${WORK:-<work>}/$shape-before.tsv"
   for i in "${!KEYS[@]}"; do run_step "$shape" "upgrade:${KEYS[$i]}" step_install "$alias" n "$i"; done
   setup_all "$shape" "$alias" n
   run_step "$shape" installed-n step_installed "$alias" n
-  run_step "$shape" health-n step_template "$alias" health-check.apex --set "EXPECT_HEALTH=$(health_expected)"
+  run_step "$shape" health-n step_template "$alias" health-check.apex
   run_step "$shape" error-log-n step_error_log "$alias"
   run_step "$shape" counts-after step_counts "$alias" "${WORK:-<work>}/$shape-after.tsv"
   run_step "$shape" counts-unchanged step_compare "${WORK:-<work>}/$shape-before.tsv" "${WORK:-<work>}/$shape-after.tsv"
@@ -601,8 +597,7 @@ for s in "${!SHAPE_LIST[@]}"; do
     run_step "$shape" "uninstall:$UNINSTALL" step_uninstall "$alias" "$UNINSTALL"
     run_step "$shape" uninstalled step_installed "$alias" n "$UNINSTALL"
     run_step "$shape" left-nothing step_template "$alias" uninstall-check.apex --module "$UNINSTALL"
-    run_step "$shape" health-after-uninstall step_template "$alias" health-check.apex \
-      --set "EXPECT_HEALTH=$(health_expected "$UNINSTALL")"
+    run_step "$shape" health-after-uninstall step_template "$alias" health-check.apex
     run_step "$shape" smoke-after-uninstall:core step_template "$alias" smoke-core.apex
   fi
   if [[ "$KEEP_ORGS" == 1 ]]; then

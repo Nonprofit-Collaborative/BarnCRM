@@ -2,7 +2,7 @@
  * The recipe clock (design
  * Sections 3.2, 3.7, 3.9 and 3.10, F7 and F12). Dana, the Connector admin,
  * publishes Schedule and Record Change recipes; each lane's heartbeat starts their runs as the
- * lane's identity, retries what may pass, pauses a recipe that keeps failing, and Health Check
+ * lane's identity, retries what may pass, pauses a recipe that keeps failing, and Org Checkup
  * says when a lane stopped or the integration user cannot run its recipes. A test cannot run as
  * the Automated Process user, so `laneForTest` stands in for the lane's identity.
  */
@@ -41,9 +41,14 @@ private class ConnectorClockTest {
 	}
 
 	/** An Active recipe started by the clock, its trigger as given. */
-	private static Connector_Recipe__c clockRecipe(String name, String triggerJson, String kind, String runAs) {
+	private static Integration_Builder_Recipe__c clockRecipe(
+		String name,
+		String triggerJson,
+		String kind,
+		String runAs
+	) {
 		String document = '{"version":1,"trigger":' + triggerJson + ',"steps":' + STOP_STEPS + '}';
-		Connector_Recipe__c recipe = ConnectorRecipeTestData.recipe(name, document, true, runAs);
+		Integration_Builder_Recipe__c recipe = ConnectorRecipeTestData.recipe(name, document, true, runAs);
 		recipe.Trigger_Kind__c = kind;
 		update as system recipe;
 		return recipe;
@@ -55,7 +60,7 @@ private class ConnectorClockTest {
 			'","query":{"version":1,"object":"Contact","fields":["LastName"]}}';
 	}
 
-	private static Connector_Recipe__c reread(Id recipeId) {
+	private static Integration_Builder_Recipe__c reread(Id recipeId) {
 		return [
 			SELECT
 				Id,
@@ -65,16 +70,16 @@ private class ConnectorClockTest {
 				Watermark__c,
 				Ignore_Own_Changes__c,
 				Consecutive_Failures__c
-			FROM Connector_Recipe__c
+			FROM Integration_Builder_Recipe__c
 			WHERE Id = :recipeId
 			WITH SYSTEM_MODE
 		];
 	}
 
-	private static List<Connector_Run__c> runsOf(Id recipeId) {
+	private static List<Integration_Builder_Run__c> runsOf(Id recipeId) {
 		return [
 			SELECT Id, Status__c, Started_By__c, Input_JSON__c, Attempt__c, Next_Attempt_At__c
-			FROM Connector_Run__c
+			FROM Integration_Builder_Run__c
 			WHERE Recipe__c = :recipeId
 			WITH SYSTEM_MODE
 			ORDER BY CreatedDate, Id
@@ -143,7 +148,7 @@ private class ConnectorClockTest {
 	@IsTest
 	static void aScheduleBeatStartsOneRunAndMovesTheRecipeOn() {
 		System.runAs(admin()) {
-			Connector_Recipe__c recipe = clockRecipe(
+			Integration_Builder_Recipe__c recipe = clockRecipe(
 				'Hourly',
 				'{"kind":"schedule","every":"hour"}',
 				ConnectorRecipes.SCHEDULE,
@@ -155,7 +160,7 @@ private class ConnectorClockTest {
 			new ConnectorClock().execute(null);
 			Test.stopTest();
 
-			List<Connector_Run__c> runs = runsOf(recipe.Id);
+			List<Integration_Builder_Run__c> runs = runsOf(recipe.Id);
 			Assert.areEqual(1, runs.size(), 'A due schedule starts one run.');
 			Assert.areEqual('Schedule', runs[0].Started_By__c);
 			Assert.isTrue(runs[0].Input_JSON__c.contains('scheduledAt'));
@@ -171,7 +176,7 @@ private class ConnectorClockTest {
 	@IsTest
 	static void aRecordChangePollMakesRunsFromTheWatermarkAndSkipsTheIdentitiesChanges() {
 		System.runAs(admin()) {
-			Connector_Recipe__c recipe = clockRecipe(
+			Integration_Builder_Recipe__c recipe = clockRecipe(
 				'Contacts Changed',
 				recordTrigger('each'),
 				ConnectorRecipes.RECORD_CHANGE,
@@ -187,29 +192,33 @@ private class ConnectorClockTest {
 			};
 			Map<String, Object> each = (Map<String, Object>) JSON.deserializeUntyped(recordTrigger('each'));
 			Map<String, Object> batch = (Map<String, Object>) JSON.deserializeUntyped(recordTrigger('batch'));
-			Connector_Recipe__c copy = recipe.clone(true);
-			Connector_Recipe__c guarded = recipe.clone(true);
+			Integration_Builder_Recipe__c copy = recipe.clone(true);
+			Integration_Builder_Recipe__c guarded = recipe.clone(true);
 
 			Test.startTest();
-			List<Connector_Run__c> batchRuns = new ConnectorTriggers(copy, batch, new Set<Id>()).poll();
-			List<Connector_Run__c> skipped = new ConnectorTriggers(guarded, each, new Set<Id>{ UserInfo.getUserId() })
+			List<Integration_Builder_Run__c> batchRuns = new ConnectorTriggers(copy, batch, new Set<Id>()).poll();
+			List<Integration_Builder_Run__c> skipped = new ConnectorTriggers(
+					guarded,
+					each,
+					new Set<Id>{ UserInfo.getUserId() }
+				)
 				.poll();
 			ConnectorClock.laneForTest = ConnectorClock.LANE_AUTOMATION;
 			new ConnectorClock().execute(null);
 			Test.stopTest();
 
-			List<Connector_Run__c> runs = runsOf(recipe.Id);
+			List<Integration_Builder_Run__c> runs = runsOf(recipe.Id);
 			Assert.areEqual(2, runs.size(), 'Each changed record starts its own run.');
 			Assert.areEqual('RecordChange', runs[0].Started_By__c);
 			Assert.isTrue(runs[0].Input_JSON__c.contains('Lovelace'), 'The record is the run\'s input.');
 			Assert.areEqual(1, batchRuns.size(), 'A batch trigger starts one run for the records.');
 			Assert.isTrue(batchRuns[0].Input_JSON__c.contains('recordIds'));
 			Assert.isTrue(skipped.isEmpty(), 'Records last changed by a recipe identity are skipped.');
-			Connector_Recipe__c after = reread(recipe.Id);
+			Integration_Builder_Recipe__c after = reread(recipe.Id);
 			Assert.isTrue(after.Watermark__c.contains('|003'), 'The Watermark moves to the last record read.');
 			Assert.isTrue(after.Next_Run_At__c > Datetime.now(), 'The next poll waits 15 minutes.');
 
-			List<Connector_Run__c> again = new ConnectorTriggers(after, each, new Set<Id>()).poll();
+			List<Integration_Builder_Run__c> again = new ConnectorTriggers(after, each, new Set<Id>()).poll();
 			Assert.isTrue(again.isEmpty(), 'A record is not run twice.');
 		}
 	}
@@ -217,7 +226,7 @@ private class ConnectorClockTest {
 	@IsTest
 	static void aFailureThatMayPassWaitsForItsNextTryAndIsQueuedAgain() {
 		System.runAs(admin()) {
-			Connector_Recipe__c recipe = clockRecipe(
+			Integration_Builder_Recipe__c recipe = clockRecipe(
 				'Retried',
 				'{"kind":"schedule","every":"day","at":"03:00"}',
 				ConnectorRecipes.SCHEDULE,
@@ -225,24 +234,24 @@ private class ConnectorClockTest {
 			);
 			ConnectorStepRunner.StepFailureException passing = new ConnectorStepRunner.StepFailureException('503');
 			passing.passing = true;
-			Connector_Run__c run = new Connector_Run__c(
+			Integration_Builder_Run__c run = new Integration_Builder_Run__c(
 				Status__c = ConnectorRunStore.FAILED,
 				Attempt__c = 0,
 				Is_Test__c = false,
-				Recipe__r = new Connector_Recipe__c(Retry_Attempts__c = 2)
+				Recipe__r = new Integration_Builder_Recipe__c(Retry_Attempts__c = 2)
 			);
 
 			Test.startTest();
 			Datetime now = Datetime.now();
-			Connector_Run__c waiting = ConnectorRunner.waitIfPassing(run.clone(), passing);
+			Integration_Builder_Run__c waiting = ConnectorRunner.waitIfPassing(run.clone(), passing);
 			passing.retryAfter = 999999;
-			Connector_Run__c capped = ConnectorRunner.waitIfPassing(run.clone(), passing);
-			Connector_Run__c spent = run.clone();
+			Integration_Builder_Run__c capped = ConnectorRunner.waitIfPassing(run.clone(), passing);
+			Integration_Builder_Run__c spent = run.clone();
 			spent.Attempt__c = 2;
 			spent = ConnectorRunner.waitIfPassing(spent, passing);
-			Connector_Run__c lasting = ConnectorRunner.waitIfPassing(run.clone(), null);
+			Integration_Builder_Run__c lasting = ConnectorRunner.waitIfPassing(run.clone(), null);
 
-			Connector_Run__c due = new Connector_Run__c(
+			Integration_Builder_Run__c due = new Integration_Builder_Run__c(
 				Recipe__c = recipe.Id,
 				Status__c = ConnectorRunStore.WAITING,
 				Started_By__c = 'Schedule',
@@ -261,7 +270,7 @@ private class ConnectorClockTest {
 			Assert.isTrue(capped.Next_Attempt_At__c <= now.addDays(1).addMinutes(1), 'Retry-After is capped at a day.');
 			Assert.areEqual(ConnectorRunStore.FAILED, spent.Status__c, 'Retry Attempts used up: the run fails.');
 			Assert.areEqual(ConnectorRunStore.FAILED, lasting.Status__c, 'A lasting failure does not wait.');
-			Connector_Run__c released = runsOf(recipe.Id)[0];
+			Integration_Builder_Run__c released = runsOf(recipe.Id)[0];
 			Assert.areEqual(ConnectorRunStore.QUEUED, released.Status__c, 'A due Waiting run is queued again.');
 			Assert.areEqual(1, released.Attempt__c);
 			Assert.isNull(released.Next_Attempt_At__c);
@@ -271,7 +280,7 @@ private class ConnectorClockTest {
 	@IsTest
 	static void aRecipeThatKeepsFailingPausesItselfAndSaysSo() {
 		System.runAs(admin()) {
-			Connector_Recipe__c recipe = ConnectorRecipeTestData.recipe(
+			Integration_Builder_Recipe__c recipe = ConnectorRecipeTestData.recipe(
 				'Always Fails',
 				ConnectorRecipeTestData.document('[{"id":"end","kind":"stop","outcome":"Failed"}]'),
 				true,
@@ -279,14 +288,14 @@ private class ConnectorClockTest {
 			);
 			recipe.Pause_After_Failures__c = 2;
 			update as system recipe;
-			Connector_Run__c first = ConnectorRecipeTestData.queuedRun(recipe, '{}', false);
+			Integration_Builder_Run__c first = ConnectorRecipeTestData.queuedRun(recipe, '{}', false);
 			ConnectorRecipeTestData.queuedRun(recipe, '{}', false);
 
 			Test.startTest();
 			ConnectorRecipeTestData.runAll(first.Id);
 			Test.stopTest();
 
-			Connector_Recipe__c after = reread(recipe.Id);
+			Integration_Builder_Recipe__c after = reread(recipe.Id);
 			Assert.areEqual(ConnectorRunStore.PAUSED_BY_FAILURES, after.Status__c);
 			Assert.areEqual(2, after.Consecutive_Failures__c);
 			// Message is long text, which SOQL cannot filter on, so the match is made here.
@@ -308,7 +317,7 @@ private class ConnectorClockTest {
 	@IsTest
 	static void pauseAllRecipesStopsTheClockButNotTestRuns() {
 		System.runAs(admin()) {
-			Connector_Recipe__c recipe = clockRecipe(
+			Integration_Builder_Recipe__c recipe = clockRecipe(
 				'Paused Schedule',
 				'{"kind":"schedule","every":"15m"}',
 				ConnectorRecipes.SCHEDULE,
@@ -355,7 +364,7 @@ private class ConnectorClockTest {
 	static void aPublishedStartEventReachesTheTriggerAndStartsNothingForTheWrongIdentity() {
 		System.runAs(admin()) {
 			Test.startTest();
-			Database.SaveResult published = EventBus.publish(new Connector_Start_User__e());
+			Database.SaveResult published = EventBus.publish(new Integration_Builder_Start_User__e());
 			Test.getEventBus().deliver();
 			Test.stopTest();
 
@@ -371,7 +380,7 @@ private class ConnectorClockTest {
 	@IsTest
 	static void theHeartbeatPicksUpAQueuedRunNoRunnerStarted() {
 		System.runAs(admin()) {
-			Connector_Recipe__c recipe = ConnectorRecipeTestData.recipe(
+			Integration_Builder_Recipe__c recipe = ConnectorRecipeTestData.recipe(
 				'Stranded',
 				ConnectorRecipeTestData.document(STOP_STEPS),
 				true,
@@ -400,7 +409,7 @@ private class ConnectorClockTest {
 	@IsTest
 	static void theNightlyStepDeletesExpiredRunsAndStartsLanesWithWork() {
 		System.runAs(admin()) {
-			Connector_Recipe__c brief = ConnectorRecipeTestData.recipe(
+			Integration_Builder_Recipe__c brief = ConnectorRecipeTestData.recipe(
 				'Kept A Week',
 				ConnectorRecipeTestData.document(STOP_STEPS),
 				true,
@@ -408,15 +417,17 @@ private class ConnectorClockTest {
 			);
 			brief.Keep_Runs_Days__c = 7;
 			update as system brief;
-			Connector_Recipe__c month = ConnectorRecipeTestData.recipe(
+			Integration_Builder_Recipe__c month = ConnectorRecipeTestData.recipe(
 				'Kept A Month',
 				ConnectorRecipeTestData.document(STOP_STEPS),
 				true,
 				ConnectorRecipes.RUN_AS_AUTOMATION
 			);
-			List<Connector_Run__c> runs = new List<Connector_Run__c>();
-			for (Connector_Recipe__c recipe : new List<Connector_Recipe__c>{ brief, brief, month }) {
-				Connector_Run__c run = ConnectorTriggers.newRun(recipe, 'Manual', '{}');
+			List<Integration_Builder_Run__c> runs = new List<Integration_Builder_Run__c>();
+			for (
+				Integration_Builder_Recipe__c recipe : new List<Integration_Builder_Recipe__c>{ brief, brief, month }
+			) {
+				Integration_Builder_Run__c run = ConnectorTriggers.newRun(recipe, 'Manual', '{}');
 				run.Status__c = ConnectorRunStore.SUCCEEDED;
 				runs.add(run);
 			}
@@ -519,7 +530,7 @@ private class ConnectorClockTest {
 				ConnectorRecipes.SCHEDULE,
 				ConnectorRecipes.RUN_AS_AUTOMATION
 			);
-			Connector_Recipe__c integrated = ConnectorRecipeTestData.recipe(
+			Integration_Builder_Recipe__c integrated = ConnectorRecipeTestData.recipe(
 				'As The Integrator',
 				ConnectorRecipeTestData.document(STOP_STEPS),
 				true,
@@ -536,7 +547,7 @@ private class ConnectorClockTest {
 				neverRuns,
 				'Run Now waits for an integration user instead of queuing a run that never starts.'
 			);
-			Connector_Recipe__c failing = ConnectorRecipeTestData.recipe(
+			Integration_Builder_Recipe__c failing = ConnectorRecipeTestData.recipe(
 				'Gave Up',
 				ConnectorRecipeTestData.document(STOP_STEPS),
 				true,
@@ -555,8 +566,8 @@ private class ConnectorClockTest {
 			Map<String, Object> stopped = findingOf(none, 'connector_clock_stopped_automation');
 			Assert.isNotNull(stopped, 'A lane with work and no heartbeat is named.');
 			Assert.isTrue(
-				String.valueOf(stopped.get('fixTarget')).endsWith('Super_Connector'),
-				'Its fix opens Super Connector.'
+				String.valueOf(stopped.get('fixTarget')).endsWith('Integration_Builder'),
+				'Its fix opens Integration Builder.'
 			);
 			Assert.areEqual(
 				BarnHelp.text('Connector', 'Connector_Health_UserNotChosen_Title'),
@@ -586,7 +597,7 @@ private class ConnectorClockTest {
 				ConnectorRecipes.SCHEDULE,
 				ConnectorRecipes.RUN_AS_USER
 			);
-			Connector_Recipe__c owned = clockRecipe(
+			Integration_Builder_Recipe__c owned = clockRecipe(
 				'Owned By Departed',
 				'{"kind":"schedule","every":"hour"}',
 				ConnectorRecipes.SCHEDULE,
@@ -620,15 +631,15 @@ private class ConnectorClockTest {
 	@IsTest
 	static void danaSetsARecipesRetriesPausesResumesAndRetriesItsFailedRuns() {
 		System.runAs(admin()) {
-			Connector_Recipe__c recipe = clockRecipe(
+			Integration_Builder_Recipe__c recipe = clockRecipe(
 				'Settings',
 				'{"kind":"schedule","every":"day","at":"06:00"}',
 				ConnectorRecipes.SCHEDULE,
 				ConnectorRecipes.RUN_AS_AUTOMATION
 			);
-			List<Connector_Run__c> failed = new List<Connector_Run__c>();
+			List<Integration_Builder_Run__c> failed = new List<Integration_Builder_Run__c>();
 			for (Boolean isTest : new List<Boolean>{ false, false, true }) {
-				Connector_Run__c run = ConnectorTriggers.newRun(recipe, isTest ? 'Test' : 'Schedule', '{}');
+				Integration_Builder_Run__c run = ConnectorTriggers.newRun(recipe, isTest ? 'Test' : 'Schedule', '{}');
 				run.Status__c = ConnectorRunStore.FAILED;
 				run.Is_Test__c = isTest;
 				failed.add(run);

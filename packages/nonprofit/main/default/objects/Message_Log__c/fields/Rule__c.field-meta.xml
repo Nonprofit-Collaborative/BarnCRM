@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+  <fullName>Rule__c</fullName>
+  <inlineHelpText>The rule that produced a thank-you. Empty when a person sent it outside the rules.</inlineHelpText>
+  <deleteConstraint>SetNull</deleteConstraint>
+  <label>Rule</label>
+  <referenceTo>Thank_You_Rule__c</referenceTo>
+  <relationshipLabel>Thank-Yous</relationshipLabel>
+  <relationshipName>Message_Logs</relationshipName>
+  <required>false</required>
+  <type>Lookup</type>
+  <trackTrending>false</trackTrending>
+  <externalId>false</externalId>
+</CustomField>

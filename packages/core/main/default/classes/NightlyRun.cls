@@ -107,9 +107,9 @@ public with sharing class NightlyRun implements Schedulable {
 	private void begin() {
 		Datetime now = Datetime.now();
 		runStarted = toSecond(now);
-		List<Nightly_Job__c> changed = new List<Nightly_Job__c>();
+		List<BarnCRM_State__c> changed = new List<BarnCRM_State__c>();
 		Datetime unfinishedStep;
-		for (Nightly_Job__c row : NightlyJobs.rows().values()) {
+		for (BarnCRM_State__c row : NightlyJobs.rows().values()) {
 			if (row.Last_Outcome__c == NightlyJobs.RUNNING && row.Name != NightlyJobs.JOB_NAME) {
 				// The step last night's run was still on; wait for what it started.
 				unfinishedStep = row.Last_Started__c;
@@ -119,7 +119,7 @@ public with sharing class NightlyRun implements Schedulable {
 				changed.add(row);
 			}
 		}
-		Nightly_Job__c run = NightlyJobs.rowFor(NightlyJobs.JOB_NAME);
+		BarnCRM_State__c run = NightlyJobs.rowFor(NightlyJobs.JOB_NAME);
 		run.Last_Started__c = runStarted;
 		run.Last_Finished__c = null;
 		run.Last_Outcome__c = NightlyJobs.RUNNING;
@@ -172,7 +172,7 @@ public with sharing class NightlyRun implements Schedulable {
 
 	/** True when a newer run has started since this one: this one stops quietly. */
 	private Boolean superseded() {
-		Nightly_Job__c run = NightlyJobs.rows().get(ScheduledJobSelector.nameKey(NightlyJobs.JOB_NAME));
+		BarnCRM_State__c run = NightlyJobs.rows().get(ScheduledJobSelector.nameKey(NightlyJobs.JOB_NAME));
 		return run == null ||
 			run.Last_Started__c == null ||
 			runStarted == null ||
@@ -226,11 +226,11 @@ public with sharing class NightlyRun implements Schedulable {
 			} else {
 				outcome = failedJobs() > 0 ? NightlyJobs.DONE_WITH_ERRORS : NightlyJobs.DONE;
 			}
-			Nightly_Job__c row = NightlyJobs.rowFor(planned[cursor]);
+			BarnCRM_State__c row = NightlyJobs.rowFor(planned[cursor]);
 			row.Last_Finished__c = Datetime.now();
 			row.Last_Outcome__c = outcome;
 			row.Last_Message__c = message == null ? null : message.left(255);
-			NightlyJobs.save(new List<Nightly_Job__c>{ row });
+			NightlyJobs.save(new List<BarnCRM_State__c>{ row });
 		}
 		failure = null;
 		cursor++;
@@ -242,7 +242,7 @@ public with sharing class NightlyRun implements Schedulable {
 	 * Skipped on the way; waits for a step whose time has not come; ends the run after the last.
 	 */
 	private void planNext() {
-		List<Nightly_Job__c> changed = new List<Nightly_Job__c>();
+		List<BarnCRM_State__c> changed = new List<BarnCRM_State__c>();
 		while (cursor < planned.size()) {
 			NightlyStep step = NightlyJobs.step(planned[cursor]);
 			if (step == null) {
@@ -256,7 +256,7 @@ public with sharing class NightlyRun implements Schedulable {
 				nextAt(due);
 				return;
 			}
-			Nightly_Job__c row = NightlyJobs.rowFor(step.key);
+			BarnCRM_State__c row = NightlyJobs.rowFor(step.key);
 			row.Last_Started__c = now;
 			row.Last_Message__c = null;
 			if (!NightlyJobs.isOn(step)) {
@@ -275,7 +275,7 @@ public with sharing class NightlyRun implements Schedulable {
 			next(0);
 			return;
 		}
-		Nightly_Job__c run = NightlyJobs.rowFor(NightlyJobs.JOB_NAME);
+		BarnCRM_State__c run = NightlyJobs.rowFor(NightlyJobs.JOB_NAME);
 		run.Last_Finished__c = Datetime.now();
 		run.Last_Outcome__c = NightlyJobs.DONE;
 		changed.add(run);

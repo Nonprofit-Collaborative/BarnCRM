@@ -4,7 +4,7 @@
  *
  * Core is neutral: it asks only what every organization answers. Giving adds the fund and
  * appeal step, the receipt fields of the identity step and the first gift check. Core finds an
- * implementation by name (`SetupAssistantExtensions.findAll()`) and never calls into a
+ * implementation by name (`ModuleExtensions`, from its catalog row) and never calls into a
  * package that is not installed.
  */
 @NamespaceAccessible

@@ -36,7 +36,7 @@ Policies** permission (System Administrators have it).
    the policies below.
 
 The **Set Up Automatic Access** link on the Access page in BarnCRM Settings, and on the
-access step of the Setup Assistant, opens this page.
+Access step of Getting Started, opens this page.
 
 ## A Five-Minute Walkthrough
 
@@ -54,7 +54,7 @@ Maria's organization takes on new staff every few months. Every new hire gets th
    is on the Team Member card.
 
 If your org has Fundraising, Maria does not need Policy 2: BarnCRM gives Fundraising Admin to everyone
-who holds BarnCRM Admin within the hour. She can still create it to make that instant.
+who holds BarnCRM Admin with the nightly Role Access Check. She can still create it to make that instant.
 
 ## The Policy Definitions
 
@@ -70,16 +70,16 @@ are in brackets.
 | Description | Gives every new active user with our staff profile the BarnCRM Team Member role. |
 | Filter 1 | Profile, equals, **your own staff profile** (it differs in every org) |
 | User field filter | Active (`IsActive`) equals `true` |
-| Action | Grant, Permission Set Group, **Team Member** (`Program_Staff`) |
+| Action | Grant, Permission Set Group, **Team Member** (`Team_Member`) |
 | Trigger | When a user is created |
 | Order | 10 |
 
 The API names in brackets are the roles' original names and never change, so a policy keeps
 working across upgrades. Change the role to suit: **Read Only**
 (`Read_Only`), **BarnCRM Admin** (`BarnCRM_Admin_Group`) or, with Fundraising, **Fundraising
-Staff** (`Fundraising_Staff`). With Fundraising, add a second action to the same policy so the new
+Staff** (`Fundraising_Staff_Group`). With Fundraising, add a second action to the same policy so the new
 user gets the module's permission set at the same time, for example Grant, Permission Set,
-**Fundraising Staff Access** (`Giving_Staff`) alongside Fundraising Staff. One policy per staff profile.
+**Fundraising Staff Access** (`Fundraising_Staff`) alongside Fundraising Staff. One policy per staff profile.
 
 ### Policies 2 to 4: Module Access Follows the Role (with Fundraising)
 
@@ -87,9 +87,9 @@ These apply only when the Fundraising module is installed.
 
 | Policy | Filter 1 | Action | Order |
 |---|---|---|---|
-| 2. BarnCRM: admins also get Fundraising Admin (optional: BarnCRM gives it within the hour) | Permission Set Group equals **BarnCRM Admin** (`BarnCRM_Admin_Group`) | Grant, Permission Set, **Fundraising Admin** (`Giving_Admin`) | 20 |
-| 3. BarnCRM: fundraising staff also get Fundraising Staff Access | Permission Set Group equals **Fundraising Staff** (`Fundraising_Staff`) | Grant, Permission Set, **Fundraising Staff Access** (`Giving_Staff`) | 30 |
-| 4. BarnCRM: read only also get Fundraising Read Only | Permission Set Group equals **Read Only** (`Read_Only`) | Grant, Permission Set, **Fundraising Read Only** (`Giving_Read_Only`) | 40 |
+| 2. BarnCRM: admins also get Fundraising Admin (optional: BarnCRM gives it nightly) | Permission Set Group equals **BarnCRM Admin** (`BarnCRM_Admin_Group`) | Grant, Permission Set, **Fundraising Admin** (`Fundraising_Admin`) | 20 |
+| 3. BarnCRM: fundraising staff also get Fundraising Staff Access | Permission Set Group equals **Fundraising Staff** (`Fundraising_Staff_Group`) | Grant, Permission Set, **Fundraising Staff Access** (`Fundraising_Staff`) | 30 |
+| 4. BarnCRM: read only also get Fundraising Read Only | Permission Set Group equals **Read Only** (`Read_Only`) | Grant, Permission Set, **Fundraising Read Only** (`Fundraising_Read_Only`) | 40 |
 
 For each one, also add the user field filter Active (`IsActive`) equals `true`, and set the
 trigger to **when a user is created or updated**.

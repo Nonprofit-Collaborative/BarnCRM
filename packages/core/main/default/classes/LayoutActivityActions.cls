@@ -5,28 +5,27 @@
  * without its namespace, so no packaged layout lists them (`check-layout-standard-actions.py`).
  * Core adds them in the customer's org instead, through the Apex Metadata API: it retrieves each
  * wanted layout, appends whichever of the three it lacks after its other actions, and deploys
- * the changed layouts in one container. Only an administrator starts it, from first-run setup
- * or Health Check's fix, never an install or upgrade, so an action an administrator removed on
+ * the changed layouts in one container. Only an administrator starts it, from Getting Started
+ * or Org Checkup's fix, never an install or upgrade, so an action an administrator removed on
  * purpose stays removed.
  *
- * Which layouts: Core's own Household and Organization layout, and every layout a module lists
- * in its Setting Module row's `Activity_Layouts__c`, so Core names no module layout. A layout
- * that is not in the org is skipped.
+ * Which layouts: Core's own Household and Organization layout, and every layout an installed
+ * module lists in its catalog row's `Activity_Layouts__c` (`BarnCRM_Module__mdt`), so Core
+ * names no module layout in code. A layout that is not in the org is skipped.
  *
  * A deployment is a setup operation, refused in a transaction that has written records, so the
  * work runs in a queued job of its own (`AddJob`). Tests cannot call the Metadata API, so they
  * get the in-memory gateway, which holds the layouts a test gives it.
  */
-@NamespaceAccessible
 public with sharing class LayoutActivityActions {
-	/** The Health Check fix key. */
+	/** The Org Checkup fix key. */
 	public static final String FIX_KEY = 'addActivityActions';
 	/** The Error Log context of this work. */
 	public static final String ERROR_CONTEXT = 'Activity actions';
 	/** The standard global actions, in the order they are added. */
 	public static final List<String> ACTIONS = new List<String>{ 'LogACall', 'NewTask', 'NewEvent' };
 
-	/** Core's own layout that wants them, as Setting Module rows write a module's. */
+	/** Core's own layout that wants them, as catalog rows write a module's. */
 	private static final String CORE_LAYOUT = 'Account-Household and Organization Layout';
 	private static final String SEPARATOR = ';';
 	/** Layouts asked for per retrieve call. */
@@ -81,14 +80,14 @@ public with sharing class LayoutActivityActions {
 	@TestVisible
 	private static Gateway gateway = Test.isRunningTest() ? (Gateway) new InMemoryGateway() : new PlatformGateway();
 
-	/** True once this transaction queued the work: Health Check then leaves the finding for the next run. */
+	/** True once this transaction queued the work: Org Checkup then leaves the finding for the next run. */
 	private static Boolean queued = false;
 
 	/** The full names, as this org needs them, of every layout that wants the actions. */
 	@TestVisible
 	private static List<String> wantedLayouts() {
 		List<String> entries = new List<String>{ CORE_LAYOUT };
-		for (Setting_Module__mdt row : ModuleSettings.modules().values()) {
+		for (BarnCRM_Module__mdt row : ModuleDetectionService.installedCatalog()) {
 			if (String.isNotBlank(row.Activity_Layouts__c)) {
 				entries.addAll(row.Activity_Layouts__c.split(SEPARATOR));
 			}
@@ -221,7 +220,7 @@ public with sharing class LayoutActivityActions {
 		return jobId;
 	}
 
-	/** The same, for a step that must not fail over it (first-run setup): a refusal is logged. */
+	/** The same, for a step that must not fail over it (Start BarnCRM): a refusal is logged. */
 	public static void startQuietly() {
 		try {
 			start();
@@ -269,7 +268,7 @@ public with sharing class LayoutActivityActions {
 	}
 
 	/**
-	 * Health Check's fix, once `HealthCheckFixes` has checked that the scope is still the one the
+	 * Org Checkup's fix, once `HealthCheckFixes` has checked that the scope is still the one the
 	 * administrator confirmed: queues the work and returns the sentence that says so.
 	 */
 	public static String runFix(List<String> scope) {
@@ -281,11 +280,10 @@ public with sharing class LayoutActivityActions {
 	}
 
 	/**
-	 * The Health Check finding: BarnCRM layouts in this org that lack any of the actions, with
+	 * The Org Checkup finding: BarnCRM layouts in this org that lack any of the actions, with
 	 * the fix that adds them. Asked only for a viewer who may manage settings, who alone can
 	 * press it. Right after the fix queued the work, the finding waits for the next run.
 	 */
-	@NamespaceAccessible
 	public class MissingCheck implements HealthCheckService.Check {
 		public HealthCheckService.Finding run() {
 			if (queued) {

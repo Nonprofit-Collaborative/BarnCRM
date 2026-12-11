@@ -1,6 +1,6 @@
 /**
- * Saved Super Transformer step lists (C-50f1): save, list, load,
- * rename and delete as a person who holds BarnCRM Bulk Update, org-wide visibility between two
+ * Saved Bulk Editor step lists (C-50f1): save, list, load,
+ * rename and delete as a person who holds BarnCRM Bulk Editor, org-wide visibility between two
  * such people, and refusal of a document or a name that is not usable.
  */
 @IsTest(testFor='ApexClass:SavedTransformService, ApexClass:BulkUpdateController')
@@ -8,9 +8,15 @@ private class SavedTransformServiceTest {
 	@TestSetup
 	static void setUp() {
 		System.runAs(TestUsers.admin()) {
-			TestDataFactory.createUser('Maria', new List<String>{ 'BarnCRM_Find_And_Export', 'BarnCRM_Bulk_Update' });
-			TestDataFactory.createUser('Joel', new List<String>{ 'BarnCRM_Find_And_Export', 'BarnCRM_Bulk_Update' });
-			TestDataFactory.createUser('David', new List<String>{ 'BarnCRM_Find_And_Export' });
+			TestDataFactory.createUser(
+				'Maria',
+				new List<String>{ 'BarnCRM_Record_Finder_And_Export', 'BarnCRM_Bulk_Editor' }
+			);
+			TestDataFactory.createUser(
+				'Joel',
+				new List<String>{ 'BarnCRM_Record_Finder_And_Export', 'BarnCRM_Bulk_Editor' }
+			);
+			TestDataFactory.createUser('David', new List<String>{ 'BarnCRM_Record_Finder_And_Export' });
 		}
 	}
 

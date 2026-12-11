@@ -20,7 +20,29 @@ WAIT_SECONDS="${PROBE_WAIT_SECONDS:-120}"
 CONTEXT="Gate probe $(date -u +%Y%m%dT%H%M%SZ)-$$"
 PROBE_DIR="$(mktemp -d)"
 APEX_FILE="${PROBE_DIR}/probe.apex"
-trap 'rm -rf "$PROBE_DIR"' EXIT
+ASSIGNED=0
+
+cleanup() {
+  if [ "$ASSIGNED" = "1" ]; then
+    printf "delete [SELECT Id FROM PermissionSetAssignment WHERE AssigneeId = '%s' AND PermissionSet.Name = 'BarnCRM_Admin'];\n" \
+      "$USER_ID" >"${PROBE_DIR}/unassign.apex"
+    sf apex run --target-org "$ALIAS" --file "${PROBE_DIR}/unassign.apex" >/dev/null 2>&1 ||
+      echo "Error Log probe: could not remove the BarnCRM_Admin assignment it added on ${ALIAS}." >&2
+  fi
+  rm -rf "$PROBE_DIR"
+}
+trap cleanup EXIT
+
+# The gate gives the person deploying no BarnCRM permission set (the tests must not lean on it),
+# and without one the Error Log fields are invisible to them, so a fresh org fails the probe
+# with a working event path. The probe holds BarnCRM_Admin only while it runs.
+USER_ID="$(sf org display user --target-org "$ALIAS" --json 2>/dev/null |
+  python3 -c 'import json,sys; t=sys.stdin.read(); print(json.loads(t[t.index("{"):])["result"]["id"])' 2>/dev/null)"
+if output="$(sf org assign permset --name BarnCRM_Admin --target-org "$ALIAS" 2>&1)"; then
+  [ -n "$USER_ID" ] && ASSIGNED=1
+elif ! grep -q "Duplicate PermissionSetAssignment" <<<"$output"; then
+  echo "Error Log probe: could not give BarnCRM_Admin to the person deploying on ${ALIAS}." >&2
+fi
 
 count_rows() {
   sf data query --target-org "$ALIAS" --json \

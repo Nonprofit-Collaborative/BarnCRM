@@ -38,7 +38,7 @@ const STEPS = [
  * deleted in the background as the person, with its progress.
  *
  * Find opens it over the query it just ran (`queryJson`). The page sends only the query document
- * and the confirmed count; BulkDeleteController checks both as the person. Undo is in Data jobs on the Data Manager tab (dataJobHistory).
+ * and the confirmed count; BulkDeleteController checks both as the person. Undo is in Job History, on the Data Manager and Job History tabs (jobHistory).
  *
  * The import wizard opens it over a delete by file's completed preview instead (`batchId`): the records are the preview's Matched rows, and the page sends the batch and the count.
  *

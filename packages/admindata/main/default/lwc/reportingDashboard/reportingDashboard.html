@@ -1,0 +1,90 @@
+<template>
+  <div class="dashboard" data-id="dashboard">
+    <div class="slds-grid slds-wrap slds-grid_vertical-align-center slds-grid_align-spread slds-var-m-bottom_small">
+      <div class="slds-grid slds-grid_vertical-align-center">
+        <lightning-button-icon
+          icon-name="utility:back"
+          variant="border-filled"
+          alternative-text={labels.back}
+          title={labels.back}
+          onclick={handleBack}
+          class="slds-var-m-right_small"
+          data-id="back"
+        ></lightning-button-icon>
+        <div>
+          <h2 class="slds-text-heading_medium" data-id="heading">{heading}</h2>
+          <template lwc:if={dashboard.description}>
+            <p class="slds-text-body_small slds-text-color_weak" data-id="description">{dashboard.description}</p>
+          </template>
+        </div>
+      </div>
+      <div class="slds-grid slds-wrap toolbar">
+        <lightning-button icon-name="utility:refresh" label={labels.refresh} onclick={handleRefresh} data-id="refresh"></lightning-button>
+      </div>
+    </div>
+
+    <template lwc:if={error}>
+      <c-barn-notice variant="error" message={error} class="slds-var-m-bottom_small" data-id="error"></c-barn-notice>
+    </template>
+
+    <template lwc:if={hasFilters}>
+      <section class="filters slds-var-m-bottom_medium" aria-label={labels.filters} data-id="filters">
+        <template for:each={filterRows} for:item="filter">
+          <div key={filter.key} class="filter" data-id="filter">
+            <template lwc:if={filter.isDate}>
+              <c-reporting-range
+                label={filter.label}
+                value={filter.dateValue}
+                allow-any
+                data-key={filter.key}
+                onchange={handleDateValue}
+              ></c-reporting-range>
+            </template>
+            <template lwc:else>
+              <div class="record">
+                <lightning-input
+                  type="search"
+                  label={filter.searchLabel}
+                  value={filter.search}
+                  data-key={filter.key}
+                  onchange={handleRecordSearch}
+                  class="record__search"
+                ></lightning-input>
+                <lightning-combobox
+                  label={filter.label}
+                  options={filter.options}
+                  value={filter.recordValue}
+                  data-key={filter.key}
+                  onchange={handleRecordValue}
+                  class="record__pick"
+                  data-id="record-pick"
+                ></lightning-combobox>
+              </div>
+            </template>
+          </div>
+        </template>
+      </section>
+    </template>
+
+    <template lwc:if={hasWidgets}>
+      <div class="slds-grid slds-wrap slds-gutters_small" data-id="grid">
+        <template for:each={cards} for:item="card">
+          <div key={card.key} class={card.css}>
+            <article class="widget slds-var-m-bottom_small" data-id="widget">
+              <c-reporting-view
+                heading={card.title}
+                report={card.report}
+                unfiltered={card.unfiltered}
+                can-export={canExport}
+                data-id="widget-view"
+              ></c-reporting-view>
+            </article>
+          </div>
+        </template>
+      </div>
+    </template>
+    <template lwc:else>
+      <c-barn-empty-state heading={labels.empty} message={labels.emptyHelp} data-id="empty"></c-barn-empty-state>
+    </template>
+  </div>
+</template>

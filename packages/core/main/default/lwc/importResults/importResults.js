@@ -1,6 +1,6 @@
 import { LightningElement, api } from 'lwc';
 import { NavigationMixin } from 'lightning/navigation';
-import IMPORT_BATCH from '@salesforce/schema/Import_Batch__c';
+import IMPORT_BATCH from '@salesforce/schema/Data_Job__c';
 import seeEveryRow from '@salesforce/label/c.Core_Import_SeeEveryRow';
 
 import previewWouldCreate from '@salesforce/label/c.Core_Import_PreviewWouldCreate';

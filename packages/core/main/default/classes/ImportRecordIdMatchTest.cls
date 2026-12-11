@@ -53,7 +53,7 @@ private class ImportRecordIdMatchTest {
 	}
 
 	/** Runs one pass the way the platform drives the batch, in chunks of 200. */
-	private static Import_Batch__c run(Id batchId, Boolean dryRun) {
+	private static Data_Job__c run(Id batchId, Boolean dryRun) {
 		ImportBatchService.beginPass(batchId);
 		ImportProcessorBatch job = new ImportProcessorBatch(batchId, dryRun);
 		List<Import_Row__c> chunk = new List<Import_Row__c>();
@@ -70,9 +70,9 @@ private class ImportRecordIdMatchTest {
 	}
 
 	/** Dry runs then commits, checking the dry run counted what the commit did. */
-	private static Import_Batch__c load(Id batchId) {
-		Import_Batch__c dryRun = run(batchId, true);
-		Import_Batch__c committed = run(batchId, false);
+	private static Data_Job__c load(Id batchId) {
+		Data_Job__c dryRun = run(batchId, true);
+		Data_Job__c committed = run(batchId, false);
 		Assert.areEqual(dryRun.Rows_Created__c, committed.Rows_Created__c, 'Created as previewed.');
 		Assert.areEqual(dryRun.Rows_Updated__c, committed.Rows_Updated__c, 'Updated as previewed.');
 		Assert.areEqual(dryRun.Rows_Rejected__c, committed.Rows_Rejected__c, 'Rejected as previewed.');
@@ -83,7 +83,7 @@ private class ImportRecordIdMatchTest {
 		return [
 			SELECT Id, Status__c, Error_Message__c, Contact_1__c, Organization__c
 			FROM Import_Row__c
-			WHERE Import_Batch__c = :batchId
+			WHERE Data_Job__c = :batchId
 			WITH SYSTEM_MODE
 			ORDER BY Row_Number__c ASC
 		];
@@ -100,11 +100,11 @@ private class ImportRecordIdMatchTest {
 				new Contact(FirstName = 'Ana', LastName = 'Lopez', Email = 'ana@old.test')
 			);
 			insert ana;
-			Import_Batch__c batch = ImportTestDataFactory.batch(template());
+			Data_Job__c batch = ImportTestDataFactory.batch(template());
 			ImportTestDataFactory.rows(batch, new List<Map<String, String>>{ row(ana.Id, 'Lopez', 'ana@new.test') });
 
 			Test.startTest();
-			Import_Batch__c committed = load(batch.Id);
+			Data_Job__c committed = load(batch.Id);
 			Test.stopTest();
 
 			Import_Row__c staged = rowsOf(batch.Id)[0];
@@ -128,7 +128,7 @@ private class ImportRecordIdMatchTest {
 			insert gone;
 			Id goneId = gone.Id;
 			delete gone;
-			Import_Batch__c batch = ImportTestDataFactory.batch(template());
+			Data_Job__c batch = ImportTestDataFactory.batch(template());
 			ImportTestDataFactory.rows(
 				batch,
 				new List<Map<String, String>>{ row(goneId, 'Gone', 'gone@example.test') }
@@ -165,7 +165,7 @@ private class ImportRecordIdMatchTest {
 			Map<String, String> organizationIsAHousehold = row(null, 'Lopez', null);
 			organizationIsAHousehold.put('Organization.Id', household.Id);
 			Map<String, String> notAnId = row('not-an-id', 'Lopez', null);
-			Import_Batch__c batch = ImportTestDataFactory.batch(template());
+			Data_Job__c batch = ImportTestDataFactory.batch(template());
 			ImportTestDataFactory.rows(
 				batch,
 				new List<Map<String, String>>{
@@ -177,7 +177,7 @@ private class ImportRecordIdMatchTest {
 			);
 
 			Test.startTest();
-			Import_Batch__c committed = load(batch.Id);
+			Data_Job__c committed = load(batch.Id);
 			Test.stopTest();
 
 			List<Import_Row__c> staged = rowsOf(batch.Id);
@@ -218,7 +218,7 @@ private class ImportRecordIdMatchTest {
 			Map<String, String> values = row('  ', 'Lopez', 'ana@example.test');
 			values.put('Organization.Id', organization.Id);
 			values.put('Organization.Name', 'Another Name');
-			Import_Batch__c batch = ImportTestDataFactory.batch(template());
+			Data_Job__c batch = ImportTestDataFactory.batch(template());
 			ImportTestDataFactory.rows(batch, new List<Map<String, String>>{ values });
 
 			Test.startTest();
@@ -253,7 +253,7 @@ private class ImportRecordIdMatchTest {
 			);
 			insert ana;
 			Import_Template__c template = template();
-			Import_Batch__c batch = ImportBatchService.create(template.Id, null, 'updates.csv', null, null, null, true);
+			Data_Job__c batch = ImportBatchService.create(template.Id, null, 'updates.csv', null, null, null, true);
 			Map<String, String> newOrganization = row(null, 'Lopez', 'ana@example.test');
 			newOrganization.put('Organization.Name', 'New Trust');
 			ImportTestDataFactory.rows(
@@ -266,7 +266,7 @@ private class ImportRecordIdMatchTest {
 			);
 
 			Test.startTest();
-			Import_Batch__c committed = load(batch.Id);
+			Data_Job__c committed = load(batch.Id);
 			Test.stopTest();
 
 			List<Import_Row__c> staged = rowsOf(batch.Id);
@@ -300,11 +300,11 @@ private class ImportRecordIdMatchTest {
 			for (Contact person : people) {
 				values.add(row(person.Id, null, null));
 			}
-			Import_Batch__c batch = ImportTestDataFactory.batch(template());
+			Data_Job__c batch = ImportTestDataFactory.batch(template());
 			ImportTestDataFactory.rows(batch, values);
 
 			Test.startTest();
-			Import_Batch__c committed = load(batch.Id);
+			Data_Job__c committed = load(batch.Id);
 			Test.stopTest();
 
 			Assert.areEqual(200, committed.Rows_Updated__c, 'Every row updated its record.');
@@ -331,19 +331,11 @@ private class ImportRecordIdMatchTest {
 			for (Integer i = 0; i < 200; i++) {
 				values.add(row(null, 'Lopez', 'ana' + i + '@a.test'));
 			}
-			Import_Batch__c batch = ImportBatchService.create(
-				template().Id,
-				null,
-				'updates.csv',
-				null,
-				null,
-				null,
-				true
-			);
+			Data_Job__c batch = ImportBatchService.create(template().Id, null, 'updates.csv', null, null, null, true);
 			ImportTestDataFactory.rows(batch, values);
 
 			Test.startTest();
-			Import_Batch__c committed = load(batch.Id);
+			Data_Job__c committed = load(batch.Id);
 			Test.stopTest();
 
 			Assert.areEqual(100, committed.Rows_Rejected__c, 'The hundred new people rejected.');

@@ -3,7 +3,7 @@
   <fullName>Query_JSON__c</fullName>
   <description>The query document. Written only by Find, which checks it on every save.</description>
   <externalId>false</externalId>
-  <inlineHelpText>The query, as Find stores it. Change it in Find, not here.</inlineHelpText>
+  <inlineHelpText>The query, as Find stores it. Change it in Record Finder, not here.</inlineHelpText>
   <label>Query</label>
   <length>131072</length>
   <required>false</required>

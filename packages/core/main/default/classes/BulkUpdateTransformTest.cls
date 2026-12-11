@@ -86,14 +86,14 @@ private class BulkUpdateTransformTest {
 		return people;
 	}
 
-	private static Import_Batch__c run(String changesJson, Integer confirmed) {
-		Import_Batch__c job;
+	private static Data_Job__c run(String changesJson, Integer confirmed) {
+		Data_Job__c job;
 		Test.startTest();
 		job = BulkUpdateService.start(VOLUNTEERS, changesJson, confirmed);
 		Test.stopTest();
 		return [
 			SELECT Status__c, Rows_Updated__c, Rows_Matched__c, Rows_Rejected__c, Run_Log__c
-			FROM Import_Batch__c
+			FROM Data_Job__c
 			WHERE Id = :job.Id
 			WITH SYSTEM_MODE
 		];
@@ -104,7 +104,7 @@ private class BulkUpdateTransformTest {
 		for (Import_Journal__c page : [
 			SELECT Entries_JSON__c
 			FROM Import_Journal__c
-			WHERE Import_Batch__c = :jobId AND Phase__c = :ImportJournalService.PHASE_COMMIT
+			WHERE Data_Job__c = :jobId AND Phase__c = :ImportJournalService.PHASE_COMMIT
 			WITH SYSTEM_MODE
 		]) {
 			entries.addAll(ImportJournalService.entries(page));
@@ -116,7 +116,7 @@ private class BulkUpdateTransformTest {
 	static void stepsChangeEachOfTwoHundredRecordsWithItsOwnFields() {
 		System.runAs(TestUsers.admin()) {
 			makeVolunteers(200);
-			Import_Batch__c job = run(
+			Data_Job__c job = run(
 				transform(
 					'Title',
 					new List<Map<String, Object>>{
@@ -153,7 +153,7 @@ private class BulkUpdateTransformTest {
 			keepPart.putAll(new Map<String, Object>{ 'separator' => ',', 'position' => 2 });
 			Map<String, Object> ifThen = step(DataTransform.OP_IF_THEN);
 			ifThen.putAll(new Map<String, Object>{ 'test' => 'equals', 'text' => 'events', 'value' => 'Event lead' });
-			Import_Batch__c job = run(
+			Data_Job__c job = run(
 				transform('Title', new List<Map<String, Object>>{ mapValues, keepPart, ifThen }),
 				200
 			);
@@ -172,7 +172,7 @@ private class BulkUpdateTransformTest {
 	static void aChangeOnlyInCapitalsIsStillWritten() {
 		System.runAs(TestUsers.admin()) {
 			makeVolunteers(200);
-			Import_Batch__c job = run(
+			Data_Job__c job = run(
 				transform('Title', new List<Map<String, Object>>{ step(DataTransform.OP_UPPER) }),
 				200
 			);
@@ -189,7 +189,7 @@ private class BulkUpdateTransformTest {
 			List<Contact> people = makeVolunteers(200);
 			Contact tooLong = people[7];
 			update new Contact(Id = tooLong.Id, Description = 'x'.repeat(200));
-			Import_Batch__c job = run(
+			Data_Job__c job = run(
 				transform('Title', new List<Map<String, Object>>{ append(new List<String>{ 'Description' }, ' ') }),
 				200
 			);
@@ -227,7 +227,7 @@ private class BulkUpdateTransformTest {
 			System.Assert.areEqual('LastName', kept.get('source'), 'The source is kept in the job');
 			System.Assert.isNotNull(kept.get('transforms'), 'So are its steps');
 
-			Import_Batch__c job = run(changes, 3);
+			Data_Job__c job = run(changes, 3);
 
 			System.Assert.areEqual(ImportBatchService.STATUS_COMPLETE, job.Status__c, job.Run_Log__c);
 			for (Contact person : [SELECT LastName, Description FROM Contact]) {
@@ -461,7 +461,7 @@ private class BulkUpdateTransformTest {
 			}
 			update people;
 
-			Import_Batch__c job = run(
+			Data_Job__c job = run(
 				transform('Birthdate', new List<Map<String, Object>>{ step(DataTransform.OP_TRIM) }),
 				200
 			);

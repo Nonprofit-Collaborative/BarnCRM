@@ -1,5 +1,5 @@
 /**
- * Core's access sync for every module, read from the catalog: the hourly
+ * Core's access sync for every module, read from the catalog: the nightly
  * check asks every module with sets, Turn on only that module, a pass runs the module's own
  * step, a failing step never stops it, nothing runs while the module is off, and the install
  * gives the installer the admin sets. No module is needed: the catalog is supplied in memory.
@@ -33,9 +33,9 @@ private class ModuleAccessSyncsTest {
 			new BarnCRM_Module__mdt(
 				DeveloperName = 'Example_A',
 				Access_By_Permission_Set__c = 'Example_A_Admin=BarnCRM_Admin',
-				Access_By_Role__c = 'Example_A_Staff=Program_Staff,Fundraising_Staff'
+				Access_By_Role__c = 'Example_A_Staff=Team_Member,Fundraising_Staff_Group'
 			),
-			new BarnCRM_Module__mdt(DeveloperName = 'Example_B', Access_By_Role__c = 'Example_B_Staff=Program_Staff'),
+			new BarnCRM_Module__mdt(DeveloperName = 'Example_B', Access_By_Role__c = 'Example_B_Staff=Team_Member'),
 			new BarnCRM_Module__mdt(DeveloperName = 'Example_None')
 		};
 	}
@@ -44,19 +44,137 @@ private class ModuleAccessSyncsTest {
 		return [SELECT COUNT() FROM Error_Log__c WHERE Context__c = :context WITH SYSTEM_MODE];
 	}
 
+	/** Example_A and Example_B installed; a third module with sets, Example_C, is not. */
+	private static void installedCatalog() {
+		catalogOf();
+		ModuleExtensions.catalogOverride.add(
+			new BarnCRM_Module__mdt(DeveloperName = 'Example_C', Access_By_Role__c = 'Example_C_Staff=Team_Member')
+		);
+		ModuleDetectionService.installedOverride.put('Example_A', true);
+		ModuleDetectionService.installedOverride.put('Example_B', true);
+		ModuleDetectionService.installedOverride.put('Example_C', false);
+	}
+
+	/** What the queued link below saw, kept in statics: a queued job runs on a copy of itself. */
+	private static String phaseAfterLink;
+	private static String failureAfterLink;
+	private static Boolean linkFinished = false;
+
+	/** Runs the nightly run's next link inside a queued job, as the run's own `Link` does. */
+	private class RunLink implements Queueable {
+		private final NightlyRun run;
+		RunLink(NightlyRun run) {
+			this.run = run;
+		}
+		public void execute(QueueableContext context) {
+			run.advance();
+			phaseAfterLink = run.phase;
+			failureAfterLink = run.failure;
+			linkFinished = true;
+		}
+	}
+
 	@IsTest
-	static void theHourlyCheckAsksEveryModuleWithSets() {
+	static void theNightlyCheckAsksEveryInstalledModuleWithSetsInOneJob() {
 		System.runAs(TestUsers.admin()) {
-			catalogOf();
+			installedCatalog();
 
 			Test.startTest();
-			new TabAccessScheduler().execute(null);
+			new TabAccessService.NightlyCheck().execute(null);
 			Test.stopTest();
 
 			Assert.areEqual(
 				new List<String>{ 'Example_A', 'Example_B' },
 				ModuleAccessSyncs.requested,
-				'Every module that names sets, in catalog order, and no other'
+				'Every installed module that names sets, in catalog order, and no other'
+			);
+			Assert.areEqual(1, ModuleAccessSyncs.walksQueued, 'One queued job walks them all');
+			Assert.isFalse(TabAccessService.requested, 'The account tab sync is part of that job, not one of its own');
+		}
+	}
+
+	@IsTest
+	static void theAccessPageSkipsModulesThatAreNotInstalled() {
+		System.runAs(TestUsers.admin()) {
+			installedCatalog();
+
+			Test.startTest();
+			ModuleAccessSyncs.requestAll();
+			Test.stopTest();
+
+			Assert.isFalse(ModuleAccessSyncs.requested.contains('Example_C'), 'A module not installed is skipped');
+			Assert.areEqual(2, ModuleAccessSyncs.requested.size(), 'The two installed modules are asked');
+			Assert.areEqual(1, ModuleAccessSyncs.walksQueued, 'As one queued job');
+		}
+	}
+
+	@IsTest
+	static void theWalkSyncsTheTabsThenEachModuleInTurnOneStepAJob() {
+		System.runAs(TestUsers.admin()) {
+			installedCatalog();
+			CountingStep stepA = new CountingStep();
+			CountingStep stepB = new CountingStep();
+			ModuleExtensions.stubForTest(ModuleAccessStep.class, 'Example_A', stepA, true);
+			ModuleExtensions.stubForTest(ModuleAccessStep.class, 'Example_B', stepB, true);
+			ModuleAccessSyncs.AllJob job = new ModuleAccessSyncs.AllJob(
+				true,
+				new List<String>{ 'Example_A', 'Example_B' },
+				0,
+				null,
+				null
+			);
+			Integer jobs = 0;
+			Integer moduleRunsAfterFirst;
+
+			Test.startTest();
+			// A test cannot chain queued jobs, so each job's successor is run here in turn.
+			while (job != null && jobs < 10) {
+				job.execute(null);
+				jobs++;
+				if (jobs == 1) {
+					moduleRunsAfterFirst = stepA.runs + stepB.runs;
+				}
+				job = job.following;
+			}
+			Test.stopTest();
+
+			Assert.areEqual(0, moduleRunsAfterFirst, 'The first job syncs the account tabs only');
+			Assert.areEqual(3, jobs, 'The tabs, then one job per module, each queuing the next');
+			Assert.areEqual(1, stepA.runs, 'Example_A synced once');
+			Assert.areEqual(1, stepB.runs, 'Example_B synced once');
+		}
+	}
+
+	@IsTest
+	static void theNightlyStepRunsInsideTheRunsQueuedLink() {
+		System.runAs(TestUsers.admin()) {
+			installedCatalog();
+			NightlyRun.chain = false;
+			List<NightlyStep> steps = new List<NightlyStep>{
+				new NightlyStep(TabAccessService.STEP_KEY, 'Access', 0, 0, new TabAccessService.NightlyCheck())
+			};
+			NightlyJobs.overrideStepsForTest(steps);
+			NightlyJobs.forget();
+			NightlyJobs.overrideStepsForTest(steps);
+			NightlyRun run = new NightlyRun();
+			run.begin();
+			run.advance();
+			Assert.areEqual(NightlyRun.RUN, run.phase, 'The access step is due');
+
+			Test.startTest();
+			// A queued job may queue only one more, which the step must not go past.
+			System.enqueueJob(new RunLink(run));
+			Test.stopTest();
+
+			Assert.isTrue(linkFinished, 'The link ran to its end');
+			Assert.isNull(failureAfterLink, 'The step did not fail');
+			Assert.areEqual(NightlyRun.WAIT, phaseAfterLink, 'The link lived on to wait for the step');
+			Assert.areEqual(1, ModuleAccessSyncs.walksQueued, 'The step queued one job');
+			Assert.isFalse(TabAccessService.requested, 'And no separate tab job');
+			Assert.areEqual(
+				new List<String>{ 'Example_A', 'Example_B' },
+				ModuleAccessSyncs.requested,
+				'For both installed modules'
 			);
 		}
 	}
@@ -147,11 +265,11 @@ private class ModuleAccessSyncsTest {
 	static void theWrittenMapsAreRead() {
 		// runs-as: deploying user (pure parsing of a text value, no data access)
 		Map<String, List<String>> bySet = ModuleExtensions.parseMap(
-			' A_Admin = BarnCRM_Admin ; A_Staff=Program_Staff, Fundraising_Staff;;=Lost'
+			' A_Admin = BarnCRM_Admin ; A_Staff=Team_Member, Fundraising_Staff_Group;;=Lost'
 		);
 		Assert.areEqual(new List<String>{ 'A_Admin', 'A_Staff' }, new List<String>(bySet.keySet()));
 		Assert.areEqual(
-			new List<String>{ 'Program_Staff', 'Fundraising_Staff' },
+			new List<String>{ 'Team_Member', 'Fundraising_Staff_Group' },
 			bySet.get('A_Staff'),
 			'Holders trimmed, in written order'
 		);

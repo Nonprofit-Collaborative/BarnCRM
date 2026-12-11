@@ -26,7 +26,7 @@ public with sharing class ImportRowSelector {
 		return Database.queryWithBinds(
 			'SELECT ' +
 				String.join(rowFields(), ', ') +
-				' FROM Import_Row__c WHERE Import_Batch__c = :batchId' +
+				' FROM Import_Row__c WHERE Data_Job__c = :batchId' +
 				' ORDER BY Row_Number__c ASC LIMIT :pageSize',
 			new Map<String, Object>{ 'batchId' => batchId, 'pageSize' => PAGE_SIZE },
 			AccessLevel.USER_MODE
@@ -48,7 +48,7 @@ public with sharing class ImportRowSelector {
 			' FROM ' +
 			String.valueOf(Import_Row__c.SObjectType) +
 			' WHERE ' +
-			String.valueOf(Import_Row__c.Import_Batch__c) +
+			String.valueOf(Import_Row__c.Data_Job__c) +
 			' = :batchId';
 		if (String.isNotBlank(status)) {
 			query += ' AND ' + String.valueOf(Import_Row__c.Status__c) + ' = :status';
@@ -64,7 +64,7 @@ public with sharing class ImportRowSelector {
 			Schema.SObjectField field : new List<Schema.SObjectField>{
 				Import_Row__c.Id,
 				Import_Row__c.Name,
-				Import_Row__c.Import_Batch__c,
+				Import_Row__c.Data_Job__c,
 				Import_Row__c.Row_Number__c,
 				Import_Row__c.Raw_Values_JSON__c,
 				Import_Row__c.Status__c,
@@ -91,8 +91,8 @@ public with sharing class ImportRowSelector {
 	 * The batch's current pass, or null for a batch read without it, as a test that
 	 * never started a pass reads it.
 	 */
-	public static Decimal passOf(Import_Batch__c batch) {
-		return batch != null && batch.isSet(Import_Batch__c.Pass_Number__c) ? batch.Pass_Number__c : null;
+	public static Decimal passOf(Data_Job__c batch) {
+		return batch != null && batch.isSet(Data_Job__c.Pass_Number__c) ? batch.Pass_Number__c : null;
 	}
 
 	/**
@@ -101,7 +101,7 @@ public with sharing class ImportRowSelector {
 	 * and only for the chunk's own digests, so what this costs never depends on how many rows
 	 * came before. In system mode: the staged rows are the package's own bookkeeping.
 	 */
-	public static Set<String> createdDigestsWrittenEarlier(Import_Batch__c batch, Set<String> digests) {
+	public static Set<String> createdDigestsWrittenEarlier(Data_Job__c batch, Set<String> digests) {
 		return createdDigestCounts(batch, digests).keySet();
 	}
 
@@ -110,7 +110,7 @@ public with sharing class ImportRowSelector {
 	 * hold is written twice, so a later chunk knows it can no longer find one of them by it
 	 * alone.
 	 */
-	public static Map<String, Integer> createdDigestCounts(Import_Batch__c batch, Set<String> digests) {
+	public static Map<String, Integer> createdDigestCounts(Data_Job__c batch, Set<String> digests) {
 		return digestsWrittenEarlier(
 			batch,
 			digests,
@@ -129,7 +129,7 @@ public with sharing class ImportRowSelector {
 	 * processor's key: for Giving, the external IDs of the gifts a dry run would load.
 	 */
 	@NamespaceAccessible
-	public static Set<String> processorDigestsWrittenEarlier(Import_Batch__c batch, Set<String> digests) {
+	public static Set<String> processorDigestsWrittenEarlier(Data_Job__c batch, Set<String> digests) {
 		return digestsWrittenEarlier(batch, digests, new List<String>{ 'Processor_Key__c' }).keySet();
 	}
 
@@ -140,7 +140,7 @@ public with sharing class ImportRowSelector {
 	 * takes a record the import created as the dry run does (not there), and a record an
 	 * earlier row loads is never loaded again. Rejected rows name none.
 	 */
-	public static Map<String, Boolean> resultingRecordsWrittenEarlier(Import_Batch__c batch, Set<String> recordIds) {
+	public static Map<String, Boolean> resultingRecordsWrittenEarlier(Data_Job__c batch, Set<String> recordIds) {
 		Map<String, Boolean> found = new Map<String, Boolean>();
 		if (batch == null || batch.Id == null || recordIds == null || recordIds.isEmpty()) {
 			return found;
@@ -148,7 +148,7 @@ public with sharing class ImportRowSelector {
 		for (Import_Row__c row : [
 			SELECT Gift_Id__c, Status__c
 			FROM Import_Row__c
-			WHERE Import_Batch__c = :batch.Id AND Pass_Number__c = :passOf(batch) AND Gift_Id__c IN :recordIds
+			WHERE Data_Job__c = :batch.Id AND Pass_Number__c = :passOf(batch) AND Gift_Id__c IN :recordIds
 			WITH SYSTEM_MODE
 		]) {
 			Boolean created = row.Status__c == ImportRowProcessor.STATUS_CREATED;
@@ -158,7 +158,7 @@ public with sharing class ImportRowSelector {
 	}
 
 	private static Map<String, Integer> digestsWrittenEarlier(
-		Import_Batch__c batch,
+		Data_Job__c batch,
 		Set<String> digests,
 		List<String> fields
 	) {
@@ -178,7 +178,7 @@ public with sharing class ImportRowSelector {
 	}
 
 	/** One slice, kept out of the caller's loop so no query sits lexically inside one. */
-	private static Map<String, Integer> digestSlice(Import_Batch__c batch, List<String> slice, List<String> fields) {
+	private static Map<String, Integer> digestSlice(Data_Job__c batch, List<String> slice, List<String> fields) {
 		Set<String> wanted = new Set<String>(slice);
 		List<String> matches = new List<String>();
 		for (String field : fields) {
@@ -187,7 +187,7 @@ public with sharing class ImportRowSelector {
 		List<Import_Row__c> rows = Database.queryWithBinds(
 			'SELECT ' +
 				String.join(fields, ', ') +
-				' FROM Import_Row__c WHERE Import_Batch__c = :batchId' +
+				' FROM Import_Row__c WHERE Data_Job__c = :batchId' +
 				' AND Pass_Number__c = :pass AND (' +
 				String.join(matches, ' OR ') +
 				')',
@@ -213,7 +213,7 @@ public with sharing class ImportRowSelector {
 	 * links nothing. Pairs are written `person>organization`, every way the row names each side.
 	 */
 	public static Set<String> affiliationPairsWrittenEarlier(
-		Import_Batch__c batch,
+		Data_Job__c batch,
 		Set<String> people,
 		Set<String> organizations
 	) {
@@ -246,7 +246,7 @@ public with sharing class ImportRowSelector {
 		List<Import_Row__c> rows = Database.queryWithBinds(
 			'SELECT Contact_1__c, Person_1_Account__c, Person_1_Key__c, Person_1_Name_Key__c,' +
 				' Organization__c, Organization_Key__c FROM Import_Row__c' +
-				' WHERE Import_Batch__c = :batchId AND Pass_Number__c = :pass' +
+				' WHERE Data_Job__c = :batchId AND Pass_Number__c = :pass' +
 				' AND Status__c != :rejected AND (' +
 				personMatch +
 				') AND (' +

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <label>BarnCRM Migration</label>
+  <label>BarnCRM Migration Assistant</label>
   <protected>true</protected>
   <values>
     <field>Editions__c</field>
@@ -8,7 +8,7 @@
   </values>
   <values>
     <field>Package_Folder__c</field>
-    <value xsi:type="xsd:string">migration</value>
+    <value xsi:type="xsd:string">admindata</value>
   </values>
   <values>
     <field>Install_Version_Id__c</field>
@@ -45,5 +45,9 @@
   <values>
     <field>Beta__c</field>
     <value xsi:type="xsd:boolean">true</value>
+  </values>
+  <values>
+    <field>Icon_Tab__c</field>
+    <value xsi:type="xsd:string">Migration_Assistant</value>
   </values>
 </CustomMetadata>

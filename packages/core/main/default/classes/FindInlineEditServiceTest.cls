@@ -66,7 +66,7 @@ private class FindInlineEditServiceTest {
 				[SELECT COUNT() FROM Contact WHERE Title = 'Coordinator'],
 				'The values are saved'
 			);
-			Import_Batch__c job = [
+			Data_Job__c job = [
 				SELECT
 					Id,
 					Operation__c,
@@ -77,13 +77,13 @@ private class FindInlineEditServiceTest {
 					Undo_Deadline__c,
 					Completed_At__c,
 					Run_Log__c
-				FROM Import_Batch__c
+				FROM Data_Job__c
 				WHERE Id = :summary.jobId
 			];
 			System.Assert.areEqual(BulkUpdateService.OPERATION_UPDATE, job.Operation__c, 'An Update job');
 			System.Assert.areEqual(ImportBatchService.STATUS_COMPLETE, job.Status__c, 'Complete');
 			System.Assert.areEqual(190, job.Rows_Updated__c, 'Counted on the job');
-			System.Assert.isTrue(job.Run_Log__c.startsWith('Edited in Find'), job.Run_Log__c);
+			System.Assert.isTrue(job.Run_Log__c.startsWith('Edited in Record Finder'), job.Run_Log__c);
 			System.Assert.areEqual(
 				190,
 				ImportJournalService.entryCount(job.Id, ImportJournalService.PHASE_COMMIT),
@@ -162,7 +162,7 @@ private class FindInlineEditServiceTest {
 	static void findAloneCannotSaveEdits() {
 		System.runAs(TestUsers.admin()) {
 			List<Contact> people = makePeople(1);
-			User david = TestDataFactory.createUser('David', new List<String>{ 'BarnCRM_Find_And_Export' });
+			User david = TestDataFactory.createUser('David', new List<String>{ 'BarnCRM_Record_Finder_And_Export' });
 
 			System.runAs(david) {
 				try {

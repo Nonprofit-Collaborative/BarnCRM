@@ -6,13 +6,16 @@
  * record is never compared. A source names that related object, the field holding the value,
  * the lookup to its person or household, and how the value is made comparable. This class
  * reads the sources the org can use, normalizes values, and checks a source an administrator
- * saves in Duplicate Matching, Matching Logic.
+ * saves in Duplicate Manager, Matching Logic.
  *
  * No object a source names is referenced at compile time: a source is resolved through
  * describe and skipped when its object or fields are not in the org.
  */
+@NamespaceAccessible
 public with sharing class MatchSourceService {
+	@NamespaceAccessible
 	public static final String EMAIL = 'Email';
+	@NamespaceAccessible
 	public static final String PHONE = 'Phone';
 	public static final String ADDRESS = 'Address';
 
@@ -650,6 +653,7 @@ public with sharing class MatchSourceService {
 	}
 
 	/** Trimmed and lower case; null unless it looks like an email. */
+	@NamespaceAccessible
 	public static String email(String value) {
 		String trimmed = value == null ? '' : value.trim().toLowerCase();
 		return trimmed.contains('@') ? trimmed : null;
@@ -659,6 +663,7 @@ public with sharing class MatchSourceService {
 	 * Digits only. An 11 digit number starting 1 loses the 1, so a North American number
 	 * written with its country code compares equal to the same number without it.
 	 */
+	@NamespaceAccessible
 	public static String phone(String value) {
 		String digits = value == null ? '' : value.replaceAll('[^0-9]', '');
 		if (digits.length() == 11 && digits.startsWith('1')) {
@@ -689,6 +694,7 @@ public with sharing class MatchSourceService {
 	}
 
 	/** No whitespace, upper case; a US ZIP+4 is cut to its five digits. */
+	@NamespaceAccessible
 	public static String postalCode(String value) {
 		if (String.isBlank(value)) {
 			return null;

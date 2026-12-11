@@ -41,15 +41,6 @@ public with sharing class EventSpeakersController {
 		public String status;
 		@AuraEnabled
 		public List<Assignment> assignments = new List<Assignment>();
-		/**
-		 * The average of every rating of the sessions the speaker is in, to one
-		 * decimal, and how many there are; null and 0 when none.
-		 */
-		@AuraEnabled
-		public Decimal averageRating;
-		@AuraEnabled
-		public Decimal ratingCount = 0;
-		private Decimal ratingTotal = 0;
 		/** How many of agreement signed, slides received and dry run done are ticked. */
 		@AuraEnabled
 		public Integer checklistDone = 0;
@@ -150,14 +141,7 @@ public with sharing class EventSpeakersController {
 			}
 			Set<Id> speakerIds = byId.keySet();
 			for (Session_Speaker__c link : [
-				SELECT
-					Id,
-					Event_Speaker__c,
-					Event_Session__c,
-					Event_Session__r.Name,
-					Event_Session__r.Rating_Count__c,
-					Event_Session__r.Rating_Total__c,
-					Role__c
+				SELECT Id, Event_Speaker__c, Event_Session__c, Event_Session__r.Name, Role__c
 				FROM Session_Speaker__c
 				WHERE Event_Speaker__c IN :speakerIds
 				WITH USER_MODE
@@ -171,16 +155,6 @@ public with sharing class EventSpeakersController {
 				assignment.role = link.Role__c;
 				SpeakerRow row = byId.get(link.Event_Speaker__c);
 				row.assignments.add(assignment);
-				Decimal count = link.Event_Session__r.Rating_Count__c;
-				if (count != null && count > 0) {
-					row.ratingCount += count;
-					row.ratingTotal += link.Event_Session__r.Rating_Total__c;
-				}
-			}
-			for (SpeakerRow row : result.speakers) {
-				if (row.ratingCount > 0) {
-					row.averageRating = (row.ratingTotal / row.ratingCount).setScale(1, System.RoundingMode.HALF_UP);
-				}
 			}
 			return result;
 		} catch (Exception e) {

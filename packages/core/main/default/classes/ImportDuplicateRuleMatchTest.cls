@@ -11,7 +11,7 @@ private class ImportDuplicateRuleMatchTest {
 	private static final Integer MANY = 200;
 
 	private static Import_Template__c template;
-	private static Import_Batch__c batch;
+	private static Data_Job__c batch;
 
 	// A store value lasts one transaction, so every test method's transaction sets the settings.
 	static {
@@ -71,7 +71,7 @@ private class ImportDuplicateRuleMatchTest {
 				Several_Matches__c,
 				Duplicate_Rule_Match__c
 			FROM Import_Row__c
-			WHERE Import_Batch__c = :batch.Id
+			WHERE Data_Job__c = :batch.Id
 			WITH SYSTEM_MODE
 			ORDER BY Row_Number__c
 		];

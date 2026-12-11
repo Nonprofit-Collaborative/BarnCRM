@@ -47,7 +47,7 @@ private class NightlyRunTest {
 		NightlyJobs.overrideStepsForTest(steps);
 	}
 
-	private static Nightly_Job__c row(String key) {
+	private static BarnCRM_State__c row(String key) {
 		NightlyJobs.forget();
 		return NightlyJobs.rowFor(key);
 	}
@@ -107,7 +107,7 @@ private class NightlyRunTest {
 			run.advance();
 			run.advance();
 
-			Nightly_Job__c failed = row(FIRST);
+			BarnCRM_State__c failed = row(FIRST);
 			Assert.areEqual(NightlyJobs.FAILED, failed.Last_Outcome__c, 'Failed');
 			Assert.areEqual('Nothing to do it with', failed.Last_Message__c, 'With why');
 			Assert.areEqual(1, after.runs, 'The next step still ran');
@@ -126,7 +126,7 @@ private class NightlyRunTest {
 			run.polls = NightlyRun.MAX_POLLS;
 			run.advance();
 
-			Nightly_Job__c gaveUp = row(FIRST);
+			BarnCRM_State__c gaveUp = row(FIRST);
 			Assert.areEqual(NightlyJobs.GAVE_UP, gaveUp.Last_Outcome__c, 'Gave up');
 			Assert.isTrue(String.isNotBlank(gaveUp.Last_Message__c), 'And says so');
 			Assert.areEqual(MAX_HOURS, NightlyRun.MAX_POLLS * NightlyRun.POLL_MINUTES / 60, 'Six');
@@ -157,10 +157,10 @@ private class NightlyRunTest {
 	static void aRunThatFindsAStepLeftRunningWaitsForItFirst() {
 		System.runAs(TestUsers.admin()) {
 			only(new List<NightlyStep>{ new NightlyStep(FIRST, 'First', 0, 0, new CountingWork()) });
-			Nightly_Job__c left = NightlyJobs.rowFor(SECOND);
+			BarnCRM_State__c left = NightlyJobs.rowFor(SECOND);
 			left.Last_Outcome__c = NightlyJobs.RUNNING;
 			left.Last_Started__c = Datetime.now().addHours(-20);
-			NightlyJobs.save(new List<Nightly_Job__c>{ left });
+			NightlyJobs.save(new List<BarnCRM_State__c>{ left });
 			NightlyJobs.forget();
 
 			NightlyRun run = new NightlyRun();
@@ -168,7 +168,7 @@ private class NightlyRunTest {
 
 			Assert.areEqual(NightlyRun.WAIT, run.phase, 'It waits for what that step started');
 			Assert.areEqual(NightlyRun.POLL_MINUTES, NightlyRun.lastDelay, 'Checking again soon');
-			Nightly_Job__c superseded = row(SECOND);
+			BarnCRM_State__c superseded = row(SECOND);
 			Assert.areEqual(NightlyJobs.GAVE_UP, superseded.Last_Outcome__c, 'Recorded as given up');
 			Assert.isTrue(String.isNotBlank(superseded.Last_Message__c), 'And says why');
 
@@ -264,10 +264,10 @@ private class NightlyRunTest {
 	static void aRunThatTakesOverWaitsForWhatIsStillAtWork() {
 		System.runAs(TestUsers.admin()) {
 			only(new List<NightlyStep>{ new NightlyStep(FIRST, 'First', 0, 0, new CountingWork()) });
-			Nightly_Job__c left = NightlyJobs.rowFor(SECOND);
+			BarnCRM_State__c left = NightlyJobs.rowFor(SECOND);
 			left.Last_Outcome__c = NightlyJobs.RUNNING;
 			left.Last_Started__c = Datetime.now().addHours(-20);
-			NightlyJobs.save(new List<Nightly_Job__c>{ left });
+			NightlyJobs.save(new List<BarnCRM_State__c>{ left });
 			NightlyJobs.forget();
 			System.enqueueJob(new Filler());
 

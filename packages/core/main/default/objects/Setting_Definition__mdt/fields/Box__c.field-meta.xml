@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+  <fullName>Box__c</fullName>
+  <description
+  >The box (sub-section) the row shows in on its section's page, in title case, such as Gift Defaults; also the name a link may give to open that page at that box. Boxes show in the order of their first row's Sort Order. Limits and Retention is the box for batch sizes, run limits and keep-for-days values: last on its page and closed until opened. Empty means the box titled with the section's name; on a page where any row names a box other than Limits and Retention, every row names one.</description>
+  <externalId>false</externalId>
+  <fieldManageability>DeveloperControlled</fieldManageability>
+  <label>Box</label>
+  <length>80</length>
+  <required>false</required>
+  <type>Text</type>
+  <unique>false</unique>
+</CustomField>

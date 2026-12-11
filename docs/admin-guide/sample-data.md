@@ -1,6 +1,6 @@
 # Sample Data
 
-**Package:** BarnCRM Sample Data (optional, both editions)
+**Package:** BarnCRM Core (both editions)
 
 ## 1. What It Does
 
@@ -11,7 +11,7 @@ data that already has the variety your real list has. You can remove every sampl
 one action when you are done with it.
 
 Sample data is never loaded for you. Installing or upgrading BarnCRM does not load it, the
-Setup Assistant does not load it unless you choose to, and no scheduled job loads it. It
+Getting Started does not load it unless you choose to, and no scheduled job loads it. It
 arrives only when someone with the **Manage BarnCRM Settings** permission selects **Load
 sample data** (developers' scratch-org scripts load it too, in their own test orgs).
 
@@ -24,7 +24,7 @@ What loads, exactly:
 | Organizations | 25 | Local businesses, schools and a college, Rotary clubs, two foundations and a church |
 | Connections | 60 | Parents, siblings, friends, colleagues and grandparents in different households, a few marked Former; the other side of each one is created by the connection rules, as it would be for a connection you enter |
 | Affiliations | 80 | Board members, employees, volunteers and owners, one primary each, a quarter of them Former |
-| Saved Find queries | 3 | **Sample: People in Rochester**, **Sample: People Born Before 1960** and **Sample: Organizations Backup**, saved under your name in [Find](find.md); the last is marked as a [Backup Set](backup-sets.md), so Data Manager's Backup Sets panel has one to run. They are private to you, as any saved query is |
+| Saved Record Finder queries | 3 | **Sample: People in Rochester**, **Sample: People Born Before 1960** and **Sample: Organizations Backup**, saved under your name in [Record Finder](find.md); the last is marked as a [Backup Set](backup-sets.md), so Data Manager's Backup Sets panel has one to run. They are private to you, as any saved query is |
 | Seasonal addresses | 2 | Winter addresses (1 December to 31 March) for the Patel household in Naples, Florida and the Ortiz household in Tucson, Arizona ([Addresses](addresses.md)) |
 | Interaction notes | 3 | Completed meetings logged on Maria Whitfield, Priya Nguyen and Susan Patel, as **Log an Interaction** records them ([Interaction notes](interaction-notes.md)) |
 
@@ -108,18 +108,18 @@ Removal takes the sample people's service deliveries and enrollments in the samp
 cohorts, then the sample programs and their services. A sample program one of your own people is enrolled
 in, or has a service delivery in, stays with those records, and so does a sample program with
 a sample enrollment that has a case note (whoever wrote it, even a note you cannot see). One
-Warning in the [Error Log](error-log.md) names each kept record by kind, with the reason
-Salesforce gave for refusing its delete: "Sample data removal kept some Programs sample
-records, each with the reason Salesforce gave for refusing the delete: Programs (Food pantry:
-...). Fix what the reason names (most often a record of your own that points at the sample
-record), then remove sample data again." The same Warning covers any module whose sample set
-ships as a data file (Programs, Logic Models, Grants and Events).
+Warning in the [Error Log](error-log.md) names each kept record by kind, with the reason it
+was kept: "Sample data removal kept some Programs sample records, each with the reason it was
+kept: Programs (Food pantry: ...). Fix what the reason names (most often a record of your own
+that points at the sample record), then remove sample data again." The same Warning covers
+every module's sample set (Programs, Logic Model Builder, Grants, Events, Fundraising,
+Volunteers and the rest), and names up to 50 kept records of each kind.
 
-### With Logic Models Installed
+### With Logic Model Builder Installed
 
-With the **Logic Models** package installed, the same action also loads, after Programs, a
+With the **Logic Model Builder** package installed, the same action also loads, after Programs, a
 logic model for each of the Programs sample programs. It needs those programs: with Programs not
-installed, nothing is loaded for Logic Models, so the sample never takes the organization's own
+installed, nothing is loaded for Logic Model Builder, so the sample never takes the organization's own
 model.
 
 | Records | How many | What is in them |
@@ -152,9 +152,9 @@ there:
 Removal deletes the sample grants with their requirements, payments and entries; your own grants are never touched. Nothing is loaded for
 Grants when the core sample organizations are not there.
 
-### With Event Management Installed
+### With Events Installed
 
-With the **Event Management** package installed, the same action also loads, after Grants if it
+With the **Events** package installed, the same action also loads, after Grants if it
 is there, for the sample people (and the sample organizations, for sponsors):
 
 | Records | How many | What is in them |
@@ -166,9 +166,8 @@ is there, for the sample people (and the sample organizations, for sponsors):
 | Speaker application | 1 with 2 reviews | **Small Teams, Big Data** (In Review, Technology track), scored 4 by you and 5 by another reviewer |
 | Venue and rooms | 1 venue, 4 rooms | **Riverside Meeting Hall** with Main Hall, Room A, Room B and Dining Room; the conference is held there and every session is in one of its rooms |
 | Seating | 2 tables | **Dinner Table 1** (hosted by Harper Garcia for the Gold sponsor) and **Dinner Table 2**, with five conference guests seated |
-| Budget | 4 expenses, 2 funding lines | Hall rental, catering, sound and printing in different statuses (sound over budget), the Gold sponsorship received and a foundation grant half received |
-| Feedback | 4 session ratings, 2 survey responses | Ratings on the Opening Keynote and Fundraising Without Burnout, and two post-event survey answers from checked-in attendees |
-| Appointments and agenda | 2 appointments, 2 agenda picks | An **Ask the speaker** slot with Harper Garcia booked by Maria Whitfield and one still open, and two sessions on Maria's personal agenda |
+| Budget | 4 expenses, 2 sponsors with money received | Hall rental, catering, sound and printing in different statuses (sound over budget), the Gold sponsorship received and a foundation grant (a sponsor of type Grant) half received |
+| Feedback | 2 survey responses | Two post-event survey answers from checked-in attendees |
 
 Removal deletes the sample registrations first, then the sample events with everything under
 them, then the sample venue with its rooms; your own events, venues and registrations are never touched. Nothing is loaded for Events when the
@@ -176,17 +175,18 @@ core sample people are not there.
 
 ## 2. How to Turn It On
 
-Sample data comes with the optional **BarnCRM Sample Data** package, offered in both editions
-and needing Core only (see [Installing](installing.md)). Install it in a sandbox, scratch org
-or demo org; uninstall it when you no longer need sample records. The sample sets of the
-other modules (Fundraising, Volunteers and the rest) ship in those modules and load through
-this package.
+Sample data is part of BarnCRM Core, so there is nothing to install. Load it only in a
+sandbox, scratch org or demo org. The sample sets of the other modules (Fundraising,
+Volunteers and the rest) ship in those modules and load through Core's loader. Governance
+Hub's sample set (a document library, a compliance calendar, agreements, processing activities
+and a board with its meetings) ships in Core and loads only once **Turn on Governance Hub** is
+saved on (**BarnCRM Settings**, **Governance Hub**); turn it on first, then load or reload sample data.
+Turning it off later does not hide that set from the card or from **Remove Sample Data**: its
+records are still counted and removed.
 
-The package gives the **Sample Data** tab (its **Sample Data** permission set) to everyone
-with the **BarnCRM Admin** role, and to no other role. BarnCRM gives permission sets but never
-takes one away, so a staff or read-only user who already holds **Sample Data** keeps the tab
-until you remove it: in Setup, open the user, then **Permission Set Assignments**, and remove
-**Sample Data**.
+The **BarnCRM Admin** role gives the **Sample Data** tab; no other role has it. To let
+someone else see it, give them the **Sample Data** extra permission on the
+[Access](access.md) page; loading and removing still need **Manage BarnCRM Settings**.
 
 1. Open the **Sample Data** tab. **BarnCRM Settings**, **General**, **Sample Data** opens it
    too; type "sample" in the settings search box if you do not see it. The tab opens with the
@@ -195,21 +195,15 @@ until you remove it: in Setup, open the user, then **Permission Set Assignments*
 2. Read the warning, then select **Load Sample Data**.
 3. Confirm in the dialog. Loading runs in the background; the card shows progress and
    updates automatically until it finishes. With Fundraising installed there are several
-   thousand records to write, so allow a few minutes rather than one. The load runs as
-   background batch jobs (Setup > Apex Jobs lists them as SampleDataStageBatch), one step
-   at a time, so it finishes in any org, Developer Edition, trial and scratch orgs included.
-   If a step stops on an error, the load stops there: the card shows what did load, the
-   error is in the [Error Log](error-log.md), and **Remove Sample Data** clears it for
-   another try.
-4. With Fundraising installed: when it says **Loaded**, give the totals a few minutes. Giving
-   totals (total giving, this year, largest gift, fund and appeal totals) are shipped in
-   **Both** mode, so they are worked out in the background queue as the gifts are saved, and
-   a bulk load like this one catches up within minutes. If a total is still empty after that,
-   open **BarnCRM Settings > Rollups** and select **Recalculate**; the nightly run would also
-   correct it tonight.
+   thousand records to write, so allow a few minutes rather than one. The load runs in the
+   background one step at a time, so it finishes in any org, Developer Edition, trial and
+   scratch orgs included. If a step stops on an error, the load stops there: the card shows
+   what did load, the error is in the [Error Log](error-log.md), and **Remove Sample Data**
+   clears it for another try.
+4. With Fundraising installed: when it says **Loaded**, give the giving totals a few minutes
+   (see "Expecting the giving totals to appear straight away" under Common Mistakes).
 
-If you came here from the Setup Assistant, its **Sample data** step opens this tab when
-the package is installed, and otherwise says how to get it. Loading sample data is entirely optional; skipping it does not block any
+If you came here from Getting Started, its **Bring In Data** step opens this tab. Loading sample data is entirely optional; skipping it does not block any
 other step.
 
 You need the **Manage BarnCRM Settings** permission to load or remove sample data.
@@ -259,9 +253,9 @@ household records, names, greetings, member counts, and Members panel.
    Its installments are generated from the schedule and the ones a gift has paid are marked
    Paid. One monthly donor in the set has three installments marked Overdue: that is the
    lapsed recurring donor a fundraiser would want to call this week.
-8. With Fundraising installed, open the **Giving Overview** dashboard. If the numbers are empty, go to **BarnCRM
-   Settings > Rollups** and select **Recalculate**: the totals are worked out by the rollup
-   run rather than as each gift is saved.
+8. With Fundraising installed, open the **Giving Overview** dashboard. If the numbers are
+   empty, the totals have not caught up yet: wait a few minutes, or go to **BarnCRM
+   Settings > Rollups** and select **Recalculate**.
 9. Return to the **Sample Data** tab and select **Remove Sample Data**.
    Confirm the dialog. The card shows **Removing** while it deletes the set in steps of
    about a hundred records, the same way it loaded, then returns to **Not loaded**. Every
@@ -327,36 +321,32 @@ household records, names, greetings, member counts, and Members panel.
   keeps it, and so does a job of your own that asks for one, so that skill stays too. Removal
   keeps only those sample records and removes everything else, Core's and Fundraising's sample data
   included. The Error Log then holds one Warning naming each one kept and why, for example
-  "Sample data removal kept the sample shift Front desk: 13 Oct 2026 because Rita Real has
-  hours and a sign-up on it." Move those hours, sign-ups and skills to a job, shift or skill
-  of your own (or delete them), then select **Remove Sample Data** again: the card still shows
-  **Loaded** while a kept sample record is left, and the second removal takes what is no longer
-  in use. When more than 200 of your own records of one kind (sign-ups, hours, volunteer skills
-  or job skills) point at sample data, the Warning may not name every kept record; nothing of
-  yours is deleted either way, and running the removal again after you move them logs a new
-  Warning naming whatever is still kept.
-- **Removing sample data loaded by someone else.** The three sample Find queries belong to the
+  "Sample data removal kept some Volunteers sample records, each with the reason it was kept:
+  Volunteer Shifts (Front desk: 13 Oct 2026: A person outside the sample set has hours on
+  it.), Volunteer Jobs (Front desk: A person outside the sample set has hours on it.)." Move
+  those hours, sign-ups and skills to a job, shift or skill of your own (or delete them), then
+  select **Remove Sample Data** again: the card still shows **Loaded** while a kept sample
+  record is left, and the second removal takes what is no longer in use. The Warning names up
+  to 50 kept records of each kind; nothing of yours is deleted either way, and running the
+  removal again after you move them logs a new Warning naming whatever is still kept.
+- **Removing sample data loaded by someone else.** The three sample Record Finder queries belong to the
   person who loaded the set and are private to them, as any saved query is. When another admin
-  removes the set, those three stay; the person who loaded it can delete them in **Find**, or
+  removes the set, those three stay; the person who loaded it can delete them in **Record Finder**, or
   select **Remove Sample Data** again.
 - **Not having the permission.** If the **Load Sample Data** button does not appear, you
   are missing **Manage BarnCRM Settings**. Ask an administrator to grant it from the
-  **Access** page, not from Setup. If the **Sample Data** tab itself is missing, you do not
-  have the **BarnCRM Admin** role, which is the only role the tab comes with.
+  **Access** page, not from Setup. If the **Sample Data** tab itself is missing, you have neither
+  the **BarnCRM Admin** role, the only role the tab comes with, nor the **Sample Data** extra
+  permission from the **Access** page.
 
 ## Reference
 
-| What you see | Underlying field or object |
+| Field label | Where |
 |---|---|
-| Sample Data checkbox on households, contacts, and organizations | `Sample_Data__c` on Account and Contact |
-| Sample Data checkbox on connections and affiliations | `Sample_Data__c` on `Relationship__c` and `Affiliation__c` |
-| Sample Data checkbox on gifts, funds, appeals, commitments and asks (with Fundraising) | `Sample_Data__c` on `Gift__c`, `Fund__c`, `Appeal__c`, `Commitment__c` and `Ask__c` |
-| Sample Data checkbox on saved Find queries | `Sample_Data__c` on `Saved_Query__c`; the seasonal addresses are found through their sample household, and the interaction notes go with the sample people they are logged on |
-| Sample Data checkbox on event venues (with Event Management) | `Sample_Data__c` on `Event_Venue__c`; its rooms go with it |
-| Sample Data checkbox on volunteer jobs and skills (with Volunteers) | `Sample_Data__c` on `Volunteer_Job__c` and `Skill__c`; shifts, schedules, sign-ups and hours are found through their job |
-| The key that ties a sample gift to the person who gave it | `Sample_Data_Key__c` on Account and Contact |
-| Addresses BarnCRM made for sample people and households | `Address__c`, found through the sample owner (no checkbox of their own) and removed before it; addresses on records you entered stay |
-| The join between a sample person and their household, flexible mode only | `Household_Member__c`, removed with the household it belongs to |
-| Allocations, soft credits and tributes on a sample gift | Details of the gift, removed with it; they carry no checkbox of their own |
-| Installments on a sample commitment | Details of the commitment, removed with it |
-| Sample Data settings entry | `Setting_Definition__mdt` record `Sample_Data` |
+| Sample Data | A checkbox on households, people, organizations, connections, affiliations and saved Record Finder queries, and with modules on gifts, funds, appeals, commitments, asks, event venues, volunteer jobs and skills |
+| Sample Data Key | On households and people: ties a sample gift to the person who gave it |
+
+Records that hang off a sample record carry no checkbox and are removed with it: addresses,
+household members, seasonal addresses, interaction notes, gift allocations, soft credits,
+tributes, installments, rooms, and volunteer shifts, schedules, sign-ups and hours. Addresses
+on records you entered stay.

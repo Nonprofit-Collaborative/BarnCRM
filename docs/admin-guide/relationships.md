@@ -15,8 +15,9 @@ connection is current while the matching record says it ended two years ago.
 ## How to Turn It On
 
 Relationships is part of Core, but on a new install it is off until you turn it on. In
-**BarnCRM Settings**, **General**, choose **Turn On** in the **Relationships** row (or leave
-it ticked in first-run setup); see [BarnCRM Settings](barncrm-settings.md). There is nothing
+**BarnCRM Settings**, **People and Households**, tick **Turn on relationships** and save (or
+leave it ticked in Start BarnCRM); untick it to turn it off again. See
+[BarnCRM Settings](barncrm-settings.md#turn-on-switches). There is nothing
 to install and no Setup step.
 
 1. Open the **BarnCRM Admin Console** app and choose **BarnCRM Settings**.

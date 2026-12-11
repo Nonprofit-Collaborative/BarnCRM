@@ -49,7 +49,7 @@ In the Receipts section:
   blank, the receipt has no "Issued at" line. A Canadian receipt must state where it was
   issued, so when your organization's country in Setup, Company Information, is Canada, BarnCRM
   issues no receipt until this is filled in and says so. The EIN stays optional: US law does
-  not require it on a donor acknowledgment.
+  not require it on a donor thank-you.
 
 Three more details print at the bottom of a receipt and each says what a blank means in its
 box: **Receipt signer name** (blank: no signer name; a template that uses it shows an empty
@@ -81,13 +81,17 @@ Still in the Receipts section:
 
 ### 4. Write Your Two Letters
 
-Also in the Receipts section, **Receipt Letters and Year End Statements** opens the Receipt
-Letters page (the **Receipt Letters** tab, which opens with the page header **Receipt Letters**), which has two tabs. It opens as its own page rather than inside the settings console,
-which is how every page the Fundraising module adds behaves. On the **Receipt Templates** tab,
+The letters are on the **Receipts and Letters** tab of [Fundraising Settings](fundraising-settings.md)
+(**BarnCRM Settings**, **Fundraising**, **Open Fundraising Settings**), which has two tabs of its
+own. On the **Receipt Templates** tab,
 BarnCRM ships one letter of each kind:
 
 - **Per gift receipt**, for a single gift.
 - **Consolidated statement**, for a donor's whole year.
+
+The letters are document templates of those two kinds, kept with every other BarnCRM letter
+template in the one **Document Templates** list, and this tab is where you edit them. Only a
+person who may change BarnCRM settings can save a receipt letter.
 
 Both letters are created when the package is installed. If the list is empty, that step did
 not finish: click **Restore the Shipped Letters** and the two come back. Restoring is safe to
@@ -141,7 +145,8 @@ Start from the sample data.
 
 1. Open **BarnCRM Settings**, then **Receipts**. Set the prefix to `TEST`, leave the receipt next
    counter at 1, and set the statement year to last year.
-2. Open **Receipt Letters and Year End Statements**, and on the **Receipt Templates** tab
+2. In BarnCRM Settings, **Fundraising**, choose **Open Fundraising Settings**. On the
+   **Receipts and Letters** tab, on the **Receipt Templates** tab,
    check that a letter of each kind is in use. If one is not, pick it and click **Use this
    letter**.
 3. Open any gift from the sample data. Click **Issue Receipt** on the **Receipts** panel. A
@@ -164,8 +169,8 @@ Start from the sample data.
    both files and compare them.
 7. Go to the **Receipts** tab and look at the two records. The voided one points at its
    replacement, the replacement points back at what it replaces.
-8. Back in BarnCRM Settings, under Receipts, choose **Receipt Letters and Year End
-   Statements** again, open the **Year End Statements** tab, check
+8. Back in Fundraising Settings, on the **Receipts and Letters** tab, open the **Year End
+   Statements** tab, check
    the statement year, and click **Generate**. A run appears in the list below and counts up
    as it goes; **Refresh** updates it. When it finishes, open a household with several gifts
    in that year, open its **Receipts** related list, open the statement, and read the file:
@@ -249,16 +254,17 @@ Recorded here rather than hidden, because each may change what you see:
    or after the run rather than during it.
 3. **The speed of a very large year-end run has not been measured.** If you have tens of
    thousands of donors, run your statements early in January rather than the night before you
-   want to post them, and watch the run's record on the **Run Log** tab (the **Receipt Runs**
-   list view).
+   want to post them, and watch the run on the **Job History** tab (or the **Receipt Runs**
+   list view of **Job Runs**).
 
-## Statement Runs on the Run Log
+## Statement Runs in Job History
 
-Each year-end statement run is a **Run Log** record of Kind **Receipt Run**, on the **Run Log**
-tab in Fundraising. It shows the type and statement year, the status, when it started and
+Each year-end statement run is a **Job Run** record of Kind **Receipt Run**, listed on the
+**Job History** tab in Fundraising (select it to open the record). It shows the type and statement year, the status, when it started and
 finished, how many donors it examined (**Processed**), how many statements it issued
 (**Produced**), how many chunks failed (**Errors**), and the receipts it issued in its
-**Receipts** related list. The **Receipt Runs** list view lists them all. Everyone with a
+**Receipts** related list. The **Receipt Runs** list view of **Job Runs**, from the App
+Launcher, lists them all. Everyone with a
 Fundraising permission set sees every statement run, whoever started it, so the team can tell
 whether this year's run has already happened. Runs are kept until someone deletes them.
 
@@ -267,6 +273,6 @@ whether this year's run has already happened. Runs are kept until someone delete
 | What you want to report on | Object |
 |---|---|
 | Each document issued, its number, status and amount | Receipt |
-| Each generation run, its counts and outcome | Run Log, filtered on Kind **Receipt Run** |
+| Each generation run, its counts and outcome | Job Run, filtered on Kind **Receipt Run** |
 | The number series and where each one has got to | Receipt Number Sequence |
-| The letters themselves | Receipt Template |
+| The letters themselves | Document Template, filtered on Kind **Per gift** or **Consolidated statement** |

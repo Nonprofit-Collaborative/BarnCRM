@@ -3,7 +3,7 @@
   <cacheControl>Private</cacheControl>
   <contentType>application/json</contentType>
   <description>
-    Mapper map document test cases, shared by MapControllerTest and the
+    Field Mapper map document test cases, shared by MapControllerTest and the
     mapDocument Jest tests so server and screen checks agree. Not read at run time.
   </description>
 </StaticResource>

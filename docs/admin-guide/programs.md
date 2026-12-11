@@ -24,17 +24,16 @@ everyone with a Programs permission set (the default), or only the people who ne
 
 ## Before You Install
 
-- Programs is offered in the **Nonprofit Edition** only (see [Editions](editions.md)).
-- It needs BarnCRM Core and nothing else: not Fundraising, not Rollup Builder.
-- If the Program Management Module (PMM) is installed in your org, BarnCRM lists it on the
-  **Integrations** page as an alternative. Use one or the other for the same programs, not both.
+- Programs is offered in the **Nonprofit Edition** only (see [Module Manager](module-manager.md)).
+- It needs BarnCRM Core and nothing else: not Fundraising.
+- If the Program Management Module (PMM) is installed in your org, Org Checkup names it as an
+  app that overlaps BarnCRM Programs. Use one or the other for the same programs, not both.
   To move PMM's records into BarnCRM, use the PMM migration kit ([Moving From PMM](#moving-from-pmm)).
 - **Nonprofit Cloud Program Management.** A Nonprofit Cloud org has its own standard **Program**
   and **Program Enrollment** objects. BarnCRM Programs keeps its own programs, enrollments and
   service deliveries and never reads or writes those objects, so the two share no records and can
   sit in the same org without conflict. Choose one for each program, so nobody counts the same
-  people twice. Where those objects are present, the **Integrations** page lists Nonprofit Cloud
-  Program Management as an alternative and Health Check notes it as information (see Health
+  people twice. Where those objects are present, Org Checkup notes it as information (see Health
   Check below).
 
 ## Installing
@@ -60,16 +59,11 @@ The module adds a **Programs** section to BarnCRM Settings (in the Programs grou
 settings (BarnCRM Admin). Everything on it applies to the whole organization: the intake
 picklists and Participant Privacy.
 
-The same section also has **Weeks ahead to create sessions** (1 to 26, default 8, saved
-org-wide): how far ahead repeating session schedules keep their sessions created (see Repeating
-Session Schedules). Change it there and click **Save**; the next run, or **Create Sessions Now**,
-fills up to the new horizon. A shorter value deletes nothing.
-
-It also has **Waitlist when full** (off by default, saved org-wide). See Capacity and Waitlists.
-
-Both save like the rest of BarnCRM Settings: **Saving...** for a few seconds, then **Your
-settings are saved.** (see [Saving Your Changes](barncrm-settings.md#saving-your-changes)).
-Participant Privacy, on the Programs Settings page, saves at once.
+The same section also has **Weeks ahead to create sessions** (default 8; see
+[Repeating Session Schedules](#repeating-session-schedules)): the next run, or **Create Sessions
+Now**, fills up to a new horizon, and a shorter value deletes nothing. It also has **Waitlist
+when full** (off by default; see [Capacity and Waitlists](#capacity-and-waitlists)). Each
+setting's description in BarnCRM Settings explains it.
 
 ### Capacity and Waitlists
 
@@ -127,10 +121,8 @@ have a Private organization-wide default. Each one is shared, Read/Write, with t
 takes them out. To let a few people see every record while the preset is Private (for example a
 program manager outside the role hierarchy), add them, their role or another group to
 **Programs Participant Records** in Setup under **Public Groups**. BarnCRM only ever adds or
-removes All Internal Users there, so your own members stay. With the hourly access check it puts
-All Internal Users back, or takes them out, if the group was changed by hand against the preset.
-BarnCRM creates the group when Programs is installed, and again at the next hourly access check
-if it is ever deleted.
+removes All Internal Users there, so your own members stay; each night it puts the group back in
+line with the preset if it was changed by hand, and creates it again if it was deleted.
 
 What Private means day to day:
 
@@ -155,15 +147,8 @@ You never assign the Programs permission sets by hand. Give people their BarnCRM
 Fundraising Staff does not get Programs Staff: program records hold the people you serve, which
 fundraisers do not need. A fundraiser who also runs a program gets the Team Member role as well.
 
-When it happens:
-
-- **At install**, for everyone who already has a role.
-- **When you give a role on the Access page**, within a minute.
-- **When you turn the module back on** in Module Manager, for anyone given a role while it was off.
-- **Every hour**, with BarnCRM's hourly access check, for anyone given a role in Setup rather
-  than on the Access page.
-
-The module only ever gives a set: it never takes one away. If someone leaves a role, remove
+How and when module sets follow roles is explained once, on [Access](access.md). The module
+only ever gives a set: it never takes one away. If someone leaves a role, remove
 their Programs set too, in Setup under **Users**, **Permission Set Assignments**.
 
 ## Programs and Services
@@ -262,7 +247,7 @@ what is recorded without the controls. The panel lists up to 200 people.
 You can also enter a delivery by hand on the **Service Deliveries** tab, for example for a person
 who is not enrolled. The list views are **All Service Deliveries** and **This Week**.
 
-**Record Service** is the shorter way: an action at the top of a person's page in the Programs
+**Log a Service** is the shorter way: an action at the top of a person's page in the Programs
 app (**Programs Contact Record Page**; on **Programs Account Record Page** it shows only on a
 person, not on a household or an organization) and of every enrollment. It asks for one
 **Person** (filled in from the page, so no Contact or Account to choose between), the
@@ -271,26 +256,12 @@ rules. From an enrollment it offers that program's services and links the delive
 enrollment. Programs Staff and Admin can save; Read Only users are told they cannot. On your own
 record pages, add it from Lightning App Builder (dynamic actions on the highlights panel).
 
-The same form is also the **Record Service** tab (in the App Launcher; Programs Staff and Admin
+The same form is also the **Log a Service** tab (in the App Launcher; Programs Staff and Admin
 see it). Opened with `c__personId` in the address it starts on that person and, after **Save**
 or **Cancel**, returns to their page; opened on its own it starts empty and clears itself after
 each save.
 
-### Programs at a Glance
-
-In the **BarnCRM Console** app a person opens on Core's page, which shows no programs. Programs adds a
-**Programs at a Glance** card to that page's glance area (the record glance seam):
-**Open Enrollments** (enrollments the person has that are not completed or withdrawn) and
-**Last Service** (the latest service they attended), with **Enroll** (a new enrollment with the
-person filled in) for someone who may create enrollments and **Record Service** (the tab above,
-on that person) for someone who may record services. Households and organizations get no card,
-and nor does anyone who cannot read enrollments. There is nothing to set up: the card shows
-while Programs is installed.
-
-The **Programs** card on a person's page in the Programs app has the same **Enroll** button
-beside its refresh button, for anyone who may create enrollments.
-
-Rules:
+Rules for every delivery:
 
 - **One person per delivery**, a contact or an account, as for enrollments.
 - **An absence delivers nothing.** Saving an Excused or Unexcused Absence sets Quantity to 0, so
@@ -301,6 +272,20 @@ Rules:
 
 Both run as the automation **Service Delivery: absences, enrollment** on the Automation
 page. It always runs (it keeps totals right), so it cannot be switched off.
+
+### Programs at a Glance
+
+In the **BarnCRM Console** app a person opens on Core's page, which shows no programs. Programs adds a
+**Programs at a Glance** card to that page's glance area:
+**Open Enrollments** (enrollments the person has that are not completed or withdrawn) and
+**Last Service** (the latest service they attended), with **Enroll** (a new enrollment with the
+person filled in) for someone who may create enrollments and **Log a Service** (the tab above,
+on that person) for someone who may record services. Households and organizations get no card,
+and nor does anyone who cannot read enrollments. There is nothing to set up: the card shows
+while Programs is installed.
+
+The **Programs** card on a person's page in the Programs app has the same **Enroll** button
+beside its refresh button, for anyone who may create enrollments.
 
 ### Counting People Without Names
 
@@ -368,7 +353,7 @@ A goal has:
 | **Assigned To** | The staff member responsible for it |
 | **Last Reviewed**, **Next Review** | When it was last reviewed with the person, and when it is next due |
 | **Closed Date** | Filled in with today when the goal is Achieved or Not Achieved, emptied if it reopens |
-| **Outcome** | With Logic Models installed: the outcome the goal works toward (below) |
+| **Outcome** | With Logic Model Builder installed: the outcome the goal works toward (below) |
 
 A step has a name, a **Status** (Not Started, In Progress or Done), **Assigned To**, a **Target
 Date** and a **Completed Date**, filled in when it is Done.
@@ -392,10 +377,10 @@ plans too. Programs Staff add and change goals and steps but never delete them (
 Achieved instead); Programs Admins also delete; Read Only users see plans and change nothing.
 Deleting an enrollment deletes its goals and steps.
 
-**Linking a goal to an outcome (Logic Models).** Where the [Logic Models](logic-models.md)
+**Linking a goal to an outcome (Logic Model Builder).** Where the [Logic Model Builder](logic-models.md)
 module is installed, Edit Goal also offers **Outcome**: the outcomes of the logic model for the
 enrollment's program, then those of your organization's model. This says which change in your
-logic model the goal contributes to. Programs does not need Logic Models: without it the choice
+logic model the goal contributes to. Programs does not need Logic Model Builder: without it the choice
 is not shown. If the outcome is later deleted from the logic model, the goal says so; edit it to
 choose another.
 
@@ -479,7 +464,7 @@ already has one.
 ### Repeating Session Schedules
 
 A **Session Schedule** keeps a pattern and creates its sessions for you, the way a Volunteers
-shift schedule creates shifts (modules-24). It belongs to a program and names a **Service**, an
+shift schedule creates shifts. It belongs to a program and names a **Service**, an
 optional **Cohort**, the **Days of the Week**, **Repeat Every (Weeks)**, a **Start Time** and
 **End Time**, a **Start Date** and an optional **End Date**, and **Active**.
 
@@ -523,7 +508,7 @@ recorded for each at that session. Set attendance and click **Save**, as on the 
 - A **Cancelled** session shows what was recorded and takes no attendance.
 
 Attendance taken on a session is an ordinary service delivery, so the program dashboard, a
-person's Programs card, the delivery rules and Participant Privacy all count it as before.
+person's Programs card, the delivery rules and Participant Privacy all apply to it.
 
 ## Program Dashboard
 
@@ -536,7 +521,7 @@ default, **Last Month**, **This Year**, **Last Year** or **Last 12 Months**). Ti
 | Active Programs | Programs with Status Active. |
 | Open Enrollments | Enrollments at Applied or Enrolled, now. |
 | New Enrollments | Enrollments whose Start Date falls in the period. |
-| People Served | Different people (contacts plus accounts) with a Present delivery in the period, counted as people rather than by scanning every delivery. |
+| People Served | Different people (contacts plus accounts) with a Present delivery in the period. |
 | Served Without Enrollment | People counted without names (service counts, above) in the period. Kept apart from People Served. |
 | Services Delivered | Service deliveries marked Present in the period. |
 | Attendance Rate | Present deliveries as a share of all deliveries in the period, absences included. A dash, labeled "None yet", when there were no deliveries. |
@@ -555,9 +540,8 @@ the tiles.
 Each person sees figures for the records they can see. With Participant Privacy set to Private,
 a staff member's dashboard counts only their own enrollments and deliveries, while Programs Admin
 sees the whole organization. Nothing is stored: the figures are counted each time the page opens
-or the period changes. Salesforce counts at most 50,000 records in one go, so an organization with
-more enrollments or deliveries than that in a period sees a message saying the dashboard could not
-load: pick a shorter period. For a report you can schedule or email, build a standard Salesforce
+or the period changes. When a period holds more records than Salesforce counts at once, a
+message says the dashboard could not load: pick a shorter period. For a report you can schedule or email, build a standard Salesforce
 report on Enrollments or Service Deliveries.
 
 ## A Person's Programs
@@ -662,9 +646,8 @@ changes until you screen:
 
 Save the rules before screening: screening uses the saved rules, and the panel says so if you
 have unsaved changes. The summary says how many came out Eligible, Not Eligible and Review and
-how many were left alone. Rules are stored as JSON in the program's **Eligibility Rules** field
-(`Eligibility_Rules__c`), a documented format any tool can read, so another interface can show
-the same rules; edit them in the panel rather than the field. **Review** is added to the
+how many were left alone. The rules are kept in the program's **Eligibility Rules** field; edit
+them in the panel rather than the field. **Review** is added to the
 Eligibility Status choices; if you removed it, screening that needs it fails with a clear
 message, so add it back in Setup.
 
@@ -685,8 +668,7 @@ and **Open Referrals**) or the **Referrals** list on an enrollment, and click **
 | Outcome | How it ended once closed: Service Received, Declined by Organization, Declined by Person, Unable to Reach, No Capacity or Other. |
 | Notes | What was agreed and what comes next. |
 
-The Status and Outcome choices are yours to change in Setup. The fields are generic, so a
-partner portal can show the same records. A referral is **private**, as a case note is:
+The Status and Outcome choices are yours to change in Setup. A referral is **private**, as a case note is:
 its owner, people above the owner in the role hierarchy and Programs Admin see it, whatever the
 Participant Privacy preset says. Programs Staff create and edit their own and never delete;
 Read Only has no access. Erasing a person **deletes** their referrals (see below).
@@ -697,8 +679,9 @@ Read Only has no access. Erasing a person **deletes** their referrals (see below
   enrollment in the same program, both stay; the next change of stage, person or program on
   either is refused until you set the other to Withdrawn or Completed.
   Their service deliveries move too.
-- **Deleting a person** keeps their enrollments and service deliveries, with no person named, so
-  program counts stand.
+- **Deleting a person** keeps their enrollments, service deliveries and case notes, with no
+  person named, so program counts stand. To remove what was written about someone, erase them
+  rather than delete them.
 - **Erasing a person** (see [Erase a Person](erase-a-person.md)) keeps their enrollments and
   service deliveries, credited to the anonymous record. Neither holds typed notes, so there is
   nothing on them to empty. Their **case notes are deleted**, whoever wrote them. Only someone
@@ -707,16 +690,13 @@ Read Only has no access. Erasing a person **deletes** their referrals (see below
   way: a referral is typed text about the person, so Programs Admin is needed for it too. Their
   **goals and steps are deleted** too, for the same reason and with the same rule. Service counts
   name no one and are never touched. Erasing a person account also finds the case notes, and counts the enrollments, recorded on that person account's own contact.
-- **Deleting a person** keeps their case notes on the enrollment, which no longer names anyone.
-  To remove what was written about someone, erase them rather than delete them.
 
 ## Moving From PMM
 
 When the Program Management Module (PMM) is installed in the same org, the **PMM Programs and
 Services** kit of the [Migration Assistant](migration-assistant.md) copies its records into
 BarnCRM Programs, step by step, with a preview, a check that the numbers match and undo. Open
-**BarnCRM Settings**, **Integrations**, find **Program Management Module (PMM)** and click
-**Start Migration**. You need Manage BarnCRM Settings and admin access to Programs (the BarnCRM Admin role has both).
+the **Migration Assistant** tab, find **PMM Programs and Services** and click **Start**. You need Manage BarnCRM Settings and admin access to Programs (the BarnCRM Admin role has both).
 
 | Step | PMM records read | BarnCRM records made |
 |---|---|---|
@@ -745,9 +725,9 @@ The retire checklist then reminds you to remove PMM's tabs and permission sets s
 entering records there, and to uninstall PMM when you no longer need it. BarnCRM never changes
 PMM.
 
-## Health Check
+## Org Checkup
 
-With Programs installed, [Health Check](health-check.md) asks two more questions, shown only to
+With Programs installed, [Org Checkup](health-check.md) asks two more questions, shown only to
 people who can manage BarnCRM Settings and not while Programs is turned off:
 
 | Finding | Severity | What it means | What to do |

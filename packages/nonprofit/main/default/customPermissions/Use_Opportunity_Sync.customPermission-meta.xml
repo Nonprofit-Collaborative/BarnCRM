@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomPermission xmlns="http://soap.sforce.com/2006/04/metadata">
+  <description>
+    Lets a user open the Opportunity Sync page and its entry in the BarnCRM Settings console,
+    and compare gifts with Opportunities. Granted by the Salesforce Records Sync permission set.
+  </description>
+  <isLicensed>false</isLicensed>
+  <label>Use Opportunity Sync</label>
+</CustomPermission>

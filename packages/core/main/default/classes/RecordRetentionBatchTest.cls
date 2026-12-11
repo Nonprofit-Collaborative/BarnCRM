@@ -52,14 +52,11 @@ private class RecordRetentionBatchTest {
 	@IsTest
 	static void mergeJournalPastItsDaysIsDeleted() {
 		System.runAs(TestUsers.admin()) {
-			Merge_Journal__c old = new Merge_Journal__c(Kind__c = AutoMergeService.KIND_MERGE, Merged_Name__c = 'Old');
-			Merge_Journal__c recent = new Merge_Journal__c(
-				Kind__c = AutoMergeService.KIND_MERGE,
-				Merged_Name__c = 'Recent'
-			);
+			Job_Run__c old = new Job_Run__c(Kind__c = MergeRuleService.KIND_MERGE, Merged_Name__c = 'Old');
+			Job_Run__c recent = new Job_Run__c(Kind__c = MergeRuleService.KIND_MERGE, Merged_Name__c = 'Recent');
 			// An old row of another admin tool shares the object and is kept until deleted.
-			Merge_Journal__c oldSnapshot = new Merge_Journal__c(Kind__c = 'Deactivation', Status__c = 'Done');
-			insert as system new List<Merge_Journal__c>{ old, recent, oldSnapshot };
+			Job_Run__c oldSnapshot = new Job_Run__c(Kind__c = 'Migration', Status__c = 'Complete');
+			insert as system new List<Job_Run__c>{ old, recent, oldSnapshot };
 			Test.setCreatedDate(old.Id, Datetime.now().addDays(-366));
 			Test.setCreatedDate(oldSnapshot.Id, Datetime.now().addDays(-366));
 
@@ -67,9 +64,7 @@ private class RecordRetentionBatchTest {
 			runPass(RecordRetentionBatch.MERGE_JOURNAL);
 			Test.stopTest();
 
-			Map<Id, Merge_Journal__c> left = new Map<Id, Merge_Journal__c>(
-				[SELECT Id FROM Merge_Journal__c WITH SYSTEM_MODE]
-			);
+			Map<Id, Job_Run__c> left = new Map<Id, Job_Run__c>([SELECT Id FROM Job_Run__c WITH SYSTEM_MODE]);
 			Assert.areEqual(2, left.size(), 'Only the merge entry past 365 days is deleted');
 			Assert.isTrue(left.containsKey(recent.Id), 'The recent entry is kept');
 			Assert.isTrue(left.containsKey(oldSnapshot.Id), 'Another kind is never aged out');
@@ -83,10 +78,10 @@ private class RecordRetentionBatchTest {
 				ImportTestDataFactory.donorMapping(),
 				ImportTemplateService.RULE_EMAIL
 			);
-			Import_Batch__c closed = ImportTestDataFactory.batch(template);
-			Import_Batch__c undoOpen = ImportTestDataFactory.batch(template);
-			Import_Batch__c running = ImportTestDataFactory.batch(template);
-			for (Import_Batch__c batch : new List<Import_Batch__c>{ closed, undoOpen, running }) {
+			Data_Job__c closed = ImportTestDataFactory.batch(template);
+			Data_Job__c undoOpen = ImportTestDataFactory.batch(template);
+			Data_Job__c running = ImportTestDataFactory.batch(template);
+			for (Data_Job__c batch : new List<Data_Job__c>{ closed, undoOpen, running }) {
 				Test.setCreatedDate(batch.Id, Datetime.now().addDays(-400));
 				ImportTestDataFactory.rows(
 					batch,
@@ -96,20 +91,20 @@ private class RecordRetentionBatchTest {
 				);
 			}
 			// After the rows, which save each batch's in-memory status again.
-			update as system new List<Import_Batch__c>{
-				new Import_Batch__c(
+			update as system new List<Data_Job__c>{
+				new Data_Job__c(
 					Id = closed.Id,
 					Status__c = ImportBatchService.STATUS_COMPLETE,
 					Undo_Deadline__c = Datetime.now().addDays(-300)
 				),
-				new Import_Batch__c(
+				new Data_Job__c(
 					Id = undoOpen.Id,
 					Status__c = ImportBatchService.STATUS_COMPLETE,
 					Undo_Deadline__c = Datetime.now().addDays(5)
 				),
-				new Import_Batch__c(Id = running.Id, Status__c = ImportBatchService.STATUS_COMMITTING)
+				new Data_Job__c(Id = running.Id, Status__c = ImportBatchService.STATUS_COMMITTING)
 			};
-			insert as system new Import_Journal__c(Import_Batch__c = closed.Id);
+			insert as system new Import_Journal__c(Data_Job__c = closed.Id);
 
 			Test.startTest();
 			runPass(RecordRetentionBatch.IMPORT_JOURNAL);
@@ -117,7 +112,7 @@ private class RecordRetentionBatchTest {
 			runPass(RecordRetentionBatch.IMPORT_BATCHES);
 			Test.stopTest();
 
-			Set<Id> left = new Map<Id, Import_Batch__c>([SELECT Id FROM Import_Batch__c WITH SYSTEM_MODE]).keySet();
+			Set<Id> left = new Map<Id, Data_Job__c>([SELECT Id FROM Data_Job__c WITH SYSTEM_MODE]).keySet();
 			Assert.isFalse(left.contains(closed.Id), 'A finished import past its undo is deleted');
 			Assert.isTrue(left.contains(undoOpen.Id), 'An import that can still be undone is kept');
 			Assert.isTrue(left.contains(running.Id), 'An unfinished import is kept');
@@ -141,7 +136,7 @@ private class RecordRetentionBatchTest {
 				ImportTestDataFactory.donorMapping(),
 				ImportTemplateService.RULE_EMAIL
 			);
-			List<Import_Batch__c> old = new List<Import_Batch__c>();
+			List<Data_Job__c> old = new List<Data_Job__c>();
 			for (
 				String status : new List<String>{
 					ImportBatchService.STATUS_DRAFT,
@@ -149,20 +144,20 @@ private class RecordRetentionBatchTest {
 					ImportBatchService.STATUS_DRY_RUN
 				}
 			) {
-				Import_Batch__c batch = ImportTestDataFactory.batch(template);
+				Data_Job__c batch = ImportTestDataFactory.batch(template);
 				ImportTestDataFactory.rows(
 					batch,
 					new List<Map<String, String>>{
 						ImportTestDataFactory.donorRow('Ana', 'Row', 'row@example.org', null)
 					}
 				);
-				old.add(new Import_Batch__c(Id = batch.Id, Status__c = status));
+				old.add(new Data_Job__c(Id = batch.Id, Status__c = status));
 				Test.setCreatedDate(batch.Id, Datetime.now().addDays(-400));
 			}
-			Import_Batch__c recent = ImportTestDataFactory.batch(template);
-			Import_Batch__c committing = ImportTestDataFactory.batch(template);
+			Data_Job__c recent = ImportTestDataFactory.batch(template);
+			Data_Job__c committing = ImportTestDataFactory.batch(template);
 			Test.setCreatedDate(committing.Id, Datetime.now().addDays(-400));
-			old.add(new Import_Batch__c(Id = committing.Id, Status__c = ImportBatchService.STATUS_COMMITTING));
+			old.add(new Data_Job__c(Id = committing.Id, Status__c = ImportBatchService.STATUS_COMMITTING));
 			update as system old;
 
 			Test.startTest();
@@ -171,7 +166,7 @@ private class RecordRetentionBatchTest {
 			runPass(RecordRetentionBatch.IMPORT_BATCHES);
 			Test.stopTest();
 
-			Set<Id> left = new Map<Id, Import_Batch__c>([SELECT Id FROM Import_Batch__c WITH SYSTEM_MODE]).keySet();
+			Set<Id> left = new Map<Id, Data_Job__c>([SELECT Id FROM Data_Job__c WITH SYSTEM_MODE]).keySet();
 			Assert.isTrue(left.contains(recent.Id), 'A recent draft is kept');
 			Assert.isTrue(left.contains(committing.Id), 'An import that is running is kept');
 			Assert.isFalse(left.contains(old[0].Id), 'An old draft is deleted');
@@ -182,7 +177,7 @@ private class RecordRetentionBatchTest {
 				[
 					SELECT COUNT()
 					FROM Import_Row__c
-					WHERE Import_Batch__c = :old[0].Id
+					WHERE Data_Job__c = :old[0].Id
 					WITH SYSTEM_MODE
 				],
 				'Its staged rows go with it'
@@ -262,35 +257,6 @@ private class RecordRetentionBatchTest {
 				],
 				'Every entry is kept'
 			);
-		}
-	}
-
-	@IsTest
-	static void fieldUseCountsPastTheirDaysAreDeleted() {
-		System.runAs(TestUsers.admin()) {
-			Field_Utilization_Snapshot__c old = new Field_Utilization_Snapshot__c(
-				Object_Name__c = 'Account',
-				Field_Name__c = 'Name',
-				Taken_At__c = Datetime.now().addDays(-800)
-			);
-			Field_Utilization_Snapshot__c recent = new Field_Utilization_Snapshot__c(
-				Object_Name__c = 'Account',
-				Field_Name__c = 'Name',
-				Taken_At__c = Datetime.now().addDays(-1)
-			);
-			insert as system new List<Field_Utilization_Snapshot__c>{ old, recent };
-
-			Test.startTest();
-			runPass(RecordRetentionBatch.FIELD_UTILIZATION);
-			Test.stopTest();
-
-			List<Field_Utilization_Snapshot__c> left = [
-				SELECT Id
-				FROM Field_Utilization_Snapshot__c
-				WITH SYSTEM_MODE
-			];
-			Assert.areEqual(1, left.size(), 'Only the count past 730 days is deleted');
-			Assert.areEqual(recent.Id, left[0].Id, 'The recent count is kept');
 		}
 	}
 

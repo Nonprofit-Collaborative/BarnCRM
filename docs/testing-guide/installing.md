@@ -29,7 +29,7 @@ Python 3.
 | 2 | Run `python3 scripts/org/install-precheck.py <alias>-bare --modules core`. | The packages listed are `core` only. |
 | 3 | Read the Names lines. | "FAIL  Names: 1 CustomField name(s) the org already uses" with `Contact.Deceased__c` below it. |
 | 4 | Read the last line. | "Result: 1 fail, ..." and "Fix every FAIL before installing."; the exit status is 1. |
-| 5 | Run it with `--modules giving`. | The packages listed are `core, rollups, giving`: the ones Fundraising needs are added. |
+| 5 | Run it with `--modules nonprofit`. | The packages listed are `core, nonprofit`: Core, which BarnCRM Nonprofit needs, is added. |
 
 **Cleanup:** delete the scratch org.
 
@@ -40,7 +40,7 @@ Python 3.
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Run `python3 scripts/org/list-package-tests.py core rollups`. | One test class name per line (about 280), ending in `Test`; `TestDataFactory` is not listed. |
+| 1 | Run `python3 scripts/org/list-package-tests.py core`. | One test class name per line (about 340), ending in `Test`; `TestDataFactory` is not listed. |
 | 2 | Run `python3 scripts/org/list-package-tests.py nothing`. | A usage line naming the packages and "unknown: nothing"; exit status 2. |
 | 3 | Run `python3 scripts/org/build-destructive-manifest.py HEAD HEAD --out /tmp/same`. | "0 component(s) removed"; `/tmp/same/destructiveChangesPost.xml` lists no members. |
 | 4 | Run it from an older commit to `HEAD` that removed a class (for example a batch's starting commit). | A count per type, and the removed class appears in `destructiveChangesPost.xml` as an `ApexClass` member. A removed record type is printed instead, with "delete it in Setup". |
@@ -54,10 +54,10 @@ to run before the namespace exists.
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | Run `scripts/org/package-upgrade-test.sh --from HEAD --to HEAD`. | "Refusing to run: the namespace in sfdx-project.json is empty." and the exit status is 2. Nothing is created. |
-| 2 | Run it again with `--plan --shapes platform,npc`. | "PLAN ONLY: nothing below is run, created or written." The packages are listed Core first, Rollup Builder before Fundraising and Volunteers. A Readiness list follows, with MISSING lines (namespace, package aliases). Exit status 0. |
+| 2 | Run it again with `--plan --shapes platform,npc`. | "PLAN ONLY: nothing below is run, created or written." The packages are listed Core first, then Nonprofit. A Readiness list follows, with MISSING lines (namespace, package aliases). Exit status 0. |
 | 3 | Read the N-1 path line. | "REFUSED for managed (a beta cannot be upgraded)". |
 | 4 | Add `--promote-from` and read the Versions section. | A `promote-n1` step after each `build-n1` step, each with "PROMOTION IS PERMANENT". |
-| 5 | Run with `--plan --type unlocked --packages giving --shapes platform`. | Only Core, Rollup Builder and Fundraising. A `setup-n1` and a `setup-n` step for each, after the installs and after the upgrades. |
+| 5 | Run with `--plan --type unlocked --packages nonprofit --shapes platform`. | Only Core and Nonprofit. A `setup-n1` and a `setup-n` step for each, after the installs and after the upgrades. |
 | 6 | Run `git worktree list` before and after step 2. | The same list: the plan added nothing. |
 
 ## T-INST-05: After a Real Package Upgrade
@@ -72,9 +72,9 @@ installs in Module Manager, and the pages after an upgrade.
 |---|---|---|
 | 1 | Open **Setup**, **Installed Packages**. | Every chosen BarnCRM package is listed under one namespace, at the version the report names as N. |
 | 2 | Open **BarnCRM Settings**, **Modules**. | Each installed module says **Installed**. A module that is not installed shows an **Install** link (not "No install link is published for this module yet.") once a released version exists. |
-| 3 | On a **Not installed** row that needs another module first (for example Fundraising without Rollup Builder), read the row. | "Install these first: ..." names the missing module. |
+| 3 | Read a **Not installed** row. | No "Install these first" line: every module needs only Core. |
 | 4 | Click **Install** on a module with no missing dependency, and follow Salesforce's screens with **Install for Admins Only**. Come back and click **Check again**. | Salesforce's install page opens in a new tab and the install finishes. The row says **Installed**, and no row says its setup steps never ran. |
-| 5 | Open **Health Check** and click **Run now**. | No error findings. The result matches the script's `health-n` step. |
+| 5 | Open **Org Checkup** and click **Run now**. | No error findings. The result matches the script's `health-n` step. |
 | 6 | Open BarnCRM Home, a household, a person and (with Fundraising) a gift from the sample data. | Pages load without an error toast; totals on the household and person are filled in, as before the upgrade. |
 | 7 | Open the **Error Log** tab. | No row since the org was created, matching the `error-log-n` step. |
 | 8 | If the run used `--uninstall-check`, open **Modules** again. | The uninstalled module says **Not installed**, and Core's pages still work. |
@@ -97,6 +97,6 @@ link for a BarnCRM Core managed package version. Runs only once the namespace ex
 | 5 | Do the same for **Minimum Access - Salesforce** and any custom profile. | No BarnCRM custom permission is listed. |
 | 6 | Open **System Administrator**, **Custom Permissions**. | All eight Core custom permissions are listed (Bulk Delete Records to Review Duplicate Suggestions). |
 | 7 | Open the **Error Log** tab. | No entry for `FirstRunController.removeProfilePermissions`. If there is one, it names what Salesforce refused; report it. |
-| 8 | Install a module with custom permissions (for example Fundraising) for all users, and open **Health Check** and click **Run Again**. | **BarnCRM Permissions on Profiles** names the profiles; **Remove From Profiles** clears it (T-HC-26). Only System Administrator then holds them. |
+| 8 | Install a module with custom permissions (for example Fundraising) for all users, and open **Org Checkup** and click **Run Again**. | **BarnCRM Permissions on Profiles** names the profiles; **Remove From Profiles** clears it (T-HC-26). Only System Administrator then holds them. |
 
 **Cleanup:** delete the test org.

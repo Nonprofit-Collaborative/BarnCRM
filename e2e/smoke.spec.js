@@ -4,6 +4,7 @@
 
 const { test, expect, skipUnlessInOrg } = require('./fixtures');
 const { barnApps } = require('./lib/metadata');
+const { expectAccessible } = require('./lib/accessibility');
 
 for (const app of barnApps()) {
   test.describe(`${app.label} (${app.name})`, () => {
@@ -12,6 +13,7 @@ for (const app of barnApps()) {
       await sf.openApp(app.name);
       await expect(sf.page.locator('.appName').first()).toHaveText(app.label);
       await sf.expectHealthy(testInfo);
+      await expectAccessible(sf, testInfo);
     });
 
     for (const tab of app.tabs) {
@@ -21,6 +23,10 @@ for (const app of barnApps()) {
         await sf.open(app.name, tab.path);
         await expect(sf.page.locator('.appName').first()).toHaveText(app.label);
         await sf.expectHealthy(testInfo);
+        // Object list views are Salesforce pages; only BarnCRM's own page tabs are checked.
+        if (tab.path.startsWith('/n/')) {
+          await expectAccessible(sf, testInfo);
+        }
       });
     }
   });

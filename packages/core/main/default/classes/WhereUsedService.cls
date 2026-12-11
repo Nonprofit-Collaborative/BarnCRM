@@ -188,7 +188,6 @@ public with sharing class WhereUsedService {
 		 * The object a lookup field on an object points to (the target object when it is one of
 		 * several), or null when the field is not a lookup or is not there.
 		 */
-		@NamespaceAccessible
 		public String objectOfLookup(String onObject, String lookupField) {
 			String canonical = canonicalObject(onObject);
 			if (canonical == null || String.isBlank(lookupField)) {
@@ -450,7 +449,7 @@ public with sharing class WhereUsedService {
 		result.fieldName = target.fieldName;
 		result.fieldLabel = target.fieldLabel;
 		result.deletable = target.isDeletable();
-		result.findUrl = tabUrl('Find', new Map<String, String>{ 'object' => target.objectName });
+		result.findUrl = tabUrl('Record_Finder', new Map<String, String>{ 'object' => target.objectName });
 
 		List<Reference> found = new List<Reference>();
 		found.addAll(savedQueryReferences(target));
@@ -460,10 +459,10 @@ public with sharing class WhereUsedService {
 		found.addAll(mergeRuleReferences(target));
 		found.addAll(matchSourceReferences(target));
 		found.addAll(settingReferences(target));
-		Map<String, WhereUsedExtension> extensions = WhereUsedExtensions.findAll();
+		Map<String, Object> extensions = ModuleExtensions.byModule(WhereUsedExtension.class);
 		for (String className : extensions.keySet()) {
 			try {
-				List<Reference> added = extensions.get(className).references(target);
+				List<Reference> added = ((WhereUsedExtension) extensions.get(className)).references(target);
 				if (added != null) {
 					found.addAll(added);
 				}
@@ -485,10 +484,10 @@ public with sharing class WhereUsedService {
 	public static List<Reference> mapUsers(Id mapId, String mapName) {
 		Target target = new Target(mapId, mapName);
 		List<Reference> found = new List<Reference>();
-		Map<String, WhereUsedExtension> extensions = WhereUsedExtensions.findAll();
+		Map<String, Object> extensions = ModuleExtensions.byModule(WhereUsedExtension.class);
 		for (String className : extensions.keySet()) {
 			try {
-				List<Reference> added = extensions.get(className).references(target);
+				List<Reference> added = ((WhereUsedExtension) extensions.get(className)).references(target);
 				if (added != null) {
 					found.addAll(added);
 				}
@@ -550,7 +549,7 @@ public with sharing class WhereUsedService {
 				);
 				reference.recordId = null;
 			} else {
-				reference.withEdit('Find', new Map<String, String>{ 'savedQueryId' => query.Id });
+				reference.withEdit('Record_Finder', new Map<String, String>{ 'savedQueryId' => query.Id });
 			}
 			found.add(reference);
 		}
@@ -661,7 +660,7 @@ public with sharing class WhereUsedService {
 			if (!reference.parts.isEmpty()) {
 				found.add(
 					reference.withBreaks(BarnHelp.text('Core', 'Core_WhereUsed_BreaksSavedTransform'))
-						.withEdit('Bulk_Update', null)
+						.withEdit('Bulk_Editor', null)
 				);
 			}
 		}
@@ -873,7 +872,7 @@ public with sharing class WhereUsedService {
 						)
 						.addPart(System.Label.Core_AccessExplorer_Field)
 						.withBreaks(BarnHelp.text('Core', 'Core_WhereUsed_BreaksMergeRule'))
-						.withEdit('Duplicate_Matching', null)
+						.withEdit('Duplicate_Manager', null)
 				);
 			}
 		}
@@ -907,7 +906,7 @@ public with sharing class WhereUsedService {
 			if (!reference.parts.isEmpty()) {
 				found.add(
 					reference.withBreaks(BarnHelp.text('Core', 'Core_WhereUsed_BreaksMatchSource'))
-						.withEdit('Duplicate_Matching', null)
+						.withEdit('Duplicate_Manager', null)
 				);
 			}
 		}

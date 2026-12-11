@@ -37,22 +37,29 @@ public class TestStandardAccess {
 			'user:ViewRoles',
 			'user:ViewSetup'
 		},
-		'BarnCRM_Duplicate_Review' => new List<String>{
+		'BarnCRM_Duplicate_Manager' => new List<String>{
 			'object:DuplicateRecordItem:RCED',
 			'object:DuplicateRecordSet:RCED'
 		},
 		'BarnCRM_Read_Only' => new List<String>{ 'object:Account:R', 'object:Contact:R' },
 		'BarnCRM_Staff' => new List<String>{ 'object:Account:RCE', 'object:Contact:RCE', 'field:Contact.AccountId:RE' },
-		'Contact_Point_Sync_Admin' => new List<String>{ 'object:Contact:R' },
-		'Giving_Admin' => new List<String>{ 'user:RunReports', 'user:ViewPublicDashboards', 'user:ViewPublicReports' },
-		'Giving_Read_Only' => new List<String>{
+		'Fundraising_Admin' => new List<String>{
 			'user:RunReports',
 			'user:ViewPublicDashboards',
 			'user:ViewPublicReports'
 		},
-		'Giving_Staff' => new List<String>{ 'user:RunReports', 'user:ViewPublicDashboards', 'user:ViewPublicReports' },
+		'Fundraising_Read_Only' => new List<String>{
+			'user:RunReports',
+			'user:ViewPublicDashboards',
+			'user:ViewPublicReports'
+		},
+		'Fundraising_Staff' => new List<String>{
+			'user:RunReports',
+			'user:ViewPublicDashboards',
+			'user:ViewPublicReports'
+		},
 		'Inbound_Gifts' => new List<String>{ 'object:Account:R', 'object:Contact:R', 'field:Contact.Email:R' },
-		'Portal_Integration' => new List<String>{ 'user:ApexRestServices', 'user:ApiEnabled' },
+		'Portal_Builder_Integration' => new List<String>{ 'user:ApexRestServices', 'user:ApiEnabled' },
 		'Volunteers_Admin' => new List<String>{
 			'user:RunReports',
 			'user:ViewPublicDashboards',

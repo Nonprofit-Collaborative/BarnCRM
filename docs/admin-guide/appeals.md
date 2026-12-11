@@ -43,24 +43,24 @@ You are David, and the spring letter goes out on Monday.
 
 ## Online Donation Page
 
-An appeal can have its own public donation page. Donors fill in a BarnCRM Forms form
+An appeal can have its own public donation page. Donors fill in a BarnCRM Form Builder form
 on your Salesforce Site and pay on your own Stripe or PayPal checkout page; BarnCRM holds no
 money and never sees card details. It needs the **Forms** and **Payments** modules, a public
-Site for Forms, and your processor keys entered on Payments Setup (see
-[Payments](payments.md) and [Forms](forms.md)).
+Site for Form Builder, and your processor keys entered on Payments Setup (see
+[Payments](payments.md) and [Form Builder](forms.md)).
 
 1. Build a public form in the **Form Builder**. Give it a **Number** question with the key
-   `amount` (the gift amount) and the person questions Forms needs to match the donor (first
+   `amount` (the gift amount) and the person questions Form Builder needs to match the donor (first
    name, last name, email). Keys `email`, `firstName` and `lastName` also fill in the
    processor's page. Publish it and turn on **Public**.
 2. On the appeal, paste the form's record ID into **Donation Form ID** and tick **Donation
-   Page**. The appeal must be **Active**. Health Check lists any active appeal with Donation
+   Page**. The appeal must be **Active**. Org Checkup lists any active appeal with Donation
    Page on whose form has no `amount` question.
 3. Share `<your Site address>/FormsPublic?record=<the appeal's record ID>`. The page shows
    the appeal's name, description and goal, then the form under **Give Now**.
 
 When a donor sends the form, they go straight to the processor's checkout. Their gift
-appears on the appeal once Forms has processed the submission: **Pending** until the payment
+appears on the appeal once Form Builder has processed the submission: **Pending** until the payment
 is confirmed, then **Received** (dated the day it was paid), or **Cancelled** if they left the
 checkout without paying. The payment's identifier is in the gift's **Payment Reference**.
 
@@ -72,8 +72,8 @@ back, the gift is **Refunded**. Fund, appeal, donor and pledge totals and the ye
 statement net the refund out. Each refund is recorded once, however often the processor reports
 it, and a refund you already entered by hand is not recorded again.
 
-If Payments is not installed or its processor is not connected, the page shows the appeal and says online
-giving is not open. Recurring online gifts are not offered yet.
+If Payments is turned off or its processor is not connected, the page shows the appeal and says online
+giving is not open. Recurring online gifts are not offered here.
 
 Against card testing (stolen cards tried with tiny gifts), a page refuses a gift below
 **Donation page minimum amount** (Settings, Fundraising section; default 5) and refuses new checkouts

@@ -3,7 +3,7 @@
   <fullName>Public_Page__c</fullName>
   <defaultValue>false</defaultValue>
   <externalId>false</externalId>
-  <inlineHelpText>Shows this event on a public page of your Salesforce Site and the API while it is Open or Closed. Needs BarnCRM Forms.</inlineHelpText>
+  <inlineHelpText>Shows this event on a public page of your Salesforce Site and the API while it is Open or Closed. Needs BarnCRM Form Builder.</inlineHelpText>
   <label>Public Page</label>
   <trackTrending>false</trackTrending>
   <type>Checkbox</type>

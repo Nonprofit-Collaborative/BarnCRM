@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+  <fullName>Run_Id__c</fullName>
+  <description>By kind. Merge and Household Adoption: the run the row belongs to; undo works on a whole run. Receipt Run and Acknowledgment Run: the platform job identifier, so a run that looks stuck can be found in Setup.</description>
+  <externalId>true</externalId>
+  <label>Run Id</label>
+  <length>36</length>
+  <required>false</required>
+  <trackTrending>false</trackTrending>
+  <type>Text</type>
+  <unique>false</unique>
+</CustomField>

@@ -3,7 +3,7 @@
 ## 1. What It Does
 
 Importing gifts loads a spreadsheet of gifts, with the donor on each row, through the same
-**Import** tab you use for people. Each row becomes an ordinary gift: the donor is found or
+**Super Importer** tab you use for people. Each row becomes an ordinary gift: the donor is found or
 created, the gift is allocated to the fund you name (or split across several), and a soft
 credit and an in honor or in memory tribute can come with it. Nothing is written until you
 have seen a preview, and a gift import can be undone like any other import.
@@ -41,7 +41,7 @@ instead.
 Start with a small file: five gifts, each with a donor name, an email, an amount, a date
 (for example `2026-03-15`) and a fund name you already have.
 
-1. Open the **Import** tab, select **Generic Gift List**, then **Next**, and upload the file.
+1. Open the **Super Importer** tab, select **Generic Gift List**, then **Next**, and upload the file.
 2. Check the columns. The gift columns now read **Gift: amount**, **Gift: date**, **Gift:
    fund** and so on. Map a column of processor transaction numbers to **Gift: external ID**:
    it is what stops the same file loading twice.
@@ -57,7 +57,7 @@ Start with a small file: five gifts, each with a donor name, an email, an amount
 6. If a row is rejected (a fund name spelled differently, a date BarnCRM cannot read),
    fix the file and preview again.
 7. Select **Import These Rows**. Open one of the donors: the new gift is on their record, allocated to
-   the fund you named, and its **Created By Import Batch** links back to the import.
+   the fund you named, and its **Created By Data Job** links back to the import.
 8. Load the same file again and preview it. Every row now says it matches a gift you already
    have, because of the external ID column. Nothing would be created twice.
 
@@ -186,7 +186,6 @@ to **Gift: external ID** from now on.
 |---|---|
 | Gift: amount, date, payment method, payment reference, external ID, in-kind description, fair market value, benefit description | The gift's field of the same name |
 | Gift: appeal | The appeal with that name |
-| Gift: brand | With brands on, the brand with that name or record ID. Left empty, the gift takes its appeal's brand, else yours |
 | Gift: donor | Which record on the row gave the gift: `Contact1`, `Organization` or `Household` |
 | Gift: fund, Fund 1 to Fund 5, Amount 1 to Amount 5, Percent 1 to Percent 5 | The gift's allocations |
 | Soft credit: role, custom role, amount, credit whom | One soft credit on the gift |

@@ -39,7 +39,7 @@ scripts/org/create-scratch-org.sh reads the optional sets from this file
 Two limits the platform enforces only at deploy time are checked too: a permission set's label
 may be at most 80 characters and its description at most 255, counted as the platform counts
 them, with the line breaks and indentation the XML carries. Opportunity_Mirror's description
-broke the Mirror deploy on oi-test at 272 characters while every static check passed.
+broke a deploy to a test org at 272 characters while every static check passed.
 """
 
 import glob
@@ -54,7 +54,7 @@ NS = "http://soap.sforce.com/2006/04/metadata"
 # permissions).
 LICENSE_LIMITED_OBJECTS = {"DuplicateRecordSet", "DuplicateRecordItem"}
 LICENSE_LIMITED_USER_PERMISSIONS = {"AssignPermissionSets", "ViewAllUsers"}
-OPTIONAL_LICENSE_SETS = {"BarnCRM_Duplicate_Review", "BarnCRM_Access_Manager"}
+OPTIONAL_LICENSE_SETS = {"BarnCRM_Duplicate_Manager", "BarnCRM_Access_Manager"}
 
 # The platform's own limits on a permission set's label and description (Metadata API).
 LABEL_MAX = 80

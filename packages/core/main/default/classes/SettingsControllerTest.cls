@@ -30,6 +30,10 @@ private class SettingsControllerTest {
 				MasterLabel = 'Household name pattern',
 				Setting_Key__c = TEXT_KEY,
 				Section__c = SettingSections.PEOPLE_AND_HOUSEHOLDS,
+				Group__c = 'People',
+				Box__c = SettingSections.HOUSEHOLD_NAMES,
+				Section_Icon__c = 'utility:groups',
+				Section_Order__c = 10,
 				Module__c = 'Core',
 				Data_Type__c = 'Text',
 				Description__c = 'How a household name and the greetings on your letters are built.',
@@ -40,18 +44,22 @@ private class SettingsControllerTest {
 				DeveloperName = 'Auto_Create_Households',
 				MasterLabel = 'Create households automatically',
 				Setting_Key__c = CHECKBOX_KEY,
-				// Still names the old Households page, as a row not yet moved would (P1).
-				Section__c = SettingSections.HOUSEHOLDS,
+				Section__c = SettingSections.PEOPLE_AND_HOUSEHOLDS,
+				Group__c = 'People',
+				Box__c = SettingSections.HOUSEHOLDS,
 				Module__c = 'Core',
 				Data_Type__c = 'Checkbox',
 				Description__c = 'Whether adding a person with no household creates one.',
 				Sort_Order__c = 2
 			),
 			new Setting_Definition__mdt(
-				DeveloperName = 'Coexistence_Mode_Choice',
+				DeveloperName = 'Test_Fit_Choice',
 				MasterLabel = 'How BarnCRM fits your org',
-				Setting_Key__c = 'Coexistence_Mode__c',
+				Setting_Key__c = 'Test_Fit_Choice__c',
 				Section__c = SettingSections.GENERAL,
+				Group__c = 'Organization',
+				Section_Icon__c = 'utility:settings',
+				Section_Order__c = 10,
 				Module__c = 'Core',
 				Data_Type__c = 'Picklist',
 				Picklist_Values__c = 'Standalone:On its own;NonprofitCloud:Alongside Nonprofit Cloud',
@@ -61,21 +69,25 @@ private class SettingsControllerTest {
 				DeveloperName = 'Automation_Panel',
 				MasterLabel = 'Automations',
 				Section__c = SettingSections.AUTOMATION,
+				Group__c = 'System',
+				Section_Icon__c = 'utility:flow',
+				Section_Order__c = 30,
 				Module__c = 'Core',
 				Data_Type__c = 'Component',
 				Component__c = 'automationControl',
 				Sort_Order__c = 1
 			),
-			// A row from a module that is not in this org: its settings group is one no installed
-			// package registers, so the store has no such key and the page leaves the row out.
+			// A module's Hidden row: a value the module writes itself, never shown on the page.
+			// (A module's rows ship in its own package, so a module not in this org has none.)
 			new Setting_Definition__mdt(
-				DeveloperName = 'Not_Installed_Yet',
+				DeveloperName = 'Written_By_The_Module',
 				MasterLabel = 'Default grant program',
-				Settings_Object__c = 'Not_Installed_Settings__c',
+				Settings_Object__c = 'Grants_Settings__c',
 				Setting_Key__c = 'Default_Grant_Program__c',
-				Section__c = SettingSections.GIVING,
+				Section__c = 'Fundraising',
+				Group__c = 'Fundraising',
 				Module__c = 'Grants',
-				Data_Type__c = 'Text',
+				Data_Type__c = 'Hidden',
 				Sort_Order__c = 1
 			)
 		};
@@ -124,7 +136,7 @@ private class SettingsControllerTest {
 				keys.contains(TEXT_KEY),
 				'The naming pattern rows belong to Household upkeep, so they are hidden too'
 			);
-			Assert.isTrue(keys.contains('Coexistence_Mode__c'), 'A row of no feature still shows');
+			Assert.isTrue(keys.contains('Test_Fit_Choice__c'), 'A row of no feature still shows');
 		}
 	}
 
@@ -148,11 +160,13 @@ private class SettingsControllerTest {
 			Assert.areEqual(
 				3,
 				model.sections.size(),
-				'Sections with something to show appear; Giving is not installed'
+				'Sections with something to show appear; a section of Hidden rows does not'
 			);
-			// The rows arrive Households first; the console lists sections as
-			// SettingSections.all() does, so it opens on General.
+			// The rows arrive People and Households first; sections are listed by the group their
+			// rows name (Organization, People, ..., System), so the console opens on General.
 			Assert.areEqual(SettingSections.GENERAL, model.sections[0].name, 'The console opens on General');
+			Assert.areEqual('Organization', model.sections[0].navigationGroup, 'Its group, from its rows');
+			Assert.areEqual('utility:settings', model.sections[0].iconName, 'Its icon, from its rows');
 			Assert.areEqual(
 				SettingSections.PEOPLE_AND_HOUSEHOLDS,
 				model.sections[1].name,
@@ -163,19 +177,16 @@ private class SettingsControllerTest {
 			for (SettingsController.SectionModel section : model.sections) {
 				byName.put(section.name, section);
 			}
-			Assert.isFalse(
-				byName.containsKey(SettingSections.HOUSEHOLDS),
-				'A row still naming the old Households page makes no page of its own'
-			);
+			Assert.isFalse(byName.containsKey(SettingSections.HOUSEHOLDS), 'A box makes no page of its own');
 			Assert.areEqual(
 				2,
 				byName.get(SettingSections.PEOPLE_AND_HOUSEHOLDS).settings.size(),
 				'Both household settings are on People and Households'
 			);
 			Assert.areEqual(
-				SettingSections.PEOPLE_AND_HOUSEHOLDS,
-				byName.get(SettingSections.PEOPLE_AND_HOUSEHOLDS).settings[1].section,
-				'The row that names the old page says the page it is on'
+				SettingSections.HOUSEHOLDS,
+				byName.get(SettingSections.PEOPLE_AND_HOUSEHOLDS).settings[1].box,
+				'Each row says the box it shows in'
 			);
 			Assert.isTrue(
 				byName.get(SettingSections.PEOPLE_AND_HOUSEHOLDS).settings[0].helpUrl.endsWith('household-naming.md'),
@@ -194,6 +205,39 @@ private class SettingsControllerTest {
 		}
 	}
 
+	/** The Error Log section opens the Error Log tab, and only for someone who may read the log. */
+	@IsTest
+	static void theErrorLogButtonShowsOnlyToSomeoneWhoCanReadTheLog() {
+		System.runAs(TestUsers.admin()) {
+			SettingDefinitionSelector.stubbedRows = new List<Setting_Definition__mdt>{
+				new Setting_Definition__mdt(
+					DeveloperName = SettingsController.ERROR_LOG_ROW,
+					MasterLabel = 'Error Log',
+					Section__c = SettingSections.ERROR_LOG,
+					Group__c = 'System',
+					Module__c = 'Core',
+					Data_Type__c = 'Component',
+					Navigation_Target__c = 'Error_Log__c',
+					Navigation_Label__c = 'Error Log',
+					Sort_Order__c = 5
+				)
+			};
+
+			SettingsController.canReadErrorLogOverride = true;
+			List<SettingsController.SectionModel> shown = SettingsController.getConsoleModel().sections;
+			SettingsController.canReadErrorLogOverride = false;
+			List<SettingsController.SectionModel> hidden = SettingsController.getConsoleModel().sections;
+
+			Assert.areEqual(1, shown.size(), 'Shown to someone who can read the log');
+			Assert.areEqual(
+				NamespaceUtil.qualify('Error_Log__c'),
+				shown[0].settings[0].navigationTarget,
+				'It opens the Error Log tab'
+			);
+			Assert.isTrue(hidden.isEmpty(), 'Left out for someone who cannot');
+		}
+	}
+
 	/** The button for a row that opens another page names that page, so the row carries its name. */
 	@IsTest
 	static void aRowThatOpensAnotherPageCarriesThePageName() {
@@ -205,7 +249,7 @@ private class SettingsControllerTest {
 					Section__c = SettingSections.HOUSEHOLDS,
 					Module__c = 'Core',
 					Data_Type__c = 'Component',
-					Navigation_Target__c = 'Data_Hygiene',
+					Navigation_Target__c = 'Org_Optimizer',
 					Navigation_Label__c = 'Org Optimizer',
 					Sort_Order__c = 1
 				)
@@ -221,7 +265,7 @@ private class SettingsControllerTest {
 			}
 			Assert.isNotNull(row, 'The row arrives');
 			Assert.areEqual(
-				NamespaceUtil.qualify('Data_Hygiene'),
+				NamespaceUtil.qualify('Org_Optimizer'),
 				row.navigationTarget,
 				'It names the tab it opens, qualified'
 			);
@@ -247,41 +291,6 @@ private class SettingsControllerTest {
 			Assert.areEqual('Core', moduleByKey.get(TEXT_KEY), 'A row naming Core is Core');
 			Assert.areEqual('Core', moduleByKey.get(CHECKBOX_KEY), 'A row naming no module is Core');
 		}
-	}
-
-	@IsTest
-	static void offersAProductsCoexistenceModeOnlyWhereThatProductIsDetected() {
-		System.runAs(TestUsers.admin()) {
-			stubDefinitions();
-			OrgShapeDetector.overrideShape = new OrgShapeDetector.OrgShape();
-
-			Test.startTest();
-			List<SettingsController.Option> fresh = coexistenceOptions();
-			SettingsService.saveValues(
-				new Map<String, Object>{ 'Coexistence_Mode__c' => CoexistenceService.MODE_NONPROFIT_CLOUD }
-			);
-			List<SettingsController.Option> saved = coexistenceOptions();
-			Test.stopTest();
-
-			Assert.areEqual(1, fresh.size(), 'An org without Nonprofit Cloud is offered Standalone only');
-			Assert.areEqual(CoexistenceService.MODE_STANDALONE, fresh[0].value, 'Standalone is always there');
-			Assert.areEqual(
-				2,
-				saved.size(),
-				'A mode already saved stays visible, so the choice is never hidden from its maker'
-			);
-		}
-	}
-
-	private static List<SettingsController.Option> coexistenceOptions() {
-		for (SettingsController.SectionModel section : SettingsController.getConsoleModel().sections) {
-			for (SettingsController.SettingModel setting : section.settings) {
-				if (setting.key == 'Coexistence_Mode__c') {
-					return setting.options;
-				}
-			}
-		}
-		return new List<SettingsController.Option>();
 	}
 
 	@IsTest
@@ -323,11 +332,7 @@ private class SettingsControllerTest {
 
 			for (SettingsController.SectionModel section : model.sections) {
 				for (SettingsController.SettingModel setting : section.settings) {
-					Assert.areNotEqual(
-						'Default_Grant_Program__c',
-						setting.key,
-						'The page hides a row whose module is not installed'
-					);
+					Assert.areNotEqual('Default_Grant_Program__c', setting.key, 'The page hides a Hidden row');
 				}
 			}
 			Assert.isTrue(hits.isEmpty(), 'So search does not offer it either: ' + hits);
@@ -341,9 +346,9 @@ private class SettingsControllerTest {
 			SettingDefinitionSelector.stubbedRows.add(
 				new Setting_Definition__mdt(
 					DeveloperName = 'Module_Page',
-					MasterLabel = 'Mirror page',
+					MasterLabel = 'Programs page',
 					Section__c = SettingSections.AUTOMATION,
-					Module__c = 'Mirror',
+					Module__c = 'Programs',
 					Data_Type__c = 'Component',
 					Component__c = 'modulePage',
 					Required_Permission__c = 'Permission_Nobody_Holds',
@@ -355,7 +360,7 @@ private class SettingsControllerTest {
 					DeveloperName = 'Held_Page',
 					MasterLabel = 'Held page',
 					Section__c = SettingSections.AUTOMATION,
-					Module__c = 'Mirror',
+					Module__c = 'Programs',
 					Data_Type__c = 'Component',
 					Component__c = 'heldPage',
 					Required_Permission__c = EDIT_PERMISSION,
@@ -365,7 +370,7 @@ private class SettingsControllerTest {
 
 			Test.startTest();
 			SettingsController.ConsoleModel model = SettingsController.getConsoleModel();
-			List<SettingsController.SearchHit> hits = SettingsController.search('mirror page');
+			List<SettingsController.SearchHit> hits = SettingsController.search('programs page');
 			Test.stopTest();
 
 			Set<String> shown = new Set<String>();
@@ -400,18 +405,6 @@ private class SettingsControllerTest {
 				Module__c = 'Core',
 				Data_Type__c = 'Text',
 				Sort_Order__c = 2
-			),
-			// Detection saves the coexistence mode with the membership mode, and a save needs
-			// a row for every key it writes.
-			new Setting_Definition__mdt(
-				DeveloperName = 'Coexistence_Mode_Choice',
-				MasterLabel = 'How BarnCRM fits your org',
-				Setting_Key__c = CoexistenceService.KEY_COEXISTENCE_MODE,
-				Section__c = SettingSections.GENERAL,
-				Module__c = 'Core',
-				Data_Type__c = 'Picklist',
-				Picklist_Values__c = 'Standalone:On its own;NPSP:Alongside NPSP;NonprofitCloud:Alongside Nonprofit Cloud',
-				Sort_Order__c = 1
 			)
 		};
 	}
@@ -465,7 +458,7 @@ private class SettingsControllerTest {
 				CoexistenceService.membershipModeChosen(),
 				'An unrelated save must not write the household choice'
 			);
-			CoexistenceService.applyRecommendedIfUnset();
+			CoexistenceService.applyDetectedMembershipIfUnset();
 			Assert.areEqual(
 				CoexistenceService.MEMBERSHIP_JUNCTION,
 				CoexistenceService.getMembershipMode(),
@@ -710,7 +703,7 @@ private class SettingsControllerTest {
 					Changed_At__c = System.now()
 				),
 				new Setting_Change__c(
-					Setting_Name__c = 'Health Check: Create the missing rollups',
+					Setting_Name__c = 'Org Checkup: Create the missing rollups',
 					Changed_By__c = UserInfo.getUserId(),
 					Changed_At__c = System.now().addMinutes(-1)
 				)
@@ -729,7 +722,7 @@ private class SettingsControllerTest {
 				'A setting reads as its label, not its API name: ' + names
 			);
 			Assert.isTrue(
-				names.contains('Health Check: Create the missing rollups'),
+				names.contains('Org Checkup: Create the missing rollups'),
 				'A row that is not a setting reads as it was stored: ' + names
 			);
 		}
@@ -738,13 +731,13 @@ private class SettingsControllerTest {
 	@IsTest
 	static void recentChangesHideRowsWhoseShownValuesMatch() {
 		System.runAs(TestUsers.admin()) {
-			String featuresName = SettingsService.CORE_SETTINGS_OBJECT + '.Features_Turned_On__c';
+			String sameName = 'Org Checkup: A fix that changed nothing shown';
 			insert new List<Setting_Change__c>{
-				// "None" and "NoneChosen" both show as "No features": not a visible change.
+				// Both sides read the same: not a visible change.
 				new Setting_Change__c(
-					Setting_Name__c = featuresName,
-					Old_Value__c = FeatureSwitchService.NONE_CHOSEN,
-					New_Value__c = FeatureSwitchService.NONE_ON,
+					Setting_Name__c = sameName,
+					Old_Value__c = 'Same',
+					New_Value__c = 'Same',
 					Changed_By__c = UserInfo.getUserId(),
 					Changed_At__c = System.now()
 				),
@@ -764,7 +757,7 @@ private class SettingsControllerTest {
 
 			Assert.areEqual(1, changes.size(), 'Only the row that reads differently is listed');
 			Assert.areNotEqual(
-				System.Label.Core_Settings_FeaturesTurnedOn,
+				sameName,
 				changes[0].settingName,
 				'The row with matching shown values is the one hidden'
 			);
@@ -858,53 +851,9 @@ private class SettingsControllerTest {
 			Datetime now = System.now();
 			insert new List<Setting_Change__c>{
 				new Setting_Change__c(
-					Setting_Name__c = SettingsService.CORE_SETTINGS_OBJECT + '.Suite__c',
-					// Logged under a legacy code for the Standard Edition
-					Old_Value__c = 'Community',
-					New_Value__c = ModuleDetectionService.SUITE_NONPROFIT,
-					Changed_By__c = UserInfo.getUserId(),
-					Changed_At__c = now
-				),
-				new Setting_Change__c(
-					Setting_Name__c = SettingsService.CORE_SETTINGS_OBJECT + '.Coexistence_Mode__c',
+					Setting_Name__c = SettingsService.CORE_SETTINGS_OBJECT + '.Test_Fit_Choice__c',
 					Old_Value__c = 'Standalone',
 					New_Value__c = 'Retired',
-					Changed_By__c = UserInfo.getUserId(),
-					Changed_At__c = now.addMinutes(-1)
-				)
-			};
-
-			Test.startTest();
-			List<SettingsController.ChangeModel> changes = SettingsController.getRecentChanges(5);
-			Test.stopTest();
-
-			Assert.areEqual(2, changes.size(), 'Both changes are listed');
-			Assert.areEqual(
-				System.Label.Core_SuiteChoice_StandardName,
-				changes[0].oldValue,
-				'The old edition reads as the edition picker names it'
-			);
-			Assert.areEqual(
-				System.Label.Core_SuiteChoice_NonprofitName,
-				changes[0].newValue,
-				'The new edition reads as the edition picker names it'
-			);
-			Assert.areEqual('On its own', changes[1].oldValue, 'A choice reads as its label');
-			Assert.areEqual('Retired', changes[1].newValue, 'A value no choice names reads as stored');
-		}
-	}
-
-	@IsTest
-	static void theFeaturesRowReadsAsFeatureNamesNotStoredKeys() {
-		System.runAs(TestUsers.admin()) {
-			stubDefinitions();
-			Datetime now = System.now();
-			String stored = SettingsService.CORE_SETTINGS_OBJECT + '.Features_Turned_On__c';
-			insert new List<Setting_Change__c>{
-				new Setting_Change__c(
-					Setting_Name__c = stored,
-					Old_Value__c = FeatureSwitchService.NONE_ON,
-					New_Value__c = 'DataManager,HouseholdUpkeep',
 					Changed_By__c = UserInfo.getUserId(),
 					Changed_At__c = now
 				)
@@ -915,17 +864,8 @@ private class SettingsControllerTest {
 			Test.stopTest();
 
 			Assert.areEqual(1, changes.size(), 'The change is listed');
-			Assert.areEqual(
-				System.Label.Core_Settings_FeaturesTurnedOn,
-				changes[0].settingName,
-				'The row reads as a label, not the stored name'
-			);
-			Assert.areEqual(System.Label.Core_Settings_NoFeaturesOn, changes[0].oldValue, 'None reads as No features');
-			Assert.areEqual(
-				System.Label.Core_DataManager_Title + ', ' + System.Label.Core_SettingsGroup_Households,
-				changes[0].newValue,
-				'Each key reads as its feature name'
-			);
+			Assert.areEqual('On its own', changes[0].oldValue, 'A choice reads as its label');
+			Assert.areEqual('Retired', changes[0].newValue, 'A value no choice names reads as stored');
 		}
 	}
 
@@ -996,21 +936,27 @@ private class SettingsControllerTest {
 			);
 			Assert.isNotNull(row, 'General always shows the record type for organizations');
 			Assert.areEqual(SettingsService.RECORD_TYPE, row.dataType, 'One record type');
-			Integer candidates = AccountKinds.candidateRecordTypes().size();
 			// The candidates, or with none Core's own record type when it is active.
 			Integer choices = AccountKinds.organizationChoices().size();
 			SettingsController.Option last = row.options[row.options.size() - 1];
-			if (candidates == 0) {
-				Assert.areEqual(
-					choices + 1,
-					row.options.size(),
-					'No candidate: Core\'s own record type where active, then No record type'
-				);
+			if (AccountKinds.noRecordTypeAllowed()) {
+				Assert.areEqual(choices + 1, row.options.size(), 'Where it works: then No record type');
 				Assert.areEqual(AccountKinds.NO_RECORD_TYPE, last.value, 'Stored as Master');
 				Assert.areEqual(System.Label.Core_Settings_NoRecordType, last.label, 'Shown by name');
 			} else {
-				Assert.areEqual(choices, row.options.size(), 'The candidates only: No record type would not work here');
+				Assert.areEqual(
+					choices,
+					row.options.size(),
+					'The candidates, or Core\'s own: No record type would not work here'
+				);
 				Assert.areNotEqual(AccountKinds.NO_RECORD_TYPE, last.value, 'Never offered');
+				if (AccountKinds.candidateRecordTypes().isEmpty()) {
+					Assert.areEqual(
+						AccountKinds.SHIPPED_RECORD_TYPE,
+						last.value,
+						'No candidate: Core\'s own is offered'
+					);
+				}
 			}
 			Assert.areEqual(
 				AccountKinds.detectOrganizationRecordType(),
@@ -1024,6 +970,27 @@ private class SettingsControllerTest {
 					'A household record type is never offered'
 				);
 			}
+		}
+	}
+
+	/** In the one shape where No record type works, injected so it holds in any org, it is offered and in force. */
+	@IsTest
+	static void theOrganizationRecordTypeRowOffersNoRecordTypeWhereItWorks() {
+		System.runAs(TestUsers.admin()) {
+			AccountKindsTestData.useNoRecordType();
+
+			Test.startTest();
+			SettingsController.ConsoleModel model = SettingsController.getConsoleModel();
+			Test.stopTest();
+
+			SettingsController.SettingModel row = rowWithKey(
+				model,
+				SettingSections.GENERAL,
+				AccountKinds.KEY_ORGANIZATION_RECORD_TYPE
+			);
+			SettingsController.Option last = row.options[row.options.size() - 1];
+			Assert.areEqual(AccountKinds.NO_RECORD_TYPE, last.value, 'Offered last');
+			Assert.areEqual(AccountKinds.NO_RECORD_TYPE, row.value, 'And shown as the value in force');
 		}
 	}
 
@@ -1297,9 +1264,7 @@ private class SettingsControllerTest {
 				effectiveDefaultRow('Test_Digest', 'Error_Digest_Frequency__c', 'Picklist'),
 				effectiveDefaultRow('Test_Retention', 'Error_Log_Retention_Days__c', 'Number'),
 				effectiveDefaultRow('Test_Membership', 'Household_Membership_Mode__c', 'Picklist'),
-				effectiveDefaultRow('Test_Coexistence', 'Coexistence_Mode__c', 'Picklist'),
 				effectiveDefaultRow('Test_Pattern', 'Household_Name_Pattern__c', 'Text'),
-				optimizerRow(),
 				setupValueRow()
 			};
 			OrgShapeDetector.overrideShape = new OrgShapeDetector.OrgShape();
@@ -1327,19 +1292,9 @@ private class SettingsControllerTest {
 				'Showing it stores nothing, so detection may still propose the flexible way'
 			);
 			Assert.areEqual(
-				CoexistenceService.MODE_STANDALONE,
-				valueByKey.get('Coexistence_Mode__c'),
-				'The recommended coexistence mode is selected, not an empty box'
-			);
-			Assert.areEqual(
 				'The {LastName} Family',
 				valueByKey.get('Household_Name_Pattern__c'),
 				'A text setting shows its shipped pattern'
-			);
-			Assert.areEqual(
-				'730',
-				valueByKey.get('Setup_Change_Retention_Days__c'),
-				'An Org Optimizer threshold shows its default in its own section'
 			);
 			Assert.areEqual(
 				'Barn Rescue',
@@ -1366,12 +1321,10 @@ private class SettingsControllerTest {
 			SettingDefinitionSelector.stubbedRows = new List<Setting_Definition__mdt>{
 				effectiveDefaultRow('Test_Digest', 'Error_Digest_Frequency__c', 'Picklist'),
 				effectiveDefaultRow('Test_Membership', 'Household_Membership_Mode__c', 'Picklist'),
-				effectiveDefaultRow('Test_Coexistence', 'Coexistence_Mode__c', 'Picklist'),
 				effectiveDefaultRow('Test_Auto_Create', CHECKBOX_KEY, 'Checkbox')
 			};
 			OrgShapeDetector.overrideShape = new OrgShapeDetector.OrgShape();
 			Map<String, SettingsController.SettingModel> before = rowsByKey(SettingsController.getConsoleModel());
-			Assert.isTrue(before.get('Coexistence_Mode__c').unsavedDefault, 'Mode not saved');
 			Assert.isTrue(before.get('Household_Membership_Mode__c').unsavedDefault, 'Membership not saved');
 			Assert.isTrue(before.get('Error_Digest_Frequency__c').unsavedDefault, 'Not saved');
 			Assert.isFalse(before.get(CHECKBOX_KEY).unsavedDefault, 'A checkbox is never an unsaved default');
@@ -1379,16 +1332,11 @@ private class SettingsControllerTest {
 				before.get('Household_Membership_Mode__c').detectionMayChange,
 				'Without Person Accounts detection keeps the simple way, so it may be kept'
 			);
-			Assert.isFalse(
-				before.get('Coexistence_Mode__c').detectionMayChange,
-				'The shown mode is the one detection would write'
-			);
 
 			Test.startTest();
 			Map<String, SettingsController.SettingModel> after = rowsByKey(
 				SettingsController.saveSettings(
 					new Map<String, Object>{
-						'Coexistence_Mode__c' => before.get('Coexistence_Mode__c').value,
 						'Household_Membership_Mode__c' => before.get('Household_Membership_Mode__c').value
 					}
 				)
@@ -1396,21 +1344,15 @@ private class SettingsControllerTest {
 			Test.stopTest();
 
 			Assert.areEqual(
-				CoexistenceService.MODE_STANDALONE,
-				CoexistenceService.getCurrentMode(),
-				'Keeping the shown mode confirms exactly that mode'
-			);
-			Assert.areEqual(
 				CoexistenceService.MEMBERSHIP_CONTACT,
 				SettingsService.coreText('Household_Membership_Mode__c'),
 				'Keeping the shown household choice stores exactly that choice'
 			);
 			Assert.areEqual(
-				2,
+				1,
 				SettingsController.getRecentChanges(10).size(),
-				'Each kept default is in the change history, as a choice by hand would be'
+				'A kept default is in the change history, as a choice by hand would be'
 			);
-			Assert.isFalse(after.get('Coexistence_Mode__c').unsavedDefault, 'Now saved');
 			Assert.isFalse(after.get('Household_Membership_Mode__c').unsavedDefault, 'Saved');
 			Assert.isTrue(
 				after.get('Error_Digest_Frequency__c').unsavedDefault,
@@ -1443,48 +1385,7 @@ private class SettingsControllerTest {
 				CoexistenceService.membershipDetectionWouldChoose(),
 				'What detection would write'
 			);
-			Assert.isFalse(
-				rows.get(CoexistenceService.KEY_COEXISTENCE_MODE).detectionMayChange,
-				'The coexistence mode shown is what detection writes, so it may be kept'
-			);
 		}
-	}
-
-	@IsTest
-	static void keepingTheShownCoexistenceModeWritesNothingElse() {
-		System.runAs(TestUsers.admin()) {
-			stubMembershipRows();
-			OrgShapeDetector.OrgShape shape = new OrgShapeDetector.OrgShape();
-			shape.hasPersonAccounts = true;
-			OrgShapeDetector.overrideShape = shape;
-			String shown = rowsByKey(SettingsController.getConsoleModel())
-				.get(CoexistenceService.KEY_COEXISTENCE_MODE)
-				.value;
-
-			Test.startTest();
-			SettingsController.saveSettings(
-				new Map<String, Object>{ CoexistenceService.KEY_COEXISTENCE_MODE => shown }
-			);
-			Test.stopTest();
-
-			Assert.areEqual(shown, CoexistenceService.getCurrentMode(), 'The shown mode is kept');
-			Assert.isFalse(
-				CoexistenceService.membershipModeChosen(),
-				'The console save writes only the mode, as choosing it by hand does'
-			);
-			Assert.areEqual(1, SettingsController.getRecentChanges(10).size(), 'One change, one history row');
-		}
-	}
-
-	/** An Org Optimizer section setting Core itself defines, so the test runs with Core alone. */
-	private static Setting_Definition__mdt optimizerRow() {
-		Setting_Definition__mdt row = effectiveDefaultRow(
-			'Test_Setup_Change_Retention',
-			'Setup_Change_Retention_Days__c',
-			'Number'
-		);
-		row.Section__c = SettingSections.ORG_OPTIMIZER;
-		return row;
 	}
 
 	private static Setting_Definition__mdt setupValueRow() {

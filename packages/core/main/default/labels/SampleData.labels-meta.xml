@@ -1,10 +1,18 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
     <labels>
+        <fullName>Core_Access_AddOnSampleData</fullName>
+        <categories>Access</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Access page: what Sample Data grants</shortDescription>
+        <value>Open the Sample Data tab and see what sample data is loaded, for someone who is not a BarnCRM Admin. Loading and removing it also need Manage BarnCRM Settings.</value>
+    </labels>
+    <labels>
         <fullName>Core_SampleData_CardTitle</fullName>
         <categories>Sample Data</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Sample Data card title</shortDescription>
         <value>Sample Data</value>
     </labels>
@@ -20,7 +28,7 @@
         <fullName>Core_SampleData_LoadButton</fullName>
         <categories>Sample Data</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Load Sample Data button</shortDescription>
         <value>Load Sample Data</value>
     </labels>
@@ -28,7 +36,7 @@
         <fullName>Core_SampleData_LoadConfirmTitle</fullName>
         <categories>Sample Data</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Load confirmation dialog title</shortDescription>
         <value>Load Sample Data?</value>
     </labels>
@@ -36,7 +44,7 @@
         <fullName>Core_SampleData_RemoveButton</fullName>
         <categories>Sample Data</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Remove Sample Data button</shortDescription>
         <value>Remove Sample Data</value>
     </labels>
@@ -44,7 +52,7 @@
         <fullName>Core_SampleData_RemoveConfirmTitle</fullName>
         <categories>Sample Data</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Remove confirmation dialog title</shortDescription>
         <value>Remove Sample Data?</value>
     </labels>
@@ -52,7 +60,7 @@
         <fullName>Core_SampleData_StatusLoaded</fullName>
         <categories>Sample Data</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Loaded status badge</shortDescription>
         <value>Loaded</value>
     </labels>
@@ -60,7 +68,7 @@
         <fullName>Core_SampleData_StatusNotLoaded</fullName>
         <categories>Sample Data</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Not loaded status badge</shortDescription>
         <value>Not loaded</value>
     </labels>
@@ -68,7 +76,7 @@
         <fullName>Core_SampleData_StatusRemoving</fullName>
         <categories>Sample Data</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Removing status badge</shortDescription>
         <value>Removing</value>
     </labels>

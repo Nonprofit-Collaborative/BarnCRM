@@ -1,9 +1,7 @@
 /**
- * Runs one Health Check fix by its key: Core's own fixes and any
- * module's, through `HealthCheckFixExtension`. It stays in Core with the vocabulary
- * (`HealthCheckService`) so a module's fix, and the module's tests that press it, work without
- * the Org Optimizer module, which holds the panel and its controller. The controller runs a fix here, then the
- * whole report again.
+ * Runs one Org Checkup fix by its key: Core's own fixes and any
+ * module's, through `HealthCheckFixExtension`. `HealthCheckController` runs a fix here, then the
+ * whole report again; a module's tests press their own fix here too.
  *
  * The panel sends back the fix scope of the finding the administrator confirmed. The fix runs
  * only when what it would change now is exactly that: otherwise something changed since Health
@@ -12,10 +10,9 @@
  * org as it was, and a fix that ran is recorded in the settings change history like any other
  * change made on the console. Acting on a finding needs Manage BarnCRM Settings, checked here.
  */
-@NamespaceAccessible
 public with sharing class HealthCheckFixes {
 	/** What a fix is recorded under in the settings change history, before its button label. */
-	private static final String CHANGE_PREFIX = 'Health Check: ';
+	private static final String CHANGE_PREFIX = 'Org Checkup: ';
 
 	/** Set by a test to make a fix fail after it has written, so the rollback can be seen. */
 	private static Boolean failAfterFix = false;
@@ -24,7 +21,6 @@ public with sharing class HealthCheckFixes {
 	 * Has the next fix fail after it has written, for a test that shows the rollback, including
 	 * a module's test where `@TestVisible` does not reach. Does nothing outside a test.
 	 */
-	@NamespaceAccessible
 	public static void failAfterFixForTest(Boolean fail) {
 		if (Test.isRunningTest()) {
 			failAfterFix = fail;
@@ -37,7 +33,6 @@ public with sharing class HealthCheckFixes {
 	 * @param fixKey which fix, one of the FIX_KEY constants on HealthCheckService or a module's
 	 * @param expectedScope the fix scope the confirmed finding carried
 	 */
-	@NamespaceAccessible
 	public static String apply(String fixKey, List<String> expectedScope) {
 		requireManageSettings();
 		String fixLabel = fixLabel(fixKey);
@@ -78,9 +73,8 @@ public with sharing class HealthCheckFixes {
 
 	/**
 	 * The same fix, then every installed module's findings read again with what it did: how a
-	 * module's test presses its own fix without the Org Optimizer module's full report.
+	 * module's test presses its own fix without the full report.
 	 */
-	@NamespaceAccessible
 	public static HealthCheckService.Report applyForModules(String fixKey, List<String> expectedScope) {
 		String outcome = apply(fixKey, expectedScope);
 		HealthCheckService.Report report = new HealthCheckService.Report();
@@ -93,7 +87,6 @@ public with sharing class HealthCheckFixes {
 	 * The error a failed fix shows: a message written for a person as it is, anything else
 	 * logged and replaced by the fix failure text.
 	 */
-	@NamespaceAccessible
 	public static AuraHandledException failed(Exception caught, Boolean shown) {
 		return UserErrors.wrap(
 			caught,
@@ -104,7 +97,6 @@ public with sharing class HealthCheckFixes {
 	}
 
 	/** Refuses anyone without Manage BarnCRM Settings, with a sentence they can act on. */
-	@NamespaceAccessible
 	public static void requireManageSettings() {
 		if (!HealthCheckService.canManageSettings()) {
 			throw UserErrors.message(BarnHelp.text('Core', 'Core_HealthCheck_PermissionRequired'));
@@ -137,6 +129,9 @@ public with sharing class HealthCheckFixes {
 		if (ProfilePermissionCleanup.FIX_KEY.equals(fixKey)) {
 			return BarnHelp.text('Core', 'Core_ProfilePermissions_Fix');
 		}
+		if (PublicSiteChecks.FIX_KEY.equals(fixKey)) {
+			return BarnHelp.text('Core', 'Core_PublicSite_GuestAccessFix');
+		}
 		HealthCheckFixExtension owner = HealthCheckService.fixOwner(fixKey);
 		return owner == null ? null : owner.fixLabel(fixKey);
 	}
@@ -160,6 +155,9 @@ public with sharing class HealthCheckFixes {
 		}
 		if (LayoutActivityActions.FIX_KEY.equals(fixKey)) {
 			return LayoutActivityActions.runFix(scope);
+		}
+		if (PublicSiteChecks.FIX_KEY.equals(fixKey)) {
+			return PublicSiteChecks.runFix(scope);
 		}
 		HealthCheckFixExtension owner = HealthCheckService.fixOwner(fixKey);
 		if (owner != null) {

@@ -20,7 +20,7 @@
         <fullName>Core_Import_KindGiftsTitle</fullName>
         <categories>Import</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Import wizard: title of the gifts card</shortDescription>
         <value>Gifts</value>
     </labels>
@@ -188,7 +188,7 @@
         <fullName>Core_Import_CopyTemplateDefaultName</fullName>
         <categories>Import</categories>
         <language>en_US</language>
-        <protected>false</protected>
+        <protected>true</protected>
         <shortDescription>Import wizard: starting name of a copied template; {0} is its source</shortDescription>
         <value>Copy of {0}</value>
     </labels>

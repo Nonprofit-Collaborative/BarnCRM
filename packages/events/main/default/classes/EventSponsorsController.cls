@@ -1,6 +1,7 @@
 /**
  * The Sponsors tab of the event page: the event's
- * sponsorship levels, its sponsors (Core accounts) with status and amount, and each sponsor's
+ * sponsorship levels, its sponsors and partners (Core accounts) with type, status, the amount
+ * expected and the amount received, and each sponsor's
  * deliverables checklist (logo, booth, passes). Thin by design: progress and
  * status words live in `eventSponsorsModel`. Reads in user mode; writes
  * `AccessLevel.USER_MODE`. Levels and sponsor details are edited through the platform's record
@@ -60,8 +61,14 @@ public with sharing class EventSponsorsController {
 		public String levelName;
 		@AuraEnabled
 		public String status;
+		/** Sponsorship, Partner, Grant, In-Kind or Other, as the person reads it. */
+		@AuraEnabled
+		public String type;
+		/** What the sponsor agreed to give (the Expected field). */
 		@AuraEnabled
 		public Decimal amount;
+		@AuraEnabled
+		public Decimal received;
 		@AuraEnabled
 		public String contactId;
 		@AuraEnabled
@@ -146,7 +153,9 @@ public with sharing class EventSponsorsController {
 					Level__c,
 					Level__r.Name,
 					Status__c,
+					toLabel(Type__c),
 					Amount__c,
+					Received__c,
 					Contact__c,
 					Contact__r.Name,
 					Linked_Record_Id__c
@@ -163,7 +172,9 @@ public with sharing class EventSponsorsController {
 				row.levelId = sponsor.Level__c;
 				row.levelName = sponsor.Level__r?.Name;
 				row.status = sponsor.Status__c;
+				row.type = sponsor.Type__c;
 				row.amount = sponsor.Amount__c;
+				row.received = sponsor.Received__c;
 				row.contactId = sponsor.Contact__c;
 				row.contactName = sponsor.Contact__r?.Name;
 				row.linkedRecordId = sponsor.Linked_Record_Id__c;
@@ -284,81 +295,6 @@ public with sharing class EventSponsorsController {
 		}
 	}
 
-	/** One column of the leads download: its label and the row key it reads. */
-	public class LeadColumn {
-		@AuraEnabled
-		public String label;
-		@AuraEnabled
-		public String path;
-
-		LeadColumn(String label, String path) {
-			this.label = label;
-			this.path = path;
-		}
-	}
-
-	/** A sponsor's leads for Download Leads: Shared status only. */
-	public class Leads {
-		@AuraEnabled
-		public List<LeadColumn> columns = new List<LeadColumn>();
-		@AuraEnabled
-		public List<Map<String, Object>> rows = new List<Map<String, Object>>();
-	}
-
-	/** The fields a leads download holds, in order. */
-	private static final List<Schema.SObjectField> LEAD_FIELDS = new List<Schema.SObjectField>{
-		Sponsor_Lead__c.Lead_Name__c,
-		Sponsor_Lead__c.Lead_Email__c,
-		Sponsor_Lead__c.Lead_Title__c,
-		Sponsor_Lead__c.Lead_Company__c,
-		Sponsor_Lead__c.Interest__c,
-		Sponsor_Lead__c.Notes__c,
-		Sponsor_Lead__c.CreatedDate
-	};
-
-	/**
-	 * A sponsor's leads, for the Sponsors tab's Download Leads: only attendees who shared their
-	 * details (status Shared), read in user mode.
-	 *
-	 * @param sponsorId the sponsor
-	 * @return the columns and rows; no rows when the sponsor has no leads
-	 */
-	@AuraEnabled
-	public static Leads getLeads(Id sponsorId) {
-		try {
-			Leads result = new Leads();
-			for (Schema.SObjectField field : LEAD_FIELDS) {
-				Schema.DescribeFieldResult describe = field.getDescribe();
-				result.columns.add(new LeadColumn(describe.getLabel(), describe.getName()));
-			}
-			for (Sponsor_Lead__c lead : [
-				SELECT
-					Lead_Name__c,
-					Lead_Email__c,
-					Lead_Title__c,
-					Lead_Company__c,
-					toLabel(Interest__c),
-					Notes__c,
-					CreatedDate
-				FROM Sponsor_Lead__c
-				WHERE Event_Sponsor__c = :sponsorId AND Status__c = 'Shared'
-				WITH USER_MODE
-				ORDER BY CreatedDate
-				LIMIT 10000
-			]) {
-				Map<String, Object> row = new Map<String, Object>();
-				for (Schema.SObjectField field : LEAD_FIELDS) {
-					row.put(field.getDescribe().getName(), lead.get(field));
-				}
-				result.rows.add(row);
-			}
-			return result;
-		} catch (Exception e) {
-			ErrorLogger.log(e, CONTEXT + '.getLeads', sponsorId);
-			throw UserErrors.wrapShowingDml(e, BarnHelp.text('Events', 'Events_Sponsors_LoadFailed'));
-		}
-	}
-
 	/** Names the linked Giving or Funders record, where it exists and can be read. */
 	private static void addLinkedLabels(List<SponsorRow> rows) {
 		List<String> ids = new List<String>();
@@ -387,7 +323,9 @@ public with sharing class EventSponsorsController {
 				'Name',
 				'Level__c',
 				'Status__c',
+				'Type__c',
 				'Amount__c',
+				'Received__c',
 				'Contact__c',
 				'Linked_Record_Id__c',
 				'Deliverables_Total__c'

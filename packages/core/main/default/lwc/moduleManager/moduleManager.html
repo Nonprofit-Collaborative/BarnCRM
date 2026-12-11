@@ -42,6 +42,14 @@
                     <template for:each={group.rows} for:item="module">
                         <li key={module.name} class="slds-item slds-var-p-vertical_x-small" data-module={module.name}>
                             <div>
+                                <lightning-avatar
+                                    class="slds-var-m-right_x-small"
+                                    size="small"
+                                    src={module.logoUrl}
+                                    fallback-icon-name={module.fallbackIcon}
+                                    alternative-text=""
+                                    data-id="module-logo"
+                                ></lightning-avatar>
                                 <span class="slds-text-heading_x-small" data-id="name">{module.displayName}</span>
                                 <template lwc:if={module.beta}>
                                     <lightning-badge class="slds-var-m-left_x-small" label={labels.beta} data-id="beta"></lightning-badge>
@@ -62,6 +70,16 @@
                                     ><span class="slds-assistive-text">{module.displayName} {labels.newTab}</span></a
                                 >
                             </div>
+                            <template lwc:if={module.staffTabsText}>
+                                <p class="slds-text-body_small slds-var-m-top_xx-small" data-id="staff-tabs">
+                                    {module.staffTabsText}
+                                </p>
+                            </template>
+                            <template lwc:if={module.adminTabsText}>
+                                <p class="slds-text-body_small slds-var-m-top_xx-small" data-id="admin-tabs">
+                                    {module.adminTabsText}
+                                </p>
+                            </template>
                             <template lwc:if={module.installFirstText}>
                                 <p class="slds-text-body_small slds-var-m-top_xx-small" data-id="install-first">
                                     {module.installFirstText}
@@ -154,6 +172,9 @@
         </div>
     </template>
 
+    <template lwc:if={hasTabsToAdd}>
+        <p class="slds-text-body_small slds-var-m-top_x-small" data-id="tabs-how">{labels.tabsHow}</p>
+    </template>
     <p class="slds-text-body_small slds-text-color_weak slds-var-m-top_x-small">{labels.tabsNotice}</p>
     <div class="slds-var-m-top_x-small">
         <lightning-button label={labels.checkAgain} data-id="check-again" onclick={handleCheckAgain}></lightning-button>

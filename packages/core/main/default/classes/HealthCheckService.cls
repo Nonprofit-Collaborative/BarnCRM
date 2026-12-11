@@ -1,18 +1,16 @@
 /**
- * Health Check: what this org looks like, whether BarnCRM is set up to match, who can
+ * Org Checkup: what this org looks like, whether BarnCRM is set up to match, who can
  * get in, and what is currently in the way.
  *
- * This class is the seam Health Check's checks are written against: the vocabulary every check
+ * This class is the seam Org Checkup's checks are written against: the vocabulary every check
  * shares (the Finding, the severities, the categories, the fix targets), the report the panel
  * receives, the limit guard, and the isolated run of every installed module's extension. The
- * runner itself, Core's own checks in reading order, the fixes and the panel are the Org
- * Optimizer module's (`HealthCheckRunner`), so a module's checks and Core's own check
- * contributors (`BrandShareJob`, `FieldHistoryService`, `ModuleSetups`, `AddressMatchKeyHandler`)
- * compile without it. `runInstalled()` reaches the runner by name when the module is installed.
+ * runner, Core's own checks in reading order, lives in `HealthCheckRunner`; the panel
+ * (`healthCheckPanel`) shows the report on the Org Checkup tab.
  *
  * A dependent package that owns data Core may not name (a gift, a receipt, an accounting
- * period) adds its own findings through `HealthCheckExtension`, found by `HealthCheckExtensions` with
- * `Type.forName`, never by Core learning what a gift is.
+ * period) adds its own findings through `HealthCheckExtension`, registered in its catalog row and
+ * found through `ModuleExtensions`, never by Core learning what a gift is.
  *
  * Every check is isolated. A check that throws becomes a finding of its own and is written
  * to the Error Log; the other checks still run, because a report that hides eight answers
@@ -50,7 +48,6 @@ public with sharing class HealthCheckService {
 
 	@NamespaceAccessible
 	public static final String CATEGORY_ORG_SHAPE = 'OrgShape';
-	@NamespaceAccessible
 	public static final String CATEGORY_LICENSES = 'Licenses';
 	@NamespaceAccessible
 	public static final String CATEGORY_ACCESS = 'Access';
@@ -65,11 +62,7 @@ public with sharing class HealthCheckService {
 	 */
 	@NamespaceAccessible
 	public static final String FIX_ACTION_PREFIX = 'action:';
-	@NamespaceAccessible
-	public static final String FIX_APPLY_RECOMMENDED_MODE = 'action:applyRecommendedMode';
-	@NamespaceAccessible
 	public static final String FIX_APPLY_JUNCTION_MEMBERSHIP = 'action:applyJunctionMembership';
-	@NamespaceAccessible
 	public static final String FIX_ENABLE_AUTOMATIC_HOUSEHOLDS = 'action:enableAutomaticHouseholds';
 
 	/**
@@ -78,13 +71,9 @@ public with sharing class HealthCheckService {
 	 * once. The key is what follows the action prefix in the fix target. A dependent package's
 	 * fixes are its own keys, answered by its `HealthCheckFixExtension`.
 	 */
-	@NamespaceAccessible
 	public static final String FIX_KEY_RESTORE_AUTOMATION_SWITCHES = 'restoreAutomationSwitches';
-	@NamespaceAccessible
 	public static final String FIX_KEY_RESTORE_IMPORT_TEMPLATES = 'restoreImportTemplates';
-	@NamespaceAccessible
 	public static final String FIX_KEY_SCHEDULE_NIGHTLY_JOBS = 'scheduleNightlyJobs';
-	@NamespaceAccessible
 	public static final String FIX_KEY_RESCHEDULE_INACTIVE_OWNER_JOBS = 'rescheduleInactiveOwnerJobs';
 	public static final String FIX_KEY_FILL_MATCH_KEYS = 'fillMatchKeys';
 
@@ -92,14 +81,12 @@ public with sharing class HealthCheckService {
 	 * What a finding puts between the job names it lists. A job name can hold a comma
 	 * ("Installment top up, 1:15 AM"), so a comma between them would run two jobs together.
 	 */
-	@NamespaceAccessible
 	public static final String JOB_SEPARATOR = '; ';
 
 	/**
 	 * A finding's words for a count: `one` when the count is exactly 1, so it never reads
 	 * "1 households have", and `many` otherwise, a count past a cap included.
 	 */
-	@NamespaceAccessible
 	public static String forCount(Integer count, String one, String many, List<Object> values) {
 		return String.format(count == 1 ? one : many, values);
 	}
@@ -140,6 +127,9 @@ public with sharing class HealthCheckService {
 		if (LayoutActivityActions.FIX_KEY.equals(fixKey)) {
 			return LayoutActivityActions.fixScope();
 		}
+		if (PublicSiteChecks.FIX_KEY.equals(fixKey)) {
+			return PublicSiteChecks.fixScope();
+		}
 		HealthCheckFixExtension owner = fixOwner(fixKey);
 		return owner == null ? null : owner.fixScope(fixKey);
 	}
@@ -152,9 +142,12 @@ public with sharing class HealthCheckService {
 		if (String.isBlank(fixKey)) {
 			return null;
 		}
-		for (HealthCheckFixExtension fixer : HealthCheckExtensions.fixExtensions()) {
-			if (fixer.fixLabel(fixKey) != null) {
-				return fixer;
+		for (Object extension : ModuleExtensions.all(HealthCheckExtension.class)) {
+			if (extension instanceof HealthCheckFixExtension) {
+				HealthCheckFixExtension fixer = (HealthCheckFixExtension) extension;
+				if (fixer.fixLabel(fixKey) != null) {
+					return fixer;
+				}
 			}
 		}
 		return null;
@@ -166,14 +159,10 @@ public with sharing class HealthCheckService {
 	/** The page state parameter that tells the console which section to open. */
 	public static final String SECTION_STATE_PARAMETER = 'section';
 
-	@NamespaceAccessible
 	public static final String SECTION_GENERAL = 'General';
 	/** The People box of People and Households, where the way of belonging lives (P1). */
-	@NamespaceAccessible
 	public static final String SECTION_PEOPLE = SettingSections.PEOPLE;
-	@NamespaceAccessible
 	public static final String SECTION_ACCESS = 'Access';
-	@NamespaceAccessible
 	public static final String SECTION_AUTOMATION = 'Automation';
 
 	/**
@@ -181,15 +170,12 @@ public with sharing class HealthCheckService {
 	 * assigns) that mean "this person uses BarnCRM", and the permission set that means
 	 * "this person administers it". See packages/core/integration/c-07-c-11.permissions.md.
 	 */
-	@NamespaceAccessible
 	public static final String GROUP_ADMIN = 'BarnCRM_Admin_Group';
-	@NamespaceAccessible
 	public static final String PERMISSION_SET_ADMIN = 'BarnCRM_Admin';
-	@NamespaceAccessible
 	public static final Set<String> BARNCRM_GROUPS = new Set<String>{
 		GROUP_ADMIN,
-		'Fundraising_Staff',
-		'Program_Staff',
+		'Fundraising_Staff_Group',
+		'Team_Member',
 		'Read_Only'
 	};
 
@@ -197,7 +183,6 @@ public with sharing class HealthCheckService {
 	 * The packaged permission sets themselves. An administrator who assigned one of these
 	 * directly, rather than through a role, has still given that person the app.
 	 */
-	@NamespaceAccessible
 	public static final Set<String> BARNCRM_PERMISSION_SETS = new Set<String>{
 		PERMISSION_SET_ADMIN,
 		'BarnCRM_Staff',
@@ -219,7 +204,6 @@ public with sharing class HealthCheckService {
 	 * to throw. It proves that a logger that is itself broken still leaves the rest of the
 	 * report standing.
 	 */
-	@NamespaceAccessible
 	@TestVisible
 	public static Exception loggerFault;
 
@@ -228,7 +212,6 @@ public with sharing class HealthCheckService {
 	 * 100 queries, 7 of the 10 seconds of CPU, 40,000 of the 50,000 query rows. A test
 	 * lowers them.
 	 */
-	@NamespaceAccessible
 	@TestVisible
 	public static Integer queryBudget = 80;
 	@TestVisible
@@ -236,7 +219,7 @@ public with sharing class HealthCheckService {
 	@TestVisible
 	private static Integer rowBudget = 40000;
 
-	/** One thing Health Check has to say about this org. */
+	/** One thing Org Checkup has to say about this org. */
 	@NamespaceAccessible
 	public class Finding {
 		@AuraEnabled
@@ -308,22 +291,18 @@ public with sharing class HealthCheckService {
 			return fixTarget;
 		}
 
-		@NamespaceAccessible
 		public List<String> getFixScope() {
 			return fixScope;
 		}
 
-		@NamespaceAccessible
 		public String getTitle() {
 			return title;
 		}
 
-		@NamespaceAccessible
 		public String getCategory() {
 			return category;
 		}
 
-		@NamespaceAccessible
 		public List<Link> getLinks() {
 			return links;
 		}
@@ -364,16 +343,6 @@ public with sharing class HealthCheckService {
 		@AuraEnabled
 		public String orgShapeSummary;
 		@AuraEnabled
-		public String currentMode;
-		@AuraEnabled
-		public String currentModeLabel;
-		@AuraEnabled
-		public String recommendedMode;
-		@AuraEnabled
-		public String recommendedModeLabel;
-		@AuraEnabled
-		public Boolean modeNeedsAttention;
-		@AuraEnabled
 		public Boolean canManageSettings;
 
 		/**
@@ -400,60 +369,33 @@ public with sharing class HealthCheckService {
 		public Report() {
 			this.findings = new List<Finding>();
 			this.skippedChecks = new List<String>();
-			this.modeNeedsAttention = false;
 			this.canManageSettings = false;
 			this.settingsTabApiName = NamespaceUtil.qualify(SETTINGS_TAB);
 			this.sectionStateKey = NamespaceUtil.stateKey(SECTION_STATE_PARAMETER);
 		}
 
-		@NamespaceAccessible
 		public List<Finding> getFindings() {
 			return findings;
 		}
 
-		@NamespaceAccessible
 		public String getFixOutcome() {
 			return fixOutcome;
 		}
 
-		@NamespaceAccessible
 		public List<String> getSkippedChecks() {
 			return skippedChecks;
 		}
 
-		@NamespaceAccessible
 		public Boolean getCanManageSettings() {
 			return canManageSettings;
 		}
 
-		@NamespaceAccessible
 		public OrgShapeDetector.OrgShape getOrgShape() {
 			return orgShape;
 		}
 
-		@NamespaceAccessible
 		public String getOrgShapeSummary() {
 			return orgShapeSummary;
-		}
-
-		@NamespaceAccessible
-		public String getCurrentMode() {
-			return currentMode;
-		}
-
-		@NamespaceAccessible
-		public String getRecommendedMode() {
-			return recommendedMode;
-		}
-
-		@NamespaceAccessible
-		public String getRecommendedModeLabel() {
-			return recommendedModeLabel;
-		}
-
-		@NamespaceAccessible
-		public Boolean getModeNeedsAttention() {
-			return modeNeedsAttention;
 		}
 
 		/**
@@ -478,26 +420,11 @@ public with sharing class HealthCheckService {
 				when 'orgShapeSummary' {
 					orgShapeSummary = (String) value;
 				}
-				when 'currentMode' {
-					currentMode = (String) value;
-				}
-				when 'currentModeLabel' {
-					currentModeLabel = (String) value;
-				}
-				when 'recommendedMode' {
-					recommendedMode = (String) value;
-				}
-				when 'recommendedModeLabel' {
-					recommendedModeLabel = (String) value;
-				}
-				when 'modeNeedsAttention' {
-					modeNeedsAttention = (Boolean) value;
-				}
 				when 'fixOutcome' {
 					fixOutcome = (String) value;
 				}
 				when else {
-					throw new IllegalArgumentException('Unknown Health Check report field: ' + field);
+					throw new IllegalArgumentException('Unknown Org Checkup report field: ' + field);
 				}
 			}
 			return this;
@@ -513,14 +440,9 @@ public with sharing class HealthCheckService {
 		Finding run();
 	}
 
-	/**
-	 * Every finding of a full Health Check, or null when the Org Optimizer module, which holds
-	 * the runner, is not installed (`HealthCheckRun`). A null is never a clean org: the
-	 * caller says Health Check is not available.
-	 */
+	/** Every finding of a full Org Checkup, Core's checks and every installed module's. */
 	public static List<Finding> runInstalled() {
-		HealthCheckRun runner = (HealthCheckRun) ModuleExtensions.first(HealthCheckRun.class);
-		return runner == null ? null : runner.findings();
+		return HealthCheckRunner.run();
 	}
 
 	/**
@@ -545,13 +467,16 @@ public with sharing class HealthCheckService {
 	 * Findings a dependent package adds through `HealthCheckExtension`, isolated the same way a check that throws is: the rest of the report still
 	 * stands, and the failure is written to the Error Log rather than shown as this package's
 	 * own answer. An extension the run reaches near the limits is added to `skipped` instead;
-	 * `only`, when not null, limits the run to those keys.
+	 * `only`, when not null, limits the run to those keys. Each extension is keyed by the name
+	 * a failure of it is reported under (its module's catalog name in lower case:
+	 * `giving_extension`), so one that throws never hides another's.
 	 */
 	@NamespaceAccessible
 	public static List<Finding> extensionFindings(List<String> skipped, Set<String> only) {
 		List<Finding> all = new List<Finding>();
-		Map<String, HealthCheckExtension> byKey = HealthCheckExtensions.findAll();
-		for (String key : byKey.keySet()) {
+		Map<String, Object> byModule = ModuleExtensions.byModule(HealthCheckExtension.class);
+		for (String module : byModule.keySet()) {
+			String key = module.toLowerCase() + '_extension';
 			if (only != null && !only.contains(key)) {
 				continue;
 			}
@@ -560,7 +485,7 @@ public with sharing class HealthCheckService {
 				continue;
 			}
 			try {
-				List<Finding> extra = byKey.get(key).findings();
+				List<Finding> extra = ((HealthCheckExtension) byModule.get(module)).findings();
 				if (extra != null) {
 					all.addAll(extra);
 				}
@@ -602,25 +527,8 @@ public with sharing class HealthCheckService {
 	}
 
 	/**
-	 * A mode's name as an administrator sees it.
-	 */
-	@NamespaceAccessible
-	public static String modeLabel(String mode) {
-		if (CoexistenceService.MODE_NONPROFIT_CLOUD.equals(mode)) {
-			return System.Label.Core_CoexistenceMode_NonprofitCloud;
-		}
-		if (CoexistenceService.MODE_NPSP.equals(mode)) {
-			return System.Label.Core_CoexistenceMode_Npsp;
-		}
-		if (CoexistenceService.MODE_STANDALONE.equals(mode)) {
-			return System.Label.Core_CoexistenceMode_Standalone;
-		}
-		return System.Label.Core_CoexistenceMode_Unset;
-	}
-
-	/**
 	 * Write one failure to the Error Log without ever letting the writing of it become a
-	 * second failure. Canonical model A failure to log is swallowed rather than masking
+	 * second failure. A failure to log is swallowed rather than masking
 	 * the original error.
 	 */
 	private static void logQuietly(Exception e) {

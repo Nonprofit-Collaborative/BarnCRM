@@ -1,14 +1,14 @@
 /**
  * Webhooks in and data sent back, outside the receiver (F4, F13): the trigger and its reply on save, the token kept only as
- * its hash, the Webhook card for admins and viewers, the guest permission set, Health Check's
- * guest access, and every address read from data held to the connection's host (fetch back and
- * Send to Webhook callbacks).
+ * its hash, the Webhook card for admins and viewers, the guest permission set, what Core's Site
+ * check in Org Checkup is told, and every address read from data held to the connection's host
+ * (fetch back and Send to Webhook callbacks).
  */
 @IsTest(
 	testFor='ApexClass:ConnectorWebhooks, ApexClass:ConnectorWebhooksController, ApexClass:ConnectorRecipeDocument, ApexClass:ConnectorStepRunner'
 )
 private class ConnectorWebhooksTest {
-	private static final String VIEWER_SET = 'Connector_Viewer';
+	private static final String VIEWER_SET = 'Integration_Builder_Viewer';
 	private static final String BASE = 'https://api.example.com/v3';
 
 	@TestSetup
@@ -138,15 +138,13 @@ private class ConnectorWebhooksTest {
 	@IsTest
 	static void aNewTokenIsShownOnceAndKeptOnlyAsItsHash() {
 		System.runAs(admin()) {
-			Connector_Recipe__c recipe = ConnectorRecipeTestData.recipe(
+			Integration_Builder_Recipe__c recipe = ConnectorRecipeTestData.recipe(
 				'Gifts In',
 				webhookDocument('{}', STOP),
 				true,
 				ConnectorRecipes.RUN_AS_AUTOMATION
 			);
-			ConnectorWebhooks.testSites = new List<ConnectorWebhooks.SiteInfo>{
-				site('Giving', 'https://give.example.org')
-			};
+			PublicSites.setSitesForTest(new List<PublicSites.SiteInfo>{ site('Giving', 'https://give.example.org') });
 
 			Test.startTest();
 			ConnectorWebhooks.View made = ConnectorWebhooksController.newWebhookToken(recipe.Id);
@@ -163,9 +161,9 @@ private class ConnectorWebhooksTest {
 				'The receiver address, under the namespace once managed.'
 			);
 			Assert.areEqual('X-BarnCRM-Token', later.header);
-			Connector_Recipe__c stored = [
+			Integration_Builder_Recipe__c stored = [
 				SELECT Webhook_Token_Hash__c
-				FROM Connector_Recipe__c
+				FROM Integration_Builder_Recipe__c
 				WHERE Id = :recipe.Id
 				WITH SYSTEM_MODE
 			];
@@ -177,13 +175,13 @@ private class ConnectorWebhooksTest {
 	@IsTest
 	static void theHourlyCapIsSavedWithinItsRange() {
 		System.runAs(admin()) {
-			Connector_Recipe__c recipe = ConnectorRecipeTestData.recipe(
+			Integration_Builder_Recipe__c recipe = ConnectorRecipeTestData.recipe(
 				'Capped',
 				webhookDocument('{}', STOP),
 				true,
 				ConnectorRecipes.RUN_AS_AUTOMATION
 			);
-			ConnectorWebhooks.testSites = new List<ConnectorWebhooks.SiteInfo>();
+			PublicSites.setSitesForTest(new List<PublicSites.SiteInfo>());
 
 			Assert.areEqual(1200, ConnectorWebhooksController.saveWebhookCap(recipe.Id, 1200).hourlyCap);
 			try {
@@ -197,7 +195,7 @@ private class ConnectorWebhooksTest {
 
 	@IsTest
 	static void aViewerSeesTheCardButCannotMakeAToken() {
-		Connector_Recipe__c recipe;
+		Integration_Builder_Recipe__c recipe;
 		System.runAs(admin()) {
 			recipe = ConnectorRecipeTestData.recipe(
 				'Read Only',
@@ -207,7 +205,7 @@ private class ConnectorWebhooksTest {
 			);
 		}
 		System.runAs(TestUsers.standardUserWith('Sam', new List<String>{ VIEWER_SET })) {
-			ConnectorWebhooks.testSites = new List<ConnectorWebhooks.SiteInfo>();
+			PublicSites.setSitesForTest(new List<PublicSites.SiteInfo>());
 			Assert.isFalse(ConnectorWebhooksController.getWebhook(recipe.Id).hasToken);
 			try {
 				ConnectorWebhooksController.newWebhookToken(recipe.Id);
@@ -219,7 +217,7 @@ private class ConnectorWebhooksTest {
 	}
 
 	// ---------------------------------------------------------------------------------------
-	// The guest permission set and Health Check
+	// The guest permission set and Org Checkup
 	// ---------------------------------------------------------------------------------------
 
 	@IsTest
@@ -256,7 +254,7 @@ private class ConnectorWebhooksTest {
 				WHERE ParentId = :guest.Id
 				WITH SYSTEM_MODE
 			]) {
-				objects.add(row.SobjectType.substringAfter('Connector_'));
+				objects.add(row.SobjectType.substringAfter('Integration_Builder_'));
 				Assert.isTrue(row.PermissionsCreate, 'Create on the start event (Read comes with it).');
 				Assert.isFalse(row.PermissionsEdit || row.PermissionsDelete, 'Nothing else.');
 				Assert.isTrue(row.SobjectType.endsWith('__e'), 'Platform events only: ' + row.SobjectType);
@@ -271,12 +269,13 @@ private class ConnectorWebhooksTest {
 	}
 
 	@IsTest
-	static void healthCheckOffersGuestAccessOnlyWhileARecipeReceivesWebhooks() {
+	static void theSiteCheckIsAskedForOnlyWhileARecipeReceivesWebhooks() {
 		System.runAs(admin()) {
-			ConnectorWebhooks.testSites = new List<ConnectorWebhooks.SiteInfo>();
-			Assert.isTrue(ConnectorWebhooks.findings().isEmpty(), 'No webhook recipe, nothing to say.');
+			ConnectorHealthCheckExtension extension = new ConnectorHealthCheckExtension();
+			Assert.isFalse(extension.servesPublicPages(), 'No webhook recipe, no Site needed.');
+			Assert.areEqual(ConnectorWebhooks.GUEST_SET, extension.guestPermissionSet());
 
-			Connector_Recipe__c recipe = ConnectorRecipeTestData.recipe(
+			Integration_Builder_Recipe__c recipe = ConnectorRecipeTestData.recipe(
 				'Hooked',
 				webhookDocument('{}', STOP),
 				true,
@@ -285,20 +284,7 @@ private class ConnectorWebhooksTest {
 			recipe.Trigger_Kind__c = ConnectorWebhooks.WEBHOOK;
 			update as system recipe;
 
-			List<HealthCheckService.Finding> found = ConnectorWebhooks.findings();
-			Assert.areEqual(1, found.size(), 'No Site.');
-			Assert.areEqual('connector_webhook_no_site', found[0].getKey());
-
-			ConnectorWebhooks.SiteInfo giving = site('Giving', 'https://give.example.org');
-			giving.guestUserId = UserInfo.getUserId();
-			ConnectorWebhooks.testSites = new List<ConnectorWebhooks.SiteInfo>{ giving };
-			ConnectorHealthCheckExtension extension = new ConnectorHealthCheckExtension();
-			Assert.areEqual(new List<String>{ 'Giving' }, extension.fixScope(ConnectorWebhooks.FIX_GUEST));
-			Assert.areEqual(
-				BarnHelp.text('Connector', 'Connector_Health_WebhookGuest_Fix'),
-				extension.fixLabel(ConnectorWebhooks.FIX_GUEST)
-			);
-			Assert.isNull(extension.fixScope('another_key'), 'Other keys are not ours.');
+			Assert.isTrue(extension.servesPublicPages(), 'A published webhook recipe needs a Site.');
 		}
 	}
 
@@ -368,13 +354,13 @@ private class ConnectorWebhooksTest {
 				'[{"id":"fetch","kind":"callApp","connection":"' +
 				ConnectorRecipeTestData.CONNECTION +
 				'","method":"GET","path":"","urlFrom":"trigger.api_url"}]';
-			Connector_Recipe__c recipe = ConnectorRecipeTestData.recipe(
+			Integration_Builder_Recipe__c recipe = ConnectorRecipeTestData.recipe(
 				'Fetch Back',
 				ConnectorRecipeTestData.document(steps),
 				true,
 				ConnectorRecipes.RUN_AS_AUTOMATION
 			);
-			Connector_Run__c run = ConnectorRecipeTestData.queuedRun(
+			Integration_Builder_Run__c run = ConnectorRecipeTestData.queuedRun(
 				recipe,
 				'{"api_url":"https://api.example.com/v3/orders/7/?expand=attendees"}',
 				false
@@ -383,7 +369,7 @@ private class ConnectorWebhooksTest {
 			Test.setMock(HttpCalloutMock.class, app);
 
 			Test.startTest();
-			Connector_Run__c done = ConnectorRecipeTestData.runAll(run.Id);
+			Integration_Builder_Run__c done = ConnectorRecipeTestData.runAll(run.Id);
 			Test.stopTest();
 
 			Assert.areEqual(ConnectorRunStore.SUCCEEDED, done.Status__c, 'Message: ' + done.Error_Message__c);
@@ -405,7 +391,7 @@ private class ConnectorWebhooksTest {
 				'[{"id":"reply","kind":"sendWebhook","connection":"' +
 				ConnectorRecipeTestData.CONNECTION +
 				'","urlFrom":"trigger.response_url"}]';
-			Connector_Recipe__c recipe = ConnectorRecipeTestData.recipe(
+			Integration_Builder_Recipe__c recipe = ConnectorRecipeTestData.recipe(
 				'Callback',
 				ConnectorRecipeTestData.document(steps),
 				true,
@@ -430,9 +416,9 @@ private class ConnectorWebhooksTest {
 			);
 			Test.stopTest();
 
-			for (Connector_Run__c run : [
+			for (Integration_Builder_Run__c run : [
 				SELECT Status__c, Error_Message__c
-				FROM Connector_Run__c
+				FROM Integration_Builder_Run__c
 				WHERE Id IN :runIds
 				WITH SYSTEM_MODE
 			]) {
@@ -456,18 +442,18 @@ private class ConnectorWebhooksTest {
 				'","bodyInput":"trigger","success":[200]}]';
 			Map<String, Object> document = ConnectorRecipeDocument.parse(ConnectorRecipeTestData.document(steps));
 			Assert.areEqual(new List<String>(), ConnectorRecipeDocument.problems(document), 'A blank path is allowed.');
-			Connector_Recipe__c recipe = ConnectorRecipeTestData.recipe(
+			Integration_Builder_Recipe__c recipe = ConnectorRecipeTestData.recipe(
 				'Tell Slack',
 				JSON.serialize(document),
 				true,
 				ConnectorRecipes.RUN_AS_AUTOMATION
 			);
-			Connector_Run__c run = ConnectorRecipeTestData.queuedRun(recipe, '{"last":"Lovelace"}', false);
+			Integration_Builder_Run__c run = ConnectorRecipeTestData.queuedRun(recipe, '{"last":"Lovelace"}', false);
 			ConnectorRecipeTestData.App app = new ConnectorRecipeTestData.App(200, 'ok');
 			Test.setMock(HttpCalloutMock.class, app);
 
 			Test.startTest();
-			Connector_Run__c done = ConnectorRecipeTestData.runAll(run.Id);
+			Integration_Builder_Run__c done = ConnectorRecipeTestData.runAll(run.Id);
 			Test.stopTest();
 
 			Assert.areEqual(ConnectorRunStore.SUCCEEDED, done.Status__c, 'Message: ' + done.Error_Message__c);
@@ -588,18 +574,25 @@ private class ConnectorWebhooksTest {
 		Assert.isTrue(Pattern.matches('[0-9a-f]{20}', first));
 		Assert.areNotEqual(first, second);
 		Assert.areEqual(500, ConnectorWebhooks.hourlyCap(null));
-		Assert.areEqual(500, ConnectorWebhooks.hourlyCap(new Connector_Recipe__c(Webhook_Hourly_Cap__c = 0)));
-		Assert.areEqual(500, ConnectorWebhooks.hourlyCap(new Connector_Recipe__c(Webhook_Hourly_Cap__c = 5001)));
-		Assert.areEqual(5000, ConnectorWebhooks.hourlyCap(new Connector_Recipe__c(Webhook_Hourly_Cap__c = 5000)));
+		Assert.areEqual(500, ConnectorWebhooks.hourlyCap(new Integration_Builder_Recipe__c(Webhook_Hourly_Cap__c = 0)));
+		Assert.areEqual(
+			500,
+			ConnectorWebhooks.hourlyCap(new Integration_Builder_Recipe__c(Webhook_Hourly_Cap__c = 5001))
+		);
+		Assert.areEqual(
+			5000,
+			ConnectorWebhooks.hourlyCap(new Integration_Builder_Recipe__c(Webhook_Hourly_Cap__c = 5000))
+		);
 	}
 
 	@IsTest
 	static void aRecipeThatIsGoneHasNoWebhookCardTokenOrCap() {
 		Id gone = Id.valueOf(
-			Connector_Recipe__c.SObjectType.getDescribe(SObjectDescribeOptions.DEFERRED).getKeyPrefix() + '000000000001'
+			Integration_Builder_Recipe__c.SObjectType.getDescribe(SObjectDescribeOptions.DEFERRED).getKeyPrefix() +
+			'000000000001'
 		);
 		System.runAs(admin()) {
-			ConnectorWebhooks.testSites = new List<ConnectorWebhooks.SiteInfo>();
+			PublicSites.setSitesForTest(new List<PublicSites.SiteInfo>());
 			Integer refused = 0;
 			String goneText = BarnHelp.text('Connector', 'Connector_Recipe_ErrorGone');
 			try {
@@ -625,22 +618,6 @@ private class ConnectorWebhooksTest {
 	}
 
 	@IsTest
-	static void theOrgsRealSitesAreListedWithTheirAddressesAndAGuestCheckNamesOnlyThem() {
-		System.runAs(admin()) {
-			List<ConnectorWebhooks.SiteInfo> listed = ConnectorWebhooks.sites();
-			List<String> unguarded = ConnectorWebhooks.sitesWithoutGuestAccess();
-
-			Assert.isNotNull(listed, 'A list, empty when the org has no active Site.');
-			Set<String> names = new Set<String>();
-			for (ConnectorWebhooks.SiteInfo info : listed) {
-				names.add(info.name);
-				Assert.isTrue(info.url == null || !info.url.endsWith('/'), 'An address has no trailing slash.');
-			}
-			Assert.isTrue(names.containsAll(unguarded), 'Only listed Sites can lack guest access.');
-		}
-	}
-
-	@IsTest
 	static void anAddressIsRefusedWhenTheConnectionHasNoNamedCredentialToHoldItTo() {
 		System.runAs(admin()) {
 			String refusal = BarnHelp.text('Connector', 'Connector_Run_ErrorDataAddress');
@@ -657,70 +634,8 @@ private class ConnectorWebhooksTest {
 		}
 	}
 
-	@IsTest
-	static void healthCheckNamesASiteWhoseGuestLacksTheReceiverAndLeavesOnesThatHoldIt() {
-		User bare = TestUsers.standardUser('GuestBare');
-		User covered = TestUsers.standardUserWith('GuestCovered', new List<String>{ ConnectorWebhooks.GUEST_SET });
-		System.runAs(admin()) {
-			Connector_Recipe__c recipe = ConnectorRecipeTestData.recipe(
-				'Hooked',
-				webhookDocument('{}', STOP),
-				true,
-				ConnectorRecipes.RUN_AS_AUTOMATION
-			);
-			recipe.Trigger_Kind__c = ConnectorWebhooks.WEBHOOK;
-			update as system recipe;
-			ConnectorWebhooks.SiteInfo open = site('Open Site', 'https://open.example.org');
-			open.guestUserId = bare.Id;
-			ConnectorWebhooks.SiteInfo ready = site('Ready Site', 'https://ready.example.org');
-			ready.guestUserId = covered.Id;
-			ConnectorWebhooks.testSites = new List<ConnectorWebhooks.SiteInfo>{ open, ready };
-
-			List<HealthCheckService.Finding> found = ConnectorWebhooks.findings();
-
-			Assert.areEqual(1, found.size());
-			Assert.areEqual(ConnectorWebhooks.FIX_GUEST, found[0].getKey());
-			Assert.isTrue(found[0].getDetail().contains('Open Site'), 'The Site without access is named.');
-			Assert.isFalse(found[0].getDetail().contains('Ready Site'), 'One that holds the set is not.');
-			Assert.areEqual(new List<String>{ 'Open Site' }, ConnectorWebhooks.sitesWithoutGuestAccess());
-		}
-	}
-
-	@IsTest
-	static void theFixGivesTheReceiversSetToTheNamedSitesGuestsOnly() {
-		User named = TestUsers.standardUser('GuestNamed');
-		User other = TestUsers.standardUser('GuestOther');
-		// The fix assigns as the viewer, so it needs the Assign Permission Sets an admin's own
-		// profile gives in a customer org.
-		User dana = TestUsers.grantAccess(admin(), new List<String>{ 'user:AssignPermissionSets' });
-		System.runAs(dana) {
-			ConnectorWebhooks.SiteInfo first = site('Named Site', 'https://named.example.org');
-			first.guestUserId = named.Id;
-			ConnectorWebhooks.SiteInfo second = site('Other Site', 'https://other.example.org');
-			second.guestUserId = other.Id;
-			ConnectorWebhooks.SiteInfo noGuest = site('Guestless Site', 'https://none.example.org');
-			ConnectorWebhooks.testSites = new List<ConnectorWebhooks.SiteInfo>{ first, second, noGuest };
-
-			Test.startTest();
-			String done = ConnectorWebhooks.grantGuestAccess(new List<String>{ 'Named Site', 'Guestless Site' });
-			Test.stopTest();
-
-			Assert.isTrue(done.contains('Named Site'), 'The message names what was done.');
-			Assert.areEqual(new List<String>{ 'Other Site' }, ConnectorWebhooks.sitesWithoutGuestAccess());
-			Assert.areEqual(
-				1,
-				[
-					SELECT COUNT()
-					FROM PermissionSetAssignment
-					WHERE AssigneeId = :named.Id AND PermissionSet.Name = :ConnectorWebhooks.GUEST_SET
-					WITH SYSTEM_MODE
-				]
-			);
-		}
-	}
-
-	private static ConnectorWebhooks.SiteInfo site(String name, String url) {
-		ConnectorWebhooks.SiteInfo info = new ConnectorWebhooks.SiteInfo();
+	private static PublicSites.SiteInfo site(String name, String url) {
+		PublicSites.SiteInfo info = new PublicSites.SiteInfo();
 		info.name = name;
 		info.url = url;
 		return info;

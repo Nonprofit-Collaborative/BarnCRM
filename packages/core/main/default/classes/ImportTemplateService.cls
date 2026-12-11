@@ -337,7 +337,7 @@ public with sharing class ImportTemplateService {
 	 * Creates an `Import_Template__c` for every shipped default this org does not have yet,
 	 * and returns how many were created. Safe to call repeatedly: a template is matched by its
 	 * key, so one already here, edited or not, is left as it is. Called when the wizard opens
-	 * with no templates and from Health Check's Restore; install and upgrade use
+	 * with no templates and from Org Checkup's Restore; install and upgrade use
 	 * `materializeDefaultsDuringInstall`.
 	 */
 	@NamespaceAccessible
@@ -362,7 +362,7 @@ public with sharing class ImportTemplateService {
 	 *
 	 * The insert is in system mode: the post-install user holds no permission set, and every
 	 * value written comes from packaged custom metadata. Nothing throws:
-	 * an install must never fail over this, so a failure goes to the Error Log and Health Check
+	 * an install must never fail over this, so a failure goes to the Error Log and Org Checkup
 	 * still offers Restore.
 	 */
 	@NamespaceAccessible
@@ -447,7 +447,7 @@ public with sharing class ImportTemplateService {
 
 	/**
 	 * The names of the shipped templates this org does not have yet, without creating them, so
-	 * Health Check can say what restoring them would add.
+	 * Org Checkup can say what restoring them would add.
 	 */
 	@NamespaceAccessible
 	public static List<String> missingDefaultNames() {

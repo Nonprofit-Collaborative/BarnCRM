@@ -40,7 +40,7 @@ const POLL_INTERVAL_MS = 3000;
 const POLL_ATTEMPTS = 20;
 
 /**
- * Matching Logic on the Duplicate Matching tab (admin guide duplicates.md): each
+ * Matching Logic on the Duplicate Manager tab (admin guide duplicates.md): each
  * match source as a card with a one-line summary, an Active switch, its details on request,
  * and "Try a Value"; adding and editing happen in a modal (c-match-source-modal). Saving goes
  * through the custom metadata manager, which checks the source against the org, deploys it and

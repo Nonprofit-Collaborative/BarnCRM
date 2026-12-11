@@ -17,7 +17,6 @@ public class TestDataFactory {
 	public static void defaultSettings() {
 		putSettings(
 			new Map<String, Object>{
-				'Coexistence_Mode__c' => SettingsService.COEXISTENCE_MODE_DEFAULT,
 				'Household_Membership_Mode__c' => SettingsService.MEMBERSHIP_MODE_DEFAULT,
 				'Auto_Create_Households__c' => true,
 				'Delete_Empty_Households__c' => true,

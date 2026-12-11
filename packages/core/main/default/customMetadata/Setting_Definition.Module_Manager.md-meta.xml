@@ -11,6 +11,18 @@
     <value xsi:type="xsd:string">Modules</value>
   </values>
   <values>
+    <field>Group__c</field>
+    <value xsi:type="xsd:string">System</value>
+  </values>
+  <values>
+    <field>Section_Icon__c</field>
+    <value xsi:type="xsd:string">utility:apps</value>
+  </values>
+  <values>
+    <field>Section_Order__c</field>
+    <value xsi:type="xsd:double">10</value>
+  </values>
+  <values>
     <field>Module__c</field>
     <value xsi:type="xsd:string">Core</value>
   </values>

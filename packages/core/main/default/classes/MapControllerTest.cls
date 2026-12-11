@@ -11,7 +11,10 @@ private class MapControllerTest {
 	@TestSetup
 	static void setUp() {
 		System.runAs(TestUsers.admin()) {
-			TestDataFactory.createUser('Joel', new List<String>{ 'BarnCRM_Find_And_Export', 'BarnCRM_Bulk_Update' });
+			TestDataFactory.createUser(
+				'Joel',
+				new List<String>{ 'BarnCRM_Record_Finder_And_Export', 'BarnCRM_Bulk_Editor' }
+			);
 		}
 	}
 

@@ -46,14 +46,14 @@ private class PermissionSetSelectorTest {
 
 			Test.startTest();
 			List<PermissionSet> found = selector.selectPackagedByNames(
-				new Set<String>{ 'BarnCRM_Bulk_Update', 'No_Such_Permission_Set_Here' },
+				new Set<String>{ 'BarnCRM_Bulk_Editor', 'No_Such_Permission_Set_Here' },
 				namespacePrefix
 			);
 			List<PermissionSet> none = selector.selectPackagedByNames(new Set<String>(), namespacePrefix);
 			Test.stopTest();
 
 			Assert.areEqual(1, found.size(), 'Only the packaged set that exists should be found.');
-			Assert.areEqual('BarnCRM_Bulk_Update', found[0].Name, 'It should be the named set.');
+			Assert.areEqual('BarnCRM_Bulk_Editor', found[0].Name, 'It should be the named set.');
 			Assert.areEqual(0, none.size(), 'Asking for no names should return nothing.');
 		}
 	}

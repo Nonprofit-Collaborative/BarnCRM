@@ -1,5 +1,5 @@
 /**
- * Export Recipe, Import Recipe and template import on Super Connector (design Sections 3.6 and 3.8, F4, F7).
+ * Export Recipe, Import Recipe and template import on Integration Builder (design Sections 3.6 and 3.8, F4, F7).
  *
  * Nothing here stores anything. Export returns a file's text; import reads a file's text, checks
  * it as Save and Publish would, matches the maps, import templates and connections it names to
@@ -166,9 +166,9 @@ public with sharing class ConnectorRecipeFiles {
 	 */
 	public static String export(Id recipeId) {
 		ConnectorConnections.requireManager();
-		List<Connector_Recipe__c> rows = [
+		List<Integration_Builder_Recipe__c> rows = [
 			SELECT Name, Description__c, Definition_JSON__c, Draft_JSON__c
-			FROM Connector_Recipe__c
+			FROM Integration_Builder_Recipe__c
 			WHERE Id = :recipeId
 			WITH USER_MODE
 			LIMIT 1
@@ -176,7 +176,7 @@ public with sharing class ConnectorRecipeFiles {
 		if (rows.isEmpty()) {
 			throw new ConnectorConnections.ConnectorException(BarnHelp.text('Connector', 'Connector_Recipe_ErrorGone'));
 		}
-		Connector_Recipe__c row = rows[0];
+		Integration_Builder_Recipe__c row = rows[0];
 		Map<String, Object> document = ConnectorRecipeDocument.parse(
 			String.isBlank(row.Definition_JSON__c) ? row.Draft_JSON__c : row.Definition_JSON__c
 		);

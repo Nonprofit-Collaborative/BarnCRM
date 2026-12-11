@@ -138,7 +138,7 @@ class Lightning {
   }
 
   /**
-   * Opens a page inside an app: `/lightning/app/c__<App><path>`, for example `/n/Find`. Takes
+   * Opens a page inside an app: `/lightning/app/c__<App><path>`, for example `/n/Record_Finder`. Takes
    * the repository's names; the namespace, if the org has one, is added here.
    */
   async open(app, pagePath) {

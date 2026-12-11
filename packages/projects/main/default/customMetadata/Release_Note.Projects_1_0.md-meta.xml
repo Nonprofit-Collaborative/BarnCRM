@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Projects 1.0</label>
+    <protected>true</protected>
+    <values>
+        <field>Version__c</field>
+        <value xsi:type="xsd:string">1.0</value>
+    </values>
+    <values>
+        <field>Headline__c</field>
+        <value xsi:type="xsd:string">Plan and track projects, phases and tasks</value>
+    </values>
+    <values>
+        <field>Details__c</field>
+        <value xsi:type="xsd:string">Projects organizes work into phases and tasks, with templates for work you repeat.
+Time, assignments and budgets show who is doing what and what it costs.
+Health and status updates keep everyone informed.
+The Admin Guide page Projects has the steps.</value>
+    </values>
+    <values>
+        <field>Sort_Order__c</field>
+        <value xsi:type="xsd:double">10</value>
+    </values>
+    <values>
+        <field>Module__c</field>
+        <value xsi:type="xsd:string">Projects</value>
+    </values>
+</CustomMetadata>

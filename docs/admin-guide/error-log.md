@@ -17,16 +17,18 @@ something actually fails, so on a healthy organization the list is empty.
 
 You will find it in three places:
 
-- **The BarnCRM home page.** The **Errors to Review** tile shows a count of the new
-  errors waiting, and an **Open the Error Log** link that opens the list of new entries.
-  The tile shows the count only, not the entries. When some of those errors came from the
-  install or an upgrade (including a package's setup steps), a line under the count says how many ("Of the new errors above, 3
-  came from the install and upgrades"); that number is part of the count, not added to it.
-  Below it, the **Errors Logged by Day** report chart shows the Error and Critical entries of each of
-  the last 30 days, reviewed or not, so it can show entries while the tile reads 0, from the
-  **BarnCRM Admin** report folder (the **BarnCRM Error Logs** report type). Both show only to people with Manage BarnCRM Settings.
-- **The Org Optimizer tab, Errors section**, the home for working through errors (a link can
-  open it directly with `c__section=errors`; see [Org Optimizer](org-optimizer.md)). The
+- **The BarnCRM home page.** While there are new errors, the **Needs Attention** card has a
+  row that counts them ("4 new errors are waiting in the Error Log"), with an **Open the Error
+  Log** link that opens the list of new entries. The row shows the count only, not the
+  entries. When some of those errors came from the install or an upgrade (including a
+  package's setup steps), the row says how many ("3 of them came from the install and
+  upgrades"); that number is part of the count, not added to it. The row's **Open the Errors
+  Logged by Day Report** link opens the report of the Error and Critical entries of each of
+  the last 30 days, reviewed or not, from the **BarnCRM Admin** report folder (the **BarnCRM
+  Error Logs** report type). With no new errors there is no row. The card shows only to
+  people with Manage BarnCRM Settings.
+- **The Org Optimizer tab, Errors section**, the home for working through errors (see
+  [Org Optimizer](org-optimizer.md); it comes with BarnCRM Admin and Data Management). The
   **Error Log** card shows the count of new
   entries and the five most recent, each with its message and where it came from (and,
   when it happened more than once, how many times, for example "12 times"), an
@@ -38,7 +40,7 @@ You will find it in three places:
   it, filter it, and build reports on it like any other list in Salesforce. Its list views
   (**All Errors**, **My Error Log** and **New**) show each entry's **Occurrences**.
 
-Everyone with the BarnCRM Staff, BarnCRM Admin or BarnCRM Read Only role can read the
+Everyone with the BarnCRM Admin, Team Member or Read Only role can read the
 Error Log entries. Only the BarnCRM Admin role can change an entry's status, and only the BarnCRM Admin role sees an
 entry's **Technical detail**: the error Salesforce raised can repeat values from a record
 that a colleague's own access would not show them.
@@ -85,7 +87,7 @@ copy it yourself.
 
 ## The Error Digest Email
 
-If nobody opens the BarnCRM home page for a few days, nobody sees the tile. The error digest fixes that:
+If nobody opens the BarnCRM home page for a few days, nobody sees the Needs Attention card. The error digest fixes that:
 once a day (or once a week), BarnCRM emails a short summary of the new entries to the
 people who look after it. It is off until you switch it on.
 
@@ -116,24 +118,17 @@ administrator would otherwise have to go looking for:
 
 - any org limit at 80 percent or more (data and file storage, daily API requests, daily
   asynchronous Apex runs and single emails), each with its percentage;
-- BarnCRM data jobs (imports, Super Transformer runs, bulk deletes and their undos) that failed since the
+- BarnCRM data jobs (imports, Bulk Editor runs, bulk deletes and their undos) that failed since the
   last digest, up to ten, each with a link that opens it;
 - how many duplicate suggestions are waiting for review (counted only when the person who
-  scheduled the digest holds the BarnCRM Duplicate Review permission set);
-- how many Setup changes were kept (copied into the Setup Changes Log) this week, counted by
-  when each was kept, not when it was made, so a change copied late is counted once, in the
-  next digest (see [Setup Changes](setup-changes.md); counted only when the person who
-  scheduled the digest holds BarnCRM Admin, the only set that can read the log).
+  scheduled the digest holds the BarnCRM Duplicate Manager permission set).
 
 An email is sent when there are new Error Log entries or something to report; when there is
 neither, nothing is sent. With no new entries the subject reads **BarnCRM: Weekly Admin
 Summary**. Like the rest of the digest, it counts and names; it never copies record content.
-The summary is on by default for a weekly digest. To turn it off,
-clear **Weekly admin summary** on the same page; it then stays off through later upgrades. A daily digest never carries it. The setting reads: the weekly
-summary reports BarnCRM jobs that failed this week, how many Setup changes were kept this week,
-and two standing counts as they are when sent: org limits at 80 percent or more and duplicates
-waiting for review. If reading the admin summary fails, the failure is logged to the Error Log
-and the digest still goes, without the summary.
+The summary is on by default for a weekly digest; to turn it off, clear **Weekly admin
+summary** on the same page. A daily digest never carries it. If reading the admin summary
+fails, the failure is logged to the Error Log and the digest still goes, without the summary.
 
 ### Switch It On
 
@@ -168,11 +163,12 @@ fills your organization's data storage. BarnCRM deletes entries older than **180
 their status, every night in the Record Cleanup step of the nightly run (see
 [Nightly Jobs](nightly-jobs.md)).
 
-1. Open **BarnCRM Settings** and click **Error Log** in the left navigation.
+1. Open **BarnCRM Settings**, click **General** in the left navigation, and open the
+   **Limits and Retention** box at the bottom of the page.
 2. In **Days to keep Error Log entries**, type how many days to keep them, from 1 to
    3,650, or 0 to keep every entry forever. Click **Save**. The next night's run deletes
    anything older; nothing is deleted when you save.
-3. Make sure the nightly run is scheduled: Health Check lists it under **Nightly Jobs Are
+3. Make sure the nightly run is scheduled: Org Checkup lists it under **Nightly Jobs Are
    Not Scheduled** when it is not. Old entries are deleted whenever the nightly run runs,
    whether or not the daily digest is on.
 
@@ -183,8 +179,9 @@ an entry for longer, export the Error Log list or build a report on it before it
 
 Maria has heard from a colleague that "something did not save this morning."
 
-1. Open the **BarnCRM Console** app. On the home page, look at the **Errors to Review** tile. It
-   shows how many new errors there are, for example "3".
+1. Open the **BarnCRM Console** app. On the home page, look at the **Needs Attention** card. Its
+   errors row says how many new errors there are, for example "3 new errors are waiting in the
+   Error Log".
 2. Open the **Org Optimizer** tab and choose **Errors**. The **Error Log** card shows
    "3 new" and the five most recent entries. Each shows the message and where it came
    from, for example "Household naming".
@@ -198,12 +195,13 @@ Maria has heard from a colleague that "something did not save this morning."
 5. Do what it says on the record it names. The **Record reference** on the entry is the
    record involved, so you can open it and fix the data.
 6. Come back to the Error Log entry and set **Status** to **Resolved**, then save. It
-   drops out of the "New" count on the home page tile.
+   drops out of the "New" count on the home page.
 7. If you cannot fix an entry yourself, set **Status** to **Acknowledged** instead, so
    your colleagues know someone has seen it. To report it as a BarnCRM bug, click
    **Copy for Bug Report** on the card and paste the text into a new GitHub issue; it
    leaves out every name and value from your records.
-8. Go back to the home page. The **Errors to Review** count has gone down by one.
+8. Go back to the home page. The errors row on **Needs Attention** counts one fewer (and is
+   gone once nothing new is left).
 
 ## Common Mistakes
 
@@ -215,14 +213,14 @@ Maria has heard from a colleague that "something did not save this morning."
   sent. The panel's last run says so, and an entry appears in the Error Log (once, not
   every day). Whoever administers your Salesforce can change the setting.
 - **Deactivating the person who scheduled the digest.** The digest runs as that person, so
-  it stops. Health Check warns when a scheduled digest has not run for two days: open the
+  it stops. Org Checkup warns when a scheduled digest has not run for two days: open the
   Error Log section of BarnCRM Settings, click **Stop Daily Run**, then **Schedule Daily Run** again as
   yourself.
 - **Marking entries Acknowledged and expecting them in the digest.** The digest counts only
   entries that are still New, because those are the ones nobody has looked at.
 - **Deleting entries to clear the list.** Use the status instead. Marking something
   Resolved keeps the history, which is what you want the next time the same thing happens,
-  and it keeps the tile count accurate either way.
+  and it keeps the home page count accurate either way.
 - **Reading the technical detail first.** The message at the top is the one written for
   you. The technical detail underneath is for a bug report on GitHub (see [SUPPORT.md](../../SUPPORT.md);
   **Copy for Bug Report** copies it with names, emails and amounts already removed), and it will not tell you

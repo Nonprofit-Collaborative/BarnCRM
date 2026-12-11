@@ -1,5 +1,5 @@
 /**
- * BarnCRM Connector's checks in Health Check (through Core's extension seam). Core finds this class by name
+ * BarnCRM Integration Builder's checks in Org Checkup (through Core's extension seam). Core finds this class by name
  * (the module catalog's `Extensions__c`). Asked only while the module is on, of a viewer
  * who may manage settings:
  * - connections whose callouts are still off in Setup (warning);
@@ -9,35 +9,33 @@
  *   F12);
  * - recipes that run as System, with who chose it and when (info);
  * - Active BarnCRM Automation recipes while Recipe Access was never saved (warning);
- * - the clock checks (`ConnectorClockChecks`);
- * - while a recipe receives webhooks: no active Site, and Site guest users without
- *   `Connector_Webhook_Guest` (fix: assign it) (`ConnectorWebhooks`).
+ * - the clock checks (`ConnectorClockChecks`).
+ *
+ * The Site webhooks arrive on (an active Site, and its guest user's `Integration_Builder_Webhook_Guest`) is
+ * Core's one check for every public feature: this class tells Core, through
+ * `PublicSiteExtension`, while a recipe receives webhooks (`ConnectorWebhooks.receivesWebhooks`).
  *
  * `@NamespaceAccessible`, public, with a public no-argument constructor, because Core resolves it
  * with `Type.forName`.
  */
 @NamespaceAccessible
-public with sharing class ConnectorHealthCheckExtension implements HealthCheckExtension, HealthCheckFixExtension {
+public with sharing class ConnectorHealthCheckExtension implements HealthCheckExtension, PublicSiteExtension {
 	private static final String MODULE = ConnectorConnections.MODULE;
 	private static final Integer REPLACED_DAYS = 7;
 
 	@NamespaceAccessible
 	public ConnectorHealthCheckExtension() {
-		// Built by name from Core (HealthCheckExtensions), so it needs a public constructor.
+		// Built by name from Core (ModuleExtensions), so it needs a public constructor.
 	}
 
-	public List<String> fixScope(String fixKey) {
-		return fixKey == ConnectorWebhooks.FIX_GUEST ? ConnectorWebhooks.sitesWithoutGuestAccess() : null;
+	/** The webhook receiver's guest permission set, for Core's Site check. */
+	public String guestPermissionSet() {
+		return ConnectorWebhooks.GUEST_SET;
 	}
 
-	public String fixLabel(String fixKey) {
-		return fixKey == ConnectorWebhooks.FIX_GUEST
-			? BarnHelp.text('Connector', 'Connector_Health_WebhookGuest_Fix')
-			: null;
-	}
-
-	public String runFix(String fixKey, List<String> scope) {
-		return fixKey == ConnectorWebhooks.FIX_GUEST ? ConnectorWebhooks.grantGuestAccess(scope) : null;
+	/** True while a published recipe receives webhooks. */
+	public Boolean servesPublicPages() {
+		return ConnectorWebhooks.receivesWebhooks();
 	}
 
 	public List<HealthCheckService.Finding> findings() {
@@ -113,7 +111,6 @@ public with sharing class ConnectorHealthCheckExtension implements HealthCheckEx
 			}
 			found.addAll(recipeFindings());
 			found.addAll(ConnectorClockChecks.findings());
-			found.addAll(ConnectorWebhooks.findings());
 		} catch (Exception e) {
 			found.add(HealthCheckService.checkFailed('connector', e));
 		}
@@ -129,9 +126,9 @@ public with sharing class ConnectorHealthCheckExtension implements HealthCheckEx
 		List<HealthCheckService.Finding> found = new List<HealthCheckService.Finding>();
 		List<String> systemRecipes = new List<String>();
 		Integer automationActive = 0;
-		for (Connector_Recipe__c recipe : [
+		for (Integration_Builder_Recipe__c recipe : [
 			SELECT Name, Status__c, Run_As__c, Run_As_Chosen_By__r.Name, Run_As_Chosen_At__c
-			FROM Connector_Recipe__c
+			FROM Integration_Builder_Recipe__c
 			WHERE Run_As__c = :ConnectorRecipes.RUN_AS_SYSTEM OR Status__c = :ConnectorRunStore.ACTIVE
 			WITH SYSTEM_MODE
 			ORDER BY Name

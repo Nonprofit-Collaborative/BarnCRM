@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """generate-sample-data.py
 
-Generates the sample data set and writes it as the JSON body of the two
+Generates the sample data set and writes it as the JSON body of the three
 static resources the sample data loaders read.
 
 Core (SampleData): 200 realistic, diverse US households (440 contacts), 25
@@ -13,22 +13,30 @@ allocations, pledges and recurring commitments, hand-entered soft credits, and
 tributes. Its dates are day offsets from the day the set is loaded rather than
 fixed dates, so a set loaded next year still has a gift this year.
 
+Volunteers (VolunteersSampleData): jobs, skills, a recurring schedule, shifts,
+sign-ups, hours and requirements for the first 24 of Core's sample people.
+
+Giving and Volunteers are written in the module file format Core's
+SampleDataFile loads (data/sample/README.md, "Module files").
+
 Python 3 standard library only. Deterministic: fixed random seeds mean the
 output is byte-identical across runs and across machines, so the generated
 static resources can be regenerated and diffed in code review.
 
 Usage:
-    python3 scripts/data/generate-sample-data.py
+    python3 scripts/data/generate-sample-data.py [output root]
 
-Writes:
-    packages/sampledata/main/default/staticresources/SampleData.json
-    packages/giving/main/default/staticresources/GivingSampleData.json
+Writes (under the output root instead of the repository when one is given):
+    packages/core/main/default/staticresources/SampleData.json
+    packages/nonprofit/main/default/staticresources/GivingSampleData.json
+    packages/nonprofit/main/default/staticresources/VolunteersSampleData.json
 
 See data/sample/README.md for the JSON structure and regeneration notes.
 """
 
 import json
 import random
+import sys
 from pathlib import Path
 
 SEED = 20260907
@@ -38,7 +46,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 OUTPUT_PATH = (
     REPO_ROOT
     / "packages"
-    / "sampledata"
+    / "core"
     / "main"
     / "default"
     / "staticresources"
@@ -47,12 +55,13 @@ OUTPUT_PATH = (
 GIVING_OUTPUT_PATH = (
     REPO_ROOT
     / "packages"
-    / "giving"
+    / "nonprofit"
     / "main"
     / "default"
     / "staticresources"
     / "GivingSampleData.json"
 )
+VOLUNTEERS_OUTPUT_PATH = GIVING_OUTPUT_PATH.parent / "VolunteersSampleData.json"
 
 # ---------------------------------------------------------------------------
 # Name and address pools. Deliberately diverse: Hispanic, East Asian, South
@@ -1027,9 +1036,9 @@ DONOR_PROFILE_WEIGHTS = [
 
 HISTORY_DAYS = 3 * 365
 
-# Sized so the whole set stays inside the one transaction the remove action runs
-# in: see the counts in docs/admin-guide/sample-data.md and the note on limits in
-# GivingSampleDataLoader.
+# Sized so each chunk of the set (GIFT_CHUNK gifts, ALLOCATION_CHUNK allocations)
+# stays inside one transaction's limits: see the counts in
+# docs/admin-guide/sample-data.md.
 RECURRING_COMMITMENT_COUNT = 14
 PLEDGE_COMMITMENT_COUNT = 10
 MAX_RECURRING_START_DAYS = 480
@@ -1672,6 +1681,445 @@ def build_giving(rng, households, organizations):
     }
 
 
+# ---------------------------------------------------------------------------
+# Module files. Giving and Volunteers ship in the module file format Core's
+# SampleDataFile loads (see its class header and data/sample/README.md): steps of
+# records by field API name, values that point at other records, and the module
+# hook actions (GivingSampleDataHooks, VolunteersSampleDataHooks) for what a field
+# value cannot say.
+
+FLAGGED = "Sample_Data__c = TRUE"
+GIFT_CHUNK = 100
+ALLOCATION_CHUNK = 200
+
+
+def days(offset, **extra):
+    """A date value: today moved by `offset` days (negative is in the past)."""
+    value = {"days": offset}
+    value.update(extra)
+    return value
+
+
+def donor_fields(key, contact_field, account_field):
+    """A person key (H001-1) names a contact; any other (O005) an account."""
+    if "-" in key:
+        return {contact_field: {"sample": key}}
+    return {account_field: {"sample": key}}
+
+
+def optional_ref(key):
+    return None if key is None else {"ref": key, "optional": True}
+
+
+def optional_sample(key):
+    return None if key is None else {"sample": key, "optional": True}
+
+
+def days_or_none(offset_ago):
+    return None if offset_ago is None else days(-offset_ago)
+
+
+def record(**fields):
+    """A record without the fields the source left empty."""
+    return {name: value for name, value in fields.items() if value is not None}
+
+
+def giving_gift(gift):
+    acknowledged = gift["acknowledgmentStatus"] == "Acknowledged"
+    original = gift.get("originalGift")
+    fields = record(
+        key=gift["key"],
+        Sample_Data__c=True,
+        External_Id__c="SAMPLE-" + gift["key"],
+        Gift_Date__c=days(-gift["daysAgo"]),
+        Amount__c=gift["amount"],
+        Type__c=gift["type"],
+        Status__c=gift["status"],
+        Acknowledgment_Status__c=gift["acknowledgmentStatus"],
+        Acknowledgment_Date__c=days(-gift["daysAgo"] + 4) if acknowledged else None,
+        Payment_Reference__c=gift.get("paymentReference"),
+        Appeal__c=optional_ref(gift.get("appeal")),
+        Commitment__c=optional_ref(gift.get("commitment")),
+        In_Kind_Description__c=gift.get("inKindDescription"),
+        Fair_Market_Value__c=gift.get("fairMarketValue"),
+        Refund_Reason__c=gift.get("refundReason"),
+        Original_Gift__c=None if original is None else {"ref": original},
+        Matched_Gift__c=optional_ref(gift.get("matchedGift")),
+        Stock_Symbol__c=gift.get("stockSymbol"),
+        Stock_Shares__c=gift.get("stockShares"),
+        Gift_Source__c=gift.get("giftSource"),
+        Gift_Source_Name__c=gift.get("giftSourceName"),
+    )
+    fields.update(donor_fields(gift["donor"], "Donor_Contact__c", "Donor_Account__c"))
+    return fields
+
+
+def giving_appeal(row):
+    return record(
+        key=row["key"],
+        Sample_Data__c=True,
+        Name=row["name"],
+        Description__c=row["description"],
+        Goal__c=row["goal"],
+        Cost__c=row["cost"],
+        Start_Date__c=days(-row["startDaysAgo"]),
+        End_Date__c=days_or_none(row["endDaysAgo"]),
+        Active__c=row["active"],
+        Parent_Appeal__c=None if row["parent"] is None else {"ref": row["parent"]},
+    )
+
+
+def giving_commitment(row):
+    fields = record(
+        key=row["key"],
+        Sample_Data__c=True,
+        Type__c=row["type"],
+        Frequency__c=row["frequency"],
+        Amount__c=row["amount"],
+        Expected_Total__c=row["expectedTotal"],
+        Payments_Planned__c=row["installmentsPlanned"],
+        Start_Date__c=days(-row["startDaysAgo"]),
+        End_Date__c=days_or_none(row["endDaysAgo"]),
+        Day_of_Month__c=row["dayOfMonth"],
+        Status__c=row["status"],
+        Fund__c=optional_ref(row["fund"]),
+        Appeal__c=optional_ref(row["appeal"]),
+    )
+    fields.update(donor_fields(row["donor"], "Donor_Contact__c", "Donor_Account__c"))
+    return fields
+
+
+def giving_ask(row):
+    """An ask; its stage is the org's own spelling of the packaged stage (askStage)."""
+    fields = record(
+        key=row["key"],
+        Sample_Data__c=True,
+        Stage__c={"hook": "askStage", "input": row["stage"], "optional": True},
+        Outcome__c=row["outcome"],
+        Amount__c=row["amount"],
+        Target_Date__c=days_or_none(row["targetDaysAgo"]),
+        Stage_Changed_Date__c=days_or_none(row["stageDaysAgo"]),
+        Closed_Date__c=days_or_none(row["closedDaysAgo"]),
+        Next_Ask_Date__c=days_or_none(row["nextAskDaysAgo"]),
+        Next_Step__c=row["nextStep"],
+        Fund__c=optional_ref(row["fund"]),
+        Appeal__c=optional_ref(row["appeal"]),
+        Commitment__c=optional_ref(row["commitment"]),
+    )
+    fields.update(donor_fields(row["donor"], "Donor_Contact__c", "Donor_Account__c"))
+    return fields
+
+
+def giving_module_file(giving):
+    """The Giving payload in the module file format."""
+    funds = [
+        record(
+            key=fund["key"],
+            # The org's own default fund stands in for the set's unrestricted fund.
+            reuse={"hook": "ownDefaultFund"} if fund["key"] == "General Fund" else None,
+            Sample_Data__c=True,
+            Name=fund["name"],
+            Description__c=fund["description"],
+            Accounting_Code__c=fund["accountingCode"],
+            Restricted__c=fund["restricted"],
+            Active__c=fund["active"],
+        )
+        for fund in giving["funds"]
+    ]
+    # A refund names the gift it reverses and an employer's match the employee's gift,
+    # so they go in a step after every other gift.
+    linked = [g for g in giving["gifts"] if g.get("originalGift") or g.get("matchedGift")]
+    plain = [g for g in giving["gifts"] if not (g.get("originalGift") or g.get("matchedGift"))]
+    allocations = [
+        {
+            "Gift__c": {"ref": gift["key"]},
+            "Fund__c": {"ref": allocation["fund"]},
+            "Amount__c": allocation["amount"],
+        }
+        for gift in plain + linked
+        for allocation in gift["allocations"]
+    ]
+    soft_credits = []
+    for row in giving["softCredits"]:
+        fields = {"Gift__c": {"ref": row["gift"]}}
+        fields.update(donor_fields(row["person"], "Contact__c", "Account__c"))
+        fields.update({"Role__c": row["role"], "Amount__c": row["amount"], "Is_Automatic__c": False})
+        soft_credits.append(fields)
+    tributes = [
+        record(
+            Gift__c={"ref": row["gift"]},
+            Type__c=row["type"],
+            Honoree_Contact__c=optional_sample(row.get("honoreePerson")),
+            Honoree_Name__c=row.get("honoreeName"),
+            Notification_Recipient_Contact__c=optional_sample(row.get("recipientPerson")),
+            Message__c=row.get("message"),
+        )
+        for row in giving["tributes"]
+    ]
+    reversals = (
+        FLAGGED + " AND (Original_Gift__c != NULL OR (Matched_Gift__c != NULL AND Donor_Account__c != NULL))"
+    )
+    return {
+        "module": "Giving",
+        "countLabel": "Gifts",
+        "count": {"object": "Gift__c", "where": FLAGGED},
+        "steps": [
+            {"object": "Fund__c", "records": funds},
+            {
+                "object": "Appeal__c",
+                "records": [giving_appeal(a) for a in giving["appeals"] if a["parent"] is None],
+            },
+            {
+                "object": "Appeal__c",
+                "records": [giving_appeal(a) for a in giving["appeals"] if a["parent"] is not None],
+            },
+            {"object": "Commitment__c", "records": [giving_commitment(c) for c in giving["commitments"]]},
+            {"object": "Ask__c", "records": [giving_ask(a) for a in giving["asks"]]},
+            {
+                "object": "Gift__c",
+                "chunk": GIFT_CHUNK,
+                "around": "noDefaultAllocations",
+                "records": [giving_gift(g) for g in plain],
+            },
+            {
+                "object": "Gift__c",
+                "around": "noDefaultAllocations",
+                "records": [giving_gift(g) for g in linked],
+            },
+            {"object": "Gift_Allocation__c", "chunk": ALLOCATION_CHUNK, "records": allocations},
+            {"object": "Soft_Credit__c", "records": soft_credits},
+            {"object": "Tribute__c", "records": tributes},
+            {"call": "markOverdue"},
+        ],
+        # Asks first (nothing points at them), then refunds, write-offs and employers'
+        # matches (a gift a reversal points at refuses the delete, and unlinking a match
+        # writes to the employee's gift, which must not be in the same delete), then the
+        # other gifts, commitments (their installments go with them), appeals and funds.
+        "remove": [
+            {"object": name, "where": where, "chunk": GIFT_CHUNK, "around": "standDownProtection"}
+            for name, where in [
+                ("Ask__c", FLAGGED),
+                ("Gift__c", reversals),
+                ("Gift__c", FLAGGED),
+                ("Commitment__c", FLAGGED),
+                ("Appeal__c", FLAGGED),
+                ("Fund__c", FLAGGED),
+            ]
+        ],
+    }
+
+
+# The Volunteers set: three jobs, four skills, a recurring schedule, four weeks of past
+# shifts with attendance, four upcoming shifts with bookings, hours, skills, interests and
+# requirements for the first VOLUNTEER_COUNT of Core's sample people by key.
+VOLUNTEER_COUNT = 24
+VOLUNTEER_SKILLS = [
+    ("First aid", "Holds a current first aid certificate."),
+    ("Spanish", "Can welcome and help Spanish speaking visitors."),
+    ("Forklift", "Licensed to drive the warehouse forklift."),
+    ("Gardening", "Enjoys planting, weeding and harvesting."),
+]
+VOLUNTEER_JOBS = [
+    ("Pantry", "Food pantry sort", "Sort donated food by type and date, and stock the pantry shelves.", "Warehouse"),
+    ("Desk", "Front desk", "Greet visitors, answer the phone and sign people in.", "Main office"),
+    ("Garden", "Community garden", "Plant, weed and harvest the community garden beds.", "Garden lot"),
+]
+JOB_SKILLS = [("Pantry", "Forklift"), ("Desk", "Spanish"), ("Garden", "Gardening"), ("Garden", "First aid")]
+SAMPLE_HOURS = "Volunteer_Job__r.Sample_Data__c = TRUE AND Contact__r.Sample_Data__c = TRUE"
+OUTSIDE = "Contact__c = NULL OR Contact__r.Sample_Data__c = FALSE"
+
+
+def volunteer_shift(key, job, offset, status):
+    """A three hour morning shift, four places, read in the org's time zone."""
+    return {
+        "key": key,
+        "Volunteer_Job__c": {"ref": job},
+        "Start_Time__c": days(offset, time="09:00", zone="org"),
+        "End_Time__c": days(offset, time="12:00", zone="org"),
+        "Volunteers_Needed__c": 4,
+        "Status__c": status,
+    }
+
+
+def kept_when(where, reason):
+    return {"where": where, "reason": reason}
+
+
+def volunteers_module_file(households):
+    """The Volunteers set in the module file format, for Core's first sample people by key."""
+    people = sorted(member["key"] for household in households for member in household["members"])
+    people = people[:VOLUNTEER_COUNT]
+    count = len(people)
+
+    # One-off shifts in start order: four past weeks of each job, then four upcoming.
+    past = [(job[0], -7 * week, "Completed") for week in range(4, 0, -1) for job in VOLUNTEER_JOBS]
+    upcoming = [(job, offset + extra, "Open") for offset in (3, 10) for job, extra in (("Desk", 0), ("Garden", 1))]
+    shifts = [
+        volunteer_shift("Shift{0:02d}".format(index + 1), job, offset, status)
+        for index, (job, offset, status) in enumerate(past + upcoming)
+    ]
+    signups = []
+    for index in range(len(past)):
+        for place in range(3):
+            person = people[(index * 3 + place) % count]
+            signups.append((shifts[index]["key"], person, "Attended"))
+    for index in range(len(upcoming)):
+        for place in range(2):
+            person = people[(12 + index * 2 + place) % count]
+            signups.append((shifts[len(past) + index]["key"], person, "Confirmed" if place == 0 else "Signed up"))
+
+    requirements = []
+    for index, person in enumerate(people[:8]):
+        if index < 6:
+            requirements.append(
+                {
+                    "Contact__c": {"sample": person},
+                    "Type__c": "Background check",
+                    "Status__c": "Completed",
+                    "Completed_Date__c": days(-60),
+                    "Expires__c": days(-60, months=24),
+                }
+            )
+        else:
+            requirements.append({"Contact__c": {"sample": person}, "Type__c": "Orientation", "Status__c": "In progress"})
+
+    schedule = {
+        "Name": "Saturday sorting",
+        "Job__c": {"ref": "Pantry"},
+        "Weekdays__c": "Saturday",
+        "Every_N_Weeks__c": 1,
+        "Start_Time__c": {"time": "09:00"},
+        "End_Time__c": {"time": "12:00"},
+        "Start_Date__c": days(0),
+        "Volunteers_Needed__c": 6,
+        "Active__c": True,
+    }
+    return {
+        "module": "Volunteers",
+        "countLabel": "Volunteer hours entries",
+        "count": {"object": "Volunteer_Hours__c", "where": SAMPLE_HOURS},
+        "steps": [
+            {
+                "object": "Skill__c",
+                "records": [
+                    {"key": name, "Name": name, "Description__c": text, "Active__c": True, "Sample_Data__c": True}
+                    for name, text in VOLUNTEER_SKILLS
+                ],
+            },
+            {
+                "object": "Volunteer_Job__c",
+                "records": [
+                    {
+                        "key": key,
+                        "Name": name,
+                        "Description__c": text,
+                        "Location__c": place,
+                        "Active__c": True,
+                        "Sample_Data__c": True,
+                    }
+                    for key, name, text, place in VOLUNTEER_JOBS
+                ],
+            },
+            {
+                "object": "Job_Skill__c",
+                "records": [{"Job__c": {"ref": job}, "Skill__c": {"ref": skill}} for job, skill in JOB_SKILLS],
+            },
+            # Its save asks for its shifts up to the horizon, as any schedule's does.
+            {"object": "Shift_Schedule__c", "records": [schedule]},
+            {"object": "Volunteer_Shift__c", "records": shifts},
+            # Attendance writes the hours when Volunteer Settings says so; attendedHours
+            # writes the ones it did not.
+            {
+                "object": "Volunteer_Signup__c",
+                "records": [
+                    {"Volunteer_Shift__c": {"ref": key}, "Contact__c": {"sample": person}, "Status__c": status}
+                    for key, person, status in signups
+                ],
+            },
+            {"call": "attendedHours"},
+            {
+                "object": "Volunteer_Hours__c",
+                "records": [
+                    {
+                        "Contact__c": {"sample": person},
+                        "Volunteer_Job__c": {"ref": "Garden"},
+                        "Date_Worked__c": days(-40 - 3 * index),
+                        "Hours__c": 2 + index % 3,
+                    }
+                    for index, person in enumerate(people)
+                ],
+            },
+            {
+                "object": "Volunteer_Skill__c",
+                "records": [
+                    {
+                        "Contact__c": {"sample": person},
+                        "Skill__c": {"ref": VOLUNTEER_SKILLS[index % len(VOLUNTEER_SKILLS)][0]},
+                        "Type__c": "Interest" if index % 3 == 2 else "Skill",
+                    }
+                    for index, person in enumerate(people)
+                ],
+            },
+            {"object": "Volunteer_Requirement__c", "records": requirements},
+            {"call": "profiles"},
+            {"call": "decideHours"},
+        ],
+        # Only sample people's rows are taken. A sample shift a person outside the set is
+        # signed up for or has hours on is kept, and so its job; a skill such a person holds
+        # or a job of the org's asks for is kept too. Each is named in the one Warning
+        # removal logs.
+        "remove": [
+            {"object": "Volunteer_Hours__c", "where": SAMPLE_HOURS, "around": "reopenApprovedHours"},
+            {
+                "object": "Volunteer_Signup__c",
+                "where": "Volunteer_Shift__r.Volunteer_Job__r.Sample_Data__c = TRUE AND Contact__r.Sample_Data__c = TRUE",
+            },
+            {
+                "object": "Volunteer_Shift__c",
+                "where": "Volunteer_Job__r.Sample_Data__c = TRUE",
+                "keep": [
+                    kept_when(
+                        "Id IN (SELECT Volunteer_Shift__c FROM Volunteer_Signup__c WHERE " + OUTSIDE + ")",
+                        "A person outside the sample set is signed up for it.",
+                    ),
+                    kept_when(
+                        "Id IN (SELECT Volunteer_Shift__c FROM Volunteer_Hours__c WHERE " + OUTSIDE + ")",
+                        "A person outside the sample set has hours on it.",
+                    ),
+                ],
+            },
+            {"object": "Shift_Schedule__c", "where": "Job__r.Sample_Data__c = TRUE"},
+            {
+                "object": "Volunteer_Job__c",
+                "where": FLAGGED,
+                "keep": [
+                    kept_when("Id IN (SELECT Volunteer_Job__c FROM Volunteer_Shift__c)", "A shift on it was kept."),
+                    kept_when(
+                        "Id IN (SELECT Volunteer_Job__c FROM Volunteer_Hours__c WHERE " + OUTSIDE + ")",
+                        "A person outside the sample set has hours on it.",
+                    ),
+                ],
+            },
+            {"object": "Volunteer_Skill__c", "where": "Contact__r.Sample_Data__c = TRUE"},
+            {"object": "Volunteer_Requirement__c", "where": "Contact__r.Sample_Data__c = TRUE"},
+            {
+                "object": "Skill__c",
+                "where": FLAGGED,
+                "keep": [
+                    kept_when(
+                        "Id IN (SELECT Skill__c FROM Volunteer_Skill__c WHERE " + OUTSIDE + ")",
+                        "A person outside the sample set has it.",
+                    ),
+                    kept_when(
+                        "Id IN (SELECT Skill__c FROM Job_Skill__c WHERE Job__r.Sample_Data__c = FALSE)",
+                        "A job outside the sample set asks for it.",
+                    ),
+                ],
+            },
+        ],
+    }
+
+
 def write_json(path, data):
     path.parent.mkdir(parents=True, exist_ok=True)
     with path.open("w", encoding="utf-8") as handle:
@@ -1680,7 +2128,12 @@ def write_json(path, data):
     return path.stat().st_size
 
 
-def main():
+def output_path(path, root):
+    """The path under another root, for a dry run that leaves the repository alone."""
+    return path if root is None else Path(root) / path.relative_to(REPO_ROOT)
+
+
+def main(root=None):
     households = build_households(RNG)
     organizations = build_organizations(RNG)
     assign_member_keys(households)
@@ -1697,18 +2150,20 @@ def main():
     }
     giving = build_giving(random.Random(GIVING_SEED), households, organizations)
 
-    core_size = write_json(OUTPUT_PATH, core)
-    giving_size = write_json(GIVING_OUTPUT_PATH, giving)
+    core_size = write_json(output_path(OUTPUT_PATH, root), core)
+    giving_size = write_json(output_path(GIVING_OUTPUT_PATH, root), giving_module_file(giving))
+    volunteers = volunteers_module_file(households)
+    volunteers_size = write_json(output_path(VOLUNTEERS_OUTPUT_PATH, root), volunteers)
 
     allocations = sum(len(gift["allocations"]) for gift in giving["gifts"])
-    print("Wrote {0}".format(OUTPUT_PATH))
+    print("Wrote {0}".format(output_path(OUTPUT_PATH, root)))
     print("Households: {0}".format(len(households)))
     print("Contacts: {0}".format(total_members))
     print("Organizations: {0}".format(len(organizations)))
     print("Relationships: {0}".format(len(relationships)))
     print("Affiliations: {0}".format(len(affiliations)))
     print("File size: {0} bytes ({1:.1f} KB)".format(core_size, core_size / 1024.0))
-    print("Wrote {0}".format(GIVING_OUTPUT_PATH))
+    print("Wrote {0}".format(output_path(GIVING_OUTPUT_PATH, root)))
     print("Funds: {0}".format(len(giving["funds"])))
     print("Appeals: {0}".format(len(giving["appeals"])))
     print("Commitments: {0}".format(len(giving["commitments"])))
@@ -1718,7 +2173,13 @@ def main():
     print("Soft credits: {0}".format(len(giving["softCredits"])))
     print("Asks: {0}".format(len(giving["asks"])))
     print("File size: {0} bytes ({1:.1f} KB)".format(giving_size, giving_size / 1024.0))
+    print("Wrote {0}".format(output_path(VOLUNTEERS_OUTPUT_PATH, root)))
+    for step in volunteers["steps"]:
+        if "object" in step:
+            print("{0}: {1}".format(step["object"], len(step["records"])))
+    print("File size: {0} bytes ({1:.1f} KB)".format(volunteers_size, volunteers_size / 1024.0))
 
 
 if __name__ == "__main__":
-    main()
+    # An optional directory writes the files under it instead of the repository.
+    main(sys.argv[1] if len(sys.argv) > 1 else None)

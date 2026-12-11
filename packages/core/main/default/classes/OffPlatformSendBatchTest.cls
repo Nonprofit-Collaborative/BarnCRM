@@ -1,12 +1,10 @@
 /**
- * The off-platform destination seam: the choice offered only while a
- * module provides a destination, a run's parts sent one per execute, what was sent and what waits
- * kept on the job, the Files copy removed only when asked, waiting parts sent again by the nightly
- * step, and an archive deleting only after every part was sent. The destination is a stand-in;
- * the Connector's own tests cover its callout. These tests have not been executed: no org in this
- * environment.
+ * The off-platform destination seam: the choice offered only while a module provides a
+ * destination, a run's parts sent one per execute, what was sent and what waits handed to the
+ * `ExportFinishHandler` the tool named, and an archive deleting only after every part was sent.
+ * The destination is a stand-in; the Connector's own tests cover its callout.
  */
-@IsTest(testFor='ApexClass:OffPlatformSendBatch, ApexClass:BackupSetService, ApexClass:BulkDeleteService')
+@IsTest(testFor='ApexClass:OffPlatformSendBatch, ApexClass:BulkDeleteService, ApexClass:BulkDeleteExportFinish')
 private class OffPlatformSendBatchTest {
 	@TestSetup
 	static void createTestUser() {
@@ -32,6 +30,19 @@ private class OffPlatformSendBatchTest {
 		}
 	}
 
+	/** Stands in for the tool that started the send: writes on the job what it was told. */
+	public class RecordingHandler implements ExportFinishHandler {
+		public void afterExport(ExportFinish result) {
+			return;
+		}
+		public void afterSent(Id jobId, List<Id> sent, List<Id> waiting, List<String> failures) {
+			update as system new Data_Job__c(
+				Id = jobId,
+				Run_Log__c = 'sent ' + sent.size() + ', waiting ' + waiting.size() + ': ' + String.join(failures, ' | ')
+			);
+		}
+	}
+
 	private static FakeDestination install(String failure) {
 		FakeDestination fake = new FakeDestination();
 		fake.failure = failure;
@@ -43,27 +54,12 @@ private class OffPlatformSendBatchTest {
 		ModuleExtensions.stubForTest(OffPlatformDestination.class, 'Connector', null, true);
 	}
 
-	/** A complete Backup run with one part in Files, sent off platform. */
-	private static Import_Batch__c backupRun(Id documentId) {
-		Import_Batch__c job = new Import_Batch__c(
-			Operation__c = 'Backup',
-			Status__c = ImportBatchService.STATUS_COMPLETE,
-			Started_At__c = Datetime.now(),
-			File_Id__c = documentId,
-			File_Name__c = 'Contact-run-part-1',
-			Run_Log__c = 'Saved.',
-			Operation_JSON__c = JSON.serialize(
-				new Map<String, Object>{
-					'version' => 1,
-					'destination' => 'offPlatform',
-					'documents' => new List<Id>{ documentId },
-					'offPlatform' => new Map<String, Object>{
-						'state' => 'sending',
-						'sent' => new List<Object>(),
-						'waiting' => new List<Id>{ documentId }
-					}
-				}
-			)
+	private static Data_Job__c deleteJob() {
+		Data_Job__c job = new Data_Job__c(
+			Operation__c = 'Delete',
+			Status__c = ImportBatchService.STATUS_COMMITTING,
+			Run_Log__c = 'Started.',
+			Chunk_Size__c = 200
 		);
 		insert as system job;
 		return job;
@@ -79,13 +75,6 @@ private class OffPlatformSendBatchTest {
 		return [SELECT ContentDocumentId FROM ContentVersion WHERE Id = :version.Id].ContentDocumentId;
 	}
 
-	private static Map<String, Object> stateOf(Id jobId) {
-		Map<String, Object> definition = (Map<String, Object>) JSON.deserializeUntyped(
-			[SELECT Operation_JSON__c FROM Import_Batch__c WHERE Id = :jobId].Operation_JSON__c
-		);
-		return (Map<String, Object>) definition.get('offPlatform');
-	}
-
 	@IsTest
 	static void withoutADestinationTheChoiceIsRefusedAndANoteSaysWhy() {
 		System.runAs(TestUsers.admin()) {
@@ -93,18 +82,6 @@ private class OffPlatformSendBatchTest {
 			OffPlatformSendBatch.Status status = OffPlatformSendBatch.status();
 			Assert.isFalse(status.available, 'Nothing installed');
 			Assert.areEqual(BarnHelp.text('Core', 'Core_OffPlatform_NotInstalled'), status.note);
-			Saved_Query__c query = new Saved_Query__c(
-				Name = 'Volunteers',
-				Object_Name__c = 'Contact',
-				Query_JSON__c = BackupSetService.marked('{"version":1,"object":"Contact","fields":["LastName"]}')
-			);
-			insert query;
-			try {
-				BackupSetController.setSchedule(query.Id, 'daily', null, null, 'offPlatform');
-				Assert.fail('Refused');
-			} catch (AuraHandledException refused) {
-				Assert.areEqual(BarnHelp.text('Core', 'Core_OffPlatform_NotInstalled'), refused.getMessage());
-			}
 			try {
 				BulkDeleteService.startArchive('{}', 1, null, 'offPlatform');
 				Assert.fail('Refused');
@@ -113,15 +90,16 @@ private class OffPlatformSendBatchTest {
 			}
 
 			install(null);
-			BackupSetService.Panel page = BackupSetController.setSchedule(query.Id, 'daily', null, null, 'offPlatform');
-			Assert.isTrue(page.destination.available, 'Offered once installed');
-			Assert.areEqual('offPlatform', page.sets[0].destination, 'Saved on the set');
+			Assert.isTrue(OffPlatformSendBatch.status().available, 'Offered once installed');
 		}
 	}
 
 	@IsTest
 	static void staffWhoBackUpSeeWhetherTheDestinationIsOffered() {
-		User staff = TestUsers.standardUserWith('OffPlatformStaff', new List<String>{ 'BarnCRM_Find_And_Export' });
+		User staff = TestUsers.standardUserWith(
+			'OffPlatformStaff',
+			new List<String>{ 'BarnCRM_Record_Finder_And_Export' }
+		);
 		System.runAs(staff) {
 			noneInstalled();
 			Assert.isFalse(OffPlatformSendBatch.status().available, 'Nothing installed');
@@ -131,80 +109,50 @@ private class OffPlatformSendBatchTest {
 	}
 
 	@IsTest
-	static void everyPartSentIsKeptOnTheRunAndTheFilesCopyStaysByDefault() {
+	static void everyPartSentIsHandedToTheHandlerTheToolNamed() {
 		System.runAs(TestUsers.admin()) {
 			FakeDestination fake = install(null);
 			Id documentId = part();
-			Import_Batch__c job = backupRun(documentId);
+			Data_Job__c job = deleteJob();
 			Test.startTest();
-			OffPlatformSendBatch.start(job.Id, new List<Id>{ documentId }, false);
+			OffPlatformSendBatch.start(job.Id, new List<Id>{ documentId }, RecordingHandler.class);
 			Test.stopTest();
 
 			Assert.areEqual(new List<String>{ 'Contact-run-part-1.csv' }, fake.names, 'The part, named as in Files');
-			Assert.areEqual('sent', stateOf(job.Id).get('state'));
-			Import_Batch__c after = [SELECT File_Id__c, Run_Log__c FROM Import_Batch__c WHERE Id = :job.Id];
-			Assert.areEqual(documentId, after.File_Id__c, 'Files copy kept');
-			Assert.isTrue(
-				after.Run_Log__c.contains(BarnHelp.text('Core', 'Core_OffPlatform_LogSent', new List<Object>{ 1 }))
-			);
+			String log = [SELECT Run_Log__c FROM Data_Job__c WHERE Id = :job.Id].Run_Log__c;
+			// The platform trims a text field's trailing space on save.
+			Assert.areEqual('sent 1, waiting 0:', log.trim());
 		}
 	}
 
 	@IsTest
-	static void withRemoveFilesCopyOnTheSentPartsLeaveFiles() {
-		System.runAs(TestUsers.admin()) {
-			TestDataFactory.defaultSettings();
-			TestDataFactory.putSetting('Backup_Remove_Sent_Files__c', true);
-			install(null);
-			Id documentId = part();
-			Import_Batch__c job = backupRun(documentId);
-			BackupSetService.afterSent(job.Id, new List<Id>{ documentId }, new List<Id>(), new List<String>());
-			Assert.areEqual(
-				0,
-				[SELECT COUNT() FROM ContentDocument WHERE Id = :documentId WITH SYSTEM_MODE],
-				'Removed from Files'
-			);
-			Assert.isNull([SELECT File_Id__c FROM Import_Batch__c WHERE Id = :job.Id].File_Id__c);
-		}
-	}
-
-	@IsTest
-	static void aRefusedPartWaitsOnTheRunAndTheNightlyStepSendsItAgain() {
+	static void aRefusedPartIsHandedOnAsWaitingWithWhy() {
 		System.runAs(TestUsers.admin()) {
 			install('The storage answered 403.');
 			Id documentId = part();
-			Import_Batch__c job = backupRun(documentId);
+			Data_Job__c job = deleteJob();
 			Test.startTest();
-			OffPlatformSendBatch.start(job.Id, new List<Id>{ documentId }, false);
+			OffPlatformSendBatch.start(job.Id, new List<Id>{ documentId }, RecordingHandler.class);
 			Test.stopTest();
 
-			Map<String, Object> state = stateOf(job.Id);
-			Assert.areEqual('waiting', state.get('state'));
-			Assert.areEqual(1, ((List<Object>) state.get('waiting')).size(), 'The part waits');
-			Import_Batch__c after = [SELECT Run_Log__c, File_Id__c FROM Import_Batch__c WHERE Id = :job.Id];
-			Assert.isTrue(after.Run_Log__c.contains('403'), 'The failure is on the run: ' + after.Run_Log__c);
-			Assert.areEqual(documentId, after.File_Id__c, 'Files copy kept while a part waits');
-			Assert.areEqual(1, BackupSetSchedule.resendWaiting(), 'Sent again by the nightly step');
+			String log = [SELECT Run_Log__c FROM Data_Job__c WHERE Id = :job.Id].Run_Log__c;
+			Assert.isTrue(log.startsWith('sent 0, waiting 1: '), log);
+			Assert.isTrue(log.contains('403'), 'The failure is handed on: ' + log);
 		}
 	}
 
 	@IsTest
 	static void anArchiveDeletesNothingWhenAPartWasNotSent() {
 		System.runAs(TestUsers.admin()) {
-			Import_Batch__c job = new Import_Batch__c(
-				Operation__c = 'Delete',
-				Status__c = ImportBatchService.STATUS_COMMITTING,
-				Run_Log__c = 'Started.',
-				Chunk_Size__c = 200
-			);
-			insert as system job;
-			BulkDeleteService.afterArchiveSent(
-				job.Id,
-				new List<Id>(),
-				new List<Id>{ part() },
-				new List<String>{ 'part-1: The storage answered 500.' }
-			);
-			Import_Batch__c after = [SELECT Status__c, Run_Log__c, Job_Id__c FROM Import_Batch__c WHERE Id = :job.Id];
+			Data_Job__c job = deleteJob();
+			new BulkDeleteExportFinish()
+				.afterSent(
+					job.Id,
+					new List<Id>(),
+					new List<Id>{ part() },
+					new List<String>{ 'part-1: The storage answered 500.' }
+				);
+			Data_Job__c after = [SELECT Status__c, Run_Log__c, Job_Id__c FROM Data_Job__c WHERE Id = :job.Id];
 			Assert.areEqual(ImportBatchService.STATUS_FAILED, after.Status__c);
 			Assert.isNull(after.Job_Id__c, 'No delete started');
 			Assert.isTrue(after.Run_Log__c.contains('500'), after.Run_Log__c);

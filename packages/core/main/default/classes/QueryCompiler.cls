@@ -48,13 +48,12 @@ public with sharing class QueryCompiler {
 		public List<Object> children = new List<Object>();
 		/** The summary, as sent; null when there is none. */
 		public Map<String, Object> aggregate;
-		/** The radius condition, as sent; null when there is none. */
-		public Map<String, Object> radius;
 	}
 
 	/** A compiled query: SOQL with bind names, its binds, and the rendering to show. */
 	@NamespaceAccessible
 	public class Compiled {
+		@NamespaceAccessible
 		public String soql;
 		public String display;
 		@NamespaceAccessible
@@ -65,11 +64,6 @@ public with sharing class QueryCompiler {
 		/** The FROM and WHERE part, for a count of the same records. */
 		@NamespaceAccessible
 		public String fromWhere;
-		/** The radius field, or null when the document has no radius. */
-		public String radiusField;
-		/** The FROM and WHERE part without the radius, and the binds the radius alone uses. */
-		public String fromWhereWithoutRadius;
-		public Set<String> radiusBinds = new Set<String>();
 	}
 
 	/** Reads a query document; refuses one that is not a version 1 document within limits. */
@@ -145,11 +139,10 @@ public with sharing class QueryCompiler {
 			}
 			document.aggregate = (Map<String, Object>) raw.get('aggregate');
 		}
+		// A condition this compiler does not know is refused, never dropped: dropping it would
+		// widen the records a bulk change or delete reaches.
 		if (raw.get('radius') != null) {
-			if (!(raw.get('radius') instanceof Map<String, Object>)) {
-				throw new QueryCompilerException(BarnHelp.text('Core', 'Core_Find_ErrorInvalidQuery'));
-			}
-			document.radius = (Map<String, Object>) raw.get('radius');
+			throw new QueryCompilerException(BarnHelp.text('Core', 'Core_Find_ErrorInvalidQuery'));
 		}
 		return document;
 	}
@@ -198,6 +191,7 @@ public with sharing class QueryCompiler {
 	 * One page of the Ids the document's filter matches, in Id order, after the last Id already
 	 * read: the document's own columns, order and row count are ignored.
 	 */
+	@NamespaceAccessible
 	public static Compiled compileIdPage(String queryJson, Id afterId, Integer pageSize) {
 		QueryDocument document = parse(queryJson);
 		document.fields = new List<String>{ 'Id' };
@@ -226,7 +220,7 @@ public with sharing class QueryCompiler {
 	/**
 	 * The document's filter over other fields of its object, for bulk update: the
 	 * document's own columns, order and row count are ignored. With `onlyIds`, only those
-	 * records; the caller adds any order and row count. Territory Management's rules use it too.
+	 * records; the caller adds any order and row count.
 	 */
 	@NamespaceAccessible
 	public static Compiled compileSelection(String queryJson, Set<String> fieldNames, Set<Id> onlyIds) {
@@ -243,49 +237,6 @@ public with sharing class QueryCompiler {
 	@NamespaceAccessible
 	public static Integer count(String queryJson, Integer atMost) {
 		return count(selectAndWhere(parse(queryJson), null, null), atMost);
-	}
-
-	/**
-	 * How many records the document would keep if its radius were left out and that have a
-	 * postal code but no geocode: the people a distance can never find. Zero
-	 * when the document has no radius or its field has no geocode columns to look at.
-	 */
-	public static Integer countWithoutGeocode(String queryJson, Integer atMost) {
-		return countWithoutGeocode(compile(queryJson), atMost);
-	}
-
-	/**
-	 * As above, from the query already compiled for the run, so the document is not read and
-	 * checked a second time. Runs no query when there is no radius.
-	 */
-	public static Integer countWithoutGeocode(Compiled compiled, Integer atMost) {
-		if (compiled.radiusField == null) {
-			return 0;
-		}
-		String clause;
-		try {
-			clause = FindRadius.missingGeocodeClause(compiled.objectName, compiled.radiusField);
-		} catch (FindRadius.FindRadiusException refused) {
-			throw new QueryCompilerException(refused.getMessage());
-		}
-		if (clause == null) {
-			return 0;
-		}
-		Map<String, Object> binds = new Map<String, Object>(compiled.binds);
-		for (String name : compiled.radiusBinds) {
-			binds.remove(name);
-		}
-		binds.put('countLimit', atMost);
-		String fromWhere = compiled.fromWhereWithoutRadius;
-		return Database.countQueryWithBinds(
-			'SELECT COUNT()' +
-				fromWhere +
-				(fromWhere.contains(' WHERE ') ? ' AND ' : ' WHERE ') +
-				clause +
-				' LIMIT :countLimit',
-			binds,
-			AccessLevel.USER_MODE
-		);
 	}
 
 	/** As `count`, from a query already compiled, so it is not read and checked again. */
@@ -344,21 +295,6 @@ public with sharing class QueryCompiler {
 			shownParts.add(joined.display);
 			binds.putAll(joined.binds);
 		}
-		List<String> partsWithoutRadius = new List<String>(whereParts);
-		String radiusField;
-		Set<String> radiusBinds = new Set<String>();
-		if (document.radius != null) {
-			try {
-				FindRelatedRecords.Rendered near = FindRadius.condition(objectName, document.radius);
-				whereParts.add(near.clause);
-				shownParts.add(near.display);
-				binds.putAll(near.binds);
-				radiusField = String.valueOf(document.radius.get('field'));
-				radiusBinds.addAll(near.binds.keySet());
-			} catch (FindRadius.FindRadiusException refused) {
-				throw new QueryCompilerException(refused.getMessage());
-			}
-		}
 		for (Object child : document.children) {
 			fields.add(FindRelatedRecords.childColumn(objectName, child).clause);
 		}
@@ -378,15 +314,6 @@ public with sharing class QueryCompiler {
 		compiled.objectName = objectName;
 		compiled.fields = fields;
 		compiled.binds = binds;
-		if (radiusField != null) {
-			// Only the filter and related conditions: a radius count is never paged.
-			compiled.radiusField = radiusField;
-			compiled.radiusBinds = radiusBinds;
-			compiled.fromWhereWithoutRadius =
-				' FROM ' +
-				objectName +
-				(partsWithoutRadius.isEmpty() ? '' : ' WHERE ' + String.join(partsWithoutRadius, ' AND '));
-		}
 		compiled.fromWhere =
 			' FROM ' +
 			objectName +

@@ -70,7 +70,7 @@ public inherited sharing class ConnectorImportStep {
 		Map<String, Object> step,
 		Object source,
 		Map<String, Object> progress,
-		Connector_Run__c run,
+		Integration_Builder_Run__c run,
 		ConnectorStepRunner.Budget budget
 	) {
 		if (!BarnCRMPermissions.canManageSettings()) {
@@ -90,7 +90,7 @@ public inherited sharing class ConnectorImportStep {
 	private static Map<String, Object> start(
 		Map<String, Object> step,
 		Object source,
-		Connector_Run__c run,
+		Integration_Builder_Run__c run,
 		ConnectorStepRunner.Budget budget
 	) {
 		List<Map<String, Object>> rows = rowsOf(source);
@@ -129,7 +129,7 @@ public inherited sharing class ConnectorImportStep {
 				'summary' => BarnHelp.text('Connector', 'Connector_Import_NoRows')
 			};
 		}
-		Import_Batch__c batch = ImportBatchService.create(
+		Data_Job__c batch = ImportBatchService.create(
 			template.Id,
 			null,
 			BarnHelp.text('Connector', 'Connector_Import_FileName', new List<Object>{ run.Recipe__r.Name, run.Name }),
@@ -150,7 +150,7 @@ public inherited sharing class ConnectorImportStep {
 		Map<String, Object> progress,
 		ConnectorStepRunner.Budget budget
 	) {
-		Import_Batch__c batch = ImportBatchSelector.selectById(
+		Data_Job__c batch = ImportBatchSelector.selectById(
 			Id.valueOf(ConnectorRecipeDocument.textOf(progress.get('batchId')))
 		);
 		if (batch == null) {
@@ -214,7 +214,7 @@ public inherited sharing class ConnectorImportStep {
 
 	/** The first count of a finished dry run that is over its limit, in words, or null. */
 	@TestVisible
-	private static String overLimit(Map<String, Object> step, Import_Batch__c batch) {
+	private static String overLimit(Map<String, Object> step, Data_Job__c batch) {
 		Map<String, Object> counts = counts(batch);
 		for (String key : new List<String>{ 'rejected', 'created', 'updated' }) {
 			Integer found = (Integer) counts.get(key);
@@ -236,7 +236,7 @@ public inherited sharing class ConnectorImportStep {
 		return null;
 	}
 
-	private static Map<String, Object> counts(Import_Batch__c batch) {
+	private static Map<String, Object> counts(Data_Job__c batch) {
 		return new Map<String, Object>{
 			'rows' => whole(batch.Row_Count__c),
 			'created' => whole(batch.Rows_Created__c),

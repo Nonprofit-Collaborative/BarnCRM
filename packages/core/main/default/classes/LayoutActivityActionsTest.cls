@@ -1,9 +1,9 @@
 /**
- * The standard activity actions added after install: Health Check names the BarnCRM
+ * The standard activity actions added after install: Org Checkup names the BarnCRM
  * layouts that lack any of them, its fix adds only what is missing in one queued deployment,
  * a refusal or failure is written to the Error Log, and only someone who may manage settings
  * can press it. The Metadata API cannot run in a test, so the layouts are the in-memory
- * gateway's and the module's Setting Module row is a stand-in naming made-up objects.
+ * gateway's and the module's catalog row is a stand-in naming made-up objects.
  */
 @IsTest(testFor='ApexClass:LayoutActivityActions, ApexClass:HealthCheckFixes')
 private class LayoutActivityActionsTest {
@@ -43,15 +43,14 @@ private class LayoutActivityActionsTest {
 	 * alone) and a layout this org does not have.
 	 */
 	private static void anOrgWithLayouts() {
-		ModuleSettings.stubbedModules = new List<Setting_Module__mdt>{
-			new Setting_Module__mdt(
+		// Folder core: a catalog row that is here, as a Core feature that is on.
+		ModuleDetectionService.catalogOverride = new List<BarnCRM_Module__mdt>{
+			new BarnCRM_Module__mdt(
 				DeveloperName = 'TestMod',
-				Settings_Object__c = 'Test_Mod_Settings__c',
-				Key_Prefix__c = 'TestMod',
+				Package_Folder__c = 'core',
 				Activity_Layouts__c = 'Widget__c-Widget Layout; Gadget__c-Gadget Layout;Gizmo__c-Gizmo Layout;Gone__c-Gone Layout'
 			)
 		};
-		ModuleSettings.clearCache();
 		layout(
 			'Account',
 			'Household and Organization Layout',
@@ -153,7 +152,7 @@ private class LayoutActivityActionsTest {
 						LayoutActivityActions.FIX_KEY,
 						new List<String>{ 'Gadget Layout', 'Gizmo Layout', 'Widget Layout' }
 					);
-					Assert.fail('Health Check refuses Priya');
+					Assert.fail('Org Checkup refuses Priya');
 				} catch (AuraHandledException expected) {
 					Assert.isNotNull(expected.getMessage(), 'With a sentence');
 				}
@@ -208,7 +207,7 @@ private class LayoutActivityActionsTest {
 	}
 
 	@IsTest
-	static void firstRunSetupIsNotStoppedWhenTheOrgIsBusy() {
+	static void startBarnCrmIsNotStoppedWhenTheOrgIsBusy() {
 		System.runAs(TestUsers.admin()) {
 			AsyncStarter.busyForTest = true;
 

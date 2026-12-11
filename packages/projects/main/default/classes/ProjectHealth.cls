@@ -17,13 +17,7 @@ public with sharing class ProjectHealth implements Schedulable {
 
 	/** The step as BarnCRM's nightly run lists it, with a switch that ships on. */
 	public static NightlyStep step() {
-		return new NightlyStep(
-				JOB_NAME,
-				BarnHelp.text('Projects', 'Projects_Nightly_StepName'),
-				6,
-				40,
-				new ProjectHealth()
-			)
+		return new NightlyStep(JOB_NAME, 'Projects', 'Projects_Nightly_StepName', 6, 40, new ProjectHealth())
 			.withSwitch(true);
 	}
 

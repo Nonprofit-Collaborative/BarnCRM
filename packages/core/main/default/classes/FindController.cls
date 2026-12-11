@@ -19,11 +19,9 @@ public with sharing class FindController {
 	}
 
 	@NamespaceAccessible
-	public static final String PERMISSION = 'Find_And_Export_Records';
+	public static final String PERMISSION = 'Record_Finder_And_Export';
 	public static final Integer DEFAULT_EXPORT_LIMIT = 50000;
 	public static final Integer MAX_EXPORT_LIMIT = 500000;
-	/** The most records counted as "no geocode" for a radius; a count reads a row per record. */
-	private static final Integer MAX_WITHOUT_GEOCODE = 10000;
 	@TestVisible
 	private static Integer maxSavedQueries = 500;
 
@@ -73,7 +71,7 @@ public with sharing class FindController {
 		/** The query a save wrote, so the page keeps that one open; empty otherwise. */
 		@AuraEnabled
 		public String savedId;
-		/** Super Transformer's tab and the page state key that carries Find's conditions to it. */
+		/** Bulk Editor's tab and the page state key that carries Find's conditions to it. */
 		@AuraEnabled
 		public String superTransformerTab;
 		@AuraEnabled
@@ -91,12 +89,6 @@ public with sharing class FindController {
 		public String lastId;
 		@AuraEnabled
 		public Boolean done;
-		/**
-		 * With a radius: how many records the query's other conditions keep that have a
-		 * postal code but no geocode, so a distance cannot place them. Null without a radius.
-		 */
-		@AuraEnabled
-		public Integer withoutGeocode;
 	}
 
 	@AuraEnabled
@@ -185,10 +177,6 @@ public with sharing class FindController {
 			result.soql = compiled.display;
 			result.rows = QueryCompiler.run(compiled);
 			result.done = true;
-			if (compiled.radiusField != null) {
-				// The query already compiled: the document is not read and checked again.
-				result.withoutGeocode = QueryCompiler.countWithoutGeocode(compiled, MAX_WITHOUT_GEOCODE);
-			}
 			return result;
 		} catch (Exception caught) {
 			throw ERRORS.wrap(caught, 'Run a Find query');
@@ -208,32 +196,6 @@ public with sharing class FindController {
 	@NamespaceAccessible
 	public static void saveFor(String recordId, String name, String queryJson, Boolean shared) {
 		saveQuery(recordId, name, queryJson, shared);
-	}
-
-	/** The address and location fields of an object a radius can use. */
-	@AuraEnabled(cacheable=true)
-	public static List<FindRadius.FieldOption> listRadiusFields(String objectApiName) {
-		try {
-			requirePermission();
-			return FindRadius.fieldOptions(objectApiName);
-		} catch (Exception caught) {
-			throw ERRORS.wrap(caught, 'Find radius fields');
-		}
-	}
-
-	/**
-	 * The point a radius is measured from: a US postal code, or the Id of a record whose
-	 * address is used. No outside geocoding: the postal code table ships with
-	 * BarnCRM and a record's own geocode is already stored on it.
-	 */
-	@AuraEnabled
-	public static FindRadius.Center resolveRadiusCenter(String text) {
-		try {
-			requirePermission();
-			return FindRadius.resolveCenter(text);
-		} catch (Exception caught) {
-			throw ERRORS.wrap(caught, 'Find radius center');
-		}
 	}
 
 	/** The document's summary, counted or totalled as the person. */
@@ -260,7 +222,7 @@ public with sharing class FindController {
 			}
 			return FindInlineEditService.save(objectApiName, editsJson);
 		} catch (Exception caught) {
-			throw ERRORS.wrap(caught, 'Save edits in Find');
+			throw ERRORS.wrap(caught, 'Save edits in Record Finder');
 		}
 	}
 
@@ -307,6 +269,7 @@ public with sharing class FindController {
 	@AuraEnabled
 	public static ServerExport startServerExport(String queryJson, String labelsJson) {
 		try {
+			FeatureSwitchService.requireOn(FeatureSwitchService.DATA_MANAGER);
 			requirePermission();
 			Integer rowLimit = exportLimit();
 			QueryCompiler.compileServerExport(queryJson, rowLimit);
@@ -429,8 +392,8 @@ public with sharing class FindController {
 				Saved_Query__c stored = requireOwn(recordId);
 				query.Id = stored.Id;
 				// A Backup Set stays one, with its schedule, when saved again from Find.
-				if (BackupSetService.isBackupSet(stored.Query_JSON__c)) {
-					query.Query_JSON__c = BackupSetService.marked(queryJson, stored.Query_JSON__c);
+				if (SavedQueryMarks.isBackupSet(stored.Query_JSON__c)) {
+					query.Query_JSON__c = SavedQueryMarks.marked(queryJson, stored.Query_JSON__c);
 				}
 				Database.update(query, AccessLevel.USER_MODE);
 			}
@@ -470,7 +433,7 @@ public with sharing class FindController {
 		page.exportPageSize = QueryCompiler.EXPORT_PAGE_SIZE;
 		page.canBulkUpdate = BulkUpdateController.hasPermission();
 		page.canBulkDelete = BulkDeleteController.hasPermission();
-		page.superTransformerTab = NamespaceUtil.qualify('Bulk_Update');
+		page.superTransformerTab = NamespaceUtil.qualify('Bulk_Editor');
 		page.superTransformerStateKey = NamespaceUtil.stateKey('start');
 		// The person's own first, read on their own, so other people's shared queries never
 		// push one of theirs past the cap; others fill what is left of it.
@@ -533,7 +496,7 @@ public with sharing class FindController {
 		return found[0];
 	}
 
-	/** Whether an object is offered for querying; field utilization offers objects by it too. */
+	/** Whether an object is offered for querying; field usage offers objects by it too. */
 	@NamespaceAccessible
 	public static Boolean isOffered(Schema.DescribeSObjectResult objectDescribe) {
 		return objectDescribe.isAccessible() &&

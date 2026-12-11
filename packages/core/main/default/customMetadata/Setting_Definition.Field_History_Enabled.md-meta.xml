@@ -25,6 +25,18 @@
     <value xsi:type="xsd:string">Field History</value>
   </values>
   <values>
+    <field>Group__c</field>
+    <value xsi:type="xsd:string">Data</value>
+  </values>
+  <values>
+    <field>Section_Icon__c</field>
+    <value xsi:type="xsd:string">utility:clock</value>
+  </values>
+  <values>
+    <field>Section_Order__c</field>
+    <value xsi:type="xsd:double">30</value>
+  </values>
+  <values>
     <field>Setting_Key__c</field>
     <value xsi:type="xsd:string">Field_History_Enabled__c</value>
   </values>

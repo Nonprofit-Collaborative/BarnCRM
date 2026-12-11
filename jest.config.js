@@ -7,7 +7,7 @@ module.exports = {
   moduleNameMapper: {
     // sfdx-lwc-jest ships no stub for lightning/actions, which a quick action screen uses to
     // close itself.
-    '^lightning/actions$': '<rootDir>/packages/giving/test/jest-mocks/lightning/actions.js',
+    '^lightning/actions$': '<rootDir>/packages/nonprofit/test/jest-mocks/lightning/actions.js',
     // Nor for lightning/modal, the base of c/barnConfirmModal.
     '^lightning/modal$': '<rootDir>/packages/core/test/jest-mocks/lightning/modal.js',
     // Help text from the BarnHelp_* static resources: always loaded, keys read as "c.<key>"

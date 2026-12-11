@@ -63,7 +63,6 @@ public with sharing class RollupFilterParser {
 	 * Renders a filter document as a where clause fragment, or an empty string when the document
 	 * is empty. The caller joins the result with any other fragment it has.
 	 */
-	@NamespaceAccessible
 	public static String toWhereClause(String filterDocument) {
 		return compile(filterDocument, null, null);
 	}
@@ -73,7 +72,6 @@ public with sharing class RollupFilterParser {
 	 * only when its attribute is a date or a date and time, and quoted as text otherwise, so
 	 * `2026-01-01` in a text attribute is compared as text (ROLLUPS-15).
 	 */
-	@NamespaceAccessible
 	public static String toWhereClause(String filterDocument, Schema.SObjectType entity) {
 		return compile(filterDocument, null, entity);
 	}
@@ -83,7 +81,6 @@ public with sharing class RollupFilterParser {
 	 * the last N days. Such a total changes as the date moves on, with no record saved
 	 * (ROLLUPS-8). A document that cannot be read compares nothing.
 	 */
-	@NamespaceAccessible
 	public static Boolean usesRelativeDate(String filterDocument) {
 		if (String.isBlank(filterDocument)) {
 			return false;
@@ -109,13 +106,9 @@ public with sharing class RollupFilterParser {
 	}
 
 	/** One `equals` or `not equals` test of a text attribute, for evaluation in Apex. */
-	@NamespaceAccessible
 	public class TextEquality {
-		@NamespaceAccessible
 		public String field;
-		@NamespaceAccessible
 		public Boolean negated;
-		@NamespaceAccessible
 		public String value;
 	}
 
@@ -125,7 +118,6 @@ public with sharing class RollupFilterParser {
 	 * shape. The engine then tests target records it has already read instead of querying them
 	 * again (ROLLUPS-12); anything else keeps its query.
 	 */
-	@NamespaceAccessible
 	public static List<TextEquality> textEqualities(String filterDocument, Schema.SObjectType entity) {
 		if (String.isBlank(filterDocument) || entity == null) {
 			return null;
@@ -393,7 +385,6 @@ public with sharing class RollupFilterParser {
 	}
 
 	/** The day count of `last n days`: a whole number from 1 to MAX_DAYS, or a refusal. */
-	@NamespaceAccessible
 	public static Integer dayCount(Object rawValue) {
 		Decimal days = SettingsService.toNumber(rawValue);
 		if (days == null || days.stripTrailingZeros().scale() > 0 || days < 1 || days > MAX_DAYS) {

@@ -1,7 +1,8 @@
 /**
  * How much of the org's data and file storage and daily limits are used, read from `OrgLimits`
  * (no callout, no Tooling API): for the weekly admin digest and for the Org Optimizer
- * module's Storage and Limits section, which reads them here so the two never disagree.
+ * module's Storage and Limits finding in Org Checkup, which reads them here so the two never
+ * disagree.
  */
 @NamespaceAccessible
 public with sharing class OrgLimitReader {
@@ -46,6 +47,16 @@ public with sharing class OrgLimitReader {
 		@NamespaceAccessible
 		public Integer getPercent() {
 			return percent;
+		}
+
+		@NamespaceAccessible
+		public Integer getUsed() {
+			return used;
+		}
+
+		@NamespaceAccessible
+		public Integer getMax() {
+			return max;
 		}
 	}
 

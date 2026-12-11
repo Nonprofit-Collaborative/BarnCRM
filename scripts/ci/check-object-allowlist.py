@@ -125,22 +125,16 @@ ALLOWED = {
     "Event": "events about a person, counted by Erase a person. Platform feature, every edition.",
     "EventRelation": "the people an event names, counted by Erase a person. Platform feature, every edition.",
     "User": "the running user, ownership and assignment.",
-    "Organization": "org level facts read by Health Check; the fiscal year start and name the settings console shows.",
-    "FiscalYearSettings": "whether the org defined a custom fiscal year, read by Health Check. Platform setup object; queried dynamically, so it cannot break the compile.",
-    "Profile": "user setup in tests, and Health Check reporting.",
-    "Report": "reports not run for a year, read by Org Optimizer's Unused setup section. Platform feature, every edition; queried dynamically, so it cannot break the compile.",
+    "Organization": "org level facts read by Org Checkup; the fiscal year start and name the settings console shows.",
+    "FiscalYearSettings": "whether the org defined a custom fiscal year, read by Org Checkup. Platform setup object; queried dynamically, so it cannot break the compile.",
+    "Profile": "user setup in tests, and Org Checkup reporting.",
+    "Report": "reports not run for a year, read by Org Optimizer's unused setup findings. Platform feature, every edition; queried dynamically, so it cannot break the compile.",
     "PermissionSetGroupComponent": "which permission sets are inside a group, so Unused setup does not call them unassigned. Platform feature, every edition; queried dynamically.",
-    "FlowDefinitionView":"inactive flows, read by Org Optimizer's Unused setup section. Platform feature, every edition; queried dynamically.",
-    # Tooling API objects, read by Scan Org Automation through the org connection.
-    # Named only in callout query strings, so they cannot break the compile.
-    "CustomField": "the BarnCRM Automation Control fields a formula or flow refers to, for Covered by Pause All. Tooling API, every edition with API access.",
-    "MetadataComponentDependency": "what refers to Check BarnCRM Automation or the setting, for Covered by Pause All. Tooling API, every edition with API access.",
-    "ValidationRule": "the org's validation rules on the Automation tab, and the ones Deactivate Org Flows and Validation Rules turns off and restores. Tooling API, every edition with API access.",
-    "FlowDefinition": "a flow's active version, saved before Deactivate Org Flows and Validation Rules turns it off and put back by Restore. Tooling API, every edition with API access.",
-    "WorkflowRule": "the org's workflow rules on the Automation tab. Tooling API, every edition with API access.",
-    "PlatformEventSubscriberConfig": "the running user of the Connector Integration User lane's event trigger, written when an admin chooses the integration user. Tooling API text only, never compiled; every edition with platform events and API access.",
-    "SetupAuditTrail":"the Setup changes the nightly Setup Changes copy keeps beyond 180 days. Platform setup object, every edition; queried dynamically, read only.",
-    "Site": "the org's active Salesforce Sites and their guest users, for public forms' Health Check and links. Setup object in every edition BarnCRM supports, read only.",
+    "FlowDefinitionView":"inactive flows, read by Org Optimizer's unused setup findings. Platform feature, every edition; queried dynamically.",
+    # Tooling API objects, written through the org connection.
+    # Named only in callout strings, so they cannot break the compile.
+    "PlatformEventSubscriberConfig": "the running user of the Integration Builder Integration User lane's event trigger, written when an admin chooses the integration user. Tooling API text only, never compiled; every edition with platform events and API access.",
+    "Site": "the org's active Salesforce Sites and their guest users, for public forms' Org Checkup and links. Setup object in every edition BarnCRM supports, read only.",
     "SiteDetail": "a Salesforce Site's secure address, for public form links. Setup object in every edition BarnCRM supports, read only.",
     # Setup objects. These are how a package inspects or assigns its own access.
     "PermissionSet": "the packaged permission sets.",
@@ -162,7 +156,6 @@ ALLOWED = {
     "Group": "the All Internal Users group a shared Find query is shared with. Platform feature, every edition.",
     "GroupMember": "All Internal Users added to or removed from the Programs Participant Records group by the participant privacy preset. Platform feature, every edition.",
     "QueueSobject": "the Request object added to the Requests queue the first Projects install creates. Platform feature, every edition.",
-    "AccountShare": "Manual shares of an Account to a BarnCRM brand group, for brand-restricted visibility. Platform feature, every edition.",
     # Async plumbing.
     "AsyncApexJob": "asserting that a queueable or batch was enqueued.",
     "BatchApexErrorEvent": "a full rollup recalculation chunk the platform stopped, queued again. Platform feature, every edition with Apex.",

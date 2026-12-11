@@ -2,8 +2,8 @@
 <LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
   <apiVersion>67.0</apiVersion>
   <description>
-    The Health Check result badge and the stored last run reader, shared by the Home page's
-    Health Check tile and the Org Optimizer package. Exposed so that package can import it.
+    The Org Checkup result badge and the stored last run reader, shared by the Home page's
+    Org Checkup tile and the Org Optimizer package. Exposed so that package can import it.
   </description>
   <isExposed>true</isExposed>
 </LightningComponentBundle>

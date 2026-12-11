@@ -13,17 +13,17 @@ jest.mock(
 
 describe('c/barnTabs', () => {
   it('opens a tab by the name Apex qualified, asking once per tab', async () => {
-    expect(tabApiName('Find')).toBe('Find');
-    const reference = await tabPageReference('Find', { c__x: '1' });
+    expect(tabApiName('Record_Finder')).toBe('Record_Finder');
+    const reference = await tabPageReference('Record_Finder', { c__x: '1' });
     expect(reference).toEqual({
       type: 'standard__navItemPage',
-      attributes: { apiName: 'barn__Find' },
+      attributes: { apiName: 'barn__Record_Finder' },
       state: { c__x: '1' }
     });
-    await loadTabNames(['Find', 'Import']);
+    await loadTabNames(['Record_Finder', 'Super_Importer']);
     expect(tabApiNames).toHaveBeenCalledTimes(2);
-    expect(tabApiNames).toHaveBeenLastCalledWith({ tabs: ['Import'] });
-    expect(tabApiName('Import')).toBe('barn__Import');
+    expect(tabApiNames).toHaveBeenLastCalledWith({ tabs: ['Super_Importer'] });
+    expect(tabApiName('Super_Importer')).toBe('barn__Super_Importer');
   });
 
   it('keeps the name as written when Apex fails', async () => {

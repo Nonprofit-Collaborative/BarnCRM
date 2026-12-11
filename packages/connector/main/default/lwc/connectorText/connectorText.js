@@ -1,7 +1,7 @@
 import { helpText } from 'c/barnHelpText';
 
 /**
- * BarnCRM Connector's page text by help key. c/connectorRules returns keys, not text,
+ * BarnCRM Integration Builder's page text by help key. c/connectorRules returns keys, not text,
  * so it stays framework free; this table turns a key into its words, each read with a literal
  * helpText call so scripts/ci/check-help-text.py can find it. `say(key, ...values)` fills `{0}`,
  * `{1}` in order.

@@ -3,37 +3,11 @@ import SettingsConsole from 'c/settingsConsole';
 import getConsoleModel from '@salesforce/apex/SettingsController.getConsoleModel';
 import getRecentChanges from '@salesforce/apex/SettingsController.getRecentChanges';
 import * as navigation from 'lightning/navigation';
-import { groupRows, findBox } from '../settingsGroups';
+import { groupRows, findBox, boxOf, LIMITS_BOX } from '../settingsGroups';
 
-// The boxed sub-sections on every BarnCRM Settings page, and the People and Households page
-// that merged the Households and Relationships pages (P1).
+// The boxed sub-sections on every BarnCRM Settings page. Each row names its box (Box on its
+// Setting Definition row); Limits and Retention is last and closed until opened.
 
-jest.mock('@salesforce/label/c.Core_SettingsGroup_People', () => ({ default: 'People' }), {
-  virtual: true
-});
-jest.mock('@salesforce/label/c.Core_SettingsGroup_Households', () => ({ default: 'Households' }), {
-  virtual: true
-});
-jest.mock(
-  '@salesforce/label/c.Core_SettingsGroup_HouseholdNames',
-  () => ({ default: 'Household Names and Greetings' }),
-  { virtual: true }
-);
-jest.mock(
-  '@salesforce/label/c.Core_Feature_Relationships_Name',
-  () => ({ default: 'Relationships' }),
-  { virtual: true }
-);
-jest.mock(
-  '@salesforce/label/c.Core_SettingsGroup_Preferences',
-  () => ({ default: 'Preferences' }),
-  { virtual: true }
-);
-jest.mock(
-  '@salesforce/label/c.Core_SettingsGroup_RollupBuilder',
-  () => ({ default: 'Rollup Builder' }),
-  { virtual: true }
-);
 jest.mock('@salesforce/apex/SettingsController.getConsoleModel', () => ({ default: jest.fn() }), {
   virtual: true
 });
@@ -54,15 +28,16 @@ jest.mock(
 
 const PAGE = 'People and Households';
 
-function row(key, label, section = PAGE, dataType = 'Checkbox') {
+function row(key, label, box, section = PAGE, dataType = 'Checkbox') {
   return {
     key,
     label,
     description: null,
     dataType,
     section,
+    box,
     component: null,
-    navigationTarget: dataType === 'Component' ? 'Data_Hygiene' : null,
+    navigationTarget: dataType === 'Component' ? 'Org_Optimizer' : null,
     helpUrl: null,
     value: 'false',
     checked: false,
@@ -70,34 +45,54 @@ function row(key, label, section = PAGE, dataType = 'Checkbox') {
   };
 }
 
-/** The merged page as Core ships it, plus a row no box names, and a General page. */
-function peopleAndHouseholdsModel() {
+/** People and Households in four boxes, a General page with a limits box, and one with none. */
+function consoleModel() {
   return {
     canEdit: true,
     sections: [
       {
         name: PAGE,
         settings: [
-          row('Household_Membership_Mode__c', 'How people belong to a household'),
-          row('Auto_Create_Households__c', 'Create a household automatically'),
-          row('Delete_Empty_Households__c', 'Delete a household once it is empty'),
-          row('Keep_Households_Of_Deleted_People__c', 'Keep the households of deleted people'),
-          row('Household_Naming_Preview', 'Preview and Recompute', PAGE, 'Component'),
-          row('Include_Deceased_In_Name__c', 'Include people who have died in names'),
-          row('Relationship_Auto_Reciprocal__c', 'Keep both sides of relationships in step'),
-          row('Brand_New_Setting__c', 'A setting added after this list was written')
+          row('Household_Membership_Mode__c', 'How people belong to a household', 'People'),
+          row('Auto_Create_Households__c', 'Create a household automatically', 'People'),
+          row('Delete_Empty_Households__c', 'Delete a household once it is empty', 'Households'),
+          row(
+            'Keep_Households_Of_Deleted_People__c',
+            'Keep the households of deleted people',
+            'Households'
+          ),
+          row(
+            'Household_Naming_Preview',
+            'Preview and Recompute',
+            'Household Names and Greetings',
+            PAGE,
+            'Component'
+          ),
+          row(
+            'Include_Deceased_In_Name__c',
+            'Include people who have died in names',
+            'Household Names and Greetings'
+          ),
+          row(
+            'Relationship_Auto_Reciprocal__c',
+            'Keep both sides of relationships in step',
+            'Relationships'
+          )
         ]
       },
       {
         name: 'General',
         settings: [
-          row('Coexistence_Mode__c', 'Coexistence mode', 'General'),
-          row('Not_Yet_Grouped__c', 'A new General setting', 'General')
+          row('Import_Chunk_Size__c', 'Rows per import batch', LIMITS_BOX, 'General'),
+          row('Coexistence_Mode__c', 'Coexistence mode', 'Preferences', 'General'),
+          row('Not_Yet_Boxed__c', 'A new General setting', null, 'General')
         ]
       },
       {
-        name: 'Duplicate Matching',
-        settings: [row('Duplicate_Review', 'Duplicate Matching', 'Duplicate Matching', 'Component')]
+        name: 'Duplicate Manager',
+        settings: [
+          row('Duplicate_Review', 'Duplicate Manager', null, 'Duplicate Manager', 'Component')
+        ]
       }
     ]
   };
@@ -128,9 +123,9 @@ function openSection(name) {
   navigation.CurrentPageReference.emit({ state: { c__section: name } });
 }
 
-describe('c-settings-console boxed sub-sections (P1)', () => {
+describe('c-settings-console boxed sub-sections', () => {
   beforeEach(() => {
-    getConsoleModel.mockResolvedValue(peopleAndHouseholdsModel());
+    getConsoleModel.mockResolvedValue(consoleModel());
     getRecentChanges.mockResolvedValue([]);
   });
 
@@ -141,7 +136,7 @@ describe('c-settings-console boxed sub-sections (P1)', () => {
     }
   });
 
-  it('shows People and Households as People, Households, naming and Relationships boxes', async () => {
+  it('shows each row in the box it names, in the order of the rows', async () => {
     const element = build();
     await settle();
 
@@ -152,7 +147,6 @@ describe('c-settings-console boxed sub-sections (P1)', () => {
       'Household Names and Greetings',
       'Relationships'
     ]);
-    // The Duplicates row is on the Duplicate Matching page (batch 10), not in the People box.
     expect(shown[0].keys).toEqual(['Household_Membership_Mode__c', 'Auto_Create_Households__c']);
     expect(shown[2].keys).toEqual(['Household_Naming_Preview', 'Include_Deceased_In_Name__c']);
     expect(shown[3].keys).toEqual(['Relationship_Auto_Reciprocal__c']);
@@ -160,40 +154,61 @@ describe('c-settings-console boxed sub-sections (P1)', () => {
     expect(box.getAttribute('aria-labelledby')).toBe(box.querySelector('h2').id);
   });
 
-  it('puts a row no box names in the page fallback box, so no setting disappears', async () => {
+  it('puts a row that names no box in the box titled with its page, so no setting disappears', async () => {
     const element = build();
+    await settle();
+    openSection('General');
     await settle();
 
     const shown = boxes(element);
-    expect(shown[1].keys).toEqual([
-      'Delete_Empty_Households__c',
-      'Keep_Households_Of_Deleted_People__c',
-      'Brand_New_Setting__c'
-    ]);
-    const everyKey = shown.flatMap((one) => one.keys);
-    expect(everyKey).toHaveLength(peopleAndHouseholdsModel().sections[0].settings.length);
-
-    openSection('General');
-    await settle();
-    expect(boxes(element)).toEqual([
-      {
-        id: 'Preferences',
-        heading: 'Preferences',
-        keys: ['Coexistence_Mode__c', 'Not_Yet_Grouped__c']
-      }
-    ]);
+    expect(shown.map((box) => box.id)).toEqual(['Preferences', 'General', LIMITS_BOX]);
+    expect(shown[1].keys).toEqual(['Not_Yet_Boxed__c']);
   });
 
-  it('shows a page with no boxes listed in one box titled with the page name', async () => {
+  it('keeps Limits and Retention last and closed until its heading is clicked', async () => {
     const element = build();
     await settle();
-    openSection('Duplicate Matching');
+    openSection('General');
+    await settle();
+
+    const limits = () => element.shadowRoot.querySelector(`section[data-box="${LIMITS_BOX}"]`);
+    const toggle = limits().querySelector('button[data-box-toggle]');
+    expect(toggle.getAttribute('aria-expanded')).toBe('false');
+    expect(limits().querySelector('[data-key="Import_Chunk_Size__c"]')).toBeNull();
+
+    toggle.click();
+    await settle();
+    expect(limits().querySelector('button[data-box-toggle]').getAttribute('aria-expanded')).toBe(
+      'true'
+    );
+    expect(limits().querySelector('[data-key="Import_Chunk_Size__c"]')).not.toBeNull();
+    // An ordinary box has no toggle.
+    const preferences = element.shadowRoot.querySelector('section[data-box="Preferences"]');
+    expect(preferences.querySelector('button[data-box-toggle]')).toBeNull();
+  });
+
+  it('opens Limits and Retention when a link names it', async () => {
+    const element = build();
+    await settle();
+    openSection('limits and retention');
+    await settle();
+
+    const selected = element.shadowRoot.querySelector('lightning-vertical-navigation');
+    expect(selected.selectedItem).toBe('General');
+    const limits = element.shadowRoot.querySelector(`section[data-box="${LIMITS_BOX}"]`);
+    expect(limits.querySelector('[data-key="Import_Chunk_Size__c"]')).not.toBeNull();
+  });
+
+  it('shows a page with no boxes named in one box titled with the page name', async () => {
+    const element = build();
+    await settle();
+    openSection('Duplicate Manager');
     await settle();
 
     expect(boxes(element)).toEqual([
       {
-        id: 'Duplicate Matching',
-        heading: 'Duplicate Matching',
+        id: 'Duplicate Manager',
+        heading: 'Duplicate Manager',
         keys: ['Duplicate_Review']
       }
     ]);
@@ -202,8 +217,8 @@ describe('c-settings-console boxed sub-sections (P1)', () => {
     expect(panelHeading.className).toContain('slds-assistive-text');
   });
 
-  it('shows the unsaved default note and Keep this setting inside the box (RM1 with P1)', async () => {
-    const model = peopleAndHouseholdsModel();
+  it('shows the unsaved default note and Keep this setting inside the box', async () => {
+    const model = consoleModel();
     const kept = model.sections[0].settings.find((one) => one.key === 'Delete_Empty_Households__c');
     kept.unsavedDefault = true;
     getConsoleModel.mockResolvedValue(model);
@@ -257,14 +272,14 @@ describe('c-settings-console boxed sub-sections (P1)', () => {
     }
   });
 
-  it('shows the duplicate rules note on Duplicate Matching, not on People and Households', async () => {
+  it('shows the duplicate rules note on Duplicate Manager, not on People and Households', async () => {
     const element = build();
     await settle();
 
     let notes = element.shadowRoot.querySelector('c-settings-setup-notes');
     expect(notes ? notes.shadowRoot.querySelector('[data-key="duplicates"]') : null).toBeNull();
 
-    openSection('Duplicate Matching');
+    openSection('Duplicate Manager');
     await settle();
     notes = element.shadowRoot.querySelector('c-settings-setup-notes');
     expect(notes.shadowRoot.querySelector('[data-key="duplicates"]')).not.toBeNull();
@@ -296,7 +311,7 @@ function shippedRowsByPage() {
         const component = value('Data_Type__c') === 'Component';
         const key = component ? developerName : value('Setting_Key__c');
         const page = value('Section__c');
-        (byPage[page] = byPage[page] || []).push({ key });
+        (byPage[page] = byPage[page] || []).push({ key, box: value('Box__c') });
       });
   });
   return byPage;
@@ -313,18 +328,20 @@ describe('settingsGroups against the shipped registry', () => {
     });
   });
 
-  it('puts the rows batches 10 and 11 added in the boxes that name them', () => {
+  it('puts shipped rows in the boxes their rows name', () => {
     const byPage = shippedRowsByPage();
-    const boxOf = (page, key) =>
+    const boxFor = (page, key) =>
       groupRows(page, byPage[page]).find((box) => box.rows.some((one) => one.key === key));
 
-    expect(boxOf('Addresses', 'Contact_Address_Change_Behavior__c').id).toBe('Address Updates');
-    expect(boxOf('Addresses', 'Address_Card_Fields__c').id).toBe('Address Card');
-    expect(boxOf('General', 'Job_Notifications__c').id).toBe('Preferences');
-    expect(boxOf('Rollups', 'Nightly_Run_Hour__c').id).toBe('Rollup Processing');
-    const duplicateBoxes = groupRows('Duplicate Matching', byPage['Duplicate Matching']);
+    expect(boxFor('Addresses', 'Contact_Address_Change_Behavior__c').id).toBe('Address Updates');
+    expect(boxFor('Addresses', 'Address_Card_Fields__c').id).toBe('Address Card');
+    expect(boxFor('General', 'Job_Notifications__c').id).toBe('Preferences');
+    expect(boxFor('General', 'Import_Chunk_Size__c').id).toBe(LIMITS_BOX);
+    const general = groupRows('General', byPage.General);
+    expect(general[general.length - 1].id).toBe(LIMITS_BOX);
+    const duplicateBoxes = groupRows('Duplicate Manager', byPage['Duplicate Manager']);
     expect(duplicateBoxes).toHaveLength(1);
-    expect(duplicateBoxes[0].id).toBe('Duplicate Matching');
+    expect(duplicateBoxes[0].id).toBe('Duplicate Manager');
     expect(duplicateBoxes[0].rows.map((one) => one.key)).toEqual(
       expect.arrayContaining([
         'Duplicate_Review',
@@ -333,55 +350,47 @@ describe('settingsGroups against the shipped registry', () => {
       ])
     );
   });
+
+  it('names every box in title case', () => {
+    const small = new Set(['a', 'an', 'and', 'for', 'in', 'of', 'on', 'or', 'the', 'to', 'by']);
+    Object.values(shippedRowsByPage())
+      .flat()
+      .filter((one) => one.box)
+      .forEach((one) => {
+        one.box.split(' ').forEach((word, index) => {
+          const lowerAllowed = index > 0 && small.has(word);
+          expect(lowerAllowed || /^[A-Z0-9]/.test(word)).toBe(true);
+        });
+      });
+  });
 });
 
 describe('settingsGroups', () => {
-  it('drops no row and shows no empty box', () => {
-    const rows = [{ key: 'Rollup_Definitions' }, { key: 'Some_Module_Row__c' }];
+  it('drops no row, shows no empty box and puts Limits and Retention last', () => {
+    const rows = [
+      { key: 'A', box: LIMITS_BOX },
+      { key: 'B', box: 'Rollup Processing' },
+      { key: 'C' }
+    ];
 
     const result = groupRows('Rollups', rows);
 
-    expect(result.map((box) => box.id)).toEqual(['Rollup Processing', 'Rollup Builder']);
-    expect(result[0].rows).toEqual([{ key: 'Some_Module_Row__c' }]);
+    expect(result.map((box) => box.id)).toEqual(['Rollup Processing', 'Rollups', LIMITS_BOX]);
+    expect(result.map((box) => box.collapsible)).toEqual([false, false, true]);
     expect(groupRows('Volunteers', [])).toEqual([]);
-    expect(groupRows('Unknown Page', [])).toEqual([]);
   });
 
   it('finds a box only on a page the console has, ignoring case and spacing', () => {
-    expect(findBox([PAGE], ' relationships ')).toEqual({ page: PAGE, box: 'Relationships' });
-    expect(findBox(['General'], 'Relationships')).toBeUndefined();
-    expect(findBox([PAGE], 'Nowhere')).toBeUndefined();
-    expect(findBox([PAGE], '')).toBeUndefined();
+    const sections = consoleModel().sections;
+    expect(findBox(sections, ' relationships ')).toEqual({ page: PAGE, box: 'Relationships' });
+    expect(findBox(sections, 'Nowhere')).toBeUndefined();
+    expect(findBox(sections, '')).toBeUndefined();
   });
 
-  it('names every box heading in a custom label written in title case', () => {
-    // Jest runs from the repository root (jest.config.js).
-    // A heading may reuse a Core label from another file, so read every Core label file.
-    const fs = require('fs');
-    const dir = 'packages/core/main/default/labels';
-    const xml = fs
-      .readdirSync(dir)
-      .filter((file) => file.endsWith('.labels-meta.xml'))
-      .map((file) => fs.readFileSync(`${dir}/${file}`, 'utf8'))
-      .join('\n');
-    const source = fs.readFileSync(
-      'packages/core/main/default/lwc/settingsConsole/settingsGroups.js',
-      'utf8'
-    );
-    const labels = {};
-    for (const match of xml.matchAll(/<fullName>(.*?)<\/fullName>[\s\S]*?<value>(.*?)<\/value>/g)) {
-      labels[match[1]] = match[2];
-    }
-    const imported = Array.from(source.matchAll(/label\/c\.(\w+)'/g)).map((match) => match[1]);
-
-    expect(imported.length).toBeGreaterThan(0);
-    const small = new Set(['a', 'an', 'and', 'for', 'in', 'of', 'on', 'or', 'the', 'to']);
-    imported.forEach((name) => {
-      expect(labels[name]).toBeDefined();
-      labels[name].split(' ').forEach((word, index) => {
-        const lowerAllowed = index > 0 && small.has(word);
-        expect(lowerAllowed || /^[A-Z]/.test(word)).toBe(true);
-      });
-    });
+  it('names the box a setting shows in, its page name when the row names none', () => {
+    const sections = consoleModel().sections;
+    expect(boxOf(sections, 'General', 'Import_Chunk_Size__c')).toBe(LIMITS_BOX);
+    expect(boxOf(sections, 'General', 'Not_Yet_Boxed__c')).toBe('General');
+    expect(boxOf(sections, 'General', 'Missing__c')).toBeUndefined();
   });
 });

@@ -60,7 +60,7 @@ and the person is listed with today as the Start Date (for Enrolled).
 From the person instead: click **Enroll** on their **Programs** card (in the BarnCRM Programs
 app) or on the **Programs at a Glance** card (in the BarnCRM app). A new enrollment opens with
 the person filled in; pick the **Program** and click **Save**. The glance card also shows their
-open enrollments and last service, and its **Record Service** button opens the Record Service
+open enrollments and last service, and its **Log a Service** button opens the Log a Service
 form on them (see [To Record a Service by Hand](#to-record-a-service-by-hand)); after saving you
 are back on their page.
 
@@ -168,11 +168,6 @@ As it moves on, change the **Status** (Open, Accepted or Closed) and, when it en
 organization's roles and Programs Admins can see a referral you make. The **Open Referrals** list
 on the **Referrals** tab shows everything not yet closed.
 
-If the other organization is in BarnCRM and uses your partner portal, pick it as **Partner
-Organization**. Turn on **Shared With Partner** only when the person agreed to share the referral:
-the partner's staff then see it in the portal (the person, dates, direction, status and outcome,
-never the notes).
-
 ## To Check Whether Someone Is Eligible
 
 If your admin has set up eligibility rules, the program page's **Eligibility** tab has an
@@ -189,10 +184,10 @@ changes the rules; you can still edit an enrollment's eligibility by hand.
 
 ## To Record a Service by Hand
 
-For someone who is not enrolled, or a one-off, the quickest way is **Record Service** at the
+For someone who is not enrolled, or a one-off, the quickest way is **Log a Service** at the
 top of the person's page (in the **BarnCRM Programs** app) or of their enrollment:
 
-1. Click **Record Service**. The **Person** is filled in (from an enrollment, the program's
+1. Click **Log a Service**. The **Person** is filled in (from an enrollment, the program's
    services are offered and the delivery is linked to that enrollment).
 2. Pick the **Service**, check the **Delivery Date** (today), the **Attendance** (Present) and
    the **Quantity** (1), and click **Save**.
@@ -236,7 +231,7 @@ A person's service plan is their goals, each with the steps toward it, kept on t
 1. Open the person's enrollment (click their name in the **Program Roster** panel).
 2. On the **Service Plan** tab, click **Add Goal**. Write the **Goal** (for example, "Find stable
    housing"), and fill in what you know: a **Description**, the **Status**, who it is **Assigned
-   To**, a **Target Date** and the **Next Review** date. Where your organization uses Logic Models
+   To**, a **Target Date** and the **Next Review** date. Where your organization uses Logic Model Builder
    you can also pick the **Outcome** the goal works toward.
 3. Click **Save**.
 4. Under the goal, type a step (for example, "Fill in the housing application") and click **Add

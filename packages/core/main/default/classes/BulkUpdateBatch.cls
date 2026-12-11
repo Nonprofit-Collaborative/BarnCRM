@@ -174,7 +174,7 @@ public with sharing class BulkUpdateBatch implements Database.Batchable<SObject>
 			failed = true;
 		}
 		try {
-			Import_Batch__c job = DataJobs.forFinish(jobId);
+			Data_Job__c job = DataJobs.forFinish(jobId);
 			job.Run_Log__c = DataJobs.finalLog(
 				job,
 				String.isBlank(stoppedBecause)
