@@ -20,7 +20,7 @@ Once per org, before the first run, give the test user what an admin gives staff
   the role, the account record types are refused and the module pages stay hidden; without the
   app entries, a module page with no app of its own opens BarnCRM Home instead.
 
-- **The BarnCRM Account record types.** BarnCRM's role permission sets give only the BarnCRM Organization Account record type
+- **The BarnCRM Account record types.** BarnCRM's role permission sets give only the Organization Account record type
   (see [Households](../admin-guide/households.md) and
   [BarnCRM Settings](../admin-guide/barncrm-settings.md)), and the tests make household and
   organization accounts. Assign a permission set of the org's own that grants Household and the

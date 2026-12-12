@@ -46,7 +46,7 @@ The **Households** tab comes with every BarnCRM role (Admin, Staff or Read Only)
 households with **New Household** on BarnCRM Home, not the standard **New** button.
 
 Organizations are the accounts of the record type chosen in **Record type for organizations**
-on **General**: one of your own, or **BarnCRM Organization** where your org has none (see
+on **General**: one of your own, or BarnCRM's own **Organization** where your org has none (see
 [BarnCRM Settings](barncrm-settings.md#record-type-for-organizations)), so your own business
 record type keeps working.
 

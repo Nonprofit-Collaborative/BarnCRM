@@ -266,14 +266,14 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 
 ## T-HH-18: Households Tab With the Role, Household Record Type Never Offered
 
-**Purpose:** the Household record type is never offered; the only record type a role gives is **BarnCRM Organization**; the Households tab comes with the BarnCRM roles, and households are still made only by BarnCRM.
+**Purpose:** the Household record type is never offered; the only record type a role gives is **Organization**; the Households tab comes with the BarnCRM roles, and households are still made only by BarnCRM.
 **Prerequisites:** a fresh scratch org of the Platform-only shape (no Account record types of its own) with Core deployed and Turn On BarnCRM not clicked; a staff user with the Team Member role.
 
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | As the staff user, open the **BarnCRM Console** app. | The **Households** tab is there, from the Team Member role. |
-| 2 | As the staff user, open Accounts and click **New**. | **Household** is not offered. If a record type choice shows, it offers **BarnCRM Organization**, which the Team Member role gives. |
-| 3 | As admin, in Setup, open Object Manager, Account, Record Types. | **Household** and **BarnCRM Organization** are listed and active. |
+| 2 | As the staff user, open Accounts and click **New**. | **Household** is not offered. If a record type choice shows, it offers **Organization**, which the Team Member role gives. |
+| 3 | As admin, in Setup, open Object Manager, Account, Record Types. | **Household** and **Organization** are listed and active. |
 | 4 | As admin, click **Turn On BarnCRM** in Getting Started with **Households** ticked (or tick **Turn on households** on **People and Households** and save). | **Turn on households** is ticked; its description says households are created with **New Household** on BarnCRM Home, not the standard **New** button. |
 | 5 | As the staff user, reload the **BarnCRM Console** app. | The **Households** tab is still there. |
 | 6 | As the staff user, open Accounts and click **New**. | Still no **Household**; the account saves and appears on **Organizations**, not **Households**. |
@@ -286,20 +286,20 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 
 ## T-HH-19: Record Type for Organizations Is Detected and Can Be Changed
 
-**Purpose:** BarnCRM picks the org's own record type for organizations, and uses its own BarnCRM Organization where the org has none.
+**Purpose:** BarnCRM picks the org's own record type for organizations, and uses its own Organization where the org has none.
 **Prerequisites:** admin. Run once in a Person Accounts org (it has **Business Account**) and once in a Platform-only org.
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **BarnCRM Settings**, **General**. | **Record type for organizations** shows **Business Account** in the Person Accounts org and **BarnCRM Organization** in the Platform-only org; never blank. |
-| 2 | Open the dropdown. | In the Person Accounts org it lists the org's active Account record types and no **No record type** or **BarnCRM Organization**; in the Platform-only org it lists **BarnCRM Organization** and no **No record type**. Never **Household** or a person account record type. In Setup, Object Manager, Account, Record Types, **BarnCRM Organization** is active, and no profile has it. |
+| 1 | Open **BarnCRM Settings**, **General**. | **Record type for organizations** shows **Business Account** in the Person Accounts org and **Organization** in the Platform-only org; never blank. |
+| 2 | Open the dropdown. | In the Person Accounts org it lists the org's active Account record types and no **No record type** or **Organization**; in the Platform-only org it lists **Organization** and no **No record type**. Never **Household** or a person account record type. In Setup, Object Manager, Account, Record Types, **Organization** is active, and no profile has it. |
 | 3 | Open the **Organizations** tab. | Accounts of the chosen record type are listed; households and person accounts are not. |
 | 4 | Open one of those organizations. | The **Affiliations** panel and the website show; no **Name and Greetings**, no **Members**, no **Erase Person**. |
 | 5 | Import a file with one person and the organization `Zztest Rt Org`. | `Zztest Rt Org` is created with the chosen record type and appears on the **Organizations** tab. |
 | 6 | In an org with a second business record type, choose it in the setting and save. | Saved, and listed in **Recent Changes**. The **Organizations** tab now lists accounts of that record type instead. Open one: **Is Organization** is checked, and the **Affiliations** panel and website show, with Fundraising and Volunteers the organization sections too; an account of the first record type now shows **Is Organization** unchecked. |
 | 7 | With that record type still chosen, import a file with one person and the organization `Zztest Rt Org 2`, give an organization an address in its billing fields, and load sample data in a sandbox without it. | `Zztest Rt Org 2` is created with that record type; the organization with the billing address gets a first address of type **Work**; sample data's organizations get that record type and the sample data count lists them. |
 | 8 | As a user whose profile and permission sets do not give that record type, import a file with two people: one at `Zztest Rt Org 2` (now in Salesforce) and one at the new organization `Zztest Rt Org 3`. | The first row loads, linked to `Zztest Rt Org 2`. The second is rejected with **This row's organization is not in Salesforce yet, and you cannot use the ... record type**, naming it by its label; the run log says no new organization was created for the same reason. `Zztest Rt Org 3` is not created. |
-| 9 | In the Platform-only org, with **BarnCRM Organization** still in the setting, as the staff user (the Team Member role, no record type from their profile) import a file with one person and the organization `Zztest Rt Org 4`. | `Zztest Rt Org 4` is created as **BarnCRM Organization** and is on the **Organizations** tab. As admin, run **Org Checkup**: no **You Cannot Use the Record Type for Organizations**. |
+| 9 | In the Platform-only org, with **Organization** still in the setting, as the staff user (the Team Member role, no record type from their profile) import a file with one person and the organization `Zztest Rt Org 4`. | `Zztest Rt Org 4` is created as **Organization** and is on the **Organizations** tab. As admin, run **Org Checkup**: no **You Cannot Use the Record Type for Organizations**. |
 
 **Cleanup:** set the setting back to its first value; delete `Zztest Rt Org`, `Zztest Rt Org 4` and the imported people.
 

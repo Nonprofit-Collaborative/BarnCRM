@@ -114,12 +114,12 @@ above need Read, and Edit where people change them, from the profile as well.
 
 ## Who Can Create Organizations
 
-Every BarnCRM role gives BarnCRM's own **BarnCRM Organization** record type. Under the role
+Every BarnCRM role gives BarnCRM's own **Organization** record type. Under the role
 cards, a **Who Can Create Organizations** box on the Access page says who can create
 organizations with the record type chosen in
 **Record type for organizations** ([BarnCRM Settings](barncrm-settings.md#record-type-for-organizations)):
 
-- **BarnCRM Organization** or **No record type**: everyone with the Admin or Team Member role
+- **Organization** (BarnCRM's own) or **No record type**: everyone with the Admin or Team Member role
   and Create on Accounts (see the table above). Nothing else to do.
 - **A record type of your org's own**: BarnCRM's roles do not give it. People need it from their
   profile's Record Type Settings or from a permission set of your own. The page names the record

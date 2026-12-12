@@ -556,7 +556,7 @@ log says this when the record type chosen in **Record type for organizations** (
 BarnCRM Settings) is not available to the user who loaded the file. Organizations already in
 Salesforce are still matched, but each row whose organization would be new is rejected with
 **"This row's organization is not in Salesforce yet, and you cannot use the ... record type"**,
-rather than loaded without it. BarnCRM's roles give only the **BarnCRM Organization** record
+rather than loaded without it. BarnCRM's roles give only BarnCRM's own **Organization** record
 type, so for a record type of your own give that user the record type in Setup (on their
 profile or a permission set of your own), or choose a record type they have in the setting,
 then load the rejected rows again. With **No record type** chosen this never happens.
