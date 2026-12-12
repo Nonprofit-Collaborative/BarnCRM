@@ -76,8 +76,15 @@ public with sharing class ProjectBilling {
 				AccessLevel.USER_MODE
 			)
 		) {
-			String what =
-				expense.Category__c + (String.isBlank(expense.Description__c) ? '' : ': ' + expense.Description__c);
+			List<String> parts = new List<String>();
+			for (String part : new List<String>{ expense.Category__c, expense.Description__c }) {
+				if (!String.isBlank(part)) {
+					parts.add(part);
+				}
+			}
+			String what = parts.isEmpty()
+				? BarnHelp.text('Projects', 'Projects_Invoice_ExpenseFallback')
+				: String.join(parts, ': ');
 			add(lines, sources, 'Expense', what, expense.Date__c, 1);
 			lines[lines.size() - 1].Unit_Price__c = expense.Amount__c;
 			sources[sources.size() - 1].add(expense);
