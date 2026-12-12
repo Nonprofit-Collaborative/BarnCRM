@@ -66,6 +66,14 @@ public with sharing class SettingsController {
 		 */
 		@AuraEnabled
 		public String deploymentId;
+		/**
+		 * The rows a Shown When condition names that are installed but not on this page (hidden
+		 * for this person or this org), by DeveloperName. The console hides a row whose condition
+		 * names one of them, since the row it depends on is hidden; a name in no row at all is
+		 * not installed, and its condition is ignored.
+		 */
+		@AuraEnabled
+		public List<String> hiddenControllers;
 
 		@NamespaceAccessible
 		public Boolean getCanEdit() {
@@ -89,10 +97,22 @@ public with sharing class SettingsController {
 	public class SettingModel {
 		@AuraEnabled
 		public String key;
+		/** The row's DeveloperName, which another row's Shown When names. */
+		@AuraEnabled
+		public String name;
 		@AuraEnabled
 		public String label;
 		@AuraEnabled
 		public String description;
+		/** One short sentence shown under the setting's name (`Help_Line__c`), or null. */
+		@AuraEnabled
+		public String helpLine;
+		/**
+		 * When the row shows (`Shown_When__c`): `DeveloperName=value` conditions separated by `|`,
+		 * any one met; null for always. The console evaluates it as values change on the page.
+		 */
+		@AuraEnabled
+		public String shownWhen;
 		@AuraEnabled
 		public String dataType;
 		@AuraEnabled
@@ -358,7 +378,8 @@ public with sharing class SettingsController {
 					continue;
 				}
 				// The console's own test for showing a row, so search never lists a row the
-				// page hides.
+				// page leaves out. A row hidden by its Shown When depends on values the page
+				// may be changing, so the console drops it from the results it shows.
 				SettingModel shown = toSetting(definition);
 				if (shown == null) {
 					continue;
@@ -597,6 +618,7 @@ public with sharing class SettingsController {
 		for (
 			String part : new List<String>{
 				definition.MasterLabel,
+				definition.Help_Line__c,
 				definition.Description__c,
 				definition.Section__c,
 				definition.Box__c,
@@ -617,6 +639,7 @@ public with sharing class SettingsController {
 		Map<String, SectionModel> sectionsByName = new Map<String, SectionModel>();
 		List<Setting_Definition__mdt> definitions = SettingDefinitionSelector.getAll();
 		SectionPlaces places = new SectionPlaces(definitions);
+		Set<String> onPage = new Set<String>();
 		for (Setting_Definition__mdt definition : definitions) {
 			SettingModel setting;
 			try {
@@ -630,6 +653,7 @@ public with sharing class SettingsController {
 			if (setting == null) {
 				continue;
 			}
+			onPage.add(definition.DeveloperName.toLowerCase());
 			SectionModel section = sectionsByName.get(setting.section);
 			if (section == null) {
 				section = new SectionModel();
@@ -643,7 +667,48 @@ public with sharing class SettingsController {
 			section.settings.add(setting);
 		}
 		model.sections = inListedOrder(model.sections, places);
+		model.hiddenControllers = hiddenControllers(definitions, onPage);
 		return model;
+	}
+
+	/**
+	 * The rows some row's Shown When names that are installed (a shipped row) but not on the page
+	 * (`onPage`, lower case), by DeveloperName as shipped. The console knows every row on the page,
+	 * in any section; these are the ones it cannot see.
+	 */
+	@TestVisible
+	private static List<String> hiddenControllers(List<Setting_Definition__mdt> definitions, Set<String> onPage) {
+		Map<String, String> installed = new Map<String, String>();
+		for (Setting_Definition__mdt definition : definitions) {
+			installed.put(definition.DeveloperName.toLowerCase(), definition.DeveloperName);
+		}
+		Set<String> found = new Set<String>();
+		List<String> names = new List<String>();
+		for (Setting_Definition__mdt definition : definitions) {
+			for (String controller : controllersOf(definition.Shown_When__c)) {
+				String key = controller.toLowerCase();
+				if (installed.containsKey(key) && !onPage.contains(key) && found.add(key)) {
+					names.add(installed.get(key));
+				}
+			}
+		}
+		return names;
+	}
+
+	/** The DeveloperNames a Shown When value names: the part before `=` of each `|` condition. */
+	@TestVisible
+	private static List<String> controllersOf(String shownWhen) {
+		List<String> names = new List<String>();
+		if (String.isBlank(shownWhen)) {
+			return names;
+		}
+		for (String condition : shownWhen.split('\\|')) {
+			String name = condition.substringBefore('=').trim();
+			if (String.isNotBlank(name)) {
+				names.add(name);
+			}
+		}
+		return names;
 	}
 
 	/**
@@ -788,8 +853,11 @@ public with sharing class SettingsController {
 		setting.settingsObject = settingsObject;
 		setting.module = String.isBlank(definition.Module__c) ? CORE_MODULE : definition.Module__c.trim();
 		setting.key = isComponent ? definition.DeveloperName : definition.Setting_Key__c;
+		setting.name = definition.DeveloperName;
 		setting.label = definition.MasterLabel;
 		setting.description = definition.Description__c;
+		setting.helpLine = String.isBlank(definition.Help_Line__c) ? null : definition.Help_Line__c.trim();
+		setting.shownWhen = String.isBlank(definition.Shown_When__c) ? null : definition.Shown_When__c.trim();
 		setting.dataType = definition.Data_Type__c;
 		setting.minValue = definition.Min_Value__c;
 		setting.maxValue = definition.Max_Value__c;

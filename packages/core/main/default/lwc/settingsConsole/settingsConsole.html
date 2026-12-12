@@ -19,7 +19,10 @@
 
             <div class="slds-grid slds-wrap slds-gutters">
                 <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4">
-                    <c-settings-search onsettingselect={handleSearchSelect}></c-settings-search>
+                    <c-settings-search
+                        hidden-keys={hiddenKeyList}
+                        onsettingselect={handleSearchSelect}
+                    ></c-settings-search>
                     <!-- Below medium width the long section list becomes one Section box at the
                          top, so the chosen section is not pushed below the fold. -->
                     <lightning-combobox
@@ -99,6 +102,7 @@
                             class="slds-form-element slds-var-m-bottom_medium"
                             role="group"
                             aria-label={row.label}
+                            aria-describedby={row.helpLineId}
                         >
                             <template lwc:if={row.isCheckbox}>
                                 <lightning-input
@@ -274,27 +278,18 @@
                                         </span>
                                     </template>
                                 </div>
-                                <template lwc:if={row.ctor}>
-                                    <lwc:component
-                                        lwc:is={row.ctor}
-                                        data-panel
-                                        onsettingssaved={handleSettingsSaved}
-                                    ></lwc:component>
-                                </template>
-                                <template lwc:elseif={row.navigatesAway}>
-                                    <lightning-button
-                                        label={row.openLabel}
-                                        data-target={row.navigationTarget}
-                                        onclick={handleOpenSection}
-                                    ></lightning-button>
-                                </template>
-                                <template lwc:elseif={row.missing}>
-                                    <p class="slds-text-color_weak" role="status">
-                                        {labels.notInstalled}
-                                    </p>
-                                </template>
                             </template>
 
+                            <!-- Under the name: the help line, then the Default badge and the description behind (i). A panel shows them above itself. -->
+                            <template lwc:if={row.helpLine}>
+                                <p
+                                    class="slds-text-body_small slds-text-color_weak slds-var-m-top_xx-small"
+                                    id={row.helpLineId}
+                                    data-help-line={row.key}
+                                >
+                                    {row.helpLine}
+                                </p>
+                            </template>
                             <template lwc:if={row.showsHelpLine}>
                                 <div class="slds-grid slds-grid_vertical-align-center slds-wrap slds-var-m-top_xx-small">
                                     <template lwc:if={row.showsUnsavedDefault}>
@@ -324,6 +319,28 @@
                                         ></c-barn-help>
                                     </template>
                                 </div>
+                            </template>
+
+                            <template lwc:if={row.isComponent}>
+                                <template lwc:if={row.ctor}>
+                                    <lwc:component
+                                        lwc:is={row.ctor}
+                                        data-panel
+                                        onsettingssaved={handleSettingsSaved}
+                                    ></lwc:component>
+                                </template>
+                                <template lwc:elseif={row.navigatesAway}>
+                                    <lightning-button
+                                        label={row.openLabel}
+                                        data-target={row.navigationTarget}
+                                        onclick={handleOpenSection}
+                                    ></lightning-button>
+                                </template>
+                                <template lwc:elseif={row.missing}>
+                                    <p class="slds-text-color_weak" role="status">
+                                        {labels.notInstalled}
+                                    </p>
+                                </template>
                             </template>
                         </div>
                     </template>

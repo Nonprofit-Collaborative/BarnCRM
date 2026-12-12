@@ -140,6 +140,52 @@ private class SettingsControllerTest {
 		}
 	}
 
+	/**
+	 * Each row brings its help line and its Shown When for the console to evaluate, and the model
+	 * names the rows a condition names that are installed but not on the page.
+	 */
+	@IsTest
+	static void aRowCarriesItsHelpLineAndWhenItShows() {
+		System.runAs(TestUsers.admin()) {
+			stubDefinitions();
+			SettingDefinitionSelector.stubbedRows[0].Help_Line__c = '  How household names are built.  ';
+			SettingDefinitionSelector.stubbedRows[0].Shown_When__c = 'Auto_Create_Households=true';
+			SettingDefinitionSelector.stubbedRows[2].Shown_When__c = 'Written_By_The_Module=Yes|Not_Shipped=true';
+
+			Test.startTest();
+			SettingsController.ConsoleModel model = SettingsController.getConsoleModel();
+			Test.stopTest();
+
+			Map<String, SettingsController.SettingModel> byKey = new Map<String, SettingsController.SettingModel>();
+			for (SettingsController.SectionModel section : model.sections) {
+				for (SettingsController.SettingModel setting : section.settings) {
+					byKey.put(setting.key, setting);
+				}
+			}
+			SettingsController.SettingModel pattern = byKey.get(TEXT_KEY);
+			Assert.areEqual('Household_Name_Pattern', pattern.name, 'The row names itself for other rows');
+			Assert.areEqual('How household names are built.', pattern.helpLine, 'Its help line, trimmed');
+			Assert.areEqual('Auto_Create_Households=true', pattern.shownWhen, 'And when it shows');
+			Assert.isNull(byKey.get(CHECKBOX_KEY).helpLine, 'A row with no help line has none');
+			Assert.isNull(byKey.get(CHECKBOX_KEY).shownWhen, 'A row with no Shown When always shows');
+			Assert.areEqual(
+				new List<String>{ 'Written_By_The_Module' },
+				model.hiddenControllers,
+				'A Hidden row is installed but never on the page; a row nobody ships is not listed'
+			);
+		}
+	}
+
+	@IsTest
+	static void aShownWhenNamesTheRowsBeforeEachEquals() {
+		Assert.areEqual(
+			new List<String>{ 'Tasks_Enabled', 'Emails_Enabled' },
+			SettingsController.controllersOf(' Tasks_Enabled=true | Emails_Enabled=true '),
+			'Each condition names one row'
+		);
+		Assert.isTrue(SettingsController.controllersOf(null).isEmpty(), 'Blank names none');
+	}
+
 	private static User buildDavid() {
 		return SettingsTestPermissions.buildStandardUser('David', 'Okonkwo', 'david');
 	}

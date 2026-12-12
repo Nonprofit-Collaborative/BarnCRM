@@ -14,7 +14,7 @@
             {labels.resultsHeading}
         </h3>
         <ul class="slds-has-dividers_bottom-space" aria-labelledby="settings-search-results">
-            <template for:each={results} for:item="hit">
+            <template for:each={shownResults} for:item="hit">
                 <li key={hit.rowId} class="slds-item">
                     <button
                         type="button"
