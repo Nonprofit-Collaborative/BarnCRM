@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-    <label>High request due days</label>
+    <label>High requests due in (weekdays)</label>
     <protected>true</protected>
     <values><field>Setting_Key__c</field><value xsi:type="xsd:string">Request_Days_High__c</value></values>
     <values><field>Settings_Object__c</field><value xsi:type="xsd:string">Projects_Settings__c</value></values>
@@ -11,7 +11,7 @@
     </values>
     <values>
         <field>Box__c</field>
-        <value xsi:type="xsd:string">Limits and Retention</value>
+        <value xsi:type="xsd:string">Request Due Dates</value>
     </values>
     <values><field>Module__c</field><value xsi:type="xsd:string">Projects</value></values>
     <values><field>Data_Type__c</field><value xsi:type="xsd:string">Number</value></values>
@@ -21,4 +21,12 @@
     <values><field>Max_Value__c</field><value xsi:type="xsd:double">365</value></values>
     <values><field>Help_Path__c</field><value xsi:type="xsd:string">projects-requests.md</value></values>
     <values><field>Default_Value__c</field><value xsi:type="xsd:string">2</value></values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">A new High request is due this many weekdays after it is created, unless a due date is entered. Default 2.</value>
+  </values>
+  <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Projects_Requests_Enabled=true</value>
+  </values>
 </CustomMetadata>

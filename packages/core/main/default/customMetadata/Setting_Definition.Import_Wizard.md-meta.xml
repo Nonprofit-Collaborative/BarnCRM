@@ -8,7 +8,7 @@
   </values>
   <values>
     <field>Section__c</field>
-    <value xsi:type="xsd:string">Import</value>
+    <value xsi:type="xsd:string">Data Manager</value>
   </values>
   <values>
     <field>Group__c</field>
@@ -49,6 +49,14 @@
   <values>
     <field>Description__c</field>
     <value xsi:type="xsd:string">Load a spreadsheet of people, households and organizations. BarnCRM suggests what each column means, shows you exactly what would happen before anything is written, and then tells you what did happen, row by row.</value>
+  </values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Load a spreadsheet of people, households and organizations, see what will happen first, then a row-by-row result.</value>
+  </values>
+  <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Data_Manager_Enabled=true</value>
   </values>
   <values>
     <field>Help_Path__c</field>

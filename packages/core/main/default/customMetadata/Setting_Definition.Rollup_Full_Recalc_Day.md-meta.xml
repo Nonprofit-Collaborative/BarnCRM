@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-    <label>Night of the full recalculation</label>
+    <label>Night to recalculate every total</label>
     <protected>true</protected>
     <values><field>Setting_Key__c</field><value xsi:type="xsd:string">Full_Recalc_Day__c</value></values>
     <values><field>Settings_Object__c</field><value xsi:type="xsd:string">Rollup_Settings__c</value></values>
@@ -12,7 +12,7 @@
     </values>
     <values>
         <field>Box__c</field>
-        <value xsi:type="xsd:string">Rollup Processing</value>
+        <value xsi:type="xsd:string">Rollup Timing</value>
     </values>
     <values><field>Data_Type__c</field><value xsi:type="xsd:string">Picklist</value></values>
     <values><field>Picklist_Values__c</field><value xsi:type="xsd:string">Sunday:Sunday;Monday:Monday;Tuesday:Tuesday;Wednesday:Wednesday;Thursday:Thursday;Friday:Friday;Saturday:Saturday;Every_Night:Every night</value></values>
@@ -20,4 +20,12 @@
     <values><field>Sort_Order__c</field><value xsi:type="xsd:double">25</value></values>
     <values><field>Help_Path__c</field><value xsi:type="xsd:string">rollups.md</value></values>
     <values><field>Default_Value__c</field><value xsi:type="xsd:string">"Sunday"</value></values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Other nights recalculate only totals that may have changed; Every night does the full run nightly, which is slower on large orgs.</value>
+  </values>
+  <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Rollup_Builder_Enabled=true</value>
+  </values>
 </CustomMetadata>

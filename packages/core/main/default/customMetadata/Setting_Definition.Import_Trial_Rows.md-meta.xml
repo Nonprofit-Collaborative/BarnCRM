@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <label>Rows in a trial import</label>
+  <label>Rows imported first as a trial</label>
   <protected>true</protected>
   <values>
     <field>Setting_Key__c</field>
@@ -33,6 +33,14 @@
   <values>
     <field>Description__c</field>
     <value xsi:type="xsd:string">How many of a file's first rows Try the first rows imports for real before the rest, so a validation rule or a required field is met on a few rows rather than the whole file. 25 unless you change it, from 1 to 2,000; the import wizard lets you change it for one file.</value>
+  </values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Try the First Rows imports this many rows for real before the rest, so problems show on a few rows. Default 25.</value>
+  </values>
+  <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Data_Manager_Enabled=true</value>
   </values>
   <values>
     <field>Help_Path__c</field>

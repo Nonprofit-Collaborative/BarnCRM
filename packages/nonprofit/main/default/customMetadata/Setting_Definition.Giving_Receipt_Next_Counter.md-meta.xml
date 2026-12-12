@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <label>Receipt next counter</label>
+  <label>First receipt number each year</label>
   <protected>true</protected>
   <values>
     <field>Setting_Key__c</field>
@@ -37,6 +37,10 @@
   <values>
     <field>Description__c</field>
     <value xsi:type="xsd:string">The number a new series starts counting from. Leave it at 1 unless you are moving from another system and want to carry on where it stopped.</value>
+  </values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Each new year's receipt numbers start from this number. Leave 1 unless continuing numbering from another system.</value>
   </values>
   <values>
     <field>Help_Path__c</field>

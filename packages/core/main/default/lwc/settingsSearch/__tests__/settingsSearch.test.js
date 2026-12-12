@@ -69,6 +69,39 @@ describe('c-settings-search', () => {
     expect(handler.mock.calls[0][0].detail.section).toBe('Households');
   });
 
+  it('leaves out a row the console hides now, and lists it again once it shows', async () => {
+    const element = build();
+    element.hiddenKeys = ['Informal_Greeting_Pattern__c'];
+
+    const input = element.shadowRoot.querySelector('lightning-input');
+    input.value = 'greeting';
+    input.dispatchEvent(new CustomEvent('change'));
+    jest.runAllTimers();
+    await settle();
+
+    const keys = () =>
+      Array.from(element.shadowRoot.querySelectorAll('button')).map((button) => button.dataset.key);
+    expect(keys()).toEqual(['Formal_Greeting_Pattern__c']);
+
+    element.hiddenKeys = [];
+    await settle();
+    expect(keys()).toEqual(['Formal_Greeting_Pattern__c', 'Informal_Greeting_Pattern__c']);
+  });
+
+  it('says nothing matches when every hit is a hidden row', async () => {
+    const element = build();
+    element.hiddenKeys = HITS.map((hit) => hit.key);
+
+    const input = element.shadowRoot.querySelector('lightning-input');
+    input.value = 'greeting';
+    input.dispatchEvent(new CustomEvent('change'));
+    jest.runAllTimers();
+    await settle();
+
+    expect(element.shadowRoot.querySelectorAll('li')).toHaveLength(0);
+    expect(element.shadowRoot.querySelector('p[role="status"]')).not.toBeNull();
+  });
+
   it('says so plainly when nothing matches', async () => {
     search.mockResolvedValue([]);
     const element = build();

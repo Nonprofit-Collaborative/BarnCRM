@@ -146,7 +146,7 @@ changes: changing the map later does not change a saved step list.
 With the Fundraising module and **Gifts to Opportunities** chosen, the Opportunity Sync can
 copy more fields than its own (see [Opportunity Sync](opportunity-mirror.md)). Make a map
 **From** a record of kind **Gift** **To** a record of kind **Opportunity**, save it, and choose
-it in **BarnCRM Settings**, **Gift Syncs and Exports**, **Opportunity Sync map**. Each line
+it in **BarnCRM Settings**, **Sync with Salesforce Records**, **Opportunity Sync map**. Each line
 copies one gift field or a fixed value, with its changes and **When Blank, Use**. The sync
 never lets a map replace what it writes itself (Amount, Close Date, Stage, Account, Campaign,
 Name, Record Type), and leaves out lookups, gift fields the person saving cannot read and

@@ -35,6 +35,14 @@
     <value xsi:type="xsd:string">How many rows each batch of an import handles in the background. Leave it at 200. Lower it to 50 only when an import fails with a limit error, which happens in orgs with a lot of their own automation that runs when a person is saved.</value>
   </values>
   <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Leave at 200; lower it, for example to 50, only if an import stops with a limit error.</value>
+  </values>
+  <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Data_Manager_Enabled=true</value>
+  </values>
+  <values>
     <field>Help_Path__c</field>
     <value xsi:type="xsd:string">importing.md</value>
   </values>

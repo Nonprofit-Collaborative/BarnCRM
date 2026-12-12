@@ -47,6 +47,10 @@
     <value xsi:type="xsd:string" xml:space="preserve">Loads or removes the sample data set (200 households, 440 contacts, 25 organizations, 60 connections, 80 affiliations, and sample records for each installed module). For scratch orgs, sandboxes, and demos, never production.</value>
   </values>
   <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Loads or removes demo households, people and module records; for sandboxes and demos, never production.</value>
+  </values>
+  <values>
     <field>Help_Path__c</field>
     <value xsi:type="xsd:string">sample-data.md</value>
   </values>

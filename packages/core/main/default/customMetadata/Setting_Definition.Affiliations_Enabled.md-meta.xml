@@ -11,6 +11,10 @@
     <value xsi:type="xsd:string">Turn this on to keep each person's primary affiliation with an organization current, with the Affiliations card on person and organization pages. Turning it off again stops that automation and hides the card; every affiliation record stays. It is off until you turn it on.</value>
   </values>
   <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Keeps each person's primary organization up to date and shows the Affiliations card on person and organization pages.</value>
+  </values>
+  <values>
     <field>Help_Path__c</field>
     <value xsi:type="xsd:string">affiliations.md</value>
   </values>

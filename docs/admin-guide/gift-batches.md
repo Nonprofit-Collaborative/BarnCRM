@@ -73,7 +73,7 @@ does unless you or a suggestion says otherwise.
 
 A payment is marked **suggested** when its due date is within the date window of the line's
 date (its own, or the batch's) and its expected amount is within the allowed difference of
-the line's amount. These are the settings gift imports use: **BarnCRM Settings**, **Import**,
+the line's amount. These are the settings gift imports use: **BarnCRM Settings**, **Data Manager**,
 **Days either side of a payment's due date** and **Amount difference allowed**. When exactly
 one payment is suggested, the line chooses it and the cell says so; when two or more are,
 nothing is chosen and you pick. A payment you picked yourself stays picked. Change the amount

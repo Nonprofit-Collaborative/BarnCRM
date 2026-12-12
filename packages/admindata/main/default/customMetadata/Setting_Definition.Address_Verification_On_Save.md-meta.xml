@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-    <label>Verify addresses when saved</label>
+    <label>Check addresses with Smarty on save</label>
     <protected>true</protected>
     <values><field>Setting_Key__c</field><value xsi:type="xsd:string">Verify_On_Save__c</value></values>
     <values><field>Settings_Object__c</field><value xsi:type="xsd:string">Address_Verification_Settings__c</value></values>
@@ -11,7 +11,7 @@
     </values>
     <values>
         <field>Box__c</field>
-        <value xsi:type="xsd:string">Address Updates</value>
+        <value xsi:type="xsd:string">Address Upkeep</value>
     </values>
     <values><field>Module__c</field><value xsi:type="xsd:string">AddressVerification</value></values>
     <values><field>Data_Type__c</field><value xsi:type="xsd:string">Checkbox</value></values>
@@ -19,4 +19,8 @@
     <values><field>Description__c</field><value xsi:type="xsd:string">Checks a current address within moments of it being added or its street, city, state, postal code or country changing. Addresses saved by an import wait for the nightly check. On by default.</value></values>
     <values><field>Help_Path__c</field><value xsi:type="xsd:string">address-verification.md</value></values>
     <values><field>Default_Value__c</field><value xsi:type="xsd:string">true</value></values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">A new or changed current address is checked within moments; addresses from imports wait for the nightly check. On by default.</value>
+  </values>
 </CustomMetadata>

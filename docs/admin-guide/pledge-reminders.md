@@ -19,13 +19,13 @@ run does anything.
 
 ## How to Turn It On
 
-1. Open **BarnCRM Settings**, then **Fundraising**. Under **Commitments and Installments**, open
+1. Open **BarnCRM Settings**, then **Fundraising**. Under **Commitments and Scheduled Payments**, open
    **Thank-Yous and Reminders** and scroll to its **Pledge Reminders** section. This is where you
    write and watch the steps.
 2. Write your steps (below) and choose your email templates. BarnCRM ships two to start from:
    **BarnCRM: pledge installment coming due** and **BarnCRM: pledge installment overdue**. Edit
    them, or write your own in Salesforce's email template editor.
-3. Back in **BarnCRM Settings**, under **Commitments and Installments**, turn on **Send pledge
+3. Back in **BarnCRM Settings**, under **Commitments and Scheduled Payments**, turn on **Send pledge
    reminders**. Until you do, the Pledge Reminders section says reminders are off.
 4. Press **Send Reminders Now** to run once, or turn on **Run every night** in the Pledge
    Reminders section to switch on the Pledge Reminders step of

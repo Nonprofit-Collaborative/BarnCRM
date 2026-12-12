@@ -1,4 +1,4 @@
-import { LightningElement } from 'lwc';
+import { LightningElement, api } from 'lwc';
 import search from '@salesforce/apex/SettingsController.search';
 import INPUT_LABEL from '@salesforce/label/c.Core_SettingsSearch_InputLabel';
 import PLACEHOLDER from '@salesforce/label/c.Core_SettingsSearch_InputLabel';
@@ -30,6 +30,12 @@ export default class SettingsSearch extends LightningElement {
     }
   };
 
+  /**
+   * The keys of the rows the console hides now by their Shown When. Their hits are left out, so
+   * a result never lands on a row that is not on the page; they come back once the row shows.
+   */
+  @api hiddenKeys = [];
+
   results = [];
   searched = false;
   failed = false;
@@ -41,12 +47,18 @@ export default class SettingsSearch extends LightningElement {
     this.clearTimer();
   }
 
+  /** The hits for rows on the page now. */
+  get shownResults() {
+    const hidden = new Set(this.hiddenKeys || []);
+    return this.results.filter((hit) => !hidden.has(hit.key));
+  }
+
   get hasResults() {
-    return this.results.length > 0;
+    return this.shownResults.length > 0;
   }
 
   get showNoResults() {
-    return this.searched && !this.failed && this.results.length === 0;
+    return this.searched && !this.failed && this.shownResults.length === 0;
   }
 
   handleInput(event) {

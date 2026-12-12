@@ -179,7 +179,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core a
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **BarnCRM Settings**, **Fundraising**, **Commitments and Installments**. | **Send pledge reminders** is off, and **Thank-Yous and Reminders** is listed below it. |
+| 1 | Open **BarnCRM Settings**, **Fundraising**, **Commitments and Scheduled Payments**. | **Send pledge reminders** is off, and **Thank-Yous and Reminders** is listed below it. |
 | 2 | Open **Thank-Yous and Reminders** and scroll to the **Pledge Reminders** section. | A warning notice says reminders are off. **Send Reminders Now** is disabled. The **No Steps Yet** empty state shows, and the log shows **No Reminders Yet**. The counts show as tiles. |
 | 3 | Choose **New Step**. Name `Week late`, **Days From Due Date** `7`, **Channel** `Email`, choose **BarnCRM: pledge installment overdue**. Save. | The step is listed with timing `7 days after the due date` and its template name. |
 | 4 | Choose **New Step** again. Name `Final letter`, **Days From Due Date** `30`, **Channel** `Letter`. Save. | Listed with timing `30 days after the due date`; the template column is empty. |

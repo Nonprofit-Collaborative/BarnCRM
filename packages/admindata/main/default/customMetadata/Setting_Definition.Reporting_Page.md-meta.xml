@@ -25,4 +25,8 @@
     <values><field>Description__c</field><value xsi:type="xsd:string">Dashboards across BarnCRM objects, one for each module installed, with filters that reach every widget. Each person sees only the records their own access allows. Nothing here needs setting up.</value></values>
     <values><field>Sort_Order__c</field><value xsi:type="xsd:double">10</value></values>
     <values><field>Help_Path__c</field><value xsi:type="xsd:string">advanced-reporting.md</value></values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Dashboards across BarnCRM records, one per installed module; each person sees only what their access allows.</value>
+  </values>
 </CustomMetadata>

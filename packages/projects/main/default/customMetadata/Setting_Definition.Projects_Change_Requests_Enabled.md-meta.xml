@@ -15,4 +15,8 @@
     <values><field>Description__c</field><value xsi:type="xsd:string">Change requests with hours and an amount; approved ones add to the project's budget. While off, new requests are refused; saved requests keep counting. Needs Enable PSA and Track time and budgets. Default: off.</value></values>
     <values><field>Help_Path__c</field><value xsi:type="xsd:string">projects-psa.md</value></values>
     <values><field>Default_Value__c</field><value xsi:type="xsd:string">false</value></values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Change requests with hours and an amount; approved ones add to the project budget. Off: new ones are refused.</value>
+  </values>
 </CustomMetadata>

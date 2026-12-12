@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-  <label>Turn on merge records</label>
+  <label>Turn on merging other BarnCRM records</label>
   <protected>true</protected>
   <values>
     <field>Data_Type__c</field>
@@ -9,6 +9,10 @@
   <values>
     <field>Description__c</field>
     <value xsi:type="xsd:string">Turn this on to add Merge Records to the Duplicate Manager tab, where an admin merges two records of the same BarnCRM object (two funds, say): pick the one to keep, choose which value each field keeps, and the related records move to it. Every merge can be undone for 15 days. People and households keep their own merge. It is off until you turn it on.</value>
+  </values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Adds Merge Records to Advanced Duplicates, for merging two BarnCRM records of the same kind, such as two funds; undo within 15 days.</value>
   </values>
   <values>
     <field>Help_Path__c</field>

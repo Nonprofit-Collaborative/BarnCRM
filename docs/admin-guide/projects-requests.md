@@ -17,8 +17,8 @@ it on, and it does not need Track time and budgets.
 
 ## Settings
 
-BarnCRM Settings, **Projects** (org-wide; the four due days are in its **Limits and
-Retention** box):
+BarnCRM Settings, **Projects** (org-wide; the four due days are in its **Request Due Dates**
+box, which shows while **Track requests and issues** is on):
 
 | Setting | Default | What it does |
 |---|---|---|

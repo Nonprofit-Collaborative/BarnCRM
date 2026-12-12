@@ -1381,8 +1381,7 @@ describe('c-settings-console', () => {
       await settle();
       getRecentChanges.mockClear();
 
-      const panel = element.shadowRoot.querySelector('h3[data-key="Core_Organization_Address"]')
-        .parentElement.nextElementSibling;
+      const panel = element.shadowRoot.querySelector('[data-panel]');
       panel.dispatchEvent(new CustomEvent('settingssaved'));
       await settle();
 
@@ -2094,6 +2093,236 @@ describe('c-settings-console', () => {
 
       const note = element.shadowRoot.querySelector(`[data-turned-on="${RISKY}"]`);
       expect(note.textContent).toContain('Turned on by Maria');
+    });
+  });
+
+  describe('Help lines and rows shown only when', () => {
+    const row = (name, dataType, extra = {}) => ({
+      key: `${name}__c`,
+      name,
+      label: name,
+      description: `About ${name}.`,
+      dataType,
+      component: null,
+      helpUrl: null,
+      value: null,
+      checked: false,
+      options: [],
+      ...extra
+    });
+    const checkbox = (name, checked, extra = {}) =>
+      row(name, 'Checkbox', { checked, value: String(checked), ...extra });
+
+    function shownWhenModel() {
+      return {
+        canEdit: true,
+        hiddenControllers: ['Portal_Enabled'],
+        sections: [
+          {
+            name: 'Memberships',
+            settings: [
+              checkbox('Memberships_Reminders_Enabled', false, {
+                helpLine: 'Emails members before their membership ends.'
+              }),
+              row('Memberships_Reminder_Days', 'Number', {
+                value: '30',
+                unsavedDefault: true,
+                shownWhen: 'Memberships_Reminders_Enabled=true'
+              }),
+              row('Memberships_Grace_Days', 'Number', { value: '10', unsavedDefault: true })
+            ]
+          },
+          {
+            name: 'Projects',
+            settings: [
+              checkbox('Projects_Time_Tracking_Enabled', true),
+              checkbox('Projects_PSA_Enabled', true, {
+                shownWhen: 'Projects_Time_Tracking_Enabled=true'
+              }),
+              checkbox('Projects_Billing_Enabled', true, {
+                shownWhen: 'Projects_PSA_Enabled=true'
+              }),
+              row('Projects_Invoice_Due_Days', 'Number', {
+                value: '30',
+                shownWhen: 'Projects_Billing_Enabled=true'
+              })
+            ]
+          },
+          {
+            name: 'Payments',
+            settings: [checkbox('Payments_Enabled', false)]
+          },
+          {
+            name: 'Events',
+            settings: [
+              row('Events_Name_Format', 'Text', { value: 'Name' }),
+              checkbox('Events_Online_Payments', false, { shownWhen: 'Payments_Enabled=true' }),
+              row('Events_Survey_Template', 'Text', {
+                value: 'Survey',
+                shownWhen: 'Surveys_Not_Installed=true'
+              }),
+              row('Events_Portal_Note', 'Text', {
+                value: 'Note',
+                shownWhen: 'Portal_Enabled=true'
+              })
+            ]
+          },
+          {
+            name: 'Portals',
+            settings: [
+              row('Portal_Code_Minutes', 'Number', {
+                value: '15',
+                shownWhen: 'Portal_Enabled=true'
+              })
+            ]
+          }
+        ]
+      };
+    }
+
+    const input = (element, name) =>
+      element.shadowRoot.querySelector(`lightning-input[data-key="${name}__c"]`);
+    const navNames = (element) =>
+      Array.from(
+        element.shadowRoot.querySelectorAll('lightning-vertical-navigation-item-icon')
+      ).map((item) => item.name);
+
+    async function tick(element, name, checked) {
+      const box = input(element, name);
+      box.checked = checked;
+      box.dispatchEvent(new CustomEvent('change'));
+      await settle();
+    }
+
+    beforeEach(() => {
+      getConsoleModel.mockResolvedValue(shownWhenModel());
+      saveSettings.mockResolvedValue(shownWhenModel());
+    });
+
+    it('shows the help line under the name and ties it to the row for screen readers', async () => {
+      const element = build();
+      await settle();
+
+      const line = element.shadowRoot.querySelector(
+        '[data-help-line="Memberships_Reminders_Enabled__c"]'
+      );
+      expect(line.textContent.trim()).toBe('Emails members before their membership ends.');
+      const group = line.closest('div[role="group"]');
+      expect(group.getAttribute('aria-describedby')).toBe(line.getAttribute('id'));
+      // The description stays behind the (i).
+      expect(group.querySelector('c-barn-help').content).toBe(
+        'About Memberships_Reminders_Enabled.'
+      );
+      // A row with no help line renders as before.
+      const plain = input(element, 'Memberships_Grace_Days').closest('div[role="group"]');
+      expect(plain.querySelector('[data-help-line]')).toBeNull();
+      expect(plain.getAttribute('aria-describedby')).toBeNull();
+      await expectAccessible(element);
+    });
+
+    it('reveals a row the moment its checkbox is ticked and hides it when unticked', async () => {
+      const element = build();
+      await settle();
+      expect(input(element, 'Memberships_Reminder_Days')).toBeNull();
+
+      await tick(element, 'Memberships_Reminders_Enabled', true);
+      expect(input(element, 'Memberships_Reminder_Days')).not.toBeNull();
+
+      await tick(element, 'Memberships_Reminders_Enabled', false);
+      expect(input(element, 'Memberships_Reminder_Days')).toBeNull();
+    });
+
+    it('keeps an edit made before a row hid, and saves it', async () => {
+      const element = build();
+      await settle();
+      await tick(element, 'Memberships_Reminders_Enabled', true);
+      const days = input(element, 'Memberships_Reminder_Days');
+      days.value = '45';
+      days.dispatchEvent(new CustomEvent('change'));
+      await settle();
+      await tick(element, 'Memberships_Reminders_Enabled', false);
+      expect(input(element, 'Memberships_Reminder_Days')).toBeNull();
+
+      clickSave(element);
+      await settle();
+
+      expect(saveSettings).toHaveBeenCalledWith({
+        values: {
+          Memberships_Grace_Days__c: '10',
+          Memberships_Reminders_Enabled__c: false,
+          Memberships_Reminder_Days__c: '45'
+        }
+      });
+    });
+
+    it('saves only the defaults of the rows on screen with Save All Defaults', async () => {
+      const element = build();
+      await settle();
+      expect(saveBar(element).saveLabel).toBe('c.Core_Settings_SaveAllDefaults');
+
+      clickSave(element);
+      await settle();
+
+      // Reminder days has an unsaved default too, but its row is hidden.
+      expect(saveSettings).toHaveBeenCalledWith({ values: { Memberships_Grace_Days__c: '10' } });
+    });
+
+    it('hides a whole chain when the first switch in it is turned off', async () => {
+      const element = build();
+      await settle();
+      openSection('Projects');
+      await settle();
+      expect(input(element, 'Projects_Invoice_Due_Days')).not.toBeNull();
+
+      await tick(element, 'Projects_Time_Tracking_Enabled', false);
+
+      ['Projects_PSA_Enabled', 'Projects_Billing_Enabled', 'Projects_Invoice_Due_Days'].forEach(
+        (name) => expect(input(element, name)).toBeNull()
+      );
+      expect(input(element, 'Projects_Time_Tracking_Enabled')).not.toBeNull();
+    });
+
+    it('follows a switch on another page, ignores one not installed, and hides for one hidden', async () => {
+      const element = build();
+      await settle();
+      openSection('Events');
+      await settle();
+      expect(input(element, 'Events_Online_Payments')).toBeNull();
+      // Not installed: the condition is ignored, so the row shows.
+      expect(input(element, 'Events_Survey_Template')).not.toBeNull();
+      // Installed but not on the page: the row it depends on is hidden, so it is too.
+      expect(input(element, 'Events_Portal_Note')).toBeNull();
+
+      openSection('Payments');
+      await settle();
+      await tick(element, 'Payments_Enabled', true);
+      openSection('Events');
+      await settle();
+
+      expect(input(element, 'Events_Online_Payments')).not.toBeNull();
+    });
+
+    it('leaves out of the section list a page whose every row is hidden', async () => {
+      const element = build();
+      await settle();
+
+      expect(navNames(element)).toEqual(['Memberships', 'Projects', 'Payments', 'Events']);
+    });
+
+    it('tells search which rows are hidden, so a result never lands on one', async () => {
+      const element = build();
+      await settle();
+      const search = element.shadowRoot.querySelector('c-settings-search');
+      expect(search.hiddenKeys).toEqual(
+        expect.arrayContaining([
+          'Memberships_Reminder_Days__c',
+          'Events_Online_Payments__c',
+          'Portal_Code_Minutes__c'
+        ])
+      );
+
+      await tick(element, 'Memberships_Reminders_Enabled', true);
+      expect(search.hiddenKeys).not.toContain('Memberships_Reminder_Days__c');
     });
   });
 });

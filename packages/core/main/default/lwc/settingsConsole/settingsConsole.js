@@ -35,8 +35,9 @@ import SAVES_ON_ITS_OWN from '@salesforce/label/c.Core_Settings_SavesOnItsOwn';
 import CANCEL from '@salesforce/label/c.Core_CmdtManager_CancelButton';
 import { EnclosingTabId } from 'lightning/platformWorkspaceApi';
 import { labelTab } from 'c/workspaceTabs';
-import { groupRows, findBox, boxOf, isLimitsBox } from './settingsGroups';
+import { groupRows, findBox, boxOf, isClosedBox } from './settingsGroups';
 import { navigationGroups, openPageReference } from './settingsNavigation';
+import { hiddenKeys } from './settingsShownWhen';
 import { helpText, isHelpLoaded, loadHelp } from 'c/barnHelpText';
 import BarnConfirmModal from 'c/barnConfirmModal';
 import HouseholdNamingSettings from 'c/householdNamingSettings';
@@ -111,6 +112,12 @@ function isHiddenPanelSetting(section, setting) {
   return Boolean(panelRowFor(section, setting.key));
 }
 const TAB_ICON = 'standard:settings';
+
+/**
+ * The rows hidden by their Shown When, worked out once per model and set of unsaved edits:
+ * several getters ask during one render.
+ */
+const HIDDEN_BY_MODEL = new WeakMap();
 
 /** A Record Type List value, stored as developer names separated by commas, as a list. */
 function splitList(text) {
@@ -231,6 +238,8 @@ export default class SettingsConsole extends NavigationMixin(LightningElement) {
   ];
 
   sections = [];
+  /** The rows a Shown When names that are installed but not on the page (the model's list). */
+  hiddenControllers = [];
   changes = [];
   canEdit = false;
   selectedSection;
@@ -293,9 +302,52 @@ export default class SettingsConsole extends NavigationMixin(LightningElement) {
     labelTab(this, label, TAB_ICON);
   }
 
+  /**
+   * The keys of the rows hidden now by their Shown When, read from the values on the page,
+   * unsaved edits included. Hiding changes no value: a pending edit on a hidden row is kept
+   * and saved.
+   */
+  get hiddenRowKeys() {
+    const cached = HIDDEN_BY_MODEL.get(this.sections);
+    if (cached && cached.pending === this.pending) {
+      return cached.keys;
+    }
+    const keys = hiddenKeys(this.sections, this.pending, this.hiddenControllers);
+    HIDDEN_BY_MODEL.set(this.sections, { pending: this.pending, keys });
+    return keys;
+  }
+
+  /** The same keys as a list, for search, which leaves those rows out of its results. */
+  get hiddenKeyList() {
+    return Array.from(this.hiddenRowKeys);
+  }
+
+  /** True for a row its Shown When hides now. */
+  isHiddenRow(setting) {
+    return this.hiddenRowKeys.has(setting.key);
+  }
+
+  /**
+   * The sections, each with only the rows it shows now, less any whose every row its Shown When
+   * hides: what the section list offers and what a link may open.
+   */
+  get shownSections() {
+    return this.sections
+      .map((section) => {
+        const settings = section.settings || [];
+        const shown = settings.filter((setting) => !this.isHiddenRow(setting));
+        return {
+          section: { ...section, settings: shown },
+          emptied: settings.length > shown.length && shown.length === 0
+        };
+      })
+      .filter((entry) => !entry.emptied)
+      .map((entry) => entry.section);
+  }
+
   /** The section list in short groups, each section with its icon, Error Log last. */
   get navigationGroups() {
-    return navigationGroups(this.sections);
+    return navigationGroups(this.shownSections);
   }
 
   /** The same sections, in the same order, for the Section box on a narrow screen. */
@@ -318,13 +370,14 @@ export default class SettingsConsole extends NavigationMixin(LightningElement) {
     }
     return section.settings
       .filter((setting) => !isHiddenPanelSetting(section, setting))
+      .filter((setting) => !this.isHiddenRow(setting))
       .map((setting) => this.toRow(setting));
   }
 
   /**
    * The page's rows in boxed sub-sections, each with a heading in title case. A panel alone
    * in a box named like it keeps its heading for search and focus, hidden so the title does
-   * not show twice. Limits and Retention is closed until opened.
+   * not show twice. A closed box (Limits and Retention and its kind) stays closed until opened.
    */
   get currentGroups() {
     return groupRows(this.selectedSection, this.currentSettings).map((box, index) => {
@@ -380,7 +433,8 @@ export default class SettingsConsole extends NavigationMixin(LightningElement) {
   /**
    * The defaults the section on screen shows that nobody saved and that may be kept as shown,
    * keyed to the value shown: the rows Keep This Setting would offer, less any with an unsaved
-   * edit (that edit is sent instead). Empty for someone who cannot edit.
+   * edit (that edit is sent instead) and any its Shown When hides. Empty for someone who cannot
+   * edit.
    */
   get keepableDefaults() {
     const section = this.currentSection;
@@ -390,6 +444,7 @@ export default class SettingsConsole extends NavigationMixin(LightningElement) {
     const values = {};
     section.settings
       .filter((setting) => !isHiddenPanelSetting(section, setting))
+      .filter((setting) => !this.isHiddenRow(setting))
       .filter(
         (setting) =>
           setting.unsavedDefault &&
@@ -494,6 +549,10 @@ export default class SettingsConsole extends NavigationMixin(LightningElement) {
       setupUrl: setting.dataType === 'SetupValue' ? setupValuePath(setting.key) : undefined,
       // The description sits behind an info icon, with Learn More beside it (UX PR 6).
       hasHelpContent: Boolean(setting.description || setting.helpUrl),
+      // One short sentence under the name, which a screen reader reads with the row; the line
+      // below it keeps the Default badge and the (i).
+      helpLine: setting.helpLine || undefined,
+      helpLineId: setting.helpLine ? `help-line-${setting.key}` : undefined,
       showsHelpLine: Boolean(setting.description || setting.helpUrl || showsUnsavedDefault),
       // What a blank Text row means, shown in its empty box (never a value to keep).
       placeholder: setting.defaultText || undefined,
@@ -585,9 +644,11 @@ export default class SettingsConsole extends NavigationMixin(LightningElement) {
 
   applyModel(model) {
     this.sections = (model && model.sections) || [];
+    this.hiddenControllers = (model && model.hiddenControllers) || [];
     this.canEdit = Boolean(model && model.canEdit);
-    if (!this.selectRequestedSection() && !this.selectedSection && this.sections.length > 0) {
-      this.selectedSection = this.sections[0].name;
+    const shown = this.shownSections;
+    if (!this.selectRequestedSection() && !this.selectedSection && shown.length > 0) {
+      this.selectedSection = shown[0].name;
     }
   }
 
@@ -601,12 +662,13 @@ export default class SettingsConsole extends NavigationMixin(LightningElement) {
       return false;
     }
     const wanted = this.requestedSection.toLowerCase();
-    const match = this.sections.find((section) => section.name.toLowerCase() === wanted);
+    const shown = this.shownSections;
+    const match = shown.find((section) => section.name.toLowerCase() === wanted);
     if (match) {
       this.selectedSection = match.name;
       return true;
     }
-    const target = findBox(this.sections, this.requestedSection);
+    const target = findBox(shown, this.requestedSection);
     if (!target) {
       return false;
     }
@@ -631,7 +693,7 @@ export default class SettingsConsole extends NavigationMixin(LightningElement) {
     this[NavigationMixin.Navigate](openPageReference(target));
   }
 
-  /** Opens or closes a closed-by-default box (Limits and Retention). */
+  /** Opens or closes a closed-by-default box (Limits and Retention and its kind). */
   handleToggleBox(event) {
     const id = event.currentTarget.dataset.boxToggle;
     const key = `${this.selectedSection}|${id}`;
@@ -640,7 +702,7 @@ export default class SettingsConsole extends NavigationMixin(LightningElement) {
 
   /** Opens the closed-by-default box a setting or a link lands in, so it can be seen. */
   openBoxFor(sectionName, boxName) {
-    if (boxName && isLimitsBox(boxName)) {
+    if (boxName && isClosedBox(boxName)) {
       this.openBoxes = { ...this.openBoxes, [`${sectionName}|${boxName}`]: true };
     }
   }

@@ -430,7 +430,7 @@ Test contacts for the delete scripts: create three contacts with first names `De
 | 1 | In **Archive Rules**, press **Preview and Run** on `Arcbak`, type `2` and press **Run Now**. | The message says the backup is saved first. Until it is saved, **Run Now** stays off for the rule. |
 | 2 | Open **Backup Sets** and look under **Recent Runs**. | A **Backup** run named `Arcbak` is Complete with 2 records; its log says the archive has started. Files holds a Contact file and a Task file for it. |
 | 3 | Back in **Archive Rules**, wait for the run to end. | The Archive run is Complete with 2 records moved; its log says they were backed up first. Both contacts are in **Archived Records**. |
-| 4 | In **BarnCRM Settings**, **Import**, tick **Skip backup before archive**, then press **Cancel** in the dialog. | The dialog **Turn This Setting On?** says archiving without a backup is riskier. After Cancel the box is unticked and nothing is saved. |
+| 4 | In **BarnCRM Settings**, **Data Manager**, tick **Skip backup before archive**, then press **Cancel** in the dialog. | The dialog **Turn This Setting On?** says archiving without a backup is riskier. After Cancel the box is unticked and nothing is saved. |
 | 5 | Tick it again, press **Turn On**, then save. | The box stays ticked; under it: "Turned on by" your name with today's date and time. **Recent Changes** lists the change with your name. |
 | 6 | Create `Arcbak Three`, then run `Arcbak` again. | No Backup run is added. The Archive run starts at once; its log says it started without a backup and who turned the setting on. |
 | 7 | Untick **Skip backup before archive** and save. | No dialog. The "Turned on by" line is gone; **Recent Changes** keeps both changes. |

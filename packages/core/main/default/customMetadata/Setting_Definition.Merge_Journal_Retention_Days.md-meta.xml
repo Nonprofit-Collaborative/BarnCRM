@@ -35,6 +35,10 @@
     <value xsi:type="xsd:string">How many days each merge's history is kept. A merge can be undone while its history is kept; the nightly run deletes older history. The default is 365, and anything from 30 to 3650 is accepted; a value outside that range is read as the nearest end.</value>
   </values>
   <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">A merge can be undone only while its history is kept; the nightly run deletes older history. Default 365.</value>
+  </values>
+  <values>
     <field>Help_Path__c</field>
     <value xsi:type="xsd:string">nightly-jobs.md</value>
   </values>

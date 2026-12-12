@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
-    <label>Public page payment note</label>
+    <label>Payment note on public event pages</label>
     <protected>true</protected>
     <values>
         <field>Setting_Key__c</field>
@@ -39,4 +39,8 @@
         <value xsi:type="xsd:string">events.md</value>
     </values>
     <values><field>Default_Value__c</field><value xsi:type="xsd:string">"Pay at the door or by arrangement with us."</value></values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Shown beside priced tickets on public event pages when payment is not taken online.</value>
+  </values>
 </CustomMetadata>

@@ -112,32 +112,103 @@ private class SettingsControllerTest {
 		}
 	}
 
+	/**
+	 * A row of a feature that is off arrives with the condition the console hides it by; a switch
+	 * that is not shown at all is left out, and named as hidden so the rows that name it hide too.
+	 */
 	@IsTest
-	static void hidesTheRowsOfAFeatureThatIsOff() {
+	static void theRowsOfAFeatureThatIsOffHideByTheirSwitch() {
 		System.runAs(TestUsers.admin()) {
 			stubDefinitions();
+			SettingDefinitionSelector.stubbedRows[0].Shown_When__c = 'Payments_Enabled=true';
+			SettingDefinitionSelector.stubbedRows[1].Shown_When__c = 'Households_Enabled=true';
+			SettingDefinitionSelector.stubbedRows.add(
+				new Setting_Definition__mdt(
+					DeveloperName = 'Payments_Enabled',
+					MasterLabel = 'Turn on Payments',
+					Setting_Key__c = 'Payments_Enabled__c',
+					Section__c = 'Payments',
+					Module__c = 'Core',
+					Data_Type__c = 'Checkbox',
+					Sort_Order__c = 1
+				)
+			);
+			// Payments serves only modules that charge, and none is installed here.
+			FeatureSwitchService.onlyWithIsMetInTests = false;
+			for (String moduleName : new List<String>{ 'Giving', 'Events', 'Memberships', 'Projects' }) {
+				ModuleDetectionService.installedOverride.put(moduleName, false);
+			}
 			TestSettings.newInstall();
 
 			Test.startTest();
 			SettingsController.ConsoleModel model = SettingsController.getConsoleModel();
 			Test.stopTest();
 
-			Set<String> keys = new Set<String>();
+			Map<String, SettingsController.SettingModel> byKey = new Map<String, SettingsController.SettingModel>();
 			for (SettingsController.SectionModel section : model.sections) {
 				for (SettingsController.SettingModel setting : section.settings) {
-					keys.add(setting.key);
+					byKey.put(setting.key, setting);
 				}
 			}
-			Assert.isFalse(
-				keys.contains(CHECKBOX_KEY),
-				'Household upkeep is off on a new install, so its row is hidden'
+			Assert.areEqual(
+				'Households_Enabled=true',
+				byKey.get(CHECKBOX_KEY).shownWhen,
+				'Household upkeep is off on a new install; its row arrives with the switch it waits for'
 			);
-			Assert.isFalse(
-				keys.contains(TEXT_KEY),
-				'The naming pattern rows belong to Household upkeep, so they are hidden too'
+			Assert.isFalse(byKey.containsKey('Payments_Enabled__c'), 'A switch that is not shown is left out');
+			Assert.isTrue(
+				model.hiddenControllers.contains('Payments_Enabled'),
+				'And named, so the rows that depend on it hide with it: ' + model.hiddenControllers
 			);
-			Assert.isTrue(keys.contains('Test_Fit_Choice__c'), 'A row of no feature still shows');
+			Assert.isTrue(byKey.containsKey('Test_Fit_Choice__c'), 'A row of no feature still shows');
 		}
+	}
+
+	/**
+	 * Each row brings its help line and its Shown When for the console to evaluate, and the model
+	 * names the rows a condition names that are installed but not on the page.
+	 */
+	@IsTest
+	static void aRowCarriesItsHelpLineAndWhenItShows() {
+		System.runAs(TestUsers.admin()) {
+			stubDefinitions();
+			SettingDefinitionSelector.stubbedRows[0].Help_Line__c = '  How household names are built.  ';
+			SettingDefinitionSelector.stubbedRows[0].Shown_When__c = 'Auto_Create_Households=true';
+			SettingDefinitionSelector.stubbedRows[2].Shown_When__c = 'Written_By_The_Module=Yes|Not_Shipped=true';
+
+			Test.startTest();
+			SettingsController.ConsoleModel model = SettingsController.getConsoleModel();
+			Test.stopTest();
+
+			Map<String, SettingsController.SettingModel> byKey = new Map<String, SettingsController.SettingModel>();
+			for (SettingsController.SectionModel section : model.sections) {
+				for (SettingsController.SettingModel setting : section.settings) {
+					byKey.put(setting.key, setting);
+				}
+			}
+			SettingsController.SettingModel pattern = byKey.get(TEXT_KEY);
+			Assert.areEqual('Household_Name_Pattern', pattern.name, 'The row names itself for other rows');
+			Assert.areEqual('How household names are built.', pattern.helpLine, 'Its help line, trimmed');
+			Assert.areEqual('Auto_Create_Households=true', pattern.shownWhen, 'And when it shows');
+			Assert.isNull(byKey.get(CHECKBOX_KEY).helpLine, 'A row with no help line has none');
+			Assert.isNull(byKey.get(CHECKBOX_KEY).shownWhen, 'A row with no Shown When always shows');
+			Assert.areEqual(
+				new List<String>{ 'Written_By_The_Module' },
+				model.hiddenControllers,
+				'A Hidden row is installed but never on the page; a row nobody ships is not listed'
+			);
+		}
+	}
+
+	@IsTest
+	static void aShownWhenNamesTheRowsBeforeEachEquals() {
+		// runs-as: deploying user (parses text only, reads no data and needs no permission)
+		Assert.areEqual(
+			new List<String>{ 'Tasks_Enabled', 'Emails_Enabled' },
+			SettingsController.controllersOf(' Tasks_Enabled=true | Emails_Enabled=true '),
+			'Each condition names one row'
+		);
+		Assert.isTrue(SettingsController.controllersOf(null).isEmpty(), 'Blank names none');
 	}
 
 	private static User buildDavid() {

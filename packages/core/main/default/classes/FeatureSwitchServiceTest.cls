@@ -62,14 +62,18 @@ private class FeatureSwitchServiceTest {
 			Assert.isFalse(shownAlone, 'With no module that charges, Payments is not shown');
 			Assert.isFalse(onAlone, 'And counts as off, though its switch ships on');
 			Assert.isTrue(hiddenAlone.contains('Payments_Enabled'), 'Its switch is hidden from Settings');
-			Assert.isTrue(hiddenAlone.contains('Payments_Setup_Page'), 'And Payments Setup with it');
+			Assert.areEqual(
+				'Payments_Enabled=true',
+				shownWhen('Payments_Setup_Page'),
+				'And Payments Setup with it, since it shows only while that switch is on'
+			);
 			Assert.isTrue(rowsOffAlone.contains('payments'), 'Its access sets and seams do not count');
 			Assert.isFalse(listedAlone.contains(FeatureSwitchService.PAYMENTS), 'Getting Started leaves it out');
 			Assert.isTrue(listedAlone.contains(FeatureSwitchService.ROLLUP_BUILDER), 'Rollup Builder always shows');
 			Assert.isTrue(shownWithEvents, 'Installing Events shows it');
 			Assert.isTrue(onWithEvents, 'On, as shipped');
 			Assert.isFalse(hiddenWithEvents.contains('Payments_Enabled'), 'Its switch shows');
-			Assert.isFalse(hiddenWithEvents.contains('Payments_Processor'), 'And its settings');
+			Assert.isTrue(hiddenWithEvents.isEmpty(), 'And no other switch row is left out');
 			Assert.areEqual(
 				new List<String>{ 'Payments' },
 				FeatureSwitchService.catalogRowsServing('Events'),
@@ -98,10 +102,21 @@ private class FeatureSwitchServiceTest {
 			Assert.isTrue(RollupService.isTurnedOff(), 'The engine is off');
 			Assert.isFalse(contactTotals, 'Its automations stop');
 			Assert.isTrue(paymentQueueKey, 'An automation that always runs keeps running while Payments is off');
-			Assert.isTrue(hidden.contains('Rollup_Processing'), 'Its settings are hidden');
-			Assert.isFalse(hidden.contains('Rollup_Builder_Enabled'), 'But not its switch');
+			Assert.areEqual(
+				'Rollup_Builder_Enabled=true',
+				shownWhen('Rollup_Processing'),
+				'Its settings show only while it is on'
+			);
+			Assert.isFalse(hidden.contains('Rollup_Builder_Enabled'), 'But its switch always shows');
 			Assert.isTrue(FeatureSwitchService.catalogRowsOff().contains('rollups'), 'Its access sets and seams stop');
 		}
+	}
+
+	/** A shipped row's Shown When, the switch it shows for. */
+	private static String shownWhen(String rowName) {
+		Setting_Definition__mdt definition = Setting_Definition__mdt.getInstance(rowName);
+		Assert.isNotNull(definition, 'A shipped row: ' + rowName);
+		return definition.Shown_When__c;
 	}
 
 	private static Set<String> keysOf(List<FeatureController.FeatureRow> rows) {
@@ -125,18 +140,30 @@ private class FeatureSwitchServiceTest {
 
 			Assert.isFalse(dataManagerOn, 'Data Manager is off');
 			Assert.isTrue(FeatureSwitchService.featuresOn().isEmpty(), 'No switch is on');
-			Assert.isTrue(hidden.contains('Duplicate_Review'), 'Switch rows are hidden');
-			Assert.isTrue(hidden.contains('Household_Name_Pattern'), 'Name pattern is hidden');
-			Assert.isTrue(hidden.contains('Formal_Greeting_Pattern'), 'Formal greeting is hidden');
-			Assert.isTrue(hidden.contains('Informal_Greeting_Pattern'), 'Informal greeting is hidden');
+			// A switch's rows show only while it is on: each names it in its Shown When, which the
+			// console reads, so on a new install with every switch off they are hidden.
+			Assert.areEqual('Duplicate_Manager_Enabled=true', shownWhen('Duplicate_Review'), 'Switch rows');
+			for (
+				String pattern : new List<String>{
+					'Household_Name_Pattern',
+					'Formal_Greeting_Pattern',
+					'Informal_Greeting_Pattern'
+				}
+			) {
+				Assert.areEqual('Households_Enabled=true', shownWhen(pattern), pattern + ' shows with households');
+			}
 			Assert.isFalse(hidden.contains('Households_Enabled'), 'The switch itself always shows');
 			Assert.isFalse(relationshipsRun, 'A feature that is off runs no automation');
 			Assert.isTrue(
 				FeatureSwitchService.catalogRowsOff().contains('corporatehub'),
 				'Governance Hub catalog row counts only once it is on'
 			);
-			Assert.isTrue(hidden.contains('CorporateHub_Reminder_Days'), 'Governance Hub rows are hidden');
-			Assert.isTrue(hidden.contains('Rollup_Nightly_Run_Hour'), 'Rollup Builder rows are hidden while it is off');
+			Assert.areEqual(
+				'Governance_Hub_Enabled=true',
+				shownWhen('CorporateHub_Reminder_Days'),
+				'Governance Hub rows'
+			);
+			Assert.areEqual('Rollup_Builder_Enabled=true', shownWhen('Rollup_Nightly_Run_Hour'), 'Rollup Builder rows');
 			Assert.isTrue(
 				FeatureSwitchService.automationsOff().contains('data_breach_bell'),
 				'Governance Hub automations are stopped'
@@ -159,9 +186,10 @@ private class FeatureSwitchServiceTest {
 			Assert.areEqual(SettingStore.dmlAtLastSend, dmlAfterSave, 'No record is written after the save is sent');
 			Assert.isTrue(FeatureSwitchService.isOn(FeatureSwitchService.RELATIONSHIPS), 'Relationships is on');
 			Assert.isTrue(AutomationControl.isEnabled('Relationship_Reciprocal'), 'Its automation runs');
-			Assert.isFalse(
-				FeatureSwitchService.hiddenSettingRows().contains('Relationship_Auto_Reciprocal'),
-				'Its settings row shows'
+			Assert.areEqual(
+				'Relationships_Enabled=true',
+				shownWhen('Relationship_Auto_Reciprocal'),
+				'Its settings row shows while it is on'
 			);
 			Assert.isFalse(FeatureSwitchService.isOn(FeatureSwitchService.ADDRESSES), 'Other switches stay off');
 		}
@@ -233,9 +261,9 @@ private class FeatureSwitchServiceTest {
 			AutomationControl.clearCache();
 			Assert.isFalse(FeatureSwitchService.isOn(FeatureSwitchService.RELATIONSHIPS), 'Relationships is off again');
 			Assert.isFalse(AutomationControl.isEnabled('Relationship_Reciprocal'), 'Its automation is switched off');
-			Assert.isTrue(
-				FeatureSwitchService.hiddenSettingRows().contains('Relationship_Auto_Reciprocal'),
-				'Its settings row is hidden again'
+			Assert.isFalse(
+				FeatureSwitchService.hiddenSettingRows().contains('Relationships_Enabled'),
+				'Its switch still shows, so it can be turned on again'
 			);
 		}
 	}
@@ -318,10 +346,19 @@ private class FeatureSwitchServiceTest {
 						item.key + ' names a shipped automation: ' + automation
 					);
 				}
-				for (String row : item.settingRows) {
+			}
+			// Every Core row that shows only when another row holds a value names a shipped row,
+			// so a misspelt switch never leaves its rows showing for good.
+			for (Setting_Definition__mdt row : Setting_Definition__mdt.getAll().values()) {
+				Boolean core = String.isBlank(row.Module__c) || row.Module__c == 'Core';
+				if (!core || String.isBlank(row.Shown_When__c)) {
+					continue;
+				}
+				for (String condition : row.Shown_When__c.split('\\|')) {
+					String controller = condition.substringBefore('=').trim();
 					Assert.isNotNull(
-						Setting_Definition__mdt.getInstance(row),
-						item.key + ' names a shipped settings row: ' + row
+						Setting_Definition__mdt.getInstance(controller),
+						row.DeveloperName + ' names a shipped row: ' + controller
 					);
 				}
 			}

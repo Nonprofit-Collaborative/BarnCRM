@@ -261,7 +261,7 @@ BarnCRM Nonprofit deployed by `scripts/org/deploy-packages.sh`; admin user.
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | Open **BarnCRM Settings**, **Modules** with **Show Nonprofit Modules** ticked. | **BarnCRM Fundraising** says **Installed**. |
-| 2 | Open **Fundraising**, **Gift Syncs and Exports**. | **Copy appeals to campaigns**, **Opportunity Sync direction**, **Gift Transaction Sync direction** and **Gift Transaction Sync paid status** show their defaults (off, Off, Off, `Paid`). |
+| 2 | Open **Fundraising**, **Sync with Salesforce Records**. | **Copy appeals to campaigns**, **Opportunity Sync direction**, **Gift Transaction Sync direction** and **Gift Transaction Sync paid status** show their defaults (off, Off, Off, `Paid`). |
 | 3 | Tick **Copy appeals to campaigns** and save. | The save succeeds. Recent changes lists it. |
 | 4 | Open **Access**, **Extra Permissions**. | **Salesforce Records Sync**, **Accounting Export** and **Inbound Gifts** are offered with the Fundraising sets. |
 | 5 | Give yourself **Salesforce Records Sync** and open **Campaign Sync** from the App Launcher. | The page opens and offers **Sync All Appeals**. |
@@ -278,7 +278,7 @@ BarnCRM Nonprofit deployed by `scripts/org/deploy-packages.sh`; admin user.
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | In **Data Manager**, **Saved Maps**, make a map `Gift extras` **From** a record of kind **Gift** **To** a record of kind **Opportunity**: **Description** gets **Payment Reference** with **All capitals**, **Next Step** **Always Use** `Mirrored`, **Amount** **Always Use** `1`. Save it. | The map saves. |
-| 2 | In **BarnCRM Settings**, **Fundraising**, **Gift Syncs and Exports**, search for `Gift extras` in **Opportunity Sync map**, choose it and save. | The save succeeds. |
+| 2 | In **BarnCRM Settings**, **Fundraising**, **Sync with Salesforce Records**, search for `Gift extras` in **Opportunity Sync map**, choose it and save. | The save succeeds. |
 | 3 | Enter a gift of 100 with **Payment Reference** `chk 42`. Open its Opportunity. | **Description** `CHK 42`, **Next Step** `Mirrored`, **Amount** 100 (the map never replaces the sync's own fields). |
 | 4 | Change the gift's **Payment Reference** to `chk 43` and save. | The Opportunity's **Description** becomes `CHK 43`. |
 | 5 | Open **Gift extras** in the Field Mapper and change a line. Before saving, read the Where Used list. | **Opportunity Sync map** is listed as a setting that uses the map. |

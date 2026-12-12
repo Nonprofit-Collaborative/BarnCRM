@@ -34,7 +34,7 @@ With Fundraising installed Getting Started has six steps; with Core alone it has
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | Open the **BarnCRM Console** app, **Home**. Untick **Show Nonprofit Modules**, **Data Manager** and **Duplicate Manager**. Click **Turn On BarnCRM**. | Step 1 shows **Done**. |
-| 2 | Open **BarnCRM Settings**, **Import** and **Duplicate Manager**. | **Turn on Data Manager** and **Turn on Duplicate Manager** are unticked; the other six **Turn on** switches are ticked. Only **Turn on Data Manager** shows on **Import**; the section's other rows are hidden. |
+| 2 | Open **BarnCRM Settings**, **Data Manager** and **Duplicate Manager**. | **Turn on Data Manager** and **Turn on Duplicate Manager** are unticked; the other six **Turn on** switches are ticked. Only **Turn on Data Manager** shows on **Import**; the section's other rows are hidden. |
 | 3 | Open the app's navigation menu, then the **Data Manager** tab. | **Data Manager** is listed (it comes with the BarnCRM Admin role). The page says "Data Manager is turned off. An administrator can turn it on in BarnCRM Settings." |
 | 4 | Open **BarnCRM Settings**, **Modules**. | Core and the modules every organization can use; the **Nonprofit Modules** section shows only its **Show Nonprofit Modules** checkbox, unticked, and no nonprofit module rows. The Home page **Modules** card lists no nonprofit module either (none is installed in this org). |
 | 5 | Tick **Show Nonprofit Modules**. Reload. | The nonprofit modules are listed again, here and on Home. Nothing was installed. **General**, **Recent Changes** lists the change. |
@@ -196,7 +196,7 @@ With Fundraising installed Getting Started has six steps; with Core alone it has
 |---|---|---|
 | 1 | Run `scripts/org/deploy-packages.sh <alias>-src --core-only`. | The output includes **== Giving the person deploying the BarnCRM Admin permission set ==** and **== Running Core's post-install steps ==** with no error, and ends **== Every stage deployed ==**. The **Error Log** tab has no **You need the Manage BarnCRM Settings permission** entry from this run. |
 | 2 | Open the **BarnCRM Console** app as the admin who deployed. | **Getting Started** opens on step 1, **Turn On BarnCRM**, as in T-GS-01. |
-| 3 | Keep every feature ticked and click **Turn On BarnCRM**. | Step 1 shows **Done**. In **BarnCRM Settings**, every **Turn on** switch is ticked (**Turn on Data Manager** on **Import**, for example). |
+| 3 | Keep every feature ticked and click **Turn On BarnCRM**. | Step 1 shows **Done**. In **BarnCRM Settings**, every **Turn on** switch is ticked (**Turn on Data Manager** on **Data Manager**, for example). |
 | 4 | Open the app's navigation menu. | **Data Manager** is listed and its page shows its tiles (**Record Finder** opens from it). In Setup, **Scheduled Jobs** lists **BarnCRM Nightly Jobs**. |
 | 5 | Open **BarnCRM Settings**, **Automation**. | The automation switches are listed. |
 | 6 | Run the deploy script from step 1 again. | Before **Core (Apex)** it prints **== Pausing scheduled jobs whose class this stage deploys: BarnCRM Nightly Jobs ==**, after it **== Scheduling the paused jobs again ==**, and it ends **== Every stage deployed ==**. In BarnCRM Settings every **Turn on** switch is still ticked, step 1 of Getting Started is still **Done**, and **Scheduled Jobs** still lists one **BarnCRM Nightly Jobs**. |

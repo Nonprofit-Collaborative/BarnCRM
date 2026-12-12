@@ -44,7 +44,7 @@ removed and the values it changed are put back (section 5).
 ## 2. How to Turn It On
 
 Import is part of the **Data Manager** feature, which on a new install is off until you turn
-it on: tick **Turn on Data Manager** in **BarnCRM Settings**, **Import**, and save (or leave it
+it on: tick **Turn on Data Manager** in **BarnCRM Settings**, **Data Manager**, and save (or leave it
 ticked in Turn On BarnCRM); see [BarnCRM Settings](barncrm-settings.md#turn-on-switches). Once it
 is on, the **Super Importer** tab is for anyone with the **Manage BarnCRM Settings** permission. Open it from the **Data Manager** tab in the BarnCRM app: choose **Super Importer**
 (see [Data Manager](data-manager.md)). If you do not see the tile, ask whoever set up your org
@@ -60,7 +60,7 @@ Before your first large file, check four settings in **BarnCRM Settings**, **Gen
 import rows** (After 30 Days; see [How long the rows are kept](#how-long-the-rows-are-kept)).
 A row that BarnCRM's own automation cannot handle is rejected on its own; the other rows of its
 batch still load ([When Automation Fails on One Record](automation-control.md#when-automation-fails-on-one-record)).
-With the Fundraising module installed, the **Import** section also has the two payment
+With the Fundraising module installed, the **Data Manager** section also has the two payment
 matching settings ([Importing gifts](gift-import.md), section 2).
 
 BarnCRM Core ships three ready-made people templates, added at install and on upgrade:

@@ -333,12 +333,22 @@ describe('settingsGroups against the shipped registry', () => {
     const boxFor = (page, key) =>
       groupRows(page, byPage[page]).find((box) => box.rows.some((one) => one.key === key));
 
-    expect(boxFor('Addresses', 'Contact_Address_Change_Behavior__c').id).toBe('Address Updates');
+    expect(boxFor('Addresses', 'Contact_Address_Change_Behavior__c').id).toBe('Address Upkeep');
     expect(boxFor('Addresses', 'Address_Card_Fields__c').id).toBe('Address Card');
     expect(boxFor('General', 'Job_Notifications__c').id).toBe('Preferences');
     expect(boxFor('General', 'Import_Chunk_Size__c').id).toBe(LIMITS_BOX);
     const general = groupRows('General', byPage.General);
     expect(general[general.length - 1].id).toBe(LIMITS_BOX);
+    // A module page's own closed box sits last and closed too, whatever its name.
+    [
+      ['Org Optimizer', 'Thresholds and Retention'],
+      ['Projects', 'Request Due Dates'],
+      ['Portals', 'Limits'],
+      ['Forms', 'Limits']
+    ].forEach(([page, name]) => {
+      const onPage = groupRows(page, byPage[page]);
+      expect(onPage[onPage.length - 1]).toMatchObject({ id: name, collapsible: true });
+    });
     const duplicateBoxes = groupRows('Duplicate Manager', byPage['Duplicate Manager']);
     expect(duplicateBoxes).toHaveLength(1);
     expect(duplicateBoxes[0].id).toBe('Duplicate Manager');
@@ -352,7 +362,20 @@ describe('settingsGroups against the shipped registry', () => {
   });
 
   it('names every box in title case', () => {
-    const small = new Set(['a', 'an', 'and', 'for', 'in', 'of', 'on', 'or', 'the', 'to', 'by']);
+    const small = new Set([
+      'a',
+      'an',
+      'and',
+      'for',
+      'in',
+      'of',
+      'on',
+      'or',
+      'the',
+      'to',
+      'by',
+      'with'
+    ]);
     Object.values(shippedRowsByPage())
       .flat()
       .filter((one) => one.box)
@@ -367,15 +390,11 @@ describe('settingsGroups against the shipped registry', () => {
 
 describe('settingsGroups', () => {
   it('drops no row, shows no empty box and puts Limits and Retention last', () => {
-    const rows = [
-      { key: 'A', box: LIMITS_BOX },
-      { key: 'B', box: 'Rollup Processing' },
-      { key: 'C' }
-    ];
+    const rows = [{ key: 'A', box: LIMITS_BOX }, { key: 'B', box: 'Rollup Timing' }, { key: 'C' }];
 
     const result = groupRows('Rollups', rows);
 
-    expect(result.map((box) => box.id)).toEqual(['Rollup Processing', 'Rollups', LIMITS_BOX]);
+    expect(result.map((box) => box.id)).toEqual(['Rollup Timing', 'Rollups', LIMITS_BOX]);
     expect(result.map((box) => box.collapsible)).toEqual([false, false, true]);
     expect(groupRows('Volunteers', [])).toEqual([]);
   });

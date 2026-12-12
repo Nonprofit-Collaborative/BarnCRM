@@ -45,6 +45,10 @@
     >Accounts of this record type are treated as organizations. On install BarnCRM picks one your org already has. Where your org has none of its own, organizations use BarnCRM's own Organization record type, which BarnCRM ships and its role permission sets give. No record type is offered only when your org has none of its own and BarnCRM's Organization record type is inactive. A household or person account record type is never offered. Accounts keep their record type when you change this; only which accounts count as organizations changes.</value>
   </values>
   <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Accounts of this record type count as organizations in BarnCRM; changing it never changes any account's own record type.</value>
+  </values>
+  <values>
     <field>Help_Path__c</field>
     <value xsi:type="xsd:string">barncrm-settings.md</value>
   </values>

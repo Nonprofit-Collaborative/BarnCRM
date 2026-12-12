@@ -11,7 +11,7 @@
     </values>
     <values>
         <field>Box__c</field>
-        <value xsi:type="xsd:string">Address Updates</value>
+        <value xsi:type="xsd:string">Address Upkeep</value>
     </values>
     <values><field>Module__c</field><value xsi:type="xsd:string">AddressVerification</value></values>
     <values><field>Data_Type__c</field><value xsi:type="xsd:string">Number</value></values>
@@ -21,4 +21,8 @@
     <values><field>Description__c</field><value xsi:type="xsd:string">The nightly check looks up a verified address again once this many months have passed, since streets and postal codes change. 0 never checks a verified address again. Default 12.</value></values>
     <values><field>Help_Path__c</field><value xsi:type="xsd:string">address-verification.md</value></values>
     <values><field>Default_Value__c</field><value xsi:type="xsd:string">12</value></values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Months before the nightly check looks up a verified address again; 0 never re-checks. Default 12.</value>
+  </values>
 </CustomMetadata>

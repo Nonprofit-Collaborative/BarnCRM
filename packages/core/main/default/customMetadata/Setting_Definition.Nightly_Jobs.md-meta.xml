@@ -15,6 +15,10 @@
     <value xsi:type="xsd:string">Every BarnCRM nightly job runs from one schedule, one job at a time, in the order shown. See whether the schedule exists, each job's time, whether it is on, and how it last ran. Turn a job on or off on its own page.</value>
   </values>
   <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Every BarnCRM nightly job, when it runs, whether it is on and how it last ran.</value>
+  </values>
+  <values>
     <field>Help_Path__c</field>
     <value xsi:type="xsd:string">nightly-jobs.md</value>
   </values>

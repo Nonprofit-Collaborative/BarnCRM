@@ -134,7 +134,7 @@ A value outside the accepted range is read as the nearest end. An import that is
 or that can still be undone, is never deleted. An import is counted from the day it was
 started, so a wizard left open and forgotten goes with the rest of the history after the same
 number of days. The staged rows of a finished import go sooner or later by the **Delete Import
-Rows** choice in the Import section (see [Importing](importing.md)); Record Cleanup applies it
+Rows** choice in the Data Manager section (see [Importing](importing.md)); Record Cleanup applies it
 every night.
 
 Modules that keep history of their own clean it up in the same job, while they are installed:

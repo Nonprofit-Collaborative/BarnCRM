@@ -8,7 +8,7 @@
   </values>
   <values>
     <field>Section__c</field>
-    <value xsi:type="xsd:string">Import</value>
+    <value xsi:type="xsd:string">Data Manager</value>
   </values>
   <values>
     <field>Group__c</field>
@@ -41,6 +41,14 @@
   <values>
     <field>Description__c</field>
     <value xsi:type="xsd:string">Lets an import create a new field for a column, with access for BarnCRM's permission sets. Set up the connection once; without it, the import shows the field's details to create in Setup.</value>
+  </values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Set up once so an import can create a new field for a column; without it, you create the field in Setup.</value>
+  </values>
+  <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Data_Manager_Enabled=true</value>
   </values>
   <values>
     <field>Help_Path__c</field>

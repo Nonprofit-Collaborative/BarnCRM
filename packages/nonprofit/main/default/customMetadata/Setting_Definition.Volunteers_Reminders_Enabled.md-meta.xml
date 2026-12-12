@@ -20,7 +20,7 @@
     </values>
     <values>
         <field>Box__c</field>
-        <value xsi:type="xsd:string">Hours and Shifts</value>
+        <value xsi:type="xsd:string">Hours, Shifts and Volunteer Emails</value>
     </values>
     <values>
         <field>Module__c</field>
@@ -43,4 +43,8 @@
         <value xsi:type="xsd:string">volunteers.md</value>
     </values>
     <values><field>Default_Value__c</field><value xsi:type="xsd:string">false</value></values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Volunteers get one email before each shift they signed up for. Uses your org's daily email limit. Off by default.</value>
+  </values>
 </CustomMetadata>

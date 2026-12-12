@@ -13,6 +13,10 @@
     >Turn this on to keep totals on households, people, organizations and other records: the Rollup Builder tab, the rollups BarnCRM ships, and the nightly run that checks every total. It is on until you turn it off. Turning it off stops every total from being calculated and hides its settings; saves made while it is off are not recorded, so turning it on again recalculates every rollup. Every rollup definition stays.</value>
   </values>
   <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Keeps totals on households, people, organizations and other records up to date; turning it off stops every total until turned back on.</value>
+  </values>
+  <values>
     <field>Help_Path__c</field>
     <value xsi:type="xsd:string">rollups.md</value>
   </values>

@@ -12,7 +12,7 @@
     </values>
     <values>
         <field>Box__c</field>
-        <value xsi:type="xsd:string">Address Updates</value>
+        <value xsi:type="xsd:string">Address Upkeep</value>
     </values>
     <values><field>Data_Type__c</field><value xsi:type="xsd:string">Component</value></values>
     <values><field>Component__c</field><value xsi:nil="true" /></values>
@@ -21,4 +21,8 @@
     <values><field>Description__c</field><value xsi:type="xsd:string">See where to enter your Smarty key in Setup, check the connection, and verify the addresses waiting now. Keys are never shown or stored by BarnCRM.</value></values>
     <values><field>Sort_Order__c</field><value xsi:type="xsd:double">150</value></values>
     <values><field>Help_Path__c</field><value xsi:type="xsd:string">address-verification.md</value></values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Where to enter your Smarty key in Setup, check the connection and verify addresses waiting now.</value>
+  </values>
 </CustomMetadata>

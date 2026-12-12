@@ -15,4 +15,12 @@
     <values><field>Description__c</field><value xsi:type="xsd:string">Billing types, invoice records built from approved time, expenses, milestones and retainers, a printable invoice and Export Invoices. No payments. Needs Enable PSA and Track time and budgets. Default: off.</value></values>
     <values><field>Help_Path__c</field><value xsi:type="xsd:string">projects-psa.md</value></values>
     <values><field>Default_Value__c</field><value xsi:type="xsd:string">false</value></values>
+  <values>
+    <field>Help_Line__c</field>
+    <value xsi:type="xsd:string">Builds printable invoices from approved time, expenses, milestones and retainers, with Export Invoices. Off by default.</value>
+  </values>
+  <values>
+    <field>Shown_When__c</field>
+    <value xsi:type="xsd:string">Projects_PSA_Enabled=true</value>
+  </values>
 </CustomMetadata>
