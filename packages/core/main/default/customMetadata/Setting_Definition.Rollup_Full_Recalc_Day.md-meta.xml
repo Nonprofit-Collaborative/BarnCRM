@@ -12,7 +12,7 @@
     </values>
     <values>
         <field>Box__c</field>
-        <value xsi:type="xsd:string">Rollup Processing</value>
+        <value xsi:type="xsd:string">Rollup Timing</value>
     </values>
     <values><field>Data_Type__c</field><value xsi:type="xsd:string">Picklist</value></values>
     <values><field>Picklist_Values__c</field><value xsi:type="xsd:string">Sunday:Sunday;Monday:Monday;Tuesday:Tuesday;Wednesday:Wednesday;Thursday:Thursday;Friday:Friday;Saturday:Saturday;Every_Night:Every night</value></values>

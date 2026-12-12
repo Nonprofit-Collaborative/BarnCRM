@@ -35,7 +35,7 @@ import SAVES_ON_ITS_OWN from '@salesforce/label/c.Core_Settings_SavesOnItsOwn';
 import CANCEL from '@salesforce/label/c.Core_CmdtManager_CancelButton';
 import { EnclosingTabId } from 'lightning/platformWorkspaceApi';
 import { labelTab } from 'c/workspaceTabs';
-import { groupRows, findBox, boxOf, isLimitsBox } from './settingsGroups';
+import { groupRows, findBox, boxOf, isClosedBox } from './settingsGroups';
 import { navigationGroups, openPageReference } from './settingsNavigation';
 import { hiddenKeys } from './settingsShownWhen';
 import { helpText, isHelpLoaded, loadHelp } from 'c/barnHelpText';
@@ -377,7 +377,7 @@ export default class SettingsConsole extends NavigationMixin(LightningElement) {
   /**
    * The page's rows in boxed sub-sections, each with a heading in title case. A panel alone
    * in a box named like it keeps its heading for search and focus, hidden so the title does
-   * not show twice. Limits and Retention is closed until opened.
+   * not show twice. A closed box (Limits and Retention and its kind) stays closed until opened.
    */
   get currentGroups() {
     return groupRows(this.selectedSection, this.currentSettings).map((box, index) => {
@@ -693,7 +693,7 @@ export default class SettingsConsole extends NavigationMixin(LightningElement) {
     this[NavigationMixin.Navigate](openPageReference(target));
   }
 
-  /** Opens or closes a closed-by-default box (Limits and Retention). */
+  /** Opens or closes a closed-by-default box (Limits and Retention and its kind). */
   handleToggleBox(event) {
     const id = event.currentTarget.dataset.boxToggle;
     const key = `${this.selectedSection}|${id}`;
@@ -702,7 +702,7 @@ export default class SettingsConsole extends NavigationMixin(LightningElement) {
 
   /** Opens the closed-by-default box a setting or a link lands in, so it can be seen. */
   openBoxFor(sectionName, boxName) {
-    if (boxName && isLimitsBox(boxName)) {
+    if (boxName && isClosedBox(boxName)) {
       this.openBoxes = { ...this.openBoxes, [`${sectionName}|${boxName}`]: true };
     }
   }

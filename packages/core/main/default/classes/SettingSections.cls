@@ -39,8 +39,9 @@ public with sharing class SettingSections {
 	public static final String ACCESS = 'Access';
 	@NamespaceAccessible
 	public static final String HEALTH = 'Org Checkup';
+	/** The Data Manager switch and its import tools: Super Importer, Record Finder, Bulk Editor, Bulk Delete. */
 	@NamespaceAccessible
-	public static final String IMPORTING = 'Import';
+	public static final String IMPORTING = 'Data Manager';
 	/** Field History and Restore: its switch, in the Data group. */
 	public static final String FIELD_HISTORY = 'Field History';
 	@NamespaceAccessible
@@ -51,8 +52,9 @@ public with sharing class SettingSections {
 	@NamespaceAccessible
 	public static final String INTEGRATIONS = 'Integrations';
 	/**
-	 * The box, on any page, that holds batch sizes, run limits and keep-for-days values: shown
-	 * last on its page and closed until opened, still searchable and changeable.
+	 * The box on Core's pages that holds batch sizes, run limits and keep-for-days values: shown
+	 * last on its page and closed until opened, still searchable and changeable. A module page
+	 * may name its own box of the same kind (the console's CLOSED_BOXES).
 	 */
 	public static final String LIMITS_AND_RETENTION = 'Limits and Retention';
 

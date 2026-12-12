@@ -20,7 +20,7 @@
     </values>
     <values>
         <field>Box__c</field>
-        <value xsi:type="xsd:string">Gift Syncs and Exports</value>
+        <value xsi:type="xsd:string">Sync with Salesforce Records</value>
     </values>
     <values>
         <field>Module__c</field>

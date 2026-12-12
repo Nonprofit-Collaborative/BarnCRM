@@ -64,7 +64,7 @@
                         <p class="slds-text-color_weak">{labels.emptySection}</p>
                     </template>
 
-                    <!-- One box per sub-section; Limits and Retention is closed until opened. The row markup inside keeps its indentation. -->
+                    <!-- One box per sub-section; a closed box (Limits and Retention and its kind) stays closed until opened. The row markup inside keeps its indentation. -->
                     <template for:each={currentGroups} for:item="group">
                     <section
                         key={group.id}

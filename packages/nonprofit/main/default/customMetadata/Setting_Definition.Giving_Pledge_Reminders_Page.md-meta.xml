@@ -20,7 +20,7 @@
     </values>
     <values>
         <field>Box__c</field>
-        <value xsi:type="xsd:string">Commitments and Installments</value>
+        <value xsi:type="xsd:string">Commitments and Scheduled Payments</value>
     </values>
     <values>
         <field>Module__c</field>

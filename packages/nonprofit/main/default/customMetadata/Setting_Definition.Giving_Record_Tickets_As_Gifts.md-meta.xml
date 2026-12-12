@@ -40,7 +40,7 @@
     </values>
   <values>
     <field>Box__c</field>
-    <value xsi:type="xsd:string">Gift Defaults</value>
+    <value xsi:type="xsd:string">Gift Entry and Online Giving</value>
   </values>
   <values>
     <field>Group__c</field>

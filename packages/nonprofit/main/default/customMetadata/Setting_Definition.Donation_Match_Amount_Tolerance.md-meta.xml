@@ -12,7 +12,7 @@
     </values>
     <values>
         <field>Section__c</field>
-        <value xsi:type="xsd:string">Import</value>
+        <value xsi:type="xsd:string">Data Manager</value>
     </values>
     <values>
         <field>Group__c</field>

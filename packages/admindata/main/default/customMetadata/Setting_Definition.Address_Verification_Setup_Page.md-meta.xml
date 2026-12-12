@@ -12,7 +12,7 @@
     </values>
     <values>
         <field>Box__c</field>
-        <value xsi:type="xsd:string">Address Updates</value>
+        <value xsi:type="xsd:string">Address Upkeep and Verification</value>
     </values>
     <values><field>Data_Type__c</field><value xsi:type="xsd:string">Component</value></values>
     <values><field>Component__c</field><value xsi:nil="true" /></values>

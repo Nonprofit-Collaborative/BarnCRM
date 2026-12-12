@@ -218,7 +218,7 @@
     "Core_BackupSets_MonthlyOn": "Monthly on day {0}",
     "Core_BackupSets_NightlyOff": "The nightly jobs are not scheduled, or their Backup Sets step is off, so schedules do not run. Turn them on in BarnCRM Settings, General, Nightly Jobs.",
     "Core_BackupSets_SaveSchedule": "Save Schedule",
-    "Core_BackupSets_ScheduleNote": "A scheduled set runs with the nightly jobs at 2:00 AM, as the user who scheduled them, and keeps the files of its newest {0} runs (Backup Runs Kept, BarnCRM Settings, Org Optimizer, Limits and Retention).",
+    "Core_BackupSets_ScheduleNote": "A scheduled set runs with the nightly jobs at 2:00 AM, as the user who scheduled them, and keeps the files of its newest {0} runs (Backup Runs Kept, BarnCRM Settings, Org Optimizer, Thresholds and Retention).",
     "Core_BackupSets_ScheduleSaved": "Schedule saved.",
     "Core_BackupSets_WeeklyOn": "Weekly on {0}",
     "Core_BackupSets_Weekday": "Day of the Week",

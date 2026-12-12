@@ -12,7 +12,7 @@
     </values>
     <values>
         <field>Box__c</field>
-        <value xsi:type="xsd:string">Rollup Processing</value>
+        <value xsi:type="xsd:string">Rollup Timing</value>
     </values>
     <values><field>Data_Type__c</field><value xsi:type="xsd:string">Number</value></values>
     <values><field>Min_Value__c</field><value xsi:type="xsd:double">0</value></values>

@@ -20,7 +20,7 @@
     </values>
     <values>
         <field>Box__c</field>
-        <value xsi:type="xsd:string">Hours and Shifts</value>
+        <value xsi:type="xsd:string">Hours, Shifts and Volunteer Emails</value>
     </values>
     <values>
         <field>Module__c</field>

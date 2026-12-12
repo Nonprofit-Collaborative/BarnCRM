@@ -61,7 +61,9 @@ CONSOLE = "packages/core/main/default/lwc/settingsConsole/settingsConsole.js"
 SETUP_VALUE_SELECTOR = "packages/core/main/default/classes/SetupValueSelector.cls"
 CONSOLE_CASE = re.compile(r"case '([A-Za-z0-9_]+)':")
 NAVIGATION_GROUPS = ("Organization", "People", "Data", "Fundraising", "Programs", "System")
-LIMITS_BOX = "Limits and Retention"
+# The boxes shown last and closed until opened; kept in step with CLOSED_BOXES in
+# packages/core/main/default/lwc/settingsConsole/settingsGroups.js.
+CLOSED_BOXES = {"Limits and Retention", "Thresholds and Retention", "Request Due Dates", "Limits"}
 SETTING_DEFINITIONS = "packages/*/main/default/customMetadata/Setting_Definition.*.md-meta.xml"
 CORE_SETTINGS_OBJECT = "BarnCRM_Settings__c"
 IMPORT_TEMPLATES = "packages/*/main/default/customMetadata/Import_Template_Default.*.md-meta.xml"
@@ -140,8 +142,8 @@ def check_placement(problems):
     - rows of one section that set Group__c, Section_Icon__c or Section_Order__c agree;
     - Group__c is one of the navigation groups;
     - a section placed in a group gives its icon and its order on at least one row;
-    - on a page where any row names a box other than Limits and Retention, every row names
-      one, since a row that names none lands in a stray box titled with the page.
+    - on a page where any row names a box other than a closed box (CLOSED_BOXES), every row
+      names one, since a row that names none lands in a stray box titled with the page.
     Hidden rows are never shown and are left out.
     """
     by_section = {}
@@ -177,7 +179,7 @@ def check_placement(problems):
                         "icon or place of its own in its group"
                     )
         boxes = {value_of(text, "Box__c") for _, text in rows} - {None, ""}
-        if boxes - {LIMITS_BOX}:
+        if boxes - CLOSED_BOXES:
             for record, text in rows:
                 if not value_of(text, "Box__c"):
                     problems.append(
@@ -241,6 +243,44 @@ def check_setting_rows(problems):
             )
 
 
+def check_shown_when(problems):
+    """Every Shown_When__c condition names a shipped row and a value that row can hold.
+
+    The console ignores a condition naming a row that is not installed, so a misspelt name
+    would leave the row showing for good; this catches it in the repo, where every row ships.
+    A Checkbox holds true or false; a Picklist holds one of its Picklist_Values__c values.
+    """
+    rows = {}
+    for record in sorted(glob.glob(SETTING_DEFINITIONS)):
+        name = os.path.basename(record)[len("Setting_Definition."):-len(".md-meta.xml")]
+        rows[name] = (record, open(record, encoding="utf-8").read())
+    for name, (record, text) in sorted(rows.items()):
+        shown_when = value_of(text, "Shown_When__c")
+        if not shown_when:
+            continue
+        for condition in shown_when.split("|"):
+            controller, _, wanted = (part.strip() for part in condition.partition("="))
+            if controller not in rows:
+                problems.append(f"{record}: Shown_When__c names {controller}, which no row ships")
+                continue
+            if controller == name:
+                problems.append(f"{record}: Shown_When__c names the row itself")
+                continue
+            target = rows[controller][1]
+            data_type = value_of(target, "Data_Type__c")
+            if data_type == "Checkbox" and wanted not in ("true", "false"):
+                problems.append(f"{record}: {controller} is a checkbox; use true or false, not {wanted}")
+            elif data_type == "Picklist":
+                choices = [
+                    choice.split(":", 1)[0].strip()
+                    for choice in (value_of(target, "Picklist_Values__c") or "").split(";")
+                ]
+                if wanted not in choices:
+                    problems.append(
+                        f"{record}: {wanted} is not one of {controller}'s values ({', '.join(choices)})"
+                    )
+
+
 def check_migration_samples(problems):
     """Each migration template's headings against the sample export the admin guide ships."""
     for record in sorted(glob.glob(IMPORT_TEMPLATES)):
@@ -299,6 +339,7 @@ def main():
     check_console_components(problems)
     check_setting_rows(problems)
     check_placement(problems)
+    check_shown_when(problems)
     check_migration_samples(problems)
 
     for problem in problems:
