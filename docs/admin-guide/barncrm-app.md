@@ -244,13 +244,14 @@ Admin role.
    **Skipped** or **To Do** badge, opens the first step you have not finished, and counts how
    far you have got, for example "3 of 6 steps done" (five steps with Core alone, six with
    Fundraising). The steps are guided: each one is done here, on the home page.
-3. The first step, **Start BarnCRM**, checks that Salesforce accepts BarnCRM's settings saves,
+3. The first step, **Turn On BarnCRM**, checks that Salesforce accepts BarnCRM's settings saves,
    asks whether to show the nonprofit modules, and turns on the features you leave ticked.
-   Until you click **Start BarnCRM**, BarnCRM's automation is held.
+   Until you click **Turn On BarnCRM**, BarnCRM's automation is held.
 4. The next step, **Households**, says in one sentence what BarnCRM found in your org. On a
    fresh org it says "This looks like a fresh org with no other household model and no Person
    Accounts, so BarnCRM runs on its own." Choose your household names there and save.
-5. Use **Next** and **Skip for Now**, or click any step's name, to move around. Skipping
+5. Use **Next** and **Skip for Now**, or click any step's name, to move around (step one has
+   no **Skip for Now**, because nothing runs until it is done). Skipping
    does not mark a step done: it moves the step out of the way and offers it to you again
    next time. The full walkthrough of every step is in [getting-started.md](getting-started.md).
 6. Use **Quick Links**, icon tiles, to open People, Households, Organizations, Record Finder, Import a

@@ -77,9 +77,9 @@ takes the apps in a queued job: wait a minute and reload before checking the App
 ## T-APP-05: Home Works From the First Day, on Any Screen
 
 **Purpose:** confirm the Households quick link, Getting Started on a phone, the held automation
-before Start BarnCRM and the Org Optimizer tile icons.
+before Turn On BarnCRM and the Org Optimizer tile icons.
 **Prerequisites:** admin; a staff user who has never opened **Households** (a new user is
-best); for step 5, an org where Start BarnCRM has not been clicked.
+best); for step 5, an org where Turn On BarnCRM has not been clicked.
 
 | Step | Action | Expected result |
 |---|---|---|
@@ -88,7 +88,7 @@ best); for step 5, an org where Start BarnCRM has not been clicked.
 | 2 | As admin, in an org where a setup step is still **To Do**, open the home page in the Salesforce mobile app or a browser window about 400 pixels wide. | **Getting Started** is the first card on the page, above the welcome. It shows once. |
 | 3 | Widen the window past 768 pixels. | The checklist moves to the side column. It shows once. |
 | 4 | In an org where setup is finished, repeat step 2. | The **Getting Started Complete** tile is at the bottom of the page, not the top. |
-| 5 | In an org where Start BarnCRM has not been clicked, open the home page as admin, then as staff. | Admin: Getting Started opens on step 1, **Start BarnCRM**, and no window covers the page. Staff: the home page with no window and no Getting Started card. |
+| 5 | In an org where Turn On BarnCRM has not been clicked, open the home page as admin, then as staff. | Admin: Getting Started opens on step 1, **Turn On BarnCRM**, and no window covers the page. Staff: the home page with no window and no Getting Started card. |
 | 6 | Open **Org Optimizer**, **Overview**. | Every tile, **Access Explorer** included, shows an icon, not an empty square. |
 | 7 | Run **Org Checkup** in an org without DLRS. | No finding names DLRS. In an org with DLRS installed, **Another App Does the Work of a BarnCRM Module** names it. |
 

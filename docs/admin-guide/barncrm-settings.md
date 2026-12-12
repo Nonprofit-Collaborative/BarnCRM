@@ -49,11 +49,11 @@ BarnCRM**, checks that Salesforce accepts BarnCRM's settings saves, asks whether
 nonprofit modules, and turns on the features you leave ticked. See
 [Getting Started](getting-started.md) for every step.
 
-**On a new install, BarnCRM's automation does nothing until Start BarnCRM is finished.**
+**On a new install, BarnCRM's automation does nothing until Turn On BarnCRM is finished.**
 Every Core switch starts off, so its automation is held. Turning on households catches up
 everyone added while it was off (see [Households](households.md#people-added-while-households-was-off)); Addresses, Relationships,
-Affiliations and Preferred Email do not catch up, so finish Start BarnCRM before you add or
-import people. What Start BarnCRM does besides turning features on is listed in
+Affiliations and Preferred Email do not catch up, so finish Turn On BarnCRM before you add or
+import people. What Turn On BarnCRM does besides turning features on is listed in
 [Getting Started](getting-started.md). What you unticked stays off, and you can turn it on later
 in its own section (see "Turn On Switches" below).
 
@@ -61,7 +61,7 @@ in its own section (see "Turn On Switches" below).
 
 Core's five tools and five feature groups come with BarnCRM Core. Each has its own **Turn
 on** checkbox, an ordinary setting in the section it belongs to. On a new install every switch
-is off until you tick it, in Start BarnCRM or here, except **Turn on Rollup Builder** and
+is off until you tick it, in Turn On BarnCRM or here, except **Turn on Rollup Builder** and
 **Turn on Payments**, which are on from the start; you can untick any of them at any time.
 
 **Turn on Payments** shows only once a module that takes payments is installed: Fundraising,

@@ -45,7 +45,7 @@ removed and the values it changed are put back (section 5).
 
 Import is part of the **Data Manager** feature, which on a new install is off until you turn
 it on: tick **Turn on Data Manager** in **BarnCRM Settings**, **Import**, and save (or leave it
-ticked in Start BarnCRM); see [BarnCRM Settings](barncrm-settings.md#turn-on-switches). Once it
+ticked in Turn On BarnCRM); see [BarnCRM Settings](barncrm-settings.md#turn-on-switches). Once it
 is on, the **Super Importer** tab is for anyone with the **Manage BarnCRM Settings** permission. Open it from the **Data Manager** tab in the BarnCRM app: choose **Super Importer**
 (see [Data Manager](data-manager.md)). If you do not see the tile, ask whoever set up your org
 to give you the BarnCRM Admin role on the **Access** page.

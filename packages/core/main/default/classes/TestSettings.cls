@@ -8,7 +8,7 @@
 @NamespaceAccessible
 @IsTest
 public class TestSettings {
-	/** An org that never recorded checklist progress, so Start BarnCRM is not done. */
+	/** An org that never recorded checklist progress, so Turn On BarnCRM is not done. */
 	public static void neverSetUp() {
 		SettingsService.saveBookkeeping(new Map<String, Object>{ 'Setup_Steps_Completed__c' => '' });
 	}

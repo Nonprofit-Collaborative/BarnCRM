@@ -1,6 +1,6 @@
 /**
  * Tests for ProfilePermissionCleanup: BarnCRM's custom permissions come off every
- * profile but System Administrator, from Start BarnCRM and from the Org Checkup fix.
+ * profile but System Administrator, from Turn On BarnCRM and from the Org Checkup fix.
  *
  * A custom permission cannot be created with DML, so each test grants Manage BarnCRM Settings,
  * which Core ships, to a profile and reads back whether the grant is still there. The org's

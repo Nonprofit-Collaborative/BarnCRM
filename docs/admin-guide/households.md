@@ -23,7 +23,7 @@ is checked by your rules as usual.
 
 ## How to Turn It On
 
-Households belong to the **Households** feature. Turn it on in Start BarnCRM, the first step of Getting Started, or later
+Households belong to the **Households** feature. Turn it on in Turn On BarnCRM, the first step of Getting Started, or later
 by ticking **Turn on households** on **People and Households** in BarnCRM Settings and saving.
 Untick it to stop household upkeep again. Everything you can change is on the BarnCRM
 Settings page, so nobody needs to open Salesforce Setup.
@@ -74,7 +74,7 @@ it would affect. BarnCRM does not move people from one way to the other.
 
 ### People Added While Households Was Off
 
-Each time **Turn on households** is ticked (in Start BarnCRM or on **People and Households**),
+Each time **Turn on households** is ticked (in Turn On BarnCRM or on **People and Households**),
 BarnCRM gives a household to every person added while it was off, in the background, usually
 within a few minutes, exactly as it would have when they were saved. In the flexible way that
 includes people stored as accounts. A person who already belongs to a household is left in it,

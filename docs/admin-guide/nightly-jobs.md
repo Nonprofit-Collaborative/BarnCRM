@@ -101,7 +101,7 @@ Every module's jobs, Fundraising's included, are on this one panel.
 The nightly run is scheduled for you when:
 
 - BarnCRM is installed new (the install schedules it; a schedule that already exists is kept and
-  no job's switch is changed), or you finish Start BarnCRM in Getting Started;
+  no job's switch is changed), or you finish Turn On BarnCRM in Getting Started;
 - you switch on a job that has its own switch, such as **Turn on seasonal addresses** or the
   Error Log's **Schedule Daily Run**;
 - you press **Start Scheduled Jobs** on the panel, or Org Checkup's **Schedule All Nightly

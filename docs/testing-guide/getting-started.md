@@ -1,24 +1,24 @@
 # Getting Started
 
-Scripts for Getting Started (Start BarnCRM and the steps after it), sample data load and removal, and the in-app tips. Setup detail: [Getting Started](../admin-guide/getting-started.md).
+Scripts for Getting Started (Turn On BarnCRM and the steps after it), sample data load and removal, and the in-app tips. Setup detail: [Getting Started](../admin-guide/getting-started.md).
 
-Before you start: an org from [Before you test](before-you-test.md), with every module deployed and sample data loaded unless a script says otherwise. T-GS-01 and T-GS-02 need fresh orgs of their own, because Start BarnCRM holds the automation only until it is first clicked.
+Before you start: an org from [Before you test](before-you-test.md), with every module deployed and sample data loaded unless a script says otherwise. T-GS-01 and T-GS-02 need fresh orgs of their own, because Turn On BarnCRM holds the automation only until it is first clicked.
 
 With Fundraising installed Getting Started has six steps; with Core alone it has five and every step after **Households** moves up by one. Step numbers below are the six-step ones.
 
-## T-GS-01: Start BarnCRM, Every Feature On
+## T-GS-01: Turn On BarnCRM, Every Feature On
 
-**Purpose:** confirm the automation is held until an admin clicks Start BarnCRM, that the test save runs first, and that non-admins are not offered the checklist.
+**Purpose:** confirm the automation is held until an admin clicks Turn On BarnCRM, that the test save runs first, and that non-admins are not offered the checklist.
 **Prerequisites:** a new Person Accounts org (`scripts/org/create-scratch-org.sh person-accounts <alias>-gs1 --days 7 --no-sample-data`) whose BarnCRM home page has never been opened. A staff user in it with the **BarnCRM_Staff** permission set assigned from the CLI ([Test users](before-you-test.md#test-users)).
 **Smoke:** yes
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | As admin, open **Contacts** and create `Hold Test`. Open the contact. | No household is made: the automation is held until Start BarnCRM. |
+| 1 | As admin, open **Contacts** and create `Hold Test`. Open the contact. | No household is made: the automation is held until Turn On BarnCRM. |
 | 2 | As staff, open the **BarnCRM Console** app, **Home**. | No **Getting Started** card. Staff sees **Welcome to BarnCRM** and **Quick Links**. |
-| 3 | As admin, open the **BarnCRM Console** app, **Home**. | A **Getting Started** card, "0 of 6 steps done", with step 1, **Start BarnCRM**, open. "Checking that Salesforce accepts BarnCRM's settings saves." shows for a few seconds, then goes. |
-| 4 | Read step 1. | "This step finishes when you click Start BarnCRM." A **Show Nonprofit Modules** checkbox, ticked, with a help icon. **What should BarnCRM turn on?** with eight ticked boxes: **Data Manager**, **Duplicate Manager**, **Governance Hub**, **Households**, **Addresses**, **Relationships**, **Affiliations**, **Preferred Email and Phone**, each with a help icon. "You can turn each one on or off later in BarnCRM Settings." There is a **Start BarnCRM** button and a **Skip for Now** button, and no **Next**. |
-| 5 | Click **Start BarnCRM**. | Step 1 shows **Done** and step 2, **Households**, opens. |
+| 3 | As admin, open the **BarnCRM Console** app, **Home**. | A **Getting Started** card, "0 of 6 steps done", with step 1, **Turn On BarnCRM**, open. "Checking that Salesforce accepts BarnCRM's settings saves." shows for a few seconds, then goes. |
+| 4 | Read step 1. | "This step finishes when you click Turn On BarnCRM." A **Show Nonprofit Modules** checkbox, ticked, with a help icon. **What should BarnCRM turn on?** with eight ticked boxes: **Data Manager**, **Duplicate Manager**, **Governance Hub**, **Households**, **Addresses**, **Relationships**, **Affiliations**, **Preferred Email and Phone**, each with a help icon. "You can turn each one on or off later in BarnCRM Settings." There is a **Turn On BarnCRM** button and a **Skip for Now** button, and no **Next**. |
+| 5 | Click **Turn On BarnCRM**. | Step 1 shows **Done** and step 2, **Households**, opens. |
 | 6 | Open **BarnCRM Settings**, **People and Households**. | **Turn on households**, **Turn on relationships**, **Turn on affiliations** and **Turn on preferred email** are ticked, and so is every other **Turn on** switch. |
 | 7 | Wait a few minutes, then open `Hold Test`. | Hold Test now has a household (the catch-up). |
 | 8 | Open **BarnCRM Settings**, **Modules**. | The **Nonprofit Modules** section lists BarnCRM Fundraising and the other nonprofit modules, with **Show Nonprofit Modules** ticked. |
@@ -26,14 +26,14 @@ With Fundraising installed Getting Started has six steps; with Core alone it has
 
 **Cleanup:** None. Delete the org when done (`sf org delete scratch --target-org <alias>-gs1`).
 
-## T-GS-02: Start BarnCRM, Choosing Features and Hiding the Nonprofit Modules
+## T-GS-02: Turn On BarnCRM, Choosing Features and Hiding the Nonprofit Modules
 
 **Purpose:** confirm unticked features stay off, ready for [T-SET-08](settings-and-module-manager.md#t-set-08-turn-on-a-feature-left-off), and that Show Nonprofit Modules is reversible.
 **Prerequisites:** admin user in another new org, as in T-GS-01 (`<alias>-gs2`), never opened.
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open the **BarnCRM Console** app, **Home**. Untick **Show Nonprofit Modules**, **Data Manager** and **Duplicate Manager**. Click **Start BarnCRM**. | Step 1 shows **Done**. |
+| 1 | Open the **BarnCRM Console** app, **Home**. Untick **Show Nonprofit Modules**, **Data Manager** and **Duplicate Manager**. Click **Turn On BarnCRM**. | Step 1 shows **Done**. |
 | 2 | Open **BarnCRM Settings**, **Import** and **Duplicate Manager**. | **Turn on Data Manager** and **Turn on Duplicate Manager** are unticked; the other six **Turn on** switches are ticked. Only **Turn on Data Manager** shows on **Import**; the section's other rows are hidden. |
 | 3 | Open the app's navigation menu, then the **Data Manager** tab. | **Data Manager** is listed (it comes with the BarnCRM Admin role). The page says "Data Manager is turned off. An administrator can turn it on in BarnCRM Settings." |
 | 4 | Open **BarnCRM Settings**, **Modules**. | Core and the modules every organization can use; the **Nonprofit Modules** section shows only its **Show Nonprofit Modules** checkbox, unticked, and no nonprofit module rows. The Home page **Modules** card lists no nonprofit module either (none is installed in this org). |
@@ -44,21 +44,21 @@ With Fundraising installed Getting Started has six steps; with Core alone it has
 ## T-GS-03: The Settings Save Check
 
 **Purpose:** confirm step 1 tells the admin when Salesforce refuses BarnCRM's settings saves, and clears once allowed.
-**Prerequisites:** a package install of BarnCRM Core in an org where Setup, **Apex Settings**, **Deploy Metadata from Non-Certified Package Versions via Apex** is off, and Start BarnCRM not yet clicked. (In an org deployed from source the check always passes; skip this script there.)
+**Prerequisites:** a package install of BarnCRM Core in an org where Setup, **Apex Settings**, **Deploy Metadata from Non-Certified Package Versions via Apex** is off, and Turn On BarnCRM not yet clicked. (In an org deployed from source the check always passes; skip this script there.)
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open the **BarnCRM Console** app, **Home**. | After "Checking that Salesforce accepts BarnCRM's settings saves.", step 1 shows **Turn On One Setting in Setup**: "Salesforce did not accept a test save of BarnCRM's settings, so no setting can be saved yet. In Setup, open Apex Settings, turn on Deploy Metadata from Non-Certified Package Versions via Apex, and save. Then come back here and click Check Again." **Open in Setup** and **Check Again** sit under it. **Start BarnCRM** is greyed out. |
+| 1 | Open the **BarnCRM Console** app, **Home**. | After "Checking that Salesforce accepts BarnCRM's settings saves.", step 1 shows **Turn On One Setting in Setup**: "Salesforce did not accept a test save of BarnCRM's settings, so no setting can be saved yet. In Setup, open Apex Settings, turn on Deploy Metadata from Non-Certified Package Versions via Apex, and save. Then come back here and click Check Again." **Open in Setup** and **Check Again** sit under it. **Turn On BarnCRM** is greyed out. |
 | 2 | Click **Check Again** without changing anything. | The same message comes back. |
 | 3 | Click **Open in Setup**. | Setup, **Apex Settings** opens in a new tab. Turn the setting on and save. |
-| 4 | Back on Home, click **Check Again**. | The message goes and **Start BarnCRM** is enabled. |
+| 4 | Back on Home, click **Check Again**. | The message goes and **Turn On BarnCRM** is enabled. |
 
 **Cleanup:** None.
 
 ## T-GS-04: Households Step and Moving Around
 
 **Purpose:** confirm the step list, the detection sentence, and that clicking a step, Next and Skip for Now move between steps.
-**Prerequisites:** admin user, Person Accounts org, Start BarnCRM finished. If the home page shows **Getting Started Complete**, click **Reopen Getting Started**, then **Start Over** under the steps, and confirm (see T-GS-07).
+**Prerequisites:** admin user, Person Accounts org, Turn On BarnCRM finished. If the home page shows **Getting Started Complete**, click **Reopen Getting Started**, then **Start Over** under the steps, and confirm (see T-GS-07).
 **Smoke:** yes
 
 | Step | Action | Expected result |
@@ -69,6 +69,7 @@ With Fundraising installed Getting Started has six steps; with Core alone it has
 | 4 | Back on Home, click **Next**. | Step 3 (with Fundraising, the default fund and appeal step; with Core alone, **Access**). |
 | 5 | Click **Skip for Now**. | The next step opens. The skipped step shows a warning ring and **Skipped**. |
 | 6 | Reload the page. | Getting Started opens on the skipped step again (a skipped step is not finished). |
+| 7 | In an org where **Turn On BarnCRM** has not been clicked (see T-GS-01), open step 1. | Step 1 has no **Skip for Now** button and no **Next**; only **Turn On BarnCRM** finishes it. |
 
 **Cleanup:** None.
 
@@ -151,7 +152,7 @@ With Fundraising installed Getting Started has six steps; with Core alone it has
 | 5 | Click the notification. | The **Sample Data** tab opens. |
 | 6 | Open **Households**, find **The Garcia Family**. | It exists, with its members. In the simple way of belonging, **Primary Contact** names its first person, and so does every other sample household's (a list view with a Primary Contact column shows none blank). |
 | 7 | With Fundraising, open **BarnCRM Settings**, **Rollups**, and select **Recalculate**. | Giving totals fill in (see [Load sample data](before-you-test.md#load-sample-data)). |
-| 8 | On an org where **Households** is **Off** (for example one where Start BarnCRM left it unticked), load sample data, then open the **Accounts** tab and search for "Garcia". | **The Garcia Family** is named from its people, with both greetings and a member count filled in. No sample household is named just "Household". |
+| 8 | On an org where **Households** is **Off** (for example one where Turn On BarnCRM left it unticked), load sample data, then open the **Accounts** tab and search for "Garcia". | **The Garcia Family** is named from its people, with both greetings and a member count filled in. No sample household is named just "Household". |
 | 9 | Back on **Sample Data**, read the tiles; then open **Record Finder**, **Saved Queries**, and, with Admin and Data Management, **Archive and Backup**, **Backup Sets**. | A **Saved Queries** tile shows 3. Record Finder lists **Sample: People in Rochester**, **Sample: People Born Before 1960** and **Sample: Organizations Backup**, and each runs. Backup Sets lists **Sample: Organizations Backup**. |
 | 10 | Open Susan Patel's household, then Susan Patel. | The household's addresses include a **Seasonal** address in Naples, FL from 1 December to 31 March. Susan's activity history holds the completed meeting **Call before the winter move**. |
 
@@ -188,14 +189,14 @@ With Fundraising installed Getting Started has six steps; with Core alone it has
 
 ## T-GS-12: An Org Deployed From Source
 
-**Purpose:** confirm a source deploy runs Core's install steps on a fresh org, changes nothing on an org already set up, and that Start BarnCRM turns the ticked switches on and schedules the nightly run.
+**Purpose:** confirm a source deploy runs Core's install steps on a fresh org, changes nothing on an org already set up, and that Turn On BarnCRM turns the ticked switches on and schedules the nightly run.
 **Prerequisites:** a new org with nothing of BarnCRM in it (`<alias>-src`), and the CLI logged in to it as an admin.
 
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | Run `scripts/org/deploy-packages.sh <alias>-src --core-only`. | The output includes **== Giving the person deploying the BarnCRM Admin permission set ==** and **== Running Core's post-install steps ==** with no error, and ends **== Every stage deployed ==**. The **Error Log** tab has no **You need the Manage BarnCRM Settings permission** entry from this run. |
-| 2 | Open the **BarnCRM Console** app as the admin who deployed. | **Getting Started** opens on step 1, **Start BarnCRM**, as in T-GS-01. |
-| 3 | Keep every feature ticked and click **Start BarnCRM**. | Step 1 shows **Done**. In **BarnCRM Settings**, every **Turn on** switch is ticked (**Turn on Data Manager** on **Import**, for example). |
+| 2 | Open the **BarnCRM Console** app as the admin who deployed. | **Getting Started** opens on step 1, **Turn On BarnCRM**, as in T-GS-01. |
+| 3 | Keep every feature ticked and click **Turn On BarnCRM**. | Step 1 shows **Done**. In **BarnCRM Settings**, every **Turn on** switch is ticked (**Turn on Data Manager** on **Import**, for example). |
 | 4 | Open the app's navigation menu. | **Data Manager** is listed and its page shows its tiles (**Record Finder** opens from it). In Setup, **Scheduled Jobs** lists **BarnCRM Nightly Jobs**. |
 | 5 | Open **BarnCRM Settings**, **Automation**. | The automation switches are listed. |
 | 6 | Run the deploy script from step 1 again. | Before **Core (Apex)** it prints **== Pausing scheduled jobs whose class this stage deploys: BarnCRM Nightly Jobs ==**, after it **== Scheduling the paused jobs again ==**, and it ends **== Every stage deployed ==**. In BarnCRM Settings every **Turn on** switch is still ticked, step 1 of Getting Started is still **Done**, and **Scheduled Jobs** still lists one **BarnCRM Nightly Jobs**. |

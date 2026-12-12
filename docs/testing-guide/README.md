@@ -47,7 +47,7 @@ page, even if that puts it out of reading order.
 | [Relationships and affiliations](relationships-and-affiliations.md) | REL | 13 | Two-sided relationships, affiliations, primary affiliation, turning shipped types off, hiding while off |
 | [Apps and Navigation](apps-and-navigation.md) | APP | 18 | The nine BarnCRM console apps, who sees each, their tabs, module pages in them, full list views behind the Households and Organizations tabs, the Account Tabs setting, every module app opening on its home |
 | [Settings and Module Manager](settings-and-module-manager.md) | SET | 36 | BarnCRM Settings console, Access, Module Manager and Show Nonprofit Modules, automation control, the Automation Control tab, home page, organization address, values from Setup, the overlapping apps note, People and Households and boxes, the Limits and Retention box, keeping a shown default, blank text settings, Finish Setup, save cues, Health, Error Log and Automation links, narrow screens, name pattern parts |
-| [Getting Started](getting-started.md) | GS | 12 | Start BarnCRM and the automation hold, the settings save check, Show Nonprofit Modules, the Getting Started steps, sample data load and remove, in-app tips |
+| [Getting Started](getting-started.md) | GS | 12 | Turn On BarnCRM and the automation hold, the settings save check, Show Nonprofit Modules, the Getting Started steps, sample data load and remove, in-app tips |
 | [Imports](imports.md) | IMP | 27 | Import wizard, templates, row rules, matching (including match sources), several sheets, two-part headings, best guesses for near spellings, several objects in one file, new fields from a column, undo, row retention, correcting and retrying rows, the field picker, Import Files from a zip, saved maps on Check Columns |
 | [Migration Assistant](migration-assistant.md) | MIG | 12 | The Migration Assistant tab of the optional Admin and Data Management package and Core without it, detected apps, the Org Checkup overlap note and Start on each kit, a kit's steps in order, tool steps, verification, retire checklist, administrators only, NPSP detection, the NPSP People and Addresses kit, the NPSP Gifts and Soft Credits kit, the Nonprofit Cloud Gifts and Soft Credits kit, the Nonprofit Cloud Relationships and Affiliations kit, the Nonprofit Cloud Households kit |
 | [Record Finder](find.md) | FIND | 10 | Query builder, typed queries, export, saved queries, summaries, Show More |
@@ -104,7 +104,7 @@ never a real person. For item 3, give and remove the role on the other tester, n
 step 2 needs a staff user, so run steps 3 to 8 only.
 | # | Script | Checks |
 |---|---|---|
-| 1 | [T-GS-01](getting-started.md#t-gs-01-start-barncrm-every-feature-on), steps 3 to 8 | Start BarnCRM with the nonprofit modules shown. Run it on the test org the first time you open it, instead of a separate org. |
+| 1 | [T-GS-01](getting-started.md#t-gs-01-turn-on-barncrm-every-feature-on), steps 3 to 8 | Turn On BarnCRM with the nonprofit modules shown. Run it on the test org the first time you open it, instead of a separate org. |
 | 2 | [T-SET-01](settings-and-module-manager.md) | Settings console opens |
 | 3 | [T-SET-04](settings-and-module-manager.md) | Give and remove a role on the Access page |
 | 4 | [T-HH-01](people-and-households.md) | A new person gets a household |

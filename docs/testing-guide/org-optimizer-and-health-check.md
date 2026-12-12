@@ -385,14 +385,14 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 
 ## T-HC-27: Standard Activity Actions Are Added to BarnCRM Layouts
 
-**Purpose:** Confirm a managed install succeeds with no standard activity action on its layouts, that Start BarnCRM and Org Checkup add **Log a Call**, **New Task** and **New Event** after install, and that nothing re-adds an action an admin removed.
+**Purpose:** Confirm a managed install succeeds with no standard activity action on its layouts, that Turn On BarnCRM and Org Checkup add **Log a Call**, **New Task** and **New Event** after install, and that nothing re-adds an action an admin removed.
 **Prerequisites:** a scratch org with no namespace; BarnCRM Core and Fundraising installed from the managed packages; **Deploy Metadata from Non-Certified Package Versions via Apex** on in Setup (Apex Settings); admin with BarnCRM Admin; Org Optimizer installed for steps 4 to 7.
 
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | Install Core and Fundraising. | Both install with no "no QuickAction named LogACall found" error. |
 | 2 | Open a household. | The action bar has no **Log a Call**, **New Task** or **New Event** yet. |
-| 3 | Click **Start BarnCRM** in Getting Started, wait two minutes, then open a household and a gift. | Both show **Log a Call**, **New Task** and **New Event** after their other actions. The Error Log has no **Activity actions** entry. |
+| 3 | Click **Turn On BarnCRM** in Getting Started, wait two minutes, then open a household and a gift. | Both show **Log a Call**, **New Task** and **New Event** after their other actions. The Error Log has no **Activity actions** entry. |
 | 4 | Install Programs, then run Org Checkup. | **7 BarnCRM Layouts Are Missing Activity Actions**, information only, names the Programs layouts (for example Program Layout, Enrollment Layout). |
 | 5 | Click **Add Activity Actions** and confirm. | The outcome says it is adding the actions to those layouts; the finding is not in the report right after. Wait two minutes, **Run Again**: the finding is gone and a program shows the three actions. |
 | 6 | In Setup, remove **New Task** from the Gift layout's Lightning actions, then run Org Checkup. | **1 BarnCRM Layout Is Missing Activity Actions** names Gift Layout. Nothing adds it back unless you click **Add Activity Actions**. |

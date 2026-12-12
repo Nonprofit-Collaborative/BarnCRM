@@ -1,6 +1,6 @@
 /**
  * Household Upkeep waits while NPSP households are in use: the
- * detection, the refused turn-on, Start BarnCRM leaving it out, and the Features row. No test
+ * detection, the refused turn-on, Turn On BarnCRM leaving it out, and the Features row. No test
  * org has NPSP, so the tests replace `NpspHouseholdSource.instance` with stand-ins.
  */
 @IsTest(testFor='ApexClass:NpspHouseholdSource, ApexClass:FeatureSwitchService, ApexClass:FeatureController')
@@ -163,7 +163,7 @@ private class NpspHouseholdUseTest {
 				FeatureSwitchService.featuresOn(),
 				'The other ticked switch is on, Household Upkeep is not'
 			);
-			Assert.isTrue(SetupAssistantService.isStarted(), 'Start BarnCRM is finished');
+			Assert.isTrue(SetupAssistantService.isStarted(), 'Turn On BarnCRM is finished');
 		}
 	}
 

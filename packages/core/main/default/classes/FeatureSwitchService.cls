@@ -327,7 +327,7 @@ public with sharing class FeatureSwitchService {
 
 	/**
 	 * Turns switches on: saves each checkbox on, which runs `apply` inside the save. One
-	 * already on changes nothing. Used by Start BarnCRM in Getting Started.
+	 * already on changes nothing. Used by Turn On BarnCRM in Getting Started.
 	 */
 	public static void turnOn(Set<String> keys) {
 		Map<String, Object> values = new Map<String, Object>();
