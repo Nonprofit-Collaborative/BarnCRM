@@ -265,11 +265,13 @@
                                 </p>
 
                                 <div class="slds-var-m-top_small">
-                                    <lightning-button
-                                        label={labels.skip}
-                                        data-id="skip"
-                                        onclick={handleSkip}
-                                    ></lightning-button>
+                                    <template lwc:if={showSkip}>
+                                        <lightning-button
+                                            label={labels.skip}
+                                            data-id="skip"
+                                            onclick={handleSkip}
+                                        ></lightning-button>
+                                    </template>
                                     <template lwc:if={showForward}>
                                         <lightning-button
                                             class="slds-var-m-left_x-small"

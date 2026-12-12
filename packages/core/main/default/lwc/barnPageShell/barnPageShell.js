@@ -13,7 +13,8 @@ const STORAGE_PREFIX = 'barnPageShell.help.';
  *
  * Slots: default (body), "actions" (header buttons), "help" (the long explanation), "footer",
  * and "figure" (an image beside the title in place of the icon, as Patch on the Home welcome).
- * The figure, the help region and the footer show only when their slot has content.
+ * The figure, the help region, the body and the footer show only when their slot has content; an
+ * empty body is hidden and the header drops its joined style so it keeps its own rounded corners.
  *
  * On a Lightning App Page the platform already prints the page name above the component, so
  * pass `title-hidden`: the h1 stays for screen readers, the icon is left out (the platform header
@@ -44,6 +45,7 @@ export default class BarnPageShell extends LightningElement {
   hasHelp = false;
   hasFooter = false;
   hasFigure = false;
+  hasBody = false;
   helpOpen = true;
 
   connectedCallback() {
@@ -95,6 +97,15 @@ export default class BarnPageShell extends LightningElement {
     return this.hasFigure ? 'slds-media__figure' : 'slds-hide';
   }
 
+  get headerClass() {
+    // Joined to the body below only when the body shows; alone, the header keeps its own corners.
+    return this.hasBody ? 'slds-page-header slds-page-header_joined' : 'slds-page-header';
+  }
+
+  get bodyClass() {
+    return this.hasBody ? 'slds-card__body slds-card__body_inner' : 'slds-hide';
+  }
+
   get footerClass() {
     return this.hasFooter ? 'slds-card__footer slds-text-align_left' : 'slds-hide';
   }
@@ -110,6 +121,10 @@ export default class BarnPageShell extends LightningElement {
 
   handleFigureSlotChange(event) {
     this.hasFigure = event.target.assignedNodes().length > 0;
+  }
+
+  handleBodySlotChange(event) {
+    this.hasBody = event.target.assignedNodes().length > 0;
   }
 
   handleFooterSlotChange(event) {

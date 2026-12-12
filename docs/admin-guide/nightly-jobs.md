@@ -101,10 +101,10 @@ Every module's jobs, Fundraising's included, are on this one panel.
 The nightly run is scheduled for you when:
 
 - BarnCRM is installed new (the install schedules it; a schedule that already exists is kept and
-  no job's switch is changed), or you finish Start BarnCRM in Getting Started;
+  no job's switch is changed), or you finish Turn On BarnCRM in Getting Started;
 - you switch on a job that has its own switch, such as **Turn on seasonal addresses** or the
   Error Log's **Schedule Daily Run**;
-- you press **Schedule Nightly Jobs** on the panel, or Org Checkup's **Schedule All Nightly
+- you press **Start Scheduled Jobs** on the panel, or Org Checkup's **Schedule All Nightly
   Jobs** fix.
 
 A scheduled job runs as the person who scheduled it, so press the button as the administrator the
@@ -159,7 +159,7 @@ and the new run waits for what it started before beginning.
 - **Deactivating the person who scheduled the run.** The run stops with them. Org Checkup
   says so; press **Schedule Them Again as Me** on that finding.
 - **Deleting the BarnCRM Nightly Jobs job in Setup.** Every nightly job stops. The panel and
-  Org Checkup both say it is not scheduled; press **Schedule Nightly Jobs** to put it back.
+  Org Checkup both say it is not scheduled; press **Start Scheduled Jobs** to put it back.
 - **Looking in Setup, Scheduled Jobs, for each job.** Only the one run is there, plus
   **BarnCRM Nightly Jobs Continue** while a run is waiting for a job that is due later in the
   night. The panel is where each job's result is.
@@ -167,7 +167,7 @@ and the new run waits for what it started before beginning.
 ## A Five-Minute Walkthrough
 
 1. Open **BarnCRM Settings**, choose **General**, and find **Nightly Jobs**.
-2. If it says the run is not scheduled, press **Schedule Nightly Jobs**. The panel now says it
+2. If it says the run is not scheduled, press **Start Scheduled Jobs**. The panel now says it
    is scheduled.
 3. Open the **Addresses** section and turn on **Turn on seasonal addresses**. Save.
 4. Back on **Nightly Jobs**, the seasonal address swap now reads **On**.

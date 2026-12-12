@@ -49,11 +49,11 @@ BarnCRM**, checks that Salesforce accepts BarnCRM's settings saves, asks whether
 nonprofit modules, and turns on the features you leave ticked. See
 [Getting Started](getting-started.md) for every step.
 
-**On a new install, BarnCRM's automation does nothing until Start BarnCRM is finished.**
+**On a new install, BarnCRM's automation does nothing until Turn On BarnCRM is finished.**
 Every Core switch starts off, so its automation is held. Turning on households catches up
 everyone added while it was off (see [Households](households.md#people-added-while-households-was-off)); Addresses, Relationships,
-Affiliations and Preferred Email do not catch up, so finish Start BarnCRM before you add or
-import people. What Start BarnCRM does besides turning features on is listed in
+Affiliations and Preferred Email do not catch up, so finish Turn On BarnCRM before you add or
+import people. What Turn On BarnCRM does besides turning features on is listed in
 [Getting Started](getting-started.md). What you unticked stays off, and you can turn it on later
 in its own section (see "Turn On Switches" below).
 
@@ -61,7 +61,7 @@ in its own section (see "Turn On Switches" below).
 
 Core's five tools and five feature groups come with BarnCRM Core. Each has its own **Turn
 on** checkbox, an ordinary setting in the section it belongs to. On a new install every switch
-is off until you tick it, in Start BarnCRM or here, except **Turn on Rollup Builder** and
+is off until you tick it, in Turn On BarnCRM or here, except **Turn on Rollup Builder** and
 **Turn on Payments**, which are on from the start; you can untick any of them at any time.
 
 **Turn on Payments** shows only once a module that takes payments is installed: Fundraising,
@@ -309,19 +309,24 @@ organization parts of the record page, are matched as organizations by import, a
 creates new organizations with it. Where your org has no Account record type of its own
 (Household and person account record types do not count), organizations use **BarnCRM
 Organization** (below). **No record type** is offered only when your org has none of its own
-and **BarnCRM Organization** is inactive; then every account without a record type is an
+and BarnCRM's own **Organization** record type is inactive; then every account without a record type is an
 organization. Anywhere else an account saved without a record type takes the user's default
 record type, and Salesforce refuses no record type for a user who can use another one, so **No
 record type** would not work and saving it is refused.
 
 On install BarnCRM picks a record type and saves it, so the row is never blank: one your
 accounts already use comes first, then by name **Organization**, **Business Account**,
-**Business** or **Default**, otherwise the first by name. With none of your own it picks
-**BarnCRM Organization**, and **No record type** only when that is inactive. A household or
+**Business**, **Corporation** or **Default**, otherwise the first by name. With none of your own it picks
+BarnCRM's own **Organization**, and **No record type** only when that is inactive. A household or
 person account record type is never offered or picked.
 
-**BarnCRM Organization, for an org with no record type of its own**. BarnCRM ships one
-Account record type for organizations, **BarnCRM Organization**. Every BarnCRM role gives it,
+**BarnCRM's Organization record type, for an org with no record type of its own**. BarnCRM
+ships its own Account record type for organizations, named **Organization** (developer name
+`BarnCRM_Organization`), and uses it when your org has no organization record type of its own.
+When your org has one (developer name Organization, Business_Account, Business, Corporation or
+Default, or one your accounts already use), BarnCRM uses that one instead, and you can deactivate
+BarnCRM's Organization record type in Setup (Object Manager, Account, Record Types) so people
+see one **Organization** choice. Every BarnCRM role gives it,
 and no profile has it as a default. While your org has no Account record type of its own,
 organizations use it and this row offers it, so everyone with a BarnCRM role can create
 organizations from the start, with their own page layout, list views and reports. Where your
@@ -335,10 +340,10 @@ is refused. Accounts already saved keep their record type; only which accounts c
 organizations changes. Once the save finishes, BarnCRM updates the **Is Organization** field
 on every account it affects in the background, a few minutes in a large org, and on each
 account as it is saved. If you later deactivate or delete the chosen record type, or, while
-**No record type** is chosen, add an Account record type or activate **BarnCRM Organization**,
+**No record type** is chosen, add an Account record type or activate BarnCRM's **Organization** record type,
 BarnCRM picks again the same way on its next upgrade, so check this row after one.
 
-BarnCRM's role permission sets give the **BarnCRM Organization** record type, so everyone with a
+BarnCRM's role permission sets give BarnCRM's own **Organization** record type, so everyone with a
 BarnCRM role can create organizations with it. When you choose a record type of your own, the
 people who create organizations need it from their profile or a permission set of your own; the
 Access page says who can create organizations and links to Setup. Without it, import
@@ -372,16 +377,17 @@ the shipped pattern), not an empty box. Opening the page saves nothing. Settings
 types, or a date have no default to show and stay empty until you choose.
 
 A setting showing a default nobody has saved carries a **Default** badge under it. When a
-section has any such setting, a banner at the top of the section says **These Are Defaults**
-and that you can keep them all or change any. **Keep All Defaults** in that banner saves every
-default the section shows at once, in one save, each exactly as shown and each with its own
-**Recent Changes** row. It skips any setting you have already changed on the page and any
-setting with no button (see below). To keep just one, click **Keep This Setting** beside its
-badge: it saves exactly the
+section has any such setting, the badge marks the value BarnCRM already uses. To keep one,
+click **Keep This Setting** beside its badge: it saves exactly the
 value shown, as if you had chosen it yourself, with the same permission, checks and **Recent
 Changes** row, and anything choosing it by hand sets off. Changes you have not saved
-yet stay on the page. A setting already saved shows no badge, and people without Manage
-BarnCRM Settings see the badge and the banner but no buttons. **How people belong to a household** has no button when
+yet stay on the page. To keep every default the section shows at once, use the button
+at the bottom of the screen: with nothing changed it reads **Save All Defaults** and saves each
+default that **Keep This Setting** would offer, in one save. Once you change something it reads
+**Save**, and saves your changes and those same defaults together; **Discard** drops only
+your changes. With no unsaved default to keep and nothing changed, the bar does not show. A
+setting already saved shows no badge, and people without Manage
+BarnCRM Settings see the badge but no buttons. **How people belong to a household** has no button when
 BarnCRM would choose differently for your org (with Person Accounts or Nonprofit Cloud it
 moves a household choice nobody made to the flexible way): the badge stays, and you choose the
 way you want from the list and save.

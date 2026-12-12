@@ -41,7 +41,7 @@ public with sharing class SetupAssistantController {
 		public Boolean importAvailable;
 	}
 
-	/** What Start BarnCRM asks: whether the nonprofit modules show, and the switches to turn on. */
+	/** What Turn On BarnCRM asks: whether the nonprofit modules show, and the switches to turn on. */
 	public class StartModel {
 		@AuraEnabled
 		public Boolean showNonprofitModules;
@@ -77,7 +77,7 @@ public with sharing class SetupAssistantController {
 		}
 	}
 
-	/** Marks a step done. Start BarnCRM is done only by its own button (`startBarnCRM`). */
+	/** Marks a step done. Turn On BarnCRM is done only by its own button (`startBarnCRM`). */
 	@AuraEnabled
 	public static SetupState completeStep(String stepKey) {
 		requireEdit();
@@ -95,6 +95,9 @@ public with sharing class SetupAssistantController {
 	@AuraEnabled
 	public static SetupState skipStep(String stepKey) {
 		requireEdit();
+		if (stepKey != null && stepKey.trim() == SetupAssistantService.STEP_START) {
+			throw UserErrors.message(BarnHelp.text('Core', 'Core_SetupAssistant_SkipStartError'));
+		}
 		try {
 			SetupAssistantService.markSkipped(stepKey);
 			return buildState();
@@ -115,7 +118,7 @@ public with sharing class SetupAssistantController {
 	}
 
 	/**
-	 * Step one, Start BarnCRM: saves whether the nonprofit modules show, turns on the ticked
+	 * Step one, Turn On BarnCRM: saves whether the nonprofit modules show, turns on the ticked
 	 * switches, starts the nightly run and records the step, in one transaction. If any part
 	 * fails, the thrown error rolls all of it back and the step stays open. A switch already on
 	 * stays on, and one that cannot be turned on yet (its row says why) is left off rather than
@@ -152,7 +155,7 @@ public with sharing class SetupAssistantController {
 	}
 
 	/**
-	 * Tries one settings save, so Start BarnCRM can say before anything else whether
+	 * Tries one settings save, so Turn On BarnCRM can say before anything else whether
 	 * Salesforce accepts BarnCRM's settings saves in this org. A package install needs
 	 * "Deploy Metadata from Non-Certified Package Versions via Apex" turned on in Setup for
 	 * that. A refusal Salesforce gives at once comes back as `refused`; otherwise the page

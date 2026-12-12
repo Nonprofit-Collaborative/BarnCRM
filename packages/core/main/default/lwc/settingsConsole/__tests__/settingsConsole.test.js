@@ -1632,63 +1632,123 @@ describe('c-settings-console', () => {
     });
 
     const banner = (element) => element.shadowRoot.querySelector('[data-id="defaults-banner"]');
-    const keepAll = (element) => element.shadowRoot.querySelector('[data-id="keep-all"]');
 
-    it('marks each unsaved default with a badge under one section banner (UX PR 6)', async () => {
+    it('marks each unsaved default with a badge and shows no section banner', async () => {
       getConsoleModel.mockResolvedValue(defaultsModel(true));
       const element = build();
       await settle();
 
-      expect(banner(element).textContent).toContain('c.Core_Settings_DefaultsBannerTitle');
+      expect(banner(element)).toBeNull();
+      expect(element.shadowRoot.querySelector('[data-id="keep-all"]')).toBeNull();
       const badge = element.shadowRoot.querySelector(
         '[data-default-note="Coexistence_Mode__c"] lightning-badge'
       );
       expect(badge.label).toBe('c.Core_Settings_DefaultBadge');
-      expect(keepAll(element).label).toBe('c.Core_Settings_KeepAllDefaults');
     });
 
-    it('keeps every keepable default in one save, skipping edits and detected defaults', async () => {
-      const withDetection = defaultsModel(true);
-      withDetection.sections[0].settings.push({
-        ...withDetection.sections[0].settings[0],
-        key: 'Household_Membership_Mode__c',
-        value: 'Contact',
-        detectionMayChange: true
-      });
-      getConsoleModel.mockResolvedValue(withDetection);
-      saveSettings.mockResolvedValue(defaultsModel(true, false));
-      const element = build();
-      await settle();
-
-      element.shadowRoot
-        .querySelector('lightning-input[data-key="Stale_Record_Years__c"]')
-        .dispatchEvent(new CustomEvent('change'));
-      await settle();
-      keepAll(element).click();
-      await settle();
-
-      expect(saveSettings).toHaveBeenCalledTimes(1);
-      expect(saveSettings).toHaveBeenCalledWith({ values: { Coexistence_Mode__c: 'Standalone' } });
-      expect(saveBar(element).dirtyCount).toBe(1);
-    });
-
-    it('shows David the banner without Keep All Defaults', async () => {
+    it('shows no banner for David either', async () => {
       getConsoleModel.mockResolvedValue(defaultsModel(false));
       const element = build();
       await settle();
 
-      expect(banner(element)).not.toBeNull();
-      expect(keepAll(element)).toBeNull();
+      expect(banner(element)).toBeNull();
     });
 
-    it('shows no banner when every default is saved', async () => {
-      const saved = defaultsModel(true, false);
-      saved.sections[0].settings[1].unsavedDefault = false;
-      getConsoleModel.mockResolvedValue(saved);
-      const element = build();
-      await settle();
+    describe('Save All Defaults', () => {
+      it('reads Save All Defaults with nothing changed and sends every keepable default', async () => {
+        getConsoleModel.mockResolvedValue(defaultsModel(true));
+        saveSettings.mockResolvedValue(defaultsModel(true, false));
+        const element = build();
+        await settle();
 
-      expect(banner(element)).toBeNull();
+        expect(saveBar(element).saveLabel).toBe('c.Core_Settings_SaveAllDefaults');
+        expect(saveBar(element).actionable).toBe(true);
+        expect(saveBar(element).dirtyCount).toBe(0);
+        expect(saveBar(element).message).toBe('c.Core_Settings_SaveAllDefaultsMany');
+
+        clickSave(element);
+        await settle();
+
+        expect(saveSettings).toHaveBeenCalledTimes(1);
+        expect(saveSettings).toHaveBeenCalledWith({
+          values: { Coexistence_Mode__c: 'Standalone', Stale_Record_Years__c: '5' }
+        });
+      });
+
+      it('leaves out a default detection may replace or that has its own text', async () => {
+        const withExtras = defaultsModel(true);
+        const base = withExtras.sections[0].settings[0];
+        withExtras.sections[0].settings.push(
+          {
+            ...base,
+            key: 'Household_Membership_Mode__c',
+            value: 'Contact',
+            detectionMayChange: true
+          },
+          { ...base, key: 'Other_Mode__c', defaultText: 'Shown from the org' }
+        );
+        getConsoleModel.mockResolvedValue(withExtras);
+        saveSettings.mockResolvedValue(defaultsModel(true, false));
+        const element = build();
+        await settle();
+
+        clickSave(element);
+        await settle();
+
+        expect(saveSettings).toHaveBeenCalledWith({
+          values: { Coexistence_Mode__c: 'Standalone', Stale_Record_Years__c: '5' }
+        });
+      });
+
+      it('reads Save once something is changed and sends the edit with the defaults in one save', async () => {
+        getConsoleModel.mockResolvedValue(defaultsModel(true));
+        saveSettings.mockResolvedValue(defaultsModel(true, false));
+        const element = build();
+        await settle();
+
+        const input = element.shadowRoot.querySelector(
+          'lightning-input[data-key="Stale_Record_Years__c"]'
+        );
+        input.value = '7';
+        input.dispatchEvent(new CustomEvent('change'));
+        await settle();
+
+        expect(saveBar(element).saveLabel).toBe('c.Core_Kit_Save');
+        expect(saveBar(element).actionable).toBe(false);
+        expect(saveBar(element).dirtyCount).toBe(1);
+        expect(saveBar(element).message).toBe('c.Core_Settings_UnsavedPlusDefaults');
+
+        clickSave(element);
+        await settle();
+
+        expect(saveSettings).toHaveBeenCalledTimes(1);
+        expect(saveSettings).toHaveBeenCalledWith({
+          values: { Coexistence_Mode__c: 'Standalone', Stale_Record_Years__c: '7' }
+        });
+      });
+
+      it('stays out of the way when there is nothing to keep', async () => {
+        const allSaved = defaultsModel(true, false);
+        allSaved.sections[0].settings.forEach((row) => {
+          row.unsavedDefault = false;
+        });
+        getConsoleModel.mockResolvedValue(allSaved);
+        const element = build();
+        await settle();
+
+        expect(saveBar(element).actionable).toBe(false);
+        clickSave(element);
+        await settle();
+        expect(saveSettings).not.toHaveBeenCalled();
+      });
+
+      it('offers David no Save All Defaults', async () => {
+        getConsoleModel.mockResolvedValue(defaultsModel(false));
+        const element = build();
+        await settle();
+
+        expect(saveBar(element)).toBeNull();
+      });
     });
   });
 

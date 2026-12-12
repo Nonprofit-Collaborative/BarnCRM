@@ -102,7 +102,7 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 | Installing BarnCRM: supported editions, room needed, install pre-check, production install, upgrades | [installing.md](installing.md) | Every package |
 | Pilot checklist: set up, first weeks, reporting what you find | [pilot-checklist.md](pilot-checklist.md) | Every package |
 | BarnCRM Apps and Navigation | [barncrm-app.md](barncrm-app.md) | Core |
-| Getting Started: the setup checklist, Start BarnCRM, Show Nonprofit Modules | [getting-started.md](getting-started.md) | Core, with steps from Fundraising |
+| Getting Started: the setup checklist, Turn On BarnCRM, Show Nonprofit Modules | [getting-started.md](getting-started.md) | Core, with steps from Fundraising |
 | Module Manager | [module-manager.md](module-manager.md) | Core |
 | Migration Assistant: its tab, kits from another app in the same org, ordered steps, verification, undo, retire checklist, when you are done | [migration-assistant.md](migration-assistant.md) | BarnCRM Admin and Data Management, kits in modules |
 | BarnCRM Settings console | [barncrm-settings.md](barncrm-settings.md) | Core |

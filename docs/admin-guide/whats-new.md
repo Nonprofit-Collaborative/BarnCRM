@@ -15,6 +15,8 @@ notes come with the upgrade itself.
 There is nothing to turn on. The card is part of the BarnCRM home page as soon as BarnCRM is
 installed, and it fills itself from the notes each release ships. It shows only when a release
 ships notes: a build that ships none shows no card, and the walkthrough below needs one.
+Version 1.0 ships no notes, because everything in it is new, so the card first appears after
+the first upgrade that ships notes.
 
 - **Who sees it:** everyone with a BarnCRM role (Admin, Team Member, Fundraising Staff or
   Read Only) who opens the BarnCRM home page.

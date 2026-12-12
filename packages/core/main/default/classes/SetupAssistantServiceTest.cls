@@ -33,7 +33,7 @@ private class SetupAssistantServiceTest {
 			Assert.areEqual(
 				new List<String>{ 'start', 'households', 'access', 'identity', 'data' },
 				new List<String>{ steps[0].key, steps[1].key, steps[2].key, steps[3].key, steps[4].key },
-				'Start BarnCRM comes first and Bring In Data last'
+				'Turn On BarnCRM comes first and Bring In Data last'
 			);
 			Assert.areEqual(
 				'/lightning/setup/ManageUsers/home',

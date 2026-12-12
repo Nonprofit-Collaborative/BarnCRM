@@ -1,17 +1,19 @@
 <template>
     <div class={barClass} data-id="bar">
         <p class="slds-text-body_regular" aria-live="polite" data-id="count">{countText}</p>
-        <template lwc:if={isDirty}>
+        <template lwc:if={isShown}>
             <div class="savebar__actions">
-                <lightning-button
-                    label={labels.discard}
-                    disabled={saving}
-                    data-id="discard"
-                    onclick={handleDiscard}
-                ></lightning-button>
+                <template lwc:if={isDirty}>
+                    <lightning-button
+                        label={labels.discard}
+                        disabled={saving}
+                        data-id="discard"
+                        onclick={handleDiscard}
+                    ></lightning-button>
+                </template>
                 <lightning-button
                     variant="brand"
-                    label={labels.save}
+                    label={saveText}
                     disabled={saving}
                     data-id="save"
                     onclick={handleSave}

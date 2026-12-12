@@ -23,8 +23,8 @@ import FEEDBACK_LINK from '@salesforce/label/c.Core_Settings_FeedbackLink';
 import FEEDBACK_ARIA from '@salesforce/label/c.Core_Settings_FeedbackAria';
 import FEEDBACK_URL from '@salesforce/label/c.Core_Settings_FeedbackUrl';
 import DEFAULT_BADGE from '@salesforce/label/c.Core_Settings_DefaultBadge';
-import DEFAULTS_TITLE from '@salesforce/label/c.Core_Settings_DefaultsBannerTitle';
-import KEEP_ALL_DEFAULTS from '@salesforce/label/c.Core_Settings_KeepAllDefaults';
+import SAVE from '@salesforce/label/c.Core_Kit_Save';
+import SAVE_ALL_DEFAULTS from '@salesforce/label/c.Core_Settings_SaveAllDefaults';
 import KEEP_DEFAULT from '@salesforce/label/c.Core_Settings_KeepDefaultButton';
 import KEEP_DEFAULT_ARIA from '@salesforce/label/c.Core_Settings_KeepDefaultAria';
 import USE_SUGGESTION from '@salesforce/label/c.Core_Settings_UseSuggestion';
@@ -205,11 +205,6 @@ export default class SettingsConsole extends NavigationMixin(LightningElement) {
     feedbackAria: FEEDBACK_ARIA,
     feedbackUrl: FEEDBACK_URL,
     defaultBadge: DEFAULT_BADGE,
-    defaultsTitle: DEFAULTS_TITLE,
-    get defaultsText() {
-      return helpText('Core', 'Core_Settings_DefaultsBannerText');
-    },
-    keepAllDefaults: KEEP_ALL_DEFAULTS,
     keepDefault: KEEP_DEFAULT,
     useSuggestion: USE_SUGGESTION,
     section: SECTION,
@@ -383,10 +378,68 @@ export default class SettingsConsole extends NavigationMixin(LightningElement) {
   }
 
   /**
-   * What the save bar covers, in words: the unsaved rows of the section on screen,
-   * and those left in other sections, which Save sends too. Panels never count.
+   * The defaults the section on screen shows that nobody saved and that may be kept as shown,
+   * keyed to the value shown: the rows Keep This Setting would offer, less any with an unsaved
+   * edit (that edit is sent instead). Empty for someone who cannot edit.
+   */
+  get keepableDefaults() {
+    const section = this.currentSection;
+    if (!this.canEdit || !section) {
+      return {};
+    }
+    const values = {};
+    section.settings
+      .filter((setting) => !isHiddenPanelSetting(section, setting))
+      .filter(
+        (setting) =>
+          setting.unsavedDefault &&
+          !setting.detectionMayChange &&
+          !setting.defaultText &&
+          !(setting.key in this.pending)
+      )
+      .forEach((setting) => {
+        values[setting.key] = setting.value;
+      });
+    return values;
+  }
+
+  get keepableCount() {
+    return Object.keys(this.keepableDefaults).length;
+  }
+
+  /** With nothing changed the button reads Save All Defaults; once something is, Save. */
+  get saveLabel() {
+    return this.isDirty ? SAVE : SAVE_ALL_DEFAULTS;
+  }
+
+  /** The bar shows with nothing changed while there are defaults to keep. */
+  get saveBarActionable() {
+    return !this.isDirty && this.keepableCount > 0;
+  }
+
+  /**
+   * What the save bar covers, in words. With nothing changed it says how many defaults Save All
+   * Defaults keeps; with edits it describes them and adds that Save keeps the section's unsaved
+   * defaults too.
    */
   get saveBarText() {
+    if (!this.isDirty) {
+      const count = this.keepableCount;
+      return count === 1
+        ? helpText('Core', 'Core_Settings_SaveAllDefaultsOne')
+        : helpText('Core', 'Core_Settings_SaveAllDefaultsMany', count);
+    }
+    const text = this.changesText;
+    return this.keepableCount > 0
+      ? helpText('Core', 'Core_Settings_UnsavedPlusDefaults', text)
+      : text;
+  }
+
+  /**
+   * The unsaved rows of the section on screen, and those left in other sections, which Save
+   * sends too. Panels never count.
+   */
+  get changesText() {
     const section = this.currentSection;
     const keys = section ? section.settings.map((setting) => setting.key) : [];
     const pendingKeys = Object.keys(this.pending);
@@ -398,19 +451,6 @@ export default class SettingsConsole extends NavigationMixin(LightningElement) {
     return here === 1
       ? helpText('Core', 'Core_Settings_UnsavedOneInSection')
       : helpText('Core', 'Core_Settings_UnsavedInSection', here);
-  }
-
-  /** The section's rows that show a default nobody saved. */
-  get unsavedDefaultRows() {
-    return this.currentSettings.filter((row) => row.showsUnsavedDefault);
-  }
-
-  get hasUnsavedDefaults() {
-    return !this.loading && this.unsavedDefaultRows.length > 0;
-  }
-
-  get canKeepAllDefaults() {
-    return this.unsavedDefaultRows.some((row) => row.canKeepDefault);
   }
 
   get messageClass() {
@@ -754,7 +794,8 @@ export default class SettingsConsole extends NavigationMixin(LightningElement) {
   }
 
   async handleSave() {
-    if (!this.canEdit || !this.isDirty) {
+    const defaults = this.keepableDefaults;
+    if (!this.canEdit || (!this.isDirty && Object.keys(defaults).length === 0)) {
       return;
     }
     // A number outside its range is marked on the box and nothing is sent; the
@@ -768,7 +809,9 @@ export default class SettingsConsole extends NavigationMixin(LightningElement) {
       this.message = this.labels.outOfRange;
       return;
     }
-    await this.send({ ...this.pending });
+    // One send: the pending edits and the section's keepable defaults, as Keep This Setting
+    // would send each of them.
+    await this.send({ ...defaults, ...this.pending });
   }
 
   /**
@@ -805,24 +848,6 @@ export default class SettingsConsole extends NavigationMixin(LightningElement) {
     }
     this.pending = { ...this.pending, [key]: setting.suggestedValue };
     this.message = undefined;
-  }
-
-  /**
-   * Keeps every default the section shows in one save, each exactly as shown, through the same
-   * save as Keep This Setting. A row with an unsaved edit, or whose default detection may
-   * replace, is left alone.
-   */
-  async handleKeepAllDefaults() {
-    const values = {};
-    this.unsavedDefaultRows
-      .filter((row) => row.canKeepDefault)
-      .forEach((row) => {
-        values[row.key] = row.value;
-      });
-    if (!this.canEdit || Object.keys(values).length === 0) {
-      return;
-    }
-    await this.send(values);
   }
 
   /** Saves the given values, then leaves on the page only the edits that were not sent. */

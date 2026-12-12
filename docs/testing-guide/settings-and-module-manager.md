@@ -2,7 +2,7 @@
 
 Scripts for the BarnCRM Settings console, Access, the Module Manager, Automation, Features, Show Nonprofit Modules, Custom metadata, the Error Log tile and the BarnCRM home page. Setup detail: [BarnCRM Settings](../admin-guide/barncrm-settings.md).
 
-Before you start: an org from [Before you test](before-you-test.md), with every module deployed, **Show Nonprofit Modules** ticked, every feature turned on in Start BarnCRM, and sample data loaded unless a script says otherwise. Create the staff and read-only users from [Test users](before-you-test.md#test-users) first. In a [Core-only real-org sandbox](before-you-test.md#core-only-real-org-sandbox) there is no sample data and no module: skip the scripts that need a module or a staff user, and put back any setting you change.
+Before you start: an org from [Before you test](before-you-test.md), with every module deployed, **Show Nonprofit Modules** ticked, every feature turned on in Turn On BarnCRM, and sample data loaded unless a script says otherwise. Create the staff and read-only users from [Test users](before-you-test.md#test-users) first. In a [Core-only real-org sandbox](before-you-test.md#core-only-real-org-sandbox) there is no sample data and no module: skip the scripts that need a module or a staff user, and put back any setting you change.
 
 The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the role's label in Salesforce (its API name stays `BarnCRM_Admin_Group`).
 
@@ -67,7 +67,7 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 | 3 | Open **Volunteers** and find **Self-service profile form**. | "Blank means volunteers get no personal page: shift reminders carry no link to one, and the public page offers no profile form." |
 | 4 | Open **Projects** and find **Invoice payment return page**. | The box shows your My Domain address, not an empty box. |
 | 5 | Type a value in **Receipt signer name** and click away. | The grey sentence is replaced by what you typed. Click **Discard** and it returns. |
-| 6 | Install the package into a fresh org as a person who has no BarnCRM permission yet (the installing user), then open **BarnCRM Settings**, **General**, **Features**. | **Features turned on** is not blank: it reads `None` until Start BarnCRM. |
+| 6 | Install the package into a fresh org as a person who has no BarnCRM permission yet (the installing user), then open **BarnCRM Settings**, **General**, **Features**. | **Features turned on** is not blank: it reads `None` until Turn On BarnCRM. |
 
 **Cleanup:** none (step 5 was discarded).
 
@@ -242,7 +242,7 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 ## T-SET-08: Turn on a Feature Left Off
 
 **Purpose:** confirm a feature that is off can be turned on once, behind a confirmation, and its tabs appear.
-**Prerequisites:** admin user, in the org from [T-GS-02](getting-started.md#t-gs-02-start-barncrm-choosing-features-and-hiding-the-nonprofit-modules) (Data Manager and Duplicate Manager left off).
+**Prerequisites:** admin user, in the org from [T-GS-02](getting-started.md#t-gs-02-turn-on-barncrm-choosing-features-and-hiding-the-nonprofit-modules) (Data Manager and Duplicate Manager left off).
 
 | Step | Action | Expected result |
 |---|---|---|
@@ -410,15 +410,15 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **BarnCRM Settings**, **Error Log**. | A banner at the top of the section reads **These Are Defaults** with **Keep All Defaults**. **Digest frequency** shows **Daily**, with a **Default** badge under it and a **Keep This Setting** button beside the badge, inside the **Error Digest** box. A setting already saved shows no badge. |
+| 1 | Open **BarnCRM Settings**, **Error Log**. | No banner shows at the top of the section. **Digest frequency** shows **Daily**, with a **Default** badge under it and a **Keep This Setting** button beside the badge, inside the **Error Digest** box. A setting already saved shows no badge. |
 | 2 | Click **Keep This Setting** under **Digest frequency**. | "Your settings are saved." The badge and the button are gone, and **Digest frequency** still shows **Daily**. |
 | 3 | Open **General** and read **Recent Changes**. | The top row is **Digest frequency**, old value empty, new value **Daily**, with your name. |
 | 4 | Open **Org Optimizer**. Change **Days before a user is unused** to `120` without saving. | Its badge and button are gone; **Years before a person is not changed** still shows **5** with its badge and button. |
 | 5 | Click **Keep This Setting** under **Years before a person is not changed**. | "Your settings are saved." Its badge is gone, **Days before a user is unused** still shows `120` and the save bar still says "1 unsaved change". Click **Discard**: it shows **90** again, with its badge. |
-| 6 | Sign in as the read-only user and open **Org Optimizer**. | The **These Are Defaults** banner shows with no **Keep All Defaults**, and **Days before a user is unused** has its **Default** badge with no **Keep This Setting** button. |
+| 5A | Open **Org Optimizer** again after **Discard** (or reload it) with **Days before a user is unused** and **Years before a person is not changed** still showing their **Default** badges. Do not change anything. | A bar docks to the bottom with the one **Save All Defaults** button (no **Discard**), saying how many settings in this section show a default that was never saved. Click it: "Your settings are saved." Both badges are gone, and **Recent Changes** on **General** has a row for each. |
+| 5B | Open a section with an unsaved default (for example reset by an org that never saved it), change another value there and look at the bar. | The button now reads **Save**, with **Discard**, and the text ends "Save also keeps the defaults shown here that were never saved." Click **Save**: the change and the defaults are saved in one save, each as its own **Recent Changes** row. A section with no unsaved default and no change shows no bar. |
+| 6 | Sign in as the read-only user and open **Org Optimizer**. | **Days before a user is unused** has its **Default** badge with no **Keep This Setting** button. |
 | 7 | As an admin in an org with Person Accounts where **How people belong to a household** was never saved, open **People and Households**. | In the **People** box it shows **One household per person (simple)** with a **Default** badge under it and no **Keep This Setting** button, because BarnCRM would choose the flexible way for this org. In an org without Person Accounts or Nonprofit Cloud the same row has the button. |
-| 8 | Still on **People and Households**, change one setting that has a **Default** badge without saving, then click **Keep All Defaults** in the banner. | "Your settings are saved." Every other badge with a **Keep This Setting** button is gone, and each kept setting has its own **Recent Changes** row. The changed setting is still unsaved in the save bar, and **How people belong to a household** (in the Person Accounts org) keeps its badge. |
-
 **Cleanup:** none. The values kept are the defaults BarnCRM was already using, so nothing behaves differently.
 
 ## T-SET-18B: Blank Settings Say What They Mean
@@ -489,7 +489,7 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | In an org where they were never scheduled, choose **Schedule Nightly Jobs**, then open Setup, **Scheduled Jobs**. | The names read "BarnCRM Fundraising Installment Top Up", "BarnCRM Fundraising Installments Overdue", "BarnCRM Fundraising Donor Levels" and "BarnCRM Fundraising Ask Reminders". When scheduled, the other two read "BarnCRM Fundraising Thank-Yous" and "BarnCRM Fundraising Pledge Reminders", and the two gift syncs read "BarnCRM Fundraising Opportunity Sync" and "BarnCRM Fundraising Gift Transaction Sync". |
+| 1 | In an org where they were never scheduled, choose **Start Scheduled Jobs**, then open Setup, **Scheduled Jobs**. | The names read "BarnCRM Fundraising Installment Top Up", "BarnCRM Fundraising Installments Overdue", "BarnCRM Fundraising Donor Levels" and "BarnCRM Fundraising Ask Reminders". When scheduled, the other two read "BarnCRM Fundraising Thank-Yous" and "BarnCRM Fundraising Pledge Reminders", and the two gift syncs read "BarnCRM Fundraising Opportunity Sync" and "BarnCRM Fundraising Gift Transaction Sync". |
 | 2 | Open **BarnCRM Settings**, **General**, panel **Nightly Jobs**. | Each scheduled job shows as scheduled; none is offered for scheduling again or shown twice. |
 | 3 | Open **Data Manager**, select **Import a File**, and open the **Template** picker. | Template names are in title casing, for example "Generic Gift List" and "NPSP: Opportunities and Payments". A template you renamed keeps your name. |
 | 4 | Open the **Programs Admin** permission set in Setup. | Its description names case notes and service deliveries. |
@@ -514,16 +514,16 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 
 **Cleanup:** none.
 
-## T-SET-24: Module Turn Off Confirmation, Start BarnCRM Feature List and Household Name Parts
+## T-SET-24: Module Turn Off Confirmation, Turn On BarnCRM Feature List and Household Name Parts
 
-**Purpose:** confirm Turn Off asks first, Start BarnCRM names the default features, and the name pattern parts insert by click and by drag.
-**Prerequisites:** admin user; an installed module that is on (Fundraising); for step 3, a fresh org where Start BarnCRM has not run (or reopen Getting Started and open step 1).
+**Purpose:** confirm Turn Off asks first, Turn On BarnCRM names the default features, and the name pattern parts insert by click and by drag.
+**Prerequisites:** admin user; an installed module that is on (Fundraising); for step 3, a fresh org where Turn On BarnCRM has not run (or reopen Getting Started and open step 1).
 
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | **BarnCRM Settings**, **Modules**, on **BarnCRM Fundraising** click **Turn Off**, then **Cancel**. | A window titled "Turn Off BarnCRM Fundraising?" says its automation stops, its records stay, and its tabs stay visible (change a role on the Access page to hide them). After **Cancel** Fundraising is still on. |
 | 2 | Click **Turn Off** again and confirm with **Turn Off**. Then **Turn On**. | The row reads **Installed and off**, then back on. |
-| 3 | On **Home**, open step 1 of Getting Started, **Start BarnCRM**. | Under **What should BarnCRM turn on?** each default feature is listed by name, ticked, with a help icon, and a line reads "You can turn each one on or off later in BarnCRM Settings." |
+| 3 | On **Home**, open step 1 of Getting Started, **Turn On BarnCRM**. | Under **What should BarnCRM turn on?** each default feature is listed by name, ticked, with a help icon, and a line reads "You can turn each one on or off later in BarnCRM Settings." |
 | 4 | **People and Households**, household naming panel: click in **Household name pattern** before `Family`, then click the `{FirstName}` part under it. | `{FirstName}` is added at the cursor with spaces around it, the preview updates, and a screen reader hears "Added {FirstName} to Household name pattern." |
 | 5 | Drag the `and` part (on a touch screen, press and hold, then drag) onto the formal greeting box and let go between two words. | `and` is added where you let go and the preview updates. Do not save. |
 | 6 | Reload the page. | The patterns are back to their saved values. |
@@ -539,8 +539,8 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 |---|---|---|
 | 1 | Open Setup, **Scheduled Jobs**. | One **BarnCRM Nightly Jobs** job at midnight, plus **BarnCRM Tab Access Check**; no other BarnCRM nightly job. |
 | 2 | Open **BarnCRM Settings**, **General**, **Nightly Jobs**. | Says the run is scheduled; lists each job in time order with its time and On or Off. |
-| 3 | Delete **BarnCRM Nightly Jobs** in Setup, then reload the panel. | Says it is not scheduled and shows **Schedule Nightly Jobs**. Org Checkup lists **Nightly Jobs Are Not Scheduled**. |
-| 4 | Press **Schedule Nightly Jobs**. | The panel says it is scheduled. |
+| 3 | Delete **BarnCRM Nightly Jobs** in Setup, then reload the panel. | Says it is not scheduled and shows **Start Scheduled Jobs**. Org Checkup lists **Nightly Jobs Are Not Scheduled**. |
+| 4 | Press **Start Scheduled Jobs**. | The panel says it is scheduled. |
 | 5 | On the **Error Log** section, press **Stop Daily Run**; back on **Nightly Jobs**. | The Error Log digest reads Off; the run stays scheduled. |
 | 6 | The next morning, read the panel. | Each job shows a last run and a result (Done, Done With Errors, Skipped for jobs that are off). |
 | 7 | Sign in as a user without Manage BarnCRM Settings and open the panel. | The list shows; there is no Schedule button. |

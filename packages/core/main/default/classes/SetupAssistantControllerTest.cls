@@ -54,12 +54,12 @@ private class SetupAssistantControllerTest {
 			Assert.areEqual(
 				new List<String>{ 'start', 'households', 'access', 'identity', 'data' },
 				keysOf(state.steps),
-				'Start BarnCRM, Households, Access, Organization and Bring In Data, in that order'
+				'Turn On BarnCRM, Households, Access, Organization and Bring In Data, in that order'
 			);
 			Assert.areEqual(
 				FeatureSwitchService.all().size(),
 				state.start.features.size(),
-				'Start BarnCRM offers every switch'
+				'Turn On BarnCRM offers every switch'
 			);
 			Assert.isNotNull(state.households, 'The Households step needs what detection found');
 			Assert.areEqual(
@@ -113,7 +113,7 @@ private class SetupAssistantControllerTest {
 			// The settings are sent last, after the switch records and the step's progress.
 			Assert.isNotNull(SettingStore.dmlAtLastSend, 'The settings were sent');
 			Assert.areEqual(SettingStore.dmlAtLastSend, dmlAtEnd, 'No record is written after the settings are sent');
-			Assert.isTrue(stepByKey(state.steps, 'start').completed, 'Start BarnCRM is done');
+			Assert.isTrue(stepByKey(state.steps, 'start').completed, 'Turn On BarnCRM is done');
 			Assert.isTrue(SetupAssistantService.isStarted(), 'BarnCRM is started');
 			Assert.isFalse(ModuleDetectionService.showNonprofitModules(), 'The nonprofit modules choice is saved');
 			Assert.isTrue(FeatureSwitchService.isOn(FeatureSwitchService.DATA_MANAGER), 'A ticked switch is on');
@@ -195,7 +195,7 @@ private class SetupAssistantControllerTest {
 			Assert.areEqual(
 				0,
 				[SELECT COUNT() FROM SetupEntityAccess WHERE Id = :grantId WITH SYSTEM_MODE],
-				'Start BarnCRM queued the removal, which took the grant off the Standard User profile'
+				'Turn On BarnCRM queued the removal, which took the grant off the Standard User profile'
 			);
 		}
 	}
@@ -240,9 +240,35 @@ private class SetupAssistantControllerTest {
 			Assert.areEqual(
 				BarnHelp.text('Core', 'Core_SetupAssistant_StartFirstError'),
 				message,
-				'Only the Start BarnCRM button finishes step one'
+				'Only the Turn On BarnCRM button finishes step one'
 			);
 			Assert.isFalse(SetupAssistantService.isStarted(), 'Nothing was recorded');
+		}
+	}
+
+	@IsTest
+	static void turnOnBarnCrmCannotBeSkipped() {
+		System.runAs(TestUsers.admin()) {
+			TestSettings.newInstall();
+			String message;
+
+			Test.startTest();
+			try {
+				SetupAssistantController.skipStep(SetupAssistantService.STEP_START);
+			} catch (AuraHandledException e) {
+				message = e.getMessage();
+			}
+			Test.stopTest();
+
+			Assert.areEqual(
+				BarnHelp.text('Core', 'Core_SetupAssistant_SkipStartError'),
+				message,
+				'Step one has no Skip for Now'
+			);
+			Assert.isFalse(SetupAssistantService.isStarted(), 'Nothing was recorded');
+			for (SetupAssistantService.Step step : SetupAssistantService.getSteps()) {
+				Assert.isFalse(step.skipped, 'No step was skipped');
+			}
 		}
 	}
 

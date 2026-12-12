@@ -15,7 +15,7 @@ are unchanged; you have simply written down where they work.
 
 Affiliations is part of Core, but on a new install it is off until you turn it on. In
 **BarnCRM Settings**, **People and Households**, tick **Turn on affiliations** and save (or
-leave it ticked in Start BarnCRM); untick it to turn it off again. See
+leave it ticked in Turn On BarnCRM); untick it to turn it off again. See
 [BarnCRM Settings](barncrm-settings.md#turn-on-switches). There is nothing
 to install and no Setup step, and no setting to choose once it is on: an affiliation means
 the same thing in every organization, so there is nothing to configure.

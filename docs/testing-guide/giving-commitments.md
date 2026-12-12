@@ -117,8 +117,8 @@ Before you start: an org from [Before you test](before-you-test.md), with Core a
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **BarnCRM Settings**, **General**, panel **Nightly Jobs**. | With the run not scheduled: "The nightly jobs are not scheduled, so none of them runs. Schedule them to run as you." and **Schedule Nightly Jobs**. Fundraising's five jobs are rows of the panel: **Payment Schedule Top Up**, **Overdue Pass**, **Donor Levels**, **Pledge Reminders** and **Ask Reminders**, each with **Turn On** or **Turn Off**; every one but **Donor Levels** also has **Run Now**. There is no **Fundraising Nightly Jobs** tab or Fundraising **Nightly Jobs** page. |
-| 2 | Click **Schedule Nightly Jobs**. | "The nightly jobs are scheduled to run as you." The top up, overdue pass, donor levels and ask reminders show **On**; **Pledge Reminders** shows **Off** (as shipped). |
+| 1 | Open **BarnCRM Settings**, **General**, panel **Nightly Jobs**. | With the run not scheduled: "The nightly jobs are not scheduled, so none of them runs. Start them to run as you." and **Start Scheduled Jobs**. Fundraising's five jobs are rows of the panel: **Payment Schedule Top Up**, **Overdue Pass**, **Donor Levels**, **Pledge Reminders** and **Ask Reminders**, each with **Turn On** or **Turn Off**; every one but **Donor Levels** also has **Run Now**. There is no **Fundraising Nightly Jobs** tab or Fundraising **Nightly Jobs** page. |
+| 2 | Click **Start Scheduled Jobs**. | "The nightly jobs are scheduled to run as you." The top up, overdue pass, donor levels and ask reminders show **On**; **Pledge Reminders** shows **Off** (as shipped). |
 | 2a | Click **Turn On** on **Pledge Reminders**, then open the **Thank-Yous and Reminders** page. | "Saved for the whole organization." In its **Pledge Reminders** section **Run every night** is on, and the section still says reminders are off: the step sends nothing while **Send pledge reminders** is off. |
 | 2b | In the **Pledge Reminders** section, turn **Run every night** off, then go back to the panel. | **Pledge Reminders** shows **Off** and the other four still show **On**: one switch leaves the others as they were. |
 | 2c | Click **Turn Off** on **Overdue Pass**, then **Turn On** (undo). | It shows **Off**, then **On**; no other row changes. |
@@ -126,7 +126,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core a
 | 4 | Refresh after a minute. | The top up and the overdue pass each show a last start time, **Done**, and a summary line (for example a count of payments marked overdue, or that none were). |
 | 5 | Open the **Scheduled Payments** tab, list view **Overdue**. | Lists payments with **Status** Overdue, including the sample monthly donor's three overdue payments. Each is more than the grace days (5) past due. |
 | 6 | Switch to **Upcoming 30 Days**. | Payments due in the next 30 days. |
-| 7 | As a user with Fundraising Admin but without Manage BarnCRM Settings, open the panel. | The rows, results and summaries show; no **Turn On**, **Turn Off**, **Run Now** or **Schedule Nightly Jobs** button does. |
+| 7 | As a user with Fundraising Admin but without Manage BarnCRM Settings, open the panel. | The rows, results and summaries show; no **Turn On**, **Turn Off**, **Run Now** or **Start Scheduled Jobs** button does. |
 
 **Cleanup:** schedule the jobs again if later scripts need them.
 

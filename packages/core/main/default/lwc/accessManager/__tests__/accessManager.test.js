@@ -324,7 +324,7 @@ describe('c-access-manager', () => {
     getAccessOverview.emit({
       ...OVERVIEW,
       organizationTypeKind: 'Shipped',
-      organizationTypeLabel: 'BarnCRM Organization'
+      organizationTypeLabel: 'Organization'
     });
     await flush();
 

@@ -86,7 +86,7 @@ jest.mock(
 const OPEN_STEP = '[data-id="step-toggle"][aria-expanded="true"]';
 
 const STEP_DEFINITIONS = [
-  ['start', 'Start BarnCRM', 'Action'],
+  ['start', 'Turn On BarnCRM', 'Action'],
   ['households', 'Households', 'Setting'],
   ['moduledefaults', 'Choose a default contact', 'Setting'],
   ['access', 'Access', 'Action'],
@@ -280,10 +280,10 @@ describe('c-setup-assistant', () => {
 
     element.shadowRoot.querySelectorAll('[data-id="step-toggle"]')[0].click();
     await settle();
-    expect(element.shadowRoot.querySelector(OPEN_STEP).textContent).toContain('Start BarnCRM');
+    expect(element.shadowRoot.querySelector(OPEN_STEP).textContent).toContain('Turn On BarnCRM');
   });
 
-  describe('Start BarnCRM', () => {
+  describe('Turn On BarnCRM', () => {
     it('asks the nonprofit question and lists every switch, ticked unless it waits', async () => {
       const element = build();
       await settle();
@@ -405,14 +405,23 @@ describe('c-setup-assistant', () => {
   });
 
   it('skips a step without marking it done', async () => {
+    getState.mockResolvedValue(state({ completedKeys: ['start'] }));
     const element = build();
     await settle();
 
     click(element, 'skip');
     await settle();
 
-    expect(skipStep).toHaveBeenCalledWith({ stepKey: 'start' });
+    expect(skipStep).toHaveBeenCalledWith({ stepKey: 'households' });
     expect(completeStep).not.toHaveBeenCalled();
+  });
+
+  it('offers no Skip for Now on step one', async () => {
+    const element = build();
+    await settle();
+
+    expect(element.shadowRoot.querySelector(OPEN_STEP).textContent).toContain('Turn On BarnCRM');
+    expect(byId(element, 'skip')).toBeNull();
   });
 
   it('marks a step with no setting behind it done when Maria moves on', async () => {
@@ -426,7 +435,7 @@ describe('c-setup-assistant', () => {
     expect(completeStep).toHaveBeenCalledWith({ stepKey: 'access' });
   });
 
-  it('never marks Start BarnCRM done by moving past it', async () => {
+  it('never marks Turn On BarnCRM done by moving past it', async () => {
     getState.mockResolvedValue(state({ completedKeys: EVERY_STEP }));
     const element = build(true);
     await settle();
@@ -523,7 +532,7 @@ describe('c-setup-assistant', () => {
 
     // The Hub asked for Getting Started, so it opens on step one rather than the summary.
     expect(byId(element, 'complete')).toBeNull();
-    expect(element.shadowRoot.querySelector(OPEN_STEP).textContent).toContain('Start BarnCRM');
+    expect(element.shadowRoot.querySelector(OPEN_STEP).textContent).toContain('Turn On BarnCRM');
     await STEP_DEFINITIONS.reduce(
       (chain) =>
         chain.then(() => {
@@ -622,7 +631,7 @@ describe('c-setup-assistant', () => {
     await settle();
 
     expect(byId(element, 'complete')).toBeNull();
-    expect(element.shadowRoot.querySelector(OPEN_STEP).textContent).toContain('Start BarnCRM');
+    expect(element.shadowRoot.querySelector(OPEN_STEP).textContent).toContain('Turn On BarnCRM');
   });
 
   it('confirms that a colleague was given a role', async () => {
@@ -680,7 +689,7 @@ describe('c-setup-assistant', () => {
       expect.objectContaining({ message: 'c.Core_SetupAssistant_StartAgainConfirm' })
     );
     expect(resetSetup).toHaveBeenCalled();
-    expect(element.shadowRoot.querySelector(OPEN_STEP).textContent).toContain('Start BarnCRM');
+    expect(element.shadowRoot.querySelector(OPEN_STEP).textContent).toContain('Turn On BarnCRM');
   });
 
   it('tells the page how far setup has got', async () => {

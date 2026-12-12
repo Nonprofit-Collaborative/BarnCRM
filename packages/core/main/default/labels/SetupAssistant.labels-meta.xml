@@ -53,7 +53,7 @@
         <categories>Core</categories>
         <language>en_US</language>
         <protected>true</protected>
-        <shortDescription>Getting Started: question above the switches Start BarnCRM turns on</shortDescription>
+        <shortDescription>Getting Started: question above the switches Turn On BarnCRM turns on</shortDescription>
         <value>What should BarnCRM turn on?</value>
     </labels>
     <labels>
@@ -174,7 +174,7 @@
         <language>en_US</language>
         <protected>true</protected>
         <shortDescription>Getting Started: button that saves step one and starts BarnCRM's automation</shortDescription>
-        <value>Start BarnCRM</value>
+        <value>Turn On BarnCRM</value>
     </labels>
     <labels>
         <fullName>Core_SetupAssistant_StartLabel</fullName>
@@ -182,7 +182,7 @@
         <language>en_US</language>
         <protected>true</protected>
         <shortDescription>Getting Started: the name of step one</shortDescription>
-        <value>Start BarnCRM</value>
+        <value>Turn On BarnCRM</value>
     </labels>
     <labels>
         <fullName>Core_SetupAssistant_ToDoBadge</fullName>

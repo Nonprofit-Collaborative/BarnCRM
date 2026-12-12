@@ -10,7 +10,7 @@
  * When nothing usable is stored (a new install before its first save, or a record type since
  * deactivated or deleted) the record type is detected: the active Account record types that
  * are neither person types nor named Household; one already used by an account first; then
- * Organization, Business_Account, Business and Default by developer name; then the first by
+ * Organization, Business_Account, Business, Corporation and Default by developer name; then the first by
  * label; with none, Core's own `BarnCRM_Organization` while it is active, otherwise `Master`.
  * `Master` works only there: every BarnCRM role gives Core's own record type, and the platform
  * refuses the master record type Id for a user who can use another one. Detection only reads:
@@ -33,6 +33,7 @@ public with sharing class AccountKinds {
 		'Organization',
 		'Business_Account',
 		'Business',
+		'Corporation',
 		'Default'
 	};
 

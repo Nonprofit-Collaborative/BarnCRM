@@ -364,7 +364,7 @@ private class HealthCheckFixesTest {
 			String otherJob = 'BarnCRM Fix test job';
 			String orgJob = NightlyJobs.jobName();
 			clearOrgBarnCrmJobs();
-			// What Start BarnCRM leaves behind: the nightly run, owned by an active user.
+			// What Turn On BarnCRM leaves behind: the nightly run, owned by an active user.
 			NightlyJobs.start();
 			ScheduledJobSelector.schedule(otherJob, '0 0 3 * * ?', new ErrorDigestScheduler());
 			String fixKey = HealthCheckService.FIX_KEY_RESCHEDULE_INACTIVE_OWNER_JOBS;
