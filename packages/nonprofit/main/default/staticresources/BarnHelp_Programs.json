@@ -18,6 +18,7 @@
     "Programs_Cohort_TooMany": "Add at most {0} people at a time.",
     "Programs_Dashboard_Intro": "How your programs are doing in the period you pick. Figures count only the records you can see.",
     "Programs_Dashboard_MoreThanShown": "Showing the first 200 programs by name. The tiles count them all.",
+    "Programs_Dashboard_DeliveriesTooLarge": "This period holds too many service deliveries to total here, so the delivery and people figures are left out. Enrollment figures are complete. Pick a shorter period to see the rest.",
     "Programs_Dashboard_NoAccess": "You need a Programs permission set to see the dashboard. Ask your BarnCRM admin.",
     "Programs_Dashboard_NoPrograms": "No Programs in This Period",
     "Programs_Dashboard_NoProgramsNext": "No program is active, and none had activity in this period. Choose another period, or set a program's Status to Active.",
