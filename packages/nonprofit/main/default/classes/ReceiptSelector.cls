@@ -9,9 +9,10 @@
  * `donorLocator` and `issuedKeys`, which the batch uses to build documents for the whole org (the
  * letter itself is read the same way, through `ReceiptTemplateService.activeBodyFor`). The package allows a read whose only purpose is to compute a package owned value to
  * run in system mode alongside the write it feeds, provided the class says which reads are which.
- * These are those. Record level sharing still applies to every one of them: this class is
- * `with sharing`, and `WITH SYSTEM_MODE` waives object and field permissions, not who may see
- * which record.
+ * These are those. Record level sharing still applies to every one of them except `numbersInSeries`
+ * and `issuedKeys`: this class is `with sharing`, and `WITH SYSTEM_MODE` waives object and field
+ * permissions, not who may see which record. Those two go through the inner `without sharing`
+ * `SeriesReader`, because a run must see every number and key in the series whoever started it.
  */
 public with sharing class ReceiptSelector {
 	private static final String STATUS_RECEIVED = 'Received';
@@ -71,16 +72,12 @@ public with sharing class ReceiptSelector {
 	}
 
 	/**
-	 * The receipt numbers a series has actually produced. Upkeep, not display: system mode, for
-	 * the reason in the class comment.
+	 * The receipt numbers a series has actually produced, from `firstNumber` on (a series' numbers
+	 * share a prefix and a fixed width, so they sort as text). Upkeep, not display: system mode,
+	 * for the reason in the class comment.
 	 */
-	public static List<Receipt__c> numbersInSeries(String seriesKey) {
-		return [
-			SELECT Id, Receipt_Number__c
-			FROM Receipt__c
-			WHERE Series_Key__c = :seriesKey
-			WITH SYSTEM_MODE
-		];
+	public static List<Receipt__c> numbersInSeries(String seriesKey, String firstNumber) {
+		return new SeriesReader().numbersInSeries(seriesKey, firstNumber);
 	}
 
 	/**
@@ -248,11 +245,34 @@ public with sharing class ReceiptSelector {
 
 	/** The receipts these donors already hold for this year and type, so a rerun skips them. */
 	public static List<Receipt__c> issuedKeys(Set<String> donorYearKeys) {
-		return [
-			SELECT Id, Donor_Year_Key__c
-			FROM Receipt__c
-			WHERE Donor_Year_Key__c IN :donorYearKeys AND Status__c = 'Issued'
-			WITH SYSTEM_MODE
-		];
+		return new SeriesReader().issuedKeys(donorYearKeys);
+	}
+
+	/**
+	 * Reads the receipt numbers and Donor Year Keys a run must see in full, `without sharing`.
+	 * Statements are written by the batch as the user who started the run, and Receipt is Private,
+	 * so with sharing a second user's run would miss the first run's statements: it would issue
+	 * them twice (a duplicate Donor Year Key) and treat their numbers as gaps (a duplicate Receipt
+	 * Number). Both reads compute package owned values and return only Ids, keys and numbers, never
+	 * a document or a donor's detail. Nothing here is shown to a person.
+	 */
+	private without sharing class SeriesReader {
+		public List<Receipt__c> numbersInSeries(String seriesKey, String firstNumber) {
+			return [
+				SELECT Id, Receipt_Number__c
+				FROM Receipt__c
+				WHERE Series_Key__c = :seriesKey AND Receipt_Number__c >= :firstNumber
+				WITH SYSTEM_MODE
+			];
+		}
+
+		public List<Receipt__c> issuedKeys(Set<String> donorYearKeys) {
+			return [
+				SELECT Id, Donor_Year_Key__c
+				FROM Receipt__c
+				WHERE Donor_Year_Key__c IN :donorYearKeys AND Status__c = 'Issued'
+				WITH SYSTEM_MODE
+			];
+		}
 	}
 }

@@ -414,7 +414,11 @@ private class DataHygieneServiceTest {
 
 			List<String> expected = new List<String>(DataHygieneService.CHECK_KEYS);
 			expected.remove(expected.indexOf(DataHygieneService.DEFAULT_ADDRESSES_FAILED));
-			Assert.areEqual(expected.size(), results.size(), 'Every check but Failed Verification, which waits for an app.');
+			Assert.areEqual(
+				expected.size(),
+				results.size(),
+				'Every check but Failed Verification, which waits for an app.'
+			);
 			for (Integer index = 0; index < results.size(); index++) {
 				Assert.areEqual(expected[index], results[index].key, 'In order.');
 				Assert.isNull(results[index].errorMessage, results[index].key + ' runs.');
