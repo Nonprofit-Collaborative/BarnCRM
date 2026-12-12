@@ -161,6 +161,14 @@
         <value>Default</value>
     </labels>
     <labels>
+        <fullName>Core_Settings_SaveAllDefaults</fullName>
+        <categories>Core</categories>
+        <language>en_US</language>
+        <protected>true</protected>
+        <shortDescription>Settings console: save button with nothing changed</shortDescription>
+        <value>Save All Defaults</value>
+    </labels>
+    <labels>
         <fullName>Core_Settings_SavesOnItsOwn</fullName>
         <categories>Core</categories>
         <language>en_US</language>

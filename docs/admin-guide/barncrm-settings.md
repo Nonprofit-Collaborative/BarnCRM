@@ -381,8 +381,13 @@ section has any such setting, the badge marks the value BarnCRM already uses. To
 click **Keep This Setting** beside its badge: it saves exactly the
 value shown, as if you had chosen it yourself, with the same permission, checks and **Recent
 Changes** row, and anything choosing it by hand sets off. Changes you have not saved
-yet stay on the page. A setting already saved shows no badge, and people without Manage
-BarnCRM Settings see the badge and the banner but no buttons. **How people belong to a household** has no button when
+yet stay on the page. To keep every default the section shows at once, use the button
+at the bottom of the screen: with nothing changed it reads **Save All Defaults** and saves each
+default that **Keep This Setting** would offer, in one save. Once you change something it reads
+**Save**, and saves your changes and those same defaults together; **Discard** drops only
+your changes. With no unsaved default to keep and nothing changed, the bar does not show. A
+setting already saved shows no badge, and people without Manage
+BarnCRM Settings see the badge but no buttons. **How people belong to a household** has no button when
 BarnCRM would choose differently for your org (with Person Accounts or Nonprofit Cloud it
 moves a household choice nobody made to the flexible way): the badge stays, and you choose the
 way you want from the list and save.
