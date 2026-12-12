@@ -161,6 +161,13 @@ private class CommitmentServiceTest {
 
 	@IsTest
 	static void aDayOfMonthBeforeTheStartDateStartsTheNextMonth() {
+		// Pure date arithmetic: no record is read or saved, so it needs no particular user.
+		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
+			assertFirstInstallmentFollowsTheStart();
+		}
+	}
+
+	private static void assertFirstInstallmentFollowsTheStart() {
 		Commitment__c commitment = new Commitment__c(
 			Start_Date__c = Date.newInstance(2026, 12, 20),
 			Frequency__c = 'Monthly',
