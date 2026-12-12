@@ -570,7 +570,9 @@ private class SettingsControllerTest {
 			Assert.isTrue(offered.contains('Barn_Test_Active_Template'), 'An active template is offered');
 			Assert.isFalse(offered.contains('Barn_Test_Retired_Template'), 'An inactive one is not');
 
-			TestDataFactory.putSetting('Test_Template__c', 'Barn_Test_Retired_Template');
+			// The row is a stand-in, so its value goes straight into the store by its name.
+			SettingStore.setForTest('Test_Template', 'Barn_Test_Retired_Template');
+			SettingsService.clearCaches();
 			row = templateRow('EmailTemplate');
 			Assert.areEqual('Barn_Test_Retired_Template', row.value, 'The stored template is shown');
 			offered.clear();

@@ -124,7 +124,15 @@ private class AcknowledgmentSendTest {
 			insert gift;
 
 			Gift__c before = [
-				SELECT Id, Status__c, Amount__c, Acknowledgment_Status__c
+				SELECT
+					Id,
+					Status__c,
+					Amount__c,
+					Type__c,
+					Appeal__c,
+					Donor_Contact__c,
+					Donor_Account__c,
+					Acknowledgment_Status__c
 				FROM Gift__c
 				WHERE Id = :gift.Id
 			];
