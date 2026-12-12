@@ -345,8 +345,10 @@ export default class FieldUtilization extends LightningElement {
     return this.hasRows && !this.previousTakenAt;
   }
 
+  // The list takes a moment in an org with hundreds of objects; until it is in, an open
+  // picker would show an empty list.
   get pickerDisabled() {
-    return this.counting || this.saving;
+    return this.counting || this.saving || this.objectOptions.length === 0;
   }
 
   get countAgainDisabled() {
