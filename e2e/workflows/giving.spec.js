@@ -32,6 +32,9 @@ const {
   waitFor
 } = require('../lib/workflow');
 
+/** A thank-you run's Mark Letters Sent button (Pledge Reminders' own names no run). */
+const MARK_RUN_SENT = '[data-id="mark-sent"][data-record-id]';
+
 /** Two donors with this last name, each in a household. */
 function twoDonors(api, data) {
   data.sweepPeople(data.marker);
@@ -174,9 +177,20 @@ async function produceLetters(sf, api, data) {
 
   await sf.open(APP, '/n/Thank_Yous');
   const main = sf.main();
-  await expect(main.locator('[data-id="off-notice"]')).toHaveCount(0);
-  await main.locator('[data-id="produce-letters"]').getByRole('button').click();
-  await expect(main.locator('[data-id="mark-sent"]').first()).toBeVisible({ timeout: 120_000 });
+  // The page holds Pledge Reminders inside it, with its own off notice: count only the
+  // thank-yous' notice.
+  const offNotice = '[data-id="off-notice"]';
+  const reminders = main.locator(sf.names.tag('c-pledge-reminders'));
+  await expect
+    .poll(
+      async () =>
+        (await main.locator(offNotice).count()) - (await reminders.locator(offNotice).count())
+    )
+    .toBe(0);
+  // Pledge Reminders, further down, has its own produce-letters and mark-sent buttons; a
+  // thank-you run's Mark Letters Sent is the one that names its run.
+  await main.locator('[data-id="produce-letters"]').first().getByRole('button').click();
+  await expect(main.locator(MARK_RUN_SENT).first()).toBeVisible({ timeout: 120_000 });
   return giftId;
 }
 
@@ -195,7 +209,7 @@ test('Giving: produce letter thank-yous and mark them sent', async ({
   );
   const giftId = await produceLetters(sf, api, data);
   const main = sf.main();
-  await main.locator('[data-id="mark-sent"]').first().getByRole('button').click();
+  await main.locator(MARK_RUN_SENT).first().getByRole('button').click();
 
   const status = await waitFor(
     () => {
@@ -516,7 +530,7 @@ test.describe('Job History', () => {
     );
     await produceLetters(sf, api, data);
     // Mark the letters sent, so the test's gift leaves the queue before it is deleted.
-    await sf.main().locator('[data-id="mark-sent"]').first().getByRole('button').click();
+    await sf.main().locator(MARK_RUN_SENT).first().getByRole('button').click();
 
     await expectInJobHistory(sf, api, 'Acknowledgment Run', since);
     await sf.expectHealthy(testInfo);
