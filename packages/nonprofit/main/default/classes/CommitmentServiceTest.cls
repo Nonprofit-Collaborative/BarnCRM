@@ -160,6 +160,22 @@ private class CommitmentServiceTest {
 	}
 
 	@IsTest
+	static void aDayOfMonthBeforeTheStartDateStartsTheNextMonth() {
+		Commitment__c commitment = new Commitment__c(
+			Start_Date__c = Date.newInstance(2026, 12, 20),
+			Frequency__c = 'Monthly',
+			Day_of_Month__c = 1
+		);
+
+		Assert.areEqual(Date.newInstance(2027, 1, 1), CommitmentService.dueDateFor(commitment, 0), 'First is after the start.');
+		Assert.areEqual(Date.newInstance(2027, 2, 1), CommitmentService.dueDateFor(commitment, 1), 'Later ones follow it.');
+		commitment.Day_of_Month__c = 20;
+		Assert.areEqual(Date.newInstance(2026, 12, 20), CommitmentService.dueDateFor(commitment, 0), 'The start day itself counts.');
+		commitment.Day_of_Month__c = 28;
+		Assert.areEqual(Date.newInstance(2026, 12, 28), CommitmentService.dueDateFor(commitment, 0), 'A later day stays in the month.');
+	}
+
+	@IsTest
 	static void handlesTheLeapDay() {
 		System.runAs(TestUsers.adminWith('Fundraising_Admin')) {
 			Contact person = donor();
