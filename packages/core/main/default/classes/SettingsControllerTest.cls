@@ -202,6 +202,7 @@ private class SettingsControllerTest {
 
 	@IsTest
 	static void aShownWhenNamesTheRowsBeforeEachEquals() {
+		// runs-as: deploying user (parses text only, reads no data and needs no permission)
 		Assert.areEqual(
 			new List<String>{ 'Tasks_Enabled', 'Emails_Enabled' },
 			SettingsController.controllersOf(' Tasks_Enabled=true | Emails_Enabled=true '),
