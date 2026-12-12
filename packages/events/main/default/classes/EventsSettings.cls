@@ -11,9 +11,12 @@
 public with sharing class EventsSettings {
 	public static final String SETTINGS_OBJECT = 'Events_Settings__c';
 
-	/** Whether a form registration that owes money waits for an online payment. Ships off. */
+	/**
+	 * Whether a form registration that owes money waits for an online payment. Ships off. Reads
+	 * as off while Payments is turned off, when the setting is hidden from Settings.
+	 */
 	public static Boolean onlinePayments() {
-		return flag('Online_Payments__c');
+		return flag('Online_Payments__c') && SettingsService.flag('BarnCRM_Settings__c', 'Payments_Enabled__c');
 	}
 
 	/** The payment link email template's unique name. */
