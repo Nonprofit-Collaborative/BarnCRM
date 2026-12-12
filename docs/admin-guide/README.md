@@ -255,7 +255,6 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 | Link outcomes to grant deliverables: the Logic Model Outcomes card on a requirement | [funders.md](funders.md#outcomes-a-requirement-reports-on) | BarnCRM Nonprofit |
 | Funder report merge template: Document Templates, Kind Funder report | [funders.md](funders.md#funder-report-templates) | BarnCRM Nonprofit |
 | Board dashboard: the Grants Home tab | [funders.md](funders.md#the-grants-home-tab) | BarnCRM Nonprofit |
-| Address Verification: the org's own Smarty key, checks on save and nightly, corrections, the nightly limit, Org Checkup | [address-verification.md](address-verification.md) | BarnCRM Admin and Data Management |
 
 ### Form Builder
 

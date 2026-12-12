@@ -180,8 +180,8 @@ public with sharing class HealthCheckRunner {
 	}
 
 	/**
-	 * A module extension's checks by the module's name (`addressverification_extension` reads
-	 * "Address Verification module checks"), found from the module catalog name it is keyed by. A
+	 * A module extension's checks by the module's name (`programs_extension` reads
+	 * "Programs module checks"), found from the module catalog name it is keyed by. A
 	 * key that is neither is shown as it is.
 	 */
 	private static String extensionLabel(String key) {

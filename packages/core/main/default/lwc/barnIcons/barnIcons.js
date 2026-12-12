@@ -103,7 +103,6 @@ const ICONS = Object.freeze({
   Award_Program__c: 'custom:custom47',
   Scholarships: 'custom:custom34',
   // Admin and Data Management
-  Address_Verification_Setup: 'custom:custom73',
   Advanced_Duplicates: 'custom:custom26',
   Advanced_Reporting: 'custom:custom84',
   Archive_And_Backup: 'custom:custom13',

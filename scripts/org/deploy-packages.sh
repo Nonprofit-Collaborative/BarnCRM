@@ -1140,7 +1140,7 @@ if [[ "$CORE_ONLY" -eq 0 ]]; then
   # here) and on, which Core's steps could not see before the modules were in.
   if [[ "$SOURCE_POST_INSTALL" == "1" ]]; then
     SETUP_MODULES=(Giving Volunteers Programs LogicModels Funders Scholarships)
-    SETUP_MODULES+=(Forms Events Portal Memberships Projects AddressVerification Reporting Connector Migration OrgOptimizer)
+    SETUP_MODULES+=(Forms Events Portal Memberships Projects Reporting Connector Migration OrgOptimizer)
     for module in "${SETUP_MODULES[@]}"; do
       echo ""
       echo "== Running the ${module} module's setup steps =="

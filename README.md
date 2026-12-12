@@ -36,7 +36,7 @@ README links its Admin Guide pages, feature catalog section and contributor page
 | [Memberships](packages/memberships/README.md) | Members, membership levels and terms, renewals and reminders | Core |
 | [Projects](packages/projects/README.md) | Projects, tasks, time and budgets, requests, and optional professional services tools | Core |
 | [Integration Builder](packages/connector/README.md) | Connections to other apps and recipes that move data between them | Core |
-| [Admin and Data Management](packages/admindata/README.md) | Org Optimizer, Archive and Backup, Advanced Duplicates, Advanced Reporting, Address Verification and the Migration Assistant | Core |
+| [Admin and Data Management](packages/admindata/README.md) | Org Optimizer, Archive and Backup, Advanced Duplicates, Advanced Reporting and the Migration Assistant | Core |
 
 The [Overview](docs/overview.md) lists every module and what it does.
 
