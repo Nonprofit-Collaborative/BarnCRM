@@ -44,7 +44,7 @@ file per kind of related record). The archive starts only once that backup is sa
 
 - The backup is a data job with Operation **Backup**, listed under **Recent Runs** in
   [Backup Sets](backup-sets.md) by the rule's name. Its files stay in your Files until you delete
-  them; **Backup runs kept** never removes them.
+  them; **Backup runs to keep in Files** never removes them.
 - While the backup is being saved, the rule counts as running: **Run Now** stays off for it.
 - The run then moves at most the records the backup holds. A Big Object run keeps any record
   changed since the backup started, so every record moved is as its backup holds it.
@@ -68,7 +68,7 @@ number of records the rule matches now before it saves. The rule's line then end
 emptied", its preview repeats the warning, and each run's log says how many records it emptied
 from the Recycle Bin.
 
-**Skip backup before archive** (BarnCRM Settings, Org Optimizer; off by default) starts runs without the backup. It is riskier: if a run goes wrong, there is
+**Archive without backing up first** (BarnCRM Settings, Org Optimizer; off by default) starts runs without the backup. It is riskier: if a run goes wrong, there is
 no backup to restore from. Turning it on asks you to confirm. BarnCRM records who turned it on and
 when: the setting shows "Turned on by" that person and the date and time while it is on, the
 **Recent Changes** list on BarnCRM Settings keeps every change to it, and each run started
@@ -123,7 +123,7 @@ Maria wants closed lost opportunities older than five years out of the way every
 
 ## 4. Limits
 
-- **Run limit.** Each run moves at most the **Bulk delete run limit** (BarnCRM Settings, General, Limits and Retention;
+- **Run limit.** Each run moves at most the **Most records one bulk delete removes** (BarnCRM Settings, General, Limits and Retention;
   default 10,000). A scheduled rule with more matching records moves that many each time it runs.
 - **One million archived records.** Salesforce includes one million big object rows in every org.
   The panel shows how many are used. From 900,000 it warns; a run that would pass 1,000,000 stops
@@ -278,7 +278,7 @@ records are new records with new Ids (section 7).
 | Data Job | Run Log | For a restore, each old Id with its new Id and the fields left out. |
 | Data Job | Operation | Backup, for the backup before a run; its definition holds the run under `beforeArchive`. |
 | BarnCRM Settings | Archived Record Count | How many rows the archive holds, kept by BarnCRM. |
-| BarnCRM Settings, Org Optimizer | Skip Backup Before Archive | Start runs without the backup first. Off by default; turning it on is confirmed and recorded. |
+| BarnCRM Settings, Org Optimizer | Archive without backing up first | Start runs without the backup first. Off by default; turning it on is confirmed and recorded. |
 | Archived Record | Object, Archived At, Original Id | The row's key. |
 | Archived Record | Name, Owner Id, Rule Name | What the viewer lists. |
 | Archived Record | Record | The record and its related records as JSON. |

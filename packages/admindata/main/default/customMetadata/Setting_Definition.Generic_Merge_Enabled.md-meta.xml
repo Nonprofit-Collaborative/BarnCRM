@@ -8,7 +8,7 @@
   </values>
   <values>
     <field>Description__c</field>
-    <value xsi:type="xsd:string">Turn this on to add Merge Records to the Duplicate Manager tab, where an admin merges two records of the same BarnCRM object (two funds, say): pick the one to keep, choose which value each field keeps, and the related records move to it. Every merge can be undone for 15 days. People and households keep their own merge. It is off until you turn it on.</value>
+    <value xsi:type="xsd:string">Turn this on to add Merge Records to the Advanced Duplicates page (open it from More Duplicate Tools on the Duplicate Manager tab), where an admin merges two records of the same BarnCRM object (two funds, say): pick the one to keep, choose which value each field keeps, and the related records move to it. Every merge can be undone for 15 days. People and households keep their own merge. It is off until you turn it on.</value>
   </values>
   <values>
     <field>Help_Line__c</field>

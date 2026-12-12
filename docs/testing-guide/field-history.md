@@ -14,7 +14,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 |---|---|---|
 | 1 | Open the Address's **Record Inspector**. | No **Field History** card while Field History is off. |
 | 2 | In **BarnCRM Settings**, **Field History**, turn on **Turn on field history** and save. Open **General**, **Limits and Retention**. | **Days to keep field history** shows 730. |
-| 3 | In **BarnCRM Settings**, **Custom Metadata**, **History Fields**, add `Address__c.City__c` and save. Wait for the deployment to finish. | The entry is listed as active. Adding `Contact.LastName` instead is refused with a message naming it. |
+| 3 | In **BarnCRM Settings**, **Lists You Can Add To**, **History Fields**, add `Address__c.City__c` and save. Wait for the deployment to finish. | The entry is listed as active. Adding `Contact.LastName` instead is refused with a message naming it. |
 | 4 | Change the Address's **City** to `Shelbyville` and save. Open its Record Inspector. | The **Field History** card lists one change: City, `Springfield` to `Shelbyville`, your name and the time. |
 | 5 | Click **Restore** beside it and confirm. | The Address's City is `Springfield` again, and the card lists the restore as a new change at the top. |
 

@@ -165,13 +165,13 @@ The **Records to count** option in step 2 is named from your org's object and fi
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **BarnCRM Settings** and choose the **Rollups** section. | **Turn on Rollup Builder** (ticked), **Default rollup mode**, **When instant totals are calculated** and a **Rollups** row with an **Open Rollup Builder** button are shown. **Fiscal year start month** is not here (it is the org's, shown read only in **General**). On a fresh org **Default rollup mode** shows **Both (recommended)** and **When instant totals are calculated** shows **After the save (recommended)** (neither is empty). |
-| 2 | Change **Default rollup mode** to **Every night** and save. | The setting saves and shows **Every night**. |
-| 3 | Reload the page and open the **Rollups** section again. | **Default rollup mode** still shows **Every night**. |
+| 1 | Open **BarnCRM Settings** and choose the **Rollups** section. | **Turn on Rollup Builder** (ticked), **How new rollups update**, **When instant totals are calculated** and a **Rollups** row with an **Open Rollup Builder** button are shown. **Fiscal year start month** is not here (it is the org's, shown read only in **General**). On a fresh org **How new rollups update** shows **Instantly, and checked every night (recommended)** and **When instant totals are calculated** shows **After the save (recommended)** (neither is empty). |
+| 2 | Change **How new rollups update** to **Every night** and save. | The setting saves and shows **Every night**. |
+| 3 | Reload the page and open the **Rollups** section again. | **How new rollups update** still shows **Every night**. |
 | 4 | On the **Rollup Builder** tab, click **New Rollup**, complete steps 1 to 4 (any valid choices) and go to **Check and save**. | **Mode** is preselected as **Every night**. |
 | 5 | Click **Cancel**. | Nothing is saved. |
 
-**Cleanup:** set **Default rollup mode** back to **Both (recommended)**.
+**Cleanup:** set **How new rollups update** back to **Instantly, and checked every night (recommended)**.
 
 ## T-RB-10: Standard Objects Are Offered, Common Ones First
 
@@ -665,7 +665,7 @@ The **Records to count** option in step 2 is named from your org's object and fi
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **BarnCRM Settings**, **Rollups**. | **Hours between large record runs** shows **1** with a **Default** badge. |
+| 1 | Open **BarnCRM Settings**, **Rollups**. | **Hours between big-record recalculations** shows **1** with a **Default** badge. |
 | 2 | Open the **Rollup Builder** tab. | Under the nightly schedule line: "A record with very many records under it ... at most once an hour ...". |
 | 3 | Add a gift allocated to the large fund, wait five minutes, then add a second. | The fund's **Total Raised** includes the first gift within minutes; the second is not in it yet, and **Needs Attention** shows no Failed entry. |
 | 4 | Wait until an hour after the first recalculation. | **Total Raised** includes both gifts. |
@@ -693,7 +693,7 @@ The **Records to count** option in step 2 is named from your org's object and fi
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **BarnCRM Settings**, **Rollups**. | **Night of the full recalculation** shows **Sunday** with a **Default** badge; the list offers Sunday to Saturday and **Every night**. |
+| 1 | Open **BarnCRM Settings**, **Rollups**. | **Night to recalculate every total** shows **Sunday** with a **Default** badge; the list offers Sunday to Saturday and **Every night**. |
 | 2 | Open the **Rollup Builder** tab. | Under the nightly schedule line: "The nightly run recalculates every Every night and Both total over every record on Sunday nights ...". |
 | 3 | Set the night to tomorrow's day of the week; after tomorrow's run, open **Apex Jobs** in Setup. | The night's rollup job is **RollupFullRecalcBatch**. |
 | 4 | Set the night to another day and add a gift during the day. After the next night's run, open **Apex Jobs**. | The night's rollup job is **RollupNightlyBatch**; the gift's donor shows the new total; donors whose gifts did not change keep their earlier **Rollups last calculated** time. |
@@ -720,7 +720,7 @@ The **Records to count** option in step 2 is named from your org's object and fi
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **BarnCRM Settings**, **Rollups**. | **Turn on Rollup Builder** is ticked, with **Default rollup mode** and the other Rollups settings below it. |
+| 1 | Open **BarnCRM Settings**, **Rollups**. | **Turn on Rollup Builder** is ticked, with **How new rollups update** and the other Rollups settings below it. |
 | 2 | Untick **Turn on Rollup Builder** and save. | The section shows only **Turn on Rollup Builder**. |
 | 3 | Open **The Garcia Family** and add a person with **Household Role** **Child**. | The save works; **Test children per household** stays at its old value. |
 | 4 | On the **Rollup Builder** tab, click **Recalculate** on **Test children per household**. | "Rollup Builder is turned off in BarnCRM Settings. Turn it on there to recalculate." Nothing is recalculated. |

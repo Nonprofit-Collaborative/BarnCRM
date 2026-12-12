@@ -198,8 +198,8 @@ Changes](barncrm-settings.md#saving-your-changes)). Each setting's description t
 | Setting | Default |
 |---|---|
 | Send renewal reminders | Off |
-| Days before a term ends to remind | 30 |
-| Renewal reminder template | BarnCRM_Membership_Renewal (shipped for you to edit) |
+| Days before a membership ends to remind | 30 |
+| Renewal reminder template name | BarnCRM_Membership_Renewal (shipped for you to edit) |
 | Renew memberships from gifts | On |
 
 A reminder goes to the membership's contact when they have an email address and have not opted

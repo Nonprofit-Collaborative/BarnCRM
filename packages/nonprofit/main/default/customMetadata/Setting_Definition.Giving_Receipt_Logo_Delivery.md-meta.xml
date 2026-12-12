@@ -40,7 +40,7 @@
   </values>
   <values>
     <field>Description__c</field>
-    <value xsi:type="xsd:string">How the logo image reaches the PDF. Leave it on File download, the route the product ships with, unless your logo does not print or BarnCRM support asks you to change it.</value>
+    <value xsi:type="xsd:string">How the logo image reaches the PDF. Leave it on File download, the default, unless your logo does not print; then try Embedded image, then Document server. See the Receipts page of the admin guide.</value>
   </values>
   <values>
     <field>Help_Line__c</field>

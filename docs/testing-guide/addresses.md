@@ -1,6 +1,6 @@
 # Addresses
 
-Scripts for address records, the primary address, the Address Updates setting, the two household moves, the seasonal address swap, and address history (status, dates, former addresses). Setup detail: [Addresses](../admin-guide/addresses.md).
+Scripts for address records, the primary address, the When one person's address changes setting, the two household moves, the seasonal address swap, and address history (status, dates, former addresses). Setup detail: [Addresses](../admin-guide/addresses.md).
 
 A script that changes a household's billing address, or adds a new primary at a different place, records a move: the old address goes into **Former Addresses**, a closed group at the foot of the card (T-ADDR-16). Open that group first when a step or a cleanup says **Set as Primary** on it.
 
@@ -24,7 +24,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 ## T-ADDR-02: Set as Primary, and Back
 
 **Purpose:** Set as Primary copies the address to the household and its members, and can be moved back.
-**Prerequisites:** staff user, T-ADDR-01 done, **Address updates** set to **Everyone in the household moves together** (ships that way).
+**Prerequisites:** staff user, T-ADDR-01 done, **When one person's address changes** set to **Everyone in the household moves together** (ships that way).
 
 | Step | Action | Expected result |
 |---|---|---|
@@ -72,7 +72,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | In **BarnCRM Settings**, **Addresses**, set **Address updates** to **Only that person moves** and save. | Saved. |
+| 1 | In **BarnCRM Settings**, **Addresses**, set **When one person's address changes** to **Only that person moves** and save. | Saved. |
 | 2 | On Diego Garcia, change Mailing Street to `9 Dorm Test Hall` and save. | Saved. |
 | 3 | Look at Diego's **Addresses** card. | A card for 9 Dorm Test Hall with **Primary**. |
 | 4 | Open The Garcia Family and Luis. | Both still show Sunset Ln. |
@@ -187,23 +187,23 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 
 ## T-ADDR-13: Nobody Moves Until You Choose
 
-**Purpose:** with **Address updates** set to **Nobody moves until you choose**, a person's edit stays theirs, a household change moves the household only, and the seasonal swap still moves everyone without an address of their own.
+**Purpose:** with **When one person's address changes** set to **That person now, others when you choose**, a person's edit stays theirs, a household change moves the household only, and the seasonal swap still moves everyone without an address of their own.
 **Prerequisites:** admin, T-ADDR-01 done (the Phoenix seasonal address exists), the Garcia household on Sunset Ln and no member with an address of their own.
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | In **BarnCRM Settings**, **Addresses**, look at **Address updates**. | It shows **Everyone in the household moves together**, never an empty box. |
-| 2 | Set **Address updates** to **Nobody moves until you choose** and save. | Saved. |
+| 1 | In **BarnCRM Settings**, **Addresses**, look at **When one person's address changes**. | It shows **Everyone in the household moves together**, never an empty box. |
+| 2 | Set **When one person's address changes** to **That person now, others when you choose** and save. | Saved. |
 | 3 | On Harper Garcia, change Mailing Street to `14 Manual Test Ct` and save. | Harper's **Addresses** card has a 14 Manual Test Ct card with **Primary**. The Garcia Family's primary is still Sunset Ln, and Luis still reads Sunset Ln. |
 | 4 | On The Garcia Family's **Details**, change Billing Street to `27 Manual Billing Ave` and save. | A new **Home** card, 27 Manual Billing Ave, carries **Primary**, and Billing Address shows it. Luis still reads **Sunset Ln**. |
 | 5 | Set the Phoenix address's dates so today falls inside them (as in T-ADDR-06 step 3), then in **BarnCRM Settings**, **Addresses**, choose **Run the Swap Now** and refresh after a minute. | **Primary** is on Phoenix, and Luis reads Phoenix: the swap still moves him. Harper still reads 14 Manual Test Ct. |
 
-**Cleanup:** set **Address updates** back to **Everyone in the household moves together** and save. Put the Phoenix dates back to January 1 to March 31 and run the swap again. On the household, **Set as Primary** on the Sunset Ln card, then delete the 27 Manual Billing Ave address. Delete Harper's 14 Manual Test Ct address and set her Mailing Street back to 6830 Sunset Ln.
+**Cleanup:** set **When one person's address changes** back to **Everyone in the household moves together** and save. Put the Phoenix dates back to January 1 to March 31 and run the swap again. On the household, **Set as Primary** on the Sunset Ln card, then delete the 27 Manual Billing Ave address. Delete Harper's 14 Manual Test Ct address and set her Mailing Street back to 6830 Sunset Ln.
 
 ## T-ADDR-14: Move the Household Here
 
 **Purpose:** **Move the Household Here** on a person's own address makes it the household's primary address, moves everyone without an address of their own, and returns the person to the household's address from then on. With several households, the card asks which.
-**Prerequisites:** staff user, the Garcia household on Sunset Ln, **Address updates** set to **Everyone in the household moves together**, no member with an address of their own.
+**Prerequisites:** staff user, the Garcia household on Sunset Ln, **When one person's address changes** set to **Everyone in the household moves together**, no member with an address of their own.
 
 | Step | Action | Expected result |
 |---|---|---|
@@ -220,7 +220,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 ## T-ADDR-15: Give This Address to Members
 
 **Purpose:** **Give This Address to Members** on a household's primary address lists who will move and who has an address of their own, and moves only the people ticked among the latter.
-**Prerequisites:** staff user, the Garcia household on Sunset Ln, **Address updates** set to **Nobody moves until you choose**.
+**Prerequisites:** staff user, the Garcia household on Sunset Ln, **When one person's address changes** set to **That person now, others when you choose**.
 
 | Step | Action | Expected result |
 |---|---|---|
@@ -233,7 +233,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 | 7 | On the household, select **Give This Address to Members** again. | Luis and Harper are listed as getting the address, and only Diego has a tick box. Select **Cancel**: nothing changes. |
 | 8 | As a read-only user, open The Garcia Family and Diego Garcia. | Neither **Give This Address to Members** nor **Move the Household Here** shows. |
 
-**Cleanup:** set **Address updates** back to **Everyone in the household moves together** and save. On the household, **Set as Primary** on the Sunset Ln card and delete the 27 Manual Billing Ave address. Delete Diego's 9 Dorm Test Hall and Harper's 14 Manual Test Ct addresses, then **Set as Primary** on Sunset Ln once more so everyone reads it.
+**Cleanup:** set **When one person's address changes** back to **Everyone in the household moves together** and save. On the household, **Set as Primary** on the Sunset Ln card and delete the 27 Manual Billing Ave address. Delete Diego's 9 Dorm Test Hall and Harper's 14 Manual Test Ct addresses, then **Set as Primary** on Sunset Ln once more so everyone reads it.
 
 ## T-ADDR-16: A Move Ends the Old Address
 
@@ -293,9 +293,9 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **BarnCRM Settings**, **Addresses**. | In the **Address Card** box, **Address card fields** is a list of tick boxes (the address fields, including **Address Number** and **Verification Status**), none ticked, with no "Default, not yet saved." note and no **Keep This Setting** button. |
+| 1 | Open **BarnCRM Settings**, **Addresses**. | In the **Address Card** box, **Extra fields on the Addresses card** is a list of tick boxes (the address fields, including **Address Number** and **Verification Status**), none ticked, with no "Default, not yet saved." note and no **Keep This Setting** button. |
 | 2 | Open The Garcia Family. | The cards show only type, street, city, country, dates and badges. |
-| 3 | In **Address card fields** tick **Verification Status** and **Address Number** and choose **Save**. | **Your settings are saved.** |
+| 3 | In **Extra fields on the Addresses card** tick **Verification Status** and **Address Number** and choose **Save**. | **Your settings are saved.** |
 | 4 | Open The Garcia Family again (refresh the page). | Every address card shows **Verification Status** and **Address Number** with their values. |
 | 5 | Untick both and save. | The extra fields are gone after a refresh. |
 
@@ -305,7 +305,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core d
 
 **Purpose:** confirm Give This Address to Members neither moves nor lists a deceased member, and
 shows a birthdate or email beside people who share a name.
-**Prerequisites:** admin; the sample data loaded; **Address updates** set to **Nobody moves until you choose**.
+**Prerequisites:** admin; the sample data loaded; **When one person's address changes** set to **That person now, others when you choose**.
 
 | Step | Action | Expected result |
 |---|---|---|
@@ -314,19 +314,19 @@ shows a birthdate or email beside people who share a name.
 | 3 | Select **Cancel**. Add a contact to the household with the same first and last name as a member who has their own address, a different birthdate, and an address of their own. Select **Give This Address to Members** again. | The two people who share a name each show their birthdate in brackets after the name. A person with no birthdate shows their email instead. |
 | 4 | Tick nobody and select **Give This Address to Members**. | The living members without an address of their own read the household's address. The deceased member's address has not changed. |
 
-**Cleanup:** delete the contact added in step 3 and the address added in step 1, and set **Address updates** back to **Everyone in the household moves together**.
+**Cleanup:** delete the contact added in step 3 and the address added in step 1, and set **When one person's address changes** back to **Everyone in the household moves together**.
 
 ## T-ADDR-21: Addresses Go and Come Back With Their Record
 
 **Purpose:** confirm a deleted organization's or person's addresses go to the Recycle Bin with it and come back with it, the Keep choice leaves them, and a merge keeps them.
-**Prerequisites:** admin; **Addresses of deleted records** shows **Delete their addresses** on **BarnCRM Settings**, **Addresses**.
+**Prerequisites:** admin; **When a record with addresses is deleted** shows **Delete them too (restored with the record)** on **BarnCRM Settings**, **Addresses**.
 
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | Create an organization `Zztest Delete Org` and give it an address `1 Test Way` on its **Addresses** card. | Saved; the address is its primary. |
 | 2 | Delete `Zztest Delete Org`. Open the **Recycle Bin**. | Both the organization and the address `1 Test Way` are there. |
 | 3 | Restore `Zztest Delete Org` only. Open it. | Its **Addresses** card shows `1 Test Way` again as its primary. |
-| 4 | Set **Addresses of deleted records** to **Keep their addresses** and save. Delete `Zztest Delete Org` again. | The organization is in the Recycle Bin; on the **Addresses** tab `1 Test Way` is still there, with no account, contact or person account. |
-| 5 | Set the setting back to **Delete their addresses**. Create two people `Zztest Merge` and `Zztest Merge2`, give `Zztest Merge2` an address `2 Test Way`, and merge them keeping `Zztest Merge`. | `Zztest Merge` shows `2 Test Way` on its **Addresses** card; it is not in the Recycle Bin. |
+| 4 | Set **When a record with addresses is deleted** to **Keep them, attached to no one** and save. Delete `Zztest Delete Org` again. | The organization is in the Recycle Bin; on the **Addresses** tab `1 Test Way` is still there, with no account, contact or person account. |
+| 5 | Set the setting back to **Delete them too (restored with the record)**. Create two people `Zztest Merge` and `Zztest Merge2`, give `Zztest Merge2` an address `2 Test Way`, and merge them keeping `Zztest Merge`. | `Zztest Merge` shows `2 Test Way` on its **Addresses** card; it is not in the Recycle Bin. |
 
 **Cleanup:** delete `Zztest Merge` and the address `1 Test Way`; empty them from the Recycle Bin.

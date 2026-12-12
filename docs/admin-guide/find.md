@@ -41,7 +41,7 @@ builder and checks it exactly as if it had been built by hand.
    grants access to a record or field the person could not already see.
 2. Open **Record Finder** from the **Data Manager** tab in the BarnCRM app: choose the
    **Record Finder and Export Records** tile. Record Finder is not in the app's navigation.
-3. Optional: open **BarnCRM Settings**, choose **General**, open **Limits and Retention**, and set **Export row limit**
+3. Optional: open **BarnCRM Settings**, choose **General**, open **Limits and Retention**, and set **Most rows in a Record Finder export**
    (default 50,000). An export stops at this many rows and says so. The limit is a
    convenience stop that keeps a file a size a spreadsheet opens, not a security control: a
    person can still read every record their access allows, in several exports or other tools.
@@ -138,7 +138,7 @@ a value; the operators offered depend on the field:
 - **Fewer rows than a colleague sees.** Record Finder uses each person's own access and sharing. This
   is deliberate; it is not a fault.
 - **The export stopped early.** It reached the export row limit. Narrow the conditions, or ask
-  an admin to raise **Export row limit** (at most 500,000). For a large export, use **Export to
+  an admin to raise **Most rows in a Record Finder export** (at most 500,000). For a large export, use **Export to
   Files** (section 7.5a), which does not depend on your browser. Exports above 500,000 rows
   belong in Data Loader.
 - **Contains on a number.** Numbers offer comparisons, not contains. Use "is at least" and
@@ -232,7 +232,7 @@ for example). You can close the page while it runs.
 
 1. Run the query and press **Export to Files**. The export starts in the background and the
    page shows its progress.
-2. It reads every row the query matches, up to the **Export row limit**, in record ID order,
+2. It reads every row the query matches, up to the **Most rows in a Record Finder export**, in record ID order,
    with your own access, and writes them as CSV in the same format as **Export to CSV**. Columns
    of related records listed under a row (section 7.1's related lists) are not included.
 3. A large export is split into several files of up to 50,000 rows each, every one with the
@@ -299,4 +299,4 @@ the same menu, shown only to people who hold the Bulk Delete Records permission
 | Saved Query | Object | The API name of the object the query reads. |
 | Saved Query | Query | The query document: object, columns, conditions, sort and row count. Written only by Record Finder. |
 | Saved Query | Shared | Whether everyone who uses Record Finder can open it. |
-| BarnCRM Settings, General, Limits and Retention | Export row limit | The most rows one export writes. Default 50,000. |
+| BarnCRM Settings, General, Limits and Retention | Most rows in a Record Finder export | The most rows one export writes. Default 50,000. |

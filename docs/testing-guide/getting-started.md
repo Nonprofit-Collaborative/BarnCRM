@@ -19,7 +19,7 @@ With Fundraising installed Getting Started has six steps; with Core alone it has
 | 3 | As admin, open the **BarnCRM Console** app, **Home**. | A **Getting Started** card, "0 of 6 steps done", with step 1, **Turn On BarnCRM**, open. "Checking that Salesforce accepts BarnCRM's settings saves." shows for a few seconds, then goes. |
 | 4 | Read step 1. | "This step finishes when you click Turn On BarnCRM." A **Show Nonprofit Modules** checkbox, ticked, with a help icon. **What should BarnCRM turn on?** with eight ticked boxes: **Data Manager**, **Duplicate Manager**, **Governance Hub**, **Households**, **Addresses**, **Relationships**, **Affiliations**, **Preferred Email and Phone**, each with a help icon. "You can turn each one on or off later in BarnCRM Settings." There is a **Turn On BarnCRM** button and a **Skip for Now** button, and no **Next**. |
 | 5 | Click **Turn On BarnCRM**. | Step 1 shows **Done** and step 2, **Households**, opens. |
-| 6 | Open **BarnCRM Settings**, **People and Households**. | **Turn on households**, **Turn on relationships**, **Turn on affiliations** and **Turn on preferred email** are ticked, and so is every other **Turn on** switch. |
+| 6 | Open **BarnCRM Settings**, **People and Households**. | **Turn on households**, **Turn on relationships**, **Turn on affiliations** and **Turn on preferred email and phone** are ticked, and so is every other **Turn on** switch. |
 | 7 | Wait a few minutes, then open `Hold Test`. | Hold Test now has a household (the catch-up). |
 | 8 | Open **BarnCRM Settings**, **Modules**. | The **Nonprofit Modules** section lists BarnCRM Fundraising and the other nonprofit modules, with **Show Nonprofit Modules** ticked. |
 | 9 | In Setup, **Scheduled Jobs**. | **BarnCRM Nightly Jobs** is listed. |
@@ -141,7 +141,7 @@ With Fundraising installed Getting Started has six steps; with Core alone it has
 ## T-GS-09: Load Sample Data From the App
 
 **Purpose:** confirm the load runs in the background, reports its counts and sends one notification.
-**Prerequisites:** admin user. Sample data not loaded (after T-GS-08). **Send long job notifications** ticked in **BarnCRM Settings**, **General**.
+**Prerequisites:** admin user. Sample data not loaded (after T-GS-08). **Notify people when their long jobs end** ticked in **BarnCRM Settings**, **General**.
 
 | Step | Action | Expected result |
 |---|---|---|

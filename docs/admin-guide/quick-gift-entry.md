@@ -24,7 +24,7 @@ Nothing to install and no Setup step. Quick Gift Entry arrives with the BarnCRM 
    - **Default fund**: the fund a gift is allocated to when nobody picks one. A new org
      starts with **Uncategorized**, so undesignated gifts are easy to find and designate
      later; choose another fund only if every undesignated gift belongs there.
-   - **Default appeal**: the appeal proposed on a new gift. Leave it empty outside of
+   - **Appeal filled in on Quick Gift Entry**: the appeal proposed on a new gift. Leave it empty outside of
      appeal season, or set it to the appeal you are running right now so that staff do
      not have to pick it every time.
 3. Give your fundraising staff access. In BarnCRM Settings, open **Access** and assign
@@ -76,8 +76,7 @@ pledge, the payment's due date and the amount expected.
 - A payment is marked **suggested** when its due date is within the date window of the gift
   date and its expected amount is within the allowed difference of the amount. These are the
   same two settings gift imports use to match payments: **BarnCRM Settings**, **Data Manager**,
-  **Days either side of a payment's due date** (7 unless you changed it) and **Amount
-  difference allowed** (0, the amounts must be equal).
+  **Due date leeway for imports (days)** (7 unless you changed it) and **Amount leeway for imports** (0, the amounts must be equal).
 - When exactly one payment is suggested, the form chooses it for you and says so under the
   list. Read it before you save, and choose **None** if the gift is not for that payment.
   When two or more are suggested, nothing is chosen: pick the right one yourself.
@@ -190,7 +189,7 @@ refund is its own gift linked to the one it reverses, which is what keeps the to
 honest. Open the original gift and use the refund action.
 
 **Forgetting the appeal at an event.** Gifts with no appeal are not wrong, but they
-disappear from the appeal results Tom reads on the dashboard. Set the **Default appeal**
+disappear from the appeal results Tom reads on the dashboard. Set the **Appeal filled in on Quick Gift Entry**
 in BarnCRM Settings to the appeal you are running before the event starts, and every
 gift entered that evening carries it.
 

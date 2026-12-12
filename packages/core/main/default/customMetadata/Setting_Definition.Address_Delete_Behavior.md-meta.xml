@@ -10,7 +10,7 @@
     <field>Description__c</field>
     <value
       xsi:type="xsd:string"
-    >Choose what happens to the addresses of a household, organization or person when it is deleted. Delete their addresses: they go to the Recycle Bin with it, and come back when it is restored. Each address belongs to one household, organization or person, so no one else's address is touched, and a merge keeps them on the record that stays. Keep their addresses: they stay on file, belonging to nobody.</value>
+    >Choose what happens to the addresses of a household, organization or person when it is deleted. Delete them too (restored with the record): they go to the Recycle Bin with it, and come back when it is restored. Each address belongs to one household, organization or person, so no one else's address is touched, and a merge keeps them on the record that stays. Keep them, attached to no one: they stay on file, belonging to nobody.</value>
   </values>
   <values>
     <field>Help_Line__c</field>

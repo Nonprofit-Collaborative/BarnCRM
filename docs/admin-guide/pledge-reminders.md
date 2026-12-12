@@ -25,13 +25,12 @@ run does anything.
 2. Write your steps (below) and choose your email templates. BarnCRM ships two to start from:
    **BarnCRM: pledge installment coming due** and **BarnCRM: pledge installment overdue**. Edit
    them, or write your own in Salesforce's email template editor.
-3. Back in **BarnCRM Settings**, under **Commitments and Scheduled Payments**, turn on **Send pledge
-   reminders**. Until you do, the Pledge Reminders section says reminders are off.
+3. Back in **BarnCRM Settings**, under **Commitments and Scheduled Payments**, turn on **Allow pledge reminders to be sent**. Until you do, the Pledge Reminders section says reminders are off.
 4. Press **Send Reminders Now** to run once, or turn on **Run every night** in the Pledge
    Reminders section to switch on the Pledge Reminders step of
    [BarnCRM Nightly Jobs](nightly-jobs.md); its row on the **Nightly Jobs** panel is the same
    switch. The step only does
-   anything while **Send pledge reminders** is on, so you can stop reminders at any time by
+   anything while **Allow pledge reminders to be sent** is on, so you can stop reminders at any time by
    clearing that setting.
 
 ## Steps
@@ -110,7 +109,7 @@ again on its own with a fixed reason, so no email row is left Queued.
    Save.
 4. Create a pledge for a donor with an email address, starting seven days ago. Its first
    installment is seven days overdue.
-5. Back in **BarnCRM Settings**, turn on **Send pledge reminders**. Return to the Pledge
+5. Back in **BarnCRM Settings**, turn on **Allow pledge reminders to be sent**. Return to the Pledge
    Reminders section: **Emails** reads 1.
 6. Press **Send Reminders Now**. The log shows one reminder, `Week late`, by email, with its
    status, and the same row is on the **Messages** tab, list view **All Pledge Reminders**. Press the button again:
@@ -128,8 +127,7 @@ the section shows **Template not found** beside the step, and any reminder that 
 marked Failed with that reason rather than sending an empty message. Click **Edit** beside the
 step and choose another template.
 
-**Leaving the nightly run on after turning the setting off.** It does nothing while **Send
-pledge reminders** is off. You can leave it scheduled.
+**Leaving the nightly run on after turning the setting off.** It does nothing while **Allow pledge reminders to be sent** is off. You can leave it scheduled.
 
 **Steps that overlap.** Two steps on the same day: the first by name wins, and the other never
 fires for that installment. Put them on different days.

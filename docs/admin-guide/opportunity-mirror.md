@@ -29,8 +29,7 @@ remembers its Opportunity in its **Opportunity ID**, whichever side came first.
 
 **Extra fields.** To copy more, make a map in the Field Mapper **From** a record of kind **Gift** **To**
 a record of kind **Opportunity** (for example Payment Reference to Description, or a fixed Lead
-Source), and choose it in **BarnCRM Settings**, **Sync with Salesforce Records**, **Opportunity
-Sync Map** (search by its name; it stays chosen when renamed). Each line of the map copies one gift field or a fixed value, with its changes,
+Source), and choose it in **BarnCRM Settings**, **Sync with Salesforce Records**, **Extra fields to copy to Opportunities** (search by its name; it stays chosen when renamed). Each line of the map copies one gift field or a fixed value, with its changes,
 and a change to a gift field the map reads copies the gift again. A map never replaces the
 fields above; lookups, gift fields the person saving cannot read and Opportunity fields they
 cannot edit are left out, and a value the Opportunity field cannot take is left out for that
@@ -51,7 +50,7 @@ the totals agree, the counts are NPSP's own.
 date you set: the donor is the Opportunity's primary contact (or its Account when it has none),
 the amount and date are the Opportunity's, the type is Other, the status Received, and the
 appeal is the one whose Campaign is the Opportunity's Campaign. To make gifts from some kinds of
-Opportunity only, tick their record types under **Opportunity Sync record types** (for
+Opportunity only, tick their record types under **Record types to turn into gifts** (for
 example Donation and Major Gift); with none ticked, every won Opportunity after the start date
 counts. A record type that is later deleted or renamed is named in a Warning in the Error Log.
 An Opportunity without a record type (Salesforce shows it as `Master`) stores no record type
@@ -75,8 +74,8 @@ Opportunity Sync page says so.
 
 1. Give yourself the **Salesforce Records Sync** permission set on the Access page, under Extra
    Permissions: the roles there do not include it.
-2. Open **BarnCRM Settings**, choose **Fundraising**, and set **Opportunity Sync direction**.
-   For **Opportunities to Gifts**, also set **Opportunity Sync start date**: only won Opportunities closed on or after it become gifts; while it says **Not set**, none do.
+2. Open **BarnCRM Settings**, choose **Fundraising**, and set **Opportunity sync direction**.
+   For **Opportunities to Gifts**, also set **Earliest close date to turn into gifts**: only won Opportunities closed on or after it become gifts; while it says **Not set**, none do.
    Until it is set, no Opportunity becomes a gift, so that a switch in an org with years of
    Opportunities does not create, and thank donors for, a gift for every one of them.
 3. Still in **Fundraising**, open **Opportunity Sync** (the row shows only to someone with the
@@ -95,7 +94,7 @@ Opportunity at once. The Error Log has one Warning when such a person creates or
 imports add none, and the nightly run catches them up: every gift without an Opportunity and
 every linked gift changed since the last run.
 
-**Two switches, one of them in charge.** **Opportunity Sync direction** decides what the
+**Two switches, one of them in charge.** **Opportunity sync direction** decides what the
 mirror does. The **Opportunity Sync** row on the Automation page is the switch every BarnCRM automation has: switched off, it stops the copy made when a gift is saved and the runs.
 While automation is paused, or the switch is off, a run does nothing and the Error Log says so
 once: Fundraising's own rules are paused too, and a gift made then would never get its household or
@@ -110,7 +109,7 @@ copied as usual.
 
 Do this as Maria, in an org that has Opportunities, with the sample data loaded.
 
-1. In **BarnCRM Settings**, **Fundraising**, set **Opportunity Sync direction** to **Gifts to
+1. In **BarnCRM Settings**, **Fundraising**, set **Opportunity sync direction** to **Gifts to
    Opportunities** and save.
 2. Open **Opportunity Sync** and click **Run Now**. Wait a minute, then open the
    **Reconciliation** section, choose this year, and click **Compare**. The gift count and total
@@ -138,7 +137,7 @@ cause, then click **Run Now**.
 yours. Edit the gift instead. Fields that are not copied, such as Description, Next Step or your
 own fields, are never touched, unless the Opportunity Sync Map copies them.
 
-**An extra field is not copied.** Check that **Opportunity Sync map** shows the map (a saved
+**An extra field is not copied.** Check that **Extra fields to copy to Opportunities** shows the map (a saved
 step list chosen there copies nothing), that the map is **From** Gift **To**
 Opportunity, that its line names a gift field (not a parent's field) and an Opportunity field
 other than the ones the sync writes itself, and that the person saving can read the gift field

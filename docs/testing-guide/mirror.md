@@ -13,7 +13,7 @@ Before you start: an org from [Before you test](before-you-test.md), with Core a
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | Open **BarnCRM Settings**, **Fundraising**, and open **Campaign Sync**. | The **Campaign Sync** card says `Campaign sync is off. Switch on Copy appeals to Campaigns in the Fundraising section of BarnCRM Settings, then come back to sync your appeals.` No **Sync All Appeals** button shows. |
-| 2 | In **Fundraising**, tick **Copy appeals to campaigns** and save. | The setting saves. |
+| 2 | In **Fundraising**, tick **Keep a Campaign for every appeal** and save. | The setting saves. |
 | 3 | Open **Campaign Sync** again. | `Campaign sync is on. Saving an appeal creates or updates its Campaign.` and `0 of 7 appeals have a Campaign.` **Sync All Appeals** is enabled. |
 | 4 | Click **Sync All Appeals**. | `Sync All Appeals is running in the background. Reload this page in a minute to see new counts. Anything that could not be copied is in the Error Log.` |
 | 5 | Wait a minute and reload the page. | `7 of 7 appeals have a Campaign.` |
@@ -48,9 +48,9 @@ Before you start: an org from [Before you test](before-you-test.md), with Core a
 |---|---|---|
 | 1 | As read-only, open **Fundraising Settings** from the App Launcher. | No **Connections** tab. |
 | 2 | As staff, open **Fundraising Settings**, then the **Connections** tab. | The **Campaign Sync** card shows `You cannot create and edit Campaigns, so appeals you save get no Campaign...` and `Only someone with the Manage BarnCRM Settings permission can sync all appeals.` **Sync All Appeals** is disabled. |
-| 3 | As admin, in **BarnCRM Settings**, **Fundraising**, untick **Copy appeals to campaigns** and save. | The setting saves. |
+| 3 | As admin, in **BarnCRM Settings**, **Fundraising**, untick **Keep a Campaign for every appeal** and save. | The setting saves. |
 | 4 | Change the **Goal** of `Giving Tuesday` to 9,000 and save. Reload its Campaign. | Expected Revenue is still 7,500. Every Campaign is still there. |
-| 5 | Tick **Copy appeals to campaigns** again and save `Giving Tuesday` once more. | The Campaign's Expected Revenue is 9,000. |
+| 5 | Tick **Keep a Campaign for every appeal** again and save `Giving Tuesday` once more. | The Campaign's Expected Revenue is 9,000. |
 
 **Cleanup:** remove the **Salesforce Records Sync** permission set from staff.
 
@@ -62,8 +62,8 @@ Before you start: an org from [Before you test](before-you-test.md), with Core a
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **Fundraising Settings** from the App Launcher, then the **Connections** tab, and read **Opportunity Sync**. | `The Opportunity Sync is off. Choose a direction in BarnCRM Settings, Fundraising, Opportunity Sync direction.` |
-| 2 | In **BarnCRM Settings**, **Fundraising**, set **Opportunity Sync direction** to **Gifts to Opportunities** and save. | The setting saves. |
+| 1 | Open **Fundraising Settings** from the App Launcher, then the **Connections** tab, and read **Opportunity Sync**. | `The Opportunity Sync is off. Choose a direction in BarnCRM Settings, Fundraising, Opportunity sync direction.` |
+| 2 | In **BarnCRM Settings**, **Fundraising**, set **Opportunity sync direction** to **Copy each gift to an Opportunity** and save. | The setting saves. |
 | 3 | Reopen **Opportunity Sync**. | `Direction: Gifts to Opportunities. Every gift in the totals gets a matching Opportunity.`, `The nightly run is not scheduled.` and `No run has completed yet.` |
 | 4 | Click **Run Now**. | `The run has started. Its summary is written to the Error Log when it ends.` |
 | 5 | Wait a minute and reload. | The last run line reads `Last completed run: started <time>. Opportunity Sync run, Gifts to Opportunities: <n> Opportunities created, 0 updated, ...` |
@@ -96,14 +96,14 @@ Before you start: an org from [Before you test](before-you-test.md), with Core a
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | In **Fundraising**, set **Opportunity Sync direction** to **Opportunities to Gifts**, leave **Opportunity Sync start date** empty, save, and open **Opportunity Sync**. | `Direction: Opportunities to Gifts, but no start date is set, so no Opportunity becomes a gift. Set Opportunity Sync start date in BarnCRM Settings.` |
-| 2 | Set **Opportunity Sync start date** to today and save. Reopen the page. | `Direction: Opportunities to Gifts. Won Opportunities closed on or after <today> become gifts.` |
+| 1 | In **Fundraising**, set **Opportunity sync direction** to **Make a gift from each won Opportunity**, leave **Earliest close date to turn into gifts** empty, save, and open **Opportunity Sync**. | `Direction: Opportunities to Gifts, but no start date is set, so no Opportunity becomes a gift. Set Earliest close date to turn into gifts in BarnCRM Settings.` |
+| 2 | Set **Earliest close date to turn into gifts** to today and save. Reopen the page. | `Direction: Opportunities to Gifts. Won Opportunities closed on or after <today> become gifts.` |
 | 3 | Create a won Opportunity of 60, closed today, with Luis Garcia's account and Luis as primary contact. Click **Run Now** and wait a minute. | A gift of 60 appears on Luis Garcia's record. In **Gifts and Their Opportunities** its **Opportunity ID** names that Opportunity. |
 | 4 | Create a won Opportunity of 80 closed last month and click **Run Now**. | No gift of 80 is made. |
 | 5 | Click **Schedule Nightly Run**. | `Next nightly run: <date> 1:30 AM`. The button changes to **Stop Nightly Run**. The sync is now a switched-on step of [BarnCRM Nightly Jobs](../admin-guide/nightly-jobs.md), the one nightly run. |
 | 6 | Click **Stop Nightly Run** (undo). | `The nightly run is not scheduled.` The button changes back to **Schedule Nightly Run**. |
 
-**Cleanup:** set **Opportunity Sync direction** to **Off**; delete the 60 gift and the two Opportunities.
+**Cleanup:** set **Opportunity sync direction** to **Off**; delete the 60 gift and the two Opportunities.
 
 ## T-MIR-07: Opportunity Sync Access
 
@@ -224,7 +224,7 @@ If step 1 answers `donor_not_found`, the API user cannot see contacts: see [Inbo
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | As admin, give yourself the **Salesforce Records Sync** permission set, then open **BarnCRM Settings**, **Fundraising**. | **Gift Transaction Sync direction** shows **Off**, **Gift Transaction Sync paid status** shows `Paid`, and **Gift Transaction Sync start date** is empty with `Not set` under it. |
+| 1 | As admin, give yourself the **Salesforce Records Sync** permission set, then open **BarnCRM Settings**, **Fundraising**. | **Gift Transaction sync** shows **Off**, **Status given to copied Gift Transactions** shows `Paid`, and **Copy gifts dated on or after** is empty with `Not set` under it. |
 | 2 | Open **Gift Transaction Sync** from **Fundraising**. | `This org has no Nonprofit Cloud Gift Transactions you can use, so there is nothing to mirror. ...` No run buttons and no **Reconciliation** section. |
 | 3 | Set the direction to **Gifts to Gift Transactions**, the start date to today, and save. Record a gift of 25 from Luis Garcia on **Quick Gift Entry**. | The gift saves as usual. The page still says the sync is not available, and the **Error Log** has no Gift Transaction Sync entry. |
 | 4 | On the **Gifts** tab, choose **Gifts and Their Gift Transactions**, type `abc` into a gift's **Gift Transaction ID** and save. | Saved: without Gift Transactions nothing is checked. Clear the value again. |
@@ -239,7 +239,7 @@ If step 1 answers `donor_not_found`, the API user cannot see contacts: see [Inbo
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | In **Fundraising**, set **Gift Transaction Sync paid status** to a value that is not a Status of your Gift Transactions, the start date to the first of this month, the direction to **Gifts to Gift Transactions**, and save. Open **Gift Transaction Sync**. | `The Gift Transaction Sync paid status, <value>, is not one of the active Status values ...` **Run Now** is disabled. |
+| 1 | In **Fundraising**, set **Status given to copied Gift Transactions** to a value that is not a Status of your Gift Transactions, the start date to the first of this month, the direction to **Gifts to Gift Transactions**, and save. Open **Gift Transaction Sync**. | `The Status given to copied Gift Transactions, <value>, is not one of the active Status values ...` **Run Now** is disabled. |
 | 2 | Set the paid status back to your paid value (`Paid` in a standard org; in an org with Nonprofit Cloud it is a dropdown of the active Status values, and a saved value Setup has since retired still shows in it) and reopen the page. | `Direction: Gifts to Gift Transactions. Received gifts dated on or after <date> get a matching Gift Transaction with status <value>.` |
 | 3 | On the **Funds** tab, choose **Funds and Their Gift Designations** and paste a Gift Designation's record ID into the default fund's **Gift Designation ID**. | Saved. |
 | 4 | Record a gift of 100 from Luis Garcia on **Quick Gift Entry**, dated today. On the page click **Run Now**, wait a minute and reload. | `Last completed run: started <time>. Gift Transaction Sync run: <n> Gift Transactions created, ...` with at least one designation written. The gift's **Gift Transaction ID** is filled in; that Gift Transaction has Original Amount 100, Transaction Date today and one designation of 100. |
@@ -261,8 +261,8 @@ BarnCRM Nonprofit deployed by `scripts/org/deploy-packages.sh`; admin user.
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | Open **BarnCRM Settings**, **Modules** with **Show Nonprofit Modules** ticked. | **BarnCRM Fundraising** says **Installed**. |
-| 2 | Open **Fundraising**, **Sync with Salesforce Records**. | **Copy appeals to campaigns**, **Opportunity Sync direction**, **Gift Transaction Sync direction** and **Gift Transaction Sync paid status** show their defaults (off, Off, Off, `Paid`). |
-| 3 | Tick **Copy appeals to campaigns** and save. | The save succeeds. Recent changes lists it. |
+| 2 | Open **Fundraising**, **Sync with Salesforce Records**. | **Keep a Campaign for every appeal**, **Opportunity sync direction**, **Gift Transaction sync** and **Status given to copied Gift Transactions** show their defaults (off, Off, Off, `Paid`). |
+| 3 | Tick **Keep a Campaign for every appeal** and save. | The save succeeds. Recent changes lists it. |
 | 4 | Open **Access**, **Extra Permissions**. | **Salesforce Records Sync**, **Accounting Export** and **Inbound Gifts** are offered with the Fundraising sets. |
 | 5 | Give yourself **Salesforce Records Sync** and open **Campaign Sync** from the App Launcher. | The page opens and offers **Sync All Appeals**. |
 | 6 | Open **General**, **Nightly Jobs**. | The Opportunity Sync and Gift Transaction Sync steps are listed with Fundraising's other jobs. |
@@ -272,17 +272,17 @@ BarnCRM Nonprofit deployed by `scripts/org/deploy-packages.sh`; admin user.
 
 ## T-MIR-20: Opportunity Sync Extra Fields Through a Map
 
-**Purpose:** confirm the Opportunity Sync copies extra fields through the map chosen in **Opportunity Sync map**, never replaces its own fields, and that Where Used names the setting. Setup detail: [Opportunity Sync](../admin-guide/opportunity-mirror.md) and [The Field Mapper and Saved Maps](../admin-guide/mapper.md), section 7.
-**Prerequisites:** an org with Opportunities and Fundraising; admin with **Salesforce Records Sync**; **Opportunity Sync direction** set to **Gifts to Opportunities**.
+**Purpose:** confirm the Opportunity Sync copies extra fields through the map chosen in **Extra fields to copy to Opportunities**, never replaces its own fields, and that Where Used names the setting. Setup detail: [Opportunity Sync](../admin-guide/opportunity-mirror.md) and [The Field Mapper and Saved Maps](../admin-guide/mapper.md), section 7.
+**Prerequisites:** an org with Opportunities and Fundraising; admin with **Salesforce Records Sync**; **Opportunity sync direction** set to **Copy each gift to an Opportunity**.
 
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | In **Data Manager**, **Saved Maps**, make a map `Gift extras` **From** a record of kind **Gift** **To** a record of kind **Opportunity**: **Description** gets **Payment Reference** with **All capitals**, **Next Step** **Always Use** `Mirrored`, **Amount** **Always Use** `1`. Save it. | The map saves. |
-| 2 | In **BarnCRM Settings**, **Fundraising**, **Sync with Salesforce Records**, search for `Gift extras` in **Opportunity Sync map**, choose it and save. | The save succeeds. |
+| 2 | In **BarnCRM Settings**, **Fundraising**, **Sync with Salesforce Records**, search for `Gift extras` in **Extra fields to copy to Opportunities**, choose it and save. | The save succeeds. |
 | 3 | Enter a gift of 100 with **Payment Reference** `chk 42`. Open its Opportunity. | **Description** `CHK 42`, **Next Step** `Mirrored`, **Amount** 100 (the map never replaces the sync's own fields). |
 | 4 | Change the gift's **Payment Reference** to `chk 43` and save. | The Opportunity's **Description** becomes `CHK 43`. |
-| 5 | Open **Gift extras** in the Field Mapper and change a line. Before saving, read the Where Used list. | **Opportunity Sync map** is listed as a setting that uses the map. |
-| 6 | In **Saved Maps**, rename **Gift extras** to `Gift extras 2`. Read the confirmation, confirm, then change the gift's **Payment Reference** to `chk 44`. | The confirmation names **Opportunity Sync map**. The setting still shows the map, and the Opportunity's **Description** becomes `CHK 44`. |
-| 7 | Clear **Opportunity Sync map** and save. Enter another gift. | Its Opportunity has no **Next Step**: nothing extra is copied. |
+| 5 | Open **Gift extras** in the Field Mapper and change a line. Before saving, read the Where Used list. | **Extra fields to copy to Opportunities** is listed as a setting that uses the map. |
+| 6 | In **Saved Maps**, rename **Gift extras** to `Gift extras 2`. Read the confirmation, confirm, then change the gift's **Payment Reference** to `chk 44`. | The confirmation names **Extra fields to copy to Opportunities**. The setting still shows the map, and the Opportunity's **Description** becomes `CHK 44`. |
+| 7 | Clear **Extra fields to copy to Opportunities** and save. Enter another gift. | Its Opportunity has no **Next Step**: nothing extra is copied. |
 
-**Cleanup:** delete the gifts, their Opportunities and the **Gift extras 2** map; leave **Opportunity Sync map** empty.
+**Cleanup:** delete the gifts, their Opportunities and the **Gift extras 2** map; leave **Extra fields to copy to Opportunities** empty.

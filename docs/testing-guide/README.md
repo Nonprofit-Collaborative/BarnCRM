@@ -1,6 +1,6 @@
 # BarnCRM Testing Guide
 
-Applies to: BarnCRM main at ada0b080. Pre-release: Beta package versions only, none released; this tracks the newest code on main.
+Applies to: BarnCRM main at 675f7989. Pre-release: Beta package versions only, none released; this tracks the newest code on main.
 
 Manual, step-by-step test scripts for checking a build in a scratch org or sandbox, feature by
 feature. Written for a tester: the project owner or a pilot org admin. Start with
@@ -43,7 +43,7 @@ page, even if that puts it out of reading order.
 | [Browser workflow tests](browser-workflow-tests.md) | | | The automated journeys in `e2e/workflows/`: how to run them, what each covers, what is skipped and why, and what a failed cleanup leaves behind |
 | [Installing](installing.md) | INST | 5 | The install pre-check (edition, Apex, labels, objects, name collisions, test fit), the production test list, the release destructive manifest, the package upgrade test plan, and checks by hand after a real package upgrade |
 | [People and households](people-and-households.md) | HH | 22 | Households, members, naming and greetings, merge and split, preferred phone, interactions, record pages, record types, adopting NPSP households, date rules |
-| [Addresses](addresses.md) | ADDR | 21 | Address records, primary address, the Address Updates setting, Move the Household Here and Give This Address to Members, seasonal addresses and the nightly swap, address history (status, dates, former addresses, undeliverable), Address Card Fields and the addresses of deleted records |
+| [Addresses](addresses.md) | ADDR | 21 | Address records, primary address, the When one person's address changes setting, Move the Household Here and Give This Address to Members, seasonal addresses and the nightly swap, address history (status, dates, former addresses, undeliverable), Address Card Fields and the addresses of deleted records |
 | [Relationships and affiliations](relationships-and-affiliations.md) | REL | 13 | Two-sided relationships, affiliations, primary affiliation, turning shipped types off, hiding while off |
 | [Apps and Navigation](apps-and-navigation.md) | APP | 18 | The nine BarnCRM console apps, who sees each, their tabs, module pages in them, full list views behind the Households and Organizations tabs, the Account Tabs setting, every module app opening on its home |
 | [Settings and Module Manager](settings-and-module-manager.md) | SET | 37 | BarnCRM Settings console, help lines and settings shown only when they apply, Access, Module Manager and Show Nonprofit Modules, automation control, the Automation Control tab, home page, organization address, values from Setup, the overlapping apps note, People and Households and boxes, the Limits and Retention box, keeping a shown default, blank text settings, Finish Setup, save cues, Health, Error Log and Automation links, narrow screens, name pattern parts |
@@ -60,7 +60,7 @@ page, even if that puts it out of reading order.
 | [Erase a person](erase-a-person.md) | ERASE | 8 | Person erasure, preview, permission |
 | [Fundraising: gifts, funds and batches](giving-gifts-funds-batches.md) | GIFT | 26 | Funds, gifts, Quick Gift Entry, in-kind, appeals, gift batches, closed periods, gift import (with the gift templates for other CRMs), splitting a gift across funds, gift and commitment page tabs, Giving at a Glance, stock, planned and donor-advised fund gift details, the Quick Gift Entry donor panel, NPSP funds, levels, recurring donations and engagement plans kit with its parity report, online donation pages |
 | [Fundraising: commitments](giving-commitments.md) | COM | 11 | Pledges, recurring gifts, payments, nightly jobs, pledge reminders |
-| [Fundraising: asks](giving-asks.md) | ASK | 10 | Ask stages, the Ask Pipeline board, moving and closing asks, gifts and pledges from won asks, reopening (board and ask page), history, read only access, the donor's Next Ask Date from open asks, a person account as one donor |
+| [Fundraising: asks](giving-asks.md) | ASK | 10 | Ask Pipeline stages, in order, the Ask Pipeline board, moving and closing asks, gifts and pledges from won asks, reopening (board and ask page), history, read only access, the donor's Next Ask Date from open asks, a person account as one donor |
 | [Fundraising: soft credits, tributes and matching](giving-soft-credits-tributes-matching.md) | CRED | 11 | Soft credits, tributes, matching gifts |
 | [Fundraising: receipts and thank-yous](giving-receipts-and-acknowledgments.md) | RCPT | 16 | Receipts, year-end statements, void and reissue, receipt lock, thank-yous, one-step gift and plan actions, runs in Job History |
 | [Fundraising: ask cadence](giving-ask-cadence.md) | ASK | 2 | Next Ask Date, nightly reminder task, Who Is Due list |

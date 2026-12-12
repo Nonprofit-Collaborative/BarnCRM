@@ -60,7 +60,7 @@ record type keeps working.
 |---|---|
 | How people belong to a household (the simple way, one household per person, or the flexible way, more than one household with the history of who belonged when) | The simple way. Until somebody chooses, the console shows **One household per person (simple)** as selected, and saving other settings leaves it that way |
 | Create households automatically | On |
-| Delete empty households | Off |
+| Delete households left empty by a move | Off |
 | Keep households of deleted people | Off, so the nightly tidy-up runs ("I deleted the last person" under Common Mistakes) |
 
 4. Click **Save**. The change applies to the next record anyone saves.
@@ -99,7 +99,7 @@ Maria does this from the sample data.
    no longer mention Wei.
 8. Back on the Members panel, use **Move to Another Household** on Maria and move her to
    any other household. Return to the first household: it is still there, with nobody in
-   it and a member count of 0, because **Delete empty households** ships off. It keeps the
+   it and a member count of 0, because **Delete households left empty by a move** ships off. It keeps the
    name and greetings it had last, so a report still shows which family it was. Switch that
    setting on in BarnCRM Settings if you would rather it were removed, and the next household
    left empty is.
@@ -157,7 +157,7 @@ The Households and Organizations tabs open the standard Account list page with t
 **My Households** and **My Organizations**. Build more lists in Salesforce as usual.
 
 **"We would rather use the standard Accounts tab."**
-Set **Account tabs** on **General** in BarnCRM Settings: see
+Set **Tab people use for organizations** on **General** in BarnCRM Settings: see
 [Account Tabs](barncrm-settings.md#account-tabs). The Households tab stays with every
 BarnCRM role.
 
@@ -189,7 +189,7 @@ Org Checkup reports household members it cannot see, switch back to the way of b
 records were made in.
 
 **"A household with nobody in it was not deleted."**
-**Delete empty households** removes a household when the last person moves out, with two
+**Delete households left empty by a move** removes a household when the last person moves out, with two
 exceptions, both on purpose:
 
 - A household that still has gifts or other records credited to it (with Fundraising, its

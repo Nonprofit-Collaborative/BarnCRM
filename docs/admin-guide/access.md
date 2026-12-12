@@ -303,7 +303,7 @@ Every BarnCRM role shows the BarnCRM app and the Households tab, and BarnCRM Adm
 BarnCRM Admin Console. A tool's tab shows even while the tool is turned off in BarnCRM Settings:
 its page then says the tool is off and that an administrator can turn it on there.
 
-The one tab BarnCRM gives itself is the account tab the **Account tabs** setting chooses (see
+The one tab BarnCRM gives itself is the account tab the **Tab people use for organizations** setting chooses (see
 [BarnCRM Settings](barncrm-settings.md#account-tabs)). Its two sets are never listed on this
 page, grant nothing but the tab, and need nobody to hold Assign Permission Sets.
 

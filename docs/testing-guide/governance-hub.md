@@ -203,7 +203,7 @@ hidden while off.
 ## T-CH-14: Data Subject Requests and the Erasure Link
 
 **Purpose:** confirm a data subject request is reminded once, shows on Governance Hub Home and is linked to Core's erasure.
-**Prerequisites:** admin; a staff user; a test Contact you may erase. **Send Governance Hub reminders** and **Data protection (GDPR)** on.
+**Prerequisites:** admin; a staff user; a test Contact you may erase. **Send Governance Hub reminders** and **Track data protection (GDPR) records** on.
 
 | Step | Action | Expected result |
 |---|---|---|
@@ -223,7 +223,7 @@ hidden while off.
 ## T-CH-15: Breaches and DPIA Reviews
 
 **Purpose:** confirm the breach log's 72-hour deadline and reminders, and DPIA review reminders.
-**Prerequisites:** admin. **Send Governance Hub reminders** and **Data protection (GDPR)** on.
+**Prerequisites:** admin. **Send Governance Hub reminders** and **Track data protection (GDPR) records** on.
 
 | Step | Action | Expected result |
 |---|---|---|
@@ -295,15 +295,15 @@ Governance Hub not yet turned on.
 
 ## T-CH-19: Data Protection Setting
 
-**Purpose:** confirm the data protection lists and reminders show only with Data protection (GDPR) on.
+**Purpose:** confirm the data protection lists and reminders show only with Track data protection (GDPR) records on.
 **Prerequisites:** admin; Governance Hub on; **Send Governance Hub reminders** on; an open data subject request due in 10 days and a breach judged a risk, both owned by the admin.
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open BarnCRM Settings, **Governance Hub**. | **Data protection (GDPR)** shows, off. |
+| 1 | Open BarnCRM Settings, **Governance Hub**. | **Track data protection (GDPR) records** shows, off. |
 | 2 | Open Governance Hub Home. | **Records** tiles only; no **Data Protection** tiles or section. |
 | 3 | On Nightly Jobs, run **Governance Hub reminders** now. | No bell for the request or the breach. |
-| 4 | Turn **Data protection (GDPR)** on, save, and reload Governance Hub Home. | **Data Protection** tiles for Processing Activities, Data Subject Requests and Data Breaches; the **Data Protection** section lists the request and the breach. |
+| 4 | Turn **Track data protection (GDPR) records** on, save, and reload Governance Hub Home. | **Data Protection** tiles for Processing Activities, Data Subject Requests and Data Breaches; the **Data Protection** section lists the request and the breach. |
 | 5 | Click the **Data Subject Requests** tile. | The Data Subject Requests list opens. |
 | 6 | Run **Governance Hub reminders** again. | One bell for the request and one for the breach (unless the breach rang when logged). |
 

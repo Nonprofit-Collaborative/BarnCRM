@@ -10,7 +10,7 @@
     <field>Description__c</field>
     <value
       xsi:type="xsd:string"
-    >Which tab people with a BarnCRM role see for organizations. Organizations Tab shows the Organizations tab. Accounts Tab (Standard) shows Salesforce's own Accounts tab instead, whose list view menu already holds Households, My Households, Organizations and My Organizations. Both shows the two. The Households tab comes with every BarnCRM role whatever you choose. A person whose profile already shows the Accounts tab keeps it whatever you choose: only the profile can hide it.</value>
+    >Which tab people with a BarnCRM role see for organizations. Organizations tab shows the Organizations tab. Salesforce Accounts tab instead shows Salesforce's own Accounts tab, whose list view menu already holds Households, My Households, Organizations and My Organizations. Both tabs shows the two. The Households tab comes with every BarnCRM role whatever you choose. A person whose profile already shows the Accounts tab keeps it whatever you choose: only the profile can hide it.</value>
   </values>
   <values>
     <field>Help_Line__c</field>

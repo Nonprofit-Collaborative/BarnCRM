@@ -1,6 +1,6 @@
 # Admin Guide
 
-Applies to: BarnCRM main at ada0b080. Pre-release: Beta package versions only, none released; this tracks the newest code on main. The page list is in the [Index](#index).
+Applies to: BarnCRM main at 675f7989. Pre-release: Beta package versions only, none released; this tracks the newest code on main. The page list is in the [Index](#index).
 
 > **Not for production orgs:** BarnCRM is in Beta. We do not recommend installing Beta versions in a production Salesforce org. Use a sandbox, a free Developer Edition org or a scratch org.
 
@@ -106,7 +106,7 @@ The Package column says what has to be installed for the page to apply. BarnCRM 
 | Module Manager | [module-manager.md](module-manager.md) | Core |
 | Migration Assistant: its tab, kits from another app in the same org, ordered steps, verification, undo, retire checklist, when you are done | [migration-assistant.md](migration-assistant.md) | BarnCRM Admin and Data Management, kits in modules |
 | BarnCRM Settings console | [barncrm-settings.md](barncrm-settings.md) | Core |
-| Custom metadata (CMDT Manager) | [custom-metadata.md](custom-metadata.md) | Core |
+| Lists You Can Add To (custom metadata) | [custom-metadata.md](custom-metadata.md) | Core |
 | Access | [access.md](access.md) | Core (the Fundraising Staff role comes with Fundraising) |
 | Automatic access | [automatic-access.md](automatic-access.md) | Core, with policies for Fundraising |
 | Troubleshooting: what you see, why and how to fix it, starting with a role that cannot reach people or households | [troubleshooting.md](troubleshooting.md) | Every package |

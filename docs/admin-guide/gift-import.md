@@ -24,9 +24,9 @@ every gift row is rejected, in the preview too, saying so.
 Two settings decide how donation matching behaves when a template does not say:
 
 1. Open **BarnCRM Settings** and choose **Data Manager**.
-2. **Days either side of a payment's due date** is 7. A gift dated within 7 days of a
+2. **Due date leeway for imports (days)** is 7. A gift dated within 7 days of a
    scheduled payment can match it.
-3. **Amount difference allowed** is 0: a gift matches a payment only for exactly the amount
+3. **Amount leeway for imports** is 0: a gift matches a payment only for exactly the amount
    expected. Raise it (for example to 1.00) if a processor's rounding means amounts are
    sometimes a few cents out.
 

@@ -1,9 +1,9 @@
-# Custom Metadata
+# Lists You Can Add To
 
 ## What It Does
 
 Some of the lists BarnCRM works from are kept as custom metadata, the part of Salesforce
-that travels with the app. The **Custom Metadata** page in BarnCRM Settings lets you add
+that travels with the app. The **Lists You Can Add To** page in BarnCRM Settings lets you add
 your own entries to the lists that are meant to be extended, change them, and archive them,
 without opening Salesforce Setup.
 
@@ -14,7 +14,7 @@ sides in step for them the same way it does for its own.
 
 The second list is **Merge Rules**: which value wins, field by field, when auto-merge merges
 two people (see [Duplicates](duplicates.md#merge-rules)). BarnCRM ships none; a field with no
-rule follows the **Merge rule for other fields** setting.
+rule follows the **Auto-merge: which value a field keeps** setting.
 
 The third list is **History Fields**: the fields whose changes Field History keeps, each as
 `Object.Field` (see [Field History](field-history.md)). BarnCRM ships none.
@@ -49,7 +49,7 @@ entry changes the org's metadata.
    via Apex in Setup (Apex Settings), then save again. The Error Log has details." Where
    BarnCRM was deployed as source, the setting is not needed.
 3. Open the **BarnCRM Admin Console** app, click **BarnCRM Settings**, choose **General**, and scroll to
-   **Custom Metadata**.
+   **Lists You Can Add To**.
 
 A relationship type also has to be a choice in the **Type** list on a relationship, and
 adding a choice to that list is done in Setup (Object Manager, Relationship, Fields, Type).
@@ -65,7 +65,7 @@ them.
 
 1. In Setup, open **Object Manager**, **Relationship**, **Fields & Relationships**,
    **Type**, and add two values: `Mentor` and `Mentee`. Save.
-2. Open **BarnCRM Settings**, **General**, **Custom Metadata**. Under **Relationship
+2. Open **BarnCRM Settings**, **General**, **Lists You Can Add To**. Under **Relationship
    types** you see two tables. **Added by Your Organization** is empty. **Shipped with
    BarnCRM** lists the eleven types; each one's menu offers only **Turn Off**.
 3. Click **Add**. Fill in:
@@ -82,7 +82,7 @@ them.
 5. Open a person, add a relationship of type **Mentor** to someone else, and save. Open
    the other person: their card reads **Mentee**. Before step 3 it would have read
    **Other**.
-6. Back on the Custom Metadata page, open the menu at the end of the Mentee row and choose
+6. Back on the Lists You Can Add To page, open the menu at the end of the Mentee row and choose
    **Archive**. Once it says "Saved", the row's status is **Archived** and BarnCRM stops
    using it: a new Mentee relationship gets **Other** on the other side. Choose
    **Restore** from the same menu to bring it back.
@@ -120,7 +120,7 @@ them.
 If your organization never uses a type BarnCRM ships, for example **Grandparent** and
 **Grandchild**, turn it off so nobody picks it by mistake.
 
-1. Open **BarnCRM Settings**, **General**, **Custom Metadata**.
+1. Open **BarnCRM Settings**, **General**, **Lists You Can Add To**.
 2. Under **Relationship types**, in **Shipped with BarnCRM**, open the menu at the end of
    the row and choose **Turn Off**. The change is saved at once, with no wait: the page says
    "Grandparent is turned off. It is no longer offered for new relationships, and the ones

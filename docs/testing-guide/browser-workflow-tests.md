@@ -29,8 +29,7 @@ Once per org, before the first run, give the test user what an admin gives staff
 - **Campaign Sync and the Opportunity Sync.** Assign the permission set Salesforce Records Sync
   (`Salesforce_Records_Sync`, which shows Campaign Sync and Opportunity Sync in the Connections
   section of Fundraising Settings), then
-  in BarnCRM Settings, Fundraising, turn on Copy appeals to campaigns and set Opportunity Sync
-  direction to Gifts to Opportunities. Without these, the two Mirror tests skip.
+  in BarnCRM Settings, Fundraising, turn on Keep a Campaign for every appeal and set Opportunity sync direction to Gifts to Opportunities. Without these, the two Mirror tests skip.
 
 The receipt test fills in Organization legal name (BarnCRM Settings, Organization) when it is
 blank, because a receipt states who issued it, and empties it again afterwards.
@@ -82,7 +81,7 @@ Only point it at a scratch or test org: the tests create, change and delete reco
 | | Import Files and Undo | Data Manager, Import Files: a zip made in the test (a manifest and one text file for the test person), Dry Run, Load; one file on the person; Undo from Recent loads; the file is gone. |
 | `giving.spec.js` | Gift batch | A batch with a control total; two lines (Add Line, donor picker, amount), Save, Create Gifts; two gifts for the total. |
 | | Issue a receipt | Issue Receipt on a gift; the receipt row and number. |
-| | Letter thank-yous | Send thank-yous on, a letter rule matching only the test gift's amount; Download Letters to Merge, Mark as Sent; the gift reads Acknowledged. |
+| | Letter thank-yous | Queue new gifts for thank-yous on, a letter rule matching only the test gift's amount; Download Letters to Merge, Mark as Sent; the gift reads Acknowledged. |
 | | Quick Gift Entry | The Quick Gift Entry utility in BarnCRM Fundraising: donor, amount typed, Check, Save; one gift of 42. |
 | | Close an ask as won | Ask Pipeline card menu, Close Ask, Won with a gift (the defaults), Check, Save; the ask is Won and holds a gift of its amount. |
 | | New Commitment | New on Commitments: donor, a 1,200 pledge in 4 monthly payments from today; the preview shows the payments before saving; Save opens the commitment. |
@@ -99,7 +98,7 @@ Only point it at a scratch or test org: the tests create, change and delete reco
 | `memberships.spec.js` | Renew | Renew on a current membership; a new term from the day after the old one ends, opened on the page. |
 | `scholarships.spec.js` | New award program | New Award Program on Scholarships Home; the program saved as a Scholarship. |
 | `projects.spec.js` | Project from a template | Projects Home, the Salesforce Implementation template, a name, Create; a Planned project with its phases. |
-| | Timesheet | Approve time and expenses on (put back after); Timesheet, Add Row for the test's project, hours typed on two days, Save; two time entries. |
+| | Timesheet | Approve timesheets before time counts on (put back after); Timesheet, Add Row for the test's project, hours typed on two days, Save; two time entries. |
 | `governance-hub.spec.js` | Publish a policy | Publish on a draft policy; Active, version 1, an effective date. |
 | `payments.spec.js` | Payments Setup | Test mode shown; Schedule Processing pressed if processing is not scheduled; scheduled. |
 | `portal-builder.spec.js` | New portal | New Portal on Portal Builder Home; saved Inactive and listed on the home page. |
@@ -111,8 +110,8 @@ Only point it at a scratch or test org: the tests create, change and delete reco
 | `org-optimizer.spec.js` | Org Checkup | Run Org Checkup (or Run Again); findings in groups; reopened, the page shows the last run's time. |
 | | Field Usage | Field Usage section, Contact: the fields are counted; Save; the counts saved as snapshots (deleted after). |
 | `address-verification.spec.js` | An address waits as Unverified | Address Verification Setup shows Smarty Not connected and Verify Waiting Addresses unavailable; an address saved on a household reads Unverified. |
-| `mirror.spec.js` | Campaign Sync | Copy appeals to campaigns on; Campaign Sync, in the Connections section of Fundraising Settings, says it is on; a new appeal gets its Campaign. Skipped when the org has no Campaign Sync. |
-| | Opportunity Sync | Opportunity Sync direction Gifts to Opportunities; Opportunity Sync, in the same section, shows the direction; a new gift gets a won Opportunity for its amount. |
+| `mirror.spec.js` | Campaign Sync | Keep a Campaign for every appeal on; Campaign Sync, in the Connections section of Fundraising Settings, says it is on; a new appeal gets its Campaign. Skipped when the org has no Campaign Sync. |
+| | Opportunity Sync | Opportunity sync direction Gifts to Opportunities; Opportunity Sync, in the same section, shows the direction; a new gift gets a won Opportunity for its amount. |
 
 ## Job History Tests
 
@@ -157,7 +156,7 @@ whose name or last name holds the marker. The things a test can leave behind:
 | Change a setting | Days to keep Error Log entries at 364 or 365 instead of its value before |
 | Gift batch | The batch, its lines and its two gifts (a batch whose gifts were created may refuse deletion) |
 | Issue a receipt | The receipt, its PDF and the gift (a receipted gift is locked); Organization legal name left as `Zze2e Test Nonprofit` when it was blank |
-| Letter thank-yous, Job History thank-you run | The letter rule (named with the marker), the gift, its thank-you, the run and its letter file; Send thank-yous left on |
+| Letter thank-yous, Job History thank-you run | The letter rule (named with the marker), the gift, its thank-you, the run and its letter file; Queue new gifts for thank-yous left on |
 | Job History statement run | The run row (a 2001 run with no statements) |
 | Volunteers | The job (named with the marker), its shift and the sign-up |
 | Form Builder | The form (named with the marker), its version and the submission |
@@ -169,7 +168,7 @@ whose name or last name holds the marker. The things a test can leave behind:
 | New Commitment | The commitment and its payments |
 | Stewardship plan template | The template named with the marker and its step |
 | Field Usage | Contact counts saved during the test |
-| Timesheet | The project and its time entries; Approve time and expenses left on |
+| Timesheet | The project and its time entries; Approve timesheets before time counts left on |
 | Funders | The grant and the funder organization `<marker> Foundation` |
 | Memberships | The level, both terms |
 | Scholarships, Portal Builder | The award program or portal, named with the marker |

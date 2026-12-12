@@ -376,7 +376,7 @@ online** in the Events settings; it ships off.
   saved as **Pending Payment** with **Payment Status** Unpaid. Its people are Registered, so their
   seats are held. Within a minute or two BarnCRM asks your processor for a secure checkout page,
   saves its address on the registration (**Payment Link**, Payment Status **Link Sent**) and emails
-  it to the registrant with the **Payment link email template** (`BarnCRM_Event_Payment_Link`,
+  it to the registrant with the **Payment link email template name** (`BarnCRM_Event_Payment_Link`,
   in the BarnCRM Events folder; keep `{!Event_Registration__c.Payment_Link__c}` in a template of
   your own). Promo codes are already applied to the amount.
 - **From the Registrations tab.** **Send Payment Link** in a registration's menu emails a new link
@@ -444,7 +444,7 @@ otherwise the page says registration is not taken online. Answers get the public
 as for any public form, so people are matched, never duplicated, and seats, codes and the
 waitlist apply exactly as on the Registrations tab.
 
-**Paid tickets.** A ticket with a price shows the price and the **Public page payment note**
+**Paid tickets.** A ticket with a price shows the price and the **Payment note on public event pages**
 setting (default "Pay at the door or by arrangement with us."); a free ticket shows Free. The
 registration records the amount owed. With **Take payment online** on and Payments ready, the
 note says instead that a secure payment link is emailed after registering (see Paid Registration).
@@ -631,16 +631,16 @@ takes effect:
 |---|---|---|---|
 | Send event reminders | Off | At the next 7:30 AM run | [Reminders, Follow-Ups and No-Shows](#reminders-follow-ups-and-no-shows) |
 | Days before an event to remind | 2 | At the next 7:30 AM run | [Reminders, Follow-Ups and No-Shows](#reminders-follow-ups-and-no-shows) |
-| Reminder email template | BarnCRM_Event_Reminder | At the next 7:30 AM run | [Reminders, Follow-Ups and No-Shows](#reminders-follow-ups-and-no-shows) |
-| Send follow-ups | Off | At the next 7:30 AM run | [Reminders, Follow-Ups and No-Shows](#reminders-follow-ups-and-no-shows) |
-| Follow-up email template | BarnCRM_Event_Follow_Up | At the next 7:30 AM run | [Reminders, Follow-Ups and No-Shows](#reminders-follow-ups-and-no-shows) |
-| Survey email template | BarnCRM_Event_Survey | At the next 7:30 AM run | [Post-Event Survey](#post-event-survey) |
-| Mark no-shows | Off | At the next 7:30 AM run | [Reminders, Follow-Ups and No-Shows](#reminders-follow-ups-and-no-shows) |
-| Accepted speaker notice template | BarnCRM_Speaker_Accepted (also when blank) | At the next decision | [Call for Speakers](#call-for-speakers) |
-| Declined speaker notice template | BarnCRM_Speaker_Declined (also when blank) | At the next decision | [Call for Speakers](#call-for-speakers) |
-| Public page payment note | Pay at the door or by arrangement with us. | At once; shown while payment is not taken online | [Public Event Page](#public-event-page) |
+| Reminder email template name | BarnCRM_Event_Reminder | At the next 7:30 AM run | [Reminders, Follow-Ups and No-Shows](#reminders-follow-ups-and-no-shows) |
+| Email attendees after the event | Off | At the next 7:30 AM run | [Reminders, Follow-Ups and No-Shows](#reminders-follow-ups-and-no-shows) |
+| Follow-up email template name | BarnCRM_Event_Follow_Up | At the next 7:30 AM run | [Reminders, Follow-Ups and No-Shows](#reminders-follow-ups-and-no-shows) |
+| Survey follow-up template name | BarnCRM_Event_Survey | At the next 7:30 AM run | [Post-Event Survey](#post-event-survey) |
+| Mark no-shows after each event | Off | At the next 7:30 AM run | [Reminders, Follow-Ups and No-Shows](#reminders-follow-ups-and-no-shows) |
+| Speaker accepted email template name | BarnCRM_Speaker_Accepted (also when blank) | At the next decision | [Call for Speakers](#call-for-speakers) |
+| Speaker declined email template name | BarnCRM_Speaker_Declined (also when blank) | At the next decision | [Call for Speakers](#call-for-speakers) |
+| Payment note on public event pages | Pay at the door or by arrangement with us. | At once; shown while payment is not taken online | [Public Event Page](#public-event-page) |
 | Take payment online | Off | At the next registration | [Paid Registration](#paid-registration) |
-| Payment link email template | BarnCRM_Event_Payment_Link | At the next link | [Paid Registration](#paid-registration) |
+| Payment link email template name | BarnCRM_Event_Payment_Link | At the next link | [Paid Registration](#paid-registration) |
 
 ## Reminders, Follow-Ups and No-Shows
 
@@ -680,16 +680,15 @@ thank-you.
    the answers belong to the attendee whose link was used.
 2. On the event's **Details** tab, in **Post-Event Survey**, choose the form in **Survey Form**
    and click **Save**. **No Survey** clears it. Only published public forms are listed.
-3. Turn on **Send follow-ups** in the Events settings.
+3. Turn on **Email attendees after the event** in the Events settings.
 
 When the 7:30 AM run sends the follow-up to each person marked **Attended** (within seven days
-after the event), the email is the **Survey email template** (`BarnCRM_Event_Survey`, in the
+after the event), the email is the **Survey follow-up template name** (`BarnCRM_Event_Survey`, in the
 BarnCRM Events email folder) instead of the plain follow-up, and it carries that person's own
 link as `{!Event_Attendee__c.Survey_Link__c}`; keep that merge field in a template of your own.
 An event without a survey, or an org whose Site cannot be found, sends the plain follow-up.
 The link opens the form on your Site tied to that attendee, so each answer is stored with the
-attendee and event. Answering again replaces the earlier answers. The link works for **Days a
-personal link works** in the Form Builder settings (default 30), then shows a kind note that it has
+attendee and event. Answering again replaces the earlier answers. The link works for **Days a personal form link works** in the Form Builder settings (default 30), then shows a kind note that it has
 expired (see the Form Builder guide, Personal Links Expire).
 
 **Results.** The same section shows how many answered and the response rate (of those sent a
@@ -734,7 +733,7 @@ is left alone.
 
 **`No attendee on this event matches that code.`** The ticket code is from another event or is mistyped. Search by name instead.
 
-**Reminders or follow-ups never go out.** All three email settings ship off, and a template name that matches no template sends nothing and writes a Warning in the **Error Log**. Turn on **Send event reminders** or **Send follow-ups** in BarnCRM Settings, **Events**, and check the template name.
+**Reminders or follow-ups never go out.** All three email settings ship off, and a template name that matches no template sends nothing and writes a Warning in the **Error Log**. Turn on **Send event reminders** or **Email attendees after the event** in BarnCRM Settings, **Events**, and check the template name.
 
 ## Events at a Glance
 

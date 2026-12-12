@@ -69,7 +69,7 @@ private class ProjectTimesheetControllerTest {
 				saveWeek(new List<ProjectTimesheetController.Cell>{ cell(project.Id, Date.today(), 1) });
 				Assert.fail('Saving is refused while off');
 			} catch (AuraHandledException refused) {
-				Assert.isTrue(refused.getMessage().contains('Approve time and expenses'), refused.getMessage());
+				Assert.isTrue(refused.getMessage().contains('Approve timesheets before time counts'), refused.getMessage());
 			}
 			Assert.areEqual(1, [SELECT COUNT() FROM Time_Entry__c WITH SYSTEM_MODE], 'Nothing was added');
 		}

@@ -118,14 +118,14 @@ household and an organization owned by that user.
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | As admin, open **BarnCRM Settings**, **General**. | An **Account tabs** row shows **Organization and Household Tabs** with its help, and the choices **Organization and Household Tabs**, **Accounts Tab (Standard)** and **Both: Organization, Household and Accounts Tabs**. |
+| 1 | As admin, open **BarnCRM Settings**, **General**. | The **Tab people use for organizations** row shows **Organizations tab** with its help, and the choices **Organizations tab**, **Salesforce Accounts tab instead** and **Both tabs**. |
 | 2 | As staff, open **BarnCRM Console**. | **Households** and **Organizations** show; **Accounts** does not. |
-| 3 | As admin, choose **Accounts Tab (Standard)** and **Save**. Wait a minute. | "Your settings are saved." **Recent changes** shows the change. |
+| 3 | As admin, choose **Salesforce Accounts tab instead** and **Save**. Wait a minute. | "Your settings are saved." **Recent changes** shows the change. |
 | 4 | As staff, reload **BarnCRM Console** and **BarnCRM Fundraising**. | In **BarnCRM Console**, **Accounts** shows after **Contacts**; **Households** and **Organizations** are gone from it and the App Launcher. In **Accounts**, the list view menu holds **Households**, **My Households**, **Organizations** and **My Organizations**. |
 | 5 | As admin, choose **Both** and save; wait a minute; as staff, reload. | **Households**, **Organizations** and **Accounts** all show. |
-| 6 | As admin, choose **Organization and Household Tabs** and save; wait; as staff, reload. | Back to step 2: no **Accounts** tab. |
+| 6 | As admin, choose **Organizations tab** and save; wait; as staff, reload. | Back to step 2: no **Accounts** tab. |
 
-**Cleanup:** leave **Account tabs** on **Organization and Household Tabs**.
+**Cleanup:** leave **Tab people use for organizations** on **Organizations tab**.
 
 ## The Module Apps and Hosted Pages (T-APP-08 to T-APP-15, T-APP-18)
 

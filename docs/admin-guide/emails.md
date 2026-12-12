@@ -18,7 +18,7 @@ right address without anybody having to remember which one it was.
 There is nothing to set up in Salesforce Setup. The three email boxes and the choice arrive
 with Core and are on the person's page as soon as it is installed. The copying belongs to the
 **Preferred Email** feature, which on a new install is off until you turn it on: tick
-**Turn on preferred email** in **BarnCRM Settings**, **People and Households**, and save (or
+**Turn on preferred email and phone** in **BarnCRM Settings**, **People and Households**, and save (or
 leave it ticked in Turn On BarnCRM); untick it to turn it off again. See
 [BarnCRM Settings](barncrm-settings.md#turn-on-switches).
 

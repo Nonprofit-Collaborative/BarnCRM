@@ -93,7 +93,7 @@
     "Forms_Public_Busy": "This form has had a lot of answers in the last hour. Try again later.",
     "Forms_Public_Closed": "This form isn't open right now.",
     "Forms_Public_ContextNotAttached": "This public submission names a record that doesn't use this form, so nothing was written. Check the link the person used.",
-    "Forms_Public_EmailCapReached": "Your public forms reached their limit of {0} save-for-later emails in an hour, so visitors who asked for a link were told the form is busy. If your forms are this busy, raise Visitor emails an hour in BarnCRM Settings, Forms.",
+    "Forms_Public_EmailCapReached": "Your public forms reached their limit of {0} save-for-later emails in an hour, so visitors who asked for a link were told the form is busy. If your forms are this busy, raise Save-for-later emails per hour in BarnCRM Settings, Forms.",
     "Forms_Public_EmailLimitReached": "Your org has used its daily email limit, so visitors who asked for a save-for-later link were told the form is busy. Other email sent by Salesforce may fail today too. The limit resets each day.",
     "Forms_Public_Expired": "This page has been open too long. Reload it and send your answers again.",
     "Forms_Public_Failed": "Your answers could not be sent. Try again in a few minutes.",

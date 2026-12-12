@@ -223,7 +223,7 @@
     "Core_BackupSets_WeeklyOn": "Weekly on {0}",
     "Core_BackupSets_Weekday": "Day of the Week",
     "Core_BackupSets_Intro": "Save the records of a saved Record Finder query to files in Files when you choose, or on a schedule. Every field you can see is saved, and no record is changed or deleted.",
-    "Core_BackupSets_Limit": "Each run saves at most {0} records (Export row limit, BarnCRM Settings, General, Limits and Retention).",
+    "Core_BackupSets_Limit": "Each run saves at most {0} records (Most rows in a Record Finder export, BarnCRM Settings, General, Limits and Retention).",
     "Core_BackupSets_LogFailed": "The file could not be saved, or the query could not run. Nothing was changed.",
     "Core_BackupSets_LogFull": "The set may hold more records than were saved: the run stopped at the export row limit.",
     "Core_BackupSets_LogRemoved": "Files removed: a scheduled set keeps the files of its newest {0} runs.",

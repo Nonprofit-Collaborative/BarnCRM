@@ -38,7 +38,7 @@ cannot see says so instead of showing a number.
    the help icon by the heading says how Data Quality differs from Org Checkup.
 3. Press **Recount** whenever you want fresh numbers. Nothing is saved between visits.
 
-There is one setting: **Years before a person is not changed**, in the **Org Optimizer**
+There is one setting: **Years unchanged before flagging a person**, in the **Org Optimizer**
 section of **BarnCRM Settings**. It is 5 unless you change it, and accepts 1 to 20; the settings page refuses
 anything outside that and saves nothing ("... takes a number from 1 to 20, so nothing was
 saved"). The check's name shows the number in use.
@@ -75,7 +75,7 @@ paused for the load. She wants to know what the load left behind.
 | **Primary Addresses Marked Undeliverable** | Primary addresses whose **Status** is **Undeliverable**. Only a person sets it, from the address card's status menu or the address record (see [Addresses](addresses.md), "Address History"). | Mail sent there comes back, so every letter and receipt to that household, organization or person is wasted. | Find the new address and add it on the card with **Primary** ticked (the old one becomes **Former**), or choose **Set as Primary** on another address they have. |
 | **People with No Way to Reach Them** | Contacts (people) not marked **Deceased** with no **Email**, **Phone** or **Mobile**, and no **Mailing City** or **Mailing Postal Code**. The mailing fields are where the primary address is copied. | Nothing you send reaches them, and they still count in your totals. | Find a way to reach them, or decide whether to keep them. Another email field (personal, work) is not looked at. |
 | **Deceased People Who Can Still Be Emailed** | People marked **Deceased** who have an **Email** and do not have **Email Opt Out** ticked. | A message to someone who has died hurts the family and your organization. | Tick **Email Opt Out** (Bulk Editor can do it from the Record Finder query). |
-| **People Not Changed in N Years** | People whose **Last Modified Date** is older than the years in **Years before a person is not changed** (5 unless set). | Old records nobody looks at may be out of date, or may be candidates for archiving. | Review them in Record Finder. Nothing is archived or deleted for you. |
+| **People Not Changed in N Years** | People whose **Last Modified Date** is older than the years in **Years unchanged before flagging a person** (5 unless set). | Old records nobody looks at may be out of date, or may be candidates for archiving. | Review them in Record Finder. Nothing is archived or deleted for you. |
 
 In an org that uses membership records, **Open in Record Finder** for **People with No Household** lists
 the contacts that have no current membership (Record Finder's **Has no related records**, see
