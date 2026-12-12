@@ -3,7 +3,7 @@
   <hasActivationRequired>false</hasActivationRequired>
   <label>BarnCRM Metadata Admin</label>
   <description>
-    Optional: the Custom metadata page, Matching Logic and Create New Field in an import, which
+    Optional: the Lists You Can Add To page, Matching Logic and Create New Field in an import, which
     change the org's metadata. For people who already administer the org. In no role on
     purpose.
   </description>

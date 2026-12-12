@@ -98,8 +98,8 @@ public with sharing class HouseholdOfPersonController {
 	 * belonging: contacts, and where the org stores some people as accounts, those too. Read
 	 * in user mode, so a person this user cannot see is never offered.
 	 *
-	 * Two or more characters are asked for before a query runs, the same floor
-	 * SettingsController.search uses, so a single keystroke never fires a query.
+	 * Two or more characters are asked for before a query runs, so a single keystroke never
+	 * fires a query.
 	 */
 	@AuraEnabled(cacheable=true)
 	public static List<PersonResult> searchPeople(String searchTerm) {

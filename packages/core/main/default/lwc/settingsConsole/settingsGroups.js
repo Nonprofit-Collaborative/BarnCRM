@@ -1,3 +1,5 @@
+import { rowId } from './settingsShownWhen';
+
 /**
  * The box (SettingSections.LIMITS_AND_RETENTION) that holds a page's batch sizes, run limits
  * and keep-for-days values.
@@ -7,7 +9,7 @@ export const LIMITS_BOX = 'Limits and Retention';
 /**
  * The boxes shown last on their page and closed until opened: Limits and Retention, and the
  * boxes some pages name for the same kind of rows (cutoffs, due days, send and sign-in limits).
- * Kept in step with CLOSED_BOXES in scripts/ci/check-custom-metadata.py.
+ * scripts/ci/check-custom-metadata.py reads this list from here, so it is written once.
  */
 export const CLOSED_BOXES = [LIMITS_BOX, 'Thresholds and Retention', 'Request Due Dates', 'Limits'];
 
@@ -63,10 +65,10 @@ export function findBox(sections, requested) {
   return undefined;
 }
 
-/** The box a setting shows in on its page, by its key, among these sections. */
-export function boxOf(sections, sectionName, key) {
+/** The box a setting shows in on its page, by its row id (rowId), among these sections. */
+export function boxOf(sections, sectionName, id) {
   const section = sections.find((candidate) => candidate.name === sectionName);
-  const setting = section && (section.settings || []).find((candidate) => candidate.key === key);
+  const setting = section && (section.settings || []).find((candidate) => rowId(candidate) === id);
   return setting ? setting.box || section.name : undefined;
 }
 

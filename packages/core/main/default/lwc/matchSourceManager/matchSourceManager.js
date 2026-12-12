@@ -76,7 +76,10 @@ export default class MatchSourceManager extends LightningElement {
     add: ADD,
     edit: EDIT,
     cancel: CANCEL,
-    checkAgain: CHECK_AGAIN
+    checkAgain: CHECK_AGAIN,
+    get shippedNeedsSettings() {
+      return helpText('Core', 'Core_CmdtManager_ShippedSwitchNeedsSettings');
+    }
   };
 
   get helpText() {
@@ -127,6 +130,17 @@ export default class MatchSourceManager extends LightningElement {
     return Boolean(this.view) && !this.view.canEdit;
   }
 
+  /** Turning a shipped source off or on changes a BarnCRM setting, so it needs Manage BarnCRM Settings too. */
+  get canSwitchShipped() {
+    return this.canEdit && this.view.canSwitchShipped !== false;
+  }
+
+  get showSwitchBlocked() {
+    return (
+      this.canEdit && !this.canSwitchShipped && this.view.sources.some((source) => source.shipped)
+    );
+  }
+
   get normalizations() {
     return (this.view && this.view.normalizations) || [];
   }
@@ -148,6 +162,7 @@ export default class MatchSourceManager extends LightningElement {
       const values = source.values || {};
       const isTrying = Boolean(this.trying) && this.trying.developerName === source.developerName;
       const showDetails = Boolean(this.expanded[source.developerName]);
+      const canToggle = this.canEdit && (!source.shipped || this.canSwitchShipped);
       const objectText = source.objectLabel || values.Object_Name__c;
       const valueText = source.valueFieldLabel || values.Value_Field__c;
       return {
@@ -166,6 +181,8 @@ export default class MatchSourceManager extends LightningElement {
         compareText: texts[values.Normalization__c] || values.Normalization__c,
         isAddress: values.Normalization__c === ADDRESS,
         canChange: this.canEdit && !source.shipped,
+        canToggle,
+        showsStatus: !canToggle,
         showDetails,
         detailsLabel: showDetails ? HIDE_DETAILS : SHOW_DETAILS,
         detailsExpanded: String(showDetails),

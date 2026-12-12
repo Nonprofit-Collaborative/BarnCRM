@@ -64,7 +64,7 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 |---|---|---|
 | 1 | Open **BarnCRM Settings**, **Fundraising** and find **Send thank-yous from this address**. | The empty box shows, in grey with the **Default** badge and no keep button: "Blank means each thank you is sent from the email address of the person who sends it." |
 | 2 | Find **Receipt signer name**, **Receipt signer title**, **Receipt place of issue** and **Organization EIN** (the last two may be on **Receipts**). | Each shows its own "Blank means ..." sentence: no signer name; name with no title; no "Issued at" line, and an organization in Canada cannot issue receipts until it is filled in; no tax identification number printed. |
-| 3 | Open **Volunteers** and find **Volunteer profile form ID**. | "Blank means volunteers get no personal page: shift reminders carry no link to one, and the public page offers no profile form." |
+| 3 | Open **Volunteers** and find **Volunteer profile form**. | A search box for your forms, empty, with the help line "A published form volunteers use to update availability and emergency contact. Empty: no personal page." Typing part of a form's name lists matching forms. |
 | 4 | Open **Projects** and find **Page clients see after paying online**. | The box shows your My Domain address, not an empty box. |
 | 5 | Type a value in **Receipt signer name** and click away. | The grey sentence is replaced by what you typed. Click **Discard** and it returns. |
 | 6 | Install the package into a fresh org as a person who has no BarnCRM permission yet (the installing user), then open **BarnCRM Settings**, **General**, **Features**. | **Features turned on** is not blank: it reads `None` until Turn On BarnCRM. |
@@ -393,7 +393,7 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 | Step | Action | Expected result |
 |---|---|---|
 | 1 | Open **BarnCRM Settings** and read the **Sections** list. | **People and Households** is the first item under **People**, right after **Organization**, then **Addresses**. There is no **Households** and no **Relationships** section. |
-| 2 | Click **People and Households**. | Four bordered boxes, in order, each with a Title Case heading: **People** (**How people belong to a household**, **Create households automatically**), **Households** (**Delete households left empty by a move**, **Keep households of deleted people**), **Household Names and Greetings** (the **Preview and Recompute** panel, **Include people who have died in names**) and **Relationships** (**Record each relationship for both people**). Every setting shows its value; none is blank. There is no duplicates row and no note about duplicate rules: those are on **Duplicate Manager**. |
+| 2 | Click **People and Households**. | Four bordered boxes, in order, each with a Title Case heading: **People** (**How people belong to a household**, **Create households automatically**), **Households** (**Delete households left empty**, **Keep households of deleted people**), **Household Names and Greetings** (the **Preview and Recompute** panel, **Include people who have died in names**) and **Relationships** (**Record each relationship for both people**). Every setting shows its value; none is blank. There is no duplicates row and no note about duplicate rules: those are on **Duplicate Manager**. |
 | 3 | Tick **Keep households of deleted people**, click **Save**, then untick it and save again. | Both saves say the settings were saved. **General**, **Recent Changes** lists both changes. |
 | 4 | Back on **People and Households**, click **Update All Household Names** and confirm. Wait for the bell, then open its **Household name recompute finished** notification. | The console opens on **People and Households**, scrolled to the **Household Names and Greetings** box, with focus on its heading. |
 | 5 | Open each other section in turn: **General**, **Organization**, **Duplicate Manager**, **Addresses**, **Fundraising**, **Receipts**, **Rollups**, **Volunteers**, **Error Log**, **Data Manager**, **Modules**, **Automation**, **Access**, **Org Optimizer**, **Integrations**, **Org Checkup**. | Every setting is inside a bordered box with a Title Case heading, as listed in the admin guide's "Sections and their boxes". A section with no list, such as **Access**, shows one box headed with its own name. No setting that showed before is missing. |
@@ -503,8 +503,8 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 
 | Step | Action | Expected result |
 |---|---|---|
-| 1 | Open **BarnCRM Settings**, **People and Households**. | Setting names are in sentence case (**Create households automatically**, **Delete households left empty by a move**); box titles stay in Title Case. The household naming panel shows **Saves on its own** by its heading and its **Save** button at the top of the panel. |
-| 2 | Tick **Delete households left empty by a move** (do not save). | The save bar reads "1 unsaved change in this section". |
+| 1 | Open **BarnCRM Settings**, **People and Households**. | Setting names are in sentence case (**Create households automatically**, **Delete households left empty**); box titles stay in Title Case. The household naming panel shows **Saves on its own** by its heading and its **Save** button at the top of the panel. |
+| 2 | Tick **Delete households left empty** (do not save). | The save bar reads "1 unsaved change in this section". |
 | 3 | Open **General** without saving. | The save bar reads "0 unsaved changes in this section and 1 in other sections". Click **Discard**. |
 | 4 | Open **General** and open **Limits and Retention** at the bottom. | **Records per batch in imports** and **Batch size for bulk edit and delete** each read 200; each description says to lower it only after a limit error. Open **Import**: the first row's button reads **Open Super Importer**. |
 | 5 | Open **Org Checkup** and click **Open Org Checkup**. | The **Org Checkup** tab opens, showing the last run (it does not start a new one). |
@@ -630,9 +630,36 @@ The BarnCRM Admin role card on the Access page is headed **BarnCRM Admin**, the 
 | 4 | Change the reminder days to `45`, then untick **Send renewal reminders**. | The two rows go again. The save bar still counts both changes. |
 | 5 | Tick it again. | The rows return, and the days still read `45`. Select **Discard**. |
 | 6 | Untick **Send renewal reminders** if it is ticked, and look at the save bar with nothing changed. | If it offers **Save All Defaults**, its count leaves out the hidden reminder rows; saving does not save them. |
-| 7 | Type `reminder days` in **Search settings**. | The membership reminder days setting is not listed while its row is hidden. |
+| 7 | Type `days before a membership` in **Search settings**. | No result is offered to click. The search says the matching settings show once the setting they depend on is on, and lists **Days before a membership ends to remind (Memberships)** with "Shows when Send renewal reminders is on" under it. |
 | 8 | Open **Projects** and untick **Track time and budgets** (do not save). | The professional services settings, billing, online payments, invoice due days and the invoice return page all hide together. Select **Discard**: they return. |
 | 9 | Open **Payments** and untick **Turn on Payments** (do not save), then open **Events**. | The Events setting for taking payment online is hidden. Back on **Payments**, select **Discard**; on **Events** it shows again. |
 | 10 | Open **Error Log** and, in the **Error Digest** box, set the digest frequency to every day (do not save). | The admin summary setting for the weekly digest hides; set the frequency back to once a week and it returns. Select **Discard**. |
 
 **Cleanup:** None (every change was discarded).
+
+## T-SET-33: Email Templates Are Chosen, and Save Keeps Only What It Should
+
+**Purpose:** confirm template settings offer active templates, a hidden out-of-range number stops Save with a clear message, and Save never keeps the household choice in passing.
+**Prerequisites:** the admin user; Memberships installed; an org without Person Accounts where nobody has saved **How people belong to a household**.
+
+| Step | Action | Expected result |
+|---|---|---|
+| 1 | Open **BarnCRM Settings**, **Memberships**, tick **Send renewal reminders** and open **Renewal reminder template name**. | A dropdown of your active email templates by name, showing the shipped renewal template. |
+| 2 | Choose another active template and save. In Setup, make it inactive; reload the page. | The dropdown still shows the chosen template, and saving the section keeps it. |
+| 3 | Set the reminder days to `500`, untick **Send renewal reminders**, and click **Save**. | Nothing is saved. The message names the reminder days setting, its range of 1 to 365, and that it shows when **Send renewal reminders** is on. Select **Discard**. |
+| 4 | Open **People and Households**, change **Create households automatically**, and save. Reopen the section. | **How people belong to a household** still carries the **Default** badge: Save did not keep it. Put the setting back and save. |
+
+**Cleanup:** choose the shipped renewal template again and make the other template active.
+
+## T-SET-34: Turning a Shipped Entry Off Needs Manage BarnCRM Settings
+
+**Purpose:** confirm Metadata Admin alone adds the org's own entries but cannot turn a shipped relationship type or match source off.
+**Prerequisites:** a user with **BarnCRM Metadata Admin** and the **Duplicate Manager** tab, but no BarnCRM Admin and no Manage BarnCRM Settings.
+
+| Step | Action | Expected result |
+|---|---|---|
+| 1 | As that user, open **BarnCRM Settings**, **General**, **Lists You Can Add To**. | Under **Relationship types**, **Shipped with BarnCRM** has no row menu, and a line above it says turning a shipped row off or on also needs Manage BarnCRM Settings. **Add** still works. |
+| 2 | Open **Duplicate Manager**, **Matching Logic**. | Each shipped source shows its status and no switch, with the same line above the list. The organization's own sources keep their switch. |
+| 3 | As the admin user (BarnCRM Admin), repeat steps 1 and 2. | The shipped row menu and the shipped source switches are there, and no line about the permission shows. |
+
+**Cleanup:** None.

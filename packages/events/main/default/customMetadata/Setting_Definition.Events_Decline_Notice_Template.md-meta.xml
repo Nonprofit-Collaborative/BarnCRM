@@ -24,7 +24,7 @@
     </values>
     <values>
         <field>Data_Type__c</field>
-        <value xsi:type="xsd:string">Text</value>
+        <value xsi:type="xsd:string">RecordName</value>
     </values>
     <values>
         <field>Sort_Order__c</field>
@@ -32,7 +32,7 @@
     </values>
     <values>
         <field>Description__c</field>
-        <value xsi:type="xsd:string">The unique name of the email template sent to an applicant when a speaker application is declined. Default: BarnCRM_Speaker_Declined, which BarnCRM ships for you to edit. The applicant is the recipient and the application is the record the template merges. To send no email, make the template inactive; the decision is still saved.</value>
+        <value xsi:type="xsd:string">The email template sent to an applicant when a speaker application is declined. Default: BarnCRM_Speaker_Declined, which BarnCRM ships for you to edit. The applicant is the recipient and the application is the record the template merges. To send no email, make the template inactive; the decision is still saved.</value>
     </values>
     <values>
         <field>Help_Path__c</field>
@@ -43,4 +43,8 @@
     <field>Help_Line__c</field>
     <value xsi:type="xsd:string">Emailed to an applicant when their speaker application is declined. Make the template inactive to send nothing.</value>
   </values>
+    <values>
+        <field>Record_Object__c</field>
+        <value xsi:type="xsd:string">EmailTemplate</value>
+    </values>
 </CustomMetadata>

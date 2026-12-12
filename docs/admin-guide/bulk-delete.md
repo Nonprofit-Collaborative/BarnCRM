@@ -100,7 +100,7 @@ Every record of the second copy has the description `Gala sign-up, copy 2`.
   owns its lines), and a few standard ones (deleting an account deletes its contacts). The
   preview lists these kinds of record. The undo brings them back with their parent.
 - **Emptied households are kept.** Deleting people never deletes their household, even with
-  **Delete households left empty by a move** on, so the undo can bring them back into it.
+  **Delete households left empty** on, so the undo can bring them back into it.
 - **Objects BarnCRM keeps itself** cannot be bulk deleted: imports and their journal, import
   templates, the error log, settings and setting changes, automation settings, rollup
   definitions, duplicate dismissals, saved queries, household membership rows (use the

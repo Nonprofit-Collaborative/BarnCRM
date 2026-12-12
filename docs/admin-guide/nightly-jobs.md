@@ -18,7 +18,7 @@ The jobs in the run, by time of night:
 | 0:15 | Role Access Check: gives the account tab permission set and each module's matching sets to people given a BarnCRM role in Setup | Core | Always on |
 | 0:30 | Seasonal Address Swap | Core | **Turn on seasonal addresses**, Addresses section |
 | 1:20 | Record Cleanup | Core | Always on; how long each kind of history is kept is set as below (the staged rows of finished imports follow **When to delete an import's rows**, General, Limits and Retention) |
-| 1:45 | Empty Household Tidy-Up | Core | **Delete households left empty by a move**, People and Households section |
+| 1:45 | Empty Household Tidy-Up | Core | **Delete households left empty**, People and Households section |
 | 6:45 | Governance Hub reminders | Core | **Nightly Jobs** panel (on unless switched off) |
 | 7:00 | Error Log digest | Core | **Schedule Daily Run** and **Stop Daily Run**, Error Log section |
 

@@ -243,7 +243,7 @@ takes effect:
 | Waitlist sign-ups when a shift is full | Off | Now | [Waitlists and Shift Minimums](#waitlists-and-shift-minimums) |
 | Flag minors who need guardian consent | Off | Now | [Young Volunteers and Guardian Consent](#young-volunteers-and-guardian-consent) |
 | Age under which consent is needed | 18 | Now | [Young Volunteers and Guardian Consent](#young-volunteers-and-guardian-consent) |
-| Volunteer profile form ID | Empty (no personal page) | At the next 7:00 AM reminder run | [Public Sign-Up Page](#public-sign-up-page) |
+| Volunteer profile form | Empty (no personal page) | At the next 7:00 AM reminder run | [Public Sign-Up Page](#public-sign-up-page) |
 
 ## Value of Volunteer Time
 
@@ -355,7 +355,7 @@ when full** off says sign-up is closed.
 volunteers who should sign in to see everything use the Portal instead (see
 [Public Site](public-site.md#site-page-or-portal-one-rule)). Build a second public form for profile updates with the questions
 `availabilityDays`, `availabilityTimes`, `emergencyContactName` and `emergencyContactPhone`, publish
-it, and put its record ID in **Volunteer profile form ID**. Each shift reminder then ends with a
+it, and pick it by name in **Volunteer profile form**. Each shift reminder then ends with a
 private link to the volunteer's own page: their upcoming shifts, approved hours this year and in
 total with their value, their last ten approved entries, and the profile form. The link is signed
 for that person and cannot be changed to show anyone else; answers update only that person's

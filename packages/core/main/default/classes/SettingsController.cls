@@ -163,6 +163,14 @@ public with sharing class SettingsController {
 		@AuraEnabled
 		public Boolean detectionMayChange;
 		/**
+		 * True for an unsaved row whose value BarnCRM's own detection still decides, even when it
+		 * agrees with the value shown today (the household membership mode). Save and Save All
+		 * Defaults never keep it in passing: kept, it would count as the admin's choice and
+		 * detection would stop for good. Keep This Setting on the row still keeps it.
+		 */
+		@AuraEnabled
+		public Boolean detectionDecides;
+		/**
 		 * What a blank Text row means, shown in the empty box with the Default badge: "Not set"
 		 * for an organization detail nothing fills in, or what the blank does (the error digest
 		 * goes to every settings administrator). It is not a value: nothing is offered to keep.
@@ -204,15 +212,6 @@ public with sharing class SettingsController {
 		public String label;
 		@AuraEnabled
 		public String value;
-	}
-
-	public class SearchHit {
-		@AuraEnabled
-		public String key;
-		@AuraEnabled
-		public String label;
-		@AuraEnabled
-		public String section;
 	}
 
 	public class ChangeModel {
@@ -365,37 +364,8 @@ public with sharing class SettingsController {
 		return link;
 	}
 
-	@AuraEnabled(cacheable=true)
-	public static List<SearchHit> search(String term) {
-		List<SearchHit> hits = new List<SearchHit>();
-		if (String.isBlank(term)) {
-			return hits;
-		}
-		String needle = term.trim().toLowerCase();
-		try {
-			for (Setting_Definition__mdt definition : SettingDefinitionSelector.getAll()) {
-				if (!matches(definition, needle)) {
-					continue;
-				}
-				// The console's own test for showing a row, so search never lists a row the
-				// page leaves out. A row hidden by its Shown When depends on values the page
-				// may be changing, so the console drops it from the results it shows.
-				SettingModel shown = toSetting(definition);
-				if (shown == null) {
-					continue;
-				}
-				SearchHit hit = new SearchHit();
-				hit.key = shown.key;
-				hit.label = shown.label;
-				hit.section = shown.section;
-				hits.add(hit);
-			}
-		} catch (Exception e) {
-			ErrorLogger.log(e, ERROR_CONTEXT);
-			throw UserErrors.message(BarnHelp.text('Core', 'Core_Settings_LoadErrorMessage'));
-		}
-		return hits;
-	}
+	// Settings search runs in the page over the rows getConsoleModel returns (c/settingsSearch),
+	// so it never lists a row the page leaves out and needs no call of its own.
 
 	// Not cacheable: the console calls it again right after a save, and a cached answer would
 	// show the rows from before the save.
@@ -583,53 +553,59 @@ public with sharing class SettingsController {
 	}
 
 	/**
-	 * Splits what the page sent into one map per settings object, because each package owns
-	 * its own settings object. A key with no shipped row is left with Core, whose
-	 * service refuses it by name.
+	 * Splits what the page sent into one map per settings group, each keyed by the group's own
+	 * setting field, because each package owns its own group. The console sends each row by its
+	 * Setting Definition's DeveloperName, the one name that is unique across packages: two
+	 * modules may each have a `Reminders_Enabled__c`. A panel or another caller may still send a
+	 * setting field, which is taken only while one group has it; a field more than one group has
+	 * is refused rather than saved to whichever group happens to come last. A name with no
+	 * shipped row is left with Core, whose service refuses it by name.
 	 */
 	private static Map<String, Map<String, Object>> groupByObject(Map<String, Object> values) {
-		Map<String, String> objectByKey = new Map<String, String>();
+		Map<String, Setting_Definition__mdt> byName = new Map<String, Setting_Definition__mdt>();
+		Map<String, Set<String>> groupsByKey = new Map<String, Set<String>>();
 		for (Setting_Definition__mdt definition : SettingDefinitionSelector.getAll()) {
-			if (String.isNotBlank(definition.Setting_Key__c)) {
-				objectByKey.put(
-					definition.Setting_Key__c.trim().toLowerCase(),
-					String.isBlank(definition.Settings_Object__c)
-						? SettingsService.CORE_SETTINGS_OBJECT
-						: definition.Settings_Object__c.trim()
-				);
+			if (String.isBlank(definition.Setting_Key__c)) {
+				continue;
 			}
+			if (String.isNotBlank(definition.DeveloperName)) {
+				byName.put(definition.DeveloperName.toLowerCase(), definition);
+			}
+			String key = definition.Setting_Key__c.trim().toLowerCase();
+			if (!groupsByKey.containsKey(key)) {
+				groupsByKey.put(key, new Set<String>());
+			}
+			groupsByKey.get(key).add(groupOf(definition));
 		}
 		Map<String, Map<String, Object>> byObject = new Map<String, Map<String, Object>>();
-		for (String key : values.keySet()) {
-			String settingsObject = objectByKey.get(key == null ? '' : key.trim().toLowerCase());
-			if (settingsObject == null) {
-				settingsObject = SettingsService.CORE_SETTINGS_OBJECT;
+		for (String sent : values.keySet()) {
+			String name = sent == null ? '' : sent.trim().toLowerCase();
+			Setting_Definition__mdt definition = byName.get(name);
+			String settingsObject = SettingsService.CORE_SETTINGS_OBJECT;
+			String key = sent;
+			if (definition != null) {
+				settingsObject = groupOf(definition);
+				key = definition.Setting_Key__c.trim();
+			} else if (groupsByKey.containsKey(name)) {
+				Set<String> groups = groupsByKey.get(name);
+				if (groups.size() > 1) {
+					throw new SettingsService.SettingsException(BarnHelp.text('Core', 'Core_Settings_UnknownKeyError'));
+				}
+				settingsObject = new List<String>(groups)[0];
 			}
 			if (!byObject.containsKey(settingsObject)) {
 				byObject.put(settingsObject, new Map<String, Object>());
 			}
-			byObject.get(settingsObject).put(key, values.get(key));
+			byObject.get(settingsObject).put(key, values.get(sent));
 		}
 		return byObject;
 	}
 
-	private static Boolean matches(Setting_Definition__mdt definition, String needle) {
-		List<String> parts = new List<String>();
-		for (
-			String part : new List<String>{
-				definition.MasterLabel,
-				definition.Help_Line__c,
-				definition.Description__c,
-				definition.Section__c,
-				definition.Box__c,
-				definition.Setting_Key__c
-			}
-		) {
-			if (String.isNotBlank(part)) {
-				parts.add(part);
-			}
-		}
-		return String.join(parts, ' ').toLowerCase().contains(needle);
+	/** The settings group a definition saves to: its Settings Object, else Core's. */
+	private static String groupOf(Setting_Definition__mdt definition) {
+		return String.isBlank(definition.Settings_Object__c)
+			? SettingsService.CORE_SETTINGS_OBJECT
+			: definition.Settings_Object__c.trim();
 	}
 
 	private static ConsoleModel buildModel() {
@@ -806,16 +782,16 @@ public with sharing class SettingsController {
 	}
 
 	/**
-	 * The switches of the Core features that are not shown in this org, read once per
+	 * The switch rows of the Core features that are not shown in this org, read once per
 	 * transaction. The rows of a switch that is off are hidden by their Shown When instead.
 	 */
-	private static Set<String> hiddenByFeature;
+	private static Set<String> hiddenSwitches;
 
-	private static Boolean isHiddenByFeature(Setting_Definition__mdt definition) {
-		if (hiddenByFeature == null) {
-			hiddenByFeature = FeatureSwitchService.hiddenSettingRows();
+	private static Boolean isHiddenSwitch(Setting_Definition__mdt definition) {
+		if (hiddenSwitches == null) {
+			hiddenSwitches = FeatureSwitchService.hiddenSwitchRows();
 		}
-		return hiddenByFeature.contains(definition.DeveloperName);
+		return hiddenSwitches.contains(definition.DeveloperName);
 	}
 
 	/** The row that opens the Error Log tab: shown only to someone who may read the log. */
@@ -840,7 +816,7 @@ public with sharing class SettingsController {
 		if (TYPE_HIDDEN.equalsIgnoreCase(definition.Data_Type__c)) {
 			return null;
 		}
-		if (!isVisible(definition) || isHiddenByFeature(definition) || isHiddenByAccess(definition)) {
+		if (!isVisible(definition) || isHiddenSwitch(definition) || isHiddenByAccess(definition)) {
 			return null;
 		}
 		Boolean isComponent = TYPE_COMPONENT.equalsIgnoreCase(definition.Data_Type__c);
@@ -925,6 +901,7 @@ public with sharing class SettingsController {
 			String.isBlank(SettingsService.asText(SettingsService.getValue(settingsObject, definition.Setting_Key__c)));
 		String detected = setting.unsavedDefault ? detectedValue(settingsObject, definition.Setting_Key__c) : null;
 		setting.detectionMayChange = detected != null && !detected.equals(setting.value);
+		setting.detectionDecides = detected != null;
 		describeBlankText(definition, settingsObject, setting);
 		return setting;
 	}
@@ -1034,6 +1011,23 @@ public with sharing class SettingsController {
 			}
 			return true;
 		}
+		if (SettingsService.RECORD_NAME.equalsIgnoreCase(definition.Data_Type__c)) {
+			// The object's active records by unique name, or a plain text box while the org lacks
+			// the object, the person cannot read it, or it has too many to list.
+			List<SObject> records = SettingsService.namedRecordChoices(definition);
+			if (records == null) {
+				setting.dataType = TYPE_TEXT;
+				return true;
+			}
+			for (SObject record : records) {
+				Option option = new Option();
+				option.value = String.valueOf(record.get('DeveloperName'));
+				option.label = String.valueOf(record.get('Name'));
+				setting.options.add(option);
+			}
+			nameSameLabels(setting.options);
+			return true;
+		}
 		if (!isRecord && !isRecordType && !isRecordTypes && !isFields) {
 			return true;
 		}
@@ -1056,6 +1050,7 @@ public with sharing class SettingsController {
 				none.label = System.Label.Core_Settings_NoRecordType;
 				setting.options.add(none);
 			}
+			nameSameLabels(setting.options);
 		}
 		if (isRecordTypes) {
 			for (Schema.RecordTypeInfo info : SettingsService.recordTypes(type)) {
@@ -1064,6 +1059,7 @@ public with sharing class SettingsController {
 				option.label = info.getName();
 				setting.options.add(option);
 			}
+			nameSameLabels(setting.options);
 		}
 		if (isFields) {
 			for (Schema.DescribeFieldResult field : SettingsService.fieldChoices(type)) {
@@ -1077,12 +1073,38 @@ public with sharing class SettingsController {
 	}
 
 	/**
-	 * A Picklist From Field row whose stored value the field no longer lists as active still
-	 * shows it, as a choice, so nothing is silently replaced; it stays until somebody chooses
-	 * another.
+	 * Record type choices that share a label (an org's own "Organization" beside BarnCRM's) each
+	 * show their developer name after it, so the two can be told apart. Labels used once stay as
+	 * they are.
+	 */
+	@TestVisible
+	private static void nameSameLabels(List<Option> options) {
+		Map<String, Integer> uses = new Map<String, Integer>();
+		for (Option option : options) {
+			String label = option.label == null ? '' : option.label.trim().toLowerCase();
+			uses.put(label, (uses.containsKey(label) ? uses.get(label) : 0) + 1);
+		}
+		for (Option option : options) {
+			String label = option.label == null ? '' : option.label.trim().toLowerCase();
+			if (uses.get(label) > 1) {
+				option.label = String.format(
+					BarnHelp.text('Core', 'Core_Settings_SameLabelChoice'),
+					new List<Object>{ option.label, option.value }
+				);
+			}
+		}
+	}
+
+	/**
+	 * A Picklist From Field or Record Name row whose stored value its source no longer lists as
+	 * active still shows it, as a choice, so nothing is silently replaced; it stays until
+	 * somebody chooses another.
 	 */
 	private static void keepShownValue(SettingModel setting) {
-		if (!SettingsService.PICKLIST_FROM_FIELD.equalsIgnoreCase(setting.dataType) || String.isBlank(setting.value)) {
+		Boolean listed =
+			SettingsService.PICKLIST_FROM_FIELD.equalsIgnoreCase(setting.dataType) ||
+			SettingsService.RECORD_NAME.equalsIgnoreCase(setting.dataType);
+		if (!listed || String.isBlank(setting.value)) {
 			return;
 		}
 		for (Option option : setting.options) {

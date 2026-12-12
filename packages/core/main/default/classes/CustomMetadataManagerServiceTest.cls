@@ -180,6 +180,7 @@ private class CustomMetadataManagerServiceTest {
 			Assert.isNull(deployer.container, 'The shipped row itself is never deployed');
 			Assert.areEqual('Grandparent,Spouse', bothOff, 'Both are listed while off');
 			Assert.isTrue(view.rows[0].archived, 'The page shows a turned off row as not in use');
+			Assert.isTrue(view.canSwitchShipped, 'BarnCRM Admin carries Manage BarnCRM Settings: Turn Off is offered');
 			Assert.areEqual(
 				'Grandparent',
 				SettingsService.coreText('Relationship_Types_Turned_Off__c'),

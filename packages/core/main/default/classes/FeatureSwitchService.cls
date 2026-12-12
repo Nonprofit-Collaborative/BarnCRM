@@ -28,7 +28,7 @@
  * (`SettingsService`), as the administrator. While a switch is off its rows in BarnCRM Settings
  * are hidden, all but the switch itself: each such row names the switch in its Shown When
  * (`Shown_When__c`, `Households_Enabled=true`), which the console reads with every other
- * row's. A switch that is not shown is left out of the page (`hiddenSettingRows`), so the rows
+ * row's. A switch that is not shown is left out of the page (`hiddenSwitchRows`), so the rows
  * that name it hide with it.
  */
 public with sharing class FeatureSwitchService {
@@ -399,7 +399,7 @@ public with sharing class FeatureSwitchService {
 	 * out of BarnCRM Settings. The rows that name a switch in their Shown When hide with it: the
 	 * console hides a row whose condition names a row installed but not on the page.
 	 */
-	public static Set<String> hiddenSettingRows() {
+	public static Set<String> hiddenSwitchRows() {
 		Set<String> hidden = new Set<String>();
 		for (Item feature : all()) {
 			if (!isShown(feature)) {

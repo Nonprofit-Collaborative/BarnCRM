@@ -289,7 +289,7 @@ export default class SetupAssistant extends NavigationMixin(LightningElement) {
     return this.isLastStep ? this.labels.finish : this.labels.next;
   }
 
-  /** Next waits on step one until Turn On BarnCRM has been clicked; Skip for Now does not. */
+  /** Step one has neither Next nor Skip for Now until Turn On BarnCRM has been clicked. */
   get showForward() {
     return !this.showStartForm;
   }

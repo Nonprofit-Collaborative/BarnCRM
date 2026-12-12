@@ -73,7 +73,10 @@ export default class CustomMetadataManager extends LightningElement {
       return helpText('Core', 'Core_CmdtManager_OwnEmpty');
     },
     shippedHeading: SHIPPED_HEADING,
-    checkAgain: CHECK_AGAIN
+    checkAgain: CHECK_AGAIN,
+    get shippedNeedsSettings() {
+      return helpText('Core', 'Core_CmdtManager_ShippedSwitchNeedsSettings');
+    }
   };
 
   connectedCallback() {
@@ -114,26 +117,31 @@ export default class CustomMetadataManager extends LightningElement {
         statusText: statusOf(row, type.shippedSwitch)
       }));
       const own = rows.filter((row) => !row.shipped);
+      // Turning a shipped row off or on changes a BarnCRM setting, which also needs Manage
+      // BarnCRM Settings: without it the shipped rows offer no action and say why.
+      const switchBlocked = Boolean(type.shippedSwitch) && type.canSwitchShipped === false;
       return {
         ...type,
+        switchBlocked,
         ownColumns: [
           ...columns,
           { type: 'action', typeAttributes: { rowActions: this.rowActions } }
         ],
         // A shipped row can only be archived or restored, and only where its type allows it.
-        shippedColumns: type.shippedArchivable
-          ? [
-              ...columns,
-              {
-                type: 'action',
-                typeAttributes: {
-                  rowActions: type.shippedSwitch
-                    ? this.shippedSwitchActions
-                    : this.shippedRowActions
+        shippedColumns:
+          type.shippedArchivable && !switchBlocked
+            ? [
+                ...columns,
+                {
+                  type: 'action',
+                  typeAttributes: {
+                    rowActions: type.shippedSwitch
+                      ? this.shippedSwitchActions
+                      : this.shippedRowActions
+                  }
                 }
-              }
-            ]
-          : columns,
+              ]
+            : columns,
         ownRows: own,
         hasOwnRows: own.length > 0,
         shippedRows: rows.filter((row) => row.shipped),

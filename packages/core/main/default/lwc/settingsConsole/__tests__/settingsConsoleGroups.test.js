@@ -17,9 +17,6 @@ jest.mock('@salesforce/apex/SettingsController.saveSettings', () => ({ default: 
 jest.mock('@salesforce/apex/SettingsController.getRecentChanges', () => ({ default: jest.fn() }), {
   virtual: true
 });
-jest.mock('@salesforce/apex/SettingsController.search', () => ({ default: jest.fn() }), {
-  virtual: true
-});
 jest.mock(
   '@salesforce/apex/SettingsController.getSetupChecks',
   () => ({ default: jest.fn().mockResolvedValue({}) }),

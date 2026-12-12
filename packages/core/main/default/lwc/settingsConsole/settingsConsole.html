@@ -4,6 +4,7 @@
     <c-barn-page-shell
         title={labels.title}
         purpose={labels.purpose}
+        status-message={statusMessage}
     >
         <div>
             <template lwc:if={loading}>
@@ -20,7 +21,7 @@
             <div class="slds-grid slds-wrap slds-gutters">
                 <div class="slds-col slds-size_1-of-1 slds-medium-size_1-of-4">
                     <c-settings-search
-                        hidden-keys={hiddenKeyList}
+                        rows={searchRows}
                         onsettingselect={handleSearchSelect}
                     ></c-settings-search>
                     <!-- Below medium width the long section list becomes one Section box at the
@@ -98,26 +99,27 @@
                     <template lwc:if={group.showRows}>
                     <template for:each={group.rows} for:item="row">
                         <div
-                            key={row.key}
+                            key={row.id}
                             class="slds-form-element slds-var-m-bottom_medium"
                             role="group"
                             aria-label={row.label}
-                            aria-describedby={row.helpLineId}
+                            aria-describedby={row.groupHelpLineId}
                         >
                             <template lwc:if={row.isCheckbox}>
                                 <lightning-input
                                     type="checkbox"
                                     label={row.label}
+                                    aria-describedby={row.helpLineId}
                                     checked={row.checked}
                                     disabled={row.disabled}
-                                    data-key={row.key}
+                                    data-key={row.id}
                                     data-kind="Checkbox"
                                     onchange={handleChange}
                                 ></lightning-input>
                                 <template lwc:if={row.turnedOnNote}>
                                     <p
                                         class="slds-text-body_small slds-var-m-top_xx-small"
-                                        data-turned-on={row.key}
+                                        data-turned-on={row.id}
                                     >
                                         {row.turnedOnNote}
                                     </p>
@@ -128,17 +130,18 @@
                                 <lightning-input
                                     type="text"
                                     label={row.label}
+                                    aria-describedby={row.helpLineId}
                                     value={row.value}
                                     placeholder={row.placeholder}
                                     disabled={row.disabled}
-                                    data-key={row.key}
+                                    data-key={row.id}
                                     data-kind="Text"
                                     onchange={handleChange}
                                 ></lightning-input>
                                 <template lwc:if={row.showsSuggestion}>
                                     <p
                                         class="slds-text-body_small slds-var-m-top_xx-small"
-                                        data-suggestion={row.key}
+                                        data-suggestion={row.id}
                                     >
                                         {row.suggestionText}
                                         <lightning-button
@@ -146,7 +149,7 @@
                                             variant="base"
                                             label={labels.useSuggestion}
                                             aria-label={row.useSuggestionLabel}
-                                            data-suggest={row.key}
+                                            data-suggest={row.id}
                                             onclick={handleUseSuggestion}
                                         ></lightning-button>
                                     </p>
@@ -157,12 +160,13 @@
                                 <lightning-input
                                     type="number"
                                     label={row.label}
+                                    aria-describedby={row.helpLineId}
                                     value={row.value}
                                     min={row.minValue}
                                     max={row.maxValue}
                                     step="any"
                                     disabled={row.disabled}
-                                    data-key={row.key}
+                                    data-key={row.id}
                                     data-kind="Number"
                                     onchange={handleChange}
                                 ></lightning-input>
@@ -172,16 +176,17 @@
                                 <lightning-input
                                     type="datetime"
                                     label={row.label}
+                                    aria-describedby={row.helpLineId}
                                     value={row.value}
                                     disabled={row.disabled}
-                                    data-key={row.key}
+                                    data-key={row.id}
                                     data-kind="DateTime"
                                     onchange={handleChange}
                                 ></lightning-input>
                                 <template lwc:if={row.blankDateTime}>
                                     <p
                                         class="slds-text-body_small slds-var-m-top_xx-small"
-                                        data-blank={row.key}
+                                        data-blank={row.id}
                                     >
                                         {row.blankText}
                                     </p>
@@ -191,10 +196,11 @@
                             <template lwc:elseif={row.isPicklist}>
                                 <lightning-combobox
                                     label={row.label}
+                                    aria-describedby={row.helpLineId}
                                     value={row.value}
                                     options={row.options}
                                     disabled={row.disabled}
-                                    data-key={row.key}
+                                    data-key={row.id}
                                     data-kind="Picklist"
                                     onchange={handleChange}
                                 ></lightning-combobox>
@@ -203,10 +209,11 @@
                             <template lwc:elseif={row.isRecord}>
                                 <lightning-record-picker
                                     label={row.label}
+                                    aria-describedby={row.helpLineId}
                                     object-api-name={row.objectApiName}
                                     value={row.value}
                                     disabled={row.disabled}
-                                    data-key={row.key}
+                                    data-key={row.id}
                                     data-kind="Record"
                                     onchange={handleChange}
                                 ></lightning-record-picker>
@@ -215,10 +222,11 @@
                             <template lwc:elseif={row.isRecordTypeList}>
                                 <lightning-checkbox-group
                                     label={row.label}
+                                    aria-describedby={row.helpLineId}
                                     options={row.options}
                                     value={row.selected}
                                     disabled={row.disabled}
-                                    data-key={row.key}
+                                    data-key={row.id}
                                     data-kind="RecordTypeList"
                                     onchange={handleChange}
                                 ></lightning-checkbox-group>
@@ -228,10 +236,11 @@
                                 <lightning-input
                                     type="text"
                                     label={row.label}
+                                    aria-describedby={row.helpLineId}
                                     value={row.value}
                                     read-only
                                     field-level-help={labels.fromSetupHelp}
-                                    data-key={row.key}
+                                    data-key={row.id}
                                     data-kind="SetupValue"
                                 ></lightning-input>
                                 <template lwc:if={row.setupUrl}>
@@ -241,7 +250,7 @@
                                         target="_blank"
                                         rel="noopener noreferrer"
                                         data-id="open-setup"
-                                        data-key={row.key}
+                                        data-key={row.id}
                                     >
                                         <lightning-icon
                                             icon-name="utility:new_window"
@@ -258,7 +267,7 @@
                                 <div class="slds-grid slds-grid_vertical-align-center slds-wrap">
                                     <h3
                                         class={row.headingClass}
-                                        data-key={row.key}
+                                        data-key={row.id}
                                         tabindex="-1"
                                     >
                                         {row.label}
@@ -267,7 +276,7 @@
                                     <template lwc:if={row.savesOnItsOwn}>
                                         <span
                                             class="slds-text-body_small slds-text-color_weak slds-var-m-left_x-small slds-var-m-bottom_x-small"
-                                            data-saves-alone={row.key}
+                                            data-saves-alone={row.id}
                                         >
                                             <lightning-icon
                                                 icon-name="utility:save"
@@ -285,7 +294,7 @@
                                 <p
                                     class="slds-text-body_small slds-text-color_weak slds-var-m-top_xx-small"
                                     id={row.helpLineId}
-                                    data-help-line={row.key}
+                                    data-help-line={row.id}
                                 >
                                     {row.helpLine}
                                 </p>
@@ -295,7 +304,7 @@
                                     <template lwc:if={row.showsUnsavedDefault}>
                                         <span
                                             class="slds-var-m-right_small"
-                                            data-default-note={row.key}
+                                            data-default-note={row.id}
                                         >
                                             <lightning-badge label={labels.defaultBadge}></lightning-badge>
                                             <template lwc:if={row.canKeepDefault}>
@@ -304,7 +313,7 @@
                                                     variant="base"
                                                     label={labels.keepDefault}
                                                     aria-label={row.keepDefaultLabel}
-                                                    data-keep={row.key}
+                                                    data-keep={row.id}
                                                     onclick={handleKeepDefault}
                                                 ></lightning-button>
                                             </template>
@@ -315,7 +324,7 @@
                                             content={row.description}
                                             learn-more-url={row.helpUrl}
                                             alternative-text={row.helpLabel}
-                                            data-help={row.key}
+                                            data-help={row.id}
                                         ></c-barn-help>
                                     </template>
                                 </div>
