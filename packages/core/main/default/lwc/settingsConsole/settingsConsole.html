@@ -57,30 +57,6 @@
                 <div class="slds-col slds-size_1-of-1 slds-medium-size_3-of-4">
                     <c-settings-setup-notes section={selectedSection}></c-settings-setup-notes>
 
-                    <template lwc:if={hasUnsavedDefaults}>
-                        <div
-                            class="slds-scoped-notification slds-scoped-notification_light slds-media slds-media_center slds-var-m-bottom_small"
-                            data-id="defaults-banner"
-                        >
-                            <div class="slds-media__figure">
-                                <lightning-icon icon-name="utility:info" size="small"></lightning-icon>
-                            </div>
-                            <div class="slds-media__body">
-                                <p class="slds-text-title_bold">{labels.defaultsTitle}</p>
-                                <p>{labels.defaultsText}</p>
-                            </div>
-                            <template lwc:if={canKeepAllDefaults}>
-                                <div class="slds-media__figure slds-media__figure_reverse">
-                                    <lightning-button
-                                        label={labels.keepAllDefaults}
-                                        data-id="keep-all"
-                                        onclick={handleKeepAllDefaults}
-                                    ></lightning-button>
-                                </div>
-                            </template>
-                        </div>
-                    </template>
-
                     <template lwc:if={sectionIsEmpty}>
                         <p class="slds-text-color_weak">{labels.emptySection}</p>
                     </template>

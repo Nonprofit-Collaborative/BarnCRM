@@ -23,8 +23,6 @@ import FEEDBACK_LINK from '@salesforce/label/c.Core_Settings_FeedbackLink';
 import FEEDBACK_ARIA from '@salesforce/label/c.Core_Settings_FeedbackAria';
 import FEEDBACK_URL from '@salesforce/label/c.Core_Settings_FeedbackUrl';
 import DEFAULT_BADGE from '@salesforce/label/c.Core_Settings_DefaultBadge';
-import DEFAULTS_TITLE from '@salesforce/label/c.Core_Settings_DefaultsBannerTitle';
-import KEEP_ALL_DEFAULTS from '@salesforce/label/c.Core_Settings_KeepAllDefaults';
 import KEEP_DEFAULT from '@salesforce/label/c.Core_Settings_KeepDefaultButton';
 import KEEP_DEFAULT_ARIA from '@salesforce/label/c.Core_Settings_KeepDefaultAria';
 import USE_SUGGESTION from '@salesforce/label/c.Core_Settings_UseSuggestion';
@@ -205,11 +203,6 @@ export default class SettingsConsole extends NavigationMixin(LightningElement) {
     feedbackAria: FEEDBACK_ARIA,
     feedbackUrl: FEEDBACK_URL,
     defaultBadge: DEFAULT_BADGE,
-    defaultsTitle: DEFAULTS_TITLE,
-    get defaultsText() {
-      return helpText('Core', 'Core_Settings_DefaultsBannerText');
-    },
-    keepAllDefaults: KEEP_ALL_DEFAULTS,
     keepDefault: KEEP_DEFAULT,
     useSuggestion: USE_SUGGESTION,
     section: SECTION,
@@ -398,19 +391,6 @@ export default class SettingsConsole extends NavigationMixin(LightningElement) {
     return here === 1
       ? helpText('Core', 'Core_Settings_UnsavedOneInSection')
       : helpText('Core', 'Core_Settings_UnsavedInSection', here);
-  }
-
-  /** The section's rows that show a default nobody saved. */
-  get unsavedDefaultRows() {
-    return this.currentSettings.filter((row) => row.showsUnsavedDefault);
-  }
-
-  get hasUnsavedDefaults() {
-    return !this.loading && this.unsavedDefaultRows.length > 0;
-  }
-
-  get canKeepAllDefaults() {
-    return this.unsavedDefaultRows.some((row) => row.canKeepDefault);
   }
 
   get messageClass() {
@@ -805,24 +785,6 @@ export default class SettingsConsole extends NavigationMixin(LightningElement) {
     }
     this.pending = { ...this.pending, [key]: setting.suggestedValue };
     this.message = undefined;
-  }
-
-  /**
-   * Keeps every default the section shows in one save, each exactly as shown, through the same
-   * save as Keep This Setting. A row with an unsaved edit, or whose default detection may
-   * replace, is left alone.
-   */
-  async handleKeepAllDefaults() {
-    const values = {};
-    this.unsavedDefaultRows
-      .filter((row) => row.canKeepDefault)
-      .forEach((row) => {
-        values[row.key] = row.value;
-      });
-    if (!this.canEdit || Object.keys(values).length === 0) {
-      return;
-    }
-    await this.send(values);
   }
 
   /** Saves the given values, then leaves on the page only the edits that were not sent. */

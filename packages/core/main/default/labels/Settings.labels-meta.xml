@@ -169,22 +169,6 @@
         <value>Saves on its own</value>
     </labels>
     <labels>
-        <fullName>Core_Settings_DefaultsBannerTitle</fullName>
-        <categories>Core</categories>
-        <language>en_US</language>
-        <protected>true</protected>
-        <shortDescription>Settings console: title of the banner on a section with unsaved defaults</shortDescription>
-        <value>These Are Defaults</value>
-    </labels>
-    <labels>
-        <fullName>Core_Settings_KeepAllDefaults</fullName>
-        <categories>Core</categories>
-        <language>en_US</language>
-        <protected>true</protected>
-        <shortDescription>Settings console: button that saves every default the section shows</shortDescription>
-        <value>Keep All Defaults</value>
-    </labels>
-    <labels>
         <fullName>Core_Settings_NavGroup_Organization</fullName>
         <categories>Core</categories>
         <language>en_US</language>

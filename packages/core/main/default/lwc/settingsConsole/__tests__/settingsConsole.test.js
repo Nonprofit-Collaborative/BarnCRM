@@ -1632,59 +1632,22 @@ describe('c-settings-console', () => {
     });
 
     const banner = (element) => element.shadowRoot.querySelector('[data-id="defaults-banner"]');
-    const keepAll = (element) => element.shadowRoot.querySelector('[data-id="keep-all"]');
 
-    it('marks each unsaved default with a badge under one section banner (UX PR 6)', async () => {
+    it('marks each unsaved default with a badge and shows no section banner', async () => {
       getConsoleModel.mockResolvedValue(defaultsModel(true));
       const element = build();
       await settle();
 
-      expect(banner(element).textContent).toContain('c.Core_Settings_DefaultsBannerTitle');
+      expect(banner(element)).toBeNull();
+      expect(element.shadowRoot.querySelector('[data-id="keep-all"]')).toBeNull();
       const badge = element.shadowRoot.querySelector(
         '[data-default-note="Coexistence_Mode__c"] lightning-badge'
       );
       expect(badge.label).toBe('c.Core_Settings_DefaultBadge');
-      expect(keepAll(element).label).toBe('c.Core_Settings_KeepAllDefaults');
     });
 
-    it('keeps every keepable default in one save, skipping edits and detected defaults', async () => {
-      const withDetection = defaultsModel(true);
-      withDetection.sections[0].settings.push({
-        ...withDetection.sections[0].settings[0],
-        key: 'Household_Membership_Mode__c',
-        value: 'Contact',
-        detectionMayChange: true
-      });
-      getConsoleModel.mockResolvedValue(withDetection);
-      saveSettings.mockResolvedValue(defaultsModel(true, false));
-      const element = build();
-      await settle();
-
-      element.shadowRoot
-        .querySelector('lightning-input[data-key="Stale_Record_Years__c"]')
-        .dispatchEvent(new CustomEvent('change'));
-      await settle();
-      keepAll(element).click();
-      await settle();
-
-      expect(saveSettings).toHaveBeenCalledTimes(1);
-      expect(saveSettings).toHaveBeenCalledWith({ values: { Coexistence_Mode__c: 'Standalone' } });
-      expect(saveBar(element).dirtyCount).toBe(1);
-    });
-
-    it('shows David the banner without Keep All Defaults', async () => {
+    it('shows no banner for David either', async () => {
       getConsoleModel.mockResolvedValue(defaultsModel(false));
-      const element = build();
-      await settle();
-
-      expect(banner(element)).not.toBeNull();
-      expect(keepAll(element)).toBeNull();
-    });
-
-    it('shows no banner when every default is saved', async () => {
-      const saved = defaultsModel(true, false);
-      saved.sections[0].settings[1].unsavedDefault = false;
-      getConsoleModel.mockResolvedValue(saved);
       const element = build();
       await settle();
 

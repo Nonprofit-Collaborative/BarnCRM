@@ -316,7 +316,7 @@ record type** would not work and saving it is refused.
 
 On install BarnCRM picks a record type and saves it, so the row is never blank: one your
 accounts already use comes first, then by name **Organization**, **Business Account**,
-**Business** or **Default**, otherwise the first by name. With none of your own it picks
+**Business**, **Corporation** or **Default**, otherwise the first by name. With none of your own it picks
 **BarnCRM Organization**, and **No record type** only when that is inactive. A household or
 person account record type is never offered or picked.
 
@@ -372,12 +372,8 @@ the shipped pattern), not an empty box. Opening the page saves nothing. Settings
 types, or a date have no default to show and stay empty until you choose.
 
 A setting showing a default nobody has saved carries a **Default** badge under it. When a
-section has any such setting, a banner at the top of the section says **These Are Defaults**
-and that you can keep them all or change any. **Keep All Defaults** in that banner saves every
-default the section shows at once, in one save, each exactly as shown and each with its own
-**Recent Changes** row. It skips any setting you have already changed on the page and any
-setting with no button (see below). To keep just one, click **Keep This Setting** beside its
-badge: it saves exactly the
+section has any such setting, the badge marks the value BarnCRM already uses. To keep one,
+click **Keep This Setting** beside its badge: it saves exactly the
 value shown, as if you had chosen it yourself, with the same permission, checks and **Recent
 Changes** row, and anything choosing it by hand sets off. Changes you have not saved
 yet stay on the page. A setting already saved shows no badge, and people without Manage
