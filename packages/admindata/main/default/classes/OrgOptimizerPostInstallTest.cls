@@ -43,7 +43,7 @@ private class OrgOptimizerPostInstallTest {
 			Test.stopTest();
 
 			Set<String> ran = ModuleSetups.ran();
-			for (String key : new List<String>{ 'orgoptimizer', 'reporting', 'addressverification', 'migration' }) {
+			for (String key : new List<String>{ 'orgoptimizer', 'reporting', 'migration' }) {
 				Assert.isTrue(ran.contains(key), key + ' setup ran with the package install');
 			}
 		}

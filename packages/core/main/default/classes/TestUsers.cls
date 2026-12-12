@@ -60,7 +60,6 @@ public class TestUsers {
 		'Grantmaking_Admin',
 		'Memberships_Admin',
 		'Projects_Admin',
-		'Address_Verification_Admin',
 		'Integration_Builder_Admin',
 		'Advanced_Reporting_Admin'
 	};

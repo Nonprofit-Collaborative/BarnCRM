@@ -933,7 +933,7 @@ private class HealthCheckServiceTest {
 		System.runAs(TestUsers.admin()) {
 			OrgShapeDetector.overrideShape = shape(true, false, false, false);
 			HealthCheckService.queryBudget = -1;
-			stub('AddressVerificationHealthCheckExtension', new FakeExtension(new List<HealthCheckService.Finding>()));
+			stub('ProgramsHealthCheckExtension', new FakeExtension(new List<HealthCheckService.Finding>()));
 
 			List<HealthCheckService.Finding> findings = HealthCheckRunner.run();
 
@@ -949,7 +949,7 @@ private class HealthCheckServiceTest {
 				'Never by internal key: ' + skipped.getDetail()
 			);
 			Assert.isTrue(
-				skipped.getDetail().contains('Address Verification'),
+				skipped.getDetail().contains('Programs'),
 				'A module extension by its module name: ' + skipped.getDetail()
 			);
 			Assert.isFalse(skipped.getDetail().contains('_extension'), 'Not by its key: ' + skipped.getDetail());
@@ -963,7 +963,7 @@ private class HealthCheckServiceTest {
 		System.runAs(TestUsers.admin()) {
 			OrgShapeDetector.overrideShape = shape(true, false, false, false);
 			stub(
-				'AddressVerificationHealthCheckExtension',
+				'ProgramsHealthCheckExtension',
 				new FakeExtension(
 					new List<HealthCheckService.Finding>{
 						new HealthCheckService.Finding(
@@ -1012,7 +1012,7 @@ private class HealthCheckServiceTest {
 		System.runAs(TestUsers.admin()) {
 			OrgShapeDetector.overrideShape = shape(true, false, false, false);
 			stub(
-				'AddressVerificationHealthCheckExtension',
+				'ProgramsHealthCheckExtension',
 				new FakeExtension(
 					new List<HealthCheckService.Finding>{
 						new HealthCheckService.Finding(

@@ -9,7 +9,6 @@ accountingExport
 accountingPeriods
 acknowledgments
 addressPanel
-addressVerificationSetup
 affiliationPanel
 aiReadinessExport
 applicationReview

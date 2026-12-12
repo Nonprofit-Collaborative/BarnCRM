@@ -62,9 +62,8 @@ Only point it at a scratch or test org: the tests create, change and delete reco
 - **Independent.** No test needs another to have run first. Each skips, with the reason, when
   its package, tab or permission is not in the org.
 - **No email, no callouts.** No test sends an email or calls a service outside the org. The
-  thank-you test uses a letter rule only; Payments, Address Verification and the Integration Builder
-  tests never press a button that would reach a processor, provider or endpoint, and Address
-  Verification skips if a provider is connected.
+  thank-you test uses a letter rule only; Payments and the Integration Builder
+  tests never press a button that would reach a processor, provider or endpoint.
 - **Records through the sf CLI.** Setup, checks and cleanup use `e2e/lib/api.js`, which runs the
   sf CLI with the run's org alias. It never reads, prints or stores a session id, token or URL.
 
@@ -109,7 +108,6 @@ Only point it at a scratch or test org: the tests create, change and delete reco
 | `migration.spec.js` | Migration Assistant | With kits: open the first and see its steps, then Back. With none (no NPSP, DLRS or Nonprofit Cloud): the empty state, with no kit to start. |
 | `org-optimizer.spec.js` | Org Checkup | Run Org Checkup (or Run Again); findings in groups; reopened, the page shows the last run's time. |
 | | Field Usage | Field Usage section, Contact: the fields are counted; Save; the counts saved as snapshots (deleted after). |
-| `address-verification.spec.js` | An address waits as Unverified | Address Verification Setup shows Smarty Not connected and Verify Waiting Addresses unavailable; an address saved on a household reads Unverified. |
 | `mirror.spec.js` | Campaign Sync | Keep a Campaign for every appeal on; Campaign Sync, in the Connections section of Fundraising Settings, says it is on; a new appeal gets its Campaign. Skipped when the org has no Campaign Sync. |
 | | Opportunity Sync | Opportunity sync direction Gifts to Opportunities; Opportunity Sync, in the same section, shows the direction; a new gift gets a won Opportunity for its amount. |
 
@@ -137,8 +135,8 @@ Builder test.
 - **Gift Transaction Sync:** it needs Nonprofit Cloud, which that scratch org does not have.
 - **Public form page:** a public form needs a Salesforce Site; the Form Builder test submits from the
   form's Fill In tab instead.
-- **Live payments, address lookups and Integration Builder calls:** they reach outside the org. See the
-  manual scripts in [Payments](payments.md), [Address Verification](address-verification.md) and
+- **Live payments and Integration Builder calls:** they reach outside the org. See the
+  manual scripts in [Payments](payments.md) and
   [BarnCRM Integration Builder](connector.md).
 - **Emailed thank-yous:** the thank-you test uses a letter rule and never presses Send Emails Now.
 - **Campaign Sync and the Opportunity Sync skip** when the page says the org or user cannot use

@@ -44,7 +44,7 @@ Every package installs after Core, in any order. The feature-by-feature list is 
 | **BarnCRM Memberships** | Both | Members (people, households and organizations) with one record per membership term, levels, renewals, lapse handling and a member directory portal template. Not built on Opportunity. |
 | **BarnCRM Projects** | Both | Projects of any kind, with phases, tasks, milestones, time, budgets and health; the professional services parts and requests, each off until turned on. |
 | **BarnCRM Integration Builder** | Both | Connections to other apps' HTTPS REST APIs, with keys saved straight into Salesforce credentials, and recipes that move data between BarnCRM and those apps on a schedule, on a record change or from a webhook. In beta. |
-| **BarnCRM Admin and Data Management** | Both | **Org Optimizer** (Data Quality, Field Usage, Data Dictionary with the AI-Readiness Export, Errors and Access Explorer), **Advanced Reporting** (dashboards inside BarnCRM, in beta), **Address Verification** (United States addresses checked with the organization's own Smarty account; no paid service is bundled), the **Migration Assistant** (moving into BarnCRM from another product in the same org), Backup Sets, Archive Rules, Auto-Merge and Merge Records. |
+| **BarnCRM Admin and Data Management** | Both | **Org Optimizer** (Data Quality, Field Usage, Data Dictionary with the AI-Readiness Export, Errors and Access Explorer), **Advanced Reporting** (dashboards inside BarnCRM, in beta), the **Migration Assistant** (moving into BarnCRM from another product in the same org), Backup Sets, Archive Rules, Auto-Merge and Merge Records. |
 
 ## What an Org Gets Today
 

@@ -41,11 +41,11 @@ measures the release you are installing, against your org.
 and every section on it (Data Quality, Field Usage, Access Explorer and the rest), the
 Archive and Backup tab (Backup Sets, Archive Rules, Archived Records), the
 Advanced Duplicates tab (similar-name pairing, Auto-Merge, Merge Records), Advanced Reporting,
-Address Verification, and the Migration Assistant with the NPSP and Nonprofit Cloud household
-tools. It is about 385,000 characters of Apex (comments left out), 64 custom labels and two
+and the Migration Assistant with the NPSP and Nonprofit Cloud household
+tools. It is about 340,000 characters of Apex (comments left out), 63 custom labels and two
 custom objects (the saved field usage counts and the archive big object). Without it there is
 no Org Optimizer tab, no Archive and Backup tab, no Advanced Duplicates tab,
-no Advanced Reporting, no Address Verification and no Migration Assistant; the rest of BarnCRM
+no Advanced Reporting and no Migration Assistant; the rest of BarnCRM
 works as before (see [Org Optimizer](org-optimizer.md#2-where-it-comes-from)).
 
 **More room for Apex code.** If the pre-check says your Apex code will not fit, install fewer

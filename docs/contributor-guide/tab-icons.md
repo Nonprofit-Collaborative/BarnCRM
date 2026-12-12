@@ -91,7 +91,6 @@ Rules:
 | memberships | Membership_Level__c | Custom48: Trophy |
 | memberships | Membership_Term__c | Custom45: Ticket |
 | memberships | Memberships_Home | Custom11: Star |
-| admindata | Address_Verification_Setup | Custom73: HighwaySign |
 | connector | Integration_Builder | Custom76: Keys |
 | core | Payments_Setup | Custom4: Hexagon |
 | nonprofit | Award__c | Custom51: Apple |

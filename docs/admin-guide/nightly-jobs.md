@@ -40,7 +40,6 @@ without a switch runs whenever its module is on):
 | 3:10 | Program session schedules | Programs | No switch |
 | 3:15 | Pledge reminders | Fundraising | Pledge Reminders section of the Thank-Yous and Reminders page (off until switched on) |
 | 3:40 | Indicator results | Logic Model Builder | No switch |
-| 3:50 | Address verification | Address Verification | **Nightly Jobs** panel (on unless switched off; runs only while a provider is connected and the Nightly Limit is above 0) |
 | 6:00 | Grant reminders | Grants | No switch |
 | 6:40 | Project health | Projects | **Nightly Jobs** panel (on unless switched off) |
 | 6:42 | Project revenue | Projects | **Nightly Jobs** panel (on unless switched off; runs only while **Show financials and recognize revenue** is on) |
